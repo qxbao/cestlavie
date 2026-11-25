@@ -160,3 +160,25 @@ func TestLedgerSkipsWhatWasPolished(t *testing.T) {
 		t.Fatalf("a card edited after its polish must be due again:\n%s", got)
 	}
 }
+
+func TestStatusChangeNeedsAVerdict(t *testing.T) {
+	toDraft := func(s string) string { return strings.Replace(s, "status: reviewed", "status: draft", 1) }
+	dir := repo(t, toDraft, same)
+	if r, _ := run(dir, "HEAD"); len(r.errors) == 0 {
+		t.Fatal("a status change without a review verdict must be an error")
+	}
+	// The review page flagged the card: the same change is a human review, not the voice pass.
+	verdicts := "- card: bribe\n  by: human\n  verdict: flag\n  note: Sai năm\n"
+	if err := os.WriteFile(filepath.Join(dir, "content", "reviews", "unbucketed.yml"), []byte(verdicts), 0o644); err != nil {
+		if err := os.MkdirAll(filepath.Join(dir, "content", "reviews"), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, "content", "reviews", "unbucketed.yml"), []byte(verdicts), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	r, err := run(dir, "HEAD")
+	if err != nil || len(r.errors) > 0 || len(r.info) != 1 {
+		t.Fatalf("a flagged card going back to draft is a review, got err=%v errors=%v info=%v", err, r.errors, r.info)
+	}
+}

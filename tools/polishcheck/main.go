@@ -85,7 +85,10 @@ func textKey(k string) bool {
 }
 
 type report struct {
-	errors, warnings, changed []string
+	errors, warnings, changed, info []string
+	// verdicts: card key -> reviewer ("human" | "ai") -> latest verdict ("ok" | "flag"), from the review
+	// files of the working tree. A status change is legitimate only when a verdict backs it.
+	verdicts map[string]map[string]string
 }
 
 func (r *report) errf(f string, a ...any)  { r.errors = append(r.errors, fmt.Sprintf(f, a...)) }
@@ -94,6 +97,9 @@ func (r *report) warnf(f string, a ...any) { r.warnings = append(r.warnings, fmt
 func (r *report) print(w io.Writer) {
 	for _, c := range r.changed {
 		fmt.Fprintln(w, "CHANGED", c)
+	}
+	for _, s := range r.info {
+		fmt.Fprintln(w, "REVIEW ", s)
 	}
 	for _, s := range r.warnings {
 		fmt.Fprintln(w, "WARN   ", s)
@@ -125,15 +131,18 @@ func run(root, base string) (*report, error) {
 		return nil, err
 	}
 	r := &report{}
+	if r.verdicts, err = loadVerdicts(root); err != nil {
+		return nil, err
+	}
 	for _, p := range strings.Fields(string(untracked)) {
-		if p == ledgerFile {
+		if p == ledgerFile || isVerdictFile(p) {
 			continue
 		}
 		r.errf("%s: new file; the voice pass only edits existing text", p)
 	}
 	for _, p := range strings.Fields(string(out)) {
-		if p == ledgerFile {
-			continue // the polish ledger, written by -record
+		if p == ledgerFile || isVerdictFile(p) {
+			continue // the polish ledger (-record) and the review verdicts (review page, contentreview)
 		}
 		if !isPolishable(p) {
 			r.errf("%s: outside the polishable files (events, afterlife, pursuits.yml, life.yml, web/src/i18n.ts)", p)
@@ -224,6 +233,10 @@ func walk(r *report, file, path string, a, b *yaml.Node, inText bool, c *card) {
 			return
 		}
 		if !inText {
+			if (path == "status" || strings.HasSuffix(path, ".status")) && c != nil && r.statusBacked(c.id, b.Value) {
+				r.info = append(r.info, fmt.Sprintf("%s %s: %s -> %s (backed by a review verdict)", where, c.id, a.Value, b.Value))
+				return
+			}
 			r.errf("%s: %q -> %q is not player text; only wording may change", where, a.Value, b.Value)
 			return
 		}
@@ -333,4 +346,58 @@ func compareI18n(r *report, file, old, cur string) {
 		}
 		checkText(r, where, mo[2], mc[2], nil)
 	}
+}
+
+// isVerdictFile reports whether p is a review verdict file (written by the review page and contentreview).
+func isVerdictFile(p string) bool {
+	return strings.HasPrefix(p, "content/reviews/") && strings.HasSuffix(p, ".yml") && p != ledgerFile
+}
+
+// loadVerdicts reads every review verdict file of the working tree.
+func loadVerdicts(root string) (map[string]map[string]string, error) {
+	out := map[string]map[string]string{}
+	dir := filepath.Join(root, "content", "reviews")
+	err := filepath.WalkDir(dir, func(p string, d os.DirEntry, err error) error {
+		if err != nil {
+			if p == dir && os.IsNotExist(err) {
+				return filepath.SkipDir
+			}
+			return err
+		}
+		rel, _ := filepath.Rel(root, p)
+		if d.IsDir() || !isVerdictFile(filepath.ToSlash(rel)) {
+			return nil
+		}
+		raw, err := os.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		var vs []struct{ Card, By, Verdict string }
+		if err := yaml.Unmarshal(raw, &vs); err != nil {
+			return fmt.Errorf("%s: %w", rel, err)
+		}
+		for _, v := range vs {
+			if out[v.Card] == nil {
+				out[v.Card] = map[string]string{}
+			}
+			out[v.Card][v.By] = v.Verdict
+		}
+		return nil
+	})
+	return out, err
+}
+
+// statusBacked reports whether a card's new status matches its reviewers' verdicts: reviewed needs a human
+// ok, draft a human or AI flag, checked an AI ok. The voice pass itself never changes a status.
+func (r *report) statusBacked(card, status string) bool {
+	v := r.verdicts[card]
+	switch status {
+	case "reviewed":
+		return v["human"] == "ok"
+	case "draft":
+		return v["human"] == "flag" || v["ai"] == "flag"
+	case "checked":
+		return v["ai"] == "ok"
+	}
+	return false
 }
