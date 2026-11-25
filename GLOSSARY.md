@@ -27,7 +27,7 @@ The chain Life → Afterlife → Life… of one Soul.
 _Avoid_: loop
 
 **Dissolution** (Tan biến):
-The permanent end of a Soul, which happens when a Life ends while atheist.
+The permanent end of a Soul, which happens only when the player deliberately chose atheism for a Life and that Life ends.
 _Avoid_: game over, true death
 
 **Abiding** (An trú):
@@ -53,8 +53,12 @@ _Avoid_: history, hall of fame
 ## Faith and Judgment
 
 **Faith** (Tôn giáo):
-The belief system of a Life at the moment of death; determines the Realm and how Deeds are interpreted. Atheism is a value of Faith.
+The belief system of a Life at the moment of death; determines the Realm and how Deeds are interpreted. Atheism is a value of Faith that only the player's deliberate choice sets; "no religion" at birth is not atheism.
 _Avoid_: religion stat
+
+**Devotion** (Sùng đạo):
+How deeply a Life holds its Faith (0–100); shapes Judgment and the difficulty of Conversion.
+_Avoid_: piety points, faith level
 
 **Conversion** (Cải đạo):
 A Life changing its Faith while alive.

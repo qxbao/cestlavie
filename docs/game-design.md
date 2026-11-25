@@ -63,11 +63,12 @@ Do not copy the name, text or UI of 1in8b.
 
 ## Afterlife
 
-- As complex as a Life, sharing the same engine with different data: the Realm's own time (on the same clock), Cosmology-specific stats + a shared "past-life memory" stat, inhabitants and factions, movement between Realms of the same Cosmology (crossing Cosmologies only via Anomalies), a second death that can cause early Dissolution. Target length comparable to a Life.
+- As complex as a Life, sharing the same engine with different data: the Realm's own time (on the same clock), Cosmology-specific stats + a shared "past-life memory" stat, inhabitants and factions, movement between Realms of the same Cosmology (crossing Cosmologies only via Anomalies), a second death that never erases the Soul: it forces an immediate rebirth through a forced Rebirth Gate with a heavy negative Imprint (e.g. a shattered soul: past-life memory wiped, frail health). Target length comparable to a Life. The Afterlife reuses the Pursuit mechanic with Realm-specific Pursuits.
 - Norm-breaking choices in the Afterlife are not inherently punished either.
-- Every Realm has a Rebirth Gate (chosen at a cost, or forced). A Soul may Abide.
+- Every Realm has a Rebirth Gate (chosen at a cost, or forced). A chosen Gate offers 2–3 concrete rebirth options (e.g. "a fishing village in Cochinchina in troubled times", "a mandarin household in late-19th-century Tonkin", "a US city in 2040"), each with a stated cost; a better Afterlife gives more and better options; a forced Gate gives one random option. The exact year and Territory are still drawn within the chosen option. A Soul may Abide.
 - Veneration: descendants keep being simulated in the background after death; worship/prayers/masses become Afterlife resources; extinct or forgotten lineages leave the Soul starving.
-- Afterlife results: Imprints + rebirth conditions.
+- Afterlife results: Imprints + rebirth conditions. A Soul holds at most 3 Imprints; each lasts 1–3 Lives then fades; some are negative and some mixed (e.g. "obsessed genius": Scholarship up, Happiness down). Gaining a fourth means the player drops one of their choice.
+- Watching the living: an Afterlife Pursuit that spends Veneration to bless or haunt living Figures (descendants, old enemies) — built in phase 5a with descendant simulation.
 - Historical figures only if they died before 1950; no political judgment of real modern Vietnamese figures; after that cutoff use fictional archetypes.
 
 ### Cosmologies
@@ -81,7 +82,8 @@ Do not copy the name, text or UI of 1in8b.
 
 ## Cycle & meta
 
-- Many Souls per account. Atheism is evaluated at death. Dissolution and Abiding are player-chosen endings, not failures; finished Souls enter the Chronicle.
+- Many Souls per account. Dissolution happens only when the player deliberately chooses atheism through a confirmed decision card (available any time during a Life) and the Life ends that way. A Life recorded as "no religion" at birth (common in post-1950 China/Vietnam census data) defaults to its Territory's folk religion/ancestor worship and goes to the Underworld.
+- Devotion (0–100) measures how deeply a Life holds its Faith: raised by a religious Pursuit, rites and religious Deeds; it shapes Judgment (a lukewarm Christian leans to Purgatory, a devout Buddhist transforms karma more strongly) and how hard Conversion is. Dissolution and Abiding are player-chosen endings, not failures; finished Souls enter the Chronicle.
 
 ## Delivery
 
