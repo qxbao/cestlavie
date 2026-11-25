@@ -97,6 +97,10 @@ A character's connections to the criminal world.
 A stable geographic area where a Life is born and lives, tied to Polities that change over the years.
 _Avoid_: country (when speaking of birthplace)
 
+**Birth Standing** (Thân phận):
+The social position a Life is born into (free/slave/serf, caste, persecuted minority, income fifth), drawn from historical rates of its Territory–year.
+_Avoid_: class, rank
+
 **Polity** (Chính thể):
 The state governing a Territory over a span of years (French Indochina, Soviet Union…).
 _Avoid_: nation, country

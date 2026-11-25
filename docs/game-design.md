@@ -36,11 +36,16 @@ Do not copy the name, text or UI of 1in8b.
 - Time span 1850–2075. The past (≤2025) is fixed. 2025–2075: UN WPP 2024 medium-variant baseline + authored scenarios drawn by probability; each Soul draws a fixed World Line. In MVP the player cannot change the World Line.
 - Data per Territory–year, each value with a source and an `estimated` flag; gaps interpolated/estimated; "true to the spirit of the era". Sources: Gapminder, HYDE, Maddison, Clio-Infra, HMD, OWID, UCDP/COW, UN WPP. Territories are tied to Polities that change over the years.
 - MVP: 6 Territories (Vietnam, China, USA, UK, Russia, India).
+- Vietnam is split into three Territories (North, Central, South), each with its own Polities over time (French Cochinchina vs. protectorates from 1862, partition 1954–1975). The other five countries are one Territory each, within modern borders.
+- Polities are named neutrally by their historical names (e.g. State of Vietnam, Republic of Vietnam, Democratic Republic of Vietnam) and described by facts only; no side is taken and no self-censorship is applied.
+- Birth Standing is drawn at historical rates: slaves (USA before 1865), serfs (Russia before 1861), castes including Dalit (India), persecuted minorities (Jews in Imperial Russia, Native Americans, Hoa in Vietnam…). A low Standing never fixes the outcome: escape, revolt, wealth and dark paths stay open.
+- Child mortality stays true to the data (30–45% under-5 deaths around 1850). A child death leads into a full Afterlife with Realms specific to children who died young (Limbo, child spirits…).
+- Default first-Life birth: the year is drawn uniformly over 1850–2075, then the Territory is drawn by real births in that year. The player can still pick the year when creating a Soul.
 
 ## Life
 
 - Time runs in real time, year by year, like 1in8b (1×–16×, pause, auto mode). The server simulates up to the next decision and returns the event stream; the client plays it back on a clock. Decision cards always stop the clock; no penalty for hesitating.
-- First Life's birthplace: drawn from real births of that year, normalized over Territories that have content; the player may pick year/Territory when creating a Soul. From the second Life on, the Afterlife skews the distribution. Rebirth year is decided by the Realm/Judgment, anywhere in 1850–2075 (the Afterlife is outside time).
+- First Life's birthplace: drawn from real births of that year, normalized over Territories that have content (year drawn uniformly, see World); the player may pick year/Territory when creating a Soul. From the second Life on, the Afterlife skews the distribution. Rebirth year is decided by the Realm/Judgment, anywhere in 1850–2075 (the Afterlife is outside time).
 - Core stats 0–100: Health, Happiness, Relationships, Knowledge. Resource: Wealth (era-adjusted). Plus: Power, Renown (can be negative), Heat (cools down), Underworld ties. Stats raise odds; they never decide outcomes.
 - Outcomes are probability tables of consequences. Dark actions: odds depend on skill, Underworld ties, Heat and the Territory–year context (rule of law, corruption, war). Failure has many branches (bribery, flight, switching sides); arrest is one branch, not an endpoint.
 - No total score. A Life ends with a multi-axis Legacy, separate from Judgment.
