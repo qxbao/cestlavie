@@ -9,7 +9,7 @@ All repo documents, code comments and commit messages are written in English. On
 - `server/` Go: `engine` (pure, no I/O, seeded RNG; `Soul` chains Lives and Afterlives through one action log), `content` (loads + validates YAML, Life and `content/afterlife/`), `internal/rpc` (ConnectRPC), `internal/store` (pgx + sqlc + goose).
 - `web/` React 19 + Vite + strict TS + Tailwind v4 + TanStack Query. The year clock runs on the client; the server keeps no clock.
 - `server/balance` bulk-simulation library (public so `tools/balancesim` can use it); `tools/balancesim` prints per-axis Legacy distributions of the six proof paths and its `slow` test asserts the balance target (dark median within ±10% of bright, spread ≥ 1.2×). Retune `content/` (never engine code) when it fails.
-- `proto/` buf. `content/` YAML + schema. `tools/contentlint` content linter. `tools/worlddata` rebuilds `content/world/<territory>.yml` (generated, never edited by hand: change `tools/worlddata/anchors.yml` or the generator and run `make world-data`); sources and licenses in `docs/data-sources.md`.
+- `proto/` buf. `content/` YAML + schema (`content/afterlife/roles.yml`: Afterlife Roles with rank ladders, quest lines and mortal-world crossings, plus the placeholder End of the Three Worlds). `tools/contentlint` content linter. `tools/worlddata` rebuilds `content/world/<territory>.yml` (generated, never edited by hand: change `tools/worlddata/anchors.yml` or the generator and run `make world-data`); sources and licenses in `docs/data-sources.md`.
 - Generated code (`server/gen`, `web/src/gen`, `server/internal/store/sqlcgen`) is committed: edit the source, then run `make gen`; never edit it by hand.
 
 ## Test-writing rules (ADR 0004) — read before adding a test

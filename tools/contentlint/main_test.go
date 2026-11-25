@@ -73,6 +73,12 @@ func TestLint(t *testing.T) {
 		{"Afterlife event of an unknown Realm", "", "event-unknown-realm", "broken reference realms=\"nowhere\""},
 		{"Afterlife event changes a Life stat", "", "event-realm-bad-stat", "unknown stat \"health\""},
 		{"Conversion to an unknown Faith", "", "conversion-unknown-faith", "faith \"no_such_faith\" is not a Faith a Life can convert to"},
+		{"quest step leads to a missing step", "", "role-quest-missing-step", "broken reference next=\"nowhere\""},
+		{"crossing for a Role without mortal travel rights", "", "role-crossing-no-mortal", "no rank with the \"mortal\" travel right"},
+		{"Role of an unknown Realm", "", "role-unknown-realm", "realm \"nowhere\" is not a Realm of the Cosmology"},
+		{"rank with an unknown travel right", "", "role-bad-travel-right", "unknown travel right \"teleport\""},
+		{"top rank cannot Abide", "", "role-top-no-abide", "the top rank needs a Pursuit that lets the Soul Abide"},
+		{"Territory default Faith is none", "testdata/world-bad-default-faith", "", "default_faith \"none\" must be a Faith other than none"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

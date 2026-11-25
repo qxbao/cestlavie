@@ -237,15 +237,21 @@ func TestJudgmentFollowsFaithDevotionAndDeeds(t *testing.T) {
 		{"devout believer of another Faith", "christian", 45, nil, "blessed"},
 		{"lukewarm believer of another Faith", "christian", 30, nil, "shadow"},
 		{"violent believer of another Faith", "muslim", 90, deeds("violence", "fraud", "violence"), "torment"},
-		{"no religion is judged as folk religion", "none", 45, nil, "blessed"},
+		{"no religion is judged as the Territory's default Faith", "none", 45, nil, "blessed"},
 	}
 	for _, tc := range cases {
-		v := engine.Judge(c, tc.faith, false, tc.devotion, 60, tc.deeds)
+		v := engine.Judge(c, "vietnam_south", tc.faith, false, tc.devotion, 60, tc.deeds)
 		if v.Dissolution || v.Realm != tc.want || v.Text == "" {
 			t.Errorf("%s: got %+v, want Realm %q", tc.name, v, tc.want)
 		}
 	}
-	if v := engine.Judge(c, "buddhist", true, 90, 60, deeds("charity", "service")); !v.Dissolution || v.Realm != "" {
+	// "No religion" at birth is the default Faith its Territory declares in world.yml.
+	for terr, want := range map[string]string{"vietnam_north": "folk", "china": "folk", "india": "hindu", "usa": "christian", "uk": "christian", "russia": "christian"} {
+		if v := engine.Judge(c, terr, "none", false, 45, 60, nil); v.Faith != want || v.Dissolution {
+			t.Errorf("no religion in %s must be judged as %q, got %+v", terr, want, v)
+		}
+	}
+	if v := engine.Judge(c, "vietnam_south", "buddhist", true, 90, 60, deeds("charity", "service")); !v.Dissolution || v.Realm != "" {
 		t.Errorf("a confirmed atheist must dissolve, got %+v", v)
 	}
 }
@@ -475,7 +481,7 @@ func playChain(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) (*d
 	d := newDriver(t, c, seed, b)
 	origin := d.s.Life().Origin()
 	d.until(engine.StageAfterlife)
-	for d.s.Stage() == engine.StageAfterlife && d.s.Afterlife().Year() < 6 {
+	for d.s.Stage() == engine.StageAfterlife && d.s.Afterlife().Year() < 80 && !d.crossed() {
 		d.step(engine.StageGate)
 	}
 	if d.s.Stage() == engine.StageAfterlife { // open the Rebirth Gate through its Pursuit
@@ -492,7 +498,7 @@ func playChain(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) (*d
 // The whole cycle is reproduced by replaying seed + first birth + action log, and matches the golden file.
 func TestGoldenSoulReplay(t *testing.T) {
 	c := loadSample(t)
-	const seed, year = 11, 1900
+	const seed, year = roleSeed, 1900
 	d, origin := playChain(t, c, seed, engine.Birth{Year: year, Territory: "uk"})
 	segs, log, soul := d.segs, d.log, d.s
 
@@ -503,6 +509,19 @@ func TestGoldenSoulReplay(t *testing.T) {
 		if !d.seen[want] {
 			t.Fatalf("the chain skipped the %s stage: %v", want, d.seen)
 		}
+	}
+
+	var promoted, crossing bool // the chain must hold a Role promotion and a mortal crossing
+	for _, s := range segs {
+		for _, y := range s.Years {
+			for _, e := range y.Entries {
+				promoted = promoted || e.EventID == "rank_up"
+			}
+			crossing = crossing || y.Decision != nil && y.Decision.Scene == engine.SceneCrossing
+		}
+	}
+	if !promoted || !crossing {
+		t.Fatalf("the golden Afterlife must hold a Role promotion (%v) and a mortal crossing (%v)", promoted, crossing)
 	}
 
 	// Replaying the log rebuilds the Soul exactly where the first run stopped.
@@ -537,4 +556,14 @@ func TestGoldenSoulReplay(t *testing.T) {
 	if strings.ReplaceAll(string(want), "\r\n", "\n") != string(append(got, '\n')) {
 		t.Fatalf("chain differs from golden %s; if the change is intended, rerun with -update", path)
 	}
+}
+
+// crossed reports whether the Soul has played a quest through its mortal-world crossing.
+func (d *driver) crossed() bool {
+	for _, q := range d.s.Afterlife().Quests() {
+		if len(q.Played) >= 2 {
+			return true
+		}
+	}
+	return false
 }

@@ -296,6 +296,15 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 			v.Realm.Stats = append(v.Realm.Stats, &pb.RealmStat{Id: id, Name: realmStatName(sl, a, id), Value: int32(val)})
 		}
 		sort.Slice(v.Realm.Stats, func(i, j int) bool { return v.Realm.Stats[i].Id < v.Realm.Stats[j].Id })
+		if r := a.Role(); r != nil {
+			v.Role = &pb.RoleView{
+				Id: r.ID, Name: r.Name, Rank: r.Rank, RankName: r.RankName, RankNo: int32(r.RankNo), Ranks: int32(r.Ranks),
+				Reigning: r.Reigning, Travel: r.Travel,
+			}
+		}
+		for _, q := range a.Quests() {
+			v.Quests = append(v.Quests, &pb.QuestLogEntry{Id: q.ID, Name: q.Name, State: q.State, Played: q.Played, Current: q.Current})
+		}
 	}
 	for _, p := range pursuits {
 		v.Pursuits = append(v.Pursuits, &pb.PursuitInfo{
@@ -399,7 +408,13 @@ func decisionPB(d *engine.Decision) *pb.Decision {
 	if d == nil {
 		return nil
 	}
-	pd := &pb.Decision{EventId: d.EventID, Title: d.Title, Text: d.Text}
+	pd := &pb.Decision{EventId: d.EventID, Title: d.Title, Text: d.Text, Scene: d.Scene}
+	if m := d.Mortal; m != nil {
+		pd.Mortal = &pb.MortalView{Year: int32(m.Year), Territory: m.Territory, TerritoryName: m.TerritoryName, PolityName: m.PolityName}
+		if m.Figure != nil {
+			pd.Mortal.Figure = figuresPB([]engine.Figure{*m.Figure})[0]
+		}
+	}
 	for _, c := range d.Choices {
 		pd.Choices = append(pd.Choices, &pb.ChoiceOption{Id: c.ID, Label: c.Label, Risk: c.Risk})
 	}

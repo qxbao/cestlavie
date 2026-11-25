@@ -4,6 +4,36 @@
   "description": "Every file may hold any of these keys; the loader merges them. Cross-references (Realms, Imprints, Faiths) are checked by contentlint.",
   "type": "object",
   "additionalProperties": false,
+  "definitions": {
+    "questChoice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "label", "text"],
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "text": { "type": "string", "description": "the outcome line" },
+        "effects": { "type": "object", "additionalProperties": { "type": "integer" }, "description": "Cosmology stat deltas" },
+        "next": { "type": "string", "description": "the step it leads to; empty completes the quest" }
+      }
+    },
+    "rankPursuit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name"],
+      "description": "a Realm Pursuit only this rank can take",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "when": { "type": "string" },
+        "growth": { "type": "object", "additionalProperties": { "type": "integer" } },
+        "meets": { "type": "array", "items": { "type": "object" } },
+        "to": { "type": "string" },
+        "gate": { "type": "boolean" },
+        "abide": { "type": "boolean", "description": "Abiding on the throne: only a top rank can" }
+      }
+    }
+  },
   "properties": {
     "memory": {
       "type": "object",
@@ -93,7 +123,8 @@
                   }
                 },
                 "to": { "type": "string", "description": "travel to another Realm of the same Cosmology" },
-                "gate": { "type": "boolean", "description": "opens the Rebirth Gate" }
+                "gate": { "type": "boolean", "description": "opens the Rebirth Gate" },
+                "abide": { "type": "boolean", "description": "only a Pursuit of a top rank (see roles) can Abide" }
               }
             }
           },
@@ -135,6 +166,123 @@
           "skills": { "type": "object", "additionalProperties": { "type": "integer" } },
           "wipe_memory": { "type": "boolean" }
         }
+      }
+    },
+    "roles": {
+      "type": "array",
+      "description": "Afterlife Roles: a rank ladder with travel rights, quest lines and mortal-world crossings (docs/game-design.md)",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "cosmology", "name", "text", "realm", "entry", "ranks", "reign"],
+        "properties": {
+          "id": { "type": "string" },
+          "cosmology": { "type": "string" },
+          "name": { "type": "string" },
+          "text": { "type": "string", "description": "shown when the Soul takes the Role up" },
+          "realm": { "type": "string", "description": "the Role's own Realm (travel right own)" },
+          "entry": { "type": "string", "description": "expr-lang over the Judgment: faith, devotion, deeds.<kind>, age, realm. The first Role of the Cosmology that holds takes the Soul in" },
+          "ranks": {
+            "type": "array",
+            "minItems": 2,
+            "description": "bottom first; every rank but the top has promote, the top rank is a reign and needs an abide Pursuit",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "name", "text", "travel"],
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "text": { "type": "string" },
+                "travel": { "type": "array", "items": { "enum": ["own", "cosmology", "mortal"] } },
+                "growth": { "type": "object", "additionalProperties": { "type": "integer" } },
+                "promote": { "type": "string", "description": "expr-lang over the Soul: soul.<stat>, year (the Afterlife year), realm" },
+                "demote": { "type": "string" },
+                "pursuits": { "type": "array", "items": { "$ref": "#/definitions/rankPursuit" } }
+              }
+            }
+          },
+          "reign": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text", "abide_text", "overthrow"],
+            "properties": {
+              "text": { "type": "string" },
+              "abide_text": { "type": "string" },
+              "overthrow": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["chance", "text"],
+                "properties": {
+                  "when": { "type": "string" },
+                  "chance": { "type": "number", "minimum": 0, "maximum": 1 },
+                  "text": { "type": "string" },
+                  "imprint": { "type": "string", "description": "the mark of the forced rebirth after the fall; none if absent" }
+                }
+              }
+            }
+          },
+          "quests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "name", "steps"],
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "ranks": { "type": "array", "items": { "type": "string" }, "description": "rank ids that may start it; empty = any" },
+                "when": { "type": "string" },
+                "steps": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["id", "title", "text"],
+                    "properties": {
+                      "id": { "type": "string" },
+                      "title": { "type": "string" },
+                      "text": { "type": "string" },
+                      "choices": { "type": "array", "items": { "$ref": "#/definitions/questChoice" } },
+                      "crossing": { "type": "string", "description": "id of a crossing of the Role; instead of choices" },
+                      "next": { "type": "string", "description": "the step after a crossing; empty completes the quest" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "crossings": {
+            "type": "array",
+            "description": "scenes of the mortal world; {year}, {territory}, {polity} (and {name}, {age} in figure_text) are filled in",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "title", "text", "refused_text", "choices"],
+              "properties": {
+                "id": { "type": "string" },
+                "title": { "type": "string" },
+                "text": { "type": "string" },
+                "figure_roles": { "type": "array", "items": { "type": "string" } },
+                "figure_text": { "type": "string" },
+                "refused_text": { "type": "string", "description": "shown when the mortal world is past the last timeline year" },
+                "choices": { "type": "array", "items": { "$ref": "#/definitions/questChoice" } }
+              }
+            }
+          }
+        }
+      }
+    },
+    "end_of_worlds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "life_text", "afterlife_text"],
+      "description": "PLACEHOLDER outcome of the End of the Three Worlds at the last timeline year (world.yml to); phase 5b designs the real one",
+      "properties": {
+        "title": { "type": "string" },
+        "life_text": { "type": "string" },
+        "afterlife_text": { "type": "string" }
       }
     },
     "judgment": {

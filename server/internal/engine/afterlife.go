@@ -34,15 +34,25 @@ type Afterlife struct {
 	pending  *content.Event
 	cur      *Year
 	started  bool
+
+	// Afterlife Roles and the mortal clock (see role.go).
+	role       *content.Role // nil when no Role's entry condition held at Judgment
+	rank       int
+	quests     []*questState // in the order they started
+	qp         *questPending // the quest step or crossing waiting for an answer
+	death      deathInfo
+	endSeen    bool // the End of the Three Worlds already happened for this Life or Afterlife
+	overthrown bool // the reign ended in an overthrow: the forced rebirth carries no second-death mark
 }
 
-func startAfterlife(c *content.Bundle, seed uint64, realmID string, memory int) *Afterlife {
+func startAfterlife(c *content.Bundle, seed uint64, realmID string, memory int, in afterIn) *Afterlife {
 	r := c.Afterlife.Realm(realmID)
 	co := c.Afterlife.Cosmology(r.Cosmology)
 	a := &Afterlife{
 		c: c, rng: newRand(seed), cosmo: co, realm: r, status: Running,
 		stats: map[string]int{content.StatMemory: clamp100(memory)}, used: map[string]bool{},
 		main: r.DefaultPursuit().ID,
+		role: in.role, death: in.death, endSeen: in.endSeen,
 	}
 	for _, s := range co.Stats {
 		a.stats[s.ID] = s.Start
@@ -73,6 +83,9 @@ func (a *Afterlife) Figures() []Figure { return slices.Clone(a.figures) }
 
 // Pending returns the pending event card (nil if none).
 func (a *Afterlife) Pending() *Decision {
+	if a.qp != nil {
+		return a.qp.decision
+	}
 	if a.pending == nil {
 		return nil
 	}
@@ -80,16 +93,19 @@ func (a *Afterlife) Pending() *Decision {
 }
 
 func (a *Afterlife) env() content.Env {
-	return content.Env{Year: a.year, Age: a.year, Realm: a.realm.ID, Soul: a.stats}
+	env := content.Env{Year: a.year, Age: a.year, Realm: a.realm.ID, Soul: a.stats}
+	if a.role != nil {
+		env.Role, env.Rank = a.role.ID, a.role.Ranks[a.rank].ID
+	}
+	return env
 }
 
-// Pursuits lists the Realm's Pursuits with their availability now.
+// Pursuits lists the Pursuits of the Realm and of the Soul's rank with their availability now.
 func (a *Afterlife) Pursuits() []PursuitInfo {
-	env := a.env()
-	out := make([]PursuitInfo, 0, len(a.realm.Pursuits))
-	for i := range a.realm.Pursuits {
-		p := &a.realm.Pursuits[i]
-		out = append(out, PursuitInfo{ID: p.ID, Name: p.Name, Available: p.Available(env)})
+	all := a.allPursuits()
+	out := make([]PursuitInfo, 0, len(all))
+	for _, p := range all {
+		out = append(out, PursuitInfo{ID: p.ID, Name: p.Name, Available: a.available(p)})
 	}
 	return out
 }
@@ -131,7 +147,7 @@ const stretch = 30
 // `stretch` years have run), and returns the years run. Called while a card is pending, it returns that same card without advancing.
 func (a *Afterlife) Advance() []Year {
 	switch a.status {
-	case Dead, AtGate:
+	case Dead, AtGate, Abiding:
 		return nil
 	case Deciding:
 		return []Year{*a.cur}
@@ -147,6 +163,9 @@ func (a *Afterlife) Advance() []Year {
 func (a *Afterlife) Choose(choiceID string) ([]Entry, error) {
 	if a.status != Deciding {
 		return nil, fmt.Errorf("no pending decision card (status %s)", a.status)
+	}
+	if a.qp != nil {
+		return a.chooseQuest(choiceID)
 	}
 	var ch *content.Choice
 	for i := range a.pending.Choices {
@@ -167,7 +186,7 @@ func (a *Afterlife) Choose(choiceID string) ([]Entry, error) {
 // the Afterlife): it is simulated through that year and the change applies from the next one. A travel
 // or Gate Pursuit only works as the main one.
 func (a *Afterlife) SetPursuit(year int, main, second string) error {
-	if a.status == Dead || a.status == AtGate {
+	if a.over() {
 		return fmt.Errorf("the Afterlife has moved on")
 	}
 	if year < a.year {
@@ -177,25 +196,27 @@ func (a *Afterlife) SetPursuit(year int, main, second string) error {
 		a.step()
 	}
 	switch {
-	case a.status == Dead || a.status == AtGate:
+	case a.over():
 		return fmt.Errorf("the Afterlife moved on before year %d", year)
 	case a.status == Deciding && a.year < year:
 		return fmt.Errorf("a decision card at year %d must be answered first", a.year)
 	}
-	env := a.env()
-	pm := a.realm.Pursuit(main)
-	if pm == nil || !pm.Available(env) {
+	pm := a.pursuit(main)
+	if pm == nil || !a.available(pm) {
 		return fmt.Errorf("Pursuit %q is not available", main)
 	}
 	if second != "" {
-		ps := a.realm.Pursuit(second)
-		if ps == nil || !ps.Available(env) || second == main || ps.To != "" || ps.Gate {
+		ps := a.pursuit(second)
+		if ps == nil || !a.available(ps) || second == main || ps.To != "" || ps.Gate || ps.Abide {
 			return fmt.Errorf("Pursuit %q is not available as the secondary", second)
 		}
 	}
 	a.main, a.second = main, second
 	return nil
 }
+
+// over reports whether the Afterlife has ended: the second death, an overthrow, the Rebirth Gate or Abiding.
+func (a *Afterlife) over() bool { return a.status == Dead || a.status == AtGate || a.status == Abiding }
 
 // closeGate leaves the Rebirth Gate unused: the Soul stays in the Realm.
 func (a *Afterlife) closeGate() {
@@ -215,22 +236,34 @@ func (a *Afterlife) step() Year {
 	if !a.started {
 		a.started = true
 		y.Entries = append(y.Entries, Entry{EventID: "arrival", Title: a.realm.Name, Text: a.realm.Text})
+		if a.role != nil {
+			y.Entries = append(y.Entries, Entry{EventID: "role", Title: a.role.Name, Text: a.role.Text})
+		}
+	}
+	if !a.endSeen && a.MortalYear() >= a.c.World.To { // the mortal clock reached the last timeline year
+		a.endSeen = true
+		e := a.c.Afterlife.EndOfWorlds
+		y.Entries = append(y.Entries, Entry{EventID: EndOfWorldsEvent, Title: e.Title, Text: e.AfterlifeText})
 	}
 	if a.stats[a.cosmo.Vital] <= 0 { // an event card of the year before drained the Soul
 		return a.secondDeath(y)
 	}
 
 	// A Pursuit the Soul no longer qualifies for falls back to the Realm's default.
-	env := a.env()
-	main := a.realm.Pursuit(a.main)
-	if main == nil || !main.Available(env) {
+	main := a.pursuit(a.main)
+	if main == nil || !a.available(main) {
 		main = a.realm.DefaultPursuit()
 		a.main = main.ID
 	}
-	if p := a.realm.Pursuit(a.second); a.second != "" && (p == nil || !p.Available(env) || a.second == a.main) {
+	if p := a.pursuit(a.second); a.second != "" && (p == nil || !a.available(p) || a.second == a.main) {
 		a.second = ""
 	}
 	switch {
+	case main.Abide: // Abiding on the throne: the Soul leaves the Cycle
+		a.status = Abiding
+		y.Entries = append(y.Entries, Entry{EventID: "abide", Title: a.role.Name, Text: a.role.Reign.AbideText})
+		a.seal(&y)
+		return y
 	case main.To != "": // move to another Realm of the same Cosmology
 		a.enter(main.To)
 		y.RealmID = a.realm.ID
@@ -245,11 +278,20 @@ func (a *Afterlife) step() Year {
 
 	y.Entries = append(y.Entries, a.grow(main)...)
 	if a.second != "" && a.year%2 == 0 { // the secondary Pursuit grows at half rate
-		y.Entries = append(y.Entries, a.grow(a.realm.Pursuit(a.second))...)
+		y.Entries = append(y.Entries, a.grow(a.pursuit(a.second))...)
+	}
+	a.rankYear()
+	if a.stats[a.cosmo.Vital] <= 0 {
+		y.Open = a.openPursuits()
+		return a.secondDeath(y)
+	}
+	if overthrow := a.climb(&y); overthrow {
+		a.seal(&y)
+		return y
 	}
 	y.Open = a.openPursuits()
-	if a.stats[a.cosmo.Vital] <= 0 {
-		return a.secondDeath(y)
+	if a.questCard(&y) {
+		return y
 	}
 
 	if ev := a.pickEvent(); ev != nil {

@@ -44,7 +44,9 @@ func TestSimulatedMortalityMatchesTables(t *testing.T) {
 			var under5 int
 			var sumAge, sumSq float64
 			for seed := uint64(1); seed <= n; seed++ {
-				l, err := engine.Start(c, seed, engine.Birth{Year: s.year, Territory: s.territory})
+				// Born at the start of the frozen timeline: the world is stationary, so the birth year does
+				// not change mortality, and every Life dies long before the End of the Three Worlds.
+				l, err := engine.Start(c, seed, engine.Birth{Year: w.From, Territory: s.territory})
 				if err != nil {
 					t.Fatal(err)
 				}

@@ -1,0 +1,339 @@
+package engine
+
+import (
+	"fmt"
+	"slices"
+	"strconv"
+	"strings"
+
+	"cestlavie/server/content"
+)
+
+// Abiding is the Status of an Afterlife whose Soul Abided on the throne: it left the Cycle for good.
+const Abiding Status = "abiding"
+
+// EndOfWorldsEvent is the Entry event id of the End of the Three Worlds.
+const EndOfWorldsEvent = "end_of_worlds"
+
+// Scenes a Decision can be besides an event card or a stage scene of the Soul.
+const (
+	SceneQuest    = "quest"    // a step of a quest line
+	SceneCrossing = "crossing" // a scene of the mortal world
+)
+
+// Quest states.
+const (
+	QuestActive    = "active"
+	QuestDone      = "done"
+	QuestAbandoned = "abandoned" // its crossing could not happen: the mortal world is out of reach
+)
+
+// deathInfo is what the Afterlife keeps of the Life that ended: the mortal clock starts at its death year.
+type deathInfo struct {
+	year    int
+	terr    *content.Territory
+	figures []Figure
+}
+
+// afterIn is what a Soul brings into an Afterlife.
+type afterIn struct {
+	role    *content.Role
+	death   deathInfo
+	endSeen bool
+}
+
+// questState is the persistent state of one quest. It is rebuilt by replaying the action log.
+type questState struct {
+	q     *content.Quest
+	step  string   // the step waiting to be played (while active)
+	done  []string // the steps played, in order
+	state string
+}
+
+// questPending is the quest step or crossing waiting for an answer.
+type questPending struct {
+	st       *questState
+	step     *content.QuestStep
+	crossing *content.Crossing // nil in a plain step
+	choices  []content.QuestChoice
+	decision *Decision
+}
+
+// MortalView is where and when a crossing happens: the mortal world on the mortal clock.
+type MortalView struct {
+	Year          int     `json:"year"`
+	Territory     string  `json:"territory"`
+	TerritoryName string  `json:"territory_name"`
+	PolityName    string  `json:"polity_name"`
+	Figure        *Figure `json:"figure,omitempty"` // a living Figure of the dead Life, at the age it has now
+}
+
+// RoleView is the Role the Soul holds and its rank.
+type RoleView struct {
+	ID       string   `json:"id"`
+	Name     string   `json:"name"`
+	Rank     string   `json:"rank"`
+	RankName string   `json:"rank_name"`
+	RankNo   int      `json:"rank_no"` // 1 = bottom
+	Ranks    int      `json:"ranks"`
+	Reigning bool     `json:"reigning"` // at the top of the ladder
+	Travel   []string `json:"travel"`   // the travel rights of the rank
+}
+
+// QuestLog is one line of the quest log.
+type QuestLog struct {
+	ID      string   `json:"id"`
+	Name    string   `json:"name"`
+	State   string   `json:"state"`
+	Played  []string `json:"played"`            // titles of the steps played
+	Current string   `json:"current,omitempty"` // title of the step waiting
+}
+
+// Role returns the Afterlife Role the Soul holds and its rank (nil without a Role).
+func (a *Afterlife) Role() *RoleView {
+	if a.role == nil {
+		return nil
+	}
+	k := &a.role.Ranks[a.rank]
+	return &RoleView{
+		ID: a.role.ID, Name: a.role.Name, Rank: k.ID, RankName: k.Name, RankNo: a.rank + 1,
+		Ranks: len(a.role.Ranks), Reigning: a.role.Top(a.rank), Travel: slices.Clone(k.Travel),
+	}
+}
+
+// Quests returns the quest log: every quest started, in order.
+func (a *Afterlife) Quests() []QuestLog {
+	out := make([]QuestLog, 0, len(a.quests))
+	for _, st := range a.quests {
+		l := QuestLog{ID: st.q.ID, Name: st.q.Name, State: st.state, Played: []string{}}
+		for _, id := range st.done {
+			l.Played = append(l.Played, st.q.Step(id).Title)
+		}
+		if st.state == QuestActive {
+			l.Current = st.q.Step(st.step).Title
+		}
+		out = append(out, l)
+	}
+	return out
+}
+
+// MortalYear is the year the mortal world is in: the death year plus the years spent in the Afterlife.
+func (a *Afterlife) MortalYear() int { return a.death.year + a.year }
+
+// Mortal returns where and when the mortal world is now (no Figure).
+func (a *Afterlife) Mortal() MortalView {
+	y := a.MortalYear()
+	t := a.death.terr
+	return MortalView{Year: y, Territory: t.ID, TerritoryName: t.NameVI, PolityName: t.PolityAt(y).NameVI}
+}
+
+// CanCross reports why the Soul cannot cross into the mortal world now (nil if it can): the Role's rank
+// holds no mortal travel right, or the mortal clock is past the last timeline year.
+func (a *Afterlife) CanCross() error {
+	switch {
+	case a.role == nil || !a.role.Ranks[a.rank].Can(content.TravelMortal):
+		return fmt.Errorf("the Soul holds no travel right into the mortal world")
+	case a.MortalYear() > a.c.World.To:
+		return fmt.Errorf("the mortal world is past its last year %d", a.c.World.To)
+	}
+	return nil
+}
+
+// allPursuits lists the Pursuits of the Realm followed by those of the Soul's rank.
+func (a *Afterlife) allPursuits() []*content.RealmPursuit {
+	var out []*content.RealmPursuit
+	for i := range a.realm.Pursuits {
+		out = append(out, &a.realm.Pursuits[i])
+	}
+	if a.role != nil {
+		k := &a.role.Ranks[a.rank]
+		for i := range k.Pursuits {
+			out = append(out, &k.Pursuits[i])
+		}
+	}
+	return out
+}
+
+// pursuit looks a Pursuit up among those the Soul can see (nil if unknown).
+func (a *Afterlife) pursuit(id string) *content.RealmPursuit {
+	for _, p := range a.allPursuits() {
+		if p.ID == id {
+			return p
+		}
+	}
+	return nil
+}
+
+// available reports whether the Soul can take the Pursuit now: its condition holds and, for a trip to
+// another Realm, the rank has the right to travel there.
+func (a *Afterlife) available(p *content.RealmPursuit) bool {
+	if !p.Available(a.env()) {
+		return false
+	}
+	if p.To == "" || a.role == nil {
+		return true
+	}
+	return p.To == a.role.Realm || a.role.Ranks[a.rank].Can(content.TravelCosmology)
+}
+
+// rankYear applies the growth of the rank for one year.
+func (a *Afterlife) rankYear() {
+	if a.role == nil {
+		return
+	}
+	k := &a.role.Ranks[a.rank]
+	for _, s := range sortedKeys(k.Growth) {
+		a.apply(s, k.Growth[s])
+	}
+}
+
+// climb promotes or demotes the Soul by one rank when the conditions hold, and rolls the threat to a
+// reign. It reports whether the reign ended in an overthrow (the Afterlife is then over).
+func (a *Afterlife) climb(y *Year) bool {
+	if a.role == nil {
+		return false
+	}
+	env := a.env()
+	k := &a.role.Ranks[a.rank]
+	switch {
+	case !a.role.Top(a.rank) && k.Climbs(env) && !a.role.Ranks[a.rank+1].Falls(env):
+		a.rank++
+		a.enterRank(y, "rank_up")
+		return false // a new reign is not toppled the year it starts
+	case a.rank > 0 && k.Falls(env):
+		a.rank--
+		a.enterRank(y, "rank_down")
+		return false
+	}
+	if o := &a.role.Reign.Overthrow; a.role.Top(a.rank) && o.Threatens(env) && a.rng.Float64() < o.Chance {
+		a.overthrown, a.status = true, Dead
+		y.Entries = append(y.Entries, Entry{EventID: "overthrow", Title: a.role.Name, Text: o.Text})
+		return true
+	}
+	return false
+}
+
+func (a *Afterlife) enterRank(y *Year, event string) {
+	k := &a.role.Ranks[a.rank]
+	y.Entries = append(y.Entries, Entry{EventID: event, Title: k.Name, Text: k.Text})
+	if a.role.Top(a.rank) {
+		y.Entries = append(y.Entries, Entry{EventID: "reign", Title: a.role.Name, Text: a.role.Reign.Text})
+	}
+}
+
+// forcedImprint is the mark of the forced Rebirth Gate the Afterlife ended in: the second death's, or the
+// fall of an overthrown ruler's (content-defined, possibly none).
+func (a *Afterlife) forcedImprint() string {
+	if a.overthrown {
+		return a.role.Reign.Overthrow.Imprint
+	}
+	return a.cosmo.SecondDeathImprint
+}
+
+// questCard plays the quest line for the year: it starts the first quest that opens (one at a time) and
+// raises the card of the step waiting. It reports whether a card is now pending (the year is sealed).
+func (a *Afterlife) questCard(y *Year) bool {
+	if a.role == nil {
+		return false
+	}
+	var st *questState
+	if i := slices.IndexFunc(a.quests, func(s *questState) bool { return s.state == QuestActive }); i >= 0 {
+		st = a.quests[i]
+	} else {
+		env, rank := a.env(), a.role.Ranks[a.rank].ID
+		for i := range a.role.Quests {
+			q := &a.role.Quests[i]
+			if !slices.ContainsFunc(a.quests, func(s *questState) bool { return s.q == q }) && q.Open(rank, env) {
+				st = &questState{q: q, step: q.Steps[0].ID, state: QuestActive}
+				a.quests = append(a.quests, st)
+				break
+			}
+		}
+	}
+	if st == nil {
+		return false
+	}
+	step := st.q.Step(st.step)
+	qp := &questPending{st: st, step: step, choices: step.Choices}
+	d := &Decision{EventID: "quest:" + st.q.ID + ":" + step.ID, Title: step.Title, Text: step.Text, Scene: SceneQuest}
+	if step.Crossing != "" {
+		cr := a.role.Crossing(step.Crossing)
+		if a.MortalYear() > a.c.World.To {
+			// The mortal world is gone for good: the quest can never be finished.
+			st.state = QuestAbandoned
+			y.Entries = append(y.Entries, Entry{EventID: "crossing:" + cr.ID, Title: cr.Title, Text: cr.RefusedText})
+			return false
+		}
+		if a.CanCross() != nil {
+			// The rank lost its mortal travel right (e.g. a demotion): the quest waits, still active,
+			// and resumes once the Soul is promoted back.
+			return false
+		}
+		qp.crossing, qp.choices = cr, cr.Choices
+		m := a.Mortal()
+		text := cr.Text
+		if f := a.mortalFigure(cr); f != nil {
+			m.Figure, text = f, strings.NewReplacer("{name}", f.Name, "{age}", strconv.Itoa(f.Age)).Replace(cr.FigureText)
+		}
+		text = strings.NewReplacer("{year}", strconv.Itoa(m.Year), "{territory}", m.TerritoryName, "{polity}", m.PolityName).Replace(text)
+		d = &Decision{EventID: "crossing:" + cr.ID, Title: cr.Title, Text: text, Scene: SceneCrossing, Mortal: &m}
+	}
+	for _, c := range qp.choices {
+		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label})
+	}
+	qp.decision = d
+	a.qp, a.status = qp, Deciding
+	y.Decision = d
+	a.seal(y)
+	a.cur = y
+	return true
+}
+
+// mortalFigure picks the first Figure of the dead Life, among the roles the crossing meets, that is still
+// alive on the mortal clock: it aged as many years as the Afterlife has run and survived each of them by
+// its Territory's mortality tables. The Figure returned carries the age it has now.
+func (a *Afterlife) mortalFigure(cr *content.Crossing) *Figure {
+	for _, f := range a.death.figures {
+		if !f.Alive || !slices.Contains(cr.FigureRoles, f.Role) {
+			continue
+		}
+		alive := true
+		for i := 1; i <= a.year && alive; i++ {
+			f.Age++
+			alive = a.rng.Float64() >= a.death.terr.At(a.death.year+i).Mortality.Q(f.Age)
+		}
+		if alive {
+			return &f
+		}
+	}
+	return nil
+}
+
+// chooseQuest answers the pending quest step or crossing: its effects apply and the quest moves on.
+func (a *Afterlife) chooseQuest(id string) ([]Entry, error) {
+	qp := a.qp
+	i := slices.IndexFunc(qp.choices, func(c content.QuestChoice) bool { return c.ID == id })
+	if i < 0 {
+		return nil, fmt.Errorf("choice %q does not belong to %q", id, qp.decision.EventID)
+	}
+	ch := qp.choices[i]
+	e := Entry{EventID: qp.decision.EventID, Title: qp.decision.Title, Text: ch.Text}
+	for _, s := range sortedKeys(ch.Effects) {
+		a.apply(s, ch.Effects[s])
+		e.Effects = append(e.Effects, Effect{Stat: s, Delta: ch.Effects[s]})
+	}
+	next := ch.Next
+	if qp.crossing != nil {
+		next = qp.step.Next
+	}
+	st := qp.st
+	st.done = append(st.done, qp.step.ID)
+	if next == "" {
+		st.state = QuestDone
+	} else {
+		st.step = next
+	}
+	a.qp, a.cur = nil, nil
+	a.status = Running
+	return []Entry{e}, nil
+}

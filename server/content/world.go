@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"math"
+	"slices"
 	"sort"
 	"strings"
 
@@ -94,6 +95,8 @@ type worldFile struct {
 		Name     string   `yaml:"name"`
 		NameVI   string   `yaml:"name_vi"`
 		Polities []Polity `yaml:"polities"`
+		// DefaultFaith is what "no religion" at birth means in this Territory.
+		DefaultFaith string `yaml:"default_faith"`
 	} `yaml:"territories"`
 }
 
@@ -111,9 +114,11 @@ type TerritoryYear struct {
 // Territory is a stable geographic area (modern borders) with its Polities and yearly data.
 type Territory struct {
 	ID, Name, NameVI string
-	Polities         []Polity
-	from             int
-	years            []TerritoryYear
+	// DefaultFaith is what a Life recorded as "no religion" is judged as (the Territory's folk or cultural religion).
+	DefaultFaith string
+	Polities     []Polity
+	from         int
+	years        []TerritoryYear
 }
 
 // At returns the data of a year, clamped to the covered range.
@@ -204,7 +209,10 @@ func loadWorld(files map[string][]byte, add func(file string, err error)) *World
 	declared := map[string]bool{}
 	for _, tw := range wf.Territories {
 		declared[tw.ID] = true
-		t := &Territory{ID: tw.ID, Name: tw.Name, NameVI: tw.NameVI, Polities: tw.Polities, from: wf.From}
+		t := &Territory{ID: tw.ID, Name: tw.Name, NameVI: tw.NameVI, DefaultFaith: tw.DefaultFaith, Polities: tw.Polities, from: wf.From}
+		if tw.DefaultFaith == "none" || !slices.Contains(FaithIDs, tw.DefaultFaith) {
+			add("world/world.yml", fmt.Errorf("territory %q: default_faith %q must be a Faith other than none", tw.ID, tw.DefaultFaith))
+		}
 		if _, dup := w.byID[tw.ID]; dup {
 			add("world/world.yml", fmt.Errorf("territory %q has a duplicate id", tw.ID))
 			continue

@@ -1,0 +1,33 @@
+roles:
+  - id: lint_role
+    cosmology: underworld
+    name: Vai thử
+    text: Một vai dùng để thử bộ kiểm tra.
+    realm: shadow
+    entry: realm == "shadow"
+    ranks:
+      - { id: low, name: Thấp, text: Bậc thấp., travel: [own], promote: soul.merit >= 40 }
+      - id: high
+        name: Cao
+        text: Bậc cao.
+        travel: [own, teleport]
+        pursuits:
+          - { id: lint_abide, name: An trú, abide: true }
+    reign:
+      text: Ngôi vua.
+      abide_text: Bạn đã an trú.
+      overthrow: { when: soul.merit < 50, chance: 0.3, text: Bạn bị lật đổ. }
+    quests:
+      - id: lint_quest
+        name: Nhiệm vụ thử
+        steps:
+          - id: one
+            title: Bước một
+            text: Đây là bước một.
+            choices:
+              - { id: go, label: Đi tiếp, text: Bạn đi tiếp., next: end }
+          - id: end
+            title: Bước cuối
+            text: Đây là bước cuối.
+            choices:
+              - { id: done, label: Xong, text: Bạn xong việc. }

@@ -18,6 +18,7 @@ const (
 	StageGate      Stage = "gate"      // choosing a rebirth option (or forced to take the only one)
 	StageImprint   Stage = "imprint"   // a fourth Imprint arrived: choose one to drop
 	StageDissolved Stage = "dissolved" // deliberate atheism: the Soul is gone, the only end
+	StageAbiding   Stage = "abiding"   // Abiding on a throne: the Soul left the Cycle, the other end
 )
 
 // Choice ids of the scenes between stages.
@@ -124,7 +125,7 @@ func (s *Soul) Life() *Life { return s.life }
 
 // Afterlife returns the Afterlife being played, also while its Rebirth Gate is open (nil otherwise).
 func (s *Soul) Afterlife() *Afterlife {
-	if s.stage != StageAfterlife && s.stage != StageGate {
+	if s.stage != StageAfterlife && s.stage != StageGate && s.stage != StageAbiding {
 		return nil
 	}
 	return s.after
@@ -171,12 +172,7 @@ func (s *Soul) Advance() []Year {
 		return years
 	case StageAfterlife:
 		years := s.after.Advance()
-		switch s.after.Status() {
-		case Dead:
-			s.openGate(true)
-		case AtGate:
-			s.openGate(false)
-		}
+		s.settle()
 		return years
 	}
 	return nil
@@ -264,12 +260,7 @@ func (s *Soul) SetPursuit(year int, main, second string) error {
 		return err
 	case StageAfterlife:
 		err := s.after.SetPursuit(year, main, second)
-		switch s.after.Status() {
-		case Dead:
-			s.openGate(true)
-		case AtGate:
-			s.openGate(false)
-		}
+		s.settle()
 		return err
 	}
 	return fmt.Errorf("no Pursuit to change (stage %s)", s.stage)
@@ -285,7 +276,7 @@ func (s *Soul) endLife() {
 	}
 	s.imprints = kept
 	l := s.life
-	s.verdict = Judge(s.c, l.Faith(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds())
+	s.verdict = Judge(s.c, l.Territory().ID, l.Faith(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds())
 	s.stage = StageJudgment
 }
 
@@ -298,9 +289,29 @@ func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
 		s.stage = StageDissolved
 		return []Entry{e}, nil
 	}
-	s.after = startAfterlife(s.c, mix(s.seed, s.lives-1, 2), s.verdict.Realm, s.memory)
+	in := afterIn{
+		death:   deathInfo{year: s.life.Year(), terr: s.life.Territory(), figures: s.life.Figures()},
+		endSeen: s.life.endFired,
+	}
+	if s.verdict.Role != "" {
+		in.role = s.c.Afterlife.Role(s.verdict.Role)
+	}
+	s.after = startAfterlife(s.c, mix(s.seed, s.lives-1, 2), s.verdict.Realm, s.memory, in)
 	s.stage = StageAfterlife
 	return []Entry{e}, nil
+}
+
+// settle moves the Soul on when its Afterlife has ended: a forced Gate after the second death or an overthrow,
+// a chosen Gate, or Abiding.
+func (s *Soul) settle() {
+	switch s.after.Status() {
+	case Dead:
+		s.openGate(true)
+	case AtGate:
+		s.openGate(false)
+	case Abiding:
+		s.stage = StageAbiding
+	}
 }
 
 // openGate opens the Rebirth Gate of the Realm the Afterlife ended in. A forced Gate (second death)
@@ -335,8 +346,9 @@ func (s *Soul) takeGate(id string) ([]Entry, error) {
 	s.memory = s.after.Stats()[content.StatMemory]
 	s.incoming, s.forced = nil, ""
 	if s.gate.Forced {
-		s.forced = s.after.cosmo.SecondDeathImprint
-		s.incoming = append(s.incoming, s.forced)
+		if s.forced = s.after.forcedImprint(); s.forced != "" {
+			s.incoming = append(s.incoming, s.forced)
+		}
 	}
 	for _, im := range []string{s.after.realm.Imprint, opt.Imprint} {
 		if im != "" {

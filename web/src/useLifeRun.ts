@@ -18,7 +18,7 @@ export type FeedItem =
 export type Roster = { year: number; figures: Figure[] };
 
 /** Where the Soul is in its cycle (LifeView.stage); an older server leaves it empty, which is a Life. */
-export type Stage = "life" | "judgment" | "afterlife" | "gate" | "imprint" | "dissolved";
+export type Stage = "life" | "judgment" | "afterlife" | "gate" | "imprint" | "dissolved" | "abiding";
 export const stageOf = (life: LifeView | null | undefined): Stage => (life?.stage || "life") as Stage;
 
 /** The stages whose decision is a scene answered with Choose, outside the year stream. */
@@ -130,10 +130,13 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR) {
   }, [ticking, head, queue.length, stage, lifeId, askMore, speed, msPerYear]);
 
   // The scene of the stage the Soul is in, once the years before it have been played.
+  // An Abiding Soul has left the Cycle: its last years are played, then the Soul rests.
+  const abided = stage === "abiding" && queue.length === 0 && !advance.isPending;
+
   const scene = life && SCENES.includes(stage) && queue.length === 0 && !deathScreen && !advance.isPending ? life.pending ?? null : null;
 
   return {
-    life, feed, decision, dead: deathScreen, stage, scene, paused, speed, shown, roster,
+    life, feed, decision, dead: deathScreen, abided, stage, scene, paused, speed, shown, roster,
     busy: start.isPending || advance.isPending || choose.isPending,
     pursuitBusy: setPursuit.isPending,
     error: (start.error ?? advance.error ?? choose.error ?? setPursuit.error) as Error | null,

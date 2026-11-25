@@ -84,11 +84,21 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 	if workers <= 0 {
 		workers = runtime.NumCPU()
 	}
+	// Births span the real timeline, but the simulated world runs on past its last year (the tables
+	// hold their last values): the End of the Three Worlds would cut late-born Lives short on every
+	// path alike, which only adds noise to the comparison of paths.
+	from, to := c.World.From, c.World.To
+	open := *c
+	w := *c.World
+	w.To = to + endlessWorldYears
+	open.World = &w
 	var wg sync.WaitGroup
-	for w := range workers {
+	for wk := range workers {
 		wg.Go(func() {
-			for i := w; i < cfg.Lives; i += workers {
-				res[i], errs[i] = runLife(c, cfg.Pursuit, cfg.Seed+uint64(i))
+			for i := wk; i < cfg.Lives; i += workers {
+				seed := cfg.Seed + uint64(i)
+				year := from + int(rand.New(rand.NewPCG(seed, 0xbb67ae8584caa73b)).IntN(to-from+1))
+				res[i], errs[i] = runLife(&open, cfg.Pursuit, seed, year)
 			}
 		})
 	}
@@ -101,13 +111,16 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 	return summarise(cfg, res), nil
 }
 
-func runLife(c *content.Bundle, target string, seed uint64) (life, error) {
+// endlessWorldYears pushes the simulated world's last year out of reach of any Life.
+const endlessWorldYears = 200
+
+func runLife(c *content.Bundle, target string, seed uint64, year int) (life, error) {
 	var out life
-	l, err := engine.Start(c, seed, engine.Birth{})
+	pick := rand.New(rand.NewPCG(seed, 0x6a09e667f3bcc909))
+	l, err := engine.Start(c, seed, engine.Birth{Year: year})
 	if err != nil {
 		return out, err
 	}
-	pick := rand.New(rand.NewPCG(seed, 0x6a09e667f3bcc909))
 	def := c.DefaultPursuit().ID
 	for l.Status() != engine.Dead {
 		if l.Status() == engine.Deciding {

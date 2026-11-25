@@ -72,6 +72,41 @@ message Decision {
   string title = 2;
   string text = 3;
   repeated ChoiceOption choices = 4;
+  // "quest" for a step of a quest line, "crossing" for a scene of the mortal world; empty for an event
+  // card or a scene between stages. A crossing renders apart from the Realm scenes.
+  string scene = 5;
+  MortalView mortal = 6; // set in a crossing
+}
+
+// MortalView is where and when a crossing happens: the mortal world on the mortal clock (the death year
+// plus the years spent in the Afterlife).
+message MortalView {
+  int32 year = 1;
+  string territory = 2;
+  string territory_name = 3; // Vietnamese display name
+  string polity_name = 4;
+  Figure figure = 5; // a Figure of the dead Life who is still alive, at the age they have now; unset if none
+}
+
+// RoleView is the Afterlife Role the Soul holds and its rank.
+message RoleView {
+  string id = 1;
+  string name = 2;
+  string rank = 3; // rank id
+  string rank_name = 4;
+  int32 rank_no = 5; // 1 = bottom of the ladder
+  int32 ranks = 6;   // rungs in the ladder
+  bool reigning = 7; // at the top of the ladder
+  repeated string travel = 8; // travel rights of the rank: own | cosmology | mortal
+}
+
+// QuestLogEntry is one line of the quest log.
+message QuestLogEntry {
+  string id = 1;
+  string name = 2;
+  string state = 3; // active | done | abandoned
+  repeated string played = 4; // titles of the steps played
+  string current = 5;         // title of the step waiting (active quests)
 }
 
 // A persistent person of a Life.
@@ -200,7 +235,7 @@ message LifeView {
   repeated Figure figures = 19;
   repeated Deed deeds = 20;
   Legacy legacy = 21; // set once the Life is dead
-  // Where the Soul is: "life" | "judgment" | "afterlife" | "gate" | "imprint" | "dissolved". In
+  // Where the Soul is: "life" | "judgment" | "afterlife" | "gate" | "imprint" | "dissolved" | "abiding". In
   // "judgment", "gate" and "imprint" the clock stops on `pending`; answer it with Choose. In
   // "afterlife" the years of Advance carry realm_stats and pursuits are the Realm's.
   string stage = 22;
@@ -212,6 +247,8 @@ message LifeView {
   ImprintView arriving_imprint = 28; // the fourth Imprint, awaiting the drop-one choice
   int32 lives_lived = 29; // Lives started so far, the current one included
   int32 memory = 30;      // the shared past-life memory the Soul carries
+  RoleView role = 31;               // the Afterlife Role held, set in the afterlife and gate stages when there is one
+  repeated QuestLogEntry quests = 32; // the quest log of the Afterlife
 }
 
 message CreateGuestSoulRequest {}

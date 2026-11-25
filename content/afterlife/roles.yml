@@ -1,0 +1,103 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# SAMPLE Afterlife Role for phase 4c: one ladder of three ranks in the sample Cosmology and one quest line
+# with a mortal-world crossing. The real Roles are phase 4b.
+#
+# A Soul takes up a Role at Judgment when `entry` holds (it sees the Faith, Devotion, Deeds, age and the
+# Realm chosen). Every year the rank's `promote` / `demote` conditions are checked; the top rank has no
+# `promote` and is a reign. `travel` lists the rights of a rank: own (the Role's Realm), cosmology (the other
+# Realms of the Cosmology) and mortal (crossings into the mortal world). A reign ends by the Rebirth Gate,
+# by an Abide Pursuit of the top rank, or by overthrow (a forced Rebirth Gate).
+roles:
+  - id: underworld_service
+    cosmology: underworld
+    name: Quan trường cõi âm
+    text: "Bạn không còn lang thang vô định nữa: cõi âm đã ghi tên bạn vào sổ của những người phục dịch."
+    realm: shadow
+    entry: realm == "shadow"
+    ranks:
+      - id: ghost
+        name: Cô hồn
+        text: Bạn là một hồn ma vô chủ, đi lại trong sương mù mà chưa ai gọi tên.
+        travel: [own, cosmology]
+        growth: { merit: 1 }
+        promote: soul.merit >= 40
+      - id: clerk
+        name: Âm sai
+        text: Bạn nhận một tấm thẻ đen và trở thành âm sai, chạy việc cho cõi âm.
+        travel: [own, cosmology, mortal]
+        growth: { merit: 1 }
+        promote: soul.merit >= 75 && soul.essence >= 50
+        demote: soul.essence < 30
+      - id: yama
+        name: Diêm Vương
+        text: Cõi âm cúi đầu trước bạn, và ngai vàng đã có chủ.
+        travel: [own, cosmology, mortal]
+        pursuits:
+          - { id: reign_judge, name: Xử án cho người chết oan, growth: { merit: 2, essence: -1 } }
+          - { id: reign_feast, name: Mở tiệc cho quần thần, growth: { merit: -2, essence: 2 } }
+          - { id: reign_abide, name: An trú trên ngai, abide: true }
+    reign:
+      text: Bạn ngồi lên ngai Diêm Vương. Mọi bản án đều qua tay bạn, và những kẻ dòm ngó ngai vàng cũng bắt đầu rình rập.
+      abide_text: Bạn ở lại trên ngai, và cõi âm chưa từng đổi chủ. Bạn đã rời khỏi vòng luân hồi.
+      overthrow:
+        when: soul.merit < 50
+        chance: 0.3
+        text: Những kẻ dưới quyền kéo bạn khỏi ngai. Cửa luân hồi cuốn bạn đi, không cho bạn quay đầu.
+        imprint: scar
+    quests:
+      - id: fetch_dying
+        name: Đón hồn người sắp mất
+        ranks: [clerk]
+        steps:
+          - id: summons
+            title: Lệnh triệu hồn
+            text: Sổ sinh tử ghi tên một người sắp mất ở dương gian. Bạn được giao đến đón hồn người ấy.
+            choices:
+              - id: obey
+                label: Nhận lệnh và lên đường
+                text: Bạn cầm tấm thẻ đen, hướng về phía dương gian.
+                effects: { merit: 2 }
+                next: to_mortal
+              - id: bargain
+                label: Mặc cả xin thêm thời gian
+                text: Bạn nài nỉ mãi mới được thêm một lúc, rồi mới chịu lên đường.
+                effects: { essence: -1 }
+                next: to_mortal
+          - id: to_mortal
+            title: Qua ranh giới hai cõi
+            text: Bạn băng qua ranh giới giữa cõi âm và dương gian.
+            crossing: sickbed
+            next: report
+          - id: report
+            title: Báo lại với cõi âm
+            text: Bạn trở về, và người ta chờ bạn kể lại những gì đã thấy.
+            choices:
+              - id: honest
+                label: Kể đúng những gì bạn đã thấy
+                text: Bạn kể lại không thiếu một chi tiết, và cõi âm ghi nhận điều đó.
+                effects: { merit: 3 }
+              - id: omit
+                label: Giữ lại một vài chi tiết cho riêng mình
+                text: Bạn chỉ kể phần cần kể, và giữ phần còn lại trong lòng.
+    crossings:
+      - id: sickbed
+        title: Bên giường bệnh
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Một người sắp lìa đời, và không ai nhìn thấy bạn."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Một người sắp lìa đời, còn {name}, {age} tuổi, ngồi canh bên giường và khẽ rùng mình như cảm thấy bạn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - id: watch
+            label: Lặng lẽ đứng nhìn
+            text: Bạn đứng yên cho đến khi hơi thở cuối cùng tắt.
+          - id: whisper
+            label: Thì thầm lời an ủi
+            text: Lời thì thầm của bạn không ai nghe thấy, nhưng gương mặt người sắp mất giãn ra.
+            effects: { merit: 2 }
+
+# PLACEHOLDER outcome of the End of the Three Worlds, which falls on the last year of the timeline
+# (`to` in world/world.yml). The real outcome is designed with the World Line in phase 5b.
+end_of_worlds:
+  title: Diệt vong tam giới
+  life_text: Bầu trời rạn nứt. Dương gian, cõi âm và thiên giới cùng sụp đổ trong một khoảnh khắc, và bạn chứng kiến những giây phút cuối cùng của ba cõi.
+  afterlife_text: Một tiếng vang vọng khắp cõi âm. Dương gian đã đến ngày tận thế, và cả ba cõi cùng rung chuyển.

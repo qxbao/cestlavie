@@ -66,6 +66,8 @@ type JudgmentEnv struct {
 	Devotion int            `expr:"devotion"`
 	Deeds    map[string]int `expr:"deeds"` // count by Deed kind
 	Age      int            `expr:"age"`
+	// Realm is the Realm Judgment chose; only Role entry conditions see it.
+	Realm string `expr:"realm"`
 }
 
 // RealmPursuit is a Realm-specific Pursuit. It grows Cosmology stats every year; To moves the Soul to
@@ -79,6 +81,8 @@ type RealmPursuit struct {
 	Meets   []Meet         `yaml:"meets"`  // inhabitants and factions met, as Figures
 	To      string         `yaml:"to"`
 	Gate    bool           `yaml:"gate"`
+	// Abide leaves the Cycle for good (only a Pursuit of a top rank can: Abiding on the throne).
+	Abide bool `yaml:"abide"`
 
 	program *vm.Program
 }
@@ -153,6 +157,8 @@ type Afterlife struct {
 	Realms      []*Realm
 	Imprints    []*Imprint
 	Judgments   []*Judgment
+	Roles       []*Role
+	EndOfWorlds EndOfWorlds
 }
 
 // afterFile is the shape of one content/afterlife/*.yml file; every key is optional.
@@ -163,6 +169,8 @@ type afterFile struct {
 	Realms      []*Realm     `yaml:"realms"`
 	Imprints    []*Imprint   `yaml:"imprints"`
 	Judgment    []*Judgment  `yaml:"judgment"`
+	Roles       []*Role      `yaml:"roles"`
+	EndOfWorlds *EndOfWorlds `yaml:"end_of_worlds"`
 }
 
 // Cosmology looks a Cosmology up by id (nil if unknown).
@@ -286,7 +294,7 @@ func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, er
 		return
 	}
 	file := map[any]string{} // where each item came from, for error messages
-	hasMemory, hasTexts := false, false
+	hasMemory, hasTexts, hasEnd := false, false, false
 	for _, name := range names {
 		var f afterFile
 		if err := decode(files[name], &f); err != nil {
@@ -311,6 +319,12 @@ func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, er
 		for _, j := range f.Judgment {
 			a.Judgments, file[j] = append(a.Judgments, j), name
 		}
+		for _, r := range f.Roles {
+			a.Roles, file[r] = append(a.Roles, r), name
+		}
+		if f.EndOfWorlds != nil {
+			a.EndOfWorlds, hasEnd = *f.EndOfWorlds, true
+		}
 	}
 	if !hasMemory || a.Memory.Name == "" {
 		add("afterlife/", errors.New("memory.name is required (the shared past-life memory stat)"))
@@ -327,6 +341,12 @@ func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, er
 	}
 	for _, r := range a.Realms {
 		b.checkRealm(a, r, func(err error) { add(file[r], err) })
+	}
+	if e := a.EndOfWorlds; !hasEnd || e.Title == "" || e.LifeText == "" || e.AfterlifeText == "" {
+		add("afterlife/", errors.New("end_of_worlds: title, life_text and afterlife_text must be given"))
+	}
+	for _, r := range a.Roles {
+		b.checkRole(a, r, func(err error) { add(file[r], err) })
 	}
 	covered := map[string]bool{}
 	for _, j := range a.Judgments {
@@ -402,6 +422,41 @@ func (b *Bundle) checkCosmology(a *Afterlife, c *Cosmology, bad func(error)) {
 	f("has no Realm")
 }
 
+// checkPursuit validates what every Realm Pursuit has in common (those of a Realm and those of a rank);
+// from is the Realm a travel Pursuit starts in ("" for a rank Pursuit, which can start anywhere).
+func checkPursuit(a *Afterlife, p *RealmPursuit, cosmo *Cosmology, from string, pf func(string, ...any)) {
+	if p.When != "" {
+		prog, err := expr.Compile(p.When, expr.Env(Env{}), expr.AsBool())
+		if err != nil {
+			pf("when expression %q is invalid: %v", p.When, err)
+		}
+		p.program = prog
+	}
+	if cosmo != nil {
+		for s := range p.Growth {
+			if !slices.Contains(cosmo.StatIDs(), s) {
+				pf("growth: unknown stat %q", s)
+			}
+		}
+	}
+	if p.To != "" {
+		if p.Gate || p.Abide {
+			pf("cannot both travel and open the Gate or Abide")
+		}
+		if to := a.Realm(p.To); to == nil || (cosmo != nil && to.Cosmology != cosmo.ID) || to.ID == from {
+			pf("travel to %q must lead to another Realm of the same Cosmology", p.To)
+		}
+	}
+	if p.Gate && p.Abide {
+		pf("cannot both open the Gate and Abide")
+	}
+	for _, m := range p.Meets {
+		if !slices.Contains(addableRoles, m.Role) || m.Chance < 0 || m.Chance > 1 {
+			pf("meets: role %q or chance %v is invalid", m.Role, m.Chance)
+		}
+	}
+}
+
 func (b *Bundle) checkRealm(a *Afterlife, r *Realm, bad func(error)) {
 	f := func(format string, args ...any) {
 		bad(fmt.Errorf("realm %q: "+format, append([]any{r.ID}, args...)...))
@@ -436,33 +491,10 @@ func (b *Bundle) checkRealm(a *Afterlife, r *Realm, bad func(error)) {
 				pf("the default Pursuit must be always available and neither travel nor open the Gate")
 			}
 		}
-		if p.When != "" {
-			prog, err := expr.Compile(p.When, expr.Env(Env{}), expr.AsBool())
-			if err != nil {
-				pf("when expression %q is invalid: %v", p.When, err)
-			}
-			p.program = prog
+		if p.Abide {
+			pf("only a Pursuit of a top rank can Abide")
 		}
-		if cosmo != nil {
-			for s := range p.Growth {
-				if !slices.Contains(cosmo.StatIDs(), s) {
-					pf("growth: unknown stat %q", s)
-				}
-			}
-		}
-		if p.To != "" {
-			if p.Gate {
-				pf("cannot both travel and open the Gate")
-			}
-			if to := a.Realm(p.To); to == nil || to.Cosmology != r.Cosmology || to.ID == r.ID {
-				pf("travel to %q must lead to another Realm of the same Cosmology", p.To)
-			}
-		}
-		for _, m := range p.Meets {
-			if !slices.Contains(addableRoles, m.Role) || m.Chance < 0 || m.Chance > 1 {
-				pf("meets: role %q or chance %v is invalid", m.Role, m.Chance)
-			}
-		}
+		checkPursuit(a, p, cosmo, r.ID, pf)
 	}
 	if defaults != 1 {
 		f("exactly one Pursuit must be the default, found %d", defaults)

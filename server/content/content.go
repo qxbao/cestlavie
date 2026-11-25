@@ -76,6 +76,8 @@ type Env struct {
 	Faith      string         `expr:"faith"`
 	Realm      string         `expr:"realm"` // the Realm of the Afterlife ("" in a Life)
 	Soul       map[string]int `expr:"soul"`  // Cosmology stats by id, in the Afterlife
+	Role       string         `expr:"role"`  // the Afterlife Role held ("" if none)
+	Rank       string         `expr:"rank"`  // the rank id in that Role
 }
 
 // Life is the shared configuration of a Life (life.yml).

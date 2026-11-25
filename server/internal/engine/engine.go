@@ -103,6 +103,10 @@ type Decision struct {
 	Title   string         `json:"title"`
 	Text    string         `json:"text"`
 	Choices []ChoiceOption `json:"choices"`
+	// Scene marks a quest step or a mortal-world crossing (empty for an event card or a stage scene);
+	// Mortal says where and when a crossing happens.
+	Scene  string      `json:"scene,omitempty"`
+	Mortal *MortalView `json:"mortal,omitempty"`
 }
 
 // Year is the result of simulating one year.
@@ -147,6 +151,7 @@ type Life struct {
 	queue     []string
 	pending   *content.Event
 	started   bool // whether the birth year (age 0) has been emitted
+	endFired  bool // the End of the Three Worlds already happened during this Life
 	cur       *Year
 }
 
@@ -307,6 +312,15 @@ func (l *Life) step() Year {
 		l.started = true
 		l.figDirty = true // the first year carries the starting roster
 		y.Entries = append(y.Entries, Entry{EventID: "birth", Text: l.c.Life.BirthText})
+	}
+	if !l.endFired && l.year >= l.c.World.To { // a Life alive in the last timeline year meets the End
+		l.endFired = true
+		e := l.c.Afterlife.EndOfWorlds
+		y.Entries = append(y.Entries, Entry{EventID: EndOfWorldsEvent, Title: e.Title, Text: e.LifeText})
+		// The mortal timeline stops here: the Life ends in this year and the Soul goes on to Judgment.
+		l.status = Dead
+		l.seal(&y)
+		return y
 	}
 
 	// Mortality: the Territory–year table at this age, scaled by the individual hazard modifier

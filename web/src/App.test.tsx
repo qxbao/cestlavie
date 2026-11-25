@@ -25,6 +25,14 @@ const shadow = {
     { id: "merit", name: "Công đức", value: 30 },
   ],
 };
+const role = { id: "underworld_service", name: "Quan trường cõi âm", rank: "clerk", rankName: "Âm sai", rankNo: 2, ranks: 3, reigning: false, travel: ["own", "cosmology", "mortal"] };
+const quests = [{ id: "fetch_dying", name: "Đón hồn người sắp mất", state: "active", played: ["Lệnh triệu hồn"], current: "Qua ranh giới hai cõi" }];
+const crossingCard = {
+  eventId: "crossing:sickbed", title: "Bên giường bệnh", scene: "crossing",
+  text: "Bạn đứng giữa dương gian vào năm 1921, ở Vương quốc Anh.",
+  mortal: { year: 1921, territory: "uk", territoryName: "Vương quốc Anh", polityName: "Vương quốc Liên hiệp Anh và Bắc Ireland", figure: { id: 3, name: "Hà", role: "child", age: 12, alive: true, attachment: 70, loyalty: 80 } },
+  choices: [{ id: "watch", label: "Lặng lẽ đứng nhìn", risk: "" }],
+};
 const mother = { id: 1, name: "Lan", role: "mother", age: 25, alive: true, attachment: 80, loyalty: 80 };
 const legacy = { wealth: 40, power: 10, longevity: 5, happiness: 55, lineage: 0, historicalMark: 12 };
 const view = (decisionNo: number, year: number, age: number, extra: object = {}) => ({
@@ -85,8 +93,13 @@ const fake = {
         };
       case "afterlife":
         return {
-          life: view(2, 2, 2, { stage: "afterlife", realm: shadow, pursuits: realmPursuits, pursuitMain: "shadow_wander", figures: [] }),
-          years: [ay(1, { entries: [{ text: "Sương mù phủ kín mọi lối đi." }] }), ay(2)],
+          life: view(2, 2, 2, { stage: "afterlife", realm: shadow, role, quests, pursuits: realmPursuits, pursuitMain: "shadow_wander", figures: [] }),
+          years: [ay(1, { entries: [{ text: "Sương mù phủ kín mọi lối đi." }] }), ay(2, { decision: crossingCard })],
+        };
+      case "crossed":
+        return {
+          life: fake.last,
+          years: [ay(3, { entries: [{ text: "Bạn trở về cõi âm." }] })],
         };
       case "life2":
         return {
@@ -99,7 +112,7 @@ const fake = {
   },
   setPursuit: async (req: { atYear: number; main: string }) => {
     fake.pursuitCalls.push(req);
-    if (fake.phase === "afterlife") {
+    if (fake.phase === "crossed") {
       fake.phase = "gate";
       fake.last = view(3, 3, 3, {
         stage: "gate", realm: shadow, pursuits: realmPursuits, pursuitMain: "shadow_gate", pending: gateScene,
@@ -116,6 +129,10 @@ const fake = {
         fake.phase = "dead";
         fake.last = view(2, 1903, 3);
         return { life: fake.last, outcome: [{ text: "Bạn đi học.", explanation: "Vì học lực vững vàng." }] };
+      case "afterlife": // the crossing card is answered
+        fake.phase = "crossed";
+        fake.last = view(4, 2, 2, { stage: "afterlife", realm: shadow, role, quests, pursuits: realmPursuits, pursuitMain: "shadow_wander", figures: [] });
+        return { life: fake.last, outcome: [{ text: "Bạn đứng yên cho đến khi hơi thở cuối cùng tắt." }] };
       case "dead":
         fake.phase = "afterlife";
         fake.last = view(3, 0, 0, { stage: "afterlife", realm: shadow, pursuits: realmPursuits, pursuitMain: "shadow_wander", figures: [] });
@@ -179,13 +196,24 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(await screen.findByText("Sương mù phủ kín mọi lối đi.")).toBeTruthy();
   expect(screen.getByText("Hồn lực")).toBeTruthy();
   expect(screen.getByText("Cõi Âm · Năm thứ 1")).toBeTruthy();
+
+  // The Role, its rank and the quest log show beside the clock; the mortal-world crossing is a scene of
+  // its own, apart from the Realm: it carries the mortal year, the Territory and the living Figure.
+  const crossing = await screen.findByRole("region", { name: "Cảnh dương gian" });
+  expect(screen.getByRole("region", { name: "Vai trò" }).textContent).toContain("Âm sai (2/3)");
+  expect(screen.getByRole("region", { name: "Nhật ký nhiệm vụ" }).textContent).toContain("Qua ranh giới hai cõi");
+  expect(crossing.textContent).toContain("Năm 1921 · Vương quốc Anh");
+  expect(crossing.textContent).toContain("Hà (Con, 12 tuổi)");
+  expect(screen.queryByRole("region", { name: "Thẻ quyết định" })).toBeNull();
+  fireEvent.click(screen.getByText("Lặng lẽ đứng nhìn"));
+  expect(await screen.findByText("Bạn trở về cõi âm.")).toBeTruthy();
   expect(screen.getAllByRole("option", { name: "Lang thang trong sương" }).length).toBeGreaterThan(0);
   expect(screen.queryByLabelText("Phụ")).toBeNull(); // Realm Pursuits that travel or open the Gate are main only
   fireEvent.change(screen.getByLabelText("Chính"), { target: { value: "shadow_gate" } });
 
   // The Rebirth Gate lists its options with their costs.
   const gate = await screen.findByRole("region", { name: "Cửa luân hồi" });
-  expect(fake.pursuitCalls[1]).toEqual(expect.objectContaining({ main: "shadow_gate", atYear: 1 }));
+  expect(fake.pursuitCalls[1]).toEqual(expect.objectContaining({ main: "shadow_gate", atYear: 3 }));
   expect(gate.textContent).toContain("Cái giá là một tuổi thơ lam lũ.");
   expect(gate.textContent).toContain("Cái giá là một khởi đầu không có chút của cải nào.");
   fireEvent.click(screen.getByText(town.label));
@@ -197,6 +225,6 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
 
   // The next Life starts, carrying the Imprints.
   expect(await screen.findByText("Bạn chào đời lần nữa.")).toBeTruthy();
-  expect(fake.chosen).toEqual(["a", "continue", "industrial_town", "scar"]);
+  expect(fake.chosen).toEqual(["a", "continue", "watch", "industrial_town", "scar"]);
   expect(screen.getByRole("region", { name: "Dấu ấn" }).textContent).toContain("Hồn vỡ");
 }, 20_000);

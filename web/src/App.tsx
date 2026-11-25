@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { Api } from "./api";
-import type { Decision, Figure, ImprintView, Legacy, LifeView, Stats, Year } from "./gen/cestlavie/v1/life_pb";
+import type { Decision, Figure, ImprintView, Legacy, LifeView, MortalView, Stats, Year } from "./gen/cestlavie/v1/life_pb";
 import { label, vi } from "./i18n";
 import { SPEEDS, stageOf, useLifeRun, type FeedItem, type Roster } from "./useLifeRun";
 
@@ -198,6 +198,63 @@ function Scene({ scene, life, busy, onChoose }: {
   );
 }
 
+/** The Afterlife Role the Soul holds and its rank on the ladder. */
+function RolePanel({ life }: { life: LifeView }) {
+  const role = life.role;
+  if (!role) return null;
+  return (
+    <section aria-label={vi.afterlife.roleTitle} className="space-y-1">
+      <h2 className="font-semibold">{vi.afterlife.roleTitle}</h2>
+      <p className="text-sm">
+        <span className="font-medium">{role.name}</span>
+        <span className="block text-stone-400">
+          {vi.afterlife.rank} {role.rankName} ({role.rankNo}/{role.ranks})
+          {role.reigning && <span className="ml-2 rounded bg-violet-900 px-1.5 py-0.5 text-xs text-violet-200">{vi.afterlife.reigning}</span>}
+        </span>
+      </p>
+    </section>
+  );
+}
+
+/** The quest log: every quest started, with its state and the step waiting. */
+function QuestLog({ life }: { life: LifeView }) {
+  const quests = life.quests ?? [];
+  if (quests.length === 0) return null;
+  return (
+    <section aria-label={vi.afterlife.questsTitle} className="space-y-1">
+      <h2 className="font-semibold">{vi.afterlife.questsTitle}</h2>
+      <ul className="space-y-1 text-sm">
+        {quests.map((q) => (
+          <li key={q.id}>
+            <span className="font-medium">{q.name}</span>{" "}
+            <span className="text-xs text-stone-400">({label(vi.afterlife.questStates, q.state)})</span>
+            <ol className="ml-4 list-decimal text-xs text-stone-400">
+              {q.played.map((p, i) => (
+                <li key={i}>{p}</li>
+              ))}
+              {q.current && <li className="text-violet-300">{q.current}</li>}
+            </ol>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** Where and when a crossing happens: the mortal world on the mortal clock, apart from the Realm. */
+function MortalPlace({ m }: { m: MortalView }) {
+  return (
+    <p className="text-sm text-sky-300">
+      {vi.afterlife.crossingYear} {m.year} · {m.territoryName} · {m.polityName}
+      {m.figure && (
+        <span className="ml-2 text-sky-200">
+          {m.figure.name} ({label(vi.roles, m.figure.role)}, {m.figure.age} {vi.figures.age})
+        </span>
+      )}
+    </p>
+  );
+}
+
 function SkillBars({ skills }: { skills: Record<string, number> }) {
   return (
     <section aria-label={vi.skillsTitle} className="space-y-1">
@@ -265,6 +322,46 @@ function LegacyPanel({ legacy }: { legacy: Legacy }) {
   );
 }
 
+/** An event card, a quest step or a crossing: a crossing is drawn apart from the Realm scenes. */
+function DecisionCard({ decision, busy, onChoose }: { decision: Decision; busy: boolean; onChoose: (id: string) => void }) {
+  const crossing = decision.scene === "crossing";
+  const quest = decision.scene === "quest";
+  const frame = crossing
+    ? "border-sky-400 bg-sky-950"
+    : quest
+      ? "border-violet-400 bg-stone-900"
+      : "border-amber-500 bg-stone-900";
+  const button = crossing ? "bg-sky-300" : quest ? "bg-violet-300" : "bg-amber-500";
+  const aria = crossing ? vi.afterlife.crossingScene : quest ? vi.afterlife.questScene : "Thẻ quyết định";
+  return (
+    <section aria-label={aria} className={`rounded border p-4 ${frame}`}>
+      {(crossing || quest) && (
+        <p className="text-xs uppercase tracking-wide text-stone-400">{aria}</p>
+      )}
+      <h2 className="text-lg font-semibold">{decision.title}</h2>
+      {decision.mortal && <MortalPlace m={decision.mortal} />}
+      <p className="mt-1 text-stone-300">{decision.text}</p>
+      <div className="mt-3 flex flex-wrap gap-2">
+        {decision.choices.map((c) => (
+          <button
+            key={c.id}
+            disabled={busy}
+            className={`rounded px-4 py-2 text-left font-medium text-stone-900 disabled:opacity-50 ${button}`}
+            onClick={() => onChoose(c.id)}
+          >
+            {c.label}
+            {c.risk && (
+              <span className={`ml-2 rounded px-2 py-0.5 text-xs font-normal ${RISK_STYLE[c.risk] ?? ""}`}>
+                {label(vi.risk, c.risk)}
+              </span>
+            )}
+          </button>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
   const run = useLifeRun(api, msPerYear);
   const endRef = useRef<HTMLLIElement>(null);
@@ -298,6 +395,18 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
     );
   }
 
+  if (run.abided) {
+    return (
+      <main className="mx-auto max-w-xl p-8 text-center" aria-label={vi.afterlife.abidedTitle}>
+        <h1 className="text-3xl font-semibold">{vi.afterlife.abidedTitle}</h1>
+        <p className="mt-4 text-stone-300">{vi.afterlife.abidedText}</p>
+        <button className="mt-8 rounded bg-amber-500 px-6 py-2 font-medium text-stone-900" onClick={run.start}>
+          {vi.afterlife.newSoul}
+        </button>
+      </main>
+    );
+  }
+
   if (run.dead) {
     const last = run.life;
     return (
@@ -322,7 +431,7 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
 
   const now: Year | null = run.shown;
   const life = run.life;
-  const inAfterlife = run.stage === "afterlife" || (run.stage === "gate" && !!life.realm);
+  const inAfterlife = run.stage === "afterlife" || ((run.stage === "gate" || run.stage === "abiding") && !!life.realm);
   const year = now?.year ?? (inAfterlife ? 0 : life.birthYear);
   const age = now?.age ?? 0;
   return (
@@ -360,32 +469,14 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
         <aside className="w-full shrink-0 space-y-4 overflow-y-auto md:w-72">
           <PursuitPicker life={life} open={now?.openPursuits ?? []} busy={run.pursuitBusy} onChange={run.setPursuit} />
           {!inAfterlife && <SkillBars skills={now?.skills ?? life.skills ?? {}} />}
+          {inAfterlife && <RolePanel life={life} />}
+          {inAfterlife && <QuestLog life={life} />}
           <FigureList roster={run.roster} year={year} />
           <ImprintList imprints={life.imprints ?? []} />
         </aside>
       </div>
       {run.scene && <Scene scene={run.scene} life={life} busy={run.busy} onChoose={run.choose} />}
-      {run.decision && (
-        <section aria-label="Thẻ quyết định" className="rounded border border-amber-500 bg-stone-900 p-4">
-          <h2 className="text-lg font-semibold">{run.decision.title}</h2>
-          <p className="mt-1 text-stone-300">{run.decision.text}</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {run.decision.choices.map((c) => (
-              <button
-                key={c.id}
-                disabled={run.busy}
-                className="rounded bg-amber-500 px-4 py-2 text-left font-medium text-stone-900 disabled:opacity-50"
-                onClick={() => run.choose(c.id)}
-              >
-                {c.label}
-                <span className={`ml-2 rounded px-2 py-0.5 text-xs font-normal ${RISK_STYLE[c.risk] ?? ""}`}>
-                  {label(vi.risk, c.risk)}
-                </span>
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
+      {run.decision && <DecisionCard decision={run.decision} busy={run.busy} onChoose={run.choose} />}
       {run.error && <p role="alert" className="text-red-400">{run.error.message}</p>}
     </main>
   );
