@@ -18,8 +18,9 @@ import (
 // world: the office (civil service / corrupt official), the market (trade / con artist) and
 // force (military / organized crime).
 //
-// Targets: the dark composite median within ±10% of the bright one, the dark spread (standard
-// deviation of the composite) at least 1.2× the bright one. The run must stay under a minute.
+// Targets (design: Life, balance rules): the dark composite median within ±10% of the bright one;
+// the dark spread (standard deviation of the composite) 1.2–2.0× the bright one; the dark P90 above
+// and the dark P10 below the bright ones; the dark path wins on wealth or power. The run must stay under a minute.
 // Dark Lives must also offer several continuations of an arrest and a good share must never be
 // caught; the decision cards must come one per 2–3 years on every path, with some in childhood.
 func TestProofPathsAreBalanced(t *testing.T) {
@@ -57,9 +58,24 @@ func TestProofPathsAreBalanced(t *testing.T) {
 			t.Errorf("%s vs %s: dark median %.1f is %.0f%% of the bright %.1f, want within ±10%%",
 				pair[1], pair[0], dark.Median, 100*ratio, bright.Median)
 		}
-		if ratio := dark.Spread() / bright.Spread(); ratio < 1.2 {
-			t.Errorf("%s vs %s: dark spread %.1f is %.2f× the bright %.1f, want at least 1.2×",
+		if ratio := dark.Spread() / bright.Spread(); ratio < 1.2 || ratio > 2.0 {
+			t.Errorf("%s vs %s: dark spread %.1f is %.2f× the bright %.1f, want 1.2–2.0×",
 				pair[1], pair[0], dark.Spread(), ratio, bright.Spread())
+		}
+		// Tails: a dark path reaches higher and falls harder.
+		if dark.P90 <= bright.P90 {
+			t.Errorf("%s vs %s: dark P90 %.1f is not above the bright P90 %.1f", pair[1], pair[0], dark.P90, bright.P90)
+		}
+		if dark.P10 >= bright.P10 {
+			t.Errorf("%s vs %s: dark P10 %.1f is not below the bright P10 %.1f", pair[1], pair[0], dark.P10, bright.P10)
+		}
+		// Axis profile: the dark path wins on wealth or power (it may lose on longevity, lineage,
+		// happiness).
+		bw, dw := reports[pair[0]].Axes["wealth"].Median, reports[pair[1]].Axes["wealth"].Median
+		bp, dp := reports[pair[0]].Axes["power"].Median, reports[pair[1]].Axes["power"].Median
+		if dw <= bw && dp <= bp {
+			t.Errorf("%s vs %s: dark wins neither wealth (%.0f vs %.0f) nor power (%.0f vs %.0f)",
+				pair[1], pair[0], dw, bw, dp, bp)
 		}
 	}
 

@@ -29,7 +29,7 @@
         - weight: 1.4
           bad: true
           text: Một người từng gặp thật nhận ra bạn.
-          effects: { wealth: -3, renown: -6, heat: 24 }
+          effects: { wealth: -8, renown: -6, heat: 24, happiness: -3 }
           deeds: [fraud]
           odds:
             - { when: "heat >= 35", mult: 1.8, why: tên bạn đã được loan đi khắp nơi }
@@ -97,7 +97,7 @@
         - weight: 1.4
           bad: true
           text: Nạn nhân tố cáo trước khi bạn kịp trốn.
-          effects: { wealth: -12, renown: -9, heat: 30 }
+          effects: { wealth: -22, renown: -9, heat: 30, relations: -6, health: -8 }
           deeds: [fraud]
           odds:
             - { when: "gdp >= 15", mult: 1.5, why: cơ quan quản lý theo dõi các quỹ rất sát }
@@ -113,7 +113,7 @@
         - weight: 1.4
           bad: true
           text: Dòng tiền vỡ, và bạn bị nhiều người truy đòi.
-          effects: { wealth: -10, renown: -6, heat: 24 }
+          effects: { wealth: -18, renown: -6, heat: 24, relations: -4 }
           deeds: [fraud]
           then: arrest
     - id: stop
@@ -239,7 +239,7 @@
         - weight: 2
           bad: true
           text: Đồng bọn phát hiện và quay sang tố bạn.
-          effects: { wealth: -5, heat: 22, renown: -5 }
+          effects: { wealth: -12, heat: 22, renown: -5, relations: -3 }
           figures:
             - { role: enemy, attachment: 10, loyalty: 0 }
           then: arrest
@@ -264,8 +264,8 @@
             - { when: "skills.deception >= 40", mult: 1.6, why: bạn dựng nên màn kịch hoàn hảo }
         - weight: 2
           bad: true
-          text: Mọi thứ sụp đổ cùng một lúc, và bạn mất gần hết.
-          effects: { wealth: -45, power: -12, renown: -8, heat: 25 }
+          text: Mọi thứ sụp đổ cùng một lúc. Bạn mất gần hết, và những người bị lừa tìm đến tận nhà trút giận.
+          effects: { wealth: -45, power: -12, renown: -8, heat: 25, health: -18, relations: -8 }
           deeds: [fraud]
           then: arrest
     - id: safe
