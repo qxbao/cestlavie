@@ -1,0 +1,50 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "bint hook codex",
+            "timeout": 10,
+            "type": "command"
+          }
+        ],
+        "matcher": "apply_patch|Bash|shell|exec_command|local_shell|mcp__bint__.*"
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "command": "bint hook codex",
+            "timeout": 10,
+            "type": "command"
+          }
+        ],
+        "matcher": "apply_patch|Bash|shell|exec_command|local_shell"
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "command": "bint hook codex",
+            "timeout": 3,
+            "type": "command"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "command": "bint hook codex",
+            "timeout": 10,
+            "type": "command"
+          }
+        ]
+      }
+    ]
+  }
+}
