@@ -1,0 +1,62 @@
+# yaml-language-server: $schema=schema/scene_vocab.schema.json
+# The vocabulary of scene descriptors (phase 8a). Cards may carry `scene: [market, night, fire]`; every tag
+# must be listed under `tags`. Untagged cards get a scene inferred from the Territory and year (`settings`),
+# the Pursuits (`pursuit_props`) and a deterministic draw (`draw`). The web draws each name from its atlas.
+tags:
+  setting: [village, city, stilt_house, western_street, market]
+  era: [old, modern]
+  time: [day, night]
+  season: [spring, summer, autumn, winter]
+  weather: [clear, rain, fog, snow]
+  prop: [desk, market_stall, rifle, gambling_table, altar, hearth]
+  overlay: [fire, flood, famine]
+
+# Pools the deterministic draw picks from (a repeated name is weighted); every name must be a tag of its group.
+draw:
+  time: [day, day, night]
+  season: [spring, summer, autumn, winter]
+  weather: [clear, clear, clear, rain, fog]
+
+# The setting of each Territory by year: the last entry whose `from` is not after the year applies.
+settings:
+  vietnam_north:
+    - { from: 1850, setting: village, era: old }
+    - { from: 1884, setting: city, era: old }
+    - { from: 1955, setting: city, era: modern }
+  vietnam_north_central:
+    - { from: 1850, setting: village, era: old }
+    - { from: 1955, setting: village, era: modern }
+  vietnam_south_central:
+    - { from: 1850, setting: village, era: old }
+    - { from: 1955, setting: city, era: modern }
+  vietnam_south:
+    - { from: 1850, setting: stilt_house, era: old }
+    - { from: 1955, setting: stilt_house, era: modern }
+    - { from: 1990, setting: city, era: modern }
+  china:
+    - { from: 1850, setting: village, era: old }
+    - { from: 1949, setting: city, era: modern }
+  india:
+    - { from: 1850, setting: village, era: old }
+    - { from: 1947, setting: city, era: modern }
+  russia:
+    - { from: 1850, setting: village, era: old }
+    - { from: 1917, setting: city, era: modern }
+  uk:
+    - { from: 1850, setting: western_street, era: old }
+    - { from: 1945, setting: western_street, era: modern }
+  usa:
+    - { from: 1850, setting: western_street, era: old }
+    - { from: 1945, setting: western_street, era: modern }
+
+# The prop a Pursuit puts in the scene (a Pursuit not listed adds none).
+pursuit_props:
+  study: desk
+  civil: desk
+  trade: market_stall
+  gang: gambling_table
+  con: gambling_table
+  corrupt: gambling_table
+  military: rifle
+  faith: altar
+  family: hearth

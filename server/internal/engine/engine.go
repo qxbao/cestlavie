@@ -105,8 +105,9 @@ type Decision struct {
 	Choices []ChoiceOption `json:"choices"`
 	// Scene marks a quest step or a mortal-world crossing (empty for an event card or a stage scene);
 	// Mortal says where and when a crossing happens.
-	Scene  string      `json:"scene,omitempty"`
-	Mortal *MortalView `json:"mortal,omitempty"`
+	Scene   string      `json:"scene,omitempty"`
+	Mortal  *MortalView `json:"mortal,omitempty"`
+	Picture *Picture    `json:"scene_picture,omitempty"` // the scene drawn on the card
 }
 
 // Year is the result of simulating one year.
@@ -124,11 +125,13 @@ type Year struct {
 	// (the shared memory stat included) and RealmID the Realm the year was spent in.
 	Realm   map[string]int `json:"realm,omitempty"`
 	RealmID string         `json:"realm_id,omitempty"`
+	Picture *Picture       `json:"scene_picture,omitempty"` // the scene of the year (that of the card when there is one)
 }
 
 // Life is a running Life.
 type Life struct {
 	c         *content.Bundle
+	seed      uint64 // also mixed into the scene draw, so Lives born the same year see different skies
 	rng       *rand.Rand
 	birthYear int
 	origin    Origin
@@ -178,6 +181,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 	}
 	l := &Life{
 		c:         c,
+		seed:      seed,
 		rng:       rng,
 		birthYear: o.Year,
 		origin:    o,
@@ -368,6 +372,11 @@ func (l *Life) step() Year {
 
 // seal records the end-of-year snapshot in y.
 func (l *Life) seal(y *Year) {
+	if y.Decision != nil {
+		y.Picture = y.Decision.Picture
+	} else {
+		y.Picture = l.picture(nil)
+	}
 	y.Stats = l.stats
 	y.Skills = maps.Clone(l.skills)
 	if l.figDirty {
@@ -540,7 +549,7 @@ func riskIn(env content.Env, outs []content.Outcome) string {
 }
 
 func (l *Life) decisionOf(e *content.Event) *Decision {
-	d := &Decision{EventID: e.ID, Title: e.Title, Text: e.Text}
+	d := &Decision{EventID: e.ID, Title: e.Title, Text: e.Text, Picture: l.picture(e.Scene)}
 	for _, c := range e.Choices {
 		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: l.riskOf(c.Outcomes)})
 	}

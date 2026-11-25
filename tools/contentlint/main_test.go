@@ -62,6 +62,7 @@ func TestLint(t *testing.T) {
 		{"Figure event with an unknown role", "", "figure-bad-role", "figure role \"dragon\" cannot be added"},
 		{"outcome changes an unknown Skill", "", "effect-unknown-skill", "unknown skill \"juggling\""},
 		{"outcome records an unknown Deed", "", "outcome-unknown-deed", "unknown deed \"no_such_deed\""},
+		{"event with a scene tag outside the vocabulary", "", "scene-unknown-tag", "unknown scene tag \"no_such_tag\""},
 		{"Imprint lasts too many Lives", "", "imprint-bad-lives", "lives 5 is outside [1,3]"},
 		{"Realm of an unknown Cosmology", "", "realm-unknown-cosmology", "unknown cosmology \"nowhere\""},
 		{"Realm Pursuit travels to an unknown Realm", "", "realm-travel-unknown", "travel to \"nowhere\" must lead to another Realm of the same Cosmology"},

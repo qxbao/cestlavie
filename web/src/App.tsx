@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import type { Api } from "./api";
 import type { Decision, Figure, ImprintView, Legacy, LifeView, MortalView, Stats, Year } from "./gen/cestlavie/v1/life_pb";
 import { label, vi } from "./i18n";
+import { SceneView } from "./scene/SceneView";
 import { SPEEDS, stageOf, useLifeRun, type FeedItem, type Roster } from "./useLifeRun";
 
 type StatKey = keyof typeof vi.stats;
@@ -166,6 +167,7 @@ function Scene({ scene, life, busy, onChoose }: {
   const arriving = life.arrivingImprint;
   return (
     <section aria-label={scene.title} className="rounded border border-violet-400 bg-stone-900 p-4">
+      {scene.picture && <SceneView picture={scene.picture} className="mb-2 h-28 w-full rounded" />}
       <h2 className="text-lg font-semibold">{scene.title}</h2>
       <p className="mt-1 text-stone-300">{scene.text}</p>
       {stage === "judgment" && life.judgment && !life.judgment.dissolution && (
@@ -338,6 +340,7 @@ function DecisionCard({ decision, busy, onChoose }: { decision: Decision; busy: 
       {(crossing || quest) && (
         <p className="text-xs uppercase tracking-wide text-stone-400">{aria}</p>
       )}
+      {decision.picture && <SceneView picture={decision.picture} className="mb-2 h-28 w-full rounded" />}
       <h2 className="text-lg font-semibold">{decision.title}</h2>
       {decision.mortal && <MortalPlace m={decision.mortal} />}
       <p className="mt-1 text-stone-300">{decision.text}</p>
@@ -365,7 +368,10 @@ function DecisionCard({ decision, busy, onChoose }: { decision: Decision; busy: 
 export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
   const run = useLifeRun(api, msPerYear);
   const endRef = useRef<HTMLLIElement>(null);
-  useEffect(() => endRef.current?.scrollIntoView?.({ block: "end" }), [run.feed.length]);
+  useEffect(() => {
+    // A block body: newer browsers return a Promise from scrollIntoView, and an effect may only return a cleanup.
+    void endRef.current?.scrollIntoView?.({ block: "end" });
+  }, [run.feed.length]);
 
   if (!run.life) {
     return (
@@ -459,6 +465,7 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
         </span>
       </header>
       {inAfterlife ? <RealmStatBars life={life} values={now?.realmStats} /> : <StatBars stats={now?.stats ?? life.stats} />}
+      {now?.picture && <SceneView picture={now.picture} className="h-32 w-full shrink-0 rounded" />}
       <div className="flex min-h-0 flex-1 flex-col gap-4 md:flex-row">
         <ol className="flex-1 space-y-1 overflow-y-auto" aria-label="Dòng năm">
           {run.feed.map((item, i) => (

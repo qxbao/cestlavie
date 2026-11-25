@@ -255,7 +255,7 @@ func (a *Afterlife) questCard(y *Year) bool {
 	}
 	step := st.q.Step(st.step)
 	qp := &questPending{st: st, step: step, choices: step.Choices}
-	d := &Decision{EventID: "quest:" + st.q.ID + ":" + step.ID, Title: step.Title, Text: step.Text, Scene: SceneQuest}
+	d := &Decision{EventID: "quest:" + st.q.ID + ":" + step.ID, Title: step.Title, Text: step.Text, Scene: SceneQuest, Picture: a.picture(step.Scene)}
 	if step.Crossing != "" {
 		cr := a.role.Crossing(step.Crossing)
 		if a.MortalYear() > a.c.World.To {
@@ -276,7 +276,8 @@ func (a *Afterlife) questCard(y *Year) bool {
 			m.Figure, text = f, strings.NewReplacer("{name}", f.Name, "{age}", strconv.Itoa(f.Age)).Replace(cr.FigureText)
 		}
 		text = strings.NewReplacer("{year}", strconv.Itoa(m.Year), "{territory}", m.TerritoryName, "{polity}", m.PolityName).Replace(text)
-		d = &Decision{EventID: "crossing:" + cr.ID, Title: cr.Title, Text: text, Scene: SceneCrossing, Mortal: &m}
+		d = &Decision{EventID: "crossing:" + cr.ID, Title: cr.Title, Text: text, Scene: SceneCrossing, Mortal: &m,
+			Picture: a.crossingPicture(m, append(slices.Clone(step.Scene), cr.Scene...))}
 	}
 	for _, c := range qp.choices {
 		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label})

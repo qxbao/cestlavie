@@ -23,6 +23,8 @@ type CardMeta struct {
 	Status    string `yaml:"status"`    // draft | reviewed
 	Sensitive bool   `yaml:"sensitive"` // Vietnamese politics, religion, sex, children, genocide
 	Brief     string `yaml:"brief"`     // brief id "<territory>/<period>" (optional)
+	// Scene tags (optional) add to the scene inferred for the card; each must be in the vocabulary of scene_vocab.yml.
+	Scene []string `yaml:"scene"`
 }
 
 // Fact is one sourced historical fact of a brief.
@@ -102,6 +104,7 @@ func (b *Bundle) checkMeta(what string, m CardMeta) []error {
 	if m.Brief != "" && b.briefs[m.Brief] == nil {
 		errs = append(errs, fmt.Errorf("%s: broken reference brief=%q", what, m.Brief))
 	}
+	errs = append(errs, b.checkSceneTags(what, m.Scene)...)
 	return errs
 }
 

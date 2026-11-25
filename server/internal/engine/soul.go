@@ -193,6 +193,22 @@ func (s *Soul) AdvanceToDecision() {
 // maxAdvanceRounds bounds AdvanceToDecision (each round is one capped stretch of years).
 const maxAdvanceRounds = 200
 
+// stagePicture is the scene of a stage between a Life and the next: the Realm of the verdict at Judgment,
+// the Realm the Soul is leaving afterwards.
+func (s *Soul) stagePicture() *Picture {
+	switch {
+	case s.stage == StageJudgment && s.verdict != nil:
+		p := &Picture{Kind: PictureAfterlife, Realm: s.verdict.Realm}
+		if r := s.c.Afterlife.Realm(s.verdict.Realm); r != nil {
+			p.Depth = r.Depth
+		}
+		return p
+	case s.after != nil:
+		return s.after.picture(nil)
+	}
+	return &Picture{Kind: PictureAfterlife}
+}
+
 // Pending returns the decision to answer now: an event card, or the scene of a stage (Judgment, Rebirth
 // Gate, Imprint drop). Nil while the clock can run.
 func (s *Soul) Pending() *Decision {
@@ -207,10 +223,10 @@ func (s *Soul) Pending() *Decision {
 		if s.verdict.Dissolution {
 			title = t.DissolutionTitle
 		}
-		return &Decision{EventID: "judgment", Title: title, Text: s.verdict.Text,
+		return &Decision{EventID: "judgment", Title: title, Text: s.verdict.Text, Picture: s.stagePicture(),
 			Choices: []ChoiceOption{{ID: ChoiceContinue, Label: t.JudgmentContinue}}}
 	case StageGate:
-		d := &Decision{EventID: "gate", Title: t.GateTitle, Text: t.GateText}
+		d := &Decision{EventID: "gate", Title: t.GateTitle, Text: t.GateText, Picture: s.stagePicture()}
 		for _, o := range s.gate.Options {
 			d.Choices = append(d.Choices, ChoiceOption{ID: o.ID, Label: o.Label})
 		}
@@ -219,7 +235,7 @@ func (s *Soul) Pending() *Decision {
 		}
 		return d
 	case StageImprint:
-		d := &Decision{EventID: "imprint", Title: t.ImprintTitle, Text: t.ImprintText}
+		d := &Decision{EventID: "imprint", Title: t.ImprintTitle, Text: t.ImprintText, Picture: s.stagePicture()}
 		for _, h := range s.imprints {
 			d.Choices = append(d.Choices, ChoiceOption{ID: h.ID, Label: s.c.Afterlife.Imprint(h.ID).Name})
 		}

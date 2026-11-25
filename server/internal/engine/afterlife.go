@@ -19,6 +19,7 @@ const AtGate Status = "gate"
 // shares Advance/Choose/SetPursuit with Life; a Soul chains Lives and Afterlives (see Soul).
 type Afterlife struct {
 	c        *content.Bundle
+	seed     uint64 // mixed into the crossing scene draw
 	rng      *rand.Rand
 	cosmo    *content.Cosmology
 	realm    *content.Realm
@@ -49,7 +50,7 @@ func startAfterlife(c *content.Bundle, seed uint64, realmID string, memory int, 
 	r := c.Afterlife.Realm(realmID)
 	co := c.Afterlife.Cosmology(r.Cosmology)
 	a := &Afterlife{
-		c: c, rng: newRand(seed), cosmo: co, realm: r, status: Running,
+		c: c, seed: seed, rng: newRand(seed), cosmo: co, realm: r, status: Running,
 		stats: map[string]int{content.StatMemory: clamp100(memory)}, used: map[string]bool{},
 		main: r.DefaultPursuit().ID,
 		role: in.role, death: in.death, endSeen: in.endSeen,
@@ -318,6 +319,12 @@ func (a *Afterlife) secondDeath(y Year) Year {
 }
 
 func (a *Afterlife) seal(y *Year) {
+	// A crossing card draws the mortal world, but the year around it stays in the Realm.
+	if y.Decision != nil && y.Decision.Picture != nil && y.Decision.Scene != SceneCrossing {
+		y.Picture = y.Decision.Picture
+	} else {
+		y.Picture = a.picture(nil)
+	}
 	y.Realm = maps.Clone(a.stats)
 	if a.figDirty {
 		y.Figures = a.Figures()
@@ -444,7 +451,7 @@ func (a *Afterlife) resolve(eventID, title string, outs []content.Outcome, fromC
 }
 
 func (a *Afterlife) decisionOf(e *content.Event) *Decision {
-	d := &Decision{EventID: e.ID, Title: e.Title, Text: e.Text}
+	d := &Decision{EventID: e.ID, Title: e.Title, Text: e.Text, Picture: a.picture(e.Scene)}
 	env := a.env()
 	for _, c := range e.Choices {
 		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes)})

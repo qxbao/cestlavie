@@ -76,6 +76,39 @@ message Decision {
   // card or a scene between stages. A crossing renders apart from the Realm scenes.
   string scene = 5;
   MortalView mortal = 6; // set in a crossing
+  Picture picture = 7;   // the scene drawn on the card
+}
+
+// Picture is the scene descriptor of a year or card: names for the web to compose into a layered paper-cut
+// scene from its own part atlas. Setting, era, time, season, weather, props and overlays are tags of the scene
+// vocabulary; realm, soul.role and soul.rank are ids of the Afterlife content.
+message Picture {
+  string kind = 1; // life | afterlife | crossing
+  string setting = 2;
+  string era = 3;
+  string time = 4;
+  string season = 5;
+  string weather = 6;
+  repeated ScenePerson figures = 7; // the living Figures at their age
+  repeated string props = 8;
+  repeated string overlays = 9;
+  string realm = 10; // afterlife backdrop
+  int32 depth = 11;  // level of the Realm in its Cosmology, 0 = not layered
+  PictureSoul soul = 12;
+  bool ghostly = 13; // crossing: the mortal scene tinted ghostly, the Soul translucent
+}
+
+message ScenePerson {
+  string role = 1;
+  int32 age = 2;
+}
+
+// PictureSoul is the Soul's silhouette; empty ids are a faint wandering spirit.
+message PictureSoul {
+  string role = 1;
+  string rank = 2;
+  int32 rank_no = 3; // 1 = bottom of the ladder
+  int32 ranks = 4;
 }
 
 // MortalView is where and when a crossing happens: the mortal world on the mortal clock (the death year
@@ -164,6 +197,7 @@ message Year {
   // Cosmology stats (and the shared memory stat), by id, plus the Realm the year was spent in.
   map<string, int32> realm_stats = 10;
   string realm_id = 11;
+  Picture picture = 12; // the scene of the year (that of the card when there is one)
 }
 
 // The verdict of Judgment, shown as a qualitative scene (no numbers).

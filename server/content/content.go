@@ -199,8 +199,9 @@ type Bundle struct {
 	Life      Life
 	World     *World
 	Afterlife *Afterlife
-	Pursuits  []*Pursuit // in file order; exactly one is the default
-	Events    []*Event   // ordered by id so results are deterministic
+	Scene     *SceneVocab // the scene vocabulary and what scenes are inferred from
+	Pursuits  []*Pursuit  // in file order; exactly one is the default
+	Events    []*Event    // ordered by id so results are deterministic
 	byID      map[string]*Event
 	briefs    map[string]*Brief
 }
@@ -230,9 +231,11 @@ func Load(fsys fs.FS) (*Bundle, error) {
 
 	b.World = loadWorld(files, add)
 	b.loadBriefs(files, add)
+	b.loadScene(files, add)
 	b.loadAfterlife(files, add)
 	rawP, okP := files["pursuits.yml"]
 	b.loadPursuits(rawP, okP, func(err error) { add("pursuits.yml", err) })
+	b.checkScene(add)
 	for _, id := range StandingIDs {
 		if m, ok := b.Life.Modifiers.Standing[id]; !ok || m <= 0 {
 			add("life.yml", fmt.Errorf("mortality_modifiers.standing.%s must be > 0", id))

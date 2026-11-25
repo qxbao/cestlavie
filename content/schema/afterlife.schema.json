@@ -7,6 +7,7 @@
   "definitions": {
     "cardStatus": { "type": "string", "enum": ["draft", "checked", "reviewed"], "description": "review state: draft (new), checked (passed the AI wording/accuracy pass), reviewed (human); see contentlint -release" },
     "cardSensitive": { "type": "boolean", "description": "Vietnamese politics, religion, sex, children or genocide: reviewed 100% by a human" },
+    "cardScene": { "type": "array", "items": { "type": "string", "pattern": "^[a-z_]+$" }, "description": "scene tags from the vocabulary of scene_vocab.yml (checked by contentlint)" },
     "cardBrief": { "type": "string", "pattern": "^[a-z_]+/[0-9]{4}-[0-9]{4}$", "description": "id of the fact brief the card follows: <territory>/<period>" },
     "questChoice": {
       "type": "object",
@@ -104,6 +105,7 @@
           "name": { "type": "string" },
           "text": { "type": "string" },
           "imprint": { "type": "string", "description": "the mark left on a Soul reborn from this Realm" },
+          "depth": { "type": "integer", "minimum": 0, "description": "level of the Realm in its Cosmology (e.g. 1–18 of the hell levels); 0 = not layered" },
           "pursuits": {
             "type": "array",
             "items": {
@@ -244,7 +246,7 @@
                     "additionalProperties": false,
                     "required": ["id", "title", "text", "status"],
                     "properties": {
-                      "status": { "$ref": "#/definitions/cardStatus" }, "sensitive": { "$ref": "#/definitions/cardSensitive" }, "brief": { "$ref": "#/definitions/cardBrief" },
+                      "status": { "$ref": "#/definitions/cardStatus" }, "sensitive": { "$ref": "#/definitions/cardSensitive" }, "brief": { "$ref": "#/definitions/cardBrief" }, "scene": { "$ref": "#/definitions/cardScene" },
                       "id": { "type": "string" },
                       "title": { "type": "string" },
                       "text": { "type": "string" },
@@ -265,7 +267,7 @@
               "additionalProperties": false,
               "required": ["id", "title", "text", "refused_text", "choices", "status"],
               "properties": {
-                "status": { "$ref": "#/definitions/cardStatus" }, "sensitive": { "$ref": "#/definitions/cardSensitive" }, "brief": { "$ref": "#/definitions/cardBrief" },
+                "status": { "$ref": "#/definitions/cardStatus" }, "sensitive": { "$ref": "#/definitions/cardSensitive" }, "brief": { "$ref": "#/definitions/cardBrief" }, "scene": { "$ref": "#/definitions/cardScene" },
                 "id": { "type": "string" },
                 "title": { "type": "string" },
                 "text": { "type": "string" },

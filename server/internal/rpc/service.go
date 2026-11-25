@@ -395,7 +395,7 @@ func yearPB(y engine.Year) *pb.Year {
 	out := &pb.Year{
 		Year: int32(y.Year), Age: int32(y.Age), Died: y.Died, Stats: statsPB(y.Stats),
 		Skills: skillsPB(y.Skills), Figures: figuresPB(y.Figures), OpenPursuits: y.Open,
-		RealmStats: skillsPB(y.Realm), RealmId: y.RealmID,
+		RealmStats: skillsPB(y.Realm), RealmId: y.RealmID, Picture: picturePB(y.Picture),
 	}
 	for _, e := range y.Entries {
 		out.Entries = append(out.Entries, entryPB(e))
@@ -404,11 +404,28 @@ func yearPB(y engine.Year) *pb.Year {
 	return out
 }
 
+func picturePB(p *engine.Picture) *pb.Picture {
+	if p == nil {
+		return nil
+	}
+	out := &pb.Picture{
+		Kind: p.Kind, Setting: p.Setting, Era: p.Era, Time: p.Time, Season: p.Season, Weather: p.Weather,
+		Props: p.Props, Overlays: p.Overlays, Realm: p.Realm, Depth: int32(p.Depth), Ghostly: p.Ghostly,
+	}
+	for _, f := range p.Figures {
+		out.Figures = append(out.Figures, &pb.ScenePerson{Role: f.Role, Age: int32(f.Age)})
+	}
+	if s := p.Soul; s != nil {
+		out.Soul = &pb.PictureSoul{Role: s.Role, Rank: s.Rank, RankNo: int32(s.RankNo), Ranks: int32(s.Ranks)}
+	}
+	return out
+}
+
 func decisionPB(d *engine.Decision) *pb.Decision {
 	if d == nil {
 		return nil
 	}
-	pd := &pb.Decision{EventId: d.EventID, Title: d.Title, Text: d.Text, Scene: d.Scene}
+	pd := &pb.Decision{EventId: d.EventID, Title: d.Title, Text: d.Text, Scene: d.Scene, Picture: picturePB(d.Picture)}
 	if m := d.Mortal; m != nil {
 		pd.Mortal = &pb.MortalView{Year: int32(m.Year), Territory: m.Territory, TerritoryName: m.TerritoryName, PolityName: m.PolityName}
 		if m.Figure != nil {

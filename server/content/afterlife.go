@@ -115,6 +115,8 @@ type Realm struct {
 	Gate      []GateOption   `yaml:"gate_options"`
 	// Imprint (optional) is the mark the Realm leaves on a Soul that is reborn from it.
 	Imprint string `yaml:"imprint"`
+	// Depth (optional) is the level of the Realm in its Cosmology, e.g. 1–18 of the hell levels; 0 = not layered.
+	Depth int `yaml:"depth"`
 }
 
 // Imprint is what an Afterlife leaves on a Soul: it lasts Lives Lives, then fades.

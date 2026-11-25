@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "scene_vocab.yml",
+  "description": "The vocabulary of scene descriptors; cross-references (Territories, Pursuits, pools) are checked by contentlint.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tags", "draw", "settings"],
+  "definitions": {
+    "names": { "type": "array", "items": { "type": "string", "pattern": "^[a-z_]+$" } }
+  },
+  "properties": {
+    "tags": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["setting", "era", "time", "season", "weather", "prop", "overlay"],
+      "properties": {
+        "setting": { "$ref": "#/definitions/names" },
+        "era": { "$ref": "#/definitions/names" },
+        "time": { "$ref": "#/definitions/names" },
+        "season": { "$ref": "#/definitions/names" },
+        "weather": { "$ref": "#/definitions/names" },
+        "prop": { "$ref": "#/definitions/names" },
+        "overlay": { "$ref": "#/definitions/names" }
+      }
+    },
+    "draw": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["time", "season", "weather"],
+      "properties": {
+        "time": { "$ref": "#/definitions/names" },
+        "season": { "$ref": "#/definitions/names" },
+        "weather": { "$ref": "#/definitions/names" }
+      }
+    },
+    "settings": {
+      "type": "object",
+      "description": "Territory id → settings by year",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["from", "setting", "era"],
+          "properties": {
+            "from": { "type": "integer" },
+            "setting": { "type": "string" },
+            "era": { "type": "string" }
+          }
+        }
+      }
+    },
+    "pursuit_props": { "type": "object", "additionalProperties": { "type": "string" } }
+  }
+}
