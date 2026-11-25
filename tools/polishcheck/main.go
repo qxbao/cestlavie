@@ -1,0 +1,336 @@
+// Command polishcheck is the guardrail of the voice-polish pass (.agents/skills/vi-voice-polish): it
+// compares every changed player-text file with a base revision (default HEAD) and fails when the pass
+// changed anything but player-facing wording.
+//
+//	cd tools && go run ./polishcheck -todo [files...]   # what still needs polishing (skips units already done)
+//	cd tools && go run ./polishcheck                    # guardrail: compare the working tree with HEAD
+//	cd tools && go run ./polishcheck -base main         # or with another revision
+//	cd tools && go run ./polishcheck -record files...   # mark the polished files' units as done (ledger.go)
+//
+// Errors (exit 1): a change outside the text fields (ids, conditions, effects, weights, status, scene
+// tags, anchors, layout of the YAML), a file outside the polishable set, a {placeholder} added or lost,
+// English system words or an old-style tone mark in a changed text, a changed key or fixed display name
+// in web/src/i18n.ts. Warnings: a text whose length changed a lot, new moralising words, and changed
+// cards that are sensitive or already human-reviewed (for a human to glance at).
+package main
+
+import (
+	"bytes"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"strings"
+	"unicode/utf8"
+
+	"gopkg.in/yaml.v3"
+)
+
+func main() {
+	base := flag.String("base", "HEAD", "git revision to compare with")
+	root := flag.String("root", "..", "repository root")
+	todoMode := flag.Bool("todo", false, "list the text units not yet polished (or changed since), in the given files or all")
+	recordMode := flag.Bool("record", false, "record every text unit of the given files as polished at its current wording")
+	flag.Parse()
+	files := flag.Args()
+	switch {
+	case *todoMode:
+		if err := todo(*root, files, os.Stdout); err != nil {
+			fmt.Fprintln(os.Stderr, "polishcheck:", err)
+			os.Exit(2)
+		}
+		return
+	case *recordMode:
+		if err := record(*root, files, os.Stdout); err != nil {
+			fmt.Fprintln(os.Stderr, "polishcheck:", err)
+			os.Exit(2)
+		}
+		return
+	}
+	r, err := run(*root, *base)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, "polishcheck:", err)
+		os.Exit(2)
+	}
+	r.print(os.Stdout)
+	if len(r.errors) > 0 {
+		os.Exit(1)
+	}
+}
+
+// Polishable is where the voice pass may write: player text only. Everything else under content/
+// (generated world tables, schemas, briefs, review verdicts) is off limits.
+var polishable = []string{"content/events/", "content/afterlife/", "content/pursuits.yml", "content/life.yml", "web/src/i18n.ts"}
+
+func isPolishable(p string) bool {
+	return slices.ContainsFunc(polishable, func(x string) bool { return p == x || strings.HasSuffix(x, "/") && strings.HasPrefix(p, x) })
+}
+
+// textKey reports whether a mapping key holds player-facing wording.
+func textKey(k string) bool {
+	switch k {
+	case "title", "name", "text", "label", "why", "prefix", "luck", "death", "betrayal", "child", "meet", "dissolution", "names":
+		return true
+	}
+	for _, suf := range []string{"_text", "_title", "_continue", "_stay", "_label"} {
+		if strings.HasSuffix(k, suf) {
+			return true
+		}
+	}
+	return false
+}
+
+type report struct {
+	errors, warnings, changed []string
+}
+
+func (r *report) errf(f string, a ...any)  { r.errors = append(r.errors, fmt.Sprintf(f, a...)) }
+func (r *report) warnf(f string, a ...any) { r.warnings = append(r.warnings, fmt.Sprintf(f, a...)) }
+
+func (r *report) print(w io.Writer) {
+	for _, c := range r.changed {
+		fmt.Fprintln(w, "CHANGED", c)
+	}
+	for _, s := range r.warnings {
+		fmt.Fprintln(w, "WARN   ", s)
+	}
+	for _, s := range r.errors {
+		fmt.Fprintln(w, "ERROR  ", s)
+	}
+	fmt.Fprintf(w, "polishcheck: %d texts changed, %d warnings, %d errors\n", len(r.changed), len(r.warnings), len(r.errors))
+}
+
+func git(root string, args ...string) ([]byte, error) {
+	cmd := exec.Command("git", append([]string{"-C", root}, args...)...)
+	var stderr bytes.Buffer
+	cmd.Stderr = &stderr
+	out, err := cmd.Output()
+	if err != nil {
+		return nil, fmt.Errorf("git %s: %v: %s", strings.Join(args, " "), err, stderr.String())
+	}
+	return out, nil
+}
+
+func run(root, base string) (*report, error) {
+	out, err := git(root, "diff", "--name-only", base, "--", "content", "web/src/i18n.ts")
+	if err != nil {
+		return nil, err
+	}
+	untracked, err := git(root, "ls-files", "--others", "--exclude-standard", "--", "content")
+	if err != nil {
+		return nil, err
+	}
+	r := &report{}
+	for _, p := range strings.Fields(string(untracked)) {
+		if p == ledgerFile {
+			continue
+		}
+		r.errf("%s: new file; the voice pass only edits existing text", p)
+	}
+	for _, p := range strings.Fields(string(out)) {
+		if p == ledgerFile {
+			continue // the polish ledger, written by -record
+		}
+		if !isPolishable(p) {
+			r.errf("%s: outside the polishable files (events, afterlife, pursuits.yml, life.yml, web/src/i18n.ts)", p)
+			continue
+		}
+		old, err := git(root, "show", base+":"+p)
+		if err != nil {
+			r.errf("%s: not in %s; the voice pass does not add or rename files", p, base)
+			continue
+		}
+		cur, err := os.ReadFile(filepath.Join(root, filepath.FromSlash(p)))
+		if err != nil {
+			r.errf("%s: deleted; the voice pass does not delete files", p)
+			continue
+		}
+		if strings.HasSuffix(p, ".ts") {
+			compareI18n(r, p, string(old), string(cur))
+		} else {
+			compareYAML(r, p, old, cur)
+		}
+	}
+	return r, nil
+}
+
+func compareYAML(r *report, file string, old, cur []byte) {
+	var a, b yaml.Node
+	if err := yaml.Unmarshal(old, &a); err != nil {
+		r.errf("%s: base does not parse: %v", file, err)
+		return
+	}
+	if err := yaml.Unmarshal(cur, &b); err != nil {
+		r.errf("%s: does not parse any more: %v", file, err)
+		return
+	}
+	walk(r, file, "", &a, &b, false, nil)
+}
+
+// card carries what the warnings need about the card a text belongs to.
+type card struct {
+	id                  string
+	sensitive, reviewed bool
+}
+
+func cardOf(n *yaml.Node, parent *card) *card {
+	if n.Kind != yaml.MappingNode {
+		return parent
+	}
+	c := card{}
+	found, hasStatus := false, false
+	for i := 0; i+1 < len(n.Content); i += 2 {
+		switch n.Content[i].Value {
+		case "id":
+			c.id, found = n.Content[i+1].Value, true
+		case "sensitive":
+			c.sensitive = n.Content[i+1].Value == "true"
+		case "status":
+			c.reviewed, hasStatus = n.Content[i+1].Value == "reviewed", true
+		}
+	}
+	if !found {
+		return parent
+	}
+	if parent != nil { // a choice or a quest step inside a card: it shares the card's review state
+		c.id = parent.id + "/" + c.id
+		c.sensitive = c.sensitive || parent.sensitive
+		if !hasStatus {
+			c.reviewed = parent.reviewed
+		}
+	}
+	return &c
+}
+
+// walk compares two YAML trees: they must be identical except for the scalar values of text keys.
+func walk(r *report, file, path string, a, b *yaml.Node, inText bool, c *card) {
+	where := file + ":" + fmt.Sprint(b.Line) + " " + path
+	if a.Kind != b.Kind || a.Tag != b.Tag && !(inText && a.Kind == yaml.ScalarNode) || a.Anchor != b.Anchor {
+		r.errf("%s: structure changed (kind, tag or anchor)", where)
+		return
+	}
+	if a.Kind == yaml.AliasNode {
+		if a.Value != b.Value {
+			r.errf("%s: alias changed (*%s -> *%s)", where, a.Value, b.Value)
+		}
+		return
+	}
+	if a.Kind == yaml.ScalarNode {
+		if a.Value == b.Value {
+			return
+		}
+		if !inText {
+			r.errf("%s: %q -> %q is not player text; only wording may change", where, a.Value, b.Value)
+			return
+		}
+		checkText(r, where, a.Value, b.Value, c)
+		return
+	}
+	if len(a.Content) != len(b.Content) {
+		r.errf("%s: entries added or removed (%d -> %d)", where, len(a.Content), len(b.Content))
+		return
+	}
+	c = cardOf(b, c)
+	for i := range a.Content {
+		var child string
+		isText := inText
+		if a.Kind == yaml.MappingNode {
+			if i%2 == 0 { // a key
+				if a.Content[i].Value != b.Content[i].Value {
+					r.errf("%s: key %q renamed to %q", where, a.Content[i].Value, b.Content[i].Value)
+					return
+				}
+				continue
+			}
+			k := a.Content[i-1].Value
+			child = strings.TrimPrefix(path+"."+k, ".")
+			isText = textKey(k)
+		} else {
+			child = fmt.Sprintf("%s[%d]", path, i)
+		}
+		walk(r, file, child, a.Content[i], b.Content[i], isText, c)
+	}
+}
+
+var (
+	placeholder = regexp.MustCompile(`\{[a-z_]+\}`)
+	// Old-style tone marks: the mark on the second vowel of a final oa/oe/uy (hoà, khoẻ, thuỷ).
+	oldTone = regexp.MustCompile(`(?i)(o[àáảãạ]|o[èéẻẽẹ]|u[ỳýỷỹỵ])(\s|$|[[:punct:]])`)
+	// System words that must never reach a Vietnamese player.
+	english = regexp.MustCompile(`\b(Heat|Legacy|Pursuit|Soul|Life|Afterlife|Realm|Deed|Imprint|Renown|Power|Wealth|Devotion|Underworld|Faith|Judgment|Gate|draft|reviewed)\b`)
+	// Words that turn neutral narration into a verdict on the choice (ADR 0002: Faith judges, not the narrator).
+	moralising = []string{"lương tâm", "tội lỗi", "đáng đời", "trừng phạt", "ăn năn", "hối hận", "sai trái", "ác độc", "tội ác", "báo ứng", "quả báo"}
+)
+
+func checkText(r *report, where, old, cur string, c *card) {
+	who := ""
+	if c != nil {
+		who = c.id
+	}
+	r.changed = append(r.changed, fmt.Sprintf("%s [%s]\n          - %s\n          + %s", where, who, old, cur))
+	op, cp := placeholder.FindAllString(old, -1), placeholder.FindAllString(cur, -1)
+	slices.Sort(op)
+	slices.Sort(cp)
+	if !slices.Equal(op, cp) {
+		r.errf("%s: placeholders changed %v -> %v", where, op, cp)
+	}
+	if m := english.FindString(cur); m != "" && !strings.Contains(old, m) {
+		r.errf("%s: English system word %q in player text", where, m)
+	}
+	if m := oldTone.FindString(cur); m != "" {
+		r.errf("%s: old-style tone mark %q (write hòa, khỏe, thủy)", where, strings.TrimSpace(m))
+	}
+	if lo, lc := utf8.RuneCountInString(old), utf8.RuneCountInString(cur); lo >= 12 && (lc*10 < lo*5 || lc*10 > lo*18) {
+		r.warnf("%s: length %d -> %d; keep about the same length (cards have little room)", where, lo, lc)
+	}
+	low, lowOld := strings.ToLower(cur), strings.ToLower(old)
+	for _, w := range moralising {
+		if strings.Contains(low, w) && !strings.Contains(lowOld, w) {
+			r.warnf("%s: added %q, which judges the choice; narration stays neutral (ADR 0002)", where, w)
+		}
+	}
+	if c != nil && c.sensitive {
+		r.warnf("%s: sensitive card %s changed; a human should read it", where, c.id)
+	}
+	if c != nil && c.reviewed {
+		r.warnf("%s: human-reviewed card %s changed; a human should glance at it", where, c.id)
+	}
+}
+
+// i18n.ts: one `key: "value",` per line. Keys, their order and everything that is not a string value
+// must stay; the fixed display names (stats, skills, risk) must not change at all.
+var i18nLine = regexp.MustCompile(`^(\s*[A-Za-z0-9_]+:\s*)"((?:[^"\\]|\\.)*)"(.*)$`)
+
+var fixedSections = []string{"stats", "skills", "risk", "legacy", "roles"}
+
+func compareI18n(r *report, file, old, cur string) {
+	ol, cl := strings.Split(old, "\n"), strings.Split(cur, "\n")
+	if len(ol) != len(cl) {
+		r.errf("%s: lines added or removed (%d -> %d); only string values may change", file, len(ol), len(cl))
+		return
+	}
+	section := ""
+	for i := range ol {
+		if m := regexp.MustCompile(`^\s{2}([a-zA-Z]+):\s*\{`).FindStringSubmatch(cl[i]); m != nil {
+			section = m[1]
+		}
+		if ol[i] == cl[i] {
+			continue
+		}
+		where := fmt.Sprintf("%s:%d", file, i+1)
+		mo, mc := i18nLine.FindStringSubmatch(ol[i]), i18nLine.FindStringSubmatch(cl[i])
+		if mo == nil || mc == nil || mo[1] != mc[1] || mo[3] != mc[3] {
+			r.errf("%s: only the string value may change", where)
+			continue
+		}
+		if slices.Contains(fixedSections, section) {
+			r.errf("%s: %s names are fixed display names (AGENTS.md); %q must stay", where, section, mo[2])
+			continue
+		}
+		checkText(r, where, mo[2], mc[2], nil)
+	}
+}

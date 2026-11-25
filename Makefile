@@ -11,7 +11,7 @@ BUDGET_WARN ?= 60
 BUDGET_FAIL ?= 120
 BUF         ?= go run github.com/bufbuild/buf/cmd/buf@v1.75.0
 
-.PHONY: content-release dev-server balancesim check check-slow check-steps web-deps lint test content-lint gen world-data build dev-db dev-db-down
+.PHONY: polish-todo polish-check content-release dev-server balancesim check check-slow check-steps web-deps lint test content-lint gen world-data build dev-db dev-db-down
 
 check:
 	@start=$$(date +%s); status=0; \
@@ -48,6 +48,14 @@ content-lint:
 	cd tools && go run ./contentlint ../content
 
 # Release gate: content-lint plus every card must be reviewed (never part of make check: all content is draft until a human approves it).
+# Guardrail of the voice-polish pass (.agents/skills/vi-voice-polish): only player wording may change.
+polish-check:
+	cd tools && go run ./polishcheck
+
+# Text units the voice pass has not polished yet (or whose wording changed since): see the ledger.
+polish-todo:
+	cd tools && go run ./polishcheck -todo
+
 content-release:
 	cd tools && go run ./contentlint -release ../content
 

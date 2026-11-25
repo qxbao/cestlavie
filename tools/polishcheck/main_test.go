@@ -1,0 +1,162 @@
+package main
+
+import (
+	"os"
+	"os/exec"
+	"path/filepath"
+	"strings"
+	"testing"
+)
+
+const baseCard = `- id: bribe
+  status: reviewed
+  sensitive: true
+  title: Cánh cửa quan trường
+  text: Một giấy phép nằm trong tay {name}.
+  when: age >= 18
+  choices:
+    - id: pay
+      label: Đút lót
+      outcomes:
+        - weight: 3
+          text: Giấy phép được cấp.
+          effects: { wealth: -4 }
+          odds:
+            - { when: "underworld >= 30", mult: 1.5, why: bạn biết cách chuyển tiền kín đáo }
+`
+
+const baseI18n = `export const vi = {
+  stats: {
+    heat: "Hiềm nghi",
+  },
+  afterlife: {
+    drop: "Buông bỏ",
+  },
+};
+`
+
+// repo makes a git repository with the base files committed, then applies edit to the card file.
+func repo(t *testing.T, editCard, editI18n func(string) string) string {
+	t.Helper()
+	dir := t.TempDir()
+	write := func(rel, s string) {
+		p := filepath.Join(dir, rel)
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte(s), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	gitDo := func(args ...string) {
+		cmd := exec.Command("git", append([]string{"-C", dir, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "core.autocrlf=false"}, args...)...)
+		if out, err := cmd.CombinedOutput(); err != nil {
+			t.Fatalf("git %v: %v\n%s", args, err, out)
+		}
+	}
+	write("content/events/a.yml", baseCard)
+	write("web/src/i18n.ts", baseI18n)
+	gitDo("init", "-q")
+	gitDo("add", ".")
+	gitDo("commit", "-q", "-m", "base")
+	write("content/events/a.yml", editCard(baseCard))
+	write("web/src/i18n.ts", editI18n(baseI18n))
+	return dir
+}
+
+func same(s string) string { return s }
+
+func TestPolishGuardrail(t *testing.T) {
+	for _, tc := range []struct {
+		name       string
+		card, i18n func(string) string
+		errs       []string // substrings expected among the errors (none = must pass)
+		warns      []string
+	}{
+		{"wording only passes, sensitive and reviewed cards are pointed out", func(s string) string {
+			return strings.Replace(s, "Giấy phép được cấp.", "Tờ giấy phép được đóng dấu ngay trong ngày.", 1)
+		}, func(s string) string { return strings.Replace(s, `"Buông bỏ"`, `"Buông tay"`, 1) }, nil,
+			[]string{"sensitive card bribe", "human-reviewed card bribe"}},
+		{"a condition is not wording", func(s string) string { return strings.Replace(s, "age >= 18", "age >= 16", 1) }, same,
+			[]string{"is not player text"}, nil},
+		{"an id is not wording", func(s string) string { return strings.Replace(s, "- id: pay", "- id: bribe_pay", 1) }, same,
+			[]string{"is not player text"}, nil},
+		{"the status is not wording", func(s string) string { return strings.Replace(s, "status: reviewed", "status: draft", 1) }, same,
+			[]string{"is not player text"}, nil},
+		{"a lost placeholder", func(s string) string { return strings.Replace(s, "tay {name}.", "tay một viên chức.", 1) }, same,
+			[]string{"placeholders changed"}, nil},
+		{"an English system word", func(s string) string {
+			return strings.Replace(s, "bạn biết cách chuyển tiền kín đáo", "Heat của bạn còn thấp", 1)
+		}, same, []string{`English system word "Heat"`}, nil},
+		{"an old-style tone mark", func(s string) string {
+			return strings.Replace(s, "Giấy phép được cấp.", "Mọi việc êm xuôi, giấy phép được cấp hoà bình.", 1)
+		}, same, []string{"old-style tone mark"}, nil},
+		{"a moralising word is a warning", func(s string) string {
+			return strings.Replace(s, "Giấy phép được cấp.", "Giấy phép được cấp, nhưng lương tâm bạn day dứt.", 1)
+		}, same, nil, []string{"judges the choice"}},
+		{"a fixed display name", same, func(s string) string { return strings.Replace(s, `"Hiềm nghi"`, `"Nghi ngờ"`, 1) },
+			[]string{"fixed display names"}, nil},
+		{"an i18n key", same, func(s string) string { return strings.Replace(s, "drop:", "dropIt:", 1) },
+			[]string{"only the string value may change"}, nil},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			r, err := run(repo(t, tc.card, tc.i18n), "HEAD")
+			if err != nil {
+				t.Fatal(err)
+			}
+			all := strings.Join(r.errors, "\n")
+			if len(tc.errs) == 0 && len(r.errors) > 0 {
+				t.Fatalf("unexpected errors:\n%s", all)
+			}
+			for _, want := range tc.errs {
+				if !strings.Contains(all, want) {
+					t.Errorf("missing error %q in:\n%s", want, all)
+				}
+			}
+			warns := strings.Join(r.warnings, "\n")
+			for _, want := range tc.warns {
+				if !strings.Contains(warns, want) {
+					t.Errorf("missing warning %q in:\n%s", want, warns)
+				}
+			}
+		})
+	}
+}
+
+func TestLedgerSkipsWhatWasPolished(t *testing.T) {
+	dir := repo(t, same, same)
+	due := func() string {
+		t.Helper()
+		var b strings.Builder
+		if err := todo(dir, nil, &b); err != nil {
+			t.Fatal(err)
+		}
+		return b.String()
+	}
+	if got := due(); !strings.Contains(got, "  bribe\n") || !strings.Contains(got, "web/src/i18n.ts") {
+		t.Fatalf("before any polish every unit is due:\n%s", got)
+	}
+
+	// Polish the card (or read it and leave it as is), then record the file: it is no longer due.
+	var b strings.Builder
+	if err := record(dir, []string{"../content/events/a.yml"}, &b); err != nil {
+		t.Fatal(err)
+	}
+	if got := due(); strings.Contains(got, "  bribe\n") || !strings.Contains(got, "web/src/i18n.ts") {
+		t.Fatalf("a recorded card must be skipped, the rest stays due:\n%s", got)
+	}
+	// The guardrail ignores the ledger itself.
+	if r, err := run(dir, "HEAD"); err != nil || len(r.errors) > 0 {
+		t.Fatalf("the ledger must not trip the guardrail: %v %v", err, r.errors)
+	}
+
+	// Someone edits the card's wording later: it is due again.
+	p := filepath.Join(dir, "content/events/a.yml")
+	raw, _ := os.ReadFile(p)
+	if err := os.WriteFile(p, []byte(strings.Replace(string(raw), "Giấy phép được cấp.", "Giấy phép về tay bạn.", 1)), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if got := due(); !strings.Contains(got, "  bribe\n") {
+		t.Fatalf("a card edited after its polish must be due again:\n%s", got)
+	}
+}
