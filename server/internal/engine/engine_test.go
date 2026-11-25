@@ -3,6 +3,7 @@ package engine_test
 import (
 	"encoding/json"
 	"flag"
+	"math"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -32,15 +33,18 @@ type segment struct {
 }
 
 // play runs a whole Life, always taking the first option of every card.
-func play(t *testing.T, c *content.Bundle, seed uint64, birth int) ([]segment, []string) {
+func play(t *testing.T, c *content.Bundle, seed uint64, birth engine.Birth) ([]segment, []string, engine.Origin) {
 	t.Helper()
-	l := engine.Start(c, seed, birth)
+	l, err := engine.Start(c, seed, birth)
+	if err != nil {
+		t.Fatal(err)
+	}
 	var segs []segment
 	var log []string
 	for {
 		seg := segment{Years: l.Advance()}
 		if l.Status() == engine.Dead {
-			return append(segs, seg), log
+			return append(segs, seg), log, l.Origin()
 		}
 		d := l.Pending()
 		if d == nil {
@@ -60,7 +64,7 @@ func play(t *testing.T, c *content.Bundle, seed uint64, birth int) ([]segment, [
 // A sample Life runs birth → years with events → decision card → death.
 func TestSampleLifeRunsToDeath(t *testing.T) {
 	c := loadSample(t)
-	segs, log := play(t, c, 7, 1900)
+	segs, log, _ := play(t, c, 7, engine.Birth{Year: 1900, Territory: "uk"})
 
 	if len(log) == 0 {
 		t.Fatal("the sample Life must hit at least one decision card")
@@ -99,10 +103,10 @@ func TestSampleLifeRunsToDeath(t *testing.T) {
 func TestGoldenReplay(t *testing.T) {
 	c := loadSample(t)
 	const seed, birth = 7, 1900
-	segs, log := play(t, c, seed, birth)
+	segs, log, origin := play(t, c, seed, engine.Birth{Year: birth, Territory: "uk"})
 
 	// Replaying the log must reproduce the original final segment (how the server rebuilds a Life).
-	l, err := engine.Replay(c, seed, birth, log)
+	l, err := engine.Replay(c, seed, engine.Birth{Year: origin.Year, Territory: origin.Territory}, log)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -111,7 +115,7 @@ func TestGoldenReplay(t *testing.T) {
 	}
 
 	got, err := json.MarshalIndent(map[string]any{
-		"seed": seed, "birth_year": birth, "content_version": c.Version,
+		"seed": seed, "birth_year": birth, "origin": origin, "content_version": c.Version,
 		"choices": log, "segments": segs,
 	}, "", " ")
 	if err != nil {
@@ -133,5 +137,95 @@ func TestGoldenReplay(t *testing.T) {
 	// Normalize CRLF: git on Windows may rewrite line endings of the golden file.
 	if strings.ReplaceAll(string(want), "\r\n", "\n") != string(append(got, '\n')) {
 		t.Fatalf("event sequence differs from golden %s; if the change is intended, rerun with -update", path)
+	}
+}
+
+// Births follow the data: the year is uniform over the World range, the Territory follows the
+// real births of that year, and Standing and Faith follow the Territory–year shares.
+func TestBirthDrawFollowsTheData(t *testing.T) {
+	c := loadSample(t)
+	w := c.World
+
+	var sumYear float64
+	const n = 4000
+	for seed := uint64(1); seed <= n; seed++ {
+		l, err := engine.Start(c, seed, engine.Birth{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		y := l.Origin().Year
+		if y < w.From || y > w.To {
+			t.Fatalf("birth year %d outside %d–%d", y, w.From, w.To)
+		}
+		sumYear += float64(y)
+	}
+	// Mean of a uniform year; the standard error is about 1, so 8 years is a wide margin.
+	if mean, want := sumYear/n, float64(w.From+w.To)/2; math.Abs(mean-want) > 8 {
+		t.Fatalf("mean birth year %.1f, want about %.1f (uniform)", mean, want)
+	}
+
+	// Territory by the real births of 1900.
+	counts := map[string]int{}
+	var total float64
+	for _, tt := range w.Territories {
+		total += tt.At(1900).Births
+	}
+	for seed := uint64(1); seed <= n; seed++ {
+		l, _ := engine.Start(c, seed, engine.Birth{Year: 1900})
+		counts[l.Origin().Territory]++
+	}
+	for _, tt := range w.Territories {
+		p := tt.At(1900).Births / total
+		if got := float64(counts[tt.ID]) / n; math.Abs(got-p) > 4*math.Sqrt(p*(1-p)/n)+0.002 {
+			t.Fatalf("%s: drawn share %.3f, real births share %.3f", tt.ID, got, p)
+		}
+	}
+
+	// Birth Standing in the USA of 1860: the table has a share of births enslaved.
+	slaves := 0
+	for seed := uint64(1); seed <= n; seed++ {
+		l, _ := engine.Start(c, seed, engine.Birth{Year: 1860, Territory: "usa"})
+		if l.Origin().Standing == "slave" {
+			slaves++
+		}
+	}
+	p := w.Territory("usa").At(1860).Standing[1]
+	if p < 0.05 {
+		t.Fatalf("test premise: USA 1860 should have a large enslaved share, table says %.3f", p)
+	}
+	if got := float64(slaves) / n; math.Abs(got-p) > 4*math.Sqrt(p*(1-p)/n) {
+		t.Fatalf("USA 1860 enslaved births %.3f, table %.3f", got, p)
+	}
+}
+
+// A year/Territory override is honoured, bad overrides are refused, and a Life rebuilt from its
+// resolved origin is the same Life.
+func TestBirthOverrideAndRebuild(t *testing.T) {
+	c := loadSample(t)
+
+	l, err := engine.Start(c, 5, engine.Birth{Year: 1950, Territory: "vietnam_south"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if o := l.Origin(); o.Year != 1950 || o.Territory != "vietnam_south" || o.Polity != "french_cochinchina" && o.Polity != "cochinchina_republic" && o.Polity != "state_of_vietnam" {
+		t.Fatalf("override not honoured: %+v", o)
+	}
+	for _, bad := range []engine.Birth{{Year: 1849}, {Year: 2076}, {Territory: "atlantis"}} {
+		if _, err := engine.Start(c, 5, bad); err == nil {
+			t.Fatalf("Start(%+v) must fail", bad)
+		}
+	}
+
+	a, err := engine.Start(c, 99, engine.Birth{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	o := a.Origin()
+	b, err := engine.Start(c, 99, engine.Birth{Year: o.Year, Territory: o.Territory})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if b.Origin() != o || !reflect.DeepEqual(a.Advance(), b.Advance()) {
+		t.Fatalf("a Life rebuilt from its resolved origin differs: %+v vs %+v", o, b.Origin())
 	}
 }

@@ -8,7 +8,7 @@ All repo documents, code comments and commit messages are written in English. On
 
 - `server/` Go: `engine` (pure, no I/O, seeded RNG), `content` (loads + validates YAML), `internal/rpc` (ConnectRPC), `internal/store` (pgx + sqlc + goose).
 - `web/` React 19 + Vite + strict TS + Tailwind v4 + TanStack Query. The year clock runs on the client; the server keeps no clock.
-- `proto/` buf. `content/` YAML + schema. `tools/contentlint` content linter.
+- `proto/` buf. `content/` YAML + schema. `tools/contentlint` content linter. `tools/worlddata` rebuilds `content/world/<territory>.yml` (generated, never edited by hand: change `tools/worlddata/anchors.yml` or the generator and run `make world-data`); sources and licenses in `docs/data-sources.md`.
 - Generated code (`server/gen`, `web/src/gen`, `server/internal/store/sqlcgen`) is committed: edit the source, then run `make gen`; never edit it by hand.
 
 ## Test-writing rules (ADR 0004) — read before adding a test

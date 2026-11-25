@@ -1,0 +1,339 @@
+package content
+
+import (
+	"errors"
+	"fmt"
+	"math"
+	"sort"
+	"strings"
+
+	"gopkg.in/yaml.v3"
+)
+
+// Faith shares and Birth Standing shares use these fixed category ids (the order is part of
+// the deterministic birth draw).
+var (
+	FaithIDs    = []string{"christian", "muslim", "hindu", "buddhist", "folk", "jewish", "none", "other"}
+	StandingIDs = []string{"free", "slave", "serf", "caste", "persecuted"}
+)
+
+const sharesTolerance = 1e-6
+
+// Value is one sourced number of a Territory–year: [value, source id, estimated].
+type Value struct {
+	V   float64
+	Src string
+	Est bool
+}
+
+// UnmarshalYAML reads the compact `[v, src, est]` form.
+func (v *Value) UnmarshalYAML(n *yaml.Node) error {
+	if n.Kind != yaml.SequenceNode || len(n.Content) != 3 {
+		return fmt.Errorf("line %d: a value must be [number, source id, estimated]", n.Line)
+	}
+	if err := n.Content[0].Decode(&v.V); err != nil {
+		return fmt.Errorf("line %d: %w", n.Content[0].Line, err)
+	}
+	if err := n.Content[1].Decode(&v.Src); err != nil {
+		return fmt.Errorf("line %d: %w", n.Content[1].Line, err)
+	}
+	if err := n.Content[2].Decode(&v.Est); err != nil {
+		return fmt.Errorf("line %d: %w", n.Content[2].Line, err)
+	}
+	return nil
+}
+
+// Shares is a sourced distribution over categories (Faith, Birth Standing).
+type Shares struct {
+	Src string             `yaml:"s"`
+	Est bool               `yaml:"e"`
+	V   map[string]float64 `yaml:"v"`
+}
+
+type yearRow struct {
+	Births   Value  `yaml:"births"`
+	Pop      Value  `yaml:"pop"`
+	U5       Value  `yaml:"u5"`
+	Adult    Value  `yaml:"adult"`
+	Old      Value  `yaml:"old"`
+	E0       Value  `yaml:"e0"`
+	GDP      Value  `yaml:"gdp"`
+	Gini     Value  `yaml:"gini"`
+	Faith    Shares `yaml:"faith"`
+	Standing Shares `yaml:"standing"`
+}
+
+type dataFile struct {
+	Territory string          `yaml:"territory"`
+	Years     map[int]yearRow `yaml:"years"`
+}
+
+// Source is an entry of the source registry (world/sources.yml).
+type Source struct {
+	ID          string `yaml:"id"`
+	Name        string `yaml:"name"`
+	License     string `yaml:"license"`
+	URL         string `yaml:"url"`
+	Attribution string `yaml:"attribution"`
+}
+
+// Polity is a state governing a Territory over an inclusive span of years.
+type Polity struct {
+	ID     string `yaml:"id"`
+	Name   string `yaml:"name"`
+	NameVI string `yaml:"name_vi"`
+	From   int    `yaml:"from"`
+	To     int    `yaml:"to"`
+}
+
+type worldFile struct {
+	From        int `yaml:"from"`
+	To          int `yaml:"to"`
+	Territories []struct {
+		ID       string   `yaml:"id"`
+		Name     string   `yaml:"name"`
+		NameVI   string   `yaml:"name_vi"`
+		Polities []Polity `yaml:"polities"`
+	} `yaml:"territories"`
+}
+
+// TerritoryYear is the data of one Territory in one year.
+type TerritoryYear struct {
+	Births, Pop float64
+	E0          float64 // life expectancy at birth, as published (the model is checked against it)
+	GDP         float64 // GDP per capita, PPP, international dollars
+	Gini        float64 // 0–1
+	Mortality   Mortality
+	Faith       []float64 // by FaithIDs
+	Standing    []float64 // by StandingIDs
+}
+
+// Territory is a stable geographic area (modern borders) with its Polities and yearly data.
+type Territory struct {
+	ID, Name, NameVI string
+	Polities         []Polity
+	from             int
+	years            []TerritoryYear
+}
+
+// At returns the data of a year, clamped to the covered range.
+func (t *Territory) At(year int) *TerritoryYear {
+	i := min(max(year-t.from, 0), len(t.years)-1)
+	return &t.years[i]
+}
+
+// PolityAt returns the Polity governing the Territory in a year (clamped to the covered range).
+func (t *Territory) PolityAt(year int) *Polity {
+	year = min(max(year, t.Polities[0].From), t.Polities[len(t.Polities)-1].To)
+	for i := range t.Polities {
+		if year <= t.Polities[i].To {
+			return &t.Polities[i]
+		}
+	}
+	return &t.Polities[len(t.Polities)-1]
+}
+
+// World is the Territory–year data of the game.
+type World struct {
+	From, To    int
+	Territories []*Territory // in world.yml order
+	Sources     map[string]Source
+	byID        map[string]*Territory
+}
+
+// Territory looks a Territory up by id (nil if unknown).
+func (w *World) Territory(id string) *Territory { return w.byID[id] }
+
+// loadWorld parses and validates everything under world/. All problems are reported.
+func loadWorld(files map[string][]byte, add func(file string, err error)) *World {
+	w := &World{byID: map[string]*Territory{}, Sources: map[string]Source{}}
+
+	var wf worldFile
+	if raw, ok := files["world/world.yml"]; !ok {
+		add("world/world.yml", errors.New("file missing"))
+		return w
+	} else if err := decode(raw, &wf); err != nil {
+		add("world/world.yml", err)
+		return w
+	}
+	w.From, w.To = wf.From, wf.To
+	if wf.From > wf.To {
+		add("world/world.yml", fmt.Errorf("from %d is after to %d", wf.From, wf.To))
+		return w
+	}
+
+	var sf struct {
+		Sources []Source `yaml:"sources"`
+	}
+	if raw, ok := files["world/sources.yml"]; !ok {
+		add("world/sources.yml", errors.New("file missing"))
+	} else if err := decode(raw, &sf); err != nil {
+		add("world/sources.yml", err)
+	}
+	for _, s := range sf.Sources {
+		if s.ID == "" || s.Name == "" || s.License == "" || s.Attribution == "" {
+			add("world/sources.yml", fmt.Errorf("source %q needs id, name, license and attribution", s.ID))
+		}
+		if _, dup := w.Sources[s.ID]; dup {
+			add("world/sources.yml", fmt.Errorf("source %q has a duplicate id", s.ID))
+		}
+		w.Sources[s.ID] = s
+	}
+
+	data := map[string]*dataFile{}
+	names := make([]string, 0)
+	for name := range files {
+		if strings.HasPrefix(name, "world/") && name != "world/world.yml" && name != "world/sources.yml" {
+			names = append(names, name)
+		}
+	}
+	sort.Strings(names)
+	for _, name := range names {
+		var df dataFile
+		if err := decode(files[name], &df); err != nil {
+			add(name, err)
+			continue
+		}
+		if _, dup := data[df.Territory]; dup {
+			add(name, fmt.Errorf("territory %q has more than one data file", df.Territory))
+			continue
+		}
+		data[df.Territory] = &df
+	}
+
+	declared := map[string]bool{}
+	for _, tw := range wf.Territories {
+		declared[tw.ID] = true
+		t := &Territory{ID: tw.ID, Name: tw.Name, NameVI: tw.NameVI, Polities: tw.Polities, from: wf.From}
+		if _, dup := w.byID[tw.ID]; dup {
+			add("world/world.yml", fmt.Errorf("territory %q has a duplicate id", tw.ID))
+			continue
+		}
+		w.byID[tw.ID] = t
+		w.Territories = append(w.Territories, t)
+		checkPolities(t, wf.From, wf.To, func(err error) { add("world/world.yml", err) })
+		df, ok := data[tw.ID]
+		if !ok {
+			add("world", fmt.Errorf("territory %q has no data file", tw.ID))
+			continue
+		}
+		t.years = buildYears(t.ID, df, wf.From, wf.To, w.Sources, func(err error) { add("world/"+tw.ID, err) })
+	}
+	for id := range data {
+		if !declared[id] {
+			add("world", fmt.Errorf("data for territory %q, which world.yml does not declare", id))
+		}
+	}
+	return w
+}
+
+// checkPolities requires the timeline to cover [from,to] with no gap and no overlap.
+func checkPolities(t *Territory, from, to int, bad func(error)) {
+	if len(t.Polities) == 0 {
+		bad(fmt.Errorf("territory %q has no Polity", t.ID))
+		return
+	}
+	ps := t.Polities
+	for i, p := range ps {
+		if p.ID == "" || p.Name == "" || p.NameVI == "" {
+			bad(fmt.Errorf("territory %q: Polity #%d needs id, name and name_vi", t.ID, i))
+		}
+		if p.From > p.To {
+			bad(fmt.Errorf("territory %q: Polity %q starts after it ends", t.ID, p.ID))
+		}
+		switch {
+		case i == 0 && p.From != from:
+			bad(fmt.Errorf("territory %q: Polity gap: first Polity %q starts in %d, not %d", t.ID, p.ID, p.From, from))
+		case i > 0 && p.From > ps[i-1].To+1:
+			bad(fmt.Errorf("territory %q: Polity gap between %q (to %d) and %q (from %d)", t.ID, ps[i-1].ID, ps[i-1].To, p.ID, p.From))
+		case i > 0 && p.From <= ps[i-1].To:
+			bad(fmt.Errorf("territory %q: Polity overlap between %q (to %d) and %q (from %d)", t.ID, ps[i-1].ID, ps[i-1].To, p.ID, p.From))
+		}
+	}
+	if last := ps[len(ps)-1]; last.To != to {
+		bad(fmt.Errorf("territory %q: Polity gap: last Polity %q ends in %d, not %d", t.ID, last.ID, last.To, to))
+	}
+}
+
+func buildYears(id string, df *dataFile, from, to int, srcs map[string]Source, bad func(error)) []TerritoryYear {
+	out := make([]TerritoryYear, to-from+1)
+	for y := range df.Years {
+		if y < from || y > to {
+			bad(fmt.Errorf("territory %q: year %d is outside %d–%d", id, y, from, to))
+		}
+	}
+	for y := from; y <= to; y++ {
+		row, ok := df.Years[y]
+		if !ok {
+			bad(fmt.Errorf("territory %q: missing year %d", id, y))
+			continue
+		}
+		where := fmt.Sprintf("territory %q year %d", id, y)
+		check := func(name string, v Value, lo, hi float64) {
+			if _, ok := srcs[v.Src]; !ok {
+				bad(fmt.Errorf("%s: %s has unknown source %q", where, name, v.Src))
+			}
+			if math.IsNaN(v.V) || v.V < lo || v.V > hi {
+				bad(fmt.Errorf("%s: %s=%v is outside [%v,%v]", where, name, v.V, lo, hi))
+			}
+		}
+		check("births", row.Births, 1, 1e10)
+		check("pop", row.Pop, 1, 1e11)
+		check("u5", row.U5, 0.0001, 0.9)
+		check("adult", row.Adult, 0.0001, 0.99)
+		check("old", row.Old, 0.05, 20)
+		check("e0", row.E0, 5, 100)
+		check("gdp", row.GDP, 10, 1e7)
+		check("gini", row.Gini, 0, 0.95)
+		faith, ok1 := shares(where, "faith", row.Faith, FaithIDs, srcs, bad)
+		standing, ok2 := shares(where, "standing", row.Standing, StandingIDs, srcs, bad)
+		if !ok1 || !ok2 {
+			continue
+		}
+		out[y-from] = TerritoryYear{
+			Births: row.Births.V, Pop: row.Pop.V, E0: row.E0.V, GDP: row.GDP.V, Gini: row.Gini.V,
+			Mortality: NewMortality(row.U5.V, row.Adult.V, row.Old.V),
+			Faith:     faith, Standing: standing,
+		}
+	}
+	return out
+}
+
+// shares validates a distribution and returns it as a slice in the order of ids.
+func shares(where, name string, s Shares, ids []string, srcs map[string]Source, bad func(error)) ([]float64, bool) {
+	ok := true
+	if _, found := srcs[s.Src]; !found {
+		bad(fmt.Errorf("%s: %s has unknown source %q", where, name, s.Src))
+		ok = false
+	}
+	out := make([]float64, len(ids))
+	var sum float64
+	for k, v := range s.V {
+		i := indexOf(ids, k)
+		if i < 0 {
+			bad(fmt.Errorf("%s: %s has unknown category %q", where, name, k))
+			ok = false
+			continue
+		}
+		if v < 0 {
+			bad(fmt.Errorf("%s: %s.%s is negative", where, name, k))
+			ok = false
+		}
+		out[i] = v
+		sum += v
+	}
+	if math.Abs(sum-1) > sharesTolerance {
+		bad(fmt.Errorf("%s: %s shares sum to %.6g, not 1", where, name, sum))
+		ok = false
+	}
+	return out, ok
+}
+
+func indexOf(ids []string, id string) int {
+	for i, v := range ids {
+		if v == id {
+			return i
+		}
+	}
+	return -1
+}

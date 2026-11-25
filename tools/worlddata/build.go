@@ -1,0 +1,605 @@
+package main
+
+import (
+	"compress/gzip"
+	_ "embed"
+	"encoding/csv"
+	"errors"
+	"fmt"
+	"io"
+	"math"
+	"os"
+	"path/filepath"
+	"sort"
+	"strconv"
+	"strings"
+
+	"gopkg.in/yaml.v3"
+
+	"cestlavie/server/content"
+)
+
+//go:embed anchors.yml
+var anchorsYAML []byte
+
+// Source ids used in the tables (registered in content/world/sources.yml).
+const (
+	srcWPP       = "wpp2024"
+	srcGapminder = "gapminder"
+	srcEstimate  = "estimate"
+	srcModel     = "model"
+)
+
+const firstWPPYear = 1950
+
+type anchors struct {
+	E0        map[string]map[int]float64            `yaml:"e0"`
+	U5        map[string]map[int]float64            `yaml:"u5"`
+	Gini      map[string]map[int]float64            `yaml:"gini"`
+	GDPGrowth map[string][2]float64                 `yaml:"gdp_growth"`
+	Faith     map[string]map[int]map[string]float64 `yaml:"faith"`
+	Standing  map[string]map[string]map[int]float64 `yaml:"standing"`
+	Split     map[int]map[string]float64            `yaml:"vietnam_split"`
+}
+
+// country identifies a national series in the raw sources.
+type country struct{ iso3, geo string }
+
+var countries = map[string]country{
+	"vietnam": {"VNM", "vnm"}, "china": {"CHN", "chn"}, "usa": {"USA", "usa"},
+	"uk": {"GBR", "gbr"}, "russia": {"RUS", "rus"}, "india": {"IND", "ind"},
+}
+
+// val is one sourced number.
+type val struct {
+	v   float64
+	src string
+	est bool
+}
+
+// shr is a sourced distribution.
+type shr struct {
+	src string
+	est bool
+	v   map[string]float64
+}
+
+type yearData struct {
+	births, pop, u5, adult, old, e0, gdp, gini val
+	faith, standing                            shr
+}
+
+type wppRow struct{ pop, births, lex, q5, q1560 float64 }
+
+type sources struct {
+	wpp                    map[string]map[int]wppRow  // by ISO3
+	pop, cbr, income, gini map[string]map[int]float64 // by Gapminder geo
+}
+
+func build(cache, out string) error {
+	var a anchors
+	if err := yaml.Unmarshal(anchorsYAML, &a); err != nil {
+		return fmt.Errorf("anchors.yml: %w", err)
+	}
+	from, to, ids, err := readWorld(filepath.Join(out, "world.yml"))
+	if err != nil {
+		return err
+	}
+	src, err := loadSources(cache)
+	if err != nil {
+		return err
+	}
+	nations := map[string]map[int]*yearData{}
+	for _, id := range ids {
+		key := nationOf(id)
+		if _, done := nations[key]; done {
+			continue
+		}
+		c, ok := countries[key]
+		if !ok {
+			return fmt.Errorf("territory %q: no country mapping for %q", id, key)
+		}
+		n, err := buildNation(key, c, from, to, &a, src)
+		if err != nil {
+			return err
+		}
+		nations[key] = n
+	}
+	for _, id := range ids {
+		rows, err := territoryRows(id, nations[nationOf(id)], from, to, &a)
+		if err != nil {
+			return err
+		}
+		path := filepath.Join(out, id+".yml")
+		if err := os.WriteFile(path, []byte(render(id, rows, from, to)), 0o644); err != nil {
+			return err
+		}
+		fmt.Println("wrote", path)
+	}
+	return nil
+}
+
+func nationOf(territory string) string { return strings.SplitN(territory, "_", 2)[0] }
+
+func readWorld(path string) (from, to int, ids []string, err error) {
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		return 0, 0, nil, err
+	}
+	var w struct {
+		From        int `yaml:"from"`
+		To          int `yaml:"to"`
+		Territories []struct {
+			ID string `yaml:"id"`
+		} `yaml:"territories"`
+	}
+	if err := yaml.Unmarshal(raw, &w); err != nil {
+		return 0, 0, nil, fmt.Errorf("%s: %w", path, err)
+	}
+	for _, t := range w.Territories {
+		ids = append(ids, t.ID)
+	}
+	return w.From, w.To, ids, nil
+}
+
+// --- raw sources ---------------------------------------------------------------------------
+
+func loadSources(cache string) (*sources, error) {
+	s := &sources{}
+	var err error
+	if s.wpp, err = readWPP(filepath.Join(cache, "wpp2024_medium.csv.gz")); err != nil {
+		return nil, err
+	}
+	for name, dst := range map[string]*map[string]map[int]float64{
+		"gm_population.csv": &s.pop, "gm_birth_rate.csv": &s.cbr, "gm_income.csv": &s.income, "gm_gini.csv": &s.gini,
+	} {
+		if *dst, err = readGapminder(filepath.Join(cache, name)); err != nil {
+			return nil, err
+		}
+	}
+	return s, nil
+}
+
+func readWPP(path string) (map[string]map[int]wppRow, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, fmt.Errorf("%w (run `worlddata fetch` first)", err)
+	}
+	defer func() { _ = f.Close() }()
+	gz, err := gzip.NewReader(f)
+	if err != nil {
+		return nil, err
+	}
+	r := csv.NewReader(gz)
+	r.FieldsPerRecord = -1
+	head, err := r.Read()
+	if err != nil {
+		return nil, err
+	}
+	col := map[string]int{}
+	for i, h := range head {
+		col[strings.TrimPrefix(h, "ï»¿")] = i
+	}
+	need := []string{"ISO3_code", "Variant", "Time", "TPopulation1Jan", "Births", "LEx", "Q5", "Q1560"}
+	for _, n := range need {
+		if _, ok := col[n]; !ok {
+			return nil, fmt.Errorf("WPP file has no column %s", n)
+		}
+	}
+	want := map[string]bool{}
+	for _, c := range countries {
+		want[c.iso3] = true
+	}
+	out := map[string]map[int]wppRow{}
+	for {
+		rec, err := r.Read()
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		if err != nil {
+			return nil, err
+		}
+		iso := rec[col["ISO3_code"]]
+		if !want[iso] || rec[col["Variant"]] != "Medium" {
+			continue
+		}
+		year, err := strconv.Atoi(rec[col["Time"]])
+		if err != nil {
+			return nil, err
+		}
+		if year > 2100 { // trailing rows of the file carry no data
+			continue
+		}
+		var row wppRow
+		for name, dst := range map[string]*float64{
+			"TPopulation1Jan": &row.pop, "Births": &row.births, "LEx": &row.lex, "Q5": &row.q5, "Q1560": &row.q1560,
+		} {
+			if *dst, err = strconv.ParseFloat(rec[col[name]], 64); err != nil {
+				return nil, fmt.Errorf("WPP %s %d %s: %w", iso, year, name, err)
+			}
+		}
+		if out[iso] == nil {
+			out[iso] = map[int]wppRow{}
+		}
+		out[iso][year] = row
+	}
+	return out, nil
+}
+
+func readGapminder(path string) (map[string]map[int]float64, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, fmt.Errorf("%w (run `worlddata fetch` first)", err)
+	}
+	defer func() { _ = f.Close() }()
+	r := csv.NewReader(f)
+	if _, err := r.Read(); err != nil { // header
+		return nil, err
+	}
+	want := map[string]bool{}
+	for _, c := range countries {
+		want[c.geo] = true
+	}
+	out := map[string]map[int]float64{}
+	for {
+		rec, err := r.Read()
+		if errors.Is(err, io.EOF) {
+			break
+		}
+		if err != nil {
+			return nil, err
+		}
+		if !want[rec[0]] {
+			continue
+		}
+		year, err1 := strconv.Atoi(rec[1])
+		v, err2 := strconv.ParseFloat(rec[2], 64)
+		if err1 != nil || err2 != nil {
+			return nil, fmt.Errorf("%s: bad row %v", path, rec)
+		}
+		if out[rec[0]] == nil {
+			out[rec[0]] = map[int]float64{}
+		}
+		out[rec[0]][year] = v
+	}
+	return out, nil
+}
+
+// --- interpolation -------------------------------------------------------------------------
+
+// curve is a piecewise function through points, held constant outside them.
+type curve struct {
+	ys []int
+	vs []float64
+}
+
+func newCurve(m map[int]float64) curve {
+	c := curve{}
+	for y := range m {
+		c.ys = append(c.ys, y)
+	}
+	sort.Ints(c.ys)
+	for _, y := range c.ys {
+		c.vs = append(c.vs, m[y])
+	}
+	return c
+}
+
+func (c curve) at(y int, logScale bool) float64 {
+	n := len(c.ys)
+	if n == 0 {
+		return 0
+	}
+	if y <= c.ys[0] {
+		return c.vs[0]
+	}
+	if y >= c.ys[n-1] {
+		return c.vs[n-1]
+	}
+	i := sort.SearchInts(c.ys, y)
+	if c.ys[i] == y {
+		return c.vs[i]
+	}
+	t := float64(y-c.ys[i-1]) / float64(c.ys[i]-c.ys[i-1])
+	a, b := c.vs[i-1], c.vs[i]
+	if logScale {
+		return math.Exp(math.Log(a) + t*(math.Log(b)-math.Log(a)))
+	}
+	return a + t*(b-a)
+}
+
+// --- national series -----------------------------------------------------------------------
+
+func buildNation(key string, c country, from, to int, a *anchors, s *sources) (map[int]*yearData, error) {
+	w := s.wpp[c.iso3]
+	if len(w) == 0 {
+		return nil, fmt.Errorf("no WPP data for %s", c.iso3)
+	}
+	w50, ok := w[firstWPPYear]
+	if !ok || w[to].pop == 0 {
+		return nil, fmt.Errorf("WPP data for %s does not cover %d–%d", c.iso3, firstWPPYear, to)
+	}
+
+	popPts := map[int]float64{firstWPPYear: w50.pop * 1000}
+	for y, v := range s.pop[c.geo] {
+		if y < firstWPPYear {
+			popPts[y] = v
+		}
+	}
+	popC := newCurve(popPts)
+	cbrPts := map[int]float64{}
+	for y, v := range s.cbr[c.geo] {
+		cbrPts[y] = v
+	}
+	cbrC := newCurve(cbrPts)
+	e0C := newCurve(withEnd(a.E0[key], firstWPPYear, w50.lex))
+	u5C := newCurve(withEnd(a.U5[key], firstWPPYear, w50.q5/1000))
+
+	gdp := gdpSeries(s.income[c.geo], a.GDPGrowth[key], to)
+	gini := giniSeries(s.gini[c.geo], a.Gini[key])
+
+	out := map[int]*yearData{}
+	for y := from; y <= to; y++ {
+		d := &yearData{}
+		if row, ok := w[y]; ok {
+			d.pop = val{row.pop * 1000, srcWPP, false}
+			d.births = val{row.births * 1000, srcWPP, false}
+			d.e0 = val{row.lex, srcWPP, false}
+			d.u5 = val{row.q5 / 1000, srcWPP, false}
+			d.adult = val{row.q1560 / 1000, srcWPP, false}
+			old, err := solveOld(d.u5.v, d.adult.v, d.e0.v)
+			if err != nil {
+				return nil, fmt.Errorf("%s %d: %w", key, y, err)
+			}
+			d.old = val{old, srcModel, true}
+		} else {
+			_, exact := s.pop[c.geo][y]
+			d.pop = val{popC.at(y, true), srcGapminder, !exact}
+			d.births = val{d.pop.v * cbrC.at(y, false) / 1000, srcGapminder, true}
+			d.e0 = val{e0C.at(y, false), srcEstimate, true}
+			d.u5 = val{u5C.at(y, false), srcEstimate, true}
+			adult, err := solveAdult(d.u5.v, d.e0.v)
+			if err != nil {
+				return nil, fmt.Errorf("%s %d: %w", key, y, err)
+			}
+			d.adult = val{adult, srcModel, true}
+			d.old = val{1, srcModel, true}
+		}
+		d.gdp = gdp(y)
+		d.gini = gini(y)
+		out[y] = d
+	}
+	return out, nil
+}
+
+func withEnd(m map[int]float64, y int, v float64) map[int]float64 {
+	out := map[int]float64{y: v}
+	for k, x := range m {
+		if k < y {
+			out[k] = x
+		}
+	}
+	return out
+}
+
+func gdpSeries(pts map[int]float64, growth [2]float64, to int) func(int) val {
+	c := newCurve(pts)
+	last := c.ys[len(c.ys)-1]
+	return func(y int) val {
+		if y <= last {
+			_, exact := pts[y]
+			return val{c.at(y, true), srcGapminder, !exact}
+		}
+		v := pts[last]
+		for yy := last + 1; yy <= y; yy++ {
+			g := growth[0] + (growth[1]-growth[0])*float64(yy-(last+1))/float64(to-(last+1))
+			v *= 1 + g
+		}
+		return val{v, srcEstimate, true}
+	}
+}
+
+func giniSeries(published map[int]float64, early map[int]float64) func(int) val {
+	pts := map[int]float64{}
+	first := math.MaxInt
+	for y := range published {
+		first = min(first, y)
+	}
+	for y, v := range early {
+		if y < first {
+			pts[y] = v
+		}
+	}
+	for y, v := range published {
+		pts[y] = v / 100
+	}
+	c := newCurve(pts)
+	return func(y int) val {
+		if v, ok := published[y]; ok {
+			return val{v / 100, srcGapminder, false}
+		}
+		if y < first {
+			return val{c.at(y, false), srcEstimate, true}
+		}
+		return val{c.at(y, false), srcGapminder, true}
+	}
+}
+
+// solveAdult finds 45q15 that makes the model's life expectancy equal e0 (old-age multiplier 1).
+func solveAdult(u5, e0 float64) (float64, error) {
+	f := func(adult float64) float64 {
+		m := content.NewMortality(u5, adult, 1)
+		return m.LifeExpectancy()
+	}
+	return bisect(f, e0, 0.01, 0.98, false)
+}
+
+// solveOld finds the old-age multiplier that makes the model's life expectancy equal e0.
+func solveOld(u5, adult, e0 float64) (float64, error) {
+	f := func(old float64) float64 {
+		m := content.NewMortality(u5, adult, old)
+		return m.LifeExpectancy()
+	}
+	return bisect(f, e0, 0.05, 20, true)
+}
+
+// bisect solves f(x)=target for a decreasing f on [lo,hi]; unreachable targets clamp to the end.
+func bisect(f func(float64) float64, target, lo, hi float64, logScale bool) (float64, error) {
+	if f(lo) < target {
+		return lo, nil
+	}
+	if f(hi) > target {
+		return hi, nil
+	}
+	for range 80 {
+		mid := (lo + hi) / 2
+		if logScale {
+			mid = math.Sqrt(lo * hi)
+		}
+		if f(mid) > target {
+			lo = mid
+		} else {
+			hi = mid
+		}
+	}
+	return (lo + hi) / 2, nil
+}
+
+// --- territory rows ------------------------------------------------------------------------
+
+func territoryRows(id string, nation map[int]*yearData, from, to int, a *anchors) (map[int]*yearData, error) {
+	faith := faithCurves(a.Faith[id])
+	if faith == nil {
+		return nil, fmt.Errorf("territory %q: no Faith anchors", id)
+	}
+	standing := standingCurves(a.Standing[id])
+
+	var split func(int) float64
+	if strings.HasPrefix(id, "vietnam_") {
+		part := strings.TrimPrefix(id, "vietnam_")
+		pts := map[int]float64{}
+		for y, m := range a.Split {
+			v, ok := m[part]
+			if !ok {
+				return nil, fmt.Errorf("vietnam_split %d has no %q", y, part)
+			}
+			pts[y] = v
+		}
+		c := newCurve(pts)
+		split = func(y int) float64 { return c.at(y, false) }
+	}
+
+	out := map[int]*yearData{}
+	for y := from; y <= to; y++ {
+		d := *nation[y]
+		if split != nil {
+			share := split(y)
+			// Regional values are the national values scaled or inherited: always estimates.
+			for _, p := range []*val{&d.u5, &d.adult, &d.old, &d.e0, &d.gdp, &d.gini} {
+				p.est = true
+			}
+			d.pop = val{d.pop.v * share, d.pop.src, true}
+			d.births = val{d.births.v * share, d.births.src, true}
+		}
+		d.faith = shr{srcEstimate, true, roundShares(faith(y))}
+		st := map[string]float64{}
+		var sum float64
+		for cat, c := range standing {
+			v := math.Max(0, c.at(y, false))
+			st[cat] = v
+			sum += v
+		}
+		st["free"] = 1 - sum
+		d.standing = shr{srcEstimate, true, roundShares(st)}
+		out[y] = &d
+	}
+	return out, nil
+}
+
+func faithCurves(anch map[int]map[string]float64) func(int) map[string]float64 {
+	if len(anch) == 0 {
+		return nil
+	}
+	cats := map[string]map[int]float64{}
+	for y, m := range anch {
+		for _, id := range content.FaithIDs {
+			if cats[id] == nil {
+				cats[id] = map[int]float64{}
+			}
+			cats[id][y] = m[id]
+		}
+	}
+	curves := map[string]curve{}
+	for id, pts := range cats {
+		curves[id] = newCurve(pts)
+	}
+	return func(y int) map[string]float64 {
+		out := map[string]float64{}
+		var sum float64
+		for id, c := range curves {
+			out[id] = c.at(y, false)
+			sum += out[id]
+		}
+		for id := range out {
+			out[id] /= sum
+		}
+		return out
+	}
+}
+
+func standingCurves(anch map[string]map[int]float64) map[string]curve {
+	out := map[string]curve{}
+	for cat, pts := range anch {
+		out[cat] = newCurve(pts)
+	}
+	return out
+}
+
+// roundShares rounds to 4 decimals and puts the rounding remainder on the largest category so
+// the shares sum to exactly 1.
+func roundShares(m map[string]float64) map[string]float64 {
+	out := map[string]float64{}
+	var sum float64
+	best := ""
+	for k, v := range m {
+		out[k] = math.Round(v*1e4) / 1e4
+		sum += out[k]
+		if best == "" || out[k] > out[best] || (out[k] == out[best] && k < best) {
+			best = k
+		}
+	}
+	out[best] = math.Round((out[best]+1-sum)*1e4) / 1e4
+	return out
+}
+
+// --- output --------------------------------------------------------------------------------
+
+func render(id string, rows map[int]*yearData, from, to int) string {
+	var b strings.Builder
+	b.WriteString("# yaml-language-server: $schema=../schema/world-territory.schema.json\n")
+	b.WriteString("# GENERATED by tools/worlddata from the raw sources and tools/worlddata/anchors.yml.\n")
+	b.WriteString("# Do not edit by hand: change the generator or the anchors and rebuild (`make world-data`).\n")
+	b.WriteString("# Every value is [number, source id, estimated]; shares carry one source and flag per distribution.\n")
+	fmt.Fprintf(&b, "territory: %s\nyears:\n", id)
+	for y := from; y <= to; y++ {
+		d := rows[y]
+		fmt.Fprintf(&b, "  %d: {births: %s, pop: %s, u5: %s, adult: %s, old: %s, e0: %s, gdp: %s, gini: %s, faith: %s, standing: %s}\n",
+			y, fv(d.births, 0), fv(d.pop, 0), fv(d.u5, 5), fv(d.adult, 5), fv(d.old, 4), fv(d.e0, 2), fv(d.gdp, 0), fv(d.gini, 3),
+			fs(d.faith, content.FaithIDs), fs(d.standing, content.StandingIDs))
+	}
+	return b.String()
+}
+
+func fv(v val, decimals int) string {
+	return fmt.Sprintf("[%s, %s, %t]", strconv.FormatFloat(v.v, 'f', decimals, 64), v.src, v.est)
+}
+
+func fs(s shr, order []string) string {
+	var parts []string
+	for _, id := range order {
+		if v := s.v[id]; v != 0 {
+			parts = append(parts, fmt.Sprintf("%s: %s", id, strconv.FormatFloat(v, 'f', -1, 64)))
+		}
+	}
+	return fmt.Sprintf("{s: %s, e: %t, v: {%s}}", s.src, s.est, strings.Join(parts, ", "))
+}

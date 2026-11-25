@@ -92,11 +92,23 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	}
 	setToken(soul.Msg.Token)
 
-	start, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1900}))
+	start, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1900, Territory: "uk"}))
 	if err != nil {
 		t.Fatal(err)
 	}
 	lifeID := start.Msg.Life.LifeId
+	// The player's year/Territory override is honoured and bad ones are refused.
+	if l := start.Msg.Life; l.BirthYear != 1900 || l.Territory != "uk" || l.PolityName == "" || l.IncomeFifth < 1 || l.IncomeFifth > 5 {
+		t.Fatalf("override not honoured: %+v", l)
+	}
+	for _, bad := range []*pb.StartLifeRequest{{Territory: "atlantis"}, {BirthYear: 1700}} {
+		if _, err := client.StartLife(ctx, connect.NewRequest(bad)); connect.CodeOf(err) != connect.CodeInvalidArgument {
+			t.Fatalf("StartLife(%v) must be rejected, got: %v", bad, err)
+		}
+	}
+	if drawn, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{})); err != nil || drawn.Msg.Life.Territory == "" || drawn.Msg.Life.BirthYear < 1850 || drawn.Msg.Life.BirthYear > 2075 {
+		t.Fatalf("a default start must draw year and Territory: %v %v", drawn, err)
+	}
 
 	adv, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID}))
 	if err != nil {
@@ -104,7 +116,7 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	}
 	// Random seed: the Life may die before a decision card; retry with a new Life if so.
 	for tries := 0; lastDecision(adv.Msg) == nil && tries < 50; tries++ {
-		start, _ = client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1900}))
+		start, _ = client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1900, Territory: "uk"}))
 		lifeID = start.Msg.Life.LifeId
 		adv, _ = client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID}))
 	}
@@ -177,6 +189,7 @@ func lastDecision(a *pb.AdvanceResponse) *pb.Decision {
 func sameView(a, b *pb.LifeView) bool {
 	return a.LifeId == b.LifeId && a.Year == b.Year && a.Age == b.Age && a.DecisionNo == b.DecisionNo &&
 		a.Status == b.Status && a.ContentVersion == b.ContentVersion &&
+		a.Territory == b.Territory && a.Standing == b.Standing && a.Faith == b.Faith && a.IncomeFifth == b.IncomeFifth &&
 		a.Stats.Health == b.Stats.Health && a.Stats.Happiness == b.Stats.Happiness &&
 		a.Stats.Relations == b.Stats.Relations && a.Stats.Knowledge == b.Stats.Knowledge
 }

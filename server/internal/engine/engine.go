@@ -6,6 +6,7 @@ package engine
 
 import (
 	"fmt"
+	"math"
 	"math/rand/v2"
 	"sort"
 
@@ -72,6 +73,9 @@ type Life struct {
 	c         *content.Bundle
 	rng       *rand.Rand
 	birthYear int
+	origin    Origin
+	terr      *content.Territory
+	hazard    float64 // individual death-hazard modifier (Birth Standing, income fifth)
 	year      int
 	stats     Stats
 	status    Status
@@ -82,19 +86,35 @@ type Life struct {
 	cur       *Year
 }
 
-// Start begins a new Life.
-func Start(c *content.Bundle, seed uint64, birthYear int) *Life {
+// Start begins a new Life. The zero Birth draws the year (uniformly over the World range) and
+// the Territory (by the real births of that year); a set field overrides the draw. Birth
+// Standing, Faith and income fifth are then drawn from the Territory–year.
+func Start(c *content.Bundle, seed uint64, b Birth) (*Life, error) {
 	s := c.Life.StartStats
+	rng := rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15))
+	o, t, hazard, err := draw(c, rng, b)
+	if err != nil {
+		return nil, err
+	}
 	return &Life{
 		c:         c,
-		rng:       rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15)),
-		birthYear: birthYear,
-		year:      birthYear,
+		rng:       rng,
+		birthYear: o.Year,
+		origin:    o,
+		terr:      t,
+		hazard:    hazard,
+		year:      o.Year,
 		stats:     Stats{s[content.StatHealth], s[content.StatHappiness], s[content.StatRelations], s[content.StatKnowledge]},
 		status:    Running,
 		used:      map[string]bool{},
-	}
+	}, nil
 }
+
+// Origin returns where, when and into what the Life was born.
+func (l *Life) Origin() Origin { return l.origin }
+
+// Territory returns the Territory the Life was born in.
+func (l *Life) Territory() *content.Territory { return l.terr }
 
 // Status returns the current status.
 func (l *Life) Status() Status { return l.status }
@@ -153,10 +173,14 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 	return []Entry{e}, nil
 }
 
-// Replay rebuilds a Life from seed + choice log, stopping right after the last choice
-// (before the next Advance). Each choice is applied to the card the simulation stops at.
-func Replay(c *content.Bundle, seed uint64, birthYear int, choices []string) (*Life, error) {
-	l := Start(c, seed, birthYear)
+// Replay rebuilds a Life from seed + birth + choice log, stopping right after the last choice
+// (before the next Advance). Each choice is applied to the card the simulation stops at. Pass
+// the resolved Origin year and Territory as the Birth to rebuild a stored Life.
+func Replay(c *content.Bundle, seed uint64, b Birth, choices []string) (*Life, error) {
+	l, err := Start(c, seed, b)
+	if err != nil {
+		return nil, err
+	}
 	for i, id := range choices {
 		l.Advance()
 		if _, err := l.Choose(id); err != nil {
@@ -174,27 +198,28 @@ func (l *Life) step() Year {
 	if !l.started {
 		l.started = true
 		y.Entries = append(y.Entries, Entry{EventID: "birth", Text: l.c.Life.BirthText})
-		y.Stats = l.stats
-		l.year++
-		return y
 	}
 
-	// Mortality: base table, with Health raising or lowering the probability.
-	q := l.c.Mortality.Q(age)
+	// Mortality: the Territory–year table at this age, scaled by the individual hazard modifier
+	// (Birth Standing, income fifth) and by Health relative to its starting value.
+	m := &l.terr.At(l.year).Mortality
+	q := m.Q(age)
 	if l.stats.Health <= 0 {
 		q = 1
 	} else {
-		mod := 1 + float64(50-l.stats.Health)/100
-		if mod < 0.2 {
-			mod = 0.2
-		}
-		q = min(1, q*mod)
+		healthMod := 1 + float64(l.c.Life.StartStats[content.StatHealth]-l.stats.Health)/100
+		q = 1 - math.Pow(1-q, l.hazard*math.Max(healthMod, 0.2))
 	}
 	if l.rng.Float64() < q {
 		y.Entries = append(y.Entries, Entry{EventID: "death", Text: l.c.Life.DeathText})
 		y.Died = true
 		y.Stats = l.stats
 		l.status = Dead
+		return y
+	}
+	if age == 0 { // a newborn has no events
+		y.Stats = l.stats
+		l.year++
 		return y
 	}
 

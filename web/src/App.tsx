@@ -78,6 +78,9 @@ export function App({ api }: { api: Api }) {
         <p className="mt-2 text-stone-400">
           {last.birthYear} – {last.year}, thọ {last.age} tuổi
         </p>
+        <p className="mt-1 text-sm text-stone-500">
+          {last.territoryName} · {last.polityName}
+        </p>
         <div className="mt-6 text-left">
           <StatBars stats={last.stats} />
         </div>

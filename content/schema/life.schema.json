@@ -3,22 +3,103 @@
   "title": "life.yml",
   "type": "object",
   "additionalProperties": false,
-  "required": ["mortality_table", "start_stats", "event_chance", "birth_text", "death_text"],
+  "required": [
+    "mortality_modifiers",
+    "start_stats",
+    "event_chance",
+    "birth_text",
+    "death_text"
+  ],
   "properties": {
-    "mortality_table": { "type": "string", "description": "id of a table in mortality.yml" },
     "start_stats": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["health", "happiness", "relations", "knowledge"],
+      "required": [
+        "health",
+        "happiness",
+        "relations",
+        "knowledge"
+      ],
       "properties": {
-        "health": { "type": "integer", "minimum": 0, "maximum": 100 },
-        "happiness": { "type": "integer", "minimum": 0, "maximum": 100 },
-        "relations": { "type": "integer", "minimum": 0, "maximum": 100 },
-        "knowledge": { "type": "integer", "minimum": 0, "maximum": 100 }
+        "health": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "happiness": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "relations": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "knowledge": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
       }
     },
-    "event_chance": { "type": "number", "minimum": 0, "maximum": 1 },
-    "birth_text": { "type": "string" },
-    "death_text": { "type": "string" }
+    "event_chance": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "birth_text": {
+      "type": "string"
+    },
+    "death_text": {
+      "type": "string"
+    },
+    "mortality_modifiers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "income_exponent",
+        "standing"
+      ],
+      "properties": {
+        "income_exponent": {
+          "type": "number",
+          "minimum": 0
+        },
+        "standing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "free",
+            "slave",
+            "serf",
+            "caste",
+            "persecuted"
+          ],
+          "properties": {
+            "free": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "slave": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "serf": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "caste": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "persecuted": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          }
+        }
+      }
+    }
   }
 }

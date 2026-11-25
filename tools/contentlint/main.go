@@ -1,5 +1,6 @@
 // Command contentlint checks the files in content/: schema (unknown keys, missing fields),
-// broken references and condition expressions with syntax errors. Exits 1 on any error.
+// broken references, condition expressions with syntax errors and the world data (every
+// Territory–year present, Polity timelines without gap or overlap, shares summing to 1). Exits 1 on any error.
 //
 //	go run ./tools/contentlint ../content
 package main
@@ -36,6 +37,7 @@ func Lint(dir string, w interface{ Write([]byte) (int, error) }) error {
 		}
 		return fmt.Errorf("contentlint: %w", err)
 	}
-	fmt.Fprintf(w, "OK %s: %d events, version %s\n", dir, len(b.Events), b.Version)
+	fmt.Fprintf(w, "OK %s: %d events, %d Territories %d–%d, version %s\n",
+		dir, len(b.Events), len(b.World.Territories), b.World.From, b.World.To, b.Version)
 	return nil
 }

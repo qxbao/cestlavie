@@ -1,0 +1,136 @@
+# Hand-authored anchors for the world-data build (tools/worlddata). Everything here is a project
+# ESTIMATE ("true to the spirit of the era"), informed by published demographic and historical
+# literature but not copied from any dataset; every value derived from it is flagged estimated.
+#
+# National series are keyed by country (vietnam, china, usa, uk, russia, india). Vietnam is split
+# into North/Central/South Territories by the population shares at the bottom.
+# Pre-1950 life expectancy and under-5 mortality are interpolated between these anchors and the
+# UN WPP 2024 value of 1950; later years come straight from WPP.
+
+# Life expectancy at birth, years, before 1950. Dips mark famines, epidemics, wars.
+e0:
+  uk: {1850: 40, 1865: 41, 1880: 43, 1900: 47, 1915: 50, 1918: 47, 1921: 56, 1935: 62, 1941: 64, 1946: 67}
+  usa: {1850: 39, 1862: 38, 1865: 35, 1870: 41, 1900: 47, 1918: 39, 1920: 55, 1935: 62, 1946: 67}
+  russia: {1850: 28, 1870: 30, 1892: 26, 1900: 32, 1914: 35, 1918: 27, 1921: 26, 1925: 41, 1932: 38, 1933: 30, 1937: 40, 1941: 33, 1942: 28, 1944: 35, 1946: 48, 1948: 55}
+  china: {1850: 32, 1860: 25, 1864: 24, 1870: 30, 1877: 24, 1880: 29, 1900: 31, 1920: 30, 1928: 29, 1931: 27, 1937: 27, 1943: 27, 1946: 33, 1949: 41}
+  india: {1850: 26, 1865: 25, 1877: 21, 1880: 25, 1897: 22, 1900: 24, 1908: 23, 1911: 22, 1918: 18, 1919: 22, 1921: 24, 1931: 27, 1941: 30, 1943: 25, 1946: 32, 1949: 38}
+  vietnam: {1850: 30, 1900: 31, 1930: 36, 1944: 29, 1945: 25, 1946: 36, 1949: 45}
+
+# Probability of dying before age 5, before 1950.
+u5:
+  uk: {1850: 0.26, 1880: 0.24, 1900: 0.19, 1918: 0.12, 1925: 0.08, 1935: 0.055, 1946: 0.045}
+  usa: {1850: 0.30, 1880: 0.27, 1900: 0.20, 1918: 0.16, 1925: 0.09, 1946: 0.045}
+  russia: {1850: 0.46, 1900: 0.40, 1917: 0.34, 1921: 0.45, 1925: 0.32, 1933: 0.40, 1940: 0.22, 1943: 0.30, 1946: 0.20}
+  china: {1850: 0.40, 1900: 0.40, 1930: 0.38, 1946: 0.28, 1949: 0.23}
+  india: {1850: 0.46, 1900: 0.45, 1918: 0.50, 1921: 0.46, 1946: 0.33, 1949: 0.30}
+  vietnam: {1850: 0.40, 1900: 0.38, 1930: 0.28, 1945: 0.33, 1949: 0.17}
+
+# Income inequality (Gini, 0-1) before the first published point; published points take over.
+gini:
+  uk: {1850: 0.52, 1900: 0.52, 1938: 0.46, 1960: 0.33}
+  usa: {1850: 0.48, 1913: 0.50, 1929: 0.52, 1945: 0.40, 1960: 0.37}
+  russia: {1850: 0.56, 1900: 0.55, 1917: 0.50, 1930: 0.30, 1960: 0.28}
+  china: {1850: 0.45, 1900: 0.46, 1950: 0.38, 1960: 0.30}
+  india: {1850: 0.48, 1900: 0.48, 1950: 0.40, 1960: 0.37}
+  vietnam: {1850: 0.42, 1900: 0.45, 1950: 0.45, 1975: 0.35}
+
+# GDP-per-capita growth per year after the last published year: [first year, 2075], linear decline.
+# A neutral baseline extrapolation, not a forecast (authored futures belong to the World Line).
+gdp_growth:
+  vietnam: [0.05, 0.02]
+  china: [0.04, 0.01]
+  usa: [0.015, 0.01]
+  uk: [0.012, 0.01]
+  russia: [0.02, 0.01]
+  india: [0.05, 0.02]
+
+# Faith shares at anchor years (linear in between, held outside). Categories as in the engine.
+faith:
+  uk:
+    1850: {christian: 0.99, jewish: 0.003, none: 0.005, other: 0.002}
+    1900: {christian: 0.985, jewish: 0.005, none: 0.008, other: 0.002}
+    1950: {christian: 0.95, jewish: 0.006, none: 0.04, other: 0.004}
+    2000: {christian: 0.74, muslim: 0.027, hindu: 0.01, buddhist: 0.003, jewish: 0.004, none: 0.2, other: 0.016}
+    2025: {christian: 0.5, muslim: 0.07, hindu: 0.025, buddhist: 0.005, jewish: 0.004, none: 0.38, other: 0.016}
+    2075: {christian: 0.33, muslim: 0.13, hindu: 0.035, buddhist: 0.007, jewish: 0.003, none: 0.47, other: 0.025}
+  usa:
+    1850: {christian: 0.96, jewish: 0.002, folk: 0.006, none: 0.03, other: 0.002}
+    1900: {christian: 0.955, jewish: 0.02, folk: 0.003, none: 0.02, other: 0.002}
+    1950: {christian: 0.92, jewish: 0.035, none: 0.04, other: 0.005}
+    2000: {christian: 0.81, muslim: 0.006, hindu: 0.005, buddhist: 0.007, jewish: 0.021, none: 0.13, other: 0.021}
+    2025: {christian: 0.62, muslim: 0.012, hindu: 0.01, buddhist: 0.008, jewish: 0.018, none: 0.31, other: 0.022}
+    2075: {christian: 0.48, muslim: 0.03, hindu: 0.02, buddhist: 0.012, jewish: 0.016, none: 0.41, other: 0.032}
+  russia:
+    1850: {christian: 0.91, muslim: 0.06, jewish: 0.01, buddhist: 0.005, folk: 0.015}
+    1900: {christian: 0.88, muslim: 0.07, jewish: 0.015, buddhist: 0.005, folk: 0.01, none: 0.01, other: 0.01}
+    1950: {christian: 0.35, muslim: 0.07, jewish: 0.01, buddhist: 0.005, none: 0.55, other: 0.015}
+    2000: {christian: 0.6, muslim: 0.08, jewish: 0.002, buddhist: 0.004, none: 0.3, other: 0.014}
+    2025: {christian: 0.68, muslim: 0.1, jewish: 0.002, buddhist: 0.006, none: 0.2, other: 0.012}
+    2075: {christian: 0.62, muslim: 0.15, jewish: 0.001, buddhist: 0.007, none: 0.2, other: 0.022}
+  china:
+    1850: {folk: 0.7, buddhist: 0.25, muslim: 0.02, christian: 0.001, other: 0.029}
+    1900: {folk: 0.7, buddhist: 0.24, muslim: 0.02, christian: 0.005, other: 0.035}
+    1950: {folk: 0.5, buddhist: 0.2, muslim: 0.025, christian: 0.01, none: 0.22, other: 0.045}
+    2000: {folk: 0.25, buddhist: 0.12, muslim: 0.018, christian: 0.03, none: 0.55, other: 0.032}
+    2025: {folk: 0.22, buddhist: 0.15, muslim: 0.018, christian: 0.035, none: 0.55, other: 0.027}
+    2075: {folk: 0.2, buddhist: 0.16, muslim: 0.02, christian: 0.05, none: 0.54, other: 0.03}
+  india:
+    1850: {hindu: 0.8, muslim: 0.14, buddhist: 0.002, christian: 0.003, folk: 0.02, other: 0.035}
+    1900: {hindu: 0.8, muslim: 0.14, christian: 0.01, buddhist: 0.002, folk: 0.02, other: 0.028}
+    1950: {hindu: 0.84, muslim: 0.1, christian: 0.023, buddhist: 0.002, folk: 0.005, other: 0.03}
+    2000: {hindu: 0.8, muslim: 0.13, christian: 0.024, buddhist: 0.008, folk: 0.003, none: 0.001, other: 0.034}
+    2025: {hindu: 0.79, muslim: 0.145, christian: 0.024, buddhist: 0.007, none: 0.003, other: 0.031}
+    2075: {hindu: 0.74, muslim: 0.19, christian: 0.026, buddhist: 0.007, none: 0.006, other: 0.031}
+  vietnam_north:
+    1850: {folk: 0.55, buddhist: 0.38, christian: 0.03, other: 0.04}
+    1900: {folk: 0.5, buddhist: 0.37, christian: 0.06, other: 0.07}
+    1950: {folk: 0.45, buddhist: 0.32, christian: 0.08, none: 0.05, other: 0.1}
+    2000: {folk: 0.2, buddhist: 0.12, christian: 0.08, none: 0.55, other: 0.05}
+    2025: {folk: 0.2, buddhist: 0.14, christian: 0.08, none: 0.52, other: 0.06}
+    2075: {folk: 0.18, buddhist: 0.14, christian: 0.08, none: 0.56, other: 0.04}
+  vietnam_central:
+    1850: {folk: 0.5, buddhist: 0.43, christian: 0.02, other: 0.05}
+    1900: {folk: 0.48, buddhist: 0.42, christian: 0.03, other: 0.07}
+    1950: {folk: 0.45, buddhist: 0.36, christian: 0.05, none: 0.04, other: 0.1}
+    2000: {folk: 0.2, buddhist: 0.22, christian: 0.04, none: 0.5, other: 0.04}
+    2025: {folk: 0.2, buddhist: 0.22, christian: 0.04, none: 0.5, other: 0.04}
+    2075: {folk: 0.18, buddhist: 0.2, christian: 0.04, none: 0.54, other: 0.04}
+  vietnam_south:
+    1850: {folk: 0.5, buddhist: 0.43, christian: 0.01, muslim: 0.005, other: 0.055}
+    1900: {folk: 0.45, buddhist: 0.4, christian: 0.03, other: 0.12}
+    1950: {folk: 0.3, buddhist: 0.4, christian: 0.08, none: 0.02, other: 0.2}
+    2000: {folk: 0.2, buddhist: 0.25, christian: 0.1, none: 0.4, other: 0.05}
+    2025: {folk: 0.2, buddhist: 0.25, christian: 0.1, none: 0.4, other: 0.05}
+    2075: {folk: 0.18, buddhist: 0.22, christian: 0.1, none: 0.45, other: 0.05}
+
+# Birth Standing: share of births per non-free category at anchor years (linear in between, held
+# by the end anchors); `free` is the remainder. Categories not listed for a Territory are 0.
+# persecuted = a group under legal discrimination or organised persecution at that time.
+standing:
+  usa:
+    slave: {1850: 0.145, 1864: 0.13, 1865: 0, 2075: 0}
+    persecuted: {1850: 0.003, 1865: 0.003, 1866: 0.12, 1964: 0.12, 1965: 0.03, 1980: 0.005, 2000: 0.002, 2075: 0.002}
+  russia:
+    serf: {1850: 0.37, 1860: 0.37, 1861: 0.3, 1863: 0, 2075: 0}
+    persecuted: {1850: 0.012, 1916: 0.012, 1917: 0.004, 1929: 0.004, 1930: 0.03, 1940: 0.04, 1953: 0.03, 1956: 0.005, 1990: 0.002, 2075: 0.002}
+  india:
+    caste: {1850: 0.155, 1950: 0.155, 2000: 0.16, 2025: 0.15, 2075: 0.1}
+  china:
+    slave: {1850: 0.01, 1909: 0.008, 1910: 0.002, 1956: 0.001, 1957: 0, 2075: 0}
+    serf: {1850: 0.002, 1958: 0.002, 1959: 0, 2075: 0}
+    persecuted: {1850: 0, 1950: 0, 1951: 0.03, 1957: 0.045, 1978: 0.045, 1979: 0.005, 1990: 0.002, 2075: 0.002}
+  vietnam_north:
+    persecuted: {1850: 0, 1975: 0, 1978: 0.003, 1989: 0.003, 1990: 0, 2075: 0}
+  vietnam_central:
+    persecuted: {1850: 0, 1975: 0, 1978: 0.002, 1989: 0.002, 1990: 0, 2075: 0}
+  vietnam_south:
+    persecuted: {1850: 0, 1975: 0, 1978: 0.015, 1989: 0.015, 1990: 0, 2075: 0}
+
+# Share of the Vietnamese population living in each Vietnam Territory (linear in between).
+vietnam_split:
+  1850: {north: 0.45, central: 0.35, south: 0.2}
+  1900: {north: 0.45, central: 0.32, south: 0.23}
+  1950: {north: 0.42, central: 0.31, south: 0.27}
+  2000: {north: 0.39, central: 0.29, south: 0.32}
+  2025: {north: 0.38, central: 0.29, south: 0.33}
+  2075: {north: 0.38, central: 0.28, south: 0.34}

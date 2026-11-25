@@ -44,34 +44,20 @@ type Env struct {
 
 // Life is the shared configuration of a Life (life.yml).
 type Life struct {
-	MortalityTable string         `yaml:"mortality_table"`
-	StartStats     map[string]int `yaml:"start_stats"`
-	EventChance    float64        `yaml:"event_chance"`
-	BirthText      string         `yaml:"birth_text"`
-	DeathText      string         `yaml:"death_text"`
+	Modifiers   MortalityModifiers `yaml:"mortality_modifiers"`
+	StartStats  map[string]int     `yaml:"start_stats"`
+	EventChance float64            `yaml:"event_chance"`
+	BirthText   string             `yaml:"birth_text"`
+	DeathText   string             `yaml:"death_text"`
 }
 
-// Band is an age range with yearly death probability q.
-type Band struct {
-	From int     `yaml:"from"`
-	To   int     `yaml:"to"`
-	Q    float64 `yaml:"q"`
-}
-
-// MortalityTable is a simple mortality table by age band.
-type MortalityTable struct {
-	ID    string `yaml:"id"`
-	Bands []Band `yaml:"bands"`
-}
-
-// Q returns the base death probability at the given age (ages past the last band are certain death).
-func (t *MortalityTable) Q(age int) float64 {
-	for _, b := range t.Bands {
-		if age >= b.From && age <= b.To {
-			return b.Q
-		}
-	}
-	return 1
+// MortalityModifiers scale the Territory–year death hazard for an individual Life.
+type MortalityModifiers struct {
+	// IncomeExponent: the hazard of an income fifth is proportional to (its income relative to the
+	// mean)^−IncomeExponent, normalised over the five fifths.
+	IncomeExponent float64 `yaml:"income_exponent"`
+	// Standing is the relative hazard of each Birth Standing, normalised over the Territory–year's shares.
+	Standing map[string]float64 `yaml:"standing"`
 }
 
 // Outcome is a weighted result.
@@ -118,11 +104,11 @@ func (e *Event) Eligible(env Env) (bool, error) {
 
 // Bundle is all content, loaded and validated.
 type Bundle struct {
-	Version   string // content hash, stored with the Life so it can be reproduced
-	Life      Life
-	Mortality *MortalityTable
-	Events    []*Event // ordered by id so results are deterministic
-	byID      map[string]*Event
+	Version string // content hash, stored with the Life so it can be reproduced
+	Life    Life
+	World   *World
+	Events  []*Event // ordered by id so results are deterministic
+	byID    map[string]*Event
 }
 
 // Event looks an event up by id.
@@ -148,34 +134,14 @@ func Load(fsys fs.FS) (*Bundle, error) {
 		add("life.yml", err)
 	}
 
-	// mortality.yml
-	var mt struct {
-		Tables []*MortalityTable `yaml:"tables"`
-	}
-	if raw, ok := files["mortality.yml"]; !ok {
-		add("mortality.yml", errors.New("file missing"))
-	} else if err := decode(raw, &mt); err != nil {
-		add("mortality.yml", err)
-	}
-	tables := map[string]*MortalityTable{}
-	for _, t := range mt.Tables {
-		if _, dup := tables[t.ID]; dup {
-			add("mortality.yml", fmt.Errorf("mortality table %q has a duplicate id", t.ID))
-		}
-		tables[t.ID] = t
-		if len(t.Bands) == 0 {
-			add("mortality.yml", fmt.Errorf("table %q has no age bands", t.ID))
-		}
-		for _, bd := range t.Bands {
-			if bd.From > bd.To || bd.Q < 0 || bd.Q > 1 {
-				add("mortality.yml", fmt.Errorf("table %q: invalid band %d–%d q=%v", t.ID, bd.From, bd.To, bd.Q))
-			}
+	b.World = loadWorld(files, add)
+	for _, id := range StandingIDs {
+		if m, ok := b.Life.Modifiers.Standing[id]; !ok || m <= 0 {
+			add("life.yml", fmt.Errorf("mortality_modifiers.standing.%s must be > 0", id))
 		}
 	}
-	if t, ok := tables[b.Life.MortalityTable]; ok {
-		b.Mortality = t
-	} else {
-		add("life.yml", fmt.Errorf("mortality_table %q does not exist", b.Life.MortalityTable))
+	if b.Life.Modifiers.IncomeExponent < 0 {
+		add("life.yml", errors.New("mortality_modifiers.income_exponent must be >= 0"))
 	}
 	if b.Life.EventChance < 0 || b.Life.EventChance > 1 {
 		add("life.yml", fmt.Errorf("event_chance %v is outside [0,1]", b.Life.EventChance))

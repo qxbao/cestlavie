@@ -474,8 +474,15 @@ type LifeView struct {
 	// Number of choices made so far; send it back in ChooseRequest to block duplicate/stale choices.
 	DecisionNo     int32  `protobuf:"varint,7,opt,name=decision_no,json=decisionNo,proto3" json:"decision_no,omitempty"`
 	ContentVersion string `protobuf:"bytes,8,opt,name=content_version,json=contentVersion,proto3" json:"content_version,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	// Where and into what the Life was born (resolved by the engine).
+	Territory     string `protobuf:"bytes,9,opt,name=territory,proto3" json:"territory,omitempty"`                               // Territory id, e.g. "vietnam_south"
+	TerritoryName string `protobuf:"bytes,10,opt,name=territory_name,json=territoryName,proto3" json:"territory_name,omitempty"` // Vietnamese display name
+	PolityName    string `protobuf:"bytes,11,opt,name=polity_name,json=polityName,proto3" json:"polity_name,omitempty"`          // Vietnamese name of the Polity at birth
+	Standing      string `protobuf:"bytes,12,opt,name=standing,proto3" json:"standing,omitempty"`                                // Birth Standing id: free | slave | serf | caste | persecuted
+	Faith         string `protobuf:"bytes,13,opt,name=faith,proto3" json:"faith,omitempty"`                                      // Faith id
+	IncomeFifth   int32  `protobuf:"varint,14,opt,name=income_fifth,json=incomeFifth,proto3" json:"income_fifth,omitempty"`      // 1 = poorest … 5 = richest
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *LifeView) Reset() {
@@ -562,6 +569,48 @@ func (x *LifeView) GetContentVersion() string {
 		return x.ContentVersion
 	}
 	return ""
+}
+
+func (x *LifeView) GetTerritory() string {
+	if x != nil {
+		return x.Territory
+	}
+	return ""
+}
+
+func (x *LifeView) GetTerritoryName() string {
+	if x != nil {
+		return x.TerritoryName
+	}
+	return ""
+}
+
+func (x *LifeView) GetPolityName() string {
+	if x != nil {
+		return x.PolityName
+	}
+	return ""
+}
+
+func (x *LifeView) GetStanding() string {
+	if x != nil {
+		return x.Standing
+	}
+	return ""
+}
+
+func (x *LifeView) GetFaith() string {
+	if x != nil {
+		return x.Faith
+	}
+	return ""
+}
+
+func (x *LifeView) GetIncomeFifth() int32 {
+	if x != nil {
+		return x.IncomeFifth
+	}
+	return 0
 }
 
 type CreateGuestSoulRequest struct {
@@ -654,8 +703,10 @@ func (x *CreateGuestSoulResponse) GetToken() string {
 
 type StartLifeRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// 0 = the server picks one in 1850–2075 from the seed.
-	BirthYear     int32 `protobuf:"varint,1,opt,name=birth_year,json=birthYear,proto3" json:"birth_year,omitempty"`
+	// 0 = the engine draws the year uniformly over the World range (1850–2075).
+	BirthYear int32 `protobuf:"varint,1,opt,name=birth_year,json=birthYear,proto3" json:"birth_year,omitempty"`
+	// Empty = the engine draws the Territory by the real births of the birth year.
+	Territory     string `protobuf:"bytes,2,opt,name=territory,proto3" json:"territory,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -695,6 +746,13 @@ func (x *StartLifeRequest) GetBirthYear() int32 {
 		return x.BirthYear
 	}
 	return 0
+}
+
+func (x *StartLifeRequest) GetTerritory() string {
+	if x != nil {
+		return x.Territory
+	}
+	return ""
 }
 
 type StartLifeResponse struct {
@@ -1069,7 +1127,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\aentries\x18\x03 \x03(\v2\x13.cestlavie.v1.EntryR\aentries\x122\n" +
 	"\bdecision\x18\x04 \x01(\v2\x16.cestlavie.v1.DecisionR\bdecision\x12\x12\n" +
 	"\x04died\x18\x05 \x01(\bR\x04died\x12)\n" +
-	"\x05stats\x18\x06 \x01(\v2\x13.cestlavie.v1.StatsR\x05stats\"\x8f\x02\n" +
+	"\x05stats\x18\x06 \x01(\v2\x13.cestlavie.v1.StatsR\x05stats\"\xca\x03\n" +
 	"\bLifeView\x12\x17\n" +
 	"\alife_id\x18\x01 \x01(\tR\x06lifeId\x12\x1d\n" +
 	"\n" +
@@ -1080,14 +1138,23 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x06status\x18\x06 \x01(\x0e2\x18.cestlavie.v1.LifeStatusR\x06status\x12\x1f\n" +
 	"\vdecision_no\x18\a \x01(\x05R\n" +
 	"decisionNo\x12'\n" +
-	"\x0fcontent_version\x18\b \x01(\tR\x0econtentVersion\"\x18\n" +
+	"\x0fcontent_version\x18\b \x01(\tR\x0econtentVersion\x12\x1c\n" +
+	"\tterritory\x18\t \x01(\tR\tterritory\x12%\n" +
+	"\x0eterritory_name\x18\n" +
+	" \x01(\tR\rterritoryName\x12\x1f\n" +
+	"\vpolity_name\x18\v \x01(\tR\n" +
+	"polityName\x12\x1a\n" +
+	"\bstanding\x18\f \x01(\tR\bstanding\x12\x14\n" +
+	"\x05faith\x18\r \x01(\tR\x05faith\x12!\n" +
+	"\fincome_fifth\x18\x0e \x01(\x05R\vincomeFifth\"\x18\n" +
 	"\x16CreateGuestSoulRequest\"H\n" +
 	"\x17CreateGuestSoulResponse\x12\x17\n" +
 	"\asoul_id\x18\x01 \x01(\tR\x06soulId\x12\x14\n" +
-	"\x05token\x18\x02 \x01(\tR\x05token\"1\n" +
+	"\x05token\x18\x02 \x01(\tR\x05token\"O\n" +
 	"\x10StartLifeRequest\x12\x1d\n" +
 	"\n" +
-	"birth_year\x18\x01 \x01(\x05R\tbirthYear\"?\n" +
+	"birth_year\x18\x01 \x01(\x05R\tbirthYear\x12\x1c\n" +
+	"\tterritory\x18\x02 \x01(\tR\tterritory\"?\n" +
 	"\x11StartLifeResponse\x12*\n" +
 	"\x04life\x18\x01 \x01(\v2\x16.cestlavie.v1.LifeViewR\x04life\")\n" +
 	"\x0eGetLifeRequest\x12\x17\n" +

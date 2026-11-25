@@ -1,6 +1,6 @@
 # C'est la vie
 
-A life-simulation game grounded in real history that chains Lives together through Afterlives and reincarnation. Design: [`docs/game-design.md`](docs/game-design.md). Current phase: the scaffold, with one minimal Life running end to end on sample content.
+A life-simulation game grounded in real history that chains Lives together through Afterlives and reincarnation. Design: [`docs/game-design.md`](docs/game-design.md). Current phase: world data (Territory–year tables for 1850–2075) feeding where and when a Life is born and how it dies; events are still sample content.
 
 ## Requirements
 
@@ -22,10 +22,11 @@ Set `DATABASE_URL` if Postgres is not on the default `localhost:5432`.
 make check        # fast (≤ 60s, fails above 120s): lint + Go/web tests + content linter
 make check-slow   # Postgres integration (testcontainers, needs Docker)
 make gen          # regenerate code from proto/SQL
+make world-data   # download the raw sources (not committed) and rebuild content/world/
 ```
 
 Test-writing rules: see [`AGENTS.md`](AGENTS.md) and [ADR 0004](docs/adr/0004-seam-only-tests-two-gates.md).
 
 ## Layout
 
-`server/` (engine, content, rpc, store) · `web/` · `proto/` · `content/` (YAML + schema) · `tools/` (contentlint).
+`server/` (engine, content, rpc, store) · `web/` · `proto/` · `content/` (YAML + schema; `content/world/` holds the generated Territory–year tables) · `tools/` (contentlint, worlddata). Data sources and licenses: [`docs/data-sources.md`](docs/data-sources.md).

@@ -22,6 +22,7 @@ type Life struct {
 	Snapshot       json.RawMessage
 	CreatedAt      pgtype.Timestamptz
 	UpdatedAt      pgtype.Timestamptz
+	Territory      string
 }
 
 type Soul struct {

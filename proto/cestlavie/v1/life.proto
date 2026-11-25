@@ -74,6 +74,13 @@ message LifeView {
   // Number of choices made so far; send it back in ChooseRequest to block duplicate/stale choices.
   int32 decision_no = 7;
   string content_version = 8;
+  // Where and into what the Life was born (resolved by the engine).
+  string territory = 9;       // Territory id, e.g. "vietnam_south"
+  string territory_name = 10; // Vietnamese display name
+  string polity_name = 11;    // Vietnamese name of the Polity at birth
+  string standing = 12;       // Birth Standing id: free | slave | serf | caste | persecuted
+  string faith = 13;          // Faith id
+  int32 income_fifth = 14;    // 1 = poorest … 5 = richest
 }
 
 message CreateGuestSoulRequest {}
@@ -83,8 +90,10 @@ message CreateGuestSoulResponse {
 }
 
 message StartLifeRequest {
-  // 0 = the server picks one in 1850–2075 from the seed.
+  // 0 = the engine draws the year uniformly over the World range (1850–2075).
   int32 birth_year = 1;
+  // Empty = the engine draws the Territory by the real births of the birth year.
+  string territory = 2;
 }
 message StartLifeResponse {
   LifeView life = 1;

@@ -2,12 +2,13 @@
 #   make check       fast: lint + Go/web tests + content linter. Budget 60s, fails above 120s.
 #   make check-slow  slow: Postgres integration (testcontainers, needs Docker), `slow` tag.
 #   make gen         regenerate code from proto (buf) and SQL (sqlc); generated code is committed.
+#   make world-data  download the raw world-data sources (not committed) and rebuild content/world/.
 
 BUDGET_WARN ?= 60
 BUDGET_FAIL ?= 120
 BUF         ?= go run github.com/bufbuild/buf/cmd/buf@v1.75.0
 
-.PHONY: check check-slow check-steps web-deps lint test content-lint gen build dev-db dev-db-down
+.PHONY: check check-slow check-steps web-deps lint test content-lint gen world-data build dev-db dev-db-down
 
 check:
 	@start=$$(date +%s); status=0; \
@@ -46,6 +47,11 @@ check-slow:
 gen:
 	$(BUF) generate
 	cd server && sqlc generate
+
+# Raw files are pinned by SHA-256 (tools/worlddata/sources.lock) and cached in
+# tools/worlddata/.cache (gitignored); the committed tables rebuild byte for byte.
+world-data:
+	cd tools && go run ./worlddata fetch && go run ./worlddata build
 
 build:
 	pnpm --dir web build

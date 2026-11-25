@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file cestlavie/v1/life.proto.
  */
 export const file_cestlavie_v1_life: GenFile = /*@__PURE__*/
-  fileDesc("ChdjZXN0bGF2aWUvdjEvbGlmZS5wcm90bxIMY2VzdGxhdmllLnYxIlAKBVN0YXRzEg4KBmhlYWx0aBgBIAEoBRIRCgloYXBwaW5lc3MYAiABKAUSEQoJcmVsYXRpb25zGAMgASgFEhEKCWtub3dsZWRnZRgEIAEoBSIlCgZFZmZlY3QSDAoEc3RhdBgBIAEoCRINCgVkZWx0YRgCIAEoBSJdCgVFbnRyeRIQCghldmVudF9pZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIMCgR0ZXh0GAMgASgJEiUKB2VmZmVjdHMYBCADKAsyFC5jZXN0bGF2aWUudjEuRWZmZWN0IikKDENob2ljZU9wdGlvbhIKCgJpZBgBIAEoCRINCgVsYWJlbBgCIAEoCSJmCghEZWNpc2lvbhIQCghldmVudF9pZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIMCgR0ZXh0GAMgASgJEisKB2Nob2ljZXMYBCADKAsyGi5jZXN0bGF2aWUudjEuQ2hvaWNlT3B0aW9uIqMBCgRZZWFyEgwKBHllYXIYASABKAUSCwoDYWdlGAIgASgFEiQKB2VudHJpZXMYAyADKAsyEy5jZXN0bGF2aWUudjEuRW50cnkSKAoIZGVjaXNpb24YBCABKAsyFi5jZXN0bGF2aWUudjEuRGVjaXNpb24SDAoEZGllZBgFIAEoCBIiCgVzdGF0cxgGIAEoCzITLmNlc3RsYXZpZS52MS5TdGF0cyLGAQoITGlmZVZpZXcSDwoHbGlmZV9pZBgBIAEoCRISCgpiaXJ0aF95ZWFyGAIgASgFEgwKBHllYXIYAyABKAUSCwoDYWdlGAQgASgFEiIKBXN0YXRzGAUgASgLMhMuY2VzdGxhdmllLnYxLlN0YXRzEigKBnN0YXR1cxgGIAEoDjIYLmNlc3RsYXZpZS52MS5MaWZlU3RhdHVzEhMKC2RlY2lzaW9uX25vGAcgASgFEhcKD2NvbnRlbnRfdmVyc2lvbhgIIAEoCSIYChZDcmVhdGVHdWVzdFNvdWxSZXF1ZXN0IjkKF0NyZWF0ZUd1ZXN0U291bFJlc3BvbnNlEg8KB3NvdWxfaWQYASABKAkSDQoFdG9rZW4YAiABKAkiJgoQU3RhcnRMaWZlUmVxdWVzdBISCgpiaXJ0aF95ZWFyGAEgASgFIjkKEVN0YXJ0TGlmZVJlc3BvbnNlEiQKBGxpZmUYASABKAsyFi5jZXN0bGF2aWUudjEuTGlmZVZpZXciIQoOR2V0TGlmZVJlcXVlc3QSDwoHbGlmZV9pZBgBIAEoCSI3Cg9HZXRMaWZlUmVzcG9uc2USJAoEbGlmZRgBIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldyIhCg5BZHZhbmNlUmVxdWVzdBIPCgdsaWZlX2lkGAEgASgJIloKD0FkdmFuY2VSZXNwb25zZRIhCgV5ZWFycxgBIAMoCzISLmNlc3RsYXZpZS52MS5ZZWFyEiQKBGxpZmUYAiABKAsyFi5jZXN0bGF2aWUudjEuTGlmZVZpZXciSAoNQ2hvb3NlUmVxdWVzdBIPCgdsaWZlX2lkGAEgASgJEhMKC2RlY2lzaW9uX25vGAIgASgFEhEKCWNob2ljZV9pZBgDIAEoCSJcCg5DaG9vc2VSZXNwb25zZRIkCgdvdXRjb21lGAEgAygLMhMuY2VzdGxhdmllLnYxLkVudHJ5EiQKBGxpZmUYAiABKAsyFi5jZXN0bGF2aWUudjEuTGlmZVZpZXcqWAoKTGlmZVN0YXR1cxIbChdMSUZFX1NUQVRVU19VTlNQRUNJRklFRBAAEhcKE0xJRkVfU1RBVFVTX1JVTk5JTkcQARIUChBMSUZFX1NUQVRVU19ERUFEEAIykAMKC0xpZmVTZXJ2aWNlEl4KD0NyZWF0ZUd1ZXN0U291bBIkLmNlc3RsYXZpZS52MS5DcmVhdGVHdWVzdFNvdWxSZXF1ZXN0GiUuY2VzdGxhdmllLnYxLkNyZWF0ZUd1ZXN0U291bFJlc3BvbnNlEkwKCVN0YXJ0TGlmZRIeLmNlc3RsYXZpZS52MS5TdGFydExpZmVSZXF1ZXN0Gh8uY2VzdGxhdmllLnYxLlN0YXJ0TGlmZVJlc3BvbnNlEkYKB0dldExpZmUSHC5jZXN0bGF2aWUudjEuR2V0TGlmZVJlcXVlc3QaHS5jZXN0bGF2aWUudjEuR2V0TGlmZVJlc3BvbnNlEkYKB0FkdmFuY2USHC5jZXN0bGF2aWUudjEuQWR2YW5jZVJlcXVlc3QaHS5jZXN0bGF2aWUudjEuQWR2YW5jZVJlc3BvbnNlEkMKBkNob29zZRIbLmNlc3RsYXZpZS52MS5DaG9vc2VSZXF1ZXN0GhwuY2VzdGxhdmllLnYxLkNob29zZVJlc3BvbnNlQi9aLWNlc3RsYXZpZS9zZXJ2ZXIvZ2VuL2Nlc3RsYXZpZS92MTtjZXN0bGF2aWV2MWIGcHJvdG8z");
+  fileDesc("ChdjZXN0bGF2aWUvdjEvbGlmZS5wcm90bxIMY2VzdGxhdmllLnYxIlAKBVN0YXRzEg4KBmhlYWx0aBgBIAEoBRIRCgloYXBwaW5lc3MYAiABKAUSEQoJcmVsYXRpb25zGAMgASgFEhEKCWtub3dsZWRnZRgEIAEoBSIlCgZFZmZlY3QSDAoEc3RhdBgBIAEoCRINCgVkZWx0YRgCIAEoBSJdCgVFbnRyeRIQCghldmVudF9pZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIMCgR0ZXh0GAMgASgJEiUKB2VmZmVjdHMYBCADKAsyFC5jZXN0bGF2aWUudjEuRWZmZWN0IikKDENob2ljZU9wdGlvbhIKCgJpZBgBIAEoCRINCgVsYWJlbBgCIAEoCSJmCghEZWNpc2lvbhIQCghldmVudF9pZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIMCgR0ZXh0GAMgASgJEisKB2Nob2ljZXMYBCADKAsyGi5jZXN0bGF2aWUudjEuQ2hvaWNlT3B0aW9uIqMBCgRZZWFyEgwKBHllYXIYASABKAUSCwoDYWdlGAIgASgFEiQKB2VudHJpZXMYAyADKAsyEy5jZXN0bGF2aWUudjEuRW50cnkSKAoIZGVjaXNpb24YBCABKAsyFi5jZXN0bGF2aWUudjEuRGVjaXNpb24SDAoEZGllZBgFIAEoCBIiCgVzdGF0cxgGIAEoCzITLmNlc3RsYXZpZS52MS5TdGF0cyK9AgoITGlmZVZpZXcSDwoHbGlmZV9pZBgBIAEoCRISCgpiaXJ0aF95ZWFyGAIgASgFEgwKBHllYXIYAyABKAUSCwoDYWdlGAQgASgFEiIKBXN0YXRzGAUgASgLMhMuY2VzdGxhdmllLnYxLlN0YXRzEigKBnN0YXR1cxgGIAEoDjIYLmNlc3RsYXZpZS52MS5MaWZlU3RhdHVzEhMKC2RlY2lzaW9uX25vGAcgASgFEhcKD2NvbnRlbnRfdmVyc2lvbhgIIAEoCRIRCgl0ZXJyaXRvcnkYCSABKAkSFgoOdGVycml0b3J5X25hbWUYCiABKAkSEwoLcG9saXR5X25hbWUYCyABKAkSEAoIc3RhbmRpbmcYDCABKAkSDQoFZmFpdGgYDSABKAkSFAoMaW5jb21lX2ZpZnRoGA4gASgFIhgKFkNyZWF0ZUd1ZXN0U291bFJlcXVlc3QiOQoXQ3JlYXRlR3Vlc3RTb3VsUmVzcG9uc2USDwoHc291bF9pZBgBIAEoCRINCgV0b2tlbhgCIAEoCSI5ChBTdGFydExpZmVSZXF1ZXN0EhIKCmJpcnRoX3llYXIYASABKAUSEQoJdGVycml0b3J5GAIgASgJIjkKEVN0YXJ0TGlmZVJlc3BvbnNlEiQKBGxpZmUYASABKAsyFi5jZXN0bGF2aWUudjEuTGlmZVZpZXciIQoOR2V0TGlmZVJlcXVlc3QSDwoHbGlmZV9pZBgBIAEoCSI3Cg9HZXRMaWZlUmVzcG9uc2USJAoEbGlmZRgBIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldyIhCg5BZHZhbmNlUmVxdWVzdBIPCgdsaWZlX2lkGAEgASgJIloKD0FkdmFuY2VSZXNwb25zZRIhCgV5ZWFycxgBIAMoCzISLmNlc3RsYXZpZS52MS5ZZWFyEiQKBGxpZmUYAiABKAsyFi5jZXN0bGF2aWUudjEuTGlmZVZpZXciSAoNQ2hvb3NlUmVxdWVzdBIPCgdsaWZlX2lkGAEgASgJEhMKC2RlY2lzaW9uX25vGAIgASgFEhEKCWNob2ljZV9pZBgDIAEoCSJcCg5DaG9vc2VSZXNwb25zZRIkCgdvdXRjb21lGAEgAygLMhMuY2VzdGxhdmllLnYxLkVudHJ5EiQKBGxpZmUYAiABKAsyFi5jZXN0bGF2aWUudjEuTGlmZVZpZXcqWAoKTGlmZVN0YXR1cxIbChdMSUZFX1NUQVRVU19VTlNQRUNJRklFRBAAEhcKE0xJRkVfU1RBVFVTX1JVTk5JTkcQARIUChBMSUZFX1NUQVRVU19ERUFEEAIykAMKC0xpZmVTZXJ2aWNlEl4KD0NyZWF0ZUd1ZXN0U291bBIkLmNlc3RsYXZpZS52MS5DcmVhdGVHdWVzdFNvdWxSZXF1ZXN0GiUuY2VzdGxhdmllLnYxLkNyZWF0ZUd1ZXN0U291bFJlc3BvbnNlEkwKCVN0YXJ0TGlmZRIeLmNlc3RsYXZpZS52MS5TdGFydExpZmVSZXF1ZXN0Gh8uY2VzdGxhdmllLnYxLlN0YXJ0TGlmZVJlc3BvbnNlEkYKB0dldExpZmUSHC5jZXN0bGF2aWUudjEuR2V0TGlmZVJlcXVlc3QaHS5jZXN0bGF2aWUudjEuR2V0TGlmZVJlc3BvbnNlEkYKB0FkdmFuY2USHC5jZXN0bGF2aWUudjEuQWR2YW5jZVJlcXVlc3QaHS5jZXN0bGF2aWUudjEuQWR2YW5jZVJlc3BvbnNlEkMKBkNob29zZRIbLmNlc3RsYXZpZS52MS5DaG9vc2VSZXF1ZXN0GhwuY2VzdGxhdmllLnYxLkNob29zZVJlc3BvbnNlQi9aLWNlc3RsYXZpZS9zZXJ2ZXIvZ2VuL2Nlc3RsYXZpZS92MTtjZXN0bGF2aWV2MWIGcHJvdG8z");
 
 /**
  * @generated from message cestlavie.v1.Stats
@@ -243,6 +243,50 @@ export type LifeView = Message<"cestlavie.v1.LifeView"> & {
    * @generated from field: string content_version = 8;
    */
   contentVersion: string;
+
+  /**
+   * Where and into what the Life was born (resolved by the engine).
+   *
+   * Territory id, e.g. "vietnam_south"
+   *
+   * @generated from field: string territory = 9;
+   */
+  territory: string;
+
+  /**
+   * Vietnamese display name
+   *
+   * @generated from field: string territory_name = 10;
+   */
+  territoryName: string;
+
+  /**
+   * Vietnamese name of the Polity at birth
+   *
+   * @generated from field: string polity_name = 11;
+   */
+  polityName: string;
+
+  /**
+   * Birth Standing id: free | slave | serf | caste | persecuted
+   *
+   * @generated from field: string standing = 12;
+   */
+  standing: string;
+
+  /**
+   * Faith id
+   *
+   * @generated from field: string faith = 13;
+   */
+  faith: string;
+
+  /**
+   * 1 = poorest … 5 = richest
+   *
+   * @generated from field: int32 income_fifth = 14;
+   */
+  incomeFifth: number;
 };
 
 /**
@@ -292,11 +336,18 @@ export const CreateGuestSoulResponseSchema: GenMessage<CreateGuestSoulResponse> 
  */
 export type StartLifeRequest = Message<"cestlavie.v1.StartLifeRequest"> & {
   /**
-   * 0 = the server picks one in 1850–2075 from the seed.
+   * 0 = the engine draws the year uniformly over the World range (1850–2075).
    *
    * @generated from field: int32 birth_year = 1;
    */
   birthYear: number;
+
+  /**
+   * Empty = the engine draws the Territory by the real births of the birth year.
+   *
+   * @generated from field: string territory = 2;
+   */
+  territory: string;
 };
 
 /**

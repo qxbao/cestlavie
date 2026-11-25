@@ -40,14 +40,15 @@ func (q *Queries) AppendChoice(ctx context.Context, arg AppendChoiceParams) (int
 }
 
 const createLife = `-- name: CreateLife :one
-INSERT INTO lives (soul_id, seed, birth_year, content_version)
-VALUES ($1, $2, $3, $4) RETURNING id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at
+INSERT INTO lives (soul_id, seed, birth_year, territory, content_version)
+VALUES ($1, $2, $3, $4, $5) RETURNING id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory
 `
 
 type CreateLifeParams struct {
 	SoulID         uuid.UUID
 	Seed           int64
 	BirthYear      int32
+	Territory      string
 	ContentVersion string
 }
 
@@ -56,6 +57,7 @@ func (q *Queries) CreateLife(ctx context.Context, arg CreateLifeParams) (Life, e
 		arg.SoulID,
 		arg.Seed,
 		arg.BirthYear,
+		arg.Territory,
 		arg.ContentVersion,
 	)
 	var i Life
@@ -70,6 +72,7 @@ func (q *Queries) CreateLife(ctx context.Context, arg CreateLifeParams) (Life, e
 		&i.Snapshot,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Territory,
 	)
 	return i, err
 }
@@ -86,7 +89,7 @@ func (q *Queries) CreateSoul(ctx context.Context, tokenHash string) (Soul, error
 }
 
 const getLife = `-- name: GetLife :one
-SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at FROM lives WHERE id = $1 AND soul_id = $2
+SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory FROM lives WHERE id = $1 AND soul_id = $2
 `
 
 type GetLifeParams struct {
@@ -108,6 +111,7 @@ func (q *Queries) GetLife(ctx context.Context, arg GetLifeParams) (Life, error) 
 		&i.Snapshot,
 		&i.CreatedAt,
 		&i.UpdatedAt,
+		&i.Territory,
 	)
 	return i, err
 }

@@ -24,11 +24,6 @@ import (
 	"cestlavie/server/internal/store"
 )
 
-const (
-	minBirthYear = 1850
-	maxBirthYear = 2075
-)
-
 type ctxKey struct{}
 
 // Service implements LifeService.
@@ -89,20 +84,17 @@ func (s *Service) StartLife(ctx context.Context, msg *connect.Request[pb.StartLi
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
 	seed := int64(binary.BigEndian.Uint64(raw[:]) >> 1) // 63 bits, non-negative
-	birth := int(req.BirthYear)
-	if birth == 0 {
-		birth = minBirthYear + int(seed%(maxBirthYear-minBirthYear+1))
+	l, err := engine.Start(s.c, uint64(seed), engine.Birth{Year: int(req.BirthYear), Territory: req.Territory})
+	if err != nil {
+		return nil, connect.NewError(connect.CodeInvalidArgument, err)
 	}
-	if birth < minBirthYear || birth > maxBirthYear {
-		return nil, connect.NewError(connect.CodeInvalidArgument, errors.New("birth_year outside 1850–2075"))
-	}
+	o := l.Origin()
 	row, err := s.q.CreateLife(ctx, store.CreateLifeParams{
-		SoulID: soulID(ctx), Seed: seed, BirthYear: int32(birth), ContentVersion: s.c.Version,
+		SoulID: soulID(ctx), Seed: seed, BirthYear: int32(o.Year), Territory: o.Territory, ContentVersion: s.c.Version,
 	})
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
-	l := engine.Start(s.c, uint64(seed), birth)
 	return connect.NewResponse(&pb.StartLifeResponse{Life: view(row, l)}), nil
 }
 
@@ -185,7 +177,7 @@ func (s *Service) load(ctx context.Context, id string) (store.Life, *engine.Life
 		return store.Life{}, nil, connect.NewError(connect.CodeFailedPrecondition,
 			errors.New("the Life was created with a different content version and cannot be reproduced"))
 	}
-	l, err := engine.Replay(s.c, uint64(row.Seed), int(row.BirthYear), row.Choices)
+	l, err := engine.Replay(s.c, uint64(row.Seed), engine.Birth{Year: int(row.BirthYear), Territory: row.Territory}, row.Choices)
 	if err != nil {
 		return store.Life{}, nil, connect.NewError(connect.CodeInternal, err)
 	}
@@ -204,8 +196,12 @@ func view(row store.Life, l *engine.Life) *pb.LifeView {
 	if row.Status == string(engine.Dead) || l.Status() == engine.Dead {
 		st = pb.LifeStatus_LIFE_STATUS_DEAD
 	}
+	o := l.Origin()
+	t := l.Territory()
 	return &pb.LifeView{
 		LifeId: row.ID.String(), BirthYear: row.BirthYear,
+		Territory: o.Territory, TerritoryName: t.NameVI, PolityName: t.PolityAt(o.Year).NameVI,
+		Standing: o.Standing, Faith: o.Faith, IncomeFifth: int32(o.IncomeFifth),
 		Year: int32(l.Year()), Age: int32(l.Age()), Stats: statsPB(l.Stats()),
 		Status: st, DecisionNo: int32(len(row.Choices)), ContentVersion: row.ContentVersion,
 	}

@@ -1,0 +1,112 @@
+package engine
+
+import (
+	"fmt"
+	"math"
+	"math/rand/v2"
+
+	"cestlavie/server/content"
+)
+
+// Birth selects where and when a Life is born. A zero field means "draw it".
+type Birth struct {
+	Year      int    // calendar year within the World range
+	Territory string // Territory id
+}
+
+// Origin is where, when and into what a Life was born.
+type Origin struct {
+	Year        int    `json:"year"`
+	Territory   string `json:"territory"`
+	Polity      string `json:"polity"`
+	Standing    string `json:"standing"`
+	Faith       string `json:"faith"`
+	IncomeFifth int    `json:"income_fifth"` // 1 = poorest … 5 = richest
+}
+
+const fifths = 5
+
+// draw resolves the birth of a Life. The random draws are always consumed in the same order,
+// so a Life born with an override replays identically when it is later rebuilt from the
+// resolved (year, Territory) alone.
+func draw(c *content.Bundle, rng *rand.Rand, b Birth) (Origin, *content.Territory, float64, error) {
+	w := c.World
+	yearDraw := w.From + rng.IntN(w.To-w.From+1)
+	terrDraw, standingDraw, faithDraw, fifthDraw := rng.Float64(), rng.Float64(), rng.Float64(), rng.Float64()
+
+	year := yearDraw
+	if b.Year != 0 {
+		if b.Year < w.From || b.Year > w.To {
+			return Origin{}, nil, 0, fmt.Errorf("birth year %d is outside %d–%d", b.Year, w.From, w.To)
+		}
+		year = b.Year
+	}
+
+	t := w.Territory(b.Territory)
+	switch {
+	case b.Territory != "" && t == nil:
+		return Origin{}, nil, 0, fmt.Errorf("unknown Territory %q", b.Territory)
+	case t == nil:
+		var total float64
+		for _, c := range w.Territories {
+			total += c.At(year).Births
+		}
+		r := terrDraw * total
+		t = w.Territories[len(w.Territories)-1]
+		for _, c := range w.Territories {
+			if r < c.At(year).Births {
+				t = c
+				break
+			}
+			r -= c.At(year).Births
+		}
+	}
+
+	ty := t.At(year)
+	o := Origin{
+		Year: year, Territory: t.ID, Polity: t.PolityAt(year).ID,
+		Standing:    content.StandingIDs[pick(ty.Standing, standingDraw)],
+		Faith:       content.FaithIDs[pick(ty.Faith, faithDraw)],
+		IncomeFifth: 1 + min(int(fifthDraw*fifths), fifths-1),
+	}
+	return o, t, hazardModifier(c.Life.Modifiers, ty, o), nil
+}
+
+// pick draws an index from shares by a uniform number in [0,1).
+func pick(shares []float64, u float64) int {
+	var total float64
+	for _, s := range shares {
+		total += s
+	}
+	r := u * total
+	for i, s := range shares {
+		if r < s {
+			return i
+		}
+		r -= s
+	}
+	return len(shares) - 1
+}
+
+// hazardModifier is the relative death hazard of an individual against its Territory–year, from
+// Birth Standing and income fifth. Both factors are normalised over the Territory–year's
+// distribution so that the population-wide mortality stays that of the table.
+func hazardModifier(m content.MortalityModifiers, ty *content.TerritoryYear, o Origin) float64 {
+	// Standing.
+	var mean float64
+	for i, id := range content.StandingIDs {
+		mean += ty.Standing[i] * m.Standing[id]
+	}
+	standing := m.Standing[o.Standing] / mean
+
+	// Income fifth: shares of income from a Lorenz curve L(p)=p^a whose Gini is the table's.
+	a := (1 + ty.Gini) / (1 - ty.Gini)
+	w := make([]float64, fifths)
+	var wMean float64
+	for k := range w {
+		share := math.Pow(float64(k+1)/fifths, a) - math.Pow(float64(k)/fifths, a)
+		w[k] = math.Pow(share*fifths, -m.IncomeExponent)
+		wMean += w[k] / fifths
+	}
+	return standing * w[o.IncomeFifth-1] / wMean
+}
