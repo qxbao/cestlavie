@@ -28,6 +28,9 @@ Do not copy the name, text or UI of 1in8b.
 
 - Content is declarative YAML + expr-lang conditions, with a schema and a linter (ADR 0003). Heavy statistical systems (mortality, income, birthplace, war) are Go code reading data tables.
 - LLMs only help draft content offline, reviewed by a human; no runtime content generation.
+- **MVP content target** (~1,300 cards): ~15 historical/context events for each of 54 buckets (9 Territories × 6 periods: 1850–1900, 1900–1945, 1945–1975, 1975–2000, 2000–2025, 2025–2075) ≈ 800; six more paths (e.g. monk, spy, human trafficker, artist, revolutionary, healer) ≈ 150; Afterlife, Roles and Anomalies ≈ 350.
+- **Variety measure**: two random Lives of the same Territory and period share under 30% of the cards they saw (measured by `balancesim`).
+- **Content pipeline**, four layers: (1) a sourced fact brief per bucket, AI-drafted and skimmed by a human, which the drafts must follow; (2) machine checks: `contentlint` and `balancesim`; (3) a separate AI pass that reads only wording (AGENTS.md rules) and historical accuracy against the brief; (4) human review: every card carries `draft`/`reviewed`, release builds fail on `draft`; sensitive cards (Vietnamese politics, religion, sex, children, genocide) are reviewed 100%, the rest by ~20% samples per bucket (whole bucket if the error rate is high); one content editor on the team owns tone and wording; a dev-mode review page lists cards by bucket with approve/flag.
 - i18n from day one; Vietnamese is the source language, English later.
 - Rated 18+. Crime, drugs, prostitution, violence, war, genocide, slavery… are allowed in narrative form with real consequences; sex is allowed but never described explicitly. Forbidden: any sexual content involving minors, and real-world how-to instructions (drug synthesis, weapons). Content warning at game start.
 
@@ -56,7 +59,12 @@ Do not copy the name, text or UI of 1in8b.
 - Pacing: about 15 seconds per year at 1× (a 70-year Life ≈ 18 minutes plus decision pauses), up to 16×; on average one decision card every 2–3 years (25–35 per Life), denser in turning-point years (war, marriage, arrest).
 - Legacy axes: wealth, power, longevity, happiness, lineage, historical mark. Infamy counts toward historical mark exactly like fame.
 - Phase 3 proves balance with 3 bright paths (exams/civil service, trade, military) and 3 dark paths (organized crime from runner to boss, corrupt official, con artist), playable in every era and Territory.
-- Balanced by bulk simulation: median Legacy of dark paths ≈ bright paths, with higher variance.
+- Balanced by bulk simulation (`balancesim`), for each bright/dark pair:
+  1. composite Legacy median within ±10%;
+  2. dark spread 1.2×–2.0× the bright one (a ceiling so dark paths are not a pure lottery);
+  3. tails: dark P90 above bright P90 (higher ceiling) and dark P10 below bright P10 (harder falls);
+  4. axis profile: the dark path wins on wealth or power and may lose on longevity, lineage or happiness.
+  After phase 4b also: 30–70% of dark Lives are never caught, and no Cosmology punishes dark Lives systematically (at least one treats them equal or better).
 - No shared morality stat; a Life records neutral Deeds and the Faith interprets them (ADR 0002).
 - Rare Anomalies (past-life memories, meeting familiar Souls, divine intervention), mostly triggered by Imprints.
 - Rebirth into one's own descendants or meeting old Souls is possible, rare and weighted; limited to the player's own Souls, no multiplayer in MVP.
@@ -87,7 +95,8 @@ Do not copy the name, text or UI of 1in8b.
 
 ### End of the Three Worlds
 
-- At the last year of the timeline (2075 for now) the **End of the Three Worlds** happens: an event that ends the mortal world, the Afterlife and the heavens together. It moves to the new last year whenever the timeline is extended. Lives alive in that year and Afterlives whose mortal time reaches it meet it; its exact outcome for Souls is designed with the World Line (phase 5b).
+- At the last year of the timeline (2075 for now) the **End of the Three Worlds** happens: an event that ends the mortal world, the Afterlife and the heavens together. It moves to the new last year whenever the timeline is extended. Lives alive in that year and Afterlives whose mortal time reaches it meet it.
+- Outcome: a **Kalpa** turns. Every Soul survives; the Kalpa counter goes up by one; the timeline restarts at 1850 and every Soul draws a new World Line. Souls present at the end play a dedicated scene and choose either to cross the Kalpa (rare Imprint "Kalpa-crosser") or to use the collapse of the three worlds to Abide or reach Buddhahood — an exit from the Cycle that only opens then. Memories of a former Kalpa feed Anomalies (e.g. remembering a world that had a year 2075).
 
 ### Cosmologies
 

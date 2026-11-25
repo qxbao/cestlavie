@@ -46,6 +46,10 @@ _Avoid_: class, job, afterlife career
 The event at the last year of the timeline that ends the mortal world, the Afterlife and the heavens together; it moves when the timeline is extended.
 _Avoid_: apocalypse, game over
 
+**Kalpa** (Đại kiếp):
+One turn of the whole world from 1850 to the End of the Three Worlds; when it ends a new Kalpa starts at 1850 and every Soul carries on.
+_Avoid_: season, reset, new game
+
 **Cosmology** (Vũ trụ quan):
 The set of Realms and shared rules that one or more Faiths share (Underworld – Six Paths, Abrahamic, Norse).
 _Avoid_: world, pantheon
