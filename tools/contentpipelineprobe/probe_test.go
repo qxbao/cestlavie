@@ -446,7 +446,7 @@ func TestCardStatus(t *testing.T) {
 	}
 
 	for _, k := range []string{"life event", "afterlife event", "quest step"} {
-		t.Run("mọi "+k+" mang status và vẫn là draft", func(t *testing.T) {
+		t.Run("mọi "+k+" mang status draft hoặc reviewed", func(t *testing.T) {
 			for _, c := range cs {
 				if c.kind != k {
 					continue
@@ -456,8 +456,9 @@ func TestCardStatus(t *testing.T) {
 					t.Errorf("%s %s: no status", c.file, c.id)
 					continue
 				}
-				if s.Value != "draft" {
-					t.Errorf("%s %s: status %q, existing content must stay draft until a human approves it", c.file, c.id, s.Value)
+				// Draft until a human approves it on the review page; reviewed afterwards.
+				if s.Value != "draft" && s.Value != "reviewed" {
+					t.Errorf("%s %s: status %q, want draft or reviewed", c.file, c.id, s.Value)
 				}
 				if v := get(c.node, "sensitive"); v != nil && v.Value != "true" && v.Value != "false" {
 					t.Errorf("%s %s: sensitive %q is not a boolean", c.file, c.id, v.Value)
