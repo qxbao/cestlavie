@@ -277,6 +277,26 @@ var (
 	// System words that must never reach a Vietnamese player.
 	english = regexp.MustCompile(`\b(Heat|Legacy|Pursuit|Soul|Life|Afterlife|Realm|Deed|Imprint|Renown|Power|Wealth|Devotion|Underworld|Faith|Judgment|Gate|draft|reviewed)\b`)
 	// Words that turn neutral narration into a verdict on the choice (ADR 0002: Faith judges, not the narrator).
+	// Proper names written with every syllable capitalised. The ones in lowerOK are also common nouns
+	// when lowercase (một sơn thần, miếu thổ địa), so only a capitalised first letter is checked.
+	properNames = []string{"Uổng Tử Thành", "Vọng Hương Đài", "Thập Điện", "Diêm Vương", "Tịnh Độ", "Lục Đạo", "Thiên Đình",
+		"Nam Thiên Môn", "Lăng Tiêu", "Ngọc Hoàng", "Mạnh Bà", "Nại Hà", "Phong Đô", "Chuyển Luân Vương", "Long Vương",
+		"Ngưu Đầu", "Mã Diện", "Vô Thường", "Địa Tạng", "Thành Hoàng", "Bàn Đào", "Nghiệt Kính", "Bạt Thiệt", "Tiễn Đao",
+		"Thiết Thụ", "Chưng Lung", "Đồng Trụ", "Đao Sơn", "Băng Sơn", "Du Oa", "Ngưu Khanh", "Thạch Áp", "Thung Cữu",
+		"Huyết Trì", "Trách Hình", "Hỏa Sơn", "Thạch Ma", "Đao Cứ", "Vô Gián", "Sơn Thần", "Hà Bá", "Thổ Địa"}
+	lowerOK = map[string]bool{"Sơn Thần": true, "Hà Bá": true, "Thổ Địa": true}
+	nameRe  = func() map[string]*regexp.Regexp {
+		m := map[string]*regexp.Regexp{}
+		for _, n := range properNames {
+			body := "(?i:" + regexp.QuoteMeta(n) + ")"
+			if lowerOK[n] {
+				f, size := utf8.DecodeRuneInString(n)
+				body = regexp.QuoteMeta(string(f)) + "(?i:" + regexp.QuoteMeta(n[size:]) + ")"
+			}
+			m[n] = regexp.MustCompile(`(?:^|[^\p{L}])(` + body + `)(?:[^\p{L}]|$)`)
+		}
+		return m
+	}()
 	moralising = []string{"lương tâm", "tội lỗi", "đáng đời", "trừng phạt", "ăn năn", "hối hận", "sai trái", "ác độc", "tội ác", "báo ứng", "quả báo"}
 )
 
@@ -297,6 +317,13 @@ func checkText(r *report, where, old, cur string, c *card) {
 	}
 	if m := oldTone.FindString(cur); m != "" {
 		r.errf("%s: old-style tone mark %q (write hòa, khỏe, thủy)", where, strings.TrimSpace(m))
+	}
+	for _, n := range properNames {
+		for _, m := range nameRe[n].FindAllStringSubmatch(cur, -1) {
+			if m[1] != n {
+				r.errf("%s: proper name %q must be written %q", where, m[1], n)
+			}
+		}
 	}
 	if lo, lc := utf8.RuneCountInString(old), utf8.RuneCountInString(cur); lo >= 12 && (lc*10 < lo*5 || lc*10 > lo*18) {
 		r.warnf("%s: length %d -> %d; keep about the same length (cards have little room)", where, lo, lc)

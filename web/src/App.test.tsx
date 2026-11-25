@@ -2,6 +2,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import { App } from "./App";
+import { vi } from "./i18n";
 import type { Api } from "./api";
 import { MS_PER_YEAR } from "./useLifeRun";
 
@@ -186,7 +187,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(await screen.findByText("Kiếp đã kết thúc")).toBeTruthy();
   expect(screen.getByRole("region", { name: "Di sản" })).toBeTruthy();
   expect(screen.getByText("Dấu ấn lịch sử")).toBeTruthy();
-  fireEvent.click(screen.getByText("Đến Phán xét"));
+  fireEvent.click(screen.getByText(vi.afterlife.toJudgment));
   const judgment = await screen.findByRole("region", { name: "Phán xét" });
   expect(judgment.textContent).toContain("Cõi giới: Cõi Âm");
   fireEvent.click(screen.getByText("Bước tiếp"));

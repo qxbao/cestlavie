@@ -94,6 +94,12 @@ func TestPolishGuardrail(t *testing.T) {
 		{"quỷ is not an old-style tone mark", func(s string) string {
 			return strings.Replace(s, "Giấy phép được cấp.", "Quỷ sai đóng dấu, giấy phép được cấp.", 1)
 		}, same, nil, nil},
+		{"a proper name in lowercase", func(s string) string {
+			return strings.Replace(s, "Giấy phép được cấp.", "Giấy phép được cấp ở Uổng tử thành.", 1)
+		}, same, []string{`proper name "Uổng tử thành" must be written "Uổng Tử Thành"`}, nil},
+		{"a common noun that is also a name stays lowercase", func(s string) string {
+			return strings.Replace(s, "Giấy phép được cấp.", "Giấy phép được cấp trước miếu thổ địa.", 1)
+		}, same, nil, nil},
 		{"a moralising word is a warning", func(s string) string {
 			return strings.Replace(s, "Giấy phép được cấp.", "Giấy phép được cấp, nhưng lương tâm bạn day dứt.", 1)
 		}, same, nil, []string{"judges the choice"}},

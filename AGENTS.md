@@ -48,5 +48,6 @@ Every string a player can read (content YAML `title`/`text`/`label`/`why`, names
 4. **The player's gender is unknown**: address them as *bạn*; never imply it (*hai cha con*, *anh ấy*) unless the content's `when` fixes it.
 5. **No sexual double meanings around children**: e.g. *ăn hiếp/bắt nạt*, never *hiếp*.
 6. **Display names are fixed** in `web/src/i18n.ts` and must match the names settled in `docs/game-design.md` (e.g. Wealth = *Tài sản*, Craft = *Tay nghề*, Deception = *Lừa lọc*, Stealth = *Ẩn mình*). Do not invent synonyms.
-7. Content tickets list in their evidence that the text was proofread, and reviewers read the Vietnamese text, not only the logic.
-8. Voice polishing (rewording only) follows `.agents/skills/vi-voice-polish/SKILL.md` and must pass `make polish-check` (tools/polishcheck), which fails on any change that is not player wording.
+7. **Proper names capitalise every syllable** (*Uổng Tử Thành, Vọng Hương Đài, Thập Điện, Thiên Đình, Ngọc Hoàng, Mạnh Bà*, hell names such as *Đao Sơn*); a deity class used as a common noun stays lowercase (*một sơn thần, miếu thổ địa*). `make polish-check` rejects a miscased name from its list (`tools/polishcheck`, `properNames`); add new names there.
+8. Content tickets list in their evidence that the text was proofread, and reviewers read the Vietnamese text, not only the logic.
+9. Voice polishing (rewording only) follows `.agents/skills/vi-voice-polish/SKILL.md` and must pass `make polish-check` (tools/polishcheck), which fails on any change that is not player wording.

@@ -20,6 +20,7 @@ import (
 	"sync"
 	"testing"
 	"unicode"
+	"unicode/utf8"
 
 	"cestlavie/server/content"
 	"gopkg.in/yaml.v3"
@@ -498,10 +499,11 @@ func TestUnderworldContent(t *testing.T) {
 		}
 	})
 
+	// Cards are written as draft; the AI pass and human review may move them on (checked, reviewed).
 	t.Run("cards_draft", func(t *testing.T) {
 		var bad []string
 		for _, cd := range cards {
-			if s := cd.inherited("status"); s == nil || s.Value != "draft" {
+			if s := cd.inherited("status"); s == nil || (s.Value != "draft" && s.Value != "checked" && s.Value != "reviewed") {
 				bad = append(bad, cd.name())
 			}
 		}
@@ -598,7 +600,9 @@ func TestUnderworldContent(t *testing.T) {
 			}
 			low := strings.ToLower(s)
 			for i := strings.Index(low, "hiếp"); i >= 0; {
-				if !strings.HasSuffix(strings.TrimRightFunc(low[:i], unicode.IsSpace), "uy") {
+				r, _ := utf8.DecodeLastRuneInString(low[:i])
+				inWord := i > 0 && unicode.IsLetter(r) // part of another word: thiếp (card, to doze off)
+				if !inWord && !strings.HasSuffix(strings.TrimRightFunc(low[:i], unicode.IsSpace), "uy") {
 					bad = append(bad, where+": \"hiếp\"")
 					break
 				}
