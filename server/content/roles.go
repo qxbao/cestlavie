@@ -48,6 +48,7 @@ type QuestChoice struct {
 
 // QuestStep is one scene of a quest line. A step either offers Choices or is a mortal-world Crossing.
 type QuestStep struct {
+	CardMeta `yaml:",inline"`
 	ID       string        `yaml:"id"`
 	Title    string        `yaml:"title"`
 	Text     string        `yaml:"text"`
@@ -71,9 +72,10 @@ type Quest struct {
 // Crossing is a scene of the mortal world, seen at the Territory–year the mortal clock has reached.
 // Text and FigureText use {year}, {territory} and {polity}; FigureText also {name} and {age}.
 type Crossing struct {
-	ID    string `yaml:"id"`
-	Title string `yaml:"title"`
-	Text  string `yaml:"text"`
+	CardMeta `yaml:",inline"`
+	ID       string `yaml:"id"`
+	Title    string `yaml:"title"`
+	Text     string `yaml:"text"`
 	// FigureRoles are the roles of the Life's Figures that may still be alive and are met here; FigureText
 	// replaces Text when one is.
 	FigureRoles []string      `yaml:"figure_roles"`
@@ -121,6 +123,8 @@ type Role struct {
 
 // EndOfWorlds is the placeholder content of the End of the Three Worlds (phase 5b designs the real one).
 type EndOfWorlds struct {
+	ID            string `yaml:"id"` // review key: its player-facing text goes through the release gate
+	CardMeta      `yaml:",inline"`
 	Title         string `yaml:"title"`
 	LifeText      string `yaml:"life_text"`      // for a Life alive in the last year
 	AfterlifeText string `yaml:"afterlife_text"` // for an Afterlife whose mortal time reaches it
@@ -329,6 +333,9 @@ func (b *Bundle) checkQuests(r *Role, cosmo *Cosmology, f func(string, ...any)) 
 			cf("needs a unique id, a title, a text and a refused_text")
 		}
 		crossing[c.ID] = true
+		for _, err := range b.checkMeta("card", c.CardMeta) {
+			cf("%v", err)
+		}
 		for _, role := range c.FigureRoles {
 			if !slices.Contains(figureRoles, role) {
 				cf("unknown figure role %q", role)
@@ -362,6 +369,9 @@ func (b *Bundle) checkQuests(r *Role, cosmo *Cosmology, f func(string, ...any)) 
 			sf := func(format string, args ...any) { qf("step %q: "+format, append([]any{s.ID}, args...)...) }
 			if s.ID == "" || s.Title == "" || s.Text == "" {
 				sf("needs an id, a title and a text")
+			}
+			for _, err := range b.checkMeta("card", s.CardMeta) {
+				sf("%v", err)
 			}
 			link := func(next string) {
 				if next != "" && !steps[next] {

@@ -7,6 +7,7 @@
 #   - from 1980: the competitive public-service exam.
 
 - id: civil_exam_imperial
+  status: draft
   title: Khoa thi
   text: Khoa thi mở ra, hàng ngàn sĩ tử đổ về trường thi. Cả họ trông vào bài làm của bạn.
   when: year < 1920 && age >= 12 && age <= 50 && (territory == "china" || territory startsWith "vietnam")
@@ -48,6 +49,7 @@
             - { when: "gdp >= 10", mult: 1.5, why: kỳ thi được giám sát nghiêm ngặt }
 
 - id: civil_exam_ranks
+  status: draft
   title: Kỳ sát hạch vào ngạch quan lại
   text: Muốn vào hàng ngũ viên chức nhà nước, bạn phải vượt qua kỳ sát hạch khắt khe.
   when: year < 1920 && age >= 14 && age <= 50 && !(territory == "china" || territory startsWith "vietnam")
@@ -56,6 +58,7 @@
   choices: *civil_exam_choices
 
 - id: civil_exam_state
+  status: draft
   title: Kỳ thi tuyển công chức
   text: Nhà nước mở kỳ thi tuyển cán bộ. Bao người dân quê trông vào đó để đổi đời.
   when: year >= 1920 && year < 1980 && age >= 14 && age <= 50
@@ -64,6 +67,7 @@
   choices: *civil_exam_choices
 
 - id: civil_exam_modern
+  status: draft
   title: Kỳ thi công chức cạnh tranh
   text: Cả ngàn hồ sơ dồn vào ít chỉ tiêu. Bạn có một suất dự thi.
   when: year >= 1980 && age >= 16 && age <= 55
@@ -72,6 +76,7 @@
   choices: *civil_exam_choices
 
 - id: civil_posting
+  status: draft
   title: Lệnh bổ nhiệm
   text: Một vị trí mới được giao cho bạn, ở một nơi xa kinh đô và khó khăn.
   when: age >= 20 && age <= 60 && power >= 5
@@ -106,6 +111,7 @@
           effects: { happiness: -2, power: -1 }
 
 - id: civil_petition
+  status: draft
   title: Đơn kêu oan
   text: Dân làng đến kêu oan về một việc làm sai của cấp trên, và việc ấy nằm trong tầm tay bạn.
   when: age >= 22 && power >= 8
@@ -134,6 +140,7 @@
           effects: { power: 1, happiness: -1 }
 
 - id: civil_promotion
+  status: draft
   title: Cơ hội thăng chức
   text: Một chức vụ cao hơn bỏ trống, và có nhiều người cùng nhắm tới.
   when: age >= 28 && age <= 62 && power >= 20
@@ -168,6 +175,7 @@
           deeds: [bribery]
 
 - id: civil_reform
+  status: draft
   title: Cuộc cải cách
   text: Một đợt cải cách lớn xáo trộn bộ máy, và vị trí của bạn bị đặt dấu hỏi.
   when: age >= 30 && age <= 62 && power >= 15
@@ -198,6 +206,7 @@
           effects: { power: -4, happiness: -2 }
 
 - id: civil_retire
+  status: draft
   title: Về hưu
   text: Sau một đời làm việc nhà nước, bạn nghĩ tới những năm cuối đời.
   when: age >= 55

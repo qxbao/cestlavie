@@ -1,7 +1,9 @@
 # C'est la vie — two verification gates per ADR 0004.
 #   make check       fast: lint + Go/web tests + content linter. Budget 60s, fails above 120s.
 #   make check-slow  slow: Postgres integration (testcontainers, needs Docker) and the proof-path balance run, `slow` tag.
-#   make balancesim  print the Legacy distributions of the six proof paths (10k Lives each).
+#   make balancesim  print the Legacy distributions of the six proof paths (10k Lives each) and the variety measure.
+#   make content-release  fail while any card is still a draft (release gate).
+#   make dev-server  run the server with the dev-only content review API (web: `pnpm dev`, open #/review).
 #   make gen         regenerate code from proto (buf) and SQL (sqlc); generated code is committed.
 #   make world-data  download the raw world-data sources (not committed) and rebuild content/world/.
 
@@ -9,7 +11,7 @@ BUDGET_WARN ?= 60
 BUDGET_FAIL ?= 120
 BUF         ?= go run github.com/bufbuild/buf/cmd/buf@v1.75.0
 
-.PHONY: balancesim check check-slow check-steps web-deps lint test content-lint gen world-data build dev-db dev-db-down
+.PHONY: content-release dev-server balancesim check check-slow check-steps web-deps lint test content-lint gen world-data build dev-db dev-db-down
 
 check:
 	@start=$$(date +%s); status=0; \
@@ -38,11 +40,20 @@ lint:
 # so a cached pass could hide a content change. Uncached runs cost well under a second.
 test:
 	cd server && go test -count=1 ./...
+	cd server && go test -count=1 -tags dev ./cmd/server
 	cd tools && go test -count=1 ./...
 	pnpm --dir web test
 
 content-lint:
 	cd tools && go run ./contentlint ../content
+
+# Release gate: content-lint plus every card must be reviewed (never part of make check: all content is draft until a human approves it).
+content-release:
+	cd tools && go run ./contentlint -release ../content
+
+# The review API is compiled in only with -tags dev; production builds (make build) never contain it.
+dev-server:
+	cd server && CONTENT_DIR=../content go run -tags dev ./cmd/server
 
 check-slow:
 	cd server && go test -tags slow -count=1 ./...

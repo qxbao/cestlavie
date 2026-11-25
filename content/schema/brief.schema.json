@@ -1,0 +1,23 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Fact brief of one bucket (Territory × period)",
+  "description": "content/briefs/<territory>/<period>.yml: sourced historical facts the drafted cards of the bucket must follow (docs/game-design.md, Content pipeline). Cards reference it with `brief: <territory>/<period>`.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["facts"],
+  "properties": {
+    "facts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["text", "source"],
+        "properties": {
+          "text": { "type": "string", "description": "one checkable fact, in English" },
+          "source": { "type": "string", "description": "where it comes from (work, archive or URL)" }
+        }
+      }
+    }
+  }
+}

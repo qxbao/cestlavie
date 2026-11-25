@@ -1,0 +1,62 @@
+// Command contentreview supports the AI review pass of the content pipeline: it prints the cards of one
+// bucket together with the bucket's fact brief in a compact form for a reviewing agent, and records the
+// agent's verdicts (ok or flag, with a note) into the bucket's review file under content/reviews/.
+//
+//	go run ./contentreview print  ../content vietnam_north/1945-1975
+//	go run ./contentreview record ../content vietnam_north/1945-1975 <card> ok|flag ["note"]
+//
+// The bucket "unbucketed" holds the cards that follow no brief. A verdict never changes a card's status:
+// only a human approval does (the dev review page).
+package main
+
+import (
+	"errors"
+	"fmt"
+	"io"
+	"os"
+	"strings"
+
+	"cestlavie/server/content/review"
+)
+
+func main() {
+	if err := run(os.Args[1:], os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
+
+func run(args []string, w io.Writer) error {
+	const usage = "usage: contentreview print <content dir> <bucket> | record <content dir> <bucket> <card> ok|flag [note]"
+	if len(args) < 3 {
+		return errors.New(usage)
+	}
+	cmd, dir, bucket := args[0], args[1], args[2]
+	if !review.ValidBucket(bucket) {
+		return fmt.Errorf("invalid bucket %q (want <territory>/<period> or %s)", bucket, review.Unbucketed)
+	}
+	switch {
+	case cmd == "print" && len(args) == 3:
+		var b strings.Builder
+		if err := review.Print(dir, bucket, &b); err != nil {
+			return err
+		}
+		_, err := io.WriteString(w, b.String())
+		return err
+	case cmd == "record" && len(args) >= 5:
+		card, err := review.Find(dir, args[3])
+		if err != nil {
+			return err
+		}
+		if card.Bucket != bucket {
+			return fmt.Errorf("card %q is in bucket %q, not %q", card.Key, card.Bucket, bucket)
+		}
+		v := review.Verdict{Card: card.Key, By: "ai", Verdict: args[4], Note: strings.Join(args[5:], " ")}
+		if err := review.Record(dir, bucket, v); err != nil {
+			return err
+		}
+		fmt.Fprintf(w, "recorded %s %s in reviews/%s.yml\n", v.Card, v.Verdict, bucket)
+		return nil
+	}
+	return errors.New(usage)
+}

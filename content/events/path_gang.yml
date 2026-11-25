@@ -8,6 +8,7 @@
 # Being caught is one branch: it leads to the `arrest` card (paths_shared.yml), never to an ending.
 
 - id: gang_runner_early
+  status: draft
   title: Chạy việc cho đàn anh
   text: Một đàn anh sai bạn chuyển hàng lậu qua các trạm gác và bến sông.
   when: year < 1920 && age >= 14 && underworld < 25
@@ -54,6 +55,7 @@
           effects: { relations: -2, underworld: -2, heat: -6 }
 
 - id: gang_runner_mid
+  status: draft
   title: Chạy việc cho đàn anh
   text: Hàng khan hiếm đẩy giá lên cao, và đàn anh cần người chuyển hàng chợ đen qua các khu phố.
   when: year >= 1920 && year < 1980 && age >= 14 && underworld < 25
@@ -62,6 +64,7 @@
   choices: *gang_runner_choices
 
 - id: gang_runner_modern
+  status: draft
   title: Chạy việc cho đàn anh
   text: Đàn anh cần người đi thu nợ, giao hàng và liên lạc cho đường dây.
   when: year >= 1980 && age >= 14 && underworld < 25
@@ -70,6 +73,7 @@
   choices: *gang_runner_choices
 
 - id: gang_enforcer
+  status: draft
   title: Lệnh của đàn anh
   text: Một cửa hàng chậm nộp tiền bảo kê, và đàn anh muốn bạn đứng ra giải quyết.
   when: age >= 18 && underworld >= 25 && underworld < 55
@@ -123,6 +127,7 @@
           effects: { underworld: -3, relations: -2 }
 
 - id: gang_boss
+  status: draft
   title: Chiếc ghế đầu
   text: Một tay đầu sỏ bị hạ, và cả địa bàn giờ chờ người đứng ra thay.
   when: age >= 25 && underworld >= 55
@@ -166,6 +171,7 @@
           effects: { underworld: -15, heat: -15, wealth: 4, happiness: 3 }
 
 - id: gang_front_business
+  status: draft
   title: Vỏ bọc làm ăn
   text: Tiền bẩn chất đống, và bạn cần một lớp vỏ hợp pháp là một tiệm buôn, một quán trọ hay một bến hàng để dùng nó.
   when: year < 1980 && age >= 22 && wealth >= 25 && underworld >= 30
@@ -201,6 +207,7 @@
           effects: { wealth: -8, happiness: -3 }
 
 - id: gang_front_business_modern
+  status: draft
   title: Công ty bình phong
   text: Tiền bẩn chất đống, và bạn cần một công ty hợp pháp trên giấy tờ để dùng nó.
   when: year >= 1980 && age >= 22 && wealth >= 25 && underworld >= 30
@@ -209,6 +216,7 @@
   choices: *gang_front_choices
 
 - id: gang_betrayal
+  status: draft
   title: Người cùng băng đã dao động
   text: Có người trong băng bạn bắt đầu im lặng một cách đáng ngờ.
   when: age >= 18 && alive.accomplice >= 1 && heat >= 25
@@ -248,6 +256,7 @@
           deeds: [violence]
 
 - id: gang_grand_heist
+  status: draft
   title: Phi vụ lớn nhất
   text: Một phi vụ lớn nhất đời được bày ra, đủ để chấm dứt cảnh chạy vạy hoặc chôn vùi cả băng nhóm.
   when: age >= 28 && age <= 60 && underworld >= 35

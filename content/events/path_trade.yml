@@ -6,6 +6,7 @@
 #   - from 1980: import–export, retail chains and online trade.
 
 - id: trade_venture_early
+  status: draft
   title: Chuyến hàng đường xa
   text: Có người rủ bạn góp vốn cho một chuyến hàng đi xa bằng thuyền hoặc xe thồ.
   when: year < 1920 && age >= 16 && age <= 70
@@ -47,6 +48,7 @@
           effects: { happiness: 1 }
 
 - id: trade_venture_mid
+  status: draft
   title: Mở thêm cửa hàng
   text: Một địa điểm tốt vừa trống, và bạn cân nhắc mở thêm một cửa hàng.
   when: year >= 1920 && year < 1980 && age >= 16 && age <= 70
@@ -55,6 +57,7 @@
   choices: *trade_venture_choices
 
 - id: trade_venture_modern
+  status: draft
   title: Mở rộng sang thị trường mới
   text: Một thị trường mới mở ra, với những mối nhập khẩu và kênh bán hàng mà trước đây bạn không có.
   when: year >= 1980 && age >= 16 && age <= 70
@@ -63,6 +66,7 @@
   choices: *trade_venture_choices
 
 - id: trade_state_economy
+  status: draft
   title: Chợ và chỉ tiêu
   text: Nhà nước quản việc mua bán, và buôn tự do có nghĩa là đi trên ranh giới của luật lệ.
   when: age >= 18 && age <= 65 && ((territory == "russia" && year >= 1930 && year < 1990) || (territory == "china" && year >= 1955 && year < 1985) || (territory startsWith "vietnam" && year >= 1955 && year < 1990))
@@ -97,6 +101,7 @@
           deeds: [trade]
 
 - id: trade_slump
+  status: draft
   title: Cơn suy thoái
   text: Giá cả và sức mua sụp đổ, và cửa hàng của bạn vắng khách.
   when: age >= 20 && age <= 70 && ((year >= 1929 && year <= 1935) || (year >= 2008 && year <= 2010) || (year >= 2020 && year <= 2021))
@@ -130,6 +135,7 @@
           effects: { wealth: -4, happiness: -2 }
 
 - id: trade_partner
+  status: draft
   title: Người cộng sự
   text: Một người cộng sự đề nghị chia chung lợi nhuận và rủi ro để mở rộng việc làm ăn.
   when: age >= 22 && wealth >= 10
@@ -158,6 +164,7 @@
           effects: { wealth: 2 }
 
 - id: trade_guild
+  status: draft
   title: Hội buôn và thuế má
   text: Hội buôn mời bạn đứng tên, đồng thời quan thuế dồn bạn vào thế phải chọn.
   when: age >= 28 && wealth >= 20
@@ -191,6 +198,7 @@
             - { when: "gdp >= 10", mult: 1.5, why: cơ quan thuế làm việc chặt chẽ }
 
 - id: trade_heir
+  status: draft
   title: Truyền nghiệp
   text: Bạn bắt đầu nghĩ đến chuyện giao việc làm ăn lại cho người kế nghiệp.
   when: age >= 50

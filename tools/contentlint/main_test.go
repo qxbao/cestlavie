@@ -2,6 +2,7 @@ package main
 
 import (
 	"bytes"
+	"cestlavie/server/content/review"
 	"io/fs"
 	"os"
 	"path/filepath"
@@ -79,6 +80,13 @@ func TestLint(t *testing.T) {
 		{"rank with an unknown travel right", "", "role-bad-travel-right", "unknown travel right \"teleport\""},
 		{"top rank cannot Abide", "", "role-top-no-abide", "the top rank needs a Pursuit that lets the Soul Abide"},
 		{"Territory default Faith is none", "testdata/world-bad-default-faith", "", "default_faith \"none\" must be a Faith other than none"},
+		{"brief of an unknown Territory", "", "brief-unknown-territory", "brief of unknown Territory \"atlantis\""},
+		{"brief of an unknown period", "", "brief-bad-period", "brief period \"1999-2001\" is not one of"},
+		{"brief fact without a source", "", "brief-no-source", "fact 0 has no source"},
+		{"card follows an unknown brief", "", "card-unknown-brief", "broken reference brief=\"vietnam_north/1900-1945\""},
+		{"card with an invalid status", "", "card-bad-status", "status \"done\" must be \"draft\" or \"reviewed\""},
+		{"card without a status", "", "card-missing-status", "status \"\" must be \"draft\" or \"reviewed\""},
+		{"sensitive that is not a boolean", "", "card-bad-sensitive", "cannot unmarshal"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -104,5 +112,29 @@ func TestLint(t *testing.T) {
 				t.Fatalf("a bad fixture must produce exactly its own error, got %d:\n%s", n, out.String())
 			}
 		})
+	}
+}
+
+// TestRelease: the release gate fails on drafts (the sample content is all draft) and passes once every
+// card is reviewed.
+func TestRelease(t *testing.T) {
+	var out bytes.Buffer
+	if err := Release("../../content", &out); err == nil || !strings.Contains(out.String(), "is draft, not reviewed") {
+		t.Fatalf("release must fail on draft cards, got err=%v\n%s", err, out.String())
+	}
+
+	dir := overlaid(t, "card-unknown-brief-none")
+	cards, err := review.List(dir)
+	if err != nil || len(cards) == 0 {
+		t.Fatalf("cards: %d, %v", len(cards), err)
+	}
+	for _, c := range cards {
+		if err := review.SetStatus(dir, c.Key, "reviewed"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	out.Reset()
+	if err := Release(dir, &out); err != nil {
+		t.Fatalf("release must pass when every card is reviewed: %v\n%s", err, out.String())
 	}
 }

@@ -19,6 +19,7 @@ roles:
       overthrow: { when: soul.merit < 50, chance: 0.3, text: Bạn bị lật đổ. }
     crossings:
       - id: lint_crossing
+        status: draft
         title: Cảnh thử
         text: Một cảnh ở dương gian.
         refused_text: Không thể qua được.
@@ -29,11 +30,13 @@ roles:
         name: Nhiệm vụ thử
         steps:
           - id: one
+            status: draft
             title: Bước một
             text: Đây là bước một.
             choices:
               - { id: go, label: Đi tiếp, text: Bạn đi tiếp., next: end }
           - id: end
+            status: draft
             title: Bước cuối
             text: Đây là bước cuối.
             choices:

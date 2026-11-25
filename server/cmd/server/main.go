@@ -25,9 +25,10 @@ func env(k, def string) string {
 
 func main() {
 	ctx := context.Background()
-	dsn := env("DATABASE_URL", "postgres://cestlavie:cestlavie@localhost:5432/cestlavie?sslmode=disable")
+	dsn := env("DATABASE_URL", "postgres://cestlavie:cestlavie@127.0.0.1:55432/cestlavie?sslmode=disable")
 
-	bundle, err := content.Load(os.DirFS(env("CONTENT_DIR", "content")))
+	contentDir := env("CONTENT_DIR", "content")
+	bundle, err := content.Load(os.DirFS(contentDir))
 	if err != nil {
 		log.Fatalf("invalid content: %v", err)
 	}
@@ -42,6 +43,7 @@ func main() {
 
 	mux := http.NewServeMux()
 	mux.Handle(rpc.NewHandler(store.New(pool), bundle))
+	registerDev(mux, contentDir)
 	addr := env("ADDR", ":8080")
 	log.Printf("listening on %s (content %s)", addr, bundle.Version)
 	log.Fatal(http.ListenAndServe(addr, mux))

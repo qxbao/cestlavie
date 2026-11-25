@@ -15,6 +15,9 @@ import (
 	"cestlavie/server/content"
 )
 
+// varietyLives is how many Lives are played in each Territory × period bucket for the variety measure.
+const varietyLives = 20
+
 // Paths are the six proof paths and the default Pursuit, in report order.
 var Paths = []string{"civil", "trade", "military", "gang", "corrupt", "con", "daily"}
 
@@ -22,6 +25,7 @@ func main() {
 	n := flag.Int("n", 10000, "Lives per path")
 	seed := flag.Uint64("seed", 1, "first seed")
 	only := flag.String("path", "", "run only this Pursuit")
+	variety := flag.Bool("variety", true, "also print the variety measure per bucket (skip with -variety=false)")
 	flag.Parse()
 	dir := "../content"
 	if flag.NArg() > 0 {
@@ -42,6 +46,22 @@ func main() {
 			os.Exit(1)
 		}
 		Print(os.Stdout, r)
+	}
+	if *variety && *only == "" {
+		vs, err := balance.MeasureVariety(b, varietyLives, *seed)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		PrintVariety(os.Stdout, vs)
+	}
+}
+
+// PrintVariety writes the variety measure per Territory × period (target: under 30% shared; not asserted yet).
+func PrintVariety(w io.Writer, vs []balance.Variety) {
+	fmt.Fprintf(w, "== variety: share of decision cards two random Lives of a bucket have in common (target < 30%%)\n")
+	for _, v := range vs {
+		fmt.Fprintf(w, "%-24s %d–%d  %5.1f%%  (%d Lives)\n", v.Territory, v.From, v.To, 100*v.Shared, v.Lives)
 	}
 }
 

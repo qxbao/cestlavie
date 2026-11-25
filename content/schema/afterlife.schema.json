@@ -5,6 +5,9 @@
   "type": "object",
   "additionalProperties": false,
   "definitions": {
+    "cardStatus": { "type": "string", "enum": ["draft", "reviewed"], "description": "review state; release builds fail on draft" },
+    "cardSensitive": { "type": "boolean", "description": "Vietnamese politics, religion, sex, children or genocide: reviewed 100% by a human" },
+    "cardBrief": { "type": "string", "pattern": "^[a-z_]+/[0-9]{4}-[0-9]{4}$", "description": "id of the fact brief the card follows: <territory>/<period>" },
     "questChoice": {
       "type": "object",
       "additionalProperties": false,
@@ -239,8 +242,9 @@
                   "items": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["id", "title", "text"],
+                    "required": ["id", "title", "text", "status"],
                     "properties": {
+                      "status": { "$ref": "#/definitions/cardStatus" }, "sensitive": { "$ref": "#/definitions/cardSensitive" }, "brief": { "$ref": "#/definitions/cardBrief" },
                       "id": { "type": "string" },
                       "title": { "type": "string" },
                       "text": { "type": "string" },
@@ -259,8 +263,9 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["id", "title", "text", "refused_text", "choices"],
+              "required": ["id", "title", "text", "refused_text", "choices", "status"],
               "properties": {
+                "status": { "$ref": "#/definitions/cardStatus" }, "sensitive": { "$ref": "#/definitions/cardSensitive" }, "brief": { "$ref": "#/definitions/cardBrief" },
                 "id": { "type": "string" },
                 "title": { "type": "string" },
                 "text": { "type": "string" },

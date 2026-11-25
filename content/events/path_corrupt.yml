@@ -8,6 +8,7 @@
 # Being caught leads to the `arrest` card (paths_shared.yml): bribe, flee, inform or stand trial.
 
 - id: corrupt_petty_early
+  status: draft
   title: Tiền trà nước
   text: Người dân đến cửa quan và ngầm hiểu rằng việc không "lót tay" thì hồ sơ không được xem.
   when: year < 1920 && age >= 18 && power < 25
@@ -54,6 +55,7 @@
           effects: { wealth: -3, relations: -2 }
 
 - id: corrupt_petty_mid
+  status: draft
   title: Giấy phép và tem phiếu
   text: Muốn có giấy phép, tem phiếu hay một suất nhà, người dân phải qua tay bạn, và ai cũng hiểu "lệ".
   when: year >= 1920 && year < 1980 && age >= 18 && power < 25
@@ -62,6 +64,7 @@
   choices: *corrupt_petty_choices
 
 - id: corrupt_petty_modern
+  status: draft
   title: Hồ sơ nằm trên bàn
   text: Hồ sơ cấp phép đang nằm trong tay bạn, và người nộp hồ sơ biết cách để nó "đi nhanh".
   when: year >= 1980 && age >= 18 && power < 25
@@ -70,6 +73,7 @@
   choices: *corrupt_petty_choices
 
 - id: corrupt_embezzle
+  status: draft
   title: Kho quỹ và sổ sách
   text: Một khoản tiền công đi qua tay bạn, và cuốn sổ thu chi chỉ có vài người được nhìn.
   when: year < 1980 && age >= 22 && power >= 15
@@ -118,6 +122,7 @@
           effects: { power: 2, renown: 2 }
 
 - id: corrupt_embezzle_modern
+  status: draft
   title: Quỹ dự án
   text: Một khoản ngân sách đi qua tay bạn, và các báo cáo giải ngân chỉ có vài người đọc kỹ.
   when: year >= 1980 && age >= 22 && power >= 15
@@ -126,6 +131,7 @@
   choices: *corrupt_embezzle_choices
 
 - id: corrupt_patron
+  status: draft
   title: Chạy chức
   text: Một chức vụ béo bở đang bỏ trống, và người ta ngầm có giá cho nó.
   when: age >= 25 && power >= 10 && wealth >= 10
@@ -170,6 +176,7 @@
           effects: { power: 2, wealth: 1 }
 
 - id: corrupt_inspection
+  status: draft
   title: Đoàn thanh tra
   text: Một đoàn thanh tra đến cơ quan bạn và bắt đầu lật lại sổ sách.
   when: age >= 25 && heat >= 20
@@ -220,6 +227,7 @@
           then: arrest
 
 - id: corrupt_tender
+  status: draft
   title: Hợp đồng lớn
   text: Một dự án lớn của nhà nước đang chờ người đứng ra giao thầu, và nhiều bên muốn lấy lòng bạn.
   when: age >= 30 && power >= 35
@@ -254,6 +262,7 @@
           effects: { power: -2, relations: -2 }
 
 - id: corrupt_fall
+  status: draft
   title: Ngọn gió đổi chiều
   text: Chính trị đổi chiều, và những người từng che chở bạn bị gạt đi một loạt.
   when: age >= 35 && power >= 30 && heat >= 15
@@ -284,6 +293,7 @@
           then: arrest
 
 - id: corrupt_grand_scheme
+  status: draft
   title: Mưu đồ lớn
   text: Một cơ hội hiếm có mở ra, một mưu đồ đủ lớn để đưa bạn lên đỉnh quyền lực, hoặc kéo bạn ngã xuống tận đáy.
   when: age >= 32 && age <= 65 && power >= 25

@@ -12,6 +12,7 @@ import (
 	"fmt"
 	"io/fs"
 	"path"
+	"regexp"
 	"slices"
 	"sort"
 	"strings"
@@ -162,10 +163,11 @@ type Choice struct {
 
 // Event is either automatic (Outcomes) or a decision card (Choices).
 type Event struct {
-	ID    string `yaml:"id"`
-	Title string `yaml:"title"`
-	Text  string `yaml:"text"`
-	When  string `yaml:"when"`
+	CardMeta `yaml:",inline"`
+	ID       string `yaml:"id"`
+	Title    string `yaml:"title"`
+	Text     string `yaml:"text"`
+	When     string `yaml:"when"`
 	// Pursuits: the event needs one of them as main or secondary Pursuit (empty = any).
 	Pursuits []string `yaml:"pursuits"`
 	// Realms: an Afterlife event, drawn only while the Soul is in one of them (empty = a Life event).
@@ -200,6 +202,7 @@ type Bundle struct {
 	Pursuits  []*Pursuit // in file order; exactly one is the default
 	Events    []*Event   // ordered by id so results are deterministic
 	byID      map[string]*Event
+	briefs    map[string]*Brief
 }
 
 // Event looks an event up by id.
@@ -226,6 +229,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	}
 
 	b.World = loadWorld(files, add)
+	b.loadBriefs(files, add)
 	b.loadAfterlife(files, add)
 	rawP, okP := files["pursuits.yml"]
 	b.loadPursuits(rawP, okP, func(err error) { add("pursuits.yml", err) })
@@ -304,6 +308,7 @@ func (b *Bundle) checkEvent(e *Event) []error {
 	bad := func(format string, a ...any) {
 		errs = append(errs, fmt.Errorf("event %q: "+format, append([]any{e.ID}, a...)...))
 	}
+	errs = append(errs, b.checkMeta(fmt.Sprintf("event %q", e.ID), e.CardMeta)...)
 	if e.Weight <= 0 {
 		bad("weight must be > 0")
 	}
@@ -459,6 +464,10 @@ func collect(fsys fs.FS) (map[string][]byte, error) {
 	return files, err
 }
 
+// reviewLine matches the review-state lines of a card (status, sensitive). They are left out of the content
+// version: approving a card through the review page must not change which content a Life was played on.
+var reviewLine = regexp.MustCompile(`(?m)^[ \t]*(?:- )?(?:status|sensitive):[^\n]*\n`)
+
 func version(files map[string][]byte) string {
 	names := make([]string, 0, len(files))
 	for n := range files {
@@ -467,9 +476,12 @@ func version(files map[string][]byte) string {
 	sort.Strings(names)
 	h := sha256.New()
 	for _, n := range names {
+		if strings.HasPrefix(n, "reviews/") || strings.HasPrefix(n, "briefs/") {
+			continue // review data does not change what a Life plays
+		}
 		h.Write([]byte(n))
 		h.Write([]byte{0})
-		h.Write(bytes.ReplaceAll(files[n], []byte("\r\n"), []byte("\n")))
+		h.Write(reviewLine.ReplaceAll(bytes.ReplaceAll(files[n], []byte("\r\n"), []byte("\n")), nil))
 		h.Write([]byte{0})
 	}
 	return hex.EncodeToString(h.Sum(nil))[:12]

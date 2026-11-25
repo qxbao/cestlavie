@@ -50,6 +50,7 @@ roles:
         ranks: [clerk]
         steps:
           - id: summons
+            status: draft
             title: Lệnh triệu hồn
             text: Sổ sinh tử ghi tên một người sắp mất ở dương gian. Bạn được giao đến đón hồn người ấy.
             choices:
@@ -64,11 +65,13 @@ roles:
                 effects: { essence: -1 }
                 next: to_mortal
           - id: to_mortal
+            status: draft
             title: Qua ranh giới hai cõi
             text: Bạn băng qua ranh giới giữa cõi âm và dương gian.
             crossing: sickbed
             next: report
           - id: report
+            status: draft
             title: Báo lại với cõi âm
             text: Bạn trở về, và người ta chờ bạn kể lại những gì đã thấy.
             choices:
@@ -81,6 +84,7 @@ roles:
                 text: Bạn chỉ kể phần cần kể, và giữ phần còn lại trong lòng.
     crossings:
       - id: sickbed
+        status: draft
         title: Bên giường bệnh
         text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Một người sắp lìa đời, và không ai nhìn thấy bạn."
         figure_roles: [child, spouse, sibling, mother, father]
@@ -98,6 +102,8 @@ roles:
 # PLACEHOLDER outcome of the End of the Three Worlds, which falls on the last year of the timeline
 # (`to` in world/world.yml). The real outcome is designed with the World Line in phase 5b.
 end_of_worlds:
+  id: end_of_worlds
+  status: draft
   title: Diệt vong tam giới
   life_text: Bầu trời rạn nứt. Dương gian, cõi âm và thiên giới cùng sụp đổ trong một khoảnh khắc, và bạn chứng kiến những giây phút cuối cùng của ba cõi.
   afterlife_text: Một tiếng vang vọng khắp cõi âm. Dương gian đã đến ngày tận thế, và cả ba cõi cùng rung chuyển.

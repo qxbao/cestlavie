@@ -3,22 +3,32 @@
 // Territory–year present, Polity timelines without gap or overlap, shares summing to 1). Exits 1 on any error.
 //
 //	go run ./tools/contentlint ../content
+//
+// With -release it also fails on every card still marked draft (make content-release).
 package main
 
 import (
 	"errors"
+	"flag"
 	"fmt"
 	"os"
 
 	"cestlavie/server/content"
+	"cestlavie/server/content/review"
 )
 
 func main() {
+	releaseMode := flag.Bool("release", false, "also fail on any card that is still a draft")
+	flag.Parse()
 	dir := "content"
-	if len(os.Args) > 1 {
-		dir = os.Args[1]
+	if flag.NArg() > 0 {
+		dir = flag.Arg(0)
 	}
-	if err := Lint(dir, os.Stdout); err != nil {
+	lint := Lint
+	if *releaseMode {
+		lint = Release
+	}
+	if err := lint(dir, os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
@@ -39,5 +49,28 @@ func Lint(dir string, w interface{ Write([]byte) (int, error) }) error {
 	}
 	fmt.Fprintf(w, "OK %s: %d events, %d Territories %d–%d, version %s\n",
 		dir, len(b.Events), len(b.World.Territories), b.World.From, b.World.To, b.Version)
+	return nil
+}
+
+// Release is Lint plus the release gate: every card must be reviewed, none may be a draft.
+func Release(dir string, w interface{ Write([]byte) (int, error) }) error {
+	if err := Lint(dir, w); err != nil {
+		return err
+	}
+	cards, err := review.List(dir)
+	if err != nil {
+		return fmt.Errorf("contentlint: %w", err)
+	}
+	drafts := 0
+	for _, c := range cards {
+		if c.Status != content.StatusReviewed {
+			drafts++
+			fmt.Fprintf(w, "ERROR %s: %s %q is %s, not reviewed\n", c.File, c.Kind, c.Key, c.Status)
+		}
+	}
+	if drafts > 0 {
+		return fmt.Errorf("contentlint: release blocked, %d of %d cards are not reviewed", drafts, len(cards))
+	}
+	fmt.Fprintf(w, "OK release: all %d cards reviewed\n", len(cards))
 	return nil
 }
