@@ -4,11 +4,11 @@
  */
 export const vi = {
   stats: {
-    health: "Sức khoẻ",
+    health: "Sức khỏe",
     happiness: "Hạnh phúc",
     relations: "Quan hệ",
     knowledge: "Tri thức",
-    wealth: "Của cải",
+    wealth: "Tài sản",
     power: "Quyền lực",
     renown: "Thanh danh",
     heat: "Hiềm nghi",
@@ -18,10 +18,10 @@ export const vi = {
     scholarship: "Học vấn",
     commerce: "Buôn bán",
     combat: "Võ lực",
-    craft: "Thủ công",
+    craft: "Tay nghề",
     persuasion: "Thuyết phục",
-    deception: "Lừa dối",
-    stealth: "Lén lút",
+    deception: "Lừa lọc",
+    stealth: "Ẩn mình",
     spirituality: "Tâm linh",
   },
   roles: {
@@ -42,7 +42,7 @@ export const vi = {
     reckless: "Liều lĩnh",
   },
   legacy: {
-    wealth: "Của cải",
+    wealth: "Tài sản",
     power: "Quyền lực",
     longevity: "Tuổi thọ",
     happiness: "Hạnh phúc",

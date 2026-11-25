@@ -33,3 +33,15 @@ A bloated test suite is a defect, not diligence. Fewer tests than you expect is 
 - Do not copy names, text or UI of 1in8b.life.
 - goose migrations live in `server/internal/store/schema/`; to change the schema add a new file, never edit an old one.
 - Go 1.26 (required by connect-go), pnpm, TypeScript 6 (typescript-eslint does not support 7 yet).
+
+## Player-facing Vietnamese text
+
+Every string a player can read (content YAML `title`/`text`/`label`/`why`, names, `web/src/i18n.ts`) ships to players as-is. Treat a typo as a bug.
+
+1. **Proofread every line you add or change** before finishing: spelling and tone marks (e.g. *hối lộ*, not *hồi lộ*; *che giấu*, not *che dấu*). When unsure of a word, use a plainer one.
+2. **One tone-mark style**: the modern one — *hòa, khỏe, khóe, thủy*, not *hoà, khoẻ, khoé, thuỷ*.
+3. **No English inside Vietnamese text**: never write stat or system names in English (*Heat*, *Legacy*…); use the in-game names from `web/src/i18n.ts` (*Hiềm nghi*, *Di sản*…) or plain words.
+4. **The player's gender is unknown**: address them as *bạn*; never imply it (*hai cha con*, *anh ấy*) unless the content's `when` fixes it.
+5. **No sexual double meanings around children**: e.g. *ăn hiếp/bắt nạt*, never *hiếp*.
+6. **Display names are fixed** in `web/src/i18n.ts` and must match the names settled in `docs/game-design.md` (e.g. Wealth = *Tài sản*, Craft = *Tay nghề*, Deception = *Lừa lọc*, Stealth = *Ẩn mình*). Do not invent synonyms.
+7. Content tickets list in their evidence that the text was proofread, and reviewers read the Vietnamese text, not only the logic.
