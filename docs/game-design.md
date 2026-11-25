@@ -85,11 +85,4 @@ Do not copy the name, text or UI of 1in8b.
 
 ## Delivery
 
-One parent ticket + sequential child tickets:
-
-1. Skeleton: monorepo, seeded engine, content schema + linter, ConnectRPC, React shell, Postgres; one minimal Life end to end.
-2. World data: Territory/Polity–year tables for 6 Territories, 1850–2075; mortality, income, birthplace.
-3. Life system: stats, Deeds, decision cards, dark paths, Legacy, balance simulation tool.
-4. Afterlife system: Judgment, Realms, Rebirth Gates, Imprints, Veneration.
-5. Cycle & meta: multiple Souls, World Line, Dissolution/Abiding, Chronicle, OAuth.
-6. Content: batches per Territory and Cosmology (repeated).
+Phases, status and progress to MVP: see `docs/roadmap.md`.

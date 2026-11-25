@@ -1,0 +1,52 @@
+# Roadmap
+
+Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
+
+**Progress to MVP: ~22% done, ~29% once 3b lands** (by the effort weights below; content and the Afterlife are the bulk of the remaining work).
+
+Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
+
+## MVP
+
+The MVP is reached when a player can play an endless Cycle (Life → Afterlife → Life…) across 6 countries / 9 Territories and 4 Cosmologies, with enough content that two Lives rarely feel alike, deployed on the web.
+
+| # | Phase | Scope | Weight | Status |
+|---|---|---|---|---|
+| 0 | Design | Vision, glossary, ADR 0001–0004, game design doc | 2 | ✅ done |
+| 1 | Skeleton | Monorepo, seeded pure Go engine, content schema + linter, ConnectRPC, Postgres, React client with year clock, two test gates | 5 | ✅ done |
+| 2 | World data | Territory/Polity–year tables 1850–2075 (9 Territories), birth draw, mortality with Standing/income modifiers, data sources | 5 | ✅ done |
+| 3a | Life systems | Extended stats, Skills, Pursuits, Figures, Deeds, risk labels + explanations, Legacy | 6 | ✅ done |
+| 3b | Proof paths & balance | 3 bright + 3 dark paths as content, `balancesim`, balance assertions in `make check-slow` | 6 | 🔄 running |
+| 4a | Afterlife engine | Afterlife as a second engine mode: Realm time on the same clock, Cosmology stats, past-life memory, inhabitants/factions, moving between Realms, second death; Judgment rules per Faith over Deeds; Rebirth Gates; Imprints and rebirth conditions; Conversion during a Life | 8 | ⏳ |
+| 4b | First Cosmologies | Underworld – Six Paths (Buddhism, folk/ancestor worship, Hinduism) and Christianity in full depth, incl. Realms for children who died young; Islam and Norse thin; Atheism → Dissolution | 8 | ⏳ |
+| 5a | Cycle & Souls | Multiple Souls per account, rebirth into one's own lineage, meeting familiar Souls, Veneration from simulated descendants, Dissolution and Abiding endings, Chronicle | 5 | ⏳ |
+| 5b | Future & World Line | Authored 2025–2075 scenarios (conflicts, climate, AI, pandemics) drawn per Soul into a fixed World Line | 4 | ⏳ |
+| 6 | Content waves | Historical events and Pursuit content per Territory and era (wars, famines, revolutions, colonial rule, partition…), more dark and bright paths, Anomalies, historical figures in the Afterlife (died before 1950). Several waves, each a ticket; LLM-drafted, human-reviewed | 20 | ⏳ |
+| 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ⏳ |
+| 8 | UX & visual design | Visual identity, Afterlife presentation, onboarding, content warning, accessibility, mobile layout, PWA install | 6 | ⏳ |
+| 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies, pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ⏳ |
+| 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
+| | **Total** | | **86** | |
+
+Done weight: 0 + 1 + 2 + 3a = 18 / 86 ≈ 22%; with 3b = 24 / 86 ≈ 29%.
+
+### Order and dependencies
+
+- 4a needs 3a (Deeds, Figures). 4b needs 4a.
+- 5a needs 4a (Rebirth Gates, Imprints) and the Figures roster (lineage, Veneration).
+- 5b can run in parallel with 4b (world data only).
+- 6 can start after 3b for Life content; Afterlife content waves start after 4b.
+- 8 can start any time after 4a; 9 and 10 come last.
+
+## After MVP
+
+Not scheduled; ordered roughly by expected value.
+
+1. **English localization** (content is Vietnamese-first; i18n keys exist from day one).
+2. **Full Islam and Norse Cosmologies**, plus cross-Cosmology Anomalies.
+3. **More countries/Territories** (e.g. Japan, Korea, France, Germany, Indonesia, Nigeria, Brazil), each a data + content wave.
+4. **Player influence on the World Line** (a powerful enough Life shifts the 2025–2075 scenarios for its Soul).
+5. **Steam (Tauri) and mobile (Capacitor) packaging.**
+6. **Social layer**: shared Chronicles, comparing Cycles, possibly meeting other players' Souls.
+7. **Content packs** as the only monetization (never selling RNG advantages).
+8. **Era before 1850** or a surreal far-future era beyond 2075.
