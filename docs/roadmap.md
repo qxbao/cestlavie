@@ -11,7 +11,8 @@ Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not ho
 Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-26, after phase 8a+.
 
 **In flight**
-- Nothing. 8a+ landed; the Afterlife and crossing scenes and the 375 px layout were not yet looked at in a browser (only a Life at desktop width).
+- 4b-2 Christianity, Islam, Norse — Bint ticket `01M8ABPK8X84DSC3PTNSW3YWBW` (replaces the shared-mode `01M89QE91K46Z1E7XQ4D58NYK4`, cancelled), running in its own worktree so content polish and review can go on in the main tree.
+- 8a+ landed; the Afterlife and crossing scenes and the 375 px layout were not yet looked at in a browser (only a Life at desktop width).
 
 **Waiting on the user**
 - Voice polish with Gemini: `make polish-todo` lists ~277 due units (old paths + the new Underworld cards). Can run now on the main tree.
@@ -20,8 +21,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 
 **Next, in order**
 1. AI pass (`contentreview`) over the polished cards → `checked`.
-2. 4b-2 Christianity, Islam, Norse — ticket `01M89QE91K46Z1E7XQ4D58NYK4` (created, depends on 4b-1).
-3. 5a Cycle & Souls, 5b Future & World Line (incl. the Kalpa outcome of the End of the Three Worlds), then the content waves (6).
+2. 5a Cycle & Souls, 5b Future & World Line (incl. the Kalpa outcome of the End of the Three Worlds), then the content waves (6).
 
 **Known gaps**
 - Balance: dark paths' worst 10% do not fall harder than bright ones yet (reported as KNOWN GAP in `make check-slow`, tuned in phase 9).
