@@ -35,7 +35,10 @@ type Card struct {
 	Brief     string `json:"brief"`
 	Bucket    string `json:"bucket"`
 	Text      string `json:"text"` // the whole card in Vietnamese, compact
-	line      int    // line of the status value
+	// Body is the whole card as data (conditions, choices, outcomes with weights, effects and odds),
+	// for the review page to lay out like an in-game card.
+	Body map[string]any `json:"body"`
+	line int            // line of the status value
 }
 
 // scanDirs are the directories holding cards.
@@ -121,6 +124,7 @@ func collect(n *yaml.Node, ids []string, section, file string, out *[]Card) {
 			var b strings.Builder
 			render(&b, n, 0)
 			c.Text = b.String()
+			_ = n.Decode(&c.Body) // aliases resolved; a card that does not decode keeps its Text
 			*out = append(*out, c)
 			return
 		}
