@@ -1,0 +1,83 @@
+# C'est la vie: settled design
+
+Summary of decisions from the grill session on 2026-11-25. Terms follow `GLOSSARY.md`; hard-to-reverse decisions live in `docs/adr/`.
+
+## Vision
+
+A life simulation inspired by the "live a random life drawn from real statistics" genre (reference: 1in8b.life), differing in three ways:
+
+1. **Norm-breaking choices do not inherently lead to bad outcomes.** Dark paths have expected success comparable to bright paths.
+2. **Afterlife and the Cycle.** Life → Afterlife → Life…, each phase affecting the others, looping endlessly until the player chooses to end it.
+3. **Controlled surrealism.** The earthly world follows history with rare Anomalies; the Afterlife is fully surreal.
+
+Do not copy the name, text or UI of 1in8b.
+
+## Platform & architecture
+
+- Responsive web + PWA first; package for Steam (Tauri) / mobile (Capacitor) later.
+- Server-authoritative Go engine with seeded RNG (ADR 0001). The `engine` package is pure, with no I/O.
+- Frontend: React 19 + Vite + strict TypeScript, Tailwind v4, Motion, TanStack Query.
+- API contract: ConnectRPC (protobuf, `buf`), generating types for Go and TS.
+- Storage: PostgreSQL (`pgx`, `sqlc`, `goose`). Each Life stores seed + choice log + content version + snapshot, and can be replayed exactly.
+- Accounts: anonymous guest (device token), upgradable to OAuth (Google/Discord) for sync.
+- Deployment: one Go binary embedding the built web app + managed Postgres, Docker, Fly.io/VPS.
+- Monorepo: `server/`, `web/`, `content/`, `proto/`, `tools/`.
+- No monetization in MVP; later content packs are possible, **never sell RNG advantages**.
+
+## Content
+
+- Content is declarative YAML + expr-lang conditions, with a schema and a linter (ADR 0003). Heavy statistical systems (mortality, income, birthplace, war) are Go code reading data tables.
+- LLMs only help draft content offline, reviewed by a human; no runtime content generation.
+- i18n from day one; Vietnamese is the source language, English later.
+- Rated 18+. Crime, drugs, prostitution, violence, war, genocide, slavery… are allowed in narrative form with real consequences; sex is allowed but never described explicitly. Forbidden: any sexual content involving minors, and real-world how-to instructions (drug synthesis, weapons). Content warning at game start.
+
+## World
+
+- Time span 1850–2075. The past (≤2025) is fixed. 2025–2075: UN WPP 2024 medium-variant baseline + authored scenarios drawn by probability; each Soul draws a fixed World Line. In MVP the player cannot change the World Line.
+- Data per Territory–year, each value with a source and an `estimated` flag; gaps interpolated/estimated; "true to the spirit of the era". Sources: Gapminder, HYDE, Maddison, Clio-Infra, HMD, OWID, UCDP/COW, UN WPP. Territories are tied to Polities that change over the years.
+- MVP: 6 Territories (Vietnam, China, USA, UK, Russia, India).
+
+## Life
+
+- Time runs in real time, year by year, like 1in8b (1×–16×, pause, auto mode). The server simulates up to the next decision and returns the event stream; the client plays it back on a clock. Decision cards always stop the clock; no penalty for hesitating.
+- First Life's birthplace: drawn from real births of that year, normalized over Territories that have content; the player may pick year/Territory when creating a Soul. From the second Life on, the Afterlife skews the distribution. Rebirth year is decided by the Realm/Judgment, anywhere in 1850–2075 (the Afterlife is outside time).
+- Core stats 0–100: Health, Happiness, Relationships, Knowledge. Resource: Wealth (era-adjusted). Plus: Power, Renown (can be negative), Heat (cools down), Underworld ties. Stats raise odds; they never decide outcomes.
+- Outcomes are probability tables of consequences. Dark actions: odds depend on skill, Underworld ties, Heat and the Territory–year context (rule of law, corruption, war). Failure has many branches (bribery, flight, switching sides); arrest is one branch, not an endpoint.
+- No total score. A Life ends with a multi-axis Legacy, separate from Judgment.
+- Balanced by bulk simulation: median Legacy of dark paths ≈ bright paths, with higher variance.
+- No shared morality stat; a Life records neutral Deeds and the Faith interprets them (ADR 0002).
+- Rare Anomalies (past-life memories, meeting familiar Souls, divine intervention), mostly triggered by Imprints.
+- Rebirth into one's own descendants or meeting old Souls is possible, rare and weighted; limited to the player's own Souls, no multiplayer in MVP.
+
+## Afterlife
+
+- As complex as a Life, sharing the same engine with different data: the Realm's own time (on the same clock), Cosmology-specific stats + a shared "past-life memory" stat, inhabitants and factions, movement between Realms of the same Cosmology (crossing Cosmologies only via Anomalies), a second death that can cause early Dissolution. Target length comparable to a Life.
+- Norm-breaking choices in the Afterlife are not inherently punished either.
+- Every Realm has a Rebirth Gate (chosen at a cost, or forced). A Soul may Abide.
+- Veneration: descendants keep being simulated in the background after death; worship/prayers/masses become Afterlife resources; extinct or forgotten lineages leave the Soul starving.
+- Afterlife results: Imprints + rebirth conditions.
+- Historical figures only if they died before 1950; no political judgment of real modern Vietnamese figures; after that cutoff use fictional archetypes.
+
+### Cosmologies
+
+| Cosmology | Faiths | MVP depth |
+|---|---|---|
+| Underworld – Six Paths | Buddhism, folk religion/ancestor worship, Hinduism | Full |
+| Abrahamic | Christianity (Catholic Purgatory), Islam | Christianity full, Islam thin |
+| Norse | Ásatrú (via Conversion) or Anomaly | Thin |
+| Atheism | — | Dissolution |
+
+## Cycle & meta
+
+- Many Souls per account. Atheism is evaluated at death. Dissolution and Abiding are player-chosen endings, not failures; finished Souls enter the Chronicle.
+
+## Delivery
+
+One parent ticket + sequential child tickets:
+
+1. Skeleton: monorepo, seeded engine, content schema + linter, ConnectRPC, React shell, Postgres; one minimal Life end to end.
+2. World data: Territory/Polity–year tables for 6 Territories, 1850–2075; mortality, income, birthplace.
+3. Life system: stats, Deeds, decision cards, dark paths, Legacy, balance simulation tool.
+4. Afterlife system: Judgment, Realms, Rebirth Gates, Imprints, Veneration.
+5. Cycle & meta: multiple Souls, World Line, Dissolution/Abiding, Chronicle, OAuth.
+6. Content: batches per Territory and Cosmology (repeated).

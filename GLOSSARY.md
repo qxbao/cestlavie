@@ -1,0 +1,110 @@
+# C'est la vie
+
+A life-simulation game grounded in real history (from 1850) that chains lives together through afterlives and reincarnation. Choices that break social norms do not inherently lead to bad outcomes.
+
+In-game (Vietnamese) labels are given in parentheses for player-facing terms.
+
+## The Cycle
+
+**Soul** (Linh hồn):
+The persistent entity that passes through lives, carrying traits accumulated from previous lives and afterlives. A player may own many Souls.
+_Avoid_: character, save, profile
+
+**Life** (Kiếp):
+One earthly existence of a Soul, from birth to death.
+_Avoid_: run, playthrough, game
+
+**Afterlife** (Hậu kiếp):
+The phase a Soul spends in a Realm after a Life ends and before the next Life.
+_Avoid_: the other side, death screen
+
+**Realm** (Cõi giới):
+A specific place in the Afterlife (Valhalla, Hell, Asura realm…), belonging to the Cosmology of a Faith.
+_Avoid_: map, level, world
+
+**Cycle** (Luân hồi):
+The chain Life → Afterlife → Life… of one Soul.
+_Avoid_: loop
+
+**Dissolution** (Tan biến):
+The permanent end of a Soul, which happens when a Life ends while atheist.
+_Avoid_: game over, true death
+
+**Abiding** (An trú):
+The permanent end of a Soul chosen by the player by staying in a Realm forever; together with Dissolution, one of the two ways a Cycle closes.
+_Avoid_: win, good ending
+
+**Rebirth Gate** (Cửa luân hồi):
+A way out of a Realm into the next Life; some are chosen by the Soul, some are forced on it.
+_Avoid_: respawn
+
+**Cosmology** (Vũ trụ quan):
+The set of Realms and shared rules that one or more Faiths share (Underworld – Six Paths, Abrahamic, Norse).
+_Avoid_: world, pantheon
+
+**Veneration** (Phụng tự):
+Worship and prayers by living descendants for the deceased, which become a resource for the Soul in the Afterlife.
+_Avoid_: descendant buff
+
+**Chronicle** (Biên niên sử):
+The archive of Souls that have Dissolved or Abided, together with their whole Cycle.
+_Avoid_: history, hall of fame
+
+## Faith and Judgment
+
+**Faith** (Tôn giáo):
+The belief system of a Life at the moment of death; determines the Realm and how Deeds are interpreted. Atheism is a value of Faith.
+_Avoid_: religion stat
+
+**Conversion** (Cải đạo):
+A Life changing its Faith while alive.
+
+**Deed** (Hành vi):
+An act recorded during a Life; neutral, carrying no built-in label of good or evil.
+_Avoid_: karma, morality points, sin
+
+**Judgment** (Phán xét):
+The Faith of a Life interpreting its Deeds to decide the Realm and Afterlife consequences. There is no shared moral measure across Faiths.
+_Avoid_: karma score
+
+**Legacy** (Di sản):
+A multi-axis summary of a Life (wealth, power, longevity, happiness, lineage, historical mark); never reduced to a single score, separate from Judgment.
+_Avoid_: score, points, achievement
+
+**Imprint** (Dấu ấn):
+A Soul trait received in the Afterlife and carried into the next Life (talent, obsession, memory, karmic debt, divine favor).
+_Avoid_: buff, perk, trait
+
+## Life stats
+
+**Power** (Quyền lực):
+How much influence a character has over people or institutions.
+
+**Renown** (Thanh danh):
+Public reputation; can be negative (notoriety).
+_Avoid_: fame, reputation
+
+**Heat** (Hiềm nghi):
+How much attention the law, the state or enemies pay to a character; cools down over time.
+_Avoid_: wanted level
+
+**Underworld ties** (Mạng lưới ngầm):
+A character's connections to the criminal world.
+
+## World
+
+**Territory** (Lãnh thổ):
+A stable geographic area where a Life is born and lives, tied to Polities that change over the years.
+_Avoid_: country (when speaking of birthplace)
+
+**Polity** (Chính thể):
+The state governing a Territory over a span of years (French Indochina, Soviet Union…).
+_Avoid_: nation, country
+
+**World Line** (Thế tuyến):
+The fixed combination of future scenarios (after 2025) for one Soul; every Life of that Soul sees the same future.
+_Avoid_: timeline, world seed
+
+**Anomaly** (Dị thường):
+A rare surreal event within a Life (past-life memory, divine intervention…), usually triggered by a Soul's Imprints.
+_Avoid_: magic, glitch
