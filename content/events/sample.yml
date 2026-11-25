@@ -1,0 +1,118 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# SAMPLE events for the scaffold.
+- id: first_school
+  title: Đi học
+  text: Bạn bước vào lớp học đầu tiên.
+  when: age == 6
+  weight: 100
+  once: true
+  outcomes:
+    - weight: 3
+      text: Bạn học nhanh và thích đến trường.
+      effects: { knowledge: 8, happiness: 3 }
+    - weight: 1
+      text: Bạn thấy lớp học nhàm chán.
+      effects: { knowledge: 4, happiness: -2 }
+
+- id: childhood_illness
+  title: Ốm nặng
+  text: Một trận ốm kéo dài.
+  when: age >= 1 && age <= 12
+  weight: 2
+  outcomes:
+    - weight: 4
+      text: Bạn khỏi sau vài tuần.
+      effects: { health: -5 }
+    - weight: 1
+      text: Bệnh để lại di chứng.
+      effects: { health: -15, happiness: -4 }
+
+- id: coming_of_age
+  title: Ngã rẽ tuổi mười tám
+  text: Bạn mười tám tuổi và phải chọn hướng đi.
+  when: age == 18
+  weight: 100
+  once: true
+  choices:
+    - id: study
+      label: Tiếp tục học
+      outcomes:
+        - weight: 3
+          text: Bạn theo đuổi việc học và mở rộng hiểu biết.
+          effects: { knowledge: 15, happiness: -2 }
+        - weight: 1
+          text: Việc học không như mong đợi.
+          effects: { knowledge: 6, happiness: -6 }
+    - id: work
+      label: Đi làm sớm
+      outcomes:
+        - weight: 3
+          text: Bạn kiếm được việc làm đều đặn.
+          effects: { relations: 6, happiness: 4 }
+          then: lucky_break
+        - weight: 1
+          text: Công việc nặng nhọc làm bạn kiệt sức.
+          effects: { health: -10 }
+    - id: wander
+      label: Đi phiêu bạt
+      outcomes:
+        - weight: 1
+          text: Bạn quen được những người bạn đáng nhớ.
+          effects: { relations: 10, happiness: 8 }
+        - weight: 1
+          text: Bạn lạc lõng và mệt mỏi.
+          effects: { happiness: -8, health: -4 }
+
+- id: lucky_break
+  title: Cơ hội bất ngờ
+  text: Một cơ hội đến đúng lúc.
+  when: age >= 18
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 1
+      text: Bạn nắm lấy cơ hội và đời khá lên.
+      effects: { happiness: 6, relations: 4 }
+
+- id: friendship
+  title: Một người bạn
+  text: Bạn gặp một người bạn đáng quý.
+  when: age >= 7 && relations < 80
+  weight: 3
+  outcomes:
+    - weight: 1
+      text: Tình bạn nở rộ.
+      effects: { relations: 6, happiness: 3 }
+
+- id: midlife_decision
+  title: Giữa đường đời
+  text: Bạn nhìn lại và cân nhắc một thay đổi lớn.
+  when: age >= 40 && age <= 50
+  weight: 3
+  once: true
+  choices:
+    - id: change
+      label: Thay đổi hoàn toàn
+      outcomes:
+        - weight: 1
+          text: Bạn bắt đầu lại và thấy nhẹ nhõm.
+          effects: { happiness: 10, relations: -5 }
+        - weight: 1
+          text: Bạn hối hận vì quá liều lĩnh.
+          effects: { happiness: -8, health: -3 }
+    - id: stay
+      label: Giữ nguyên nếp sống
+      outcomes:
+        - weight: 1
+          text: Cuộc sống tiếp tục êm đềm.
+          effects: { happiness: 2 }
+
+- id: old_age_ache
+  title: Tuổi già
+  text: Cơ thể bắt đầu phản đối.
+  when: age >= 65
+  weight: 4
+  outcomes:
+    - weight: 1
+      text: Bạn thấy đau lưng mỗi sáng.
+      effects: { health: -6 }

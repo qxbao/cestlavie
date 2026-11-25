@@ -1,0 +1,48 @@
+// Command server runs the C'est la vie ConnectRPC API.
+//
+//	DATABASE_URL=postgres://... CONTENT_DIR=content ADDR=:8080 go run ./cmd/server
+package main
+
+import (
+	"context"
+	"log"
+	"net/http"
+	"os"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	"cestlavie/server/content"
+	"cestlavie/server/internal/rpc"
+	"cestlavie/server/internal/store"
+)
+
+func env(k, def string) string {
+	if v := os.Getenv(k); v != "" {
+		return v
+	}
+	return def
+}
+
+func main() {
+	ctx := context.Background()
+	dsn := env("DATABASE_URL", "postgres://cestlavie:cestlavie@localhost:5432/cestlavie?sslmode=disable")
+
+	bundle, err := content.Load(os.DirFS(env("CONTENT_DIR", "content")))
+	if err != nil {
+		log.Fatalf("invalid content: %v", err)
+	}
+	if err := store.Migrate(ctx, dsn); err != nil {
+		log.Fatal(err)
+	}
+	pool, err := pgxpool.New(ctx, dsn)
+	if err != nil {
+		log.Fatal(err)
+	}
+	defer pool.Close()
+
+	mux := http.NewServeMux()
+	mux.Handle(rpc.NewHandler(store.New(pool), bundle))
+	addr := env("ADDR", ":8080")
+	log.Printf("listening on %s (content %s)", addr, bundle.Version)
+	log.Fatal(http.ListenAndServe(addr, mux))
+}

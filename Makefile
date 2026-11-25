@@ -1,0 +1,58 @@
+# C'est la vie — two verification gates per ADR 0004.
+#   make check       fast: lint + Go/web tests + content linter. Budget 60s, fails above 120s.
+#   make check-slow  slow: Postgres integration (testcontainers, needs Docker), `slow` tag.
+#   make gen         regenerate code from proto (buf) and SQL (sqlc); generated code is committed.
+
+BUDGET_WARN ?= 60
+BUDGET_FAIL ?= 120
+BUF         ?= go run github.com/bufbuild/buf/cmd/buf@v1.75.0
+
+.PHONY: check check-slow check-steps web-deps lint test content-lint gen build dev-db dev-db-down
+
+check:
+	@start=$$(date +%s); status=0; \
+	$(MAKE) --no-print-directory check-steps || status=$$?; \
+	elapsed=$$(( $$(date +%s) - start )); \
+	echo "make check: $${elapsed}s (budget $(BUDGET_WARN)s, hard limit $(BUDGET_FAIL)s)"; \
+	if [ $$elapsed -gt $(BUDGET_FAIL) ]; then \
+		echo "ERROR: make check exceeded $(BUDGET_FAIL)s - the test suite is bloated, trim it (ADR 0004)"; exit 1; \
+	elif [ $$elapsed -gt $(BUDGET_WARN) ]; then \
+		echo "WARNING: make check exceeded the $(BUDGET_WARN)s budget"; \
+	fi; \
+	exit $$status
+
+check-steps: web-deps lint test content-lint
+
+# No-op when node_modules is already in sync; makes fresh checkouts work.
+web-deps:
+	pnpm --dir web install --frozen-lockfile
+
+lint:
+	cd server && golangci-lint run ./...
+	cd tools && golangci-lint run ./...
+	pnpm --dir web lint
+
+test:
+	cd server && go test ./...
+	cd tools && go test ./...
+	pnpm --dir web test
+
+content-lint:
+	cd tools && go run ./contentlint ../content
+
+check-slow:
+	cd server && go test -tags slow -count=1 ./...
+
+gen:
+	$(BUF) generate
+	cd server && sqlc generate
+
+build:
+	pnpm --dir web build
+	cd server && go build -o ../bin/server ./cmd/server
+
+dev-db:
+	docker compose up -d --wait postgres
+
+dev-db-down:
+	docker compose down

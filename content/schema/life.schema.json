@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "life.yml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["mortality_table", "start_stats", "event_chance", "birth_text", "death_text"],
+  "properties": {
+    "mortality_table": { "type": "string", "description": "id of a table in mortality.yml" },
+    "start_stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["health", "happiness", "relations", "knowledge"],
+      "properties": {
+        "health": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "happiness": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "relations": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "knowledge": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "event_chance": { "type": "number", "minimum": 0, "maximum": 1 },
+    "birth_text": { "type": "string" },
+    "death_text": { "type": "string" }
+  }
+}

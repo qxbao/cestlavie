@@ -1,0 +1,53 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "events/*.yml",
+  "type": "array",
+  "items": { "$ref": "#/definitions/event" },
+  "definitions": {
+    "stat": { "enum": ["health", "happiness", "relations", "knowledge"] },
+    "outcome": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["weight", "text"],
+      "properties": {
+        "weight": { "type": "number", "exclusiveMinimum": 0 },
+        "text": { "type": "string" },
+        "effects": {
+          "type": "object",
+          "propertyNames": { "$ref": "#/definitions/stat" },
+          "additionalProperties": { "type": "integer" }
+        },
+        "then": { "type": "string", "description": "id of a follow-up event (next year)" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "text", "weight"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "text": { "type": "string" },
+        "when": { "type": "string", "description": "expr-lang expression; variables: age, year, health, happiness, relations, knowledge" },
+        "weight": { "type": "number", "exclusiveMinimum": 0 },
+        "once": { "type": "boolean" },
+        "outcomes": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/outcome" } },
+        "choices": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "outcomes"],
+            "properties": {
+              "id": { "type": "string" },
+              "label": { "type": "string" },
+              "outcomes": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/outcome" } }
+            }
+          }
+        }
+      },
+      "oneOf": [{ "required": ["outcomes"] }, { "required": ["choices"] }]
+    }
+  }
+}

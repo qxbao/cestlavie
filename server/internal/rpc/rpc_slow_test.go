@@ -1,0 +1,182 @@
+//go:build slow
+
+package rpc_test
+
+import (
+	"context"
+	"net/http"
+	"net/http/httptest"
+	"os"
+	"testing"
+
+	"connectrpc.com/connect"
+	"github.com/jackc/pgx/v5/pgxpool"
+	"github.com/testcontainers/testcontainers-go"
+	tcpostgres "github.com/testcontainers/testcontainers-go/modules/postgres"
+	"github.com/testcontainers/testcontainers-go/wait"
+
+	"cestlavie/server/content"
+	pb "cestlavie/server/gen/cestlavie/v1"
+	"cestlavie/server/gen/cestlavie/v1/cestlaviev1connect"
+	"cestlavie/server/internal/rpc"
+	"cestlavie/server/internal/store"
+)
+
+// One Postgres container for the whole package (ADR 0004).
+var dsn string
+
+func TestMain(m *testing.M) {
+	ctx := context.Background()
+	pg, err := tcpostgres.Run(ctx, "postgres:17-alpine",
+		tcpostgres.WithDatabase("cestlavie"), tcpostgres.WithUsername("test"), tcpostgres.WithPassword("test"),
+		tcpostgres.BasicWaitStrategies(), testcontainers.WithWaitStrategy(wait.ForListeningPort("5432/tcp")),
+	)
+	if err != nil {
+		println("cannot start Postgres (Docker required):", err.Error())
+		os.Exit(1)
+	}
+	dsn, err = pg.ConnectionString(ctx, "sslmode=disable")
+	if err != nil {
+		println(err.Error())
+		os.Exit(1)
+	}
+	code := m.Run()
+	_ = pg.Terminate(ctx)
+	os.Exit(code)
+}
+
+// startServer builds a fresh "server process" (pool + handler) on the same database.
+func startServer(t *testing.T) (client cestlaviev1connect.LifeServiceClient, setToken func(string), stop func()) {
+	t.Helper()
+	ctx := context.Background()
+	b, err := content.Load(os.DirFS("../../../content"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := store.Migrate(ctx, dsn); err != nil {
+		t.Fatal(err)
+	}
+	pool, err := pgxpool.New(ctx, dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	mux := http.NewServeMux()
+	mux.Handle(rpc.NewHandler(store.New(pool), b))
+	srv := httptest.NewServer(mux)
+
+	token := ""
+	auth := connect.UnaryInterceptorFunc(func(next connect.UnaryFunc) connect.UnaryFunc {
+		return func(ctx context.Context, req connect.AnyRequest) (connect.AnyResponse, error) {
+			if token != "" {
+				req.Header().Set("Authorization", "Bearer "+token)
+			}
+			return next(ctx, req)
+		}
+	})
+	client = cestlaviev1connect.NewLifeServiceClient(srv.Client(), srv.URL, connect.WithInterceptors(auth))
+	return client, func(s string) { token = s }, func() { srv.Close(); pool.Close() }
+}
+
+// Guest Soul → Life → advance to a decision card → choose; after a server restart
+// the Life is rebuilt identically and can be played on to death.
+func TestLifeSurvivesServerRestart(t *testing.T) {
+	ctx := context.Background()
+	client, setToken, stop := startServer(t)
+
+	if _, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{})); connect.CodeOf(err) != connect.CodeUnauthenticated {
+		t.Fatalf("must require a token, got: %v", err)
+	}
+	soul, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	setToken(soul.Msg.Token)
+
+	start, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1900}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	lifeID := start.Msg.Life.LifeId
+
+	adv, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	// Random seed: the Life may die before a decision card; retry with a new Life if so.
+	for tries := 0; lastDecision(adv.Msg) == nil && tries < 50; tries++ {
+		start, _ = client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1900}))
+		lifeID = start.Msg.Life.LifeId
+		adv, _ = client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID}))
+	}
+	dec := lastDecision(adv.Msg)
+	if dec == nil {
+		t.Fatal("never reached a decision card")
+	}
+	choice, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+		LifeId: lifeID, DecisionNo: adv.Msg.Life.DecisionNo, ChoiceId: dec.Choices[0].Id,
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if choice.Msg.Life.DecisionNo != 1 || len(choice.Msg.Outcome) == 0 {
+		t.Fatalf("choice was not recorded: %+v", choice.Msg)
+	}
+	// Choosing again with the old decision_no must be rejected (duplicate-write guard).
+	if _, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+		LifeId: lifeID, DecisionNo: 0, ChoiceId: dec.Choices[0].Id,
+	})); connect.CodeOf(err) != connect.CodeFailedPrecondition {
+		t.Fatalf("stale decision_no must be rejected, got: %v", err)
+	}
+	before, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: lifeID}))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// --- Restart the server: new pool and handler, data survives only in Postgres ---
+	stop()
+	client, setToken, stop = startServer(t)
+	defer stop()
+	setToken(soul.Msg.Token)
+
+	after, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: lifeID}))
+	if err != nil {
+		t.Fatalf("Life could not be rebuilt after restart: %v", err)
+	}
+	if !sameView(before.Msg.Life, after.Msg.Life) {
+		t.Fatalf("rebuilt Life differs from before the restart:\n%v\n%v", before.Msg.Life, after.Msg.Life)
+	}
+	// Play on until death.
+	for i := 0; i < 20; i++ {
+		a, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if a.Msg.Life.Status == pb.LifeStatus_LIFE_STATUS_DEAD {
+			return
+		}
+		d := lastDecision(a.Msg)
+		if d == nil {
+			t.Fatal("Advance stopped without death or a card")
+		}
+		if _, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+			LifeId: lifeID, DecisionNo: a.Msg.Life.DecisionNo, ChoiceId: d.Choices[0].Id,
+		})); err != nil {
+			t.Fatal(err)
+		}
+	}
+	t.Fatal("the Life never ended")
+}
+
+func lastDecision(a *pb.AdvanceResponse) *pb.Decision {
+	if n := len(a.Years); n > 0 {
+		return a.Years[n-1].Decision
+	}
+	return nil
+}
+
+func sameView(a, b *pb.LifeView) bool {
+	return a.LifeId == b.LifeId && a.Year == b.Year && a.Age == b.Age && a.DecisionNo == b.DecisionNo &&
+		a.Status == b.Status && a.ContentVersion == b.ContentVersion &&
+		a.Stats.Health == b.Stats.Health && a.Stats.Happiness == b.Stats.Happiness &&
+		a.Stats.Relations == b.Stats.Relations && a.Stats.Knowledge == b.Stats.Knowledge
+}

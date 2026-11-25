@@ -1,0 +1,116 @@
+syntax = "proto3";
+
+package cestlavie.v1;
+
+option go_package = "cestlavie/server/gen/cestlavie/v1;cestlaviev1";
+
+// LifeService: create a guest Soul, start a Life, advance, choose.
+// Every RPC except CreateGuestSoul needs the header `Authorization: Bearer <token>`.
+service LifeService {
+  rpc CreateGuestSoul(CreateGuestSoulRequest) returns (CreateGuestSoulResponse);
+  rpc StartLife(StartLifeRequest) returns (StartLifeResponse);
+  rpc GetLife(GetLifeRequest) returns (GetLifeResponse);
+  // Advance simulates straight through to the next decision card or death. Idempotent:
+  // repeating it for the same state returns exactly the same stretch of years (the client
+  // plays them back on its clock).
+  rpc Advance(AdvanceRequest) returns (AdvanceResponse);
+  rpc Choose(ChooseRequest) returns (ChooseResponse);
+}
+
+enum LifeStatus {
+  LIFE_STATUS_UNSPECIFIED = 0;
+  LIFE_STATUS_RUNNING = 1;
+  LIFE_STATUS_DEAD = 2;
+}
+
+message Stats {
+  int32 health = 1;
+  int32 happiness = 2;
+  int32 relations = 3;
+  int32 knowledge = 4;
+}
+
+message Effect {
+  string stat = 1;
+  int32 delta = 2;
+}
+
+message Entry {
+  string event_id = 1;
+  string title = 2;
+  string text = 3;
+  repeated Effect effects = 4;
+}
+
+message ChoiceOption {
+  string id = 1;
+  string label = 2;
+}
+
+message Decision {
+  string event_id = 1;
+  string title = 2;
+  string text = 3;
+  repeated ChoiceOption choices = 4;
+}
+
+message Year {
+  int32 year = 1;
+  int32 age = 2;
+  repeated Entry entries = 3;
+  Decision decision = 4; // if present, the clock must stop
+  bool died = 5;
+  Stats stats = 6;
+}
+
+// LifeView is a snapshot of the Life after the most recent choice.
+message LifeView {
+  string life_id = 1;
+  int32 birth_year = 2;
+  int32 year = 3;
+  int32 age = 4;
+  Stats stats = 5;
+  LifeStatus status = 6;
+  // Number of choices made so far; send it back in ChooseRequest to block duplicate/stale choices.
+  int32 decision_no = 7;
+  string content_version = 8;
+}
+
+message CreateGuestSoulRequest {}
+message CreateGuestSoulResponse {
+  string soul_id = 1;
+  string token = 2;
+}
+
+message StartLifeRequest {
+  // 0 = the server picks one in 1850–2075 from the seed.
+  int32 birth_year = 1;
+}
+message StartLifeResponse {
+  LifeView life = 1;
+}
+
+message GetLifeRequest {
+  string life_id = 1;
+}
+message GetLifeResponse {
+  LifeView life = 1;
+}
+
+message AdvanceRequest {
+  string life_id = 1;
+}
+message AdvanceResponse {
+  repeated Year years = 1;
+  LifeView life = 2;
+}
+
+message ChooseRequest {
+  string life_id = 1;
+  int32 decision_no = 2;
+  string choice_id = 3;
+}
+message ChooseResponse {
+  repeated Entry outcome = 1;
+  LifeView life = 2;
+}

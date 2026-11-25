@@ -1,0 +1,12 @@
+version: v2
+clean: true
+plugins:
+  - local: [go, run, google.golang.org/protobuf/cmd/protoc-gen-go]
+    out: server/gen
+    opt: paths=source_relative
+  - local: [go, run, connectrpc.com/connect/cmd/protoc-gen-connect-go]
+    out: server/gen
+    opt: paths=source_relative
+  - local: [node, web/node_modules/@bufbuild/protoc-gen-es/bin/protoc-gen-es]
+    out: web/src/gen
+    opt: target=ts
