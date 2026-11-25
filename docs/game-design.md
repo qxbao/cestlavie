@@ -35,8 +35,8 @@ Do not copy the name, text or UI of 1in8b.
 
 - Time span 1850–2075. The past (≤2025) is fixed. 2025–2075: UN WPP 2024 medium-variant baseline + authored scenarios drawn by probability; each Soul draws a fixed World Line. In MVP the player cannot change the World Line.
 - Data per Territory–year, each value with a source and an `estimated` flag; gaps interpolated/estimated; "true to the spirit of the era". Sources: Gapminder, HYDE, Maddison, Clio-Infra, HMD, OWID, UCDP/COW, UN WPP. Territories are tied to Polities that change over the years.
-- MVP: 6 Territories (Vietnam, China, USA, UK, Russia, India).
-- Vietnam is split into three Territories (North, Central, South), each with its own Polities over time (French Cochinchina vs. protectorates from 1862, partition 1954–1975). The other five countries are one Territory each, within modern borders.
+- MVP: 6 countries (Vietnam, China, USA, UK, Russia, India) as 9 Territories.
+- Vietnam is split into four Territories (North = Tonkin; North-Central = Thanh Hóa to Quảng Bình; South-Central = Quảng Trị to Bình Thuận with the Central Highlands; South = Cochinchina), so each has exactly one Polity per year across both the colonial split (French Cochinchina vs. protectorates from 1862) and the 17th-parallel partition (1954–1975). The other five countries are one Territory each, within modern borders.
 - Polities are named neutrally by their historical names (e.g. State of Vietnam, Republic of Vietnam, Democratic Republic of Vietnam) and described by facts only; no side is taken and no self-censorship is applied.
 - Birth Standing is drawn at historical rates: slaves (USA before 1865), serfs (Russia before 1861), castes including Dalit (India), persecuted minorities (Jews in Imperial Russia, Native Americans, Hoa in Vietnam…). A low Standing never fixes the outcome: escape, revolt, wealth and dark paths stay open.
 - Child mortality stays true to the data (30–45% under-5 deaths around 1850). A child death leads into a full Afterlife with Realms specific to children who died young (Limbo, child spirits…).
