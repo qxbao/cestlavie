@@ -4,7 +4,7 @@
   "description": "The vocabulary of scene descriptors; cross-references (Territories, Pursuits, pools) are checked by contentlint.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["tags", "draw", "settings"],
+  "required": ["tags", "draw", "settings", "costumes"],
   "definitions": {
     "names": { "type": "array", "items": { "type": "string", "pattern": "^[a-z_]+$" } }
   },
@@ -42,15 +42,19 @@
         "items": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["from", "setting", "era"],
+          "required": ["from", "setting", "era", "costume"],
           "properties": {
             "from": { "type": "integer" },
             "setting": { "type": "string" },
-            "era": { "type": "string" }
+            "era": { "type": "string" },
+            "costume": { "type": "string" }
           }
         }
       }
     },
-    "pursuit_props": { "type": "object", "additionalProperties": { "type": "string" } }
+    "pursuit_props": { "type": "object", "additionalProperties": { "type": "string" } },
+    "costumes": { "$ref": "#/definitions/names" },
+    "focal": { "$ref": "#/definitions/names" },
+    "stage_focal": { "type": "object", "additionalProperties": { "type": "string" } }
   }
 }

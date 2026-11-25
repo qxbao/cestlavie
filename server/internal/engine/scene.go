@@ -20,11 +20,13 @@ type Picture struct {
 	Kind     string          `json:"kind"`
 	Setting  string          `json:"setting,omitempty"` // Territory and era setting of a Life or crossing
 	Era      string          `json:"era,omitempty"`
+	Costume  string          `json:"costume,omitempty"` // the dress of the Figures by Territory and era
 	Time     string          `json:"time,omitempty"`
 	Season   string          `json:"season,omitempty"`
 	Weather  string          `json:"weather,omitempty"`
 	Figures  []PictureFigure `json:"figures,omitempty"` // the living Figures of the roster at their age
 	Props    []string        `json:"props,omitempty"`
+	Focal    string          `json:"focal,omitempty"` // a prop tag of the card that the stage puts at its centre
 	Overlays []string        `json:"overlays,omitempty"`
 	Realm    string          `json:"realm,omitempty"` // Afterlife: the backdrop
 	Depth    int             `json:"depth,omitempty"` // Afterlife: level of the Realm in its Cosmology
@@ -86,6 +88,9 @@ func (p *Picture) tag(v *content.SceneVocab, tags []string) {
 			p.Weather = t
 		case content.SceneProp:
 			p.Props = addOnce(p.Props, t)
+			if v.IsFocal(t) {
+				p.Focal = t
+			}
 		case content.SceneOverlay:
 			p.Overlays = addOnce(p.Overlays, t)
 		}
@@ -103,7 +108,7 @@ func addOnce(s []string, t string) []string {
 func (l *Life) picture(tags []string) *Picture {
 	v := l.c.Scene
 	p := &Picture{Kind: PictureLife}
-	p.Setting, p.Era = v.SettingAt(l.terr.ID, l.year)
+	p.Setting, p.Era, p.Costume = v.SettingAt(l.terr.ID, l.year)
 	p.draw(v, l.seed^uint64(l.birthYear), uint64(l.year)) // the seed keeps two Lives of one year apart; the draw does not touch the Life RNG
 	for _, f := range l.figures {
 		if f.Alive {
@@ -137,7 +142,7 @@ func (a *Afterlife) picture(tags []string) *Picture {
 func (a *Afterlife) crossingPicture(m MortalView, tags []string) *Picture {
 	v := a.c.Scene
 	p := &Picture{Kind: PictureCrossing, Ghostly: true, Soul: a.soulPicture()}
-	p.Setting, p.Era = v.SettingAt(m.Territory, m.Year)
+	p.Setting, p.Era, p.Costume = v.SettingAt(m.Territory, m.Year)
 	p.draw(v, a.seed^uint64(a.death.year), uint64(m.Year))
 	if m.Figure != nil {
 		p.Figures = []PictureFigure{{Role: m.Figure.Role, Age: m.Figure.Age}}

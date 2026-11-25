@@ -1,1 +1,60 @@
 @import "tailwindcss";
+
+/* The shadow-puppet stage. Every animation lives inside the no-preference block: with reduced motion the stage is
+   still, and `data-still` (fast play) switches the transitions off as well. */
+.stage {
+  background: #0b0806;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes stage-flicker {
+    0%, 100% { opacity: 0.92; transform: scale(1); }
+    18% { opacity: 1; transform: scale(1.015); }
+    37% { opacity: 0.84; transform: scale(0.99); }
+    52% { opacity: 0.97; transform: scale(1.008); }
+    71% { opacity: 0.88; transform: scale(1); }
+    86% { opacity: 1; transform: scale(1.012); }
+  }
+  @keyframes stage-flare {
+    0% { opacity: 0.75; }
+    100% { opacity: 0; }
+  }
+  @keyframes stage-plant {
+    0% { transform: translateY(34px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes stage-pull {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(40px); opacity: 0; }
+  }
+
+  .stage-lamp {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: stage-flicker 3.6s ease-in-out infinite;
+  }
+  .stage-flare {
+    animation: stage-flare 0.55s ease-out both;
+  }
+  .stage-plant {
+    animation: stage-plant 0.42s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  }
+  .stage-pull {
+    animation: stage-pull 0.34s ease-in both;
+    pointer-events: none;
+  }
+  .stage[data-still] .stage-plant,
+  .stage[data-still] .stage-pull,
+  .stage[data-still] .stage-flare {
+    animation: none;
+  }
+}
+
+/* The dalang, the narrator, speaks at the lower edge of the screen. */
+.dalang {
+  background: linear-gradient(to bottom, #1a110b, #0b0806);
+  border: 1px solid #6b4727;
+  border-top: 0;
+  color: #f1e4c3;
+  font-style: italic;
+}

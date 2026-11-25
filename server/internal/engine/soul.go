@@ -201,7 +201,7 @@ const maxAdvanceRounds = 200
 func (s *Soul) stagePicture() *Picture {
 	switch {
 	case s.stage == StageJudgment && s.verdict != nil:
-		p := &Picture{Kind: PictureAfterlife, Realm: s.verdict.Realm}
+		p := &Picture{Kind: PictureAfterlife, Realm: s.verdict.Realm, Focal: s.c.Scene.StageFocal[string(StageJudgment)]}
 		if r := s.c.Afterlife.Realm(s.verdict.Realm); r != nil {
 			p.Depth = r.Depth
 		}

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=schema/scene_vocab.schema.json
-# The vocabulary of scene descriptors (phase 8a). Cards may carry `scene: [market, night, fire]`; every tag
-# must be listed under `tags`. Untagged cards get a scene inferred from the Territory and year (`settings`),
+# The vocabulary of scene descriptors (phase 8a, shadow-puppet stage 8a+). Cards may carry `scene: [market, night, fire]`;
+# every tag must be listed under `tags`. Untagged cards get a scene inferred from the Territory and year (`settings`),
 # the Pursuits (`pursuit_props`) and a deterministic draw (`draw`). The web draws each name from its atlas.
 tags:
   setting: [village, city, stilt_house, western_street, market]
@@ -8,8 +8,19 @@ tags:
   time: [day, night]
   season: [spring, summer, autumn, winter]
   weather: [clear, rain, fog, snow]
-  prop: [desk, market_stall, rifle, gambling_table, altar, hearth]
+  prop: [desk, market_stall, rifle, gambling_table, altar, hearth, envelope, throne, ledger]
   overlay: [fire, flood, famine]
+
+# The dress puppets wear, by name; the web atlas draws each one. A name must be listed here to be used in `settings`.
+costumes: [viet_old, viet_modern, qing, china_modern, indian, russian, western_old, western_modern]
+
+# Prop tags that, when a card carries them, are staged as the focal puppet or prop at the centre of the screen
+# (rifle: a conscript in uniform, envelope: a bribe, throne: a judge's throne, ledger: the accounts of a Soul).
+focal: [rifle, envelope, throne, ledger]
+
+# The focal of a stage that is not a card: Judgment is staged on the judge's throne.
+stage_focal:
+  judgment: throne
 
 # Pools the deterministic draw picks from (a repeated name is weighted); every name must be a tag of its group.
 draw:
@@ -17,37 +28,45 @@ draw:
   season: [spring, summer, autumn, winter]
   weather: [clear, clear, clear, rain, fog]
 
-# The setting of each Territory by year: the last entry whose `from` is not after the year applies.
+# The setting and dress of each Territory by year: the last entry whose `from` is not after the year applies.
 settings:
   vietnam_north:
-    - { from: 1850, setting: village, era: old }
-    - { from: 1884, setting: city, era: old }
-    - { from: 1955, setting: city, era: modern }
+    - { from: 1850, setting: village, era: old, costume: viet_old }
+    - { from: 1884, setting: city, era: old, costume: viet_old }
+    - { from: 1945, setting: city, era: old, costume: viet_modern }
+    - { from: 1955, setting: city, era: modern, costume: viet_modern }
   vietnam_north_central:
-    - { from: 1850, setting: village, era: old }
-    - { from: 1955, setting: village, era: modern }
+    - { from: 1850, setting: village, era: old, costume: viet_old }
+    - { from: 1945, setting: village, era: old, costume: viet_modern }
+    - { from: 1955, setting: village, era: modern, costume: viet_modern }
   vietnam_south_central:
-    - { from: 1850, setting: village, era: old }
-    - { from: 1955, setting: city, era: modern }
+    - { from: 1850, setting: village, era: old, costume: viet_old }
+    - { from: 1945, setting: village, era: old, costume: viet_modern }
+    - { from: 1955, setting: city, era: modern, costume: viet_modern }
   vietnam_south:
-    - { from: 1850, setting: stilt_house, era: old }
-    - { from: 1955, setting: stilt_house, era: modern }
-    - { from: 1990, setting: city, era: modern }
+    - { from: 1850, setting: stilt_house, era: old, costume: viet_old }
+    - { from: 1945, setting: stilt_house, era: old, costume: viet_modern }
+    - { from: 1955, setting: stilt_house, era: modern, costume: viet_modern }
+    - { from: 1990, setting: city, era: modern, costume: viet_modern }
   china:
-    - { from: 1850, setting: village, era: old }
-    - { from: 1949, setting: city, era: modern }
+    - { from: 1850, setting: village, era: old, costume: qing }
+    - { from: 1912, setting: village, era: old, costume: china_modern }
+    - { from: 1949, setting: city, era: modern, costume: china_modern }
   india:
-    - { from: 1850, setting: village, era: old }
-    - { from: 1947, setting: city, era: modern }
+    - { from: 1850, setting: village, era: old, costume: indian }
+    - { from: 1947, setting: city, era: modern, costume: indian }
   russia:
-    - { from: 1850, setting: village, era: old }
-    - { from: 1917, setting: city, era: modern }
+    - { from: 1850, setting: village, era: old, costume: russian }
+    - { from: 1917, setting: city, era: modern, costume: russian }
+    - { from: 1991, setting: city, era: modern, costume: western_modern }
   uk:
-    - { from: 1850, setting: western_street, era: old }
-    - { from: 1945, setting: western_street, era: modern }
+    - { from: 1850, setting: western_street, era: old, costume: western_old }
+    - { from: 1910, setting: western_street, era: old, costume: western_modern }
+    - { from: 1945, setting: western_street, era: modern, costume: western_modern }
   usa:
-    - { from: 1850, setting: western_street, era: old }
-    - { from: 1945, setting: western_street, era: modern }
+    - { from: 1850, setting: western_street, era: old, costume: western_old }
+    - { from: 1910, setting: western_street, era: old, costume: western_modern }
+    - { from: 1945, setting: western_street, era: modern, costume: western_modern }
 
 # The prop a Pursuit puts in the scene (a Pursuit not listed adds none).
 pursuit_props:

@@ -475,8 +475,8 @@ func (x *Decision) GetPicture() *Picture {
 	return nil
 }
 
-// Picture is the scene descriptor of a year or card: names for the web to compose into a layered paper-cut
-// scene from its own part atlas. Setting, era, time, season, weather, props and overlays are tags of the scene
+// Picture is the scene descriptor of a year or card: names for the web to compose into a shadow-puppet
+// stage from its own part atlas. Setting, era, time, season, weather, props and overlays are tags of the scene
 // vocabulary; realm, soul.role and soul.rank are ids of the Afterlife content.
 type Picture struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -493,6 +493,8 @@ type Picture struct {
 	Depth         int32                  `protobuf:"varint,11,opt,name=depth,proto3" json:"depth,omitempty"` // level of the Realm in its Cosmology, 0 = not layered
 	Soul          *PictureSoul           `protobuf:"bytes,12,opt,name=soul,proto3" json:"soul,omitempty"`
 	Ghostly       bool                   `protobuf:"varint,13,opt,name=ghostly,proto3" json:"ghostly,omitempty"` // crossing: the mortal scene tinted ghostly, the Soul translucent
+	Costume       string                 `protobuf:"bytes,14,opt,name=costume,proto3" json:"costume,omitempty"`  // the dress of the Figures by Territory and era (a name of the web atlas)
+	Focal         string                 `protobuf:"bytes,15,opt,name=focal,proto3" json:"focal,omitempty"`      // a prop tag of the card drawn large at the centre of the stage ("" = none)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -616,6 +618,20 @@ func (x *Picture) GetGhostly() bool {
 		return x.Ghostly
 	}
 	return false
+}
+
+func (x *Picture) GetCostume() string {
+	if x != nil {
+		return x.Costume
+	}
+	return ""
+}
+
+func (x *Picture) GetFocal() string {
+	if x != nil {
+		return x.Focal
+	}
+	return ""
 }
 
 type ScenePerson struct {
@@ -2799,7 +2815,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\achoices\x18\x04 \x03(\v2\x1a.cestlavie.v1.ChoiceOptionR\achoices\x12\x14\n" +
 	"\x05scene\x18\x05 \x01(\tR\x05scene\x120\n" +
 	"\x06mortal\x18\x06 \x01(\v2\x18.cestlavie.v1.MortalViewR\x06mortal\x12/\n" +
-	"\apicture\x18\a \x01(\v2\x15.cestlavie.v1.PictureR\apicture\"\xeb\x02\n" +
+	"\apicture\x18\a \x01(\v2\x15.cestlavie.v1.PictureR\apicture\"\x9b\x03\n" +
 	"\aPicture\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x18\n" +
 	"\asetting\x18\x02 \x01(\tR\asetting\x12\x10\n" +
@@ -2814,7 +2830,9 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	" \x01(\tR\x05realm\x12\x14\n" +
 	"\x05depth\x18\v \x01(\x05R\x05depth\x12-\n" +
 	"\x04soul\x18\f \x01(\v2\x19.cestlavie.v1.PictureSoulR\x04soul\x12\x18\n" +
-	"\aghostly\x18\r \x01(\bR\aghostly\"3\n" +
+	"\aghostly\x18\r \x01(\bR\aghostly\x12\x18\n" +
+	"\acostume\x18\x0e \x01(\tR\acostume\x12\x14\n" +
+	"\x05focal\x18\x0f \x01(\tR\x05focal\"3\n" +
 	"\vScenePerson\x12\x12\n" +
 	"\x04role\x18\x01 \x01(\tR\x04role\x12\x10\n" +
 	"\x03age\x18\x02 \x01(\x05R\x03age\"d\n" +

@@ -27,6 +27,9 @@ func (d *driver) anomalies() int {
 func atPotion(t *testing.T, c *content.Bundle, seed uint64) *driver {
 	t.Helper()
 	d := playToJudgment(t, c, seed, engine.Birth{Year: 1900, Territory: "vietnam_south"})
+	if p := d.s.Pending().Picture; p == nil || p.Focal != "throne" {
+		t.Fatalf("seed %d: Judgment must be staged on the judge's throne, got %+v", seed, p)
+	}
 	d.choose(engine.ChoiceContinue)
 	d.tick(d.realm().DefaultPursuit().ID, 3)
 	d.openGate()

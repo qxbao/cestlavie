@@ -410,7 +410,7 @@ func picturePB(p *engine.Picture) *pb.Picture {
 	}
 	out := &pb.Picture{
 		Kind: p.Kind, Setting: p.Setting, Era: p.Era, Time: p.Time, Season: p.Season, Weather: p.Weather,
-		Props: p.Props, Overlays: p.Overlays, Realm: p.Realm, Depth: int32(p.Depth), Ghostly: p.Ghostly,
+		Costume: p.Costume, Focal: p.Focal, Props: p.Props, Overlays: p.Overlays, Realm: p.Realm, Depth: int32(p.Depth), Ghostly: p.Ghostly,
 	}
 	for _, f := range p.Figures {
 		out.Figures = append(out.Figures, &pb.ScenePerson{Role: f.Role, Age: int32(f.Age)})

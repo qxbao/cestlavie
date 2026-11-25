@@ -79,8 +79,8 @@ message Decision {
   Picture picture = 7;   // the scene drawn on the card
 }
 
-// Picture is the scene descriptor of a year or card: names for the web to compose into a layered paper-cut
-// scene from its own part atlas. Setting, era, time, season, weather, props and overlays are tags of the scene
+// Picture is the scene descriptor of a year or card: names for the web to compose into a shadow-puppet
+// stage from its own part atlas. Setting, era, time, season, weather, props and overlays are tags of the scene
 // vocabulary; realm, soul.role and soul.rank are ids of the Afterlife content.
 message Picture {
   string kind = 1; // life | afterlife | crossing
@@ -96,6 +96,8 @@ message Picture {
   int32 depth = 11;  // level of the Realm in its Cosmology, 0 = not layered
   PictureSoul soul = 12;
   bool ghostly = 13; // crossing: the mortal scene tinted ghostly, the Soul translucent
+  string costume = 14; // the dress of the Figures by Territory and era (a name of the web atlas)
+  string focal = 15;   // a prop tag of the card drawn large at the centre of the stage ("" = none)
 }
 
 message ScenePerson {

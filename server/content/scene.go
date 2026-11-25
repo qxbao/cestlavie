@@ -3,6 +3,7 @@ package content
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"sort"
 )
 
@@ -35,11 +36,12 @@ type SceneDraw struct {
 	Weather []string `yaml:"weather"`
 }
 
-// SettingFrom is the setting of a Territory from a year on.
+// SettingFrom is the setting and the costume of a Territory from a year on.
 type SettingFrom struct {
 	From    int    `yaml:"from"`
 	Setting string `yaml:"setting"`
 	Era     string `yaml:"era"`
+	Costume string `yaml:"costume"`
 }
 
 // SceneVocab is the vocabulary of scene descriptors and the data the engine infers a scene from.
@@ -48,6 +50,9 @@ type SceneVocab struct {
 	Draw         SceneDraw                `yaml:"draw"`
 	Settings     map[string][]SettingFrom `yaml:"settings"`
 	PursuitProps map[string]string        `yaml:"pursuit_props"`
+	Costumes     []string                 `yaml:"costumes"`    // the dress names the web atlas draws
+	Focal        []string                 `yaml:"focal"`       // prop tags that, on a card, become the focal puppet or prop
+	StageFocal   map[string]string        `yaml:"stage_focal"` // stage id (judgment) → the focal tag of that stage
 
 	group map[string]string // tag → group
 }
@@ -55,15 +60,18 @@ type SceneVocab struct {
 // Group returns the group a tag belongs to ("" if the tag is not in the vocabulary).
 func (v *SceneVocab) Group(tag string) string { return v.group[tag] }
 
-// SettingAt returns the setting and era of a Territory in a year ("" if the Territory has none).
-func (v *SceneVocab) SettingAt(territory string, year int) (setting, era string) {
+// IsFocal reports whether a card's prop tag becomes the focal of its scene.
+func (v *SceneVocab) IsFocal(tag string) bool { return slices.Contains(v.Focal, tag) }
+
+// SettingAt returns the setting, era and costume of a Territory in a year ("" if the Territory has none).
+func (v *SceneVocab) SettingAt(territory string, year int) (setting, era, costume string) {
 	for _, s := range v.Settings[territory] {
 		if s.From > year {
 			break
 		}
-		setting, era = s.Setting, s.Era
+		setting, era, costume = s.Setting, s.Era, s.Costume
 	}
-	return setting, era
+	return setting, era, costume
 }
 
 func (b *Bundle) loadScene(files map[string][]byte, add func(file string, err error)) {
@@ -139,6 +147,9 @@ func (b *Bundle) checkScene(add func(file string, err error)) {
 			if v.group[s.Era] != SceneEra {
 				bad("settings.%s: %q is not an era tag", id, s.Era)
 			}
+			if !slices.Contains(v.Costumes, s.Costume) {
+				bad("settings.%s: %q is not a listed costume", id, s.Costume)
+			}
 			if i > 0 && s.From <= v.Settings[id][i-1].From {
 				bad("settings.%s: entries must be in ascending order of from", id)
 			}
@@ -152,6 +163,19 @@ func (b *Bundle) checkScene(add func(file string, err error)) {
 			if len(v.Settings[t.ID]) == 0 {
 				bad("settings: Territory %q has no setting", t.ID)
 			}
+		}
+	}
+	if len(v.Costumes) == 0 {
+		bad("costumes is empty")
+	}
+	for _, t := range v.Focal {
+		if v.group[t] != SceneProp {
+			bad("focal: %q is not a prop tag", t)
+		}
+	}
+	for stage, t := range v.StageFocal {
+		if !v.IsFocal(t) {
+			bad("stage_focal: %q of stage %q is not a focal tag", t, stage)
 		}
 	}
 	pursuits := make([]string, 0, len(v.PursuitProps))

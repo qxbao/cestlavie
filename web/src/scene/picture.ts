@@ -1,0 +1,19 @@
+/** What the engine sends for a year or card (the Picture message). Every name is looked up in the atlas;
+ *  nothing here knows a Territory, a Realm or a Role. */
+export interface ScenePicture {
+  kind: string; // life | afterlife | crossing
+  setting?: string;
+  era?: string;
+  costume?: string;
+  time?: string;
+  season?: string;
+  weather?: string;
+  figures?: { role: string; age: number }[];
+  props?: string[];
+  focal?: string;
+  overlays?: string[];
+  realm?: string;
+  depth?: number;
+  soul?: { role?: string; rank?: string };
+  ghostly?: boolean;
+}

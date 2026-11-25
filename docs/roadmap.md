@@ -2,16 +2,16 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~53% done** (by the effort weights below; content and the Afterlife are the bulk of the remaining work).
+**Progress to MVP: ~56% done** (by the effort weights below; content and the Afterlife are the bulk of the remaining work).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-26, after phase 4b-1.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-26, after phase 8a+.
 
 **In flight**
-- 8a+ Shadow-puppet stage — Bint ticket `01M8A49A69P5S944TTQN22MV9V`, running in its own worktree (scope widened to proto/rpc/gen so puppets can dress by Territory and era). When it ends: check review findings, run both gates, look at a Life, an Afterlife and a crossing scene in the browser (desktop and 375 px), land and commit.
+- Nothing. 8a+ landed; the Afterlife and crossing scenes and the 375 px layout were not yet looked at in a browser (only a Life at desktop width).
 
 **Waiting on the user**
 - Voice polish with Gemini: `make polish-todo` lists ~277 due units (old paths + the new Underworld cards). Can run now on the main tree.
@@ -25,6 +25,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 
 **Known gaps**
 - Balance: dark paths' worst 10% do not fall harder than bright ones yet (reported as KNOWN GAP in `make check-slow`, tuned in phase 9).
+- Wall-time checks (`make check` budget, the balance run) swing with machine load; the balance run warns above 60 s and fails above 120 s.
 - `make check` takes ~40 s of its 60 s budget and grows with content; split or trim before it crosses the budget.
 - The team overview `cestlavie-tong-quan.html` (outside the repo) predates Afterlife Roles, the Kalpa, the review pipeline and the shadow-puppet style.
 
@@ -45,7 +46,7 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 6t | Content pipeline tools | Per-bucket fact briefs, `draft`/`reviewed` status with release gate in contentlint, AI wording/accuracy pass, variety metric in balancesim, dev-mode content review page | 3 | ✅ done |
 | 8a | Scene renderer | Scene descriptor from the engine for every year and card; layered paper-cut SVG renderer; minimal silhouette atlas for 9 Territories × eras and the existing Realms; scene-tag vocabulary checked by contentlint; atlas swappable for hand-drawn art | 6 | ✅ done |
 | 4b-1 | Underworld – Six Paths | Ten Courts, 18-level Hell, Hungry ghosts, Asura, Animal path, Heaven, Ancestors, Pure Land; Meng Po's soup; Underworld, folk-deity and Heavenly-Court Role ladders; ~193 cards; Judgment per Faith | 7 | ✅ done |
-| 8a+ | Shadow-puppet stage | Wayang-style stage framing every scene (lit screen, rail, gunungan, audience), puppets with rods and perforations by Territory/era, shadow-play depth, Realm lamp colours, stage transitions | 3 | ⏳ |
+| 8a+ | Shadow-puppet stage | Wayang-style stage framing every scene (lit screen, rail, gunungan, audience), puppets with rods and perforations by Territory/era, shadow-play depth, Realm lamp colours, stage transitions | 3 | ✅ |
 | 4b-2 | Christianity, Islam, Norse | Heaven, Purgatory, nine-circle Hell, Limbo, Orthodox toll-houses; Hell/Heaven/Purgatory ladders; Islam and Norse thin with Roles; after-death balance checks | 5 | ⏳ |
 | 5a | Cycle & Souls | Multiple Souls per account, rebirth into one's own lineage, meeting familiar Souls, Veneration from simulated descendants, watching the living (bless/haunt), Dissolution and Abiding endings, Chronicle | 5 | ⏳ |
 | 5b | Future & World Line | Authored 2025–2075 scenarios (conflicts, climate, AI, pandemics) drawn per Soul into a fixed World Line; End of the Three Worlds outcome: Kalpa turn (timeline restarts at 1850, new World Line, Kalpa-crosser Imprint, one-time exit to Abiding/Buddhahood) | 4 | ⏳ |
