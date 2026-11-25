@@ -16,6 +16,10 @@ type Figure struct {
 	Alive      bool   `json:"alive"`
 	Attachment int    `json:"attachment"` // how close the Figure is to the Life, 0–100
 	Loyalty    int    `json:"loyalty"`    // how far the Figure can be trusted, 0–100
+	// Blessing and Generation matter for the living world an Afterlife watches: a blessing (+) or haunting (-)
+	// the Soul laid on the Figure, and how far a descendant is from the dead Life (0 = not a descendant).
+	Blessing   int `json:"blessing,omitempty"`
+	Generation int `json:"generation,omitempty"`
 }
 
 // Figures returns a copy of the roster (the living and the dead, in the order they appeared).

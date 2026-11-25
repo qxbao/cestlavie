@@ -120,6 +120,7 @@ type Year struct {
 	Stats    Stats          `json:"stats"`                   // after the year's effects (before the choice if there is a card)
 	Skills   map[string]int `json:"skills"`                  // same moment
 	Figures  []Figure       `json:"figures,omitempty"`       // the roster, only in years where it changed
+	Living   []Figure       `json:"living,omitempty"`        // Afterlife: the descendants and old enemies, only in years where they changed
 	Open     []string       `json:"open_pursuits,omitempty"` // ids of the Pursuits available this year
 	// In the Afterlife, Year and Age count the years in the Realm, Realm holds the Cosmology stats
 	// (the shared memory stat included) and RealmID the Realm the year was spent in.
@@ -130,34 +131,36 @@ type Year struct {
 
 // Life is a running Life.
 type Life struct {
-	c         *content.Bundle
-	seed      uint64 // also mixed into the scene draw, so Lives born the same year see different skies
-	rng       *rand.Rand
-	birthYear int
-	origin    Origin
-	terr      *content.Territory
-	faith     string  // the Faith the Life holds now (the birth Faith until a Conversion)
-	branch    string  // the denomination within it (the birth one until a Conversion)
-	atheist   bool    // deliberate atheism was confirmed: the Life ends in Dissolution
-	memory    int     // past-life memory carried in (0 for a Soul that drank Meng Po's soup)
-	hazard    float64 // individual death-hazard modifier (Birth Standing, income fifth)
-	year      int
-	stats     Stats
-	skills    map[string]int
-	main      string // main Pursuit id
-	second    string // secondary Pursuit id, "" if none
-	figures   []Figure
-	figDirty  bool // the roster changed since the last Year snapshot
-	deeds     []Deed
-	happySum  int // sum of yearly Happiness, for the Legacy
-	yearsSeen int
-	status    Status
-	used      map[string]bool
-	queue     []string
-	pending   *content.Event
-	started   bool // whether the birth year (age 0) has been emitted
-	endFired  bool // the End of the Three Worlds already happened during this Life
-	cur       *Year
+	c           *content.Bundle
+	seed        uint64 // also mixed into the scene draw, so Lives born the same year see different skies
+	rng         *rand.Rand
+	birthYear   int
+	origin      Origin
+	terr        *content.Territory
+	faith       string  // the Faith the Life holds now (the birth Faith until a Conversion)
+	branch      string  // the denomination within it (the birth one until a Conversion)
+	atheist     bool    // deliberate atheism was confirmed: the Life ends in Dissolution
+	memory      int     // past-life memory carried in (0 for a Soul that drank Meng Po's soup)
+	familiar    int     // the player's other Souls (recorded input): a familiar stranger can only come from them
+	familiarAge int     // the one age at which a familiar stranger can come (-1 = none this Life)
+	hazard      float64 // individual death-hazard modifier (Birth Standing, income fifth)
+	year        int
+	stats       Stats
+	skills      map[string]int
+	main        string // main Pursuit id
+	second      string // secondary Pursuit id, "" if none
+	figures     []Figure
+	figDirty    bool // the roster changed since the last Year snapshot
+	deeds       []Deed
+	happySum    int // sum of yearly Happiness, for the Legacy
+	yearsSeen   int
+	status      Status
+	used        map[string]bool
+	queue       []string
+	pending     *content.Event
+	started     bool // whether the birth year (age 0) has been emitted
+	endFired    bool // the End of the Three Worlds already happened during this Life
+	cur         *Year
 }
 
 // Start begins a new Life. The zero Birth draws the year (uniformly over the World range) and
@@ -175,6 +178,10 @@ type Mods struct {
 	// Memory is the past-life memory the Soul carries into the Life (0–100). Events read it as `memory`:
 	// it is what makes a memory Anomaly possible.
 	Memory int
+	// Familiar is how many of the player's other Souls a familiar stranger can come from (recorded input).
+	Familiar int
+	// FamiliarAge is the age at which the familiar stranger comes (-1 = this Life has none).
+	FamiliarAge int
 }
 
 // StartWith is Start with Mods applied to the starting stats and Skills.
@@ -185,21 +192,23 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		return nil, err
 	}
 	l := &Life{
-		c:         c,
-		seed:      seed,
-		rng:       rng,
-		birthYear: o.Year,
-		origin:    o,
-		terr:      t,
-		faith:     o.Faith,
-		branch:    o.Branch,
-		hazard:    hazard,
-		year:      o.Year,
-		skills:    map[string]int{},
-		main:      c.DefaultPursuit().ID,
-		status:    Running,
-		used:      map[string]bool{},
-		memory:    max(0, min(100, m.Memory)),
+		c:           c,
+		seed:        seed,
+		rng:         rng,
+		birthYear:   o.Year,
+		origin:      o,
+		terr:        t,
+		faith:       o.Faith,
+		branch:      o.Branch,
+		hazard:      hazard,
+		year:        o.Year,
+		skills:      map[string]int{},
+		main:        c.DefaultPursuit().ID,
+		status:      Running,
+		used:        map[string]bool{},
+		memory:      max(0, min(100, m.Memory)),
+		familiar:    max(0, m.Familiar),
+		familiarAge: m.FamiliarAge,
 	}
 	for _, s := range content.Stats {
 		*l.stats.ptr(s) = c.Life.StartStats[s]
@@ -417,7 +426,7 @@ func (l *Life) env() content.Env {
 		Heat: l.stats.Heat, Underworld: l.stats.Underworld, Devotion: l.stats.Devotion, Faith: l.faith, Branch: l.branch,
 		Skills: l.skills, Alive: alive,
 		Standing: l.origin.Standing, Territory: l.origin.Territory, Polity: l.terr.PolityAt(l.year).ID,
-		Pursuit: l.main, Secondary: l.second, Memory: l.memory,
+		Pursuit: l.main, Secondary: l.second, Memory: l.memory, Familiar: l.familiarIf(),
 		GDP: ty.GDP / 1000, Gini: ty.Gini,
 	}
 }
@@ -588,4 +597,12 @@ func sortedKeys(m map[string]int) []string {
 	}
 	sort.Strings(keys)
 	return keys
+}
+
+// familiarIf is the familiar-Soul count the cards see: only in the one year the stranger comes.
+func (l *Life) familiarIf() int {
+	if l.Age() == l.familiarAge {
+		return l.familiar
+	}
+	return 0
 }

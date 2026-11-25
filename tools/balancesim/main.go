@@ -18,6 +18,9 @@ import (
 // varietyLives is how many Lives are played in each Territory × period bucket for the variety measure.
 const varietyLives = 20
 
+// cycleSouls is how many Souls are played for the Cycle & Souls rates.
+const cycleSouls = 1500
+
 // Paths are the six proof paths and the default Pursuit, in report order.
 var Paths = []string{"civil", "trade", "military", "gang", "corrupt", "con", "daily"}
 
@@ -57,6 +60,14 @@ func main() {
 		}
 		Print(os.Stdout, r)
 	}
+	if *only == "" {
+		cr, err := balance.CycleSimulate(b, cycleSouls, *seed)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		PrintCycle(os.Stdout, cr)
+	}
 	if *variety && *only == "" {
 		vs, err := balance.MeasureVariety(b, varietyLives, *seed)
 		if err != nil {
@@ -65,6 +76,13 @@ func main() {
 		}
 		PrintVariety(os.Stdout, vs)
 	}
+}
+
+// PrintCycle writes how often the cross-Soul events of an account with a second Soul happen (both are meant to be rare).
+func PrintCycle(w io.Writer, r balance.CycleReport) {
+	fmt.Fprintf(w, "== cycle & souls (%d Souls, each with one other Soul on the account)\n", r.Souls)
+	fmt.Fprintf(w, "rebirth into one's own lineage offered at %5.1f%% of chosen Gates (%d of %d; %d Souls had descendants of their own)\n", 100*r.LineageRate(), r.LineageOffered, r.Gates, r.Heirs)
+	fmt.Fprintf(w, "familiar-Soul Anomaly met in %5.1f%% of Lives (%d of %d)\n", 100*r.FamiliarRate(), r.Familiar, r.Lives)
 }
 
 // PrintVariety writes the variety measure per Territory × period (target: under 30% shared; not asserted yet).

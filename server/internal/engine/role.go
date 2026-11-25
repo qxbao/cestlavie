@@ -31,15 +31,17 @@ const (
 // deathInfo is what the Afterlife keeps of the Life that ended: the mortal clock starts at its death year.
 type deathInfo struct {
 	year    int
+	faith   string
 	terr    *content.Territory
 	figures []Figure
 }
 
 // afterIn is what a Soul brings into an Afterlife.
 type afterIn struct {
-	role    *content.Role
-	death   deathInfo
-	endSeen bool
+	role     *content.Role
+	death    deathInfo
+	endSeen  bool
+	familiar int // kin Souls on the account (recorded input)
 }
 
 // questState is the persistent state of one quest. It is rebuilt by replaying the action log.
@@ -52,6 +54,7 @@ type questState struct {
 
 // questPending is the quest step or crossing waiting for an answer.
 type questPending struct {
+	watch    []string // the answers a watching scene offered (st and step are nil then)
 	st       *questState
 	step     *content.QuestStep
 	crossing *content.Crossing // nil in a plain step
@@ -145,6 +148,9 @@ func (a *Afterlife) allPursuits() []*content.RealmPursuit {
 	for i := range a.realm.Pursuits {
 		out = append(out, &a.realm.Pursuits[i])
 	}
+	if a.ly != nil {
+		out = append(out, a.watchPursuit())
+	}
 	if a.role != nil {
 		k := &a.role.Ranks[a.rank]
 		for i := range k.Pursuits {
@@ -167,6 +173,9 @@ func (a *Afterlife) pursuit(id string) *content.RealmPursuit {
 // available reports whether the Soul can take the Pursuit now: its condition holds and, for a trip to
 // another Realm, the rank has the right to travel there.
 func (a *Afterlife) available(p *content.RealmPursuit) bool {
+	if p.ID == content.WatchPursuit {
+		return a.canWatch()
+	}
 	if !p.Available(a.env()) {
 		return false
 	}
@@ -313,6 +322,9 @@ func (a *Afterlife) mortalFigure(cr *content.Crossing) *Figure {
 // chooseQuest answers the pending quest step or crossing: its effects apply and the quest moves on.
 func (a *Afterlife) chooseQuest(id string) ([]Entry, error) {
 	qp := a.qp
+	if qp.watch != nil || qp.decision.EventID == "watch" {
+		return a.chooseWatch(id)
+	}
 	i := slices.IndexFunc(qp.choices, func(c content.QuestChoice) bool { return c.ID == id })
 	if i < 0 {
 		return nil, fmt.Errorf("choice %q does not belong to %q", id, qp.decision.EventID)

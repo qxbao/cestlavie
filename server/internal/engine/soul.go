@@ -68,6 +68,10 @@ type Soul struct {
 	rebirth  *content.GateOption // the option taken, until the next Life starts
 	incoming []string            // Imprints waiting to be taken
 	forced   string              // the second-death Imprint waiting: it cannot be refused
+	kin      []Kin               // the player's other Souls, as recorded input (see KinAction)
+	records  []LifeRecord        // the Chronicle entry of each Life
+	heir     *heir               // the lineage the open Gate may be born into
+	seen     Kin                 // the lineage of the last Afterlife, once it is over
 }
 
 func newRand(seed uint64) *rand.Rand { return rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15)) }
@@ -99,6 +103,11 @@ func ReplaySoul(c *content.Bundle, seed uint64, b Birth, log []string) (*Soul, e
 			if err := s.SetPursuit(year, main, second); err != nil {
 				return nil, fmt.Errorf("replay action #%d: %w", i, err)
 			}
+			continue
+		}
+		if k, ok := parseKinAction(id); ok {
+			s.AdvanceToDecision() // live play recorded it at Judgment, after the Life ran to its end
+			s.SetKin(k)
 			continue
 		}
 		if id == AdvanceAction {
@@ -303,6 +312,12 @@ func (s *Soul) endLife() {
 	l := s.life
 	s.verdict = JudgeAs(s.c, l.Territory().ID, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds())
 	s.stage = StageJudgment
+	rec := LifeRecord{No: s.lives, BirthYear: l.Origin().Year, Territory: l.Territory().ID, Faith: l.Faith(), Age: l.Age(),
+		Realm: s.verdict.Realm, Realms: []string{}}
+	if lg := l.Legacy(); lg != nil {
+		rec.Legacy = *lg
+	}
+	s.records = append(s.records, rec)
 }
 
 func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
@@ -312,11 +327,13 @@ func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
 	e := Entry{EventID: "judgment", Text: s.verdict.Text}
 	if s.verdict.Dissolution {
 		s.stage = StageDissolved
+		s.closeRecord(EndingDissolved)
 		return []Entry{e}, nil
 	}
 	in := afterIn{
-		death:   deathInfo{year: s.life.Year(), terr: s.life.Territory(), figures: s.life.Figures()},
-		endSeen: s.life.endFired,
+		death:    deathInfo{year: s.life.Year(), terr: s.life.Territory(), figures: s.life.Figures(), faith: s.life.Faith()},
+		endSeen:  s.life.endFired,
+		familiar: len(s.kin),
 	}
 	if s.verdict.Role != "" {
 		in.role = s.c.Afterlife.Role(s.verdict.Role)
@@ -336,6 +353,7 @@ func (s *Soul) settle() {
 		s.openGate(false)
 	case Abiding:
 		s.stage = StageAbiding
+		s.closeRecord(EndingAbiding)
 	}
 }
 
@@ -348,6 +366,12 @@ func (s *Soul) openGate(forced bool) {
 	if forced {
 		all := s.after.gateEligible()
 		opts = []content.GateOption{all[s.grng.IntN(len(all))]}
+	}
+	s.heir = nil
+	if !forced {
+		if s.heir = s.lineageHeir(); s.heir != nil {
+			opts = append(slices.Clone(opts), s.lineageOption())
+		}
 	}
 	g := &Gate{Forced: forced, opts: opts}
 	for _, o := range opts {
@@ -368,6 +392,8 @@ func (s *Soul) takeGate(id string) ([]Entry, error) {
 	}
 	opt := s.gate.opts[i]
 	s.rebirth = &opt
+	s.seen = s.Lineage()
+	s.closeRecord(EndingReborn)
 	s.memory = s.after.Stats()[content.StatMemory]
 	s.incoming, s.forced = nil, ""
 	if s.gate.Forced {
@@ -462,9 +488,14 @@ func (s *Soul) dropImprint(id string) ([]Entry, error) {
 // option's era and Territories, and the Imprints and the option's cost shape the start.
 func (s *Soul) reborn() {
 	opt := s.rebirth
-	b := Birth{Year: opt.Years[0] + s.grng.IntN(opt.Years[1]-opt.Years[0]+1)}
-	if len(opt.Territories) > 0 {
-		b.Territory = opt.Territories[s.grng.IntN(len(opt.Territories))]
+	var b Birth
+	if opt.ID == content.LineageGateID && s.heir != nil { // born into the lineage: its place, in its own time
+		b = Birth{Year: min(max(s.heir.year, s.c.World.From), s.c.World.To), Territory: s.heir.territory}
+	} else {
+		b.Year = opt.Years[0] + s.grng.IntN(opt.Years[1]-opt.Years[0]+1)
+		if len(opt.Territories) > 0 {
+			b.Territory = opt.Territories[s.grng.IntN(len(opt.Territories))]
+		}
 	}
 	m := Mods{Stats: map[string]int{}, Skills: map[string]int{}}
 	for _, h := range s.imprints {
@@ -479,7 +510,9 @@ func (s *Soul) reborn() {
 	for k, v := range opt.Start {
 		m.Stats[k] += v
 	}
-	m.Memory = s.memory
+	m.Memory, m.Familiar = s.memory, len(s.kin)
+	m.FamiliarAge = s.familiarAge(s.lives + 1) // the Life about to start
+
 	l, err := StartWith(s.c, mix(s.seed, s.lives, 1), b, m)
 	if err != nil { // the content linter guarantees a valid era and Territories
 		panic(fmt.Sprintf("rebirth option %q: %v", opt.ID, err))

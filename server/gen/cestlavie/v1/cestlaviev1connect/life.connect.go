@@ -46,6 +46,11 @@ const (
 	LifeServiceChooseProcedure = "/cestlavie.v1.LifeService/Choose"
 	// LifeServiceSetPursuitProcedure is the fully-qualified name of the LifeService's SetPursuit RPC.
 	LifeServiceSetPursuitProcedure = "/cestlavie.v1.LifeService/SetPursuit"
+	// LifeServiceListSoulsProcedure is the fully-qualified name of the LifeService's ListSouls RPC.
+	LifeServiceListSoulsProcedure = "/cestlavie.v1.LifeService/ListSouls"
+	// LifeServiceGetChronicleProcedure is the fully-qualified name of the LifeService's GetChronicle
+	// RPC.
+	LifeServiceGetChronicleProcedure = "/cestlavie.v1.LifeService/GetChronicle"
 )
 
 // LifeServiceClient is a client for the cestlavie.v1.LifeService service.
@@ -63,6 +68,10 @@ type LifeServiceClient interface {
 	// the next year; the response carries the re-simulated years after at_year, which replace
 	// whatever the client had queued. An unavailable Pursuit is rejected (INVALID_ARGUMENT).
 	SetPursuit(context.Context, *connect.Request[v1.SetPursuitRequest]) (*connect.Response[v1.SetPursuitResponse], error)
+	// ListSouls lists every Soul of the account (running or closed), to continue one or start another.
+	ListSouls(context.Context, *connect.Request[v1.ListSoulsRequest]) (*connect.Response[v1.ListSoulsResponse], error)
+	// GetChronicle returns the record of the account's closed Souls (Dissolution or Abiding), every Life of each.
+	GetChronicle(context.Context, *connect.Request[v1.GetChronicleRequest]) (*connect.Response[v1.GetChronicleResponse], error)
 }
 
 // NewLifeServiceClient constructs a client for the cestlavie.v1.LifeService service. By default, it
@@ -112,6 +121,18 @@ func NewLifeServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(lifeServiceMethods.ByName("SetPursuit")),
 			connect.WithClientOptions(opts...),
 		),
+		listSouls: connect.NewClient[v1.ListSoulsRequest, v1.ListSoulsResponse](
+			httpClient,
+			baseURL+LifeServiceListSoulsProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("ListSouls")),
+			connect.WithClientOptions(opts...),
+		),
+		getChronicle: connect.NewClient[v1.GetChronicleRequest, v1.GetChronicleResponse](
+			httpClient,
+			baseURL+LifeServiceGetChronicleProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("GetChronicle")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -123,6 +144,8 @@ type lifeServiceClient struct {
 	advance         *connect.Client[v1.AdvanceRequest, v1.AdvanceResponse]
 	choose          *connect.Client[v1.ChooseRequest, v1.ChooseResponse]
 	setPursuit      *connect.Client[v1.SetPursuitRequest, v1.SetPursuitResponse]
+	listSouls       *connect.Client[v1.ListSoulsRequest, v1.ListSoulsResponse]
+	getChronicle    *connect.Client[v1.GetChronicleRequest, v1.GetChronicleResponse]
 }
 
 // CreateGuestSoul calls cestlavie.v1.LifeService.CreateGuestSoul.
@@ -155,6 +178,16 @@ func (c *lifeServiceClient) SetPursuit(ctx context.Context, req *connect.Request
 	return c.setPursuit.CallUnary(ctx, req)
 }
 
+// ListSouls calls cestlavie.v1.LifeService.ListSouls.
+func (c *lifeServiceClient) ListSouls(ctx context.Context, req *connect.Request[v1.ListSoulsRequest]) (*connect.Response[v1.ListSoulsResponse], error) {
+	return c.listSouls.CallUnary(ctx, req)
+}
+
+// GetChronicle calls cestlavie.v1.LifeService.GetChronicle.
+func (c *lifeServiceClient) GetChronicle(ctx context.Context, req *connect.Request[v1.GetChronicleRequest]) (*connect.Response[v1.GetChronicleResponse], error) {
+	return c.getChronicle.CallUnary(ctx, req)
+}
+
 // LifeServiceHandler is an implementation of the cestlavie.v1.LifeService service.
 type LifeServiceHandler interface {
 	CreateGuestSoul(context.Context, *connect.Request[v1.CreateGuestSoulRequest]) (*connect.Response[v1.CreateGuestSoulResponse], error)
@@ -170,6 +203,10 @@ type LifeServiceHandler interface {
 	// the next year; the response carries the re-simulated years after at_year, which replace
 	// whatever the client had queued. An unavailable Pursuit is rejected (INVALID_ARGUMENT).
 	SetPursuit(context.Context, *connect.Request[v1.SetPursuitRequest]) (*connect.Response[v1.SetPursuitResponse], error)
+	// ListSouls lists every Soul of the account (running or closed), to continue one or start another.
+	ListSouls(context.Context, *connect.Request[v1.ListSoulsRequest]) (*connect.Response[v1.ListSoulsResponse], error)
+	// GetChronicle returns the record of the account's closed Souls (Dissolution or Abiding), every Life of each.
+	GetChronicle(context.Context, *connect.Request[v1.GetChronicleRequest]) (*connect.Response[v1.GetChronicleResponse], error)
 }
 
 // NewLifeServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -215,6 +252,18 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(lifeServiceMethods.ByName("SetPursuit")),
 		connect.WithHandlerOptions(opts...),
 	)
+	lifeServiceListSoulsHandler := connect.NewUnaryHandler(
+		LifeServiceListSoulsProcedure,
+		svc.ListSouls,
+		connect.WithSchema(lifeServiceMethods.ByName("ListSouls")),
+		connect.WithHandlerOptions(opts...),
+	)
+	lifeServiceGetChronicleHandler := connect.NewUnaryHandler(
+		LifeServiceGetChronicleProcedure,
+		svc.GetChronicle,
+		connect.WithSchema(lifeServiceMethods.ByName("GetChronicle")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/cestlavie.v1.LifeService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case LifeServiceCreateGuestSoulProcedure:
@@ -229,6 +278,10 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 			lifeServiceChooseHandler.ServeHTTP(w, r)
 		case LifeServiceSetPursuitProcedure:
 			lifeServiceSetPursuitHandler.ServeHTTP(w, r)
+		case LifeServiceListSoulsProcedure:
+			lifeServiceListSoulsHandler.ServeHTTP(w, r)
+		case LifeServiceGetChronicleProcedure:
+			lifeServiceGetChronicleHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -260,4 +313,12 @@ func (UnimplementedLifeServiceHandler) Choose(context.Context, *connect.Request[
 
 func (UnimplementedLifeServiceHandler) SetPursuit(context.Context, *connect.Request[v1.SetPursuitRequest]) (*connect.Response[v1.SetPursuitResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.SetPursuit is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) ListSouls(context.Context, *connect.Request[v1.ListSoulsRequest]) (*connect.Response[v1.ListSoulsResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.ListSouls is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) GetChronicle(context.Context, *connect.Request[v1.GetChronicleRequest]) (*connect.Response[v1.GetChronicleResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetChronicle is not implemented"))
 }

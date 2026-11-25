@@ -39,6 +39,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR) {
   const [feed, setFeed] = useState<FeedItem[]>([]);
   const [shown, setShown] = useState<Year | null>(null); // the year the player is looking at
   const [roster, setRoster] = useState<Roster | null>(null);
+  const [living, setLiving] = useState<Figure[]>([]); // the descendants and old enemies the Afterlife watches
   const [decision, setDecision] = useState<Decision | null>(null);
   const [dead, setDead] = useState(false);
   const [paused, setPaused] = useState(false);
@@ -52,6 +53,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR) {
       shownYear.current = 0;
       setShown(null);
       setRoster({ year: next.year, figures: next.figures });
+      setLiving(next.living ?? []);
     }
   };
 
@@ -62,20 +64,21 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR) {
       setQueue(res.years);
     },
   });
-  const start = useMutation({
-    mutationFn: () => api.startLife({}),
-    onSuccess: (res) => {
+  /** Begins playing a Soul that the server has just made or that the player picks from the list. */
+  const open = (res: { life?: LifeView }) => {
       setFeed([]);
       setDecision(null);
       setDead(false);
       setPaused(false);
       setShown(null);
       shownYear.current = 0;
-      setRoster(res.life ? { year: res.life.birthYear, figures: res.life.figures } : null);
+      setRoster(res.life ? { year: res.life.year, figures: res.life.figures } : null);
+      setLiving(res.life?.living ?? []);
       setLife(res.life ?? null);
       if (res.life) advance.mutate(res.life.lifeId);
-    },
-  });
+  };
+  const start = useMutation({ mutationFn: () => api.startLife({}), onSuccess: open });
+  const resume = useMutation({ mutationFn: (lifeId: string) => api.getLife({ lifeId }), onSuccess: open });
   const choose = useMutation({
     mutationFn: (choiceId: string) =>
       api.choose({ lifeId: life!.lifeId, decisionNo: life!.decisionNo, choiceId }),
@@ -121,6 +124,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR) {
       setFeed((f) => [...f, { kind: "year", year: head }]);
       setShown(head);
       if ((head.figures?.length ?? 0) > 0) setRoster({ year: head.year, figures: head.figures });
+      if ((head.living?.length ?? 0) > 0) setLiving(head.living);
       if (head.decision) setDecision(head.decision); // a decision card always stops the clock
       if (head.died) setDead(true);
       // An Afterlife stretch ended without a card, the Gate or the second death: ask for the next one.
@@ -136,11 +140,20 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR) {
   const scene = life && SCENES.includes(stage) && queue.length === 0 && !deathScreen && !advance.isPending ? life.pending ?? null : null;
 
   return {
-    life, feed, decision, dead: deathScreen, abided, stage, scene, paused, speed, shown, roster,
-    busy: start.isPending || advance.isPending || choose.isPending,
+    life, living, feed, decision, dead: deathScreen, abided, stage, scene, paused, speed, shown, roster,
+    busy: start.isPending || resume.isPending || advance.isPending || choose.isPending,
     pursuitBusy: setPursuit.isPending,
-    error: (start.error ?? advance.error ?? choose.error ?? setPursuit.error) as Error | null,
+    error: (start.error ?? resume.error ?? advance.error ?? choose.error ?? setPursuit.error) as Error | null,
     start: useCallback(() => start.mutate(), [start]),
+    /** Continues an unfinished Soul of the account. */
+    resume: (lifeId: string) => resume.mutate(lifeId),
+    /** Back to the list of Souls (the Soul stays where it is on the server). */
+    leave: () => {
+      setLife(null);
+      setQueue([]);
+      setFeed([]);
+      setDecision(null);
+    },
     choose: (id: string) => choose.mutate(id),
     /** Leave the death screen for the Judgment scene. */
     acknowledgeDeath: () => setDead(false),

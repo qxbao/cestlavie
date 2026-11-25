@@ -39,9 +39,32 @@ func (q *Queries) AppendChoice(ctx context.Context, arg AppendChoiceParams) (int
 	return result.RowsAffected(), nil
 }
 
+const closeSoul = `-- name: CloseSoul :exec
+UPDATE lives SET status = $2, chronicle = $3, closed_at = now(), snapshot = $4, updated_at = now()
+WHERE id = $1 AND status = 'running'
+`
+
+type CloseSoulParams struct {
+	ID        uuid.UUID
+	Status    string
+	Chronicle json.RawMessage
+	Snapshot  json.RawMessage
+}
+
+// Closes a Soul: its status and the Chronicle record of every Life, written once.
+func (q *Queries) CloseSoul(ctx context.Context, arg CloseSoulParams) error {
+	_, err := q.db.Exec(ctx, closeSoul,
+		arg.ID,
+		arg.Status,
+		arg.Chronicle,
+		arg.Snapshot,
+	)
+	return err
+}
+
 const createLife = `-- name: CreateLife :one
 INSERT INTO lives (soul_id, seed, birth_year, territory, content_version)
-VALUES ($1, $2, $3, $4, $5) RETURNING id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory
+VALUES ($1, $2, $3, $4, $5) RETURNING id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at
 `
 
 type CreateLifeParams struct {
@@ -73,6 +96,8 @@ func (q *Queries) CreateLife(ctx context.Context, arg CreateLifeParams) (Life, e
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.Territory,
+		&i.Chronicle,
+		&i.ClosedAt,
 	)
 	return i, err
 }
@@ -89,7 +114,7 @@ func (q *Queries) CreateSoul(ctx context.Context, tokenHash string) (Soul, error
 }
 
 const getLife = `-- name: GetLife :one
-SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory FROM lives WHERE id = $1 AND soul_id = $2
+SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at FROM lives WHERE id = $1 AND soul_id = $2
 `
 
 type GetLifeParams struct {
@@ -112,7 +137,22 @@ func (q *Queries) GetLife(ctx context.Context, arg GetLifeParams) (Life, error) 
 		&i.CreatedAt,
 		&i.UpdatedAt,
 		&i.Territory,
+		&i.Chronicle,
+		&i.ClosedAt,
 	)
+	return i, err
+}
+
+const getOrCreateSoul = `-- name: GetOrCreateSoul :one
+INSERT INTO souls (token_hash) VALUES ($1)
+ON CONFLICT (token_hash) DO UPDATE SET token_hash = EXCLUDED.token_hash RETURNING id, token_hash, created_at
+`
+
+// A guest account is its device token: the same token reaches the same account.
+func (q *Queries) GetOrCreateSoul(ctx context.Context, tokenHash string) (Soul, error) {
+	row := q.db.QueryRow(ctx, getOrCreateSoul, tokenHash)
+	var i Soul
+	err := row.Scan(&i.ID, &i.TokenHash, &i.CreatedAt)
 	return i, err
 }
 
@@ -125,6 +165,44 @@ func (q *Queries) GetSoulByTokenHash(ctx context.Context, tokenHash string) (Sou
 	var i Soul
 	err := row.Scan(&i.ID, &i.TokenHash, &i.CreatedAt)
 	return i, err
+}
+
+const listSouls = `-- name: ListSouls :many
+SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at FROM lives WHERE soul_id = $1 ORDER BY created_at, id
+`
+
+func (q *Queries) ListSouls(ctx context.Context, soulID uuid.UUID) ([]Life, error) {
+	rows, err := q.db.Query(ctx, listSouls, soulID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []Life
+	for rows.Next() {
+		var i Life
+		if err := rows.Scan(
+			&i.ID,
+			&i.SoulID,
+			&i.Seed,
+			&i.BirthYear,
+			&i.ContentVersion,
+			&i.Choices,
+			&i.Status,
+			&i.Snapshot,
+			&i.CreatedAt,
+			&i.UpdatedAt,
+			&i.Territory,
+			&i.Chronicle,
+			&i.ClosedAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }
 
 const saveProgress = `-- name: SaveProgress :exec

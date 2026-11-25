@@ -26,7 +26,17 @@ func loadSandbox(t *testing.T) *content.Bundle {
 	if err := os.CopyFS(dir, os.DirFS("../../../content")); err != nil {
 		t.Fatal(err)
 	}
+	cycle, err := os.ReadFile(filepath.Join(dir, "afterlife", "cycle.yml")) // the Cycle content is shared by every Afterlife
+	if err != nil {
+		t.Fatal(err)
+	}
 	if err := os.RemoveAll(filepath.Join(dir, "afterlife")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(dir, "afterlife"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "afterlife", "cycle.yml"), cycle, 0o644); err != nil {
 		t.Fatal(err)
 	}
 	// The Life events that only the shipped Cosmologies need (the christening that Limbo reads, the Conversion

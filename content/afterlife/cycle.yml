@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# Phase 5a, Cycle & Souls: the living lineage of a dead Life feeds the Soul with Veneration (Phụng tự), the
+# Soul can watch the living to bless or haunt them, and the Rebirth Gate may open into one's own lineage.
+# All player-facing lines are draft content.
+cycle:
+  veneration:
+    name: Phụng tự
+    # The Veneration a living descendant gives each Afterlife year, by generation (children, grandchildren,
+    # great-grandchildren); the generations after are forgotten.
+    yield: [3, 2, 1]
+    # Worship, prayers and masses: how much each Faith's rites feed its dead (percent, absent = 100).
+    faith_percent: { buddhist: 120, folk: 130, hindu: 115, christian: 110, muslim: 110, jewish: 110 }
+    starve_drain: 1
+    starve_every: 4
+    extinct: Dòng dõi bạn đã đứt đoạn, không còn ai thắp một nén hương cho bạn.
+    forgotten: Con cháu bạn vẫn còn đó, nhưng chẳng ai nhớ đến tên bạn nữa. Bàn thờ nguội lạnh.
+    starving: Bụng đói cồn cào, chẳng còn lễ vật nào dâng lên. Linh hồn bạn bắt đầu héo mòn.
+  lineage:
+    marry_age: [18, 32]
+    marry_chance: 0.22
+    child_age: [19, 40]
+    child_chance: 0.16
+    max_children: 4
+    max_members: 40
+    blessed_mortality: 0.75
+    haunted_mortality: 1.35
+  watch:
+    name: Dõi theo người sống
+    interval: 5
+    title: Khói hương từ trần gian
+    text: Khói hương bay lên từ bàn thờ nơi trần gian. Qua làn khói mỏng, bạn nhìn thấy những người còn sống, mỗi người một phận.
+    bless:
+      cost: 12
+      label: "Ban phúc cho {name}"
+      text: "Bạn dồn khói hương thành một làn gió ấm. {name} bỗng thấy lòng nhẹ đi, như có ai đứng sau che chở."
+    haunt:
+      cost: 12
+      label: "Quấy nhiễu {name}"
+      text: "Bạn lay động ngọn nến, thổi tắt hương. {name} giật mình tỉnh giấc giữa đêm, lạnh sống lưng mà chẳng hiểu vì sao."
+    away: Chỉ lặng lẽ nhìn
+    away_text: Bạn lặng lẽ nhìn một lúc lâu rồi quay đi, không làm gì cả.
+    scene: [altar, night]
+  rebirth:
+    chance: 0.07
+    option:
+      id: lineage
+      label: Trở về trong dòng họ của chính mình
+      cost_text: Cái giá là những kỳ vọng của người thân đè lên vai bạn từ thuở nhỏ.
+      years: [1850, 2075]
+      start: { relations: 6, happiness: -3 }
+  familiar:
+    chance: 0.35
+    age: [8, 60]

@@ -28,6 +28,7 @@ type (
 	GetLifeParams      = sqlcgen.GetLifeParams
 	SaveProgressParams = sqlcgen.SaveProgressParams
 	AppendChoiceParams = sqlcgen.AppendChoiceParams
+	CloseSoulParams    = sqlcgen.CloseSoulParams
 )
 
 // New creates Queries on a pgx connection or pool.

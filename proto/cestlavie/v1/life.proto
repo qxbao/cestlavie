@@ -22,6 +22,10 @@ service LifeService {
   // the next year; the response carries the re-simulated years after at_year, which replace
   // whatever the client had queued. An unavailable Pursuit is rejected (INVALID_ARGUMENT).
   rpc SetPursuit(SetPursuitRequest) returns (SetPursuitResponse);
+  // ListSouls lists every Soul of the account (running or closed), to continue one or start another.
+  rpc ListSouls(ListSoulsRequest) returns (ListSoulsResponse);
+  // GetChronicle returns the record of the account's closed Souls (Dissolution or Abiding), every Life of each.
+  rpc GetChronicle(GetChronicleRequest) returns (GetChronicleResponse);
 }
 
 enum LifeStatus {
@@ -31,6 +35,8 @@ enum LifeStatus {
   LIFE_STATUS_DEAD = 2;
   // Deliberate atheism was confirmed and the Life ended: the Soul is gone, the only end.
   LIFE_STATUS_DISSOLVED = 3;
+  // The Soul Abided on a throne or in a Realm and left the Cycle: the other end.
+  LIFE_STATUS_ABIDED = 4;
 }
 
 message Stats {
@@ -153,6 +159,8 @@ message Figure {
   bool alive = 5;
   int32 attachment = 6;
   int32 loyalty = 7;
+  int32 blessing = 8;   // the Afterlife laid a blessing (+) or a haunting (-) on this Figure
+  int32 generation = 9; // a descendant of the dead Life: 1 = child, 2 = grandchild, … (0 = not a descendant)
 }
 
 message PursuitInfo {
@@ -200,6 +208,8 @@ message Year {
   map<string, int32> realm_stats = 10;
   string realm_id = 11;
   Picture picture = 12; // the scene of the year (that of the card when there is one)
+  // The living world the Afterlife watches (descendants and old enemies), only in years where it changed.
+  repeated Figure living = 13;
 }
 
 // The verdict of Judgment, shown as a qualitative scene (no numbers).
@@ -285,9 +295,16 @@ message LifeView {
   int32 memory = 30;      // the shared past-life memory the Soul carries
   RoleView role = 31;               // the Afterlife Role held, set in the afterlife and gate stages when there is one
   repeated QuestLogEntry quests = 32; // the quest log of the Afterlife
+  repeated Figure living = 33;  // the descendants and old enemies of the dead Life, in the Afterlife
+  bool starving = 34;            // no living descendant remembers the Soul and its Veneration is gone
+  int32 heirs = 35;              // living descendants
 }
 
-message CreateGuestSoulRequest {}
+message CreateGuestSoulRequest {
+  // A token the device generated and keeps; the same token always reaches the same account. Empty = the server
+  // makes up a token and returns it.
+  string device_token = 1;
+}
 message CreateGuestSoulResponse {
   string soul_id = 1;
   string token = 2;
@@ -338,4 +355,44 @@ message SetPursuitRequest {
 message SetPursuitResponse {
   repeated Year years = 1;
   LifeView life = 2;
+}
+
+// One Soul of the account, for the list where the player continues one or starts another.
+message SoulSummary {
+  string life_id = 1;
+  string status = 2; // running | dissolved | abided
+  string stage = 3;  // where the Soul is in its cycle (see LifeView.stage)
+  int32 lives_lived = 4;
+  int32 birth_year = 5; // of the first Life
+  string territory_name = 6;
+  string updated_at = 7; // RFC 3339
+}
+message ListSoulsRequest {}
+message ListSoulsResponse {
+  repeated SoulSummary souls = 1;
+}
+
+// One Life of a closed Soul in the Chronicle.
+message ChronicleLife {
+  int32 no = 1;
+  int32 birth_year = 2;
+  string territory_name = 3;
+  string faith = 4;
+  int32 age = 5;
+  Legacy legacy = 6;
+  string realm_name = 7;          // the Realm Judgment chose (empty after Dissolution)
+  repeated string realm_names = 8; // every Realm of its Afterlife, in order
+  string role_name = 9;
+  string rank_name = 10;
+  string ending = 11; // reborn | dissolved | abiding
+}
+message ChronicleSoul {
+  string life_id = 1;
+  string status = 2; // dissolved | abided
+  string closed_at = 3; // RFC 3339
+  repeated ChronicleLife lives = 4;
+}
+message GetChronicleRequest {}
+message GetChronicleResponse {
+  repeated ChronicleSoul souls = 1;
 }

@@ -199,6 +199,7 @@ type Afterlife struct {
 	Judgments   []*Judgment
 	Roles       []*Role
 	EndOfWorlds EndOfWorlds
+	Cycle       Cycle
 }
 
 // afterFile is the shape of one content/afterlife/*.yml file; every key is optional.
@@ -211,6 +212,7 @@ type afterFile struct {
 	Judgment    []*Judgment  `yaml:"judgment"`
 	Roles       []*Role      `yaml:"roles"`
 	EndOfWorlds *EndOfWorlds `yaml:"end_of_worlds"`
+	Cycle       *Cycle       `yaml:"cycle"`
 }
 
 // Cosmology looks a Cosmology up by id (nil if unknown).
@@ -344,7 +346,7 @@ func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, er
 		return
 	}
 	file := map[any]string{} // where each item came from, for error messages
-	hasMemory, hasTexts, hasEnd := false, false, false
+	hasMemory, hasTexts, hasEnd, hasCycle := false, false, false, false
 	for _, name := range names {
 		var f afterFile
 		if err := decode(files[name], &f); err != nil {
@@ -372,6 +374,9 @@ func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, er
 		for _, r := range f.Roles {
 			a.Roles, file[r] = append(a.Roles, r), name
 		}
+		if f.Cycle != nil {
+			a.Cycle, hasCycle = *f.Cycle, true
+		}
 		if f.EndOfWorlds != nil {
 			a.EndOfWorlds, hasEnd = *f.EndOfWorlds, true
 		}
@@ -394,6 +399,11 @@ func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, er
 	}
 	if e := a.EndOfWorlds; !hasEnd || e.Title == "" || e.LifeText == "" || e.AfterlifeText == "" {
 		add("afterlife/", errors.New("end_of_worlds: title, life_text and afterlife_text must be given"))
+	}
+	if !hasCycle {
+		add("afterlife/", errors.New("cycle: the Veneration, lineage, watching and rebirth content must be given"))
+	} else {
+		b.checkCycle(a, func(err error) { add("afterlife/", err) })
 	}
 	for _, r := range a.Roles {
 		b.checkRole(a, r, func(err error) { add(file[r], err) })

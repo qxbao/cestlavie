@@ -1,0 +1,69 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Familiar-Soul Anomalies of a Life (phase 5a): they need `familiar`, the number of the player's other Souls on the
+# same account, so only a player with several Souls ever sees them. Rare and mostly harmless. All cards are draft.
+
+- id: anomaly_familiar_stranger
+  status: draft
+  scene: [day, market]
+  title: "Người lạ có đôi mắt quen"
+  text: "Một người lạ đi ngang qua chợ, nhìn bạn rồi khựng lại. Bạn cũng thấy lòng chùng xuống, như đã quen người ấy từ rất lâu, ở một kiếp nào đó."
+  when: "familiar>=1"
+  weight: 1
+  once: true
+  choices:
+    - id: greet
+      label: "Chào hỏi người ấy"
+      outcomes:
+        - weight: 1
+          text: "Hai người đứng nói chuyện đến lúc chợ vãn. Chia tay rồi, bạn vẫn thấy ấm lòng như vừa gặp lại người thân."
+          effects: { relations: 4, happiness: 3 }
+    - id: walk_on
+      label: "Cúi đầu bước tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn bước đi thật nhanh, nhưng suốt buổi chiều vẫn nghĩ mãi về đôi mắt ấy."
+          effects: { happiness: -2 }
+
+- id: anomaly_familiar_voice
+  status: draft
+  scene: [night, hearth]
+  title: "Tiếng gọi trong giấc mơ"
+  text: "Đêm nọ bạn mơ thấy một giọng nói gọi tên bạn, giọng của người mà bạn biết chắc mình từng thương mến, dù chẳng nhớ nổi là ai."
+  when: "familiar>=1"
+  weight: 1
+  once: true
+  choices:
+    - id: listen
+      label: "Lắng nghe thật lâu"
+      outcomes:
+        - weight: 1
+          text: "Giọng nói tan dần theo ánh sáng đầu ngày, để lại trong bạn một nỗi nhớ êm đềm."
+          effects: { happiness: 3, knowledge: 1 }
+    - id: wake
+      label: "Cố tỉnh dậy cho hết mơ"
+      outcomes:
+        - weight: 1
+          text: "Bạn choàng tỉnh, tim đập thình thịch. Cả ngày hôm ấy bạn thấy lòng trống trải."
+          effects: { happiness: -3 }
+
+- id: anomaly_familiar_gift
+  status: draft
+  scene: [day, hearth]
+  title: "Món quà từ người xa lạ"
+  text: "Một người xa lạ đặt vào tay bạn một vật nhỏ rồi mỉm cười: \"Hình như tôi nợ bạn từ lâu lắm.\" Rồi người ấy đi mất, chẳng kịp hỏi tên."
+  when: "familiar>=1"
+  weight: 1
+  once: true
+  choices:
+    - id: keep
+      label: "Giữ vật ấy bên mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ vật nhỏ ấy suốt đời. Mỗi lần nắm trong tay, lòng bạn lại thấy bình yên."
+          effects: { happiness: 4 }
+    - id: sell
+      label: "Đem bán lấy tiền"
+      outcomes:
+        - weight: 1
+          text: "Bạn bán được một món tiền nhỏ, nhưng từ đó thỉnh thoảng lại thấy tiếc không rõ vì sao."
+          effects: { wealth: 3, happiness: -2 }

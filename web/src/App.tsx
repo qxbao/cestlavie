@@ -1,6 +1,8 @@
-import { useEffect, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useRef, useState } from "react";
 import type { Api } from "./api";
 import type { Decision, Figure, ImprintView, Legacy, LifeView, MortalView, Stats, Year } from "./gen/cestlavie/v1/life_pb";
+import { Chronicle } from "./Chronicle";
 import { label, vi } from "./i18n";
 import { SceneView, type ScenePicture } from "./scene/SceneView";
 import { SPEEDS, stageOf, useLifeRun, type FeedItem, type Roster } from "./useLifeRun";
@@ -289,6 +291,33 @@ function SkillBars({ skills }: { skills: Record<string, number> }) {
   );
 }
 
+/** The descendants and old enemies of the dead Life the Afterlife watches: who still lives, blessed or haunted. */
+function LivingList({ living, starving }: { living: Figure[]; starving: boolean }) {
+  if (living.length === 0 && !starving) return null;
+  return (
+    <section aria-label={vi.living.title} className="space-y-1">
+      <h2 className="font-semibold">{vi.living.title}</h2>
+      {starving && <p className="text-sm text-red-300">{vi.living.starving}</p>}
+      <ul className="space-y-1 text-sm">
+        {living.map((f) => (
+          <li key={f.id} className={f.alive ? "" : "text-stone-500 line-through"}>
+            <span className="font-medium">{f.name}</span>{" "}
+            <span className="text-stone-400">
+              {f.generation > 0 ? (vi.living.generations[f.generation] || ` `) : label(vi.roles, f.role)}, {f.age} {vi.figures.age}
+              {f.alive ? "" : ` ()`}
+            </span>
+            {f.alive && f.blessing !== 0 && (
+              <span className={`ml-2 rounded px-1.5 py-0.5 text-xs `}>
+                {f.blessing > 0 ? vi.living.blessed : vi.living.haunted}
+              </span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function FigureList({ roster, year }: { roster: Roster | null; year: number }) {
   const passed = Math.max(0, year - (roster?.year ?? year));
   return (
@@ -379,25 +408,63 @@ function DecisionCard({ decision, busy, onChoose }: { decision: Decision; busy: 
   );
 }
 
+/** The Souls of the account: continue an unfinished one, or start another. */
+function SoulList({ api, busy, onResume, onStart, onChronicle }: {
+  api: Api; busy: boolean; onResume: (id: string) => void; onStart: () => void; onChronicle: () => void;
+}) {
+  const souls = useQuery({ queryKey: ["souls"], queryFn: () => api.listSouls({}), retry: false });
+  const running = (souls.data?.souls ?? []).filter((s) => s.status === "running");
+  return (
+    <section aria-label={vi.cycle.soulsTitle} className="mt-8 space-y-3 text-left">
+      {running.length > 0 && <h2 className="font-semibold">{vi.cycle.soulsTitle}</h2>}
+      <ul className="space-y-2">
+        {running.map((s, i) => (
+          <li key={s.lifeId} className="flex flex-wrap items-center justify-between gap-2 rounded border border-stone-700 bg-stone-900 p-3 text-stone-100">
+            <span className="text-sm">
+              <span className="font-medium">{vi.cycle.soul} {i + 1}</span>{" "}
+              <span className="text-stone-400">
+                {s.livesLived} {vi.cycle.lives} · {vi.cycle.born} {s.birthYear}
+                {s.territoryName ? ` · ${s.territoryName}` : ""}
+              </span>
+            </span>
+            <button
+              className="rounded bg-violet-300 px-3 py-1 font-medium text-stone-900 disabled:opacity-50"
+              disabled={busy}
+              onClick={() => onResume(s.lifeId)}
+            >
+              {vi.cycle.continue}
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div className="flex flex-wrap gap-2">
+        <button className="rounded bg-amber-500 px-6 py-2 font-medium text-stone-900 disabled:opacity-50" disabled={busy} onClick={onStart}>
+          {running.length > 0 ? vi.cycle.newSoul : "Bắt đầu Kiếp"}
+        </button>
+        <button className="rounded border border-stone-600 px-4 py-2" onClick={onChronicle}>
+          {vi.chronicle.title}
+        </button>
+      </div>
+    </section>
+  );
+}
+
 export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
   const run = useLifeRun(api, msPerYear);
+  const [page, setPage] = useState<"play" | "chronicle">("play");
   const endRef = useRef<HTMLLIElement>(null);
   useEffect(() => {
     // A block body: newer browsers return a Promise from scrollIntoView, and an effect may only return a cleanup.
     void endRef.current?.scrollIntoView?.({ block: "end" });
   }, [run.feed.length]);
 
+  if (page === "chronicle") return <Chronicle api={api} onBack={() => setPage("play")} />;
+
   if (!run.life) {
     return (
       <main className="mx-auto max-w-xl p-8 text-center">
         <h1 className="text-3xl font-semibold">C'est la vie</h1>
-        <button
-          className="mt-8 rounded bg-amber-500 px-6 py-2 font-medium text-stone-900 disabled:opacity-50"
-          disabled={run.busy}
-          onClick={run.start}
-        >
-          Bắt đầu Kiếp
-        </button>
+        <SoulList api={api} busy={run.busy} onResume={run.resume} onStart={run.start} onChronicle={() => setPage("chronicle")} />
         {run.error && <p role="alert" className="mt-4 text-red-400">{run.error.message}</p>}
       </main>
     );
@@ -408,9 +475,17 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
       <main className="mx-auto max-w-xl p-8 text-center" aria-label={vi.afterlife.dissolvedTitle}>
         <h1 className="text-3xl font-semibold">{vi.afterlife.dissolvedTitle}</h1>
         <p className="mt-4 text-stone-300">{run.life.judgment?.text}</p>
-        <button className="mt-8 rounded bg-amber-500 px-6 py-2 font-medium text-stone-900" onClick={run.start}>
-          {vi.afterlife.newSoul}
-        </button>
+        <div className="mt-8 flex flex-wrap justify-center gap-2">
+          <button className="rounded bg-amber-500 px-6 py-2 font-medium text-stone-900" onClick={run.start}>
+            {vi.afterlife.newSoul}
+          </button>
+          <button className="rounded border border-stone-600 px-4 py-2" onClick={() => setPage("chronicle")}>
+            {vi.chronicle.title}
+          </button>
+          <button className="rounded border border-stone-600 px-4 py-2" onClick={run.leave}>
+            {vi.cycle.toList}
+          </button>
+        </div>
       </main>
     );
   }
@@ -420,9 +495,17 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
       <main className="mx-auto max-w-xl p-8 text-center" aria-label={vi.afterlife.abidedTitle}>
         <h1 className="text-3xl font-semibold">{vi.afterlife.abidedTitle}</h1>
         <p className="mt-4 text-stone-300">{vi.afterlife.abidedText}</p>
-        <button className="mt-8 rounded bg-amber-500 px-6 py-2 font-medium text-stone-900" onClick={run.start}>
-          {vi.afterlife.newSoul}
-        </button>
+        <div className="mt-8 flex flex-wrap justify-center gap-2">
+          <button className="rounded bg-amber-500 px-6 py-2 font-medium text-stone-900" onClick={run.start}>
+            {vi.afterlife.newSoul}
+          </button>
+          <button className="rounded border border-stone-600 px-4 py-2" onClick={() => setPage("chronicle")}>
+            {vi.chronicle.title}
+          </button>
+          <button className="rounded border border-stone-600 px-4 py-2" onClick={run.leave}>
+            {vi.cycle.toList}
+          </button>
+        </div>
       </main>
     );
   }
@@ -495,6 +578,7 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
           {!inAfterlife && <SkillBars skills={now?.skills ?? life.skills ?? {}} />}
           {inAfterlife && <RolePanel life={life} />}
           {inAfterlife && <QuestLog life={life} />}
+          {inAfterlife && <LivingList living={run.living} starving={life.starving} />}
           <FigureList roster={run.roster} year={year} />
           <ImprintList imprints={life.imprints ?? []} />
         </aside>

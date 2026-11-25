@@ -44,6 +44,13 @@ type Afterlife struct {
 	death      deathInfo
 	endSeen    bool // the End of the Three Worlds already happened for this Life or Afterlife
 	overthrown bool // the reign ended in an overthrow: the forced rebirth carries no second-death mark
+
+	// The living world the dead Life left (see lineage.go) and what it feeds the Soul.
+	ly          *lineage
+	livingDirty bool
+	starving    bool
+	familiar    int      // the player's other Souls, as recorded input (Anomalies read it)
+	visited     []string // the Realms the Soul has been in, in order
 }
 
 func startAfterlife(c *content.Bundle, seed uint64, realmID string, memory int, in afterIn) *Afterlife {
@@ -53,7 +60,11 @@ func startAfterlife(c *content.Bundle, seed uint64, realmID string, memory int, 
 		c: c, seed: seed, rng: newRand(seed), cosmo: co, realm: r, status: Running,
 		stats: map[string]int{content.StatMemory: clamp100(memory)}, used: map[string]bool{},
 		main: r.DefaultPursuit().ID,
-		role: in.role, death: in.death, endSeen: in.endSeen,
+		role: in.role, death: in.death, endSeen: in.endSeen, familiar: in.familiar, visited: []string{r.ID},
+	}
+	a.stats[content.StatVeneration] = 0
+	if in.death.terr != nil {
+		a.ly = newLineage(seed, in.death)
 	}
 	for _, s := range co.Stats {
 		a.stats[s.ID] = s.Start
@@ -95,7 +106,7 @@ func (a *Afterlife) Pending() *Decision {
 }
 
 func (a *Afterlife) env() content.Env {
-	env := content.Env{Year: a.year, Age: a.year, Realm: a.realm.ID, Soul: a.stats}
+	env := content.Env{Year: a.year, Age: a.year, Realm: a.realm.ID, Soul: a.stats, Familiar: a.familiar}
 	if a.role != nil {
 		env.Role, env.Rank = a.role.ID, a.role.Ranks[a.rank].ID
 	}
@@ -228,6 +239,7 @@ func (a *Afterlife) closeGate() {
 
 func (a *Afterlife) enter(realmID string) {
 	a.realm = a.c.Afterlife.Realm(realmID)
+	a.visited = append(a.visited, realmID)
 	a.main, a.second = a.realm.DefaultPursuit().ID, ""
 	a.syncDepth()
 }
@@ -256,6 +268,10 @@ func (a *Afterlife) step() Year {
 		y.Entries = append(y.Entries, Entry{EventID: EndOfWorldsEvent, Title: e.Title, Text: e.AfterlifeText})
 	}
 	if a.stats[a.cosmo.Vital] <= 0 { // an event card of the year before drained the Soul
+		return a.secondDeath(y)
+	}
+	y.Entries = append(y.Entries, a.lineageYear()...)
+	if a.stats[a.cosmo.Vital] <= 0 { // starving drained the Soul
 		return a.secondDeath(y)
 	}
 
@@ -307,6 +323,9 @@ func (a *Afterlife) step() Year {
 	if a.questCard(&y) {
 		return y
 	}
+	if a.watchCard(&y, main) {
+		return y
+	}
 
 	if ev := a.pickEvent(); ev != nil {
 		a.used[ev.ID] = true
@@ -342,6 +361,10 @@ func (a *Afterlife) seal(y *Year) {
 	if a.figDirty {
 		y.Figures = a.Figures()
 		a.figDirty = false
+	}
+	if a.livingDirty {
+		y.Living = a.Living()
+		a.livingDirty = false
 	}
 }
 

@@ -75,12 +75,13 @@ type Env struct {
 	GDP        float64        `expr:"gdp"`  // Territory–year GDP per capita (thousand international dollars)
 	Gini       float64        `expr:"gini"` // Territory–year income inequality, 0–1
 	Faith      string         `expr:"faith"`
-	Branch     string         `expr:"branch"` // the denomination within the Faith ("" if it has none)
-	Memory     int            `expr:"memory"` // past-life memory carried into the Life (an Anomaly needs some)
-	Realm      string         `expr:"realm"`  // the Realm of the Afterlife ("" in a Life)
-	Soul       map[string]int `expr:"soul"`   // Cosmology stats by id, in the Afterlife
-	Role       string         `expr:"role"`   // the Afterlife Role held ("" if none)
-	Rank       string         `expr:"rank"`   // the rank id in that Role
+	Branch     string         `expr:"branch"`   // the denomination within the Faith ("" if it has none)
+	Memory     int            `expr:"memory"`   // past-life memory carried into the Life (an Anomaly needs some)
+	Familiar   int            `expr:"familiar"` // the player's other Souls a familiar stranger can come from (an Anomaly needs one)
+	Realm      string         `expr:"realm"`    // the Realm of the Afterlife ("" in a Life)
+	Soul       map[string]int `expr:"soul"`     // Cosmology stats by id, in the Afterlife
+	Role       string         `expr:"role"`     // the Afterlife Role held ("" if none)
+	Rank       string         `expr:"rank"`     // the rank id in that Role
 }
 
 // Life is the shared configuration of a Life (life.yml).

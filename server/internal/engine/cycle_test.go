@@ -1,0 +1,206 @@
+package engine_test
+
+import (
+	"slices"
+	"strings"
+	"testing"
+
+	"cestlavie/server/content"
+	"cestlavie/server/internal/engine"
+)
+
+var cycleBirth = engine.Birth{Year: 1900, Territory: "vietnam_south"}
+
+// afterlifeOf plays a fresh Soul through its Life and Judgment into the Afterlife (nil if it dissolved).
+func afterlifeOf(t *testing.T, c *content.Bundle, seed uint64) *driver {
+	t.Helper()
+	d := newDriver(t, c, seed, cycleBirth)
+	for d.s.Stage() == engine.StageLife && d.s.Life().Age() < 22 { // grow up, then take a family: a spouse, then children
+		d.step(engine.StageJudgment)
+	}
+	if d.s.Stage() == engine.StageLife {
+		d.pursuit(d.s.Life().Year(), "family", "")
+	}
+	d.until(engine.StageJudgment)
+	if d.s.Verdict().Dissolution {
+		return nil
+	}
+	d.choose(engine.ChoiceContinue)
+	return d
+}
+
+// idle plays n Afterlife years in the Realm's default Pursuit.
+func (d *driver) idle(n int) {
+	d.t.Helper()
+	d.tick(d.realm().DefaultPursuit().ID, n)
+}
+
+// The descendants of an ended Life keep living in the background: they have children and die while the
+// Afterlife runs, their offerings pile up as Veneration, and a Life that left nobody behind starves.
+func TestDescendantsFeedVenerationAndNoLineageStarves(t *testing.T) {
+	c := loadSandbox(t)
+	var grandchildren, deaths, fed, starved bool
+	for seed := uint64(1); seed <= 40 && !(grandchildren && deaths && fed && starved); seed++ {
+		d := afterlifeOf(t, c, seed)
+		if d == nil {
+			continue
+		}
+		heirs := d.s.Afterlife().Heirs()
+		d.idle(90)
+		if d.s.Stage() != engine.StageAfterlife {
+			continue // the Soul had its second death or reached the Gate on the way
+		}
+		a := d.s.Afterlife()
+		for _, f := range a.Living() {
+			grandchildren = grandchildren || f.Generation >= 2 // children of the Life's own children
+			deaths = deaths || (!f.Alive && f.Role == content.RoleChild)
+		}
+		if heirs > 0 && a.Veneration() > 0 {
+			fed = true
+		}
+		if heirs == 0 && a.Starving() && a.Veneration() == 0 {
+			starved = true
+		}
+	}
+	if !grandchildren || !deaths || !fed || !starved {
+		t.Fatalf("the lineage must grow and die in the background, feed the Soul and starve it when extinct: "+
+			"grandchildren=%v deaths=%v fed=%v starved=%v", grandchildren, deaths, fed, starved)
+	}
+}
+
+// Watching the living is a Pursuit that spends Veneration: a blessing marks a living Figure.
+func TestWatchingTheLivingBlesses(t *testing.T) {
+	c := loadSandbox(t)
+	for seed := uint64(1); seed <= 40; seed++ {
+		d := afterlifeOf(t, c, seed)
+		if d == nil || d.s.Afterlife().Heirs() == 0 {
+			continue
+		}
+		a := d.s.Afterlife()
+		for i := 0; i < 200 && d.s.Stage() == engine.StageAfterlife; i++ {
+			if slices.ContainsFunc(a.Pursuits(), func(p engine.PursuitInfo) bool { return p.ID == content.WatchPursuit && p.Available }) {
+				break
+			}
+			d.idle(1)
+		}
+		if d.s.Stage() != engine.StageAfterlife {
+			continue
+		}
+		d.pursuit(a.Year(), content.WatchPursuit, "")
+		var card *engine.Decision
+		for i := 0; i < 100 && card == nil; i++ {
+			if p := d.s.Pending(); p != nil {
+				if p.EventID == "watch" {
+					card = p
+					break
+				}
+				d.choose(d.pick(p))
+			} else if len(d.s.Advance()) == 0 {
+				break
+			}
+		}
+		if card == nil {
+			continue
+		}
+		if card.Scene != engine.SceneCrossing || card.Mortal == nil {
+			t.Fatalf("watching the living reuses the crossing scene, got %+v", card)
+		}
+		bless := ""
+		for _, ch := range card.Choices {
+			if bless == "" && strings.HasPrefix(ch.ID, content.ChoiceWatchBless+":") {
+				bless = ch.ID
+			}
+		}
+		if bless == "" {
+			t.Fatalf("the Soul can afford a blessing, got %+v", card.Choices)
+		}
+		cost := c.Afterlife.Cycle.Watch.Bless.Cost
+		before := a.Veneration()
+		d.choose(bless)
+		if got := a.Veneration(); got != before-cost {
+			t.Fatalf("a blessing costs %d Veneration: %d → %d", cost, before, got)
+		}
+		if !slices.ContainsFunc(a.Living(), func(f engine.Figure) bool { return f.Blessing == 1 && f.Alive }) {
+			t.Fatalf("the blessed Figure must show it, got %+v", a.Living())
+		}
+		return
+	}
+	t.Fatal("no sample seed reached a watching scene with a blessing to give")
+}
+
+// Rebirth into one's own lineage is offered rarely, only from lineages of the player's own Souls, and
+// the other Souls enter the engine as recorded input, so the replay of the log is exact.
+func TestRebirthIntoLineageUsesRecordedKin(t *testing.T) {
+	c := loadSandbox(t)
+	kin := []engine.Kin{{Soul: "other", Territory: "vietnam_north", Year: 1960, Living: 4}}
+	offered, gates := 0, 0
+	isLineage := func(o engine.GateOption) bool { return o.ID == content.LineageGateID }
+	for seed := uint64(1); seed <= 60; seed++ {
+		play := func(withKin bool) *driver {
+			d := newDriver(t, c, seed, cycleBirth)
+			if withKin {
+				d.s.SetKin(kin)
+				d.log = append(d.log, engine.KinAction(kin))
+			}
+			d.until(engine.StageJudgment)
+			if d.s.Verdict().Dissolution {
+				return nil
+			}
+			d.choose(engine.ChoiceContinue)
+			d.toTorment()
+			d.openGate()
+			return d
+		}
+		d := play(true)
+		if d == nil || d.s.Afterlife().Heirs() != 0 { // only the other Soul's lineage can be offered here
+			continue
+		}
+		gates++
+		if !slices.ContainsFunc(d.s.Gate().Options, isLineage) {
+			continue
+		}
+		offered++
+		if offered > 1 {
+			continue
+		}
+		if other := play(false); slices.ContainsFunc(other.s.Gate().Options, isLineage) {
+			t.Fatalf("seed %d: with no other Soul and no descendants there is no lineage to be born into", seed)
+		}
+		d.choose(content.LineageGateID)
+		d.until(engine.StageLife)
+		o := d.s.Life().Origin()
+		if o.Territory != "vietnam_north" || o.Year != 1960 {
+			t.Fatalf("born into the lineage's place and time, got %+v", o)
+		}
+		again, err := engine.ReplaySoul(c, seed, cycleBirth, d.log)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if ao := again.Life().Origin(); ao.Territory != o.Territory || ao.Year != o.Year || again.Lives() != d.s.Lives() {
+			t.Fatal("the replay of the log, kin included, must rebuild the same Soul")
+		}
+	}
+	if offered == 0 || offered*2 > gates {
+		t.Fatalf("the lineage must be offered rarely, not never: %d of %d Gates", offered, gates)
+	}
+}
+
+// Dissolution closes a Soul and the Chronicle keeps the Life of it.
+func TestDissolutionClosesTheSoulIntoTheChronicle(t *testing.T) {
+	c := loadSandbox(t)
+	for seed := uint64(1); seed <= 60; seed++ {
+		d := newDriver(t, c, seed, cycleBirth)
+		d.atheism = true
+		d.until(engine.StageJudgment)
+		if !d.s.Verdict().Dissolution {
+			continue
+		}
+		d.choose(engine.ChoiceContinue)
+		rec := d.s.Chronicle()
+		if !d.s.Closed() || len(rec) != 1 || rec[0].Ending != engine.EndingDissolved || rec[0].Faith == "" || rec[0].Age == 0 {
+			t.Fatalf("a dissolved Soul is closed with one finished Life in the Chronicle, got closed=%v %+v", d.s.Closed(), rec)
+		}
+		return
+	}
+	t.Fatal("no sample seed dissolved")
+}

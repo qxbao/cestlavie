@@ -23,6 +23,8 @@ type Life struct {
 	CreatedAt      pgtype.Timestamptz
 	UpdatedAt      pgtype.Timestamptz
 	Territory      string
+	Chronicle      json.RawMessage
+	ClosedAt       pgtype.Timestamptz
 }
 
 type Soul struct {

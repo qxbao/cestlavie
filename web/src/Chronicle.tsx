@@ -1,0 +1,95 @@
+import { useQuery } from "@tanstack/react-query";
+import type { Api } from "./api";
+import type { ChronicleLife, ChronicleSoul, Legacy } from "./gen/cestlavie/v1/life_pb";
+import { label, vi } from "./i18n";
+
+function LegacyBars({ legacy }: { legacy: Legacy }) {
+  const axes: [keyof typeof vi.legacy, number][] = [
+    ["wealth", legacy.wealth],
+    ["power", legacy.power],
+    ["longevity", legacy.longevity],
+    ["happiness", legacy.happiness],
+    ["lineage", legacy.lineage],
+    ["historicalMark", legacy.historicalMark],
+  ];
+  return (
+    <dl className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2" aria-label={vi.legacyTitle}>
+      {axes.map(([key, v]) => (
+        <div key={key} className="flex items-center gap-2 text-sm">
+          <dt className="w-28 shrink-0 text-stone-400">{vi.legacy[key]}</dt>
+          <dd className="h-2 flex-1 rounded bg-stone-800" title={`${v}`}>
+            <div className="h-2 rounded bg-amber-500" style={{ width: `${v}%` }} />
+          </dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function LifeCard({ life }: { life: ChronicleLife }) {
+  const row = (name: string, value: string) =>
+    value ? (
+      <div className="flex flex-wrap gap-x-2 text-sm">
+        <dt className="text-stone-400">{name}:</dt>
+        <dd>{value}</dd>
+      </div>
+    ) : null;
+  return (
+    <li className="rounded border border-stone-700 bg-stone-900 p-3 text-stone-100">
+      <h4 className="font-medium">
+        {vi.chronicle.life} {life.no} · {life.birthYear} · {life.territoryName} · {life.age} {vi.figures.age}
+      </h4>
+      <dl className="mt-1 space-y-0.5">
+        {row(vi.chronicle.faith, label(vi.faiths, life.faith))}
+        {row(vi.chronicle.judged, life.realmName)}
+        {row(vi.chronicle.realms, life.realmNames.join(" → "))}
+        {row(vi.chronicle.role, [life.roleName, life.rankName].filter(Boolean).join(" · "))}
+        {row(vi.chronicle.ending, label(vi.chronicle.endings, life.ending))}
+      </dl>
+      {life.legacy && <LegacyBars legacy={life.legacy} />}
+    </li>
+  );
+}
+
+function SoulEntry({ soul, no }: { soul: ChronicleSoul; no: number }) {
+  return (
+    <li className="space-y-2">
+      <h3 className="font-semibold">
+        {vi.cycle.soul} {no} · {label(vi.cycle.status, soul.status)}
+        {soul.closedAt && (
+          <span className="ml-2 text-sm font-normal text-stone-500">
+            {vi.chronicle.closed} {soul.closedAt.slice(0, 10)}
+          </span>
+        )}
+      </h3>
+      <ol className="space-y-2" aria-label={`${vi.chronicle.title} ${no}`}>
+        {soul.lives.map((l) => (
+          <LifeCard key={l.no} life={l} />
+        ))}
+      </ol>
+    </li>
+  );
+}
+
+/** The Chronicle: every Soul of the account that Dissolved or Abided, with each of its Lives. */
+export function Chronicle({ api, onBack }: { api: Api; onBack: () => void }) {
+  const { data, isPending, error } = useQuery({ queryKey: ["chronicle"], queryFn: () => api.getChronicle({}), retry: false });
+  return (
+    <main className="mx-auto max-w-2xl space-y-4 p-4 md:p-8" aria-label={vi.chronicle.title}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h1 className="text-2xl font-semibold">{vi.chronicle.title}</h1>
+        <button className="rounded border border-stone-600 px-3 py-1" onClick={onBack}>
+          {vi.chronicle.back}
+        </button>
+      </div>
+      {isPending && <p className="text-stone-400">…</p>}
+      {error && <p role="alert" className="text-red-400">{error.message}</p>}
+      {data && data.souls.length === 0 && <p className="text-stone-400">{vi.chronicle.empty}</p>}
+      <ul className="space-y-6">
+        {(data?.souls ?? []).map((s, i) => (
+          <SoulEntry key={s.lifeId} soul={s} no={i + 1} />
+        ))}
+      </ul>
+    </main>
+  );
+}

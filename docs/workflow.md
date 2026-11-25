@@ -38,4 +38,4 @@ Order for every content wave: **Bint writes (draft) → Gemini polishes the voic
 ## Local environment notes
 
 - Postgres for the project runs on port 55432 (`make dev-db`); a native Postgres on 5432 exists on the dev machine and must not be touched.
-- To show the game without disturbing a running ticket, run it from a detached git worktree of `HEAD` on spare ports (server `ADDR=127.0.0.1:18090`, web `DEV_API=http://127.0.0.1:18090 pnpm dev --port 5190`).
+- To show the game without disturbing a running ticket, run it from a detached git worktree of `HEAD` on spare ports (server `ADDR=127.0.0.1:18090`, web `DEV_API=http://127.0.0.1:18090 pnpm dev --port 5190`). Stopping the background shell leaves the node/server process alive: stop the process listening on the port afterwards.

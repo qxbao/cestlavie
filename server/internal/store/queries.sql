@@ -19,3 +19,16 @@ UPDATE lives SET status = $2, snapshot = $3, updated_at = now() WHERE id = $1;
 UPDATE lives
 SET choices = array_append(choices, $2::text), snapshot = $4, updated_at = now()
 WHERE id = $1 AND cardinality(choices) = $3::int AND status = 'running';
+
+-- name: ListSouls :many
+SELECT * FROM lives WHERE soul_id = $1 ORDER BY created_at, id;
+
+-- Closes a Soul: its status and the Chronicle record of every Life, written once.
+-- name: CloseSoul :exec
+UPDATE lives SET status = $2, chronicle = $3, closed_at = now(), snapshot = $4, updated_at = now()
+WHERE id = $1 AND status = 'running';
+
+-- A guest account is its device token: the same token reaches the same account.
+-- name: GetOrCreateSoul :one
+INSERT INTO souls (token_hash) VALUES ($1)
+ON CONFLICT (token_hash) DO UPDATE SET token_hash = EXCLUDED.token_hash RETURNING *;

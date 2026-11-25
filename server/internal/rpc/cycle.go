@@ -1,0 +1,146 @@
+package rpc
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"time"
+
+	"connectrpc.com/connect"
+
+	pb "cestlavie/server/gen/cestlavie/v1"
+	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/store"
+)
+
+// The statuses a Soul row can end in (besides running).
+const statusAbided = "abided"
+
+// snapshotLineage is the part of a Soul's snapshot other Souls of the account read to meet its lineage.
+type snapshotLineage struct {
+	Lineage engine.Kin `json:"lineage"`
+}
+
+// kinOf is what the Soul being played knows of the player's other Souls: where each lineage lives. Only
+// Souls of the same account count (no multiplayer); the engine gets it as a recorded action, never by itself.
+func (s *Service) kinOf(ctx context.Context, self store.Life) ([]engine.Kin, error) {
+	rows, err := s.q.ListSouls(ctx, soulID(ctx))
+	if err != nil {
+		return nil, err
+	}
+	var kin []engine.Kin
+	for _, r := range rows {
+		if r.ID == self.ID {
+			continue
+		}
+		var snap snapshotLineage
+		_ = json.Unmarshal(r.Snapshot, &snap)
+		k := snap.Lineage
+		if k.Territory == "" { // no lineage yet: the Soul is still a familiar one, from where it was born
+			k = engine.Kin{Territory: r.Territory, Year: int(r.BirthYear)}
+		}
+		k.Soul = r.ID.String()
+		kin = append(kin, k)
+	}
+	return kin, nil
+}
+
+// closeIfEnded files a Soul that Dissolved or Abided into the Chronicle: its status and the record of every
+// Life are written once, and the Soul accepts no more actions.
+func (s *Service) closeIfEnded(ctx context.Context, row *store.Life, sl *engine.Soul) error {
+	if !sl.Closed() || row.Status != statusRunning {
+		return nil
+	}
+	status := statusDissolved
+	if sl.Stage() == engine.StageAbiding {
+		status = statusAbided
+	}
+	rec, _ := json.Marshal(sl.Chronicle())
+	if err := s.q.CloseSoul(ctx, store.CloseSoulParams{ID: row.ID, Status: status, Chronicle: rec, Snapshot: snapshot(sl)}); err != nil {
+		return err
+	}
+	row.Status = status
+	return nil
+}
+
+func (s *Service) ListSouls(ctx context.Context, _ *connect.Request[pb.ListSoulsRequest]) (*connect.Response[pb.ListSoulsResponse], error) {
+	rows, err := s.q.ListSouls(ctx, soulID(ctx))
+	if err != nil {
+		return nil, connect.NewError(connect.CodeInternal, err)
+	}
+	out := &pb.ListSoulsResponse{}
+	for _, r := range rows {
+		var snap struct {
+			Stage string `json:"stage"`
+			Lives int32  `json:"lives"`
+		}
+		_ = json.Unmarshal(r.Snapshot, &snap)
+		sum := &pb.SoulSummary{
+			LifeId: r.ID.String(), Status: r.Status, Stage: snap.Stage, LivesLived: max(snap.Lives, 1),
+			BirthYear: r.BirthYear, UpdatedAt: r.UpdatedAt.Time.Format(time.RFC3339),
+		}
+		if t := s.c.World.Territory(r.Territory); t != nil {
+			sum.TerritoryName = t.NameVI
+		}
+		out.Souls = append(out.Souls, sum)
+	}
+	return connect.NewResponse(out), nil
+}
+
+func (s *Service) GetChronicle(ctx context.Context, _ *connect.Request[pb.GetChronicleRequest]) (*connect.Response[pb.GetChronicleResponse], error) {
+	rows, err := s.q.ListSouls(ctx, soulID(ctx))
+	if err != nil {
+		return nil, connect.NewError(connect.CodeInternal, err)
+	}
+	out := &pb.GetChronicleResponse{}
+	for _, r := range rows {
+		if r.Status == statusRunning {
+			continue
+		}
+		var recs []engine.LifeRecord
+		if err := json.Unmarshal(r.Chronicle, &recs); err != nil {
+			return nil, connect.NewError(connect.CodeInternal, errors.New("unreadable Chronicle record"))
+		}
+		cs := &pb.ChronicleSoul{LifeId: r.ID.String(), Status: r.Status}
+		if r.ClosedAt.Valid {
+			cs.ClosedAt = r.ClosedAt.Time.Format(time.RFC3339)
+		}
+		for _, rec := range recs {
+			cs.Lives = append(cs.Lives, s.chronicleLife(rec))
+		}
+		out.Souls = append(out.Souls, cs)
+	}
+	return connect.NewResponse(out), nil
+}
+
+// chronicleLife puts the display names (Territory, Realms, Role) on the ids a record keeps.
+func (s *Service) chronicleLife(rec engine.LifeRecord) *pb.ChronicleLife {
+	l := &pb.ChronicleLife{
+		No: int32(rec.No), BirthYear: int32(rec.BirthYear), Faith: rec.Faith, Age: int32(rec.Age), Ending: rec.Ending,
+		Legacy: &pb.Legacy{
+			Wealth: int32(rec.Legacy.Wealth), Power: int32(rec.Legacy.Power), Longevity: int32(rec.Legacy.Longevity),
+			Happiness: int32(rec.Legacy.Happiness), Lineage: int32(rec.Legacy.Lineage), HistoricalMark: int32(rec.Legacy.HistoricalMark),
+		},
+	}
+	if t := s.c.World.Territory(rec.Territory); t != nil {
+		l.TerritoryName = t.NameVI
+	}
+	if r := s.c.Afterlife.Realm(rec.Realm); r != nil {
+		l.RealmName = r.Name
+	}
+	l.RealmNames = []string{}
+	for _, id := range rec.Realms {
+		if r := s.c.Afterlife.Realm(id); r != nil {
+			l.RealmNames = append(l.RealmNames, r.Name)
+		}
+	}
+	if role := s.c.Afterlife.Role(rec.Role); role != nil {
+		l.RoleName = role.Name
+		for _, k := range role.Ranks {
+			if k.ID == rec.Rank {
+				l.RankName = k.Name
+			}
+		}
+	}
+	return l
+}
