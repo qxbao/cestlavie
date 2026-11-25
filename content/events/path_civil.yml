@@ -7,7 +7,7 @@
 #   - from 1980: the competitive public-service exam.
 
 - id: civil_exam_imperial
-  status: draft
+  status: reviewed
   title: Khoa thi
   text: Khoa thi mở ra, hàng ngàn sĩ tử đổ về trường thi. Cả họ trông vào bài làm của bạn.
   when: year < 1920 && age >= 12 && age <= 50 && (territory == "china" || territory startsWith "vietnam")
@@ -27,7 +27,7 @@
             - { when: "knowledge >= 40", mult: 1.4, why: bạn đọc nhiều hiểu rộng }
         - weight: 2
           bad: true
-          text: Bạn hỏng thi, và phải dùi mài thêm một khoa nữa.
+          text: Bạn thi trượt, và phải dùi mài kinh sử thêm một khoa nữa.
           effects: { happiness: -3, knowledge: 1 }
           deeds: [study]
     - id: cheat
@@ -76,7 +76,7 @@
   choices: *civil_exam_choices
 
 - id: civil_posting
-  status: draft
+  status: reviewed
   title: Lệnh bổ nhiệm
   text: Một vị trí mới được giao cho bạn, ở một nơi xa kinh đô và khó khăn.
   when: age >= 20 && age <= 60 && power >= 5
