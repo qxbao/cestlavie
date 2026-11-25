@@ -1,0 +1,41 @@
+# How this project is run
+
+How work moves from an idea to a commit. Read this with `docs/roadmap.md` (what is done, what is in flight, what is next) and `docs/game-design.md` (what the game is). Decisions are settled there; this file is about process.
+
+## Planning
+
+- New scope is settled with the user in a grill round (`/grill-with-docs`): questions in numbered rounds (Q1…Q84 so far), each with a recommended answer. Settled decisions go straight into `docs/game-design.md`, new terms into `GLOSSARY.md`, hard-to-reverse ones into `docs/adr/`.
+- The user wants only the questions that are genuinely theirs; obvious engineering choices are made and mentioned, not asked.
+- The roadmap (`docs/roadmap.md`) lists every phase with an effort weight; progress = done weight / total. Update it, including **Current work**, in the same commit that lands a phase.
+
+## Phases run through Bint
+
+- Each phase is a Bint ticket (`bint task new … --workflow b-do`) under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K`, with `--criteria` (checkable), `--allow` scope, constraints pointing at the design/ADRs, and `--depends-on` for order. The default verify command is `make check && make check-slow` (`.bint/config.yml`).
+- Run long Bint commands (`bint run b-do`, `bint run resume`) as background processes of the agent session, not through the `!` prompt prefix: the prefix has a time limit and killed a run mid-review once.
+- Prefer `--worktree` for a ticket that does not touch content cards, so the user can polish or review content on the main tree meanwhile. A `--shared` ticket owns the tree: do not edit files while it runs (its read-only review blocks on any change).
+- **Commands only the user may run** (Bint refuses them inside Claude Code, `!` included, because it sees `CLAUDECODE`): `bint task approve`, `bint run resume --accept | --fix-round | --drop-goal | --slice`, `bint knowledge approve`. Ask the user to run them in a separate terminal.
+- A frozen goal gate that failed for an environmental reason (e.g. Docker could not map a port) is not re-run by `resume` or `bint task verify`; the way out is `--drop-goal` (the probe files stay and still run in `make check`). A probe that reads a file which no longer exists has to be fixed by hand after the task stops.
+- Check `bint task set` results with `bint task show`: additions have been silently lost once.
+
+## After a ticket finishes (before committing)
+
+1. Read the review findings yourself; fix the medium/high ones the fix round left (it often does little) — small fixes are done directly, not as new tickets.
+2. Run both gates yourself: `make check` (fast, budget 60 s, fails above 120 s; currently ~40 s) and `make check-slow`. Bint only knows what its verify command ran.
+3. Open the game in a real browser for anything visible: a phase once passed every test while the page crashed in Chrome.
+4. Proofread new player text (rules in `AGENTS.md`, "Player-facing Vietnamese text"), at least by a machine scan for the hard rules.
+5. Update the golden replay only for an intended change and say why in the commit.
+6. Commit one phase per commit, English message ending with the Co-Authored-By line; keep human review batches and tool fixes in their own commits. Never commit `.bint/config.yml` edits you did not make.
+
+## Content pipeline
+
+Order for every content wave: **Bint writes (draft) → Gemini polishes the voice → AI pass checks wording and accuracy (checked) → human reviews (reviewed) → commit**.
+
+- Polish: the user runs Gemini/Antigravity with `.agents/skills/vi-voice-polish`. `make polish-todo` lists what is due (the ledger `content/reviews/polish.yml` skips what was polished, unless its wording changed); `make polish-check` (tools/polishcheck) rejects any change that is not player wording. Status changes are accepted only when a review verdict backs them.
+- AI pass: `cd tools && go run ./contentreview print ../content <bucket>` to read a bucket with its brief, `… record … <card> ok|flag "note"` to record; ok moves draft → checked.
+- Human review: the dev review page (`make dev-db`, `make dev-server`, `pnpm --dir web dev`, open `#/review`); the "Mẫu 20%" button per group shows exactly the cards a human must read.
+- Release gate (`make content-release`): sensitive cards reviewed, every other card at least checked, a 20% human sample per group, and a flagged group reviewed in full.
+
+## Local environment notes
+
+- Postgres for the project runs on port 55432 (`make dev-db`); a native Postgres on 5432 exists on the dev machine and must not be touched.
+- To show the game without disturbing a running ticket, run it from a detached git worktree of `HEAD` on spare ports (server `ADDR=127.0.0.1:18090`, web `DEV_API=http://127.0.0.1:18090 pnpm dev --port 5190`).

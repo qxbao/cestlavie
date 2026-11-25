@@ -6,6 +6,28 @@ Every phase from the first commit to MVP and beyond. Design: `docs/game-design.m
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
+## Current work
+
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-26, after phase 4b-1.
+
+**In flight**
+- 8a+ Shadow-puppet stage — Bint ticket `01M8A49A69P5S944TTQN22MV9V`, running in its own worktree (scope widened to proto/rpc/gen so puppets can dress by Territory and era). When it ends: check review findings, run both gates, look at a Life, an Afterlife and a crossing scene in the browser (desktop and 375 px), land and commit.
+
+**Waiting on the user**
+- Voice polish with Gemini: `make polish-todo` lists ~277 due units (old paths + the new Underworld cards). Can run now on the main tree.
+- Human review on the review page: the `path_civil` group must be reviewed in full (a flag on `civil_exam_ranks`, text since fixed), and the per-group 20% samples.
+- Approve pending Bint knowledge candidates (`bint knowledge list`).
+
+**Next, in order**
+1. AI pass (`contentreview`) over the polished cards → `checked`.
+2. 4b-2 Christianity, Islam, Norse — ticket `01M89QE91K46Z1E7XQ4D58NYK4` (created, depends on 4b-1).
+3. 5a Cycle & Souls, 5b Future & World Line (incl. the Kalpa outcome of the End of the Three Worlds), then the content waves (6).
+
+**Known gaps**
+- Balance: dark paths' worst 10% do not fall harder than bright ones yet (reported as KNOWN GAP in `make check-slow`, tuned in phase 9).
+- `make check` takes ~40 s of its 60 s budget and grows with content; split or trim before it crosses the budget.
+- The team overview `cestlavie-tong-quan.html` (outside the repo) predates Afterlife Roles, the Kalpa, the review pipeline and the shadow-puppet style.
+
 ## MVP
 
 The MVP is reached when a player can play an endless Cycle (Life → Afterlife → Life…) across 6 countries / 9 Territories and 4 Cosmologies, with enough content that two Lives rarely feel alike, deployed on the web.
