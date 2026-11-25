@@ -1,0 +1,150 @@
+package engine
+
+import (
+	"slices"
+	"strings"
+
+	"cestlavie/server/content"
+)
+
+// Figure is a persistent person of a Life: family, friends, enemies, accomplices, patrons.
+type Figure struct {
+	ID         int    `json:"id"`
+	Name       string `json:"name"`
+	Role       string `json:"role"`
+	Age        int    `json:"age"`
+	Alive      bool   `json:"alive"`
+	Attachment int    `json:"attachment"` // how close the Figure is to the Life, 0–100
+	Loyalty    int    `json:"loyalty"`    // how far the Figure can be trusted, 0–100
+}
+
+// Figures returns a copy of the roster (the living and the dead, in the order they appeared).
+func (l *Life) Figures() []Figure { return slices.Clone(l.figures) }
+
+// defaults of a Figure met through a Pursuit: attachment, loyalty.
+var meetDefaults = map[string][2]int{
+	content.RoleSpouse:     {60, 70},
+	content.RoleFriend:     {40, 60},
+	content.RoleEnemy:      {10, 10},
+	content.RoleAccomplice: {30, 55},
+	content.RolePatron:     {35, 60},
+}
+
+// bornInto creates the family a Life is born into: mother, father and up to three siblings.
+func (l *Life) bornInto() {
+	l.newFigure(content.RoleMother, 20+l.rng.IntN(16), 80, 80)
+	l.newFigure(content.RoleFather, 22+l.rng.IntN(19), 65, 70)
+	for n := l.rng.IntN(4); n > 0; n-- {
+		l.newFigure(content.RoleSibling, 1+l.rng.IntN(14), 50+l.rng.IntN(20), 60)
+	}
+}
+
+func (l *Life) newFigure(role string, age, attachment, loyalty int) *Figure {
+	names := l.c.Life.Figures.Names
+	l.figures = append(l.figures, Figure{
+		ID: len(l.figures) + 1, Name: names[l.rng.IntN(len(names))], Role: role, Age: age, Alive: true,
+		Attachment: attachment, Loyalty: loyalty,
+	})
+	l.figDirty = true
+	return &l.figures[len(l.figures)-1]
+}
+
+// addFigure adds a Figure from an outcome; zero attachment/loyalty take the role's defaults.
+func (l *Life) addFigure(role string, attachment, loyalty int) *Figure {
+	return l.meet(role, attachment, loyalty)
+}
+
+// meet adds a new Figure unless the roster is full or the Life already has a living spouse.
+func (l *Life) meet(role string, attachment, loyalty int) *Figure {
+	if len(l.figures) >= l.c.Life.Figures.Max {
+		return nil
+	}
+	if role == content.RoleSpouse && l.hasAlive(content.RoleSpouse) {
+		return nil
+	}
+	d := meetDefaults[role]
+	if attachment == 0 {
+		attachment = d[0]
+	}
+	if loyalty == 0 {
+		loyalty = d[1]
+	}
+	age := l.Age() + l.rng.IntN(9) - 4
+	return l.newFigure(role, max(age, 16), attachment, loyalty)
+}
+
+func (l *Life) hasAlive(role string) bool {
+	return slices.ContainsFunc(l.figures, func(f Figure) bool { return f.Alive && f.Role == role })
+}
+
+// ageFigures runs a year of the roster: everyone ages, may die, may have children, and
+// loyalty drifts. An accomplice whose loyalty has fallen too low may betray the Life, which
+// turns them into an enemy and raises Heat.
+func (l *Life) ageFigures() []Entry {
+	cfg := l.c.Life.Figures
+	text := func(t, name string) string { return strings.ReplaceAll(t, "{name}", name) }
+	m := &l.terr.At(l.year).Mortality
+	var out []Entry
+	n := len(l.figures) // Figures added below do not age in the year they appear
+	for i := range n {
+		f := &l.figures[i]
+		if !f.Alive {
+			continue
+		}
+		f.Age++
+		if l.rng.Float64() < m.Q(f.Age) {
+			f.Alive, l.figDirty = false, true
+			e := Entry{EventID: "figure_death", Text: text(cfg.Texts.Death, f.Name)}
+			if f.Attachment >= 40 { // losing someone close hurts
+				grief := -max(1, f.Attachment/20)
+				l.apply(content.StatHappiness, grief)
+				e.Effects = []Effect{{Stat: content.StatHappiness, Delta: grief}}
+			}
+			out = append(out, e)
+			continue
+		}
+		drift := l.rng.IntN(7) - 3 + (f.Attachment-50)/25
+		if f.Role == content.RoleAccomplice {
+			drift -= l.stats.Heat / 25 // accomplices lose nerve when the Life runs hot
+		}
+		if nl := max(0, min(100, f.Loyalty+drift)); nl != f.Loyalty {
+			f.Loyalty, l.figDirty = nl, true // the client roster must see the drift
+		}
+		if f.Role == content.RoleAccomplice && f.Loyalty < cfg.BetrayBelow && l.rng.Float64() < cfg.BetrayChance {
+			f.Role, f.Loyalty, f.Attachment, l.figDirty = content.RoleEnemy, 0, f.Attachment/3, true
+			l.apply(content.StatHeat, cfg.BetrayHeat)
+			out = append(out, Entry{
+				EventID: "figure_betrayal", Text: text(cfg.Texts.Betrayal, f.Name),
+				Effects: []Effect{{Stat: content.StatHeat, Delta: cfg.BetrayHeat}},
+			})
+		}
+	}
+
+	if l.canHaveChild() && l.rng.Float64() < cfg.ChildChance {
+		if c := l.newChild(); c != nil {
+			out = append(out, Entry{EventID: "figure_child", Text: text(cfg.Texts.Child, c.Name)})
+		}
+	}
+	return out
+}
+
+// canHaveChild: a living spouse of child-bearing age, an adult Life and room for another child.
+func (l *Life) canHaveChild() bool {
+	if l.Age() < 18 || l.Age() > 55 || len(l.figures) >= l.c.Life.Figures.Max {
+		return false
+	}
+	children := 0
+	for _, f := range l.figures {
+		if f.Role == content.RoleChild {
+			children++
+		}
+	}
+	if children >= l.c.Life.Figures.MaxChildren {
+		return false
+	}
+	return slices.ContainsFunc(l.figures, func(f Figure) bool {
+		return f.Alive && f.Role == content.RoleSpouse && f.Age >= 18 && f.Age <= 42
+	})
+}
+
+func (l *Life) newChild() *Figure { return l.newFigure(content.RoleChild, 0, 70, 80) }

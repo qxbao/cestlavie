@@ -2,28 +2,73 @@ package main
 
 import (
 	"bytes"
+	"io/fs"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
 
+// overlaid copies the sample content into a temporary directory and lays the files of
+// testdata/<overlay> over it, so a bad fixture only holds the file that is broken.
+func overlaid(t *testing.T, overlay string) string {
+	t.Helper()
+	dir := t.TempDir()
+	if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {
+		t.Fatal(err)
+	}
+	src := filepath.Join("testdata", overlay)
+	err := filepath.WalkDir(src, func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		rel, _ := filepath.Rel(src, p)
+		raw, err := os.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		to := filepath.Join(dir, rel)
+		if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
+			return err
+		}
+		return os.WriteFile(to, raw, 0o644)
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return dir
+}
+
 func TestLint(t *testing.T) {
 	cases := []struct {
 		name    string
-		dir     string
+		dir     string // a full content directory…
+		overlay string // …or a directory of files laid over the sample content
 		wantErr string // empty = must be clean
 	}{
-		{"sample content is clean", "../../content", ""},
-		{"broken reference", "testdata/broken-ref", "broken reference then=\"does_not_exist\""},
-		{"expression syntax error", "testdata/bad-expr", "when expression"},
-		{"missing Territory–year", "testdata/world-missing-year", "missing year 1852"},
-		{"Polity gap", "testdata/world-polity-gap", "Polity gap between"},
-		{"Polity overlap", "testdata/world-polity-overlap", "Polity overlap between"},
-		{"shares that do not sum to 1", "testdata/world-shares-sum", "shares sum to 0.9, not 1"},
+		{"sample content is clean", "../../content", "", ""},
+		{"broken reference", "testdata/broken-ref", "", "broken reference then=\"does_not_exist\""},
+		{"expression syntax error", "testdata/bad-expr", "", "when expression"},
+		{"missing Territory–year", "testdata/world-missing-year", "", "missing year 1852"},
+		{"Polity gap", "testdata/world-polity-gap", "", "Polity gap between"},
+		{"Polity overlap", "testdata/world-polity-overlap", "", "Polity overlap between"},
+		{"shares that do not sum to 1", "testdata/world-shares-sum", "", "shares sum to 0.9, not 1"},
+		{"Pursuit grows an unknown Skill", "", "pursuit-bad-skill", "growth: unknown skill \"juggling\""},
+		{"Pursuit availability expression error", "", "pursuit-bad-when", "when expression"},
+		{"no default Pursuit", "", "no-default-pursuit", "exactly one Pursuit must be the default"},
+		{"event needs an unknown Pursuit", "", "event-unknown-pursuit", "broken reference pursuits=\"no_such_pursuit\""},
+		{"odds expression syntax error", "", "odds-bad-expr", "odds[0] expression"},
+		{"Figure event with an unknown role", "", "figure-bad-role", "figure role \"dragon\" cannot be added"},
+		{"outcome changes an unknown Skill", "", "effect-unknown-skill", "unknown skill \"juggling\""},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
+			dir := tc.dir
+			if tc.overlay != "" {
+				dir = overlaid(t, tc.overlay)
+			}
 			var out bytes.Buffer
-			err := Lint(tc.dir, &out)
+			err := Lint(dir, &out)
 			if tc.wantErr == "" {
 				if err != nil {
 					t.Fatalf("must be clean, got: %v\n%s", err, out.String())
@@ -35,6 +80,9 @@ func TestLint(t *testing.T) {
 			}
 			if !strings.Contains(out.String(), tc.wantErr) {
 				t.Fatalf("%q missing from the report:\n%s", tc.wantErr, out.String())
+			}
+			if n := strings.Count(out.String(), "ERROR"); n != 1 && tc.overlay != "" {
+				t.Fatalf("a bad fixture must produce exactly its own error, got %d:\n%s", n, out.String())
 			}
 		})
 	}

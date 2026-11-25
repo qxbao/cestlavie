@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "pursuits.yml",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": ["id", "name", "min_age", "max_age"],
+    "properties": {
+      "id": { "type": "string" },
+      "name": { "type": "string" },
+      "min_age": { "type": "integer", "minimum": 0, "maximum": 120 },
+      "max_age": { "type": "integer", "minimum": 0, "maximum": 120 },
+      "when": { "type": "string", "description": "expr-lang condition (Birth Standing, Territory, era…); variables as in events plus standing, territory, polity, gdp, gini" },
+      "default": { "type": "boolean", "description": "exactly one Pursuit: always available, the Life starts here and falls back to it" },
+      "growth": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "stats": {
+            "type": "object",
+            "propertyNames": { "enum": ["health", "happiness", "relations", "knowledge", "wealth", "power", "renown", "heat", "underworld"] },
+            "additionalProperties": { "type": "integer" }
+          },
+          "skills": {
+            "type": "object",
+            "propertyNames": { "enum": ["scholarship", "commerce", "combat", "craft", "persuasion", "deception", "stealth", "spirituality"] },
+            "additionalProperties": { "type": "integer" }
+          }
+        }
+      },
+      "meets": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["role", "chance"],
+          "properties": {
+            "role": { "enum": ["spouse", "friend", "enemy", "accomplice", "patron"] },
+            "chance": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      }
+    }
+  }
+}

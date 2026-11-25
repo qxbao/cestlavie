@@ -21,34 +21,100 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-// Core stats (0–100). The names are used in YAML and in condition expressions.
+// Stats. The names are used in YAML and in condition expressions. All are 0–100 except Renown
+// (−100–100: infamy is negative fame).
 const (
-	StatHealth    = "health"
-	StatHappiness = "happiness"
-	StatRelations = "relations"
-	StatKnowledge = "knowledge"
+	StatHealth     = "health"
+	StatHappiness  = "happiness"
+	StatRelations  = "relations"
+	StatKnowledge  = "knowledge"
+	StatWealth     = "wealth" // era-adjusted: a position relative to the Territory–year's society
+	StatPower      = "power"
+	StatRenown     = "renown"
+	StatHeat       = "heat" // cools down over time
+	StatUnderworld = "underworld"
 )
 
-// Stats lists the core stats in a fixed order.
-var Stats = []string{StatHealth, StatHappiness, StatRelations, StatKnowledge}
+// Stats lists the stats in a fixed order.
+var Stats = []string{
+	StatHealth, StatHappiness, StatRelations, StatKnowledge,
+	StatWealth, StatPower, StatRenown, StatHeat, StatUnderworld,
+}
+
+// StatRange is the inclusive range of a stat.
+func StatRange(s string) (lo, hi int) {
+	if s == StatRenown {
+		return -100, 100
+	}
+	return 0, 100
+}
 
 // Env is the environment condition expressions are evaluated in.
 type Env struct {
-	Age       int `expr:"age"`
-	Year      int `expr:"year"`
-	Health    int `expr:"health"`
-	Happiness int `expr:"happiness"`
-	Relations int `expr:"relations"`
-	Knowledge int `expr:"knowledge"`
+	Age        int            `expr:"age"`
+	Year       int            `expr:"year"`
+	Health     int            `expr:"health"`
+	Happiness  int            `expr:"happiness"`
+	Relations  int            `expr:"relations"`
+	Knowledge  int            `expr:"knowledge"`
+	Wealth     int            `expr:"wealth"`
+	Power      int            `expr:"power"`
+	Renown     int            `expr:"renown"`
+	Heat       int            `expr:"heat"`
+	Underworld int            `expr:"underworld"`
+	Skills     map[string]int `expr:"skills"` // by Skill id
+	Alive      map[string]int `expr:"alive"`  // living Figures by role
+	Standing   string         `expr:"standing"`
+	Territory  string         `expr:"territory"`
+	Polity     string         `expr:"polity"`
+	Pursuit    string         `expr:"pursuit"`
+	Secondary  string         `expr:"secondary"`
+	GDP        float64        `expr:"gdp"`  // Territory–year GDP per capita (thousand international dollars)
+	Gini       float64        `expr:"gini"` // Territory–year income inequality, 0–1
 }
 
 // Life is the shared configuration of a Life (life.yml).
 type Life struct {
-	Modifiers   MortalityModifiers `yaml:"mortality_modifiers"`
-	StartStats  map[string]int     `yaml:"start_stats"`
-	EventChance float64            `yaml:"event_chance"`
-	BirthText   string             `yaml:"birth_text"`
-	DeathText   string             `yaml:"death_text"`
+	Modifiers  MortalityModifiers `yaml:"mortality_modifiers"`
+	StartStats map[string]int     `yaml:"start_stats"`
+	StartSkill int                `yaml:"start_skill"`
+	// WealthPerFifth raises the starting Wealth for each income fifth above the poorest.
+	WealthPerFifth int `yaml:"wealth_per_fifth"`
+	// HeatCooling is how much Heat disappears every year.
+	HeatCooling int          `yaml:"heat_cooling"`
+	EventChance float64      `yaml:"event_chance"`
+	BirthText   string       `yaml:"birth_text"`
+	DeathText   string       `yaml:"death_text"`
+	Deeds       []string     `yaml:"deeds"` // ids of the neutral Deeds events may record
+	Figures     FigureConfig `yaml:"figures"`
+	Explain     Explain      `yaml:"explain"`
+}
+
+// FigureConfig drives the persistent roster of Figures.
+type FigureConfig struct {
+	Max          int         `yaml:"max"`
+	Names        []string    `yaml:"names"`
+	ChildChance  float64     `yaml:"child_chance"` // yearly, while a spouse of child-bearing age is alive
+	MaxChildren  int         `yaml:"max_children"`
+	BetrayBelow  int         `yaml:"betray_below"` // accomplices with loyalty under this may betray
+	BetrayChance float64     `yaml:"betray_chance"`
+	BetrayHeat   int         `yaml:"betray_heat"` // Heat a betrayal adds
+	Texts        FigureTexts `yaml:"texts"`
+}
+
+// FigureTexts are player-facing lines; {name} is replaced by the Figure's name.
+type FigureTexts struct {
+	Death    string `yaml:"death"`
+	Betrayal string `yaml:"betrayal"`
+	Child    string `yaml:"child"`
+	Meet     string `yaml:"meet"`
+}
+
+// Explain builds the one-line explanation shown after a roll.
+type Explain struct {
+	Prefix string `yaml:"prefix"` // e.g. "Vì"
+	Sep    string `yaml:"sep"`
+	Luck   string `yaml:"luck"` // used when no modifier applied
 }
 
 // MortalityModifiers scale the Territory–year death hazard for an individual Life.
@@ -64,8 +130,16 @@ type MortalityModifiers struct {
 type Outcome struct {
 	Weight  float64        `yaml:"weight"`
 	Text    string         `yaml:"text"`
-	Effects map[string]int `yaml:"effects"`
-	Then    string         `yaml:"then"` // id of a follow-up event (next year)
+	Effects map[string]int `yaml:"effects"` // stat deltas
+	Skills  map[string]int `yaml:"skills"`  // Skill deltas
+	Then    string         `yaml:"then"`    // id of a follow-up event (next year)
+	// Bad marks an unfavourable outcome; the share of Bad weight is the choice's risk.
+	Bad bool `yaml:"bad"`
+	// Odds modify Weight from Skills, stats, Heat, Underworld ties and the Territory–year.
+	Odds []Odds `yaml:"odds"`
+	// Deeds are recorded neutrally in the Life for later Judgment (ADR 0002).
+	Deeds   []string    `yaml:"deeds"`
+	Figures []FigureAdd `yaml:"figures"`
 }
 
 // Choice is one option of a decision card.
@@ -77,10 +151,12 @@ type Choice struct {
 
 // Event is either automatic (Outcomes) or a decision card (Choices).
 type Event struct {
-	ID       string    `yaml:"id"`
-	Title    string    `yaml:"title"`
-	Text     string    `yaml:"text"`
-	When     string    `yaml:"when"`
+	ID    string `yaml:"id"`
+	Title string `yaml:"title"`
+	Text  string `yaml:"text"`
+	When  string `yaml:"when"`
+	// Pursuits: the event needs one of them as main or secondary Pursuit (empty = any).
+	Pursuits []string  `yaml:"pursuits"`
 	Weight   float64   `yaml:"weight"`
 	Once     bool      `yaml:"once"`
 	Outcomes []Outcome `yaml:"outcomes"`
@@ -104,11 +180,12 @@ func (e *Event) Eligible(env Env) (bool, error) {
 
 // Bundle is all content, loaded and validated.
 type Bundle struct {
-	Version string // content hash, stored with the Life so it can be reproduced
-	Life    Life
-	World   *World
-	Events  []*Event // ordered by id so results are deterministic
-	byID    map[string]*Event
+	Version  string // content hash, stored with the Life so it can be reproduced
+	Life     Life
+	World    *World
+	Pursuits []*Pursuit // in file order; exactly one is the default
+	Events   []*Event   // ordered by id so results are deterministic
+	byID     map[string]*Event
 }
 
 // Event looks an event up by id.
@@ -135,6 +212,8 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	}
 
 	b.World = loadWorld(files, add)
+	rawP, okP := files["pursuits.yml"]
+	b.loadPursuits(rawP, okP, func(err error) { add("pursuits.yml", err) })
 	for _, id := range StandingIDs {
 		if m, ok := b.Life.Modifiers.Standing[id]; !ok || m <= 0 {
 			add("life.yml", fmt.Errorf("mortality_modifiers.standing.%s must be > 0", id))
@@ -147,10 +226,12 @@ func Load(fsys fs.FS) (*Bundle, error) {
 		add("life.yml", fmt.Errorf("event_chance %v is outside [0,1]", b.Life.EventChance))
 	}
 	for _, s := range Stats {
-		if v, ok := b.Life.StartStats[s]; !ok || v < 0 || v > 100 {
-			add("life.yml", fmt.Errorf("start_stats missing or outside [0,100]: %s", s))
+		lo, hi := StatRange(s)
+		if v, ok := b.Life.StartStats[s]; !ok || v < lo || v > hi {
+			add("life.yml", fmt.Errorf("start_stats missing or outside [%d,%d]: %s", lo, hi, s))
 		}
 	}
+	b.checkLife(add)
 	for s := range b.Life.StartStats {
 		if !validStat(s) {
 			add("life.yml", fmt.Errorf("start_stats: unknown stat %q", s))
@@ -211,6 +292,14 @@ func (b *Bundle) checkEvent(e *Event) []error {
 	if e.Weight <= 0 {
 		bad("weight must be > 0")
 	}
+	if strings.Contains(e.ID, ":") {
+		bad("id must not contain ':'")
+	}
+	for _, id := range e.Pursuits {
+		if b.Pursuit(id) == nil {
+			bad("broken reference pursuits=%q", id)
+		}
+	}
 	if e.When != "" {
 		p, err := expr.Compile(e.When, expr.Env(Env{}), expr.AsBool())
 		if err != nil {
@@ -224,26 +313,26 @@ func (b *Bundle) checkEvent(e *Event) []error {
 	case len(e.Outcomes) == 0 && len(e.Choices) == 0:
 		bad("needs outcomes or choices")
 	}
-	for i, o := range e.Outcomes {
-		errs = append(errs, b.checkOutcome(e.ID, fmt.Sprintf("outcomes[%d]", i), o)...)
+	for i := range e.Outcomes {
+		errs = append(errs, b.checkOutcome(e.ID, fmt.Sprintf("outcomes[%d]", i), &e.Outcomes[i])...)
 	}
 	seen := map[string]bool{}
 	for _, c := range e.Choices {
-		if c.ID == "" || seen[c.ID] {
+		if c.ID == "" || seen[c.ID] || strings.Contains(c.ID, ":") {
 			bad("choice has a missing or duplicate id %q", c.ID)
 		}
 		seen[c.ID] = true
 		if len(c.Outcomes) == 0 {
 			bad("choice %q has no outcomes", c.ID)
 		}
-		for i, o := range c.Outcomes {
-			errs = append(errs, b.checkOutcome(e.ID, fmt.Sprintf("choices[%s].outcomes[%d]", c.ID, i), o)...)
+		for i := range c.Outcomes {
+			errs = append(errs, b.checkOutcome(e.ID, fmt.Sprintf("choices[%s].outcomes[%d]", c.ID, i), &c.Outcomes[i])...)
 		}
 	}
 	return errs
 }
 
-func (b *Bundle) checkOutcome(eventID, where string, o Outcome) []error {
+func (b *Bundle) checkOutcome(eventID, where string, o *Outcome) []error {
 	var errs []error
 	if o.Weight <= 0 {
 		errs = append(errs, fmt.Errorf("event %q %s: weight must be > 0", eventID, where))
@@ -253,12 +342,52 @@ func (b *Bundle) checkOutcome(eventID, where string, o Outcome) []error {
 			errs = append(errs, fmt.Errorf("event %q %s: unknown stat %q", eventID, where, s))
 		}
 	}
+	for s := range o.Skills {
+		if !slices.Contains(Skills, s) {
+			errs = append(errs, fmt.Errorf("event %q %s: unknown skill %q", eventID, where, s))
+		}
+	}
+	for _, d := range o.Deeds {
+		if !slices.Contains(b.Life.Deeds, d) {
+			errs = append(errs, fmt.Errorf("event %q %s: unknown deed %q", eventID, where, d))
+		}
+	}
 	if o.Then != "" {
 		if _, ok := b.byID[o.Then]; !ok {
 			errs = append(errs, fmt.Errorf("event %q %s: broken reference then=%q", eventID, where, o.Then))
 		}
 	}
+	errs = append(errs, b.checkOdds(eventID, where, o)...)
+	errs = append(errs, b.checkFigures(eventID, where, o)...)
 	return errs
+}
+
+// checkLife validates the Life settings added with the Life systems.
+func (b *Bundle) checkLife(add func(file string, err error)) {
+	l, bad := &b.Life, func(format string, a ...any) { add("life.yml", fmt.Errorf(format, a...)) }
+	if l.StartSkill < 0 || l.StartSkill > 100 {
+		bad("start_skill %d is outside [0,100]", l.StartSkill)
+	}
+	if l.HeatCooling < 0 || l.WealthPerFifth < 0 {
+		bad("heat_cooling and wealth_per_fifth must be >= 0")
+	}
+	f := l.Figures
+	if f.Max < 4 || f.Max > 40 || len(f.Names) == 0 {
+		bad("figures: max must be within [4,40] and names must not be empty")
+	}
+	if f.ChildChance < 0 || f.ChildChance > 1 || f.BetrayChance < 0 || f.BetrayChance > 1 {
+		bad("figures: chances must be within [0,1]")
+	}
+	if f.Texts.Death == "" || f.Texts.Betrayal == "" || f.Texts.Child == "" || f.Texts.Meet == "" || l.Explain.Luck == "" {
+		bad("figures.texts and explain.luck must not be empty")
+	}
+	seen := map[string]bool{}
+	for _, d := range l.Deeds {
+		if d == "" || seen[d] {
+			bad("deeds: empty or duplicate id %q", d)
+		}
+		seen[d] = true
+	}
 }
 
 func validStat(s string) bool { return slices.Contains(Stats, s) }

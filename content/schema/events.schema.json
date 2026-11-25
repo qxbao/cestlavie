@@ -2,52 +2,226 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "events/*.yml",
   "type": "array",
-  "items": { "$ref": "#/definitions/event" },
+  "items": {
+    "$ref": "#/definitions/event"
+  },
   "definitions": {
-    "stat": { "enum": ["health", "happiness", "relations", "knowledge"] },
+    "stat": {
+      "enum": [
+        "health",
+        "happiness",
+        "relations",
+        "knowledge",
+        "wealth",
+        "power",
+        "renown",
+        "heat",
+        "underworld"
+      ]
+    },
     "outcome": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["weight", "text"],
+      "required": [
+        "weight",
+        "text"
+      ],
       "properties": {
-        "weight": { "type": "number", "exclusiveMinimum": 0 },
-        "text": { "type": "string" },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "text": {
+          "type": "string"
+        },
         "effects": {
           "type": "object",
-          "propertyNames": { "$ref": "#/definitions/stat" },
-          "additionalProperties": { "type": "integer" }
+          "propertyNames": {
+            "$ref": "#/definitions/stat"
+          },
+          "additionalProperties": {
+            "type": "integer"
+          }
         },
-        "then": { "type": "string", "description": "id of a follow-up event (next year)" }
+        "then": {
+          "type": "string",
+          "description": "id of a follow-up event (next year)"
+        },
+        "skills": {
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/definitions/skill"
+          },
+          "additionalProperties": {
+            "type": "integer"
+          }
+        },
+        "bad": {
+          "type": "boolean",
+          "description": "unfavourable outcome: the share of bad weight is the choice risk label"
+        },
+        "odds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mult",
+              "why"
+            ],
+            "properties": {
+              "when": {
+                "type": "string",
+                "description": "expr-lang condition; variables as in when plus skills.<id>, alive.<role>, wealth, power, renown, heat, underworld, standing, territory, polity, pursuit, secondary, gdp, gini"
+              },
+              "mult": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "why": {
+                "type": "string",
+                "description": "shown after the roll when the modifier applied"
+              }
+            }
+          }
+        },
+        "deeds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ids from life.yml deeds, recorded neutrally"
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role"
+            ],
+            "properties": {
+              "role": {
+                "enum": [
+                  "spouse",
+                  "friend",
+                  "enemy",
+                  "accomplice",
+                  "patron"
+                ]
+              },
+              "attachment": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "loyalty": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              }
+            }
+          }
+        }
       }
     },
     "event": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "title", "text", "weight"],
+      "required": [
+        "id",
+        "title",
+        "text",
+        "weight"
+      ],
       "properties": {
-        "id": { "type": "string" },
-        "title": { "type": "string" },
-        "text": { "type": "string" },
-        "when": { "type": "string", "description": "expr-lang expression; variables: age, year, health, happiness, relations, knowledge" },
-        "weight": { "type": "number", "exclusiveMinimum": 0 },
-        "once": { "type": "boolean" },
-        "outcomes": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/outcome" } },
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "when": {
+          "type": "string",
+          "description": "expr-lang expression; variables: age, year, health, happiness, relations, knowledge, wealth, power, renown, heat, underworld, skills.<id>, alive.<role>, standing, territory, polity, pursuit, secondary, gdp, gini"
+        },
+        "weight": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "once": {
+          "type": "boolean"
+        },
+        "outcomes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/outcome"
+          }
+        },
         "choices": {
           "type": "array",
           "minItems": 2,
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "label", "outcomes"],
+            "required": [
+              "id",
+              "label",
+              "outcomes"
+            ],
             "properties": {
-              "id": { "type": "string" },
-              "label": { "type": "string" },
-              "outcomes": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/outcome" } }
+              "id": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "outcomes": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "$ref": "#/definitions/outcome"
+                }
+              }
             }
           }
+        },
+        "pursuits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "needs one of these Pursuits as main or secondary"
         }
       },
-      "oneOf": [{ "required": ["outcomes"] }, { "required": ["choices"] }]
+      "oneOf": [
+        {
+          "required": [
+            "outcomes"
+          ]
+        },
+        {
+          "required": [
+            "choices"
+          ]
+        }
+      ]
+    },
+    "skill": {
+      "enum": [
+        "scholarship",
+        "commerce",
+        "combat",
+        "craft",
+        "persuasion",
+        "deception",
+        "stealth",
+        "spirituality"
+      ]
     }
   }
 }

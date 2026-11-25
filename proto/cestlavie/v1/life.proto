@@ -4,7 +4,7 @@ package cestlavie.v1;
 
 option go_package = "cestlavie/server/gen/cestlavie/v1;cestlaviev1";
 
-// LifeService: create a guest Soul, start a Life, advance, choose.
+// LifeService: create a guest Soul, start a Life, advance, choose, change Pursuit.
 // Every RPC except CreateGuestSoul needs the header `Authorization: Bearer <token>`.
 service LifeService {
   rpc CreateGuestSoul(CreateGuestSoulRequest) returns (CreateGuestSoulResponse);
@@ -15,6 +15,11 @@ service LifeService {
   // plays them back on its clock).
   rpc Advance(AdvanceRequest) returns (AdvanceResponse);
   rpc Choose(ChooseRequest) returns (ChooseResponse);
+  // SetPursuit changes the main and secondary Pursuit while the clock runs. The Life is
+  // simulated through at_year (the last year the client displayed) and the change applies from
+  // the next year; the response carries the re-simulated years after at_year, which replace
+  // whatever the client had queued. An unavailable Pursuit is rejected (INVALID_ARGUMENT).
+  rpc SetPursuit(SetPursuitRequest) returns (SetPursuitResponse);
 }
 
 enum LifeStatus {
@@ -28,10 +33,15 @@ message Stats {
   int32 happiness = 2;
   int32 relations = 3;
   int32 knowledge = 4;
+  int32 wealth = 5; // era-adjusted: relative to the society of the Territory and year
+  int32 power = 6;
+  int32 renown = 7; // can be negative: infamy is negative fame
+  int32 heat = 8;   // cools down over time
+  int32 underworld = 9;
 }
 
 message Effect {
-  string stat = 1;
+  string stat = 1; // a stat or a Skill id
   int32 delta = 2;
 }
 
@@ -40,11 +50,15 @@ message Entry {
   string title = 2;
   string text = 3;
   repeated Effect effects = 4;
+  // One line saying why the roll went this way (e.g. "Vì Heat đang cao; …"). Never carries numbers.
+  string explanation = 5;
 }
 
 message ChoiceOption {
   string id = 1;
   string label = 2;
+  // Qualitative risk: "low" | "medium" | "high" | "reckless". Exact odds are never sent.
+  string risk = 3;
 }
 
 message Decision {
@@ -54,6 +68,43 @@ message Decision {
   repeated ChoiceOption choices = 4;
 }
 
+// A persistent person of a Life.
+message Figure {
+  int32 id = 1;
+  string name = 2;
+  string role = 3; // mother | father | sibling | spouse | child | friend | enemy | accomplice | patron
+  int32 age = 4;
+  bool alive = 5;
+  int32 attachment = 6;
+  int32 loyalty = 7;
+}
+
+message PursuitInfo {
+  string id = 1;
+  string name = 2;
+  int32 min_age = 3;
+  int32 max_age = 4;
+  bool available = 5; // for the Life as it stands (age, Birth Standing, era, Territory)
+}
+
+// Something the Life did, recorded neutrally for the Faith to interpret at Judgment.
+message Deed {
+  int32 year = 1;
+  int32 age = 2;
+  string kind = 3;
+  string event_id = 4;
+}
+
+// What a Life leaves behind: six axes, each 0–100, and no total score.
+message Legacy {
+  int32 wealth = 1;
+  int32 power = 2;
+  int32 longevity = 3;
+  int32 happiness = 4;
+  int32 lineage = 5;
+  int32 historical_mark = 6; // infamy counts exactly like fame
+}
+
 message Year {
   int32 year = 1;
   int32 age = 2;
@@ -61,9 +112,13 @@ message Year {
   Decision decision = 4; // if present, the clock must stop
   bool died = 5;
   Stats stats = 6;
+  map<string, int32> skills = 7; // Skill id → 0–100, same moment as stats
+  // The roster of Figures, only in years where it changed structurally (a death, a betrayal,
+  // someone new). Ages are as of this year; the client adds the years that have passed since.
+  repeated Figure figures = 8;
 }
 
-// LifeView is a snapshot of the Life after the most recent choice.
+// LifeView is a snapshot of the Life after the most recent action.
 message LifeView {
   string life_id = 1;
   int32 birth_year = 2;
@@ -71,7 +126,8 @@ message LifeView {
   int32 age = 4;
   Stats stats = 5;
   LifeStatus status = 6;
-  // Number of choices made so far; send it back in ChooseRequest to block duplicate/stale choices.
+  // Number of actions logged so far (choices and Pursuit changes); send it back in
+  // ChooseRequest and SetPursuitRequest to block duplicate/stale writes.
   int32 decision_no = 7;
   string content_version = 8;
   // Where and into what the Life was born (resolved by the engine).
@@ -81,6 +137,13 @@ message LifeView {
   string standing = 12;       // Birth Standing id: free | slave | serf | caste | persecuted
   string faith = 13;          // Faith id
   int32 income_fifth = 14;    // 1 = poorest … 5 = richest
+  map<string, int32> skills = 15;
+  string pursuit_main = 16;
+  string pursuit_secondary = 17; // empty if none
+  repeated PursuitInfo pursuits = 18;
+  repeated Figure figures = 19;
+  repeated Deed deeds = 20;
+  Legacy legacy = 21; // set once the Life is dead
 }
 
 message CreateGuestSoulRequest {}
@@ -121,5 +184,17 @@ message ChooseRequest {
 }
 message ChooseResponse {
   repeated Entry outcome = 1;
+  LifeView life = 2;
+}
+
+message SetPursuitRequest {
+  string life_id = 1;
+  int32 decision_no = 2;
+  int32 at_year = 3; // the last year the client displayed
+  string main = 4;
+  string secondary = 5; // empty = none
+}
+message SetPursuitResponse {
+  repeated Year years = 1;
   LifeView life = 2;
 }

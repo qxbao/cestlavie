@@ -1,5 +1,5 @@
 # yaml-language-server: $schema=schema/life.schema.json
-# SAMPLE content for the scaffold: not the game's real content.
+# SAMPLE content for the Life systems: not the game's real content.
 # Mortality itself comes from the Territory–year tables in world/.
 mortality_modifiers:
   # Hazard of an income fifth ~ (its income relative to the mean)^-income_exponent.
@@ -11,6 +11,35 @@ start_stats:
   happiness: 50
   relations: 50
   knowledge: 20
+  # Wealth is relative to the Territory–year's society (era-adjusted): the income fifth sets it.
+  wealth: 10
+  power: 0
+  renown: 0
+  heat: 0
+  underworld: 0
+start_skill: 5
+wealth_per_fifth: 12
+heat_cooling: 3
+# Roughly one decision card every 2–3 years of a Life.
 event_chance: 0.45
 birth_text: Bạn chào đời.
 death_text: Bạn đã qua đời.
+# Neutral Deeds a Life records; the Faith interprets them at Judgment (ADR 0002).
+deeds: [theft, bribery, violence, fraud, charity, devotion, study, trade, service]
+figures:
+  max: 20
+  names: [An, Bình, Châu, Dũng, Giang, Hà, Hải, Khánh, Lan, Minh, Nga, Phúc, Quân, Sơn, Thảo, Tuấn, Vy, Yến, Hòa, Lộc]
+  child_chance: 0.14
+  max_children: 6
+  betray_below: 25
+  betray_chance: 0.4
+  betray_heat: 25
+  texts:
+    death: "{name} đã qua đời."
+    betrayal: "{name} phản bội bạn."
+    child: "{name} chào đời."
+    meet: "Bạn quen {name}."
+explain:
+  prefix: Vì
+  sep: "; "
+  luck: Phần lớn là do vận may.

@@ -161,6 +161,48 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 	return connect.NewResponse(out), nil
 }
 
+// SetPursuit changes the Pursuit while the client clock runs: the action is logged with the
+// choices, and the stretch after at_year is re-simulated for the client to play instead.
+func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPursuitRequest]) (*connect.Response[pb.SetPursuitResponse], error) {
+	req := msg.Msg
+	row, l, err := s.load(ctx, req.LifeId)
+	if err != nil {
+		return nil, err
+	}
+	if int(req.DecisionNo) != len(row.Choices) {
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("stale decision_no"))
+	}
+	if row.Status == string(engine.Dead) {
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("the Life has ended"))
+	}
+	if err := l.SetPursuit(int(req.AtYear), req.Main, req.Secondary); err != nil {
+		return nil, connect.NewError(connect.CodeInvalidArgument, err)
+	}
+	action := engine.PursuitAction(int(req.AtYear), req.Main, req.Secondary)
+	n, err := s.q.AppendChoice(ctx, store.AppendChoiceParams{
+		ID: row.ID, Column2: action, Column3: int32(len(row.Choices)), Snapshot: snapshot(l),
+	})
+	if err != nil {
+		return nil, connect.NewError(connect.CodeInternal, err)
+	}
+	if n == 0 {
+		return nil, connect.NewError(connect.CodeAborted, errors.New("duplicate action or the Life changed"))
+	}
+	row.Choices = append(row.Choices, action)
+	years := l.Advance()
+	if l.Status() == engine.Dead {
+		row.Status = string(engine.Dead)
+		if err := s.q.SaveProgress(ctx, store.SaveProgressParams{ID: row.ID, Status: row.Status, Snapshot: snapshot(l)}); err != nil {
+			return nil, connect.NewError(connect.CodeInternal, err)
+		}
+	}
+	out := &pb.SetPursuitResponse{Life: view(row, l)}
+	for _, y := range years {
+		out.Years = append(out.Years, yearPB(y))
+	}
+	return connect.NewResponse(out), nil
+}
+
 // load reads the Life row (of the right Soul) and rebuilds the engine by replay.
 func (s *Service) load(ctx context.Context, id string) (store.Life, *engine.Life, error) {
 	lid, err := uuid.Parse(id)
@@ -186,7 +228,7 @@ func (s *Service) load(ctx context.Context, id string) (store.Life, *engine.Life
 
 func snapshot(l *engine.Life) []byte {
 	b, _ := json.Marshal(map[string]any{
-		"year": l.Year(), "age": l.Age(), "status": l.Status(), "stats": l.Stats(),
+		"year": l.Year(), "age": l.Age(), "status": l.Status(), "stats": l.Stats(), "skills": l.Skills(),
 	})
 	return b
 }
@@ -198,21 +240,60 @@ func view(row store.Life, l *engine.Life) *pb.LifeView {
 	}
 	o := l.Origin()
 	t := l.Territory()
-	return &pb.LifeView{
+	main, second := l.Pursuit()
+	v := &pb.LifeView{
 		LifeId: row.ID.String(), BirthYear: row.BirthYear,
 		Territory: o.Territory, TerritoryName: t.NameVI, PolityName: t.PolityAt(o.Year).NameVI,
 		Standing: o.Standing, Faith: o.Faith, IncomeFifth: int32(o.IncomeFifth),
 		Year: int32(l.Year()), Age: int32(l.Age()), Stats: statsPB(l.Stats()),
 		Status: st, DecisionNo: int32(len(row.Choices)), ContentVersion: row.ContentVersion,
+		Skills: skillsPB(l.Skills()), PursuitMain: main, PursuitSecondary: second, Figures: figuresPB(l.Figures()),
 	}
+	for _, p := range l.Pursuits() {
+		v.Pursuits = append(v.Pursuits, &pb.PursuitInfo{
+			Id: p.ID, Name: p.Name, MinAge: int32(p.MinAge), MaxAge: int32(p.MaxAge), Available: p.Available,
+		})
+	}
+	for _, d := range l.Deeds() {
+		v.Deeds = append(v.Deeds, &pb.Deed{Year: int32(d.Year), Age: int32(d.Age), Kind: d.Kind, EventId: d.EventID})
+	}
+	if lg := l.Legacy(); lg != nil {
+		v.Legacy = &pb.Legacy{
+			Wealth: int32(lg.Wealth), Power: int32(lg.Power), Longevity: int32(lg.Longevity),
+			Happiness: int32(lg.Happiness), Lineage: int32(lg.Lineage), HistoricalMark: int32(lg.HistoricalMark),
+		}
+	}
+	return v
+}
+
+func skillsPB(m map[string]int) map[string]int32 {
+	out := make(map[string]int32, len(m))
+	for k, v := range m {
+		out[k] = int32(v)
+	}
+	return out
+}
+
+func figuresPB(fs []engine.Figure) []*pb.Figure {
+	var out []*pb.Figure
+	for _, f := range fs {
+		out = append(out, &pb.Figure{
+			Id: int32(f.ID), Name: f.Name, Role: f.Role, Age: int32(f.Age), Alive: f.Alive,
+			Attachment: int32(f.Attachment), Loyalty: int32(f.Loyalty),
+		})
+	}
+	return out
 }
 
 func statsPB(s engine.Stats) *pb.Stats {
-	return &pb.Stats{Health: int32(s.Health), Happiness: int32(s.Happiness), Relations: int32(s.Relations), Knowledge: int32(s.Knowledge)}
+	return &pb.Stats{
+		Health: int32(s.Health), Happiness: int32(s.Happiness), Relations: int32(s.Relations), Knowledge: int32(s.Knowledge),
+		Wealth: int32(s.Wealth), Power: int32(s.Power), Renown: int32(s.Renown), Heat: int32(s.Heat), Underworld: int32(s.Underworld),
+	}
 }
 
 func entryPB(e engine.Entry) *pb.Entry {
-	out := &pb.Entry{EventId: e.EventID, Title: e.Title, Text: e.Text}
+	out := &pb.Entry{EventId: e.EventID, Title: e.Title, Text: e.Text, Explanation: e.Explanation}
 	for _, ef := range e.Effects {
 		out.Effects = append(out.Effects, &pb.Effect{Stat: ef.Stat, Delta: int32(ef.Delta)})
 	}
@@ -220,14 +301,17 @@ func entryPB(e engine.Entry) *pb.Entry {
 }
 
 func yearPB(y engine.Year) *pb.Year {
-	out := &pb.Year{Year: int32(y.Year), Age: int32(y.Age), Died: y.Died, Stats: statsPB(y.Stats)}
+	out := &pb.Year{
+		Year: int32(y.Year), Age: int32(y.Age), Died: y.Died, Stats: statsPB(y.Stats),
+		Skills: skillsPB(y.Skills), Figures: figuresPB(y.Figures),
+	}
 	for _, e := range y.Entries {
 		out.Entries = append(out.Entries, entryPB(e))
 	}
 	if d := y.Decision; d != nil {
 		pd := &pb.Decision{EventId: d.EventID, Title: d.Title, Text: d.Text}
 		for _, c := range d.Choices {
-			pd.Choices = append(pd.Choices, &pb.ChoiceOption{Id: c.ID, Label: c.Label})
+			pd.Choices = append(pd.Choices, &pb.ChoiceOption{Id: c.ID, Label: c.Label, Risk: c.Risk})
 		}
 		out.Decision = pd
 	}

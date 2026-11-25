@@ -139,6 +139,23 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	})); connect.CodeOf(err) != connect.CodeFailedPrecondition {
 		t.Fatalf("stale decision_no must be rejected, got: %v", err)
 	}
+	// A Pursuit change while the client clock runs: an unavailable one is refused, a valid one is
+	// logged next to the choices and survives the restart below.
+	cardYear := adv.Msg.Years[len(adv.Msg.Years)-1].Year
+	if _, err := client.SetPursuit(ctx, connect.NewRequest(&pb.SetPursuitRequest{
+		LifeId: lifeID, DecisionNo: 1, AtYear: cardYear, Main: "no_such_pursuit",
+	})); connect.CodeOf(err) != connect.CodeInvalidArgument {
+		t.Fatalf("an unavailable Pursuit must be rejected, got: %v", err)
+	}
+	sp, err := client.SetPursuit(ctx, connect.NewRequest(&pb.SetPursuitRequest{
+		LifeId: lifeID, DecisionNo: 1, AtYear: cardYear, Main: "trade", Secondary: "faith",
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if v := sp.Msg.Life; v.DecisionNo != 2 || v.PursuitMain != "trade" || v.PursuitSecondary != "faith" || len(v.Figures) == 0 {
+		t.Fatalf("Pursuit change was not recorded: %+v", v)
+	}
 	before, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: lifeID}))
 	if err != nil {
 		t.Fatal(err)
@@ -158,7 +175,7 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 		t.Fatalf("rebuilt Life differs from before the restart:\n%v\n%v", before.Msg.Life, after.Msg.Life)
 	}
 	// Play on until death.
-	for i := 0; i < 20; i++ {
+	for i := 0; i < 100; i++ {
 		a, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID}))
 		if err != nil {
 			t.Fatal(err)
@@ -191,5 +208,7 @@ func sameView(a, b *pb.LifeView) bool {
 		a.Status == b.Status && a.ContentVersion == b.ContentVersion &&
 		a.Territory == b.Territory && a.Standing == b.Standing && a.Faith == b.Faith && a.IncomeFifth == b.IncomeFifth &&
 		a.Stats.Health == b.Stats.Health && a.Stats.Happiness == b.Stats.Happiness &&
-		a.Stats.Relations == b.Stats.Relations && a.Stats.Knowledge == b.Stats.Knowledge
+		a.Stats.Relations == b.Stats.Relations && a.Stats.Knowledge == b.Stats.Knowledge &&
+		a.Stats.Wealth == b.Stats.Wealth && a.Stats.Heat == b.Stats.Heat &&
+		a.PursuitMain == b.PursuitMain && a.PursuitSecondary == b.PursuitSecondary && len(a.Figures) == len(b.Figures)
 }

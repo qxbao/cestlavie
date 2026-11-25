@@ -44,6 +44,8 @@ const (
 	LifeServiceAdvanceProcedure = "/cestlavie.v1.LifeService/Advance"
 	// LifeServiceChooseProcedure is the fully-qualified name of the LifeService's Choose RPC.
 	LifeServiceChooseProcedure = "/cestlavie.v1.LifeService/Choose"
+	// LifeServiceSetPursuitProcedure is the fully-qualified name of the LifeService's SetPursuit RPC.
+	LifeServiceSetPursuitProcedure = "/cestlavie.v1.LifeService/SetPursuit"
 )
 
 // LifeServiceClient is a client for the cestlavie.v1.LifeService service.
@@ -56,6 +58,11 @@ type LifeServiceClient interface {
 	// plays them back on its clock).
 	Advance(context.Context, *connect.Request[v1.AdvanceRequest]) (*connect.Response[v1.AdvanceResponse], error)
 	Choose(context.Context, *connect.Request[v1.ChooseRequest]) (*connect.Response[v1.ChooseResponse], error)
+	// SetPursuit changes the main and secondary Pursuit while the clock runs. The Life is
+	// simulated through at_year (the last year the client displayed) and the change applies from
+	// the next year; the response carries the re-simulated years after at_year, which replace
+	// whatever the client had queued. An unavailable Pursuit is rejected (INVALID_ARGUMENT).
+	SetPursuit(context.Context, *connect.Request[v1.SetPursuitRequest]) (*connect.Response[v1.SetPursuitResponse], error)
 }
 
 // NewLifeServiceClient constructs a client for the cestlavie.v1.LifeService service. By default, it
@@ -99,6 +106,12 @@ func NewLifeServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(lifeServiceMethods.ByName("Choose")),
 			connect.WithClientOptions(opts...),
 		),
+		setPursuit: connect.NewClient[v1.SetPursuitRequest, v1.SetPursuitResponse](
+			httpClient,
+			baseURL+LifeServiceSetPursuitProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("SetPursuit")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -109,6 +122,7 @@ type lifeServiceClient struct {
 	getLife         *connect.Client[v1.GetLifeRequest, v1.GetLifeResponse]
 	advance         *connect.Client[v1.AdvanceRequest, v1.AdvanceResponse]
 	choose          *connect.Client[v1.ChooseRequest, v1.ChooseResponse]
+	setPursuit      *connect.Client[v1.SetPursuitRequest, v1.SetPursuitResponse]
 }
 
 // CreateGuestSoul calls cestlavie.v1.LifeService.CreateGuestSoul.
@@ -136,6 +150,11 @@ func (c *lifeServiceClient) Choose(ctx context.Context, req *connect.Request[v1.
 	return c.choose.CallUnary(ctx, req)
 }
 
+// SetPursuit calls cestlavie.v1.LifeService.SetPursuit.
+func (c *lifeServiceClient) SetPursuit(ctx context.Context, req *connect.Request[v1.SetPursuitRequest]) (*connect.Response[v1.SetPursuitResponse], error) {
+	return c.setPursuit.CallUnary(ctx, req)
+}
+
 // LifeServiceHandler is an implementation of the cestlavie.v1.LifeService service.
 type LifeServiceHandler interface {
 	CreateGuestSoul(context.Context, *connect.Request[v1.CreateGuestSoulRequest]) (*connect.Response[v1.CreateGuestSoulResponse], error)
@@ -146,6 +165,11 @@ type LifeServiceHandler interface {
 	// plays them back on its clock).
 	Advance(context.Context, *connect.Request[v1.AdvanceRequest]) (*connect.Response[v1.AdvanceResponse], error)
 	Choose(context.Context, *connect.Request[v1.ChooseRequest]) (*connect.Response[v1.ChooseResponse], error)
+	// SetPursuit changes the main and secondary Pursuit while the clock runs. The Life is
+	// simulated through at_year (the last year the client displayed) and the change applies from
+	// the next year; the response carries the re-simulated years after at_year, which replace
+	// whatever the client had queued. An unavailable Pursuit is rejected (INVALID_ARGUMENT).
+	SetPursuit(context.Context, *connect.Request[v1.SetPursuitRequest]) (*connect.Response[v1.SetPursuitResponse], error)
 }
 
 // NewLifeServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -185,6 +209,12 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(lifeServiceMethods.ByName("Choose")),
 		connect.WithHandlerOptions(opts...),
 	)
+	lifeServiceSetPursuitHandler := connect.NewUnaryHandler(
+		LifeServiceSetPursuitProcedure,
+		svc.SetPursuit,
+		connect.WithSchema(lifeServiceMethods.ByName("SetPursuit")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/cestlavie.v1.LifeService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case LifeServiceCreateGuestSoulProcedure:
@@ -197,6 +227,8 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 			lifeServiceAdvanceHandler.ServeHTTP(w, r)
 		case LifeServiceChooseProcedure:
 			lifeServiceChooseHandler.ServeHTTP(w, r)
+		case LifeServiceSetPursuitProcedure:
+			lifeServiceSetPursuitHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -224,4 +256,8 @@ func (UnimplementedLifeServiceHandler) Advance(context.Context, *connect.Request
 
 func (UnimplementedLifeServiceHandler) Choose(context.Context, *connect.Request[v1.ChooseRequest]) (*connect.Response[v1.ChooseResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.Choose is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) SetPursuit(context.Context, *connect.Request[v1.SetPursuitRequest]) (*connect.Response[v1.SetPursuitResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.SetPursuit is not implemented"))
 }

@@ -8,7 +8,13 @@
     "start_stats",
     "event_chance",
     "birth_text",
-    "death_text"
+    "death_text",
+    "start_skill",
+    "wealth_per_fifth",
+    "heat_cooling",
+    "deeds",
+    "figures",
+    "explain"
   ],
   "properties": {
     "start_stats": {
@@ -18,7 +24,12 @@
         "health",
         "happiness",
         "relations",
-        "knowledge"
+        "knowledge",
+        "wealth",
+        "power",
+        "renown",
+        "heat",
+        "underworld"
       ],
       "properties": {
         "health": {
@@ -39,6 +50,31 @@
         "knowledge": {
           "type": "integer",
           "minimum": 0,
+          "maximum": 100
+        },
+        "wealth": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "power": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "heat": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "underworld": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "renown": {
+          "type": "integer",
+          "minimum": -100,
           "maximum": 100
         }
       }
@@ -98,6 +134,122 @@
               "exclusiveMinimum": 0
             }
           }
+        }
+      }
+    },
+    "start_skill": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "wealth_per_fifth": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "heat_cooling": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "deeds": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    },
+    "figures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "max",
+        "names",
+        "child_chance",
+        "max_children",
+        "betray_below",
+        "betray_chance",
+        "betray_heat",
+        "texts"
+      ],
+      "properties": {
+        "max": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 40
+        },
+        "names": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string"
+          }
+        },
+        "child_chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "max_children": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "betray_below": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "betray_chance": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "betray_heat": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "texts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "death",
+            "betrayal",
+            "child",
+            "meet"
+          ],
+          "properties": {
+            "death": {
+              "type": "string"
+            },
+            "betrayal": {
+              "type": "string"
+            },
+            "child": {
+              "type": "string"
+            },
+            "meet": {
+              "type": "string"
+            }
+          },
+          "description": "{name} is replaced by the Figure name"
+        }
+      }
+    },
+    "explain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "prefix",
+        "sep",
+        "luck"
+      ],
+      "properties": {
+        "prefix": {
+          "type": "string"
+        },
+        "sep": {
+          "type": "string"
+        },
+        "luck": {
+          "type": "string"
         }
       }
     }

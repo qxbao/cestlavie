@@ -1,0 +1,68 @@
+# Sample BROKEN content: no Pursuit is the default.
+# yaml-language-server: $schema=schema/pursuits.schema.json
+# SAMPLE Pursuits for the Life systems: a main and at most one secondary Pursuit, kept across
+# years. Each year a Pursuit grows its stats and Skills (the secondary at half rate) and may
+# bring a new Figure into the Life. `when` is an expr-lang condition on the Birth Standing,
+# the Territory, the era, etc.; ages are inclusive.
+- id: daily
+  name: Sống thường nhật
+  min_age: 0
+  max_age: 120
+  growth:
+    stats: {}
+    skills: {}
+
+- id: study
+  name: Đèn sách
+  min_age: 7
+  max_age: 45
+  # Formal schooling is closed to the unfree in most eras (a sample rule: other paths stay open).
+  when: standing != "slave" && standing != "serf"
+  growth:
+    stats: { knowledge: 2 }
+    skills: { scholarship: 3 }
+  meets:
+    - { role: friend, chance: 0.12 }
+    - { role: patron, chance: 0.04 }
+
+- id: trade
+  name: Buôn bán
+  min_age: 14
+  max_age: 75
+  growth:
+    stats: { wealth: 2, relations: 1 }
+    skills: { commerce: 3, persuasion: 1 }
+  meets:
+    - { role: friend, chance: 0.08 }
+    - { role: patron, chance: 0.06 }
+
+- id: gang
+  name: Băng nhóm
+  min_age: 14
+  max_age: 60
+  growth:
+    stats: { underworld: 3, heat: 2, wealth: 1 }
+    skills: { combat: 2, stealth: 2, deception: 1 }
+  meets:
+    - { role: accomplice, chance: 0.2 }
+    - { role: enemy, chance: 0.05 }
+
+- id: faith
+  name: Đời tu hành
+  min_age: 12
+  max_age: 120
+  growth:
+    stats: { happiness: 1, renown: 1 }
+    skills: { spirituality: 3 }
+  meets:
+    - { role: friend, chance: 0.08 }
+
+- id: family
+  name: Lo toan gia đình
+  min_age: 16
+  max_age: 80
+  growth:
+    stats: { relations: 2, happiness: 1 }
+    skills: { craft: 1 }
+  meets:
+    - { role: spouse, chance: 0.25 }

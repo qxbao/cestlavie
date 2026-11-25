@@ -1,14 +1,18 @@
 // Package engine simulates a Life. Pure Go, no I/O (ADR 0001).
 //
-// Deterministic: a Life's state is a function of (seed, birth year, content version,
-// choice log). Replay rebuilds exactly that state.
+// Deterministic: a Life's state is a function of (seed, birth year, content version, action
+// log). The action log holds the choices made on decision cards and the Pursuit changes (see
+// PursuitAction). Replay rebuilds exactly that state.
 package engine
 
 import (
 	"fmt"
+	"maps"
 	"math"
 	"math/rand/v2"
+	"slices"
 	"sort"
+	"strings"
 
 	"cestlavie/server/content"
 )
@@ -22,15 +26,44 @@ const (
 	Dead     Status = "dead"
 )
 
-// Stats are the core stats, 0–100.
+// Stats are the stats: 0–100, except Renown (−100–100, infamy is negative fame).
 type Stats struct {
-	Health    int `json:"health"`
-	Happiness int `json:"happiness"`
-	Relations int `json:"relations"`
-	Knowledge int `json:"knowledge"`
+	Health     int `json:"health"`
+	Happiness  int `json:"happiness"`
+	Relations  int `json:"relations"`
+	Knowledge  int `json:"knowledge"`
+	Wealth     int `json:"wealth"` // era-adjusted: relative to the Territory–year's society
+	Power      int `json:"power"`
+	Renown     int `json:"renown"`
+	Heat       int `json:"heat"` // cools down every year
+	Underworld int `json:"underworld"`
 }
 
-// Effect is a change to one stat.
+func (s *Stats) ptr(name string) *int {
+	switch name {
+	case content.StatHealth:
+		return &s.Health
+	case content.StatHappiness:
+		return &s.Happiness
+	case content.StatRelations:
+		return &s.Relations
+	case content.StatKnowledge:
+		return &s.Knowledge
+	case content.StatWealth:
+		return &s.Wealth
+	case content.StatPower:
+		return &s.Power
+	case content.StatRenown:
+		return &s.Renown
+	case content.StatHeat:
+		return &s.Heat
+	case content.StatUnderworld:
+		return &s.Underworld
+	}
+	return nil
+}
+
+// Effect is a change to one stat or Skill.
 type Effect struct {
 	Stat  string `json:"stat"`
 	Delta int    `json:"delta"`
@@ -42,12 +75,23 @@ type Entry struct {
 	Title   string   `json:"title,omitempty"`
 	Text    string   `json:"text"`
 	Effects []Effect `json:"effects,omitempty"`
+	// Explanation is the one line saying why the roll went this way. It never carries numbers.
+	Explanation string `json:"explanation,omitempty"`
 }
+
+// Risk labels of a choice: qualitative, never a percentage.
+const (
+	RiskLow      = "low"
+	RiskMedium   = "medium"
+	RiskHigh     = "high"
+	RiskReckless = "reckless"
+)
 
 // ChoiceOption is a displayed option of a decision card.
 type ChoiceOption struct {
 	ID    string `json:"id"`
 	Label string `json:"label"`
+	Risk  string `json:"risk"` // low | medium | high | reckless
 }
 
 // Decision is the pending decision card.
@@ -60,12 +104,14 @@ type Decision struct {
 
 // Year is the result of simulating one year.
 type Year struct {
-	Year     int       `json:"year"`
-	Age      int       `json:"age"`
-	Entries  []Entry   `json:"entries,omitempty"`
-	Decision *Decision `json:"decision,omitempty"`
-	Died     bool      `json:"died,omitempty"`
-	Stats    Stats     `json:"stats"` // after the year's effects (before the choice if there is a card)
+	Year     int            `json:"year"`
+	Age      int            `json:"age"`
+	Entries  []Entry        `json:"entries,omitempty"`
+	Decision *Decision      `json:"decision,omitempty"`
+	Died     bool           `json:"died,omitempty"`
+	Stats    Stats          `json:"stats"`             // after the year's effects (before the choice if there is a card)
+	Skills   map[string]int `json:"skills"`            // same moment
+	Figures  []Figure       `json:"figures,omitempty"` // the roster, only in years where it changed
 }
 
 // Life is a running Life.
@@ -78,6 +124,14 @@ type Life struct {
 	hazard    float64 // individual death-hazard modifier (Birth Standing, income fifth)
 	year      int
 	stats     Stats
+	skills    map[string]int
+	main      string // main Pursuit id
+	second    string // secondary Pursuit id, "" if none
+	figures   []Figure
+	figDirty  bool // the roster changed since the last Year snapshot
+	deeds     []Deed
+	happySum  int // sum of yearly Happiness, for the Legacy
+	yearsSeen int
 	status    Status
 	used      map[string]bool
 	queue     []string
@@ -90,13 +144,12 @@ type Life struct {
 // the Territory (by the real births of that year); a set field overrides the draw. Birth
 // Standing, Faith and income fifth are then drawn from the Territory–year.
 func Start(c *content.Bundle, seed uint64, b Birth) (*Life, error) {
-	s := c.Life.StartStats
 	rng := rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15))
 	o, t, hazard, err := draw(c, rng, b)
 	if err != nil {
 		return nil, err
 	}
-	return &Life{
+	l := &Life{
 		c:         c,
 		rng:       rng,
 		birthYear: o.Year,
@@ -104,10 +157,20 @@ func Start(c *content.Bundle, seed uint64, b Birth) (*Life, error) {
 		terr:      t,
 		hazard:    hazard,
 		year:      o.Year,
-		stats:     Stats{s[content.StatHealth], s[content.StatHappiness], s[content.StatRelations], s[content.StatKnowledge]},
+		skills:    map[string]int{},
+		main:      c.DefaultPursuit().ID,
 		status:    Running,
 		used:      map[string]bool{},
-	}, nil
+	}
+	for _, s := range content.Stats {
+		*l.stats.ptr(s) = c.Life.StartStats[s]
+	}
+	l.stats.Wealth = clampStat(content.StatWealth, l.stats.Wealth+(o.IncomeFifth-1)*c.Life.WealthPerFifth)
+	for _, s := range content.Skills {
+		l.skills[s] = c.Life.StartSkill
+	}
+	l.bornInto()
+	return l, nil
 }
 
 // Origin returns where, when and into what the Life was born.
@@ -122,6 +185,9 @@ func (l *Life) Status() Status { return l.status }
 // Stats returns the current stats.
 func (l *Life) Stats() Stats { return l.stats }
 
+// Skills returns a copy of the current Skills.
+func (l *Life) Skills() map[string]int { return maps.Clone(l.skills) }
+
 // Year returns the Life's current year.
 func (l *Life) Year() int { return l.year }
 
@@ -133,7 +199,7 @@ func (l *Life) Pending() *Decision {
 	if l.pending == nil {
 		return nil
 	}
-	return decisionOf(l.pending)
+	return l.decisionOf(l.pending)
 }
 
 // Advance simulates year after year until a decision card or death and returns the years
@@ -166,25 +232,32 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 	if ch == nil {
 		return nil, fmt.Errorf("choice %q does not belong to card %q", choiceID, l.pending.ID)
 	}
-	e := l.resolve(l.pending.ID, "", ch.Outcomes)
+	e := l.resolve(l.pending.ID, "", ch.Outcomes, true)
 	l.pending, l.cur = nil, nil
 	l.status = Running
 	l.year++
 	return []Entry{e}, nil
 }
 
-// Replay rebuilds a Life from seed + birth + choice log, stopping right after the last choice
-// (before the next Advance). Each choice is applied to the card the simulation stops at. Pass
-// the resolved Origin year and Territory as the Birth to rebuild a stored Life.
-func Replay(c *content.Bundle, seed uint64, b Birth, choices []string) (*Life, error) {
+// Replay rebuilds a Life from seed + birth + action log, stopping right after the last action
+// (before the next Advance). A choice is applied to the card the simulation stops at; a
+// Pursuit change (PursuitAction) is applied at its year. Pass the resolved Origin year and
+// Territory as the Birth to rebuild a stored Life.
+func Replay(c *content.Bundle, seed uint64, b Birth, log []string) (*Life, error) {
 	l, err := Start(c, seed, b)
 	if err != nil {
 		return nil, err
 	}
-	for i, id := range choices {
+	for i, id := range log {
+		if year, main, second, ok := parsePursuitAction(id); ok {
+			if err := l.SetPursuit(year, main, second); err != nil {
+				return nil, fmt.Errorf("replay action #%d: %w", i, err)
+			}
+			continue
+		}
 		l.Advance()
 		if _, err := l.Choose(id); err != nil {
-			return nil, fmt.Errorf("replay choice #%d: %w", i, err)
+			return nil, fmt.Errorf("replay action #%d: %w", i, err)
 		}
 	}
 	return l, nil
@@ -197,6 +270,7 @@ func (l *Life) step() Year {
 
 	if !l.started {
 		l.started = true
+		l.figDirty = true // the first year carries the starting roster
 		y.Entries = append(y.Entries, Entry{EventID: "birth", Text: l.c.Life.BirthText})
 	}
 
@@ -213,31 +287,70 @@ func (l *Life) step() Year {
 	if l.rng.Float64() < q {
 		y.Entries = append(y.Entries, Entry{EventID: "death", Text: l.c.Life.DeathText})
 		y.Died = true
-		y.Stats = l.stats
 		l.status = Dead
+		l.seal(&y)
 		return y
 	}
 	if age == 0 { // a newborn has no events
-		y.Stats = l.stats
+		l.seal(&y)
 		l.year++
 		return y
 	}
+
+	y.Entries = append(y.Entries, l.yearly()...)
 
 	if ev := l.pickEvent(); ev != nil {
 		l.used[ev.ID] = true
 		if len(ev.Choices) > 0 {
 			l.pending = ev
 			l.status = Deciding
-			y.Decision = decisionOf(ev)
-			y.Stats = l.stats
+			y.Decision = l.decisionOf(ev)
+			l.seal(&y)
 			l.cur = &y
 			return y
 		}
-		y.Entries = append(y.Entries, l.resolve(ev.ID, ev.Title, ev.Outcomes))
+		y.Entries = append(y.Entries, l.resolve(ev.ID, ev.Title, ev.Outcomes, false))
 	}
-	y.Stats = l.stats
+	l.seal(&y)
 	l.year++
 	return y
+}
+
+// seal records the end-of-year snapshot in y.
+func (l *Life) seal(y *Year) {
+	y.Stats = l.stats
+	y.Skills = maps.Clone(l.skills)
+	if l.figDirty {
+		y.Figures = l.Figures()
+		l.figDirty = false
+	}
+	l.happySum += l.stats.Happiness
+	l.yearsSeen++
+}
+
+// env is the environment condition expressions are evaluated in, for the current state.
+func (l *Life) env() content.Env {
+	ty := l.terr.At(l.year)
+	alive := make(map[string]int, len(content.Roles))
+	for _, r := range content.Roles {
+		alive[r] = 0
+	}
+	for _, f := range l.figures {
+		if f.Alive {
+			alive[f.Role]++
+		}
+	}
+	return content.Env{
+		Age: l.Age(), Year: l.year,
+		Health: l.stats.Health, Happiness: l.stats.Happiness,
+		Relations: l.stats.Relations, Knowledge: l.stats.Knowledge,
+		Wealth: l.stats.Wealth, Power: l.stats.Power, Renown: l.stats.Renown,
+		Heat: l.stats.Heat, Underworld: l.stats.Underworld,
+		Skills: l.skills, Alive: alive,
+		Standing: l.origin.Standing, Territory: l.origin.Territory, Polity: l.terr.PolityAt(l.year).ID,
+		Pursuit: l.main, Secondary: l.second,
+		GDP: ty.GDP / 1000, Gini: ty.Gini,
+	}
 }
 
 // pickEvent takes a queued follow-up first, then draws at random by weight.
@@ -250,15 +363,14 @@ func (l *Life) pickEvent() *content.Event {
 	if l.rng.Float64() >= l.c.Life.EventChance {
 		return nil
 	}
-	env := content.Env{
-		Age: l.Age(), Year: l.year,
-		Health: l.stats.Health, Happiness: l.stats.Happiness,
-		Relations: l.stats.Relations, Knowledge: l.stats.Knowledge,
-	}
+	env := l.env()
 	var cands []*content.Event
 	var total float64
 	for _, e := range l.c.Events {
 		if l.used[e.ID] && e.Once {
+			continue
+		}
+		if len(e.Pursuits) > 0 && !slices.Contains(e.Pursuits, l.main) && !slices.Contains(e.Pursuits, l.second) {
 			continue
 		}
 		if ok, err := e.Eligible(env); err != nil || !ok {
@@ -280,30 +392,45 @@ func (l *Life) pickEvent() *content.Event {
 	return cands[len(cands)-1]
 }
 
-// resolve draws an outcome by weight and applies its effects.
-func (l *Life) resolve(eventID, title string, outs []content.Outcome) Entry {
+// resolve draws an outcome by its odds-adjusted weight and applies its consequences. Choice
+// outcomes always carry an explanation; automatic ones only when an odds modifier applied.
+func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice bool) Entry {
+	env := l.env()
+	weights := make([]float64, len(outs))
+	hits := make([][]*content.Odds, len(outs))
 	var total float64
-	for _, o := range outs {
-		total += o.Weight
+	for i := range outs {
+		weights[i], hits[i] = outs[i].Adjusted(env)
+		total += weights[i]
 	}
 	r := l.rng.Float64() * total
-	pick := outs[len(outs)-1]
-	for _, o := range outs {
-		if r < o.Weight {
-			pick = o
+	pickIdx := len(outs) - 1
+	for i, w := range weights {
+		if r < w {
+			pickIdx = i
 			break
 		}
-		r -= o.Weight
+		r -= w
 	}
+	pick := outs[pickIdx]
 	e := Entry{EventID: eventID, Title: title, Text: pick.Text}
-	names := make([]string, 0, len(pick.Effects))
-	for s := range pick.Effects {
-		names = append(names, s)
+	if fromChoice || len(hits[pickIdx]) > 0 {
+		e.Explanation = l.explain(hits[pickIdx])
 	}
-	sort.Strings(names)
-	for _, s := range names {
+
+	for _, s := range sortedKeys(pick.Effects) {
 		l.apply(s, pick.Effects[s])
 		e.Effects = append(e.Effects, Effect{Stat: s, Delta: pick.Effects[s]})
+	}
+	for _, s := range sortedKeys(pick.Skills) {
+		l.skills[s] = max(0, min(100, l.skills[s]+pick.Skills[s]))
+		e.Effects = append(e.Effects, Effect{Stat: s, Delta: pick.Skills[s]})
+	}
+	for _, d := range pick.Deeds {
+		l.deeds = append(l.deeds, Deed{Year: l.year, Age: l.Age(), Kind: d, EventID: eventID})
+	}
+	for _, f := range pick.Figures {
+		l.addFigure(f.Role, f.Attachment, f.Loyalty)
 	}
 	if pick.Then != "" {
 		l.queue = append(l.queue, pick.Then)
@@ -311,18 +438,71 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome) Entry {
 	return e
 }
 
-func (l *Life) apply(stat string, d int) {
-	p := map[string]*int{
-		content.StatHealth: &l.stats.Health, content.StatHappiness: &l.stats.Happiness,
-		content.StatRelations: &l.stats.Relations, content.StatKnowledge: &l.stats.Knowledge,
-	}[stat]
-	*p = max(0, min(100, *p+d))
+// explain is the one-line reason of a roll: the (at most two) modifiers that moved the picked
+// outcome most, or luck when none applied.
+func (l *Life) explain(hits []*content.Odds) string {
+	ex := l.c.Life.Explain
+	if len(hits) == 0 {
+		return ex.Luck
+	}
+	sorted := slices.Clone(hits)
+	sort.SliceStable(sorted, func(i, j int) bool {
+		return math.Abs(math.Log(sorted[i].Mult)) > math.Abs(math.Log(sorted[j].Mult))
+	})
+	var whys []string
+	for _, h := range sorted[:min(2, len(sorted))] {
+		whys = append(whys, h.Why)
+	}
+	return ex.Prefix + " " + strings.Join(whys, ex.Sep) + "."
 }
 
-func decisionOf(e *content.Event) *Decision {
+// riskOf is the qualitative risk of a choice: the odds-adjusted share of its Bad outcomes.
+func (l *Life) riskOf(outs []content.Outcome) string {
+	env := l.env()
+	var total, bad float64
+	for i := range outs {
+		w, _ := outs[i].Adjusted(env)
+		total += w
+		if outs[i].Bad {
+			bad += w
+		}
+	}
+	switch p := bad / total; {
+	case p < 0.2:
+		return RiskLow
+	case p < 0.4:
+		return RiskMedium
+	case p < 0.65:
+		return RiskHigh
+	default:
+		return RiskReckless
+	}
+}
+
+func (l *Life) decisionOf(e *content.Event) *Decision {
 	d := &Decision{EventID: e.ID, Title: e.Title, Text: e.Text}
 	for _, c := range e.Choices {
-		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label})
+		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: l.riskOf(c.Outcomes)})
 	}
 	return d
+}
+
+func (l *Life) apply(stat string, d int) {
+	if p := l.stats.ptr(stat); p != nil {
+		*p = clampStat(stat, *p+d)
+	}
+}
+
+func clampStat(stat string, v int) int {
+	lo, hi := content.StatRange(stat)
+	return max(lo, min(hi, v))
+}
+
+func sortedKeys(m map[string]int) []string {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	return keys
 }

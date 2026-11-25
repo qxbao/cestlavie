@@ -28,12 +28,14 @@ func loadSample(t *testing.T) *content.Bundle {
 // segment is a stretch of simulation between two choices.
 type segment struct {
 	Years  []engine.Year  `json:"years"`
+	Action string         `json:"action,omitempty"` // a Pursuit change made at the card
 	Choice string         `json:"choice,omitempty"`
 	Result []engine.Entry `json:"result,omitempty"`
 }
 
-// play runs a whole Life, always taking the first option of every card.
-func play(t *testing.T, c *content.Bundle, seed uint64, birth engine.Birth) ([]segment, []string, engine.Origin) {
+// play runs a whole Life, always taking the first option of every card. From the first card at
+// age >= switchAge (0 = never) the Life takes trade as main and study as secondary Pursuit.
+func play(t *testing.T, c *content.Bundle, seed uint64, birth engine.Birth, switchAge int) ([]segment, []string, engine.Origin) {
 	t.Helper()
 	l, err := engine.Start(c, seed, birth)
 	if err != nil {
@@ -41,6 +43,7 @@ func play(t *testing.T, c *content.Bundle, seed uint64, birth engine.Birth) ([]s
 	}
 	var segs []segment
 	var log []string
+	switched := switchAge == 0
 	for {
 		seg := segment{Years: l.Advance()}
 		if l.Status() == engine.Dead {
@@ -49,6 +52,14 @@ func play(t *testing.T, c *content.Bundle, seed uint64, birth engine.Birth) ([]s
 		d := l.Pending()
 		if d == nil {
 			t.Fatalf("Advance stopped without death or a decision card")
+		}
+		if !switched && l.Age() >= switchAge {
+			switched = true
+			if err := l.SetPursuit(l.Year(), "trade", "study"); err != nil {
+				t.Fatal(err)
+			}
+			seg.Action = engine.PursuitAction(l.Year(), "trade", "study")
+			log = append(log, seg.Action)
 		}
 		seg.Choice = d.Choices[0].ID
 		res, err := l.Choose(seg.Choice)
@@ -64,7 +75,7 @@ func play(t *testing.T, c *content.Bundle, seed uint64, birth engine.Birth) ([]s
 // A sample Life runs birth → years with events → decision card → death.
 func TestSampleLifeRunsToDeath(t *testing.T) {
 	c := loadSample(t)
-	segs, log, _ := play(t, c, 7, engine.Birth{Year: 1900, Territory: "uk"})
+	segs, log, _ := play(t, c, 7, engine.Birth{Year: 1900, Territory: "uk"}, 0)
 
 	if len(log) == 0 {
 		t.Fatal("the sample Life must hit at least one decision card")
@@ -99,11 +110,12 @@ func TestSampleLifeRunsToDeath(t *testing.T) {
 	}
 }
 
-// Same seed + choice log + content version → event sequence identical to the golden file.
+// Same seed + action log (choices and a Pursuit change) + content version → event sequence
+// identical to the golden file.
 func TestGoldenReplay(t *testing.T) {
 	c := loadSample(t)
 	const seed, birth = 7, 1900
-	segs, log, origin := play(t, c, seed, engine.Birth{Year: birth, Territory: "uk"})
+	segs, log, origin := play(t, c, seed, engine.Birth{Year: birth, Territory: "uk"}, 16)
 
 	// Replaying the log must reproduce the original final segment (how the server rebuilds a Life).
 	l, err := engine.Replay(c, seed, engine.Birth{Year: origin.Year, Territory: origin.Territory}, log)
@@ -116,7 +128,7 @@ func TestGoldenReplay(t *testing.T) {
 
 	got, err := json.MarshalIndent(map[string]any{
 		"seed": seed, "birth_year": birth, "origin": origin, "content_version": c.Version,
-		"choices": log, "segments": segs,
+		"actions": log, "segments": segs,
 	}, "", " ")
 	if err != nil {
 		t.Fatal(err)

@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file cestlavie/v1/life.proto.
  */
 export const file_cestlavie_v1_life: GenFile = /*@__PURE__*/
-  fileDesc("ChdjZXN0bGF2aWUvdjEvbGlmZS5wcm90bxIMY2VzdGxhdmllLnYxIlAKBVN0YXRzEg4KBmhlYWx0aBgBIAEoBRIRCgloYXBwaW5lc3MYAiABKAUSEQoJcmVsYXRpb25zGAMgASgFEhEKCWtub3dsZWRnZRgEIAEoBSIlCgZFZmZlY3QSDAoEc3RhdBgBIAEoCRINCgVkZWx0YRgCIAEoBSJdCgVFbnRyeRIQCghldmVudF9pZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIMCgR0ZXh0GAMgASgJEiUKB2VmZmVjdHMYBCADKAsyFC5jZXN0bGF2aWUudjEuRWZmZWN0IikKDENob2ljZU9wdGlvbhIKCgJpZBgBIAEoCRINCgVsYWJlbBgCIAEoCSJmCghEZWNpc2lvbhIQCghldmVudF9pZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIMCgR0ZXh0GAMgASgJEisKB2Nob2ljZXMYBCADKAsyGi5jZXN0bGF2aWUudjEuQ2hvaWNlT3B0aW9uIqMBCgRZZWFyEgwKBHllYXIYASABKAUSCwoDYWdlGAIgASgFEiQKB2VudHJpZXMYAyADKAsyEy5jZXN0bGF2aWUudjEuRW50cnkSKAoIZGVjaXNpb24YBCABKAsyFi5jZXN0bGF2aWUudjEuRGVjaXNpb24SDAoEZGllZBgFIAEoCBIiCgVzdGF0cxgGIAEoCzITLmNlc3RsYXZpZS52MS5TdGF0cyK9AgoITGlmZVZpZXcSDwoHbGlmZV9pZBgBIAEoCRISCgpiaXJ0aF95ZWFyGAIgASgFEgwKBHllYXIYAyABKAUSCwoDYWdlGAQgASgFEiIKBXN0YXRzGAUgASgLMhMuY2VzdGxhdmllLnYxLlN0YXRzEigKBnN0YXR1cxgGIAEoDjIYLmNlc3RsYXZpZS52MS5MaWZlU3RhdHVzEhMKC2RlY2lzaW9uX25vGAcgASgFEhcKD2NvbnRlbnRfdmVyc2lvbhgIIAEoCRIRCgl0ZXJyaXRvcnkYCSABKAkSFgoOdGVycml0b3J5X25hbWUYCiABKAkSEwoLcG9saXR5X25hbWUYCyABKAkSEAoIc3RhbmRpbmcYDCABKAkSDQoFZmFpdGgYDSABKAkSFAoMaW5jb21lX2ZpZnRoGA4gASgFIhgKFkNyZWF0ZUd1ZXN0U291bFJlcXVlc3QiOQoXQ3JlYXRlR3Vlc3RTb3VsUmVzcG9uc2USDwoHc291bF9pZBgBIAEoCRINCgV0b2tlbhgCIAEoCSI5ChBTdGFydExpZmVSZXF1ZXN0EhIKCmJpcnRoX3llYXIYASABKAUSEQoJdGVycml0b3J5GAIgASgJIjkKEVN0YXJ0TGlmZVJlc3BvbnNlEiQKBGxpZmUYASABKAsyFi5jZXN0bGF2aWUudjEuTGlmZVZpZXciIQoOR2V0TGlmZVJlcXVlc3QSDwoHbGlmZV9pZBgBIAEoCSI3Cg9HZXRMaWZlUmVzcG9uc2USJAoEbGlmZRgBIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldyIhCg5BZHZhbmNlUmVxdWVzdBIPCgdsaWZlX2lkGAEgASgJIloKD0FkdmFuY2VSZXNwb25zZRIhCgV5ZWFycxgBIAMoCzISLmNlc3RsYXZpZS52MS5ZZWFyEiQKBGxpZmUYAiABKAsyFi5jZXN0bGF2aWUudjEuTGlmZVZpZXciSAoNQ2hvb3NlUmVxdWVzdBIPCgdsaWZlX2lkGAEgASgJEhMKC2RlY2lzaW9uX25vGAIgASgFEhEKCWNob2ljZV9pZBgDIAEoCSJcCg5DaG9vc2VSZXNwb25zZRIkCgdvdXRjb21lGAEgAygLMhMuY2VzdGxhdmllLnYxLkVudHJ5EiQKBGxpZmUYAiABKAsyFi5jZXN0bGF2aWUudjEuTGlmZVZpZXcqWAoKTGlmZVN0YXR1cxIbChdMSUZFX1NUQVRVU19VTlNQRUNJRklFRBAAEhcKE0xJRkVfU1RBVFVTX1JVTk5JTkcQARIUChBMSUZFX1NUQVRVU19ERUFEEAIykAMKC0xpZmVTZXJ2aWNlEl4KD0NyZWF0ZUd1ZXN0U291bBIkLmNlc3RsYXZpZS52MS5DcmVhdGVHdWVzdFNvdWxSZXF1ZXN0GiUuY2VzdGxhdmllLnYxLkNyZWF0ZUd1ZXN0U291bFJlc3BvbnNlEkwKCVN0YXJ0TGlmZRIeLmNlc3RsYXZpZS52MS5TdGFydExpZmVSZXF1ZXN0Gh8uY2VzdGxhdmllLnYxLlN0YXJ0TGlmZVJlc3BvbnNlEkYKB0dldExpZmUSHC5jZXN0bGF2aWUudjEuR2V0TGlmZVJlcXVlc3QaHS5jZXN0bGF2aWUudjEuR2V0TGlmZVJlc3BvbnNlEkYKB0FkdmFuY2USHC5jZXN0bGF2aWUudjEuQWR2YW5jZVJlcXVlc3QaHS5jZXN0bGF2aWUudjEuQWR2YW5jZVJlc3BvbnNlEkMKBkNob29zZRIbLmNlc3RsYXZpZS52MS5DaG9vc2VSZXF1ZXN0GhwuY2VzdGxhdmllLnYxLkNob29zZVJlc3BvbnNlQi9aLWNlc3RsYXZpZS9zZXJ2ZXIvZ2VuL2Nlc3RsYXZpZS92MTtjZXN0bGF2aWV2MWIGcHJvdG8z");
+  fileDesc("ChdjZXN0bGF2aWUvdjEvbGlmZS5wcm90bxIMY2VzdGxhdmllLnYxIqEBCgVTdGF0cxIOCgZoZWFsdGgYASABKAUSEQoJaGFwcGluZXNzGAIgASgFEhEKCXJlbGF0aW9ucxgDIAEoBRIRCglrbm93bGVkZ2UYBCABKAUSDgoGd2VhbHRoGAUgASgFEg0KBXBvd2VyGAYgASgFEg4KBnJlbm93bhgHIAEoBRIMCgRoZWF0GAggASgFEhIKCnVuZGVyd29ybGQYCSABKAUiJQoGRWZmZWN0EgwKBHN0YXQYASABKAkSDQoFZGVsdGEYAiABKAUicgoFRW50cnkSEAoIZXZlbnRfaWQYASABKAkSDQoFdGl0bGUYAiABKAkSDAoEdGV4dBgDIAEoCRIlCgdlZmZlY3RzGAQgAygLMhQuY2VzdGxhdmllLnYxLkVmZmVjdBITCgtleHBsYW5hdGlvbhgFIAEoCSI3CgxDaG9pY2VPcHRpb24SCgoCaWQYASABKAkSDQoFbGFiZWwYAiABKAkSDAoEcmlzaxgDIAEoCSJmCghEZWNpc2lvbhIQCghldmVudF9pZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIMCgR0ZXh0GAMgASgJEisKB2Nob2ljZXMYBCADKAsyGi5jZXN0bGF2aWUudjEuQ2hvaWNlT3B0aW9uInEKBkZpZ3VyZRIKCgJpZBgBIAEoBRIMCgRuYW1lGAIgASgJEgwKBHJvbGUYAyABKAkSCwoDYWdlGAQgASgFEg0KBWFsaXZlGAUgASgIEhIKCmF0dGFjaG1lbnQYBiABKAUSDwoHbG95YWx0eRgHIAEoBSJcCgtQdXJzdWl0SW5mbxIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEg8KB21pbl9hZ2UYAyABKAUSDwoHbWF4X2FnZRgEIAEoBRIRCglhdmFpbGFibGUYBSABKAgiQQoERGVlZBIMCgR5ZWFyGAEgASgFEgsKA2FnZRgCIAEoBRIMCgRraW5kGAMgASgJEhAKCGV2ZW50X2lkGAQgASgJIncKBkxlZ2FjeRIOCgZ3ZWFsdGgYASABKAUSDQoFcG93ZXIYAiABKAUSEQoJbG9uZ2V2aXR5GAMgASgFEhEKCWhhcHBpbmVzcxgEIAEoBRIPCgdsaW5lYWdlGAUgASgFEhcKD2hpc3RvcmljYWxfbWFyaxgGIAEoBSKpAgoEWWVhchIMCgR5ZWFyGAEgASgFEgsKA2FnZRgCIAEoBRIkCgdlbnRyaWVzGAMgAygLMhMuY2VzdGxhdmllLnYxLkVudHJ5EigKCGRlY2lzaW9uGAQgASgLMhYuY2VzdGxhdmllLnYxLkRlY2lzaW9uEgwKBGRpZWQYBSABKAgSIgoFc3RhdHMYBiABKAsyEy5jZXN0bGF2aWUudjEuU3RhdHMSLgoGc2tpbGxzGAcgAygLMh4uY2VzdGxhdmllLnYxLlllYXIuU2tpbGxzRW50cnkSJQoHZmlndXJlcxgIIAMoCzIULmNlc3RsYXZpZS52MS5GaWd1cmUaLQoLU2tpbGxzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgFOgI4ASLuBAoITGlmZVZpZXcSDwoHbGlmZV9pZBgBIAEoCRISCgpiaXJ0aF95ZWFyGAIgASgFEgwKBHllYXIYAyABKAUSCwoDYWdlGAQgASgFEiIKBXN0YXRzGAUgASgLMhMuY2VzdGxhdmllLnYxLlN0YXRzEigKBnN0YXR1cxgGIAEoDjIYLmNlc3RsYXZpZS52MS5MaWZlU3RhdHVzEhMKC2RlY2lzaW9uX25vGAcgASgFEhcKD2NvbnRlbnRfdmVyc2lvbhgIIAEoCRIRCgl0ZXJyaXRvcnkYCSABKAkSFgoOdGVycml0b3J5X25hbWUYCiABKAkSEwoLcG9saXR5X25hbWUYCyABKAkSEAoIc3RhbmRpbmcYDCABKAkSDQoFZmFpdGgYDSABKAkSFAoMaW5jb21lX2ZpZnRoGA4gASgFEjIKBnNraWxscxgPIAMoCzIiLmNlc3RsYXZpZS52MS5MaWZlVmlldy5Ta2lsbHNFbnRyeRIUCgxwdXJzdWl0X21haW4YECABKAkSGQoRcHVyc3VpdF9zZWNvbmRhcnkYESABKAkSKwoIcHVyc3VpdHMYEiADKAsyGS5jZXN0bGF2aWUudjEuUHVyc3VpdEluZm8SJQoHZmlndXJlcxgTIAMoCzIULmNlc3RsYXZpZS52MS5GaWd1cmUSIQoFZGVlZHMYFCADKAsyEi5jZXN0bGF2aWUudjEuRGVlZBIkCgZsZWdhY3kYFSABKAsyFC5jZXN0bGF2aWUudjEuTGVnYWN5Gi0KC1NraWxsc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoBToCOAEiGAoWQ3JlYXRlR3Vlc3RTb3VsUmVxdWVzdCI5ChdDcmVhdGVHdWVzdFNvdWxSZXNwb25zZRIPCgdzb3VsX2lkGAEgASgJEg0KBXRva2VuGAIgASgJIjkKEFN0YXJ0TGlmZVJlcXVlc3QSEgoKYmlydGhfeWVhchgBIAEoBRIRCgl0ZXJyaXRvcnkYAiABKAkiOQoRU3RhcnRMaWZlUmVzcG9uc2USJAoEbGlmZRgBIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldyIhCg5HZXRMaWZlUmVxdWVzdBIPCgdsaWZlX2lkGAEgASgJIjcKD0dldExpZmVSZXNwb25zZRIkCgRsaWZlGAEgASgLMhYuY2VzdGxhdmllLnYxLkxpZmVWaWV3IiEKDkFkdmFuY2VSZXF1ZXN0Eg8KB2xpZmVfaWQYASABKAkiWgoPQWR2YW5jZVJlc3BvbnNlEiEKBXllYXJzGAEgAygLMhIuY2VzdGxhdmllLnYxLlllYXISJAoEbGlmZRgCIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldyJICg1DaG9vc2VSZXF1ZXN0Eg8KB2xpZmVfaWQYASABKAkSEwoLZGVjaXNpb25fbm8YAiABKAUSEQoJY2hvaWNlX2lkGAMgASgJIlwKDkNob29zZVJlc3BvbnNlEiQKB291dGNvbWUYASADKAsyEy5jZXN0bGF2aWUudjEuRW50cnkSJAoEbGlmZRgCIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldyJrChFTZXRQdXJzdWl0UmVxdWVzdBIPCgdsaWZlX2lkGAEgASgJEhMKC2RlY2lzaW9uX25vGAIgASgFEg8KB2F0X3llYXIYAyABKAUSDAoEbWFpbhgEIAEoCRIRCglzZWNvbmRhcnkYBSABKAkiXQoSU2V0UHVyc3VpdFJlc3BvbnNlEiEKBXllYXJzGAEgAygLMhIuY2VzdGxhdmllLnYxLlllYXISJAoEbGlmZRgCIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldypYCgpMaWZlU3RhdHVzEhsKF0xJRkVfU1RBVFVTX1VOU1BFQ0lGSUVEEAASFwoTTElGRV9TVEFUVVNfUlVOTklORxABEhQKEExJRkVfU1RBVFVTX0RFQUQQAjLhAwoLTGlmZVNlcnZpY2USXgoPQ3JlYXRlR3Vlc3RTb3VsEiQuY2VzdGxhdmllLnYxLkNyZWF0ZUd1ZXN0U291bFJlcXVlc3QaJS5jZXN0bGF2aWUudjEuQ3JlYXRlR3Vlc3RTb3VsUmVzcG9uc2USTAoJU3RhcnRMaWZlEh4uY2VzdGxhdmllLnYxLlN0YXJ0TGlmZVJlcXVlc3QaHy5jZXN0bGF2aWUudjEuU3RhcnRMaWZlUmVzcG9uc2USRgoHR2V0TGlmZRIcLmNlc3RsYXZpZS52MS5HZXRMaWZlUmVxdWVzdBodLmNlc3RsYXZpZS52MS5HZXRMaWZlUmVzcG9uc2USRgoHQWR2YW5jZRIcLmNlc3RsYXZpZS52MS5BZHZhbmNlUmVxdWVzdBodLmNlc3RsYXZpZS52MS5BZHZhbmNlUmVzcG9uc2USQwoGQ2hvb3NlEhsuY2VzdGxhdmllLnYxLkNob29zZVJlcXVlc3QaHC5jZXN0bGF2aWUudjEuQ2hvb3NlUmVzcG9uc2USTwoKU2V0UHVyc3VpdBIfLmNlc3RsYXZpZS52MS5TZXRQdXJzdWl0UmVxdWVzdBogLmNlc3RsYXZpZS52MS5TZXRQdXJzdWl0UmVzcG9uc2VCL1otY2VzdGxhdmllL3NlcnZlci9nZW4vY2VzdGxhdmllL3YxO2Nlc3RsYXZpZXYxYgZwcm90bzM");
 
 /**
  * @generated from message cestlavie.v1.Stats
@@ -35,6 +35,37 @@ export type Stats = Message<"cestlavie.v1.Stats"> & {
    * @generated from field: int32 knowledge = 4;
    */
   knowledge: number;
+
+  /**
+   * era-adjusted: relative to the society of the Territory and year
+   *
+   * @generated from field: int32 wealth = 5;
+   */
+  wealth: number;
+
+  /**
+   * @generated from field: int32 power = 6;
+   */
+  power: number;
+
+  /**
+   * can be negative: infamy is negative fame
+   *
+   * @generated from field: int32 renown = 7;
+   */
+  renown: number;
+
+  /**
+   * cools down over time
+   *
+   * @generated from field: int32 heat = 8;
+   */
+  heat: number;
+
+  /**
+   * @generated from field: int32 underworld = 9;
+   */
+  underworld: number;
 };
 
 /**
@@ -49,6 +80,8 @@ export const StatsSchema: GenMessage<Stats> = /*@__PURE__*/
  */
 export type Effect = Message<"cestlavie.v1.Effect"> & {
   /**
+   * a stat or a Skill id
+   *
    * @generated from field: string stat = 1;
    */
   stat: string;
@@ -89,6 +122,13 @@ export type Entry = Message<"cestlavie.v1.Entry"> & {
    * @generated from field: repeated cestlavie.v1.Effect effects = 4;
    */
   effects: Effect[];
+
+  /**
+   * One line saying why the roll went this way (e.g. "Vì Heat đang cao; …"). Never carries numbers.
+   *
+   * @generated from field: string explanation = 5;
+   */
+  explanation: string;
 };
 
 /**
@@ -111,6 +151,13 @@ export type ChoiceOption = Message<"cestlavie.v1.ChoiceOption"> & {
    * @generated from field: string label = 2;
    */
   label: string;
+
+  /**
+   * Qualitative risk: "low" | "medium" | "high" | "reckless". Exact odds are never sent.
+   *
+   * @generated from field: string risk = 3;
+   */
+  risk: string;
 };
 
 /**
@@ -153,6 +200,176 @@ export const DecisionSchema: GenMessage<Decision> = /*@__PURE__*/
   messageDesc(file_cestlavie_v1_life, 4);
 
 /**
+ * A persistent person of a Life.
+ *
+ * @generated from message cestlavie.v1.Figure
+ */
+export type Figure = Message<"cestlavie.v1.Figure"> & {
+  /**
+   * @generated from field: int32 id = 1;
+   */
+  id: number;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * mother | father | sibling | spouse | child | friend | enemy | accomplice | patron
+   *
+   * @generated from field: string role = 3;
+   */
+  role: string;
+
+  /**
+   * @generated from field: int32 age = 4;
+   */
+  age: number;
+
+  /**
+   * @generated from field: bool alive = 5;
+   */
+  alive: boolean;
+
+  /**
+   * @generated from field: int32 attachment = 6;
+   */
+  attachment: number;
+
+  /**
+   * @generated from field: int32 loyalty = 7;
+   */
+  loyalty: number;
+};
+
+/**
+ * Describes the message cestlavie.v1.Figure.
+ * Use `create(FigureSchema)` to create a new message.
+ */
+export const FigureSchema: GenMessage<Figure> = /*@__PURE__*/
+  messageDesc(file_cestlavie_v1_life, 5);
+
+/**
+ * @generated from message cestlavie.v1.PursuitInfo
+ */
+export type PursuitInfo = Message<"cestlavie.v1.PursuitInfo"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: int32 min_age = 3;
+   */
+  minAge: number;
+
+  /**
+   * @generated from field: int32 max_age = 4;
+   */
+  maxAge: number;
+
+  /**
+   * for the Life as it stands (age, Birth Standing, era, Territory)
+   *
+   * @generated from field: bool available = 5;
+   */
+  available: boolean;
+};
+
+/**
+ * Describes the message cestlavie.v1.PursuitInfo.
+ * Use `create(PursuitInfoSchema)` to create a new message.
+ */
+export const PursuitInfoSchema: GenMessage<PursuitInfo> = /*@__PURE__*/
+  messageDesc(file_cestlavie_v1_life, 6);
+
+/**
+ * Something the Life did, recorded neutrally for the Faith to interpret at Judgment.
+ *
+ * @generated from message cestlavie.v1.Deed
+ */
+export type Deed = Message<"cestlavie.v1.Deed"> & {
+  /**
+   * @generated from field: int32 year = 1;
+   */
+  year: number;
+
+  /**
+   * @generated from field: int32 age = 2;
+   */
+  age: number;
+
+  /**
+   * @generated from field: string kind = 3;
+   */
+  kind: string;
+
+  /**
+   * @generated from field: string event_id = 4;
+   */
+  eventId: string;
+};
+
+/**
+ * Describes the message cestlavie.v1.Deed.
+ * Use `create(DeedSchema)` to create a new message.
+ */
+export const DeedSchema: GenMessage<Deed> = /*@__PURE__*/
+  messageDesc(file_cestlavie_v1_life, 7);
+
+/**
+ * What a Life leaves behind: six axes, each 0–100, and no total score.
+ *
+ * @generated from message cestlavie.v1.Legacy
+ */
+export type Legacy = Message<"cestlavie.v1.Legacy"> & {
+  /**
+   * @generated from field: int32 wealth = 1;
+   */
+  wealth: number;
+
+  /**
+   * @generated from field: int32 power = 2;
+   */
+  power: number;
+
+  /**
+   * @generated from field: int32 longevity = 3;
+   */
+  longevity: number;
+
+  /**
+   * @generated from field: int32 happiness = 4;
+   */
+  happiness: number;
+
+  /**
+   * @generated from field: int32 lineage = 5;
+   */
+  lineage: number;
+
+  /**
+   * infamy counts exactly like fame
+   *
+   * @generated from field: int32 historical_mark = 6;
+   */
+  historicalMark: number;
+};
+
+/**
+ * Describes the message cestlavie.v1.Legacy.
+ * Use `create(LegacySchema)` to create a new message.
+ */
+export const LegacySchema: GenMessage<Legacy> = /*@__PURE__*/
+  messageDesc(file_cestlavie_v1_life, 8);
+
+/**
  * @generated from message cestlavie.v1.Year
  */
 export type Year = Message<"cestlavie.v1.Year"> & {
@@ -187,6 +404,21 @@ export type Year = Message<"cestlavie.v1.Year"> & {
    * @generated from field: cestlavie.v1.Stats stats = 6;
    */
   stats?: Stats | undefined;
+
+  /**
+   * Skill id → 0–100, same moment as stats
+   *
+   * @generated from field: map<string, int32> skills = 7;
+   */
+  skills: { [key: string]: number };
+
+  /**
+   * The roster of Figures, only in years where it changed structurally (a death, a betrayal,
+   * someone new). Ages are as of this year; the client adds the years that have passed since.
+   *
+   * @generated from field: repeated cestlavie.v1.Figure figures = 8;
+   */
+  figures: Figure[];
 };
 
 /**
@@ -194,10 +426,10 @@ export type Year = Message<"cestlavie.v1.Year"> & {
  * Use `create(YearSchema)` to create a new message.
  */
 export const YearSchema: GenMessage<Year> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 5);
+  messageDesc(file_cestlavie_v1_life, 9);
 
 /**
- * LifeView is a snapshot of the Life after the most recent choice.
+ * LifeView is a snapshot of the Life after the most recent action.
  *
  * @generated from message cestlavie.v1.LifeView
  */
@@ -233,7 +465,8 @@ export type LifeView = Message<"cestlavie.v1.LifeView"> & {
   status: LifeStatus;
 
   /**
-   * Number of choices made so far; send it back in ChooseRequest to block duplicate/stale choices.
+   * Number of actions logged so far (choices and Pursuit changes); send it back in
+   * ChooseRequest and SetPursuitRequest to block duplicate/stale writes.
    *
    * @generated from field: int32 decision_no = 7;
    */
@@ -287,6 +520,45 @@ export type LifeView = Message<"cestlavie.v1.LifeView"> & {
    * @generated from field: int32 income_fifth = 14;
    */
   incomeFifth: number;
+
+  /**
+   * @generated from field: map<string, int32> skills = 15;
+   */
+  skills: { [key: string]: number };
+
+  /**
+   * @generated from field: string pursuit_main = 16;
+   */
+  pursuitMain: string;
+
+  /**
+   * empty if none
+   *
+   * @generated from field: string pursuit_secondary = 17;
+   */
+  pursuitSecondary: string;
+
+  /**
+   * @generated from field: repeated cestlavie.v1.PursuitInfo pursuits = 18;
+   */
+  pursuits: PursuitInfo[];
+
+  /**
+   * @generated from field: repeated cestlavie.v1.Figure figures = 19;
+   */
+  figures: Figure[];
+
+  /**
+   * @generated from field: repeated cestlavie.v1.Deed deeds = 20;
+   */
+  deeds: Deed[];
+
+  /**
+   * set once the Life is dead
+   *
+   * @generated from field: cestlavie.v1.Legacy legacy = 21;
+   */
+  legacy?: Legacy | undefined;
 };
 
 /**
@@ -294,7 +566,7 @@ export type LifeView = Message<"cestlavie.v1.LifeView"> & {
  * Use `create(LifeViewSchema)` to create a new message.
  */
 export const LifeViewSchema: GenMessage<LifeView> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 6);
+  messageDesc(file_cestlavie_v1_life, 10);
 
 /**
  * @generated from message cestlavie.v1.CreateGuestSoulRequest
@@ -307,7 +579,7 @@ export type CreateGuestSoulRequest = Message<"cestlavie.v1.CreateGuestSoulReques
  * Use `create(CreateGuestSoulRequestSchema)` to create a new message.
  */
 export const CreateGuestSoulRequestSchema: GenMessage<CreateGuestSoulRequest> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 7);
+  messageDesc(file_cestlavie_v1_life, 11);
 
 /**
  * @generated from message cestlavie.v1.CreateGuestSoulResponse
@@ -329,7 +601,7 @@ export type CreateGuestSoulResponse = Message<"cestlavie.v1.CreateGuestSoulRespo
  * Use `create(CreateGuestSoulResponseSchema)` to create a new message.
  */
 export const CreateGuestSoulResponseSchema: GenMessage<CreateGuestSoulResponse> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 8);
+  messageDesc(file_cestlavie_v1_life, 12);
 
 /**
  * @generated from message cestlavie.v1.StartLifeRequest
@@ -355,7 +627,7 @@ export type StartLifeRequest = Message<"cestlavie.v1.StartLifeRequest"> & {
  * Use `create(StartLifeRequestSchema)` to create a new message.
  */
 export const StartLifeRequestSchema: GenMessage<StartLifeRequest> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 9);
+  messageDesc(file_cestlavie_v1_life, 13);
 
 /**
  * @generated from message cestlavie.v1.StartLifeResponse
@@ -372,7 +644,7 @@ export type StartLifeResponse = Message<"cestlavie.v1.StartLifeResponse"> & {
  * Use `create(StartLifeResponseSchema)` to create a new message.
  */
 export const StartLifeResponseSchema: GenMessage<StartLifeResponse> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 10);
+  messageDesc(file_cestlavie_v1_life, 14);
 
 /**
  * @generated from message cestlavie.v1.GetLifeRequest
@@ -389,7 +661,7 @@ export type GetLifeRequest = Message<"cestlavie.v1.GetLifeRequest"> & {
  * Use `create(GetLifeRequestSchema)` to create a new message.
  */
 export const GetLifeRequestSchema: GenMessage<GetLifeRequest> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 11);
+  messageDesc(file_cestlavie_v1_life, 15);
 
 /**
  * @generated from message cestlavie.v1.GetLifeResponse
@@ -406,7 +678,7 @@ export type GetLifeResponse = Message<"cestlavie.v1.GetLifeResponse"> & {
  * Use `create(GetLifeResponseSchema)` to create a new message.
  */
 export const GetLifeResponseSchema: GenMessage<GetLifeResponse> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 12);
+  messageDesc(file_cestlavie_v1_life, 16);
 
 /**
  * @generated from message cestlavie.v1.AdvanceRequest
@@ -423,7 +695,7 @@ export type AdvanceRequest = Message<"cestlavie.v1.AdvanceRequest"> & {
  * Use `create(AdvanceRequestSchema)` to create a new message.
  */
 export const AdvanceRequestSchema: GenMessage<AdvanceRequest> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 13);
+  messageDesc(file_cestlavie_v1_life, 17);
 
 /**
  * @generated from message cestlavie.v1.AdvanceResponse
@@ -445,7 +717,7 @@ export type AdvanceResponse = Message<"cestlavie.v1.AdvanceResponse"> & {
  * Use `create(AdvanceResponseSchema)` to create a new message.
  */
 export const AdvanceResponseSchema: GenMessage<AdvanceResponse> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 14);
+  messageDesc(file_cestlavie_v1_life, 18);
 
 /**
  * @generated from message cestlavie.v1.ChooseRequest
@@ -472,7 +744,7 @@ export type ChooseRequest = Message<"cestlavie.v1.ChooseRequest"> & {
  * Use `create(ChooseRequestSchema)` to create a new message.
  */
 export const ChooseRequestSchema: GenMessage<ChooseRequest> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 15);
+  messageDesc(file_cestlavie_v1_life, 19);
 
 /**
  * @generated from message cestlavie.v1.ChooseResponse
@@ -494,7 +766,70 @@ export type ChooseResponse = Message<"cestlavie.v1.ChooseResponse"> & {
  * Use `create(ChooseResponseSchema)` to create a new message.
  */
 export const ChooseResponseSchema: GenMessage<ChooseResponse> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 16);
+  messageDesc(file_cestlavie_v1_life, 20);
+
+/**
+ * @generated from message cestlavie.v1.SetPursuitRequest
+ */
+export type SetPursuitRequest = Message<"cestlavie.v1.SetPursuitRequest"> & {
+  /**
+   * @generated from field: string life_id = 1;
+   */
+  lifeId: string;
+
+  /**
+   * @generated from field: int32 decision_no = 2;
+   */
+  decisionNo: number;
+
+  /**
+   * the last year the client displayed
+   *
+   * @generated from field: int32 at_year = 3;
+   */
+  atYear: number;
+
+  /**
+   * @generated from field: string main = 4;
+   */
+  main: string;
+
+  /**
+   * empty = none
+   *
+   * @generated from field: string secondary = 5;
+   */
+  secondary: string;
+};
+
+/**
+ * Describes the message cestlavie.v1.SetPursuitRequest.
+ * Use `create(SetPursuitRequestSchema)` to create a new message.
+ */
+export const SetPursuitRequestSchema: GenMessage<SetPursuitRequest> = /*@__PURE__*/
+  messageDesc(file_cestlavie_v1_life, 21);
+
+/**
+ * @generated from message cestlavie.v1.SetPursuitResponse
+ */
+export type SetPursuitResponse = Message<"cestlavie.v1.SetPursuitResponse"> & {
+  /**
+   * @generated from field: repeated cestlavie.v1.Year years = 1;
+   */
+  years: Year[];
+
+  /**
+   * @generated from field: cestlavie.v1.LifeView life = 2;
+   */
+  life?: LifeView | undefined;
+};
+
+/**
+ * Describes the message cestlavie.v1.SetPursuitResponse.
+ * Use `create(SetPursuitResponseSchema)` to create a new message.
+ */
+export const SetPursuitResponseSchema: GenMessage<SetPursuitResponse> = /*@__PURE__*/
+  messageDesc(file_cestlavie_v1_life, 22);
 
 /**
  * @generated from enum cestlavie.v1.LifeStatus
@@ -523,7 +858,7 @@ export const LifeStatusSchema: GenEnum<LifeStatus> = /*@__PURE__*/
   enumDesc(file_cestlavie_v1_life, 0);
 
 /**
- * LifeService: create a guest Soul, start a Life, advance, choose.
+ * LifeService: create a guest Soul, start a Life, advance, choose, change Pursuit.
  * Every RPC except CreateGuestSoul needs the header `Authorization: Bearer <token>`.
  *
  * @generated from service cestlavie.v1.LifeService
@@ -572,6 +907,19 @@ export const LifeService: GenService<{
     methodKind: "unary";
     input: typeof ChooseRequestSchema;
     output: typeof ChooseResponseSchema;
+  },
+  /**
+   * SetPursuit changes the main and secondary Pursuit while the clock runs. The Life is
+   * simulated through at_year (the last year the client displayed) and the change applies from
+   * the next year; the response carries the re-simulated years after at_year, which replace
+   * whatever the client had queued. An unavailable Pursuit is rejected (INVALID_ARGUMENT).
+   *
+   * @generated from rpc cestlavie.v1.LifeService.SetPursuit
+   */
+  setPursuit: {
+    methodKind: "unary";
+    input: typeof SetPursuitRequestSchema;
+    output: typeof SetPursuitResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_cestlavie_v1_life, 0);
