@@ -94,6 +94,13 @@ func PrintAfterlife(w io.Writer, r balance.AfterlifeReport) {
 		}
 		fmt.Fprintf(w, "  %-20s %5d / %5d  year %d\n", k, l.Entered, l.Top, top)
 	}
+	if len(r.Standings) > 0 {
+		fmt.Fprintf(w, "-- After death, dark against bright Lives (mean share of the Role ladder climbed; Souls of each kind):\n")
+		for _, k := range sortedKeys(r.Standings) {
+			s := r.Standings[k]
+			fmt.Fprintf(w, "  %-14s dark %.2f (%d)  bright %.2f (%d)  ratio %.2f\n", k, s.Dark, s.DarkN, s.Bright, s.BrightN, s.Ratio())
+		}
+	}
 	fmt.Fprintf(w, "-- Realms sought (tried / reached):\n")
 	for _, k := range sortedKeys(r.Targets) {
 		t := r.Targets[k]

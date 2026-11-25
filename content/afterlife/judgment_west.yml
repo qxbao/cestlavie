@@ -1,0 +1,128 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# Judgment rules of Christianity, Islam and the Norse (phase 4b-2). Rules read the neutral Deed log and Devotion
+# (ADR 0002); the first rule that holds decides the Realm and the last one has no condition. Source note:
+# docs/game-design.md (Realms of the first Cosmologies).
+#
+# Christianity is judged per denomination (the `branch` of the Life, from the Territory's shares in world.yml):
+# the Catholic rules end in Purgatory, the Orthodox rules lead through the aerial toll-houses, and the rules
+# with no `branches` (Protestants, and any denomination with no rules of its own) go straight to Heaven or Hell.
+# A child who died unbaptized goes to Limbo in every denomination. Devotion stands for repentance and confession:
+# the Catholic rule for the repentant leads to Purgatory, not to Hell. Hell is never final (ADR 0002).
+#
+# Norse Judgment is for a Life that took up the Ásatrú Faith by a Conversion: violence is no sin there.
+judgment:
+  # Catholics: Heaven for the saintly, Purgatory for most, and Hell only for the sins that were never repented.
+  - cosmology: christianity
+    faiths: [christian]
+    branches: [catholic]
+    rules:
+      - when: "age < 7 && deeds.baptism == 0"
+        realm: limbo
+        text: Bạn ra đi khi còn bé, và chưa kịp chịu phép rửa. Không có lỗi nào được ghi vào sổ của bạn, nhưng cửa Thiên Đàng cũng chưa mở. Bạn được đưa đến Lâm Bô, nơi các hồn trẻ chờ nhau.
+      - when: "age < 14"
+        realm: paradise
+        text: Bạn đi sớm, khi chưa đủ lớn để mắc tội nặng. Các thiên thần đón bạn lên Thiên Đàng.
+      - when: "deeds.violence >= 4 && deeds.violence >= deeds.fraud && devotion < 30"
+        realm: circle_7
+        text: Bạn chưa từng thật sự ăn năn về máu đã đổ. Bạn bị đưa xuống bờ sông đỏ, và tội của bạn đã được gọi tên.
+      - when: "deeds.fraud >= 4 && devotion < 30"
+        realm: circle_8
+        text: Những lời dối trá của bạn chất thành một cuốn sổ dài. Bạn bị dẫn xuống các hố tối, nơi mỗi kiểu lừa lọc có chỗ riêng của nó.
+      - when: "deeds.theft + deeds.bribery >= 5 && devotion < 30"
+        realm: circle_4
+        text: Bạn đã gom của người khác mà không hề thấy nặng lòng. Bạn rơi vào vòng của những kẻ đẩy đá, cùng đám người cũng từng tham như bạn.
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 9 && devotion < 30"
+        realm: circle_9
+        text: Bạn đã phản bội quá nhiều người, và chưa một lần quay đầu. Bạn bị đưa xuống đáy vực, nơi băng phủ trắng một hồ im lặng.
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 3 && devotion < 30"
+        realm: circle_5
+        text: Bạn mang theo những điều chưa xưng ra. Cơn giận và hối tiếc đẩy bạn về đầm nước đen của Styx.
+      - when: "devotion < 15 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 1"
+        realm: circle_6
+        text: Bạn từng quay lưng với đức tin và không mấy khi nhìn lại. Bạn tỉnh dậy giữa những nấm mộ mở nắp.
+      - when: "devotion >= 75 && deeds.charity + deeds.devotion + deeds.service >= 4 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud <= 1"
+        realm: paradise
+        text: Đời bạn có nhiều việc lành, và bạn đã xưng tội trước khi nhắm mắt. Cửa Thiên Đàng mở ra trước mặt bạn.
+      - realm: purgatory
+        text: Bạn có đức tin nhưng cũng có những lỗi chưa chuộc. Bạn được đưa vào Luyện Ngục, nơi lửa không hành hạ mà làm sạch.
+  # The Orthodox: the soul passes the aerial toll-houses, one sin to each; only the unbaptized child is held back.
+  - cosmology: christianity
+    faiths: [christian]
+    branches: [orthodox]
+    rules:
+      - when: "age < 7 && deeds.baptism == 0"
+        realm: limbo
+        text: Bạn ra đi khi còn bé, và chưa kịp chịu phép rửa. Các thiên thần không có gì để đọc trong sổ của bạn, nên bạn được đưa đến Lâm Bô, nơi các hồn trẻ chờ nhau.
+      - when: "age < 14"
+        realm: paradise
+        text: Bạn đi sớm, khi chưa đủ lớn để mắc tội nặng. Các thiên thần đón bạn lên Thiên Đàng mà không phải qua trạm nào.
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 8 && devotion < 40"
+        realm: circle_9
+        text: Bạn bay lên giữa không trung, và ở mỗi trạm ma quỷ đã chờ sẵn với một cuộn giấy dài. Chúng đọc tội của bạn từng điều một, và không thiên thần nào chen vào được. Ở trạm cuối, bạn bị kéo xuống đáy vực băng giá.
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 4 && devotion < 40"
+        realm: circle_5
+        text: Bạn bay lên giữa không trung, và ở mỗi trạm ma quỷ đòi một khoản nợ cũ. Bạn không trả nổi ở những trạm cuối, và cơn giận kéo bạn về đầm nước đen của Styx.
+      - when: "devotion >= 75 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud <= 1"
+        realm: paradise
+        text: Bạn bay lên giữa không trung, và ở mỗi trạm ma quỷ tìm mà không thấy điều gì đáng kể. Các thiên thần chỉ gật đầu và cho bạn đi thẳng vào Thiên Đàng.
+      - realm: toll_houses
+        text: Bạn bay lên giữa không trung, và hết trạm này đến trạm khác hiện ra, mỗi trạm giữ một tội. Có những trạm bạn qua nhẹ nhàng, và có những trạm khiến bạn phải dừng lại rất lâu, chờ lời cầu của người còn sống.
+  # Protestants (and any denomination with no rules of its own): faith decides, straight to Heaven or Hell.
+  - cosmology: christianity
+    faiths: [christian]
+    rules:
+      - when: "age < 7 && deeds.baptism == 0"
+        realm: limbo
+        text: Bạn ra đi khi còn bé, và chưa kịp chịu phép rửa. Không có lỗi nào được ghi vào sổ của bạn, nên bạn được đưa đến Lâm Bô, nơi các hồn trẻ chờ nhau.
+      - when: "age < 14"
+        realm: paradise
+        text: Bạn đi sớm, khi chưa đủ lớn để mắc tội nặng. Bạn được đón lên Thiên Đàng.
+      - when: "devotion >= 50"
+        realm: paradise
+        text: Đức tin của bạn đã cứu bạn, dù đời bạn có những vết nhơ. Bạn bước thẳng vào Thiên Đàng mà không phải qua nơi nào khác.
+      - when: "deeds.violence >= 4 && deeds.violence >= deeds.fraud"
+        realm: circle_7
+        text: Bạn không có đức tin để nương vào, và máu bạn đã đổ nặng hơn mọi lời biện hộ. Bạn bị đưa xuống bờ sông đỏ.
+      - when: "deeds.fraud >= 4"
+        realm: circle_8
+        text: Bạn không có đức tin để nương vào, và những lời dối trá của bạn quá nhiều. Bạn bị dẫn xuống các hố tối.
+      - when: "deeds.theft + deeds.bribery >= 5"
+        realm: circle_4
+        text: Bạn không có đức tin để nương vào, và của cải bạn gom về không còn giúp được gì. Bạn rơi vào vòng của những kẻ đẩy đá.
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 9"
+        realm: circle_9
+        text: Bạn không có đức tin để nương vào, và bạn đã phản bội quá nhiều người. Bạn bị đưa xuống đáy vực băng giá.
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 3"
+        realm: circle_5
+        text: Bạn không có đức tin để nương vào, và cơn giận cùng hối tiếc kéo bạn về đầm nước đen của Styx.
+      - realm: paradise
+        text: Bạn không mang tội nào đủ nặng để bị kết án. Bạn được đón thẳng vào Thiên Đàng, dù lòng tin của bạn còn mỏng.
+  # Islam (thin): children go to the Garden; the very devout go to the Garden; those who turned away from the faith to the Fire (Deeds do not decide it, ADR 0002);
+  # the rest wait in the Barzakh.
+  - cosmology: islam
+    faiths: [muslim]
+    rules:
+      - when: "age < 14"
+        realm: jannah
+        text: Bạn ra đi khi còn nhỏ, chưa đến tuổi phải trả lời về việc mình làm. Bạn được đón vào khu vườn.
+      - when: "devotion >= 80 && deeds.charity + deeds.devotion + deeds.service >= 3"
+        realm: jannah
+        text: Bạn đã sống ngay thẳng và nhớ đến người nghèo. Cổng khu vườn mở ra, và hai thiên thần chào bạn bằng những lời ôn hòa.
+      - when: "devotion < 20"
+        realm: jahannam
+        text: Bạn đã quay lưng với lời nhắc nhở suốt cả đời. Bạn bị dẫn tới ngọn lửa, nơi sức nóng thanh tẩy kẻ còn chút đức tin.
+      - realm: barzakh
+        text: Bạn nằm yên giữa hai thế giới, và hai thiên thần đến hỏi những điều bạn đã tin. Bạn chờ ngày mọi linh hồn được gọi dậy.
+  # The Norse (thin): a Life that took up Ásatrú. The fighter is chosen for Valhalla; everyone else goes to Hel.
+  - cosmology: norse
+    faiths: [other]
+    branches: [asatru]
+    rules:
+      - when: "deeds.violence >= 1"
+        realm: valhalla
+        text: Bạn sống bằng gươm và không lùi bước. Một Valkyrie cưỡi ngựa đến bên bạn và gọi tên, rồi đưa bạn lên đại sảnh của Odin.
+      - when: "devotion >= 70 && deeds.charity + deeds.devotion + deeds.service >= 4"
+        realm: valhalla
+        text: Bạn giữ lời thề và hào phóng với người trong làng. Các Valkyrie nhìn xuống và thấy bạn xứng đáng ngồi trong đại sảnh.
+      - realm: hel
+        text: Bạn chết giữa chăn ấm chứ không giữa chiến trường. Bạn đi xuống con đường dài lạnh lẽo tới vương quốc Hel, nơi không ai bị trừng phạt.

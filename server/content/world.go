@@ -97,6 +97,9 @@ type worldFile struct {
 		Polities []Polity `yaml:"polities"`
 		// DefaultFaith is what "no religion" at birth means in this Territory.
 		DefaultFaith string `yaml:"default_faith"`
+		// Branches splits a Faith into denominations: the share of each branch among the Territory's
+		// followers of that Faith (a Faith not listed has no branches). Shares sum to 1.
+		Branches map[string]map[string]float64 `yaml:"branches"`
 	} `yaml:"territories"`
 }
 
@@ -119,6 +122,40 @@ type Territory struct {
 	Polities     []Polity
 	from         int
 	years        []TerritoryYear
+	branches     map[string][]branchShare // by Faith, branches in id order
+}
+
+type branchShare struct {
+	id    string
+	share float64
+}
+
+// BranchAt picks the branch of faith by a uniform number in [0,1): the denomination a follower of that Faith
+// is born into in this Territory ("" if the Faith has no branches here).
+func (t *Territory) BranchAt(faith string, u float64) string {
+	bs := t.branches[faith]
+	for _, b := range bs {
+		if u < b.share {
+			return b.id
+		}
+		u -= b.share
+	}
+	if len(bs) > 0 {
+		return bs[len(bs)-1].id
+	}
+	return ""
+}
+
+// MainBranch is the largest branch of faith in this Territory: what a Conversion to the Faith joins ("" if none).
+func (t *Territory) MainBranch(faith string) string {
+	best := ""
+	var top float64
+	for _, b := range t.branches[faith] {
+		if b.share > top {
+			best, top = b.id, b.share
+		}
+	}
+	return best
 }
 
 // At returns the data of a year, clamped to the covered range.
@@ -212,6 +249,22 @@ func loadWorld(files map[string][]byte, add func(file string, err error)) *World
 		t := &Territory{ID: tw.ID, Name: tw.Name, NameVI: tw.NameVI, DefaultFaith: tw.DefaultFaith, Polities: tw.Polities, from: wf.From}
 		if tw.DefaultFaith == "none" || !slices.Contains(FaithIDs, tw.DefaultFaith) {
 			add("world/world.yml", fmt.Errorf("territory %q: default_faith %q must be a Faith other than none", tw.ID, tw.DefaultFaith))
+		}
+		for faith, shares := range tw.Branches {
+			var sum float64
+			var bs []branchShare
+			for id, share := range shares {
+				bs = append(bs, branchShare{id, share})
+				sum += share
+			}
+			sort.Slice(bs, func(i, j int) bool { return bs[i].id < bs[j].id }) // a fixed order: the birth draw is deterministic
+			if !slices.Contains(FaithIDs, faith) || math.Abs(sum-1) > sharesTolerance {
+				add("world/world.yml", fmt.Errorf("territory %q: branches of %q must belong to a Faith and sum to 1", tw.ID, faith))
+			}
+			if t.branches == nil {
+				t.branches = map[string][]branchShare{}
+			}
+			t.branches[faith] = bs
 		}
 		if _, dup := w.byID[tw.ID]; dup {
 			add("world/world.yml", fmt.Errorf("territory %q has a duplicate id", tw.ID))

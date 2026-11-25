@@ -247,7 +247,7 @@ func TestJudgmentFollowsFaithDevotionAndDeeds(t *testing.T) {
 	}
 	// "No religion" at birth is the default Faith its Territory declares in world.yml.
 	for terr, want := range map[string]string{"vietnam_north": "folk", "china": "folk", "india": "hindu", "usa": "christian", "uk": "christian", "russia": "christian"} {
-		if v := engine.Judge(c, terr, "none", false, 45, 60, nil); v.Faith != want || v.Dissolution {
+		if v := engine.Judge(c, terr, "none", false, 45, 60, nil); strings.SplitN(v.Faith, ":", 2)[0] != want || v.Dissolution {
 			t.Errorf("no religion in %s must be judged as %q, got %+v", terr, want, v)
 		}
 	}
@@ -583,4 +583,77 @@ func (d *driver) crossed() bool {
 		}
 	}
 	return false
+}
+
+// Christian Judgment differs by denomination, as designed (docs/game-design.md, Realms of the first Cosmologies):
+// Catholics end in Purgatory unless saintly or unrepentant, the Orthodox go through the aerial toll-houses,
+// Protestants go straight to Heaven or Hell, and a child who died unbaptized goes to Limbo whatever the
+// denomination. The denomination of a Life comes from its Territory's shares (world.yml): Vietnam is mostly
+// Catholic, the USA Protestant, Russia Orthodox.
+func TestChristianJudgmentDiffersByDenomination(t *testing.T) {
+	c, err := content.Load(os.DirFS("../../../content"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	deeds := func(kinds ...string) []engine.Deed {
+		var out []engine.Deed
+		for _, k := range kinds {
+			out = append(out, engine.Deed{Kind: k})
+		}
+		return out
+	}
+	const catholic, orthodox, protestant = "vietnam_south", "russia", "usa"
+	cases := []struct {
+		name                           string
+		devotion, age                  int
+		deeds                          []engine.Deed
+		catholic, orthodox, protestant string
+	}{
+		{"a believer with some theft, confessed", 55, 50, deeds("theft", "theft", "charity", "charity"), "purgatory", "toll_houses", "paradise"},
+		{"a saint", 90, 60, deeds("charity", "charity", "service", "devotion"), "paradise", "paradise", "paradise"},
+		{"an unrepentant killer", 10, 40, deeds("violence", "violence", "violence", "violence"), "circle_7", "circle_5", "circle_7"},
+		{"a lukewarm Life with no deeds", 20, 40, nil, "purgatory", "toll_houses", "paradise"},
+		{"an unbaptized child", 0, 3, nil, "limbo", "limbo", "limbo"},
+		{"a baptized child", 0, 3, deeds("baptism"), "paradise", "paradise", "paradise"},
+	}
+	for _, tc := range cases {
+		for terr, want := range map[string]string{catholic: tc.catholic, orthodox: tc.orthodox, protestant: tc.protestant} {
+			if v := engine.Judge(c, terr, "christian", false, tc.devotion, tc.age, tc.deeds); v.Realm != want || v.Cosmology != "christianity" || v.Text == "" {
+				t.Errorf("%s in %s: got %+v, want Realm %q of christianity", tc.name, terr, v, want)
+			}
+		}
+	}
+
+	// Purgatory is for Catholics only, the toll-houses for the Orthodox only, over a grid of Lives.
+	for terr, forbidden := range map[string][]string{catholic: {"toll_houses"}, orthodox: {"purgatory"}, protestant: {"purgatory", "toll_houses"}} {
+		for _, devotion := range []int{0, 20, 40, 60, 80, 100} {
+			for _, ds := range [][]engine.Deed{nil, deeds("theft", "bribery", "fraud"), deeds("violence", "violence", "violence", "violence", "fraud"), deeds("charity", "service", "devotion", "charity")} {
+				if v := engine.Judge(c, terr, "christian", false, devotion, 45, ds); slices.Contains(forbidden, v.Realm) {
+					t.Errorf("a Life in %s with Devotion %d was judged to %s", terr, devotion, v.Realm)
+				}
+			}
+		}
+	}
+
+	// The denomination of a born Life follows the Territory's shares: the USA has Catholics and Protestants,
+	// and a Life in Russia is mostly Orthodox.
+	count := func(terr string) map[string]int {
+		n := map[string]int{}
+		for seed := uint64(1); seed <= 400; seed++ {
+			l, err := engine.Start(c, seed, engine.Birth{Year: 1900, Territory: terr})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if l.Faith() == "christian" {
+				n[l.Branch()]++
+			}
+		}
+		return n
+	}
+	if n := count("usa"); n["protestant"] <= n["catholic"] || n["catholic"] == 0 {
+		t.Errorf("Christians born in the USA by denomination: %v, want mostly Protestant with some Catholics", n)
+	}
+	if n := count("russia"); n["orthodox"] < 5*(n["catholic"]+n["protestant"]) || n["orthodox"] == 0 {
+		t.Errorf("Christians born in Russia by denomination: %v, want mostly Orthodox", n)
+	}
 }

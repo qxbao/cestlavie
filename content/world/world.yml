@@ -2,7 +2,7 @@
 # Territories (modern borders) and the Polity timeline of each, 1850–2075.
 # Polities are named neutrally by their historical names and described by facts only.
 # Every Territory needs one Polity for every year, with no gap and no overlap.
-# default_faith is the Faith a Life recorded as "no religion" at birth is judged as (the Territory's folk or cultural religion).
+# branches splits a Faith into denominations (rough shares among its followers, phase 4b-2: Catholic, Orthodox, Protestant incl. Anglican); default_faith is the Faith a Life recorded as "no religion" at birth is judged as (the Territory's folk or cultural religion).
 from: 1850
 to: 2075
 territories:
@@ -10,6 +10,7 @@ territories:
     name: Northern Vietnam (Tonkin)
     name_vi: Bắc Kỳ
     default_faith: folk
+    branches: { christian: { catholic: 0.9, protestant: 0.1 } }
     polities:
       - { id: dai_nam, name: Đại Nam (Nguyễn dynasty), name_vi: Đại Nam, from: 1850, to: 1883 }
       - { id: french_tonkin, name: French Tonkin, name_vi: Bắc Kỳ thuộc Pháp, from: 1884, to: 1944 }
@@ -19,6 +20,7 @@ territories:
     name: North-Central Vietnam (Thanh Hóa to Quảng Bình)
     name_vi: Bắc Trung Kỳ
     default_faith: folk
+    branches: { christian: { catholic: 0.9, protestant: 0.1 } }
     polities:
       - { id: dai_nam, name: Đại Nam (Nguyễn dynasty), name_vi: Đại Nam, from: 1850, to: 1883 }
       - { id: french_annam, name: Protectorate of Annam, name_vi: Trung Kỳ thuộc Pháp, from: 1884, to: 1944 }
@@ -28,6 +30,7 @@ territories:
     name: South-Central Vietnam (Quảng Trị to Bình Thuận, with the Central Highlands)
     name_vi: Nam Trung Kỳ
     default_faith: folk
+    branches: { christian: { catholic: 0.9, protestant: 0.1 } }
     polities:
       - { id: dai_nam, name: Đại Nam (Nguyễn dynasty), name_vi: Đại Nam, from: 1850, to: 1883 }
       - { id: french_annam, name: Protectorate of Annam, name_vi: Trung Kỳ thuộc Pháp, from: 1884, to: 1948 }
@@ -38,6 +41,7 @@ territories:
     name: Southern Vietnam (Cochinchina)
     name_vi: Nam Kỳ
     default_faith: folk
+    branches: { christian: { catholic: 0.9, protestant: 0.1 } }
     polities:
       - { id: dai_nam, name: Đại Nam (Nguyễn dynasty), name_vi: Đại Nam, from: 1850, to: 1861 }
       - { id: french_cochinchina, name: French Cochinchina, name_vi: Nam Kỳ thuộc Pháp, from: 1862, to: 1945 }
@@ -49,6 +53,7 @@ territories:
     name: China
     name_vi: Trung Quốc
     default_faith: folk
+    branches: { christian: { catholic: 0.4, protestant: 0.6 } }
     polities:
       - { id: qing, name: Qing Empire, name_vi: Đế quốc Đại Thanh, from: 1850, to: 1911 }
       - { id: roc, name: Republic of China, name_vi: Trung Hoa Dân Quốc, from: 1912, to: 1948 }
@@ -57,12 +62,14 @@ territories:
     name: United States
     name_vi: Hoa Kỳ
     default_faith: christian
+    branches: { christian: { catholic: 0.27, orthodox: 0.03, protestant: 0.7 } }
     polities:
       - { id: usa, name: United States of America, name_vi: Hợp chúng quốc Hoa Kỳ, from: 1850, to: 2075 }
   - id: uk
     name: United Kingdom
     name_vi: Vương quốc Anh
     default_faith: christian
+    branches: { christian: { catholic: 0.18, orthodox: 0.02, protestant: 0.8 } }
     polities:
       - { id: uk_gb_ireland, name: United Kingdom of Great Britain and Ireland, name_vi: Vương quốc Liên hiệp Anh và Ireland, from: 1850, to: 1921 }
       - { id: uk_gb_ni, name: United Kingdom of Great Britain and Northern Ireland, name_vi: Vương quốc Liên hiệp Anh và Bắc Ireland, from: 1922, to: 2075 }
@@ -70,6 +77,7 @@ territories:
     name: Russia
     name_vi: Nga
     default_faith: christian
+    branches: { christian: { catholic: 0.02, orthodox: 0.93, protestant: 0.05 } }
     polities:
       - { id: russian_empire, name: Russian Empire, name_vi: Đế quốc Nga, from: 1850, to: 1916 }
       - { id: revolution, name: Provisional Government and Soviet Russia, name_vi: Chính phủ lâm thời và nước Nga Xô viết, from: 1917, to: 1921 }
@@ -79,6 +87,7 @@ territories:
     name: India
     name_vi: Ấn Độ
     default_faith: hindu
+    branches: { christian: { catholic: 0.5, orthodox: 0.05, protestant: 0.45 } }
     polities:
       - { id: east_india_company, name: East India Company rule, name_vi: Công ty Đông Ấn cai trị, from: 1850, to: 1857 }
       - { id: british_raj, name: British Raj, name_vi: Ấn Độ thuộc Anh, from: 1858, to: 1946 }

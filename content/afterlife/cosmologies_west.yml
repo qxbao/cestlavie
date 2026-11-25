@@ -1,0 +1,42 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# The first Cosmologies beyond the Underworld – Six Paths (phase 4b-2): Christianity in full, Islam and Norse thin.
+# Source note: docs/game-design.md (Realms of the first Cosmologies); the Christian structure (Heaven, Purgatory,
+# Hell in nine circles borrowed from Dante, Limbo, the Orthodox aerial toll-houses), the Islamic Barzakh, Jannah and
+# Jahannam, and the Norse Valhalla and Hel follow the common traditions. Religious figures may appear (design:
+# Afterlife Roles); cards that touch them are marked sensitive.
+cosmologies:
+  - id: christianity
+    name: Kitô giáo – Thiên Đàng, Luyện Ngục, Hỏa Ngục
+    stats:
+      - { id: spirit, name: Linh hồn, start: 70 }
+      - { id: grace, name: Ân sủng, start: 30 }
+      - { id: sin, name: Tội lỗi, start: 40 }
+      - { id: power, name: Uy quyền, start: 10 }
+      - { id: depth, name: Vòng ngục, start: 0 }
+    # When Linh hồn falls to 0 the Soul dies a second time.
+    vital: spirit
+    # The depth stat mirrors the circle of Hell: 1–9 in Hell, 0 elsewhere.
+    depth_stat: depth
+    second_death_text: Linh hồn bạn tan thành những mảnh sáng rơi qua khe hở giữa các cõi. Cánh cửa tái sinh kéo bạn đi trước khi bạn kịp cầu nguyện.
+    gate_text: Một cánh cửa mở ra giữa những vệt sáng, và có tiếng chuông từ xa gọi bạn trở lại với người sống.
+    second_death_imprint: shattered
+  - id: islam
+    name: Hồi giáo – Barzakh, Jannah, Jahannam
+    stats:
+      - { id: spirit, name: Linh hồn, start: 70 }
+      - { id: iman, name: Đức tin, start: 40 }
+      - { id: burden, name: Gánh nặng, start: 40 }
+    vital: spirit
+    second_death_text: Linh hồn bạn tan đi như làn hơi trên cát nóng. Cánh cửa tái sinh kéo bạn đi trước khi bạn kịp thốt lên một lời nguyện.
+    gate_text: Gió từ sa mạc thổi qua một cánh cửa mở ra, và bạn nghe tiếng gọi của một kiếp sống mới.
+    second_death_imprint: shattered
+  - id: norse
+    name: Bắc Âu – Valhalla và Hel
+    stats:
+      - { id: spirit, name: Sinh lực, start: 70 }
+      - { id: glory, name: Vinh quang, start: 30 }
+      - { id: rancor, name: Oán hận, start: 30 }
+    vital: spirit
+    second_death_text: Bóng bạn mờ dần rồi tan như sương trên băng. Cánh cửa tái sinh kéo bạn đi trước khi bạn kịp gọi tên một vị thần.
+    gate_text: Gió lạnh thổi qua một cánh cửa hé mở, và trong gió có tiếng gọi của một kiếp sống mới.
+    second_death_imprint: shattered

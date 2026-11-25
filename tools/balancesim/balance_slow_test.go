@@ -3,8 +3,10 @@
 package main
 
 import (
+	"maps"
 	"math"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -84,8 +86,9 @@ func TestProofPathsAreBalanced(t *testing.T) {
 
 	for _, p := range []string{"gang", "corrupt", "con"} {
 		r := reports[p]
-		if r.NeverCaught < 0.2 || r.NeverCaught > 0.9 {
-			t.Errorf("%s: %.0f%% of the Lives were never caught, want a non-trivial share but not all", p, 100*r.NeverCaught)
+		// Design (Life, balance rules, after phase 4b): 30–70% of dark Lives are never caught.
+		if r.NeverCaught < 0.3 || r.NeverCaught > 0.7 {
+			t.Errorf("%s: %.0f%% of the Lives were never caught, want 30–70%%", p, 100*r.NeverCaught)
 		}
 		branches := 0
 		for _, k := range []string{"arrest/bribe", "arrest/flee", "arrest/inform", "arrest/trial"} {
@@ -142,5 +145,53 @@ func TestAfterlifeIsReachableAndComparableToALife(t *testing.T) {
 	}
 	if ratio := r.AfterCards / r.LifeCards; ratio < 0.65 || ratio > 1.35 {
 		t.Errorf("an Afterlife holds %.0f decision cards against %.0f of a Life (%.2f×), want within 0.65–1.35×", r.AfterCards, r.LifeCards, ratio)
+	}
+}
+
+// After-death balance (design: Life, balance rules, after phase 4b): no Cosmology punishes dark Lives
+// systematically, and at least one treats them equal or better. Souls of the proof paths take the natural
+// Afterlife journey and are compared by how much of their Role's ladder they climb (balance.Standing); the
+// Cosmologies are the ones that judged them. The Pursuits are the seven of Paths (an odd number, so that the
+// natural journeys, every other Soul, still cover all of them).
+func TestAfterDeathDoesNotPunishDarkLives(t *testing.T) {
+	c, err := content.Load(os.DirFS("../../content"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	r, err := balance.AfterlifeSimulate(c, balance.AfterlifeConfig{
+		Souls: 20000, Seed: 2, Pursuits: Paths,
+		Dark: []string{"gang", "corrupt", "con"}, Bright: []string{"civil", "trade", "military"},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var sb strings.Builder
+	PrintAfterlife(&sb, r)
+	t.Log("\n" + sb.String())
+
+	const minSouls = 40 // a Cosmology with fewer Souls of either kind is too thin to judge
+	const floor = 0.5   // a Cosmology below this share of the bright Souls' standing punishes dark Lives
+	const equal = 0.95  // at or above it dark Lives are treated equal or better
+	judged, fair := 0, 0
+	for _, k := range slices.Sorted(maps.Keys(r.Standings)) {
+		s := r.Standings[k]
+		if s.DarkN < minSouls || s.BrightN < minSouls {
+			t.Logf("%s: %d dark and %d bright Souls, too few to judge", k, s.DarkN, s.BrightN)
+			continue
+		}
+		judged++
+		switch ratio := s.Ratio(); {
+		case ratio < floor:
+			t.Errorf("%s punishes dark Lives: they climb %.2f of the ladder against %.2f for bright ones (%.2f×, want at least %.2f×)",
+				k, s.Dark, s.Bright, ratio, floor)
+		case ratio >= equal:
+			fair++
+		}
+	}
+	if judged < 2 {
+		t.Fatalf("only %d Cosmologies had enough dark and bright Souls to be compared", judged)
+	}
+	if fair == 0 {
+		t.Errorf("no Cosmology treats dark Lives equal or better (ratio of at least %.2f)", equal)
 	}
 }

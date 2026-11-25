@@ -1,0 +1,217 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# Afterlife Roles of Christianity (phase 4b-2), part 1: the hierarchy of Hell, damned soul → demon → duke of Hell →
+# prince of Hell → Lucifer. A Soul judged to any circle takes it up; starting at the bottom never closes the top
+# (ADR 0002): the damned climb by serving and by cunning (Uy quyền), and rise or sink between circles by Tội lỗi
+# as everyone else does. Source note: docs/game-design.md (Afterlife Roles, Realms of the first Cosmologies);
+# the ranks follow the common Christian tradition of Hell. Vivid but not gore-driven; cards that touch religious
+# figures or temptation are marked sensitive. All cards are draft.
+roles:
+  - id: hell_hierarchy
+    cosmology: christianity
+    name: Triều đình Địa ngục
+    text: Địa ngục có một bộ máy riêng, nghiêm ngặt như triều đình của loài người. Từ một hồn bị đày, bạn có thể làm quỷ, rồi công tước, rồi hoàng tử, và có kẻ còn mơ đến ngai của Lucifer.
+    realm: circle_5
+    entry: realm startsWith "circle_"
+    ranks:
+      - id: damned
+        name: Hồn bị đày
+        text: Bạn bị ghi tên vào một cuốn sổ dài, và một con quỷ gác cổng đóng dấu lên tay bạn. Bạn chưa là gì cả, nhưng bạn đang quan sát.
+        travel: [own, cosmology]
+        growth: { power: 1 }
+        promote: year >= 6 && soul.power >= 12 && soul.spirit >= 30
+      - id: demon
+        name: Quỷ
+        text: Bạn được trao một đôi sừng nhỏ và một nhiệm vụ. Từ nay bạn thuộc về những kẻ đi lại giữa dương gian và vực sâu.
+        travel: [own, cosmology, mortal]
+        growth: { power: 1 }
+        promote: year >= 18 && soul.power >= 30 && soul.spirit >= 30
+        demote: soul.spirit < 20
+      - id: duke
+        name: Công tước Địa ngục
+        text: Bạn được phong một vùng đất dưới vực, với quân hầu và một tòa lâu đài đá đen. Những quỷ nhỏ cúi đầu khi bạn đi qua.
+        travel: [own, cosmology, mortal]
+        growth: { power: 1 }
+        promote: year >= 32 && soul.power >= 50 && soul.spirit >= 30
+        demote: soul.spirit < 22
+      - id: prince
+        name: Hoàng tử Địa ngục
+        text: Bạn ngồi trong hội đồng của những kẻ đứng ngay dưới ngai. Mỗi lời bạn nói đều bị nghe lén, và mỗi cái gật đầu đều có giá.
+        travel: [own, cosmology, mortal]
+        growth: { power: 1 }
+        promote: year >= 50 && soul.power >= 70 && soul.spirit >= 30
+        demote: soul.spirit < 25
+      - id: lucifer
+        name: Lucifer
+        text: Ngai ở đáy vực thuộc về bạn. Từ đây bạn nhìn lên bầu trời xa như nhìn một vết thương cũ, và nghe cả triều đình thì thầm tên mình.
+        travel: [own, cosmology, mortal]
+        pursuits:
+          - { id: "reign_command", name: "Điều binh khiển tướng", growth: { power: 1, spirit: -1 } }
+          - { id: "reign_remember", name: "Ngồi nhớ về ánh sáng cũ", growth: { grace: 1, spirit: 1, power: -1 } }
+          - { id: "reign_abide", name: "Ngồi lại trên ngai đáy vực", abide: true }
+    reign:
+      text: Bạn ngồi lên ngai ở đáy vực. Cả triều đình quỳ trước bạn, và trong bóng tối có những kẻ đang âm thầm mài dao.
+      abide_text: Bạn ngồi lại trên ngai đen và không đứng lên nữa. Ngọn lửa dưới chân bạn thôi cháy dữ dội và chỉ còn âm ỉ. Bạn đã rời khỏi vòng tái sinh.
+      overthrow:
+        when: soul.power < 85
+        chance: 0.15
+        text: Đám công tước nổi loạn trong đêm và lôi bạn khỏi ngai. Cánh cửa tái sinh cuốn bạn đi.
+        imprint: infernal_pride
+    quests:
+      - id: roll_call
+        name: Ngày đầu trong sổ nợ
+        ranks: [damned]
+        steps:
+          - id: register
+            status: draft
+            sensitive: true
+            scene: [night, fire]
+            title: Sổ của kẻ bị đày
+            text: Một con quỷ thư ký ngồi sau chiếc bàn đá, nhúng bút vào mực đen và hỏi tên bạn. Gã không ngẩng đầu, và nói rằng trong này tên có quyền lực hơn người ta tưởng.
+            choices:
+              - { id: "true_name", label: "Khai đúng tên mình", text: "Gã ghi lại và gật đầu, hình như hơi thất vọng vì bạn không nói dối.", effects: { spirit: 1 }, next: "chain" }
+              - { id: "false_name", label: "Bịa một cái tên khác", text: "Gã nhướng mày, ghi cái tên lại, và mỉm cười khó hiểu. Từ nay bạn có hai cái tên để nhớ.", effects: { power: 1, sin: 1 }, next: "chain" }
+          - id: chain
+            status: draft
+            scene: [night, fire]
+            title: Dây chuyền chuyển đá
+            text: Bạn được xếp vào một dây chuyền hồn chuyển đá từ hố này sang hố khác. Người đứng trước bạn thì thầm rằng kẻ nào làm chậm hàng sẽ bị đổi chỗ xuống cuối dây.
+            choices:
+              - { id: "keep_pace", label: "Giữ nhịp và làm cho đều", text: "Cả buổi bạn lặng lẽ truyền đá. Khi hết ca, con quỷ giám sát ghi chú gì đó về bạn.", effects: { power: 1, spirit: -1 }, next: "offer" }
+              - { id: "help_slow", label: "Đỡ người đang chậm lại", text: "Bạn đỡ ông già ngã bên cạnh. Hàng chậm đi một chút, và bạn bị quát, nhưng ông cúi đầu cảm ơn.", effects: { grace: 1, sin: -1 }, next: "offer" }
+          - id: offer
+            status: draft
+            sensitive: true
+            scene: [night, fire]
+            title: Lời đề nghị của quỷ sai
+            text: Cuối ca, một con quỷ sai già đến bên bạn và nói nhỏ rằng nơi này luôn cần những kẻ biết giữ mồm và biết tính toán. Gã không hứa gì, chỉ để lại một cái nhìn.
+            choices:
+              - { id: "listen", label: "Lắng nghe gã nói tiếp", text: "Gã kể về cách bộ máy dưới này vận hành. Bạn nghe và nhớ từng chữ.", effects: { power: 2 } }
+              - { id: "refuse", label: "Quay lưng bỏ đi", text: "Gã nhún vai. Bạn nghe tiếng cười khẽ sau lưng, nhưng không có gì xảy ra với bạn.", effects: { sin: -1, spirit: 1 } }
+      - id: temptation_duty
+        name: Nhiệm vụ cám dỗ
+        ranks: [demon]
+        steps:
+          - id: orders
+            status: draft
+            sensitive: true
+            scene: [night, fire]
+            title: Lệnh của công tước
+            text: Một công tước triệu bạn lên và đưa một cuộn giấy da. Trên đó là tên một người ở dương gian đang đứng trước một quyết định, và công tước muốn người ấy chọn sai.
+            choices:
+              - { id: "accept", label: "Nhận lệnh, bắt tay vào việc", text: "Bạn cuộn giấy lại và cúi chào. Công tước gật đầu hài lòng.", effects: { power: 2 }, next: "whisper" }
+              - { id: "question", label: "Hỏi vì sao phải là người này", text: "Công tước im lặng một lúc rồi bảo rằng người này chẳng có gì đặc biệt, và đó mới là điều đáng để cám dỗ.", effects: { spirit: 1 }, next: "whisper" }
+          - id: whisper
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Lời thì thầm
+            text: Bạn đứng trên mái nhà của người ấy vào một đêm không trăng. Bên dưới, ông đang ngồi trước một cánh cửa, chưa dám mở.
+            crossing: tempter_street
+            next: report
+          - id: report
+            status: draft
+            scene: [night, fire]
+            title: Bản trình của quỷ
+            text: Bạn trở về trình lại công tước những gì xảy ra. Ông ngồi nghe, hai ngón tay gõ nhẹ trên tay ngai, rồi hỏi bạn có điều gì muốn giữ lại cho riêng mình.
+            choices:
+              - { id: "honest", label: "Kể đúng những gì bạn đã thấy", text: "Công tước ghi nhận sự thẳng thắn của bạn và không bình luận gì thêm.", effects: { power: 1, spirit: 1 } }
+              - { id: "claim", label: "Nhận công về phần mình", text: "Công tước mỉm cười. Ông không tin bạn, nhưng ông thích kiểu đó ở một kẻ đang đi lên.", effects: { power: 2, sin: 1 } }
+      - id: ducal_court
+        name: Triều đình dưới vực
+        ranks: [duke]
+        steps:
+          - id: audience
+            status: draft
+            sensitive: true
+            scene: [night, fire, throne]
+            title: Buổi chầu
+            text: Các công tước ngồi quanh một chiếc bàn đá hình tròn, và hoàng tử chủ tọa. Hôm nay có một chuyện chia đất, và ai cũng nhìn bạn xem bạn sẽ bỏ phiếu cho bên nào.
+            choices:
+              - { id: "side_old", label: "Đứng về phía công tước lâu năm", text: "Ông ta nhìn bạn biết ơn, và hai người ngồi cạnh bạn hơi nhíu mày.", effects: { power: 1, spirit: 1 }, next: "rival" }
+              - { id: "side_new", label: "Đứng về phía kẻ mới nổi", text: "Căn phòng im lặng một nhịp. Bạn vừa tạo ra một kẻ thù và một đồng minh cùng lúc.", effects: { power: 2, spirit: -1 }, next: "rival" }
+          - id: rival
+            status: draft
+            sensitive: true
+            scene: [night, fire]
+            title: Kẻ đối địch
+            text: Một công tước khác mời bạn dự bữa tối trong lâu đài của ông. Ông rót rượu rất chậm và nói ông chỉ muốn hiểu bạn, mà ánh mắt ông cho thấy ông đã hiểu bạn rồi.
+            choices:
+              - { id: "drink", label: "Nâng ly và nghe ông nói", text: "Ông đề nghị liên minh. Bạn không hứa gì, nhưng cũng không từ chối.", effects: { power: 1, sin: 1 }, next: "feast" }
+              - { id: "decline", label: "Từ chối rượu, nói thẳng điều bạn nghĩ", text: "Ông cười lớn và bảo bạn là kẻ lạ lùng, rồi tiễn bạn ra cổng rất lịch sự.", effects: { spirit: 1 }, next: "feast" }
+          - id: feast
+            status: draft
+            scene: [night, fire]
+            title: Tiệc của quần thần
+            text: Cả triều đình tụ họp ăn mừng một chiến thắng nhỏ ở dương gian. Tiếng nhạc chói tai, và những quỷ nhỏ chạy quanh với khay đầy lửa nhỏ.
+            choices:
+              - { id: "toast", label: "Nâng ly chúc mừng hoàng tử", text: "Hoàng tử gật nhẹ đầu với bạn. Chỉ một cái gật, nhưng cả phòng thấy.", effects: { power: 2 } }
+              - { id: "slip_out", label: "Lặng lẽ ra khỏi tiệc, đi dạo trên tường thành", text: "Bạn đứng trên tường nhìn xuống vực. Có một đốm sáng rất nhỏ ở xa, và bạn nhìn nó khá lâu.", effects: { grace: 1, spirit: 1 } }
+      - id: throne_of_the_fallen
+        name: Ngai của kẻ sa ngã
+        ranks: [prince]
+        steps:
+          - id: silence
+            status: draft
+            sensitive: true
+            scene: [night, fire, throne]
+            title: Sự im lặng của ngai
+            text: Lucifer ngồi trên ngai đáy vực, chống cằm, không nói một lời suốt nhiều năm. Hoàng tử nào cũng có cách giải thích sự im lặng ấy, và hôm nay đến lượt bạn nói trước hội đồng.
+            choices:
+              - { id: "defend", label: "Bảo vệ sự im lặng như một mưu lược", text: "Hội đồng gật gù, vài người ghi nhớ bạn là kẻ trung thành.", effects: { power: 1, spirit: 1 }, next: "plot" }
+              - { id: "doubt", label: "Nói rằng ngai đang bỏ trống trong thực tế", text: "Ai cũng nghe thấy, và không ai dám đáp. Bạn vừa nói điều mà nhiều người vẫn nghĩ.", effects: { power: 2, sin: 1 }, next: "plot" }
+          - id: plot
+            status: draft
+            sensitive: true
+            scene: [night, fire]
+            title: Âm mưu trong bóng tối
+            text: Đêm đó có hai hoàng tử tìm đến bạn riêng, mỗi người đưa một lời đề nghị khác nhau. Cả hai đều nói rằng họ làm vì lợi ích của vực sâu.
+            choices:
+              - { id: "join_first", label: "Hứa giúp người thứ nhất", text: "Hắn rút lui rất hài lòng. Bạn biết mình đã chọn một phe và không dễ quay lại.", effects: { power: 2, sin: 1 }, next: "reckoning" }
+              - { id: "play_both", label: "Hứa cả hai và chờ xem ai mạnh hơn", text: "Cả hai đều tin bạn, và bạn sống thêm một thời gian nhờ sự chờ đợi ấy.", effects: { power: 1, spirit: -1 }, next: "reckoning" }
+              - { id: "tell_all", label: "Kể hết cho hội đồng", text: "Hội đồng sửng sốt. Có kẻ biết ơn, có kẻ căm bạn, và bạn không thể biết ai là ai.", effects: { grace: 1, spirit: 1 }, next: "reckoning" }
+          - id: reckoning
+            status: draft
+            sensitive: true
+            scene: [night, fire, throne]
+            title: Phút quyết định
+            text: Lucifer đứng dậy lần đầu tiên sau nhiều năm. Ngài đi chậm qua phòng, dừng lại bên bạn và nhìn vào mắt bạn.
+            choices:
+              - { id: "bow", label: "Cúi đầu thật sâu", text: "Ngài không nói gì. Khi ngài đi qua, cả hội đồng thấy bạn vẫn đứng vững.", effects: { power: 2, spirit: 1 } }
+              - { id: "meet_gaze", label: "Nhìn thẳng vào ngài", text: "Có điều gì đó rất xa xưa trong đôi mắt ấy. Bạn quên mất mình định nói gì.", effects: { grace: 2, spirit: -1 } }
+    crossings:
+      - id: tempter_street
+        status: draft
+        sensitive: true
+        scene: [night, rain]
+        title: Người trước cánh cửa
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Một người đang ngồi trước cánh cửa một căn nhà, tay nắm chặt thứ gì đó, không dám bước vào."
+        figure_roles: [friend, accomplice, enemy]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đang ngồi trước một cánh cửa, tay nắm chặt thứ gì đó, không dám bước vào."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "tempt", label: "Thì thầm rằng chẳng ai biết đâu", text: "Người ấy ngẩng đầu, như vừa nghe thấy tiếng nghĩ của chính mình. Bàn tay buông lỏng rồi lại siết chặt.", effects: { power: 2, sin: 1 } }
+          - { id: "linger", label: "Đứng im, chỉ nhìn", text: "Người ấy ngồi thêm một lúc, rồi đứng dậy bước đi. Bạn không biết mình đã thất bại hay thắng.", effects: { spirit: 1 } }
+          - { id: "warn", label: "Gió nhẹ thổi tay người ấy xuống", text: "Người ấy giật mình, nhìn lại thứ trong tay, rồi bỏ nó vào túi áo khác. Bạn đứng nhìn, lòng không yên.", effects: { grace: 1, sin: -1 } }
+      - id: sickroom_visit
+        status: draft
+        sensitive: true
+        scene: [night, hearth]
+        title: Phòng của người sắp mất
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Một người già nằm trên giường, thở chậm, và người nhà cầu nguyện quanh giường nhỏ giọng."
+        figure_roles: [mother, father, spouse, sibling]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, nằm trên giường, thở chậm, và người nhà cầu nguyện quanh giường nhỏ giọng."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "wait_corner", label: "Đứng trong góc tối chờ", text: "Bạn đứng chờ cho tới khi hơi thở cuối cùng đến. Có người trong phòng liếc nhìn góc tối rồi cúi xuống cầu nguyện lớn hơn.", effects: { power: 1 } }
+          - { id: "pass_by", label: "Quay đi, không phải việc của bạn", text: "Bạn đi ra qua tường. Tiếng cầu nguyện đuổi theo bạn một đoạn rồi nhỏ dần.", effects: { spirit: 1 } }
+          - { id: "pray_with", label: "Đứng lặng theo lời cầu", text: "Bạn không đọc được lời nào, nhưng bạn đứng yên đến khi lời cầu dứt. Căn phòng như ấm lên một chút.", effects: { grace: 1, sin: -1 } }
+      - id: borrowed_body
+        status: draft
+        sensitive: true
+        scene: [night, fog]
+        title: Thân xác mượn
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Một người lạ ngồi một mình ở quán rượu cuối phố, ánh mắt trống rỗng, như một ngôi nhà bỏ ngỏ cửa."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "enter", label: "Bước vào, mượn thân xác một đêm", text: "Bạn thấy lại mùi rượu và vị ấm của bàn tay người sống. Khi trời gần sáng, bạn rời đi, và người lạ tỉnh dậy với cái đầu nặng và một nỗi buồn không tên.", effects: { power: 2, sin: 1, spirit: -1 } }
+          - { id: "decline", label: "Chỉ đứng nhìn rồi bỏ đi", text: "Bạn lướt qua quán rượu và không quay lại. Người lạ thở ra một hơi dài như vừa tránh một điều gì.", effects: { spirit: 1 } }

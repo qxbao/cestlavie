@@ -23,6 +23,26 @@ type AfterlifeConfig struct {
 	Seed     uint64 // Soul i uses seed Seed+i
 	Workers  int    // 0 = one per CPU
 	Pursuits []string
+	// Dark and Bright name the Pursuits whose Souls are compared after death (Report.Standings); the caller
+	// chooses them, the library knows no path by name.
+	Dark, Bright []string
+}
+
+// Standing compares, within one Cosmology, how far the Souls of dark Lives and of bright Lives get in their
+// natural Afterlife journey: the mean share of their Role's ladder they climb (a Soul with no Role climbs none).
+// It is what "treated equal or better" means for the after-death balance rule (design: Life, balance rules).
+type Standing struct {
+	DarkN, BrightN int
+	Dark, Bright   float64
+}
+
+// Ratio is how the dark Souls fare against the bright ones (1 = equal, above 1 = better). It is 0 when either
+// group is empty.
+func (s *Standing) Ratio() float64 {
+	if s.DarkN == 0 || s.BrightN == 0 || s.Bright == 0 {
+		return 0
+	}
+	return s.Dark / s.Bright
 }
 
 // MaxAfterlifeYears caps every simulated Afterlife; a journey that reaches it counts at the cap.
@@ -55,6 +75,8 @@ type AfterlifeReport struct {
 	LifeYears, LifeCards, AfterYears, AfterCards float64
 	// Journeys is the number of natural Afterlife journeys measured.
 	Journeys int
+	// Standings compares dark and bright Lives after death, by the Cosmology that judged them.
+	Standings map[string]*Standing
 }
 
 type soulRun struct {
@@ -70,6 +92,9 @@ type soulRun struct {
 	lifeYears, lifeCards   int
 	afterYears, afterCards int
 	finishedJourney        bool
+	cosmology              string  // the Cosmology that judged the Soul
+	group                  string  // "dark" or "bright" for the proof paths, "" for the other Pursuits
+	standing               float64 // the share of the Role's ladder climbed (natural journeys only)
 }
 
 // AfterlifeSimulate plays Cfg.Souls whole cycles and summarises them.
@@ -101,6 +126,12 @@ func AfterlifeSimulate(c *content.Bundle, cfg AfterlifeConfig) (AfterlifeReport,
 				seed := cfg.Seed + uint64(i)
 				year := c.World.From + int(rand.New(rand.NewPCG(seed, 0xbb67ae8584caa73b)).IntN(c.World.To-c.World.From+1))
 				run := soulRun{journey: i%2 == 0}
+				switch p := cfg.Pursuits[i%len(cfg.Pursuits)]; {
+				case slices.Contains(cfg.Dark, p):
+					run.group = "dark"
+				case slices.Contains(cfg.Bright, p):
+					run.group = "bright"
+				}
 				if !run.journey {
 					run.target = realms[(i/2)%len(realms)]
 				}
@@ -118,7 +149,8 @@ func AfterlifeSimulate(c *content.Bundle, cfg AfterlifeConfig) (AfterlifeReport,
 }
 
 func summariseAfterlife(c *content.Bundle, res []soulRun) AfterlifeReport {
-	rep := AfterlifeReport{Souls: len(res), Judged: map[string]int{}, Ladders: map[string]*Ladder{}, Targets: map[string]*Target{}}
+	rep := AfterlifeReport{Souls: len(res), Judged: map[string]int{}, Ladders: map[string]*Ladder{}, Targets: map[string]*Target{},
+		Standings: map[string]*Standing{}}
 	for _, r := range c.Afterlife.Roles {
 		rep.Ladders[r.ID] = &Ladder{}
 	}
@@ -149,9 +181,29 @@ func summariseAfterlife(c *content.Bundle, res []soulRun) AfterlifeReport {
 		if r.journey && r.finishedJourney {
 			afterYears, afterCards = append(afterYears, r.afterYears), append(afterCards, r.afterCards)
 		}
+		if r.journey && r.group != "" {
+			st := rep.Standings[r.cosmology]
+			if st == nil {
+				st = &Standing{}
+				rep.Standings[r.cosmology] = st
+			}
+			if r.group == "dark" {
+				st.Dark, st.DarkN = st.Dark+r.standing, st.DarkN+1
+			} else {
+				st.Bright, st.BrightN = st.Bright+r.standing, st.BrightN+1
+			}
+		}
 	}
 	for _, l := range rep.Ladders {
 		sort.Ints(l.TopYears)
+	}
+	for _, st := range rep.Standings { // sums become means
+		if st.DarkN > 0 {
+			st.Dark /= float64(st.DarkN)
+		}
+		if st.BrightN > 0 {
+			st.Bright /= float64(st.BrightN)
+		}
 	}
 	rep.LifeYears, rep.LifeCards = median(lifeYears), median(lifeCards)
 	rep.AfterYears, rep.AfterCards = median(afterYears), median(afterCards)
@@ -335,7 +387,7 @@ func playSoul(c *content.Bundle, g map[string][]content.RealmPursuit, seed uint6
 		run.dissolved = true
 		return run
 	}
-	run.judged, run.role = v.Realm, v.Role
+	run.judged, run.role, run.cosmology = v.Realm, v.Role, v.Cosmology
 	if _, err := s.Choose(engine.ChoiceContinue); err != nil {
 		run.err = err
 		return run
@@ -401,6 +453,9 @@ func playAfterlife(c *content.Bundle, g map[string][]content.RealmPursuit, s *en
 			run.err = err
 			return run
 		}
+	}
+	if run.roleRanks > 0 {
+		run.standing = float64(run.topRank) / float64(run.roleRanks)
 	}
 	if a := s.Afterlife(); a != nil {
 		run.afterYears = a.Year()

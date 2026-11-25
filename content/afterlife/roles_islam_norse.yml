@@ -1,0 +1,419 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# Afterlife Roles of Islam and the Norse (phase 4b-2, both thin): one short ladder each in Jannah and Jahannam,
+# Einherjar → Valkyrie in Valhalla, and the draugr of Hel. Source note: docs/game-design.md (Afterlife Roles,
+# Realms of the first Cosmologies); common Islamic tradition (the Garden, the Fire as cleansing, the angels who
+# welcome) and the Eddic Norse tradition (Einherjar, Valkyries choosing the slain, draugr of the barrows).
+# Religious figures may appear; cards that touch them are marked sensitive. All cards are draft.
+roles:
+  - id: jannah_garden
+    cosmology: islam
+    name: Cư dân khu vườn
+    text: Khu vườn không phải là nơi người ta chỉ ngồi chờ. Từ một cư dân mới, bạn có thể tiếp đón người đến sau, rồi dẫn đường cho họ trong vườn.
+    realm: jannah
+    entry: realm == "jannah"
+    ranks:
+      - id: resident
+        name: Cư dân khu vườn
+        text: Bạn bước đi trên cỏ mát và uống nước từ suối chảy. Những gương mặt quen thuộc đang ngồi dưới bóng cây, và họ gọi tên bạn.
+        travel: [own, cosmology]
+        growth: { iman: 1 }
+        promote: year >= 8 && soul.iman >= 55 && soul.spirit >= 35
+      - id: host
+        name: Người tiếp đón
+        text: Bạn đứng bên cổng khu vườn đón những người mới đến. Bạn không hỏi họ đã làm gì, chỉ mời họ vào và chỉ chỗ nghỉ.
+        travel: [own, cosmology, mortal]
+        growth: { iman: 1 }
+        promote: year >= 25 && soul.iman >= 75 && soul.spirit >= 35
+        demote: soul.spirit < 25
+      - id: guide
+        name: Người dẫn đường
+        text: Bạn dẫn những hồn mới đến đi dọc theo các lối trong vườn, kể cho họ nghe những điều bạn đã học được từ đời trước và từ nơi này.
+        travel: [own, cosmology, mortal]
+        pursuits:
+          - { id: "reign_welcome", name: "Đón các hồn mới", growth: { iman: 1, spirit: 1 } }
+          - { id: "reign_recite", name: "Ngồi tụng niệm cùng nhau", growth: { iman: 2, spirit: -1 } }
+          - { id: "reign_abide", name: "Ở lại dưới bóng cây", abide: true }
+    reign:
+      text: Bạn dẫn đường trong khu vườn, nơi mỗi lối đi đều có người bạn đã gặp. Đôi khi bạn tự hỏi liệu mình có xứng với sự bình yên này không.
+      abide_text: Bạn ngồi xuống dưới bóng cây, bên một dòng suối nhỏ, và không đi đâu nữa. Gió thổi qua tán lá như một lời kinh. Bạn đã rời khỏi vòng tái sinh.
+      overthrow:
+        when: soul.iman < 85
+        chance: 0.08
+        text: Một nỗi nhớ da diết với dương gian trỗi dậy và bạn không còn ngồi yên được nữa. Cánh cửa tái sinh kéo bạn đi.
+        imprint: homesick
+    quests:
+      - id: first_guest
+        name: Người khách đầu tiên
+        ranks: [resident]
+        steps:
+          - id: stranger
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Người lạ trước cổng
+            text: Một người xa lạ đứng trước cổng khu vườn, ngập ngừng, tay vẫn còn nắm chặt một chiếc khăn cũ. Người ấy hỏi bạn liệu mình có được vào không.
+            choices:
+              - { id: "welcome", label: "Mời người ấy vào và chỉ chỗ nghỉ", text: "Người ấy bước vào, nhìn quanh như không tin vào mắt mình, rồi cúi đầu tạ ơn.", effects: { iman: 1 }, next: "tale" }
+              - { id: "ask", label: "Hỏi tên và quê của người ấy", text: "Người ấy nói tên mình rất khẽ, như thể đã lâu không ai hỏi. Bạn ghi nhớ cái tên ấy.", effects: { iman: 1, spirit: 1 }, next: "tale" }
+          - id: tale
+            status: draft
+            scene: [day]
+            title: Câu chuyện bên suối
+            text: Người khách ngồi bên suối và kể cho bạn nghe về cuộc đời họ, những điều nhỏ nhặt và những điều không dễ nói. Dòng nước chảy bên cạnh, nghe mà không phán xét.
+            choices:
+              - { id: "listen", label: "Lắng nghe tới hết", text: "Khi người ấy nói xong, cả hai ngồi im một lúc lâu. Điều đó cũng là một cách trả lời.", effects: { iman: 2 } }
+              - { id: "share", label: "Kể lại chuyện của chính mình", text: "Người ấy mỉm cười nghe bạn kể. Hai người cười vì những điều chẳng còn quan trọng nữa.", effects: { iman: 1, spirit: 1 } }
+      - id: gate_keeping
+        name: Người đứng bên cổng
+        ranks: [host]
+        steps:
+          - id: crowd
+            status: draft
+            sensitive: true
+            scene: [day, fog]
+            title: Đám đông mới đến
+            text: Hôm nay có rất nhiều hồn đến cùng lúc, và không ai biết mình sẽ được đi đâu. Bạn đứng giữa cổng, cố nói đủ rõ để ai cũng nghe.
+            choices:
+              - { id: "gather", label: "Mời mọi người ngồi xuống và nói từ tốn", text: "Đám đông dần yên. Bạn nói từng câu một, và những người đứng sau cũng nghe được.", effects: { iman: 1, spirit: -1 }, next: "prayer" }
+              - { id: "single", label: "Đón từng người một, không vội", text: "Đám đông sốt ruột, nhưng bạn không đổi cách làm. Đến cuối ngày, ai cũng được đón.", effects: { iman: 2 }, next: "prayer" }
+          - id: prayer
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Lời cầu của người sống
+            text: Đến đêm bạn nghe thấy lời cầu của một người ở dương gian vọng lên khu vườn, khẽ như tiếng côn trùng.
+            crossing: dawn_prayer
+            next: close
+          - id: close
+            status: draft
+            scene: [day]
+            title: Chuyện cuối ngày
+            text: Bạn đóng cổng khi trời sẩm. Bên kia hàng rào, một người vẫn đang đứng, chưa dám bước vào.
+            choices:
+              - { id: "open_again", label: "Mở lại cổng và chờ người ấy", text: "Người ấy bước qua khi đêm đã xuống, run run, và bạn đón họ như đón người đầu tiên.", effects: { iman: 2 } }
+              - { id: "wait_outside", label: "Ra ngồi cùng người ấy bên ngoài", text: "Hai người ngồi bên nhau trong bóng tối cho tới sáng. Sáng ra, người ấy đã đứng dậy được.", effects: { iman: 1, spirit: 1 } }
+    crossings:
+      - id: dawn_prayer
+        status: draft
+        sensitive: true
+        scene: [day]
+        title: Lời cầu lúc bình minh
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trời vừa hửng sáng, và một người đang trải tấm thảm cầu nguyện trong một căn phòng nhỏ."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trời vừa hửng sáng, và {name}, {age} tuổi, đang trải tấm thảm cầu nguyện và khẽ nhắc tên bạn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "stand", label: "Đứng sau lưng người ấy trong suốt buổi cầu", text: "Bạn không cầu gì, chỉ đứng cùng. Khi người ấy gập thảm lại, căn phòng như ấm lên.", effects: { iman: 2, spirit: -1 } }
+          - { id: "bless", label: "Gửi lại một lời bình an", text: "Người ấy dừng một nhịp, rồi mỉm cười, như vừa nghe ai đáp lại.", effects: { iman: 1, spirit: 1 } }
+  - id: jahannam_cleansing
+    cosmology: islam
+    name: Hành trình thanh tẩy
+    text: Ngọn lửa không phải là nơi ở mãi cho kẻ còn một chút đức tin. Từ một kẻ chịu phạt, bạn có thể hối cải, rồi trở thành người dẫn lối cho những hồn đến sau.
+    realm: jahannam
+    entry: realm == "jahannam"
+    ranks:
+      - id: sinner
+        name: Kẻ chịu phạt
+        text: Bạn đứng giữa đá nóng dưới bầu trời không mây. Bạn biết mình đáng phải ở đây, và trong lòng vẫn còn một tiếng nói nhỏ không chịu im.
+        travel: [own, cosmology]
+        growth: { burden: -1 }
+        promote: year >= 5 && soul.burden <= 25 && soul.spirit >= 25
+      - id: penitent
+        name: Kẻ hối cải
+        text: Sức nóng không giảm, nhưng bạn đã học cách đứng vững. Bạn bắt đầu thấy những người cùng chịu phạt như những người bạn.
+        travel: [own, cosmology, mortal]
+        growth: { burden: -1 }
+        promote: year >= 18 && soul.burden <= 10 && soul.iman >= 55
+        demote: soul.spirit < 20
+      - id: pathfinder
+        name: Người dẫn lối
+        text: Bạn đi giữa những kẻ mới đến, chỉ cho họ nơi có bóng râm, nơi có nước, và lời nào đáng nói. Bạn không phải là người canh giữ, mà là người đi cùng.
+        travel: [own, cosmology, mortal]
+        pursuits:
+          - { id: "reign_lead", name: "Dẫn các hồn mới tới chỗ mát", growth: { iman: 1, spirit: -1 } }
+          - { id: "reign_pray", name: "Cầu nguyện cho những ai chưa tỉnh", growth: { iman: 2, spirit: -1 } }
+          - { id: "reign_abide", name: "Ở lại giữa đá nóng cùng họ", abide: true }
+    reign:
+      text: Bạn đi giữa những kẻ mới đến và chỉ đường cho họ. Có người kính trọng bạn, và có người không tin rằng một kẻ từng chịu phạt lại nói được những lời ấy.
+      abide_text: Bạn ngồi xuống giữa đá nóng, bên những hồn đang học cách chịu đựng, và không đi đâu nữa. Bạn đã rời khỏi vòng tái sinh.
+      overthrow:
+        when: soul.iman < 75
+        chance: 0.1
+        text: Một ngày bạn mất kiên nhẫn và gắt lên với một hồn mới đến. Lòng tin của họ vỡ, và cánh cửa tái sinh cuốn bạn đi.
+        imprint: scar
+    quests:
+      - id: first_heat
+        name: Cơn nóng đầu tiên
+        ranks: [sinner]
+        steps:
+          - id: stone
+            status: draft
+            sensitive: true
+            scene: [day, fire]
+            title: Phiến đá nóng
+            text: Bạn ngồi xuống một phiến đá trong cái nóng không lúc nào dịu. Một người ngồi cạnh nói nhỏ rằng ở đây ai cũng chọn hoặc chống cự hoặc chịu đựng, và không có cách thứ ba.
+            choices:
+              - { id: "endure", label: "Chọn chịu đựng, ngồi yên", text: "Bạn ngồi yên cho tới khi sức nóng đổi chiều. Có điều gì đó trong bạn nhẹ đi.", effects: { burden: -2, spirit: -1 }, next: "voice" }
+              - { id: "resist", label: "Chọn chống cự, đứng dậy bước đi", text: "Bạn đi đến khi chân rã ra, và vẫn không tìm thấy lối thoát. Nhưng bạn không đầu hàng.", effects: { burden: 1, spirit: 1 }, next: "voice" }
+          - id: voice
+            status: draft
+            sensitive: true
+            scene: [night, fire]
+            title: Tiếng nói nhỏ
+            text: Có một tiếng nói nhỏ trong bạn nhắc lại lời nguyện thuở nhỏ, dù bạn đã quên nhiều năm. Chỉ một dòng, và bạn không dám đọc to.
+            choices:
+              - { id: "whisper", label: "Đọc thầm cho chính mình nghe", text: "Lời nguyện quen thuộc làm bạn thấy mình chưa mất hết, dù chẳng ai nghe.", effects: { burden: -2, iman: 1 } }
+              - { id: "silence", label: "Giữ im lặng, để lời nguyện trôi qua", text: "Bạn giữ im lặng cho tới sáng. Tiếng nói nhỏ không biến mất, chỉ lùi lại một chút.", effects: { spirit: 1 } }
+      - id: after_the_fire
+        name: Sau cơn lửa
+        ranks: [penitent]
+        steps:
+          - id: newcomer
+            status: draft
+            sensitive: true
+            scene: [day, fire]
+            title: Người mới đến
+            text: Một người mới đến đứng giữa vùng đá đỏ, hoang mang và giận dữ. Người ấy hét lên rằng đây là một sự nhầm lẫn, và hỏi bạn có ai lắng nghe không.
+            choices:
+              - { id: "calm", label: "Ngồi xuống cạnh người ấy và nói nhỏ", text: "Người ấy dần thôi hét, ngồi xuống, và ôm đầu. Bạn ngồi cùng cho tới khi họ nín.", effects: { iman: 1, spirit: -1 }, next: "family" }
+              - { id: "warn", label: "Nói thẳng rằng không có nhầm lẫn nào cả", text: "Người ấy nhìn bạn, im lặng, rồi gật đầu rất chậm. Có những lời khó nghe nhưng cần thiết.", effects: { burden: -1, iman: 1 }, next: "family" }
+          - id: family
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Tiếng đọc kinh từ xa
+            text: Từ rất xa, bạn nghe thấy tiếng ai đó đang đọc kinh cầu cho bạn. Tiếng đọc đều và thấp, như tiếng suối nhỏ chảy giữa sa mạc.
+            crossing: family_recitation
+            next: amends
+          - id: amends
+            status: draft
+            scene: [day]
+            title: Chuộc lại điều nhỏ
+            text: Bạn nhớ ra một món nợ nhỏ chưa trả ở dương gian, một lời hứa chưa giữ. Không còn cách nào để làm điều ấy, nhưng bạn có thể chọn cách mang nó theo.
+            choices:
+              - { id: "carry", label: "Nhận nó như một phần của mình", text: "Bạn chấp nhận rằng điều đã qua không sửa được, và bước tiếp nhẹ hơn.", effects: { burden: -2, iman: 1 } }
+              - { id: "pass_on", label: "Làm một việc tương tự cho người khác", text: "Bạn giúp một hồn mới đến tìm bóng râm. Việc nhỏ ấy làm bạn thấy món nợ như đã nhẹ đi.", effects: { burden: -1, iman: 2, spirit: -1 } }
+    crossings:
+      - id: family_recitation
+        status: draft
+        sensitive: true
+        scene: [night, hearth]
+        title: Người nhà đọc kinh
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Một gia đình ngồi quây quần trong căn phòng nhỏ, đọc kinh cầu cho người đã khuất."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, ngồi giữa gia đình đọc kinh cầu cho bạn, giọng đều và thấp."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "listen", label: "Ngồi nghe tới hết", text: "Mỗi câu kinh đọc lên làm gánh trên vai bạn nhẹ đi một chút. Bạn ngồi tới khi họ dừng lại.", effects: { burden: -3, iman: 1 } }
+          - { id: "thank", label: "Thì thầm cảm ơn", text: "Không ai nghe thấy, nhưng người đọc dừng lại một nhịp rồi tiếp tục, giọng ấm hơn.", effects: { iman: 2 } }
+  - id: valkyrie_path
+    cosmology: norse
+    name: Con đường Valkyrie
+    text: Odin cần những chiến binh mạnh nhất cho ngày tận thế. Từ một Einherjar trong đại sảnh, bạn có thể trở thành Valkyrie, người cưỡi ngựa trên chiến trường để chọn ai được lên Valhalla.
+    realm: valhalla
+    entry: realm == "valhalla"
+    ranks:
+      - id: einherjar
+        name: Einherjar
+        text: Bạn bước vào đại sảnh với vết thương cũ còn nguyên, và được trao một cái sừng đầy mật ong. Từ hôm nay, ngày nào bạn cũng chết và đêm nào cũng sống lại.
+        travel: [own, cosmology]
+        growth: { glory: 1 }
+        promote: year >= 12 && soul.glory >= 55 && soul.spirit >= 35
+      - id: valkyrie
+        name: Valkyrie
+        text: Bạn nhận một cây giáo bạc và một con ngựa có cánh. Từ đây bạn đi giữa các trận đánh để chọn những người xứng đáng ngồi bên Odin.
+        travel: [own, cosmology, mortal]
+        pursuits:
+          - { id: "reign_ride", name: "Cưỡi ngựa trên các chiến trường", growth: { glory: 1, spirit: -1 } }
+          - { id: "reign_pour", name: "Rót mật ong cho các Einherjar", growth: { glory: 1, spirit: 1 } }
+          - { id: "reign_abide", name: "Ở lại bên ngai Odin", abide: true }
+    reign:
+      text: Bạn cưỡi ngựa trên các chiến trường và chọn người được lên Valhalla. Có người ghen với quyền chọn của bạn, và có người sợ nó.
+      abide_text: Bạn xuống ngựa bên ngai Odin và không bao giờ lên yên nữa. Tiếng cười trong đại sảnh vẫn vang như mọi ngày. Bạn đã rời khỏi vòng tái sinh.
+      overthrow:
+        when: soul.glory < 75
+        chance: 0.12
+        text: Odin thu lại ân huệ vì một lựa chọn sai của bạn. Cánh cửa tái sinh kéo bạn đi.
+        imprint: valor_mark
+    quests:
+      - id: hall_of_the_slain
+        name: Đại sảnh của người ngã xuống
+        ranks: [einherjar]
+        steps:
+          - id: duel
+            status: draft
+            scene: [day, fire]
+            title: Giao đấu buổi sáng
+            text: Sáng nào các Einherjar cũng ra sân giao đấu, và bạn bị gọi tên vào hàng. Đối thủ của bạn là một người cũng mới đến, đang nhìn bạn bằng đôi mắt cảnh giác.
+            choices:
+              - { id: "bold", label: "Xông lên trước, đánh mạnh", text: "Bạn đánh xong rất nhanh. Cả sân cười ồ, và có người vỗ vai bạn.", effects: { glory: 2, spirit: -1 }, next: "feast" }
+              - { id: "careful", label: "Đánh từ tốn, thử đối thủ", text: "Cuộc đấu kéo dài lâu hơn mọi người mong đợi. Cuối cùng cả hai cùng ngã, và cùng cười.", effects: { glory: 1, spirit: 1 }, next: "feast" }
+          - id: feast
+            status: draft
+            scene: [night, fire]
+            title: Tiệc đêm
+            text: Đêm xuống, những vết thương lành hết, và đại sảnh bày bữa tiệc. Con lợn rừng thiêng đã được nấu chín lần thứ một ngàn, và vẫn ngon như lần đầu.
+            choices:
+              - { id: "toast", label: "Nâng sừng mừng kẻ đã thắng bạn", text: "Người thắng bạn đỏ mặt rồi nâng sừng đáp lại. Cả bàn cùng uống.", effects: { glory: 1, spirit: 1 }, next: "odin" }
+              - { id: "boast", label: "Kể công trạng của mình thật lớn", text: "Cả bàn nghe, người cười, người nhăn mặt. Bạn chắc chắn mình được nhớ tên.", effects: { glory: 2, rancor: 1 }, next: "odin" }
+          - id: odin
+            status: draft
+            sensitive: true
+            scene: [night, throne]
+            title: Câu hỏi của Odin
+            text: Odin ngồi ở đầu bàn, một mắt lấp lánh, và hỏi bạn một câu. Nếu biết ngày tận thế sắp đến, bạn có còn muốn đánh hay không.
+            choices:
+              - { id: "fight", label: "Trả lời rằng bạn sẽ đánh tới phút cuối", text: "Odin gật đầu rất chậm. Có điều gì đó trong ánh mắt ngài vừa mừng vừa buồn.", effects: { glory: 2 } }
+              - { id: "wonder", label: "Hỏi lại ngài có hối tiếc điều gì không", text: "Ngài im lặng khá lâu rồi bật cười, rót thêm mật ong vào sừng của bạn.", effects: { glory: 1, spirit: 1 } }
+      - id: choosing_the_slain
+        name: Chọn người ngã xuống
+        ranks: [valkyrie]
+        steps:
+          - id: summons
+            status: draft
+            sensitive: true
+            scene: [day, throne]
+            title: Lệnh của Odin
+            text: Odin đưa cho bạn một cây giáo bạc và nói có một trận đánh sắp diễn ra ở dương gian. Ngài không nói ai thắng, chỉ dặn bạn chọn người nào xứng đáng.
+            choices:
+              - { id: "go", label: "Cưỡi ngựa ra đi ngay", text: "Con ngựa phóng qua mây, và trận đánh hiện ra bên dưới như một tấm thảm.", effects: { glory: 1 }, next: "field" }
+              - { id: "prepare", label: "Chuẩn bị kỹ trước khi đi", text: "Bạn nghe các Valkyrie khác kể về những trận đánh trước. Khi ra đi, bạn bình tĩnh hơn.", effects: { spirit: 1 }, next: "field" }
+          - id: field
+            status: draft
+            sensitive: true
+            scene: [day, fire, fog]
+            title: Giữa chiến trường
+            text: Bạn bay xuống giữa dương gian khi trận đánh đang nóng nhất.
+            crossing: choosing_field
+            next: aftermath
+          - id: aftermath
+            status: draft
+            sensitive: true
+            scene: [night, fire]
+            title: Sau trận đánh
+            text: Bạn trở về đại sảnh với những người được chọn. Họ ngồi im, vẫn còn ngỡ ngàng, và bạn là người đầu tiên đưa họ cái sừng đầy mật ong.
+            choices:
+              - { id: "welcome", label: "Ngồi nói chuyện với họ cả đêm", text: "Họ dần hồi tỉnh, và bắt đầu cười. Khi trời sáng, họ đã nhận ra nhau.", effects: { glory: 1, spirit: 1 } }
+              - { id: "report", label: "Báo cáo ngắn gọn rồi đi nghỉ", text: "Odin gật đầu, không hỏi thêm. Bạn ngả lưng xuống một chiếc ghế dài, mệt rã người.", effects: { glory: 2, spirit: -1 } }
+    crossings:
+      - id: choosing_field
+        status: draft
+        sensitive: true
+        scene: [day, fire]
+        title: Chọn người ngã xuống
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trên một bãi đất trống, hai nhóm người vừa đánh nhau xong, và vài người còn nằm lại, thở yếu."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "bravest", label: "Chọn người đã đánh dũng cảm nhất", text: "Bạn đặt tay lên vai người ấy. Anh ngẩng lên, thấy bạn, và mỉm cười như đã chờ từ lâu.", effects: { glory: 2, spirit: -1 } }
+          - { id: "kindest", label: "Chọn người đã bảo vệ đồng đội", text: "Bạn đặt tay lên vai người ấy. Người ấy không nhận ra bạn, nhưng thở ra như nhẹ nhõm.", effects: { glory: 1, spirit: 1 } }
+          - { id: "none", label: "Để mọi người ở lại, chưa chọn ai", text: "Bạn đứng nhìn cho đến khi trời tối, rồi bay đi. Có những người chưa tới lúc.", effects: { spirit: 1 } }
+      - id: ship_burial
+        status: draft
+        sensitive: true
+        scene: [night, fire]
+        title: Đám tang bên bờ nước
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Bên bờ nước, người ta đặt một người đã khuất lên chiếc thuyền nhỏ và thắp đuốc. Bạn nghe tiếng hát trầm khi thuyền trôi đi."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Bên bờ nước, {name}, {age} tuổi, đứng cùng mọi người nhìn chiếc thuyền trôi đi, và nghĩ đến bạn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "escort", label: "Đi theo thuyền một đoạn", text: "Bạn theo thuyền cho tới khi ngọn lửa nhỏ như một vì sao. Bạn quay lại, lòng lặng đi.", effects: { glory: 1, spirit: 1 } }
+          - { id: "sing", label: "Hát cùng những người trên bờ", text: "Giọng bạn lẫn vào tiếng hát của họ, và không ai biết có thêm một giọng. Khi bài hát dứt, ngọn đuốc bùng sáng một lần.", effects: { glory: 2, spirit: -1 } }
+  - id: draugr_barrow
+    cosmology: norse
+    name: Bóng ở gò mộ
+    text: Hel không trừng phạt ai, nhưng những hồn còn mang oán hận không chịu nằm yên. Từ một bóng lang thang, bạn có thể trở thành draugr, kẻ đi lại giữa gò mộ và dương gian.
+    realm: hel
+    entry: realm == "hel"
+    ranks:
+      - id: shade
+        name: Bóng ở Hel
+        text: Bạn đi giữa sương mù của Hel, chưa có tên, chưa có chỗ ngồi. Bên bếp lửa lạnh có người nhìn bạn và không nói gì.
+        travel: [own, cosmology]
+        growth: { rancor: 1 }
+        promote: year >= 6 && soul.rancor >= 40 && soul.spirit >= 30
+      - id: draugr
+        name: Draugr
+        text: Bạn bám vào một gò mộ cũ và nhận nó là nhà của mình. Từ đây bạn có thể đi lại giữa gò mộ và dương gian, và người ta ban đêm tránh con đường bạn đi.
+        travel: [own, cosmology, mortal]
+        growth: { rancor: 1 }
+        promote: year >= 20 && soul.rancor >= 60 && soul.spirit >= 30
+        demote: soul.spirit < 20
+      - id: barrow_lord
+        name: Chúa gò mộ
+        text: Bạn là kẻ giữ một gò mộ lớn, nơi các draugr nhỏ hơn đến xin chỗ ngồi. Sương quanh gò dày đến mức người sống không tìm thấy lối vào.
+        travel: [own, cosmology, mortal]
+        pursuits:
+          - { id: "reign_guard", name: "Canh giữ gò mộ", growth: { rancor: 1, glory: 1 } }
+          - { id: "reign_brood", name: "Ngồi nghĩ về những điều chưa nguôi", growth: { rancor: 2, spirit: -1 } }
+          - { id: "reign_abide", name: "Ngồi lại trong gò mộ", abide: true }
+    reign:
+      text: Bạn giữ gò mộ lớn nhất ở Hel. Các draugr trẻ hơn đến xin bạn chỉ dạy, và một vài kẻ đang âm thầm tính chuyện giành chỗ của bạn.
+      abide_text: Bạn ngồi xuống trong gò mộ của mình và để sương phủ lên. Không còn gì làm bạn tức giận nữa, và cũng không còn gì làm bạn muốn đứng dậy. Bạn đã rời khỏi vòng tái sinh.
+      overthrow:
+        when: soul.rancor < 80
+        chance: 0.12
+        text: Một draugr trẻ hơn đẩy bạn ra khỏi gò mộ trong đêm. Cánh cửa tái sinh cuốn bạn đi.
+        imprint: grievance
+    quests:
+      - id: barrow_call
+        name: Tiếng gọi của gò mộ
+        ranks: [shade]
+        steps:
+          - id: mist
+            status: draft
+            scene: [night, fog]
+            title: Đường trong sương
+            text: Bạn đi qua sương mù Hel và nghe một tiếng gọi mơ hồ từ phía xa, như tiếng ai đang kể chuyện bằng giọng khàn. Bạn không biết đi theo nó có phải là điều đúng.
+            choices:
+              - { id: "follow", label: "Đi theo tiếng gọi", text: "Tiếng gọi dẫn bạn tới một gò đất cao, nơi một bóng người ngồi im.", effects: { rancor: 1 }, next: "old_one" }
+              - { id: "stay", label: "Ở lại bên bếp lửa lạnh", text: "Bạn ngồi bên lửa, nghe tiếng gọi nhỏ dần rồi tắt. Có người ngồi cạnh bạn gật đầu.", effects: { spirit: 1 }, next: "old_one" }
+          - id: old_one
+            status: draft
+            scene: [night, fog]
+            title: Bóng ngồi trên gò
+            text: Bóng người trên gò kể rằng ông từng bị chôn vội, và vì thế vẫn chưa quen với việc nằm yên. Ông hỏi bạn có cần chỗ ngồi không.
+            choices:
+              - { id: "accept", label: "Nhận chỗ ngồi cạnh ông", text: "Ông chia cho bạn một góc gò và cả những điều ông nhớ. Bạn thấy rằng nhớ cũng là một cách ở lại.", effects: { rancor: 1, spirit: 1 } }
+              - { id: "decline", label: "Cảm ơn rồi đi tiếp", text: "Ông gật đầu, không giận. Bạn đi tiếp, nghe tiếng ông kể chuyện lẫn vào gió.", effects: { glory: 1 } }
+      - id: haunting_season
+        name: Mùa ma ám
+        ranks: [draugr]
+        steps:
+          - id: summons
+            status: draft
+            scene: [night, fog]
+            title: Lời gọi từ dương gian
+            text: Đêm nay sương mù Hel mỏng, và bạn thấy dương gian hiện ra qua một khe nứt. Có một ngôi làng ở đó vừa bỏ quên một nghi lễ tang cho người đã mất.
+            crossing: barrow_night
+            next: aftermath
+          - id: aftermath
+            status: draft
+            scene: [night, fog]
+            title: Sau đêm ám
+            text: Bạn trở về gò mộ trước khi trời sáng. Những draugr khác ngồi quanh đống lửa nhỏ, và bạn thấy họ đang chờ bạn kể.
+            choices:
+              - { id: "boast", label: "Kể lại những gì bạn đã làm, thật dài", text: "Họ nghe, người cười, người nhăn mặt. Có người ghi nhớ bạn là kẻ đáng để theo.", effects: { rancor: 1, glory: 1 }, next: "elder" }
+              - { id: "quiet", label: "Chỉ nói đủ để họ yên", text: "Họ gật gù rồi lại ngồi im. Một người nhìn bạn thật lâu, như đoán điều bạn không nói.", effects: { spirit: 1 }, next: "elder" }
+          - id: elder
+            status: draft
+            scene: [night]
+            title: Lời dặn của người xưa
+            text: Một draugr già nhất gò gọi bạn lại và dặn rằng làm ma không phải là để làm người khác sợ. Người sống sợ vì họ chưa tìm ra cách hiểu nỗi oán của người chết.
+            choices:
+              - { id: "heed", label: "Ghi nhớ lời dặn", text: "Bạn nghe, và lần đầu thấy mình không còn tức giận nữa. Chỉ buồn.", effects: { rancor: -1, spirit: 1 } }
+              - { id: "scoff", label: "Cười khẩy và quay đi", text: "Ông già không giận. Ông chỉ nhìn theo bạn rất lâu rồi lại nhìn xuống đống lửa.", effects: { rancor: 2 } }
+    crossings:
+      - id: barrow_night
+        status: draft
+        sensitive: true
+        scene: [night, fog]
+        title: Đêm bên gò mộ
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Một người đi qua con đường cạnh gò mộ cũ, đèn lồng trong tay, và nhìn quanh như biết có ai đang nhìn."
+        figure_roles: [enemy, friend, accomplice]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đi qua con đường cạnh gò mộ, đèn lồng trong tay, và nhìn quanh như biết có ai đang nhìn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "scare", label: "Làm đèn lồng chớp tắt", text: "Người ấy dừng bước, tái mặt, và bước nhanh hơn. Bạn thấy lòng mình vừa hả vừa trống.", effects: { rancor: 2, spirit: -1 } }
+          - { id: "watch", label: "Đứng im nhìn người ấy đi qua", text: "Người ấy đi mất sau khúc cua. Bạn đứng thêm một lúc rồi quay về gò.", effects: { spirit: 1 } }
+          - { id: "light", label: "Soi sáng con đường cho người ấy", text: "Ngọn đèn bỗng sáng hơn, và người ấy thở ra nhẹ nhõm. Bạn biết rằng không ai ngờ ơn ấy đến từ gò mộ.", effects: { rancor: -1, glory: 1 } }

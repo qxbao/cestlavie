@@ -301,7 +301,7 @@ func (s *Soul) endLife() {
 	}
 	s.imprints = kept
 	l := s.life
-	s.verdict = Judge(s.c, l.Territory().ID, l.Faith(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds())
+	s.verdict = JudgeAs(s.c, l.Territory().ID, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds())
 	s.stage = StageJudgment
 }
 

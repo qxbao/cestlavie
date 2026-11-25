@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# Realms of Christianity (phase 4b-2), except the nine circles of Hell (hells_christian.yml): Paradise, Purgatory
+# (Catholics only), Limbo (children who died unbaptized) and the aerial toll-houses (the Orthodox Judgment
+# scene). `growth` changes Cosmology stats every year; `to` moves the Soul to another Realm of the same
+# Cosmology; `gate` opens the Rebirth Gate. Source note: docs/game-design.md (Realms of the first Cosmologies);
+# common Christian tradition: Heaven, Purgatory, Limbo of the children and the toll-houses of Orthodox
+# teaching (one sin per toll-house). No Realm is final: the Gate is open from every one.
+realms:
+  - id: paradise
+    cosmology: christianity
+    name: Thiên Đàng
+    text: Ánh sáng ở đây không có nguồn, và không ai cần che mắt. Tiếng hát nhẹ như gió vang từ những cánh đồng mây, và những gương mặt quen đang chờ bạn.
+    imprint: blessing
+    pursuits:
+      - { id: "par_contemplate", name: "Chiêm ngưỡng ánh sáng", default: true, growth: { grace: 1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "par_sing", name: "Hát trong ca đoàn thiên thần", growth: { grace: 1, spirit: 1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "par_intercede", name: "Cầu bầu cho người còn sống", growth: { grace: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
+      - { id: "par_forgive", name: "Tha thứ cho người đã làm khổ bạn", growth: { sin: -2, grace: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
+      - { id: "par_visit_purgatory", name: "Xuống thăm các hồn đang thanh luyện", to: "purgatory" }
+      - { id: "par_gate", name: "Đến Cửa tái sinh", gate: true }
+    gate_options:
+      - &g_parish_north
+        id: parish_north
+        label: Một giáo xứ nghèo ở miền Bắc Việt Nam
+        cost_text: Cái giá là những mùa đói và một đức tin phải giữ trong thầm lặng.
+        years: [1880, 1950]
+        territories: [vietnam_north]
+        start: { wealth: -5 }
+      - &g_ohio_farm
+        id: ohio_farm
+        label: Một nông trại ở miền Trung nước Mỹ
+        cost_text: Cái giá là công việc đồng áng nặng nhọc từ lúc còn nhỏ.
+        years: [1880, 1935]
+        territories: [usa]
+        start: { health: -2, wealth: -3 }
+      - &g_blessed_town
+        id: blessed_town
+        label: Một gia đình êm ấm ở thị trấn nhỏ nước Mỹ
+        cost_text: Cái giá là sự kỳ vọng nặng nề của cả cộng đồng.
+        when: soul.grace >= 60
+        years: [1946, 1990]
+        territories: [usa]
+        start: { happiness: -3 }
+        imprint: blessing
+      - &g_saigon_parish
+        id: saigon_parish
+        label: Một gia đình thợ thủ công gần nhà thờ lớn ở Sài Gòn
+        cost_text: Cái giá là một nếp sống nhiều lễ nghi.
+        when: soul.grace >= 45
+        years: [1900, 1954]
+        territories: [vietnam_south]
+        start: { happiness: -2 }
+  - id: purgatory
+    cosmology: christianity
+    name: Luyện Ngục
+    text: Một bãi tro nguội trải dài dưới bầu trời đỏ nhạt. Không ai kêu la ở đây, chỉ có những hồn lặng lẽ đi từng bước chậm, mang một gánh vô hình trên vai.
+    imprint: penance_mark
+    pursuits:
+      - { id: "pur_endure", name: "Chịu lửa thanh luyện", default: true, growth: { sin: -2, spirit: -1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "pur_pray", name: "Cầu nguyện và hối cải", growth: { sin: -3, spirit: -1, grace: 1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "pur_wait", name: "Nghỉ giữa tro và ánh sáng", growth: { grace: 1, spirit: 1 }, meets: [{ role: patron, chance: 0.08 }] }
+      - { id: "pur_complain", name: "Than vãn và đòi công lý", growth: { sin: 2, spirit: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
+      - { id: "pur_to_paradise", name: "Được dẫn vào Thiên Đàng", when: "soul.sin <= 15", to: "paradise" }
+      - { id: "pur_gate", name: "Đến Cửa tái sinh", gate: true }
+    gate_options:
+      - &g_london_tenement
+        id: london_tenement
+        label: Một khu nhà trọ chật chội ở London
+        cost_text: Cái giá là một tuổi thơ lam lũ giữa khói than.
+        years: [1860, 1920]
+        territories: [uk]
+        start: { health: -4, wealth: -4 }
+      - &g_welsh_mine
+        id: welsh_mine
+        label: Một gia đình thợ mỏ sùng đạo ở xứ Wales
+        cost_text: Cái giá là một thân thể sớm hao mòn và một lương tâm nhạy cảm.
+        years: [1860, 1930]
+        territories: [uk]
+        start: { health: -5 }
+        imprint: penance_mark
+      - &g_volga_village
+        id: volga_village
+        label: Một làng nhỏ bên bờ sông Volga
+        cost_text: Cái giá là những mùa đông dài và nỗi lo của người già trong nhà.
+        years: [1870, 1916]
+        territories: [russia]
+        start: { health: -3 }
+      - *g_saigon_parish
+  - id: limbo
+    cosmology: christianity
+    name: Lâm Bô
+    text: Một đồng cỏ xám bạc rộng lớn, không nắng cũng không mưa. Những đứa trẻ chạy nhảy giữa bãi cỏ mà không biết mình đang chờ điều gì.
+    imprint: innocent_light
+    pursuits:
+      - { id: "limbo_play", name: "Chơi giữa ánh sáng dịu", default: true, growth: { grace: 1, spirit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
+      - { id: "limbo_listen", name: "Nghe người lớn tuổi kể chuyện", growth: { grace: 1 }, meets: [{ role: patron, chance: 0.1 }] }
+      - { id: "limbo_wander", name: "Đi tìm lối ra khỏi đồng cỏ", growth: { spirit: -1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "limbo_to_paradise", name: "Được ánh sáng nhận vào", when: "soul.grace >= 40", to: "paradise" }
+      - { id: "limbo_gate", name: "Đến Cửa tái sinh", gate: true }
+    gate_options:
+      - *g_parish_north
+      - *g_ohio_farm
+      - *g_blessed_town
+  - id: toll_houses
+    cosmology: christianity
+    name: Những trạm gác trên không
+    text: Bạn bay lên giữa không trung, và hết trạm này đến trạm khác hiện ra. Ở mỗi trạm có thiên thần giữ sổ, và cũng có quỷ đứng chờ một lời lỡ miệng.
+    pursuits:
+      - { id: "toll_answer", name: "Trả lời câu hỏi của thiên thần", default: true, growth: { grace: 1, sin: -1 }, meets: [{ role: friend, chance: 0.08 }] }
+      - { id: "toll_repent", name: "Xưng tội trước mỗi trạm", growth: { sin: -3, spirit: -1 }, meets: [{ role: friend, chance: 0.08 }] }
+      - { id: "toll_plead", name: "Biện bạch và cãi lại", growth: { sin: 2, spirit: 1 }, meets: [{ role: enemy, chance: 0.1 }] }
+      - { id: "toll_prayers", name: "Nhờ lời cầu của người còn sống", growth: { grace: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
+      - { id: "toll_to_paradise", name: "Qua trạm cuối, vào Thiên Đàng", when: "soul.sin <= 25", to: "paradise" }
+      - { id: "toll_fall", name: "Bị quỷ kéo xuống vực", when: "soul.sin >= 62 && soul.sin < 75", to: "circle_3" }
+      - { id: "toll_fall_deep", name: "Bị quỷ lôi xuống tận đáy", when: "soul.sin >= 75", to: "circle_7" }
+      - { id: "toll_gate", name: "Đến Cửa tái sinh", gate: true }
+    gate_options:
+      - *g_volga_village
+      - *g_parish_north
+      - *g_ohio_farm

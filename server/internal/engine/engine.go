@@ -137,6 +137,7 @@ type Life struct {
 	origin    Origin
 	terr      *content.Territory
 	faith     string  // the Faith the Life holds now (the birth Faith until a Conversion)
+	branch    string  // the denomination within it (the birth one until a Conversion)
 	atheist   bool    // deliberate atheism was confirmed: the Life ends in Dissolution
 	memory    int     // past-life memory carried in (0 for a Soul that drank Meng Po's soup)
 	hazard    float64 // individual death-hazard modifier (Birth Standing, income fifth)
@@ -191,6 +192,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		origin:    o,
 		terr:      t,
 		faith:     o.Faith,
+		branch:    o.Branch,
 		hazard:    hazard,
 		year:      o.Year,
 		skills:    map[string]int{},
@@ -218,6 +220,9 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 
 // Faith returns the Faith the Life holds now: the one it was born into, or the one it converted to.
 func (l *Life) Faith() string { return l.faith }
+
+// Branch returns the denomination within the Faith the Life holds now ("" if the Faith has none there).
+func (l *Life) Branch() string { return l.branch }
 
 // Atheist reports whether the Life confirmed deliberate atheism (the only way to Dissolution).
 func (l *Life) Atheist() bool { return l.atheist }
@@ -409,7 +414,7 @@ func (l *Life) env() content.Env {
 		Health: l.stats.Health, Happiness: l.stats.Happiness,
 		Relations: l.stats.Relations, Knowledge: l.stats.Knowledge,
 		Wealth: l.stats.Wealth, Power: l.stats.Power, Renown: l.stats.Renown,
-		Heat: l.stats.Heat, Underworld: l.stats.Underworld, Devotion: l.stats.Devotion, Faith: l.faith,
+		Heat: l.stats.Heat, Underworld: l.stats.Underworld, Devotion: l.stats.Devotion, Faith: l.faith, Branch: l.branch,
 		Skills: l.skills, Alive: alive,
 		Standing: l.origin.Standing, Territory: l.origin.Territory, Polity: l.terr.PolityAt(l.year).ID,
 		Pursuit: l.main, Secondary: l.second, Memory: l.memory,
@@ -498,6 +503,10 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	}
 	if pick.Faith != "" {
 		l.faith = pick.Faith
+		l.branch = pick.Branch
+		if l.branch == "" {
+			l.branch = l.terr.MainBranch(pick.Faith)
+		}
 		l.atheist = false // a Conversion after a confirmed atheism ends the atheism
 	}
 	if pick.Atheism {

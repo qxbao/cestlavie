@@ -1,0 +1,73 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Life events of the Christian rites (phase 4b-2): the christening of an infant (the Deed `baptism`, which decides
+# Limbo for a child who dies unbaptized) and confession (Devotion and the Deed `devotion`, which Catholic and
+# Orthodox Judgment reads as repentance). Source note: docs/game-design.md (Realms of the first Cosmologies,
+# Christianity); common Christian practice. All cards are draft.
+
+- id: christening
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: Lễ rửa tội
+  text: Cha mẹ bế bạn đến nhà thờ khi bạn còn bé xíu. Cha xứ đổ nước lên trán bạn, và cả nhà đứng quanh nghe tiếng nước nhỏ giọt xuống.
+  when: "faith == 'christian' && age <= 3"
+  once: true
+  weight: 40
+  outcomes:
+    - weight: 1
+      text: Bạn khóc ré lên giữa nhà thờ, rồi nín ngay khi cả nhà bật cười. Từ hôm ấy, tên bạn được ghi vào sổ rửa tội của giáo xứ.
+      effects: { relations: 1 }
+      deeds: [baptism]
+
+- id: confession_box
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: Tòa giải tội
+  text: Sau nhiều tháng chần chừ, bạn quỳ trong buồng giải tội nhỏ tối om. Bên kia tấm lưới gỗ, có người đang chờ bạn nói.
+  when: "faith == 'christian' && branch != 'protestant' && age >= 14"
+  weight: 1.5
+  choices:
+    - id: confess
+      label: Nói hết những điều bạn đã làm
+      outcomes:
+        - weight: 1
+          text: Giọng bạn run lên ở câu đầu, rồi trôi đi như nước. Khi bước ra, bạn thấy lòng nhẹ hơn nhiều.
+          effects: { devotion: 6, happiness: 2 }
+          deeds: [devotion]
+    - id: partial
+      label: Chỉ nói những điều dễ nói
+      outcomes:
+        - weight: 1
+          text: Bạn đọc xong danh sách ngắn rồi ra về. Lời tha tội vẫn vang lên, nhưng có điều gì đó vẫn còn đè nặng trong bạn.
+          effects: { devotion: 2 }
+    - id: leave
+      label: Đứng dậy và rời khỏi nhà thờ
+      outcomes:
+        - weight: 1
+          text: Bạn bước ra giữa nắng chiều, nhẹ nhõm vì khỏi phải nói và áy náy vì đã không nói.
+          effects: { devotion: -3 }
+
+- id: deathbed_prayer
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: Lời cầu nguyện cuối cùng
+  text: Bạn nằm trên giường bệnh và biết thời gian không còn nhiều. Người nhà đứng quanh, và có người hỏi bạn có muốn gặp một vị linh mục hay mục sư không.
+  when: "faith == 'christian' && age >= 55 && health < 35"
+  once: true
+  weight: 4
+  choices:
+    - id: call
+      label: Nhờ người nhà mời người đến
+      outcomes:
+        - weight: 1
+          text: Người ấy đến, nắm tay bạn và đọc những lời quen thuộc từ thuở nhỏ. Bạn nhắm mắt và thấy bình yên lạ lùng.
+          effects: { devotion: 12, happiness: 3 }
+          deeds: [devotion]
+    - id: refuse
+      label: Nói rằng bạn không cần
+      outcomes:
+        - weight: 1
+          text: Bạn lắc đầu, và cả phòng im lặng. Bạn tự hỏi mình đang từ chối điều gì, hay đang giữ lại điều gì.
+          effects: { devotion: -4 }

@@ -21,7 +21,8 @@ type Origin struct {
 	Polity      string `json:"polity"`
 	Standing    string `json:"standing"`
 	Faith       string `json:"faith"`
-	IncomeFifth int    `json:"income_fifth"` // 1 = poorest … 5 = richest
+	Branch      string `json:"branch,omitempty"` // the denomination within the Faith, if the Territory has any
+	IncomeFifth int    `json:"income_fifth"`     // 1 = poorest … 5 = richest
 }
 
 const fifths = 5
@@ -63,10 +64,12 @@ func draw(c *content.Bundle, rng *rand.Rand, b Birth) (Origin, *content.Territor
 	}
 
 	ty := t.At(year)
+	fi := pick(ty.Faith, faithDraw)
 	o := Origin{
 		Year: year, Territory: t.ID, Polity: t.PolityAt(year).ID,
 		Standing:    content.StandingIDs[pick(ty.Standing, standingDraw)],
-		Faith:       content.FaithIDs[pick(ty.Faith, faithDraw)],
+		Faith:       content.FaithIDs[fi],
+		Branch:      t.BranchAt(content.FaithIDs[fi], within(ty.Faith, fi, faithDraw)),
 		IncomeFifth: 1 + min(int(fifthDraw*fifths), fifths-1),
 	}
 	return o, t, hazardModifier(c.Life.Modifiers, ty, o), nil
@@ -109,4 +112,20 @@ func hazardModifier(m content.MortalityModifiers, ty *content.TerritoryYear, o O
 		wMean += w[k] / fifths
 	}
 	return standing * w[o.IncomeFifth-1] / wMean
+}
+
+// within is where u falls inside the share of the picked index, in [0,1): the rest of a draw that picked
+// a Faith decides its branch, so a denomination costs no extra random number.
+func within(shares []float64, picked int, u float64) float64 {
+	var total, before float64
+	for i, s := range shares {
+		total += s
+		if i < picked {
+			before += s
+		}
+	}
+	if shares[picked] <= 0 {
+		return 0
+	}
+	return min(max((u*total-before)/shares[picked], 0), 1-1e-12)
 }

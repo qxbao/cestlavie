@@ -1,0 +1,440 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events of Islam and the Norse (phase 4b-2, both thin): the Barzakh, Jannah and Jahannam; Valhalla and
+# Hel. Source note: docs/game-design.md (Realms of the first Cosmologies); common Islamic tradition and the
+# Eddic Norse tradition. Cards that touch sacred figures are marked sensitive. All cards are draft.
+
+# --- Barzakh ---
+
+- id: bar_two_angels
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Hai người hỏi chuyện"
+  text: "Trong giấc chờ, hai bóng dáng ngồi xuống bên bạn và hỏi nhẹ nhàng về điều bạn đã tin và điều bạn đã làm. Giọng họ không giận cũng không thương."
+  realms: [barzakh]
+  weight: 4
+  choices:
+    - id: answer
+      label: "Trả lời thật lòng từng câu"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói những điều bạn nhớ, cả những điều không dễ nói. Hai bóng dáng gật đầu và ghi lại."
+          effects: { iman: 2, burden: -1 }
+    - id: hesitate
+      label: "Im lặng một lúc lâu"
+      outcomes:
+        - weight: 1
+          text: "Họ chờ, kiên nhẫn như thể thời gian không tính ở đây. Cuối cùng bạn nói được một câu, và đó là câu duy nhất bạn chắc chắn."
+          effects: { iman: 1, spirit: 1 }
+
+- id: bar_prayer_reaches
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Lời cầu của người sống"
+  text: "Một lời cầu từ dương gian vọng tới Barzakh như tiếng suối xa. Đó là giọng của một người bạn biết, đang đọc những dòng quen thuộc cho bạn."
+  realms: [barzakh]
+  weight: 4
+  choices:
+    - id: receive
+      label: "Đứng yên nhận lấy lời cầu"
+      outcomes:
+        - weight: 1
+          text: "Mỗi câu đọc lên như thêm một tia sáng quanh bạn. Bạn thấy gánh trong lòng nhẹ đi."
+          effects: { burden: -2, iman: 1 }
+    - id: answer
+      label: "Gửi lại một lời bình an"
+      outcomes:
+        - weight: 1
+          text: "Bạn không biết lời mình có tới nơi không, nhưng người đọc kinh dừng lại một nhịp, rồi tiếp tục với giọng ấm hơn."
+          effects: { iman: 1, spirit: -1 }
+
+- id: bar_garden_glimpse
+  status: draft
+  scene: [day, clear]
+  title: "Khu vườn từ xa"
+  text: "Qua màn sương mỏng, bạn thoáng thấy một khu vườn rất xa, có suối chảy và bóng mát. Cảnh ấy hiện lên rồi biến mất, như một ký ức chưa thuộc về bạn."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: hope
+      label: "Giữ lấy hình ảnh ấy làm hy vọng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhớ khu vườn khi những giờ chờ đợi dài ra. Nó không làm thời gian nhanh hơn, nhưng làm bạn dễ chờ hơn."
+          effects: { iman: 2 }
+    - id: doubt
+      label: "Tự hỏi mình có xứng không"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghĩ về những điều mình chưa làm tròn. Nỗi băn khoăn nặng nhưng thật, và bạn không giấu nó."
+          effects: { burden: -1, spirit: -1 }
+
+- id: bar_wait_deed
+  status: draft
+  scene: [night, fog]
+  title: "Điều bạn chưa kịp làm"
+  text: "Trong yên lặng, bạn nhớ tới một việc tốt bạn đã định làm mà chưa làm: một lời xin lỗi, một khoản giúp, một cuộc thăm. Nỗi tiếc đến rất nhẹ."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: intend
+      label: "Giữ ý định ấy như một lời nguyện"
+      outcomes:
+        - weight: 1
+          text: "Bạn không làm được gì ở đây, nhưng ý định ấy ở lại như một ngọn đèn nhỏ trong ngực."
+          effects: { iman: 1, burden: -1 }
+    - id: regret
+      label: "Để nỗi tiếc trôi qua"
+      outcomes:
+        - weight: 1
+          text: "Nỗi tiếc tan dần, và bạn thấy lòng nhẹ hơn dù chẳng đổi được gì."
+          effects: { spirit: 1 }
+
+# --- Jannah ---
+
+- id: jan_stream
+  status: draft
+  scene: [day, spring]
+  title: "Suối trong vườn"
+  text: "Suối trong vườn chảy rất trong, và dưới đáy có những viên đá nhẵn như từng được ai cầm trong tay từ lâu. Một người ngồi bên bờ mời bạn nhúng chân."
+  realms: [jannah]
+  weight: 4
+  choices:
+    - id: sit
+      label: "Ngồi xuống bên suối"
+      outcomes:
+        - weight: 1
+          text: "Nước mát nhẹ như lụa. Hai người ngồi nói chuyện về những điều đã qua mà không ai còn thấy nặng."
+          effects: { iman: 1, spirit: 1 }
+    - id: share
+      label: "Mời thêm người lạ tới ngồi"
+      outcomes:
+        - weight: 1
+          text: "Suối bỗng đông vui. Có người mang quả tới, người mang câu chuyện, và buổi chiều trôi như một khúc hát."
+          effects: { iman: 2, spirit: -1 }
+
+- id: jan_meeting
+  status: draft
+  scene: [day]
+  title: "Cuộc gặp lại bên cổng"
+  text: "Một người thân của bạn bước vào khu vườn, già hơn bạn nhớ, tay vẫn cầm chiếc khăn quen. Bạn chạy tới trước khi kịp nghĩ."
+  realms: [jannah]
+  weight: 4
+  choices:
+    - id: embrace
+      label: "Ôm người ấy thật chặt"
+      outcomes:
+        - weight: 1
+          text: "Cả hai khóc và cười cùng lúc. Người ấy kể mình đã chờ nghe tên bạn từ lâu."
+          effects: { iman: 2, spirit: 1 }
+    - id: guide
+      label: "Dẫn người ấy đi xem khu vườn"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ từng góc nhỏ, từng cây quen. Người ấy đi chậm, nhìn mọi thứ, và nắm tay bạn suốt đường."
+          effects: { iman: 1, spirit: 1 }
+
+- id: jan_recitation
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Giọng đọc trong đêm"
+  text: "Khi đêm xuống khu vườn, có một giọng đọc kinh từ xa, ấm và đều. Người ta ngồi lại nghe mà không ai nói gì."
+  realms: [jannah]
+  weight: 3
+  choices:
+    - id: listen
+      label: "Ngồi nghe tới hết"
+      outcomes:
+        - weight: 1
+          text: "Lời đọc chạm vào những chỗ trong bạn mà bạn không biết còn trống. Khi dứt, bạn thở dài, nhẹ."
+          effects: { iman: 2, spirit: 1 }
+    - id: join
+      label: "Cất giọng đọc theo"
+      outcomes:
+        - weight: 1
+          text: "Giọng bạn hòa vào giọng ấy, và nhiều người quay sang mỉm cười. Bạn đọc tới cuối, thấy mình thuộc về nơi này."
+          effects: { iman: 2, spirit: -1 }
+
+- id: jan_old_worry
+  status: draft
+  scene: [day, clear]
+  title: "Nỗi lo cũ"
+  text: "Giữa khu vườn bình yên, bạn bỗng nhớ tới những khoản nợ, hạn nộp và lo toan của đời trước. Chúng hiện lên rất nhỏ, như những chiếc lá khô."
+  realms: [jannah]
+  weight: 3
+  choices:
+    - id: laugh
+      label: "Bật cười với chúng"
+      outcomes:
+        - weight: 1
+          text: "Bạn cười tới khi đau bụng. Có một người đi ngang cũng cười theo, dù chưa biết lý do."
+          effects: { spirit: 2, iman: 1 }
+    - id: store
+      label: "Gom chúng lại làm bài học"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhặt từng chiếc lá khô và xếp lại. Ai hỏi bạn cũng có chuyện để kể."
+          effects: { iman: 1, spirit: 1 }
+
+# --- Jahannam ---
+
+- id: jah_red_stone
+  status: draft
+  scene: [day, fire]
+  title: "Đá đỏ giữa trưa"
+  text: "Mặt trời không lặn ở đây, và đá nóng dưới chân bạn như hơi thở của một con vật khổng lồ. Một hồn bên cạnh nói rằng ai tìm được bóng râm nhỏ nhất sẽ sống sót dài nhất."
+  realms: [jahannam]
+  weight: 4
+  choices:
+    - id: share_shade
+      label: "Chỉ chỗ có bóng râm cho các hồn khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn dẫn từng người tới một vách đá thấp. Họ chen chúc dưới bóng, và không ai nhìn bạn bằng ánh mắt thù ghét nữa."
+          effects: { burden: -2, iman: 1 }
+    - id: keep_shade
+      label: "Giữ bóng râm cho riêng mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi yên trong bóng mát nhỏ xíu, cố không nhìn những người đang cháy nắng. Sự mát mẻ ấy không đáng giá bằng nó đã hứa."
+          effects: { burden: 2, spirit: 1 }
+
+- id: jah_mercy_whisper
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Lời của lòng thương xót"
+  text: "Giữa đêm, bạn nghe một tiếng nói rất khẽ, không biết từ đâu, nhắc rằng lòng thương xót còn lớn hơn cơn giận. Câu ấy vang lên rồi lặng, như nằm ngoài ngọn lửa."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: hold
+      label: "Giữ câu ấy trong lòng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhắc lại câu ấy mỗi khi sức nóng dâng lên. Nó không làm nóng dịu đi, nhưng làm bạn chịu được."
+          effects: { iman: 2, burden: -2, spirit: -1 }
+    - id: doubt
+      label: "Không tin đó là dành cho bạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn quay mặt đi. Tiếng ấy lùi xa, nhưng không tắt hẳn."
+          effects: { burden: 1, spirit: 1 }
+
+- id: jah_cooling_wind
+  status: draft
+  scene: [night]
+  title: "Cơn gió lạ"
+  text: "Một cơn gió mát bất ngờ thổi qua vùng đá nóng, nhẹ như hơi thở. Các hồn ngẩng đầu lên, không dám tin vào cảm giác của mình."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: bask
+      label: "Đứng im hưởng cơn gió"
+      outcomes:
+        - weight: 1
+          text: "Gió lướt qua mặt bạn và đi mất. Bạn mang cảm giác ấy theo suốt cả đêm."
+          effects: { iman: 1, spirit: 1 }
+    - id: call
+      label: "Gọi các hồn khác ra đón gió"
+      outcomes:
+        - weight: 1
+          text: "Cả đám đông quay mặt về một hướng, nhắm mắt. Khi gió tắt, nhiều người còn đứng yên rất lâu."
+          effects: { iman: 2, burden: -1, spirit: -1 }
+
+- id: jah_memory_of_help
+  status: draft
+  scene: [day, fire]
+  title: "Việc tốt nhỏ nhặt"
+  text: "Trong sức nóng, bạn nhớ ra một lần bạn giúp ai đó mà không ai biết: đưa nước cho người lạ, nhường chỗ ngồi, che mưa cho một đứa trẻ. Ký ức nhỏ như một hạt cát nhưng sáng."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: cherish
+      label: "Nâng niu ký ức ấy như báu vật"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhắm mắt và sống lại khoảnh khắc ấy từng giây một. Có một giọt nước mát chảy xuống má."
+          effects: { burden: -2, iman: 1 }
+    - id: shrug
+      label: "Cho rằng nó chẳng đáng gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn gạt ký ức ấy đi. Nó lùi lại, nhưng không biến mất."
+          effects: { burden: 1, spirit: 1 }
+
+# --- Valhalla ---
+
+- id: val_boar_feast
+  status: draft
+  scene: [night, fire]
+  title: "Con lợn rừng thiêng"
+  text: "Mỗi tối con lợn rừng Saehrimnir được nấu chín và chia cho cả đại sảnh, rồi sáng hôm sau nó sống lại nguyên vẹn. Hôm nay đến lượt bạn cắt miếng đầu tiên."
+  realms: [valhalla]
+  weight: 4
+  choices:
+    - id: carve
+      label: "Cắt cho người ngồi bên cạnh trước"
+      outcomes:
+        - weight: 1
+          text: "Cả bàn reo lên, và người bên cạnh nâng sừng đáp lễ. Bạn thấy mình thuộc về đại sảnh ấy."
+          effects: { glory: 1, spirit: 1 }
+    - id: boast
+      label: "Giơ cao miếng thịt và hô to tên mình"
+      outcomes:
+        - weight: 1
+          text: "Tiếng cười vang như sấm. Có người hô theo, có người nhăn mặt, và bạn biết mình đã được nhớ tên."
+          effects: { glory: 2, rancor: 1 }
+
+- id: val_champion_duel
+  status: draft
+  scene: [day, fire]
+  title: "Trận đấu của người mạnh nhất"
+  text: "Sân giao đấu bỗng im bặt khi một Einherjar nổi tiếng bước ra và hỏi ai dám thử sức. Mọi cái đầu quay về phía bạn."
+  realms: [valhalla]
+  weight: 4
+  choices:
+    - id: accept
+      label: "Bước ra nhận lời thách đấu"
+      outcomes:
+        - weight: 1
+          text: "Bạn bị đánh ngã nhanh, nhưng ngã đẹp. Cả sân vỗ tay, và người ấy kéo bạn dậy cười lớn."
+          effects: { glory: 2, spirit: -1 }
+    - id: yield
+      label: "Nhường cho một người trẻ hơn"
+      outcomes:
+        - weight: 1
+          text: "Người trẻ ấy đỏ mặt rồi bước ra. Trận đấu hay hơn bạn nghĩ, và bạn vỗ tay lớn nhất."
+          effects: { spirit: 1, glory: 1 }
+
+- id: val_skald
+  status: draft
+  scene: [night, fire]
+  title: "Thi nhân hát sử thi"
+  text: "Một thi nhân ngồi giữa đại sảnh và hát một khúc về trận đánh cuối cùng của các vị thần. Giọng ông trầm và đều, và mọi chiến binh đều im lặng nghe."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: listen
+      label: "Ngồi nghe tới cuối khúc"
+      outcomes:
+        - weight: 1
+          text: "Khúc hát kết thúc ở chỗ chưa ai thắng. Cả đại sảnh im lặng một lúc rồi cùng nâng sừng."
+          effects: { glory: 1, rancor: -1 }
+    - id: add_verse
+      label: "Hát thêm một đoạn do chính bạn nghĩ ra"
+      outcomes:
+        - weight: 1
+          text: "Giọng bạn lạc nhịp, nhưng thi nhân cười và hát tiếp theo bạn. Cả bàn gõ sừng theo nhịp."
+          effects: { glory: 2, spirit: -1 }
+
+- id: val_doom_shadow
+  status: draft
+  sensitive: true
+  scene: [night, throne]
+  title: "Bóng của ngày tận thế"
+  text: "Có đêm, giữa tiếng cười, bạn bắt gặp Odin ngồi lặng im ở đầu bàn, nhìn xuống đôi tay mình. Ngài biết đại sảnh này rồi sẽ đổ, và ngài vẫn chuẩn bị."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: sit
+      label: "Ngồi xuống cạnh ngài"
+      outcomes:
+        - weight: 1
+          text: "Ngài không nói gì, nhưng rót thêm mật ong vào sừng của bạn. Hai người ngồi nhìn lửa cháy."
+          effects: { glory: 1, spirit: 1 }
+    - id: toast
+      label: "Nâng sừng mừng cho ngày tận thế"
+      outcomes:
+        - weight: 1
+          text: "Ngài mỉm cười nhợt nhạt rồi nâng sừng. Cả hai uống cạn, như những người biết rõ điều sắp tới."
+          effects: { glory: 2, rancor: 1 }
+
+# --- Hel ---
+
+- id: hel_cold_hearth
+  status: draft
+  scene: [night, fog]
+  title: "Bếp lửa lạnh"
+  text: "Bếp lửa ở Hel cháy bằng ánh sáng xanh nhạt, không tỏa nhiệt nhưng vẫn cho người ta cảm giác ở nhà. Một bà cụ ngồi cạnh bếp vẫy bạn lại ngồi cùng."
+  realms: [hel]
+  weight: 4
+  choices:
+    - id: sit
+      label: "Ngồi xuống cạnh bếp"
+      outcomes:
+        - weight: 1
+          text: "Bà kể chuyện ngày xưa của làng bà, đều đều như ru. Bạn ngồi nghe, thấy nỗi giận trong lòng nhạt dần."
+          effects: { rancor: -2, spirit: 1 }
+    - id: poke
+      label: "Khều ngọn lửa cho cháy to hơn"
+      outcomes:
+        - weight: 1
+          text: "Ngọn lửa xanh bùng lên một nhịp rồi lại dịu xuống. Bà cụ mỉm cười, bảo rằng nhiều người đã thử."
+          effects: { glory: 1 }
+
+- id: hel_old_friend
+  status: draft
+  scene: [night, fog]
+  title: "Người đến trước"
+  text: "Một người bạn cũ ngồi trong sương Hel, ngạc nhiên khi thấy bạn đến sớm như vậy. Người ấy đã ở đây nhiều năm, và quen với im lặng."
+  realms: [hel]
+  weight: 4
+  choices:
+    - id: talk
+      label: "Ngồi lại kể chuyện suốt đêm"
+      outcomes:
+        - weight: 1
+          text: "Hai người kể hết những chuyện chưa kịp kể. Khi trời xanh lên, cả hai đã mệt nhưng thấy vững hơn."
+          effects: { glory: 1, spirit: 1 }
+    - id: ask_news
+      label: "Hỏi tin của những người còn sống"
+      outcomes:
+        - weight: 1
+          text: "Người ấy kể những điều nghe được từ gió. Có tin vui và có tin buồn, và cả hai đều được nhận như nhau."
+          effects: { glory: 1, rancor: -1 }
+
+- id: hel_rage_at_dark
+  status: draft
+  scene: [night, fog]
+  title: "Gầm lên chống bóng tối"
+  text: "Một hồn trẻ đứng giữa sương và gầm lên, không phải giận ai, mà giận chính cái chết đã đến quá sớm. Tiếng gầm lẫn vào sương, và không ai đáp."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: join
+      label: "Gầm lên cùng người ấy"
+      outcomes:
+        - weight: 1
+          text: "Hai giọng vang lên giữa sương, và vài hồn khác cũng gầm theo. Cả Hel rung nhẹ như một chiếc trống lớn."
+          effects: { rancor: 2, glory: 1, spirit: -1 }
+    - id: calm
+      label: "Ngồi xuống bên và nghe người ấy khóc"
+      outcomes:
+        - weight: 1
+          text: "Hồn trẻ gục xuống, rồi khóc thật lâu. Bạn ngồi cạnh tới khi người ấy ngủ."
+          effects: { rancor: -1, spirit: 1 }
+
+- id: hel_goddess_visit
+  status: draft
+  sensitive: true
+  scene: [night, fog, throne]
+  title: "Nữ thần ghé qua"
+  text: "Hel, nữ thần của vương quốc này, đi chậm giữa các hồn, một nửa mặt tối và một nửa mặt sáng. Người không nói gì, chỉ đặt tay lên vai từng hồn một."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: bow
+      label: "Cúi đầu khi người đi qua"
+      outcomes:
+        - weight: 1
+          text: "Bàn tay lạnh dừng trên vai bạn một lúc. Bạn không thấy sợ, chỉ thấy mình được nhìn kỹ."
+          effects: { glory: 1, rancor: -1 }
+    - id: speak
+      label: "Hỏi người xem có điều gì phải chờ"
+      outcomes:
+        - weight: 1
+          text: "Người nhìn bạn một lúc rồi nói rằng ai ở đây cũng chờ cùng một điều. Câu trả lời không giúp ích, nhưng bạn nhớ rất lâu."
+          effects: { glory: 1, spirit: 1 }

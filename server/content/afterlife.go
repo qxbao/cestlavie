@@ -86,14 +86,18 @@ type JudgmentRule struct {
 
 // Judgment is the rule set of one or more Faiths of a Cosmology.
 type Judgment struct {
-	Cosmology string         `yaml:"cosmology"`
-	Faiths    []string       `yaml:"faiths"`
-	Rules     []JudgmentRule `yaml:"rules"`
+	Cosmology string   `yaml:"cosmology"`
+	Faiths    []string `yaml:"faiths"`
+	// Branches (optional) limits the rule set to these denominations of its Faiths; a rule set without
+	// Branches judges every branch no other rule set claims.
+	Branches []string       `yaml:"branches"`
+	Rules    []JudgmentRule `yaml:"rules"`
 }
 
 // JudgmentEnv is what Judgment rules see: the Faith, Devotion and the neutral Deed log (ADR 0002).
 type JudgmentEnv struct {
 	Faith    string         `expr:"faith"`
+	Branch   string         `expr:"branch"` // the denomination within the Faith ("" if it has none)
 	Devotion int            `expr:"devotion"`
 	Deeds    map[string]int `expr:"deeds"` // count by Deed kind
 	Age      int            `expr:"age"`
@@ -239,14 +243,24 @@ func (a *Afterlife) Imprint(id string) *Imprint {
 	return nil
 }
 
-// JudgmentFor returns the rule set that judges faith (nil if none does).
-func (a *Afterlife) JudgmentFor(faith string) *Judgment {
+// JudgmentFor returns the rule set for the whole Faith, the one that names no branch (nil if none does).
+func (a *Afterlife) JudgmentFor(faith string) *Judgment { return a.JudgmentForBranch(faith, "") }
+
+// JudgmentForBranch returns the rule set that judges a Life of faith and branch: the one that names the branch,
+// otherwise the one for the whole Faith (nil if none does).
+func (a *Afterlife) JudgmentForBranch(faith, branch string) *Judgment {
+	var whole *Judgment
 	for _, j := range a.Judgments {
-		if slices.Contains(j.Faiths, faith) {
+		if !slices.Contains(j.Faiths, faith) {
+			continue
+		}
+		if len(j.Branches) == 0 {
+			whole = j
+		} else if branch != "" && slices.Contains(j.Branches, branch) {
 			return j
 		}
 	}
-	return nil
+	return whole
 }
 
 // StatIDs lists the stat ids of a Cosmology, the shared memory stat included.
@@ -611,10 +625,18 @@ func (b *Bundle) checkJudgment(a *Afterlife, j *Judgment, covered map[string]boo
 		if !slices.Contains(FaithIDs, fa) || fa == "none" {
 			f("%q is not a Faith that can be judged ('none' is mapped to folk)", fa)
 		}
-		if covered[fa] {
-			f("Faith %q already has judgment rules", fa)
+		if len(j.Branches) == 0 {
+			if covered[fa] {
+				f("Faith %q already has judgment rules", fa)
+			}
+			covered[fa] = true
 		}
-		covered[fa] = true
+		for _, br := range j.Branches {
+			if covered[fa+"/"+br] {
+				f("branch %q of Faith %q already has judgment rules", br, fa)
+			}
+			covered[fa+"/"+br] = true
+		}
 	}
 	if len(j.Rules) == 0 || j.Rules[len(j.Rules)-1].When != "" {
 		f("the last rule must have no condition, so every Life is judged")

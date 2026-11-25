@@ -1,0 +1,35 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# The Conversion to Ásatrú (phase 4b-2): the only way into the Norse Cosmology (design: Realms of the first
+# Cosmologies, Norse thin: Ásatrú via Conversion or Anomaly). The Life then holds the Faith `other` in the
+# branch `asatru`, which the Norse Judgment rules read. Source note: docs/game-design.md. The card is draft.
+
+- id: conversion_asatru
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: Lời mời của những người thờ thần cổ
+  text: Một nhóm nhỏ tụ họp quanh đống lửa vào đêm đông để tưởng nhớ các vị thần Bắc Âu cổ. Họ mời bạn ngồi xuống, nghe và nâng ly.
+  when: "age >= 18 && year >= 1900 && territory in ['uk', 'usa', 'russia'] && faith != 'other'"
+  once: true
+  weight: 1.5
+  choices:
+    - id: join
+      label: Ngồi xuống và nâng ly cùng họ
+      outcomes:
+        - weight: 2
+          text: Bạn nâng ly cùng họ và đọc lời thề. Từ nay bạn theo những vị thần cổ ấy.
+          effects: { devotion: -10, relations: 1 }
+          faith: other
+          branch: asatru
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ của bạn còn sâu }
+        - weight: 1
+          bad: true
+          text: Bạn ngồi nghe suốt đêm nhưng không thấy mình thuộc về nơi này.
+          effects: { happiness: -1 }
+    - id: decline
+      label: Cảm ơn rồi ra về
+      outcomes:
+        - weight: 1
+          text: Bạn lịch sự từ chối và giữ nguyên đức tin của mình.
+          effects: { devotion: 1 }

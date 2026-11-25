@@ -75,6 +75,7 @@ type Env struct {
 	GDP        float64        `expr:"gdp"`  // Territory–year GDP per capita (thousand international dollars)
 	Gini       float64        `expr:"gini"` // Territory–year income inequality, 0–1
 	Faith      string         `expr:"faith"`
+	Branch     string         `expr:"branch"` // the denomination within the Faith ("" if it has none)
 	Memory     int            `expr:"memory"` // past-life memory carried into the Life (an Anomaly needs some)
 	Realm      string         `expr:"realm"`  // the Realm of the Afterlife ("" in a Life)
 	Soul       map[string]int `expr:"soul"`   // Cosmology stats by id, in the Afterlife
@@ -151,6 +152,8 @@ type Outcome struct {
 	Figures []FigureAdd `yaml:"figures"`
 	// Faith is a Conversion: the Life now holds this Faith.
 	Faith string `yaml:"faith"`
+	// Branch is the denomination a Conversion joins (default: the main branch of the Faith in the Territory).
+	Branch string `yaml:"branch"`
 	// Atheism is the confirmed, deliberate rejection of every Faith: the Life ends in Dissolution.
 	Atheism bool `yaml:"atheism"`
 }
@@ -403,6 +406,9 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	}
 	if o.Faith != "" && (!slices.Contains(FaithIDs, o.Faith) || o.Faith == "none") {
 		errs = append(errs, fmt.Errorf("event %q %s: faith %q is not a Faith a Life can convert to", eventID, where, o.Faith))
+	}
+	if o.Branch != "" && o.Faith == "" {
+		errs = append(errs, fmt.Errorf("event %q %s: branch %q needs a faith (a Conversion)", eventID, where, o.Branch))
 	}
 	errs = append(errs, b.checkOdds(eventID, where, o)...)
 	errs = append(errs, b.checkFigures(eventID, where, o)...)

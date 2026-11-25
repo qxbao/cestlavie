@@ -1,0 +1,141 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# Realms of Islam and the Norse (phase 4b-2, both thin): Barzakh, Jannah and Jahannam; Valhalla and Hel.
+# Source note: docs/game-design.md (Realms of the first Cosmologies); common Islamic tradition (the Barzakh of
+# waiting between death and the Day of Rising, the Garden, the Fire, which is a place of cleansing and not
+# forever for the believer) and the Eddic Norse tradition (Valhalla for the slain in battle, Hel for everyone
+# else, no punishment). No Realm is final: the Gate is open from every one.
+realms:
+  - id: barzakh
+    cosmology: islam
+    name: Barzakh
+    text: Một vùng mờ giữa hai thế giới, mỏng như tấm màn giữa đêm và bình minh. Bạn nằm yên chờ ngày mọi linh hồn được gọi dậy, và trong giấc chờ ấy bạn vẫn nghe được lời cầu nguyện của người còn sống.
+    pursuits:
+      - { id: "bar_wait", name: "Chờ ngày được gọi dậy", default: true, growth: { iman: 1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "bar_recall", name: "Nhớ lại những việc đã làm", growth: { burden: -1, iman: 1, spirit: -1 }, meets: [{ role: friend, chance: 0.08 }] }
+      - { id: "bar_hear", name: "Lắng nghe lời cầu của người sống", growth: { iman: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
+      - { id: "bar_doubt", name: "Cãi lại câu hỏi của hai thiên thần", growth: { burden: 2, spirit: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
+      - { id: "bar_to_jannah", name: "Được mở cổng khu vườn", when: "soul.iman >= 60 && soul.burden <= 35", to: "jannah" }
+      - { id: "bar_to_jahannam", name: "Bị đưa tới ngọn lửa", when: "soul.burden >= 60 && soul.iman < 45", to: "jahannam" }
+      - { id: "bar_gate", name: "Đến Cửa tái sinh", gate: true }
+    gate_options:
+      - &g_weaver
+        id: ganges_weavers
+        label: Một gia đình thợ dệt ở thung lũng sông Hằng
+        cost_text: Cái giá là những ngày làm việc dài bên khung cửi.
+        years: [1850, 1930]
+        territories: [india]
+        start: { health: -3, wealth: -3 }
+      - &g_tatar
+        id: tatar_town
+        label: Một thị trấn của người Tatar bên sông Volga
+        cost_text: Cái giá là một cuộc sống luôn phải giữ gìn bản sắc giữa người khác.
+        years: [1860, 1916]
+        territories: [russia]
+        start: { happiness: -3 }
+      - &g_docks
+        id: harbour_family
+        label: Một gia đình nhập cư bên bến cảng ở nước Anh
+        cost_text: Cái giá là phải học cách sống giữa những ánh nhìn xa lạ.
+        years: [1900, 1970]
+        territories: [uk]
+        start: { relations: -3 }
+      - &g_merchant
+        id: kind_merchants
+        label: Một gia đình thương nhân giàu lòng nhân ái ở Ấn Độ
+        cost_text: Cái giá là trách nhiệm với cả một họ hàng đông đúc.
+        when: soul.iman >= 60
+        years: [1900, 1946]
+        territories: [india]
+        start: { happiness: -2 }
+        imprint: blessing
+  - id: jannah
+    cosmology: islam
+    name: Jannah – Khu vườn
+    text: Một khu vườn có suối chảy dưới những tán cây trĩu quả, và trong gió có hương của những điều bạn từng mong đợi. Người ta ngồi bên nhau và không ai phải nhắc đến những gánh nặng cũ.
+    imprint: heavenly_grace
+    pursuits:
+      - { id: "jan_stroll", name: "Dạo bước giữa vườn", default: true, growth: { iman: 1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "jan_gather", name: "Quây quần bên người thân", growth: { iman: 1, spirit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
+      - { id: "jan_praise", name: "Tụng niệm và ngợi ca", growth: { iman: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
+      - { id: "jan_to_barzakh", name: "Quay lại vùng chờ để đón người thân", to: "barzakh" }
+      - { id: "jan_gate", name: "Đến Cửa tái sinh", gate: true }
+    gate_options:
+      - *g_weaver
+      - *g_tatar
+      - *g_merchant
+  - id: jahannam
+    cosmology: islam
+    name: Jahannam – Ngọn lửa
+    text: Một vùng đá đỏ nóng rực dưới bầu trời không có mây. Ngọn lửa ở đây là nơi thanh tẩy cho kẻ còn một chút đức tin, và là nỗi sợ cho kẻ nào chối bỏ tất cả.
+    imprint: scar
+    pursuits:
+      - { id: "jah_endure", name: "Chịu sức nóng đã định", default: true, growth: { burden: -2, spirit: -1 } }
+      - { id: "jah_repent", name: "Cầu xin ân xá", growth: { burden: -3, iman: 1, spirit: -1 }, meets: [{ role: friend, chance: 0.08 }] }
+      - { id: "jah_defy", name: "Gào lên chống cự", growth: { burden: 2, spirit: -1 }, meets: [{ role: enemy, chance: 0.1 }] }
+      - { id: "jah_up", name: "Được ân xá, bước ra khỏi lửa", when: "soul.burden <= 12", to: "barzakh" }
+      - { id: "jah_gate", name: "Đến Cửa tái sinh", gate: true }
+    gate_options:
+      - *g_weaver
+      - *g_tatar
+      - id: ruin_family
+        label: Một gia đình sa sút ở bến cảng Anh
+        cost_text: Cái giá là một tuổi thơ thiếu thốn và bất an.
+        years: [1900, 1970]
+        territories: [uk]
+        start: { wealth: -6, happiness: -4 }
+  - id: valhalla
+    cosmology: norse
+    name: Valhalla
+    text: Một đại sảnh lợp khiên vàng, nơi tiếng cười và tiếng giáo khua lẫn vào nhau. Ban ngày các chiến binh giao đấu cho đến khi ngã xuống, ban đêm vết thương lành lại và bữa tiệc lại bắt đầu.
+    imprint: valor_mark
+    pursuits:
+      - { id: "val_feast", name: "Dự tiệc trong đại sảnh", default: true, growth: { glory: 1, spirit: 1 }, meets: [{ role: friend, chance: 0.12 }] }
+      - { id: "val_duel", name: "Giao đấu giữa sân", growth: { glory: 2, spirit: -1 }, meets: [{ role: enemy, chance: 0.1 }] }
+      - { id: "val_listen", name: "Nghe thi nhân hát sử thi", growth: { glory: 1, rancor: -1 }, meets: [{ role: patron, chance: 0.08 }] }
+      - { id: "val_to_hel", name: "Xuống Hel thăm người thân", to: "hel" }
+      - { id: "val_gate", name: "Đến Cửa tái sinh", gate: true }
+    gate_options:
+      - &g_east_coast
+        id: east_coast_town
+        label: Một thị trấn ven biển ở miền Đông nước Anh
+        cost_text: Cái giá là những mùa biển dữ và một nếp sống nhiều rủi ro.
+        years: [1880, 1960]
+        territories: [uk]
+        start: { health: -2 }
+      - &g_prairie
+        id: prairie_settlers
+        label: Một nông trại của người di cư ở vùng thảo nguyên nước Mỹ
+        cost_text: Cái giá là sự cô lập giữa cánh đồng bao la.
+        years: [1880, 1935]
+        territories: [usa]
+        start: { relations: -3 }
+      - &g_river_north
+        id: river_north
+        label: Một làng ven sông ở miền Bắc nước Nga
+        cost_text: Cái giá là những mùa đông không có điểm dừng.
+        years: [1870, 1916]
+        territories: [russia]
+        start: { health: -3 }
+      - &g_sailors
+        id: sailor_family
+        label: Một gia đình thủy thủ ở bờ biển phía Bắc
+        cost_text: Cái giá là người cha luôn vắng nhà, và nỗi lo chờ đợi.
+        when: soul.glory >= 60
+        years: [1890, 1950]
+        territories: [uk]
+        start: { happiness: -3 }
+        imprint: valor_mark
+  - id: hel
+    cosmology: norse
+    name: Hel
+    text: Vương quốc lạnh và đầy sương của nữ thần Hel. Không ai bị trừng phạt ở đây. Những hồn chết vì bệnh hay tuổi già ngồi bên nhau dưới trần đá, chờ ngày tận thế mà họ biết sẽ đến.
+    pursuits:
+      - { id: "hel_wait", name: "Ngồi chờ bên bếp lửa lạnh", default: true, growth: { rancor: -1, glory: 1 }, meets: [{ role: friend, chance: 0.12 }] }
+      - { id: "hel_tell", name: "Kể chuyện cho những hồn mới đến", growth: { glory: 1, spirit: 1 }, meets: [{ role: patron, chance: 0.1 }] }
+      - { id: "hel_rage", name: "Gầm lên chống lại bóng tối", growth: { rancor: 2, glory: 1, spirit: -1 }, meets: [{ role: enemy, chance: 0.1 }] }
+      - { id: "hel_to_valhalla", name: "Được Valkyrie gọi lên đại sảnh", when: "soul.glory >= 60", to: "valhalla" }
+      - { id: "hel_gate", name: "Đến Cửa tái sinh", gate: true }
+    gate_options:
+      - *g_east_coast
+      - *g_prairie
+      - *g_river_north

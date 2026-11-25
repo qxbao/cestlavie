@@ -1,0 +1,661 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events of Christianity (phase 4b-2): Paradise, Purgatory, Limbo and the aerial toll-houses (one sin
+# to each toll-house). Source note: docs/game-design.md (Realms of the first Cosmologies); common Christian
+# tradition, the toll-houses of Orthodox teaching. Cards that touch children, the dead or sacred figures are
+# marked sensitive. All cards are draft.
+
+# --- Paradise ---
+
+- id: par_old_friend
+  status: draft
+  scene: [day]
+  title: "Người bạn ở bậc thang"
+  text: "Trên một bậc thang sáng, một người bạn cũ ngồi đung đưa đôi chân như hồi còn nhỏ. Anh vẫy bạn lại ngồi cạnh và nói rằng anh đã đợi bạn khá lâu."
+  realms: [paradise]
+  weight: 4
+  choices:
+    - id: sit
+      label: "Ngồi xuống bên anh"
+      outcomes:
+        - weight: 1
+          text: "Hai người ngồi im lặng nhìn ánh sáng đổi màu. Chẳng ai cần nói gì, và bạn thấy lòng mình đầy."
+          effects: { grace: 1, spirit: 1 }
+    - id: ask
+      label: "Hỏi anh về những năm đã qua"
+      outcomes:
+        - weight: 1
+          text: "Anh kể rất nhiều chuyện, cả những chuyện bạn không biết. Có những điều làm bạn bật cười và có những điều làm bạn cúi đầu."
+          effects: { grace: 1 }
+
+- id: par_orchard
+  status: draft
+  scene: [day, spring]
+  title: "Vườn cây không có mùa"
+  text: "Cây táo ở đây vừa ra hoa vừa trĩu quả, và không ai hái nó cả. Một bà cụ ngồi dưới gốc, cười và nói rằng quả ở đây chỉ ngon khi được chia."
+  realms: [paradise]
+  weight: 3
+  choices:
+    - id: share
+      label: "Hái quả chia cho những người đi ngang"
+      outcomes:
+        - weight: 1
+          text: "Bạn hái đầy hai tay rồi chia ra. Quả nào cũng vị ngọt thanh, và người nhận cười như trẻ con."
+          effects: { grace: 2, spirit: -1 }
+    - id: rest
+      label: "Ngồi dưới gốc cây cùng bà cụ"
+      outcomes:
+        - weight: 1
+          text: "Bà kể về những người đã ngồi dưới gốc cây này trước bạn. Bạn dựa lưng vào thân cây và ngủ một giấc ngắn."
+          effects: { spirit: 1 }
+
+- id: par_child_question
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Câu hỏi của một đứa trẻ"
+  text: "Một hồn bé tí kéo tay áo bạn và hỏi ở đây có ai buồn không. Bạn nhìn quanh, và thật thà không biết nên trả lời thế nào."
+  realms: [paradise]
+  weight: 3
+  choices:
+    - id: honest
+      label: "Nói rằng đôi khi vẫn có nỗi nhớ"
+      outcomes:
+        - weight: 1
+          text: "Đứa bé gật đầu như đã biết trước, rồi nắm tay bạn. Hai người cùng đi tới một chỗ có ánh sáng ấm."
+          effects: { grace: 1, spirit: 1 }
+    - id: reassure
+      label: "Nói rằng ở đây không ai buồn cả"
+      outcomes:
+        - weight: 1
+          text: "Đứa bé cười và chạy đi. Bạn đứng nhìn theo và tự hỏi liệu mình vừa nói thật hay không."
+          effects: { grace: 1, sin: 1 }
+
+- id: par_hourless
+  status: draft
+  scene: [day, clear]
+  title: "Giờ không có đồng hồ"
+  text: "Bạn nhận ra mình đã ngồi bên một dòng sông sáng rất lâu mà không thấy chán. Trong đầu bạn vang lên thói quen cũ: lẽ ra giờ này bạn phải đi làm một việc gì đó."
+  realms: [paradise]
+  weight: 3
+  choices:
+    - id: let_go
+      label: "Để thói quen cũ tan đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn thả lỏng vai, và cảm giác phải chạy theo cái gì đó dần nhạt. Dòng sông vẫn chảy như thế."
+          effects: { spirit: 2, sin: -1 }
+    - id: find_task
+      label: "Đi tìm một việc nhỏ để làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn giúp một thiên thần xếp lại những chiếc ghế dài ở sân hát. Việc không cần thiết, nhưng bạn thấy vui."
+          effects: { grace: 1, power: 1 }
+
+- id: par_hymn
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Bài thánh ca dang dở"
+  text: "Bạn nghe một giọng hát từ xa, một bài thánh ca mà mẹ bạn từng hát nhưng không bao giờ hát hết. Ai đó đang hát tiếp đoạn cuối."
+  realms: [paradise]
+  weight: 3
+  choices:
+    - id: join
+      label: "Cất giọng hát cùng"
+      outcomes:
+        - weight: 1
+          text: "Bạn hát đoạn bạn chưa bao giờ nghe, mà lời cứ tự nhiên đến. Người hát nhìn sang bạn và mỉm cười."
+          effects: { grace: 2 }
+    - id: listen
+      label: "Đứng nghe tới cuối"
+      outcomes:
+        - weight: 1
+          text: "Giọng hát dừng, và trong im lặng bạn nghe thấy giọng mẹ nói rằng thế là đủ. Bạn đứng thật lâu."
+          effects: { grace: 1, spirit: 1 }
+
+- id: par_old_enemy
+  status: draft
+  scene: [day]
+  title: "Người từng làm bạn khổ"
+  text: "Bạn nhận ra một người ngồi cách xa, người đã làm bạn đau trong đời trước. Người ấy cũng nhận ra bạn, và cúi đầu."
+  realms: [paradise]
+  weight: 3
+  choices:
+    - id: approach
+      label: "Đi tới và ngồi cạnh"
+      outcomes:
+        - weight: 1
+          text: "Cả hai ngồi im thật lâu. Rồi người ấy nói một câu xin lỗi rất nhỏ, và bạn thấy điều gì đó trong mình nới lỏng."
+          effects: { grace: 2, sin: -2 }
+    - id: nod
+      label: "Gật đầu chào rồi đi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Cái gật đầu của bạn đủ để người ấy ngẩng lên. Bạn đi tiếp, lòng nhẹ hơn một chút nhưng chưa hết."
+          effects: { grace: 1 }
+
+- id: par_window
+  status: draft
+  sensitive: true
+  scene: [night, clear]
+  title: "Ô cửa nhìn xuống dương gian"
+  text: "Có một ô cửa nhỏ trên cao, nơi người ta đứng nhìn xuống dương gian. Bạn thấy ánh đèn của một thành phố, và đâu đó trong đó có người vẫn nhớ đến bạn."
+  realms: [paradise]
+  weight: 3
+  choices:
+    - id: watch
+      label: "Đứng nhìn thật lâu"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn tới khi đèn tắt dần. Bạn mong họ ổn, và lần đầu hiểu mong chờ cũng là một lời cầu nguyện."
+          effects: { grace: 1, spirit: -1 }
+    - id: turn_away
+      label: "Quay đi để khỏi vương vấn"
+      outcomes:
+        - weight: 1
+          text: "Bạn bước khỏi ô cửa. Nỗi nhớ vẫn theo bạn, nhưng nhẹ như một chiếc lá."
+          effects: { spirit: 1 }
+
+- id: par_nameless_ache
+  status: draft
+  scene: [day]
+  title: "Nỗi nhớ không gọi tên"
+  text: "Giữa sự bình yên, bạn thấy một nỗi nhớ rất nhẹ, như hơi thở của một điều gì đó chưa kịp làm. Bạn không biết đó là điều gì."
+  realms: [paradise]
+  weight: 3
+  choices:
+    - id: follow
+      label: "Lần theo nỗi nhớ xem nó dẫn tới đâu"
+      outcomes:
+        - weight: 1
+          text: "Nỗi nhớ dẫn bạn tới một bậc thang xuống phía Luyện Ngục. Bạn đứng nhìn xuống thật lâu rồi mới quay lại."
+          effects: { grace: 1, sin: -1 }
+    - id: accept
+      label: "Nhận nó như một phần của mình"
+      outcomes:
+        - weight: 1
+          text: "Nỗi nhớ không đi, nhưng nó không còn đau nữa. Bạn thấy mình trọn vẹn hơn."
+          effects: { spirit: 1, grace: 1 }
+
+# --- Purgatory ---
+
+- id: pur_ash_walk
+  status: draft
+  scene: [day, fog]
+  title: "Con đường tro"
+  text: "Con đường qua bãi tro dài hơn bạn nhớ, và mỗi bước chân để lại một vết tro mới. Có người đi ngược chiều, vai gánh nặng hơn bạn."
+  realms: [purgatory]
+  weight: 4
+  choices:
+    - id: keep_walking
+      label: "Cúi đầu đi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi từng bước một, không nhìn lên. Cuối con đường bạn thấy mình nhẹ đi, dù không hiểu vì sao."
+          effects: { sin: -2, spirit: -1 }
+    - id: greet
+      label: "Gật đầu chào người đi ngược chiều"
+      outcomes:
+        - weight: 1
+          text: "Người ấy dừng lại, nhìn bạn, và khẽ nói rằng cả hai cùng đi. Có thế thôi, nhưng đủ để tiếp tục."
+          effects: { grace: 1, sin: -1 }
+
+- id: pur_fire_rest
+  status: draft
+  scene: [night, fire]
+  title: "Nghỉ bên đống lửa nhỏ"
+  text: "Một đống lửa nhỏ cháy bên đường. Lửa ở đây không làm bỏng da mà làm ấm điều gì sâu hơn, và những hồn mệt ngồi quây quanh."
+  realms: [purgatory]
+  weight: 3
+  choices:
+    - id: sit
+      label: "Ngồi xuống sưởi cùng"
+      outcomes:
+        - weight: 1
+          text: "Hơi ấm lan ra từ ngực bạn. Có điều gì đó cứng và lạnh trong bạn tan dần, như băng trong tay."
+          effects: { sin: -2, spirit: 1 }
+    - id: pass
+      label: "Đi tiếp, chưa dám nghỉ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi qua đống lửa mà không dừng. Phía sau, có người gọi với theo một câu chúc ngắn."
+          effects: { sin: -1 }
+
+- id: pur_fellow
+  status: draft
+  scene: [day, fog]
+  title: "Người cùng gánh"
+  text: "Một hồn bên cạnh bạn đang chịu một gánh rất giống gánh của bạn. Người ấy kể mình đã làm gì, và đó chính là điều bạn cũng đã làm."
+  realms: [purgatory]
+  weight: 3
+  choices:
+    - id: confess
+      label: "Nói thật điều của chính mình"
+      outcomes:
+        - weight: 1
+          text: "Hai người nói với nhau không giấu giếm điều gì. Khi nói xong, gánh của cả hai đều nhẹ đi."
+          effects: { sin: -3, grace: 1 }
+    - id: console
+      label: "Chỉ an ủi người ấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn vỗ vai người ấy và nói những lời tử tế. Bạn không kể gì về mình, và điều ấy vẫn đè trong ngực."
+          effects: { grace: 1 }
+
+- id: pur_heavy_stone
+  status: draft
+  scene: [day]
+  title: "Viên đá nặng"
+  text: "Mỗi hồn ở đây mang một viên đá, và đá của bạn đang nặng hơn hôm qua. Một thiên thần đứng bên đường, không giúp, chỉ nhìn bạn."
+  realms: [purgatory]
+  weight: 3
+  choices:
+    - id: carry
+      label: "Tự mang tới cùng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghiến răng đi tiếp. Khi tới nơi, viên đá hóa thành bụi nhỏ trong tay bạn."
+          effects: { sin: -3, spirit: -1 }
+    - id: ask
+      label: "Xin thiên thần giúp"
+      outcomes:
+        - weight: 1
+          text: "Thiên thần nói rằng được giúp cũng là một cách chuộc lỗi. Người đặt một tay lên đá, và đá nhẹ hẳn đi."
+          effects: { sin: -2, grace: 1 }
+
+- id: pur_prayers_rising
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Lời cầu từ trên cao"
+  text: "Giữa bãi tro, một tia sáng nhỏ rơi xuống bên bạn như một giọt mưa. Bạn nghe tiếng một người đọc kinh cầu cho các linh hồn, xa lắm, và tiếng ấy đang đến."
+  realms: [purgatory]
+  weight: 3
+  choices:
+    - id: receive
+      label: "Đứng im đón lấy"
+      outcomes:
+        - weight: 1
+          text: "Ánh sáng chạm vào bạn rồi tan. Bạn thấy nhẹ đi như vừa có người đỡ bớt gánh nặng trên vai."
+          effects: { sin: -3, grace: 1 }
+    - id: share
+      label: "Nhường cho một hồn mệt hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đẩy tia sáng về phía một hồn đang ngồi gục. Người ấy ngẩng lên, ngạc nhiên rồi mỉm cười."
+          effects: { grace: 2, sin: -1 }
+
+- id: pur_old_enemy
+  status: draft
+  scene: [day, fog]
+  title: "Người xưa trong sương"
+  text: "Một người từng là kẻ thù của bạn đi qua con đường tro, chậm và cúi đầu. Người ấy không nhận ra bạn ngay."
+  realms: [purgatory]
+  weight: 3
+  choices:
+    - id: forgive
+      label: "Gọi tên và tha thứ"
+      outcomes:
+        - weight: 1
+          text: "Người ấy giật mình rồi khóc lặng lẽ. Cả hai cùng bước đi một đoạn, không ai nói thêm lời nào."
+          effects: { sin: -3, grace: 1 }
+    - id: avoid
+      label: "Rẽ sang lối khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn rẽ đi. Cảm giác nhẹ nhõm chỉ kéo dài chốc lát, rồi thay bằng một điều gì như tiếc."
+          effects: { sin: 1, spirit: 1 }
+
+- id: pur_angel_visit
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Thiên thần ghé qua"
+  text: "Một thiên thần từ Thiên Đàng xuống thăm Luyện Ngục, tay mang một bình nước nhỏ. Người đi giữa các hồn, rót cho từng người một ngụm."
+  realms: [purgatory]
+  weight: 3
+  choices:
+    - id: drink
+      label: "Nhận ngụm nước"
+      outcomes:
+        - weight: 1
+          text: "Nước mát lạnh và có vị của một buổi sáng nào đó thời thơ ấu. Bạn thấy nước mắt chảy mà không hiểu vì sao."
+          effects: { grace: 2, spirit: 1 }
+    - id: give
+      label: "Xin phần của mình cho hồn bên cạnh"
+      outcomes:
+        - weight: 1
+          text: "Thiên thần nhìn bạn một lúc rồi rót thêm cho cả hai. Người ấy nói điều như vậy cũng được ghi lại."
+          effects: { grace: 2, sin: -1 }
+
+- id: pur_despair
+  status: draft
+  scene: [night, fog]
+  title: "Cơn tuyệt vọng"
+  text: "Một đêm bạn thấy mọi công sức bấy lâu đều vô ích, và nỗi buồn ập tới như một cơn lũ. Có tiếng thì thầm bảo bạn bỏ cuộc cho xong."
+  realms: [purgatory]
+  weight: 3
+  choices:
+    - id: resist
+      label: "Nhớ lại lý do mình bắt đầu"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhớ tới một khuôn mặt, một câu nói. Cơn tuyệt vọng lùi lại từng chút, và bạn vẫn ngồi đó thở."
+          effects: { grace: 1, spirit: 1, sin: -1 }
+    - id: give_in
+      label: "Mặc cho nỗi buồn cuốn đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn gục xuống và khóc cho tới sáng. Khi dậy, nỗi buồn vẫn còn, nhưng bạn đã mệt tới mức nó không đủ sức đè."
+          effects: { spirit: -1, sin: -1 }
+
+# --- Limbo ---
+
+- id: lim_meadow_game
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Trò chơi trên đồng cỏ xám"
+  text: "Đám trẻ đang chơi một trò không ai nhớ luật, và mỗi đứa đặt luật theo ý mình. Một đứa gọi bạn vào, và nói bạn có thể làm vua."
+  realms: [limbo]
+  weight: 4
+  choices:
+    - id: play
+      label: "Vào chơi cùng"
+      outcomes:
+        - weight: 1
+          text: "Trò chơi rối tung và vui đến mức cả đồng cỏ rộn lên tiếng cười. Ánh sáng xám sáng lên một chút."
+          effects: { grace: 1, spirit: 1 }
+    - id: referee
+      label: "Làm người phân xử"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt ra một luật mới, và cả đám cãi nhau rồi đồng ý. Có đứa nhìn bạn ngưỡng mộ."
+          effects: { grace: 1, power: 1 }
+
+- id: lim_story_older
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Chuyện của đứa lớn hơn"
+  text: "Một hồn lớn hơn ngồi giữa đám trẻ và kể một câu chuyện về những người từng sống rất lâu trước họ. Mọi đứa im lặng nghe, mắt tròn xoe."
+  realms: [limbo]
+  weight: 3
+  choices:
+    - id: listen
+      label: "Ngồi nghe tới hết"
+      outcomes:
+        - weight: 1
+          text: "Câu chuyện kết thúc ở một chỗ lửng lơ, và đứa nào cũng đòi nghe tiếp. Bạn nhận ra mình cũng muốn vậy."
+          effects: { grace: 1 }
+    - id: ask
+      label: "Hỏi vì sao chúng mình ở đây"
+      outcomes:
+        - weight: 1
+          text: "Hồn lớn không biết câu trả lời, nhưng không giả vờ biết. Người nói điều đó cũng ổn, và cả đám gật đầu."
+          effects: { grace: 1, spirit: 1 }
+
+- id: lim_gray_light
+  status: draft
+  scene: [day, fog]
+  title: "Ánh sáng xám"
+  text: "Ánh sáng ở Lâm Bô không nóng cũng không lạnh, và nó không đổi theo giờ. Có hôm bạn thấy nó hơi ấm hơn bình thường, như có ai đang nhìn về phía này."
+  realms: [limbo]
+  weight: 3
+  choices:
+    - id: bask
+      label: "Đứng dưới ánh sáng ấy"
+      outcomes:
+        - weight: 1
+          text: "Ánh sáng ấm lên rồi dịu xuống. Bạn không biết ai gửi nó, nhưng bạn biết nó dành cho bạn."
+          effects: { grace: 2 }
+    - id: call
+      label: "Gọi to xem có ai trả lời"
+      outcomes:
+        - weight: 1
+          text: "Tiếng bạn vang trên đồng cỏ rồi tan. Không ai đáp, nhưng ánh sáng chớp một lần."
+          effects: { grace: 1, spirit: -1 }
+
+- id: lim_lost_toy
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Món đồ chơi lạc"
+  text: "Một đứa bé ngồi khóc giữa bãi cỏ vì làm mất món đồ chơi duy nhất, dù nó chẳng nhớ món đồ ấy trông ra sao. Những đứa khác ngồi xa, không biết làm gì."
+  realms: [limbo]
+  weight: 3
+  choices:
+    - id: comfort
+      label: "Ngồi xuống bên và nghe em kể"
+      outcomes:
+        - weight: 1
+          text: "Em kể rất lâu về một thứ không có thật, và bạn nghe như nó có thật. Rồi em ngừng khóc."
+          effects: { grace: 2, spirit: -1 }
+    - id: make
+      label: "Làm cho em một món đồ chơi mới bằng cỏ"
+      outcomes:
+        - weight: 1
+          text: "Món đồ tết bằng cỏ xấu xí, nhưng em ôm nó như báu vật. Cả đám kéo tới xin bạn làm cho."
+          effects: { grace: 1, power: 1 }
+
+- id: lim_why
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Vì sao ở đây"
+  text: "Đêm xuống, một hồn bé thắc mắc vì sao có những đứa trẻ được lên ánh sáng còn những đứa khác thì ở lại. Bạn chưa từng nghĩ đến điều ấy, và em hỏi với đôi mắt rất thật."
+  realms: [limbo]
+  weight: 3
+  choices:
+    - id: honest
+      label: "Nói rằng bạn cũng không biết"
+      outcomes:
+        - weight: 1
+          text: "Em gật đầu và dựa vào vai bạn. Hai người ngồi nhìn bầu trời xám cho tới khi ngủ thiếp đi."
+          effects: { grace: 1, spirit: 1 }
+    - id: hope
+      label: "Nói rằng một ngày ánh sáng sẽ gọi tên em"
+      outcomes:
+        - weight: 1
+          text: "Em mỉm cười và nắm chặt tay bạn. Bạn mong mình vừa nói đúng."
+          effects: { grace: 2 }
+
+- id: lim_keeper
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Người trông trẻ"
+  text: "Một người lớn mặc áo trắng đi giữa các hồn bé, không nói nhiều, chỉ đặt tay lên đầu từng đứa một. Người ấy dừng lại bên bạn một lúc lâu hơn những đứa khác."
+  realms: [limbo]
+  weight: 3
+  choices:
+    - id: ask
+      label: "Hỏi người ấy có tên không"
+      outcomes:
+        - weight: 1
+          text: "Người ấy chỉ mỉm cười và nói rằng tên không quan trọng bằng việc có mặt. Bàn tay ấy ấm hơn ánh sáng quanh đây."
+          effects: { grace: 2, spirit: 1 }
+    - id: cling
+      label: "Ôm lấy tay áo người ấy"
+      outcomes:
+        - weight: 1
+          text: "Người ấy không rút tay ra. Người ngồi xuống, và cho bạn dựa vào mình tới khi bạn ngủ."
+          effects: { grace: 1, spirit: 1 }
+
+# --- Aerial toll-houses: one sin to each ---
+
+- id: toll_vanity
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Trạm kiêu hãnh"
+  text: "Ở trạm đầu tiên, một con quỷ giơ lên tấm gương, trong đó mọi lần bạn tự đắc về mình hiện lên rất rõ. Thiên thần giữ sổ hỏi bạn có nhận không."
+  realms: [toll_houses]
+  weight: 4
+  choices:
+    - id: accept
+      label: "Nhận rằng mình đã tự đắc"
+      outcomes:
+        - weight: 1
+          text: "Bạn thừa nhận từng điều một. Con quỷ lùi lại, tấm gương mờ đi, và thiên thần ghi một dòng nhỏ."
+          effects: { sin: -3, grace: 1 }
+    - id: justify
+      label: "Biện hộ rằng đó là lòng tự trọng"
+      outcomes:
+        - weight: 1
+          text: "Con quỷ cười, thiên thần im lặng. Bạn đi qua, nhưng tiếng cười kia còn bám theo."
+          effects: { sin: 1, spirit: 1 }
+
+- id: toll_lies
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Trạm dối trá"
+  text: "Ở trạm kế tiếp, những lời nói dối của bạn bay quanh như đàn chim đen. Con quỷ gọi từng con một, và bạn nhận ra con nào cũng quen."
+  realms: [toll_houses]
+  weight: 4
+  choices:
+    - id: name
+      label: "Tự gọi tên từng lời nói dối"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói đến lời cuối cùng thì đàn chim tan thành khói. Con quỷ quay đi, bực bội."
+          effects: { sin: -3, spirit: -1 }
+    - id: deny
+      label: "Phủ nhận rằng đó là của bạn"
+      outcomes:
+        - weight: 1
+          text: "Đàn chim đáp xuống vai bạn, ríu rít. Bạn đi tiếp với cái bóng đen trên lưng."
+          effects: { sin: 2 }
+
+- id: toll_anger
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Trạm giận dữ"
+  text: "Ở trạm thứ ba, con quỷ nhắc lại những lần bạn nổi giận, từng lời to tiếng, từng món đồ bị ném. Thiên thần ngồi nghe với vẻ mệt mỏi."
+  realms: [toll_houses]
+  weight: 4
+  choices:
+    - id: sorry
+      label: "Xin lỗi những người đã bị tổn thương"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói lời xin lỗi với những người không còn ở đó. Con quỷ lặng đi, và thiên thần xóa một dòng."
+          effects: { sin: -3, grace: 1 }
+    - id: reason
+      label: "Giải thích rằng họ đáng bị như thế"
+      outcomes:
+        - weight: 1
+          text: "Lời giải thích của bạn nghe hợp lý, nhưng rỗng. Con quỷ ghi nhận rồi nhường đường."
+          effects: { sin: 1, spirit: 1 }
+
+- id: toll_greed
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Trạm tham lam"
+  text: "Ở trạm thứ tư, con quỷ đặt lên một chiếc cân những thứ bạn đã giữ lại cho mình khi người khác thiếu. Cán cân nghiêng, và tiếng kim loại kêu rất khẽ."
+  realms: [toll_houses]
+  weight: 4
+  choices:
+    - id: give_back
+      label: "Xin được trả lại những gì có thể"
+      outcomes:
+        - weight: 1
+          text: "Thiên thần gật đầu và ghi chú. Bạn nhìn chiếc cân nhẹ dần, mỗi lần một ít."
+          effects: { sin: -3, grace: 1 }
+    - id: bargain
+      label: "Mặc cả với con quỷ"
+      outcomes:
+        - weight: 1
+          text: "Con quỷ thích thú, và hai bên cò kè khá lâu. Bạn qua được, nhưng với một món nợ nhỏ phải trả sau."
+          effects: { sin: 1, power: 1 }
+
+- id: toll_envy
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Trạm ganh tị"
+  text: "Ở trạm thứ năm, con quỷ nhắc những lần bạn không vui khi người khác thành công. Nó nói rất nhẹ, như thể đó là chuyện bình thường của con người."
+  realms: [toll_houses]
+  weight: 4
+  choices:
+    - id: bless
+      label: "Chúc phúc cho những người ấy ngay bây giờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc từng cái tên và chúc họ bình an. Con quỷ nhăn mặt, và thiên thần mỉm cười."
+          effects: { sin: -3, grace: 1 }
+    - id: shrug
+      label: "Nhún vai, bảo ai cũng thế cả"
+      outcomes:
+        - weight: 1
+          text: "Con quỷ gật đầu thích thú. Thiên thần ghi thêm một dòng và lặng im."
+          effects: { sin: 1 }
+
+- id: toll_neglect
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Trạm thờ ơ"
+  text: "Ở trạm thứ sáu, con quỷ không nhắc điều bạn làm mà nhắc điều bạn không làm: những người bạn đi ngang mà không dừng, những lời cầu xin bạn nghe mà không đáp."
+  realms: [toll_houses]
+  weight: 4
+  choices:
+    - id: admit
+      label: "Nhận rằng mình đã làm ngơ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận ra những gương mặt ấy rõ hơn bạn tưởng. Thiên thần chép tên họ vào cuốn sổ, để bạn nhớ cầu cho họ."
+          effects: { sin: -3, grace: 2 }
+    - id: excuse
+      label: "Nói rằng khi ấy bạn quá bận"
+      outcomes:
+        - weight: 1
+          text: "Lời cớ nghe quen thuộc và nhẹ như tro. Thiên thần để bạn đi, nhưng không nhìn theo."
+          effects: { sin: 1, spirit: 1 }
+
+- id: toll_gossip
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Trạm lời đồn"
+  text: "Ở trạm thứ bảy, con quỷ mở một cuốn sổ ghi lại những lời bạn nói sau lưng người khác, và đọc lại bằng chính giọng của bạn. Bạn bật đỏ mặt, dù không còn mặt."
+  realms: [toll_houses]
+  weight: 4
+  choices:
+    - id: apologise
+      label: "Xin tha thứ vì từng lời một"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói tới lời cuối cùng, và cuốn sổ gập lại từ từ. Con quỷ nhún vai rồi nhường chỗ."
+          effects: { sin: -3, spirit: -1 }
+    - id: tease
+      label: "Nói rằng ai chẳng nói thế"
+      outcomes:
+        - weight: 1
+          text: "Con quỷ cười toe, và cuốn sổ vẫn mở. Bạn đi qua, nhưng nghe giọng mình lặp lại phía sau."
+          effects: { sin: 1, power: 1 }
+
+- id: toll_last
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Trạm cuối cùng"
+  text: "Ở trạm cuối, không có con quỷ nào cả. Chỉ có một thiên thần đứng đợi và hỏi bạn một câu duy nhất: bạn có tin rằng mình có thể được tha không."
+  realms: [toll_houses]
+  weight: 4
+  choices:
+    - id: yes
+      label: "Trả lời rằng bạn hy vọng"
+      outcomes:
+        - weight: 1
+          text: "Thiên thần gật đầu và mở cửa. Phía sau là ánh sáng, và bạn không cần che mắt."
+          effects: { grace: 2, sin: -2 }
+    - id: no
+      label: "Trả lời rằng bạn không xứng"
+      outcomes:
+        - weight: 1
+          text: "Thiên thần im lặng rất lâu rồi nói rằng đó là câu trả lời thật nhất bạn từng nói. Người vẫn mở cửa."
+          effects: { grace: 1, sin: -2, spirit: 1 }

@@ -43,8 +43,9 @@ const backdrops: Record<"blessed" | "shadow" | "torment", RealmPart> = {
 
 const { blessed, shadow, torment } = backdrops;
 const hells = Object.fromEntries(Array.from({ length: 18 }, (_, i) => [`hell_${i + 1}`, torment]));
+const circles = Object.fromEntries(Array.from({ length: 9 }, (_, i) => [`circle_${i + 1}`, torment]));
 
-/** Realm backdrops by Realm id: the Underworld – Six Paths Realms (phase 4b) share the three backdrops until
+/** Realm backdrops by Realm id: the Realms of every Cosmology (phases 4b, 4b-2) share the three backdrops until
  *  they get hand-drawn art of their own: the Ten Courts and the places of the dead in grey-blue, the eighteen
  *  hells, the hungry-ghost and Asura realms in red-black, Heaven, the ancestors and the Pure Land in gold-jade. */
 export const realms: Record<string, RealmPart> = {
@@ -52,4 +53,9 @@ export const realms: Record<string, RealmPart> = {
   ten_courts: shadow, homeward_terrace: shadow, wrongly_dead: shadow, animal: shadow,
   hungry_ghosts: torment, asura: torment, ...hells,
   heaven: blessed, ancestors: blessed, pure_land: blessed,
+  // Christianity, Islam and the Norse (phase 4b-2): the nine circles of Hell in red-black, Paradise, Jannah and
+  // Valhalla in gold-jade, the places of waiting (Purgatory, Limbo, the toll-houses, Barzakh, Hel) in grey-blue.
+  ...circles, jahannam: torment,
+  paradise: blessed, jannah: blessed, valhalla: blessed,
+  purgatory: shadow, limbo: shadow, toll_houses: shadow, barzakh: shadow, hel: shadow,
 };
