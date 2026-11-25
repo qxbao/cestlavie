@@ -33,12 +33,13 @@ const (
 	StatRenown     = "renown"
 	StatHeat       = "heat" // cools down over time
 	StatUnderworld = "underworld"
+	StatDevotion   = "devotion" // how deeply the Life holds its Faith, 0–100
 )
 
 // Stats lists the stats in a fixed order.
 var Stats = []string{
 	StatHealth, StatHappiness, StatRelations, StatKnowledge,
-	StatWealth, StatPower, StatRenown, StatHeat, StatUnderworld,
+	StatWealth, StatPower, StatRenown, StatHeat, StatUnderworld, StatDevotion,
 }
 
 // StatRange is the inclusive range of a stat.
@@ -62,6 +63,7 @@ type Env struct {
 	Renown     int            `expr:"renown"`
 	Heat       int            `expr:"heat"`
 	Underworld int            `expr:"underworld"`
+	Devotion   int            `expr:"devotion"`
 	Skills     map[string]int `expr:"skills"` // by Skill id
 	Alive      map[string]int `expr:"alive"`  // living Figures by role
 	Standing   string         `expr:"standing"`
@@ -71,6 +73,9 @@ type Env struct {
 	Secondary  string         `expr:"secondary"`
 	GDP        float64        `expr:"gdp"`  // Territory–year GDP per capita (thousand international dollars)
 	Gini       float64        `expr:"gini"` // Territory–year income inequality, 0–1
+	Faith      string         `expr:"faith"`
+	Realm      string         `expr:"realm"` // the Realm of the Afterlife ("" in a Life)
+	Soul       map[string]int `expr:"soul"`  // Cosmology stats by id, in the Afterlife
 }
 
 // Life is the shared configuration of a Life (life.yml).
@@ -140,6 +145,10 @@ type Outcome struct {
 	// Deeds are recorded neutrally in the Life for later Judgment (ADR 0002).
 	Deeds   []string    `yaml:"deeds"`
 	Figures []FigureAdd `yaml:"figures"`
+	// Faith is a Conversion: the Life now holds this Faith.
+	Faith string `yaml:"faith"`
+	// Atheism is the confirmed, deliberate rejection of every Faith: the Life ends in Dissolution.
+	Atheism bool `yaml:"atheism"`
 }
 
 // Choice is one option of a decision card.
@@ -156,7 +165,9 @@ type Event struct {
 	Text  string `yaml:"text"`
 	When  string `yaml:"when"`
 	// Pursuits: the event needs one of them as main or secondary Pursuit (empty = any).
-	Pursuits []string  `yaml:"pursuits"`
+	Pursuits []string `yaml:"pursuits"`
+	// Realms: an Afterlife event, drawn only while the Soul is in one of them (empty = a Life event).
+	Realms   []string  `yaml:"realms"`
 	Weight   float64   `yaml:"weight"`
 	Once     bool      `yaml:"once"`
 	Outcomes []Outcome `yaml:"outcomes"`
@@ -180,12 +191,13 @@ func (e *Event) Eligible(env Env) (bool, error) {
 
 // Bundle is all content, loaded and validated.
 type Bundle struct {
-	Version  string // content hash, stored with the Life so it can be reproduced
-	Life     Life
-	World    *World
-	Pursuits []*Pursuit // in file order; exactly one is the default
-	Events   []*Event   // ordered by id so results are deterministic
-	byID     map[string]*Event
+	Version   string // content hash, stored with the Life so it can be reproduced
+	Life      Life
+	World     *World
+	Afterlife *Afterlife
+	Pursuits  []*Pursuit // in file order; exactly one is the default
+	Events    []*Event   // ordered by id so results are deterministic
+	byID      map[string]*Event
 }
 
 // Event looks an event up by id.
@@ -212,6 +224,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	}
 
 	b.World = loadWorld(files, add)
+	b.loadAfterlife(files, add)
 	rawP, okP := files["pursuits.yml"]
 	b.loadPursuits(rawP, okP, func(err error) { add("pursuits.yml", err) })
 	for _, id := range StandingIDs {
@@ -300,6 +313,11 @@ func (b *Bundle) checkEvent(e *Event) []error {
 			bad("broken reference pursuits=%q", id)
 		}
 	}
+	for _, id := range e.Realms {
+		if b.Afterlife.Realm(id) == nil {
+			bad("broken reference realms=%q", id)
+		}
+	}
 	if e.When != "" {
 		p, err := expr.Compile(e.When, expr.Env(Env{}), expr.AsBool())
 		if err != nil {
@@ -314,7 +332,7 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		bad("needs outcomes or choices")
 	}
 	for i := range e.Outcomes {
-		errs = append(errs, b.checkOutcome(e.ID, fmt.Sprintf("outcomes[%d]", i), &e.Outcomes[i])...)
+		errs = append(errs, b.checkOutcome(e, fmt.Sprintf("outcomes[%d]", i), &e.Outcomes[i])...)
 	}
 	seen := map[string]bool{}
 	for _, c := range e.Choices {
@@ -326,19 +344,34 @@ func (b *Bundle) checkEvent(e *Event) []error {
 			bad("choice %q has no outcomes", c.ID)
 		}
 		for i := range c.Outcomes {
-			errs = append(errs, b.checkOutcome(e.ID, fmt.Sprintf("choices[%s].outcomes[%d]", c.ID, i), &c.Outcomes[i])...)
+			errs = append(errs, b.checkOutcome(e, fmt.Sprintf("choices[%s].outcomes[%d]", c.ID, i), &c.Outcomes[i])...)
 		}
 	}
 	return errs
 }
 
-func (b *Bundle) checkOutcome(eventID, where string, o *Outcome) []error {
+func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
+	eventID := e.ID
 	var errs []error
 	if o.Weight <= 0 {
 		errs = append(errs, fmt.Errorf("event %q %s: weight must be > 0", eventID, where))
 	}
+	// A Life event changes the Life's stats; an Afterlife event the stats of its Realms' Cosmologies.
+	validEffect := validStat
+	if len(e.Realms) > 0 {
+		validEffect = func(s string) bool {
+			return !slices.ContainsFunc(e.Realms, func(id string) bool {
+				r := b.Afterlife.Realm(id)
+				c := (*Cosmology)(nil)
+				if r != nil {
+					c = b.Afterlife.Cosmology(r.Cosmology)
+				}
+				return c != nil && !slices.Contains(c.StatIDs(), s)
+			})
+		}
+	}
 	for s := range o.Effects {
-		if !validStat(s) {
+		if !validEffect(s) {
 			errs = append(errs, fmt.Errorf("event %q %s: unknown stat %q", eventID, where, s))
 		}
 	}
@@ -356,6 +389,9 @@ func (b *Bundle) checkOutcome(eventID, where string, o *Outcome) []error {
 		if _, ok := b.byID[o.Then]; !ok {
 			errs = append(errs, fmt.Errorf("event %q %s: broken reference then=%q", eventID, where, o.Then))
 		}
+	}
+	if o.Faith != "" && (!slices.Contains(FaithIDs, o.Faith) || o.Faith == "none") {
+		errs = append(errs, fmt.Errorf("event %q %s: faith %q is not a Faith a Life can convert to", eventID, where, o.Faith))
 	}
 	errs = append(errs, b.checkOdds(eventID, where, o)...)
 	errs = append(errs, b.checkFigures(eventID, where, o)...)

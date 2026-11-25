@@ -1,0 +1,556 @@
+package content
+
+import (
+	"errors"
+	"fmt"
+	"slices"
+	"sort"
+	"strings"
+
+	"github.com/expr-lang/expr"
+	"github.com/expr-lang/expr/vm"
+)
+
+// Afterlife limits fixed by the design (Afterlife; Cycle & meta).
+const (
+	StatMemory      = "memory" // the shared past-life memory stat, present in every Cosmology
+	MaxImprints     = 3        // a Soul holds at most this many Imprints
+	MaxImprintLives = 3        // an Imprint lasts 1–3 Lives
+	MinGateOptions  = 2        // a chosen Rebirth Gate offers 2–3 options
+	MaxGateOptions  = 3
+)
+
+// ImprintKinds are the moods of an Imprint: some are negative and some mixed.
+var ImprintKinds = []string{"positive", "negative", "mixed"}
+
+// AfterStat is a Cosmology-specific stat (0–100).
+type AfterStat struct {
+	ID    string `yaml:"id"`
+	Name  string `yaml:"name"`
+	Start int    `yaml:"start"`
+}
+
+// Cosmology is a model of the Afterlife: its stats, its Realms (see Realm) and how its Faiths judge a Life.
+type Cosmology struct {
+	ID    string      `yaml:"id"`
+	Name  string      `yaml:"name"`
+	Stats []AfterStat `yaml:"stats"`
+	// Vital is the stat whose fall to 0 is the second death.
+	Vital string `yaml:"vital"`
+	// SecondDeathText is shown when it happens; SecondDeathImprint (a negative Imprint) is what it costs.
+	SecondDeathText string `yaml:"second_death_text"`
+	// GateText is the line of the year the Rebirth Gate opens.
+	GateText           string `yaml:"gate_text"`
+	SecondDeathImprint string `yaml:"second_death_imprint"`
+}
+
+// JudgmentRule is one declarative rule of a Faith: the first rule whose condition holds sends the Soul to Realm.
+type JudgmentRule struct {
+	When  string `yaml:"when"` // expr over JudgmentEnv; empty = always (the last rule must be so)
+	Realm string `yaml:"realm"`
+	Text  string `yaml:"text"` // the qualitative Judgment scene; never a number
+
+	program *vm.Program
+}
+
+// Judgment is the rule set of one or more Faiths of a Cosmology.
+type Judgment struct {
+	Cosmology string         `yaml:"cosmology"`
+	Faiths    []string       `yaml:"faiths"`
+	Rules     []JudgmentRule `yaml:"rules"`
+}
+
+// JudgmentEnv is what Judgment rules see: the Faith, Devotion and the neutral Deed log (ADR 0002).
+type JudgmentEnv struct {
+	Faith    string         `expr:"faith"`
+	Devotion int            `expr:"devotion"`
+	Deeds    map[string]int `expr:"deeds"` // count by Deed kind
+	Age      int            `expr:"age"`
+}
+
+// RealmPursuit is a Realm-specific Pursuit. It grows Cosmology stats every year; To moves the Soul to
+// another Realm of the same Cosmology, Gate opens the Rebirth Gate.
+type RealmPursuit struct {
+	ID      string         `yaml:"id"`
+	Name    string         `yaml:"name"`
+	When    string         `yaml:"when"` // expr over Env (Soul stats, Realm…)
+	Default bool           `yaml:"default"`
+	Growth  map[string]int `yaml:"growth"` // Cosmology stat deltas per year
+	Meets   []Meet         `yaml:"meets"`  // inhabitants and factions met, as Figures
+	To      string         `yaml:"to"`
+	Gate    bool           `yaml:"gate"`
+
+	program *vm.Program
+}
+
+// GateOption is one concrete rebirth option of a Rebirth Gate.
+type GateOption struct {
+	ID       string `yaml:"id"`
+	Label    string `yaml:"label"`
+	CostText string `yaml:"cost_text"` // the stated cost, shown with the option
+	// When makes the option a "better" one, offered only to a better Afterlife; empty = always offered.
+	When string `yaml:"when"`
+	// Years is the inclusive era the rebirth year is drawn from; Territories the ones the Territory is
+	// drawn from (empty = by the real births of the drawn year).
+	Years       [2]int   `yaml:"years"`
+	Territories []string `yaml:"territories"`
+	// Start (Life stat deltas) and Imprint are the cost the next Life carries.
+	Start   map[string]int `yaml:"start"`
+	Imprint string         `yaml:"imprint"`
+
+	program *vm.Program
+}
+
+// Realm is a place of a Cosmology; the Afterlife runs in one Realm at a time.
+type Realm struct {
+	ID        string         `yaml:"id"`
+	Cosmology string         `yaml:"cosmology"`
+	Name      string         `yaml:"name"`
+	Text      string         `yaml:"text"` // shown on arrival
+	Pursuits  []RealmPursuit `yaml:"pursuits"`
+	Gate      []GateOption   `yaml:"gate"`
+	// Imprint (optional) is the mark the Realm leaves on a Soul that is reborn from it.
+	Imprint string `yaml:"imprint"`
+}
+
+// Imprint is what an Afterlife leaves on a Soul: it lasts Lives Lives, then fades.
+type Imprint struct {
+	ID    string         `yaml:"id"`
+	Name  string         `yaml:"name"`
+	Text  string         `yaml:"text"`
+	Kind  string         `yaml:"kind"`
+	Lives int            `yaml:"lives"`
+	Start map[string]int `yaml:"start"` // Life stat deltas at birth
+	// Skills are Skill deltas at birth.
+	Skills map[string]int `yaml:"skills"`
+	// WipeMemory empties the shared past-life memory stat when the Imprint is gained.
+	WipeMemory bool `yaml:"wipe_memory"`
+}
+
+// MemoryStat names the shared past-life memory stat.
+type MemoryStat struct {
+	Name string `yaml:"name"`
+}
+
+// Texts are the player-facing lines of the scenes between the stages of a Soul's cycle.
+type Texts struct {
+	JudgmentTitle    string `yaml:"judgment_title"`
+	JudgmentContinue string `yaml:"judgment_continue"` // label of the button that leaves the scene
+	DissolutionTitle string `yaml:"dissolution_title"`
+	Dissolution      string `yaml:"dissolution"`
+	GateTitle        string `yaml:"gate_title"`
+	GateText         string `yaml:"gate_text"`
+	GateStay         string `yaml:"gate_stay"` // label of the choice to stay in the Realm
+	ImprintTitle     string `yaml:"imprint_title"`
+	ImprintText      string `yaml:"imprint_text"` // the drop-one choice when a fourth Imprint arrives
+}
+
+// Afterlife is all Afterlife content.
+type Afterlife struct {
+	Texts       Texts
+	Memory      MemoryStat
+	Cosmologies []*Cosmology
+	Realms      []*Realm
+	Imprints    []*Imprint
+	Judgments   []*Judgment
+}
+
+// afterFile is the shape of one content/afterlife/*.yml file; every key is optional.
+type afterFile struct {
+	Texts       *Texts       `yaml:"texts"`
+	Memory      *MemoryStat  `yaml:"memory"`
+	Cosmologies []*Cosmology `yaml:"cosmologies"`
+	Realms      []*Realm     `yaml:"realms"`
+	Imprints    []*Imprint   `yaml:"imprints"`
+	Judgment    []*Judgment  `yaml:"judgment"`
+}
+
+// Cosmology looks a Cosmology up by id (nil if unknown).
+func (a *Afterlife) Cosmology(id string) *Cosmology {
+	for _, c := range a.Cosmologies {
+		if c.ID == id {
+			return c
+		}
+	}
+	return nil
+}
+
+// Realm looks a Realm up by id (nil if unknown).
+func (a *Afterlife) Realm(id string) *Realm {
+	for _, r := range a.Realms {
+		if r.ID == id {
+			return r
+		}
+	}
+	return nil
+}
+
+// Imprint looks an Imprint up by id (nil if unknown).
+func (a *Afterlife) Imprint(id string) *Imprint {
+	for _, i := range a.Imprints {
+		if i.ID == id {
+			return i
+		}
+	}
+	return nil
+}
+
+// JudgmentFor returns the rule set that judges faith (nil if none does).
+func (a *Afterlife) JudgmentFor(faith string) *Judgment {
+	for _, j := range a.Judgments {
+		if slices.Contains(j.Faiths, faith) {
+			return j
+		}
+	}
+	return nil
+}
+
+// StatIDs lists the stat ids of a Cosmology, the shared memory stat included.
+func (c *Cosmology) StatIDs() []string {
+	ids := []string{StatMemory}
+	for _, s := range c.Stats {
+		ids = append(ids, s.ID)
+	}
+	return ids
+}
+
+// Decide returns the first rule that holds for env. The last rule has no condition (checked at load),
+// so there is always one; a condition that fails to evaluate counts as not holding.
+func (j *Judgment) Decide(env JudgmentEnv) *JudgmentRule {
+	for i := range j.Rules {
+		r := &j.Rules[i]
+		if r.program == nil {
+			return r
+		}
+		if out, err := expr.Run(r.program, env); err == nil {
+			if ok, _ := out.(bool); ok {
+				return r
+			}
+		}
+	}
+	return &j.Rules[len(j.Rules)-1]
+}
+
+// Pursuit looks a Realm Pursuit up by id (nil if unknown).
+func (r *Realm) Pursuit(id string) *RealmPursuit {
+	for i := range r.Pursuits {
+		if r.Pursuits[i].ID == id {
+			return &r.Pursuits[i]
+		}
+	}
+	return nil
+}
+
+// DefaultPursuit is the Realm Pursuit a Soul starts in.
+func (r *Realm) DefaultPursuit() *RealmPursuit {
+	for i := range r.Pursuits {
+		if r.Pursuits[i].Default {
+			return &r.Pursuits[i]
+		}
+	}
+	return nil
+}
+
+// Available reports whether the Realm Pursuit can be taken in env.
+func (p *RealmPursuit) Available(env Env) bool {
+	if p.program == nil {
+		return true
+	}
+	out, err := expr.Run(p.program, env)
+	ok, _ := out.(bool)
+	return err == nil && ok
+}
+
+// Eligible reports whether the option is offered in env.
+func (o *GateOption) Eligible(env Env) bool {
+	if o.program == nil {
+		return true
+	}
+	out, err := expr.Run(o.program, env)
+	ok, _ := out.(bool)
+	return err == nil && ok
+}
+
+func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, err error)) {
+	a := &Afterlife{}
+	b.Afterlife = a
+	var names []string
+	for name := range files {
+		if strings.HasPrefix(name, "afterlife/") {
+			names = append(names, name)
+		}
+	}
+	sort.Strings(names)
+	if len(names) == 0 {
+		add("afterlife/", errors.New("no Afterlife content"))
+		return
+	}
+	file := map[any]string{} // where each item came from, for error messages
+	hasMemory, hasTexts := false, false
+	for _, name := range names {
+		var f afterFile
+		if err := decode(files[name], &f); err != nil {
+			add(name, err)
+			continue
+		}
+		if f.Texts != nil {
+			a.Texts, hasTexts = *f.Texts, true
+		}
+		if f.Memory != nil {
+			a.Memory, hasMemory = *f.Memory, true
+		}
+		for _, c := range f.Cosmologies {
+			a.Cosmologies, file[c] = append(a.Cosmologies, c), name
+		}
+		for _, r := range f.Realms {
+			a.Realms, file[r] = append(a.Realms, r), name
+		}
+		for _, i := range f.Imprints {
+			a.Imprints, file[i] = append(a.Imprints, i), name
+		}
+		for _, j := range f.Judgment {
+			a.Judgments, file[j] = append(a.Judgments, j), name
+		}
+	}
+	if !hasMemory || a.Memory.Name == "" {
+		add("afterlife/", errors.New("memory.name is required (the shared past-life memory stat)"))
+	}
+	if t := a.Texts; !hasTexts || slices.Contains([]string{t.JudgmentTitle, t.JudgmentContinue, t.DissolutionTitle,
+		t.Dissolution, t.GateTitle, t.GateText, t.GateStay, t.ImprintTitle, t.ImprintText}, "") {
+		add("afterlife/", errors.New("texts: every scene text must be given"))
+	}
+	for _, i := range a.Imprints {
+		b.checkImprint(a, i, func(err error) { add(file[i], err) })
+	}
+	for _, c := range a.Cosmologies {
+		b.checkCosmology(a, c, func(err error) { add(file[c], err) })
+	}
+	for _, r := range a.Realms {
+		b.checkRealm(a, r, func(err error) { add(file[r], err) })
+	}
+	covered := map[string]bool{}
+	for _, j := range a.Judgments {
+		b.checkJudgment(a, j, covered, func(err error) { add(file[j], err) })
+	}
+	if len(a.Judgments) > 0 { // a Faith nobody judges would leave a Life without a Realm
+		for _, f := range FaithIDs {
+			if f != "none" && !covered[f] {
+				add("afterlife/", fmt.Errorf("no judgment rules for Faith %q", f))
+			}
+		}
+	}
+}
+
+func (b *Bundle) checkImprint(a *Afterlife, i *Imprint, bad func(error)) {
+	f := func(format string, args ...any) {
+		bad(fmt.Errorf("imprint %q: "+format, append([]any{i.ID}, args...)...))
+	}
+	if i.ID == "" || i.Name == "" || i.Text == "" || strings.Contains(i.ID, ":") {
+		f("needs an id (without ':'), a name and a text")
+	}
+	if slices.ContainsFunc(a.Imprints, func(o *Imprint) bool { return o != i && o.ID == i.ID }) {
+		f("duplicate id")
+	}
+	if i.Lives < 1 || i.Lives > MaxImprintLives {
+		f("lives %d is outside [1,%d]", i.Lives, MaxImprintLives)
+	}
+	if !slices.Contains(ImprintKinds, i.Kind) {
+		f("kind %q must be one of %v", i.Kind, ImprintKinds)
+	}
+	for s := range i.Start {
+		if !validStat(s) {
+			f("start: unknown stat %q", s)
+		}
+	}
+	for s := range i.Skills {
+		if !slices.Contains(Skills, s) {
+			f("skills: unknown skill %q", s)
+		}
+	}
+}
+
+func (b *Bundle) checkCosmology(a *Afterlife, c *Cosmology, bad func(error)) {
+	f := func(format string, args ...any) {
+		bad(fmt.Errorf("cosmology %q: "+format, append([]any{c.ID}, args...)...))
+	}
+	if c.ID == "" || c.Name == "" {
+		f("needs an id and a name")
+	}
+	ids := map[string]bool{StatMemory: true}
+	for _, s := range c.Stats {
+		if s.ID == "" || s.Name == "" || ids[s.ID] || s.Start < 0 || s.Start > 100 {
+			f("stat %q must have a unique id, a name and a start within [0,100]", s.ID)
+		}
+		ids[s.ID] = true
+	}
+	if c.Vital == StatMemory || !ids[c.Vital] {
+		f("vital stat %q must be one of the Cosmology's own stats", c.Vital)
+	}
+	if c.SecondDeathText == "" || c.GateText == "" {
+		f("second_death_text and gate_text must not be empty")
+	}
+	if im := a.Imprint(c.SecondDeathImprint); im == nil {
+		f("second_death_imprint: broken reference %q", c.SecondDeathImprint)
+	} else if im.Kind != "negative" {
+		f("second_death_imprint %q must be a negative Imprint", im.ID)
+	}
+	for _, r := range a.Realms {
+		if r.Cosmology == c.ID {
+			return
+		}
+	}
+	f("has no Realm")
+}
+
+func (b *Bundle) checkRealm(a *Afterlife, r *Realm, bad func(error)) {
+	f := func(format string, args ...any) {
+		bad(fmt.Errorf("realm %q: "+format, append([]any{r.ID}, args...)...))
+	}
+	if r.ID == "" || r.Name == "" || r.Text == "" || strings.Contains(r.ID, ":") {
+		f("needs an id (without ':'), a name and a text")
+	}
+	for _, o := range a.Realms {
+		if o != r && o.ID == r.ID {
+			f("duplicate id")
+		}
+	}
+	cosmo := a.Cosmology(r.Cosmology)
+	if cosmo == nil {
+		f("unknown cosmology %q", r.Cosmology)
+	}
+	if r.Imprint != "" && a.Imprint(r.Imprint) == nil {
+		f("broken reference imprint=%q", r.Imprint)
+	}
+	defaults := 0
+	seen := map[string]bool{}
+	for i := range r.Pursuits {
+		p := &r.Pursuits[i]
+		pf := func(format string, args ...any) { f("pursuit %q: "+format, append([]any{p.ID}, args...)...) }
+		if p.ID == "" || p.Name == "" || seen[p.ID] {
+			pf("needs a unique id and a name")
+		}
+		seen[p.ID] = true
+		if p.Default {
+			defaults++
+			if p.When != "" || p.To != "" || p.Gate {
+				pf("the default Pursuit must be always available and neither travel nor open the Gate")
+			}
+		}
+		if p.When != "" {
+			prog, err := expr.Compile(p.When, expr.Env(Env{}), expr.AsBool())
+			if err != nil {
+				pf("when expression %q is invalid: %v", p.When, err)
+			}
+			p.program = prog
+		}
+		if cosmo != nil {
+			for s := range p.Growth {
+				if !slices.Contains(cosmo.StatIDs(), s) {
+					pf("growth: unknown stat %q", s)
+				}
+			}
+		}
+		if p.To != "" {
+			if p.Gate {
+				pf("cannot both travel and open the Gate")
+			}
+			if to := a.Realm(p.To); to == nil || to.Cosmology != r.Cosmology || to.ID == r.ID {
+				pf("travel to %q must lead to another Realm of the same Cosmology", p.To)
+			}
+		}
+		for _, m := range p.Meets {
+			if !slices.Contains(addableRoles, m.Role) || m.Chance < 0 || m.Chance > 1 {
+				pf("meets: role %q or chance %v is invalid", m.Role, m.Chance)
+			}
+		}
+	}
+	if defaults != 1 {
+		f("exactly one Pursuit must be the default, found %d", defaults)
+	}
+	if !slices.ContainsFunc(r.Pursuits, func(p RealmPursuit) bool { return p.Gate }) {
+		f("needs a Pursuit that opens the Rebirth Gate")
+	}
+
+	free := 0
+	seenOpt := map[string]bool{}
+	for i := range r.Gate {
+		o := &r.Gate[i]
+		of := func(format string, args ...any) { f("gate option %q: "+format, append([]any{o.ID}, args...)...) }
+		if o.ID == "" || o.Label == "" || o.CostText == "" || seenOpt[o.ID] || strings.Contains(o.ID, ":") {
+			of("needs a unique id (without ':'), a label and a stated cost")
+		}
+		seenOpt[o.ID] = true
+		w := b.World
+		if o.Years[0] > o.Years[1] || o.Years[0] < w.From || o.Years[1] > w.To {
+			of("years %v must be an ascending range within %d–%d", o.Years, w.From, w.To)
+		}
+		for _, t := range o.Territories {
+			if w.Territory(t) == nil {
+				of("broken reference territories=%q", t)
+			}
+		}
+		for s := range o.Start {
+			if !validStat(s) {
+				of("start: unknown stat %q", s)
+			}
+		}
+		if o.Imprint != "" && a.Imprint(o.Imprint) == nil {
+			of("broken reference imprint=%q", o.Imprint)
+		}
+		if o.When == "" {
+			free++
+		} else {
+			prog, err := expr.Compile(o.When, expr.Env(Env{}), expr.AsBool())
+			if err != nil {
+				of("when expression %q is invalid: %v", o.When, err)
+			}
+			o.program = prog
+		}
+	}
+	if free < MinGateOptions {
+		f("the Rebirth Gate needs at least %d options that are always offered (found %d)", MinGateOptions, free)
+	}
+	if free > MaxGateOptions {
+		f("the Rebirth Gate offers at most %d options (found %d always offered)", MaxGateOptions, free)
+	}
+}
+
+func (b *Bundle) checkJudgment(a *Afterlife, j *Judgment, covered map[string]bool, bad func(error)) {
+	f := func(format string, args ...any) {
+		bad(fmt.Errorf("judgment of %v: "+format, append([]any{j.Faiths}, args...)...))
+	}
+	if a.Cosmology(j.Cosmology) == nil {
+		f("unknown cosmology %q", j.Cosmology)
+	}
+	if len(j.Faiths) == 0 {
+		f("needs at least one Faith")
+	}
+	for _, fa := range j.Faiths {
+		if !slices.Contains(FaithIDs, fa) || fa == "none" {
+			f("%q is not a Faith that can be judged ('none' is mapped to folk)", fa)
+		}
+		if covered[fa] {
+			f("Faith %q already has judgment rules", fa)
+		}
+		covered[fa] = true
+	}
+	if len(j.Rules) == 0 || j.Rules[len(j.Rules)-1].When != "" {
+		f("the last rule must have no condition, so every Life is judged")
+	}
+	for i := range j.Rules {
+		r := &j.Rules[i]
+		if r.Text == "" {
+			f("rule %d needs a text", i)
+		}
+		if realm := a.Realm(r.Realm); realm == nil || realm.Cosmology != j.Cosmology {
+			f("rule %d: %q is not a Realm of the Cosmology %q", i, r.Realm, j.Cosmology)
+		}
+		if r.When != "" {
+			prog, err := expr.Compile(r.When, expr.Env(JudgmentEnv{}), expr.AsBool())
+			if err != nil {
+				f("rule %d: when expression %q is invalid: %v", i, r.When, err)
+			}
+			r.program = prog
+		}
+	}
+}

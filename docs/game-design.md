@@ -69,7 +69,25 @@ Do not copy the name, text or UI of 1in8b.
 - Veneration: descendants keep being simulated in the background after death; worship/prayers/masses become Afterlife resources; extinct or forgotten lineages leave the Soul starving.
 - Afterlife results: Imprints + rebirth conditions. A Soul holds at most 3 Imprints; each lasts 1–3 Lives then fades; some are negative and some mixed (e.g. "obsessed genius": Scholarship up, Happiness down). Gaining a fourth means the player drops one of their choice.
 - Watching the living: an Afterlife Pursuit that spends Veneration to bless or haunt living Figures (descendants, old enemies) — built in phase 5a with descendant simulation.
-- Historical figures only if they died before 1950; no political judgment of real modern Vietnamese figures; after that cutoff use fictional archetypes.
+- Historical figures only if they died before 1950; no political judgment of real modern Vietnamese figures; after that cutoff use fictional archetypes. (Religious figures are not limited: see Afterlife Roles.)
+
+### Afterlife Roles
+
+- An **Afterlife Role** is an Afterlife Pursuit with a rank ladder, travel rights and its own quest lines and way of life. Examples:
+  - Underworld: hungry ghost / wandering spirit → demon servant → soul-collector (Black and White Impermanence) → Judge → Yama.
+  - Christianity: lost soul → demon → prince of Hell; guardian angel on the Heaven side.
+  - Norse: Einherjar → Valkyrie; draugr on the Hel side.
+  - Hinduism: preta → Yamaduta.
+- Entry depends on Judgment and conditions (e.g. starving or unvenerated → hungry ghost; a powerful cruel Life → recruited as a demon). Starting at the bottom never closes the top (ADR 0002).
+- Travel rights depend on Role and conditions: own Realm, other Realms of the same Cosmology, and the **mortal world** (wandering spirits in the seventh lunar month, soul-collectors fetching the dying, demons possessing the living, Valkyries choosing the slain).
+- **Mortal time while dead**: the mortal world keeps running from the death year, one Afterlife year = one mortal year; a crossing sees that year with descendants and enemies at the right age. Rebirth can still target any year in 1850–2075.
+- The top of a ladder is reachable but rare and long. Reigning is playable (trials, power struggles, resisting overthrow) and ends by leaving through a Rebirth Gate, by Abiding on the throne, or by being overthrown (forced rebirth). Judging the player's own other Souls is post-MVP.
+- **No limit on sacred figures**: any religious figure (God, Jesus, the Buddha, Muhammad, Allah, saints, gods) may appear as a character or be part of a Role ladder, and Islam has Roles like every other Faith.
+- Reaching Buddhahood/Nirvana is a variant of Abiding (leaving the Cycle), not a Role.
+
+### End of the Three Worlds
+
+- At the last year of the timeline (2075 for now) the **End of the Three Worlds** happens: an event that ends the mortal world, the Afterlife and the heavens together. It moves to the new last year whenever the timeline is extended. Lives alive in that year and Afterlives whose mortal time reaches it meet it; its exact outcome for Souls is designed with the World Line (phase 5b).
 
 ### Cosmologies
 

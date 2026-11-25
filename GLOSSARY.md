@@ -38,6 +38,14 @@ _Avoid_: win, good ending
 A way out of a Realm into the next Life; some are chosen by the Soul, some are forced on it.
 _Avoid_: respawn
 
+**Afterlife Role** (Vai trò):
+A position a Soul holds in the Afterlife (hungry ghost, demon, soul-collector, Judge, Yama, Valkyrie…) with a rank ladder, travel rights between Realms and the mortal world, and its own quest lines.
+_Avoid_: class, job, afterlife career
+
+**End of the Three Worlds** (Diệt vong tam giới):
+The event at the last year of the timeline that ends the mortal world, the Afterlife and the heavens together; it moves when the timeline is extended.
+_Avoid_: apocalypse, game over
+
 **Cosmology** (Vũ trụ quan):
 The set of Realms and shared rules that one or more Faiths share (Underworld – Six Paths, Abrahamic, Norse).
 _Avoid_: world, pantheon
