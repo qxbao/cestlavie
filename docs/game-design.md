@@ -24,6 +24,16 @@ Do not copy the name, text or UI of 1in8b.
 - Monorepo: `server/`, `web/`, `content/`, `proto/`, `tools/`.
 - No monetization in MVP; later content packs are possible, **never sell RNG advantages**.
 
+## Scenes and graphics
+
+- Every year and every card has a minimal illustration. Style: **layered paper-cut / shadow-puppet silhouettes** (inspired by shadow puppetry, Đông Hồ prints and temple hell paintings), flat layers stacked in depth, one palette per Realm (Underworld grey-blue, Hell red-black, Heavenly Court gold-jade). Deliberately not pixel art, to stay clear of 1in8b's look.
+- Drawn entirely in code (SVG) from silhouette parts, so thousands of combinations need no artist; the part atlas is separate so an artist can replace it later without engine changes.
+- The engine sends a **scene descriptor** with every year and card; the web composes layers from it:
+  - Life: setting by Territory and era (village, city, stilt house, Western street), day/night from the clock, season and weather, Figures from the roster at their age, props by Pursuit (desk, market stall, rifle, gambling table), event overlays (war fire, flood, famine);
+  - Afterlife: Realm backdrop with its depth (18 hell levels, nine circles), Soul silhouette by Role and rank (faint wandering spirit, soul-collector with tablet, Yama on the throne);
+  - mortal crossing: the mortal scene tinted ghostly, the Soul as a translucent shadow.
+- Content cards may add a few scene tags (`scene: [market, night, fire]`) from a vocabulary checked by contentlint; untagged cards get a scene inferred from context.
+
 ## Content
 
 - Content is declarative YAML + expr-lang conditions, with a schema and a linter (ADR 0003). Heavy statistical systems (mortality, income, birthplace, war) are Go code reading data tables.
@@ -33,6 +43,7 @@ Do not copy the name, text or UI of 1in8b.
 - **Content pipeline**, four layers: (1) a sourced fact brief per bucket, AI-drafted and skimmed by a human, which the drafts must follow; (2) machine checks: `contentlint` and `balancesim`; (3) a separate AI pass that reads only wording (AGENTS.md rules) and historical accuracy against the brief; (4) human review: every card carries `draft`/`reviewed`, release builds fail on `draft`; sensitive cards (Vietnamese politics, religion, sex, children, genocide) are reviewed 100%, the rest by ~20% samples per bucket (whole bucket if the error rate is high); one content editor on the team owns tone and wording; a dev-mode review page lists cards by bucket with approve/flag.
 - i18n from day one; Vietnamese is the source language, English later.
 - Rated 18+. Crime, drugs, prostitution, violence, war, genocide, slavery… are allowed in narrative form with real consequences; sex is allowed but never described explicitly. Forbidden: any sexual content involving minors, and real-world how-to instructions (drug synthesis, weapons). Content warning at game start.
+- Hells are vivid but not gore-driven: punishments follow folk temple paintings and Dante in short, evocative sentences, without lingering on bodily destruction; play time goes to what the Soul does there (endure, bargain, escape, climb, become a torturer), not to torture for its own sake.
 
 ## World
 
@@ -106,6 +117,23 @@ Do not copy the name, text or UI of 1in8b.
 | Abrahamic | Christianity (Catholic Purgatory), Islam | Christianity full, Islam thin |
 | Norse | Ásatrú (via Conversion) or Anomaly | Thin |
 | Atheism | — | Dissolution |
+
+### Realms of the first Cosmologies (phase 4b)
+
+- **Underworld – Six Paths** (Buddhism, Vietnamese/Chinese folk religion, Hinduism):
+  - the Underworld of the Ten Courts of Yama, where every Soul arrives and is tried, with the Homeward Terrace (looking back at home; the gate to mortal crossings) and the City of the Wrongly Dead (for unjust and early deaths, incl. children);
+  - Hell of 18 levels (depth is a stat; climb or sink level by level);
+  - Hungry-ghost realm; Asura realm (endless battle, where violent and dark Lives fare equal or better);
+  - Animal path: a short Afterlife existence in an animal body (plough buffalo, guard dog, fish…) with its own events, then the Cycle goes on — not a full Life;
+  - Heaven / the Jade Emperor's court; Ancestors' realm (rest for venerated Souls, shared with Veneration and the Hindu Pitrloka); Pure Land (the Abiding/Buddhahood exit);
+  - Naihe Bridge and Meng Po's soup at the Rebirth Gate: drinking wipes past-life memory (default); refusing keeps it at a cost and feeds Anomalies in the next Life.
+- **Christianity**: Heaven; Purgatory (Catholics only); Hell in nine circles (structure borrowed from Dante, public domain); Limbo for children who died unbaptized; the Orthodox aerial toll-houses as the Orthodox Judgment scene (one sin per toll-house); Protestants go straight to Heaven or Hell.
+- **Role ladders**:
+  - Underworld: wandering spirit / hungry ghost → demon guard (ox-head, horse-face) → soul-collector (Black and White Impermanence) → Judge → King of a Court → King of the Tenth Court (rules rebirth); Ksitigarbha appears as a character;
+  - folk deities (for venerated Lives of merit): earth god → village tutelary god (Thành hoàng) → mountain/river god → official of the Heavenly Court → Jade Emperor;
+  - Heavenly Court (for practitioners): heavenly soldier → heavenly general → immortal official;
+  - Christianity, Hell: damned soul → demon → duke of Hell → prince of Hell → Lucifer; Heaven: saved soul → guardian angel → archangel; Purgatory: penitent soul with an atonement quest line that rises;
+  - Islam (thin): Barzakh → one short ladder in Jannah and one in Jahannam; Norse (thin): Einherjar → Valkyrie; draugr in Hel.
 
 ## Cycle & meta
 

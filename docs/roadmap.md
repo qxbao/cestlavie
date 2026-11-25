@@ -2,7 +2,7 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~40% done** (by the effort weights below; content and the Afterlife are the bulk of the remaining work).
+**Progress to MVP: ~39% done** (by the effort weights below; content and the Afterlife are the bulk of the remaining work).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
@@ -20,22 +20,23 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 3c | Balance rules v2 | balancesim asserts spread 1.2–2.0×, tail (P90/P10) and per-axis profile rules for every bright/dark pair | 1 | ✅ done |
 | 4a | Afterlife engine | Afterlife as a second engine mode: Realm time on the same clock, Cosmology stats, past-life memory, inhabitants/factions, moving between Realms, second death as forced rebirth; Realm-specific Pursuits; Devotion; Judgment rules per Faith over Deeds; Rebirth Gates with 2–3 rebirth options; Imprints (max 3, fading); deliberate atheism choice; Conversion during a Life | 8 | ✅ done |
 | 4c | Afterlife Roles engine | Role ladders with promotion/demotion, travel rights (Realms, mortal world), multi-step quest lines, mortal-world crossing scenes on the mortal clock (1 Afterlife year = 1 mortal year from the death year), playable reign at the top, End of the Three Worlds hook at the last timeline year | 8 | ✅ done |
+| 6t | Content pipeline tools | Per-bucket fact briefs, `draft`/`reviewed` status with release gate in contentlint, AI wording/accuracy pass, variety metric in balancesim, dev-mode content review page | 3 | ⏳ |
+| 8a | Scene renderer | Scene descriptor from the engine for every year and card; layered paper-cut SVG renderer; minimal silhouette atlas for 9 Territories × eras and the existing Realms; scene-tag vocabulary checked by contentlint; atlas swappable for hand-drawn art | 6 | ⏳ |
 | 4b | First Cosmologies | Underworld – Six Paths (Buddhism, folk/ancestor worship, Hinduism) and Christianity in full depth, incl. Realms for children who died young; Afterlife Role ladders and quest lines for both (hungry ghost → … → Yama; lost soul → demon → prince of Hell, guardian angel); Islam and Norse thin (Roles included); Atheism → Dissolution | 12 | ⏳ |
 | 5a | Cycle & Souls | Multiple Souls per account, rebirth into one's own lineage, meeting familiar Souls, Veneration from simulated descendants, watching the living (bless/haunt), Dissolution and Abiding endings, Chronicle | 5 | ⏳ |
 | 5b | Future & World Line | Authored 2025–2075 scenarios (conflicts, climate, AI, pandemics) drawn per Soul into a fixed World Line; End of the Three Worlds outcome: Kalpa turn (timeline restarts at 1850, new World Line, Kalpa-crosser Imprint, one-time exit to Abiding/Buddhahood) | 4 | ⏳ |
-| 6t | Content pipeline tools | Per-bucket fact briefs, `draft`/`reviewed` status with release gate in contentlint, AI wording/accuracy pass, variety metric in balancesim, dev-mode content review page | 3 | ⏳ |
 | 6 | Content waves | Historical events and Pursuit content per Territory and era (wars, famines, revolutions, colonial rule, partition…), more dark and bright paths, Anomalies, historical figures in the Afterlife (died before 1950). Several waves, each a ticket; LLM-drafted, human-reviewed | 20 | ⏳ |
 | 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ⏳ |
-| 8 | UX & visual design | Visual identity, Afterlife presentation, onboarding, content warning, accessibility, mobile layout, PWA install | 6 | ⏳ |
+| 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install | 4 | ⏳ |
 | 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies, pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ⏳ |
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
-| | **Total** | | **102** | |
+| | **Total** | | **106** | |
 
-Done weight: 0 + 1 + 2 + 3a + 3b + 3c + 4a + 4c = 41 / 102 ≈ 40%.
+Done weight: 0 + 1 + 2 + 3a + 3b + 3c + 4a + 4c = 41 / 106 ≈ 39%.
 
 ### Order and dependencies
 
-- 4a needs 3a (Deeds, Figures). 4c needs 4a. 4b needs 4a and 4c (its Role content).
+- 4a needs 3a (Deeds, Figures). 4c needs 4a. 4b needs 4a and 4c (its Role content), and runs after 6t (its content goes through the review pipeline) and 8a (its cards carry scene tags): order 6t → 8a → 4b.
 - 5a needs 4a (Rebirth Gates, Imprints) and the Figures roster (lineage, Veneration).
 - 5b can run in parallel with 4b (world data only).
 - 6 can start after 3b for Life content; Afterlife content waves start after 4b.
