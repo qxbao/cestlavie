@@ -19,20 +19,20 @@
       label: Làm ăn đàng hoàng
       outcomes:
         - weight: 3
-          text: Chuyến hàng suôn sẻ, bạn có lãi vừa phải.
+          text: Chuyến hàng trôi chảy, bạn thu về chút lãi.
           effects: { wealth: 4, relations: 2 }
           skills: { commerce: 2 }
           deeds: [trade]
         - weight: 1
           bad: true
-          text: Giá cả biến động, bạn hòa vốn.
+          text: Giá cả biến động, bạn lỗ một ít.
           effects: { wealth: -2 }
           deeds: [trade]
     - id: cheat
       label: Ép giá, lừa khéo
       outcomes:
         - weight: 2
-          text: Bạn chốt được món hời.
+          text: Bạn hốt được món hời.
           effects: { wealth: 8, renown: -1 }
           skills: { deception: 2 }
           deeds: [fraud]
@@ -40,7 +40,7 @@
             - { when: "skills.deception >= 30", mult: 2.0, why: tài lừa khéo của bạn }
         - weight: 2
           bad: true
-          text: Đối tác phát hiện ra và loan tin khắp chợ.
+          text: Đối tác phát giác, rêu rao khắp chợ.
           effects: { wealth: -3, renown: -6, heat: 8 }
           deeds: [fraud]
           odds:
@@ -50,16 +50,16 @@
 - id: exam
   status: reviewed
   title: Kỳ thi
-  text: Kỳ thi lớn đã tới, và nhiều người trông cậy vào kết quả của bạn.
+  text: Kỳ thi lớn đã cận kề, bao người đang ngóng kết quả từ bạn.
   when: age >= 12 && age <= 45
   pursuits: [study]
   weight: 6
   choices:
     - id: sit
-      label: Ngồi thi bằng thực lực
+      label: Thi bằng thực lực
       outcomes:
         - weight: 2
-          text: Bạn đỗ, tên được xướng lên.
+          text: Bạn thi đỗ, tên được xướng lên.
           effects: { knowledge: 6, renown: 4, power: 3 }
           skills: { scholarship: 3 }
           deeds: [study]
@@ -67,14 +67,14 @@
             - { when: "skills.scholarship >= 30", mult: 2.2, why: học lực vững vàng }
         - weight: 2
           bad: true
-          text: Bạn trượt, và phải học lại từ đầu.
+          text: Bạn thi trượt, đành quay lại ôn từ đầu.
           effects: { happiness: -4 }
           deeds: [study]
     - id: cheat
       label: Gian lận trong phòng thi
       outcomes:
         - weight: 2
-          text: Bạn qua mặt giám khảo và đỗ.
+          text: Bạn qua mắt giám khảo, trót lọt đỗ đạt.
           effects: { power: 4, renown: 2 }
           skills: { deception: 2 }
           deeds: [fraud]
@@ -82,7 +82,7 @@
             - { when: "skills.deception >= 30", mult: 2.0, why: mánh khóe tinh vi }
         - weight: 2
           bad: true
-          text: Bạn bị bắt quả tang.
+          text: Giám khảo bắt quả tang tại chỗ.
           effects: { renown: -10, heat: 15 }
           deeds: [fraud]
           odds:
@@ -105,16 +105,16 @@
           skills: { stealth: 2 }
           deeds: [theft]
           odds:
-            - { when: "skills.stealth >= 30", mult: 2.0, why: tay nghề lén lút }
+            - { when: "skills.stealth >= 30", mult: 2.0, why: ngón nghề lén lút }
             - { when: "underworld >= 40", mult: 1.4, why: đường dây rộng }
         - weight: 2
           bad: true
-          text: Phi vụ đổ bể, bạn thoát thân trong thương tích.
+          text: Phi vụ đổ bể, bạn ôm vết thương tháo thân.
           effects: { health: -8, heat: 20, renown: -6 }
           deeds: [theft]
           odds:
             - { when: "heat >= 40", mult: 2.2, why: bạn đang bị dòm ngó }
-            - { when: "gdp >= 10", mult: 1.5, why: cảnh sát làm việc hiệu quả }
+            - { when: "gdp >= 10", mult: 1.5, why: cảnh sát vào cuộc rất gắt }
     - id: refuse
       label: Từ chối
       outcomes:
@@ -125,7 +125,7 @@
 - id: bribe_official
   status: draft
   title: Cánh cửa quan trường
-  text: Một giấy phép quan trọng nằm trong tay một viên chức.
+  text: Tờ giấy phép quan trọng đang nằm gọn trong tay một viên chức.
   when: age >= 18 && wealth >= 15
   weight: 3
   choices:
@@ -133,7 +133,7 @@
       label: Đút lót
       outcomes:
         - weight: 3
-          text: Viên chức nhận phong bì và giấy phép được cấp.
+          text: Phong bì vừa đặt xuống, con dấu đã đóng.
           effects: { power: 3, wealth: -6 }
           skills: { persuasion: 1 }
           deeds: [bribery]
@@ -141,16 +141,16 @@
             - { when: "underworld >= 30", mult: 1.5, why: bạn biết cách chuyển tiền kín đáo }
         - weight: 1
           bad: true
-          text: Viên chức từ chối và ghi tên bạn lại.
+          text: Viên chức từ chối thẳng thừng, ghi tên bạn lại.
           effects: { wealth: -3, heat: 12, renown: -4 }
           deeds: [bribery]
           odds:
-            - { when: "gdp >= 10", mult: 3.0, why: một viên chức khó mua chuộc }
+            - { when: "gdp >= 10", mult: 3.0, why: gặp đúng người khó mua chuộc }
     - id: queue
       label: Xếp hàng chờ
       outcomes:
         - weight: 1
-          text: Bạn chờ hàng tháng rồi cũng có giấy phép.
+          text: Chờ mòn mỏi mấy tháng trời, tờ giấy phép rồi cũng về tay bạn.
           effects: { happiness: -2, wealth: -1 }
 
 - id: kind_stranger
@@ -179,7 +179,7 @@
 - id: heat_close
   status: draft
   title: Có người theo dõi
-  text: Bạn thấy những ánh mắt lạ và những cuộc hỏi han kín đáo.
+  text: Đi đâu bạn cũng gặp những ánh mắt dò xét, những lời hỏi han úp mở.
   when: heat >= 40
   weight: 8
   choices:
@@ -193,14 +193,14 @@
       label: Trơ mặt đối phó
       outcomes:
         - weight: 2
-          text: Bạn nói khéo và thoát khỏi nghi ngờ.
+          text: Bạn ăn nói khéo léo, gạt phăng mọi mối nghi ngờ.
           effects: { heat: -8 }
           skills: { persuasion: 2 }
           odds:
             - { when: "skills.persuasion >= 30", mult: 2.5, why: miệng lưỡi khéo léo }
         - weight: 2
           bad: true
-          text: Lời khai của bạn có kẽ hở.
+          text: Lời khai của bạn lộ rõ sơ hở.
           effects: { heat: 10, renown: -5 }
           odds:
             - { when: "heat >= 60", mult: 2.0, why: bạn đã bị để ý quá lâu }
@@ -225,14 +225,14 @@
       label: Đi giúp người nghèo
       outcomes:
         - weight: 1
-          text: Bạn được nhiều người nhớ tới.
+          text: Bạn được bà con quanh vùng nhớ tới.
           effects: { renown: 4, wealth: -2 }
           deeds: [charity]
 
 - id: child_trouble
   status: draft
   title: Chuyện con cái
-  text: Con bạn gặp rắc rối và cần bạn đứng ra.
+  text: Con bạn vướng chuyện rắc rối, đang cần bạn đứng ra lo liệu.
   when: alive.child > 0 && age >= 25
   weight: 4
   choices:
@@ -247,13 +247,13 @@
       label: Răn dạy nghiêm khắc
       outcomes:
         - weight: 1
-          text: Mọi chuyện êm xuôi nhưng khoảng cách còn đó.
+          text: Chuyện rồi cũng êm, chỉ có khoảng cách giữa hai người là xa thêm.
           effects: { relations: -3 }
 
 - id: windfall
   status: draft
   title: Món tiền bất ngờ
-  text: Bạn có trong tay một khoản tiền ngoài dự tính.
+  text: Một món tiền bỗng dưng rơi vào tay bạn.
   when: age >= 18
   weight: 3
   choices:
@@ -261,7 +261,7 @@
       label: Đem đi đầu tư
       outcomes:
         - weight: 2
-          text: Khoản đầu tư sinh lời.
+          text: Khoản đầu tư đẻ ra lãi.
           effects: { wealth: 6 }
           skills: { commerce: 1 }
           odds:
@@ -271,8 +271,8 @@
           text: Khoản đầu tư mất trắng.
           effects: { wealth: -4 }
     - id: spend
-      label: Tiêu cho bản thân và người thân
+      label: Sắm sửa cho mình và gia đình
       outcomes:
         - weight: 1
-          text: Cả nhà có một mùa vui vẻ.
+          text: Cả nhà được một dịp vui vầy.
           effects: { happiness: 4, relations: 2, wealth: -1 }
