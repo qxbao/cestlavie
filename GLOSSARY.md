@@ -77,6 +77,18 @@ _Avoid_: buff, perk, trait
 
 ## Life stats
 
+**Pursuit** (Hướng đi):
+A lasting direction a Life follows across years (study, trade, gang…) until the player changes it; decides growth and which events and cards can appear.
+_Avoid_: focus, job, class
+
+**Skill** (Kỹ năng):
+One of eight learned abilities (Scholarship, Commerce, Combat, Craft, Persuasion, Deception, Stealth, Spirituality) that drive the odds of actions.
+_Avoid_: talent, perk
+
+**Figure** (Nhân vật):
+A persistent person in a Life's roster (parent, spouse, child, rival, accomplice, patron) with their own age, fate, attachment and loyalty.
+_Avoid_: NPC, contact
+
 **Power** (Quyền lực):
 How much influence a character has over people or institutions.
 

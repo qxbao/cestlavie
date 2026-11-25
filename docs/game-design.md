@@ -49,6 +49,13 @@ Do not copy the name, text or UI of 1in8b.
 - Core stats 0–100: Health, Happiness, Relationships, Knowledge. Resource: Wealth (era-adjusted). Plus: Power, Renown (can be negative), Heat (cools down), Underworld ties. Stats raise odds; they never decide outcomes.
 - Outcomes are probability tables of consequences. Dark actions: odds depend on skill, Underworld ties, Heat and the Territory–year context (rule of law, corruption, war). Failure has many branches (bribery, flight, switching sides); arrest is one branch, not an endpoint.
 - No total score. A Life ends with a multi-axis Legacy, separate from Judgment.
+- Agency besides decision cards is the **Pursuit**: one main and at most one secondary Pursuit (study, trade, gang, religious life, family…), kept across years until the player changes it (any time, even while the clock runs). Each year it decides which stats and Skills grow and unlocks Pursuit-specific events and cards. Available Pursuits depend on age, Birth Standing, era and Territory.
+- **Skills** (0–100), grown by Pursuit and experience: Scholarship, Commerce, Combat, Craft, Persuasion, Deception, Stealth, Spirituality. Dark Skills are first-class, equal to bright ones.
+- Each Life keeps a roster of about 20 persistent **Figures** (parents, siblings, spouse, children, close friends, enemies, accomplices, patrons), each with name, age, alive/dead, attachment and loyalty. They age, die, betray and have children; accomplice loyalty matters for dark paths. The roster is the base for Veneration, rebirth into the family and meeting familiar Souls.
+- Choices show a qualitative risk (low / medium / high / reckless), never exact percentages; after the roll, one line explains why (e.g. "high Heat + an incorruptible judge").
+- Pacing: about 15 seconds per year at 1× (a 70-year Life ≈ 18 minutes plus decision pauses), up to 16×; on average one decision card every 2–3 years (25–35 per Life), denser in turning-point years (war, marriage, arrest).
+- Legacy axes: wealth, power, longevity, happiness, lineage, historical mark. Infamy counts toward historical mark exactly like fame.
+- Phase 3 proves balance with 3 bright paths (exams/civil service, trade, military) and 3 dark paths (organized crime from runner to boss, corrupt official, con artist), playable in every era and Territory.
 - Balanced by bulk simulation: median Legacy of dark paths ≈ bright paths, with higher variance.
 - No shared morality stat; a Life records neutral Deeds and the Faith interprets them (ADR 0002).
 - Rare Anomalies (past-life memories, meeting familiar Souls, divine intervention), mostly triggered by Imprints.
