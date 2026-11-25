@@ -41,6 +41,11 @@ The narrator speaks to the player as **bạn**, in present-tense, concrete Vietn
   sentences, a comma pause, or a verb that carries the link.
   - Stiff: *Bạn chờ hàng tháng rồi cũng có giấy phép.* → *Chờ mòn mỏi mấy tháng, tờ giấy phép rồi cũng về tay bạn.*
   - Stiff: *Bạn có trong tay một khoản tiền ngoài dự tính.* → *Một món tiền bỗng dưng rơi vào tay bạn.*
+- **Strip AI-translation tics.** Drafts often carry calques that immediately read like machine Vietnamese — rewrite them aggressively:
+  - Truncated glossary or awkward titles: *hồn già / vài hồn / các hồn* → *linh hồn* (or *người* when natural; keep fixed compounds like *cô hồn, đón hồn, Hồn lực*); *bà Mạnh Bà / bà lão Mạnh Bà* → *Mạnh Bà*.
+  - Adverbial calques: *một cách chậm rãi / một cách ngấu nghiến* → *chậm rãi / ngấu nghiến*.
+  - Overused passive & fillers: *bị đặt dấu hỏi, được ghi nhận, nói rằng, những điều mà, của bạn* in every clause → drop *rằng / mà / của bạn* when context is clear; use active verbs.
+  - Flat *"Bạn thấy lòng mình..."*: replace *"Bạn thấy lòng nhẹ đi"* / *"Bạn cảm thấy..."* with a concrete sensation or tighter phrasing (*lòng nhẹ bẫng*, *ngực thắt lại*).
 - **Concrete over abstract.** A gesture, an object, a sound beats a summary (*phong bì*, *con dấu*,
   *tiếng mõ*, *bát cơm nguội*). One image per line is enough.
 - **Era and place.** Vocabulary must fit the card's period and Territory (see its `when`: `year`,
@@ -77,8 +82,11 @@ Keep each line about the same length as before (cards have little room).
 3. The player's gender is unknown: *bạn*; never *anh ấy*, *hai cha con* unless the card's `when` fixes it.
 4. No sexual double meanings around children (*bắt nạt*, never *hiếp*).
 5. Glossary terms are fixed: Linh hồn, Kiếp, Hậu kiếp, Cõi giới, Phán xét, Hành vi, Dấu ấn, Cửa luân
-   hồi, Vai trò, Âm phủ – Lục đạo, Sùng đạo… Don't swap them for synonyms.
+   hồi, Vai trò, Âm phủ – Lục Đạo, Sùng đạo… Don't swap them for synonyms.
 6. Spelling: when unsure of a word, choose a plainer one.
+7. Proper names capitalise every syllable: *Uổng Tử Thành, Vọng Hương Đài, Thập Điện, Thiên Đình, Tịnh Độ,
+   Ngọc Hoàng, Mạnh Bà, cầu Nại Hà*, the hells (*Đao Sơn, Vô Gián*…). A deity class used as a common noun
+   stays lowercase (*một sơn thần, miếu thổ địa*); as a name or title it is capitalised (*Thổ Địa, Hà Bá*).
 
 ## Workflow
 
@@ -91,10 +99,13 @@ Keep each line about the same length as before (cards have little room).
    ```
    Polish only the units it lists: they are new, or someone changed their wording after the last
    polish. Re-polishing a unit that is not listed wastes the reviewers' time and churns approved text,
-   so leave it alone even if you would phrase it differently. Within what is due, polish exactly what
-   you were asked (a file, a Pursuit path, i18n); if the request is vague, do one file and stop.
-2. **Read each card whole** — title, text, every choice and outcome, its `when` and `effects` — before
-   rewriting any line of it. Rewrite lines together so the card reads as one scene.
+   so leave it alone even if you would phrase it differently. Within what is due, polish **thoroughly**
+   for whatever scope you were asked (a file, a Pursuit path, i18n, or a cross-file pattern); if the
+   request has no scope at all, do one full file and stop.
+2. **Read each card whole — and rewrite boldly.** Read title, text, every choice and outcome, its
+   `when` and `effects` before rewriting any line, then rewrite lines together so the card reads as
+   one scene. For due units, do not settle for minimal comma tweaks on stiff AI drafts: if a sentence
+   has translation rhythm, flat verbs, or AI tics, recast it cleanly in natural Vietnamese.
 3. **Edit in place**, string values only, keeping YAML valid: quote a value that contains `: ` or
    starts with a special character, keep one-line scalars one line.
 4. **Do not fix meaning.** If a line is historically wrong, contradicts its effects, moralises in a

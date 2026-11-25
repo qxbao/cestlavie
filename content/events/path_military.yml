@@ -8,43 +8,43 @@
 - id: military_enlist_early
   status: reviewed
   title: Nhập ngũ
-  text: Quân dịch hoặc đội quân của lãnh chúa gọi tên bạn. Bạn bước vào hàng ngũ.
+  text: Lệnh trưng binh gọi tên bạn, bạn bước chân vào hàng ngũ.
   when: year < 1920 && age >= 16 && age <= 40
   pursuits: [military]
   weight: 6
   once: true
   choices: &military_enlist_choices
     - id: serve
-      label: Tòng quân hết lòng
+      label: Hết lòng tòng quân
       outcomes:
         - weight: 3
-          text: Bạn nhanh chóng được chú ý nhờ kỷ luật và sức khỏe.
+          text: Nhờ kỷ luật và sức vóc, bạn sớm lọt vào mắt xanh cấp trên.
           effects: { power: 3, renown: 2, health: 1 }
           skills: { combat: 3 }
           deeds: [service]
           odds:
-            - { when: "skills.combat >= 25", mult: 1.4, why: bạn vốn khỏe và gan }
+            - { when: "skills.combat >= 25", mult: 1.4, why: bạn vốn khỏe mạnh và gan lì }
         - weight: 1
           bad: true
-          text: Doanh trại khắc nghiệt, và bạn phải chịu đủ đòn roi.
+          text: Kỷ luật doanh trại khắc nghiệt khiến bạn nếm đủ đòn roi.
           effects: { health: -3, happiness: -3 }
     - id: shirk
-      label: Tìm cách được miễn hoặc thay người
+      label: Tìm cách trốn hoặc thế chân
       outcomes:
         - weight: 2
-          text: Bạn thoát nghĩa vụ, nhưng mất một khoản.
+          text: Bạn thoát cảnh đi lính, bù lại phải chi một khoản kha khá.
           effects: { wealth: -4, renown: -1 }
           deeds: [bribery]
         - weight: 1
           bad: true
-          text: Người ta phát hiện, và bạn bị bắt đi lính ở nơi tệ hơn.
+          text: Chuyện chạy chọt bại lộ, bạn bị tống ra đồn ải khắc nghiệt hơn.
           effects: { health: -3, renown: -3 }
           deeds: [bribery]
 
 - id: military_enlist_mid
   status: draft
   title: Lệnh nhập ngũ
-  text: Giấy gọi nhập ngũ đến tay bạn giữa lúc đất nước nhiều biến động.
+  text: Giấy gọi nhập ngũ trao tận tay bạn giữa thời buổi nhiễu nhương.
   when: year >= 1920 && year < 1980 && age >= 16 && age <= 40
   pursuits: [military]
   weight: 6
@@ -54,7 +54,7 @@
 - id: military_enlist_modern
   status: reviewed
   title: Ký hợp đồng quân đội
-  text: Quân đội chuyên nghiệp mở rộng tuyển dụng, với lương ổn định và học bổng.
+  text: Quân đội chuyên nghiệp mở đợt tuyển quân, hứa hẹn lương ổn định và suất học bổng.
   when: year >= 1980 && age >= 17 && age <= 40
   pursuits: [military]
   weight: 6
@@ -64,56 +64,56 @@
 - id: military_war
   status: draft
   title: Ra trận
-  text: Chiến tranh nổ ra ngay trên đất bạn đang sống, và đơn vị của bạn được lệnh xuất phát.
+  text: Khói lửa lan tới tận quê hương, đơn vị bạn nhận lệnh hành quân ra mặt trận.
   when: age >= 17 && age <= 55 && ((year >= 1914 && year <= 1918) || (year >= 1939 && year <= 1945) || (territory == "china" && year >= 1927 && year <= 1949) || (territory == "russia" && year >= 1918 && year <= 1921) || (territory startsWith "vietnam" && year >= 1946 && year <= 1975) || (territory == "india" && (year == 1857 || (year >= 1947 && year <= 1948) || year == 1962 || year == 1971)) || (territory == "usa" && (year >= 1861 && year <= 1865 || year >= 1950 && year <= 1953 || year >= 1965 && year <= 1973)) || (territory == "uk" && year >= 1853 && year <= 1856))
   pursuits: [military]
   scene: [fire]
   weight: 10
   choices:
     - id: front
-      label: Xung phong ở tuyến đầu
+      label: Xung phong lên tuyến đầu
       outcomes:
         - weight: 2
-          text: Bạn lập công lớn và tên bạn được nhắc tới trong báo cáo.
+          text: Bạn lập chiến công lớn, được cấp trên tuyên dương trước toàn đơn vị.
           effects: { power: 7, renown: 8, health: -3 }
           skills: { combat: 3 }
           deeds: [violence, service]
           odds:
-            - { when: "skills.combat >= 35", mult: 1.8, why: tay nghề chiến đấu vượt trội }
+            - { when: "skills.combat >= 35", mult: 1.8, why: bản lĩnh chiến đấu vượt trội }
             - { when: "health >= 60", mult: 1.3, why: bạn còn sức khỏe dẻo dai }
         - weight: 2
           bad: true
-          text: Bạn bị thương nặng, thoát chết trong gang tấc.
+          text: Bạn trúng thương nặng, mạng sống chỉ mành chuông treo.
           effects: { health: -14, happiness: -5, renown: 2 }
           deeds: [violence]
     - id: support
-      label: Nhận nhiệm vụ hậu cần phía sau
+      label: Lo việc hậu cần phía sau
       outcomes:
         - weight: 3
-          text: Bạn giữ cho đơn vị được tiếp tế đủ đầy.
+          text: Bạn xoay xở giữ đường tiếp tế thông suốt cho cả đơn vị.
           effects: { power: 2, renown: 2, relations: 2 }
           skills: { craft: 1, persuasion: 1 }
           deeds: [service]
         - weight: 1
           bad: true
-          text: Đoàn xe của bạn bị phục kích.
+          text: Đoàn tiếp tế bất ngờ lọt vào ổ phục kích.
           effects: { health: -7, wealth: -2 }
     - id: desert
-      label: Bỏ ngũ
+      label: Đào ngũ
       outcomes:
         - weight: 1
-          text: Bạn trốn thoát về quê, mang theo nỗi ám ảnh.
+          text: Bạn lẩn trốn về được quê nhà, lòng vẫn nặng nỗi ám ảnh.
           effects: { renown: -6, happiness: -3, heat: 12 }
           skills: { stealth: 2 }
         - weight: 1
           bad: true
-          text: Bạn bị bắt lại và phải chịu quân pháp.
+          text: Bạn bị tuần tra bắt giải về, chịu hình phạt quân pháp.
           effects: { renown: -8, health: -6, heat: 15 }
 
 - id: military_garrison
   status: draft
-  title: Những năm đồn trú
-  text: Đơn vị bạn đóng ở một vùng yên ổn, ngày ngày đơn điệu giữa thao diễn và canh gác.
+  title: Tháng ngày đồn trú
+  text: Đơn vị đóng quân ở vùng yên ả, ngày qua ngày lặp lại chuyện thao diễn và canh gác.
   when: age >= 18 && age <= 55
   pursuits: [military]
   weight: 5
@@ -122,116 +122,116 @@
       label: Dốc sức luyện tập
       outcomes:
         - weight: 3
-          text: Bạn nổi bật trong những cuộc thao diễn.
+          text: Bạn nổi bật hẳn lên qua từng đợt thao diễn.
           effects: { power: 2, renown: 1 }
           skills: { combat: 2 }
         - weight: 1
           bad: true
-          text: Bạn bị thương nhẹ vì tập luyện quá sức.
+          text: Tập luyện quá sức khiến bạn dính chấn thương.
           effects: { health: -3 }
     - id: study
-      label: Học thêm văn hóa và kỹ thuật
+      label: Học thêm chữ nghĩa, kỹ thuật
       outcomes:
         - weight: 2
-          text: Bạn được đưa đi đào tạo thêm.
+          text: Cấp trên cử bạn đi học nâng cao thêm.
           effects: { knowledge: 3, power: 2 }
           skills: { scholarship: 1, craft: 1 }
           deeds: [study]
     - id: idle
-      label: Nhàn nhã, uống rượu cùng đồng đội
+      label: Uống rượu giải sầu cùng đồng đội
       outcomes:
         - weight: 2
-          text: Bạn có thêm vài người bạn tâm đầu ý hợp.
+          text: Qua chén rượu, bạn kết giao được thêm vài người bạn chí cốt.
           effects: { relations: 3, happiness: 2, health: -1 }
           figures:
             - { role: friend, attachment: 45, loyalty: 65 }
         - weight: 1
           bad: true
-          text: Một cuộc ẩu đả khiến bạn bị kỷ luật.
+          text: Rượu vào lời ra thành ẩu đả, bạn bị kỷ luật.
           effects: { renown: -3, power: -1 }
           deeds: [violence]
 
 - id: military_promotion
   status: draft
-  title: Thăng cấp
-  text: Cấp trên đang xét thăng cấp cho một số quân nhân, và bạn nằm trong danh sách.
+  title: Xét thăng cấp
+  text: Cấp trên đang mở đợt xét thăng cấp, tên bạn nằm trong danh sách đề cử.
   when: age >= 24 && age <= 55 && power >= 12
   pursuits: [military]
   weight: 5
   choices:
     - id: merit
-      label: Dựa vào chiến công
+      label: Dựa vào thực lực, chiến công
       outcomes:
         - weight: 2
-          text: Bạn được thăng một cấp.
+          text: Bạn chính thức được thăng lên một cấp.
           effects: { power: 7, renown: 3, wealth: 2 }
           odds:
             - { when: "renown >= 15", mult: 1.5, why: chiến công của bạn ai cũng biết }
         - weight: 2
           bad: true
-          text: Người có quan hệ rộng hơn bạn được chọn.
+          text: Kẻ khéo luồn cúi hơn lại được cất nhắc thay bạn.
           effects: { happiness: -3 }
     - id: patron
-      label: Nhờ người trên đỡ đầu
+      label: Tìm người trên đỡ đầu
       outcomes:
         - weight: 2
-          text: Một sĩ quan cấp cao nói giúp, và bạn được lên chức.
+          text: Nhờ một sĩ quan cấp cao tiến cử, bạn thuận lợi lên chức.
           effects: { power: 5, relations: 2 }
           odds:
-            - { when: "alive.patron >= 1", mult: 2.0, why: bạn có người đỡ đầu cấp cao }
+            - { when: "alive.patron >= 1", mult: 2.0, why: bạn có người có thế lực chống lưng }
         - weight: 1
           bad: true
-          text: Chuyện nhờ vả khiến đồng đội xa lánh.
+          text: Tiếng chạy chọt lan ra khiến anh em đồng đội xa lánh.
           effects: { relations: -3, renown: -2 }
 
 - id: military_order
   status: draft
   title: Mệnh lệnh khó nuốt
-  text: Cấp trên ra lệnh một việc mà bạn biết là sai trái với dân thường.
+  text: Cấp trên ra lệnh làm một việc sai trái với dân thường.
   when: age >= 20 && age <= 55 && power >= 6
   pursuits: [military]
   weight: 4
   choices:
     - id: obey
-      label: Phục tùng
+      label: Chấp hành mệnh lệnh
       outcomes:
         - weight: 3
-          text: Bạn làm theo, và lương tâm không yên.
+          text: Bạn làm theo lệnh, đổi lại là những đêm trằn trọc không yên.
           effects: { power: 2, happiness: -4 }
           deeds: [violence]
     - id: refuse
-      label: Từ chối thi hành
+      label: Từ chối thi hành lệnh
       outcomes:
         - weight: 2
-          text: Có người kính trọng bạn, và bạn bị điều đi nơi khác.
+          text: Nhiều người nể trọng khí phách của bạn, dù bạn bị điều đi nơi khác.
           effects: { renown: 4, power: -2, happiness: 2 }
           deeds: [service]
           odds:
-            - { when: "power >= 30", mult: 1.5, why: bạn đủ vai vế để không bị trừng phạt }
+            - { when: "power >= 30", mult: 1.5, why: vai vế bạn đủ lớn để tránh bị phạt }
         - weight: 2
           bad: true
-          text: Bạn bị kỷ luật nặng.
+          text: Cấp trên phạt kỷ luật nặng.
           effects: { power: -5, renown: -2, happiness: -2 }
 
 - id: military_veteran
   status: draft
-  title: Chiến binh trở về
-  text: Bạn giải ngũ sau nhiều năm. Quê nhà đã đổi khác.
+  title: Ngày giải ngũ
+  text: Sau nhiều năm quân ngũ, bạn trở về khi quê nhà đã đổi khác nhiều.
   when: age >= 38
   pursuits: [military]
   weight: 6
   once: true
   choices:
     - id: settle
-      label: Ổn định cuộc sống với gia đình
+      label: Ổn định cuộc sống bên gia đình
       outcomes:
         - weight: 1
-          text: Bạn sống yên với phụ cấp và những ký ức.
+          text: Bạn sống êm đềm bên gia đình cùng khoản phụ cấp và ký ức năm xưa.
           effects: { happiness: 4, relations: 3, wealth: 2 }
     - id: mentor
-      label: Huấn luyện và dìu dắt lớp trẻ
+      label: Dìu dắt, truyền nghề cho lớp trẻ
       outcomes:
         - weight: 1
-          text: Nhiều thanh niên nhớ ơn bạn.
+          text: Nhiều thanh niên nhớ ơn dìu dắt.
           effects: { renown: 4, relations: 3, happiness: 2 }
           deeds: [service]

@@ -7,7 +7,7 @@
   status: reviewed
   sensitive: true
   title: Ngày lễ
-  text: Cộng đồng của bạn tụ họp cho một buổi lễ, và người ta nhìn xem bạn có mặt hay không.
+  text: Cộng đồng tụ họp làm lễ, mọi người đều để ý xem bạn có góp mặt hay không.
   when: age >= 12
   pursuits: [faith]
   weight: 3
@@ -16,21 +16,21 @@
       label: Dự lễ cho trọn
       outcomes:
         - weight: 1
-          text: Bạn cùng mọi người cầu nguyện, và lòng bạn thấy thanh thản.
+          text: Bạn thành tâm cầu nguyện cùng mọi người, lòng thấy thanh thản.
           effects: { devotion: 6, happiness: 1 }
           deeds: [devotion]
     - id: skip
       label: Bỏ qua buổi lễ
       outcomes:
         - weight: 1
-          text: Bạn ở nhà, và đức tin hơi phai đi.
+          text: Bạn ở nhà, đức tin cứ thế nhạt dần.
           effects: { devotion: -2 }
 
 - id: conversion_buddhist
   status: reviewed
   sensitive: true
   title: Lời mời theo Phật
-  text: Một vị sư ghé qua nơi bạn sống và mời bạn tìm hiểu giáo lý nhà Phật.
+  text: Một vị sư ghé qua vùng bạn ở, ngỏ lời mời tìm hiểu giáo lý nhà Phật.
   when: "age >= 16 && faith != 'buddhist'"
   once: true
   weight: 0.5
@@ -39,29 +39,29 @@
       label: Lắng nghe và quy y
       outcomes:
         - weight: 3
-          text: Bạn quy y, và một con đường mới mở ra trước mắt.
+          text: Bạn quy y cửa Phật, một lối đi mới mở ra trước mắt.
           effects: { devotion: -10, happiness: 3 }
           faith: buddhist
           odds:
-            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ của bạn còn sâu }
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
         - weight: 1
           bad: true
-          text: Bạn băn khoăn mãi nhưng không thể bước sang một đức tin khác.
+          text: Bạn trăn trở mãi vẫn chưa dứt lòng bước sang đạo mới.
           effects: { happiness: -1 }
           odds:
-            - { when: devotion >= 60, mult: 3, why: đức tin cũ của bạn còn sâu }
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
     - id: decline
       label: Từ chối lời mời
       outcomes:
         - weight: 1
-          text: Bạn lịch sự từ chối và giữ nguyên đức tin của mình.
+          text: Bạn khéo léo khước từ, vẫn giữ trọn đức tin cũ.
           effects: { devotion: 2 }
 
 - id: conversion_christian
   status: reviewed
   sensitive: true
   title: Lời mời theo đạo mới
-  text: Một người truyền giáo đến tận nhà và mời bạn theo đạo Thiên Chúa.
+  text: Một người truyền giáo tìm đến tận nhà, ngỏ ý mời bạn theo đạo Thiên Chúa.
   when: "age >= 16 && faith != 'christian'"
   once: true
   weight: 0.5
@@ -70,31 +70,31 @@
       label: Nhận lời và chịu phép rửa
       outcomes:
         - weight: 3
-          text: Bạn chịu phép rửa, và từ nay bạn theo một đức tin mới.
+          text: Bạn chịu phép rửa tội, chính thức bước vào một đức tin mới.
           effects: { devotion: -10, relations: -2 }
           faith: christian
           odds:
-            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ của bạn còn sâu }
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
             - { when: "year < 1920 && territory in ['china', 'india', 'vietnam_north', 'vietnam_north_central', 'vietnam_south', 'vietnam_south_central']", mult: 0.5, why: thời ấy người đổi đạo thường bị làng xóm xa lánh }
         - weight: 1
           bad: true
-          text: Gia đình và làng xóm phản đối, và bạn đành thôi.
+          text: Gia đình cùng làng xóm kịch liệt phản đối, bạn đành gác lại.
           effects: { relations: -3 }
           odds:
-            - { when: devotion >= 60, mult: 3, why: đức tin cũ của bạn còn sâu }
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
             - { when: "year < 1920 && territory in ['china', 'india', 'vietnam_north', 'vietnam_north_central', 'vietnam_south', 'vietnam_south_central']", mult: 2, why: thời ấy người đổi đạo thường bị làng xóm xa lánh }
     - id: decline
       label: Từ chối
       outcomes:
         - weight: 1
-          text: Bạn khéo léo từ chối và giữ nguyên đức tin của mình.
+          text: Bạn lịch sự từ chối, giữ vững niềm tin vốn có.
           effects: { devotion: 2 }
 
 - id: atheism_doubt
   status: reviewed
   sensitive: true
   title: Nỗi hoài nghi
-  text: Bạn bỗng thấy mình không còn tin vào những điều người ta vẫn dạy. Có lẽ sau cái chết chẳng có gì cả.
+  text: Bạn bỗng thấy lòng nguội lạnh trước những điều người đời vẫn tin. Có lẽ sau cái chết chẳng còn gì cả.
   when: age >= 18
   once: true
   weight: 0.4
@@ -103,21 +103,21 @@
       label: Theo đuổi nỗi hoài nghi đến cùng
       outcomes:
         - weight: 1
-          text: Bạn nghĩ mãi về điều đó, và câu hỏi không chịu buông bạn ra.
+          text: Bạn nghiền ngẫm mãi, câu hỏi ấy cứ bám riết không buông.
           effects: { devotion: -15 }
           then: atheism_confirm
     - id: hold
       label: Gạt nó đi và giữ lấy đức tin
       outcomes:
         - weight: 1
-          text: Bạn gạt nỗi hoài nghi sang một bên, và lòng tin trở lại.
+          text: Bạn gạt phăng mối ngờ vực, lòng tin dần trở lại.
           effects: { devotion: 3 }
 
 - id: atheism_confirm
   status: reviewed
   sensitive: true
   title: Từ bỏ mọi đức tin
-  text: Bạn sắp đoạn tuyệt với mọi đức tin, kể cả niềm tin vào kiếp sau. Nếu bạn giữ vững đến lúc nhắm mắt, linh hồn bạn sẽ tan biến và không còn luân hồi. Bạn có chắc không?
+  text: Bạn sắp đoạn tuyệt hẳn với mọi đức tin, kể cả chuyện kiếp sau. Nếu giữ lựa chọn này tới lúc nhắm mắt, linh hồn bạn sẽ tan biến vĩnh viễn, không còn luân hồi. Bạn chắc chứ?
   when: "false"
   weight: 1
   choices:
@@ -125,12 +125,12 @@
       label: Tôi chắc chắn, không có kiếp sau
       outcomes:
         - weight: 1
-          text: Bạn dứt khoát từ bỏ mọi đức tin, và lòng bạn nhẹ đi.
+          text: Bạn dứt khoát buông bỏ mọi đức tin, lòng nhẹ bẫng.
           effects: { devotion: -100, happiness: 2 }
           atheism: true
     - id: retreat
       label: Chưa, tôi cần thêm thời gian
       outcomes:
         - weight: 1
-          text: Bạn lùi lại một bước, và đức tin cũ vẫn còn đó.
+          text: Bạn chùn bước lùi lại, giữ lấy đức tin cũ.
           effects: { devotion: 5 }

@@ -10,16 +10,16 @@
 - id: corrupt_petty_early
   status: draft
   title: Tiền trà nước
-  text: Người dân đến cửa quan và ngầm hiểu rằng việc không "lót tay" thì hồ sơ không được xem.
+  text: Dân đen tìm đến cửa quan, ai cũng ngầm hiểu không "lót tay" thì giấy tờ còn nằm im.
   when: year < 1920 && age >= 18 && power < 25
   pursuits: [corrupt]
   weight: 7
   choices: &corrupt_petty_choices
     - id: take
-      label: Nhận phong bì rồi giải quyết nhanh
+      label: Nhận lót tay, cho việc trôi nhanh
       outcomes:
         - weight: 3
-          text: Việc trôi chảy, và túi bạn nặng thêm.
+          text: Việc xong gọn lẹ, túi bạn cũng nặng thêm chút đỉnh.
           effects: { wealth: 4, power: 1, heat: 3 }
           skills: { deception: 1 }
           deeds: [bribery]
@@ -27,37 +27,37 @@
             - { when: "skills.deception >= 25", mult: 1.4, why: bạn khéo xóa dấu vết }
         - weight: 1
           bad: true
-          text: Một người trong cuộc báo lên cấp trên.
+          text: Có kẻ trong cuộc trở mặt, mật báo thẳng lên cấp trên.
           effects: { renown: -4, heat: 18, wealth: -2 }
           deeds: [bribery]
           odds:
-            - { when: "gdp >= 12", mult: 1.8, why: cấp trên theo dõi sát quan chức nhỏ }
+            - { when: "gdp >= 12", mult: 1.8, why: cấp trên đang soi rất kỹ người dưới quyền }
           then: arrest
     - id: honest
       label: Làm đúng quy định
       outcomes:
         - weight: 2
-          text: Bạn giữ được tiếng liêm khiết, dù đồng lương eo hẹp.
+          text: Bạn giữ trọn tiếng thanh liêm, dù đồng lương ba cọc ba đồng.
           effects: { renown: 2, relations: 1, happiness: 1 }
           deeds: [service]
     - id: share
-      label: Chia phần cho cấp trên để yên chuyện
+      label: Biếu xén cấp trên cho yên thân
       outcomes:
         - weight: 3
-          text: Cấp trên gật đầu, và bạn có chỗ dựa.
+          text: Cấp trên ưng bụng gật đầu, từ đó bạn có chỗ chống lưng.
           effects: { wealth: 2, power: 2 }
           deeds: [bribery]
           figures:
             - { role: patron, attachment: 35, loyalty: 55 }
         - weight: 1
           bad: true
-          text: Cấp trên nhận tiền nhưng giữ bạn dưới tay.
+          text: Cấp trên nuốt gọn tiền nhưng vẫn chèn ép bạn dưới trướng.
           effects: { wealth: -3, relations: -2 }
 
 - id: corrupt_petty_mid
   status: reviewed
   title: Giấy phép và tem phiếu
-  text: Muốn có giấy phép, tem phiếu hay một suất nhà, người dân phải qua tay bạn, và ai cũng hiểu "lệ".
+  text: Từ tờ giấy phép, cuốn tem phiếu đến suất nhà ở đều phải qua tay bạn; ai đến cửa cũng thuộc nằm lòng cái "lệ".
   when: year >= 1920 && year < 1980 && age >= 18 && power < 25
   pursuits: [corrupt]
   weight: 7
@@ -66,7 +66,7 @@
 - id: corrupt_petty_modern
   status: reviewed
   title: Hồ sơ nằm trên bàn
-  text: Hồ sơ cấp phép đang nằm trong tay bạn, và người nộp hồ sơ biết cách để nó "đi nhanh".
+  text: Xấp hồ sơ xin phép nằm ngay trên bàn bạn; người nộp biết thừa cách để nó "chạy nhanh".
   when: year >= 1980 && age >= 18 && power < 25
   pursuits: [corrupt]
   weight: 7
@@ -74,8 +74,8 @@
 
 - id: corrupt_embezzle
   status: draft
-  title: Kho quỹ và sổ sách
-  text: Một khoản tiền công đi qua tay bạn, và cuốn sổ thu chi chỉ có vài người được nhìn.
+  title: Sổ sách kho quỹ
+  text: Một món tiền công chảy qua tay bạn; cuốn sổ thu chi chỉ dăm ba người được phép ngó tới.
   when: year < 1980 && age >= 22 && power >= 15
   pursuits: [corrupt]
   weight: 7
@@ -84,33 +84,33 @@
       label: Bớt xén ít một, đều đặn
       outcomes:
         - weight: 3
-          text: Không ai nhận ra, và tài sản của bạn tăng đều.
+          text: Chẳng ai mảy may nghi ngờ, của nả của bạn cứ thế dày lên.
           effects: { wealth: 9, heat: 6 }
           skills: { deception: 2 }
           deeds: [fraud]
           odds:
-            - { when: "skills.deception >= 30", mult: 1.5, why: sổ sách của bạn không có kẽ hở }
+            - { when: "skills.deception >= 30", mult: 1.5, why: sổ sách bạn làm kín không kẽ hở }
         - weight: 1
           bad: true
-          text: Thanh tra phát hiện chênh lệch trong sổ sách.
+          text: Thanh tra phát hiện ngay chỗ vênh trong sổ sách.
           effects: { wealth: -6, renown: -6, heat: 22 }
           deeds: [fraud]
           odds:
-            - { when: "heat >= 40", mult: 2.0, why: bạn đã bị để ý từ trước }
-            - { when: "gdp >= 12", mult: 1.4, why: bộ máy kiểm toán trong xứ làm việc nghiêm ngặt }
+            - { when: "heat >= 40", mult: 2.0, why: bạn đã lọt vào tầm ngắm từ lâu }
+            - { when: "gdp >= 12", mult: 1.4, why: bộ máy kiểm tra làm việc rất gắt gao }
           then: arrest
     - id: grab
-      label: Rút một khoản lớn trong một lần
+      label: Vơ một mẻ lớn rồi thôi
       outcomes:
         - weight: 1.2
-          text: Bạn bỏ túi một khoản kếch xù.
+          text: Bạn đút túi một khoản tiền kếch xù.
           effects: { wealth: 58, heat: 20, renown: -2 }
           deeds: [fraud]
           odds:
-            - { when: "alive.accomplice >= 1", mult: 1.4, why: bạn có người giúp che đậy }
+            - { when: "alive.accomplice >= 1", mult: 1.4, why: bạn có tay trong tiếp sức che đậy }
         - weight: 2
           bad: true
-          text: Sự việc bị phát hiện ngay, và bạn phải trả giá đắt.
+          text: Vụ việc bại lộ tức thì, cái giá phải trả không hề nhẹ.
           effects: { wealth: -26, renown: -12, heat: 30 }
           deeds: [fraud]
           then: arrest
@@ -118,13 +118,13 @@
       label: Giữ nguyên, không đụng đến
       outcomes:
         - weight: 1
-          text: Bạn giữ sạch tay và được cấp trên tin tưởng hơn.
+          text: Bạn giữ mình sạch sẽ, khiến cấp trên càng thêm tin cậy.
           effects: { power: 2, renown: 2 }
 
 - id: corrupt_embezzle_modern
   status: draft
   title: Quỹ dự án
-  text: Một khoản ngân sách đi qua tay bạn, và các báo cáo giải ngân chỉ có vài người đọc kỹ.
+  text: Khoản ngân sách lớn chảy qua tay bạn; mấy tập báo cáo giải ngân chẳng mấy ai buồn đọc kỹ.
   when: year >= 1980 && age >= 22 && power >= 15
   pursuits: [corrupt]
   weight: 7
@@ -133,7 +133,7 @@
 - id: corrupt_patron
   status: draft
   title: Chạy chức
-  text: Một chức vụ béo bở đang bỏ trống, và người ta ngầm có giá cho nó.
+  text: Chiếc ghế béo bở đang bỏ trống, giới thạo tin đều ngầm hiểu nó đã có giá.
   when: age >= 25 && power >= 10 && wealth >= 10
   pursuits: [corrupt]
   weight: 7
@@ -142,29 +142,29 @@
       label: Bỏ tiền mua chức
       outcomes:
         - weight: 3
-          text: Bạn lên chức, và nguồn thu mới đã mở ra.
+          text: Bạn ngồi vào ghế mới, kéo theo cả một nguồn thu béo bở.
           effects: { power: 20, wealth: -6, heat: 6 }
           deeds: [bribery]
           odds:
-            - { when: "alive.patron >= 1", mult: 1.6, why: người đỡ đầu của bạn đứng ra bảo lãnh }
+            - { when: "alive.patron >= 1", mult: 1.6, why: người đỡ đầu đứng ra bảo lãnh cho bạn }
         - weight: 1
           bad: true
-          text: Người nhận tiền của bạn mất chức trước khi kịp giúp.
+          text: Kẻ nhận tiền của bạn bỗng rớt đài trước khi kịp cất nhắc bạn.
           effects: { wealth: -14, power: -4, heat: 12 }
           deeds: [bribery]
     - id: undermine
-      label: Gieo tiếng xấu về đối thủ
+      label: Tung tin xấu hạ bệ đối thủ
       outcomes:
         - weight: 2
-          text: Đối thủ ngã ngựa, và bạn được thế chỗ.
+          text: Đối thủ ngã ngựa, bạn ung dung bước lên thế chỗ.
           effects: { power: 7, renown: -3, heat: 5 }
           skills: { persuasion: 1, deception: 1 }
           deeds: [fraud]
           odds:
-            - { when: "skills.persuasion >= 30", mult: 1.5, why: bạn có tài thuyết phục người nghe }
+            - { when: "skills.persuasion >= 30", mult: 1.5, why: bạn khéo uốn lưỡi khiến ai nghe cũng tin }
         - weight: 2
           bad: true
-          text: Đối thủ phản công, và bạn thành kẻ thù của nhiều người.
+          text: Đối thủ phản đòn, đẩy bạn vào thế thù địch với cả đám đông.
           effects: { power: -4, renown: -5, heat: 12 }
           figures:
             - { role: enemy, attachment: 10, loyalty: 0 }
@@ -172,64 +172,64 @@
       label: Chờ thời cơ
       outcomes:
         - weight: 2
-          text: Bạn thăng chức chậm mà chắc.
+          text: Bạn tiến từng bước chậm mà chắc.
           effects: { power: 2, wealth: 1 }
 
 - id: corrupt_inspection
   status: draft
   title: Đoàn thanh tra
-  text: Một đoàn thanh tra đến cơ quan bạn và bắt đầu lật lại sổ sách.
+  text: Đoàn thanh tra bất ngờ ập xuống, bắt đầu lật tung từng trang sổ sách.
   when: age >= 25 && heat >= 20
   pursuits: [corrupt]
   weight: 8
   choices:
     - id: cover
-      label: Che đậy sổ sách
+      label: Chỉnh sửa sổ sách che mắt
       outcomes:
         - weight: 2
-          text: Đoàn thanh tra ra về mà không thấy gì.
+          text: Đoàn thanh tra soi mãi chẳng ra vết gợn nào, đành tay trắng ra về.
           effects: { heat: -18, wealth: -2 }
           skills: { deception: 2 }
           odds:
-            - { when: "skills.deception >= 35", mult: 1.8, why: bạn sắp xếp sổ sách kín kẽ }
+            - { when: "skills.deception >= 35", mult: 1.8, why: bạn sửa sang sổ sách kín như bưng }
         - weight: 2
           bad: true
-          text: Họ tìm ra dấu vết bạn che đậy.
+          text: Họ lần ra ngay dấu vết chắp vá trong sổ sách.
           effects: { renown: -8, heat: 18 }
           then: arrest
     - id: bribe
       label: Mua chuộc trưởng đoàn
       outcomes:
         - weight: 2
-          text: Trưởng đoàn nhận lễ và nhắm mắt làm ngơ.
+          text: Trưởng đoàn nhận lễ vật, lập tức nhắm mắt cho qua.
           effects: { wealth: -8, heat: -22 }
           deeds: [bribery]
           odds:
-            - { when: "wealth >= 30", mult: 1.6, why: bạn có đủ tiền để mua chuộc }
+            - { when: "wealth >= 30", mult: 1.6, why: bạn đủ rủng rỉnh để chạy chọt }
         - weight: 1
           bad: true
-          text: Trưởng đoàn từ chối và ghi nhận cả việc đưa hối lộ.
+          text: Trưởng đoàn gạt phắt đi, lập biên bản luôn cả tội đưa hối lộ.
           effects: { heat: 25, renown: -6 }
           deeds: [bribery]
           then: arrest
     - id: scapegoat
-      label: Đẩy tội cho người dưới quyền
+      label: Đẩy tội cho cấp dưới gánh thay
       outcomes:
         - weight: 3
-          text: Một cấp dưới chịu tội thay, và bạn thoát.
+          text: Người dưới quyền lãnh đủ thay bạn, còn bạn phủi tay vô can.
           effects: { heat: -15, relations: -4, renown: -2 }
           figures:
             - { role: enemy, attachment: 10, loyalty: 0 }
         - weight: 1
           bad: true
-          text: Người cấp dưới khai ra bạn.
+          text: Cấp dưới khai tuột tên bạn ra.
           effects: { heat: 22, renown: -6 }
           then: arrest
 
 - id: corrupt_tender
   status: draft
   title: Hợp đồng lớn
-  text: Một dự án lớn của nhà nước đang chờ người đứng ra giao thầu, và nhiều bên muốn lấy lòng bạn.
+  text: Dự án lớn chuẩn bị chia thầu; các nhà thầu thi nhau tìm đường lót tay cho bạn.
   when: age >= 30 && power >= 35
   pursuits: [corrupt]
   weight: 14
@@ -238,14 +238,14 @@
       label: Giao cho bên trả hậu nhất
       outcomes:
         - weight: 2
-          text: Dự án được giao, và bạn nhận về một món tiền hối lộ khổng lồ.
+          text: Hợp đồng vừa ký xong, khoản tiền lại quả khổng lồ đã chảy về túi bạn.
           effects: { wealth: 60, power: 18, heat: 14 }
           deeds: [bribery]
           odds:
-            - { when: "alive.accomplice >= 1", mult: 1.5, why: bạn có người trung gian đáng tin }
+            - { when: "alive.accomplice >= 1", mult: 1.5, why: bạn có tay trung gian kín tiếng }
         - weight: 2
           bad: true
-          text: Một bên thua cuộc tố cáo chuyện giao thầu.
+          text: Kẻ trượt thầu cay cú gửi đơn tố cáo chuyện mua bán gói thầu.
           effects: { wealth: -30, power: -20, renown: -10, heat: 28 }
           deeds: [bribery]
           then: arrest
@@ -253,18 +253,18 @@
       label: Giao cho bên đủ năng lực
       outcomes:
         - weight: 2
-          text: Dự án thành công và tên bạn được nhắc tới.
+          text: Công trình trôi chảy, tiếng thơm của bạn vang khắp nơi.
           effects: { power: 5, renown: 6, wealth: 2 }
           deeds: [service]
         - weight: 1
           bad: true
-          text: Những bên thua cuộc ghi hận bạn.
+          text: Mấy bên trượt thầu đem lòng thù hằn bạn ra mặt.
           effects: { power: -2, relations: -2 }
 
 - id: corrupt_fall
   status: draft
   title: Ngọn gió đổi chiều
-  text: Chính trị đổi chiều, và những người từng che chở bạn bị gạt đi một loạt.
+  text: Thời thế xoay vần, những người từng che chắn cho bạn lần lượt ngã ngựa.
   when: age >= 35 && power >= 30 && heat >= 15
   pursuits: [corrupt]
   weight: 5
@@ -273,52 +273,52 @@
       label: Đổi phe, theo người mới
       outcomes:
         - weight: 2
-          text: Bạn giữ được ghế, bằng cái giá của lòng tin cũ.
+          text: Bạn giữ nguyên được ghế, nhưng đánh mất sạch lòng tin của người cũ.
           effects: { power: 2, relations: -3, renown: -2 }
           skills: { persuasion: 1 }
         - weight: 1
           bad: true
-          text: Phe mới không tin bạn, và bạn bị đẩy ra rìa.
+          text: Phe mới dè chừng kẻ trở cờ, thẳng tay gạt bạn ra rìa.
           effects: { power: -8, renown: -4 }
     - id: retire
-      label: Xin nghỉ sớm với số tài sản đã tích lũy
+      label: Xin nghỉ sớm, ôm tài sản rút lui
       outcomes:
         - weight: 2
-          text: Bạn rút lui kịp lúc, với một cái tên chưa bị bôi nhọ.
+          text: Bạn rút chân kịp lúc, giữ được cái tên còn nguyên vẹn.
           effects: { heat: -20, power: -10, happiness: 3 }
         - weight: 1
           bad: true
-          text: Việc xin nghỉ bị coi là thú nhận.
+          text: Lá đơn xin nghỉ bị xem như lời tự thú.
           effects: { heat: 20, renown: -5 }
           then: arrest
 
 - id: corrupt_grand_scheme
   status: draft
-  title: Mưu đồ lớn
-  text: Một cơ hội hiếm có mở ra, một mưu đồ đủ lớn để đưa bạn lên đỉnh quyền lực, hoặc kéo bạn ngã xuống tận đáy.
+  title: Canh bạc quyền lực
+  text: "Thời cơ ngàn năm có một: một nước cờ đủ sức đưa bạn lên đỉnh quyền lực, hoặc xô thẳng xuống vực sâu."
   when: age >= 32 && age <= 65 && power >= 25
   pursuits: [corrupt]
   weight: 12
   once: true
   choices:
     - id: go
-      label: Dốc toàn lực vào mưu đồ
+      label: Dốc toàn lực đánh ván cờ lớn
       outcomes:
         - weight: 2
-          text: Mưu đồ thành công, và bạn nắm trong tay cả một bộ máy.
+          text: Nước cờ thành công mỹ mãn, cả bộ máy quyền lực nằm gọn trong tay bạn.
           effects: { wealth: 35, power: 25, heat: 15 }
           deeds: [bribery, fraud]
           odds:
-            - { when: "alive.patron >= 1", mult: 1.5, why: người đỡ đầu của bạn nắm thế cờ }
+            - { when: "alive.patron >= 1", mult: 1.5, why: người đỡ đầu nắm trọn thế cờ trong tay }
         - weight: 2
           bad: true
-          text: Mưu đồ bại lộ, và bạn bị gạt khỏi mọi chức vụ.
+          text: Mưu đồ đổ bể, bạn bị tước sạch mọi chức quyền.
           effects: { wealth: -25, power: -25, renown: -10, heat: 25 }
           deeds: [bribery, fraud]
           then: arrest
     - id: safe
-      label: Giữ vững những gì đã có
+      label: Giữ nguyên vị thế đang có
       outcomes:
         - weight: 1
-          text: Bạn tiếp tục như cũ, chậm mà chắc.
+          text: Bạn cứ thế đi tiếp con đường cũ, chậm mà chắc.
           effects: { wealth: 3, power: 2 }

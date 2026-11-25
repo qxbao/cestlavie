@@ -11,7 +11,7 @@
 - id: child_chores
   status: draft
   title: Việc nhà và trò chơi
-  text: Người lớn bận rộn, còn bạn có cả buổi chiều trước mặt.
+  text: Người lớn bận bịu suốt, cả buổi chiều thênh thang trước mắt bạn.
   when: age >= 5 && age <= 13
   weight: 6
   once: true
@@ -20,7 +20,7 @@
       label: Phụ giúp việc nhà
       outcomes:
         - weight: 1
-          text: Bạn được khen là đứa trẻ biết điều.
+          text: Người lớn tấm tắc khen bạn ngoan ngoãn, biết điều.
           effects: { relations: 2 }
           skills: { craft: 1 }
           deeds: [service]
@@ -28,25 +28,25 @@
       label: Chạy ra chơi với lũ trẻ
       outcomes:
         - weight: 1
-          text: Cả buổi chiều đầy tiếng cười.
+          text: Cả buổi chiều rộn vang tiếng cười ngoài ngõ.
           effects: { happiness: 3, health: 1 }
     - id: sneak
-      label: Lẻn đi khám phá những nơi bị cấm
+      label: Lẻn vào chỗ người lớn cấm
       outcomes:
         - weight: 2
-          text: Bạn thoát về mà chẳng ai hay.
+          text: Bạn lẻn đi rồi về trót lọt, chẳng ai hay biết.
           skills: { stealth: 2 }
           odds:
             - { when: "skills.stealth >= 8", mult: 1.5, why: bạn đã quen đi nhẹ nói khẽ }
         - weight: 1
           bad: true
-          text: Bạn bị bắt gặp và ăn một trận đòn.
+          text: Bị bắt quả tang, bạn ăn ngay một trận đòn.
           effects: { happiness: -2, relations: -1 }
 
 - id: child_bully
   status: reviewed
-  title: Bị bắt nạt trong xóm
-  text: Một đứa lớn hơn trong xóm cứ chặn đường bắt nạt bạn.
+  title: Đứa bắt nạt trong xóm
+  text: Một đứa lớn xác trong xóm cứ rình chặn đường bắt nạt bạn.
   when: age >= 6 && age <= 13
   weight: 6
   once: true
@@ -55,7 +55,7 @@
       label: Đánh trả
       outcomes:
         - weight: 2
-          text: Nó chùn tay, và từ đó không dám đụng đến bạn nữa.
+          text: Nó chùn tay hẳn, từ đó không dám bén mảng tới gần.
           effects: { renown: 1 }
           skills: { combat: 2 }
           deeds: [violence]
@@ -63,20 +63,20 @@
             - { when: "skills.combat >= 8", mult: 1.6, why: bạn khỏe và gan hơn nó nghĩ }
         - weight: 2
           bad: true
-          text: Bạn bị đánh bầm mặt mày.
+          text: Bạn lãnh đủ trận đòn bầm dập mặt mày.
           effects: { health: -3, happiness: -2 }
           deeds: [violence]
     - id: tell
       label: Mách người lớn
       outcomes:
         - weight: 1
-          text: Chuyện được dàn xếp, dù lũ trẻ gọi bạn là đứa hay mách.
+          text: Người lớn dàn xếp xong xuôi, nhưng lũ trẻ chê bạn hay mách lẻo.
           effects: { relations: 1, happiness: -1 }
     - id: talk
       label: Nói khéo để nó thành bạn
       outcomes:
         - weight: 1
-          text: Bạn kết được một người bạn bất ngờ.
+          text: Vài câu nói khéo biến kẻ bắt nạt thành bạn thân bất ngờ.
           skills: { persuasion: 2 }
           figures:
             - { role: friend, attachment: 40, loyalty: 60 }
@@ -84,7 +84,7 @@
 - id: child_lesson
   status: reviewed
   title: Buổi học dở dang
-  text: Bài vở chất đống, còn ngoài sân thì đầy tiếng gọi.
+  text: Bài vở chất đống trước mặt, ngoài sân lại râm ran tiếng gọi.
   when: age >= 6 && age <= 13
   weight: 6
   once: true
@@ -93,7 +93,7 @@
       label: Ngồi học cho xong
       outcomes:
         - weight: 1
-          text: Bạn thuộc bài, và thầy để ý tới bạn.
+          text: Bạn thuộc làu bài vở, thầy giáo bắt đầu để mắt tới.
           effects: { knowledge: 3 }
           skills: { scholarship: 2 }
           deeds: [study]
@@ -101,23 +101,23 @@
       label: Trốn học đi chơi
       outcomes:
         - weight: 1
-          text: Một buổi tự do, và một chút lo âu về sau.
+          text: Cả buổi chơi thả cửa, tối về lại phấp phỏng lo âu.
           effects: { happiness: 2, knowledge: -1 }
     - id: copy
       label: Chép bài của bạn
       outcomes:
         - weight: 2
-          text: Không ai nhận ra.
+          text: Trót lọt, chẳng ai hay biết.
           skills: { deception: 2 }
         - weight: 1
           bad: true
-          text: Thầy phát hiện và gọi tên bạn trước cả lớp.
+          text: Thầy bắt quả tang, gọi thẳng tên bạn đứng lên trước lớp.
           effects: { renown: -1, happiness: -2 }
 
 - id: child_market
   status: reviewed
   title: Đi chợ cùng người lớn
-  text: Chợ ồn ào, người mua kẻ bán cãi nhau về từng đồng.
+  text: Chợ búa ồn ã, người mua kẻ bán kỳ kèo từng đồng.
   when: age >= 7 && age <= 13
   weight: 6
   once: true
@@ -126,53 +126,53 @@
       label: Đứng xem người ta mặc cả
       outcomes:
         - weight: 1
-          text: Bạn học được cách đọc nét mặt người mua kẻ bán.
+          text: Bạn học lỏm được cách nhìn sắc mặt người mua kẻ bán.
           skills: { commerce: 2, persuasion: 1 }
     - id: carry
       label: Xách đồ phụ một tay
       outcomes:
         - weight: 1
-          text: Bạn được thưởng vài đồng lẻ.
+          text: Người lớn dúi cho bạn vài đồng lẻ ăn quà.
           effects: { wealth: 1, relations: 1 }
     - id: wander
-      label: Lang thang nhìn các quầy hàng
+      label: Lượn lờ quanh các sạp hàng
       outcomes:
         - weight: 1
-          text: Bạn nhìn ra những ngóc ngách mà người lớn không để ý.
+          text: Bạn để ý ra những góc khuất người lớn chẳng bao giờ nhìn tới.
           skills: { stealth: 1, deception: 1 }
 
 - id: child_story
   status: draft
   title: Chuyện người lớn kể
-  text: Buổi tối, những câu chuyện về người đời làm đứa trẻ nào cũng ngồi im nghe.
+  text: Tối đến, mấy câu chuyện người lớn kể khiến lũ trẻ ngồi im phăng phắc.
   when: age >= 5 && age <= 13
   weight: 6
   once: true
   choices:
     - id: hero
-      label: Mê chuyện anh hùng và chiến trận
+      label: Mê chuyện anh hùng, sa trường
       outcomes:
         - weight: 1
-          text: Bạn mơ được cầm gươm, cầm súng.
+          text: Đêm về bạn mơ thấy mình cầm gươm, cầm súng.
           skills: { combat: 2 }
     - id: scholar
       label: Mê chuyện người đỗ đạt làm quan
       outcomes:
         - weight: 1
-          text: Bạn mơ có ngày tên mình được xướng lên.
+          text: Bạn mơ ngày tên mình được xướng lên bảng vàng.
           effects: { knowledge: 1 }
           skills: { scholarship: 2 }
     - id: merchant
       label: Mê chuyện người làm giàu
       outcomes:
         - weight: 1
-          text: Bạn mơ về những chuyến hàng và những cửa tiệm.
+          text: Bạn mơ tới những chuyến hàng lớn và cửa tiệm đông khách.
           skills: { commerce: 2 }
     - id: rogue
-      label: Mê chuyện giang hồ và những kẻ tài tình
+      label: Mê chuyện giang hồ, hảo hán
       outcomes:
         - weight: 1
-          text: Bạn nghĩ mãi về những kẻ sống ngoài lề luật.
+          text: Bạn nghĩ mãi về những con người sống ngoài vòng pháp luật.
           skills: { deception: 1, stealth: 1 }
 
 # --- Adult life of every path ------------------------------------------------------------
@@ -180,7 +180,7 @@
 - id: adult_work
   status: draft
   title: Chuyện mưu sinh
-  text: Công việc hằng ngày không còn đủ, và bạn cân nhắc một hướng mới.
+  text: Công việc hằng ngày không đủ trang trải, bạn tính tìm lối rẽ mới.
   when: age >= 18 && age <= 60
   weight: 4
   choices:
@@ -188,25 +188,25 @@
       label: Giữ nếp cũ, làm chắc từng bước
       outcomes:
         - weight: 1
-          text: Cuộc sống không biến động, nhưng ổn định.
+          text: Đời sống không đột biến nhưng vững chãi, yên ổn.
           effects: { wealth: 2, happiness: 1 }
     - id: gamble
       label: Liều một nước đi lớn
       outcomes:
         - weight: 2
-          text: Canh bạc của bạn thắng.
+          text: Nước liều ăn cả, tiền bạc lên theo.
           effects: { wealth: 7, power: 1 }
           odds:
             - { when: "relations >= 60", mult: 1.4, why: có người sẵn sàng đỡ lưng cho bạn }
         - weight: 2
           bad: true
-          text: Bạn mất trắng một khoản.
+          text: Tính sai nước, bạn mất trắng một khoản.
           effects: { wealth: -5, happiness: -3 }
 
 - id: adult_health
   status: draft
   title: Cơn đau dai dẳng
-  text: Một cơn bệnh kéo dài khiến bạn phải nghĩ lại cách sống.
+  text: Cơn bệnh dây dưa mãi không dứt, buộc bạn phải nghĩ lại nếp sống.
   when: age >= 25
   weight: 3
   choices:
@@ -214,25 +214,25 @@
       label: Nghỉ ngơi, chữa trị cho đến nơi
       outcomes:
         - weight: 1
-          text: Bạn khỏe dần lên, dù tốn thời gian và tiền của.
+          text: Sức khỏe hồi dần, đổi lại mất khối thời gian và tiền thuốc thang.
           effects: { health: 4, wealth: -2 }
     - id: push
-      label: Mặc kệ, vẫn tiếp tục làm việc
+      label: Gượng làm việc tiếp
       outcomes:
         - weight: 2
-          text: Bạn cố gượng và qua khỏi.
+          text: Bạn cắn răng gượng làm rồi cũng qua khỏi.
           effects: { wealth: 2 }
         - weight: 1
           bad: true
-          text: Bệnh trở nặng và bạn kiệt sức.
+          text: Bệnh quật nặng hơn, bạn kiệt sức nằm bệt.
           effects: { health: -8, happiness: -3 }
           odds:
-            - { when: "health <= 40", mult: 2.0, why: sức khỏe của bạn vốn đã yếu }
+            - { when: "health <= 40", mult: 2.0, why: nền sức khỏe vốn đã yếu }
 
 - id: adult_neighbors
   status: draft
   title: Chuyện láng giềng
-  text: Hàng xóm cãi nhau chuyện đất đai, và người ta nhìn sang bạn.
+  text: Hàng xóm cãi vã chuyện ranh đất, cả hai nhà đều ngó sang bạn.
   when: age >= 22
   weight: 3
   choices:
@@ -240,57 +240,57 @@
       label: Đứng ra hòa giải
       outcomes:
         - weight: 2
-          text: Hai bên nguôi ngoai và nhớ ơn bạn.
+          text: Hai nhà nguôi giận, bắt tay nhau và nhớ ơn bạn.
           effects: { relations: 3, renown: 2 }
           deeds: [service]
           odds:
             - { when: "skills.persuasion >= 25", mult: 1.6, why: bạn ăn nói thuyết phục }
         - weight: 1
           bad: true
-          text: Cả hai bên cùng trách bạn.
+          text: Cả hai nhà đều quay sang trách bạn.
           effects: { relations: -3 }
     - id: stay_out
-      label: Đứng ngoài
+      label: Đứng ngoài cho yên
       outcomes:
         - weight: 1
-          text: Bạn giữ yên cho nhà mình.
+          text: Bạn đóng cửa giữ yên cho nhà mình.
           effects: { happiness: 1 }
 
 - id: adult_upheaval
   status: draft
   title: Thời cuộc đổi thay
-  text: Biến động của thời thế lan tới tận cửa nhà bạn.
+  text: Thời thế đảo điên, biến động lan tới tận ngõ nhà bạn.
   when: age >= 16 && age <= 70
   weight: 3
   choices:
     - id: stay
-      label: Ở lại và chịu đựng
+      label: Ở lại bám trụ
       outcomes:
         - weight: 2
-          text: Bạn gồng mình qua những năm khó khăn.
+          text: Bạn cắn răng gồng mình qua những năm tháng ngặt nghèo.
           effects: { happiness: -2, wealth: -1 }
         - weight: 1
           bad: true
-          text: Thời cuộc cuốn đi một phần cơ nghiệp của bạn.
+          text: Cơn biến động cuốn phăng một phần cơ nghiệp.
           effects: { wealth: -5, health: -3 }
           odds:
-            - { when: "gdp <= 3", mult: 1.5, why: xứ sở của bạn còn quá nghèo để che chắn cho ai }
+            - { when: "gdp <= 3", mult: 1.5, why: xứ sở còn quá nghèo để che chắn cho dân }
     - id: leave
       label: Bỏ xứ đi nơi khác
       outcomes:
         - weight: 2
-          text: Bạn làm lại từ đầu ở một nơi xa.
+          text: Bạn tay trắng gây dựng lại ở miền đất lạ.
           effects: { wealth: -2, relations: -3, happiness: 1 }
           skills: { persuasion: 1 }
         - weight: 1
           bad: true
-          text: Đường đi gian nan hơn bạn tưởng.
+          text: Đường tha hương chông gai gấp bội phần bạn tưởng.
           effects: { health: -4, wealth: -3 }
 
 - id: adult_kin
   status: draft
   title: Họ hàng nhờ vả
-  text: Một người thân tìm đến nhờ bạn giúp một khoản.
+  text: Một người họ hàng tìm đến ngỏ lời vay mượn lúc ngặt nghèo.
   when: age >= 25 && relations >= 30
   weight: 3
   choices:
@@ -298,40 +298,40 @@
       label: Giúp hết sức
       outcomes:
         - weight: 1
-          text: Người ấy mang ơn bạn suốt đời.
+          text: Người thân ghi tạc tấm lòng ấy suốt đời.
           effects: { relations: 3, wealth: -3, happiness: 2 }
           deeds: [charity]
     - id: lend
       label: Cho vay có giấy tờ
       outcomes:
         - weight: 2
-          text: Khoản vay được trả đủ.
+          text: Đến hẹn, người ta mang tiền trả đủ.
           effects: { wealth: 1, relations: 1 }
         - weight: 1
           bad: true
-          text: Khoản vay không bao giờ về.
+          text: Tiền đi không hẹn ngày về, mặt cũng thưa dần.
           effects: { wealth: -3, relations: -2 }
     - id: refuse
-      label: Từ chối
+      label: Khéo léo từ chối
       outcomes:
         - weight: 1
-          text: Tình thân nguội lạnh đi.
+          text: Tình nghĩa họ hàng từ đó nguội lạnh hẳn.
           effects: { relations: -3, wealth: 1 }
 
 # --- Arrest and its continuations ----------------------------------------------------------
 
 - id: arrest
   status: draft
-  title: Bị bắt giữ
-  text: Người của chính quyền đã tìm đến tận nơi, và bạn bị giữ lại để hỏi cung.
+  title: Lệnh bắt giữ
+  text: Người của chính quyền ập tới tận nơi, giải bạn về hỏi cung.
   when: "false"
   weight: 1
   choices:
     - id: bribe
-      label: Chạy chọt, lo lót người trông giữ
+      label: Lo lót người canh giữ
       outcomes:
         - weight: 3
-          text: Có những bàn tay chịu nhận tiền, và hồ sơ của bạn biến mất.
+          text: Tiền trao tận tay, tập hồ sơ của bạn bỗng nhiên biến mất.
           effects: { wealth: -14, heat: -25 }
           deeds: [bribery]
           odds:
@@ -340,15 +340,15 @@
             - { when: "gdp >= 20", mult: 0.5, why: bộ máy quanh bạn ít chịu nhận phong bì }
         - weight: 2
           bad: true
-          text: Người nhận tiền quay mặt đi, và bạn mất cả tiền lẫn tự do.
+          text: Kẻ cầm tiền trở mặt, bạn mất trắng cả của lẫn tự do.
           effects: { wealth: -8, heat: 10, renown: -5 }
           deeds: [bribery]
           then: prison_life
     - id: flee
-      label: Trốn khỏi nơi giam trước khi bị kết án
+      label: Trốn khỏi nơi giam giữ
       outcomes:
         - weight: 2
-          text: Bạn biến mất trong đêm và bắt đầu lại ở một nơi xa, dưới một cái tên khác.
+          text: Bạn lẩn vào màn đêm, đổi tên họ làm lại từ đầu ở xứ khác.
           effects: { heat: -20, wealth: -25, power: -15, relations: -6, underworld: -3 }
           skills: { stealth: 1 }
           odds:
@@ -356,16 +356,16 @@
             - { when: "relations >= 50", mult: 1.4, why: có người sẵn sàng che giấu bạn }
         - weight: 2
           bad: true
-          text: Bạn bị bắt lại sau vài ngày chạy trốn, nặng thêm cả tội trốn.
+          text: Chạy được vài ngày thì sa lưới lại, tội chồng thêm tội.
           effects: { health: -4, heat: 8 }
           odds:
-            - { when: "gdp >= 15", mult: 1.5, why: truy lùng trong xứ được tổ chức chặt chẽ }
+            - { when: "gdp >= 15", mult: 1.5, why: lưới truy lùng giăng kín khắp xứ }
           then: prison_life
     - id: inform
-      label: Khai ra đồng bọn để đổi lấy khoan hồng
+      label: Khai đồng bọn đổi khoan hồng
       outcomes:
         - weight: 3
-          text: Bạn được tha nhẹ, nhưng những người trong giới đã biết ai đã khai.
+          text: Bạn thoát án nhẹ tênh, nhưng cả giới ngầm đã biết ai chỉ điểm.
           effects: { heat: -30, underworld: -20, renown: -5, relations: -6 }
           figures:
             - { role: enemy, attachment: 10, loyalty: 0 }
@@ -373,24 +373,24 @@
             - { when: "alive.accomplice >= 1", mult: 1.6, why: bạn có nhiều tin để đổi }
         - weight: 1
           bad: true
-          text: Lời khai của bạn bị cho là chưa đủ giá trị.
+          text: Họ chê lời khai chẳng đáng giá, vẫn tống bạn vào trại.
           effects: { underworld: -10, renown: -3 }
           then: prison_life
     - id: trial
-      label: Đối mặt với pháp luật
+      label: Đối mặt pháp luật
       outcomes:
         - weight: 1
-          text: Không đủ chứng cứ, và bạn được thả.
+          text: Thiếu chứng cứ buộc tội, bạn đường hoàng bước ra ngoài.
           effects: { heat: -25, renown: 1 }
           odds:
             - { when: "skills.persuasion >= 30", mult: 2.0, why: bạn đối đáp sắc sảo trước người xét xử }
             - { when: "wealth >= 40", mult: 1.5, why: bạn thuê được người biện hộ giỏi }
         - weight: 2
-          text: Bạn bị phạt nặng nhưng không bị giam.
+          text: Bạn nộp khoản phạt nặng để đổi lấy tự do.
           effects: { wealth: -25, heat: -15, renown: -4 }
         - weight: 2
           bad: true
-          text: Bạn bị kết án.
+          text: Tòa tuyên án, bạn vào tù.
           effects: { renown: -6 }
           odds:
             - { when: "gdp >= 15", mult: 1.5, why: tòa án trong xứ làm việc nghiêm ngặt }
@@ -399,24 +399,24 @@
 - id: prison_life
   status: draft
   title: Những năm trong trại
-  text: Cánh cửa khép lại sau lưng bạn, và năm tháng trôi theo một nhịp khác.
+  text: Cánh cửa sắt đóng sầm sau lưng, năm tháng từ đây trôi theo nhịp khác.
   when: "false"
   weight: 1
   outcomes:
     - weight: 3
-      text: Bạn chịu đựng những năm tháng nặng nề sau song sắt.
+      text: Bạn gặm nhấm những năm tháng đằng đẵng sau song sắt.
       effects: { health: -6, happiness: -8, wealth: -45, power: -30, heat: -30 }
     - weight: 2
-      text: Trong trại bạn kết giao với những kẻ cứng rắn nhất và học được nhiều điều.
+      text: Trong trại bạn bắt mối với những tay anh chị cứng cựa, học đủ ngón nghề.
       effects: { underworld: 8, heat: -30, happiness: -5, relations: -3, wealth: -30, power: -20 }
       skills: { combat: 2, deception: 1 }
     - weight: 2
-      text: Bạn tìm đến sách vở và nghề, và ra trại với một con người khác.
+      text: Bạn vùi đầu vào sách vở, học lấy một nghề, bước ra khỏi trại như người khác.
       effects: { knowledge: 4, heat: -30, happiness: -2, wealth: -35, power: -25 }
       skills: { scholarship: 2, craft: 1 }
       deeds: [study]
     - weight: 1
-      text: Bạn được giảm án sớm.
+      text: Cải tạo tốt, bạn được giảm án ra sớm.
       effects: { heat: -20, wealth: -20, power: -12, renown: -2 }
       odds:
         - { when: "relations >= 50", mult: 2.0, why: gia đình chạy giấy xin giảm án }

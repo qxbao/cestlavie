@@ -10,54 +10,54 @@
 
 - id: con_impersonate_early
   status: reviewed
-  title: Vai một nhân vật
-  text: Một vùng quê đang chờ tin về một vị khách quý, và bạn có thể bước vào vai ấy.
+  title: Mượn danh khách quý
+  text: Cả vùng đang ngóng một vị khách quý; bạn thừa sức bước vào vai ấy.
   when: year < 1920 && age >= 16
   pursuits: [con]
   weight: 7
   choices: &con_impersonate_choices
     - id: play
-      label: Nhập vai và tiếp nhận sự đón tiếp
+      label: Vào vai trọn vẹn, nhận mọi ưu ái
       outcomes:
         - weight: 3
-          text: Cả vùng trọng đãi bạn như thượng khách, và túi bạn đầy lên.
+          text: Ai nấy đều trọng đãi bạn hết mực, tiền bạc cũng tự tìm đến tay.
           effects: { wealth: 18, power: 5, heat: 6, renown: 1 }
           skills: { deception: 3, persuasion: 1 }
           deeds: [fraud]
           odds:
             - { when: "skills.deception >= 30", mult: 1.6, why: bạn nhập vai không chút sơ hở }
-            - { when: "skills.persuasion >= 30", mult: 1.3, why: bạn ăn nói đầy sức thuyết phục }
+            - { when: "skills.persuasion >= 30", mult: 1.3, why: lời bạn nói ra ai nghe cũng xuôi }
         - weight: 1.4
           bad: true
-          text: Một người từng gặp thật nhận ra bạn.
+          text: Một người biết rõ chân tướng nhận ra bạn ngay.
           effects: { wealth: -8, renown: -6, heat: 24, happiness: -3 }
           deeds: [fraud]
           odds:
-            - { when: "heat >= 35", mult: 1.8, why: tên bạn đã được loan đi khắp nơi }
+            - { when: "heat >= 35", mult: 1.8, why: tiếng đồn về bạn đã lan khắp nơi }
           then: arrest
     - id: small
-      label: Chỉ mượn danh để xin chút ân huệ
+      label: Chỉ mượn danh kiếm chút lợi nhỏ
       outcomes:
         - weight: 3
-          text: Bạn có được món hời nhỏ mà ít ai để ý.
+          text: Bạn vớ được món hời nhỏ, chẳng ai buồn để tâm.
           effects: { wealth: 7, power: 1, heat: 2 }
           skills: { deception: 1 }
           deeds: [fraud]
         - weight: 1
           bad: true
-          text: Bị hỏi lại, bạn đành bỏ đi.
+          text: Bị vặn hỏi, bạn đành rút lui.
           effects: { renown: -2, heat: 8 }
     - id: honest
-      label: Từ bỏ ý định
+      label: Bỏ qua, không vào vai
       outcomes:
         - weight: 1
-          text: Bạn đi tiếp, không ai biết ý nghĩ ấy từng có.
+          text: Bạn bước tiếp như chưa từng nảy ra ý định ấy.
           effects: { happiness: 1 }
 
 - id: con_impersonate_mid
   status: draft
-  title: Giấy tờ và vai cán bộ
-  text: Một bộ giấy tờ giả và chiếc áo đúng kiểu đủ để bạn bước vào vai một cán bộ hay sĩ quan.
+  title: Áo cán bộ, giấy tờ giả
+  text: Chỉ cần bộ giấy tờ giả với chiếc áo đúng kiểu, bạn đã có thể đường hoàng vào vai cán bộ hay sĩ quan.
   when: year >= 1920 && year < 1980 && age >= 16
   pursuits: [con]
   weight: 7
@@ -65,8 +65,8 @@
 
 - id: con_impersonate_modern
   status: reviewed
-  title: Một danh tính trên mạng
-  text: Một danh tính trực tuyến hoàn hảo có thể mở ra cánh cửa lòng tin của bao người xa lạ.
+  title: Danh tính ảo trên mạng
+  text: Dựng một hồ sơ trên mạng thật bảnh bao, bao người lạ sẽ tự động mở lòng tin bạn.
   when: year >= 1995 && age >= 16
   pursuits: [con]
   weight: 7
@@ -74,8 +74,8 @@
 
 - id: con_impersonate_late
   status: draft
-  title: Một danh tính mới
-  text: Bạn dựng lên một nhân vật có giấy tờ, địa chỉ và lời lẽ đúng chuẩn của thời nay.
+  title: Vỏ bọc thời mới
+  text: Bạn gọt giũa một thân phận mới, từ giấy tờ, địa chỉ đến giọng điệu đều khớp với thời cuộc.
   when: year >= 1980 && year < 1995 && age >= 16
   pursuits: [con]
   weight: 7
@@ -83,55 +83,55 @@
 
 - id: con_stock_scheme
   status: draft
-  title: Quỹ đầu tư hứa hẹn
-  text: Bạn dựng một quỹ đầu tư với lời hứa sinh lời vượt trội, và các nhà đầu tư kéo đến.
+  title: Quỹ đầu tư lãi khủng
+  text: Bạn mở quỹ đầu tư, hứa hẹn lãi suất vượt trội; tiền bạc và người góp vốn lập tức đổ về.
   when: age >= 20 && ((year >= 1870 && (territory == "uk" || territory == "usa")) || (year >= 1910 && year < 1950 && (territory == "china" || territory == "india" || territory == "russia")) || (year >= 1990 && !(territory startsWith "vietnam")) || (year >= 1995 && territory startsWith "vietnam"))
   pursuits: [con]
   weight: 7
   choices: &con_scheme_choices
     - id: big
-      label: Thu về một khoản thật lớn rồi biến mất
+      label: Gom mẻ lớn rồi biệt tăm
       outcomes:
         - weight: 1.5
-          text: Bạn rút tiền và biến mất khỏi mắt mọi người.
+          text: Bạn ôm trọn số tiền rồi lặn mất tăm.
           effects: { wealth: 55, power: 6, heat: 22, relations: -3 }
           skills: { deception: 2 }
           deeds: [fraud]
           odds:
-            - { when: "skills.deception >= 35", mult: 1.5, why: bạn dựng nên vỏ bọc rất chắc }
+            - { when: "skills.deception >= 35", mult: 1.5, why: bạn dựng sẵn vỏ bọc quá kín kẽ }
         - weight: 1.4
           bad: true
-          text: Nạn nhân tố cáo trước khi bạn kịp trốn.
+          text: Người mất tiền kéo nhau đi tố cáo trước khi bạn kịp cao chạy xa bay.
           effects: { wealth: -22, renown: -9, heat: 30, relations: -6, health: -8 }
           deeds: [fraud]
           odds:
-            - { when: "gdp >= 15", mult: 1.5, why: cơ quan quản lý theo dõi các quỹ rất sát }
+            - { when: "gdp >= 15", mult: 1.5, why: cơ quan quản lý theo dõi rất sát }
           then: arrest
     - id: slow
-      label: Giữ quỹ chạy lâu dài, đảo tiền cho người trước
+      label: Quay vòng tiền, nuôi cuộc chơi lâu dài
       outcomes:
         - weight: 3
-          text: Dòng tiền luân chuyển, và bạn được trả công đều đặn.
+          text: Tiền vào ra đều đặn, phần hoa hồng chảy vào túi bạn không ngớt.
           effects: { wealth: 14, heat: 8 }
           skills: { deception: 1, commerce: 1 }
           deeds: [fraud]
         - weight: 1.4
           bad: true
-          text: Dòng tiền vỡ, và bạn bị nhiều người truy đòi.
+          text: Dây tiền đứt gánh giữa đường, cả đám người kéo đến đòi nợ.
           effects: { wealth: -18, renown: -6, heat: 24, relations: -4 }
           deeds: [fraud]
           then: arrest
     - id: stop
-      label: Trả tiền lại và dừng
+      label: Hoàn tiền, rút chân đúng lúc
       outcomes:
         - weight: 1
-          text: Bạn thoát với khoản lợi nhỏ và danh tiếng còn nguyên.
+          text: Bạn rút êm với chút lãi còm, giữ nguyên thanh danh.
           effects: { wealth: 1, heat: -8 }
 
 - id: con_hui_scheme
   status: reviewed
-  title: Họ hụi
-  text: Bạn đứng ra tổ chức một vòng hụi lớn, nơi người ta góp tiền theo tin tưởng vào chữ tín của bạn.
+  title: Dây hụi lớn
+  text: Bạn đứng ra làm chủ một dây hụi lớn; người ta gom góp tiền trao tay chỉ vì tin vào chữ tín của bạn.
   when: age >= 20 && territory startsWith "vietnam" && year < 1995
   pursuits: [con]
   weight: 7
@@ -139,8 +139,8 @@
 
 - id: con_land_scheme
   status: draft
-  title: Giấy tờ đất khống
-  text: Bạn có một tờ giấy chủ quyền đẹp đẽ về một mảnh đất không thuộc về ai, và những người mua đang xếp hàng.
+  title: Bán đất trên giấy
+  text: Trong tay bạn là tờ giấy chủ quyền đẹp như mơ cho mảnh đất vô chủ; khách mua đang đứng xếp hàng.
   when: age >= 20 && ((year < 1870 && (territory == "uk" || territory == "usa")) || (year < 1910 && (territory == "china" || territory == "india" || territory == "russia")) || (year >= 1950 && year < 1990 && (territory == "china" || territory == "india" || territory == "russia")))
   pursuits: [con]
   weight: 7
@@ -149,106 +149,106 @@
 - id: con_new_identity
   status: draft
   title: Đổi tên đổi họ
-  text: Quá khứ của bạn bắt đầu đuổi theo, và có người bán cho bạn một thân phận mới.
+  text: Quá khứ bắt đầu bám gót; đúng lúc ấy có kẻ gạ bán cho bạn một thân phận mới.
   when: age >= 20 && heat >= 25
   pursuits: [con]
   weight: 9
   choices:
     - id: new
-      label: Mua thân phận mới và chuyển đi nơi khác
+      label: Mua thân phận mới rồi biệt xứ
       outcomes:
         - weight: 3
-          text: Bạn bắt đầu lại ở nơi không ai biết bạn.
+          text: Bạn làm lại từ đầu ở một chốn chẳng ai hay biết lai lịch.
           effects: { heat: -30, relations: -8, wealth: -4, renown: 3 }
           skills: { stealth: 1 }
           deeds: [fraud]
           odds:
-            - { when: "wealth >= 20", mult: 1.4, why: bạn có đủ tiền để mua một thân phận sạch }
+            - { when: "wealth >= 20", mult: 1.4, why: bạn đủ tiền mua một bộ hồ sơ sạch sẽ }
         - weight: 1
           bad: true
-          text: Thân phận mới có kẽ hở, và bạn bị nhận ra.
+          text: Thân phận mới lộ sơ hở, người ta nhận ngay ra mặt bạn.
           effects: { wealth: -6, heat: 15 }
           deeds: [fraud]
           then: arrest
     - id: lie_low
-      label: Ở yên, ngừng mọi việc một thời gian
+      label: Án binh bất động một thời gian
       outcomes:
         - weight: 2
-          text: Mọi chuyện nguội dần.
+          text: Chuyện cũ dần nguội lạnh.
           effects: { heat: -15, wealth: -2 }
     - id: bluff
-      label: Phớt lờ và tiếp tục
+      label: Làm ngơ, tiếp tục cuộc chơi
       outcomes:
         - weight: 1
-          text: Không ai làm gì được bạn.
+          text: Chẳng ai sờ được vào gáy bạn.
           effects: { heat: -4, wealth: 2 }
         - weight: 2
           bad: true
-          text: Tiếng đồn lan ra và đóng sập nhiều cửa.
+          text: Tiếng xấu lan xa, mọi cánh cửa đều đóng sập trước mặt bạn.
           effects: { heat: 14, renown: -4 }
           then: arrest
 
 - id: con_mark
   status: draft
   title: Nạn nhân sinh nghi
-  text: Một người bạn đã dụ vào cuộc bắt đầu hỏi những câu rất khó trả lời.
+  text: Một con mồi bạn từng dụ vào tròng bắt đầu gặng hỏi những câu khó đỡ.
   when: age >= 18 && heat >= 10
   pursuits: [con]
   weight: 6
   choices:
     - id: charm
-      label: Gỡ nghi ngờ bằng sức quyến rũ
+      label: Khéo miệng dập tan nghi ngờ
       outcomes:
         - weight: 2
-          text: Người ấy tin lại bạn, và lòng tin còn chắc hơn trước.
+          text: Người kia xuôi lòng, thậm chí còn tin bạn hơn cả lúc đầu.
           effects: { wealth: 8, heat: -5 }
           skills: { persuasion: 2 }
           odds:
-            - { when: "skills.persuasion >= 35", mult: 1.8, why: bạn là bậc thầy trong việc gây thiện cảm }
+            - { when: "skills.persuasion >= 35", mult: 1.8, why: bạn quá sành sỏi cách lấy lòng người }
         - weight: 1.4
           bad: true
-          text: Người ấy nhìn thấu bạn và đi báo.
+          text: Người kia nhìn thấu tim đen của bạn, lập tức đi trình báo.
           effects: { renown: -5, heat: 20 }
           then: arrest
     - id: vanish
-      label: Biến mất khỏi cuộc
+      label: Rút êm khỏi cuộc chơi
       outcomes:
         - weight: 3
-          text: Bạn rút lui trước khi mọi chuyện vỡ lở.
+          text: Bạn kịp chuồn êm trước khi sự việc vỡ lở.
           effects: { heat: -6, wealth: -1 }
           skills: { stealth: 1 }
     - id: pay
-      label: Hoàn lại một phần để dập chuyện
+      label: Nhả lại một phần cho êm chuyện
       outcomes:
         - weight: 2
-          text: Người ấy nguôi giận, và bạn mất một khoản.
+          text: Người kia nguôi ngoai, đổi lại túi bạn vơi đi một khoản.
           effects: { wealth: -6, heat: -12 }
 
 - id: con_partner
   status: draft
   title: Đồng bọn đòi chia phần
-  text: Người cùng làm với bạn đòi chia đều, dù bạn là người dựng nên mọi thứ.
+  text: Kẻ chung hội chung thuyền đòi chia đôi phần lợi, dù chính bạn là người bày ra cả ván cờ.
   when: age >= 20 && alive.accomplice >= 1
   pursuits: [con]
   weight: 5
   choices:
     - id: split
-      label: Chia đều
+      label: Chấp nhận chia đều
       outcomes:
         - weight: 3
-          text: Cả hai cùng hài lòng, và mối quan hệ chắc thêm.
+          text: Hai bên đều hả hê, tình nghĩa càng thêm bền chặt.
           effects: { wealth: -3, heat: -4 }
     - id: cheat
-      label: Giữ phần lớn và lừa luôn đồng bọn
+      label: Nuốt phần lớn, lừa luôn đồng bọn
       outcomes:
         - weight: 2
-          text: Người ấy chẳng hay biết gì.
+          text: Người kia ngây thơ chẳng mảy may nghi ngờ.
           effects: { wealth: 10 }
           skills: { deception: 1 }
           deeds: [fraud]
         - weight: 2
           bad: true
-          text: Đồng bọn phát hiện và quay sang tố bạn.
+          text: Đồng bọn đánh hơi thấy gian trá, lập tức trở mặt đi tố cáo.
           effects: { wealth: -12, heat: 22, renown: -5, relations: -3 }
           figures:
             - { role: enemy, attachment: 10, loyalty: 0 }
@@ -257,32 +257,32 @@
 - id: con_grand_score
   status: draft
   title: Mối làm ăn đời người
-  text: Một con mồi béo bở nhất từ trước tới nay bước vào tầm tay bạn, đủ để thành người giàu hay thân bại danh liệt.
+  text: "Con mồi béo bở nhất đời đang ở ngay trước mắt: một là lên hương, hai là thân bại danh liệt."
   when: age >= 30 && age <= 65
   pursuits: [con]
   weight: 12
   once: true
   choices:
     - id: go
-      label: Dồn hết vốn liếng vào mối này
+      label: Dốc hết vốn liếng đánh quả lớn
       outcomes:
         - weight: 2
-          text: Mối làm ăn thành công ngoài sức tưởng tượng, và bạn đổi đời.
+          text: Ván bài thắng lớn ngoài sức tưởng tượng, bạn một bước đổi đời.
           effects: { wealth: 60, power: 15, heat: 15 }
           skills: { deception: 2 }
           deeds: [fraud]
           odds:
-            - { when: "skills.deception >= 40", mult: 1.6, why: bạn dựng nên màn kịch hoàn hảo }
+            - { when: "skills.deception >= 40", mult: 1.6, why: bạn đạo diễn màn kịch không một vết xước }
         - weight: 2
           bad: true
-          text: Mọi thứ sụp đổ cùng một lúc. Bạn mất gần hết, và những người bị lừa tìm đến tận nhà trút giận.
+          text: Cơ đồ sụp đổ trong chớp mắt; bạn mất trắng, đám nạn nhân kéo đến tận nhà trút giận.
           effects: { wealth: -45, power: -12, renown: -8, heat: 25, health: -18, relations: -8 }
           deeds: [fraud]
           then: arrest
     - id: safe
-      label: Chỉ lấy một phần nhỏ cho chắc
+      label: Ăn non một phần cho chắc dạ
       outcomes:
         - weight: 1
-          text: Bạn lấy phần nhỏ và rút lui an toàn.
+          text: Bạn gặt phần nhỏ rồi rút chân êm thấm.
           effects: { wealth: 4, heat: 4 }
           deeds: [fraud]

@@ -10,45 +10,45 @@
 - id: gang_runner_early
   status: reviewed
   title: Chạy việc cho đàn anh
-  text: Một đàn anh sai bạn chuyển hàng lậu qua các trạm gác và bến sông.
+  text: Đàn anh sai bạn tuồn chuyến hàng lậu qua trạm gác bến sông.
   when: year < 1920 && age >= 14 && underworld < 25
   pursuits: [gang]
   weight: 7
   choices: &gang_runner_choices
     - id: run
-      label: Nhận việc, chạy cho thật nhanh
+      label: Nhận việc, chạy cho gọn
       outcomes:
         - weight: 3
-          text: Hàng đến nơi, và bạn được thưởng hậu hĩnh.
+          text: Hàng đến nơi trót lọt, bạn được chia phần hậu hĩnh.
           effects: { wealth: 3, underworld: 4, heat: 4 }
           skills: { stealth: 2 }
           deeds: [theft]
           odds:
-            - { when: "skills.stealth >= 25", mult: 1.6, why: bạn lẩn tránh các trạm gác rất khéo }
+            - { when: "skills.stealth >= 25", mult: 1.6, why: bạn né trạm gác rất khéo }
         - weight: 1
           bad: true
-          text: Trạm gác bắt được bạn khi đang mang hàng.
+          text: Trạm gác tóm gọn bạn ngay khi hàng còn trên tay.
           effects: { wealth: -4, heat: 22, renown: -3 }
           deeds: [theft]
           odds:
             - { when: "heat >= 35", mult: 2.0, why: tai mắt đang để ý bạn }
-            - { when: "gdp >= 10", mult: 1.4, why: trạm gác trong xứ làm việc chặt chẽ }
+            - { when: "gdp >= 10", mult: 1.4, why: trạm gác trong vùng canh rất gắt }
           then: arrest
     - id: skim
-      label: Bớt xén một phần hàng cho riêng mình
+      label: Xén bớt một phần hàng
       outcomes:
         - weight: 2
-          text: Bạn bỏ túi một khoản mà chẳng ai hay.
+          text: Bạn ém lại một phần, bỏ túi êm ru không ai hay.
           effects: { wealth: 6, underworld: 2, heat: 5 }
           skills: { deception: 2 }
           deeds: [theft]
         - weight: 2
           bad: true
-          text: Đàn anh phát hiện, và bạn bị dằn mặt.
+          text: Đàn anh phát hiện, cho người dằn mặt bạn một trận.
           effects: { health: -6, underworld: -4, wealth: -3, relations: -2 }
           deeds: [theft]
     - id: quit
-      label: Từ chối và quay về đời thường
+      label: Từ chối, rút về đời thường
       outcomes:
         - weight: 1
           text: Anh em nhìn bạn khác đi, nhưng bạn yên thân.
@@ -57,7 +57,7 @@
 - id: gang_runner_mid
   status: reviewed
   title: Chạy việc cho đàn anh
-  text: Hàng khan hiếm đẩy giá lên cao, và đàn anh cần người chuyển hàng chợ đen qua các khu phố.
+  text: Hàng khan hiếm đẩy giá vọt lên, đàn anh cần người tuồn hàng chợ đen qua các khu phố.
   when: year >= 1920 && year < 1980 && age >= 14 && underworld < 25
   pursuits: [gang]
   weight: 7
@@ -66,7 +66,7 @@
 - id: gang_runner_modern
   status: draft
   title: Chạy việc cho đàn anh
-  text: Đàn anh cần người đi thu nợ, giao hàng và liên lạc cho đường dây.
+  text: Đàn anh cần chân chạy đi thu nợ, giao hàng, nối mối cho đường dây.
   when: year >= 1980 && age >= 14 && underworld < 25
   pursuits: [gang]
   weight: 7
@@ -75,16 +75,16 @@
 - id: gang_enforcer
   status: draft
   title: Lệnh của đàn anh
-  text: Một cửa hàng chậm nộp tiền bảo kê, và đàn anh muốn bạn đứng ra giải quyết.
+  text: Một cửa hàng khất tiền bảo kê, đàn anh sai bạn đến giải quyết.
   when: age >= 18 && underworld >= 25 && underworld < 55
   pursuits: [gang]
   weight: 7
   choices:
     - id: threaten
-      label: Dọa cho họ sợ
+      label: Dọa cho chủ tiệm sợ
       outcomes:
         - weight: 3
-          text: Chủ tiệm nộp đủ, và tên bạn bắt đầu có trọng lượng.
+          text: Chủ tiệm vội nộp đủ, tên tuổi bạn bắt đầu có trọng lượng.
           effects: { wealth: 5, underworld: 4, heat: 7, renown: -2 }
           skills: { persuasion: 1, combat: 1 }
           deeds: [violence]
@@ -92,44 +92,44 @@
             - { when: "skills.combat >= 30", mult: 1.5, why: ai nhìn bạn cũng biết bạn không nói chơi }
         - weight: 2
           bad: true
-          text: Chủ tiệm báo người có thẩm quyền, và bạn bị tìm bắt.
+          text: Chủ tiệm lén báo nhà chức trách, bạn bị truy bắt.
           effects: { heat: 22, wealth: -4, renown: -4 }
           deeds: [violence]
           odds:
             - { when: "heat >= 40", mult: 1.8, why: bạn đã bị để ý quá nhiều }
           then: arrest
     - id: beat
-      label: Ra tay thật mạnh để làm gương
+      label: Đánh thẳng tay làm gương
       outcomes:
         - weight: 2
-          text: Cả khu phố nghe tiếng, và không ai dám chậm nộp nữa.
+          text: Tiếng tăm lan khắp khu phố, không ai dám khất tiền nữa.
           effects: { wealth: 7, underworld: 6, heat: 12, renown: -4 }
           skills: { combat: 2 }
           deeds: [violence]
         - weight: 2
           bad: true
-          text: Việc vượt quá tay bạn, và bạn bị truy lùng.
+          text: Bạn ra tay quá nặng nên bị truy lùng gắt gao.
           effects: { heat: 28, health: -4, renown: -6 }
           deeds: [violence]
           then: arrest
     - id: deal
-      label: Thương lượng, cho thêm thời hạn
+      label: Thương lượng, gia hạn thêm ít ngày
       outcomes:
         - weight: 2
-          text: Chủ tiệm nhớ ơn và nộp đều đặn.
+          text: Chủ tiệm mang ơn, từ đó nộp tiền đều đặn.
           effects: { wealth: 3, underworld: 2, relations: 2, heat: 2 }
           skills: { persuasion: 2 }
           odds:
             - { when: "skills.persuasion >= 25", mult: 1.5, why: bạn nói chuyện khéo léo }
         - weight: 1
           bad: true
-          text: Đàn anh chê bạn mềm yếu.
+          text: Đàn anh chê bạn yếu tay.
           effects: { underworld: -3, relations: -2 }
 
 - id: gang_boss
   status: draft
   title: Chiếc ghế đầu
-  text: Một tay đầu sỏ bị hạ, và cả địa bàn giờ chờ người đứng ra thay.
+  text: Một tay đầu sỏ vừa ngã ngựa, cả địa bàn đang trống ghế cầm đầu.
   when: age >= 25 && underworld >= 55
   pursuits: [gang]
   weight: 7
@@ -138,7 +138,7 @@
       label: Thâu tóm địa bàn
       outcomes:
         - weight: 1.5
-          text: Bạn thành người đứng đầu, và hàng chục người nghe lệnh bạn.
+          text: Bạn ngồi lên ghế đầu, hàng chục tay chân răm rắp nghe lệnh.
           effects: { wealth: 22, power: 10, underworld: 5, heat: 15, renown: -3 }
           deeds: [violence]
           odds:
@@ -146,43 +146,43 @@
             - { when: "skills.combat >= 40", mult: 1.3, why: không ai dám thách thức bạn trực tiếp }
         - weight: 2
           bad: true
-          text: Phe đối nghịch phản công, và bạn mất nhiều thứ.
+          text: Phe đối thủ đánh úp, bạn mất cả tiền bạc lẫn thế lực.
           effects: { wealth: -14, power: -7, health: -8, heat: 20 }
           deeds: [violence]
           then: arrest
     - id: front
-      label: Đứng sau và đưa người của mình lên
+      label: Đứng sau giật dây, đẩy người lên thay
       outcomes:
         - weight: 3
-          text: Bạn giữ quyền lực thực sự mà không lộ mặt.
+          text: Bạn nắm thực quyền trong bóng tối, chẳng cần lộ mặt.
           effects: { wealth: 7, power: 5, underworld: 3, heat: 5 }
           skills: { persuasion: 1 }
           odds:
-            - { when: "skills.persuasion >= 35", mult: 1.4, why: bạn thuyết phục được người của mình }
+            - { when: "skills.persuasion >= 35", mult: 1.4, why: bạn thu phục được người dưới trướng }
         - weight: 1
           bad: true
-          text: Người bạn đưa lên quay lưng lại với bạn.
+          text: Kẻ được bạn dựng lên bỗng trở mặt phản bội.
           effects: { wealth: -5, power: -4, underworld: -5 }
     - id: retire
-      label: Rút lui khi còn đang thắng
+      label: Rút lui lúc đang thắng thế
       outcomes:
         - weight: 1
-          text: Bạn rút về với số tiền kiếm được.
+          text: Bạn rửa tay gác kiếm, mang theo số tiền đã gom được.
           effects: { underworld: -15, heat: -15, wealth: 4, happiness: 3 }
 
 - id: gang_front_business
   status: draft
   title: Vỏ bọc làm ăn
-  text: Tiền bẩn chất đống, và bạn cần một lớp vỏ hợp pháp là một tiệm buôn, một quán trọ hay một bến hàng để dùng nó.
+  text: Tiền bẩn chất đống, bạn cần mở tiệm buôn, quán trọ hay bến hàng làm vỏ bọc hợp pháp.
   when: year < 1980 && age >= 22 && wealth >= 25 && underworld >= 30
   pursuits: [gang]
   weight: 5
   choices: &gang_front_choices
     - id: business
-      label: Lập một cơ sở làm ăn hợp pháp
+      label: Mở cơ sở làm ăn hợp pháp
       outcomes:
         - weight: 3
-          text: Cơ sở sinh lời, và nó che cho mọi nguồn thu khác.
+          text: Cơ sở làm ăn phát đạt, che chắn gọn ghẽ mọi nguồn thu ngầm.
           effects: { wealth: 6, heat: -8, renown: 2 }
           skills: { commerce: 2 }
           deeds: [trade]
@@ -190,26 +190,26 @@
             - { when: "skills.commerce >= 25", mult: 1.4, why: bạn biết cách buôn bán thật }
         - weight: 1
           bad: true
-          text: Người ta để ý đến nguồn gốc số tiền của bạn.
+          text: Dòng tiền bất minh lọt vào mắt nhà chức trách.
           effects: { heat: 18, wealth: -4 }
           odds:
-            - { when: "gdp >= 15", mult: 1.6, why: các cơ quan dò xét dòng tiền rất chặt }
+            - { when: "gdp >= 15", mult: 1.6, why: dòng tiền bị soi xét rất gắt }
           then: arrest
     - id: stash
-      label: Cất tiền mặt
+      label: Giấu kỹ tiền mặt
       outcomes:
         - weight: 2
           text: Tiền nằm yên, an toàn nhưng không sinh lời.
           effects: { wealth: 1 }
         - weight: 1
           bad: true
-          text: Kho tiền bị mất cắp.
+          text: Kho tiền bị trộm cuỗm sạch.
           effects: { wealth: -8, happiness: -3 }
 
 - id: gang_front_business_modern
   status: draft
   title: Công ty bình phong
-  text: Tiền bẩn chất đống, và bạn cần một công ty hợp pháp trên giấy tờ để dùng nó.
+  text: Tiền bẩn chất đống, bạn cần dựng một công ty hợp pháp trên giấy tờ để hợp thức hóa.
   when: year >= 1980 && age >= 22 && wealth >= 25 && underworld >= 30
   pursuits: [gang]
   weight: 5
@@ -217,71 +217,71 @@
 
 - id: gang_betrayal
   status: draft
-  title: Người cùng băng đã dao động
-  text: Có người trong băng bạn bắt đầu im lặng một cách đáng ngờ.
+  title: Kẻ cùng băng dao động
+  text: Một người trong băng bỗng dưng kín tiếng đến đáng ngờ.
   when: age >= 18 && alive.accomplice >= 1 && heat >= 25
   pursuits: [gang]
   weight: 6
   choices:
     - id: buy
-      label: Trả thêm tiền để giữ chân
+      label: Bơm thêm tiền giữ chân
       outcomes:
         - weight: 3
-          text: Người ấy ở lại, tạm thời.
+          text: Người đó chịu ở lại, tạm thời.
           effects: { wealth: -5, heat: -5 }
     - id: cut
-      label: Cắt đứt trước khi bị phản
+      label: Cắt đứt trước khi trở mặt
       outcomes:
         - weight: 2
-          text: Bạn cắt đứt gọn gàng, nhưng băng mất đi một người tin cậy.
+          text: Bạn dứt khoát chặt mối, nhưng băng mất đi một tay chân đắc lực.
           effects: { underworld: -3, relations: -3, heat: -8 }
         - weight: 1
           bad: true
-          text: Người ấy ôm hận và biến thành kẻ thù.
+          text: Kẻ bị gạt ra ôm hận, quay sang thành kẻ thù.
           effects: { heat: 12 }
           figures:
             - { role: enemy, attachment: 10, loyalty: 0 }
     - id: confront
-      label: Đối mặt cho ra lẽ
+      label: Hỏi thẳng mặt cho ra lẽ
       outcomes:
         - weight: 2
-          text: Người ấy nhận sai và thề trung thành.
+          text: Người đó cúi đầu nhận sai, thề giữ trọn lòng trung.
           effects: { heat: -4, relations: 1 }
           odds:
             - { when: "skills.persuasion >= 30", mult: 1.6, why: bạn có sức nặng khi nói chuyện }
         - weight: 2
           bad: true
-          text: Cuộc đối mặt bùng thành ẩu đả.
+          text: Lời qua tiếng lại bùng thành cuộc ẩu đả.
           effects: { health: -5, heat: 14 }
           deeds: [violence]
 
 - id: gang_grand_heist
   status: draft
-  title: Phi vụ lớn nhất
-  text: Một phi vụ lớn nhất đời được bày ra, đủ để chấm dứt cảnh chạy vạy hoặc chôn vùi cả băng nhóm.
+  title: Phi vụ để đời
+  text: Cơ hội làm một cú để đời bày ra trước mắt, thắng thì đổi đời, thua thì chôn vùi cả băng.
   when: age >= 28 && age <= 60 && underworld >= 35
   pursuits: [gang]
   weight: 12
   once: true
   choices:
     - id: go
-      label: Dẫn cả băng nhóm vào cuộc
+      label: Kéo cả băng vào cuộc
       outcomes:
         - weight: 2
-          text: Phi vụ thành công, và tên bạn trở thành huyền thoại trong giới.
+          text: Phi vụ thắng lớn, tên bạn thành huyền thoại trong giới giang hồ.
           effects: { wealth: 35, power: 15, underworld: 10, heat: 25, renown: -6 }
           deeds: [theft, violence]
           odds:
-            - { when: "alive.accomplice >= 2", mult: 1.5, why: bạn có những người đáng tin đi cùng }
+            - { when: "alive.accomplice >= 2", mult: 1.5, why: bên cạnh bạn toàn những tay đáng tin }
         - weight: 2
           bad: true
-          text: Phi vụ đổ bể, và băng nhóm tan tác.
+          text: Phi vụ vỡ lở, cả băng nhóm tan tác mỗi người một ngả.
           effects: { wealth: -25, power: -15, underworld: -15, health: -8, heat: 30 }
           deeds: [theft, violence]
           then: arrest
     - id: pass
-      label: Từ chối, giữ cho băng nhóm nguyên vẹn
+      label: Từ chối, giữ an toàn cho băng
       outcomes:
         - weight: 1
-          text: Anh em thở phào, dù có người tiếc cơ hội.
+          text: Anh em thở phào nhẹ nhõm, dù vài người vẫn tiếc hùi hụi.
           effects: { relations: 2, underworld: 1 }
