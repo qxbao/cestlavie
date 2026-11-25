@@ -7,58 +7,138 @@ import { MS_PER_YEAR } from "./useLifeRun";
 
 afterEach(cleanup);
 
-const stats = { health: 70, happiness: 50, relations: 50, knowledge: 20, wealth: 10, power: 0, renown: 0, heat: 0, underworld: 0 };
+const stats = { health: 70, happiness: 50, relations: 50, knowledge: 20, wealth: 10, power: 0, renown: 0, heat: 0, underworld: 0, devotion: 20 };
 const skills = { scholarship: 5, commerce: 5, combat: 5, craft: 5, persuasion: 5, deception: 5, stealth: 5, spirituality: 5 };
 const pursuits = [
   { id: "daily", name: "Sống thường nhật", minAge: 0, maxAge: 120, available: true },
   { id: "trade", name: "Buôn bán", minAge: 0, maxAge: 75, available: true },
 ];
+const realmPursuits = [
+  { id: "shadow_wander", name: "Lang thang trong sương", minAge: 0, maxAge: 0, available: true },
+  { id: "shadow_gate", name: "Đến Cửa luân hồi", minAge: 0, maxAge: 0, available: true },
+];
+const shadow = {
+  id: "shadow", name: "Cõi Âm", cosmology: "underworld",
+  stats: [
+    { id: "essence", name: "Hồn lực", value: 70 },
+    { id: "memory", name: "Ký ức tiền kiếp", value: 0 },
+    { id: "merit", name: "Công đức", value: 30 },
+  ],
+};
 const mother = { id: 1, name: "Lan", role: "mother", age: 25, alive: true, attachment: 80, loyalty: 80 };
 const legacy = { wealth: 40, power: 10, longevity: 5, happiness: 55, lineage: 0, historicalMark: 12 };
 const view = (decisionNo: number, year: number, age: number, extra: object = {}) => ({
-  lifeId: "L1", birthYear: 1900, year, age, stats, status: 1, decisionNo, contentVersion: "v",
-  skills, pursuitMain: "daily", pursuitSecondary: "", pursuits, figures: [mother], deeds: [], ...extra,
+  lifeId: "L1", birthYear: 1900, year, age, stats, status: 1, decisionNo, contentVersion: "v", stage: "life",
+  skills, pursuitMain: "daily", pursuitSecondary: "", pursuits, figures: [mother], deeds: [], imprints: [], ...extra,
 });
 const y = (year: number, extra: object = {}) => ({
   year, age: year - 1900, entries: [], stats, skills, figures: [], openPursuits: ["daily", "trade"], ...extra,
+});
+const ay = (n: number, extra: object = {}) => ({
+  year: n, age: n, entries: [], realmId: "shadow", realmStats: { essence: 70 - n, memory: 0, merit: 30 },
+  openPursuits: ["shadow_wander", "shadow_gate"], ...extra,
+});
+const scene = (eventId: string, title: string, text: string, choices: [string, string][]) => ({
+  eventId, title, text, choices: choices.map(([id, label]) => ({ id, label, risk: "" })),
 });
 const card = {
   eventId: "d", title: "Ngã rẽ", text: "Chọn đi.",
   choices: [{ id: "a", label: "Đi học", risk: "high" }],
 };
+const imprint = (id: string, name: string, kind: string, left: number) => ({ id, name, text: `${name}.`, kind, left });
+const held = [imprint("shattered", "Hồn vỡ", "negative", 3), imprint("scar", "Vết hằn khổ đau", "negative", 1), imprint("oath", "Lời thề cũ", "mixed", 2)];
+const town = { id: "industrial_town", label: "Một thị trấn công nghiệp ở Anh đầu thế kỷ XX", costText: "Cái giá là một tuổi thơ lam lũ." };
+const delta = { id: "delta_family", label: "Một gia đình nông dân ở đồng bằng Nam Kỳ", costText: "Cái giá là một khởi đầu không có chút của cải nào." };
+const gateOptions = [town, delta];
+const judgmentScene = scene("judgment", "Phán xét", "Cán cân nghiệp của bạn dừng ở giữa.", [["continue", "Bước tiếp"]]);
+const gateScene = scene("gate", "Cửa luân hồi", "Mỗi lối đi đều có cái giá của nó.", [
+  [town.id, town.label], [delta.id, delta.label], ["stay", "Chưa sẵn sàng, ở lại thêm"],
+]);
+const imprintScene = scene("imprint", "Dấu ấn quá nhiều", "Hãy chọn một dấu ấn để buông bỏ.", [
+  ["shattered", "Hồn vỡ"], ["scar", "Vết hằn khổ đau"], ["oath", "Lời thề cũ"], ["blessing", "Phúc ấm"],
+]);
 
-// Fake server: segment 1 stops at a decision card, segment 2 ends in death.
+// Fake server: Life 1 stops at a decision card and dies, the Judgment scene sends the Soul to the
+// Realm, the Realm's Pursuit opens the Rebirth Gate, a fourth Imprint asks which to drop, and the
+// next Life starts.
 const fake = {
   startLife: async () => ({ life: view(0, 1900, 0) }),
   advance: async ({ lifeId: _ }: { lifeId: string }) => {
     void _;
-    return fake.step === 0
-      ? {
+    switch (fake.phase) {
+      case "life1":
+        return {
           life: view(0, 1902, 2),
           years: [
             y(1900, { entries: [{ text: "Bạn chào đời." }], figures: [mother], openPursuits: ["daily"] }),
             y(1901, { entries: [{ text: "Bạn nhặt được tiền.", explanation: "Vì vận may." }] }),
             y(1902, { decision: card }),
           ],
-        }
-      : {
-          life: view(1, 1903, 3, { status: 2, legacy }),
+        };
+      case "dead":
+        return {
+          life: view(1, 1903, 3, {
+            status: 2, legacy, stage: "judgment", pending: judgmentScene,
+            judgment: { faith: "buddhist", dissolution: false, realm: "shadow", realmName: "Cõi Âm", text: judgmentScene.text },
+          }),
           years: [y(1903, { died: true, entries: [{ text: "Bạn đã qua đời." }] })],
         };
+      case "afterlife":
+        return {
+          life: view(2, 2, 2, { stage: "afterlife", realm: shadow, pursuits: realmPursuits, pursuitMain: "shadow_wander", figures: [] }),
+          years: [ay(1, { entries: [{ text: "Sương mù phủ kín mọi lối đi." }] }), ay(2)],
+        };
+      case "life2":
+        return {
+          life: view(4, 1921, 0, { birthYear: 1921, imprints: held.slice(0, 2).concat([imprint("blessing", "Phúc ấm", "positive", 2)]) }),
+          years: [y(1921, { entries: [{ text: "Bạn chào đời lần nữa." }], figures: [mother] })],
+        };
+      default:
+        return { life: fake.last, years: [] };
+    }
   },
   setPursuit: async (req: { atYear: number; main: string }) => {
     fake.pursuitCalls.push(req);
+    if (fake.phase === "afterlife") {
+      fake.phase = "gate";
+      fake.last = view(3, 3, 3, {
+        stage: "gate", realm: shadow, pursuits: realmPursuits, pursuitMain: "shadow_gate", pending: gateScene,
+        gate: { forced: false, options: gateOptions },
+      });
+      return { life: fake.last, years: [ay(3, { entries: [{ text: "Cửa luân hồi mở ra trước mặt bạn." }] })] };
+    }
     return { life: view(1, 1902, 2, { pursuitMain: req.main }), years: [y(1901), y(1902, { decision: card })] };
   },
-  choose: async () => {
-    fake.step = 1;
-    return { life: view(2, 1903, 3), outcome: [{ text: "Bạn đi học.", explanation: "Vì học lực vững vàng." }] };
+  choose: async (req: { choiceId: string }) => {
+    fake.chosen.push(req.choiceId);
+    switch (fake.phase) {
+      case "life1":
+        fake.phase = "dead";
+        fake.last = view(2, 1903, 3);
+        return { life: fake.last, outcome: [{ text: "Bạn đi học.", explanation: "Vì học lực vững vàng." }] };
+      case "dead":
+        fake.phase = "afterlife";
+        fake.last = view(3, 0, 0, { stage: "afterlife", realm: shadow, pursuits: realmPursuits, pursuitMain: "shadow_wander", figures: [] });
+        return { life: fake.last, outcome: [{ text: judgmentScene.text }] };
+      case "gate":
+        fake.phase = "imprint";
+        fake.last = view(5, 3, 3, {
+          stage: "imprint", realm: shadow, imprints: held, pending: imprintScene,
+          arrivingImprint: imprint("blessing", "Phúc ấm", "positive", 2),
+        });
+        return { life: fake.last, outcome: [{ title: town.label, text: town.costText }] };
+      default:
+        fake.phase = "life2";
+        return { life: view(6, 1921, 0, { birthYear: 1921 }), outcome: [{ title: "Hồn vỡ", text: "Hồn vỡ." }] };
+    }
   },
-  step: 0,
+  phase: "life1",
+  last: null as unknown,
+  chosen: [] as string[],
   pursuitCalls: [] as { atYear: number; main: string }[],
-} as unknown as Api & { step: number; pursuitCalls: { atYear: number; main: string }[] };
+} as unknown as Api & { phase: string; last: unknown; chosen: string[]; pursuitCalls: { atYear: number; main: string }[] };
 
-test("the clock runs at 15 s per year, the Pursuit changes while it runs, a card shows its risk and the death screen shows the Legacy", async () => {
+test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate → Imprint drop → next Life", async () => {
   expect(MS_PER_YEAR).toBe(15_000);
   render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { mutations: { retry: false } } })}>
@@ -83,9 +163,40 @@ test("the clock runs at 15 s per year, the Pursuit changes while it runs, a card
   expect(screen.getByText("Rủi ro cao")).toBeTruthy();
   expect(screen.queryByText("Kiếp đã kết thúc")).toBeNull();
 
+  // The Life ends: the death screen shows the Legacy, then the Judgment scene.
   fireEvent.click(screen.getByText("Đi học"));
   expect(await screen.findByText("Vì học lực vững vàng.")).toBeTruthy();
   expect(await screen.findByText("Kiếp đã kết thúc")).toBeTruthy();
   expect(screen.getByRole("region", { name: "Di sản" })).toBeTruthy();
   expect(screen.getByText("Dấu ấn lịch sử")).toBeTruthy();
-});
+  fireEvent.click(screen.getByText("Đến Phán xét"));
+  const judgment = await screen.findByRole("region", { name: "Phán xét" });
+  expect(judgment.textContent).toContain("Cõi giới: Cõi Âm");
+  fireEvent.click(screen.getByText("Bước tiếp"));
+
+  // The Afterlife runs on the same clock with the Realm's stats and Realm Pursuits; the Pursuit that
+  // opens the Rebirth Gate can be picked while the clock runs.
+  expect(await screen.findByText("Sương mù phủ kín mọi lối đi.")).toBeTruthy();
+  expect(screen.getByText("Hồn lực")).toBeTruthy();
+  expect(screen.getByText("Cõi Âm · Năm thứ 1")).toBeTruthy();
+  expect(screen.getAllByRole("option", { name: "Lang thang trong sương" }).length).toBeGreaterThan(0);
+  expect(screen.queryByLabelText("Phụ")).toBeNull(); // Realm Pursuits that travel or open the Gate are main only
+  fireEvent.change(screen.getByLabelText("Chính"), { target: { value: "shadow_gate" } });
+
+  // The Rebirth Gate lists its options with their costs.
+  const gate = await screen.findByRole("region", { name: "Cửa luân hồi" });
+  expect(fake.pursuitCalls[1]).toEqual(expect.objectContaining({ main: "shadow_gate", atYear: 1 }));
+  expect(gate.textContent).toContain("Cái giá là một tuổi thơ lam lũ.");
+  expect(gate.textContent).toContain("Cái giá là một khởi đầu không có chút của cải nào.");
+  fireEvent.click(screen.getByText(town.label));
+
+  // A fourth Imprint: the player drops one of their choice.
+  const drop = await screen.findByRole("region", { name: "Dấu ấn quá nhiều" });
+  expect(drop.textContent).toContain("Phúc ấm");
+  fireEvent.click(screen.getByText("Buông bỏ Vết hằn khổ đau"));
+
+  // The next Life starts, carrying the Imprints.
+  expect(await screen.findByText("Bạn chào đời lần nữa.")).toBeTruthy();
+  expect(fake.chosen).toEqual(["a", "continue", "industrial_town", "scar"]);
+  expect(screen.getByRole("region", { name: "Dấu ấn" }).textContent).toContain("Hồn vỡ");
+}, 20_000);

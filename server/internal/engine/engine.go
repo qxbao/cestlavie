@@ -37,6 +37,7 @@ type Stats struct {
 	Renown     int `json:"renown"`
 	Heat       int `json:"heat"` // cools down every year
 	Underworld int `json:"underworld"`
+	Devotion   int `json:"devotion"` // how deeply the Life holds its Faith
 }
 
 func (s *Stats) ptr(name string) *int {
@@ -59,6 +60,8 @@ func (s *Stats) ptr(name string) *int {
 		return &s.Heat
 	case content.StatUnderworld:
 		return &s.Underworld
+	case content.StatDevotion:
+		return &s.Devotion
 	}
 	return nil
 }
@@ -113,6 +116,10 @@ type Year struct {
 	Skills   map[string]int `json:"skills"`                  // same moment
 	Figures  []Figure       `json:"figures,omitempty"`       // the roster, only in years where it changed
 	Open     []string       `json:"open_pursuits,omitempty"` // ids of the Pursuits available this year
+	// In the Afterlife, Year and Age count the years in the Realm, Realm holds the Cosmology stats
+	// (the shared memory stat included) and RealmID the Realm the year was spent in.
+	Realm   map[string]int `json:"realm,omitempty"`
+	RealmID string         `json:"realm_id,omitempty"`
 }
 
 // Life is a running Life.
@@ -122,6 +129,8 @@ type Life struct {
 	birthYear int
 	origin    Origin
 	terr      *content.Territory
+	faith     string  // the Faith the Life holds now (the birth Faith until a Conversion)
+	atheist   bool    // deliberate atheism was confirmed: the Life ends in Dissolution
 	hazard    float64 // individual death-hazard modifier (Birth Standing, income fifth)
 	year      int
 	stats     Stats
@@ -145,6 +154,18 @@ type Life struct {
 // the Territory (by the real births of that year); a set field overrides the draw. Birth
 // Standing, Faith and income fifth are then drawn from the Territory–year.
 func Start(c *content.Bundle, seed uint64, b Birth) (*Life, error) {
+	return StartWith(c, seed, b, Mods{})
+}
+
+// Mods change what a Life starts with: the Imprints and the cost of the Rebirth Gate option it was
+// reborn through. Both maps may be nil.
+type Mods struct {
+	Stats  map[string]int // stat deltas, clamped to the stat's range
+	Skills map[string]int // Skill deltas, clamped to 0–100
+}
+
+// StartWith is Start with Mods applied to the starting stats and Skills.
+func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 	rng := rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15))
 	o, t, hazard, err := draw(c, rng, b)
 	if err != nil {
@@ -156,6 +177,7 @@ func Start(c *content.Bundle, seed uint64, b Birth) (*Life, error) {
 		birthYear: o.Year,
 		origin:    o,
 		terr:      t,
+		faith:     o.Faith,
 		hazard:    hazard,
 		year:      o.Year,
 		skills:    map[string]int{},
@@ -170,9 +192,21 @@ func Start(c *content.Bundle, seed uint64, b Birth) (*Life, error) {
 	for _, s := range content.Skills {
 		l.skills[s] = c.Life.StartSkill
 	}
+	for _, s := range sortedKeys(m.Stats) {
+		l.apply(s, m.Stats[s])
+	}
+	for _, s := range sortedKeys(m.Skills) {
+		l.skills[s] = max(0, min(100, l.skills[s]+m.Skills[s]))
+	}
 	l.bornInto()
 	return l, nil
 }
+
+// Faith returns the Faith the Life holds now: the one it was born into, or the one it converted to.
+func (l *Life) Faith() string { return l.faith }
+
+// Atheist reports whether the Life confirmed deliberate atheism (the only way to Dissolution).
+func (l *Life) Atheist() bool { return l.atheist }
 
 // Origin returns where, when and into what the Life was born.
 func (l *Life) Origin() Origin { return l.origin }
@@ -347,7 +381,7 @@ func (l *Life) env() content.Env {
 		Health: l.stats.Health, Happiness: l.stats.Happiness,
 		Relations: l.stats.Relations, Knowledge: l.stats.Knowledge,
 		Wealth: l.stats.Wealth, Power: l.stats.Power, Renown: l.stats.Renown,
-		Heat: l.stats.Heat, Underworld: l.stats.Underworld,
+		Heat: l.stats.Heat, Underworld: l.stats.Underworld, Devotion: l.stats.Devotion, Faith: l.faith,
 		Skills: l.skills, Alive: alive,
 		Standing: l.origin.Standing, Territory: l.origin.Territory, Polity: l.terr.PolityAt(l.year).ID,
 		Pursuit: l.main, Secondary: l.second,
@@ -369,7 +403,7 @@ func (l *Life) pickEvent() *content.Event {
 	var cands []*content.Event
 	var total float64
 	for _, e := range l.c.Events {
-		if l.used[e.ID] && e.Once {
+		if (l.used[e.ID] && e.Once) || len(e.Realms) > 0 { // Afterlife events are not Life events
 			continue
 		}
 		if len(e.Pursuits) > 0 && !slices.Contains(e.Pursuits, l.main) && !slices.Contains(e.Pursuits, l.second) {
@@ -434,6 +468,13 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	for _, f := range pick.Figures {
 		l.addFigure(f.Role, f.Attachment, f.Loyalty)
 	}
+	if pick.Faith != "" {
+		l.faith = pick.Faith
+		l.atheist = false // a Conversion after a confirmed atheism ends the atheism
+	}
+	if pick.Atheism {
+		l.atheist = true
+	}
 	if pick.Then != "" {
 		l.queue = append(l.queue, pick.Then)
 	}
@@ -442,8 +483,10 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 
 // explain is the one-line reason of a roll: the (at most two) modifiers that moved the picked
 // outcome most, or luck when none applied.
-func (l *Life) explain(hits []*content.Odds) string {
-	ex := l.c.Life.Explain
+func (l *Life) explain(hits []*content.Odds) string { return explainHits(l.c, hits) }
+
+func explainHits(c *content.Bundle, hits []*content.Odds) string {
+	ex := c.Life.Explain
 	if len(hits) == 0 {
 		return ex.Luck
 	}
@@ -459,8 +502,9 @@ func (l *Life) explain(hits []*content.Odds) string {
 }
 
 // riskOf is the qualitative risk of a choice: the odds-adjusted share of its Bad outcomes.
-func (l *Life) riskOf(outs []content.Outcome) string {
-	env := l.env()
+func (l *Life) riskOf(outs []content.Outcome) string { return riskIn(l.env(), outs) }
+
+func riskIn(env content.Env, outs []content.Outcome) string {
 	var total, bad float64
 	for i := range outs {
 		w, _ := outs[i].Adjusted(env)

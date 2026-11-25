@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Afterlife content (content/afterlife/*.yml)",
+  "description": "Every file may hold any of these keys; the loader merges them. Cross-references (Realms, Imprints, Faiths) are checked by contentlint.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "memory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": { "name": { "type": "string", "description": "display name of the shared past-life memory stat" } }
+    },
+    "texts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "judgment_title", "judgment_continue", "dissolution_title", "dissolution",
+        "gate_title", "gate_text", "gate_stay", "imprint_title", "imprint_text"
+      ],
+      "properties": {
+        "judgment_title": { "type": "string" },
+        "judgment_continue": { "type": "string" },
+        "dissolution_title": { "type": "string" },
+        "dissolution": { "type": "string" },
+        "gate_title": { "type": "string" },
+        "gate_text": { "type": "string" },
+        "gate_stay": { "type": "string" },
+        "imprint_title": { "type": "string" },
+        "imprint_text": { "type": "string" }
+      }
+    },
+    "cosmologies": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "stats", "vital", "second_death_text", "gate_text", "second_death_imprint"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "stats": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "name", "start"],
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "start": { "type": "integer", "minimum": 0, "maximum": 100 }
+              }
+            }
+          },
+          "vital": { "type": "string", "description": "the stat whose fall to 0 is the second death" },
+          "second_death_text": { "type": "string" },
+          "gate_text": { "type": "string" },
+          "second_death_imprint": { "type": "string", "description": "id of a negative Imprint" }
+        }
+      }
+    },
+    "realms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "cosmology", "name", "text", "pursuits", "gate_options"],
+        "properties": {
+          "id": { "type": "string" },
+          "cosmology": { "type": "string" },
+          "name": { "type": "string" },
+          "text": { "type": "string" },
+          "imprint": { "type": "string", "description": "the mark left on a Soul reborn from this Realm" },
+          "pursuits": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "name"],
+              "properties": {
+                "id": { "type": "string" },
+                "name": { "type": "string" },
+                "when": { "type": "string", "description": "expr-lang over the Soul's Cosmology stats: soul.<id>" },
+                "default": { "type": "boolean" },
+                "growth": { "type": "object", "additionalProperties": { "type": "integer" } },
+                "meets": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["role", "chance"],
+                    "properties": { "role": { "type": "string" }, "chance": { "type": "number", "minimum": 0, "maximum": 1 } }
+                  }
+                },
+                "to": { "type": "string", "description": "travel to another Realm of the same Cosmology" },
+                "gate": { "type": "boolean", "description": "opens the Rebirth Gate" }
+              }
+            }
+          },
+          "gate_options": {
+            "type": "array",
+            "description": "at least two options without `when`; the ones whose `when` holds are the better ones; at most three are offered",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "label", "cost_text", "years"],
+              "properties": {
+                "id": { "type": "string" },
+                "label": { "type": "string" },
+                "cost_text": { "type": "string" },
+                "when": { "type": "string" },
+                "years": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+                "territories": { "type": "array", "items": { "type": "string" } },
+                "start": { "type": "object", "additionalProperties": { "type": "integer" } },
+                "imprint": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "imprints": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "text", "kind", "lives"],
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "text": { "type": "string" },
+          "kind": { "enum": ["positive", "negative", "mixed"] },
+          "lives": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "start": { "type": "object", "additionalProperties": { "type": "integer" } },
+          "skills": { "type": "object", "additionalProperties": { "type": "integer" } },
+          "wipe_memory": { "type": "boolean" }
+        }
+      }
+    },
+    "judgment": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["cosmology", "faiths", "rules"],
+        "properties": {
+          "cosmology": { "type": "string" },
+          "faiths": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+          "rules": {
+            "type": "array",
+            "minItems": 1,
+            "description": "first rule that holds wins; the last one has no `when`",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["realm", "text"],
+              "properties": {
+                "when": { "type": "string", "description": "expr-lang: faith, devotion, deeds.<kind>, age" },
+                "realm": { "type": "string" },
+                "text": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

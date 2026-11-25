@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# SAMPLE events that raise Devotion (rites), ask for a Conversion (odds follow Devotion and era) and let a
+# Life choose deliberate atheism through a confirmed card: the second card only comes after the first.
+# Only a confirmed atheism ends in Dissolution (design: Cycle & meta).
+
+- id: rite_offering
+  title: Ngày lễ
+  text: Cộng đồng của bạn tụ họp cho một buổi lễ, và người ta nhìn xem bạn có mặt hay không.
+  when: age >= 12
+  pursuits: [faith]
+  weight: 3
+  choices:
+    - id: attend
+      label: Dự lễ cho trọn
+      outcomes:
+        - weight: 1
+          text: Bạn cùng mọi người cầu nguyện, và lòng bạn thấy thanh thản.
+          effects: { devotion: 6, happiness: 1 }
+          deeds: [devotion]
+    - id: skip
+      label: Bỏ qua buổi lễ
+      outcomes:
+        - weight: 1
+          text: Bạn ở nhà, và đức tin hơi phai đi.
+          effects: { devotion: -2 }
+
+- id: conversion_buddhist
+  title: Lời mời theo Phật
+  text: Một vị sư ghé qua nơi bạn sống và mời bạn tìm hiểu giáo lý nhà Phật.
+  when: "age >= 16 && faith != 'buddhist'"
+  once: true
+  weight: 0.5
+  choices:
+    - id: follow
+      label: Lắng nghe và quy y
+      outcomes:
+        - weight: 3
+          text: Bạn quy y, và một con đường mới mở ra trước mắt.
+          effects: { devotion: -10, happiness: 3 }
+          faith: buddhist
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ của bạn còn sâu }
+        - weight: 1
+          bad: true
+          text: Bạn băn khoăn mãi rồi không thể bước sang một đức tin khác.
+          effects: { happiness: -1 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ của bạn còn sâu }
+    - id: decline
+      label: Từ chối lời mời
+      outcomes:
+        - weight: 1
+          text: Bạn lịch sự từ chối và giữ nguyên đức tin của mình.
+          effects: { devotion: 2 }
+
+- id: conversion_christian
+  title: Lời mời theo đạo mới
+  text: Một người truyền giáo đến tận nhà và mời bạn theo đạo Thiên Chúa.
+  when: "age >= 16 && faith != 'christian'"
+  once: true
+  weight: 0.5
+  choices:
+    - id: follow
+      label: Nhận lời và chịu phép rửa
+      outcomes:
+        - weight: 3
+          text: Bạn chịu phép rửa, và từ nay bạn theo một đức tin mới.
+          effects: { devotion: -10, relations: -2 }
+          faith: christian
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ của bạn còn sâu }
+            - { when: "year < 1920 && territory in ['china', 'india', 'vietnam_north', 'vietnam_north_central', 'vietnam_south', 'vietnam_south_central']", mult: 0.5, why: thời ấy người đổi đạo thường bị làng xóm xa lánh }
+        - weight: 1
+          bad: true
+          text: Gia đình và làng xóm phản đối, và bạn đành thôi.
+          effects: { relations: -3 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ của bạn còn sâu }
+            - { when: "year < 1920 && territory in ['china', 'india', 'vietnam_north', 'vietnam_north_central', 'vietnam_south', 'vietnam_south_central']", mult: 2, why: thời ấy người đổi đạo thường bị làng xóm xa lánh }
+    - id: decline
+      label: Từ chối
+      outcomes:
+        - weight: 1
+          text: Bạn khéo léo từ chối và giữ nguyên đức tin của mình.
+          effects: { devotion: 2 }
+
+- id: atheism_doubt
+  title: Nỗi hoài nghi
+  text: Bạn bỗng thấy mình không còn tin vào những điều người ta vẫn dạy. Có lẽ sau cái chết chẳng có gì cả.
+  when: age >= 18
+  once: true
+  weight: 0.4
+  choices:
+    - id: ponder
+      label: Theo đuổi nỗi hoài nghi đến cùng
+      outcomes:
+        - weight: 1
+          text: Bạn nghĩ mãi về điều đó, và câu hỏi không chịu buông bạn ra.
+          effects: { devotion: -15 }
+          then: atheism_confirm
+    - id: hold
+      label: Gạt nó đi và giữ lấy đức tin
+      outcomes:
+        - weight: 1
+          text: Bạn gạt nỗi hoài nghi sang một bên, và lòng tin trở lại.
+          effects: { devotion: 3 }
+
+- id: atheism_confirm
+  title: Từ bỏ mọi đức tin
+  text: Bạn sắp đoạn tuyệt với mọi đức tin, kể cả niềm tin vào kiếp sau. Nếu bạn giữ vững đến lúc nhắm mắt, linh hồn bạn sẽ tan biến và không còn luân hồi. Bạn có chắc không?
+  when: "false"
+  weight: 1
+  choices:
+    - id: confirm
+      label: Tôi chắc chắn, không có kiếp sau
+      outcomes:
+        - weight: 1
+          text: Bạn dứt khoát từ bỏ mọi đức tin, và lòng bạn nhẹ đi.
+          effects: { devotion: -100, happiness: 2 }
+          atheism: true
+    - id: retreat
+      label: Chưa, tôi cần thêm thời gian
+      outcomes:
+        - weight: 1
+          text: Bạn lùi lại một bước, và đức tin cũ vẫn còn đó.
+          effects: { devotion: 5 }

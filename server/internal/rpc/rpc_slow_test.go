@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"strings"
 	"testing"
 
 	"connectrpc.com/connect"
@@ -212,4 +213,101 @@ func sameView(a, b *pb.LifeView) bool {
 		a.Stats.Relations == b.Stats.Relations && a.Stats.Knowledge == b.Stats.Knowledge &&
 		a.Stats.Wealth == b.Stats.Wealth && a.Stats.Heat == b.Stats.Heat &&
 		a.PursuitMain == b.PursuitMain && a.PursuitSecondary == b.PursuitSecondary && len(a.Figures) == len(b.Figures)
+}
+
+// A Soul chains Life → Judgment → Afterlife → Rebirth Gate → Life through the same RPCs, and the whole
+// chain is rebuilt identically after a server restart.
+func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
+	ctx := context.Background()
+	client, setToken, stop := startServer(t)
+	soul, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	setToken(soul.Msg.Token)
+	start, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1900, Territory: "uk"}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	id, v := start.Msg.Life.LifeId, start.Msg.Life
+
+	// Never confirm deliberate atheism: it would dissolve the Soul.
+	pick := func(d *pb.Decision) string {
+		switch d.EventId {
+		case "atheism_doubt":
+			return "hold"
+		case "atheism_confirm":
+			return "retreat"
+		}
+		return d.Choices[0].Id
+	}
+	choose := func(choice string) {
+		t.Helper()
+		res, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{LifeId: id, DecisionNo: v.DecisionNo, ChoiceId: choice}))
+		if err != nil {
+			t.Fatalf("choose %q in stage %s: %v", choice, v.Stage, err)
+		}
+		v = res.Msg.Life
+	}
+	seen := map[string]bool{}
+	gated := false
+	for i := 0; i < 600 && !(v.Stage == "life" && v.LivesLived == 2); i++ {
+		seen[v.Stage] = true
+		switch v.Stage {
+		case "judgment", "gate", "imprint":
+			choice := v.Pending.Choices[0].Id
+			if v.Stage == "gate" && v.Gate != nil && !v.Gate.Forced && (len(v.Gate.Options) < 2 || len(v.Gate.Options) > 3) {
+				t.Fatalf("a chosen Gate offers 2–3 options, got %d", len(v.Gate.Options))
+			}
+			choose(choice)
+			gated = gated || seen["gate"]
+		case "afterlife":
+			if v.Realm == nil || len(v.Realm.Stats) == 0 {
+				t.Fatalf("the Afterlife view must carry its Realm: %+v", v)
+			}
+			var gate string
+			for _, p := range v.Pursuits {
+				if strings.HasSuffix(p.Id, "_gate") {
+					gate = p.Id
+				}
+			}
+			if gate == "" {
+				t.Fatalf("no Pursuit opens the Rebirth Gate: %+v", v.Pursuits)
+			}
+			res, err := client.SetPursuit(ctx, connect.NewRequest(&pb.SetPursuitRequest{LifeId: id, DecisionNo: v.DecisionNo, AtYear: v.Year, Main: gate}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			v = res.Msg.Life
+		default: // life: play to the next card or the end of the Life
+			a, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: id}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			v = a.Msg.Life
+			if d := lastDecision(a.Msg); d != nil && v.Stage == "life" {
+				choose(pick(d))
+			}
+		}
+	}
+	if v.Stage != "life" || v.LivesLived != 2 || !seen["judgment"] || !seen["afterlife"] || !seen["gate"] {
+		t.Fatalf("the Soul must chain Life → Afterlife → Life, saw %v, ended in %q after %d Lives", seen, v.Stage, v.LivesLived)
+	}
+	if v.Status != pb.LifeStatus_LIFE_STATUS_RUNNING || v.BirthYear < 1850 || v.Legacy != nil {
+		t.Fatalf("the next Life must be a fresh one: %+v", v)
+	}
+
+	// The chain survives a server restart.
+	stop()
+	client, setToken, stop = startServer(t)
+	defer stop()
+	setToken(soul.Msg.Token)
+	after, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: id}))
+	if err != nil {
+		t.Fatalf("the Soul could not be rebuilt after restart: %v", err)
+	}
+	if !sameView(v, after.Msg.Life) || after.Msg.Life.Stage != v.Stage || after.Msg.Life.LivesLived != v.LivesLived ||
+		len(after.Msg.Life.Imprints) != len(v.Imprints) {
+		t.Fatalf("rebuilt Soul differs from before the restart:\n%v\n%v", v, after.Msg.Life)
+	}
 }

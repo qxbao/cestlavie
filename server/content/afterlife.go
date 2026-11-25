@@ -108,7 +108,7 @@ type Realm struct {
 	Name      string         `yaml:"name"`
 	Text      string         `yaml:"text"` // shown on arrival
 	Pursuits  []RealmPursuit `yaml:"pursuits"`
-	Gate      []GateOption   `yaml:"gate"`
+	Gate      []GateOption   `yaml:"gate_options"`
 	// Imprint (optional) is the mark the Realm leaves on a Soul that is reborn from it.
 	Imprint string `yaml:"imprint"`
 }

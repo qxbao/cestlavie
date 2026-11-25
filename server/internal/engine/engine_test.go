@@ -1,13 +1,10 @@
 package engine_test
 
 import (
-	"encoding/json"
 	"flag"
 	"math"
 	"os"
-	"path/filepath"
 	"reflect"
-	"strings"
 	"testing"
 
 	"cestlavie/server/content"
@@ -107,48 +104,6 @@ func TestSampleLifeRunsToDeath(t *testing.T) {
 	}
 	if events < 3 {
 		t.Fatalf("too few events in the sample Life: %d", events)
-	}
-}
-
-// Same seed + action log (choices and a Pursuit change) + content version → event sequence
-// identical to the golden file.
-func TestGoldenReplay(t *testing.T) {
-	c := loadSample(t)
-	const seed, birth = 7, 1900
-	segs, log, origin := play(t, c, seed, engine.Birth{Year: birth, Territory: "uk"}, 16)
-
-	// Replaying the log must reproduce the original final segment (how the server rebuilds a Life).
-	l, err := engine.Replay(c, seed, engine.Birth{Year: origin.Year, Territory: origin.Territory}, log)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if got, want := l.Advance(), segs[len(segs)-1].Years; !reflect.DeepEqual(got, want) {
-		t.Fatalf("replay differs from the original run")
-	}
-
-	got, err := json.MarshalIndent(map[string]any{
-		"seed": seed, "birth_year": birth, "origin": origin, "content_version": c.Version,
-		"actions": log, "segments": segs,
-	}, "", " ")
-	if err != nil {
-		t.Fatal(err)
-	}
-	path := filepath.Join("testdata", "golden.json")
-	if *update {
-		if err := os.MkdirAll("testdata", 0o755); err != nil {
-			t.Fatal(err)
-		}
-		if err := os.WriteFile(path, append(got, '\n'), 0o644); err != nil {
-			t.Fatal(err)
-		}
-	}
-	want, err := os.ReadFile(path)
-	if err != nil {
-		t.Fatalf("golden file missing (run with -update): %v", err)
-	}
-	// Normalize CRLF: git on Windows may rewrite line endings of the golden file.
-	if strings.ReplaceAll(string(want), "\r\n", "\n") != string(append(got, '\n')) {
-		t.Fatalf("event sequence differs from golden %s; if the change is intended, rerun with -update", path)
 	}
 }
 

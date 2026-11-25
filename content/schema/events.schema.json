@@ -16,7 +16,8 @@
         "power",
         "renown",
         "heat",
-        "underworld"
+        "underworld",
+        "devotion"
       ]
     },
     "outcome": {
@@ -36,8 +37,10 @@
         },
         "effects": {
           "type": "object",
+          "description": "Life stats; in an event with `realms`, the stats of the Realm's Cosmology (and memory)",
           "propertyNames": {
-            "$ref": "#/definitions/stat"
+            "type": "string",
+            "pattern": "^[a-z_]+$"
           },
           "additionalProperties": {
             "type": "integer"
@@ -46,6 +49,14 @@
         "then": {
           "type": "string",
           "description": "id of a follow-up event (next year)"
+        },
+        "faith": {
+          "type": "string",
+          "description": "Conversion: the Life now holds this Faith"
+        },
+        "atheism": {
+          "type": "boolean",
+          "description": "the confirmed, deliberate rejection of every Faith: the Life ends in Dissolution"
         },
         "skills": {
           "type": "object",
@@ -196,6 +207,13 @@
             "type": "string"
           },
           "description": "needs one of these Pursuits as main or secondary"
+        },
+        "realms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "an Afterlife event: drawn only while the Soul is in one of these Realms"
         }
       },
       "oneOf": [

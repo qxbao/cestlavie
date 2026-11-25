@@ -1,0 +1,411 @@
+package engine
+
+import (
+	"fmt"
+	"maps"
+	"math/rand/v2"
+	"slices"
+	"strings"
+
+	"cestlavie/server/content"
+)
+
+// AtGate is the Status of an Afterlife whose Soul opened the Rebirth Gate: the Soul decides what comes next.
+// An Afterlife whose Status is Dead had its second death.
+const AtGate Status = "gate"
+
+// Afterlife is the second mode of the engine: the Realm's own time on the same clock, Cosmology-specific
+// stats plus the shared past-life memory, Realm Pursuits, inhabitants as Figures and Realm events. It
+// shares Advance/Choose/SetPursuit with Life; a Soul chains Lives and Afterlives (see Soul).
+type Afterlife struct {
+	c        *content.Bundle
+	rng      *rand.Rand
+	cosmo    *content.Cosmology
+	realm    *content.Realm
+	year     int // years spent in the Afterlife so far
+	stats    map[string]int
+	main     string // Realm Pursuit ids
+	second   string
+	figures  []Figure
+	figDirty bool
+	status   Status
+	used     map[string]bool
+	queue    []string
+	pending  *content.Event
+	cur      *Year
+	started  bool
+}
+
+func startAfterlife(c *content.Bundle, seed uint64, realmID string, memory int) *Afterlife {
+	r := c.Afterlife.Realm(realmID)
+	co := c.Afterlife.Cosmology(r.Cosmology)
+	a := &Afterlife{
+		c: c, rng: newRand(seed), cosmo: co, realm: r, status: Running,
+		stats: map[string]int{content.StatMemory: clamp100(memory)}, used: map[string]bool{},
+		main: r.DefaultPursuit().ID,
+	}
+	for _, s := range co.Stats {
+		a.stats[s.ID] = s.Start
+	}
+	return a
+}
+
+// Realm returns the Realm the Soul is in.
+func (a *Afterlife) Realm() *content.Realm { return a.realm }
+
+// Cosmology returns the Cosmology of the Realm.
+func (a *Afterlife) Cosmology() *content.Cosmology { return a.cosmo }
+
+// Stats returns a copy of the Cosmology stats (the shared memory stat included).
+func (a *Afterlife) Stats() map[string]int { return maps.Clone(a.stats) }
+
+// Year returns the years spent in the Afterlife so far.
+func (a *Afterlife) Year() int { return a.year }
+
+// Status returns Running, Deciding (an event card is pending), AtGate or Dead (the second death).
+func (a *Afterlife) Status() Status { return a.status }
+
+// Pursuit returns the ids of the main and the secondary Realm Pursuit ("" if none).
+func (a *Afterlife) Pursuit() (main, second string) { return a.main, a.second }
+
+// Figures returns a copy of the roster of inhabitants and faction members met.
+func (a *Afterlife) Figures() []Figure { return slices.Clone(a.figures) }
+
+// Pending returns the pending event card (nil if none).
+func (a *Afterlife) Pending() *Decision {
+	if a.pending == nil {
+		return nil
+	}
+	return a.decisionOf(a.pending)
+}
+
+func (a *Afterlife) env() content.Env {
+	return content.Env{Year: a.year, Age: a.year, Realm: a.realm.ID, Soul: a.stats}
+}
+
+// Pursuits lists the Realm's Pursuits with their availability now.
+func (a *Afterlife) Pursuits() []PursuitInfo {
+	env := a.env()
+	out := make([]PursuitInfo, 0, len(a.realm.Pursuits))
+	for i := range a.realm.Pursuits {
+		p := &a.realm.Pursuits[i]
+		out = append(out, PursuitInfo{ID: p.ID, Name: p.Name, Available: p.Available(env)})
+	}
+	return out
+}
+
+func (a *Afterlife) openPursuits() []string {
+	var out []string
+	for _, p := range a.Pursuits() {
+		if p.Available {
+			out = append(out, p.ID)
+		}
+	}
+	return out
+}
+
+// GateOptions returns the options a chosen Rebirth Gate offers now: the ones always offered plus the
+// "better" ones this Afterlife qualifies for, in content order, at most content.MaxGateOptions.
+func (a *Afterlife) GateOptions() []content.GateOption {
+	out := a.gateEligible()
+	return out[:min(len(out), content.MaxGateOptions)]
+}
+
+// gateEligible lists every option the Soul qualifies for, in content order.
+func (a *Afterlife) gateEligible() []content.GateOption {
+	env := a.env()
+	var out []content.GateOption
+	for _, o := range a.realm.Gate {
+		if o.Eligible(env) {
+			out = append(out, o)
+		}
+	}
+	return out
+}
+
+// stretch caps the years one Advance simulates: unlike a Life, an Afterlife may go on without an event
+// card, so the client asks again when it has played the stretch.
+const stretch = 30
+
+// Advance simulates year after year until an event card, the Rebirth Gate or the second death (or until
+// `stretch` years have run), and returns the years run. Called while a card is pending, it returns that same card without advancing.
+func (a *Afterlife) Advance() []Year {
+	switch a.status {
+	case Dead, AtGate:
+		return nil
+	case Deciding:
+		return []Year{*a.cur}
+	}
+	var out []Year
+	for a.status == Running && len(out) < stretch {
+		out = append(out, a.step())
+	}
+	return out
+}
+
+// Choose applies a choice to the pending event card.
+func (a *Afterlife) Choose(choiceID string) ([]Entry, error) {
+	if a.status != Deciding {
+		return nil, fmt.Errorf("no pending decision card (status %s)", a.status)
+	}
+	var ch *content.Choice
+	for i := range a.pending.Choices {
+		if a.pending.Choices[i].ID == choiceID {
+			ch = &a.pending.Choices[i]
+		}
+	}
+	if ch == nil {
+		return nil, fmt.Errorf("choice %q does not belong to card %q", choiceID, a.pending.ID)
+	}
+	e := a.resolve(a.pending.ID, "", ch.Outcomes, true)
+	a.pending, a.cur = nil, nil
+	a.status = Running
+	return []Entry{e}, nil
+}
+
+// SetPursuit changes the main and secondary Realm Pursuit while the player looks at `year` (a year of
+// the Afterlife): it is simulated through that year and the change applies from the next one. A travel
+// or Gate Pursuit only works as the main one.
+func (a *Afterlife) SetPursuit(year int, main, second string) error {
+	if a.status == Dead || a.status == AtGate {
+		return fmt.Errorf("the Afterlife has moved on")
+	}
+	if year < a.year {
+		return fmt.Errorf("year %d is already behind the Afterlife (now %d)", year, a.year)
+	}
+	for a.status == Running && a.year < year {
+		a.step()
+	}
+	switch {
+	case a.status == Dead || a.status == AtGate:
+		return fmt.Errorf("the Afterlife moved on before year %d", year)
+	case a.status == Deciding && a.year < year:
+		return fmt.Errorf("a decision card at year %d must be answered first", a.year)
+	}
+	env := a.env()
+	pm := a.realm.Pursuit(main)
+	if pm == nil || !pm.Available(env) {
+		return fmt.Errorf("Pursuit %q is not available", main)
+	}
+	if second != "" {
+		ps := a.realm.Pursuit(second)
+		if ps == nil || !ps.Available(env) || second == main || ps.To != "" || ps.Gate {
+			return fmt.Errorf("Pursuit %q is not available as the secondary", second)
+		}
+	}
+	a.main, a.second = main, second
+	return nil
+}
+
+// closeGate leaves the Rebirth Gate unused: the Soul stays in the Realm.
+func (a *Afterlife) closeGate() {
+	a.status = Running
+	a.main = a.realm.DefaultPursuit().ID
+}
+
+func (a *Afterlife) enter(realmID string) {
+	a.realm = a.c.Afterlife.Realm(realmID)
+	a.main, a.second = a.realm.DefaultPursuit().ID, ""
+}
+
+// step simulates exactly one year of the Afterlife.
+func (a *Afterlife) step() Year {
+	a.year++
+	y := Year{Year: a.year, Age: a.year, RealmID: a.realm.ID}
+	if !a.started {
+		a.started = true
+		y.Entries = append(y.Entries, Entry{EventID: "arrival", Title: a.realm.Name, Text: a.realm.Text})
+	}
+	if a.stats[a.cosmo.Vital] <= 0 { // an event card of the year before drained the Soul
+		return a.secondDeath(y)
+	}
+
+	// A Pursuit the Soul no longer qualifies for falls back to the Realm's default.
+	env := a.env()
+	main := a.realm.Pursuit(a.main)
+	if main == nil || !main.Available(env) {
+		main = a.realm.DefaultPursuit()
+		a.main = main.ID
+	}
+	if p := a.realm.Pursuit(a.second); a.second != "" && (p == nil || !p.Available(env) || a.second == a.main) {
+		a.second = ""
+	}
+	switch {
+	case main.To != "": // move to another Realm of the same Cosmology
+		a.enter(main.To)
+		y.RealmID = a.realm.ID
+		y.Entries = append(y.Entries, Entry{EventID: "arrival", Title: a.realm.Name, Text: a.realm.Text})
+		main = a.realm.DefaultPursuit()
+	case main.Gate:
+		a.status = AtGate
+		y.Entries = append(y.Entries, Entry{EventID: "gate", Text: a.cosmo.GateText})
+		a.seal(&y)
+		return y
+	}
+
+	y.Entries = append(y.Entries, a.grow(main)...)
+	if a.second != "" && a.year%2 == 0 { // the secondary Pursuit grows at half rate
+		y.Entries = append(y.Entries, a.grow(a.realm.Pursuit(a.second))...)
+	}
+	y.Open = a.openPursuits()
+	if a.stats[a.cosmo.Vital] <= 0 {
+		return a.secondDeath(y)
+	}
+
+	if ev := a.pickEvent(); ev != nil {
+		a.used[ev.ID] = true
+		if len(ev.Choices) > 0 {
+			a.pending, a.status = ev, Deciding
+			y.Decision = a.decisionOf(ev)
+			a.seal(&y)
+			a.cur = &y
+			return y
+		}
+		y.Entries = append(y.Entries, a.resolve(ev.ID, ev.Title, ev.Outcomes, false))
+	}
+	a.seal(&y)
+	return y
+}
+
+func (a *Afterlife) secondDeath(y Year) Year {
+	y.Entries = append(y.Entries, Entry{EventID: "second_death", Text: a.cosmo.SecondDeathText})
+	y.Died = true
+	a.status = Dead
+	a.seal(&y)
+	return y
+}
+
+func (a *Afterlife) seal(y *Year) {
+	y.Realm = maps.Clone(a.stats)
+	if a.figDirty {
+		y.Figures = a.Figures()
+		a.figDirty = false
+	}
+}
+
+// grow applies one year of a Realm Pursuit: Cosmology stats and chance meetings with inhabitants.
+func (a *Afterlife) grow(p *content.RealmPursuit) []Entry {
+	for _, s := range sortedKeys(p.Growth) {
+		a.apply(s, p.Growth[s])
+	}
+	var out []Entry
+	for _, m := range p.Meets {
+		if a.rng.Float64() >= m.Chance {
+			continue
+		}
+		if f := a.meet(m.Role, 0, 0); f != nil {
+			out = append(out, Entry{EventID: "figure_meet", Text: strings.ReplaceAll(a.c.Life.Figures.Texts.Meet, "{name}", f.Name)})
+		}
+	}
+	return out
+}
+
+// meet adds an inhabitant or faction member to the roster unless it is full.
+func (a *Afterlife) meet(role string, attachment, loyalty int) *Figure {
+	names := a.c.Life.Figures.Names
+	d := meetDefaults[role]
+	if attachment == 0 {
+		attachment = d[0]
+	}
+	if loyalty == 0 {
+		loyalty = d[1]
+	}
+	name, age := names[a.rng.IntN(len(names))], 20+a.rng.IntN(60)
+	if len(a.figures) >= a.c.Life.Figures.Max {
+		return nil
+	}
+	a.figures = append(a.figures, Figure{
+		ID: len(a.figures) + 1, Name: name, Role: role, Age: age, Alive: true, Attachment: attachment, Loyalty: loyalty,
+	})
+	a.figDirty = true
+	return &a.figures[len(a.figures)-1]
+}
+
+func (a *Afterlife) apply(stat string, d int) {
+	if _, ok := a.stats[stat]; ok {
+		a.stats[stat] = clamp100(a.stats[stat] + d)
+	}
+}
+
+func clamp100(v int) int { return max(0, min(100, v)) }
+
+// pickEvent takes a queued follow-up first, then draws at random by weight among the events of the Realm.
+func (a *Afterlife) pickEvent() *content.Event {
+	if len(a.queue) > 0 {
+		id := a.queue[0]
+		a.queue = a.queue[1:]
+		return a.c.Event(id)
+	}
+	if a.rng.Float64() >= a.c.Life.EventChance {
+		return nil
+	}
+	env := a.env()
+	var cands []*content.Event
+	var total float64
+	for _, e := range a.c.Events {
+		if (a.used[e.ID] && e.Once) || !slices.Contains(e.Realms, a.realm.ID) {
+			continue
+		}
+		if ok, err := e.Eligible(env); err != nil || !ok {
+			continue
+		}
+		cands = append(cands, e)
+		total += e.Weight
+	}
+	if len(cands) == 0 {
+		return nil
+	}
+	r := a.rng.Float64() * total
+	for _, e := range cands {
+		if r < e.Weight {
+			return e
+		}
+		r -= e.Weight
+	}
+	return cands[len(cands)-1]
+}
+
+func (a *Afterlife) resolve(eventID, title string, outs []content.Outcome, fromChoice bool) Entry {
+	env := a.env()
+	weights := make([]float64, len(outs))
+	hits := make([][]*content.Odds, len(outs))
+	var total float64
+	for i := range outs {
+		weights[i], hits[i] = outs[i].Adjusted(env)
+		total += weights[i]
+	}
+	r := a.rng.Float64() * total
+	pickIdx := len(outs) - 1
+	for i, w := range weights {
+		if r < w {
+			pickIdx = i
+			break
+		}
+		r -= w
+	}
+	pick := outs[pickIdx]
+	e := Entry{EventID: eventID, Title: title, Text: pick.Text}
+	if fromChoice || len(hits[pickIdx]) > 0 {
+		e.Explanation = explainHits(a.c, hits[pickIdx])
+	}
+	for _, s := range sortedKeys(pick.Effects) {
+		a.apply(s, pick.Effects[s])
+		e.Effects = append(e.Effects, Effect{Stat: s, Delta: pick.Effects[s]})
+	}
+	for _, f := range pick.Figures {
+		a.meet(f.Role, f.Attachment, f.Loyalty)
+	}
+	if pick.Then != "" {
+		a.queue = append(a.queue, pick.Then)
+	}
+	return e
+}
+
+func (a *Afterlife) decisionOf(e *content.Event) *Decision {
+	d := &Decision{EventID: e.ID, Title: e.Title, Text: e.Text}
+	env := a.env()
+	for _, c := range e.Choices {
+		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes)})
+	}
+	return d
+}

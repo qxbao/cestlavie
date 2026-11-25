@@ -1,0 +1,423 @@
+package engine
+
+import (
+	"fmt"
+	"math/rand/v2"
+	"slices"
+
+	"cestlavie/server/content"
+)
+
+// Stage is where a Soul is in its cycle: Life → Judgment → Afterlife → Rebirth Gate → (Imprints) → Life…
+type Stage string
+
+const (
+	StageLife      Stage = "life"
+	StageJudgment  Stage = "judgment"  // a finished Life awaits the player to step into the verdict
+	StageAfterlife Stage = "afterlife" // playing in a Realm
+	StageGate      Stage = "gate"      // choosing a rebirth option (or forced to take the only one)
+	StageImprint   Stage = "imprint"   // a fourth Imprint arrived: choose one to drop
+	StageDissolved Stage = "dissolved" // deliberate atheism: the Soul is gone, the only end
+)
+
+// Choice ids of the scenes between stages.
+const (
+	ChoiceContinue = "continue" // leave the Judgment scene
+	ChoiceStay     = "stay"     // leave a chosen Rebirth Gate unused
+)
+
+// HeldImprint is an Imprint a Soul holds and the Lives it still lasts.
+type HeldImprint struct {
+	ID   string `json:"id"`
+	Left int    `json:"left"`
+}
+
+// GateOption is a rebirth option as the player sees it.
+type GateOption struct {
+	ID       string `json:"id"`
+	Label    string `json:"label"`
+	CostText string `json:"cost_text"`
+}
+
+// Gate is an open Rebirth Gate: a chosen one offers 2–3 options with costs; a forced one (second
+// death) holds exactly one random option.
+type Gate struct {
+	Forced  bool         `json:"forced"`
+	Options []GateOption `json:"options"`
+	opts    []content.GateOption
+}
+
+// Soul is the player's whole cycle: Lives and Afterlives chained through one action log. Like a Life
+// it is a function of (seed, first birth, content version, action log): Replay rebuilds it exactly.
+type Soul struct {
+	c        *content.Bundle
+	seed     uint64
+	lives    int // Lives started so far, the current one included
+	life     *Life
+	after    *Afterlife
+	stage    Stage
+	imprints []HeldImprint
+	memory   int // the shared past-life memory, carried between Afterlives
+	verdict  *Verdict
+	gate     *Gate
+	grng     *rand.Rand          // the draws of the open Gate: forced option, then year and Territory
+	rebirth  *content.GateOption // the option taken, until the next Life starts
+	incoming []string            // Imprints waiting to be taken
+	forced   string              // the second-death Imprint waiting: it cannot be refused
+}
+
+func newRand(seed uint64) *rand.Rand { return rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15)) }
+
+// mix derives the seed of one piece of the cycle; the first Life keeps the Soul's seed itself.
+func mix(seed uint64, n int, salt uint64) uint64 {
+	return seed ^ uint64(n)*0x9e3779b97f4a7c15 ^ salt*0xbf58476d1ce4e5b9
+}
+
+// StartSoul begins a Soul with its first Life (the zero Birth draws it, as for Start).
+func StartSoul(c *content.Bundle, seed uint64, b Birth) (*Soul, error) {
+	l, err := Start(c, seed, b)
+	if err != nil {
+		return nil, err
+	}
+	return &Soul{c: c, seed: seed, lives: 1, life: l, stage: StageLife}, nil
+}
+
+// ReplaySoul rebuilds a Soul from seed + first birth + action log, stopping right after the last action.
+// The log holds the same entries as for a Life (card choices, PursuitAction) plus the choices made in
+// the scenes between stages. Pass the resolved Origin year and Territory as the Birth.
+func ReplaySoul(c *content.Bundle, seed uint64, b Birth, log []string) (*Soul, error) {
+	s, err := StartSoul(c, seed, b)
+	if err != nil {
+		return nil, err
+	}
+	for i, id := range log {
+		if year, main, second, ok := parsePursuitAction(id); ok {
+			if err := s.SetPursuit(year, main, second); err != nil {
+				return nil, fmt.Errorf("replay action #%d: %w", i, err)
+			}
+			continue
+		}
+		if id == AdvanceAction {
+			s.Advance()
+			continue
+		}
+		s.AdvanceToDecision()
+		if _, err := s.Choose(id); err != nil {
+			return nil, fmt.Errorf("replay action #%d: %w", i, err)
+		}
+	}
+	return s, nil
+}
+
+// AdvanceAction is the action-log entry of an Afterlife stretch the client has played to its cap
+// without a decision, so a replay resumes after it instead of repeating it.
+const AdvanceAction = "advance"
+
+// Content returns the content the Soul is played with.
+func (s *Soul) Content() *content.Bundle { return s.c }
+
+// Stage returns where the Soul is in its cycle.
+func (s *Soul) Stage() Stage { return s.stage }
+
+// Life returns the Life being lived, or the one that just ended while the Soul is between Lives.
+func (s *Soul) Life() *Life { return s.life }
+
+// Afterlife returns the Afterlife being played, also while its Rebirth Gate is open (nil otherwise).
+func (s *Soul) Afterlife() *Afterlife {
+	if s.stage != StageAfterlife && s.stage != StageGate {
+		return nil
+	}
+	return s.after
+}
+
+// Verdict returns the Judgment of the Life that just ended (nil before it, and once the Soul is reborn).
+func (s *Soul) Verdict() *Verdict { return s.verdict }
+
+// Gate returns the open Rebirth Gate (nil outside the Gate stage).
+func (s *Soul) Gate() *Gate {
+	if s.stage != StageGate {
+		return nil
+	}
+	return s.gate
+}
+
+// Imprints returns the Imprints the Soul holds.
+func (s *Soul) Imprints() []HeldImprint { return slices.Clone(s.imprints) }
+
+// Arriving returns the id of the fourth Imprint waiting for the drop-one choice ("" if none).
+func (s *Soul) Arriving() string {
+	if s.stage != StageImprint {
+		return ""
+	}
+	return s.incoming[0]
+}
+
+// Memory returns the shared past-life memory the Soul carries.
+func (s *Soul) Memory() int { return s.memory }
+
+// Lives returns how many Lives the Soul has started.
+func (s *Soul) Lives() int { return s.lives }
+
+// Advance simulates the current Life or Afterlife up to the next event card, the end of the Life, the
+// Rebirth Gate or the second death, and returns the years run. In the scenes between stages it returns
+// nothing: the player answers with Choose.
+func (s *Soul) Advance() []Year {
+	switch s.stage {
+	case StageLife:
+		years := s.life.Advance()
+		if s.life.Status() == Dead {
+			s.endLife()
+		}
+		return years
+	case StageAfterlife:
+		years := s.after.Advance()
+		switch s.after.Status() {
+		case Dead:
+			s.openGate(true)
+		case AtGate:
+			s.openGate(false)
+		}
+		return years
+	}
+	return nil
+}
+
+// AdvanceToDecision keeps advancing until there is a decision to answer (Pending is not nil): a long
+// Afterlife stretch without an event card takes several Advance calls.
+func (s *Soul) AdvanceToDecision() {
+	// Bounded: a Realm whose content never offers a card must not hang the server. The bound is far
+	// beyond any real stretch, so it only trips on broken content.
+	for range maxAdvanceRounds {
+		if s.Pending() != nil || len(s.Advance()) == 0 {
+			return
+		}
+	}
+}
+
+// maxAdvanceRounds bounds AdvanceToDecision (each round is one capped stretch of years).
+const maxAdvanceRounds = 200
+
+// Pending returns the decision to answer now: an event card, or the scene of a stage (Judgment, Rebirth
+// Gate, Imprint drop). Nil while the clock can run.
+func (s *Soul) Pending() *Decision {
+	t := s.c.Afterlife.Texts
+	switch s.stage {
+	case StageLife:
+		return s.life.Pending()
+	case StageAfterlife:
+		return s.after.Pending()
+	case StageJudgment:
+		title := t.JudgmentTitle
+		if s.verdict.Dissolution {
+			title = t.DissolutionTitle
+		}
+		return &Decision{EventID: "judgment", Title: title, Text: s.verdict.Text,
+			Choices: []ChoiceOption{{ID: ChoiceContinue, Label: t.JudgmentContinue}}}
+	case StageGate:
+		d := &Decision{EventID: "gate", Title: t.GateTitle, Text: t.GateText}
+		for _, o := range s.gate.Options {
+			d.Choices = append(d.Choices, ChoiceOption{ID: o.ID, Label: o.Label})
+		}
+		if !s.gate.Forced {
+			d.Choices = append(d.Choices, ChoiceOption{ID: ChoiceStay, Label: t.GateStay})
+		}
+		return d
+	case StageImprint:
+		d := &Decision{EventID: "imprint", Title: t.ImprintTitle, Text: t.ImprintText}
+		for _, h := range s.imprints {
+			d.Choices = append(d.Choices, ChoiceOption{ID: h.ID, Label: s.c.Afterlife.Imprint(h.ID).Name})
+		}
+		if s.incoming[0] != s.forced { // the second death's Imprint cannot be refused
+			d.Choices = append(d.Choices, ChoiceOption{ID: s.incoming[0], Label: s.c.Afterlife.Imprint(s.incoming[0]).Name})
+		}
+		return d
+	}
+	return nil
+}
+
+// Choose answers Pending: an event card of the Life or Afterlife, the Judgment scene, a Rebirth Gate
+// option (or ChoiceStay) or the Imprint to drop.
+func (s *Soul) Choose(id string) ([]Entry, error) {
+	switch s.stage {
+	case StageLife:
+		return s.life.Choose(id)
+	case StageAfterlife:
+		return s.after.Choose(id)
+	case StageJudgment:
+		return s.leaveJudgment(id)
+	case StageGate:
+		return s.takeGate(id)
+	case StageImprint:
+		return s.dropImprint(id)
+	}
+	return nil, fmt.Errorf("nothing to choose (stage %s)", s.stage)
+}
+
+// SetPursuit changes the Pursuit of the Life, or the Realm Pursuit of the Afterlife, as for Life.SetPursuit.
+func (s *Soul) SetPursuit(year int, main, second string) error {
+	switch s.stage {
+	case StageLife:
+		err := s.life.SetPursuit(year, main, second)
+		if s.life.Status() == Dead {
+			s.endLife()
+		}
+		return err
+	case StageAfterlife:
+		err := s.after.SetPursuit(year, main, second)
+		switch s.after.Status() {
+		case Dead:
+			s.openGate(true)
+		case AtGate:
+			s.openGate(false)
+		}
+		return err
+	}
+	return fmt.Errorf("no Pursuit to change (stage %s)", s.stage)
+}
+
+// endLife closes a finished Life: the Imprints it carried fade by one Life and Judgment decides.
+func (s *Soul) endLife() {
+	kept := s.imprints[:0]
+	for _, h := range s.imprints {
+		if h.Left--; h.Left > 0 {
+			kept = append(kept, h)
+		}
+	}
+	s.imprints = kept
+	l := s.life
+	s.verdict = Judge(s.c, l.Faith(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds())
+	s.stage = StageJudgment
+}
+
+func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
+	if id != ChoiceContinue {
+		return nil, fmt.Errorf("choice %q does not belong to the Judgment", id)
+	}
+	e := Entry{EventID: "judgment", Text: s.verdict.Text}
+	if s.verdict.Dissolution {
+		s.stage = StageDissolved
+		return []Entry{e}, nil
+	}
+	s.after = startAfterlife(s.c, mix(s.seed, s.lives-1, 2), s.verdict.Realm, s.memory)
+	s.stage = StageAfterlife
+	return []Entry{e}, nil
+}
+
+// openGate opens the Rebirth Gate of the Realm the Afterlife ended in. A forced Gate (second death)
+// holds one random option; a chosen one the options the Afterlife qualifies for.
+func (s *Soul) openGate(forced bool) {
+	s.stage = StageGate
+	s.grng = newRand(mix(s.seed, s.lives-1, 3))
+	opts := s.after.GateOptions()
+	if forced {
+		all := s.after.gateEligible()
+		opts = []content.GateOption{all[s.grng.IntN(len(all))]}
+	}
+	g := &Gate{Forced: forced, opts: opts}
+	for _, o := range opts {
+		g.Options = append(g.Options, GateOption{ID: o.ID, Label: o.Label, CostText: o.CostText})
+	}
+	s.gate = g
+}
+
+func (s *Soul) takeGate(id string) ([]Entry, error) {
+	if id == ChoiceStay && !s.gate.Forced {
+		s.after.closeGate()
+		s.stage, s.gate = StageAfterlife, nil
+		return []Entry{}, nil
+	}
+	i := slices.IndexFunc(s.gate.opts, func(o content.GateOption) bool { return o.ID == id })
+	if i < 0 {
+		return nil, fmt.Errorf("option %q does not belong to the Rebirth Gate", id)
+	}
+	opt := s.gate.opts[i]
+	s.rebirth = &opt
+	s.memory = s.after.Stats()[content.StatMemory]
+	s.incoming, s.forced = nil, ""
+	if s.gate.Forced {
+		s.forced = s.after.cosmo.SecondDeathImprint
+		s.incoming = append(s.incoming, s.forced)
+	}
+	for _, im := range []string{s.after.realm.Imprint, opt.Imprint} {
+		if im != "" {
+			s.incoming = append(s.incoming, im)
+		}
+	}
+	s.gate = nil
+	s.takeImprints()
+	return []Entry{{EventID: "gate", Title: opt.Label, Text: opt.CostText}}, nil
+}
+
+// takeImprints takes the waiting Imprints one by one; a fourth stops at the drop-one choice.
+func (s *Soul) takeImprints() {
+	for len(s.incoming) > 0 {
+		id := s.incoming[0]
+		im := s.c.Afterlife.Imprint(id)
+		if i := slices.IndexFunc(s.imprints, func(h HeldImprint) bool { return h.ID == id }); i >= 0 {
+			s.imprints[i].Left = im.Lives // already held: it is renewed, not doubled
+		} else if len(s.imprints) < content.MaxImprints {
+			s.hold(im)
+		} else {
+			s.stage = StageImprint
+			return
+		}
+		s.incoming = s.incoming[1:]
+	}
+	s.reborn()
+}
+
+func (s *Soul) hold(im *content.Imprint) {
+	s.imprints = append(s.imprints, HeldImprint{ID: im.ID, Left: im.Lives})
+	if im.WipeMemory {
+		s.memory = 0
+	}
+}
+
+func (s *Soul) dropImprint(id string) ([]Entry, error) {
+	arriving := s.c.Afterlife.Imprint(s.incoming[0])
+	if id == arriving.ID { // refusing the new one
+		if id == s.forced {
+			return nil, fmt.Errorf("the second death's Imprint %q cannot be refused: drop another", id)
+		}
+		s.incoming = s.incoming[1:]
+	} else if i := slices.IndexFunc(s.imprints, func(h HeldImprint) bool { return h.ID == id }); i >= 0 {
+		s.imprints = slices.Delete(s.imprints, i, i+1)
+		s.hold(arriving)
+		s.incoming = s.incoming[1:]
+	} else {
+		return nil, fmt.Errorf("imprint %q is not held and is not the arriving one", id)
+	}
+	dropped := s.c.Afterlife.Imprint(id)
+	s.takeImprints()
+	return []Entry{{EventID: "imprint", Title: dropped.Name, Text: dropped.Text}}, nil
+}
+
+// reborn starts the next Life inside the option taken: the year and Territory are drawn within the
+// option's era and Territories, and the Imprints and the option's cost shape the start.
+func (s *Soul) reborn() {
+	opt := s.rebirth
+	b := Birth{Year: opt.Years[0] + s.grng.IntN(opt.Years[1]-opt.Years[0]+1)}
+	if len(opt.Territories) > 0 {
+		b.Territory = opt.Territories[s.grng.IntN(len(opt.Territories))]
+	}
+	m := Mods{Stats: map[string]int{}, Skills: map[string]int{}}
+	for _, h := range s.imprints {
+		im := s.c.Afterlife.Imprint(h.ID)
+		for k, v := range im.Start {
+			m.Stats[k] += v
+		}
+		for k, v := range im.Skills {
+			m.Skills[k] += v
+		}
+	}
+	for k, v := range opt.Start {
+		m.Stats[k] += v
+	}
+	l, err := StartWith(s.c, mix(s.seed, s.lives, 1), b, m)
+	if err != nil { // the content linter guarantees a valid era and Territories
+		panic(fmt.Sprintf("rebirth option %q: %v", opt.ID, err))
+	}
+	s.lives++
+	s.life, s.after, s.verdict, s.rebirth, s.grng = l, nil, nil, nil, nil
+	s.stage = StageLife
+}

@@ -61,6 +61,18 @@ func TestLint(t *testing.T) {
 		{"Figure event with an unknown role", "", "figure-bad-role", "figure role \"dragon\" cannot be added"},
 		{"outcome changes an unknown Skill", "", "effect-unknown-skill", "unknown skill \"juggling\""},
 		{"outcome records an unknown Deed", "", "outcome-unknown-deed", "unknown deed \"no_such_deed\""},
+		{"Imprint lasts too many Lives", "", "imprint-bad-lives", "lives 5 is outside [1,3]"},
+		{"Realm of an unknown Cosmology", "", "realm-unknown-cosmology", "unknown cosmology \"nowhere\""},
+		{"Realm Pursuit travels to an unknown Realm", "", "realm-travel-unknown", "travel to \"nowhere\" must lead to another Realm of the same Cosmology"},
+		{"Realm Pursuit grows an unknown stat", "", "realm-pursuit-bad-stat", "growth: unknown stat \"luck\""},
+		{"Rebirth Gate with fewer than two options", "", "gate-too-few-options", "needs at least 2 options"},
+		{"Faith judged twice", "", "judgment-faith-twice", "Faith \"hindu\" already has judgment rules"},
+		{"Judgment sends to an unknown Realm", "", "judgment-unknown-realm", "\"nowhere\" is not a Realm of the Cosmology"},
+		{"Judgment rules without a fallback", "", "judgment-no-fallback", "the last rule must have no condition"},
+		{"second death leaves a positive Imprint", "", "second-death-imprint-positive", "must be a negative Imprint"},
+		{"Afterlife event of an unknown Realm", "", "event-unknown-realm", "broken reference realms=\"nowhere\""},
+		{"Afterlife event changes a Life stat", "", "event-realm-bad-stat", "unknown stat \"health\""},
+		{"Conversion to an unknown Faith", "", "conversion-unknown-faith", "faith \"no_such_faith\" is not a Faith a Life can convert to"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

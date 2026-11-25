@@ -1,0 +1,540 @@
+package engine_test
+
+import (
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"reflect"
+	"slices"
+	"strings"
+	"testing"
+
+	"cestlavie/server/content"
+	"cestlavie/server/internal/engine"
+)
+
+// driver plays a Soul through the public API only, answering every decision by one fixed policy:
+// the first option, except that deliberate atheism is never confirmed (unless atheism is set).
+type driver struct {
+	t        *testing.T
+	c        *content.Bundle
+	s        *engine.Soul
+	log      []string
+	segs     []chainSegment // what each Advance returned, with the decision that ended the stretch
+	action   string         // a Pursuit change made before the next Advance
+	seen     map[engine.Stage]bool
+	atheism  bool
+	confirms int  // how many times the atheism card was confirmed
+	convert  bool // accept a Conversion card even after atheism was confirmed
+	after    int  // Conversion cards accepted after atheism was confirmed
+}
+
+func newDriver(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) *driver {
+	t.Helper()
+	s, err := engine.StartSoul(c, seed, b)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return &driver{t: t, c: c, s: s}
+}
+
+func (d *driver) pick(p *engine.Decision) string {
+	switch {
+	case p.EventID == "atheism_doubt" && !d.atheism:
+		return "hold"
+	case p.EventID == "atheism_doubt":
+		return "ponder"
+	case p.EventID == "atheism_confirm" && !d.atheism:
+		return "retreat"
+	case p.EventID == "atheism_confirm":
+		d.confirms++
+		return "confirm"
+	case strings.HasPrefix(p.EventID, "conversion_") && d.confirms > 0:
+		if d.convert {
+			d.after++
+			return p.Choices[0].ID
+		}
+		return "decline"
+	}
+	return p.Choices[0].ID
+}
+
+func (d *driver) choose(id string) []engine.Entry {
+	d.t.Helper()
+	e, err := d.s.Choose(id)
+	if err != nil {
+		d.t.Fatalf("choose %q in stage %s: %v", id, d.s.Stage(), err)
+	}
+	d.log = append(d.log, id)
+	return e
+}
+
+// pursuit changes the Pursuit as the client would; an action refused because the Soul moved on while
+// the years up to `year` were simulated is not logged, as the server would not log it.
+func (d *driver) pursuit(year int, main, second string) {
+	d.t.Helper()
+	stage := d.s.Stage()
+	if err := d.s.SetPursuit(year, main, second); err != nil {
+		if d.s.Stage() == stage {
+			d.t.Fatalf("SetPursuit(%d, %s): %v", year, main, err)
+		}
+		return
+	}
+	d.log = append(d.log, engine.PursuitAction(year, main, second))
+}
+
+// step advances once and answers the decision it stops at (an Afterlife stretch may stop without one).
+// It reports whether that Advance brought the Soul into stage `until`; the decision is then left open.
+func (d *driver) step(until engine.Stage) bool {
+	d.t.Helper()
+	stage := d.s.Stage()
+	seg := chainSegment{Stage: string(stage), Years: d.s.Advance(), Action: d.action}
+	d.action = ""
+	if d.seen == nil {
+		d.seen = map[engine.Stage]bool{}
+	}
+	d.seen[stage], d.seen[d.s.Stage()] = true, true
+	reached := d.s.Stage() == until
+	if !reached {
+		if p := d.s.Pending(); p != nil {
+			seg.Choice = d.pick(p)
+			seg.Result = d.choose(seg.Choice)
+		} else if stage != engine.StageAfterlife {
+			d.t.Fatalf("stopped in stage %s without a decision", d.s.Stage())
+		}
+	}
+	d.segs = append(d.segs, seg)
+	return reached
+}
+
+// until runs the Soul on, answering every decision, until it is in the given stage.
+func (d *driver) until(stage engine.Stage) {
+	d.t.Helper()
+	for i := 0; i < 10000 && d.s.Stage() != stage; i++ {
+		d.step(stage)
+	}
+	if d.s.Stage() != stage {
+		d.t.Fatalf("never reached stage %s", stage)
+	}
+}
+
+// tick plays up to n Afterlife years in the main Pursuit and answers the cards on the way.
+func (d *driver) tick(main string, n int) {
+	d.t.Helper()
+	for i := 0; i < n && d.s.Stage() == engine.StageAfterlife; i++ {
+		if p := d.s.Pending(); p != nil {
+			d.choose(d.pick(p))
+			continue
+		}
+		d.pursuit(d.s.Afterlife().Year()+1, main, "")
+	}
+}
+
+func (d *driver) realm() *content.Realm { return d.s.Afterlife().Realm() }
+
+// hop moves the Soul along the travel Pursuit that leads from its Realm to `to`.
+func (d *driver) hop(to string) {
+	d.t.Helper()
+	r := d.realm()
+	i := slices.IndexFunc(r.Pursuits, func(p content.RealmPursuit) bool { return p.To == to })
+	if i < 0 {
+		d.t.Fatalf("no Pursuit leads from %s to %s", r.ID, to)
+	}
+	d.pursuit(d.s.Afterlife().Year(), r.Pursuits[i].ID, "")
+	d.s.Advance()
+	if d.s.Stage() == engine.StageAfterlife && d.realm().ID != to {
+		d.t.Fatalf("still in %s after travelling to %s", d.realm().ID, to)
+	}
+}
+
+func (d *driver) gatePursuit() string {
+	r := d.realm()
+	return r.Pursuits[slices.IndexFunc(r.Pursuits, func(p content.RealmPursuit) bool { return p.Gate })].ID
+}
+
+// openGate takes the Pursuit that leads to the Rebirth Gate and plays on to it, answering cards on the way.
+func (d *driver) openGate() {
+	d.t.Helper()
+	d.pursuit(d.s.Afterlife().Year(), d.gatePursuit(), "")
+	d.until(engine.StageGate)
+}
+
+// toTorment walks the Soul down to the Realm that drains it.
+func (d *driver) toTorment() {
+	d.t.Helper()
+	for d.realm().ID != "torment" {
+		d.hop(map[string]string{"blessed": "shadow", "shadow": "torment"}[d.realm().ID])
+	}
+}
+
+// dieAgain lets the Soul in the Realm of torment waste away until its second death.
+func (d *driver) dieAgain() {
+	d.t.Helper()
+	for d.s.Stage() == engine.StageAfterlife {
+		d.tick(d.realm().DefaultPursuit().ID, 1)
+	}
+	if d.s.Stage() != engine.StageGate {
+		d.t.Fatalf("expected the forced Gate after the second death, got stage %s", d.s.Stage())
+	}
+}
+
+// toBlessedWithMerit walks the Soul to the Realm of bliss and builds up the merit that earns the
+// better rebirth options.
+func (d *driver) toBlessedWithMerit(merit int) {
+	d.t.Helper()
+	for r := d.realm().ID; r != "blessed" || d.s.Afterlife().Stats()["merit"] < merit; r = d.realm().ID {
+		a := d.s.Afterlife()
+		switch r {
+		case "blessed":
+			d.tick("blessed_teach", 1)
+		case "shadow":
+			if a.Stats()["merit"] >= 50 {
+				d.hop("blessed")
+			} else {
+				d.tick("shadow_wander", 1)
+			}
+		case "torment":
+			if a.Stats()["merit"] >= 50 {
+				d.hop("shadow")
+			} else {
+				d.tick("torment_endure", 1)
+			}
+		}
+		if d.s.Stage() != engine.StageAfterlife {
+			d.t.Fatalf("the Soul left the Afterlife (stage %s) on its way to bliss", d.s.Stage())
+		}
+	}
+}
+
+func playToJudgment(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) *driver {
+	d := newDriver(t, c, seed, b)
+	d.until(engine.StageJudgment)
+	return d
+}
+
+// Judgment picks the first Realm from the Faith's rules over the Deed log and Devotion; changing only
+// the Deed log, or only Devotion, changes the Realm. Only confirmed atheism dissolves a Soul, and a Life
+// recorded as "no religion" is judged as folk religion.
+func TestJudgmentFollowsFaithDevotionAndDeeds(t *testing.T) {
+	c := loadSample(t)
+	deeds := func(kinds ...string) []engine.Deed {
+		var out []engine.Deed
+		for _, k := range kinds {
+			out = append(out, engine.Deed{Kind: k})
+		}
+		return out
+	}
+	cases := []struct {
+		name     string
+		faith    string
+		devotion int
+		deeds    []engine.Deed
+		want     string
+	}{
+		{"devout Buddhist with good deeds", "buddhist", 70, deeds("charity", "service"), "blessed"},
+		{"same, but Devotion has faded", "buddhist", 20, deeds("charity", "service"), "shadow"},
+		{"same, but the Deed log is dark", "buddhist", 70, deeds("charity", "service", "theft", "violence", "fraud", "bribery"), "torment"},
+		{"devout believer of another Faith", "christian", 45, nil, "blessed"},
+		{"lukewarm believer of another Faith", "christian", 30, nil, "shadow"},
+		{"violent believer of another Faith", "muslim", 90, deeds("violence", "fraud", "violence"), "torment"},
+		{"no religion is judged as folk religion", "none", 45, nil, "blessed"},
+	}
+	for _, tc := range cases {
+		v := engine.Judge(c, tc.faith, false, tc.devotion, 60, tc.deeds)
+		if v.Dissolution || v.Realm != tc.want || v.Text == "" {
+			t.Errorf("%s: got %+v, want Realm %q", tc.name, v, tc.want)
+		}
+	}
+	if v := engine.Judge(c, "buddhist", true, 90, 60, deeds("charity", "service")); !v.Dissolution || v.Realm != "" {
+		t.Errorf("a confirmed atheist must dissolve, got %+v", v)
+	}
+}
+
+// A Conversion accepted after a confirmed atheism ends the atheism: the Life is judged by its new Faith.
+func TestConversionAfterAtheismEndsIt(t *testing.T) {
+	c := loadSample(t)
+	seen := 0
+	for seed := uint64(1); seed <= 60; seed++ {
+		d := newDriver(t, c, seed, engine.Birth{Year: 2000, Territory: "vietnam_south"})
+		d.atheism, d.convert = true, true
+		d.until(engine.StageJudgment)
+		if d.confirms > 0 && d.after > 0 && !d.s.Life().Atheist() { // a Conversion took
+			seen++
+			if d.s.Verdict().Dissolution {
+				t.Fatalf("seed %d: converted after atheism but the Soul dissolved", seed)
+			}
+		}
+	}
+	if seen == 0 {
+		t.Fatal("no seed confirmed atheism and then converted")
+	}
+}
+
+// Only a confirmed deliberate-atheism choice leads to Dissolution; a Life born with "no religion" ends in
+// the Realm of its Territory's folk religion (here the Underworld).
+func TestOnlyConfirmedAtheismDissolves(t *testing.T) {
+	c := loadSample(t)
+	dissolved, folk := 0, 0
+	for seed := uint64(1); seed <= 60; seed++ {
+		for _, atheism := range []bool{false, true} {
+			birth := engine.Birth{Year: 2000, Territory: "vietnam_south"}
+			d := newDriver(t, c, seed, birth)
+			d.atheism = atheism
+			noReligion := d.s.Life().Origin().Faith == "none"
+			d.until(engine.StageJudgment)
+			v := d.s.Verdict()
+			if want := d.confirms > 0; v.Dissolution != want {
+				t.Fatalf("seed %d atheism=%v: Dissolution=%v but the atheism card was confirmed %d times", seed, atheism, v.Dissolution, d.confirms)
+			}
+			if v.Dissolution {
+				dissolved++
+				d.choose(engine.ChoiceContinue)
+				if d.s.Stage() != engine.StageDissolved {
+					t.Fatalf("seed %d: a dissolved Soul must end, stage %s", seed, d.s.Stage())
+				}
+				continue
+			}
+			if noReligion && d.s.Life().Faith() == "none" {
+				folk++
+				if v.Faith != "folk" || v.Cosmology != "underworld" {
+					t.Fatalf("seed %d: no religion must be judged as folk religion in the Underworld, got %+v", seed, v)
+				}
+			}
+		}
+	}
+	if dissolved == 0 || folk == 0 {
+		t.Fatalf("the sample seeds must cover both cases (dissolved %d, no religion %d)", dissolved, folk)
+	}
+}
+
+// In the Afterlife the Realm's time runs on the same Advance/Choose API, Realm Pursuits change growth and
+// the Soul moves between Realms of one Cosmology.
+func TestAfterlifeRunsOnTheSameAPI(t *testing.T) {
+	c := loadSample(t)
+	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
+	if v := d.s.Verdict(); v.Dissolution || c.Afterlife.Realm(v.Realm) == nil {
+		t.Fatalf("the Judgment must pick a Realm: %+v", v)
+	}
+	d.choose(engine.ChoiceContinue)
+	if d.s.Stage() != engine.StageAfterlife {
+		t.Fatalf("expected the Afterlife, got %s", d.s.Stage())
+	}
+	a := d.s.Afterlife()
+	start := a.Realm().ID
+	cosmo := a.Cosmology().ID
+	d.toTorment()
+	if got := d.realm(); got.ID != "torment" || got.Cosmology != cosmo || (start != "torment" && start == got.ID) {
+		t.Fatalf("travel must lead to another Realm of the same Cosmology, got %s from %s", got.ID, start)
+	}
+
+	before := d.s.Afterlife().Stats()["essence"]
+	years := d.s.Afterlife().Year()
+	d.tick("torment_endure", 3)
+	after := d.s.Afterlife().Stats()["essence"]
+	if d.s.Afterlife().Year() <= years || after >= before {
+		t.Fatalf("Realm time must advance and the Realm's Pursuit must drain Hồn lực: year %d→%d, essence %d→%d",
+			years, d.s.Afterlife().Year(), before, after)
+	}
+}
+
+// A second death never ends the Soul: it forces a Rebirth Gate with exactly one option and a negative Imprint.
+func TestSecondDeathForcesRebirth(t *testing.T) {
+	c := loadSample(t)
+	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
+	d.choose(engine.ChoiceContinue)
+	d.toTorment()
+	d.dieAgain()
+
+	g := d.s.Gate()
+	if g == nil || !g.Forced || len(g.Options) != 1 {
+		t.Fatalf("the second death must force a Gate with one option, got %+v", g)
+	}
+	if p := d.s.Pending(); len(p.Choices) != 1 {
+		t.Fatalf("a forced Gate has nothing to decline: %+v", p.Choices)
+	}
+	d.choose(g.Options[0].ID)
+	if d.s.Stage() != engine.StageLife || d.s.Lives() != 2 {
+		t.Fatalf("the Soul must be reborn, got stage %s after %d Lives", d.s.Stage(), d.s.Lives())
+	}
+	var shattered *engine.HeldImprint
+	for _, h := range d.s.Imprints() {
+		if h.ID == "shattered" {
+			shattered = &h
+		}
+	}
+	if shattered == nil || c.Afterlife.Imprint("shattered").Kind != "negative" || shattered.Left != 3 {
+		t.Fatalf("the second death must leave the negative Imprint of a shattered soul: %+v", d.s.Imprints())
+	}
+	if d.s.Memory() != 0 {
+		t.Fatalf("a shattered soul forgets its past lives, memory %d", d.s.Memory())
+	}
+	if h := d.s.Life().Stats().Health; h > 40 { // 70 at birth, −30 from the Imprint
+		t.Fatalf("the Imprint must be carried into the next Life, health %d", h)
+	}
+}
+
+// A chosen Rebirth Gate offers 2–3 options with costs and may be left; taking one starts the next Life
+// inside that option's era and Territories. A better Afterlife earns more options. Imprints are capped at
+// three and fade; a fourth asks the player to drop one.
+func TestRebirthGateAndImprints(t *testing.T) {
+	c := loadSample(t)
+	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
+	d.choose(engine.ChoiceContinue)
+
+	// A chosen Gate without merit: 2 options, each with a cost; it can be left.
+	d.toTorment()
+	d.openGate()
+	g := d.s.Gate()
+	if g == nil || g.Forced || len(g.Options) != 2 {
+		t.Fatalf("a chosen Gate must offer its two standard options, got %+v", g)
+	}
+	for _, o := range g.Options {
+		if o.Label == "" || o.CostText == "" {
+			t.Fatalf("every option states its cost: %+v", o)
+		}
+	}
+	if p := d.s.Pending(); p.Choices[len(p.Choices)-1].ID != engine.ChoiceStay {
+		t.Fatalf("a chosen Gate can be left: %+v", p.Choices)
+	}
+	d.choose(engine.ChoiceStay)
+	if d.s.Stage() != engine.StageAfterlife {
+		t.Fatalf("leaving the Gate must return to the Realm, got %s", d.s.Stage())
+	}
+
+	// Take an option: the next Life is born within its era and Territories; the Realm's mark and
+	// the second death's mark are carried.
+	d.openGate()
+	opt := d.realm().Gate[slices.IndexFunc(d.realm().Gate, func(o content.GateOption) bool { return o.ID == d.s.Gate().Options[1].ID })]
+	d.choose(opt.ID)
+	o := d.s.Life().Origin()
+	if d.s.Stage() != engine.StageLife || o.Year < opt.Years[0] || o.Year > opt.Years[1] || !slices.Contains(opt.Territories, o.Territory) {
+		t.Fatalf("the Life must be born inside %+v, got %+v", opt, o)
+	}
+	if got := d.s.Imprints(); len(got) != 1 || got[0].ID != "scar" || got[0].Left != 2 {
+		t.Fatalf("the Realm of torment leaves its scar for two Lives, got %+v", got)
+	}
+
+	// Life 2 ends: the scar fades by one Life. The Soul then earns merit in the Realm of bliss and
+	// takes the better option, which brings the Imprints to four.
+	d.until(engine.StageJudgment)
+	if got := d.s.Imprints(); len(got) != 1 || got[0].Left != 1 {
+		t.Fatalf("an Imprint fades one Life at a time, got %+v", got)
+	}
+	d.choose(engine.ChoiceContinue)
+	d.toTorment() // another dark Afterlife: a forced Gate and the shattered soul
+	d.dieAgain()
+	d.choose(d.s.Gate().Options[0].ID)
+	if len(d.s.Imprints()) != 2 {
+		t.Fatalf("scar renewed and shattered gained, got %+v", d.s.Imprints())
+	}
+	d.until(engine.StageJudgment)
+	d.choose(engine.ChoiceContinue)
+	d.toBlessedWithMerit(60)
+	d.openGate()
+	g = d.s.Gate()
+	if g == nil || len(g.Options) != 3 || g.Options[0].ID != "scholar_house" {
+		t.Fatalf("a better Afterlife must earn a third, better option first: %+v", g)
+	}
+	held := len(d.s.Imprints()) // scar and shattered, minus what faded
+	d.choose("scholar_house")   // the Realm's blessing and the option's oath arrive
+	if held+2 <= content.MaxImprints {
+		t.Fatalf("this scenario must overflow the cap (held %d)", held)
+	}
+	if d.s.Stage() != engine.StageImprint {
+		t.Fatalf("a fourth Imprint must ask which to drop, got stage %s", d.s.Stage())
+	}
+	p := d.s.Pending()
+	if len(p.Choices) != content.MaxImprints+1 || d.s.Arriving() == "" {
+		t.Fatalf("the choice lists the held Imprints and the arriving one: %+v", p.Choices)
+	}
+	d.choose(p.Choices[0].ID)
+	if got := d.s.Imprints(); len(got) > content.MaxImprints || d.s.Stage() == engine.StageImprint && d.s.Arriving() == "" {
+		t.Fatalf("never more than %d Imprints, got %+v", content.MaxImprints, got)
+	}
+	for d.s.Stage() == engine.StageImprint {
+		d.choose(d.s.Pending().Choices[0].ID)
+	}
+	if d.s.Stage() != engine.StageLife || len(d.s.Imprints()) > content.MaxImprints {
+		t.Fatalf("the Soul must be reborn holding at most three Imprints, got stage %s, %+v", d.s.Stage(), d.s.Imprints())
+	}
+}
+
+// segment of the chain: one stretch of play and the decision that ended it.
+type chainSegment struct {
+	Stage  string         `json:"stage"`
+	Years  []engine.Year  `json:"years,omitempty"`
+	Action string         `json:"action,omitempty"`
+	Choice string         `json:"choice,omitempty"`
+	Result []engine.Entry `json:"result,omitempty"`
+}
+
+// playChain plays Life → Judgment → Afterlife → Rebirth Gate → the first stretch of the next Life and
+// records everything it sees.
+func playChain(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) (*driver, engine.Origin) {
+	t.Helper()
+	d := newDriver(t, c, seed, b)
+	origin := d.s.Life().Origin()
+	d.until(engine.StageAfterlife)
+	for d.s.Stage() == engine.StageAfterlife && d.s.Afterlife().Year() < 6 {
+		d.step(engine.StageGate)
+	}
+	if d.s.Stage() == engine.StageAfterlife { // open the Rebirth Gate through its Pursuit
+		g, year := d.gatePursuit(), d.s.Afterlife().Year()
+		d.pursuit(year, g, "")
+		d.action = engine.PursuitAction(year, g, "")
+		d.until(engine.StageGate)
+	}
+	d.step(engine.StageLife) // the first option of the Gate
+	d.segs = append(d.segs, chainSegment{Stage: string(d.s.Stage()), Years: d.s.Advance()})
+	return d, origin
+}
+
+// The whole cycle is reproduced by replaying seed + first birth + action log, and matches the golden file.
+func TestGoldenSoulReplay(t *testing.T) {
+	c := loadSample(t)
+	const seed, year = 11, 1900
+	d, origin := playChain(t, c, seed, engine.Birth{Year: year, Territory: "uk"})
+	segs, log, soul := d.segs, d.log, d.s
+
+	if soul.Lives() != 2 || soul.Stage() != engine.StageLife {
+		t.Fatalf("the chain must end in the second Life, got stage %s after %d Lives", soul.Stage(), soul.Lives())
+	}
+	for _, want := range []engine.Stage{engine.StageLife, engine.StageJudgment, engine.StageAfterlife, engine.StageGate} {
+		if !d.seen[want] {
+			t.Fatalf("the chain skipped the %s stage: %v", want, d.seen)
+		}
+	}
+
+	// Replaying the log rebuilds the Soul exactly where the first run stopped.
+	r, err := engine.ReplaySoul(c, seed, engine.Birth{Year: origin.Year, Territory: origin.Territory}, log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got, want := r.Advance(), segs[len(segs)-1].Years; !reflect.DeepEqual(got, want) {
+		t.Fatalf("replay differs from the original run")
+	}
+	if !reflect.DeepEqual(r.Imprints(), soul.Imprints()) || r.Life().Origin() != soul.Life().Origin() {
+		t.Fatalf("replay must carry the same Imprints and be reborn in the same place")
+	}
+
+	got, err := json.MarshalIndent(map[string]any{
+		"seed": seed, "birth_year": year, "origin": origin, "content_version": c.Version,
+		"actions": log, "imprints": soul.Imprints(), "segments": segs,
+	}, "", " ")
+	if err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join("testdata", "golden.json")
+	if *update {
+		if err := os.WriteFile(path, append(got, '\n'), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	want, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatalf("golden file missing (run with -update): %v", err)
+	}
+	if strings.ReplaceAll(string(want), "\r\n", "\n") != string(append(got, '\n')) {
+		t.Fatalf("chain differs from golden %s; if the change is intended, rerun with -update", path)
+	}
+}

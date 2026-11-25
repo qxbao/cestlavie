@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# SAMPLE Judgment rules of the Faiths. Rules read the neutral Deed log and Devotion (ADR 0002); the first
+# rule that holds decides the Realm and the last one has no condition. A Life recorded as "no religion"
+# is judged as folk religion. Only a confirmed deliberate atheism leads to Dissolution, not these rules.
+judgment:
+  - cosmology: underworld
+    faiths: [buddhist, hindu]
+    rules:
+      - when: "deeds.theft + deeds.violence + deeds.fraud + deeds.bribery >= 4"
+        realm: torment
+        text: Nghiệp nặng nề kéo bạn xuống. Những việc bạn đã làm không thể che giấu trước cán cân nghiệp.
+      - when: "devotion >= 55 && deeds.charity + deeds.service + deeds.devotion >= 2"
+        realm: blessed
+        text: Nghiệp lành của bạn nhẹ như hoa, và đức tin vững vàng nâng bạn lên cõi phúc.
+      - realm: shadow
+        text: Cán cân nghiệp của bạn dừng ở giữa. Bạn bước vào cõi âm, nơi mọi thứ còn chờ bạn quyết định.
+  - cosmology: underworld
+    faiths: [folk, christian, muslim, jewish, other]
+    rules:
+      - when: "deeds.violence + deeds.fraud >= 3"
+        realm: torment
+        text: Những điều bạn đã làm với người khác quay lại đòi nợ, và bạn chịu khổ ở nơi tối tăm nhất.
+      - when: "devotion >= 40"
+        realm: blessed
+        text: Lòng tin bền bỉ của bạn được ghi nhận, và bạn được đón vào cõi phúc.
+      - realm: shadow
+        text: Bạn không quá tốt cũng không quá xấu, và bạn bước vào cõi âm.

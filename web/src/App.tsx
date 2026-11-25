@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import type { Api } from "./api";
-import type { Figure, Legacy, LifeView, Stats, Year } from "./gen/cestlavie/v1/life_pb";
+import type { Decision, Figure, ImprintView, Legacy, LifeView, Stats, Year } from "./gen/cestlavie/v1/life_pb";
 import { label, vi } from "./i18n";
-import { SPEEDS, useLifeRun, type FeedItem, type Roster } from "./useLifeRun";
+import { SPEEDS, stageOf, useLifeRun, type FeedItem, type Roster } from "./useLifeRun";
 
 type StatKey = keyof typeof vi.stats;
 const STAT_KEYS = Object.keys(vi.stats) as StatKey[];
@@ -10,6 +10,25 @@ const STAT_KEYS = Object.keys(vi.stats) as StatKey[];
 /** Bar fill in percent; Renown runs from −100 to 100. */
 function fill(key: StatKey, v: number): number {
   return key === "renown" ? (v + 100) / 2 : v;
+}
+
+/** The Cosmology stats of the Afterlife (and the shared past-life memory), with their display names. */
+function RealmStatBars({ life, values }: { life: LifeView; values?: Record<string, number> }) {
+  return (
+    <dl className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3" aria-label={life.realm?.name}>
+      {(life.realm?.stats ?? []).map((st) => {
+        const v = values?.[st.id] ?? st.value;
+        return (
+          <div key={st.id}>
+            <dt className="text-xs text-stone-400">{st.name}</dt>
+            <dd className="mt-1 h-2 rounded bg-stone-800" title={`${v}`}>
+              <div className="h-2 rounded bg-violet-400" style={{ width: `${v}%` }} />
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
+  );
 }
 
 function StatBars({ stats }: { stats?: Stats }) {
@@ -22,7 +41,7 @@ function StatBars({ stats }: { stats?: Stats }) {
           <dd className="mt-1 h-2 rounded bg-stone-800" title={`${stats[key]}`}>
             <div
               className={`h-2 rounded ${key === "heat" ? "bg-red-500" : "bg-amber-500"}`}
-              style={{ width: `${fill(key, stats[key])}%` }}
+              style={{ width: `${fill(key, stats[key] ?? 0)}%` }}
             />
           </dd>
         </div>
@@ -56,7 +75,9 @@ function FeedLine({ item }: { item: FeedItem }) {
     <li className="flex gap-3">
       <span className="w-12 shrink-0 text-right text-stone-500">{year.year}</span>
       <span>
-        <span className="mr-2 text-stone-500">({year.age} tuổi)</span>
+        <span className="mr-2 text-stone-500">
+          {year.realmId ? `(${vi.afterlife.yearInRealm} ${year.age})` : `(${year.age} tuổi)`}
+        </span>
         {year.entries.map((e, i) => (
           <span key={i}>
             {e.text}{" "}
@@ -74,6 +95,8 @@ function FeedLine({ item }: { item: FeedItem }) {
 function PursuitPicker({
   life, open, busy, onChange,
 }: { life: LifeView; open: string[]; busy: boolean; onChange: (main: string, secondary: string) => void }) {
+  // Realm Pursuits that travel or open the Rebirth Gate only work as the main one.
+  const withSecondary = stageOf(life) === "life";
   const usable = (id: string) => {
     return open.includes(id);
   };
@@ -100,7 +123,77 @@ function PursuitPicker({
     <section aria-label={vi.pursuit.title} className="space-y-2">
       <h2 className="font-semibold">{vi.pursuit.title}</h2>
       {select(vi.pursuit.main, life.pursuitMain, false, (v) => onChange(v, life.pursuitSecondary === v ? "" : life.pursuitSecondary))}
-      {select(vi.pursuit.secondary, life.pursuitSecondary, true, (v) => onChange(life.pursuitMain, v))}
+      {withSecondary && select(vi.pursuit.secondary, life.pursuitSecondary, true, (v) => onChange(life.pursuitMain, v))}
+    </section>
+  );
+}
+
+const KIND_STYLE: Record<string, string> = {
+  positive: "bg-emerald-900 text-emerald-200",
+  negative: "bg-red-900 text-red-200",
+  mixed: "bg-yellow-900 text-yellow-200",
+};
+
+function ImprintList({ imprints }: { imprints: ImprintView[] }) {
+  if (imprints.length === 0) return null;
+  return (
+    <section aria-label={vi.afterlife.imprintsTitle} className="space-y-1">
+      <h2 className="font-semibold">{vi.afterlife.imprintsTitle}</h2>
+      <ul className="space-y-1 text-sm">
+        {imprints.map((im) => (
+          <li key={im.id} title={im.text}>
+            <span className="font-medium">{im.name}</span>{" "}
+            <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
+              {label(vi.afterlife.kinds, im.kind)}
+            </span>
+            <span className="block text-xs text-stone-500">
+              {vi.afterlife.imprintLeft} {im.left} {vi.afterlife.imprintLives}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+/** The scene between two stages: the Judgment, the Rebirth Gate's options with their costs, the Imprint to
+ *  drop. The clock is stopped; the answer goes through Choose. */
+function Scene({ scene, life, busy, onChoose }: {
+  scene: Decision; life: LifeView; busy: boolean; onChoose: (id: string) => void;
+}) {
+  const stage = stageOf(life);
+  const cost = (id: string) => life.gate?.options.find((o) => o.id === id)?.costText;
+  const arriving = life.arrivingImprint;
+  return (
+    <section aria-label={scene.title} className="rounded border border-violet-400 bg-stone-900 p-4">
+      <h2 className="text-lg font-semibold">{scene.title}</h2>
+      <p className="mt-1 text-stone-300">{scene.text}</p>
+      {stage === "judgment" && life.judgment && !life.judgment.dissolution && (
+        <p className="mt-2 text-violet-300">
+          {vi.afterlife.judgmentRealm}: {life.judgment.realmName}
+        </p>
+      )}
+      {stage === "gate" && life.gate?.forced && <p className="mt-2 text-sm text-stone-400">{vi.afterlife.forcedGate}</p>}
+      {stage === "imprint" && arriving && (
+        <p className="mt-2 text-sm text-stone-400">
+          {vi.afterlife.imprintNew}: <span className="font-medium text-stone-200">{arriving.name}</span>. {arriving.text}
+        </p>
+      )}
+      <div className="mt-3 flex flex-col gap-2">
+        {scene.choices.map((c) => (
+          <button
+            key={c.id}
+            disabled={busy}
+            className="rounded bg-violet-300 px-4 py-2 text-left font-medium text-stone-900 disabled:opacity-50"
+            onClick={() => onChoose(c.id)}
+          >
+            {stage === "imprint" ? `${vi.afterlife.drop} ${c.label}` : c.label}
+            {stage === "gate" && cost(c.id) && (
+              <span className="block text-sm font-normal text-stone-700">{cost(c.id)}</span>
+            )}
+          </button>
+        ))}
+      </div>
     </section>
   );
 }
@@ -193,6 +286,18 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
     );
   }
 
+  if (stageOf(run.life) === "dissolved") {
+    return (
+      <main className="mx-auto max-w-xl p-8 text-center" aria-label={vi.afterlife.dissolvedTitle}>
+        <h1 className="text-3xl font-semibold">{vi.afterlife.dissolvedTitle}</h1>
+        <p className="mt-4 text-stone-300">{run.life.judgment?.text}</p>
+        <button className="mt-8 rounded bg-amber-500 px-6 py-2 font-medium text-stone-900" onClick={run.start}>
+          {vi.afterlife.newSoul}
+        </button>
+      </main>
+    );
+  }
+
   if (run.dead) {
     const last = run.life;
     return (
@@ -208,8 +313,8 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
         <div className="mt-6 text-left">
           <StatBars stats={last.stats} />
         </div>
-        <button className="mt-8 rounded bg-amber-500 px-6 py-2 font-medium text-stone-900" onClick={run.start}>
-          Sống một Kiếp khác
+        <button className="mt-8 rounded bg-amber-500 px-6 py-2 font-medium text-stone-900" onClick={run.acknowledgeDeath}>
+          {vi.afterlife.toJudgment}
         </button>
       </main>
     );
@@ -217,7 +322,8 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
 
   const now: Year | null = run.shown;
   const life = run.life;
-  const year = now?.year ?? life.birthYear;
+  const inAfterlife = run.stage === "afterlife" || (run.stage === "gate" && !!life.realm);
+  const year = now?.year ?? (inAfterlife ? 0 : life.birthYear);
   const age = now?.age ?? 0;
   return (
     <main className="mx-auto flex h-dvh max-w-4xl flex-col gap-4 p-4">
@@ -237,9 +343,13 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
             </button>
           ))}
         </div>
-        <span className="text-stone-400">{year} · {age} tuổi</span>
+        <span className="text-stone-400">
+          {inAfterlife
+            ? `${life.realm?.name ?? ""} · ${vi.afterlife.yearInRealm} ${year}`
+            : `${year} · ${age} tuổi`}
+        </span>
       </header>
-      <StatBars stats={now?.stats ?? life.stats} />
+      {inAfterlife ? <RealmStatBars life={life} values={now?.realmStats} /> : <StatBars stats={now?.stats ?? life.stats} />}
       <div className="flex min-h-0 flex-1 flex-col gap-4 md:flex-row">
         <ol className="flex-1 space-y-1 overflow-y-auto" aria-label="Dòng năm">
           {run.feed.map((item, i) => (
@@ -249,10 +359,12 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
         </ol>
         <aside className="w-full shrink-0 space-y-4 overflow-y-auto md:w-72">
           <PursuitPicker life={life} open={now?.openPursuits ?? []} busy={run.pursuitBusy} onChange={run.setPursuit} />
-          <SkillBars skills={now?.skills ?? life.skills ?? {}} />
+          {!inAfterlife && <SkillBars skills={now?.skills ?? life.skills ?? {}} />}
           <FigureList roster={run.roster} year={year} />
+          <ImprintList imprints={life.imprints ?? []} />
         </aside>
       </div>
+      {run.scene && <Scene scene={run.scene} life={life} busy={run.busy} onChoose={run.choose} />}
       {run.decision && (
         <section aria-label="Thẻ quyết định" className="rounded border border-amber-500 bg-stone-900 p-4">
           <h2 className="text-lg font-semibold">{run.decision.title}</h2>

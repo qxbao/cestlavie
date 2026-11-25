@@ -4,7 +4,9 @@ package cestlavie.v1;
 
 option go_package = "cestlavie/server/gen/cestlavie/v1;cestlaviev1";
 
-// LifeService: create a guest Soul, start a Life, advance, choose, change Pursuit.
+// LifeService: create a guest Soul, start a Life, advance, choose, change Pursuit. The "Life" a client
+// holds is a whole Soul: Life → Judgment → Afterlife → Rebirth Gate → next Life, all through the same
+// Advance, Choose and SetPursuit (see LifeView.stage).
 // Every RPC except CreateGuestSoul needs the header `Authorization: Bearer <token>`.
 service LifeService {
   rpc CreateGuestSoul(CreateGuestSoulRequest) returns (CreateGuestSoulResponse);
@@ -25,7 +27,10 @@ service LifeService {
 enum LifeStatus {
   LIFE_STATUS_UNSPECIFIED = 0;
   LIFE_STATUS_RUNNING = 1;
+  // The Life ended. The Soul goes on (see LifeView.stage) unless it is dissolved.
   LIFE_STATUS_DEAD = 2;
+  // Deliberate atheism was confirmed and the Life ended: the Soul is gone, the only end.
+  LIFE_STATUS_DISSOLVED = 3;
 }
 
 message Stats {
@@ -38,6 +43,7 @@ message Stats {
   int32 renown = 7; // can be negative: infamy is negative fame
   int32 heat = 8;   // cools down over time
   int32 underworld = 9;
+  int32 devotion = 10; // how deeply the Life holds its Faith
 }
 
 message Effect {
@@ -119,6 +125,53 @@ message Year {
   // Ids of the Pursuits that can be taken in this year (age, Birth Standing, era, Territory), so the
   // picker matches the year on screen rather than the end of the batch.
   repeated string open_pursuits = 9;
+  // In the Afterlife, year and age count the years in the Realm; stats is empty and these hold the
+  // Cosmology stats (and the shared memory stat), by id, plus the Realm the year was spent in.
+  map<string, int32> realm_stats = 10;
+  string realm_id = 11;
+}
+
+// The verdict of Judgment, shown as a qualitative scene (no numbers).
+message Judgment {
+  string faith = 1; // the Faith that judged
+  bool dissolution = 2;
+  string realm = 3; // Realm id, empty on dissolution
+  string realm_name = 4;
+  string text = 5;
+}
+
+message RealmStat {
+  string id = 1;
+  string name = 2;
+  int32 value = 3;
+}
+
+// The Realm of the Afterlife and its Cosmology's stats.
+message RealmView {
+  string id = 1;
+  string name = 2;
+  string cosmology = 3;
+  repeated RealmStat stats = 4;
+}
+
+message GateOption {
+  string id = 1;
+  string label = 2;
+  string cost_text = 3; // the stated cost
+}
+
+// An open Rebirth Gate. A forced one (second death) holds exactly one option.
+message GateView {
+  bool forced = 1;
+  repeated GateOption options = 2;
+}
+
+message ImprintView {
+  string id = 1;
+  string name = 2;
+  string text = 3;
+  string kind = 4; // positive | negative | mixed
+  int32 left = 5;  // Lives it still lasts
 }
 
 // LifeView is a snapshot of the Life after the most recent action.
@@ -147,6 +200,18 @@ message LifeView {
   repeated Figure figures = 19;
   repeated Deed deeds = 20;
   Legacy legacy = 21; // set once the Life is dead
+  // Where the Soul is: "life" | "judgment" | "afterlife" | "gate" | "imprint" | "dissolved". In
+  // "judgment", "gate" and "imprint" the clock stops on `pending`; answer it with Choose. In
+  // "afterlife" the years of Advance carry realm_stats and pursuits are the Realm's.
+  string stage = 22;
+  Decision pending = 23; // the scene to answer in the judgment, gate and imprint stages
+  Judgment judgment = 24; // set from the end of the Life until the Soul leaves Judgment
+  RealmView realm = 25;   // set in the afterlife and gate stages
+  GateView gate = 26;     // set in the gate stage
+  repeated ImprintView imprints = 27; // the Imprints held (at most 3)
+  ImprintView arriving_imprint = 28; // the fourth Imprint, awaiting the drop-one choice
+  int32 lives_lived = 29; // Lives started so far, the current one included
+  int32 memory = 30;      // the shared past-life memory the Soul carries
 }
 
 message CreateGuestSoulRequest {}

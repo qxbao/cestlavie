@@ -6,7 +6,7 @@ All repo documents, code comments and commit messages are written in English. On
 
 ## Layout
 
-- `server/` Go: `engine` (pure, no I/O, seeded RNG), `content` (loads + validates YAML), `internal/rpc` (ConnectRPC), `internal/store` (pgx + sqlc + goose).
+- `server/` Go: `engine` (pure, no I/O, seeded RNG; `Soul` chains Lives and Afterlives through one action log), `content` (loads + validates YAML, Life and `content/afterlife/`), `internal/rpc` (ConnectRPC), `internal/store` (pgx + sqlc + goose).
 - `web/` React 19 + Vite + strict TS + Tailwind v4 + TanStack Query. The year clock runs on the client; the server keeps no clock.
 - `server/balance` bulk-simulation library (public so `tools/balancesim` can use it); `tools/balancesim` prints per-axis Legacy distributions of the six proof paths and its `slow` test asserts the balance target (dark median within ±10% of bright, spread ≥ 1.2×). Retune `content/` (never engine code) when it fails.
 - `proto/` buf. `content/` YAML + schema. `tools/contentlint` content linter. `tools/worlddata` rebuilds `content/world/<territory>.yml` (generated, never edited by hand: change `tools/worlddata/anchors.yml` or the generator and run `make world-data`); sources and licenses in `docs/data-sources.md`.
@@ -16,9 +16,9 @@ All repo documents, code comments and commit messages are written in English. On
 
 A bloated test suite is a defect, not diligence. Fewer tests than you expect is **intentional**.
 
-1. **Test only at seams**: the public API of the `engine` package (`Start`/`Advance`/`Choose`/`Replay` with a fixed seed), the RPC flow, the content linter, one UI smoke test. **Never** test internal functions, getters, mappings or structs.
+1. **Test only at seams**: the public API of the `engine` package (`Start`/`StartSoul`/`Advance`/`Choose`/`Replay`/`ReplaySoul`/`Judge` with a fixed seed), the RPC flow, the content linter, one UI smoke test. **Never** test internal functions, getters, mappings or structs.
 2. **No per-item content tests** (events, cards, Realms…). Content is checked only by schema + `contentlint` and by bulk simulation. Adding content must not slow `make check` down.
-3. **Scenarios use golden replay**: seed + choice log → `server/internal/engine/testdata/golden.json`. Change the golden file only for an intended behavior change (`go test ./internal/engine -run Golden -update`) and say so in the evidence.
+3. **Scenarios use golden replay**: seed + choice log → `server/internal/engine/testdata/golden.json` (a full Life → Afterlife → Life chain). Change the golden file only for an intended behavior change (`go test ./internal/engine -run Golden -update`) and say so in the evidence.
 4. **Two gates**:
    - `make check` — fast, Bint runs every step. Budget ≤ 60 seconds, **fails above 120 seconds**. Covers Go/web lint, Go/web tests, `contentlint`.
    - `make check-slow` — Postgres integration (testcontainers, needs Docker), build tag `slow`, **one container per package** (started in `TestMain`). Runs in CI or when touching storage/RPC.

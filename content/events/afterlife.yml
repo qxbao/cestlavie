@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# SAMPLE Afterlife events. `realms` makes an event an Afterlife event: it is drawn only while the Soul is in
+# one of those Realms, and its effects change the stats of the Realm's Cosmology (Hồn lực, Công đức, Ký ức).
+
+- id: echo_of_past
+  title: Tiếng vọng tiền kiếp
+  text: Một âm thanh quen thuộc vang lên từ rất xa, như thể bạn đã từng nghe nó trong một kiếp đã qua.
+  realms: [blessed, shadow, torment]
+  weight: 4
+  choices:
+    - id: listen
+      label: Lắng nghe cho kỹ
+      outcomes:
+        - weight: 1
+          text: Từng mảnh ký ức hiện về, đau đáu mà rõ ràng.
+          effects: { memory: 6, essence: -2 }
+    - id: turn_away
+      label: Quay đi, giữ cho lòng yên
+      outcomes:
+        - weight: 1
+          text: Bạn quay đi, và âm thanh nhỏ dần rồi tắt hẳn.
+          effects: { essence: 2 }
+
+- id: ferry_toll
+  title: Người lái đò
+  text: Người lái đò đòi bạn một chút công đức làm tiền qua sông.
+  realms: [shadow]
+  weight: 4
+  choices:
+    - id: pay
+      label: Trả công đức
+      outcomes:
+        - weight: 1
+          text: Con đò đưa bạn qua sông êm ả.
+          effects: { merit: -4, essence: 3 }
+    - id: refuse
+      label: Từ chối và tự lội qua
+      outcomes:
+        - weight: 1
+          text: Dòng nước lạnh buốt rút đi một phần sức lực của bạn.
+          effects: { essence: -5, merit: 2 }
+
+- id: offering_from_living
+  title: Lễ vật từ dương gian
+  text: Một làn hương thơm từ dương gian bay tới, mang theo tấm lòng của những người còn sống.
+  realms: [blessed]
+  weight: 3
+  outcomes:
+    - weight: 1
+      text: Bạn thấy lòng mình ấm lên.
+      effects: { merit: 2, essence: 2 }

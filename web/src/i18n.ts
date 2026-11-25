@@ -13,6 +13,7 @@ export const vi = {
     renown: "Thanh danh",
     heat: "Hiềm nghi",
     underworld: "Mạng lưới ngầm",
+    devotion: "Sùng đạo",
   },
   skills: {
     scholarship: "Học vấn",
@@ -56,6 +57,20 @@ export const vi = {
     none: "Không có",
   },
   figures: { title: "Nhân vật", dead: "đã mất", loyalty: "Trung thành", attachment: "Gắn bó", age: "tuổi" },
+  afterlife: {
+    yearInRealm: "Năm thứ",
+    imprintsTitle: "Dấu ấn",
+    imprintLeft: "còn lại",
+    imprintLives: "kiếp",
+    imprintNew: "Dấu ấn mới",
+    drop: "Buông bỏ",
+    toJudgment: "Đến Phán xét",
+    judgmentRealm: "Cõi giới",
+    forcedGate: "Bạn không còn lựa chọn: vòng luân hồi cuốn bạn đi.",
+    dissolvedTitle: "Linh hồn đã tan biến",
+    newSoul: "Bắt đầu một Linh hồn mới",
+    kinds: { positive: "Tốt", negative: "Xấu", mixed: "Lẫn lộn" },
+  },
   skillsTitle: "Kỹ năng",
   legacyTitle: "Di sản",
 } as const;

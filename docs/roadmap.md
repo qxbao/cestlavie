@@ -2,7 +2,7 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~24% done** (by the effort weights below; content and the Afterlife are the bulk of the remaining work).
+**Progress to MVP: ~33% done** (by the effort weights below; content and the Afterlife are the bulk of the remaining work).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
@@ -17,7 +17,7 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 2 | World data | Territory/Polity–year tables 1850–2075 (9 Territories), birth draw, mortality with Standing/income modifiers, data sources | 5 | ✅ done |
 | 3a | Life systems | Extended stats, Skills, Pursuits, Figures, Deeds, risk labels + explanations, Legacy | 6 | ✅ done |
 | 3b | Proof paths & balance | 3 bright + 3 dark paths as content, `balancesim`, balance assertions in `make check-slow` | 6 | ✅ done |
-| 4a | Afterlife engine | Afterlife as a second engine mode: Realm time on the same clock, Cosmology stats, past-life memory, inhabitants/factions, moving between Realms, second death as forced rebirth; Realm-specific Pursuits; Devotion; Judgment rules per Faith over Deeds; Rebirth Gates with 2–3 rebirth options; Imprints (max 3, fading); deliberate atheism choice; Conversion during a Life | 8 | ⏳ |
+| 4a | Afterlife engine | Afterlife as a second engine mode: Realm time on the same clock, Cosmology stats, past-life memory, inhabitants/factions, moving between Realms, second death as forced rebirth; Realm-specific Pursuits; Devotion; Judgment rules per Faith over Deeds; Rebirth Gates with 2–3 rebirth options; Imprints (max 3, fading); deliberate atheism choice; Conversion during a Life | 8 | ✅ done |
 | 4c | Afterlife Roles engine | Role ladders with promotion/demotion, travel rights (Realms, mortal world), multi-step quest lines, mortal-world crossing scenes on the mortal clock (1 Afterlife year = 1 mortal year from the death year), playable reign at the top, End of the Three Worlds hook at the last timeline year | 8 | ⏳ |
 | 4b | First Cosmologies | Underworld – Six Paths (Buddhism, folk/ancestor worship, Hinduism) and Christianity in full depth, incl. Realms for children who died young; Afterlife Role ladders and quest lines for both (hungry ghost → … → Yama; lost soul → demon → prince of Hell, guardian angel); Islam and Norse thin (Roles included); Atheism → Dissolution | 12 | ⏳ |
 | 5a | Cycle & Souls | Multiple Souls per account, rebirth into one's own lineage, meeting familiar Souls, Veneration from simulated descendants, watching the living (bless/haunt), Dissolution and Abiding endings, Chronicle | 5 | ⏳ |
@@ -29,7 +29,7 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
 | | **Total** | | **98** | |
 
-Done weight: 0 + 1 + 2 + 3a + 3b = 24 / 98 ≈ 24% (the MVP grew by Afterlife Roles; nothing was undone).
+Done weight: 0 + 1 + 2 + 3a + 3b + 4a = 32 / 98 ≈ 33%.
 
 ### Order and dependencies
 
