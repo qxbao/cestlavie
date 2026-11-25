@@ -30,22 +30,24 @@
   min_age: 14
   max_age: 75
   growth:
-    stats: { wealth: 2, relations: 1 }
+    stats: { wealth: 1, relations: 1 }
     skills: { commerce: 3, persuasion: 1 }
   meets:
     - { role: friend, chance: 0.08 }
     - { role: patron, chance: 0.06 }
+    - { role: spouse, chance: 0.22 }
 
 - id: gang
   name: Băng nhóm
   min_age: 14
   max_age: 60
   growth:
-    stats: { underworld: 3, heat: 2, wealth: 1 }
+    stats: { underworld: 2, heat: 3, power: 1, renown: -1 }
     skills: { combat: 2, stealth: 2, deception: 1 }
   meets:
     - { role: accomplice, chance: 0.2 }
     - { role: enemy, chance: 0.05 }
+    - { role: spouse, chance: 0.12 }
 
 - id: faith
   name: Đời tu hành
@@ -66,3 +68,55 @@
     skills: { craft: 1 }
   meets:
     - { role: spouse, chance: 0.25 }
+
+# The six proof paths of phase 3b (design: Life). The Pursuits are open in every era and
+# Territory; the events they bring (events/path_*.yml) carry the era and Territory flavor.
+# Bright: civil (exams / civil service), trade, military. Dark: gang (organized crime, runner to
+# boss), corrupt (bribery, embezzlement, climbing power), con (impersonation, fraud, new identities).
+- id: civil
+  name: Đường khoa bảng và công chức
+  min_age: 8
+  max_age: 65
+  growth:
+    stats: { knowledge: 2, wealth: 1 }
+    skills: { scholarship: 3, persuasion: 1 }
+  meets:
+    - { role: friend, chance: 0.08 }
+    - { role: patron, chance: 0.06 }
+    - { role: spouse, chance: 0.22 }
+
+- id: military
+  name: Binh nghiệp
+  min_age: 16
+  max_age: 55
+  growth:
+    stats: { power: 1, renown: 1 }
+    skills: { combat: 3, persuasion: 1 }
+  meets:
+    - { role: friend, chance: 0.1 }
+    - { role: patron, chance: 0.05 }
+    - { role: spouse, chance: 0.2 }
+
+- id: corrupt
+  name: Quan trường nhũng lạm
+  min_age: 20
+  max_age: 70
+  growth:
+    stats: { power: 1, heat: 1 }
+    skills: { persuasion: 2, deception: 2 }
+  meets:
+    - { role: patron, chance: 0.1 }
+    - { role: accomplice, chance: 0.1 }
+    - { role: spouse, chance: 0.18 }
+
+- id: con
+  name: Kẻ lừa đảo
+  min_age: 16
+  max_age: 70
+  growth:
+    stats: { heat: 2, renown: -1 }
+    skills: { deception: 3, persuasion: 2 }
+  meets:
+    - { role: friend, chance: 0.08 }
+    - { role: accomplice, chance: 0.1 }
+    - { role: spouse, chance: 0.16 }

@@ -1,0 +1,220 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Bright path 1: exams and civil service (Pursuit `civil`). The entrance exam is the signature
+# card and has one variant per era and Territory group, each with its own flavor:
+#   - before 1920, East Asian Territories (China, Vietnam): the imperial exam (khoa cử);
+#   - before 1920, elsewhere: examination for the ranks of the state (Civil Service, Table of Ranks…);
+#   - 1920–1979: the state recruitment exam of the nation-state and the party-state;
+#   - from 1980: the competitive public-service exam.
+
+- id: civil_exam_imperial
+  title: Khoa thi
+  text: Khoa thi mở ra, hàng ngàn sĩ tử đổ về trường thi. Cả họ trông vào bài làm của bạn.
+  when: year < 1920 && age >= 12 && age <= 50 && (territory == "china" || territory startsWith "vietnam")
+  pursuits: [civil]
+  weight: 6
+  choices: &civil_exam_choices
+    - id: sit
+      label: Ngồi thi bằng thực lực
+      outcomes:
+        - weight: 2
+          text: Tên bạn được xướng lên trên bảng vàng.
+          effects: { knowledge: 5, renown: 4, power: 9 }
+          skills: { scholarship: 3 }
+          deeds: [study]
+          odds:
+            - { when: "skills.scholarship >= 30", mult: 2.0, why: học lực vững vàng }
+            - { when: "knowledge >= 40", mult: 1.4, why: bạn đọc nhiều hiểu rộng }
+        - weight: 2
+          bad: true
+          text: Bạn hỏng thi, và phải dùi mài thêm một khoa nữa.
+          effects: { happiness: -3, knowledge: 1 }
+          deeds: [study]
+    - id: cheat
+      label: Nhờ người gian lận giúp trong phòng thi
+      outcomes:
+        - weight: 2
+          text: Bạn qua mặt được giám khảo và đỗ.
+          effects: { power: 8, renown: 2 }
+          skills: { deception: 2 }
+          deeds: [fraud, bribery]
+          odds:
+            - { when: "skills.deception >= 30", mult: 2.0, why: mánh khóe tinh vi }
+        - weight: 2
+          bad: true
+          text: Bạn bị bắt quả tang, và danh tiếng đổ vỡ.
+          effects: { renown: -10, heat: 12, happiness: -3 }
+          deeds: [fraud, bribery]
+          odds:
+            - { when: "gdp >= 10", mult: 1.5, why: kỳ thi được giám sát nghiêm ngặt }
+
+- id: civil_exam_ranks
+  title: Kỳ sát hạch vào ngạch quan lại
+  text: Muốn vào hàng ngũ viên chức nhà nước, bạn phải vượt qua kỳ sát hạch khắt khe.
+  when: year < 1920 && age >= 14 && age <= 50 && !(territory == "china" || territory startsWith "vietnam")
+  pursuits: [civil]
+  weight: 6
+  choices: *civil_exam_choices
+
+- id: civil_exam_state
+  title: Kỳ thi tuyển công chức
+  text: Nhà nước mở kỳ thi tuyển cán bộ. Bao người nhà quê trông vào đó để đổi đời.
+  when: year >= 1920 && year < 1980 && age >= 14 && age <= 50
+  pursuits: [civil]
+  weight: 6
+  choices: *civil_exam_choices
+
+- id: civil_exam_modern
+  title: Kỳ thi công chức cạnh tranh
+  text: Cả ngàn hồ sơ dồn vào ít chỉ tiêu. Bạn có một suất dự thi.
+  when: year >= 1980 && age >= 16 && age <= 55
+  pursuits: [civil]
+  weight: 6
+  choices: *civil_exam_choices
+
+- id: civil_posting
+  title: Lệnh bổ nhiệm
+  text: Một vị trí mới được giao cho bạn, ở một nơi xa kinh đô và khó khăn.
+  when: age >= 20 && age <= 60 && power >= 5
+  pursuits: [civil]
+  weight: 5
+  choices:
+    - id: accept
+      label: Nhận đi, làm cho ra việc
+      outcomes:
+        - weight: 3
+          text: Bạn làm việc cần mẫn, và công trạng được ghi nhận.
+          effects: { power: 5, renown: 3, wealth: 2, health: -1 }
+          skills: { persuasion: 1 }
+          deeds: [service]
+          odds:
+            - { when: "skills.persuasion >= 25", mult: 1.4, why: bạn khéo thu phục lòng dân }
+        - weight: 1
+          bad: true
+          text: Nơi xa xôi vắt kiệt sức bạn mà chẳng ai hay.
+          effects: { health: -6, happiness: -3 }
+    - id: patron
+      label: Nhờ người đỡ đầu giữ lại gần trung tâm
+      outcomes:
+        - weight: 2
+          text: Bạn được ở lại, ơn ấy sẽ phải trả.
+          effects: { power: 2, relations: 2, wealth: 1 }
+          odds:
+            - { when: "alive.patron >= 1", mult: 2.0, why: bạn có người đỡ đầu }
+        - weight: 2
+          bad: true
+          text: Không ai chịu đứng ra, và bạn mất thời gian chờ đợi.
+          effects: { happiness: -2, power: -1 }
+
+- id: civil_petition
+  title: Đơn kêu oan
+  text: Dân làng đến kêu oan về một việc làm sai của cấp trên, và việc ấy nằm trong tầm tay bạn.
+  when: age >= 22 && power >= 8
+  pursuits: [civil]
+  weight: 5
+  choices:
+    - id: speak
+      label: Dám nói thẳng
+      outcomes:
+        - weight: 2
+          text: Việc được xem xét, và tiếng tăm của bạn lan xa.
+          effects: { renown: 6, relations: 2 }
+          deeds: [service]
+          odds:
+            - { when: "power >= 30", mult: 1.6, why: bạn đủ chức phận để lời nói có sức nặng }
+        - weight: 2
+          bad: true
+          text: Cấp trên ghi hận bạn, và con đường thăng tiến bị chậm lại.
+          effects: { power: -4, renown: 2, happiness: -2 }
+          deeds: [service]
+    - id: quiet
+      label: Âm thầm chuyển việc cho người có trách nhiệm
+      outcomes:
+        - weight: 1
+          text: Bạn giữ được chiếc ghế, mà lương tâm không yên.
+          effects: { power: 1, happiness: -1 }
+
+- id: civil_promotion
+  title: Cơ hội thăng chức
+  text: Một chức vụ cao hơn bỏ trống, và có nhiều người cùng nhắm tới.
+  when: age >= 28 && age <= 62 && power >= 20
+  pursuits: [civil]
+  weight: 5
+  choices:
+    - id: merit
+      label: Dựa vào công trạng
+      outcomes:
+        - weight: 2
+          text: Bạn được chọn.
+          effects: { power: 9, renown: 3, wealth: 3 }
+          odds:
+            - { when: "knowledge >= 50", mult: 1.4, why: kiến thức của bạn hơn hẳn đối thủ }
+        - weight: 2
+          bad: true
+          text: Người có thế lực hơn lấy chức ấy trước mặt bạn.
+          effects: { happiness: -3 }
+    - id: connect
+      label: Nhờ đường dây quen biết
+      outcomes:
+        - weight: 2
+          text: Có người nói giúp, và bạn được bổ nhiệm.
+          effects: { power: 6, relations: 2, wealth: 1 }
+          deeds: [bribery]
+          odds:
+            - { when: "alive.patron >= 1", mult: 1.8, why: người đỡ đầu của bạn còn nhiều thế lực }
+        - weight: 1
+          bad: true
+          text: Chuyện chạy chọt bị đồn ra ngoài.
+          effects: { renown: -4, heat: 6 }
+          deeds: [bribery]
+
+- id: civil_reform
+  title: Cuộc cải cách
+  text: Một đợt cải cách lớn xáo trộn bộ máy, và vị trí của bạn bị đặt dấu hỏi.
+  when: age >= 30 && age <= 62 && power >= 15
+  pursuits: [civil]
+  weight: 3
+  choices:
+    - id: embrace
+      label: Ủng hộ cải cách
+      outcomes:
+        - weight: 2
+          text: Bạn đứng về phía thắng cuộc.
+          effects: { power: 5, renown: 3 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: bạn hiểu rõ những gì cải cách cần }
+        - weight: 1
+          bad: true
+          text: Cải cách đổ bể, và người ủng hộ nó phải trả giá.
+          effects: { power: -6, renown: -3 }
+    - id: resist
+      label: Giữ nếp cũ
+      outcomes:
+        - weight: 2
+          text: Bạn giữ được chiếc ghế, dù ít được trọng dụng.
+          effects: { power: 1, wealth: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn bị gạt ra bên lề.
+          effects: { power: -4, happiness: -2 }
+
+- id: civil_retire
+  title: Về hưu
+  text: Sau một đời làm việc nhà nước, bạn nghĩ tới những năm cuối đời.
+  when: age >= 55
+  pursuits: [civil]
+  weight: 6
+  once: true
+  choices:
+    - id: teach
+      label: Dạy học và truyền lại nghề
+      outcomes:
+        - weight: 1
+          text: Nhiều lớp học trò nhớ ơn bạn.
+          effects: { renown: 5, relations: 4, happiness: 3 }
+          deeds: [service]
+    - id: rest
+      label: Sống yên với con cháu
+      outcomes:
+        - weight: 1
+          text: Những năm cuối đời của bạn thanh thản.
+          effects: { happiness: 5, relations: 3 }

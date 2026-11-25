@@ -770,7 +770,10 @@ type Year struct {
 	Skills   map[string]int32       `protobuf:"bytes,7,rep,name=skills,proto3" json:"skills,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"varint,2,opt,name=value"` // Skill id → 0–100, same moment as stats
 	// The roster of Figures, only in years where it changed structurally (a death, a betrayal,
 	// someone new). Ages are as of this year; the client adds the years that have passed since.
-	Figures       []*Figure `protobuf:"bytes,8,rep,name=figures,proto3" json:"figures,omitempty"`
+	Figures []*Figure `protobuf:"bytes,8,rep,name=figures,proto3" json:"figures,omitempty"`
+	// Ids of the Pursuits that can be taken in this year (age, Birth Standing, era, Territory), so the
+	// picker matches the year on screen rather than the end of the batch.
+	OpenPursuits  []string `protobuf:"bytes,9,rep,name=open_pursuits,json=openPursuits,proto3" json:"open_pursuits,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -857,6 +860,13 @@ func (x *Year) GetSkills() map[string]int32 {
 func (x *Year) GetFigures() []*Figure {
 	if x != nil {
 		return x.Figures
+	}
+	return nil
+}
+
+func (x *Year) GetOpenPursuits() []string {
+	if x != nil {
+		return x.OpenPursuits
 	}
 	return nil
 }
@@ -1741,7 +1751,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\tlongevity\x18\x03 \x01(\x05R\tlongevity\x12\x1c\n" +
 	"\thappiness\x18\x04 \x01(\x05R\thappiness\x12\x18\n" +
 	"\alineage\x18\x05 \x01(\x05R\alineage\x12'\n" +
-	"\x0fhistorical_mark\x18\x06 \x01(\x05R\x0ehistoricalMark\"\xf1\x02\n" +
+	"\x0fhistorical_mark\x18\x06 \x01(\x05R\x0ehistoricalMark\"\x96\x03\n" +
 	"\x04Year\x12\x12\n" +
 	"\x04year\x18\x01 \x01(\x05R\x04year\x12\x10\n" +
 	"\x03age\x18\x02 \x01(\x05R\x03age\x12-\n" +
@@ -1750,7 +1760,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x04died\x18\x05 \x01(\bR\x04died\x12)\n" +
 	"\x05stats\x18\x06 \x01(\v2\x13.cestlavie.v1.StatsR\x05stats\x126\n" +
 	"\x06skills\x18\a \x03(\v2\x1e.cestlavie.v1.Year.SkillsEntryR\x06skills\x12.\n" +
-	"\afigures\x18\b \x03(\v2\x14.cestlavie.v1.FigureR\afigures\x1a9\n" +
+	"\afigures\x18\b \x03(\v2\x14.cestlavie.v1.FigureR\afigures\x12#\n" +
+	"\ropen_pursuits\x18\t \x03(\tR\fopenPursuits\x1a9\n" +
 	"\vSkillsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"\xd0\x06\n" +

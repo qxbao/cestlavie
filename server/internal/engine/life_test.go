@@ -64,7 +64,8 @@ func TestPursuitShapesTheLife(t *testing.T) {
 	b := engine.Birth{Year: 2000, Territory: "uk"}
 
 	found := false
-	for seed := uint64(1); seed <= 60 && !found; seed++ {
+	gangSeen := false
+	for seed := uint64(1); seed <= 60; seed++ {
 		daily, gang := &played{}, &played{}
 		a, _ := engine.Start(c, seed, b)
 		g, _ := engine.Start(c, seed, b)
@@ -90,12 +91,17 @@ func TestPursuitShapesTheLife(t *testing.T) {
 			t.Fatalf("gang must grow Underworld ties and Stealth: gang %+v %v vs daily %+v %v",
 				g.Stats(), g.Skills(), a.Stats(), a.Skills())
 		}
-		if !slices.Contains(eventIDs(gang), "gang_job") || slices.Contains(eventIDs(daily), "gang_job") {
-			t.Fatalf("gang_job must fire only for the gang Life: %v vs %v", eventIDs(gang), eventIDs(daily))
+		isGang := func(id string) bool { return strings.HasPrefix(id, "gang_") }
+		if slices.ContainsFunc(eventIDs(daily), isGang) {
+			t.Fatalf("gang cards must fire only for the gang Life: %v", eventIDs(daily))
 		}
+		gangSeen = gangSeen || slices.ContainsFunc(eventIDs(gang), isGang)
 	}
 	if !found {
 		t.Fatal("no seed survived to age 40 in both Lives")
+	}
+	if !gangSeen {
+		t.Fatal("no gang Life met a gang card")
 	}
 }
 

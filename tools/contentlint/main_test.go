@@ -60,6 +60,7 @@ func TestLint(t *testing.T) {
 		{"odds expression syntax error", "", "odds-bad-expr", "odds[0] expression"},
 		{"Figure event with an unknown role", "", "figure-bad-role", "figure role \"dragon\" cannot be added"},
 		{"outcome changes an unknown Skill", "", "effect-unknown-skill", "unknown skill \"juggling\""},
+		{"outcome records an unknown Deed", "", "outcome-unknown-deed", "unknown deed \"no_such_deed\""},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

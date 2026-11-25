@@ -1,6 +1,7 @@
 # C'est la vie — two verification gates per ADR 0004.
 #   make check       fast: lint + Go/web tests + content linter. Budget 60s, fails above 120s.
-#   make check-slow  slow: Postgres integration (testcontainers, needs Docker), `slow` tag.
+#   make check-slow  slow: Postgres integration (testcontainers, needs Docker) and the proof-path balance run, `slow` tag.
+#   make balancesim  print the Legacy distributions of the six proof paths (10k Lives each).
 #   make gen         regenerate code from proto (buf) and SQL (sqlc); generated code is committed.
 #   make world-data  download the raw world-data sources (not committed) and rebuild content/world/.
 
@@ -8,7 +9,7 @@ BUDGET_WARN ?= 60
 BUDGET_FAIL ?= 120
 BUF         ?= go run github.com/bufbuild/buf/cmd/buf@v1.75.0
 
-.PHONY: check check-slow check-steps web-deps lint test content-lint gen world-data build dev-db dev-db-down
+.PHONY: balancesim check check-slow check-steps web-deps lint test content-lint gen world-data build dev-db dev-db-down
 
 check:
 	@start=$$(date +%s); status=0; \
@@ -45,6 +46,10 @@ content-lint:
 
 check-slow:
 	cd server && go test -tags slow -count=1 ./...
+	cd tools && go test -tags slow -count=1 ./...
+
+balancesim:
+	cd tools && go run ./balancesim -n 10000 ../content
 
 gen:
 	$(BUF) generate

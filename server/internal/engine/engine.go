@@ -109,9 +109,10 @@ type Year struct {
 	Entries  []Entry        `json:"entries,omitempty"`
 	Decision *Decision      `json:"decision,omitempty"`
 	Died     bool           `json:"died,omitempty"`
-	Stats    Stats          `json:"stats"`             // after the year's effects (before the choice if there is a card)
-	Skills   map[string]int `json:"skills"`            // same moment
-	Figures  []Figure       `json:"figures,omitempty"` // the roster, only in years where it changed
+	Stats    Stats          `json:"stats"`                   // after the year's effects (before the choice if there is a card)
+	Skills   map[string]int `json:"skills"`                  // same moment
+	Figures  []Figure       `json:"figures,omitempty"`       // the roster, only in years where it changed
+	Open     []string       `json:"open_pursuits,omitempty"` // ids of the Pursuits available this year
 }
 
 // Life is a running Life.
@@ -298,6 +299,7 @@ func (l *Life) step() Year {
 	}
 
 	y.Entries = append(y.Entries, l.yearly()...)
+	y.Open = l.openPursuits()
 
 	if ev := l.pickEvent(); ev != nil {
 		l.used[ev.ID] = true

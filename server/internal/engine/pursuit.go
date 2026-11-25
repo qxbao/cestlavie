@@ -124,3 +124,15 @@ func (l *Life) pursue(p *content.Pursuit) []Entry {
 	}
 	return out
 }
+
+// openPursuits lists the ids of the Pursuits the Life can take in its current year.
+func (l *Life) openPursuits() []string {
+	env := l.env()
+	var out []string
+	for _, p := range l.c.Pursuits {
+		if p.Available(env) {
+			out = append(out, p.ID)
+		}
+	}
+	return out
+}

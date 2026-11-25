@@ -2,7 +2,7 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~22% done, ~29% once 3b lands** (by the effort weights below; content and the Afterlife are the bulk of the remaining work).
+**Progress to MVP: ~29% done** (by the effort weights below; content and the Afterlife are the bulk of the remaining work).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
@@ -16,7 +16,7 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 1 | Skeleton | Monorepo, seeded pure Go engine, content schema + linter, ConnectRPC, Postgres, React client with year clock, two test gates | 5 | ✅ done |
 | 2 | World data | Territory/Polity–year tables 1850–2075 (9 Territories), birth draw, mortality with Standing/income modifiers, data sources | 5 | ✅ done |
 | 3a | Life systems | Extended stats, Skills, Pursuits, Figures, Deeds, risk labels + explanations, Legacy | 6 | ✅ done |
-| 3b | Proof paths & balance | 3 bright + 3 dark paths as content, `balancesim`, balance assertions in `make check-slow` | 6 | 🔄 running |
+| 3b | Proof paths & balance | 3 bright + 3 dark paths as content, `balancesim`, balance assertions in `make check-slow` | 6 | ✅ done |
 | 4a | Afterlife engine | Afterlife as a second engine mode: Realm time on the same clock, Cosmology stats, past-life memory, inhabitants/factions, moving between Realms, second death; Judgment rules per Faith over Deeds; Rebirth Gates; Imprints and rebirth conditions; Conversion during a Life | 8 | ⏳ |
 | 4b | First Cosmologies | Underworld – Six Paths (Buddhism, folk/ancestor worship, Hinduism) and Christianity in full depth, incl. Realms for children who died young; Islam and Norse thin; Atheism → Dissolution | 8 | ⏳ |
 | 5a | Cycle & Souls | Multiple Souls per account, rebirth into one's own lineage, meeting familiar Souls, Veneration from simulated descendants, Dissolution and Abiding endings, Chronicle | 5 | ⏳ |
@@ -28,7 +28,7 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
 | | **Total** | | **86** | |
 
-Done weight: 0 + 1 + 2 + 3a = 18 / 86 ≈ 22%; with 3b = 24 / 86 ≈ 29%.
+Done weight: 0 + 1 + 2 + 3a + 3b = 24 / 86 ≈ 29%.
 
 ### Order and dependencies
 

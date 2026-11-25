@@ -115,14 +115,15 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 		t.Fatal(err)
 	}
 	// Random seed: the Life may die before a decision card; retry with a new Life if so.
-	for tries := 0; lastDecision(adv.Msg) == nil && tries < 50; tries++ {
+	// The first card must come at age 7 or later: the Pursuit change below needs a Pursuit open at that age.
+	for tries := 0; (lastDecision(adv.Msg) == nil || adv.Msg.Years[len(adv.Msg.Years)-1].Age < 7) && tries < 200; tries++ {
 		start, _ = client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1900, Territory: "uk"}))
 		lifeID = start.Msg.Life.LifeId
 		adv, _ = client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID}))
 	}
 	dec := lastDecision(adv.Msg)
-	if dec == nil {
-		t.Fatal("never reached a decision card")
+	if dec == nil || adv.Msg.Years[len(adv.Msg.Years)-1].Age < 7 {
+		t.Fatal("never reached a decision card at age 7 or later")
 	}
 	choice, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
 		LifeId: lifeID, DecisionNo: adv.Msg.Life.DecisionNo, ChoiceId: dec.Choices[0].Id,
@@ -148,12 +149,12 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 		t.Fatalf("an unavailable Pursuit must be rejected, got: %v", err)
 	}
 	sp, err := client.SetPursuit(ctx, connect.NewRequest(&pb.SetPursuitRequest{
-		LifeId: lifeID, DecisionNo: 1, AtYear: cardYear, Main: "trade", Secondary: "faith",
+		LifeId: lifeID, DecisionNo: 1, AtYear: cardYear, Main: "study", Secondary: "daily",
 	}))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if v := sp.Msg.Life; v.DecisionNo != 2 || v.PursuitMain != "trade" || v.PursuitSecondary != "faith" || len(v.Figures) == 0 {
+	if v := sp.Msg.Life; v.DecisionNo != 2 || v.PursuitMain != "study" || v.PursuitSecondary != "daily" || len(v.Figures) == 0 {
 		t.Fatalf("Pursuit change was not recorded: %+v", v)
 	}
 	before, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: lifeID}))

@@ -303,7 +303,7 @@ func entryPB(e engine.Entry) *pb.Entry {
 func yearPB(y engine.Year) *pb.Year {
 	out := &pb.Year{
 		Year: int32(y.Year), Age: int32(y.Age), Died: y.Died, Stats: statsPB(y.Stats),
-		Skills: skillsPB(y.Skills), Figures: figuresPB(y.Figures),
+		Skills: skillsPB(y.Skills), Figures: figuresPB(y.Figures), OpenPursuits: y.Open,
 	}
 	for _, e := range y.Entries {
 		out.Entries = append(out.Entries, entryPB(e))

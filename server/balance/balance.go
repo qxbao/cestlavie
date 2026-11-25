@@ -1,0 +1,208 @@
+// Package balance runs bulk simulations of Lives to check that the proof paths are balanced
+// (design: Life, "balanced by bulk simulation"). It drives the engine through its public API
+// only: the Pursuit is forced, every decision card is answered at random.
+//
+// The package is not internal so that tools/balancesim (a separate module) can use it.
+package balance
+
+import (
+	"math"
+	"math/rand/v2"
+	"runtime"
+	"slices"
+	"strings"
+	"sync"
+
+	"cestlavie/server/content"
+	"cestlavie/server/internal/engine"
+)
+
+// Config selects what to simulate.
+type Config struct {
+	Pursuit string // main Pursuit forced from the first year it is available
+	Lives   int
+	Seed    uint64 // Life i uses seed Seed+i; Birth year and Territory are drawn
+	Workers int    // 0 = one per CPU
+}
+
+// Dist summarises the distribution of one Legacy axis over the simulated Lives.
+type Dist struct {
+	Median, Mean, P10, P90 float64
+	Std                    float64 // standard deviation
+}
+
+// Spread is the standard deviation: unlike the P10–P90 width it also sees the tails, where a
+// dark path's jackpots and ruins live.
+func (d Dist) Spread() float64 { return d.Std }
+
+// MinYearsOnPath is how long a Life must walk the path to be counted in the distributions.
+// One year: every Life that entered the path counts, including those it killed early, so a
+// deadly path cannot look balanced by dropping its dead (survivorship bias).
+const MinYearsOnPath = 1
+
+// Composite is the key of the unweighted mean of the six Legacy axes in Report.Axes.
+const Composite = "composite"
+
+// AxisNames lists the Legacy axes in display order, then the composite.
+var AxisNames = []string{"wealth", "power", "longevity", "happiness", "lineage", "historical_mark", Composite}
+
+// ArrestPrefix marks the ids of arrest cards: their choices are the arrest continuations.
+const ArrestPrefix = "arrest"
+
+// Report is the result of simulating Config.Lives Lives of one Pursuit.
+type Report struct {
+	Pursuit string
+	Lives   int
+	// Started is the number of Lives that spent at least MinYearsOnPath years on the path.
+	// Lives that died before the path opened (childhood) never chose it and are left out.
+	Started int
+	Axes    map[string]Dist
+	// YearsPerCard is the average number of years (from age 5) lived per decision card.
+	YearsPerCard float64
+	// ChildhoodCards is the average number of cards per Life at ages 5–13.
+	ChildhoodCards float64
+	// NeverCaught is the share of Lives that never reached an arrest card.
+	NeverCaught float64
+	// Continuations counts the choices taken on arrest cards ("<card>/<choice>").
+	Continuations map[string]int
+}
+
+type life struct {
+	axes         [7]float64
+	cards, years int
+	childCards   int
+	arrested     bool
+	onPath       int // years lived with the forced Pursuit as the main one
+	conts        []string
+}
+
+// Simulate runs the Lives of one Pursuit and summarises them.
+func Simulate(c *content.Bundle, cfg Config) (Report, error) {
+	res := make([]life, cfg.Lives)
+	errs := make([]error, cfg.Lives)
+	workers := cfg.Workers
+	if workers <= 0 {
+		workers = runtime.NumCPU()
+	}
+	var wg sync.WaitGroup
+	for w := range workers {
+		wg.Go(func() {
+			for i := w; i < cfg.Lives; i += workers {
+				res[i], errs[i] = runLife(c, cfg.Pursuit, cfg.Seed+uint64(i))
+			}
+		})
+	}
+	wg.Wait()
+	for _, err := range errs {
+		if err != nil {
+			return Report{}, err
+		}
+	}
+	return summarise(cfg, res), nil
+}
+
+func runLife(c *content.Bundle, target string, seed uint64) (life, error) {
+	var out life
+	l, err := engine.Start(c, seed, engine.Birth{})
+	if err != nil {
+		return out, err
+	}
+	pick := rand.New(rand.NewPCG(seed, 0x6a09e667f3bcc909))
+	def := c.DefaultPursuit().ID
+	for l.Status() != engine.Dead {
+		if l.Status() == engine.Deciding {
+			d := l.Pending()
+			if age := l.Age(); age >= 5 {
+				out.cards++
+				if age <= 13 {
+					out.childCards++
+				}
+			}
+			if strings.HasPrefix(d.EventID, ArrestPrefix) {
+				out.arrested = true
+			}
+			ch := d.Choices[pick.IntN(len(d.Choices))].ID
+			if _, err := l.Choose(ch); err != nil {
+				return out, err
+			}
+			if strings.HasPrefix(d.EventID, ArrestPrefix) {
+				out.conts = append(out.conts, d.EventID+"/"+ch)
+			}
+			continue
+		}
+		main := def
+		for _, p := range l.Pursuits() {
+			if p.ID == target && p.Available {
+				main = target
+				out.onPath++
+			}
+		}
+		// Steps the current year and applies the Pursuit from the next one.
+		at := l.Year()
+		// An error after the year ran (the Pursuit closed with the new year) is harmless.
+		if err := l.SetPursuit(at, main, ""); err != nil && l.Year() == at && l.Status() == engine.Running {
+			return out, err
+		}
+	}
+	out.years = max(0, l.Age()-5)
+	lg := l.Legacy()
+	a := [6]float64{
+		float64(lg.Wealth), float64(lg.Power), float64(lg.Longevity),
+		float64(lg.Happiness), float64(lg.Lineage), float64(lg.HistoricalMark),
+	}
+	var sum float64
+	for i, v := range a {
+		out.axes[i] = v
+		sum += v
+	}
+	out.axes[6] = sum / 6
+	return out, nil
+}
+
+func summarise(cfg Config, res []life) Report {
+	r := Report{Pursuit: cfg.Pursuit, Lives: len(res), Axes: map[string]Dist{}, Continuations: map[string]int{}}
+	var cards, years, child, caught int
+	for _, l := range res {
+		cards += l.cards
+		years += l.years
+		child += l.childCards
+		if l.arrested {
+			caught++
+		}
+		for _, k := range l.conts {
+			r.Continuations[k]++
+		}
+	}
+	if cards > 0 {
+		r.YearsPerCard = float64(years) / float64(cards)
+	}
+	r.ChildhoodCards = float64(child) / float64(len(res))
+	r.NeverCaught = 1 - float64(caught)/float64(len(res))
+	var started []life
+	for _, l := range res {
+		if l.onPath >= MinYearsOnPath {
+			started = append(started, l)
+		}
+	}
+	r.Started = len(started)
+	if len(started) == 0 {
+		return r // no Life reached the path: no distribution to report
+	}
+	for i, name := range AxisNames {
+		vals := make([]float64, len(started))
+		var sum float64
+		for j, l := range started {
+			vals[j] = l.axes[i]
+			sum += l.axes[i]
+		}
+		mean := sum / float64(len(vals))
+		var sq float64
+		for _, v := range vals {
+			sq += (v - mean) * (v - mean)
+		}
+		slices.Sort(vals)
+		q := func(p float64) float64 { return vals[min(len(vals)-1, int(p*float64(len(vals))))] }
+		r.Axes[name] = Dist{Median: q(0.5), Mean: mean, P10: q(0.1), P90: q(0.9), Std: math.Sqrt(sq / float64(len(vals)))}
+	}
+	return r
+}

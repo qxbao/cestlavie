@@ -20,7 +20,8 @@ Set `DATABASE_URL` if Postgres is not on the default `localhost:5432`.
 
 ```sh
 make check        # fast (≤ 60s, fails above 120s): lint + Go/web tests + content linter
-make check-slow   # Postgres integration (testcontainers, needs Docker)
+make check-slow   # Postgres integration (testcontainers, needs Docker) + the proof-path balance run (~20 s)
+make balancesim   # Legacy distributions of the six proof paths, 10k Lives each
 make gen          # regenerate code from proto/SQL
 make world-data   # download the raw sources (not committed) and rebuild content/world/
 ```
@@ -29,4 +30,4 @@ Test-writing rules: see [`AGENTS.md`](AGENTS.md) and [ADR 0004](docs/adr/0004-se
 
 ## Layout
 
-`server/` (engine, content, rpc, store) · `web/` · `proto/` · `content/` (YAML + schema; `content/world/` holds the generated Territory–year tables) · `tools/` (contentlint, worlddata). Data sources and licenses: [`docs/data-sources.md`](docs/data-sources.md).
+`server/` (engine, content, rpc, store) · `web/` · `proto/` · `content/` (YAML + schema; `content/world/` holds the generated Territory–year tables) · `tools/` (contentlint, balancesim, worlddata). Data sources and licenses: [`docs/data-sources.md`](docs/data-sources.md).

@@ -57,20 +57,25 @@ function FeedLine({ item }: { item: FeedItem }) {
       <span className="w-12 shrink-0 text-right text-stone-500">{year.year}</span>
       <span>
         <span className="mr-2 text-stone-500">({year.age} tuổi)</span>
-        {year.entries.map((e) => e.text).join(" ")}
+        {year.entries.map((e, i) => (
+          <span key={i}>
+            {e.text}{" "}
+            {e.explanation && <span className="block text-sm text-stone-400">{e.explanation}</span>}
+          </span>
+        ))}
         {year.decision && <span className="text-amber-300">{year.decision.title}…</span>}
       </span>
     </li>
   );
 }
 
-/** Main and secondary Pursuit. Usable while the clock runs: the server re-simulates from here. */
+/** Main and secondary Pursuit. Usable while the clock runs: the server re-simulates from here.
+ *  `open` holds the Pursuits that can be taken in the displayed year (age, era, Territory). */
 function PursuitPicker({
-  life, age, busy, onChange,
-}: { life: LifeView; age: number; busy: boolean; onChange: (main: string, secondary: string) => void }) {
+  life, open, busy, onChange,
+}: { life: LifeView; open: string[]; busy: boolean; onChange: (main: string, secondary: string) => void }) {
   const usable = (id: string) => {
-    const p = (life.pursuits ?? []).find((x) => x.id === id);
-    return !!p && p.available && age >= (p.minAge ?? 0) && age <= (p.maxAge ?? 200);
+    return open.includes(id);
   };
   const select = (name: string, value: string, withNone: boolean, set: (v: string) => void) => (
     <label className="flex items-center justify-between gap-2 text-sm">
@@ -243,7 +248,7 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
           <li ref={endRef} />
         </ol>
         <aside className="w-full shrink-0 space-y-4 overflow-y-auto md:w-72">
-          <PursuitPicker life={life} age={age} busy={run.pursuitBusy} onChange={run.setPursuit} />
+          <PursuitPicker life={life} open={now?.openPursuits ?? []} busy={run.pursuitBusy} onChange={run.setPursuit} />
           <SkillBars skills={now?.skills ?? life.skills ?? {}} />
           <FigureList roster={run.roster} year={year} />
         </aside>

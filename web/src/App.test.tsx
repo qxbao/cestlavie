@@ -19,7 +19,9 @@ const view = (decisionNo: number, year: number, age: number, extra: object = {})
   lifeId: "L1", birthYear: 1900, year, age, stats, status: 1, decisionNo, contentVersion: "v",
   skills, pursuitMain: "daily", pursuitSecondary: "", pursuits, figures: [mother], deeds: [], ...extra,
 });
-const y = (year: number, extra: object = {}) => ({ year, age: year - 1900, entries: [], stats, skills, figures: [], ...extra });
+const y = (year: number, extra: object = {}) => ({
+  year, age: year - 1900, entries: [], stats, skills, figures: [], openPursuits: ["daily", "trade"], ...extra,
+});
 const card = {
   eventId: "d", title: "Ngã rẽ", text: "Chọn đi.",
   choices: [{ id: "a", label: "Đi học", risk: "high" }],
@@ -33,7 +35,11 @@ const fake = {
     return fake.step === 0
       ? {
           life: view(0, 1902, 2),
-          years: [y(1900, { entries: [{ text: "Bạn chào đời." }], figures: [mother] }), y(1901), y(1902, { decision: card })],
+          years: [
+            y(1900, { entries: [{ text: "Bạn chào đời." }], figures: [mother], openPursuits: ["daily"] }),
+            y(1901, { entries: [{ text: "Bạn nhặt được tiền.", explanation: "Vì vận may." }] }),
+            y(1902, { decision: card }),
+          ],
         }
       : {
           life: view(1, 1903, 3, { status: 2, legacy }),
@@ -61,15 +67,19 @@ test("the clock runs at 15 s per year, the Pursuit changes while it runs, a card
   );
   fireEvent.click(screen.getByText("Bắt đầu Kiếp"));
 
-  // The clock is running (no card yet): the roster shows and the Pursuit can be changed now.
+  // The clock is running (no card yet): the roster shows. The picker follows the displayed year:
+  // trade is closed in 1900, and the explanation of an automatic outcome shows in the feed.
   expect(await screen.findByText("Bạn chào đời.")).toBeTruthy();
   expect(screen.getByText("Lan")).toBeTruthy();
   expect(screen.queryByRole("region", { name: "Thẻ quyết định" })).toBeNull();
+  expect((screen.getAllByRole("option", { name: "Buôn bán" })[0] as HTMLOptionElement).disabled).toBe(true);
+  expect(await screen.findByText("Vì vận may.")).toBeTruthy();
+  expect((screen.getAllByRole("option", { name: "Buôn bán" })[0] as HTMLOptionElement).disabled).toBe(false);
   fireEvent.change(screen.getByLabelText("Chính"), { target: { value: "trade" } });
 
   // The clock runs to the decision card and stops: the card shows with its risk label.
   expect(await screen.findByRole("region", { name: "Thẻ quyết định" })).toBeTruthy();
-  expect(fake.pursuitCalls).toEqual([expect.objectContaining({ main: "trade", atYear: 1900 })]);
+  expect(fake.pursuitCalls).toEqual([expect.objectContaining({ main: "trade", atYear: 1901 })]);
   expect(screen.getByText("Rủi ro cao")).toBeTruthy();
   expect(screen.queryByText("Kiếp đã kết thúc")).toBeNull();
 
