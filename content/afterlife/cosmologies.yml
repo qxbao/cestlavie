@@ -1,13 +1,31 @@
 # yaml-language-server: $schema=../schema/afterlife.schema.json
-# SAMPLE Cosmology: just enough to exercise the Afterlife systems. The real Cosmologies are phase 4b.
+# Underworld – Six Paths (phase 4b): Buddhism, Vietnamese/Chinese folk religion and ancestor worship, Hinduism.
+# Source note: docs/game-design.md (Realms of the first Cosmologies); the Ten Courts of Yama, the six paths of
+# rebirth, the eighteen hells, the Naihe Bridge and Meng Po's soup follow the common East Asian tradition.
 cosmologies:
   - id: underworld
     name: Âm phủ – Lục đạo
     stats:
       - { id: essence, name: Hồn lực, start: 70 }
       - { id: merit, name: Công đức, start: 30 }
+      - { id: karma, name: Nghiệp, start: 40 }
+      - { id: depth, name: Tầng ngục, start: 0 }
     # When Hồn lực falls to 0 the Soul dies a second time.
     vital: essence
+    # The depth stat mirrors the level of the Realm: 1–18 in the Hell, 0 elsewhere.
+    depth_stat: depth
     second_death_text: Hồn bạn vỡ thành muôn mảnh. Cửa luân hồi cuốn bạn đi trước khi bạn kịp hiểu chuyện gì đã xảy ra.
-    gate_text: Cửa luân hồi mở ra trước mặt bạn.
+    gate_text: Cửa luân hồi mở ra trước mặt bạn, và bên cầu Nại Hà có người đang múc canh.
     second_death_imprint: shattered
+    # Meng Po's soup at a chosen Rebirth Gate: drinking wipes the past-life memory, refusing keeps it at a cost.
+    potion:
+      title: Canh Mạnh Bà
+      text: Bên cầu Nại Hà, bà lão Mạnh Bà múc một bát canh nghi ngút khói và đưa cho bạn. Ai uống cạn bát canh này sẽ quên hết chuyện kiếp trước. Cửa luân hồi đang chờ bạn bên kia cầu.
+      drink:
+        label: Uống canh, quên hết
+        text: Bạn uống cạn bát canh. Vị đắng đọng lại nơi cuống họng, rồi những gương mặt quen thuộc nhạt dần như sương. Bạn bước qua cầu nhẹ nhõm và trống rỗng.
+      refuse:
+        label: Từ chối, giữ lại ký ức
+        text: Bạn đẩy bát canh ra. Mạnh Bà lắc đầu nhưng không giữ bạn lại. Bạn qua cầu với những gương mặt cũ còn nguyên trong đầu, và mỗi bước chân đều nặng trĩu.
+        imprint: unquenched_memory
+        memory: 25

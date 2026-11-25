@@ -1,0 +1,80 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# SAMPLE Realms of the sample Cosmology. `growth` changes Cosmology stats every year; `to` moves the Soul to
+# another Realm of the same Cosmology; `gate` opens the Rebirth Gate. A Gate always offers the options
+# without `when`, plus the ones whose `when` holds (the "better" ones), at most three.
+realms:
+  - id: blessed
+    cosmology: underworld
+    name: Cõi Phúc
+    text: Ánh sáng dịu dàng bao quanh bạn. Những người đi trước mỉm cười chào đón bạn đến cõi phúc.
+    imprint: blessing
+    pursuits:
+      - { id: blessed_rest, name: Nghỉ dưới bóng cây, default: true, growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
+      - { id: blessed_teach, name: Giảng đạo cho người mới đến, growth: { merit: 3, essence: -1, memory: 1 }, meets: [{ role: patron, chance: 0.1 }] }
+      - { id: blessed_descend, name: Xuống cõi âm, to: shadow }
+      - { id: blessed_gate, name: Đến Cửa luân hồi, gate: true }
+    gate_options:
+      - id: scholar_house
+        label: Một gia đình khoa bảng ở Bắc Kỳ cuối thế kỷ XIX
+        cost_text: Cái giá là một lời thề phải giữ, nặng như xiềng xích.
+        when: soul.merit >= 60
+        years: [1870, 1899]
+        territories: [vietnam_north]
+        imprint: oath
+      - id: fishing_village
+        label: Một làng chài ở Nam Kỳ trong thời loạn
+        cost_text: Cái giá là một khởi đầu nghèo khó.
+        years: [1850, 1899]
+        territories: [vietnam_south]
+        start: { wealth: -8 }
+      - id: american_city
+        label: Một thành phố lớn ở Mỹ vào khoảng năm 2040
+        cost_text: Cái giá là rời xa mọi người thân quen của kiếp trước.
+        years: [2030, 2050]
+        territories: [usa]
+        start: { relations: -10 }
+  - id: shadow
+    cosmology: underworld
+    name: Cõi Âm
+    text: Sương mù phủ kín mọi lối đi. Bạn đứng giữa cõi âm, nơi những hồn người đi lại như những cái bóng.
+    pursuits:
+      - { id: shadow_wander, name: Lang thang trong sương, default: true, growth: { merit: 1 }, meets: [{ role: friend, chance: 0.1 }, { role: enemy, chance: 0.05 }] }
+      - { id: shadow_ascend, name: Tìm đường lên cõi phúc, when: soul.merit >= 50, to: blessed }
+      - { id: shadow_descend, name: Dấn thân xuống cõi khổ, to: torment }
+      - { id: shadow_gate, name: Đến Cửa luân hồi, gate: true }
+    gate_options:
+      - id: industrial_town
+        label: Một thị trấn công nghiệp ở Anh đầu thế kỷ XX
+        cost_text: Cái giá là một tuổi thơ lam lũ.
+        years: [1900, 1930]
+        territories: [uk]
+        start: { health: -5, wealth: -5 }
+      - id: delta_family
+        label: Một gia đình nông dân ở đồng bằng Nam Kỳ
+        cost_text: Cái giá là một khởi đầu không có chút của cải nào.
+        years: [1900, 1950]
+        territories: [vietnam_south]
+        start: { wealth: -5 }
+  - id: torment
+    cosmology: underworld
+    name: Cõi Khổ
+    text: Nơi đây nóng bức và tối tăm. Mỗi ngày trôi qua đều rút cạn sức lực của bạn.
+    imprint: scar
+    depth: 1
+    pursuits:
+      - { id: torment_endure, name: Cắn răng chịu đựng, default: true, growth: { essence: -3, merit: 2 } }
+      - { id: torment_flee, name: Trốn về cõi âm, when: soul.essence >= 20, to: shadow }
+      - { id: torment_gate, name: Đến Cửa luân hồi, gate: true }
+    gate_options:
+      - id: harsh_countryside
+        label: Một vùng quê nghèo khó ở Trung Hoa cuối thế kỷ XIX
+        cost_text: Cái giá là một thân thể ốm yếu và nhiều năm đói khổ.
+        years: [1850, 1899]
+        territories: [china]
+        start: { health: -10, wealth: -10 }
+      - id: war_refugee
+        label: Một gia đình chạy loạn ở miền Trung Việt Nam
+        cost_text: Cái giá là một tuổi thơ chẳng có nơi nào yên ổn.
+        years: [1940, 1954]
+        territories: [vietnam_north_central]
+        start: { happiness: -10 }

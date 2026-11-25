@@ -1118,8 +1118,8 @@ export type LifeView = Message<"cestlavie.v1.LifeView"> & {
   legacy?: Legacy | undefined;
 
   /**
-   * Where the Soul is: "life" | "judgment" | "afterlife" | "gate" | "imprint" | "dissolved" | "abiding". In
-   * "judgment", "gate" and "imprint" the clock stops on `pending`; answer it with Choose. In
+   * Where the Soul is: "life" | "judgment" | "afterlife" | "gate" | "potion" | "imprint" | "dissolved" | "abiding". In
+   * "judgment", "gate", "potion" and "imprint" the clock stops on `pending`; answer it with Choose. In
    * "afterlife" the years of Advance carry realm_stats and pursuits are the Realm's.
    *
    * @generated from field: string stage = 22;
@@ -1127,7 +1127,7 @@ export type LifeView = Message<"cestlavie.v1.LifeView"> & {
   stage: string;
 
   /**
-   * the scene to answer in the judgment, gate and imprint stages
+   * the scene to answer in the judgment, gate, potion and imprint stages
    *
    * @generated from field: cestlavie.v1.Decision pending = 23;
    */

@@ -1,27 +1,98 @@
 # yaml-language-server: $schema=../schema/afterlife.schema.json
-# SAMPLE Judgment rules of the Faiths. Rules read the neutral Deed log and Devotion (ADR 0002); the first
-# rule that holds decides the Realm and the last one has no condition. A Life recorded as "no religion"
-# is judged as folk religion. Only a confirmed deliberate atheism leads to Dissolution, not these rules.
+# Judgment rules of the Underworld – Six Paths (phase 4b). Rules read the neutral Deed log and Devotion
+# (ADR 0002); the first rule that holds decides the Realm and the last one has no condition. A Life recorded
+# as "no religion" is judged as folk religion. Only a confirmed deliberate atheism leads to Dissolution.
+# Source note: docs/game-design.md (Realms of the first Cosmologies). The Faiths of other Cosmologies are
+# judged here until their own Cosmology is written (phase 4c).
+#
+# Dark Lives are not punished by design: the violent go to the Asura realm, where they fare as well as anyone,
+# and a hell is never final (every level can be climbed back out of).
 judgment:
+  # Buddhism reads the Deeds as karma; the Pure Land is its own exit from the Cycle.
   - cosmology: underworld
-    faiths: [buddhist, hindu]
+    faiths: [buddhist]
     rules:
-      - when: "deeds.theft + deeds.violence + deeds.fraud + deeds.bribery >= 4"
-        realm: torment
-        text: Nghiệp nặng nề kéo bạn xuống. Những việc bạn đã làm không thể che giấu trước cán cân nghiệp.
-      - when: "devotion >= 55 && deeds.charity + deeds.service + deeds.devotion >= 2"
-        realm: blessed
-        text: Nghiệp lành của bạn nhẹ như hoa, và đức tin vững vàng nâng bạn lên cõi phúc.
-      - realm: shadow
-        text: Cán cân nghiệp của bạn dừng ở giữa. Bạn bước vào cõi âm, nơi mọi thứ còn chờ bạn quyết định.
+      - when: "age < 16"
+        realm: wrongly_dead
+        text: Bạn ra đi khi còn quá trẻ. Mười điện không đọc tội mà đọc nỗi oan, và bạn được đưa vào Uổng tử thành.
+      - when: "deeds.violence >= 3 && deeds.violence >= deeds.charity + deeds.service"
+        realm: asura
+        text: Cán cân nghiệp nghiêng về phía gươm giáo. Bạn không bị xét xử mà bị tiếng trống chiến kéo đi, về cõi A-tu-la.
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 9 && devotion < 60"
+        realm: hell_7
+        text: Nghiệp nặng như núi kéo bạn xuống thật sâu. Bạn tỉnh dậy trước một dãy núi dao trong địa ngục.
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 5 && devotion < 60"
+        realm: hell_1
+        text: Gương nghiệp soi rõ từng việc bạn đã làm. Bạn nhận án và được dẫn xuống địa ngục tầng đầu tiên.
+      - when: "deeds.theft + deeds.bribery >= 3 && devotion < 50"
+        realm: hungry_ghosts
+        text: Lòng tham chưa hề nguôi theo bạn qua cửa tử. Bạn rơi vào cõi ngạ quỷ, nơi cái bụng to và cổ họng nhỏ như sợi chỉ.
+      - when: "devotion >= 90 && deeds.charity + deeds.devotion + deeds.service >= 5"
+        realm: pure_land
+        text: Nghiệp lành của bạn nhẹ như hoa sen. Ánh sáng từ phương Tây dẫn bạn về Tịnh độ, nơi không còn khổ não.
+      - when: "devotion >= 60 && deeds.charity + deeds.devotion + deeds.service >= 3"
+        realm: heaven
+        text: Công đức và đức tin của bạn được ghi nhận rõ ràng. Mười điện tiễn bạn lên thiên đình.
+      - when: "age < 30 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud == 0"
+        realm: wrongly_dead
+        text: Bạn ra đi sớm mà không mắc tội nào. Mười điện thấy có điều oan ức và đưa bạn vào Uổng tử thành.
+      - realm: ten_courts
+        text: Cán cân nghiệp của bạn dừng ở giữa. Bạn đứng trước Mười điện Diêm Vương và chờ tới phiên xử.
+  # Hinduism reads the Deeds as karma too, but has no Pure Land: the devout rise to the heavens (svarga),
+  # and the rites of the living open the way to the ancestors (pitrloka).
+  - cosmology: underworld
+    faiths: [hindu]
+    rules:
+      - when: "age < 16"
+        realm: wrongly_dead
+        text: Bạn ra đi khi còn quá trẻ. Mười điện không đọc tội mà đọc nỗi oan, và bạn được đưa vào Uổng tử thành.
+      - when: "deeds.violence >= 3 && deeds.violence >= deeds.charity + deeds.service"
+        realm: asura
+        text: Cán cân nghiệp nghiêng về phía gươm giáo. Bạn không bị xét xử mà bị tiếng trống chiến kéo đi, về cõi A-tu-la.
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 9 && devotion < 60"
+        realm: hell_7
+        text: Nghiệp nặng như núi kéo bạn xuống thật sâu. Bạn tỉnh dậy trước một dãy núi dao trong địa ngục.
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 5 && devotion < 60"
+        realm: hell_1
+        text: Gương nghiệp soi rõ từng việc bạn đã làm. Bạn nhận án và được dẫn xuống địa ngục tầng đầu tiên.
+      - when: "deeds.theft + deeds.bribery >= 3 && devotion < 50"
+        realm: hungry_ghosts
+        text: Lòng tham chưa hề nguôi theo bạn qua cửa tử. Bạn rơi vào cõi ngạ quỷ, nơi cái bụng to và cổ họng nhỏ như sợi chỉ.
+      - when: "devotion >= 60 && deeds.charity + deeds.devotion + deeds.service >= 3"
+        realm: heaven
+        text: Công đức và lòng sùng kính của bạn được ghi nhận rõ ràng. Mười điện tiễn bạn lên cõi trời.
+      - when: "devotion >= 40"
+        realm: ancestors
+        text: Những nghi lễ của người sống đã mở đường cho bạn. Bạn bước vào cõi tổ tiên, nơi các hồn quen ngồi bên nhau.
+      - when: "age < 30 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud == 0"
+        realm: wrongly_dead
+        text: Bạn ra đi sớm mà không mắc tội nào. Mười điện thấy có điều oan ức và đưa bạn vào Uổng tử thành.
+      - realm: ten_courts
+        text: Cán cân nghiệp của bạn dừng ở giữa. Bạn đứng trước Mười điện Diêm Vương và chờ tới phiên xử.
+  # Folk religion and ancestor worship, and the Faiths with no Cosmology of their own yet.
   - cosmology: underworld
     faiths: [folk, christian, muslim, jewish, other]
     rules:
-      - when: "deeds.violence + deeds.fraud >= 3"
-        realm: torment
-        text: Những điều bạn đã làm với người khác quay lại đòi nợ, và bạn chịu khổ ở nơi tối tăm nhất.
+      - when: "age < 16"
+        realm: wrongly_dead
+        text: Bạn ra đi khi còn quá trẻ. Người xưa tin rằng những hồn non được đưa vào Uổng tử thành, nơi có người trông nom.
+      - when: "deeds.violence >= 3 && deeds.violence >= deeds.charity + deeds.service"
+        realm: asura
+        text: Bạn chẳng chịu cúi đầu trước ai. Tiếng trống chiến vang lên, và bạn đi theo nó vào cõi A-tu-la.
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 6 && devotion < 50"
+        realm: hell_1
+        text: Những điều bạn đã làm với người khác quay lại đòi nợ. Bạn bị dẫn xuống địa ngục, bắt đầu từ tầng đầu tiên.
+      - when: "deeds.theft + deeds.bribery >= 3 && devotion < 35"
+        realm: hungry_ghosts
+        text: Không ai lập bàn thờ cho bạn, và lòng tham vẫn còn nguyên. Bạn thành một hồn đói lang thang.
+      - when: "devotion >= 70 && deeds.charity + deeds.devotion + deeds.service >= 4"
+        realm: heaven
+        text: Dân làng nhớ ơn bạn, hương khói không dứt. Bạn được rước lên thiên đình.
       - when: "devotion >= 40"
-        realm: blessed
-        text: Lòng tin bền bỉ của bạn được ghi nhận, và bạn được đón vào cõi phúc.
-      - realm: shadow
-        text: Bạn không quá tốt cũng không quá xấu, và bạn bước vào cõi âm.
+        realm: ancestors
+        text: Con cháu vẫn thắp hương gọi tên bạn. Bạn về cõi tổ tiên, nơi những người đi trước đã chờ sẵn.
+      - when: "age < 30 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud == 0"
+        realm: wrongly_dead
+        text: Bạn đi quá sớm mà không mắc nợ ai. Người ta nói bạn chết oan, và bạn được đưa vào Uổng tử thành.
+      - realm: ten_courts
+        text: Bạn không quá tốt cũng không quá xấu. Bạn đứng trước Mười điện Diêm Vương và chờ tới phiên xử.

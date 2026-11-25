@@ -4,8 +4,8 @@ import { STAGE, type RealmPart } from "./types";
 const G = STAGE.ground;
 const ground = `M0 ${G}h320v24h-320Z`;
 
-/** Realm backdrops by Realm id (sample, phase 4a and 4c Realms). Each names its palette. */
-export const realms: Record<string, RealmPart> = {
+/** The three backdrops the Realms share (phase 4a). Each names its palette. */
+const backdrops: Record<"blessed" | "shadow" | "torment", RealmPart> = {
   // The Heavenly Court: gold-jade clouds, steps and a pavilion with upswept roofs.
   blessed: {
     palette: "blessed",
@@ -39,4 +39,17 @@ export const realms: Record<string, RealmPart> = {
     ],
     tier: { depth: 2, d: spikes([[0, 40, 12], [60, 40, 12], [120, 40, 12], [180, 40, 12], [240, 40, 12]]) },
   },
+};
+
+const { blessed, shadow, torment } = backdrops;
+const hells = Object.fromEntries(Array.from({ length: 18 }, (_, i) => [`hell_${i + 1}`, torment]));
+
+/** Realm backdrops by Realm id: the Underworld – Six Paths Realms (phase 4b) share the three backdrops until
+ *  they get hand-drawn art of their own: the Ten Courts and the places of the dead in grey-blue, the eighteen
+ *  hells, the hungry-ghost and Asura realms in red-black, Heaven, the ancestors and the Pure Land in gold-jade. */
+export const realms: Record<string, RealmPart> = {
+  blessed, shadow, torment,
+  ten_courts: shadow, homeward_terrace: shadow, wrongly_dead: shadow, animal: shadow,
+  hungry_ghosts: torment, asura: torment, ...hells,
+  heaven: blessed, ancestors: blessed, pure_land: blessed,
 };

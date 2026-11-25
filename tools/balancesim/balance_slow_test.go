@@ -102,3 +102,40 @@ func TestProofPathsAreBalanced(t *testing.T) {
 		t.Errorf("the balance run took %v, want under 60s", d)
 	}
 }
+
+// Bulk simulation of whole cycles (phase 4b): every Realm of the Underworld – Six Paths can be reached
+// (Judgment sends Souls there, or a Soul seeking it gets there), every Role ladder can be climbed to its top,
+// and an Afterlife journey is comparable to a Life in length and in decision cards.
+func TestAfterlifeIsReachableAndComparableToALife(t *testing.T) {
+	c, err := content.Load(os.DirFS("../../content"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	r, err := balance.AfterlifeSimulate(c, balance.AfterlifeConfig{Souls: 6000, Seed: 1})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var sb strings.Builder
+	PrintAfterlife(&sb, r)
+	t.Log("\n" + sb.String())
+
+	for _, realm := range c.Afterlife.Realms {
+		if tg := r.Targets[realm.ID]; r.Judged[realm.ID] == 0 && tg.Reached == 0 {
+			t.Errorf("Realm %s is never reached: Judgment does not send Souls there and %d seeking Souls failed", realm.ID, tg.Tried)
+		}
+	}
+	for _, role := range c.Afterlife.Roles {
+		if l := r.Ladders[role.ID]; l.Entered == 0 || l.Top == 0 {
+			t.Errorf("the ladder of %s is not climbed to the top: %d Souls entered, %d reached it", role.ID, l.Entered, l.Top)
+		}
+	}
+	if r.Journeys < 500 {
+		t.Fatalf("only %d natural Afterlife journeys were measured", r.Journeys)
+	}
+	if ratio := r.AfterYears / r.LifeYears; ratio < 0.65 || ratio > 1.35 {
+		t.Errorf("an Afterlife lasts %.0f years against %.0f of a Life (%.2f×), want within 0.65–1.35×", r.AfterYears, r.LifeYears, ratio)
+	}
+	if ratio := r.AfterCards / r.LifeCards; ratio < 0.65 || ratio > 1.35 {
+		t.Errorf("an Afterlife holds %.0f decision cards against %.0f of a Life (%.2f×), want within 0.65–1.35×", r.AfterCards, r.LifeCards, ratio)
+	}
+}

@@ -342,7 +342,7 @@ func spPick(p *engine.Decision) string {
 
 func spPlaySoul(t *testing.T) spSoulRun {
 	t.Helper()
-	c := spLoad(t, spContent)
+	c := loadSandbox(t)
 	s, err := engine.StartSoul(c, 5, engine.Birth{Year: 1900, Territory: "uk"})
 	if err != nil {
 		t.Fatal(err)
@@ -454,7 +454,7 @@ func spTokenSets(scenes []map[string]any) []map[string]bool {
 }
 
 func TestSceneDescriptorProbe(t *testing.T) {
-	c := spLoad(t, spContent)
+	c := loadSandbox(t)
 
 	t.Run("Life year in each of the 9 Territories", func(t *testing.T) {
 		if got := len(c.World.Territories); got != len(spTerritories) {

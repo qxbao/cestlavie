@@ -272,7 +272,8 @@ func walk(r *report, file, path string, a, b *yaml.Node, inText bool, c *card) {
 var (
 	placeholder = regexp.MustCompile(`\{[a-z_]+\}`)
 	// Old-style tone marks: the mark on the second vowel of a final oa/oe/uy (hoà, khoẻ, thuỷ).
-	oldTone = regexp.MustCompile(`(?i)(o[àáảãạ]|o[èéẻẽẹ]|u[ỳýỷỹỵ])(\s|$|[[:punct:]])`)
+	// "qu" is a consonant, so quỷ/quý are right in both styles: a u after q is never the first vowel.
+	oldTone = regexp.MustCompile(`(?i)(o[àáảãạ]|o[èéẻẽẹ]|(?:^|[^q])u[ỳýỷỹỵ])(\s|$|[[:punct:]])`)
 	// System words that must never reach a Vietnamese player.
 	english = regexp.MustCompile(`\b(Heat|Legacy|Pursuit|Soul|Life|Afterlife|Realm|Deed|Imprint|Renown|Power|Wealth|Devotion|Underworld|Faith|Judgment|Gate|draft|reviewed)\b`)
 	// Words that turn neutral narration into a verdict on the choice (ADR 0002: Faith judges, not the narrator).

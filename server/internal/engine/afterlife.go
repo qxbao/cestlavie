@@ -58,6 +58,7 @@ func startAfterlife(c *content.Bundle, seed uint64, realmID string, memory int, 
 	for _, s := range co.Stats {
 		a.stats[s.ID] = s.Start
 	}
+	a.syncDepth()
 	return a
 }
 
@@ -228,6 +229,14 @@ func (a *Afterlife) closeGate() {
 func (a *Afterlife) enter(realmID string) {
 	a.realm = a.c.Afterlife.Realm(realmID)
 	a.main, a.second = a.realm.DefaultPursuit().ID, ""
+	a.syncDepth()
+}
+
+// syncDepth makes the Cosmology's depth stat mirror the Depth of the current Realm.
+func (a *Afterlife) syncDepth() {
+	if a.cosmo.DepthStat != "" {
+		a.stats[a.cosmo.DepthStat] = a.realm.Depth
+	}
 }
 
 // step simulates exactly one year of the Afterlife.
@@ -262,7 +271,11 @@ func (a *Afterlife) step() Year {
 	switch {
 	case main.Abide: // Abiding on the throne: the Soul leaves the Cycle
 		a.status = Abiding
-		y.Entries = append(y.Entries, Entry{EventID: "abide", Title: a.role.Name, Text: a.role.Reign.AbideText})
+		title, text := a.realm.Name, a.realm.AbideText // leaving from a Realm (the Pure Land), not from a throne
+		if a.role != nil && a.role.Top(a.rank) {
+			title, text = a.role.Name, a.role.Reign.AbideText
+		}
+		y.Entries = append(y.Entries, Entry{EventID: "abide", Title: title, Text: text})
 		a.seal(&y)
 		return y
 	case main.To != "": // move to another Realm of the same Cosmology

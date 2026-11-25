@@ -1,0 +1,1024 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events of the Underworld – Six Paths (phase 4b): the eighteen hells, the hungry-ghost realm and the Asura realm.
+# Source note: docs/game-design.md (Realms of the first Cosmologies); East Asian tradition. Vivid but not gore-driven. All cards are draft.
+
+- id: hell_guard_speaks
+  status: draft
+  scene: [night, fire]
+  title: "Quỷ sai chịu nói chuyện"
+  text: "Một quỷ sai gác cổng ngồi xuống cạnh bạn, tựa vào tay đinh ba mà thở dài. Anh ta nói công việc canh một trong mười tám tầng địa ngục này nhàm chán hơn người ta tưởng, và đã lâu lắm không ai hỏi han gì anh."
+  realms: [hell_1, hell_2, hell_3, hell_4, hell_5, hell_6, hell_7, hell_8, hell_9, hell_10, hell_11, hell_12, hell_13, hell_14, hell_15, hell_16, hell_17, hell_18]
+  weight: 4
+  choices:
+    - id: chat
+      label: "Hỏi anh ta về những ngày làm việc"
+      outcomes:
+        - weight: 1
+          text: "Anh ta kể về những ca trực dài và về một hồn mà anh nhớ mãi. Cả hai im lặng một lúc lâu sau đó."
+          effects: { essence: 1, karma: -1 }
+    - id: ignore
+      label: "Ngồi xa ra, không nói gì"
+      outcomes:
+        - weight: 1
+          text: "Quỷ sai nhún vai rồi đi tuần tiếp. Bạn nghe tiếng đinh ba lê trên đá xa dần."
+          effects: { essence: -1 }
+
+- id: hell_small_light
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Đốm sáng nhỏ"
+  text: "Trong bóng tối, bạn thấy một đốm sáng nhỏ như đầu cây hương, lúc rõ lúc mờ. Có người kể rằng đó là ngọn đèn của một vị tăng đi qua, để lại cho những hồn nào còn muốn tìm đường."
+  realms: [hell_1, hell_2, hell_3, hell_4, hell_5, hell_6, hell_7, hell_8, hell_9, hell_10, hell_11, hell_12, hell_13, hell_14, hell_15, hell_16, hell_17, hell_18]
+  weight: 3
+  choices:
+    - id: follow
+      label: "Đi theo đốm sáng"
+      outcomes:
+        - weight: 1
+          text: "Đốm sáng dẫn bạn qua mấy dãy hành lang rồi tắt. Nhưng sau đó bạn thấy mình vững hơn."
+          effects: { merit: 2, essence: -1 }
+    - id: shield
+      label: "Che tay giữ cho nó đừng tắt"
+      outcomes:
+        - weight: 1
+          text: "Bạn khum tay quanh đốm sáng cho tới khi gió ngưng. Hơi ấm lan lên cánh tay bạn."
+          effects: { merit: 1, karma: -2 }
+
+- id: hell_companion
+  status: draft
+  scene: [night, fire]
+  title: "Người cùng cảnh"
+  text: "Bên cạnh bạn là một hồn vẫn còn đỏ mắt vì khóc, tay run run. Anh ta hỏi nhỏ liệu có ai từng ra khỏi nơi này không."
+  realms: [hell_1, hell_2, hell_3, hell_4, hell_5, hell_6, hell_7, hell_8, hell_9, hell_10, hell_11, hell_12, hell_13, hell_14, hell_15, hell_16, hell_17, hell_18]
+  weight: 4
+  choices:
+    - id: promise
+      label: "Nói rằng có, và kể cho anh nghe những điều bạn biết"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể về những hồn được giảm án, về lời nguyện của vị tăng đi qua. Anh ta lắng nghe, mắt sáng dần lên."
+          effects: { merit: 2, karma: -1 }
+    - id: honest
+      label: "Nói thật là bạn cũng không biết"
+      outcomes:
+        - weight: 1
+          text: "Anh ta gật đầu và ngồi sát lại bên bạn. Cả hai im lặng nhìn vào khoảng tối."
+          effects: { essence: 1 }
+
+- id: hell_memory_flood
+  status: draft
+  scene: [night]
+  title: "Ký ức tràn về"
+  text: "Không có gì để làm, bạn bắt đầu nhớ lại. Một ký ức thật xa thức dậy: một lời nói bạn đã thốt ra mà không nghĩ, và gương mặt người nghe."
+  realms: [hell_1, hell_2, hell_3, hell_4, hell_5, hell_6, hell_7, hell_8, hell_9, hell_10, hell_11, hell_12, hell_13, hell_14, hell_15, hell_16, hell_17, hell_18]
+  weight: 4
+  choices:
+    - id: face
+      label: "Nhìn thẳng vào ký ức ấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại với ký ức cho tới khi nó không còn đau như lúc đầu."
+          effects: { karma: -3, essence: -1, memory: 2 }
+    - id: push
+      label: "Đẩy nó đi bằng cách nghĩ chuyện khác"
+      outcomes:
+        - weight: 1
+          text: "Ký ức lùi lại nhưng vẫn đứng đó ở phía sau, im lặng như một người chờ."
+          effects: { essence: 1 }
+
+- id: hell_prayer_above
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Lời cầu nguyện từ phía trên"
+  text: "Một tiếng tụng kinh xa xăm lọt qua khe đá, nhẹ như hơi thở. Có ai đó trên dương gian đang cầu nguyện cho những người ở nơi tối tăm."
+  realms: [hell_1, hell_2, hell_3, hell_4, hell_5, hell_6, hell_7, hell_8, hell_9, hell_10, hell_11, hell_12, hell_13, hell_14, hell_15, hell_16, hell_17, hell_18]
+  weight: 4
+  choices:
+    - id: listen
+      label: "Lắng nghe tới khi dứt"
+      outcomes:
+        - weight: 1
+          text: "Mỗi câu kinh như một giọt nước mát nhỏ lên trán bạn. Bạn thấy sức lực quay về."
+          effects: { essence: 3, karma: -1 }
+    - id: join
+      label: "Lẩm nhẩm theo từng câu"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc theo từng chữ bạn nhớ được. Giọng của bạn lạc điệu, nhưng những hồn gần đó cũng cất tiếng theo."
+          effects: { merit: 2 }
+
+- id: hell_s_shadow
+  status: draft
+  scene: [night]
+  title: "Cái bóng của chính mình"
+  text: "Ở tầng này, cái bóng của mỗi hồn bắt đầu đi theo họ như một người bạn đồng hành, và nhắc lại từng điều họ đã làm. Cái bóng của bạn thì chỉ đứng đó và nhìn."
+  realms: [hell_1, hell_2, hell_3, hell_4, hell_5, hell_6]
+  weight: 4
+  choices:
+    - id: speak
+      label: "Nói chuyện với cái bóng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói, và bóng nghe, rồi gật đầu. Có thứ gì đó hòa giải trong lặng lẽ."
+          effects: { merit: 1, karma: -2 }
+    - id: ignore
+      label: "Phớt lờ nó"
+      outcomes:
+        - weight: 1
+          text: "Bóng đi theo sau bạn suốt ngày. Nó không nói gì, nhưng nó không đi đâu cả."
+          effects: { essence: 1 }
+
+- id: hell_s_first_night
+  status: draft
+  scene: [night]
+  title: "Đêm đầu tiên"
+  text: "Đêm đầu tiên ở đây dài hơn mọi đêm bạn từng biết. Quanh bạn, các hồn khác ngồi co lại, mỗi người giữ lấy một góc tối cho riêng mình."
+  realms: [hell_1, hell_2, hell_3, hell_4, hell_5, hell_6]
+  weight: 3
+  once: true
+  choices:
+    - id: huddle
+      label: "Ngồi sát lại với những người xung quanh"
+      outcomes:
+        - weight: 1
+          text: "Hơi ấm của người khác làm đêm dịu đi một chút. Có người đưa bạn một nửa mảnh áo rách."
+          effects: { essence: 2, merit: 1 }
+    - id: alone
+      label: "Ngồi một mình trong góc của bạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn thức trắng cho tới khi nghe tiếng chuông xa. Mệt, nhưng không sợ nữa."
+          effects: { karma: -1 }
+
+- id: hell_s_wind
+  status: draft
+  scene: [night, fog]
+  title: "Gió thì thầm"
+  text: "Gió ở đây không thổi mà thì thầm, lặp lại những lời mà các hồn từng nói với nhau và với người sống. Có lúc bạn nghe cả giọng của chính mình."
+  realms: [hell_1, hell_2, hell_3, hell_4, hell_5, hell_6]
+  weight: 3
+  choices:
+    - id: hear
+      label: "Nghe cho kỹ từng lời"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận ra mình từng buông những lời nặng nề. Bạn thầm xin lỗi, dù không biết ai nghe."
+          effects: { karma: -2, memory: 1 }
+    - id: cover
+      label: "Bịt tai và đi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn bước nhanh qua những luồng gió. Tiếng thì thầm vẫn đuổi theo một đoạn rồi tan."
+          effects: { essence: 1 }
+
+- id: hell_s_kind_guard
+  status: draft
+  scene: [day, fire]
+  title: "Quỷ sai mềm lòng"
+  text: "Có một quỷ sai thường ngoảnh đi khi các hồn ngồi nghỉ lâu hơn quy định. Một hồn khác thì thầm rằng anh ta từng là người chết oan, giờ làm việc ở đây để trả nợ."
+  realms: [hell_1, hell_2, hell_3, hell_4, hell_5, hell_6]
+  weight: 3
+  choices:
+    - id: thank
+      label: "Khẽ cúi đầu cảm ơn anh ta"
+      outcomes:
+        - weight: 1
+          text: "Anh ta giật mình, không đáp, nhưng lần sau đi qua anh chậm bước hơn một chút."
+          effects: { essence: 2, merit: 1 }
+    - id: test
+      label: "Thử nghỉ lâu hơn để xem anh ta có phạt không"
+      outcomes:
+        - weight: 1
+          text: "Anh ta không phạt, chỉ lắc đầu và đi tiếp. Bạn thấy mình hơi xấu hổ."
+          effects: { essence: 2, karma: 1 }
+
+- id: hell_s_confession
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Tiếng thú tội"
+  text: "Trong một hang đá, những hồn lần lượt đứng lên nói to điều mình hối hận nhất, rồi ngồi xuống trong im lặng. Đến lượt bạn, mọi ánh mắt quay lại."
+  realms: [hell_1, hell_2, hell_3, hell_4, hell_5, hell_6]
+  weight: 4
+  choices:
+    - id: confess
+      label: "Đứng lên thú tội"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói ra điều nặng nhất trong lòng. Có người gật đầu, có người khóc, và bạn thấy hang đá bớt lạnh."
+          effects: { merit: 2, karma: -3 }
+    - id: pass
+      label: "Nhường lượt cho người khác"
+      outcomes:
+        - weight: 1
+          text: "Người kế bên đứng dậy thay bạn. Bạn ngồi yên và lắng nghe cho tới cuối."
+          effects: { essence: 1 }
+
+- id: hell_s_count
+  status: draft
+  scene: [day]
+  title: "Trò đếm bước"
+  text: "Để khỏi phát điên, các hồn ở đây đặt ra trò đếm bước chân trên hành lang. Người nào đếm đến một nghìn mà không nhầm sẽ được người khác nhường cho một ngụm nước."
+  realms: [hell_1, hell_2, hell_3, hell_4, hell_5, hell_6]
+  weight: 3
+  choices:
+    - id: play
+      label: "Chơi cùng họ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đếm đến chín trăm rồi nhầm, và cả nhóm bật cười. Đã lâu bạn không cười như thế."
+          effects: { essence: 2 }
+    - id: teach
+      label: "Đề nghị cả nhóm cùng đếm to"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm cùng đếm theo nhịp. Tiếng đếm vang đều như nhịp trống, và không ai thấy cô đơn nữa."
+          effects: { merit: 2 }
+
+- id: hell_s_dust
+  status: draft
+  scene: [day]
+  title: "Bụi sắt"
+  text: "Khắp hành lang phủ một lớp bụi sắt mịn như tro, bám vào tóc và khóe mắt. Một hồn già bảo rằng bụi ấy chính là những lời nói dối đã hóa hình."
+  realms: [hell_1, hell_2, hell_3, hell_4, hell_5, hell_6]
+  weight: 3
+  choices:
+    - id: sweep
+      label: "Quét bụi ở một góc hành lang"
+      outcomes:
+        - weight: 1
+          text: "Bạn quét suốt một ngày. Góc ấy sạch tinh tươm, và có hồn khác tới ngồi nghỉ ở đó."
+          effects: { merit: 2, essence: -1 }
+    - id: shake
+      label: "Phủi bụi khỏi người rồi đi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bụi rơi xuống, nhưng chỉ một lúc sau lại bám đầy. Bạn thở dài."
+          effects: { essence: -1 }
+
+- id: hell_m_climb
+  status: draft
+  scene: [day, fire]
+  title: "Bước lên dốc"
+  text: "Con đường ở tầng này dốc đứng và lởm chởm, ai đi qua cũng phải bấu tay vào đá. Phía trước, một người đang kéo theo một hồn yếu hơn mình."
+  realms: [hell_7, hell_8, hell_9, hell_10, hell_11, hell_12]
+  weight: 4
+  choices:
+    - id: help
+      label: "Đến đỡ họ một tay"
+      outcomes:
+        - weight: 1
+          text: "Ba người cùng bấu vào một mỏm đá, và rồi bạn thấy mình leo nhẹ nhàng hơn."
+          effects: { merit: 2, essence: -2 }
+    - id: climb
+      label: "Tự leo trước, không ngoái lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn leo một mạch tới đỉnh. Tay rớm máu, nhưng bạn đã tới nơi."
+          effects: { essence: -1, karma: -1 }
+
+- id: hell_m_cold
+  status: draft
+  scene: [night, snow]
+  title: "Cái lạnh từ bên trong"
+  text: "Cái lạnh ở đây không phải từ gió mà từ bên trong mỗi người, như một cục băng đặt sâu dưới ngực. Khi nhớ lại điều lỗi lầm của mình, nó lại lạnh hơn."
+  realms: [hell_7, hell_8, hell_9, hell_10, hell_11, hell_12]
+  weight: 3
+  choices:
+    - id: warm
+      label: "Nghĩ về một điều đẹp đẽ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhớ tới một buổi chiều ấm áp từ thuở nhỏ. Cục băng tan đi một chút."
+          effects: { essence: 2, memory: 1 }
+    - id: endure
+      label: "Chịu đựng và chờ nó qua"
+      outcomes:
+        - weight: 1
+          text: "Bạn co người lại và chờ. Cái lạnh qua đi, để lại một vệt đau mơ hồ."
+          effects: { karma: -2, essence: -1 }
+
+- id: hell_m_victim
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Người mà bạn từng làm khổ"
+  text: "Giữa hàng người lướt qua, bạn bỗng nhận ra một gương mặt: người từng chịu cơ cực vì bạn lúc còn sống. Anh ta nhìn bạn một lúc lâu, không nói gì."
+  realms: [hell_7, hell_8, hell_9, hell_10, hell_11, hell_12]
+  weight: 3
+  choices:
+    - id: apologize
+      label: "Bước tới xin lỗi"
+      outcomes:
+        - weight: 1
+          text: "Anh ta nghe bạn nói tới cuối, rồi gật nhẹ đầu. Không phải tha thứ, nhưng cũng không phải ghét bỏ."
+          effects: { merit: 2, karma: -3 }
+    - id: avoid
+      label: "Quay đi như không thấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn lách qua đám đông. Gương mặt ấy theo bạn trong mọi giấc nghỉ sau đó."
+          effects: { essence: 1, memory: 1 }
+
+- id: hell_m_shared_water
+  status: draft
+  scene: [day]
+  title: "Ngụm nước chung"
+  text: "Ở góc khuất có một giọt nước rỉ ra từ vách đá, mỗi giờ chỉ đủ cho một ngụm. Một hàng người xếp hàng lặng lẽ chờ đến lượt."
+  realms: [hell_7, hell_8, hell_9, hell_10, hell_11, hell_12]
+  weight: 3
+  choices:
+    - id: yield
+      label: "Nhường lượt cho người yếu hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng lùi lại. Người được nhường uống xong, nhìn bạn bằng đôi mắt đầy biết ơn."
+          effects: { merit: 2, essence: -1 }
+    - id: take
+      label: "Uống phần của mình rồi đi"
+      outcomes:
+        - weight: 1
+          text: "Ngụm nước làm sức lực quay về. Bạn thấy mình nhẹ nhõm và hơi áy náy."
+          effects: { essence: 2 }
+
+- id: hell_m_song
+  status: draft
+  scene: [night]
+  title: "Bài hát vọng từ xa"
+  text: "Từ rất xa vọng lại một bài hát ru mà bạn nghe thấy lần đầu nhưng nhớ ngay. Hình như giọng hát ấy đến từ phía trên, hay từ một kiếp trước."
+  realms: [hell_7, hell_8, hell_9, hell_10, hell_11, hell_12]
+  weight: 3
+  choices:
+    - id: hum
+      label: "Khẽ ngân nga theo"
+      outcomes:
+        - weight: 1
+          text: "Bạn hát theo bằng giọng khàn. Cả đám hồn xung quanh cũng lặng lẽ hát theo, mỗi người một giai điệu."
+          effects: { memory: 2, essence: 1 }
+    - id: sit
+      label: "Ngồi im nghe cho đến cuối"
+      outcomes:
+        - weight: 1
+          text: "Bài hát tắt dần. Bạn ngồi thật lâu trong yên lặng, rồi đứng dậy với gương mặt dịu hơn."
+          effects: { merit: 1, karma: -1 }
+
+- id: hell_m_bargain
+  status: draft
+  scene: [day, fire]
+  title: "Lời mặc cả với quỷ sai"
+  text: "Một quỷ sai đề nghị giảm cho bạn một phần hình phạt, nếu bạn làm giúp anh ta vài việc vặt trong ca trực. Anh ta nói rất khẽ và nhìn quanh nhiều lần."
+  realms: [hell_7, hell_8, hell_9, hell_10, hell_11, hell_12]
+  weight: 3
+  choices:
+    - id: accept
+      label: "Nhận lời giúp"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm đúng những việc anh ta nhờ. Hôm ấy hình phạt quả nhẹ đi, và anh ta thôi không nhìn quanh nữa."
+          effects: { essence: 2, karma: 1 }
+    - id: refuse
+      label: "Từ chối, bạn không muốn nợ ai"
+      outcomes:
+        - weight: 1
+          text: "Quỷ sai nhún vai và đi tìm hồn khác. Bạn thấy lòng mình thanh thản hơn."
+          effects: { karma: -2, essence: -1 }
+
+- id: hell_m_crack
+  status: draft
+  scene: [night]
+  title: "Vết nứt trên vách đá"
+  text: "Trên vách đá có một vết nứt hẹp, và qua đó lọt vào một đường sáng mảnh như sợi chỉ. Nhiều hồn xúm lại nhìn mà không ai dám chạm vào."
+  realms: [hell_7, hell_8, hell_9, hell_10, hell_11, hell_12]
+  weight: 3
+  choices:
+    - id: peek
+      label: "Ghé mắt nhìn qua khe"
+      outcomes:
+        - weight: 1
+          text: "Qua khe có một khoảng trời xám xa xôi. Chỉ bấy nhiêu đã khiến bạn hy vọng."
+          effects: { essence: 2, karma: -1 }
+    - id: widen
+      label: "Cậy nhẹ để khe rộng hơn"
+      outcomes:
+        - weight: 1
+          text: "Mảnh đá vỡ rơi xuống, và khe rộng thêm một ngón tay. Đường sáng rọi lên mặt các hồn xung quanh."
+          effects: { merit: 2, essence: -1 }
+
+- id: hell_d_dark
+  status: draft
+  scene: [night]
+  title: "Bóng tối đặc quánh"
+  text: "Càng xuống sâu, bóng tối càng đặc, như sệt lại trên da. Bạn đưa tay ra trước mà không thấy cả bàn tay mình."
+  realms: [hell_13, hell_14, hell_15, hell_16, hell_17, hell_18]
+  weight: 4
+  choices:
+    - id: hum
+      label: "Ngân nga một điệu cũ để giữ mình tỉnh"
+      outcomes:
+        - weight: 1
+          text: "Bạn hát khe khẽ và nghe tiếng của mình dội lại. Bóng tối như lùi một bước."
+          effects: { essence: 1, memory: 1 }
+    - id: still
+      label: "Ngồi yên chờ mắt quen dần"
+      outcomes:
+        - weight: 1
+          text: "Rất lâu sau, bạn bắt đầu thấy những đường nét mờ mờ, và bạn không còn cô độc nữa."
+          effects: { essence: -1, karma: -2 }
+
+- id: hell_d_voice
+  status: draft
+  scene: [night]
+  title: "Tiếng gọi nhỏ phía trên"
+  text: "Từ rất xa phía trên đầu, một tiếng gọi vọng xuống, nhỏ như tiếng ai ngoài cửa sổ gọi bạn về ăn cơm. Chỉ một lần rồi tắt."
+  realms: [hell_13, hell_14, hell_15, hell_16, hell_17, hell_18]
+  weight: 4
+  choices:
+    - id: answer
+      label: "Gọi đáp lại thật to"
+      outcomes:
+        - weight: 1
+          text: "Tiếng bạn dội lại giữa bốn vách đá, nhưng phía trên không đáp. Bạn thấy tim mình ấm lên."
+          effects: { essence: -1, merit: 1 }
+    - id: keep
+      label: "Giữ lại tiếng gọi ấy trong lòng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhắm mắt và cất giữ tiếng gọi nhỏ như cất một hạt giống."
+          effects: { memory: 2, karma: -1 }
+
+- id: hell_d_defiance
+  status: draft
+  scene: [night, fire]
+  title: "Giọng nói trong bóng tối"
+  text: "Một giọng nói khàn khàn cất lên giữa bóng tối, bảo rằng nơi này không có công bằng, rằng các vua điện chỉ cần người chịu tội, và rằng đáng ra các hồn phải đứng lên."
+  realms: [hell_13, hell_14, hell_15, hell_16, hell_17, hell_18]
+  weight: 3
+  choices:
+    - id: agree
+      label: "Gật gù đồng ý và lắng nghe thêm"
+      outcomes:
+        - weight: 1
+          text: "Giọng nói tiếp tục, thêm những lời nóng bỏng. Bạn thấy máu mình sôi lên."
+          effects: { karma: 2, essence: 1 }
+    - id: doubt
+      label: "Nghi ngờ và hỏi lại"
+      outcomes:
+        - weight: 1
+          text: "Giọng nói lúng túng một thoáng, rồi im bặt. Bạn đứng yên và nghĩ ngợi rất lâu."
+          effects: { merit: 1 }
+
+- id: hell_d_monk_steps
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Bước chân của Địa Tạng"
+  text: "Có tiếng tích trượng gõ nhẹ xuống nền đá, từ xa tới gần, rồi một bóng áo vàng lướt qua trong bóng tối. Các hồn xung quanh nín thở, và có người bật khóc không thành tiếng."
+  realms: [hell_13, hell_14, hell_15, hell_16, hell_17, hell_18]
+  weight: 3
+  choices:
+    - id: call
+      label: "Gọi theo bóng áo vàng"
+      outcomes:
+        - weight: 1
+          text: "Vị tăng khựng lại và quay đầu. Ngài không nói, chỉ đặt vào tay bạn một hạt cát sáng."
+          effects: { merit: 2, essence: 2 }
+    - id: bow
+      label: "Cúi đầu thật sâu khi ngài đi qua"
+      outcomes:
+        - weight: 1
+          text: "Tiếng tích trượng xa dần. Bạn đứng dậy, thấy lòng mình bình yên đến lạ."
+          effects: { karma: -2, merit: 1 }
+
+- id: hell_d_stone
+  status: draft
+  scene: [night]
+  title: "Viên đá trong tay"
+  text: "Một hồn già trao cho bạn một viên đá nhỏ nhẵn nhụi. Ông nói đã ôm viên đá ấy suốt mấy trăm năm, và nó là thứ duy nhất không biến mất."
+  realms: [hell_13, hell_14, hell_15, hell_16, hell_17, hell_18]
+  weight: 3
+  choices:
+    - id: keep
+      label: "Giữ viên đá bên mình"
+      outcomes:
+        - weight: 1
+          text: "Viên đá ấm và nhẵn trong lòng bàn tay bạn. Bạn thấy bớt trống rỗng."
+          effects: { essence: 2 }
+    - id: return
+      label: "Trả lại cho ông già"
+      outcomes:
+        - weight: 1
+          text: "Ông cười hiền và nhận lại viên đá. Ông nói bạn đã hiểu điều ông muốn nói."
+          effects: { merit: 2 }
+
+- id: hell_d_forget_name
+  status: draft
+  scene: [night]
+  title: "Quên tên mình"
+  text: "Càng ở lâu, bạn càng khó nhớ tên mình. Mỗi lần nhớ ra, nó lại trôi mất như hạt cát qua kẽ tay."
+  realms: [hell_13, hell_14, hell_15, hell_16, hell_17, hell_18]
+  weight: 3
+  once: true
+  choices:
+    - id: hold
+      label: "Lặp lại tên mình mỗi ngày"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc tên mình thành tiếng mỗi sáng, cho tới khi nó vững như một hòn đá dưới chân."
+          effects: { memory: 3, essence: -1 }
+    - id: let
+      label: "Thôi, để cái tên trôi đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn thả cái tên ra như thả một chiếc thuyền giấy. Có điều gì đó nhẹ đi, và cũng có điều gì đó mất đi."
+          effects: { karma: -2, memory: -3 }
+
+- id: hell_d_exit
+  status: draft
+  scene: [night]
+  title: "Khe sáng"
+  text: "Có một khe sáng hẹp ở cuối hành lang, không biết dẫn đi đâu. Mấy hồn đứng quanh nhìn nhau, chờ ai đó mạo hiểm bước vào đầu tiên."
+  realms: [hell_13, hell_14, hell_15, hell_16, hell_17, hell_18]
+  weight: 4
+  choices:
+    - id: enter
+      label: "Bước vào khe sáng trước"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghiêng người lách vào. Phía bên kia là một hành lang cao hơn, và hơi thở nhẹ hơn."
+          effects: { essence: -1, karma: -2, merit: 1 }
+    - id: wait
+      label: "Chờ xem người khác đi trước"
+      outcomes:
+        - weight: 1
+          text: "Một hồn trẻ bước vào, rồi một hồn khác. Hành lang vơi dần, và bạn đi theo sau cùng."
+          effects: { essence: 1 }
+
+- id: ghost_smoke
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Mùi khói hương"
+  text: "Một làn khói hương từ dương gian bay xuống, thơm ngát, kéo theo cả một đám hồn đói chen nhau chạy tới. Bạn thấy cổ họng mình rát lên vì thèm."
+  realms: [hungry_ghosts]
+  weight: 4
+  choices:
+    - id: grab
+      label: "Chen vào hít lấy phần khói"
+      outcomes:
+        - weight: 1
+          text: "Bạn chen qua và hít được một hơi sâu. Sức lực quay về, nhưng người bên cạnh nhìn bạn đầy oán trách."
+          effects: { essence: 3, karma: 1 }
+    - id: yield
+      label: "Nhường cho người yếu hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn lùi lại và nhìn một hồn trẻ hít lấy làn khói. Cổ họng bạn vẫn rát nhưng lòng bạn thì nhẹ."
+          effects: { merit: 2, essence: -1 }
+
+- id: ghost_belly
+  status: draft
+  scene: [night]
+  title: "Cái bụng trống"
+  text: "Cái bụng căng tròn của bạn lại réo lên, và trong đầu bạn chỉ còn hình ảnh những món ăn đã từng bỏ phí. Cổ họng nhỏ như sợi chỉ, nuốt đến đâu rát đến đó."
+  realms: [hungry_ghosts]
+  weight: 4
+  choices:
+    - id: sip
+      label: "Nhấp từng ngụm nước sương"
+      outcomes:
+        - weight: 1
+          text: "Từng giọt sương làm dịu cổ họng bạn, dù không lấp được cái bụng."
+          effects: { essence: 1 }
+    - id: remember
+      label: "Nhớ lại từng mâm cơm bạn từng bỏ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhớ cả những lần bạn chê cơm. Một nỗi hổ thẹn nhỏ nhói lên trong lòng."
+          effects: { karma: -1, memory: 1 }
+
+- id: ghost_temple_gate
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Cổng chùa"
+  text: "Ở rìa cõi ngạ quỷ có một ngôi chùa nhỏ mà tiếng chuông vọng đến tận đây. Mỗi sáng sư thầy đặt một bát cháo trắng ở cổng cho các hồn đói."
+  realms: [hungry_ghosts]
+  weight: 4
+  choices:
+    - id: take
+      label: "Lấy bát cháo"
+      outcomes:
+        - weight: 1
+          text: "Bạn ăn một cách ngấu nghiến. Hơi ấm lan khắp người, và bạn thấy lòng bớt cay đắng."
+          effects: { essence: 3, merit: 1 }
+    - id: share
+      label: "Chia bát cháo cho nhiều người"
+      outcomes:
+        - weight: 1
+          text: "Mỗi người một thìa, không ai no, nhưng ai cũng cảm thấy ấm lòng."
+          effects: { merit: 3, essence: -1 }
+
+- id: ghost_banquet_wall
+  status: draft
+  scene: [night, fire]
+  title: "Bức tường yến tiệc"
+  text: "Phía bên kia một bức tường kính mờ là một bàn tiệc đầy đủ cao lương mỹ vị, các hồn khác ngồi ăn và cười nói. Nhưng ai cố tới gần thì tay chạm vào kính lạnh."
+  realms: [hungry_ghosts]
+  weight: 3
+  choices:
+    - id: press
+      label: "Áp mặt vào kính để nhìn cho kỹ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn từng món ăn một. Thèm khát cào xé, nhưng bạn bỗng thấy những món ấy không còn hấp dẫn nữa."
+          effects: { essence: -1, karma: -1 }
+    - id: turn
+      label: "Quay lưng đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn quay lại cánh đồng khô và bước đi. Phía sau, tiếng cười nhạt dần."
+          effects: { essence: 1 }
+
+- id: ghost_rival
+  status: draft
+  scene: [day]
+  title: "Kẻ giành đồ cúng"
+  text: "Một hồn gầy gò vồ lấy đồ cúng ngay trước mặt bạn, vừa chạy vừa ngoái lại cười. Anh ta là kẻ xảo quyệt nhất cõi này, và ai cũng biết."
+  realms: [hungry_ghosts]
+  weight: 4
+  choices:
+    - id: chase
+      label: "Đuổi theo giành lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn đuổi theo qua mấy khúc quanh và giành lại được một phần. Cả hai thở hồng hộc nhìn nhau."
+          effects: { essence: 2, karma: 1 }
+    - id: let
+      label: "Mặc kệ anh ta"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn bóng anh ta khuất dần. Bụng bạn vẫn đói, nhưng lòng thì lạ lùng thanh thản."
+          effects: { merit: 1 }
+
+- id: ghost_child_offering
+  status: draft
+  sensitive: true
+  scene: [day, hearth]
+  title: "Đứa bé bày cơm"
+  text: "Dưới dương gian, một đứa bé nhỏ xíu đang bày bát cơm trước bàn thờ, vừa bày vừa nói gì đó với tấm ảnh người đã khuất. Mùi cơm nóng bay lên tận chỗ bạn đứng."
+  realms: [hungry_ghosts]
+  weight: 3
+  choices:
+    - id: take
+      label: "Đón lấy hơi cơm bay lên"
+      outcomes:
+        - weight: 1
+          text: "Cơm nóng làm bụng bạn dịu hẳn. Bạn nhìn xuống đứa bé và thấy nước mắt chực trào."
+          effects: { essence: 3 }
+    - id: bless
+      label: "Chúc phúc cho đứa bé trước khi ăn"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghiêng người chúc phúc, và đứa bé như cảm thấy, nó ngẩng nhìn lên trời một lúc."
+          effects: { merit: 3 }
+
+- id: ghost_chant
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Tiếng tụng siêu độ"
+  text: "Từ ngôi chùa xa vọng đến một buổi tụng kinh siêu độ cho những hồn đói. Tiếng mõ nhịp đều, và mỗi câu kinh như một hạt gạo rơi vào bát đói."
+  realms: [hungry_ghosts]
+  weight: 4
+  choices:
+    - id: listen
+      label: "Ngồi lặng nghe từng câu"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe tới tận cuối. Cái bụng bạn vẫn to, nhưng cổ họng không còn rát."
+          effects: { essence: 2, karma: -2 }
+    - id: chant
+      label: "Tụng theo bằng giọng của bạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc theo những câu mình thuộc. Có hồn khác ngồi xuống cạnh bạn và cùng đọc."
+          effects: { merit: 3, essence: -1 }
+
+- id: ghost_old_house
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Căn nhà không có bàn thờ"
+  text: "Bạn lần theo ký ức tìm về căn nhà cũ. Giờ nó mọc đầy cỏ dại, và chỗ đặt bàn thờ chỉ còn một vệt mờ trên tường."
+  realms: [hungry_ghosts]
+  weight: 3
+  choices:
+    - id: sweep
+      label: "Dọn cỏ dại trước cửa"
+      outcomes:
+        - weight: 1
+          text: "Dù không ai thấy, bạn nhổ từng bụi cỏ cho tới khi sân sạch trở lại."
+          effects: { merit: 2, essence: -1 }
+    - id: sit
+      label: "Ngồi xuống bậc cửa nghĩ chuyện cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi nhìn bóng chiều đổ dài. Mọi chuyện cũ lần lượt hiện lên rồi tan đi."
+          effects: { memory: 2 }
+
+- id: ghost_grudge
+  status: draft
+  scene: [night]
+  title: "Mối hận cũ"
+  text: "Một hồn khác đi ngang, và bạn nhận ra anh ta từng làm bạn thiệt thòi nhiều năm về trước. Cả hai nhìn nhau, không ai nói được gì."
+  realms: [hungry_ghosts]
+  weight: 3
+  choices:
+    - id: forgive
+      label: "Gật đầu như chào"
+      outcomes:
+        - weight: 1
+          text: "Anh ta ngạc nhiên rồi gật đầu đáp lại. Cả hai tiếp tục đi theo hai hướng khác nhau."
+          effects: { karma: -2, merit: 1 }
+    - id: snarl
+      label: "Chặn đường và đòi lời xin lỗi"
+      outcomes:
+        - weight: 1
+          text: "Hai người lời qua tiếng lại một lúc rồi cùng bỏ đi, người nào cũng mệt hơn trước."
+          effects: { essence: -1, karma: 1 }
+
+- id: ghost_trade
+  status: draft
+  scene: [day]
+  title: "Đổi chác giữa các hồn"
+  text: "Dưới gốc cây khô có một chợ nhỏ của các hồn đói, nơi người ta đổi nhau những mảnh ký ức lấy một hơi hương thơm. Một bà lão chào mời bạn mua vài kỷ niệm đẹp."
+  realms: [hungry_ghosts]
+  weight: 3
+  choices:
+    - id: buy
+      label: "Đổi một chút sức lực lấy một kỷ niệm đẹp"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận một mảnh ký ức về mùa gặt. Hơi ấm tràn lên khắp người, dù bạn không rõ nó của ai."
+          effects: { essence: -2, memory: 3 }
+    - id: sell
+      label: "Bán đi một ký ức để lấy hương thơm"
+      outcomes:
+        - weight: 1
+          text: "Bạn đổi một mảnh ký ức lấy một hơi khói thơm. Bụng bạn dịu đi, nhưng có điều gì đó vừa trống thêm."
+          effects: { essence: 3, memory: -2 }
+
+- id: ghost_fruit_tree
+  status: draft
+  scene: [day, famine]
+  title: "Cây có quả lạ"
+  text: "Giữa cánh đồng khô có một cái cây trơ trọi, trên cành có vài quả lạ óng ánh như ngọc. Một hồn gầy gò nói quả ấy chỉ để dành cho người biết chờ."
+  realms: [hungry_ghosts]
+  weight: 3
+  choices:
+    - id: pick
+      label: "Hái ngay một quả"
+      outcomes:
+        - weight: 1
+          text: "Quả vỡ ra trong tay bạn thành một vũng khói. Bụng bạn vẫn đói, và bạn thấy hơi xấu hổ."
+          effects: { essence: -1, karma: 1 }
+    - id: wait
+      label: "Ngồi dưới gốc cây chờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi mấy ngày liền. Rồi một quả tự rụng vào lòng bạn, và vị của nó ngọt như mật."
+          effects: { essence: 3, merit: 1 }
+
+- id: asura_drums
+  status: draft
+  scene: [night, fire]
+  title: "Tiếng trống trận"
+  text: "Trống trận không bao giờ ngớt ở cõi này. Người ta nói ai ở lại đủ lâu sẽ nghe nhịp trống ấy chạy trong huyết quản như nhịp tim thứ hai."
+  realms: [asura]
+  weight: 4
+  choices:
+    - id: march
+      label: "Bước theo nhịp trống"
+      outcomes:
+        - weight: 1
+          text: "Bước chân bạn khớp với tiếng trống. Bạn thấy mình mạnh mẽ, và cũng khó dừng lại."
+          effects: { essence: 2, karma: 1 }
+    - id: muffle
+      label: "Bịt tai và bước đi theo nhịp riêng"
+      outcomes:
+        - weight: 1
+          text: "Bạn bước chậm hơn, mệt hơn, nhưng chân bạn vẫn là của bạn."
+          effects: { merit: 1, essence: -1 }
+
+- id: asura_duel
+  status: draft
+  scene: [day]
+  title: "Cuộc tỉ thí"
+  text: "Một chiến binh A-tu-la chặn đường bạn, giơ tay mời một trận tỉ thí. Anh ta cười thẳng thắn, rõ ràng không có ác ý mà chỉ muốn thử sức."
+  realms: [asura]
+  weight: 4
+  choices:
+    - id: accept
+      label: "Nhận lời tỉ thí"
+      outcomes:
+        - weight: 1
+          text: "Hai người đánh nhau tới khi mặt trời lặn. Bạn thua, nhưng anh ta chìa tay đỡ bạn đứng dậy."
+          effects: { essence: -2, karma: 1, memory: 1 }
+    - id: refuse
+      label: "Từ chối khéo"
+      outcomes:
+        - weight: 1
+          text: "Anh ta nhún vai và đi tìm người khác. Có chút gì đó trong ánh mắt anh ta tỏ ra tôn trọng."
+          effects: { essence: 1 }
+
+- id: asura_general
+  status: draft
+  scene: [day, fire]
+  title: "Tướng quân mời nhập đội"
+  text: "Một tướng A-tu-la khoác giáp đỏ mời bạn vào đạo quân của mình, hứa chia chiến lợi phẩm và danh tiếng. Ông nói bạn có cái nhìn của một người biết thắng."
+  realms: [asura]
+  weight: 3
+  choices:
+    - id: join
+      label: "Nhận lời nhập đội"
+      outcomes:
+        - weight: 1
+          text: "Bạn khoác giáp, nhận lệnh kỳ. Đêm đó bạn ăn tiệc cùng cả đội, ồn ào và đủ đầy."
+          effects: { essence: 2, karma: 2 }
+    - id: own
+      label: "Xin được đánh theo cách riêng của bạn"
+      outcomes:
+        - weight: 1
+          text: "Ông cau mày nhưng vẫn gật đầu. Bạn được phép đánh theo ý mình, nhưng không có phần thưởng."
+          effects: { merit: 1, karma: 1 }
+
+- id: asura_truce
+  status: draft
+  scene: [day]
+  title: "Phiên đình chiến"
+  text: "Một phiên đình chiến ngắn được ban hành. Hai phe ngồi đối diện qua một tấm vải đỏ, rót rượu và nói chuyện như hai người hàng xóm."
+  realms: [asura]
+  weight: 3
+  choices:
+    - id: speak
+      label: "Nói vài lời để duy trì hòa khí"
+      outcomes:
+        - weight: 1
+          text: "Cả hai phe nghe bạn nói và gật gù. Phiên đình chiến kéo dài thêm vài ngày."
+          effects: { merit: 2, karma: -1 }
+    - id: drink
+      label: "Chỉ uống rượu và lắng nghe"
+      outcomes:
+        - weight: 1
+          text: "Rượu cay nồng, câu chuyện thì mệt nhọc. Bạn thấy mình hiểu thêm kẻ đối diện."
+          effects: { essence: 1, memory: 1 }
+
+- id: asura_wounded
+  status: draft
+  scene: [night, fire]
+  title: "Người bị thương"
+  text: "Bên đường, một chiến binh trẻ nằm ôm bụng, máu thấm đỏ áo giáp. Ở cõi này không ai chết thật, nhưng đau thì đau như thật."
+  realms: [asura]
+  weight: 4
+  choices:
+    - id: tend
+      label: "Dừng lại băng bó cho anh ta"
+      outcomes:
+        - weight: 1
+          text: "Bạn xé vạt áo băng cho anh. Anh ta nhìn bạn rất lâu, lúng túng mà cảm kích."
+          effects: { merit: 2, essence: -1 }
+    - id: pass
+      label: "Đi tiếp, vì bạn còn việc"
+      outcomes:
+        - weight: 1
+          text: "Bạn bước nhanh qua. Tiếng rên đằng sau nhỏ dần nhưng không biến mất."
+          effects: { karma: 1, essence: 1 }
+
+- id: asura_pride
+  status: draft
+  scene: [day]
+  title: "Niềm kiêu hãnh"
+  text: "Bạn nghe thấy mình tự nhủ rằng bạn mạnh hơn người xung quanh. Cái ý nghĩ ấy ngọt như mật và cũng bám dính như mật."
+  realms: [asura]
+  weight: 3
+  choices:
+    - id: embrace
+      label: "Để niềm kiêu hãnh lớn thêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng thẳng lưng hơn, bước nhanh hơn. Mọi thứ có vẻ nhỏ lại quanh bạn."
+          effects: { essence: 2, karma: 2 }
+    - id: question
+      label: "Hỏi chính mình vì sao phải hơn người"
+      outcomes:
+        - weight: 1
+          text: "Bạn không tìm ra câu trả lời, nhưng câu hỏi ấy làm bước chân bạn chậm lại."
+          effects: { merit: 1, karma: -1 }
+
+- id: asura_banner
+  status: draft
+  scene: [day, fire]
+  title: "Lá cờ không tên"
+  text: "Giữa chiến trường, bạn nhặt được một lá cờ cũ, rách tơi, không thêu tên phe nào. Cả hai bên đều nhìn nó chằm chằm."
+  realms: [asura]
+  weight: 3
+  choices:
+    - id: raise
+      label: "Giơ cao lá cờ"
+      outcomes:
+        - weight: 1
+          text: "Hai phe ngừng tay, nhìn bạn. Một khoảng lặng kỳ lạ trải ra trên chiến trường."
+          effects: { merit: 2, essence: -1 }
+    - id: keep
+      label: "Cuộn lại và giấu đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn cuộn lá cờ vào áo. Nó mang theo mùi cỏ khô và mùi khói trận."
+          effects: { memory: 2 }
+
+- id: asura_deva_envoy
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Sứ giả thiên đình"
+  text: "Một sứ giả mặc áo bạch kim từ thiên đình tới trước trận, đứng giữa hai phe, giơ cao lá thư. Ông nói thiên đình sẵn sàng chiêu hàng những ai muốn buông giáo."
+  realms: [asura]
+  weight: 3
+  choices:
+    - id: read
+      label: "Cầm thư lên đọc"
+      outcomes:
+        - weight: 1
+          text: "Thư viết bằng chữ vàng, lời lẽ khiêm tốn mà chắc chắn. Bạn đọc hai lần rồi gấp lại."
+          effects: { merit: 2, karma: -1 }
+    - id: laugh
+      label: "Cười và đáp rằng chiến trường mới là nhà"
+      outcomes:
+        - weight: 1
+          text: "Sứ giả cúi đầu rồi rút đi. Quân sĩ quanh bạn reo lên, trong lòng bạn chợt nhói."
+          effects: { essence: 1, karma: 1 }
+
+- id: asura_forge
+  status: draft
+  scene: [day, fire]
+  title: "Lò rèn"
+  text: "Ở rìa chiến trường có một lò rèn lớn, nơi các thợ rèn cả ngày đập sắt thành gươm. Họ chẳng bao giờ ra trận, và ai cũng bảo họ mới là những người mạnh nhất."
+  realms: [asura]
+  weight: 3
+  choices:
+    - id: work
+      label: "Xin làm phụ cho lò rèn"
+      outcomes:
+        - weight: 1
+          text: "Bạn kéo bễ cả ngày, mồ hôi thấm đẫm áo. Tối đến thợ cả đưa cho bạn một thanh gươm nhỏ."
+          effects: { essence: -1, merit: 1 }
+    - id: watch
+      label: "Đứng xem họ đập sắt"
+      outcomes:
+        - weight: 1
+          text: "Tiếng búa đều đặn, tia lửa văng như sao rơi. Bạn thấy đầu óc mình trong như nước."
+          effects: { essence: 1, memory: 1 }
+
+- id: asura_defector
+  status: draft
+  scene: [night]
+  title: "Kẻ bỏ trận"
+  text: "Giữa đêm, một chiến binh lén lút rời khỏi trại. Anh ta nhìn thấy bạn và đặt ngón tay lên môi, ánh mắt van xin."
+  realms: [asura]
+  weight: 3
+  choices:
+    - id: cover
+      label: "Giả vờ như không thấy"
+      outcomes:
+        - weight: 1
+          text: "Anh ta cúi đầu cảm ơn và biến vào bóng tối. Bạn nghe tim mình đập nhanh."
+          effects: { merit: 1, karma: 1 }
+    - id: stop
+      label: "Gọi anh ở lại"
+      outcomes:
+        - weight: 1
+          text: "Anh ta quay lại, thất vọng. Hai người nói chuyện suốt đêm, và sáng ra anh ta ở lại."
+          effects: { essence: 1, merit: -1 }
+
+- id: asura_sunset
+  status: draft
+  scene: [day, fire]
+  title: "Hoàng hôn trên chiến trường"
+  text: "Mặt trời lặn đỏ trên chiến trường. Tiếng trống thưa dần, người ta nhặt giáo mác và ngồi quây quần bên đống lửa, vết thương nhức nhối nhưng ai cũng ăn ngon."
+  realms: [asura]
+  weight: 4
+  choices:
+    - id: join
+      label: "Ngồi vào đống lửa cùng mọi người"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận một bát cháo nóng và nghe những câu chuyện chiến trận. Lúc ấy bạn thấy mình thuộc về nơi này."
+          effects: { essence: 3 }
+    - id: alone
+      label: "Đứng riêng ngắm hoàng hôn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng một mình trên gò đất, nhìn mặt trời lặn. Bạn nghĩ về thứ mình đang chiến đấu vì nó."
+          effects: { merit: 1, memory: 1 }

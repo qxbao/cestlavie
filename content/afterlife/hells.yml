@@ -1,0 +1,282 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# The Hell of eighteen levels (phase 4b): one Realm per level, `depth` 1–18 (the depth is the Realm's stat).
+# A Soul sinks a level at a time (defiance, heavy karma) and climbs back the same way; no level is final.
+# Source note: docs/game-design.md (Realms of the first Cosmologies); the eighteen levels follow the
+# common East Asian tradition. Texts are vivid but not gore-driven.
+realms:
+  - id: hell_1
+    cosmology: underworld
+    name: Địa ngục tầng 1 – Nghiệt kính
+    text: Một tấm gương lớn soi rõ từng việc bạn đã làm, không bỏ sót việc nào. Ai nhìn vào cũng phải cúi đầu.
+    imprint: scar
+    depth: 1
+    pursuits:
+      - &h_endure_s { id: "hell_endure", name: "Chịu hình phạt đã định", default: true, growth: { karma: -3, essence: -1 } }
+      - &h_repent { id: "hell_repent", name: "Sám hối", growth: { merit: 1, karma: -2, essence: -1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - &h_defy { id: "hell_defy", name: "Phản kháng", growth: { karma: 3, essence: -1 }, meets: [{ role: enemy, chance: 0.1 }] }
+      - { id: "hell_up", name: "Trở về Thập điện", when: "soul.karma <= 9", to: "ten_courts" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 17", to: "hell_2" }
+      - &h_gate { id: "hell_gate", name: "Đến Cửa luân hồi", gate: true }
+    gate_options: &hell_gate
+      - id: kind_home
+        label: Một gia đình nhân hậu ở một làng quê miền Bắc
+        cost_text: Cái giá là lòng áy náy vì những điều đã qua.
+        when: soul.karma <= 10
+        years: [1900, 1960]
+        territories: [vietnam_north]
+        start: { happiness: -4 }
+      - id: war_refugees
+        label: Một gia đình chạy loạn giữa thời chiến
+        cost_text: Cái giá là một tuổi thơ không có nơi nào yên ổn.
+        years: [1940, 1975]
+        territories: [vietnam_north_central, vietnam_south_central, vietnam_south]
+        start: { happiness: -10 }
+      - id: mill_town
+        label: Một thị trấn công nghiệp ở Anh đầu thế kỷ XX
+        cost_text: Cái giá là một tuổi thơ lam lũ.
+        years: [1900, 1930]
+        territories: [uk]
+        start: { health: -5, wealth: -5 }
+      - id: china_farm
+        label: Một vùng quê nghèo ở Trung Hoa
+        cost_text: Cái giá là một thân thể ốm yếu và những năm đói khổ.
+        years: [1850, 1930]
+        territories: [china]
+        start: { health: -8, wealth: -8 }
+  - id: hell_2
+    cosmology: underworld
+    name: Địa ngục tầng 2 – Bạt thiệt
+    text: Gió lạnh thì thầm những lời đã lỡ buông. Ở đây người ta phải nghe lại từng lời dối trá của chính mình.
+    imprint: scar
+    depth: 2
+    pursuits:
+      - *h_endure_s
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 10", to: "hell_1" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 18", to: "hell_3" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_3
+    cosmology: underworld
+    name: Địa ngục tầng 3 – Tiễn đao
+    text: Hành lang dài lạnh lẽo, ánh sắt lóe lên hai bên. Bạn phải bước chậm và giữ mình thật yên.
+    imprint: scar
+    depth: 3
+    pursuits:
+      - *h_endure_s
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 11", to: "hell_2" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 19", to: "hell_4" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_4
+    cosmology: underworld
+    name: Địa ngục tầng 4 – Thiết thụ
+    text: Rừng cây sắt đen trải ra vô tận, cành cây vươn ra như những bàn tay níu giữ.
+    imprint: scar
+    depth: 4
+    pursuits:
+      - *h_endure_s
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 12", to: "hell_3" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 20", to: "hell_5" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_5
+    cosmology: underworld
+    name: Địa ngục tầng 5 – Chưng lung
+    text: Hơi nóng ngột ngạt bốc lên từ những tầng lồng hấp khổng lồ. Mồ hôi ướt đẫm, đến thở cũng thành khó nhọc.
+    imprint: scar
+    depth: 5
+    pursuits:
+      - *h_endure_s
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 13", to: "hell_4" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 21", to: "hell_6" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_6
+    cosmology: underworld
+    name: Địa ngục tầng 6 – Đồng trụ
+    text: Những cột đồng nóng rực đứng thành hàng, và bạn phải học cách đi giữa chúng mà không chạm vào.
+    imprint: scar
+    depth: 6
+    pursuits:
+      - *h_endure_s
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 14", to: "hell_5" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 22", to: "hell_7" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_7
+    cosmology: underworld
+    name: Địa ngục tầng 7 – Đao sơn
+    text: Một dãy núi dao sắc lạnh chắn ngang đường, và mỗi bước leo đều phải tính toán.
+    imprint: scar
+    depth: 7
+    pursuits:
+      - &h_endure_m { id: "hell_endure", name: "Chịu hình phạt đã định", default: true, growth: { karma: -3, essence: -1 } }
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 15", to: "hell_6" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 23", to: "hell_8" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_8
+    cosmology: underworld
+    name: Địa ngục tầng 8 – Băng sơn
+    text: Băng giá tràn khắp nơi. Hơi thở của bạn đóng thành sương ngay trước mặt.
+    imprint: scar
+    depth: 8
+    pursuits:
+      - *h_endure_m
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 16", to: "hell_7" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 24", to: "hell_9" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_9
+    cosmology: underworld
+    name: Địa ngục tầng 9 – Du oa
+    text: Những chiếc vạc lớn sôi sùng sục, hơi dầu nặng mùi khét phủ cả bầu trời đỏ.
+    imprint: scar
+    depth: 9
+    pursuits:
+      - *h_endure_m
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 17", to: "hell_8" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 25", to: "hell_10" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_10
+    cosmology: underworld
+    name: Địa ngục tầng 10 – Ngưu khanh
+    text: Một hố sâu vang tiếng trâu bò rống, nơi những ai từng đối xử tàn nhẫn với loài vật phải nghe lại tiếng kêu của chúng.
+    imprint: scar
+    depth: 10
+    pursuits:
+      - *h_endure_m
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 18", to: "hell_9" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 26", to: "hell_11" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_11
+    cosmology: underworld
+    name: Địa ngục tầng 11 – Thạch áp
+    text: Bầu trời là một tảng đá khổng lồ đè xuống, nặng đến mức ngay cả ý nghĩ cũng phải khom lưng.
+    imprint: scar
+    depth: 11
+    pursuits:
+      - *h_endure_m
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 19", to: "hell_10" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 27", to: "hell_12" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_12
+    cosmology: underworld
+    name: Địa ngục tầng 12 – Thung cữu
+    text: Tiếng chày giã vang đều như nhịp tim, không bao giờ dừng, dội vào cả giấc ngủ.
+    imprint: scar
+    depth: 12
+    pursuits:
+      - *h_endure_m
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 20", to: "hell_11" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 28", to: "hell_13" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_13
+    cosmology: underworld
+    name: Địa ngục tầng 13 – Huyết trì
+    text: Một hồ nước đỏ sẫm lặng lẽ trải rộng. Những ai mang nợ máu người đều phải đứng bên bờ.
+    imprint: scar
+    depth: 13
+    pursuits:
+      - &h_endure_d { id: "hell_endure", name: "Chịu hình phạt đã định", default: true, growth: { karma: -3, essence: -2 } }
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 21", to: "hell_12" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 29", to: "hell_14" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_14
+    cosmology: underworld
+    name: Địa ngục tầng 14 – Trách hình
+    text: Một đại sảnh trống trải và lạnh. Mọi tội trạng đều được đọc to trước hàng ngàn ánh mắt.
+    imprint: scar
+    depth: 14
+    pursuits:
+      - *h_endure_d
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 22", to: "hell_13" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 30", to: "hell_15" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_15
+    cosmology: underworld
+    name: Địa ngục tầng 15 – Hỏa sơn
+    text: Ngọn núi lửa nhả tro đỏ rực cả bầu trời, mọi thứ đều khô cháy và nứt nẻ.
+    imprint: scar
+    depth: 15
+    pursuits:
+      - *h_endure_d
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 23", to: "hell_14" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 31", to: "hell_16" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_16
+    cosmology: underworld
+    name: Địa ngục tầng 16 – Thạch ma
+    text: Hai cối đá khổng lồ xoay chậm chạp, và bạn nghe tiếng nghiến ken két từ rất xa.
+    imprint: scar
+    depth: 16
+    pursuits:
+      - *h_endure_d
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 24", to: "hell_15" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 32", to: "hell_17" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_17
+    cosmology: underworld
+    name: Địa ngục tầng 17 – Đao cứ
+    text: Một xưởng cưa vô tận, tiếng rít vang suốt ngày đêm mà không biết mệt.
+    imprint: scar
+    depth: 17
+    pursuits:
+      - *h_endure_d
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 25", to: "hell_16" }
+      - { id: "hell_down", name: "Sa xuống tầng sâu hơn", when: "soul.karma >= 33", to: "hell_18" }
+      - *h_gate
+    gate_options: *hell_gate
+  - id: hell_18
+    cosmology: underworld
+    name: Địa ngục tầng 18 – Vô gián
+    text: Nơi đáy cùng không có giờ giấc, không có khoảng nghỉ, chỉ có bóng tối kéo dài và một tiếng gọi rất nhỏ từ phía trên.
+    imprint: scar
+    depth: 18
+    pursuits:
+      - *h_endure_d
+      - *h_repent
+      - *h_defy
+      - { id: "hell_up", name: "Được giảm án, lên tầng trên", when: "soul.karma <= 26", to: "hell_17" }
+      - *h_gate
+    gate_options: *hell_gate

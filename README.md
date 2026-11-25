@@ -22,6 +22,7 @@ Set `DATABASE_URL` if Postgres is not on the default `127.0.0.1:55432`.
 make check        # fast (≤ 60s, fails above 120s): lint + Go/web tests + content linter
 make check-slow   # Postgres integration (testcontainers, needs Docker) + the proof-path balance run (~20 s)
 make balancesim   # Legacy distributions of the six proof paths, 10k Lives each, then the variety measure per Territory × period
+(cd tools && go run ./balancesim -afterlife 6000 -variety=false ../content)  # whole cycles: where Judgment sends Souls, Role ladders climbed, Realms reached, Afterlife vs Life length
 make content-release  # release gate: fails while any card is still `draft`
 make gen          # regenerate code from proto/SQL
 make world-data   # download the raw sources (not committed) and rebuild content/world/

@@ -18,11 +18,11 @@ export type FeedItem =
 export type Roster = { year: number; figures: Figure[] };
 
 /** Where the Soul is in its cycle (LifeView.stage); an older server leaves it empty, which is a Life. */
-export type Stage = "life" | "judgment" | "afterlife" | "gate" | "imprint" | "dissolved" | "abiding";
+export type Stage = "life" | "judgment" | "afterlife" | "gate" | "potion" | "imprint" | "dissolved" | "abiding";
 export const stageOf = (life: LifeView | null | undefined): Stage => (life?.stage || "life") as Stage;
 
 /** The stages whose decision is a scene answered with Choose, outside the year stream. */
-const SCENES: Stage[] = ["judgment", "gate", "imprint"];
+const SCENES: Stage[] = ["judgment", "gate", "potion", "imprint"];
 
 /**
  * The clock lives on the client (ADR 0001: the server keeps no clock). The server returns the

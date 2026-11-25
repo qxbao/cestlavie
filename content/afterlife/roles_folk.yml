@@ -1,0 +1,260 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# Afterlife Roles of the Underworld – Six Paths (phase 4b), part 2: the ladder of the folk deities, for
+# venerated Lives of merit: earth god → village tutelary god → mountain/river god → official of the Heavenly
+# Court → Jade Emperor. Source note: docs/game-design.md (Afterlife Roles, Realms of the first Cosmologies);
+# the ranks follow Vietnamese and Chinese folk religion (Thổ địa, Thành hoàng, Sơn thần, Hà bá, Ngọc Hoàng).
+roles:
+  - id: folk_deities
+    cosmology: underworld
+    name: Thần linh dân gian
+    text: Dân gian nhớ ơn bạn và lập bàn thờ cho bạn. Từ một vị thần nhỏ coi giữ một góc đất, bạn có thể đi lên từng bậc cho đến ngôi cao nhất của thiên đình.
+    realm: heaven
+    entry: faith == "folk" && realm == "heaven"
+    ranks:
+      - id: earth_god
+        name: Thổ địa
+        text: Bạn được giao một khoảnh đất nhỏ cuối xóm. Từ nay người ta thắp cho bạn ba nén hương vào mùng một và ngày rằm.
+        travel: [own, cosmology, mortal]
+        promote: year >= 10 && soul.merit >= 40 && soul.essence >= 30
+      - id: tutelary
+        name: Thành hoàng làng
+        text: Dân làng rước bạn vào đình, dựng bài vị và xin sắc phong. Từ nay mọi việc lớn nhỏ của làng đều được thưa trước bạn.
+        travel: [own, cosmology, mortal]
+        promote: year >= 24 && soul.merit >= 55 && soul.essence >= 35
+        demote: soul.essence < 20
+      - id: mountain_river
+        name: Sơn thần và Hà bá
+        text: Bạn được giao cai quản một dải núi sông, nơi mây mù và nước lũ đều phải xin phép bạn.
+        travel: [own, cosmology, mortal]
+        promote: year >= 40 && soul.merit >= 70 && soul.essence >= 35
+        demote: soul.essence < 25
+      - id: court_official
+        name: Quan thiên đình
+        text: Bạn nhận mũ cánh chuồn và được vào hầu ở điện Lăng Tiêu, giúp Ngọc Hoàng xem xét sổ sách ba cõi.
+        travel: [own, cosmology, mortal]
+        promote: year >= 58 && soul.merit >= 84 && soul.essence >= 30
+        demote: soul.essence < 25
+      - id: jade_emperor
+        name: Ngọc Hoàng
+        text: Bạn ngự trên ngai của thiên đình, và thần linh ba cõi cúi đầu chờ lệnh.
+        travel: [own, cosmology, mortal]
+        pursuits:
+          - { id: "reign_decree", name: "Ban chiếu chỉ cho ba cõi", growth: { merit: 2, essence: -1 } }
+          - { id: "reign_council", name: "Họp triều ở điện Lăng Tiêu", growth: { merit: 1, essence: 1 } }
+          - { id: "reign_abide", name: "An trú trên ngai trời", abide: true }
+    reign:
+      text: Bạn lên ngôi Ngọc Hoàng Thượng đế. Mọi vị thần, mọi tòa điện từ cõi âm tới trời cao đều nhìn về phía bạn, và những kẻ dòm ngó ngôi trời cũng bắt đầu rình rập.
+      abide_text: Bạn ở lại trên ngôi trời và không bước xuống nữa. Ba cõi vẫn xoay mà không cần bạn nhúng tay. Bạn đã rời khỏi vòng luân hồi.
+      overthrow:
+        when: soul.merit < 70
+        chance: 0.2
+        text: Các vị thần khác liên kết lật đổ bạn. Bạn bị đẩy khỏi ngai, và cửa luân hồi cuốn bạn đi.
+        imprint: scar
+    quests:
+      - id: village_boundary
+        name: Ranh giới đất
+        ranks: [earth_god]
+        steps:
+          - id: boundary
+            status: draft
+            sensitive: true
+            scene: [day, village]
+            title: Hai nhà tranh một bờ ruộng
+            text: Hai nhà hàng xóm cãi nhau về bờ ruộng giữa hai thửa đất. Cả hai đều đến thắp hương ở miếu thổ địa của bạn, mỗi người mong bạn đứng về phía mình.
+            choices:
+              - { id: "signal", label: "Báo mộng cho cả hai nhà", text: "Đêm ấy cả hai nhà cùng mơ thấy một cụ già chỉ vào cái cọc cũ chôn dưới gốc cây.", effects: { merit: 2 }, next: "market_day" }
+              - { id: "silent", label: "Lặng thinh để họ tự dàn xếp", text: "Bạn đứng nhìn họ cãi cho đến khi cả hai mỏi miệng và tự chia bờ ruộng.", effects: { essence: 1 }, next: "market_day" }
+          - id: market_day
+            status: draft
+            sensitive: true
+            scene: [day, market]
+            title: Phiên chợ làng
+            text: Bạn ra khỏi miếu để dạo một vòng chợ làng.
+            crossing: village_market
+            next: blessing
+          - id: blessing
+            status: draft
+            sensitive: true
+            scene: [day, altar]
+            title: Nén hương đầu tháng
+            text: Đầu tháng, một bà lão mang nải chuối và nén hương ra miếu, kể lể chuyện nhà với bạn như với một người thân.
+            choices:
+              - { id: "listen", label: "Lắng nghe bà kể cho tới cuối", text: "Bà kể hết nỗi lo rồi ra về nhẹ nhõm, và bạn cũng thấy lòng ấm lên.", effects: { merit: 2, essence: 1 } }
+              - { id: "grant", label: "Ban cho bà một giấc ngủ yên", text: "Đêm ấy bà ngủ ngon lần đầu sau nhiều tháng. Sáng hôm sau bà đem cả chục quả trứng ra miếu cúng bạn.", effects: { merit: 3, essence: -1 } }
+      - id: village_festival
+        name: Lễ hội đình làng
+        ranks: [tutelary]
+        steps:
+          - id: festival_plan
+            status: draft
+            sensitive: true
+            scene: [day, village]
+            title: Lễ hội đình làng
+            text: Làng chuẩn bị lễ hội lớn nhất trong năm ở đình, và các cụ trong hội đồng cãi nhau về chuyện lo liệu mâm lễ.
+            choices:
+              - { id: "inspire", label: "Gợi ý cho các cụ qua giấc mơ", text: "Sáng ra các cụ bỗng đồng thuận một cách lạ lùng, và không ai nhớ vì sao.", effects: { merit: 2 }, next: "fair" }
+              - { id: "leave", label: "Để dân làng tự lo", text: "Dân làng cãi nhau mất mấy ngày rồi cũng đâu vào đấy. Bạn đứng nhìn từ trên bàn thờ.", effects: { essence: 1 }, next: "fair" }
+          - id: fair
+            status: draft
+            sensitive: true
+            scene: [day, altar]
+            title: Ngày hội
+            text: Đến ngày hội, bạn xuống đình để xem dân làng rước kiệu.
+            crossing: temple_fair
+            next: offering
+          - id: offering
+            status: draft
+            sensitive: true
+            scene: [day, altar]
+            title: Mâm lễ lớn
+            text: Mâm lễ đã bày xong, hương khói nghi ngút. Dân làng khấn xin mưa thuận gió hòa, nhưng có một thôn nghèo chỉ đem được đĩa xôi nhỏ.
+            choices:
+              - { id: "equal", label: "Đón nhận mọi lễ vật như nhau", text: "Bạn nhận đĩa xôi nhỏ cũng như mâm cỗ lớn. Thôn nghèo ra về với gương mặt rạng rỡ.", effects: { merit: 3 }, next: "thanks" }
+              - { id: "favor", label: "Ưu ái nơi dâng nhiều lễ nhất", text: "Bạn chiếu cố nơi dâng mâm lớn và các cụ hài lòng. Thôn nghèo lặng lẽ cúi đầu rồi về.", effects: { essence: 2 }, next: "thanks" }
+          - id: thanks
+            status: draft
+            sensitive: true
+            scene: [night, altar]
+            title: Đêm sau lễ hội
+            text: Đình vắng người, chỉ còn tàn hương và vài chiếc lồng đèn chưa tắt. Bạn ngồi lại một mình trên bàn thờ.
+            choices:
+              - { id: "rest", label: "Nghỉ ngơi cho lại sức", text: "Bạn dựa vào cột đình, thấy sức quay lại sau một ngày dài.", effects: { essence: 3 } }
+              - { id: "watch", label: "Đi tuần quanh làng", text: "Bạn đi qua từng ngõ nhỏ, xem có ai cần giúp không.", effects: { merit: 2, essence: -1 } }
+      - id: drought_year
+        name: Năm hạn
+        ranks: [mountain_river]
+        steps:
+          - id: no_rain
+            status: draft
+            sensitive: true
+            scene: [day, famine]
+            title: Năm hạn
+            text: Cả mùa không có một giọt mưa. Suối cạn, ruộng nứt nẻ, dân dưới chân núi thay nhau lên miếu xin bạn ban nước.
+            choices:
+              - { id: "petition", label: "Lên thiên đình xin mưa", text: "Bạn đi qua tầng mây để thưa chuyện với Long Vương.", next: "negotiate" }
+              - { id: "spring", label: "Mở mạch nước ngầm dưới núi", text: "Bạn gọi một mạch nước đã ngủ yên từ lâu, và nước trào ra từ khe đá.", effects: { essence: -2, merit: 2 }, next: "village" }
+          - id: negotiate
+            status: draft
+            sensitive: true
+            scene: [day, altar]
+            title: Long Vương và bản tấu
+            text: Long Vương nhận bản tấu của bạn và hỏi lại rằng nước là của trời, lấy gì để đền cho những mùa mưa đã qua.
+            choices:
+              - { id: "promise", label: "Hứa giữ rừng đầu nguồn", text: "Long Vương gật đầu và hẹn ban mưa trong bảy ngày.", effects: { merit: 2 }, next: "village" }
+              - { id: "insist", label: "Nài nỉ vì dân đang khổ", text: "Long Vương thở dài rồi cũng gật đầu, dù không hẳn là bằng lòng.", effects: { essence: -1, merit: 1 }, next: "village" }
+          - id: village
+            status: draft
+            sensitive: true
+            scene: [day, famine]
+            title: Làng dưới chân núi
+            text: Bạn xuống núi để xem dân làng sống ra sao trong năm hạn.
+            crossing: drought_village
+            next: rain
+          - id: rain
+            status: draft
+            sensitive: true
+            scene: [rain]
+            title: Cơn mưa đầu mùa
+            text: Mưa rơi xuống suốt đêm. Sáng ra, dân làng đổ ra ruộng và reo hò, và tiếng reo vọng lên tận đỉnh núi.
+            choices:
+              - { id: "humble", label: "Lặng lẽ rút đi, không nhận công", text: "Bạn ngồi dưới mưa ở đỉnh núi và để dân làng tin rằng trời thương họ.", effects: { merit: 3 } }
+              - { id: "accept", label: "Nhận lễ tạ ơn của dân làng", text: "Dân làng bày mâm lễ ở chân núi. Bạn nhận lấy từng nén hương và thấy sức mạnh dâng lên.", effects: { essence: 3, merit: 1 } }
+      - id: heavenly_audit
+        name: Sổ sách ba cõi
+        ranks: [court_official]
+        steps:
+          - id: ledger
+            status: draft
+            sensitive: true
+            scene: [day, desk]
+            title: Sổ sách ba cõi
+            text: Ngọc Hoàng giao cho bạn xem xét sổ sách các vị thần, từ miếu nhỏ đầu làng tới núi sông xa xôi. Chồng sổ cao hơn đầu người.
+            choices:
+              - { id: "thorough", label: "Xem từng trang một", text: "Bạn dành nhiều tháng đối chiếu từng khoản. Khi xong, mắt bạn đã mỏi nhưng sổ sách rõ ràng.", effects: { essence: -2, merit: 2 }, next: "corruption" }
+              - { id: "sample", label: "Chọn vài nơi để kiểm tra", text: "Bạn rút vài cuốn ngẫu nhiên để xem. Phần lớn đều ổn, và bạn tiết kiệm được nhiều công sức.", effects: { essence: 1 }, next: "corruption" }
+          - id: corruption
+            status: draft
+            sensitive: true
+            scene: [night, desk]
+            title: Một vị thần nhận quà
+            text: Trong sổ có một vị thần núi thu thêm lễ vật của dân, nhiều hơn mức quy định. Vị thần ấy là người quen cũ của bạn.
+            choices:
+              - { id: "report", label: "Báo lên Ngọc Hoàng", text: "Bạn ghi rõ vào tấu chương. Vị thần kia nhìn bạn một lần rồi cúi đầu.", effects: { merit: 3 }, next: "verdict" }
+              - { id: "warn", label: "Nhắc kín đáo để ông ấy tự sửa", text: "Bạn gửi một bức thư ngắn. Ông ấy trả lại phần thu dư và gửi lời cảm tạ.", effects: { merit: 1, essence: 1 }, next: "verdict" }
+          - id: verdict
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Tấu chương cuối năm
+            text: Đến cuối năm bạn phải trình lên Ngọc Hoàng một bản tấu tổng kết, nêu rõ điều tốt và điều chưa tốt của các vị thần.
+            choices:
+              - { id: "honest", label: "Viết thẳng cả điều chưa tốt", text: "Ngọc Hoàng đọc xong lặng lẽ gật đầu. Ngài nói đó là bản tấu hiếm hoi không tô vẽ.", effects: { merit: 3 } }
+              - { id: "gentle", label: "Nhấn mạnh điều tốt, nói nhẹ điều chưa tốt", text: "Triều thần hài lòng với bản tấu hòa nhã của bạn, và không ai bị khiển trách.", effects: { essence: 2 } }
+      - id: succession
+        name: Người kế vị
+        ranks: [jade_emperor]
+        steps:
+          - id: heir
+            status: draft
+            sensitive: true
+            scene: [day, altar]
+            title: Người kế vị
+            text: Triều thần thì thầm về chuyện ai sẽ ngồi lên ngôi trời khi bạn rời đi. Hai vị quan lớn đang âm thầm kết phe.
+            choices:
+              - { id: "pick", label: "Chỉ định sớm một người kế vị", text: "Bạn gọi người ấy lên điện và công bố ngay. Phe còn lại im lặng, nhưng không hẳn là phục.", effects: { merit: 2, essence: -1 }, next: "rebels" }
+              - { id: "silent", label: "Giữ im lặng và quan sát", text: "Bạn cười nhẹ trước mọi câu hỏi. Cả hai phe tiếp tục lấy lòng bạn.", effects: { essence: 1 }, next: "rebels" }
+          - id: rebels
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Tin báo nổi loạn
+            text: Một đạo thiên binh ở biên giới nổi loạn vì lương thực bị cắt xén. Họ viết thư xin gặp bạn thay vì đòi đánh.
+            choices:
+              - { id: "hear", label: "Cho họ vào điện bày tỏ", text: "Bạn nghe họ nói tới cuối, rồi hạ lệnh trị tội kẻ cắt xén lương.", effects: { merit: 3 }, next: "decree" }
+              - { id: "crush", label: "Điều quân dẹp loạn", text: "Cuộc dẹp loạn kết thúc nhanh, nhưng nhiều thiên binh nhìn bạn bằng ánh mắt xa lạ.", effects: { essence: 1, merit: -1 }, next: "decree" }
+          - id: decree
+            status: draft
+            sensitive: true
+            scene: [day, altar]
+            title: Chiếu chỉ cuối cùng của năm
+            text: Bạn ngồi viết chiếu chỉ trên giấy vàng. Ngoài kia, ba cõi chờ lệnh từ bàn tay bạn.
+            choices:
+              - { id: "mercy", label: "Ban lệnh xá tội cho những kẻ nhỏ", text: "Khắp ba cõi, những kẻ phạm lỗi nhỏ được tha. Lời chúc tụng vang lên cả ở những góc xa nhất.", effects: { merit: 3 } }
+              - { id: "order", label: "Ban lệnh siết kỷ cương", text: "Kỷ cương được giữ vững, và những kẻ định lợi dụng thời loạn phải dừng tay.", effects: { essence: 2, merit: 1 } }
+    crossings:
+      - id: village_market
+        status: draft
+        sensitive: true
+        scene: [day, market]
+        title: Phiên chợ làng
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Tiếng mặc cả, tiếng gà vịt và mùi bánh nóng bốc lên khắp chợ, và chẳng ai ngờ có vị thần ghé qua."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Giữa chợ làng, {name}, {age} tuổi, đang mua một nải chuối và chợt quay nhìn về phía bạn như thấy điều gì quen thuộc."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "walk", label: "Đi dạo một vòng cho biết dân tình", text: "Bạn đi qua từng hàng quán, nghe tiếng cười nói, và thấy mình nhớ cuộc sống cũ.", effects: { memory: 1, essence: 1 } }
+          - { id: "bless", label: "Phù hộ cho những hàng quán nghèo", text: "Một hàng rau ế bỗng đông khách trong chốc lát. Bà chủ quán ngạc nhiên rồi mỉm cười.", effects: { merit: 2 } }
+      - id: temple_fair
+        status: draft
+        sensitive: true
+        scene: [day, altar]
+        title: Ngày hội đình làng
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Chiêng trống vang dội, kiệu rước đi qua những dãy cờ đỏ, và dân làng đổ ra đường đón bạn."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Chiêng trống vang dội, và {name}, {age} tuổi, đứng trong đám rước, đưa tay vẫy theo kiệu như vẫy một người thân."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "ride", label: "Ngồi yên trong kiệu cho dân làng khiêng", text: "Kiệu chao nhẹ trên vai những người trẻ tuổi. Bạn nghe tiếng họ thở và thấy lòng thương mến.", effects: { merit: 2 } }
+          - { id: "slip", label: "Lẫn vào đám đông xem hội", text: "Bạn đứng lẫn giữa đám đông, nghe người ta kể chuyện về mình theo cách chính bạn cũng không nhận ra.", effects: { essence: 2 } }
+      - id: drought_village
+        status: draft
+        sensitive: true
+        scene: [day, famine]
+        title: Làng trong năm hạn
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Giếng làng cạn đáy, trẻ con ngồi ủ rũ bên cổng, và ruộng chỉ còn những vệt nứt dài như vết sẹo."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Giếng làng cạn đáy, và {name}, {age} tuổi, đang xách một thùng nước nhỏ đi rất xa, lưng còng xuống vì mệt."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "stay", label: "Ở lại cho đến khi mưa về", text: "Bạn đứng canh bên giếng mấy ngày liền. Khi mây kéo về, bạn mới rời đi.", effects: { merit: 3, essence: -2 } }
+          - { id: "hurry", label: "Về núi lo việc xin mưa cho nhanh", text: "Bạn quay đi thật nhanh để lo việc xin mưa, dù lòng còn vướng những đôi mắt trẻ con.", effects: { essence: 1 } }

@@ -37,11 +37,42 @@ type Cosmology struct {
 	Stats []AfterStat `yaml:"stats"`
 	// Vital is the stat whose fall to 0 is the second death.
 	Vital string `yaml:"vital"`
+	// DepthStat (optional) is a Cosmology stat that always mirrors the Depth of the Soul's Realm (0 in an
+	// unlayered Realm), so events and conditions can read how deep the Soul is.
+	DepthStat string `yaml:"depth_stat"`
 	// SecondDeathText is shown when it happens; SecondDeathImprint (a negative Imprint) is what it costs.
 	SecondDeathText string `yaml:"second_death_text"`
 	// GateText is the line of the year the Rebirth Gate opens.
 	GateText           string `yaml:"gate_text"`
 	SecondDeathImprint string `yaml:"second_death_imprint"`
+	// Potion (optional) is the scene at a chosen Rebirth Gate where the Soul decides whether to keep its
+	// past-life memory (Meng Po's soup in the Underworld – Six Paths).
+	Potion *Potion `yaml:"potion"`
+}
+
+// PotionChoice is one answer to the Potion scene.
+type PotionChoice struct {
+	Label string `yaml:"label"`
+	Text  string `yaml:"text"` // the outcome line
+}
+
+// Potion is the memory choice at a Rebirth Gate. Drinking wipes the shared past-life memory (the default
+// outcome of every rebirth); refusing keeps it, at the cost of the Refuse Imprint, and gives the next Life
+// at least Refuse.Memory of it, which is what makes a memory Anomaly possible there.
+type Potion struct {
+	Title  string        `yaml:"title"`
+	Text   string        `yaml:"text"`
+	Drink  PotionChoice  `yaml:"drink"`
+	Refuse PotionRefusal `yaml:"refuse"`
+}
+
+// PotionRefusal is the answer that keeps the memory.
+type PotionRefusal struct {
+	PotionChoice `yaml:",inline"`
+	// Imprint is the cost of refusing (an Imprint id).
+	Imprint string `yaml:"imprint"`
+	// Memory is the least memory a refusing Soul carries into its next Life (0–100).
+	Memory int `yaml:"memory"`
 }
 
 // JudgmentRule is one declarative rule of a Faith: the first rule whose condition holds sends the Soul to Realm.
@@ -117,6 +148,9 @@ type Realm struct {
 	Imprint string `yaml:"imprint"`
 	// Depth (optional) is the level of the Realm in its Cosmology, e.g. 1–18 of the hell levels; 0 = not layered.
 	Depth int `yaml:"depth"`
+	// AbideText (optional) is shown when a Soul leaves the Cycle from this Realm: a Realm Pursuit may
+	// Abide (e.g. the Pure Land) only with it and a `when` condition.
+	AbideText string `yaml:"abide_text"`
 }
 
 // Imprint is what an Afterlife leaves on a Soul: it lasts Lives Lives, then fades.
@@ -408,6 +442,9 @@ func (b *Bundle) checkCosmology(a *Afterlife, c *Cosmology, bad func(error)) {
 	if c.Vital == StatMemory || !ids[c.Vital] {
 		f("vital stat %q must be one of the Cosmology's own stats", c.Vital)
 	}
+	if c.DepthStat != "" && (c.DepthStat == c.Vital || !ids[c.DepthStat] || c.DepthStat == StatMemory) {
+		f("depth_stat %q must be a Cosmology stat other than the vital one", c.DepthStat)
+	}
 	if c.SecondDeathText == "" || c.GateText == "" {
 		f("second_death_text and gate_text must not be empty")
 	}
@@ -415,6 +452,17 @@ func (b *Bundle) checkCosmology(a *Afterlife, c *Cosmology, bad func(error)) {
 		f("second_death_imprint: broken reference %q", c.SecondDeathImprint)
 	} else if im.Kind != "negative" {
 		f("second_death_imprint %q must be a negative Imprint", im.ID)
+	}
+	if p := c.Potion; p != nil {
+		if p.Title == "" || p.Text == "" || p.Drink.Label == "" || p.Drink.Text == "" || p.Refuse.Label == "" || p.Refuse.Text == "" {
+			f("potion needs a title, a text and a label and a text for both answers")
+		}
+		if p.Refuse.Memory < 1 || p.Refuse.Memory > 100 {
+			f("potion: refuse.memory %d must be within [1,100]", p.Refuse.Memory)
+		}
+		if a.Imprint(p.Refuse.Imprint) == nil {
+			f("potion: broken reference refuse.imprint=%q", p.Refuse.Imprint)
+		}
 	}
 	for _, r := range a.Realms {
 		if r.Cosmology == c.ID {
@@ -493,8 +541,8 @@ func (b *Bundle) checkRealm(a *Afterlife, r *Realm, bad func(error)) {
 				pf("the default Pursuit must be always available and neither travel nor open the Gate")
 			}
 		}
-		if p.Abide {
-			pf("only a Pursuit of a top rank can Abide")
+		if p.Abide && (p.When == "" || r.AbideText == "") {
+			pf("a Realm Pursuit can Abide only with a `when` condition and the Realm's abide_text")
 		}
 		checkPursuit(a, p, cosmo, r.ID, pf)
 	}

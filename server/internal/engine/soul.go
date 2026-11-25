@@ -16,6 +16,7 @@ const (
 	StageJudgment  Stage = "judgment"  // a finished Life awaits the player to step into the verdict
 	StageAfterlife Stage = "afterlife" // playing in a Realm
 	StageGate      Stage = "gate"      // choosing a rebirth option (or forced to take the only one)
+	StagePotion    Stage = "potion"    // the option is taken; drink the Cosmology's potion (forget) or refuse it (remember)
 	StageImprint   Stage = "imprint"   // a fourth Imprint arrived: choose one to drop
 	StageDissolved Stage = "dissolved" // deliberate atheism: the Soul is gone, the only end
 	StageAbiding   Stage = "abiding"   // Abiding on a throne: the Soul left the Cycle, the other end
@@ -25,6 +26,8 @@ const (
 const (
 	ChoiceContinue = "continue" // leave the Judgment scene
 	ChoiceStay     = "stay"     // leave a chosen Rebirth Gate unused
+	ChoiceDrink    = "drink"    // drink the potion at the Gate: the past-life memory is wiped
+	ChoiceRefuse   = "refuse"   // refuse it: the memory is kept, at a cost
 )
 
 // HeldImprint is an Imprint a Soul holds and the Lives it still lasts.
@@ -125,7 +128,7 @@ func (s *Soul) Life() *Life { return s.life }
 
 // Afterlife returns the Afterlife being played, also while its Rebirth Gate is open (nil otherwise).
 func (s *Soul) Afterlife() *Afterlife {
-	if s.stage != StageAfterlife && s.stage != StageGate && s.stage != StageAbiding {
+	if s.stage != StageAfterlife && s.stage != StageGate && s.stage != StagePotion && s.stage != StageAbiding {
 		return nil
 	}
 	return s.after
@@ -234,12 +237,16 @@ func (s *Soul) Pending() *Decision {
 			d.Choices = append(d.Choices, ChoiceOption{ID: ChoiceStay, Label: t.GateStay})
 		}
 		return d
+	case StagePotion:
+		p := s.after.cosmo.Potion
+		return &Decision{EventID: "potion", Title: p.Title, Text: p.Text, Picture: s.stagePicture(),
+			Choices: []ChoiceOption{{ID: ChoiceDrink, Label: p.Drink.Label}, {ID: ChoiceRefuse, Label: p.Refuse.Label}}}
 	case StageImprint:
 		d := &Decision{EventID: "imprint", Title: t.ImprintTitle, Text: t.ImprintText, Picture: s.stagePicture()}
 		for _, h := range s.imprints {
 			d.Choices = append(d.Choices, ChoiceOption{ID: h.ID, Label: s.c.Afterlife.Imprint(h.ID).Name})
 		}
-		if s.incoming[0] != s.forced { // the second death's Imprint cannot be refused
+		if s.incoming[0] != s.forced { // a forced cost (second death, refused soup) cannot be refused
 			d.Choices = append(d.Choices, ChoiceOption{ID: s.incoming[0], Label: s.c.Afterlife.Imprint(s.incoming[0]).Name})
 		}
 		return d
@@ -259,6 +266,8 @@ func (s *Soul) Choose(id string) ([]Entry, error) {
 		return s.leaveJudgment(id)
 	case StageGate:
 		return s.takeGate(id)
+	case StagePotion:
+		return s.takePotion(id)
 	case StageImprint:
 		return s.dropImprint(id)
 	}
@@ -371,9 +380,38 @@ func (s *Soul) takeGate(id string) ([]Entry, error) {
 			s.incoming = append(s.incoming, im)
 		}
 	}
+	forced := s.gate.Forced
 	s.gate = nil
+	entry := []Entry{{EventID: "gate", Title: opt.Label, Text: opt.CostText}}
+	if s.after.cosmo.Potion != nil {
+		if forced {
+			s.memory = 0 // the potion is forced down a Soul that has no choice
+		} else {
+			s.stage = StagePotion
+			return entry, nil
+		}
+	}
 	s.takeImprints()
-	return []Entry{{EventID: "gate", Title: opt.Label, Text: opt.CostText}}, nil
+	return entry, nil
+}
+
+// takePotion answers the potion scene: drinking wipes the memory, refusing keeps it (at least the
+// Cosmology's floor of it) and brings the Imprint that is its cost.
+func (s *Soul) takePotion(id string) ([]Entry, error) {
+	p := s.after.cosmo.Potion
+	var text string
+	switch id {
+	case ChoiceDrink:
+		s.memory, text = 0, p.Drink.Text
+	case ChoiceRefuse:
+		s.memory, text = max(s.memory, p.Refuse.Memory), p.Refuse.Text
+		s.incoming = append([]string{p.Refuse.Imprint}, s.incoming...)
+		s.forced = p.Refuse.Imprint // the cost cannot be refused at a full Imprint drop: keeping the memory is never free
+	default:
+		return nil, fmt.Errorf("choice %q does not belong to the potion scene", id)
+	}
+	s.takeImprints()
+	return []Entry{{EventID: "potion", Title: p.Title, Text: text}}, nil
 }
 
 // takeImprints takes the waiting Imprints one by one; a fourth stops at the drop-one choice.
@@ -405,7 +443,7 @@ func (s *Soul) dropImprint(id string) ([]Entry, error) {
 	arriving := s.c.Afterlife.Imprint(s.incoming[0])
 	if id == arriving.ID { // refusing the new one
 		if id == s.forced {
-			return nil, fmt.Errorf("the second death's Imprint %q cannot be refused: drop another", id)
+			return nil, fmt.Errorf("imprint %q is a cost that cannot be refused (second death, refused soup): drop another", id)
 		}
 		s.incoming = s.incoming[1:]
 	} else if i := slices.IndexFunc(s.imprints, func(h HeldImprint) bool { return h.ID == id }); i >= 0 {
@@ -441,6 +479,7 @@ func (s *Soul) reborn() {
 	for k, v := range opt.Start {
 		m.Stats[k] += v
 	}
+	m.Memory = s.memory
 	l, err := StartWith(s.c, mix(s.seed, s.lives, 1), b, m)
 	if err != nil { // the content linter guarantees a valid era and Territories
 		panic(fmt.Sprintf("rebirth option %q: %v", opt.ID, err))

@@ -337,7 +337,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		v.Imprints = append(v.Imprints, &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Left: int32(h.Left)})
 	}
 	switch sl.Stage() { // the scenes between stages are answered with Choose; event cards come with the years
-	case engine.StageJudgment, engine.StageGate, engine.StageImprint:
+	case engine.StageJudgment, engine.StageGate, engine.StagePotion, engine.StageImprint:
 		v.Pending = decisionPB(sl.Pending())
 	}
 	return v

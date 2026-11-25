@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"math"
 	"os"
+	"path/filepath"
 	"reflect"
 	"testing"
 
@@ -14,6 +15,37 @@ import (
 )
 
 var update = flag.Bool("update", false, "rewrite the golden file")
+
+// loadSandbox is loadSample with the Afterlife swapped for the small three-Realm sandbox of
+// testdata/sample-afterlife (Realms shadow, blessed and torment, one Role ladder). The seam tests that walk a
+// Soul from Realm to Realm by id use it, so they do not depend on the shipped Cosmology; the golden replay
+// runs on the shipped content.
+func loadSandbox(t *testing.T) *content.Bundle {
+	t.Helper()
+	dir := t.TempDir()
+	if err := os.CopyFS(dir, os.DirFS("../../../content")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.RemoveAll(filepath.Join(dir, "afterlife")); err != nil {
+		t.Fatal(err)
+	}
+	shipped, _ := filepath.Glob(filepath.Join(dir, "events", "afterlife_*.yml"))
+	for _, p := range shipped {
+		if err := os.Remove(p); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, src := range []string{"testdata/sample-afterlife", "testdata/extra-content"} {
+		if err := os.CopyFS(dir, os.DirFS(src)); err != nil && !errors.Is(err, fs.ErrExist) {
+			t.Fatal(err)
+		}
+	}
+	b, err := content.Load(os.DirFS(dir))
+	if err != nil {
+		t.Fatalf("sandbox content must be valid: %v", err)
+	}
+	return b
+}
 
 // loadSample loads the game content plus the test-only sample events of testdata/extra-content, which
 // the seeded scenarios of these tests rely on (they are not game content and never ship).

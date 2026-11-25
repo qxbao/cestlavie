@@ -26,13 +26,12 @@ Do not copy the name, text or UI of 1in8b.
 
 ## Scenes and graphics
 
-- Every year and every card has a minimal illustration. Style: **layered paper-cut / shadow-puppet silhouettes** (inspired by shadow puppetry, Đông Hồ prints and temple hell paintings), flat layers stacked in depth, one palette per Realm (Underworld grey-blue, Hell red-black, Heavenly Court gold-jade). Deliberately not pixel art, to stay clear of 1in8b's look.
-- Drawn entirely in code (SVG) from silhouette parts, so thousands of combinations need no artist; the part atlas is separate so an artist can replace it later without engine changes.
-- The engine sends a **scene descriptor** with every year and card; the web composes layers from it:
-  - Life: setting by Territory and era (village, city, stilt house, Western street), day/night from the clock, season and weather, Figures from the roster at their age, props by Pursuit (desk, market stall, rifle, gambling table), event overlays (war fire, flood, famine);
-  - Afterlife: Realm backdrop with its depth (18 hell levels, nine circles), Soul silhouette by Role and rank (faint wandering spirit, soul-collector with tablet, Yama on the throne);
-  - mortal crossing: the mortal scene tinted ghostly, the Soul as a translucent shadow.
-- Content cards may add a few scene tags (`scene: [market, night, fire]`) from a vocabulary checked by contentlint; untagged cards get a scene inferred from context.
+- Every year and every card is staged as a **shadow-puppet play** in the spirit of Javanese wayang kulit (reference: `docs/reference/wayang-kulit-reference.png`). One shared stage frames every scene: an ivory screen backlit by an oil lamp that flickers, a rail at the bottom where puppets are planted, gunungan (tree-of-life) shapes on both sides, a dark audience silhouette in the foreground. Each Life is one play on the stage of the Cycle.
+- Figures are puppets in profile with jointed arms, visible control rods, perforated ornament the lamp shines through and painted fills with gold edges; their costume and silhouette follow the Territory and era (áo dài/khăn đóng, Qing robes, sari/dhoti, Western dress, period uniforms).
+- Depth follows shadow-play physics: puppets pressed to the screen are sharp and coloured, puppets held back become larger, darker, blurred shadows; plus the screen backdrop and the audience foreground.
+- In the Afterlife the lamp colour follows the Realm (Underworld cold blue, Hell red, Heavenly Court gold) and the backdrop changes; the stage stays. A new year pulls the old puppets down and plants new ones with a lamp flicker; decision cards appear as the narrator's (dalang's) lines at the edge of the screen; all motion is off under reduced motion.
+- Drawn in code (SVG) from a part atlas kept apart from the renderer, so hand-drawn puppets can replace it later. Not pixel art, nothing resembling 1in8b.
+- The engine sends a **scene descriptor** with every year and card (Life: setting by Territory and era, time/season/weather, Figures from the roster at their age, Pursuit props, event overlays; Afterlife: Realm backdrop and depth, Soul by Role and rank; crossing: mortal scene tinted ghostly, the Soul as a translucent shadow). Cards may add scene tags from a vocabulary checked by contentlint.
 
 ## Content
 
@@ -121,6 +120,7 @@ Do not copy the name, text or UI of 1in8b.
 ### Realms of the first Cosmologies (phase 4b)
 
 - **Underworld – Six Paths** (Buddhism, Vietnamese/Chinese folk religion, Hinduism):
+  - each Faith has its own Judgment rules: the Pure Land is Buddhism's alone; devout Hindus rise to the heavens (svarga) and the rites of the living open the ancestors' realm (pitrloka);
   - the Underworld of the Ten Courts of Yama, where every Soul arrives and is tried, with the Homeward Terrace (looking back at home; the gate to mortal crossings) and the City of the Wrongly Dead (for unjust and early deaths, incl. children);
   - Hell of 18 levels (depth is a stat; climb or sink level by level);
   - Hungry-ghost realm; Asura realm (endless battle, where violent and dark Lives fare equal or better);

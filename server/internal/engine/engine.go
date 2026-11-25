@@ -138,6 +138,7 @@ type Life struct {
 	terr      *content.Territory
 	faith     string  // the Faith the Life holds now (the birth Faith until a Conversion)
 	atheist   bool    // deliberate atheism was confirmed: the Life ends in Dissolution
+	memory    int     // past-life memory carried in (0 for a Soul that drank Meng Po's soup)
 	hazard    float64 // individual death-hazard modifier (Birth Standing, income fifth)
 	year      int
 	stats     Stats
@@ -170,6 +171,9 @@ func Start(c *content.Bundle, seed uint64, b Birth) (*Life, error) {
 type Mods struct {
 	Stats  map[string]int // stat deltas, clamped to the stat's range
 	Skills map[string]int // Skill deltas, clamped to 0–100
+	// Memory is the past-life memory the Soul carries into the Life (0–100). Events read it as `memory`:
+	// it is what makes a memory Anomaly possible.
+	Memory int
 }
 
 // StartWith is Start with Mods applied to the starting stats and Skills.
@@ -193,6 +197,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		main:      c.DefaultPursuit().ID,
 		status:    Running,
 		used:      map[string]bool{},
+		memory:    max(0, min(100, m.Memory)),
 	}
 	for _, s := range content.Stats {
 		*l.stats.ptr(s) = c.Life.StartStats[s]
@@ -407,7 +412,7 @@ func (l *Life) env() content.Env {
 		Heat: l.stats.Heat, Underworld: l.stats.Underworld, Devotion: l.stats.Devotion, Faith: l.faith,
 		Skills: l.skills, Alive: alive,
 		Standing: l.origin.Standing, Territory: l.origin.Territory, Polity: l.terr.PolityAt(l.year).ID,
-		Pursuit: l.main, Secondary: l.second,
+		Pursuit: l.main, Secondary: l.second, Memory: l.memory,
 		GDP: ty.GDP / 1000, Gini: ty.Gini,
 	}
 }

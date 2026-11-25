@@ -1,80 +1,268 @@
 # yaml-language-server: $schema=../schema/afterlife.schema.json
-# SAMPLE Realms of the sample Cosmology. `growth` changes Cosmology stats every year; `to` moves the Soul to
-# another Realm of the same Cosmology; `gate` opens the Rebirth Gate. A Gate always offers the options
-# without `when`, plus the ones whose `when` holds (the "better" ones), at most three.
+# Realms of the Underworld – Six Paths (phase 4b), except the eighteen hells (hells.yml). `growth` changes
+# Cosmology stats every year; `to` moves the Soul to another Realm of the same Cosmology; `gate` opens the
+# Rebirth Gate. A Gate always offers the options without `when`, plus the ones whose `when` holds (the
+# "better" ones, listed first), at most three. Source note: docs/game-design.md (Realms of the first
+# Cosmologies); the Ten Courts, the Homeward Terrace, the City of the Wrongly Dead, the six paths and the
+# Pure Land follow the common East Asian tradition.
 realms:
-  - id: blessed
+  # The Ten Courts of Yama: every Soul that is not sent straight to a destination is tried here.
+  - id: ten_courts
     cosmology: underworld
-    name: Cõi Phúc
-    text: Ánh sáng dịu dàng bao quanh bạn. Những người đi trước mỉm cười chào đón bạn đến cõi phúc.
-    imprint: blessing
+    name: Thập điện Diêm Vương
+    text: Mười tòa điện nối nhau dưới bầu trời xám, mỗi điện do một vị vua cai quản. Hàng dài những hồn người đứng chờ tới phiên xử của mình.
     pursuits:
-      - { id: blessed_rest, name: Nghỉ dưới bóng cây, default: true, growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
-      - { id: blessed_teach, name: Giảng đạo cho người mới đến, growth: { merit: 3, essence: -1, memory: 1 }, meets: [{ role: patron, chance: 0.1 }] }
-      - { id: blessed_descend, name: Xuống cõi âm, to: shadow }
-      - { id: blessed_gate, name: Đến Cửa luân hồi, gate: true }
+      - { id: "courts_wait", name: "Chờ tới phiên xử", default: true, growth: { merit: 1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "courts_serve", name: "Làm việc vặt cho các điện", growth: { merit: 2, essence: -1 }, meets: [{ role: patron, chance: 0.1 }] }
+      - { id: "courts_atone", name: "Làm việc thiện để chuộc lỗi", growth: { merit: 1, karma: -2, essence: -1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "courts_argue", name: "Cãi lý với phán quan", growth: { merit: -1, karma: 1, essence: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
+      - { id: "courts_to_terrace", name: "Lên Vọng hương đài", to: "homeward_terrace" }
+      - { id: "courts_to_heaven", name: "Xin lên thiên đình", when: "soul.merit >= 70 && soul.karma <= 35", to: "heaven" }
+      - { id: "courts_to_ancestors", name: "Về với tổ tiên", when: "soul.merit >= 40 && soul.karma <= 45", to: "ancestors" }
+      - { id: "courts_to_hell", name: "Nhận án xuống địa ngục", when: "soul.karma >= 60", to: "hell_1" }
+      - { id: "courts_to_hungry", name: "Rơi vào cõi ngạ quỷ", when: "soul.karma >= 50 && soul.merit < 30", to: "hungry_ghosts" }
+      - { id: "courts_to_asura", name: "Theo tiếng trống chiến", when: "soul.karma >= 50 && soul.essence >= 50", to: "asura" }
+      - { id: "courts_to_animal", name: "Chịu kiếp súc sinh", when: "soul.karma >= 55 && soul.merit < 40", to: "animal" }
+      - { id: "courts_gate", name: "Đến Cửa luân hồi", gate: true }
     gate_options:
-      - id: scholar_house
+      - &g_scholar
+        id: scholar_house
         label: Một gia đình khoa bảng ở Bắc Kỳ cuối thế kỷ XIX
         cost_text: Cái giá là một lời thề phải giữ, nặng như xiềng xích.
         when: soul.merit >= 60
         years: [1870, 1899]
         territories: [vietnam_north]
         imprint: oath
-      - id: fishing_village
-        label: Một làng chài ở Nam Kỳ trong thời loạn
-        cost_text: Cái giá là một khởi đầu nghèo khó.
-        years: [1850, 1899]
-        territories: [vietnam_south]
-        start: { wealth: -8 }
-      - id: american_city
-        label: Một thành phố lớn ở Mỹ vào khoảng năm 2040
-        cost_text: Cái giá là rời xa mọi người thân quen của kiếp trước.
-        years: [2030, 2050]
-        territories: [usa]
-        start: { relations: -10 }
-  - id: shadow
-    cosmology: underworld
-    name: Cõi Âm
-    text: Sương mù phủ kín mọi lối đi. Bạn đứng giữa cõi âm, nơi những hồn người đi lại như những cái bóng.
-    pursuits:
-      - { id: shadow_wander, name: Lang thang trong sương, default: true, growth: { merit: 1 }, meets: [{ role: friend, chance: 0.1 }, { role: enemy, chance: 0.05 }] }
-      - { id: shadow_ascend, name: Tìm đường lên cõi phúc, when: soul.merit >= 50, to: blessed }
-      - { id: shadow_descend, name: Dấn thân xuống cõi khổ, to: torment }
-      - { id: shadow_gate, name: Đến Cửa luân hồi, gate: true }
-    gate_options:
-      - id: industrial_town
-        label: Một thị trấn công nghiệp ở Anh đầu thế kỷ XX
-        cost_text: Cái giá là một tuổi thơ lam lũ.
-        years: [1900, 1930]
-        territories: [uk]
-        start: { health: -5, wealth: -5 }
-      - id: delta_family
+      - &g_temple
+        id: temple_village
+        label: Một ngôi làng có chùa cổ ở miền Bắc
+        cost_text: Cái giá là một nếp sống nhiều ràng buộc lễ nghi.
+        when: soul.merit >= 45
+        years: [1900, 1945]
+        territories: [vietnam_north]
+        start: { happiness: -3 }
+      - &g_farm
+        id: delta_farm
         label: Một gia đình nông dân ở đồng bằng Nam Kỳ
         cost_text: Cái giá là một khởi đầu không có chút của cải nào.
-        years: [1900, 1950]
+        years: [1880, 1950]
         territories: [vietnam_south]
         start: { wealth: -5 }
-  - id: torment
+      - &g_village
+        id: north_village
+        label: Một làng quê nghèo ở Bắc Kỳ
+        cost_text: Cái giá là phải quen với nhọc nhằn từ nhỏ.
+        years: [1850, 1930]
+        territories: [vietnam_north]
+        start: { health: -3 }
+      - &g_coast
+        id: coast_fishers
+        label: Một làng chài ở miền Trung
+        cost_text: Cái giá là những mùa biển động và bữa cơm thiếu thốn.
+        years: [1900, 1960]
+        territories: [vietnam_north_central, vietnam_south_central]
+        start: { wealth: -6 }
+  # The Homeward Terrace: a high platform from which the dead look back at home.
+  - id: homeward_terrace
     cosmology: underworld
-    name: Cõi Khổ
-    text: Nơi đây nóng bức và tối tăm. Mỗi ngày trôi qua đều rút cạn sức lực của bạn.
-    imprint: scar
-    depth: 1
+    name: Vọng hương đài
+    text: Một đài cao nhìn ra dương gian. Từ đây bạn thấy những mái nhà quen thuộc nhỏ xíu dưới làn khói hương, và cổ họng bỗng nghẹn lại.
+    imprint: homesick
     pursuits:
-      - { id: torment_endure, name: Cắn răng chịu đựng, default: true, growth: { essence: -3, merit: 2 } }
-      - { id: torment_flee, name: Trốn về cõi âm, when: soul.essence >= 20, to: shadow }
-      - { id: torment_gate, name: Đến Cửa luân hồi, gate: true }
+      - { id: "terrace_gaze", name: "Nhìn về quê nhà", default: true, growth: { memory: 2, essence: -1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "terrace_pray", name: "Cầu nguyện cho người ở lại", growth: { merit: 2 } }
+      - { id: "terrace_rest", name: "Ngồi lặng lẽ cạnh những hồn khác", growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
+      - { id: "terrace_down", name: "Xuống lại Thập điện", to: "ten_courts" }
+      - { id: "terrace_gate", name: "Đến Cửa luân hồi", gate: true }
     gate_options:
-      - id: harsh_countryside
-        label: Một vùng quê nghèo khó ở Trung Hoa cuối thế kỷ XIX
-        cost_text: Cái giá là một thân thể ốm yếu và nhiều năm đói khổ.
-        years: [1850, 1899]
-        territories: [china]
-        start: { health: -10, wealth: -10 }
-      - id: war_refugee
-        label: Một gia đình chạy loạn ở miền Trung Việt Nam
-        cost_text: Cái giá là một tuổi thơ chẳng có nơi nào yên ổn.
-        years: [1940, 1954]
-        territories: [vietnam_north_central]
+      - id: homeland
+        label: Một mái nhà quen thuộc ở quê cũ
+        cost_text: Cái giá là nỗi nhớ những người đã khuất theo bạn suốt đời.
+        when: soul.merit >= 40
+        years: [1900, 1990]
+        territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south]
+        start: { happiness: -4 }
+      - *g_farm
+      - *g_village
+      - *g_coast
+  # The City of the Wrongly Dead: for unjust and early deaths, children included.
+  - id: wrongly_dead
+    cosmology: underworld
+    name: Uổng tử thành
+    text: Một tòa thành nhỏ với những con phố lát đá xám, nơi những người chết oan và chết non được trông nom. Ở đây có tiếng trẻ con khóc và tiếng người lớn dỗ dành.
+    imprint: grievance
+    pursuits:
+      - { id: "city_wait", name: "Chờ được xét lại", default: true, growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.12 }] }
+      - { id: "city_comfort", name: "An ủi những người cùng cảnh", growth: { merit: 2, essence: -1 }, meets: [{ role: friend, chance: 0.15 }] }
+      - { id: "city_petition", name: "Nộp đơn kêu oan", growth: { karma: -1, merit: 1 }, meets: [{ role: patron, chance: 0.1 }] }
+      - { id: "city_to_courts", name: "Ra trình diện Thập điện", to: "ten_courts" }
+      - { id: "city_to_heaven", name: "Xin lên thiên đình", when: "soul.merit >= 55 && soul.karma <= 40", to: "heaven" }
+      - { id: "city_gate", name: "Đến Cửa luân hồi", gate: true }
+    gate_options:
+      - &g_warm
+        id: warm_home
+        label: Một gia đình êm ấm ở miền Trung
+        cost_text: Cái giá là nỗi sợ mất mát không bao giờ nguôi.
+        when: soul.merit >= 35
+        years: [1930, 1975]
+        territories: [vietnam_north_central, vietnam_south_central]
+        start: { happiness: -4 }
+      - *g_village
+      - *g_coast
+      - &g_city
+        id: saigon_traders
+        label: Một gia đình buôn bán ở Sài Gòn
+        cost_text: Cái giá là một tuổi thơ thiếu bóng cha mẹ.
+        years: [1955, 1995]
+        territories: [vietnam_south]
+        start: { relations: -6 }
+  - id: hungry_ghosts
+    cosmology: underworld
+    name: Cõi ngạ quỷ
+    text: Một cánh đồng khô cằn dưới bầu trời màu tro. Những hồn đói bụng to cổ nhỏ lê bước qua các bàn thờ trống, ngửi mùi khói hương từ rất xa.
+    imprint: hungry_gnaw
+    pursuits:
+      - { id: "ghost_wander", name: "Lang thang tìm cúng phẩm", default: true, growth: { essence: -2, karma: -1 }, meets: [{ role: enemy, chance: 0.08 }] }
+      - { id: "ghost_beg", name: "Đứng xin nơi cổng chùa", growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.12 }] }
+      - { id: "ghost_raid", name: "Giành giật đồ cúng của kẻ khác", growth: { essence: 2, karma: 2 }, meets: [{ role: enemy, chance: 0.15 }] }
+      - { id: "ghost_to_courts", name: "Nghe kinh siêu độ rồi về Thập điện", when: "soul.merit >= 35", to: "ten_courts" }
+      - { id: "ghost_to_hell", name: "Rơi xuống địa ngục", when: "soul.karma >= 70", to: "hell_1" }
+      - { id: "ghost_gate", name: "Đến Cửa luân hồi", gate: true }
+    gate_options:
+      - *g_village
+      - &g_war
+        id: war_refugees
+        label: Một gia đình chạy loạn giữa thời chiến
+        cost_text: Cái giá là một tuổi thơ không có nơi nào yên ổn.
+        years: [1940, 1975]
+        territories: [vietnam_north_central, vietnam_south_central, vietnam_south]
         start: { happiness: -10 }
+      - &g_china
+        id: china_farm
+        label: Một vùng quê nghèo ở Trung Hoa
+        cost_text: Cái giá là một thân thể ốm yếu và những năm đói khổ.
+        years: [1850, 1930]
+        territories: [china]
+        start: { health: -8, wealth: -8 }
+  # The Asura realm: endless battle. Violent and dark Lives fare as well here as anyone.
+  - id: asura
+    cosmology: underworld
+    name: Cõi A-tu-la
+    text: Một đồng bằng đỏ bụi, trống trận không bao giờ ngớt. Những chiến binh bất tử đánh nhau vì một niềm kiêu hãnh mà chính họ cũng quên đã bắt đầu từ đâu.
+    imprint: asura_fury
+    pursuits:
+      - { id: "asura_fight", name: "Tham gia chiến trận", default: true, growth: { essence: -1, karma: 1 }, meets: [{ role: enemy, chance: 0.15 }, { role: friend, chance: 0.1 }] }
+      - { id: "asura_rest", name: "Dưỡng sức sau trận đánh", growth: { essence: 2, karma: -1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "asura_conquer", name: "Đánh chiếm thêm đất", growth: { essence: -2, karma: 2 }, meets: [{ role: accomplice, chance: 0.12 }] }
+      - { id: "asura_to_courts", name: "Rời chiến trường để về Thập điện", when: "soul.karma <= 40", to: "ten_courts" }
+      - { id: "asura_to_heaven", name: "Nhận lời chiêu hàng của thiên đình", when: "soul.merit >= 65", to: "heaven" }
+      - { id: "asura_gate", name: "Đến Cửa luân hồi", gate: true }
+    gate_options:
+      - id: power_family
+        label: Một gia đình quyền thế ở Sài Gòn
+        cost_text: Cái giá là bao cặp mắt dòm ngó và những kẻ thù chưa từng gặp.
+        when: soul.karma >= 50
+        years: [1955, 1990]
+        territories: [vietnam_south]
+        start: { power: 8, relations: -4 }
+      - *g_war
+      - *g_city
+      - &g_modern
+        id: modern_city
+        label: Một thành phố đang đổi thay đầu thế kỷ XXI
+        cost_text: Cái giá là áp lực phải thành công thật sớm.
+        years: [2000, 2030]
+        territories: [vietnam_north, vietnam_south]
+        start: { happiness: -6 }
+  # The Animal path: a short existence in an animal body, not a full Life.
+  - id: animal
+    cosmology: underworld
+    name: Cõi súc sinh
+    text: Bạn tỉnh dậy trong một thân xác khác, bốn chân, đầy mùi bùn đất và cỏ. Mọi thứ trở nên đơn giản và rất gần với mặt đất.
+    imprint: animal_instinct
+    pursuits:
+      - { id: "animal_live", name: "Sống đời loài vật", default: true, growth: { essence: -2, karma: -2, memory: -1 } }
+      - { id: "animal_serve", name: "Tận tụy với chủ", growth: { essence: -1, merit: 1, karma: -2 }, meets: [{ role: patron, chance: 0.1 }] }
+      - { id: "animal_roam", name: "Bỏ chuồng đi lang thang", growth: { essence: -1, karma: -1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "animal_to_courts", name: "Mãn kiếp vật rồi trở về Thập điện", when: "soul.karma <= 20", to: "ten_courts" }
+      - { id: "animal_gate", name: "Đến Cửa luân hồi", gate: true }
+    gate_options:
+      - *g_farm
+      - *g_coast
+      - *g_village
+  # The Jade Emperor's court.
+  - id: heaven
+    cosmology: underworld
+    name: Thiên đình
+    text: Mây ngũ sắc trải dưới chân, cung điện vàng ngọc chạy dài tới tận chân trời. Từ sâu trong điện, Ngọc Hoàng Thượng đế ngự trên ngai, quần thần xếp hàng hai bên.
+    imprint: heavenly_grace
+    pursuits:
+      - { id: "heaven_serve", name: "Giúp việc cho thiên đình", default: true, growth: { merit: 1, essence: 1 }, meets: [{ role: patron, chance: 0.1 }] }
+      - { id: "heaven_feast", name: "Dự yến tiệc trên mây", growth: { essence: 2, merit: -2 }, meets: [{ role: friend, chance: 0.12 }] }
+      - { id: "heaven_study", name: "Nghe giảng đạo", growth: { merit: 2, karma: -1, essence: -1 } }
+      - { id: "heaven_to_courts", name: "Xuống Thập điện", to: "ten_courts" }
+      - { id: "heaven_to_pure", name: "Hướng về Tịnh độ", when: "soul.merit >= 85 && soul.karma <= 20", to: "pure_land" }
+      - { id: "heaven_to_ancestors", name: "Thăm cõi tổ tiên", to: "ancestors" }
+      - { id: "heaven_gate", name: "Đến Cửa luân hồi", gate: true }
+    gate_options:
+      - *g_scholar
+      - &g_rich
+        id: rich_house
+        label: Một gia đình giàu có ở đất Nam Kỳ
+        cost_text: Cái giá là phải sống đúng với kỳ vọng của người khác.
+        when: soul.merit >= 60
+        years: [1900, 1945]
+        territories: [vietnam_south]
+        start: { wealth: 10, happiness: -3 }
+      - *g_city
+      - *g_modern
+      - *g_village
+  # The ancestors' realm: rest for venerated Souls (the Hindu Pitrloka is the same Realm).
+  - id: ancestors
+    cosmology: underworld
+    name: Cõi tổ tiên
+    text: Một khoảng sân rộng như sân đình làng, mái ngói rêu phong. Những người đi trước ngồi quanh bàn thờ vô hình, và mỗi khi khói hương bốc lên ở dương gian, cả sân lại sáng ấm hơn.
+    imprint: blessing
+    pursuits:
+      - { id: "ancestors_rest", name: "Nghỉ ngơi bên người thân", default: true, growth: { essence: 2 }, meets: [{ role: friend, chance: 0.15 }] }
+      - { id: "ancestors_watch", name: "Dõi theo con cháu", growth: { merit: 1, essence: -1, memory: 1 }, meets: [{ role: friend, chance: 0.1 }] }
+      - { id: "ancestors_to_courts", name: "Xuống Thập điện", to: "ten_courts" }
+      - { id: "ancestors_to_heaven", name: "Xin lên thiên đình", when: "soul.merit >= 60 && soul.karma <= 40", to: "heaven" }
+      - { id: "ancestors_gate", name: "Đến Cửa luân hồi", gate: true }
+    gate_options:
+      - *g_temple
+      - *g_scholar
+      - *g_village
+      - *g_farm
+      - *g_city
+  # The Pure Land: the Abiding / Buddhahood exit of this Cosmology.
+  - id: pure_land
+    cosmology: underworld
+    name: Tịnh độ
+    text: Một hồ sen mênh mông dưới ánh sáng vàng dịu. Không có tiếng trống, không có khói hương, chỉ có tiếng kinh rất khẽ và hương sen lan trong gió.
+    abide_text: Bạn ngồi xuống bên hồ sen và không đứng lên nữa. Hơi thở lặng dần cho tới khi chẳng còn gì để níu giữ. Bạn đã rời khỏi vòng luân hồi.
+    pursuits:
+      - { id: "pure_listen", name: "Nghe pháp bên hồ sen", default: true, growth: { merit: 2, karma: -1, essence: 1 } }
+      - { id: "pure_serve", name: "Giúp những hồn mới tới", growth: { merit: 1, karma: -1 }, meets: [{ role: friend, chance: 0.15 }] }
+      - { id: "pure_abide", name: "Nhập Niết bàn", when: "soul.merit >= 90 && soul.karma <= 10", abide: true }
+      - { id: "pure_to_courts", name: "Trở lại Thập điện vì thương chúng sinh", to: "ten_courts" }
+      - { id: "pure_gate", name: "Đến Cửa luân hồi", gate: true }
+    gate_options:
+      - id: vow_village
+        label: Một ngôi làng nghèo có ngôi chùa nhỏ
+        cost_text: Cái giá là lời nguyện độ người khổ, nặng hơn bạn tưởng.
+        years: [1850, 1990]
+        territories: [vietnam_north, vietnam_south]
+        start: { wealth: -4 }
+      - id: vow_city
+        label: Một thành phố nhiều người cần giúp đỡ
+        cost_text: Cái giá là những nỗi đau của người khác mà bạn không nỡ làm ngơ.
+        years: [1990, 2050]
+        territories: [vietnam_north, vietnam_south, usa]
+        start: { happiness: -5 }
+      - id: vow_river
+        label: Một ngôi làng bên sông Hằng ở Ấn Độ
+        cost_text: Cái giá là một cuộc đời giản dị, ít người hiểu bạn.
+        years: [1850, 1940]
+        territories: [india]
+        start: { wealth: -5 }

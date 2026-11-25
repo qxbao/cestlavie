@@ -1878,11 +1878,11 @@ type LifeView struct {
 	Figures          []*Figure        `protobuf:"bytes,19,rep,name=figures,proto3" json:"figures,omitempty"`
 	Deeds            []*Deed          `protobuf:"bytes,20,rep,name=deeds,proto3" json:"deeds,omitempty"`
 	Legacy           *Legacy          `protobuf:"bytes,21,opt,name=legacy,proto3" json:"legacy,omitempty"` // set once the Life is dead
-	// Where the Soul is: "life" | "judgment" | "afterlife" | "gate" | "imprint" | "dissolved" | "abiding". In
-	// "judgment", "gate" and "imprint" the clock stops on `pending`; answer it with Choose. In
+	// Where the Soul is: "life" | "judgment" | "afterlife" | "gate" | "potion" | "imprint" | "dissolved" | "abiding". In
+	// "judgment", "gate", "potion" and "imprint" the clock stops on `pending`; answer it with Choose. In
 	// "afterlife" the years of Advance carry realm_stats and pursuits are the Realm's.
 	Stage           string           `protobuf:"bytes,22,opt,name=stage,proto3" json:"stage,omitempty"`
-	Pending         *Decision        `protobuf:"bytes,23,opt,name=pending,proto3" json:"pending,omitempty"`                                        // the scene to answer in the judgment, gate and imprint stages
+	Pending         *Decision        `protobuf:"bytes,23,opt,name=pending,proto3" json:"pending,omitempty"`                                        // the scene to answer in the judgment, gate, potion and imprint stages
 	Judgment        *Judgment        `protobuf:"bytes,24,opt,name=judgment,proto3" json:"judgment,omitempty"`                                      // set from the end of the Life until the Soul leaves Judgment
 	Realm           *RealmView       `protobuf:"bytes,25,opt,name=realm,proto3" json:"realm,omitempty"`                                            // set in the afterlife and gate stages
 	Gate            *GateView        `protobuf:"bytes,26,opt,name=gate,proto3" json:"gate,omitempty"`                                              // set in the gate stage

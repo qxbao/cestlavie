@@ -437,7 +437,7 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
 
   const now: Year | null = run.shown;
   const life = run.life;
-  const inAfterlife = run.stage === "afterlife" || ((run.stage === "gate" || run.stage === "abiding") && !!life.realm);
+  const inAfterlife = run.stage === "afterlife" || ((run.stage === "gate" || run.stage === "potion" || run.stage === "abiding") && !!life.realm);
   const year = now?.year ?? (inAfterlife ? 0 : life.birthYear);
   const age = now?.age ?? 0;
   return (

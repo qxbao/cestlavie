@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../schema/afterlife.schema.json
-# SAMPLE Afterlife Role for phase 4c: one ladder of three ranks in the sample Cosmology and one quest line
-# with a mortal-world crossing. The real Roles are phase 4b.
+# Afterlife Roles of the Underworld – Six Paths (phase 4b), part 1: the Underworld ladder. The folk deities
+# are in roles_folk.yml and the Heavenly Court in roles_heaven.yml. Source note: docs/game-design.md
+# (Afterlife Roles, Realms of the first Cosmologies); the ranks follow the common East Asian tradition
+# (Ngưu Đầu and Mã Diện, Hắc and Bạch Vô Thường, the Ten Kings, Ksitigarbha).
 #
 # A Soul takes up a Role at Judgment when `entry` holds (it sees the Faith, Devotion, Deeds, age and the
 # Realm chosen). Every year the rank's `promote` / `demote` conditions are checked; the top rank has no
@@ -11,93 +13,391 @@ roles:
   - id: underworld_service
     cosmology: underworld
     name: Quan trường cõi âm
-    text: "Bạn không còn lang thang vô định nữa: cõi âm đã ghi tên bạn vào sổ của những người phục dịch."
-    realm: shadow
-    entry: realm == "shadow"
+    text: Cõi âm đã ghi tên bạn vào sổ của những người phục dịch. Từ một hồn lang thang, bạn có thể đi lên từng bậc trong bộ máy của Mười điện.
+    realm: ten_courts
+    entry: realm == "ten_courts" || realm == "hungry_ghosts"
     ranks:
-      - id: ghost
-        name: Cô hồn
-        text: Bạn là một hồn ma vô chủ, đi lại trong sương mù mà chưa ai gọi tên.
-        travel: [own, cosmology]
-        growth: { merit: 1 }
-        promote: soul.merit >= 40
-      - id: clerk
-        name: Âm sai
-        text: Bạn nhận một tấm thẻ đen và trở thành âm sai, chạy việc cho cõi âm.
+      - id: wandering
+        name: Cô hồn lang thang
+        text: Bạn là một hồn vô chủ, đi lại trong sương mù mà chưa ai gọi tên, và vào rằm tháng Bảy bạn cũng được phép về dương gian.
         travel: [own, cosmology, mortal]
-        growth: { merit: 1 }
-        promote: soul.merit >= 75 && soul.essence >= 50
-        demote: soul.essence < 30
-      - id: yama
-        name: Diêm Vương
-        text: Cõi âm cúi đầu trước bạn, và ngai vàng đã có chủ.
+        promote: year >= 8 && soul.merit >= 40 && soul.essence >= 30
+      - id: guard
+        name: Quỷ sai canh giữ
+        text: Bạn nhận một cây đinh ba và đứng canh ở cổng, bên cạnh Ngưu Đầu và Mã Diện.
+        travel: [own, cosmology]
+        promote: year >= 20 && soul.merit >= 50 && soul.essence >= 35
+        demote: soul.essence < 20
+      - id: collector
+        name: Câu hồn sứ
+        text: Bạn được trao thẻ đen và thẻ trắng của Hắc Bạch Vô Thường, và bắt đầu đi đón những người sắp mất.
+        travel: [own, cosmology, mortal]
+        promote: year >= 34 && soul.merit >= 62 && soul.essence >= 35
+        demote: soul.essence < 25
+      - id: judge
+        name: Phán quan
+        text: Bạn cầm bút son và cuốn sổ sinh tử. Từ nay lời bạn viết quyết định nơi người ta phải đến.
+        travel: [own, cosmology, mortal]
+        promote: year >= 50 && soul.merit >= 74 && soul.essence >= 30
+        demote: soul.essence < 25
+      - id: court_king
+        name: Vua một điện
+        text: Bạn được phong làm vua của một trong Mười điện, ngồi trên ngai đen giữa quần thần.
+        travel: [own, cosmology, mortal]
+        promote: year >= 68 && soul.merit >= 86 && soul.essence >= 30
+        demote: soul.essence < 20
+      - id: tenth_king
+        name: Chuyển Luân Vương
+        text: Bạn ngồi vào điện thứ mười, nơi quyết định mỗi hồn sẽ đi vào nẻo nào trong sáu nẻo luân hồi.
         travel: [own, cosmology, mortal]
         pursuits:
-          - { id: reign_judge, name: Xử án cho người chết oan, growth: { merit: 2, essence: -1 } }
-          - { id: reign_feast, name: Mở tiệc cho quần thần, growth: { merit: -2, essence: 2 } }
-          - { id: reign_abide, name: An trú trên ngai, abide: true }
+          - { id: "reign_judge", name: "Phân định sáu nẻo luân hồi", growth: { merit: 2, essence: -1 } }
+          - { id: "reign_audit", name: "Duyệt lại các bản án oan", growth: { merit: 3, essence: -2 } }
+          - { id: "reign_feast", name: "Mở tiệc cho quần thần", growth: { merit: -2, essence: 2 } }
+          - { id: "reign_abide", name: "An trú trên ngai", abide: true }
     reign:
-      text: Bạn ngồi lên ngai Diêm Vương. Mọi bản án đều qua tay bạn, và những kẻ dòm ngó ngai vàng cũng bắt đầu rình rập.
-      abide_text: Bạn ở lại trên ngai, và cõi âm chưa từng đổi chủ. Bạn đã rời khỏi vòng luân hồi.
+      text: Bạn ngồi vào điện thứ mười. Mọi hồn đi vào sáu nẻo luân hồi đều phải qua tay bạn, và những kẻ dòm ngó ngai vàng cũng bắt đầu rình rập.
+      abide_text: Bạn ở lại trên ngai, và bánh xe luân hồi vẫn quay mà không cần bạn đẩy. Bạn đã rời khỏi vòng luân hồi.
       overthrow:
-        when: soul.merit < 50
-        chance: 0.3
-        text: Những kẻ dưới quyền kéo bạn khỏi ngai. Cửa luân hồi cuốn bạn đi, không cho bạn quay đầu.
+        when: soul.merit < 70
+        chance: 0.2
+        text: Các vua điện khác liên kết kéo bạn khỏi ngai. Cửa luân hồi cuốn bạn đi, không cho bạn quay đầu.
         imprint: scar
     quests:
+      - id: seventh_month
+        name: Rằm tháng Bảy
+        ranks: [wandering]
+        steps:
+          - id: gate_open
+            status: draft
+            sensitive: true
+            scene: [night, fog]
+            title: Tháng bảy mở cửa quỷ
+            text: Đã tới rằm tháng Bảy, ngày xá tội vong nhân. Cổng âm phủ mở rộng, và đám cô hồn lũ lượt kéo nhau về dương gian tìm chút cúng phẩm.
+            choices:
+              - { id: "go", label: "Theo đám cô hồn về dương gian", text: "Bạn lẫn vào dòng hồn người chen chúc qua cổng.", next: "table" }
+              - { id: "stay", label: "Ở lại cổng, không đi", text: "Bạn nhìn họ đi qua rồi ngồi lại bên cổng, nghe tiếng chuông vọng từ xa.", effects: { essence: 1 }, next: "thanks" }
+          - id: table
+            status: draft
+            sensitive: true
+            scene: [night, altar]
+            title: Mâm cúng giữa phố
+            text: Bạn băng qua cổng và tới nơi có mâm cúng.
+            crossing: festival_table
+            next: thanks
+          - id: thanks
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Khi hương đã tàn
+            text: Cổng khép lại lúc hương tàn. Bạn trở về, thấy mình nhẹ hơn hoặc nặng hơn tùy những gì đã nhìn thấy.
+            choices:
+              - { id: "remember", label: "Nhớ lấy những gì bạn thấy", text: "Bạn khắc những gương mặt ấy vào lòng để không bao giờ quên.", effects: { merit: 2, memory: 2 } }
+              - { id: "forget", label: "Quên đi cho nhẹ lòng", text: "Bạn để mùi hương trôi đi cùng làn khói, và thấy lòng thanh thản.", effects: { essence: 1 } }
+      - id: ksitigarbha
+        name: Vị tăng trong bóng tối
+        ranks: [wandering, guard]
+        steps:
+          - id: monk_in_dark
+            status: draft
+            sensitive: true
+            scene: [night, fog]
+            title: Vị tăng trong bóng tối
+            text: Giữa hành lang u tối, một vị tăng đội mũ vàng cầm tích trượng bước tới. Tiếng vòng tích trượng leng keng làm những hồn gần đó lặng đi. Họ gọi ngài là Địa Tạng.
+            choices:
+              - { id: "ask", label: "Hỏi ngài đang đi đâu", text: "Ngài đáp rằng ngài đi vào nơi tối nhất, vì nơi ấy cần ánh sáng nhất.", next: "vow" }
+              - { id: "follow", label: "Lặng lẽ đi theo ngài", text: "Bạn bước theo sau mà không dám hỏi gì, chỉ nghe tiếng tích trượng gõ đều xuống nền đá.", effects: { merit: 1 }, next: "vow" }
+          - id: vow
+            status: draft
+            sensitive: true
+            scene: [night, altar]
+            title: Lời nguyện của Địa Tạng
+            text: Ngài dừng trước một cánh cổng sắt và nói rất khẽ rằng địa ngục chưa trống thì ngài chưa thành Phật. Những hồn trong cổng nghe vậy và im lặng.
+            choices:
+              - { id: "hear", label: "Đứng nghe tới cùng", text: "Bạn đứng nghe cho tới khi ngài tụng xong. Có điều gì đó trong bạn lắng xuống.", effects: { merit: 2, karma: -1 }, next: "corridor" }
+              - { id: "doubt", label: "Hỏi ngài vì sao phải làm vậy", text: "Ngài mỉm cười và nói rằng vì có người khổ nên có người phải ở lại, và việc ấy chẳng cần lý do nào khác.", effects: { merit: 1 }, next: "corridor" }
+          - id: corridor
+            status: draft
+            sensitive: true
+            scene: [night, fog]
+            title: Hành lang của những hồn chưa được cứu
+            text: Trong hành lang, những hồn người ngồi co ro, mắt mở to nhìn bạn. Có người đưa tay ra xin một chút hơi ấm.
+            choices:
+              - { id: "share", label: "Chia hơi ấm cho họ", text: "Bạn ngồi xuống cạnh họ. Hơi lạnh bớt dần, dù chỉ trong một lúc.", effects: { merit: 3, essence: -2 }, next: "lamp" }
+              - { id: "pass", label: "Đi nhanh qua vì bạn còn việc", text: "Bạn bước thật nhanh. Tiếng gọi sau lưng nhỏ dần nhưng không tắt hẳn.", effects: { essence: 1 }, next: "lamp" }
+          - id: lamp
+            status: draft
+            sensitive: true
+            scene: [night, altar]
+            title: Ngọn đèn của Địa Tạng
+            text: Ra tới cuối hành lang, bạn thấy Địa Tạng đã đứng đó. Ngài đặt vào tay bạn một ngọn đèn nhỏ và nói rằng đèn chỉ sáng khi có người cần.
+            choices:
+              - { id: "keep", label: "Giữ ngọn đèn bên mình", text: "Bạn giữ ngọn đèn trong lòng bàn tay. Nó ấm hơn bạn tưởng.", effects: { merit: 2, essence: 2 } }
+              - { id: "return", label: "Trả lại vì bạn chưa xứng", text: "Ngài gật đầu và nhận lại. Ngài nói rằng bạn đã hiểu điều quan trọng nhất.", effects: { merit: 3 } }
+      - id: ox_head
+        name: Ngưu Đầu và Mã Diện
+        ranks: [guard]
+        steps:
+          - id: partners
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Ngưu Đầu và Mã Diện
+            text: Ngưu Đầu to lớn lầm lì, Mã Diện gầy gò hay nói. Cả hai dẫn bạn đi tuần và dặn bạn đừng bao giờ để một hồn nào đi lạc.
+            choices:
+              - { id: "listen", label: "Chăm chú nghe dặn dò", text: "Bạn ghi nhớ từng lời. Ngưu Đầu gật đầu một cái rất khẽ.", effects: { merit: 1 }, next: "runaway" }
+              - { id: "joke", label: "Pha trò với Mã Diện cho đỡ căng thẳng", text: "Mã Diện cười ngặt nghẽo còn Ngưu Đầu chỉ khịt mũi. Từ hôm ấy hai người dễ tính với bạn hơn.", effects: { essence: 1 }, next: "runaway" }
+          - id: runaway
+            status: draft
+            scene: [night, fog]
+            title: Hồn trốn thoát
+            text: Giữa đêm tuần, một hồn người chạy khỏi hàng, băng qua hành lang tối. Anh ta vừa chạy vừa khóc và nói rằng còn con nhỏ chờ ở dương gian.
+            choices:
+              - { id: "catch", label: "Đuổi theo bắt lại", text: "Bạn tóm được anh ta ở góc hành lang. Anh ta không chống cự nữa, chỉ ngồi thụp xuống.", effects: { merit: 1 }, next: "report" }
+              - { id: "let_go", label: "Làm ngơ cho anh ta chạy", text: "Bạn quay mặt đi và đếm tới một trăm. Khi quay lại, hành lang đã vắng.", effects: { essence: 1 }, next: "report" }
+          - id: report
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Báo lại với trưởng quan
+            text: Sáng ra trưởng quan hỏi có hồn nào thiếu trong hàng không. Ngưu Đầu và Mã Diện cùng nhìn về phía bạn.
+            choices:
+              - { id: "truth", label: "Kể thật mọi chuyện", text: "Bạn kể đúng từng việc. Trưởng quan im lặng một lúc rồi ghi vào sổ.", effects: { merit: 2 } }
+              - { id: "cover", label: "Nói rằng mọi việc đều yên ổn", text: "Bạn nói không có gì bất thường. Trưởng quan nhìn bạn lâu hơn bình thường nhưng không hỏi gì thêm.", effects: { essence: 1 } }
       - id: fetch_dying
         name: Đón hồn người sắp mất
-        ranks: [clerk]
+        ranks: [collector]
         steps:
           - id: summons
             status: draft
+            scene: [night]
             title: Lệnh triệu hồn
-            text: Sổ sinh tử ghi tên một người sắp mất ở dương gian. Bạn được giao đến đón hồn người ấy.
+            text: Sổ sinh tử ghi tên một người sắp mất ở dương gian. Bạn được giao đến đón hồn người ấy, đúng giờ đúng khắc.
             choices:
-              - id: obey
-                label: Nhận lệnh và lên đường
-                text: Bạn cầm tấm thẻ đen, hướng về phía dương gian.
-                effects: { merit: 2 }
-                next: to_mortal
-              - id: bargain
-                label: Mặc cả xin thêm thời gian
-                text: Bạn nài nỉ mãi mới được thêm một lúc, rồi mới chịu lên đường.
-                effects: { essence: -1 }
-                next: to_mortal
+              - { id: "obey", label: "Nhận lệnh và lên đường", text: "Bạn cầm tấm thẻ đen và hướng về phía dương gian.", effects: { merit: 2 }, next: "to_mortal" }
+              - { id: "bargain", label: "Mặc cả xin thêm chút thời gian", text: "Bạn nài nỉ mãi mới được thêm một lúc, rồi mới chịu lên đường.", effects: { essence: -1 }, next: "to_mortal" }
           - id: to_mortal
             status: draft
+            scene: [night, rain]
             title: Qua ranh giới hai cõi
             text: Bạn băng qua ranh giới giữa cõi âm và dương gian.
             crossing: sickbed
-            next: report
+            next: last_breath
+          - id: last_breath
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Hơi thở cuối cùng
+            text: Người bệnh thở ra lần cuối, và một bóng sáng mờ bước ra khỏi thân thể, ngơ ngác nhìn bạn.
+            choices:
+              - { id: "gentle", label: "Dắt tay và nói nhỏ", text: "Bạn nắm lấy bàn tay vô hình và nói rằng không còn đau nữa.", effects: { merit: 2 }, next: "report" }
+              - { id: "brisk", label: "Giục đi cho kịp giờ", text: "Bạn giục vài lần, và bóng sáng theo bạn, lặng lẽ cúi đầu.", effects: { essence: 1 }, next: "report" }
           - id: report
             status: draft
+            scene: [day]
             title: Báo lại với cõi âm
             text: Bạn trở về, và người ta chờ bạn kể lại những gì đã thấy.
             choices:
-              - id: honest
-                label: Kể đúng những gì bạn đã thấy
-                text: Bạn kể lại không thiếu một chi tiết, và cõi âm ghi nhận điều đó.
-                effects: { merit: 3 }
-              - id: omit
-                label: Giữ lại một vài chi tiết cho riêng mình
-                text: Bạn chỉ kể phần cần kể, và giữ phần còn lại trong lòng.
+              - { id: "honest", label: "Kể đúng những gì bạn đã thấy", text: "Bạn kể lại không thiếu một chi tiết, và cõi âm ghi nhận điều đó.", effects: { merit: 3 } }
+              - { id: "omit", label: "Giữ lại vài chi tiết cho riêng mình", text: "Bạn chỉ kể phần cần kể và giữ phần còn lại trong lòng.", effects: { memory: 2 } }
+      - id: wrong_name
+        name: Sổ ghi nhầm tên
+        ranks: [collector]
+        steps:
+          - id: wrong_book
+            status: draft
+            scene: [day]
+            title: Tên trùng trong sổ
+            text: Sắp đi đón hồn theo lệnh, bạn nhận ra cái tên trong sổ trùng với một người khác cùng làng, người này còn rất trẻ và khỏe mạnh.
+            choices:
+              - { id: "check", label: "Đi kiểm tra tận nơi", text: "Bạn quyết định đến xem tận mắt trước khi làm theo lệnh.", next: "to_house" }
+              - { id: "trust", label: "Cứ làm theo sổ", text: "Bạn gấp sổ lại và nghĩ rằng sổ của cõi âm hiếm khi sai.", next: "after" }
+          - id: to_house
+            status: draft
+            scene: [day]
+            title: Trước cửa nhà lạ
+            text: Bạn tìm tới căn nhà trong sổ.
+            crossing: wrong_house
+            next: after
+          - id: after
+            status: draft
+            scene: [night]
+            title: Giờ sinh tử
+            text: Đúng hay sai, đồng hồ cát của cõi âm vẫn chảy. Bạn phải quyết định giữ nguyên bản án hay xin sửa.
+            choices:
+              - { id: "amend", label: "Xin Phán quan sửa sổ", text: "Phán quan cau mày nhưng chịu xem lại. Việc sửa sai tốn nhiều thời gian và công sức.", effects: { essence: -2, merit: 3 }, next: "aftermath" }
+              - { id: "keep", label: "Giữ nguyên vì đây là sổ của cõi âm", text: "Bạn làm theo sổ. Mọi chuyện diễn ra đúng trình tự, và đêm ấy bạn không ngủ được.", effects: { essence: 1 }, next: "aftermath" }
+          - id: aftermath
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Lời nhắn trong giấc mơ
+            text: Chuyện xong, bạn đứng cạnh giường của một người chẳng hay biết gì về cuộc xét xử vừa qua. Bạn tự hỏi có nên để lại một lời nhắn trong giấc mơ.
+            choices:
+              - { id: "leave_note", label: "Để lại lời nhắn trong giấc mơ", text: "Bạn thì thầm một câu rất khẽ. Người ấy trở mình và mỉm cười trong giấc ngủ.", effects: { merit: 2 } }
+              - { id: "leave", label: "Lặng lẽ rời đi", text: "Bạn rời đi mà không để lại dấu vết nào.", effects: { essence: 1 } }
+      - id: hard_case
+        name: Vụ án khó
+        ranks: [judge]
+        steps:
+          - id: case
+            status: draft
+            scene: [day]
+            title: Lão nông và viên chánh tổng
+            text: Một lão nông và viên chánh tổng cùng đứng trước bàn xử. Ông nông dân bị cho là trộm lúa, nhưng bạn thấy bàn tay ông run vì đói nhiều hơn vì tội.
+            choices:
+              - { id: "lenient", label: "Xử nhẹ và để ông đi", text: "Bạn phán nhẹ tay, và viên chánh tổng nhìn bạn bằng ánh mắt không thiện cảm.", effects: { merit: 2 }, next: "witness" }
+              - { id: "strict", label: "Xử đúng theo sổ", text: "Bạn đọc bản án đúng từng chữ. Lão nông cúi đầu và không nói thêm lời nào.", effects: { essence: 1 }, next: "witness" }
+          - id: witness
+            status: draft
+            scene: [day]
+            title: Lời chứng của người sống
+            text: Có người từ dương gian gửi lời chứng xin được nghe lại vụ việc. Cho nghe thì phiên xử chậm đi, nhưng có thể sẽ rõ thêm điều gì đó.
+            choices:
+              - { id: "hear", label: "Cho nghe lời chứng", text: "Lời chứng làm vụ việc sáng ra, và bạn sửa lại bản án cho đúng hơn.", effects: { merit: 2, essence: -1 }, next: "visit" }
+              - { id: "skip", label: "Xử tiếp, không nghe", text: "Bạn gõ bút xuống bàn và gọi vụ tiếp theo.", effects: { essence: 1 }, next: "visit" }
+          - id: visit
+            status: draft
+            sensitive: true
+            scene: [night, altar]
+            title: Về dương gian một chuyến
+            text: Sau phiên xử, bạn được phép thăm lại dương gian để xem hậu quả của bản án.
+            crossing: descendant_prayer
+            next: echo
+          - id: echo
+            status: draft
+            scene: [day]
+            title: Dư âm một bản án
+            text: Nhiều năm sau, người ta vẫn nhắc đến bản án ấy ở cõi âm, người khen kẻ chê.
+            choices:
+              - { id: "proud", label: "Nhận lời khen chê như nhau", text: "Bạn gật đầu với cả hai phía và tiếp tục công việc.", effects: { merit: 2 } }
+              - { id: "doubt", label: "Xem lại hồ sơ cũ", text: "Bạn lật lại hồ sơ cả đêm và tìm ra một chi tiết bạn đã bỏ sót.", effects: { essence: -1, merit: 3 } }
+      - id: court_intrigue
+        name: Mưu toan giữa các điện
+        ranks: [court_king]
+        steps:
+          - id: neighbor
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Thư mời của điện bên cạnh
+            text: Vua điện bên cạnh gửi thư mời bạn dự yến. Tin đồn rằng ông ta đang gom phe để đòi thêm quyền xử án.
+            choices:
+              - { id: "attend", label: "Nhận lời đến dự", text: "Bạn mặc triều phục và đến dự, giữ nụ cười lịch thiệp.", next: "banquet" }
+              - { id: "decline", label: "Từ chối khéo vì bận việc", text: "Bạn gửi lời cáo lỗi và ở lại điện của mình, giữ khoảng cách.", effects: { essence: 1 }, next: "letter" }
+          - id: banquet
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Bữa tiệc của các vua
+            text: Các vua điện nâng chén và nói những lời nghe thật hòa nhã. Vị vua chủ nhà ngỏ ý muốn kết minh với bạn để cùng đòi quyền.
+            choices:
+              - { id: "ally", label: "Kết minh với ông ta", text: "Bạn gật đầu và cụng chén. Cả sảnh tiệc vang lên tiếng cười.", effects: { essence: 2, merit: -1 }, next: "letter" }
+              - { id: "neutral", label: "Giữ thế trung lập", text: "Bạn nâng chén nhưng không hứa gì. Vị chủ nhà nhìn bạn thật lâu.", effects: { merit: 1 }, next: "letter" }
+          - id: letter
+            status: draft
+            scene: [night]
+            title: Lá thư dưới nghiên mực
+            text: Một lá thư không đề tên được đặt dưới nghiên mực của bạn. Nó tố cáo một phán quan dưới quyền bạn nhận quà biếu của người sống.
+            choices:
+              - { id: "investigate", label: "Điều tra kín đáo", text: "Bạn cho người dò hỏi, và biết được lá thư nói đúng một nửa.", effects: { essence: -1, merit: 1 }, next: "decide" }
+              - { id: "burn", label: "Đốt lá thư đi", text: "Bạn đốt thư trong lò hương. Khói bay lên và không ai hay biết.", effects: { essence: 1 }, next: "decide" }
+          - id: decide
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Quyết định của vua điện
+            text: Đã đến lúc bạn phải đưa ra quyết định về phán quan bị tố cáo trước toàn thể triều thần của điện.
+            choices:
+              - { id: "dismiss", label: "Cách chức để làm gương", text: "Bạn tuyên bố cách chức. Cả điện im phăng phắc, và từ đó không ai dám làm trái.", effects: { merit: 2, essence: 1 } }
+              - { id: "mercy", label: "Cho sửa lỗi và giữ chức", text: "Bạn cho ông ta ba năm để sửa. Triều thần thì thầm rằng bạn quá mềm lòng, nhưng ông ta làm việc chăm chỉ hơn trước.", effects: { merit: 3 } }
+      - id: wheel_of_rebirth
+        name: Bánh xe sáu nẻo
+        ranks: [tenth_king]
+        steps:
+          - id: wheel
+            status: draft
+            sensitive: true
+            scene: [night, altar]
+            title: Bánh xe sáu nẻo
+            text: Trước điện thứ mười có một bánh xe khổng lồ chia thành sáu nan. Mỗi hồn được đẩy vào một nan, và bạn là người chỉ tay.
+            choices:
+              - { id: "study", label: "Nghiên cứu cách bánh xe quay", text: "Bạn dành nhiều đêm tìm hiểu cơ chế của bánh xe, và hiểu thêm rằng chẳng có nan nào là hoàn toàn tối.", effects: { merit: 2, essence: -1 }, next: "refuser" }
+              - { id: "trust", label: "Tin vào nghiệp mà quyết", text: "Bạn để nghiệp của từng hồn nói thay mình, và chỉ tay không do dự.", effects: { essence: 1 }, next: "refuser" }
+          - id: refuser
+            status: draft
+            scene: [day]
+            title: Hồn không chịu đi
+            text: Một hồn già đứng chắn trước bánh xe và nói rằng ông chưa trả xong lời hứa với vợ. Hàng dài phía sau bắt đầu xì xào.
+            choices:
+              - { id: "wait", label: "Cho ông thêm thời gian", text: "Bạn gật đầu và gọi hồn kế tiếp lên trước. Ông già cúi đầu thật sâu.", effects: { merit: 2, essence: -1 }, next: "ksit_word" }
+              - { id: "push", label: "Đẩy ông đi theo thứ tự", text: "Bạn ra hiệu cho quỷ sai dắt ông đi. Ông không nói thêm, nhưng ánh mắt ông ở lại trong bạn.", effects: { essence: 1 }, next: "ksit_word" }
+          - id: ksit_word
+            status: draft
+            sensitive: true
+            scene: [night, altar]
+            title: Câu hỏi của Địa Tạng
+            text: Địa Tạng ghé qua điện, đặt tích trượng xuống và hỏi bạn một câu. Nếu bánh xe chỉ quay mà không ai thương xót, thì nó quay để làm gì.
+            choices:
+              - { id: "answer", label: "Nhận câu hỏi và suy nghĩ", text: "Bạn không trả lời ngay. Ngài mỉm cười và nói rằng chỉ cần bạn còn hỏi là đủ.", effects: { merit: 3 } }
+              - { id: "deflect", label: "Nhắc ngài về luật lệ của điện", text: "Ngài gật đầu hiền hòa và nhận lời, rồi tiếp tục đi sang điện khác.", effects: { essence: 1 } }
     crossings:
+      - id: festival_table
+        status: draft
+        sensitive: true
+        scene: [night, altar]
+        title: Mâm cúng cô hồn
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Ven đường có người bày mâm cháo, gạo muối và quần áo giấy cho những hồn không nơi nương tựa."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Ven đường có người bày mâm cháo cúng cô hồn, và {name}, {age} tuổi, đứng chắp tay khấn. Bạn thấy lòng chùng xuống."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "eat", label: "Ăn phần cúng dành cho kẻ vô chủ", text: "Bạn ngồi xuống bên mâm cháo. Hương khói làm bụng ấm lên dù chỉ là cảm giác.", effects: { essence: 3 } }
+          - { id: "share", label: "Nhường cho những hồn đến sau", text: "Bạn lùi lại và đứng nhìn những hồn đói ăn trước, rồi thấy lòng nhẹ đi.", effects: { merit: 3, essence: -1 } }
       - id: sickbed
         status: draft
+        sensitive: true
+        scene: [night, rain]
         title: Bên giường bệnh
         text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Một người sắp lìa đời, và không ai nhìn thấy bạn."
         figure_roles: [child, spouse, sibling, mother, father]
         figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Một người sắp lìa đời, còn {name}, {age} tuổi, ngồi canh bên giường và khẽ rùng mình như cảm thấy bạn."
         refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
         choices:
-          - id: watch
-            label: Lặng lẽ đứng nhìn
-            text: Bạn đứng yên cho đến khi hơi thở cuối cùng tắt.
-          - id: whisper
-            label: Thì thầm lời an ủi
-            text: Lời thì thầm của bạn không ai nghe thấy, nhưng gương mặt người sắp mất giãn ra.
-            effects: { merit: 2 }
+          - { id: "watch", label: "Lặng lẽ đứng nhìn", text: "Bạn đứng yên cho đến khi hơi thở cuối cùng tắt." }
+          - { id: "whisper", label: "Thì thầm lời an ủi", text: "Lời thì thầm của bạn không ai nghe thấy, nhưng gương mặt người sắp mất giãn ra.", effects: { merit: 2 } }
+      - id: wrong_house
+        status: draft
+        scene: [day]
+        title: Căn nhà không đúng
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trong căn nhà trước mặt, một người khỏe mạnh đang ngồi ăn cơm tối, chẳng hay biết tên mình nằm trong sổ cõi âm."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "wait", label: "Đứng xem thêm một lát cho chắc", text: "Bạn nhìn thật lâu. Người ấy cười nói với người nhà, hoàn toàn bình thường.", effects: { merit: 1 } }
+          - { id: "mark", label: "Ghi lại địa chỉ để xin sửa sổ", text: "Bạn chép lại tên làng, tên đường, và số nhà thật cẩn thận.", effects: { merit: 2 } }
+      - id: descendant_prayer
+        status: draft
+        sensitive: true
+        scene: [night, altar]
+        title: Lời khấn trước bàn thờ
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Một gia đình đang thắp hương trước bàn thờ, khấn xin cho người thân được siêu thoát."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đang thắp hương trước bàn thờ và khẽ gọi tên bạn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "bless", label: "Gửi lại một lời phù hộ", text: "Bạn nghiêng người trước làn khói. Ngọn nến chao nhẹ như có ai đáp lời.", effects: { merit: 2 } }
+          - { id: "listen", label: "Đứng nghe tới cuối", text: "Bạn đứng nghe lời khấn tới tận cuối, và nhớ lại những giọng nói đã xa.", effects: { memory: 2 } }
+      - id: old_enemy
+        status: draft
+        scene: [day]
+        title: Người xưa ở góc phố
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Ở góc phố, một người bạn từng ghét đang bước đi, già hơn bạn nhớ nhiều."
+        figure_roles: [enemy]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Ở góc phố, {name}, {age} tuổi, người từng là kẻ thù của bạn, đang bước chậm chạp, già hơn bạn nhớ nhiều."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "forgive", label: "Tha thứ trong lặng lẽ", text: "Bạn nhìn theo cho tới khi bóng ông khuất sau góc phố, và thấy mình nhẹ hẳn.", effects: { karma: -2, merit: 1 } }
+          - { id: "scare", label: "Làm ông ta lạnh sống lưng một chút", text: "Bạn thổi nhẹ một luồng gió lạnh. Ông ta rùng mình và ngoái nhìn quanh.", effects: { essence: 1, karma: 1 } }
 
 # PLACEHOLDER outcome of the End of the Three Worlds, which falls on the last year of the timeline
 # (`to` in world/world.yml). The real outcome is designed with the World Line in phase 5b.

@@ -1,0 +1,202 @@
+# yaml-language-server: $schema=../schema/events.schema.json\n# Memory Anomalies of a Life (phase 4b): they need `memory`, the past-life memory a Soul keeps when it refuses the soup of Meng Po\n# (a Soul that drank it is born with none). Rare and mostly harmless; the Life records them like any card.\n# Source note: docs/game-design.md (Afterlife, Anomalies). All cards are draft.\n
+- id: anomaly_stranger_face
+  status: draft
+  scene: [day, market]
+  title: "Gương mặt lạ mà quen"
+  text: "Giữa đám đông, bạn thoáng thấy một người xa lạ mà bạn chắc chắn đã gặp ở đâu đó, nhưng không thể nhớ là ở kiếp nào. Người ấy cũng quay lại nhìn bạn một lúc rất lâu."
+  when: "memory>=10"
+  weight: 0.25
+  once: true
+  choices:
+    - id: approach
+      label: "Bước tới hỏi chuyện"
+      outcomes:
+        - weight: 1
+          text: "Hai bạn nói chuyện như đã quen từ lâu. Khi chia tay, cả hai đều thấy lòng nhẹ đi mà chẳng hiểu vì sao."
+          effects: { relations: 4, happiness: 3 }
+    - id: pass
+      label: "Cười rồi đi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn tiếp tục đi, nhưng cứ ngoái lại nhìn theo bóng người ấy cho tới khi khuất."
+          effects: { happiness: -2 }
+
+- id: anomaly_old_tune
+  status: draft
+  scene: [night, hearth]
+  title: "Khúc hát chưa từng học"
+  text: "Một đêm bạn nghe mình ngân nga một khúc hát chưa ai dạy. Giai điệu lạ lùng, nhưng từng chữ trong lời hát tuôn ra rất tự nhiên."
+  when: "memory>=10"
+  weight: 0.25
+  once: true
+  choices:
+    - id: sing
+      label: "Hát tiếp cho tới hết bài"
+      outcomes:
+        - weight: 1
+          text: "Bạn hát cho tới khi không còn nhớ thêm lời nào. Những người nghe lặng đi, rồi vỗ tay khe khẽ."
+          effects: { happiness: 4, relations: 2 }
+    - id: hush
+      label: "Ngừng lại, sợ làm người khác hoảng"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngừng giữa chừng. Khúc hát vẫn vang trong đầu bạn tới tận sáng."
+          effects: { knowledge: 2 }
+
+- id: anomaly_bridge_dream
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Giấc mơ về một cây cầu"
+  text: "Đêm nay bạn mơ thấy một cây cầu đá cong cong bắc qua dòng sông mờ sương. Giữa cầu có một bà lão đứng với một chiếc bát, và bà nhìn bạn như đang chờ bạn quyết định điều gì đó."
+  when: "memory>=10"
+  weight: 0.25
+  once: true
+  choices:
+    - id: ask
+      label: "Hỏi bà lão trong mơ bà là ai"
+      outcomes:
+        - weight: 1
+          text: "Bà chỉ mỉm cười rồi tan vào sương. Bạn tỉnh dậy với cổ họng khô đắng và tim đập nhanh."
+          effects: { knowledge: 3, happiness: -3 }
+    - id: wake
+      label: "Cố thức dậy để thoát khỏi giấc mơ"
+      outcomes:
+        - weight: 1
+          text: "Bạn mở mắt thở dốc. Khung cảnh ấy vẫn còn nguyên trong ký ức suốt nhiều ngày."
+          effects: { happiness: -1 }
+
+- id: anomaly_skilled_hands
+  status: draft
+  scene: [day, desk]
+  title: "Bàn tay biết trước"
+  text: "Bạn cầm lên một dụng cụ mà chưa bao giờ dùng, và bàn tay cứ thế làm đúng từng thao tác, như thể đã luyện hàng ngàn lần. Người xung quanh nhìn bạn đầy ngạc nhiên."
+  when: "memory>=10"
+  weight: 0.25
+  once: true
+  choices:
+    - id: try
+      label: "Thử làm thêm và xem bàn tay còn biết gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm tiếp một việc phức tạp hơn, và bàn tay vẫn đi trước ý nghĩ. Từ đó bạn có thêm một tài lẻ mà ai cũng thắc mắc."
+          effects: { knowledge: 3 }
+          skills: { craft: 3 }
+    - id: hide
+      label: "Giấu đi, nói là do may mắn"
+      outcomes:
+        - weight: 1
+          text: "Bạn cười trừ và để dụng cụ xuống. Bàn tay bạn run nhẹ một lúc lâu."
+          effects: { happiness: -2 }
+
+- id: anomaly_old_name
+  status: draft
+  scene: [night]
+  title: "Cái tên lạ trong miệng"
+  text: "Có lúc bạn bật ra một cái tên chưa ai gọi trong kiếp này, và người nghe hỏi bạn đang gọi ai. Bạn không trả lời được, nhưng cái tên ấy làm ngực bạn thắt lại."
+  when: "memory>=10"
+  weight: 0.25
+  once: true
+  choices:
+    - id: follow
+      label: "Lần theo cái tên, hỏi những người già trong vùng"
+      outcomes:
+        - weight: 1
+          text: "Một cụ già nghe xong thì lặng đi. Cụ không giải thích, chỉ vỗ nhẹ lên tay bạn."
+          effects: { knowledge: 3, relations: 2 }
+    - id: forget
+      label: "Gạt đi, bảo là lỡ lời"
+      outcomes:
+        - weight: 1
+          text: "Bạn đổi chủ đề. Cái tên vẫn nằm ở đầu lưỡi, chờ một lần khác."
+          effects: { happiness: -2 }
+
+- id: anomaly_child_says
+  status: draft
+  scene: [day, hearth]
+  title: "Đứa trẻ nói điều lạ"
+  text: "Một đứa trẻ trong xóm kéo tay bạn và nói đúng một câu bạn từng nói với ai đó từ rất lâu, trước khi đứa trẻ ra đời. Nói xong nó chạy đi chơi như chưa có gì xảy ra."
+  when: "memory>=10"
+  weight: 0.25
+  once: true
+  choices:
+    - id: chase
+      label: "Chạy theo hỏi cho ra lẽ"
+      outcomes:
+        - weight: 1
+          text: "Đứa trẻ ngơ ngác nói rằng nó không nhớ gì. Bạn đứng nhìn nó mà thấy da gà nổi lên."
+          effects: { knowledge: 2, relations: 2 }
+    - id: smile
+      label: "Mỉm cười, coi như trẻ con nói vui"
+      outcomes:
+        - weight: 1
+          text: "Bạn mỉm cười, nhưng cả ngày hôm đó bạn cứ nghĩ mãi về câu nói ấy."
+          effects: { happiness: 2 }
+
+- id: anomaly_bitter_taste
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Vị đắng nơi cổ họng"
+  text: "Giữa bữa ăn bình thường, bạn bỗng thấy một vị đắng lạ dâng lên cổ họng, như vị của một thứ bạn từng từ chối uống. Không ai khác cảm thấy gì cả."
+  when: "memory>=10"
+  weight: 0.25
+  once: true
+  choices:
+    - id: sip
+      label: "Uống một ngụm nước rồi tiếp tục ăn"
+      outcomes:
+        - weight: 1
+          text: "Vị đắng tan đi, nhưng bạn cảm thấy mình từng gặp thứ gì đó đã chọn không quên."
+          effects: { knowledge: 2, happiness: -2 }
+    - id: ponder
+      label: "Ngồi lại suy nghĩ về vị đắng ấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi thật lâu và ký ức lờ mờ trôi qua. Bạn không nhớ rõ gì, chỉ biết đó là chuyện cũ."
+          effects: { knowledge: 3 }
+          skills: { spirituality: 2 }
+
+- id: anomaly_familiar_house
+  status: draft
+  scene: [day, village]
+  title: "Căn nhà từng ở"
+  text: "Đi ngang một ngôi nhà ở vùng khác, bạn dừng chân vì thấy từng viên gạch, từng cửa sổ đều quen thuộc. Bạn biết sau nhà có một cây khế, và quả nhiên có thật."
+  when: "memory>=10"
+  weight: 0.25
+  once: true
+  choices:
+    - id: enter
+      label: "Xin phép vào xem"
+      outcomes:
+        - weight: 1
+          text: "Chủ nhà dễ tính cho bạn vào. Trong nhà, mọi thứ đều đúng như bạn chờ đợi, và bạn thấy mình trở về."
+          effects: { happiness: 3, relations: 2 }
+    - id: pass
+      label: "Đứng nhìn một lát rồi đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng ngoài cổng thật lâu. Khi quay đi, bạn mang theo cảm giác vừa lạc vừa tìm."
+          effects: { knowledge: 2, happiness: -2 }
+
+- id: anomaly_whisper_voice
+  status: draft
+  scene: [night]
+  title: "Giọng nói trong giấc ngủ"
+  text: "Một giọng nói khẽ vang lên trong giấc ngủ của bạn, gọi bạn bằng tên một người nào đó rất thân thiết. Giọng nói nghe như đang cố nhắc điều gì đó quan trọng."
+  when: "memory>=20"
+  weight: 0.25
+  once: true
+  choices:
+    - id: listen
+      label: "Cố lắng nghe cho rõ"
+      outcomes:
+        - weight: 1
+          text: "Bạn thức dậy mà vẫn còn nghe dư âm. Một điều gì đó trong bạn đã mềm đi."
+          effects: { knowledge: 3, relations: 3 }
+    - id: turn
+      label: "Trở mình ngủ tiếp"
+      outcomes:
+        - weight: 1
+          text: "Giọng nói tan dần trong đêm. Sáng ra bạn không nhớ rõ, chỉ còn cảm giác nặng nơi ngực."
+          effects: { happiness: -2 }

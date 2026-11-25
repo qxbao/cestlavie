@@ -12,7 +12,7 @@ import (
 // Afterlife's the Realm and the Soul's rank, a crossing the mortal world, ghostly, with the Figure met. Card
 // tags override what is inferred.
 func TestSceneDescriptors(t *testing.T) {
-	c := loadSample(t)
+	c := loadSandbox(t)
 
 	// Life: inferred scene, Figures as the roster stands.
 	l, err := engine.Start(c, roleSeed, roleBirth)

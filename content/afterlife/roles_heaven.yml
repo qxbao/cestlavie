@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+# Afterlife Roles of the Underworld – Six Paths (phase 4b), part 3: the Heavenly Court, for practitioners:
+# heavenly soldier → heavenly general → immortal official. Source note: docs/game-design.md (Afterlife
+# Roles, Realms of the first Cosmologies); the ranks follow the common East Asian tradition (Thiên binh,
+# Thiên tướng, Tiên quan).
+roles:
+  - id: heavenly_court
+    cosmology: underworld
+    name: Triều đình thiên giới
+    text: Thiên đình nhận bạn vào hàng ngũ của mình. Từ một thiên binh gác cổng mây, bạn có thể trở thành tướng lĩnh rồi một vị tiên quan.
+    realm: heaven
+    entry: realm == "heaven"
+    ranks:
+      - id: soldier
+        name: Thiên binh
+        text: Bạn khoác giáp bạc, cầm giáo, đứng gác ở Nam Thiên Môn dưới ánh mây.
+        travel: [own, cosmology]
+        promote: year >= 16 && soul.merit >= 48 && soul.essence >= 35
+      - id: general
+        name: Thiên tướng
+        text: Bạn cầm lệnh kỳ chỉ huy một đạo thiên binh, đi dẹp yêu ma khắp ba cõi.
+        travel: [own, cosmology, mortal]
+        promote: year >= 40 && soul.merit >= 72 && soul.essence >= 35
+        demote: soul.essence < 25
+      - id: immortal
+        name: Tiên quan
+        text: Bạn thôi cầm giáo mà khoác áo thụng, giữ một chức quan không cần đến đao kiếm.
+        travel: [own, cosmology, mortal]
+        pursuits:
+          - { id: "reign_study", name: "Tu luyện trong tĩnh lặng", growth: { merit: 2, essence: 1 } }
+          - { id: "reign_arbitrate", name: "Phân xử tranh chấp của chư tiên", growth: { merit: 1, essence: -1 } }
+          - { id: "reign_abide", name: "Ngồi lại giữa mây xanh", abide: true }
+    reign:
+      text: Bạn trở thành tiên quan, giữ một chức vị vững vàng giữa mây xanh. Những lời ganh ghét thì thầm sau lưng, và có người đang soạn tấu chương hạ bệ bạn.
+      abide_text: Bạn ngồi xuống giữa mây và không đứng lên nữa, như một ngọn núi biết thở. Bạn đã rời khỏi vòng luân hồi.
+      overthrow:
+        when: soul.merit < 75
+        chance: 0.15
+        text: Một bản tấu chương vu cáo làm bạn mất chức. Cửa luân hồi cuốn bạn đi.
+        imprint: scar
+    quests:
+      - id: gate_watch
+        name: Gác Nam Thiên Môn
+        ranks: [soldier]
+        steps:
+          - id: post
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Gác Nam Thiên Môn
+            text: Ngày đầu tiên đứng gác, viên đội trưởng dặn bạn rằng cổng này không chỉ để ngăn kẻ xấu mà còn để nhắc những người bước qua rằng họ đang vào nơi thiêng liêng.
+            choices:
+              - { id: "stern", label: "Đứng nghiêm, mặt không biến sắc", text: "Mọi vị thần ghé qua đều gật đầu chào bạn.", effects: { merit: 1 }, next: "intruder" }
+              - { id: "warm", label: "Chào hỏi từng người qua cổng", text: "Có người bất ngờ, có người mỉm cười. Đội trưởng nhìn bạn và không nói gì.", effects: { essence: 1 }, next: "intruder" }
+          - id: intruder
+            status: draft
+            scene: [night, fog]
+            title: Kẻ lạ trong mây
+            text: Giữa đêm có một bóng đen lẻn qua màn mây, cố vượt cổng mà không có thẻ. Hóa ra là một hồn người trẻ đi lạc, run rẩy và sợ hãi.
+            choices:
+              - { id: "guide", label: "Dẫn cậu ấy về cõi âm", text: "Bạn dắt cậu qua con đường xuống thấp, vừa đi vừa nói chuyện cho cậu đỡ sợ.", effects: { merit: 2, essence: -1 }, next: "report" }
+              - { id: "arrest", label: "Bắt giữ và giao cho đội trưởng", text: "Bạn giao cậu cho đội trưởng. Cậu bé cúi đầu và không nói một lời.", effects: { essence: 1 }, next: "report" }
+          - id: report
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Bản trình của lính gác
+            text: Sáng ra đội trưởng gọi bạn lên điện để trình lại việc xảy ra đêm trước trước mặt các tướng lĩnh.
+            choices:
+              - { id: "plain", label: "Kể ngắn gọn đúng sự việc", text: "Các tướng gật đầu, ghi nhận bạn là người ngay thẳng.", effects: { merit: 2 } }
+              - { id: "credit", label: "Nhấn mạnh công lao của đồng đội", text: "Đồng đội của bạn vui mừng, và từ đó họ sẵn lòng giúp bạn mỗi khi cần.", effects: { merit: 1, essence: 1 } }
+      - id: demon_campaign
+        name: Dẹp yêu ma
+        ranks: [general]
+        steps:
+          - id: orders
+            status: draft
+            sensitive: true
+            scene: [day, altar]
+            title: Lệnh dẹp yêu
+            text: Ngọc Hoàng trao cho bạn lệnh kỳ và ra lệnh dẹp một đám yêu ma đang quấy phá làng mạc dưới trần. Ngài dặn đừng làm hại người vô tội.
+            choices:
+              - { id: "scout", label: "Cho trinh sát đi trước", text: "Bạn cử vài thiên binh xuống dò đường và chờ tin trước khi xuất quân.", effects: { essence: 1 }, next: "village" }
+              - { id: "march", label: "Xuất quân ngay", text: "Bạn dẫn thiên binh hạ xuống trong tiếng trống thúc quân.", effects: { essence: -1 }, next: "village" }
+          - id: village
+            status: draft
+            sensitive: true
+            scene: [night, fog]
+            title: Làng bị ám
+            text: Bạn tới nơi bị yêu ma quấy phá.
+            crossing: possessed_village
+            next: fight
+          - id: fight
+            status: draft
+            scene: [night, fire]
+            title: Trận chiến trong sương
+            text: Yêu ma kéo đến theo từng đợt, và sương dày đến mức không phân biệt được bạn và thù. Thiên binh của bạn bắt đầu rối hàng.
+            choices:
+              - { id: "hold", label: "Giữ hàng và chờ sương tan", text: "Bạn truyền lệnh giữ vững đội hình. Khi sương tan, yêu ma đã rút lui.", effects: { merit: 2, essence: -1 }, next: "aftermath" }
+              - { id: "charge", label: "Ra lệnh xông lên", text: "Đội ngũ lao tới giữa sương, đánh tan yêu ma nhưng cũng có thiên binh bị thương.", effects: { essence: -2, merit: 1 }, next: "aftermath" }
+          - id: aftermath
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Sau trận đánh
+            text: Dân làng ra khỏi nhà, nhìn những thiên binh mệt mỏi đứng giữa sân đình. Có người đứng xa xa chắp tay lạy.
+            choices:
+              - { id: "heal", label: "Cho thiên binh ở lại giúp dân dựng lại nhà", text: "Thiên binh xắn tay áo giúp dân. Cả làng nhớ ơn đạo quân ấy rất lâu.", effects: { merit: 3 } }
+              - { id: "return", label: "Rút quân về ngay để báo công", text: "Bạn dẫn quân về trong trật tự. Thiên đình khen bạn dứt khoát.", effects: { essence: 2 } }
+      - id: peach_banquet
+        name: Yến bàn đào
+        ranks: [immortal]
+        steps:
+          - id: invitation
+            status: draft
+            sensitive: true
+            scene: [day, altar]
+            title: Thiệp mời yến bàn đào
+            text: Bạn nhận thiệp mời tới yến bàn đào, bữa tiệc ba nghìn năm mới có một lần, nơi chư tiên ngồi bên nhau và nhìn về nhau với muôn vẻ thầm kín.
+            choices:
+              - { id: "attend", label: "Đến dự với áo thụng đẹp nhất", text: "Bạn bước vào vườn đào giữa tiếng nhạc, nơi những cánh hoa lặng lẽ rơi xuống chén rượu.", next: "rivalry" }
+              - { id: "decline", label: "Gửi lời cáo lỗi vì bận tu luyện", text: "Bạn ở lại tu luyện. Tiếng nhạc vọng từ xa, nghe dịu như tiếng gió.", effects: { essence: 2 }, next: "ripe_peach" }
+          - id: rivalry
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Ganh ghét giữa các tiên quan
+            text: Giữa tiệc, hai vị tiên quan đối đáp bằng những câu thơ khéo léo, nửa chúc tụng nửa châm chọc. Họ quay sang hỏi ý kiến bạn.
+            choices:
+              - { id: "peace", label: "Làm dịu không khí bằng một câu đùa", text: "Cả hai cười ngượng và rót rượu cho nhau. Bạn thở nhẹ, nhưng biết mối bất hòa chưa hết.", effects: { merit: 1, essence: 1 }, next: "ripe_peach" }
+              - { id: "side", label: "Nói thẳng điều bạn nghĩ", text: "Bạn nói thật, và có người gật đầu còn có người nhìn đi chỗ khác.", effects: { merit: 2 }, next: "ripe_peach" }
+          - id: ripe_peach
+            status: draft
+            sensitive: true
+            scene: [day, altar]
+            title: Quả đào chín
+            text: Người giữ vườn đưa cho bạn một quả đào đã chín tới. Nghe nói ai ăn quả này sẽ sống thêm một ngàn năm, hoặc chỉ ngồi nhìn nó mà thấy lòng yên.
+            choices:
+              - { id: "eat", label: "Ăn quả đào", text: "Vị ngọt lan khắp người, và bạn thấy mình nhẹ như mây.", effects: { essence: 4 } }
+              - { id: "share", label: "Cắt ra chia cho các tiên quan", text: "Mỗi người ăn một miếng nhỏ. Cả bàn im lặng một lúc rồi cùng mỉm cười.", effects: { merit: 3, essence: 1 } }
+    crossings:
+      - id: possessed_village
+        status: draft
+        sensitive: true
+        scene: [night, fog]
+        title: Ngôi làng bị ám
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Làng vắng tanh, cửa nhà đóng im ỉm, và những ngọn đèn dầu leo lét như run lên vì lạnh."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Làng vắng tanh, và {name}, {age} tuổi, ngồi một mình trước hiên nhà, ôm chặt một cây hương vừa tắt."
+        refused_text: Dương gian đã khép lại sau lưng bạn, và không còn lối nào để trở về.
+        choices:
+          - { id: "calm", label: "Trấn an dân làng bằng một giấc mộng", text: "Đêm ấy cả làng cùng mơ thấy một vị tướng giáp bạc đứng ở đầu làng, và họ ngủ yên.", effects: { merit: 2 } }
+          - { id: "seal", label: "Phong tỏa làng để yêu ma không thoát", text: "Bạn dựng một vòng ánh sáng quanh làng. Yêu ma không thể thoát ra, nhưng dân làng cũng không ra khỏi nhà được.", effects: { essence: 1, merit: 1 } }

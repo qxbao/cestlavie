@@ -216,7 +216,7 @@ func playToJudgment(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth
 // the Deed log, or only Devotion, changes the Realm. Only confirmed atheism dissolves a Soul, and a Life
 // recorded as "no religion" is judged as folk religion.
 func TestJudgmentFollowsFaithDevotionAndDeeds(t *testing.T) {
-	c := loadSample(t)
+	c := loadSandbox(t)
 	deeds := func(kinds ...string) []engine.Deed {
 		var out []engine.Deed
 		for _, k := range kinds {
@@ -258,7 +258,7 @@ func TestJudgmentFollowsFaithDevotionAndDeeds(t *testing.T) {
 
 // A Conversion accepted after a confirmed atheism ends the atheism: the Life is judged by its new Faith.
 func TestConversionAfterAtheismEndsIt(t *testing.T) {
-	c := loadSample(t)
+	c := loadSandbox(t)
 	seen := 0
 	for seed := uint64(1); seed <= 60; seed++ {
 		d := newDriver(t, c, seed, engine.Birth{Year: 2000, Territory: "vietnam_south"})
@@ -279,7 +279,7 @@ func TestConversionAfterAtheismEndsIt(t *testing.T) {
 // Only a confirmed deliberate-atheism choice leads to Dissolution; a Life born with "no religion" ends in
 // the Realm of its Territory's folk religion (here the Underworld).
 func TestOnlyConfirmedAtheismDissolves(t *testing.T) {
-	c := loadSample(t)
+	c := loadSandbox(t)
 	dissolved, folk := 0, 0
 	for seed := uint64(1); seed <= 60; seed++ {
 		for _, atheism := range []bool{false, true} {
@@ -316,7 +316,7 @@ func TestOnlyConfirmedAtheismDissolves(t *testing.T) {
 // In the Afterlife the Realm's time runs on the same Advance/Choose API, Realm Pursuits change growth and
 // the Soul moves between Realms of one Cosmology.
 func TestAfterlifeRunsOnTheSameAPI(t *testing.T) {
-	c := loadSample(t)
+	c := loadSandbox(t)
 	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
 	if v := d.s.Verdict(); v.Dissolution || c.Afterlife.Realm(v.Realm) == nil {
 		t.Fatalf("the Judgment must pick a Realm: %+v", v)
@@ -345,7 +345,7 @@ func TestAfterlifeRunsOnTheSameAPI(t *testing.T) {
 
 // A second death never ends the Soul: it forces a Rebirth Gate with exactly one option and a negative Imprint.
 func TestSecondDeathForcesRebirth(t *testing.T) {
-	c := loadSample(t)
+	c := loadSandbox(t)
 	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
 	d.choose(engine.ChoiceContinue)
 	d.toTorment()
@@ -383,7 +383,7 @@ func TestSecondDeathForcesRebirth(t *testing.T) {
 // inside that option's era and Territories. A better Afterlife earns more options. Imprints are capped at
 // three and fade; a fourth asks the player to drop one.
 func TestRebirthGateAndImprints(t *testing.T) {
-	c := loadSample(t)
+	c := loadSandbox(t)
 	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
 	d.choose(engine.ChoiceContinue)
 
@@ -481,7 +481,7 @@ func playChain(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) (*d
 	d := newDriver(t, c, seed, b)
 	origin := d.s.Life().Origin()
 	d.until(engine.StageAfterlife)
-	for d.s.Stage() == engine.StageAfterlife && d.s.Afterlife().Year() < 80 && !d.crossed() {
+	for d.s.Stage() == engine.StageAfterlife && d.s.Afterlife().Year() < 80 && !(d.crossed() && d.promoted()) {
 		d.step(engine.StageGate)
 	}
 	if d.s.Stage() == engine.StageAfterlife { // open the Rebirth Gate through its Pursuit
@@ -491,6 +491,9 @@ func playChain(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) (*d
 		d.until(engine.StageGate)
 	}
 	d.step(engine.StageLife) // the first option of the Gate
+	if d.s.Stage() == engine.StagePotion {
+		d.step(engine.StageLife) // the first answer to the potion: drink and forget
+	}
 	d.segs = append(d.segs, chainSegment{Stage: string(d.s.Stage()), Years: d.s.Advance()})
 	return d, origin
 }
@@ -556,6 +559,20 @@ func TestGoldenSoulReplay(t *testing.T) {
 	if strings.ReplaceAll(string(want), "\r\n", "\n") != string(append(got, '\n')) {
 		t.Fatalf("chain differs from golden %s; if the change is intended, rerun with -update", path)
 	}
+}
+
+// promoted reports whether the Soul has climbed a rank of its Role so far.
+func (d *driver) promoted() bool {
+	for _, s := range d.segs {
+		for _, y := range s.Years {
+			for _, e := range y.Entries {
+				if e.EventID == "rank_up" {
+					return true
+				}
+			}
+		}
+	}
+	return false
 }
 
 // crossed reports whether the Soul has played a quest through its mortal-world crossing.

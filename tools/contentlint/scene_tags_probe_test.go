@@ -112,6 +112,6 @@ func TestSceneTagsProbe(t *testing.T) {
 	})
 
 	t.Run("Afterlife event card with an unknown scene tag", func(t *testing.T) {
-		reject(t, probeTagFirstEvent(t, "afterlife.yml", "  scene: ["+bad+"]"))
+		reject(t, probeTagFirstEvent(t, "afterlife_courts.yml", "  scene: ["+bad+"]"))
 	})
 }

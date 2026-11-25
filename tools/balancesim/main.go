@@ -25,6 +25,7 @@ func main() {
 	n := flag.Int("n", 10000, "Lives per path")
 	seed := flag.Uint64("seed", 1, "first seed")
 	only := flag.String("path", "", "run only this Pursuit")
+	afterlife := flag.Int("afterlife", 0, "play this many whole cycles (Life, Judgment, Afterlife) instead of the proof paths and print the Afterlife report")
 	variety := flag.Bool("variety", true, "also print the variety measure per bucket (skip with -variety=false)")
 	flag.Parse()
 	dir := "../content"
@@ -35,6 +36,15 @@ func main() {
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
+	}
+	if *afterlife > 0 {
+		r, err := balance.AfterlifeSimulate(b, balance.AfterlifeConfig{Souls: *afterlife, Seed: *seed})
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		PrintAfterlife(os.Stdout, r)
+		return
 	}
 	for _, p := range Paths {
 		if *only != "" && *only != p {
@@ -63,6 +73,41 @@ func PrintVariety(w io.Writer, vs []balance.Variety) {
 	for _, v := range vs {
 		fmt.Fprintf(w, "%-24s %d–%d  %5.1f%%  (%d Lives)\n", v.Territory, v.From, v.To, 100*v.Shared, v.Lives)
 	}
+}
+
+// PrintAfterlife writes the Afterlife report: where Judgment sends the Souls, how far each Role ladder is
+// climbed, whether every Realm is reached, and how long an Afterlife journey is next to a Life.
+func PrintAfterlife(w io.Writer, r balance.AfterlifeReport) {
+	fmt.Fprintf(w, "== afterlife (%d Souls, %d dissolved)\n", r.Souls, r.Dissolved)
+	fmt.Fprintf(w, "Life:      median %.0f years, %.0f decision cards\n", r.LifeYears, r.LifeCards)
+	fmt.Fprintf(w, "Afterlife: median %.0f years, %.0f decision cards (%d natural journeys)\n", r.AfterYears, r.AfterCards, r.Journeys)
+	fmt.Fprintf(w, "-- Judgment sent the Souls to:\n")
+	for _, k := range sortedKeys(r.Judged) {
+		fmt.Fprintf(w, "  %-18s %d\n", k, r.Judged[k])
+	}
+	fmt.Fprintf(w, "-- Role ladders (entered / reached the top, median Afterlife year of the top):\n")
+	for _, k := range sortedKeys(r.Ladders) {
+		l := r.Ladders[k]
+		top := 0
+		if len(l.TopYears) > 0 {
+			top = l.TopYears[len(l.TopYears)/2]
+		}
+		fmt.Fprintf(w, "  %-20s %5d / %5d  year %d\n", k, l.Entered, l.Top, top)
+	}
+	fmt.Fprintf(w, "-- Realms sought (tried / reached):\n")
+	for _, k := range sortedKeys(r.Targets) {
+		t := r.Targets[k]
+		fmt.Fprintf(w, "  %-18s %5d / %5d\n", k, t.Tried, t.Reached)
+	}
+}
+
+func sortedKeys[V any](m map[string]V) []string {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	sort.Strings(keys)
+	return keys
 }
 
 // Print writes one report: per-axis median / mean / P10–P90 plus cadence and arrest figures.

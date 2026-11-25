@@ -87,9 +87,39 @@
             }
           },
           "vital": { "type": "string", "description": "the stat whose fall to 0 is the second death" },
+          "depth_stat": { "type": "string", "description": "optional stat that mirrors the Depth of the Soul's Realm" },
           "second_death_text": { "type": "string" },
           "gate_text": { "type": "string" },
-          "second_death_imprint": { "type": "string", "description": "id of a negative Imprint" }
+          "second_death_imprint": { "type": "string", "description": "id of a negative Imprint" },
+          "potion": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["title", "text", "drink", "refuse"],
+            "description": "the scene at a chosen Rebirth Gate where the Soul keeps or loses its past-life memory (Meng Po's soup)",
+            "properties": {
+              "title": { "type": "string" },
+              "text": { "type": "string" },
+              "drink": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["label", "text"],
+                "description": "drinking wipes the memory",
+                "properties": { "label": { "type": "string" }, "text": { "type": "string" } }
+              },
+              "refuse": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["label", "text", "imprint", "memory"],
+                "description": "refusing keeps the memory at the cost of the Imprint",
+                "properties": {
+                  "label": { "type": "string" },
+                  "text": { "type": "string" },
+                  "imprint": { "type": "string", "description": "id of the Imprint that is the cost" },
+                  "memory": { "type": "integer", "minimum": 1, "maximum": 100, "description": "the least memory carried into the next Life" }
+                }
+              }
+            }
+          }
         }
       }
     },
@@ -106,6 +136,7 @@
           "text": { "type": "string" },
           "imprint": { "type": "string", "description": "the mark left on a Soul reborn from this Realm" },
           "depth": { "type": "integer", "minimum": 0, "description": "level of the Realm in its Cosmology (e.g. 1–18 of the hell levels); 0 = not layered" },
+          "abide_text": { "type": "string", "description": "shown when a Soul leaves the Cycle from this Realm; a Realm Pursuit with `abide` needs it and a `when`" },
           "pursuits": {
             "type": "array",
             "items": {

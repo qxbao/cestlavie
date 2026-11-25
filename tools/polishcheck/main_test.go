@@ -91,6 +91,9 @@ func TestPolishGuardrail(t *testing.T) {
 		{"an old-style tone mark", func(s string) string {
 			return strings.Replace(s, "Giấy phép được cấp.", "Mọi việc êm xuôi, giấy phép được cấp hoà bình.", 1)
 		}, same, []string{"old-style tone mark"}, nil},
+		{"quỷ is not an old-style tone mark", func(s string) string {
+			return strings.Replace(s, "Giấy phép được cấp.", "Quỷ sai đóng dấu, giấy phép được cấp.", 1)
+		}, same, nil, nil},
 		{"a moralising word is a warning", func(s string) string {
 			return strings.Replace(s, "Giấy phép được cấp.", "Giấy phép được cấp, nhưng lương tâm bạn day dứt.", 1)
 		}, same, nil, []string{"judges the choice"}},

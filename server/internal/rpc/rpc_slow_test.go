@@ -254,7 +254,7 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 	for i := 0; i < 600 && !(v.Stage == "life" && v.LivesLived == 2); i++ {
 		seen[v.Stage] = true
 		switch v.Stage {
-		case "judgment", "gate", "imprint":
+		case "judgment", "gate", "potion", "imprint":
 			choice := v.Pending.Choices[0].Id
 			if v.Stage == "gate" && v.Gate != nil && !v.Gate.Forced && (len(v.Gate.Options) < 2 || len(v.Gate.Options) > 3) {
 				t.Fatalf("a chosen Gate offers 2–3 options, got %d", len(v.Gate.Options))
