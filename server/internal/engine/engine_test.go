@@ -1,7 +1,9 @@
 package engine_test
 
 import (
+	"errors"
 	"flag"
+	"io/fs"
 	"math"
 	"os"
 	"reflect"
@@ -13,9 +15,17 @@ import (
 
 var update = flag.Bool("update", false, "rewrite the golden file")
 
+// loadSample loads the game content plus the test-only sample events of testdata/extra-content, which
+// the seeded scenarios of these tests rely on (they are not game content and never ship).
 func loadSample(t *testing.T) *content.Bundle {
 	t.Helper()
-	b, err := content.Load(os.DirFS("../../../content"))
+	dir := t.TempDir()
+	for _, src := range []string{"../../../content", "testdata/extra-content"} {
+		if err := os.CopyFS(dir, os.DirFS(src)); err != nil && !errors.Is(err, fs.ErrExist) {
+			t.Fatal(err)
+		}
+	}
+	b, err := content.Load(os.DirFS(dir))
 	if err != nil {
 		t.Fatalf("sample content must be valid: %v", err)
 	}

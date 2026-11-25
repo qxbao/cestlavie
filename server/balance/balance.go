@@ -29,6 +29,9 @@ type Config struct {
 type Dist struct {
 	Median, Mean, P10, P90 float64
 	Std                    float64 // standard deviation
+	// Low10 is the mean of the lowest 10% (how hard the worst Lives fall). Unlike P10 it does not stick
+	// to one value shared by many Lives (e.g. those that die right after entering a path).
+	Low10 float64
 }
 
 // Spread is the standard deviation: unlike the P10–P90 width it also sees the tails, where a
@@ -215,7 +218,12 @@ func summarise(cfg Config, res []life) Report {
 		}
 		slices.Sort(vals)
 		q := func(p float64) float64 { return vals[min(len(vals)-1, int(p*float64(len(vals))))] }
-		r.Axes[name] = Dist{Median: q(0.5), Mean: mean, P10: q(0.1), P90: q(0.9), Std: math.Sqrt(sq / float64(len(vals)))}
+		low := vals[:max(1, len(vals)/10)]
+		var lowSum float64
+		for _, v := range low {
+			lowSum += v
+		}
+		r.Axes[name] = Dist{Median: q(0.5), Mean: mean, P10: q(0.1), P90: q(0.9), Std: math.Sqrt(sq / float64(len(vals))), Low10: lowSum / float64(len(low))}
 	}
 	return r
 }

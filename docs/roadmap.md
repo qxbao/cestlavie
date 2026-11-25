@@ -28,7 +28,7 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 6 | Content waves | Historical events and Pursuit content per Territory and era (wars, famines, revolutions, colonial rule, partition…), more dark and bright paths, Anomalies, historical figures in the Afterlife (died before 1950). Several waves, each a ticket; LLM-drafted, human-reviewed | 20 | ⏳ |
 | 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ⏳ |
 | 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install | 4 | ⏳ |
-| 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies, pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ⏳ |
+| 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies (incl. the known gap: dark paths' worst 10% must fall harder than bright ones — today the floor is set by early deaths, so the rule is reported, not asserted), pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ⏳ |
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
 | | **Total** | | **106** | |
 

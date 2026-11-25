@@ -14,7 +14,7 @@ export type ReviewCard = {
   kind: string;
   file: string;
   title: string;
-  status: "draft" | "reviewed";
+  status: "draft" | "checked" | "reviewed";
   sensitive: boolean;
   brief: string;
   bucket: string;
@@ -81,13 +81,31 @@ const statLabel = (k: string): string =>
 /** A serif stack with complete Vietnamese glyphs (Georgia breaks stacked diacritics on Windows). */
 const cardFont = { fontFamily: '"Noto Serif", "Times New Roman", "Liberation Serif", serif' };
 
-/** "events/path_corrupt.yml" → "path_corrupt" — the group a card is listed under. */
-const groupOf = (file: string) => file.replace(/^.*\//, "").replace(/\.ya?ml$/, "");
+/** The release-gate group of a card (server review.Group): its brief bucket, or its file. */
+const groupOf = (c: ReviewCard) =>
+  c.bucket && c.bucket !== "unbucketed" ? c.bucket : c.file.replace(/^.*\//, "").replace(/\.ya?ml$/, "");
+
+/** Share of a group a human must approve (server review.SampleShare). */
+const SAMPLE_SHARE = 0.2;
+
+/** A stable pseudo-random order, so the same sample comes back after a reload. */
+const hash = (s: string) => [...s].reduce((h, ch) => (Math.imul(h, 31) + ch.charCodeAt(0)) | 0, 7);
+
+/** The cards a human still has to read in a group: every sensitive card, plus enough others to reach the sample. */
+function sampleOf(list: ReviewCard[]): Set<string> {
+  const need = Math.ceil(SAMPLE_SHARE * list.length) - list.filter((c) => c.status === "reviewed" && !c.sensitive).length;
+  const pending = list.filter((c) => c.status !== "reviewed" && !c.sensitive).sort((a, b) => hash(a.key) - hash(b.key));
+  return new Set([
+    ...list.filter((c) => c.sensitive && c.status !== "reviewed").map((c) => c.key),
+    ...pending.slice(0, Math.max(0, need)).map((c) => c.key),
+  ]);
+}
 
 export function ReviewPage({ api = devReviewApi }: { api?: ReviewApi }) {
   const queryClient = useQueryClient();
   const cards = useQuery({ queryKey: ["review-cards"], queryFn: () => api.list() });
-  const [status, setStatus] = useState<"" | "draft" | "reviewed">("draft");
+  const [status, setStatus] = useState<"pending" | "reviewed" | "">("pending");
+  const [sampleGroup, setSampleGroup] = useState("");
   const [sensitiveOnly, setSensitiveOnly] = useState(false);
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState("");
@@ -96,26 +114,36 @@ export function ReviewPage({ api = devReviewApi }: { api?: ReviewApi }) {
 
   const all = useMemo(() => cards.data ?? [], [cards.data]);
   const q = search.trim().toLowerCase();
+  // Every group of the release gate (unfiltered), and the sample each one still needs from a human.
+  const allGroups = useMemo(() => {
+    const m = new Map<string, ReviewCard[]>();
+    for (const c of all) m.set(groupOf(c), [...(m.get(groupOf(c)) ?? []), c]);
+    return m;
+  }, [all]);
+  const samples = useMemo(() => new Map([...allGroups].map(([g, list]) => [g, sampleOf(list)])), [allGroups]);
   const shown = useMemo(
     () =>
       all.filter(
         (c) =>
-          (!status || c.status === status) &&
+          (status === "" || (status === "pending" ? c.status !== "reviewed" : c.status === status)) &&
+          (!sampleGroup || (groupOf(c) === sampleGroup && samples.get(sampleGroup)?.has(c.key))) &&
           (!sensitiveOnly || c.sensitive) &&
           (!q || c.key.toLowerCase().includes(q) || c.title.toLowerCase().includes(q) || c.text.toLowerCase().includes(q)),
       ),
-    [all, status, sensitiveOnly, q],
+    [all, status, sampleGroup, samples, sensitiveOnly, q],
   );
   const groups = useMemo(() => {
     const m = new Map<string, ReviewCard[]>();
-    for (const c of shown) m.set(groupOf(c.file), [...(m.get(groupOf(c.file)) ?? []), c]);
+    for (const c of shown) m.set(groupOf(c), [...(m.get(groupOf(c)) ?? []), c]);
     return [...m.entries()];
   }, [shown]);
   const card = all.find((c) => c.key === selected) ?? shown[0];
   const index = card ? shown.findIndex((c) => c.key === card.key) : -1;
 
   const reviewed = all.filter((c) => c.status === "reviewed").length;
-  const sensitiveLeft = all.filter((c) => c.sensitive && c.status === "draft").length;
+  const checked = all.filter((c) => c.status === "checked").length;
+  const sensitiveLeft = all.filter((c) => c.sensitive && c.status !== "reviewed").length;
+  const sampleLeft = [...samples.values()].reduce((n, s) => n + s.size, 0);
 
   const move = (d: number) => {
     if (!shown.length) return;
@@ -167,15 +195,19 @@ export function ReviewPage({ api = devReviewApi }: { api?: ReviewApi }) {
         <div className="flex flex-wrap items-baseline gap-x-6 gap-y-1">
           <h1 className="text-lg font-semibold text-stone-100">Duyệt nội dung</h1>
           <span className="text-sm text-stone-400">
-            {reviewed}/{all.length} thẻ đã duyệt
-            {sensitiveLeft > 0 && <span className="ml-2 text-rose-300">· {sensitiveLeft} thẻ nhạy cảm chờ duyệt</span>}
+            {reviewed}/{all.length} thẻ đã duyệt · {checked} đã qua AI
+            <span className="ml-2 text-amber-200">· còn {sampleLeft} thẻ phải đọc trước khi phát hành</span>
+            {sensitiveLeft > 0 && <span className="ml-2 text-rose-300">(trong đó {sensitiveLeft} nhạy cảm)</span>}
           </span>
           <span className="ml-auto hidden text-xs text-stone-500 md:inline">
             <Kbd>J</Kbd>/<Kbd>K</Kbd> chuyển thẻ · <Kbd>A</Kbd> duyệt · <Kbd>F</Kbd> gắn cờ · <Kbd>Esc</Kbd> thoát ô nhập
           </span>
         </div>
         <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-stone-800" aria-hidden>
-          <div className="h-full bg-emerald-500 transition-all" style={{ width: `${all.length ? (100 * reviewed) / all.length : 0}%` }} />
+          <div
+            className="h-full bg-emerald-500 transition-all"
+            style={{ width: `${reviewed + sampleLeft ? (100 * reviewed) / (reviewed + sampleLeft) : 100}%` }}
+          />
         </div>
       </header>
 
@@ -199,7 +231,7 @@ export function ReviewPage({ api = devReviewApi }: { api?: ReviewApi }) {
             <div className="flex items-center gap-1 text-xs" role="group" aria-label="Trạng thái">
               {(
                 [
-                  ["draft", "Chờ duyệt"],
+                  ["pending", "Chờ duyệt"],
                   ["reviewed", "Đã duyệt"],
                   ["", "Tất cả"],
                 ] as const
@@ -208,7 +240,10 @@ export function ReviewPage({ api = devReviewApi }: { api?: ReviewApi }) {
                   key={label}
                   type="button"
                   aria-pressed={status === v}
-                  onClick={() => setStatus(v)}
+                  onClick={() => {
+                    setStatus(v);
+                    setSampleGroup("");
+                  }}
                   className={`rounded px-2 py-1 ${status === v ? "bg-stone-700 text-stone-100" : "text-stone-400 hover:bg-stone-800"}`}
                 >
                   {label}
@@ -221,13 +256,30 @@ export function ReviewPage({ api = devReviewApi }: { api?: ReviewApi }) {
             </div>
             <p className="text-xs text-stone-500">
               {shown.length} / {all.length} thẻ
+              {sampleGroup && (
+                <button type="button" onClick={() => setSampleGroup("")} className="ml-2 text-amber-300 hover:underline">
+                  · đang xem mẫu của {sampleGroup} (bỏ lọc)
+                </button>
+              )}
             </p>
           </div>
           <nav aria-label="Danh sách thẻ" className="flex-1 overflow-y-auto pb-6">
             {groups.map(([group, list]) => (
               <section key={group}>
-                <h2 className="sticky top-0 bg-stone-950/95 px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wider text-stone-500">
-                  {group} <span className="font-normal">({list.length})</span>
+                <h2 className="sticky top-0 flex items-center bg-stone-950/95 px-3 pb-1 pt-3 text-[11px] font-semibold uppercase tracking-wider text-stone-500">
+                  <span>
+                    {group} <span className="font-normal">({list.length})</span>
+                  </span>
+                  {(samples.get(group)?.size ?? 0) > 0 && sampleGroup !== group && (
+                    <button
+                      type="button"
+                      onClick={() => setSampleGroup(group)}
+                      title="Chỉ hiện các thẻ người phải đọc: thẻ nhạy cảm và mẫu ngẫu nhiên 20% của nhóm"
+                      className="ml-auto rounded bg-amber-900/50 px-1.5 py-0.5 normal-case tracking-normal text-amber-200 hover:bg-amber-800/60"
+                    >
+                      Mẫu 20% · {samples.get(group)?.size}
+                    </button>
+                  )}
                 </h2>
                 <ul>
                   {list.map((c) => (
@@ -245,7 +297,13 @@ export function ReviewPage({ api = devReviewApi }: { api?: ReviewApi }) {
                       >
                         <span
                           className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${
-                            c.status === "reviewed" ? "bg-emerald-500" : c.verdict === "flag" ? "bg-amber-400" : "bg-stone-600"
+                            c.status === "reviewed"
+                              ? "bg-emerald-500"
+                              : c.verdict === "flag"
+                                ? "bg-amber-400"
+                                : c.status === "checked"
+                                  ? "bg-sky-500"
+                                  : "bg-stone-600"
                           }`}
                           aria-hidden
                         />
@@ -268,7 +326,10 @@ export function ReviewPage({ api = devReviewApi }: { api?: ReviewApi }) {
           {card ? (
             <div className="mx-auto max-w-3xl p-6">
               <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
-                <Chip tone={card.status === "reviewed" ? "green" : "stone"}>{card.status === "reviewed" ? "Đã duyệt" : "Bản nháp"}</Chip>
+                <Chip tone={card.status === "reviewed" ? "green" : card.status === "checked" ? "sky" : "stone"}>
+                  {card.status === "reviewed" ? "Đã duyệt" : card.status === "checked" ? "Đã qua AI" : "Bản nháp"}
+                </Chip>
+                {samples.get(groupOf(card))?.has(card.key) && <Chip tone="amber">Cần người đọc</Chip>}
                 {card.sensitive && <Chip tone="rose">Nhạy cảm</Chip>}
                 <Chip tone="stone">{card.kind}</Chip>
                 <span className="font-mono text-stone-500">
@@ -430,8 +491,10 @@ function Delta({ label, value, invert = false }: { label: string; value: number;
   );
 }
 
-function Chip({ tone, children }: { tone: "green" | "rose" | "stone" | "violet"; children: React.ReactNode }) {
+function Chip({ tone, children }: { tone: "green" | "rose" | "stone" | "violet" | "sky" | "amber"; children: React.ReactNode }) {
   const tones = {
+    sky: "bg-sky-950 text-sky-300",
+    amber: "bg-amber-950 text-amber-300",
     green: "bg-emerald-950 text-emerald-300",
     rose: "bg-rose-950 text-rose-300",
     stone: "bg-stone-800 text-stone-300",

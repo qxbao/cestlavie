@@ -545,14 +545,17 @@ func reviewAll(t *testing.T, dir, keepFile, keepID string) {
 		changed := false
 		walk(doc, nil, func(m *yaml.Node, _ []string) {
 			s := get(m, "status")
-			if s == nil || s.Value != "draft" {
+			if s == nil {
 				return
 			}
+			want := "reviewed"
 			if id := get(m, "id"); rel == keepFile && id != nil && id.Value == keepID {
-				return
+				want = "draft" // the one card left as a draft (even if a human has reviewed it since)
 			}
-			s.Value = "reviewed"
-			changed = true
+			if s.Value != want {
+				s.Value = want
+				changed = true
+			}
 		})
 		if changed {
 			writeDoc(t, p, doc)

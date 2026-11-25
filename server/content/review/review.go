@@ -9,6 +9,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"math"
 	"os"
 	"path"
 	"path/filepath"
@@ -189,8 +190,8 @@ var statusLine = regexp.MustCompile(`^(\s*(?:- )?status:\s*)\S+`)
 
 // SetStatus sets a card's status in its file, touching only that line (comments, anchors and layout stay).
 func SetStatus(dir, key, status string) error {
-	if status != content.StatusDraft && status != content.StatusReviewed {
-		return fmt.Errorf("status must be %q or %q", content.StatusDraft, content.StatusReviewed)
+	if !content.ValidStatus(status) {
+		return fmt.Errorf("invalid status %q", status)
 	}
 	c, err := Find(dir, key)
 	if err != nil {
@@ -321,4 +322,90 @@ func Print(dir, bucket string, w *strings.Builder) error {
 	}
 	fmt.Fprintf(w, "## cards (%d)\n%s", n, body.String())
 	return nil
+}
+
+// Group is the release-gate group of a card: its brief bucket, or its file when it follows no brief.
+func Group(c Card) string {
+	if c.Bucket != Unbucketed {
+		return c.Bucket
+	}
+	return "file:" + c.File
+}
+
+// SampleShare is the share of a group's cards a human must approve before release (docs/game-design.md,
+// Content pipeline).
+const SampleShare = 0.2
+
+// GateProblem is one reason the release gate is closed.
+type GateProblem struct {
+	Card, File, Reason string
+}
+
+// Gate applies the release rules to every card: a sensitive card must be human-reviewed; any other card
+// must at least be checked; in each group at least SampleShare of the cards must be human-reviewed, and a
+// group with a card whose latest human verdict is a flag must be reviewed in full.
+func Gate(dir string, cards []Card) ([]GateProblem, error) {
+	var out []GateProblem
+	groups := map[string][]Card{}
+	var order []string
+	for _, c := range cards {
+		g := Group(c)
+		if _, ok := groups[g]; !ok {
+			order = append(order, g)
+		}
+		groups[g] = append(groups[g], c)
+		switch {
+		case c.Sensitive && c.Status != content.StatusReviewed:
+			out = append(out, GateProblem{c.Key, c.File, "sensitive: needs a human review"})
+		case c.Status == content.StatusDraft:
+			out = append(out, GateProblem{c.Key, c.File, "draft: needs the AI pass (checked) or a human review"})
+		}
+	}
+	for _, g := range order {
+		list := groups[g]
+		flagged, err := humanFlags(dir, list)
+		if err != nil {
+			return nil, err
+		}
+		reviewed := 0
+		for _, c := range list {
+			if c.Status == content.StatusReviewed {
+				reviewed++
+			}
+		}
+		if len(flagged) > 0 {
+			for _, c := range list {
+				if c.Status != content.StatusReviewed {
+					out = append(out, GateProblem{c.Key, c.File, fmt.Sprintf("group %s has flagged cards (%s): review it in full", g, strings.Join(flagged, ", "))})
+				}
+			}
+			continue
+		}
+		if need := int(math.Ceil(SampleShare * float64(len(list)))); reviewed < need {
+			out = append(out, GateProblem{"", list[0].File, fmt.Sprintf("group %s: %d of %d cards human-reviewed, the sample needs %d", g, reviewed, len(list), need)})
+		}
+	}
+	return out, nil
+}
+
+// humanFlags lists the cards of a group whose latest human verdict is a flag.
+func humanFlags(dir string, list []Card) ([]string, error) {
+	byBucket := map[string][]Verdict{}
+	var out []string
+	for _, c := range list {
+		vs, ok := byBucket[c.Bucket]
+		if !ok {
+			var err error
+			if vs, err = Verdicts(dir, c.Bucket); err != nil {
+				return nil, err
+			}
+			byBucket[c.Bucket] = vs
+		}
+		for _, v := range vs {
+			if v.Card == c.Key && v.By == "human" && v.Verdict == "flag" {
+				out = append(out, c.Key)
+			}
+		}
+	}
+	return out, nil
 }

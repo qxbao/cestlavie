@@ -37,7 +37,11 @@ test("lays a card out, filters, approves and flags", async () => {
 
   // Drafts by default; the first draft is open, laid out like a game card.
   expect(await screen.findByText("2 / 3 thẻ")).toBeTruthy();
-  expect(screen.getByText("1/3 thẻ đã duyệt")).toBeTruthy();
+  expect(screen.getByText(/1\/3 thẻ đã duyệt/)).toBeTruthy();
+  // One group of 3: the sensitive card b plus a 20% sample (1 card, already met by the reviewed c).
+  fireEvent.click(screen.getByText(/Mẫu 20%/));
+  expect(screen.getByText("1 / 3 thẻ")).toBeTruthy();
+  fireEvent.click(screen.getByText(/bỏ lọc/));
   expect(screen.getByText("Nội dung của a.")).toBeTruthy();
   expect(screen.getByText("▸ Nhận phong bì")).toBeTruthy();
   expect(screen.getByText("75%")).toBeTruthy();

@@ -84,8 +84,8 @@ func TestLint(t *testing.T) {
 		{"brief of an unknown period", "", "brief-bad-period", "brief period \"1999-2001\" is not one of"},
 		{"brief fact without a source", "", "brief-no-source", "fact 0 has no source"},
 		{"card follows an unknown brief", "", "card-unknown-brief", "broken reference brief=\"vietnam_north/1900-1945\""},
-		{"card with an invalid status", "", "card-bad-status", "status \"done\" must be \"draft\" or \"reviewed\""},
-		{"card without a status", "", "card-missing-status", "status \"\" must be \"draft\" or \"reviewed\""},
+		{"card with an invalid status", "", "card-bad-status", "status \"done\" must be \"draft\", \"checked\" or \"reviewed\""},
+		{"card without a status", "", "card-missing-status", "status \"\" must be \"draft\", \"checked\" or \"reviewed\""},
 		{"sensitive that is not a boolean", "", "card-bad-sensitive", "cannot unmarshal"},
 	}
 	for _, tc := range cases {
@@ -119,22 +119,65 @@ func TestLint(t *testing.T) {
 // card is reviewed.
 func TestRelease(t *testing.T) {
 	var out bytes.Buffer
-	if err := Release("../../content", &out); err == nil || !strings.Contains(out.String(), "is draft, not reviewed") {
+	if err := Release("../../content", &out); err == nil || !strings.Contains(out.String(), "draft: needs the AI pass") {
 		t.Fatalf("release must fail on draft cards, got err=%v\n%s", err, out.String())
 	}
 
 	dir := overlaid(t, "card-unknown-brief-none")
+	// Start from no verdicts: the real review files carry humans' flags, which would reopen whole groups.
+	if err := os.RemoveAll(filepath.Join(dir, "reviews")); err != nil {
+		t.Fatal(err)
+	}
 	cards, err := review.List(dir)
 	if err != nil || len(cards) == 0 {
 		t.Fatalf("cards: %d, %v", len(cards), err)
 	}
-	for _, c := range cards {
-		if err := review.SetStatus(dir, c.Key, "reviewed"); err != nil {
+	set := func(c review.Card, s string) {
+		t.Helper()
+		if err := review.SetStatus(dir, c.Key, s); err != nil {
 			t.Fatal(err)
 		}
 	}
-	out.Reset()
-	if err := Release(dir, &out); err != nil {
-		t.Fatalf("release must pass when every card is reviewed: %v\n%s", err, out.String())
+	release := func() (string, error) {
+		out.Reset()
+		err := Release(dir, &out)
+		return out.String(), err
+	}
+
+	// Every card checked by the AI pass, but no human sample yet: blocked.
+	for _, c := range cards {
+		set(c, "checked")
+	}
+	if got, err := release(); err == nil || !strings.Contains(got, "the sample needs") {
+		t.Fatalf("release must require a human sample per group, got err=%v\n%s", err, got)
+	}
+
+	// A human-reviewed sample of 20% of each group (and every sensitive card): open.
+	need := map[string]int{}
+	size := map[string]int{}
+	for _, c := range cards {
+		size[review.Group(c)]++
+	}
+	for g, n := range size {
+		need[g] = (n*int(review.SampleShare*100) + 99) / 100
+	}
+	for _, c := range cards {
+		if c.Sensitive || need[review.Group(c)] > 0 {
+			set(c, "reviewed")
+			need[review.Group(c)]--
+		}
+	}
+	if got, err := release(); err != nil {
+		t.Fatalf("release must pass with checked cards and a reviewed sample: %v\n%s", err, got)
+	}
+
+	// A human flag sends its whole group to a full review.
+	flagged := cards[len(cards)-1]
+	if err := review.Record(dir, flagged.Bucket, review.Verdict{Card: flagged.Key, By: "human", Verdict: "flag", Note: "Sai năm"}); err != nil {
+		t.Fatal(err)
+	}
+	set(flagged, "draft")
+	if got, err := release(); err == nil || !strings.Contains(got, "review it in full") {
+		t.Fatalf("a flagged card must reopen its group in full, got err=%v\n%s", err, got)
 	}
 }

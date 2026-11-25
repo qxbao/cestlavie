@@ -52,7 +52,8 @@ func Lint(dir string, w interface{ Write([]byte) (int, error) }) error {
 	return nil
 }
 
-// Release is Lint plus the release gate: every card must be reviewed, none may be a draft.
+// Release is Lint plus the release gate (review.Gate): sensitive cards human-reviewed, every other card
+// at least checked, and a human-reviewed sample of each group.
 func Release(dir string, w interface{ Write([]byte) (int, error) }) error {
 	if err := Lint(dir, w); err != nil {
 		return err
@@ -61,16 +62,20 @@ func Release(dir string, w interface{ Write([]byte) (int, error) }) error {
 	if err != nil {
 		return fmt.Errorf("contentlint: %w", err)
 	}
-	drafts := 0
-	for _, c := range cards {
-		if c.Status != content.StatusReviewed {
-			drafts++
-			fmt.Fprintf(w, "ERROR %s: %s %q is %s, not reviewed\n", c.File, c.Kind, c.Key, c.Status)
+	problems, err := review.Gate(dir, cards)
+	if err != nil {
+		return fmt.Errorf("contentlint: %w", err)
+	}
+	for _, p := range problems {
+		if p.Card != "" {
+			fmt.Fprintf(w, "ERROR %s: %q %s\n", p.File, p.Card, p.Reason)
+		} else {
+			fmt.Fprintf(w, "ERROR %s\n", p.Reason)
 		}
 	}
-	if drafts > 0 {
-		return fmt.Errorf("contentlint: release blocked, %d of %d cards are not reviewed", drafts, len(cards))
+	if len(problems) > 0 {
+		return fmt.Errorf("contentlint: release blocked, %d problems over %d cards", len(problems), len(cards))
 	}
-	fmt.Fprintf(w, "OK release: all %d cards reviewed\n", len(cards))
+	fmt.Fprintf(w, "OK release: %d cards pass the gate\n", len(cards))
 	return nil
 }

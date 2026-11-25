@@ -5,8 +5,8 @@
 //	go run ./contentreview print  ../content vietnam_north/1945-1975
 //	go run ./contentreview record ../content vietnam_north/1945-1975 <card> ok|flag ["note"]
 //
-// The bucket "unbucketed" holds the cards that follow no brief. A verdict never changes a card's status:
-// only a human approval does (the dev review page).
+// The bucket "unbucketed" holds the cards that follow no brief. An AI ok moves a draft card to checked and
+// an AI flag moves a checked card back to draft; only a human approval (the review page) makes it reviewed.
 package main
 
 import (
@@ -16,6 +16,7 @@ import (
 	"os"
 	"strings"
 
+	"cestlavie/server/content"
 	"cestlavie/server/content/review"
 )
 
@@ -55,7 +56,21 @@ func run(args []string, w io.Writer) error {
 		if err := review.Record(dir, bucket, v); err != nil {
 			return err
 		}
-		fmt.Fprintf(w, "recorded %s %s in reviews/%s.yml\n", v.Card, v.Verdict, bucket)
+		// The AI pass moves a draft to checked on ok and a checked card back to draft on flag; it never
+		// touches a card a human has reviewed.
+		next := card.Status
+		switch {
+		case v.Verdict == "ok" && card.Status == content.StatusDraft:
+			next = content.StatusChecked
+		case v.Verdict == "flag" && card.Status == content.StatusChecked:
+			next = content.StatusDraft
+		}
+		if next != card.Status {
+			if err := review.SetStatus(dir, card.Key, next); err != nil {
+				return err
+			}
+		}
+		fmt.Fprintf(w, "recorded %s %s in reviews/%s.yml (status %s)\n", v.Card, v.Verdict, bucket, next)
 		return nil
 	}
 	return errors.New(usage)

@@ -9,8 +9,9 @@ import (
 
 // Card review states (docs/game-design.md, Content: content pipeline). Release builds accept only Reviewed.
 const (
-	StatusDraft    = "draft"
-	StatusReviewed = "reviewed"
+	StatusDraft    = "draft"    // newly written
+	StatusChecked  = "checked"  // passed the machine checks and the AI wording/accuracy pass
+	StatusReviewed = "reviewed" // approved by a human
 )
 
 // Periods are the six periods of a bucket (Territory × period), as they appear in brief file names.
@@ -95,11 +96,16 @@ func (b *Bundle) loadBriefs(files map[string][]byte, add func(file string, err e
 // checkMeta validates the review fields of one card; what names it in errors ("event \"x\"").
 func (b *Bundle) checkMeta(what string, m CardMeta) []error {
 	var errs []error
-	if m.Status != StatusDraft && m.Status != StatusReviewed {
-		errs = append(errs, fmt.Errorf("%s: status %q must be %q or %q", what, m.Status, StatusDraft, StatusReviewed))
+	if !ValidStatus(m.Status) {
+		errs = append(errs, fmt.Errorf("%s: status %q must be %q, %q or %q", what, m.Status, StatusDraft, StatusChecked, StatusReviewed))
 	}
 	if m.Brief != "" && b.briefs[m.Brief] == nil {
 		errs = append(errs, fmt.Errorf("%s: broken reference brief=%q", what, m.Brief))
 	}
 	return errs
+}
+
+// ValidStatus reports whether s is a card review state.
+func ValidStatus(s string) bool {
+	return s == StatusDraft || s == StatusChecked || s == StatusReviewed
 }
