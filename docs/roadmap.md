@@ -15,15 +15,15 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 0 | Design | Vision, glossary, ADR 0001–0004, game design doc | 2 | ✅ done |
 | 1 | Skeleton | Monorepo, seeded pure Go engine, content schema + linter, ConnectRPC, Postgres, React client with year clock, two test gates | 5 | ✅ done |
 | 2 | World data | Territory/Polity–year tables 1850–2075 (9 Territories), birth draw, mortality with Standing/income modifiers, data sources | 5 | ✅ done |
-| 3a | Life systems | Extended stats, Skills, Pursuits, Figures, Deeds, risk labels + explanations, Legacy | 6t | Content pipeline tools | Per-bucket fact briefs, `draft`/`reviewed` status with release gate in contentlint, AI wording/accuracy pass, variety metric in balancesim, dev-mode content review page | 3 | ⏳ |
-| 3c | Balance rules v2 | balancesim asserts spread 1.2–2.0×, tail (P90/P10) and per-axis profile rules for every bright/dark pair | 1 | ⏳ |
-| 6 | ✅ done |
+| 3a | Life systems | Extended stats, Skills, Pursuits, Figures, Deeds, risk labels + explanations, Legacy | 6 | ✅ done |
 | 3b | Proof paths & balance | 3 bright + 3 dark paths as content, `balancesim`, balance assertions in `make check-slow` | 6 | ✅ done |
+| 3c | Balance rules v2 | balancesim asserts spread 1.2–2.0×, tail (P90/P10) and per-axis profile rules for every bright/dark pair | 1 | ⏳ |
 | 4a | Afterlife engine | Afterlife as a second engine mode: Realm time on the same clock, Cosmology stats, past-life memory, inhabitants/factions, moving between Realms, second death as forced rebirth; Realm-specific Pursuits; Devotion; Judgment rules per Faith over Deeds; Rebirth Gates with 2–3 rebirth options; Imprints (max 3, fading); deliberate atheism choice; Conversion during a Life | 8 | ✅ done |
 | 4c | Afterlife Roles engine | Role ladders with promotion/demotion, travel rights (Realms, mortal world), multi-step quest lines, mortal-world crossing scenes on the mortal clock (1 Afterlife year = 1 mortal year from the death year), playable reign at the top, End of the Three Worlds hook at the last timeline year | 8 | ⏳ |
 | 4b | First Cosmologies | Underworld – Six Paths (Buddhism, folk/ancestor worship, Hinduism) and Christianity in full depth, incl. Realms for children who died young; Afterlife Role ladders and quest lines for both (hungry ghost → … → Yama; lost soul → demon → prince of Hell, guardian angel); Islam and Norse thin (Roles included); Atheism → Dissolution | 12 | ⏳ |
 | 5a | Cycle & Souls | Multiple Souls per account, rebirth into one's own lineage, meeting familiar Souls, Veneration from simulated descendants, watching the living (bless/haunt), Dissolution and Abiding endings, Chronicle | 5 | ⏳ |
 | 5b | Future & World Line | Authored 2025–2075 scenarios (conflicts, climate, AI, pandemics) drawn per Soul into a fixed World Line; End of the Three Worlds outcome: Kalpa turn (timeline restarts at 1850, new World Line, Kalpa-crosser Imprint, one-time exit to Abiding/Buddhahood) | 4 | ⏳ |
+| 6t | Content pipeline tools | Per-bucket fact briefs, `draft`/`reviewed` status with release gate in contentlint, AI wording/accuracy pass, variety metric in balancesim, dev-mode content review page | 3 | ⏳ |
 | 6 | Content waves | Historical events and Pursuit content per Territory and era (wars, famines, revolutions, colonial rule, partition…), more dark and bright paths, Anomalies, historical figures in the Afterlife (died before 1950). Several waves, each a ticket; LLM-drafted, human-reviewed | 20 | ⏳ |
 | 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ⏳ |
 | 8 | UX & visual design | Visual identity, Afterlife presentation, onboarding, content warning, accessibility, mobile layout, PWA install | 6 | ⏳ |
