@@ -14,7 +14,7 @@
       label: "Nhận phần của chủ nợ"
       outcomes:
         - weight: 3
-          text: "Chủ nợ trả đủ. Gia đình người bị giữ đến tìm bạn mấy lần."
+          text: "Chủ nợ trả đủ, nhưng gia đình người bị giữ kéo tới tìm bạn mấy lần."
           effects: { wealth: 10, power: 7, heat: 3, underworld: 2, renown: -2 }
           skills: { deception: 2 }
           deeds: [violence]
@@ -22,7 +22,7 @@
             - { when: "alive.accomplice >= 1 && underworld >= 15", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
         - weight: 3
           bad: true
-          text: "Người ấy phản đối công khai. Chủ nợ quỵt phần đã hứa."
+          text: "Người ấy phản ứng công khai, chủ nợ quỵt luôn phần đã hứa."
           effects: { wealth: -5, power: -2, heat: 6, underworld: -3, happiness: -4 }
     - id: step_back
       label: "Mời người mắc nợ lên tiếng"
@@ -37,7 +37,7 @@
   status: draft
   sensitive: true
   title: "Người chờ ngoài cửa"
-  text: "Một người trưởng thành tới hỏi về việc làm. Người thuê bạn biết công việc hứa hẹn sẽ không bao giờ có."
+  text: "Một người tìm việc tới hỏi chỗ làm. Người thuê bạn biết thừa công việc hứa hẹn kia chẳng bao giờ có thật."
   pursuits: [trafficker]
   when: "skills.deception < 29"
   scene: [ledger, night]
@@ -48,7 +48,7 @@
       label: "Để người thuê tự định"
       outcomes:
         - weight: 3
-          text: "Bạn nhận tiền và người xin việc biến mất khỏi khu phố."
+          text: "Bạn nhận tiền, còn người xin việc biến mất khỏi khu phố."
           deeds: [fraud, violence]
           effects: { wealth: 11, power: 8, heat: 3, underworld: 2, renown: -2 }
           skills: { deception: 3 }
@@ -56,7 +56,7 @@
             - { when: "alive.accomplice >= 1 && underworld >= 15", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
         - weight: 3
           bad: true
-          text: "Người xin việc nhận ra mình bị gạt và xé giấy ngay trước mặt bạn."
+          text: "Người xin việc phát hiện mình bị lừa, xé toạc giấy ngay trước mặt bạn."
           deeds: [fraud]
           effects: { wealth: -6, power: -2, heat: 6, relations: -4, happiness: -4 }
     - id: step_back
@@ -71,7 +71,7 @@
   status: draft
   sensitive: true
   title: "Phần tiền trong phong bì"
-  text: "Một người quen để lại tiền và muốn bạn thôi hỏi về những người họ đang giữ."
+  text: "Người quen dúi lại phong bì tiền, dặn bạn đừng hỏi tới những người họ đang giữ nữa."
   pursuits: [trafficker]
   when: "skills.deception < 29"
   scene: [ledger, night]
@@ -82,7 +82,7 @@
       label: "Cầm phong bì"
       outcomes:
         - weight: 3
-          text: "Người quen giữ lời trả tiền. Bạn thôi được gặp những người bị giữ."
+          text: "Người quen trả tiền sòng phẳng, bạn cũng thôi không gặp những người bị giữ."
           effects: { wealth: 12, power: 7, heat: 3, underworld: 2, renown: -2 }
           skills: { deception: 2 }
           figures:
@@ -106,7 +106,7 @@
   status: draft
   sensitive: true
   title: "Câu hỏi của người nhà"
-  text: "Một người tìm đến bạn vì cha họ đi nhận việc đã lâu mà không có tin."
+  text: "Một người tìm đến hỏi thăm vì cha họ đi nhận việc đã lâu mà bặt vô âm tín."
   pursuits: [trafficker]
   when: "skills.deception < 29"
   scene: [ledger, day]
@@ -117,14 +117,14 @@
       label: "Nhận lời tìm tin với một khoản phí"
       outcomes:
         - weight: 3
-          text: "Bạn có thêm tiền, trong khi người nhà vẫn phải chờ tin."
+          text: "Bạn thu thêm một khoản phí, còn người nhà vẫn tiếp tục chờ tin."
           effects: { wealth: 13, power: 8, heat: 3, underworld: 2, renown: -2 }
           skills: { deception: 3 }
           odds:
             - { when: "alive.accomplice >= 1 && underworld >= 15", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
         - weight: 3
           bad: true
-          text: "Người nhà nhận ra bạn né câu hỏi và đòi lại tiền."
+          text: "Người nhà nhận ra bạn cứ né tránh câu hỏi, bèn đòi lại tiền."
           effects: { wealth: -8, power: -2, heat: 6, relations: -4, happiness: -4 }
     - id: step_back
       label: "Cho họ biết phần mình đã thấy"
@@ -139,7 +139,7 @@
   sensitive: true
   brief: vietnam_south/1900-1945
   title: "Lời hứa ở đồn điền"
-  text: "Các đồn điền cao su ở Nam Kỳ đang tuyển người. Một người lớn tìm đến bạn với tờ giao kèo và hỏi có thực được tự do về quê không."
+  text: "Các đồn điền cao su ở Nam Kỳ đang tuyển phu. Một người cầm tờ giao kèo tìm đến bạn hỏi xem hết hạn có thực được tự do về quê không."
   pursuits: [trafficker]
   when: "skills.deception < 29 && (year >= 1915 && year < 1945)"
   scene: [ledger, market]
@@ -150,7 +150,7 @@
       label: "Nhắc lại lời hứa của người tuyển"
       outcomes:
         - weight: 3
-          text: "Người tuyển trả công cho bạn. Người ký chỉ gửi về được một lời nhắn."
+          text: "Người tuyển mộ trả công cho bạn, còn người ký giao kèo chỉ gửi về được đúng một lời nhắn."
           effects: { wealth: 14, power: 7, heat: 3, underworld: 2, renown: -2 }
           skills: { deception: 2 }
           odds:
@@ -173,7 +173,7 @@
   status: draft
   sensitive: true
   title: "Chiếc ghế để trống"
-  text: "Người từng đi thay mặt nhóm để thu tiền nay không xuất hiện. Một người khác đến đòi phần của họ."
+  text: "Người từng thay mặt nhóm đi thu tiền nay bặt tăm. Một kẻ khác tới đòi nhận phần của họ."
   pursuits: [trafficker]
   when: "skills.deception >= 14 && skills.deception < 49"
   scene: [ledger, night]
@@ -206,7 +206,7 @@
   status: draft
   sensitive: true
   title: "Lời nhắn mang về"
-  text: "Một người bị giữ nhờ bạn chuyển lời rằng họ muốn về nhà. Người đang giữ họ sẽ trả tiền để lời nhắn biến mất."
+  text: "Một người bị giữ lén nhờ bạn nhắn về nhà là họ muốn quay về. Kẻ đang giữ họ trả tiền để lời nhắn ấy biến mất."
   pursuits: [trafficker]
   when: "skills.deception >= 14 && skills.deception < 49"
   scene: [ledger, day]
@@ -217,7 +217,7 @@
       label: "Bỏ qua lời nhắn"
       outcomes:
         - weight: 3
-          text: "Bạn được chia thêm. Lá thư của người bị giữ không bao giờ đến tay người nhà."
+          text: "Bạn được chia thêm tiền, còn lá thư không bao giờ tới tay người nhà."
           effects: { wealth: 16, power: 11, heat: 4, underworld: 3, renown: -3 }
           skills: { deception: 3 }
           odds:
@@ -238,7 +238,7 @@
   status: draft
   sensitive: true
   title: "Chia lại phần tiền"
-  text: "Một người cùng làm muốn nhiều tiền hơn. Bạn biết số tiền ấy đến từ những người đang bị ép trả nợ."
+  text: "Người cùng làm đòi chia thêm phần. Bạn biết rõ số tiền ấy moi từ những người đang bị ép trả nợ."
   pursuits: [trafficker]
   when: "skills.deception >= 14 && skills.deception < 49"
   scene: [ledger, night]
@@ -274,7 +274,7 @@
   status: draft
   sensitive: true
   title: "Người trở về"
-  text: "Một người về được tới nhà và kể với hàng xóm về việc đã xảy ra. Người góp vốn hỏi bạn còn muốn đứng tên với họ không."
+  text: "Một người trốn về được tới nhà, kể cho cả xóm nghe chuyện đã xảy ra. Người góp vốn hỏi bạn còn muốn đứng tên chung nữa không."
   pursuits: [trafficker]
   when: "skills.deception >= 14 && skills.deception < 49"
   scene: [ledger, night]
@@ -306,7 +306,7 @@
   status: draft
   sensitive: true
   title: "Biên nhận bị vò"
-  text: "Một người mang tới tờ giấy ghi khoản tiền đã nộp. Người giữ sổ phủ nhận mình từng ký."
+  text: "Một người đưa ra tờ biên nhận đã nộp tiền, nhưng người giữ sổ chối bay mình từng ký."
   pursuits: [trafficker]
   when: "skills.deception >= 14 && skills.deception < 49"
   scene: [ledger, day]
@@ -324,7 +324,7 @@
             - { when: "alive.accomplice >= 1 && underworld >= 22", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
         - weight: 4
           bad: true
-          text: "Người ấy nộp tờ giấy cho người thẩm tra, và bạn cũng bị giữ lại hỏi."
+          text: "Người ấy nộp tờ giấy cho bên thẩm tra, bạn cũng bị giữ lại hỏi cung."
           effects: { wealth: -14, power: -5, heat: 9, underworld: -4, health: -7, happiness: -8 }
           odds:
             - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
@@ -343,7 +343,7 @@
   status: draft
   sensitive: true
   title: "Người bỏ vốn"
-  text: "Một người có tiền đến xem sổ và đòi quyền quyết định ai phải gánh những món nợ còn lại."
+  text: "Một tay bỏ vốn tới xem sổ, đòi quyền định đoạt xem ai phải gánh những món nợ còn lại."
   pursuits: [trafficker]
   when: "skills.deception >= 30 && skills.deception < 75"
   scene: [ledger, night]
@@ -354,7 +354,7 @@
       label: "Đổi quyền lấy phần lớn hơn"
       outcomes:
         - weight: 3
-          text: "Bạn được giao phần chia lớn. Một người mắc nợ mất chỗ ở."
+          text: "Bạn được chia phần lớn, đổi lại một người mắc nợ mất chỗ ở."
           effects: { wealth: 20, power: 13, heat: 5, underworld: 4, renown: -4 }
           skills: { deception: 2 }
           figures:
@@ -378,7 +378,7 @@
   status: draft
   sensitive: true
   title: "Người cùng nghề ghé nhà"
-  text: "Một kẻ khác đề nghị hai bên thôi tranh giành phần thu. Người từng bị họ giữ nhận ra bạn ngoài cửa."
+  text: "Một kẻ cùng nghề đề nghị hai bên thôi giành giật phần thu. Đúng lúc ấy, người từng bị họ giữ nhận ra bạn ngoài cửa."
   pursuits: [trafficker]
   when: "skills.deception >= 30 && skills.deception < 75"
   scene: [ledger, night]
@@ -396,7 +396,7 @@
             - { when: "alive.accomplice >= 1 && underworld >= 29", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
         - weight: 3
           bad: true
-          text: "Người kia giữ hết tiền. Bạn chỉ còn tên trên giấy."
+          text: "Người kia giữ sạch tiền, bạn chỉ còn lại mỗi cái tên trên giấy."
           effects: { wealth: -16, power: -8, heat: 12, relations: -4, happiness: -4 }
           figures:
             - { role: enemy, attachment: 15, loyalty: 0 }
@@ -412,7 +412,7 @@
   status: draft
   sensitive: true
   title: "Sổ ghi những người vắng"
-  text: "Cuốn sổ bạn nhận có một dãy tên bị gạch. Người giữ nó muốn bạn ký nhận mọi khoản bên dưới."
+  text: "Cuốn sổ bạn nhận có cả dãy tên bị gạch. Người giữ sổ muốn bạn ký nhận mọi khoản bên dưới."
   pursuits: [trafficker]
   when: "skills.deception >= 30 && skills.deception < 75"
   scene: [ledger, day]
@@ -449,7 +449,7 @@
   status: draft
   sensitive: true
   title: "Cái giá của một lời xin lỗi"
-  text: "Một người trở về đòi tiền lương bị giữ. Người bỏ vốn muốn dùng tiền đó để trả những món nợ của nhóm."
+  text: "Một người trở về đòi khoản lương bị giữ. Người bỏ vốn lại muốn lấy tiền đó trả nợ cho nhóm."
   pursuits: [trafficker]
   when: "skills.deception >= 30 && skills.deception < 75"
   scene: [ledger, night]
@@ -481,7 +481,7 @@
   status: draft
   sensitive: true
   title: "Gian nhà được mở cửa"
-  text: "Vài người ra được khỏi căn nhà nơi họ bị giữ. Người vẫn góp tiền muốn bạn gánh tên cho tất cả."
+  text: "Vài người thoát được khỏi căn nhà giam giữ. Người vẫn góp tiền muốn bạn đứng tên gánh hết cho cả bọn."
   pursuits: [trafficker]
   when: "skills.deception >= 30 && skills.deception < 75"
   scene: [ledger, night]
@@ -518,7 +518,7 @@
   status: draft
   sensitive: true
   title: "Cuộc mặc cả cuối bữa"
-  text: "Người góp vốn muốn giữ quyền chia tiền, nhưng những người cùng làm chỉ chịu nhận phần qua bạn."
+  text: "Người góp vốn muốn giữ quyền chia tiền, nhưng đám làm cùng chỉ chịu nhận phần qua tay bạn."
   pursuits: [trafficker]
   when: "age >= 27 && skills.deception >= 41"
   scene: [ledger, day]
@@ -551,7 +551,7 @@
   status: draft
   sensitive: true
   title: "Thư gửi về nhà"
-  text: "Có người mang tới một chồng thư của những người bị giữ và muốn biết nên làm gì với chúng."
+  text: "Có người mang tới xấp thư của những người bị giữ, hỏi bạn tính xử lý thế nào."
   pursuits: [trafficker]
   when: "age >= 27 && skills.deception >= 41"
   scene: [ledger, night]
@@ -583,7 +583,7 @@
   status: draft
   sensitive: true
   title: "Người thay chỗ đã bỏ đi"
-  text: "Người mới xin nhận phần của một người vừa rút. Người ấy nhắc bạn rằng ai cũng từng hứa sẽ ngừng đúng lúc."
+  text: "Người mới xin thế chỗ một người vừa rút, còn nhắc khéo rằng ai cũng từng hứa sẽ dừng đúng lúc."
   pursuits: [trafficker]
   when: "age >= 27 && skills.deception >= 41"
   scene: [ledger, night]
@@ -616,7 +616,7 @@
   status: draft
   sensitive: true
   title: "Một lời khai buổi sáng"
-  text: "Những người từng làm việc với bạn đã ra khai. Có một lời khai làm nhẹ phần của bạn nhưng đổ hết lên người từng bị giữ."
+  text: "Những người cùng làm đã ra khai. Có bản khai gỡ nhẹ cho bạn nhưng đổ hết tội lên đầu người từng bị giữ."
   pursuits: [trafficker]
   when: "age >= 27 && skills.deception >= 41"
   scene: [ledger, day]
@@ -651,7 +651,7 @@
   status: draft
   sensitive: true
   title: "Người đến đòi sổ"
-  text: "Một người cùng làm tin rằng tên họ còn trong sổ của bạn và muốn lấy lại ngay trong đêm."
+  text: "Một người cùng làm ngờ rằng tên họ vẫn nằm trong sổ của bạn, tìm tới đòi lại ngay trong đêm."
   pursuits: [trafficker]
   when: "age >= 27 && skills.deception >= 41"
   scene: [ledger, night]
@@ -688,7 +688,7 @@
   status: draft
   sensitive: true
   title: "Người giữ phần lớn nhất"
-  text: "Người bỏ vốn muốn rút. Những người còn lại đặt sổ chia tiền trước mặt bạn."
+  text: "Người bỏ vốn muốn rút lui. Những kẻ còn lại đặt cuốn sổ chia tiền trước mặt bạn."
   pursuits: [trafficker]
   when: "age >= 35 && skills.deception >= 58"
   scene: [ledger, night]
@@ -724,7 +724,7 @@
   status: draft
   sensitive: true
   title: "Một phần của cả đường dây"
-  text: "Hai người bỏ vốn bất hòa. Ai được bạn đứng về phía mình sẽ giữ quyền quyết định sau cùng."
+  text: "Hai người bỏ vốn trở mặt với nhau. Bạn đứng về phía nào, người ấy sẽ nắm quyền quyết định sau cùng."
   pursuits: [trafficker]
   when: "age >= 35 && skills.deception >= 58"
   scene: [ledger, day]
@@ -756,7 +756,7 @@
   status: draft
   sensitive: true
   title: "Lời mời ngồi đầu bàn"
-  text: "Người từng xem thường bạn nay xin bạn định đoạt mọi khoản mà nhóm còn tranh nhau."
+  text: "Kẻ từng xem thường bạn nay phải mở lời nhờ bạn phân xử mọi khoản nhóm còn tranh chấp."
   pursuits: [trafficker]
   when: "age >= 35 && skills.deception >= 58"
   scene: [ledger, night]
@@ -789,7 +789,7 @@
   status: draft
   sensitive: true
   title: "Người xin lấy lại tên"
-  text: "Một người từng bị giữ muốn bạn công khai nói rằng họ không nợ ai. Người dưới quyền khuyên bạn im lặng."
+  text: "Một người từng bị giữ muốn bạn công khai xác nhận họ không nợ nần ai, nhưng người dưới quyền khuyên bạn giữ im lặng."
   pursuits: [trafficker]
   when: "age >= 35 && skills.deception >= 58"
   scene: [ledger, night]
@@ -824,7 +824,7 @@
   status: draft
   sensitive: true
   title: "Chia lần cuối"
-  text: "Mọi người đã sẵn sàng tan nhóm. Một người đề nghị bạn giữ chỗ đứng cũ và nhận mọi khoản còn lại."
+  text: "Cả nhóm sắp giải tán. Có người đề nghị bạn giữ chỗ đứng cũ và ôm trọn các khoản còn lại."
   pursuits: [trafficker]
   when: "age >= 35 && skills.deception >= 58"
   scene: [ledger, day]
