@@ -57,6 +57,59 @@ make world-data
 
 `fetch -update-lock` re-pins the raw files after deliberately changing a source URL.
 
+## Economic data
+
+`tools/worlddata/economy.yml` contains the currency timelines and the price and employment
+anchors. The build combines these checked-in inputs with the pinned demographic inputs. Each
+Territory-year has a circulating currency (`currency.id`, `unit`, `symbol`), a price index and
+three employment fractions in `sectors.v`. Each has its own source and estimate flag.
+
+`currency_changes` records the effective year, previous and next currency IDs, and the cash rate
+in old units per one new unit. Where present, `holding_rates` records exceptions by holding type.
+Each band applies only to the portion above the previous limit (or zero), through its `up_to`
+limit in old units. The final band covers the remaining amount. A switch year displays the new
+currency. The table selects one representative circulating currency per Territory-year.
+Projected currency labels after 2025 are flagged as estimated. Changes in the abbreviation or sign
+alone keep the same currency ID.
+
+The licence column matches the World source registry. Currency references supply historical
+monetary facts used to construct the timelines. The game redistributes only these facts and
+project-authored estimates, with no copies of the references' text or tables.
+
+| Source ID | Reference and use | Licence and reuse |
+| --- | --- | --- |
+| `vn_currency` | [State Bank of Vietnam](https://www.sbv.gov.vn/), history of Vietnamese currency, and *World Currency Yearbook*, Vietnam entries. Covers the piastre, the northern and southern đồng, and the 1978 and 1985 reforms. | Historical monetary facts and project estimates. |
+| `cn_currency` | [People's Bank of China](http://www.pbc.gov.cn/en/), history of the renminbi, the historical currency chronology in *China Financial Yearbook*, and Richard von Glahn, *The Economic History of China: From Antiquity to the Nineteenth Century*, for the early monetary setting. | Historical monetary facts and project estimates. |
+| `ru_currency` | [Bank of Russia Museum](https://museum.cbr.ru/), Soviet paper rubles and monetary reforms. The USSR Council of Ministers and Communist Party Central Committee resolution No. 3869 of 14 December 1947, *On the Monetary Reform and the Abolition of Ration Cards for Food and Industrial Goods*, gives the rules for cash and deposits. | Historical monetary facts. |
+| `uk_currency` | [Royal Mint Museum](https://www.royalmintmuseum.org.uk/), Decimal Day. The pound stayed at par when 240 old pence became 100 new pence. | Historical monetary facts. |
+| `us_currency` | [US Currency Education Program, History of US Currency](https://www.uscurrency.gov/history). The dollar is the accounting unit throughout, including during the Civil War. | Historical monetary facts. |
+| `in_currency` | [Reserve Bank of India Currency Museum](https://www.rbi.org.in/Scripts/mc_note.aspx), history of the rupee and the 1957 decimalisation. The rupee stayed at par when 16 annas became 100 paise. | Historical monetary facts. |
+| `bls_cpi_u` | US Bureau of Labor Statistics, [CPI-U, US city average, all items (CUUR0000SA0)](https://data.bls.gov/timeseries/CUUR0000SA0). Selected published annual averages, rebased from 1982–84 to 2010. | US federal government data, public domain. |
+| `economic_estimate` | Project-authored estimates. Price references include the [Bank of England, A millennium of macroeconomic data](https://www.bankofengland.co.uk/statistics/research-datasets), [World Development Indicators CPI](https://data.worldbank.org/indicator/FP.CPI.TOTL), and Steve H. Hanke and Nicholas Krus, *World Hyperinflations*, for episode timing and magnitude. Employment anchors follow broad changes in historical economic structure and the modern [ILO modelled estimates](https://ilostat.ilo.org/data/). | Project estimates. The reference series are not redistributed. |
+
+Vietnam's northern Territories use the DRV schedule, and the southern Territories use the RVN
+and subsequent liberation đồng schedule. At unification in 1978, one new đồng represents one
+northern đồng or 0.8 southern liberation đồng. In 1985, ten old đồng became one new đồng. The
+early quan-to-piastre and piastre-to-DRV links use estimated rates for years of co-circulation.
+China's tael link represents a local silver-weight convention. The estimated gold-yuan-to-renminbi
+link represents Shanghai during the civil war, when currencies and rates differed by locality.
+From 1919 to 1921 the table uses the Soviet paper ruble (sovznak) as the representative unit.
+The estimated 1919 link uses nominal parity during co-circulation. In 1922 one new ruble
+replaced 10,000 old sovznaki. In 1947, cash exchanged at 10:1. For savings deposits the first
+3,000 old rubles stayed at par, the next 7,000 exchanged at 3:2, and the remainder at 2:1.
+Cooperative and collective-farm bank balances exchanged at 5:4. The 1993 rate describes the
+nominal value of equal denominations, subject to cash exchange restrictions.
+
+`price_level` is a continuous index with 2010 = 100. A unit change alone does not move the index.
+`currency_changes` records the nominal conversion separately. Annual values between price anchors
+interpolate on a logarithmic scale. The estimates retain distinct jumps in early Soviet Russia,
+late 1940s China, late 1980s Vietnam and post-Soviet Russia. They represent annual levels. They
+do not capture monthly peaks, parallel exchange markets or separate regional price baskets. The
+four Vietnamese Territories inherit one estimated price and employment series. Employment anchors
+interpolate linearly. Agriculture, industry and services are shares of employed people and are
+rounded to four decimals with the remainder assigned to the largest share. Future price and
+employment anchors are scenario-independent estimates.
+
 ## Names
 
 Name files in `content/names/` contain estimates unless a period names an official count source.

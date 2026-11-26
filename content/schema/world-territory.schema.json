@@ -5,11 +5,56 @@
   "additionalProperties": false,
   "required": [
     "territory",
+    "currency_changes",
     "years"
   ],
   "properties": {
     "territory": {
       "type": "string"
+    },
+    "currency_changes": {
+      "type": "array",
+      "description": "Dated currency switches in ascending order. Rate is old units per one new unit.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["year", "from", "to", "rate", "s", "e"],
+        "properties": {
+          "year": {"type": "integer"},
+          "from": {"type": "string", "minLength": 1},
+          "to": {"type": "string", "minLength": 1},
+          "rate": {"type": "number", "exclusiveMinimum": 0, "description": "Cash rate in old units per one new unit."},
+          "holding_rates": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Exceptions to the cash rate by type of holding.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["holding", "bands"],
+              "properties": {
+                "holding": {"type": "string", "minLength": 1, "not": {"const": "cash"}},
+                "bands": {
+                  "type": "array",
+                  "minItems": 1,
+                  "description": "Marginal bands in ascending order, ending with an unbounded band.",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["rate"],
+                    "properties": {
+                      "up_to": {"type": "number", "exclusiveMinimum": 0, "description": "Inclusive cumulative limit in old units. Omit for the final band."},
+                      "rate": {"type": "number", "exclusiveMinimum": 0}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "s": {"type": "string", "minLength": 1},
+          "e": {"type": "boolean"}
+        }
+      }
     },
     "years": {
       "type": "object",
@@ -28,9 +73,55 @@
             "gdp",
             "gini",
             "faith",
-            "standing"
+            "standing",
+            "currency",
+            "price_level",
+            "sectors"
           ],
           "properties": {
+            "currency": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "unit", "symbol", "s", "e"],
+              "properties": {
+                "id": {"type": "string", "minLength": 1},
+                "unit": {"type": "string", "minLength": 1},
+                "symbol": {"type": "string", "minLength": 1},
+                "s": {"type": "string", "minLength": 1},
+                "e": {"type": "boolean"}
+              }
+            },
+            "price_level": {
+              "type": "array",
+              "description": "[continuous Territory price index (2010 = 100), source ID, estimated]",
+              "minItems": 3,
+              "maxItems": 3,
+              "items": [
+                {"type": "number", "exclusiveMinimum": 0},
+                {"type": "string", "minLength": 1},
+                {"type": "boolean"}
+              ]
+            },
+            "sectors": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["s", "e", "v"],
+              "properties": {
+                "s": {"type": "string", "minLength": 1},
+                "e": {"type": "boolean"},
+                "v": {
+                  "type": "object",
+                  "description": "Fractions of employment summing to 1.",
+                  "additionalProperties": false,
+                  "required": ["agriculture", "industry", "services"],
+                  "properties": {
+                    "agriculture": {"type": "number", "minimum": 0, "maximum": 1},
+                    "industry": {"type": "number", "minimum": 0, "maximum": 1},
+                    "services": {"type": "number", "minimum": 0, "maximum": 1}
+                  }
+                }
+              }
+            },
             "male_birth_share": {
               "type": "array",
               "minItems": 3,

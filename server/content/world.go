@@ -38,6 +38,9 @@ func (v *Value) UnmarshalYAML(n *yaml.Node) error {
 	if err := n.Content[1].Decode(&v.Src); err != nil {
 		return fmt.Errorf("line %d: %w", n.Content[1].Line, err)
 	}
+	if n.Content[2].Tag != "!!bool" {
+		return fmt.Errorf("line %d: estimated flag must be a boolean", n.Content[2].Line)
+	}
 	if err := n.Content[2].Decode(&v.Est); err != nil {
 		return fmt.Errorf("line %d: %w", n.Content[2].Line, err)
 	}
@@ -52,22 +55,26 @@ type Shares struct {
 }
 
 type yearRow struct {
-	Births         Value  `yaml:"births"`
-	MaleBirthShare Value  `yaml:"male_birth_share"`
-	Pop            Value  `yaml:"pop"`
-	U5             Value  `yaml:"u5"`
-	Adult          Value  `yaml:"adult"`
-	Old            Value  `yaml:"old"`
-	E0             Value  `yaml:"e0"`
-	GDP            Value  `yaml:"gdp"`
-	Gini           Value  `yaml:"gini"`
-	Faith          Shares `yaml:"faith"`
-	Standing       Shares `yaml:"standing"`
+	Births         Value         `yaml:"births"`
+	MaleBirthShare Value         `yaml:"male_birth_share"`
+	Pop            Value         `yaml:"pop"`
+	U5             Value         `yaml:"u5"`
+	Adult          Value         `yaml:"adult"`
+	Old            Value         `yaml:"old"`
+	E0             Value         `yaml:"e0"`
+	GDP            Value         `yaml:"gdp"`
+	Gini           Value         `yaml:"gini"`
+	Faith          Shares        `yaml:"faith"`
+	Standing       Shares        `yaml:"standing"`
+	Currency       currencyRow   `yaml:"currency"`
+	PriceLevel     Value         `yaml:"price_level"`
+	Sectors        employmentRow `yaml:"sectors"`
 }
 
 type dataFile struct {
-	Territory string          `yaml:"territory"`
-	Years     map[int]yearRow `yaml:"years"`
+	Territory       string              `yaml:"territory"`
+	Years           map[int]yearRow     `yaml:"years"`
+	CurrencyChanges []currencyChangeRow `yaml:"currency_changes"`
 }
 
 // Source is an entry of the source registry (world/sources.yml).
@@ -114,17 +121,21 @@ type TerritoryYear struct {
 	Mortality      Mortality
 	Faith          []float64 // by FaithIDs
 	Standing       []float64 // by StandingIDs
+	Currency       Currency
+	PriceLevel     Value // continuous Territory price index, 2010 = 100
+	Sectors        EmploymentShares
 }
 
 // Territory is a stable geographic area (modern borders) with its Polities and yearly data.
 type Territory struct {
 	ID, Name, NameVI string
 	// DefaultFaith is what a Life recorded as "no religion" is judged as (the Territory's folk or cultural religion).
-	DefaultFaith string
-	Polities     []Polity
-	from         int
-	years        []TerritoryYear
-	branches     map[string][]branchShare // by Faith, branches in id order
+	DefaultFaith    string
+	Polities        []Polity
+	CurrencyChanges []CurrencyChange // in year order
+	from            int
+	years           []TerritoryYear
+	branches        map[string][]branchShare // by Faith, branches in id order
 }
 
 type branchShare struct {
@@ -281,6 +292,7 @@ func loadWorld(files map[string][]byte, add func(file string, err error)) *World
 			continue
 		}
 		t.years = buildYears(t.ID, df, wf.From, wf.To, w.Sources, func(err error) { add("world/"+tw.ID, err) })
+		loadCurrencyChanges(t, df, wf.From, wf.To, w.Sources, func(err error) { add("world/"+tw.ID, err) })
 	}
 	for id := range data {
 		if !declared[id] {
@@ -349,6 +361,9 @@ func buildYears(id string, df *dataFile, from, to int, srcs map[string]Source, b
 		check("e0", row.E0, 5, 100)
 		check("gdp", row.GDP, 10, 1e7)
 		check("gini", row.Gini, 0, 0.95)
+		check("price_level", row.PriceLevel, math.SmallestNonzeroFloat64, math.MaxFloat64)
+		currency := loadCurrency(row.Currency, where, srcs, bad)
+		sectors := loadEmployment(row.Sectors, where, srcs, bad)
 		faith, ok1 := shares(where, "faith", row.Faith, FaithIDs, srcs, bad)
 		standing, ok2 := shares(where, "standing", row.Standing, StandingIDs, srcs, bad)
 		if !ok1 || !ok2 {
@@ -359,6 +374,7 @@ func buildYears(id string, df *dataFile, from, to int, srcs map[string]Source, b
 			MaleBirthShare: row.MaleBirthShare.V,
 			Mortality:      NewMortality(row.U5.V, row.Adult.V, row.Old.V),
 			Faith:          faith, Standing: standing,
+			Currency: currency, PriceLevel: row.PriceLevel, Sectors: sectors,
 		}
 	}
 	return out
@@ -380,8 +396,8 @@ func shares(where, name string, s Shares, ids []string, srcs map[string]Source, 
 			ok = false
 			continue
 		}
-		if v < 0 {
-			bad(fmt.Errorf("%s: %s.%s is negative", where, name, k))
+		if math.IsNaN(v) || v < 0 || v > 1 {
+			bad(fmt.Errorf("%s: %s.%s must be a finite share in [0,1]", where, name, k))
 			ok = false
 		}
 		out[i] = v
