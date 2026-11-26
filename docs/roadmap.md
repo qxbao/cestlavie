@@ -14,11 +14,11 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Nothing. 8a+, 4b-2, 5a and 5b landed. Seen in a browser: a Life, the End of the Three Worlds scene, the Abiding exit and a filled Chronicle (desktop). Not yet: the 375 px layout (the Chrome window could not be narrowed), the Afterlife/crossing scenes and a Christian/Islamic/Norse Afterlife.
 
 **Waiting on the user**
+- The 8 cards the AI pass flagged were fixed by hand and stay `draft`: c4_pushers, c3_shared_scrap, jah_red_stone, animal_hen, future_war_drone_night, civil_exam_state, civil_exam_modern (their own non-imperial exam outcomes now), military_war — read them on the review page.
 - Pending Bint knowledge candidates.
 
 **Next, in order**
-1. AI pass (`contentreview`) over the polished cards → `checked`.
-2. Phase 6 content waves — Bint tickets created (status `created`, not started; worktree mode, so waves can run side by side; the user plans to run them with Codex):
+1. Phase 6 content waves — Bint tickets created (status `created`, not started; worktree mode, so waves can run side by side; the user plans to run them with Codex):
    - 6a Vietnam North + North-Central history — `01M8BK1H55NG65DG9W95P3NZP3`
    - 6b Vietnam South-Central + South history — `01M8BK1HDQEVJMFX84QBVTK4FW`
    - 6c China + India history — `01M8BK1HKBRWZZ0Z7F3AV9YW47`
@@ -26,7 +26,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
    - 6e USA history — `01M8BK1HZ0ZJENBQRR7F4GZ828`
    - 6f six more Pursuit paths — `01M8BK1J5HH2ME2NC4VP1WA5D1`
    - 6g Anomalies + historical figures in the Afterlife — `01M8BK1JC8P92XQ2Z8SB773DBY`
-3. Then 7, 8, 9, 10 per the table below.
+2. Then 7, 8, 9, 10 per the table below.
 
 **Known gaps**
 - After-death fairness (4b-2 review): the standing metric scores Souls without a Role as 0, and Toll-houses, Limbo and Barzakh have no Role, so bright Orthodox Lives look worse than they are; the balancesim check only logs Cosmologies with fewer than 40 Souls of a kind, so Norse (reached only by Conversion) is likely never asserted, and its floor is 0.5. Fix in phase 9: compare Role holders only or add a second measure, and fail when an expected Cosmology is skipped. The Norse Anomaly entry route of the design is not built yet (Conversion only).

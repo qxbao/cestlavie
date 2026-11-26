@@ -64,7 +64,40 @@
   when: year >= 1920 && year < 1980 && age >= 14 && age <= 50
   pursuits: [civil]
   weight: 6
-  choices: *civil_exam_choices
+  choices: &civil_exam_modern_choices
+    - id: sit
+      label: Thi bằng thực lực
+      outcomes:
+        - weight: 2
+          text: Tên bạn có trong danh sách trúng tuyển.
+          effects: { knowledge: 5, renown: 4, power: 9 }
+          skills: { scholarship: 3 }
+          deeds: [study]
+          odds:
+            - { when: "skills.scholarship >= 30", mult: 2.0, why: học lực vững vàng }
+            - { when: "knowledge >= 40", mult: 1.4, why: bạn đọc nhiều hiểu rộng }
+        - weight: 2
+          bad: true
+          text: Bạn thi trượt, đành ôn lại chờ kỳ tuyển sau.
+          effects: { happiness: -3, knowledge: 1 }
+          deeds: [study]
+    - id: cheat
+      label: Tìm cách gian lận trong phòng thi
+      outcomes:
+        - weight: 2
+          text: Bạn qua mặt được giám khảo, trót lọt đỗ đạt.
+          effects: { power: 8, renown: 2 }
+          skills: { deception: 2 }
+          deeds: [fraud, bribery]
+          odds:
+            - { when: "skills.deception >= 30", mult: 2.0, why: mánh khóe tinh vi }
+        - weight: 2
+          bad: true
+          text: Bạn bị bắt quả tang ngay tại chỗ, tiếng tăm tiêu tan.
+          effects: { renown: -10, heat: 12, happiness: -3 }
+          deeds: [fraud, bribery]
+          odds:
+            - { when: "gdp >= 10", mult: 1.5, why: kỳ thi được giám sát nghiêm ngặt }
 
 - id: civil_exam_modern
   status: draft
@@ -73,7 +106,7 @@
   when: year >= 1980 && age >= 16 && age <= 55
   pursuits: [civil]
   weight: 6
-  choices: *civil_exam_choices
+  choices: *civil_exam_modern_choices
 
 - id: civil_posting
   status: reviewed
