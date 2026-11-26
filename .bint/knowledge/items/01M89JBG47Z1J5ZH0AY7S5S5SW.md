@@ -11,19 +11,19 @@ scope:
 evidence:
   - path: AGENTS.md
     lines: 41-51
-    fingerprint: lines:0b6dc96f143de61d
+    fingerprint: lines:5da6748b856211a4
 origin:
   kind: agent
   session: 6fce0970-4740-4175-979a-06a50ee5310b
   commit: c9203a4bd9d8738bb242d101363280e8deda6012
 author: orca <dquanbao@gmail.com>
 reviewed_by: orca <dquanbao@gmail.com>
-reviewed_at: "2026-11-25T20:09:43Z"
+reviewed_at: "2026-11-26T10:35:54Z"
 confidence: high
 version: 1
 created_at: "2026-11-25T14:39:30Z"
 updated_at: "2026-11-25T15:16:41Z"
-verified_at: "2026-11-25T20:09:43Z"
+verified_at: "2026-11-26T10:35:54Z"
 status_reason: người duyệt chấp nhận
 ---
 
