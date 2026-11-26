@@ -1,0 +1,2031 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Draft cards for the India fact briefs.
+
+# 1850-1900
+
+- id: hist_in_delhi_way
+  status: draft
+  sensitive: true
+  brief: india/1850-1900
+  scene: [city, fog]
+  title: "Gõ cửa ở ngõ sau"
+  text: "Giữa lúc giao tranh ở Delhi, một người đi tìm họ hàng gõ cửa sau nhà bạn. Họ đọc tên một ngõ đã bị chặn."
+  when: 'year >= 1857 && year <= 1858 && age >= 6 && age <= 62 && polity in ["east_india_company","british_raj"]'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ đường vòng qua dãy nhà quen"
+      outcomes:
+        - weight: 1
+          text: "Họ tìm được nhà người thân. Mấy hôm sau, họ ghé lại cảm ơn bạn."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đòi một đồng mới chỉ đường"
+      outcomes:
+        - weight: 1
+          text: "Trời đã tối. Họ đặt đồng tiền vào tay bạn rồi rẽ theo hướng bạn chỉ."
+          effects: { wealth: 4 }
+          skills: { persuasion: 1 }
+
+- id: hist_in_courtyard_again
+  status: draft
+  sensitive: true
+  brief: india/1850-1900
+  scene: [city, day]
+  title: "Bậc cửa phủ bụi"
+  text: "Khi người nhà trở lại Delhi, bạn tìm thấy vết sứt trên bậc cửa từng ngồi. Trong sân, mấy tấm ván đã mục."
+  when: 'year >= 1858 && year <= 1861 && age >= 8 && age <= 17 && polity == "british_raj"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Mọi người cùng dọn một lối vào. Đến tối, bậc cửa đủ sạch để ngồi như trước."
+      effects: { happiness: 2, relations: 2 }
+
+- id: hist_in_seal_copy
+  status: draft
+  sensitive: true
+  brief: india/1850-1900
+  scene: [desk, ledger]
+  title: "Mẫu giấy đổi dấu"
+  text: "Sau khi quyền cai trị chuyển từ công ty sang chính quyền Anh, tiệm bạn học chép giấy nhận được mẫu có dấu mới. Một khách quen vẫn mang mẫu cũ tới."
+  when: 'year >= 1858 && year <= 1864 && age >= 11 && age <= 66 && polity == "british_raj"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Chép lại theo mẫu mới với giá cũ"
+      outcomes:
+        - weight: 1
+          text: "Họ đem giấy đi nộp được. Tuần sau họ dẫn thêm người tới nhờ bạn chép hộ."
+          effects: { wealth: 2 }
+          skills: { scholarship: 1 }
+          deeds: [trade]
+    - id: second
+      label: "Tính thêm phí đổi dấu rồi giữ lấy"
+      outcomes:
+        - weight: 1
+          text: "Họ trả vì tưởng đó là phí ở quầy. Bạn nộp giấy và giữ lại số tiền chênh."
+          effects: { wealth: 4, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_in_rail_ticket
+  status: draft
+  sensitive: true
+  brief: india/1850-1900
+  scene: [city, ledger]
+  title: "Vé tàu trong nắm tay"
+  text: "Một người lần đầu đến ga ở Bombay xin bạn nhìn hộ vé. Họ đang đứng ở sân ga phía đối diện."
+  when: 'year >= 1853 && year <= 1899 && age >= 16 && age <= 48 && polity in ["east_india_company","british_raj"]'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn họ sang trước giờ tàu chạy"
+      outcomes:
+        - weight: 1
+          text: "Họ ngồi xuống rồi mới chịu buông tờ vé đã nhàu. Bạn vừa kịp lên toa kế bên."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Thu tiền mới chỉ đúng sân ga"
+      outcomes:
+        - weight: 1
+          text: "Họ trả ngay khi nghe chuông. Bạn chỉ lối sát nhà ga và vẫn kịp chuyến của mình."
+          effects: { wealth: 3 }
+          skills: { persuasion: 1 }
+
+- id: hist_in_rail_window
+  status: draft
+  sensitive: true
+  brief: india/1850-1900
+  scene: [city, day]
+  title: "Vạt đồng ngoài cửa toa"
+  text: "Ngồi trong toa tàu, bạn thấy vạt đồng xa dần sau lớp khói. Người ngồi đối diện nhường bạn dịch sát cửa sổ."
+  when: 'year >= 1853 && year <= 1900 && age >= 8 && age <= 16 && polity in ["east_india_company","british_raj"]'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhìn tới khi ga khuất hẳn. Lúc về, bạn nhớ được đoạn đường đầu tiên qua mấy hàng cây."
+      effects: { happiness: 3, knowledge: 1 }
+
+- id: hist_in_depot_sack
+  status: draft
+  brief: india/1850-1900
+  scene: [market, ledger]
+  title: "Bao bông thiếu một dấu"
+  text: "Ở kho hàng chờ lên tàu, bạn thấy một bao bông chưa được đánh dấu. Người chủ lô không có mặt."
+  when: 'year >= 1860 && year <= 1895 && age >= 22 && age <= 58 && polity == "british_raj"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Báo người giữ kho để cân lại"
+      outcomes:
+        - weight: 1
+          text: "Họ tìm được tên chủ lô trong sổ. Về sau người ấy thuê bạn kiểm hàng thêm mấy buổi."
+          effects: { wealth: 2 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+          figures: [{ role: patron, attachment: 30 }]
+    - id: second
+      label: "Gộp bao vào phần hàng của mình"
+      outcomes:
+        - weight: 4
+          text: "Bao bông qua trạm cân cùng lô của bạn. Tiền về tới tay trước khi chủ cũ quay lại."
+          effects: { wealth: 5, heat: 2 }
+          deeds: [theft]
+        - weight: 1
+          bad: true
+          text: "Người giữ kho cân lại trước giờ tàu chạy. Bạn phải bỏ tiền bù chỗ trống trong lô mình đã nhận."
+          effects: { wealth: -2, heat: 3 }
+
+- id: hist_in_cotton_boom
+  status: draft
+  sensitive: true
+  brief: india/1850-1900
+  scene: [market, market_stall]
+  title: "Mối mua bông trả giá cao"
+  text: "Ở chợ Bombay, giá bông lên nhanh. Bạn đang phụ người nhà trông hàng thì một người quen gửi mấy bao bông, nhờ bán theo giá hôm qua."
+  when: 'year >= 1861 && year <= 1865 && age >= 12 && age <= 64 && polity == "british_raj"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Báo giá mới và chia tiền đúng phần"
+      outcomes:
+        - weight: 1
+          text: "Họ gửi tiếp một lô khác. Bạn nhận tiền công cao hơn vì đã bán được đúng lúc."
+          effects: { wealth: 3 }
+          skills: { commerce: 2 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ phần tăng giá và nói hàng khó bán"
+      outcomes:
+        - weight: 4
+          text: "Tiền về gấp mấy khoản công thường lệ. Người quen chỉ nhận được giá đã hẹn."
+          effects: { wealth: 6, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Người quen nghe giá ở bến và quay lại hỏi. Bạn trả phần chênh rồi mất cả mối gửi sau."
+          effects: { wealth: -2, relations: -3 }
+
+- id: hist_in_cotton_fall
+  status: draft
+  sensitive: true
+  brief: india/1850-1900
+  scene: [market, ledger]
+  title: "Chồng bao chưa có người lấy"
+  text: "Giá bông tụt sau mấy năm tăng mạnh. Bạn theo người nhà ra kho bên chợ, thấy cả dãy bao từ phiên trước vẫn chất sát cửa."
+  when: 'year >= 1865 && year <= 1867 && age >= 10 && age <= 76 && polity == "british_raj"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người giữ kho xếp lại mấy bao sát cửa. Đến cuối ngày, lối ra rộng thêm mà hàng vẫn còn nguyên."
+      effects: { wealth: -2, knowledge: 1 }
+
+- id: hist_in_relief_water
+  status: draft
+  brief: india/1850-1900
+  scene: [famine, day]
+  title: "Vò nước cạnh chỗ phát công"
+  text: "Người đi làm cứu tế đứng ngoài nắng chờ gọi tên. Vò nước của bạn vẫn còn đủ rót mấy bát."
+  when: 'year >= 1876 && year <= 1878 && age >= 19 && age <= 64 && polity == "british_raj"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Đem nước tới chỗ những người chờ"
+      outcomes:
+        - weight: 1
+          text: "Họ chuyền bát cho nhau. Người cuối cùng đem vò trả bạn và đặt nó vào bóng râm."
+          effects: { relations: 3 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán nước cho người cần nhất"
+      outcomes:
+        - weight: 1
+          text: "Bạn bán hết trước khi đến giờ nghỉ. Người mua mang bát đi để nhường chỗ cho người sau."
+          effects: { wealth: 3 }
+          skills: { commerce: 1 }
+
+- id: hist_in_famine_step
+  status: draft
+  sensitive: true
+  brief: india/1850-1900
+  scene: [famine, village]
+  title: "Thềm nhà người quen"
+  text: "Cả nhà đi tìm chỗ ở trong mùa đói. Bạn chờ trên thềm trong lúc người lớn hỏi xin chỗ qua đêm."
+  when: 'year >= 1876 && year <= 1878 && age >= 9 && age <= 17 && polity == "british_raj"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Chủ nhà đem ra một chiếc chiếu. Bạn giữ mép chiếu cho khỏi quệt đất đến khi họ mở cửa."
+      effects: { health: 1, relations: 2 }
+
+- id: hist_in_plague_luggage
+  status: draft
+  brief: india/1850-1900
+  scene: [city, fog]
+  title: "Túi vải gửi trước chuyến đi"
+  text: "Khi dịch hạch lan ở Bombay, một người chuẩn bị rời thành phố nhờ bạn giữ túi đồ đến ngày họ trở lại."
+  when: 'year >= 1896 && year <= 1900 && age >= 20 && age <= 59 && polity == "british_raj"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Bọc túi rồi đặt lên kệ cao"
+      outcomes:
+        - weight: 1
+          text: "Họ quay về nhận đủ đồ. Món đầu tiên họ lấy ra là bộ quần áo đi làm."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán chiếc khăn tốt trong túi"
+      outcomes:
+        - weight: 1
+          text: "Bạn có tiền mua thóc trong lúc chợ vắng. Khi họ trở về, chiếc túi nhẹ hơn một chút."
+          effects: { wealth: 3, heat: 1 }
+          deeds: [theft]
+
+- id: hist_in_plague_lane
+  status: draft
+  sensitive: true
+  brief: india/1850-1900
+  scene: [city, fog]
+  title: "Đầu ngõ vắng chân"
+  text: "Trong đợt dịch, nhiều nhà trong ngõ khóa cửa để đi nơi khác. Bạn nhận ra cả tiếng chân mình trên đường về."
+  when: 'year >= 1896 && year <= 1900 && age >= 10 && age <= 24 && polity == "british_raj"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một người bán còn ở lại vẫy tay gọi bạn. Tiếng rao của họ nghe rõ tới tận cuối ngõ."
+      effects: { happiness: -1, relations: 2 }
+
+- id: hist_in_loom_threads
+  status: draft
+  brief: india/1850-1900
+  scene: [village, hearth]
+  title: "Hàng chỉ chưa đều"
+  text: "Người đặt vải muốn lấy hàng sớm. Một đoạn chỉ lên màu khác hẳn phần còn lại."
+  when: 'year >= 1850 && year <= 1900 && age >= 18 && age <= 57 && polity in ["east_india_company","british_raj"]'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ ngay đoạn khác màu cho khách"
+      outcomes:
+        - weight: 1
+          text: "Họ chọn dùng đoạn ấy ở mặt trong và vẫn đặt thêm chiếc nữa."
+          effects: { wealth: 2 }
+          skills: { craft: 2 }
+          deeds: [trade]
+    - id: second
+      label: "Gấp đoạn lỗi vào giữa rồi giao"
+      outcomes:
+        - weight: 1
+          text: "Khách trả đủ tiền khi chưa mở gói. Bạn nhận một đơn khác ngay trong buổi sáng."
+          effects: { wealth: 5 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_in_bazaar_cord
+  status: draft
+  sensitive: true
+  brief: india/1850-1900
+  scene: [market, market_stall]
+  title: "Đoạn dây ở quầy vải"
+  text: "Người bán buộc gói vải rồi đưa bạn giữ đầu dây thừa. Vài bước nữa là dây sẽ chạm đất."
+  when: 'year >= 1850 && year <= 1900 && age >= 8 && age <= 16 && polity in ["east_india_company","british_raj"]'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cuộn dây quanh tay. Gói vải về tới nhà vẫn giữ được các nếp gấp."
+      effects: { happiness: 2 }
+      skills: { craft: 1 }
+
+- id: hist_in_mended_edge
+  status: draft
+  brief: india/1850-1900
+  scene: [hearth, day]
+  title: "Mép vải đã vá hai lần"
+  text: "Người nhà đem một tấm vải cũ ra phơi. Bạn nhận ra mũi vá mình từng khâu cạnh mũi mới của họ."
+  when: 'year >= 1850 && year <= 1900 && age >= 50 && age <= 92 && polity in ["east_india_company","british_raj"]'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hai người gấp tấm vải lại theo nếp cũ. Góc đã vá nay nằm ở ngay phía trên."
+      effects: { happiness: 2, relations: 2 }
+
+# 1900-1945
+
+- id: hist_in_bengal_cloth
+  status: draft
+  brief: india/1900-1945
+  scene: [market, market_stall]
+  title: "Dấu xưởng sau mép vải"
+  text: "Ở Bengal, khách hỏi tấm vải là hàng dệt tại chỗ hay nhập từ ngoài. Họ muốn mua hàng trong vùng để hưởng ứng cuộc tẩy chay."
+  when: 'year >= 1905 && year <= 1911 && age >= 20 && age <= 61 && polity == "british_raj"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Mở mép vải cho họ xem dấu xưởng"
+      outcomes:
+        - weight: 1
+          text: "Khách chọn một tấm dệt trong vùng và hỏi bạn bao giờ có thêm màu ấy."
+          effects: { wealth: 2 }
+          skills: { commerce: 2 }
+          deeds: [trade]
+    - id: second
+      label: "Nhận vải nhập là hàng dệt gần đây"
+      outcomes:
+        - weight: 4
+          text: "Khách mua cả hai tấm với giá bạn đưa. Mẩu nhãn cũ vẫn nằm dưới chân bàn."
+          effects: { wealth: 5, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Khách lật mép vải trước khi đi. Họ trả lại hàng ngay trước mặt những người đang đợi."
+          effects: { wealth: -2, renown: -2 }
+
+- id: hist_in_bengal_practice
+  status: draft
+  sensitive: true
+  brief: india/1900-1945
+  scene: [desk, day]
+  title: "Buổi học quay sợi"
+  text: "Ở nhà người quen, bạn được ngồi xem họ chuẩn bị sợi cho người dệt trong vùng."
+  when: 'year >= 1905 && year <= 1911 && age >= 8 && age <= 16 && polity == "british_raj"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Đến lượt mình, bạn làm đứt sợi hai lần. Người bên cạnh ngồi lại cho tới khi bạn nối được."
+      effects: { happiness: 2 }
+      skills: { craft: 1 }
+
+- id: hist_in_flu_door
+  status: draft
+  brief: india/1900-1945
+  scene: [city, hearth]
+  title: "Bát cơm cạnh cửa"
+  text: "Trong đợt cúm, nhà cuối ngõ nhờ gửi một bữa cơm. Người vẫn nấu ăn cho họ đã phải nằm nghỉ."
+  when: 'year >= 1918 && year <= 1919 && age >= 20 && age <= 64 && polity == "british_raj"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Đem bữa cơm sang và hỏi họ còn cần gì"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận cơm qua cửa. Bạn trở về với lời nhắn để người trong xóm chia phiên tới thăm."
+          effects: { relations: 4, wealth: -1 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nói gạo đắt hơn để lấy thêm tiền"
+      outcomes:
+        - weight: 1
+          text: "Họ trả rồi nhận phần cơm. Bạn giữ được tiền chênh cho phiên chợ sau."
+          effects: { wealth: 4 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_in_flu_shift
+  status: draft
+  sensitive: true
+  brief: india/1900-1945
+  scene: [city, fog]
+  title: "Ca làm thiếu người"
+  text: "Qua đợt cúm, bảng chia việc còn nhiều ô trống. Một người mới trở lại làm xin được ngồi gần cửa."
+  when: 'year >= 1918 && year <= 1919 && age >= 16 && age <= 43 && polity == "british_raj"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn phụ kéo ghế ra. Lúc hết ca, họ vẫn còn đủ sức đi bộ về cùng bạn một đoạn."
+      effects: { relations: 2, health: -1 }
+
+- id: hist_in_amritsar_gate
+  status: draft
+  sensitive: true
+  brief: india/1900-1945
+  scene: [city, fog]
+  title: "Đợi tin bên cửa"
+  text: "Sau vụ thảm sát ở Amritsar, một người hàng xóm đứng ngoài ngõ hỏi xem ai vừa từ chỗ tụ tập trở về."
+  when: 'year >= 1919 && year <= 1920 && age >= 14 && age <= 59 && polity == "british_raj"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhường chiếc ghế sát cửa cho họ. Hai người đợi cho đến khi nghe tiếng người nhà từ đầu phố."
+      effects: { relations: 2, happiness: -2 }
+
+- id: hist_in_salt_pitcher
+  status: draft
+  brief: india/1900-1945
+  scene: [market, day]
+  title: "Vò nước trên đường tới biển"
+  text: "Một nhóm đi bộ về phía bờ biển gần Dandi để phản đối độc quyền muối. Họ hỏi xin nước ở chỗ bạn nghỉ."
+  when: 'year >= 1930 && year <= 1931 && age >= 18 && age <= 67 && polity == "british_raj"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Múc nước cho cả nhóm"
+      outcomes:
+        - weight: 1
+          text: "Họ uống hết lượt rồi gửi trả vò. Một người chỉ chỗ có thể lấy thêm nước trước khi bạn lên đường."
+          effects: { relations: 3 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Chỉ rót cho người trả tiền trước"
+      outcomes:
+        - weight: 1
+          text: "Mấy người bỏ tiền mua để kịp đi. Bạn đem vò nhẹ hơn về chợ với số tiền vừa đủ mua gạo."
+          effects: { wealth: 3 }
+          skills: { commerce: 1 }
+
+- id: hist_in_salt_notice
+  status: draft
+  sensitive: true
+  brief: india/1900-1945
+  scene: [desk, day]
+  title: "Dòng tin bên gói muối"
+  text: "Có người đọc báo về cuộc phản đối thuế muối. Bạn nhìn xuống gói muối nhỏ trên bàn, rồi hỏi vì sao người ta đi bộ xa đến thế."
+  when: 'year >= 1930 && year <= 1931 && age >= 9 && age <= 19 && polity == "british_raj"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người đọc báo kéo ghế cho bạn ngồi và đọc lại đoạn đầu từ tốn hơn."
+      effects: { knowledge: 3 }
+      skills: { scholarship: 1 }
+
+- id: hist_in_wartime_order
+  status: draft
+  brief: india/1900-1945
+  scene: [city, ledger]
+  title: "Đơn vải giao gấp"
+  text: "Trong chiến tranh, kho nhận thêm một lô vải cần kiểm gấp. Một người cùng ca nói họ đã làm đủ giờ."
+  when: 'year >= 1939 && year <= 1945 && age >= 24 && age <= 64 && polity == "british_raj"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Chia bớt việc và ghi đúng ca làm"
+      outcomes:
+        - weight: 1
+          text: "Lô vải đi kịp và họ nhận đủ công. Tới đợt kiểm sau, họ giúp bạn đọc lại sổ."
+          effects: { relations: 4 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Ghi tên mình vào phần việc họ đã kiểm"
+      outcomes:
+        - weight: 4
+          text: "Sổ công chỉ giữ một tên. Bạn được tính thêm một buổi làm."
+          effects: { wealth: 4, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Người coi kho đối chiếu giờ vào ca. Bạn bị trừ khoản công vừa ghi thêm."
+          effects: { wealth: -2, heat: 2 }
+
+- id: hist_in_bengal_gruel
+  status: draft
+  brief: india/1900-1945
+  scene: [famine, hearth]
+  title: "Bát cháo đợi nguội"
+  text: "Trong nạn đói ở Bengal, một người ở bếp cứu tế phát hiện phần cháo vừa múc chẳng có ai nhận. Ngoài cửa vẫn còn người đợi."
+  when: 'year >= 1943 && year <= 1944 && age >= 19 && age <= 70 && polity == "british_raj"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Mang bát ra cho người chưa có phần"
+      outcomes:
+        - weight: 1
+          text: "Họ ngồi sát tường ăn cho tới khi bát sạch. Một người khác ở bếp nhận thay lượt của bạn."
+          effects: { relations: 4 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đổi bát lấy một món có thể bán"
+      outcomes:
+        - weight: 1
+          text: "Người đói đồng ý đổi chiếc khăn. Bạn giữ chiếc khăn khô để bán khi chợ họp."
+          effects: { wealth: 3, relations: -1 }
+
+- id: hist_in_calcutta_station
+  status: draft
+  sensitive: true
+  brief: india/1900-1945
+  scene: [famine, city]
+  title: "Ngồi sát chiếc tay nải"
+  text: "Ở Calcutta, sau chuyến đi tìm cái ăn, người nhà bảo bạn ngồi trông tay nải khi họ đi hỏi chỗ ngủ."
+  when: 'year >= 1943 && year <= 1944 && age >= 8 && age <= 17 && polity == "british_raj"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một người ngồi cạnh dịch vào sát tường. Bạn đặt được tay nải lên đùi và thôi sợ ai vấp phải."
+      effects: { health: -1, relations: 2 }
+
+- id: hist_in_mill_stair
+  status: draft
+  brief: india/1900-1945
+  scene: [city, hearth]
+  title: "Bậc cầu thang rạn mép"
+  text: "Người ở chung nhà gần xưởng dệt vấp vào một bậc bị rạn. Chủ nhà giao cho bạn giữ tiền sửa của cả tầng."
+  when: 'year >= 1900 && year <= 1938 && age >= 21 && age <= 56 && polity == "british_raj"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Báo giá cho cả tầng rồi gọi thợ"
+      outcomes:
+        - weight: 1
+          text: "Thợ thay tấm ván và đưa lại tiền thừa. Người ở tầng trên nhớ để đèn khi bạn về muộn."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Khai thêm một khoản thay ván chưa hỏng"
+      outcomes:
+        - weight: 1
+          text: "Người ở trọ góp đủ. Bạn trả thợ đúng công và giữ phần tính thêm."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_in_tram_poster
+  status: draft
+  brief: india/1900-1945
+  scene: [city, day]
+  title: "Tấm áp phích mắc ở xe điện"
+  text: "Một góc tấm áp phích bung ra, quệt tà áo khách lên xe điện ở Calcutta. Xe đang dừng lâu hơn lệ thường."
+  when: 'year >= 1903 && year <= 1945 && age >= 19 && age <= 54 && polity == "british_raj"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Giữ góc giấy khi người soát vé ghim lại"
+      outcomes:
+        - weight: 1
+          text: "Khách qua cửa một lượt. Người soát vé nhận ra bạn khi xe quay về."
+          effects: { relations: 3 }
+          skills: { craft: 1 }
+          deeds: [service]
+    - id: second
+      label: "Gỡ tờ in còn nguyên đem bán lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn bán nó cho một người thích tờ in. Thành xe chỉ còn lại hai đốm hồ."
+          effects: { wealth: 3 }
+          deeds: [theft]
+
+- id: hist_in_print_reading
+  status: draft
+  sensitive: true
+  brief: india/1900-1945
+  scene: [market, desk]
+  title: "Chỗ ngắt ở cuối trang"
+  text: "Ở quán, người bán báo dừng đọc giữa câu để lật trang. Mấy người đứng ngoài cũng im theo."
+  when: 'year >= 1920 && year <= 1940 && age >= 10 && age <= 22 && polity == "british_raj"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhớ lời đầu rồi hỏi lại khi họ tới cuối bài. Người đọc cho bạn mượn luôn tờ báo."
+      effects: { knowledge: 2 }
+      skills: { scholarship: 1 }
+
+- id: hist_in_shift_tiffin
+  status: draft
+  brief: india/1900-1945
+  scene: [hearth, day]
+  title: "Hộp cơm chồng ngăn"
+  text: "Người cùng ca mở nhầm một ngăn cơm của bạn. Họ đã kéo ghế lại gần để chia món đem theo."
+  when: 'year >= 1910 && year <= 1945 && age >= 30 && age <= 76 && polity == "british_raj"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hai người ăn chung một bữa. Khi gài các ngăn lại, bạn để họ giữ phần thức ăn còn dư."
+      effects: { happiness: 3, relations: 2 }
+
+- id: hist_in_rain_clock
+  status: draft
+  brief: india/1900-1945
+  scene: [city, rain]
+  title: "Nước dưới đồng hồ ga"
+  text: "Bạn đứng nhìn đồng hồ trong ga để đợi người nhà. Nước từ mái rơi đúng một nhịp giữa hai lần kim phút dịch chuyển."
+  when: 'year >= 1900 && year <= 1945 && age >= 48 && age <= 90 && polity == "british_raj"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Khi người nhà tới, bạn chỉ chỗ mái khô hơn rồi đứng đó nghe họ kể chuyện chuyến đi."
+      effects: { happiness: 2, relations: 2 }
+
+# 1945-1975
+
+- id: hist_in_partition_list
+  status: draft
+  sensitive: true
+  brief: india/1945-1975
+  scene: [city, ledger]
+  title: "Hai địa chỉ của một nhà"
+  text: "Một gia đình mới đến Delhi sau chia cắt hỏi bạn xem tên họ có trong danh sách nhận chỗ ở tạm không."
+  when: 'year >= 1947 && year <= 1951 && age >= 19 && age <= 60 && polity in ["dominion_of_india","republic_of_india"]'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Dò theo địa chỉ cũ và tên đã ghi"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm thấy tên bị chép thiếu. Họ nhận được chỗ rồi mang trả bạn cây bút mượn lúc nộp giấy."
+          effects: { relations: 4 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đòi tiền để báo tên trước khi đóng sổ"
+      outcomes:
+        - weight: 4
+          text: "Họ trả ngay trong buổi chiều. Bạn đọc lại số dãy nhà rồi giữ phần tiền họ gửi."
+          effects: { wealth: 4, heat: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: "Một người từ bàn phát phòng ra hỏi tại sao còn có tiền phải nộp. Bạn hoàn lại tiền ngay ngoài cửa."
+          effects: { wealth: -1, heat: 3 }
+
+- id: hist_in_trunk_thread
+  status: draft
+  sensitive: true
+  brief: india/1945-1975
+  scene: [city, hearth]
+  title: "Cuộn chỉ nằm trong hòm"
+  text: "Ở chỗ mới, người nhà mở chiếc hòm mang từ vùng nay ở bên kia biên giới. Bạn nhận ra cuộn chỉ dùng vá áo trước chuyến đi."
+  when: 'year >= 1947 && year <= 1952 && age >= 9 && age <= 17 && polity in ["dominion_of_india","republic_of_india"]'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đặt cuộn chỉ bên mép chiếu. Tối ấy cả nhà vá lại túi đựng đồ đã sờn vì đường xa."
+      effects: { relations: 3 }
+      skills: { craft: 1 }
+
+- id: hist_in_refugee_shelving
+  status: draft
+  sensitive: true
+  brief: india/1945-1975
+  scene: [city, day]
+  title: "Tấm kệ kê trong phòng mượn"
+  text: "Người ở trọ mới dọn tới Calcutta, đồ đạc vẫn chất một góc. Họ hỏi xin bạn mấy tấm ván bỏ quanh sân."
+  when: 'year >= 1947 && year <= 1955 && age >= 25 && age <= 67 && polity in ["dominion_of_india","republic_of_india"]'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Mang ván sang đóng giúp một chiếc kệ"
+      outcomes:
+        - weight: 1
+          text: "Các túi đồ được nhấc khỏi nền. Hôm nhà bạn cần khiêng đồ, họ sang giúp ngay."
+          effects: { relations: 4 }
+          skills: { craft: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Chọn giá cao vì họ chưa biết chợ"
+      outcomes:
+        - weight: 1
+          text: "Họ mua ván để kịp dọn. Bạn còn đủ tiền lấy ván mới cho nhà mình."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_in_poll_queue
+  status: draft
+  brief: india/1945-1975
+  scene: [village, ledger]
+  title: "Hàng người trước điểm bỏ phiếu"
+  text: "Một người lần đầu đi bầu đứng nhầm ở hàng chờ ngoài sân. Họ hỏi bạn có thấy bàn tìm tên ở đâu không."
+  when: 'year >= 1951 && year <= 1952 && age >= 21 && age <= 72 && polity == "republic_of_india"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn họ tới bàn kiểm danh sách"
+      outcomes:
+        - weight: 1
+          text: "Họ quay lại kịp lượt. Lúc ra, họ nhắc bạn đường về có một dãy xe đang chắn lối."
+          effects: { relations: 3, renown: 1 }
+          deeds: [service]
+    - id: second
+      label: "Đổi lượt của mình lấy tiền đi đường"
+      outcomes:
+        - weight: 1
+          text: "Người ấy trả để kịp về làm. Bạn đi ra chợ trước, rồi chuyển sang hàng sau."
+          effects: { wealth: 3, relations: -1 }
+
+- id: hist_in_symbol_notice
+  status: draft
+  sensitive: true
+  brief: india/1945-1975
+  scene: [village, desk]
+  title: "Hình vẽ dưới hàng tên"
+  text: "Trước ngày bầu cử, người nhà chỉ cho bạn mấy hình trên tờ giải thích cách bỏ phiếu."
+  when: 'year >= 1951 && year <= 1952 && age >= 10 && age <= 20 && polity == "republic_of_india"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhận ra một hình từng thấy ở đầu làng. Người nhà hỏi lại bạn để chính họ khỏi nhớ nhầm."
+      effects: { knowledge: 3, relations: 1 }
+
+- id: hist_in_equality_page
+  status: draft
+  sensitive: true
+  brief: india/1945-1975
+  scene: [desk, day]
+  title: "Trang sách gấp ở Điều 17"
+  text: "Trong buổi đọc chung, một người chỉ cho bạn phần Hiến pháp bãi bỏ tục coi người thuộc một số đẳng cấp là ô uế."
+  when: 'year >= 1950 && year <= 1964 && age >= 13 && age <= 30 && polity == "republic_of_india"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đọc rõ đoạn ấy cho ai muốn nghe"
+      outcomes:
+        - weight: 1
+          text: "Một người trong nhóm xin chép lại. Hai người tìm thêm chỗ có thể đọc bản đầy đủ."
+          effects: { knowledge: 3 }
+          skills: { scholarship: 2 }
+          deeds: [study]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán bản sao dù nhóm đã góp tiền giấy"
+      outcomes:
+        - weight: 1
+          text: "Vài người trả để có một bản riêng. Bạn cất tiền và nhóm phải tìm thêm giấy cho buổi sau."
+          effects: { wealth: 3, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_in_steel_canteen
+  status: draft
+  brief: india/1945-1975
+  scene: [city, hearth]
+  title: "Mâm cơm chờ hết ca"
+  text: "Gần xưởng thép Bhilai, quầy cơm sắp đóng. Người trực cuối ca nhắn rằng họ còn phải bàn giao việc."
+  when: 'year >= 1959 && year <= 1975 && age >= 19 && age <= 52 && polity == "republic_of_india"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Để lại một phần cho người trực ca"
+      outcomes:
+        - weight: 1
+          text: "Họ tới sau cùng và vẫn có cơm nóng. Hôm bạn bận, họ giữ cơm giúp lại."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán phần đã giữ cho khách trả cao"
+      outcomes:
+        - weight: 1
+          text: "Khách ăn hết trước giờ đóng cửa. Bạn lấy phần trả thêm và chỉ người tới muộn sang quán khác."
+          effects: { wealth: 4, relations: -1 }
+
+- id: hist_in_township_keys
+  status: draft
+  sensitive: true
+  brief: india/1945-1975
+  scene: [city, day]
+  title: "Chìa khóa treo trên dây"
+  text: "Người nhà đưa bạn chiếc chìa khóa phòng mới ở khu nhà công nhân. Cửa bên nào cũng sơn cùng một màu."
+  when: 'year >= 1959 && year <= 1975 && age >= 8 && age <= 17 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn buộc một sợi dây khác màu lên chìa. Lúc về, hàng xóm chỉ thêm một dấu ở góc cửa nhà mình."
+      effects: { relations: 2, knowledge: 1 }
+
+- id: hist_in_steel_handoff
+  status: draft
+  brief: india/1945-1975
+  scene: [city, ledger]
+  title: "Dòng còn sót trong sổ ca"
+  text: "Người bàn giao ca ở xưởng bỏ trống ô vật tư. Họ bảo bạn cứ ký rồi đi cho kịp chuyến xe."
+  when: 'year >= 1960 && year <= 1975 && age >= 30 && age <= 65 && polity == "republic_of_india"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Kiểm lại và điền cùng họ"
+      outcomes:
+        - weight: 1
+          text: "Hai người phát hiện sổ ghi thiếu một kiện. Ca sau khỏi phải đi hỏi lại từ đầu."
+          effects: { wealth: 1 }
+          skills: { craft: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Ký thay cả ô rồi về sớm"
+      outcomes:
+        - weight: 4
+          text: "Bạn kịp chuyến xe. Ca sau gọi tìm kiện, nhưng giấy đã chuyển sang bàn của người trực mới."
+          effects: { happiness: 2, heat: 2 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Một kiện tìm được ở góc kho khác. Quản ca gọi bạn quay lại điền sổ trong buổi nghỉ."
+          effects: { happiness: -2, heat: 3 }
+
+- id: hist_in_seed_allocation
+  status: draft
+  brief: india/1945-1975
+  scene: [village, ledger]
+  title: "Túi giống từ hợp tác xã"
+  text: "Ở Punjab, vụ này có giống lúa mì mới. Người giữ kho phát hiện sổ chia giống bỏ sót một thửa ruộng nhỏ."
+  when: 'year >= 1967 && year <= 1975 && age >= 22 && age <= 62 && polity == "republic_of_india"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Báo sớm để nhà bị sót kịp gieo"
+      outcomes:
+        - weight: 1
+          text: "Túi giống đến tay họ trước ngày xuống ruộng. Hai nhà cùng theo dõi chỗ nào lên cây đều."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Mua lại túi dư với giá thấp rồi bán"
+      outcomes:
+        - weight: 4
+          text: "Một người cần gieo gấp chịu trả đủ giá. Bạn thu phần chênh trước khi sổ kho bổ sung."
+          effects: { wealth: 5, heat: 1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Người giữ kho nhận ra túi giống mang dấu của hợp tác xã. Bạn trả lại túi và mất tiền đi chợ."
+          effects: { wealth: -2, heat: 3 }
+
+- id: hist_in_water_turn
+  status: draft
+  brief: india/1945-1975
+  scene: [village, day]
+  title: "Lượt nước qua bờ bên"
+  text: "Nhà có ruộng kề bên nhắc bạn sắp đến lượt họ lấy nước. Luống cuối nhà bạn vẫn còn khô."
+  when: 'year >= 1967 && year <= 1975 && age >= 19 && age <= 63 && polity == "republic_of_india"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Chuyển nước đúng lượt đã hẹn"
+      outcomes:
+        - weight: 1
+          text: "Họ nhường lại một lượt ngắn khi ruộng đủ ướt. Cả hai nhà kịp tưới trong ngày."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [service]
+    - id: second
+      label: "Giữ nước thêm cho hết luống mình"
+      outcomes:
+        - weight: 1
+          text: "Nhà bạn tưới xong ngay. Nhà bên đợi lâu hơn rồi mới mở lối nước qua."
+          effects: { wealth: 3, relations: -2 }
+
+- id: hist_in_wheat_head
+  status: draft
+  sensitive: true
+  brief: india/1945-1975
+  scene: [village, day]
+  title: "Bông lúa mì trên bậc cửa"
+  text: "Sau vụ thu hoạch, người nhà đặt hai bông lúa mì từ hai mảnh ruộng khác nhau lên bậc cửa."
+  when: 'year >= 1967 && year <= 1975 && age >= 9 && age <= 18 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tách vài hạt để so. Hôm sau, bạn nhận ra bông nào đã rụng hạt trước."
+      effects: { knowledge: 2 }
+      skills: { craft: 1 }
+
+- id: hist_in_milk_measure
+  status: draft
+  brief: india/1945-1975
+  scene: [village, ledger]
+  title: "Vệt bọt trên ca đong"
+  text: "Ở điểm gom sữa của hợp tác xã, người đứng cạnh bạn thắc mắc tại sao số ghi trong sổ thấp hơn mức trên ca."
+  when: 'year >= 1970 && year <= 1975 && age >= 19 && age <= 60 && polity == "republic_of_india"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đợi bọt lắng rồi đo lại cùng họ"
+      outcomes:
+        - weight: 1
+          text: "Con số rõ hơn và cả hai cùng ký. Người đứng sau đặt ca xuống chờ lượt."
+          effects: { relations: 3 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+    - id: second
+      label: "Ghi phần thiếu vào ca của nhà mình"
+      outcomes:
+        - weight: 1
+          text: "Sổ cuối buổi khớp với tổng lượng thu. Bạn nhận thêm tiền cho một phần sữa chẳng phải của mình."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_in_milk_run
+  status: draft
+  sensitive: true
+  brief: india/1945-1975
+  scene: [village, day]
+  title: "Tay cầm chiếc bình sữa"
+  text: "Bạn theo người nhà mang sữa tới điểm gom. Đoạn đường cuối có một bậc đá làm bình lắc mạnh."
+  when: 'year >= 1970 && year <= 1975 && age >= 8 && age <= 16 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người nhà đổi tay cầm cùng bạn. Lúc đặt xuống, sữa vẫn chưa tràn ra miệng bình."
+      effects: { happiness: 2 }
+      skills: { craft: 1 }
+
+- id: hist_in_market_mat
+  status: draft
+  brief: india/1945-1975
+  scene: [market, market_stall]
+  title: "Chiếc chiếu trước giờ tan chợ"
+  text: "Trong phiên chợ, người nhà tìm thấy bạn đang nghỉ ở mép sạp. Họ trải rộng thêm một góc chiếu."
+  when: 'year >= 1945 && year <= 1975 && age >= 52 && age <= 91 && polity in ["british_raj","dominion_of_india","republic_of_india"]'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hai người ngồi nhìn khách qua lại. Khi quầy bên dọn, họ mới nhớ vẫn còn một món chưa mua."
+      effects: { happiness: 3, relations: 2 }
+
+# 1975-2000
+
+- id: hist_in_censored_column
+  status: draft
+  brief: india/1975-2000
+  scene: [city, desk]
+  title: "Chỗ để trắng trong bản in"
+  text: "Trong thời kỳ khẩn cấp, người biên tập bảo phải bỏ một đoạn trước khi in. Thợ xếp chữ đang đợi bạn đem bản mới tới."
+  when: 'year >= 1975 && year <= 1977 && age >= 20 && age <= 53 && polity == "republic_of_india"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Giữ bản gốc để trả người viết"
+      outcomes:
+        - weight: 1
+          text: "Họ lấy lại được đoạn đã viết. Bạn cùng thợ dàn lại trang cho kịp giờ giao."
+          effects: { relations: 3 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Lấy tiền của người muốn mua bản chưa sửa"
+      outcomes:
+        - weight: 1
+          text: "Người mua đợi ngoài cửa sau. Bạn giao giấy và cất tiền trước khi thợ gọi."
+          effects: { wealth: 4, heat: 2 }
+
+- id: hist_in_election_radio
+  status: draft
+  sensitive: true
+  brief: india/1975-2000
+  scene: [hearth, night]
+  title: "Tiếng rè giữa hai bản tin"
+  text: "Nhà bạn bật đài đợi tin kiểm phiếu. Mỗi lần có tên mới, người ngồi cạnh lại nhích ghế đến gần hơn."
+  when: 'year == 1977 && age >= 12 && age <= 61 && polity == "republic_of_india"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Cuối cùng có người vặn nhỏ tiếng. Bạn vẫn nghe người nhà nhắc lại kết quả trong lúc dọn cốc."
+      effects: { knowledge: 2, relations: 2 }
+
+- id: hist_in_milk_receipt
+  status: draft
+  brief: india/1975-2000
+  scene: [village, ledger]
+  title: "Mảnh giấy cân sữa"
+  text: "Ở điểm gom sữa, một người quên lấy giấy xác nhận. Họ quay xe đi khi chưa thấy bạn gọi."
+  when: 'year >= 1975 && year <= 1996 && age >= 21 && age <= 66 && polity == "republic_of_india"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Giữ giấy cho họ ở quầy"
+      outcomes:
+        - weight: 1
+          text: "Họ trở lại lấy và đối chiếu được số cân. Lần sau họ mang bình của bạn sang luôn."
+          effects: { relations: 4 }
+          skills: { commerce: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Lấy giấy đi lĩnh phần tiền chưa nhận"
+      outcomes:
+        - weight: 4
+          text: "Bạn nhận được tiền cho một lượt giao. Người giữ sổ ghi đã trả rồi mới khóa ngăn kéo."
+          effects: { wealth: 4, heat: 2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Người giao sữa tới hỏi tiền. Người giữ sổ đối chiếu số bình rồi gọi bạn quay lại quầy."
+          effects: { wealth: -2, heat: 3 }
+
+- id: hist_in_milk_morning
+  status: draft
+  sensitive: true
+  brief: india/1975-2000
+  scene: [village, fog]
+  title: "Hơi ấm từ bình sữa"
+  text: "Người nhà nhờ bạn giữ bình sữa trong lúc chỉnh lại dây buộc sau xe. Sương còn đọng trên yên."
+  when: 'year >= 1975 && year <= 1997 && age >= 8 && age <= 16 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Lúc đi tiếp, bạn áp hai tay vào thành bình. Đến điểm gom, đầu ngón tay đã bớt lạnh."
+      effects: { happiness: 2, relations: 1 }
+
+- id: hist_in_bhopal_claim
+  status: draft
+  brief: india/1975-2000
+  scene: [city, desk]
+  title: "Bìa hồ sơ còn thiếu giấy"
+  text: "Sau thảm họa khí độc tại Bhopal, một nhà đang tập hợp giấy tờ để xin bồi thường. Họ mang sang một bìa đã rách mép."
+  when: 'year >= 1984 && year <= 1989 && age >= 23 && age <= 68 && polity == "republic_of_india"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Giúp họ kiểm giấy theo từng mục"
+      outcomes:
+        - weight: 1
+          text: "Họ mang đủ bản sao ở lần đi sau. Bạn để lại cho họ chiếc bìa cứng của mình."
+          effects: { relations: 4 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Thu thêm tiền để đánh dấu hồ sơ đã đủ"
+      outcomes:
+        - weight: 4
+          text: "Họ trả vì đã đi lại quá nhiều lần. Bạn cất tiền trước khi họ hỏi người ở bàn nhận."
+          effects: { wealth: 4, heat: 2 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Người nhà đem giấy sang bàn bên đối chiếu. Họ quay lại đòi tiền rồi tự xin một danh sách mới."
+          effects: { wealth: -2, heat: 3 }
+
+- id: hist_in_bhopal_wait
+  status: draft
+  sensitive: true
+  brief: india/1975-2000
+  scene: [city, day]
+  title: "Cốc nước ở dãy ghế chờ"
+  text: "Bạn theo người nhà tới chỗ khám sau thảm họa ở Bhopal. Một người lớn ngồi cạnh nhờ bạn lấy giúp cốc nước."
+  when: 'year >= 1984 && year <= 1994 && age >= 10 && age <= 18 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đi hai chuyến để lấy thêm một cốc. Lúc quay về, hàng ghế đã nhích gần cửa hơn."
+      effects: { relations: 3, happiness: -1 }
+
+- id: hist_in_shop_part
+  status: draft
+  brief: india/1975-2000
+  scene: [market, market_stall]
+  title: "Món phụ tùng vừa nhập"
+  text: "Quầy sửa đồ có thêm loại phụ tùng mới. Một khách muốn biết nó có lắp vừa món đồ cũ ở nhà không."
+  when: 'year >= 1992 && year <= 2000 && age >= 21 && age <= 56 && polity == "republic_of_india"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đề nghị thử lắp rồi mới tính tiền"
+      outcomes:
+        - weight: 1
+          text: "Khách mua đúng món vừa khít. Họ đem thêm một món hỏng tới nhờ bạn sửa."
+          effects: { wealth: 2 }
+          skills: { craft: 2 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán món đắt nhất và bảo cứ mang về"
+      outcomes:
+        - weight: 1
+          text: "Khách trả đủ rồi đi. Bạn thêm được một khoản vào sổ trước khi quầy đóng."
+          effects: { wealth: 5, heat: 1 }
+          skills: { commerce: 1 }
+          deeds: [fraud]
+
+- id: hist_in_office_keys
+  status: draft
+  sensitive: true
+  brief: india/1975-2000
+  scene: [city, desk]
+  title: "Phím chữ bị mòn"
+  text: "Phòng học máy tính giao người mới gõ lại một trang. Phím có chữ hay dùng nhất gần như đã mất nét."
+  when: 'year >= 1993 && year <= 2000 && age >= 16 && age <= 34 && polity == "republic_of_india"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Gõ thử cùng người ngồi cạnh"
+      outcomes:
+        - weight: 1
+          text: "Hai người đổi lượt sau mỗi đoạn. Cuối buổi người ấy cho bạn xem cách tìm lại chỗ đã gõ."
+          effects: { knowledge: 3 }
+          skills: { scholarship: 2 }
+          deeds: [study]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền gõ hộ, bỏ qua đoạn khó"
+      outcomes:
+        - weight: 1
+          text: "Bạn giao lại tờ in và được trả ngay. Người nhận chỉ xem qua hàng đầu."
+          effects: { wealth: 4, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_in_practice_disk
+  status: draft
+  sensitive: true
+  brief: india/1975-2000
+  scene: [desk, day]
+  title: "Chiếc đĩa dán giấy xanh"
+  text: "Lớp học máy tính dùng chung một chiếc đĩa để lưu bài. Bạn dán giấy xanh vào mép để khỏi lẫn với đĩa khác."
+  when: 'year >= 1994 && year <= 2000 && age >= 13 && age <= 26 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Cuối buổi, bạn tìm ra đĩa ngay dưới chồng vở. Một người cùng lớp nhờ bạn chỉ cách đặt tên bài dễ nhớ."
+      effects: { knowledge: 2 }
+      skills: { scholarship: 1 }
+
+- id: hist_in_cable_split
+  status: draft
+  brief: india/1975-2000
+  scene: [city, night]
+  title: "Sợi dây qua hai mái"
+  text: "Nhà bên đề nghị góp tiền kéo dây truyền hình. Cuộn dây chắc vừa đủ nếu nối theo lối ngắn nhất."
+  when: 'year >= 1985 && year <= 2000 && age >= 23 && age <= 65 && polity == "republic_of_india"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Hỏi cả hai nhà rồi chia tiền dây"
+      outcomes:
+        - weight: 1
+          text: "Cả hai nhận tín hiệu rõ. Khi dây chùng sau mưa, hàng xóm mang thang sang giúp."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Tính với mỗi nhà giá cả cuộn"
+      outcomes:
+        - weight: 4
+          text: "Mọi người đều tưởng chỉ nhà mình góp tiền dây. Bạn dùng phần dư mua đầu nối cho một mối khác."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Hai nhà gặp nhau lúc kéo dây. Họ so lại tiền góp và đòi bạn trả phần thu hai lần."
+          effects: { wealth: -2, relations: -3 }
+
+- id: hist_in_shared_screen
+  status: draft
+  sensitive: true
+  brief: india/1975-2000
+  scene: [hearth, night]
+  title: "Kê ghế sát màn hình"
+  text: "Bạn được sang nhà hàng xóm xem chương trình tối. Người đến sau cùng đem theo chiếc ghế thấp cho bạn."
+  when: 'year >= 1982 && year <= 2000 && age >= 8 && age <= 18 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Khi hết chương trình, bạn kéo ghế vào chỗ cũ. Chủ nhà nhắc tuần sau cứ ghé."
+      effects: { happiness: 3, relations: 2 }
+
+- id: hist_in_gulf_suitcase
+  status: draft
+  sensitive: true
+  brief: india/1975-2000
+  scene: [city, ledger]
+  title: "Bánh xe trên va li"
+  text: "Ở Kochi, một người đi làm xa nhờ bạn trông va li trong lúc đi tìm người đón. Một bánh xe trên va li đã bung."
+  when: 'year >= 1978 && year <= 2000 && age >= 17 && age <= 48 && polity == "republic_of_india"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Giữ hộ và nhặt bánh xe cho họ"
+      outcomes:
+        - weight: 1
+          text: "Họ quay lại vừa lúc bạn tìm được trục bánh. Hai người kéo va li ra tận cửa."
+          effects: { relations: 3 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đề nghị sửa gấp với giá cao"
+      outcomes:
+        - weight: 1
+          text: "Họ trả để kéo được va li ra xe. Bạn còn giữ một bánh dự phòng cho lần sau."
+          effects: { wealth: 4 }
+          skills: { craft: 1 }
+          deeds: [trade]
+
+- id: hist_in_money_letter
+  status: draft
+  brief: india/1975-2000
+  scene: [village, desk]
+  title: "Mấy dòng sau tờ chuyển tiền"
+  text: "Nhà bên nhận được tiền từ người đi làm xa. Họ nhờ bạn chép thêm một lời nhắn vào thư hồi âm."
+  when: 'year >= 1977 && year <= 2000 && age >= 30 && age <= 73 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn viết chậm để họ nghe từng câu. Lời cuối là hẹn sẽ sửa bậc thềm trước khi người ấy về."
+      effects: { relations: 3 }
+      skills: { scholarship: 1 }
+
+- id: hist_in_market_screen_time
+  status: draft
+  sensitive: true
+  brief: india/1975-2000
+  scene: [market, day]
+  title: "Giấy hẹn sửa chiếc máy thu"
+  text: "Quầy đồ điện hẹn trả chiếc máy thu vào giờ cả nhà thường bật chương trình. Bạn đến sớm và được xem người thợ lắp nắp lại."
+  when: 'year >= 1992 && year <= 2000 && age >= 15 && age <= 39 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người thợ để bạn tự thử nút. Bạn về nhà với chiếc máy chạy được và nhớ cách tay họ dò từng nút."
+      effects: { happiness: 2 }
+      skills: { craft: 1 }
+
+- id: hist_in_return_meal
+  status: draft
+  brief: india/1975-2000
+  scene: [hearth, day]
+  title: "Mâm dọn thêm một lượt"
+  text: "Người nhà đi làm xa về sau giờ ăn. Họ đứng ở cửa bếp, vẫn cầm túi từ chuyến xe."
+  when: 'year >= 1980 && year <= 2000 && age >= 50 && age <= 91 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lấy ra một chiếc đĩa sạch. Vừa ăn họ vừa kể vì sao đã lỡ chuyến sớm."
+      effects: { happiness: 3, relations: 2 }
+
+# 2000-2025
+
+- id: hist_in_tsunami_fix
+  status: draft
+  brief: india/2000-2025
+  scene: [flood, village]
+  title: "Thùng đồ sau chuyến dọn"
+  text: "Sau sóng thần ở bờ biển Tamil Nadu, một nhà ở chỗ trú tạm nhận được đồ gửi về. Họ hỏi bạn có thể giúp dời thùng vào nơi khô không."
+  when: 'year >= 2004 && year <= 2008 && age >= 21 && age <= 65 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ dời thùng rồi kê lên ván"
+      outcomes:
+        - weight: 1
+          text: "Đồ bên trong còn khô tới hôm dọn nhà. Họ gửi trả tấm ván khi không cần kê nữa."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đòi tiền mới cho mượn xe đẩy"
+      outcomes:
+        - weight: 1
+          text: "Họ trả để dời đồ trước khi khu nhận hàng đóng. Bạn giữ xe lại cho lượt thuê sau."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_in_tsunami_welcome
+  status: draft
+  sensitive: true
+  brief: india/2000-2025
+  scene: [village, hearth]
+  title: "Vật đầu tiên trên kệ mới"
+  text: "Trong căn nhà dựng lại sau sóng thần, người nhà hỏi bạn muốn đặt gì lên chiếc kệ vừa đóng."
+  when: 'year >= 2005 && year <= 2010 && age >= 8 && age <= 16 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đặt lên đó món đồ còn mang theo được từ chỗ cũ. Về sau người nhà vẫn chừa cho nó một góc."
+      effects: { happiness: 3, relations: 2 }
+
+- id: hist_in_job_card
+  status: draft
+  brief: india/2000-2025
+  scene: [village, ledger]
+  title: "Số ngày dưới góc giấy"
+  text: "Người cùng làng nhờ bạn đọc lại thẻ việc làm. Dòng ghi số ngày công nhòe đúng ở con số cuối."
+  when: 'year >= 2006 && year <= 2025 && age >= 21 && age <= 61 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ đối chiếu sổ trước khi ký"
+      outcomes:
+        - weight: 1
+          text: "Số ngày được sửa lại tại bàn. Hôm sau họ chỉ bạn chỗ hỏi khi tiền công đến muộn."
+          effects: { relations: 4 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đòi một phần tiền công mới chịu đọc"
+      outcomes:
+        - weight: 1
+          text: "Họ đồng ý vì không muốn phải đi lại. Bạn cầm phần đã hẹn sau khi đọc đúng con số."
+          effects: { wealth: 3 }
+          skills: { persuasion: 1 }
+
+- id: hist_in_job_road
+  status: draft
+  brief: india/2000-2025
+  scene: [village, day]
+  title: "Bờ đường đã nện"
+  text: "Con đường vừa sửa bằng một đợt công trong làng. Một người chở hàng dừng lại trước đoạn còn mềm."
+  when: 'year >= 2007 && year <= 2025 && age >= 18 && age <= 51 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chạy ra chỉ chỗ bánh xe có thể đi qua. Họ trả lại bạn chiếc cuốc đã mượn để vét bùn."
+      effects: { relations: 2 }
+      skills: { craft: 1 }
+
+- id: hist_in_metro_gate
+  status: draft
+  sensitive: true
+  brief: india/2000-2025
+  scene: [city, ledger]
+  title: "Hai lối ra cùng tên"
+  text: "Ở ga tàu điện Delhi, một người hỏi cửa ra gần chợ. Họ đang nhìn bảng chỉ sang đầu đường bên kia."
+  when: 'year >= 2003 && year <= 2025 && age >= 16 && age <= 58 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Đi cùng tới lối ra đúng"
+      outcomes:
+        - weight: 1
+          text: "Hai người ra tới chợ đúng lúc các sạp mở. Họ chỉ bạn quầy vẫn bán giá cũ."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Lấy tiền để chỉ đường ngắn nhất"
+      outcomes:
+        - weight: 1
+          text: "Họ trả rồi nhìn theo bạn chỉ. Bạn dùng số tiền ấy mua một phần ăn ở quầy gần cửa ga."
+          effects: { wealth: 3 }
+          skills: { persuasion: 1 }
+
+- id: hist_in_metro_handle
+  status: draft
+  sensitive: true
+  brief: india/2000-2025
+  scene: [city, day]
+  title: "Tay vịn cao hơn đầu"
+  text: "Trong toa tàu điện, bạn chưa với tới tay vịn. Người đứng cạnh dịch sang để bạn cầm vào thanh gần cửa."
+  when: 'year >= 2002 && year <= 2025 && age >= 8 && age <= 17 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ chặt cho đến lúc tàu dừng. Đi hết cầu thang, người nhà mới buông tay bạn."
+      effects: { happiness: 2, relations: 2 }
+
+- id: hist_in_migrant_bedding
+  status: draft
+  brief: india/2000-2025
+  scene: [city, night]
+  title: "Tấm đệm gấp dưới cầu thang"
+  text: "Một người làm xa quê tới khu trọ khi chỗ họ hẹn vẫn khóa cửa. Họ hỏi có thể gửi tấm đệm qua đêm không."
+  when: 'year >= 2000 && year <= 2025 && age >= 23 && age <= 61 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Cất đệm vào chỗ sạch và chỉ chỗ nghỉ"
+      outcomes:
+        - weight: 1
+          text: "Sáng hôm sau họ quay lại lấy đệm còn khô. Hai người nhận ra mình làm ở hai phố liền nhau."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Tính tiền gửi bằng cả giá một đêm trọ"
+      outcomes:
+        - weight: 1
+          text: "Họ trả để khỏi phải ôm đệm đi tìm phòng. Mai họ đến lấy, bạn đã cất riêng tiền."
+          effects: { wealth: 4, relations: -1 }
+
+- id: hist_in_note_exchange
+  status: draft
+  brief: india/2000-2025
+  scene: [city, ledger]
+  title: "Tờ tiền không mua được hàng"
+  text: "Mấy loại tiền giấy vừa ngừng lưu hành. Người mua đem đúng một tờ cũ tới quầy, không còn tiền lẻ."
+  when: 'year == 2016 && age >= 19 && age <= 57 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Ghi nợ một phần và nhận lại vào phiên sau"
+      outcomes:
+        - weight: 1
+          text: "Họ mang tiền mới đến trả khi đổi được. Từ đó hai người giữ một trang sổ riêng cho những món mua chịu."
+          effects: { relations: 4 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Ép đổi tờ cũ với giá thấp"
+      outcomes:
+        - weight: 1
+          text: "Người mua chịu đổi để còn tiền mua thức ăn. Bạn giữ tờ cũ cho lượt đổi của mình."
+          effects: { wealth: 4, heat: 1 }
+          skills: { commerce: 1 }
+
+- id: hist_in_checkout_change
+  status: draft
+  sensitive: true
+  brief: india/2000-2025
+  scene: [market, market_stall]
+  title: "Những đồng lẻ trong lon"
+  text: "Người bán đổ hết lon tiền lẻ ra mặt bàn. Hai người phía trước bạn cũng đang đợi thối tiền."
+  when: 'year >= 2016 && year <= 2017 && age >= 12 && age <= 28 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mua chung với người đứng cuối hàng. Họ đếm phần của mình rồi chia lại ngay trước quầy."
+      effects: { knowledge: 1, relations: 2 }
+
+- id: hist_in_phone_payment
+  status: draft
+  brief: india/2000-2025
+  scene: [market, market_stall]
+  title: "Số tiền hiện hai lần"
+  text: "Người mua đưa điện thoại cho bạn xem hai dòng chuyển tiền giống nhau. Chỉ một dòng đã vào sổ bán hàng."
+  when: 'year >= 2018 && year <= 2025 && age >= 19 && age <= 62 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Cùng kiểm giao dịch rồi trả phần thừa"
+      outcomes:
+        - weight: 1
+          text: "Người mua thấy số tiền về lại. Họ dùng đúng tên quầy của bạn ở lần trả sau."
+          effects: { relations: 3 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+    - id: second
+      label: "Chỉ cho họ xem một dòng trong sổ"
+      outcomes:
+        - weight: 4
+          text: "Họ đi về nghĩ giao dịch kia đang chờ. Bạn giữ khoản đã vào tài khoản ngoài sổ."
+          effects: { wealth: 5, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Người mua quay lại khi cả hai giao dịch đã hiện đủ. Bạn hoàn tiền trong lúc hàng chờ mỗi lúc một dài."
+          effects: { wealth: -2, heat: 2 }
+
+- id: hist_in_village_number
+  status: draft
+  brief: india/2000-2025
+  scene: [market, day]
+  title: "Tên quầy ghi sau tờ giấy"
+  text: "Một người bán thường viết tên quầy ở mặt sau giấy gói để khách dễ tìm khi trả bằng điện thoại."
+  when: 'year >= 2018 && year <= 2025 && age >= 42 && age <= 85 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ lại một mảnh giấy. Đến lần sau, bạn chỉ đúng quầy cho người đứng cạnh mình."
+      effects: { knowledge: 2, relations: 1 }
+
+- id: hist_in_school_phone
+  status: draft
+  sensitive: true
+  brief: india/2000-2025
+  scene: [desk, day]
+  title: "Đến lượt dùng điện thoại"
+  text: "Buổi học từ xa trùng giờ người nhà cần điện thoại để gọi việc. Hai người ngồi tính xem ai cần dùng trước."
+  when: 'year >= 2020 && year <= 2021 && age >= 9 && age <= 17 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe được phần bài cần chép rồi trả máy. Cuối chiều, người nhà mượn vở để hỏi bạn đã học gì."
+      effects: { knowledge: 2 }
+      skills: { scholarship: 1 }
+
+- id: hist_in_station_wait
+  status: draft
+  brief: india/2000-2025
+  scene: [city, fog]
+  title: "Một số ghế còn để trống"
+  text: "Khi việc đi lại bị gián đoạn vì dịch, người ở cùng khu trọ đăng ký chuyến về quê. Một người nhờ bạn kiểm tên hộ."
+  when: 'year == 2020 && age >= 18 && age <= 65 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Báo họ khi chuyến được xác nhận"
+      outcomes:
+        - weight: 1
+          text: "Họ mang hành lý tới đúng buổi. Vài ngày sau, bạn nhận tin họ đã về tới nhà."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Lấy tiền để báo giờ xe sớm"
+      outcomes:
+        - weight: 1
+          text: "Họ gửi tiền để kịp thu xếp. Bạn báo giờ rồi giữ phần họ chuyển."
+          effects: { wealth: 3 }
+          skills: { persuasion: 1 }
+
+- id: hist_in_door_calls
+  status: draft
+  brief: india/2000-2025
+  scene: [hearth, night]
+  title: "Nhịp gõ của nhà bên"
+  text: "Trong đợt dịch, người ở cạnh nhà vẫn gõ nhẹ sang báo khi đi mua thức ăn. Tối nay họ còn hỏi bạn có muốn nghe đài cùng không."
+  when: 'year >= 2020 && year <= 2022 && age >= 50 && age <= 90 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hai bên mở cửa vừa đủ để nghe tiếng nhau. Đến hết chương trình, chẳng ai vội đóng cửa."
+      effects: { happiness: 3, relations: 2 }
+
+- id: hist_in_commute_receipt
+  status: draft
+  brief: india/2000-2025
+  scene: [city, ledger]
+  title: "Chiếc vé kẹp cùng tiền công"
+  text: "Bạn về từ một buổi làm xa. Người cùng chuyến hỏi vé cũ có ghi chỗ xuống gần khu trọ không."
+  when: 'year >= 2003 && year <= 2025 && age >= 23 && age <= 70 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đưa họ xem rồi nhớ ra đoạn đường từ bến về nhà ngắn hơn mình vẫn đi."
+      effects: { knowledge: 2, relations: 1 }
+
+- id: hist_in_route_crayon
+  status: draft
+  sensitive: true
+  brief: india/2000-2025
+  scene: [city, desk]
+  title: "Nét đường rộng bằng ngón tay"
+  text: "Trong lúc chờ người nhà đi làm về, bạn vẽ đường từ khu trọ tới bến. Chỗ ngoặt bị vẽ rộng hơn cả dãy nhà."
+  when: 'year >= 2000 && year <= 2025 && age >= 5 && age <= 12 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người về đặt ngón tay lên đúng chỗ ngoặt. Bạn thêm một dấu nhỏ để lần sau khỏi quên."
+      effects: { knowledge: 2, happiness: 2 }
+
+- id: hist_in_rented_tin
+  status: draft
+  brief: india/2000-2025
+  scene: [city, hearth]
+  title: "Hộp gia vị ở kệ chung"
+  text: "Người mới thuê phòng để nhờ hộp gia vị trên kệ. Cuối tuần họ nấu ăn chung và hỏi có ai nhấc hộp xuống giúp."
+  when: 'year >= 2000 && year <= 2025 && age >= 18 && age <= 43 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Đưa hộp rồi giúp dọn một góc kệ"
+      outcomes:
+        - weight: 1
+          text: "Họ chừa phần ăn cho bạn. Từ đó hai nhà đổi chỗ trên kệ khi phòng có khách."
+          effects: { happiness: 2, relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Thu thêm tiền để đồ trên kệ dù chủ nhà đã tính phí"
+      outcomes:
+        - weight: 1
+          text: "Họ trả để giữ đồ khô. Bạn bỏ riêng khoản ấy trước khi chia tiền phòng."
+          effects: { wealth: 3, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_in_road_bank
+  status: draft
+  brief: india/2000-2025
+  scene: [village, day]
+  title: "Lối mép đường cho xe đạp"
+  text: "Gần đoạn đường làng vừa sửa, người chở rau xuống xe trước một rãnh nước. Bạn thấy vẫn có lối vòng sát bụi cây."
+  when: 'year >= 2006 && year <= 2025 && age >= 40 && age <= 87 && polity == "republic_of_india"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ lối dễ đi rồi giúp giữ sọt"
+      outcomes:
+        - weight: 1
+          text: "Xe qua chỗ hẹp mà rau không đổ. Lần sau người chở ghé trả bạn chiếc rổ đã mượn."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ lối cho đến khi họ chịu trả công"
+      outcomes:
+        - weight: 1
+          text: "Họ trả rồi qua được trước phiên chợ. Bạn cất tiền mà vẫn kịp về nhà."
+          effects: { wealth: 3 }
+          skills: { persuasion: 1 }
+
+# 2025-2075
+
+- id: hist_in_courtyard_seat
+  status: draft
+  brief: india/2025-2075
+  scene: [city, day]
+  title: "Ghế nghỉ cạnh bậc thềm"
+  text: "Mấy người trong khu nhà muốn đặt ghế dọc lối đi để người lớn tuổi có chỗ nghỉ. Người bán còn một ghế có tay vịn."
+  when: 'year >= 2025 && year <= 2075 && age >= 24 && age <= 67 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Để ghế có tay vịn ở đoạn dốc"
+      outcomes:
+        - weight: 1
+          text: "Người hay dừng giữa lối có chỗ ngồi xuống. Hôm sau họ nhờ bạn ngồi cạnh nghe một câu chuyện."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đổi ghế tốt để lấy một khoản riêng"
+      outcomes:
+        - weight: 1
+          text: "Người mua lấy đi ngay. Bạn kê chiếc ghế thấp hơn vào chỗ đã hẹn và giữ phần chênh."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_in_afternoon_errand
+  status: draft
+  brief: india/2025-2075
+  scene: [market, day]
+  title: "Danh sách mua chung"
+  text: "Người nhà hỏi bạn có muốn nhập danh sách đi chợ với họ không. Trên tờ giấy có hai món giống nhau."
+  when: 'year >= 2025 && year <= 2075 && age >= 53 && age <= 92 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hai người đi cùng và mua chung một phần. Trên đường về, đến lượt họ xách túi của bạn."
+      effects: { happiness: 3, relations: 2 }
+
+- id: hist_in_raised_step
+  status: draft
+  brief: india/2025-2075
+  scene: [city, ledger]
+  title: "Miếng ván qua bậc cao"
+  text: "Chủ quầy nhờ bạn giúp làm một lối qua bậc cửa. Người giao đồ dừng xe đẩy bên ngoài chờ xem."
+  when: 'year >= 2025 && year <= 2075 && age >= 19 && age <= 61 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Thử miếng ván với người sẽ dùng"
+      outcomes:
+        - weight: 1
+          text: "Họ chỉ chỗ bánh còn vướng. Hai người chỉnh lại và xe qua được mà không xô nghiêng thùng."
+          effects: { relations: 4 }
+          skills: { craft: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Lấy tiền cho miếng ván chưa vừa"
+      outcomes:
+        - weight: 1
+          text: "Chủ quầy trả khi thấy ván đã đặt xuống. Bạn mang phần còn lại về trước khi người giao thử lại."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_in_rail_seat
+  status: draft
+  sensitive: true
+  brief: india/2025-2075
+  scene: [city, day]
+  title: "Ghế trống cạnh túi"
+  text: "Trong toa ngoại ô Mumbai, bạn để túi ở ghế bên. Một người vừa lên tàu nhìn chỗ ngồi rồi quay đi."
+  when: 'year >= 2025 && year <= 2075 && age >= 17 && age <= 52 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Nhấc túi và gọi họ lại"
+      outcomes:
+        - weight: 1
+          text: "Họ ngồi xuống rồi giúp bạn giữ túi lúc toa qua đoạn xóc. Cả hai xuống cùng ga."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Rao giữ chỗ lấy tiền"
+      outcomes:
+        - weight: 1
+          text: "Một khách đi xa trả để được ngồi. Bạn để túi dưới chân và giữ tiền qua hết chuyến."
+          effects: { wealth: 3, relations: -1 }
+
+- id: hist_in_lunchbox_tag
+  status: draft
+  brief: india/2025-2075
+  scene: [city, ledger]
+  title: "Mẩu tên dưới quai hộp"
+  text: "Hai hộp cơm cùng màu nằm trong túi giao tới khu làm việc. Một mẩu tên nhỏ bị gập dưới quai."
+  when: 'year >= 2025 && year <= 2075 && age >= 19 && age <= 58 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Mở mẩu tên và trao đúng hộp"
+      outcomes:
+        - weight: 1
+          text: "Người nhận mở nắp thấy món họ chờ. Lần sau họ viết giúp bạn một nhãn dễ đọc hơn."
+          effects: { relations: 3 }
+          skills: { commerce: 1 }
+          deeds: [service]
+    - id: second
+      label: "Bán hộp còn dư cho người đến hỏi"
+      outcomes:
+        - weight: 1
+          text: "Bạn lấy tiền ngay giờ ăn. Chủ hộp tìm đến thì chỉ còn chiếc túi giao trống."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [theft]
+
+- id: hist_in_platform_shadows
+  status: draft
+  sensitive: true
+  brief: india/2025-2075
+  scene: [city, day]
+  title: "Bóng cột chạy dưới sân ga"
+  text: "Bạn và người nhà đứng đợi tàu. Dãy bóng cột ngang sân vừa đủ để hai người chơi bước qua mà không chạm vạch."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 17 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Lúc tàu tới, hai người bỏ dở ở đúng vạch cuối. Người nhà nhắc để chuyến về chơi tiếp."
+      effects: { happiness: 3, relations: 2 }
+
+- id: hist_in_diwali_lamps
+  status: draft
+  sensitive: true
+  brief: india/2025-2075
+  scene: [city, night]
+  title: "Dãy đèn chung ngoài cửa"
+  text: "Dịp Diwali, một người nhà xếp đèn dọc cửa rồi nhờ bạn chừa mấy chiếc cho nhà bên."
+  when: 'year >= 2025 && year <= 2075 && age >= 13 && age <= 54 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Mang phần đã hẹn sang trước khi trời tối"
+      outcomes:
+        - weight: 1
+          text: "Nhà bên đặt đèn cạnh cửa sổ. Từ phía sân, hai dãy ánh sáng vừa ngang tầm nhau."
+          effects: { happiness: 2, relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán mấy chiếc còn mới cho khách đi qua"
+      outcomes:
+        - weight: 1
+          text: "Người mua trả ngay. Nhà bên xếp ít đèn hơn, còn bạn mang tiền về bỏ vào hộp."
+          effects: { wealth: 3, relations: -1 }
+
+- id: hist_in_diwali_pattern
+  status: draft
+  sensitive: true
+  brief: india/2025-2075
+  scene: [city, day]
+  title: "Vệt màu ở miệng cửa"
+  text: "Trước giờ thắp đèn, người nhà vẽ hoa văn màu ngay lối vào. Bạn thấy còn trống một góc nhỏ."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 16 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Họ đưa màu cho bạn tự điền. Lúc hết màu, góc mới chẳng giống ba góc kia, nhưng cả nhà đều nhớ đó là phần bạn làm."
+      effects: { happiness: 3 }
+      skills: { craft: 1 }
+
+- id: hist_in_festival_visit
+  status: draft
+  sensitive: true
+  brief: india/2025-2075
+  scene: [hearth, night]
+  title: "Chiếc đĩa úp bên mâm"
+  text: "Nhân dịp lễ, người thân sang gửi một đĩa bánh có nắp. Họ xin ngồi một lúc để đợi người đi cùng."
+  when: 'year >= 2025 && year <= 2075 && age >= 48 && age <= 89 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mở cửa rộng thêm và mang hai chiếc cốc ra. Đến khi người kia tới, đĩa bánh đã vơi một nửa."
+      effects: { happiness: 3, relations: 2 }
+
+- id: hist_in_weavers_sample
+  status: draft
+  brief: india/2025-2075
+  scene: [market, ledger]
+  title: "Mẫu dệt ghim trên vải"
+  text: "Người học dệt mới mang mẫu tới quầy. Có khách muốn mua ngay vì tưởng bạn làm ra hoa văn ấy."
+  when: 'year >= 2025 && year <= 2075 && age >= 21 && age <= 63 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Giới thiệu người dệt cho khách"
+      outcomes:
+        - weight: 1
+          text: "Họ bàn thêm một mẫu nhỏ. Người học dệt nhờ bạn trưng giúp vài mảnh trong buổi tới."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền trước rồi giữ tên mình trên mẫu"
+      outcomes:
+        - weight: 4
+          text: "Khách trả theo giá của bạn. Cuối buổi bạn vẫn giữ được tấm còn lại để chào mối khác."
+          effects: { wealth: 5, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Người học dệt tới phiên chợ sớm. Khách hỏi họ ngay trước quầy và yêu cầu bạn trả tiền."
+          effects: { wealth: -2, renown: -2 }
+
+- id: hist_in_cloth_piece
+  status: draft
+  sensitive: true
+  brief: india/2025-2075
+  scene: [hearth, day]
+  title: "Mảnh vải chừa để vá"
+  text: "Người thợ trả lại cho bạn một mảnh vải thừa sau khi sửa áo. Mảnh nhỏ vừa đủ che vết sờn trên túi."
+  when: 'year >= 2025 && year <= 2075 && age >= 15 && age <= 37 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tự khâu mảnh ấy lên. Lần tới đem đồ ra chợ, người thợ nhận ra đường chỉ của bạn."
+      effects: { happiness: 2 }
+      skills: { craft: 2 }
+
+- id: hist_in_reading_room
+  status: draft
+  sensitive: true
+  brief: india/2025-2075
+  scene: [desk, day]
+  title: "Sách nằm ở chỗ trả"
+  text: "Trong phòng đọc, một cuốn bạn muốn mượn nằm ở ngăn sách trả. Người trông phòng đang tìm ai đăng ký trước."
+  when: 'year >= 2025 && year <= 2075 && age >= 13 && age <= 39 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Đem sách lên bàn để gọi đúng người"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận sách và nhường bạn xem mấy trang đã đọc xong. Hai người hẹn đổi lượt vào tuần sau."
+          effects: { knowledge: 2, relations: 3 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giấu sách sau chồng báo để lấy sau"
+      outcomes:
+        - weight: 1
+          text: "Cuốn sách vẫn ở đó khi bạn quay lại. Người đã đăng ký hỏi ở quầy thêm một lần rồi ra về."
+          effects: { knowledge: 3, relations: -1 }
+          skills: { stealth: 1 }
+
+- id: hist_in_library_fan
+  status: draft
+  brief: india/2025-2075
+  scene: [desk, day]
+  title: "Dải giấy bay khỏi trang"
+  text: "Bạn ngồi đọc cạnh chiếc quạt trong phòng sách. Mỗi lần quay tới, gió hất dải giấy đánh dấu xuống sàn."
+  when: 'year >= 2025 && year <= 2075 && age >= 50 && age <= 93 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người ngồi đối diện đẩy sang một chiếc kẹp. Từ đó cứ gặp ở bàn ấy, hai người lại gật đầu chào."
+      effects: { happiness: 2, relations: 2 }
+
+- id: hist_in_market_rack
+  status: draft
+  brief: india/2025-2075
+  scene: [market, market_stall]
+  title: "Khoảng trống giữa hai hàng"
+  text: "Người bán ở hai sạp cần chừa lối đi đủ rộng. Một giá hàng có thể xoay, nhưng sẽ bớt chỗ bày đồ."
+  when: 'year >= 2025 && year <= 2075 && age >= 25 && age <= 62 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Giúp hai sạp xoay giá và xếp lại hàng"
+      outcomes:
+        - weight: 1
+          text: "Khách qua được một lượt. Hai người bán mời bạn nghỉ ở chỗ trống khi tan chợ."
+          effects: { relations: 4 }
+          skills: { commerce: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ nguyên giá cho sạp trả tiền"
+      outcomes:
+        - weight: 4
+          text: "Họ giữ được mặt bày hàng lớn. Bạn cầm khoản đã hẹn khi khách cuối cùng lách qua."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [bribery]
+        - weight: 1
+          bad: true
+          text: "Một khách vướng chân vào giá. Người bán đòi lại tiền để gọi người khác đến xoay sạp."
+          effects: { wealth: -2, heat: 2 }
+
+- id: hist_in_leftover_chalk
+  status: draft
+  sensitive: true
+  brief: india/2025-2075
+  scene: [market, day]
+  title: "Vệt phấn còn trên bảng"
+  text: "Một người bán nhờ bạn xóa giá cũ trên bảng cuối phiên. Họ chiều ý, để lại một góc cho bạn vẽ."
+  when: 'year >= 2025 && year <= 2075 && age >= 9 && age <= 18 && polity == "republic_of_india"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn để một hình nhỏ cạnh tên quầy. Phiên sau, họ nhận ra bạn và chỉ cho xem hình vẫn còn."
+      effects: { happiness: 3, knowledge: 1 }

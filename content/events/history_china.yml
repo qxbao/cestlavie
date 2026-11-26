@@ -1,0 +1,2124 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Draft cards for the China fact briefs.
+
+# 1850-1900
+
+- id: hist_cn_yangzi_boat
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [fog, village]
+  title: "Chỗ trống dưới mui"
+  text: "Ở một bến ven sông Trường Giang, bạn phụ người lái xếp hàng xuống thuyền. Một gia đình chạy loạn hỏi còn chỗ cho họ đi nhờ không."
+  when: 'year >= 1853 && year <= 1864 && age >= 10 && age <= 58 && polity == "qing"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Nhường chỗ cạnh bao hàng"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà lên được thuyền. Suốt chuyến đi, họ thay phiên tát nước ở khoang sau."
+          effects: { relations: 3 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đòi họ trả thêm tiền bến"
+      outcomes:
+        - weight: 4
+          text: "Họ gom đủ tiền để lên thuyền. Bạn đưa tiền đò cho người lái rồi cất phần còn lại."
+          effects: { wealth: 4 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: "Người lái nghe nhà ấy nhắc đến khoản tiền bến, bèn bảo bạn trả lại phần thu thêm."
+          effects: { relations: -2, heat: 1 }
+
+- id: hist_cn_nanjing_letter
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [desk, night]
+  title: "Thư chờ người qua sông"
+  text: "Đường đến Nam Kinh bị gián đoạn. Một bức thư gửi cho người nhà nằm trong túi áo bạn đã nhiều tuần."
+  when: 'year >= 1853 && year <= 1864 && age >= 12 && age <= 35 && polity == "qing"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một người buôn vừa về qua bến nhận mang thư giúp. Lần đầu sau nhiều tuần, bạn biết thư sẽ đi xa hơn mình."
+      effects: { happiness: 2, relations: 1 }
+
+- id: hist_cn_jiangnan_room
+  status: draft
+  brief: china/1850-1900
+  scene: [village, hearth]
+  title: "Mái hiên còn nguyên"
+  text: "Người thân về lại làng sau chiến sự. Mái nhà họ đã sập, chỉ còn hiên đủ chỗ hong đồ."
+  when: 'year >= 1864 && year <= 1872 && age >= 18 && age <= 72 && polity == "qing"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Cho cả nhà trú qua mùa mưa"
+      outcomes:
+        - weight: 1
+          text: "Nhà bạn chật thêm, nhưng họ góp công lợp lại mái trước khi dọn đi."
+          effects: { relations: 4, wealth: -1 }
+          deeds: [charity]
+    - id: second
+      label: "Lấy chiếc cối đá làm tiền trọ"
+      outcomes:
+        - weight: 1
+          text: "Họ đồng ý để lại cối. Cả xóm phải đến nhà bạn xay bột từ đó."
+          effects: { wealth: 3, relations: -2 }
+
+- id: hist_cn_shanxi_ladle
+  status: draft
+  brief: china/1850-1900
+  scene: [famine, hearth]
+  title: "Muôi cháo cuối buổi"
+  text: "Ngoài bếp phát cháo ở Sơn Tây, người đến muộn đứng nép bên tường. Trong nồi vừa đủ một lượt múc nữa."
+  when: 'year >= 1876 && year <= 1879 && age >= 18 && age <= 68 && polity == "qing"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Chia muôi cuối cho người đến muộn"
+      outcomes:
+        - weight: 1
+          text: "Họ ngồi ăn sát cửa. Người trông bếp nhớ việc bạn ở lại đến cuối buổi."
+          effects: { relations: 3 }
+          skills: { persuasion: 1 }
+          deeds: [charity]
+    - id: second
+      label: "Bán riêng phần còn lại"
+      outcomes:
+        - weight: 1
+          text: "Người mua lấy cả nồi để mang về. Bạn cầm mấy đồng về trước khi cửa bếp đóng."
+          effects: { wealth: 3, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_cn_shanxi_return
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [village, fog]
+  title: "Dấu cao trên cột cửa"
+  text: "Sau một mùa nhà cạn thóc, bạn theo người nhà đến ở nhờ. Đến lúc trở lại, cỏ đã che lối vào sân."
+  when: 'year >= 1876 && year <= 1882 && age >= 9 && age <= 22 && polity == "qing"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lau bụi trên cột cửa. Vạch đo chiều cao năm trước vẫn còn dưới lớp bụi."
+      effects: { happiness: -1, relations: 2 }
+
+- id: hist_cn_relief_ledger
+  status: draft
+  brief: china/1850-1900
+  scene: [ledger, desk]
+  title: "Hai tên trong sổ phát gạo"
+  text: "Có hai nhà cùng tên trong sổ cứu tế. Một nhà đã lấy phần, nhà kia vẫn chờ trước cửa."
+  when: 'year >= 1877 && year <= 1879 && age >= 25 && age <= 62 && polity == "qing"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Hỏi từng nhà rồi sửa sổ"
+      outcomes:
+        - weight: 1
+          text: "Người nhà đến sau nhận được gạo. Bạn được giao giữ sổ đến hết đợt phát."
+          effects: { renown: 2 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+    - id: second
+      label: "Đòi nhà bị sót chia lại một phần"
+      outcomes:
+        - weight: 4
+          text: "Họ đưa bạn một bát gạo đổi lấy dòng ghi bổ sung. Người coi kho chỉ đếm số phần đã phát."
+          effects: { wealth: 3 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Người nhà ấy hỏi người coi kho vì sao gạo phát thiếu. Bạn mất lượt giữ sổ hôm sau."
+          effects: { wealth: -1, heat: 3 }
+
+- id: hist_cn_shanghai_crate
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [city, ledger]
+  title: "Dấu mực trên kiện lụa"
+  text: "Ở kho bến Thượng Hải, hai kiện lụa trông giống hệt nhau. Nhãn của một kiện đã nhòe vì mưa."
+  when: 'year >= 1855 && year <= 1899 && age >= 17 && age <= 43 && polity == "qing"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Mở sổ tìm tên người gửi"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc lại số cân cho người khuân hàng. Cả hai kiện ra đúng cầu tàu."
+          effects: { wealth: 1 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Tính riêng tiền tìm kiện thất lạc"
+      outcomes:
+        - weight: 1
+          text: "Chủ hàng trả công để kịp chuyến. Họ chẳng biết kiện vẫn nằm ngay dưới mái bạt."
+          effects: { wealth: 4 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_cn_shanghai_news
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [city, desk]
+  title: "Tờ báo chuyền tay"
+  text: "Người bán báo đọc lớn mấy dòng đầu ở góc phố Thượng Hải. Khách bu quanh, chờ đến lượt xem mặt chữ."
+  when: 'year >= 1872 && year <= 1900 && age >= 10 && age <= 28 && polity == "qing"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng nghe đến khi quầy dọn. Hôm sau bạn đã nhận ra mấy chữ từng thấy trên trang nhất."
+      effects: { knowledge: 2 }
+      skills: { scholarship: 1 }
+
+- id: hist_cn_silk_sample
+  status: draft
+  brief: china/1850-1900
+  scene: [market, ledger]
+  title: "Mẫu lụa đầu cuộn"
+  text: "Một người mua lụa từ bến cảng ghé gian hàng. Họ muốn xem cả mặt trong của cuộn vải."
+  when: 'year >= 1854 && year <= 1900 && age >= 30 && age <= 75 && polity == "qing"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Trải cả cuộn cho khách xem"
+      outcomes:
+        - weight: 1
+          text: "Thấy đoạn có lỗi, khách trả giá thấp hơn nhưng vẫn để lại đơn hàng cho tháng tới."
+          effects: { wealth: 2 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+    - id: second
+      label: "Cuộn phần lỗi vào trong"
+      outcomes:
+        - weight: 1
+          text: "Khách mua theo giá ban đầu. Họ đã xuống thuyền trước khi tháo dây buộc."
+          effects: { wealth: 5 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_cn_liaodong_post
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [market, fog]
+  title: "Bản tin ở quán trọ"
+  text: "Tin giao tranh ở bán đảo Liêu Đông đến quán trọ. Người có họ hàng ngoài ấy ghé hỏi suốt buổi chiều."
+  when: 'year >= 1894 && year <= 1895 && age >= 11 && age <= 62 && polity == "qing"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe cùng một câu hỏi lặp lại cho đến khi chủ quán thổi tắt đèn."
+      effects: { happiness: -2, knowledge: 1 }
+
+- id: hist_cn_reform_books
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [desk, day]
+  title: "Mấy trang sách bên lề"
+  text: "Sau tin triều đình đổi rồi bãi bỏ nhiều đề án cải cách, người dạy học cất mấy tập sách mới khỏi giá."
+  when: 'year >= 1898 && year <= 1900 && age >= 13 && age <= 31 && polity == "qing"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Xin mượn sách để chép và trả"
+      outcomes:
+        - weight: 1
+          text: "Bạn chép được mấy đoạn về địa lý. Từ đó người dạy học để riêng cho bạn một tờ giấy trắng."
+          effects: { knowledge: 3 }
+          skills: { scholarship: 2 }
+          deeds: [study]
+    - id: second
+      label: "Giấu một tập đem bán"
+      outcomes:
+        - weight: 4
+          text: "Người sưu tầm trả tiền cho tập sách. Hôm sau chỗ trống trên giá đã được che bằng mấy cuốn cũ."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [theft]
+        - weight: 1
+          bad: true
+          text: "Người dạy học gặp khách mua ngay đầu phố. Bạn phải đem tập sách về trả."
+          effects: { relations: -3, heat: 3 }
+
+- id: hist_cn_brush_lesson
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [desk, day]
+  title: "Nét mực dưới mép giấy"
+  text: "Người dạy chữ dùng một tờ giấy cũ, chỉ cho bạn chỗ dừng bút trước khi nhấc cổ tay."
+  when: 'year >= 1850 && year <= 1900 && age >= 8 && age <= 16 && polity == "qing"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Chỗ giấy dưới cùng đầy những nét chưa tròn. Góc cuối có một hàng bạn muốn giữ lại."
+      effects: { knowledge: 2 }
+      skills: { scholarship: 1 }
+
+- id: hist_cn_cloth_reed
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [village, hearth]
+  title: "Lược dệt mắc sợi"
+  text: "Trong lúc dệt hàng, chiếc lược gỗ mắc vào một sợi dọc. Nhà bên đang chờ giao vải cùng bạn."
+  when: 'year >= 1850 && year <= 1900 && age >= 16 && age <= 57 && polity == "qing"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Ngồi gỡ cùng người dệt"
+      outcomes:
+        - weight: 1
+          text: "Hai người giữ được cả khổ vải. Từ vụ sau, nhà bên gọi bạn sang khi có đơn lớn."
+          effects: { relations: 2 }
+          skills: { craft: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Tính tiền sửa khung gấp đôi"
+      outcomes:
+        - weight: 1
+          text: "Nhà bên trả vì sợ lỡ hẹn. Bạn mang tiền về trước khi tấm vải lên khung trở lại."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_cn_market_basket
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [market, market_stall]
+  title: "Cái rổ kẹt dưới sạp"
+  text: "Người nhà cho bạn theo phiên chợ. Đến lúc dọn, cái rổ mới vẫn nằm kẹt giữa hai chân sạp."
+  when: 'year >= 1850 && year <= 1900 && age >= 8 && age <= 14 && polity == "qing"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người bán bên cạnh nhấc cả tấm ván lên. Bạn ôm rổ về như ôm một món quà."
+      effects: { happiness: 2, relations: 2 }
+
+- id: hist_cn_winter_fire
+  status: draft
+  brief: china/1850-1900
+  scene: [winter, hearth]
+  title: "Ghế sát bếp"
+  text: "Trời trở rét, người nhà kê thêm một chiếc ghế bên bếp. Họ muốn bạn chỉ cách vá áo bông."
+  when: 'year >= 1850 && year <= 1900 && age >= 35 && age <= 90 && polity == "qing"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đưa cho họ mũi kim còn xâu chỉ. Áo vá xong vừa lúc nước trên bếp sôi."
+      effects: { happiness: 2 }
+      skills: { craft: 1 }
+
+# 1900-1945
+
+- id: hist_cn_beijing_shutters
+  status: draft
+  brief: china/1900-1945
+  scene: [city, market_stall]
+  title: "Cửa hiệu mở hé"
+  text: "Khi chợ Bắc Kinh mở lại sau loạn, chủ hiệu nhờ bạn trông hàng trong lúc đi tìm người nhà."
+  when: 'year >= 1900 && year <= 1903 && age >= 20 && age <= 65 && polity == "qing"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Để phần hàng quen cho khách cũ"
+      outcomes:
+        - weight: 1
+          text: "Một khách quay lại đúng lúc bạn dọn sạp. Họ mang theo tin về người chủ đang tìm."
+          effects: { relations: 3 }
+          skills: { commerce: 1 }
+          deeds: [service]
+    - id: second
+      label: "Rao giá cao cho người lạ"
+      outcomes:
+        - weight: 1
+          text: "Khách đi đường mua hết số hàng trước khi trời tối. Chủ hiệu chỉ thấy sạp đã trống."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_cn_alley_chalk
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [city, day]
+  title: "Vạch trắng ngoài ngõ"
+  text: "Người sửa nhà dùng phấn vạch chỗ có thể bước qua đống gạch. Bạn đứng đợi người nhà ở đầu ngõ."
+  when: 'year >= 1901 && year <= 1905 && age >= 8 && age <= 15 && polity == "qing"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Khi họ về, bạn dẫn họ qua những vạch trắng và tránh được vũng nước sát tường."
+      effects: { relations: 2, knowledge: 1 }
+
+- id: hist_cn_exam_coach
+  status: draft
+  brief: china/1900-1945
+  scene: [desk, ledger]
+  title: "Biển dạy thi hạ xuống"
+  text: "Khoa cử vừa bãi bỏ. Người dạy học trước kia luyện văn thi nay hỏi bạn có biết ai cần lớp tính sổ không."
+  when: 'year >= 1905 && year <= 1909 && age >= 21 && age <= 52 && polity == "qing"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn mấy nhà buôn tới đăng ký"
+      outcomes:
+        - weight: 1
+          text: "Lớp mới đông dần. Bạn được học cùng và tập tính lại tiền hàng của nhà mình."
+          effects: { knowledge: 3 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Thu tiền giữ chỗ cho một lớp cũ"
+      outcomes:
+        - weight: 1
+          text: "Một vài người vẫn tin kỳ thi sẽ trở lại và trả tiền. Bạn rời ngõ trước buổi học đầu tiên."
+          effects: { wealth: 5, heat: 2 }
+          deeds: [fraud]
+
+- id: hist_cn_school_map
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [desk, spring]
+  title: "Tấm bản đồ cuộn"
+  text: "Lớp học đem một tấm bản đồ giấy ra thay cho buổi học thuộc lòng. Hai góc giấy cứ cuộn vào giữa."
+  when: 'year >= 1905 && year <= 1914 && age >= 8 && age <= 17 && polity in ["qing","roc"]'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ một góc cho đến khi cả lớp tìm được con sông người dạy đang hỏi."
+      effects: { knowledge: 3 }
+      skills: { scholarship: 1 }
+
+- id: hist_cn_old_forms
+  status: draft
+  brief: china/1900-1945
+  scene: [ledger, desk]
+  title: "Chồng giấy còn dấu cũ"
+  text: "Sau khi nền cộng hòa thành lập, tiệm in bạn phụ việc còn cả chồng mẫu giấy mang cái dấu của triều trước."
+  when: 'year >= 1912 && year <= 1915 && age >= 20 && age <= 63 && polity == "roc"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Báo cho khách đợi mẫu mới"
+      outcomes:
+        - weight: 1
+          text: "Khách phải quay lại một lượt, nhưng đem thêm việc khi mẫu mới đã in xong."
+          effects: { relations: 3 }
+          skills: { craft: 1 }
+          deeds: [trade]
+    - id: second
+      label: "Bán nốt giấy cũ cho khách đi xa"
+      outcomes:
+        - weight: 4
+          text: "Họ mang giấy về quê và bạn giữ được tiền hàng. Chủ tiệm khỏi phải cân giấy vụn."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Người mua đem giấy quay lại ngay chiều đó. Bạn trả tiền và mất công chép lại tờ mới."
+          effects: { wealth: -2, relations: -2 }
+
+- id: hist_cn_mayfourth_print
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [city, desk]
+  title: "Bản in qua đêm"
+  text: "Bạn phụ ở một tiệm in khi sinh viên đem tới bản kiến nghị về Sơn Đông. Máy in đã chạy cả ngày."
+  when: 'year >= 1919 && year <= 1920 && age >= 17 && age <= 40 && polity == "roc"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Ở lại xếp chữ giúp"
+      outcomes:
+        - weight: 1
+          text: "Tới sáng, họ cầm được những tờ đầu tiên. Một người đem trả bạn chiếc khăn để quên bên bàn in."
+          effects: { renown: 2 }
+          skills: { craft: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đòi tiền gấp mới chịu nhận"
+      outcomes:
+        - weight: 1
+          text: "Nhóm sinh viên gom đủ tiền. Bạn làm xong trước giờ mở cửa và giữ phần trả thêm."
+          effects: { wealth: 3 }
+          skills: { commerce: 1 }
+
+- id: hist_cn_strike_notice
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [market, day]
+  title: "Dòng chữ trên cửa hiệu"
+  text: "Mấy hiệu buôn đóng cửa hưởng ứng cuộc phản đối. Bạn phải đi thêm hai dãy phố mới tìm được quầy bán dầu."
+  when: 'year >= 1919 && year <= 1920 && age >= 15 && age <= 48 && polity == "roc"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người bán rót dầu vào chai của bạn rồi chỉ chỗ dán thông báo để bạn đọc trên đường về."
+      effects: { knowledge: 2, happiness: -1 }
+
+- id: hist_cn_tram_change
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [city, ledger]
+  title: "Tiền lẻ trên xe điện"
+  text: "Xe điện vừa rung qua khúc ngoặt ở Thượng Hải. Người thu vé đưa bạn tiền thừa nhiều hơn một đồng."
+  when: 'year >= 1908 && year <= 1936 && age >= 14 && age <= 34 && polity in ["qing","roc"]'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Gọi người thu vé lại"
+      outcomes:
+        - weight: 1
+          text: "Họ bỏ lại đồng tiền vào túi và chỉ bạn chỗ xuống gần nhất với nơi cần đến."
+          effects: { relations: 2 }
+          deeds: [service]
+    - id: second
+      label: "Giữ đồng tiền lẫn trong lòng bàn tay"
+      outcomes:
+        - weight: 1
+          text: "Bạn dùng nó mua bánh ở bến xuống. Người thu vé đã đi sang toa sau."
+          effects: { wealth: 2 }
+          deeds: [theft]
+
+- id: hist_cn_mill_whistle
+  status: draft
+  brief: china/1900-1945
+  scene: [city, day]
+  title: "Tiếng còi đổi ca"
+  text: "Còi xưởng dệt vừa dứt mà một người cùng ca vẫn đứng tháo chỗ sợi rối. Bạn sắp tới giờ về."
+  when: 'year >= 1915 && year <= 1936 && age >= 21 && age <= 57 && polity == "roc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đứng lại phụ gỡ mẻ sợi"
+      outcomes:
+        - weight: 1
+          text: "Hai người rời xưởng cùng nhau. Hôm bạn có việc nhà, họ nhận đổi ca giúp."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận phần công của mẻ sợi còn dang dở"
+      outcomes:
+        - weight: 1
+          text: "Quản ca ghi cả phần ấy vào sổ của bạn. Người gỡ sợi hôm đó không có mặt lúc tính công."
+          effects: { wealth: 4 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_cn_silent_film
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [city, night]
+  title: "Hàng ghế cuối rạp"
+  text: "Trong rạp chiếu bóng, ai đó ở hàng trước đứng lên đúng lúc màn hiện hàng chữ mới."
+  when: 'year >= 1920 && year <= 1935 && age >= 9 && age <= 22 && polity == "roc"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc được nửa dòng cuối. Lúc ra phố, mấy người đi cùng ghép các đoạn lại thành cả câu."
+      effects: { happiness: 3, relations: 1 }
+
+- id: hist_cn_northeast_luggage
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [fog, ledger]
+  title: "Chiếc hòm từ phương bắc"
+  text: "Một người đến từ vùng Mãn Châu mang theo hòm gỗ có khóa gãy. Họ hỏi bạn có chỗ gửi qua đêm không."
+  when: 'year >= 1931 && year <= 1936 && age >= 16 && age <= 66 && polity == "roc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Dọn một góc nhà cho họ gửi"
+      outcomes:
+        - weight: 1
+          text: "Sáng hôm sau, họ quay lại với một túi trà nhỏ và nhận chiếc hòm còn nguyên."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đòi lấy một món trong hòm làm tiền gửi"
+      outcomes:
+        - weight: 1
+          text: "Họ để lại một chiếc khăn dày. Bạn bán nó trước khi hết mùa rét."
+          effects: { wealth: 3 }
+          skills: { commerce: 1 }
+
+- id: hist_cn_inland_boat
+  status: draft
+  brief: china/1900-1945
+  scene: [fog, ledger]
+  title: "Tên bến khâu trong áo"
+  text: "Bạn gặp người rời vùng chiến sự, trên áo có khâu tên một bến họ chưa từng tới. Họ đang đứng nhầm hàng."
+  when: 'year >= 1937 && year <= 1941 && age >= 19 && age <= 62 && polity == "roc"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn họ sang đúng hàng đợi"
+      outcomes:
+        - weight: 1
+          text: "Người soát danh sách tìm được tên họ. Bạn ra về khi họ đã gửi được hành lý lên thuyền."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Lấy tiền chỉ đường ngay trong bến"
+      outcomes:
+        - weight: 1
+          text: "Họ trả nhanh vì sợ lỡ chuyến. Bạn chỉ một lối tắt qua sân kho."
+          effects: { wealth: 3 }
+          skills: { persuasion: 1 }
+
+- id: hist_cn_refugee_mat
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [village, hearth]
+  title: "Tấm chiếu cạnh cửa"
+  text: "Trong chỗ trú tạm, người giữ nhà trải thêm một tấm chiếu gần cửa. Bạn nghe người ta chia nhau chỗ nằm."
+  when: 'year >= 1937 && year <= 1945 && age >= 9 && age <= 16 && polity == "roc"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người ở cạnh kéo mép chiếu về phía bạn. Đêm ấy, gió chỉ luồn tới mắt cá chân."
+      effects: { health: 1, relations: 2 }
+
+- id: hist_cn_clipping_drawer
+  status: draft
+  brief: china/1900-1945
+  scene: [desk, night]
+  title: "Mẩu tin trong ngăn kéo"
+  text: "Một tờ báo cũ ghi tên con đường người nhà bạn đi trước khi tản cư. Mực ở mép tờ giấy sắp bong hết."
+  when: 'year >= 1937 && year <= 1945 && age >= 43 && age <= 86 && polity == "roc"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Lúc đọc lại, bạn viết tên đường ra mặt sau phong thư. Chữ viết tay còn rõ hơn chữ in."
+      effects: { knowledge: 1, happiness: -1 }
+
+- id: hist_cn_inland_spool
+  status: draft
+  brief: china/1900-1945
+  scene: [village, hearth]
+  title: "Ống chỉ theo chuyến dời xưởng"
+  text: "Một người thợ dệt từ miền đông mang tới mấy ống chỉ còn sót khi xưởng chuyển vào nội địa. Họ cần bán để mua bữa tối."
+  when: 'year >= 1938 && year <= 1945 && age >= 18 && age <= 61 && polity == "roc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đổi lấy vài ống chỉ và mời họ ăn"
+      outcomes:
+        - weight: 1
+          text: "Hai người nhắc chuyện làm hàng bên nồi cơm. Bạn học được một cách quấn chỉ đỡ rối."
+          effects: { relations: 3, wealth: -1 }
+          skills: { craft: 2 }
+          deeds: [trade]
+    - id: second
+      label: "Ép mua hết với giá một ống"
+      outcomes:
+        - weight: 1
+          text: "Người thợ đồng ý trong buổi chiều. Bạn bán lại từng ống khi chợ họp."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+# 1945-1975
+
+- id: hist_cn_civil_war_canvas
+  status: draft
+  brief: china/1945-1975
+  scene: [fog, ledger]
+  title: "Tấm bạt đi đường"
+  text: "Người đi tránh chiến sự hỏi mua một tấm bạt kho. Trời sắp mưa và họ còn một chặng đường dài."
+  when: 'year >= 1946 && year <= 1949 && age >= 20 && age <= 53 && polity in ["roc","prc"]'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Bán đúng giá ngày chợ trước"
+      outcomes:
+        - weight: 1
+          text: "Họ mua được cả tấm và vẫn còn tiền qua bến. Bạn giúp trải nó trên đống hành lý."
+          effects: { relations: 3 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+    - id: second
+      label: "Đòi thêm vì trời sắp đổ mưa"
+      outcomes:
+        - weight: 1
+          text: "Họ trả phần chênh ngay khi nghe sấm. Sau chuyến đi, bạn lại có tiền lấy hàng."
+          effects: { wealth: 5, relations: -1 }
+          skills: { commerce: 1 }
+
+- id: hist_cn_postwar_prices
+  status: draft
+  brief: china/1945-1975
+  scene: [market, ledger]
+  title: "Con số bị gạch giữa buổi"
+  text: "Chủ quầy gạch giá bột ngay khi bạn vừa tới lượt. Số tiền mang theo chỉ đủ mua một nửa."
+  when: 'year >= 1946 && year <= 1949 && age >= 25 && age <= 67 && polity in ["roc","prc"]'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đổi sang mua chung với người phía sau. Hai nhà mang về mỗi nhà một gói nhỏ."
+      effects: { wealth: -2, relations: 2 }
+
+- id: hist_cn_spade_exchange
+  status: draft
+  brief: china/1945-1975
+  scene: [village, day]
+  title: "Chiếc cuốc mượn luân phiên"
+  text: "Tổ đổi công trong làng chỉ còn một chiếc cuốc tốt. Nhà bạn và nhà bên đều cần dùng buổi sáng."
+  when: 'year >= 1950 && year <= 1955 && age >= 24 && age <= 63 && polity == "prc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Làm chung một thửa rồi chuyển sang thửa kia"
+      outcomes:
+        - weight: 1
+          text: "Cả hai nhà xong việc muộn hơn một chút. Người nhà bên nhớ tới bạn khi thiếu người gặt."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ cuốc qua buổi đã hẹn"
+      outcomes:
+        - weight: 1
+          text: "Nhà bạn xong trước lúc đất khô. Nhà bên phải hoãn đến hôm sau."
+          effects: { wealth: 3, relations: -2 }
+          skills: { craft: 1 }
+
+- id: hist_cn_field_line
+  status: draft
+  sensitive: true
+  brief: china/1945-1975
+  scene: [village, clear]
+  title: "Dây gai đo ruộng"
+  text: "Người lớn căng dây qua bờ ruộng trong đợt đo lại đất. Họ nhờ bạn giữ cuộn dây khỏi tuột xuống bùn."
+  when: 'year >= 1950 && year <= 1953 && age >= 8 && age <= 16 && polity == "prc"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng đến lúc đo hết bờ. Khi cuộn dây lại, bạn đã biết họ đếm từng khoảnh thế nào."
+      effects: { knowledge: 2, relations: 1 }
+
+- id: hist_cn_cloth_coupon
+  status: draft
+  brief: china/1945-1975
+  scene: [market, ledger]
+  title: "Phiếu vải có vết gấp"
+  text: "Một người trong hàng làm rơi phiếu vải đã gập tư. Quầy sắp hết thứ vải họ đến mua."
+  when: 'year >= 1954 && year <= 1975 && age >= 20 && age <= 64 && polity == "prc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Nhặt lên gọi đúng người"
+      outcomes:
+        - weight: 1
+          text: "Họ mua vừa đủ may áo. Lúc ra quầy, họ chỉ cho bạn chỗ nhận sửa quần miễn phí trong xóm."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Nhận phần vải theo phiếu nhặt được"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang thêm được một đoạn vải về nhà. Trong hàng, có người còn cúi tìm quanh chân ghế."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [theft]
+
+- id: hist_cn_communal_measure
+  status: draft
+  brief: china/1945-1975
+  scene: [ledger, hearth]
+  title: "Vạch đong ở bếp chung"
+  text: "Người coi bếp chung nhờ bạn ghi số phần ăn cuối buổi. Một nhà đi làm về muộn vẫn còn ngoài cổng."
+  when: 'year >= 1958 && year <= 1960 && age >= 19 && age <= 48 && polity == "prc"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Ghi đúng số phần và để chỗ cho họ"
+      outcomes:
+        - weight: 1
+          text: "Họ ăn được trước khi bếp đóng. Người coi bếp giao bạn giữ sổ ngày mai."
+          effects: { relations: 3 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+    - id: second
+      label: "Ghi thừa một phần cho nhà mình"
+      outcomes:
+        - weight: 4
+          text: "Nhà bạn có thêm một bát mang về. Người coi bếp cất sổ mà chưa kiểm lại."
+          effects: { health: 2, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Người coi bếp đếm lại bát trước khi giao nồi. Họ gọi bạn vào sửa sổ trước mặt cả tổ."
+          effects: { heat: 3, relations: -2 }
+
+- id: hist_cn_empty_pot
+  status: draft
+  sensitive: true
+  brief: china/1945-1975
+  scene: [famine, hearth]
+  title: "Nồi cơm đáy mỏng"
+  text: "Mấy ngày nay, mỗi bát cơm lại vơi đi một chút. Người nhà chia nốt mấy thìa cuối rồi đặt nồi lại lên bếp."
+  when: 'year >= 1959 && year <= 1961 && age >= 10 && age <= 17 && polity == "prc"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn vét một vòng quanh đáy nồi. Cả nhà để dành phần còn lại cho buổi sáng."
+      effects: { health: -3, happiness: -2, relations: 1 }
+
+- id: hist_cn_grain_visit
+  status: draft
+  brief: china/1945-1975
+  scene: [famine, night]
+  title: "Bát thóc bên cửa"
+  text: "Một người quen tới hỏi vay thóc trong lúc nhà bạn cũng đang đong từng bữa."
+  when: 'year >= 1959 && year <= 1961 && age >= 31 && age <= 72 && polity == "prc"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Chia một ít và hẹn cùng đi hỏi họ hàng"
+      outcomes:
+        - weight: 1
+          text: "Họ có cái nấu tối nay. Hôm sau hai nhà cùng đi, đỡ phải lên đường một mình."
+          effects: { health: -1, relations: 4 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Buộc họ để lại chiếc nồi trước khi cho vay"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ được một món có thể đổi lấy thức ăn. Họ bọc phần thóc trong vạt áo rồi đi."
+          effects: { wealth: 3, relations: -2 }
+          skills: { commerce: 1 }
+
+- id: hist_cn_patch_teeth
+  status: draft
+  brief: china/1945-1975
+  scene: [hearth, winter]
+  title: "Mũi khâu sát gấu áo"
+  text: "Người nhà đem chiếc áo sờn tới nhờ bạn xem. Lần này họ muốn tự cầm kim."
+  when: 'year >= 1951 && year <= 1975 && age >= 51 && age <= 92 && polity == "prc"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chỉ cho họ khâu từ mặt trong. Đến cuối buổi, họ tìm thêm mấy chỗ rách để vá luôn."
+      effects: { happiness: 2 }
+      skills: { craft: 1 }
+
+- id: hist_cn_school_shelves
+  status: draft
+  sensitive: true
+  brief: china/1945-1975
+  scene: [desk, fog]
+  title: "Kệ sách phủ vải"
+  text: "Việc học bị gián đoạn. Người quen nhờ bạn đem trả mấy cuốn sách đã mượn trước khi phòng đọc đóng lại."
+  when: 'year >= 1966 && year <= 1968 && age >= 12 && age <= 22 && polity == "prc"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Gặp tận tay người trông sách để trả"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận sách và đưa bạn một xấp giấy nháp còn dùng được. Hai người hẹn khi phòng mở thì ghé lại."
+          effects: { relations: 3, knowledge: 1 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+    - id: second
+      label: "Giữ một tập người quen nhờ trả"
+      outcomes:
+        - weight: 1
+          text: "Bạn đổi được tập ấy lấy tiền. Người mượn phải tự đến giải thích về cuốn còn thiếu."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [theft]
+
+- id: hist_cn_city_trunk
+  status: draft
+  sensitive: true
+  brief: china/1945-1975
+  scene: [city, night]
+  title: "Hòm gỗ đề tên làng đến"
+  text: "Một người trẻ trong xóm sắp đi về nông thôn. Họ chưa biết sẽ gửi thư về địa chỉ nào."
+  when: 'year >= 1968 && year <= 1975 && age >= 15 && age <= 25 && polity == "prc"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giúp ghi lại địa chỉ nhà vào mặt trong nắp hòm. Sau đó hai người cùng kéo hòm ra đầu ngõ."
+      effects: { relations: 3, happiness: -1 }
+
+- id: hist_cn_new_furrow
+  status: draft
+  brief: china/1945-1975
+  scene: [village, rain]
+  title: "Luống đầu tiên bị lệch"
+  text: "Một người mới từ thành phố xuống làm ở làng. Luống họ vừa vun lệch hẳn sang hàng bên."
+  when: 'year >= 1968 && year <= 1975 && age >= 18 && age <= 31 && polity == "prc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Vun lại cùng họ trước khi mưa lớn"
+      outcomes:
+        - weight: 1
+          text: "Họ học được cách nhìn hàng. Vụ sau, họ chỉ bạn viết thư cho một người ở xa."
+          effects: { relations: 3 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đòi một phần công mới sửa"
+      outcomes:
+        - weight: 1
+          text: "Họ chấp nhận để khỏi bị ghi thiếu việc. Cuối ngày bạn nhận thêm công."
+          effects: { wealth: 3 }
+          skills: { persuasion: 1 }
+
+- id: hist_cn_clinic_path
+  status: draft
+  brief: china/1945-1975
+  scene: [village, rain]
+  title: "Lối tắt tới điểm khám"
+  text: "Một người trong xóm cần đến điểm khám của làng. Lối chính vừa lầy tới mắt cá."
+  when: 'year >= 1968 && year <= 1975 && age >= 30 && age <= 82 && polity == "prc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đi cùng và chỉ chỗ đặt chân"
+      outcomes:
+        - weight: 1
+          text: "Họ tới được trước lúc người phụ trách đi thăm nhà khác. Khi về, hai người biết thêm một lối khô."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Lấy tiền mới cho họ mượn xe đẩy"
+      outcomes:
+        - weight: 1
+          text: "Họ đồng ý, còn bạn dùng số tiền đó để thay tay cầm đã nứt."
+          effects: { wealth: 3 }
+          skills: { commerce: 1 }
+
+- id: hist_cn_clinic_stool
+  status: draft
+  sensitive: true
+  brief: china/1945-1975
+  scene: [village, day]
+  title: "Ghế thấp ngoài phòng khám"
+  text: "Đợi đến lượt khám ở làng, bạn ngồi trên ghế đẩu thấp đến mức phải duỗi chân ra ngoài."
+  when: 'year >= 1969 && year <= 1975 && age >= 8 && age <= 16 && polity == "prc"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người trực cửa kéo ghế vào bóng râm cho bạn. Chẳng mấy chốc đã tới lượt nhà mình."
+      effects: { health: 2, relations: 1 }
+
+- id: hist_cn_paper_screen
+  status: draft
+  sensitive: true
+  brief: china/1945-1975
+  scene: [village, night]
+  title: "Tờ giấy vá ô cửa"
+  text: "Gió vào qua ô giấy bị thủng. Người nhà đưa bạn một tờ giấy cũ, còn nguyên mấy dòng chữ bên mép."
+  when: 'year >= 1950 && year <= 1975 && age >= 10 && age <= 29 && polity == "prc"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đặt phần có chữ quay vào nhà. Mỗi lần mở cửa, mấy chữ ấy lại hiện lên dưới ánh đèn."
+      effects: { happiness: 2 }
+      skills: { craft: 1 }
+
+# 1975-2000
+
+- id: hist_cn_farm_share
+  status: draft
+  brief: china/1975-2000
+  scene: [village, ledger]
+  title: "Cuốn sổ riêng của nhà"
+  text: "Nhà bạn bắt đầu tự tính phần thu hoạch sau khi giao đủ phần đã nhận. Người cùng làm hỏi ai sẽ giữ sổ."
+  when: 'year >= 1980 && year <= 1987 && age >= 24 && age <= 66 && polity == "prc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Cùng kiểm lại số cân"
+      outcomes:
+        - weight: 1
+          text: "Ai cũng thấy phần nào còn để bán. Từ hôm đó, họ để bạn ghi cả tiền chợ."
+          effects: { wealth: 2 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+    - id: second
+      label: "Ghi thiếu phần đã bán ngoài chợ"
+      outcomes:
+        - weight: 1
+          text: "Bạn để riêng tiền của mấy cân thóc. Sổ nhà và số thóc trong bồ vẫn khớp nhau."
+          effects: { wealth: 5 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_cn_farm_scale
+  status: draft
+  sensitive: true
+  brief: china/1975-2000
+  scene: [market, market_stall]
+  title: "Quả cân nhỏ"
+  text: "Ở chợ, người nhà nhờ bạn tìm quả cân nhỏ nhất. Nó lăn mất dưới đống rau vừa dỡ."
+  when: 'year >= 1980 && year <= 1996 && age >= 8 && age <= 16 && polity == "prc"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tự đặt lại quả cân. Lần cân sau, người nhà để bạn đọc số trước."
+      effects: { knowledge: 2 }
+      skills: { commerce: 1 }
+
+- id: hist_cn_townshop_latch
+  status: draft
+  sensitive: true
+  brief: china/1975-2000
+  scene: [village, ledger]
+  title: "Chốt cửa xưởng gỗ"
+  text: "Xưởng trong làng phải giao một lô cửa. Một bạn thợ phát hiện mấy chốt lắp không vừa."
+  when: 'year >= 1984 && year <= 1998 && age >= 17 && age <= 44 && polity == "prc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Ở lại sửa các chốt đã đóng"
+      outcomes:
+        - weight: 1
+          text: "Bạn thợ chỉ bạn cách dò mép cánh cửa. Cả lô được nhận sau khi sửa."
+          effects: { wealth: 1 }
+          skills: { craft: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giục đóng thùng khi khách chưa thấy"
+      outcomes:
+        - weight: 1
+          text: "Xe lấy hàng vừa tới. Bạn nhận tiền công sớm và để người chở lo phần còn lại."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_cn_dorm_bunk
+  status: draft
+  brief: china/1975-2000
+  scene: [city, night]
+  title: "Giường sát cửa sổ"
+  text: "Trong phòng trọ gần xưởng ở Thâm Quyến, người mới đến hỏi có thể đổi chỗ nằm vì khó thở khi cửa đóng không."
+  when: 'year >= 1985 && year <= 2000 && age >= 18 && age <= 33 && polity == "prc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đổi sang giường phía trong"
+      outcomes:
+        - weight: 1
+          text: "Người cùng phòng sau đó để dành cho bạn phần nước nóng cuối ngày."
+          effects: { health: -1, relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đòi một khoản tiền đổi chỗ"
+      outcomes:
+        - weight: 1
+          text: "Họ chấp nhận và dọn sang ngay tối ấy. Bạn đủ tiền mua một chiếc quạt nhỏ."
+          effects: { wealth: 4, relations: -1 }
+
+- id: hist_cn_sewing_sample
+  status: draft
+  sensitive: true
+  brief: china/1975-2000
+  scene: [city, desk]
+  title: "Túi áo may thử"
+  text: "Xưởng giao mỗi người may thử một cái túi. Người ngồi cạnh chưa quen đường chỉ ở góc."
+  when: 'year >= 1983 && year <= 2000 && age >= 17 && age <= 39 && polity == "prc"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe tiếng máy dừng rồi chạy lại. Cuối ca, cả hai đều may được góc vuông hơn."
+      effects: { happiness: 1 }
+      skills: { craft: 2 }
+
+- id: hist_cn_wages_letter
+  status: draft
+  brief: china/1975-2000
+  scene: [city, desk]
+  title: "Phong thư gửi tiền về"
+  text: "Bạn vừa tính gửi một phần lương về quê thì có người cùng phòng hỏi xin gửi nhờ thư."
+  when: 'year >= 1986 && year <= 2000 && age >= 21 && age <= 56 && polity == "prc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Mang cả hai thư ra bưu cục"
+      outcomes:
+        - weight: 1
+          text: "Họ đưa thư tận tay bạn. Khi nhận được hồi âm, họ cũng báo tin nhà bạn đã nhận tiền."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Thu thêm tiền nói là lệ phí"
+      outcomes:
+        - weight: 1
+          text: "Họ đưa đủ và bạn trả đúng giá ở quầy. Phần chênh vừa bằng tiền một bữa tối."
+          effects: { wealth: 3 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_cn_return_ticket
+  status: draft
+  brief: china/1975-2000
+  scene: [city, night]
+  title: "Vé về nhà dịp Tết"
+  text: "Ngoài ga, người quen gửi bạn mua hộ vé về nhà. Quầy báo chỉ còn ghế của chuyến muộn."
+  when: 'year >= 1988 && year <= 2000 && age >= 19 && age <= 59 && polity == "prc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Giữ chung chỗ trên chuyến muộn"
+      outcomes:
+        - weight: 1
+          text: "Hai người cùng đợi và mang hành lý lên một lượt. Đến nơi trời đã sáng."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Chuyển vé cho người trả cao hơn"
+      outcomes:
+        - weight: 1
+          text: "Người mua đến sát giờ. Người quen phải tìm chuyến khác, còn bạn đủ tiền đổi sang toa đỡ chật."
+          effects: { wealth: 4, relations: -2 }
+          skills: { commerce: 1 }
+
+- id: hist_cn_city_address
+  status: draft
+  brief: china/1975-2000
+  scene: [city, ledger]
+  title: "Dòng địa chỉ còn trống"
+  text: "Người mới chuyển đến khu nhà trọ chưa rõ phải ghi địa chỉ nào vào đơn đăng ký chỗ ở."
+  when: 'year >= 1985 && year <= 1999 && age >= 24 && age <= 58 && polity == "prc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn họ gặp người quản nhà"
+      outcomes:
+        - weight: 1
+          text: "Hai người điền được địa chỉ đúng. Họ giữ hộ bạn chìa khóa lần sau bạn làm về muộn."
+          effects: { relations: 3 }
+          skills: { persuasion: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Thu tiền để điền một địa chỉ đã bỏ"
+      outcomes:
+        - weight: 1
+          text: "Họ cần nộp đơn gấp nên trả ngay. Bạn rời quầy trước khi người kiểm giấy gọi số tiếp theo."
+          effects: { wealth: 4, heat: 2 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_cn_station_box
+  status: draft
+  sensitive: true
+  brief: china/1975-2000
+  scene: [city, day]
+  title: "Hộp buộc dây gai"
+  text: "Bạn đem theo hộp quà khi người nhà đón người đi làm xa ở ga. Đi hết sân ga, dây ở một góc đã chùng."
+  when: 'year >= 1983 && year <= 2000 && age >= 8 && age <= 17 && polity == "prc"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người vừa xuống tàu ngồi thắt lại nút. Cả nhà ôm hộp ra khỏi ga cùng nhau."
+      effects: { relations: 3, happiness: 2 }
+
+- id: hist_cn_layoff_tools
+  status: draft
+  brief: china/1975-2000
+  scene: [city, ledger]
+  title: "Chiếc hộp đồ nghề"
+  text: "Xưởng cắt việc. Một người từng làm cùng ca muốn góp đồ nghề với bạn để mở bàn sửa đồ cạnh chợ."
+  when: 'year >= 1993 && year <= 2000 && age >= 31 && age <= 61 && polity == "prc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Góp dụng cụ và hẹn chia tiền rõ ràng"
+      outcomes:
+        - weight: 1
+          text: "Đến cuối tuần hai người đã có mấy khách quay lại. Mỗi người giữ một bản tính công."
+          effects: { wealth: 2 }
+          skills: { craft: 2 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Mượn hộp rồi giữ riêng cho mình"
+      outcomes:
+        - weight: 4
+          text: "Bạn nhận vài món sửa ngay ngày đầu. Người cùng ca về xưởng cũ tìm hộp rỗng."
+          effects: { wealth: 5, relations: -2 }
+          deeds: [theft]
+        - weight: 1
+          bad: true
+          text: "Người cùng ca mang hóa đơn cũ tới. Bạn trả lại hộp và phải từ chối một mối hàng đã hẹn."
+          effects: { wealth: -2, relations: -3 }
+
+- id: hist_cn_street_hem
+  status: draft
+  brief: china/1975-2000
+  scene: [market, market_stall]
+  title: "Một đường lên gấu"
+  text: "Người thợ sửa quần bên chợ gập gấu theo nếp cũ. Bạn thử đứng thẳng để họ ghim cho khỏi vướng chân."
+  when: 'year >= 1992 && year <= 2000 && age >= 40 && age <= 77 && polity == "prc"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Lúc mặc lại, bạn không còn phải xắn ống quần mỗi lần ra đường."
+      effects: { happiness: 2 }
+      skills: { craft: 1 }
+
+- id: hist_cn_shared_tv
+  status: draft
+  sensitive: true
+  brief: china/1975-2000
+  scene: [village, night]
+  title: "Ghế tựa trước màn hình"
+  text: "Nhà bên mang chiếc ghế dài ra sân để cả xóm xem truyền hình. Bạn nhìn thấy một khoảng trống ở đầu ghế."
+  when: 'year >= 1983 && year <= 2000 && age >= 9 && age <= 18 && polity == "prc"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một người nhích sang bên khi bạn tới. Đến đoạn hay, cả hàng ghế nghiêng về phía trước."
+      effects: { happiness: 3, relations: 2 }
+
+- id: hist_cn_old_channel
+  status: draft
+  brief: china/1975-2000
+  scene: [hearth, night]
+  title: "Núm xoay bắt sóng"
+  text: "Hình trên màn hình cứ trôi lên. Người nhà thử xoay núm, rồi gọi bạn ra xem giúp."
+  when: 'year >= 1985 && year <= 2000 && age >= 54 && age <= 88 && polity == "prc"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ tay thật lâu ở chỗ tín hiệu vừa rõ. Khi chương trình hết, mọi người mới chợt nhớ chưa dọn mâm."
+      effects: { happiness: 3 }
+      skills: { craft: 1 }
+
+- id: hist_cn_flood_bundle
+  status: draft
+  brief: china/1975-2000
+  scene: [flood, rain]
+  title: "Gói giấy trên gác"
+  text: "Nước lũ dâng ở khu ven sông Trường Giang. Nhà bên nhờ bạn mang gói giấy tờ lên chỗ cao khi họ dắt người nhà đi trước."
+  when: 'year == 1998 && age >= 18 && age <= 68 && polity == "prc"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Cầm cả hai gói lên gác"
+      outcomes:
+        - weight: 1
+          text: "Gói giấy đến nơi còn khô. Nhà bên giúp bạn tìm lại rổ đồ trôi mắc dưới lan can."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đòi tiền mới chịu quay lại lấy đồ"
+      outcomes:
+        - weight: 1
+          text: "Họ trả tiền và bạn kịp lấy gói trước khi nước lên tới bậc cửa."
+          effects: { wealth: 4, relations: -1 }
+
+- id: hist_cn_flood_mark
+  status: draft
+  sensitive: true
+  brief: china/1975-2000
+  scene: [village, day]
+  title: "Vệt nước trên tường"
+  text: "Nước đã rút, để một đường bùn ngang tường. Người nhà bảo bạn khoan quét mất dấu ấy."
+  when: 'year >= 1998 && year <= 2000 && age >= 10 && age <= 30 && polity == "prc"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn dùng bút đánh một dấu nhỏ cạnh đường bùn. Chiếc bàn từ đó được kê chỗ khác."
+      effects: { knowledge: 2, happiness: -1 }
+
+- id: hist_cn_calendar_patch
+  status: draft
+  sensitive: true
+  brief: china/1975-2000
+  scene: [hearth, day]
+  title: "Một ô trống trên tờ lịch"
+  text: "Người nhà xé tờ lịch tháng trước. Bạn xin mảnh còn lại để dán hình vừa cắt từ vỏ hộp."
+  when: 'year >= 1977 && year <= 2000 && age >= 5 && age <= 12 && polity == "prc"'
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hình vừa khít ô trống. Cuối tháng, người nhà cất cả tờ lịch cùng những bức vẽ khác của bạn."
+      effects: { happiness: 2 }
+      skills: { craft: 1 }
+
+- id: hist_cn_shift_pin
+  status: draft
+  sensitive: true
+  brief: china/1975-2000
+  scene: [city, desk]
+  title: "Ghim gỗ trên bảng ca"
+  text: "Bảng đổi ca của xưởng dùng ghim để đánh dấu người còn nợ lượt. Tên bạn vừa bị ghim nhầm."
+  when: 'year >= 1981 && year <= 2000 && age >= 16 && age <= 42 && polity == "prc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Mời người cùng ca đối chiếu giờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ được buổi nghỉ. Người kia phát hiện tên mình cũng bị ghi nhầm một lượt."
+          effects: { relations: 3 }
+          skills: { persuasion: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đẩy ghim sang tên người không có mặt"
+      outcomes:
+        - weight: 1
+          text: "Bạn được về đúng giờ. Người trở lại phải hỏi cả phòng xem ai đã đổi ghim."
+          effects: { happiness: 3, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_cn_market_routes
+  status: draft
+  brief: china/1975-2000
+  scene: [market, day]
+  title: "Mảnh giấy vẽ chỗ họp chợ"
+  text: "Chợ chuyển sang bãi gần đường lớn. Người bán quen tìm bạn hỏi lối đi khỏi phải vòng qua kho."
+  when: 'year >= 1980 && year <= 2000 && age >= 38 && age <= 87 && polity == "prc"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Vẽ lối cho họ rồi ghim lên cột"
+      outcomes:
+        - weight: 1
+          text: "Mấy người cùng nhìn theo hình và ra đúng chợ. Người bán chừa cho bạn một chỗ nghỉ dưới mái."
+          effects: { relations: 3 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+    - id: second
+      label: "Giữ hình để bán riêng từng bản"
+      outcomes:
+        - weight: 1
+          text: "Khách đường xa trả tiền để tìm đúng chợ. Bạn chép thêm một bản ngay ở quán nước."
+          effects: { wealth: 3 }
+          skills: { commerce: 1 }
+
+# 2000-2025
+
+- id: hist_cn_export_label
+  status: draft
+  brief: china/2000-2025
+  scene: [city, ledger]
+  title: "Nhãn thùng bị dán ngược"
+  text: "Đơn hàng đi cảng có hai cỡ thùng giống nhau. Người cùng kho phát hiện nhãn của một dãy bị dán ngược."
+  when: 'year >= 2002 && year <= 2018 && age >= 19 && age <= 56 && polity == "prc"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Gọi cả ca ở lại so từng kiện"
+      outcomes:
+        - weight: 1
+          text: "Xe chờ thêm một chuyến. Người mua nhận đúng hàng và đặt tiếp lô sau."
+          effects: { relations: 3 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đẩy lô hàng đi để lấy thưởng đủ chuyến"
+      outcomes:
+        - weight: 4
+          text: "Xe rời kho đúng giờ và bạn lĩnh thưởng. Người kiểm nhận gọi về vào ngày hôm sau."
+          effects: { wealth: 4, heat: 2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Xe bị gọi về kho. Cuối ca bạn phải bù tiền vì người chuyển hàng đã tính thêm chuyến."
+          effects: { wealth: -2, heat: 3 }
+
+- id: hist_cn_export_edge
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [city, desk]
+  title: "Mép áo mẫu"
+  text: "Tấm áo mẫu đi cùng đơn hàng có một hàng chỉ khác hẳn hàng bạn được học ở nhà."
+  when: 'year >= 2002 && year <= 2014 && age >= 16 && age <= 34 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một người ở bàn bên may thử cho bạn xem. Đến lần thứ ba, đường chỉ của bạn cũng thẳng qua góc vải."
+      effects: { knowledge: 1 }
+      skills: { craft: 2 }
+
+- id: hist_cn_sars_window
+  status: draft
+  brief: china/2000-2025
+  scene: [city, day]
+  title: "Ô cửa nhận lời nhắn"
+  text: "Trong đợt dịch hô hấp, một người trong tòa nhà nhờ bạn báo với cửa hàng rằng họ chưa thể ra ngoài."
+  when: 'year == 2003 && age >= 20 && age <= 63 && polity == "prc"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Đưa lời nhắn và mua giúp bữa tối"
+      outcomes:
+        - weight: 1
+          text: "Cửa hàng gói riêng một phần. Bạn đặt nó trước cửa rồi mới gọi họ ra lấy."
+          effects: { relations: 4, wealth: -1 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nói cửa hàng đã tăng giá để thu thêm"
+      outcomes:
+        - weight: 1
+          text: "Họ gửi tiền để khỏi phải ra phố. Bạn giữ phần chênh khi đi lấy hàng."
+          effects: { wealth: 3, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_cn_sars_gate
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [city, fog]
+  title: "Lời hẹn bên kia cổng"
+  text: "Cổng khu nhà có người trực trong đợt dịch. Người bạn hẹn chơi đứng phía bên kia, ở xa hơn mọi hôm."
+  when: 'year == 2003 && age >= 9 && age <= 17 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hai người ra hiệu cho nhau rồi hẹn lại. Bạn vẫn nghe tiếng gọi từ cuối ngõ khi quay vào."
+      effects: { happiness: -1, relations: 2 }
+
+- id: hist_cn_sichuan_tent
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [village, hearth]
+  title: "Dây phơi cạnh lều"
+  text: "Sau động đất ở Tứ Xuyên, mấy nhà ở khu trú tạm dùng chung sân. Một nhà hỏi có thể buộc chung dây phơi không."
+  when: 'year >= 2008 && year <= 2009 && age >= 17 && age <= 60 && polity == "prc"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Căng thêm một đoạn dây cho nhà bên"
+      outcomes:
+        - weight: 1
+          text: "Hai nhà có chỗ phơi riêng. Hôm mưa, họ chạy sang thu cả áo giúp bạn."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ sân cho người trả tiền trước"
+      outcomes:
+        - weight: 1
+          text: "Người đặt chỗ trả ngay. Nhà hỏi ban đầu phải đem quần áo sang dãy lều khác."
+          effects: { wealth: 3, relations: -1 }
+
+- id: hist_cn_sichuan_album
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [village, day]
+  title: "Bìa cuốn ảnh cong"
+  text: "Khi dọn đồ sau trận động đất, người nhà tìm được cuốn ảnh bị ẩm và nhờ bạn hong từng tấm."
+  when: 'year >= 2008 && year <= 2012 && age >= 8 && age <= 17 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhận ra một người chỉ từng nghe kể. Bức ảnh được giữ lại dù đã mất một góc."
+      effects: { relations: 3, happiness: 1 }
+
+- id: hist_cn_rail_wait
+  status: draft
+  brief: china/2000-2025
+  scene: [city, ledger]
+  title: "Ghế ngoài cửa soát vé"
+  text: "Một người đi tàu cao tốc lần đầu hỏi bạn đọc giúp vé. Hai chuyến hiện trên bảng chỉ cách nhau vài phút."
+  when: 'year >= 2009 && year <= 2025 && age >= 19 && age <= 61 && polity == "prc"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ đúng cửa và dẫn họ tới bảng"
+      outcomes:
+        - weight: 1
+          text: "Hai người ra sân ga vừa lúc mở cửa. Họ giữ chỗ trên giá hành lý để bạn đặt túi."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Tính phí chỉ sang lối vào gần"
+      outcomes:
+        - weight: 1
+          text: "Họ trả để khỏi chạy qua sảnh. Bạn kiếm thêm tiền mà vẫn kịp tàu của mình."
+          effects: { wealth: 3 }
+          skills: { persuasion: 1 }
+
+- id: hist_cn_rail_bridge
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [city, day]
+  title: "Bóng cầu chạy qua kính"
+  text: "Bạn theo người nhà đi tàu về quê. Từng bóng trụ cầu lướt qua mặt kính nhanh tới mức không đếm được."
+  when: 'year >= 2008 && year <= 2025 && age >= 10 && age <= 19 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Xuống ga, bạn nhận ra người đón mình từ xa hơn mọi lần đi xe khách."
+      effects: { happiness: 3, relations: 2 }
+
+- id: hist_cn_parcel_mix
+  status: draft
+  brief: china/2000-2025
+  scene: [city, ledger]
+  title: "Hai gói trùng số cửa"
+  text: "Người giao hàng để lại hai gói cùng số cửa nhưng khác tòa. Một địa chỉ in nhỏ dưới mép băng dính."
+  when: 'year >= 2012 && year <= 2025 && age >= 20 && age <= 60 && polity == "prc"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Nhắn lại và giữ gói chờ người sang lấy"
+      outcomes:
+        - weight: 1
+          text: "Người giao quay lại ngay trên đường về. Họ nhớ gọi trước ở lần giao tiếp theo."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Đem bán gói giao nhầm"
+      outcomes:
+        - weight: 4
+          text: "Bạn đổi được món ấy lấy tiền. Người ở tòa kia nhắn tới hỏi khi đơn hiện đã giao."
+          effects: { wealth: 5, heat: 2 }
+          deeds: [theft]
+        - weight: 1
+          bad: true
+          text: "Người mua trả lại gói vì nhãn còn nguyên. Bạn phải hoàn tiền trước khi người giao tìm tới."
+          effects: { wealth: -2, heat: 4 }
+
+- id: hist_cn_market_scan
+  status: draft
+  brief: china/2000-2025
+  scene: [market, market_stall]
+  title: "Tấm mã đặt cạnh rổ"
+  text: "Người mua đọc nhầm số tiền trên điện thoại khi trả ở sạp. Bạn thấy họ đã gửi thừa."
+  when: 'year >= 2015 && year <= 2025 && age >= 19 && age <= 54 && polity == "prc"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ họ xem lại rồi trả phần thừa"
+      outcomes:
+        - weight: 1
+          text: "Họ quay lại suốt mấy phiên sau. Đến lượt bạn ra ngoài, họ trông giúp giỏ hàng."
+          effects: { relations: 3 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+    - id: second
+      label: "Coi số dư là tiền bán hàng"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ được phần thừa. Người mua đã sang một quầy khác và chưa mở lại điện thoại."
+          effects: { wealth: 4 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_cn_door_stool
+  status: draft
+  brief: china/2000-2025
+  scene: [city, day]
+  title: "Ghế đẩu để ngoài hành lang"
+  text: "Người trong tòa nhà để một chiếc ghế ngoài cửa cho ai chờ lấy đồ. Bạn đã nhiều lần đi ngang mà chưa ngồi."
+  when: 'year >= 2013 && year <= 2025 && age >= 45 && age <= 85 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hôm nay có người đặt hai chiếc cạnh nhau. Bạn ngồi xuống và biết thêm tên một người cùng tầng."
+      effects: { relations: 3, happiness: 1 }
+
+- id: hist_cn_presold_keys
+  status: draft
+  brief: china/2000-2025
+  scene: [city, ledger]
+  title: "Chìa khóa chưa có ngày giao"
+  text: "Căn hộ đã trả trước một phần mà ngày giao nhà lại lùi. Một người mua cùng tầng muốn góp tiền xem lại hồ sơ."
+  when: 'year >= 2021 && year <= 2025 && age >= 24 && age <= 65 && polity == "prc"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Góp công đọc hồ sơ với họ"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm tìm được một chỗ cần hỏi rõ. Bạn giữ một bản và biết thêm người để cùng theo dõi."
+          effects: { knowledge: 2, relations: 2 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+    - id: second
+      label: "Chuyển suất mua mà giấu giấy báo chậm"
+      outcomes:
+        - weight: 4
+          text: "Người mua mới trả phần chênh trong buổi gặp. Thư báo chậm vẫn nằm dưới đáy cặp của bạn."
+          effects: { wealth: 5, heat: 2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Người mua đã hỏi một nhà cùng tầng. Họ rút tiền lại và đòi bạn trả chi phí buổi gặp."
+          effects: { wealth: -3, heat: 3 }
+
+- id: hist_cn_grocery_drop
+  status: draft
+  brief: china/2000-2025
+  scene: [city, hearth]
+  title: "Túi rau ngoài cửa"
+  text: "Trong đợt hạn chế đi lại vì dịch, bạn nhận chung mấy túi rau cho một tầng. Một túi rau xanh hơn hẳn những túi khác."
+  when: 'year >= 2020 && year <= 2022 && age >= 18 && age <= 62 && polity == "prc"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Chia theo danh sách đã chốt"
+      outcomes:
+        - weight: 1
+          text: "Mọi người tìm được đúng túi của mình. Lần sau có người nhận việc thay để bạn nghỉ một buổi."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đổi túi ngon nhất về phần mình"
+      outcomes:
+        - weight: 1
+          text: "Bữa tối nhà bạn có rau tươi. Tin nhắn về túi nhận nhầm đến khi bạn đang dọn mâm."
+          effects: { health: 2, relations: -1 }
+
+- id: hist_cn_folded_note
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [city, desk]
+  title: "Tờ giấy dưới khe cửa"
+  text: "Một người bạn cùng tầng dùng tờ giấy gấp để rủ bạn chơi đố chữ khi mọi người ít ra ngoài."
+  when: 'year >= 2020 && year <= 2022 && age >= 8 && age <= 16 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đẩy lời giải sang rồi nghe bên kia gõ hai cái. Trò chơi kéo dài hết buổi chiều."
+      effects: { happiness: 3 }
+      skills: { scholarship: 1 }
+
+- id: hist_cn_market_routing
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [market, day]
+  title: "Hai đầu ngõ cùng tên"
+  text: "Đi lấy hàng phụ người quen, bạn phát hiện hai đầu ngõ có tên giống nhau trên bản đồ điện thoại."
+  when: 'year >= 2016 && year <= 2025 && age >= 16 && age <= 38 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một người bán ở đầu ngõ kia chỉ cho bạn cách nhận ra lối đúng. Lần sau bạn đến trước cả người gửi."
+      effects: { knowledge: 2 }
+      skills: { commerce: 1 }
+
+- id: hist_cn_rough_count
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [city, desk]
+  title: "Cửa sổ thứ mười"
+  text: "Bạn đếm các ô cửa sáng từ chỗ đứng ở sân. Người nhà đố bạn tìm ô cửa nhà mình mà không nhìn số tầng."
+  when: 'year >= 2000 && year <= 2025 && age >= 5 && age <= 12 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chỉ nhầm một tầng rồi nhận ra miếng giấy dán ở ô bên cạnh. Tối hôm sau bạn còn nhớ đúng chỗ."
+      effects: { knowledge: 2, happiness: 2 }
+
+- id: hist_cn_port_bicycle
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [city, day]
+  title: "Vạch phấn dưới bánh xe"
+  text: "Ở bãi xe cạnh kho hàng, một người mới làm ca tối chưa biết dãy nào được giữ qua đêm."
+  when: 'year >= 2000 && year <= 2025 && age >= 16 && age <= 44 && polity == "prc"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ họ dãy còn chỗ rồi dắt xe sang"
+      outcomes:
+        - weight: 1
+          text: "Họ khỏi quay lại dời xe giữa ca. Hôm chiếc xe bạn xẹp lốp, họ cho bạn đi nhờ ra bến."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán cho họ chỗ đã có người đặt"
+      outcomes:
+        - weight: 1
+          text: "Họ trả tiền để đỡ lo mất chỗ. Bạn đi khỏi bãi trước lúc ca tối bắt đầu."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_cn_apartment_mend
+  status: draft
+  brief: china/2000-2025
+  scene: [city, hearth]
+  title: "Tấm rèm vướng khung"
+  text: "Người ở căn hộ bên đem sang một tấm rèm kéo không qua được góc cửa. Họ hỏi bạn có thể nhìn giúp mép vải."
+  when: 'year >= 2000 && year <= 2025 && age >= 41 && age <= 88 && polity == "prc"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Gập cho vừa rồi chỉ họ cách treo"
+      outcomes:
+        - weight: 1
+          text: "Hai người kéo được rèm hết khung. Hôm sau họ đem sang mấy chiếc móc còn dư."
+          effects: { relations: 3 }
+          skills: { craft: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Tính tiền thay cả thanh dù chỉ cần sửa mép"
+      outcomes:
+        - weight: 1
+          text: "Họ trả tiền cho bạn lo trọn việc. Bạn dùng lại thanh cũ và giữ khoản đã tính."
+          effects: { wealth: 4, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+# 2025-2075
+
+- id: hist_cn_stair_rail
+  status: draft
+  brief: china/2025-2075
+  scene: [city, day]
+  title: "Đoạn tay vịn còn lỏng"
+  text: "Cả tầng góp vật liệu sửa đoạn tay vịn trên cầu thang. Có người vừa gửi tiền, nhờ bạn giữ hóa đơn."
+  when: 'year >= 2025 && year <= 2075 && age >= 22 && age <= 60 && polity == "prc"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ kiểm từng khoản"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm được một món tính nhầm và còn đủ tiền thay đoạn cuối."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Khai thêm tiền thay một đoạn còn tốt"
+      outcomes:
+        - weight: 4
+          text: "Bạn dùng phần chênh mua đồ sửa cửa nhà mình. Hóa đơn chung chỉ ghi tổng."
+          effects: { wealth: 5, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Một người giữ bản sao hóa đơn mang tới. Bạn phải góp thêm cho phần tay vịn chưa sửa."
+          effects: { wealth: -2, heat: 3 }
+
+- id: hist_cn_threshold_visit
+  status: draft
+  brief: china/2025-2075
+  scene: [city, hearth]
+  title: "Chiếc ghế quay ra hành lang"
+  text: "Người nhà thay đôi dép rồi quay lại hỏi bạn có muốn ngồi ngoài cửa một lúc không."
+  when: 'year >= 2025 && year <= 2075 && age >= 49 && age <= 90 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hai người kê hai ghế sát tường để người khác đi qua. Một người hàng xóm đứng lại nói chuyện đến hết chiều."
+      effects: { happiness: 3, relations: 2 }
+
+- id: hist_cn_ramp_cabinet
+  status: draft
+  brief: china/2025-2075
+  scene: [city, day]
+  title: "Lối qua mép tủ"
+  text: "Một chiếc tủ gửi tạm choán mất lối dốc ở sân. Người dùng xe lăn hỏi bạn có thể phụ dời tủ không."
+  when: 'year >= 2025 && year <= 2075 && age >= 24 && age <= 58 && polity == "prc"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Rủ chủ tủ cùng dời sát tường"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm được một góc vừa khít. Hôm sau lối dốc vẫn thông."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đòi chủ tủ trả tiền mới dời"
+      outcomes:
+        - weight: 1
+          text: "Họ trả để khỏi phải ôm tủ một mình. Bạn bỏ túi tiền rồi cùng họ nhích kệ qua."
+          effects: { wealth: 4 }
+          skills: { persuasion: 1 }
+
+- id: hist_cn_station_glasses
+  status: draft
+  sensitive: true
+  brief: china/2025-2075
+  scene: [city, ledger]
+  title: "Kính bỏ quên trên ghế ga"
+  text: "Trên ghế sát bảng chỉ đường có một hộp kính. Bạn thấy một người ngồi ở đó vừa đi sang sân ga bên."
+  when: 'year >= 2025 && year <= 2075 && age >= 13 && age <= 28 && polity == "prc"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Mang hộp tới quầy đồ thất lạc"
+      outcomes:
+        - weight: 1
+          text: "Người trực nhận ra món đồ qua lời báo mất. Bạn quay lại vừa đủ giờ lên tàu."
+          effects: { relations: 2, renown: 1 }
+          deeds: [service]
+    - id: second
+      label: "Giữ chiếc hộp còn tốt"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất hộp vào túi để đựng kính của mình. Tàu đến trước khi có người quay lại."
+          effects: { wealth: 2 }
+          deeds: [theft]
+
+- id: hist_cn_station_echo
+  status: draft
+  sensitive: true
+  brief: china/2025-2075
+  scene: [city, day]
+  title: "Tiếng bước dưới ga"
+  text: "Bạn đi cùng người nhà qua một hành lang dưới ga. Chỗ đường quặt làm tiếng bước chân vang lên hai lần."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 17 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hai người thử đi chậm lại để nghe. Qua khúc quặt, tiếng vang bỗng tắt."
+      effects: { happiness: 2, relations: 1 }
+
+- id: hist_cn_reunion_table
+  status: draft
+  brief: china/2025-2075
+  scene: [hearth, night]
+  title: "Chỗ bàn sát cửa"
+  text: "Tối cuối năm, một người nhà về trễ báo sắp đến. Mâm vẫn còn một chỗ nhưng thức ăn đã nguội."
+  when: 'year >= 2025 && year <= 2075 && age >= 28 && age <= 69 && polity == "prc"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Chừa phần rồi hâm lại khi họ tới"
+      outcomes:
+        - weight: 1
+          text: "Họ đặt túi xuống và ăn nóng cùng những người còn ngồi chờ."
+          effects: { relations: 4, happiness: 2 }
+          deeds: [service]
+    - id: second
+      label: "Giữ riêng món có người nhờ để phần"
+      outcomes:
+        - weight: 1
+          text: "Bạn có thêm phần đem về. Người về muộn chọn món khác và thôi hỏi lại."
+          effects: { happiness: 3, relations: -1 }
+
+- id: hist_cn_lantern_wire
+  status: draft
+  sensitive: true
+  brief: china/2025-2075
+  scene: [city, night]
+  title: "Bóng nan trên tờ giấy"
+  text: "Ở buổi làm đèn rằm đầu năm, bạn giữ một khung đèn trong khi người cạnh bàn áp giấy lên."
+  when: 'year >= 2025 && year <= 2075 && age >= 9 && age <= 17 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Khi đèn sáng, bóng những chiếc nan hiện rõ. Bạn nhận ra chỗ tay mình giữ lúc nãy."
+      effects: { happiness: 3 }
+      skills: { craft: 1 }
+
+- id: hist_cn_paper_pair
+  status: draft
+  brief: china/2025-2075
+  scene: [desk, spring]
+  title: "Hai tờ giấy đỏ"
+  text: "Người nhà nhờ bạn giúp canh hai tờ giấy đỏ hai bên cửa ngày Tết. Một tờ dài hơn tờ kia."
+  when: 'year >= 2025 && year <= 2075 && age >= 47 && age <= 90 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lấy mép trên làm chuẩn. Đến tối, người về nhà đứng dưới cửa đọc cả hai hàng chữ."
+      effects: { happiness: 2, relations: 2 }
+
+- id: hist_cn_stall_storage
+  status: draft
+  brief: china/2025-2075
+  scene: [market, market_stall]
+  title: "Góc kho sau quầy"
+  text: "Hai sạp cùng muốn để hàng ở góc kho khô nhất. Người giữ chìa khóa nhờ bạn dàn xếp."
+  when: 'year >= 2025 && year <= 2075 && age >= 18 && age <= 58 && polity == "prc"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Chia góc kho theo kích thước sọt"
+      outcomes:
+        - weight: 1
+          text: "Mỗi sạp có chỗ mang hàng về cuối buổi. Mùa sau họ vẫn giữ cách xếp ấy."
+          effects: { relations: 4 }
+          skills: { commerce: 1 }
+          deeds: [service]
+    - id: second
+      label: "Để riêng góc cho sạp trả tiền"
+      outcomes:
+        - weight: 1
+          text: "Họ chuyển hàng vào trước giờ đóng cửa. Bạn nhận tiền qua tay người giữ chìa."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [bribery]
+
+- id: hist_cn_market_apron
+  status: draft
+  sensitive: true
+  brief: china/2025-2075
+  scene: [market, day]
+  title: "Tạp dề mượn một buổi"
+  text: "Người bán quen nhờ bạn trông sạp trong lúc đi nhận hàng. Họ để lại chiếc tạp dề có túi sâu."
+  when: 'year >= 2025 && year <= 2075 && age >= 16 && age <= 38 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Khi trả tạp dề, bạn lôi ra đủ tiền lẻ của buổi sáng. Lần sau họ hỏi bạn có muốn phụ thêm."
+      effects: { wealth: 2 }
+      skills: { commerce: 2 }
+      deeds: [trade]
+
+- id: hist_cn_courtyard_tools
+  status: draft
+  brief: china/2025-2075
+  scene: [city, ledger]
+  title: "Giá treo dụng cụ chung"
+  text: "Sau buổi sửa đồ trong sân, một món đồ mượn chưa có người trả. Người ghi sổ hỏi bạn có nhớ ai cầm nó cuối cùng không."
+  when: 'year >= 2025 && year <= 2075 && age >= 25 && age <= 67 && polity == "prc"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Hỏi người mượn trước khi ghi tên"
+      outcomes:
+        - weight: 1
+          text: "Họ tìm thấy món đồ trong túi mang về. Bạn tránh được một lời trách nhầm."
+          effects: { relations: 4 }
+          skills: { persuasion: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đổ cho người đã rời buổi sửa"
+      outcomes:
+        - weight: 1
+          text: "Người giữ sổ bỏ qua chữ ký của bạn. Bạn giữ được món đồ thêm một thời gian."
+          effects: { wealth: 3, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_cn_courtyard_shadow
+  status: draft
+  brief: china/2025-2075
+  scene: [city, day]
+  title: "Vệt nắng đổi chỗ"
+  text: "Bạn ngồi ở sân chung từ lúc vệt nắng còn dưới bồn cây. Có người em họ đến tìm, mang theo hai cốc nước."
+  when: 'year >= 2025 && year <= 2075 && age >= 53 && age <= 94 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Họ chuyển ghế của cả hai theo vệt nắng. Câu chuyện kéo dài cho tới khi sân vào bóng râm."
+      effects: { happiness: 3, relations: 2 }
+
+- id: hist_cn_seal_sample
+  status: draft
+  brief: china/2025-2075
+  scene: [desk, ledger]
+  title: "Nét ngược trên mặt dấu"
+  text: "Bạn làm thử một con dấu ở lớp học. Một người muốn mua bản in, tưởng đó là mẫu của người dạy."
+  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 56 && polity == "prc"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Nói rõ mình vừa học khắc"
+      outcomes:
+        - weight: 1
+          text: "Họ vẫn lấy bản in với giá vừa phải và xin xem thêm khi bạn quen tay."
+          effects: { wealth: 2 }
+          skills: { craft: 2 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận đó là bản của người dạy"
+      outcomes:
+        - weight: 4
+          text: "Họ trả giá cao cho bản in thử. Bạn còn giữ được mặt dấu để in thêm."
+          effects: { wealth: 5, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Khách đem bản in đi hỏi người dạy. Bạn trả tiền và mất chỗ bày ở buổi sau."
+          effects: { wealth: -2, renown: -2 }
+
+- id: hist_cn_ink_stone
+  status: draft
+  sensitive: true
+  brief: china/2025-2075
+  scene: [desk, day]
+  title: "Giọt mực bên thành nghiên"
+  text: "Một người lớn cho bạn mài mực rồi chỉ cách đưa bút qua chỗ giấy nhăn."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 18 && polity == "prc"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn viết chậm hơn bình thường. Tờ giấy bị nhăn lại là tờ có nét bạn ưng nhất."
+      effects: { happiness: 2 }
+      skills: { scholarship: 1 }
+
+- id: hist_cn_missing_stroke
+  status: draft
+  brief: china/2025-2075
+  scene: [desk, night]
+  title: "Nét thiếu ở hàng dưới"
+  text: "Người thân đem tấm chữ viết tay tới hỏi vì sao hàng cuối đọc lên nghe vấp. Ở mép giấy còn chỗ sửa."
+  when: 'year >= 2025 && year <= 2075 && age >= 19 && age <= 47 && polity == "prc"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Ngồi so từng chữ cùng họ"
+      outcomes:
+        - weight: 1
+          text: "Hai người thấy nét bị sót và điền vào. Họ tự viết lại cả hàng lần cuối."
+          effects: { knowledge: 2, relations: 3 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+    - id: second
+      label: "Chê hỏng cả tấm để bán một bản khác"
+      outcomes:
+        - weight: 1
+          text: "Họ mua bản bạn để sẵn. Tấm cũ được cuộn lại và mang về nguyên vẹn."
+          effects: { wealth: 4 }
+          skills: { persuasion: 1 }
+          deeds: [trade]
