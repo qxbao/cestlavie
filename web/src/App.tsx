@@ -413,15 +413,17 @@ function SoulList({ api, busy, onResume, onStart, onChronicle }: {
   api: Api; busy: boolean; onResume: (id: string) => void; onStart: () => void; onChronicle: () => void;
 }) {
   const souls = useQuery({ queryKey: ["souls"], queryFn: () => api.listSouls({}), retry: false });
-  const running = (souls.data?.souls ?? []).filter((s) => s.status === "running");
+  const all = souls.data?.souls ?? [];
+  const numbers = new Map(all.map((s, i) => [s.lifeId, i + 1])); // creation order: the same number in the Chronicle
+  const running = all.filter((s) => s.status === "running");
   return (
     <section aria-label={vi.cycle.soulsTitle} className="mt-8 space-y-3 text-left">
       {running.length > 0 && <h2 className="font-semibold">{vi.cycle.soulsTitle}</h2>}
       <ul className="space-y-2">
-        {running.map((s, i) => (
+        {running.map((s) => (
           <li key={s.lifeId} className="flex flex-wrap items-center justify-between gap-2 rounded border border-stone-700 bg-stone-900 p-3 text-stone-100">
             <span className="text-sm">
-              <span className="font-medium">{vi.cycle.soul} {i + 1}</span>{" "}
+              <span className="font-medium">{vi.cycle.soul} {numbers.get(s.lifeId)}</span>{" "}
               <span className="text-stone-400">
                 {s.livesLived} {vi.cycle.lives} · {vi.cycle.born} {s.birthYear}
                 {s.territoryName ? ` · ${s.territoryName}` : ""}
@@ -562,6 +564,7 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
           {inAfterlife
             ? `${life.realm?.name ?? ""} · ${vi.afterlife.yearInRealm} ${year}`
             : `${year} · ${age} tuổi`}
+          {life.kalpa > 1 ? ` · ${vi.cycle.kalpa} ${life.kalpa}` : ""}
         </span>
       </header>
       <Stage picture={stagePicture} line={stageLine} turn={now?.year} still={run.speed >= 8} />

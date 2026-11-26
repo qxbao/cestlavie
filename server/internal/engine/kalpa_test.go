@@ -1,0 +1,221 @@
+package engine_test
+
+import (
+	"os"
+	"path/filepath"
+	"reflect"
+	"slices"
+	"strings"
+	"testing"
+
+	"cestlavie/server/content"
+	"cestlavie/server/internal/engine"
+)
+
+// futureSandbox loads the shipped content with the World Line scenarios and their cards swapped for the ones given.
+// Without keepEvents every Life event but the Anomalies of anomalies.yml is dropped, so an Anomaly is easy to meet.
+func futureSandbox(t *testing.T, scenarios, cards string, keepEvents bool) *content.Bundle {
+	t.Helper()
+	dir := t.TempDir()
+	if err := os.CopyFS(dir, os.DirFS("../../../content")); err != nil {
+		t.Fatal(err)
+	}
+	drop, _ := filepath.Glob(filepath.Join(dir, "events", "future_*.yml"))
+	if !keepEvents {
+		all, _ := filepath.Glob(filepath.Join(dir, "events", "*.yml"))
+		for _, p := range all {
+			if filepath.Base(p) != "anomalies.yml" {
+				drop = append(drop, p)
+			}
+		}
+	}
+	for _, p := range drop {
+		if err := os.Remove(p); err != nil && !os.IsNotExist(err) {
+			t.Fatal(err)
+		}
+	}
+	if err := os.WriteFile(filepath.Join(dir, "future", "scenarios.yml"), []byte(scenarios), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if cards != "" {
+		if err := os.WriteFile(filepath.Join(dir, "events", "future_test.yml"), []byte(cards), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	b, err := content.Load(os.DirFS(dir))
+	if err != nil {
+		t.Fatalf("sandbox content must be valid: %v", err)
+	}
+	return b
+}
+
+// live plays a Life to its death, taking the first option of every card, and returns the years it saw.
+func live(t *testing.T, l *engine.Life) []engine.Year {
+	t.Helper()
+	var years []engine.Year
+	for l.Status() != engine.Dead {
+		years = append(years, l.Advance()...)
+		if p := l.Pending(); p != nil {
+			if _, err := l.Choose(p.Choices[0].ID); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	return years
+}
+
+// Every Life of a Soul in one Kalpa sees the same World Line; other Souls and other Kalpas draw their own.
+func TestWorldLineIsFixedPerSoulAndKalpa(t *testing.T) {
+	c := loadSample(t)
+	distinct := map[string]bool{}
+	var turned bool
+	for soul := uint64(1); soul <= 40; soul++ {
+		line := func(life uint64, kalpa int) string {
+			l, err := engine.StartWith(c, 1000+life, engine.Birth{Year: 1950, Territory: "usa"}, engine.Mods{Kalpa: kalpa, WorldSeed: soul})
+			if err != nil {
+				t.Fatal(err)
+			}
+			return strings.Join(l.WorldLine(), ",")
+		}
+		if a, b := line(1, 1), line(2, 1); a != b {
+			t.Fatalf("two Lives of Soul %d in one Kalpa must see one World Line: %q vs %q", soul, a, b)
+		}
+		distinct[line(1, 1)] = true
+		turned = turned || line(1, 1) != line(1, 2)
+	}
+	if len(distinct) < 10 || !turned {
+		t.Fatalf("Souls and Kalpas must draw different futures: %d distinct lines, a Kalpa changed one: %v", len(distinct), turned)
+	}
+}
+
+const stormScenario = `scenarios:
+  - id: test_storm
+    name: Bão thử
+    text: Một kịch bản thử nghiệm.
+    probability: 1
+    years: [2030, 2040]
+    territories: [usa]
+    modifiers: { mortality: MORTALITY }
+`
+
+const stormCard = `- id: test_storm_card
+  status: draft
+  title: Thẻ bão thử
+  text: Gió nổi lên.
+  scenario: test_storm
+  weight: 1000
+  outcomes:
+    - { weight: 1, text: Bạn trú mưa. }
+`
+
+// A scenario draws its own cards inside its window and Territory only, and its mortality modifier shortens the
+// Lives that cross the window.
+func TestScenarioBendsTheYearsAndBringsItsCards(t *testing.T) {
+	calm := futureSandbox(t, strings.Replace(stormScenario, "MORTALITY", "1", 1), stormCard, true)
+	deadly := futureSandbox(t, strings.Replace(stormScenario, "MORTALITY", "5", 1), stormCard, true)
+
+	var seen, outside bool
+	var ageCalm, ageDeadly int
+	const lives = 60
+	for seed := uint64(1); seed <= lives; seed++ {
+		b := engine.Birth{Year: 2000, Territory: "usa"}
+		l, err := engine.Start(calm, seed, b)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, y := range live(t, l) {
+			for _, e := range y.Entries {
+				if e.EventID == "test_storm_card" {
+					seen = true
+					outside = outside || y.Year < 2030 || y.Year > 2040
+				}
+			}
+		}
+		ageCalm += l.Age()
+		d, err := engine.Start(deadly, seed, b)
+		if err != nil {
+			t.Fatal(err)
+		}
+		live(t, d)
+		ageDeadly += d.Age()
+	}
+	if !seen || outside {
+		t.Fatalf("the scenario card must be drawn inside the window and never outside it (seen %v, outside %v)", seen, outside)
+	}
+	if ageDeadly >= ageCalm {
+		t.Fatalf("a mortality of 5 over the window must shorten Lives: mean age %d vs %d over %d Lives", ageDeadly/lives, ageCalm/lives, lives)
+	}
+	other, err := engine.Start(calm, 1, engine.Birth{Year: 2000, Territory: "india"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	live(t, other)
+	if got := other.Scenarios(); len(got) != 0 {
+		t.Fatalf("a Territory the scenario does not touch lives through none of it: %v", got)
+	}
+}
+
+// A Soul at the End of the Three Worlds crosses the Kalpa (the counter goes up, the timeline restarts, the Soul takes
+// the Kalpa-crosser Imprint) or Abides (it leaves the Cycle and is closed into the Chronicle); replay is exact.
+func TestEndOfTheThreeWorldsTurnsAKalpaOrAbides(t *testing.T) {
+	c := loadSample(t)
+	const seed = 7
+	birth := engine.Birth{Year: 2073, Territory: "usa"}
+
+	d := newDriver(t, c, seed, birth)
+	d.until(engine.StageEnd)
+	if p := d.s.Pending(); p == nil || p.EventID != engine.EndOfWorldsEvent || len(p.Choices) != 2 {
+		t.Fatalf("the End scene offers crossing and Abiding: %+v", d.s.Pending())
+	}
+	d.choose(engine.ChoiceCross)
+	for d.s.Stage() == engine.StageImprint || d.s.Stage() == engine.StageKalpa {
+		d.choose(d.s.Pending().Choices[0].ID)
+	}
+	if d.s.Kalpa() != 2 || d.s.Stage() != engine.StageLife || d.s.Life().Origin().Year != c.World.From {
+		t.Fatalf("crossing turns the Kalpa and restarts the timeline: Kalpa %d, stage %s, born %d", d.s.Kalpa(), d.s.Stage(), d.s.Life().Origin().Year)
+	}
+	if !slices.ContainsFunc(d.s.Imprints(), func(h engine.HeldImprint) bool { return h.ID == "kalpa_crosser" }) {
+		t.Fatalf("a crossing gives the Kalpa-crosser Imprint: %+v", d.s.Imprints())
+	}
+	if got, want := d.s.Life().WorldLine(), d.s.WorldLine(); !reflect.DeepEqual(got, want) {
+		t.Fatalf("the new Life lives in the Soul's new World Line: %v vs %v", got, want)
+	}
+	r, err := engine.ReplaySoul(c, seed, birth, d.log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Kalpa() != 2 || r.Life().Origin() != d.s.Life().Origin() || !reflect.DeepEqual(r.Imprints(), d.s.Imprints()) ||
+		!reflect.DeepEqual(r.Chronicle(), d.s.Chronicle()) || !reflect.DeepEqual(r.Advance(), d.s.Advance()) {
+		t.Fatal("replay must be exact across the Kalpa turn")
+	}
+
+	a := newDriver(t, c, seed, birth)
+	a.until(engine.StageEnd)
+	a.choose(engine.ChoiceAbide)
+	chron := a.s.Chronicle()
+	if a.s.Stage() != engine.StageAbiding || !a.s.Closed() || chron[len(chron)-1].Ending != engine.EndingAbiding || chron[0].Kalpa != 1 {
+		t.Fatalf("Abiding closes the Soul into the Chronicle: stage %s, %+v", a.s.Stage(), chron)
+	}
+}
+
+// A Life of a later Kalpa that keeps past-life memory can meet an Anomaly of the former Kalpa; one of the first cannot.
+func TestFormerKalpaMemoryFeedsAnomalies(t *testing.T) {
+	c := futureSandbox(t, strings.Replace(stormScenario, "MORTALITY", "1", 1), "", false)
+	met := func(kalpa int) bool {
+		for seed := uint64(1); seed <= 60; seed++ {
+			l, err := engine.StartWith(c, seed, engine.Birth{Year: 1950, Territory: "usa"}, engine.Mods{Memory: 40, Kalpa: kalpa, WorldSeed: 3})
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, y := range live(t, l) {
+				if y.Decision != nil && strings.HasPrefix(y.Decision.EventID, "anomaly_kalpa_") {
+					return true
+				}
+			}
+		}
+		return false
+	}
+	if !met(2) || met(1) {
+		t.Fatal("an Anomaly of a former Kalpa needs a Soul that crossed one")
+	}
+}

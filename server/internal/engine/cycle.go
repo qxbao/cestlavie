@@ -67,6 +67,7 @@ const (
 	EndingReborn    = "reborn"    // left through a Rebirth Gate
 	EndingDissolved = "dissolved" // Dissolution: deliberate atheism
 	EndingAbiding   = "abiding"   // Abiding: left the Cycle
+	EndingKalpa     = "kalpa"     // crossed the Kalpa at the End of the Three Worlds
 )
 
 // LifeRecord is what the Chronicle keeps of one Life of a Soul.
@@ -81,7 +82,9 @@ type LifeRecord struct {
 	Realms    []string `json:"realms"` // every Realm of the Afterlife, in order
 	Role      string   `json:"role"`   // the Afterlife Role held at the end ("" if none)
 	Rank      string   `json:"rank"`
-	Ending    string   `json:"ending"` // "" while the Soul has not left this Life's Afterlife yet
+	Ending    string   `json:"ending"`    // "" while the Soul has not left this Life's Afterlife yet
+	Kalpa     int      `json:"kalpa"`     // the Kalpa the Life was lived in
+	Scenarios []string `json:"scenarios"` // the World Line scenarios the Life lived through
 }
 
 // Chronicle returns the record of every Life the Soul has lived, the one in progress last.

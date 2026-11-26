@@ -1,0 +1,104 @@
+# yaml-language-server: $schema=../schema/scenarios.schema.json
+# Authored scenarios of 2025–2075 (phase 5b). On top of the UN WPP 2024 medium-variant baseline of the Territory–year
+# data, each Soul draws a fixed World Line from them (its seed and its Kalpa), see docs/game-design.md (World).
+# `probability` is the chance a scenario happens in a World Line; `years` is its inclusive window (after 2025, up to the
+# last timeline year); `territories` lists the Territories it touches (`all` = every one). `modifiers` bend the data of
+# the window: mortality (× the yearly death risk), gdp (× GDP per head), gini (+ inequality), unrest (+ 0–1, read by cards
+# as `unrest`). Event cards of a scenario live in events/future_*.yml (`scenario: <id>`).
+# Fiction about the future: no real living politicians or companies are named; Polities are named neutrally.
+scenarios:
+  - id: regional_war
+    name: Chiến sự vùng biên
+    text: Những cuộc xung đột vũ trang kéo dài bùng lên dọc các vùng giáp ranh của những cường quốc láng giềng, kéo theo di dân và thiếu thốn.
+    probability: 0.3
+    years: [2028, 2038]
+    territories: [china, india, russia]
+    modifiers: { mortality: 1.25, gdp: 0.9, unrest: 0.5 }
+
+  - id: great_power_standoff
+    name: Thế đối đầu giữa các cường quốc
+    text: Các cường quốc dựng hàng rào thuế quan và cấm vận lẫn nhau, thế giới chia thành những khối đóng kín, giá cả bấp bênh.
+    probability: 0.25
+    years: [2030, 2050]
+    territories: [usa, uk, china, russia]
+    modifiers: { mortality: 1.05, gdp: 0.92, unrest: 0.4 }
+
+  - id: heat_waves
+    name: Những mùa nóng chết người
+    text: Mùa hè mỗi năm một khắc nghiệt hơn. Nhiều đợt nắng nóng kéo dài khiến người già và trẻ nhỏ ngã bệnh hàng loạt.
+    probability: 0.55
+    years: [2030, 2055]
+    territories: [all]
+    modifiers: { mortality: 1.12, gdp: 0.95, unrest: 0.2 }
+
+  - id: rising_seas
+    name: Nước biển dâng nuốt đồng bằng
+    text: Biển lấn sâu vào các đồng bằng đông dân. Nước mặn tràn qua ruộng đồng, nhiều làng phải bỏ xứ ra đi.
+    probability: 0.45
+    years: [2035, 2070]
+    territories: [vietnam_north, vietnam_south_central, vietnam_south, india, china]
+    modifiers: { mortality: 1.2, gdp: 0.85, gini: 0.02, unrest: 0.3 }
+
+  - id: great_drought
+    name: Hạn lớn và nạn đói
+    text: Nhiều mùa mưa liên tiếp thất bát. Kho lương cạn dần, giá gạo và lúa mì tăng vọt, người đói kéo nhau về phía thành thị.
+    probability: 0.3
+    years: [2040, 2055]
+    territories: [india, china, russia, vietnam_north_central]
+    modifiers: { mortality: 1.4, gdp: 0.8, unrest: 0.5 }
+
+  - id: machine_upheaval
+    name: Cơn địa chấn trí tuệ nhân tạo
+    text: Máy móc biết suy luận làm thay phần lớn công việc văn phòng. Nghề cũ biến mất nhanh hơn nghề mới ra đời, người giàu càng giàu thêm.
+    probability: 0.6
+    years: [2028, 2060]
+    territories: [all]
+    modifiers: { gdp: 1.1, gini: 0.04, unrest: 0.3 }
+
+  - id: machine_abundance
+    name: Kỷ nguyên dư dả nhờ máy móc
+    text: Máy móc làm ra của cải dồi dào, các nước chia sẻ thành quả cho dân. Giờ làm việc ngắn lại, người ta có thời gian cho gia đình và cho nhau.
+    probability: 0.25
+    years: [2045, 2070]
+    territories: [all]
+    modifiers: { mortality: 0.9, gdp: 1.3, gini: -0.03 }
+
+  - id: new_pandemic
+    name: Đại dịch mới
+    text: Một chủng vi-rút lạ lan khắp các hải cảng và sân bay. Trường học đóng cửa, bệnh viện quá tải, chợ búa vắng tanh.
+    probability: 0.4
+    years: [2031, 2034]
+    territories: [all]
+    modifiers: { mortality: 1.6, gdp: 0.85, unrest: 0.3 }
+
+  - id: antibiotic_crisis
+    name: Khủng hoảng thuốc kháng sinh
+    text: Những loại thuốc từng cứu vô số người mất tác dụng. Một vết thương nhỏ, một ca mổ thường cũng có thể trở nên nguy hiểm.
+    probability: 0.3
+    years: [2045, 2060]
+    territories: [all]
+    modifiers: { mortality: 1.25, gdp: 0.95 }
+
+  - id: financial_crash
+    name: Cuộc sụp đổ tài chính
+    text: Một bong bóng nợ vỡ tung. Ngân hàng đóng cửa, nhà xưởng ngừng máy, tiền tiết kiệm cả đời bỗng chốc hóa tro.
+    probability: 0.45
+    years: [2032, 2036]
+    territories: [usa, uk, china, vietnam_north, vietnam_south]
+    modifiers: { mortality: 1.05, gdp: 0.75, gini: 0.03, unrest: 0.5 }
+
+  - id: clean_energy_boom
+    name: Cuộc chuyển dịch năng lượng sạch
+    text: Điện mặt trời và pin lưu trữ rẻ dần. Nhà máy mới mọc lên, không khí thành phố trong lành hơn và hóa đơn điện nhẹ đi.
+    probability: 0.5
+    years: [2035, 2060]
+    territories: [all]
+    modifiers: { mortality: 0.95, gdp: 1.15 }
+
+  - id: medical_breakthrough
+    name: Bước đột phá y học
+    text: Những liệu pháp mới chữa được nhiều bệnh từng vô phương. Tuổi thọ tăng lên thấy rõ, ngay cả ở những vùng nghèo.
+    probability: 0.3
+    years: [2040, 2065]
+    territories: [all]
+    modifiers: { mortality: 0.75, gdp: 1.05 }

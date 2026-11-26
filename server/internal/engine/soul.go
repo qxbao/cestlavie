@@ -20,6 +20,8 @@ const (
 	StageImprint   Stage = "imprint"   // a fourth Imprint arrived: choose one to drop
 	StageDissolved Stage = "dissolved" // deliberate atheism: the Soul is gone, the only end
 	StageAbiding   Stage = "abiding"   // Abiding on a throne: the Soul left the Cycle, the other end
+	StageEnd       Stage = "end"       // the End of the Three Worlds: cross the Kalpa or Abide
+	StageKalpa     Stage = "kalpa"     // the Kalpa has turned: a scene before the first Life of the new Kalpa
 )
 
 // Choice ids of the scenes between stages.
@@ -28,6 +30,8 @@ const (
 	ChoiceStay     = "stay"     // leave a chosen Rebirth Gate unused
 	ChoiceDrink    = "drink"    // drink the potion at the Gate: the past-life memory is wiped
 	ChoiceRefuse   = "refuse"   // refuse it: the memory is kept, at a cost
+	ChoiceCross    = "cross"    // at the End of the Three Worlds: cross the Kalpa
+	ChoiceAbide    = "abide"    // at the End of the Three Worlds: use the collapse to Abide or reach Buddhahood
 )
 
 // HeldImprint is an Imprint a Soul holds and the Lives it still lasts.
@@ -57,6 +61,7 @@ type Soul struct {
 	c        *content.Bundle
 	seed     uint64
 	lives    int // Lives started so far, the current one included
+	kalpa    int // the Kalpa the Soul lives in (1 = the first)
 	life     *Life
 	after    *Afterlife
 	stage    Stage
@@ -87,7 +92,7 @@ func StartSoul(c *content.Bundle, seed uint64, b Birth) (*Soul, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Soul{c: c, seed: seed, lives: 1, life: l, stage: StageLife}, nil
+	return &Soul{c: c, seed: seed, lives: 1, kalpa: 1, life: l, stage: StageLife}, nil
 }
 
 // ReplaySoul rebuilds a Soul from seed + first birth + action log, stopping right after the last action.
@@ -137,7 +142,7 @@ func (s *Soul) Life() *Life { return s.life }
 
 // Afterlife returns the Afterlife being played, also while its Rebirth Gate is open (nil otherwise).
 func (s *Soul) Afterlife() *Afterlife {
-	if s.stage != StageAfterlife && s.stage != StageGate && s.stage != StagePotion && s.stage != StageAbiding {
+	if s.stage != StageAfterlife && s.stage != StageGate && s.stage != StagePotion && s.stage != StageAbiding && s.stage != StageEnd && s.stage != StageKalpa {
 		return nil
 	}
 	return s.after
@@ -167,6 +172,18 @@ func (s *Soul) Arriving() string {
 
 // Memory returns the shared past-life memory the Soul carries.
 func (s *Soul) Memory() int { return s.memory }
+
+// Kalpa returns the Kalpa the Soul lives in (1 = the first).
+func (s *Soul) Kalpa() int { return s.kalpa }
+
+// WorldLine returns the ids of the scenarios of the Soul's World Line in its Kalpa.
+func (s *Soul) WorldLine() []string {
+	out := []string{}
+	for _, sc := range DrawWorldLine(s.c, s.seed, s.kalpa) {
+		out = append(out, sc.ID)
+	}
+	return out
+}
 
 // Lives returns how many Lives the Soul has started.
 func (s *Soul) Lives() int { return s.lives }
@@ -237,6 +254,14 @@ func (s *Soul) Pending() *Decision {
 		}
 		return &Decision{EventID: "judgment", Title: title, Text: s.verdict.Text, Picture: s.stagePicture(),
 			Choices: []ChoiceOption{{ID: ChoiceContinue, Label: t.JudgmentContinue}}}
+	case StageEnd:
+		e := &s.c.Afterlife.EndOfWorlds
+		return &Decision{EventID: EndOfWorldsEvent, Title: e.Title, Text: e.SceneText, Picture: s.stagePicture(),
+			Choices: []ChoiceOption{{ID: ChoiceAbide, Label: e.Abide.Label}, {ID: ChoiceCross, Label: e.Cross.Label}}}
+	case StageKalpa:
+		e := &s.c.Afterlife.EndOfWorlds
+		return &Decision{EventID: "kalpa", Title: e.Title, Text: e.Cross.Text, Picture: s.stagePicture(),
+			Choices: []ChoiceOption{{ID: ChoiceContinue, Label: t.JudgmentContinue}}}
 	case StageGate:
 		d := &Decision{EventID: "gate", Title: t.GateTitle, Text: t.GateText, Picture: s.stagePicture()}
 		for _, o := range s.gate.Options {
@@ -277,6 +302,14 @@ func (s *Soul) Choose(id string) ([]Entry, error) {
 		return s.takeGate(id)
 	case StagePotion:
 		return s.takePotion(id)
+	case StageEnd:
+		return s.leaveEnd(id)
+	case StageKalpa:
+		if id != ChoiceContinue {
+			return nil, fmt.Errorf("choice %q does not belong to the turn of the Kalpa", id)
+		}
+		s.reborn()
+		return []Entry{}, nil
 	case StageImprint:
 		return s.dropImprint(id)
 	}
@@ -313,7 +346,7 @@ func (s *Soul) endLife() {
 	s.verdict = JudgeAs(s.c, l.Territory().ID, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds())
 	s.stage = StageJudgment
 	rec := LifeRecord{No: s.lives, BirthYear: l.Origin().Year, Territory: l.Territory().ID, Faith: l.Faith(), Age: l.Age(),
-		Realm: s.verdict.Realm, Realms: []string{}}
+		Realm: s.verdict.Realm, Realms: []string{}, Kalpa: s.kalpa, Scenarios: l.Scenarios()}
 	if lg := l.Legacy(); lg != nil {
 		rec.Legacy = *lg
 	}
@@ -328,6 +361,10 @@ func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
 	if s.verdict.Dissolution {
 		s.stage = StageDissolved
 		s.closeRecord(EndingDissolved)
+		return []Entry{e}, nil
+	}
+	if s.life.endFired { // the three worlds collapsed with the Life: no Afterlife, the Soul meets the End scene
+		s.stage = StageEnd
 		return []Entry{e}, nil
 	}
 	in := afterIn{
@@ -354,6 +391,8 @@ func (s *Soul) settle() {
 	case Abiding:
 		s.stage = StageAbiding
 		s.closeRecord(EndingAbiding)
+	case AtEnd:
+		s.stage = StageEnd
 	}
 }
 
@@ -442,6 +481,13 @@ func (s *Soul) takePotion(id string) ([]Entry, error) {
 
 // takeImprints takes the waiting Imprints one by one; a fourth stops at the drop-one choice.
 func (s *Soul) takeImprints() {
+	if s.absorbImprints() {
+		s.reborn()
+	}
+}
+
+// absorbImprints takes the incoming Imprints; it reports false when a fourth one waits for the drop-one choice.
+func (s *Soul) absorbImprints() bool {
 	for len(s.incoming) > 0 {
 		id := s.incoming[0]
 		im := s.c.Afterlife.Imprint(id)
@@ -451,11 +497,11 @@ func (s *Soul) takeImprints() {
 			s.hold(im)
 		} else {
 			s.stage = StageImprint
-			return
+			return false
 		}
 		s.incoming = s.incoming[1:]
 	}
-	s.reborn()
+	return true
 }
 
 func (s *Soul) hold(im *content.Imprint) {
@@ -480,7 +526,13 @@ func (s *Soul) dropImprint(id string) ([]Entry, error) {
 		return nil, fmt.Errorf("imprint %q is not held and is not the arriving one", id)
 	}
 	dropped := s.c.Afterlife.Imprint(id)
-	s.takeImprints()
+	if s.rebirth != nil && s.rebirth.ID == kalpaRebirth { // a crossing: the new Kalpa's scene still comes first
+		if s.absorbImprints() {
+			s.stage = StageKalpa
+		}
+	} else {
+		s.takeImprints()
+	}
 	return []Entry{{EventID: "imprint", Title: dropped.Name, Text: dropped.Text}}, nil
 }
 
@@ -511,6 +563,7 @@ func (s *Soul) reborn() {
 		m.Stats[k] += v
 	}
 	m.Memory, m.Familiar = s.memory, len(s.kin)
+	m.Kalpa, m.WorldSeed = s.kalpa, s.seed
 	m.FamiliarAge = s.familiarAge(s.lives + 1) // the Life about to start
 
 	l, err := StartWith(s.c, mix(s.seed, s.lives, 1), b, m)
@@ -520,4 +573,35 @@ func (s *Soul) reborn() {
 	s.lives++
 	s.life, s.after, s.verdict, s.rebirth, s.grng = l, nil, nil, nil, nil
 	s.stage = StageLife
+}
+
+// leaveEnd answers the End of the Three Worlds scene. Crossing turns the Kalpa: the counter goes up, the
+// timeline restarts at its first year (the new Life is born then) under a new World Line, and the Soul takes the
+// Kalpa-crosser Imprint and keeps some past-life memory. Abiding leaves the Cycle for good, the exit that only
+// opens now, and closes the Soul into the Chronicle.
+//
+// kalpaRebirth is the rebirth option of a Kalpa crossing (the first year of the timeline).
+const kalpaRebirth = "kalpa"
+
+func (s *Soul) leaveEnd(id string) ([]Entry, error) {
+	e := &s.c.Afterlife.EndOfWorlds
+	switch id {
+	case ChoiceAbide:
+		s.stage = StageAbiding
+		s.closeRecord(EndingAbiding)
+		return []Entry{{EventID: EndOfWorldsEvent, Title: e.Title, Text: e.Abide.Text}}, nil
+	case ChoiceCross:
+		s.closeRecord(EndingKalpa)
+		s.memory = max(s.memory, e.Memory)
+		s.kalpa++
+		s.heir = nil
+		s.grng = newRand(mix(s.seed, s.lives-1, 3))
+		s.rebirth = &content.GateOption{ID: kalpaRebirth, Years: [2]int{s.c.World.From, s.c.World.From}}
+		s.incoming, s.forced = []string{e.Imprint}, ""
+		if s.absorbImprints() {
+			s.stage = StageKalpa // the scene of the new Kalpa; the Life starts when it is answered
+		}
+		return []Entry{}, nil
+	}
+	return nil, fmt.Errorf("choice %q does not belong to the End of the Three Worlds", id)
 }

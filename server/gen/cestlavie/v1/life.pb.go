@@ -1940,6 +1940,8 @@ type LifeView struct {
 	Living          []*Figure        `protobuf:"bytes,33,rep,name=living,proto3" json:"living,omitempty"`                                          // the descendants and old enemies of the dead Life, in the Afterlife
 	Starving        bool             `protobuf:"varint,34,opt,name=starving,proto3" json:"starving,omitempty"`                                     // no living descendant remembers the Soul and its Veneration is gone
 	Heirs           int32            `protobuf:"varint,35,opt,name=heirs,proto3" json:"heirs,omitempty"`                                           // living descendants
+	Kalpa           int32            `protobuf:"varint,36,opt,name=kalpa,proto3" json:"kalpa,omitempty"`                                           // the Kalpa the Soul lives in (1 = the first)
+	Scenarios       []string         `protobuf:"bytes,37,rep,name=scenarios,proto3" json:"scenarios,omitempty"`                                    // names of the World Line scenarios the Life lived through so far
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -2217,6 +2219,20 @@ func (x *LifeView) GetHeirs() int32 {
 		return x.Heirs
 	}
 	return 0
+}
+
+func (x *LifeView) GetKalpa() int32 {
+	if x != nil {
+		return x.Kalpa
+	}
+	return 0
+}
+
+func (x *LifeView) GetScenarios() []string {
+	if x != nil {
+		return x.Scenarios
+	}
+	return nil
 }
 
 type CreateGuestSoulRequest struct {
@@ -3025,7 +3041,9 @@ type ChronicleLife struct {
 	RealmNames    []string               `protobuf:"bytes,8,rep,name=realm_names,json=realmNames,proto3" json:"realm_names,omitempty"` // every Realm of its Afterlife, in order
 	RoleName      string                 `protobuf:"bytes,9,opt,name=role_name,json=roleName,proto3" json:"role_name,omitempty"`
 	RankName      string                 `protobuf:"bytes,10,opt,name=rank_name,json=rankName,proto3" json:"rank_name,omitempty"`
-	Ending        string                 `protobuf:"bytes,11,opt,name=ending,proto3" json:"ending,omitempty"` // reborn | dissolved | abiding
+	Ending        string                 `protobuf:"bytes,11,opt,name=ending,proto3" json:"ending,omitempty"`       // reborn | dissolved | abiding | kalpa
+	Kalpa         int32                  `protobuf:"varint,12,opt,name=kalpa,proto3" json:"kalpa,omitempty"`        // the Kalpa the Life was lived in
+	Scenarios     []string               `protobuf:"bytes,13,rep,name=scenarios,proto3" json:"scenarios,omitempty"` // names of the World Line scenarios the Life lived through
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3137,12 +3155,27 @@ func (x *ChronicleLife) GetEnding() string {
 	return ""
 }
 
+func (x *ChronicleLife) GetKalpa() int32 {
+	if x != nil {
+		return x.Kalpa
+	}
+	return 0
+}
+
+func (x *ChronicleLife) GetScenarios() []string {
+	if x != nil {
+		return x.Scenarios
+	}
+	return nil
+}
+
 type ChronicleSoul struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	LifeId        string                 `protobuf:"bytes,1,opt,name=life_id,json=lifeId,proto3" json:"life_id,omitempty"`
 	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`                     // dissolved | abided
 	ClosedAt      string                 `protobuf:"bytes,3,opt,name=closed_at,json=closedAt,proto3" json:"closed_at,omitempty"` // RFC 3339
 	Lives         []*ChronicleLife       `protobuf:"bytes,4,rep,name=lives,proto3" json:"lives,omitempty"`
+	Kalpa         int32                  `protobuf:"varint,5,opt,name=kalpa,proto3" json:"kalpa,omitempty"` // the Kalpa the Soul was in when it closed
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3203,6 +3236,13 @@ func (x *ChronicleSoul) GetLives() []*ChronicleLife {
 		return x.Lives
 	}
 	return nil
+}
+
+func (x *ChronicleSoul) GetKalpa() int32 {
+	if x != nil {
+		return x.Kalpa
+	}
+	return 0
 }
 
 type GetChronicleRequest struct {
@@ -3456,7 +3496,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
 	"\x04text\x18\x03 \x01(\tR\x04text\x12\x12\n" +
 	"\x04kind\x18\x04 \x01(\tR\x04kind\x12\x12\n" +
-	"\x04left\x18\x05 \x01(\x05R\x04left\"\x9e\v\n" +
+	"\x04left\x18\x05 \x01(\x05R\x04left\"\xd2\v\n" +
 	"\bLifeView\x12\x17\n" +
 	"\alife_id\x18\x01 \x01(\tR\x06lifeId\x12\x1d\n" +
 	"\n" +
@@ -3497,7 +3537,9 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x06quests\x18  \x03(\v2\x1b.cestlavie.v1.QuestLogEntryR\x06quests\x12,\n" +
 	"\x06living\x18! \x03(\v2\x14.cestlavie.v1.FigureR\x06living\x12\x1a\n" +
 	"\bstarving\x18\" \x01(\bR\bstarving\x12\x14\n" +
-	"\x05heirs\x18# \x01(\x05R\x05heirs\x1a9\n" +
+	"\x05heirs\x18# \x01(\x05R\x05heirs\x12\x14\n" +
+	"\x05kalpa\x18$ \x01(\x05R\x05kalpa\x12\x1c\n" +
+	"\tscenarios\x18% \x03(\tR\tscenarios\x1a9\n" +
 	"\vSkillsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\";\n" +
@@ -3552,7 +3594,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"updated_at\x18\a \x01(\tR\tupdatedAt\"\x12\n" +
 	"\x10ListSoulsRequest\"D\n" +
 	"\x11ListSoulsResponse\x12/\n" +
-	"\x05souls\x18\x01 \x03(\v2\x19.cestlavie.v1.SoulSummaryR\x05souls\"\xcd\x02\n" +
+	"\x05souls\x18\x01 \x03(\v2\x19.cestlavie.v1.SoulSummaryR\x05souls\"\x81\x03\n" +
 	"\rChronicleLife\x12\x0e\n" +
 	"\x02no\x18\x01 \x01(\x05R\x02no\x12\x1d\n" +
 	"\n" +
@@ -3568,12 +3610,15 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\trole_name\x18\t \x01(\tR\broleName\x12\x1b\n" +
 	"\trank_name\x18\n" +
 	" \x01(\tR\brankName\x12\x16\n" +
-	"\x06ending\x18\v \x01(\tR\x06ending\"\x90\x01\n" +
+	"\x06ending\x18\v \x01(\tR\x06ending\x12\x14\n" +
+	"\x05kalpa\x18\f \x01(\x05R\x05kalpa\x12\x1c\n" +
+	"\tscenarios\x18\r \x03(\tR\tscenarios\"\xa6\x01\n" +
 	"\rChronicleSoul\x12\x17\n" +
 	"\alife_id\x18\x01 \x01(\tR\x06lifeId\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12\x1b\n" +
 	"\tclosed_at\x18\x03 \x01(\tR\bclosedAt\x121\n" +
-	"\x05lives\x18\x04 \x03(\v2\x1b.cestlavie.v1.ChronicleLifeR\x05lives\"\x15\n" +
+	"\x05lives\x18\x04 \x03(\v2\x1b.cestlavie.v1.ChronicleLifeR\x05lives\x12\x14\n" +
+	"\x05kalpa\x18\x05 \x01(\x05R\x05kalpa\"\x15\n" +
 	"\x13GetChronicleRequest\"I\n" +
 	"\x14GetChronicleResponse\x121\n" +
 	"\x05souls\x18\x01 \x03(\v2\x1b.cestlavie.v1.ChronicleSoulR\x05souls*\x8b\x01\n" +

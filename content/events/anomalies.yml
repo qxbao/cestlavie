@@ -200,3 +200,68 @@
         - weight: 1
           text: "Tiếng gọi chìm dần vào đêm tối. Sáng dậy bạn quên bẵng lời nhắn, chỉ thấy ngực nặng trĩu."
           effects: { happiness: -2 }
+
+# ---- Anomalies of a former Kalpa (phase 5b): they need a Soul that crossed the End of the Three Worlds (`kalpa>1`)
+# and some past-life memory. The world remembered never happened in this Kalpa. All cards are draft.
+- id: anomaly_kalpa_year_2075
+  status: draft
+  scene: [night, fog]
+  title: "Một năm chưa từng đến"
+  text: "Bạn chợt thốt ra một con số: năm 2075. Bạn nhớ rõ cả bầu trời hôm ấy, vậy mà cuốn lịch trong nhà chưa bao giờ ghi đến năm đó."
+  when: "kalpa>1 && memory>=10"
+  weight: 0.5
+  once: true
+  choices:
+    - id: tell
+      label: "Kể cho người thân nghe"
+      outcomes:
+        - weight: 1
+          text: "Người thân lắng nghe, rồi mỉm cười cho rằng bạn nằm mơ. Nhưng ánh mắt họ vẫn thoáng lặng đi."
+          effects: { relations: 1, happiness: -1 }
+    - id: keep
+      label: "Giữ kín trong lòng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nuốt lời vào trong. Con số ấy vẫn nằm đó như hạt cát trong giày."
+          effects: { knowledge: 2, happiness: -2 }
+
+- id: anomaly_kalpa_lost_city
+  status: draft
+  scene: [city, day]
+  title: "Thành phố bạn đã từng thấy"
+  text: "Đi qua một khu phố còn nguyên vẹn, bạn thấy lòng quặn lại: bạn nhớ nơi này ngập trong nước và bỏ hoang. Phố vẫn đông người, tiếng cười vẫn rộn rã."
+  when: "kalpa>1 && memory>=10"
+  weight: 0.5
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng lặng bên lề đường rất lâu. Rồi bạn mua một chén chè của bà bán rong, trân trọng vị ngọt ấy như chưa từng có trước đó."
+      effects: { happiness: 3, knowledge: 1 }
+    - weight: 1
+      text: "Nỗi bất an bám theo bạn suốt nhiều ngày. Bạn tự hỏi liệu thế giới này có phải đi lại con đường cũ."
+      effects: { happiness: -3, knowledge: 2 }
+
+- id: anomaly_kalpa_old_warning
+  status: draft
+  scene: [night, desk]
+  title: "Lời cảnh báo chưa kịp nói"
+  text: "Bạn nhớ rằng ở một thế giới đã mất, có một sai lầm kéo theo nhiều chuyện đau lòng. Hôm nay, bạn thấy những dấu hiệu quen thuộc lại bắt đầu xuất hiện."
+  when: "kalpa>1 && memory>=10"
+  weight: 0.5
+  once: true
+  choices:
+    - id: speak
+      label: "Lên tiếng cảnh báo mọi người"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói những điều chẳng ai hiểu hết, nhưng vài người lắng nghe và gật đầu. Lời bạn gieo xuống như một hạt giống nhỏ."
+          effects: { renown: 2, relations: 1, happiness: 1 }
+        - weight: 1
+          text: "Người ta cho bạn là kẻ lẩm cẩm. Bạn chịu vài lời đàm tiếu nhưng không hối hận."
+          effects: { renown: -1, happiness: -1, knowledge: 1 }
+    - id: silent
+      label: "Âm thầm sống khác đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn lặng lẽ thay đổi những thói quen nhỏ của mình, hy vọng một chút khác biệt cũng đủ làm nên điều gì đó."
+          effects: { knowledge: 2, happiness: 1 }

@@ -158,8 +158,10 @@ type Life struct {
 	used        map[string]bool
 	queue       []string
 	pending     *content.Event
-	started     bool // whether the birth year (age 0) has been emitted
-	endFired    bool // the End of the Three Worlds already happened during this Life
+	started     bool                // whether the birth year (age 0) has been emitted
+	endFired    bool                // the End of the Three Worlds already happened during this Life
+	kalpa       int                 // the Kalpa the Life is lived in
+	worldLine   []*content.Scenario // the Soul's World Line in that Kalpa
 	cur         *Year
 }
 
@@ -182,6 +184,9 @@ type Mods struct {
 	Familiar int
 	// FamiliarAge is the age at which the familiar stranger comes (-1 = this Life has none).
 	FamiliarAge int
+	// Kalpa and WorldSeed fix the World Line: the Soul's Kalpa and seed. Zero Kalpa = a Life on its own (Kalpa 1, its own seed).
+	Kalpa     int
+	WorldSeed uint64
 }
 
 // StartWith is Start with Mods applied to the starting stats and Skills.
@@ -210,6 +215,11 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		familiar:    max(0, m.Familiar),
 		familiarAge: m.FamiliarAge,
 	}
+	kalpa, wseed := m.Kalpa, m.WorldSeed
+	if kalpa == 0 {
+		kalpa, wseed = 1, seed
+	}
+	l.kalpa, l.worldLine = kalpa, DrawWorldLine(c, wseed, kalpa)
 	for _, s := range content.Stats {
 		*l.stats.ptr(s) = c.Life.StartStats[s]
 	}
@@ -350,6 +360,7 @@ func (l *Life) step() Year {
 	// (Birth Standing, income fifth) and by Health relative to its starting value.
 	m := &l.terr.At(l.year).Mortality
 	q := m.Q(age)
+	q = math.Min(1, q*mortalityMult(activeAt(l.worldLine, l.year, l.origin.Territory)))
 	if l.stats.Health <= 0 {
 		q = 1
 	} else {
@@ -409,6 +420,12 @@ func (l *Life) seal(y *Year) {
 // env is the environment condition expressions are evaluated in, for the current state.
 func (l *Life) env() content.Env {
 	ty := l.terr.At(l.year)
+	gdp, gini, unrest := ty.GDP, ty.Gini, 0.0
+	for _, s := range activeAt(l.worldLine, l.year, l.origin.Territory) {
+		gdp *= s.Mod(content.ModGDP, 1)
+		gini += s.Mod(content.ModGini, 0)
+		unrest += s.Mod(content.ModUnrest, 0)
+	}
 	alive := make(map[string]int, len(content.Roles))
 	for _, r := range content.Roles {
 		alive[r] = 0
@@ -427,7 +444,7 @@ func (l *Life) env() content.Env {
 		Skills: l.skills, Alive: alive,
 		Standing: l.origin.Standing, Territory: l.origin.Territory, Polity: l.terr.PolityAt(l.year).ID,
 		Pursuit: l.main, Secondary: l.second, Memory: l.memory, Familiar: l.familiarIf(),
-		GDP: ty.GDP / 1000, Gini: ty.Gini,
+		GDP: gdp / 1000, Gini: math.Max(0, math.Min(0.95, gini)), Kalpa: l.kalpa, Unrest: math.Min(1, unrest),
 	}
 }
 
@@ -446,6 +463,9 @@ func (l *Life) pickEvent() *content.Event {
 	var total float64
 	for _, e := range l.c.Events {
 		if (l.used[e.ID] && e.Once) || len(e.Realms) > 0 { // Afterlife events are not Life events
+			continue
+		}
+		if !l.eligibleScenario(e) {
 			continue
 		}
 		if len(e.Pursuits) > 0 && !slices.Contains(e.Pursuits, l.main) && !slices.Contains(e.Pursuits, l.second) {

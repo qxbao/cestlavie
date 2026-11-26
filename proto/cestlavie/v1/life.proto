@@ -298,6 +298,8 @@ message LifeView {
   repeated Figure living = 33;  // the descendants and old enemies of the dead Life, in the Afterlife
   bool starving = 34;            // no living descendant remembers the Soul and its Veneration is gone
   int32 heirs = 35;              // living descendants
+  int32 kalpa = 36;              // the Kalpa the Soul lives in (1 = the first)
+  repeated string scenarios = 37; // names of the World Line scenarios the Life lived through so far
 }
 
 message CreateGuestSoulRequest {
@@ -384,13 +386,16 @@ message ChronicleLife {
   repeated string realm_names = 8; // every Realm of its Afterlife, in order
   string role_name = 9;
   string rank_name = 10;
-  string ending = 11; // reborn | dissolved | abiding
+  string ending = 11; // reborn | dissolved | abiding | kalpa
+  int32 kalpa = 12;   // the Kalpa the Life was lived in
+  repeated string scenarios = 13; // names of the World Line scenarios the Life lived through
 }
 message ChronicleSoul {
   string life_id = 1;
   string status = 2; // dissolved | abided
   string closed_at = 3; // RFC 3339
   repeated ChronicleLife lives = 4;
+  int32 kalpa = 5; // the Kalpa the Soul was in when it closed
 }
 message GetChronicleRequest {}
 message GetChronicleResponse {

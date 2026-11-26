@@ -1,0 +1,360 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Cards of the World Line scenarios of conflict and crisis (phase 5b): regional_war, great_power_standoff, financial_crash.
+# A card is drawn only while its scenario is in the Soul's World Line and active in the Life's Territory and year.
+# Fiction about the future: no real living politicians or companies are named. All cards are draft.
+
+# ---- regional_war: Chiến sự vùng biên ----
+- id: future_war_refugees
+  status: draft
+  scene: [village, day]
+  title: "Đoàn người tị nạn"
+  text: "Một đoàn người từ vùng chiến sự kéo qua, gùi trên lưng những gì còn cứu được. Họ xin nước uống và chỗ nghỉ chân qua đêm."
+  when: "age>=12"
+  scenario: regional_war
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn chia nước và chút lương khô cho họ. Sáng hôm sau, họ gửi lại một lời cảm ơn khẽ khàng rồi đi tiếp."
+      effects: { relations: 3, happiness: 1, wealth: -1 }
+    - weight: 1
+      text: "Đoàn người quá đông, ai cũng cần giúp. Bạn đành nhìn họ đi tiếp mà lòng nặng trĩu."
+      effects: { happiness: -3 }
+
+- id: future_war_ration_queue
+  status: draft
+  scene: [city, market, day]
+  title: "Hàng dài chờ phát lương thực"
+  text: "Chiến sự làm đứt đường vận chuyển. Người ta xếp hàng từ tờ mờ sáng trước điểm phát lương thực, ai cũng đếm từng nắm gạo."
+  when: "age>=14"
+  scenario: regional_war
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng suốt buổi và nhận được phần của mình. Cả nhà tạm yên tâm thêm vài ngày."
+      effects: { health: -1, wealth: 1 }
+    - weight: 1
+      text: "Đến lượt bạn thì kho hết hàng. Bạn trở về tay không, bụng đói."
+      effects: { health: -3, happiness: -3 }
+
+- id: future_war_drone_night
+  status: draft
+  scene: [city, night, fire]
+  title: "Đêm còi báo động"
+  text: "Còi báo động rú lên giữa đêm khuya. Những chấm sáng vạch ngang bầu trời, rồi tiếng nổ vọng lại từ phía xa."
+  when: "age>=5"
+  scenario: regional_war
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Cả khu xuống hầm trú ẩn. Bạn ngồi nép bên người thân suốt đêm, nghe tiếng nổ xa dần rồi tắt."
+      effects: { happiness: -4, relations: 2 }
+    - weight: 1
+      bad: true
+      text: "Một quả rơi trúng khu bên cạnh. Mảnh vỡ văng tới, bạn bị thương may mắn không nặng."
+      effects: { health: -10, happiness: -5 }
+
+- id: future_war_conscription
+  status: draft
+  scene: [village, day]
+  title: "Lệnh nhập ngũ khẩn"
+  text: "Lệnh động viên được dán khắp nơi, tên bạn nằm trong danh sách đợt này. Người thân kéo nhau đến, người khuyên đi, người khuyên trốn."
+  when: "age>=18 && age<=40"
+  scenario: regional_war
+  weight: 3
+  once: true
+  choices:
+    - id: serve
+      label: "Nhập ngũ theo lệnh"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi theo đơn vị, làm việc hậu cần phía sau. Gian khổ nhưng bạn trở về lành lặn khi chiến sự lắng xuống."
+          effects: { health: -4, power: 2, renown: 2 }
+        - weight: 1
+          bad: true
+          text: "Đơn vị bạn bị đẩy ra tuyến đầu. Bạn trở về mang theo vết thương và những đêm mất ngủ."
+          effects: { health: -14, happiness: -8, renown: 2 }
+    - id: evade
+      label: "Tìm cách tránh đi"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhờ người quen lo liệu giấy tờ và được hoãn. Nhưng ánh mắt hàng xóm nhìn bạn không còn như trước."
+          effects: { wealth: -4, relations: -4, heat: 4 }
+        - weight: 1
+          bad: true
+          text: "Chuyện bị phát giác. Bạn phải nộp phạt nặng và sống trong sự dè chừng của mọi người."
+          effects: { wealth: -8, heat: 10, relations: -5 }
+
+- id: future_war_ceasefire
+  status: draft
+  scene: [city, day]
+  title: "Ngày ngừng bắn"
+  text: "Loa phát thanh thông báo lệnh ngừng bắn có hiệu lực. Người ta ngơ ngác nhìn nhau, chưa dám tin tiếng súng đã thôi."
+  when: "age>=8"
+  scenario: regional_war
+  weight: 3
+  once: true
+  choices:
+    - id: celebrate
+      label: "Cùng hàng xóm mừng ngày yên tĩnh"
+      outcomes:
+        - weight: 1
+          text: "Cả khu góp mỗi nhà một món, bày thành bữa cơm chung. Lâu lắm rồi mới có tiếng cười."
+          effects: { happiness: 5, relations: 4 }
+    - id: rebuild
+      label: "Bắt tay sửa lại nhà ngay"
+      outcomes:
+        - weight: 2
+          text: "Bạn dọn gạch vụn, vá mái, dựng lại từng bức tường. Ngôi nhà dần có hình dáng cũ."
+          effects: { wealth: -2, happiness: 2, health: -2 }
+        - weight: 1
+          text: "Vật liệu khan hiếm đắt đỏ, bạn chỉ sửa được một phần nhưng vẫn có chỗ che mưa."
+          effects: { wealth: -4, happiness: 1 }
+
+# ---- great_power_standoff: Thế đối đầu giữa các cường quốc ----
+- id: future_standoff_tariff_prices
+  status: draft
+  scene: [market, day]
+  title: "Giá hàng nhảy vọt"
+  text: "Thuế quan mới giữa các nước lớn khiến hàng nhập khẩu đắt gấp đôi chỉ sau một mùa. Cả những món quen dùng cũng đột nhiên khó mua."
+  when: "age>=16"
+  scenario: great_power_standoff
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn thắt lưng buộc bụng, đổi sang dùng hàng trong nước. Chi tiêu của bạn gọn lại thấy rõ."
+      effects: { wealth: -3, happiness: -1 }
+    - weight: 1
+      text: "Bạn tìm được nguồn hàng thay thế rẻ hơn và còn bán lại cho vài người quen."
+      effects: { wealth: 3, relations: 1 }
+
+- id: future_standoff_sanction_job
+  status: draft
+  scene: [city, desk, day]
+  title: "Nhà máy cắt giờ làm"
+  text: "Lệnh cấm vận chặn đường xuất khẩu của nhà máy lớn trong vùng. Ban quản lý thông báo cắt giảm giờ làm và nhân sự."
+  when: "age>=18 && age<=60"
+  scenario: great_power_standoff
+  weight: 3
+  once: true
+  choices:
+    - id: stay
+      label: "Ở lại với phần lương giảm"
+      outcomes:
+        - weight: 2
+          text: "Bạn cố bám lấy việc làm. Đồng lương mỏng đi nhưng gia đình vẫn có bữa cơm đều đặn."
+          effects: { wealth: -3, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Đợt cắt giảm sau đó lấy luôn chỗ của bạn. Bạn phải tìm việc từ đầu."
+          effects: { wealth: -6, happiness: -5 }
+    - id: switch
+      label: "Tìm nghề khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn học một nghề dịch vụ đang thiếu người. Những ngày đầu vất vả nhưng thu nhập dần ổn lại."
+          effects: { knowledge: 3, wealth: 1, happiness: -1 }
+
+- id: future_standoff_blocked_news
+  status: draft
+  scene: [night, desk]
+  title: "Tin tức bị chia đôi"
+  text: "Mỗi khối nước nói về nhau bằng giọng khác hẳn. Bạn đọc cùng một sự việc ở hai nguồn và thấy chúng chẳng giống nhau chút nào."
+  when: "age>=15"
+  scenario: great_power_standoff
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn kiên nhẫn đối chiếu nhiều nguồn để tự hình dung sự thật. Cái nhìn của bạn thêm sâu và thêm dè dặt."
+      effects: { knowledge: 3, happiness: -1 }
+    - weight: 1
+      text: "Bạn tin hẳn vào một phía rồi cãi nhau với người thân. Bữa cơm nhà bỗng nặng nề."
+      effects: { relations: -4, happiness: -2 }
+
+- id: future_standoff_border_trade
+  status: draft
+  scene: [market, night]
+  title: "Hàng lậu qua cửa khẩu"
+  text: "Cửa khẩu siết chặt, nhưng đường mòn lại tấp nập. Một người quen rủ bạn đứng ra nhận hàng chuyển lậu, tiền công không nhỏ."
+  when: "age>=18"
+  scenario: great_power_standoff
+  weight: 3
+  once: true
+  choices:
+    - id: join
+      label: "Nhận lời chuyển hàng"
+      outcomes:
+        - weight: 2
+          text: "Vài chuyến trót lọt mang về món tiền đáng kể, nhưng bạn thấp thỏm mỗi lần nghe tiếng chân lạ."
+          effects: { wealth: 6, heat: 8, underworld: 4 }
+        - weight: 1
+          bad: true
+          text: "Chuyến hàng bị chặn giữa đường. Bạn mất sạch vốn và phải nộp phạt."
+          effects: { wealth: -8, heat: 12 }
+    - id: refuse
+      label: "Từ chối, giữ nghề chính"
+      outcomes:
+        - weight: 1
+          text: "Bạn lắc đầu. Người kia nhún vai bỏ đi, bạn tiếp tục kiếm sống đủ đầy theo cách của mình."
+          effects: { happiness: 2 }
+
+- id: future_standoff_thaw
+  status: draft
+  scene: [city, day]
+  title: "Cuộc gặp thượng đỉnh"
+  text: "Các nhà lãnh đạo bất ngờ ngồi lại bàn thương lượng. Tin vui nhỏ giọt lan khắp nơi: thuế quan giảm, vài tuyến hàng mở lại."
+  when: "age>=10"
+  scenario: great_power_standoff
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Giá cả hạ dần, người ta thở phào. Bạn thấy bữa cơm nhà đầy đặn hơn trước."
+      effects: { wealth: 2, happiness: 3 }
+    - weight: 1
+      text: "Thỏa thuận chỉ giữ được vài tháng rồi lại rạn nứt. Bạn đón nhận tin ấy với cái nhún vai mệt mỏi."
+      effects: { happiness: -1 }
+
+# ---- financial_crash: Cuộc sụp đổ tài chính ----
+- id: future_crash_bank_run
+  status: draft
+  scene: [city, day]
+  title: "Đám đông trước cửa ngân hàng"
+  text: "Tin đồn ngân hàng cạn tiền lan nhanh hơn lửa. Từ sáng sớm, hàng trăm người đã chen chúc trước cửa để rút tiền."
+  when: "age>=18"
+  scenario: financial_crash
+  weight: 8
+  once: true
+  choices:
+    - id: withdraw
+      label: "Chen vào rút hết tiền tiết kiệm"
+      outcomes:
+        - weight: 2
+          text: "Bạn rút được phần lớn trước khi quầy đóng cửa. Món tiền mặt nằm trong túi khiến bạn yên tâm hơn."
+          effects: { wealth: 2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Quầy đóng cửa ngay trước mặt bạn. Phần tiền còn lại bị đóng băng không biết bao giờ mới lấy ra được."
+          effects: { wealth: -8, happiness: -5 }
+    - id: wait
+      label: "Bình tĩnh chờ xem"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Ngân hàng sụp đổ vài ngày sau. Phần tiết kiệm của bạn bị cắt đi một nửa."
+          effects: { wealth: -10, happiness: -4 }
+        - weight: 1
+          text: "Chính phủ đứng ra bảo lãnh tiền gửi nhỏ. Bạn lấy lại đủ số tiền, chỉ mất mấy đêm thao thức."
+          effects: { happiness: -1 }
+
+- id: future_crash_layoffs
+  status: draft
+  scene: [city, desk, day]
+  title: "Thư thôi việc"
+  text: "Cả phòng nhận cùng một bức thư: công ty buộc phải cắt giảm nhân sự. Người ta lặng lẽ thu dọn bàn làm việc."
+  when: "age>=20 && age<=60"
+  scenario: financial_crash
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      bad: true
+      text: "Bạn mất việc trong đợt cắt giảm. Mấy tháng sau bạn mới tìm được chỗ làm mới với lương thấp hơn."
+      effects: { wealth: -6, happiness: -5, relations: -1 }
+    - weight: 1
+      text: "Bạn thoát được đợt cắt giảm, nhưng phải gánh thêm phần việc của người đã đi."
+      effects: { happiness: -2, health: -2, wealth: 1 }
+
+- id: future_crash_foreclosure
+  status: draft
+  scene: [village, day]
+  title: "Căn nhà bị siết nợ"
+  text: "Khoản vay mua nhà bỗng đội lãi lên gấp mấy lần. Thư của ngân hàng báo ngày kê biên đã đến gần."
+  when: "age>=25"
+  scenario: financial_crash
+  weight: 8
+  once: true
+  choices:
+    - id: sell
+      label: "Bán nhà trả nợ, thuê chỗ ở nhỏ hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn trả hết nợ và dọn sang nơi ở chật hơn. Mất mát lớn nhưng không còn nỗi lo thư đòi nợ."
+          effects: { wealth: -6, happiness: -3 }
+    - id: negotiate
+      label: "Xin gia hạn và thương lượng lại"
+      outcomes:
+        - weight: 1
+          text: "Sau nhiều lần lên xuống, ngân hàng chấp nhận gia hạn. Bạn giữ được nhà nhưng gánh nặng vẫn còn đó."
+          effects: { wealth: -3, happiness: -2, knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Cuộc thương lượng đổ vỡ, căn nhà bị kê biên. Bạn phải xin ở nhờ họ hàng một thời gian."
+          effects: { wealth: -9, happiness: -6, relations: 2 }
+
+- id: future_crash_soup_kitchen
+  status: draft
+  scene: [city, day]
+  title: "Bếp ăn nghĩa tình"
+  text: "Một nhóm thiện nguyện dựng bếp ăn miễn phí ở góc phố cho những người vừa mất việc. Họ đang thiếu người phụ giúp."
+  when: "age>=14"
+  scenario: financial_crash
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn xắn tay nấu nướng cùng mọi người. Những bát cháo nóng và lời hỏi han khiến ai cũng ấm lòng, kể cả bạn."
+      effects: { relations: 4, happiness: 3, renown: 1 }
+    - weight: 1
+      text: "Bạn chỉ ghé đóng góp ít gạo vì bản thân cũng đang chật vật. Bạn thấy hơi áy náy khi quay đi."
+      effects: { wealth: -1, happiness: 1 }
+
+- id: future_crash_recovery
+  status: draft
+  scene: [market, day]
+  title: "Những tiệm đóng cửa mở lại"
+  text: "Sau mấy năm ảm đạm, các cửa tiệm trong khu bắt đầu treo bảng khai trương trở lại. Người ta dám vay tiền làm ăn thêm một lần nữa."
+  when: "age>=20"
+  scenario: financial_crash
+  weight: 8
+  once: true
+  choices:
+    - id: invest
+      label: "Dốc vốn vào một việc làm ăn nhỏ"
+      outcomes:
+        - weight: 2
+          text: "Việc làm ăn nhỏ của bạn dần có khách quen. Đồng vốn bắt đầu sinh lời."
+          effects: { wealth: 5, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Thị trường chưa kịp hồi phục, vốn bạn bỏ ra thu về chậm hơn dự tính."
+          effects: { wealth: -4, happiness: -2 }
+    - id: save
+      label: "Giữ tiền, chưa dám mạo hiểm"
+      outcomes:
+        - weight: 1
+          text: "Bạn chọn đi chậm mà chắc. Của cải tăng từ từ nhưng giấc ngủ của bạn yên ổn."
+          effects: { wealth: 1, happiness: 2 }
+
+- id: future_crash_thin_meals
+  status: draft
+  sensitive: true
+  scene: [village, day]
+  title: "Mâm cơm vơi dần"
+  text: "Từ ngày nhà máy ngừng máy, mâm cơm trong nhà vơi dần từng bữa. Người lớn nói ít đi, còn bạn đoán ra chuyện gì đang xảy ra."
+  when: "age>=3 && age<=17"
+  scenario: financial_crash
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn lặng lẽ ăn ít đi và không đòi hỏi gì. Cả nhà cùng chắt chiu để qua những tháng khó khăn."
+      effects: { relations: 2, happiness: -2 }
+    - weight: 1
+      bad: true
+      text: "Bạn buồn bã vì thiếu thốn và hay cáu gắt. Mấy tháng liền, không khí trong nhà nặng nề hẳn."
+      effects: { happiness: -4, relations: -1 }

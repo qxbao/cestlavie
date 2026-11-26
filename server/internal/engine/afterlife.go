@@ -14,6 +14,9 @@ import (
 // An Afterlife whose Status is Dead had its second death.
 const AtGate Status = "gate"
 
+// AtEnd is the Status of an Afterlife whose mortal time reached the End of the Three Worlds: the Soul meets the End scene.
+const AtEnd Status = "end"
+
 // Afterlife is the second mode of the engine: the Realm's own time on the same clock, Cosmology-specific
 // stats plus the shared past-life memory, Realm Pursuits, inhabitants as Figures and Realm events. It
 // shares Advance/Choose/SetPursuit with Life; a Soul chains Lives and Afterlives (see Soul).
@@ -160,7 +163,7 @@ const stretch = 30
 // `stretch` years have run), and returns the years run. Called while a card is pending, it returns that same card without advancing.
 func (a *Afterlife) Advance() []Year {
 	switch a.status {
-	case Dead, AtGate, Abiding:
+	case Dead, AtGate, Abiding, AtEnd:
 		return nil
 	case Deciding:
 		return []Year{*a.cur}
@@ -229,7 +232,9 @@ func (a *Afterlife) SetPursuit(year int, main, second string) error {
 }
 
 // over reports whether the Afterlife has ended: the second death, an overthrow, the Rebirth Gate or Abiding.
-func (a *Afterlife) over() bool { return a.status == Dead || a.status == AtGate || a.status == Abiding }
+func (a *Afterlife) over() bool {
+	return a.status == Dead || a.status == AtGate || a.status == Abiding || a.status == AtEnd
+}
 
 // closeGate leaves the Rebirth Gate unused: the Soul stays in the Realm.
 func (a *Afterlife) closeGate() {
@@ -266,6 +271,9 @@ func (a *Afterlife) step() Year {
 		a.endSeen = true
 		e := a.c.Afterlife.EndOfWorlds
 		y.Entries = append(y.Entries, Entry{EventID: EndOfWorldsEvent, Title: e.Title, Text: e.AfterlifeText})
+		a.status = AtEnd // the three worlds collapse: the Soul goes on to the End scene
+		a.seal(&y)
+		return y
 	}
 	if a.stats[a.cosmo.Vital] <= 0 { // an event card of the year before drained the Soul
 		return a.secondDeath(y)

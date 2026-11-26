@@ -310,6 +310,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		Status: st, DecisionNo: int32(len(row.Choices)), ContentVersion: row.ContentVersion,
 		Skills: skillsPB(l.Skills()), PursuitMain: main, PursuitSecondary: second, Figures: figuresPB(l.Figures()),
 		Stage: string(sl.Stage()), LivesLived: int32(sl.Lives()), Memory: int32(sl.Memory()),
+		Kalpa: int32(sl.Kalpa()), Scenarios: scenarioNames(sl.Content(), l.Scenarios()),
 	}
 	if id := sl.Arriving(); id != "" {
 		im := sl.Content().Afterlife.Imprint(id)
@@ -368,7 +369,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		v.Imprints = append(v.Imprints, &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Left: int32(h.Left)})
 	}
 	switch sl.Stage() { // the scenes between stages are answered with Choose; event cards come with the years
-	case engine.StageJudgment, engine.StageGate, engine.StagePotion, engine.StageImprint:
+	case engine.StageJudgment, engine.StageGate, engine.StagePotion, engine.StageImprint, engine.StageEnd, engine.StageKalpa:
 		v.Pending = decisionPB(sl.Pending())
 	}
 	return v

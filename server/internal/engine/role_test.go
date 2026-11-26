@@ -117,8 +117,8 @@ func TestRoleLadderQuestAndReplay(t *testing.T) {
 	}
 }
 
-// The mortal world is out of reach past the last timeline year, and the End of the Three Worlds comes to an
-// Afterlife whose mortal time reaches that year: moving the year moves the event.
+// The End of the Three Worlds comes to an Afterlife whose mortal time reaches the last timeline year (moving the
+// year moves the event) and ends it: the Soul goes on to the End scene, so no crossing is ever played past that year.
 func TestCrossingRefusedPastTheLastYear(t *testing.T) {
 	c := loadSandbox(t)
 	d := intoAfterlife(t, c)
@@ -134,6 +134,9 @@ func TestCrossingRefusedPastTheLastYear(t *testing.T) {
 				}
 			}
 		}
+		if d.s.Stage() != engine.StageAfterlife {
+			break
+		}
 		if p := d.s.Pending(); p != nil {
 			if p.Scene == engine.SceneCrossing {
 				t.Fatalf("no crossing past the last year: %+v", p)
@@ -144,12 +147,10 @@ func TestCrossingRefusedPastTheLastYear(t *testing.T) {
 	if !slices.Equal(ends, []int{3}) {
 		t.Fatalf("the End of the Three Worlds must come in the third Afterlife year, got %v", ends)
 	}
-	if q := a.Quests(); len(q) != 1 || q[0].State != engine.QuestAbandoned {
-		t.Fatalf("a quest whose crossing is refused is abandoned: %+v", q)
+	if d.s.Stage() != engine.StageEnd {
+		t.Fatalf("the Afterlife ends at the End of the Three Worlds: the Soul is at the End scene, got stage %s", d.s.Stage())
 	}
-	if err := a.CanCross(); err == nil {
-		t.Fatal("crossing must be refused past the last timeline year")
-	}
+	_ = a
 }
 
 // A Life alive in the last timeline year meets the End of the Three Worlds in that year, wherever the last

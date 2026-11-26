@@ -1,0 +1,324 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Cards of the World Line scenarios of health (phase 5b): new_pandemic, antibiotic_crisis, medical_breakthrough.
+# A card is drawn only while its scenario is in the Soul's World Line and active in the Life's Territory and year.
+# Fiction about the future. All cards are draft.
+
+# ---- new_pandemic: Đại dịch mới ----
+- id: future_pandemic_lockdown
+  status: draft
+  scene: [city, day]
+  title: "Lệnh phong tỏa"
+  text: "Chính quyền ban lệnh hạn chế đi lại để chặn dịch. Phố xá vắng ngắt, người ta chỉ được ra ngoài khi thật cần thiết."
+  when: "age>=10"
+  scenario: new_pandemic
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn ở nhà nhiều tuần liền. Hai bên cửa sổ thành nơi trò chuyện với hàng xóm, những cuộc gọi dài thành chỗ dựa."
+      effects: { happiness: -2, relations: 2, knowledge: 1 }
+    - weight: 1
+      text: "Những ngày bị nhốt kéo dài làm bạn sốt ruột và cáu gắt. Cả nhà mấy lần cãi vã vì chuyện vặt."
+      effects: { happiness: -5, relations: -2 }
+
+- id: future_pandemic_sick_family
+  status: draft
+  scene: [hearth, night]
+  title: "Người thân nhiễm bệnh"
+  text: "Người thân sống chung nhà với bạn bắt đầu sốt cao và ho khan. Bệnh viện quá tải, y tá bảo hãy chăm sóc ở nhà."
+  when: "age>=14"
+  scenario: new_pandemic
+  weight: 3
+  once: true
+  choices:
+    - id: nurse
+      label: "Ở nhà chăm sóc người thân"
+      outcomes:
+        - weight: 2
+          text: "Bạn thức trắng nhiều đêm, lau người và đút từng thìa cháo. Người thân dần khỏi, còn bạn kiệt sức đến lả người."
+          effects: { relations: 5, health: -4, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn lây bệnh từ người thân. Nằm liệt giường nhiều ngày, bạn mới hiểu thế nào là yếu ớt."
+          effects: { health: -10, relations: 3, happiness: -3 }
+    - id: isolate
+      label: "Cách ly người thân, nhờ người ngoài chăm giúp"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ được khoảng cách an toàn và thường xuyên gọi hỏi thăm. Người thân qua khỏi, nhưng bạn vẫn áy náy vì không ở bên cạnh."
+          effects: { health: 0, happiness: -2, relations: 1 }
+
+- id: future_pandemic_school_closed
+  status: draft
+  sensitive: true
+  scene: [stilt_house, day]
+  title: "Trường học đóng cửa"
+  text: "Trường học đóng cửa vì dịch. Đám trẻ trong nhà phải học qua màn hình, còn đường truyền thì chập chờn."
+  when: "age>=5 && age<=17"
+  scenario: new_pandemic
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn học qua màn hình, lúc được lúc không. Những buổi học nhóm biến mất, nhưng bạn tìm ra cách tự học."
+      effects: { knowledge: 1, happiness: -2, relations: -2 }
+    - weight: 1
+      text: "Cả mùa học dài như bị cắt đứt. Bạn nhớ bạn bè, nhớ cả tiếng trống trường."
+      effects: { knowledge: -2, happiness: -4 }
+
+- id: future_pandemic_vaccine
+  status: draft
+  scene: [city, day]
+  title: "Đợt tiêm chủng mới"
+  text: "Vắc-xin chống đại dịch bắt đầu được phát cho từng nhóm tuổi. Khu phố dán thông báo ngày bạn đến lượt."
+  when: "age>=12"
+  scenario: new_pandemic
+  weight: 3
+  once: true
+  choices:
+    - id: take
+      label: "Đi tiêm ngay khi đến lượt"
+      outcomes:
+        - weight: 3
+          text: "Bạn chỉ hơi đau tay và mệt nhẹ một ngày. Sau đó bạn cảm thấy yên tâm hơn khi ra phố."
+          effects: { health: 2, happiness: 1 }
+        - weight: 1
+          text: "Bạn sốt nhẹ vài ngày sau mũi tiêm nhưng rồi khỏi hẳn."
+          effects: { health: -1 }
+    - id: delay
+      label: "Chần chừ, chờ xem người khác ra sao"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn chần chừ quá lâu và nhiễm bệnh trước khi kịp tiêm. Bạn ốm khá nặng nhiều ngày."
+          effects: { health: -8, happiness: -3 }
+        - weight: 2
+          text: "Dịch dần lắng xuống, bạn đỡ phải lo. Nhưng đôi khi bạn vẫn tự hỏi liệu mình đã quyết định đúng."
+          effects: { happiness: -1 }
+
+- id: future_pandemic_aftermath
+  status: draft
+  scene: [market, day]
+  title: "Phố xá đông trở lại"
+  text: "Dịch lui dần. Những quán xá khép cửa lâu ngày mở lại, tiếng người trò chuyện rộn ràng khắp các con phố."
+  when: "age>=8"
+  scenario: new_pandemic
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn hẹn gặp bạn cũ ở quán quen. Cái ôm đầu tiên sau bao tháng xa cách khiến cả hai im lặng hồi lâu."
+      effects: { happiness: 5, relations: 4 }
+    - weight: 1
+      text: "Nhiều người quen không còn ở đây nữa. Bạn thắp một nén hương thầm lặng cho họ giữa phố đông."
+      effects: { happiness: -2, devotion: 2 }
+
+# ---- antibiotic_crisis: Khủng hoảng thuốc kháng sinh ----
+- id: future_antibiotic_infection
+  status: draft
+  scene: [hearth, night]
+  title: "Vết thương không lành"
+  text: "Một vết xước tưởng nhỏ nhưng sưng tấy và nóng rát. Thuốc quen dùng không còn tác dụng như trước."
+  when: "age>=6"
+  scenario: antibiotic_crisis
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bác sĩ phải đổi sang loại thuốc đắt tiền hơn. Vết thương lành chậm nhưng cuối cùng bạn cũng khỏi."
+      effects: { health: -3, wealth: -2 }
+    - weight: 1
+      bad: true
+      text: "Nhiễm trùng lan rộng, bạn phải nằm viện nhiều ngày mới qua cơn nguy hiểm."
+      effects: { health: -12, wealth: -4, happiness: -3 }
+
+- id: future_antibiotic_surgery
+  status: draft
+  scene: [city, day]
+  title: "Ca mổ bị hoãn"
+  text: "Bệnh viện hoãn một ca mổ của bạn vì lo ngại nhiễm trùng sau mổ. Bác sĩ bảo cần chuẩn bị kỹ hơn trước đây."
+  when: "age>=25"
+  scenario: antibiotic_crisis
+  weight: 3
+  once: true
+  choices:
+    - id: wait
+      label: "Chấp nhận chờ, theo phác đồ mới"
+      outcomes:
+        - weight: 2
+          text: "Ca mổ diễn ra suôn sẻ sau khi chuẩn bị kỹ. Bạn hồi phục từ từ nhưng chắc chắn."
+          effects: { health: 3, happiness: 1, wealth: -2 }
+        - weight: 1
+          text: "Thời gian chờ kéo dài hơn dự tính. Bạn sống chung với cơn đau và nỗi bất an nhiều tuần."
+          effects: { health: -3, happiness: -3 }
+    - id: abroad
+      label: "Tìm nơi điều trị khác xa hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi xa và tốn kém, nhưng ca mổ diễn ra trong điều kiện vô trùng tốt hơn. Bạn hồi phục nhanh."
+          effects: { health: 3, wealth: -6 }
+
+- id: future_antibiotic_hygiene
+  status: draft
+  scene: [village, day]
+  title: "Thói quen giữ vệ sinh mới"
+  text: "Y tế địa phương phát tờ rơi hướng dẫn cách phòng nhiễm khuẩn: rửa tay, nấu chín, giữ vết thương sạch. Cả xóm bàn tán."
+  when: "age>=6"
+  scenario: antibiotic_crisis
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn làm theo hướng dẫn và nhắc cả nhà cùng làm. Những bệnh vặt trong nhà giảm hẳn."
+      effects: { health: 2, knowledge: 1 }
+    - weight: 1
+      text: "Một số người cho rằng làm quá lên, nhưng bạn vẫn giữ nếp mới và không để ai bị bệnh."
+      effects: { health: 1, relations: -1 }
+
+- id: future_antibiotic_phage
+  status: draft
+  scene: [city, day]
+  title: "Liệu pháp thay thế"
+  text: "Một phòng khám trong vùng bắt đầu dùng liệu pháp mới, chủ yếu dựa vào thể thực khuẩn để chữa nhiễm trùng khó trị."
+  when: "age>=18"
+  scenario: antibiotic_crisis
+  weight: 3
+  once: true
+  choices:
+    - id: try
+      label: "Thử liệu pháp mới"
+      outcomes:
+        - weight: 2
+          text: "Liệu pháp phát huy tác dụng, bạn khỏi bệnh mà không cần thêm thuốc đắt đỏ. Bạn kể chuyện đó cho người quen."
+          effects: { health: 5, knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Liệu pháp chưa hợp với cơ địa bạn, bệnh kéo dài thêm một thời gian."
+          effects: { health: -4, wealth: -3 }
+    - id: conventional
+      label: "Chờ thuốc quen thuộc phù hợp hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn chọn đi theo lối cũ, an toàn hơn nhưng chậm chạp. Cuối cùng bệnh cũng thuyên giảm."
+          effects: { health: 1, happiness: -1 }
+
+- id: future_antibiotic_new_drug
+  status: draft
+  scene: [city, day]
+  title: "Loại thuốc mới ra mắt"
+  text: "Một loại thuốc kháng khuẩn mới vừa được cấp phép sau nhiều năm nghiên cứu. Tin tức làm giới y tế thở phào."
+  when: "age>=10"
+  scenario: antibiotic_crisis
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đọc tin mà thấy lòng nhẹ đi. Với nhiều người, đây là tia hy vọng sau những năm lo lắng."
+      effects: { happiness: 3, health: 1 }
+    - weight: 1
+      text: "Giá thuốc ban đầu quá cao, chỉ người khá giả mới tiếp cận được. Bạn tiếc cho những ai chưa thể có."
+      effects: { happiness: -1, knowledge: 1 }
+
+# ---- medical_breakthrough: Bước đột phá y học ----
+- id: future_medical_gene_therapy
+  status: draft
+  scene: [city, day]
+  title: "Liệu pháp chữa bệnh cũ"
+  text: "Một căn bệnh mãn tính đã theo gia đình bạn nhiều đời nay có thể được chữa dứt điểm bằng liệu pháp mới."
+  when: "age>=15"
+  scenario: medical_breakthrough
+  weight: 3
+  once: true
+  choices:
+    - id: treat
+      label: "Đăng ký điều trị"
+      outcomes:
+        - weight: 3
+          text: "Sau đợt điều trị, bạn không còn bị căn bệnh cũ giày vò. Bạn nhìn tương lai bằng ánh mắt khác."
+          effects: { health: 6, happiness: 4, wealth: -2 }
+        - weight: 1
+          text: "Hiệu quả chỉ một phần, nhưng bạn khỏe hơn hẳn so với trước."
+          effects: { health: 3, wealth: -2, happiness: 1 }
+    - id: skip
+      label: "Chưa dám, đợi thêm kết quả"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc thêm tài liệu và nói chuyện với bác sĩ. Quyết định dừng lại để cân nhắc kỹ hơn."
+          effects: { knowledge: 2 }
+
+- id: future_medical_early_screening
+  status: draft
+  scene: [city, day]
+  title: "Xét nghiệm phát hiện sớm"
+  text: "Một xét nghiệm máu đơn giản có thể phát hiện nhiều bệnh nặng từ rất sớm. Phòng khám gần nhà bạn bắt đầu cung cấp dịch vụ."
+  when: "age>=30"
+  scenario: medical_breakthrough
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Kết quả cho thấy bạn khỏe mạnh. Bạn thấy yên tâm và lên kế hoạch cho những năm sắp tới."
+      effects: { happiness: 3, health: 1 }
+    - weight: 1
+      text: "Xét nghiệm phát hiện một dấu hiệu bất thường rất sớm. Bạn được điều trị kịp thời và qua cơn nguy hiểm gọn nhẹ."
+      effects: { health: 2, happiness: -1, wealth: -1 }
+
+- id: future_medical_longer_lives
+  status: draft
+  scene: [hearth, day]
+  title: "Ông bà sống thêm nhiều năm"
+  text: "Tuổi thọ trung bình tăng thấy rõ. Ông bà bạn, vốn tưởng chẳng còn lâu, nay vẫn khỏe mạnh và vẫn chờ cháu về mỗi dịp lễ."
+  when: "age>=12"
+  scenario: medical_breakthrough
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn có thêm nhiều mùa nghe ông bà kể chuyện cũ. Những câu chuyện ấy ở lại trong lòng bạn."
+      effects: { relations: 4, happiness: 3, knowledge: 1 }
+    - weight: 1
+      text: "Cả nhà phải sắp xếp lại việc chăm lo cho những người sống thọ hơn. Gánh nặng mới nhưng ai cũng cam lòng."
+      effects: { relations: 2, wealth: -2 }
+
+- id: future_medical_clinic_arrives
+  status: draft
+  scene: [village, day]
+  title: "Trạm y tế mới"
+  text: "Một trạm y tế nhỏ với thiết bị chẩn đoán từ xa được lắp đặt ngay trong xã. Người dân không còn phải đi cả ngày đường để khám."
+  when: "age>=6"
+  scenario: medical_breakthrough
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn được khám ngay gần nhà và nhận được lời khuyên tận tình. Nhiều bệnh tật nhỏ được xử lý trước khi thành lớn."
+      effects: { health: 3, happiness: 2 }
+    - weight: 1
+      text: "Thiết bị đôi khi trục trặc vì mất điện, nhưng người trong xã vẫn quý trạm hơn bất kỳ thứ gì."
+      effects: { health: 1, relations: 1 }
+
+- id: future_medical_choice_of_cost
+  status: draft
+  scene: [city, desk, day]
+  title: "Phương pháp tốt nhưng đắt"
+  text: "Bác sĩ đề nghị một phương pháp điều trị mới hiệu quả hơn hẳn, nhưng chi phí vượt quá khả năng bình thường của bạn."
+  when: "age>=20"
+  scenario: medical_breakthrough
+  weight: 3
+  once: true
+  choices:
+    - id: borrow
+      label: "Vay mượn để theo phương pháp mới"
+      outcomes:
+        - weight: 3
+          text: "Bạn khỏi bệnh nhanh chóng và trở lại làm việc. Khoản nợ nặng nhưng đáng giá."
+          effects: { health: 6, wealth: -5, happiness: 2 }
+        - weight: 1
+          text: "Hiệu quả tốt nhưng khoản nợ kéo dài nhiều năm khiến bạn phải thắt chặt chi tiêu."
+          effects: { health: 4, wealth: -7, happiness: -1 }
+    - id: standard
+      label: "Chọn phương pháp thông thường, rẻ hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn theo phác đồ cũ. Bệnh thuyên giảm chậm hơn nhưng túi tiền bạn vẫn nguyên vẹn."
+          effects: { health: 2, wealth: -1 }

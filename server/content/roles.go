@@ -121,13 +121,25 @@ type Role struct {
 	entry *vm.Program
 }
 
-// EndOfWorlds is the placeholder content of the End of the Three Worlds (phase 5b designs the real one).
+// EndChoice is one way out of the End of the Three Worlds.
+type EndChoice struct {
+	Label string `yaml:"label"`
+	Text  string `yaml:"text"`
+}
+
+// EndOfWorlds is the content of the End of the Three Worlds: the line each Life or Afterlife meets, then the scene
+// where the Soul crosses the Kalpa or Abides.
 type EndOfWorlds struct {
 	ID            string `yaml:"id"` // review key: its player-facing text goes through the release gate
 	CardMeta      `yaml:",inline"`
-	Title         string `yaml:"title"`
-	LifeText      string `yaml:"life_text"`      // for a Life alive in the last year
-	AfterlifeText string `yaml:"afterlife_text"` // for an Afterlife whose mortal time reaches it
+	Title         string    `yaml:"title"`
+	LifeText      string    `yaml:"life_text"`      // for a Life alive in the last year
+	AfterlifeText string    `yaml:"afterlife_text"` // for an Afterlife whose mortal time reaches it
+	SceneText     string    `yaml:"scene_text"`     // the scene a Soul present at the end plays
+	Cross         EndChoice `yaml:"cross"`          // cross the Kalpa
+	Abide         EndChoice `yaml:"abide"`          // use the collapse to Abide or reach Buddhahood
+	Imprint       string    `yaml:"imprint"`        // the Imprint crossing gives (Kalpa-crosser)
+	Memory        int       `yaml:"memory"`         // the past-life memory a crossing keeps at least (0–100)
 }
 
 // Role looks a Role up by id (nil if unknown).

@@ -82,6 +82,8 @@ type Env struct {
 	Soul       map[string]int `expr:"soul"`     // Cosmology stats by id, in the Afterlife
 	Role       string         `expr:"role"`     // the Afterlife Role held ("" if none)
 	Rank       string         `expr:"rank"`     // the rank id in that Role
+	Kalpa      int            `expr:"kalpa"`    // the Soul's Kalpa (1 = the first; an Anomaly of a former Kalpa needs more)
+	Unrest     float64        `expr:"unrest"`   // unrest the World Line adds to the Territory–year (0 without a scenario)
 }
 
 // Life is the shared configuration of a Life (life.yml).
@@ -176,7 +178,9 @@ type Event struct {
 	// Pursuits: the event needs one of them as main or secondary Pursuit (empty = any).
 	Pursuits []string `yaml:"pursuits"`
 	// Realms: an Afterlife event, drawn only while the Soul is in one of them (empty = a Life event).
-	Realms   []string  `yaml:"realms"`
+	Realms []string `yaml:"realms"`
+	// Scenario: the card belongs to a World Line scenario and is drawn only while it is active in the Life's Territory.
+	Scenario string    `yaml:"scenario"`
 	Weight   float64   `yaml:"weight"`
 	Once     bool      `yaml:"once"`
 	Outcomes []Outcome `yaml:"outcomes"`
@@ -207,6 +211,7 @@ type Bundle struct {
 	Scene     *SceneVocab // the scene vocabulary and what scenes are inferred from
 	Pursuits  []*Pursuit  // in file order; exactly one is the default
 	Events    []*Event    // ordered by id so results are deterministic
+	Scenarios []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
 	byID      map[string]*Event
 	briefs    map[string]*Brief
 }
@@ -235,6 +240,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	}
 
 	b.World = loadWorld(files, add)
+	b.loadFuture(files, add)
 	b.loadBriefs(files, add)
 	b.loadScene(files, add)
 	b.loadAfterlife(files, add)
@@ -327,6 +333,9 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		if b.Pursuit(id) == nil {
 			bad("broken reference pursuits=%q", id)
 		}
+	}
+	if e.Scenario != "" && b.Scenario(e.Scenario) == nil {
+		bad("broken reference scenario=%q", e.Scenario)
 	}
 	for _, id := range e.Realms {
 		if b.Afterlife.Realm(id) == nil {

@@ -8,6 +8,7 @@ import (
 
 	"connectrpc.com/connect"
 
+	"cestlavie/server/content"
 	pb "cestlavie/server/gen/cestlavie/v1"
 	"cestlavie/server/internal/engine"
 	"cestlavie/server/internal/store"
@@ -107,6 +108,7 @@ func (s *Service) GetChronicle(ctx context.Context, _ *connect.Request[pb.GetChr
 		}
 		for _, rec := range recs {
 			cs.Lives = append(cs.Lives, s.chronicleLife(rec))
+			cs.Kalpa = int32(max(int(cs.Kalpa), rec.Kalpa))
 		}
 		out.Souls = append(out.Souls, cs)
 	}
@@ -117,6 +119,7 @@ func (s *Service) GetChronicle(ctx context.Context, _ *connect.Request[pb.GetChr
 func (s *Service) chronicleLife(rec engine.LifeRecord) *pb.ChronicleLife {
 	l := &pb.ChronicleLife{
 		No: int32(rec.No), BirthYear: int32(rec.BirthYear), Faith: rec.Faith, Age: int32(rec.Age), Ending: rec.Ending,
+		Kalpa: int32(max(rec.Kalpa, 1)),
 		Legacy: &pb.Legacy{
 			Wealth: int32(rec.Legacy.Wealth), Power: int32(rec.Legacy.Power), Longevity: int32(rec.Legacy.Longevity),
 			Happiness: int32(rec.Legacy.Happiness), Lineage: int32(rec.Legacy.Lineage), HistoricalMark: int32(rec.Legacy.HistoricalMark),
@@ -128,6 +131,7 @@ func (s *Service) chronicleLife(rec engine.LifeRecord) *pb.ChronicleLife {
 	if r := s.c.Afterlife.Realm(rec.Realm); r != nil {
 		l.RealmName = r.Name
 	}
+	l.Scenarios = scenarioNames(s.c, rec.Scenarios)
 	l.RealmNames = []string{}
 	for _, id := range rec.Realms {
 		if r := s.c.Afterlife.Realm(id); r != nil {
@@ -143,4 +147,15 @@ func (s *Service) chronicleLife(rec engine.LifeRecord) *pb.ChronicleLife {
 		}
 	}
 	return l
+}
+
+// scenarioNames puts the display names on the scenario ids a record keeps (an id the content dropped is left out).
+func scenarioNames(c *content.Bundle, ids []string) []string {
+	names := []string{}
+	for _, id := range ids {
+		if sc := c.Scenario(id); sc != nil {
+			names = append(names, sc.Name)
+		}
+	}
+	return names
 }

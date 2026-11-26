@@ -1,0 +1,329 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Cards of the World Line scenarios of climate shocks (phase 5b): heat_waves, rising_seas, great_drought.
+# A card is drawn only while its scenario is in the Soul's World Line and active in the Life's Territory and year.
+# Fiction about the future. All cards are draft.
+
+# ---- heat_waves: Những mùa nóng chết người ----
+- id: future_heat_sleepless_night
+  status: draft
+  scene: [city, night, summer]
+  title: "Đêm nóng không ngủ được"
+  text: "Nhiệt độ ban đêm vẫn không chịu hạ. Quạt chạy hết công suất mà căn phòng vẫn hầm hập như cái lò."
+  when: "age>=6"
+  scenario: heat_waves
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn trải chiếu ra sân, ngủ chập chờ cùng cả xóm. Sáng ra ai cũng phờ phạc nhưng vẫn kịp chào nhau."
+      effects: { health: -2, relations: 2 }
+    - weight: 1
+      text: "Nhiều đêm liền thiếu ngủ khiến bạn kiệt sức, làm việc gì cũng sai sót."
+      effects: { health: -4, happiness: -3 }
+
+- id: future_heat_elders
+  status: draft
+  scene: [village, day, summer]
+  title: "Người già trong cơn nóng"
+  text: "Đợt nóng lên tới đỉnh. Hàng xóm báo có cụ già sống một mình không chịu ra khỏi nhà, cửa đóng kín cả ngày."
+  when: "age>=14"
+  scenario: heat_waves
+  weight: 3
+  once: true
+  choices:
+    - id: check
+      label: "Qua tận nơi xem cụ thế nào"
+      outcomes:
+        - weight: 2
+          text: "Bạn thấy cụ mệt lả. Bạn đưa cụ nước mát và quạt cho đến khi cụ khỏe lại, mắt cụ rưng rưng cảm ơn."
+          effects: { relations: 4, happiness: 3, renown: 1 }
+        - weight: 1
+          text: "Bạn đến muộn một chút, cụ đã phải đi cấp cứu. Bạn ở lại trông nhà giúp và lòng thấy day dứt."
+          effects: { happiness: -2, relations: 2 }
+    - id: call
+      label: "Gọi người phụ trách khu phố tới lo"
+      outcomes:
+        - weight: 1
+          text: "Người của khu phố tới kịp và đưa cụ đi. Bạn nhẹ lòng vì đã báo đúng lúc."
+          effects: { relations: 1, happiness: 1 }
+
+- id: future_heat_crops_fail
+  status: draft
+  scene: [village, famine, summer]
+  title: "Mùa màng héo úa"
+  text: "Nắng gắt kéo dài làm cây trồng cháy lá, giá rau củ ngoài chợ lên từng ngày."
+  when: "age>=16"
+  scenario: heat_waves
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn phải mua rau củ đắt hơn nhiều. Bữa cơm đơn giản hơn nhưng ai cũng cố vui vẻ."
+      effects: { wealth: -3, happiness: -2 }
+    - weight: 1
+      text: "Bạn có sẵn vườn nhỏ cùng giàn che nắng nên thu hoạch được ít rau, đủ cho cả nhà và chia thêm cho hàng xóm."
+      effects: { relations: 3, wealth: 1 }
+
+- id: future_heat_cooling_center
+  status: draft
+  scene: [city, day, summer]
+  title: "Nơi trú mát cộng đồng"
+  text: "Khu phố mở một hội trường có máy lạnh cho mọi người vào tránh nóng. Ban tổ chức đang tìm người trông coi."
+  when: "age>=16"
+  scenario: heat_waves
+  weight: 3
+  once: true
+  choices:
+    - id: volunteer
+      label: "Nhận trông coi mấy ngày"
+      outcomes:
+        - weight: 1
+          text: "Bạn quen thêm khối người trong khu, nghe được nhiều chuyện đời. Mệt, nhưng bạn thấy mình có ích."
+          effects: { relations: 4, happiness: 2, health: -1 }
+    - id: visit
+      label: "Chỉ ghé tránh nóng"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi trong làn gió mát cả buổi chiều, nghe đám trẻ cười đùa. Một ngày dễ chịu hiếm hoi."
+          effects: { health: 2, happiness: 2 }
+
+- id: future_heat_storm
+  status: draft
+  scene: [village, rain, summer]
+  title: "Cơn mưa giải nhiệt"
+  text: "Sau hàng tuần nắng cháy, một cơn mưa dông đổ xuống. Người ta chạy ra ngoài, đứng dưới mưa mà cười."
+  when: "age>=4"
+  scenario: heat_waves
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đứng dưới mưa cho đến khi ướt sũng. Cái mát lạnh khiến cả người nhẹ bẫng."
+      effects: { happiness: 4, health: 1 }
+    - weight: 1
+      text: "Mưa lớn gây ngập cục bộ, bạn phải xắn quần tát nước khỏi nhà. Mệt nhưng vẫn vui."
+      effects: { health: -1, relations: 1, happiness: 1 }
+
+# ---- rising_seas: Nước biển dâng nuốt đồng bằng ----
+- id: future_sea_salt_fields
+  status: draft
+  scene: [village, flood, day]
+  title: "Ruộng nhiễm mặn"
+  text: "Nước biển tràn sâu vào kênh rạch. Lúa vừa trổ bông đã úa vàng, đất ruộng trắng xóa những vệt muối."
+  when: "age>=16"
+  scenario: rising_seas
+  weight: 3
+  once: true
+  choices:
+    - id: switch_crop
+      label: "Đổi sang giống chịu mặn hoặc nuôi tôm"
+      outcomes:
+        - weight: 2
+          text: "Vụ đầu còn vất vả, nhưng đến vụ sau bạn đã quen tay. Thu nhập tuy khác xưa nhưng vẫn đủ sống."
+          effects: { wealth: 2, knowledge: 2, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Giống mới hợp đất không như dự tính. Vốn đầu tư rơi vãi, bạn phải vay thêm."
+          effects: { wealth: -6, happiness: -3 }
+    - id: hold
+      label: "Giữ nguyên ruộng, hy vọng mùa sau"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Mùa sau nước mặn còn vào sâu hơn. Ruộng nhà bạn gần như mất trắng."
+          effects: { wealth: -8, happiness: -4 }
+
+- id: future_sea_flooded_street
+  status: draft
+  scene: [city, flood, rain]
+  title: "Phố ngập mỗi kỳ triều cường"
+  text: "Mỗi tháng hai lần, nước triều dâng ngập đường phố. Xe cộ chết máy, người ta lội nước đi làm, nước cứ lên xuống bằng chính nhịp thở của biển."
+  when: "age>=8"
+  scenario: rising_seas
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đã quen đi trong nước, thậm chí còn nghĩ ra vài mẹo kê cao đồ đạc. Cuộc sống cứ thế chảy trôi theo triều."
+      effects: { health: -1, knowledge: 1 }
+    - weight: 1
+      text: "Nước tràn vào tận nhà làm hỏng một góc đồ đạc. Bạn mất cả buổi dọn dẹp, lòng ủ ê."
+      effects: { wealth: -3, happiness: -2 }
+
+- id: future_sea_leaving_village
+  status: draft
+  scene: [village, flood, day]
+  title: "Làng bắt đầu dọn đi"
+  text: "Hết nhà này đến nhà khác trong làng đóng cửa, chuyển lên vùng đất cao hơn. Hôm nay đến lượt nhà bên cạnh bạn."
+  when: "age>=14"
+  scenario: rising_seas
+  weight: 3
+  once: true
+  choices:
+    - id: follow
+      label: "Chuyển đi theo mọi người"
+      outcomes:
+        - weight: 2
+          text: "Bạn bắt đầu lại ở nơi đất cao, xa mồ mả tổ tiên. Chỗ mới lạ lẫm nhưng an toàn hơn."
+          effects: { wealth: -3, happiness: -3, health: 1, relations: -1 }
+        - weight: 1
+          text: "Bà con cùng làng vẫn ở gần nhau, cùng dựng lại xóm mới. Nỗi nhớ quê vơi đi phần nào."
+          effects: { relations: 3, happiness: -1, wealth: -2 }
+    - id: stay
+      label: "Ở lại giữ nhà và mồ mả"
+      outcomes:
+        - weight: 2
+          text: "Bạn nâng nền nhà, đắp bờ bao quanh. Cuộc sống nhọc nhằn hơn nhưng bạn không phải rời quê."
+          effects: { wealth: -5, happiness: 1, health: -2 }
+        - weight: 1
+          bad: true
+          text: "Một đợt triều cao kỷ lục làm sập bờ bao. Bạn mất nhiều đồ đạc và phải chạy lũ giữa đêm."
+          effects: { wealth: -8, health: -6, happiness: -5 }
+
+- id: future_sea_dike_work
+  status: draft
+  scene: [village, flood, day]
+  title: "Đắp đê chống triều"
+  text: "Cả xã hô hào ra đắp con đê mới chắn nước mặn. Ai có sức đều được kêu gọi góp công."
+  when: "age>=14 && age<=65"
+  scenario: rising_seas
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn gánh đất cùng bà con suốt mấy tuần. Con đê hoàn thành và cả xóm đứng nhìn nước lên mà không còn sợ."
+      effects: { health: -2, relations: 4, happiness: 2, renown: 1 }
+    - weight: 1
+      text: "Con đê vừa xong thì một cơn bão phá vỡ một đoạn. Bà con lặng lẽ kéo nhau ra đắp lại."
+      effects: { health: -3, relations: 2, happiness: -2 }
+
+- id: future_sea_new_homeland
+  status: draft
+  scene: [city, day]
+  title: "Khu tái định cư mới"
+  text: "Chính quyền công bố khu đô thị trên đất cao dành cho người mất nhà vì nước biển. Hồ sơ đăng ký đang mở."
+  when: "age>=18"
+  scenario: rising_seas
+  weight: 3
+  once: true
+  choices:
+    - id: apply
+      label: "Nộp hồ sơ xin chuyển đến"
+      outcomes:
+        - weight: 2
+          text: "Bạn được nhận một căn hộ nhỏ ở khu mới. Quanh bạn là những gương mặt cùng cảnh ngộ, cùng dựng lại cuộc sống."
+          effects: { wealth: 1, happiness: 2, relations: 2 }
+        - weight: 1
+          text: "Hồ sơ của bạn nằm chờ rất lâu, bạn vẫn phải sống trong cảnh bấp bênh."
+          effects: { happiness: -3 }
+    - id: decline
+      label: "Ở lại nơi mình đã quen"
+      outcomes:
+        - weight: 1
+          text: "Bạn từ chối. Cuộc sống ở nơi cũ khó khăn hơn, nhưng đó vẫn là nhà của bạn."
+          effects: { happiness: 1, wealth: -2 }
+
+# ---- great_drought: Hạn lớn và nạn đói ----
+- id: future_drought_dry_well
+  status: draft
+  scene: [village, famine, day]
+  title: "Giếng cạn nước"
+  text: "Giếng làng cạn đến tận đáy. Người ta phải đi bộ hàng giờ để lấy từng xô nước đục."
+  when: "age>=8"
+  scenario: great_drought
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn cùng mọi người xếp hàng lấy nước, chia nhau từng gáo. Ai cũng khát nhưng không ai tranh giành."
+      effects: { health: -3, relations: 2 }
+    - weight: 1
+      text: "Nước bẩn khiến bạn đau bụng nhiều ngày. Bạn gầy rộc đi thấy rõ."
+      effects: { health: -7, happiness: -2 }
+
+- id: future_drought_rice_price
+  status: draft
+  scene: [market, famine, day]
+  title: "Giá lương thực tăng vọt"
+  text: "Kho lương cạn đáy. Giá một bát cơm bằng cả bữa ăn của mấy ngày trước, người ta xì xào về chuyện tích trữ."
+  when: "age>=14"
+  scenario: great_drought
+  weight: 3
+  once: true
+  choices:
+    - id: share
+      label: "Chia bớt lương thực cho hàng xóm"
+      outcomes:
+        - weight: 1
+          text: "Cả xóm cùng nấu chung nồi cháo loãng. Ai cũng đói nhưng không ai bị bỏ lại phía sau."
+          effects: { relations: 5, happiness: 2, health: -2, wealth: -2 }
+    - id: hoard
+      label: "Tích trữ cho gia đình mình"
+      outcomes:
+        - weight: 2
+          text: "Gia đình bạn đủ ăn qua cơn đói. Nhưng mỗi lần đi qua cổng nhà hàng xóm, bạn thấy họ tránh ánh mắt mình."
+          effects: { health: 1, relations: -5, wealth: -1 }
+        - weight: 1
+          bad: true
+          text: "Chuyện tích trữ bị lộ, đám đông giận dữ kéo đến. Bạn phải nhượng lại phần lớn số lương thực."
+          effects: { relations: -6, wealth: -4, heat: 6 }
+
+- id: future_drought_exodus
+  status: draft
+  scene: [village, famine, day]
+  title: "Dòng người rời quê"
+  text: "Cả trăm hộ trong vùng đã gói ghém đồ đạc ra thành phố tìm kế sinh nhai. Làng xóm vắng dần từng ngày."
+  when: "age>=16"
+  scenario: great_drought
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn quyết định theo họ lên phố làm thuê. Công việc nặng nhọc nhưng ngày nào cũng có bát cơm."
+      effects: { wealth: 2, health: -3, relations: -1, happiness: -2 }
+    - weight: 1
+      text: "Bạn ở lại, trông nom nhà cửa cho những người đã đi. Xóm vắng, bóng bạn đổ dài trên con đường làng."
+      effects: { happiness: -3, relations: -1, health: -1 }
+
+- id: future_drought_aid_convoy
+  status: draft
+  scene: [village, day]
+  title: "Đoàn xe cứu trợ"
+  text: "Một đoàn xe chở nước và lương thực tiến vào làng, bụi mù trời. Mọi người ùa ra, cố giữ trật tự."
+  when: "age>=6"
+  scenario: great_drought
+  weight: 3
+  once: true
+  choices:
+    - id: queue
+      label: "Xếp hàng chờ đến lượt"
+      outcomes:
+        - weight: 3
+          text: "Bạn kiên nhẫn chờ và nhận được phần của mình. Người của đoàn cứu trợ mỉm cười gật đầu với bạn."
+          effects: { health: 3, happiness: 2 }
+        - weight: 1
+          text: "Hàng quá dài, hàng hóa hết trước khi tới lượt bạn. Bạn về, hy vọng đợt sau."
+          effects: { happiness: -2 }
+    - id: help
+      label: "Phụ bốc hàng và chia cho người yếu"
+      outcomes:
+        - weight: 1
+          text: "Bạn dành cả ngày giúp đoàn bốc dỡ rồi mang phần đến cho các cụ già và trẻ nhỏ. Mệt nhưng lòng thanh thản."
+          effects: { relations: 4, renown: 2, health: -1, happiness: 2 }
+
+- id: future_drought_first_rain
+  status: draft
+  scene: [village, rain, day]
+  title: "Cơn mưa đầu tiên"
+  text: "Sau bao mùa khô hạn, bầu trời cuối cùng cũng kéo mây. Giọt mưa đầu tiên rơi xuống nền đất nứt nẻ, bốc lên mùi đất ngai ngái."
+  when: "age>=4"
+  scenario: great_drought
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Cả làng ùa ra sân. Bạn đứng giữa trời mưa, nước mắt hòa cùng nước mưa mà không ai nhận ra."
+      effects: { happiness: 6, relations: 2, health: 1 }
+    - weight: 1
+      text: "Mưa chỉ kéo dài một buổi rồi tạnh, đất vẫn chưa đủ ẩm. Nhưng niềm hy vọng đã quay lại."
+      effects: { happiness: 3 }

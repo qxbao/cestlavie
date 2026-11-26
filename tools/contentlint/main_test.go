@@ -88,6 +88,9 @@ func TestLint(t *testing.T) {
 		{"card with an invalid status", "", "card-bad-status", "status \"done\" must be \"draft\", \"checked\" or \"reviewed\""},
 		{"card without a status", "", "card-missing-status", "status \"\" must be \"draft\", \"checked\" or \"reviewed\""},
 		{"sensitive that is not a boolean", "", "card-bad-sensitive", "cannot unmarshal"},
+		{"scenario window starts in the fixed past", "", "scenario-bad-window", "the past up to 2025 is fixed"},
+		{"scenario touches an unknown Territory", "", "scenario-unknown-territory", "unknown Territory \"atlantis\""},
+		{"scenario with an unknown modifier", "", "scenario-bad-modifier", "unknown modifier \"luck\""},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -133,9 +136,9 @@ func TestRelease(t *testing.T) {
 	if err != nil || len(cards) == 0 {
 		t.Fatalf("cards: %d, %v", len(cards), err)
 	}
-	set := func(c review.Card, s string) {
+	set := func(statuses map[string]string) { // one pass over the content, whatever the number of cards
 		t.Helper()
-		if err := review.SetStatus(dir, c.Key, s); err != nil {
+		if err := review.SetStatuses(dir, statuses); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -146,9 +149,11 @@ func TestRelease(t *testing.T) {
 	}
 
 	// Every card checked by the AI pass, but no human sample yet: blocked.
+	checked := map[string]string{}
 	for _, c := range cards {
-		set(c, "checked")
+		checked[c.Key] = "checked"
 	}
+	set(checked)
 	if got, err := release(); err == nil || !strings.Contains(got, "the sample needs") {
 		t.Fatalf("release must require a human sample per group, got err=%v\n%s", err, got)
 	}
@@ -162,12 +167,14 @@ func TestRelease(t *testing.T) {
 	for g, n := range size {
 		need[g] = (n*int(review.SampleShare*100) + 99) / 100
 	}
+	reviewed := map[string]string{}
 	for _, c := range cards {
 		if c.Sensitive || need[review.Group(c)] > 0 {
-			set(c, "reviewed")
+			reviewed[c.Key] = "reviewed"
 			need[review.Group(c)]--
 		}
 	}
+	set(reviewed)
 	if got, err := release(); err != nil {
 		t.Fatalf("release must pass with checked cards and a reviewed sample: %v\n%s", err, got)
 	}
@@ -177,7 +184,7 @@ func TestRelease(t *testing.T) {
 	if err := review.Record(dir, flagged.Bucket, review.Verdict{Card: flagged.Key, By: "human", Verdict: "flag", Note: "Sai năm"}); err != nil {
 		t.Fatal(err)
 	}
-	set(flagged, "draft")
+	set(map[string]string{flagged.Key: "draft"})
 	if got, err := release(); err == nil || !strings.Contains(got, "review it in full") {
 		t.Fatalf("a flagged card must reopen its group in full, got err=%v\n%s", err, got)
 	}

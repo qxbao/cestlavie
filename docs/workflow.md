@@ -15,6 +15,7 @@ How work moves from an idea to a commit. Read this with `docs/roadmap.md` (what 
 - Prefer `--worktree` for a ticket that does not touch content cards, so the user can polish or review content on the main tree meanwhile. A `--shared` ticket owns the tree: do not edit files while it runs (its read-only review blocks on any change).
 - **Commands only the user may run** (Bint refuses them inside Claude Code, `!` included, because it sees `CLAUDECODE`): `bint task approve`, `bint run resume --accept | --fix-round | --drop-goal | --slice`, `bint knowledge approve`. Ask the user to run them in a separate terminal.
 - A frozen goal gate that failed for an environmental reason (e.g. Docker could not map a port) is not re-run by `resume` or `bint task verify`; the way out is `--drop-goal` (the probe files stay and still run in `make check`). A probe that reads a file which no longer exists has to be fixed by hand after the task stops.
+- When b-feat reports that a frozen probe itself is broken (it cannot go green in any implementation, e.g. a nil map or a missing file), check the claim, fix the probe line by hand and ask the user for `--drop-goal` straight away: Bint rejects any edit to a frozen probe, so `--answer` only buys one wasted b-feat run.
 - Check `bint task set` results with `bint task show`: additions have been silently lost once.
 
 ## After a ticket finishes (before committing)

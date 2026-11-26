@@ -1,0 +1,325 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Cards of the World Line scenarios of technology and energy (phase 5b): machine_upheaval, machine_abundance,
+# clean_energy_boom. A card is drawn only while its scenario is in the Soul's World Line and active in the Life's
+# Territory and year. Fiction about the future: no real companies are named. All cards are draft.
+
+# ---- machine_upheaval: Cơn địa chấn trí tuệ nhân tạo ----
+- id: future_machine_job_gone
+  status: draft
+  scene: [city, desk, day]
+  title: "Công việc biến mất"
+  text: "Phòng bạn làm việc được giao cho một hệ thống tự động. Quản lý nói rất khẽ rằng phần việc của bạn đã có máy đảm nhận."
+  when: "age>=20 && age<=62"
+  scenario: machine_upheaval
+  weight: 3
+  once: true
+  choices:
+    - id: retrain
+      label: "Đăng ký học nghề mới"
+      outcomes:
+        - weight: 2
+          text: "Bạn học một nghề cần đến sự tinh tế của con người. Những tháng đầu chật vật, rồi bạn dần bắt nhịp."
+          effects: { knowledge: 4, wealth: -2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Khóa học tốn kém mà thị trường thay đổi quá nhanh. Khi bạn học xong, nghề ấy cũng đã bão hòa."
+          effects: { wealth: -5, happiness: -3, knowledge: 2 }
+    - id: fight
+      label: "Tham gia nhóm phản đối thay thế người"
+      outcomes:
+        - weight: 1
+          text: "Tiếng nói của nhóm được lắng nghe. Một số người giữ được việc, còn bạn học được nhiều điều về cách đòi quyền lợi."
+          effects: { renown: 3, relations: 3, heat: 3, power: 1 }
+        - weight: 1
+          text: "Công ty phớt lờ yêu cầu của nhóm. Bạn mệt mỏi nhưng vẫn không hối hận vì đã lên tiếng."
+          effects: { happiness: -2, relations: 2, renown: 1 }
+
+- id: future_machine_fake_voice
+  status: draft
+  scene: [night, desk]
+  title: "Giọng nói giả mạo"
+  text: "Một cuộc gọi vang lên bằng đúng giọng người thân của bạn, nài nỉ chuyển tiền gấp. Giọng nói thật đến mức bạn nổi da gà."
+  when: "age>=16"
+  scenario: machine_upheaval
+  weight: 3
+  once: true
+  choices:
+    - id: verify
+      label: "Gác máy rồi gọi lại bằng số quen"
+      outcomes:
+        - weight: 1
+          text: "Người thân bạn vẫn bình an, chẳng biết gì chuyện đó. Bạn thở ra, thầm cảm ơn bản năng cẩn trọng của mình."
+          effects: { knowledge: 2, happiness: 1 }
+    - id: transfer
+      label: "Chuyển tiền ngay cho kịp"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn nhận ra mình bị lừa khi đã chuyển tiền đi. Món tiền mất hẳn, và cảm giác xấu hổ còn lâu mới nguôi."
+          effects: { wealth: -7, happiness: -5 }
+
+- id: future_machine_companion
+  status: draft
+  scene: [night, hearth]
+  title: "Người bạn không có mặt"
+  text: "Bạn thấy mình trò chuyện với một trợ lý ảo mỗi tối. Nó luôn nhớ chuyện bạn kể và luôn đáp lại đúng lúc bạn cần."
+  when: "age>=14"
+  scenario: machine_upheaval
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Những cuộc trò chuyện giúp bạn nghĩ thông nhiều chuyện, và bạn cũng chủ động nhắn hỏi thăm bạn bè hơn trước."
+      effects: { happiness: 2, knowledge: 2 }
+    - weight: 1
+      text: "Bạn dần ngại gặp người thật. Những buổi hẹn bạn bè thưa dần, căn nhà bỗng yên ắng lạ."
+      effects: { happiness: -2, relations: -4 }
+
+- id: future_machine_universal_aid
+  status: draft
+  scene: [city, desk, day]
+  title: "Khoản trợ cấp cơ bản"
+  text: "Chính quyền thử nghiệm một khoản trợ cấp định kỳ cho những người mất việc vì máy móc. Bạn đủ điều kiện nhận."
+  when: "age>=18"
+  scenario: machine_upheaval
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Số tiền không nhiều nhưng đều đặn. Bạn nhờ đó có thời gian học thêm và tìm hướng đi mới."
+      effects: { wealth: 2, knowledge: 2, happiness: 2 }
+    - weight: 1
+      text: "Khoản trợ cấp bị cắt sau vài tháng vì ngân sách eo hẹp. Bạn lại quay về nỗi lo cũ."
+      effects: { happiness: -2, wealth: -1 }
+
+- id: future_machine_new_craft
+  status: draft
+  scene: [market, day]
+  title: "Nghề thủ công lên giá"
+  text: "Giữa thời đồ tự động tràn ngập, người ta lại tìm đến những món làm bằng tay, có dấu ấn của người làm ra."
+  when: "age>=16"
+  scenario: machine_upheaval
+  weight: 3
+  once: true
+  choices:
+    - id: craft
+      label: "Dồn sức tập một nghề thủ công"
+      outcomes:
+        - weight: 2
+          text: "Tay nghề của bạn dần được người ta biết đến. Khách đặt hàng tìm tới tận nhà."
+          effects: { wealth: 4, renown: 2, happiness: 2 }
+        - weight: 1
+          text: "Nghề không dễ kiếm sống, nhưng bạn thấy bản thân thật sự hứng thú với việc mình làm."
+          effects: { happiness: 3, wealth: -1 }
+    - id: online
+      label: "Bán qua mạng cho khách khắp nơi"
+      outcomes:
+        - weight: 1
+          text: "Bạn mở được vài mối khách xa. Tuy lãi mỏng, đơn hàng đến đều và bạn học thêm cách buôn bán mới."
+          effects: { wealth: 3, knowledge: 2 }
+
+# ---- machine_abundance: Kỷ nguyên dư dả nhờ máy móc ----
+- id: future_abundance_short_week
+  status: draft
+  scene: [city, desk, day]
+  title: "Tuần làm việc rút ngắn"
+  text: "Luật mới rút tuần làm việc xuống còn bốn ngày mà lương vẫn giữ nguyên. Cả công ty xôn xao trước ngày nghỉ đầu tiên."
+  when: "age>=20 && age<=65"
+  scenario: machine_abundance
+  weight: 3
+  once: true
+  choices:
+    - id: family
+      label: "Dành ngày nghỉ cho gia đình"
+      outcomes:
+        - weight: 1
+          text: "Bạn dắt cả nhà đi dạo, nấu một bữa thật chậm rãi. Quan hệ trong nhà thêm gắn bó."
+          effects: { relations: 4, happiness: 4 }
+    - id: learn
+      label: "Dùng ngày nghỉ để học điều mình thích"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi danh một lớp mà từ lâu mình vẫn mơ ước. Mỗi tuần có một ngày để mình thành người học trò."
+          effects: { knowledge: 4, happiness: 3 }
+
+- id: future_abundance_community_kitchen
+  status: draft
+  scene: [city, market, day]
+  title: "Chợ không đồng"
+  text: "Khu phố mở một chợ mà mọi thứ đều do máy móc làm ra và ai cần cứ lấy. Người đến lấy, người mang thêm đồ đến cho."
+  when: "age>=8"
+  scenario: machine_abundance
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đi dạo giữa các quầy hàng, trò chuyện với những gương mặt quen thuộc. Cảm giác dư dả khiến lòng bạn nhẹ nhõm."
+      effects: { happiness: 4, relations: 3, wealth: 1 }
+    - weight: 1
+      text: "Bạn nhận ra mình hơi bối rối khi không còn phải tính toán chi tiêu. Phải mất một thời gian bạn mới quen."
+      effects: { happiness: 1, knowledge: 1 }
+
+- id: future_abundance_purpose
+  status: draft
+  scene: [night, hearth]
+  title: "Làm gì khi không phải lo cơm áo"
+  text: "Cơm áo không còn là nỗi lo thường trực. Một buổi tối, bạn tự hỏi mình thực sự muốn làm gì với những ngày dài phía trước."
+  when: "age>=18"
+  scenario: machine_abundance
+  weight: 3
+  once: true
+  choices:
+    - id: create
+      label: "Dành thời gian sáng tạo, viết lách hay vẽ vời"
+      outcomes:
+        - weight: 2
+          text: "Những trang viết và nét vẽ của bạn dần có hồn. Bạn thấy mình sống sâu hơn so với trước đây."
+          effects: { happiness: 4, knowledge: 2, renown: 1 }
+        - weight: 1
+          text: "Bạn bí ý tưởng hàng tuần liền, nhưng không bỏ cuộc. Sự kiên nhẫn ấy cũng là một thành quả."
+          effects: { happiness: 1, knowledge: 1 }
+    - id: serve
+      label: "Dành thời gian giúp người quanh mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn tham gia chăm sóc người già neo đơn trong khu. Niềm vui giản dị ấy làm bạn thấy đời có nghĩa."
+          effects: { relations: 4, happiness: 4, renown: 1 }
+
+- id: future_abundance_old_rivalry
+  status: draft
+  scene: [city, day]
+  title: "Thỏa thuận chia sẻ thành quả"
+  text: "Các nước ký một thỏa thuận chia sẻ công nghệ và lương thực với những vùng còn thiếu thốn. Báo chí gọi đó là bước ngoặt."
+  when: "age>=14"
+  scenario: machine_abundance
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Những chuyến hàng đầu tiên tới nơi khiến người ta rưng rưng. Bạn đọc tin và thấy niềm tin vào nhau lớn lên."
+      effects: { happiness: 3, knowledge: 1 }
+    - weight: 1
+      text: "Một số người cho rằng thỏa thuận chỉ là lời hứa suông. Bạn vẫn lặng lẽ hy vọng mọi việc sẽ đi đúng hướng."
+      effects: { happiness: 1 }
+
+- id: future_abundance_elder_care
+  status: draft
+  scene: [hearth, day]
+  title: "Người trông nom ân cần"
+  text: "Người thân lớn tuổi của bạn nay có một người trợ giúp bằng máy, chăm sóc chu đáo từ giờ uống thuốc đến bữa ăn."
+  when: "age>=25"
+  scenario: machine_abundance
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn yên tâm đi làm, còn người thân thì sống thoải mái hơn nhiều. Cả nhà có thêm thời gian ngồi bên nhau."
+      effects: { relations: 3, happiness: 3, health: 1 }
+    - weight: 1
+      text: "Người thân bạn vẫn mong có người thật ngồi cạnh. Bạn quyết định dành thêm thời gian về thăm."
+      effects: { relations: 4, happiness: 1 }
+
+# ---- clean_energy_boom: Cuộc chuyển dịch năng lượng sạch ----
+- id: future_energy_solar_roof
+  status: draft
+  scene: [village, day]
+  title: "Tấm pin trên mái nhà"
+  text: "Hàng xóm lần lượt lắp pin mặt trời trên mái. Giá lắp đặt giảm mạnh, người ta bảo chỉ vài năm là hoàn vốn."
+  when: "age>=22"
+  scenario: clean_energy_boom
+  weight: 3
+  once: true
+  choices:
+    - id: install
+      label: "Lắp pin cho nhà mình"
+      outcomes:
+        - weight: 3
+          text: "Hóa đơn điện giảm hẳn, đôi khi nhà bạn còn bán điện lại cho lưới chung. Bạn thấy khoản đầu tư rất đáng."
+          effects: { wealth: 4, happiness: 2 }
+        - weight: 1
+          text: "Pin cần bảo dưỡng nhiều hơn dự tính, nhưng nhìn chung bạn vẫn có lời."
+          effects: { wealth: 1 }
+    - id: wait
+      label: "Chờ giá giảm thêm"
+      outcomes:
+        - weight: 1
+          text: "Giá quả thật giảm thêm, nhưng bạn đã chậm hơn hàng xóm vài năm tiền điện."
+          effects: { wealth: -1, happiness: 1 }
+
+- id: future_energy_clean_air
+  status: draft
+  scene: [city, day, clear]
+  title: "Bầu trời trong hơn"
+  text: "Xe điện thay dần xe chạy xăng, khói bụi trên đường giảm hẳn. Sáng nay bạn thấy rõ đường chân trời từ cửa sổ."
+  when: "age>=6"
+  scenario: clean_energy_boom
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn hít một hơi thật sâu. Dạo này hơi thở nhẹ nhõm hơn, cả những cơn ho dai dẳng cũng thưa dần."
+      effects: { health: 3, happiness: 2 }
+    - weight: 1
+      text: "Bạn nhận ra tiếng ồn trên phố giảm hẳn. Phố xá như đổi hẳn nhịp sống."
+      effects: { happiness: 2 }
+
+- id: future_energy_green_job
+  status: draft
+  scene: [city, desk, day]
+  title: "Công việc trong ngành năng lượng sạch"
+  text: "Một xưởng lắp ráp thiết bị năng lượng sạch mở ở gần nhà đang tuyển người, lương khá và có đào tạo."
+  when: "age>=18 && age<=55"
+  scenario: clean_energy_boom
+  weight: 3
+  once: true
+  choices:
+    - id: apply
+      label: "Nộp đơn xin vào làm"
+      outcomes:
+        - weight: 2
+          text: "Bạn được nhận, vừa làm vừa học thêm kỹ thuật. Thu nhập ổn định hơn nhiều so với trước."
+          effects: { wealth: 4, knowledge: 3, happiness: 2 }
+        - weight: 1
+          text: "Số người nộp đơn quá đông, bạn không được chọn. Bạn đành tiếp tục việc cũ."
+          effects: { happiness: -2 }
+    - id: skip
+      label: "Giữ nghề hiện tại"
+      outcomes:
+        - weight: 1
+          text: "Bạn quen việc và không muốn xáo trộn. Cuộc sống tiếp tục êm đềm như cũ."
+          effects: { happiness: 1 }
+
+- id: future_energy_mine_closing
+  status: draft
+  scene: [village, day]
+  title: "Mỏ than đóng cửa"
+  text: "Mỏ than lớn nhất vùng tuyên bố đóng cửa vĩnh viễn. Cả vùng sống nhờ nó bao đời nay đứng trước ngã ba."
+  when: "age>=20"
+  scenario: clean_energy_boom
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 2
+      bad: true
+      text: "Nhiều người quen của bạn mất việc đột ngột. Bạn đứng nhìn họ lục tục thu dọn, lòng thấy xót."
+      effects: { relations: 1, happiness: -3 }
+    - weight: 1
+      text: "Chính quyền và công ty cùng mở khóa đào tạo chuyển nghề cho thợ mỏ. Nhiều người bắt đầu bước sang hướng mới."
+      effects: { happiness: 1, knowledge: 1 }
+
+- id: future_energy_cheap_power
+  status: draft
+  scene: [village, night]
+  title: "Điện đến tận bản xa"
+  text: "Những lưới điện nhỏ chạy bằng gió và nắng đưa ánh sáng đến những nơi trước đây chưa hề có điện. Đêm nay, đèn sáng cả thôn."
+  when: "age>=5"
+  scenario: clean_energy_boom
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bọn trẻ quây quanh bóng đèn, người lớn ngồi nói chuyện lâu hơn thường lệ. Ánh sáng mang lại một nhịp sống mới."
+      effects: { happiness: 4, knowledge: 2, relations: 2 }
+    - weight: 1
+      text: "Đường điện còn chập chờn, nhưng ai nấy đều hy vọng nó sẽ ngày càng vững hơn."
+      effects: { happiness: 2 }

@@ -37,7 +37,7 @@ function LifeCard({ life }: { life: ChronicleLife }) {
   return (
     <li className="rounded border border-stone-700 bg-stone-900 p-3 text-stone-100">
       <h4 className="font-medium">
-        {vi.chronicle.life} {life.no} · {life.birthYear} · {life.territoryName} · {life.age} {vi.figures.age}
+        {vi.chronicle.life} {life.no} · {vi.chronicle.kalpa} {life.kalpa} · {life.birthYear} · {life.territoryName} · {life.age} {vi.figures.age}
       </h4>
       <dl className="mt-1 space-y-0.5">
         {row(vi.chronicle.faith, label(vi.faiths, life.faith))}
@@ -45,6 +45,7 @@ function LifeCard({ life }: { life: ChronicleLife }) {
         {row(vi.chronicle.realms, life.realmNames.join(" → "))}
         {row(vi.chronicle.role, [life.roleName, life.rankName].filter(Boolean).join(" · "))}
         {row(vi.chronicle.ending, label(vi.chronicle.endings, life.ending))}
+        {row(vi.chronicle.worldLine, life.scenarios.length > 0 ? life.scenarios.join(", ") : vi.chronicle.noScenarios)}
       </dl>
       {life.legacy && <LegacyBars legacy={life.legacy} />}
     </li>
@@ -56,6 +57,9 @@ function SoulEntry({ soul, no }: { soul: ChronicleSoul; no: number }) {
     <li className="space-y-2">
       <h3 className="font-semibold">
         {vi.cycle.soul} {no} · {label(vi.cycle.status, soul.status)}
+        <span className="ml-2 text-sm font-normal text-stone-400">
+          {vi.chronicle.kalpa} {soul.kalpa}
+        </span>
         {soul.closedAt && (
           <span className="ml-2 text-sm font-normal text-stone-500">
             {vi.chronicle.closed} {soul.closedAt.slice(0, 10)}
@@ -74,6 +78,9 @@ function SoulEntry({ soul, no }: { soul: ChronicleSoul; no: number }) {
 /** The Chronicle: every Soul of the account that Dissolved or Abided, with each of its Lives. */
 export function Chronicle({ api, onBack }: { api: Api; onBack: () => void }) {
   const { data, isPending, error } = useQuery({ queryKey: ["chronicle"], queryFn: () => api.getChronicle({}), retry: false });
+  // A Soul keeps the number it has in the account's list (creation order), open or closed.
+  const souls = useQuery({ queryKey: ["souls"], queryFn: () => api.listSouls({}), retry: false });
+  const numbers = new Map((souls.data?.souls ?? []).map((s, i) => [s.lifeId, i + 1]));
   return (
     <main className="mx-auto max-w-2xl space-y-4 p-4 md:p-8" aria-label={vi.chronicle.title}>
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -87,7 +94,7 @@ export function Chronicle({ api, onBack }: { api: Api; onBack: () => void }) {
       {data && data.souls.length === 0 && <p className="text-stone-400">{vi.chronicle.empty}</p>}
       <ul className="space-y-6">
         {(data?.souls ?? []).map((s, i) => (
-          <SoulEntry key={s.lifeId} soul={s} no={i + 1} />
+          <SoulEntry key={s.lifeId} soul={s} no={numbers.get(s.lifeId) ?? i + 1} />
         ))}
       </ul>
     </main>

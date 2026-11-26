@@ -21,6 +21,13 @@ const varietyLives = 20
 // cycleSouls is how many Souls are played for the Cycle & Souls rates.
 const cycleSouls = 1500
 
+// The World Line report draws futureWorldLines World Lines and plays futureSouls Souls (at most futureMaxLives Lives each) towards the End.
+const (
+	futureWorldLines = 10000
+	futureSouls      = 300
+	futureMaxLives   = 12
+)
+
 // Paths are the six proof paths and the default Pursuit, in report order.
 var Paths = []string{"civil", "trade", "military", "gang", "corrupt", "con", "daily"}
 
@@ -30,6 +37,7 @@ func main() {
 	only := flag.String("path", "", "run only this Pursuit")
 	afterlife := flag.Int("afterlife", 0, "play this many whole cycles (Life, Judgment, Afterlife) instead of the proof paths and print the Afterlife report")
 	variety := flag.Bool("variety", true, "also print the variety measure per bucket (skip with -variety=false)")
+	future := flag.Bool("future", false, "print only the World Line report: scenario draw rates and Souls reaching the End")
 	flag.Parse()
 	dir := "../content"
 	if flag.NArg() > 0 {
@@ -39,6 +47,15 @@ func main() {
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
+	}
+	if *future {
+		fr, err := balance.FutureSimulate(b, futureWorldLines, futureSouls, futureMaxLives, *seed)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		PrintFuture(os.Stdout, b, fr)
+		return
 	}
 	if *afterlife > 0 {
 		r, err := balance.AfterlifeSimulate(b, balance.AfterlifeConfig{Souls: *afterlife, Seed: *seed})
@@ -67,6 +84,14 @@ func main() {
 			os.Exit(1)
 		}
 		PrintCycle(os.Stdout, cr)
+	}
+	if *only == "" {
+		fr, err := balance.FutureSimulate(b, futureWorldLines, futureSouls, futureMaxLives, *seed)
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+		PrintFuture(os.Stdout, b, fr)
 	}
 	if *variety && *only == "" {
 		vs, err := balance.MeasureVariety(b, varietyLives, *seed)
@@ -153,4 +178,15 @@ func Print(w io.Writer, r balance.Report) {
 	for _, k := range keys {
 		fmt.Fprintf(w, "  %-28s %d\n", k, r.Continuations[k])
 	}
+}
+
+// PrintFuture writes the World Line report: how often each scenario is drawn (next to its probability) and how
+// many Souls reach the End of the Three Worlds.
+func PrintFuture(w io.Writer, b *content.Bundle, r balance.FutureReport) {
+	fmt.Fprintf(w, "== future & world line (%d World Lines drawn)\n", r.WorldLines)
+	for _, s := range b.Scenarios {
+		fmt.Fprintf(w, "%-24s drawn %5.1f%% (probability %4.1f%%)  %d–%d\n", s.ID, 100*r.DrawRate(s.ID), 100*s.Probability, s.Years[0], s.Years[1])
+	}
+	fmt.Fprintf(w, "Souls reaching the End of the Three Worlds: %5.1f%% (%d of %d Souls, at most %d Lives each; %d of them in an Afterlife, %d Lives played)\n",
+		100*r.EndRate(), r.ReachedEnd, r.Souls, r.MaxLives, r.EndByAfter, r.Lives)
 }

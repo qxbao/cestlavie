@@ -190,25 +190,52 @@ var statusLine = regexp.MustCompile(`^(\s*(?:- )?status:\s*)\S+`)
 
 // SetStatus sets a card's status in its file, touching only that line (comments, anchors and layout stay).
 func SetStatus(dir, key, status string) error {
-	if !content.ValidStatus(status) {
-		return fmt.Errorf("invalid status %q", status)
+	return SetStatuses(dir, map[string]string{key: status})
+}
+
+// SetStatuses sets the status of many cards (key → status), reading the content once and writing each file
+// once, so a bulk change costs one pass whatever the number of cards.
+func SetStatuses(dir string, statuses map[string]string) error {
+	for _, st := range statuses {
+		if !content.ValidStatus(st) {
+			return fmt.Errorf("invalid status %q", st)
+		}
 	}
-	c, err := Find(dir, key)
+	cards, err := List(dir)
 	if err != nil {
 		return err
 	}
-	p := filepath.Join(dir, filepath.FromSlash(c.File))
-	raw, err := os.ReadFile(p)
-	if err != nil {
-		return err
+	byKey := make(map[string]Card, len(cards))
+	for _, c := range cards {
+		byKey[c.Key] = c
 	}
-	lines := bytes.Split(raw, []byte("\n"))
-	i := c.line - 1
-	if i < 0 || i >= len(lines) || !statusLine.Match(lines[i]) {
-		return fmt.Errorf("%s:%d: cannot find the status line", c.File, c.line)
+	byFile := map[string][]Card{}
+	for key := range statuses {
+		c, ok := byKey[key]
+		if !ok {
+			return fmt.Errorf("no card %q", key)
+		}
+		byFile[c.File] = append(byFile[c.File], c)
 	}
-	lines[i] = statusLine.ReplaceAll(lines[i], []byte("${1}"+status))
-	return os.WriteFile(p, bytes.Join(lines, []byte("\n")), 0o644)
+	for file, list := range byFile {
+		p := filepath.Join(dir, filepath.FromSlash(file))
+		raw, err := os.ReadFile(p)
+		if err != nil {
+			return err
+		}
+		lines := bytes.Split(raw, []byte("\n"))
+		for _, c := range list {
+			i := c.line - 1
+			if i < 0 || i >= len(lines) || !statusLine.Match(lines[i]) {
+				return fmt.Errorf("%s:%d: cannot find the status line", c.File, c.line)
+			}
+			lines[i] = statusLine.ReplaceAll(lines[i], []byte("${1}"+statuses[c.Key]))
+		}
+		if err := os.WriteFile(p, bytes.Join(lines, []byte("\n")), 0o644); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // Verdict is one reviewer's decision on a card.

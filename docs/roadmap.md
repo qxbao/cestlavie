@@ -2,28 +2,29 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~65% done** (by the effort weights below; content and the Afterlife are the bulk of the remaining work).
+**Progress to MVP: ~69% done** (by the effort weights below; content and the Afterlife are the bulk of the remaining work).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-26, after phase 5a.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-26, after phase 5b.
 
 **In flight**
-- Nothing. 8a+, 4b-2 and 5a landed; the Chronicle page was seen only empty (no closed Soul in the dev data), and neither the Afterlife/crossing scenes, the 375 px layout nor a Christian/Islamic/Norse Afterlife has been looked at in a browser yet.
+- Nothing. 8a+, 4b-2, 5a and 5b landed. Seen in a browser: a Life, the End of the Three Worlds scene, the Abiding exit and a filled Chronicle (desktop). Not yet: the 375 px layout (the Chrome window could not be narrowed), the Afterlife/crossing scenes and a Christian/Islamic/Norse Afterlife.
 
 **Waiting on the user**
-- Voice polish with Gemini of the 4b-2 cards (Christianity, Islam, Norse: 159 units due in `make polish-todo`).
-- Human review: the 20% samples of the new 4b-2 groups; pending Bint knowledge candidates.
+- Voice polish with Gemini of the cards from 4b-2, 5a and 5b (`make polish-todo`).
+- Human review: the 20% samples of the new groups (4b-2 Cosmologies, 5a cycle cards, 5b future scenarios); pending Bint knowledge candidates.
 
 **Next, in order**
 1. AI pass (`contentreview`) over the polished cards → `checked`.
-2. 5b Future & World Line (incl. the Kalpa outcome of the End of the Three Worlds), then the content waves (6).
+2. The content waves (6), then 7, 8, 9, 10 per the table below.
 
 **Known gaps**
 - After-death fairness (4b-2 review): the standing metric scores Souls without a Role as 0, and Toll-houses, Limbo and Barzakh have no Role, so bright Orthodox Lives look worse than they are; the balancesim check only logs Cosmologies with fewer than 40 Souls of a kind, so Norse (reached only by Conversion) is likely never asserted, and its floor is 0.5. Fix in phase 9: compare Role holders only or add a second measure, and fail when an expected Cosmology is skipped. The Norse Anomaly entry route of the design is not built yet (Conversion only).
 - Familiar Souls (5a review): the other Souls are recorded at Judgment, so a Soul's first Life never meets familiar Souls, while balancesim reports a rate as if it could; Dissolved/Abiding Souls still count as familiar and as lineages to be reborn into (decide whether a closed Soul's living lineage stays open); rebirth into one's own lineage reuses only the lineage's place and year, not its family.
+- 5b: a Life alive at the End that holds 3 Imprints now still sees the Kalpa scene after dropping one (fixed by hand after review). A child recorded as 'no religion' in the USA is judged into Limbo while the Chronicle shows 'Không tôn giáo': check the default Faith of a no-religion birth per Territory.
 - Balance: dark paths' worst 10% do not fall harder than bright ones yet (reported as KNOWN GAP in `make check-slow`, tuned in phase 9).
 - Wall-time checks (`make check` budget, the balance run) swing with machine load; the balance run warns above 60 s and fails above 120 s.
 - `make check` takes ~40 s of its 60 s budget and grows with content; split or trim before it crosses the budget.
@@ -49,7 +50,7 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 8a+ | Shadow-puppet stage | Wayang-style stage framing every scene (lit screen, rail, gunungan, audience), puppets with rods and perforations by Territory/era, shadow-play depth, Realm lamp colours, stage transitions | 3 | ✅ |
 | 4b-2 | Christianity, Islam, Norse | Heaven, Purgatory, nine-circle Hell, Limbo, Orthodox toll-houses; Hell/Heaven/Purgatory ladders; Islam and Norse thin with Roles; after-death balance checks | 5 | ✅ |
 | 5a | Cycle & Souls | Multiple Souls per account, rebirth into one's own lineage, meeting familiar Souls, Veneration from simulated descendants, watching the living (bless/haunt), Dissolution and Abiding endings, Chronicle | 5 | ✅ |
-| 5b | Future & World Line | Authored 2025–2075 scenarios (conflicts, climate, AI, pandemics) drawn per Soul into a fixed World Line; End of the Three Worlds outcome: Kalpa turn (timeline restarts at 1850, new World Line, Kalpa-crosser Imprint, one-time exit to Abiding/Buddhahood) | 4 | ⏳ |
+| 5b | Future & World Line | Authored 2025–2075 scenarios (conflicts, climate, AI, pandemics) drawn per Soul into a fixed World Line; End of the Three Worlds outcome: Kalpa turn (timeline restarts at 1850, new World Line, Kalpa-crosser Imprint, one-time exit to Abiding/Buddhahood) | 4 | ✅ |
 | 6 | Content waves | Historical events and Pursuit content per Territory and era (wars, famines, revolutions, colonial rule, partition…), more dark and bright paths, Anomalies, historical figures in the Afterlife (died before 1950). Several waves, each a ticket; LLM-drafted, human-reviewed | 20 | ⏳ |
 | 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ⏳ |
 | 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install | 2 | ⏳ |

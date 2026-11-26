@@ -397,8 +397,12 @@ func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, er
 	for _, r := range a.Realms {
 		b.checkRealm(a, r, func(err error) { add(file[r], err) })
 	}
-	if e := a.EndOfWorlds; !hasEnd || e.Title == "" || e.LifeText == "" || e.AfterlifeText == "" {
-		add("afterlife/", errors.New("end_of_worlds: title, life_text and afterlife_text must be given"))
+	if e := a.EndOfWorlds; !hasEnd || slices.Contains([]string{e.Title, e.LifeText, e.AfterlifeText, e.SceneText, e.Cross.Label, e.Cross.Text, e.Abide.Label, e.Abide.Text}, "") {
+		add("afterlife/", errors.New("end_of_worlds: title, life_text, afterlife_text, scene_text, cross and abide must be given"))
+	} else if e.Memory < 0 || e.Memory > 100 {
+		add("afterlife/", errors.New("end_of_worlds: memory must be within [0,100]"))
+	} else if a.Imprint(e.Imprint) == nil {
+		add("afterlife/", fmt.Errorf("end_of_worlds: broken reference imprint=%q", e.Imprint))
 	}
 	if !hasCycle {
 		add("afterlife/", errors.New("cycle: the Veneration, lineage, watching and rebirth content must be given"))
