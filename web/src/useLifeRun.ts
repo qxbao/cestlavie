@@ -77,7 +77,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR) {
       setLife(res.life ?? null);
       if (res.life) advance.mutate(res.life.lifeId);
   };
-  const start = useMutation({ mutationFn: () => api.startLife({}), onSuccess: open });
+  const start = useMutation({ mutationFn: (name: string) => api.startLife({ name }), onSuccess: open });
   const resume = useMutation({ mutationFn: (lifeId: string) => api.getLife({ lifeId }), onSuccess: open });
   const choose = useMutation({
     mutationFn: (choiceId: string) =>
@@ -144,7 +144,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR) {
     busy: start.isPending || resume.isPending || advance.isPending || choose.isPending,
     pursuitBusy: setPursuit.isPending,
     error: (start.error ?? resume.error ?? advance.error ?? choose.error ?? setPursuit.error) as Error | null,
-    start: useCallback(() => start.mutate(), [start]),
+    start: useCallback((name: string) => start.mutate(name), [start]),
     /** Continues an unfinished Soul of the account. */
     resume: (lifeId: string) => resume.mutate(lifeId),
     /** Back to the list of Souls (the Soul stays where it is on the server). */

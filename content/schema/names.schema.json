@@ -1,0 +1,100 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "names/<territory>.yml",
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base"],
+      "properties": {
+        "base": { "type": "string", "minLength": 1 },
+        "hoa_share": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["culture", "source", "surnames", "periods"],
+      "properties": {
+        "culture": { "enum": ["chinese", "english", "indian", "russian", "vietnamese"] },
+        "source": { "type": "string", "minLength": 1 },
+        "estimated": { "type": "boolean" },
+        "hoa_share": { "type": "number", "minimum": 0, "maximum": 1 },
+        "surnames": { "allOf": [{ "$ref": "#/definitions/pool" }], "minItems": 100 },
+        "periods": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/period" } },
+        "historical_decades": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[0-9]{3}0$": {
+              "type": "object",
+              "required": ["male", "female"],
+              "additionalProperties": false,
+              "properties": {
+                "male": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+                "female": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+              }
+            }
+          }
+        },
+        "variants": { "type": "array", "items": { "$ref": "#/definitions/variant" } }
+      }
+    }
+  ],
+  "definitions": {
+    "pool": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "type": "string", "minLength": 1 },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["text"],
+            "properties": {
+              "text": { "type": "string", "minLength": 1 },
+              "native": { "type": "string" },
+              "pinyin": { "type": "string" },
+              "female": { "type": "string" },
+              "weight": { "type": "integer", "minimum": 0, "maximum": 100000000 }
+            }
+          }
+        ]
+      }
+    },
+    "period": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from", "to", "male", "female"],
+      "properties": {
+        "from": { "type": "integer" },
+        "to": { "type": "integer" },
+        "thin": { "type": "boolean" },
+        "source": { "type": "string" },
+        "estimated": { "type": "boolean" },
+        "male": { "$ref": "#/definitions/pool" },
+        "female": { "$ref": "#/definitions/pool" }
+      },
+      "if": { "required": ["thin"], "properties": { "thin": { "const": true } } },
+      "then": { "properties": { "male": { "minItems": 80 }, "female": { "minItems": 80 } } },
+      "else": { "properties": { "male": { "minItems": 150 }, "female": { "minItems": 150 } } }
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "from": { "type": "integer" },
+        "to": { "type": "integer" },
+        "faith": { "type": "string" },
+        "standing": { "type": "string" },
+        "region": { "type": "string" },
+        "community": { "type": "string" },
+        "weight": { "type": "integer", "minimum": 0, "maximum": 1000 },
+        "chance": { "type": "number", "minimum": 0, "maximum": 1 },
+        "male": { "$ref": "#/definitions/pool" },
+        "female": { "$ref": "#/definitions/pool" },
+        "surnames": { "$ref": "#/definitions/pool" }
+      }
+    }
+  }
+}

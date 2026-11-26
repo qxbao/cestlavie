@@ -26,8 +26,8 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Pending Bint knowledge candidates.
 
 **Next, in order**
-1. Phase 3d Money, Occupations & spending (designed 2026-11-27, ADR 0005 and 0006), plan ticket `01M8CTN1KXBVTTMCSE7G7X6WPP`; tickets created, not started. Bint roles (planner, implementer, reviewer) run on the Codex harness. Child tickets, run in order:
-   - 3d-0 Identity at birth — `01M8CTQXYK6VDHPM39ESW7KAB0`
+1. Phase 3d Money, Occupations & spending (designed 2026-11-27, ADR 0005 and 0006), plan ticket `01M8CTN1KXBVTTMCSE7G7X6WPP`. Bint roles (planner, implementer, reviewer) run on the Codex harness. Child tickets, run in order:
+   - 3d-0 Identity at birth — `01M8CTQXYK6VDHPM39ESW7KAB0` — landed: sex at historical rates, culture-structured names (SSA 1880–2025 and ONS 1996–2025 counts via `tools/namedata`, sourced estimates elsewhere), Temperament, Gifts, a chosen first-Life name, surnames down the lineage. Review follow-ups (India pools, a lineage birth's Faith/Standing, married daughters' display names, Emil patronymic) go in a separate commit.
    - 3d-1 Economic data — `01M8CTQYPFRGDX77JYFKG3TWKZ` (after 3d-0)
    - 3d-2 Money engine — `01M8CTQZDPGASEPW4CQP24Y7GH` (after 3d-1)
    - 3d-3 Occupations and Focus — `01M8CTR04JCJ1ZDSY6C0JEMPF6` (after 3d-2)

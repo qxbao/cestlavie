@@ -5,8 +5,8 @@ INSERT INTO souls (token_hash) VALUES ($1) RETURNING *;
 SELECT * FROM souls WHERE token_hash = $1;
 
 -- name: CreateLife :one
-INSERT INTO lives (soul_id, seed, birth_year, territory, content_version)
-VALUES ($1, $2, $3, $4, $5) RETURNING *;
+INSERT INTO lives (soul_id, seed, birth_year, territory, content_version, first_life_name)
+VALUES ($1, $2, $3, $4, $5, $6) RETURNING *;
 
 -- name: GetLife :one
 SELECT * FROM lives WHERE id = $1 AND soul_id = $2;

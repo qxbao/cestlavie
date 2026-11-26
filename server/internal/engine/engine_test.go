@@ -218,6 +218,112 @@ func TestBirthDrawFollowsTheData(t *testing.T) {
 	if got := float64(slaves) / n; math.Abs(got-p) > 4*math.Sqrt(p*(1-p)/n) {
 		t.Fatalf("USA 1860 enslaved births %.3f, table %.3f", got, p)
 	}
+
+	for _, cohort := range []struct {
+		territory string
+		year      int
+		maleShare float64
+	}{
+		{"usa", 1860, 0.36},
+		{"china", 2005, 0.66},
+	} {
+		// Deliberately distinct fixture shares catch a constant or the wrong Territory-year.
+		w.Territory(cohort.territory).At(cohort.year).MaleBirthShare = cohort.maleShare
+		male := 0
+		for seed := uint64(1); seed <= n; seed++ {
+			l, err := engine.Start(c, seed, engine.Birth{Year: cohort.year, Territory: cohort.territory})
+			if err != nil {
+				t.Fatal(err)
+			}
+			switch l.Origin().Sex {
+			case "male":
+				male++
+			case "female":
+			default:
+				t.Fatalf("missing or unknown sex %q", l.Origin().Sex)
+			}
+		}
+		if got := float64(male) / n; math.Abs(got-cohort.maleShare) > 0.035 {
+			t.Fatalf("%s %d: male share %.3f, want %.3f ± 0.035", cohort.territory, cohort.year, got, cohort.maleShare)
+		}
+	}
+}
+
+func TestBirthNamesFollowTheFamily(t *testing.T) {
+	c := loadSample(t)
+	for _, territory := range []string{"china", "russia"} {
+		l, err := engine.Start(c, 27, engine.Birth{Year: 1926, Territory: territory})
+		if err != nil {
+			t.Fatal(err)
+		}
+		identity := l.Identity()
+		father := l.Figures()[1]
+		if identity.Name == "" || identity.BirthName.Surname != father.BirthName.Surname {
+			t.Fatalf("%s: Life %q does not carry its father's surname (%q)", territory, identity.Name, father.Name)
+		}
+		if territory == "china" && (identity.BirthName.Native == "" || identity.BirthName.Pinyin == "" ||
+			identity.Name == identity.BirthName.Native || identity.Name == identity.BirthName.Pinyin) {
+			t.Fatalf("Chinese name needs three distinct forms: %+v", identity.BirthName)
+		}
+		if territory == "russia" && (identity.BirthName.Patronymic == "" || father.BirthName.Patronymic == "") {
+			t.Fatalf("Russian names need patronymics: %q and %q", identity.Name, father.Name)
+		}
+	}
+	// Hoa families lived in southern Vietnam before the World assigns a persecuted Standing there.
+	for seed := uint64(1); seed <= 512; seed++ {
+		l, err := engine.Start(c, seed, engine.Birth{Year: 1905, Territory: "vietnam_south"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		father := l.Figures()[1].BirthName
+		if father.Native == "" || l.Origin().Standing != "free" {
+			continue
+		}
+		name := l.Identity().BirthName
+		if name.Native == "" || name.Pinyin == "" || name.Surname != father.Surname {
+			t.Fatalf("Hoa child %+v lost the name form or surname of its father %+v", name, father)
+		}
+		return
+	}
+	t.Fatal("no Hoa family in the southern Vietnam birth cohort of 1905")
+}
+
+func TestFirstLifeIdentityReplaysWithTheChosenName(t *testing.T) {
+	c := loadSample(t)
+	var giftCounts [3]bool
+	for seed := uint64(1); seed <= 24; seed++ {
+		birth := engine.Birth{Year: 1926, Territory: "russia", Name: "  An Bình  "}
+		s, err := engine.StartSoul(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		life := s.Life()
+		id := life.Identity()
+		if id.Name != "An Bình" || id.Sex != life.Origin().Sex || id.Temperament == "" || len(id.Gifts) > 2 {
+			t.Fatalf("seed %d: incomplete birth identity: %+v", seed, id)
+		}
+		giftCounts[len(id.Gifts)] = true
+		skills := life.Skills()
+		raised := 0
+		for _, skill := range content.Skills {
+			if skills[skill] > c.Life.StartSkill {
+				raised++
+			}
+		}
+		if raised != len(id.Gifts) {
+			t.Fatalf("%d starting Skills raised by %v", raised, id.Gifts)
+		}
+		replayed, err := engine.ReplaySoul(c, seed, birth, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !reflect.DeepEqual(replayed.Life().Identity(), id) {
+			t.Fatalf("seed %d: replay changed the identity: %+v", seed, replayed.Life().Identity())
+		}
+	}
+	if giftCounts != [3]bool{true, true, true} {
+		t.Fatalf("expected 0, 1 and 2 Gifts to occur, got %v", giftCounts)
+	}
 }
 
 // A year/Territory override is honoured, bad overrides are refused, and a Life rebuilt from its

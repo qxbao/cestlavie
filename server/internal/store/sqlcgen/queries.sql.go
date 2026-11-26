@@ -63,8 +63,8 @@ func (q *Queries) CloseSoul(ctx context.Context, arg CloseSoulParams) error {
 }
 
 const createLife = `-- name: CreateLife :one
-INSERT INTO lives (soul_id, seed, birth_year, territory, content_version)
-VALUES ($1, $2, $3, $4, $5) RETURNING id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at
+INSERT INTO lives (soul_id, seed, birth_year, territory, content_version, first_life_name)
+VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name
 `
 
 type CreateLifeParams struct {
@@ -73,6 +73,7 @@ type CreateLifeParams struct {
 	BirthYear      int32
 	Territory      string
 	ContentVersion string
+	FirstLifeName  string
 }
 
 func (q *Queries) CreateLife(ctx context.Context, arg CreateLifeParams) (Life, error) {
@@ -82,6 +83,7 @@ func (q *Queries) CreateLife(ctx context.Context, arg CreateLifeParams) (Life, e
 		arg.BirthYear,
 		arg.Territory,
 		arg.ContentVersion,
+		arg.FirstLifeName,
 	)
 	var i Life
 	err := row.Scan(
@@ -98,6 +100,7 @@ func (q *Queries) CreateLife(ctx context.Context, arg CreateLifeParams) (Life, e
 		&i.Territory,
 		&i.Chronicle,
 		&i.ClosedAt,
+		&i.FirstLifeName,
 	)
 	return i, err
 }
@@ -114,7 +117,7 @@ func (q *Queries) CreateSoul(ctx context.Context, tokenHash string) (Soul, error
 }
 
 const getLife = `-- name: GetLife :one
-SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at FROM lives WHERE id = $1 AND soul_id = $2
+SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name FROM lives WHERE id = $1 AND soul_id = $2
 `
 
 type GetLifeParams struct {
@@ -139,6 +142,7 @@ func (q *Queries) GetLife(ctx context.Context, arg GetLifeParams) (Life, error) 
 		&i.Territory,
 		&i.Chronicle,
 		&i.ClosedAt,
+		&i.FirstLifeName,
 	)
 	return i, err
 }
@@ -168,7 +172,7 @@ func (q *Queries) GetSoulByTokenHash(ctx context.Context, tokenHash string) (Sou
 }
 
 const listSouls = `-- name: ListSouls :many
-SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at FROM lives WHERE soul_id = $1 ORDER BY created_at, id
+SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name FROM lives WHERE soul_id = $1 ORDER BY created_at, id
 `
 
 func (q *Queries) ListSouls(ctx context.Context, soulID uuid.UUID) ([]Life, error) {
@@ -194,6 +198,7 @@ func (q *Queries) ListSouls(ctx context.Context, soulID uuid.UUID) ([]Life, erro
 			&i.Territory,
 			&i.Chronicle,
 			&i.ClosedAt,
+			&i.FirstLifeName,
 		); err != nil {
 			return nil, err
 		}

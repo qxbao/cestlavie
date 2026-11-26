@@ -25,6 +25,7 @@ type Life struct {
 	Territory      string
 	Chronicle      json.RawMessage
 	ClosedAt       pgtype.Timestamptz
+	FirstLifeName  string
 }
 
 type Soul struct {

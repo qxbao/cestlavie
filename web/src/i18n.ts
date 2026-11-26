@@ -3,6 +3,22 @@
  * GLOSSARY.md. Ids are the ones the server sends.
  */
 export const vi = {
+  identity: {
+    firstName: "Tên Kiếp đầu (không bắt buộc)",
+    sex: "Giới tính",
+    temperament: "Tính khí",
+    gifts: "Năng khiếu",
+    noGifts: "Không có",
+    sexes: { male: "Nam", female: "Nữ" },
+    temperaments: {
+      calm: "Điềm đạm",
+      curious: "Ham tìm hiểu",
+      outgoing: "Cởi mở",
+      steadfast: "Kiên định",
+      cautious: "Thận trọng",
+      impetuous: "Bốc đồng",
+    },
+  },
   stats: {
     health: "Sức khỏe",
     happiness: "Hạnh phúc",

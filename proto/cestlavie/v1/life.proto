@@ -255,6 +255,16 @@ message ImprintView {
   int32 left = 5;  // Lives it still lasts
 }
 
+// Identity is the birth identity of one Life.
+message Identity {
+  string name = 1;
+  string sex = 2;
+  string temperament = 3;
+  repeated string gifts = 4; // starting Skill ids
+  string native_name = 5;     // characters when the generated name has a separate native form
+  string pinyin = 6;
+}
+
 // LifeView is a snapshot of the Life after the most recent action.
 message LifeView {
   string life_id = 1;
@@ -300,6 +310,7 @@ message LifeView {
   int32 heirs = 35;              // living descendants
   int32 kalpa = 36;              // the Kalpa the Soul lives in (1 = the first)
   repeated string scenarios = 37; // names of the World Line scenarios the Life lived through so far
+  Identity identity = 38;
 }
 
 message CreateGuestSoulRequest {
@@ -317,6 +328,8 @@ message StartLifeRequest {
   int32 birth_year = 1;
   // Empty = the engine draws the Territory by the real births of the birth year.
   string territory = 2;
+  // Optional display name for this Soul's first Life. Empty draws a name.
+  string name = 3;
 }
 message StartLifeResponse {
   LifeView life = 1;
@@ -389,6 +402,7 @@ message ChronicleLife {
   string ending = 11; // reborn | dissolved | abiding | kalpa
   int32 kalpa = 12;   // the Kalpa the Life was lived in
   repeated string scenarios = 13; // names of the World Line scenarios the Life lived through
+  Identity identity = 14;
 }
 message ChronicleSoul {
   string life_id = 1;

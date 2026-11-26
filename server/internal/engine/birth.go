@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math"
 	"math/rand/v2"
+	"slices"
 
 	"cestlavie/server/content"
 )
@@ -12,6 +13,7 @@ import (
 type Birth struct {
 	Year      int    // calendar year within the World range
 	Territory string // Territory id
+	Name      string // optional display name of the Life being started
 }
 
 // Origin is where, when and into what a Life was born.
@@ -20,12 +22,32 @@ type Origin struct {
 	Territory   string `json:"territory"`
 	Polity      string `json:"polity"`
 	Standing    string `json:"standing"`
+	Sex         string `json:"sex"`
 	Faith       string `json:"faith"`
 	Branch      string `json:"branch,omitempty"` // the denomination within the Faith, if the Territory has any
 	IncomeFifth int    `json:"income_fifth"`     // 1 = poorest … 5 = richest
 }
 
 const fifths = 5
+
+func drawSex(rng *rand.Rand, maleShare float64) string {
+	if rng.Float64() < maleShare {
+		return "male"
+	}
+	return "female"
+}
+
+// namingBackground draws a Figure's Faith and Birth Standing in its own birth cohort.
+// A known household supplies its Faith and Standing wherever the cohort supports them.
+func namingBackground(rng *rand.Rand, ty *content.TerritoryYear, faith, standing string) (string, string) {
+	if i := slices.Index(content.FaithIDs, faith); i < 0 || ty.Faith[i] == 0 {
+		faith = content.FaithIDs[pick(ty.Faith, rng.Float64())]
+	}
+	if i := slices.Index(content.StandingIDs, standing); i < 0 || ty.Standing[i] == 0 {
+		standing = content.StandingIDs[pick(ty.Standing, rng.Float64())]
+	}
+	return faith, standing
+}
 
 // draw resolves the birth of a Life. The random draws are always consumed in the same order,
 // so a Life born with an override replays identically when it is later rebuilt from the

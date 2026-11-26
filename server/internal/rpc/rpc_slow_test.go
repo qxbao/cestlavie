@@ -93,7 +93,8 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	}
 	setToken(soul.Msg.Token)
 
-	start, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1900, Territory: "uk"}))
+	startReq := &pb.StartLifeRequest{BirthYear: 1900, Territory: "uk", Name: "  An Bình  "}
+	start, err := client.StartLife(ctx, connect.NewRequest(startReq))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -101,6 +102,9 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	// The player's year/Territory override is honoured and bad ones are refused.
 	if l := start.Msg.Life; l.BirthYear != 1900 || l.Territory != "uk" || l.PolityName == "" || l.IncomeFifth < 1 || l.IncomeFifth > 5 {
 		t.Fatalf("override not honoured: %+v", l)
+	}
+	if got := start.Msg.Life.GetIdentity().GetName(); got != "An Bình" {
+		t.Fatalf("first Life name = %q", got)
 	}
 	for _, bad := range []*pb.StartLifeRequest{{Territory: "atlantis"}, {BirthYear: 1700}} {
 		if _, err := client.StartLife(ctx, connect.NewRequest(bad)); connect.CodeOf(err) != connect.CodeInvalidArgument {
@@ -118,7 +122,7 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	// Random seed: the Life may die before a decision card; retry with a new Life if so.
 	// The first card must come at age 7 or later: the Pursuit change below needs a Pursuit open at that age.
 	for tries := 0; (lastDecision(adv.Msg) == nil || adv.Msg.Years[len(adv.Msg.Years)-1].Age < 7) && tries < 200; tries++ {
-		start, _ = client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1900, Territory: "uk"}))
+		start, _ = client.StartLife(ctx, connect.NewRequest(startReq))
 		lifeID = start.Msg.Life.LifeId
 		adv, _ = client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID}))
 	}
@@ -175,6 +179,9 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	}
 	if !sameView(before.Msg.Life, after.Msg.Life) {
 		t.Fatalf("rebuilt Life differs from before the restart:\n%v\n%v", before.Msg.Life, after.Msg.Life)
+	}
+	if got := after.Msg.Life.GetIdentity().GetName(); got != "An Bình" {
+		t.Fatalf("first Life name after restart = %q", got)
 	}
 	// Play on until death.
 	for i := 0; i < 100; i++ {

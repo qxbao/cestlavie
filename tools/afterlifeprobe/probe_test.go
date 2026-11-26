@@ -629,7 +629,9 @@ func TestAfterlifeContentProbe(t *testing.T) {
 			}
 			v := s.node.Value
 			where := s.file.rel + " " + s.joined()
-			if m := english.FindString(v); m != "" {
+			// Name records can contain proper names such as Faith from the SSA and ONS.
+			isPersonName := s.key == "text" && strings.HasPrefix(s.file.rel, "names/")
+			if m := english.FindString(v); m != "" && !isPersonName {
 				t.Errorf("%s: English word %q inside Vietnamese text %q", where, m, v)
 			}
 			for _, w := range strings.FieldsFunc(strings.ToLower(v), func(r rune) bool { return !unicode.IsLetter(r) }) {

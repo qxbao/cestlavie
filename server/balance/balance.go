@@ -70,6 +70,7 @@ type Report struct {
 	// Lives that died before the path opened (childhood) never chose it and are left out.
 	Started int
 	Axes    map[string]Dist
+	BySex   map[string]SexReport
 	// YearsPerCard is the average number of years (from age 5) lived per decision card.
 	YearsPerCard float64
 	// ChildhoodCards is the average number of cards per Life at ages 5–13.
@@ -80,7 +81,14 @@ type Report struct {
 	Continuations map[string]int
 }
 
+// SexReport describes the Lives that entered the path.
+type SexReport struct {
+	Started   int
+	Composite Dist
+}
+
 type life struct {
+	sex          string
 	axes         [7]float64
 	cards, years int
 	childCards   int
@@ -152,6 +160,7 @@ func runLife(c *content.Bundle, target string, seed uint64, birth engine.Birth) 
 	if err != nil {
 		return out, err
 	}
+	out.sex = l.Origin().Sex
 	def := c.DefaultPursuit().ID
 	for l.Status() != engine.Dead {
 		if l.Status() == engine.Deciding {
@@ -229,29 +238,43 @@ func summarise(cfg Config, res []life) Report {
 		}
 	}
 	r.Started = len(started)
+	groups := map[string][]float64{}
+	for _, l := range started {
+		groups[l.sex] = append(groups[l.sex], l.axes[6])
+	}
+	r.BySex = make(map[string]SexReport, len(groups))
+	for sex, values := range groups {
+		r.BySex[sex] = SexReport{Started: len(values), Composite: distribution(values)}
+	}
 	if len(started) == 0 {
 		return r // no Life reached the path: no distribution to report
 	}
 	for i, name := range AxisNames {
 		vals := make([]float64, len(started))
-		var sum float64
 		for j, l := range started {
 			vals[j] = l.axes[i]
-			sum += l.axes[i]
 		}
-		mean := sum / float64(len(vals))
-		var sq float64
-		for _, v := range vals {
-			sq += (v - mean) * (v - mean)
-		}
-		slices.Sort(vals)
-		q := func(p float64) float64 { return vals[min(len(vals)-1, int(p*float64(len(vals))))] }
-		low := vals[:max(1, len(vals)/10)]
-		var lowSum float64
-		for _, v := range low {
-			lowSum += v
-		}
-		r.Axes[name] = Dist{Median: q(0.5), Mean: mean, P10: q(0.1), P90: q(0.9), Std: math.Sqrt(sq / float64(len(vals))), Low10: lowSum / float64(len(low))}
+		r.Axes[name] = distribution(vals)
 	}
 	return r
+}
+
+func distribution(vals []float64) Dist {
+	var sum float64
+	for _, v := range vals {
+		sum += v
+	}
+	mean := sum / float64(len(vals))
+	var sq float64
+	for _, v := range vals {
+		sq += (v - mean) * (v - mean)
+	}
+	slices.Sort(vals)
+	q := func(p float64) float64 { return vals[min(len(vals)-1, int(p*float64(len(vals))))] }
+	low := vals[:max(1, len(vals)/10)]
+	var lowSum float64
+	for _, v := range low {
+		lowSum += v
+	}
+	return Dist{Median: q(0.5), Mean: mean, P10: q(0.1), P90: q(0.9), Std: math.Sqrt(sq / float64(len(vals))), Low10: lowSum / float64(len(low))}
 }

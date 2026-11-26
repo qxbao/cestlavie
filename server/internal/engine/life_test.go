@@ -147,6 +147,7 @@ func TestUnavailablePursuitIsRejected(t *testing.T) {
 func TestFiguresPersistAndAccompliceBetrays(t *testing.T) {
 	c := loadSample(t)
 	var betrayed, child, died, loyaltyMoved bool
+	var wifeTookSurname, lifeTookSurname bool
 
 	for seed := uint64(1); seed <= 400; seed++ {
 		l, _ := engine.Start(c, seed, engine.Birth{Year: 1900 + int(seed%60), Territory: "uk"})
@@ -164,6 +165,25 @@ func TestFiguresPersistAndAccompliceBetrays(t *testing.T) {
 		}
 		p.live(t, l, 30)
 		at30, year30 := l.Figures(), l.Year()
+		if year30 < 1970 {
+			for _, f := range at30 {
+				if f.Role != content.RoleSpouse || !f.Alive {
+					continue
+				}
+				id := l.Identity()
+				if f.Sex == "female" {
+					wifeTookSurname = true
+					if f.MarriedSurname != id.BirthName.Surname || f.Name != f.BirthName.Given+" "+id.BirthName.Surname {
+						t.Fatalf("Figure %q did not take the Life's surname %q", f.Name, id.BirthName.Surname)
+					}
+				} else {
+					lifeTookSurname = true
+					if id.MarriedSurname != f.BirthName.Surname || id.Name != id.BirthName.Given+" "+f.BirthName.Surname {
+						t.Fatalf("Life %q did not take the Figure's surname %q", id.Name, f.BirthName.Surname)
+					}
+				}
+			}
+		}
 		p.live(t, l, 55)
 
 		if len(l.Figures()) > c.Life.Figures.Max {
@@ -213,6 +233,9 @@ func TestFiguresPersistAndAccompliceBetrays(t *testing.T) {
 	}
 	if !betrayed || !child || !died || !loyaltyMoved {
 		t.Fatalf("the Figure system must show betrayal %v, children %v, deaths %v and loyalty change %v", betrayed, child, died, loyaltyMoved)
+	}
+	if !wifeTookSurname || !lifeTookSurname {
+		t.Fatalf("no historical marriages exercised both surname changes: Figure %v, Life %v", wifeTookSurname, lifeTookSurname)
 	}
 }
 

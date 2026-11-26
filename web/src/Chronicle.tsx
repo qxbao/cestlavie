@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import type { Api } from "./api";
 import type { ChronicleLife, ChronicleSoul, Legacy } from "./gen/cestlavie/v1/life_pb";
+import { LifeIdentity } from "./Identity";
 import { label, vi } from "./i18n";
 
 function LegacyBars({ legacy }: { legacy: Legacy }) {
@@ -39,6 +40,7 @@ function LifeCard({ life }: { life: ChronicleLife }) {
       <h4 className="font-medium">
         {vi.chronicle.life} {life.no} · {vi.chronicle.kalpa} {life.kalpa} · {life.birthYear} · {life.territoryName} · {life.age} {vi.figures.age}
       </h4>
+      {life.identity && <LifeIdentity identity={life.identity} />}
       <dl className="mt-1 space-y-0.5">
         {row(vi.chronicle.faith, label(vi.faiths, life.faith))}
         {row(vi.chronicle.judged, life.realmName)}

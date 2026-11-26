@@ -52,16 +52,17 @@ type Shares struct {
 }
 
 type yearRow struct {
-	Births   Value  `yaml:"births"`
-	Pop      Value  `yaml:"pop"`
-	U5       Value  `yaml:"u5"`
-	Adult    Value  `yaml:"adult"`
-	Old      Value  `yaml:"old"`
-	E0       Value  `yaml:"e0"`
-	GDP      Value  `yaml:"gdp"`
-	Gini     Value  `yaml:"gini"`
-	Faith    Shares `yaml:"faith"`
-	Standing Shares `yaml:"standing"`
+	Births         Value  `yaml:"births"`
+	MaleBirthShare Value  `yaml:"male_birth_share"`
+	Pop            Value  `yaml:"pop"`
+	U5             Value  `yaml:"u5"`
+	Adult          Value  `yaml:"adult"`
+	Old            Value  `yaml:"old"`
+	E0             Value  `yaml:"e0"`
+	GDP            Value  `yaml:"gdp"`
+	Gini           Value  `yaml:"gini"`
+	Faith          Shares `yaml:"faith"`
+	Standing       Shares `yaml:"standing"`
 }
 
 type dataFile struct {
@@ -105,13 +106,14 @@ type worldFile struct {
 
 // TerritoryYear is the data of one Territory in one year.
 type TerritoryYear struct {
-	Births, Pop float64
-	E0          float64 // life expectancy at birth, as published (the model is checked against it)
-	GDP         float64 // GDP per capita, PPP, international dollars
-	Gini        float64 // 0–1
-	Mortality   Mortality
-	Faith       []float64 // by FaithIDs
-	Standing    []float64 // by StandingIDs
+	Births, Pop    float64
+	MaleBirthShare float64
+	E0             float64 // life expectancy at birth, as published (the model is checked against it)
+	GDP            float64 // GDP per capita, PPP, international dollars
+	Gini           float64 // 0–1
+	Mortality      Mortality
+	Faith          []float64 // by FaithIDs
+	Standing       []float64 // by StandingIDs
 }
 
 // Territory is a stable geographic area (modern borders) with its Polities and yearly data.
@@ -339,6 +341,7 @@ func buildYears(id string, df *dataFile, from, to int, srcs map[string]Source, b
 			}
 		}
 		check("births", row.Births, 1, 1e10)
+		check("male_birth_share", row.MaleBirthShare, 0.01, 0.99)
 		check("pop", row.Pop, 1, 1e11)
 		check("u5", row.U5, 0.0001, 0.9)
 		check("adult", row.Adult, 0.0001, 0.99)
@@ -353,8 +356,9 @@ func buildYears(id string, df *dataFile, from, to int, srcs map[string]Source, b
 		}
 		out[y-from] = TerritoryYear{
 			Births: row.Births.V, Pop: row.Pop.V, E0: row.E0.V, GDP: row.GDP.V, Gini: row.Gini.V,
-			Mortality: NewMortality(row.U5.V, row.Adult.V, row.Old.V),
-			Faith:     faith, Standing: standing,
+			MaleBirthShare: row.MaleBirthShare.V,
+			Mortality:      NewMortality(row.U5.V, row.Adult.V, row.Old.V),
+			Faith:          faith, Standing: standing,
 		}
 	}
 	return out

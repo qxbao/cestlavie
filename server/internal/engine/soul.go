@@ -75,7 +75,7 @@ type Soul struct {
 	forced   string              // the second-death Imprint waiting: it cannot be refused
 	kin      []Kin               // the player's other Souls, as recorded input (see KinAction)
 	records  []LifeRecord        // the Chronicle entry of each Life
-	heir     *heir               // the lineage the open Gate may be born into
+	heir     *Kin                // the lineage the open Gate may be born into
 	seen     Kin                 // the lineage of the last Afterlife, once it is over
 }
 
@@ -345,7 +345,7 @@ func (s *Soul) endLife() {
 	l := s.life
 	s.verdict = JudgeAs(s.c, l.Territory().ID, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds())
 	s.stage = StageJudgment
-	rec := LifeRecord{No: s.lives, BirthYear: l.Origin().Year, Territory: l.Territory().ID, Faith: l.Faith(), Age: l.Age(),
+	rec := LifeRecord{Identity: l.Identity(), No: s.lives, BirthYear: l.Origin().Year, Territory: l.Territory().ID, Faith: l.Faith(), Age: l.Age(),
 		Realm: s.verdict.Realm, Realms: []string{}, Kalpa: s.kalpa, Scenarios: l.Scenarios()}
 	if lg := l.Legacy(); lg != nil {
 		rec.Legacy = *lg
@@ -368,7 +368,7 @@ func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
 		return []Entry{e}, nil
 	}
 	in := afterIn{
-		death:    deathInfo{year: s.life.Year(), terr: s.life.Territory(), figures: s.life.Figures(), faith: s.life.Faith()},
+		death:    deathInfo{year: s.life.Year(), terr: s.life.Territory(), figures: s.life.Figures(), faith: s.life.Faith(), standing: s.life.Origin().Standing},
 		endSeen:  s.life.endFired,
 		familiar: len(s.kin),
 	}
@@ -541,15 +541,16 @@ func (s *Soul) dropImprint(id string) ([]Entry, error) {
 func (s *Soul) reborn() {
 	opt := s.rebirth
 	var b Birth
+	m := Mods{Stats: map[string]int{}, Skills: map[string]int{}}
 	if opt.ID == content.LineageGateID && s.heir != nil { // born into the lineage: its place, in its own time
-		b = Birth{Year: min(max(s.heir.year, s.c.World.From), s.c.World.To), Territory: s.heir.territory}
+		b = Birth{Year: min(max(s.heir.Year, s.c.World.From), s.c.World.To), Territory: s.heir.Territory}
+		m.family = s.heir.Family
 	} else {
 		b.Year = opt.Years[0] + s.grng.IntN(opt.Years[1]-opt.Years[0]+1)
 		if len(opt.Territories) > 0 {
 			b.Territory = opt.Territories[s.grng.IntN(len(opt.Territories))]
 		}
 	}
-	m := Mods{Stats: map[string]int{}, Skills: map[string]int{}}
 	for _, h := range s.imprints {
 		im := s.c.Afterlife.Imprint(h.ID)
 		for k, v := range im.Start {

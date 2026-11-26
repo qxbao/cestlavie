@@ -51,9 +51,24 @@ func TestDescendantsFeedVenerationAndNoLineageStarves(t *testing.T) {
 			continue // the Soul had its second death or reached the Gate on the way
 		}
 		a := d.s.Afterlife()
+		father := d.s.Life().Identity().BirthName
+		if d.s.Life().Origin().Sex == "female" {
+			for _, f := range d.s.Life().Figures() {
+				if f.Role == content.RoleSpouse {
+					father = f.BirthName
+					break
+				}
+			}
+		}
 		for _, f := range a.Living() {
 			grandchildren = grandchildren || f.Generation >= 2 // children of the Life's own children
 			deaths = deaths || (!f.Alive && f.Role == content.RoleChild)
+			if f.Role == content.RoleChild && (f.Name == "" || f.BirthName.Surname == "") {
+				t.Fatalf("descendant has no structured name: %+v", f)
+			}
+			if f.Generation == 1 && f.BirthName.Surname != father.Surname {
+				t.Fatalf("child changed the father's surname entering the Afterlife: %+v", f)
+			}
 		}
 		if heirs > 0 && a.Veneration() > 0 {
 			fed = true
@@ -132,7 +147,12 @@ func TestWatchingTheLivingBlesses(t *testing.T) {
 // the other Souls enter the engine as recorded input, so the replay of the log is exact.
 func TestRebirthIntoLineageUsesRecordedKin(t *testing.T) {
 	c := loadSandbox(t)
-	kin := []engine.Kin{{Soul: "other", Territory: "vietnam_north", Year: 1960, Living: 4}}
+	kin := []engine.Kin{{
+		Soul: "other", Territory: "vietnam_north", Year: 1960, Living: 4,
+		Family: engine.BirthFamily{Father: engine.BirthParent{BirthYear: 1928, Name: content.PersonName{
+			Display: "Phùng Văn An", Given: "An", Surname: "Phùng",
+		}}},
+	}}
 	offered, gates := 0, 0
 	isLineage := func(o engine.GateOption) bool { return o.ID == content.LineageGateID }
 	for seed := uint64(1); seed <= 60; seed++ {
@@ -172,12 +192,19 @@ func TestRebirthIntoLineageUsesRecordedKin(t *testing.T) {
 		if o.Territory != "vietnam_north" || o.Year != 1960 {
 			t.Fatalf("born into the lineage's place and time, got %+v", o)
 		}
+		life := d.s.Life()
+		if life.Identity().BirthName.Surname != "Phùng" || life.Figures()[1].Name != "Phùng Văn An" {
+			t.Fatalf("the next Life was born outside the recorded family: %+v, %+v", life.Identity(), life.Figures())
+		}
 		again, err := engine.ReplaySoul(c, seed, cycleBirth, d.log)
 		if err != nil {
 			t.Fatal(err)
 		}
 		if ao := again.Life().Origin(); ao.Territory != o.Territory || ao.Year != o.Year || again.Lives() != d.s.Lives() {
 			t.Fatal("the replay of the log, kin included, must rebuild the same Soul")
+		}
+		if again.Life().Identity().BirthName != life.Identity().BirthName {
+			t.Fatal("the replay lost the inherited birth name")
 		}
 	}
 	if offered == 0 || offered*2 > gates {

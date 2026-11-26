@@ -119,6 +119,29 @@ func TestLint(t *testing.T) {
 	}
 }
 
+func TestLintRejectsRomanizedChineseNativeName(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {
+		t.Fatal(err)
+	}
+	file := filepath.Join(dir, "names", "china.yml")
+	raw, err := os.ReadFile(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	broken := bytes.Replace(raw, []byte(`"native":"李"`), []byte(`"native":"Li"`), 1)
+	if bytes.Equal(raw, broken) {
+		t.Fatal("fixture did not replace a Chinese surname")
+	}
+	if err := os.WriteFile(file, broken, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	var report bytes.Buffer
+	if err := Lint(dir, &report); err == nil || !strings.Contains(report.String(), "needs Han characters and pinyin") {
+		t.Fatalf("contentlint did not reject a romanized native spelling: %v\n%s", err, report.String())
+	}
+}
+
 // TestRelease: the release gate fails on drafts and passes once every card is reviewed.
 func TestRelease(t *testing.T) {
 	var out bytes.Buffer

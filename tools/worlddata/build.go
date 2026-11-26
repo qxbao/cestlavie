@@ -32,6 +32,9 @@ const (
 
 const firstWPPYear = 1950
 
+// Historical baseline in the absence of a national series: 105 boys per 100 girls.
+const historicalSexRatio = 105
+
 type anchors struct {
 	E0        map[string]map[int]float64            `yaml:"e0"`
 	U5        map[string]map[int]float64            `yaml:"u5"`
@@ -66,10 +69,11 @@ type shr struct {
 
 type yearData struct {
 	births, pop, u5, adult, old, e0, gdp, gini val
+	maleBirthShare                             val
 	faith, standing                            shr
 }
 
-type wppRow struct{ pop, births, lex, q5, q1560 float64 }
+type wppRow struct{ pop, births, lex, q5, q1560, srb float64 }
 
 type sources struct {
 	wpp                    map[string]map[int]wppRow  // by ISO3
@@ -180,7 +184,7 @@ func readWPP(path string) (map[string]map[int]wppRow, error) {
 	for i, h := range head {
 		col[strings.TrimPrefix(h, "ï»¿")] = i
 	}
-	need := []string{"ISO3_code", "Variant", "Time", "TPopulation1Jan", "Births", "LEx", "Q5", "Q1560"}
+	need := []string{"ISO3_code", "Variant", "Time", "TPopulation1Jan", "Births", "LEx", "Q5", "Q1560", "SRB"}
 	for _, n := range need {
 		if _, ok := col[n]; !ok {
 			return nil, fmt.Errorf("WPP file has no column %s", n)
@@ -212,7 +216,7 @@ func readWPP(path string) (map[string]map[int]wppRow, error) {
 		}
 		var row wppRow
 		for name, dst := range map[string]*float64{
-			"TPopulation1Jan": &row.pop, "Births": &row.births, "LEx": &row.lex, "Q5": &row.q5, "Q1560": &row.q1560,
+			"TPopulation1Jan": &row.pop, "Births": &row.births, "LEx": &row.lex, "Q5": &row.q5, "Q1560": &row.q1560, "SRB": &row.srb,
 		} {
 			if *dst, err = strconv.ParseFloat(rec[col[name]], 64); err != nil {
 				return nil, fmt.Errorf("WPP %s %d %s: %w", iso, year, name, err)
@@ -334,6 +338,7 @@ func buildNation(key string, c country, from, to int, a *anchors, s *sources) (m
 	cbrC := newCurve(cbrPts)
 	e0C := newCurve(withEnd(a.E0[key], firstWPPYear, w50.lex))
 	u5C := newCurve(withEnd(a.U5[key], firstWPPYear, w50.q5/1000))
+	srbC := newCurve(map[int]float64{1850: historicalSexRatio, firstWPPYear: w50.srb})
 
 	gdp := gdpSeries(s.income[c.geo], a.GDPGrowth[key], to)
 	gini := giniSeries(s.gini[c.geo], a.Gini[key])
@@ -344,6 +349,7 @@ func buildNation(key string, c country, from, to int, a *anchors, s *sources) (m
 		if row, ok := w[y]; ok {
 			d.pop = val{row.pop * 1000, srcWPP, false}
 			d.births = val{row.births * 1000, srcWPP, false}
+			d.maleBirthShare = val{row.srb / (100 + row.srb), srcWPP, false}
 			d.e0 = val{row.lex, srcWPP, false}
 			d.u5 = val{row.q5 / 1000, srcWPP, false}
 			d.adult = val{row.q1560 / 1000, srcWPP, false}
@@ -354,6 +360,8 @@ func buildNation(key string, c country, from, to int, a *anchors, s *sources) (m
 			d.old = val{old, srcModel, true}
 		} else {
 			_, exact := s.pop[c.geo][y]
+			srb := srbC.at(y, false)
+			d.maleBirthShare = val{srb / (100 + srb), srcEstimate, true}
 			d.pop = val{popC.at(y, true), srcGapminder, !exact}
 			d.births = val{d.pop.v * cbrC.at(y, false) / 1000, srcGapminder, true}
 			d.e0 = val{e0C.at(y, false), srcEstimate, true}
@@ -495,7 +503,7 @@ func territoryRows(id string, nation map[int]*yearData, from, to int, a *anchors
 		if split != nil {
 			share := split(y)
 			// Regional values are the national values scaled or inherited: always estimates.
-			for _, p := range []*val{&d.u5, &d.adult, &d.old, &d.e0, &d.gdp, &d.gini} {
+			for _, p := range []*val{&d.u5, &d.adult, &d.old, &d.e0, &d.gdp, &d.gini, &d.maleBirthShare} {
 				p.est = true
 			}
 			d.pop = val{d.pop.v * share, d.pop.src, true}
@@ -583,8 +591,8 @@ func render(id string, rows map[int]*yearData, from, to int) string {
 	fmt.Fprintf(&b, "territory: %s\nyears:\n", id)
 	for y := from; y <= to; y++ {
 		d := rows[y]
-		fmt.Fprintf(&b, "  %d: {births: %s, pop: %s, u5: %s, adult: %s, old: %s, e0: %s, gdp: %s, gini: %s, faith: %s, standing: %s}\n",
-			y, fv(d.births, 0), fv(d.pop, 0), fv(d.u5, 5), fv(d.adult, 5), fv(d.old, 4), fv(d.e0, 2), fv(d.gdp, 0), fv(d.gini, 3),
+		fmt.Fprintf(&b, "  %d: {births: %s, male_birth_share: %s, pop: %s, u5: %s, adult: %s, old: %s, e0: %s, gdp: %s, gini: %s, faith: %s, standing: %s}\n",
+			y, fv(d.births, 0), fv(d.maleBirthShare, 6), fv(d.pop, 0), fv(d.u5, 5), fv(d.adult, 5), fv(d.old, 4), fv(d.e0, 2), fv(d.gdp, 0), fv(d.gini, 3),
 			fs(d.faith, content.FaithIDs), fs(d.standing, content.StandingIDs))
 	}
 	return b.String()

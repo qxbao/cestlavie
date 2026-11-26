@@ -136,6 +136,7 @@ type Life struct {
 	rng         *rand.Rand
 	birthYear   int
 	origin      Origin
+	identity    Identity
 	terr        *content.Territory
 	faith       string  // the Faith the Life holds now (the birth Faith until a Conversion)
 	branch      string  // the denomination within it (the birth one until a Conversion)
@@ -187,15 +188,21 @@ type Mods struct {
 	// Kalpa and WorldSeed fix the World Line: the Soul's Kalpa and seed. Zero Kalpa = a Life on its own (Kalpa 1, its own seed).
 	Kalpa     int
 	WorldSeed uint64
+	family    BirthFamily
 }
 
 // StartWith is Start with Mods applied to the starting stats and Skills.
 func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
+	name, err := birthNameOverride(b.Name)
+	if err != nil {
+		return nil, err
+	}
 	rng := rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15))
 	o, t, hazard, err := draw(c, rng, b)
 	if err != nil {
 		return nil, err
 	}
+	o.Sex = drawSex(newRand(mix(seed, 0, 10)), t.At(o.Year).MaleBirthShare)
 	l := &Life{
 		c:           c,
 		seed:        seed,
@@ -227,13 +234,17 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 	for _, s := range content.Skills {
 		l.skills[s] = c.Life.StartSkill
 	}
+	l.applyBirthTraits()
 	for _, s := range sortedKeys(m.Stats) {
 		l.apply(s, m.Stats[s])
 	}
 	for _, s := range sortedKeys(m.Skills) {
 		l.skills[s] = max(0, min(100, l.skills[s]+m.Skills[s]))
 	}
-	l.bornInto()
+	l.bornInto(m.family)
+	if name != "" {
+		l.identity.Name, l.identity.override = name, name
+	}
 	return l, nil
 }
 
@@ -443,6 +454,7 @@ func (l *Life) env() content.Env {
 		Heat: l.stats.Heat, Underworld: l.stats.Underworld, Devotion: l.stats.Devotion, Faith: l.faith, Branch: l.branch,
 		Skills: l.skills, Alive: alive,
 		Standing: l.origin.Standing, Territory: l.origin.Territory, Polity: l.terr.PolityAt(l.year).ID,
+		Sex:     l.origin.Sex,
 		Pursuit: l.main, Secondary: l.second, Memory: l.memory, Familiar: l.familiarIf(),
 		GDP: gdp / 1000, Gini: math.Max(0, math.Min(0.95, gini)), Kalpa: l.kalpa, Unrest: math.Min(1, unrest),
 	}

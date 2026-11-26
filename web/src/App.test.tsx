@@ -36,6 +36,7 @@ const crossingCard = {
 };
 const mother = { id: 1, name: "Lan", role: "mother", age: 25, alive: true, attachment: 80, loyalty: 80 };
 const legacy = { wealth: 40, power: 10, longevity: 5, happiness: 55, lineage: 0, historicalMark: 12 };
+const identity = (name: string) => ({ name, sex: "female", temperament: "curious", gifts: ["craft"], nativeName: "", pinyin: "" });
 const view = (decisionNo: number, year: number, age: number, extra: object = {}) => ({
   lifeId: "L1", birthYear: 1900, year, age, stats, status: 1, decisionNo, contentVersion: "v", stage: "life",
   skills, pursuitMain: "daily", pursuitSecondary: "", pursuits, figures: [mother], deeds: [], imprints: [], ...extra,
@@ -71,13 +72,19 @@ const imprintScene = scene("imprint", "Dấu ấn quá nhiều", "Hãy chọn m�
 // Realm, the Realm's Pursuit opens the Rebirth Gate, a fourth Imprint asks which to drop, and the
 // next Life starts.
 const fake = {
-  startLife: async () => ({ life: view(0, 1900, 0) }),
+  startLife: async ({ name = "" }: { name?: string }) => {
+    fake.firstName = name;
+    return { life: view(0, 1900, 0, { identity: identity(name) }) };
+  },
+  firstName: "",
   advance: async ({ lifeId: _ }: { lifeId: string }) => {
     void _;
     switch (fake.phase) {
       case "life1":
         return {
-          life: view(0, 1902, 2),
+          life: view(0, 1902, 2, {
+            identity: identity(fake.firstName),
+          }),
           years: [
             y(1900, { entries: [{ text: "Bạn chào đời." }], figures: [mother], openPursuits: ["daily"] }),
             y(1901, { entries: [{ text: "Bạn nhặt được tiền.", explanation: "Vì vận may." }] }),
@@ -87,7 +94,7 @@ const fake = {
       case "dead":
         return {
           life: view(1, 1903, 3, {
-            status: 2, legacy, stage: "judgment", pending: judgmentScene,
+            status: 2, legacy, stage: "judgment", pending: judgmentScene, identity: identity(fake.firstName),
             judgment: { faith: "buddhist", dissolution: false, realm: "shadow", realmName: "Cõi Âm", text: judgmentScene.text },
           }),
           years: [y(1903, { died: true, entries: [{ text: "Bạn đã qua đời." }] })],
@@ -154,7 +161,7 @@ const fake = {
   last: null as unknown,
   chosen: [] as string[],
   pursuitCalls: [] as { atYear: number; main: string }[],
-} as unknown as Api & { phase: string; last: unknown; chosen: string[]; pursuitCalls: { atYear: number; main: string }[] };
+} as unknown as Api & { firstName: string; phase: string; last: unknown; chosen: string[]; pursuitCalls: { atYear: number; main: string }[] };
 
 test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate → Imprint drop → next Life", async () => {
   expect(MS_PER_YEAR).toBe(15_000);
@@ -163,7 +170,9 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
       <App api={fake} msPerYear={150} />
     </QueryClientProvider>,
   );
+  fireEvent.change(screen.getByLabelText("Tên Kiếp đầu (không bắt buộc)"), { target: { value: "An Bình" } });
   fireEvent.click(screen.getByText("Bắt đầu Kiếp"));
+  expect(await screen.findByText("An Bình")).toBeTruthy();
 
   // The clock is running (no card yet): the roster shows. The picker follows the displayed year:
   // trade is closed in 1900, and the explanation of an automatic outcome shows in the feed.
@@ -185,6 +194,10 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   fireEvent.click(screen.getByText("Đi học"));
   expect(await screen.findByText("Vì học lực vững vàng.")).toBeTruthy();
   expect(await screen.findByText("Kiếp đã kết thúc")).toBeTruthy();
+  expect(screen.getByText("An Bình")).toBeTruthy();
+  expect(screen.getByText("Nữ")).toBeTruthy();
+  expect(screen.getByText("Ham tìm hiểu")).toBeTruthy();
+  expect(screen.getAllByText("Tay nghề")).toHaveLength(1);
   expect(screen.getByRole("region", { name: "Di sản" })).toBeTruthy();
   expect(screen.getByText("Dấu ấn lịch sử")).toBeTruthy();
   fireEvent.click(screen.getByText(vi.afterlife.toJudgment));

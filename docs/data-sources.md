@@ -37,6 +37,11 @@ modified (interpolated, split, recombined); no endorsement by the United Nations
 
 ## Known limits ("true to the spirit of the era")
 
+The `male_birth_share` field uses WPP `SRB` from 1950, converted from male births per 100 female
+births. Before 1950 the generator interpolates from an estimated 105 male births per 100 female
+births in 1850 to the national WPP value in 1950. Vietnam's Territories inherit the national values
+and are flagged estimated.
+
 - Before 1950 sources are sparse. Life expectancy and child mortality follow era anchors with famine, epidemic and war dips (for example the 1918 influenza and the 1943–45 famines); they are estimates, not measurements, and are flagged as such.
 - **Vietnam** is one national series split into North, Central and South by population shares; mortality, income and inequality are inherited from the national series, so all Vietnam values are `estimated: true`.
 - **India** and **Russia** follow modern borders only through the sources' own conventions; before 1947 India's series covers what the sources attribute to India.
@@ -51,3 +56,61 @@ make world-data
 ```
 
 `fetch -update-lock` re-pins the raw files after deliberately changing a source URL.
+
+## Names
+
+Name files in `content/names/` contain estimates unless a period names an official count source.
+The reference titles below identify the observations used to choose examples, order common
+surnames, or delimit eras. The estimated pools use project-authored weights and individual names
+or naming facts. They contain no verbatim source entries or reproduced reference tables.
+
+| Pool | Historical reference and its use | Rights |
+| --- | --- | --- |
+| Vietnam | Lê Trung Hoa, *Họ và tên người Việt Nam* (Nhà xuất bản Khoa học Xã hội, 2005), for the common surnames and family–middle–given order. The Nguyễn court chronicle *Đại Nam thực lục* supplies 19th-century name examples. | Modern scholarship is copyrighted. The historical chronicle is public domain. |
+| China | *Hundred Family Surnames* (百家姓) supplies traditional surnames. The Chinese Ministry of Public Security's *2019 National Name Report* (二〇一九年全国姓名报告), in the surname-rank section, anchors the high weights of Wáng, Lǐ, Zhāng, Liú and Chén. Given-name era weights are estimates. | The classical text is public domain. No reuse licence is assumed for the modern report. |
+| Russia | A. F. Zhuravlev, “К статистике русских фамилий” (*Вопросы ономастики*, 2005), for the order of common surnames. N. A. Petrovsky, *Словарь русских личных имён* (1966), for given names, patronymic forms, and Soviet-era examples. | Bibliographic references. No redistribution rights assumed. |
+| India | K. S. Singh, ed., *People of India: The Scheduled Castes* (Anthropological Survey of India and Oxford University Press), for examples of community names and regional distribution. Shiromani Gurdwara Parbandhak Committee, *Sikh Rehat Maryada*, birth and naming ceremony section, for Singh and Kaur. | Editorial references. No redistribution rights assumed. |
+| UK before 1996 | [General Register Office historical birth indexes](https://www.gro.gov.uk/gro/content/certificates/) for Victorian names, and ONS *Baby names in England and Wales: historical data* (top 100 at ten-year intervals, 1904–1994) for the broad changes in popularity. Decade rankings and weights in the game are estimates, including the intervening years. | GRO Crown copyright. ONS releases use OGL v3. |
+| USA before 1880 | US Federal Population Censuses of 1850, 1860 and 1870, which list people by name on their population schedules, and SSA's 1880s national pool for a nearby comparison. | US federal records and data, public domain. |
+
+The four Vietnamese Territories share one file and use the Chinese name forms for Hoa births.
+The `hoa_share` entries are gameplay estimates for naming families outside the persecuted
+Standing, with a higher rate in southern Vietnam. They reflect the longer presence of Hoa
+communities in southern trading centres and their concentration there in the 2019 Population and
+Housing Census of Vietnam. The game uses these rates throughout the timeline and carries the
+name form through the paternal line.
+
+| Dataset | Licence | Coverage |
+| --- | --- | --- |
+| [US Social Security Administration, National Data](https://www.ssa.gov/oact/babynames/names.zip) | US federal government data, public domain | Published US given-name counts, 1880–2025 |
+| [Office for National Statistics, Baby names in England and Wales from 1996](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/livebirths/datasets/babynamesinenglandandwalesfrom1996) | [Open Government Licence v3](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/) | Published given-name counts for England and Wales, 1996–2025 |
+
+The generated US and UK given-name pools use the SSA national archive fetched on 2026-11-27 and
+Tables 1 and 2 of the ONS workbook `babynames1996to2025.xlsx`. To rebuild them, export each ONS
+table with the columns `year,name,count`, one row per published name and year. ONS suppresses
+counts of two or fewer births. The importer sums published counts within each decade or partial
+decade and retains the 200 highest-count names per sex. Before those datasets begin, each
+estimated decade ranking gives the locally popular names higher weight while keeping the broader
+era pool. Surnames and given-name pools after the released years also use project estimates.
+
+The US naming variants use the same historical framing as the
+[1850–1900 USA content brief](../content/briefs/usa/1850-1900.yml). The National Archives'
+[Freedmen's Bureau records](https://www.archives.gov/research/african-americans/freedmens-bureau)
+and the [Last Seen archive](https://informationwanted.org/) document individual names, including
+those of people searching for family after emancipation. The National Archives' Final Rolls of
+the Five Civilized Tribes (Dawes Rolls) supply examples of English-language Indigenous names
+recorded by federal registrars. The National Archives' Chinese Exclusion Act immigration case
+files supply examples of romanized names. Federal records are public domain, and no rights to
+reproduce contemporary transcriptions from Last Seen are assumed. The 1866–1900 persecuted
+cohort includes three distinct naming communities with estimated weights. The Indigenous variant
+covers a narrow set of recorded names and cannot represent every Nation's naming conventions.
+
+For marriages in the UK and USA, the model uses the husband's surname before 1970 and gives the
+wife a chance to retain her surname from 1970 onwards. The displayed name changes while the
+birth surname is kept in the identity. An explicitly chosen player display name is retained.
+
+```sh
+go -C tools run ./namedata -ssa /path/to/names.zip
+go -C tools run ./namedata -ons-boys /path/to/boys.csv -ons-girls /path/to/girls.csv
+go -C tools run ./contentlint ../content
+```

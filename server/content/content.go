@@ -69,6 +69,7 @@ type Env struct {
 	Skills     map[string]int `expr:"skills"` // by Skill id
 	Alive      map[string]int `expr:"alive"`  // living Figures by role
 	Standing   string         `expr:"standing"`
+	Sex        string         `expr:"sex"`
 	Territory  string         `expr:"territory"`
 	Polity     string         `expr:"polity"`
 	Pursuit    string         `expr:"pursuit"`
@@ -107,7 +108,6 @@ type Life struct {
 // FigureConfig drives the persistent roster of Figures.
 type FigureConfig struct {
 	Max          int         `yaml:"max"`
-	Names        []string    `yaml:"names"`
 	ChildChance  float64     `yaml:"child_chance"` // yearly, while a spouse of child-bearing age is alive
 	MaxChildren  int         `yaml:"max_children"`
 	BetrayBelow  int         `yaml:"betray_below"` // accomplices with loyalty under this may betray
@@ -229,6 +229,7 @@ type Bundle struct {
 	Scenarios []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
 	byID      map[string]*Event
 	briefs    map[string]*Brief
+	names     map[string]*nameBook
 }
 
 // Event looks an event up by id.
@@ -255,6 +256,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	}
 
 	b.World = loadWorld(files, add)
+	b.loadNames(files, add)
 	b.loadFuture(files, add)
 	b.loadBriefs(files, add)
 	b.loadScene(files, add)
@@ -460,8 +462,8 @@ func (b *Bundle) checkLife(add func(file string, err error)) {
 		bad("heat_cooling and wealth_per_fifth must be >= 0")
 	}
 	f := l.Figures
-	if f.Max < 4 || f.Max > 40 || len(f.Names) == 0 {
-		bad("figures: max must be within [4,40] and names must not be empty")
+	if f.Max < 4 || f.Max > 40 {
+		bad("figures: max must be within [4,40]")
 	}
 	if f.ChildChance < 0 || f.ChildChance > 1 || f.BetrayChance < 0 || f.BetrayChance > 1 {
 		bad("figures: chances must be within [0,1]")

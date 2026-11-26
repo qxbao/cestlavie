@@ -395,7 +395,6 @@ func (a *Afterlife) grow(p *content.RealmPursuit) []Entry {
 
 // meet adds an inhabitant or faction member to the roster unless it is full.
 func (a *Afterlife) meet(role string, attachment, loyalty int) *Figure {
-	names := a.c.Life.Figures.Names
 	d := meetDefaults[role]
 	if attachment == 0 {
 		attachment = d[0]
@@ -403,12 +402,22 @@ func (a *Afterlife) meet(role string, attachment, loyalty int) *Figure {
 	if loyalty == 0 {
 		loyalty = d[1]
 	}
-	name, age := names[a.rng.IntN(len(names))], 20+a.rng.IntN(60)
+	seed, age := a.rng.Uint64(), 20+a.rng.IntN(60)
 	if len(a.figures) >= a.c.Life.Figures.Max {
 		return nil
 	}
+	terr, year := a.death.terr, a.death.year+a.year-age
+	if terr == nil {
+		terr, year = a.c.World.Territories[0], a.c.World.From
+	}
+	rng := newRand(seed)
+	ty := terr.At(year)
+	sex := drawSex(rng, ty.MaleBirthShare)
+	faith, standing := namingBackground(newRand(mix(seed, 0, 16)), ty, "", "")
+	name := a.c.DrawName(rng, terr.ID, year, sex, faith, standing, content.PersonName{})
 	a.figures = append(a.figures, Figure{
-		ID: len(a.figures) + 1, Name: name, Role: role, Age: age, Alive: true, Attachment: attachment, Loyalty: loyalty,
+		ID: len(a.figures) + 1, Name: name.Display, BirthName: name, Sex: sex, Faith: faith, Standing: standing,
+		Role: role, Age: age, Alive: true, Attachment: attachment, Loyalty: loyalty,
 	})
 	a.figDirty = true
 	return &a.figures[len(a.figures)-1]

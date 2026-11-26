@@ -119,7 +119,8 @@ func (s *Service) GetChronicle(ctx context.Context, _ *connect.Request[pb.GetChr
 func (s *Service) chronicleLife(rec engine.LifeRecord) *pb.ChronicleLife {
 	l := &pb.ChronicleLife{
 		No: int32(rec.No), BirthYear: int32(rec.BirthYear), Faith: rec.Faith, Age: int32(rec.Age), Ending: rec.Ending,
-		Kalpa: int32(max(rec.Kalpa, 1)),
+		Kalpa:    int32(max(rec.Kalpa, 1)),
+		Identity: identityPB(rec.Identity),
 		Legacy: &pb.Legacy{
 			Wealth: int32(rec.Legacy.Wealth), Power: int32(rec.Legacy.Power), Longevity: int32(rec.Legacy.Longevity),
 			Happiness: int32(rec.Legacy.Happiness), Lineage: int32(rec.Legacy.Lineage), HistoricalMark: int32(rec.Legacy.HistoricalMark),

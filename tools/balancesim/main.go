@@ -208,6 +208,11 @@ func Print(w io.Writer, r balance.Report) {
 		d := r.Axes[a]
 		fmt.Fprintf(w, "%-16s %7.1f %7.1f %7.1f %7.1f %7.1f\n", a, d.Median, d.Mean, d.P10, d.P90, d.Spread())
 	}
+	for _, sex := range sortedKeys(r.BySex) {
+		d := r.BySex[sex]
+		fmt.Fprintf(w, "  %-8s %d entered, composite median %.1f, P10-P90 %.1f-%.1f\n",
+			sex, d.Started, d.Composite.Median, d.Composite.P10, d.Composite.P90)
+	}
 	fmt.Fprintf(w, "years/card %.2f  childhood cards/Life %.2f  never caught %.0f%%\n",
 		r.YearsPerCard, r.ChildhoodCards, 100*r.NeverCaught)
 	keys := make([]string, 0, len(r.Continuations))

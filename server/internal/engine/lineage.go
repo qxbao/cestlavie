@@ -20,17 +20,22 @@ const (
 // simulated, one year per Afterlife year, from their own seeded stream. It never reads the Afterlife's
 // stream, so the simulation does not change what an Afterlife draws.
 type lineage struct {
-	rng      *rand.Rand
-	members  []Figure // descendants (Generation >= 1, Role child) and old enemies (Generation 0)
-	married  map[int]bool
-	children map[int]int
-	said     struct{ gone, starving bool }
-	dirty    bool
+	rng             *rand.Rand
+	members         []Figure            // descendants (Generation >= 1, Role child) and old enemies (Generation 0)
+	married         map[int]BirthParent // the father in each descendant's household
+	children        map[int]int
+	nameSeed        uint64
+	faith, standing string
+	said            struct{ gone, starving bool }
+	dirty           bool
 }
 
 // newLineage takes the descendants and enemies that were alive when the Life ended.
 func newLineage(seed uint64, death deathInfo) *lineage {
-	ly := &lineage{rng: newRand(mix(seed, 0, 9)), married: map[int]bool{}, children: map[int]int{}}
+	ly := &lineage{
+		rng: newRand(mix(seed, 0, 9)), nameSeed: seed, faith: death.faith, standing: death.standing,
+		married: map[int]BirthParent{}, children: map[int]int{},
+	}
 	for _, f := range death.figures {
 		if !f.Alive || (f.Role != content.RoleChild && f.Role != content.RoleEnemy) {
 			continue
@@ -39,10 +44,8 @@ func newLineage(seed uint64, death deathInfo) *lineage {
 		if f.Role == content.RoleChild {
 			g = 1
 		}
-		ly.members = append(ly.members, Figure{
-			ID: len(ly.members) + 1, Name: f.Name, Role: f.Role, Age: f.Age, Alive: true,
-			Attachment: f.Attachment, Loyalty: f.Loyalty, Generation: g,
-		})
+		f.ID, f.Generation = len(ly.members)+1, g
+		ly.members = append(ly.members, f)
 	}
 	return ly
 }
@@ -74,20 +77,72 @@ func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 		if f.Role != content.RoleChild {
 			continue
 		}
-		if !ly.married[f.ID] && f.Age >= r.MarryAge[0] && f.Age <= r.MarryAge[1] && ly.rng.Float64() < r.MarryChance {
-			ly.married[f.ID], ly.dirty = true, true
+		father, married := ly.married[f.ID]
+		if !married && f.Age >= r.MarryAge[0] && f.Age <= r.MarryAge[1] && ly.rng.Float64() < r.MarryChance {
+			father = f.parentAt(year)
+			if f.Sex == "female" {
+				father = ly.partner(c, terr, year, *f)
+				if westernMarriage(terr.ID, year, mix(ly.nameSeed, f.ID, 15)) {
+					f.MarriedSurname = father.Name.Surname
+				}
+			}
+			ly.married[f.ID], ly.dirty, married = father, true, true
 		}
-		if ly.married[f.ID] && f.Age >= r.ChildAge[0] && f.Age <= r.ChildAge[1] && ly.children[f.ID] < r.MaxChildren &&
+		if married && f.Age >= r.ChildAge[0] && f.Age <= r.ChildAge[1] && ly.children[f.ID] < r.MaxChildren &&
 			len(ly.members) < r.MaxMembers && ly.rng.Float64() < min(1, r.ChildChance*(1+0.25*float64(f.Blessing))) {
 			ly.children[f.ID]++
-			names := c.Life.Figures.Names
+			seed := ly.rng.Uint64()
+			rng := newRand(seed)
+			ty := terr.At(year)
+			sex := drawSex(rng, ty.MaleBirthShare)
+			faith, standing := namingBackground(newRand(mix(seed, 0, 16)), ty, father.Faith, father.Standing)
+			name := c.DrawName(rng, terr.ID, year, sex, faith, standing, father.Name)
 			ly.members = append(ly.members, Figure{
-				ID: len(ly.members) + 1, Name: names[ly.rng.IntN(len(names))], Role: content.RoleChild, Alive: true,
-				Attachment: 70, Loyalty: 80, Generation: f.Generation + 1,
+				ID: len(ly.members) + 1, Name: name.Display, BirthName: name, Sex: sex, Faith: faith, Standing: standing,
+				Role: content.RoleChild, Alive: true,
+				Attachment: 70, Loyalty: 80, Generation: f.Generation + 1, paternal: &father,
 			})
 			ly.dirty = true
 		}
 	}
+}
+
+func (ly *lineage) partner(c *content.Bundle, terr *content.Territory, year int, member Figure) BirthParent {
+	rng := newRand(mix(ly.nameSeed, member.ID, 12))
+	birthYear := year - member.Age
+	faith, standing := namingBackground(rng, terr.At(birthYear), "", "")
+	name := c.DrawName(rng, terr.ID, birthYear, "male", faith, standing, content.PersonName{})
+	return BirthParent{Name: name, BirthYear: birthYear, Faith: faith, Standing: standing}
+}
+
+// birthFamily selects a living descendant's household for the Rebirth Gate.
+func (ly *lineage) birthFamily(c *content.Bundle, terr *content.Territory, year int) BirthFamily {
+	for _, f := range ly.members {
+		if !f.Alive || f.Generation < 1 || f.Age < 18 {
+			continue
+		}
+		if f.Sex == "male" {
+			return BirthFamily{Father: f.parentAt(year)}
+		}
+		father, married := ly.married[f.ID]
+		if !married {
+			father = ly.partner(c, terr, year, f)
+		}
+		return BirthFamily{Mother: f.parentAt(year), Father: father}
+	}
+	// A lineage of minors can welcome a new sibling through their paternal family.
+	for _, f := range ly.members {
+		if f.Alive && f.Generation > 0 {
+			if f.paternal != nil && f.paternal.Name.Surname != "" {
+				return BirthFamily{Father: *f.paternal}
+			}
+			rng := newRand(mix(ly.nameSeed, f.ID, 14))
+			age := f.Age + 25
+			name := c.DrawName(rng, terr.ID, year-age, "male", ly.faith, ly.standing, f.BirthName)
+			return BirthFamily{Father: BirthParent{Name: name, BirthYear: year - age, Faith: ly.faith, Standing: ly.standing}}
+		}
+	}
+	return BirthFamily{}
 }
 
 // yield is the Veneration the living descendants give this year, and whether anyone alive still remembers

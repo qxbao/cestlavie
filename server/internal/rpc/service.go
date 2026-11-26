@@ -101,13 +101,14 @@ func (s *Service) StartLife(ctx context.Context, msg *connect.Request[pb.StartLi
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
 	seed := int64(binary.BigEndian.Uint64(raw[:]) >> 1) // 63 bits, non-negative
-	sl, err := engine.StartSoul(s.c, uint64(seed), engine.Birth{Year: int(req.BirthYear), Territory: req.Territory})
+	name := strings.TrimSpace(req.Name)
+	sl, err := engine.StartSoul(s.c, uint64(seed), engine.Birth{Year: int(req.BirthYear), Territory: req.Territory, Name: name})
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
 	}
 	o := sl.Life().Origin()
 	row, err := s.q.CreateLife(ctx, store.CreateLifeParams{
-		SoulID: soulID(ctx), Seed: seed, BirthYear: int32(o.Year), Territory: o.Territory, ContentVersion: s.c.Version,
+		SoulID: soulID(ctx), Seed: seed, BirthYear: int32(o.Year), Territory: o.Territory, ContentVersion: s.c.Version, FirstLifeName: name,
 	})
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
@@ -273,7 +274,9 @@ func (s *Service) load(ctx context.Context, id string) (store.Life, *engine.Soul
 		return store.Life{}, nil, connect.NewError(connect.CodeFailedPrecondition,
 			errors.New("the Life was created with a different content version and cannot be reproduced"))
 	}
-	sl, err := engine.ReplaySoul(s.c, uint64(row.Seed), engine.Birth{Year: int(row.BirthYear), Territory: row.Territory}, row.Choices)
+	sl, err := engine.ReplaySoul(s.c, uint64(row.Seed), engine.Birth{
+		Year: int(row.BirthYear), Territory: row.Territory, Name: row.FirstLifeName,
+	}, row.Choices)
 	if err != nil {
 		return store.Life{}, nil, connect.NewError(connect.CodeInternal, err)
 	}
@@ -311,6 +314,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		Skills: skillsPB(l.Skills()), PursuitMain: main, PursuitSecondary: second, Figures: figuresPB(l.Figures()),
 		Stage: string(sl.Stage()), LivesLived: int32(sl.Lives()), Memory: int32(sl.Memory()),
 		Kalpa: int32(sl.Kalpa()), Scenarios: scenarioNames(sl.Content(), l.Scenarios()),
+		Identity: identityPB(l.Identity()),
 	}
 	if id := sl.Arriving(); id != "" {
 		im := sl.Content().Afterlife.Imprint(id)
@@ -389,6 +393,14 @@ func realmStatName(sl *engine.Soul, a *engine.Afterlife, id string) string {
 		}
 	}
 	return id
+}
+
+func identityPB(id engine.Identity) *pb.Identity {
+	if id.Name == "" {
+		return nil
+	}
+	return &pb.Identity{Name: id.Name, Sex: id.Sex, Temperament: id.Temperament, Gifts: id.Gifts,
+		NativeName: id.BirthName.Native, Pinyin: id.BirthName.Pinyin}
 }
 
 func skillsPB(m map[string]int) map[string]int32 {

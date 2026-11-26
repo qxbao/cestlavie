@@ -9,17 +9,23 @@ import (
 
 // Figure is a persistent person of a Life: family, friends, enemies, accomplices, patrons.
 type Figure struct {
-	ID         int    `json:"id"`
-	Name       string `json:"name"`
-	Role       string `json:"role"`
-	Age        int    `json:"age"`
-	Alive      bool   `json:"alive"`
-	Attachment int    `json:"attachment"` // how close the Figure is to the Life, 0–100
-	Loyalty    int    `json:"loyalty"`    // how far the Figure can be trusted, 0–100
+	ID             int                `json:"id"`
+	Name           string             `json:"name"`
+	BirthName      content.PersonName `json:"birth_name"`
+	Sex            string             `json:"sex"`
+	Faith          string             `json:"faith"`
+	Standing       string             `json:"standing"`
+	MarriedSurname string             `json:"married_surname,omitempty"`
+	Role           string             `json:"role"`
+	Age            int                `json:"age"`
+	Alive          bool               `json:"alive"`
+	Attachment     int                `json:"attachment"` // how close the Figure is to the Life, 0–100
+	Loyalty        int                `json:"loyalty"`    // how far the Figure can be trusted, 0–100
 	// Blessing and Generation matter for the living world an Afterlife watches: a blessing (+) or haunting (-)
 	// the Soul laid on the Figure, and how far a descendant is from the dead Life (0 = not a descendant).
 	Blessing   int `json:"blessing,omitempty"`
 	Generation int `json:"generation,omitempty"`
+	paternal   *BirthParent
 }
 
 // Figures returns a copy of the roster (the living and the dead, in the order they appeared).
@@ -35,22 +41,110 @@ var meetDefaults = map[string][2]int{
 }
 
 // bornInto creates the family a Life is born into: mother, father and up to three siblings.
-func (l *Life) bornInto() {
-	l.newFigure(content.RoleMother, 20+l.rng.IntN(16), 80, 80)
-	l.newFigure(content.RoleFather, 22+l.rng.IntN(19), 65, 70)
+func (l *Life) bornInto(family BirthFamily) {
+	mother := l.newFigure(content.RoleMother, 20+l.rng.IntN(16), 80, 80)
+	mother.useBirthParent(family.Mother, l.year)
+	f := l.newFigure(content.RoleFather, 22+l.rng.IntN(19), 65, 70)
+	f.useBirthParent(family.Father, l.year)
+	father := f.BirthName
+	if westernMarriage(l.terr.ID, l.birthYear, mix(l.seed, 0, 15)) {
+		l.figures[0].takeSurname(father.Surname)
+	}
+	l.identity.BirthName = l.c.DrawName(newRand(mix(l.seed, 0, 11)), l.terr.ID, l.birthYear, l.origin.Sex, l.origin.Faith, l.origin.Standing, father)
+	l.identity.Name = l.identity.BirthName.Display
+	l.identity.Sex = l.origin.Sex
 	for n := l.rng.IntN(4); n > 0; n-- {
 		l.newFigure(content.RoleSibling, 1+l.rng.IntN(14), 50+l.rng.IntN(20), 60)
 	}
 }
 
+func (f *Figure) useBirthParent(parent BirthParent, year int) {
+	if parent.Name.Surname != "" {
+		f.Name, f.BirthName = parent.Name.Display, parent.Name
+		if parent.BirthYear != 0 {
+			f.Age = max(18, year-parent.BirthYear)
+		}
+		if parent.Faith != "" {
+			f.Faith = parent.Faith
+		}
+		if parent.Standing != "" {
+			f.Standing = parent.Standing
+		}
+	}
+}
+
+func (f Figure) parentAt(year int) BirthParent {
+	return BirthParent{Name: f.BirthName, BirthYear: year - f.Age, Faith: f.Faith, Standing: f.Standing}
+}
+
+func westernMarriage(territory string, year int, seed uint64) bool {
+	return (territory == "uk" || territory == "usa") && (year < 1970 || newRand(seed).IntN(4) != 0)
+}
+
+func (f *Figure) takeSurname(surname string) {
+	f.MarriedSurname, f.Name = surname, f.BirthName.Given+" "+surname
+}
+
 func (l *Life) newFigure(role string, age, attachment, loyalty int) *Figure {
-	names := l.c.Life.Figures.Names
+	year := l.year - age
+	seed := l.rng.Uint64()
+	rng := newRand(seed)
+	ty := l.terr.At(year)
+	sex := drawSex(rng, ty.MaleBirthShare)
+	var father BirthParent
+	var faith, standing string
+	switch role {
+	case content.RoleMother:
+		sex = "female"
+		faith, standing = l.origin.Faith, l.origin.Standing
+	case content.RoleFather:
+		sex = "male"
+		faith, standing = l.origin.Faith, l.origin.Standing
+	case content.RoleSpouse:
+		sex = "male"
+		if l.origin.Sex == "male" {
+			sex = "female"
+		}
+	case content.RoleSibling:
+		father = l.figures[1].parentAt(l.year)
+		faith, standing = l.origin.Faith, l.origin.Standing
+	case content.RoleChild:
+		father = BirthParent{Name: l.identity.BirthName, BirthYear: l.birthYear, Faith: l.faith, Standing: l.origin.Standing}
+		faith, standing = l.faith, l.origin.Standing
+		if l.origin.Sex == "female" {
+			for _, f := range l.figures {
+				if f.Role == content.RoleSpouse && f.Alive && f.Sex == "male" {
+					father = f.parentAt(l.year)
+					faith, standing = f.Faith, f.Standing
+					break
+				}
+			}
+		}
+	}
+	faith, standing = namingBackground(newRand(mix(seed, 0, 16)), ty, faith, standing)
+	name := l.c.DrawName(rng, l.terr.ID, year, sex, faith, standing, father.Name)
 	l.figures = append(l.figures, Figure{
-		ID: len(l.figures) + 1, Name: names[l.rng.IntN(len(names))], Role: role, Age: age, Alive: true,
+		ID: len(l.figures) + 1, Name: name.Display, BirthName: name, Sex: sex, Faith: faith, Standing: standing,
+		Role: role, Age: age, Alive: true,
 		Attachment: attachment, Loyalty: loyalty,
 	})
 	l.figDirty = true
-	return &l.figures[len(l.figures)-1]
+	f := &l.figures[len(l.figures)-1]
+	if role == content.RoleChild {
+		f.paternal = &father
+	}
+	if role == content.RoleSpouse && westernMarriage(l.terr.ID, l.year, mix(l.seed, f.ID, 15)) {
+		if sex == "female" {
+			f.takeSurname(l.identity.BirthName.Surname)
+		} else {
+			id := &l.identity
+			id.MarriedSurname = f.BirthName.Surname
+			if id.override == "" {
+				id.Name = id.BirthName.Given + " " + id.MarriedSurname
+			}
+		}
+	}
+	return f
 }
 
 // addFigure adds a Figure from an outcome; zero attachment/loyalty take the role's defaults.

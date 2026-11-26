@@ -2,6 +2,7 @@ package engine
 
 import (
 	"encoding/json"
+	"slices"
 	"strings"
 
 	"cestlavie/server/content"
@@ -11,10 +12,24 @@ import (
 // lives and how many descendants it had when last seen. It is input from outside the engine, so it is
 // recorded in the action log (KinAction) and ReplaySoul stays exact (ADR 0001).
 type Kin struct {
-	Soul      string `json:"soul"`      // id of the other Soul
-	Territory string `json:"territory"` // where its lineage lives
-	Year      int    `json:"year"`      // the mortal year it was last seen
-	Living    int    `json:"living"`    // living descendants then
+	Soul      string      `json:"soul"`      // id of the other Soul
+	Territory string      `json:"territory"` // where its lineage lives
+	Year      int         `json:"year"`      // the mortal year it was last seen
+	Living    int         `json:"living"`    // living descendants then
+	Family    BirthFamily `json:"family,omitzero"`
+}
+
+// BirthFamily holds the known parents when the Rebirth Gate leads into a lineage.
+type BirthFamily struct {
+	Mother BirthParent `json:"mother,omitzero"`
+	Father BirthParent `json:"father,omitzero"`
+}
+
+type BirthParent struct {
+	Name      content.PersonName `json:"name"`
+	BirthYear int                `json:"birth_year"`
+	Faith     string             `json:"faith,omitempty"`
+	Standing  string             `json:"standing,omitempty"`
 }
 
 const kinPrefix = "kin:"
@@ -72,6 +87,7 @@ const (
 
 // LifeRecord is what the Chronicle keeps of one Life of a Soul.
 type LifeRecord struct {
+	Identity  Identity `json:"identity"`
 	No        int      `json:"no"` // 1 = the first Life
 	BirthYear int      `json:"birth_year"`
 	Territory string   `json:"territory"`
@@ -88,7 +104,13 @@ type LifeRecord struct {
 }
 
 // Chronicle returns the record of every Life the Soul has lived, the one in progress last.
-func (s *Soul) Chronicle() []LifeRecord { return append([]LifeRecord(nil), s.records...) }
+func (s *Soul) Chronicle() []LifeRecord {
+	records := slices.Clone(s.records)
+	for i := range records {
+		records[i].Identity.Gifts = slices.Clone(records[i].Identity.Gifts)
+	}
+	return records
+}
 
 // Closed reports whether the Soul ended for good: Dissolution or Abiding.
 func (s *Soul) Closed() bool { return s.stage == StageDissolved || s.stage == StageAbiding }
@@ -96,7 +118,9 @@ func (s *Soul) Closed() bool { return s.stage == StageDissolved || s.stage == St
 // Lineage is where the Soul's own descendants live and how many are alive now (zero value: none).
 func (s *Soul) Lineage() Kin {
 	if s.after != nil && s.after.ly != nil {
-		return Kin{Territory: s.after.death.terr.ID, Year: s.after.MortalYear(), Living: s.after.Heirs()}
+		a := s.after
+		return Kin{Territory: a.death.terr.ID, Year: a.MortalYear(), Living: a.Heirs(),
+			Family: a.ly.birthFamily(a.c, a.death.terr, a.MortalYear())}
 	}
 	return s.seen
 }
@@ -117,24 +141,18 @@ func (s *Soul) closeRecord(ending string) {
 }
 
 // heir is a lineage a rebirth can be born into: the player's own, here or on another Soul.
-type heir struct {
-	territory string
-	year      int
-	weight    int
-}
-
 // lineageHeir draws whether the Gate offers a rebirth into one's own lineage and into which: rarely,
 // weighted by how many descendants each lineage has. It reads its own stream, so a Gate without a
 // lineage draws exactly what it always did.
-func (s *Soul) lineageHeir() *heir {
+func (s *Soul) lineageHeir() *Kin {
 	cfg := &s.c.Afterlife.Cycle.Rebirth
-	var cands []heir
+	var cands []Kin
 	if a := s.after; a != nil && a.Heirs() > 0 {
-		cands = append(cands, heir{a.death.terr.ID, a.MortalYear(), a.Heirs()})
+		cands = append(cands, s.Lineage())
 	}
 	for _, k := range s.kin {
 		if k.Living > 0 {
-			cands = append(cands, heir{k.Territory, k.Year, k.Living})
+			cands = append(cands, k)
 		}
 	}
 	if len(cands) == 0 {
@@ -146,14 +164,14 @@ func (s *Soul) lineageHeir() *heir {
 	}
 	total := 0
 	for _, h := range cands {
-		total += h.weight
+		total += h.Living
 	}
 	r := rng.IntN(total)
 	for _, h := range cands {
-		if r < h.weight {
+		if r < h.Living {
 			return &h
 		}
-		r -= h.weight
+		r -= h.Living
 	}
 	return &cands[len(cands)-1]
 }

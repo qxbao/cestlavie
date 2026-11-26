@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Api } from "./api";
 import type { Decision, Figure, ImprintView, Legacy, LifeView, MortalView, Stats, Year } from "./gen/cestlavie/v1/life_pb";
 import { Chronicle } from "./Chronicle";
+import { LifeIdentity } from "./Identity";
 import { label, vi } from "./i18n";
 import { SceneView, type ScenePicture } from "./scene/SceneView";
 import { SPEEDS, stageOf, useLifeRun, type FeedItem, type Roster } from "./useLifeRun";
@@ -408,9 +409,34 @@ function DecisionCard({ decision, busy, onChoose }: { decision: Decision; busy: 
   );
 }
 
+function StartSoulForm({ title, busy, onStart }: {
+  title: string; busy: boolean; onStart: (name: string) => void;
+}) {
+  const [name, setName] = useState("");
+  return (
+    <form className="flex flex-wrap items-end gap-2" onSubmit={(event) => {
+      event.preventDefault();
+      if (!busy) onStart(name.trim());
+    }}>
+      <label className="flex flex-col gap-1 text-left text-sm">
+        {vi.identity.firstName}
+        <input
+          className="rounded border border-stone-600 bg-stone-900 px-3 py-2"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          maxLength={80}
+        />
+      </label>
+      <button className="rounded bg-amber-500 px-6 py-2 font-medium text-stone-900 disabled:opacity-50" disabled={busy}>
+        {title}
+      </button>
+    </form>
+  );
+}
+
 /** The Souls of the account: continue an unfinished one, or start another. */
 function SoulList({ api, busy, onResume, onStart, onChronicle }: {
-  api: Api; busy: boolean; onResume: (id: string) => void; onStart: () => void; onChronicle: () => void;
+  api: Api; busy: boolean; onResume: (id: string) => void; onStart: (name: string) => void; onChronicle: () => void;
 }) {
   const souls = useQuery({ queryKey: ["souls"], queryFn: () => api.listSouls({}), retry: false });
   const all = souls.data?.souls ?? [];
@@ -440,9 +466,7 @@ function SoulList({ api, busy, onResume, onStart, onChronicle }: {
         ))}
       </ul>
       <div className="flex flex-wrap gap-2">
-        <button className="rounded bg-amber-500 px-6 py-2 font-medium text-stone-900 disabled:opacity-50" disabled={busy} onClick={onStart}>
-          {running.length > 0 ? vi.cycle.newSoul : "Bắt đầu Kiếp"}
-        </button>
+        <StartSoulForm title={running.length > 0 ? vi.cycle.newSoul : "Bắt đầu Kiếp"} busy={busy} onStart={onStart} />
         <button className="rounded border border-stone-600 px-4 py-2" onClick={onChronicle}>
           {vi.chronicle.title}
         </button>
@@ -478,9 +502,7 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
         <h1 className="text-3xl font-semibold">{vi.afterlife.dissolvedTitle}</h1>
         <p className="mt-4 text-stone-300">{run.life.judgment?.text}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-2">
-          <button className="rounded bg-amber-500 px-6 py-2 font-medium text-stone-900" onClick={run.start}>
-            {vi.afterlife.newSoul}
-          </button>
+          <StartSoulForm title={vi.afterlife.newSoul} busy={run.busy} onStart={run.start} />
           <button className="rounded border border-stone-600 px-4 py-2" onClick={() => setPage("chronicle")}>
             {vi.chronicle.title}
           </button>
@@ -498,9 +520,7 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
         <h1 className="text-3xl font-semibold">{vi.afterlife.abidedTitle}</h1>
         <p className="mt-4 text-stone-300">{vi.afterlife.abidedText}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-2">
-          <button className="rounded bg-amber-500 px-6 py-2 font-medium text-stone-900" onClick={run.start}>
-            {vi.afterlife.newSoul}
-          </button>
+          <StartSoulForm title={vi.afterlife.newSoul} busy={run.busy} onStart={run.start} />
           <button className="rounded border border-stone-600 px-4 py-2" onClick={() => setPage("chronicle")}>
             {vi.chronicle.title}
           </button>
@@ -523,6 +543,11 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
         <p className="mt-1 text-sm text-stone-500">
           {last.territoryName} · {last.polityName}
         </p>
+        {last.identity && (
+          <div className="mt-4 text-left">
+            <LifeIdentity identity={last.identity} />
+          </div>
+        )}
         {last.legacy && <LegacyPanel legacy={last.legacy} />}
         <div className="mt-6 text-left">
           <StatBars stats={last.stats} />
@@ -568,6 +593,7 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
         </span>
       </header>
       <Stage picture={stagePicture} line={stageLine} turn={now?.year} still={run.speed >= 8} />
+      {!inAfterlife && life.identity && <LifeIdentity identity={life.identity} />}
       {inAfterlife ? <RealmStatBars life={life} values={now?.realmStats} /> : <StatBars stats={now?.stats ?? life.stats} />}
       <div className="flex min-h-0 flex-1 flex-col gap-4 md:flex-row">
         <ol className="flex-1 space-y-1 overflow-y-auto" aria-label="Dòng năm">
