@@ -12,7 +12,7 @@ import (
 var VarietyPeriods = [][2]int{{1850, 1900}, {1900, 1945}, {1945, 1975}, {1975, 2000}, {2000, 2025}, {2025, 2075}}
 
 // Variety is the content-variety measure of one bucket (Territory × period): how much of what two
-// random Lives of the bucket saw is the same. Design target: under 30% (not asserted yet).
+// random Lives of the bucket saw is the same. Design target: under 30%.
 type Variety struct {
 	Territory string
 	From, To  int
@@ -24,8 +24,8 @@ type Variety struct {
 	BriefSightings int
 }
 
-// MeasureVariety plays livesPerBucket Lives in every Territory × period bucket (default Pursuit, random
-// answers, birth year drawn within the period) and measures the overlap of the cards they saw
+// MeasureVariety plays livesPerBucket Lives in every Territory × period bucket with random Pursuit
+// preferences, answers and birth years within the period. It measures the overlap of the cards they saw
 // through death or the End of the Three Worlds.
 // Lives are paired off in order, so the result is deterministic for a seed.
 func MeasureVariety(c *content.Bundle, livesPerBucket int, seed uint64) ([]Variety, error) {
@@ -76,7 +76,7 @@ func MeasureVariety(c *content.Bundle, livesPerBucket int, seed uint64) ([]Varie
 	return out, nil
 }
 
-// playCards lives one Life on the default Pursuit, answering at random. It checks brief gating
+// playCards lives one Life with seeded Pursuit preferences and answers. It checks brief gating
 // for every card shown and returns the IDs of decision and automatic cards and the number of sightings
 // for the birth brief.
 func playCards(c *content.Bundle, territory string, year int, seed uint64, birthBrief string) (map[string]bool, int, error) {
@@ -85,6 +85,10 @@ func playCards(c *content.Bundle, territory string, year int, seed uint64, birth
 	if err != nil {
 		return nil, 0, err
 	}
+	// Keep the same preferences for the whole Life and use a separate stream from the answers.
+	// Life.Pursuits reports availability in the bundle's Pursuit order.
+	preference := rand.New(rand.NewPCG(seed, 0x94d049bb133111eb))
+	preferred := preference.Perm(len(c.Pursuits))
 	seen := map[string]bool{}
 	sightings := 0
 	observe := func(id string, at int) error {
@@ -105,6 +109,26 @@ func playCards(c *content.Bundle, territory string, year int, seed uint64, birth
 		return nil
 	}
 	for l.Status() != engine.Dead {
+		available := l.Pursuits()
+		var main, second string
+		for _, i := range preferred {
+			p := available[i]
+			if !p.Available {
+				continue
+			}
+			if main == "" {
+				main = p.ID
+				continue
+			}
+			second = p.ID
+			break
+		}
+		if current, other := l.Pursuit(); current != main || other != second {
+			// Change the Pursuits between Advances so every simulated year is observed.
+			if err := l.SetPursuit(l.Year()-1, main, second); err != nil {
+				return nil, 0, err
+			}
+		}
 		for _, year := range l.Advance() {
 			for _, e := range year.Entries {
 				if err := observe(e.EventID, year.Year); err != nil {

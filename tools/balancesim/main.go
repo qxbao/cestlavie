@@ -117,10 +117,11 @@ func PrintCycle(w io.Writer, r balance.CycleReport) {
 	fmt.Fprintf(w, "familiar-Soul Anomaly met in %5.1f%% of Lives (%d of %d)\n", 100*r.FamiliarRate(), r.Familiar, r.Lives)
 }
 
-// PrintVariety writes the variety measure per Territory × period (target: under 30% shared; not asserted yet).
+// PrintVariety writes the variety measure per Territory × period (target: under 30% shared).
 func PrintVariety(w io.Writer, vs []balance.Variety) {
 	fmt.Fprintf(w, "== variety: share of distinct decision and automatic cards two random Lives of a bucket have in common (target < 30%%)\n")
 	fmt.Fprintln(w, "Each Life is followed until death or the End of the Three Worlds.")
+	fmt.Fprintln(w, "Lives sample Pursuit preferences and decision answers.")
 	for _, v := range vs {
 		fmt.Fprintf(w, "%-24s %d–%d  %5.1f%%  (%d Lives, %d brief-card sightings within the birth bucket)\n",
 			v.Territory, v.From, v.To, 100*v.Shared, v.Lives, v.BriefSightings)

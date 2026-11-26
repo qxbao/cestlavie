@@ -279,6 +279,7 @@ var (
 	// Words that turn neutral narration into a verdict on the choice (ADR 0002: Faith judges, not the narrator).
 	// Proper names written with every syllable capitalised. The ones in lowerOK are also common nouns
 	// when lowercase (một sơn thần, miếu thổ địa), so only a capitalised first letter is checked.
+	// Include the surrounding words when a single syllable also appears as an unrelated common word.
 	properNames = []string{"Uổng Tử Thành", "Thiên Đàng", "Luyện Ngục", "Hỏa Ngục", "Lâm Bô", "Vọng Hương Đài", "Thập Điện", "Diêm Vương", "Tịnh Độ", "Lục Đạo", "Thiên Đình",
 		"Nam Thiên Môn", "Lăng Tiêu", "Ngọc Hoàng", "Mạnh Bà", "Nại Hà", "Phong Đô", "Chuyển Luân Vương", "Long Vương",
 		"Ngưu Đầu", "Mã Diện", "Vô Thường", "Địa Tạng", "Thành Hoàng", "Bàn Đào", "Nghiệt Kính", "Bạt Thiệt", "Tiễn Đao",
@@ -294,7 +295,11 @@ var (
 		"Hàm Nghi", "Quảng Bình", "Hương Khê", "Vinh", "Đông Du", "Bến Thủy",
 		"Đông Dương", "Xô Viết Nghệ Tĩnh", "Hưng Nguyên", "Thanh Hóa", "Liên Khu IV", "Quỳnh Lưu",
 		"Đại Phong", "Trường Sơn", "Hàm Rồng", "Đồng Hới", "Nghệ Tĩnh", "Quang Trung",
-		"Tiệp Khắc", "Quốc lộ 1", "Phong Nha", "Kẻ Bàng", "Nghi Sơn", "Việt Nam"}
+		"Tiệp Khắc", "Quốc lộ 1", "Phong Nha", "Kẻ Bàng", "Nghi Sơn", "Việt Nam",
+		"Đà Nẵng", "Lang Biang", "Đà Lạt", "Quảng Nam", "Quốc ngữ", "Hội An", "Thu Bồn",
+		"Bến Hải", "Hiền Lương", "Mỹ Lai", "Buôn Ma Thuột", "Mỹ Sơn", "cầu Rồng",
+		"Gia Định", "Nam Kỳ", "Chợ Lớn", "Mỹ Tho", "Giáp Thìn", "Gò Công",
+		"Phú Riềng", "Sài Gòn", "Bến Thành", "Tây Ninh", "Cao Đài", "gốm Chăm", "Khmer", "Linda", "Cách mạng Tháng Tám"}
 	lowerOK = map[string]bool{"Sơn Thần": true, "Hà Bá": true, "Thổ Địa": true}
 	nameRe  = func() map[string]*regexp.Regexp {
 		m := map[string]*regexp.Regexp{}
