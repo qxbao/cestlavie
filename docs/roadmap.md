@@ -27,7 +27,8 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
    - 6e USA history — `01M8BK1HZ0ZJENBQRR7F4GZ828`
    - 6f six more Pursuit paths — `01M8BK1J5HH2ME2NC4VP1WA5D1`
    - 6g Anomalies + historical figures in the Afterlife — `01M8BK1JC8P92XQ2Z8SB773DBY`
-2. Then 7, 8, 9, 10 per the table below.
+2. Phase 3d Money, Occupations & spending, then 3e Residence & migration and 3f Causes of death (designed 2026-11-27, ADR 0005 and 0006). Their Bint tickets are created only when the user asks.
+3. Then 7, 8, 9, 10 per the table below.
 
 **Known gaps**
 - After-death fairness (4b-2 review): the standing metric scores Souls without a Role as 0, and Toll-houses, Limbo and Barzakh have no Role, so bright Orthodox Lives look worse than they are; the balancesim check only logs Cosmologies with fewer than 40 Souls of a kind, so Norse (reached only by Conversion) is likely never asserted, and its floor is 0.5. Fix in phase 9: compare Role holders only or add a second measure, and fail when an expected Cosmology is skipped. The Norse Anomaly entry route of the design is not built yet (Conversion only).
@@ -60,13 +61,16 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 5a | Cycle & Souls | Multiple Souls per account, rebirth into one's own lineage, meeting familiar Souls, Veneration from simulated descendants, watching the living (bless/haunt), Dissolution and Abiding endings, Chronicle | 5 | ✅ |
 | 5b | Future & World Line | Authored 2025–2075 scenarios (conflicts, climate, AI, pandemics) drawn per Soul into a fixed World Line; End of the Three Worlds outcome: Kalpa turn (timeline restarts at 1850, new World Line, Kalpa-crosser Imprint, one-time exit to Abiding/Buddhahood) | 4 | ✅ |
 | 6 | Content waves | Historical events and Pursuit content per Territory and era (wars, famines, revolutions, colonial rule, partition…), more dark and bright paths, Anomalies, historical figures in the Afterlife (died before 1950). Several waves, each a ticket; LLM-drafted, human-reviewed | 20 | ⏳ 6a–6b drafts landed |
+| 3d | Money, Occupations & spending | Identity at birth (sex per ADR 0006, culture-structured names, Temperament, Gifts); Money as the truth with Wealth derived (ADR 0005); period currencies with inflation and redenominations; income, cost of living, debt, inheritance; Occupations with rank ladders, job offers by sector shares, Credentials, retirement, Focus; Assets, Businesses, Hobbies, Habits and the Spend & invest panel (bright and dark); Afterlife Money per Cosmology (Islam left out); money panel UI. Child tickets: 3d-0 identity → 3d-1 economic data → 3d-2 Money engine → 3d-3 Occupations + Focus → 3d-4 Assets, Businesses, spending, Hobbies, Habits; 3d-5 Afterlife Money (after 3d-2); 3d-6 UI (after 3d-4 and 3d-5) | 15 | ⏳ designed, tickets not created |
+| 3e | Residence & migration | Rural/urban Residence by urbanisation rate; migration between Territories with content (card or spend, risky illegal routes); history cards follow the Territory of Residence (needs an ADR) | 5 | ⏳ designed, tickets not created |
+| 3f | Causes of death | Cause drawn from the Territory–era cause-of-death mix, shifted by Habits and Occupation; shown on the death line and read by Judgment | 2 | ⏳ designed, tickets not created |
 | 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ⏳ |
-| 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install | 2 | ⏳ |
+| 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install; life map, birth-cohort survival curve, Territory–year facts panel, history-notes toggle (off by default); controls: to next decision, auto mode, light/dark theme | 4 | ⏳ |
 | 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies (incl. the known gap: dark paths' worst 10% must fall harder than bright ones — today the floor is set by early deaths, so the rule is reported, not asserted), pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ⏳ |
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
-| | **Total** | | **107** | |
+| | **Total** | | **131** | |
 
-Completed phase weight: 74 / 107 ≈ 69%.
+Completed phase weight: 74 / 131 ≈ 56%.
 
 ### Order and dependencies
 
@@ -74,6 +78,7 @@ Completed phase weight: 74 / 107 ≈ 69%.
 - 5a needs 4a (Rebirth Gates, Imprints) and the Figures roster (lineage, Veneration).
 - 5b can run in parallel with 4b (world data only).
 - 6 can start after 3b for Life content; Afterlife content waves start after 4b.
+- 3d runs after phase 6 (its `wealth:` → `money:` migration touches every content file) and before 9; design in `docs/game-design.md` (Money, Occupations and spending; Identity, daily life and the gaps against the genre). 3e runs after 3d; 3f after 3d-4 (it needs Habits).
 - 8 can start any time after 4a; 9 and 10 come last.
 
 ## After MVP
@@ -81,10 +86,11 @@ Completed phase weight: 74 / 107 ≈ 69%.
 Not scheduled; ordered roughly by expected value.
 
 1. **English localization** (content is Vietnamese-first; i18n keys exist from day one).
-2. **Full Islam and Norse Cosmologies**, plus cross-Cosmology Anomalies.
+2. **Full Islam and Norse Cosmologies**, plus cross-Cosmology Anomalies. Goal: Islam as rich in content as the other Faiths, including its own Afterlife Money (left out of phase 3d).
 3. **More countries/Territories** (e.g. Japan, Korea, France, Germany, Indonesia, Nigeria, Brazil), each a data + content wave.
 4. **Player influence on the World Line** (a powerful enough Life shifts the 2025–2075 scenarios for its Soul).
 5. **Steam (Tauri) and mobile (Capacitor) packaging.**
 6. **Social layer**: shared Chronicles, comparing Cycles, possibly meeting other players' Souls.
 7. **Content packs** as the only monetization (never selling RNG advantages).
 8. **Era before 1850** or a surreal far-future era beyond 2075.
+9. **Music and sound**: gamelan or đàn bầu matching the shadow-puppet stage.

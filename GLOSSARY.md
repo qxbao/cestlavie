@@ -101,9 +101,56 @@ _Avoid_: focus, job, class
 One of eight learned abilities (Scholarship, Commerce, Combat, Craft, Persuasion, Deception, Stealth, Spirituality) that drive the odds of actions.
 _Avoid_: talent, perk
 
+**Focus** (Trọng tâm):
+Where a Life puts its time this year (work, balance, family and friends, health, self-improvement, hobbies); changed any time, with mild effects. Distinct from the Pursuit (the direction) and the Occupation (the job).
+_Avoid_: priority, mode
+
+**Temperament** (Tính khí):
+The inborn disposition of a Life, drawn at birth, which nudges how it reacts and how others treat it.
+_Avoid_: personality stat, mood
+
+**Gift** (Năng khiếu):
+An inborn aptitude drawn at birth that starts one Skill higher; Imprints may add more.
+_Avoid_: talent (reserved for Imprints), perk
+
+**Hobby** (Sở thích):
+A pastime a Life takes up and levels (at most three), raising Happiness and sometimes opening cards.
+
+**Habit** (Thói quen):
+A recurring indulgence (tobacco, alcohol, opium, gambling) that may turn into addiction, costing Health and Money; it can be quit.
+_Avoid_: vice, addiction (as the general term)
+
+**Residence** (Nơi ở):
+Where a Life lives now: rural or urban, within a Territory that may differ from its birth Territory after migrating.
+_Avoid_: location, home
+
+**Occupation** (Nghề nghiệp):
+A concrete job a Life holds within a Pursuit, with a rank ladder; sets income and which cards can appear at each rank.
+_Avoid_: career, class, profession (as the system name)
+
+**Credential** (Văn bằng):
+A diploma, exam degree or certificate that opens some Occupations or ranks; valid only in the eras and Territories that recognise it.
+_Avoid_: degree (as the general term), certificate
+
+**Business** (Cơ nghiệp):
+An enterprise a Life owns rather than works for (a brick kiln, a gambling den, a software firm), with a size that grows or shrinks; it can be sold, lost, seized or inherited.
+_Avoid_: company, startup, shop (as the general term)
+
+**Asset** (Của cải):
+A thing a Life owns that has a price and may yield or cost Money each year (rice fields, a house, a buffalo, a bicycle, gold).
+_Avoid_: item, inventory, belonging
+
 **Figure** (Nhân vật):
 A persistent person in a Life's roster (parent, spouse, child, rival, accomplice, patron) with their own age, fate, attachment and loyalty.
 _Avoid_: NPC, contact
+
+**Money** (Tiền):
+What a Life owns and owes, counted at real value; shown in the currency circulating in its Territory and year, converted when that currency changes. In the Afterlife each Cosmology has its own Money (spirit money, obols, gold rings), which never converts to or from mortal Money.
+_Avoid_: gold, coins, cash (as the general term)
+
+**Wealth** (Tài sản):
+How rich a Life is compared with its own society in that Territory and year (0–100); follows from Money, never set on its own.
+_Avoid_: money (when meaning the relative standing)
 
 **Power** (Quyền lực):
 How much influence a character has over people or institutions.
