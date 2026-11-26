@@ -1,6 +1,7 @@
 package balance
 
 import (
+	"fmt"
 	"math/rand/v2"
 
 	"cestlavie/server/content"
@@ -16,19 +17,21 @@ type Variety struct {
 	Territory string
 	From, To  int
 	Lives     int
-	// Shared is the average, over random pairs of Lives, of the decision cards both saw divided by
-	// the mean number of cards the two saw. 0 = no overlap, 1 = identical.
+	// Shared is the average, over random pairs of Lives, of the number of distinct cards both saw
+	// divided by the mean number of distinct cards the two saw. 0 = no overlap, 1 = identical.
 	Shared float64
+	// BriefSightings counts decision and automatic cards from this brief seen in the sampled Lives.
+	BriefSightings int
 }
 
 // MeasureVariety plays livesPerBucket Lives in every Territory × period bucket (default Pursuit, random
-// answers, birth year drawn within the period) and measures the overlap of the decision cards they saw.
+// answers, birth year drawn within the period) and measures the overlap of the cards they saw
+// through death or the End of the Three Worlds.
 // Lives are paired off in order, so the result is deterministic for a seed.
 func MeasureVariety(c *content.Bundle, livesPerBucket int, seed uint64) ([]Variety, error) {
-	open := *c
-	w := *c.World
-	w.To += endlessWorldYears // as in Simulate: the End of the Three Worlds would only add noise
-	open.World = &w
+	if livesPerBucket < 2 {
+		return nil, fmt.Errorf("variety needs at least two Lives per bucket, got %d", livesPerBucket)
+	}
 	var out []Variety
 	for _, t := range c.World.Territories {
 		for _, p := range VarietyPeriods {
@@ -36,15 +39,18 @@ func MeasureVariety(c *content.Bundle, livesPerBucket int, seed uint64) ([]Varie
 			if from > to {
 				continue
 			}
+			brief := fmt.Sprintf("%s/%d-%d", t.ID, p[0], p[1])
+			v := Variety{Territory: t.ID, From: p[0], To: p[1], Lives: livesPerBucket}
 			seen := make([]map[string]bool, livesPerBucket)
 			for i := range seen {
 				s := seed + uint64(i)
 				year := from + rand.New(rand.NewPCG(s, 0x3c6ef372fe94f82b)).IntN(to-from+1)
-				cards, err := playCards(&open, t.ID, year, s)
+				cards, sightings, err := playCards(c, t.ID, year, s, brief)
 				if err != nil {
 					return nil, err
 				}
 				seen[i] = cards
+				v.BriefSightings += sightings
 			}
 			sum, pairs := 0.0, 0
 			for i := 0; i+1 < len(seen); i += 2 {
@@ -61,7 +67,6 @@ func MeasureVariety(c *content.Bundle, livesPerBucket int, seed uint64) ([]Varie
 				sum += float64(common) / (float64(len(a)+len(b)) / 2)
 				pairs++
 			}
-			v := Variety{Territory: t.ID, From: p[0], To: p[1], Lives: livesPerBucket}
 			if pairs > 0 {
 				v.Shared = sum / float64(pairs)
 			}
@@ -71,29 +76,50 @@ func MeasureVariety(c *content.Bundle, livesPerBucket int, seed uint64) ([]Varie
 	return out, nil
 }
 
-// playCards lives one Life on the default Pursuit, answering at random, and returns the ids of the
-// decision cards it was shown.
-func playCards(c *content.Bundle, territory string, year int, seed uint64) (map[string]bool, error) {
+// playCards lives one Life on the default Pursuit, answering at random. It checks brief gating
+// for every card shown and returns the IDs of decision and automatic cards and the number of sightings
+// for the birth brief.
+func playCards(c *content.Bundle, territory string, year int, seed uint64, birthBrief string) (map[string]bool, int, error) {
 	pick := rand.New(rand.NewPCG(seed, 0x6a09e667f3bcc909))
 	l, err := engine.Start(c, seed, engine.Birth{Year: year, Territory: territory})
 	if err != nil {
-		return nil, err
+		return nil, 0, err
 	}
-	def := c.DefaultPursuit().ID
 	seen := map[string]bool{}
-	for l.Status() != engine.Dead {
-		if l.Status() == engine.Deciding {
-			d := l.Pending()
-			seen[d.EventID] = true
-			if _, err := l.Choose(d.Choices[pick.IntN(len(d.Choices))].ID); err != nil {
-				return nil, err
-			}
-			continue
+	sightings := 0
+	observe := func(id string, at int) error {
+		event := c.Event(id)
+		if event == nil {
+			return nil // Engine-generated entries such as birth and death are not cards.
 		}
-		at := l.Year()
-		if err := l.SetPursuit(at, def, ""); err != nil && l.Year() == at && l.Status() == engine.Running {
-			return nil, err
+		seen[id] = true
+		if event.Brief == "" {
+			return nil
+		}
+		if !event.InBucket(territory, at) {
+			return fmt.Errorf("card %s from %s appeared in %s in %d (seed %d)", id, event.Brief, territory, at, seed)
+		}
+		if event.Brief == birthBrief {
+			sightings++
+		}
+		return nil
+	}
+	for l.Status() != engine.Dead {
+		for _, year := range l.Advance() {
+			for _, e := range year.Entries {
+				if err := observe(e.EventID, year.Year); err != nil {
+					return nil, 0, err
+				}
+			}
+			if d := year.Decision; d != nil {
+				if err := observe(d.EventID, year.Year); err != nil {
+					return nil, 0, err
+				}
+				if _, err := l.Choose(d.Choices[pick.IntN(len(d.Choices))].ID); err != nil {
+					return nil, 0, err
+				}
+			}
 		}
 	}
-	return seen, nil
+	return seen, sightings, nil
 }

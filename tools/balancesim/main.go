@@ -15,9 +15,6 @@ import (
 	"cestlavie/server/content"
 )
 
-// varietyLives is how many Lives are played in each Territory × period bucket for the variety measure.
-const varietyLives = 20
-
 // cycleSouls is how many Souls are played for the Cycle & Souls rates.
 const cycleSouls = 1500
 
@@ -37,6 +34,8 @@ func main() {
 	only := flag.String("path", "", "run only this Pursuit")
 	afterlife := flag.Int("afterlife", 0, "play this many whole cycles (Life, Judgment, Afterlife) instead of the proof paths and print the Afterlife report")
 	variety := flag.Bool("variety", true, "also print the variety measure per bucket (skip with -variety=false)")
+	varietyOnly := flag.Bool("variety-only", false, "report only card overlap and brief-card sightings per bucket")
+	varietySize := flag.Int("variety-size", 20, "Number of births per Territory and period in the variety report")
 	future := flag.Bool("future", false, "print only the World Line report: scenario draw rates and Souls reaching the End")
 	flag.Parse()
 	dir := "../content"
@@ -47,6 +46,10 @@ func main() {
 	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
+	}
+	if *varietyOnly {
+		runVariety(b, *varietySize, *seed)
+		return
 	}
 	if *future {
 		fr, err := balance.FutureSimulate(b, futureWorldLines, futureSouls, futureMaxLives, *seed)
@@ -94,13 +97,17 @@ func main() {
 		PrintFuture(os.Stdout, b, fr)
 	}
 	if *variety && *only == "" {
-		vs, err := balance.MeasureVariety(b, varietyLives, *seed)
-		if err != nil {
-			fmt.Fprintln(os.Stderr, err)
-			os.Exit(1)
-		}
-		PrintVariety(os.Stdout, vs)
+		runVariety(b, *varietySize, *seed)
 	}
+}
+
+func runVariety(b *content.Bundle, lives int, seed uint64) {
+	vs, err := balance.MeasureVariety(b, lives, seed)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	PrintVariety(os.Stdout, vs)
 }
 
 // PrintCycle writes how often the cross-Soul events of an account with a second Soul happen (both are meant to be rare).
@@ -112,9 +119,11 @@ func PrintCycle(w io.Writer, r balance.CycleReport) {
 
 // PrintVariety writes the variety measure per Territory × period (target: under 30% shared; not asserted yet).
 func PrintVariety(w io.Writer, vs []balance.Variety) {
-	fmt.Fprintf(w, "== variety: share of decision cards two random Lives of a bucket have in common (target < 30%%)\n")
+	fmt.Fprintf(w, "== variety: share of distinct decision and automatic cards two random Lives of a bucket have in common (target < 30%%)\n")
+	fmt.Fprintln(w, "Each Life is followed until death or the End of the Three Worlds.")
 	for _, v := range vs {
-		fmt.Fprintf(w, "%-24s %d–%d  %5.1f%%  (%d Lives)\n", v.Territory, v.From, v.To, 100*v.Shared, v.Lives)
+		fmt.Fprintf(w, "%-24s %d–%d  %5.1f%%  (%d Lives, %d brief-card sightings within the birth bucket)\n",
+			v.Territory, v.From, v.To, 100*v.Shared, v.Lives, v.BriefSightings)
 	}
 }
 

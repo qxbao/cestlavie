@@ -283,7 +283,18 @@ var (
 		"Nam Thiên Môn", "Lăng Tiêu", "Ngọc Hoàng", "Mạnh Bà", "Nại Hà", "Phong Đô", "Chuyển Luân Vương", "Long Vương",
 		"Ngưu Đầu", "Mã Diện", "Vô Thường", "Địa Tạng", "Thành Hoàng", "Bàn Đào", "Nghiệt Kính", "Bạt Thiệt", "Tiễn Đao",
 		"Thiết Thụ", "Chưng Lung", "Đồng Trụ", "Đao Sơn", "Băng Sơn", "Du Oa", "Ngưu Khanh", "Thạch Áp", "Thung Cữu",
-		"Huyết Trì", "Trách Hình", "Hỏa Sơn", "Thạch Ma", "Đao Cứ", "Vô Gián", "Sơn Thần", "Hà Bá", "Thổ Địa"}
+		"Huyết Trì", "Trách Hình", "Hỏa Sơn", "Thạch Ma", "Đao Cứ", "Vô Gián", "Sơn Thần", "Hà Bá", "Thổ Địa",
+		"sông Hồng", "Đại Nam", "Nam Định", "Hà Nội", "Sơn Tây", "Cờ Đen",
+		"Bắc Kỳ", "Cần Vương", "Hòn Gai", "Phủ Lạng Thương", "Lạng Sơn", "Long Biên",
+		"Đông Kinh Nghĩa Thục", "Hà Thành", "Cẩm Phả", "Yên Bái", "Hải Phòng", "Ba Đình",
+		"Tuyên ngôn Độc lập", "Việt Nam Dân chủ Cộng hòa", "Điện Biên Phủ", "Genève", "Nhân Văn", "Giai Phẩm",
+		"Paris", "Đông Đức", "Thái Bình", "Hà Tây", "Bắc Ninh", "Thái Nguyên",
+		"Tổ chức Thương mại Thế giới", "Thăng Long", "Cát Linh", "Hà Đông", "Bát Tràng", "Đông Hồ",
+		"Yagi", "Nghệ An", "Hà Tĩnh", "Văn Thân", "Công giáo", "Trung Kỳ",
+		"Hàm Nghi", "Quảng Bình", "Hương Khê", "Vinh", "Đông Du", "Bến Thủy",
+		"Đông Dương", "Xô Viết Nghệ Tĩnh", "Hưng Nguyên", "Thanh Hóa", "Liên Khu IV", "Quỳnh Lưu",
+		"Đại Phong", "Trường Sơn", "Hàm Rồng", "Đồng Hới", "Nghệ Tĩnh", "Quang Trung",
+		"Tiệp Khắc", "Quốc lộ 1", "Phong Nha", "Kẻ Bàng", "Nghi Sơn", "Việt Nam"}
 	lowerOK = map[string]bool{"Sơn Thần": true, "Hà Bá": true, "Thổ Địa": true}
 	nameRe  = func() map[string]*regexp.Regexp {
 		m := map[string]*regexp.Regexp{}

@@ -47,7 +47,6 @@ var uwRealmKinds = []struct {
 var (
 	uwHellRe   = regexp.MustCompile(`(?i)hell|naraka|địa ngục|ngục`)
 	uwWrongRe  = regexp.MustCompile(`(?i)wrong|unjust|uổng tử|chết oan|thành oan|oan hồn|oan tử`)
-	uwDepthRe  = regexp.MustCompile(`(?i)depth|level|tầng|độ sâu`)
 	uwMengPoRe = regexp.MustCompile(`(?i)mạnh bà|meng.?po|nại hà|naihe|vong xuyên|canh lú|cháo lú|bát canh|chén canh`)
 	uwRefuseRe = regexp.MustCompile(`(?i)từ chối|không uống|chẳng uống|khước từ|hắt|đổ (bát|chén|canh)|lén đổ|giả vờ|nhổ|giữ (lại )?ký ức|refuse`)
 	uwDrinkRe  = regexp.MustCompile(`(?i)uống|nhấp|cạn|drink`)
@@ -463,26 +462,9 @@ func uwMedian(v []int) float64 {
 func TestUnderworldProbeAfterlifeLengthAndRealms(t *testing.T) {
 	c := uwLoad(t)
 	cosmo := uwCosmology(t, c)
-	realms := uwRealms(c, cosmo)
-	var hell []*content.Realm
-	for _, r := range realms {
-		if uwKindOf(r, uwHellRe) {
-			hell = append(hell, r)
-		}
-	}
-	depthKeys := map[string]bool{}
-	if co := c.Afterlife.Cosmology(cosmo); co != nil {
-		for _, s := range co.Stats {
-			if uwDepthRe.MatchString(s.ID + " " + s.Name) {
-				depthKeys[s.ID] = true
-			}
-		}
-	}
 
 	var lifeAges, lifeCards, afterYears, afterCards []int
 	visited := map[string]bool{}
-	depthSeen := map[int]bool{}
-	depthBad := []string{}
 	for seed := uint64(4100); seed < 4100+60; seed++ {
 		p := uwStart(t, c, seed)
 		lc, _ := p.life()
@@ -498,19 +480,6 @@ func TestUnderworldProbeAfterlifeLengthAndRealms(t *testing.T) {
 		visited[v.Realm] = true
 		ay, ac, _ := p.afterlife(150, true, func(y engine.Year) {
 			visited[y.RealmID] = true
-			if !slices.ContainsFunc(hell, func(r *content.Realm) bool { return r.ID == y.RealmID }) {
-				return
-			}
-			for k := range depthKeys {
-				d, ok := y.Realm[k]
-				if !ok {
-					continue
-				}
-				depthSeen[d] = true
-				if d < 0 || d > 18 {
-					depthBad = append(depthBad, fmt.Sprintf("%s=%d", k, d))
-				}
-			}
 		})
 		afterYears, afterCards = append(afterYears, ay), append(afterCards, ac)
 	}
@@ -539,25 +508,46 @@ func TestUnderworldProbeAfterlifeLengthAndRealms(t *testing.T) {
 	})
 
 	t.Run("hell_depth_stat", func(t *testing.T) {
-		if len(hell) == 0 {
-			t.Fatal("no Hell Realm in the Cosmology")
+		// This Life enters the Ten Courts. Play the available actions that raise karma and
+		// descend a level so changes to the general card pool do not decide Hell coverage.
+		p := uwStart(t, c, 4119)
+		p.life()
+		if !p.judgment() || p.s.Afterlife().Realm().ID != "ten_courts" {
+			t.Fatalf("the descent must start in the Ten Courts, verdict: %+v", p.s.Verdict())
 		}
-		if len(depthKeys) == 0 {
-			t.Fatalf("Cosmology %q has no depth stat (id or name like depth/tầng)", cosmo)
+		levelOne := false
+		for p.s.Stage() == engine.StageAfterlife && p.s.Afterlife().Year() < 150 {
+			a := p.s.Afterlife()
+			main := "courts_argue"
+			destination := "hell_1"
+			if levelOne {
+				main, destination = "hell_defy", "hell_2"
+			}
+			if travel := p.available(func(d *content.RealmPursuit) bool { return d.To == destination }); len(travel) > 0 {
+				main = travel[0]
+			}
+			if err := p.s.SetPursuit(a.Year(), main, ""); err != nil {
+				t.Fatal(err)
+			}
+			for _, y := range p.s.Advance() {
+				switch y.RealmID {
+				case "hell_1":
+					if y.Realm["depth"] != 1 {
+						t.Fatalf("first level: depth = %d, want 1", y.Realm["depth"])
+					}
+					levelOne = true
+				case "hell_2":
+					if !levelOne || y.Realm["depth"] != 2 {
+						t.Fatalf("second level: depth = %d after first level = %v, want 2 after 1", y.Realm["depth"], levelOne)
+					}
+					return
+				}
+			}
+			if d := p.s.Pending(); d != nil && p.s.Stage() == engine.StageAfterlife {
+				p.choose(p.pick(d))
+			}
 		}
-		reached := false
-		for _, h := range hell {
-			reached = reached || visited[h.ID]
-		}
-		if !reached {
-			t.Fatalf("no played Soul reached Hell (%v); visited %v", uwIDs(hell), uwKeys(visited))
-		}
-		if len(depthBad) > 0 {
-			t.Errorf("depth in Hell outside the 18 levels: %v", depthBad[:min(5, len(depthBad))])
-		}
-		if len(depthSeen) < 2 {
-			t.Errorf("depth never changes in Hell (values %v): Souls must climb or sink level by level", depthSeen)
-		}
+		t.Fatalf("descent stopped before the second level (first level reached: %v)", levelOne)
 	})
 }
 

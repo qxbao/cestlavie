@@ -2,24 +2,25 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~69% done** (by the effort weights below; content and the Afterlife are the bulk of the remaining work).
+**Progress to MVP: ~69% done** (by completed phase weights below; phase 6 is in progress).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-26, after phase 5b.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-26, after phase 6a.
 
 **In flight**
-- Nothing. 8a+, 4b-2, 5a and 5b landed. Seen in a browser: a Life, the End of the Three Worlds scene, the Abiding exit and a filled Chronicle (desktop). Not yet: the 375 px layout (the Chrome window could not be narrowed), the Afterlife/crossing scenes and a Christian/Islamic/Norse Afterlife.
+- Phase 6a (Vietnam North and North-Central history, `01M8BK1H55NG65DG9W95P3NZP3`) landed with 12 sourced briefs and 360 draft cards. Both check gates passed, card overlap peaked at 26.9% across the 12 groups sampled, and the review page displayed all 12 groups in Orca.
+- Earlier browser checks covered a Life, the End of the Three Worlds scene, the Abiding exit and a filled Chronicle on desktop. The 375 px layout, Afterlife and crossing scenes, and a Christian, Islamic or Norse Afterlife still need a browser check.
 
 **Waiting on the user**
+- Phase 6a draft cards are ready for voice polish, followed by the AI wording and accuracy pass and human review.
 - The 8 cards the AI pass flagged were fixed by hand and stay `draft`: c4_pushers, c3_shared_scrap, jah_red_stone, animal_hen, future_war_drone_night, civil_exam_state, civil_exam_modern (their own non-imperial exam outcomes now), military_war — read them on the review page.
 - Pending Bint knowledge candidates.
 
 **Next, in order**
-1. Phase 6 content waves — Bint tickets created (status `created`, not started; worktree mode, so waves can run side by side; the user plans to run them with Codex):
-   - 6a Vietnam North + North-Central history — `01M8BK1H55NG65DG9W95P3NZP3`
+1. Remaining phase 6 content waves — Bint tickets created in worktree mode:
    - 6b Vietnam South-Central + South history — `01M8BK1HDQEVJMFX84QBVTK4FW`
    - 6c China + India history — `01M8BK1HKBRWZZ0Z7F3AV9YW47`
    - 6d Russia + UK history — `01M8BK1HRSJGDYFHXZ80MY329C`
@@ -58,14 +59,14 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 4b-2 | Christianity, Islam, Norse | Heaven, Purgatory, nine-circle Hell, Limbo, Orthodox toll-houses; Hell/Heaven/Purgatory ladders; Islam and Norse thin with Roles; after-death balance checks | 5 | ✅ |
 | 5a | Cycle & Souls | Multiple Souls per account, rebirth into one's own lineage, meeting familiar Souls, Veneration from simulated descendants, watching the living (bless/haunt), Dissolution and Abiding endings, Chronicle | 5 | ✅ |
 | 5b | Future & World Line | Authored 2025–2075 scenarios (conflicts, climate, AI, pandemics) drawn per Soul into a fixed World Line; End of the Three Worlds outcome: Kalpa turn (timeline restarts at 1850, new World Line, Kalpa-crosser Imprint, one-time exit to Abiding/Buddhahood) | 4 | ✅ |
-| 6 | Content waves | Historical events and Pursuit content per Territory and era (wars, famines, revolutions, colonial rule, partition…), more dark and bright paths, Anomalies, historical figures in the Afterlife (died before 1950). Several waves, each a ticket; LLM-drafted, human-reviewed | 20 | ⏳ |
+| 6 | Content waves | Historical events and Pursuit content per Territory and era (wars, famines, revolutions, colonial rule, partition…), more dark and bright paths, Anomalies, historical figures in the Afterlife (died before 1950). Several waves, each a ticket; LLM-drafted, human-reviewed | 20 | ⏳ 6a draft landed |
 | 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ⏳ |
 | 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install | 2 | ⏳ |
 | 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies (incl. the known gap: dark paths' worst 10% must fall harder than bright ones — today the floor is set by early deaths, so the rule is reported, not asserted), pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ⏳ |
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
 | | **Total** | | **107** | |
 
-Done weight: 0 + 1 + 2 + 3a + 3b + 3c + 4a + 4c + 6t + 8a + 4b-1 = 57 / 107 ≈ 53%.
+Completed phase weight: 74 / 107 ≈ 69%.
 
 ### Order and dependencies
 

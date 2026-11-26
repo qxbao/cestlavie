@@ -84,7 +84,7 @@ func TestLint(t *testing.T) {
 		{"brief of an unknown Territory", "", "brief-unknown-territory", "brief of unknown Territory \"atlantis\""},
 		{"brief of an unknown period", "", "brief-bad-period", "brief period \"1999-2001\" is not one of"},
 		{"brief fact without a source", "", "brief-no-source", "fact 0 has no source"},
-		{"card follows an unknown brief", "", "card-unknown-brief", "broken reference brief=\"vietnam_north/1900-1945\""},
+		{"card follows an unknown brief", "", "card-unknown-brief", "broken reference brief=\"atlantis/1900-1945\""},
 		{"card with an invalid status", "", "card-bad-status", "status \"done\" must be \"draft\", \"checked\" or \"reviewed\""},
 		{"card without a status", "", "card-missing-status", "status \"\" must be \"draft\", \"checked\" or \"reviewed\""},
 		{"sensitive that is not a boolean", "", "card-bad-sensitive", "cannot unmarshal"},
