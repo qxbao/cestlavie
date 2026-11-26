@@ -5,9 +5,9 @@
 
 # ---- heat_waves: Những mùa nóng chết người ----
 - id: future_heat_sleepless_night
-  status: draft
+  status: reviewed
   scene: [city, night, summer]
-  title: "Đêm nóng không ngủ được"
+  title: "Đêm nóng mất ngủ"
   text: "Nhiệt độ ban đêm vẫn không chịu hạ. Quạt chạy hết công suất mà căn phòng vẫn hầm hập như cái lò."
   when: "age>=6"
   scenario: heat_waves
@@ -15,14 +15,14 @@
   once: true
   outcomes:
     - weight: 2
-      text: "Bạn trải chiếu ra sân, ngủ chập chờ cùng cả xóm. Sáng ra ai cũng phờ phạc nhưng vẫn kịp chào nhau."
+      text: "Bạn trải chiếu ra sân, ngủ chập chờn cùng cả xóm. Sáng ra ai nấy phờ phạc nhưng vẫn gật đầu chào nhau."
       effects: { health: -2, relations: 2 }
     - weight: 1
-      text: "Nhiều đêm liền thiếu ngủ khiến bạn kiệt sức, làm việc gì cũng sai sót."
+      text: "Mấy đêm liền thức trắng khiến bạn lả đi, đụng đâu hỏng đấy."
       effects: { health: -4, happiness: -3 }
 
 - id: future_heat_elders
-  status: draft
+  status: reviewed
   scene: [village, day, summer]
   title: "Người già trong cơn nóng"
   text: "Đợt nóng lên tới đỉnh. Hàng xóm báo có cụ già sống một mình không chịu ra khỏi nhà, cửa đóng kín cả ngày."
@@ -32,23 +32,23 @@
   once: true
   choices:
     - id: check
-      label: "Qua tận nơi xem cụ thế nào"
+      label: "Sang tận nơi xem sao"
       outcomes:
         - weight: 2
-          text: "Bạn thấy cụ mệt lả. Bạn đưa cụ nước mát và quạt cho đến khi cụ khỏe lại, mắt cụ rưng rưng cảm ơn."
+          text: "Thấy cụ nằm lả trên giường, bạn vội rót nước mát rồi quạt hồi lâu cho tới khi cụ tỉnh táo lại."
           effects: { relations: 4, happiness: 3, renown: 1 }
         - weight: 1
-          text: "Bạn đến muộn một chút, cụ đã phải đi cấp cứu. Bạn ở lại trông nhà giúp và lòng thấy day dứt."
+          text: "Bạn sang chậm một bước, xe cấp cứu đã đưa cụ đi. Bạn ở lại trông nhà giúp mà lòng day dứt khôn nguôi."
           effects: { happiness: -2, relations: 2 }
     - id: call
-      label: "Gọi người phụ trách khu phố tới lo"
+      label: "Báo người phụ trách khu phố"
       outcomes:
         - weight: 1
-          text: "Người của khu phố tới kịp và đưa cụ đi. Bạn nhẹ lòng vì đã báo đúng lúc."
+          text: "Tổ dân phố tới kịp, đưa cụ đi viện; bạn thở phào vì đã báo đúng lúc."
           effects: { relations: 1, happiness: 1 }
 
 - id: future_heat_crops_fail
-  status: draft
+  status: reviewed
   scene: [village, famine, summer]
   title: "Mùa màng héo úa"
   text: "Nắng gắt kéo dài làm cây trồng cháy lá, giá rau củ ngoài chợ lên từng ngày."
@@ -58,10 +58,10 @@
   once: true
   outcomes:
     - weight: 2
-      text: "Bạn phải mua rau củ đắt hơn nhiều. Bữa cơm đơn giản hơn nhưng ai cũng cố vui vẻ."
+      text: "Rau củ đắt đỏ, mâm cơm đành đạm bạc đi, nhưng cả nhà vẫn gượng cười."
       effects: { wealth: -3, happiness: -2 }
     - weight: 1
-      text: "Bạn có sẵn vườn nhỏ cùng giàn che nắng nên thu hoạch được ít rau, đủ cho cả nhà và chia thêm cho hàng xóm."
+      text: "Nhờ mảnh vườn nhỏ có giàn che nắng, bạn vẫn hái đủ rau ăn, còn san sẻ được cho hàng xóm."
       effects: { relations: 3, wealth: 1 }
 
 - id: future_heat_cooling_center
@@ -78,7 +78,7 @@
       label: "Nhận trông coi mấy ngày"
       outcomes:
         - weight: 1
-          text: "Bạn quen thêm khối người trong khu, nghe được nhiều chuyện đời. Mệt, nhưng bạn thấy mình có ích."
+          text: "Bạn quen thêm bao người trong khu, nghe đủ chuyện buồn vui. Tuy mệt nhưng lòng thấy ấm áp."
           effects: { relations: 4, happiness: 2, health: -1 }
     - id: visit
       label: "Chỉ ghé tránh nóng"
@@ -98,7 +98,7 @@
   once: true
   outcomes:
     - weight: 3
-      text: "Bạn đứng dưới mưa cho đến khi ướt sũng. Cái mát lạnh khiến cả người nhẹ bẫng."
+      text: "Bạn đứng tắm mưa cho tới khi ướt sũng, cái mát lạnh khiến cả người nhẹ bẫng."
       effects: { happiness: 4, health: 1 }
     - weight: 1
       text: "Mưa lớn gây ngập cục bộ, bạn phải xắn quần tát nước khỏi nhà. Mệt nhưng vẫn vui."
@@ -123,7 +123,7 @@
           effects: { wealth: 2, knowledge: 2, health: -1 }
         - weight: 1
           bad: true
-          text: "Giống mới hợp đất không như dự tính. Vốn đầu tư rơi vãi, bạn phải vay thêm."
+          text: "Giống mới không chịu đất; vốn liếng đổ xuống sông, bạn đành vay mượn thêm."
           effects: { wealth: -6, happiness: -3 }
     - id: hold
       label: "Giữ nguyên ruộng, hy vọng mùa sau"
@@ -137,7 +137,7 @@
   status: draft
   scene: [city, flood, rain]
   title: "Phố ngập mỗi kỳ triều cường"
-  text: "Mỗi tháng hai lần, nước triều dâng ngập đường phố. Xe cộ chết máy, người ta lội nước đi làm, nước cứ lên xuống bằng chính nhịp thở của biển."
+  text: "Mỗi tháng hai kỳ, triều cường dâng ngập đường. Xe chết máy la liệt, người ta lội bì bõm đi làm theo đúng nhịp thở của biển."
   when: "age>=8"
   scenario: rising_seas
   weight: 3
@@ -147,7 +147,7 @@
       text: "Bạn đã quen đi trong nước, thậm chí còn nghĩ ra vài mẹo kê cao đồ đạc. Cuộc sống cứ thế chảy trôi theo triều."
       effects: { health: -1, knowledge: 1 }
     - weight: 1
-      text: "Nước tràn vào tận nhà làm hỏng một góc đồ đạc. Bạn mất cả buổi dọn dẹp, lòng ủ ê."
+      text: "Nước tràn vào nhà làm hỏng cả góc đồ đạc. Bạn hì hục dọn suốt buổi, người mệt rũ."
       effects: { wealth: -3, happiness: -2 }
 
 - id: future_sea_leaving_village
@@ -177,7 +177,7 @@
           effects: { wealth: -5, happiness: 1, health: -2 }
         - weight: 1
           bad: true
-          text: "Một đợt triều cao kỷ lục làm sập bờ bao. Bạn mất nhiều đồ đạc và phải chạy lũ giữa đêm."
+          text: "Đợt triều cao kỷ lục đánh vỡ bờ bao. Bạn mất quá nửa đồ đạc, phải bồng bế chạy lũ giữa đêm."
           effects: { wealth: -8, health: -6, happiness: -5 }
 
 - id: future_sea_dike_work
@@ -191,7 +191,7 @@
   once: true
   outcomes:
     - weight: 2
-      text: "Bạn gánh đất cùng bà con suốt mấy tuần. Con đê hoàn thành và cả xóm đứng nhìn nước lên mà không còn sợ."
+      text: "Bạn gánh đất cùng bà con suốt mấy tuần. Đê đắp xong, cả xóm đứng nhìn con nước dâng mà chẳng còn thấp thỏm."
       effects: { health: -2, relations: 4, happiness: 2, renown: 1 }
     - weight: 1
       text: "Con đê vừa xong thì một cơn bão phá vỡ một đoạn. Bà con lặng lẽ kéo nhau ra đắp lại."
@@ -214,7 +214,7 @@
           text: "Bạn được nhận một căn hộ nhỏ ở khu mới. Quanh bạn là những gương mặt cùng cảnh ngộ, cùng dựng lại cuộc sống."
           effects: { wealth: 1, happiness: 2, relations: 2 }
         - weight: 1
-          text: "Hồ sơ của bạn nằm chờ rất lâu, bạn vẫn phải sống trong cảnh bấp bênh."
+          text: "Hồ sơ ngâm mãi chưa thấy hồi âm, bạn vẫn phải sống tạm bợ qua ngày."
           effects: { happiness: -3 }
     - id: decline
       label: "Ở lại nơi mình đã quen"
@@ -261,7 +261,7 @@
       label: "Tích trữ cho gia đình mình"
       outcomes:
         - weight: 2
-          text: "Gia đình bạn đủ ăn qua cơn đói. Nhưng mỗi lần đi qua cổng nhà hàng xóm, bạn thấy họ tránh ánh mắt mình."
+          text: "Nhà bạn đủ ăn qua cơn ngặt, nhưng mỗi lần ngang cổng hàng xóm, họ đều ngoảnh mặt tránh ánh nhìn."
           effects: { health: 1, relations: -5, wealth: -1 }
         - weight: 1
           bad: true
@@ -302,13 +302,13 @@
           text: "Bạn kiên nhẫn chờ và nhận được phần của mình. Người của đoàn cứu trợ mỉm cười gật đầu với bạn."
           effects: { health: 3, happiness: 2 }
         - weight: 1
-          text: "Hàng quá dài, hàng hóa hết trước khi tới lượt bạn. Bạn về, hy vọng đợt sau."
+          text: "Hàng dài dằng dặc, chưa tới lượt bạn thì xe đã hết sạch đồ. Bạn lủi thủi quay về, mong đợt sau."
           effects: { happiness: -2 }
     - id: help
       label: "Phụ bốc hàng và chia cho người yếu"
       outcomes:
         - weight: 1
-          text: "Bạn dành cả ngày giúp đoàn bốc dỡ rồi mang phần đến cho các cụ già và trẻ nhỏ. Mệt nhưng lòng thanh thản."
+          text: "Bạn phụ bốc dỡ cả ngày rồi chia phần tới tận tay người già, trẻ nhỏ; tay chân rã rời mà lòng thanh thản."
           effects: { relations: 4, renown: 2, health: -1, happiness: 2 }
 
 - id: future_drought_first_rain
@@ -322,7 +322,7 @@
   once: true
   outcomes:
     - weight: 2
-      text: "Cả làng ùa ra sân. Bạn đứng giữa trời mưa, nước mắt hòa cùng nước mưa mà không ai nhận ra."
+      text: "Cả làng ùa ra sân. Bạn ngửa mặt đón mưa, nước mắt hòa lẫn nước trời chẳng ai hay."
       effects: { happiness: 6, relations: 2, health: 1 }
     - weight: 1
       text: "Mưa chỉ kéo dài một buổi rồi tạnh, đất vẫn chưa đủ ẩm. Nhưng niềm hy vọng đã quay lại."

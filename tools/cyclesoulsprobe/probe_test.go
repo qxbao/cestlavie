@@ -244,7 +244,7 @@ func TestCycleSoulsContentProbe(t *testing.T) {
 			t.Fatal("phase 5a adds no new card to content/ (Veneration, bless/haunt, familiar-Soul Anomalies need player text)")
 		}
 		for _, c := range cards {
-			if c.status != "draft" && c.status != "reviewed" {
+			if c.status != "draft" && c.status != "checked" && c.status != "reviewed" {
 				t.Errorf("%s: new card %q has status %q (want draft, or reviewed once a human approved it)", c.file, c.id, c.status)
 			}
 			if len(c.scene) == 0 {

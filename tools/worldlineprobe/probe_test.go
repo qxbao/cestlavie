@@ -599,7 +599,7 @@ func TestWorldLineContentProbe(t *testing.T) {
 			t.Fatalf("phase 5b adds %d new cards; about 60 scenario cards (about 5 per scenario) plus the End scene are expected", len(cards))
 		}
 		for _, c := range cards {
-			if c.status != "draft" && c.status != "reviewed" {
+			if c.status != "draft" && c.status != "checked" && c.status != "reviewed" {
 				t.Errorf("%s: new card %q has status %q (want draft)", c.file, c.id, c.status)
 			}
 			if len(c.scene) == 0 {

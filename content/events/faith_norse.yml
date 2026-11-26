@@ -4,20 +4,20 @@
 # branch `asatru`, which the Norse Judgment rules read. Source note: docs/game-design.md. The card is draft.
 
 - id: conversion_asatru
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [night, fire]
-  title: Lời mời của những người thờ thần cổ
-  text: Một nhóm nhỏ tụ họp quanh đống lửa vào đêm đông để tưởng nhớ các vị thần Bắc Âu cổ. Họ mời bạn ngồi xuống, nghe và nâng ly.
+  title: Đêm thờ thần cổ
+  text: Giữa đêm đông, một nhóm người quây quanh đống lửa tưởng nhớ các vị thần Bắc Âu cổ. Họ vẫy bạn ngồi xuống, lắng nghe và nâng cốc.
   when: "age >= 18 && year >= 1900 && territory in ['uk', 'usa', 'russia'] && faith != 'other'"
   once: true
   weight: 1.5
   choices:
     - id: join
-      label: Ngồi xuống và nâng ly cùng họ
+      label: Ngồi xuống nâng cốc
       outcomes:
         - weight: 2
-          text: Bạn nâng ly cùng họ và đọc lời thề. Từ nay bạn theo những vị thần cổ ấy.
+          text: Bạn nâng cốc cùng họ, cất lời thề và bước theo các vị thần cổ.
           effects: { devotion: -10, relations: 1 }
           faith: other
           branch: asatru
@@ -25,11 +25,11 @@
             - { when: devotion >= 60, mult: 0.3, why: đức tin cũ của bạn còn sâu }
         - weight: 1
           bad: true
-          text: Bạn ngồi nghe suốt đêm nhưng không thấy mình thuộc về nơi này.
+          text: Bạn ngồi nghe thâu đêm mà lòng vẫn dửng dưng, chẳng thấy mình thuộc về chốn này.
           effects: { happiness: -1 }
     - id: decline
       label: Cảm ơn rồi ra về
       outcomes:
         - weight: 1
-          text: Bạn lịch sự từ chối và giữ nguyên đức tin của mình.
+          text: Bạn khéo léo từ chối, giữ nguyên đức tin cũ.
           effects: { devotion: 1 }

@@ -617,15 +617,16 @@ func TestAbrahamicNorseProbeContent(t *testing.T) {
 		}
 	})
 
+	// Cards are written as draft; the AI pass and human review may move them on (checked, reviewed).
 	t.Run("cards_draft_with_scene_tags", func(t *testing.T) {
 		var bad []string
 		for _, cd := range cards {
-			if cd.meta.Status != "draft" || len(cd.meta.Scene) == 0 {
+			if st := cd.meta.Status; (st != "draft" && st != "checked" && st != "reviewed") || len(cd.meta.Scene) == 0 {
 				bad = append(bad, fmt.Sprintf("%s (status %q, scene %v)", cd.id, cd.meta.Status, cd.meta.Scene))
 			}
 		}
 		if len(bad) > 0 {
-			t.Errorf("%d new cards are not draft with scene tags, e.g. %v", len(bad), bad[:min(5, len(bad))])
+			t.Errorf("%d new cards lack a valid status (draft, checked, reviewed) or scene tags, e.g. %v", len(bad), bad[:min(5, len(bad))])
 		}
 	})
 

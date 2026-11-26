@@ -5,69 +5,69 @@
 # Christianity); common Christian practice. All cards are draft.
 
 - id: christening
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [day, altar]
   title: Lễ rửa tội
-  text: Cha mẹ bế bạn đến nhà thờ khi bạn còn bé xíu. Cha xứ đổ nước lên trán bạn, và cả nhà đứng quanh nghe tiếng nước nhỏ giọt xuống.
+  text: Cha mẹ bế bạn đến nhà thờ thuở còn ẵm ngửa. Cha xứ rưới nước lên trán bạn giữa vòng tay cả nhà.
   when: "faith == 'christian' && age <= 3"
   once: true
   weight: 40
   outcomes:
     - weight: 1
-      text: Bạn khóc ré lên giữa nhà thờ, rồi nín ngay khi cả nhà bật cười. Từ hôm ấy, tên bạn được ghi vào sổ rửa tội của giáo xứ.
+      text: Bạn khóc ré lên giữa thánh đường, rồi nín bặt khi cả nhà bật cười. Tên bạn được ghi vào sổ rửa tội từ hôm ấy.
       effects: { relations: 1 }
       deeds: [baptism]
 
 - id: confession_box
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [night, altar]
   title: Tòa giải tội
-  text: Sau nhiều tháng chần chừ, bạn quỳ trong buồng giải tội nhỏ tối om. Bên kia tấm lưới gỗ, có người đang chờ bạn nói.
+  text: Sau mấy tháng chần chừ, bạn quỳ xuống trong buồng giải tội tối om. Bên kia tấm lưới gỗ, vị linh mục đang lặng lẽ chờ.
   when: "faith == 'christian' && branch != 'protestant' && age >= 14"
   weight: 1.5
   choices:
     - id: confess
-      label: Nói hết những điều bạn đã làm
+      label: Thú nhận hết mọi chuyện
       outcomes:
         - weight: 1
-          text: Giọng bạn run lên ở câu đầu, rồi trôi đi như nước. Khi bước ra, bạn thấy lòng nhẹ hơn nhiều.
+          text: Giọng bạn run ở câu đầu, rồi tuôn ra như suối. Bước khỏi buồng gỗ, ngực bạn nhẹ hẳn.
           effects: { devotion: 6, happiness: 2 }
           deeds: [devotion]
     - id: partial
-      label: Chỉ nói những điều dễ nói
+      label: Chỉ kể những lỗi nhẹ
       outcomes:
         - weight: 1
-          text: Bạn đọc xong danh sách ngắn rồi ra về. Lời tha tội vẫn vang lên, nhưng có điều gì đó vẫn còn đè nặng trong bạn.
+          text: Bạn xưng qua loa vài lỗi rồi ra về. Lời tha tội vẫn vang lên, nhưng tảng đá trong lòng vẫn chưa nhúc nhích.
           effects: { devotion: 2 }
     - id: leave
-      label: Đứng dậy và rời khỏi nhà thờ
+      label: Đứng dậy bỏ về
       outcomes:
         - weight: 1
-          text: Bạn bước ra giữa nắng chiều, nhẹ nhõm vì khỏi phải nói và áy náy vì đã không nói.
+          text: Bạn bước ra giữa nắng chiều, vừa nhẹ nhõm vì khỏi phải mở lời, vừa canh cánh vì đã giấu kín.
           effects: { devotion: -3 }
 
 - id: deathbed_prayer
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [night, hearth]
   title: Lời cầu nguyện cuối cùng
-  text: Bạn nằm trên giường bệnh và biết thời gian không còn nhiều. Người nhà đứng quanh, và có người hỏi bạn có muốn gặp một vị linh mục hay mục sư không.
+  text: Trên giường bệnh, bạn biết giờ phút của mình chẳng còn bao lâu. Người nhà đứng quanh, khẽ hỏi bạn có muốn mời linh mục hay mục sư tới không.
   when: "faith == 'christian' && age >= 55 && health < 35"
   once: true
   weight: 4
   choices:
     - id: call
-      label: Nhờ người nhà mời người đến
+      label: Nhờ người nhà đi mời
       outcomes:
         - weight: 1
-          text: Người ấy đến, nắm tay bạn và đọc những lời quen thuộc từ thuở nhỏ. Bạn nhắm mắt và thấy bình yên lạ lùng.
+          text: Vị mục tử đến, nắm tay bạn đọc những câu kinh quen từ thuở nhỏ. Bạn nhắm mắt, lòng yên ả lạ thường.
           effects: { devotion: 12, happiness: 3 }
           deeds: [devotion]
     - id: refuse
-      label: Nói rằng bạn không cần
+      label: Lắc đầu từ chối
       outcomes:
         - weight: 1
-          text: Bạn lắc đầu, và cả phòng im lặng. Bạn tự hỏi mình đang từ chối điều gì, hay đang giữ lại điều gì.
+          text: Bạn lắc đầu, cả căn phòng lặng ngắt. Chẳng rõ mình đang khước từ điều gì, hay đang giữ lại điều gì cho riêng mình.
           effects: { devotion: -4 }

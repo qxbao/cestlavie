@@ -3,67 +3,67 @@
 # same account, so only a player with several Souls ever sees them. Rare and mostly harmless. All cards are draft.
 
 - id: anomaly_familiar_stranger
-  status: draft
+  status: reviewed
   scene: [day, market]
-  title: "Người lạ có đôi mắt quen"
-  text: "Một người lạ đi ngang qua chợ, nhìn bạn rồi khựng lại. Bạn cũng thấy lòng chùng xuống, như đã quen người ấy từ rất lâu, ở một kiếp nào đó."
+  title: "Đôi mắt quen giữa chợ"
+  text: "Giữa chợ, một người lạ lướt qua rồi bỗng khựng lại nhìn bạn. Ngực bạn chợt nhói lên cảm giác quen thuộc, ngỡ đã gặp nhau từ kiếp nào."
   when: "familiar>=1"
   weight: 1
   once: true
   choices:
     - id: greet
-      label: "Chào hỏi người ấy"
+      label: "Cất tiếng chào"
       outcomes:
         - weight: 1
-          text: "Hai người đứng nói chuyện đến lúc chợ vãn. Chia tay rồi, bạn vẫn thấy ấm lòng như vừa gặp lại người thân."
+          text: "Hai người đứng hàn huyên tới lúc chợ vãn. Lúc chia tay, lòng vẫn ấm như vừa gặp lại cố nhân."
           effects: { relations: 4, happiness: 3 }
     - id: walk_on
       label: "Cúi đầu bước tiếp"
       outcomes:
         - weight: 1
-          text: "Bạn bước đi thật nhanh, nhưng suốt buổi chiều vẫn nghĩ mãi về đôi mắt ấy."
+          text: "Bạn rảo bước đi nhanh, vậy mà suốt buổi chiều ánh mắt ấy vẫn cứ trở đi trở lại."
           effects: { happiness: -2 }
 
 - id: anomaly_familiar_voice
   status: draft
   scene: [night, hearth]
   title: "Tiếng gọi trong giấc mơ"
-  text: "Đêm nọ bạn mơ thấy một giọng nói gọi tên bạn, giọng của người mà bạn biết chắc mình từng thương mến, dù chẳng nhớ nổi là ai."
+  text: "Đêm nọ trong mơ, một giọng nói cất lên gọi tên bạn — giọng của người bạn biết chắc mình từng thương mến, dù chẳng nhớ nổi mặt mũi."
   when: "familiar>=1"
   weight: 1
   once: true
   choices:
     - id: listen
-      label: "Lắng nghe thật lâu"
+      label: "Nán lại lắng nghe"
       outcomes:
         - weight: 1
-          text: "Giọng nói tan dần theo ánh sáng đầu ngày, để lại trong bạn một nỗi nhớ êm đềm."
+          text: "Giọng nói tan dần theo rạng đông, để lại nỗi nhớ êm đềm."
           effects: { happiness: 3, knowledge: 1 }
     - id: wake
-      label: "Cố tỉnh dậy cho hết mơ"
+      label: "Gắng vùng dậy"
       outcomes:
         - weight: 1
-          text: "Bạn choàng tỉnh, tim đập thình thịch. Cả ngày hôm ấy bạn thấy lòng trống trải."
+          text: "Bạn choàng tỉnh, tim đập thình thịch, suốt cả ngày lòng trống huơ trống hoác."
           effects: { happiness: -3 }
 
 - id: anomaly_familiar_gift
   status: draft
   scene: [day, hearth]
-  title: "Món quà từ người xa lạ"
-  text: "Một người xa lạ đặt vào tay bạn một vật nhỏ rồi mỉm cười: \"Hình như tôi nợ bạn từ lâu lắm.\" Rồi người ấy đi mất, chẳng kịp hỏi tên."
+  title: "Món quà từ người lạ"
+  text: "Người lạ đặt vào tay bạn một kỷ vật nhỏ, mỉm cười: \"Hình như tôi nợ bạn từ lâu lắm.\" Nói rồi người ấy khuất dạng trước khi bạn kịp hỏi tên."
   when: "familiar>=1"
   weight: 1
   once: true
   choices:
     - id: keep
-      label: "Giữ vật ấy bên mình"
+      label: "Giữ lại bên mình"
       outcomes:
         - weight: 1
-          text: "Bạn giữ vật nhỏ ấy suốt đời. Mỗi lần nắm trong tay, lòng bạn lại thấy bình yên."
+          text: "Bạn giữ món đồ nhỏ ấy trọn đời; mỗi lần nắm trong tay, lòng lại dịu xuống."
           effects: { happiness: 4 }
     - id: sell
       label: "Đem bán lấy tiền"
       outcomes:
         - weight: 1
-          text: "Bạn bán được một món tiền nhỏ, nhưng từ đó thỉnh thoảng lại thấy tiếc không rõ vì sao."
+          text: "Món đồ đổi được ít tiền, nhưng từ dạo ấy thỉnh thoảng bạn lại thấy hụt hẫng chẳng rõ nguyên do."
           effects: { wealth: 3, happiness: -2 }

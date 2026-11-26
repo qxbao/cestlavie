@@ -8,39 +8,39 @@ realms:
   - id: circle_1
     cosmology: christianity
     name: "Vòng thứ nhất – Thềm ngục"
-    text: "Một lâu đài tường xám nằm giữa đồng cỏ héo, ánh sáng mờ như buổi chiều tàn. Những hồn hiền lành nhưng chưa từng nghe đến ơn cứu độ đi lại lặng lẽ, và chẳng ai nói thành lời điều mình chờ đợi."
+    text: "Một lâu đài tường xám nằm giữa đồng cỏ héo, ánh sáng mờ như buổi chiều tàn. Những linh hồn hiền lành chưa từng nghe ơn cứu độ lặng lẽ bước qua lại, chẳng ai thốt nên lời điều mình chờ đợi."
     imprint: scar
     depth: 1
     pursuits:
       - &c_endure { id: "hell_endure", name: "Chịu hình phạt đã định", default: true, growth: { sin: -3, spirit: -1 } }
       - &c_repent { id: "hell_repent", name: "Sám hối", growth: { grace: 1, sin: -2, spirit: -1 }, meets: [{ role: friend, chance: 0.1 }] }
       - &c_defy { id: "hell_defy", name: "Phản kháng", growth: { sin: 3, power: 1, spirit: -1 }, meets: [{ role: enemy, chance: 0.1 }] }
-      - &c_serve { id: "hell_serve", name: "Phục dịch quỷ sai để lấy lòng", growth: { power: 2, sin: 1 }, meets: [{ role: patron, chance: 0.08 }] }
+      - &c_serve { id: "hell_serve", name: "Phục dịch quỷ sai lấy lòng", growth: { power: 2, sin: 1 }, meets: [{ role: patron, chance: 0.08 }] }
       - { id: "hell_up", name: "Được kéo lên Luyện Ngục", when: "soul.sin <= 9 && soul.grace >= 35", to: "purgatory" }
       - { id: "hell_down", name: "Sa xuống vòng sâu hơn", when: "soul.sin >= 17", to: "circle_2" }
       - &c_gate { id: "hell_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options: &hell_gate
       - id: h_slum_london
         label: Một khu ổ chuột ở London
-        cost_text: Cái giá là một tuổi thơ đói khát và lạnh lẽo.
+        cost_text: Cái giá là tuổi thơ đói khát, rét mướt.
         years: [1860, 1920]
         territories: [uk]
         start: { health: -6, wealth: -6 }
       - id: h_exile_village
         label: Một làng xa xôi ở miền Bắc nước Nga
-        cost_text: Cái giá là những mùa đông không có ai che chở.
+        cost_text: Cái giá là những mùa đông chẳng có ai che chở.
         years: [1880, 1950]
         territories: [russia]
         start: { health: -5, wealth: -4 }
       - id: h_war_refugees
         label: Một gia đình chạy loạn giữa thời chiến
-        cost_text: Cái giá là một tuổi thơ không có nơi nào yên ổn.
+        cost_text: Cái giá là tuổi thơ chẳng có lấy một ngày yên ổn.
         years: [1940, 1975]
         territories: [vietnam_north_central, vietnam_south_central, vietnam_south]
         start: { happiness: -10 }
       - id: h_kind_parish
         label: Một giáo xứ nhân hậu ở miền Nam Việt Nam
-        cost_text: Cái giá là lòng áy náy vì những điều đã qua.
+        cost_text: Cái giá là nỗi áy náy về những chuyện đã qua.
         when: soul.sin <= 20
         years: [1900, 1960]
         territories: [vietnam_south]
@@ -48,7 +48,7 @@ realms:
   - id: circle_2
     cosmology: christianity
     name: "Vòng thứ hai – Cơn lốc"
-    text: "Một cơn gió lốc không bao giờ dứt cuốn các hồn đi như lá khô. Họ gọi tên nhau giữa tiếng gió, và chẳng bao giờ chạm được vào nhau."
+    text: "Cơn gió lốc không bao giờ dứt cuốn các linh hồn đi như lá khô. Họ gọi tên nhau giữa tiếng gió gào mà chẳng bao giờ chạm được vào nhau."
     imprint: scar
     depth: 2
     pursuits:
@@ -63,7 +63,7 @@ realms:
   - id: circle_3
     cosmology: christianity
     name: "Vòng thứ ba – Mưa lạnh"
-    text: "Mưa đá lẫn bùn rơi xuống từ bầu trời xám. Các hồn nằm co ro trong vũng nước tanh, thèm một bữa ăn không bao giờ tới."
+    text: "Mưa đá lẫn bùn trút xuống từ bầu trời xám xịt. Các linh hồn nằm co ro trong vũng nước tanh, thèm một bữa ăn chẳng bao giờ tới."
     imprint: scar
     depth: 3
     pursuits:
@@ -78,7 +78,7 @@ realms:
   - id: circle_4
     cosmology: christianity
     name: "Vòng thứ tư – Bàn cân"
-    text: "Hai nhóm hồn đẩy những tảng đá nặng ngược chiều nhau, va vào nhau rồi quay lại đẩy tiếp. Ai cũng đã quên mình đẩy để làm gì."
+    text: "Hai toán linh hồn hì hục đẩy những tảng đá nặng ngược chiều nhau, húc vào nhau rồi quay lại đẩy tiếp. Ai nấy đều đã quên mình đẩy để làm gì."
     imprint: scar
     depth: 4
     pursuits:
@@ -93,7 +93,7 @@ realms:
   - id: circle_5
     cosmology: christianity
     name: "Vòng thứ năm – Đầm Styx"
-    text: "Một đầm nước đen đặc, bọt sủi lên từ đáy. Các hồn tranh giành nhau trong bùn, và dưới mặt nước có tiếng thở dài của kẻ đang nén giận."
+    text: "Đầm nước đen đặc sủi bọt từ đáy. Các linh hồn xô đẩy nhau trong bùn lầy; dưới mặt nước vọng lên tiếng thở dài của những kẻ đang nén giận."
     imprint: scar
     depth: 5
     pursuits:
@@ -108,7 +108,7 @@ realms:
   - id: circle_6
     cosmology: christianity
     name: "Vòng thứ sáu – Thành mộ lửa"
-    text: "Những nấm mộ mở nắp, ngọn lửa liếm quanh thành đá. Ở đây là những hồn từng nghĩ mình biết hết mọi điều, và giờ chỉ còn nói chuyện với cái bóng của mình."
+    text: "Những nấm mộ bật nắp, lửa liếm quanh thành đá. Nơi đây giam những linh hồn từng ngỡ mình biết hết mọi lẽ đời, giờ chỉ còn biết trò chuyện với cái bóng của chính mình."
     imprint: scar
     depth: 6
     pursuits:
@@ -123,7 +123,7 @@ realms:
   - id: circle_7
     cosmology: christianity
     name: "Vòng thứ bảy – Sông đỏ"
-    text: "Một dòng sông đỏ sẫm chảy giữa khu rừng gai. Tiếng vó ngựa vọng lại từ bờ, và các hồn cúi đầu đi dọc triền sông."
+    text: "Dòng sông đỏ sẫm cuộn chảy giữa rừng gai. Tiếng vó ngựa vọng lại từ bờ, các linh hồn cúi đầu bước dọc triền sông."
     imprint: scar
     depth: 7
     pursuits:
@@ -138,7 +138,7 @@ realms:
   - id: circle_8
     cosmology: christianity
     name: "Vòng thứ tám – Mười hố tối"
-    text: "Mười hố đá nối nhau như những ngăn sổ cái. Mỗi hố giam một kiểu lừa lọc, và những lời dối trá vang lên rồi tắt trong bóng tối."
+    text: "Mười hố đá nối nhau như những ngăn sổ cái. Mỗi hố giam một thói lừa lọc; những lời dối trá vang lên rồi tắt lịm trong bóng tối."
     imprint: scar
     depth: 8
     pursuits:
@@ -153,7 +153,7 @@ realms:
   - id: circle_9
     cosmology: christianity
     name: "Vòng thứ chín – Hồ băng"
-    text: "Dưới đáy vực là một hồ băng trắng xóa. Các hồn đứng im trong băng, và ở tận giữa hồ có một bóng khổng lồ ngồi lặng lẽ."
+    text: "Dưới đáy vực là mặt hồ băng trắng xóa. Các linh hồn đứng chết lặng trong băng giá; tận giữa hồ, một bóng đen khổng lồ ngồi bất động."
     imprint: scar
     depth: 9
     pursuits:

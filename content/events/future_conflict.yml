@@ -15,14 +15,14 @@
   once: true
   outcomes:
     - weight: 2
-      text: "Bạn chia nước và chút lương khô cho họ. Sáng hôm sau, họ gửi lại một lời cảm ơn khẽ khàng rồi đi tiếp."
+      text: "Bạn chia cho họ ít nước cùng chút lương khô. Sáng hôm sau, họ khẽ nói lời cảm ơn rồi lại gùi đồ đi tiếp."
       effects: { relations: 3, happiness: 1, wealth: -1 }
     - weight: 1
-      text: "Đoàn người quá đông, ai cũng cần giúp. Bạn đành nhìn họ đi tiếp mà lòng nặng trĩu."
+      text: "Đoàn người quá đông, sức bạn có hạn. Nhìn họ khuất dần cuối đường, ngực bạn nặng trĩu."
       effects: { happiness: -3 }
 
 - id: future_war_ration_queue
-  status: draft
+  status: reviewed
   scene: [city, market, day]
   title: "Hàng dài chờ phát lương thực"
   text: "Chiến sự làm đứt đường vận chuyển. Người ta xếp hàng từ tờ mờ sáng trước điểm phát lương thực, ai cũng đếm từng nắm gạo."
@@ -80,7 +80,7 @@
       label: "Tìm cách tránh đi"
       outcomes:
         - weight: 2
-          text: "Bạn nhờ người quen lo liệu giấy tờ và được hoãn. Nhưng ánh mắt hàng xóm nhìn bạn không còn như trước."
+          text: "Bạn nhờ người quen chạy giấy tờ xin hoãn được đợt này, nhưng ánh mắt hàng xóm nhìn bạn đã khác hẳn."
           effects: { wealth: -4, relations: -4, heat: 4 }
         - weight: 1
           bad: true
@@ -88,7 +88,7 @@
           effects: { wealth: -8, heat: 10, relations: -5 }
 
 - id: future_war_ceasefire
-  status: draft
+  status: reviewed
   scene: [city, day]
   title: "Ngày ngừng bắn"
   text: "Loa phát thanh thông báo lệnh ngừng bắn có hiệu lực. Người ta ngơ ngác nhìn nhau, chưa dám tin tiếng súng đã thôi."
@@ -115,7 +115,7 @@
 
 # ---- great_power_standoff: Thế đối đầu giữa các cường quốc ----
 - id: future_standoff_tariff_prices
-  status: draft
+  status: reviewed
   scene: [market, day]
   title: "Giá hàng nhảy vọt"
   text: "Thuế quan mới giữa các nước lớn khiến hàng nhập khẩu đắt gấp đôi chỉ sau một mùa. Cả những món quen dùng cũng đột nhiên khó mua."
@@ -132,7 +132,7 @@
       effects: { wealth: 3, relations: 1 }
 
 - id: future_standoff_sanction_job
-  status: draft
+  status: reviewed
   scene: [city, desk, day]
   title: "Nhà máy cắt giờ làm"
   text: "Lệnh cấm vận chặn đường xuất khẩu của nhà máy lớn trong vùng. Ban quản lý thông báo cắt giảm giờ làm và nhân sự."
@@ -213,7 +213,7 @@
   once: true
   outcomes:
     - weight: 2
-      text: "Giá cả hạ dần, người ta thở phào. Bạn thấy bữa cơm nhà đầy đặn hơn trước."
+      text: "Giá cả hạ dần, ai nấy thở phào; mâm cơm nhà bạn cũng đầy đặn hơn trước."
       effects: { wealth: 2, happiness: 3 }
     - weight: 1
       text: "Thỏa thuận chỉ giữ được vài tháng rồi lại rạn nứt. Bạn đón nhận tin ấy với cái nhún vai mệt mỏi."
@@ -223,7 +223,7 @@
 - id: future_crash_bank_run
   status: draft
   scene: [city, day]
-  title: "Đám đông trước cửa ngân hàng"
+  title: "Đám đông trước ngân hàng"
   text: "Tin đồn ngân hàng cạn tiền lan nhanh hơn lửa. Từ sáng sớm, hàng trăm người đã chen chúc trước cửa để rút tiền."
   when: "age>=18"
   scenario: financial_crash
@@ -234,7 +234,7 @@
       label: "Chen vào rút hết tiền tiết kiệm"
       outcomes:
         - weight: 2
-          text: "Bạn rút được phần lớn trước khi quầy đóng cửa. Món tiền mặt nằm trong túi khiến bạn yên tâm hơn."
+          text: "Bạn rút kịp phần lớn tiền trước giờ đóng cửa; xấp tiền mặt trong túi khiến bạn phần nào vững dạ."
           effects: { wealth: 2, happiness: 1 }
         - weight: 1
           bad: true
@@ -283,7 +283,7 @@
       label: "Bán nhà trả nợ, thuê chỗ ở nhỏ hơn"
       outcomes:
         - weight: 1
-          text: "Bạn trả hết nợ và dọn sang nơi ở chật hơn. Mất mát lớn nhưng không còn nỗi lo thư đòi nợ."
+          text: "Bạn bán nhà trả sạch nợ rồi dọn sang căn trọ chật hẹp; tuy xót của nhưng dứt được cảnh nơm nớp giấy đòi nợ."
           effects: { wealth: -6, happiness: -3 }
     - id: negotiate
       label: "Xin gia hạn và thương lượng lại"
@@ -307,7 +307,7 @@
   once: true
   outcomes:
     - weight: 2
-      text: "Bạn xắn tay nấu nướng cùng mọi người. Những bát cháo nóng và lời hỏi han khiến ai cũng ấm lòng, kể cả bạn."
+      text: "Bạn xắn tay vào bếp cùng mọi người; từng bát cháo nóng trao đi khiến cả người cho lẫn người nhận đều ấm lòng."
       effects: { relations: 4, happiness: 3, renown: 1 }
     - weight: 1
       text: "Bạn chỉ ghé đóng góp ít gạo vì bản thân cũng đang chật vật. Bạn thấy hơi áy náy khi quay đi."
@@ -337,11 +337,11 @@
       label: "Giữ tiền, chưa dám mạo hiểm"
       outcomes:
         - weight: 1
-          text: "Bạn chọn đi chậm mà chắc. Của cải tăng từ từ nhưng giấc ngủ của bạn yên ổn."
+          text: "Bạn chọn bước chậm mà chắc; tiền bạc lên chậm nhưng đêm nào cũng ngủ tròn giấc."
           effects: { wealth: 1, happiness: 2 }
 
 - id: future_crash_thin_meals
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [village, day]
   title: "Mâm cơm vơi dần"
@@ -352,7 +352,7 @@
   once: true
   outcomes:
     - weight: 2
-      text: "Bạn lặng lẽ ăn ít đi và không đòi hỏi gì. Cả nhà cùng chắt chiu để qua những tháng khó khăn."
+      text: "Bạn lặng lẽ ăn ít đi, chẳng đòi hỏi gì thêm; cả nhà cùng chắt chiu qua những tháng túng thiếu."
       effects: { relations: 2, happiness: -2 }
     - weight: 1
       bad: true

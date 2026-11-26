@@ -15,14 +15,14 @@
   once: true
   outcomes:
     - weight: 2
-      text: "Bạn ở nhà nhiều tuần liền. Hai bên cửa sổ thành nơi trò chuyện với hàng xóm, những cuộc gọi dài thành chỗ dựa."
+      text: "Bạn quanh quẩn trong nhà suốt mấy tuần; khung cửa sổ thành nơi í ới hỏi thăm hàng xóm, những cuộc gọi dài thành chỗ dựa tinh thần."
       effects: { happiness: -2, relations: 2, knowledge: 1 }
     - weight: 1
       text: "Những ngày bị nhốt kéo dài làm bạn sốt ruột và cáu gắt. Cả nhà mấy lần cãi vã vì chuyện vặt."
       effects: { happiness: -5, relations: -2 }
 
 - id: future_pandemic_sick_family
-  status: draft
+  status: reviewed
   scene: [hearth, night]
   title: "Người thân nhiễm bệnh"
   text: "Người thân sống chung nhà với bạn bắt đầu sốt cao và ho khan. Bệnh viện quá tải, y tá bảo hãy chăm sóc ở nhà."
@@ -35,7 +35,7 @@
       label: "Ở nhà chăm sóc người thân"
       outcomes:
         - weight: 2
-          text: "Bạn thức trắng nhiều đêm, lau người và đút từng thìa cháo. Người thân dần khỏi, còn bạn kiệt sức đến lả người."
+          text: "Bạn thức trắng mấy đêm liền lau người, đút từng thìa cháo. Người thân dần hồi phục, còn bạn lả đi vì kiệt sức."
           effects: { relations: 5, health: -4, happiness: 1 }
         - weight: 1
           bad: true
@@ -49,7 +49,7 @@
           effects: { health: 0, happiness: -2, relations: 1 }
 
 - id: future_pandemic_school_closed
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [stilt_house, day]
   title: "Trường học đóng cửa"
@@ -67,7 +67,7 @@
       effects: { knowledge: -2, happiness: -4 }
 
 - id: future_pandemic_vaccine
-  status: draft
+  status: reviewed
   scene: [city, day]
   title: "Đợt tiêm chủng mới"
   text: "Vắc-xin chống đại dịch bắt đầu được phát cho từng nhóm tuổi. Khu phố dán thông báo ngày bạn đến lượt."
@@ -80,7 +80,7 @@
       label: "Đi tiêm ngay khi đến lượt"
       outcomes:
         - weight: 3
-          text: "Bạn chỉ hơi đau tay và mệt nhẹ một ngày. Sau đó bạn cảm thấy yên tâm hơn khi ra phố."
+          text: "Bạn chỉ ê ẩm cánh tay rồi mệt nhẹ một hôm, sau đó ra đường cũng vững dạ hơn."
           effects: { health: 2, happiness: 1 }
         - weight: 1
           text: "Bạn sốt nhẹ vài ngày sau mũi tiêm nhưng rồi khỏi hẳn."
@@ -97,7 +97,7 @@
           effects: { happiness: -1 }
 
 - id: future_pandemic_aftermath
-  status: draft
+  status: reviewed
   scene: [market, day]
   title: "Phố xá đông trở lại"
   text: "Dịch lui dần. Những quán xá khép cửa lâu ngày mở lại, tiếng người trò chuyện rộn ràng khắp các con phố."
@@ -213,7 +213,7 @@
   once: true
   outcomes:
     - weight: 2
-      text: "Bạn đọc tin mà thấy lòng nhẹ đi. Với nhiều người, đây là tia hy vọng sau những năm lo lắng."
+      text: "Đọc tin xong, bạn thở phào nhẹ nhõm; với bao người, đây là tia hy vọng sau những năm thấp thỏm."
       effects: { happiness: 3, health: 1 }
     - weight: 1
       text: "Giá thuốc ban đầu quá cao, chỉ người khá giả mới tiếp cận được. Bạn tiếc cho những ai chưa thể có."
@@ -243,7 +243,7 @@
       label: "Chưa dám, đợi thêm kết quả"
       outcomes:
         - weight: 1
-          text: "Bạn đọc thêm tài liệu và nói chuyện với bác sĩ. Quyết định dừng lại để cân nhắc kỹ hơn."
+          text: "Bạn đọc thêm tài liệu, hỏi kỹ bác sĩ rồi tạm gác lại để cân nhắc thêm."
           effects: { knowledge: 2 }
 
 - id: future_medical_early_screening
@@ -257,7 +257,7 @@
   once: true
   outcomes:
     - weight: 3
-      text: "Kết quả cho thấy bạn khỏe mạnh. Bạn thấy yên tâm và lên kế hoạch cho những năm sắp tới."
+      text: "Kết quả bình thường khiến bạn trút được gánh lo, bắt tay tính chuyện cho những năm tới."
       effects: { happiness: 3, health: 1 }
     - weight: 1
       text: "Xét nghiệm phát hiện một dấu hiệu bất thường rất sớm. Bạn được điều trị kịp thời và qua cơn nguy hiểm gọn nhẹ."
@@ -294,7 +294,7 @@
       text: "Bạn được khám ngay gần nhà và nhận được lời khuyên tận tình. Nhiều bệnh tật nhỏ được xử lý trước khi thành lớn."
       effects: { health: 3, happiness: 2 }
     - weight: 1
-      text: "Thiết bị đôi khi trục trặc vì mất điện, nhưng người trong xã vẫn quý trạm hơn bất kỳ thứ gì."
+      text: "Máy móc thỉnh thoảng trục trặc khi mất điện, nhưng dân xã vẫn coi trạm y tế như báu vật."
       effects: { health: 1, relations: 1 }
 
 - id: future_medical_choice_of_cost

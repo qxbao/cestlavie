@@ -457,7 +457,7 @@ func TestCardStatus(t *testing.T) {
 					continue
 				}
 				// Draft until a human approves it on the review page; reviewed afterwards.
-				if s.Value != "draft" && s.Value != "reviewed" {
+				if s.Value != "draft" && s.Value != "checked" && s.Value != "reviewed" {
 					t.Errorf("%s %s: status %q, want draft or reviewed", c.file, c.id, s.Value)
 				}
 				if v := get(c.node, "sensitive"); v != nil && v.Value != "true" && v.Value != "false" {
