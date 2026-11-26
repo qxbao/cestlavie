@@ -15,6 +15,7 @@ import (
 	"regexp"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 
 	"github.com/expr-lang/expr"
@@ -187,6 +188,20 @@ type Event struct {
 	Choices  []Choice  `yaml:"choices"`
 
 	program *vm.Program
+	bucket  *bucket // the Territory and years of its brief, nil without one
+}
+
+// bucket is the Territory and year span (both ends included) of a brief "<territory>/<from>-<to>".
+type bucket struct {
+	territory string
+	from, to  int
+}
+
+// InBucket reports whether the event may be drawn in this Territory and year: a card that follows a brief
+// belongs to that brief's Territory and period. It is a cheap test the engine runs before the when expression,
+// so history cards of other buckets cost almost nothing however many there are. True for a card with no brief.
+func (e *Event) InBucket(territory string, year int) bool {
+	return e.bucket == nil || e.bucket.territory == territory && year >= e.bucket.from && year <= e.bucket.to
 }
 
 // Eligible reports whether the event's condition holds for env.
@@ -348,6 +363,16 @@ func (b *Bundle) checkEvent(e *Event) []error {
 			bad("when expression %q is invalid: %v", e.When, err)
 		}
 		e.program = p
+	}
+	if terr, period, ok := strings.Cut(e.Brief, "/"); ok {
+		from, to, _ := strings.Cut(period, "-")
+		f, err1 := strconv.Atoi(from)
+		t, err2 := strconv.Atoi(to)
+		if err1 != nil || err2 != nil {
+			bad("brief %q must be <territory>/<from>-<to>", e.Brief)
+		} else {
+			e.bucket = &bucket{territory: terr, from: f, to: t}
+		}
 	}
 	switch {
 	case len(e.Outcomes) > 0 && len(e.Choices) > 0:

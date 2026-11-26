@@ -34,7 +34,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - 5b: a Life alive at the End that holds 3 Imprints now still sees the Kalpa scene after dropping one (fixed by hand after review). A child recorded as 'no religion' in the USA is judged into Limbo while the Chronicle shows 'Không tôn giáo': check the default Faith of a no-religion birth per Territory.
 - Balance: dark paths' worst 10% do not fall harder than bright ones yet (reported as KNOWN GAP in `make check-slow`, tuned in phase 9).
 - Wall-time checks (`make check` budget, the balance run) swing with machine load; the balance run warns above 60 s and fails above 120 s.
-- `make check` takes 50–67 s (budget 60 s, hard limit 120 s) and grows with content; phase 6 adds ~1,000 cards, so the content-wide checks (contentlint fixtures that copy all of content/, probes that load the full bundle many times) must be made to scale before or during the waves.
+- `make check` takes 34–41 s after running its steps in parallel and trimming the slowest tests; history cards are gated by their brief bucket before their `when`, so phase 6 cards should not slow the simulations much. The balance run in `make check-slow` takes ~105 s under parallel load (warns above 60 s, fails above 120 s): watch it during phase 6.
 - The team overview `cestlavie-tong-quan.html` (outside the repo) predates Afterlife Roles, the Kalpa, the review pipeline and the shadow-puppet style.
 
 ## MVP

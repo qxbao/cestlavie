@@ -465,7 +465,7 @@ func (l *Life) pickEvent() *content.Event {
 		if (l.used[e.ID] && e.Once) || len(e.Realms) > 0 { // Afterlife events are not Life events
 			continue
 		}
-		if !l.eligibleScenario(e) {
+		if !e.InBucket(l.origin.Territory, l.year) || !l.eligibleScenario(e) {
 			continue
 		}
 		if len(e.Pursuits) > 0 && !slices.Contains(e.Pursuits, l.main) && !slices.Contains(e.Pursuits, l.second) {

@@ -637,9 +637,10 @@ func TestSixPathsProbe(t *testing.T) {
 			return string(out), el
 		}
 
-		small, tSmall := run(50)
-		report, tBig := run(550)
-		_ = small
+		// One small run is enough to check the report's shape; the real time limit is enforced on the balance
+		// run itself (tools/balancesim TestProofPathsAreBalanced), so no large run is timed here.
+		report, took := run(50)
+		t.Logf("balancesim -N 50 took %v (start-up included)", took)
 		low := strings.ToLower(report)
 
 		for _, axis := range []struct{ name, re string }{
@@ -676,17 +677,6 @@ func TestSixPathsProbe(t *testing.T) {
 			t.Errorf("balancesim report has %d numbers; expected a median and a spread for 6 axes × 6 paths:\n%s", len(nums), report)
 		}
 
-		t.Run("thời gian mô phỏng ngoại suy cho 10k Lives", func(t *testing.T) {
-			perLives := tBig - tSmall // 500 Lives per path, fixed start-up cost removed
-			projected := perLives * 20
-			t.Logf("500 Lives/path: %v → projected 10k Lives/path: %v", perLives, projected)
-			// Report only: this wall time is measured while the gates run every package in parallel, so it
-			// swings 2-4× with machine load. The real limit is enforced on the actual balance run
-			// (tools/balancesim TestProofPathsAreBalanced).
-			if projected > 60*time.Second {
-				t.Logf("WARNING: balancesim projects %v for 10k Lives per path (target 60 s); the machine may be busy", projected)
-			}
-		})
 	})
 }
 

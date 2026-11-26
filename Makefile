@@ -11,7 +11,7 @@ BUDGET_WARN ?= 60
 BUDGET_FAIL ?= 120
 BUF         ?= go run github.com/bufbuild/buf/cmd/buf@v1.75.0
 
-.PHONY: polish-todo polish-check content-release dev-server balancesim check check-slow check-steps web-deps lint test content-lint gen world-data build dev-db dev-db-down
+.PHONY: polish-todo polish-check content-release dev-server balancesim check check-slow check-steps web-deps lint lint-go lint-web test test-go-server test-go-tools test-web content-lint gen world-data build dev-db dev-db-down
 
 check:
 	@start=$$(date +%s); status=0; \
@@ -25,23 +25,36 @@ check:
 	fi; \
 	exit $$status
 
-check-steps: web-deps lint test content-lint
+# The steps are independent: after web-deps they run side by side (output kept per step), which cuts the
+# wall time to about the slowest step instead of the sum.
+check-steps: web-deps
+	$(MAKE) --no-print-directory -j --output-sync=target lint-go lint-web test-go-server test-go-tools test-web content-lint
 
 # No-op when node_modules is already in sync; makes fresh checkouts work.
 web-deps:
 	pnpm --dir web install --frozen-lockfile
 
-lint:
+lint: lint-go lint-web
+
+# golangci-lint holds a lock, so its two runs stay one after the other.
+lint-go:
 	cd server && golangci-lint run ./...
 	cd tools && golangci-lint run ./...
+lint-web:
 	pnpm --dir web lint
 
 # -count=1: tests read content/ through os.DirFS, which Go's test cache does not track,
 # so a cached pass could hide a content change. Uncached runs cost well under a second.
-test:
+test: test-go-server test-go-tools test-web
+
+test-go-server:
 	cd server && go test -count=1 ./...
 	cd server && go test -count=1 -tags dev ./cmd/server
-	cd tools && go test -count=1 ./...
+# Some probes run make themselves: clear the parent's jobserver flags, or under -j the child make waits forever
+# for a job token.
+test-go-tools:
+	cd tools && env -u MAKEFLAGS -u MFLAGS -u MAKELEVEL go test -count=1 ./...
+test-web:
 	pnpm --dir web test
 
 content-lint:
