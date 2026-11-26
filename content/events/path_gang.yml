@@ -64,7 +64,7 @@
   choices: *gang_runner_choices
 
 - id: gang_runner_modern
-  status: checked
+  status: reviewed
   title: Chạy việc cho đàn anh
   text: Đàn anh cần chân chạy đi thu nợ, giao hàng, nối mối cho đường dây.
   when: year >= 1980 && age >= 14 && underworld < 25
@@ -73,7 +73,7 @@
   choices: *gang_runner_choices
 
 - id: gang_enforcer
-  status: checked
+  status: reviewed
   title: Lệnh của đàn anh
   text: Một cửa hàng khất tiền bảo kê, đàn anh sai bạn đến giải quyết.
   when: age >= 18 && underworld >= 25 && underworld < 55
@@ -127,7 +127,7 @@
           effects: { underworld: -3, relations: -2 }
 
 - id: gang_boss
-  status: checked
+  status: reviewed
   title: Chiếc ghế đầu
   text: Một tay đầu sỏ vừa ngã ngựa, cả địa bàn đang trống ghế cầm đầu.
   when: age >= 25 && underworld >= 55
@@ -171,7 +171,7 @@
           effects: { underworld: -15, heat: -15, wealth: 4, happiness: 3 }
 
 - id: gang_front_business
-  status: checked
+  status: reviewed
   title: Vỏ bọc làm ăn
   text: Tiền bẩn chất đống, bạn cần mở tiệm buôn, quán trọ hay bến hàng làm vỏ bọc hợp pháp.
   when: year < 1980 && age >= 22 && wealth >= 25 && underworld >= 30
@@ -207,7 +207,7 @@
           effects: { wealth: -8, happiness: -3 }
 
 - id: gang_front_business_modern
-  status: checked
+  status: reviewed
   title: Công ty bình phong
   text: Tiền bẩn chất đống, bạn cần dựng một công ty hợp pháp trên giấy tờ để hợp thức hóa.
   when: year >= 1980 && age >= 22 && wealth >= 25 && underworld >= 30
@@ -216,7 +216,7 @@
   choices: *gang_front_choices
 
 - id: gang_betrayal
-  status: checked
+  status: reviewed
   title: Kẻ cùng băng dao động
   text: Một người trong băng bỗng dưng kín tiếng đến đáng ngờ.
   when: age >= 18 && alive.accomplice >= 1 && heat >= 25
@@ -256,7 +256,7 @@
           deeds: [violence]
 
 - id: gang_grand_heist
-  status: checked
+  status: reviewed
   title: Phi vụ để đời
   text: Cơ hội làm một cú để đời bày ra trước mắt, thắng thì đổi đời, thua thì chôn vùi cả băng.
   when: age >= 28 && age <= 60 && underworld >= 35

@@ -564,15 +564,12 @@ func reviewAll(t *testing.T, dir, keepFile, keepID string) {
 }
 
 func TestContentRelease(t *testing.T) {
-	t.Run("nội dung hiện có toàn draft", func(t *testing.T) {
+	t.Run("make content-release trên nội dung đã duyệt", func(t *testing.T) {
 		cmd := exec.Command("make", "--no-print-directory", "content-release")
 		cmd.Dir = root
 		out, err := cmd.CombinedOutput()
-		if err == nil {
-			t.Fatalf("make content-release must fail while the committed content is draft\n%s", out)
-		}
-		if !strings.Contains(strings.ToLower(string(out)), "draft") {
-			t.Fatalf("the release failure must say the cards are draft\n%s", out)
+		if err != nil {
+			t.Fatalf("make content-release failed on reviewed content: %v\n%s", err, out)
 		}
 	})
 

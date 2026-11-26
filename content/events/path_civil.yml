@@ -58,7 +58,7 @@
   choices: *civil_exam_choices
 
 - id: civil_exam_state
-  status: draft
+  status: reviewed
   title: Kỳ thi tuyển công chức
   text: Nhà nước mở kỳ thi tuyển dụng. Nhiều người trông vào đó để đổi đời.
   when: year >= 1920 && year < 1980 && age >= 14 && age <= 50
@@ -100,7 +100,7 @@
             - { when: "gdp >= 10", mult: 1.5, why: kỳ thi được giám sát nghiêm ngặt }
 
 - id: civil_exam_modern
-  status: draft
+  status: reviewed
   title: Thi tuyển công chức
   text: Cả ngàn bộ hồ sơ chen vào vài chỉ tiêu ít ỏi. Bạn nắm một suất dự thi.
   when: year >= 1980 && age >= 16 && age <= 55
@@ -144,7 +144,7 @@
           effects: { happiness: -2, power: -1 }
 
 - id: civil_petition
-  status: checked
+  status: reviewed
   title: Đơn kêu oan
   text: Người dân đến kêu oan chuyện làm sai của cấp trên, việc ấy lại nằm trong tầm tay bạn.
   when: age >= 22 && power >= 8
@@ -173,7 +173,7 @@
           effects: { power: 1, happiness: -1 }
 
 - id: civil_promotion
-  status: checked
+  status: reviewed
   title: Cơ hội thăng chức
   text: Một ghế cao hơn vừa bỏ trống, nhiều người đang nhắm tới.
   when: age >= 28 && age <= 62 && power >= 20
@@ -208,7 +208,7 @@
           deeds: [bribery]
 
 - id: civil_reform
-  status: checked
+  status: reviewed
   title: Cuộc cải cách
   text: Một đợt cải cách lớn làm xáo trộn cả bộ máy, vị trí của bạn cũng lung lay.
   when: age >= 30 && age <= 62 && power >= 15
@@ -239,7 +239,7 @@
           effects: { power: -4, happiness: -2 }
 
 - id: civil_retire
-  status: checked
+  status: reviewed
   title: Về hưu
   text: Sau một đời làm việc công, bạn bắt đầu tính chuyện nghỉ ngơi.
   when: age >= 55

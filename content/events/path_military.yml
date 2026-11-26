@@ -42,7 +42,7 @@
           deeds: [bribery]
 
 - id: military_enlist_mid
-  status: checked
+  status: reviewed
   title: Lệnh nhập ngũ
   text: Giấy gọi nhập ngũ trao tận tay bạn giữa thời buổi nhiễu nhương.
   when: year >= 1920 && year < 1980 && age >= 16 && age <= 40
@@ -62,7 +62,7 @@
   choices: *military_enlist_choices
 
 - id: military_war
-  status: draft
+  status: reviewed
   title: Ra trận
   text: Khói lửa lan tới tận quê hương, đơn vị bạn nhận lệnh hành quân ra mặt trận.
   when: age >= 17 && age <= 55 && ((year >= 1914 && year <= 1918) || (year >= 1939 && year <= 1945) || (territory == "china" && year >= 1927 && year <= 1949) || (territory == "russia" && year >= 1918 && year <= 1921) || (territory startsWith "vietnam" && year >= 1946 && year <= 1975) || (territory == "india" && (year == 1857 || (year >= 1947 && year <= 1948) || year == 1962 || year == 1971)) || (territory == "usa" && (year >= 1861 && year <= 1865 || year >= 1950 && year <= 1953 || year >= 1965 && year <= 1973)) || (territory == "uk" && year >= 1853 && year <= 1856))
@@ -111,7 +111,7 @@
           effects: { renown: -8, health: -6, heat: 15 }
 
 - id: military_garrison
-  status: checked
+  status: reviewed
   title: Tháng ngày đồn trú
   text: Đơn vị đóng quân ở vùng yên ả, ngày qua ngày lặp lại chuyện thao diễn và canh gác.
   when: age >= 18 && age <= 55
@@ -152,7 +152,7 @@
           deeds: [violence]
 
 - id: military_promotion
-  status: checked
+  status: reviewed
   title: Xét thăng cấp
   text: Cấp trên đang mở đợt xét thăng cấp, tên bạn nằm trong danh sách đề cử.
   when: age >= 24 && age <= 55 && power >= 12
@@ -185,7 +185,7 @@
           effects: { relations: -3, renown: -2 }
 
 - id: military_order
-  status: checked
+  status: reviewed
   title: Mệnh lệnh khó nuốt
   text: Cấp trên ra lệnh làm một việc sai trái với dân thường.
   when: age >= 20 && age <= 55 && power >= 6
@@ -214,7 +214,7 @@
           effects: { power: -5, renown: -2, happiness: -2 }
 
 - id: military_veteran
-  status: checked
+  status: reviewed
   title: Ngày giải ngũ
   text: Sau nhiều năm quân ngũ, bạn trở về khi quê nhà đã đổi khác nhiều.
   when: age >= 38

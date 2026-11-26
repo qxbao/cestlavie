@@ -119,14 +119,9 @@ func TestLint(t *testing.T) {
 	}
 }
 
-// TestRelease: the release gate fails on drafts (the sample content is all draft) and passes once every
-// card is reviewed.
+// TestRelease: the release gate fails on drafts and passes once every card is reviewed.
 func TestRelease(t *testing.T) {
 	var out bytes.Buffer
-	if err := Release("../../content", &out); err == nil || !strings.Contains(out.String(), "draft: needs the AI pass") {
-		t.Fatalf("release must fail on draft cards, got err=%v\n%s", err, out.String())
-	}
-
 	dir := overlaid(t, "card-unknown-brief-none")
 	// Start from no verdicts: the real review files carry humans' flags, which would reopen whole groups.
 	if err := os.RemoveAll(filepath.Join(dir, "reviews")); err != nil {
@@ -146,6 +141,13 @@ func TestRelease(t *testing.T) {
 		out.Reset()
 		err := Release(dir, &out)
 		return out.String(), err
+	}
+
+	// Any draft card: blocked.
+	drafted := map[string]string{cards[0].Key: "draft"}
+	set(drafted)
+	if got, err := release(); err == nil || !strings.Contains(got, "draft: needs the AI pass") {
+		t.Fatalf("release must fail on draft cards, got err=%v\n%s", err, got)
 	}
 
 	// Every card checked by the AI pass, but no human sample yet: blocked.

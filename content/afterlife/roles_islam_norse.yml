@@ -100,7 +100,7 @@ roles:
         steps:
           # Source note: Rokeya Sakhawat Hossain died in 1932. Banglapedia, Hossain, Roquiah Sakhawat.
           - id: share_the_slate
-            status: draft
+            status: reviewed
             sensitive: true
             brief: india/1900-1945
             scene: [day, desk]
@@ -110,7 +110,7 @@ roles:
               - { id: read_aloud, label: Đọc to cho người gần đó nghe, text: Một người ở mép hiên đọc theo. Bạn nhích tấm bảng lại để cả hai cùng nhìn rõ., effects: { iman: 1 }, next: hear_the_lesson }
               - { id: turn_the_slate, label: Xoay bảng về phía người mới đến, text: Người mới đến dò đọc từng nét. Bạn đợi họ đọc xong rồi mới nhận lại bảng., effects: { spirit: 1 }, next: hear_the_lesson }
           - id: hear_the_lesson
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, desk]
             title: Tiếng đọc vọng lên
@@ -118,7 +118,7 @@ roles:
             crossing: reading_at_the_threshold
     crossings:
       - id: reading_at_the_threshold
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, desk]
         title: Đọc cùng nhau
@@ -403,7 +403,7 @@ roles:
               - { id: "follow", label: "Đi theo tiếng gọi", text: "Tiếng gọi dẫn bạn tới một gò đất cao, nơi một bóng người ngồi im.", effects: { rancor: 1 }, next: "old_one" }
               - { id: "stay", label: "Ở lại bên bếp lửa lạnh", text: "Bạn ngồi bên lửa, nghe tiếng gọi nhỏ dần rồi tắt. Có người ngồi cạnh bạn gật đầu.", effects: { spirit: 1 }, next: "old_one" }
           - id: old_one
-            status: checked
+            status: reviewed
             scene: [night, fog]
             title: Bóng ngồi trên gò
             text: Bóng người trên gò kể rằng ông từng bị chôn vội, và vì thế vẫn chưa quen với việc nằm yên. Ông hỏi bạn có cần chỗ ngồi không.
@@ -415,14 +415,14 @@ roles:
         ranks: [draugr]
         steps:
           - id: summons
-            status: checked
+            status: reviewed
             scene: [night, fog]
             title: Lời gọi từ dương gian
             text: Đêm nay sương mù Hel mỏng, và bạn thấy dương gian hiện ra qua một khe nứt. Có một ngôi làng ở đó vừa bỏ quên một nghi lễ tang cho người đã mất.
             crossing: barrow_night
             next: aftermath
           - id: aftermath
-            status: checked
+            status: reviewed
             scene: [night, fog]
             title: Sau đêm ám
             text: Bạn trở về gò mộ trước khi trời sáng. Những draugr khác ngồi quanh đống lửa nhỏ, và bạn thấy họ đang chờ bạn kể.
@@ -430,7 +430,7 @@ roles:
               - { id: "boast", label: "Kể lại những gì bạn đã làm, thật dài", text: "Họ nghe, người cười, người nhăn mặt. Có người ghi nhớ bạn là kẻ đáng để theo.", effects: { rancor: 1, glory: 1 }, next: "elder" }
               - { id: "quiet", label: "Chỉ nói đủ để họ yên", text: "Họ gật gù rồi lại ngồi im. Một người nhìn bạn thật lâu, như đoán điều bạn không nói.", effects: { spirit: 1 }, next: "elder" }
           - id: elder
-            status: checked
+            status: reviewed
             scene: [night]
             title: Lời dặn của người xưa
             text: Một draugr già nhất gò gọi bạn lại và dặn rằng làm ma không phải là để làm người khác sợ. Người sống sợ vì họ chưa tìm ra cách hiểu nỗi oán của người chết.

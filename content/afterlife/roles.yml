@@ -242,7 +242,7 @@ roles:
         ranks: [judge]
         steps:
           - id: case
-            status: checked
+            status: reviewed
             scene: [day]
             title: Lão nông và viên chánh tổng
             text: Lão nông và viên chánh tổng cùng đứng trước công đường. Ông lão bị cáo buộc trộm lúa, nhưng đôi tay ông run rẩy vì đói nhiều hơn vì sợ tội.
@@ -250,7 +250,7 @@ roles:
               - { id: "lenient", label: "Xử nhẹ, thả ông đi", text: "Bạn phán nhẹ tay, khiến viên chánh tổng liếc nhìn đầy hằn học.", effects: { merit: 2 }, next: "witness" }
               - { id: "strict", label: "Xử đúng theo sổ", text: "Bạn tuyên án không sai một chữ. Lão nông lặng lẽ cúi đầu, chẳng thốt thêm lời nào.", effects: { essence: 1 }, next: "witness" }
           - id: witness
-            status: checked
+            status: reviewed
             scene: [day]
             title: Lời chứng của người sống
             text: Người dương gian gửi lời chứng lên xin xét lại vụ án. Nghe thì phiên xử kéo dài, nhưng biết đâu sự thật sẽ sáng tỏ.
@@ -266,7 +266,7 @@ roles:
             crossing: descendant_prayer
             next: echo
           - id: echo
-            status: checked
+            status: reviewed
             scene: [day]
             title: Dư âm một bản án
             text: Nhiều năm trôi qua, cõi âm vẫn truyền tai nhau về bản án ấy, kẻ khen người chê.
@@ -296,7 +296,7 @@ roles:
               - { id: "ally", label: "Kết minh với ông ta", text: "Bạn gật đầu cụng chén. Khắp sảnh tiệc bỗng rộ lên tiếng cười.", effects: { essence: 2, merit: -1 }, next: "letter" }
               - { id: "neutral", label: "Giữ thế trung lập", text: "Bạn nâng chén uống cạn mà chẳng hứa hẹn điều gì. Vị chủ nhà nheo mắt nhìn bạn hồi lâu.", effects: { merit: 1 }, next: "letter" }
           - id: letter
-            status: checked
+            status: reviewed
             scene: [night]
             title: Lá thư dưới nghiên mực
             text: Dưới nghiên mực bỗng có phong thư nặc danh. Thư tố một phán quan dưới quyền bạn nhận lễ vật của người dương gian.
@@ -326,7 +326,7 @@ roles:
               - { id: "study", label: "Tìm hiểu lẽ xoay vần của bánh xe", text: "Bạn thức nhiều đêm chiêm nghiệm vòng quay bánh xe, mới hay chẳng có nan nào tối đen tuyệt đối.", effects: { merit: 2, essence: -1 }, next: "refuser" }
               - { id: "trust", label: "Cứ theo nghiệp lực mà phán", text: "Bạn để nghiệp lực từng linh hồn tự định đoạt, chỉ tay phân ngả không chút do dự.", effects: { essence: 1 }, next: "refuser" }
           - id: refuser
-            status: checked
+            status: reviewed
             scene: [day]
             title: Linh hồn chần chừ
             text: Một cụ già đứng chắn trước bánh xe, khăng khăng mình còn món nợ lời hứa với vợ. Hàng dài phía sau bắt đầu xôn xao.
@@ -368,7 +368,7 @@ roles:
           - { id: "watch", label: "Lặng lẽ đứng nhìn", text: "Bạn đứng lặng cho tới khi hơi thở cuối cùng dứt hẳn." }
           - { id: "whisper", label: "Thì thầm lời an ủi", text: "Lời thì thầm chẳng lọt tai người sống, nhưng nét mặt người hấp hối chợt giãn ra thanh thản.", effects: { merit: 2 } }
       - id: wrong_house
-        status: checked
+        status: reviewed
         scene: [day]
         title: Căn nhà nhầm sổ
         text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trong ngôi nhà trước mặt, một người khỏe mạnh đang thong thả ăn cơm tối, chẳng hay tên mình đã nằm trong sổ cõi âm."
@@ -389,7 +389,7 @@ roles:
           - { id: "bless", label: "Gửi lại một lời phù hộ", text: "Bạn khẽ nghiêng mình trước làn khói hương. Ngọn nến bỗng chao nhẹ như có người đáp lời.", effects: { merit: 2 } }
           - { id: "listen", label: "Đứng nghe tới cuối", text: "Bạn nán lại nghe trọn lời khấn, chợt nhớ về những giọng nói từ thuở xa xăm.", effects: { memory: 2 } }
       - id: old_enemy
-        status: checked
+        status: reviewed
         scene: [day]
         title: Người xưa ở góc phố
         text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Nơi góc phố, kẻ bạn từng căm ghét đang lững thững bước qua, già nua hơn trong ký ức rất nhiều."
@@ -405,7 +405,7 @@ roles:
 # or Abides (phase 5b). `memory` is the least past-life memory a crossing keeps; `imprint` is what it gives.
 end_of_worlds:
   id: end_of_worlds
-  status: checked
+  status: reviewed
   title: Diệt vong tam giới
   life_text: Bầu trời rạn vỡ. Dương gian, cõi âm cùng thiên giới đồng loạt đổ sụp trong chớp mắt, thu trọn vào mắt bạn ở giây phút ba cõi lụi tàn.
   afterlife_text: Tiếng nổ rung chuyển khắp cõi âm. Dương gian đã đến hồi tận diệt, kéo cả ba cõi sụp theo.
