@@ -52,12 +52,34 @@ The narrator speaks to the player as **bạn**, in present-tense, concrete Vietn
   `territory`). *Quan, nha môn, lính lệ* before 1945 in Vietnam; *cán bộ, hợp tác xã, tem phiếu* only
   where and when they existed; *đô la, điện thoại, mạng* only in modern cards. When a card spans eras,
   keep the wording era-neutral rather than guessing.
+  - **Shared choices (YAML anchors).** A block marked `&name` is reused by every card that writes
+    `*name`, often cards of other eras (the imperial exam's choices were reused by the 1920+ and 1980+
+    state exams, so *bảng vàng* and *dùi mài kinh sử* reached a modern civil-service exam). Before
+    rewording a line under an anchor, read every card that uses it; the wording must fit all of them.
+    If it cannot, leave it and list it under "Needs a decision" (splitting the anchor is a structure
+    change, not polish).
 - **Neutral about morality.** Dark choices are narrated as plainly as bright ones: no *lương tâm cắn
   rứt*, *tội lỗi*, *đáng đời*, *quả báo* unless the line already said so. Judging Deeds is the
   Afterlife's job (ADR 0002), not the narrator's. A successful bribe is told as a success.
+  - Guilt can also sneak in as an image or a punchline. Tell what happened, not how the player should
+    feel about it. Real cases the review pass sent back:
+    - *Bạn nuốt vội, chẳng dám nhìn ai. Vị bánh chẳng bù nổi tảng đá đè nặng trong ngực sau đó.* →
+      *Bạn nuốt vội mẩu bánh. Cơn đói dịu đi được một lúc.*
+    - *…đàn con vẫn nguyên vẹn, chỉ có bạn cúi gằm đầu hổ thẹn.* → *…đàn con vẫn nguyên vẹn, ríu rít
+      chạy ra đón bạn.*
+    - *Sự mát mẻ ấy không đáng giá bằng nó đã hứa.* → *Chút hơi mát ấy giúp bạn cầm cự thêm được một lúc.*
+  - Words to avoid after a dark choice: *hổ thẹn, áy náy, day dứt, cắn rứt, không đáng, chẳng bù nổi*.
+    A bright choice may get warmth; a dark one gets its concrete gain or loss.
 - **Truthful to the outcome.** The line must match its `effects` and `bad` flag: if health drops,
   something hurts; if wealth rises, money comes in. Never promise or hide a consequence the effects
   don't have.
+- **Grammar and idiom.** Common slips the review pass caught:
+  - Fixed idioms in full and in order: *mạng sống như chỉ mành treo chuông* (not *chỉ mành chuông treo*).
+  - Negation: *không ai có quyền…* (not *ai cũng không có quyền…*).
+  - A comma between two clauses: *bạn bị thương, may mắn không nặng*.
+  - Every phrase hangs on the right subject: *con chó vểnh tai* — not *sân vườn vẫn bình yên, tai vểnh
+    lên*; gestures fit who receives them (*vỗ cổ con ngựa*, not *vỗ vai*).
+  - Long chains of *rồi… và… rồi* become two sentences.
 - **Dry, a little dark, never preachy.** 18+ narrative tone: war, crime, sex and death may be named;
   sex is never described explicitly; nothing sexual near children; no real-world how-to.
 

@@ -297,7 +297,7 @@ var (
 		}
 		return m
 	}()
-	moralising = []string{"lương tâm", "tội lỗi", "đáng đời", "trừng phạt", "ăn năn", "hối hận", "sai trái", "ác độc", "tội ác", "báo ứng", "quả báo"}
+	moralising = []string{"lương tâm", "tội lỗi", "đáng đời", "trừng phạt", "ăn năn", "hối hận", "sai trái", "ác độc", "tội ác", "báo ứng", "quả báo", "hổ thẹn", "áy náy", "day dứt", "cắn rứt", "không đáng giá", "chẳng bù nổi"}
 )
 
 func checkText(r *report, where, old, cur string, c *card) {
