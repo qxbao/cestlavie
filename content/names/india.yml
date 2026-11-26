@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=../schema/names.schema.json
 culture: indian
-source: "Regional and community estimates, with examples from People of India: The Scheduled Castes and the Sikh Rehat Maryada."
+source: "Regional and community estimates, with examples from People of India: The Scheduled Castes and the Sikh Rehat Maryada; Muslim, Kerala Christian, Sikh and Jain given names by era are project estimates."
 estimated: true
 surnames:
   - "Sharma"
@@ -503,33 +503,101 @@ periods:
 variants:
   - faith: "hindu"
     region: "south"
-    male: ["Venkatesh","Srinivas","Subramaniam","Karthik","Balaji"]
-    female: ["Lakshmi","Meenakshi","Padma","Kavitha","Saroja"]
     surnames: ["Iyer","Iyengar","Nair","Menon","Reddy","Naidu","Rao"]
   - faith: "hindu"
     region: "north"
-    male: ["Amit","Arjun","Rajesh","Suresh","Sanjay"]
-    female: ["Aarti","Rekha","Suman","Kavita","Priya"]
     surnames: ["Sharma","Verma","Gupta","Joshi","Yadav","Rawat"]
   - faith: "hindu"
     region: "bengal"
-    male: ["Anirban","Anupam","Debashish","Subhas","Satyajit"]
-    female: ["Anindita","Aparna","Suchitra","Madhabi","Rituparna"]
     surnames: ["Banerjee","Chatterjee","Mukherjee","Ghosh","Dutta","Sen","Sarkar"]
   - faith: "muslim"
-    male: ["Ahmed","Abdul","Ali","Amir","Imran","Irfan","Yusuf","Azhar"]
-    female: ["Aisha","Fatima","Maryam","Amina","Zainab","Sana","Farida","Nasreen"]
-    surnames: ["Khan","Ansari","Qureshi","Sheikh","Siddiqui","Saifi","Mirza"]
+    region: "north"
+    weight: 50
+    to: 1970
+    male: ["Abdul","Ahmed","Mohammad","Ali","Hasan","Husain","Rahim","Karim","Yusuf","Zakir","Iqbal","Nasir"]
+    female: ["Fatima","Amina","Zainab","Khadija","Hamida","Razia","Shakila","Zubaida","Hajra","Rabia","Saeeda","Mehrunnisa"]
+    surnames: &muslim_north ["Khan","Ansari","Qureshi","Sheikh","Siddiqui","Saifi","Mirza","Hashmi","Rizvi","Zaidi"]
+  - faith: "muslim"
+    region: "north"
+    weight: 50
+    from: 1971
+    male: ["Imran","Irfan","Faisal","Salman","Shahid","Arif","Danish","Aamir","Sohail","Zeeshan","Ayaan","Arham"]
+    female: ["Sana","Nazia","Shabana","Rukhsar","Farah","Saba","Ayesha","Zoya","Afreen","Uzma","Sadia","Alfiya"]
+    surnames: *muslim_north
+  - faith: "muslim"
+    region: "bengal"
+    weight: 35
+    to: 1970
+    male: ["Abdul","Abul","Mohammad","Rafiq","Karim","Nurul","Mujibur","Fazlul","Sirajul","Abdur"]
+    female: ["Rahima","Jahanara","Rokeya","Ayesha","Sufia","Hasina","Momena","Khaleda","Amena","Fazilatunnesa"]
+    surnames: &muslim_bengal ["Rahman","Hossain","Islam","Haque","Mondal","Sheikh","Mollah","Laskar","Chowdhury","Ahmed"]
+  - faith: "muslim"
+    region: "bengal"
+    weight: 35
+    from: 1971
+    male: ["Rakib","Sohel","Arif","Tanvir","Imran","Rubel","Shakil","Mehedi","Sajid","Riyaz"]
+    female: ["Sharmin","Nasrin","Taslima","Nusrat","Farzana","Sabina","Rubina","Shirin","Sumaiya","Afsana"]
+    surnames: *muslim_bengal
+  - faith: "muslim"
+    region: "south"
+    weight: 15
+    to: 1970
+    male: ["Moideen","Kunhammed","Ahammed","Hussain","Basheer","Abubakar","Hamza","Ismail","Ibrahim","Abdulla"]
+    female: ["Pathumma","Khadeeja","Mariyumma","Aysha","Zuhara","Safiya","Ayishumma","Nafeesa"]
+    surnames: &muslim_south ["Koya","Sait","Rowther","Labbai","Marakkar","Thangal","Basha","Haji"]
+  - faith: "muslim"
+    region: "south"
+    weight: 15
+    from: 1971
+    male: ["Shameer","Faizal","Shihab","Anwar","Nizam","Riyas","Rashid","Salim","Jabir","Nisar"]
+    female: ["Shahana","Jasna","Sherin","Rasiya","Haseena","Sajna","Shamna","Najma","Hiba","Fida"]
+    surnames: *muslim_south
   - faith: "christian"
     region: "kerala"
-    male: ["Thomas","Joseph","George","Mathew","Abraham"]
-    female: ["Mary","Anna","Elizabeth","Susan","Annamma"]
-    surnames: ["Varghese","Kurian","Chacko","Philip","Oommen"]
+    to: 1970
+    male: ["Thomas","Joseph","George","Mathew","Abraham","Ouseph","Mathai","Itty","Chandy","Paulose"]
+    female: ["Mary","Annamma","Mariamma","Aleyamma","Achamma","Thresiamma","Kunjamma","Eliamma"]
+    surnames: &christian_kerala ["Varghese","Kurian","Chacko","Philip","Oommen"]
+  - faith: "christian"
+    region: "kerala"
+    from: 1971
+    male: ["Jose","Jijo","Binu","Shibu","Tony","Jobin","Bijo","Linto","Jibin","Abin"]
+    female: ["Jincy","Bincy","Liji","Sini","Ancy","Neethu","Merin","Jisha","Reshma","Anju"]
+    surnames: *christian_kerala
   - faith: "other"
     region: "punjab"
-    male: ["Gurdeep","Harpreet","Manpreet","Jaswant","Baldev"]
-    female: ["Gurmeet","Harleen","Jasleen","Navdeep","Simran"]
-    surnames: [{"text":"Singh","female":"Kaur","weight":20},"Gill","Sandhu","Sidhu","Brar"]
+    community: "sikh"
+    weight: 60
+    to: 1970
+    male: ["Gurbachan","Harbans","Kartar","Jaswant","Baldev","Gurdial","Mohinder","Ajit","Piara","Darshan"]
+    female: ["Pritam","Surjit","Satwant","Gurnam","Amrit","Balbir","Kartar","Bachan","Inder","Swaran"]
+    surnames: &sikh_punjab [{"text":"Singh","female":"Kaur","weight":20},"Gill","Sandhu","Sidhu","Brar","Dhillon","Grewal"]
+  - faith: "other"
+    region: "punjab"
+    community: "sikh"
+    weight: 60
+    from: 1971
+    male: ["Gurdeep","Harpreet","Manpreet","Jaspreet","Gurpreet","Amandeep","Navjot","Gagandeep","Jasdeep","Simranjit"]
+    female: ["Harleen","Jasleen","Navdeep","Simran","Gurleen","Amanpreet","Rajwinder","Mandeep","Kirandeep","Ravneet"]
+    surnames: *sikh_punjab
+  - faith: "other"
+    community: "jain"
+    weight: 15
+    to: 1970
+    male: ["Hiralal","Motilal","Lalchand","Premchand","Shantilal","Nemichand","Manekchand","Champalal"]
+    female: ["Kesar","Champa","Kamla","Shanta","Sushila","Pushpa","Chandan","Manjula"]
+    surnames: &jain ["Jain","Shah","Mehta","Doshi","Sanghvi","Jhaveri","Bothra","Oswal","Lodha","Baid"]
+  - faith: "other"
+    community: "jain"
+    weight: 15
+    from: 1971
+    male: ["Rishabh","Arihant","Jinesh","Mahavir","Parshva","Sanyam","Ankit","Nirav"]
+    female: ["Trishla","Jinal","Ritika","Shweta","Disha","Ruchi","Megha","Payal"]
+    surnames: *jain
+  - faith: "other"
+    community: "other"
+    weight: 25
+    surnames: ["Kamble","Gaikwad","Bhalerao","Kharat","Bhutia","Lepcha","Murmu","Soren","Hansda","Tudu","Munda","Oraon","Marandi","Hembrom"]
   - faith: "hindu"
     standing: "caste"
     region: "north"

@@ -202,6 +202,10 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 	if err != nil {
 		return nil, err
 	}
+	if f := m.family.Father; f.Faith != "" || f.Standing != "" {
+		o.inherit(t, f)
+		hazard = hazardModifier(c.Life.Modifiers, t.At(o.Year), o)
+	}
 	o.Sex = drawSex(newRand(mix(seed, 0, 10)), t.At(o.Year).MaleBirthShare)
 	l := &Life{
 		c:           c,

@@ -49,6 +49,18 @@ func namingBackground(rng *rand.Rand, ty *content.TerritoryYear, faith, standing
 	return faith, standing
 }
 
+// inherit gives a Life born into a known household its father's Faith and Birth Standing wherever
+// the Territory-year supports them. It runs after draw, so the random draws keep their order.
+func (o *Origin) inherit(t *content.Territory, father BirthParent) {
+	ty := t.At(o.Year)
+	if i := slices.Index(content.FaithIDs, father.Faith); i >= 0 && ty.Faith[i] > 0 && father.Faith != o.Faith {
+		o.Faith, o.Branch = father.Faith, t.MainBranch(father.Faith)
+	}
+	if i := slices.Index(content.StandingIDs, father.Standing); i >= 0 && ty.Standing[i] > 0 {
+		o.Standing = father.Standing
+	}
+}
+
 // draw resolves the birth of a Life. The random draws are always consumed in the same order,
 // so a Life born with an override replays identically when it is later rebuilt from the
 // resolved (year, Territory) alone.

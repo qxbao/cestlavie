@@ -81,7 +81,7 @@ func TestSimulatedDescendantNames(t *testing.T) {
 			firstGeneration := map[string]bool{}
 			for _, f := range s.Life().Figures() {
 				if f.Role == content.RoleChild && f.Alive {
-					firstGeneration[f.Name] = true
+					firstGeneration[f.BirthName.Display] = true
 				}
 			}
 			if len(firstGeneration) == 0 {
@@ -91,8 +91,11 @@ func TestSimulatedDescendantNames(t *testing.T) {
 				a := s.Afterlife()
 				if a != nil {
 					for _, f := range a.Living() {
-						if f.Generation == 1 && !firstGeneration[f.Name] {
-							t.Errorf("surviving child was given a new name in the Afterlife view: %q", f.Name)
+						if f.Generation == 1 && !firstGeneration[f.BirthName.Display] {
+							t.Errorf("surviving child was given a new birth name in the Afterlife view: %q", f.BirthName.Display)
+						}
+						if f.Generation == 1 && f.MarriedSurname != "" && westernSurname(f.Name) != f.MarriedSurname {
+							t.Errorf("married descendant %q does not show her married surname %q", f.Name, f.MarriedSurname)
 						}
 						if f.Generation >= 2 {
 							if westernSurname(f.Name) == "" {

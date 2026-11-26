@@ -426,6 +426,7 @@ func (book *nameBook) variant(rng *rand.Rand, year, sex int, faith, standing str
 var irregularPatronymics = map[string][2]string{
 	"Avdey":    {"Avdeyevich", "Avdeyevna"},
 	"Dobrynya": {"Dobrynich", "Dobrynichna"},
+	"Emil":     {"Emilyevich", "Emilyevna"},
 	"Foma":     {"Fomich", "Fominichna"},
 	"Igor":     {"Igorevich", "Igorevna"},
 	"Ilya":     {"Ilyich", "Ilyinichna"},
