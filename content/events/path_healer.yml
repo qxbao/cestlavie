@@ -2,7 +2,7 @@
 - id: path_healer_1_first_shift
   status: draft
   title: "Chiếc ghế ngoài cửa"
-  text: "Người trông chỗ chữa bệnh nhờ bạn thay người trực để nghe xem ai tới vì việc gì."
+  text: "Người trông phòng khám nhờ bạn ngồi trực cửa, ghi xem ai tới vì việc gì."
   pursuits: [healer]
   when: "skills.craft < 29"
   scene: [desk, day]
@@ -13,27 +13,27 @@
       label: "Nhận một buổi trực"
       outcomes:
         - weight: 4
-          text: "Bạn ghi đủ tên và người tới sau biết bao giờ đến lượt."
+          text: "Bạn ghi chép rành mạch, người tới sau nhìn vào biết ngay bao giờ đến lượt."
           effects: { relations: 2, happiness: 2 }
           skills: { craft: 2 }
           odds:
-            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Bạn quên mất một người đang đợi ngoài cửa."
+          text: "Bạn sơ ý ghi sót tên một người đang ngồi đợi ngoài cửa."
           effects: { wealth: -3, happiness: -3 }
     - id: step_back
       label: "Đứng cạnh người trực để học"
       outcomes:
         - weight: 1
-          text: "Bạn hiểu vì sao đôi khi phải gọi người đến sau vào trước."
+          text: "Bạn hiểu ra vì sao đôi khi phải gọi người đến sau vào trước."
           effects: { relations: 1, happiness: 1 }
           skills: { scholarship: 1 }
 
 - id: path_healer_1_house_call
   status: draft
-  title: "Đường tới nhà có người ốm"
-  text: "Một người ở xa nhờ bạn dẫn người chữa bệnh đến nhà vì họ chưa đi được."
+  title: "Đường tới nhà người ốm"
+  text: "Một người ở xa nhờ bạn dẫn thầy thuốc tới tận nhà vì người thân đang nằm liệt."
   pursuits: [healer]
   when: "skills.craft < 29"
   scene: [desk, rain]
@@ -44,27 +44,27 @@
       label: "Đi cùng đến tận nhà"
       outcomes:
         - weight: 5
-          text: "Người ốm không phải cố ra khỏi giường để gặp người chữa."
+          text: "Thầy thuốc tới tận giường, người ốm đỡ phải gượng dậy đi xa."
           effects: { relations: 3, happiness: 2 }
           skills: { craft: 3 }
           odds:
-            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Bạn mất cả buổi tìm nhà vì hỏi thiếu mất tên xóm."
+          text: "Bạn hỏi thiếu mất tên xóm, loay hoay mất cả buổi mới tìm ra nhà."
           effects: { relations: -3 }
     - id: step_back
       label: "Nhờ người ở gần dẫn đường"
       outcomes:
         - weight: 1
-          text: "Người chữa bệnh tới sớm hơn dự tính."
+          text: "Có người quen đường dẫn lối, thầy thuốc tới sớm hơn dự tính."
           effects: { relations: 2, happiness: 2 }
           skills: { scholarship: 2 }
 
 - id: path_healer_1_no_fee
   status: draft
   title: "Người tới tay không"
-  text: "Người cần được khám nói họ không mang nổi tiền. Người trông cửa đợi bạn lên tiếng."
+  text: "Người bệnh nói thật là chẳng có đồng nào trong túi. Người giữ cửa nhìn sang chờ bạn lên tiếng."
   pursuits: [healer]
   when: "skills.craft < 29"
   scene: [desk, clear]
@@ -75,28 +75,28 @@
       label: "Xin cho người ấy được vào"
       outcomes:
         - weight: 4
-          text: "Người chữa bệnh nhận khám và nhờ bạn trông giúp lượt sau."
+          text: "Thầy thuốc gật đầu nhận khám, còn nhờ bạn trông giúp lượt sau."
           effects: { relations: 2, happiness: 2 }
           skills: { craft: 2 }
           deeds: [charity]
           odds:
-            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Người trông cửa từ chối và người tới phải quay lại hôm khác."
+          text: "Người giữ cửa lắc đầu từ chối, khách đành quay về hẹn hôm khác."
           effects: { wealth: -3, happiness: -3 }
     - id: step_back
-      label: "Tìm chỗ có thể đón họ"
+      label: "Chỉ chỗ khác đón họ"
       outcomes:
         - weight: 1
-          text: "Người ấy được hướng sang một nơi gần nhà hơn."
+          text: "Người ấy được chỉ sang một nơi miễn phí gần nhà hơn."
           effects: { relations: 3, happiness: 1 }
           skills: { scholarship: 1 }
 
 - id: path_healer_1_friend_in_pain
   status: draft
   title: "Người quen ngồi sau cùng"
-  text: "Một người quen đến gặp bạn nhưng đòi ngồi ngoài vì không muốn ai biết mình bị đau."
+  text: "Một người quen ghé tới nhưng cứ ngồi nép ngoài hiên, ngại không muốn ai biết mình mang bệnh."
   pursuits: [healer]
   when: "skills.craft < 29"
   scene: [desk, day]
@@ -107,20 +107,20 @@
       label: "Hỏi riêng người ấy"
       outcomes:
         - weight: 5
-          text: "Người quen nói được điều đã không dám nói ở ngoài."
+          text: "Nghe bạn hỏi khẽ, người quen mới dám nói ra điều giấu kín bấy lâu."
           effects: { relations: 3, happiness: 2 }
           skills: { craft: 3 }
           odds:
-            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Người ấy nghĩ bạn đang ép kể, bèn đứng dậy ra về."
+          text: "Người ấy tưởng bạn tò mò dò xét, bèn đứng phắt dậy bỏ về."
           effects: { relations: -3 }
     - id: step_back
       label: "Dành chỗ kín đáo để họ đợi"
       outcomes:
         - weight: 1
-          text: "Người ấy ở lại và tự nói chuyện với người khám."
+          text: "Người ấy yên tâm ở lại, chờ tới lượt vào nói chuyện riêng với thầy thuốc."
           effects: { relations: 1, happiness: 2 }
           skills: { scholarship: 2 }
 
@@ -129,7 +129,7 @@
   sensitive: true
   brief: uk/1945-1975
   title: "Phòng khám mở cửa lại"
-  text: "Dịch vụ y tế công mới bắt đầu hoạt động. Có người đến hỏi vì trước đây họ chưa từng đủ tiền đi khám."
+  text: "Dịch vụ y tế công vừa mở cửa. Nhiều người tìm đến hỏi vì trước nay chưa từng đủ tiền đi khám."
   pursuits: [healer]
   when: "skills.craft < 29 && (year >= 1948 && year <= 1954)"
   scene: [desk]
@@ -140,29 +140,29 @@
       label: "Nhận hướng dẫn người đến lần đầu"
       outcomes:
         - weight: 4
-          text: "Người ấy được gặp người khám và biết khi nào có thể trở lại."
+          text: "Người mới được vào khám tận tình, biết rõ ngày nào cần quay lại."
           effects: { relations: 2, happiness: 2 }
           skills: { craft: 2 }
           deeds: [charity]
           odds:
-            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Bạn tưởng người ấy đã biết chỗ ghi tên. Họ đứng nhầm hàng hết buổi."
+          text: "Bạn đinh ninh họ đã biết chỗ ghi tên, thành ra họ đứng nhầm hàng suốt buổi."
           effects: { wealth: -3, happiness: -3 }
     - id: step_back
-      label: "Nhờ một người đã đến trước đi cùng"
+      label: "Nhờ người đến trước đi cùng"
       outcomes:
         - weight: 1
-          text: "Người mới tìm được phòng và còn có người đợi cùng."
+          text: "Người mới tìm đúng phòng, lại có người ngồi trò chuyện đỡ bỡ ngỡ."
           effects: { relations: 2, happiness: 1 }
           skills: { scholarship: 1 }
 
 # Practice
 - id: path_healer_2_listening
   status: draft
-  title: "Một triệu chứng khó kể"
-  text: "Một người tới khám nhiều lần mà mỗi lần lại kể một chuyện khác nhau."
+  title: "Triệu chứng khó kể"
+  text: "Một người tới khám nhiều bận, nhưng lần nào cũng kể một đầu một nẻo."
   pursuits: [healer]
   when: "skills.craft >= 14 && skills.craft < 49"
   scene: [desk, clear]
@@ -173,27 +173,27 @@
       label: "Để họ kể hết theo cách của mình"
       outcomes:
         - weight: 4
-          text: "Người chữa cùng bạn hiểu thêm điều những lần trước đã bỏ qua."
+          text: "Kiên nhẫn nghe hết, bạn và thầy thuốc mới nhận ra chi tiết bị bỏ sót lâu nay."
           effects: { relations: 3, happiness: 2 }
           skills: { craft: 2 }
           odds:
-            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Bạn hỏi trùng chuyện cũ khiến người ấy không muốn nói tiếp."
+          text: "Bạn hỏi lại chuyện cũ khiến người ấy cụt hứng, không muốn nói thêm."
           effects: { wealth: -4, happiness: -4 }
     - id: step_back
       label: "Hẹn lại lúc người ấy muốn nói"
       outcomes:
         - weight: 1
-          text: "Người ấy mang theo một người quen để đỡ ngại."
+          text: "Lần sau người ấy dẫn thêm người thân đi cùng cho đỡ ngại."
           effects: { relations: 1, happiness: 1 }
           skills: { scholarship: 1 }
 
 - id: path_healer_2_paid_first
   status: draft
   title: "Người xin lên đầu hàng"
-  text: "Một người có tiền muốn được gặp người chữa trước rồi mới tính chuyện giúp nơi khám sửa mái."
+  text: "Một nhà giàu muốn được khám trước, hứa xong việc sẽ giúp tiền sửa lại mái phòng khám."
   pursuits: [healer]
   when: "skills.craft >= 14 && skills.craft < 49"
   scene: [desk, day]
@@ -204,27 +204,27 @@
       label: "Chấp nhận đổi lượt"
       outcomes:
         - weight: 5
-          text: "Mái được sửa. Những người phải chờ thêm đều nhớ vì sao."
+          text: "Mái nhà được lợp lại, nhưng những người phải chờ thêm đều nhớ mãi chuyện hôm ấy."
           effects: { wealth: 5, relations: -3 }
           skills: { craft: 3 }
           odds:
-            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Người ấy đi trước mà không nhắc lại lời hứa."
+          text: "Khám xong, người ấy phủi áo đi thẳng, chẳng đả động gì tới lời hứa."
           effects: { wealth: -4, relations: -4 }
     - id: step_back
-      label: "Giữ lượt theo tình trạng từng người"
+      label: "Giữ lượt theo bệnh nặng nhẹ"
       outcomes:
         - weight: 1
-          text: "Một người không có tiền vẫn được gọi vào kịp lúc."
+          text: "Một người nghèo bệnh nặng vẫn được gọi vào kịp lúc."
           effects: { relations: 3 }
           skills: { scholarship: 2 }
 
 - id: path_healer_2_promise_of_cure
   status: draft
   title: "Lời hứa quá chắc"
-  text: "Người bỏ tiền giúp nơi khám muốn bạn hứa với mọi người rằng ai vào cũng khỏi."
+  text: "Nhà tài trợ muốn bạn cam đoan với bà con rằng hễ bước vào đây là khỏi bệnh."
   pursuits: [healer]
   when: "skills.craft >= 14 && skills.craft < 49"
   scene: [desk, rain]
@@ -232,30 +232,30 @@
   once: true
   choices:
     - id: pursue
-      label: "Nói rõ phần mình có thể làm"
+      label: "Nói rõ phần mình làm được"
       outcomes:
         - weight: 4
-          text: "Người tới hiểu mình có thể trông đợi gì và vẫn quay lại."
+          text: "Người bệnh hiểu rõ thực hư, vẫn tin cậy quay lại."
           effects: { relations: 3, happiness: 2 }
           skills: { craft: 2 }
           odds:
-            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Người bỏ tiền phật ý, thôi góp cho buổi khám sau."
+          text: "Nhà tài trợ phật ý, cắt luôn khoản góp cho buổi khám sau."
           effects: { wealth: -4, happiness: -4 }
     - id: step_back
       label: "Chỉ nhắc ngày và giờ khám"
       outcomes:
         - weight: 1
-          text: "Người đến hỏi trực tiếp về điều họ lo."
+          text: "Người đến khám chủ động hỏi thẳng về điều họ đang lo."
           effects: { relations: 3, happiness: 1 }
           skills: { scholarship: 1 }
 
 - id: path_healer_2_referral
   status: draft
-  title: "Việc ngoài tầm tay"
-  text: "Một người ốm chờ bạn quyết định có nên tìm thêm ý kiến từ nơi khác không."
+  title: "Ca bệnh ngoài tầm tay"
+  text: "Một người bệnh nặng chờ bạn quyết xem có nên chuyển sang nơi khác chữa tiếp không."
   pursuits: [healer]
   when: "skills.craft >= 14 && skills.craft < 49"
   scene: [desk, clear]
@@ -263,23 +263,23 @@
   once: true
   choices:
     - id: pursue
-      label: "Thừa nhận cần người khác giúp"
+      label: "Thừa nhận cần nơi khác giúp"
       outcomes:
         - weight: 5
-          text: "Người ấy được nhận ở một nơi có thể lo tiếp."
+          text: "Người ấy được chuyển kịp sang nơi có đủ phương tiện lo tiếp."
           effects: { relations: 4, happiness: 2 }
           skills: { craft: 3 }
           odds:
-            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Chỗ mới không còn giường. Hai người phải hẹn lại."
+          text: "Nơi mới hết giường, hai người đành ngậm ngùi hẹn lại."
           effects: { relations: -4 }
     - id: step_back
       label: "Nhờ đồng nghiệp hỏi trước"
       outcomes:
         - weight: 1
-          text: "Người ấy biết chỗ nào có thể tiếp mình hôm sau."
+          text: "Người bệnh biết chắc chỗ nào nhận mình ngay hôm sau."
           effects: { relations: 1, happiness: 2 }
           skills: { scholarship: 2 }
 
@@ -288,7 +288,7 @@
   sensitive: true
   brief: uk/1945-1975
   title: "Trời tối từ giữa ngày"
-  text: "Khói mù phủ kín đường phố. Trong phòng chờ, mấy người lớn tuổi ngồi thở khó nhọc."
+  text: "Khói mù đặc quánh phủ kín đường phố. Trong phòng chờ, mấy cụ già ngồi thở dốc khó nhọc."
   pursuits: [healer]
   when: "skills.craft >= 14 && skills.craft < 49 && (year == 1952)"
   scene: [desk, fog]
@@ -296,31 +296,31 @@
   once: true
   choices:
     - id: pursue
-      label: "Thu xếp cho người khó thở được khám trước"
+      label: "Đưa người khó thở vào khám trước"
       outcomes:
         - weight: 4
           text: "Những người yếu nhất được gọi vào kịp lúc."
           effects: { relations: 3, happiness: 2 }
           skills: { craft: 2 }
           odds:
-            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Có người bực vì đổi lượt, khiến cả phòng chờ thêm."
+          text: "Có người nổi nóng vì bị đổi lượt, khiến cả phòng chờ thêm căng thẳng."
           effects: { wealth: -4, happiness: -4 }
     - id: step_back
-      label: "Nhờ người trông cửa tìm thêm người giúp"
+      label: "Nhờ người giữ cửa tìm thêm người phụ"
       outcomes:
         - weight: 1
-          text: "Một phòng bên cạnh mở cửa cho người đang đợi."
+          text: "Một gian bên cạnh được mở thêm cho người đang đợi."
           effects: { relations: 2, happiness: 1 }
           skills: { scholarship: 1 }
 
 # Responsibility
 - id: path_healer_3_teacher
   status: draft
-  title: "Một người muốn học việc"
-  text: "Người đến phụ hỏi bạn có thể chỉ cho họ cách nói chuyện với những người sợ đi khám không."
+  title: "Người muốn học việc"
+  text: "Người mới đến phụ hỏi bạn cách trò chuyện với những bệnh nhân hay sợ hãi."
   pursuits: [healer]
   when: "skills.craft >= 30 && skills.craft < 75"
   scene: [desk, rain]
@@ -331,29 +331,29 @@
       label: "Giao người ấy phụ buổi tiếp đầu"
       outcomes:
         - weight: 4
-          text: "Người phụ biết khi nào nên để người đến tự kể."
+          text: "Người phụ biết lúc nào nên im lặng để người bệnh tự kể."
           effects: { relations: 4, power: 2, happiness: 2 }
           skills: { craft: 2 }
           figures:
             - { role: patron, attachment: 35, loyalty: 68 }
           odds:
-            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Bạn giao quá nhiều việc. Người phụ quên báo một lượt hẹn."
+          text: "Bạn giao quá nhiều việc, người phụ quên khuấy mất một lượt hẹn."
           effects: { wealth: -5, power: -2, happiness: -5 }
     - id: step_back
       label: "Cho người ấy ngồi nghe cùng"
       outcomes:
         - weight: 1
-          text: "Người phụ nghe được những câu hỏi quan trọng nhất."
+          text: "Ngồi nghe vài buổi, người phụ nắm được những câu hỏi cốt lõi nhất."
           effects: { relations: 1, happiness: 1 }
           skills: { scholarship: 1 }
 
 - id: path_healer_3_mistake
   status: draft
   title: "Dòng ghi nhầm tên"
-  text: "Bạn phát hiện sổ có hai tên giống nhau. Một người đã phải quay lại hỏi vì sao mình bị gọi nhầm."
+  text: "Bạn phát hiện sổ có hai người trùng tên, một người vừa quay lại thắc mắc vì bị gọi nhầm."
   pursuits: [healer]
   when: "skills.craft >= 30 && skills.craft < 75"
   scene: [desk, clear]
@@ -364,27 +364,27 @@
       label: "Nhận sai và sửa sổ"
       outcomes:
         - weight: 5
-          text: "Hai người biết đúng lịch của mình. Đồng nghiệp theo cách ghi mới của bạn."
+          text: "Hai người biết rõ lịch của mình, đồng nghiệp cũng theo cách ghi mới của bạn."
           effects: { relations: 5, power: 3, happiness: 2 }
           skills: { craft: 3 }
           odds:
-            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Còn một lịch đã được chép sang sổ khác. Bạn phải đi tìm người liên quan."
+          text: "Một lịch hẹn đã chép sang sổ khác, bạn phải chạy đi tìm từng người."
           effects: { power: -2, relations: -5 }
     - id: step_back
       label: "Nhờ người cùng ghi kiểm lại"
       outcomes:
         - weight: 1
-          text: "Hai người đối chiếu được hết những lần trùng tên."
+          text: "Hai người ngồi rà lại sổ, gỡ hết những chỗ trùng tên."
           effects: { relations: 2, happiness: 2 }
           skills: { scholarship: 2 }
 
 - id: path_healer_3_sponsor
   status: draft
   title: "Tên trên bảng tiếp nhận"
-  text: "Người giúp tiền muốn dùng họ của mình làm điều kiện để được ưu tiên ở nơi khám."
+  text: "Người góp tiền muốn lấy tên họ làm điều kiện để được ưu tiên mỗi khi tới phòng khám."
   pursuits: [healer]
   when: "skills.craft >= 30 && skills.craft < 75"
   scene: [desk, day]
@@ -395,29 +395,29 @@
       label: "Nhận tiền với điều kiện ấy"
       outcomes:
         - weight: 4
-          text: "Nơi khám có thêm giường, nhưng người chờ bắt đầu hỏi vì sao có hai thứ tự."
+          text: "Phòng khám có thêm giường, nhưng người chờ bắt đầu xì xào vì có hai thứ tự."
           effects: { wealth: 7, relations: -3, power: 4 }
           skills: { craft: 2 }
           figures:
             - { role: patron, attachment: 35, loyalty: 68 }
           odds:
-            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Người góp tiền còn muốn tự chọn ai được khám."
+          text: "Người góp tiền được thể còn muốn tự chọn ai được vào khám."
           effects: { wealth: -5, power: -2, happiness: -5 }
     - id: step_back
-      label: "Xin người ấy góp theo cách chung"
+      label: "Xin họ góp theo cách chung"
       outcomes:
         - weight: 1
-          text: "Họ chỉ đồng ý cho mượn đồ, nhưng thứ tự vẫn giữ được."
+          text: "Họ chỉ cho mượn ít đồ đạc, nhưng thứ tự khám vẫn giữ công bằng."
           effects: { relations: 3 }
           skills: { scholarship: 1 }
 
 - id: path_healer_3_private_story
   status: draft
-  title: "Chuyện nhà trong sổ khám"
-  text: "Người quen nhờ bạn chép cho họ câu chuyện riêng mà một người đi khám đã kể với bạn."
+  title: "Chuyện riêng trong sổ khám"
+  text: "Một người quen gặng hỏi, nhờ bạn chép lại chuyện riêng mà một bệnh nhân từng tâm sự."
   pursuits: [healer]
   when: "skills.craft >= 30 && skills.craft < 75"
   scene: [desk, rain]
@@ -425,30 +425,30 @@
   once: true
   choices:
     - id: pursue
-      label: "Chỉ chia sẻ phần người ấy đồng ý"
+      label: "Chỉ nói phần người ấy đồng ý"
       outcomes:
         - weight: 5
-          text: "Người đi khám giữ được lòng tin và đồng ý để người khác biết phần cần thiết."
+          text: "Người bệnh giữ được lòng tin, đồng ý để người khác biết phần thật sự cần."
           effects: { relations: 5, power: 2, happiness: 2 }
           skills: { craft: 3 }
           odds:
-            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Người hỏi đòi xem hết, khiến việc xin giúp phải dừng lại."
+          text: "Người hỏi nằng nặc đòi xem hết, khiến việc nhờ giúp đành gác lại."
           effects: { power: -2, relations: -5 }
     - id: step_back
-      label: "Từ chối đưa bất kỳ lời nào"
+      label: "Từ chối tiết lộ bất kỳ lời nào"
       outcomes:
         - weight: 1
-          text: "Người đi khám được yên tâm kể chuyện lần sau."
+          text: "Người bệnh yên tâm, lần sau tới vẫn mở lòng kể chuyện."
           effects: { relations: 1, happiness: 2 }
           skills: { scholarship: 2 }
 
 - id: path_healer_3_followup
   status: draft
-  title: "Cuộc hẹn bị lỡ nhiều lần"
-  text: "Một người đã bỏ mấy buổi hẹn. Người phụ nghĩ cứ gạch tên khỏi sổ cho rộng chỗ."
+  title: "Cuộc hẹn lỡ nhiều lần"
+  text: "Một người bỏ liền mấy buổi hẹn. Người phụ việc muốn gạch tên khỏi sổ cho rộng chỗ."
   pursuits: [healer]
   when: "skills.craft >= 30 && skills.craft < 75"
   scene: [desk, clear]
@@ -459,20 +459,20 @@
       label: "Hỏi xem người ấy vướng gì"
       outcomes:
         - weight: 4
-          text: "Bạn biết giờ hẹn trùng giờ làm và tìm được một buổi khác."
+          text: "Hóa ra giờ hẹn trùng đúng ca làm, bạn đổi sang một buổi khác cho họ."
           effects: { relations: 4, power: 3, happiness: 2 }
           skills: { craft: 2 }
           odds:
-            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Người ấy thấy bị làm phiền và xin đừng gọi nữa."
+          text: "Người ấy thấy phiền, dặn thẳng từ nay đừng gọi nữa."
           effects: { wealth: -5, power: -2, happiness: -5 }
     - id: step_back
       label: "Để người ấy tự đặt lại giờ"
       outcomes:
         - weight: 1
-          text: "Một thời gian sau người ấy tới vào buổi có thể nghỉ."
+          text: "Ít lâu sau người ấy thu xếp được ngày nghỉ và tự tìm tới."
           effects: { relations: 2, happiness: 1 }
           skills: { scholarship: 1 }
 
@@ -480,7 +480,7 @@
 - id: path_healer_4_too_many
   status: draft
   title: "Hàng đợi dài thêm"
-  text: "Nơi khám thiếu người mà hàng đợi dài ra. Một đồng nghiệp đề nghị cứ gặp mỗi người thật nhanh."
+  text: "Phòng khám neo người mà hàng đợi cứ dài ra. Đồng nghiệp bàn hay là khám mỗi người thật nhanh cho xong."
   pursuits: [healer]
   when: "age >= 27 && skills.craft >= 41"
   scene: [desk, day]
@@ -488,30 +488,30 @@
   once: true
   choices:
     - id: pursue
-      label: "Đổi cách chia người phụ trách"
+      label: "Đổi cách phân người phụ trách"
       outcomes:
         - weight: 4
-          text: "Người cần được khám lâu có đủ thời gian, người tới lấy giấy được về sớm."
+          text: "Người bệnh nặng có đủ thời gian khám, người tới lấy giấy được về sớm."
           effects: { relations: 5, power: 3, happiness: 2 }
           skills: { craft: 2 }
           odds:
-            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Vài người sang nhầm hàng. Cả nơi khám phải ngồi lại sau giờ."
+          text: "Vài người đứng nhầm hàng, cả phòng khám phải làm quá giờ."
           effects: { wealth: -6, power: -3, happiness: -6 }
     - id: step_back
-      label: "Giữ lại một số lượt cho ngày mai"
+      label: "Giữ lại một số lượt cho hôm sau"
       outcomes:
         - weight: 1
-          text: "Người về trước nhận được lời hẹn rõ ràng."
+          text: "Người phải về trước đều cầm trên tay lịch hẹn rõ ràng."
           effects: { relations: 1, happiness: 1 }
           skills: { scholarship: 1 }
 
 - id: path_healer_4_counterfeit
   status: draft
   title: "Giấy khen của người bán"
-  text: "Một người bán đồ chữa bệnh đưa bạn giấy in sẵn, chỉ chờ bạn ký để họ mang đi quảng cáo."
+  text: "Một người bán đồ chữa bệnh đưa tờ giấy in sẵn, chỉ chờ bạn ký tên để mang đi quảng cáo."
   pursuits: [healer]
   when: "age >= 27 && skills.craft >= 41"
   scene: [desk, rain]
@@ -522,14 +522,14 @@
       label: "Nhận tiền và ký cho họ"
       outcomes:
         - weight: 5
-          text: "Người bán trả đủ. Người từng tin bạn bắt đầu hỏi về tờ giấy."
+          text: "Người bán trả tiền sòng phẳng, nhưng khách quen bắt đầu gặng hỏi về tờ giấy."
           effects: { wealth: 9, relations: -3, power: 4 }
           skills: { craft: 3 }
           odds:
-            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Một người mua trở lại đòi bạn giải thích ngay trước mặt đồng nghiệp."
+          text: "Một người mua quay lại bắt đền, đòi bạn giải thích ngay trước mặt đồng nghiệp."
           effects: { wealth: -6, power: -3, relations: -6 }
           figures:
             - { role: enemy, attachment: 15, loyalty: 0 }
@@ -537,14 +537,14 @@
       label: "Trả giấy và từ chối"
       outcomes:
         - weight: 1
-          text: "Người bán bỏ đi. Đồng nghiệp nhờ bạn kể cho họ biết chuyện đã xảy ra."
+          text: "Người bán bỏ đi, đồng nghiệp xúm lại hỏi cho ra ngọn ngành."
           effects: { relations: 3 }
           skills: { scholarship: 2 }
 
 - id: path_healer_4_night_light
   status: draft
   title: "Đèn sáng sau giờ"
-  text: "Một nơi gần đó cần người giúp sau giờ khám. Người đi cùng bạn đã trực liền mấy buổi."
+  text: "Một trạm gần đó cần người trực đêm, trong khi đồng nghiệp của bạn đã thức liền mấy tối."
   pursuits: [healer]
   when: "age >= 27 && skills.craft >= 41"
   scene: [desk, clear]
@@ -555,27 +555,27 @@
       label: "Đứng ra xếp lại lịch"
       outcomes:
         - weight: 4
-          text: "Những người cần giúp vẫn có người gặp, và đồng nghiệp được nghỉ bù."
+          text: "Người cần giúp vẫn có thầy thuốc, đồng nghiệp cũng được nghỉ bù."
           effects: { relations: 5, power: 5, happiness: 2 }
           skills: { craft: 2 }
           odds:
-            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Một người quên lịch mới. Bạn phải ở lại thêm một đêm."
+          text: "Có người quên lịch mới, bạn phải thức trắng thêm một đêm."
           effects: { wealth: -6, power: -3, happiness: -6 }
     - id: step_back
-      label: "Xin người ở nơi khác tới giúp"
+      label: "Xin người nơi khác tới phụ"
       outcomes:
         - weight: 1
-          text: "Bạn chia được một nửa số buổi với họ."
+          text: "Bạn chia bớt được một nửa số buổi trực sang cho họ."
           effects: { relations: 3, happiness: 1 }
           skills: { scholarship: 1 }
 
 - id: path_healer_4_clean_air
   status: draft
   title: "Sân chờ đầy khói"
-  text: "Người bệnh ho mỗi khi ngồi ngoài cửa nơi xe cộ qua lại. Người giữ nhà muốn bạn để mọi thứ như cũ."
+  text: "Người bệnh ho sặc sụa mỗi khi ngồi chờ ngoài cửa sát đường xe chạy. Chủ nhà lại muốn để nguyên như cũ."
   pursuits: [healer]
   when: "age >= 27 && skills.craft >= 41"
   scene: [desk, day]
@@ -586,27 +586,27 @@
       label: "Dời chỗ đợi vào gian trống"
       outcomes:
         - weight: 5
-          text: "Nhiều người chịu ngồi chờ hết buổi tới lượt mình."
+          text: "Không khí thoáng hơn, nhiều người chịu ngồi chờ tới lượt mình."
           effects: { relations: 6, power: 3, happiness: 2 }
           skills: { craft: 3 }
           odds:
-            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Gian trong thiếu chỗ. Vài người đứng dồn ra hành lang."
+          text: "Gian trong chật quá, vài người phải đứng dồn ra tận hành lang."
           effects: { power: -3, relations: -6 }
     - id: step_back
-      label: "Xin mở gian đợi trong vài buổi"
+      label: "Xin mở gian đợi vài buổi thử"
       outcomes:
         - weight: 1
-          text: "Người giữ nhà đồng ý để khách ngồi thử rồi hỏi họ thấy có tiện không."
+          text: "Chủ nhà chịu cho khách ngồi thử rồi mới hỏi ý kiến."
           effects: { relations: 1, happiness: 2 }
           skills: { scholarship: 2 }
 
 - id: path_healer_4_hard_case
   status: draft
   title: "Chuyện chưa ai dám nhắc"
-  text: "Một người muốn biết vì sao đã đến nhiều lần mà vẫn chưa đỡ. Mỗi người gặp họ đều giải thích khác nhau."
+  text: "Một người bệnh gặng hỏi vì sao chữa mãi chưa đỡ, trong khi mỗi người khám lại nói một phách."
   pursuits: [healer]
   when: "age >= 27 && skills.craft >= 41"
   scene: [desk, rain]
@@ -614,31 +614,31 @@
   once: true
   choices:
     - id: pursue
-      label: "Mời những người từng gặp họ cùng nói chuyện"
+      label: "Mời những người từng khám họp lại"
       outcomes:
         - weight: 4
-          text: "Người ấy nghe được lý do từng quyết định và đồng ý gặp lại."
+          text: "Nghe rõ đầu đuôi từng lần chữa, người bệnh nguôi giận và hẹn quay lại."
           effects: { relations: 5, power: 4, happiness: 2 }
           skills: { craft: 2 }
           odds:
-            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Nhóm không thống nhất. Người ấy giận vì lại phải chờ."
+          text: "Cả nhóm bàn mãi chẳng ngã ngũ, người bệnh bực bội vì lại phải chờ."
           effects: { wealth: -6, power: -3, happiness: -6 }
     - id: step_back
-      label: "Xin một người khác xem lại"
+      label: "Nhờ một người khác xem lại"
       outcomes:
         - weight: 1
-          text: "Người đi khám có thêm một ý kiến để bàn cùng gia đình."
+          text: "Người bệnh có thêm một ý kiến rõ ràng để bàn với gia đình."
           effects: { relations: 2, happiness: 1 }
           skills: { scholarship: 1 }
 
 # Peak
 - id: path_healer_5_head
   status: draft
-  title: "Chiếc bàn của người phụ trách"
-  text: "Người đứng đầu nơi khám sắp nghỉ. Những người làm lâu năm đề nghị bạn nhận trách nhiệm."
+  title: "Bàn của người đứng đầu"
+  text: "Người đứng đầu phòng khám sắp nghỉ. Anh em làm lâu năm đồng lòng đề nghị bạn gánh vác."
   pursuits: [healer]
   when: "age >= 35 && skills.craft >= 58"
   scene: [desk, clear]
@@ -646,30 +646,30 @@
   once: true
   choices:
     - id: pursue
-      label: "Đứng ra phụ trách nơi khám"
+      label: "Nhận đứng ra phụ trách"
       outcomes:
         - weight: 4
-          text: "Cả nhóm giao bạn quyền xếp lịch và quyết định nơi nào cần được giúp trước."
+          text: "Cả nhóm giao bạn quyền xếp lịch và định nơi nào cần ưu tiên trước."
           effects: { relations: 6, power: 4, happiness: 2 }
           skills: { craft: 2 }
           odds:
-            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Một số người không đồng ý với lịch mới và xin hoãn việc giao trách nhiệm."
+          text: "Vài người phản đối lịch mới, xin hoãn việc bàn giao."
           effects: { wealth: -7, power: -4, happiness: -7 }
     - id: step_back
-      label: "Đề nghị chọn một nhóm phụ trách"
+      label: "Đề nghị lập nhóm cùng lo"
       outcomes:
         - weight: 1
-          text: "Mọi người chia nhau giữ các buổi khám khó sắp nhất."
+          text: "Mọi người chia nhau giữ những buổi khám khó sắp lịch nhất."
           effects: { relations: 1, happiness: 1 }
           skills: { scholarship: 1 }
 
 - id: path_healer_5_new_room
   status: draft
-  title: "Phòng khám ở nơi ít người qua"
-  text: "Một xóm xa có gian nhà bỏ trống. Họ muốn bạn giúp mở nơi để người ốm có thể tới gặp người chữa."
+  title: "Phòng khám xóm xa"
+  text: "Một xóm vắng có gian nhà bỏ trống, bà con nhờ bạn mở giúp chỗ khám cho người ốm."
   pursuits: [healer]
   when: "age >= 35 && skills.craft >= 58"
   scene: [desk, day]
@@ -680,28 +680,28 @@
       label: "Nhận lo việc mở cửa"
       outcomes:
         - weight: 5
-          text: "Phòng khám đi vào hoạt động, và các nơi quanh vùng để bạn điều phối lịch chung."
+          text: "Phòng khám mở cửa đều đặn, các nơi quanh vùng cũng để bạn điều phối lịch chung."
           effects: { relations: 7, power: 5, happiness: 2 }
           skills: { craft: 3 }
           deeds: [charity]
           odds:
-            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Không đủ người trực. Bạn phải hẹn mở lại vào tháng sau."
+          text: "Không đủ người trực, bạn đành khất lại sang tháng sau."
           effects: { power: -4, relations: -7 }
     - id: step_back
       label: "Thử một buổi mỗi tuần"
       outcomes:
         - weight: 1
-          text: "Những người khó đi xa vẫn có ngày cố định để chờ."
+          text: "Người ngại đi xa vẫn có một ngày cố định để trông chờ."
           effects: { relations: 2, happiness: 2 }
           skills: { scholarship: 2 }
 
 - id: path_healer_5_learning_circle
   status: draft
-  title: "Buổi họp về những người từng bỏ về"
-  text: "Đồng nghiệp muốn nhờ bạn tìm hiểu vì sao nhiều người tới rồi bỏ đi trước khi gặp ai."
+  title: "Chuyện người bỏ về"
+  text: "Đồng nghiệp nhờ bạn tìm hiểu vì sao lắm người tới cửa rồi lại bỏ về trước khi gặp ai."
   pursuits: [healer]
   when: "age >= 35 && skills.craft >= 58"
   scene: [desk, rain]
@@ -709,30 +709,30 @@
   once: true
   choices:
     - id: pursue
-      label: "Chủ trì buổi nghe người đi khám"
+      label: "Mở buổi nghe người bệnh góp ý"
       outcomes:
         - weight: 4
-          text: "Nhóm theo cách tiếp nhận do bạn cùng người đi khám thống nhất."
+          text: "Cả nhóm thống nhất theo cách tiếp nhận mới do bạn và người bệnh cùng đặt ra."
           effects: { relations: 6, power: 6, happiness: 2 }
           skills: { craft: 2 }
           odds:
-            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Một số người làm lâu năm phản đối vì họ thấy mình bị trách."
+          text: "Mấy người làm lâu năm phật lòng, cho rằng bạn đang trách móc họ."
           effects: { wealth: -7, power: -4, happiness: -7 }
     - id: step_back
-      label: "Xin người từng bỏ về góp ý riêng"
+      label: "Hỏi riêng người từng bỏ về"
       outcomes:
         - weight: 1
-          text: "Bạn nghe được những lý do trước đó chưa ai nói."
+          text: "Bạn nghe được những uẩn khúc trước nay chưa ai dám nói."
           effects: { relations: 3, happiness: 1 }
           skills: { scholarship: 1 }
 
 - id: path_healer_5_fund
   status: draft
-  title: "Khoản tiền dùng trong cả năm"
-  text: "Người giữ quỹ muốn một người quyết nơi nào nhận tiền cho năm tới. Họ mang sổ tới hỏi bạn."
+  title: "Khoản tiền cả năm"
+  text: "Người giữ quỹ mang sổ tới hỏi bạn, muốn nhờ quyết xem năm tới nơi nào được nhận tiền."
   pursuits: [healer]
   when: "age >= 35 && skills.craft >= 58"
   scene: [desk, clear]
@@ -740,30 +740,30 @@
   once: true
   choices:
     - id: pursue
-      label: "Nhận quản quỹ và công bố từng khoản"
+      label: "Nhận giữ quỹ, công khai từng khoản"
       outcomes:
         - weight: 5
-          text: "Các nơi để bạn định khoản chi theo số người họ đón được."
+          text: "Các nơi đồng ý để bạn chia tiền theo số người bệnh họ đón được."
           effects: { relations: 7, power: 4, happiness: 2 }
           skills: { craft: 3 }
           odds:
-            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Một nơi dọa rút khỏi thỏa thuận vì tiền về ít hơn năm trước."
+          text: "Một nơi dọa rút lui vì tiền chia về ít hơn năm ngoái."
           effects: { power: -4, relations: -7 }
     - id: step_back
-      label: "Xin từng nơi tự đề nghị khoản cần"
+      label: "Để từng nơi tự kê khoản cần"
       outcomes:
         - weight: 1
-          text: "Các khoản chi có người đứng tên giải thích trước khi duyệt."
+          text: "Khoản chi nào cũng có người đứng tên giải thích rõ ràng trước khi duyệt."
           effects: { relations: 1, happiness: 2 }
           skills: { scholarship: 2 }
 
 - id: path_healer_5_legacy
   status: draft
-  title: "Người nhận lại chùm chìa khóa"
-  text: "Người từng theo bạn từ buổi đầu giờ đủ sức phụ trách. Một người bỏ tiền muốn nơi khám tiếp tục chỉ nghe bạn."
+  title: "Người nhận chùm chìa khóa"
+  text: "Người theo bạn từ buổi đầu nay đã đủ sức gánh vác, nhưng một nhà tài trợ muốn phòng khám chỉ nghe lời bạn."
   pursuits: [healer]
   when: "age >= 35 && skills.craft >= 58"
   scene: [desk, day]
@@ -771,22 +771,22 @@
   once: true
   choices:
     - id: pursue
-      label: "Giao việc trước toàn nhóm"
+      label: "Bàn giao trước toàn nhóm"
       outcomes:
         - weight: 4
-          text: "Người kế nhiệm nhận việc, còn cả nhóm đề nghị bạn ở lại làm người cố vấn."
+          text: "Người kế nhiệm nhận việc êm thấm, cả nhóm vẫn mời bạn ở lại cố vấn."
           effects: { relations: 6, power: 5, happiness: 2 }
           skills: { craft: 2 }
           odds:
-            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã nhiều năm lo việc ở nơi khám bệnh" }
+            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã quen nếp việc ở phòng khám" }
         - weight: 2
           bad: true
-          text: "Người góp tiền rút lời hứa, khiến việc bàn giao phải dời lại."
+          text: "Nhà tài trợ rút lời hứa, khiến việc bàn giao phải dời lại."
           effects: { wealth: -7, power: -4, happiness: -7 }
     - id: step_back
       label: "Để nhóm tự chọn người nhận"
       outcomes:
         - weight: 1
-          text: "Bạn trả chùm chìa khóa về chỗ cũ và nghe mọi người bàn."
+          text: "Bạn đặt chùm chìa khóa về chỗ cũ, lặng lẽ nghe mọi người bàn bạc."
           effects: { relations: 2, happiness: 1 }
           skills: { scholarship: 1 }
