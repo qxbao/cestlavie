@@ -58,7 +58,7 @@
   choices: *trade_venture_choices
 
 - id: trade_venture_modern
-  status: draft
+  status: checked
   title: Mở rộng sang thị trường mới
   text: Thị trường mới mở ra với những mối nhập hàng và kênh bán trước đây chưa từng có.
   when: year >= 1980 && age >= 16 && age <= 70
@@ -67,7 +67,7 @@
   choices: *trade_venture_choices
 
 - id: trade_state_economy
-  status: draft
+  status: checked
   title: Chợ và chỉ tiêu
   text: Nhà nước quản chặt việc mua bán, buôn tự do chẳng khác nào đi trên dây.
   when: age >= 18 && age <= 65 && ((territory == "russia" && year >= 1930 && year < 1990) || (territory == "china" && year >= 1955 && year < 1985) || (territory startsWith "vietnam" && year >= 1955 && year < 1990))
@@ -102,7 +102,7 @@
           deeds: [trade]
 
 - id: trade_slump
-  status: draft
+  status: checked
   title: Cơn suy thoái
   text: Giá cả lao dốc, sức mua đóng băng, cửa hàng vắng tanh.
   when: age >= 20 && age <= 70 && ((year >= 1929 && year <= 1935) || (year >= 2008 && year <= 2010) || (year >= 2020 && year <= 2021))
@@ -136,7 +136,7 @@
           effects: { wealth: -4, happiness: -2 }
 
 - id: trade_partner
-  status: draft
+  status: checked
   title: Người cộng sự
   text: Có người ngỏ ý góp chung vốn, lời ăn lỗ chịu để mở rộng làm ăn.
   when: age >= 22 && wealth >= 10
@@ -165,7 +165,7 @@
           effects: { wealth: 2 }
 
 - id: trade_guild
-  status: draft
+  status: checked
   title: Hội buôn và thuế má
   text: Hội buôn mời bạn đứng tên, cùng lúc người thu thuế cũng tìm tới cửa.
   when: age >= 28 && wealth >= 20
@@ -199,7 +199,7 @@
             - { when: "gdp >= 10", mult: 1.5, why: cơ quan thuế làm việc chặt chẽ }
 
 - id: trade_heir
-  status: draft
+  status: checked
   title: Truyền nghiệp
   text: Bạn tính chuyện giao lại cơ nghiệp cho người kế cận.
   when: age >= 50

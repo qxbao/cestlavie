@@ -55,7 +55,7 @@
           effects: { happiness: 1 }
 
 - id: con_impersonate_mid
-  status: draft
+  status: checked
   title: Áo cán bộ, giấy tờ giả
   text: Chỉ cần bộ giấy tờ giả với chiếc áo đúng kiểu, bạn đã có thể đường hoàng vào vai cán bộ hay sĩ quan.
   when: year >= 1920 && year < 1980 && age >= 16
@@ -73,7 +73,7 @@
   choices: *con_impersonate_choices
 
 - id: con_impersonate_late
-  status: draft
+  status: checked
   title: Vỏ bọc thời mới
   text: Bạn gọt giũa một thân phận mới, từ giấy tờ, địa chỉ đến giọng điệu đều khớp với thời cuộc.
   when: year >= 1980 && year < 1995 && age >= 16
@@ -82,7 +82,7 @@
   choices: *con_impersonate_choices
 
 - id: con_stock_scheme
-  status: draft
+  status: checked
   title: Quỹ đầu tư lãi khủng
   text: Bạn mở quỹ đầu tư, hứa hẹn lãi suất vượt trội; tiền bạc và người góp vốn lập tức đổ về.
   when: age >= 20 && ((year >= 1870 && (territory == "uk" || territory == "usa")) || (year >= 1910 && year < 1950 && (territory == "china" || territory == "india" || territory == "russia")) || (year >= 1990 && !(territory startsWith "vietnam")) || (year >= 1995 && territory startsWith "vietnam"))
@@ -138,7 +138,7 @@
   choices: *con_scheme_choices
 
 - id: con_land_scheme
-  status: draft
+  status: checked
   title: Bán đất trên giấy
   text: Trong tay bạn là tờ giấy chủ quyền đẹp như mơ cho mảnh đất vô chủ; khách mua đang đứng xếp hàng.
   when: age >= 20 && ((year < 1870 && (territory == "uk" || territory == "usa")) || (year < 1910 && (territory == "china" || territory == "india" || territory == "russia")) || (year >= 1950 && year < 1990 && (territory == "china" || territory == "india" || territory == "russia")))
@@ -147,7 +147,7 @@
   choices: *con_scheme_choices
 
 - id: con_new_identity
-  status: draft
+  status: checked
   title: Đổi tên đổi họ
   text: Quá khứ bắt đầu bám gót; đúng lúc ấy có kẻ gạ bán cho bạn một thân phận mới.
   when: age >= 20 && heat >= 25
@@ -189,7 +189,7 @@
           then: arrest
 
 - id: con_mark
-  status: draft
+  status: checked
   title: Nạn nhân sinh nghi
   text: Một con mồi bạn từng dụ vào tròng bắt đầu gặng hỏi những câu khó đỡ.
   when: age >= 18 && heat >= 10
@@ -225,7 +225,7 @@
           effects: { wealth: -6, heat: -12 }
 
 - id: con_partner
-  status: draft
+  status: checked
   title: Đồng bọn đòi chia phần
   text: Kẻ chung hội chung thuyền đòi chia đôi phần lợi, dù chính bạn là người bày ra cả ván cờ.
   when: age >= 20 && alive.accomplice >= 1
@@ -255,7 +255,7 @@
           then: arrest
 
 - id: con_grand_score
-  status: draft
+  status: checked
   title: Mối làm ăn đời người
   text: "Con mồi béo bở nhất đời đang ở ngay trước mắt: một là lên hương, hai là thân bại danh liệt."
   when: age >= 30 && age <= 65

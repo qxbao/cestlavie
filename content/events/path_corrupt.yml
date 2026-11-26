@@ -8,7 +8,7 @@
 # Being caught leads to the `arrest` card (paths_shared.yml): bribe, flee, inform or stand trial.
 
 - id: corrupt_petty_early
-  status: draft
+  status: checked
   title: Tiền trà nước
   text: Dân đen tìm đến cửa quan, ai cũng ngầm hiểu không "lót tay" thì giấy tờ còn nằm im.
   when: year < 1920 && age >= 18 && power < 25
@@ -73,7 +73,7 @@
   choices: *corrupt_petty_choices
 
 - id: corrupt_embezzle
-  status: draft
+  status: checked
   title: Sổ sách kho quỹ
   text: Một món tiền công chảy qua tay bạn; cuốn sổ thu chi chỉ dăm ba người được phép ngó tới.
   when: year < 1980 && age >= 22 && power >= 15
@@ -122,7 +122,7 @@
           effects: { power: 2, renown: 2 }
 
 - id: corrupt_embezzle_modern
-  status: draft
+  status: checked
   title: Quỹ dự án
   text: Khoản ngân sách lớn chảy qua tay bạn; mấy tập báo cáo giải ngân chẳng mấy ai buồn đọc kỹ.
   when: year >= 1980 && age >= 22 && power >= 15
@@ -131,7 +131,7 @@
   choices: *corrupt_embezzle_choices
 
 - id: corrupt_patron
-  status: draft
+  status: checked
   title: Chạy chức
   text: Chiếc ghế béo bở đang bỏ trống, giới thạo tin đều ngầm hiểu nó đã có giá.
   when: age >= 25 && power >= 10 && wealth >= 10
@@ -176,7 +176,7 @@
           effects: { power: 2, wealth: 1 }
 
 - id: corrupt_inspection
-  status: draft
+  status: checked
   title: Đoàn thanh tra
   text: Đoàn thanh tra bất ngờ ập xuống, bắt đầu lật tung từng trang sổ sách.
   when: age >= 25 && heat >= 20
@@ -227,7 +227,7 @@
           then: arrest
 
 - id: corrupt_tender
-  status: draft
+  status: checked
   title: Hợp đồng lớn
   text: Dự án lớn chuẩn bị chia thầu; các nhà thầu thi nhau tìm đường lót tay cho bạn.
   when: age >= 30 && power >= 35
@@ -262,7 +262,7 @@
           effects: { power: -2, relations: -2 }
 
 - id: corrupt_fall
-  status: draft
+  status: checked
   title: Ngọn gió đổi chiều
   text: Thời thế xoay vần, những người từng che chắn cho bạn lần lượt ngã ngựa.
   when: age >= 35 && power >= 30 && heat >= 15
@@ -293,7 +293,7 @@
           then: arrest
 
 - id: corrupt_grand_scheme
-  status: draft
+  status: checked
   title: Canh bạc quyền lực
   text: "Thời cơ ngàn năm có một: một nước cờ đủ sức đưa bạn lên đỉnh quyền lực, hoặc xô thẳng xuống vực sâu."
   when: age >= 32 && age <= 65 && power >= 25
