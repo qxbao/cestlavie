@@ -14,7 +14,7 @@ roles:
     ranks:
       - id: resident
         name: Cư dân khu vườn
-        text: Bạn bước đi trên cỏ mát và uống nước từ suối chảy. Những gương mặt quen thuộc đang ngồi dưới bóng cây, và họ gọi tên bạn.
+        text: Bạn bước đi trên cỏ mát và uống nước từ suối chảy. Những gương mặt quen thuộc ngồi dưới bóng cây, cất tiếng gọi tên bạn.
         travel: [own, cosmology]
         growth: { iman: 1 }
         promote: year >= 8 && soul.iman >= 55 && soul.spirit >= 35
@@ -27,7 +27,7 @@ roles:
         demote: soul.spirit < 25
       - id: guide
         name: Người dẫn đường
-        text: Bạn dẫn những linh hồn mới đến dạo dọc các lối vườn, kể cho họ nghe những điều mình học được từ kiếp trước và từ chốn này.
+        text: Bạn dẫn những linh hồn mới đến dạo dọc lối vườn, kể cho họ nghe chuyện kiếp trước lẫn chuyện chốn này.
         travel: [own, cosmology, mortal]
         pursuits:
           - { id: "reign_welcome", name: "Đón các linh hồn mới", growth: { iman: 1, spirit: 1 } }
@@ -104,11 +104,11 @@ roles:
             sensitive: true
             brief: india/1900-1945
             scene: [day, desk]
-            title: Một tấm bảng dùng chung
+            title: Tấm bảng dùng chung
             text: Rokeya Sakhawat Hossain kể về ngôi trường nữ sinh bà mở ở Calcutta. Trên tấm bảng nhỏ, bà viết một chữ rồi mời bạn tìm người đọc cùng.
             choices:
-              - { id: read_aloud, label: Đọc chữ để người gần đó nghe, text: Một người ở mép hiên đọc lại theo bạn. Bạn xê dịch tấm bảng để cả hai cùng nhìn rõ., effects: { iman: 1 }, next: hear_the_lesson }
-              - { id: turn_the_slate, label: Xoay bảng về phía người mới đến, text: Người mới đến tự đọc từng nét. Bạn đợi đến khi họ đọc xong mới nhận lại tấm bảng., effects: { spirit: 1 }, next: hear_the_lesson }
+              - { id: read_aloud, label: Đọc to cho người gần đó nghe, text: Một người ở mép hiên đọc theo. Bạn nhích tấm bảng lại để cả hai cùng nhìn rõ., effects: { iman: 1 }, next: hear_the_lesson }
+              - { id: turn_the_slate, label: Xoay bảng về phía người mới đến, text: Người mới đến dò đọc từng nét. Bạn đợi họ đọc xong rồi mới nhận lại bảng., effects: { spirit: 1 }, next: hear_the_lesson }
           - id: hear_the_lesson
             status: draft
             sensitive: true
@@ -125,7 +125,7 @@ roles:
         text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Dưới mái hiên, hai người ghé đầu vào một trang giấy, đọc từng chữ cho nhau nghe."
         refused_text: Câu đọc vọng lại thêm một lần. Lối xuống dương gian đã khép, bạn chỉ còn nghe được mấy chữ cuối.
         choices:
-          - { id: listen_together, label: Lắng nghe đến hết trang, text: Người đọc chậm nhắc lại một chữ. Người kia đợi rồi mới lật sang trang khác., effects: { iman: 1 } }
+          - { id: listen_together, label: Lắng nghe đến hết trang, text: Người đọc chậm rãi nhắc lại một chữ. Người kia đợi xong mới lật trang., effects: { iman: 1 } }
           - { id: step_aside, label: Đứng sang bên nhường ánh sáng, text: Ánh sáng rọi tới mép trang. Một ngón tay dò tiếp đến chữ còn đọc dở., effects: { spirit: 1 } }
       - id: dawn_prayer
         status: reviewed
@@ -249,7 +249,7 @@ roles:
     ranks:
       - id: einherjar
         name: Einherjar
-        text: Bạn bước vào đại sảnh với vết thương cũ còn nguyên, và được trao một cái sừng đầy mật ong. Từ hôm nay, ngày nào bạn cũng chết và đêm nào cũng sống lại.
+        text: Bạn bước vào đại sảnh với vết thương cũ còn nguyên, tay nhận một chiếc sừng đầy mật ong. Từ hôm nay, ngày nào bạn cũng chết và đêm nào cũng sống lại.
         travel: [own, cosmology]
         growth: { glory: 1 }
         promote: year >= 12 && soul.glory >= 55 && soul.spirit >= 35
@@ -362,13 +362,13 @@ roles:
     ranks:
       - id: shade
         name: Bóng ở Hel
-        text: Bạn đi giữa sương mù của Hel, chưa có tên, chưa có chỗ ngồi. Bên bếp lửa lạnh có người nhìn bạn và không nói gì.
+        text: Bạn đi giữa sương mù Hel, chưa tên tuổi, chưa chỗ ngồi. Bên bếp lửa lạnh, có người lặng lẽ nhìn bạn.
         travel: [own, cosmology]
         growth: { rancor: 1 }
         promote: year >= 6 && soul.rancor >= 40 && soul.spirit >= 30
       - id: draugr
         name: Draugr
-        text: Bạn bám vào một gò mộ cũ và nhận nó là nhà của mình. Từ đây bạn có thể đi lại giữa gò mộ và dương gian, và người ta ban đêm tránh con đường bạn đi.
+        text: Bạn bám vào một gò mộ cũ và nhận nó là nhà của mình. Từ đây bạn có thể đi lại giữa gò mộ và dương gian; đêm xuống, người sống tránh rẽ qua lối bạn đi.
         travel: [own, cosmology, mortal]
         growth: { rancor: 1 }
         promote: year >= 20 && soul.rancor >= 60 && soul.spirit >= 30
@@ -383,7 +383,7 @@ roles:
           - { id: "reign_abide", name: "Ngồi lại trong gò mộ", abide: true }
     reign:
       text: Bạn giữ gò mộ lớn nhất ở Hel. Các draugr trẻ hơn tìm tới xin chỉ dạy, trong khi vài kẻ đang âm thầm tính chuyện hất cẳng bạn.
-      abide_text: Bạn ngồi xuống trong gò mộ của mình, mặc cho sương phủ kín. Chẳng còn gì khiến bạn nổi giận, cũng chẳng còn gì khiến bạn muốn đứng lên. Bạn đã dứt khỏi vòng tái sinh.
+      abide_text: Bạn ngồi xuống trong gò mộ, mặc cho sương phủ kín. Chẳng còn gì khiến bạn nổi giận, cũng chẳng còn gì khiến bạn muốn đứng lên. Bạn đã dứt khỏi vòng tái sinh.
       overthrow:
         when: soul.rancor < 80
         chance: 0.12
