@@ -1,0 +1,2426 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# USA history and everyday Life, grouped by fact brief.
+
+# 1850-1900
+- id: hist_us_irish_famine_arrival
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, hearth]
+  title: "Chỗ ngủ cạnh bếp"
+  text: "Một gia đình từ Ireland vừa xuống tàu, tìm đến nhà bạn xin ngủ nhờ. Họ kể sau mấy vụ khoai hỏng, ở quê chẳng còn gì để ăn. Người nhà trải thêm chăn cạnh bếp."
+  when: 'year >= 1852 && year <= 1855 && age >= 2 && age <= 5 && polity == "usa"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nép vào người nhà khi khách đặt chiếc túi còn ẩm cạnh bếp. Một người kéo ghế ra để cả nhà có chỗ ngồi ăn."
+      effects: { relations: 2 }
+
+- id: hist_us_civil_post
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [village, desk]
+  title: "Lá thư nhờ đọc hộ"
+  text: "Người đưa thư mang về một lá thư từ trại lính. Nhà bên nhờ bạn đọc hộ vì họ chỉ nhận ra tên người gửi."
+  when: 'year >= 1861 && year <= 1865 && age >= 7 && age <= 15 && polity == "usa"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc từng dòng. Đến chỗ hỏi thăm đàn gà, cả nhà bỗng nói chen vào nhau."
+      effects: { relations: 2 }
+
+- id: hist_us_proclamation_news
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, desk]
+  title: "Tờ báo gấp làm tư"
+  text: "Một người đọc lớn ngoài cửa tiệm. Từ đầu năm, lệnh giải phóng đã có hiệu lực ở những vùng nổi dậy được nêu tên."
+  when: 'year >= 1863 && year <= 1863 && age >= 8 && age <= 13 && polity == "usa"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người nhà chỉ cho bạn chỗ in tên các vùng. Bạn nhìn lại dòng đầu, nơi có ngày ban lệnh."
+      effects: { knowledge: 2 }
+
+- id: hist_us_thirteenth_news
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, clear]
+  title: "Dòng tin cuối năm"
+  text: "Tờ báo đưa tin bản tu chính án mới đã được phê chuẩn. Chế độ nô lệ bị bãi bỏ trên cả nước, trừ trường hợp dùng làm hình phạt đối với người bị kết án."
+  when: 'year >= 1865 && year <= 1866 && age >= 8 && age <= 16 && polity == "usa"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người đọc dừng lại ở dòng ngoại lệ. Một lúc lâu mới có người hỏi tờ báo giá bao nhiêu."
+      effects: { knowledge: 2 }
+
+- id: hist_us_family_notice
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, desk]
+  title: "Mấy dòng tìm người"
+  text: "Một người từng bị bán xa nhà muốn đăng tin tìm chị. Chủ báo tính tiền theo dòng, còn người ấy nhớ được cả tên cũ của đồn điền lẫn tên người mua."
+  when: 'year >= 1866 && year <= 1880 && age >= 16 && age <= 64 && polity == "usa"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Cắt bớt phần tiền công của mình"
+      outcomes:
+        - weight: 1
+          text: "Tờ báo giữ đủ cả hai cái tên. Người đăng tin gấp riêng một bản để gửi đi."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Giữ tiền công, rút ngắn mẩu tin"
+      outcomes:
+        - weight: 1
+          text: "Tin vẫn được đăng. Bạn đem tiền công về, còn tên cũ của đồn điền nằm lại trên bản nháp."
+          effects: { wealth: 3 }
+
+- id: hist_us_freed_school
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [village, desk]
+  title: "Hàng chữ trên bảng con"
+  text: "Những gia đình từng sống trong cảnh nô lệ góp sức mở một lớp học cho trẻ em trong xóm. Người dạy dùng bảng con để cả lớp tập viết tên mình."
+  when: 'year >= 1866 && year <= 1876 && age >= 8 && age <= 17 && polity == "usa"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một bạn viết đầy hai mặt bảng rồi kê lên cửa sổ cho khô. Bạn chép lại chữ đầu tiên mà người dạy vừa sửa."
+      effects: { knowledge: 2 }
+      skills: { scholarship: 1 }
+
+- id: hist_us_land_improvements
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [village, ledger]
+  title: "Mảnh đất trên bản khai"
+  text: "Người vừa tới từ miền Tây đem theo bản khai xin đất. Họ muốn nhờ bạn ghi lại những việc đã làm trên đất trước ngày phải nộp giấy."
+  when: 'year >= 1869 && year <= 1890 && age >= 18 && age <= 68 && polity == "usa"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Ghi đúng phần đã làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn để trống dòng nói về vườn cây. Người thuê bạn hẹn mùa sau bổ sung."
+          effects: { knowledge: 2 }
+          deeds: [study]
+    - id: second
+      label: "Ghi luôn phần mới dự tính"
+      outcomes:
+        - weight: 1
+          text: "Người thuê trả thêm vì bản khai đủ dòng. Bản sao có nét chữ của bạn."
+          effects: { wealth: 4, heat: 2 }
+          deeds: [fraud]
+
+- id: hist_us_allotment_map
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, desk]
+  title: "Vạch đỏ trên bản đồ"
+  text: "Một người từ vùng đất của bộ tộc mang tới xấp bản đồ chia đất. Đường mòn cả làng vẫn dùng nay đi qua ba thửa riêng."
+  when: 'year >= 1887 && year <= 1900 && age >= 15 && age <= 73 && polity == "usa"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ tờ giấy cho khỏi cuộn lại trong lúc người ấy đánh dấu lối ra giếng."
+      effects: { knowledge: 2 }
+
+- id: hist_us_rail_freight
+  status: draft
+  brief: usa/1850-1900
+  scene: [western_street, ledger]
+  title: "Chỗ cuối trong toa hàng"
+  text: "Tuyến tàu mới qua thị trấn. Cả nhà góp tiền gửi một chuyến hàng, nhưng người mua bên ga chịu trả thêm để chen vào chỗ cuối."
+  when: 'year >= 1869 && year <= 1887 && age >= 18 && age <= 70 && polity == "usa"'
+  weight: 6
+  once: true
+  choices:
+    - id: first
+      label: "Giữ chỗ cho hàng nhà"
+      outcomes:
+        - weight: 1
+          text: "Hàng đến nơi còn nguyên. Lần sau, người nhà nhờ bạn đứng tên gửi tiếp."
+          effects: { relations: 3, wealth: 2 }
+          deeds: [trade]
+    - id: second
+      label: "Nhường chỗ lấy tiền chênh"
+      outcomes:
+        - weight: 1
+          text: "Bạn cầm tiền ngay ở ga. Số hàng nhà phải nằm thêm một đêm trong kho."
+          effects: { wealth: 4, relations: -1 }
+          skills: { commerce: 1 }
+
+- id: hist_us_rail_telegram
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, desk]
+  title: "Tin từ chỗ hai đường ray gặp nhau"
+  text: "Người trực ga chép lại bức điện báo hai tuyến đường sắt đã nối ở miền Tây. Tờ giấy được ghim lên cạnh giờ tàu chạy."
+  when: 'year >= 1869 && year <= 1870 && age >= 10 && age <= 20 && polity == "usa"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng nhón chân đọc qua vai người lớn. Sáng hôm sau, tờ điện vẫn còn ở đó."
+      effects: { knowledge: 2 }
+
+- id: hist_us_rail_credit
+  status: draft
+  brief: usa/1850-1900
+  scene: [western_street, ledger]
+  title: "Món nợ của người làm đường"
+  text: "Sau vụ đổ vỡ của một hãng đường sắt, cửa hiệu thiếu tiền mặt. Một người chờ lương mang đồng hồ đến hỏi có ai chịu mua không."
+  when: 'year >= 1873 && year <= 1880 && age >= 19 && age <= 65 && polity == "usa"'
+  weight: 6
+  once: true
+  choices:
+    - id: first
+      label: "Ứng một khoản nhỏ để họ giữ đồng hồ"
+      outcomes:
+        - weight: 1
+          text: "Người ấy quay lại đúng hẹn, trả đủ cả tiền lẻ và kể đã tìm được việc khác."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Mua đứt với giá thấp"
+      outcomes:
+        - weight: 1
+          text: "Bạn bán lại chiếc đồng hồ ở thị trấn bên và giữ phần chênh."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_us_exclusion_documents
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, envelope]
+  title: "Xấp giấy cho chuyến trở lại"
+  text: "Một người thợ gốc Hoa sắp về thăm gia đình. Theo luật mới, họ phải mang giấy chứng nhận thì mới được trở lại Hoa Kỳ. Họ nhờ bạn chép một bản để người nhà giữ."
+  when: 'year >= 1882 && year <= 1887 && age >= 18 && age <= 72 && polity == "usa"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Chép lại cả dòng bị nhòe"
+      outcomes:
+        - weight: 1
+          text: "Bạn hỏi lại từng chữ. Người thợ cất giấy gốc vào túi áo, còn bản sao đem gửi lại cho người nhà."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Đòi thêm tiền vì tàu sắp chạy"
+      outcomes:
+        - weight: 1
+          text: "Người thợ trả thêm để kịp chuyến. Bạn giao bản sao ngay trên sân ga."
+          effects: { wealth: 3 }
+
+- id: hist_us_exclusion_letter
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, hearth]
+  title: "Phong thư đi một mình"
+  text: "Nhà có người quen làm việc xa gửi thư về. Người nhà nghe nói nhiều lao động Trung Quốc giờ không thể nhập cảnh, nên lá thư phải đi trước người viết."
+  when: 'year >= 1882 && year <= 1900 && age >= 9 && age <= 25 && polity == "usa"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mang thư tới bưu cục. Người gửi nhờ ghi lại ngày gửi lên mẩu giấy giữ ở nhà."
+      effects: { knowledge: 1 }
+
+- id: hist_us_ellis_address
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, desk]
+  title: "Địa chỉ viết trên mặt sau"
+  text: "Một gia đình vừa qua trạm nhập cư ở đảo Ellis đem địa chỉ đến ga. Tên thị trấn đã nhòe mất mấy chữ, còn người bán vé nói sắp hết chỗ."
+  when: 'year >= 1892 && year <= 1900 && age >= 17 && age <= 69 && polity == "usa"'
+  weight: 6
+  once: true
+  choices:
+    - id: first
+      label: "Hỏi lại ở bàn tra tuyến"
+      outcomes:
+        - weight: 1
+          text: "Bạn dò được thị trấn trên bảng tuyến. Một người trong nhà ghi tên bạn vào sổ tay."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Tính tiền chỉ đường cao hơn lệ thường"
+      outcomes:
+        - weight: 1
+          text: "Gia đình trả thêm để kịp mua vé. Bạn chỉ sang đúng cửa bán vé còn mở."
+          effects: { wealth: 4 }
+
+- id: hist_us_ellis_trunk
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, clear]
+  title: "Chiếc hòm buộc hai vòng dây"
+  text: "Một nhà mới tới kể đã qua trạm ở đảo Ellis. Trên chiếc hòm đem tới ga vẫn còn địa chỉ người thân, viết bằng mực đen."
+  when: 'year >= 1892 && year <= 1900 && age >= 7 && age <= 18 && polity == "usa"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ một đầu dây để người nhà luồn lại nút. Chiếc hòm thôi xê dịch trên xe đẩy."
+      effects: { relations: 2 }
+
+- id: hist_us_hawaii_overthrow_news
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, day]
+  title: "Tin từ Hawaii"
+  text: "Báo đưa tin một nhóm ở Hawaii đã lật đổ chính quyền Vương quốc Hawaii với sự hậu thuẫn của đại diện Hoa Kỳ. Nhóm đó vừa lập chính quyền lâm thời."
+  when: 'year >= 1893 && year <= 1893 && age >= 10 && age <= 43 && polity == "usa"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người ngồi cạnh hỏi liệu Hawaii đã thuộc về Hoa Kỳ chưa. Bạn đọc lại, rồi chỉ cho họ dòng nói việc sáp nhập vẫn đang được đề nghị."
+      effects: { knowledge: 2 }
+
+- id: hist_us_fair_lights
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, night]
+  title: "Đèn sáng dọc bờ hồ"
+  text: "Báo đăng hình hội chợ ở Chicago. Đến tối, đèn điện hắt sáng cả dãy nhà bên mặt nước."
+  when: 'year >= 1893 && year <= 1894 && age >= 8 && age <= 43 && polity == "usa"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ trang báo tới khi giấy quăn mép. Trong hình, những bóng người chỉ to bằng đầu que diêm."
+      effects: { happiness: 2 }
+
+- id: hist_us_fair_print
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [market, market_stall]
+  title: "Tấm hình đem về từ hội chợ"
+  text: "Một người vừa về từ hội chợ ở Chicago đem cho bạn mượn tấm hình in để trưng ở quầy. Khách hỏi có mua được một bản mang về không."
+  when: 'year >= 1893 && year <= 1895 && age >= 15 && age <= 70 && polity == "usa"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ chủ tấm hình dẫn mối đặt thêm"
+      outcomes:
+        - weight: 1
+          text: "Đợt sau có đủ bản cho cả quầy. Hai người chia phần tiền lời."
+          effects: { wealth: 3, relations: 2 }
+          deeds: [trade]
+    - id: second
+      label: "Bán luôn tấm đang mượn"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận đủ tiền trước khi người cho mượn quay lại. Trên quầy chỉ còn chiếc kẹp gỗ."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [theft]
+
+- id: hist_us_sewing_treadle
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [village, hearth]
+  title: "Đường chỉ sát mép tay áo"
+  text: "Nhà bên mới có máy may đạp chân. Họ nhận sửa áo cũ và hỏi bạn có muốn mang đồ sang làm thử không."
+  when: 'year >= 1854 && year <= 1900 && age >= 12 && age <= 76 && polity == "usa"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Ngồi học cách lên gấu áo"
+      outcomes:
+        - weight: 1
+          text: "Đến tối bạn may xong một chiếc tay áo. Người nhà để riêng cái áo tiếp theo cho bạn."
+          effects: { happiness: 2 }
+          skills: { craft: 1 }
+    - id: second
+      label: "Trả thêm để được chen lượt"
+      outcomes:
+        - weight: 1
+          text: "Bạn có áo mặc ngay hôm sau. Người đang đợi phải đem đồ về rồi quay lại."
+          effects: { happiness: 3, wealth: -2 }
+
+- id: hist_us_rural_mail
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [village, day]
+  title: "Túi thư đi tới tận đường làng"
+  text: "Một người ở vùng mới có tuyến thư nông thôn kể rằng giờ có thể nhận danh mục hàng ngay gần nhà. Họ đem một cuốn qua cho cả nhà xem."
+  when: 'year >= 1896 && year <= 1900 && age >= 8 && age <= 74 && polity == "usa"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tìm thấy đúng cỡ cúc áo đang thiếu. Người nhà đánh dấu trang bằng sợi chỉ xanh."
+      effects: { happiness: 2 }
+
+# 1900-1945
+- id: hist_us_triangle_report
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [city, desk]
+  title: "Những cái tên trên báo"
+  text: "Báo đăng danh sách người thiệt mạng trong vụ cháy xưởng may ở New York. Nhiều người trong danh sách mới đến Hoa Kỳ chưa lâu."
+  when: 'year >= 1911 && year <= 1913 && age >= 9 && age <= 69 && polity == "usa"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người đọc dò lại họ của từng người. Bạn giữ tờ báo phẳng trên mặt bàn."
+      effects: { knowledge: 2 }
+
+- id: hist_us_triangle_exit
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [city, ledger]
+  title: "Chìa khóa treo trong xưởng"
+  text: "Sau vụ cháy xưởng may ở New York, người làm cùng nhờ bạn hỏi chủ xưởng về lối thoát. Chủ xưởng mời bạn nhận thêm tiền để dẹp chuyện."
+  when: 'year >= 1911 && year <= 1920 && age >= 16 && age <= 66 && polity == "usa"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Cùng mọi người đưa yêu cầu bằng văn bản"
+      outcomes:
+        - weight: 1
+          text: "Cả tổ ký tên. Cuối tuần, chủ xưởng dẫn mọi người đi xem các lối ra."
+          effects: { relations: 3, renown: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền và thôi đứng tên"
+      outcomes:
+        - weight: 1
+          text: "Chủ xưởng trả tiền ngay cuối ca. Người cùng tổ chuyển tờ yêu cầu sang cho người khác cầm."
+          effects: { wealth: 4 }
+          deeds: [bribery]
+
+- id: hist_us_migration_letter
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [western_street, envelope]
+  title: "Địa chỉ gửi từ miền Bắc"
+  text: "Một gia đình người da đen trong xóm nhận thư báo có việc ở miền Bắc. Người nhận nhờ bạn tìm trên bản đồ ga nào gần địa chỉ mới."
+  when: 'year >= 1916 && year <= 1940 && age >= 13 && age <= 69 && polity == "usa"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đặt ngón tay ở chỗ phải đổi tàu. Họ ghi tên ga ngay dưới địa chỉ trong thư."
+      effects: { knowledge: 2, relations: 2 }
+
+- id: hist_us_migration_room
+  status: draft
+  brief: usa/1900-1945
+  scene: [city, hearth]
+  title: "Căn phòng cạnh cầu thang"
+  text: "Một người từ miền Nam lên tìm việc hỏi thuê phòng. Chủ nhà giao cho bạn chìa khóa, rồi một khách khác đến, chịu trả thêm để lấy phòng ngay."
+  when: 'year >= 1917 && year <= 1945 && age >= 18 && age <= 75 && polity == "usa"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Giữ lời với người đến trước"
+      outcomes:
+        - weight: 1
+          text: "Người mới đến dọn vào cuối tuần. Họ mang trả chìa khóa dự phòng đúng hẹn."
+          effects: { relations: 3 }
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Cho người trả cao hơn thuê"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận thêm phần hoa hồng. Người đến trước phải hỏi chỗ trọ ở phố khác."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_us_flu_notice
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [western_street, autumn]
+  title: "Sân trường không tiếng chuông"
+  text: "Ở thị trấn có nơi đóng cửa trường vì dịch cúm. Sáng nay, người gác dán thêm một tờ giấy báo học sinh chưa được trở lại."
+  when: 'year >= 1918 && year <= 1919 && age >= 6 && age <= 18 && polity == "usa"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn để sách vở lại trên bậu cửa cho sáng mai dễ lấy. Bên ngoài, trẻ hàng xóm chơi cách nhau qua hai hàng rào."
+      effects: { happiness: -2 }
+
+- id: hist_us_flu_food
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [western_street, hearth]
+  title: "Bát súp đặt ngoài hiên"
+  text: "Nhà có người ốm nhờ bạn mua hộ thức ăn. Chỗ bán súp đã gần hết, còn người bán đồng ý bớt giá nếu bạn tự đem bát đến."
+  when: 'year >= 1918 && year <= 1919 && age >= 15 && age <= 68 && polity == "usa"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Đem phần đã hứa sang nhà họ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt bát xuống rồi gõ cửa. Lát sau, có người hé cửa kéo chiếc bát vào."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Giữ khoản được bớt và bớt luôn phần súp"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất số tiền còn lại. Nhà bên để dành phần súp ít ỏi cho người đang sốt."
+          effects: { wealth: 3 }
+
+- id: hist_us_suffrage_news
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [western_street, desk]
+  title: "Một dòng trong bản tu chính án"
+  text: "Tờ báo chép tin bản tu chính án về quyền bỏ phiếu đã được phê chuẩn. Người lớn chỉ bạn dòng nói lá phiếu không thể bị từ chối vì giới tính."
+  when: 'year >= 1920 && year <= 1921 && age >= 9 && age <= 78 && polity == "usa"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người đứng cạnh gấp báo lại và bảo vẫn còn những rào cản khác. Bạn nhìn hàng người chờ xem chung tờ giấy."
+      effects: { knowledge: 2 }
+
+- id: hist_us_registration_desk
+  status: draft
+  brief: usa/1900-1945
+  scene: [city, desk]
+  title: "Mấy dòng còn bỏ trống"
+  text: "Một nhóm vừa được quyền đi bầu ghé bàn nhờ điền giấy đăng ký. Người trực cùng bảo bạn cứ nhận làm gấp cho ai chịu trả."
+  when: 'year >= 1920 && year <= 1933 && age >= 18 && age <= 78 && polity == "usa"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Giúp theo thứ tự đến"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc lại từng dòng cho người điền. Cuối buổi, hai người ở lại phụ dọn bàn."
+          effects: { relations: 3, renown: 1 }
+          deeds: [service]
+    - id: second
+      label: "Nhận tiền làm trước vài tờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn có thêm tiền công. Những người còn đợi quay về khi phòng đóng cửa."
+          effects: { wealth: 4, heat: 1 }
+
+- id: hist_us_bank_holiday_sign
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [western_street, ledger]
+  title: "Ngân hàng treo biển nghỉ"
+  text: "Ngân hàng đóng cửa trong kỳ nghỉ toàn quốc. Cửa hiệu vẫn mở, nhưng người bán lật ngăn kéo hai lần mới gom đủ tiền trả lại."
+  when: 'year >= 1933 && year <= 1933 && age >= 8 && age <= 75 && polity == "usa"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng đợi trong lúc họ sang hàng bên đổi tiền lẻ."
+      effects: { knowledge: 2 }
+
+- id: hist_us_bank_holiday_tab
+  status: draft
+  brief: usa/1900-1945
+  scene: [market, ledger]
+  title: "Mua chịu mấy ngày"
+  text: "Ngân hàng chưa được mở lại. Quầy thực phẩm quen mặt nhờ bạn giữ sổ, còn một người mua chấp nhận trả cao hơn nếu được ghi nợ thêm."
+  when: 'year >= 1933 && year <= 1933 && age >= 18 && age <= 72 && polity == "usa"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Ghi đúng giá cho người mua chịu"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi ngày hẹn trả. Khi ngân hàng mở lại, người mua đem tiền tới trả đủ."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Tính thêm tiền vì họ đang cần"
+      outcomes:
+        - weight: 1
+          text: "Người mua vẫn lấy hàng. Bạn giữ tiền chênh khi thu món nợ."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_us_dust_arrival
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [western_street, fog]
+  title: "Cát trong đường may"
+  text: "Một gia đình đến từ vùng đồng bằng bị bão bụi mang theo mấy chiếc áo cũ. Họ giũ áo ngoài sân, bụi vẫn lọt ra từ đường may."
+  when: 'year >= 1934 && year <= 1941 && age >= 7 && age <= 66 && polity == "usa"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mang chiếc chổi ra. Đến lúc quét xong, nhà ấy đã giăng dây phơi."
+      effects: { relations: 2 }
+
+- id: hist_us_dust_room
+  status: draft
+  brief: usa/1900-1945
+  scene: [village, hearth]
+  title: "Giường trống cho người qua đường"
+  text: "Một nhà rời vùng hạn để tìm việc hỏi chỗ ngủ. Căn phòng sau quán còn trống, nhưng họ chỉ đủ tiền cho một đêm."
+  when: 'year >= 1934 && year <= 1942 && age >= 18 && age <= 72 && polity == "usa"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Để gia đình ở qua hai đêm"
+      outcomes:
+        - weight: 1
+          text: "Sáng ngày thứ hai, cả nhà đi hỏi việc. Lúc trả phòng, họ nhờ bạn giữ giúp vài địa chỉ."
+          effects: { relations: 3 }
+          deeds: [charity]
+    - id: second
+      label: "Tính tiền cả chỗ để đồ"
+      outcomes:
+        - weight: 1
+          text: "Họ trả thêm cho chiếc hòm trong phòng. Bạn ghi khoản ấy thành một dòng riêng."
+          effects: { wealth: 4 }
+
+- id: hist_us_removal_notice
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [western_street, desk]
+  title: "Tờ thông báo đem từ bờ Tây"
+  text: "Một người đi tàu từ bờ Tây đem theo bản chép lệnh buộc các gia đình gốc Nhật rời đi. Trên mép giấy có ghi nơi tập trung và giờ phải có mặt."
+  when: 'year >= 1942 && year <= 1942 && age >= 9 && age <= 72 && polity == "usa"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhìn chỗ người ấy gạch chân. Thời gian để thu xếp chỉ còn tính bằng ngày."
+      effects: { knowledge: 2, happiness: -2 }
+
+- id: hist_us_removal_storage
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [western_street, ledger]
+  title: "Nhờ giữ hộ một chiếc máy may"
+  text: "Một gia đình sắp bị buộc rời nhà gửi lời nhờ người quen giữ máy may. Người mua đồ cũ cũng đã đánh tiếng, biết họ không còn nhiều thời gian."
+  when: 'year >= 1942 && year <= 1942 && age >= 17 && age <= 74 && polity == "usa"'
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Ghi biên nhận gửi giữ"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi rõ chiếc máy và chỗ cất. Gia đình đem theo giấy biên nhận khi rời đi."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Mua lại với giá rẻ"
+      outcomes:
+        - weight: 1
+          text: "Bạn có máy với giá thấp hơn ở tiệm đồ cũ. Gia đình cầm tiền lo việc lên đường."
+          effects: { wealth: 5 }
+
+- id: hist_us_ration_book
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [market, market_stall]
+  title: "Ô tem trống trên cuốn sổ"
+  text: "Ở cửa hàng, người bán đợi cuốn tem mới cân đường. Một khách lấy nhầm cuốn đã hết ô, lục hết túi áo vẫn không tìm thấy cuốn kia."
+  when: 'year >= 1942 && year <= 1945 && age >= 7 && age <= 71 && polity == "usa"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chờ họ về lấy. Người bán để riêng túi đường chưa buộc sang một bên."
+      effects: { knowledge: 1 }
+
+- id: hist_us_ration_scale
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [market, ledger]
+  title: "Cái cân và cuốn tem"
+  text: "Bạn giúp trông quầy khi có người mua cần thêm đường. Một khách quen đặt tiền lên bàn và bảo bạn đừng ghi phần lấy thêm vào sổ."
+  when: 'year >= 1942 && year <= 1945 && age >= 16 && age <= 71 && polity == "usa"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Giữ đúng phần trên tem"
+      outcomes:
+        - weight: 1
+          text: "Bạn cân đúng số được mua. Người đứng sau vẫn còn phần mang về."
+          effects: { relations: 2 }
+          deeds: [service]
+    - id: second
+      label: "Bán thêm cho khách quen"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận khoản trả thêm. Cuối buổi, lượng đường còn lại ít hơn con số trong sổ."
+          effects: { wealth: 4, heat: 2 }
+          deeds: [trade]
+
+- id: hist_us_garden_rows
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [village, spring]
+  title: "Luống rau bên dây phơi"
+  text: "Nhà hàng xóm nhổ cỏ ở khoảnh sân để trồng thêm rau trong thời chiến. Họ căng một sợi dây giữa hai cái que cho luống khỏi lệch."
+  when: 'year >= 1942 && year <= 1945 && age >= 8 && age <= 73 && polity == "usa"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giúp giữ một đầu dây. Hôm sau, lá non đã nhú ở luống trồng trước."
+      effects: { happiness: 2 }
+      skills: { craft: 1 }
+
+- id: hist_us_nickelodeon_turn
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [western_street, night]
+  title: "Lượt chiếu trong cửa tiệm cũ"
+  text: "Rạp nhỏ trong phố vừa đổi phim ngắn. Một nhóm tới muộn đề nghị trả thêm nếu bạn để họ vào trước những người đã mua vé đợi lượt sau."
+  when: 'year >= 1905 && year <= 1916 && age >= 11 && age <= 69 && polity == "usa"'
+  weight: 10
+  once: true
+  choices:
+    - id: first
+      label: "Mời người đã mua vé vào trước"
+      outcomes:
+        - weight: 1
+          text: "Người đứng đầu hàng giữ cửa để cả nhóm đi vào. Lúc ra, họ hỏi mai có đổi phim không."
+          effects: { relations: 3 }
+          deeds: [trade]
+    - id: second
+      label: "Nhận thêm tiền để cho nhóm đến muộn vào trước"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất số tiền thêm vào túi. Nhóm mua vé trước phải đợi đến lượt kế."
+          effects: { wealth: 4, heat: 1 }
+
+# 1945-1975
+- id: hist_us_gi_evening
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [western_street, desk]
+  title: "Đèn còn sáng sau giờ học"
+  text: "Người vừa giải ngũ trong xóm đi học nhờ khoản trợ cấp dành cho cựu binh. Tối đến, họ ngồi đánh vần tên các dụng cụ trên tờ bài tập."
+  when: 'year >= 1945 && year <= 1956 && age >= 10 && age <= 65 && polity == "usa"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn kéo đèn lại gần hơn. Họ chỉ vào một hình vẽ và hỏi bạn đã thấy món ấy ngoài đời chưa."
+      effects: { knowledge: 2 }
+
+- id: hist_us_gi_house_forms
+  status: draft
+  brief: usa/1945-1975
+  scene: [western_street, ledger]
+  title: "Hồ sơ mua căn nhà nhỏ"
+  text: "Một cựu binh muốn hỏi về giấy vay mua nhà. Chỗ nhận hồ sơ trước đã từ chối. Người làm cùng bàn với bạn đề nghị thu phí làm lại giấy dù chưa tìm được chỗ khác."
+  when: 'year >= 1945 && year <= 1960 && age >= 18 && age <= 69 && polity == "usa"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Tìm nơi có thể nhận hồ sơ"
+      outcomes:
+        - weight: 1
+          text: "Bạn gọi thêm hai nơi rồi ghi lại địa chỉ một chỗ đồng ý hẹn gặp."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Thu tiền lập lại nguyên bộ giấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn được trả phí lần nữa. Người nộp hồ sơ vẫn phải tìm nơi chịu cho vay."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_us_school_ruling
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [western_street, desk]
+  title: "Hai trường trên cùng một tờ báo"
+  text: "Tòa án đã phán rằng trường công không được tách học sinh theo chủng tộc. Báo đăng tin có nơi vẫn lần lữa chưa đổi cách nhận học sinh."
+  when: 'year >= 1954 && year <= 1964 && age >= 7 && age <= 17 && polity == "usa"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lật mặt sau tìm phần tin địa phương. Tên hai trường nằm cách nhau có một cột báo."
+      effects: { knowledge: 2 }
+
+- id: hist_us_school_welcome
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [western_street, day]
+  title: "Chỗ ngồi sáng đầu tiên"
+  text: "Một bạn mới đến sau khi trường đổi cách nhận học sinh. Bạn ấy mang khay đi ngang bàn bạn. Chỗ trống bên cạnh đang được một nhóm khác để dành cho nhau."
+  when: 'year >= 1957 && year <= 1972 && age >= 9 && age <= 17 && polity == "usa"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Dời cặp cho bạn ấy ngồi"
+      outcomes:
+        - weight: 1
+          text: "Hai người ăn hết phần trưa trước khi chuông reo. Hôm sau, bạn ấy chừa lại chỗ cạnh mình."
+          effects: { relations: 3 }
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ chỗ cho nhóm quen"
+      outcomes:
+        - weight: 1
+          text: "Nhóm kéo bạn ngồi cùng và chia thêm bánh. Bạn mới đi tiếp tới cuối phòng."
+          effects: { happiness: 2 }
+
+- id: hist_us_polio_line
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [city, day]
+  title: "Hàng ghế chờ đến lượt"
+  text: "Người lớn đưa bạn tới một buổi tiêm phòng bại liệt. Trước mặt bạn, một đứa nhỏ vừa đứng lên khỏi ghế đã quay lại tìm chiếc khăn tay."
+  when: 'year >= 1955 && year <= 1962 && age >= 6 && age <= 17 && polity == "usa"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhặt khăn đưa lại. Khi đến lượt, người ghi sổ hỏi ngày sinh của bạn."
+      effects: { happiness: 1 }
+
+- id: hist_us_polio_room
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [city, desk]
+  title: "Sổ hẹn tiêm phòng"
+  text: "Ở bàn hẹn tiêm phòng bại liệt, mỗi gia đình được báo một giờ. Một người quen nhờ bạn đổi giờ để họ khỏi phải nghỉ làm, dù hôm ấy đã kín chỗ."
+  when: 'year >= 1955 && year <= 1963 && age >= 17 && age <= 70 && polity == "usa"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Tìm giờ trống hôm khác"
+      outcomes:
+        - weight: 1
+          text: "Người ấy ghi lại giờ mới. Cả hai gia đình đều tới được mà không ai phải đợi thêm."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Đổi chỗ với người chưa được báo"
+      outcomes:
+        - weight: 1
+          text: "Người quen đến đúng lúc rảnh và mời bạn một bữa. Một gia đình khác đến nơi mới biết giờ đã đổi."
+          effects: { relations: 2, happiness: 2 }
+
+- id: hist_us_interstate_route
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [western_street, clear]
+  title: "Đường mới trên bản đồ gấp"
+  text: "Một người lái xe đường dài trải tấm bản đồ có đoạn xa lộ vừa mở. Đoạn mới vòng qua mấy thị trấn trước đây ai đi xa cũng phải ghé."
+  when: 'year >= 1956 && year <= 1975 && age >= 8 && age <= 72 && polity == "usa"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ góc bản đồ và hỏi họ còn dừng ăn ở quán cũ không."
+      effects: { knowledge: 2 }
+
+- id: hist_us_interstate_move
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [city, ledger]
+  title: "Địa chỉ sắp đổi"
+  text: "Một người kể dãy nhà cũ của họ nằm trên tuyến xa lộ sắp mở. Họ nhờ bạn tìm xe chuyển đồ. Người quen của bạn có xe và chào giá cao hơn chỗ khác."
+  when: 'year >= 1957 && year <= 1975 && age >= 17 && age <= 73 && polity == "usa"'
+  weight: 10
+  once: true
+  choices:
+    - id: first
+      label: "Đưa họ báo giá của cả hai chỗ"
+      outcomes:
+        - weight: 1
+          text: "Người sắp dọn chọn được xe vừa túi tiền và gửi lời cảm ơn qua nhà bên."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Chỉ đưa giá của người quen để lấy hoa hồng"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận giá ấy để kịp chuyển. Người quen trả bạn một phần tiền công."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_us_public_counter
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [market, market_stall]
+  title: "Một ghế trống bên quầy"
+  text: "Luật mới cấm kỳ thị chủng tộc ở nhiều cơ sở phục vụ công chúng. Một khách vừa ngồi xuống thì người làm cùng khẽ bảo bạn cứ để người ấy chờ."
+  when: 'year >= 1964 && year <= 1975 && age >= 14 && age <= 69 && polity == "usa"'
+  weight: 10
+  once: true
+  choices:
+    - id: first
+      label: "Phục vụ theo thứ tự khách đến"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt cốc nước trước mặt khách. Người làm cùng quay sang lau bàn khác."
+          effects: { relations: 3, renown: 1 }
+          deeds: [service]
+    - id: second
+      label: "Để người ấy chờ để lấy lòng đồng nghiệp"
+      outcomes:
+        - weight: 1
+          text: "Người làm cùng đổi cho bạn ca thuận tiện hơn. Khách rời quầy trước khi gọi được món."
+          effects: { happiness: 3 }
+
+- id: hist_us_voting_ride
+  status: draft
+  brief: usa/1945-1975
+  scene: [western_street, day]
+  title: "Chuyến xe tới nơi ghi danh"
+  text: "Sau luật về quyền bỏ phiếu, một nhóm muốn đi ghi danh. Nhóm đã gom tiền xăng, nhưng bạn có thể nhận chở một khách khác với giá cao hơn."
+  when: 'year >= 1965 && year <= 1975 && age >= 18 && age <= 72 && polity == "usa"'
+  weight: 10
+  once: true
+  choices:
+    - id: first
+      label: "Giữ chuyến đã hẹn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đỗ trước cửa đúng giờ. Lúc về, có người hỏi liệu lần sau bạn có chỗ cho hàng xóm của họ không."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận chuyến trả cao hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn có thêm tiền ngay. Nhóm đợi thêm một lúc rồi mới tìm được người chở."
+          effects: { wealth: 4 }
+
+- id: hist_us_voting_news
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [western_street, envelope]
+  title: "Chuyện ở nơi ghi danh"
+  text: "Báo đăng lời một người vừa ghi danh đi bầu. Trước kia họ từng bị bắt làm bài kiểm tra mới được ghi tên."
+  when: 'year >= 1965 && year <= 1975 && age >= 8 && age <= 76 && polity == "usa"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người nhà ngừng đọc để kể về lần đầu mình đi bầu. Bạn xếp tờ báo lại sau khi nghe hết."
+      effects: { knowledge: 2 }
+
+- id: hist_us_moon_broadcast
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [western_street, night]
+  title: "Đêm nhìn lên màn hình"
+  text: "Nhà có máy thu hình mở cửa cho hàng xóm xem người đầu tiên đặt chân lên Mặt Trăng. Mọi người dịch ghế để ai cũng thấy màn hình."
+  when: 'year >= 1969 && year <= 1969 && age >= 5 && age <= 75 && polity == "usa"'
+  weight: 14
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Khi người trong hình nhấc chân, người ngồi sau bạn bật dậy. Cái ghế đổ mà chẳng ai quay đầu."
+      effects: { happiness: 3 }
+
+- id: hist_us_moon_reprint
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [market, market_stall]
+  title: "Trang báo có dấu chân"
+  text: "Quầy báo vừa nhận ảnh chụp từ chuyến đổ bộ lên Mặt Trăng. Chủ quầy giao bạn xấp cuối, còn ngoài cửa đã có người hỏi mua thêm để đem bán lại."
+  when: 'year >= 1969 && year <= 1970 && age >= 12 && age <= 71 && polity == "usa"'
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Mỗi người mua một tờ"
+      outcomes:
+        - weight: 1
+          text: "Xấp báo vơi dần, người đến muộn vẫn còn một tờ để đem về."
+          effects: { relations: 2 }
+          deeds: [service]
+    - id: second
+      label: "Bán cả xấp với giá cao hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận đủ tiền một lần. Khi khách sau tới, trên quầy chỉ còn tờ lót."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_us_vietnam_letter
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [western_street, envelope]
+  title: "Phong thư có nếp gấp lạ"
+  text: "Một nhà trong xóm nhận thư của người đang phục vụ ở Việt Nam. Người mở thư đứng ngoài hiên đọc đi đọc lại một đoạn."
+  when: 'year >= 1965 && year <= 1973 && age >= 7 && age <= 74 && polity == "usa"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đem chiếc ghế ra hiên. Lúc đứng dậy, người ấy gấp thư theo đúng những nếp cũ."
+      effects: { relations: 2 }
+
+- id: hist_us_refugee_boxes
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [western_street, hearth]
+  title: "Mấy thùng đồ cho nhà mới"
+  text: "Một gia đình từ Việt Nam vừa tới nơi ở mới. Nhóm đón họ đang gom đồ dùng và nhờ bạn mang đến mấy bộ bát đĩa còn tốt."
+  when: 'year >= 1975 && year <= 1975 && age >= 16 && age <= 68 && polity == "usa"'
+  weight: 13
+  once: true
+  choices:
+    - id: first
+      label: "Giao đủ số đã nhận"
+      outcomes:
+        - weight: 1
+          text: "Người trong nhà xếp bát vào tủ rồi mời bạn ngồi lại uống nước."
+          effects: { relations: 4 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đổi bộ tốt lấy bộ sứt để bán phần chênh"
+      outcomes:
+        - weight: 1
+          text: "Mấy chiếc bát vẫn dùng được. Bạn bán bộ còn nguyên ở tiệm đồ cũ."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [theft]
+
+- id: hist_us_oil_plates
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [western_street, day]
+  title: "Những số cuối biển xe"
+  text: "Một người đi xa về kể có nơi trạm xăng chỉ bán cho xe mang số đuôi chẵn hoặc lẻ tùy ngày. Họ phải dời chuyến sang hôm sau."
+  when: 'year >= 1973 && year <= 1974 && age >= 8 && age <= 70 && polity == "usa"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhìn biển số xe nhà mình. Người kể lấy bút khoanh một ngày trên lịch."
+      effects: { knowledge: 2 }
+
+- id: hist_us_oil_queue
+  status: draft
+  brief: usa/1945-1975
+  scene: [western_street, clear]
+  title: "Chỗ đợi ở trạm xăng"
+  text: "Xe nối hàng ngoài trạm xăng. Một người nhờ bạn giữ chỗ để lái xe về đón người đi cùng. Người phía sau đề nghị mua lại chỗ ấy."
+  when: 'year >= 1973 && year <= 1974 && age >= 18 && age <= 75 && polity == "usa"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Giữ chỗ đến khi xe quay lại"
+      outcomes:
+        - weight: 1
+          text: "Người ấy quay lại vừa lúc hàng nhích lên. Hai người đổi địa chỉ để sau này đi chung xe."
+          effects: { relations: 3 }
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhường chỗ lấy tiền"
+      outcomes:
+        - weight: 1
+          text: "Bạn bán được chỗ trong hàng. Khi xe quay lại, đuôi hàng đã kéo qua góc phố."
+          effects: { wealth: 4, relations: -1 }
+
+- id: hist_us_school_highway_walk
+  status: draft
+  sensitive: true
+  brief: usa/1945-1975
+  scene: [western_street, day]
+  title: "Đường vòng tới lớp"
+  text: "Tuyến xa lộ mới cắt qua một dãy phố. Người nhà dẫn bạn đi thử lối vòng qua cầu để sáng mai tự đến lớp."
+  when: 'year >= 1960 && year <= 1975 && age >= 7 && age <= 17 && polity == "usa"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đi hết một vòng rồi quay lại thử lần nữa. Lần này bạn nhớ rẽ ở căn nhà cửa xanh."
+      effects: { knowledge: 2 }
+
+# 1975-2000
+- id: hist_us_refugee_label
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, hearth]
+  title: "Mẩu giấy trong ngăn bếp"
+  text: "Một nhà mới định cư treo mấy mẩu giấy lên tủ bếp để học tên đồ dùng. Người nhà bạn qua chơi, mang về một mẩu đã rơi trong túi áo."
+  when: 'year >= 1980 && year <= 2000 && age >= 7 && age <= 70 && polity == "usa"'
+  weight: 10.5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đem trả mẩu giấy. Họ dán nó ngay trên chỗ để những chiếc cốc."
+      effects: { relations: 2 }
+
+- id: hist_us_refugee_furniture
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, day]
+  title: "Chiếc bàn qua hai ngả"
+  text: "Nhóm hỗ trợ nhà mới định cư có người cho một chiếc bàn và mấy ghế. Cửa hiệu đồ cũ hỏi mua riêng bộ ghế trước khi bạn giao đồ."
+  when: 'year >= 1980 && year <= 2000 && age >= 16 && age <= 71 && polity == "usa"'
+  weight: 15
+  once: true
+  choices:
+    - id: first
+      label: "Chở đủ bàn ghế đến nhà mới"
+      outcomes:
+        - weight: 1
+          text: "Gia đình xếp được cả nhà ngồi quanh bàn. Một người giữ cửa để bạn mang ghế cuối vào."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán bớt ghế rồi giao phần còn lại"
+      outcomes:
+        - weight: 1
+          text: "Tiệm trả tiền ngay. Tới nhà mới, người nhận phải kê thêm ghế mượn."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [theft]
+
+- id: hist_us_recession_shift
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [city, hearth]
+  title: "Bữa tối đến sớm"
+  text: "Nhà máy cắt ca. Một người trong nhà về khi nồi cơm còn chưa sôi, đặt hộp đựng cơm trưa lên bàn."
+  when: 'year >= 1981 && year <= 1983 && age >= 8 && age <= 74 && polity == "usa"'
+  weight: 16.5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn xới cơm ra thêm một bát. Chiếc hộp hôm nay mang về vẫn còn nguyên."
+      effects: { relations: 2, happiness: -1 }
+
+- id: hist_us_recession_contact
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, desk]
+  title: "Một mẩu tin tuyển người"
+  text: "Người vừa mất việc hỏi bạn chỗ tuyển thợ. Bạn biết một xưởng còn nhận người. Một người khác muốn trả bạn để biết tên xưởng trước."
+  when: 'year >= 1981 && year <= 1984 && age >= 17 && age <= 68 && polity == "usa"'
+  weight: 15
+  once: true
+  choices:
+    - id: first
+      label: "Chuyển tin cho cả hai"
+      outcomes:
+        - weight: 1
+          text: "Họ cùng tới hỏi, mỗi người đăng ký một ca khác nhau. Một người nhờ bạn gửi tiếp tin cho tổ cũ."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Bán tin riêng cho người trả tiền"
+      outcomes:
+        - weight: 1
+          text: "Người ấy kịp nộp đơn trước. Bạn dùng tiền vừa nhận để trả một khoản đến hạn."
+          effects: { wealth: 4 }
+
+- id: hist_us_aids_quilt
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [city, desk]
+  title: "Một ô vải mang tên người"
+  text: "Báo đăng hình tấm chăn tưởng niệm những người mất vì bệnh suy giảm miễn dịch. Trên một ô vải có hình chiếc ghế mà người ấy từng ngồi."
+  when: 'year >= 1987 && year <= 2000 && age >= 10 && age <= 70 && polity == "usa"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhìn kỹ từng đường chỉ. Có ô chỉ thêu một cái tên, không thêm gì khác."
+      effects: { knowledge: 2 }
+
+- id: hist_us_aids_meals
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, hearth]
+  title: "Phần cơm giao buổi tối"
+  text: "Nhóm trong phố mang cơm tới cho người bệnh. Bạn nhận hai hộp, nhưng cửa hàng cạnh nhà nhờ bạn ghé làm thêm đúng giờ giao."
+  when: 'year >= 1982 && year <= 1999 && age >= 16 && age <= 75 && polity == "usa"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Giao phần cơm đúng giờ"
+      outcomes:
+        - weight: 1
+          text: "Người nhận đẩy chiếc đĩa ra mép bàn cho bạn đặt hộp xuống. Hai người hẹn ngày mai vẫn giờ ấy."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Nhận ca làm rồi giao trễ"
+      outcomes:
+        - weight: 1
+          text: "Bạn lĩnh thêm tiền công. Tới lúc bạn mang cơm tới, người nhận đã ăn tạm bánh mì."
+          effects: { wealth: 4 }
+
+- id: hist_us_video_rewind
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, hearth]
+  title: "Cuốn băng chưa tua lại"
+  text: "Cả nhà thuê một cuốn băng phim. Bấm nút chạy rồi mới nhận ra cảnh hiện ra đã gần hết phim."
+  when: 'year >= 1984 && year <= 2000 && age >= 8 && age <= 72 && polity == "usa"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tua ngược, nghe cuộn băng rì rì trong máy. Người ngồi cạnh cố nhắm mắt để khỏi lỡ xem đoạn cuối."
+      effects: { happiness: 3 }
+
+- id: hist_us_video_late_fee
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [market, ledger]
+  title: "Vạch phấn sau hộp băng"
+  text: "Bạn trông quầy cho thuê phim. Khách đem trả băng đúng hẹn. Người làm cùng bảo cứ tính thêm một ngày, khách quen thường chẳng giữ phiếu."
+  when: 'year >= 1985 && year <= 2000 && age >= 16 && age <= 68 && polity == "usa"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Đối chiếu ngày trên phiếu của quầy"
+      outcomes:
+        - weight: 1
+          text: "Bạn trả lại tiền khách đã để sẵn trên bàn. Lúc ra cửa họ quay lại hỏi phim nào có thể thuê lần tới."
+          effects: { relations: 3 }
+          deeds: [trade]
+    - id: second
+      label: "Ghi khách trả băng trễ"
+      outcomes:
+        - weight: 1
+          text: "Khách trả thêm rồi mang theo bản phiếu mới. Bạn giữ phần thu thêm."
+          effects: { wealth: 4, heat: 2 }
+          deeds: [fraud]
+
+- id: hist_us_ada_entry
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, day]
+  title: "Lối vào qua cửa chính"
+  text: "Tòa nhà vừa sửa lối vào để người dùng xe lăn có thể đi qua cửa chính. Người coi nhà đứng bên ngoài nhìn xem lúc mưa nước đọng ở đâu."
+  when: 'year >= 1991 && year <= 2000 && age >= 7 && age <= 76 && polity == "usa"'
+  weight: 13.5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giúp kéo tấm thảm vào trong. Người coi nhà lấy phấn khoanh chỗ nước đọng."
+      effects: { knowledge: 2 }
+
+- id: hist_us_ada_bid
+  status: draft
+  brief: usa/1975-2000
+  scene: [western_street, desk]
+  title: "Bản báo giá thiếu một mục"
+  text: "Chỗ bạn thuê người sửa lối vào. Người đưa giá thấp nhất chưa tính tay vịn và đề nghị chia phần tiền dư nếu bạn cứ ký."
+  when: 'year >= 1991 && year <= 2000 && age >= 18 && age <= 73 && polity == "usa"'
+  weight: 13.5
+  once: true
+  choices:
+    - id: first
+      label: "Trả lại bản giá để bổ sung"
+      outcomes:
+        - weight: 1
+          text: "Người thợ đi đo thêm một lượt. Bản báo giá mới có đủ tay vịn cho cả đoạn dốc."
+          effects: { relations: 2 }
+          deeds: [service]
+    - id: second
+      label: "Ký giá thấp để nhận phần chia"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận được tiền. Phần tay vịn phải đưa sang một đợt sửa riêng."
+          effects: { wealth: 5, heat: 2 }
+          deeds: [bribery]
+
+- id: hist_us_flood_route
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, flood]
+  title: "Đường kẻ qua chiếc cầu"
+  text: "Một người vừa tới từ vùng lũ kể nhiều đường đã bị chặn. Họ mở tấm bản đồ để chỉ đoạn phải vòng xa mới đưa được cả nhà ra."
+  when: 'year >= 1993 && year <= 1994 && age >= 8 && age <= 72 && polity == "usa"'
+  weight: 18
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn thấy tờ bản đồ thủng ngay nếp gấp cạnh con sông. Người ấy lấy băng dính dán lại."
+      effects: { knowledge: 2 }
+
+- id: hist_us_flood_cots
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [city, desk]
+  title: "Dãy giường gấp trong nhà thi đấu"
+  text: "Điểm tạm trú cho người tránh lũ sắp hết giường. Người quen đứng ngoài cửa nhờ bạn ghi tên vào chỗ trống, dù có nhà khác đã đợi lâu hơn."
+  when: 'year >= 1993 && year <= 1993 && age >= 14 && age <= 72 && polity == "usa"'
+  weight: 19.5
+  once: true
+  choices:
+    - id: first
+      label: "Xếp chỗ theo danh sách"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa chiếc giường cuối cho nhà đã đợi. Người quen được chỉ đến nơi khác vẫn còn chỗ."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Giữ chiếc giường cho người quen"
+      outcomes:
+        - weight: 1
+          text: "Người ấy có chỗ nằm và hứa giúp bạn dọn đồ sáng mai. Nhà còn đợi phải ngồi thêm ở sảnh."
+          effects: { relations: 2, happiness: 2 }
+
+- id: hist_us_dialup_call
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, hearth]
+  title: "Tiếng rè trong ống nghe"
+  text: "Nhà bạn thử kết nối mạng bằng đường điện thoại. Đúng lúc máy đang phát tiếng rè, người nhà nhấc ống nghe để gọi."
+  when: 'year >= 1994 && year <= 2000 && age >= 8 && age <= 75 && polity == "usa"'
+  weight: 10.5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ra dấu đợi một chút. Kết nối vừa xong thì người nhà đặt ống nghe xuống."
+      effects: { knowledge: 2 }
+
+- id: hist_us_library_terminal
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [city, desk]
+  title: "Một lượt ở máy thư viện"
+  text: "Người ngồi cạnh chưa từng gửi thư qua mạng. Giờ sử dụng máy sắp hết. Bạn có thể giúp họ hoặc tranh thủ giữ máy để làm nốt việc của mình."
+  when: 'year >= 1994 && year <= 2000 && age >= 12 && age <= 74 && polity == "usa"'
+  weight: 13.5
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ cách gửi cho xong lá thư"
+      outcomes:
+        - weight: 1
+          text: "Họ chép địa chỉ lên giấy rồi tự bấm gửi. Bạn đem phần việc của mình về."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Giữ nốt lượt máy để làm việc riêng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp được việc đúng hạn. Người kia phải quay lại hôm khác."
+          effects: { happiness: 3 }
+          skills: { scholarship: 1 }
+
+- id: hist_us_y2k_check
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, ledger]
+  title: "Ngày đầu năm trên màn hình"
+  text: "Chỗ làm đang rà ngày tháng trước khi sang năm 2000. Người phụ trách bảo có thể nghiệm thu sớm nếu bạn ký rằng đã kiểm tra cả những máy chưa mở."
+  when: 'year >= 1998 && year <= 1999 && age >= 17 && age <= 70 && polity == "usa"'
+  weight: 18
+  once: true
+  choices:
+    - id: first
+      label: "Kiểm nốt các máy đã ghi trong sổ"
+      outcomes:
+        - weight: 1
+          text: "Một máy in sai năm trên phiếu thử. Bạn ghi lại để người trực đêm xử lý."
+          effects: { knowledge: 3 }
+          skills: { craft: 1 }
+    - id: second
+      label: "Ký cho xong để lấy tiền nghiệm thu sớm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận phần tiền trước kỳ nghỉ. Người trực đêm còn phải mở những máy chưa kiểm."
+          effects: { wealth: 5, heat: 2 }
+          deeds: [fraud]
+
+- id: hist_us_y2k_midnight
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, night]
+  title: "Mấy phút sau giao thừa"
+  text: "Cả nhà bật máy ngay sau giao thừa xem ngày tháng còn đúng không. Người ngồi cạnh giơ tờ lịch mới lên để so."
+  when: 'year >= 2000 && year <= 2000 && age >= 8 && age <= 76 && polity == "usa"'
+  weight: 24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Màn hình hiện đúng năm. Bạn đứng dậy mở cửa cho tiếng reo ngoài phố lọt vào."
+      effects: { happiness: 3 }
+
+- id: hist_us_video_home
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, hearth]
+  title: "Đoạn băng quay ở sân sau"
+  text: "Một người trong nhà đem chiếu cuốn băng quay buổi họp mặt. Đến đoạn gió thổi đổ chiếc ghế, họ bấm dừng rồi chiếu lại."
+  when: 'year >= 1986 && year <= 2000 && age >= 7 && age <= 75 && polity == "usa"'
+  weight: 10.5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhận ra bàn tay đưa từ ngoài khung hình vào đỡ ghế. Người cầm máy năm ấy giờ đang ngồi cạnh bạn."
+      effects: { relations: 2, happiness: 1 }
+
+- id: hist_us_aid_blood_leaflet
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [city, desk]
+  title: "Tờ hướng dẫn ở bàn hiến máu"
+  text: "Điểm hiến máu phát tờ giấy giải thích vì sao máu hiến được xét nghiệm để phát hiện nguy cơ lây bệnh suy giảm miễn dịch. Người đứng cạnh cầm nhầm cả hai bản rồi quay lại đưa bạn một tờ."
+  when: 'year >= 1985 && year <= 2000 && age >= 15 && age <= 76 && polity == "usa"'
+  weight: 10.5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc phần giải thích trước khi gấp giấy lại. Hàng người tiến thêm một bước."
+      effects: { knowledge: 2 }
+
+- id: hist_us_energy_shortage_trip
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, summer]
+  title: "Tờ lịch ghim sau tấm bản đồ"
+  text: "Sau một đợt thiếu xăng, người nhà đổi ngày chở bạn đi thăm họ hàng. Trước khi gấp bản đồ, họ nhờ bạn khoanh cây xăng từng gặp trên đường."
+  when: 'year >= 1979 && year <= 1980 && age >= 6 && age <= 17 && polity == "usa"'
+  weight: 18
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn dùng bút chì khoanh hai chỗ. Tới hôm đi, cả nhà ghé đúng chỗ có hàng xe ngắn hơn."
+      effects: { knowledge: 2, happiness: 1 }
+
+- id: hist_us_energy_shared_ride
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, clear]
+  title: "Một chỗ còn trống trên xe"
+  text: "Xăng khó mua nên người cùng xóm góp tiền đi chung. Còn một chỗ đã hẹn cho người đi ca sớm. Người khác đặt thêm tiền để được ngồi chỗ ấy."
+  when: 'year >= 1979 && year <= 1981 && age >= 17 && age <= 68 && polity == "usa"'
+  weight: 18
+  once: true
+  choices:
+    - id: first
+      label: "Đón người đã hẹn trước"
+      outcomes:
+        - weight: 1
+          text: "Họ bắt đầu ca làm đúng giờ. Trên đường về, họ đem theo một túi cam cho cả xe."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Đón người trả thêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn mua được phần xăng còn thiếu. Người đi ca sớm phải tìm chuyến khác."
+          effects: { wealth: 4 }
+
+- id: hist_us_school_computer_turn
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, desk]
+  title: "Đến lượt gõ tên"
+  text: "Trường có một máy tính dùng chung cho cả nhóm. Đến lượt bạn thì người ngồi cạnh vẫn chưa nhìn thấy tên mình hiện lên màn hình."
+  when: 'year >= 1983 && year <= 1998 && age >= 8 && age <= 16 && polity == "usa"'
+  weight: 16.5
+  once: true
+  choices:
+    - id: first
+      label: "Nhường bạn ấy gõ hết tên"
+      outcomes:
+        - weight: 1
+          text: "Bạn ấy tìm được chữ cuối rồi đứng dậy ngay. Sang lượt sau, hai người thay nhau đọc từng phím."
+          effects: { relations: 3 }
+          deeds: [study]
+    - id: second
+      label: "Đòi đủ lượt của mình ngay"
+      outcomes:
+        - weight: 1
+          text: "Bạn kịp gõ tên hai lần. Bạn ấy chỉ nhìn được mấy chữ đầu trước khi hết buổi."
+          effects: { happiness: 2 }
+
+- id: hist_us_school_computer_paper
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, desk]
+  title: "Tờ in có lỗ hai bên"
+  text: "Cả nhóm đợi bản in đầu tiên từ máy tính của trường. Máy kéo giấy qua đều đều, để lại hai dải lỗ chạy dọc."
+  when: 'year >= 1985 && year <= 1999 && age >= 10 && age <= 17 && polity == "usa"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn xé hai dải giấy theo đường răng cưa. Người ngồi cạnh xin một dải để kẹp vào vở."
+      effects: { knowledge: 2 }
+      skills: { craft: 1 }
+
+- id: hist_us_home_record_show
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, night]
+  title: "Ô giờ khoanh trên báo"
+  text: "Người nhà định ghi một chương trình đang chiếu lúc cả nhà vắng. Bạn thấy dưới tờ lịch phát sóng có người đã khoanh một chương trình khác đúng giờ ấy."
+  when: 'year >= 1985 && year <= 1999 && age >= 7 && age <= 15 && polity == "usa"'
+  weight: 16.5
+  once: true
+  choices:
+    - id: first
+      label: "Hỏi lại trước khi cài giờ ghi"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà tìm được một lần chiếu lại. Người về trước để sẵn cuốn băng cho buổi sau."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Đặt giờ cho chương trình mình thích"
+      outcomes:
+        - weight: 1
+          text: "Tối đó bạn xem được trọn chương trình. Người nhà lần lượt lật lịch để tìm lần chiếu lại."
+          effects: { happiness: 3 }
+
+- id: hist_us_accessible_route_map
+  status: draft
+  sensitive: true
+  brief: usa/1975-2000
+  scene: [western_street, desk]
+  title: "Dấu bút ở cửa bên"
+  text: "Một nhóm trong phố vẽ sơ đồ đi bộ và đánh dấu những lối vào có thể dùng xe lăn. Bạn được giao xem lại một ngõ có hai cửa giống hệt nhau."
+  when: 'year >= 1992 && year <= 2000 && age >= 11 && age <= 56 && polity == "usa"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn thử đi cả hai lối rồi đánh dấu đúng cửa có đoạn dốc."
+      effects: { knowledge: 2 }
+      deeds: [study]
+
+# 2000-2025
+- id: hist_us_airport_tray
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [city, day]
+  title: "Chiếc khay ở đầu hàng"
+  text: "Sân bay đổi cách kiểm tra trước khi lên máy bay. Người đứng trước bạn quay lại lấy món vừa bỏ quên trong khay."
+  when: 'year >= 2002 && year <= 2015 && age >= 7 && age <= 75 && polity == "usa"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đẩy khay về phía họ. Cả hàng nhích lên khi người ấy tìm được món mình để quên."
+      effects: { knowledge: 2 }
+
+- id: hist_us_airport_bag
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [city, ledger]
+  title: "Chỗ giữ túi ngoài cửa"
+  text: "Người sắp đi máy bay phải gửi lại một món không được mang qua chốt kiểm tra. Họ nhờ bạn tìm nơi giữ đồ và chỉ còn ít phút trước giờ vào."
+  when: 'year >= 2002 && year <= 2018 && age >= 15 && age <= 74 && polity == "usa"'
+  weight: 10.5
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ họ tới quầy đang mở"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên quầy viết phiếu nhận. Người đi cầm phiếu chạy về phía cửa kiểm tra."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Giữ hộ với giá cao hơn quầy"
+      outcomes:
+        - weight: 1
+          text: "Họ trả tiền ngay để khỏi mất lượt. Tối đó, một người nhà tới nhận đồ từ bạn."
+          effects: { wealth: 4 }
+
+- id: hist_us_katrina_shelter
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [city, desk]
+  title: "Danh sách dán sát cửa"
+  text: "Ở nơi đón người tránh bão Katrina, một tờ giấy lớn ghi tên những gia đình đang tìm nhau. Cuối tờ đã kín chữ."
+  when: 'year >= 2005 && year <= 2006 && age >= 8 && age <= 74 && polity == "usa"'
+  weight: 18
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mang thêm giấy. Một người dán tờ mới thấp xuống để ai cũng với tới."
+      effects: { relations: 2 }
+
+- id: hist_us_katrina_papers
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [western_street, envelope]
+  title: "Túi giấy tờ còn ẩm"
+  text: "Nhà mới tới sau bão Katrina muốn xin lại giấy tờ. Bạn biết nơi tiếp nhận hồ sơ. Một tiệm đề nghị trả bạn tiền nếu giới thiệu họ tới dịch vụ của tiệm trước."
+  when: 'year >= 2005 && year <= 2007 && age >= 16 && age <= 75 && polity == "usa"'
+  weight: 15
+  once: true
+  choices:
+    - id: first
+      label: "Viết rõ địa chỉ tiếp nhận"
+      outcomes:
+        - weight: 1
+          text: "Người nhà hỏi lại giờ mở cửa rồi hẹn đi cùng một người khác cũng mất giấy tờ."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Đưa danh thiếp của tiệm để lấy tiền giới thiệu"
+      outcomes:
+        - weight: 1
+          text: "Tiệm trả phần đã hẹn. Gia đình có người làm giấy hộ nhưng mất thêm phí."
+          effects: { wealth: 4 }
+
+- id: hist_us_foreclosure_boxes
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [western_street, ledger]
+  title: "Băng dính trên thùng đồ"
+  text: "Nhà bên phải dọn vì không trả nổi khoản vay mua nhà. Họ cần bán gấp chiếc bàn. Bạn biết một người sẵn lòng trả cao hơn giá đang rao."
+  when: 'year >= 2008 && year <= 2013 && age >= 17 && age <= 76 && polity == "usa"'
+  weight: 15
+  once: true
+  choices:
+    - id: first
+      label: "Gọi cho người mua và nói đúng giá họ trả"
+      outcomes:
+        - weight: 1
+          text: "Nhà bên nhận đủ tiền để thuê xe dọn. Họ gửi bạn một bức ảnh chụp căn phòng đã trống."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Mua luôn rồi bán lại lấy chênh lệch"
+      outcomes:
+        - weight: 1
+          text: "Bạn bán được bàn trong ngày. Nhà bên đã chuyển đi trước khi người mua đến lấy."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_us_job_club
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [city, desk]
+  title: "Những tờ đơn xin việc"
+  text: "Ở phòng đọc, người mất việc ngồi điền đơn cạnh người đang tìm việc đầu tiên. Người trông phòng đem ra một xấp giấy để ai cần thì lấy."
+  when: 'year >= 2008 && year <= 2013 && age >= 12 && age <= 69 && polity == "usa"'
+  weight: 13.5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chuyển xấp giấy xuống cuối bàn. Tới tối, người ngồi cạnh vẫn còn một bản nháp gấp trong tay."
+      effects: { knowledge: 2 }
+
+- id: hist_us_phone_map
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [western_street, clear]
+  title: "Chấm xanh đứng yên"
+  text: "Người nhà dùng bản đồ trên điện thoại để tìm nhà một người quen. Chấm vị trí đứng yên dù cả hai đã đi qua ngã tư."
+  when: 'year >= 2010 && year <= 2025 && age >= 7 && age <= 76 && polity == "usa"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc biển tên phố cho họ nghe. Hai người quay lại căn nhà có bậc thềm thấp."
+      effects: { knowledge: 1 }
+
+- id: hist_us_phone_photo
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [market, market_stall]
+  title: "Tấm hình trước giờ bán"
+  text: "Một người mới bày hàng nhờ bạn chụp ảnh để khách tìm được quầy. Quầy bên cạnh đề nghị trả bạn nếu chỉ đăng ảnh của họ trong buổi sáng."
+  when: 'year >= 2011 && year <= 2025 && age >= 13 && age <= 72 && polity == "usa"'
+  weight: 10.5
+  once: true
+  choices:
+    - id: first
+      label: "Gửi ảnh đã hứa cho người nhờ"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận ra tên phố trên biển phía sau. Chiều đó có người tìm đến đúng quầy."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Đăng ảnh quầy bên cạnh trước để lấy tiền"
+      outcomes:
+        - weight: 1
+          text: "Bạn được trả ngay. Ảnh quầy kia đợi tới lúc chợ gần tan mới được đăng."
+          effects: { wealth: 3 }
+          skills: { commerce: 1 }
+
+- id: hist_us_health_enrollment
+  status: draft
+  brief: usa/2000-2025
+  scene: [city, desk]
+  title: "Tờ giấy ghi ngày hết hạn"
+  text: "Một người đang chọn bảo hiểm sức khỏe nhờ bạn đọc giúp ngày đăng ký. Có chỗ tư vấn mở cửa chiều nay. Dịch vụ quen của bạn cũng nhận làm hồ sơ có thu phí."
+  when: 'year >= 2013 && year <= 2025 && age >= 18 && age <= 75 && polity == "usa"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ tới nơi có người hướng dẫn miễn phí"
+      outcomes:
+        - weight: 1
+          text: "Người ấy gạch ngày hẹn trên lịch rồi hỏi có thể rủ hàng xóm đi cùng không."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Nhận làm hồ sơ lấy tiền"
+      outcomes:
+        - weight: 1
+          text: "Bạn hoàn tất hồ sơ đúng hạn. Họ chuyển tiền công như đã hẹn."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_us_health_letter
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [western_street, envelope]
+  title: "Phong thư cần đọc hai lần"
+  text: "Nhà bạn nhận thư báo về bảo hiểm sức khỏe sau đợt đăng ký. Mỗi người đọc đến một dòng lại tìm lịch để đối chiếu."
+  when: 'year >= 2014 && year <= 2025 && age >= 9 && age <= 74 && polity == "usa"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn khoanh ngày bắt đầu có bảo hiểm. Người nhà cất thư vào chỗ để giấy tờ chung."
+      effects: { knowledge: 2 }
+
+- id: hist_us_marriage_line
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [city, day]
+  title: "Bó hoa ngoài văn phòng"
+  text: "Sau phán quyết công nhận hôn nhân đồng giới trên toàn quốc, trước văn phòng cấp giấy có đôi đem theo hoa. Họ chuyền bó hoa qua lại khi đến lượt ký."
+  when: 'year >= 2015 && year <= 2017 && age >= 8 && age <= 73 && polity == "usa"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một bông rơi xuống bậc thềm. Bạn nhặt lên, họ cài lại vào giữa bó."
+      effects: { happiness: 2 }
+
+- id: hist_us_marriage_photo
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [city, clear]
+  title: "Bức ảnh trên bậc thềm"
+  text: "Hai người vừa nhận giấy kết hôn nhờ bạn chụp hộ. Họ muốn giữ bức ảnh trong nhà, còn trang tin địa phương đang trả tiền mua ảnh ở chỗ cấp giấy."
+  when: 'year >= 2015 && year <= 2025 && age >= 17 && age <= 73 && polity == "usa"'
+  weight: 10.5
+  once: true
+  choices:
+    - id: first
+      label: "Gửi riêng tấm ảnh cho hai người"
+      outcomes:
+        - weight: 1
+          text: "Bạn chờ họ xem lại rồi chụp thêm một tấm. Cả hai cùng chọn tấm thứ hai."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán ảnh cho trang tin"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận tiền ảnh. Hai người thấy tấm ảnh xuất hiện trên trang tin ngay chiều đó."
+          effects: { wealth: 4, relations: -1 }
+
+- id: hist_us_remote_lesson
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [western_street, desk]
+  title: "Tiếng giảng bị ngắt"
+  text: "Lớp học qua mạng. Đến phần chữa bài, tiếng người dạy đứt quãng. Một bạn nhắn hỏi bạn có nghe được câu cuối không."
+  when: 'year >= 2020 && year <= 2021 && age >= 6 && age <= 17 && polity == "usa"'
+  weight: 18
+  once: true
+  choices:
+    - id: first
+      label: "Chép lại phần nghe được cho bạn ấy"
+      outcomes:
+        - weight: 1
+          text: "Hai người so vở sau buổi học và tìm ra dòng còn thiếu."
+          effects: { relations: 3 }
+          deeds: [study]
+    - id: second
+      label: "Giữ phần ghi cho mình để làm trước"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm xong bài sớm và đóng vở. Đến tối, bạn ấy vẫn hỏi lại trong nhóm."
+          effects: { happiness: 2 }
+          skills: { scholarship: 1 }
+
+- id: hist_us_school_device
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [western_street, desk]
+  title: "Hai giờ học trùng nhau"
+  text: "Cả nhà chỉ có một máy dùng được để học qua mạng. Đến giữa buổi, hai lớp cùng yêu cầu bật máy."
+  when: 'year >= 2020 && year <= 2021 && age >= 7 && age <= 17 && polity == "usa"'
+  weight: 16.5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một người chuyển sang đọc bài trên giấy. Tới giờ nghỉ, cả nhà ngồi lại để sửa lịch ngày mai."
+      effects: { knowledge: 2, happiness: -1 }
+
+- id: hist_us_library_application
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [city, desk]
+  title: "Con trỏ nhấp nháy cuối đơn"
+  text: "Ở thư viện, người ngồi máy bên chưa biết nộp đơn xin việc qua mạng. Giờ của bạn sắp hết, nhưng bàn tiếp theo còn trống."
+  when: 'year >= 2003 && year <= 2025 && age >= 16 && age <= 73 && polity == "usa"'
+  weight: 10.5
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ người ấy chỗ gửi đơn rồi đổi bàn"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận được thư xác báo. Bạn chuyển sang bàn còn trống để làm tiếp."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Đòi một khoản để nộp giúp ngay"
+      outcomes:
+        - weight: 1
+          text: "Họ trả tiền và nhận được thư báo đúng giờ. Bạn giữ đủ tiền công đã nói."
+          effects: { wealth: 3 }
+
+- id: hist_us_library_curbside
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [western_street, rain]
+  title: "Túi sách ngoài hiên"
+  text: "Thư viện hẹn người mượn ra hiên nhận sách. Mưa tạt vào bậc dưới, người trực phải kê các túi giấy lên cao."
+  when: 'year >= 2020 && year <= 2022 && age >= 7 && age <= 72 && polity == "usa"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đến đúng lượt. Tên bạn còn khô nguyên trên mép túi."
+      effects: { happiness: 2 }
+
+- id: hist_us_foreclosure_sign
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [western_street, day]
+  title: "Biển mới trước căn nhà cũ"
+  text: "Sau đợt nhiều nhà bị siết nợ, căn nhà đầu phố vẫn chưa có người dọn tới. Cỏ đã mọc sát chân tấm biển rao bán."
+  when: 'year >= 2008 && year <= 2014 && age >= 7 && age <= 71 && polity == "usa"'
+  weight: 10.5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giúp người hàng xóm nhổ cỏ dọc lối đi. Bậc cửa vẫn còn dấu chậu hoa."
+      effects: { relations: 2 }
+
+- id: hist_us_phone_route
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [western_street, desk]
+  title: "Lối đi trên màn hình"
+  text: "Một cửa tiệm nhờ bạn sửa chỉ đường vì người mua cứ tới nhầm cửa sau. Chủ quầy khác hỏi mua quyền được hiện đầu tiên trên tờ hướng dẫn bạn đang làm."
+  when: 'year >= 2012 && year <= 2025 && age >= 16 && age <= 72 && polity == "usa"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Ghi rõ ngõ nào dẫn vào cửa trước"
+      outcomes:
+        - weight: 1
+          text: "Một người giao hàng theo hướng dẫn đến đúng chỗ. Chủ tiệm ghi thêm giờ mở cửa lên tờ giấy."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Dành dòng đầu cho quầy trả tiền"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận phần công đã hứa. Khách đọc xuống dòng thứ hai mới thấy lối mình cần."
+          effects: { wealth: 3 }
+          skills: { commerce: 1 }
+
+- id: hist_us_airport_postcard
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [city, envelope]
+  title: "Tấm bưu thiếp ở sảnh đi"
+  text: "Người nhà tiễn khách ở sảnh, trước chỗ soát vé. Người sắp đi đưa bạn tấm bưu thiếp chưa viết, bảo giữ lại cho tới lần gặp sau."
+  when: 'year >= 2002 && year <= 2012 && age >= 5 && age <= 12 && polity == "usa"'
+  weight: 18
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn viết ngày lên góc tấm thiếp. Người nhà cất giúp vào ngăn nhỏ trong túi."
+      effects: { relations: 2 }
+
+- id: hist_us_katrina_school_arrival
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [western_street, desk]
+  title: "Ngăn bàn vừa dọn"
+  text: "Lớp có một bạn mới chuyển tới sau bão Katrina. Trong lúc chờ sách, bạn ấy nhìn sang tấm bản đồ đã dán trên bàn bạn."
+  when: 'year >= 2005 && year <= 2007 && age >= 6 && age <= 15 && polity == "usa"'
+  weight: 19.5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn dịch tấm bản đồ qua giữa hai bàn rồi chỉ chỗ cả hai đang ngồi."
+      effects: { relations: 2 }
+
+- id: hist_us_job_application_receipt
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [city, desk]
+  title: "Một bản đơn đem về"
+  text: "Người nhà in đơn xin việc ở thư viện, nhưng chỉ lấy tờ cuối rồi vội đứng dậy. Bạn thấy giấy còn chạy ra ở đầu máy."
+  when: 'year >= 2008 && year <= 2014 && age >= 10 && age <= 19 && polity == "usa"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn bắt kịp ngoài cửa, trao nốt mấy tờ còn ấm. Người nhà ghé lại bàn để xếp theo thứ tự."
+      effects: { relations: 2 }
+
+- id: hist_us_library_reading_stamp
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [city, desk]
+  title: "Dấu mực cuối trang"
+  text: "Thư viện cho bạn một tấm phiếu để ghi sách đọc trong hè. Còn một ô trống, vừa đủ để đóng dấu cuối cùng."
+  when: 'year >= 2000 && year <= 2019 && age >= 5 && age <= 13 && polity == "usa"'
+  weight: 18
+  once: true
+  choices:
+    - id: first
+      label: "Đọc hết cuốn cuối rồi quay lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn đem phiếu tới muộn hơn bạn bè. Người trực vẫn đóng dấu và hỏi bạn thích đoạn nào nhất."
+          effects: { knowledge: 2 }
+          deeds: [study]
+    - id: second
+      label: "Ghi cuốn mới đọc được nửa để lấy dấu ngay"
+      outcomes:
+        - weight: 1
+          text: "Bạn đủ dấu đổi một chiếc kẹp sách. Phần còn lại của cuốn truyện vẫn nằm ở bàn cạnh giường."
+          effects: { happiness: 3 }
+
+- id: hist_us_library_story_floor
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [city, day]
+  title: "Tấm đệm gần người đọc"
+  text: "Buổi kể chuyện ở thư viện sắp bắt đầu. Chỗ sát người đọc đã kín, nhưng ở hàng sau còn một tấm đệm chưa ai lấy."
+  when: 'year >= 2000 && year <= 2019 && age >= 4 && age <= 10 && polity == "usa"'
+  weight: 18
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn kéo đệm sang bên cạnh người vừa tới. Khi sách mở, cả hai nghiêng đầu về cùng một phía để nhìn hình."
+      effects: { happiness: 3 }
+
+- id: hist_us_family_photo_zoom
+  status: draft
+  sensitive: true
+  brief: usa/2000-2025
+  scene: [western_street, hearth]
+  title: "Một góc bàn trong ảnh"
+  text: "Người nhà đưa bạn xem ảnh vừa chụp ở bữa ăn. Bạn kéo ảnh ra lớn hơn và nhận ra bàn tay của người đứng ngoài khung."
+  when: 'year >= 2010 && year <= 2025 && age >= 5 && age <= 14 && polity == "usa"'
+  weight: 18
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhờ chụp thêm một tấm có đủ mặt. Lần này mọi người chờ bạn chạy vào rồi mới bấm."
+      effects: { relations: 2, happiness: 1 }
+
+# 2025-2075
+- id: hist_us_shared_kitchen
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [western_street, hearth]
+  title: "Ba nét bút trên lịch bếp"
+  text: "Nhà có ba thế hệ sống chung. Trên lịch bếp, mỗi người ghi giờ về bằng một màu. Hôm nay có hai nét đè lên nhau."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 16 && polity == "usa"'
+  weight: 1.6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mang lịch ra bàn ăn. Cả nhà dịch bữa tối muộn hơn một chút để người về sau còn kịp ngồi cùng."
+      effects: { relations: 2 }
+
+- id: hist_us_room_swap
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, hearth]
+  title: "Đổi phòng một tuần"
+  text: "Một người lớn tuổi về ở cùng nhà trong một tuần. Cả nhà muốn nhường phòng tầng dưới của bạn cho họ để khỏi phải leo cầu thang. Phòng trên gác vừa đủ chỗ kê bàn làm việc."
+  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 78 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Chuyển bàn lên căn phòng nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Người mới về đặt giày ngay cạnh cửa. Đến tối, họ gọi bạn xuống ăn hết phần bánh còn lại."
+          effects: { relations: 4 }
+          deeds: [service]
+    - id: second
+      label: "Đòi tiền mới chịu đổi phòng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận khoản cả nhà góp rồi chuyển bàn lên gác. Người lớn tuổi có phòng mới nhưng cả nhà phải hoãn mua cái tủ đã tính."
+          effects: { happiness: 3, wealth: 2 }
+
+- id: hist_us_library_room
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [city, desk]
+  title: "Mười phút cuối trong phòng họp"
+  text: "Nhóm bạn đặt phòng ở thư viện để tập thuyết trình. Nhóm sau đã đứng ngoài cửa. Một người của bạn muốn giữ phòng thêm để tập nốt."
+  when: 'year >= 2025 && year <= 2075 && age >= 16 && age <= 76 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Dọn bàn đúng giờ"
+      outcomes:
+        - weight: 1
+          text: "Nhóm sau vào đủ chỗ và hỏi bạn có muốn mượn giá để tranh vào buổi tới không."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Giữ phòng thêm một lượt tập"
+      outcomes:
+        - weight: 1
+          text: "Nhóm bạn sửa được đoạn cuối. Người ngoài cửa đề nghị thư viện ghi lại giờ bàn giao."
+          effects: { knowledge: 3, heat: 1 }
+          skills: { persuasion: 1 }
+
+- id: hist_us_library_photo
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [city, desk]
+  title: "Bức ảnh chụp trước khi có hàng cây"
+  text: "Thư viện đặt một tấm ảnh phố lên bàn để ai nhận ra địa điểm thì ghi vào mặt sau. Người ngồi cạnh nhớ tên cửa tiệm nhưng chưa nhớ số nhà."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 73 && polity == "usa"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tìm thêm ảnh cùng con phố. Trong tấm thứ hai, bạn đọc được số nhà trên khung cửa."
+      effects: { knowledge: 2 }
+      skills: { scholarship: 1 }
+
+- id: hist_us_oral_history
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [western_street, desk]
+  title: "Một đoạn muốn giữ lại"
+  text: "Bạn giúp ghi lời kể về con phố cũ. Người kể đồng ý lưu phần nói về cửa tiệm nhưng muốn bỏ đoạn kể chuyện riêng của gia đình."
+  when: 'year >= 2025 && year <= 2075 && age >= 17 && age <= 74 && polity == "usa"'
+  weight: 1.6
+  once: true
+  choices:
+    - id: first
+      label: "Cắt đoạn người kể yêu cầu"
+      outcomes:
+        - weight: 1
+          text: "Người ấy nghe lại rồi cho gửi bản ghi vào kho của thư viện."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ đoạn riêng để bán cho chuyên mục địa phương"
+      outcomes:
+        - weight: 1
+          text: "Tòa soạn trả tiền cho đoạn thú vị nhất. Người kể nghe bản được đăng khi hàng xóm gửi sang."
+          effects: { wealth: 4, relations: -1 }
+
+- id: hist_us_pitch_chalk
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [western_street, day]
+  title: "Hai đầu sân cùng có người"
+  text: "Hai nhóm tới sân công cộng mà chỉ một nhóm có giờ đặt. Bên chưa có giờ kéo gôn nhỏ ra mép sân để tập chuyền trong lúc đợi."
+  when: 'year >= 2025 && year <= 2075 && age >= 7 && age <= 16 && polity == "usa"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chạy nhặt quả bóng lăn qua vạch. Lúc đến lượt, cả hai nhóm cùng chuyển gôn về chỗ cũ."
+      effects: { happiness: 2, relations: 1 }
+
+- id: hist_us_pitch_slot
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [western_street, ledger]
+  title: "Lượt sân chiều thứ bảy"
+  text: "Đội của bạn đã đặt sân rồi đổi lịch. Một đội quen đề nghị trả tiền để bạn nhường lượt ấy, trong khi trên bảng còn có nhóm đang chờ chỗ trống."
+  when: 'year >= 2025 && year <= 2075 && age >= 15 && age <= 66 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Trả lượt sân để nhóm đang chờ nhận"
+      outcomes:
+        - weight: 1
+          text: "Người trực điền tên mới lên bảng. Lần sau nhóm ấy giúp bạn tìm đủ người cho một trận tập."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhường riêng cho đội chịu trả"
+      outcomes:
+        - weight: 1
+          text: "Bạn có tiền trước giờ đá. Nhóm đang chờ chỉ biết sân có người khi ra đến nơi."
+          effects: { wealth: 4 }
+
+- id: hist_us_access_drain
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [western_street, rain]
+  title: "Mép đường sau cơn mưa"
+  text: "Sau cơn mưa, cát đọng thành gờ ở chỗ dốc xuống lề. Một người dùng xe lăn phải vòng sang góc kế tiếp."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 73 && polity == "usa"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chỉ chỗ cát đọng cho người quét đường. Lần quay lại, lối xuống đã bằng mặt."
+      effects: { knowledge: 2 }
+
+- id: hist_us_access_cart
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [market, market_stall]
+  title: "Xe đẩy cạnh lối xuống"
+  text: "Trong buổi chợ, chỗ thuận tiện nhất để đặt xe hàng lại chắn đoạn dốc. Người bán cùng dãy bảo cứ để đó đến hết lượt khách."
+  when: 'year >= 2025 && year <= 2075 && age >= 15 && age <= 75 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Đẩy xe sát dãy bàn"
+      outcomes:
+        - weight: 1
+          text: "Bạn phải đi thêm một đoạn mỗi lượt lấy hàng. Khách dùng xe lăn xuống lề ngay trước quầy."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Giữ chỗ bán thuận tay"
+      outcomes:
+        - weight: 1
+          text: "Bạn bán thêm được mấy món. Người dùng lối xuống phải nhờ người đi cùng tìm đường vòng."
+          effects: { wealth: 4 }
+
+- id: hist_us_garden_water
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [village, day]
+  title: "Hai ô trống trên lịch tưới"
+  text: "Lịch tưới vườn chung còn hai ca bỏ trống. Người có luống sát cổng hứa biếu bạn ít rau nếu bạn gạch tên họ khỏi ca sáng mai."
+  when: 'year >= 2025 && year <= 2075 && age >= 15 && age <= 75 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Cùng tìm người đổi ca"
+      outcomes:
+        - weight: 1
+          text: "Một người nhận tưới giúp. Chủ luống ghi tên vào một ca khác."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Bỏ tên khỏi lịch để lấy phần rau"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang rau về. Đến hôm ấy, người giữ chìa khóa phải gọi tìm người tưới."
+          effects: { wealth: 3, relations: -1 }
+
+- id: hist_us_garden_path
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [village, summer]
+  title: "Lối nhỏ giữa hai luống"
+  text: "Cành đậu vươn qua lối đi trong vườn chung. Mỗi lần có người đi qua, họ phải nâng cành lên khỏi vai."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 74 && polity == "usa"'
+  weight: 1.6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giúp buộc cành gọn về phía luống. Chiếc xe chở đất đi qua mà không làm rụng thêm chiếc lá nào."
+      effects: { relations: 2 }
+      skills: { craft: 1 }
+
+- id: hist_us_music_case
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [western_street, desk]
+  title: "Chiếc hộp đựng nhạc cụ"
+  text: "Nhạc cụ của trường được chuyền từ người học trước sang người học sau. Trong hộp còn một mẩu giấy nhắc vuốt phẳng miếng lót trước khi cất."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 17 && polity == "usa"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đặt mẩu giấy lại đúng chỗ. Lần sau mở hộp, bạn tìm được ngay chỗ đặt tay."
+      effects: { knowledge: 2, happiness: 1 }
+
+- id: hist_us_music_room
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [city, night]
+  title: "Một giá nhạc còn chắc chân"
+  text: "Hai nhóm tới tập trong cùng một tối mà phòng chỉ còn một giá nhạc đứng vững. Một người buôn đồ cũ đề nghị đổi lấy giá ấy. Họ sẽ đưa bạn một giá lỏng chân và bù thêm tiền."
+  when: 'year >= 2025 && year <= 2075 && age >= 13 && age <= 73 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Cho hai nhóm dùng chung theo lượt"
+      outcomes:
+        - weight: 1
+          text: "Nhóm kia nhường thêm mười phút khi tập xong. Mọi người gấp giá lại trước lúc ra về."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Bán giá tốt rồi đem cái lỏng chân về thay"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận phần chênh. Tối đó, nhóm đến sau phải tự chèn chân giá."
+          effects: { wealth: 4, heat: 1 }
+          deeds: [theft]
+
+- id: hist_us_repair_zip
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [western_street, desk]
+  title: "Khóa kéo mắc ở giữa"
+  text: "Buổi sửa đồ chung có người mang đến chiếc áo bị kẹt khóa. Người ngồi bàn sửa mời bạn đứng gần để nhìn cho rõ."
+  when: 'year >= 2025 && year <= 2075 && age >= 9 && age <= 75 && polity == "usa"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ mép áo khỏi cuộn. Khi kéo thử lần nữa, người mang áo bật cười vì tiếng khóa chạy qua chỗ mắc."
+      effects: { happiness: 2 }
+      skills: { craft: 1 }
+
+- id: hist_us_tool_return
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [western_street, ledger]
+  title: "Một món còn thiếu trong hộp"
+  text: "Bạn đem trả bộ dụng cụ mượn chung. Kiểm lại mới thấy thiếu một món. Người đứng cạnh bảo có thể đóng hộp ngay để khỏi phải trả tiền thay."
+  when: 'year >= 2025 && year <= 2075 && age >= 16 && age <= 75 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Nói rõ món nào còn thiếu"
+      outcomes:
+        - weight: 1
+          text: "Người coi tủ cho bạn thêm một ngày để tìm. Tối đó bạn thấy món ấy dưới tấm giẻ ở nhà."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Trả hộp như thể còn đủ"
+      outcomes:
+        - weight: 1
+          text: "Bạn không phải trả tiền thay ngay. Người mượn sau phải đem hộp lại để báo thiếu."
+          effects: { wealth: 3, heat: 1 }
+          skills: { deception: 1 }
+
+- id: hist_us_bird_count
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [village, clear]
+  title: "Hai tiếng gọi từ cùng một cành"
+  text: "Nhóm đi đếm chim dừng lại bên hàng cây. Có người nghe hai tiếng kêu liên tiếp và muốn ghi là hai con. Bạn chỉ trông thấy một."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 76 && polity == "usa"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đợi cho tới khi con chim nhảy sang cành khác rồi mới ghi vào phiếu."
+      effects: { knowledge: 2 }
+      deeds: [study]
+
+- id: hist_us_walk_route
+  status: draft
+  sensitive: true
+  brief: usa/2025-2075
+  scene: [western_street, clear]
+  title: "Mũi tên trước ngã rẽ"
+  text: "Nhóm đi bộ muốn vẽ lối qua mấy con phố ít xe. Một cửa hiệu hứa trả công nếu bạn vẽ đường vòng qua quầy của họ."
+  when: 'year >= 2025 && year <= 2075 && age >= 14 && age <= 75 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Vẽ lối nhóm đã đi thử"
+      outcomes:
+        - weight: 1
+          text: "Người dẫn đoàn dùng ngay tấm bản đồ ấy. Tới ngã rẽ, mọi người vẫn đi kịp nhau."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Vẽ vòng qua cửa hiệu lấy tiền công"
+      outcomes:
+        - weight: 1
+          text: "Cửa hiệu trả tiền và có thêm khách ghé. Nhóm đi bộ phải bớt một đoạn ở cuối đường."
+          effects: { wealth: 4 }
+
+- id: hist_us_kitchen_label
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, hearth]
+  title: "Hộp bánh để bên nào"
+  text: "Nhà đông người nên ai cũng ghi tên lên hộp thức ăn. Có hai hộp cùng một màu, một hộp để dành mang sang nhà hàng xóm."
+  when: 'year >= 2025 && year <= 2075 && age >= 22 && age <= 82 && polity == "usa"'
+  weight: 1.6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tìm được hộp đúng nhờ mẩu giấy gấp dưới đáy. Người nhà đề nghị lần sau dùng hai màu khác nhau."
+      effects: { happiness: 2 }
