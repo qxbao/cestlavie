@@ -26,8 +26,15 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Pending Bint knowledge candidates.
 
 **Next, in order**
-1. Complete the phase 6 content review pipeline.
-2. Phase 3d Money, Occupations & spending, then 3e Residence & migration and 3f Causes of death (designed 2026-11-27, ADR 0005 and 0006). Their Bint tickets are created only when the user asks.
+1. Phase 3d Money, Occupations & spending (designed 2026-11-27, ADR 0005 and 0006), plan ticket `01M8CTN1KXBVTTMCSE7G7X6WPP`; tickets created, not started. Bint roles (planner, implementer, reviewer) run on the Codex harness. Child tickets, run in order:
+   - 3d-0 Identity at birth — `01M8CTQXYK6VDHPM39ESW7KAB0`
+   - 3d-1 Economic data — `01M8CTQYPFRGDX77JYFKG3TWKZ` (after 3d-0)
+   - 3d-2 Money engine — `01M8CTQZDPGASEPW4CQP24Y7GH` (after 3d-1)
+   - 3d-3 Occupations and Focus — `01M8CTR04JCJ1ZDSY6C0JEMPF6` (after 3d-2)
+   - 3d-4 Assets, Businesses, Hobbies, Habits, spending — `01M8CTR0VNH2FBRHP6EHP119FT` (after 3d-3)
+   - 3d-5 Afterlife Money — `01M8CTR1JXQTJBSVRZV1800SCK` (after 3d-2)
+   - 3d-6 Money UI — `01M8CTR2A6ZH9Z934BTTMF16MA` (after 3d-4 and 3d-5)
+2. Phase 3e Residence & migration — `01M8CTRG7VEPWVJYSHGA2Q8VSA` (after 3d-6); phase 3f Causes of death — `01M8CTRGZJ4BE7BQJ11PJ590AV` (after 3d-4).
 3. Then 7, 8, 9, 10 per the table below.
 
 **Known gaps**
@@ -61,9 +68,9 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 5a | Cycle & Souls | Multiple Souls per account, rebirth into one's own lineage, meeting familiar Souls, Veneration from simulated descendants, watching the living (bless/haunt), Dissolution and Abiding endings, Chronicle | 5 | ✅ |
 | 5b | Future & World Line | Authored 2025–2075 scenarios (conflicts, climate, AI, pandemics) drawn per Soul into a fixed World Line; End of the Three Worlds outcome: Kalpa turn (timeline restarts at 1850, new World Line, Kalpa-crosser Imprint, one-time exit to Abiding/Buddhahood) | 4 | ✅ |
 | 6 | Content waves | Historical events and Pursuit content per Territory and era (wars, famines, revolutions, colonial rule, partition…), more dark and bright paths, Anomalies, historical figures in the Afterlife (died before 1950). Several waves, each a ticket; LLM-drafted, human-reviewed | 20 | ⏳ 6a–6g drafts landed, review pending |
-| 3d | Money, Occupations & spending | Identity at birth (sex per ADR 0006, culture-structured names, Temperament, Gifts); Money as the truth with Wealth derived (ADR 0005); period currencies with inflation and redenominations; income, cost of living, debt, inheritance; Occupations with rank ladders, job offers by sector shares, Credentials, retirement, Focus; Assets, Businesses, Hobbies, Habits and the Spend & invest panel (bright and dark); Afterlife Money per Cosmology (Islam left out); money panel UI. Child tickets: 3d-0 identity → 3d-1 economic data → 3d-2 Money engine → 3d-3 Occupations + Focus → 3d-4 Assets, Businesses, spending, Hobbies, Habits; 3d-5 Afterlife Money (after 3d-2); 3d-6 UI (after 3d-4 and 3d-5) | 15 | ⏳ designed, tickets not created |
-| 3e | Residence & migration | Rural/urban Residence by urbanisation rate; migration between Territories with content (card or spend, risky illegal routes); history cards follow the Territory of Residence (needs an ADR) | 5 | ⏳ designed, tickets not created |
-| 3f | Causes of death | Cause drawn from the Territory–era cause-of-death mix, shifted by Habits and Occupation; shown on the death line and read by Judgment | 2 | ⏳ designed, tickets not created |
+| 3d | Money, Occupations & spending | Identity at birth (sex per ADR 0006, culture-structured names, Temperament, Gifts); Money as the truth with Wealth derived (ADR 0005); period currencies with inflation and redenominations; income, cost of living, debt, inheritance; Occupations with rank ladders, job offers by sector shares, Credentials, retirement, Focus; Assets, Businesses, Hobbies, Habits and the Spend & invest panel (bright and dark); Afterlife Money per Cosmology (Islam left out); money panel UI. Child tickets: 3d-0 identity → 3d-1 economic data → 3d-2 Money engine → 3d-3 Occupations + Focus → 3d-4 Assets, Businesses, spending, Hobbies, Habits; 3d-5 Afterlife Money (after 3d-2); 3d-6 UI (after 3d-4 and 3d-5) | 15 | ⏳ tickets created |
+| 3e | Residence & migration | Rural/urban Residence by urbanisation rate; migration between Territories with content (card or spend, risky illegal routes); history cards follow the Territory of Residence (needs an ADR) | 5 | ⏳ ticket created |
+| 3f | Causes of death | Cause drawn from the Territory–era cause-of-death mix, shifted by Habits and Occupation; shown on the death line and read by Judgment | 2 | ⏳ ticket created |
 | 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ⏳ |
 | 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install; life map, birth-cohort survival curve, Territory–year facts panel, history-notes toggle (off by default); controls: to next decision, auto mode, light/dark theme | 4 | ⏳ |
 | 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies (incl. the known gap: dark paths' worst 10% must fall harder than bright ones — today the floor is set by early deaths, so the rule is reported, not asserted), pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ⏳ |
