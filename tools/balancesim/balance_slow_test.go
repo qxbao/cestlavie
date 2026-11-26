@@ -169,16 +169,23 @@ func TestAfterDeathDoesNotPunishDarkLives(t *testing.T) {
 	PrintAfterlife(&sb, r)
 	t.Log("\n" + sb.String())
 
+	checkAfterlifeStandings(t, r.Standings)
+}
+
+func checkAfterlifeStandings(t *testing.T, standings map[string]*balance.Standing) {
+	t.Helper()
 	const minSouls = 40 // a Cosmology with fewer Souls of either kind is too thin to judge
 	const floor = 0.5   // a Cosmology below this share of the bright Souls' standing punishes dark Lives
 	const equal = 0.95  // at or above it dark Lives are treated equal or better
 	judged, fair := 0, 0
-	for _, k := range slices.Sorted(maps.Keys(r.Standings)) {
-		s := r.Standings[k]
+	for _, k := range slices.Sorted(maps.Keys(standings)) {
+		s := standings[k]
 		if s.DarkN < minSouls || s.BrightN < minSouls {
 			t.Logf("%s: %d dark and %d bright Souls, too few to judge", k, s.DarkN, s.BrightN)
 			continue
 		}
+		t.Logf("%s: %d dark and %d bright Souls, ladder shares %.3f and %.3f (%.3fx)",
+			k, s.DarkN, s.BrightN, s.Dark, s.Bright, s.Ratio())
 		judged++
 		switch ratio := s.Ratio(); {
 		case ratio < floor:

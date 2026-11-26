@@ -120,3 +120,81 @@
     - { role: friend, chance: 0.08 }
     - { role: accomplice, chance: 0.1 }
     - { role: spouse, chance: 0.16 }
+
+# Phase 6f. These ladders represent particular forms of work available in the listed settings.
+- id: monk
+  name: Nương cửa chùa
+  min_age: 16
+  max_age: 120
+  when: year < 2025 && (territory in ["vietnam_north", "vietnam_south", "china"] || (territory == "usa" && year >= 1950))
+  growth:
+    stats: { devotion: 2 }
+    skills: { spirituality: 2, persuasion: 1 }
+  meets:
+    - { role: friend, chance: 0.08 }
+    - { role: patron, chance: 0.05 }
+
+- id: spy
+  name: Nghề do thám
+  min_age: 18
+  max_age: 72
+  when: year >= 1900 && territory in ["uk", "usa", "russia", "china", "vietnam_north", "vietnam_south"]
+  growth:
+    stats: { wealth: 1, heat: 3, underworld: 1 }
+    skills: { stealth: 2, deception: 1 }
+  meets:
+    - { role: accomplice, chance: 0.12 }
+    - { role: enemy, chance: 0.04 }
+    - { role: spouse, chance: 0.12 }
+
+- id: trafficker
+  name: Đường dây mua bán người
+  min_age: 18
+  max_age: 72
+  when: year >= 1900 && territory in ["vietnam_north", "vietnam_south", "uk", "usa", "india", "china"]
+  growth:
+    stats: { wealth: 1, heat: 3, underworld: 2 }
+    skills: { deception: 2, commerce: 1 }
+  meets:
+    - { role: accomplice, chance: 0.13 }
+    - { role: patron, chance: 0.05 }
+    - { role: spouse, chance: 0.12 }
+
+- id: artist
+  name: Nghiệp sáng tác
+  min_age: 16
+  max_age: 95
+  when: year >= 1880 && territory in ["vietnam_north", "vietnam_south", "china", "india", "russia", "uk", "usa"]
+  growth:
+    stats: { knowledge: 1 }
+    skills: { craft: 2, persuasion: 1 }
+  meets:
+    - { role: friend, chance: 0.08 }
+    - { role: patron, chance: 0.06 }
+    - { role: spouse, chance: 0.13 }
+
+- id: revolutionary
+  name: Đường cách mạng
+  min_age: 17
+  max_age: 75
+  when: year >= 1880 && year < 2025 && territory in ["vietnam_north", "vietnam_south", "china", "russia", "india", "usa"]
+  growth:
+    stats: { heat: 2 }
+    skills: { persuasion: 2, scholarship: 1 }
+  meets:
+    - { role: friend, chance: 0.06 }
+    - { role: patron, chance: 0.04 }
+    - { role: accomplice, chance: 0.08 }
+
+- id: healer
+  name: Nghề chữa bệnh
+  min_age: 16
+  max_age: 85
+  when: year >= 1880 && territory in ["vietnam_north", "vietnam_south", "india", "uk", "usa"]
+  growth:
+    stats: { knowledge: 1 }
+    skills: { craft: 2, scholarship: 1 }
+  meets:
+    - { role: patron, chance: 0.05 }
+    - { role: friend, chance: 0.09 }
+    - { role: spouse, chance: 0.14 }

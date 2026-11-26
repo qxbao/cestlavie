@@ -28,6 +28,23 @@ const (
 // Paths are the six proof paths and the default Pursuit, in report order.
 var Paths = []string{"civil", "trade", "military", "gang", "corrupt", "con", "daily"}
 
+type pursuitCohort struct {
+	pursuit string
+	bright  string
+	birth   balance.BirthCohort
+}
+
+// The Phase 6f ladders have era and Territory gates. Compare dark paths with bright
+// paths on the same births and retain the original proof paths' worldwide cohorts.
+var phase6fCohorts = []pursuitCohort{
+	{pursuit: "monk", birth: balance.BirthCohort{Territory: "vietnam_north", From: 1870, To: 1890}},
+	{pursuit: "spy", bright: "civil", birth: balance.BirthCohort{Territory: "uk", From: 1930, To: 1945}},
+	{pursuit: "trafficker", bright: "trade", birth: balance.BirthCohort{Territory: "uk", From: 1950, To: 1965}},
+	{pursuit: "artist", birth: balance.BirthCohort{Territory: "vietnam_north", From: 1900, To: 1920}},
+	{pursuit: "revolutionary", birth: balance.BirthCohort{Territory: "vietnam_north", From: 1880, To: 1905}},
+	{pursuit: "healer", birth: balance.BirthCohort{Territory: "uk", From: 1920, To: 1930}},
+}
+
 func main() {
 	n := flag.Int("n", 10000, "Lives per path")
 	seed := flag.Uint64("seed", 1, "first seed")
@@ -69,16 +86,26 @@ func main() {
 		PrintAfterlife(os.Stdout, r)
 		return
 	}
-	for _, p := range Paths {
-		if *only != "" && *only != p {
-			continue
-		}
-		r, err := balance.Simulate(b, balance.Config{Pursuit: p, Lives: *n, Seed: *seed})
+	reportPath := func(p string, cohort balance.BirthCohort) {
+		r, err := balance.Simulate(b, balance.Config{Pursuit: p, Lives: *n, Seed: *seed, Cohort: cohort})
 		if err != nil {
 			fmt.Fprintln(os.Stderr, err)
 			os.Exit(1)
 		}
 		Print(os.Stdout, r)
+	}
+	for _, p := range Paths {
+		if *only == "" || *only == p {
+			reportPath(p, balance.BirthCohort{})
+		}
+	}
+	for _, p := range phase6fCohorts {
+		if *only == "" || *only == p.pursuit {
+			reportPath(p.pursuit, p.birth)
+			if *only == "" && p.bright != "" {
+				reportPath(p.bright, p.birth)
+			}
+		}
 	}
 	if *only == "" {
 		cr, err := balance.CycleSimulate(b, cycleSouls, *seed)
@@ -173,6 +200,9 @@ func sortedKeys[V any](m map[string]V) []string {
 // Print writes one report: per-axis median / mean / P10–P90 plus cadence and arrest figures.
 func Print(w io.Writer, r balance.Report) {
 	fmt.Fprintf(w, "== %s (%d Lives)\n", r.Pursuit, r.Lives)
+	if r.Cohort != (balance.BirthCohort{}) {
+		fmt.Fprintf(w, "births in %s, %d–%d (%d entered)\n", r.Cohort.Territory, r.Cohort.From, r.Cohort.To, r.Started)
+	}
 	fmt.Fprintf(w, "%-16s %7s %7s %7s %7s %7s\n", "axis", "median", "mean", "p10", "p90", "spread")
 	for _, a := range balance.AxisNames {
 		d := r.Axes[a]

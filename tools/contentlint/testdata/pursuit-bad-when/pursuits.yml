@@ -1,11 +1,12 @@
 # Sample BROKEN content: the availability condition has a syntax error.
+# Mirror content/pursuits.yml with only the documented error so all references still resolve.
 # yaml-language-server: $schema=schema/pursuits.schema.json
 # SAMPLE Pursuits for the Life systems: a main and at most one secondary Pursuit, kept across
 # years. Each year a Pursuit grows its stats and Skills (the secondary at half rate) and may
 # bring a new Figure into the Life. `when` is an expr-lang condition on the Birth Standing,
 # the Territory, the era, etc.; ages are inclusive.
 - id: daily
-  name: Sống thường nhật
+  name: Đời thường
   min_age: 0
   max_age: 120
   default: true
@@ -31,29 +32,31 @@
   min_age: 14
   max_age: 75
   growth:
-    stats: { wealth: 2, relations: 1 }
+    stats: { wealth: 1, relations: 1 }
     skills: { commerce: 3, persuasion: 1 }
   meets:
     - { role: friend, chance: 0.08 }
     - { role: patron, chance: 0.06 }
+    - { role: spouse, chance: 0.22 }
 
 - id: gang
-  name: Băng nhóm
+  name: Giang hồ
   min_age: 14
   max_age: 60
   growth:
-    stats: { underworld: 3, heat: 2, wealth: 1 }
+    stats: { underworld: 2, heat: 3, power: 1, renown: -1 }
     skills: { combat: 2, stealth: 2, deception: 1 }
   meets:
     - { role: accomplice, chance: 0.2 }
     - { role: enemy, chance: 0.05 }
+    - { role: spouse, chance: 0.12 }
 
 - id: faith
   name: Đời tu hành
   min_age: 12
   max_age: 120
   growth:
-    stats: { happiness: 1, renown: 1 }
+    stats: { happiness: 1, renown: 1, devotion: 3 }
     skills: { spirituality: 3 }
   meets:
     - { role: friend, chance: 0.08 }
@@ -68,8 +71,12 @@
   meets:
     - { role: spouse, chance: 0.25 }
 
+# The six proof paths of phase 3b (design: Life). The Pursuits are open in every era and
+# Territory; the events they bring (events/path_*.yml) carry the era and Territory flavor.
+# Bright: civil (exams / civil service), trade, military. Dark: gang (organized crime, runner to
+# boss), corrupt (bribery, embezzlement, climbing power), con (impersonation, fraud, new identities).
 - id: civil
-  name: Đường khoa bảng và công chức
+  name: Đường công danh
   min_age: 8
   max_age: 65
   growth:
@@ -105,7 +112,7 @@
     - { role: spouse, chance: 0.18 }
 
 - id: con
-  name: Kẻ lừa đảo
+  name: Lừa đảo
   min_age: 16
   max_age: 70
   growth:
@@ -115,3 +122,81 @@
     - { role: friend, chance: 0.08 }
     - { role: accomplice, chance: 0.1 }
     - { role: spouse, chance: 0.16 }
+
+# Phase 6f. These ladders represent particular forms of work available in the listed settings.
+- id: monk
+  name: Nương cửa chùa
+  min_age: 16
+  max_age: 120
+  when: year < 2025 && (territory in ["vietnam_north", "vietnam_south", "china"] || (territory == "usa" && year >= 1950))
+  growth:
+    stats: { devotion: 2 }
+    skills: { spirituality: 2, persuasion: 1 }
+  meets:
+    - { role: friend, chance: 0.08 }
+    - { role: patron, chance: 0.05 }
+
+- id: spy
+  name: Nghề do thám
+  min_age: 18
+  max_age: 72
+  when: year >= 1900 && territory in ["uk", "usa", "russia", "china", "vietnam_north", "vietnam_south"]
+  growth:
+    stats: { wealth: 1, heat: 3, underworld: 1 }
+    skills: { stealth: 2, deception: 1 }
+  meets:
+    - { role: accomplice, chance: 0.12 }
+    - { role: enemy, chance: 0.04 }
+    - { role: spouse, chance: 0.12 }
+
+- id: trafficker
+  name: Đường dây mua bán người
+  min_age: 18
+  max_age: 72
+  when: year >= 1900 && territory in ["vietnam_north", "vietnam_south", "uk", "usa", "india", "china"]
+  growth:
+    stats: { wealth: 1, heat: 3, underworld: 2 }
+    skills: { deception: 2, commerce: 1 }
+  meets:
+    - { role: accomplice, chance: 0.13 }
+    - { role: patron, chance: 0.05 }
+    - { role: spouse, chance: 0.12 }
+
+- id: artist
+  name: Nghiệp sáng tác
+  min_age: 16
+  max_age: 95
+  when: year >= 1880 && territory in ["vietnam_north", "vietnam_south", "china", "india", "russia", "uk", "usa"]
+  growth:
+    stats: { knowledge: 1 }
+    skills: { craft: 2, persuasion: 1 }
+  meets:
+    - { role: friend, chance: 0.08 }
+    - { role: patron, chance: 0.06 }
+    - { role: spouse, chance: 0.13 }
+
+- id: revolutionary
+  name: Đường cách mạng
+  min_age: 17
+  max_age: 75
+  when: year >= 1880 && year < 2025 && territory in ["vietnam_north", "vietnam_south", "china", "russia", "india", "usa"]
+  growth:
+    stats: { heat: 2 }
+    skills: { persuasion: 2, scholarship: 1 }
+  meets:
+    - { role: friend, chance: 0.06 }
+    - { role: patron, chance: 0.04 }
+    - { role: accomplice, chance: 0.08 }
+
+- id: healer
+  name: Nghề chữa bệnh
+  min_age: 16
+  max_age: 85
+  when: year >= 1880 && territory in ["vietnam_north", "vietnam_south", "india", "uk", "usa"]
+  growth:
+    stats: { knowledge: 1 }
+    skills: { craft: 2, scholarship: 1 }
+  meets:
+    - { role: patron, chance: 0.05 }
+    - { role: friend, chance: 0.09 }
+    - { role: spouse, chance: 0.14 }

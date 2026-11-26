@@ -6,6 +6,7 @@
 package balance
 
 import (
+	"fmt"
 	"math"
 	"math/rand/v2"
 	"runtime"
@@ -17,12 +18,20 @@ import (
 	"cestlavie/server/internal/engine"
 )
 
+// BirthCohort constrains births to one Territory and an inclusive year range.
+// The zero value draws births across the whole world and timeline.
+type BirthCohort struct {
+	Territory string
+	From, To  int
+}
+
 // Config selects what to simulate.
 type Config struct {
 	Pursuit string // main Pursuit forced from the first year it is available
 	Lives   int
-	Seed    uint64 // Life i uses seed Seed+i; Birth year and Territory are drawn
+	Seed    uint64 // Life i uses seed Seed+i
 	Workers int    // 0 = one per CPU
+	Cohort  BirthCohort
 }
 
 // Dist summarises the distribution of one Legacy axis over the simulated Lives.
@@ -56,6 +65,7 @@ const ArrestPrefix = "arrest"
 type Report struct {
 	Pursuit string
 	Lives   int
+	Cohort  BirthCohort
 	// Started is the number of Lives that spent at least MinYearsOnPath years on the path.
 	// Lives that died before the path opened (childhood) never chose it and are left out.
 	Started int
@@ -79,8 +89,26 @@ type life struct {
 	conts        []string
 }
 
+func birthRange(c *content.Bundle, cohort BirthCohort) (int, int, error) {
+	from, to := c.World.From, c.World.To
+	if cohort != (BirthCohort{}) {
+		if c.World.Territory(cohort.Territory) == nil {
+			return 0, 0, fmt.Errorf("unknown cohort Territory %q", cohort.Territory)
+		}
+		if cohort.From < from || cohort.To > to || cohort.From > cohort.To {
+			return 0, 0, fmt.Errorf("cohort birth years %d–%d outside %d–%d", cohort.From, cohort.To, from, to)
+		}
+		from, to = cohort.From, cohort.To
+	}
+	return from, to, nil
+}
+
 // Simulate runs the Lives of one Pursuit and summarises them.
 func Simulate(c *content.Bundle, cfg Config) (Report, error) {
+	from, to, err := birthRange(c, cfg.Cohort)
+	if err != nil {
+		return Report{}, err
+	}
 	res := make([]life, cfg.Lives)
 	errs := make([]error, cfg.Lives)
 	workers := cfg.Workers
@@ -90,10 +118,9 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 	// Births span the real timeline, but the simulated world runs on past its last year (the tables
 	// hold their last values): the End of the Three Worlds would cut late-born Lives short on every
 	// path alike, which only adds noise to the comparison of paths.
-	from, to := c.World.From, c.World.To
 	open := *c
 	w := *c.World
-	w.To = to + endlessWorldYears
+	w.To += endlessWorldYears
 	open.World = &w
 	var wg sync.WaitGroup
 	for wk := range workers {
@@ -101,7 +128,8 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 			for i := wk; i < cfg.Lives; i += workers {
 				seed := cfg.Seed + uint64(i)
 				year := from + int(rand.New(rand.NewPCG(seed, 0xbb67ae8584caa73b)).IntN(to-from+1))
-				res[i], errs[i] = runLife(&open, cfg.Pursuit, seed, year)
+				birth := engine.Birth{Year: year, Territory: cfg.Cohort.Territory}
+				res[i], errs[i] = runLife(&open, cfg.Pursuit, seed, birth)
 			}
 		})
 	}
@@ -117,10 +145,10 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 // endlessWorldYears pushes the simulated world's last year out of reach of any Life.
 const endlessWorldYears = 200
 
-func runLife(c *content.Bundle, target string, seed uint64, year int) (life, error) {
+func runLife(c *content.Bundle, target string, seed uint64, birth engine.Birth) (life, error) {
 	var out life
 	pick := rand.New(rand.NewPCG(seed, 0x6a09e667f3bcc909))
-	l, err := engine.Start(c, seed, engine.Birth{Year: year})
+	l, err := engine.Start(c, seed, birth)
 	if err != nil {
 		return out, err
 	}
@@ -176,7 +204,7 @@ func runLife(c *content.Bundle, target string, seed uint64, year int) (life, err
 }
 
 func summarise(cfg Config, res []life) Report {
-	r := Report{Pursuit: cfg.Pursuit, Lives: len(res), Axes: map[string]Dist{}, Continuations: map[string]int{}}
+	r := Report{Pursuit: cfg.Pursuit, Lives: len(res), Cohort: cfg.Cohort, Axes: map[string]Dist{}, Continuations: map[string]int{}}
 	var cards, years, child, caught int
 	for _, l := range res {
 		cards += l.cards

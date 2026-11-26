@@ -23,6 +23,7 @@ type AfterlifeConfig struct {
 	Seed     uint64 // Soul i uses seed Seed+i
 	Workers  int    // 0 = one per CPU
 	Pursuits []string
+	Cohort   BirthCohort
 	// Dark and Bright name the Pursuits whose Souls are compared after death (Report.Standings); the caller
 	// chooses them, the library knows no path by name.
 	Dark, Bright []string
@@ -99,6 +100,10 @@ type soulRun struct {
 
 // AfterlifeSimulate plays Cfg.Souls whole cycles and summarises them.
 func AfterlifeSimulate(c *content.Bundle, cfg AfterlifeConfig) (AfterlifeReport, error) {
+	from, to, err := birthRange(c, cfg.Cohort)
+	if err != nil {
+		return AfterlifeReport{}, err
+	}
 	if len(cfg.Pursuits) == 0 { // every Pursuit of the content in turn, so that Lives of every kind are judged
 		for _, p := range c.Pursuits {
 			cfg.Pursuits = append(cfg.Pursuits, p.ID)
@@ -124,7 +129,8 @@ func AfterlifeSimulate(c *content.Bundle, cfg AfterlifeConfig) (AfterlifeReport,
 		wg.Go(func() {
 			for i := wk; i < cfg.Souls; i += workers {
 				seed := cfg.Seed + uint64(i)
-				year := c.World.From + int(rand.New(rand.NewPCG(seed, 0xbb67ae8584caa73b)).IntN(c.World.To-c.World.From+1))
+				year := from + int(rand.New(rand.NewPCG(seed, 0xbb67ae8584caa73b)).IntN(to-from+1))
+				birth := engine.Birth{Year: year, Territory: cfg.Cohort.Territory}
 				run := soulRun{journey: i%2 == 0}
 				switch p := cfg.Pursuits[i%len(cfg.Pursuits)]; {
 				case slices.Contains(cfg.Dark, p):
@@ -135,7 +141,7 @@ func AfterlifeSimulate(c *content.Bundle, cfg AfterlifeConfig) (AfterlifeReport,
 				if !run.journey {
 					run.target = realms[(i/2)%len(realms)]
 				}
-				res[i] = playSoul(&open, graph, seed, year, cfg.Pursuits[i%len(cfg.Pursuits)], run)
+				res[i] = playSoul(&open, graph, seed, birth, cfg.Pursuits[i%len(cfg.Pursuits)], run)
 			}
 		})
 	}
@@ -347,9 +353,9 @@ func climber(c *content.Bundle, g map[string][]content.RealmPursuit, a *engine.A
 	return best[pick.IntN(len(best))]
 }
 
-func playSoul(c *content.Bundle, g map[string][]content.RealmPursuit, seed uint64, year int, lifePursuit string, run soulRun) soulRun {
+func playSoul(c *content.Bundle, g map[string][]content.RealmPursuit, seed uint64, birth engine.Birth, lifePursuit string, run soulRun) soulRun {
 	pick := rand.New(rand.NewPCG(seed, 0x6a09e667f3bcc909))
-	s, err := engine.StartSoul(c, seed, engine.Birth{Year: year})
+	s, err := engine.StartSoul(c, seed, birth)
 	if err != nil {
 		run.err = err
 		return run

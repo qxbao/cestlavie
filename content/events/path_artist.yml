@@ -1,0 +1,787 @@
+# Entry
+- id: path_artist_1_first_wall
+  status: draft
+  title: "Chỗ treo bức vẽ đầu"
+  text: "Một người quen cho bạn mượn bức tường trống, miễn sao khách vẫn còn chỗ ngồi."
+  pursuits: [artist]
+  when: "skills.craft < 29"
+  scene: [desk, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Treo bức mình thích nhất"
+      outcomes:
+        - weight: 4
+          text: "Một người dừng lại hỏi giá. Bạn được hẹn mang thêm tranh."
+          effects: { wealth: 3, renown: 2, happiness: 2 }
+          skills: { craft: 2 }
+          odds:
+            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Bạn treo quá thấp. Một góc tranh quệt vào lưng ghế và bị rách."
+          effects: { wealth: -3, happiness: -3 }
+    - id: step_back
+      label: "Treo vài bản phác"
+      outcomes:
+        - weight: 1
+          text: "Có người chỉ cho bạn chỗ ánh sáng đẹp nhất trong phòng."
+          effects: { renown: 1, happiness: 1 }
+          skills: { persuasion: 1 }
+
+- id: path_artist_1_street_song
+  status: draft
+  title: "Một bài giữa buổi chợ"
+  text: "Bạn được mời góp vui ở một buổi chợ. Người mời muốn cả đám đông có thể hát theo."
+  pursuits: [artist]
+  when: "skills.craft < 29"
+  scene: [desk, rain]
+  weight: 11
+  once: true
+  choices:
+    - id: pursue
+      label: "Thử hát bài mới"
+      outcomes:
+        - weight: 5
+          text: "Mấy người bán hàng nhớ điệp khúc và hát lại lúc dọn chợ."
+          effects: { wealth: 3, renown: 3, happiness: 2 }
+          skills: { craft: 3 }
+          odds:
+            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Khách qua đường đứng nghe một lúc rồi tản đi."
+          effects: { relations: -3 }
+    - id: step_back
+      label: "Hát bài mọi người đã thuộc"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe được một câu hát khác với lời mình vẫn biết."
+          effects: { renown: 2, happiness: 2 }
+          skills: { persuasion: 2 }
+
+- id: path_artist_1_a_patron
+  status: draft
+  title: "Đơn đặt việc đầu tiên"
+  text: "Một người muốn bạn làm chân dung, nhưng họ chỉ cho ngồi mẫu đúng một buổi."
+  pursuits: [artist]
+  when: "skills.craft < 29"
+  scene: [desk, clear]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận việc"
+      outcomes:
+        - weight: 4
+          text: "Bạn giữ được dáng ngồi khiến người đặt vui lòng."
+          effects: { wealth: 3, renown: 2, happiness: 2 }
+          skills: { craft: 2 }
+          figures:
+            - { role: patron, attachment: 35, loyalty: 68 }
+          odds:
+            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Người ấy nhìn bức vẽ rồi đi thẳng. Bạn mất tiền mua giấy."
+          effects: { wealth: -3, happiness: -3 }
+    - id: step_back
+      label: "Xin thêm một buổi ngồi mẫu"
+      outcomes:
+        - weight: 1
+          text: "Người đặt hẹn lại giờ và mang theo chiếc áo họ thích."
+          effects: { renown: 3, happiness: 1 }
+          skills: { persuasion: 1 }
+
+- id: path_artist_1_leftovers
+  status: draft
+  title: "Màu còn lại trong chén"
+  text: "Bạn sắp hết vật liệu. Người làm cạnh bên bảo có thể dùng tạm chỗ màu họ bỏ thừa."
+  pursuits: [artist]
+  when: "skills.craft < 29"
+  scene: [desk, day]
+  weight: 11
+  once: true
+  choices:
+    - id: pursue
+      label: "Thử làm một bức từ màu thừa"
+      outcomes:
+        - weight: 5
+          text: "Những mảng màu cũ lên giấy theo cách bạn chưa từng thấy."
+          effects: { wealth: 3, renown: 3, happiness: 2 }
+          skills: { craft: 3 }
+          odds:
+            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Màu khô loang lổ. Bạn giữ lại một góc để nhớ lần thử đó."
+          effects: { relations: -3 }
+    - id: step_back
+      label: "Đổi công lấy vật liệu"
+      outcomes:
+        - weight: 1
+          text: "Người làm bên cạnh vui lòng đổi thêm cho bạn vài tờ giấy."
+          effects: { renown: 1, happiness: 2 }
+          skills: { persuasion: 2 }
+
+- id: path_artist_1_weekly_print
+  status: draft
+  brief: vietnam_north/1900-1945
+  title: "Một góc trang báo"
+  text: "Tòa soạn một tờ báo chữ quốc ngữ đang tìm tranh cho số mới. Họ dành đúng nửa cột cho bạn."
+  pursuits: [artist]
+  when: "skills.craft < 29 && (year >= 1932 && year < 1945)"
+  scene: [desk]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Gửi một bức có chuyện riêng"
+      outcomes:
+        - weight: 4
+          text: "Bức tranh vừa khuôn, và tuần sau tòa soạn hỏi thêm bài."
+          effects: { wealth: 3, renown: 2, happiness: 2 }
+          skills: { craft: 2 }
+          odds:
+            - { when: "skills.craft >= 16", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Tòa soạn cắt mất phần có duyên nhất của bức tranh."
+          effects: { wealth: -3, happiness: -3 }
+    - id: step_back
+      label: "Vẽ theo đề của tòa soạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn được xem người ta sắp tranh và chữ lên cùng một trang."
+          effects: { renown: 2, happiness: 1 }
+          skills: { persuasion: 1 }
+
+# Practice
+- id: path_artist_2_brush
+  status: draft
+  title: "Người dạy giữ cọ"
+  text: "Người chỉ việc cho bạn xem một chồng bản vẽ và hỏi bạn muốn bắt đầu lại từ bức nào."
+  pursuits: [artist]
+  when: "skills.craft >= 14 && skills.craft < 49"
+  scene: [desk, clear]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Chọn bức mình từng bỏ dở"
+      outcomes:
+        - weight: 4
+          text: "Bạn sửa được phần đã làm mình bỏ cuộc lần trước."
+          effects: { wealth: 5, renown: 3, happiness: 2 }
+          skills: { craft: 2 }
+          odds:
+            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Sửa tới lui làm cả bức mất đi vẻ ban đầu."
+          effects: { wealth: -4, happiness: -4 }
+    - id: step_back
+      label: "Nghe người ấy chọn"
+      outcomes:
+        - weight: 1
+          text: "Bạn tập lại một nét mà trước đó vẫn nghĩ mình đã rành."
+          effects: { renown: 1, happiness: 1 }
+          skills: { persuasion: 1 }
+
+- id: path_artist_2_credit
+  status: draft
+  title: "Tên người đứng phía sau"
+  text: "Người đặt việc chỉ muốn ghi một cái tên. Bạn và người làm cùng đều đã góp sức."
+  pursuits: [artist]
+  when: "skills.craft >= 14 && skills.craft < 49"
+  scene: [desk, day]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận để tên mình"
+      outcomes:
+        - weight: 5
+          text: "Người đặt giao thêm việc, còn người làm cùng không nói với bạn suốt mấy ngày."
+          effects: { wealth: 5, renown: 4, relations: -3 }
+          skills: { craft: 3 }
+          odds:
+            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Người làm cùng lấy lại phần đã góp. Bạn không kịp giao đúng hạn."
+          effects: { wealth: -4, relations: -4 }
+    - id: step_back
+      label: "Yêu cầu ghi cả hai tên"
+      outcomes:
+        - weight: 1
+          text: "Người đặt dành thêm một dòng dưới tác phẩm."
+          effects: { renown: 2, relations: 3 }
+          skills: { persuasion: 2 }
+
+- id: path_artist_2_small_stage
+  status: draft
+  title: "Sàn diễn ọp ẹp"
+  text: "Một nhóm quen cần người đứng ra lo buổi diễn khi nơi họ vẫn diễn đóng cửa."
+  pursuits: [artist]
+  when: "skills.craft >= 14 && skills.craft < 49"
+  scene: [desk, rain]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận một địa điểm khác"
+      outcomes:
+        - weight: 4
+          text: "Khách quen tìm đến được và vài người ở gần cũng ghé vào."
+          effects: { wealth: 5, renown: 3, happiness: 2 }
+          skills: { craft: 2 }
+          odds:
+            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Địa điểm mới ồn quá, người ở cuối không nghe được lời hát."
+          effects: { wealth: -4, happiness: -4 }
+    - id: step_back
+      label: "Dời về buổi khác"
+      outcomes:
+        - weight: 1
+          text: "Nhóm có thêm thời gian tập đoạn kết."
+          effects: { renown: 3, happiness: 1 }
+          skills: { persuasion: 1 }
+
+- id: path_artist_2_cut_scene
+  status: draft
+  title: "Cảnh bị đòi bỏ"
+  text: "Người trả tiền cho buổi diễn muốn bỏ một cảnh khiến họ khó chịu."
+  pursuits: [artist]
+  when: "skills.craft >= 14 && skills.craft < 49"
+  scene: [desk, clear]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Sửa cảnh để giữ buổi diễn"
+      outcomes:
+        - weight: 5
+          text: "Khán giả vẫn hiểu chuyện. Người trả tiền nhắc đến một buổi sau."
+          effects: { wealth: 5, renown: 4, relations: -3 }
+          skills: { craft: 3 }
+          odds:
+            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Tác giả câu thoại nhận ra cảnh đã đổi và bỏ về."
+          effects: { wealth: -4, relations: -4 }
+    - id: step_back
+      label: "Giữ cảnh, xin diễn chỗ khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm được một gian nhỏ vừa đủ chỗ cho người quen."
+          effects: { renown: 1, relations: 3 }
+          skills: { persuasion: 2 }
+
+- id: path_artist_2_shop_sign
+  status: draft
+  title: "Tấm biển ngoài đường"
+  text: "Một chủ tiệm đặt tấm biển. Người từng dạy bạn chê việc ấy dễ quá, chẳng đáng nhận."
+  pursuits: [artist]
+  when: "skills.craft >= 14 && skills.craft < 49"
+  scene: [desk, day]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận việc và thử kiểu chữ mới"
+      outcomes:
+        - weight: 4
+          text: "Người đi ngang dừng lại đọc. Chủ tiệm giới thiệu bạn cho người khác."
+          effects: { wealth: 5, renown: 3, happiness: 2 }
+          skills: { craft: 2 }
+          odds:
+            - { when: "skills.craft >= 24", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Chủ tiệm thấy khó đọc và đòi làm lại."
+          effects: { wealth: -4, happiness: -4 }
+    - id: step_back
+      label: "Vẽ kiểu chữ quen mắt"
+      outcomes:
+        - weight: 1
+          text: "Bạn giao đúng hẹn và đủ tiền mua vật liệu cho bức sau."
+          effects: { renown: 2, happiness: 1 }
+          skills: { persuasion: 1 }
+
+# Responsibility
+- id: path_artist_3_workshop
+  status: draft
+  title: "Một chiếc bàn cho hai người"
+  text: "Bạn có việc đều đến mức một người trẻ xin đến học vào giờ bạn làm."
+  pursuits: [artist]
+  when: "skills.craft >= 30 && skills.craft < 75"
+  scene: [desk, rain]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận dạy và giao việc thật"
+      outcomes:
+        - weight: 4
+          text: "Người học làm được phần việc đầu và được trả tiền."
+          effects: { wealth: 7, renown: 4, power: 2, happiness: 2 }
+          skills: { craft: 2 }
+          odds:
+            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Bạn giao quá sức. Hai người phải làm lại phần hỏng."
+          effects: { wealth: -5, power: -2, happiness: -5 }
+    - id: step_back
+      label: "Dành riêng một buổi học"
+      outcomes:
+        - weight: 1
+          text: "Người ấy làm được một mẫu nhỏ đem về."
+          effects: { renown: 1, happiness: 1 }
+          skills: { persuasion: 1 }
+
+- id: path_artist_3_patronage
+  status: draft
+  title: "Người mua muốn sửa chuyện"
+  text: "Một người bỏ tiền mua cả loạt tác phẩm nếu bạn sửa để nhân vật chính giống họ."
+  pursuits: [artist]
+  when: "skills.craft >= 30 && skills.craft < 75"
+  scene: [desk, clear]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Chấp nhận sửa vài chỗ"
+      outcomes:
+        - weight: 5
+          text: "Bạn bán được loạt tác phẩm và đủ tiền thuê chỗ làm riêng."
+          effects: { wealth: 7, renown: 5, power: 3, relations: -3 }
+          skills: { craft: 3 }
+          figures:
+            - { role: patron, attachment: 35, loyalty: 68 }
+          odds:
+            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Người mua còn đòi đổi đoạn kết. Việc sửa kéo dài nhiều tháng."
+          effects: { wealth: -5, power: -2, relations: -5 }
+    - id: step_back
+      label: "Giữ nguyên và bán từng bức"
+      outcomes:
+        - weight: 1
+          text: "Vài người ghé mua, mỗi người chọn một bức khác nhau."
+          effects: { renown: 2, relations: 3 }
+          skills: { persuasion: 2 }
+
+- id: path_artist_3_old_play
+  status: draft
+  title: "Vở diễn đã thuộc lòng"
+  text: "Khán giả quen nhắc lại từng lời của một vở cũ. Nhóm diễn hỏi bạn có muốn đổi cách kể không."
+  pursuits: [artist]
+  when: "skills.craft >= 30 && skills.craft < 75"
+  scene: [desk, day]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Đưa ra bản dựng mới"
+      outcomes:
+        - weight: 4
+          text: "Một cảnh xưa làm những người đã xem nhiều lần bật cười."
+          effects: { wealth: 7, renown: 4, power: 4, happiness: 2 }
+          skills: { craft: 2 }
+          odds:
+            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Khách quen không nhận ra đoạn họ chờ nhất."
+          effects: { wealth: -5, power: -2, happiness: -5 }
+    - id: step_back
+      label: "Giữ cảnh chính, thay cách mở"
+      outcomes:
+        - weight: 1
+          text: "Người xem mới theo kịp câu chuyện ngay từ đầu."
+          effects: { renown: 3, happiness: 1 }
+          skills: { persuasion: 1 }
+
+- id: path_artist_3_copy
+  status: draft
+  title: "Bản sao ngoài cửa tiệm"
+  text: "Bạn thấy tác phẩm của mình ở một cửa tiệm dưới tên người khác."
+  pursuits: [artist]
+  when: "skills.craft >= 30 && skills.craft < 75"
+  scene: [desk, rain]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Đòi ghi đúng tên"
+      outcomes:
+        - weight: 5
+          text: "Cửa tiệm chịu sửa và trả bạn phần đã bán."
+          effects: { wealth: 7, renown: 5, power: 2, happiness: 2 }
+          skills: { craft: 3 }
+          odds:
+            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Chủ tiệm lấy hết tác phẩm xuống rồi thôi nói chuyện."
+          effects: { power: -2, relations: -5 }
+          figures:
+            - { role: enemy, attachment: 15, loyalty: 0 }
+    - id: step_back
+      label: "Gặp người đã chép"
+      outcomes:
+        - weight: 1
+          text: "Người ấy đồng ý ghi tên bạn trên những bản sau."
+          effects: { renown: 1, happiness: 2 }
+          skills: { persuasion: 2 }
+
+- id: path_artist_3_pay_split
+  status: draft
+  title: "Chia tiền sau đêm diễn"
+  text: "Vé bán khá, nhưng người phụ trách muốn giữ phần của người kéo màn để bù tiền thuê chỗ."
+  pursuits: [artist]
+  when: "skills.craft >= 30 && skills.craft < 75"
+  scene: [desk, clear]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Giữ đủ tiền công cho cả nhóm"
+      outcomes:
+        - weight: 4
+          text: "Mọi người quay lại buổi sau và tin bạn đứng ra lo việc."
+          effects: { wealth: 7, renown: 4, power: 3, happiness: 2 }
+          skills: { craft: 2 }
+          deeds: [charity]
+          odds:
+            - { when: "skills.craft >= 38", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Người cho thuê không đồng ý và hủy buổi kế tiếp."
+          effects: { wealth: -5, power: -2, happiness: -5 }
+    - id: step_back
+      label: "Góp phần của mình bù vào"
+      outcomes:
+        - weight: 1
+          text: "Người kéo màn được trả đủ, còn bạn mang về ít hơn."
+          effects: { renown: 2, happiness: 1 }
+          skills: { persuasion: 1 }
+
+# Setbacks
+- id: path_artist_4_closed_room
+  status: draft
+  title: "Căn phòng trưng bày đóng cửa"
+  text: "Bạn chuẩn bị xong tác phẩm thì nơi đã hẹn báo sẽ đóng cửa vào đúng tuần mở cửa."
+  pursuits: [artist]
+  when: "age >= 27 && skills.craft >= 41"
+  scene: [desk, day]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Tự tìm chỗ treo khác"
+      outcomes:
+        - weight: 4
+          text: "Một người từng mua tranh giúp bạn mở được cửa đúng hẹn."
+          effects: { wealth: 9, renown: 5, power: 3, happiness: 2 }
+          skills: { craft: 2 }
+          odds:
+            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Bạn chịu thêm tiền thuê mà chỉ có vài người đến."
+          effects: { wealth: -6, power: -3, happiness: -6 }
+    - id: step_back
+      label: "Hẹn lại từng người"
+      outcomes:
+        - weight: 1
+          text: "Một nhóm nhỏ đến xem tranh ở chỗ bạn làm."
+          effects: { renown: 1, happiness: 1 }
+          skills: { persuasion: 1 }
+
+- id: path_artist_4_review
+  status: draft
+  title: "Bài chê trên mặt giấy"
+  text: "Một người viết rằng tác phẩm của bạn lấy chuyện người khác làm của mình."
+  pursuits: [artist]
+  when: "age >= 27 && skills.craft >= 41"
+  scene: [desk, rain]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Mời người trong chuyện cùng lên tiếng"
+      outcomes:
+        - weight: 5
+          text: "Họ đồng ý chỉ ra phần bạn kể đúng và phần đã hiểu sai."
+          effects: { wealth: 9, renown: 6, power: 4, happiness: 2 }
+          skills: { craft: 3 }
+          odds:
+            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Họ không muốn tên mình bị nhắc thêm. Bạn phải tự rút một đoạn."
+          effects: { power: -3, relations: -6 }
+    - id: step_back
+      label: "Xin đính chính một chi tiết"
+      outcomes:
+        - weight: 1
+          text: "Người viết sửa chi tiết sai mà vẫn giữ ý kiến về tác phẩm."
+          effects: { renown: 2, happiness: 2 }
+          skills: { persuasion: 2 }
+
+- id: path_artist_4_apprentice_dispute
+  status: draft
+  title: "Hai người đòi cùng một vai"
+  text: "Hai người làm cùng muốn diễn vai chính. Một người là chỗ quen của người trả tiền."
+  pursuits: [artist]
+  when: "age >= 27 && skills.craft >= 41"
+  scene: [desk, clear]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Mở một buổi diễn thử"
+      outcomes:
+        - weight: 4
+          text: "Cả nhóm thấy người hợp vai hơn, và người bỏ tiền chịu theo."
+          effects: { wealth: 9, renown: 5, power: 5, happiness: 2 }
+          skills: { craft: 2 }
+          odds:
+            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Người bị gạt bỏ rút luôn khỏi đoàn."
+          effects: { wealth: -6, power: -3, happiness: -6 }
+    - id: step_back
+      label: "Chia vai cho hai đêm"
+      outcomes:
+        - weight: 1
+          text: "Mỗi người giữ được một buổi diễn trước người mình mời."
+          effects: { renown: 3, happiness: 1 }
+          skills: { persuasion: 1 }
+
+- id: path_artist_4_unfinished
+  status: draft
+  title: "Món việc chưa thành"
+  text: "Bạn nhận lại một tác phẩm dang dở của người đã rời nhóm. Khách mua muốn gọi nó là tác phẩm của bạn."
+  pursuits: [artist]
+  when: "age >= 27 && skills.craft >= 41"
+  scene: [desk, day]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Hoàn thành và giữ tên cả hai"
+      outcomes:
+        - weight: 5
+          text: "Khách chịu in thêm tên người làm trước. Tác phẩm vẫn được mua."
+          effects: { wealth: 9, renown: 6, power: 3, happiness: 2 }
+          skills: { craft: 3 }
+          odds:
+            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Khách rút lời khi thấy tên người kia đứng trước."
+          effects: { power: -3, relations: -6 }
+    - id: step_back
+      label: "Trao lại tác phẩm"
+      outcomes:
+        - weight: 1
+          text: "Người từng làm nhận ra vẫn có thể hoàn tất nó."
+          effects: { renown: 1, happiness: 2 }
+          skills: { persuasion: 2 }
+
+- id: path_artist_4_public_works
+  status: draft
+  title: "Bức tường của cả xóm"
+  text: "Một nhà có tiền muốn tranh tường ghi tên mình. Những người sống sát tường muốn được chọn chuyện vẽ."
+  pursuits: [artist]
+  when: "age >= 27 && skills.craft >= 41"
+  scene: [desk, rain]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Mời cả xóm chọn hình"
+      outcomes:
+        - weight: 4
+          text: "Người trả tiền nhượng bộ. Bức tranh được giữ lại nhiều năm."
+          effects: { wealth: 9, renown: 5, power: 4, relations: -3 }
+          skills: { craft: 2 }
+          odds:
+            - { when: "skills.craft >= 52", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Cuộc bàn kéo dài tới lúc người trả tiền bỏ đi."
+          effects: { wealth: -6, power: -3, happiness: -6 }
+    - id: step_back
+      label: "Nhận đề của người trả tiền"
+      outcomes:
+        - weight: 1
+          text: "Công việc đem lại thu nhập, dù quanh tường chẳng mấy ai dừng lại."
+          effects: { wealth: 5, renown: 1, relations: 3 }
+          skills: { persuasion: 1 }
+
+# Peak
+- id: path_artist_5_show
+  status: draft
+  title: "Buổi mở cửa"
+  text: "Người giữ phòng triển lãm mời bạn chọn cả tác phẩm lẫn người sẽ được treo cùng."
+  pursuits: [artist]
+  when: "age >= 35 && skills.craft >= 58"
+  scene: [desk, clear]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Đứng ra chọn và mở cửa"
+      outcomes:
+        - weight: 4
+          text: "Buổi mở cửa đông đến cuối ngày. Từ đó bạn được giao quyền chọn cả mùa sau."
+          effects: { wealth: 11, renown: 6, power: 4, happiness: 2 }
+          skills: { craft: 2 }
+          odds:
+            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Người từng được hứa chỗ phản đối. Phòng triển lãm hoãn buổi mở cửa."
+          effects: { wealth: -7, power: -4, happiness: -7 }
+    - id: step_back
+      label: "Nhường phần chọn cho nhóm"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ được chỗ treo cho những người ít khi được mời."
+          effects: { renown: 1, happiness: 1 }
+          skills: { persuasion: 1 }
+
+- id: path_artist_5_masterpiece
+  status: draft
+  title: "Tác phẩm làm lại từ đầu"
+  text: "Cơ hội lớn nhất đến đúng lúc bạn muốn bỏ hết bản nháp và làm lại từ đầu."
+  pursuits: [artist]
+  when: "age >= 35 && skills.craft >= 58"
+  scene: [desk, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Tin vào bản mới"
+      outcomes:
+        - weight: 5
+          text: "Người đặt việc chấp nhận bản mới và giao cho bạn trông coi những đợt sau."
+          effects: { wealth: 11, renown: 7, power: 5, happiness: 2 }
+          skills: { craft: 3 }
+          odds:
+            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Bạn lỡ hẹn. Người đặt hủy đơn dù đã xem bản phác."
+          effects: { power: -4, relations: -7 }
+    - id: step_back
+      label: "Giao bản đã hẹn"
+      outcomes:
+        - weight: 1
+          text: "Bạn có tiền trả công và còn giữ bản mới để sửa dần."
+          effects: { renown: 2, happiness: 2 }
+          skills: { persuasion: 2 }
+
+- id: path_artist_5_company
+  status: draft
+  title: "Tên trên cửa xưởng"
+  text: "Những người cùng làm muốn giữ xưởng mở quanh năm và nhờ bạn đứng ra lo việc."
+  pursuits: [artist]
+  when: "age >= 35 && skills.craft >= 58"
+  scene: [desk, rain]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận lo xưởng"
+      outcomes:
+        - weight: 4
+          text: "Người đặt việc tìm đến xưởng. Cả nhóm để bạn phân công và chia việc."
+          effects: { wealth: 11, renown: 6, power: 6, happiness: 2 }
+          skills: { craft: 2 }
+          odds:
+            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Chưa đủ đơn để trả tiền thuê. Bạn phải bỏ một gian."
+          effects: { wealth: -7, power: -4, happiness: -7 }
+    - id: step_back
+      label: "Để cả nhóm cùng giữ xưởng"
+      outcomes:
+        - weight: 1
+          text: "Các việc nhỏ vẫn có người nhận trong lúc chờ đơn lớn."
+          effects: { renown: 3, happiness: 1 }
+          skills: { persuasion: 1 }
+
+- id: path_artist_5_retrospective
+  status: draft
+  title: "Gom cả một đời làm việc"
+  text: "Người giữ nhà trưng bày muốn gom các tác phẩm của bạn, kể cả những món bạn từng không muốn ai xem."
+  pursuits: [artist]
+  when: "age >= 35 && skills.craft >= 58"
+  scene: [desk, clear]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Tự kể chuyện qua các tác phẩm"
+      outcomes:
+        - weight: 5
+          text: "Phòng đầy khách, và người giữ nhà xin bạn dẫn dắt các cuộc trưng bày kế tiếp."
+          effects: { wealth: 11, renown: 7, power: 4, happiness: 2 }
+          skills: { craft: 3 }
+          odds:
+            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Các tác phẩm sớm bị đem ra chế giễu. Bạn phải tự giải thích lựa chọn của mình."
+          effects: { power: -4, relations: -7 }
+    - id: step_back
+      label: "Chọn vài tác phẩm chưa từng treo"
+      outcomes:
+        - weight: 1
+          text: "Khách thấy được một phần công việc trước đó ít người biết."
+          effects: { renown: 1, happiness: 2 }
+          skills: { persuasion: 2 }
+
+- id: path_artist_5_legacy
+  status: draft
+  title: "Lời mời dạy lớp cuối"
+  text: "Nơi bạn từng học muốn gửi các lớp mới đến xưởng của bạn. Họ để bạn chọn người vào học."
+  pursuits: [artist]
+  when: "age >= 35 && skills.craft >= 58"
+  scene: [desk, day]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Mở xưởng cho người học"
+      outcomes:
+        - weight: 4
+          text: "Học trò đến từ nhiều nơi. Người quản việc giao cho bạn định cách dạy lâu dài."
+          effects: { wealth: 11, renown: 6, power: 5, happiness: 2 }
+          skills: { craft: 2 }
+          odds:
+            - { when: "skills.craft >= 68", mult: 1.45, why: "bạn đã qua nhiều lần làm việc với khách và người cùng nghề" }
+        - weight: 2
+          bad: true
+          text: "Người cho thuê phản đối vì quá đông người ra vào."
+          effects: { wealth: -7, power: -4, happiness: -7 }
+    - id: step_back
+      label: "Dạy ở nơi cũ mỗi tuần"
+      outcomes:
+        - weight: 1
+          text: "Bạn rảnh tay giữ xưởng và vẫn gặp được những người đang tập nghề."
+          effects: { renown: 2, happiness: 1 }
+          skills: { persuasion: 1 }

@@ -1,0 +1,841 @@
+# Entry
+- id: path_spy_1_offer
+  status: draft
+  sensitive: true
+  title: "Một việc không ghi tên"
+  text: "Người quen nhờ bạn nhận xét một chuyện vừa xảy ra rồi hỏi liệu có thể tìm đến bạn lần nữa không."
+  pursuits: [spy]
+  when: "skills.stealth < 29"
+  scene: [envelope, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận việc kín"
+      outcomes:
+        - weight: 3
+          text: "Người ấy đọc kỹ rồi mời bạn trở lại vào tuần sau."
+          effects: { wealth: 10, power: 7, heat: 3, underworld: 2, renown: -2 }
+          skills: { stealth: 2 }
+          figures:
+            - { role: accomplice, attachment: 35, loyalty: 68 }
+          odds:
+            - { when: "skills.stealth >= 16", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Bạn nói chắc về điều mình chưa biết. Người ấy giữ khoảng cách."
+          effects: { wealth: -5, power: -2, heat: 6, underworld: -3, happiness: -4 }
+    - id: step_back
+      label: "Từ chối lời mời"
+      outcomes:
+        - weight: 1
+          text: "Hai người chia tay ngay ở đó, vẫn chào nhau như trước."
+          effects: { knowledge: 1, heat: -3, underworld: -2, relations: 2 }
+          skills: { deception: 1 }
+
+- id: path_spy_1_two_versions
+  status: draft
+  sensitive: true
+  title: "Hai lời kể"
+  text: "Hai người cùng có mặt trong một cuộc họp mà nhớ hai lời tuyên bố khác nhau."
+  pursuits: [spy]
+  when: "skills.stealth < 29"
+  scene: [envelope, night]
+  weight: 11
+  once: true
+  choices:
+    - id: pursue
+      label: "Ghi lại điều có thể xác nhận"
+      outcomes:
+        - weight: 3
+          text: "Người quản việc giao cho bạn thêm một bản tường trình."
+          effects: { wealth: 11, power: 8, heat: 3, underworld: 2, renown: -2 }
+          skills: { stealth: 3 }
+          odds:
+            - { when: "skills.stealth >= 16", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Bạn đặt lòng tin sai chỗ. Bản tường trình bị trả lại."
+          effects: { wealth: -6, power: -2, heat: 6, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Giữ nguyên hai lời kể"
+      outcomes:
+        - weight: 1
+          text: "Người đọc thấy chỗ bất đồng và dừng lại để hỏi thêm."
+          effects: { knowledge: 2, heat: -3, underworld: -2, relations: 3 }
+          skills: { deception: 2 }
+
+- id: path_spy_1_innocent
+  status: draft
+  sensitive: true
+  title: "Tên người vô can"
+  text: "Trong mẩu tin giao cho bạn có tên một người đi qua tình cờ."
+  pursuits: [spy]
+  when: "skills.stealth < 29"
+  scene: [envelope, night]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Gạt tên người ấy khỏi bản tin"
+      outcomes:
+        - weight: 3
+          text: "Những người đọc chấp nhận rằng cái tên ấy chưa nói lên điều gì."
+          effects: { wealth: 12, power: 7, heat: 3, underworld: 2, renown: 2 }
+          skills: { stealth: 2 }
+          deeds: [charity]
+          odds:
+            - { when: "skills.stealth >= 16", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Người giao việc dọa cắt phần của bạn."
+          effects: { wealth: -7, power: -2, heat: 6, underworld: -3, happiness: -4 }
+    - id: step_back
+      label: "Đề nghị sửa trước mặt người viết"
+      outcomes:
+        - weight: 1
+          text: "Người viết nhận rằng mình chỉ nghe một lời đồn."
+          effects: { knowledge: 1, heat: -3, underworld: -2, relations: 2 }
+          skills: { deception: 1 }
+
+- id: path_spy_1_contract
+  status: draft
+  sensitive: true
+  title: "Phong bì không đề tên"
+  text: "Một người lạ trả tiền cho những điều đối thủ của họ chưa muốn công bố."
+  pursuits: [spy]
+  when: "skills.stealth < 29"
+  scene: [envelope, day]
+  weight: 11
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận tiền và giữ kín việc"
+      outcomes:
+        - weight: 3
+          text: "Người ấy trở thành mối quen và gửi thêm việc cho bạn."
+          effects: { wealth: 13, power: 8, heat: 3, underworld: 2, renown: -2 }
+          skills: { stealth: 3 }
+          figures:
+            - { role: accomplice, attachment: 35, loyalty: 68 }
+          odds:
+            - { when: "skills.stealth >= 16", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Tin bạn có được đã cũ. Người thuê đòi lại tiền."
+          effects: { wealth: -8, power: -2, heat: 6, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Từ chối và về nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn bỏ qua khoản tiền, vẫn giữ được việc cũ."
+          effects: { knowledge: 2, heat: -3, underworld: -2, relations: 3 }
+          skills: { deception: 2 }
+
+- id: path_spy_1_old_flags
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1900-1945
+  title: "Hai bên cùng đứng gác"
+  text: "Quân Nhật đã vào Bắc Kỳ. Người quen hỏi bạn sẽ tin lời ai khi lính Nhật và chính quyền thuộc địa đều còn ở đây."
+  pursuits: [spy]
+  when: "skills.stealth < 29 && (year >= 1940 && year < 1945)"
+  scene: [envelope, city]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Đọc kỹ các lời khai"
+      outcomes:
+        - weight: 3
+          text: "Bạn chỉ ra điểm bất nhất và được giữ lại làm việc."
+          effects: { wealth: 14, power: 7, heat: 3, underworld: 2, renown: -2 }
+          skills: { stealth: 2 }
+          odds:
+            - { when: "skills.stealth >= 16", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Người gọi bạn đến chỉ muốn nghe lời xác nhận rồi thôi."
+          effects: { wealth: -9, power: -2, heat: 6, underworld: -3, happiness: -4 }
+    - id: step_back
+      label: "Chuyển lời lo của người dân"
+      outcomes:
+        - weight: 1
+          text: "Người quen nghe được điều những người trong cuộc đang sợ nhất."
+          effects: { knowledge: 1, heat: -3, underworld: -2, relations: 2 }
+          skills: { deception: 1 }
+
+# Practice
+- id: path_spy_2_disagreement
+  status: draft
+  sensitive: true
+  title: "Mối quen nói trái ý"
+  text: "Người vẫn gửi tin cho bạn lần này đòi sửa hẳn kết luận trước khi cho dùng lời của mình."
+  pursuits: [spy]
+  when: "skills.stealth >= 14 && skills.stealth < 49"
+  scene: [envelope, night]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Kiểm lại lời mình viết"
+      outcomes:
+        - weight: 3
+          text: "Bạn phát hiện một lỗi và giữ được lòng tin của người ấy."
+          effects: { wealth: 15, power: 10, heat: 4, underworld: 3, renown: -3 }
+          skills: { stealth: 2 }
+          odds:
+            - { when: "skills.stealth >= 24", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Tranh cãi khiến hai người thôi gặp một thời gian."
+          effects: { wealth: -10, power: -5, heat: 9, underworld: -4, happiness: -4 }
+    - id: step_back
+      label: "Gác bản tin lại"
+      outcomes:
+        - weight: 1
+          text: "Người quen yên tâm vì chưa bị dẫn lời."
+          effects: { knowledge: 1, heat: -4, underworld: -2, relations: 2 }
+          skills: { deception: 1 }
+
+- id: path_spy_2_credit
+  status: draft
+  sensitive: true
+  title: "Người ký tên bản báo cáo"
+  text: "Cấp trên muốn ký tên mình vào những bản bạn làm. Đổi lại, họ sẽ bảo đảm bạn còn việc."
+  pursuits: [spy]
+  when: "skills.stealth >= 14 && skills.stealth < 49"
+  scene: [envelope, day]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Chấp nhận đứng sau"
+      outcomes:
+        - weight: 3
+          text: "Bạn có thu nhập đều và được giao những việc quan trọng hơn."
+          effects: { wealth: 16, power: 11, heat: 4, underworld: 3, renown: -3 }
+          skills: { stealth: 3 }
+          odds:
+            - { when: "skills.stealth >= 24", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Cấp trên nhận mọi công lao rồi thôi chia tiền."
+          effects: { wealth: -11, power: -5, heat: 9, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Giữ phần công của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ nhận những việc có người đứng ra xác nhận đã giao cho bạn."
+          effects: { knowledge: 2, heat: -4, underworld: -2, relations: 3 }
+          skills: { deception: 2 }
+
+- id: path_spy_2_garbled
+  status: draft
+  sensitive: true
+  title: "Một tin báo đến sớm"
+  text: "Có người muốn dùng ngay một tin chưa kiểm vì đối thủ sắp lên tiếng."
+  pursuits: [spy]
+  when: "skills.stealth >= 14 && skills.stealth < 49"
+  scene: [envelope, night]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Cho phép dùng bản có ghi dè dặt"
+      outcomes:
+        - weight: 3
+          text: "Điều cốt yếu được xác nhận về sau. Người giao việc tin vào nhận xét của bạn."
+          effects: { wealth: 17, power: 10, heat: 4, underworld: 3, renown: -3 }
+          skills: { stealth: 2 }
+          odds:
+            - { when: "skills.stealth >= 24", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Tin sai bị phát hiện. Người đòi dùng tin phủi trách nhiệm."
+          effects: { wealth: -12, power: -5, heat: 9, underworld: -4, happiness: -4 }
+    - id: step_back
+      label: "Đợi lời xác nhận"
+      outcomes:
+        - weight: 1
+          text: "Cuộc họp trôi qua mà bạn không phải rút lại lời nào."
+          effects: { knowledge: 1, heat: -4, underworld: -2, relations: 2 }
+          skills: { deception: 1 }
+
+- id: path_spy_2_missing_colleague
+  status: draft
+  sensitive: true
+  title: "Ghế của người vắng mặt"
+  text: "Người hay làm việc với bạn không tới. Người thuê việc muốn bạn nhận hết phần người ấy để lại."
+  pursuits: [spy]
+  when: "skills.stealth >= 14 && skills.stealth < 49"
+  scene: [envelope, night]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận phần việc còn lại"
+      outcomes:
+        - weight: 3
+          text: "Bạn làm xong phần dang dở và được chia thêm tiền."
+          effects: { wealth: 18, power: 11, heat: 4, underworld: 3, renown: -3 }
+          skills: { stealth: 3 }
+          odds:
+            - { when: "skills.stealth >= 24", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Một sai sót cũ bị tính vào phần của bạn."
+          effects: { wealth: -13, power: -5, heat: 9, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Hỏi thăm trước khi nhận"
+      outcomes:
+        - weight: 1
+          text: "Người nhà cho hay người ấy đang ốm. Bạn thu xếp được người thay."
+          effects: { knowledge: 2, heat: -4, underworld: -2, relations: 3 }
+          skills: { deception: 2 }
+
+- id: path_spy_2_ration
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  title: "Hàng người trước tiệm"
+  text: "Khi việc bán xăng bị hạn chế, người thuê bạn đoán cả vùng sẽ nổi giận và đòi bạn xác nhận."
+  pursuits: [spy]
+  when: "skills.stealth >= 14 && skills.stealth < 49 && (year == 1957)"
+  scene: [envelope, western_street]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Báo lại những lời nghe được"
+      outcomes:
+        - weight: 3
+          text: "Người đọc nhận ra phần lớn người xếp hàng chỉ muốn biết bao giờ tới lượt."
+          effects: { wealth: 19, power: 10, heat: 4, underworld: 3, renown: -3 }
+          skills: { stealth: 2 }
+          odds:
+            - { when: "skills.stealth >= 24", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Họ bỏ qua báo cáo vì bạn không nói đúng điều họ muốn nghe."
+          effects: { wealth: -14, power: -5, heat: 9, underworld: -4, happiness: -4 }
+    - id: step_back
+      label: "Để người thuê tự hỏi"
+      outcomes:
+        - weight: 1
+          text: "Người ấy quay về với một nhận xét dè dặt hơn."
+          effects: { knowledge: 1, heat: -4, underworld: -2, relations: 2 }
+          skills: { deception: 1 }
+
+# Responsibility
+- id: path_spy_3_double_pay
+  status: draft
+  sensitive: true
+  title: "Hai người cùng trả tiền"
+  text: "Một người khác đề nghị trả gấp đôi cho phần nhận xét bạn đã làm theo yêu cầu của người thuê trước."
+  pursuits: [spy]
+  when: "skills.stealth >= 30 && skills.stealth < 75"
+  scene: [envelope, night]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận lời bên thứ hai"
+      outcomes:
+        - weight: 3.5
+          text: "Bạn kiếm được nhiều tiền hơn và có tiếng nói với cả hai người."
+          effects: { wealth: 20, power: 13, heat: 5, underworld: 4, renown: -4 }
+          skills: { stealth: 2 }
+          deeds: [fraud]
+          odds:
+            - { when: "skills.stealth >= 38", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 4
+          bad: true
+          text: "Hai người phát hiện chuyện và đòi bạn chịu trách nhiệm."
+          effects: { wealth: -15, power: -8, heat: 12, underworld: -5, health: -9, happiness: -8 }
+          deeds: [fraud]
+          figures:
+            - { role: enemy, attachment: 15, loyalty: 0 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+            - { when: 'territory in ["uk", "usa"] && year >= 1947 && year <= 1991', mult: 1.15, why: "trong thời kỳ đối đầu giữa các khối, bên thuê đang rà lại các báo cáo cũ" }
+          then: arrest
+    - id: step_back
+      label: "Giữ thỏa thuận ban đầu"
+      outcomes:
+        - weight: 1
+          text: "Người thuê cũ tiếp tục giao việc."
+          effects: { knowledge: 1, heat: -5, underworld: -2, relations: 2 }
+          skills: { deception: 1 }
+
+- id: path_spy_3_burned_name
+  status: draft
+  sensitive: true
+  title: "Người quen bị nêu tên"
+  text: "Một cái tên bạn từng hứa giữ kín bị nhắc công khai trong một cuộc họp."
+  pursuits: [spy]
+  when: "skills.stealth >= 30 && skills.stealth < 75"
+  scene: [envelope, night]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận phần trách nhiệm về mình"
+      outcomes:
+        - weight: 3
+          text: "Người quen thoát khỏi lời đồn và vẫn tin bạn."
+          effects: { wealth: 21, power: 14, heat: 5, underworld: 4, renown: 2 }
+          skills: { stealth: 3 }
+          deeds: [charity]
+          odds:
+            - { when: "skills.stealth >= 38", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Lời giải thích khiến chính bạn bị gọi tới để hỏi."
+          effects: { wealth: -16, power: -8, heat: 12, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Xin hoãn việc quy trách nhiệm"
+      outcomes:
+        - weight: 1
+          text: "Mọi người chịu đợi thêm lời chứng."
+          effects: { knowledge: 2, heat: -5, underworld: -2, relations: 3 }
+          skills: { deception: 2 }
+
+- id: path_spy_3_archive
+  status: draft
+  sensitive: true
+  title: "Ngăn hồ sơ bị bỏ quên"
+  text: "Bạn nhận cả một chồng hồ sơ cũ. Người thuê muốn tìm một bản duy nhất đủ sức làm đối thủ mất tín nhiệm."
+  pursuits: [spy]
+  when: "skills.stealth >= 30 && skills.stealth < 75"
+  scene: [envelope, day]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Đưa ra kết luận có điều kiện"
+      outcomes:
+        - weight: 3
+          text: "Người thuê dùng kết luận vừa đủ để thương lượng."
+          effects: { wealth: 22, power: 13, heat: 5, underworld: 4, renown: -4 }
+          skills: { stealth: 2 }
+          odds:
+            - { when: "skills.stealth >= 38", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Người thuê cắt bỏ phần dè dặt. Sai sót bị đổ cho bạn."
+          effects: { wealth: -17, power: -8, heat: 12, underworld: -5, happiness: -4 }
+    - id: step_back
+      label: "Chỉ giao những gì đã rõ"
+      outcomes:
+        - weight: 1
+          text: "Người đọc bớt đi được một mối ngờ mà không có thêm người bị nêu tên."
+          effects: { knowledge: 1, heat: -5, underworld: -2, relations: 2 }
+          skills: { deception: 1 }
+
+- id: path_spy_3_dismissal
+  status: draft
+  sensitive: true
+  title: "Người dẫn mối bị gạt bỏ"
+  text: "Người đã giúp bạn từ đầu bị người thuê gạt khỏi mọi công việc."
+  pursuits: [spy]
+  when: "skills.stealth >= 30 && skills.stealth < 75"
+  scene: [envelope, night]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Đòi trả phần đã hứa"
+      outcomes:
+        - weight: 3
+          text: "Bạn giữ được lời với người dẫn mối và vẫn có việc."
+          effects: { wealth: 23, power: 14, heat: 5, underworld: 4, renown: -4 }
+          skills: { stealth: 3 }
+          odds:
+            - { when: "skills.stealth >= 38", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Người thuê hủy thỏa thuận. Cả hai mất một khoản tiền."
+          effects: { wealth: -18, power: -8, heat: 12, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Chia phần của mình"
+      outcomes:
+        - weight: 1
+          text: "Người dẫn mối nhận tiền rồi nhờ bạn đừng thay mình tranh cãi."
+          effects: { knowledge: 2, heat: -5, underworld: -2, relations: 3 }
+          skills: { deception: 2 }
+
+- id: path_spy_3_witness
+  status: draft
+  sensitive: true
+  title: "Lời hứa cho nhân chứng"
+  text: "Một người đồng ý kể lại những gì mình thấy, miễn là bạn chịu bỏ qua chi tiết có thể làm hại gia đình họ."
+  pursuits: [spy]
+  when: "skills.stealth >= 30 && skills.stealth < 75"
+  scene: [envelope, night]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Giữ đúng lời hứa"
+      outcomes:
+        - weight: 3.5
+          text: "Bản tường trình đủ sức bác bỏ lời buộc tội ban đầu."
+          effects: { wealth: 24, power: 13, heat: 5, underworld: 4, renown: 2 }
+          skills: { stealth: 2 }
+          deeds: [charity]
+          odds:
+            - { when: "skills.stealth >= 38", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 4
+          bad: true
+          text: "Bạn không thuyết phục được người thẩm tra. Họ giữ bạn lại hỏi thêm."
+          effects: { wealth: -19, power: -8, heat: 12, underworld: -5, health: -9, happiness: -8 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+          then: arrest
+    - id: step_back
+      label: "Không dùng lời kể"
+      outcomes:
+        - weight: 1
+          text: "Người ấy ra về và biết rằng mình còn có thể đổi ý."
+          effects: { knowledge: 1, heat: -5, underworld: -2, relations: 2 }
+          skills: { deception: 1 }
+
+# Setbacks
+- id: path_spy_4_fallout
+  status: draft
+  sensitive: true
+  title: "Người bị nghi oan"
+  text: "Một người làm cùng bị quy tội vì bản nhận xét bạn đã ký. Bạn biết lời quy tội ấy bỏ sót cả một đoạn."
+  pursuits: [spy]
+  when: "age >= 27 && skills.stealth >= 41"
+  scene: [envelope, day]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Công khai đoạn bị bỏ sót"
+      outcomes:
+        - weight: 3
+          text: "Người ấy được gỡ tội. Lời bạn nói có sức nặng hơn trước."
+          effects: { wealth: 25, power: 16, heat: 6, underworld: 5, renown: 2 }
+          skills: { stealth: 2 }
+          deeds: [charity]
+          odds:
+            - { when: "skills.stealth >= 52", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Người thẩm tra cũng mở lại hồ sơ của bạn."
+          effects: { wealth: -20, power: -11, heat: 15, underworld: -6, happiness: -4 }
+    - id: step_back
+      label: "Xin người cùng làm xác nhận"
+      outcomes:
+        - weight: 1
+          text: "Có thêm hai người chịu đứng ra nói mình đã đọc gì."
+          effects: { knowledge: 1, heat: -6, underworld: -2, relations: 2 }
+          skills: { deception: 1 }
+
+- id: path_spy_4_no_more
+  status: draft
+  sensitive: true
+  title: "Lời từ chối muộn"
+  text: "Người giao việc đòi bạn tiếp tục sau khi một người ngoài cuộc đã chịu vạ."
+  pursuits: [spy]
+  when: "age >= 27 && skills.stealth >= 41"
+  scene: [envelope, night]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Nói rõ điều kiện để ở lại"
+      outcomes:
+        - weight: 3.5
+          text: "Người giao việc nhượng bộ và bạn vẫn có phần."
+          effects: { wealth: 26, power: 17, heat: 6, underworld: 5, renown: -5 }
+          skills: { stealth: 3 }
+          odds:
+            - { when: "skills.stealth >= 52", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 4
+          bad: true
+          text: "Người ấy nộp giấy tờ cho người thẩm tra để gây sức ép."
+          effects: { wealth: -21, power: -11, heat: 15, underworld: -6, health: -11, happiness: -8 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+          then: arrest
+    - id: step_back
+      label: "Dừng nhận việc này"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ được lời hứa với người từng chịu vạ."
+          effects: { knowledge: 2, heat: -6, underworld: -2, relations: 3 }
+          skills: { deception: 2 }
+
+- id: path_spy_4_ambition
+  status: draft
+  sensitive: true
+  title: "Một chỗ trống trên bàn"
+  text: "Người từng đứng ra nhận mọi bản báo cáo sắp rời đi. Hai người cùng làm muốn bạn bảo đảm phần của họ."
+  pursuits: [spy]
+  when: "age >= 27 && skills.stealth >= 41"
+  scene: [envelope, night]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Đứng ra nhận việc"
+      outcomes:
+        - weight: 3
+          text: "Cả nhóm chấp nhận để bạn phân công và chia tiền."
+          effects: { wealth: 27, power: 16, heat: 6, underworld: 5, renown: -5 }
+          skills: { stealth: 2 }
+          odds:
+            - { when: "skills.stealth >= 52", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Họ đòi xem lại vài khoản cũ mà bạn cũng từng nhận."
+          effects: { wealth: -22, power: -11, heat: 15, underworld: -6, happiness: -4 }
+    - id: step_back
+      label: "Nhường cho một người khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ được một đồng nghiệp từng làm việc ăn ý."
+          effects: { knowledge: 1, heat: -6, underworld: -2, relations: 2 }
+          skills: { deception: 1 }
+
+- id: path_spy_4_mercy
+  status: draft
+  sensitive: true
+  title: "Khoản đổi lấy im lặng"
+  text: "Một người sẵn sàng trả tiền để thông tin về gia đình mình không xuất hiện trong một hồ sơ."
+  pursuits: [spy]
+  when: "age >= 27 && skills.stealth >= 41"
+  scene: [envelope, day]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận tiền và bỏ phần đời tư"
+      outcomes:
+        - weight: 3
+          text: "Bạn bỏ được phần thừa mà báo cáo vẫn đủ chứng cứ."
+          effects: { wealth: 28, power: 17, heat: 6, underworld: 5, renown: 2 }
+          skills: { stealth: 3 }
+          deeds: [charity]
+          odds:
+            - { when: "skills.stealth >= 52", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Người thuê coi việc bạn bỏ bớt là phá thỏa thuận."
+          effects: { wealth: -23, power: -11, heat: 15, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Trả lại tiền và xin rút"
+      outcomes:
+        - weight: 1
+          text: "Bạn mất một khoản thu nhưng thôi giữ những giấy tờ ấy."
+          effects: { knowledge: 2, heat: -6, underworld: -2, relations: 3 }
+          skills: { deception: 2 }
+
+- id: path_spy_4_audit
+  status: draft
+  sensitive: true
+  title: "Buổi hỏi trước hội đồng"
+  text: "Người từng giao việc quay lại, lần này ngồi bên bàn hỏi về các khoản chi cũ."
+  pursuits: [spy]
+  when: "age >= 27 && skills.stealth >= 41"
+  scene: [envelope, night]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Đứng tên giải trình"
+      outcomes:
+        - weight: 3.5
+          text: "Câu trả lời của bạn khiến người cùng làm được thôi gọi lên."
+          effects: { wealth: 29, power: 16, heat: 6, underworld: 5, renown: -5 }
+          skills: { stealth: 2 }
+          odds:
+            - { when: "skills.stealth >= 52", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 4
+          bad: true
+          text: "Bạn nhớ sai một khoản. Họ giữ bạn lại để đối chiếu."
+          effects: { wealth: -24, power: -11, heat: 15, underworld: -6, health: -11, happiness: -8 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+          then: arrest
+    - id: step_back
+      label: "Chỉ xác nhận phần mình biết"
+      outcomes:
+        - weight: 1
+          text: "Những người khác phải tự trả lời về phần mình đã ký."
+          effects: { knowledge: 1, heat: -6, underworld: -2, relations: 2 }
+          skills: { deception: 1 }
+
+# Peak
+- id: path_spy_5_director
+  status: draft
+  sensitive: true
+  title: "Người nhận báo cáo cuối cùng"
+  text: "Người từng quyết định dùng tin nào sắp rời bàn. Cả nhóm chờ xem ai sẽ nhận việc."
+  pursuits: [spy]
+  when: "age >= 35 && skills.stealth >= 58"
+  scene: [envelope, night]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận quyền quyết định"
+      outcomes:
+        - weight: 3.5
+          text: "Từ nay cả nhóm nộp báo cáo cho bạn và chờ bạn định việc nào được làm."
+          effects: { wealth: 30, power: 19, heat: 7, underworld: 6, renown: -6 }
+          skills: { stealth: 2 }
+          odds:
+            - { when: "skills.stealth >= 68", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 4
+          bad: true
+          text: "Một người đưa sổ cũ ra làm chứng. Bạn bị giữ lại để thẩm tra."
+          effects: { wealth: -25, power: -14, heat: 18, underworld: -7, health: -13, happiness: -8 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+          then: arrest
+    - id: step_back
+      label: "Xin chia quyền cho cả nhóm"
+      outcomes:
+        - weight: 1
+          text: "Mỗi người phụ trách một phần. Bạn vẫn được hỏi khi có bất đồng."
+          effects: { knowledge: 1, heat: -7, underworld: -2, relations: 2 }
+          skills: { deception: 1 }
+
+- id: path_spy_5_sealed_findings
+  status: draft
+  sensitive: true
+  title: "Bản kết luận niêm lại"
+  text: "Bạn có đủ lời chứng để đảo ngược một quyết định cũ. Người có quyền giữ hồ sơ đòi bạn chọn ngay."
+  pursuits: [spy]
+  when: "age >= 35 && skills.stealth >= 58"
+  scene: [envelope, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Đứng tên vào kết luận"
+      outcomes:
+        - weight: 3
+          text: "Quyết định cũ bị xét lại. Người ta tìm đến bạn mỗi khi có việc khó phân xử."
+          effects: { wealth: 31, power: 20, heat: 7, underworld: 6, renown: -6 }
+          skills: { stealth: 3 }
+          odds:
+            - { when: "skills.stealth >= 68", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Người giữ hồ sơ cắt quyền tiếp cận và không cho bạn nói thêm."
+          effects: { wealth: -26, power: -14, heat: 18, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Cùng ký với người làm chứng"
+      outcomes:
+        - weight: 1
+          text: "Những người chịu ký chấp nhận đứng ra trả lời về phần của mình."
+          effects: { knowledge: 2, heat: -7, underworld: -2, relations: 3 }
+          skills: { deception: 2 }
+
+- id: path_spy_5_final_client
+  status: draft
+  sensitive: true
+  title: "Lần thuê cuối"
+  text: "Hai người có thế lực cùng muốn bạn phụ trách việc của mình, nhưng chỉ một người chịu nghe ý kiến trái tai."
+  pursuits: [spy]
+  when: "age >= 35 && skills.stealth >= 58"
+  scene: [envelope, night]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Chọn người chịu nghe"
+      outcomes:
+        - weight: 3
+          text: "Người ấy giữ lời và để bạn quyết cách phân việc cho cả nhóm."
+          effects: { wealth: 32, power: 19, heat: 7, underworld: 6, renown: -6 }
+          skills: { stealth: 2 }
+          odds:
+            - { when: "skills.stealth >= 68", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 3
+          bad: true
+          text: "Người ấy đổi ý ngay khi gặp lời phản đối đầu tiên."
+          effects: { wealth: -27, power: -14, heat: 18, underworld: -7, happiness: -4 }
+    - id: step_back
+      label: "Từ chối cả hai người"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ được quan hệ với những người đã làm cùng mình."
+          effects: { knowledge: 1, heat: -7, underworld: -2, relations: 2 }
+          skills: { deception: 1 }
+
+- id: path_spy_5_debts
+  status: draft
+  sensitive: true
+  title: "Cuốn sổ ân oán"
+  text: "Một người quen muốn bạn dùng những điều từng biết để thay họ dàn xếp một tranh chấp."
+  pursuits: [spy]
+  when: "age >= 35 && skills.stealth >= 58"
+  scene: [envelope, night]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Đứng ra dàn xếp"
+      outcomes:
+        - weight: 3.5
+          text: "Hai bên chịu gặp nhau và để bạn định khoản bồi hoàn."
+          effects: { wealth: 33, power: 20, heat: 7, underworld: 6, renown: -6 }
+          skills: { stealth: 3 }
+          odds:
+            - { when: "skills.stealth >= 68", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 4
+          bad: true
+          text: "Một bên gửi giấy tố cáo. Việc cũ của bạn bị lật lại."
+          effects: { wealth: -28, power: -14, heat: 18, underworld: -7, health: -13, happiness: -8 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+          then: arrest
+    - id: step_back
+      label: "Đề nghị một người phân xử khác"
+      outcomes:
+        - weight: 1
+          text: "Cuộc gặp vẫn diễn ra, gia đình hai bên tự thương lượng."
+          effects: { knowledge: 2, heat: -7, underworld: -2, relations: 3 }
+          skills: { deception: 2 }
+
+- id: path_spy_5_handoff
+  status: draft
+  sensitive: true
+  title: "Bàn giao danh sách"
+  text: "Người kế nhiệm muốn nhận toàn bộ hồ sơ. Những người từng cung cấp tin lại mong bạn giữ đúng lời hứa cũ."
+  pursuits: [spy]
+  when: "age >= 35 && skills.stealth >= 58"
+  scene: [envelope, day]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Buộc người mới nhận điều kiện của bạn"
+      outcomes:
+        - weight: 3.5
+          text: "Cả nhóm công nhận bạn có quyền chọn người kế nhiệm và đặt điều kiện bàn giao."
+          effects: { wealth: 34, power: 19, heat: 7, underworld: 6, renown: -6 }
+          skills: { stealth: 2 }
+          odds:
+            - { when: "skills.stealth >= 68", mult: 1.25, why: "bạn đã quen chịu sức ép trong những việc kín" }
+        - weight: 4
+          bad: true
+          text: "Người được chọn rút lui, để bạn đối diện thêm một đợt thanh tra."
+          effects: { wealth: -29, power: -14, heat: 18, underworld: -7, health: -13, happiness: -8 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+          then: arrest
+    - id: step_back
+      label: "Giao phần công việc đã hoàn tất"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ lời với những người đã tin mình rồi lui về."
+          effects: { knowledge: 1, heat: -7, underworld: -2, relations: 2 }
+          skills: { deception: 1 }

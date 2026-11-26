@@ -1,0 +1,854 @@
+# Entry
+- id: path_trafficker_1_debt
+  status: draft
+  sensitive: true
+  title: "Món nợ của người lạ"
+  text: "Một chủ nợ hỏi bạn có chịu nhận tiền để giao một người mắc nợ cho họ giữ hay không."
+  pursuits: [trafficker]
+  when: "skills.deception < 29"
+  scene: [ledger, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận phần của chủ nợ"
+      outcomes:
+        - weight: 3
+          text: "Chủ nợ trả đủ. Gia đình người bị giữ đến tìm bạn mấy lần."
+          effects: { wealth: 10, power: 7, heat: 3, underworld: 2, renown: -2 }
+          skills: { deception: 2 }
+          deeds: [violence]
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 15", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Người ấy phản đối công khai. Chủ nợ quỵt phần đã hứa."
+          effects: { wealth: -5, power: -2, heat: 6, underworld: -3, happiness: -4 }
+    - id: step_back
+      label: "Mời người mắc nợ lên tiếng"
+      outcomes:
+        - weight: 1
+          text: "Hai bên đồng ý cho gia đình thêm thời gian trả nợ."
+          effects: { wealth: -2, heat: -3, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]
+
+- id: path_trafficker_1_waiting_room
+  status: draft
+  sensitive: true
+  title: "Người chờ ngoài cửa"
+  text: "Một người trưởng thành tới hỏi về việc làm. Người thuê bạn biết công việc hứa hẹn sẽ không bao giờ có."
+  pursuits: [trafficker]
+  when: "skills.deception < 29"
+  scene: [ledger, night]
+  weight: 11
+  once: true
+  choices:
+    - id: pursue
+      label: "Để người thuê tự định"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận tiền và người xin việc biến mất khỏi khu phố."
+          deeds: [fraud, violence]
+          effects: { wealth: 11, power: 8, heat: 3, underworld: 2, renown: -2 }
+          skills: { deception: 3 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 15", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Người xin việc nhận ra mình bị gạt và xé giấy ngay trước mặt bạn."
+          deeds: [fraud]
+          effects: { wealth: -6, power: -2, heat: 6, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Nói rõ lời hứa không có thật"
+      outcomes:
+        - weight: 1
+          text: "Người ấy kịp về nhà trước tối."
+          effects: { wealth: -3, heat: -3, underworld: -2, relations: 3 }
+          skills: { commerce: 2 }
+
+- id: path_trafficker_1_commission
+  status: draft
+  sensitive: true
+  title: "Phần tiền trong phong bì"
+  text: "Một người quen để lại tiền và muốn bạn thôi hỏi về những người họ đang giữ."
+  pursuits: [trafficker]
+  when: "skills.deception < 29"
+  scene: [ledger, night]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Cầm phong bì"
+      outcomes:
+        - weight: 3
+          text: "Người quen giữ lời trả tiền. Bạn thôi được gặp những người bị giữ."
+          effects: { wealth: 12, power: 7, heat: 3, underworld: 2, renown: -2 }
+          skills: { deception: 2 }
+          figures:
+            - { role: accomplice, attachment: 35, loyalty: 68 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 15", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Người ấy lấy lại tiền khi có ai hỏi tới."
+          effects: { wealth: -7, power: -2, heat: 6, underworld: -3, happiness: -4 }
+    - id: step_back
+      label: "Trả tiền trước mặt nhân chứng"
+      outcomes:
+        - weight: 1
+          text: "Người kia tránh mặt bạn từ hôm đó."
+          effects: { wealth: -4, heat: -3, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]
+
+- id: path_trafficker_1_questions
+  status: draft
+  sensitive: true
+  title: "Câu hỏi của người nhà"
+  text: "Một người tìm đến bạn vì cha họ đi nhận việc đã lâu mà không có tin."
+  pursuits: [trafficker]
+  when: "skills.deception < 29"
+  scene: [ledger, day]
+  weight: 11
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận lời tìm tin với một khoản phí"
+      outcomes:
+        - weight: 3
+          text: "Bạn có thêm tiền, trong khi người nhà vẫn phải chờ tin."
+          effects: { wealth: 13, power: 8, heat: 3, underworld: 2, renown: -2 }
+          skills: { deception: 3 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 15", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Người nhà nhận ra bạn né câu hỏi và đòi lại tiền."
+          effects: { wealth: -8, power: -2, heat: 6, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Cho họ biết phần mình đã thấy"
+      outcomes:
+        - weight: 1
+          text: "Người nhà biết phải hỏi ai tiếp theo."
+          effects: { wealth: -2, heat: -3, underworld: -2, relations: 3 }
+          skills: { commerce: 2 }
+
+- id: path_trafficker_1_estate
+  status: draft
+  sensitive: true
+  brief: vietnam_south/1900-1945
+  title: "Lời hứa ở đồn điền"
+  text: "Các đồn điền cao su ở Nam Kỳ đang tuyển người. Một người lớn tìm đến bạn với tờ giao kèo và hỏi có thực được tự do về quê không."
+  pursuits: [trafficker]
+  when: "skills.deception < 29 && (year >= 1915 && year < 1945)"
+  scene: [ledger, market]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhắc lại lời hứa của người tuyển"
+      outcomes:
+        - weight: 3
+          text: "Người tuyển trả công cho bạn. Người ký chỉ gửi về được một lời nhắn."
+          effects: { wealth: 14, power: 7, heat: 3, underworld: 2, renown: -2 }
+          skills: { deception: 2 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 15", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Người ấy hỏi lại mấy người từng làm đồn điền rồi phản đối ngay tại chỗ."
+          effects: { wealth: -9, power: -2, heat: 6, underworld: -3, happiness: -4 }
+    - id: step_back
+      label: "Để người ấy hỏi người từng làm"
+      outcomes:
+        - weight: 1
+          text: "Người xin việc gấp tờ giao kèo và xin thêm một ngày suy nghĩ."
+          effects: { wealth: -3, heat: -3, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]
+
+# Practice
+- id: path_trafficker_2_whereabouts
+  status: draft
+  sensitive: true
+  title: "Chiếc ghế để trống"
+  text: "Người từng đi thay mặt nhóm để thu tiền nay không xuất hiện. Một người khác đến đòi phần của họ."
+  pursuits: [trafficker]
+  when: "skills.deception >= 14 && skills.deception < 49"
+  scene: [ledger, night]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Thỏa thuận với người mới"
+      outcomes:
+        - weight: 3
+          text: "Người ấy chia tiền cho bạn và để bạn định giá phần của mình."
+          effects: { wealth: 15, power: 10, heat: 4, underworld: 3, renown: -3 }
+          skills: { deception: 2 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 22", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Khoản tiền cũ bị lật lại. Người mới kéo bạn vào cuộc tranh chấp."
+          effects: { wealth: -10, power: -5, heat: 9, underworld: -4, happiness: -4 }
+    - id: step_back
+      label: "Hỏi tin người vắng mặt"
+      outcomes:
+        - weight: 1
+          text: "Bạn biết gia đình họ vẫn đang chờ ở nhà."
+          effects: { wealth: -2, heat: -4, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]
+
+- id: path_trafficker_2_broken_promise
+  status: draft
+  sensitive: true
+  title: "Lời nhắn mang về"
+  text: "Một người bị giữ nhờ bạn chuyển lời rằng họ muốn về nhà. Người đang giữ họ sẽ trả tiền để lời nhắn biến mất."
+  pursuits: [trafficker]
+  when: "skills.deception >= 14 && skills.deception < 49"
+  scene: [ledger, day]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Bỏ qua lời nhắn"
+      outcomes:
+        - weight: 3
+          text: "Bạn được chia thêm. Lá thư của người bị giữ không bao giờ đến tay người nhà."
+          effects: { wealth: 16, power: 11, heat: 4, underworld: 3, renown: -3 }
+          skills: { deception: 3 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 22", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Người viết tìm được người khác chuyển thư rồi nhắc đích danh bạn."
+          effects: { wealth: -11, power: -5, heat: 9, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Chuyển lời nhắn"
+      outcomes:
+        - weight: 1
+          text: "Người nhà có tin để bắt đầu tìm kiếm."
+          effects: { wealth: -3, heat: -4, underworld: -2, relations: 3 }
+          skills: { commerce: 2 }
+
+- id: path_trafficker_2_commission_split
+  status: draft
+  sensitive: true
+  title: "Chia lại phần tiền"
+  text: "Một người cùng làm muốn nhiều tiền hơn. Bạn biết số tiền ấy đến từ những người đang bị ép trả nợ."
+  pursuits: [trafficker]
+  when: "skills.deception >= 14 && skills.deception < 49"
+  scene: [ledger, night]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Đứng ra chia phần"
+      outcomes:
+        - weight: 3.5
+          text: "Nhóm chấp nhận cách chia và để bạn xử lý những tranh cãi sau này."
+          effects: { wealth: 17, power: 10, heat: 4, underworld: 3, renown: -3 }
+          skills: { deception: 2 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 22", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 4
+          bad: true
+          text: "Một người kể hết chuyện cho người thẩm tra. Bạn bị gọi tới hỏi."
+          effects: { wealth: -12, power: -5, heat: 9, underworld: -4, health: -7, happiness: -8 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+          then: arrest
+    - id: step_back
+      label: "Trả lại phần mình"
+      outcomes:
+        - weight: 1
+          text: "Một người đòi nợ nhận ra họ không còn đủ người tiếp sức."
+          effects: { wealth: -4, heat: -4, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]
+
+- id: path_trafficker_2_survivor
+  status: draft
+  sensitive: true
+  title: "Người trở về"
+  text: "Một người về được tới nhà và kể với hàng xóm về việc đã xảy ra. Người góp vốn hỏi bạn còn muốn đứng tên với họ không."
+  pursuits: [trafficker]
+  when: "skills.deception >= 14 && skills.deception < 49"
+  scene: [ledger, night]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Giữ phần của mình"
+      outcomes:
+        - weight: 3
+          text: "Người góp vốn chuyển tiền như đã hứa. Người trở về vẫn đòi gặp bạn."
+          effects: { wealth: 18, power: 11, heat: 4, underworld: 3, renown: -3 }
+          skills: { deception: 3 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 22", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Lời chứng làm khoản tiền bị giữ lại trong lúc điều tra."
+          effects: { wealth: -13, power: -5, heat: 9, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Rút tên và gặp người trở về"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe được câu chuyện mà trước đó chỉ biết qua lời người khác."
+          effects: { wealth: -2, heat: -4, underworld: -2, relations: 3 }
+          skills: { commerce: 2 }
+
+- id: path_trafficker_2_receipt
+  status: draft
+  sensitive: true
+  title: "Biên nhận bị vò"
+  text: "Một người mang tới tờ giấy ghi khoản tiền đã nộp. Người giữ sổ phủ nhận mình từng ký."
+  pursuits: [trafficker]
+  when: "skills.deception >= 14 && skills.deception < 49"
+  scene: [ledger, day]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Đòi người giữ sổ trả lời"
+      outcomes:
+        - weight: 3.5
+          text: "Người ấy chịu chia thêm cho bạn để giữ phần việc."
+          effects: { wealth: 19, power: 10, heat: 4, underworld: 3, renown: -3 }
+          skills: { deception: 2 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 22", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 4
+          bad: true
+          text: "Người ấy nộp tờ giấy cho người thẩm tra, và bạn cũng bị giữ lại hỏi."
+          effects: { wealth: -14, power: -5, heat: 9, underworld: -4, health: -7, happiness: -8 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+          then: arrest
+    - id: step_back
+      label: "Đưa giấy lại cho người đã nộp"
+      outcomes:
+        - weight: 1
+          text: "Họ có một bằng chứng để đòi trả lại tiền."
+          effects: { wealth: -3, heat: -4, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]
+
+# Responsibility
+- id: path_trafficker_3_backer
+  status: draft
+  sensitive: true
+  title: "Người bỏ vốn"
+  text: "Một người có tiền đến xem sổ và đòi quyền quyết định ai phải gánh những món nợ còn lại."
+  pursuits: [trafficker]
+  when: "skills.deception >= 30 && skills.deception < 75"
+  scene: [ledger, night]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Đổi quyền lấy phần lớn hơn"
+      outcomes:
+        - weight: 3
+          text: "Bạn được giao phần chia lớn. Một người mắc nợ mất chỗ ở."
+          effects: { wealth: 20, power: 13, heat: 5, underworld: 4, renown: -4 }
+          skills: { deception: 2 }
+          figures:
+            - { role: patron, attachment: 35, loyalty: 68 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 29", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Người góp vốn giữ cả phần của bạn rồi cắt liên lạc."
+          effects: { wealth: -15, power: -8, heat: 12, underworld: -5, happiness: -4 }
+    - id: step_back
+      label: "Đòi xóa các khoản không có giấy"
+      outcomes:
+        - weight: 1
+          text: "Một vài người không còn phải nộp khoản tiền họ chưa hề vay."
+          effects: { wealth: -2, heat: -5, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]
+
+- id: path_trafficker_3_rival
+  status: draft
+  sensitive: true
+  title: "Người cùng nghề ghé nhà"
+  text: "Một kẻ khác đề nghị hai bên thôi tranh giành phần thu. Người từng bị họ giữ nhận ra bạn ngoài cửa."
+  pursuits: [trafficker]
+  when: "skills.deception >= 30 && skills.deception < 75"
+  scene: [ledger, night]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Chấp nhận chia phần"
+      outcomes:
+        - weight: 3
+          text: "Bạn có thu nhập đều và được quyền bác những yêu sách nhỏ."
+          effects: { wealth: 21, power: 14, heat: 5, underworld: 4, renown: -4 }
+          skills: { deception: 3 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 29", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Người kia giữ hết tiền. Bạn chỉ còn tên trên giấy."
+          effects: { wealth: -16, power: -8, heat: 12, relations: -4, happiness: -4 }
+          figures:
+            - { role: enemy, attachment: 15, loyalty: 0 }
+    - id: step_back
+      label: "Từ chối và nghe người ngoài cửa"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe được lời kể khiến người cùng làm bắt đầu đổi ý."
+          effects: { wealth: -3, heat: -5, underworld: -2, relations: 3 }
+          skills: { commerce: 2 }
+
+- id: path_trafficker_3_ledger
+  status: draft
+  sensitive: true
+  title: "Sổ ghi những người vắng"
+  text: "Cuốn sổ bạn nhận có một dãy tên bị gạch. Người giữ nó muốn bạn ký nhận mọi khoản bên dưới."
+  pursuits: [trafficker]
+  when: "skills.deception >= 30 && skills.deception < 75"
+  scene: [ledger, day]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Ký và nhận quyền chia tiền"
+      outcomes:
+        - weight: 3.5
+          text: "Những người cùng làm để bạn giữ sổ và tự định phần chia."
+          effects: { wealth: 22, power: 13, heat: 5, underworld: 4, renown: -4 }
+          skills: { deception: 2 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 29", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 4
+          bad: true
+          text: "Một gia đình đưa sổ cho người điều tra. Họ giữ bạn lại hỏi."
+          effects: { wealth: -17, power: -8, heat: 12, underworld: -5, health: -9, happiness: -8 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+            - { when: 'territory == "uk" && year >= 2004', mult: 1.2, why: "ở đây, lời khai về lao động cưỡng bức đang được xem xét kỹ hơn" }
+          then: arrest
+    - id: step_back
+      label: "Giao lại sổ cho người nhà tìm được"
+      outcomes:
+        - weight: 1
+          text: "Có người lần đầu biết thân nhân mình đã đi đâu."
+          effects: { wealth: -4, heat: -5, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]
+
+- id: path_trafficker_3_compensation
+  status: draft
+  sensitive: true
+  title: "Cái giá của một lời xin lỗi"
+  text: "Một người trở về đòi tiền lương bị giữ. Người bỏ vốn muốn dùng tiền đó để trả những món nợ của nhóm."
+  pursuits: [trafficker]
+  when: "skills.deception >= 30 && skills.deception < 75"
+  scene: [ledger, night]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Đứng về phía người bỏ vốn"
+      outcomes:
+        - weight: 3
+          text: "Bạn giữ được tiền và có thêm tiếng nói khi nhóm chia phần."
+          effects: { wealth: 23, power: 14, heat: 5, underworld: 4, renown: -4 }
+          skills: { deception: 3 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 29", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Người trở về đòi xem sổ. Những người từng cấp tiền bỏ bạn lại giải trình."
+          effects: { wealth: -18, power: -8, heat: 12, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Trả lại tiền lương"
+      outcomes:
+        - weight: 1
+          text: "Người ấy nhận đủ phần rồi mới chịu ra về."
+          effects: { wealth: -2, heat: -5, underworld: -2, relations: 3 }
+          skills: { commerce: 2 }
+
+- id: path_trafficker_3_warehouse
+  status: draft
+  sensitive: true
+  title: "Gian nhà được mở cửa"
+  text: "Vài người ra được khỏi căn nhà nơi họ bị giữ. Người vẫn góp tiền muốn bạn gánh tên cho tất cả."
+  pursuits: [trafficker]
+  when: "skills.deception >= 30 && skills.deception < 75"
+  scene: [ledger, night]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Tiếp tục nắm phần đang có"
+      outcomes:
+        - weight: 3.5
+          text: "Người góp tiền nhượng phần lớn để bạn đứng ra nhận trách nhiệm."
+          effects: { wealth: 24, power: 13, heat: 5, underworld: 4, renown: -4 }
+          skills: { deception: 2 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 29", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 4
+          bad: true
+          text: "Những người thoát ra làm chứng. Bạn bị đưa đi thẩm tra."
+          effects: { wealth: -19, power: -8, heat: 12, underworld: -5, health: -9, happiness: -8 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+          then: arrest
+    - id: step_back
+      label: "Gặp người đã ra được ngoài"
+      outcomes:
+        - weight: 1
+          text: "Bạn biết ai còn đang cần giúp đỡ."
+          effects: { wealth: -3, heat: -5, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]
+
+# Setbacks
+- id: path_trafficker_4_quiet_deal
+  status: draft
+  sensitive: true
+  title: "Cuộc mặc cả cuối bữa"
+  text: "Người góp vốn muốn giữ quyền chia tiền, nhưng những người cùng làm chỉ chịu nhận phần qua bạn."
+  pursuits: [trafficker]
+  when: "age >= 27 && skills.deception >= 41"
+  scene: [ledger, day]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Buộc người góp vốn nhượng phần"
+      outcomes:
+        - weight: 3
+          text: "Bạn giữ được tiền và bắt đầu quyết việc thay người bỏ vốn."
+          effects: { wealth: 25, power: 16, heat: 6, underworld: 5, renown: -5 }
+          skills: { deception: 2 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 36", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Mọi người tranh cãi ngay tại bàn. Một khoản lớn bị giữ lại."
+          effects: { wealth: -20, power: -11, heat: 15, underworld: -6, happiness: -4 }
+    - id: step_back
+      label: "Bỏ phần của mình khỏi cuộc mặc cả"
+      outcomes:
+        - weight: 1
+          text: "Bạn về trước, để những người còn lại tự tranh phần."
+          effects: { wealth: -2, heat: -6, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]
+
+- id: path_trafficker_4_letter_home
+  status: draft
+  sensitive: true
+  title: "Thư gửi về nhà"
+  text: "Có người mang tới một chồng thư của những người bị giữ và muốn biết nên làm gì với chúng."
+  pursuits: [trafficker]
+  when: "age >= 27 && skills.deception >= 41"
+  scene: [ledger, night]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Bỏ mặc những lá thư"
+      outcomes:
+        - weight: 3
+          text: "Nhóm hiểu rằng bạn vẫn đứng về phía họ và giao bạn giữ khoản tiền lớn hơn."
+          effects: { wealth: 26, power: 17, heat: 6, underworld: 5, renown: -5 }
+          skills: { deception: 3 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 36", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Một người tự mang thư đi. Tên bạn bị ghi vào lời khai."
+          effects: { wealth: -21, power: -11, heat: 15, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Gửi thư cho các gia đình"
+      outcomes:
+        - weight: 1
+          text: "Một số gia đình biết được con đường tìm lại thân nhân."
+          effects: { wealth: -3, heat: -6, underworld: -2, relations: 3 }
+          skills: { commerce: 2 }
+
+- id: path_trafficker_4_replacement
+  status: draft
+  sensitive: true
+  title: "Người thay chỗ đã bỏ đi"
+  text: "Người mới xin nhận phần của một người vừa rút. Người ấy nhắc bạn rằng ai cũng từng hứa sẽ ngừng đúng lúc."
+  pursuits: [trafficker]
+  when: "age >= 27 && skills.deception >= 41"
+  scene: [ledger, night]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Giao cho người mới một phần"
+      outcomes:
+        - weight: 3
+          text: "Người ấy chia lợi tức và ủng hộ bạn khi nhóm bỏ phiếu."
+          effects: { wealth: 27, power: 16, heat: 6, underworld: 5, renown: -5 }
+          skills: { deception: 2 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 36", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Người mới không chấp nhận phần được chia và đem chuyện kể ra."
+          effects: { wealth: -22, power: -11, heat: 15, underworld: -6, happiness: -4 }
+    - id: step_back
+      label: "Giữ lời với người đã rút"
+      outcomes:
+        - weight: 1
+          text: "Người đã rút rời được hẳn khỏi nhóm."
+          effects: { wealth: -4, heat: -6, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]
+
+- id: path_trafficker_4_hearing
+  status: draft
+  sensitive: true
+  title: "Một lời khai buổi sáng"
+  text: "Những người từng làm việc với bạn đã ra khai. Có một lời khai làm nhẹ phần của bạn nhưng đổ hết lên người từng bị giữ."
+  pursuits: [trafficker]
+  when: "age >= 27 && skills.deception >= 41"
+  scene: [ledger, day]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Dựa vào lời khai có lợi"
+      outcomes:
+        - weight: 3.5
+          text: "Bạn giữ được phần tiền và tiếp tục được người bỏ vốn tin."
+          effects: { wealth: 28, power: 17, heat: 6, underworld: 5, renown: -5 }
+          skills: { deception: 3 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 36", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 4
+          bad: true
+          text: "Người làm chứng thứ hai đưa ra sự việc khác. Bạn bị giữ lại để làm rõ."
+          effects: { wealth: -23, power: -11, heat: 15, underworld: -6, health: -11, happiness: -8 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+          then: arrest
+    - id: step_back
+      label: "Bác bỏ phần đổ lỗi"
+      outcomes:
+        - weight: 1
+          text: "Người bị giữ được nói hết trước những người có mặt."
+          effects: { wealth: -2, heat: -6, underworld: -2, relations: 3 }
+          skills: { commerce: 2 }
+
+- id: path_trafficker_4_night_visit
+  status: draft
+  sensitive: true
+  title: "Người đến đòi sổ"
+  text: "Một người cùng làm tin rằng tên họ còn trong sổ của bạn và muốn lấy lại ngay trong đêm."
+  pursuits: [trafficker]
+  when: "age >= 27 && skills.deception >= 41"
+  scene: [ledger, night]
+  weight: 7
+  once: true
+  choices:
+    - id: pursue
+      label: "Giữ quyền định đoạt cuốn sổ"
+      outcomes:
+        - weight: 3.5
+          text: "Người ấy nhượng phần đã giữ và bạn có thêm tiếng nói trong nhóm."
+          effects: { wealth: 29, power: 16, heat: 6, underworld: 5, renown: -5 }
+          skills: { deception: 2 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 36", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 4
+          bad: true
+          text: "Người ấy công bố lời khai cũ. Bạn bị gọi tới đối chất."
+          effects: { wealth: -24, power: -11, heat: 15, underworld: -6, health: -11, happiness: -8 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+          then: arrest
+    - id: step_back
+      label: "Cùng đưa sổ cho người thẩm tra"
+      outcomes:
+        - weight: 1
+          text: "Gia đình những người mất tin biết rằng sắp có người hỏi đến họ."
+          effects: { wealth: -3, heat: -6, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]
+
+# Peak
+- id: path_trafficker_5_master
+  status: draft
+  sensitive: true
+  title: "Người giữ phần lớn nhất"
+  text: "Người bỏ vốn muốn rút. Những người còn lại đặt sổ chia tiền trước mặt bạn."
+  pursuits: [trafficker]
+  when: "age >= 35 && skills.deception >= 58"
+  scene: [ledger, night]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Đứng ra nắm cả nhóm"
+      outcomes:
+        - weight: 3.5
+          text: "Bạn giữ phần lớn, quyết định việc chia tiền và có cả nhóm đứng sau."
+          effects: { wealth: 30, power: 19, heat: 7, underworld: 6, renown: -6 }
+          skills: { deception: 2 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 43", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 4
+          bad: true
+          text: "Người đã rút đưa sổ cũ cho người điều tra. Bạn bị giữ để thẩm tra."
+          effects: { wealth: -25, power: -14, heat: 18, underworld: -7, health: -13, happiness: -8 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+          then: arrest
+    - id: step_back
+      label: "Để nhóm tan hàng"
+      outcomes:
+        - weight: 1
+          text: "Phần tiền cuối được trả lại cho những người tới đòi."
+          effects: { wealth: -2, heat: -7, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]
+
+- id: path_trafficker_5_breakup
+  status: draft
+  sensitive: true
+  title: "Một phần của cả đường dây"
+  text: "Hai người bỏ vốn bất hòa. Ai được bạn đứng về phía mình sẽ giữ quyền quyết định sau cùng."
+  pursuits: [trafficker]
+  when: "age >= 35 && skills.deception >= 58"
+  scene: [ledger, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Giữ quyền cho mình"
+      outcomes:
+        - weight: 3
+          text: "Cả hai bên phải nhượng quyền chia tiền cho bạn."
+          effects: { wealth: 31, power: 20, heat: 7, underworld: 6, renown: -6 }
+          skills: { deception: 3 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 43", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Một bên ra khai. Người điều tra giữ khoản tiền đang tranh chấp."
+          effects: { wealth: -26, power: -14, heat: 18, relations: -4, happiness: -4 }
+    - id: step_back
+      label: "Dùng phần mình để bồi hoàn"
+      outcomes:
+        - weight: 1
+          text: "Vài gia đình lấy lại được một phần số tiền đã mất."
+          effects: { wealth: -3, heat: -7, underworld: -2, relations: 3 }
+          skills: { commerce: 2 }
+
+- id: path_trafficker_5_local_weight
+  status: draft
+  sensitive: true
+  title: "Lời mời ngồi đầu bàn"
+  text: "Người từng xem thường bạn nay xin bạn định đoạt mọi khoản mà nhóm còn tranh nhau."
+  pursuits: [trafficker]
+  when: "age >= 35 && skills.deception >= 58"
+  scene: [ledger, night]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận chỗ ngồi đầu bàn"
+      outcomes:
+        - weight: 3
+          text: "Lời bạn nói trở thành quyết định cuối cùng. Người bỏ vốn cũng phải hỏi ý bạn."
+          effects: { wealth: 32, power: 19, heat: 7, underworld: 6, renown: -6 }
+          skills: { deception: 2 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 43", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Tất cả nhắc đến một vụ cũ rồi hủy lời mời."
+          effects: { wealth: -27, power: -14, heat: 18, underworld: -7, happiness: -4 }
+    - id: step_back
+      label: "Chỉ ngồi nghe lần cuối"
+      outcomes:
+        - weight: 1
+          text: "Bạn biết ai còn đang tìm người thân và ai sẵn lòng giúp."
+          effects: { wealth: -4, heat: -7, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]
+
+- id: path_trafficker_5_amends
+  status: draft
+  sensitive: true
+  title: "Người xin lấy lại tên"
+  text: "Một người từng bị giữ muốn bạn công khai nói rằng họ không nợ ai. Người dưới quyền khuyên bạn im lặng."
+  pursuits: [trafficker]
+  when: "age >= 35 && skills.deception >= 58"
+  scene: [ledger, night]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Ra điều kiện với nhóm"
+      outcomes:
+        - weight: 3.5
+          text: "Nhóm nhượng thêm quyền cho bạn để bạn không công bố chuyện cũ."
+          effects: { wealth: 33, power: 20, heat: 7, underworld: 6, renown: -6 }
+          skills: { deception: 3 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 43", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 4
+          bad: true
+          text: "Người trong nhóm tự kể ra và bạn bị giữ lại trong cuộc điều tra."
+          effects: { wealth: -28, power: -14, heat: 18, underworld: -7, health: -13, happiness: -8 }
+          odds:
+            - { when: "heat >= 30", mult: 1.35, why: "những việc trước đã khiến người điều tra chú ý đến bạn" }
+          then: arrest
+    - id: step_back
+      label: "Xác nhận người ấy không mắc nợ"
+      outcomes:
+        - weight: 1
+          text: "Người ấy mang được lời xác nhận về nhà."
+          effects: { wealth: -2, heat: -7, underworld: -2, relations: 3 }
+          skills: { commerce: 2 }
+
+- id: path_trafficker_5_last_share
+  status: draft
+  sensitive: true
+  title: "Chia lần cuối"
+  text: "Mọi người đã sẵn sàng tan nhóm. Một người đề nghị bạn giữ chỗ đứng cũ và nhận mọi khoản còn lại."
+  pursuits: [trafficker]
+  when: "age >= 35 && skills.deception >= 58"
+  scene: [ledger, day]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Giữ phần và quyền quyết định"
+      outcomes:
+        - weight: 3
+          text: "Bạn rời cuộc họp với khoản lớn và vẫn có người sẵn lòng nghe theo."
+          effects: { wealth: 34, power: 19, heat: 7, underworld: 6, renown: -6 }
+          skills: { deception: 2 }
+          odds:
+            - { when: "alive.accomplice >= 1 && underworld >= 43", mult: 1.25, why: "người trong nhóm vẫn xem bạn là chỗ dựa" }
+        - weight: 3
+          bad: true
+          text: "Những người còn lại tranh nhau đến mức mọi khoản đều bị phong tỏa."
+          effects: { wealth: -29, power: -14, heat: 18, underworld: -7, happiness: -4 }
+    - id: step_back
+      label: "Để lại tiền cho người từng chịu hại"
+      outcomes:
+        - weight: 1
+          text: "Một số gia đình nhận lại được tiền và biết nhóm đã tan."
+          effects: { wealth: -3, heat: -7, underworld: -2, relations: 2 }
+          skills: { commerce: 1 }
+          deeds: [charity]

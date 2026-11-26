@@ -2,13 +2,13 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~69% done** (by completed phase weights below; phase 6 is in progress).
+**Progress to MVP: ~69% done** (by completed phase weights below; phase 6 drafts await content review).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-27, after phase 6g.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-27, after phase 6f.
 
 **In flight**
 - Phase 6a (Vietnam North and North-Central history, `01M8BK1H55NG65DG9W95P3NZP3`) landed with 12 sourced briefs and 360 draft cards. Both check gates passed, card overlap peaked at 26.9% across the 12 groups sampled, and the review page displayed all 12 groups in Orca.
@@ -17,21 +17,21 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Phase 6d (Russia and UK history, `01M8BK1HRSJGDYFHXZ80MY329C`) landed with 12 sourced briefs and 244 draft cards. Overlap peaked at 29.9% in a sample of 1,000 Lives per group. The review page displayed all 12 groups.
 - Phase 6e (USA history, `01M8BK1HZ0ZJENBQRR7F4GZ828`) landed with six sourced briefs and 122 draft cards. Overlap peaked at 29.8% in a sample of 1,000 Lives per group. The review page displayed all six groups.
 - Phase 6g (Anomalies and historical figures, `01M8BK1JC8P92XQ2Z8SB773DBY`) landed with 100 draft cards, including 17 sourced historical encounters. The combined 6e and 6g content kept overlap below 30% across all 54 groups in a sample of 1,000 Lives per group. The review page displayed the new Afterlife and Anomaly cards.
+- Phase 6f (six new Pursuits, `01M8BK1J5HH2ME2NC4VP1WA5D1`) landed with 150 draft cards. Fixed-seed progression reached the peak of every Pursuit, and matched-cohort checks passed for the new bright and dark pairs. With all phase 6 waves integrated, overlap peaked at 27.8% across 54 groups sampled with 1,000 Lives each.
 - Earlier browser checks covered a Life, the End of the Three Worlds scene, the Abiding exit and a filled Chronicle on desktop. The 375 px layout, Afterlife and crossing scenes, and a Christian, Islamic or Norse Afterlife still need a browser check.
 
 **Waiting on the user**
-- Phase 6a–6e and 6g draft cards are ready for voice polish, followed by the AI wording and accuracy pass and human review.
+- Phase 6a–6g draft cards are ready for voice polish, followed by the AI wording and accuracy pass and human review.
 - The 8 cards the AI pass flagged were fixed by hand and stay `draft`: c4_pushers, c3_shared_scrap, jah_red_stone, animal_hen, future_war_drone_night, civil_exam_state, civil_exam_modern (their own non-imperial exam outcomes now), military_war — read them on the review page.
 - Pending Bint knowledge candidates.
 
 **Next, in order**
-1. Remaining phase 6 content waves — Bint tickets created in worktree mode:
-   - 6f six more Pursuit paths — `01M8BK1J5HH2ME2NC4VP1WA5D1`
+1. Complete the phase 6 content review pipeline.
 2. Phase 3d Money, Occupations & spending, then 3e Residence & migration and 3f Causes of death (designed 2026-11-27, ADR 0005 and 0006). Their Bint tickets are created only when the user asks.
 3. Then 7, 8, 9, 10 per the table below.
 
 **Known gaps**
-- After-death fairness (4b-2 review): the standing metric scores Souls without a Role as 0, and Toll-houses, Limbo and Barzakh have no Role, so bright Orthodox Lives look worse than they are; the balancesim check only logs Cosmologies with fewer than 40 Souls of a kind, so Norse (reached only by Conversion) is likely never asserted, and its floor is 0.5. Fix in phase 9: compare Role holders only or add a second measure, and fail when an expected Cosmology is skipped. The Norse Anomaly entry route of the design is not built yet (Conversion only).
+- After-death fairness (4b-2 review): the standing metric scores Souls without a Role as 0, and Toll-houses, Limbo and Barzakh have no Role, so bright Orthodox Lives look worse than they are. The balancesim check only logs Cosmologies with fewer than 40 Souls of a kind. Check Norse coverage in phase 9 because its floor is 0.5 and entry depends on Conversion, including the Ásatrú Anomaly added in phase 6g. Compare Role holders only or add a second measure, and fail when an expected Cosmology is skipped.
 - Familiar Souls (5a review): the other Souls are recorded at Judgment, so a Soul's first Life never meets familiar Souls, while balancesim reports a rate as if it could; Dissolved/Abiding Souls still count as familiar and as lineages to be reborn into (decide whether a closed Soul's living lineage stays open); rebirth into one's own lineage reuses only the lineage's place and year, not its family.
 - 5b: a Life alive at the End that holds 3 Imprints now still sees the Kalpa scene after dropping one (fixed by hand after review). A child recorded as 'no religion' in the USA is judged into Limbo while the Chronicle shows 'Không tôn giáo': check the default Faith of a no-religion birth per Territory.
 - Balance: dark paths' worst 10% do not fall harder than bright ones yet (reported as KNOWN GAP in `make check-slow`, tuned in phase 9).
@@ -60,7 +60,7 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 4b-2 | Christianity, Islam, Norse | Heaven, Purgatory, nine-circle Hell, Limbo, Orthodox toll-houses; Hell/Heaven/Purgatory ladders; Islam and Norse thin with Roles; after-death balance checks | 5 | ✅ |
 | 5a | Cycle & Souls | Multiple Souls per account, rebirth into one's own lineage, meeting familiar Souls, Veneration from simulated descendants, watching the living (bless/haunt), Dissolution and Abiding endings, Chronicle | 5 | ✅ |
 | 5b | Future & World Line | Authored 2025–2075 scenarios (conflicts, climate, AI, pandemics) drawn per Soul into a fixed World Line; End of the Three Worlds outcome: Kalpa turn (timeline restarts at 1850, new World Line, Kalpa-crosser Imprint, one-time exit to Abiding/Buddhahood) | 4 | ✅ |
-| 6 | Content waves | Historical events and Pursuit content per Territory and era (wars, famines, revolutions, colonial rule, partition…), more dark and bright paths, Anomalies, historical figures in the Afterlife (died before 1950). Several waves, each a ticket; LLM-drafted, human-reviewed | 20 | ⏳ 6a–6e and 6g drafts landed |
+| 6 | Content waves | Historical events and Pursuit content per Territory and era (wars, famines, revolutions, colonial rule, partition…), more dark and bright paths, Anomalies, historical figures in the Afterlife (died before 1950). Several waves, each a ticket; LLM-drafted, human-reviewed | 20 | ⏳ 6a–6g drafts landed, review pending |
 | 3d | Money, Occupations & spending | Identity at birth (sex per ADR 0006, culture-structured names, Temperament, Gifts); Money as the truth with Wealth derived (ADR 0005); period currencies with inflation and redenominations; income, cost of living, debt, inheritance; Occupations with rank ladders, job offers by sector shares, Credentials, retirement, Focus; Assets, Businesses, Hobbies, Habits and the Spend & invest panel (bright and dark); Afterlife Money per Cosmology (Islam left out); money panel UI. Child tickets: 3d-0 identity → 3d-1 economic data → 3d-2 Money engine → 3d-3 Occupations + Focus → 3d-4 Assets, Businesses, spending, Hobbies, Habits; 3d-5 Afterlife Money (after 3d-2); 3d-6 UI (after 3d-4 and 3d-5) | 15 | ⏳ designed, tickets not created |
 | 3e | Residence & migration | Rural/urban Residence by urbanisation rate; migration between Territories with content (card or spend, risky illegal routes); history cards follow the Territory of Residence (needs an ADR) | 5 | ⏳ designed, tickets not created |
 | 3f | Causes of death | Cause drawn from the Territory–era cause-of-death mix, shifted by Habits and Occupation; shown on the death line and read by Judgment | 2 | ⏳ designed, tickets not created |
