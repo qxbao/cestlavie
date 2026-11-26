@@ -8,22 +8,22 @@ Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not ho
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-27, after phase 6c.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-27, after phase 6d.
 
 **In flight**
 - Phase 6a (Vietnam North and North-Central history, `01M8BK1H55NG65DG9W95P3NZP3`) landed with 12 sourced briefs and 360 draft cards. Both check gates passed, card overlap peaked at 26.9% across the 12 groups sampled, and the review page displayed all 12 groups in Orca.
 - Phase 6b (Vietnam South-Central, including the Central Highlands, and Vietnam South history, `01M8BK1HDQEVJMFX84QBVTK4FW`) landed with 12 sourced briefs and 198 draft cards. Both check gates passed and the review page displayed all 12 groups. The variety report now samples eligible Pursuits. In two runs of 500 Lives per group, overlap peaked at 29.5%.
 - Phase 6c (China and India history, `01M8BK1HKBRWZZ0Z7F3AV9YW47`) landed with 12 sourced briefs and 189 draft cards. A year, age and Polity audit found a legal draw for every card. In a run of 500 Lives per group, overlap peaked at 27.7%. The review page displayed all 12 groups.
+- Phase 6d (Russia and UK history, `01M8BK1HRSJGDYFHXZ80MY329C`) landed with 12 sourced briefs and 244 draft cards. Overlap peaked at 29.9% in a sample of 1,000 Lives per group. The review page displayed all 12 groups.
 - Earlier browser checks covered a Life, the End of the Three Worlds scene, the Abiding exit and a filled Chronicle on desktop. The 375 px layout, Afterlife and crossing scenes, and a Christian, Islamic or Norse Afterlife still need a browser check.
 
 **Waiting on the user**
-- Phase 6a–6c draft cards are ready for voice polish, followed by the AI wording and accuracy pass and human review.
+- Phase 6a–6d draft cards are ready for voice polish, followed by the AI wording and accuracy pass and human review.
 - The 8 cards the AI pass flagged were fixed by hand and stay `draft`: c4_pushers, c3_shared_scrap, jah_red_stone, animal_hen, future_war_drone_night, civil_exam_state, civil_exam_modern (their own non-imperial exam outcomes now), military_war — read them on the review page.
 - Pending Bint knowledge candidates.
 
 **Next, in order**
 1. Remaining phase 6 content waves — Bint tickets created in worktree mode:
-   - 6d Russia + UK history — `01M8BK1HRSJGDYFHXZ80MY329C`
    - 6e USA history — `01M8BK1HZ0ZJENBQRR7F4GZ828`
    - 6f six more Pursuit paths — `01M8BK1J5HH2ME2NC4VP1WA5D1`
    - 6g Anomalies + historical figures in the Afterlife — `01M8BK1JC8P92XQ2Z8SB773DBY`
@@ -60,7 +60,7 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 4b-2 | Christianity, Islam, Norse | Heaven, Purgatory, nine-circle Hell, Limbo, Orthodox toll-houses; Hell/Heaven/Purgatory ladders; Islam and Norse thin with Roles; after-death balance checks | 5 | ✅ |
 | 5a | Cycle & Souls | Multiple Souls per account, rebirth into one's own lineage, meeting familiar Souls, Veneration from simulated descendants, watching the living (bless/haunt), Dissolution and Abiding endings, Chronicle | 5 | ✅ |
 | 5b | Future & World Line | Authored 2025–2075 scenarios (conflicts, climate, AI, pandemics) drawn per Soul into a fixed World Line; End of the Three Worlds outcome: Kalpa turn (timeline restarts at 1850, new World Line, Kalpa-crosser Imprint, one-time exit to Abiding/Buddhahood) | 4 | ✅ |
-| 6 | Content waves | Historical events and Pursuit content per Territory and era (wars, famines, revolutions, colonial rule, partition…), more dark and bright paths, Anomalies, historical figures in the Afterlife (died before 1950). Several waves, each a ticket; LLM-drafted, human-reviewed | 20 | ⏳ 6a–6c drafts landed |
+| 6 | Content waves | Historical events and Pursuit content per Territory and era (wars, famines, revolutions, colonial rule, partition…), more dark and bright paths, Anomalies, historical figures in the Afterlife (died before 1950). Several waves, each a ticket; LLM-drafted, human-reviewed | 20 | ⏳ 6a–6d drafts landed |
 | 3d | Money, Occupations & spending | Identity at birth (sex per ADR 0006, culture-structured names, Temperament, Gifts); Money as the truth with Wealth derived (ADR 0005); period currencies with inflation and redenominations; income, cost of living, debt, inheritance; Occupations with rank ladders, job offers by sector shares, Credentials, retirement, Focus; Assets, Businesses, Hobbies, Habits and the Spend & invest panel (bright and dark); Afterlife Money per Cosmology (Islam left out); money panel UI. Child tickets: 3d-0 identity → 3d-1 economic data → 3d-2 Money engine → 3d-3 Occupations + Focus → 3d-4 Assets, Businesses, spending, Hobbies, Habits; 3d-5 Afterlife Money (after 3d-2); 3d-6 UI (after 3d-4 and 3d-5) | 15 | ⏳ designed, tickets not created |
 | 3e | Residence & migration | Rural/urban Residence by urbanisation rate; migration between Territories with content (card or spend, risky illegal routes); history cards follow the Territory of Residence (needs an ADR) | 5 | ⏳ designed, tickets not created |
 | 3f | Causes of death | Cause drawn from the Territory–era cause-of-death mix, shifted by Habits and Occupation; shown on the death line and read by Judgment | 2 | ⏳ designed, tickets not created |

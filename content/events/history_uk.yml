@@ -1,0 +1,3026 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Draft cards for the UK fact briefs.
+
+# 1850-1900
+
+- id: hist_uk_soho_jug
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, day]
+  title: "Bình nước ở khu Soho"
+  text: "Ở khu Soho, người nhà bế bạn qua vòi bơm vừa bị tháo tay gạt sau đợt dịch tả. Lối đi lấy nước hôm nay vòng qua một phố khác."
+  when: 'year >= 1854 && year <= 1854 && age >= 2 && age <= 4 && polity == "uk_gb_ireland"'
+  weight: 13
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Lát sau, bạn nghe tiếng nước sóng sánh trong bình khi hai người lên bậc cửa."
+      effects: { health: 2 }
+
+- id: hist_uk_drain_line
+  status: draft
+  brief: uk/1850-1900
+  scene: [western_street, rain]
+  title: "Nét phấn trên vòm cống"
+  text: "Đội thợ làm cống mới ở London đánh dấu từng đoạn vòm. Mưa ngấm qua tấm bạt che chỗ gạch bạn vừa xếp."
+  when: 'year >= 1859 && year <= 1875 && age >= 17 && age <= 60 && polity == "uk_gb_ireland"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Xây lại đoạn vòm bị xô"
+      outcomes:
+        - weight: 1
+          text: "Người giữ việc xem kỹ đường gạch. Hôm sau họ giao cho bạn một đoạn dài hơn."
+          effects: { renown: 3 }
+          skills: { craft: 1 }
+          figures: [{ role: patron, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Che đường vữa lệch bằng tấm bạt"
+      outcomes:
+        - weight: 1
+          text: "Người giữ việc ghi đủ tiền công. Đội ca sau tháo bạt để làm tiếp."
+          effects: { wealth: 5, heat: 2 }
+
+- id: hist_uk_river_windows
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, summer]
+  title: "Khăn ướt trên bậu cửa"
+  text: "Mùi sông Thames tràn vào căn phòng sát bến giữa mùa nóng. Người trong nhà chèn một chiếc khăn ướt vào khe cửa sổ."
+  when: 'year >= 1858 && year <= 1858 && age >= 5 && age <= 8 && polity == "uk_gb_ireland"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn bưng bát ra ngồi ở bậc cầu thang, nơi có một luồng gió nhẹ."
+      effects: { health: -2 }
+
+- id: hist_uk_school_register
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, desk]
+  title: "Chỗ ngồi sát bảng"
+  text: "Ở lớp mới mở, người dạy nhờ hai bạn lớn hơn dẫn những bạn chưa biết chữ vào bàn."
+  when: 'year >= 1870 && year <= 1890 && age >= 9 && age <= 14 && polity == "uk_gb_ireland"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Ngồi cùng người mới vào"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc một dòng, người ngồi cạnh đọc dòng sau. Cuối buổi họ đã tự viết được tên."
+          effects: { knowledge: 3, relations: 2 }
+          deeds: [study]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Chép hộ bài để bạn khác nộp lấy điểm"
+      outcomes:
+        - weight: 1
+          text: "Họ nộp bài dưới tên mình. Tiền công đủ cho bạn mua một ngòi bút mới."
+          effects: { wealth: 4 }
+          skills: { craft: 1 }
+
+- id: hist_uk_school_penny
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, desk]
+  title: "Đồng xu nằm lại ở nhà"
+  text: "Trường báo rằng nhà bạn không còn phải nộp khoản học phí hằng tuần. Đồng xu vẫn nằm cạnh hộp bánh mì."
+  when: 'year >= 1891 && year <= 1900 && age >= 5 && age <= 12 && polity == "uk_gb_ireland"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mang hộp đi học, lần đầu không phải ghé bàn thu tiền."
+      effects: { happiness: 3 }
+      deeds: [study]
+
+- id: hist_uk_mill_bell
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [city, fog]
+  title: "Tiếng chuông ngoài xưởng"
+  text: "Ở xưởng dệt, người coi ca tính thiếu một quãng máy ngừng vào sổ của nhóm bạn. Chuông hết ca đã reo."
+  when: 'year >= 1850 && year <= 1877 && age >= 15 && age <= 24 && polity == "uk_gb_ireland"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Cùng nhóm yêu cầu xem lại"
+      outcomes:
+        - weight: 1
+          text: "Sổ được mở ngay tại cổng. Bạn và hai người nữa được trả đủ quãng chờ."
+          effects: { wealth: 2, relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền để ký cho cả nhóm"
+      outcomes:
+        - weight: 1
+          text: "Người coi ca trả riêng bạn trước khi khóa cửa. Sổ chung giữ nguyên."
+          effects: { wealth: 5, heat: 2 }
+          deeds: [bribery]
+
+- id: hist_uk_mill_ledger
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, ledger]
+  title: "Dòng mực khô trong sổ xưởng"
+  text: "Quyển sổ giờ làm mới nằm cạnh cửa xưởng. Một người đứng máy hỏi bạn vì sao hai dòng cùng ca lệch nhau."
+  when: 'year >= 1878 && year <= 1898 && age >= 20 && age <= 62 && polity == "uk_gb_ireland"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đọc lại sổ cùng người đứng máy"
+      outcomes:
+        - weight: 1
+          text: "Người ấy chép được giờ vào mảnh giấy riêng. Cuối tuần họ đối chiếu với tiền công."
+          effects: { knowledge: 2, relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Để người coi xưởng thuê giữ sổ kín"
+      outcomes:
+        - weight: 1
+          text: "Người ấy trả công đều đặn. Từ đó, quyển sổ nằm sau cửa phòng khóa."
+          effects: { wealth: 5, heat: 1 }
+
+- id: hist_uk_lodging_steps
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, rain]
+  title: "Bậc cửa ở Liverpool"
+  text: "Một gia đình từ Ireland vừa đến Liverpool. Họ hỏi chỗ qua đêm, tay còn nắm mảnh giấy ghi địa chỉ đã cũ."
+  when: 'year >= 1866 && year <= 1878 && age >= 14 && age <= 61 && polity == "uk_gb_ireland"'
+  weight: 13
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn họ tới chỗ còn giường"
+      outcomes:
+        - weight: 1
+          text: "Chủ nhà trọ giữ một góc khô cho hành lý. Hôm sau gia đình gửi bạn lời cảm ơn."
+          effects: { relations: 4 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Tính giá một chiếc giường cho chỗ nằm dưới sàn"
+      outcomes:
+        - weight: 1
+          text: "Họ chỉ thấy tấm chăn dưới sàn sau khi đã trả tiền. Bạn dành được một khoản mua than."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_boarding_shawl
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, hearth]
+  title: "Chiếc khăn trên lan can"
+  text: "Trong nhà trọ ở Liverpool, người mới đến giũ chiếc khăn còn mùi nước biển rồi mắc lên lan can."
+  when: 'year >= 1850 && year <= 1862 && age >= 7 && age <= 15 && polity == "uk_gb_ireland"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn khép cửa gió để chiếc khăn khô trước khi họ đi tìm việc."
+      effects: { relations: 3 }
+
+- id: hist_uk_cargo_scales
+  status: draft
+  brief: uk/1850-1900
+  scene: [market, ledger]
+  title: "Quả cân ở kho bến"
+  text: "Một chuyến hàng đường mía vừa nhập kho. Người cùng ca nhờ bạn kiểm lại số bao đã nhận trước khi xe kéo đi."
+  when: 'year >= 1857 && year <= 1883 && age >= 18 && age <= 60 && polity == "uk_gb_ireland"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Cân lại bao bị rách"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm ra phần chênh và buộc được miệng bao. Chủ kho trả công cho lần kiểm thêm."
+          effects: { wealth: 2 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+    - id: second
+      label: "Giấu phần đường vãi để đem bán"
+      outcomes:
+        - weight: 1
+          text: "Chủ kho chỉ đếm số bao còn nguyên. Phần đường bạn giấu bán được ở chợ."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_india_dispatch
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [city, desk]
+  title: "Bản sao công văn đi Ấn Độ"
+  text: "Từ khi Hoàng gia Anh nắm quyền cai trị Ấn Độ, công văn chỉ đạo từ London đi qua Bộ Ấn Độ. Bạn được giao sao một công văn về việc bổ nhiệm quan chức. Một người đang xin chức nhờ bạn cho xem tên trước khi công văn được gửi đi."
+  when: 'year >= 1858 && year <= 1884 && age >= 18 && age <= 65 && polity == "uk_gb_ireland"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Giao bản sao cho người phụ trách"
+      outcomes:
+        - weight: 1
+          text: "Người phụ trách đối chiếu tên với bản gốc rồi đóng dấu. Từ đó họ giao bạn sao cả những công văn dài hơn."
+          effects: { renown: 3, knowledge: 2 }
+          deeds: [service]
+    - id: second
+      label: "Lấy tiền cho họ xem danh sách"
+      outcomes:
+        - weight: 1
+          text: "Họ đọc tên, trả tiền rồi rời đi. Bản sao vẫn kịp vào túi công văn."
+          effects: { wealth: 5, heat: 2 }
+          deeds: [bribery]
+
+- id: hist_uk_dock_hire
+  status: draft
+  brief: uk/1850-1900
+  scene: [western_street, ledger]
+  title: "Bảng thuê người ở bến"
+  text: "Trong đợt đình công ở bến London, một chủ kho gọi riêng bạn vào làm một buổi. Ngoài cổng, người cùng tổ đang đòi mức công tối thiểu."
+  when: 'year >= 1889 && year <= 1889 && age >= 18 && age <= 62 && polity == "uk_gb_ireland"'
+  weight: 14
+  once: true
+  choices:
+    - id: first
+      label: "Ở lại bàn việc với tổ"
+      outcomes:
+        - weight: 1
+          text: "Người cùng tổ nhường bạn chỗ sát tường tránh gió. Đến lúc có thỏa thuận, họ gọi bạn cùng trở vào."
+          effects: { relations: 4, renown: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận buổi bốc hàng riêng"
+      outcomes:
+        - weight: 1
+          text: "Chủ kho trả ngay khi tàu rời bến. Bạn cầm tiền qua cửa phụ."
+          effects: { wealth: 6, heat: 2 }
+
+- id: hist_uk_dock_tea
+  status: draft
+  brief: uk/1850-1900
+  scene: [western_street, rain]
+  title: "Ấm trà ở cổng bến"
+  text: "Người bán trà dời ấm vào mái hiên cạnh chỗ thợ bến tụ tập. Chiếc cốc dày vẫn còn ấm khi đến tay bạn."
+  when: 'year >= 1889 && year <= 1890 && age >= 31 && age <= 83 && polity == "uk_gb_ireland"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ cốc bằng cả hai tay cho đến khi mưa nhẹ hạt."
+      effects: { happiness: 3 }
+
+- id: hist_uk_glass_roof
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, day]
+  title: "Nắng qua mái kính"
+  text: "Nhà kính ở Sydenham được dựng lại từ tòa nhà của cuộc trưng bày lớn. Nắng đổ thành ô trên nền, kéo dài tới chỗ các gian trưng bày."
+  when: 'year >= 1858 && year <= 1873 && age >= 8 && age <= 66 && polity == "uk_gb_ireland"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng lại xem người trông gian hàng chỉ từng chi tiết trên một mô hình."
+      effects: { knowledge: 3 }
+
+- id: hist_uk_penny_post
+  status: draft
+  brief: uk/1850-1900
+  scene: [western_street, desk]
+  title: "Phong thư giá một xu"
+  text: "Người hàng xóm đưa bạn một phong bì và nhờ viết thư cho họ hàng. Họ đọc đi đọc lại tên phố."
+  when: 'year >= 1850 && year <= 1890 && age >= 17 && age <= 65 && polity == "uk_gb_ireland"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Hỏi kỹ rồi viết đủ địa chỉ"
+      outcomes:
+        - weight: 1
+          text: "Lá thư tới nơi. Khi có hồi âm, người hàng xóm mang sang nhờ bạn đọc cùng."
+          effects: { relations: 4 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Khai thêm một trang để lấy tiền công"
+      outcomes:
+        - weight: 1
+          text: "Hàng xóm trả tiền hai trang. Tờ giấy gấp trong phong bì chỉ có một trang viết."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_rail_excursion
+  status: draft
+  brief: uk/1850-1900
+  scene: [western_street, summer]
+  title: "Vé đi về trong ngày"
+  text: "Chuyến tàu giá rẻ chở bạn và cả một toa người đi chơi. Lúc xuống ga, ai nấy đều cất kỹ nửa vé còn lại."
+  when: 'year >= 1860 && year <= 1900 && age >= 7 && age <= 18 && polity == "uk_gb_ireland"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn sờ thấy mép vé trong túi lúc quay ra đón gió ngoài sân ga."
+      effects: { happiness: 4 }
+
+# 1900-1945
+
+- id: hist_uk_war_parcel
+  status: draft
+  brief: uk/1900-1945
+  scene: [western_street, desk]
+  title: "Gói đồ cân ở bưu cục"
+  text: "Hội ở phố gom len và đồ ăn gửi ra mặt trận. Nhân viên bưu cục đặt gói bạn mang đến lên cân rồi báo nó quá nặng."
+  when: 'year >= 1914 && year <= 1918 && age >= 18 && age <= 70 && polity == "uk_gb_ireland"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Chia bớt sang chuyến sau"
+      outcomes:
+        - weight: 1
+          text: "Bạn buộc lại gói vừa cân. Người mang hàng cùng ghi tên bạn vào tổ gói đồ tuần tới."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán đôi tất quyên góp rồi giữ tiền thừa"
+      outcomes:
+        - weight: 1
+          text: "Gói hàng vừa cân và đủ tem. Bạn cất số tiền còn lại trước khi về báo với hội."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_ration_ink
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [market, ledger]
+  title: "Dấu mực trên phiếu đường"
+  text: "Người bán lau tay lên tạp dề rồi đóng dấu vào phiếu đường. Dấu tròn hằn cả lên mảnh giấy phía dưới."
+  when: 'year >= 1918 && year <= 1919 && age >= 10 && age <= 17 && polity == "uk_gb_ireland"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn gấp phiếu theo nếp cũ trước khi nhét vào túi."
+      effects: { knowledge: 2 }
+
+- id: hist_uk_polling_door
+  status: draft
+  brief: uk/1900-1945
+  scene: [western_street, desk]
+  title: "Cửa phòng bỏ phiếu"
+  text: "Danh sách cử tri mới khiến một người ở cùng phố phải hỏi đường đến phòng bỏ phiếu. Có người trả công để bạn phát giấy vận động ở ngã rẽ."
+  when: 'year >= 1918 && year <= 1928 && age >= 21 && age <= 68 && polity in ["uk_gb_ireland","uk_gb_ni"]'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn người ở cùng phố tới phòng"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận ra tên mình trong sổ. Lúc về, hai người ghé cùng một quầy trà."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền chỉ sai đường tới phòng bỏ phiếu"
+      outcomes:
+        - weight: 1
+          text: "Một số người rẽ nhầm rồi quay lại hỏi. Người thuê đã trả tiền trước khi bạn rời ngã tư."
+          effects: { wealth: 5 }
+          skills: { persuasion: 1 }
+
+- id: hist_uk_first_register
+  status: draft
+  brief: uk/1900-1945
+  scene: [western_street, day]
+  title: "Dòng mới trong sổ cử tri"
+  text: "Ở phòng đọc có dán bản trích sổ cử tri sau đợt mở rộng quyền bầu cử. Hai chị em cùng phố rà từng dòng để tìm tên."
+  when: 'year >= 1928 && year <= 1932 && age >= 21 && age <= 36 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhích sang một bên cho họ đứng sát bảng. Cả hai tìm được tên ở hai dòng kế nhau."
+      effects: { renown: 2 }
+
+- id: hist_uk_border_bus
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [western_street, rain]
+  title: "Chuyến xe qua biên giới mới"
+  text: "Trên đường từ Bắc Ireland, xe dừng ở trạm kiểm tra mới. Người ngồi cạnh hỏi bạn có thể giữ giúp gói hàng chưa khai hay không."
+  when: 'year >= 1922 && year <= 1931 && age >= 16 && age <= 65 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Giúp họ khai lại gói hàng"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên mở gói rồi cho xe đi. Người ngồi cạnh nhường bạn chỗ khỏi bị mưa tạt."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ gói hàng để lấy công"
+      outcomes:
+        - weight: 1
+          text: "Người ấy trả tiền sau khi xe qua trạm. Lần sau họ lại hỏi bạn còn đi chuyến này không."
+          effects: { wealth: 5, heat: 2 }
+
+- id: hist_uk_border_turn
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [village, fog]
+  title: "Chỗ rẽ sau cây cầu"
+  text: "Người đánh xe ở Bắc Ireland chỉ cho bạn chỗ phải rẽ để đến trạm kiểm tra. Lối cũ vẫn còn hai vệt bánh trong cỏ."
+  when: 'year >= 1922 && year <= 1945 && age >= 8 && age <= 17 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhắc lại tên đường cho người đánh xe nghe giữa tiếng gió."
+      effects: { knowledge: 3 }
+
+- id: hist_uk_strike_kitchen
+  status: draft
+  brief: uk/1900-1945
+  scene: [city, hearth]
+  title: "Nồi hầm ở gian sau"
+  text: "Cuộc tổng đình công làm kho than đứng lại. Bếp chung nhờ bạn chở rau, còn người bán lẻ trả công để lấy hết rau trên xe."
+  when: 'year >= 1926 && year <= 1926 && age >= 17 && age <= 62 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Chở rau đến bếp chung"
+      outcomes:
+        - weight: 1
+          text: "Nồi hầm đủ cho lượt cuối. Người đứng bếp để bạn mang một bát về."
+          effects: { health: 2, relations: 3 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán rau đã hứa giao cho bếp chung"
+      outcomes:
+        - weight: 1
+          text: "Bếp chung phải đợi chuyến rau khác. Tiền cửa hàng trả đủ để bạn mua thêm than."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_strike_notice
+  status: draft
+  brief: uk/1900-1945
+  scene: [city, day]
+  title: "Tờ báo gửi qua cửa"
+  text: "Tờ báo của người đình công đến khi quầy báo thường đóng cửa. Người cùng phòng gấp đôi tờ giấy cho vừa khe cửa."
+  when: 'year >= 1926 && year <= 1927 && age >= 14 && age <= 26 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn để tờ giấy trên bàn cho ca sau cùng đọc."
+      effects: { knowledge: 2 }
+
+- id: hist_uk_yard_wait
+  status: draft
+  brief: uk/1900-1945
+  scene: [western_street, fog]
+  title: "Gạch phấn trước cổng xưởng"
+  text: "Cổng xưởng đóng đã nhiều tuần. Một người rủ bạn sửa đồ kiếm công chung, còn nhà buôn đề nghị mua rẻ cả thùng dụng cụ của nhóm."
+  when: 'year >= 1931 && year <= 1938 && age >= 20 && age <= 64 && polity == "uk_gb_ni"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Giữ đồ để nhận việc sửa"
+      outcomes:
+        - weight: 1
+          text: "Cả hai có mối đầu tiên từ nhà bên. Tiền công đủ trang trải một ngày và khách hẹn quay lại."
+          effects: { wealth: 2 }
+          skills: { craft: 1 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giấu giá người buôn trả rồi mua rẻ đồ của nhóm"
+      outcomes:
+        - weight: 1
+          text: "Người cùng nhóm nhượng thùng đồ theo giá bạn nói. Nhà buôn trả bạn gần gấp đôi."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_wireless_room
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [western_street, night]
+  title: "Vòng người quanh máy thu"
+  text: "Trong phòng hội, mọi người nhích ghế sát chiếc máy thu thanh. Đến lúc bản nhạc vang lên, bạn nghe được cả tiếng lật giấy ở đầu kia."
+  when: 'year >= 1923 && year <= 1937 && age >= 10 && age <= 17 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ tay lên lưng ghế đến hết khúc nhạc."
+      effects: { happiness: 3 }
+
+- id: hist_uk_library_reserve
+  status: draft
+  brief: uk/1900-1945
+  scene: [western_street, desk]
+  title: "Cuốn sách có người giữ chỗ"
+  text: "Ở phòng đọc, một cuốn hướng dẫn sửa đồ đã có người gửi phiếu mượn. Người quen của bạn cần cuốn ấy để làm một việc có công."
+  when: 'year >= 1904 && year <= 1940 && age >= 24 && age <= 85 && polity in ["uk_gb_ireland","uk_gb_ni"]'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Chép giúp mấy dòng họ cần"
+      outcomes:
+        - weight: 1
+          text: "Họ mang bản chép về. Bạn trả cuốn sách đúng giờ và người kế tiếp vẫn mượn được."
+          effects: { knowledge: 3 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+    - id: second
+      label: "Xin giữ sách cho người quen lấy tiền công"
+      outcomes:
+        - weight: 1
+          text: "Người quen trả công sau khi làm xong việc. Tờ phiếu đặt trước được dời sang ngày hôm sau."
+          effects: { wealth: 4, heat: 1 }
+
+- id: hist_uk_evac_label
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [western_street, desk]
+  title: "Tấm thẻ buộc vào áo"
+  text: "Nhóm trẻ sắp lên tàu sơ tán. Người phụ trách nhờ bạn chép lại địa chỉ cho một em có tấm thẻ bị ướt."
+  when: 'year >= 1939 && year <= 1941 && age >= 18 && age <= 65 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Tìm danh sách và chép đủ địa chỉ"
+      outcomes:
+        - weight: 1
+          text: "Người đón đọc được địa chỉ ở đầu kia. Họ gửi về một dòng báo em đã tới nơi."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhường chỗ hành lý sơ tán cho người trả tiền"
+      outcomes:
+        - weight: 1
+          text: "Người trả tiền gửi được va li. Một thùng đồ của nhóm trẻ phải đợi chuyến sau."
+          effects: { wealth: 5 }
+
+- id: hist_uk_shelter_echo
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [city, night]
+  title: "Tiếng đọc dưới hầm"
+  text: "Trong đợt không kích, một người trong hầm trú đọc truyện khi đèn còn sáng. Đến đoạn cuối, vài người đã thuộc lời và đọc theo."
+  when: 'year >= 1940 && year <= 1941 && age >= 8 && age <= 16 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe hết câu rồi đặt tay lên vai người ngồi sát bên."
+      effects: { happiness: 3, relations: 2 }
+
+- id: hist_uk_ration_exchange
+  status: draft
+  brief: uk/1900-1945
+  scene: [market, ledger]
+  title: "Phiếu trong túi áo"
+  text: "Cửa hàng đang nhận phiếu mua thức ăn. Người đứng sau có thứ bạn cần nhưng thiếu phiếu cho món họ đang tìm."
+  when: 'year >= 1940 && year <= 1945 && age >= 16 && age <= 77 && polity == "uk_gb_ni"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Đổi phần hàng hai nhà đã mua"
+      outcomes:
+        - weight: 1
+          text: "Hai người ra khỏi cửa rồi chia lại. Bữa tối nhà bạn có thêm đúng thứ còn thiếu."
+          effects: { health: 3, relations: 2 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhờ người quen mua thêm phần ngoài sổ"
+      outcomes:
+        - weight: 1
+          text: "Bạn có thêm một gói để dành. Người quen dặn lần sau mang tiền lẻ."
+          effects: { wealth: 4, health: 2, heat: 2 }
+
+- id: hist_uk_blackout_seam
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [western_street, night]
+  title: "Khe sáng ở gấu rèm"
+  text: "Rèm chắn sáng che gần hết cửa sổ. Một vệt sáng mảnh còn lọt ra ngay chỗ chiếc ghế tựa vào tường."
+  when: 'year >= 1940 && year <= 1945 && age >= 7 && age <= 16 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ghim nốt gấu rèm rồi sờ tay tìm chân ghế trong căn phòng tối."
+      effects: { knowledge: 2 }
+      skills: { craft: 1 }
+
+- id: hist_uk_reading_card
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [western_street, desk]
+  title: "Thẻ giấy trong quyển truyện"
+  text: "Ở thư viện, có người đưa bạn tấm thẻ mượn sách. Ô đầu bằng đúng bề ngang tên bạn."
+  when: 'year >= 1900 && year <= 1924 && age >= 5 && age <= 10 && polity in ["uk_gb_ireland","uk_gb_ni"]'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhờ họ viết mẫu chữ đầu rồi tự viết hết phần còn lại."
+      effects: { knowledge: 2 }
+      deeds: [study]
+
+- id: hist_uk_borrowed_earpiece
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [western_street, hearth]
+  title: "Ống nghe đặt cạnh gối"
+  text: "Máy thu ở nhà chỉ có một ống nghe. Người nhà đợi bạn đọc xong rồi đưa máy để nghe nốt bản nhạc."
+  when: 'year >= 1923 && year <= 1938 && age >= 7 && age <= 13 && polity == "uk_gb_ni"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ tai nghe bằng hai tay cho tiếng nhạc khỏi lẫn với tiếng người nói ở bếp."
+      effects: { happiness: 3 }
+
+- id: hist_uk_extra_button
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [western_street, hearth]
+  title: "Chiếc cúc trong túi áo sơ tán"
+  text: "Người nhà khâu dấu ở cổ tay áo bạn trước khi ra ga. Họ bỏ thêm một chiếc cúc vào túi."
+  when: 'year >= 1939 && year <= 1945 && age >= 5 && age <= 12 && polity == "uk_gb_ni"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Ở nơi đến, bạn tìm được chiếc áo giữa đống đồ phơi nhờ đường chỉ ở cổ tay."
+      effects: { relations: 3 }
+
+# 1945-1975
+
+- id: hist_uk_postcard_corner
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [western_street, hearth]
+  title: "Góc tấm bưu thiếp"
+  text: "Người nhà nhận tấm bưu thiếp có hình một con phố. Bạn đặt ngón tay lên chiếc xe nhỏ ở góc ảnh."
+  when: 'year >= 1900 && year <= 1945 && age >= 1 && age <= 6 && polity in ["uk_gb_ireland","uk_gb_ni"]'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Họ lật mặt sau rồi đọc tên người gửi cho bạn nghe."
+      effects: { happiness: 2 }
+
+- id: hist_uk_pavement_skip
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [western_street, day]
+  title: "Ô phấn trên vỉa hè"
+  text: "Mấy đứa trẻ trong phố vẽ những ô vuông bằng phấn. Người nhà dắt bạn qua, né viên sỏi nằm trong ô đầu."
+  when: 'year >= 1900 && year <= 1945 && age >= 1 && age <= 6 && polity in ["uk_gb_ireland","uk_gb_ni"]'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn bước thử vào một ô trống. Đứa đang cầm phấn vẽ thêm một ô vừa chân bạn."
+      effects: { happiness: 2 }
+
+- id: hist_uk_nursery_rhyme
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [western_street, hearth]
+  title: "Một câu đồng dao còn thiếu"
+  text: "Người nhà đọc một câu đồng dao mỗi lần giúp bạn cài áo. Hôm nay họ dừng lại ngay trước tiếng cuối."
+  when: 'year >= 1900 && year <= 1945 && age >= 1 && age <= 6 && polity in ["uk_gb_ireland","uk_gb_ni"]'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nói nốt tiếng ấy. Họ đọc lại cả câu, lần này chậm hơn để bạn đọc theo."
+      effects: { happiness: 2 }
+
+- id: hist_uk_prefab_handover
+  status: draft
+  brief: uk/1945-1975
+  scene: [western_street, day]
+  title: "Chiếc bàn gấp trong nhà lắp sẵn"
+  text: "Gia đình mới dọn vào căn nhà lắp sẵn. Họ cần người giúp kê bàn, còn bạn có thể bán chiếc chân bàn thay thế cho một cửa hàng."
+  when: 'year >= 1946 && year <= 1957 && age >= 19 && age <= 66 && polity == "uk_gb_ni"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Giúp kê lại chân bàn cho họ"
+      outcomes:
+        - weight: 1
+          text: "Chiếc bàn gấp được sát vách. Tối ấy, họ mời bạn sang dùng bữa đầu tiên trong nhà mới."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán chiếc chân bàn được giao để thay"
+      outcomes:
+        - weight: 1
+          text: "Cửa hàng trả đủ tiền. Bạn bảo gia đình phải chờ đồ thay, rồi giúp họ lấy miếng gỗ chèn tạm."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_new_estate
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [western_street, spring]
+  title: "Lối tắt qua khu nhà mới"
+  text: "Khu nhà của hội đồng địa phương có sân chung. Người ngồi cạnh bạn ở trường vừa tìm thấy một lối ra phố giữa hai dãy nhà."
+  when: 'year >= 1953 && year <= 1975 && age >= 7 && age <= 16 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đi thử lối ấy trên đường về và tới nhà trước khi tiếng chuông đồng hồ dứt."
+      effects: { happiness: 3 }
+
+- id: hist_uk_smog_cloth
+  status: draft
+  brief: uk/1945-1975
+  scene: [city, fog]
+  title: "Khăn áo có mùi khói"
+  text: "Khói mù quánh đọng qua mấy ngày ở London. Vừa bước vào sảnh, bạn đã ngửi thấy mùi khói trên cổ áo mình."
+  when: 'year >= 1952 && year <= 1952 && age >= 15 && age <= 88 && polity == "uk_gb_ni"'
+  weight: 13
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi nghỉ một lúc cho nhịp thở dịu lại rồi mới lên cầu thang."
+      effects: { health: -3 }
+
+- id: hist_uk_clean_hearth
+  status: draft
+  brief: uk/1945-1975
+  scene: [western_street, hearth]
+  title: "Vỉ mới cho lò cũ"
+  text: "Khu phố sắp đổi sang loại nhiên liệu ít khói. Một khách nhờ bạn kiểm tra vỉ lò trước khi đặt mua cái mới."
+  when: 'year >= 1957 && year <= 1972 && age >= 21 && age <= 68 && polity == "uk_gb_ni"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Thử chỉnh vỉ còn dùng được"
+      outcomes:
+        - weight: 1
+          text: "Khách trả tiền công và giới thiệu bạn cho nhà kế bên."
+          effects: { wealth: 2 }
+          skills: { craft: 1 }
+          figures: [{ role: patron, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nói vỉ cũ hết dùng được để bán vỉ mới"
+      outcomes:
+        - weight: 1
+          text: "Khách tin lời và trả cả tiền lắp. Vỉ cũ vẫn nằm nguyên dưới bàn thợ."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_clinic_card
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [western_street, desk]
+  title: "Thẻ đăng ký phòng khám"
+  text: "Phòng khám nhận người đăng ký theo dịch vụ y tế mới. Người trước mặt bạn giữ tờ khai chưa điền hết, tay dính mực ở ngón cái."
+  when: 'year >= 1948 && year <= 1962 && age >= 17 && age <= 72 && polity == "uk_gb_ni"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đọc giúp những mục còn trống"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên nhận tờ khai trước khi đóng cửa. Người được giúp đứng chờ bạn ngoài hiên."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền giữ chỗ trong hàng"
+      outcomes:
+        - weight: 1
+          text: "Người đến muộn đưa tiền rồi đứng vào sau bạn. Cả hai nộp được tờ khai."
+          effects: { wealth: 4, heat: 1 }
+
+- id: hist_uk_meat_coupon
+  status: draft
+  brief: uk/1945-1975
+  scene: [market, ledger]
+  title: "Mép răng cưa cuối cùng"
+  text: "Hàng thịt vừa dỡ bảng nhận phiếu. Bạn còn một cuốn phiếu với vài mép răng cưa trắng cạnh những trang đã xé."
+  when: 'year == 1954 && age >= 18 && age <= 65 && polity == "uk_gb_ni"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn dùng một trang trống để ghi các món định mua cho bữa tối."
+      effects: { happiness: 3 }
+
+- id: hist_uk_hospital_shift
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [city, desk]
+  title: "Ca trực ở hành lang mới"
+  text: "Một đồng nghiệp từ vùng Caribe vừa đến làm ở bệnh viện. Người xếp ca hỏi bạn nhận hướng dẫn họ hay giữ ca phụ được trả thêm."
+  when: 'year >= 1948 && year <= 1971 && age >= 18 && age <= 60 && polity == "uk_gb_ni"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn họ đi một lượt qua các buồng"
+      outcomes:
+        - weight: 1
+          text: "Lần cần thay ca, họ biết đường tới ngay. Cuối buổi, cả hai cùng nghỉ ở sảnh."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Khai đã hướng dẫn xong để nhận ca phụ"
+      outcomes:
+        - weight: 1
+          text: "Bạn được tính thêm giờ. Đồng nghiệp mới phải hỏi từng buồng cho đến khi gặp người ở ca sau."
+          effects: { wealth: 5 }
+          skills: { craft: 1 }
+
+- id: hist_uk_rental_notice
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [western_street, rain]
+  title: "Tờ cho thuê gỡ nửa chừng"
+  text: "Chủ nhà vừa từ chối một gia đình mới tới từ vùng Caribe. Họ nhờ bạn chỉ giúp một chỗ thuê quanh phố."
+  when: 'year >= 1950 && year <= 1972 && age >= 19 && age <= 66 && polity == "uk_gb_ni"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Hỏi người nhà còn phòng"
+      outcomes:
+        - weight: 1
+          text: "Họ đến xem phòng ngay buổi ấy rồi hẹn ngày dọn đến. Hai nhà có chung một lối vào."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Tăng giá căn phòng vì họ khó thuê nơi khác"
+      outcomes:
+        - weight: 1
+          text: "Họ cần chỗ gấp nên vẫn đặt tiền trước. Khoản chênh đủ cho bạn sửa cửa sổ."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_bus_depot
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [western_street, fog]
+  title: "Chuyến xe đổi ca"
+  text: "Ở nhà xe, người phụ xe vừa tới từ một đảo vùng Caribe đọc tên ga cuối để tập nhớ. Ngoài sân, động cơ chuyến đầu bắt đầu nổ."
+  when: 'year >= 1956 && year <= 1974 && age >= 16 && age <= 25 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc tiếp tên bến giữa, rồi cả hai lên đúng xe trước giờ xuất bến."
+      effects: { knowledge: 2, relations: 2 }
+
+- id: hist_uk_suez_fuel
+  status: draft
+  brief: uk/1945-1975
+  scene: [market, ledger]
+  title: "Cuốn phiếu xăng"
+  text: "Chuyến hàng đi tỉnh đã hẹn giờ. Sau đợt gián đoạn ở kênh Suez, phiếu xăng của bạn chỉ đủ chở một nửa số kiện."
+  when: 'year >= 1956 && year <= 1957 && age >= 18 && age <= 65 && polity == "uk_gb_ni"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Gộp chuyến với người chở cùng đường"
+      outcomes:
+        - weight: 1
+          text: "Hai bên chia tiền xăng. Chuyến xe giao hết kiện trước khi trời tối."
+          effects: { wealth: 2, relations: 3 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Để lại kiện đã hẹn để chở hàng trả thêm"
+      outcomes:
+        - weight: 1
+          text: "Khách trả thêm nhận hàng trước. Người gửi kiện đã hẹn hỏi mãi vì xe chưa tới."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_coronation_set
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [western_street, hearth]
+  title: "Màn hình sau lưng ghế"
+  text: "Nhà có máy truyền hình kéo rèm để cả phố xem lễ đăng quang. Bạn đứng sát lưng ghế, vừa đủ thấy góc màn hình trên vai người trước."
+  when: 'year >= 1953 && year <= 1953 && age >= 7 && age <= 18 && polity == "uk_gb_ni"'
+  weight: 13
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Đến đoạn đoàn xe đi qua, có người nhường ghế để bạn nhìn rõ hơn."
+      effects: { happiness: 4 }
+
+- id: hist_uk_decimal_tray
+  status: draft
+  brief: uk/1945-1975
+  scene: [market, market_stall]
+  title: "Khay tiền lẻ mới"
+  text: "Quầy của bạn nhận đồng xu mới sau đợt đổi tiền. Một khách quen đếm theo cách cũ nên đưa thừa tiền."
+  when: 'year >= 1971 && year <= 1972 && age >= 16 && age <= 70 && polity == "uk_gb_ni"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Đưa họ xem giá mới và trả phần dư"
+      outcomes:
+        - weight: 1
+          text: "Khách đếm lại rồi cất mấy đồng dư vào túi. Hôm sau họ quay lại mua tiếp."
+          effects: { relations: 4 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ số tiền thừa"
+      outcomes:
+        - weight: 1
+          text: "Khách cất hàng rồi đi. Đến cuối buổi, khay tiền dư đúng số ấy."
+          effects: { wealth: 5, heat: 2 }
+
+- id: hist_uk_decimal_book
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [western_street, desk]
+  title: "Hai cách ghi giá"
+  text: "Trên bìa quyển vở cũ có hai giá. Người bán gạch giá trước ngày đổi tiền nhưng vẫn để bạn nhìn thấy cả hai."
+  when: 'year >= 1971 && year <= 1974 && age >= 8 && age <= 15 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhẩm lại số tiền mình còn rồi chọn quyển vừa túi."
+      effects: { knowledge: 3 }
+      deeds: [study]
+
+- id: hist_uk_three_day_slot
+  status: draft
+  brief: uk/1945-1975
+  scene: [city, ledger]
+  title: "Giờ máy được chạy"
+  text: "Xưởng chỉ có điện theo lịch trong tuần làm việc ba ngày. Người giữ việc nhờ bạn xếp lại giờ vào máy cho cả tổ."
+  when: 'year >= 1974 && year <= 1974 && age >= 17 && age <= 63 && polity == "uk_gb_ni"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Gộp việc để tổ nào cũng có lượt"
+      outcomes:
+        - weight: 1
+          text: "Máy được dùng hết buổi. Cuối ca, tổ bên cạnh giúp bạn dọn nốt chỗ phoi."
+          effects: { relations: 3 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Để dành giờ tốt cho đơn ngoài"
+      outcomes:
+        - weight: 1
+          text: "Người đặt đơn trả thêm để nhận hàng sớm. Chỗ việc của tổ được chuyển sang buổi sau."
+          effects: { wealth: 5, heat: 2 }
+
+- id: hist_uk_dark_shop
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [western_street, night]
+  title: "Bảng giá dưới ánh nến"
+  text: "Mất điện giữa lúc cửa hàng còn mở. Người bán đặt ngọn nến cạnh bảng giá, đủ sáng cho từng người đọc khi đến lượt."
+  when: 'year >= 1972 && year <= 1974 && age >= 10 && age <= 17 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn kê tờ giấy sát đĩa nến để người sau thấy dòng chữ nhỏ."
+      effects: { knowledge: 2, relations: 2 }
+
+- id: hist_uk_estate_chalk
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [western_street, day]
+  title: "Vòng phấn ở sân khu tập thể"
+  text: "Trên sân trước khu nhà mới có một vòng phấn còn rõ. Người ở căn bên đặt viên sỏi ở mép để đánh dấu lượt."
+  when: 'year >= 1947 && year <= 1975 && age >= 5 && age <= 10 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chờ viên sỏi về ô đầu rồi mới bước vào vòng."
+      effects: { happiness: 3 }
+
+- id: hist_uk_school_dentist
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [western_street, desk]
+  title: "Tấm gương nhỏ ở phòng khám"
+  text: "Ở phòng nha, người khám đưa bạn xem chiếc gương nhỏ. Trên trần có một vết sơn mà lúc ngồi thẳng bạn không nhìn thấy."
+  when: 'year >= 1948 && year <= 1975 && age >= 7 && age <= 13 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tựa lưng vào ghế, lần này ngồi yên cho họ xem hết hàng răng."
+      effects: { health: 2 }
+
+- id: hist_uk_home_set_warm
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [western_street, hearth]
+  title: "Màn hình còn một chấm sáng"
+  text: "Chương trình buổi tối vừa hết. Người nhà vặn núm tắt máy truyền hình ngay khi bạn định đứng lên."
+  when: 'year >= 1954 && year <= 1973 && age >= 8 && age <= 14 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chờ chấm trắng giữa màn hình tắt hẳn mới mở rèm."
+      effects: { happiness: 3 }
+
+- id: hist_uk_prefab_recipe
+  status: draft
+  brief: uk/1945-1975
+  scene: [western_street, hearth]
+  title: "Công thức trên bìa hộp"
+  text: "Bếp nhà lắp sẵn còn ít chỗ để đồ. Người ở căn bên chép công thức lên bìa hộp rồi xin bạn đổi món để nấu thử."
+  when: 'year >= 1946 && year <= 1965 && age >= 17 && age <= 35 && polity == "uk_gb_ni"'
+  weight: 18
+  once: true
+  choices:
+    - id: first
+      label: "Cùng nấu ở gian bếp rộng hơn"
+      outcomes:
+        - weight: 1
+          text: "Cả hai kê vừa hai nồi. Người ở căn bên mang phần còn lại sang để bạn ăn sáng."
+          effects: { health: 2, relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ lại phần thực phẩm họ gửi để nấu"
+      outcomes:
+        - weight: 1
+          text: "Bạn giao đủ số bát họ đặt. Chỗ thực phẩm giữ lại đủ cho bữa sau của nhà bạn."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_shift_water
+  status: draft
+  brief: uk/1945-1975
+  scene: [city, hearth]
+  title: "Bình nước còn ấm ở cuối ca"
+  text: "Người cùng ca đặt bình nước lên chiếc xe đẩy cũ của bệnh viện. Bạn thấy cái bánh dưới chân xe chao mỗi khi rẽ."
+  when: 'year >= 1948 && year <= 1975 && age >= 25 && age <= 50 && polity == "uk_gb_ni"'
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Chỉnh bánh trước khi giao ca"
+      outcomes:
+        - weight: 1
+          text: "Ca sau nhận xe dùng được ngay. Họ tìm giúp bạn đồ thay cho chiếc bánh cũ."
+          effects: { relations: 3 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giấu bánh xe thay để thu tiền cho mượn xe"
+      outcomes:
+        - weight: 1
+          text: "Ca sau trả tiền mượn xe của bạn. Chiếc bánh thay vẫn nằm trong ngăn đồ nghề."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_back_street_coal
+  status: draft
+  brief: uk/1945-1975
+  scene: [western_street, hearth]
+  title: "Dấu phấn dưới bao than"
+  text: "Trên đường phố mới đổi quy định về khói, người chở than để riêng những bao nhiên liệu ít khói. Một bao mất dấu phân biệt."
+  when: 'year >= 1957 && year <= 1973 && age >= 40 && age <= 85 && polity == "uk_gb_ni"'
+  weight: 18
+  once: true
+  choices:
+    - id: first
+      label: "Cùng người chở xe tra lại số lô"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm được bao đúng loại. Chủ xe giao nó đến nhà bạn vào cuối buổi."
+          effects: { knowledge: 2, relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giao bao chưa rõ loại cho nhà đã trả trước"
+      outcomes:
+        - weight: 1
+          text: "Nhà đã trả trước nhận bao không dấu. Bạn bán bao đúng loại cho người trả giá cao hơn."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+# 1975-2000
+
+- id: hist_uk_clinic_coat
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [city, day]
+  title: "Chiếc móc thấp ở phòng khám"
+  text: "Người nhà đưa bạn tới phòng khám. Dọc vách có một hàng móc áo, riêng chiếc cuối vừa tầm tay bạn."
+  when: 'year >= 1948 && year <= 1975 && age >= 1 && age <= 6 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tự treo áo rồi quay sang chỉ chiếc móc còn trống cho người nhà."
+      effects: { happiness: 2 }
+
+- id: hist_uk_estate_doorstep
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [western_street, day]
+  title: "Bóng nắng trên bậc cửa"
+  text: "Ở khu nhà mới, người nhà đem ghế ra bậc cửa ngồi. Nắng vừa chạm tới viên gạch có một vết sứt."
+  when: 'year >= 1946 && year <= 1975 && age >= 1 && age <= 6 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đặt chân vào ô nắng. Người nhà xê ghế để bạn còn chỗ bước qua."
+      effects: { happiness: 2 }
+
+- id: hist_uk_old_coupon_shapes
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [western_street, hearth]
+  title: "Hình cắt từ cuốn phiếu cũ"
+  text: "Cuốn phiếu mua thức ăn đã thôi dùng. Người nhà cho bạn mấy tờ bên trong để cắt thành hình."
+  when: 'year >= 1954 && year <= 1975 && age >= 1 && age <= 6 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đặt hình tròn lên tờ giấy gấp. Người nhà vẽ thêm chân cho nó thành con chim."
+      effects: { happiness: 2 }
+
+- id: hist_uk_radio_signoff
+  status: draft
+  sensitive: true
+  brief: uk/1945-1975
+  scene: [western_street, hearth]
+  title: "Nhạc cuối buổi phát thanh"
+  text: "Người nhà bật máy thu thanh trong lúc gấp quần áo. Đoạn nhạc ngắn cuối buổi vang lên vừa khi họ gấp xong chiếc khăn."
+  when: 'year >= 1945 && year <= 1975 && age >= 1 && age <= 6 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn gõ tay lên mép ghế, bắt chước nhịp cuối của đoạn nhạc."
+      effects: { happiness: 2 }
+
+- id: hist_uk_workshop_sale
+  status: draft
+  brief: uk/1975-2000
+  scene: [city, ledger]
+  title: "Thùng cờ lê bên cổng xưởng"
+  text: "Xưởng sắp đóng cửa, cho người trong tổ mua lại đồ nghề theo lô. Một người cùng ca chỉ đủ tiền lấy bộ họ biết dùng."
+  when: 'year >= 1979 && year <= 1990 && age >= 20 && age <= 65 && polity == "uk_gb_ni"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Góp tiền mua chung đồ nghề"
+      outcomes:
+        - weight: 1
+          text: "Hai người chia đồ theo việc. Cuối tuần, cả hai nhận được một mối sửa cửa cuốn."
+          effects: { wealth: 2 }
+          skills: { craft: 1 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Báo sai giờ bán để mua cả lô"
+      outcomes:
+        - weight: 1
+          text: "Người cùng ca đến khi đồ đã dọn hết. Bạn bán lại từng món, đủ trả khoản nợ đến hạn."
+          effects: { wealth: 6 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_coal_food
+  status: draft
+  brief: uk/1975-2000
+  scene: [village, hearth]
+  title: "Thùng khoai của bếp chung"
+  text: "Cả khu mỏ đang đình công. Bếp chung nhờ bạn chở thùng khoai, còn một cửa hàng đề nghị mua luôn để khỏi mất công dỡ."
+  when: 'year >= 1984 && year <= 1985 && age >= 18 && age <= 70 && polity == "uk_gb_ni"'
+  weight: 13
+  once: true
+  choices:
+    - id: first
+      label: "Chở thùng khoai đến bếp chung"
+      outcomes:
+        - weight: 1
+          text: "Người đứng bếp rửa nốt chỗ khoai vùi dưới đáy. Họ giữ một bát cho bạn mang về."
+          effects: { health: 2, relations: 3 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán thùng khoai đã góp cho bếp chung"
+      outcomes:
+        - weight: 1
+          text: "Chủ cửa hàng trả đủ tiền. Bếp chung phải vét chỗ khoai cũ để nấu lượt cuối."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_pit_tin
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [village, day]
+  title: "Hộp thiếc trên mặt bàn"
+  text: "Ở buổi góp đồ cho các gia đình thợ mỏ, người phụ trách nhờ bạn đặt hộp nhận tiền ở chỗ dễ thấy. Nắp hộp kêu lạch cạch."
+  when: 'year >= 1984 && year <= 1985 && age >= 8 && age <= 17 && polity == "uk_gb_ni"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn gấp một mảnh bìa chèn dưới đáy để hộp đứng vững."
+      effects: { relations: 3 }
+      deeds: [service]
+
+- id: hist_uk_buy_form
+  status: draft
+  brief: uk/1975-2000
+  scene: [western_street, desk]
+  title: "Mép gấp của tờ mua nhà"
+  text: "Một người ở nhà hội đồng vừa nhận giấy tính giá mua. Họ hỏi bạn xem phần chi phí sửa mái có nằm trong khoản đã ghi không."
+  when: 'year >= 1980 && year <= 1997 && age >= 21 && age <= 73 && polity == "uk_gb_ni"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ đọc từng khoản"
+      outcomes:
+        - weight: 1
+          text: "Họ khoanh riêng chi phí sửa mái. Hai người hẹn hỏi thêm trước khi đặt bút."
+          effects: { knowledge: 3, relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giấu khoản hoa hồng khi giới thiệu người làm hồ sơ"
+      outcomes:
+        - weight: 1
+          text: "Họ đặt lịch theo lời bạn. Phí giới thiệu đến trong một phong bì riêng."
+          effects: { wealth: 5 }
+          skills: { persuasion: 1 }
+
+- id: hist_uk_new_porch
+  status: draft
+  brief: uk/1975-2000
+  scene: [western_street, rain]
+  title: "Mái hiên vừa lợp"
+  text: "Một nhà đã mua căn hộ của hội đồng sửa lại mái hiên. Nước mưa chảy gọn xuống đầu ống thay vì nhỏ trên bậc cửa."
+  when: 'year >= 1983 && year <= 2000 && age >= 32 && age <= 85 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng nép vào một bên chờ chủ nhà tra chìa khóa."
+      effects: { happiness: 2 }
+
+- id: hist_uk_belfast_detour
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [western_street, fog]
+  title: "Bến xe dời qua phố bên"
+  text: "Xe ở Belfast đổi lộ trình qua một khu phố khác. Người ở quầy hỏi bạn nhận dẫn đường cho một khách hay giao nốt kiện hàng đã hẹn giờ."
+  when: 'year >= 1975 && year <= 1997 && age >= 17 && age <= 66 && polity == "uk_gb_ni"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn khách ra bến mới"
+      outcomes:
+        - weight: 1
+          text: "Khách lên xe trước khi trời mưa. Họ để lại cho bạn số nhà phòng khi cần chỉ đường ở đầu kia."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Chỉ đại một hướng để kịp giao hàng"
+      outcomes:
+        - weight: 1
+          text: "Bạn giao kiện đúng giờ và nhận đủ công. Khách đi hết một dãy phố mới biết mình rẽ nhầm."
+          effects: { wealth: 5 }
+
+- id: hist_uk_agreement_hall
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [western_street, desk]
+  title: "Giấy ghi giờ mở cửa phòng phiếu"
+  text: "Trước cuộc trưng cầu về thỏa thuận Belfast, nhà hội dán giờ bỏ phiếu cạnh cửa sổ. Một người trong phố hỏi bạn giúp đọc giờ cho rõ."
+  when: 'year >= 1998 && year <= 1998 && age >= 18 && age <= 77 && polity == "uk_gb_ni"'
+  weight: 13
+  once: true
+  choices:
+    - id: first
+      label: "Đọc giờ và chỉ lối vào không có bậc"
+      outcomes:
+        - weight: 1
+          text: "Người ấy ghi lại để rủ người nhà cùng đi. Họ quay lại hỏi bạn có cần đi nhờ xe không."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền để che tờ ghi giờ bỏ phiếu"
+      outcomes:
+        - weight: 1
+          text: "Tờ ghi giờ bị che đến hết buổi. Bạn nhận tiền trong lúc người qua đường vẫn hỏi nhau giờ mở cửa."
+          effects: { wealth: 5 }
+
+- id: hist_uk_reopened_route
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [village, day]
+  title: "Mũi tên mới ở ngã ba"
+  text: "Ở Bắc Ireland, một người vừa treo biển chỉ đường cho khách qua biên giới. Bạn đứng nhìn họ chỉnh cho mũi tên khỏi chĩa xuống cỏ."
+  when: 'year >= 1998 && year <= 2000 && age >= 8 && age <= 16 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Đến lúc xe tới, bạn nhận ra hướng họ vừa chỉ dẫn về phía bến cũ."
+      effects: { knowledge: 3 }
+
+- id: hist_uk_computer_tape
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [western_street, desk]
+  title: "Cuộn băng có dấu bút"
+  text: "Câu lạc bộ cho mượn máy tính theo lượt. Người ngồi sau bạn có cuộn băng chưa biết mở, còn bạn muốn dùng nốt giờ để chép trò chơi."
+  when: 'year >= 1982 && year <= 1991 && age >= 12 && age <= 17 && polity == "uk_gb_ni"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ họ mở cuộn băng trước"
+      outcomes:
+        - weight: 1
+          text: "Dòng chữ hiện lên gần cuối lượt. Hôm sau người ấy mang một cuộn khác chia cho bạn dùng thử."
+          effects: { knowledge: 3 }
+          skills: { craft: 1 }
+          deeds: [study]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán nốt giờ máy của người ngồi sau"
+      outcomes:
+        - weight: 1
+          text: "Người mua ngồi hết cả hai lượt. Bạn có tiền mua băng khi người đã ghi tên còn đứng đợi."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_video_case
+  status: draft
+  brief: uk/1975-2000
+  scene: [western_street, night]
+  title: "Chiếc hộp băng ở quầy trả"
+  text: "Người đứng quầy mở hộp băng để kiểm rồi nhận ra một cuộn khác nằm trong đó. Phía sau bạn, vài người đã chọn xong phim."
+  when: 'year >= 1985 && year <= 1999 && age >= 16 && age <= 32 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhường họ trả trước rồi chờ người đứng quầy dò lại ký hiệu trên băng."
+      effects: { happiness: 2, relations: 2 }
+
+- id: hist_uk_health_leaflet
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [city, desk]
+  title: "Tờ thông tin ở quầy lễ tân"
+  text: "Phòng khám có tờ thông tin về HIV. Một người muốn mang về nhưng ngập ngừng vì quầy trước mặt đang đông."
+  when: 'year >= 1986 && year <= 1988 && age >= 18 && age <= 70 && polity == "uk_gb_ni"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đưa họ tờ thông tin trong phong bì"
+      outcomes:
+        - weight: 1
+          text: "Họ cất phong bì vào túi rồi hỏi giờ phòng khám nhận tư vấn. Bạn chỉ dòng giờ ở góc."
+          effects: { knowledge: 2, relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Thu tiền riêng để đưa tờ thông tin kín đáo"
+      outcomes:
+        - weight: 1
+          text: "Họ trả tiền để khỏi phải hỏi trước đám đông. Tờ thông tin vốn được phát miễn phí."
+          effects: { wealth: 5 }
+
+- id: hist_uk_health_box
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [city, day]
+  title: "Hộp tờ gấp cạnh cửa"
+  text: "Một nhóm tình nguyện đặt hộp tờ gấp về HIV cạnh cửa phòng chờ. Chiếc hộp có một khe vừa bàn tay."
+  when: 'year >= 1987 && year <= 1994 && age >= 24 && age <= 78 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn xoay khe ra phía lối đi để ai cần có thể tự lấy."
+      effects: { relations: 3 }
+      deeds: [service]
+
+- id: hist_uk_mortgage_board
+  status: draft
+  brief: uk/1975-2000
+  scene: [western_street, desk]
+  title: "Mẩu rao giữ lại sau cửa"
+  text: "Nhiều cửa hàng quanh phố đóng cửa. Người quen cần bán đồ để lo tiền nhà, hỏi bạn ở chợ món ấy thường được trả bao nhiêu."
+  when: 'year >= 1990 && year <= 1994 && age >= 21 && age <= 62 && polity == "uk_gb_ni"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đi cùng họ tới chỗ có người mua"
+      outcomes:
+        - weight: 1
+          text: "Họ tự mặc cả được đến giá vừa đủ. Hai người cùng khiêng món đồ ra xe."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nói giá chợ thấp để mua rẻ món đồ"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận tiền ngay để lo tiền nhà. Cuối tuần bạn bán món đồ theo giá thường thấy ở chợ."
+          effects: { wealth: 6 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_channel_ticket
+  status: draft
+  brief: uk/1975-2000
+  scene: [western_street, fog]
+  title: "Tấm vé đi dưới eo biển"
+  text: "Chuyến tàu qua đường hầm vừa có khách mới. Một người trong hàng nhờ bạn nhìn giúp chỗ đổi vé khi chuyến nối đã rời ga."
+  when: 'year >= 1994 && year <= 2000 && age >= 16 && age <= 70 && polity == "uk_gb_ni"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Đưa họ tới quầy đang mở"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên đổi được vé. Người khách đưa bạn một chiếc bánh còn nguyên giấy gói."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giấu quầy đổi vé để đưa khách sang xe lấy công"
+      outcomes:
+        - weight: 1
+          text: "Khách tưởng không còn chỗ đổi vé nên trả tiền đi xe. Người lái chia cho bạn một phần."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_tunnel_bag
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [western_street, desk]
+  title: "Nhãn giấy trên quai túi"
+  text: "Người nhà buộc nhãn có hai địa chỉ vào quai túi trước chuyến tàu qua eo biển. Một địa chỉ viết bằng nét chữ bạn biết từ lâu."
+  when: 'year >= 1995 && year <= 2000 && age >= 8 && age <= 17 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc lại tên phố rồi siết nút buộc để nhãn khỏi tuột."
+      effects: { knowledge: 3 }
+
+- id: hist_uk_street_video
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [western_street, hearth]
+  title: "Cuộn băng phải tua về đầu"
+  text: "Người nhà sắp đem băng mượn đi trả. Trước khi cho băng vào hộp, họ nhờ bạn xem nó đã tua về đầu chưa."
+  when: 'year >= 1982 && year <= 2000 && age >= 5 && age <= 11 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe tiếng máy dừng hẳn rồi mới bấm nút lấy băng ra."
+      effects: { knowledge: 2 }
+      skills: { craft: 1 }
+
+- id: hist_uk_estate_mark
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [western_street, day]
+  title: "Vạch đen ngoài nhà hội"
+  text: "Người ở khu nhà thuê góp tay sửa phòng hội. Một người đánh dấu lên tường chỗ treo bảng báo giờ sinh hoạt."
+  when: 'year >= 1975 && year <= 1998 && age >= 7 && age <= 13 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ đầu thước bên thấp để vạch thứ hai thẳng với vạch đầu."
+      effects: { relations: 3 }
+
+- id: hist_uk_computer_cursor
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [western_street, desk]
+  title: "Dấu nháy chờ ở góc"
+  text: "Ở phòng máy, dấu nháy sáng lên rồi tắt ngay sau chữ bạn vừa gõ. Người hướng dẫn đợi bạn tìm phím xóa."
+  when: 'year >= 1982 && year <= 2000 && age >= 8 && age <= 14 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn xóa một chữ và gõ lại đúng hàng, vừa kịp trước lúc đổi lượt."
+      effects: { knowledge: 3 }
+      deeds: [study]
+
+- id: hist_uk_hire_van_tools
+  status: draft
+  brief: uk/1975-2000
+  scene: [western_street, ledger]
+  title: "Chiếc xe chở bộ đồ nghề"
+  text: "Một người vừa mất việc hẹn bạn đi sửa cửa ở khu phố khác. Họ cầm túi đồ nghề sát chân vì trên xe chỉ còn một ghế."
+  when: 'year >= 1977 && year <= 1996 && age >= 18 && age <= 36 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Dùng chung chỗ để đồ rồi đi cùng"
+      outcomes:
+        - weight: 1
+          text: "Hai người nhận tiền công ngay cuối buổi. Người ấy rủ bạn làm tiếp gian cửa bên cạnh."
+          effects: { wealth: 2 }
+          skills: { craft: 1 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Gạt người cùng hẹn để đưa người trả phí vào"
+      outcomes:
+        - weight: 1
+          text: "Người thay trả phí rồi lên xe. Người đã hẹn với bạn đành xách túi đồ nghề về."
+          effects: { wealth: 5 }
+          skills: { persuasion: 1 }
+
+- id: hist_uk_receipt_drawer
+  status: draft
+  brief: uk/1975-2000
+  scene: [western_street, desk]
+  title: "Ngăn kéo đựng giấy sửa nhà"
+  text: "Ở buổi gặp của khu nhà, một người tìm giấy biên nhận để hỏi về tiền thay cửa. Bạn biết họ bỏ nó vào đâu."
+  when: 'year >= 1982 && year <= 2000 && age >= 34 && age <= 62 && polity == "uk_gb_ni"'
+  weight: 18
+  once: true
+  choices:
+    - id: first
+      label: "Giúp họ tìm đúng tờ biên nhận"
+      outcomes:
+        - weight: 1
+          text: "Người thợ xem lại và trừ khoản đã tính hai lần. Người ở khu nhà gửi bạn lời cảm ơn."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giấu biên nhận để lấy phí giới thiệu thợ khác"
+      outcomes:
+        - weight: 1
+          text: "Người ấy thuê thợ khác vì tưởng đã mất biên nhận. Bạn được trả phí khi công việc bắt đầu."
+          effects: { wealth: 5 }
+          skills: { persuasion: 1 }
+
+- id: hist_uk_borrowed_rewind
+  status: draft
+  brief: uk/1975-2000
+  scene: [western_street, hearth]
+  title: "Nút tua ở mép máy"
+  text: "Một người quen đem trả băng cho bạn rồi để cuốn băng lên đầu máy. Mép giấy dán trên cuốn băng đã quăn."
+  when: 'year >= 1986 && year <= 1999 && age >= 48 && age <= 87 && polity == "uk_gb_ni"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn vuốt phẳng góc giấy rồi tua về đoạn hai người muốn xem lại."
+      effects: { happiness: 3 }
+
+# 2000-2025
+
+- id: hist_uk_porch_pane
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [western_street, rain]
+  title: "Giọt mưa trên kính mái hiên"
+  text: "Người nhà đứng với bạn dưới mái hiên ở khu nhà hội đồng. Mấy giọt mưa trên tấm kính nghiêng chảy nhập vào nhau."
+  when: 'year >= 1975 && year <= 2000 && age >= 1 && age <= 6 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chỉ theo giọt lớn nhất đến khi nó rơi qua mép mái."
+      effects: { happiness: 2 }
+
+- id: hist_uk_cassette_click
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [western_street, hearth]
+  title: "Tiếng tách cuối cuộn băng"
+  text: "Người nhà bật một cuộn băng nhạc. Khi nhạc hết, nút trên máy bật lên một tiếng tách."
+  when: 'year >= 1975 && year <= 2000 && age >= 1 && age <= 6 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chờ tiếng tách lần nữa khi người nhà lật sang mặt kia."
+      effects: { happiness: 2 }
+
+- id: hist_uk_library_rug
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [western_street, desk]
+  title: "Tấm thảm ở góc đọc"
+  text: "Người nhà đưa bạn vào thư viện. Một tấm thảm tròn nằm cạnh giá sách thấp, vừa đủ cho mấy người ngồi."
+  when: 'year >= 1975 && year <= 2000 && age >= 1 && age <= 6 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chọn cuốn có hình chiếc thuyền rồi đặt lên đùi người nhà."
+      effects: { happiness: 2 }
+
+- id: hist_uk_bus_puddle
+  status: draft
+  sensitive: true
+  brief: uk/1975-2000
+  scene: [western_street, rain]
+  title: "Vũng nước cạnh bến xe"
+  text: "Người nhà dắt bạn lùi một bước khi xe buýt ghé bến. Bánh xe làm nước dồn thành một gợn dài dọc vỉa hè."
+  when: 'year >= 1975 && year <= 2000 && age >= 1 && age <= 6 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng nhìn tới khi mặt nước phẳng lại rồi mới bước lên xe."
+      effects: { happiness: 2 }
+
+- id: hist_uk_shop_receipt
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, ledger]
+  title: "Tờ biên nhận ở cửa hàng vừa đóng"
+  text: "Cửa hàng nơi bạn làm sắp đóng cửa. Khách quen mang biên nhận đến hỏi món họ gửi sửa đang ở đâu."
+  when: 'year >= 2008 && year <= 2011 && age >= 19 && age <= 63 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ đối chiếu sổ gửi đồ"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm được món đồ đã sửa ở kệ trong. Khách trả nốt tiền công rồi giữ số của bạn."
+          effects: { wealth: 2 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: patron, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền bán số hàng chưa có người tới lấy"
+      outcomes:
+        - weight: 1
+          text: "Người mua dọn hết kệ trong một buổi. Đến tối, bạn còn số biên nhận trong túi."
+          effects: { wealth: 6, heat: 2 }
+          deeds: [theft]
+
+- id: hist_uk_advice_folder
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, desk]
+  title: "Bìa hồ sơ để ở trung tâm tư vấn"
+  text: "Một người quen chờ đến lượt hỏi về khoản nợ. Họ lẫn thư đòi tiền với những giấy đã nộp lần trước."
+  when: 'year >= 2008 && year <= 2014 && age >= 20 && age <= 79 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Giúp họ xếp thư theo ngày"
+      outcomes:
+        - weight: 1
+          text: "Người tư vấn tìm được lá thư cuối cùng ngay. Khi ra về, người quen gửi bạn lời hẹn ghé chơi."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bảo họ phải trả phí mới được tư vấn"
+      outcomes:
+        - weight: 1
+          text: "Họ trả tiền vì sợ lỡ lượt. Người tư vấn nhận hồ sơ mà không thu thêm khoản nào."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_quiet_window
+  status: draft
+  sensitive: true
+  brief: uk/2000-2025
+  scene: [western_street, rain]
+  title: "Khung cửa đã gỡ hàng mẫu"
+  text: "Tấm kính đầu phố chỉ còn những miếng băng dính của bảng giá cũ. Bạn vẫn nhận ra chỗ từng treo cuốn vở màu xanh."
+  when: 'year >= 2009 && year <= 2012 && age >= 8 && age <= 17 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn dừng một lát trước cửa rồi qua quầy bên tìm cuốn khác."
+      effects: { happiness: -1 }
+
+- id: hist_uk_games_arrow
+  status: draft
+  brief: uk/2000-2025
+  scene: [city, day]
+  title: "Mũi tên trước sân thi đấu"
+  text: "Bạn đang chỉ đường cho khách đến xem thi đấu ở London. Một người còn giữ tấm vé nhàu hỏi lối vào không có bậc."
+  when: 'year >= 2012 && year <= 2012 && age >= 16 && age <= 68 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn họ vòng tới cửa đúng"
+      outcomes:
+        - weight: 1
+          text: "Họ vào trước giờ bắt đầu. Người cùng nhóm mang cho bạn chai nước khi bạn quay ra."
+          effects: { relations: 4, renown: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền để dẫn cả nhóm đi riêng"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm vào được từ lối bên. Bạn quay về với một khoản đủ mua bữa trưa."
+          effects: { wealth: 5, heat: 1 }
+
+- id: hist_uk_games_badge
+  status: draft
+  sensitive: true
+  brief: uk/2000-2025
+  scene: [city, summer]
+  title: "Chiếc ghim ở gấu áo"
+  text: "Trong sân thi đấu, người tình nguyện tìm thấy một chiếc ghim áo rơi dưới ghế bạn. Họ gài nó lên tấm bìa cho khỏi đâm vào tay."
+  when: 'year >= 2012 && year <= 2012 && age >= 8 && age <= 17 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhận ra chiếc ghim của người nhà và đem về đúng chỗ cũ."
+      effects: { happiness: 4 }
+
+- id: hist_uk_referendum_leaflet
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, desk]
+  title: "Xấp giấy trước cuộc trưng cầu"
+  text: "Trước ngày bỏ phiếu về việc rời Liên minh châu Âu, một người trong khu phố hỏi chỗ đọc nguyên văn câu hỏi. Một nhóm vận động muốn thuê bạn phát tờ rơi."
+  when: 'year >= 2016 && year <= 2016 && age >= 18 && age <= 69 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn họ đến bảng thông tin chính thức"
+      outcomes:
+        - weight: 1
+          text: "Họ chép được câu hỏi vào sổ. Hai người đứng nói thêm một lúc dưới hiên."
+          effects: { knowledge: 2, relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền phát tờ rơi giả danh thông báo chính thức"
+      outcomes:
+        - weight: 1
+          text: "Mấy người gấp tờ rơi để mang theo khi đi bỏ phiếu. Nhóm vận động trả đủ tiền ngay trong buổi."
+          effects: { wealth: 5, heat: 2 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_uk_settlement_file
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, desk]
+  title: "Tập giấy chứng minh đã ở đây"
+  text: "Một người cùng xưởng cần tìm giấy tờ cư trú để nộp đơn xin ở lại. Họ có thư cũ nhưng thiếu giấy tờ của một tháng."
+  when: 'year >= 2019 && year <= 2021 && age >= 20 && age <= 68 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Giúp tìm lại bản giấy từ xưởng"
+      outcomes:
+        - weight: 1
+          text: "Người giữ sổ in lại tháng còn thiếu. Cả hai đưa được giấy vào hồ sơ trong buổi chiều."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giấu nguồn giấy miễn phí để lấy hoa hồng"
+      outcomes:
+        - weight: 1
+          text: "Người cùng xưởng trả tiền cho dịch vụ. Bạn nhận phần giới thiệu khi hồ sơ được nộp."
+          effects: { wealth: 5 }
+          skills: { persuasion: 1 }
+
+- id: hist_uk_parcel_form
+  status: draft
+  brief: uk/2000-2025
+  scene: [city, ledger]
+  title: "Kiện hàng còn thiếu một dòng"
+  text: "Quầy giao hàng trả lại kiện đi châu Âu vì tờ khai chưa đủ. Khách hỏi bạn nhận sửa khai hay gửi bằng chuyến đắt hơn."
+  when: 'year >= 2021 && year <= 2025 && age >= 18 && age <= 62 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Điền lại giấy cùng khách"
+      outcomes:
+        - weight: 1
+          text: "Kiện được gửi đúng ngày. Khách nhớ hỏi bạn trước khi gói chuyến sau."
+          effects: { wealth: 2 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+          figures: [{ role: patron, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Thu thêm phí sửa cao hơn số đã trả"
+      outcomes:
+        - weight: 1
+          text: "Khách đồng ý để hàng đi ngay. Khoản chênh còn lại trong ngăn kéo."
+          effects: { wealth: 6, heat: 2 }
+          deeds: [fraud]
+
+- id: hist_uk_joined_class
+  status: draft
+  sensitive: true
+  brief: uk/2000-2025
+  scene: [western_street, desk]
+  title: "Giọng đọc ngắt giữa câu"
+  text: "Buổi học ở nhà đang tới lượt bạn đọc thì tiếng cả lớp vụt mất. Trên bàn, trang sách vẫn mở đúng dòng."
+  when: 'year >= 2020 && year <= 2021 && age >= 9 && age <= 17 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đánh dấu chỗ đó. Khi vào lại được, người dạy để bạn đọc nốt câu."
+      effects: { knowledge: 3 }
+      deeds: [study]
+
+- id: hist_uk_aid_list
+  status: draft
+  sensitive: true
+  brief: uk/2000-2025
+  scene: [western_street, ledger]
+  title: "Danh sách mua đồ trước cửa"
+  text: "Nhóm ở phố gom đơn mua đồ trong đợt đóng cửa. Có nhà cần thuốc theo đơn, còn một khách đề nghị trả thêm để bạn giao hàng trước."
+  when: 'year >= 2020 && year <= 2021 && age >= 18 && age <= 70 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Đi lấy thuốc theo lượt đã hẹn"
+      outcomes:
+        - weight: 1
+          text: "Người ở nhà nhận được túi trước bữa tối. Một người trong nhóm đổi ca giúp bạn hôm sau."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Gạch nhà cần thuốc khỏi lượt để nhận tiền giao trước"
+      outcomes:
+        - weight: 1
+          text: "Khách trả ngay khi bạn đặt túi xuống. Nhà cần thuốc phải gọi lại để có người đi lấy."
+          effects: { wealth: 5 }
+
+- id: hist_uk_doorstep_chalk
+  status: draft
+  sensitive: true
+  brief: uk/2000-2025
+  scene: [western_street, day]
+  title: "Vòng phấn ngoài bậc cửa"
+  text: "Khi mọi người phải ở nhà, người cùng phố vẽ một vòng phấn trước bậc cửa. Bên trong có hình bông hoa còn thiếu một cánh."
+  when: 'year >= 2020 && year <= 2021 && age >= 6 && age <= 14 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn vẽ nốt cánh hoa rồi cất viên phấn dưới bậu cửa cho buổi sau."
+      effects: { happiness: 3 }
+
+- id: hist_uk_warm_room
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, hearth]
+  title: "Ổ cắm bên giá sách"
+  text: "Giá sưởi tăng, thư viện mở phòng ấm cho người trong phố. Một người hỏi bạn cho đổi sang chiếc ghế gần ổ cắm."
+  when: 'year >= 2022 && year <= 2024 && age >= 25 && age <= 87 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Đổi chỗ để họ sạc máy"
+      outcomes:
+        - weight: 1
+          text: "Họ sạc đủ để gọi về nhà. Lúc ra về, họ chỉ bạn chỗ có trà nóng."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ chỗ và đề nghị đổi lấy một khoản nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Họ cần gọi gấp nên đồng ý. Bạn có tiền mua đồ uống sau khi rời thư viện."
+          effects: { wealth: 4, heat: 1 }
+
+- id: hist_uk_price_previous
+  status: draft
+  brief: uk/2000-2025
+  scene: [market, market_stall]
+  title: "Mẩu giấy ghi giá tuần trước"
+  text: "Khách quen mang mẩu giấy ghi giá cũ đến quầy. Giá bột đã tăng, còn khách chỉ định mua đủ làm một mẻ bánh."
+  when: 'year >= 2022 && year <= 2025 && age >= 17 && age <= 67 && polity == "uk_gb_ni"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Cân phần vừa với số tiền họ có"
+      outcomes:
+        - weight: 1
+          text: "Khách về với đủ bột cho mẻ nhỏ. Hôm sau họ đem bạn một miếng bánh."
+          effects: { relations: 4 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bớt bột trong gói rồi bán giá cũ"
+      outcomes:
+        - weight: 1
+          text: "Khách tưởng vẫn mua được chừng ấy bột. Chỗ bột giữ lại đủ để bạn bán thêm một gói nhỏ."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_tap_gate
+  status: draft
+  brief: uk/2000-2025
+  scene: [city, desk]
+  title: "Tiếng tít sau cổng"
+  text: "Ở ga London, một người chạm thẻ lần thứ hai vẫn không qua được. Sau lưng bạn đã có người xếp hàng."
+  when: 'year >= 2014 && year <= 2025 && age >= 18 && age <= 78 && polity == "uk_gb_ni"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ họ sang cửa có nhân viên"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên nhìn thẻ rồi đưa họ qua cửa bên. Bạn lên đúng chuyến tàu kế tiếp."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Mượn thẻ của họ xem rồi cầm luôn lên tàu"
+      outcomes:
+        - weight: 1
+          text: "Bạn kịp chuyến vừa vào ga. Khi đến trạm kế, thẻ của họ vẫn còn trong túi bạn."
+          effects: { happiness: 3 }
+
+- id: hist_uk_paper_bus
+  status: draft
+  sensitive: true
+  brief: uk/2000-2025
+  scene: [western_street, rain]
+  title: "Túi có ngăn giữ vé"
+  text: "Lúc lên xe buýt, người nhà chạm thẻ thay vì đưa bạn vé giấy như trước. Trên tay bạn vẫn còn một chiếc vé cũ cất nhầm."
+  when: 'year >= 2012 && year <= 2025 && age >= 8 && age <= 16 && polity == "uk_gb_ni"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhét nó vào ngăn trong để khỏi ướt trước khi tìm chỗ ngồi."
+      effects: { knowledge: 2 }
+
+- id: hist_uk_station_map_fold
+  status: draft
+  sensitive: true
+  brief: uk/2000-2025
+  scene: [western_street, desk]
+  title: "Nếp gấp trên bản đồ ga"
+  text: "Người nhà mở tấm bản đồ tìm bến nối. Một nếp gấp đi qua đúng vòng tròn chỉ nơi hai người đang đứng."
+  when: 'year >= 2000 && year <= 2023 && age >= 5 && age <= 11 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đặt ngón tay lên vòng tròn và giữ đó đến khi người nhà tìm ra đường đi."
+      effects: { knowledge: 2 }
+
+- id: hist_uk_library_stamp_new
+  status: draft
+  sensitive: true
+  brief: uk/2000-2025
+  scene: [western_street, desk]
+  title: "Thẻ hẹn dưới bìa cuốn truyện"
+  text: "Người ở quầy thư viện đưa một mảnh giấy ghi ngày trả. Để khỏi lạc, bạn muốn kẹp vào chỗ vừa đọc dở."
+  when: 'year >= 2000 && year <= 2025 && age >= 7 && age <= 13 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lật lại đúng trang trước khi người nhà ra tới cửa."
+      effects: { knowledge: 3 }
+      deeds: [study]
+
+- id: hist_uk_scarf_room
+  status: draft
+  sensitive: true
+  brief: uk/2000-2025
+  scene: [western_street, hearth]
+  title: "Chiếc khăn quên trên ghế đọc"
+  text: "Ở thư viện khu phố, một người đánh rơi khăn dưới ghế. Họ vừa bước sang phòng có vòi nước."
+  when: 'year >= 2013 && year <= 2025 && age >= 8 && age <= 14 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đem khăn sang rồi quay về trước khi người nhà tìm được sách."
+      effects: { relations: 3 }
+      deeds: [service]
+
+- id: hist_uk_route_test
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, day]
+  title: "Mũi tên trên tờ thử đường"
+  text: "Nhóm ở phố đang vẽ lại đường đi tới bến xe. Người cùng nhóm nhờ bạn thử đi một lượt với hành lý để xem có gặp bậc cao không."
+  when: 'year >= 2005 && year <= 2025 && age >= 18 && age <= 34 && polity == "uk_gb_ni"'
+  weight: 6
+  once: true
+  choices:
+    - id: first
+      label: "Đi cùng người thường mang xe đẩy"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm được lối vòng có dốc thấp. Nhóm thêm lối ấy vào tờ chỉ đường."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền đưa tuyến qua một cửa hàng"
+      outcomes:
+        - weight: 1
+          text: "Chủ cửa hàng trả phí khi có thêm khách dừng chân. Tuyến in ra dài hơn đường cũ một đoạn."
+          effects: { wealth: 5, heat: 1 }
+
+- id: hist_uk_late_bus_tap
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, night]
+  title: "Bến xe cuối ngày"
+  text: "Người đứng cùng bến vừa hết tiền trong thẻ. Họ hỏi có thể gửi lại bạn số tiền của một lượt đi hay không."
+  when: 'year >= 2012 && year <= 2025 && age >= 32 && age <= 55 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ tìm chỗ nạp thẻ còn mở"
+      outcomes:
+        - weight: 1
+          text: "Hai người quay lại vừa kịp chuyến sau. Họ nhường bạn ghế phía trong lúc xe rẽ."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nói giá xe cao hơn để họ trả cả phần bạn"
+      outcomes:
+        - weight: 1
+          text: "Họ đưa bạn số tiền tưởng là một nửa. Số ấy đủ trả cả chuyến, nên bạn về mà không tốn tiền."
+          effects: { wealth: 4, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_uk_library_puppet
+  status: draft
+  sensitive: true
+  brief: uk/2000-2025
+  scene: [western_street, desk]
+  title: "Con rối ló khỏi giỏ"
+  text: "Ở buổi đọc truyện trong thư viện, người kể để một chiếc giỏ cạnh ghế. Hai tai vải thò ra khỏi nắp."
+  when: 'year >= 2000 && year <= 2025 && age >= 1 && age <= 6 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn vẫy tay khi con thỏ rối ló đầu lên. Người kể cho nó vẫy lại."
+      effects: { happiness: 2 }
+
+- id: hist_uk_bus_stop_buttons
+  status: draft
+  sensitive: true
+  brief: uk/2000-2025
+  scene: [western_street, day]
+  title: "Nút đỏ cạnh tay vịn"
+  text: "Trên xe buýt, người nhà chỉ nút đỏ cạnh ghế. Họ nhắc bạn chờ đến khi thấy bến quen ở ngoài cửa sổ."
+  when: 'year >= 2000 && year <= 2025 && age >= 1 && age <= 6 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ấn nút, nghe một tiếng chuông rồi thấy xe chậm lại."
+      effects: { happiness: 2 }
+
+- id: hist_uk_tap_day_cap
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, desk]
+  title: "Khoản tiền trừ hai lần"
+  text: "Ở ga, người cùng đi đưa bạn xem hai khoản trừ giống nhau. Họ nhờ bạn hỏi quầy giúp vì vừa đến thành phố."
+  when: 'year >= 2014 && year <= 2025 && age >= 18 && age <= 78 && polity == "uk_gb_ni"'
+  pursuits: [trade, con]
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Đưa họ tới quầy để đối chiếu"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên tìm được lượt tính trùng. Họ giữ tờ biên nhận để xem lại khi tiền về."
+          effects: { knowledge: 2 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+    - id: second
+      label: "Nhận tiền làm hộ việc quầy giải quyết miễn phí"
+      outcomes:
+        - weight: 1
+          text: "Họ đồng ý trả công vì tưởng phải qua người trung gian. Nhân viên trả lại tiền vé, còn bạn giữ tiền công."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_uk_library_large_print
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, desk]
+  title: "Dòng chữ to ở bìa sách"
+  text: "Thư viện nhận một lô sách chữ lớn. Người đọc ở khu bên nhờ bạn giữ hộ cuốn đã hẹn vì hôm nay họ chưa sang được."
+  when: 'year >= 2000 && year <= 2025 && age >= 45 && age <= 99 && polity == "uk_gb_ni"'
+  pursuits: [daily, faith]
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Giữ cuốn đã hẹn ở quầy"
+      outcomes:
+        - weight: 1
+          text: "Người đọc tới vào sáng hôm sau. Họ tìm bạn để đọc thử đoạn đầu trước khi đem về."
+          effects: { relations: 3 }
+          skills: { persuasion: 1 }
+          deeds: [service]
+    - id: second
+      label: "Nhận tiền giao cuốn đã hẹn cho người khác"
+      outcomes:
+        - weight: 1
+          text: "Người trả tiền mang sách đi ngay. Bạn nhận khoản đủ mua bữa trưa, còn người đã hẹn phải đặt lại."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [bribery]
+
+- id: hist_uk_stop_newsprint
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, desk]
+  title: "Tờ lịch dán nhầm ở bến"
+  text: "Bến xe dời chỗ trong lúc sửa đường. Bạn phát hiện tờ lịch mới bị dán ở bến cũ, đúng lúc một quán nhờ bạn dẫn khách qua quầy của họ."
+  when: 'year >= 2005 && year <= 2025 && age >= 22 && age <= 73 && polity == "uk_gb_ni"'
+  pursuits: [civil, military]
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Dời tờ lịch sang trạm đang mở"
+      outcomes:
+        - weight: 1
+          text: "Người đến sau nhìn thấy giờ xe ngay. Nhóm phụ trách nhờ bạn kiểm nốt tờ lịch ở trạm kế."
+          effects: { renown: 3 }
+          skills: { persuasion: 1 }
+          deeds: [service]
+    - id: second
+      label: "Nhận tiền để lịch sai chỗ và dẫn khách qua quán"
+      outcomes:
+        - weight: 1
+          text: "Khách ghé quán hỏi chỗ lên xe. Chủ quán trả công khi thấy họ gọi thêm mấy cốc trà."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [bribery]
+
+- id: hist_uk_rail_map_table
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, desk]
+  title: "Hai đường cùng màu trên bản đồ"
+  text: "Một gia đình hỏi bạn tìm chuyến nối trên bản đồ tàu. Người bán vé riêng đứng cạnh bàn và đưa mắt về phía bạn."
+  when: 'year >= 2000 && year <= 2025 && age >= 19 && age <= 76 && polity == "uk_gb_ni"'
+  pursuits: [study, family]
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Dò lại tên ga cùng họ"
+      outcomes:
+        - weight: 1
+          text: "Gia đình tìm được tuyến ít phải đổi tàu. Một người trong nhà chép tên ga xuống dưới địa chỉ cần tới."
+          effects: { knowledge: 2 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+    - id: second
+      label: "Che tuyến ngắn để nhận tiền giới thiệu"
+      outcomes:
+        - weight: 1
+          text: "Họ mua vé theo lời bạn rồi mới thấy tuyến ngắn trên bảng lớn. Bạn đã nhận phần tiền người bán hẹn."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_uk_shelter_notice
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, rain]
+  title: "Mảnh giấy ướt ở trạm xe"
+  text: "Mưa tạt ướt tờ báo chuyến cuối ở bến. Người cùng đợi nhờ bạn đọc lại dòng giờ còn rõ."
+  when: 'year >= 2000 && year <= 2025 && age >= 22 && age <= 78 && polity == "uk_gb_ni"'
+  pursuits: [faith]
+  weight: 15
+  once: true
+  choices:
+    - id: first
+      label: "Đọc giờ rồi tránh mưa cùng họ"
+      outcomes:
+        - weight: 1
+          text: "Cả hai sang mái che và thấy xe khi nó rẽ vào. Người ấy nhường bạn lên trước."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Báo sai giờ để lấy tiền gọi xe riêng"
+      outcomes:
+        - weight: 1
+          text: "Họ đưa tiền để bạn thu xếp chuyến khác. Bạn giữ phần còn lại sau khi trả người lái."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_uk_platform_machine
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, desk]
+  title: "Khe trả vé dưới màn hình"
+  text: "Một người ở ga không cúi được để lấy chiếc vé vừa in. Họ nhờ bạn nhặt hộ cả vé lẫn tiền lẻ."
+  when: 'year >= 2000 && year <= 2025 && age >= 20 && age <= 73 && polity == "uk_gb_ni"'
+  pursuits: [military]
+  weight: 15
+  once: true
+  choices:
+    - id: first
+      label: "Đưa lại vé và đủ tiền thừa"
+      outcomes:
+        - weight: 1
+          text: "Họ đếm tiền rồi vào ga kịp lúc. Sau đó họ quay lại chỉ bạn đúng sân ga."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Giữ tiền thừa khi trả vé"
+      outcomes:
+        - weight: 1
+          text: "Họ cầm vé vì tàu sắp chạy. Vài đồng lẻ vẫn nằm trong lòng bàn tay bạn."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [theft]
+
+- id: hist_uk_stop_access_map
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, ledger]
+  title: "Nếp gấp che mất lối dốc"
+  text: "Bản đồ mới ở bến xe thiếu lối dốc vào trạm. Bạn có bản đã sửa. Người in đề nghị trả tiền nếu bạn ký nhận bản cũ."
+  when: 'year >= 2000 && year <= 2025 && age >= 22 && age <= 70 && polity == "uk_gb_ni"'
+  pursuits: [corrupt]
+  weight: 15
+  once: true
+  choices:
+    - id: first
+      label: "Gửi bản đã sửa để in lại"
+      outcomes:
+        - weight: 1
+          text: "Người đi xe đẩy tìm được lối dốc. Nhóm phụ trách giữ bản của bạn cho đợt in sau."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Ký nhận bản cũ để lấy công riêng"
+      outcomes:
+        - weight: 1
+          text: "Người in giao xong lô bản đồ và trả tiền. Lối dốc vẫn nằm ngoài trang giấy."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [bribery]
+
+- id: hist_uk_library_index_card
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, desk]
+  title: "Dòng cuối dưới số sách"
+  text: "Một người đọc đưa bạn mảnh giấy ghi số sách. Họ còn chừa một dòng để tìm tập in chữ lớn."
+  when: 'year >= 2000 && year <= 2025 && age >= 35 && age <= 45 && polity == "uk_gb_ni"'
+  pursuits: [study]
+  weight: 15
+  once: true
+  choices:
+    - id: first
+      label: "Ghi thêm số của tập chữ lớn"
+      outcomes:
+        - weight: 1
+          text: "Họ tìm được tập vừa mắt rồi đem về. Trước khi đi, họ chỉ bạn chỗ để sách mới."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Báo hết sách để bán bản của mình"
+      outcomes:
+        - weight: 1
+          text: "Họ mua bản bạn mang theo. Tập chữ lớn của thư viện vẫn còn trên giá."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_uk_station_lost_cap
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, day]
+  title: "Chiếc mũ mắc dưới ghế ga"
+  text: "Một chiếc mũ nằm dưới ghế ở ga. Người trông quầy đồ thất lạc đang nghe một khách tả chiếc mũ có đường chỉ vàng."
+  when: 'year >= 2000 && year <= 2025 && age >= 18 && age <= 79 && polity == "uk_gb_ni"'
+  pursuits: [daily]
+  weight: 15
+  once: true
+  choices:
+    - id: first
+      label: "Đưa mũ cho quầy đối chiếu"
+      outcomes:
+        - weight: 1
+          text: "Người khách lật vành ra, nhận ra đường chỉ. Họ cảm ơn bạn trước khi ra sân ga."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Đòi tiền rồi mới trao chiếc mũ"
+      outcomes:
+        - weight: 1
+          text: "Người khách trả một khoản nhỏ cho kịp chuyến. Bạn mua được đồ uống ở quầy bên."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [theft]
+
+- id: hist_uk_rail_queue_cover
+  status: draft
+  brief: uk/2000-2025
+  scene: [western_street, day]
+  title: "Chiếc ghế gấp trong hàng đợi"
+  text: "Gia đình đứng trước bạn cần giữ chỗ ở quầy để đi tìm ghế cho một người mỏi chân. Một khách đến muộn đề nghị trả tiền để được lên trước."
+  when: 'year >= 2000 && year <= 2025 && age >= 20 && age <= 80 && polity == "uk_gb_ni"'
+  pursuits: [family]
+  weight: 15
+  once: true
+  choices:
+    - id: first
+      label: "Giữ chỗ rồi chỉ họ chiếc ghế trống"
+      outcomes:
+        - weight: 1
+          text: "Họ ngồi nghỉ cho đến khi nhân viên mở quầy. Sau đó họ gọi bạn vào đúng lượt."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Bán chỗ đã nhận giữ"
+      outcomes:
+        - weight: 1
+          text: "Khách trả tiền và được gọi vào ngay. Gia đình quay lại thì hàng đã kéo dài tới cửa."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [bribery]
+
+- id: hist_uk_towpath_bell
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, day]
+  title: "Tiếng chuông sau khúc cong"
+  text: "Đường đi ven kênh hẹp ở khúc cong. Người cùng nhóm nhờ bạn cầm bảng báo trong lúc họ nhích một tấm ván khỏi lối đi."
+  when: 'year >= 2025 && year <= 2066 && age >= 18 && age <= 72 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Đứng báo cho cả hai phía"
+      outcomes:
+        - weight: 1
+          text: "Xe qua chậm, tấm ván được dời hẳn vào bờ. Người cùng nhóm nhường bạn việc gần nhà cho buổi sau."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền cho nhóm chụp ảnh giữ riêng lối trước"
+      outcomes:
+        - weight: 1
+          text: "Họ trả đủ tiền sau khi chụp xong. Người đi bộ phải chờ thêm một lúc ở khúc cong."
+          effects: { wealth: 5, heat: 1 }
+
+- id: hist_uk_canal_boat
+  status: draft
+  sensitive: true
+  brief: uk/2025-2075
+  scene: [village, rain]
+  title: "Chiếc thuyền dưới cầu thấp"
+  text: "Một chiếc thuyền dài đi qua cầu thấp. Người trên thuyền tạm đặt chậu hoa xuống sàn cho khỏi vướng vòm gạch."
+  when: 'year >= 2030 && year <= 2075 && age >= 7 && age <= 16 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đi thêm mấy bước để thấy chậu hoa trở lại chỗ cũ khi thuyền ra khỏi cầu."
+      effects: { happiness: 3 }
+
+- id: hist_uk_canal_sign
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, desk]
+  title: "Dấu mũi tên trên tấm bảng"
+  text: "Nhóm giữ lối ven kênh cần thay bảng chỉ đường. Một cửa hàng muốn trả tiền để đưa tên mình lên cả hai mặt bảng."
+  when: 'year >= 2037 && year <= 2075 && age >= 34 && age <= 90 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Đặt bảng nơi người đi bộ dễ thấy"
+      outcomes:
+        - weight: 1
+          text: "Một người mới đến đi đúng đường ngay lần đầu. Nhóm nhờ bạn chọn chỗ đặt bảng kế tiếp."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền đặt bảng sát cửa hàng"
+      outcomes:
+        - weight: 1
+          text: "Cửa hàng có thêm khách ghé. Nhóm phải treo một mũi tên phụ ở chỗ rẽ."
+          effects: { wealth: 5, heat: 1 }
+
+- id: hist_uk_plot_ribbon
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, market_stall]
+  title: "Dải ruy băng trên luống"
+  text: "Người giữ vườn tập thể đánh dấu luống sắp trống. Một người tới sau trả tiền nếu bạn cho họ nhận luống trước lượt đã ghi."
+  when: 'year >= 2025 && year <= 2075 && age >= 18 && age <= 68 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Gọi người đứng đầu danh sách"
+      outcomes:
+        - weight: 1
+          text: "Họ tới thử vòi nước rồi nhận luống. Đến vụ sau, họ cho bạn mượn một cái cào nhỏ."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giao luống trước cho người trả tiền"
+      outcomes:
+        - weight: 1
+          text: "Họ chuyển tiền ngay khi lấy chìa cổng. Người đứng đầu danh sách vẫn hỏi còn phải chờ bao lâu."
+          effects: { wealth: 6, heat: 2 }
+          deeds: [bribery]
+
+- id: hist_uk_mended_lamp
+  status: draft
+  brief: uk/2025-2075
+  scene: [western_street, desk]
+  title: "Đèn đọc sách nghiêng chụp"
+  text: "Ở buổi sửa đồ chung, một người đem chiếc đèn có chụp lỏng đến bàn bạn. Họ muốn biết có cần bỏ đi mua cái mới không."
+  when: 'year >= 2025 && year <= 2058 && age >= 19 && age <= 65 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Giúp họ siết lại phần đỡ chụp"
+      outcomes:
+        - weight: 1
+          text: "Chiếc đèn đứng thẳng. Người đem đèn mời bạn xem món khác vào buổi sau."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Báo đèn hỏng rồi đem về sửa bán"
+      outcomes:
+        - weight: 1
+          text: "Họ để lại chiếc đèn và ra về. Bạn siết chụp đèn rồi bán được vào tuần sau."
+          effects: { wealth: 6, heat: 2 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_uk_loan_drill
+  status: draft
+  brief: uk/2025-2075
+  scene: [western_street, ledger]
+  title: "Mũi khoan còn lại sau buổi trả"
+  text: "Quầy cho mượn dụng cụ nhận một chiếc máy vừa được trả. Người đã hẹn mượn đang tới, còn một khách khác muốn thuê cả bộ có trả thêm."
+  when: 'year >= 2031 && year <= 2075 && age >= 19 && age <= 69 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Giữ bộ dụng cụ cho người đã hẹn"
+      outcomes:
+        - weight: 1
+          text: "Họ tới lấy đúng lúc bạn vừa kiểm xong. Hôm sau, họ trả máy sạch cả bụi ở khe hộp."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Để khách trả thêm lấy trước"
+      outcomes:
+        - weight: 1
+          text: "Khách trả ngay. Người đã đặt lịch nhận máy vào cuối ngày hôm sau."
+          effects: { wealth: 5, heat: 2 }
+
+- id: hist_uk_street_photo
+  status: draft
+  brief: uk/2025-2075
+  scene: [western_street, desk]
+  title: "Tấm ảnh chưa ghi tên phố"
+  text: "Kho lưu trữ nhờ người trong phố nhận ra góc đường trên một tấm ảnh cũ. Bạn có cuốn sổ của người nhà ghi đúng địa chỉ."
+  when: 'year >= 2025 && year <= 2060 && age >= 21 && age <= 81 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Đem cuốn sổ tới đối chiếu cùng họ"
+      outcomes:
+        - weight: 1
+          text: "Người giữ ảnh chép địa chỉ lên phiếu. Họ gửi bạn một bản sao có cả mặt sau."
+          effects: { knowledge: 3, renown: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán manh mối để người mua nhận công tìm ra phố"
+      outcomes:
+        - weight: 1
+          text: "Họ đem địa chỉ tới kho lưu trữ và nói tự tìm ra. Bạn nhận đủ tiền trước buổi trưng bày."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_audio_bookmark
+  status: draft
+  sensitive: true
+  brief: uk/2025-2075
+  scene: [western_street, desk]
+  title: "Dấu dừng ở cuối chương"
+  text: "Bản sách nói mượn từ thư viện đang đến đoạn người kể hạ giọng. Bên ngoài phòng, người nhà gọi bạn xuống ăn."
+  when: 'year >= 2035 && year <= 2075 && age >= 9 && age <= 17 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lưu chỗ dừng rồi mới tháo tai nghe, để câu cuối không bị bỏ lửng."
+      effects: { knowledge: 3 }
+      deeds: [study]
+
+- id: hist_uk_band_seat
+  status: draft
+  brief: uk/2025-2075
+  scene: [western_street, day]
+  title: "Ghế trống ở hàng kèn"
+  text: "Buổi diễn của ban kèn còn thiếu người kê ghế. Một khách đề nghị trả tiền nếu bạn giữ riêng hàng ghế gần lối ra."
+  when: 'year >= 2025 && year <= 2075 && age >= 17 && age <= 65 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Chừa ghế dễ đi lại theo danh sách"
+      outcomes:
+        - weight: 1
+          text: "Hai người có tên tới đúng giờ. Cuối buổi, cả hai ở lại giúp bạn gấp ghế."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ ghế đẹp cho khách trả tiền"
+      outcomes:
+        - weight: 1
+          text: "Khách ngồi xuống ngay khi mở cửa. Bạn nhận tiền trước bản nhạc đầu."
+          effects: { wealth: 5, heat: 1 }
+
+- id: hist_uk_parade_stand
+  status: draft
+  brief: uk/2025-2075
+  scene: [western_street, day]
+  title: "Giá nhạc sát mép bục"
+  text: "Trước buổi hòa nhạc ngoài sân, chân giá nhạc bên rìa bục rung trong gió. Người chơi bận giữ chiếc kèn."
+  when: 'year >= 2042 && year <= 2075 && age >= 26 && age <= 82 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Kê chân giá cho vững"
+      outcomes:
+        - weight: 1
+          text: "Tờ nhạc đứng yên hết bài. Người chơi tìm bạn sau buổi diễn để trả miếng chèn."
+          effects: { relations: 3 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giấu giá dự phòng rồi đòi tiền cho thuê"
+      outcomes:
+        - weight: 1
+          text: "Ban kèn trả tiền để kịp diễn. Chiếc giá vốn để sẵn cho ai cần dùng."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_uk_bird_sheet
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, day]
+  title: "Hai dấu đếm cạnh cửa sổ"
+  text: "Nhóm đếm chim vườn gửi bản ghi cho người tài trợ. Người ngồi cùng nhận ra có một đàn chim đã được tính hai lần."
+  when: 'year >= 2025 && year <= 2068 && age >= 19 && age <= 77 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ kiểm lại giờ quan sát"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm đúng lần ghi trùng. Bản gửi đi kèm ghi chú để nhóm khác so được số."
+          effects: { knowledge: 3, renown: 2 }
+          deeds: [study]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ số lớn để nhận khoản tài trợ"
+      outcomes:
+        - weight: 1
+          text: "Bản ghi có số cao nhất nhóm. Bạn nhận khoản tiền thuê người tổng hợp kỳ sau."
+          effects: { wealth: 6, heat: 2 }
+          deeds: [fraud]
+
+- id: hist_uk_muddy_path
+  status: draft
+  sensitive: true
+  brief: uk/2025-2075
+  scene: [village, rain]
+  title: "Vệt bùn cạnh lối mòn"
+  text: "Ở lối đi bộ qua đồng, người đi trước vòng qua vũng bùn rồi đặt một tấm ván ở đoạn trơn."
+  when: 'year >= 2038 && year <= 2075 && age >= 9 && age <= 17 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn thử đặt chân lên giữa tấm ván. Người sau đi theo đúng chỗ bạn vừa bước."
+      effects: { knowledge: 2, happiness: 2 }
+
+- id: hist_uk_towel_seed
+  status: draft
+  sensitive: true
+  brief: uk/2025-2075
+  scene: [village, spring]
+  title: "Hạt đậu nằm trên khăn ẩm"
+  text: "Ở vườn tập thể, bạn đặt hạt đậu lên khăn ẩm để xem nó nảy mầm. Mấy hôm sau, mép hạt tách ra."
+  when: 'year >= 2025 && year <= 2075 && age >= 5 && age <= 10 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chỉ chỗ nhú rễ cho người cùng gieo xem trước khi mang hạt ra luống."
+      effects: { knowledge: 2 }
+
+- id: hist_uk_band_valve
+  status: draft
+  sensitive: true
+  brief: uk/2025-2075
+  scene: [western_street, desk]
+  title: "Ba ngón tay trên phím kèn"
+  text: "Một người cho bạn thử ấn ba phím trên chiếc kèn. Phím giữa bật lên chậm hơn hai phím còn lại."
+  when: 'year >= 2025 && year <= 2075 && age >= 7 && age <= 13 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhấc tay khỏi từng phím theo nhịp họ gõ trên mép bàn."
+      effects: { happiness: 3 }
+      skills: { craft: 1 }
+
+- id: hist_uk_reading_voice
+  status: draft
+  sensitive: true
+  brief: uk/2025-2075
+  scene: [western_street, hearth]
+  title: "Một giọng đọc rất chậm"
+  text: "Ở thư viện, bạn nghe thử bản thu của một câu chuyện từng đọc. Người kể dừng ở chỗ bạn vẫn hay đọc lướt."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 14 && polity == "uk_gb_ni"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe lại câu ấy, lần này nhận ra hai nhân vật đang nói khác ý nhau."
+      effects: { knowledge: 3 }
+      deeds: [study]
+
+- id: hist_uk_towpath_gate_hinge
+  status: draft
+  brief: uk/2025-2075
+  scene: [western_street, desk]
+  title: "Bản lề thấp cạnh lối kênh"
+  text: "Nhóm tình nguyện ven kênh giao bạn trông chiếc cổng đang sửa. Người bán hàng gần đó muốn trả tiền để kê mấy thùng hàng ở lối vừa mở."
+  when: 'year >= 2025 && year <= 2075 && age >= 18 && age <= 76 && polity == "uk_gb_ni"'
+  pursuits: [military, daily]
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Giữ lối chung thông suốt"
+      outcomes:
+        - weight: 1
+          text: "Người qua cổng kịp đưa xe đẩy qua trước khi nhóm lắp lại then. Họ quay lại giúp dọn đồ."
+          effects: { relations: 3 }
+          skills: { craft: 1 }
+          deeds: [service]
+    - id: second
+      label: "Nhận tiền cho họ kê thùng ở lối qua cổng"
+      outcomes:
+        - weight: 1
+          text: "Người bán trả tiền khi đặt thùng xuống. Người đẩy xe nhìn thấy lối hẹp, đành vòng sang cầu kế tiếp."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [bribery]
+
+- id: hist_uk_canal_tool_receipt
+  status: draft
+  brief: uk/2025-2075
+  scene: [western_street, ledger]
+  title: "Hóa đơn trong túi đồ nghề"
+  text: "Nhóm trông lối ven kênh gửi bạn hai hóa đơn sửa tay vịn. Người bán vật liệu nhờ bạn để nguyên một khoản tính trùng rồi chia phần tiền dư."
+  when: 'year >= 2025 && year <= 2075 && age >= 30 && age <= 90 && polity == "uk_gb_ni"'
+  pursuits: [corrupt, trade]
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Gửi lại hóa đơn để đối chiếu"
+      outcomes:
+        - weight: 1
+          text: "Người bán gửi bản sửa. Nhóm còn tiền thay thêm một thanh tay vịn đã mục."
+          effects: { renown: 3 }
+          skills: { commerce: 1 }
+          deeds: [service]
+    - id: second
+      label: "Để nguyên khoản trùng rồi nhận phần chia"
+      outcomes:
+        - weight: 1
+          text: "Nhóm thanh toán đủ theo hóa đơn. Người bán đưa phần đã hẹn khi bạn tới lấy vật liệu."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [bribery]
+
+- id: hist_uk_archive_tape_label
+  status: draft
+  brief: uk/2025-2075
+  scene: [western_street, desk]
+  title: "Nhãn tên đã bong khỏi bản thu"
+  text: "Kho lưu trữ có bản thu giọng kể về một khu phố. Bạn tìm thấy tờ ghi tên người thu, đúng lúc một nhà sưu tầm hỏi mua bản sao."
+  when: 'year >= 2025 && year <= 2075 && age >= 21 && age <= 89 && polity == "uk_gb_ni"'
+  pursuits: [civil, study]
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Ghi lại tên theo tờ lưu"
+      outcomes:
+        - weight: 1
+          text: "Bản thu có tên người làm và ngày thu. Người giữ kho mời bạn đối chiếu thêm hai cuộn khác."
+          effects: { knowledge: 3 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+    - id: second
+      label: "Bỏ tên người thu để bán bản sao"
+      outcomes:
+        - weight: 1
+          text: "Người mua dùng bản thu trong buổi giới thiệu riêng. Bạn nhận khoản đã hẹn trước khi họ phát đoạn đầu."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_uk_toolbox_spare_latch
+  status: draft
+  brief: uk/2025-2075
+  scene: [western_street, desk]
+  title: "Chiếc chốt dư trong hộp"
+  text: "Ở quầy cho mượn đồ, người trả hộp chỉ cho bạn một chốt lỏng. Hộp còn kèm một chốt thay thế vẫn nguyên gói."
+  when: 'year >= 2025 && year <= 2075 && age >= 25 && age <= 89 && polity == "uk_gb_ni"'
+  pursuits: [trade, con]
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Lắp chốt dự phòng rồi cập nhật thẻ"
+      outcomes:
+        - weight: 1
+          text: "Người đến sau mở hộp được ngay. Họ trả cả bộ gọn gàng đúng hẹn."
+          effects: { relations: 3 }
+          skills: { craft: 1 }
+          deeds: [service]
+    - id: second
+      label: "Báo chốt thay bị mất để thu phí"
+      outcomes:
+        - weight: 1
+          text: "Người trả hộp nộp phí. Bạn vẫn còn chiếc chốt nguyên gói để lắp trước lượt sau."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [fraud]
+
+- id: hist_uk_band_parts_folder
+  status: draft
+  brief: uk/2025-2075
+  scene: [western_street, desk]
+  title: "Bìa giấy của người đến tập muộn"
+  text: "Ban kèn để lại mấy tập nhạc ở cửa phòng. Người phụ trách nhờ bạn giữ một tập cho người vắng buổi trước."
+  when: 'year >= 2025 && year <= 2075 && age >= 17 && age <= 85 && polity == "uk_gb_ni"'
+  pursuits: [family, civil]
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Đặt tập đã hẹn lên ghế của họ"
+      outcomes:
+        - weight: 1
+          text: "Họ theo kịp ngay từ đoạn đầu. Sau buổi tập, họ giúp bạn xếp giá nhạc vào góc."
+          effects: { relations: 3 }
+          skills: { persuasion: 1 }
+          deeds: [service]
+    - id: second
+      label: "Nhận tiền bán tập đã được giữ"
+      outcomes:
+        - weight: 1
+          text: "Người mua có đủ bản để tập tại nhà. Người đến muộn phải dùng chung với ghế bên cạnh."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [theft]
+
+- id: hist_uk_path_map_willow
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, desk]
+  title: "Lối vòng qua gốc liễu"
+  text: "Nhóm đánh dấu lối đi qua đồng sau một buổi mưa. Chủ thửa vườn bên đường muốn trả tiền để bạn xóa mũi tên chỉ lối qua cạnh hàng rào."
+  when: 'year >= 2025 && year <= 2075 && age >= 19 && age <= 85 && polity == "uk_gb_ni"'
+  pursuits: [gang, military]
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Đánh dấu đoạn đường đã khô"
+      outcomes:
+        - weight: 1
+          text: "Người đi bộ qua được mà vẫn giữ giày sạch. Nhóm lấy bản của bạn làm mẫu cho bảng ở đầu kia."
+          effects: { renown: 3 }
+          skills: { craft: 1 }
+          deeds: [service]
+    - id: second
+      label: "Xóa mũi tên cạnh hàng rào để lấy tiền"
+      outcomes:
+        - weight: 1
+          text: "Chủ vườn trả tiền khi thấy tấm bảng mới. Người qua đồng đến gốc liễu thì phải dừng lại hỏi đường."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [bribery]
+
+- id: hist_uk_garden_planting_tray
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, ledger]
+  title: "Khay cây giống chưa đề tên"
+  text: "Vườn tập thể còn một khay cây giống để chia cho các luống mới. Một chủ quầy ngỏ lời mua cả khay trước lúc những người đã đăng ký tới."
+  when: 'year >= 2025 && year <= 2075 && age >= 26 && age <= 89 && polity == "uk_gb_ni"'
+  pursuits: [family, trade]
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Chia khay theo số luống đã ghi"
+      outcomes:
+        - weight: 1
+          text: "Người nhận đem cây về đúng luống. Một người để lại cho bạn chiếc chậu thừa."
+          effects: { relations: 3 }
+          skills: { commerce: 1 }
+          deeds: [service]
+    - id: second
+      label: "Bán khay đã hẹn chia cho người ở vườn"
+      outcomes:
+        - weight: 1
+          text: "Chủ quầy trả ngay lúc bê khay lên xe. Người đã ghi tên tới chỉ còn thấy tờ giấy kê trên bàn."
+          effects: { wealth: 5, heat: 1 }
+          deeds: [theft]
+
+- id: hist_uk_library_flap
+  status: draft
+  sensitive: true
+  brief: uk/2025-2075
+  scene: [western_street, desk]
+  title: "Ô cửa nhỏ trên trang sách"
+  text: "Ở thư viện, người nhà mở một cuốn truyện tranh có mấy ô cửa bằng bìa. Sau một ô cửa có cái đuôi mèo thò ra."
+  when: 'year >= 2068 && year <= 2074 && age >= 1 && age <= 4 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lật miếng bìa lên, thấy con mèo đang cuộn tròn trên ghế."
+      effects: { happiness: 2 }
+
+- id: hist_uk_allotment_watering
+  status: draft
+  sensitive: true
+  brief: uk/2025-2075
+  scene: [village, spring]
+  title: "Vũng nước cạnh luống đậu"
+  text: "Người nhà dẫn bạn ra vườn tập thể. Khi họ nhấc bình tưới lên, một dòng nước nhỏ chảy xuống lối đi giữa hai luống."
+  when: 'year >= 2068 && year <= 2074 && age >= 1 && age <= 4 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giẫm thử vào vũng nước. Một giọt bắn lên tận đầu gối."
+      effects: { happiness: 2 }

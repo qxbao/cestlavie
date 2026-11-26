@@ -1,0 +1,2109 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Draft cards for the Russia fact briefs.
+
+# 1850-1900
+
+- id: hist_ru_allotment
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, desk]
+  title: "Thửa ruộng bên bờ dốc"
+  text: "Sau chiếu chỉ giải phóng nông nô, làng xem lại phần ruộng của từng nhà. Tờ giấy giao cho bạn ghi thiếu dải đất cạnh mương."
+  when: 'year >= 1861 && year <= 1871 && age >= 18 && age <= 65 && polity == "russian_empire"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Cùng nhà bên đo lại"
+      outcomes:
+        - weight: 1
+          text: "Hai nhà kéo dây qua bờ dốc. Cả hai cùng ký vào số đo mới."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận cả dải đất sát mương"
+      outcomes:
+        - weight: 1
+          text: "Bạn có thêm một luống tốt. Người giữ sổ hỏi bạn về cái cọc mới."
+          effects: { wealth: 5, heat: 2 }
+
+- id: hist_ru_old_yard
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, hearth]
+  title: "Đôi ủng để ở bậc cửa"
+  text: "Người làm trong sân điền trang để đôi ủng sát lò hong. Chỗ da nứt đúng nơi bàn chân gập lại."
+  when: 'year >= 1850 && year <= 1861 && age >= 11 && age <= 17 && polity == "russian_empire"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đặt đôi ủng xa ngọn lửa để da khỏi giòn thêm."
+      effects: { knowledge: 2 }
+      skills: { craft: 1 }
+
+- id: hist_ru_redemption_due
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, ledger]
+  title: "Chỗ trống trong sổ làng"
+  text: "Làng sắp gom khoản tiền chuộc ruộng. Ở dòng nhà bạn, người ghi sổ chừa một ô cho khoản đã nộp."
+  when: 'year >= 1868 && year <= 1890 && age >= 23 && age <= 70 && polity == "russian_empire"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Góp cùng nhà bên còn thiếu"
+      outcomes:
+        - weight: 1
+          text: "Họ trả công bằng một buổi gặt. Hôm gom tiền, hai dòng đều được gạch đi."
+          effects: { relations: 4, wealth: -2 }
+          deeds: [service]
+    - id: second
+      label: "Đưa giấy cũ làm bằng"
+      outcomes:
+        - weight: 1
+          text: "Tờ giấy được nhận trong buổi đông người. Bạn giữ lại phần bạc đã để dành."
+          effects: { wealth: 5, heat: 2 }
+          skills: { deception: 1 }
+
+- id: hist_ru_land_strip
+  status: draft
+  brief: russia/1850-1900
+  scene: [village, spring]
+  title: "Nắm đất ở đầu luống"
+  text: "Người nhà cho bạn bóp thử đất ở hai đầu luống. Một nắm tơi ngay, nắm kia dính chặt vào lòng bàn tay."
+  when: 'year >= 1872 && year <= 1900 && age >= 8 && age <= 15 && polity == "russian_empire"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn biết phải bắt đầu gieo ở đầu nào."
+      effects: { knowledge: 2 }
+
+- id: hist_ru_rural_round
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, snow]
+  title: "Chuyến xe đến trạm xá"
+  text: "Y sĩ của hội đồng địa phương sắp rời làng. Nhà bên cần chỗ trên xe, còn khách ở chợ chịu trả tiền cho cả chuyến."
+  when: 'year >= 1866 && year <= 1887 && age >= 17 && age <= 58 && polity == "russian_empire"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Chở người nhà bên đến trạm xá"
+      outcomes:
+        - weight: 1
+          text: "Y sĩ khám cho họ trước khi xe quay về. Sáng sau, họ gửi sang nhà bạn bó củi khô."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Lấy tiền hai lượt nhưng dành cả xe cho hàng"
+      outcomes:
+        - weight: 1
+          text: "Khách ở chợ trả đủ tiền. Đến trưa nhà bên tìm được xe khác, còn tiền họ gửi giữ chỗ vẫn nằm trong túi bạn."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_primer
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, desk]
+  title: "Trang vỡ lòng"
+  text: "Ở lớp học làng, một tấm bảng nhỏ chuyền qua ba chỗ ngồi. Mép bảng còn vệt phấn của người ngồi trước."
+  when: 'year >= 1865 && year <= 1890 && age >= 7 && age <= 13 && polity == "russian_empire"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lần theo vệt phấn rồi viết được chữ đầu tiên của mình."
+      effects: { knowledge: 3 }
+      deeds: [study]
+
+- id: hist_ru_bridge_planks
+  status: draft
+  brief: russia/1850-1900
+  scene: [village, rain]
+  title: "Ván qua suối"
+  text: "Đường do hội đồng địa phương trông coi vừa bị nước xô lệch hai tấm ván. Người giữ cầu thuê bạn thay chúng."
+  when: 'year >= 1870 && year <= 1897 && age >= 20 && age <= 63 && polity == "russian_empire"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Chọn ván khô cho nhịp giữa"
+      outcomes:
+        - weight: 1
+          text: "Ván nằm khít dù nước vẫn lên. Người giữ cầu nhờ bạn trông cả chuyến sửa sau."
+          effects: { renown: 3 }
+          skills: { craft: 1 }
+          deeds: [service]
+    - id: second
+      label: "Để dành ván tốt đem bán"
+      outcomes:
+        - weight: 1
+          text: "Người giữ cầu cho xe qua nhẹ từng chiếc. Hai tấm ván tốt bán được ở chợ."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_soup_tally
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, famine]
+  title: "Que khía ở bếp cứu đói"
+  text: "Bếp cứu đói ở vùng sông Volga đếm người bằng vết khía trên một thanh gỗ. Đến lượt bạn, đáy nồi đã lộ ra."
+  when: 'year >= 1891 && year <= 1892 && age >= 15 && age <= 68 && polity == "russian_empire"'
+  weight: 13
+  once: true
+  choices:
+    - id: first
+      label: "Nhường phần cho người chưa ăn"
+      outcomes:
+        - weight: 1
+          text: "Người đứng bếp múc vét cho người sau rồi giữ cho bạn một chỗ gần lửa."
+          effects: { relations: 4 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đưa thêm thẻ của nhà khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang được hai bát về. Người phát thẻ đánh dấu hai lượt vào cùng một nhà."
+          effects: { health: 4, heat: 2 }
+          skills: { deception: 1 }
+
+- id: hist_ru_seed_sack
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, famine]
+  title: "Bao hạt để qua đông"
+  text: "Vụ mất mùa làm nhà bạn cạn bột. Sau vách vẫn còn bao hạt giống hai nhà gửi chung để dành cho vụ gieo sau."
+  when: 'year >= 1891 && year <= 1893 && age >= 18 && age <= 74 && polity == "russian_empire"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đem phần của nhà mình đổi lấy bột"
+      outcomes:
+        - weight: 1
+          text: "Bạn đổi vừa đủ bột cho mấy bữa rồi cất lại bao hạt. Phần của nhà bên vẫn còn nguyên."
+          effects: { health: 3, relations: 2 }
+          deeds: [trade]
+    - id: second
+      label: "Bán cả phần nhà bên gửi chung"
+      outcomes:
+        - weight: 1
+          text: "Tiền đủ mua thức ăn và củi. Đến vụ gieo, nhà bên sang tìm hạt thì bao đã trống."
+          effects: { wealth: 5, health: 2 }
+
+- id: hist_ru_relief_sledge
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, snow]
+  title: "Vệt bánh xe trong tuyết"
+  text: "Xe chở bột tới sau một đêm tuyết. Sau vệt bánh, con đường mới lộ ra thành hai dải nâu."
+  when: 'year >= 1891 && year <= 1892 && age >= 8 && age <= 16 && polity == "russian_empire"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mang về một phần bột còn ấm từ gian bếp chung."
+      effects: { health: 3 }
+
+- id: hist_ru_eastbound_pegs
+  status: draft
+  brief: russia/1850-1900
+  scene: [village, ledger]
+  title: "Hàng cọc về phía đông"
+  text: "Đội làm đường sắt xuyên Siberia trả công theo đoạn đã đo. Bên chân bạn có một cọc vừa bị nước cuốn xiêu."
+  when: 'year >= 1891 && year <= 1900 && age >= 17 && age <= 56 && polity == "russian_empire"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Dừng việc để đo lại"
+      outcomes:
+        - weight: 1
+          text: "Đội trưởng trả công muộn một buổi. Hôm đặt ray, họ giữ bạn bên tổ đo."
+          effects: { renown: 3 }
+          skills: { craft: 1 }
+          figures: [{ role: patron, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Để tổ sau dịch cọc"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận đủ tiền cuối buổi. Tổ sau phải tự đo lại khúc qua bãi bùn."
+          effects: { wealth: 5, heat: 1 }
+
+- id: hist_ru_platform_bundle
+  status: draft
+  brief: russia/1850-1900
+  scene: [city, fog]
+  title: "Gói đồ dưới mái ga"
+  text: "Ga tỉnh nhận chuyến tàu muộn. Một người khách nhờ bạn trông gói đồ trong lúc đi hỏi đường."
+  when: 'year >= 1870 && year <= 1900 && age >= 19 && age <= 70 && polity == "russian_empire"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đợi cạnh gói đồ"
+      outcomes:
+        - weight: 1
+          text: "Người khách quay lại, mời bạn uống trà ở quầy rồi mới lên tàu."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán chỗ ngồi của người gửi gói đồ"
+      outcomes:
+        - weight: 1
+          text: "Bạn chuyển gói đồ vào góc khô rồi nhận tiền. Người quay lại đành đứng sát cửa toa."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_rail_window
+  status: draft
+  brief: russia/1850-1900
+  scene: [village, spring]
+  title: "Cây bạch dương qua cửa tàu"
+  text: "Tàu chạy qua một khoảnh đầy bạch dương. Mảng trắng ngoài cửa kính thoắt hiện rồi đã khuất sau cột điện báo."
+  when: 'year >= 1864 && year <= 1900 && age >= 7 && age <= 17 && polity == "russian_empire"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn kê cằm lên tay và lần đầu nhìn thấy làng mình nhỏ dần ở phía sau."
+      effects: { happiness: 3 }
+
+- id: hist_ru_bread_ash
+  status: draft
+  brief: russia/1850-1900
+  scene: [village, hearth]
+  title: "Vệt tro dưới ổ bánh"
+  text: "Ổ bánh lúa mạch đen vừa lấy khỏi lò có một vệt tro hình bán nguyệt. Người trong nhà đặt nó lên chiếc khăn đã vá."
+  when: 'year >= 1850 && year <= 1900 && age >= 36 && age <= 95 && polity == "russian_empire"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn phủi mặt bánh, để dành phần vỏ giòn cho bữa tối."
+      effects: { happiness: 3 }
+
+- id: hist_ru_bast_sale
+  status: draft
+  brief: russia/1850-1900
+  scene: [market, market_stall]
+  title: "Đôi giày vỏ cây"
+  text: "Ở phiên chợ, một người thử đôi giày đan bằng vỏ cây của bạn. Mũi bên trái hơi chật."
+  when: 'year >= 1850 && year <= 1878 && age >= 16 && age <= 52 && polity == "russian_empire"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đan lại mũi giày tại chỗ"
+      outcomes:
+        - weight: 1
+          text: "Họ đi qua bãi chợ rồi quay lại mua thêm đôi khác cho người nhà."
+          effects: { wealth: 2 }
+          skills: { craft: 1 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nói đôi rộng làm bằng vỏ tốt hơn để nâng giá"
+      outcomes:
+        - weight: 1
+          text: "Họ trả thêm rồi đi ngay. Cả hai đôi đều đan từ cùng một bó vỏ cây."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+# 1900-1945
+
+- id: hist_ru_petition_copy
+  status: draft
+  brief: russia/1900-1945
+  scene: [city, desk]
+  title: "Bản chép ở gác xưởng"
+  text: "Sau các cuộc đình công, người trong xưởng soạn kiến nghị về giờ làm. Bản chép trước mặt bạn còn thiếu tên một tổ."
+  when: 'year >= 1905 && year <= 1906 && age >= 17 && age <= 54 && polity == "russian_empire"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Đến hỏi tổ ấy trước khi nộp"
+      outcomes:
+        - weight: 1
+          text: "Họ thêm tên rồi cử người cùng bạn đem bản kiến nghị đi."
+          effects: { relations: 4, renown: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ bản chép để đổi lấy ca tốt"
+      outcomes:
+        - weight: 1
+          text: "Người coi xưởng đổi ca cho bạn. Bản kiến nghị hôm ấy được nộp với ít chữ ký hơn."
+          effects: { wealth: 4, heat: 2 }
+
+- id: hist_ru_duma_column
+  status: draft
+  brief: russia/1900-1945
+  scene: [city, desk]
+  title: "Hai cột tin trên tờ báo"
+  text: "Một người bán báo gấp trang tin về viện đại biểu mới ở Nga. Cạnh tin họp là mẩu rao tìm thợ."
+  when: 'year >= 1906 && year <= 1914 && age >= 13 && age <= 25 && polity == "russian_empire"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc nốt dòng tin rồi mới gấp góc có mẩu rao."
+      effects: { knowledge: 3 }
+      deeds: [study]
+
+- id: hist_ru_bread_queue
+  status: draft
+  brief: russia/1900-1945
+  scene: [city, snow]
+  title: "Chỗ đứng trước lò bánh"
+  text: "Hàng người mua bánh ở Petrograd kéo qua góc phố. Người đứng trước nhờ bạn giữ chỗ để chạy về lấy khăn."
+  when: 'year >= 1917 && year <= 1917 && age >= 16 && age <= 73 && polity == "revolution"'
+  weight: 14
+  once: true
+  choices:
+    - id: first
+      label: "Giữ chỗ đến khi họ quay lại"
+      outcomes:
+        - weight: 1
+          text: "Hai người vào được khi lò vừa đưa mẻ mới ra. Họ bẻ cho bạn phần rìa còn nóng."
+          effects: { health: 2, relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đổi chỗ ấy lấy một đồng"
+      outcomes:
+        - weight: 1
+          text: "Người đến sau trả tiền rồi đứng dựa vào bạn. Khi cửa mở, cả hai đều mua được bánh."
+          effects: { wealth: 4, heat: 2 }
+
+- id: hist_ru_news_stair
+  status: draft
+  brief: russia/1900-1945
+  scene: [city, night]
+  title: "Tờ tin dưới chân cầu thang"
+  text: "Người đi ngang đưa một tờ tin về chính quyền vừa đổi ở Petrograd. Dưới cầu thang, có người đọc lớn ngày in để cả nhà cùng nghe."
+  when: 'year >= 1917 && year <= 1918 && age >= 12 && age <= 17 && polity == "revolution"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ tờ giấy dưới ngọn đèn cho tới khi người đọc hết cột."
+      effects: { knowledge: 3 }
+
+- id: hist_ru_rail_delay
+  status: draft
+  brief: russia/1900-1945
+  scene: [city, fog]
+  title: "Ô hàng trên toa chậm"
+  text: "Đường tàu bị gián đoạn trong nội chiến. Ở ga, người coi kho hỏi bạn nhận chở gói thuốc hay hai kiện hàng trả công cao hơn."
+  when: 'year >= 1918 && year <= 1921 && age >= 18 && age <= 64 && polity == "revolution"'
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Nhận gói thuốc đến trạm xá"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến lúc người trực còn thức. Họ cho bạn ngồi nghỉ bên bếp."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bỏ gói thuốc đã nhận để chở hàng trả thêm"
+      outcomes:
+        - weight: 1
+          text: "Chủ hàng trả đủ tiền đêm trọ. Đến lúc người trực kho trông thấy, gói thuốc vẫn ở góc xe cũ."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_volga_roll
+  status: draft
+  sensitive: true
+  brief: russia/1900-1945
+  scene: [village, famine]
+  title: "Danh sách ở bếp cứu đói"
+  text: "Ở một làng ven sông Volga, người đứng bếp cứu đói nhờ bạn đọc tên. Một nhà ở xa chưa đến nhận phần."
+  when: 'year >= 1921 && year <= 1922 && age >= 15 && age <= 66 && polity in ["revolution","ussr"]'
+  weight: 13
+  once: true
+  choices:
+    - id: first
+      label: "Giữ phần cho nhà ở xa"
+      outcomes:
+        - weight: 1
+          text: "Họ đến sau cùng, bước chân còn lấm bùn. Bạn múc nốt phần đã để riêng."
+          effects: { relations: 4 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán phần chưa ai nhận"
+      outcomes:
+        - weight: 1
+          text: "Một khách trả bằng bột. Người coi bếp ghi tên nhà ấy vào dòng cần hỏi lại."
+          effects: { health: 3, wealth: 3, heat: 2 }
+
+- id: hist_ru_volga_crumb
+  status: draft
+  sensitive: true
+  brief: russia/1900-1945
+  scene: [village, famine]
+  title: "Vụn bánh trên tạp dề"
+  text: "Bếp cứu đói trao cho bạn một miếng bánh. Vụn bánh rơi xuống chiếc tạp dề hãy còn ướt."
+  when: 'year >= 1921 && year <= 1922 && age >= 7 && age <= 15 && polity in ["revolution","ussr"]'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn vuốt phẳng tạp dề và nhặt từng vụn bánh lên."
+      effects: { health: 3 }
+
+- id: hist_ru_stall_key
+  status: draft
+  brief: russia/1900-1945
+  scene: [market, market_stall]
+  title: "Chìa khóa quầy gỗ"
+  text: "Chợ có thêm nhiều quầy tư mới mở. Người thuê cùng nhờ bạn giữ chìa khóa trong lúc họ đi lấy hàng."
+  when: 'year >= 1922 && year <= 1928 && age >= 20 && age <= 62 && polity == "ussr"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Chờ họ về rồi dọn quầy"
+      outcomes:
+        - weight: 1
+          text: "Hai người xếp hàng xong trước giờ đông khách. Từ hôm đó, họ rủ bạn nhập một chuyến chung."
+          effects: { wealth: 2, relations: 3 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Cho người khác thuê chỗ trống một buổi"
+      outcomes:
+        - weight: 1
+          text: "Bạn thu tiền ngay trước cổng. Lúc chủ quầy về, khách thuê vừa gánh nốt hàng đi."
+          effects: { wealth: 5, heat: 1 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_evening_letters
+  status: draft
+  sensitive: true
+  brief: russia/1900-1945
+  scene: [city, desk]
+  title: "Chữ trên mặt bảng đen"
+  text: "Ở lớp học chữ buổi tối, người đến muộn đặt tấm bảng nhỏ cạnh bạn. Vết phấn cũ còn sót lại ở góc."
+  when: 'year >= 1922 && year <= 1940 && age >= 11 && age <= 17 && polity == "ussr"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn viết lại một chữ vừa học cho người ngồi cạnh nhìn rõ."
+      effects: { knowledge: 3 }
+      skills: { scholarship: 1 }
+      deeds: [study]
+
+- id: hist_ru_mill_bunks
+  status: draft
+  brief: russia/1900-1945
+  scene: [city, ledger]
+  title: "Giường tầng cạnh cửa"
+  text: "Nhà tập thể của xưởng mới thiếu chỗ. Bạn ghi tên cho hai người vừa đến, còn một người khác đưa tiền xin chỗ gần cửa."
+  when: 'year >= 1929 && year <= 1940 && age >= 17 && age <= 56 && polity == "ussr"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Chia giường theo lượt ghi tên"
+      outcomes:
+        - weight: 1
+          text: "Người đến trước dọn chỗ cho bạn đặt đồ. Cả phòng qua được đêm đầu mà vẫn mở được cửa."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền đổi thứ tự"
+      outcomes:
+        - weight: 1
+          text: "Người trả tiền có được chỗ gần cửa. Bạn mua được một tấm chăn dày hơn."
+          effects: { wealth: 5, heat: 2 }
+          deeds: [bribery]
+
+- id: hist_ru_factory_whistle
+  status: draft
+  brief: russia/1900-1945
+  scene: [city, winter]
+  title: "Tiếng còi gọi ca sớm"
+  text: "Còi ở xưởng mới vang qua dãy nhà tập thể khi ngoài trời còn tối. Một cửa sổ bật sáng rồi đến cửa sổ bên cạnh."
+  when: 'year >= 1933 && year <= 1940 && age >= 17 && age <= 32 && polity == "ussr"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn kéo kín cổ áo và theo vệt ánh sáng xuống sân."
+      effects: { knowledge: 2 }
+
+- id: hist_ru_siege_token
+  status: draft
+  sensitive: true
+  brief: russia/1900-1945
+  scene: [city, snow]
+  title: "Tem sũng nước"
+  text: "Trong những tháng Leningrad bị vây, người đứng cùng hàng đưa bạn xem một tấm tem bánh mì bị ướt. Chữ in ở mép đã nhòe."
+  when: 'year >= 1941 && year <= 1944 && age >= 17 && age <= 70 && polity == "ussr"'
+  weight: 14
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ đem tem ra quầy hỏi"
+      outcomes:
+        - weight: 1
+          text: "Người bán nhận ra phần dấu còn nguyên. Bạn đỡ họ mang bánh về qua sân lạnh."
+          effects: { relations: 4 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nói tem bị hỏng để mua lại bằng mẩu bánh"
+      outcomes:
+        - weight: 1
+          text: "Họ cầm mẩu bánh rời hàng. Đến lượt bạn, người bán vẫn nhận tấm tem và đưa cả phần bánh theo phiếu."
+          effects: { health: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_frozen_stair
+  status: draft
+  sensitive: true
+  brief: russia/1900-1945
+  scene: [city, snow]
+  title: "Dấu tay trên lan can"
+  text: "Cầu thang ở Leningrad lạnh đến mức tay bạn tê ngay khi chạm vào lan can. Từ chiếu nghỉ vọng lên tiếng kéo xô nước."
+  when: 'year >= 1941 && year <= 1944 && age >= 9 && age <= 17 && polity == "ussr"'
+  weight: 13
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ cửa cho người xách xô bước nốt qua bậc cuối."
+      effects: { health: -2, relations: 2 }
+
+- id: hist_ru_evacuation_crate
+  status: draft
+  brief: russia/1900-1945
+  scene: [city, ledger]
+  title: "Hòm đồ lên tàu"
+  text: "Xưởng chuyển máy móc về phía đông. Người giữ danh sách nhờ bạn kê hòm nào có dụng cụ cần mở trước."
+  when: 'year >= 1941 && year <= 1943 && age >= 18 && age <= 60 && polity == "ussr"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Ghi rõ từng hòm cho tổ nhận"
+      outcomes:
+        - weight: 1
+          text: "Đến ga sau, tổ nhận mở đúng hòm đầu tiên. Họ gọi bạn sang giúp lắp máy."
+          effects: { renown: 3 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: patron, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán suất chở còn trống"
+      outcomes:
+        - weight: 1
+          text: "Người gửi đưa tiền để chen thêm một kiện. Bạn có đủ tiền mua đồ ăn cho chặng dài."
+          effects: { wealth: 5, heat: 2 }
+
+- id: hist_ru_front_fold
+  status: draft
+  sensitive: true
+  brief: russia/1900-1945
+  scene: [city, hearth]
+  title: "Lá thư gấp ba góc"
+  text: "Một lá thư từ mặt trận về tới nhà, gấp thành hình tam giác. Nếp gấp ngoài cùng đã sờn vì chuyền tay."
+  when: 'year >= 1942 && year <= 1945 && age >= 8 && age <= 19 && polity == "ussr"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn vuốt tờ thư trên mặt bàn rồi đưa người trong nhà đọc trước."
+      effects: { happiness: 3 }
+
+# 1945-1975
+
+- id: hist_ru_return_room
+  status: draft
+  brief: russia/1945-1975
+  scene: [city, hearth]
+  title: "Móc áo cạnh bếp"
+  text: "Một người từ quân ngũ về thấy nhà tập thể đã xếp người khác vào phòng cũ. Họ nhờ bạn tìm chỗ treo áo qua đêm."
+  when: 'year >= 1945 && year <= 1951 && age >= 18 && age <= 66 && polity == "ussr"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Dọn một góc cạnh bếp"
+      outcomes:
+        - weight: 1
+          text: "Sáng ra, họ vá giúp bạn chiếc quai xách đã đứt. Chiếc áo của họ khô vừa kịp lúc đi hỏi phòng."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Tính giá một giường cho chỗ nằm cạnh cửa"
+      outcomes:
+        - weight: 1
+          text: "Họ chỉ biết không có giường sau khi đã trả tiền. Bạn để riêng khoản ấy mua thêm củi."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_brick_pile
+  status: draft
+  brief: russia/1945-1975
+  scene: [city, ledger]
+  title: "Hai chồng gạch từ nhà đổ"
+  text: "Đội sửa nhà phân gạch nhặt được theo từng chồng. Một xe chở đến thiếu mấy viên góc còn nguyên."
+  when: 'year >= 1945 && year <= 1953 && age >= 17 && age <= 58 && polity == "ussr"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Tách gạch nguyên cho khung cửa"
+      outcomes:
+        - weight: 1
+          text: "Người thợ lắp thử khung rồi giao bạn lo góc cửa bên kia."
+          effects: { renown: 3 }
+          skills: { craft: 1 }
+          figures: [{ role: patron, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ gạch nguyên để đổi lấy than"
+      outcomes:
+        - weight: 1
+          text: "Chủ xe than đồng ý đổi. Đội sửa nhà dùng gạch cũ cho góc cửa."
+          effects: { wealth: 5, heat: 1 }
+
+- id: hist_ru_patched_coat
+  status: draft
+  sensitive: true
+  brief: russia/1945-1975
+  scene: [city, hearth]
+  title: "Miếng vá ở khuỷu áo"
+  text: "Người nhà tháo chỉ từ một cái áo cũ để vá cái bạn mặc đi học. Đường vá mới qua đúng chỗ vải đã bạc."
+  when: 'year >= 1945 && year <= 1956 && age >= 7 && age <= 15 && polity == "ussr"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mặc thử rồi gập tay mấy lần. Tay áo lần này không còn cấn khuỷu."
+      effects: { happiness: 3 }
+      skills: { craft: 1 }
+
+- id: hist_ru_virgin_sacks
+  status: draft
+  brief: russia/1945-1975
+  scene: [village, ledger]
+  title: "Bao hạt lên chuyến xe"
+  text: "Đội mới đến vùng Altai chuẩn bị gieo trên đất khai hoang. Người giữ kho nhờ bạn ghi lại số bao ở đáy xe."
+  when: 'year >= 1954 && year <= 1962 && age >= 17 && age <= 30 && polity == "ussr"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Đếm lại cùng người lái"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm được bao mắc dưới tấm bạt. Đội gieo nhận đủ trước trời mưa."
+          effects: { relations: 3 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Dỡ bớt bao giống để chở kiện hàng lấy tiền"
+      outcomes:
+        - weight: 1
+          text: "Người gửi trả đủ tiền ở đầu kia. Đội gieo biết thiếu giống khi kéo tấm bạt khỏi xe."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_virgin_boots
+  status: draft
+  brief: russia/1945-1975
+  scene: [village, autumn]
+  title: "Bùn khô dưới đế ủng"
+  text: "Cuối ca ở vùng đất mới, cả dãy ủng đặt úp cạnh cửa. Bùn từ đế chiếc gần bạn rơi xuống từng mảng."
+  when: 'year >= 1955 && year <= 1960 && age >= 18 && age <= 35 && polity == "ussr"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn gõ đế đôi ủng của mình rồi xếp nó cạnh chỗ cửa ít gió."
+      effects: { knowledge: 2 }
+
+- id: hist_ru_released_address
+  status: draft
+  sensitive: true
+  brief: russia/1945-1975
+  scene: [city, desk]
+  title: "Địa chỉ chép lại lần nữa"
+  text: "Một người vừa trở về sau thời gian bị giam muốn gửi thư tìm người thân. Địa chỉ trong sổ đã đổi tên phố."
+  when: 'year >= 1954 && year <= 1965 && age >= 20 && age <= 76 && polity == "ussr"'
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Tìm tên phố mới cùng họ"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm thấy đúng số nhà. Một tuần sau, người ấy nhận được thư hồi âm."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nói bưu cục thu thêm phí tìm địa chỉ"
+      outcomes:
+        - weight: 1
+          text: "Thư được gửi đi theo giá thường. Khoản họ đưa thêm vẫn nằm trong túi bạn."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_copied_pages
+  status: draft
+  brief: russia/1945-1975
+  scene: [city, desk]
+  title: "Xấp giấy qua cửa hé"
+  text: "Một người ở cùng phố chép tay cuốn sách chưa được phép in. Họ nhờ bạn chuyển xấp giấy tới người mượn trước khi trời tối."
+  when: 'year >= 1963 && year <= 1975 && age >= 19 && age <= 66 && polity == "ussr"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đem trả theo lời hẹn"
+      outcomes:
+        - weight: 1
+          text: "Người nhận bọc lại xấp giấy. Hôm sau họ gửi bạn mượn phần đầu."
+          effects: { knowledge: 3, relations: 3 }
+          deeds: [study]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ lại một đêm để cho thuê đọc"
+      outcomes:
+        - weight: 1
+          text: "Bạn thu được tiền của hai người. Người nhận ban đầu phải đợi thêm một buổi."
+          effects: { wealth: 5, heat: 2 }
+
+- id: hist_ru_housing_key
+  status: draft
+  brief: russia/1945-1975
+  scene: [city, day]
+  title: "Chìa khóa cửa mới"
+  text: "Gia đình ở cùng hành lang được nhận căn hộ riêng. Bạn đã hứa cho họ mượn xe đẩy. Một khách khác hỏi giá thuê đúng hôm họ dọn."
+  when: 'year >= 1958 && year <= 1975 && age >= 20 && age <= 69 && polity == "ussr"'
+  weight: 10
+  once: true
+  choices:
+    - id: first
+      label: "Giúp chở đồ trước giờ hẹn"
+      outcomes:
+        - weight: 1
+          text: "Người nhà ấy đón bạn ở chân cầu thang. Chuyến cuối chỉ còn cái ấm và mấy chiếc cốc."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đòi tiền trước khi giao chiếc xe đã hứa cho mượn"
+      outcomes:
+        - weight: 1
+          text: "Gia đình trả thêm vì đã hẹn giờ chuyển đồ. Bạn giao xe cho khách thuê sau khi họ dọn xong."
+          effects: { wealth: 5 }
+
+- id: hist_ru_stair_echo
+  status: draft
+  sensitive: true
+  brief: russia/1945-1975
+  scene: [city, day]
+  title: "Tiếng chân ở nhà mới"
+  text: "Ở cầu thang khu nhà vừa xây, tiếng bước chân của bạn dội từ dưới lên. Từ tầng trên, một tiếng bước khác trả lời."
+  when: 'year >= 1959 && year <= 1975 && age >= 6 && age <= 14 && polity == "ussr"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đi chậm lại để nghe cho rõ đoạn âm vang ở chiếu nghỉ."
+      effects: { happiness: 3 }
+
+- id: hist_ru_kitchen_sill
+  status: draft
+  brief: russia/1945-1975
+  scene: [city, hearth]
+  title: "Bậu cửa gian bếp riêng"
+  text: "Bạn đặt một cốc trà lên bậu cửa gian bếp mới. Từ đó nhìn thấy khoảng sân mà cả dãy nhà cùng dùng."
+  when: 'year >= 1962 && year <= 1975 && age >= 40 && age <= 92 && polity == "ussr"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đợi nước nguội, nhìn người quen từ nhà cũ đi qua sân."
+      effects: { happiness: 3 }
+
+- id: hist_ru_sputnik_dial
+  status: draft
+  brief: russia/1945-1975
+  scene: [city, desk]
+  title: "Kim dò trên máy thu"
+  text: "Tin vệ tinh đầu tiên lên quỹ đạo tới lớp vô tuyến. Người hướng dẫn cho mượn máy để nghe bản phát lại tín hiệu."
+  when: 'year >= 1957 && year <= 1958 && age >= 13 && age <= 29 && polity == "ussr"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Chừa lượt cho người mới vào"
+      outcomes:
+        - weight: 1
+          text: "Người ấy xoay đúng nấc, rồi chỉ bạn cách nhận ra tiếng bíp giữa tiếng rè."
+          effects: { knowledge: 3 }
+          skills: { craft: 1 }
+          deeds: [study]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Lén mang máy mượn về thu tiền cho nghe"
+      outcomes:
+        - weight: 1
+          text: "Mấy người cùng phố góp tiền nghe thử. Buổi học sau, người hướng dẫn vẫn đang tìm chiếc máy."
+          effects: { wealth: 4 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_orbit_bell
+  status: draft
+  brief: russia/1945-1975
+  scene: [city, day]
+  title: "Giờ nghỉ nghe tin"
+  text: "Xưởng dừng tay lúc loa báo có người vừa bay quanh Trái Đất. Một người ở ca sau đến sớm, hỏi bạn bản tin vừa nói gì."
+  when: 'year >= 1961 && year <= 1961 && age >= 15 && age <= 70 && polity == "ussr"'
+  weight: 13
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn kể lại đoạn mình nghe rõ. Khi còi vào ca reo, ngoài hành lang vẫn còn người bàn chuyện chuyến bay."
+      effects: { happiness: 3, knowledge: 2 }
+
+- id: hist_ru_summer_vouchers
+  status: draft
+  brief: russia/1945-1975
+  scene: [city, desk]
+  title: "Hai tên trên một phiếu nghỉ"
+  text: "Công đoàn nhờ bạn đối chiếu danh sách đi nghỉ. Hai người cùng xưởng trùng tên, còn một suất cuối chưa cấp."
+  when: 'year >= 1950 && year <= 1975 && age >= 25 && age <= 71 && polity == "ussr"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Tìm người đến lượt trong sổ"
+      outcomes:
+        - weight: 1
+          text: "Người nhận suất cảm ơn bạn vì đã kiểm ngày đăng ký. Họ đem cho bạn tấm ảnh chụp chuyến đi."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đổi suất cho người chịu trả thêm"
+      outcomes:
+        - weight: 1
+          text: "Người có tiền tới lấy phiếu cuối ngày. Bạn giữ khoản họ gửi trong phong bì."
+          effects: { wealth: 5, heat: 2 }
+          deeds: [bribery]
+
+- id: hist_ru_garden_water
+  status: draft
+  brief: russia/1945-1975
+  scene: [village, summer]
+  title: "Xô nước qua hàng rào"
+  text: "Mảnh vườn nhỏ của bạn đã tưới xong. Bên kia hàng rào, người giữ vườn đang gạn nốt đáy xô cho luống dưa."
+  when: 'year >= 1955 && year <= 1975 && age >= 18 && age <= 68 && polity == "ussr"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đưa họ phần nước còn lại"
+      outcomes:
+        - weight: 1
+          text: "Đến kỳ hái dưa, họ để sang nhà bạn một quả còn dính cuống."
+          effects: { relations: 4, health: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán lại phần nước đã hứa để dành cho nhà bên"
+      outcomes:
+        - weight: 1
+          text: "Một nhà khác đổi cả bó rau lấy xô nước. Người bên kia hàng rào phải đợi đến lượt lấy nước sau."
+          effects: { health: 3, wealth: 2 }
+          deeds: [trade]
+
+- id: hist_ru_berry_jar
+  status: draft
+  brief: russia/1945-1975
+  scene: [village, hearth]
+  title: "Lọ quả đặt ngoài hiên"
+  text: "Lọ quả hái ở vườn mùa hè nguội dần trên thềm. Người trong nhà đưa bạn tờ giấy để ghi ngày lên nắp."
+  when: 'year >= 1957 && year <= 1975 && age >= 36 && age <= 93 && polity == "ussr"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đánh dấu lọ này để dành cho một ngày rét."
+      effects: { happiness: 3 }
+
+# 1975-2000
+
+- id: hist_ru_queue_paper
+  status: draft
+  brief: russia/1975-2000
+  scene: [city, ledger]
+  title: "Tờ giấy chuyền trong hàng"
+  text: "Cửa hàng chưa mở, nhưng đã có người chép tên theo thứ tự đến. Hàng xóm nhờ bạn giữ tờ giấy lúc họ chạy về lấy túi."
+  when: 'year >= 1975 && year <= 1987 && age >= 17 && age <= 72 && polity == "ussr"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Đọc lại tên cho mọi người nghe"
+      outcomes:
+        - weight: 1
+          text: "Tờ giấy qua tay mấy người rồi về lại chỗ bạn. Khi cửa mở, ai cũng nhớ mình đứng sau ai."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền để ghi thêm một tên ở đầu"
+      outcomes:
+        - weight: 1
+          text: "Người mới đến mua được phần hàng đầu tiên. Bạn cất khoản tiền nhỏ vào túi."
+          effects: { wealth: 5, heat: 2 }
+
+- id: hist_ru_repair_button
+  status: draft
+  sensitive: true
+  brief: russia/1975-2000
+  scene: [city, hearth]
+  title: "Chiếc cúc trong hộp thiếc"
+  text: "Người nhà đổ cả hộp cúc ra bàn để tìm chiếc vừa với áo khoác của bạn. Có một chiếc vẫn còn dính chỉ cũ."
+  when: 'year >= 1975 && year <= 1989 && age >= 8 && age <= 16 && polity == "ussr"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn luồn lại sợi chỉ. Chiếc áo cài được tới tận cổ khi ra phố."
+      effects: { happiness: 3 }
+      skills: { craft: 1 }
+
+- id: hist_ru_spare_switch
+  status: draft
+  brief: russia/1975-2000
+  scene: [city, desk]
+  title: "Công tắc nằm dưới gầm bàn"
+  text: "Một khách đem bàn là hỏng tới xưởng sửa. Dưới bàn của bạn có một công tắc tháo từ máy cũ, vừa với chỗ bị hỏng."
+  when: 'year >= 1977 && year <= 1990 && age >= 16 && age <= 56 && polity == "ussr"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Thay công tắc rồi thử cùng khách"
+      outcomes:
+        - weight: 1
+          text: "Bàn là nóng lại. Khách dặn người nhà lần sau cứ mang đồ tới bàn bạn."
+          effects: { wealth: 2 }
+          skills: { craft: 1 }
+          figures: [{ role: patron, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bảo khách hết đồ thay rồi bán công tắc riêng"
+      outcomes:
+        - weight: 1
+          text: "Khách mang bàn là về đợi hàng. Bạn bán được chiếc công tắc vừa khít cho người đến sau."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_fallout_notice
+  status: draft
+  sensitive: true
+  brief: russia/1975-2000
+  scene: [village, market_stall]
+  title: "Tờ báo ở quầy sữa"
+  text: "Sau vụ Chernobyl, người của trạm y tế ở vùng Bryansk báo một số làng phải đưa sữa đi kiểm tra. Khách đến quầy của bạn vẫn hỏi mua mẻ sáng."
+  when: 'year >= 1986 && year <= 1990 && age >= 19 && age <= 63 && polity == "ussr"'
+  weight: 13
+  once: true
+  choices:
+    - id: first
+      label: "Để riêng mẻ sữa chờ kiểm tra"
+      outcomes:
+        - weight: 1
+          text: "Khách quay lại khi người bán có kết quả. Họ đưa bạn thêm một chai sạch để đựng phần được bán."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Lấy cớ thiếu hàng để nâng giá mẻ đã kiểm"
+      outcomes:
+        - weight: 1
+          text: "Khách trả thêm vì tưởng quầy sắp hết sữa. Sau vách vẫn còn cả một sọt đã được kiểm."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_fallout_board
+  status: draft
+  sensitive: true
+  brief: russia/1975-2000
+  scene: [village, day]
+  title: "Tấm bảng ở lối vào rừng"
+  text: "Đầu lối vào rừng có bảng báo không hái nấm trong khu vực bị nhiễm xạ. Người dẫn đường đặt chiếc giỏ rỗng bên chân bảng."
+  when: 'year >= 1986 && year <= 1990 && age >= 9 && age <= 16 && polity == "ussr"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mang giỏ về theo lối cũ. Qua khúc ngoặt, tấm bảng vẫn còn nhìn thấy sau hàng cây."
+      effects: { knowledge: 3 }
+
+- id: hist_ru_letters_editor
+  status: draft
+  brief: russia/1975-2000
+  scene: [city, desk]
+  title: "Lá thư gửi tòa soạn"
+  text: "Tờ báo địa phương mời độc giả gửi chuyện khu phố. Người nhà bên nhờ bạn chép lại một đoạn nói về mái nhà bị dột."
+  when: 'year >= 1987 && year <= 1991 && age >= 19 && age <= 70 && polity == "ussr"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Gửi thư có chữ ký của hai nhà"
+      outcomes:
+        - weight: 1
+          text: "Tờ báo in lá thư. Người ở cuối phố đến hỏi hai nhà đã tìm được thợ chưa."
+          effects: { renown: 3, relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền sửa thư thành lời khen xưởng"
+      outcomes:
+        - weight: 1
+          text: "Tờ báo in lời khen. Nhà bên tìm mãi vẫn không thấy đoạn viết về mái dột."
+          effects: { wealth: 5 }
+          skills: { persuasion: 1 }
+
+- id: hist_ru_paper_crossword
+  status: draft
+  sensitive: true
+  brief: russia/1975-2000
+  scene: [city, desk]
+  title: "Mẩu báo dưới ô chữ"
+  text: "Ở bàn ăn có tờ báo vừa đọc xong. Khi bạn kéo phần ô chữ về phía mình, một mẩu tin đã cắt rơi ra từ nếp gấp."
+  when: 'year >= 1987 && year <= 1991 && age >= 11 && age <= 17 && polity == "ussr"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn kẹp mẩu tin lại đúng trang rồi mới dò hàng ngang đầu tiên."
+      effects: { knowledge: 3 }
+
+- id: hist_ru_coop_stove
+  status: draft
+  brief: russia/1975-2000
+  scene: [market, hearth]
+  title: "Bếp đầu tiên của quán"
+  text: "Nhóm mở quán ăn hợp tác mới mượn được một gian nhỏ. Một người quen hỏi thuê cả bếp đúng buổi nhóm định bán mẻ đầu."
+  when: 'year >= 1988 && year <= 1991 && age >= 18 && age <= 58 && polity == "ussr"'
+  weight: 11
+  once: true
+  choices:
+    - id: first
+      label: "Để cả nhóm bán thử một buổi"
+      outcomes:
+        - weight: 1
+          text: "Đến tối chỉ còn một đĩa. Nhóm ghi tên bạn vào ca bán hôm sau."
+          effects: { wealth: 2 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Tự cho thuê giờ bếp của cả nhóm"
+      outcomes:
+        - weight: 1
+          text: "Bạn cầm tiền trước khi nhóm tới. Mẻ đầu phải dời sang hôm sau."
+          effects: { wealth: 5 }
+
+- id: hist_ru_price_chalk
+  status: draft
+  brief: russia/1975-2000
+  scene: [market, market_stall]
+  title: "Chữ số mới trên bảng giá"
+  text: "Cửa hàng đổi giá sau khi giá cả được thả nổi. Một khách quen đến với số tiền vừa đủ theo bảng hôm qua."
+  when: 'year >= 1992 && year <= 1994 && age >= 17 && age <= 68 && polity == "russian_federation"'
+  weight: 13
+  once: true
+  choices:
+    - id: first
+      label: "Bán một phần vừa với số tiền họ có"
+      outcomes:
+        - weight: 1
+          text: "Khách đi về với phần vừa đủ cho bữa tối. Hôm sau họ mang lại cho bạn chiếc túi vải."
+          effects: { relations: 4, health: 1 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giấu bớt hàng để làm như quầy sắp hết"
+      outcomes:
+        - weight: 1
+          text: "Người đến sau mua ngay theo giá mới. Bạn đưa nốt số hàng giấu dưới quầy lên bán trước giờ đóng cửa."
+          effects: { wealth: 6 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_street_hanger
+  status: draft
+  sensitive: true
+  brief: russia/1975-2000
+  scene: [market, rain]
+  title: "Móc áo ngoài chợ"
+  text: "Người bán lẻ móc mấy chiếc áo dưới mái bạt. Trời mưa, chiếc ở đầu sào chao ra sát mép nước."
+  when: 'year >= 1992 && year <= 1997 && age >= 10 && age <= 17 && polity == "russian_federation"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đẩy móc lùi vào một chút để vai áo khỏi ướt."
+      effects: { relations: 2 }
+
+- id: hist_ru_wage_note
+  status: draft
+  brief: russia/1975-2000
+  scene: [city, ledger]
+  title: "Tờ hẹn trả lương"
+  text: "Xưởng trả một phần lương bằng hàng. Bạn được nhận một kiện đồ mà hai người cùng ca cũng đang tìm người mua."
+  when: 'year >= 1994 && year <= 1998 && age >= 21 && age <= 63 && polity == "russian_federation"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Gộp các kiện rồi tìm mối chung"
+      outcomes:
+        - weight: 1
+          text: "Cả ba bán được trong buổi chợ. Người cùng ca san tiền lẻ cho đủ từng phần."
+          effects: { wealth: 3, relations: 3 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giấu giá người mua đưa để mua rẻ hai phần"
+      outcomes:
+        - weight: 1
+          text: "Hai người cùng ca nhận tiền theo giá bạn nói. Người mua trả bạn nhiều hơn hẳn."
+          effects: { wealth: 6 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_bank_shutter
+  status: draft
+  brief: russia/1975-2000
+  scene: [city, ledger]
+  title: "Tờ hẹn trên cửa ngân hàng"
+  text: "Sau khi đồng rúp mất giá, ngân hàng dán giấy hẹn lên cửa. Một người xếp hàng cạnh bạn đang tìm chỗ đổi ít tiền mặt."
+  when: 'year >= 1998 && year <= 1999 && age >= 18 && age <= 78 && polity == "russian_federation"'
+  weight: 13
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ tới quầy có bảng giá"
+      outcomes:
+        - weight: 1
+          text: "Hai người đổi được số tiền cần cho hôm đó. Họ hẹn báo bạn nếu cửa ngân hàng mở lại."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Đổi trực tiếp với mức có lời"
+      outcomes:
+        - weight: 1
+          text: "Họ đồng ý vì cần tiền ngay. Bạn có thêm một khoản sau lần đổi."
+          effects: { wealth: 5, heat: 1 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_yard_lines
+  status: draft
+  sensitive: true
+  brief: russia/1975-2000
+  scene: [city, spring]
+  title: "Vạch phấn trước dãy nhà"
+  text: "Sân khu tập thể còn ướt sau mưa. Hai đứa nhỏ dùng nửa viên phấn còn lại vạch ô ở khoảng nền vừa ráo."
+  when: 'year >= 1975 && year <= 1990 && age >= 7 && age <= 14 && polity == "ussr"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ chỗ khô ở cuối sân cho đến khi ô cuối được vẽ xong."
+      effects: { happiness: 3 }
+
+- id: hist_ru_garden_swap
+  status: draft
+  brief: russia/1975-2000
+  scene: [village, market_stall]
+  title: "Khoai xếp cạnh bó thì là"
+  text: "Ở chợ nhỏ, nhà bên mang dư khoai từ mảnh vườn. Họ hỏi đổi lấy bó thì là bạn vừa cắt."
+  when: 'year >= 1989 && year <= 2000 && age >= 23 && age <= 76 && polity in ["ussr","russian_federation"]'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Chia phần đủ cho hai bữa"
+      outcomes:
+        - weight: 1
+          text: "Họ giúp bạn gom rổ lúc tan chợ. Tối ấy cả hai nhà đều có thêm thức ăn."
+          effects: { health: 3, relations: 3 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bớt khoai khi cân phần đổi rồi bán chỗ dư"
+      outcomes:
+        - weight: 1
+          text: "Nhà bên mang phần được chia về. Bạn bán chỗ khoai giữ lại trước khi chợ đóng."
+          effects: { wealth: 5, heat: 1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_ru_jar_cool
+  status: draft
+  brief: russia/1975-2000
+  scene: [village, hearth]
+  title: "Hũ dưa dưới bậc gỗ"
+  text: "Người nhà đặt mấy hũ dưa muối xuống bậc thấp nhất cho mát. Một nắp vừa khô sau khi lau."
+  when: 'year >= 1982 && year <= 2000 && age >= 40 && age <= 93 && polity in ["ussr","russian_federation"]'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ghi tháng lên nắp rồi đẩy hũ vào chỗ dễ lấy nhất."
+      effects: { happiness: 3 }
+
+- id: hist_ru_yard_chalk_dust
+  status: draft
+  sensitive: true
+  brief: russia/1975-2000
+  scene: [city, spring]
+  title: "Bụi phấn trên ngón tay"
+  text: "Sau giờ tan học, người trong sân chia đôi viên phấn. Nửa trong tay bạn để lại một vệt trắng trên ngón cái."
+  when: 'year >= 1975 && year <= 1996 && age >= 5 && age <= 10 && polity in ["ussr","russian_federation"]'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tô lại đường biên trước khi cả nhóm chạy qua sân."
+      effects: { happiness: 3 }
+
+- id: hist_ru_garden_pockets
+  status: draft
+  sensitive: true
+  brief: russia/1975-2000
+  scene: [village, autumn]
+  title: "Hai quả táo đầy túi áo"
+  text: "Người nhà nhờ bạn đem táo từ mảnh vườn sang cổng bên. Túi áo chỉ vừa hai quả, trong rổ còn một quả nhỏ."
+  when: 'year >= 1975 && year <= 2000 && age >= 7 && age <= 13 && polity in ["ussr","russian_federation"]'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cầm quả nhỏ trong tay để nó khỏi rơi qua chỗ bờ dốc."
+      effects: { relations: 3 }
+
+- id: hist_ru_mended_case
+  status: draft
+  sensitive: true
+  brief: russia/1975-2000
+  scene: [city, hearth]
+  title: "Hộp bút đóng được trở lại"
+  text: "Hộp bút không khép vì một chiếc đinh nhô lên. Người nhà đặt hộp lên miếng gỗ để khỏi xước bàn."
+  when: 'year >= 1976 && year <= 1997 && age >= 8 && age <= 14 && polity in ["ussr","russian_federation"]'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ hộp yên trong lúc họ gõ đinh xuống."
+      effects: { knowledge: 2 }
+      skills: { craft: 1 }
+
+# 2000-2025
+
+- id: hist_ru_courtyard_contract
+  status: draft
+  brief: russia/2000-2025
+  scene: [city, ledger]
+  title: "Tấm bạt bên công trường"
+  text: "Nhà mới xây sát sân cũ. Tổ thợ nhờ bạn tìm chỗ đặt tấm bạt cho khỏi vướng lối xe đẩy của các nhà bên."
+  when: 'year >= 2001 && year <= 2008 && age >= 19 && age <= 61 && polity == "russian_federation"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Dời tấm bạt sang phía hàng rào"
+      outcomes:
+        - weight: 1
+          text: "Có thêm chỗ qua sân. Người trông việc gọi bạn sang nhận phần sửa nền ở đầu dãy."
+          effects: { renown: 3 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: patron, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Cho thuê chỗ đặt đồ có mái"
+      outcomes:
+        - weight: 1
+          text: "Tổ thợ trả theo tuần. Xe đẩy của nhà bên phải vòng ra ngoài sân thêm mấy hôm."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_new_till
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [market, market_stall]
+  title: "Cuộn giấy sau quầy tính tiền"
+  text: "Cửa hàng mới vừa thay cuộn giấy ở máy tính tiền. Tờ đầu chạy dài hơn cả bàn tay bạn."
+  when: 'year >= 2002 && year <= 2008 && age >= 10 && age <= 16 && polity == "russian_federation"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn vuốt lại tờ giấy để xem món nào chiếm nhiều tiền nhất."
+      effects: { knowledge: 2 }
+
+- id: hist_ru_half_shift
+  status: draft
+  brief: russia/2000-2025
+  scene: [city, desk]
+  title: "Nửa ca trên bảng"
+  text: "Xưởng bớt ca vì ít đơn hàng. Người giữ việc hỏi bạn có nhận trọn ca còn lại, vốn đã xếp cho hai người, hay không."
+  when: 'year >= 2008 && year <= 2010 && age >= 18 && age <= 64 && polity == "russian_federation"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Giữ cách chia ca cho hai người"
+      outcomes:
+        - weight: 1
+          text: "Cả hai vẫn có việc tuần này. Người cùng tổ giới thiệu thêm cho bạn một khách sửa đồ."
+          effects: { wealth: 2, relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận hết ca để đủ tiền nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn được trả đủ buổi. Người cùng tổ phải chờ xem tuần sau còn ca nào."
+          effects: { wealth: 6, heat: 1 }
+
+- id: hist_ru_smoke_delivery
+  status: draft
+  brief: russia/2000-2025
+  scene: [city, fog]
+  title: "Cửa sổ đóng giữa trưa"
+  text: "Khói cháy rừng phủ qua Moskva. Nhà bên cần người mang thức ăn lên tầng cao, còn quầy hàng trả công giao một chuyến gần hơn."
+  when: 'year >= 2010 && year <= 2010 && age >= 18 && age <= 65 && polity == "russian_federation"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Mang thức ăn lên cho nhà bên"
+      outcomes:
+        - weight: 1
+          text: "Họ để sẵn nước ngoài cửa. Hôm sau có người thay bạn mang túi lên cầu thang."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ tiền đi chợ hộ rồi nhận chuyến giao có công"
+      outcomes:
+        - weight: 1
+          text: "Chủ quầy trả tiền ngay. Nhà bên đợi đồ ăn, còn tiền họ nhờ mua vẫn ở chỗ bạn."
+          effects: { wealth: 5, health: -1 }
+
+- id: hist_ru_smoke_hall
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, hearth]
+  title: "Vệt khói sau ô kính"
+  text: "Bên ngoài hành lang chung, khói che mất dãy nhà bên kia sân. Trong nhà, bạn vẫn nghe tiếng xe chạy dưới thấp."
+  when: 'year >= 2010 && year <= 2010 && age >= 10 && age <= 17 && polity == "russian_federation"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cất ghế khỏi bậu cửa rồi sang ngồi ở giữa phòng."
+      effects: { health: -2 }
+
+- id: hist_ru_fast_rail_bag
+  status: draft
+  brief: russia/2000-2025
+  scene: [city, day]
+  title: "Chiếc túi sau cửa kính"
+  text: "Một chuyến tàu nhanh vừa ghé ga. Người trên sân ga chạy theo mấy bước để kịp đưa chiếc túi nhỏ cho người nhà."
+  when: 'year >= 2010 && year <= 2025 && age >= 14 && age <= 35 && polity == "russian_federation"'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ cánh cửa hành lang qua sân ga cho họ chạy nốt đoạn cuối."
+      effects: { relations: 3 }
+
+- id: hist_ru_rail_connection
+  status: draft
+  brief: russia/2000-2025
+  scene: [city, desk]
+  title: "Chuyến nối sang sân bên"
+  text: "Khách đi tàu nhanh hỏi đường sang ga địa phương. Một người chở xe riêng nhờ bạn đưa khách tới quầy của họ."
+  when: 'year >= 2011 && year <= 2025 && age >= 22 && age <= 73 && polity == "russian_federation"'
+  weight: 3
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ lối qua sân ga địa phương"
+      outcomes:
+        - weight: 1
+          text: "Khách tới kịp chuyến nối. Họ quay lại vẫy bạn qua cửa kính."
+          effects: { relations: 3 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bảo lỡ chuyến nối để đưa khách sang xe riêng"
+      outcomes:
+        - weight: 1
+          text: "Khách thuê xe vì tưởng tàu đã chạy. Người lái chia tiền cho bạn lúc chuyến nối rời ga."
+          effects: { wealth: 5 }
+          skills: { persuasion: 1 }
+
+- id: hist_ru_repair_quote
+  status: draft
+  brief: russia/2000-2025
+  scene: [market, desk]
+  title: "Báo giá còn dấu gấp"
+  text: "Linh kiện nhập về đắt lên sau đợt đồng rúp mất giá. Người đem máy hỏng đến hỏi bạn giá sửa có còn như tuần trước không."
+  when: 'year >= 2014 && year <= 2018 && age >= 17 && age <= 59 && polity == "russian_federation"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Tìm linh kiện cũ còn dùng được"
+      outcomes:
+        - weight: 1
+          text: "Máy chạy lại với khoản vừa túi khách. Họ nhờ bạn giữ số để lần sau gọi."
+          effects: { wealth: 2 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: patron, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Tính tiền linh kiện mới khi dùng đồ cũ"
+      outcomes:
+        - weight: 1
+          text: "Máy vẫn chạy và khách trả đủ. Tờ biên nhận ghi đúng giá của đồ mới."
+          effects: { wealth: 6, heat: 2 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_ru_market_prices
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [market, ledger]
+  title: "Hai giá cạnh một hộp trà"
+  text: "Hộp trà cũ và hộp mới nhập nằm cạnh nhau trên quầy. Người bán đã thay bảng giá nhưng một tờ cũ còn rơi dưới chân kệ."
+  when: 'year >= 2015 && year <= 2017 && age >= 8 && age <= 17 && polity == "russian_federation"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhặt lên đặt cạnh tờ mới để người nhà tính lại số tiền mang theo."
+      effects: { knowledge: 2 }
+
+- id: hist_ru_school_upload
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, desk]
+  title: "Bài tập tới sau giờ"
+  text: "Lớp học chuyển sang học từ xa. Người ngồi cạnh bạn hồi còn đến trường nhắn rằng bài vừa làm xong nhưng gửi đi không được."
+  when: 'year >= 2020 && year <= 2021 && age >= 12 && age <= 17 && polity == "russian_federation"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Giúp họ gửi lại bài"
+      outcomes:
+        - weight: 1
+          text: "Bài tới nơi trước khi người dạy đóng sổ. Tuần sau, họ gửi bạn trang vở hôm bạn nghỉ."
+          effects: { knowledge: 3, relations: 3 }
+          deeds: [study]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán bản lời giải của mình"
+      outcomes:
+        - weight: 1
+          text: "Họ trả tiền rồi dùng bản của bạn để nộp cho kịp. Hai bài có cùng một chỗ sửa ở cuối trang."
+          effects: { wealth: 4, heat: 2 }
+          deeds: [fraud]
+
+- id: hist_ru_closed_library
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, desk]
+  title: "Ngày hẹn phía trong cửa kính"
+  text: "Phòng đọc đang đóng cửa. Tờ giấy dán bên trong chỉ cách gọi để hỏi về sách đã mượn."
+  when: 'year >= 2020 && year <= 2021 && age >= 25 && age <= 83 && polity == "russian_federation"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc số điện thoại cho người đến sau, rồi cả hai cất sách vào túi mang về."
+      effects: { knowledge: 2, relations: 2 }
+
+- id: hist_ru_stair_groceries
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, hearth]
+  title: "Túi đồ đặt cạnh cánh cửa"
+  text: "Một người ở cùng tầng đang ở nhà vì dịch. Họ nhờ bạn để túi thức ăn ngoài cửa và gõ hai tiếng."
+  when: 'year >= 2020 && year <= 2021 && age >= 19 && age <= 68 && polity == "russian_federation"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Mua giúp đúng món họ ghi"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe tiếng kéo túi vào sau khi quay đi. Tối ấy họ nhắn đã đủ đồ nấu súp."
+          effects: { relations: 4 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nói giá thức ăn cao hơn rồi giữ phần chênh"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận đủ đồ trước bữa trưa. Bạn cất khoản chênh trước khi gõ cửa."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_order_return
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, desk]
+  title: "Đơn hàng trả ngược lại"
+  text: "Nhà cung cấp ở nước ngoài báo không giao được hàng. Một khách đã trả trước gọi hỏi bạn có tìm được đồ thay thế trong nước không."
+  when: 'year >= 2022 && year <= 2025 && age >= 18 && age <= 66 && polity == "russian_federation"'
+  weight: 5
+  once: true
+  choices:
+    - id: first
+      label: "Báo lại giá thật rồi hỏi khách"
+      outcomes:
+        - weight: 1
+          text: "Họ chọn món sẵn có. Bạn giữ được đơn và nhận thêm một khách do họ giới thiệu."
+          effects: { wealth: 2 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+          figures: [{ role: patron, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Báo phí đổi hàng cao hơn thực tế"
+      outcomes:
+        - weight: 1
+          text: "Khách chấp nhận để khỏi chờ thêm. Bạn giữ lại phần chênh."
+          effects: { wealth: 6, heat: 2 }
+          deeds: [fraud]
+
+- id: hist_ru_transfer_slip
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, ledger]
+  title: "Tờ biên nhận chưa có dấu"
+  text: "Tại quầy, một gia đình hỏi về khoản tiền gửi ra nước ngoài bị trả lại. Nhân viên đánh dấu ngày họ có thể hỏi lần nữa."
+  when: 'year >= 2022 && year <= 2025 && age >= 21 && age <= 83 && polity == "russian_federation"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn để họ mượn bút ghi giờ, rồi nhắc nhìn ô ngày ở dòng dưới."
+      effects: { relations: 3 }
+
+- id: hist_ru_replacement_seam
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, hearth]
+  title: "Đường may sát nếp cũ"
+  text: "Chiếc khóa loại quen thuộc không còn ở quầy. Người nhà chọn một chiếc vừa tay hơn rồi tháo lớp lót để thay."
+  when: 'year >= 2022 && year <= 2025 && age >= 9 && age <= 16 && polity == "russian_federation"'
+  weight: 5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ vải phẳng cho đến khi đường chỉ mới chạy qua nếp cũ."
+      effects: { knowledge: 2 }
+      skills: { craft: 1 }
+
+- id: hist_ru_inside_carriage
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, day]
+  title: "Cửa kính sau hàng ghế"
+  text: "Trên tàu ngoại ô, người nhà chỉ bạn một ô kính có thể nhìn thấy ga kế trước khi tàu dừng."
+  when: 'year >= 2000 && year <= 2025 && age >= 5 && age <= 10 && polity == "russian_federation"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ chỗ bên cửa sổ để báo đúng lúc biển nhà ga hiện ra."
+      effects: { knowledge: 2 }
+
+- id: hist_ru_library_light
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, desk]
+  title: "Ô sáng trên sàn phòng đọc"
+  text: "Trong phòng đọc, nắng qua cửa kính tới sát chân ghế. Người nhà ngồi lật sách, bạn tìm một quyển ở ngăn dưới."
+  when: 'year >= 2000 && year <= 2024 && age >= 7 && age <= 13 && polity == "russian_federation"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đặt quyển vừa lấy lên bàn trước khi chiếc ghế cạnh cửa có người ngồi."
+      effects: { happiness: 3 }
+      deeds: [study]
+
+- id: hist_ru_coat_lining
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, hearth]
+  title: "Túi giấu dưới lớp lót"
+  text: "Lớp lót áo khoác rách ngay mép túi. Người nhà cho bạn xem chỗ vụn giấy lọt xuống tận gấu áo."
+  when: 'year >= 2002 && year <= 2025 && age >= 8 && age <= 14 && polity == "russian_federation"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lôi được tờ cuối cùng ra trước khi họ khâu kín mép vải."
+      effects: { knowledge: 2 }
+      skills: { craft: 1 }
+
+# 2025-2075
+
+- id: hist_ru_lower_berth
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, night]
+  title: "Chỗ nằm gần sàn toa"
+  text: "Trong toa giường nằm, một người đi xa hỏi đổi chỗ dưới với bạn vì leo thang khó. Họ còn giữ túi đồ trên đầu gối."
+  when: 'year >= 2025 && year <= 2075 && age >= 18 && age <= 66 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Đổi chỗ rồi đưa túi lên giá"
+      outcomes:
+        - weight: 1
+          text: "Bạn nằm nghe tiếng tàu từ giường trên. Sáng ra, người ấy gọi bạn xuống uống trà."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nói đổi giường phải trả phí rồi giữ tiền"
+      outcomes:
+        - weight: 1
+          text: "Họ đưa bạn khoản tưởng là phí của nhà tàu. Bạn có đủ tiền ăn ở ga sau."
+          effects: { wealth: 5 }
+          skills: { commerce: 1 }
+
+- id: hist_ru_glass_cup
+  status: draft
+  sensitive: true
+  brief: russia/2025-2075
+  scene: [city, day]
+  title: "Ly trà trong vòng kim loại"
+  text: "Trên toa tàu, người phục vụ đưa bạn ly trà có chiếc vòng kim loại ôm quanh đáy. Cái quai vẫn mát dù hơi trà bốc lên."
+  when: 'year >= 2026 && year <= 2066 && age >= 8 && age <= 16 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ ly bằng quai, chờ qua đoạn tàu xóc mới uống."
+      effects: { happiness: 3 }
+
+- id: hist_ru_platform_cloth
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, snow]
+  title: "Chiếc khăn mắc ở thanh vịn"
+  text: "Tàu dừng vài phút. Trên thanh vịn ngoài sân ga có chiếc khăn vừa tuột khỏi túi của người xuống trước."
+  when: 'year >= 2031 && year <= 2075 && age >= 27 && age <= 82 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Mang khăn trả trước khi tàu đi"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận lại khăn rồi giúp bạn nhấc chiếc túi lên toa. Hai người kịp ngồi xuống trước lúc tàu chạy."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giữ chiếc khăn còn mới"
+      outcomes:
+        - weight: 1
+          text: "Cổ bạn đỡ lạnh khi xuống ga kế tiếp. Không ai lên toa hỏi chiếc khăn."
+          effects: { wealth: 4, happiness: 2 }
+          deeds: [theft]
+
+- id: hist_ru_seed_names
+  status: draft
+  brief: russia/2025-2075
+  scene: [village, market_stall]
+  title: "Tên giống trên gói hạt"
+  text: "Nhóm làm vườn đổi hạt đầu mùa. Hai gói cà chua có nhãn gần giống nhau, nhưng chỉ một gói là giống người đi chợ đang hỏi mua."
+  when: 'year >= 2025 && year <= 2060 && age >= 20 && age <= 71 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Cùng người gửi kiểm nhãn"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm ra giống đúng. Người giữ gói kia đổi cho bạn một nhúm hạt để trồng thử."
+          effects: { knowledge: 2, relations: 3 }
+          deeds: [trade]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Bán gói còn lại theo giá giống hiếm"
+      outcomes:
+        - weight: 1
+          text: "Khách trả đủ rồi đem hạt về. Bạn giữ tiền để mua đất ươm."
+          effects: { wealth: 6, heat: 2 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_ru_garden_first_pick
+  status: draft
+  sensitive: true
+  brief: russia/2025-2075
+  scene: [village, summer]
+  title: "Quả chín sát đất"
+  text: "Ở mảnh vườn nghỉ hè, người nhà chỉ cho bạn một quả đỏ trốn dưới tán lá. Mặt quả sát đất vẫn còn xanh."
+  when: 'year >= 2030 && year <= 2075 && age >= 7 && age <= 15 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhấc cành lên một chút, nhớ chỗ để hôm sau tìm lại."
+      effects: { knowledge: 2, happiness: 2 }
+
+- id: hist_ru_gate_spring
+  status: draft
+  brief: russia/2025-2075
+  scene: [village, spring]
+  title: "Cái then vừa tầm tay"
+  text: "Người coi vườn chung muốn dời then cổng cho nhà bên dễ mở. Chiếc then cũ còn nguyên lò xo."
+  when: 'year >= 2041 && year <= 2075 && age >= 34 && age <= 90 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Chỉnh lại then cũ cho vừa tầm"
+      outcomes:
+        - weight: 1
+          text: "Nhà bên kéo cổng thử một lượt rồi mời bạn sang uống trà sau buổi làm vườn."
+          effects: { relations: 4 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Tính giá then mới rồi lắp lại đồ cũ"
+      outcomes:
+        - weight: 1
+          text: "Cổng mở được như đã hẹn. Bạn giữ phần chênh giữa tiền công và giá then."
+          effects: { wealth: 6, heat: 2 }
+          deeds: [fraud]
+
+- id: hist_ru_banya_bench
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, hearth]
+  title: "Thanh gỗ ở cuối băng ghế"
+  text: "Nhà tắm hơi sắp mở cửa. Chủ nhà nhờ bạn kiểm tra băng ghế có đầu ván nhô lên sau khi thay gỗ."
+  when: 'year >= 2025 && year <= 2075 && age >= 22 && age <= 72 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Làm phẳng chỗ gỗ nhô"
+      outcomes:
+        - weight: 1
+          text: "Chủ nhà thử lại ghế rồi nhờ bạn xem luôn tay vịn lúc vắng khách."
+          effects: { wealth: 2 }
+          skills: { craft: 1 }
+          deeds: [service]
+          figures: [{ role: patron, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Chuyển ghế sang góc khuất và nhận đủ công"
+      outcomes:
+        - weight: 1
+          text: "Chủ nhà mở cửa đúng giờ. Đầu ván vẫn còn nhô ở góc ít người ngồi."
+          effects: { wealth: 5, heat: 2 }
+
+- id: hist_ru_banya_steam
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, hearth]
+  title: "Hơi nước ngoài khung cửa"
+  text: "Cửa nhà tắm hơi mở một lát. Hơi nước làm mờ phần kính ngoài cùng, nơi có ai vừa vẽ một vòng tròn bằng ngón tay."
+  when: 'year >= 2034 && year <= 2075 && age >= 23 && age <= 85 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đợi vòng tròn nhòe hết rồi mới đẩy cửa vào."
+      effects: { happiness: 3 }
+
+- id: hist_ru_festival_rope
+  status: draft
+  brief: russia/2025-2075
+  scene: [village, summer]
+  title: "Cuộn dây trước giờ hội"
+  text: "Ở hội Sabantuy tại Tatarstan, người phụ trách cần thêm tay căng dây quanh bãi trò chơi. Một quầy thiếu người và trả công nếu bạn sang ngay."
+  when: 'year >= 2025 && year <= 2055 && age >= 17 && age <= 61 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Căng dây cùng nhóm trước giờ mở bãi"
+      outcomes:
+        - weight: 1
+          text: "Mọi người đặt cọc cuối cùng khi khách vừa đến. Người cùng nhóm giữ cho bạn chỗ ngồi xem thi."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền dời dây để quầy lấn lối vào"
+      outcomes:
+        - weight: 1
+          text: "Chủ quầy trả thêm vì có chỗ bày hàng. Khách đến xem thi phải đi vòng qua quầy."
+          effects: { wealth: 5, heat: 1 }
+          skills: { commerce: 1 }
+          deeds: [bribery]
+
+- id: hist_ru_festival_prize
+  status: draft
+  sensitive: true
+  brief: russia/2025-2075
+  scene: [village, summer]
+  title: "Dải lụa buộc vào chiếc cốc"
+  text: "Một dải lụa màu buộc trên chiếc cốc giải thưởng ở hội Sabantuy. Gió thổi dải lụa quấn vào quai đúng lúc người thắng chạy tới."
+  when: 'year >= 2032 && year <= 2075 && age >= 8 && age <= 16 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn gỡ dải lụa ra cho người ấy có thể nhấc cốc bằng một tay."
+      effects: { happiness: 4 }
+
+- id: hist_ru_chess_clock
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, desk]
+  title: "Đồng hồ ở bàn cờ cuối"
+  text: "Giải cờ khu phố cần người xem lại một ván vừa hết giờ. Một người chơi quen muốn bạn công nhận kết quả trước khi xem đồng hồ."
+  when: 'year >= 2028 && year <= 2075 && age >= 18 && age <= 77 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Đặt lại bàn cờ và nghe cả hai bên"
+      outcomes:
+        - weight: 1
+          text: "Hai người chơi đồng ý cách xử lý. Họ nhờ bạn giữ giờ cho ván tiếp theo."
+          effects: { renown: 3 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền để ghi kết quả có lợi cho người quen"
+      outcomes:
+        - weight: 1
+          text: "Bảng điểm có tên họ ở hàng trên. Bạn nhận khoản đã hẹn sau khi dọn bàn."
+          effects: { wealth: 5, heat: 2 }
+          deeds: [bribery]
+
+- id: hist_ru_chess_knight
+  status: draft
+  sensitive: true
+  brief: russia/2025-2075
+  scene: [city, desk]
+  title: "Quân mã nằm nghiêng"
+  text: "Ở bàn tập cờ, người ngồi cùng làm rơi một quân mã. Nó lăn qua ô trắng rồi dừng sát tay bạn."
+  when: 'year >= 2038 && year <= 2075 && age >= 9 && age <= 17 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn dựng lại quân cờ và để họ đi nốt lượt đang nghĩ."
+      effects: { knowledge: 3 }
+      deeds: [study]
+
+- id: hist_ru_rehearsal_hall
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, day]
+  title: "Tấm bảng đặt trước phòng tập"
+  text: "Nhà văn hóa có một buổi trống. Hai nhóm đến xin cùng giờ, một nhóm đã ghi tên còn nhóm kia đem tiền thuê cả phòng."
+  when: 'year >= 2025 && year <= 2069 && age >= 19 && age <= 65 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Giữ lượt đã ghi và tìm thêm giờ trống"
+      outcomes:
+        - weight: 1
+          text: "Hai nhóm có buổi tập riêng. Một nhóm chừa cho bạn một ghế khi diễn thử."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Nhận tiền thuê cả phòng"
+      outcomes:
+        - weight: 1
+          text: "Nhóm thuê trả đủ cho buổi tập. Nhóm ghi tên trước tự tìm chỗ khác."
+          effects: { wealth: 5, heat: 2 }
+
+- id: hist_ru_logbook_keys
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, ledger]
+  title: "Hai chìa khóa trong hộp tầng trệt"
+  text: "Nhà chung cư thay ổ khóa kho dưới tầng trệt. Bạn giữ chìa dự phòng, có người trong nhà đề nghị trả tiền để làm thêm bản riêng."
+  when: 'year >= 2030 && year <= 2075 && age >= 20 && age <= 75 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Ghi người mượn vào sổ chung"
+      outcomes:
+        - weight: 1
+          text: "Cả dãy tìm được chìa khi cần mở kho. Người quản lý rủ bạn cùng trông buổi chuyển đồ."
+          effects: { relations: 4 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: second
+      label: "Giao bản riêng có trả công"
+      outcomes:
+        - weight: 1
+          text: "Người mua trả trước và lấy chìa cuối ngày. Tuần sau, có người hỏi ai đã mở cửa kho."
+          effects: { wealth: 5, heat: 2 }
+
+- id: hist_ru_yard_sparrow
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, winter]
+  title: "Dấu chân sẻ trên chiếu nghỉ"
+  text: "Tuyết theo một đôi giày vào chiếu nghỉ. Sáng ra, lớp tuyết mỏng có mấy vết chân sẻ cạnh cửa sổ hé."
+  when: 'year >= 2025 && year <= 2075 && age >= 44 && age <= 96 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mở rộng cửa một chút, đợi con sẻ bay ra rồi mới quét nền."
+      effects: { happiness: 3 }
+
+- id: hist_ru_train_pillow
+  status: draft
+  sensitive: true
+  brief: russia/2025-2075
+  scene: [city, night]
+  title: "Gối đặt sát thành toa"
+  text: "Người nhà xếp gối ở phía trong giường để bạn nhìn ra cửa kính. Ngoài ga, đèn sân kéo thành một hàng dài."
+  when: 'year >= 2025 && year <= 2075 && age >= 5 && age <= 10 && polity == "russian_federation"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đếm đèn tới khi toa tàu qua hết mái che."
+      effects: { happiness: 3 }
+
+- id: hist_ru_courtyard_pegs
+  status: draft
+  sensitive: true
+  brief: russia/2025-2075
+  scene: [city, day]
+  title: "Chiếc kẹp rơi vào sân"
+  text: "Một chiếc kẹp áo rơi từ dây phơi tầng dưới xuống sân chung. Người nhà đưa bạn giỏ nhỏ để đem kẹp về đúng cửa."
+  when: 'year >= 2025 && year <= 2075 && age >= 7 && age <= 13 && polity == "russian_federation"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhặt thêm chiếc kẹp còn mắc dưới gốc cây. Người nhận chia cho bạn một nửa chiếc bánh vừa cắt."
+      effects: { relations: 3 }
+      deeds: [service]
+
+- id: hist_ru_small_chess_board
+  status: draft
+  sensitive: true
+  brief: russia/2025-2075
+  scene: [city, desk]
+  title: "Ô đen ngay góc bàn"
+  text: "Nhà văn hóa bày bàn cờ cho người mới tập xếp quân. Bạn nhận ra một bàn đặt sai chiều."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 14 && polity == "russian_federation"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn xoay bàn lại rồi cùng người đối diện đếm đủ từng hàng quân."
+      effects: { knowledge: 3 }
+      deeds: [study]
+
+- id: hist_ru_courtyard_rain
+  status: draft
+  sensitive: true
+  brief: russia/2025-2075
+  scene: [city, rain]
+  title: "Nước mưa chảy qua sân"
+  text: "Dưới mái che ở cửa nhà tập thể, người nhà chỉ cho bạn dòng nước đang men theo mép sân."
+  when: 'year >= 2068 && year <= 2074 && age >= 1 && age <= 4 && polity == "russian_federation"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn thả một chiếc lá xuống. Nó xoay một vòng rồi trôi qua chân bậc cửa."
+      effects: { happiness: 2 }
+
+- id: hist_ru_train_cup
+  status: draft
+  sensitive: true
+  brief: russia/2025-2075
+  scene: [city, day]
+  title: "Tiếng thìa chạm thành cốc"
+  text: "Trên tàu, người nhà đặt cốc trà lên bàn gấp. Mỗi lần toa lắc, chiếc thìa lại chạm nhẹ vào thành cốc."
+  when: 'year >= 2068 && year <= 2074 && age >= 1 && age <= 4 && polity == "russian_federation"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn gõ ngón tay lên đầu gối theo tiếng thìa. Người nhà gõ cùng bạn."
+      effects: { happiness: 2 }
