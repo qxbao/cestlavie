@@ -92,7 +92,41 @@ roles:
             choices:
               - { id: "open_again", label: "Mở lại cổng và chờ người ấy", text: "Người ấy bước qua khi đêm đã xuống, run run, và bạn đón họ như đón người đầu tiên.", effects: { iman: 2 } }
               - { id: "wait_outside", label: "Ra ngồi cùng người ấy bên ngoài", text: "Hai người ngồi bên nhau trong bóng tối cho tới sáng. Sáng ra, người ấy đã đứng dậy được.", effects: { iman: 1, spirit: 1 } }
+      - id: slate_for_the_next_reader
+        name: Tấm bảng chuyền tay
+        ranks: [host, guide]
+        # Elapsed years since a mortal death in 1850 or later put this encounter after 1932.
+        when: "year >= 83"
+        steps:
+          # Source note: Rokeya Sakhawat Hossain died in 1932. Banglapedia, Hossain, Roquiah Sakhawat.
+          - id: share_the_slate
+            status: draft
+            sensitive: true
+            brief: india/1900-1945
+            scene: [day, desk]
+            title: Một tấm bảng dùng chung
+            text: Rokeya Sakhawat Hossain kể về ngôi trường nữ sinh bà mở ở Calcutta. Trên tấm bảng nhỏ, bà viết một chữ rồi mời bạn tìm người đọc cùng.
+            choices:
+              - { id: read_aloud, label: Đọc chữ để người gần đó nghe, text: Một người ở mép hiên đọc lại theo bạn. Bạn xê dịch tấm bảng để cả hai cùng nhìn rõ., effects: { iman: 1 }, next: hear_the_lesson }
+              - { id: turn_the_slate, label: Xoay bảng về phía người mới đến, text: Người mới đến tự đọc từng nét. Bạn đợi đến khi họ đọc xong mới nhận lại tấm bảng., effects: { spirit: 1 }, next: hear_the_lesson }
+          - id: hear_the_lesson
+            status: draft
+            sensitive: true
+            scene: [day, desk]
+            title: Tiếng đọc vọng lên
+            text: Từ dương gian vọng lên giọng ai đó đánh vần. Bạn lắng tai rồi xin xuống nghe câu kế tiếp.
+            crossing: reading_at_the_threshold
     crossings:
+      - id: reading_at_the_threshold
+        status: draft
+        sensitive: true
+        scene: [day, desk]
+        title: Đọc cùng nhau
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Dưới mái hiên, hai người ghé đầu vào một trang giấy, đọc từng chữ cho nhau nghe."
+        refused_text: Câu đọc vọng lại thêm một lần. Lối xuống dương gian đã khép, bạn chỉ còn nghe được mấy chữ cuối.
+        choices:
+          - { id: listen_together, label: Lắng nghe đến hết trang, text: Người đọc chậm nhắc lại một chữ. Người kia đợi rồi mới lật sang trang khác., effects: { iman: 1 } }
+          - { id: step_aside, label: Đứng sang bên nhường ánh sáng, text: Ánh sáng rọi tới mép trang. Một ngón tay dò tiếp đến chữ còn đọc dở., effects: { spirit: 1 } }
       - id: dawn_prayer
         status: reviewed
         sensitive: true

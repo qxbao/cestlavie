@@ -302,6 +302,9 @@ var (
 		"Phú Riềng", "Sài Gòn", "Bến Thành", "Tây Ninh", "Cao Đài", "gốm Chăm", "Khmer", "Linda", "Cách mạng Tháng Tám",
 		"Trường Giang", "Nam Kinh", "Thượng Hải", "Liêu Đông", "Bắc Kinh", "Sơn Đông", "Mãn Châu", "Thâm Quyến", "Tứ Xuyên",
 		"Delhi", "Bombay", "Bengal", "Amritsar", "Dandi", "Calcutta", "Bhilai", "Punjab", "Bhopal", "Kochi", "Tamil Nadu", "Mumbai", "Diwali",
+		"Rokeya Sakhawat Hossain", "Altaf Hussain Hali", "Sultan Jahan Begum", "Shah Jahan Begum", "Taj-ul-Masajid",
+		"Christina Rossetti", "George Müller", "Bristol", "Florence Nightingale", "Krym", "Dương Văn Hội", "Ấn Quang",
+		"Thái Hư", "Vũ Xương", "Ramakrishna", "Kali", "Dakshineswar",
 		"Altai", "Ấn Độ", "Bắc Ireland", "Belfast", "Bộ Ấn Độ", "Bryansk", "Caribe", "Chernobyl", "Hoàng gia Anh", "Ireland", "Leningrad", "Liên minh châu Âu",
 		"Liverpool", "London", "Moskva", "Petrograd", "Sabantuy", "Siberia", "Soho", "Suez", "Sydenham", "Tatarstan", "Thames", "Trái Đất", "Volga",
 		"Chicago", "Ellis", "Hawaii", "Hoa Kỳ", "Katrina", "Mặt Trăng", "New York", "Trung Quốc"}

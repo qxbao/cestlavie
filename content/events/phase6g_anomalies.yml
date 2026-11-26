@@ -1,0 +1,566 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Rare Life Anomalies. Memory includes the Imprint kept by refusing Meng Po's soup.
+
+- id: anomaly_seam_of_coat
+  status: draft
+  scene: [day, desk]
+  title: "Đường khâu trong gấu áo"
+  text: "Bạn nhớ một mũi chỉ xanh giấu trong gấu chiếc áo cũ chưa từng mặc."
+  when: "memory >= 12"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Lật mặt trong chiếc áo mua lại, bạn thấy đúng mũi chỉ xanh ấy. Đầu ngón tay còn nhớ người đã ngồi vá, dù bạn chẳng gọi được tên."
+      effects: { knowledge: 1 }
+
+- id: anomaly_return_letter
+  status: draft
+  scene: [night, desk]
+  title: "Lá thư thiếu địa chỉ"
+  text: "Cầm bút lên, bạn nhớ từng chữ của một lá thư chưa gửi ở kiếp trước."
+  when: "memory >= 12"
+  weight: 0.12
+  once: true
+  choices:
+    - id: engage
+      label: "Viết nốt lá thư"
+      outcomes:
+        - weight: 1
+          text: "Bạn viết tới câu cuối mới hiểu vì sao ngày ấy mình cứ lần lữa. Lần này bạn gấp thư lại, lòng nhẹ nhõm."
+          effects: { happiness: 1 }
+    - id: leave
+      label: "Cất giấy đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn gập mảnh giấy trắng lại. Mép giấy khép vào nhau nghe như tiếng cửa khép sau lưng."
+
+- id: anomaly_river_stairs
+  status: draft
+  scene: [day, fog]
+  title: "Bậc đá dưới nước"
+  text: "Đi qua bến lạ, bạn có cảm giác dưới mặt nước còn một bậc đá nữa."
+  when: "memory >= 12"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Mực nước vừa xuống, một bậc đá lộ ra đúng chỗ bạn đã nhớ. Gót chân bạn nhói lên như lần trượt ngã ở một kiếp khác."
+      effects: { knowledge: 1 }
+
+- id: anomaly_inkstone
+  status: draft
+  scene: [day, desk]
+  title: "Nghiên mực mẻ"
+  text: "Trong ký ức của bạn có chiếc nghiên mực với một vết mẻ hình lưỡi liềm."
+  when: "memory >= 12"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn thấy chiếc nghiên mực ấy trên một sạp đồ cũ. Chẳng còn dấu gì của người từng ngồi đối diện bạn, ngoài vết mẻ hình lưỡi liềm."
+      effects: { happiness: 1 }
+
+- id: anomaly_sleeping_courtyard
+  status: draft
+  scene: [night, rain]
+  title: "Sân nhà sau mưa"
+  text: "Trong giấc ngủ, bạn biết nước mưa sẽ đọng ở viên gạch nào trong một sân nhà chưa từng đến."
+  when: "memory >= 12"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Mưa dứt trong mơ. Bạn tránh viên gạch lún rồi mới nhận ra chân mình vừa bước theo lối về nhà của kiếp khác."
+      effects: { knowledge: 1 }
+
+- id: anomaly_second_window
+  status: draft
+  scene: [day, city]
+  title: "Cửa sổ thứ hai"
+  text: "Bạn ngẩng nhìn dãy nhà và nhớ bên ô cửa thứ hai từng có một chậu húng."
+  when: "memory >= 12"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Dãy nhà giờ kín cửa. Bạn vẫn thoáng ngửi thấy mùi lá húng dập, như thể vừa đưa tay qua song cửa ở kiếp trước."
+      effects: { happiness: 1 }
+
+- id: anomaly_cradle_knot
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Nút buộc trên võng"
+  text: "Bàn tay bạn bất giác thắt một nút khác hẳn nút đã học."
+  when: "memory >= 12"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhớ từng có người giao mình buộc võng cho em ngủ. Chiếc võng từ kiếp ấy đã mất, nhưng đầu ngón tay vẫn biết phải lần sợi nào."
+      effects: { knowledge: 1 }
+
+- id: anomaly_borrowed_cup
+  status: draft
+  scene: [day, market]
+  title: "Chén sứ sứt vành"
+  text: "Một chiếc chén sứ khiến bạn nhớ tới món nợ đã trả từ lâu lắm."
+  when: "memory >= 12"
+  weight: 0.12
+  once: true
+  choices:
+    - id: engage
+      label: "Mua chiếc chén"
+      outcomes:
+        - weight: 1
+          text: "Bạn múc nước uống thử. Đúng chỗ sứt ấy từng chạm vào môi bạn trong một bữa cơm ở kiếp khác."
+          effects: { happiness: 1 }
+    - id: leave
+      label: "Đặt xuống sạp"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt chén lại ngay ngắn. Người bán lau vệt ngón tay ở vành mà không hỏi gì."
+
+- id: anomaly_unlearned_script
+  status: draft
+  scene: [day, desk]
+  title: "Nét bút đi ngược"
+  text: "Tay bạn đưa nét đầu tiên theo cách chẳng ai từng dạy mình."
+  when: "memory >= 12"
+  weight: 0.12
+  once: true
+  choices:
+    - id: engage
+      label: "Viết thêm một dòng"
+      outcomes:
+        - weight: 1
+          text: "Được vài nét, bạn nhận ra đó là chữ ký của chính mình ở một kiếp đã xa."
+          effects: { knowledge: 1 }
+    - id: leave
+      label: "Thử lại theo lối quen"
+      outcomes:
+        - weight: 1
+          text: "Lần này tay bạn đi đúng nét đã học. Dòng trước còn đó, đậm hơn hẳn."
+
+- id: anomaly_hinge
+  status: draft
+  scene: [night, village]
+  title: "Bản lề lên tiếng"
+  text: "Tiếng cửa rít khiến bạn nhớ một căn phòng từng mở vào ban đêm."
+  when: "memory >= 12"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bản lề cất tiếng y như trong ký ức. Bạn bất giác nhấc cửa lên một chút để người ở phía trong khỏi thức giấc."
+      effects: { happiness: 1 }
+
+- id: anomaly_planting_line
+  status: draft
+  scene: [day, rain]
+  title: "Một hàng luống bỏ trống"
+  text: "Nhìn luống đất, bạn chừa một khoảng bằng gang tay mà chẳng rõ vì sao."
+  when: "memory >= 12"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Cúi xuống, bạn nhớ ở một kiếp khác đã chừa đúng chỗ ấy để làm lối đi. Cái bóng cúi bên luống kia phảng phất dáng của bạn."
+      effects: { knowledge: 1 }
+
+- id: anomaly_loaned_coat
+  status: draft
+  scene: [night, hearth]
+  title: "Chiếc áo còn hơi ấm"
+  text: "Bạn giật mình vì mùi vải hong bên bếp gợi lại một buổi chia tay rất cũ."
+  when: "memory >= 12"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Trong thoáng chốc, bạn nhớ cả sức nặng của chiếc áo đã cho người đi xa mượn. Kiếp này chẳng còn ai phải đợi áo ấy quay về."
+      effects: { happiness: 1 }
+
+- id: anomaly_spare_seat
+  status: draft
+  scene: [night, hearth]
+  title: "Chỗ trống gần bếp"
+  text: "Bạn suýt dọn thêm một chỗ ở cạnh bếp cho một người chưa từng sống cùng kiếp này."
+  when: "memory >= 12"
+  weight: 0.12
+  once: true
+  choices:
+    - id: engage
+      label: "Cứ dọn thêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn để chỗ ấy nguyên đến khi lửa tàn. Lần đầu tiên, bạn nhớ được tiếng cười của người mình đã đợi."
+          effects: { happiness: 1 }
+    - id: leave
+      label: "Ngồi vào chỗ trống"
+      outcomes:
+        - weight: 1
+          text: "Viên gạch dưới chân còn ấm. Bạn ngồi yên cho đến khi tìm lại được nhịp thở của mình."
+
+- id: anomaly_shared_count
+  status: draft
+  scene: [day, market]
+  title: "Cùng đếm đến ba"
+  text: "Giữa chợ, một người lạ ra hiệu đếm đúng kiểu chỉ hai người từng dùng với nhau."
+  when: "memory >= 10 && familiar >= 1"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giơ thêm ngón út theo thói quen cũ. Người kia bật cười trước cả khi kịp hỏi bạn là ai."
+      effects: { relations: 1 }
+
+- id: anomaly_familiar_stool
+  status: draft
+  scene: [day, market]
+  title: "Chiếc ghế kéo sẵn"
+  text: "Một người chưa quen kéo ghế cho bạn đúng góc bạn từng thích ngồi."
+  when: "memory >= 10 && familiar >= 1"
+  weight: 0.12
+  once: true
+  choices:
+    - id: engage
+      label: "Ngồi xuống"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể một chuyện chẳng rõ đã xảy ra ở kiếp nào. Người ấy nhớ phần kết còn rõ hơn bạn."
+          effects: { relations: 1 }
+    - id: leave
+      label: "Đứng uống hết chén"
+      outcomes:
+        - weight: 1
+          text: "Người ấy chẳng mời lần nữa. Khi bạn quay đi, cả hai cùng vỗ vào lưng ghế một nhịp."
+
+- id: anomaly_familiar_echo
+  status: draft
+  scene: [day, village]
+  title: "Câu vè có người đáp"
+  text: "Một người đi ngược chiều ngân nửa câu vè tưởng chừng đã thất truyền."
+  when: "memory >= 15 && familiar >= 1"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn buột miệng đáp nửa câu còn lại. Người ấy dừng bước, ngoái nhìn, rồi cười như vừa nhận ra bạn sau một quãng xa."
+      effects: { relations: 1 }
+
+- id: anomaly_familiar_thread
+  status: draft
+  scene: [night, rain]
+  title: "Đầu chỉ còn lại"
+  text: "Đợi mưa tạnh, một người lạ chìa ra cuộn chỉ cùng màu với sợi chỉ bạn nhớ mình đã giữ ở kiếp trước."
+  when: "memory >= 15 && familiar >= 1"
+  weight: 0.12
+  once: true
+  choices:
+    - id: engage
+      label: "Hỏi về cuộn chỉ"
+      outcomes:
+        - weight: 1
+          text: "Người ấy bảo cũng chẳng hiểu sao mình cứ mang theo. Hai người gỡ đoạn chỉ rối trong lúc chờ mưa."
+          effects: { relations: 1 }
+    - id: leave
+      label: "Nhường chỗ khô ráo"
+      outcomes:
+        - weight: 1
+          text: "Người ấy dịch vào hiên, đặt cuộn chỉ giữa hai người. Mưa lắng dần, câu hỏi cũng thôi thúc ít hơn."
+
+- id: anomaly_familiar_bad_debt
+  status: draft
+  scene: [day, desk]
+  title: "Món nợ không đòi"
+  text: "Một người trông lạ mặt xin bạn thôi chờ trả món nợ từ một kiếp bạn đã quên gần hết."
+  when: "memory >= 20 && familiar >= 1"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người ấy chẳng lấy gì làm bằng ngoài cách gọi bạn thuở trước. Nghe xong, bạn mới thấy món nợ mình mang lâu nay nhẹ đi một chút."
+      effects: { happiness: 1 }
+
+- id: anomaly_altar_breath
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Khói hương đứng lại"
+  text: "Trước bàn thờ, làn khói hương ngừng chao trong lúc bạn tìm lời khấn."
+  when: "memory >= 10 && faith == 'folk'"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Làn khói đứng yên đủ lâu để bạn nhớ ra một lời cảm ơn đã bỏ dở từ kiếp trước. Khi nói xong, bạn thấy nó tan vào đêm."
+      effects: { happiness: 1 }
+
+- id: anomaly_silent_monk
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Tiếng mõ sau cửa"
+  text: "Từ ngôi chùa đóng cửa, tiếng mõ cất lên đúng nhịp bạn từng nghe ở kiếp trước."
+  when: "memory >= 10 && faith == 'buddhist'"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe trọn ba tiếng mõ rồi khoảng sân lại lặng. Nỗi bồn chồn bám theo bạn từ sáng cũng lắng xuống."
+      effects: { happiness: 1 }
+
+- id: anomaly_quiet_prayer
+  status: draft
+  sensitive: true
+  scene: [night, altar, rain]
+  title: "Bàn tay đỡ mái nhà"
+  text: "Giữa lời cầu nguyện, bạn nghe thanh xà trên đầu gãy rắc. Một thiên thần đỡ lấy thanh xà và gọi bạn ra cửa. Bạn nhận ra giọng ấy từ một kiếp khác."
+  when: "memory >= 10 && faith == 'christian'"
+  weight: 0.12
+  once: true
+  choices:
+    - id: engage
+      label: "Chạy ra cửa"
+      outcomes:
+        - weight: 1
+          text: "Bạn vừa bước qua ngưỡng cửa thì mái nhà sập xuống. Dưới mưa, bạn nghe giọng ấy gọi mình thêm một lần nữa."
+          effects: { happiness: 1 }
+    - id: leave
+      label: "Đứng lặng vì sợ"
+      outcomes:
+        - weight: 1
+          text: "Thấy bạn đứng sững, thiên thần đỡ bạn qua ngưỡng cửa. Thanh xà rơi xuống đúng chỗ bạn vừa đứng."
+
+- id: anomaly_shade_at_noon
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Vệt bóng giữa trưa"
+  text: "Trên nền đất trống, một vệt bóng dài xuất hiện đúng lúc bạn chùn bước."
+  when: "memory >= 15 && faith == 'muslim'"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng trong vệt bóng vừa một hơi thở. Nó làm bạn nhớ người từng nhường bóng mát cho mình ở kiếp trước, rồi nắng lại phủ kín mặt đất."
+      effects: { happiness: 1 }
+
+- id: anomaly_drifting_petals
+  status: draft
+  sensitive: true
+  scene: [day, flood]
+  title: "Cánh hoa ngược dòng"
+  text: "Bạn thấy một cánh hoa đi ngược dòng về phía mình sau khi đọc lời khấn cũ."
+  when: "memory >= 15 && faith == 'hindu'"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cúi nhìn cánh hoa vượt qua vệt nước xoáy. Trong chốc lát, con sông trước mặt có mùi của bến nước ở kiếp trước."
+      effects: { knowledge: 1 }
+
+- id: anomaly_norse_hall_dream
+  status: draft
+  sensitive: true
+  scene: [night, snow, hearth]
+  title: "Ánh lửa bên kia tuyết"
+  text: "Trong mơ, bạn nhớ một sảnh gỗ có lửa cháy suốt đêm. Lần này, ai đó nhấc thanh chắn cửa mời bạn vào."
+  when: "memory >= 15 && age >= 18 && faith != 'other' && year >= 1900 && territory in ['uk','usa','russia']"
+  weight: 0.12
+  once: true
+  choices:
+    - id: engage
+      label: "Đón nhận lời mời"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe tên các vị thần Bắc Âu giữa tiếng củi nổ. Tỉnh dậy, bạn quyết định thờ phụng họ."
+          effects: { devotion: 1 }
+          faith: other
+          branch: asatru
+    - id: leave
+      label: "Khép cửa lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn khép cửa, để mùi nhựa thông còn vương trên tay. Khi tỉnh, bạn vẫn nhớ rõ con đường trở về."
+
+- id: anomaly_bell_and_boat
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Tiếng chuông trên đò"
+  text: "Bạn nhớ một lời kinh ở bờ bên kia trong lúc tiếng chuông từ xa vọng tới bến đò."
+  when: "memory >= 20 && faith == 'christian'"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Tiếng chuông và lời kinh đi qua bạn theo hai hướng khác nhau. Khi đò cập bến, cả hai đều đã dứt."
+      effects: { knowledge: 1 }
+
+- id: anomaly_winter_lotus
+  status: draft
+  sensitive: true
+  scene: [night, snow]
+  title: "Bông sen giữa tuyết"
+  text: "Trong mơ, bạn bắt gặp một bông sen trên nền tuyết ngoài sảnh gỗ."
+  when: "memory >= 20 && faith == 'other' && branch == 'asatru'"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bông sen gợi lại một lời nguyện ở kiếp trước. Khi mở mắt, bạn vẫn nghe gió rít bên vách, mà lòng yên như đang ngồi bên ao."
+      effects: { happiness: 1 }
+
+- id: anomaly_clay_lamp
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Hai ngọn đèn đất"
+  text: "Bạn định dập đèn thì thấy một ánh lửa khác hiện lên bên cạnh, y như trong ký ức."
+  when: "memory >= 20"
+  weight: 0.12
+  once: true
+  choices:
+    - id: engage
+      label: "Để hai ngọn cùng cháy"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe hai lối cầu nguyện khác nhau, lúc giọng này lắng xuống thì giọng kia vừa cất lên. Khi tàn bấc, cả hai ngọn đều tự tắt."
+          effects: { happiness: 1 }
+    - id: leave
+      label: "Mở cửa đón gió"
+      outcomes:
+        - weight: 1
+          text: "Ánh lửa lạ biến mất trước khi gió tới. Bạn chợt nhớ có người kiếp trước cũng đợi mình mở cửa."
+
+- id: anomaly_missing_bead
+  status: draft
+  sensitive: true
+  scene: [night, desk]
+  title: "Hạt rơi khỏi tràng"
+  text: "Bạn nhớ một tràng hạt chưa se xong, còn thiếu một hạt trơn nhẵn."
+  when: "memory >= 20"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một hạt tròn rơi xuống ngay trên bàn. Khi nhặt lên, bạn nhớ nốt lời hẹn từng định nhắc mình bằng nút thắt ở cuối tràng."
+      effects: { knowledge: 1 }
+
+- id: anomaly_knock_before_dawn
+  status: draft
+  sensitive: true
+  scene: [night, rain]
+  title: "Ba tiếng gõ trước rạng đông"
+  text: "Cơn mưa át hết tiếng ngoài ngõ, trừ ba tiếng gõ khẽ vừa đủ bạn nghe."
+  when: "devotion >= 60 && age >= 18"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn hé cửa, thấy một nhành cây đung đưa sát vách. Dưới bóng cành, bạn có cảm giác ai đó đã thức canh cho mình suốt đêm."
+      effects: { happiness: 1 }
+
+- id: anomaly_dry_footprint
+  status: draft
+  sensitive: true
+  scene: [day, rain]
+  title: "Dấu chân không ướt"
+  text: "Mưa đã phủ ướt sân, chỉ chừa một dấu chân khô trước bậc thềm."
+  when: "devotion >= 70"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn bước qua dấu chân ấy. Mưa dội mạnh thêm một lát rồi ngớt, còn vệt đất vừa khô thì đã hòa vào mặt sân."
+      effects: { happiness: 1 }
+
+- id: anomaly_last_oar
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Mái chèo thứ hai"
+  text: "Trong sương, bạn nghe tiếng mái chèo khua dù chiếc thuyền đã buộc vào bến."
+  when: "memory >= 20"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn thầm cảm ơn người đã đưa mình qua sông ở kiếp trước. Tiếng mái chèo dừng ngay giữa nhịp, và nước dưới bến lặng đi."
+      effects: { happiness: 1 }
+
+- id: anomaly_unburnt_match
+  status: draft
+  scene: [night, hearth]
+  title: "Que diêm cũ"
+  text: "Bạn nhận ra một vật từng cháy mất ở một thế giới đã qua."
+  when: "memory >= 20 && kalpa > 1"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Que diêm còn nguyên. Bạn gạch một vệt nhỏ lên bao diêm để nhớ rằng ở thế giới này, gian bếp vẫn đang yên ổn."
+      effects: { knowledge: 1 }
+
+- id: anomaly_place_for_tree
+  status: draft
+  scene: [day, village]
+  title: "Chỗ dành cho cây"
+  text: "Đi qua một bãi đất, bạn bất giác tránh bóng một cây lớn chỉ từng có ở thế giới trước."
+  when: "memory >= 20 && kalpa > 1"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn dừng lại dưới nắng. Cảm giác mát rượi qua đi, nhưng bạn vẫn nhớ rễ cây từng làm đội cả lối gạch ở đâu."
+      effects: { happiness: 1 }
+
+- id: anomaly_missed_stop
+  status: draft
+  scene: [day, city]
+  title: "Trạm dừng đã dời"
+  text: "Đến ngã rẽ, bạn cứ chờ tiếng còi gọi khách từ một tuyến đường chưa từng tồn tại ở đây."
+  when: "memory >= 20 && kalpa > 1 && year >= 1900"
+  weight: 0.12
+  once: true
+  choices:
+    - id: engage
+      label: "Chờ thêm"
+      outcomes:
+        - weight: 1
+          text: "Đường vẫn vắng. Bạn chợt nhớ mình từng xuống nhầm bến ở thế giới trước, rồi đi bộ về trong một cơn mưa."
+          effects: { knowledge: 1 }
+    - id: leave
+      label: "Đi sang lối kia"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi theo con đường trước mặt. Lần này, tiếng còi chỉ còn nghe được trong trí nhớ."
+
+- id: anomaly_donated_scarf
+  status: draft
+  scene: [day, market]
+  title: "Khăn vải gửi lại"
+  text: "Một người xin bạn giữ hộ chiếc khăn có hai đường vá chồng lên nhau."
+  when: "memory >= 15 && familiar >= 1"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Vừa cầm khăn, bạn nhận ra mình từng trả lại nó trong một kiếp khác. Lần ấy cũng chẳng ai giải thích vì sao cứ chuyền tay như vậy."
+      effects: { relations: 1 }
+
+- id: anomaly_unmarked_step
+  status: draft
+  scene: [day, clear]
+  title: "Bậc cửa mòn"
+  text: "Bạn đưa chân lên trước khi chạm tới bậc cửa, như đã đi qua hàng nghìn lần."
+  when: "memory >= 12"
+  weight: 0.12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bậc đá thấp hơn bạn tưởng. Lúc bước xuống, bạn nhớ ra căn nhà cũ từng sửa bậc này cho người đi lại khó khăn."
+      effects: { knowledge: 1 }

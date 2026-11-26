@@ -35,10 +35,14 @@ func rate(n, of int) float64 {
 	return float64(n) / float64(of)
 }
 
+func sampleAccountKin() []engine.Kin {
+	return []engine.Kin{{Soul: "other", Territory: "vietnam_south", Year: 1990, Living: 3}}
+}
+
 // CycleSimulate plays `souls` Souls that each have one other Soul on the account (a living lineage in
 // Vietnam), from birth to their first chosen Rebirth Gate, answering every card at random.
 func CycleSimulate(c *content.Bundle, souls int, seed uint64) (CycleReport, error) {
-	kin := []engine.Kin{{Soul: "other", Territory: "vietnam_south", Year: 1990, Living: 3}}
+	kin := sampleAccountKin()
 	res := make([]CycleReport, souls)
 	errs := make([]error, souls)
 	var wg sync.WaitGroup

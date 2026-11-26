@@ -1,0 +1,1163 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Small Realm decks and sourced narrative encounters. Briefs supply facts for the encounters.
+# Afterlife conditions see elapsed years. Historical encounters wait until the earliest
+# possible death year (1850, the start of the timeline) plus elapsed years is past the figure's death year.
+
+# barzakh
+- id: anomaly_water_line
+  status: draft
+  sensitive: true
+  scene: [night, rain]
+  title: "Vệt nước dưới vòm"
+  text: "Mưa dội sau vòm đá. Một vệt nước mảnh chạy dọc lối chờ rồi dừng trước chân bạn."
+  realms: [barzakh]
+  when: "soul.memory >= 10"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Vệt nước chạm gót chân, ấm như nước người nhà từng bưng ra rửa chân cho khách. Bạn đứng lại nghe hết trận mưa."
+      effects: { memory: 1 }
+
+- id: folded_mat
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Tấm chiếu gấp đôi"
+  text: "Bên lối chờ có tấm chiếu gấp đôi, một mặt còn in nếp của người vừa đứng dậy."
+  realms: [barzakh]
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Trải chiếu ra"
+      outcomes:
+        - weight: 1
+          text: "Bạn trải chiếu vừa đủ chỗ cho hai người. Người đứng bên cạnh ngồi xuống sau một lúc đắn đo."
+          effects: { spirit: 1 }
+    - id: leave
+      label: "Để nguyên nếp gấp"
+      outcomes:
+        - weight: 1
+          text: "Một người đến sau nhận ra tấm chiếu và đem theo. Họ gật đầu chào bạn qua làn sương."
+
+- id: anomaly_garden_scent
+  status: draft
+  sensitive: true
+  scene: [night, clear]
+  title: "Hương nhài qua khe"
+  text: "Bức tường tối chỉ vừa hở một đường bằng sợi tóc, đủ cho mùi nhài lọt qua."
+  realms: [barzakh]
+  when: "soul.memory >= 15"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn áp mũi vào khe đá. Mùi nhài gợi lại một hiên nhà bạn từng đợi mưa tạnh, dù phía sau bức tường chẳng có giọt mưa nào."
+      effects: { memory: 1 }
+
+- id: anomaly_no_sun_shadow
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Cái bóng đến muộn"
+  text: "Bạn tới đầu lối chờ rồi mới thấy bóng mình bước ra từ dưới chân."
+  realms: [barzakh]
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Đứng đợi cái bóng"
+      outcomes:
+        - weight: 1
+          text: "Cái bóng bắt kịp vừa lúc bạn nhớ ra quãng đời mình từng vội đến mức bỏ người đi bên lại phía sau."
+          effects: { memory: 1 }
+    - id: leave
+      label: "Đi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi thêm vài bước. Lúc nhìn xuống lần nữa, bóng đã theo kịp."
+
+- id: borrowed_silence
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Một chỗ để im lặng"
+  text: "Người bên cạnh rời hàng, để lại một khoảng trống vừa đủ cho hai người đứng lặng."
+  realms: [barzakh]
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhích sang bên để người vừa đến khỏi phải đứng một mình ngoài sương. Hai người cùng đợi cho đến khi lối trước thoáng ra."
+      effects: { spirit: 1 }
+
+- id: anomaly_unspent_greeting
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Câu chào chưa thốt"
+  text: "Một giọng quen gọi bạn bên kia vòm. Bạn nhớ đã có lần mình bước đi trước khi kịp đáp."
+  realms: [barzakh]
+  when: "soul.memory >= 15"
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Đáp lời"
+      outcomes:
+        - weight: 1
+          text: "Giọng kia khẽ đáp lại. Khi sương tan, bạn chẳng thấy mặt ai, song lần này câu chào đã có người nghe."
+          effects: { memory: 1 }
+    - id: leave
+      label: "Lắng nghe thêm"
+      outcomes:
+        - weight: 1
+          text: "Giọng ấy gọi lần thứ hai rồi im. Bạn đứng yên cho tới khi nghe rõ tiếng thở của mình."
+
+# Source note: Rokeya Sakhawat Hossain died in 1932. Banglapedia, Hossain, Roquiah Sakhawat.
+- id: wait_rokeya
+  status: draft
+  sensitive: true
+  brief: india/1900-1945
+  scene: [day, desk]
+  title: "Chỗ ngồi cho học trò"
+  text: "Rokeya Sakhawat Hossain ngồi cạnh những tấm bảng nhỏ trong hiên chờ. Bà kể về ngôi trường nữ sinh bà mở ở Calcutta."
+  realms: [barzakh]
+  when: "year >= 83"
+  weight: 0.35
+  once: true
+  choices:
+    - id: engage
+      label: "Đặt thêm một tấm bảng"
+      outcomes:
+        - weight: 1
+          text: "Bạn kê bảng cho người vừa đến. Câu chuyện về những buổi đầu của ngôi trường tiếp tục khi mọi người đã ngồi xuống."
+          effects: { spirit: 1 }
+    - id: leave
+      label: "Hỏi trường mở khi nào"
+      outcomes:
+        - weight: 1
+          text: "Bà nhắc đến những lớp ở Calcutta từ năm 1911. Bạn lần theo con số ấy trên mặt bảng."
+          effects: { memory: 1 }
+
+# Source note: Altaf Hussain Hali died in 1914. Ralph Russell, The Pursuit of Urdu Literature (1992).
+- id: wait_hali
+  status: draft
+  sensitive: true
+  brief: india/1900-1945
+  scene: [night, desk]
+  title: "Trang thơ để ngỏ"
+  text: "Altaf Hussain Hali dừng bút giữa một câu thơ. Bên tay ông là bài thơ dài viết bằng tiếng Urdu."
+  realms: [barzakh]
+  when: "year >= 65"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Altaf Hussain Hali nhường chỗ bên bàn để bạn đọc đoạn đầu bài thơ dài tiếng Urdu. Nửa trang sau còn trắng, đủ chỗ cho chữ của một người đến sau."
+      effects: { memory: 1 }
+
+# jannah
+- id: anomaly_garden_fold
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Mặt nước gấp nếp"
+  text: "Giữa vườn có một rãnh nước hẹp, mặt nước nhăn như tà áo trong gió."
+  realms: [jannah]
+  when: "soul.memory >= 15"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn bước qua rãnh nước mà thấy như đã bước qua một con mương ở kiếp khác. Mùi cỏ ướt theo bạn thêm vài bước."
+      effects: { memory: 1 }
+
+- id: small_date
+  status: draft
+  sensitive: true
+  scene: [day, market]
+  title: "Quả chà là cuối cùng"
+  text: "Khay còn một quả chà là. Người ngồi đối diện đưa tay ra rồi lại rụt về."
+  realms: [jannah]
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Tách quả làm đôi"
+      outcomes:
+        - weight: 1
+          text: "Hai người ăn chậm để miếng ngọt nhỏ còn nán lại trên đầu lưỡi."
+          effects: { spirit: 1 }
+    - id: leave
+      label: "Đẩy khay về phía người ấy"
+      outcomes:
+        - weight: 1
+          text: "Người ấy hát khẽ khi cầm quả lên. Bạn nhận ra mình cũng thuộc điệu hát."
+
+- id: anomaly_terrace_dust
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Bụi trên bậc vườn"
+  text: "Mặt bậc sạch bóng, trừ một vệt bụi mảnh làm bạn nhớ đến lối về nhà."
+  realms: [jannah]
+  when: "soul.memory >= 10"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn gạt bụi bằng mu bàn tay. Trong thoáng chốc, hạt cát vướng vào kẽ móng giống hệt cát ở sân nhà cũ."
+      effects: { memory: 1 }
+
+- id: reed_raft
+  status: draft
+  sensitive: true
+  scene: [day, spring]
+  title: "Lá thả trên dòng"
+  text: "Một chiếc lá mắc ngang chỗ nước rẽ. Người trông vườn đưa cho bạn một cành sậy."
+  realms: [jannah]
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Gỡ chiếc lá"
+      outcomes:
+        - weight: 1
+          text: "Lá theo nhánh nước hẹp, mất hút dưới giàn dây leo. Một người ở cuối dòng vẫy tay báo đã thấy nó."
+          effects: { spirit: 1 }
+    - id: leave
+      label: "Để nước tự đưa đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn đợi đến khi lá xoay ngang rồi trôi khỏi bờ. Lúc ấy, người trông vườn mới đứng dậy."
+
+- id: shared_bench
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Đầu ghế có nắng"
+  text: "Một đầu ghế dài đã ấm nắng. Người đến trước dịch sang đầu còn mát."
+  realms: [jannah]
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi ở chỗ ấm, nghe tiếng nước bên dưới bậc thềm. Người bên cạnh ngồi cùng bạn đến khi bóng cây chạm chân ghế."
+      effects: { spirit: 1 }
+
+# Source note: Rokeya Sakhawat Hossain died in 1932. Banglapedia, Hossain, Roquiah Sakhawat.
+- id: garden_rokeya
+  status: draft
+  sensitive: true
+  brief: india/1900-1945
+  scene: [day, desk]
+  title: "Những tấm bảng còn trống"
+  text: "Rokeya Sakhawat Hossain mang bảng con ra vườn. Bà kể từng mở trường cho nữ sinh ở Calcutta."
+  realms: [jannah]
+  when: "year >= 83"
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Hỏi về ngày khai trường"
+      outcomes:
+        - weight: 1
+          text: "Bà kể về những lớp đầu tiên ở Calcutta vào năm 1911. Bạn dùng mặt sau tấm bảng ghi lại điều mình vừa nghe."
+          effects: { memory: 1 }
+    - id: leave
+      label: "Dọn thêm ghế"
+      outcomes:
+        - weight: 1
+          text: "Bạn kê ghế sát mép hiên. Bà đặt bảng lên ghế trống để người đi sau cũng có phần."
+
+# Source note: Sultan Jahan Begum died in 1930. Siobhan Lambert-Hurley, Muslim Women, Reform and Princely Patronage (2007).
+- id: garden_sultan_jahan
+  status: draft
+  sensitive: true
+  brief: india/1900-1945
+  scene: [day, clear]
+  title: "Cuốn sổ từ Bhopal"
+  text: "Sultan Jahan Begum mở sổ ở một mái hiên. Bà từng trị vì Bhopal và viết sách bàn về việc học của phụ nữ."
+  realms: [jannah]
+  when: "year >= 81"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Sultan Jahan Begum đưa bạn xem một trang sách bà viết về việc học của phụ nữ. Tiếng nước chảy che vừa đủ tiếng đọc từ hiên bên."
+      effects: { memory: 1 }
+
+# Source note: Altaf Hussain Hali died in 1914. Ralph Russell, The Pursuit of Urdu Literature (1992).
+- id: garden_hali
+  status: draft
+  sensitive: true
+  brief: india/1900-1945
+  scene: [night, desk]
+  title: "Đọc thơ dưới giàn"
+  text: "Bên giàn cây, Altaf Hussain Hali đặt lại bài thơ dài tiếng Urdu lên bàn để người khác cùng đọc."
+  realms: [jannah]
+  when: "year >= 65"
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Lật đến trang còn gấp mép"
+      outcomes:
+        - weight: 1
+          text: "Bạn lật đúng chỗ người trước dừng. Altaf Hussain Hali đợi đến khi cả hàng ghế đã im mới đọc tiếp."
+          effects: { spirit: 1 }
+    - id: leave
+      label: "Ngồi nghe từ xa"
+      outcomes:
+        - weight: 1
+          text: "Từ lối đi, bạn chỉ nghe rõ nhịp câu. Nhịp ấy còn theo bạn khi rời vườn."
+
+# Source note: Shah Jahan Begum of Bhopal died in 1901. Siobhan Lambert-Hurley, Muslim Women, Reform and Princely Patronage (2007), and Madhya Pradesh Tourism, Taj-ul-Masajid.
+- id: garden_shah_jahan
+  status: draft
+  sensitive: true
+  brief: india/1900-1945
+  scene: [day, clear]
+  title: "Sân rộng còn dang dở"
+  text: "Shah Jahan Begum trải sơ đồ nhà thờ Hồi giáo Taj-ul-Masajid ở Bhopal dưới vòm cây."
+  realms: [jannah]
+  when: "year >= 52"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Shah Jahan Begum chỉ cho bạn khoảng sân trên sơ đồ thánh đường bà cho dựng ở Bhopal. Bản vẽ còn nguyên một góc chưa tô màu."
+      effects: { memory: 1 }
+
+# jahannam
+- id: anomaly_ash_seam
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Đường viền áo tro"
+  text: "Một vệt tro mảnh chạy theo đường may trên tay áo như thể có ai vừa vá nó lại."
+  realms: [jahannam]
+  when: "soul.memory >= 10"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn phủi tro, nhớ tới bàn tay từng nối chỉ cho mình, rồi kéo tay áo sát người để đi qua lối nóng."
+      effects: { memory: 1 }
+
+- id: anomaly_cup_shadow
+  status: draft
+  sensitive: true
+  scene: [day, fire]
+  title: "Cái bóng của chén nước"
+  text: "Bên vách nóng, bóng một chiếc chén đổ dài xuống dù trên kệ chẳng có gì."
+  realms: [jahannam]
+  when: "soul.memory >= 15"
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Đưa tay ngang cái bóng"
+      outcomes:
+        - weight: 1
+          text: "Bóng đậu trên tay vừa đủ lâu để bạn nhớ một ngụm nước ở kiếp trước."
+          effects: { memory: 1 }
+    - id: leave
+      label: "Đứng tránh khỏi vách"
+      outcomes:
+        - weight: 1
+          text: "Bóng chiếc chén biến mất. Bạn nghe gốm chạm nhau ở đâu đó sâu trong đá."
+
+- id: quieter_ledge
+  status: draft
+  sensitive: true
+  scene: [night, clear]
+  title: "Gờ đá khuất gió"
+  text: "Sau khúc quanh có một gờ đá vừa chắn được luồng khí nóng. Người đi trước đặt xuống một hòn sỏi đánh dấu."
+  realms: [jahannam]
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn men theo hòn sỏi tới chỗ khuất gió và nhường nửa gờ đá cho người đi sau. Hai người thở chậm hơn một chút."
+      effects: { spirit: 1 }
+
+- id: coal_line
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Hàng than vạch lối"
+  text: "Những hòn than ngang đường nguội dần, để lại một lối hẹp đủ đặt bàn chân."
+  realms: [jahannam]
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Đợi thêm một nhịp"
+      outcomes:
+        - weight: 1
+          text: "Bạn đợi cho hòn cuối tối hẳn rồi gọi khẽ người sau lưng. Cả hai qua hết trước khi lửa bén trở lại."
+          effects: { spirit: 1 }
+    - id: leave
+      label: "Lách qua mép đá"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt chân sát vách và sang được bên kia. Dấu chân còn in tới khi gió nổi lên."
+
+- id: anomaly_charcoal_name
+  status: draft
+  sensitive: true
+  scene: [night, desk]
+  title: "Chữ than trên vách"
+  text: "Bạn thấy một nét chữ có độ nghiêng của mình trên vách đá, dù chưa từng đi qua đây."
+  realms: [jahannam]
+  when: "soul.memory >= 15"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Vết than gợi bạn nhớ tới một cái tên đã lâu không gọi. Khi đưa tay chạm vách, bạn tìm lại được nét cuối cùng."
+      effects: { memory: 1 }
+
+- id: banked_embers
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Dưới lớp tro mỏng"
+  text: "Một người dùng bàn chân vun lớp tro trước mặt để giữ chỗ đứng cho người đi sau."
+  realms: [jahannam]
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Vun giúp một góc"
+      outcomes:
+        - weight: 1
+          text: "Bạn dồn tro về phía vách. Người đi cùng kéo vạt áo lên, bước qua rồi quay lại đợi bạn."
+          effects: { spirit: 1 }
+    - id: leave
+      label: "Chỉ chỗ tro nguội"
+      outcomes:
+        - weight: 1
+          text: "Người ấy bước theo tay bạn chỉ. Vệt tro mỏng bay lên một lúc rồi lắng."
+
+- id: anomaly_thread_of_cool_air
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Gió lọt qua khe đá"
+  text: "Một luồng gió mỏng chạy ngược qua lối hun nóng, mang theo mùi vải vừa phơi."
+  realms: [jahannam]
+  when: "soul.memory >= 10"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nép vào khe đá và nhận ra mùi khăn ai từng treo trước cửa nhà mình. Tới khi rời khe, bạn vẫn còn nhớ hơi mát ấy."
+      effects: { memory: 1 }
+
+- id: anomaly_far_clock
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Tiếng tích tắc xa"
+  text: "Bên dưới tiếng lửa có một nhịp tích tắc quen thuộc như từ gian phòng bạn từng sống."
+  realms: [jahannam]
+  when: "soul.memory >= 20"
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Nghe hết một vòng"
+      outcomes:
+        - weight: 1
+          text: "Tiếng tích tắc vẫn đều dù ngọn lửa lúc tắt lúc bùng. Bạn đi tiếp theo nhịp mình vừa nhớ."
+          effects: { memory: 1 }
+    - id: leave
+      label: "Đổi sang lối khác"
+      outcomes:
+        - weight: 1
+          text: "Ngọn lửa lùi xa, đem theo cả âm thanh nhỏ ấy. Lối phía trước yên hơn."
+
+- id: cool_stone
+  status: draft
+  sensitive: true
+  scene: [day, fire]
+  title: "Hòn đá nguội"
+  text: "Giữa lối nóng có một hòn đá sẫm, đặt tay lên lại thấy mát."
+  realms: [jahannam]
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn để hòn đá ở mép đường cho người đi sau dễ thấy. Ở khúc quanh kế tiếp cũng có ai đó đã để sẵn một hòn như vậy."
+      effects: { spirit: 1 }
+
+# valhalla
+- id: anomaly_empty_peg
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Móc gỗ còn trống"
+  text: "Cạnh cửa sảnh có một móc áo trống khiến bạn chợt nhớ chiếc áo từng treo ở đó trong mơ."
+  realms: [valhalla]
+  when: "soul.memory >= 10"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn sờ lên móc gỗ. Mùi len ẩm thoáng hiện rồi mất giữa mùi củi, để lại cảm giác có người vừa về sau một chuyến xa."
+      effects: { memory: 1 }
+
+- id: anomaly_shield_song
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Tiếng gõ trên mặt khiên"
+  text: "Một người gõ nhịp lên mặt khiên, rồi dừng ở chỗ bạn tưởng mình đã biết từ kiếp trước."
+  realms: [valhalla]
+  when: "soul.memory >= 15"
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Gõ nốt nhịp cuối"
+      outcomes:
+        - weight: 1
+          text: "Người ấy xoay khiên về phía bạn để cả hai cùng dứt nhịp. Tiếng cốc cuối vang đến tận đầu kia sảnh."
+          effects: { memory: 1 }
+    - id: leave
+      label: "Để nhịp ấy lửng"
+      outcomes:
+        - weight: 1
+          text: "Người ấy đặt khiên xuống. Khoảng trống trong nhịp vẫn ở đó, như một chỗ dành cho người đến sau."
+
+- id: half_verse
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Nửa câu dành lại"
+  text: "Người hát ở cuối bàn ngừng giữa một câu, nhường lượt cho ai còn nhớ phần sau."
+  realms: [valhalla]
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Bắt lấy câu hát"
+      outcomes:
+        - weight: 1
+          text: "Bạn thêm một câu ngắn về người đi xa trở về. Người hát nhắc lại đúng chữ cuối rồi chuyển sang chuyện khác."
+          effects: { spirit: 1 }
+    - id: leave
+      label: "Rót thêm cho người hát"
+      outcomes:
+        - weight: 1
+          text: "Người hát uống xong mới hát nốt, lần này đủ chậm cho người ở cuối bàn nghe rõ."
+
+- id: anomaly_roof_snow
+  status: draft
+  sensitive: true
+  scene: [day, snow]
+  title: "Tuyết trên mái sảnh"
+  text: "Tuyết trượt khỏi mái theo một vệt dài, chỉ còn sót một mảng ngay trên cửa."
+  realms: [valhalla]
+  when: "soul.memory >= 15"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe tuyết rơi thành từng mảng mềm. Tiếng đầu tiên giống hệt tiếng một người nhà từng phủi áo trước khi bước vào."
+      effects: { memory: 1 }
+
+- id: stew_bowl
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Bát hầm ở đầu bàn"
+  text: "Một chiếc bát vẫn còn nóng được chuyền tới chỗ người đến muộn."
+  realms: [valhalla]
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nối tay chuyền bát qua đoạn bàn dài. Người vừa vào hơ tay trên miệng bát trước khi ăn thìa đầu tiên."
+      effects: { spirit: 1 }
+
+- id: dawn_before_horn
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Sân tập trước tiếng tù và"
+  text: "Sân còn vắng. Có người nhặt những quai khiên tuột ra từ buổi tập hôm trước."
+  realms: [valhalla]
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Nhặt cùng"
+      outcomes:
+        - weight: 1
+          text: "Bạn xếp quai theo cỡ. Khi tiếng tù và vang lên, người đến tập tự tìm được món vừa tay."
+          effects: { spirit: 1 }
+    - id: leave
+      label: "Ngồi đợi ngoài sân"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe sương rơi khỏi mép mái cho tới khi người đầu tiên bước ra sân."
+
+- id: anomaly_guest_oar
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Mái chèo bên bếp"
+  text: "Bên bếp có một mái chèo được dựng đứng. Vết mòn trên cán vừa khít ngón tay bạn."
+  realms: [valhalla]
+  when: "soul.memory >= 10"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đặt bàn tay lên cán gỗ, nhớ đôi vai mình từng mỏi thế nào sau một ngày chèo ngược gió. Trong sảnh chỉ còn tiếng lửa lép bép."
+      effects: { memory: 1 }
+
+- id: seat_vigil
+  status: draft
+  sensitive: true
+  scene: [night, clear]
+  title: "Giữ chỗ bên sảnh"
+  text: "Người gác cửa nhờ bạn chừa lại một lối qua chiếu cho đoàn khách đến muộn."
+  realms: [valhalla]
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Dọn lối giữa sảnh"
+      outcomes:
+        - weight: 1
+          text: "Bạn xếp ghế về hai phía. Khi cửa mở, người vừa tới có thể bước thẳng tới chỗ sáng."
+          effects: { spirit: 1 }
+    - id: leave
+      label: "Đứng bên cửa đón họ"
+      outcomes:
+        - weight: 1
+          text: "Bạn kéo cửa cho từng người qua. Tới lượt cuối, mùi tuyết đã theo cả đoàn vào sảnh."
+
+# hel
+- id: anomaly_frost_print
+  status: draft
+  sensitive: true
+  scene: [day, snow]
+  title: "Dấu tay bên then cửa"
+  text: "Trên then cửa có một vết sương hình bàn tay, trùng với dáng tay bạn đang khum."
+  realms: [hel]
+  when: "soul.memory >= 10"
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Chạm vào then cửa"
+      outcomes:
+        - weight: 1
+          text: "Lạnh buốt trong chốc lát, rồi ngón tay bạn nhớ lại từng khấc trên cánh cửa thuở trước."
+          effects: { memory: 1 }
+    - id: leave
+      label: "Để sương nguyên trên then"
+      outcomes:
+        - weight: 1
+          text: "Bạn bước qua cửa bên. Khi quay lại, vết sương đã mờ đi."
+
+- id: anomaly_unmelted_flake
+  status: draft
+  sensitive: true
+  scene: [day, snow]
+  title: "Bông tuyết còn nguyên"
+  text: "Một bông tuyết đậu trên mu bàn tay mà mãi không tan."
+  realms: [hel]
+  when: "soul.memory >= 15"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghiêng tay cho bông tuyết trượt xuống, nhớ một buổi sáng từng đứng đợi người nhà giữa trời lạnh mà không thấy sốt ruột."
+      effects: { memory: 1 }
+
+- id: shared_wrap
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Góc khăn để dành"
+  text: "Người phía trước quấn khăn quanh vai rồi để thừa một góc về phía bạn."
+  realms: [hel]
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Kéo góc khăn lại gần"
+      outcomes:
+        - weight: 1
+          text: "Hai người nép vào một tảng đá cho khuất gió. Chút hơi ấm còn đủ đến khi đường lại thoáng."
+          effects: { spirit: 1 }
+    - id: leave
+      label: "Nhường cho người phía sau"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ góc khăn cho tới khi người đi sau nắm được. Gió lùa qua kẽ tay rồi lặng."
+
+- id: anomaly_three_pebbles
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Ba hòn đá theo hàng"
+  text: "Ai đó xếp ba hòn đá trên tuyết, hòn giữa nghiêng theo cách bạn đã thấy ở một kiếp khác."
+  realms: [hel]
+  when: "soul.memory >= 15"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn xoay hòn đá giữa đúng một đốt ngón tay. Nhìn từ xa, ba hòn đá lại giống dấu đường về nhà cũ."
+      effects: { memory: 1 }
+
+- id: dull_bell
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Chuông bọc vải"
+  text: "Một chiếc chuông nhỏ được bọc vải để tiếng ngân vừa đủ cho những người ở gần."
+  realms: [hel]
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ vạt vải khi người gác đường rung chuông. Mấy bóng người đổi hướng và tìm được chỗ tránh gió."
+      effects: { spirit: 1 }
+
+- id: ice_latch
+  status: draft
+  sensitive: true
+  scene: [night, snow]
+  title: "Chốt gỗ kẹt băng"
+  text: "Một lớp băng mỏng giữ chặt chốt cửa. Từ trong nhà vọng ra tiếng người đang đợi."
+  realms: [hel]
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Gọi cho người trong biết"
+      outcomes:
+        - weight: 1
+          text: "Nghe tiếng bạn, người bên trong chỉ sang cửa hông. Hai người gặp nhau dưới mái hiên, mỗi người đứng một phía khô ráo."
+          effects: { spirit: 1 }
+    - id: leave
+      label: "Đợi gió lặng rồi gọi"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng khuất gió. Lát sau, người trong nhà mang đèn ra tìm và thấy bạn ngay."
+
+- id: anomaly_buried_cord
+  status: draft
+  sensitive: true
+  scene: [day, snow]
+  title: "Sợi dây dưới tuyết"
+  text: "Dưới lớp tuyết mỏng, một sợi dây thừng bật lên như có ai vừa nới tay."
+  realms: [hel]
+  when: "soul.memory >= 20"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhớ một bàn tay từng kéo mình ra khỏi đống tuyết. Sợi dây trước mặt vô chủ, nhưng bạn vẫn nắm một đầu trong chốc lát."
+      effects: { memory: 1 }
+
+- id: draugr_marker
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Tảng đá chỉ đường"
+  text: "Ở mép gò có một tảng đá đánh dấu lối ra. Sương dày đến mức người đến sau chỉ còn thấy bóng bạn."
+  realms: [hel]
+  when: "role == 'draugr_barrow'"
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Đứng lại làm dấu"
+      outcomes:
+        - weight: 1
+          text: "Bạn chờ người sau tới ngang vai rồi cùng đi qua gò. Đến tận khi trời quang, hai người mới rẽ đường."
+          effects: { spirit: 1 }
+    - id: leave
+      label: "Đặt đèn cạnh tảng đá"
+      outcomes:
+        - weight: 1
+          text: "Ánh đèn lọt qua sương ở ngang đầu gối. Bạn nghe tiếng chân người sau đã tìm đúng lối."
+
+# limbo
+- id: paper_meadow
+  status: draft
+  sensitive: true
+  scene: [day, spring]
+  title: "Con diều bằng giấy vụn"
+  text: "Mấy đứa trẻ ghép những mẩu giấy thành hình cánh diều. Một đứa đứng giữ đầu dây, chờ gió."
+  realms: [limbo]
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Giữ dây giúp một lúc"
+      outcomes:
+        - weight: 1
+          text: "Đứa giữ dây chạy ra chỗ trống. Con diều nhấc lên vừa tầm để cả đám chạy theo dưới cỏ."
+          effects: { spirit: 1 }
+    - id: leave
+      label: "Góp mẩu giấy cuối"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa mẩu giấy còn lại để vá phần đuôi. Khi diều bay, chỗ vá lật lên như vẫy tay."
+
+- id: quiet_game
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Trò chơi không thắng thua"
+  text: "Một đứa trẻ vạch hai vòng tròn trên cỏ rồi bảo rằng giữa chúng còn chỗ cho một vòng nữa."
+  realms: [limbo]
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn thêm vòng tròn ở giữa. Mấy đứa trẻ lần lượt đứng vào đó, tự đặt tên cho chỗ mình đứng rồi đổi lượt."
+      effects: { grace: 1 }
+
+- id: anomaly_grass_stitch
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Mũi khâu bằng cỏ"
+  text: "Một người ngồi đan cọng cỏ theo nhịp từng dùng để ru bạn ngủ ở kiếp trước."
+  realms: [limbo]
+  when: "soul.memory >= 10"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Nhịp đan chậm dần, vừa đủ để bạn nhớ được câu cuối trong lời ru. Người bên cạnh đặt bím cỏ xuống, chừa cho bạn cầm đầu bên kia."
+      effects: { memory: 1 }
+
+- id: pocket_stone
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Hòn sỏi vừa túi"
+  text: "Một đứa trẻ hỏi bạn nên cất hòn sỏi tròn vào đâu để mai quay lại còn thấy."
+  realms: [limbo]
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Chọn chỗ dưới chân ghế"
+      outcomes:
+        - weight: 1
+          text: "Bạn giúp đặt sỏi vào đúng hõm đất để sương khỏi phủ. Đứa trẻ thử đi một vòng rồi tự tìm lại được."
+          effects: { grace: 1 }
+    - id: leave
+      label: "Hỏi xem em thích chỗ nào"
+      outcomes:
+        - weight: 1
+          text: "Đứa trẻ nhắm mắt chỉ xuống cỏ, rồi tự đổi ý khi thấy vệt nắng cạnh lối đi."
+
+# Source note: Christina Rossetti died in 1894. Poetry Foundation, Christina Rossetti and Sing-Song: A Nursery Rhyme Book.
+- id: rossetti_rhymes
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [day, desk]
+  title: "Vần thơ để đọc khẽ"
+  text: "Christina Rossetti mở tập thơ thiếu nhi của bà. Một đứa trẻ nghiêng tai chờ nghe bạn đọc cùng."
+  realms: [limbo]
+  when: "year >= 45"
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Đọc theo tiếng trẻ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc một lượt thật chậm. Christina Rossetti đưa ngón tay theo dòng để đứa nhỏ tự tìm chỗ bắt đầu câu kế."
+          effects: { grace: 1 }
+    - id: leave
+      label: "Để đứa trẻ chọn trang"
+      outcomes:
+        - weight: 1
+          text: "Đứa nhỏ lật tới trang có hình mình thích. Christina Rossetti giữ sách mở ngang tầm mắt em."
+
+# Source note: George Müller died in 1898. Müllers, The Story of George Müller.
+- id: muller_table
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [day, hearth]
+  title: "Chỗ ăn ở đầu bàn"
+  text: "George Müller đặt thêm bát ở đầu bàn và kể về những nhà nuôi trẻ ông lập tại Bristol."
+  realms: [limbo]
+  when: "year >= 49"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "George Müller xếp một chiếc bát vào chỗ còn trống. Khi có thêm trẻ ngồi xuống, ông kể chuyện những bàn ăn trong các nhà nuôi trẻ ở Bristol."
+      effects: { grace: 1 }
+
+# Source note: Florence Nightingale died in 1910. Encyclopaedia Britannica, Florence Nightingale.
+- id: nightingale_lamp
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [night, hearth]
+  title: "Đốm sáng ven đồng"
+  text: "Florence Nightingale đi qua bãi cỏ, mang theo ngọn đèn. Bà từng chăm sóc thương binh trong Chiến tranh Krym."
+  realms: [limbo]
+  when: "year >= 61"
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Cầm đèn giúp"
+      outcomes:
+        - weight: 1
+          text: "Bạn giơ đèn cho những đứa trẻ mải chơi tìm được lối về. Florence Nightingale đợi cùng bạn cho tới khi bãi cỏ yên tiếng chân."
+          effects: { grace: 1 }
+    - id: leave
+      label: "Ngồi đợi ở mép cỏ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn đốm sáng dịch qua từng khoảng tối. Chẳng mấy chốc, đám trẻ đã theo ánh đèn ra lối đi."
+
+- id: garden_step
+  status: draft
+  sensitive: true
+  scene: [day, rain]
+  title: "Vũng nước biết đợi"
+  text: "Bọn trẻ ngừng nhảy qua một vũng nước để một đứa tự tìm lấy chỗ đặt chân."
+  realms: [limbo]
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng đợi cùng cả đám. Khi đứa trẻ đặt được chân qua bờ kia, tiếng mưa bỗng nghe rõ hơn tiếng reo."
+      effects: { spirit: 1 }
+
+# pure_land
+- id: anomaly_lotus_below
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Lá nổi dưới chân"
+  text: "Một chiếc lá sen lật ngửa dưới chân, để lộ vệt bùn sẫm giống hệt ở bến cũ."
+  realms: [pure_land]
+  when: "soul.memory >= 10"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Nhìn vệt bùn, bạn nhớ từng lau bàn chân một người trước khi mời họ bước vào nhà. Mặt lá khẽ khép lại khi nước lay."
+      effects: { memory: 1 }
+
+- id: gong_between
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Giữa hai tiếng chuông"
+  text: "Sau hồi chuông đầu, người ngồi cạnh bạn đặt chén trà xuống để chờ hồi thứ hai."
+  realms: [pure_land]
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Chờ chuông ngân tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ nguyên chén trên tay. Khi chuông cất tiếng, người đối diện cũng vừa thở ra."
+          effects: { essence: 1 }
+    - id: leave
+      label: "Nhấp ngụm trà trước"
+      outcomes:
+        - weight: 1
+          text: "Vị trà dịu đi ở cuối ngụm. Tiếng chuông đến muộn vừa đúng lúc bạn đặt chén xuống."
+
+- id: anomaly_reed_brush
+  status: draft
+  sensitive: true
+  scene: [day, desk]
+  title: "Ngòi bút bằng sậy"
+  text: "Trên bàn có một ngòi sậy chẻ đôi, cắt theo lối bạn nhớ từng làm cho người khác."
+  realms: [pure_land]
+  when: "soul.memory >= 15"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn xoay ngòi bút trong tay. Một nét thẳng trên giấy gọi về cả buổi chiều ngồi vót sậy ở kiếp trước."
+      effects: { memory: 1 }
+
+- id: cup_reflection
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Đáy chén in mây"
+  text: "Một đám mây đứng im trong đáy chén dù mây trên ao vẫn trôi."
+  realms: [pure_land]
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đặt chén xuống cho đến khi đám mây nhúc nhích. Khi nâng lên lần nữa, trong chén chỉ còn bóng bàn tay mình."
+      effects: { essence: 1 }
+
+# Source note: Yang Wenhui died in 1911. Holmes Welch, The Buddhist Revival in China (1968).
+- id: yang_print
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [day, desk]
+  title: "Vết mực trên tay"
+  text: "Dương Văn Hội đưa bạn xem một bản in kinh. Ông từng dựng nơi khắc in kinh Phật ở Nam Kinh."
+  realms: [pure_land]
+  when: "year >= 62"
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Lật sang mặt sau"
+      outcomes:
+        - weight: 1
+          text: "Bạn lật tờ in để xem mực có thấm qua không. Dương Văn Hội nâng mép giấy, để ánh sáng rọi tới chỗ bạn đang nhìn."
+          effects: { memory: 1 }
+    - id: leave
+      label: "Đặt tờ in lên giá"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ hai góc giấy cho khỏi quăn. Ông nhường một khoảng trên giá cho tờ mới in."
+
+# Source note: Yang Wenhui died in 1911. Holmes Welch, The Buddhist Revival in China (1968).
+- id: yang_crate
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [day, desk]
+  title: "Hòm đựng ván in"
+  text: "Dương Văn Hội xếp riêng những tấm ván in kinh Phật. Ông kể về công việc in kinh ông gây dựng ở Nam Kinh."
+  realms: [pure_land]
+  when: "year >= 62"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Dương Văn Hội đặt tấm ván vừa in xuống cạnh bạn. Một chữ khắc ngược trên mặt ván hiện ngay ngắn khi ông nâng tờ giấy lên."
+      effects: { memory: 1 }
+
+# Source note: Yinguang died in 1940. Charles B. Jones, Chinese Pure Land Buddhism (2019).
+- id: yinguang_letter
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [night, desk]
+  title: "Thư trả lời bên đèn"
+  text: "Ấn Quang ngồi trước một lá thư về việc niệm Phật. Khi còn sống, ông viết nhiều thư hướng dẫn người tu theo pháp môn Tịnh Độ."
+  realms: [pure_land]
+  when: "year >= 91"
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Đọc lại câu cuối"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc chậm từng chữ. Ấn Quang đợi tới khi bạn ngẩng đầu rồi mới gấp lá thư."
+          effects: { memory: 1 }
+    - id: leave
+      label: "Châm thêm đèn"
+      outcomes:
+        - weight: 1
+          text: "Ánh đèn sáng lên đến mép giấy. Bạn nghe tiếng lá thư được gấp gọn."
+
+# Source note: Yinguang died in 1940. Charles B. Jones, Chinese Pure Land Buddhism (2019).
+- id: yinguang_courtyard
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [day, clear]
+  title: "Lời hỏi bên hồ"
+  text: "Ấn Quang ngồi đợi bên hồ trong lúc người đưa thư tìm một chỗ tránh nắng."
+  realms: [pure_land]
+  when: "year >= 91"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Ấn Quang nhận lá thư về việc niệm Phật và kéo ghế cho người đưa thư ngồi đợi. Bạn nghe ông đọc lời hỏi thành tiếng trước khi bắt đầu trả lời."
+      effects: { memory: 1 }
+
+# paradise
+# Source note: Florence Nightingale died in 1910. Encyclopaedia Britannica, Florence Nightingale.
+- id: nightingale_register
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [night, ledger]
+  title: "Một dòng trong sổ bệnh xá"
+  text: "Florence Nightingale mở sổ, chỉ cho bạn những cột ghi chép về bệnh xá quân y. Sau Chiến tranh Krym, bà dùng các số liệu ấy để vận động cải thiện vệ sinh."
+  realms: [paradise]
+  when: "year >= 61 && role == 'heaven_host'"
+  weight: 0.24
+  once: true
+  choices:
+    - id: engage
+      label: "Đọc lại hàng số liệu"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc từng cột thành tiếng. Florence Nightingale nhắc bạn dừng lại ở dòng có tên những người bệnh."
+          effects: { grace: 1 }
+    - id: leave
+      label: "Xoay cuốn sổ cho người bên cạnh"
+      outcomes:
+        - weight: 1
+          text: "Người ấy tiến sát ngọn đèn để đọc. Florence Nightingale giữ ngón tay ở hàng còn xem dở."
+
+# heaven
+# Source note: Taixu died in 1947. Don A. Pittman, Toward a Modern Chinese Buddhism: Taixu's Reforms (2001).
+- id: taixu_shelf
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [day, desk]
+  title: "Giá sách cho lớp học"
+  text: "Thái Hư xếp sách lên giá và kể về Phật học viện ông lập ở Vũ Xương năm 1922."
+  realms: [heaven]
+  when: "year >= 98"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Thái Hư chừa một ngăn trống trên giá sách. Ông kể về Phật học viện ở Vũ Xương rồi hỏi bạn sẽ đặt cuốn sách đầu tiên vào ngăn ấy như thế nào."
+      effects: { memory: 1 }
+
+# ten_courts
+# Source note: Ramakrishna died in 1886. Encyclopaedia Britannica, Ramakrishna.
+- id: ramakrishna_shore
+  status: draft
+  sensitive: true
+  brief: india/1850-1900
+  scene: [day, altar]
+  title: "Tiếng nước bên điện"
+  text: "Ramakrishna đứng ở bậc đá bên dòng nước, kể về những năm hành lễ ở đền thờ Kali tại Dakshineswar."
+  realms: [ten_courts]
+  when: "year >= 37"
+  weight: 0.24
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Trong tiếng nước, Ramakrishna nhắc lại tên ngôi đền ở Dakshineswar nơi ông từng hành lễ. Bạn đứng cạnh ông cho đến khi bậc đá gần nhất chìm dưới mặt nước."
+      effects: { memory: 1 }

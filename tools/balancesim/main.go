@@ -199,4 +199,12 @@ func PrintFuture(w io.Writer, b *content.Bundle, r balance.FutureReport) {
 	}
 	fmt.Fprintf(w, "Souls reaching the End of the Three Worlds: %5.1f%% (%d of %d Souls, at most %d Lives each; %d of them in an Afterlife, %d Lives played)\n",
 		100*r.EndRate(), r.ReachedEnd, r.Souls, r.MaxLives, r.EndByAfter, r.Lives)
+	fmt.Fprintln(w, "-- Anomalies along the simulated World Lines (one other Soul on each account at Judgment):")
+	printAnomalyRate(w, "Life", r.LifeAnomalies)
+	printAnomalyRate(w, "Afterlife", r.AfterlifeAnomalies)
+}
+
+func printAnomalyRate(w io.Writer, stage string, r balance.AnomalyRate) {
+	fmt.Fprintf(w, "  %s: %.3f Anomalies per %s (%d encounters, %d of %d with at least one)\n",
+		stage, r.PerStage(), stage, r.Encounters, r.WithAnomaly, r.Stages)
 }
