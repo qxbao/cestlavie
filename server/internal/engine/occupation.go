@@ -26,6 +26,7 @@ type OccupationView struct {
 type WorkView struct {
 	Occupation     string           `json:"occupation,omitempty"`
 	OccupationName string           `json:"occupation_name,omitempty"`
+	Outfit         string           `json:"-"` // RPC presentation metadata, excluded from replay JSON
 	Rank           string           `json:"rank,omitempty"`
 	RankName       string           `json:"rank_name,omitempty"`
 	Offers         []JobOffer       `json:"offers,omitempty"`
@@ -58,6 +59,7 @@ func (l *Life) Work() WorkView {
 	if job := l.work.job; job != nil {
 		held := l.Occupation()
 		w.Occupation, w.OccupationName = held.ID, job.Name
+		w.Outfit = job.Outfit
 		w.Rank, w.RankName = held.Rank, job.Ranks[l.work.rank].Name
 	}
 	if len(l.credentials) > 0 {

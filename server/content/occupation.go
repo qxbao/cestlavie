@@ -22,6 +22,7 @@ type Occupation struct {
 	Sector      string           `yaml:"sector"`
 	Kind        string           `yaml:"kind"`
 	Skill       string           `yaml:"skill"`
+	Outfit      string           `yaml:"outfit"`
 	ProofPath   bool             `yaml:"proof_path"` // simulation target for this Pursuit
 	When        string           `yaml:"when"`
 	OfferWhen   string           `yaml:"offer_when"`
@@ -118,6 +119,11 @@ func (b *Bundle) loadOccupations(raw []byte, bad func(error)) {
 			bad(fmt.Errorf("invalid or duplicate Occupation %q", o.ID))
 		}
 		b.occupations[o.ID] = o
+		if o.Outfit == "" {
+			bad(fmt.Errorf("Occupation %q: missing outfit", o.ID))
+		} else if !slices.Contains(b.Scene.Outfits, o.Outfit) {
+			bad(fmt.Errorf("Occupation %q: unknown outfit %q", o.ID, o.Outfit))
+		}
 		if b.Pursuit(o.Pursuit) == nil || !slices.Contains(Skills, o.Skill) ||
 			!slices.Contains([]string{"agriculture", "industry", "services"}, o.Sector) ||
 			!slices.Contains([]string{"bright", "grey", "dark"}, o.Kind) {

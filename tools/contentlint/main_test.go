@@ -165,6 +165,54 @@ func TestLint(t *testing.T) {
 	})
 }
 
+func TestLintRejectsInvalidOutfit(t *testing.T) {
+	t.Parallel()
+	dir := t.TempDir()
+	if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {
+		t.Fatal(err)
+	}
+	file := filepath.Join(dir, "occupations.yml")
+	raw, err := os.ReadFile(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	outfit := []byte("    outfit: farmer\n")
+	for _, tc := range []struct {
+		name        string
+		replacement []byte
+		declare     bool
+		want        string
+	}{
+		{"missing", nil, false, `Occupation "field_worker": missing outfit`},
+		{"unknown", []byte("    outfit: astronaut\n"), false, `Occupation "field_worker": unknown outfit "astronaut"`},
+		{"declared without a sprite", []byte("    outfit: astronaut\n"), true, `scene_vocab.yml: outfits: unsupported outfit "astronaut"`},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if err := os.WriteFile(file, bytes.Replace(raw, outfit, tc.replacement, 1), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			if tc.declare {
+				path := filepath.Join(dir, "scene_vocab.yml")
+				vocab, err := os.ReadFile(path)
+				if err != nil {
+					t.Fatal(err)
+				}
+				withAstronaut := bytes.Replace(vocab, []byte(", artist]"), []byte(", artist, astronaut]"), 1)
+				if bytes.Equal(vocab, withAstronaut) {
+					t.Fatal("fixture did not extend the outfit vocabulary")
+				}
+				if err := os.WriteFile(path, withAstronaut, 0o644); err != nil {
+					t.Fatal(err)
+				}
+			}
+			var report bytes.Buffer
+			if err := Lint(dir, &report); err == nil || !strings.Contains(report.String(), tc.want) {
+				t.Fatalf("want %s, got %v\n%s", tc.want, err, report.String())
+			}
+		})
+	}
+}
+
 func TestLintRejectsMissingCauseMix(t *testing.T) {
 	t.Parallel()
 	dir := t.TempDir()

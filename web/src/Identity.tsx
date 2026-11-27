@@ -2,7 +2,7 @@ import { useLayoutEffect, useMemo, useRef } from "react";
 import type { Identity, RealmView, RoleView } from "./gen/cestlavie/v1/life_pb";
 import { label, vi } from "./i18n";
 import { blit } from "./scene/blit";
-import { composePortrait } from "./scene/composePortrait";
+import { composePortrait, type LifePortraitAppearance } from "./scene/composePortrait";
 import type { ScenePicture } from "./scene/picture";
 import type { IndexedFrame } from "./scene/raster";
 
@@ -14,11 +14,13 @@ function Portrait({ frame, alt }: { frame: IndexedFrame; alt: string }) {
   return <canvas ref={canvas} width={48} height={48} className="pixel-image w-24 shrink-0" role="img" aria-label={alt} />;
 }
 
-export function LifeIdentity({ identity, portrait }: { identity: Identity; portrait?: { age: number; costume?: string } }) {
-  const age = portrait?.age;
-  const costume = portrait?.costume;
-  const image = useMemo(() => age === undefined ? undefined
-    : composePortrait({ kind: "life", sex: identity.sex, age, costume }), [age, identity.sex, costume]);
+export function LifeIdentity({ identity, portrait }: { identity: Identity; portrait?: LifePortraitAppearance }) {
+  const { age, costume, era, work } = portrait ?? {};
+  const { occupation, outfit, retired } = work ?? {};
+  const image = useMemo(() => age === undefined ? undefined : composePortrait({
+    kind: "life", sex: identity.sex, age, costume, era,
+    work: occupation && outfit ? { occupation, outfit, retired: !!retired } : undefined,
+  }), [age, identity.sex, costume, era, occupation, outfit, retired]);
   return (
     <div className="flex items-center gap-3">
       {image && age !== undefined && <Portrait frame={image} alt={vi.identity.lifePortrait(age)} />}

@@ -203,6 +203,63 @@ test("reopening a pending investment restores the notes for its displayed year",
   expect(screen.getByText(note.text)).toBeTruthy();
 });
 
+test("a migration retints the work portrait while the clock is paused", async () => {
+  const frames = new WeakMap<HTMLCanvasElement, Uint8ClampedArray>();
+  clock.stubGlobal("CanvasRenderingContext2D", class {});
+  const context = clock.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(function (this: HTMLCanvasElement) {
+    return {
+      createImageData: (width: number, height: number) => ({ data: new Uint8ClampedArray(width * height * 4) }),
+      putImageData: ({ data }: ImageData) => { frames.set(this, data.slice()); },
+    } as unknown as CanvasRenderingContext2D;
+  });
+  const year = 1984;
+  const birth = { territory: "vietnam_south", territoryName: "Miền Nam", kind: "urban", historyNotes: [] };
+  const destination = { ...birth, territory: "usa", territoryName: "Hoa Kỳ" };
+  const employment = { ...work, occupation: "carpenter", outfit: "worker" };
+  const migration = scene("migration_boat_departure", "Rời quê bằng đường biển", "", [["migration_boat_go", "Đi cùng"]]);
+  const picture = { kind: "life", era: "modern", costume: "viet_modern" };
+  const before = view(0, year, 32, {
+    birthYear: 1952, territory: birth.territory, residence: birth, identity: identity("An Bình"), work: employment,
+    money: money(year, 60),
+  });
+  const after = { ...before, decisionNo: 1, residence: destination };
+  const api = {
+    getLife: async () => ({ life: before }),
+    advance: async ({ decisionNo }: { decisionNo: number }) => decisionNo === 0 ? {
+      life: before,
+      years: [y(year, { age: 32, decision: migration, picture, residence: birth, work: employment })],
+    } : {
+      life: after,
+      years: [y(year + 1, {
+        age: 33, picture: { ...picture, costume: "western_modern" }, residence: destination, work: employment,
+      })],
+    },
+    choose: async () => ({ life: after, outcome: [{ text: "Bạn đến Hoa Kỳ." }] }),
+  } as unknown as Api;
+  try {
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <App api={api} initialLifeId="L1" msPerYear={20} />
+      </QueryClientProvider>,
+    );
+    const pixels = (age: number) => frames.get(screen.getByRole<HTMLCanvasElement>("img", { name: `Chân dung của bạn, ${age} tuổi` }));
+    const depart = await screen.findByRole("button", { name: /Đi cùng/ });
+    const original = pixels(32);
+    expect(original?.length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole("button", { name: "Tạm dừng" }));
+    fireEvent.click(depart);
+    await screen.findByText("Bạn đến Hoa Kỳ.");
+    const migrated = pixels(32);
+    expect(migrated).not.toEqual(original);
+    fireEvent.click(screen.getByRole("button", { name: "Tiếp tục" }));
+    await screen.findByRole("img", { name: "Chân dung của bạn, 33 tuổi" });
+    expect(migrated).toEqual(pixels(33));
+  } finally {
+    context.mockRestore();
+    clock.unstubAllGlobals();
+  }
+});
+
 // Fake server: Life 1 stops at a decision card and dies, the Judgment scene sends the Soul to the
 // Realm, the Realm's Pursuit opens the Rebirth Gate, a fourth Imprint asks which to drop, and the
 // next Life starts.

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { memo, useEffect, useRef, useState } from "react";
 import { playerError, type Api, type GameApi } from "./api";
-import type { CurrencyConversion, Decision, Figure, HistoryNote, ImprintView, Legacy, LifeView, MortalView, Stats, WorkView, Year } from "./gen/cestlavie/v1/life_pb";
+import type { CurrencyConversion, Decision, Figure, HistoryNote, ImprintView, Legacy, LifeView, MortalView, Stats, WorkView } from "./gen/cestlavie/v1/life_pb";
 import { Chronicle } from "./Chronicle";
 import { ContextHint } from "./ContextHint";
 import { AccountControls } from "./AccountControls";
@@ -597,6 +597,13 @@ function SoulList({ api, busy, onResume, onStart, onChronicle }: {
   );
 }
 
+function portraitCostume(picture: ScenePicture | undefined, territory: string, year: number, pictureTerritory = territory) {
+  if (pictureTerritory !== territory) return costumeAt(territory, year);
+  if (picture?.costume && picture.era) return { costume: picture.costume, era: picture.era };
+  const fallback = costumeAt(territory, year);
+  return { costume: picture?.costume || fallback.costume, era: picture?.era || fallback.era };
+}
+
 export function App({ api, msPerYear, features, initialLifeId, handoffStartedLife, onOpenWelcome, online = true }: {
   api: Api; msPerYear?: number; features?: GameApi; initialLifeId?: string;
   handoffStartedLife?: (id: string) => boolean;
@@ -690,8 +697,10 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
           <div className="mt-4 text-left">
             <LifeIdentity identity={last.identity} portrait={{
               age: last.age,
-              costume: run.shown?.picture?.costume
-                 || costumeAt(run.shown?.residence?.territory ?? last.residence?.territory ?? run.snapshot?.residence?.territory ?? last.territory, last.year),
+              work: run.shown?.work ?? last.work,
+              ...portraitCostume(run.shown?.picture,
+                run.shown?.residence?.territory ?? last.residence?.territory ?? run.snapshot?.residence?.territory ?? last.territory,
+                last.year, run.shown?.pictureTerritory),
             }} />
           </div>
         )}
@@ -706,7 +715,7 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
     );
   }
 
-  const now: Year | null = run.shown;
+  const now = run.shown;
   const life = run.life;
   const snapshot = run.snapshot;
   const atJudgment = run.stage === "judgment" && !!run.scene;
@@ -734,8 +743,7 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
   const stageRealm = life.judgment?.realm === stagePicture.realm ? life.judgment?.realmName
     : life.realm?.id === stagePicture.realm ? life.realm?.name : undefined;
   const portraitResidence = now?.residence ?? (atJudgment ? life.residence : undefined) ?? snapshot?.residence;
-  const lifeCostume = (!inAfterlife && stagePicture.kind === "life" ? stagePicture.costume : now?.picture?.costume)
-    || costumeAt(portraitResidence?.territory ?? life.territory, atJudgment ? life.year : year);
+  const lifePicture = stagePicture.kind === "life" ? stagePicture : now?.picture;
   const visibleRealm = stagePicture.realm || now?.realmId;
   const identityRealm = visibleRealm && snapshot?.realm?.id === visibleRealm ? snapshot.realm : life.realm ?? snapshot?.realm;
   const portraitSoul = (run.scene ? run.scene.picture : speaking?.picture ?? now?.picture)?.soul;
@@ -811,7 +819,12 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
       {life.identity && (inAfterlife
         ? <SoulIdentity name={life.identity.name} soul={portraitSoul} fallbackRole={portraitRole} realm={identityRealm}
           ghostly={stagePicture.kind === "crossing" || !!stagePicture.ghostly || run.decision?.scene === "crossing"} />
-        : <LifeIdentity identity={life.identity} portrait={{ age: atJudgment ? life.age : now?.age ?? snapshot?.age ?? life.age, costume: lifeCostume }} />)}
+        : <LifeIdentity identity={life.identity} portrait={{
+          age: atJudgment ? life.age : now?.age ?? snapshot?.age ?? life.age,
+          work: atJudgment ? now?.work ?? life.work : work,
+          ...portraitCostume(lifePicture, portraitResidence?.territory ?? life.territory,
+            atJudgment ? life.year : year, now?.pictureTerritory),
+        }} />)}
       {inAfterlife ? <RealmStatBars life={life} values={now?.realmStats} /> : <StatBars stats={now?.stats ?? life.stats} />}
       {run.scene && <Scene scene={run.scene} life={life} busy={run.busy || !online} auto={run.auto} onChoose={run.choose} />}
       {run.decision && !(investmentCard && run.spendingOpen) && (

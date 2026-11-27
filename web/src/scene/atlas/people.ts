@@ -1,4 +1,4 @@
-import { sprite, type Sprite } from "./pixels";
+import { lookup, palette, paletteIndex, sprite, type Sprite } from "./pixels";
 
 export type AgeBand = "child" | "teen" | "adult" | "elder";
 
@@ -50,7 +50,10 @@ const garmentShapes = {
   adult: { body: adult, sleeve: 8, hem: 14 },
   elder: { body: elder, sleeve: 8, hem: 14 },
 };
-type Costume = readonly [fabric: string, shade: string, trim: string, trousers: string, cut: "robe" | "jacket" | "wrap"];
+type Cut = "robe" | "jacket" | "wrap";
+type Costume = readonly [fabric: string, shade: string, trim: string, trousers: string, cut: Cut];
+export type GarmentLayers = Readonly<Record<AgeBand, Sprite>>;
+const defaultPattern: Costume = ["g", "y", "d", "e", "jacket"];
 const patterns: Readonly<Record<string, Costume>> = {
   viet_old: ["c", "g", "f", "e", "robe"],
   viet_modern: ["d", "c", "w", "g", "jacket"],
@@ -61,11 +64,13 @@ const patterns: Readonly<Record<string, Costume>> = {
   western_old: ["m", "h", "w", "h", "jacket"],
 };
 
-function garment(band: AgeBand, [fabric, shade, trim, trousers, cut]: Costume): Sprite {
+function garment(band: AgeBand, [fabric, shade, trim, trousers, cut]: Costume, detail?: readonly string[]): Sprite {
   const { body, sleeve, hem } = garmentShapes[band];
   return sprite(...body.map((row, y) => [...row].map((pixel, x) => {
     if (pixel !== "s") return " ";
     if (y === sleeve && (x <= 3 || x >= 11)) return " ";
+    const stitch = detail?.[y]?.[x - 5];
+    if (stitch && stitch !== " ") return stitch;
     if (y >= hem + 2 || (cut === "jacket" && y > sleeve)) return trousers;
     if (y <= 2 && (x === 6 || x === 8) || cut === "wrap" && x === 9 - y % 6) return trim;
     if (cut === "robe" && y === sleeve) return trim;
@@ -73,14 +78,88 @@ function garment(band: AgeBand, [fabric, shade, trim, trousers, cut]: Costume): 
   }).join("")));
 }
 
-function costumeLayers(pattern: Costume): Readonly<Record<AgeBand, Sprite>> {
-  return { child: garment("child", pattern), teen: garment("teen", pattern), adult: garment("adult", pattern), elder: garment("elder", pattern) };
+function costumeLayers(pattern: Costume, detail?: readonly string[]): GarmentLayers {
+  return {
+    child: garment("child", pattern, detail),
+    teen: garment("teen", pattern, detail),
+    adult: garment("adult", pattern, detail),
+    elder: garment("elder", pattern, detail),
+  };
 }
 
-export const defaultOutfit = costumeLayers(["g", "y", "d", "e", "jacket"]);
-export const outfits: Readonly<Record<string, Readonly<Record<AgeBand, Sprite>>>> = Object.fromEntries(
+export const defaultOutfit = costumeLayers(defaultPattern);
+export const outfits: Readonly<Record<string, GarmentLayers>> = Object.fromEntries(
   [...Object.entries(patterns).map(([name, pattern]) => [name, costumeLayers(pattern)]), ["western_modern", defaultOutfit]],
 );
+
+type WorkCut = readonly [cut: Cut, ...detail: string[]];
+
+// These four palette slots are recoloured on work portraits. Faces and bodies use other slots.
+const workInks = ["a", "b", "c", "e"] as const;
+const workSlots = workInks.map(paletteIndex);
+const workPatterns: Readonly<Record<string, { old: WorkCut; modern: WorkCut }>> = {
+  farmer: {
+    old: ["wrap", "    c", "   c ", "  c  ", " c   "],
+    modern: ["jacket", "c   c", "c   c", "ccccc", "caaac"],
+  },
+  worker: {
+    old: ["jacket", " aaa ", " eee ", "eeeee", "eeeee", "eebee"],
+    modern: ["jacket", "  c  ", "  c  ", "bc  b", " cccc", "  c  "],
+  },
+  office: {
+    old: ["robe", "cc cc", "  c  ", "  c  ", "  c  "],
+    modern: ["jacket", "cc cc", " c c ", "  e  ", "  e  ", "  e  "],
+  },
+  trader: {
+    old: ["wrap", "c   c", " c c ", "  c  ", " c c "],
+    modern: ["jacket", " cca ", "cbbbc", "ccccc", "c   c"],
+  },
+  soldier: {
+    old: ["robe", "ccccc", "   c ", "  c  ", " c   ", "eeeee"],
+    modern: ["jacket", "eeeee", "c   c", "  c  ", "cc cc", "  c  "],
+  },
+  clergy: {
+    old: ["robe", "c   c", "c   c", "c   c", "c   c", "ccccc"],
+    modern: ["robe", "  c  ", "  c  ", " ccc ", "  c  "],
+  },
+  healer: {
+    old: ["wrap", "  c  ", "  c  ", " ccc ", "  c  ", "bbbbb"],
+    modern: ["jacket", "c   c", " c c ", "  c  ", "cc  c", "    c"],
+  },
+  student: {
+    old: ["robe", "ccccc", " c c ", "  c  ", "ee ee"],
+    modern: ["jacket", "ccccc", " ccc ", "  c  ", "  c  "],
+  },
+  underworld: {
+    old: ["wrap", "ccccc", "eeeee", "eeeec", "e  c "],
+    modern: ["jacket", "e   e", " e e ", "  e  ", "e   e", "e   e"],
+  },
+  artist: {
+    old: ["robe", "c   c", " c c ", "  c  ", " c c ", "c   c"],
+    modern: ["wrap", "abcba", " bcba", "  cba", "   ba", "    a"],
+  },
+};
+
+const workOutfits = Object.fromEntries(Object.entries(workPatterns).map(([name, cuts]) => {
+  const [oldCut, ...oldDetail] = cuts.old;
+  const [modernCut, ...modernDetail] = cuts.modern;
+  return [name, {
+    old: costumeLayers([...workInks, oldCut], oldDetail),
+    modern: costumeLayers([...workInks, modernCut], modernDetail),
+  }];
+}));
+
+export function workOutfit(name: string, era?: string): GarmentLayers | undefined {
+  return lookup(workOutfits, name)?.[era === "modern" ? "modern" : "old"];
+}
+
+export function workOutfitPalette(costume?: string) {
+  const tint = lookup(patterns, costume) ?? defaultPattern;
+  return palette.map((colour, index) => {
+    const symbol = tint[workSlots.indexOf(index)];
+    return symbol === undefined ? colour : palette[paletteIndex(symbol)] ?? colour;
+  });
+}
 
 const spirit = sprite(
   "      xxxx", "    xxzzzzxx", "   xyzzzzzzzx", "   xyxyzyxyyx", "   xyxzzzxxyx",

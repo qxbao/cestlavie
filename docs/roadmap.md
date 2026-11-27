@@ -8,12 +8,13 @@ Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not ho
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-28, after phase 9b-1.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-28, after phase 9b-2.
 
 **In flight**
-- Phase 9b-2 Occupation outfits (`01M8FBGJZGCK5Q8W454J03JJXN`).
+- Phase 9b-3 art pass (`01M8FBGK5BKPH9TW78CBH1JDP8`).
 
 **Recently landed**
+- Phase 9b-2 Occupation outfits (`01M8FBGJZGCK5Q8W454J03JJXN`): all 71 Occupations use an outfit from the validated catalogue. Life portraits use the old or modern cut and the Territory palette, update their tint on a move and return to the Territory costume on retirement. The golden replay changed only in its content version. The 10,000-Life military simulation took 1.10× the baseline time.
 - Phase 9b-1 Pixel renderer and portraits (`01M8FBGJS0NW2VVQEE2GXQ044C`): the 320 × 180 Canvas diorama replaces the SVG stage. Life and Soul portraits appear beside the identity text. Checked in the game on desktop and at 375 px. In a Chrome component fixture at 375 px with 4× CPU throttling, median main-thread scene-change time fell from 9.47 ms to 4.46 ms, with a p95 of 5.28 ms and a maximum of 6.74 ms over 120 Canvas samples. The YAML comment change preserves existing content versions.
 - Phase 9 Playtest & balance pass, three child tickets:
   - 9-1 Balance — `01M8EVDT11GGZEK3YVXSA8RQNW`: harsher bad outcomes on the three dark paths, so each one's worst 10% falls below its bright pair (asserted, ≥ 1 point); after-death fairness compares Role holders only and fails when any of the four Cosmologies (Norse included) has too few to judge; the Ten Courts ladder tops out from Afterlife year 60 to keep the Afterlife within 1.35× a Life's cards.
@@ -46,8 +47,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Pending Bint knowledge candidates.
 
 **Next, in order**
-1. Phase 9b-3 art pass (`01M8FBGK5BKPH9TW78CBH1JDP8`) after 9b-2 lands.
-2. Phase 10 Launch per the table below.
+1. Phase 10 Launch per the table below, after the Phase 9b art pass.
 
 **Known gaps**
 - Rebirth into one's own lineage still reuses only its place and year. The new Life draws a fresh family.

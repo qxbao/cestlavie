@@ -2754,6 +2754,7 @@ type WorkView struct {
 	Retired        bool                   `protobuf:"varint,6,opt,name=retired,proto3" json:"retired,omitempty"`
 	Credentials    []*CredentialView      `protobuf:"bytes,7,rep,name=credentials,proto3" json:"credentials,omitempty"`
 	Focus          string                 `protobuf:"bytes,8,opt,name=focus,proto3" json:"focus,omitempty"`
+	Outfit         string                 `protobuf:"bytes,9,opt,name=outfit,proto3" json:"outfit,omitempty"` // scene vocabulary outfit ID for the held Occupation
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -2840,6 +2841,13 @@ func (x *WorkView) GetCredentials() []*CredentialView {
 func (x *WorkView) GetFocus() string {
 	if x != nil {
 		return x.Focus
+	}
+	return ""
+}
+
+func (x *WorkView) GetOutfit() string {
+	if x != nil {
+		return x.Outfit
 	}
 	return ""
 }
@@ -6214,7 +6222,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\n" +
 	"recognised\x18\x03 \x01(\bR\n" +
 	"recognised\x12\x16\n" +
-	"\x06forged\x18\x04 \x01(\bR\x06forged\"\xa4\x02\n" +
+	"\x06forged\x18\x04 \x01(\bR\x06forged\"\xbc\x02\n" +
 	"\bWorkView\x12\x1e\n" +
 	"\n" +
 	"occupation\x18\x01 \x01(\tR\n" +
@@ -6225,7 +6233,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x06offers\x18\x05 \x03(\v2\x16.cestlavie.v1.JobOfferR\x06offers\x12\x18\n" +
 	"\aretired\x18\x06 \x01(\bR\aretired\x12>\n" +
 	"\vcredentials\x18\a \x03(\v2\x1c.cestlavie.v1.CredentialViewR\vcredentials\x12\x14\n" +
-	"\x05focus\x18\b \x01(\tR\x05focus\"\xd8\x01\n" +
+	"\x05focus\x18\b \x01(\tR\x05focus\x12\x16\n" +
+	"\x06outfit\x18\t \x01(\tR\x06outfit\"\xd8\x01\n" +
 	"\tResidence\x12\x1c\n" +
 	"\tterritory\x18\x01 \x01(\tR\tterritory\x12%\n" +
 	"\x0eterritory_name\x18\x02 \x01(\tR\rterritoryName\x12\x12\n" +

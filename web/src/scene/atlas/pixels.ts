@@ -25,6 +25,10 @@ export function rgba(hex: number, alpha = 255): Rgba {
 export const palette: readonly Rgba[] = colours.map((colour, index) => rgba(colour, index === 0 ? 0 : 255));
 export const farFigure = palette.length;
 
+export function paletteIndex(symbol: string): number {
+  return symbols.indexOf(symbol);
+}
+
 export interface Sprite {
   width: number;
   pixels: Uint8Array;

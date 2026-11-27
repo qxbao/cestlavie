@@ -51,6 +51,7 @@ type SceneVocab struct {
 	Settings     map[string][]SettingFrom `yaml:"settings"`
 	PursuitProps map[string]string        `yaml:"pursuit_props"`
 	Costumes     []string                 `yaml:"costumes"`    // the dress names the web atlas draws
+	Outfits      []string                 `yaml:"outfits"`     // the work outfit names the portrait atlas draws
 	Focal        []string                 `yaml:"focal"`       // prop tags that, on a card, become the focal puppet or prop
 	StageFocal   map[string]string        `yaml:"stage_focal"` // stage id (judgment) → the focal tag of that stage
 
@@ -167,6 +168,14 @@ func (b *Bundle) checkScene(add func(file string, err error)) {
 	}
 	if len(v.Costumes) == 0 {
 		bad("costumes is empty")
+	}
+	// Keep these names aligned with the scene vocabulary schema and the portrait atlas.
+	for _, outfit := range v.Outfits {
+		switch outfit {
+		case "farmer", "worker", "office", "trader", "soldier", "clergy", "healer", "student", "underworld", "artist":
+		default:
+			bad("outfits: unsupported outfit %q", outfit)
+		}
 	}
 	for _, t := range v.Focal {
 		if v.group[t] != SceneProp {

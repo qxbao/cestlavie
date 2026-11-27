@@ -16,6 +16,7 @@ export type FeedItem =
 
 /** The roster as of a year; later years add the time that has passed to the ages. */
 export type Roster = { year: number; figures: Figure[] };
+type ShownYear = Year & { pictureTerritory?: string };
 
 /** Where the Soul is in its cycle (LifeView.stage); an older server leaves it empty, which is a Life. */
 export type Stage = "life" | "judgment" | "afterlife" | "gate" | "potion" | "imprint" | "end" | "kalpa" | "dissolved" | "abiding";
@@ -45,7 +46,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const [snapshot, setSnapshot] = useState<LifeView | null>(null);
   const [queue, setQueue] = useState<Year[]>([]);
   const [feed, setFeed] = useState<FeedItem[]>([]);
-  const [shown, setShown] = useState<Year | null>(null); // the year the player is looking at
+  const [shown, setShown] = useState<ShownYear | null>(null); // the year the player is looking at
   const [roster, setRoster] = useState<Roster | null>(null);
   const [living, setLiving] = useState<Figure[]>([]); // the descendants and old enemies the Afterlife watches
   const [decision, setDecision] = useState<Decision | null>(null);
@@ -162,6 +163,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         updateFeedResidence(shown.year, next.residence);
         setShown({
           ...shown,
+          // Choose may move the Life before Advance supplies a Picture for the destination.
+          pictureTerritory: shown.pictureTerritory ?? shown.residence?.territory ?? next.territory,
           stats: spend && next.money?.year === shown.year ? next.stats ?? shown.stats : shown.stats,
           residence: next.residence ?? shown.residence,
           money: next.money,

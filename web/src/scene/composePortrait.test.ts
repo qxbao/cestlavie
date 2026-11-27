@@ -1,6 +1,23 @@
 import { expect, test } from "vitest";
 import { composePortrait } from "./composePortrait";
 
+test("an employed Life wears the era's work outfit in Territory colours", () => {
+  const life = { kind: "life", age: 30, sex: "female", costume: "viet_modern", era: "old" } as const;
+  const work = { occupation: "army_service", outfit: "soldier", retired: false };
+  const ordinary = composePortrait(life);
+  const old = composePortrait({ ...life, work });
+  const modern = composePortrait({ ...life, work, era: "modern" });
+  const british = composePortrait({ ...life, work, costume: "western_modern" });
+  const colours = (image: typeof old) => Array.from(image.pixels, (pixel) => image.palette[pixel]);
+
+  expect(old.pixels).not.toEqual(ordinary.pixels);
+  expect(modern.pixels).not.toEqual(old.pixels);
+  expect(british.pixels).toEqual(old.pixels);
+  expect(colours(british)).not.toEqual(colours(old));
+  expect(composePortrait({ ...life, work: { ...work, retired: true } })).toEqual(ordinary);
+  expect(composePortrait({ ...life, work: { ...work, occupation: "" } })).toEqual(ordinary);
+});
+
 test("portraits preserve the Life's appearance and the Soul's Role, rank and light", () => {
   const life = { kind: "life", age: 36, sex: "female", costume: "viet_old" } as const;
   const portrait = composePortrait(life);

@@ -1,4 +1,4 @@
-import { bodies, defaultOutfit, faces, outfits, rankMarkers, roleSprites, wanderingSpirit, type AgeBand } from "./atlas/people";
+import { bodies, defaultOutfit, faces, outfits, rankMarkers, roleSprites, wanderingSpirit, type AgeBand, type GarmentLayers } from "./atlas/people";
 import { lookup } from "./atlas/pixels";
 import { stamp, type IndexedFrame } from "./raster";
 
@@ -10,12 +10,12 @@ function ageBand(age: number): AgeBand {
 }
 
 export function drawHuman(target: IndexedFrame, x: number, feet: number, {
-  age, sex, costume,
-}: { age: number; sex?: string; costume?: string }, solid?: number) {
+  age, sex, costume, garment,
+}: { age: number; sex?: string; costume?: string; garment?: GarmentLayers }, solid?: number) {
   const band = ageBand(age);
   const body = bodies[band];
   const top = feet - body.pixels.length / body.width;
-  const clothes = (lookup(outfits, costume) ?? defaultOutfit)[band];
+  const clothes = (garment ?? lookup(outfits, costume) ?? defaultOutfit)[band];
   const face = sex === "female"
     ? band === "elder" ? faces.greyBun : faces.longHair
     : band === "elder" ? faces.greyHair : faces.shortHair;

@@ -530,6 +530,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 	if sl.Stage() == engine.StageJudgment {
 		v.DeathLine = l.DeathLine()
 		v.Residence = residencePB(sl.Content(), l.Residence(), l.Year())
+		v.Work = workPB(l.Work())
 	}
 	if id := sl.Arriving(); id != "" {
 		im := sl.Content().Afterlife.Imprint(id)
@@ -796,7 +797,7 @@ func workPB(w engine.WorkView) *pb.WorkView {
 	return &pb.WorkView{
 		Occupation: w.Occupation, OccupationName: w.OccupationName, Rank: w.Rank,
 		RankName: w.RankName, Offers: jobOffersPB(w.Offers), Retired: w.Retired,
-		Credentials: credentialsPB(w.Credentials), Focus: focus,
+		Credentials: credentialsPB(w.Credentials), Focus: focus, Outfit: w.Outfit,
 	}
 }
 
