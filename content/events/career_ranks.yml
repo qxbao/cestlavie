@@ -97,7 +97,7 @@
           effects: { relations: -3, renown: -2 }
 
 - id: gang_boss
-  status: draft
+  status: reviewed
   title: Địa bàn bỏ ngỏ
   text: Một tay đầu sỏ vừa ngã ngựa, địa bàn ấy đang không người cầm trịch.
   when: age >= 25 && underworld >= 55
@@ -141,9 +141,9 @@
           effects: { underworld: -15, heat: -15, money: 0.4, happiness: 3 }
 
 - id: corrupt_patron
-  status: draft
+  status: reviewed
   title: Chạy chọt
-  text: Một chỗ béo bở vừa có giá, giới thạo tin đều ngầm hiểu cái giá ấy.
+  text: Một chỗ béo bở vừa mở ra, giới thạo tin đều ngầm hiểu cái giá phải trả.
   when: age >= 25 && power >= 10 && wealth >= 10
   pursuits: [corrupt]
   weight: 7
@@ -215,7 +215,7 @@
             - { role: enemy, attachment: 10, loyalty: 0 }
           then: arrest
 - id: work_land_first_shift
-  status: draft
+  status: reviewed
   title: Buổi làm đầu tiên
   text: Bạn đi theo người làm lâu năm để học việc. Vừa tới nơi, người ấy đã bảo bạn xắn tay áo.
   when: occupation_years <= 2
@@ -235,7 +235,7 @@
           text: Người ấy dừng tay giải thích. Đến lượt mình, bạn biết cần để ý chỗ nào.
 
 - id: work_land_read_the_weather
-  status: draft
+  status: reviewed
   title: Nhìn trời tính việc
   text: Trời đang quang, nhưng gió bỗng đổi chiều. Mọi người nhìn sang bạn, chờ xem có nên làm tiếp.
   scene: [day]
@@ -254,7 +254,7 @@
           text: Mưa ập đến vừa lúc xong việc. Bạn về với đôi vai áo ướt sũng.
 
 - id: work_land_new_hands
-  status: draft
+  status: reviewed
   title: Người mới vào làm
   text: Mấy người mới đến đứng chờ bạn chia việc. Có người từng làm qua, có người còn lóng ngóng.
   scene: [day]
@@ -273,7 +273,7 @@
           text: Bạn đi qua từng chỗ làm, chỉ cách cầm dụng cụ và nhắc mọi người hỏi ngay khi vướng.
 
 - id: work_shop_first_task
-  status: draft
+  status: reviewed
   title: Làm thử một lần
   text: Người chỉ việc làm mẫu cho bạn xem, rồi lùi sang một bên để bạn tự làm.
   when: occupation_years <= 2
@@ -293,7 +293,7 @@
           text: Xem kỹ lần nữa, bạn nhận ra mình đã bỏ sót một bước.
 
 - id: work_shop_flawed_batch
-  status: draft
+  status: reviewed
   title: Lô hàng bị trả lại
   text: Một lô hàng vừa giao bị trả lại. Mọi người nhờ bạn dò xem lỗi từ công đoạn nào.
   scene: [day]
@@ -312,7 +312,7 @@
           text: Một người nhớ ra vật liệu hôm ấy khác mọi khi. Cả nhóm quay lại kiểm chỗ đó trước.
 
 - id: work_shop_late_delivery
-  status: draft
+  status: reviewed
   title: Vật liệu về trễ
   text: Bên giao vật liệu báo sẽ đến muộn. Cả nhóm quay sang hỏi bạn nên làm gì trong lúc chờ.
   scene: [day, rain]
@@ -331,7 +331,7 @@
           text: Bạn phát hiện một dụng cụ đã mòn. Cả nhóm đổi kịp trước khi vật liệu đến.
 
 - id: work_service_first_day
-  status: draft
+  status: reviewed
   title: Làm quen chỗ mới
   text: Một người làm cùng dẫn bạn đi một vòng. Bạn cố nhớ tên từng người và chỗ để đồ.
   when: occupation_years <= 2
@@ -351,7 +351,7 @@
           text: Bạn phụ một tay làm nốt phần việc đang dở, nhờ vậy hiểu thêm cách mọi người phối hợp.
 
 - id: work_service_taking_over
-  status: draft
+  status: reviewed
   title: Một buổi thay người
   text: Một người làm cùng xin nghỉ đột xuất. Họ nhờ bạn trông giúp phần việc đang dở.
   scene: [day]
@@ -370,9 +370,9 @@
           text: Mỗi người nhận một phần. Bạn giữ danh sách để cuối buổi kiểm lại cho khỏi sót.
 
 - id: work_service_handover
-  status: draft
+  status: reviewed
   title: Bàn giao công việc
-  text: Người mới tiếp quản phần việc trước đây bạn phụ trách, mang theo cả một danh sách dài những điều muốn hỏi.
+  text: Người mới đến nhận lại phần việc của bạn, tay cầm sẵn cả xấp câu hỏi.
   scene: [day]
   weight: 1
   once: true
@@ -389,7 +389,7 @@
           text: Bạn để lại một tờ ghi chú. Hôm sau, người mới đem tờ giấy đến hỏi thêm đúng một chỗ.
 
 - id: work_discreet_first_task
-  status: draft
+  status: reviewed
   title: Một việc nhỏ
   text: Người dẫn bạn vào nhóm giao cho bạn một việc vặt rồi bảo cứ làm xong đã, chuyện khác tính sau.
   when: occupation_years <= 2
@@ -409,7 +409,7 @@
           text: Họ nói rõ bạn sẽ được bao nhiêu rồi mới giục bạn lên đường.
 
 - id: work_discreet_delayed_pay
-  status: draft
+  status: reviewed
   title: Đến hẹn chưa trả
   text: Đã qua hai lần hẹn mà người thuê bạn vẫn chưa trả đủ tiền công. Mỗi lần gặp, họ lại bảo chờ thêm.
   scene: [night]
@@ -428,7 +428,7 @@
           text: Bạn bảo sẽ quay lại khi họ trả đủ. Mấy ngày sau, họ tự tìm đến.
 
 - id: work_discreet_group_dispute
-  status: draft
+  status: reviewed
   title: Chia phần
   text: Hai người trong nhóm cãi nhau vì ai cũng cho rằng mình bị chia ít. Họ tìm đến bạn để phân xử.
   scene: [night]

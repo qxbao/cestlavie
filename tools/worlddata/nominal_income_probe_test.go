@@ -100,7 +100,7 @@ func TestPeriodCurrencyIncome(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		checkNominalFingerprint(t, string(stable), "c6f0413da6fa38b304b66ee7f0cd36809b1fbcd72a3920e92b30f373c16a59a9")
+		checkNominalFingerprint(t, string(stable), "d5ce9e74c307b167b702e33febb0cc78081b51f6daf6dbe2738689478a58f6e9")
 	})
 
 	anchors := readIncomeEvidence(t, bundle)
