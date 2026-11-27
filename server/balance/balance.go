@@ -72,6 +72,10 @@ type Report struct {
 	Started int
 	Axes    map[string]Dist
 	BySex   map[string]SexReport
+	// MedianLifeYears and MedianDecisionCards describe all sampled Lives, including those
+	// that died before the Pursuit opened.
+	MedianLifeYears     float64
+	MedianDecisionCards float64
 	// YearsPerCard is the average number of years (from age 5) lived per decision card.
 	YearsPerCard float64
 	// ChildhoodCards is the average number of cards per Life at ages 5–13.
@@ -179,6 +183,14 @@ func runLife(c *content.Bundle, target string, job *content.Occupation, seed uin
 	}
 	out.sex = l.Origin().Sex
 	def := c.DefaultPursuit().ID
+	// Sample the optional Family Pursuit for half of the Lives on paths without
+	// spouse encounters. The monk sample models celibacy.
+	withFamily := false
+	if p := c.Pursuit(target); seed%2 == 0 && p != nil && target != "monk" {
+		withFamily = !slices.ContainsFunc(p.Meets, func(m content.Meet) bool {
+			return m.Role == content.RoleSpouse
+		})
+	}
 	for l.Status() != engine.Dead {
 		if l.Status() == engine.Deciding {
 			d := l.Pending()
@@ -204,16 +216,20 @@ func runLife(c *content.Bundle, target string, job *content.Occupation, seed uin
 			continue
 		}
 		main := def
+		secondary := ""
 		for _, p := range l.Pursuits() {
 			if p.ID == target && p.Available {
 				main = target
 				out.onPath++
 			}
+			if withFamily && p.ID == "family" && p.Available {
+				secondary = p.ID
+			}
 		}
 		// Steps the current year and applies the Pursuit from the next one.
 		at := l.Year()
 		// An error after the year ran (the Pursuit closed with the new year) is harmless.
-		if err := l.SetPursuit(at, main, ""); err != nil && l.Year() == at && l.Status() == engine.Running {
+		if err := l.SetPursuit(at, main, secondary); err != nil && l.Year() == at && l.Status() == engine.Running {
 			return out, err
 		}
 		if job != nil && main == target && at-birth.Year >= 18 && l.Status() != engine.Dead {
@@ -230,7 +246,7 @@ func runLife(c *content.Bundle, target string, job *content.Occupation, seed uin
 			out.investments = usage
 		}
 	}
-	out.years = max(0, l.Age()-5)
+	out.years = l.Age()
 	lg := l.Legacy()
 	a := [6]float64{
 		float64(lg.Wealth), float64(lg.Power), float64(lg.Longevity),
@@ -248,7 +264,8 @@ func runLife(c *content.Bundle, target string, job *content.Occupation, seed uin
 func summarise(cfg Config, res []life) Report {
 	r := Report{Pursuit: cfg.Pursuit, Lives: len(res), Cohort: cfg.Cohort, Axes: map[string]Dist{}, Continuations: map[string]int{}}
 	var cards, years, child, caught int
-	for _, l := range res {
+	lifeYears, lifeCards := make([]int, len(res)), make([]int, len(res))
+	for i, l := range res {
 		r.Investments.Assets += l.investments.Assets
 		r.Investments.Habits += l.investments.Habits
 		r.Investments.BrightSpends += l.investments.BrightSpends
@@ -256,7 +273,8 @@ func summarise(cfg Config, res []life) Report {
 		r.Investments.BrightBusinesses += l.investments.BrightBusinesses
 		r.Investments.DarkBusinesses += l.investments.DarkBusinesses
 		cards += l.cards
-		years += l.years
+		years += max(0, l.years-5)
+		lifeYears[i], lifeCards[i] = l.years, l.cards
 		child += l.childCards
 		if l.arrested {
 			caught++
@@ -268,6 +286,7 @@ func summarise(cfg Config, res []life) Report {
 	if cards > 0 {
 		r.YearsPerCard = float64(years) / float64(cards)
 	}
+	r.MedianLifeYears, r.MedianDecisionCards = median(lifeYears), median(lifeCards)
 	r.ChildhoodCards = float64(child) / float64(len(res))
 	r.NeverCaught = 1 - float64(caught)/float64(len(res))
 	var started []life

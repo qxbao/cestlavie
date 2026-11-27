@@ -123,6 +123,90 @@ func TestProofPathsAreBalanced(t *testing.T) {
 	}
 }
 
+// Every Pursuit (and the extra eligible cohorts that once ran denser) keeps one decision card per 2–3 years
+// and a 70-year Life within 15–22 minutes at 1×; the zero-lineage samples are explained (docs/game-design.md).
+func TestPursuitPacing(t *testing.T) {
+	c, err := content.Load(os.DirFS("../../content"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cohorts := map[string]balance.BirthCohort{}
+	for _, p := range phase6fCohorts {
+		cohorts[p.pursuit] = p.birth
+	}
+	check := func(t *testing.T, cfg balance.Config) {
+		r, err := balance.Simulate(c, cfg)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if r.Started == 0 {
+			t.Fatal("no sampled Lives took the Pursuit")
+		}
+		if r.YearsPerCard < 2 || r.YearsPerCard > 3 {
+			t.Errorf("one decision card per %.3f years, want 2-3", r.YearsPerCard)
+		}
+		if r.MedianLifeYears <= 0 || r.MedianDecisionCards <= 0 {
+			t.Fatalf("invalid median Life: %.1f years, %.1f cards", r.MedianLifeYears, r.MedianDecisionCards)
+		}
+		cardsAt70 := 70 * r.MedianDecisionCards / r.MedianLifeYears
+		minutes := estimatedPlayMinutes(70, cardsAt70)
+		t.Logf("%.3f years per decision card (%d entered), 70-year Life in %.2f min at 1x", r.YearsPerCard, r.Started, minutes)
+		if minutes < 15 || minutes > 22 {
+			t.Errorf("70-year Life at 1x takes %.2f min, want 15-22", minutes)
+		}
+		lineage := r.Axes["lineage"]
+		mark := r.Axes["historical_mark"]
+		switch cfg.Pursuit {
+		case "daily", "study", "faith", "revolutionary":
+			t.Logf("Lineage P90 %.1f, Historical Mark P90 %.1f", lineage.P90, mark.P90)
+			if lineage.P90 <= 0 {
+				t.Errorf("no Lineage at P90 on %s, want Lives with children", cfg.Pursuit)
+			}
+		case "monk":
+			t.Logf("Lineage P90 %.1f", lineage.P90)
+			if lineage.P90 != 0 {
+				t.Errorf("Lineage at P90 is %.1f for the celibate monk run, want zero", lineage.P90)
+			}
+		}
+		if cfg.Pursuit == "revolutionary" && mark.P90 <= 0 {
+			t.Error("no Historical Mark at P90 on revolutionary, want some publicly remembered Lives")
+		}
+	}
+	for _, p := range c.Pursuits {
+		t.Run(p.ID, func(t *testing.T) {
+			check(t, balance.Config{Pursuit: p.ID, Cohort: cohorts[p.ID], Lives: 1000, Seed: 1})
+		})
+	}
+	t.Run("additional_cohorts", func(t *testing.T) {
+		for _, cfg := range []balance.Config{
+			{Pursuit: "monk", Cohort: balance.BirthCohort{Territory: "vietnam_south", From: 1900, To: 1920}, Lives: 10000, Seed: 1},
+			{Pursuit: "revolutionary", Cohort: balance.BirthCohort{Territory: "china", From: 1900, To: 1920}, Lives: 10000, Seed: 1},
+			{Pursuit: "healer", Cohort: balance.BirthCohort{Territory: "vietnam_north", From: 1920, To: 1930}, Lives: 10000, Seed: 1},
+		} {
+			t.Run(cfg.Pursuit+"_"+cfg.Cohort.Territory, func(t *testing.T) { check(t, cfg) })
+		}
+	})
+}
+
+func TestVarietyBelowTarget(t *testing.T) {
+	c, err := content.Load(os.DirFS("../../content"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	buckets, err := balance.MeasureVariety(c, defaultVarietySize, 1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := len(c.World.Territories) * len(balance.VarietyPeriods); len(buckets) != want {
+		t.Fatalf("measured %d variety buckets, want %d", len(buckets), want)
+	}
+	for _, b := range buckets {
+		if b.Shared >= 0.30 {
+			t.Errorf("%s %d-%d: %.4f%% overlap, want below 30%%", b.Territory, b.From, b.To, 100*b.Shared)
+		}
+	}
+}
+
 // Bulk simulation of whole cycles (phase 4b): every Realm of the Underworld – Six Paths can be reached
 // (Judgment sends Souls there, or a Soul seeking it gets there), every Role ladder can be climbed to its top,
 // and an Afterlife journey is comparable to a Life in length and in decision cards.

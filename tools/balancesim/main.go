@@ -1,4 +1,4 @@
-// Command balancesim runs N Lives per proof path with a forced Pursuit and prints the
+// Command balancesim runs N Lives per Pursuit and prints the
 // per-axis Legacy distributions (design: Life, "balanced by bulk simulation").
 //
 //	go run ./balancesim -n 10000 ../content
@@ -17,6 +17,7 @@ import (
 
 // cycleSouls is how many Souls are played for the Cycle & Souls rates.
 const cycleSouls = 1500
+const defaultVarietySize = 20
 
 // The World Line report draws futureWorldLines World Lines and plays futureSouls Souls (at most futureMaxLives Lives each) towards the End.
 const (
@@ -24,6 +25,15 @@ const (
 	futureSouls      = 300
 	futureMaxLives   = 12
 )
+
+const (
+	secondsPerLifeYear     = 15 // the 1x clock in the web client
+	secondsPerDecisionCard = 5  // fixed pause for the play-time estimate
+)
+
+func estimatedPlayMinutes(years, cards float64) float64 {
+	return (years*secondsPerLifeYear + cards*secondsPerDecisionCard) / 60
+}
 
 // Paths are the six proof paths and the default Pursuit, in report order.
 var Paths = []string{"civil", "trade", "military", "gang", "corrupt", "con", "daily"}
@@ -52,7 +62,7 @@ func main() {
 	afterlife := flag.Int("afterlife", 0, "play this many whole cycles (Life, Judgment, Afterlife) instead of the proof paths and print the Afterlife report")
 	variety := flag.Bool("variety", true, "also print the variety measure per bucket (skip with -variety=false)")
 	varietyOnly := flag.Bool("variety-only", false, "report only card overlap and brief-card sightings per bucket")
-	varietySize := flag.Int("variety-size", 20, "Number of births per Territory and period in the variety report")
+	varietySize := flag.Int("variety-size", defaultVarietySize, "Number of births per Territory and period in the variety report")
 	future := flag.Bool("future", false, "print only the World Line report: scenario draw rates and Souls reaching the End")
 	flag.Parse()
 	dir := "../content"
@@ -86,6 +96,7 @@ func main() {
 		PrintAfterlife(os.Stdout, r)
 		return
 	}
+	reported := map[string]bool{}
 	reportPath := func(p string, cohort balance.BirthCohort) {
 		r, err := balance.Simulate(b, balance.Config{Pursuit: p, Lives: *n, Seed: *seed, Cohort: cohort})
 		if err != nil {
@@ -93,6 +104,7 @@ func main() {
 			os.Exit(1)
 		}
 		Print(os.Stdout, r)
+		reported[p] = true
 	}
 	for _, p := range Paths {
 		if *only == "" || *only == p {
@@ -105,6 +117,11 @@ func main() {
 			if *only == "" && p.bright != "" {
 				reportPath(p.bright, p.birth)
 			}
+		}
+	}
+	for _, p := range b.Pursuits {
+		if !reported[p.ID] && (*only == "" || *only == p.ID) {
+			reportPath(p.ID, balance.BirthCohort{})
 		}
 	}
 	if *only == "" {
@@ -215,6 +232,9 @@ func Print(w io.Writer, r balance.Report) {
 	}
 	fmt.Fprintf(w, "years/card %.2f  childhood cards/Life %.2f  never caught %.0f%%\n",
 		r.YearsPerCard, r.ChildhoodCards, 100*r.NeverCaught)
+	fmt.Fprintf(w, "median Life %.1f years, %.1f decision cards, estimated 1x play time %.1f min (%d s/year + %d s/card)\n",
+		r.MedianLifeYears, r.MedianDecisionCards, estimatedPlayMinutes(r.MedianLifeYears, r.MedianDecisionCards),
+		secondsPerLifeYear, secondsPerDecisionCard)
 	keys := make([]string, 0, len(r.Continuations))
 	for k := range r.Continuations {
 		keys = append(keys, k)

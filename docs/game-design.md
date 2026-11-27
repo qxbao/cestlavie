@@ -68,6 +68,9 @@ Do not copy the name, text or UI of 1in8b.
 - Choices show a qualitative risk (low / medium / high / reckless), never exact percentages; after the roll, one line explains why (e.g. "high Heat + an incorruptible judge").
 - Pacing: about 15 seconds per year at 1× (a 70-year Life ≈ 18 minutes plus decision pauses), up to 16×; on average one decision card every 2–3 years (25–35 per Life), denser in turning-point years (war, marriage, arrest).
 - Legacy axes: wealth, power, longevity, happiness, lineage, historical mark. Infamy counts toward historical mark exactly like fame.
+- `balancesim` reports median Life years and decision cards for each Pursuit. The 1× play-time estimate adds five seconds per decision card to the 15 seconds per Life year. The pacing check expects a 70-year equivalent to take 15–22 minutes.
+- Lineage counts child Figures. The original single-Pursuit simulation recorded zero lineage on Daily, Study, Faith and Revolutionary because those Pursuits offer no spouse encounters of their own. When a Pursuit offers no spouse encounters, the simulation takes Family as a secondary Pursuit when available in half of the sample. The monk sample models celibacy with a single active Pursuit, so its lineage stays at zero.
+- Historical mark reflects the magnitude of a Life's Renown. The Revolutionary path previously awarded no Renown on its own cards, leaving historical mark at zero through P90 in the simulation. Public outcomes, such as publishing an article, now award Renown.
 - Phase 3 proves balance with 3 bright paths (exams/civil service, trade, military) and 3 dark paths (organized crime from runner to boss, corrupt official, con artist), playable in every era and Territory.
 - Balanced by bulk simulation (`balancesim`), for each bright/dark pair:
   1. composite Legacy median within ±10%;
