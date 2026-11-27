@@ -1,0 +1,107 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+- id: land_reform_asset_loss
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1945-1975
+  scene: [village, ledger]
+  title: "Mảnh ruộng đổi chủ"
+  text: "Đội cải cách mang sổ ra đình. Mảnh ruộng đứng tên bạn được kê vào diện chia lại."
+  when: 'year == 1955 && polity == "drv" && assets["rice_field"]'
+  weight: 22
+  once: true
+  choices:
+    - id: hand_over
+      label: "Giao ruộng theo biên bản"
+      outcomes:
+        - weight: 1
+          text: "Tờ biên bản có dấu đỏ. Vụ tới, một nhà khác xuống cấy trên mảnh ruộng ấy."
+          asset_loss: [rice_field]
+    - id: petition
+      label: "Nộp đơn xin xem lại sổ ruộng"
+      outcomes:
+        - weight: 2
+          bad: true
+          text: "Đơn được nhận, nhưng tên người nhận ruộng vẫn giữ nguyên."
+          asset_loss: [rice_field]
+        - weight: 1
+          text: "Người ghi sổ tìm được văn tự ruộng cũ. Tên bạn vẫn còn trên sổ."
+
+- id: collective_farm_asset_loss
+  status: draft
+  brief: vietnam_north/1945-1975
+  scene: [village, ledger]
+  title: "Ruộng giao cho hợp tác xã"
+  text: "Đợt tập thể hóa về đến làng. Người ghi sổ đi dọc bờ ruộng, đánh dấu những thửa sẽ đưa vào hợp tác xã."
+  when: 'year >= 1958 && year <= 1960 && polity == "drv" && assets["rice_field"]'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Mảnh ruộng nhập vào đồng chung. Từ vụ tới, hợp tác xã phân công người cấy và ghi công theo buổi."
+      asset_loss: [rice_field]
+
+- id: soviet_nationalisation_business_loss
+  status: draft
+  brief: russia/1900-1945
+  scene: [ledger]
+  title: "Nhà nước tiếp quản xưởng"
+  when: 'year >= 1918 && year <= 1920 && (businesses["textile_mill"] || businesses["brick_kiln"])'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người đến tiếp quản niêm phong sổ sách. Từ mai, xưởng làm theo lệnh của ban quản lý mới."
+      business_loss: [textile_mill, brick_kiln]
+
+- id: southern_socialist_transformation_loss
+  status: draft
+  brief: vietnam_south/1975-2000
+  scene: [ledger]
+  title: "Kiểm kê hàng trong kho"
+  when: 'year >= 1975 && year <= 1978 && (assets["shop"] || businesses["rice_mill"] || businesses["textile_mill"])'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Đoàn kiểm kê ghi từng máy và kiện hàng. Cơ sở được giao cho đơn vị quốc doanh quản lý."
+      asset_loss: [shop]
+      business_loss: [rice_mill, textile_mill]
+
+- id: crash_1929_asset_loss
+  status: draft
+  brief: usa/1900-1945
+  scene: [ledger]
+  title: "Cổ phiếu mất trắng"
+  when: 'year >= 1929 && year <= 1932 && assets["shares"]'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Giá giảm qua từng phiên. Công ty phát hành phá sản, số cổ phiếu trong tay bạn chẳng còn đáng gì."
+      asset_loss: [shares]
+
+- id: asian_crisis_1997_business_loss
+  status: draft
+  brief: vietnam_south/1975-2000
+  scene: [ledger]
+  title: "Đơn hàng cuối cùng bị hủy"
+  when: 'year >= 1997 && year <= 1999 && (businesses["textile_mill"] || businesses["trucking"])'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Khách hàng báo ngừng đặt hàng. Bạn bán nốt máy móc để thanh toán những khoản đến hạn rồi đóng cửa."
+      business_loss: [textile_mill, trucking]
+
+- id: financial_crisis_2008_asset_loss
+  status: draft
+  brief: uk/2000-2025
+  scene: [ledger]
+  title: "Ngân hàng thu nhà"
+  when: 'year >= 2008 && year <= 2009 && assets["house"] && wealth < 60'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Lúc túng thiếu, bạn đã đem căn nhà đi thế chấp để vay thêm. Khủng hoảng ập đến, bạn không trả nổi và ngân hàng thu lại nhà."
+      asset_loss: [house]

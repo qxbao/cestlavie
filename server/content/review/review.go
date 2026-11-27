@@ -42,13 +42,13 @@ type Card struct {
 	line int            // line of the status value
 }
 
-// scanDirs are the directories holding cards.
-var scanDirs = []string{"events", "afterlife"}
+// scanPaths are the files and directories holding cards.
+var scanPaths = []string{"events", "afterlife", "investment.yml"}
 
 // List returns every card under dir (the content directory), ordered by file then position.
 func List(dir string) ([]Card, error) {
 	var cards []Card
-	for _, sub := range scanDirs {
+	for _, sub := range scanPaths {
 		var names []string
 		err := filepath.WalkDir(filepath.Join(dir, sub), func(p string, d fs.DirEntry, err error) error {
 			if errors.Is(err, fs.ErrNotExist) {
@@ -106,7 +106,11 @@ func collect(n *yaml.Node, ids []string, section, file string, out *[]Card) {
 			ids = append(slices.Clone(ids), id)
 		}
 		if status != nil && id != "" {
-			c := Card{Key: strings.Join(ids, "/"), Kind: kindOf(section), File: file, Status: status.Value, line: status.Line}
+			key := strings.Join(ids, "/")
+			if file == "investment.yml" {
+				key = "investment:" + section + "/" + key
+			}
+			c := Card{Key: key, Kind: kindOf(section), File: file, Status: status.Value, line: status.Line}
 			for i := 0; i+1 < len(n.Content); i += 2 {
 				v := n.Content[i+1]
 				switch n.Content[i].Value {

@@ -146,28 +146,32 @@ func (l *Life) openMoneyYear() {
 		l.money.YearlyIncome *= l.retirement(l.year).Pension
 	}
 	if l.work.job != nil || l.work.retired {
-		z := math.Log(l.money.YearlyIncome/l.market.medianIncome) / (l.market.incomeSpread * math.Sqrt2)
-		l.money.IncomeRank = int(math.Round(50 * (1 + math.Erf(z))))
+		l.updateIncomeRank()
 	}
 	l.money.LastYearChange, l.money.Budget, l.money.BelowSubsistence = 0, Budget{}, false
+}
+
+func (l *Life) updateIncomeRank() {
+	z := math.Log(max(0, l.money.YearlyIncome)/l.market.medianIncome) / (l.market.incomeSpread * math.Sqrt2)
+	l.money.IncomeRank = int(math.Round(50 * (1 + math.Erf(z))))
 }
 
 func (l *Life) changeMoney(amount float64) {
 	l.money.NetWorth += amount
 	// Spending beyond the cash on hand creates a payable. A payable joins the
 	// existing loan if there is one, or comes due next year without interest.
-	if cash := l.money.NetWorth + l.money.Debt; cash < 0 {
+	if cash := l.money.NetWorth + l.money.Debt - l.investment.value; cash < 0 {
 		if cash > -1e-8 {
-			l.money.NetWorth = -l.money.Debt // arithmetic residue after exhausting cash
+			l.money.NetWorth = l.investment.value - l.money.Debt // arithmetic residue after exhausting cash
 		} else {
 			if l.money.Debt == 0 {
 				l.loan.due = l.year + 1
 			}
-			l.money.Debt = -l.money.NetWorth
+			l.money.Debt = l.investment.value - l.money.NetWorth
 		}
 	}
 	l.money.LastYearChange = l.money.NetWorth - l.moneyOpening
-	l.money.Savings = l.money.NetWorth + l.money.Debt
+	l.money.Savings = l.money.NetWorth + l.money.Debt - l.investment.value
 	l.stats.Wealth = l.market.wealthRank(l.money.NetWorth)
 }
 
@@ -246,11 +250,11 @@ func holdingQuote(holding content.CurrencyHoldingRate, oldNominal float64) Nomin
 
 func (l *Life) settleBudget() (entry Entry, short bool) {
 	income := l.money.YearlyIncome
-	payment := l.workOffDebt(income)
+	payment := l.workOffDebt(max(0, income))
 	floor := 0.55 * l.market.medianIncome
-	spend := min(income-payment+l.money.Savings, max(floor, 0.94*income))
+	spend := max(0, min(income-payment+l.money.Savings, max(floor, 0.94*income)))
 	// Food takes a larger share of smaller budgets. Split the remainder among other needs.
-	foodShare := min(0.75, max(0.12, 0.28*l.market.medianIncome/income))
+	foodShare := min(0.75, max(0.12, 0.28*l.market.medianIncome/max(0, income)))
 	food := spend * foodShare
 	other := spend - food
 	l.money.Budget = Budget{Food: food, Housing: 0.45 * other, Transport: 0.15 * other,

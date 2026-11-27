@@ -1,0 +1,171 @@
+package engine_test
+
+import (
+	"reflect"
+	"slices"
+	"strings"
+	"testing"
+
+	"cestlavie/server/content"
+	"cestlavie/server/internal/engine"
+)
+
+func TestLifeInvestmentReplay(t *testing.T) {
+	c := loadSample(t)
+	c.Investment.Assets = append(c.Investment.Assets, content.Asset{ID: "test_asset", Title: "Xe đạp", Price: .01})
+	c.Investment.Businesses = append(c.Investment.Businesses, content.Business{ID: "test_business", Title: "Lò gạch", Price: .01})
+	c.Investment.Habits = append(c.Investment.Habits, content.Habit{ID: "test_habit", Title: "Thuốc lá"})
+	c.Investment.Spends = append(c.Investment.Spends, content.Spend{ID: "test_spend", Title: "Mua thuốc lá", Dark: true, Risk: "high", Deed: "trade", Habit: "test_habit", MaxPerYear: 1})
+	birth := engine.Birth{Year: 1984, Territory: "vietnam_north"}
+	const seed = 5
+	life, err := engine.Start(c, seed, birth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	before := life.Money()
+	action := "invest:1984:asset:test_asset"
+	if _, err := life.Choose(action); err != nil {
+		t.Fatal(err)
+	}
+	after := life.Investments()
+	if len(after.Assets) != 1 || after.Assets[0].ID != "test_asset" || life.Money().Savings >= before.Savings || life.Money().NetWorth != before.NetWorth {
+		t.Fatalf("buying an Asset should exchange savings for a holding: before %+v, after %+v, holdings %+v", before, life.Money(), after.Assets)
+	}
+	log := []string{action}
+	for _, next := range []string{"invest:1984:business:test_business", "invest:1984:finance:loan", "invest:1984:spend:test_spend"} {
+		if _, err := life.Choose(next); err != nil {
+			t.Fatalf("%s: %v", next, err)
+		}
+		log = append(log, next)
+	}
+	after = life.Investments()
+	if len(after.Businesses) != 1 || life.Money().Debt <= 0 || len(after.Habits) != 1 {
+		t.Fatalf("expected the Business, loan and Habit to be recorded: %+v, debt %.2f", after, life.Money().Debt)
+	}
+	if _, err := life.Choose(log[len(log)-1]); err == nil {
+		t.Fatal("the same spend should be unavailable a second time that year")
+	}
+	replay, err := engine.Replay(c, seed, birth, log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(replay.Investments(), after) || replay.Money() != life.Money() {
+		t.Fatal("the dated investment action did not replay identically")
+	}
+	soul, err := engine.ReplaySoul(c, seed, birth, log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(soul.Life().Investments(), after) {
+		t.Fatal("the Soul did not replay its Life's investments")
+	}
+}
+
+// goldenMortalInvestments plays the real catalogues and a historical loss card through the Soul API.
+func goldenMortalInvestments(t *testing.T, c *content.Bundle) map[string]any {
+	t.Helper()
+	birth := engine.Birth{Year: 1932, Territory: "vietnam_north"}
+	const seed uint64 = 5
+	soul, err := engine.StartSoul(c, seed, birth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var log []string
+	var checkpoints []engine.InvestmentView
+	invested := false
+	for soul.Stage() == engine.StageLife && soul.Life().Year() <= 1955 {
+		years := soul.AdvanceWithSpending()
+		if !invested {
+			for _, y := range years {
+				if y.Year < 1950 || y.Year >= 1955 || y.Investments == nil || y.Money.Debt > 0 {
+					continue
+				}
+				var purchases []string
+				var cashNeeded float64
+				for _, id := range []string{"rice_field", "brick_kiln", "start_gambling"} {
+					i := slices.IndexFunc(y.Investments.Options, func(option engine.SpendOption) bool {
+						return option.ID == id && option.Affordable
+					})
+					if i >= 0 {
+						purchases = append(purchases, y.Investments.Options[i].ChoiceID)
+						if id != "brick_kiln" {
+							cashNeeded += y.Investments.Options[i].Price
+						}
+					}
+				}
+				if len(purchases) != 3 || y.Money.Savings < cashNeeded {
+					continue
+				}
+				soul, err = engine.ReplaySoul(c, seed, birth, log)
+				if err != nil {
+					t.Fatal(err)
+				}
+				for i, action := range purchases {
+					log = append(log, action)
+					if _, err := soul.Choose(action); err != nil {
+						t.Fatalf("quoted action %q: %v", action, err)
+					}
+					if i == 1 {
+						card := soul.Pending()
+						j := slices.IndexFunc(card.Choices, func(choice engine.ChoiceOption) bool {
+							return strings.HasSuffix(choice.ID, ":loan")
+						})
+						if j < 0 {
+							t.Fatal("the Business card should have offered a loan")
+						}
+						log = append(log, card.Choices[j].ID)
+						if _, err := soul.Choose(log[len(log)-1]); err != nil || soul.Life().Money().Debt <= 0 {
+							t.Fatalf("financing did not create a debt: %v", err)
+						}
+					}
+					snapshot := soul.Life().Investments()
+					snapshot.Options = nil
+					checkpoints = append(checkpoints, snapshot)
+					replayed, err := engine.ReplaySoul(c, seed, birth, log)
+					if err != nil || !reflect.DeepEqual(replayed.Life().Investments(), soul.Life().Investments()) ||
+						replayed.Life().Money() != soul.Life().Money() {
+						t.Fatalf("investment checkpoint %q did not replay: %v", action, err)
+					}
+				}
+				if len(checkpoints[2].Habits) != 1 || checkpoints[2].Habits[0].ID != "gambling" ||
+					!slices.ContainsFunc(soul.Life().Deeds(), func(deed engine.Deed) bool {
+						return deed.Kind == "gambling" && deed.Year == y.Year
+					}) {
+					t.Fatal("the dark spend should record the gambling Habit and Deed")
+				}
+				invested = true
+				break
+			}
+			if invested {
+				continue
+			}
+		}
+		if soul.Stage() != engine.StageLife {
+			break
+		}
+		card := soul.Pending()
+		if card == nil {
+			break
+		}
+		action := card.Choices[0].ID
+		log = append(log, action)
+		entries, err := soul.Choose(action)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if card.EventID != "land_reform_asset_loss" || soul.Life().Money().Year != 1955 {
+			continue
+		}
+		if !invested || len(entries) != 1 || entries[0].MoneyChange >= 0 || len(soul.Life().Investments().Assets) != 0 {
+			t.Fatalf("land reform should remove the owned plot: outcome %+v, holdings %+v", entries, soul.Life().Investments().Assets)
+		}
+		replayed, err := engine.ReplaySoul(c, seed, birth, log)
+		if err != nil || !reflect.DeepEqual(replayed.Life().Investments(), soul.Life().Investments()) ||
+			replayed.Life().Money() != soul.Life().Money() {
+			t.Fatalf("historical land loss did not replay: %v", err)
+		}
+		return map[string]any{"seed": seed, "birth": birth, "actions": log, "checkpoints": checkpoints, "land_loss": entries[0]}
+	}
+	t.Fatal("the golden Life never lost its land to reform in 1955")
+	return nil
+}

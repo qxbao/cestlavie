@@ -54,6 +54,9 @@ func parsePursuitAction(a string) (year int, main, second string, ok bool) {
 // unavailable Pursuit (age, Birth Standing, era, Territory) is rejected. A pending decision card
 // at `year` stays pending.
 func (l *Life) SetPursuit(year int, main, second string) error {
+	if l.investment.decision != nil {
+		return fmt.Errorf("the investment card is still pending")
+	}
 	if l.status == Dead {
 		return fmt.Errorf("the Life has ended")
 	}

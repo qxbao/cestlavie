@@ -235,8 +235,9 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 		t.Fatalf("first Life name after restart = %q", got)
 	}
 	workAfter, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: employed.LifeId}))
-	if err != nil || !proto.Equal(employed.Work, workAfter.Msg.Life.Work) {
-		t.Fatalf("Work and Focus did not survive restart: %v, %v", workAfter, err)
+	if err != nil || !proto.Equal(employed.Work, workAfter.Msg.Life.Work) ||
+		!proto.Equal(employed.Investments, workAfter.Msg.Life.Investments) {
+		t.Fatalf("Work, Focus and investments did not survive restart: %v, %v", workAfter, err)
 	}
 	// Play on until death.
 	for i := 0; i < 100; i++ {
@@ -288,8 +289,25 @@ func workCheckpoint(t *testing.T, ctx context.Context, client cestlaviev1connect
 					!proto.Equal(focused.Msg.Years[0].GetDecision(), y.GetDecision()) {
 					t.Fatal("Focus change altered the pending job board")
 				}
+				investments := focused.Msg.Years[0].GetInvestments()
+				bicycle := slices.IndexFunc(investments.GetOptions(), func(option *pb.SpendOption) bool {
+					return option.GetId() == "bicycle" && option.GetAffordable()
+				})
+				if bicycle < 0 {
+					t.Fatal("the working-age Year should quote an affordable bicycle")
+				}
+				bought, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+					LifeId: id, DecisionNo: focused.Msg.Life.DecisionNo, ChoiceId: investments.Options[bicycle].GetChoiceId(),
+				}))
+				if err != nil {
+					t.Fatal(err)
+				}
+				if got := bought.Msg.Life.GetInvestments().GetAssets(); len(got) != 1 || got[0].GetId() != "bicycle" ||
+					bought.Msg.Life.GetMoney().GetYear() != y.Year {
+					t.Fatalf("the purchase must belong to the quoted year: %v", bought.Msg.Life)
+				}
 				_, err = client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
-					LifeId: id, DecisionNo: focused.Msg.Life.DecisionNo, ChoiceId: y.GetDecision().GetChoices()[0].GetId(),
+					LifeId: id, DecisionNo: bought.Msg.Life.DecisionNo, ChoiceId: y.GetDecision().GetChoices()[0].GetId(),
 				}))
 				if err != nil {
 					t.Fatal(err)

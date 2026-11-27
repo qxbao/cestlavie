@@ -27,11 +27,12 @@ type BirthCohort struct {
 
 // Config selects what to simulate.
 type Config struct {
-	Pursuit string // main Pursuit forced from the first year it is available
-	Lives   int
-	Seed    uint64 // Life i uses seed Seed+i
-	Workers int    // 0 = one per CPU
-	Cohort  BirthCohort
+	Pursuit         string // main Pursuit forced from the first year it is available
+	Lives           int
+	Seed            uint64 // Life i uses seed Seed+i
+	Workers         int    // 0 = one per CPU
+	Cohort          BirthCohort
+	WithInvestments bool // play one optional investment round on a seeded sample
 }
 
 // Dist summarises the distribution of one Legacy axis over the simulated Lives.
@@ -79,6 +80,14 @@ type Report struct {
 	NeverCaught float64
 	// Continuations counts the choices taken on arrest cards ("<card>/<choice>").
 	Continuations map[string]int
+	Investments   InvestmentUsage
+}
+
+// InvestmentUsage counts successful optional actions in a proof-path run.
+type InvestmentUsage struct {
+	Assets, Habits                   int
+	BrightSpends, DarkSpends         int
+	BrightBusinesses, DarkBusinesses int
 }
 
 // SexReport describes the Lives that entered the path.
@@ -95,6 +104,7 @@ type life struct {
 	arrested     bool
 	onPath       int // years lived with the forced Pursuit as the main one
 	conts        []string
+	investments  InvestmentUsage
 }
 
 func birthRange(c *content.Bundle, cohort BirthCohort) (int, int, error) {
@@ -117,10 +127,10 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
-	var job string
+	var job *content.Occupation
 	for _, occupation := range c.Occupations {
 		if occupation.Pursuit == cfg.Pursuit && occupation.ProofPath {
-			job = occupation.ID
+			job = occupation
 			break
 		}
 	}
@@ -144,7 +154,7 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 				seed := cfg.Seed + uint64(i)
 				year := from + int(rand.New(rand.NewPCG(seed, 0xbb67ae8584caa73b)).IntN(to-from+1))
 				birth := engine.Birth{Year: year, Territory: cfg.Cohort.Territory}
-				res[i], errs[i] = runLife(&open, cfg.Pursuit, job, seed, birth)
+				res[i], errs[i] = runLife(&open, cfg.Pursuit, job, seed, birth, cfg.WithInvestments)
 			}
 		})
 	}
@@ -160,7 +170,7 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 // endlessWorldYears pushes the simulated world's last year out of reach of any Life.
 const endlessWorldYears = 200
 
-func runLife(c *content.Bundle, target, job string, seed uint64, birth engine.Birth) (life, error) {
+func runLife(c *content.Bundle, target string, job *content.Occupation, seed uint64, birth engine.Birth, investments bool) (life, error) {
 	var out life
 	pick := rand.New(rand.NewPCG(seed, 0x6a09e667f3bcc909))
 	l, err := engine.Start(c, seed, birth)
@@ -206,10 +216,18 @@ func runLife(c *content.Bundle, target, job string, seed uint64, birth engine.Bi
 		if err := l.SetPursuit(at, main, ""); err != nil && l.Year() == at && l.Status() == engine.Running {
 			return out, err
 		}
-		if job != "" && main == target && at-birth.Year >= 18 && l.Status() != engine.Dead {
-			if takeProofOccupation(l, job, at) {
+		if job != nil && main == target && at-birth.Year >= 18 && l.Status() != engine.Dead {
+			if takeProofOccupation(l, job.ID, at) {
 				out.cards++
 			}
+		}
+		if investments && seed%4 == 0 && at-birth.Year == 23 && l.Status() != engine.Dead {
+			dark := job != nil && job.Kind == "dark"
+			usage, err := takeProofInvestments(l, dark)
+			if err != nil {
+				return out, err
+			}
+			out.investments = usage
 		}
 	}
 	out.years = max(0, l.Age()-5)
@@ -231,6 +249,12 @@ func summarise(cfg Config, res []life) Report {
 	r := Report{Pursuit: cfg.Pursuit, Lives: len(res), Cohort: cfg.Cohort, Axes: map[string]Dist{}, Continuations: map[string]int{}}
 	var cards, years, child, caught int
 	for _, l := range res {
+		r.Investments.Assets += l.investments.Assets
+		r.Investments.Habits += l.investments.Habits
+		r.Investments.BrightSpends += l.investments.BrightSpends
+		r.Investments.DarkSpends += l.investments.DarkSpends
+		r.Investments.BrightBusinesses += l.investments.BrightBusinesses
+		r.Investments.DarkBusinesses += l.investments.DarkBusinesses
 		cards += l.cards
 		years += l.years
 		child += l.childCards
@@ -272,6 +296,49 @@ func summarise(cfg Config, res []life) Report {
 		r.Axes[name] = distribution(vals)
 	}
 	return r
+}
+
+func takeProofInvestments(l *engine.Life, dark bool) (InvestmentUsage, error) {
+	business, spend, habit := "vegetable_stall", "help_neighbor", "start_tobacco"
+	if dark {
+		business, spend, habit = "gambling_den", "bribe", "start_gambling"
+	}
+	var used InvestmentUsage
+	for _, id := range []string{business, spend, habit, "boat"} {
+		options := l.Investments().Options
+		i := slices.IndexFunc(options, func(o engine.SpendOption) bool { return o.ID == id && o.Affordable })
+		if i == -1 {
+			continue
+		}
+		option := options[i]
+		if _, err := l.Choose(option.ChoiceID); err != nil {
+			return used, fmt.Errorf("proof path investment %q: %w", id, err)
+		}
+		switch id {
+		case business:
+			card := l.Pending()
+			if _, err := l.Choose(card.Choices[0].ID); err != nil {
+				return used, fmt.Errorf("proof path financing %q: %w", id, err)
+			}
+			if option.Dark {
+				used.DarkBusinesses++
+			} else {
+				used.BrightBusinesses++
+			}
+		case spend, habit:
+			if option.Dark {
+				used.DarkSpends++
+			} else {
+				used.BrightSpends++
+			}
+			if id == habit {
+				used.Habits++
+			}
+		default:
+			used.Assets++
+		}
+	}
+	return used, nil
 }
 
 func distribution(vals []float64) Dist {

@@ -34,7 +34,7 @@ func TestProofPathsAreBalanced(t *testing.T) {
 	}
 	reports := map[string]balance.Report{}
 	for _, p := range Paths {
-		r, err := balance.Simulate(c, balance.Config{Pursuit: p, Lives: n, Seed: 1})
+		r, err := balance.Simulate(c, balance.Config{Pursuit: p, Lives: n, Seed: 1, WithInvestments: true})
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -42,6 +42,14 @@ func TestProofPathsAreBalanced(t *testing.T) {
 		var sb strings.Builder
 		Print(&sb, r)
 		t.Log("\n" + sb.String())
+		t.Logf("%s: investment actions %+v", p, r.Investments)
+		spends, businesses := r.Investments.BrightSpends, r.Investments.BrightBusinesses
+		if p == "corrupt" || p == "con" || p == "gang" {
+			spends, businesses = r.Investments.DarkSpends, r.Investments.DarkBusinesses
+		}
+		if spends < n/100 || businesses < n/100 || r.Investments.Assets < n/100 || r.Investments.Habits < n/100 {
+			t.Errorf("%s: too few Lives took a spend and opened a Business to exercise both systems", p)
+		}
 
 		if r.Started < n/2 {
 			t.Errorf("%s: only %d of %d Lives walked the path", p, r.Started, n)
@@ -103,7 +111,9 @@ func TestProofPathsAreBalanced(t *testing.T) {
 
 	// Wall time, measured while the slow gate runs packages in parallel: warn above the 60 s target,
 	// fail only above twice that (same rule as make check).
-	switch d := time.Since(start); {
+	d := time.Since(start)
+	t.Logf("%d seeded Lives, including %d on the six proof paths, completed in %v", n*len(Paths), n*6, d)
+	switch {
 	case d > 2*time.Minute:
 		t.Errorf("the balance run took %v, want under 60s", d)
 	case d > time.Minute:

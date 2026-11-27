@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Life investment catalogues",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["assets", "businesses", "spends", "hobbies", "habits"],
+  "properties": {
+    "assets": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/asset"}},
+    "businesses": {"type": "array", "minItems": 20, "maxItems": 30, "items": {"$ref": "#/$defs/business"}},
+    "spends": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/spend"}},
+    "hobbies": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/hobby"}},
+    "habits": {"type": "array", "minItems": 4, "items": {"$ref": "#/$defs/habit"}}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "text": {"type": "string", "minLength": 1},
+    "positive": {"type": "number", "exclusiveMinimum": 0},
+    "nonnegative": {"type": "number", "minimum": 0},
+    "risk": {"enum": ["low", "medium", "high", "reckless"]},
+    "effects": {
+      "type": "object",
+      "properties": {"money": {"type": "number"}},
+      "patternProperties": {"^(health|happiness|relations|knowledge|power|renown|heat|underworld|devotion)$": {"type": "integer"}},
+      "additionalProperties": false
+    },
+    "card": {
+      "type": "object",
+      "required": ["id", "title", "text", "status", "scene"],
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "text": {"$ref": "#/$defs/text"},
+        "status": {"enum": ["draft", "checked", "reviewed"]},
+        "scene": {"type": "array", "minItems": 1, "items": {"type": "string"}}
+      }
+    },
+    "darkRisk": {"if": {"required": ["dark"], "properties": {"dark": {"const": true}}}, "then": {"required": ["risk"]}},
+    "asset": {
+      "type": "object",
+      "required": ["id", "title", "price"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "price": {"$ref": "#/$defs/positive"},
+        "yield": {"$ref": "#/$defs/nonnegative"}, "upkeep": {"$ref": "#/$defs/nonnegative"},
+        "transport": {"type": "string"}, "when": {"type": "string"}, "effects": {"$ref": "#/$defs/effects"}
+      }
+    },
+    "business": {
+      "allOf": [{"$ref": "#/$defs/card"}, {"$ref": "#/$defs/darkRisk"}],
+      "required": ["price", "return"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "price": {"$ref": "#/$defs/positive"}, "return": {"$ref": "#/$defs/positive"},
+        "dark": {"type": "boolean"}, "risk": {"$ref": "#/$defs/risk"}, "when": {"type": "string"}
+      }
+    },
+    "spend": {
+      "allOf": [{"$ref": "#/$defs/card"}, {"$ref": "#/$defs/darkRisk"}],
+      "required": ["price", "max_per_year"],
+      "unevaluatedProperties": false,
+      "properties": {
+        "price": {"$ref": "#/$defs/nonnegative"}, "max_per_year": {"type": "integer", "minimum": 1},
+        "when": {"type": "string"}, "dark": {"type": "boolean"}, "risk": {"$ref": "#/$defs/risk"},
+        "effects": {"$ref": "#/$defs/effects"}, "deed": {"$ref": "#/$defs/id"}, "hobby": {"$ref": "#/$defs/id"},
+        "habit": {"$ref": "#/$defs/id"}
+      }
+    },
+    "hobby": {
+      "type": "object",
+      "required": ["id", "title", "max_level"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "max_level": {"type": "integer", "minimum": 1}
+      }
+    },
+    "habit": {
+      "type": "object",
+      "required": ["id", "title", "cost", "health_cost", "addiction_risk", "quit"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "cost": {"$ref": "#/$defs/positive"},
+        "health_cost": {"type": "integer", "minimum": 1}, "addiction_risk": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+        "quit": {"allOf": [{"$ref": "#/$defs/card"}], "unevaluatedProperties": false}
+      }
+    }
+  }
+}

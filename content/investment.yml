@@ -1,0 +1,467 @@
+# yaml-language-server: $schema=schema/investment.schema.json
+assets:
+  - id: bicycle
+    title: "Xe đạp"
+    price: 0.025
+    upkeep: 0.002
+    transport: "Đi xe đạp"
+    when: 'age >= 12 && year >= 1885'
+  - id: rice_field
+    title: "Mảnh ruộng"
+    price: 0.16
+    yield: 0.022
+    when: 'age >= 18 && (territory startsWith "vietnam" || territory in ["china", "india"])'
+  - id: house
+    title: "Căn nhà"
+    price: 0.8
+    upkeep: 0.012
+    effects: {happiness: 1}
+    when: 'age >= 18'
+  - id: buffalo
+    title: "Con trâu"
+    price: 0.18
+    yield: 0.018
+    upkeep: 0.005
+    when: 'age >= 18 && (territory startsWith "vietnam" || territory in ["china", "india"])'
+  - id: boat
+    title: "Ghe gỗ"
+    price: 0.11
+    yield: 0.012
+    upkeep: 0.004
+    transport: "Đi ghe"
+    when: 'age >= 16'
+  - id: motorbike
+    title: "Xe máy"
+    price: 0.14
+    upkeep: 0.006
+    transport: "Đi xe máy"
+    when: 'age >= 16 && year >= 1950'
+  - id: car
+    title: "Ô tô"
+    price: 0.65
+    upkeep: 0.027
+    transport: "Đi ô tô"
+    when: 'age >= 18 && year >= 1905'
+  - id: shop
+    title: "Gian hàng"
+    price: 0.31
+    yield: 0.026
+    upkeep: 0.006
+    when: 'age >= 18'
+  - id: gold
+    title: "Vàng để dành"
+    price: 0.08
+    when: 'age >= 16'
+  - id: shares
+    title: "Cổ phiếu"
+    price: 0.09
+    yield: 0.013
+    when: 'age >= 18 && (territory in ["uk", "usa"] || year >= 2000)'
+
+businesses:
+  - id: brick_kiln
+    title: "Lò gạch"
+    text: "Thợ trong làng đã nhận lời đến nhóm lò, miễn là bạn lo được tiền củi."
+    status: draft
+    scene: [village, hearth]
+    price: 0.12
+    return: 0.045
+    when: 'age >= 18'
+  - id: rice_mill
+    title: "Xưởng xay xát"
+    text: "Mấy nhà quanh vùng muốn mang thóc đến xay. Bạn tính tiền máy và tiền thuê người."
+    status: draft
+    scene: [village, ledger]
+    price: 0.14
+    return: 0.053
+    when: 'age >= 18 && (territory startsWith "vietnam" || territory in ["china", "india"])'
+  - id: vegetable_stall
+    title: "Sạp rau"
+    text: "Bạn đã tìm được một chỗ ngồi gần lối vào chợ."
+    status: draft
+    scene: [market, market_stall]
+    price: 0.025
+    return: 0.021
+    when: 'age >= 18'
+  - id: tailor_shop
+    title: "Tiệm may"
+    text: "Có người mang đến mảnh vải đầu tiên và hẹn ngày lấy áo."
+    status: draft
+    scene: [ledger]
+    price: 0.04
+    return: 0.028
+    when: 'age >= 18'
+  - id: carpentry_shop
+    title: "Xưởng mộc"
+    text: "Bạn có thể nhận đơn đóng bàn ghế nếu sắm thêm dụng cụ."
+    status: draft
+    scene: [ledger]
+    price: 0.055
+    return: 0.042
+    when: 'age >= 18'
+  - id: ferry
+    title: "Bến đò"
+    text: "Người qua sông phải đợi lâu vào phiên chợ. Bạn tính sắm thêm một chiếc đò."
+    status: draft
+    scene: [village]
+    price: 0.09
+    return: 0.041
+    when: 'age >= 18'
+  - id: bakery
+    title: "Lò bánh"
+    text: "Chủ quán ngoài phố ngỏ ý lấy bánh đều đặn vào mỗi sáng."
+    status: draft
+    scene: [market, hearth]
+    price: 0.07
+    return: 0.037
+    when: 'age >= 18'
+  - id: print_shop
+    title: "Nhà in"
+    text: "Mấy cửa tiệm quanh phố hỏi bạn có nhận in tờ quảng cáo hay không."
+    status: draft
+    scene: [ledger]
+    price: 0.14
+    return: 0.045
+    when: 'age >= 18'
+  - id: textile_mill
+    title: "Xưởng dệt"
+    text: "Đã có người hỏi đặt vải. Bạn cần tiền mua khung dệt và thuê thợ."
+    status: draft
+    scene: [ledger]
+    price: 0.23
+    return: 0.055
+    when: 'age >= 18'
+  - id: bicycle_repair
+    title: "Tiệm sửa xe đạp"
+    text: "Trước cửa nhà có đủ chỗ kê một giá sửa xe."
+    status: draft
+    scene: [ledger]
+    price: 0.035
+    return: 0.025
+    when: 'age >= 18 && year >= 1885'
+  - id: auto_repair
+    title: "Xưởng sửa ô tô"
+    text: "Một người quen có thể sang lại cho bạn bộ đồ nghề và chỗ làm."
+    status: draft
+    scene: [ledger]
+    price: 0.15
+    return: 0.057
+    when: 'age >= 18 && year >= 1910'
+  - id: trucking
+    title: "Đội xe chở hàng"
+    text: "Chủ kho muốn có xe chở hàng đều đặn mỗi tuần."
+    status: draft
+    scene: [ledger]
+    price: 0.22
+    return: 0.062
+    when: 'age >= 18 && year >= 1925'
+  - id: software
+    title: "Công ty phần mềm"
+    text: "Một cửa hàng muốn đặt chương trình quản lý sổ sách. Đơn ấy đủ để bạn thuê người đầu tiên."
+    status: draft
+    scene: [ledger]
+    price: 0.1
+    return: 0.07
+    when: 'age >= 18 && year >= 1985'
+  - id: gambling_den
+    title: "Sòng bạc ngầm"
+    text: "Một chủ nhà chịu cho thuê gian phía sau. Hàng xóm đã để ý chuyện người lạ ra vào ban đêm."
+    status: draft
+    scene: [night, gambling_table]
+    price: 0.065
+    return: 0.08
+    dark: true
+    risk: high
+    when: 'age >= 18'
+  - id: smuggling_ring
+    title: "Đường dây buôn lậu"
+    text: "Một mối quen muốn góp vốn. Hàng có thể bị giữ trước khi đến tay người mua."
+    status: draft
+    scene: [ledger]
+    price: 0.12
+    return: 0.083
+    dark: true
+    risk: high
+    when: 'age >= 18'
+  - id: loan_sharking
+    title: "Cho vay nặng lãi"
+    text: "Người quen dẫn đến vài người cần vay gấp. Bạn biết có người sẽ khó trả đúng hẹn."
+    status: draft
+    scene: [ledger]
+    price: 0.065
+    return: 0.067
+    dark: true
+    risk: high
+    when: 'age >= 18'
+  - id: bootleg_distillery
+    title: "Lò rượu lậu"
+    text: "Có người hỏi mua cả mẻ trước khi bạn nhóm lò. Nhà bên đã ngửi thấy mùi men."
+    status: draft
+    scene: [night, hearth]
+    price: 0.08
+    return: 0.066
+    dark: true
+    risk: high
+    when: 'age >= 18'
+  - id: illicit_pawnshop
+    title: "Tiệm cầm đồ mờ ám"
+    text: "Người bán nhờ bạn đừng hỏi món hàng từ đâu ra. Có thể chủ cũ vẫn đang tìm nó."
+    status: draft
+    scene: [ledger]
+    price: 0.09
+    return: 0.078
+    dark: true
+    risk: high
+    when: 'age >= 18'
+  - id: forgery_shop
+    title: "Xưởng giấy tờ giả"
+    text: "Một khách quen trả trước, nhưng muốn bạn giao giấy tờ dưới tên người khác."
+    status: draft
+    scene: [ledger]
+    price: 0.07
+    return: 0.074
+    dark: true
+    risk: high
+    when: 'age >= 18'
+  - id: stolen_goods
+    title: "Mối tiêu thụ đồ trộm"
+    text: "Có người mang tới một món đồ còn nguyên dấu của chủ cũ."
+    status: draft
+    scene: [ledger]
+    price: 0.065
+    return: 0.075
+    dark: true
+    risk: high
+    when: 'age >= 18'
+  - id: counterfeit_goods
+    title: "Xưởng hàng nhái"
+    text: "Mối bán hàng hứa lấy hết lô đầu. Người mua có thể sớm nhận ra món đồ giả."
+    status: draft
+    scene: [ledger]
+    price: 0.11
+    return: 0.082
+    dark: true
+    risk: high
+    when: 'age >= 18'
+  - id: illegal_logging
+    title: "Đội khai thác gỗ lậu"
+    text: "Mối mua gỗ giục bạn nhận chuyến này. Chuyến trước đã có người bị giữ."
+    status: draft
+    scene: [ledger]
+    price: 0.13
+    return: 0.083
+    dark: true
+    risk: high
+    when: 'age >= 18'
+  - id: protection_racket
+    title: "Đường dây thu tiền bảo kê"
+    text: "Một chủ quán đã nhờ hàng xóm làm chứng về những lần bị đòi tiền."
+    status: draft
+    scene: [ledger]
+    price: 0.045
+    return: 0.072
+    dark: true
+    risk: high
+    when: 'age >= 18'
+  - id: false_investment
+    title: "Hội góp vốn bịp"
+    text: "Một người góp vốn bắt đầu hỏi xem việc làm ăn bạn rao có thật không."
+    status: draft
+    scene: [ledger]
+    price: 0.055
+    return: 0.08
+    dark: true
+    risk: high
+    when: 'age >= 18'
+
+spends:
+  - id: help_neighbor
+    title: "Đỡ đần hàng xóm"
+    text: "Bạn góp một ít tiền để nhà bên kịp lo bữa tối."
+    status: draft
+    scene: [hearth]
+    when: 'age >= 18'
+    price: 0.007
+    max_per_year: 1
+    effects: {relations: 2, happiness: 1}
+    deed: charity
+  - id: doctor
+    title: "Đi khám bệnh"
+    text: "Bạn dành một buổi đi khám rồi về nghỉ."
+    status: draft
+    scene: [desk]
+    when: 'age >= 18'
+    price: 0.018
+    max_per_year: 1
+    effects: {health: 3}
+  - id: bribe
+    title: "Lót tay để hồ sơ được xét"
+    text: "Bạn đưa tiền. Hồ sơ được xét, nhưng chuyện này đã đến tai một người khác."
+    status: draft
+    scene: [desk, envelope]
+    when: 'age >= 18'
+    price: 0.014
+    max_per_year: 1
+    effects: {heat: 1, power: 1}
+    deed: bribery
+    dark: true
+    risk: medium
+  - id: buy_silence
+    title: "Mua sự im lặng"
+    text: "Người biết chuyện đã nhận tiền. Bạn vẫn thấy họ tránh mặt mình."
+    status: draft
+    scene: [night, envelope]
+    when: 'age >= 18'
+    price: 0.022
+    max_per_year: 1
+    effects: {heat: -2, relations: -1}
+    deed: bribery
+    dark: true
+    risk: high
+  - id: practice_reading
+    title: "Mua sách"
+    text: "Bạn mang một cuốn sách về đọc dần."
+    status: draft
+    scene: [desk]
+    when: 'age >= 10'
+    price: 0.012
+    max_per_year: 1
+    effects: {knowledge: 2, happiness: 1}
+    hobby: reading
+  - id: practice_gardening
+    title: "Trồng cây"
+    text: "Bạn chừa một khoảnh đất nhỏ để trồng cây."
+    status: draft
+    scene: [village]
+    when: 'age >= 10'
+    price: 0.01
+    max_per_year: 1
+    effects: {happiness: 2}
+    hobby: gardening
+  - id: practice_music
+    title: "Tập chơi nhạc"
+    text: "Bạn dành một buổi để tập lại đoạn nhạc còn vấp."
+    status: draft
+    scene: [hearth]
+    when: 'age >= 10'
+    price: 0.022
+    max_per_year: 1
+    effects: {happiness: 2, relations: 1}
+    hobby: music
+  - id: practice_photography
+    title: "Tập chụp ảnh"
+    text: "Bạn mang máy ảnh ra ngoài và chụp hết buổi chiều."
+    status: draft
+    scene: [market]
+    when: 'age >= 10 && year >= 1900'
+    price: 0.03
+    max_per_year: 1
+    effects: {happiness: 2}
+    hobby: photography
+  - id: practice_walking
+    title: "Đi dạo"
+    text: "Bạn rủ một người quen cùng đi bộ."
+    status: draft
+    scene: [day]
+    when: 'age >= 10'
+    price: 0.003
+    max_per_year: 1
+    effects: {health: 1, happiness: 1}
+    hobby: walking
+  - id: start_tobacco
+    title: "Mua thuốc lá"
+    text: "Bạn mua một gói thuốc để dùng dần."
+    status: draft
+    scene: [market_stall]
+    when: 'age >= 18'
+    price: 0.004
+    max_per_year: 1
+    habit: tobacco
+    risk: low
+  - id: start_alcohol
+    title: "Mua rượu"
+    text: "Bạn nhận chai rượu từ tay chủ quán."
+    status: draft
+    scene: [market_stall]
+    when: 'age >= 18'
+    price: 0.007
+    max_per_year: 1
+    habit: alcohol
+    risk: low
+  - id: start_opium
+    title: "Mua thuốc phiện"
+    text: "Bạn tiêu một phần tiền dành dụm vào thuốc phiện."
+    status: draft
+    scene: [night]
+    when: 'age >= 18 && year < 1980 && (territory startsWith "vietnam" || territory in ["china", "india"])'
+    price: 0.013
+    max_per_year: 1
+    habit: opium
+    risk: high
+    dark: true
+    deed: trade
+  - id: start_gambling
+    title: "Đặt cược"
+    text: "Bạn đặt tiền lên chiếu. Hết ván, bạn đứng dậy tay không."
+    status: draft
+    scene: [gambling_table]
+    when: 'age >= 18'
+    price: 0.008
+    max_per_year: 1
+    habit: gambling
+    deed: gambling
+    risk: medium
+    dark: true
+
+hobbies:
+  - {id: reading, title: "Đọc sách", max_level: 5}
+  - {id: gardening, title: "Làm vườn", max_level: 5}
+  - {id: music, title: "Chơi nhạc", max_level: 5}
+  - {id: photography, title: "Chụp ảnh", max_level: 5}
+  - {id: walking, title: "Đi bộ", max_level: 5}
+
+habits:
+  - id: tobacco
+    title: "Hút thuốc"
+    cost: 0.007
+    health_cost: 1
+    addiction_risk: 0.2
+    quit:
+      id: quit_tobacco
+      title: "Bỏ thuốc lá"
+      text: "Bạn đặt gói thuốc xuống. Ngày mai sẽ là ngày đầu tiên không hút."
+      status: draft
+      scene: [hearth]
+  - id: alcohol
+    title: "Uống rượu"
+    cost: 0.009
+    health_cost: 1
+    addiction_risk: 0.17
+    quit:
+      id: quit_alcohol
+      title: "Bỏ rượu"
+      text: "Bạn hẹn gặp bạn bè ở một chỗ không bán rượu."
+      status: draft
+      scene: [day]
+  - id: opium
+    title: "Hút thuốc phiện"
+    cost: 0.025
+    health_cost: 2
+    addiction_risk: 0.4
+    quit:
+      id: quit_opium
+      title: "Cai thuốc phiện"
+      text: "Bạn nhờ một người thân ở lại với mình trong những ngày đầu."
+      status: draft
+      scene: [hearth]
+  - id: gambling
+    title: "Cờ bạc"
+    cost: 0.015
+    health_cost: 1
+    addiction_risk: 0.28
+    quit:
+      id: quit_gambling
+      title: "Bỏ cờ bạc"
+      text: "Bạn hẹn gặp bạn bè ở một nơi không có chiếu bạc."
+      status: draft
+      scene: [day]

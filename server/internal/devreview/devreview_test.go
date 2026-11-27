@@ -1,6 +1,7 @@
 package devreview
 
 import (
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -67,5 +68,52 @@ func TestApproveAndFlag(t *testing.T) {
 	}
 	if rec := serve(t, dir, "GET", Prefix+"cards", "", "203.0.113.9:80"); rec.Code != http.StatusForbidden {
 		t.Fatalf("a non-local request must be refused, got %d", rec.Code)
+	}
+}
+
+func TestApproveInvestmentWithSharedSlug(t *testing.T) {
+	dir := t.TempDir()
+	file := filepath.Join(dir, "investment.yml")
+	const catalogue = `businesses:
+  - id: bakery
+    title: Lò bánh
+    status: draft
+spends:
+  - id: bakery
+    title: Mua bánh
+    status: draft
+`
+	if err := os.WriteFile(file, []byte(catalogue), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	const local = "127.0.0.1:5000"
+	rec := serve(t, dir, "GET", Prefix+"cards", "", local)
+	var cards []struct{ Key, Title string }
+	if err := json.Unmarshal(rec.Body.Bytes(), &cards); rec.Code != http.StatusOK || err != nil || len(cards) != 2 {
+		t.Fatalf("list: %d %s (%v)", rec.Code, rec.Body, err)
+	}
+	var key string
+	for _, card := range cards {
+		if card.Title == "Lò bánh" {
+			key = card.Key
+		}
+	}
+	if key == "" {
+		t.Fatal("Business is missing from the review list")
+	}
+	body, err := json.Marshal(map[string]string{"key": key, "action": "approve"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	rec = serve(t, dir, "POST", Prefix+"decision", string(body), local)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("approve: %d %s", rec.Code, rec.Body)
+	}
+	raw, err := os.ReadFile(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := strings.Replace(catalogue, "status: draft", "status: reviewed", 1); string(raw) != want {
+		t.Fatalf("approve must update only the Business card:\n%s", raw)
 	}
 }

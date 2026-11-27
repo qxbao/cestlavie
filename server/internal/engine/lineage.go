@@ -80,7 +80,7 @@ func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 		}
 		if ly.rng.Float64() < min(q, 1) {
 			f.Alive, ly.dirty = false, true
-			if ly.children[f.ID] > 0 && f.Money > 0 {
+			if ly.children[f.ID] > 0 && (f.Money > 0 || len(f.InheritedBusinesses) > 0) {
 				ly.transferEstate(f, market)
 			}
 			continue
@@ -137,9 +137,13 @@ func (ly *lineage) transferEstate(parent *Figure, market moneyMarket) {
 		if f.Alive && f.lineageParent == parent.ID {
 			f.Money += share
 			f.InheritedMoney += share
+			for _, stake := range parent.InheritedBusinesses {
+				f.inheritBusiness(stake, heirs)
+			}
 			f.Wealth = market.wealthRank(f.Money)
 		}
 	}
+	parent.InheritedBusinesses = nil
 }
 
 func (ly *lineage) partner(c *content.Bundle, terr *content.Territory, year int, member Figure) BirthParent {
@@ -249,7 +253,7 @@ func (a *Afterlife) Living() []Figure {
 	if a.ly == nil {
 		return nil
 	}
-	return slices.Clone(a.ly.members)
+	return cloneFigures(a.ly.members)
 }
 
 // Heirs counts the living descendants of the dead Life.

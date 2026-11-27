@@ -9,21 +9,22 @@ import (
 
 // Figure is a persistent person of a Life: family, friends, enemies, accomplices, patrons.
 type Figure struct {
-	ID             int                `json:"id"`
-	Name           string             `json:"name"`
-	BirthName      content.PersonName `json:"birth_name"`
-	Sex            string             `json:"sex"`
-	Faith          string             `json:"faith"`
-	Standing       string             `json:"standing"`
-	MarriedSurname string             `json:"married_surname,omitempty"`
-	Role           string             `json:"role"`
-	Age            int                `json:"age"`
-	Alive          bool               `json:"alive"`
-	Attachment     int                `json:"attachment"`       // how close the Figure is to the Life, 0–100
-	Loyalty        int                `json:"loyalty"`          // how far the Figure can be trusted, 0–100
-	Money          float64            `json:"money,omitempty"`  // constant international dollars
-	Wealth         int                `json:"wealth,omitempty"` // rank in the Territory-year
-	InheritedMoney float64            `json:"inherited_money,omitempty"`
+	ID                  int                `json:"id"`
+	Name                string             `json:"name"`
+	BirthName           content.PersonName `json:"birth_name"`
+	Sex                 string             `json:"sex"`
+	Faith               string             `json:"faith"`
+	Standing            string             `json:"standing"`
+	MarriedSurname      string             `json:"married_surname,omitempty"`
+	Role                string             `json:"role"`
+	Age                 int                `json:"age"`
+	Alive               bool               `json:"alive"`
+	Attachment          int                `json:"attachment"`       // how close the Figure is to the Life, 0–100
+	Loyalty             int                `json:"loyalty"`          // how far the Figure can be trusted, 0–100
+	Money               float64            `json:"money,omitempty"`  // constant international dollars
+	Wealth              int                `json:"wealth,omitempty"` // rank in the Territory-year
+	InheritedMoney      float64            `json:"inherited_money,omitempty"`
+	InheritedBusinesses []BusinessHolding  `json:"inherited_businesses,omitempty"`
 	// Blessing and Generation matter for the living world an Afterlife watches: a blessing (+) or haunting (-)
 	// the Soul laid on the Figure, and how far a descendant is from the dead Life (0 = not a descendant).
 	Blessing      int `json:"blessing,omitempty"`
@@ -33,7 +34,15 @@ type Figure struct {
 }
 
 // Figures returns a copy of the roster (the living and the dead, in the order they appeared).
-func (l *Life) Figures() []Figure { return slices.Clone(l.figures) }
+func (l *Life) Figures() []Figure { return cloneFigures(l.figures) }
+
+func cloneFigures(figures []Figure) []Figure {
+	out := slices.Clone(figures)
+	for i := range out {
+		out[i].InheritedBusinesses = slices.Clone(out[i].InheritedBusinesses)
+	}
+	return out
+}
 
 // defaults of a Figure met through a Pursuit: attachment, loyalty.
 var meetDefaults = map[string][2]int{
@@ -176,10 +185,20 @@ func (l *Life) transferEstate() {
 		if f.isHeir() {
 			f.InheritedMoney = share
 			f.Money += share
+			for _, business := range l.investment.businesses {
+				f.inheritBusiness(business.BusinessHolding, heirs)
+			}
 			f.Wealth = l.market.wealthRank(f.Money)
 		}
 	}
 	l.figDirty = true
+}
+
+// inheritBusiness records the stake already accounted for in the heir's net estate share.
+func (f *Figure) inheritBusiness(stake BusinessHolding, heirs int) {
+	stake.Value /= float64(heirs)
+	stake.LastProfit /= float64(heirs)
+	f.InheritedBusinesses = append(f.InheritedBusinesses, stake)
 }
 
 // addFigure adds a Figure from an outcome; zero attachment/loyalty take the role's defaults.

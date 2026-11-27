@@ -150,6 +150,54 @@ message Money {
   MoneyAmount debt = 13;
 }
 
+message AssetHolding {
+  string id = 1;
+  string title = 2;
+  string transport = 3; // Vietnamese label for a means of getting around, if any
+  double value = 4;
+}
+
+message BusinessHolding {
+  string id = 1;
+  string title = 2;
+  bool dark = 3;
+  int32 size = 4;
+  double value = 5;
+  double last_profit = 6;
+}
+
+message HobbyHolding {
+  string id = 1;
+  string title = 2;
+  int32 level = 3;
+}
+
+message HabitHolding {
+  string id = 1;
+  string title = 2;
+  bool addicted = 3;
+}
+
+message SpendOption {
+  string id = 1;
+  string choice_id = 2; // pass to Choose with the current decision_no
+  string kind = 3; // asset | business | spend | sell | quit
+  string title = 4;
+  string risk = 5;
+  MoneyAmount price = 6;
+  bool dark = 7;
+  bool affordable = 8;
+}
+
+message InvestmentView {
+  repeated AssetHolding assets = 1;
+  repeated BusinessHolding businesses = 2;
+  repeated HobbyHolding hobbies = 3;
+  repeated HabitHolding habits = 4;
+  repeated SpendOption options = 5;
+  Decision pending = 6; // financing or quitting card
+}
+
 message ChoiceOption {
   string id = 1;
   string label = 2;
@@ -248,6 +296,7 @@ message Figure {
   int32 wealth = 10;
   double money = 11; // constant international dollars
   double inherited_money = 12; // part of Money inherited from the dead Life
+  repeated BusinessHolding inherited_businesses = 13;
 }
 
 message PursuitInfo {
@@ -328,6 +377,7 @@ message Year {
   // Use these while displaying this year. Gate and potion scenes use LifeView.afterlife_spending.
   repeated AfterlifeSpendOption afterlife_spending = 17;
   WorkView work = 18; // Life only, at the same moment as stats
+  InvestmentView investments = 19; // use the options of the year on screen
 }
 
 // The verdict of Judgment, shown as a qualitative scene (no numbers).
@@ -436,6 +486,7 @@ message LifeView {
   WorkView work = 43;
   repeated JobOffer occupations = 44; // catalogue for direct applications
   repeated CredentialView credential_catalogue = 45;
+  InvestmentView investments = 46;
 }
 
 message CreateGuestSoulRequest {

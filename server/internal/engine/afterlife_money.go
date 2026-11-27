@@ -80,6 +80,9 @@ const afterlifeSpendPrefix = "afterlife_spend:"
 // AdvanceForChoice reconstructs the state a pending decision or spending quote was issued for.
 // A spending quote can be answered between cards, so it advances only to the quoted year.
 func (s *Soul) AdvanceForChoice(id string) {
+	if isInvestmentAction(id) {
+		return // the Life applies this action at its quoted year
+	}
 	if !strings.HasPrefix(id, afterlifeSpendPrefix) {
 		s.AdvanceToDecision()
 		return

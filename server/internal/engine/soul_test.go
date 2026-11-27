@@ -749,10 +749,16 @@ func TestGoldenSoulReplay(t *testing.T) {
 	}
 
 	moneyChain := goldenAfterlifeMoney(t, c)
+	// The investment log also replays against the shipped catalogue without test-only events.
+	shipped, err := content.Load(os.DirFS("../../../content"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	investments := goldenMortalInvestments(t, shipped)
 	got, err := json.MarshalIndent(map[string]any{
 		"seed": seed, "birth_year": year, "origin": origin, "content_version": c.Version,
 		"actions": log, "imprints": soul.Imprints(), "segments": segs, "afterlife_money": moneyChain,
-		"employment": playEmployment(t, c),
+		"employment": playEmployment(t, c), "investments": investments,
 	}, "", " ")
 	if err != nil {
 		t.Fatal(err)

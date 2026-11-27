@@ -113,6 +113,7 @@ type Decision struct {
 
 // Year is the result of simulating one year.
 type Year struct {
+	Investments       *InvestmentView        `json:"investments,omitempty"`
 	Year              int                    `json:"year"`
 	Age               int                    `json:"age"`
 	Entries           []Entry                `json:"entries,omitempty"`
@@ -155,6 +156,7 @@ type Life struct {
 	stats           Stats
 	money           Money
 	moneyOpening    float64
+	investment      investment
 	market          moneyMarket
 	economy         yearlyEconomy
 	loan            loan
@@ -308,6 +310,9 @@ func (l *Life) Age() int { return l.year - l.birthYear }
 
 // Pending returns the pending decision card (nil if none).
 func (l *Life) Pending() *Decision {
+	if l.investment.decision != nil {
+		return l.investment.decision
+	}
 	if l.status == Deciding && l.pending == nil {
 		return l.cur.Decision
 	}
@@ -320,21 +325,43 @@ func (l *Life) Pending() *Decision {
 // Advance simulates year after year until a decision card or death and returns the years
 // run. Called while a decision is pending, it returns that same card without advancing.
 func (l *Life) Advance() []Year {
+	return l.advance(false)
+}
+
+func (l *Life) advance(quote bool) []Year {
+	withQuotes := func(y Year) Year {
+		if quote && !y.Died && l.status != Dead && l.hasInvestmentCatalogue() {
+			view := l.Investments()
+			y.Investments = &view
+		}
+		return y
+	}
+	if l.investment.decision != nil {
+		y := Year{Year: l.money.Year, Age: l.money.Year - l.birthYear, Stats: l.stats, Skills: maps.Clone(l.skills),
+			Money: l.money, Decision: l.investment.decision, Picture: l.investment.decision.Picture, Work: l.Work()}
+		return []Year{withQuotes(y)}
+	}
 	var out []Year
 	switch l.status {
 	case Dead:
 		return nil
 	case Deciding:
-		return []Year{*l.cur}
+		return []Year{withQuotes(*l.cur)}
 	}
 	for l.status == Running {
-		out = append(out, l.step())
+		out = append(out, withQuotes(l.step()))
 	}
 	return out
 }
 
 // Choose applies a choice to the pending decision card and returns the outcome lines.
 func (l *Life) Choose(choiceID string) ([]Entry, error) {
+	if isInvestmentAction(choiceID) {
+		return l.chooseInvestment(choiceID)
+	}
+	if l.investment.decision != nil {
+		return nil, fmt.Errorf("the investment card is still pending")
+	}
 	if l.status != Deciding {
 		return nil, fmt.Errorf("no pending decision card (status %s)", l.status)
 	}
@@ -380,6 +407,12 @@ func Replay(c *content.Bundle, seed uint64, b Birth, log []string) (*Life, error
 		return nil, err
 	}
 	for i, id := range log {
+		if isInvestmentAction(id) {
+			if _, err := l.Choose(id); err != nil {
+				return nil, fmt.Errorf("replay action #%d: %w", i, err)
+			}
+			continue
+		}
 		if year, focus, ok := parseFocusAction(id); ok {
 			if err := l.SetFocus(year, focus); err != nil {
 				return nil, fmt.Errorf("replay action #%d: %w", i, err)
@@ -457,6 +490,7 @@ func (l *Life) step() Year {
 	}
 
 	l.accrueInterest()
+	y.Entries = append(y.Entries, l.advanceInvestments()...)
 	if e, short := l.settleBudget(); short {
 		y.Entries = append(y.Entries, e)
 	}
@@ -527,10 +561,14 @@ func (l *Life) seal(y *Year) {
 
 // env is the environment condition expressions are evaluated in, for the current state.
 func (l *Life) env() content.Env {
+	return l.envAt(l.year)
+}
+
+func (l *Life) envAt(year int) content.Env {
 	e := l.economy
 	wealth := l.stats.Wealth
-	if l.money.Year != l.year {
-		e = economyAt(l.terr, l.year, l.worldLine)
+	if l.money.Year != year {
+		e = economyAt(l.terr, year, l.worldLine)
 		wealth = e.market().wealthRank(l.money.NetWorth)
 	}
 	alive := make(map[string]int, len(content.Roles))
@@ -543,13 +581,14 @@ func (l *Life) env() content.Env {
 		}
 	}
 	env := content.Env{
-		Age: l.Age(), Year: l.year,
+		Assets: l.investment.ownedAssets, Businesses: l.investment.ownedBusinesses,
+		Age: year - l.birthYear, Year: year,
 		Health: l.stats.Health, Happiness: l.stats.Happiness,
 		Relations: l.stats.Relations, Knowledge: l.stats.Knowledge,
 		Wealth: wealth, Power: l.stats.Power, Renown: l.stats.Renown,
 		Heat: l.stats.Heat, Underworld: l.stats.Underworld, Devotion: l.stats.Devotion, Faith: l.faith, Branch: l.branch,
 		Skills: l.skills, Alive: alive,
-		Standing: l.origin.Standing, Territory: l.origin.Territory, Polity: l.terr.PolityAt(l.year).ID,
+		Standing: l.origin.Standing, Territory: l.origin.Territory, Polity: l.terr.PolityAt(year).ID,
 		Sex:     l.origin.Sex,
 		Pursuit: l.main, Secondary: l.second, Memory: l.memory, Familiar: l.familiarIf(),
 		GDP: e.gdp / 1000, Gini: e.gini, Kalpa: l.kalpa, Unrest: e.unrest,
@@ -643,6 +682,9 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	if pick.Effects.Money != 0 {
 		e.MoneyChange = pick.Effects.Money * l.market.medianIncome
 		l.changeMoney(e.MoneyChange)
+	}
+	if len(pick.AssetLoss)+len(pick.BusinessLoss) != 0 {
+		e.MoneyChange -= l.loseHoldings(pick.AssetLoss, pick.BusinessLoss)
 	}
 	for _, s := range sortedKeys(pick.Skills) {
 		l.skills[s] = max(0, min(100, l.skills[s]+pick.Skills[s]))

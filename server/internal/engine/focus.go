@@ -29,6 +29,9 @@ func parseFocusAction(action string) (year int, id string, ok bool) {
 // SetFocus changes the Life's Focus from the year after the currently displayed year.
 // Any decision at the displayed year stays pending.
 func (l *Life) SetFocus(year int, id string) error {
+	if l.investment.decision != nil {
+		return fmt.Errorf("the investment card is still pending")
+	}
 	switch id {
 	case "balance":
 		id = "balanced"

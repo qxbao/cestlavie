@@ -295,7 +295,7 @@ func (s *Service) ActOnWork(ctx context.Context, msg *connect.Request[pb.ActOnWo
 		return nil, connect.NewError(connect.CodeAborted, errors.New("duplicate action or the Soul changed"))
 	}
 	row.Choices = append(row.Choices, action)
-	years := sl.Advance()
+	years := sl.AdvanceWithSpending()
 	out := &pb.ActOnWorkResponse{Life: view(row, sl)}
 	for _, y := range years {
 		out.Years = append(out.Years, yearPB(y))
@@ -379,6 +379,8 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		Money:    moneyPB(l.Money()),
 	}
 	if sl.Stage() == engine.StageLife {
+		investments := l.Investments()
+		v.Investments = investmentsPB(investments, l.Money().NominalFactor)
 		v.Work = workPB(l.Work())
 		jobs, credentials := l.WorkOptions()
 		v.Occupations = jobOffersPB(jobs)
@@ -491,11 +493,15 @@ func skillsPB(m map[string]int) map[string]int32 {
 func figuresPB(fs []engine.Figure) []*pb.Figure {
 	var out []*pb.Figure
 	for _, f := range fs {
-		out = append(out, &pb.Figure{
+		figure := &pb.Figure{
 			Id: int32(f.ID), Name: f.Name, Role: f.Role, Age: int32(f.Age), Alive: f.Alive,
 			Attachment: int32(f.Attachment), Loyalty: int32(f.Loyalty), Blessing: int32(f.Blessing), Generation: int32(f.Generation),
 			Wealth: int32(f.Wealth), Money: f.Money, InheritedMoney: f.InheritedMoney,
-		})
+		}
+		for _, business := range f.InheritedBusinesses {
+			figure.InheritedBusinesses = append(figure.InheritedBusinesses, businessPB(business))
+		}
+		out = append(out, figure)
 	}
 	return out
 }
@@ -557,7 +563,37 @@ func yearPB(y engine.Year) *pb.Year {
 	if y.Money.CurrencyID != "" {
 		out.Work = workPB(y.Work)
 	}
+	if y.Investments != nil {
+		out.Investments = investmentsPB(*y.Investments, y.Money.NominalFactor)
+	}
 	out.Decision = decisionPB(y.Decision)
+	return out
+}
+
+func businessPB(b engine.BusinessHolding) *pb.BusinessHolding {
+	return &pb.BusinessHolding{Id: b.ID, Title: b.Title, Dark: b.Dark, Size: int32(b.Size), Value: b.Value, LastProfit: b.LastProfit}
+}
+
+func investmentsPB(v engine.InvestmentView, factor float64) *pb.InvestmentView {
+	out := &pb.InvestmentView{Pending: decisionPB(v.Pending)}
+	for _, a := range v.Assets {
+		out.Assets = append(out.Assets, &pb.AssetHolding{Id: a.ID, Title: a.Title, Transport: a.Transport, Value: a.Value})
+	}
+	for _, b := range v.Businesses {
+		out.Businesses = append(out.Businesses, businessPB(b))
+	}
+	for _, h := range v.Hobbies {
+		out.Hobbies = append(out.Hobbies, &pb.HobbyHolding{Id: h.ID, Title: h.Title, Level: int32(h.Level)})
+	}
+	for _, h := range v.Habits {
+		out.Habits = append(out.Habits, &pb.HabitHolding{Id: h.ID, Title: h.Title, Addicted: h.Addicted})
+	}
+	for _, s := range v.Options {
+		out.Options = append(out.Options, &pb.SpendOption{
+			Id: s.ID, ChoiceId: s.ChoiceID, Kind: s.Kind, Title: s.Title, Risk: s.Risk, Dark: s.Dark,
+			Affordable: s.Affordable, Price: &pb.MoneyAmount{Real: s.Price, Nominal: s.Price * factor},
+		})
+	}
 	return out
 }
 

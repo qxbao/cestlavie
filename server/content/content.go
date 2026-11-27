@@ -54,6 +54,8 @@ func StatRange(s string) (lo, hi int) {
 
 // Env is the environment condition expressions are evaluated in.
 type Env struct {
+	Assets          map[string]bool `expr:"assets"`
+	Businesses      map[string]bool `expr:"businesses"`
 	Age             int             `expr:"age"`
 	Year            int             `expr:"year"`
 	Health          int             `expr:"health"`
@@ -145,11 +147,13 @@ type MortalityModifiers struct {
 
 // Outcome is a weighted result.
 type Outcome struct {
-	Weight  float64        `yaml:"weight"`
-	Text    string         `yaml:"text"`
-	Effects Effects        `yaml:"effects"`
-	Skills  map[string]int `yaml:"skills"` // Skill deltas
-	Then    string         `yaml:"then"`   // id of a follow-up event (next year)
+	AssetLoss    []string       `yaml:"asset_loss"`
+	BusinessLoss []string       `yaml:"business_loss"`
+	Weight       float64        `yaml:"weight"`
+	Text         string         `yaml:"text"`
+	Effects      Effects        `yaml:"effects"`
+	Skills       map[string]int `yaml:"skills"` // Skill deltas
+	Then         string         `yaml:"then"`   // id of a follow-up event (next year)
 	// Bad marks an unfavourable outcome; the share of Bad weight is the choice's risk.
 	Bad bool `yaml:"bad"`
 	// Odds modify Weight from Skills, stats, Heat, Underworld ties and the Territory–year.
@@ -247,6 +251,7 @@ type Bundle struct {
 	briefs      map[string]*Brief
 	names       map[string]*nameBook
 	Occupations []*Occupation
+	Investment  Investment
 	Retirement  []RetirementRule
 	occupations map[string]*Occupation
 	Credentials []*Credential
@@ -286,6 +291,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	b.loadPursuits(rawP, okP, func(err error) { add("pursuits.yml", err) })
 	b.loadCredentials(files["credentials.yml"], func(err error) { add("credentials.yml", err) })
 	b.loadOccupations(files["occupations.yml"], func(err error) { add("occupations.yml", err) })
+	b.loadInvestment(files["investment.yml"], func(err error) { add("investment.yml", err) })
 	b.checkScene(add)
 	for _, id := range StandingIDs {
 		if m, ok := b.Life.Modifiers.Standing[id]; !ok || m <= 0 {
@@ -445,6 +451,19 @@ func (b *Bundle) checkEvent(e *Event) []error {
 func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	eventID := e.ID
 	var errs []error
+	for _, id := range o.AssetLoss {
+		if !slices.ContainsFunc(b.Investment.Assets, func(a Asset) bool { return a.ID == id }) {
+			errs = append(errs, fmt.Errorf("event %q %s: broken reference asset_loss=%q", eventID, where, id))
+		}
+	}
+	for _, id := range o.BusinessLoss {
+		if !slices.ContainsFunc(b.Investment.Businesses, func(b Business) bool { return b.ID == id }) {
+			errs = append(errs, fmt.Errorf("event %q %s: broken reference business_loss=%q", eventID, where, id))
+		}
+	}
+	if len(e.Realms) != 0 && len(o.AssetLoss)+len(o.BusinessLoss) != 0 {
+		errs = append(errs, fmt.Errorf("event %q %s: ownership effects require a Life card", eventID, where))
+	}
 	if o.Employment != "" && o.Employment != "demote" && o.Employment != "dismiss" {
 		errs = append(errs, fmt.Errorf("event %q %s: unknown employment effect %q", eventID, where, o.Employment))
 	}

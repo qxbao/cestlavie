@@ -122,6 +122,44 @@ func TestLint(t *testing.T) {
 			}
 		})
 	}
+	t.Run("invalid investment catalogue", func(t *testing.T) {
+		dir := t.TempDir()
+		if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {
+			t.Fatal(err)
+		}
+		file := filepath.Join(dir, "investment.yml")
+		raw, err := os.ReadFile(file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		catalogue := strings.ReplaceAll(string(raw), "\r\n", "\n")
+		holdings, spends, ok := strings.Cut(catalogue, "spends:\n")
+		if !ok {
+			t.Fatal("the investment catalogue is missing its spends section")
+		}
+		holdings = strings.Replace(holdings, "price: 0.025", "price: -1", 1)
+		spends = strings.ReplaceAll(spends, "    dark: true\n", "")
+		spends = strings.Replace(spends, "habit: tobacco", "habit: missing_habit", 1)
+		spends = strings.Replace(spends, "cost: 0.015\n    health_cost: 1", "cost: 0.015\n    health_cost: 0", 1)
+		if err := os.WriteFile(file, []byte(holdings+"spends:\n"+spends), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		var out bytes.Buffer
+		if err := Lint(dir, &out); err == nil {
+			t.Fatal("the invalid investment catalogue passed")
+		}
+		for _, want := range []string{
+			"asset \"bicycle\" needs a positive price",
+			"broken reference habit=\"missing_habit\"",
+			"Habit \"tobacco\" needs a spending option that grants it",
+			"habit \"gambling\" needs positive Money and Health costs",
+			"both bright and dark spending options",
+		} {
+			if !strings.Contains(out.String(), want) {
+				t.Fatalf("missing %q from the linter report:\n%s", want, out.String())
+			}
+		}
+	})
 }
 
 func TestLintRejectsRomanizedChineseNativeName(t *testing.T) {

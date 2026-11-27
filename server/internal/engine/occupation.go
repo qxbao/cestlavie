@@ -102,6 +102,9 @@ func isWorkAction(action string) bool { return strings.HasPrefix(action, "work:"
 
 // ApplyWorkAction applies a selection made at the displayed year.
 func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
+	if l.investment.decision != nil {
+		return nil, fmt.Errorf("the investment card is still pending")
+	}
 	parts := strings.Split(action, ":")
 	if len(parts) != 4 || parts[0] != "work" {
 		return nil, fmt.Errorf("invalid work action %q", action)

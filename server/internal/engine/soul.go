@@ -233,7 +233,7 @@ func (s *Soul) AdvanceWithSpending() []Year {
 func (s *Soul) advance(quoteSpending bool) []Year {
 	switch s.stage {
 	case StageLife:
-		years := s.life.Advance()
+		years := s.life.advance(quoteSpending)
 		if s.life.Status() == Dead {
 			s.endLife()
 		}
@@ -330,6 +330,9 @@ func (s *Soul) Pending() *Decision {
 // Choose answers Pending: an event card of the Life or Afterlife, the Judgment scene, a Rebirth Gate
 // option (or ChoiceStay) or the Imprint to drop.
 func (s *Soul) Choose(id string) ([]Entry, error) {
+	if isInvestmentAction(id) && s.stage != StageLife {
+		return nil, fmt.Errorf("investment requires a living Life")
+	}
 	if strings.HasPrefix(id, afterlifeSpendPrefix) {
 		return s.spendAfterlifeMoney(id)
 	}
