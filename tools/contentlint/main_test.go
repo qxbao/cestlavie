@@ -41,6 +41,7 @@ func overlaid(t *testing.T, overlay string) string {
 }
 
 func TestLint(t *testing.T) {
+	t.Parallel()
 	cases := []struct {
 		name    string
 		dir     string // a full content directory…
@@ -97,6 +98,7 @@ func TestLint(t *testing.T) {
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			dir := tc.dir
 			if tc.overlay != "" {
 				dir = overlaid(t, tc.overlay)
@@ -123,6 +125,7 @@ func TestLint(t *testing.T) {
 		})
 	}
 	t.Run("invalid investment catalogue", func(t *testing.T) {
+		t.Parallel()
 		dir := t.TempDir()
 		if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {
 			t.Fatal(err)
@@ -163,6 +166,7 @@ func TestLint(t *testing.T) {
 }
 
 func TestLintRejectsMissingCauseMix(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 	if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {
 		t.Fatal(err)
@@ -187,6 +191,7 @@ func TestLintRejectsMissingCauseMix(t *testing.T) {
 }
 
 func TestLintRejectsRomanizedChineseNativeName(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 	if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {
 		t.Fatal(err)
@@ -211,6 +216,7 @@ func TestLintRejectsRomanizedChineseNativeName(t *testing.T) {
 
 // TestRelease: the release gate fails on drafts and passes once every card is reviewed.
 func TestRelease(t *testing.T) {
+	t.Parallel()
 	var out bytes.Buffer
 	dir := overlaid(t, "card-unknown-brief-none")
 	// Start from no verdicts: the real review files carry humans' flags, which would reopen whole groups.

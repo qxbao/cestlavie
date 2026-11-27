@@ -12,6 +12,7 @@ import (
 )
 
 func TestFocusReplay(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	birth := engine.Birth{Year: 1880, Territory: "russia"}
 	const seed = 17
@@ -41,6 +42,7 @@ func TestFocusReplay(t *testing.T) {
 }
 
 func TestCredentialRecognition(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	for _, tt := range []struct {
 		birth int
@@ -112,6 +114,7 @@ func TestCredentialRecognition(t *testing.T) {
 }
 
 func TestOccupationTransitions(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	p := playEmployment(t, c)
 	var startingPayRank int

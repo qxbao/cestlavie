@@ -187,6 +187,7 @@ func abGrid(c *content.Bundle, j abJudge, ages []int) []abVerdict {
 var abAdultAges = []int{20, 35, 50, 70, 90}
 
 func TestAbrahamicNorseProbeChristianity(t *testing.T) {
+	t.Parallel()
 	c := uwLoad(t)
 	christ := abCosmoWith(c, abPurgatoryRe)
 	if christ == "" {
@@ -462,6 +463,7 @@ func TestAbrahamicNorseProbeChristianity(t *testing.T) {
 }
 
 func TestAbrahamicNorseProbeIslamNorse(t *testing.T) {
+	t.Parallel()
 	c := uwLoad(t)
 
 	t.Run("islam_realms_and_judgment", func(t *testing.T) {
@@ -554,6 +556,7 @@ type abCard struct {
 }
 
 func TestAbrahamicNorseProbeContent(t *testing.T) {
+	t.Parallel()
 	c := uwLoad(t)
 	cosmos := map[string]bool{}
 	for _, re := range []*regexp.Regexp{abPurgatoryRe, abBarzakhRe, abValhallaRe} {
@@ -726,6 +729,7 @@ func TestAbrahamicNorseProbeContent(t *testing.T) {
 func newProbeRand(seed uint64) *rand.Rand { return rand.New(rand.NewPCG(seed, 91)) }
 
 func TestAbrahamicNorseProbePlayedSouls(t *testing.T) {
+	t.Parallel()
 	c := uwLoad(t)
 	christ := abCosmoWith(c, abPurgatoryRe)
 	if christ == "" {

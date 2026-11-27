@@ -126,6 +126,7 @@ func play(t *testing.T, c *content.Bundle, seed uint64, birth engine.Birth, swit
 
 // A sample Life runs birth → years with events → decision card → death.
 func TestSampleLifeRunsToDeath(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	segs, log, _ := play(t, c, 7, engine.Birth{Year: 1900, Territory: "uk"}, 0)
 
@@ -165,6 +166,7 @@ func TestSampleLifeRunsToDeath(t *testing.T) {
 // Births follow the data: the year is uniform over the World range, the Territory follows the
 // real births of that year, and Standing and Faith follow the Territory–year shares.
 func TestBirthDrawFollowsTheData(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	w := c.World
 
@@ -283,6 +285,7 @@ func TestBirthDrawFollowsTheData(t *testing.T) {
 }
 
 func TestBirthNamesFollowTheFamily(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	for _, territory := range []string{"china", "russia"} {
 		l, err := engine.Start(c, 27, engine.Birth{Year: 1926, Territory: territory})
@@ -322,6 +325,7 @@ func TestBirthNamesFollowTheFamily(t *testing.T) {
 }
 
 func TestFirstLifeIdentityReplaysWithTheChosenName(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	var giftCounts [3]bool
 	for seed := uint64(1); seed <= 24; seed++ {
@@ -362,6 +366,7 @@ func TestFirstLifeIdentityReplaysWithTheChosenName(t *testing.T) {
 // A year/Territory override is honoured, bad overrides are refused, and a Life rebuilt from its
 // resolved origin is the same Life.
 func TestBirthOverrideAndRebuild(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 
 	l, err := engine.Start(c, 5, engine.Birth{Year: 1950, Territory: "vietnam_south"})

@@ -147,6 +147,7 @@ func uwJudgeGrid(c *content.Bundle, territory, faith string) map[uwVerdictKey][]
 }
 
 func TestUnderworldProbeJudgment(t *testing.T) {
+	t.Parallel()
 	c := uwLoad(t)
 	cosmo := uwCosmology(t, c)
 	realms := uwRealms(c, cosmo)
@@ -460,6 +461,7 @@ func uwMedian(v []int) float64 {
 }
 
 func TestUnderworldProbeAfterlifeLengthAndRealms(t *testing.T) {
+	t.Parallel()
 	c := uwLoad(t)
 	cosmo := uwCosmology(t, c)
 
@@ -682,6 +684,7 @@ func uwStatsLower(a, b engine.Stats) bool { // some stat of a is below b
 }
 
 func TestUnderworldProbeMengPoSoup(t *testing.T) {
+	t.Parallel()
 	c := uwLoad(t)
 	type pair struct {
 		seed          uint64

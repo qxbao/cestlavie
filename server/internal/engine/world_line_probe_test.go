@@ -292,6 +292,7 @@ func wlSeeds(n int, mul uint64) []uint64 {
 }
 
 func TestWorldLineProbe(t *testing.T) {
+	t.Parallel()
 	c := csLoad(t)
 	terrs := wlTerritories(c)
 	lived := wlLiveMany(t, c, wlSeeds(12, 7919), terrs, []int{2026, 2034, 2045})
@@ -564,6 +565,7 @@ func wlPresentAtEnd(t *testing.T, c *content.Bundle, births []engine.Birth, seed
 }
 
 func TestKalpaProbe(t *testing.T) {
+	t.Parallel()
 	c := csLoad(t)
 	to := c.World.To
 	terr := c.World.Territories[0].ID

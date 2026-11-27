@@ -9,6 +9,7 @@ import (
 )
 
 func TestNewbornDeathCause(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	const year = 2000
 	conditions := c.World.Territory("usa").At(year)
@@ -26,6 +27,7 @@ func TestNewbornDeathCause(t *testing.T) {
 }
 
 func TestMaternalDeathAtChildbirth(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	c.Life.EventChance, c.Life.Figures.ChildChance = 1, 1
 	c.Life.Debt, c.Occupations = nil, nil
@@ -71,6 +73,7 @@ func TestMaternalDeathAtChildbirth(t *testing.T) {
 }
 
 func TestWorldLineWarCausesDeaths(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	war := *c.Scenario("regional_war")
 	war.Probability = 1

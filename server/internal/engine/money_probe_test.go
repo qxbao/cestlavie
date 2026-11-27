@@ -31,6 +31,7 @@ func (f moneyProbeFS) Open(path string) (fs.File, error) {
 }
 
 func TestMoneyCurrencyFeedProbe(t *testing.T) {
+	t.Parallel()
 	root := os.DirFS("../../../content")
 	historical, err := content.Load(root)
 	if err != nil {
@@ -150,6 +151,7 @@ func moneyProbeYears(t *testing.T, c *content.Bundle, birth engine.Birth, seed u
 }
 
 func TestMoneyChoiceReplayProbe(t *testing.T) {
+	t.Parallel()
 	root := os.DirFS("../../../content")
 	const path = "events/path_trade.yml"
 	raw, err := fs.ReadFile(root, path)

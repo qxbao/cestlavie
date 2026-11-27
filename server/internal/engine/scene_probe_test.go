@@ -454,6 +454,7 @@ func spTokenSets(scenes []map[string]any) []map[string]bool {
 }
 
 func TestSceneDescriptorProbe(t *testing.T) {
+	t.Parallel()
 	c := loadSandbox(t)
 
 	t.Run("Life year in each of the 9 Territories", func(t *testing.T) {

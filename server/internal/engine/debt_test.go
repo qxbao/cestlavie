@@ -9,6 +9,7 @@ import (
 )
 
 func TestDebtChoicesReplay(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	birth := engine.Birth{Year: 1900, Territory: "uk"}
 	const seed = 5

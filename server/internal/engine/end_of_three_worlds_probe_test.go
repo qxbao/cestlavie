@@ -250,6 +250,7 @@ func assertSurvivorsMeetEnd(t *testing.T, runs []probeRun, to int, endID string)
 }
 
 func TestEndOfTheThreeWorldsProbe(t *testing.T) {
+	t.Parallel()
 	c := probeLoad(t, probeContentDir)
 	to := c.World.To
 

@@ -64,6 +64,7 @@ func (d *driver) toRank(rank string) {
 // A Soul judged into the shadows takes up the Role; merit promotes it from ghost to clerk, a second death
 // threat demotes it again, and the quest line that opens for the clerk keeps its state through a replay.
 func TestRoleLadderQuestAndReplay(t *testing.T) {
+	t.Parallel()
 	c := loadSandbox(t)
 	d := intoAfterlife(t, c)
 	a := d.s.Afterlife()
@@ -120,6 +121,7 @@ func TestRoleLadderQuestAndReplay(t *testing.T) {
 // The End of the Three Worlds comes to an Afterlife whose mortal time reaches the last timeline year (moving the
 // year moves the event) and ends it: the Soul goes on to the End scene, so no crossing is ever played past that year.
 func TestCrossingRefusedPastTheLastYear(t *testing.T) {
+	t.Parallel()
 	c := loadSandbox(t)
 	d := intoAfterlife(t, c)
 	a := d.s.Afterlife()
@@ -156,6 +158,7 @@ func TestCrossingRefusedPastTheLastYear(t *testing.T) {
 // A Life alive in the last timeline year meets the End of the Three Worlds in that year, wherever the last
 // year is.
 func TestEndOfTheThreeWorldsFindsALife(t *testing.T) {
+	t.Parallel()
 	for _, last := range []int{2075, 2073} {
 		c := loadSandbox(t)
 		c.World.To = last
@@ -192,6 +195,7 @@ func TestEndOfTheThreeWorldsFindsALife(t *testing.T) {
 // At the top of the ladder the Soul reigns, and the reign ends by the Rebirth Gate, by Abiding on the
 // throne, or by an overthrow, which is a forced rebirth.
 func TestReignEnds(t *testing.T) {
+	t.Parallel()
 	reign := func(t *testing.T) *driver {
 		d := intoAfterlife(t, loadSandbox(t))
 		d.toRank("yama")

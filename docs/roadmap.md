@@ -8,10 +8,10 @@ Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not ho
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-27, after phase 3e.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-27, phase 7 planned.
 
 **In flight**
-- Nothing; phase 3 is complete.
+- Phase 7 Accounts & persistence — `01M8E0X9ZWH3KCGYN4BJ42JT6M` (worktree): planned (ADR 0008, guest bearer token kept and retired on upgrade or merge, cookie sessions with CSRF proof, private-by-link shares, a dev-only fake OAuth provider); implementation next.
 
 **Recently landed**
 - Phase 3e Residence & migration — `01M8CTRG7VEPWVJYSHGA2Q8VSA`: a rural/urban Residence drawn from a new Territory–year urbanisation series; migration by card (1954 North-to-South from the North and North-Central, boat people, contract labour to Cochinchina, Irish emigrants via Liverpool…) or by a move spend, with risk on illegal routes; Occupations tied to the old Territory end on a move; history cards, mortality and World Line scenarios follow the Territory of Residence (ADR 0007) while Judgment keeps the Territory of birth's default Faith; Residence shown under the year clock.
@@ -28,13 +28,12 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Browser checks cover a Life on desktop and 375 px (job offer card, Money panel, Spend & invest dialog, death line, Residence line), the End of the Three Worlds scene, the Abiding exit and a filled Chronicle. A migration in the browser (needs a Vietnamese or UK Life of the right years), Afterlife and crossing scenes, the Afterlife Money panel, and a Christian, Islamic or Norse Afterlife still need a browser check.
 
 **Waiting on the user**
-- Review of the phase 3d, 3e and 3f draft cards (occupations, career, investment, historical holding losses, migration). Four former path promotion cards (civil_promotion, military_promotion, gang_boss, corrupt_patron) were reworded and set back to `draft`. The Irish emigration card is gated on `branch == "catholic"` as a stand-in for an Irish-born Life.
+- Review of the phase 3d, 3e and 3f draft cards (occupations, career, investment, historical holding losses, migration): 13 approved so far, 77 still `draft` (43 in `content/investment.yml`, 14 in `career_ranks.yml`). Four former path promotion cards (civil_promotion, military_promotion, gang_boss, corrupt_patron) were reworded and set back to `draft`. The Irish emigration card is gated on `branch == "catholic"` as a stand-in for an Irish-born Life.
 - Vietnamese Territory names now change by era (`era_names` in `content/world/world.yml`): Kỳ names until the DRV (1945) in the North or the State of Vietnam (1949) in the South, then Nam/Trung Việt (1949–1955), Nam/Trung Phần (1956–1975) and the Bộ names (from 1945 in the North, 1976 in the South). Check the choice of the RVN-era names.
 - Pending Bint knowledge candidates.
 
 **Next, in order**
-1. Bring `make check` back under its 60 s budget (see Known gaps).
-2. Then 7, 8, 9, 10 per the table below.
+1. Phases 7, 8, 9, 10 per the table below.
 
 **Known gaps**
 - After-death fairness (4b-2 review): the standing metric scores Souls without a Role as 0, and Toll-houses, Limbo and Barzakh have no Role, so bright Orthodox Lives look worse than they are. The balancesim check only logs Cosmologies with fewer than 40 Souls of a kind. Check Norse coverage in phase 9 because its floor is 0.5 and entry depends on Conversion, including the Ásatrú Anomaly added in phase 6g. Compare Role holders only or add a second measure, and fail when an expected Cosmology is skipped.
@@ -42,7 +41,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - 5b: a Life alive at the End that holds 3 Imprints now still sees the Kalpa scene after dropping one (fixed by hand after review). A child recorded as 'no religion' in the USA is judged into Limbo while the Chronicle shows 'Không tôn giáo': check the default Faith of a no-religion birth per Territory.
 - Balance: dark paths' worst 10% do not fall harder than bright ones yet (reported as KNOWN GAP in `make check-slow`, tuned in phase 9).
 - Wall-time checks (`make check` budget, the balance run) swing with machine load; the balance run warns above 60 s and fails above 120 s.
-- `make check` takes 68 s on an idle machine after phase 3e, over its 60 s budget (90–113 s while a Bint ticket runs in parallel). The critical path is `server/internal/engine`: 67 top-level tests, ~59 s, all serial (no `t.Parallel()`), led by the frozen 3d-3 probes (TestOccupationLifeProbe 8 s, TestOccupationCatalogueProbe 3 s). Cut or parallelise there (check shared content fixtures before adding `t.Parallel()`). The balance run in `make check-slow` takes ~105 s under parallel load (warns above 60 s, fails above 120 s).
+- `make check` takes about 33–36 s on an idle machine (budget 60 s) after the engine and `contentlint` tests went parallel (`t.Parallel()`; the frozen probes stay serial). The balance run in `make check-slow` takes ~105 s under parallel load (warns above 60 s, fails above 120 s).
 - The team overview `cestlavie-tong-quan.html` (outside the repo) predates Afterlife Roles, the Kalpa, the review pipeline and the shadow-puppet style.
 
 ## MVP

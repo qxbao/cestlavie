@@ -24,6 +24,7 @@ const estateCard = "afterlife_money_probe_estate"
 const familyCard = "afterlife_money_probe_family"
 
 func TestAfterlifeMoneyProbe(t *testing.T) {
+	t.Parallel()
 	c := loadAfterlifeMoneyProbe(t, true)
 	const seed = 7331
 	birth := engine.Birth{Territory: "vietnam_north", Year: 1910}

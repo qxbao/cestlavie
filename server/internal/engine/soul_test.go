@@ -214,6 +214,7 @@ func playToJudgment(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth
 }
 
 func TestDeathCauseJudgment(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	c.Life.EventChance, c.Life.Debt, c.Occupations = 1, nil, nil
 	const born, died = 1900, 1924
@@ -254,6 +255,7 @@ func TestDeathCauseJudgment(t *testing.T) {
 // the Deed log, or only Devotion, changes the Realm. Only confirmed atheism dissolves a Soul, and a Life
 // recorded as "no religion" is judged as folk religion.
 func TestJudgmentFollowsFaithDevotionAndDeeds(t *testing.T) {
+	t.Parallel()
 	c := loadSandbox(t)
 	deeds := func(kinds ...string) []engine.Deed {
 		var out []engine.Deed
@@ -305,6 +307,7 @@ func TestJudgmentFollowsFaithDevotionAndDeeds(t *testing.T) {
 // A Conversion card still unseen after the atheism card is rare (about one Life in a hundred), so the
 // sample uses a birth whose first seeds hold several such Lives rather than a single one.
 func TestConversionAfterAtheismEndsIt(t *testing.T) {
+	t.Parallel()
 	c := loadSandbox(t)
 	seen := 0
 	for seed := uint64(1); seed <= 90; seed++ {
@@ -326,6 +329,7 @@ func TestConversionAfterAtheismEndsIt(t *testing.T) {
 // Only a confirmed deliberate-atheism choice leads to Dissolution; a Life born with "no religion" ends in
 // the Realm of its Territory's folk religion (here the Underworld).
 func TestOnlyConfirmedAtheismDissolves(t *testing.T) {
+	t.Parallel()
 	c := loadSandbox(t)
 	dissolved, folk := 0, 0
 	for seed := uint64(1); seed <= 60; seed++ {
@@ -363,6 +367,7 @@ func TestOnlyConfirmedAtheismDissolves(t *testing.T) {
 // In the Afterlife the Realm's time runs on the same Advance/Choose API, Realm Pursuits change growth and
 // the Soul moves between Realms of one Cosmology.
 func TestAfterlifeRunsOnTheSameAPI(t *testing.T) {
+	t.Parallel()
 	c := loadSandbox(t)
 	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
 	if v := d.s.Verdict(); v.Dissolution || c.Afterlife.Realm(v.Realm) == nil {
@@ -392,6 +397,7 @@ func TestAfterlifeRunsOnTheSameAPI(t *testing.T) {
 
 // A second death never ends the Soul: it forces a Rebirth Gate with exactly one option and a negative Imprint.
 func TestSecondDeathForcesRebirth(t *testing.T) {
+	t.Parallel()
 	c := loadSandbox(t)
 	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
 	d.choose(engine.ChoiceContinue)
@@ -430,6 +436,7 @@ func TestSecondDeathForcesRebirth(t *testing.T) {
 // inside that option's era and Territories. A better Afterlife earns more options. Imprints are capped at
 // three and fade; a fourth asks the player to drop one.
 func TestRebirthGateAndImprints(t *testing.T) {
+	t.Parallel()
 	c := loadSandbox(t)
 	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
 	d.choose(engine.ChoiceContinue)
@@ -846,6 +853,7 @@ func (d *driver) crossed() bool {
 // denomination. The denomination of a Life comes from its Territory's shares (world.yml): Vietnam is mostly
 // Catholic, the USA Protestant, Russia Orthodox.
 func TestChristianJudgmentDiffersByDenomination(t *testing.T) {
+	t.Parallel()
 	c, err := content.Load(os.DirFS("../../../content"))
 	if err != nil {
 		t.Fatal(err)

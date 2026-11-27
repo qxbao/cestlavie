@@ -39,6 +39,7 @@ func (d *driver) idle(n int) {
 // The descendants of an ended Life keep living in the background: they have children and die while the
 // Afterlife runs, their offerings pile up as Veneration, and a Life that left nobody behind starves.
 func TestDescendantsFeedVenerationAndNoLineageStarves(t *testing.T) {
+	t.Parallel()
 	c := loadSandbox(t)
 	var grandchildren, deaths, fed, starved bool
 	for seed := uint64(1); seed <= 40 && !(grandchildren && deaths && fed && starved); seed++ {
@@ -96,6 +97,7 @@ func TestDescendantsFeedVenerationAndNoLineageStarves(t *testing.T) {
 
 // Watching the living is a Pursuit that spends Veneration: a blessing marks a living Figure.
 func TestWatchingTheLivingBlesses(t *testing.T) {
+	t.Parallel()
 	c := loadSandbox(t)
 	for seed := uint64(1); seed <= 40; seed++ {
 		d := afterlifeOf(t, c, seed)
@@ -157,6 +159,7 @@ func TestWatchingTheLivingBlesses(t *testing.T) {
 // Rebirth into one's own lineage is offered rarely, only from lineages of the player's own Souls, and
 // the other Souls enter the engine as recorded input, so the replay of the log is exact.
 func TestRebirthIntoLineageUsesRecordedKin(t *testing.T) {
+	t.Parallel()
 	c := loadSandbox(t)
 	t.Run("estate", func(t *testing.T) {
 		for seed := uint64(1); seed <= 40; seed++ {
@@ -250,6 +253,7 @@ func TestRebirthIntoLineageUsesRecordedKin(t *testing.T) {
 
 // Dissolution closes a Soul and the Chronicle keeps the Life of it.
 func TestDissolutionClosesTheSoulIntoTheChronicle(t *testing.T) {
+	t.Parallel()
 	c := loadSandbox(t)
 	for seed := uint64(1); seed <= 60; seed++ {
 		d := newDriver(t, c, seed, cycleBirth)

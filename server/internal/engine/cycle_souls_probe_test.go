@@ -199,6 +199,7 @@ func csReplayExact(t *testing.T, c *content.Bundle, seed uint64, family bool) {
 }
 
 func TestCycleSoulsProbe(t *testing.T) {
+	t.Parallel()
 	c := csLoad(t)
 
 	t.Run("Life ending with living child Figures: replay through decades of Afterlife is exact", func(t *testing.T) {

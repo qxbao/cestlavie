@@ -15,6 +15,7 @@ import (
 // potion Gate through the public API needs several scripted Lives through the real Underworld content,
 // which would make this test long and brittle. The state is set directly; the decisions go through Choose.
 func TestRefusingTheSoupCostsAnImprintEvenWhenFull(t *testing.T) {
+	t.Parallel()
 	c, err := content.Load(os.DirFS("../../../content"))
 	if err != nil {
 		t.Fatal(err)

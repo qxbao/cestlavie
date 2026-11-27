@@ -11,6 +11,7 @@ import (
 )
 
 func TestLifeInvestmentReplay(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	c.Investment.Assets = append(c.Investment.Assets, content.Asset{ID: "test_asset", Title: "Xe đạp", Price: .01})
 	c.Investment.Businesses = append(c.Investment.Businesses, content.Business{ID: "test_business", Title: "Lò gạch", Price: .01})

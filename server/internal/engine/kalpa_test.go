@@ -71,6 +71,7 @@ func live(t *testing.T, l *engine.Life) []engine.Year {
 
 // Every Life of a Soul in one Kalpa sees the same World Line; other Souls and other Kalpas draw their own.
 func TestWorldLineIsFixedPerSoulAndKalpa(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	distinct := map[string]bool{}
 	var turned bool
@@ -114,6 +115,7 @@ const stormCard = `- id: test_storm_card
 `
 
 func TestScenarioBendsMoneyAndCardConditions(t *testing.T) {
+	t.Parallel()
 	scenario := strings.Replace(stormScenario, "[2030, 2040]", "[2030, 2030]", 1)
 	scenario = strings.Replace(scenario, "mortality: MORTALITY", "gdp: 0.75, gini: 0.03", 1)
 	card := strings.Replace(stormCard, "  weight: 1000", "  when: gdp < 51 && gini > 0.44\n  weight: 1000", 1)
@@ -156,6 +158,7 @@ func TestScenarioBendsMoneyAndCardConditions(t *testing.T) {
 // A scenario draws its own cards inside its window and Territory only, and its mortality modifier shortens the
 // Lives that cross the window.
 func TestScenarioBendsTheYearsAndBringsItsCards(t *testing.T) {
+	t.Parallel()
 	calm := futureSandbox(t, strings.Replace(stormScenario, "MORTALITY", "1", 1), stormCard, true)
 	deadly := futureSandbox(t, strings.Replace(stormScenario, "MORTALITY", "5", 1), stormCard, true)
 
@@ -230,6 +233,7 @@ func TestScenarioBendsTheYearsAndBringsItsCards(t *testing.T) {
 // A Soul at the End of the Three Worlds crosses the Kalpa (the counter goes up, the timeline restarts, the Soul takes
 // the Kalpa-crosser Imprint) or Abides (it leaves the Cycle and is closed into the Chronicle); replay is exact.
 func TestEndOfTheThreeWorldsTurnsAKalpaOrAbides(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	const seed = 7
 	birth := engine.Birth{Year: 2073, Territory: "usa"}
@@ -272,6 +276,7 @@ func TestEndOfTheThreeWorldsTurnsAKalpaOrAbides(t *testing.T) {
 
 // A Life of a later Kalpa that keeps past-life memory can meet an Anomaly of the former Kalpa; one of the first cannot.
 func TestFormerKalpaMemoryFeedsAnomalies(t *testing.T) {
+	t.Parallel()
 	c := futureSandbox(t, strings.Replace(stormScenario, "MORTALITY", "1", 1), "", false)
 	met := func(kalpa int) bool {
 		for seed := uint64(1); seed <= 60; seed++ {

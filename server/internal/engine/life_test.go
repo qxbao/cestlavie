@@ -60,6 +60,7 @@ func eventIDs(p *played) []string {
 // Changing the Pursuit changes which stats and Skills grow and which events can fire; a Pursuit
 // the Life cannot take (here by Birth Standing) is rejected.
 func TestPursuitShapesTheLife(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	b := engine.Birth{Year: 2000, Territory: "uk"}
 
@@ -106,6 +107,7 @@ func TestPursuitShapesTheLife(t *testing.T) {
 }
 
 func TestUnavailablePursuitIsRejected(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	b := engine.Birth{Year: 1860, Territory: "usa"} // the USA before 1865 has an enslaved share
 	var slave, free bool
@@ -145,6 +147,7 @@ func TestUnavailablePursuitIsRejected(t *testing.T) {
 // Figures persist across years (age, death, children, loyalty) and through replay; an
 // accomplice can betray the Life, which raises Heat.
 func TestFiguresPersistAndAccompliceBetrays(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	var betrayed, child, died, loyaltyMoved bool
 	var wifeTookSurname, lifeTookSurname bool
@@ -256,6 +259,7 @@ func heatRose(y engine.Year) bool {
 // Every choice shows a qualitative risk, every resolved choice one explanation line, and no exact
 // percentage is ever part of what the engine returns.
 func TestRiskLabelsAndExplanations(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	labels := []string{engine.RiskLow, engine.RiskMedium, engine.RiskHigh, engine.RiskReckless}
 	var cards, because int
@@ -298,6 +302,7 @@ func TestRiskLabelsAndExplanations(t *testing.T) {
 // Deeds are neutral records; at death a Legacy with six axes appears, and infamy counts toward
 // the historical mark exactly like fame.
 func TestDeedsAndLegacy(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	var deeds, infamous, famous int
 

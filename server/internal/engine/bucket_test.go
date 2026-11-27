@@ -13,6 +13,7 @@ import (
 // A card that follows a brief is drawn only in that brief's Territory and period, even when its own
 // condition is always true: history cards of other buckets never reach a Life.
 func TestBriefCardStaysInItsBucket(t *testing.T) {
+	t.Parallel()
 	dir := t.TempDir()
 	if err := os.CopyFS(dir, os.DirFS("../../../content")); err != nil {
 		t.Fatal(err)

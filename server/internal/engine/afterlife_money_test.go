@@ -14,6 +14,7 @@ import (
 const tenCourtsSeed = 18
 
 func TestAfterlifeSpendingDuringAdvance(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	c.Afterlife.Roles = nil
 	c.Events = slices.DeleteFunc(c.Events, func(e *content.Event) bool { return len(e.Realms) > 0 })
@@ -55,6 +56,7 @@ func TestAfterlifeSpendingDuringAdvance(t *testing.T) {
 }
 
 func TestMengPoPaymentSurvivesRebirth(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	spending := c.Afterlife.Cosmology("underworld").Money.Spending
 	i := slices.IndexFunc(spending, func(o content.AfterlifeSpend) bool { return o.Kind == content.SpendPotion })
@@ -95,6 +97,7 @@ func TestMengPoPaymentSurvivesRebirth(t *testing.T) {
 }
 
 func TestAfterlifeMoneyIncomeAndCurrency(t *testing.T) {
+	t.Parallel()
 	c := loadSample(t)
 	for _, tc := range []struct {
 		cosmology, realm, pursuit string
