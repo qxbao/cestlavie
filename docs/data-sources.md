@@ -104,8 +104,8 @@ These weights and rates are gameplay estimates.
 
 ## Economic data
 
-`tools/worlddata/economy.yml` contains the currency timelines and the price and employment
-anchors. The build combines these checked-in inputs with the pinned demographic inputs. Each
+`tools/worlddata/economy.yml` contains the currency timelines and the nominal income, price
+and employment anchors. The build combines these checked-in inputs with the pinned demographic inputs. Each
 Territory-year has a circulating currency (`currency.id`, `unit`, `symbol`), a price index and
 three employment fractions in `sectors.v`. Each has its own source and estimate flag.
 
@@ -149,11 +149,67 @@ nominal value of equal denominations, subject to cash exchange restrictions.
 `currency_changes` records the nominal conversion separately. Annual values between price anchors
 interpolate on a logarithmic scale. The estimates retain distinct jumps in early Soviet Russia,
 late 1940s China, late 1980s Vietnam and post-Soviet Russia. They represent annual levels. They
-do not capture monthly peaks, parallel exchange markets or separate regional price baskets. The
-four Vietnamese Territories inherit one estimated price and employment series. Employment anchors
-interpolate linearly. Agriculture, industry and services are shares of employed people and are
+do not capture monthly peaks, parallel exchange markets or separate regional price baskets.
+Vietnam's northern and southern Territories use separate price curves for their currency chains
+and share the national employment series. Employment anchors interpolate linearly. Agriculture,
+industry and services are shares of employed people and are
 rounded to four decimals with the remainder assigned to the largest share. Future price and
 employment anchors are scenario-independent estimates.
+
+### Nominal income anchors
+
+The anchors are yearly amounts per person in the currency circulating in the named Territory
+and year. Historical national income and GDP per person serve as proxies for median income.
+For periods with sparse records, the values are rounded estimates based on wages, neighboring
+income benchmarks and currency conversions. The build checks era coverage and compares the
+anchors with the generated median using GDP, Gini and the cash conversion to the 2010 base.
+It rejects a difference greater than a factor of 2.5 in either direction.
+
+| Source ID | Reference and derivation |
+| --- | --- |
+| `cn_qing_income_estimate` | Robert C. Allen et al., “Wages, Prices, and Living Standards in China, 1738–1925,” *Economic History Review* 64 (2011), pp. 8–38. Annualizing the urban laborer cash-wage series at roughly 250 workdays and converting silver at about 37 g per tael puts the wage in the tens of taels. The 50-tael income proxy uses that order of magnitude for 1898. |
+| `cn_republic_income` | K. C. Yeh, “China’s National Income, 1931–36,” in *Economic Trends in Communist China* (1968). Rounded yuan per person from national income and population. The circulating unit changes from silver yuan to fabi at parity in the game timeline. |
+| `cn_gold_income_estimate` | Yeh’s 1930s income benchmark and the August 1948 introductory parity of four gold yuan to one U.S. dollar. About 50 fabi at roughly USD 0.30 per fabi gives a USD 15 benchmark, or 60 gold yuan at introduction. This proxy represents the initial denomination during a year of rapid inflation. See the China entry in *World Currency Yearbook* for the monetary reforms. |
+| `cn_nbs_income` | National Bureau of Statistics of China, *China Statistical Yearbook*, historical GDP per capita at current prices. The reported 1952 value of about 119 yuan in post-reform units is multiplied by 10,000 for the old RMB. The 1978 and 1990 figures use the published denomination. |
+| `vn_colonial_income` | Charles Robequain, *The Economic Development of French Indo-China* (1944), and J.-P. Bassino, J.-D. Giacometti and K. Odaka (eds.), *Quantitative Economic History of Vietnam, 1900–1990* (2000). The colonial accounts inform an order of tens of piastres per person. The earlier 45-quan proxy uses the model's estimated link between quan and piastres. |
+| `vn_drv_income_estimates` | The late colonial piastre benchmark informs the 1946 estimate at approximate parity with a wartime price allowance. Lê Thị Thu Huyền and Phan Thị Ngọc Anh, [“Overview of Salary Policies for Vietnamese Civil Servants in the Stage 1951–1960”](http://mail.iosrjournals.org/iosr-jhss/papers/Vol.27-Issue10/Ser-4/D2710044755.pdf), *IOSR-JHSS* 27(10), 2022, pp. 47–55, supplies the rice and salary observations used below. |
+| `vn_rvn_income` | Douglas C. Dacy, *Foreign Aid, War, and Economic Development: South Vietnam, 1955–1975* (1986), national accounts and exchange-rate history. The 1960 proxy represents a rounded per-person level in South Vietnamese dongs. |
+| `vn_reform_income_estimates` | Dacy's late-war benchmarks, Vo Nhan Tri, *Vietnam's Economic Policy Since 1975* (1990), and the State Bank of Vietnam reform ratios. The 1975 proxy carries about 160,000 RVN dongs per person across the 500:1 switch. The 1978 proxy uses a rounded common benchmark for unification, equivalent to 300 northern dongs or 240 southern liberation dongs at the game’s conversion rates. |
+| `ru_imperial_income` | Paul R. Gregory, *Russian National Income, 1885–1913* (1982). About 20 billion rubles of national income divided by roughly 170 million people yields about 120 rubles per person in 1913. |
+| `ru_redens_income_estimates` | E. N. Antipov, [“Индексы потребительских цен и динамика реальной заработной платы рабочих в СССР в 1913–1990 годах”](https://modernhistory.ru/f/antipov.pdf), *Новейшая история России* 15(4), 2025, draws on Prokopovich (1952), Malafeev (1964) and Strumilin’s budget index. Gregory supplies the 1913 per-capita baseline under `ru_imperial_income`. S. S. Katzenellenbaum, *Russian Currency and Banking, 1914–1924* (1925), gives the context for the paper-ruble reforms used below. |
+| `ru_soviet_income_estimates` | Abram Bergson, *The Real National Income of Soviet Russia Since 1928* (1961), and the USSR statistical yearbooks *Narodnoe khoziaistvo SSSR*, wage and national income tables. The prewar, postwar and late Soviet proxies use rounded per-person magnitudes from the prevailing-price national income and wage scales in each denomination. |
+| `wdi_lcu_income` | World Bank, [GDP per capita (current LCU)](https://data.worldbank.org/indicator/NY.GDP.PCAP.CN), rounded. The Russian 1995 figure is expressed in the circulating pre-1998 denomination by multiplying the rebased series by 1,000. Vietnam uses national figures for each of the four Territories after unification. |
+
+#### Northern Vietnam rice-income estimates
+
+The salary study reports that state pay in 1951–1955 followed the market value of 35–72 kg
+of rice per month. It gives a minimum monthly wage of 26,000 đồng from July 1955 and
+27,300 from October 1956 through 1958 in the 1951 currency, and 27.3 in the 1959 currency
+in 1960. The estimates use the reported 1955 state rice price of 400 đồng per kg and assume
+300–400 kg of rice-equivalent income per person per year in the predominantly rural population.
+This gives a range of 120,000–160,000 đồng in 1955. The midpoint sets the 1955 anchor
+at 350 × 400 = **140,000 đồng**. Carrying that basket through the 1,000:1 reform gives
+140,000 ÷ 1,000 = **140 đồng** for the 1960 anchor. The 1958 and 1959 price knots use the
+same rice-equivalent income on either side of the reform.
+
+#### Russian paper-ruble income estimates
+
+Antipov reports a 1913 industrial wage of 24.3 rubles per month and places the real money
+wage in 1917–1922 at about 25% of its 1913 level. The model uses that quarter as a proxy
+for the change in real per-capita income, applied to Gregory’s 120 rubles per person per
+year. Each paper-ruble estimate therefore starts from 120 × 0.25 = 30 rubles at 1913
+prices, multiplies by the estimated price level relative to 1913, and divides by the
+cumulative number of sovznaki per circulating unit.
+
+| Anchor year | Price multiplier relative to 1913 | Annual per-capita income proxy |
+| --- | --- | --- |
+| 1919 | Fit a constant annual growth factor \(q\) over 1917–1922. The six yearly levels ending at the 1922 midpoint of 5.19 million average 935,199 (93,519,900% of 1913). Solving \(5{,}190{,}000 \times (1 + q^{-1} + \cdots + q^{-5}) / 6 = 935{,}199\) gives \(q \approx 13.32\). The 1919 estimate is 5,190,000 ÷ 13.322³ ≈ 2,195. | 30 × 2,195 ≈ **65,900 sovznaki**. |
+| 1922 | Midpoint of the Konjunktur Institute and budget-index estimates, (4.84 million + 5.54 million) ÷ 2 = 5.19 million. | 30 × 5,190,000 ÷ 10,000 = 15,570, rounded to **15,600 rubles of 1922**. |
+| 1923 | Interpolate geometrically between 1922 and the 1924 reform quote. The 1924 endpoint uses gold parity with the 1913 ruble as an approximation, so 10,000 × 100 × 50,000 = 50 billion old paper rubles per gold-equivalent ruble. √(5.19 million × 50 billion) ≈ 509.4 million. | 30 × 509.4 million ÷ (10,000 × 100) ≈ **15,300 rubles of 1923**. |
+
+The fitted 1919 level depends on treating the reported 1917–1922 market index as a
+period mean. The 1923 level represents a midpoint between annual and reform-date benchmarks.
+Both are estimates for sparse years and use the same 25% real-income proxy as 1922.
 
 ## Names
 

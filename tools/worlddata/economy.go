@@ -38,11 +38,12 @@ type currencyPeriod struct {
 }
 
 type economyAnchors struct {
-	Currencies          map[string]currencyLabel      `yaml:"currencies"`
-	CurrencyTimelines   map[string][]currencyPeriod   `yaml:"currency_timelines"`
-	PriceEstimates      map[string]map[int]float64    `yaml:"price_estimates"`
-	USPriceObservations map[int]float64               `yaml:"us_price_observations"`
-	EmploymentEstimates map[string]map[int][3]float64 `yaml:"employment_estimates"`
+	Currencies          map[string]currencyLabel         `yaml:"currencies"`
+	CurrencyTimelines   map[string][]currencyPeriod      `yaml:"currency_timelines"`
+	PriceEstimates      map[string]map[int]float64       `yaml:"price_estimates"`
+	NominalIncome       map[string][]nominalIncomeAnchor `yaml:"nominal_income_anchors"`
+	USPriceObservations map[int]float64                  `yaml:"us_price_observations"`
+	EmploymentEstimates map[string]map[int][3]float64    `yaml:"employment_estimates"`
 }
 
 type economyYear struct {
@@ -53,7 +54,7 @@ type economyYear struct {
 
 func (a *economyAnchors) economyFor(id string, from, to int) (map[int]economyYear, []content.CurrencyChange, error) {
 	nation := nationOf(id)
-	prices, observed, err := a.priceCurve(nation, from, to)
+	prices, observed, err := a.priceCurve(id, from, to)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -113,17 +114,22 @@ func (a *economyAnchors) economyFor(id string, from, to int) (map[int]economyYea
 	return rows, changes, nil
 }
 
-func (a *economyAnchors) priceCurve(nation string, from, to int) (curve, map[int]float64, error) {
-	estimates := a.PriceEstimates[nation]
+func (a *economyAnchors) priceCurve(territory string, from, to int) (curve, map[int]float64, error) {
+	key := territory
+	estimates, ok := a.PriceEstimates[key]
+	if !ok {
+		key = nationOf(territory)
+		estimates = a.PriceEstimates[key]
+	}
 	if !positive(estimates[from]) || !positive(estimates[to]) {
-		return curve{}, nil, fmt.Errorf("economy.yml: %s price estimates must cover %d–%d", nation, from, to)
+		return curve{}, nil, fmt.Errorf("economy.yml: %s price estimates must cover %d-%d", key, from, to)
 	}
 	points := make(map[int]float64, len(estimates))
 	for y, v := range estimates {
 		points[y] = v
 	}
 	var observed map[int]float64
-	if nation == "usa" {
+	if territory == "usa" {
 		observed = a.USPriceObservations
 		base := observed[priceBaseYear]
 		if !positive(base) {
@@ -134,11 +140,11 @@ func (a *economyAnchors) priceCurve(nation string, from, to int) (curve, map[int
 		}
 	}
 	if points[priceBaseYear] != 100 {
-		return curve{}, nil, fmt.Errorf("economy.yml: %s price index must be 100 in %d", nation, priceBaseYear)
+		return curve{}, nil, fmt.Errorf("economy.yml: %s price index must be 100 in %d", key, priceBaseYear)
 	}
 	for y, v := range points {
 		if !positive(v) {
-			return curve{}, nil, fmt.Errorf("economy.yml: %s has an invalid price level in %d", nation, y)
+			return curve{}, nil, fmt.Errorf("economy.yml: %s has an invalid price level in %d", key, y)
 		}
 	}
 	return newCurve(points), observed, nil

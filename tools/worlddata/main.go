@@ -55,6 +55,7 @@ func main() {
 	cache := fs.String("cache", "worlddata/.cache", "directory of the downloaded raw files")
 	lock := fs.String("lock", "worlddata/sources.lock", "SHA-256 pins of the raw files")
 	out := fs.String("out", "../content/world", "content/world directory (reads world.yml, writes the tables)")
+	life := fs.String("life", "../content/life.yml", "Life settings used to validate nominal income anchors")
 	update := fs.Bool("update-lock", false, "fetch: re-pin the downloaded files instead of verifying them")
 	if err := fs.Parse(os.Args[2:]); err != nil {
 		os.Exit(2)
@@ -64,7 +65,7 @@ func main() {
 	case "fetch":
 		err = fetch(*cache, *lock, *update)
 	case "build":
-		err = build(*cache, *out)
+		err = build(*cache, *out, *life)
 	default:
 		usage()
 	}
@@ -75,7 +76,7 @@ func main() {
 }
 
 func usage() {
-	fmt.Fprintln(os.Stderr, "usage: worlddata fetch|build [-cache dir] [-lock file] [-out dir] [-update-lock]")
+	fmt.Fprintln(os.Stderr, "usage: worlddata fetch|build [-cache dir] [-lock file] [-out dir] [-life file] [-update-lock]")
 	os.Exit(2)
 }
 

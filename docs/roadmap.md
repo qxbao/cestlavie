@@ -45,7 +45,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Wall-time checks (`make check` budget, the balance run) swing with machine load; the balance run warns above 60 s and fails above 120 s.
 - `make check` takes about 33–36 s on an idle machine (budget 60 s) after the engine and `contentlint` tests went parallel (`t.Parallel()`; the frozen probes stay serial). The balance run in `make check-slow` takes ~105 s under parallel load (warns above 60 s, fails above 120 s).
 - Accounts (phase 7 review, accepted): if another tab signs out and back in between the two guest-provisioning attempts, the last attempt fails and the tab shows the guest state until it is focused again (`web/src/api.ts`, finding `01M8E4P57TTX94RGHX89KDA1QG.8`).
-- Money display: a Qing China Life in 1898 showed a net worth of 31,696,326,478.54 lượng bạc beside 218.22 today's dollars; the period-currency amount looks off by many orders of magnitude (check the Territory–year currency rate and price level in `tools/worlddata/economy.yml`).
+- Saved Lives and content versions (found in review `01M8EAJMTDWSGGPCBZHVAK8DM4.1`): `GetLife`/`Advance` refuse a stored Life whose content version differs from the running content, so every content change (even a display-only one) strands saved Lives. Phase 10 needs a policy before launch (keep old bundles, migrate, or replay only behavior-changing versions).
 - The team overview `cestlavie-tong-quan.html` (outside the repo) predates Afterlife Roles, the Kalpa, the review pipeline and the shadow-puppet style.
 
 ## MVP

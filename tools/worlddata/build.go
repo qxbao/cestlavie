@@ -10,6 +10,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -21,6 +22,11 @@ import (
 
 //go:embed anchors.yml
 var anchorsYAML []byte
+
+const (
+	gdpDecimals  = 0
+	giniDecimals = 3
+)
 
 // Source ids used in the tables (registered in content/world/sources.yml).
 const (
@@ -82,7 +88,7 @@ type sources struct {
 	pop, cbr, income, gini map[string]map[int]float64 // by Gapminder geo
 }
 
-func build(cache, out string) error {
+func build(cache, out, lifePath string) error {
 	var a anchors
 	if err := yaml.Unmarshal(anchorsYAML, &a); err != nil {
 		return fmt.Errorf("anchors.yml: %w", err)
@@ -98,6 +104,15 @@ func build(cache, out string) error {
 	from, to, ids, err := readWorld(filepath.Join(out, "world.yml"))
 	if err != nil {
 		return err
+	}
+	nominalUnits, err := readNominalUnits(lifePath)
+	if err != nil {
+		return err
+	}
+	for id := range economy.NominalIncome {
+		if !slices.Contains(ids, id) {
+			return fmt.Errorf("economy.yml: nominal income anchors for unknown Territory %q", id)
+		}
 	}
 	src, err := loadSources(cache)
 	if err != nil {
@@ -119,6 +134,7 @@ func build(cache, out string) error {
 		}
 		nations[key] = n
 	}
+	rendered := make(map[string]string, len(ids))
 	for _, id := range ids {
 		rows, err := territoryRows(id, nations[nationOf(id)], from, to, &a)
 		if err != nil {
@@ -141,6 +157,9 @@ func build(cache, out string) error {
 		if err != nil {
 			return err
 		}
+		if err := economy.checkNominalIncome(id, rows, economicRows, changes, nominalUnits[id]); err != nil {
+			return err
+		}
 		mixes, err := causes.mixesFor(id, from, to)
 		if err != nil {
 			return err
@@ -153,8 +172,11 @@ func build(cache, out string) error {
 			rows[year].causeMix = mix
 			rows[year].maternalMortality = val{maternal.at(year, true) / 100000, srcDeathCauseEstimate, true}
 		}
+		rendered[id] = render(id, rows, economicRows, changes, from, to)
+	}
+	for _, id := range ids {
 		path := filepath.Join(out, id+".yml")
-		if err := os.WriteFile(path, []byte(render(id, rows, economicRows, changes, from, to)), 0o644); err != nil {
+		if err := os.WriteFile(path, []byte(rendered[id]), 0o644); err != nil {
 			return err
 		}
 		fmt.Println("wrote", path)
@@ -633,7 +655,7 @@ func render(id string, rows map[int]*yearData, economicRows map[int]economyYear,
 	for y := from; y <= to; y++ {
 		d := rows[y]
 		fmt.Fprintf(&b, "  %d: {births: %s, male_birth_share: %s, urban_share: %s, pop: %s, u5: %s, adult: %s, old: %s, e0: %s, gdp: %s, gini: %s, faith: %s, standing: %s",
-			y, fv(d.births, 0), fv(d.maleBirthShare, 6), fv(d.urbanShare, 5), fv(d.pop, 0), fv(d.u5, 5), fv(d.adult, 5), fv(d.old, 4), fv(d.e0, 2), fv(d.gdp, 0), fv(d.gini, 3),
+			y, fv(d.births, 0), fv(d.maleBirthShare, 6), fv(d.urbanShare, 5), fv(d.pop, 0), fv(d.u5, 5), fv(d.adult, 5), fv(d.old, 4), fv(d.e0, 2), fv(d.gdp, gdpDecimals), fv(d.gini, giniDecimals),
 			fs(d.faith, content.FaithIDs), fs(d.standing, content.StandingIDs))
 		renderEconomy(&b, economicRows[y])
 		fmt.Fprintf(&b, ", cause_mix: %s, maternal_mortality: %s", fs(d.causeMix, content.DeathCauseIDs[:]), fv(d.maternalMortality, 7))
