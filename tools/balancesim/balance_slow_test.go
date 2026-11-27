@@ -27,6 +27,7 @@ import (
 // caught; the decision cards must come one per 2–3 years on every path, with some in childhood.
 func TestProofPathsAreBalanced(t *testing.T) {
 	const n = 10000
+	const minLow10Gap = 1.0 // composite Legacy points
 	start := time.Now()
 	c, err := content.Load(os.DirFS("../../content"))
 	if err != nil {
@@ -76,11 +77,12 @@ func TestProofPathsAreBalanced(t *testing.T) {
 		if dark.P90 <= bright.P90 {
 			t.Errorf("%s vs %s: dark P90 %.1f is not above the bright P90 %.1f", pair[1], pair[0], dark.P90, bright.P90)
 		}
-		// Known gap, tuned in phase 9 (docs/roadmap.md): the worst dark Lives do not fall harder yet; their
-		// floor is set by early deaths, not by failure cards. Reported, not asserted, until then.
-		if dark.Low10 >= bright.Low10 {
-			t.Logf("KNOWN GAP %s vs %s: the dark path's worst 10%% average %.2f, not below the bright path's %.2f",
-				pair[1], pair[0], dark.Low10, bright.Low10)
+		low10Gap := bright.Low10 - dark.Low10
+		t.Logf("%s vs %s: median %.3fx, spread %.3fx, worst-decile mean %.2f vs %.2f (gap %.2f)",
+			pair[1], pair[0], dark.Median/bright.Median, dark.Spread()/bright.Spread(), dark.Low10, bright.Low10, low10Gap)
+		if low10Gap < minLow10Gap {
+			t.Errorf("%s vs %s: dark worst 10%% average %.2f vs bright %.2f, want at least %.1f points lower",
+				pair[1], pair[0], dark.Low10, bright.Low10, minLow10Gap)
 		}
 		// Axis profile: the dark path wins on wealth or power (it may lose on longevity, lineage,
 		// happiness).
@@ -160,7 +162,7 @@ func TestAfterlifeIsReachableAndComparableToALife(t *testing.T) {
 
 // After-death balance (design: Life, balance rules, after phase 4b): no Cosmology punishes dark Lives
 // systematically, and at least one treats them equal or better. Souls of the proof paths take the natural
-// Afterlife journey and are compared by how much of their Role's ladder they climb (balance.Standing); the
+// Afterlife journey. Role holders are compared by how much of their ladder they climb; the
 // Cosmologies are the ones that judged them. The Pursuits are the seven of Paths (an odd number, so that the
 // natural journeys, every other Soul, still cover all of them).
 func TestAfterDeathDoesNotPunishDarkLives(t *testing.T) {
@@ -179,36 +181,62 @@ func TestAfterDeathDoesNotPunishDarkLives(t *testing.T) {
 	PrintAfterlife(&sb, r)
 	t.Log("\n" + sb.String())
 
-	checkAfterlifeStandings(t, r.Standings)
+	hasParity := false
+	for _, cosmology := range []string{"underworld", "christianity", "islam", "norse"} {
+		standing := r.Standings[cosmology]
+		if standing == nil {
+			t.Errorf("%s: no Role holders measured, want at least %d per group", cosmology, minRoleHolders)
+			continue
+		}
+		if standing.DarkN < minRoleHolders || standing.BrightN < minRoleHolders {
+			t.Errorf("%s: %d dark and %d bright Role holders, want at least %d per group",
+				cosmology, standing.DarkN, standing.BrightN, minRoleHolders)
+			continue
+		}
+		ratio := standing.Ratio()
+		t.Logf("%s Role holders: dark %.3f (%d), bright %.3f (%d), ratio %.3fx",
+			cosmology, standing.Dark, standing.DarkN, standing.Bright, standing.BrightN, ratio)
+		if ratio < minStandingRatio {
+			t.Errorf("%s: dark Role holders climb %.3fx as far as bright Role holders, want at least %.2fx",
+				cosmology, ratio, minStandingRatio)
+		}
+		hasParity = hasParity || ratio >= equalStandingRatio
+	}
+	if !hasParity {
+		t.Errorf("no Cosmology treats dark Role holders equal or better (ratio of at least %.2f)", equalStandingRatio)
+	}
 }
+
+const (
+	minRoleHolders     = 40
+	minStandingRatio   = 0.50
+	equalStandingRatio = 0.95
+)
 
 func checkAfterlifeStandings(t *testing.T, standings map[string]*balance.Standing) {
 	t.Helper()
-	const minSouls = 40 // a Cosmology with fewer Souls of either kind is too thin to judge
-	const floor = 0.5   // a Cosmology below this share of the bright Souls' standing punishes dark Lives
-	const equal = 0.95  // at or above it dark Lives are treated equal or better
 	judged, fair := 0, 0
 	for _, k := range slices.Sorted(maps.Keys(standings)) {
 		s := standings[k]
-		if s.DarkN < minSouls || s.BrightN < minSouls {
-			t.Logf("%s: %d dark and %d bright Souls, too few to judge", k, s.DarkN, s.BrightN)
+		if s.DarkN < minRoleHolders || s.BrightN < minRoleHolders {
+			t.Logf("%s: %d dark and %d bright Role holders, too few to judge", k, s.DarkN, s.BrightN)
 			continue
 		}
-		t.Logf("%s: %d dark and %d bright Souls, ladder shares %.3f and %.3f (%.3fx)",
+		t.Logf("%s: %d dark and %d bright Role holders, ladder shares %.3f and %.3f (%.3fx)",
 			k, s.DarkN, s.BrightN, s.Dark, s.Bright, s.Ratio())
 		judged++
 		switch ratio := s.Ratio(); {
-		case ratio < floor:
+		case ratio < minStandingRatio:
 			t.Errorf("%s punishes dark Lives: they climb %.2f of the ladder against %.2f for bright ones (%.2f×, want at least %.2f×)",
-				k, s.Dark, s.Bright, ratio, floor)
-		case ratio >= equal:
+				k, s.Dark, s.Bright, ratio, minStandingRatio)
+		case ratio >= equalStandingRatio:
 			fair++
 		}
 	}
 	if judged < 2 {
-		t.Fatalf("only %d Cosmologies had enough dark and bright Souls to be compared", judged)
+		t.Fatalf("only %d Cosmologies had enough dark and bright Role holders to be compared", judged)
 	}
 	if fair == 0 {
-		t.Errorf("no Cosmology treats dark Lives equal or better (ratio of at least %.2f)", equal)
+		t.Errorf("no Cosmology treats dark Lives equal or better (ratio of at least %.2f)", equalStandingRatio)
 	}
 }

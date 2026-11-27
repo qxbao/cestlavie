@@ -44,10 +44,8 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 1. Phases 9 and 10 per the table below.
 
 **Known gaps**
-- After-death fairness (4b-2 review): the standing metric scores Souls without a Role as 0, and Toll-houses, Limbo and Barzakh have no Role, so bright Orthodox Lives look worse than they are. The balancesim check only logs Cosmologies with fewer than 40 Souls of a kind. Check Norse coverage in phase 9 because its floor is 0.5 and entry depends on Conversion, including the Ásatrú Anomaly added in phase 6g. Compare Role holders only or add a second measure, and fail when an expected Cosmology is skipped.
 - Familiar Souls (5a review): the other Souls are recorded at Judgment, so a Soul's first Life never meets familiar Souls, while balancesim reports a rate as if it could; Dissolved/Abiding Souls still count as familiar and as lineages to be reborn into (decide whether a closed Soul's living lineage stays open); rebirth into one's own lineage reuses only the lineage's place and year, not its family.
 - 5b: a Life alive at the End that holds 3 Imprints now still sees the Kalpa scene after dropping one (fixed by hand after review). A child recorded as 'no religion' in the USA is judged into Limbo while the Chronicle shows 'Không tôn giáo': check the default Faith of a no-religion birth per Territory.
-- Balance: dark paths' worst 10% do not fall harder than bright ones yet (reported as KNOWN GAP in `make check-slow`, tuned in phase 9).
 - Wall-time checks (`make check` budget, the balance run) swing with machine load; the balance run warns above 60 s and fails above 120 s.
 - `make check` takes about 33–36 s on an idle machine (budget 60 s) after the engine and `contentlint` tests went parallel (`t.Parallel()`; the frozen probes stay serial). The balance run in `make check-slow` takes ~105 s under parallel load (warns above 60 s, fails above 120 s).
 - Accounts (phase 7 review, accepted): if another tab signs out and back in between the two guest-provisioning attempts, the last attempt fails and the tab shows the guest state until it is focused again (`web/src/api.ts`, finding `01M8E4P57TTX94RGHX89KDA1QG.8`).
@@ -83,7 +81,7 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 3f | Causes of death | Cause drawn from the Territory–era cause-of-death mix, shifted by Habits and Occupation; shown on the death line and read by Judgment | 2 | ✅ |
 | 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ✅ |
 | 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install; life map, birth-cohort survival curve, Territory–year facts panel, history-notes toggle (off by default); controls: to next decision, auto mode, light/dark theme | 4 | ✅ |
-| 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies (incl. the known gap: dark paths' worst 10% must fall harder than bright ones — today the floor is set by early deaths, so the rule is reported, not asserted), pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ⏳ |
+| 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies, pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ⏳ |
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
 | | **Total** | | **131** | |
 

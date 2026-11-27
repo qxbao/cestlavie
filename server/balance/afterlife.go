@@ -24,14 +24,12 @@ type AfterlifeConfig struct {
 	Workers  int    // 0 = one per CPU
 	Pursuits []string
 	Cohort   BirthCohort
-	// Dark and Bright name the Pursuits whose Souls are compared after death (Report.Standings); the caller
-	// chooses them, the library knows no path by name.
+	// Dark and Bright name the Pursuits whose Role holders are compared after death.
 	Dark, Bright []string
 }
 
-// Standing compares, within one Cosmology, how far the Souls of dark Lives and of bright Lives get in their
-// natural Afterlife journey: the mean share of their Role's ladder they climb (a Soul with no Role climbs none).
-// It is what "treated equal or better" means for the after-death balance rule (design: Life, balance rules).
+// Standing holds the sample sizes and mean ladder shares reached by dark and
+// bright Role holders during natural Afterlife journeys in one Cosmology.
 type Standing struct {
 	DarkN, BrightN int
 	Dark, Bright   float64
@@ -76,7 +74,8 @@ type AfterlifeReport struct {
 	LifeYears, LifeCards, AfterYears, AfterCards float64
 	// Journeys is the number of natural Afterlife journeys measured.
 	Journeys int
-	// Standings compares dark and bright Lives after death, by the Cosmology that judged them.
+	// Standings compares Souls whose natural journey included a Role ladder,
+	// grouped by their judging Cosmology.
 	Standings map[string]*Standing
 }
 
@@ -187,7 +186,7 @@ func summariseAfterlife(c *content.Bundle, res []soulRun) AfterlifeReport {
 		if r.journey && r.finishedJourney {
 			afterYears, afterCards = append(afterYears, r.afterYears), append(afterCards, r.afterCards)
 		}
-		if r.journey && r.group != "" {
+		if r.journey && r.group != "" && r.roleRanks > 0 {
 			st := rep.Standings[r.cosmology]
 			if st == nil {
 				st = &Standing{}
