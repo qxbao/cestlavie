@@ -39,7 +39,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Browser checks cover a Life on desktop and 375 px (job offer card, Money panel, Spend & invest dialog, death line, Residence line), the End of the Three Worlds scene, the Abiding exit and a filled Chronicle. A migration in the browser (needs a Vietnamese or UK Life of the right years), Afterlife and crossing scenes, the Afterlife Money panel, and a Christian, Islamic or Norse Afterlife still need a browser check.
 
 **Waiting on the user**
-- Review of the remaining drafts through the dev review page: 232 history notes in `content/briefs/` and the four phase 9-2 interlude cards (`content/events/pursuit_interludes.yml`).
+- Review of the remaining drafts through the dev review page: 232 history notes in `content/briefs/` and three of the four phase 9-2 interlude cards (`content/events/pursuit_interludes.yml`).
 - Vietnamese Territory names now change by era (`era_names` in `content/world/world.yml`): Kỳ names until the DRV (1945) in the North or the State of Vietnam (1949) in the South, then Nam/Trung Việt (1949–1955), Nam/Trung Phần (1956–1975) and the Bộ names (from 1945 in the North, 1976 in the South). Check the choice of the RVN-era names.
 - Before launch: register the Google and Discord OAuth apps with callbacks `/auth/google/callback` and `/auth/discord/callback` on `PUBLIC_ORIGIN`, and set `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` and `DISCORD_CLIENT_ID`/`DISCORD_CLIENT_SECRET` (ADR 0008).
 - Pending Bint knowledge candidates.
@@ -88,7 +88,7 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
 | | **Total** | | **135** | |
 
-Completed phase weight: 123 / 131 ≈ 94%.
+Completed phase weight: 128 / 135 ≈ 95%.
 
 ### Order and dependencies
 
