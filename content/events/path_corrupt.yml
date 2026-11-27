@@ -20,7 +20,7 @@
       outcomes:
         - weight: 3
           text: Việc xong gọn lẹ, túi bạn cũng nặng thêm chút đỉnh.
-          effects: { wealth: 4, power: 1, heat: 3 }
+          effects: { money: 0.4, power: 1, heat: 3 }
           skills: { deception: 1 }
           deeds: [bribery]
           odds:
@@ -28,7 +28,7 @@
         - weight: 1
           bad: true
           text: Có kẻ trong cuộc trở mặt, mật báo thẳng lên cấp trên.
-          effects: { renown: -4, heat: 18, wealth: -2 }
+          effects: { renown: -4, heat: 18, money: -0.2 }
           deeds: [bribery]
           odds:
             - { when: "gdp >= 12", mult: 1.8, why: cấp trên đang soi rất kỹ người dưới quyền }
@@ -45,14 +45,14 @@
       outcomes:
         - weight: 3
           text: Cấp trên ưng bụng gật đầu, từ đó bạn có chỗ chống lưng.
-          effects: { wealth: 2, power: 2 }
+          effects: { money: 0.2, power: 2 }
           deeds: [bribery]
           figures:
             - { role: patron, attachment: 35, loyalty: 55 }
         - weight: 1
           bad: true
           text: Cấp trên nuốt gọn tiền nhưng vẫn chèn ép bạn dưới trướng.
-          effects: { wealth: -3, relations: -2 }
+          effects: { money: -0.3, relations: -2 }
 
 - id: corrupt_petty_mid
   status: reviewed
@@ -85,7 +85,7 @@
       outcomes:
         - weight: 3
           text: Chẳng ai mảy may nghi ngờ, của nả của bạn cứ thế dày lên.
-          effects: { wealth: 9, heat: 6 }
+          effects: { money: 0.9, heat: 6 }
           skills: { deception: 2 }
           deeds: [fraud]
           odds:
@@ -93,7 +93,7 @@
         - weight: 1
           bad: true
           text: Thanh tra phát hiện ngay chỗ vênh trong sổ sách.
-          effects: { wealth: -6, renown: -6, heat: 22 }
+          effects: { money: -0.6, renown: -6, heat: 22 }
           deeds: [fraud]
           odds:
             - { when: "heat >= 40", mult: 2.0, why: bạn đã lọt vào tầm ngắm từ lâu }
@@ -104,14 +104,14 @@
       outcomes:
         - weight: 1.2
           text: Bạn đút túi một khoản tiền kếch xù.
-          effects: { wealth: 58, heat: 20, renown: -2 }
+          effects: { money: 5.8, heat: 20, renown: -2 }
           deeds: [fraud]
           odds:
             - { when: "alive.accomplice >= 1", mult: 1.4, why: bạn có tay trong tiếp sức che đậy }
         - weight: 2
           bad: true
           text: Vụ việc bại lộ tức thì, cái giá phải trả không hề nhẹ.
-          effects: { wealth: -26, renown: -12, heat: 30 }
+          effects: { money: -2.6, renown: -12, heat: 30 }
           deeds: [fraud]
           then: arrest
     - id: return
@@ -143,14 +143,14 @@
       outcomes:
         - weight: 3
           text: Bạn ngồi vào ghế mới, kéo theo cả một nguồn thu béo bở.
-          effects: { power: 20, wealth: -6, heat: 6 }
+          effects: { power: 13, money: -0.6, heat: 6 }
           deeds: [bribery]
           odds:
             - { when: "alive.patron >= 1", mult: 1.6, why: người đỡ đầu đứng ra bảo lãnh cho bạn }
         - weight: 1
           bad: true
           text: Kẻ nhận tiền của bạn bỗng rớt đài trước khi kịp cất nhắc bạn.
-          effects: { wealth: -14, power: -4, heat: 12 }
+          effects: { money: -1.4, power: -4, heat: 12 }
           deeds: [bribery]
     - id: undermine
       label: Tung tin xấu hạ bệ đối thủ
@@ -173,7 +173,7 @@
       outcomes:
         - weight: 2
           text: Bạn tiến từng bước chậm mà chắc.
-          effects: { power: 2, wealth: 1 }
+          effects: { power: 2, money: 0.1 }
 
 - id: corrupt_inspection
   status: reviewed
@@ -188,21 +188,21 @@
       outcomes:
         - weight: 2
           text: Đoàn thanh tra soi mãi chẳng ra vết gợn nào, đành tay trắng ra về.
-          effects: { heat: -18, wealth: -2 }
+          effects: { heat: -18, money: -0.2 }
           skills: { deception: 2 }
           odds:
             - { when: "skills.deception >= 35", mult: 1.8, why: bạn sửa sang sổ sách kín như bưng }
         - weight: 2
           bad: true
           text: Họ lần ra ngay dấu vết chắp vá trong sổ sách.
-          effects: { renown: -8, heat: 18 }
+          effects: { power: -6, renown: -8, heat: 18 }
           then: arrest
     - id: bribe
       label: Mua chuộc trưởng đoàn
       outcomes:
         - weight: 2
           text: Trưởng đoàn nhận lễ vật, lập tức nhắm mắt cho qua.
-          effects: { wealth: -8, heat: -22 }
+          effects: { money: -0.8, heat: -22 }
           deeds: [bribery]
           odds:
             - { when: "wealth >= 30", mult: 1.6, why: bạn đủ rủng rỉnh để chạy chọt }
@@ -239,14 +239,14 @@
       outcomes:
         - weight: 2
           text: Hợp đồng vừa ký xong, khoản tiền lại quả khổng lồ đã chảy về túi bạn.
-          effects: { wealth: 60, power: 18, heat: 14 }
+          effects: { money: 6.0, power: 12, heat: 14 }
           deeds: [bribery]
           odds:
             - { when: "alive.accomplice >= 1", mult: 1.5, why: bạn có tay trung gian kín tiếng }
         - weight: 2
           bad: true
           text: Kẻ trượt thầu cay cú gửi đơn tố cáo chuyện mua bán gói thầu.
-          effects: { wealth: -30, power: -20, renown: -10, heat: 28 }
+          effects: { money: -3.0, power: -20, renown: -10, heat: 28 }
           deeds: [bribery]
           then: arrest
     - id: fair
@@ -254,7 +254,7 @@
       outcomes:
         - weight: 2
           text: Công trình trôi chảy, tiếng thơm của bạn vang khắp nơi.
-          effects: { power: 5, renown: 6, wealth: 2 }
+          effects: { power: 5, renown: 6, money: 0.2 }
           deeds: [service]
         - weight: 1
           bad: true
@@ -306,14 +306,14 @@
       outcomes:
         - weight: 2
           text: Nước cờ thành công mỹ mãn, cả bộ máy quyền lực nằm gọn trong tay bạn.
-          effects: { wealth: 35, power: 25, heat: 15 }
+          effects: { money: 3.5, power: 25, heat: 15 }
           deeds: [bribery, fraud]
           odds:
             - { when: "alive.patron >= 1", mult: 1.5, why: người đỡ đầu nắm trọn thế cờ trong tay }
         - weight: 2
           bad: true
           text: Mưu đồ đổ bể, bạn bị tước sạch mọi chức quyền.
-          effects: { wealth: -25, power: -25, renown: -10, heat: 25 }
+          effects: { money: -2.5, power: -25, renown: -10, heat: 25 }
           deeds: [bribery, fraud]
           then: arrest
     - id: safe
@@ -321,4 +321,4 @@
       outcomes:
         - weight: 1
           text: Bạn cứ thế đi tiếp con đường cũ, chậm mà chắc.
-          effects: { wealth: 3, power: 2 }
+          effects: { money: 0.3, power: 2 }

@@ -33,7 +33,8 @@ func TestSimulatedMortalityMatchesTables(t *testing.T) {
 	for _, s := range samples {
 		t.Run(s.territory, func(t *testing.T) {
 			c := loadSample(t)
-			c.Life.EventChance = 0 // no cards: every Life runs straight to death
+			c.Life.EventChance = 0 // no random event cards
+			c.Life.Debt = nil      // no scheduled loan decisions
 			w := c.World
 			tr := w.Territory(s.territory)
 			frozen := *tr.At(s.year)

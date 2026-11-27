@@ -2,6 +2,7 @@ package engine_test
 
 import (
 	"encoding/json"
+	"math"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -501,9 +502,106 @@ func playChain(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) (*d
 // The whole cycle is reproduced by replaying seed + first birth + action log, and matches the golden file.
 func TestGoldenSoulReplay(t *testing.T) {
 	c := loadSample(t)
+	t.Run("household below subsistence", func(t *testing.T) {
+		for seed := uint64(1); seed <= 30; seed++ {
+			l, err := engine.Start(c, seed, engine.Birth{Year: 1900, Territory: "uk"})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if l.Origin().IncomeFifth != 1 {
+				continue
+			}
+			p := &played{}
+			p.live(t, l, 15)
+			for _, y := range p.years {
+				if !y.Money.BelowSubsistence {
+					continue
+				}
+				for _, e := range y.Entries {
+					if e.EventID == "subsistence" && len(e.Effects) == 2 &&
+						e.Effects[0] == (engine.Effect{Stat: "health", Delta: -2}) &&
+						e.Effects[1] == (engine.Effect{Stat: "happiness", Delta: -2}) {
+						return
+					}
+				}
+				t.Fatal("a subsistence shortfall must cost Health and Happiness")
+			}
+		}
+		t.Fatal("no first-fifth household ran short of necessities")
+	})
+	t.Run("Vietnam 1985 currency reform", func(t *testing.T) {
+		l, err := engine.Start(c, 5, engine.Birth{Year: 1984, Territory: "vietnam_north"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		worth := l.Money().NetWorth
+		for _, year := range l.Advance() {
+			if year.Year != 1985 {
+				continue
+			}
+			for _, entry := range year.Entries {
+				if conversion := entry.Conversion; conversion != nil {
+					if conversion.Rate != 10 || conversion.RealNetWorth != worth ||
+						conversion.OldNominal != 10*conversion.NewNominal || entry.MoneyChange != 0 ||
+						conversion.To != year.Money.CurrencyID {
+						t.Fatalf("incorrect 10:1 conversion: %+v", conversion)
+					}
+					return
+				}
+			}
+		}
+		t.Fatal("the 1985 reform is missing from the Life feed")
+	})
+	t.Run("Soviet savings deposit quote", func(t *testing.T) {
+		for seed := uint64(1); seed <= 32; seed++ {
+			l, err := engine.Start(c, seed, engine.Birth{Year: 1922, Territory: "russia"})
+			if err != nil {
+				t.Fatal(err)
+			}
+			p := &played{}
+			p.live(t, l, 25)
+			for _, year := range p.years {
+				if year.Year != 1947 {
+					continue
+				}
+				for _, entry := range year.Entries {
+					conversion := entry.Conversion
+					if conversion == nil || conversion.OldNominal <= 10000 {
+						continue
+					}
+					quote := conversion.SavingsDepositQuote
+					if quote == nil || quote.OldNominal != conversion.OldNominal {
+						t.Fatalf("the reform should quote the opening savings as a deposit: %+v", conversion)
+					}
+					// 10,000 old rubles yield 7,666 2/3 new rubles. The remainder converts at 2:1.
+					want := 7666.666666666667 + (quote.OldNominal-10000)/2
+					if math.Abs(quote.NewNominal-want) > 1e-8 || entry.MoneyChange != 0 {
+						t.Fatalf("deposit conversion got %+v, want %.2f new rubles with real Money unchanged", quote, want)
+					}
+					var cooperative *engine.NominalConversion
+					for i := range conversion.HoldingQuotes {
+						if conversion.HoldingQuotes[i].Holding == "cooperative_and_collective_farm_deposit" {
+							cooperative = &conversion.HoldingQuotes[i]
+						}
+					}
+					if cooperative == nil || cooperative.OldNominal != quote.OldNominal ||
+						math.Abs(cooperative.NewNominal-0.8*quote.OldNominal) > 1e-8 ||
+						len(cooperative.Bands) != 1 || cooperative.Bands[0].Rate != 1.25 ||
+						!strings.Contains(entry.Text, "hợp tác xã và nông trang tập thể") || !strings.Contains(entry.Text, "1,25") {
+						t.Fatalf("the 1947 feed must also show the cooperative deposit rate: %+v, text %q", cooperative, entry.Text)
+					}
+					return
+				}
+			}
+		}
+		t.Fatal("no seeded Life reached the reform with savings across all three deposit bands")
+	})
 	const seed, year = roleSeed, 1900
 	d, origin := playChain(t, c, seed, engine.Birth{Year: year, Territory: "uk"})
 	segs, log, soul := d.segs, d.log, d.s
+	if got, want := segs[0].Years[0].Stats.Wealth, 20*origin.IncomeFifth-10; got != want {
+		t.Fatalf("birth Wealth = %d, want the midpoint of the birth income fifth (%d)", got, want)
+	}
 
 	if soul.Lives() != 2 || soul.Stage() != engine.StageLife {
 		t.Fatalf("the chain must end in the second Life, got stage %s after %d Lives", soul.Stage(), soul.Lives())
@@ -515,13 +613,27 @@ func TestGoldenSoulReplay(t *testing.T) {
 	}
 
 	var promoted, crossing bool // the chain must hold a Role promotion and a mortal crossing
+	var childIncome, adultIncome bool
 	for _, s := range segs {
 		for _, y := range s.Years {
+			if s.Stage == string(engine.StageLife) && math.Abs(y.Money.NetWorth-(y.Money.Savings-y.Money.Debt)) > 1e-8 {
+				t.Fatalf("Life Year %d has an unrecorded liability: %+v", y.Year, y.Money)
+			}
+			if s.Stage == string(engine.StageLife) && !y.Died && y.Age > 0 {
+				if y.Money.YearlyIncome <= 0 || y.Money.Budget.Food <= 0 || y.Money.Savings < 0 {
+					t.Fatalf("Life Year %d has no usable annual budget: %+v", y.Year, y.Money)
+				}
+				childIncome = childIncome || y.Age == 17 && y.Money.HouseholdIncome && y.Money.IncomeRank > 50
+				adultIncome = adultIncome || y.Age == 18 && !y.Money.HouseholdIncome && y.Money.IncomeRank == 50
+			}
 			for _, e := range y.Entries {
 				promoted = promoted || e.EventID == "rank_up"
 			}
 			crossing = crossing || y.Decision != nil && y.Decision.Scene == engine.SceneCrossing
 		}
+	}
+	if !childIncome || !adultIncome {
+		t.Fatalf("golden Life must show household income at 17 (%v) and median income at 18 (%v)", childIncome, adultIncome)
 	}
 	if !promoted || !crossing {
 		t.Fatalf("the golden Afterlife must hold a Role promotion (%v) and a mortal crossing (%v)", promoted, crossing)

@@ -21,8 +21,9 @@ type Kin struct {
 
 // BirthFamily holds the known parents when the Rebirth Gate leads into a lineage.
 type BirthFamily struct {
-	Mother BirthParent `json:"mother,omitzero"`
-	Father BirthParent `json:"father,omitzero"`
+	Mother      BirthParent `json:"mother,omitzero"`
+	Father      BirthParent `json:"father,omitzero"`
+	IncomeFifth int         `json:"income_fifth,omitempty"` // known living household, 1–5
 }
 
 type BirthParent struct {

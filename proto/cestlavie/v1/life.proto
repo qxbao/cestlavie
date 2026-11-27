@@ -64,6 +64,64 @@ message Entry {
   repeated Effect effects = 4;
   // One line saying why the roll went this way (e.g. "Vì Heat đang cao; …"). Never carries numbers.
   string explanation = 5;
+  double money_change = 6; // change in constant international dollars
+  CurrencyConversion conversion = 7;
+}
+
+message CurrencyConversion {
+  string from = 1; // old currency ID
+  string to = 2;   // new currency ID
+  double rate = 3; // old units per new unit
+  double real_net_worth = 4;
+  double old_nominal = 5;
+  double new_nominal = 6;
+  // What the opening savings would yield at the personal deposit rate.
+  NominalConversion savings_deposit_quote = 7;
+  // Quotes for each non-cash holding with its own conversion rules.
+  repeated NominalConversion holding_quotes = 8;
+}
+
+message NominalConversion {
+  double old_nominal = 1;
+  double new_nominal = 2;
+  string holding = 3;
+  repeated CurrencyRateBand bands = 4;
+}
+
+message CurrencyRateBand {
+  optional double up_to = 1; // inclusive upper limit in old units, absent for the final band
+  double rate = 2; // old units per new unit for this band
+}
+
+message MoneyAmount {
+  double real = 1; // constant international dollars
+  double nominal = 2; // the Territory-year's circulating currency
+}
+
+message Budget {
+  MoneyAmount food = 1;
+  MoneyAmount housing = 2;
+  MoneyAmount transport = 3;
+  MoneyAmount health = 4;
+  MoneyAmount other = 5;
+  MoneyAmount savings = 6; // income remaining after living costs, or the amount withdrawn
+  MoneyAmount debt_payment = 7; // withholding when working off a debt
+}
+
+message Money {
+  int32 year = 1;
+  string currency_id = 2;
+  string currency_unit = 3;
+  string currency_symbol = 4;
+  MoneyAmount net_worth = 5;
+  MoneyAmount yearly_income = 6;
+  int32 income_rank = 7; // percentile of income within the Territory
+  MoneyAmount last_year_change = 8;
+  MoneyAmount savings = 9; // funds on hand
+  Budget budget = 10;
+  bool household_income = 11;
+  bool below_subsistence = 12;
+  MoneyAmount debt = 13;
 }
 
 message ChoiceOption {
@@ -161,6 +219,9 @@ message Figure {
   int32 loyalty = 7;
   int32 blessing = 8;   // the Afterlife laid a blessing (+) or a haunting (-) on this Figure
   int32 generation = 9; // a descendant of the dead Life: 1 = child, 2 = grandchild, … (0 = not a descendant)
+  int32 wealth = 10;
+  double money = 11; // constant international dollars
+  double inherited_money = 12; // part of Money inherited from the dead Life
 }
 
 message PursuitInfo {
@@ -210,6 +271,7 @@ message Year {
   Picture picture = 12; // the scene of the year (that of the card when there is one)
   // The living world the Afterlife watches (descendants and old enemies), only in years where it changed.
   repeated Figure living = 13;
+  Money money = 14; // Life only, at the same moment as stats
 }
 
 // The verdict of Judgment, shown as a qualitative scene (no numbers).
@@ -311,6 +373,7 @@ message LifeView {
   int32 kalpa = 36;              // the Kalpa the Soul lives in (1 = the first)
   repeated string scenarios = 37; // names of the World Line scenarios the Life lived through so far
   Identity identity = 38;
+  Money money = 39; // most recent economic snapshot of the Life
 }
 
 message CreateGuestSoulRequest {

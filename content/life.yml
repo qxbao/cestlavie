@@ -11,8 +11,6 @@ start_stats:
   happiness: 50
   relations: 50
   knowledge: 20
-  # Wealth is relative to the Territory–year's society (era-adjusted): the income fifth sets it.
-  wealth: 10
   power: 0
   renown: 0
   heat: 0
@@ -20,7 +18,61 @@ start_stats:
   # Devotion: how deeply the Life holds its Faith. Raised by the faith Pursuit, rites and religious Deeds.
   devotion: 20
 start_skill: 5
-wealth_per_fifth: 12
+# Estimated local units per constant international dollar at the 2010 price base.
+nominal_units_2010:
+  vietnam_north: 6700
+  vietnam_north_central: 6700
+  vietnam_south_central: 6700
+  vietnam_south: 6700
+  china: 3.4
+  india: 14
+  russia: 15
+  uk: 0.67
+  usa: 1
+debt:
+  term: 4
+  principal: 0.5
+  work_share: 0.2
+  why: Điều khoản đã định sẵn hệ quả của từng lựa chọn.
+  decline: { label: Không vay, text: Bạn quyết định xoay xở bằng số tiền mình đang có. }
+  repay: { label: Trả cả gốc lẫn lãi, text: Bạn trả hết nợ. }
+  lenders:
+    - { id: family, name: người nhà, text: Người nhà đưa tiền cho bạn., years: [1850, 2075], rate: 0.02 }
+    - { id: landlord, name: chủ đất, text: Chủ đất giao tiền và ghi món nợ vào sổ., years: [1850, 1950], rate: 0.12 }
+    - { id: moneylender, name: người cho vay, text: Người cho vay đếm tiền trước mặt bạn., years: [1850, 1980], rate: 0.16 }
+    - { id: rotating_credit, name: hội góp vốn, text: Bạn nhận tiền từ hội góp vốn và nhận lịch trả., years: [1850, 2075], rate: 0.05 }
+    - { id: bank, name: ngân hàng, text: Ngân hàng giải ngân khoản vay sau khi bạn ký giấy., years: [1880, 2075], rate: 0.07 }
+    - { id: modern_credit, name: công ty tài chính, text: Công ty tài chính duyệt khoản vay., years: [1970, 2075], rate: 0.15 }
+    - { id: loan_shark, name: người cho vay nặng lãi, text: Người cho vay giao tiền và nhắc kỹ ngày trả., years: [1850, 2075], rate: 0.3 }
+  defaults:
+    - id: seizure
+      label: Chấp nhận bị kê biên
+      text: Chủ nợ thu những gì có thể để trừ nợ.
+      pay_share: 1
+      effects: { happiness: -6 }
+    - id: flight
+      label: Bỏ trốn
+      text: Bạn bỏ chỗ ở một thời gian để tránh chủ nợ. Tiền dành dụm vơi đi vì những ngày phải lánh mặt.
+      pay_share: 0.65
+      effects: { happiness: -8, relations: -10, heat: 5 }
+    - id: work
+      label: Làm việc trừ nợ
+      text: Chủ nợ ngừng tính lãi và lấy một phần thu nhập của bạn mỗi năm cho đến khi hết nợ.
+      pay_share: 0
+      effects: { happiness: -5 }
+    - id: dark_creditors
+      label: Tìm người đứng ra dàn xếp
+      text: Bạn trả trước một phần. Những người đứng ra dàn xếp nhận phần nợ còn lại và bắt đầu tính lãi.
+      pay_share: 0.85
+      collection:
+        rate: 0.3
+        text: Những người đứng ra dàn xếp quay lại đòi cả gốc lẫn lãi.
+      effects: { happiness: -10, heat: 12, underworld: 6 }
+    - id: prison
+      label: Chấp nhận án tù
+      text: Bạn phải ngồi tù. Số tiền bạn đang có bị thu để trả một phần món nợ.
+      pay_share: 0.4
+      effects: { health: -10, happiness: -15, relations: -12 }
 heat_cooling: 3
 # Roughly one decision card every 2–3 years of a Life.
 event_chance: 0.45

@@ -368,7 +368,8 @@ func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
 		return []Entry{e}, nil
 	}
 	in := afterIn{
-		death:    deathInfo{year: s.life.Year(), terr: s.life.Territory(), figures: s.life.Figures(), faith: s.life.Faith(), standing: s.life.Origin().Standing},
+		death: deathInfo{year: s.life.Year(), terr: s.life.Territory(), figures: s.life.Figures(),
+			faith: s.life.Faith(), standing: s.life.Origin().Standing, worldLine: s.life.worldLine},
 		endSeen:  s.life.endFired,
 		familiar: len(s.kin),
 	}
@@ -553,14 +554,16 @@ func (s *Soul) reborn() {
 	}
 	for _, h := range s.imprints {
 		im := s.c.Afterlife.Imprint(h.ID)
-		for k, v := range im.Start {
+		m.Money += im.Start.Money
+		for k, v := range im.Start.Stats {
 			m.Stats[k] += v
 		}
 		for k, v := range im.Skills {
 			m.Skills[k] += v
 		}
 	}
-	for k, v := range opt.Start {
+	m.Money += opt.Start.Money
+	for k, v := range opt.Start.Stats {
 		m.Stats[k] += v
 	}
 	m.Memory, m.Familiar = s.memory, len(s.kin)

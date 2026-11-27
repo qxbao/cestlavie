@@ -1,6 +1,7 @@
 package engine_test
 
 import (
+	"math"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -13,7 +14,7 @@ import (
 )
 
 // futureSandbox loads the shipped content with the World Line scenarios and their cards swapped for the ones given.
-// Without keepEvents every Life event but the Anomalies of anomalies.yml is dropped, so an Anomaly is easy to meet.
+// Without keepEvents, keep the Anomalies and the loan cards required by life.yml.
 func futureSandbox(t *testing.T, scenarios, cards string, keepEvents bool) *content.Bundle {
 	t.Helper()
 	dir := t.TempDir()
@@ -24,7 +25,9 @@ func futureSandbox(t *testing.T, scenarios, cards string, keepEvents bool) *cont
 	if !keepEvents {
 		all, _ := filepath.Glob(filepath.Join(dir, "events", "*.yml"))
 		for _, p := range all {
-			if filepath.Base(p) != "anomalies.yml" {
+			switch filepath.Base(p) {
+			case "anomalies.yml", "debt.yml":
+			default:
 				drop = append(drop, p)
 			}
 		}
@@ -107,6 +110,46 @@ const stormCard = `- id: test_storm_card
   outcomes:
     - { weight: 1, text: Bạn trú mưa. }
 `
+
+func TestScenarioBendsMoneyAndCardConditions(t *testing.T) {
+	scenario := strings.Replace(stormScenario, "[2030, 2040]", "[2030, 2030]", 1)
+	scenario = strings.Replace(scenario, "mortality: MORTALITY", "gdp: 0.75, gini: 0.03", 1)
+	card := strings.Replace(stormCard, "  weight: 1000", "  when: gdp < 51 && gini > 0.44\n  weight: 1000", 1)
+	card = strings.Replace(card, "text: Bạn trú mưa.", "text: Bạn trú mưa., effects: {money: 1}", 1)
+	c := futureSandbox(t, scenario, card, false)
+	c.Life.EventChance = 1
+	for seed := uint64(1); seed <= 8; seed++ {
+		l, err := engine.Start(c, seed, engine.Birth{Year: 2000, Territory: "usa"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var crash, recovery bool
+		p := &played{}
+		p.live(t, l, 31)
+		for _, year := range p.years {
+			switch year.Year {
+			case 2030:
+				// The 2030 row has GDP 67,669 and Gini .418. After the authored
+				// shock, the log-normal median for GDP 50,751.75 and Gini .448 is 42,524.18.
+				const crashIncome = 42524.18
+				if math.Abs(year.Money.YearlyIncome-crashIncome) > 0.01 {
+					t.Fatalf("crash income = %.2f, want %.2f", year.Money.YearlyIncome, crashIncome)
+				}
+				for _, entry := range year.Entries {
+					if entry.EventID == "test_storm_card" && math.Abs(entry.MoneyChange-crashIncome) <= 0.01 {
+						crash = true
+					}
+				}
+			case 2031:
+				recovery = math.Abs(year.Money.YearlyIncome-58969.45) <= 0.01
+			}
+		}
+		if crash && recovery {
+			return
+		}
+	}
+	t.Fatal("expected an eligible card paid at the crash median, followed by a recovery to the ordinary median")
+}
 
 // A scenario draws its own cards inside its window and Territory only, and its mortality modifier shortens the
 // Lives that cross the window.

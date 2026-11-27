@@ -1,6 +1,7 @@
 package engine_test
 
 import (
+	"math"
 	"slices"
 	"strings"
 	"testing"
@@ -46,6 +47,10 @@ func TestDescendantsFeedVenerationAndNoLineageStarves(t *testing.T) {
 			continue
 		}
 		heirs := d.s.Afterlife().Heirs()
+		var openingMoney float64
+		for _, f := range d.s.Afterlife().Living() {
+			openingMoney += f.Money
+		}
 		d.idle(90)
 		if d.s.Stage() != engine.StageAfterlife {
 			continue // the Soul had its second death or reached the Gate on the way
@@ -60,7 +65,9 @@ func TestDescendantsFeedVenerationAndNoLineageStarves(t *testing.T) {
 				}
 			}
 		}
+		var closingMoney float64
 		for _, f := range a.Living() {
+			closingMoney += f.Money
 			grandchildren = grandchildren || f.Generation >= 2 // children of the Life's own children
 			deaths = deaths || (!f.Alive && f.Role == content.RoleChild)
 			if f.Role == content.RoleChild && (f.Name == "" || f.BirthName.Surname == "") {
@@ -69,6 +76,9 @@ func TestDescendantsFeedVenerationAndNoLineageStarves(t *testing.T) {
 			if f.Generation == 1 && f.BirthName.Surname != father.Surname {
 				t.Fatalf("child changed the father's surname entering the Afterlife: %+v", f)
 			}
+		}
+		if math.Abs(closingMoney-openingMoney) > 1e-7 {
+			t.Fatalf("seed %d: lineage births and estate transfers changed total Money from %g to %g", seed, openingMoney, closingMoney)
 		}
 		if heirs > 0 && a.Veneration() > 0 {
 			fed = true
@@ -147,9 +157,34 @@ func TestWatchingTheLivingBlesses(t *testing.T) {
 // the other Souls enter the engine as recorded input, so the replay of the log is exact.
 func TestRebirthIntoLineageUsesRecordedKin(t *testing.T) {
 	c := loadSandbox(t)
+	t.Run("estate", func(t *testing.T) {
+		for seed := uint64(1); seed <= 40; seed++ {
+			d := afterlifeOf(t, c, seed)
+			if d == nil || d.s.Afterlife().Heirs() == 0 || d.s.Life().Money().NetWorth <= 0 {
+				continue
+			}
+			var inherited float64
+			var raisedWealth bool
+			for _, f := range d.s.Afterlife().Living() {
+				if f.Alive && (f.Role == content.RoleSpouse || f.Role == content.RoleChild) {
+					if f.InheritedMoney <= 0 || f.Money <= f.InheritedMoney {
+						t.Fatalf("living heir did not receive its share of the estate: %+v", f)
+					}
+					inherited += f.InheritedMoney
+					raisedWealth = raisedWealth || f.Wealth > 50
+				}
+			}
+			if math.Abs(inherited-d.s.Life().Money().NetWorth) > 1e-7 || !raisedWealth ||
+				d.s.Lineage().Family.IncomeFifth <= 0 {
+				t.Fatalf("estate or lineage income fifth was lost: inherited %g, lineage %+v", inherited, d.s.Lineage())
+			}
+			return
+		}
+		t.Fatal("no sample estate reached its living heirs")
+	})
 	kin := []engine.Kin{{
 		Soul: "other", Territory: "vietnam_north", Year: 1960, Living: 4,
-		Family: engine.BirthFamily{Father: engine.BirthParent{BirthYear: 1928, Name: content.PersonName{
+		Family: engine.BirthFamily{IncomeFifth: 5, Father: engine.BirthParent{BirthYear: 1928, Name: content.PersonName{
 			Display: "Phùng Văn An", Given: "An", Surname: "Phùng",
 		}}},
 	}}
@@ -189,7 +224,7 @@ func TestRebirthIntoLineageUsesRecordedKin(t *testing.T) {
 		d.choose(content.LineageGateID)
 		d.until(engine.StageLife)
 		o := d.s.Life().Origin()
-		if o.Territory != "vietnam_north" || o.Year != 1960 {
+		if o.Territory != "vietnam_north" || o.Year != 1960 || o.IncomeFifth != 5 {
 			t.Fatalf("born into the lineage's place and time, got %+v", o)
 		}
 		life := d.s.Life()
@@ -200,7 +235,7 @@ func TestRebirthIntoLineageUsesRecordedKin(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if ao := again.Life().Origin(); ao.Territory != o.Territory || ao.Year != o.Year || again.Lives() != d.s.Lives() {
+		if ao := again.Life().Origin(); ao != o || again.Lives() != d.s.Lives() {
 			t.Fatal("the replay of the log, kin included, must rebuild the same Soul")
 		}
 		if again.Life().Identity().BirthName != life.Identity().BirthName {

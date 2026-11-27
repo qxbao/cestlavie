@@ -36,8 +36,8 @@ type CurrencyHoldingRate struct {
 // CurrencyRateBand applies to the portion above the previous band's limit (or
 // zero) through UpTo, measured in old units. A nil limit covers the remainder.
 type CurrencyRateBand struct {
-	UpTo *float64 `yaml:"up_to"`
-	Rate float64  `yaml:"rate"`
+	UpTo *float64 `yaml:"up_to" json:"up_to,omitempty"`
+	Rate float64  `yaml:"rate" json:"rate"`
 }
 
 // EmploymentShares is the sourced split of employment by sector.
@@ -167,6 +167,37 @@ func checkHoldingRates(rates []CurrencyHoldingRate, where string, bad func(error
 			}
 			lower = *band.UpTo
 		}
+	}
+}
+
+func (t *Territory) indexNominalCurrency() {
+	if len(t.years) == 0 {
+		return
+	}
+	const baseYear = 2010
+	basePrice := t.At(baseYear).PriceLevel.V
+	if !positiveFinite(basePrice) {
+		return // incomplete World data has already been diagnosed by the loader
+	}
+	rate, anchorRate, next := 1.0, 1.0, 0
+	for i := range t.years {
+		y := &t.years[i]
+		year := t.from + i
+		if next < len(t.CurrencyChanges) && t.CurrencyChanges[next].Year == year {
+			change := &t.CurrencyChanges[next]
+			if positiveFinite(change.Rate) {
+				rate /= change.Rate
+				y.CurrencyChange = change
+			}
+			next++
+		}
+		y.NominalIndex = rate * (y.PriceLevel.V / basePrice)
+		if year <= baseYear || i == 0 {
+			anchorRate = rate
+		}
+	}
+	for i := range t.years {
+		t.years[i].NominalIndex /= anchorRate
 	}
 }
 

@@ -315,6 +315,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		Stage: string(sl.Stage()), LivesLived: int32(sl.Lives()), Memory: int32(sl.Memory()),
 		Kalpa: int32(sl.Kalpa()), Scenarios: scenarioNames(sl.Content(), l.Scenarios()),
 		Identity: identityPB(l.Identity()),
+		Money:    moneyPB(l.Money()),
 	}
 	if id := sl.Arriving(); id != "" {
 		im := sl.Content().Afterlife.Imprint(id)
@@ -417,6 +418,7 @@ func figuresPB(fs []engine.Figure) []*pb.Figure {
 		out = append(out, &pb.Figure{
 			Id: int32(f.ID), Name: f.Name, Role: f.Role, Age: int32(f.Age), Alive: f.Alive,
 			Attachment: int32(f.Attachment), Loyalty: int32(f.Loyalty), Blessing: int32(f.Blessing), Generation: int32(f.Generation),
+			Wealth: int32(f.Wealth), Money: f.Money, InheritedMoney: f.InheritedMoney,
 		})
 	}
 	return out
@@ -431,9 +433,27 @@ func statsPB(s engine.Stats) *pb.Stats {
 }
 
 func entryPB(e engine.Entry) *pb.Entry {
-	out := &pb.Entry{EventId: e.EventID, Title: e.Title, Text: e.Text, Explanation: e.Explanation}
+	out := &pb.Entry{EventId: e.EventID, Title: e.Title, Text: e.Text, Explanation: e.Explanation, MoneyChange: e.MoneyChange}
+	if c := e.Conversion; c != nil {
+		out.Conversion = &pb.CurrencyConversion{From: c.From, To: c.To, Rate: c.Rate,
+			RealNetWorth: c.RealNetWorth, OldNominal: c.OldNominal, NewNominal: c.NewNominal}
+		if q := c.SavingsDepositQuote; q != nil {
+			out.Conversion.SavingsDepositQuote = nominalConversionPB(*q)
+		}
+		for _, q := range c.HoldingQuotes {
+			out.Conversion.HoldingQuotes = append(out.Conversion.HoldingQuotes, nominalConversionPB(q))
+		}
+	}
 	for _, ef := range e.Effects {
 		out.Effects = append(out.Effects, &pb.Effect{Stat: ef.Stat, Delta: int32(ef.Delta)})
+	}
+	return out
+}
+
+func nominalConversionPB(q engine.NominalConversion) *pb.NominalConversion {
+	out := &pb.NominalConversion{OldNominal: q.OldNominal, NewNominal: q.NewNominal, Holding: q.Holding}
+	for _, band := range q.Bands {
+		out.Bands = append(out.Bands, &pb.CurrencyRateBand{UpTo: band.UpTo, Rate: band.Rate})
 	}
 	return out
 }
@@ -443,12 +463,31 @@ func yearPB(y engine.Year) *pb.Year {
 		Year: int32(y.Year), Age: int32(y.Age), Died: y.Died, Stats: statsPB(y.Stats),
 		Skills: skillsPB(y.Skills), Figures: figuresPB(y.Figures), Living: figuresPB(y.Living), OpenPursuits: y.Open,
 		RealmStats: skillsPB(y.Realm), RealmId: y.RealmID, Picture: picturePB(y.Picture),
+		Money: moneyPB(y.Money),
 	}
 	for _, e := range y.Entries {
 		out.Entries = append(out.Entries, entryPB(e))
 	}
 	out.Decision = decisionPB(y.Decision)
 	return out
+}
+
+func moneyPB(m engine.Money) *pb.Money {
+	if m.Year == 0 {
+		return nil
+	}
+	amount := func(real float64) *pb.MoneyAmount {
+		return &pb.MoneyAmount{Real: real, Nominal: real * m.NominalFactor}
+	}
+	return &pb.Money{
+		Year: int32(m.Year), CurrencyId: m.CurrencyID, CurrencyUnit: m.CurrencyUnit, CurrencySymbol: m.CurrencySymbol,
+		NetWorth: amount(m.NetWorth), YearlyIncome: amount(m.YearlyIncome), IncomeRank: int32(m.IncomeRank),
+		LastYearChange: amount(m.LastYearChange), Savings: amount(m.Savings), Debt: amount(m.Debt),
+		HouseholdIncome: m.HouseholdIncome, BelowSubsistence: m.BelowSubsistence,
+		Budget: &pb.Budget{Food: amount(m.Budget.Food), Housing: amount(m.Budget.Housing),
+			Transport: amount(m.Budget.Transport), Health: amount(m.Budget.Health), Other: amount(m.Budget.Other),
+			Savings: amount(m.Budget.Savings), DebtPayment: amount(m.Budget.DebtPayment)},
+	}
 }
 
 func picturePB(p *engine.Picture) *pb.Picture {

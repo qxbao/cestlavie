@@ -16,7 +16,7 @@
   outcomes:
     - weight: 2
       text: "Bạn chia cho họ ít nước cùng chút lương khô. Sáng hôm sau, họ khẽ nói lời cảm ơn rồi lại gùi đồ đi tiếp."
-      effects: { relations: 3, happiness: 1, wealth: -1 }
+      effects: { relations: 3, happiness: 1, money: -0.1 }
     - weight: 1
       text: "Đoàn người quá đông, sức bạn có hạn. Nhìn họ khuất dần cuối đường, ngực bạn nặng trĩu."
       effects: { happiness: -3 }
@@ -33,7 +33,7 @@
   outcomes:
     - weight: 2
       text: "Bạn đứng suốt buổi và nhận được phần của mình. Cả nhà tạm yên tâm thêm vài ngày."
-      effects: { health: -1, wealth: 1 }
+      effects: { health: -1, money: 0.1 }
     - weight: 1
       text: "Đến lượt bạn thì kho hết hàng. Bạn trở về tay không, bụng đói."
       effects: { health: -3, happiness: -3 }
@@ -81,11 +81,11 @@
       outcomes:
         - weight: 2
           text: "Bạn nhờ người quen chạy giấy tờ xin hoãn được đợt này, nhưng ánh mắt hàng xóm nhìn bạn đã khác hẳn."
-          effects: { wealth: -4, relations: -4, heat: 4 }
+          effects: { money: -0.4, relations: -4, heat: 4 }
         - weight: 1
           bad: true
           text: "Chuyện bị phát giác. Bạn phải nộp phạt nặng và sống trong sự dè chừng của mọi người."
-          effects: { wealth: -8, heat: 10, relations: -5 }
+          effects: { money: -0.8, heat: 10, relations: -5 }
 
 - id: future_war_ceasefire
   status: reviewed
@@ -108,10 +108,10 @@
       outcomes:
         - weight: 2
           text: "Bạn dọn gạch vụn, vá mái, dựng lại từng bức tường. Ngôi nhà dần có hình dáng cũ."
-          effects: { wealth: -2, happiness: 2, health: -2 }
+          effects: { money: -0.2, happiness: 2, health: -2 }
         - weight: 1
           text: "Vật liệu khan hiếm đắt đỏ, bạn chỉ sửa được một phần nhưng vẫn có chỗ che mưa."
-          effects: { wealth: -4, happiness: 1 }
+          effects: { money: -0.4, happiness: 1 }
 
 # ---- great_power_standoff: Thế đối đầu giữa các cường quốc ----
 - id: future_standoff_tariff_prices
@@ -126,10 +126,10 @@
   outcomes:
     - weight: 2
       text: "Bạn thắt lưng buộc bụng, đổi sang dùng hàng trong nước. Chi tiêu của bạn gọn lại thấy rõ."
-      effects: { wealth: -3, happiness: -1 }
+      effects: { money: -0.3, happiness: -1 }
     - weight: 1
       text: "Bạn tìm được nguồn hàng thay thế rẻ hơn và còn bán lại cho vài người quen."
-      effects: { wealth: 3, relations: 1 }
+      effects: { money: 0.3, relations: 1 }
 
 - id: future_standoff_sanction_job
   status: reviewed
@@ -146,17 +146,17 @@
       outcomes:
         - weight: 2
           text: "Bạn cố bám lấy việc làm. Đồng lương mỏng đi nhưng gia đình vẫn có bữa cơm đều đặn."
-          effects: { wealth: -3, happiness: -2 }
+          effects: { money: -0.3, happiness: -2 }
         - weight: 1
           bad: true
           text: "Đợt cắt giảm sau đó lấy luôn chỗ của bạn. Bạn phải tìm việc từ đầu."
-          effects: { wealth: -6, happiness: -5 }
+          effects: { money: -0.6, happiness: -5 }
     - id: switch
       label: "Tìm nghề khác"
       outcomes:
         - weight: 1
           text: "Bạn học một nghề dịch vụ đang thiếu người. Những ngày đầu vất vả nhưng thu nhập dần ổn lại."
-          effects: { knowledge: 3, wealth: 1, happiness: -1 }
+          effects: { knowledge: 3, money: 0.1, happiness: -1 }
 
 - id: future_standoff_blocked_news
   status: reviewed
@@ -190,11 +190,11 @@
       outcomes:
         - weight: 2
           text: "Vài chuyến trót lọt mang về món tiền đáng kể, nhưng bạn thấp thỏm mỗi lần nghe tiếng chân lạ."
-          effects: { wealth: 6, heat: 8, underworld: 4 }
+          effects: { money: 0.6, heat: 8, underworld: 4 }
         - weight: 1
           bad: true
           text: "Chuyến hàng bị chặn giữa đường. Bạn mất sạch vốn và phải nộp phạt."
-          effects: { wealth: -8, heat: 12 }
+          effects: { money: -0.8, heat: 12 }
     - id: refuse
       label: "Từ chối, giữ nghề chính"
       outcomes:
@@ -214,7 +214,7 @@
   outcomes:
     - weight: 2
       text: "Giá cả hạ dần, ai nấy thở phào; mâm cơm nhà bạn cũng đầy đặn hơn trước."
-      effects: { wealth: 2, happiness: 3 }
+      effects: { money: 0.2, happiness: 3 }
     - weight: 1
       text: "Thỏa thuận chỉ giữ được vài tháng rồi lại rạn nứt. Bạn đón nhận tin ấy với cái nhún vai mệt mỏi."
       effects: { happiness: -1 }
@@ -235,18 +235,18 @@
       outcomes:
         - weight: 2
           text: "Bạn rút kịp phần lớn tiền trước giờ đóng cửa; xấp tiền mặt trong túi khiến bạn phần nào vững dạ."
-          effects: { wealth: 2, happiness: 1 }
+          effects: { money: 0.2, happiness: 1 }
         - weight: 1
           bad: true
           text: "Quầy đóng cửa ngay trước mặt bạn. Phần tiền còn lại bị đóng băng không biết bao giờ mới lấy ra được."
-          effects: { wealth: -8, happiness: -5 }
+          effects: { money: -0.8, happiness: -5 }
     - id: wait
       label: "Bình tĩnh chờ xem"
       outcomes:
         - weight: 1
           bad: true
           text: "Ngân hàng sụp đổ vài ngày sau. Phần tiết kiệm của bạn bị cắt đi một nửa."
-          effects: { wealth: -10, happiness: -4 }
+          effects: { money: -1.0, happiness: -4 }
         - weight: 1
           text: "Chính phủ đứng ra bảo lãnh tiền gửi nhỏ. Bạn lấy lại đủ số tiền, chỉ mất mấy đêm thao thức."
           effects: { happiness: -1 }
@@ -264,10 +264,10 @@
     - weight: 2
       bad: true
       text: "Bạn mất việc trong đợt cắt giảm. Mấy tháng sau bạn mới tìm được chỗ làm mới với lương thấp hơn."
-      effects: { wealth: -6, happiness: -5, relations: -1 }
+      effects: { money: -0.6, happiness: -5, relations: -1 }
     - weight: 1
       text: "Bạn thoát được đợt cắt giảm, nhưng phải gánh thêm phần việc của người đã đi."
-      effects: { happiness: -2, health: -2, wealth: 1 }
+      effects: { happiness: -2, health: -2, money: 0.1 }
 
 - id: future_crash_foreclosure
   status: reviewed
@@ -284,17 +284,17 @@
       outcomes:
         - weight: 1
           text: "Bạn bán nhà trả sạch nợ rồi dọn sang căn trọ chật hẹp; tuy xót của nhưng dứt được cảnh nơm nớp giấy đòi nợ."
-          effects: { wealth: -6, happiness: -3 }
+          effects: { money: -0.6, happiness: -3 }
     - id: negotiate
       label: "Xin gia hạn và thương lượng lại"
       outcomes:
         - weight: 1
           text: "Sau nhiều lần lên xuống, ngân hàng chấp nhận gia hạn. Bạn giữ được nhà nhưng gánh nặng vẫn còn đó."
-          effects: { wealth: -3, happiness: -2, knowledge: 1 }
+          effects: { money: -0.3, happiness: -2, knowledge: 1 }
         - weight: 1
           bad: true
           text: "Cuộc thương lượng đổ vỡ, căn nhà bị kê biên. Bạn phải xin ở nhờ họ hàng một thời gian."
-          effects: { wealth: -9, happiness: -6, relations: 2 }
+          effects: { money: -0.9, happiness: -6, relations: 2 }
 
 - id: future_crash_soup_kitchen
   status: reviewed
@@ -311,7 +311,7 @@
       effects: { relations: 4, happiness: 3, renown: 1 }
     - weight: 1
       text: "Bạn chỉ ghé đóng góp ít gạo vì bản thân cũng đang chật vật. Bạn thấy hơi áy náy khi quay đi."
-      effects: { wealth: -1, happiness: 1 }
+      effects: { money: -0.1, happiness: 1 }
 
 - id: future_crash_recovery
   status: reviewed
@@ -328,17 +328,17 @@
       outcomes:
         - weight: 2
           text: "Việc làm ăn nhỏ của bạn dần có khách quen. Đồng vốn bắt đầu sinh lời."
-          effects: { wealth: 5, happiness: 2 }
+          effects: { money: 0.5, happiness: 2 }
         - weight: 1
           bad: true
           text: "Thị trường chưa kịp hồi phục, vốn bạn bỏ ra thu về chậm hơn dự tính."
-          effects: { wealth: -4, happiness: -2 }
+          effects: { money: -0.4, happiness: -2 }
     - id: save
       label: "Giữ tiền, chưa dám mạo hiểm"
       outcomes:
         - weight: 1
           text: "Bạn chọn bước chậm mà chắc; tiền bạc lên chậm nhưng đêm nào cũng ngủ tròn giấc."
-          effects: { wealth: 1, happiness: 2 }
+          effects: { money: 0.1, happiness: 2 }
 
 - id: future_crash_thin_meals
   status: reviewed

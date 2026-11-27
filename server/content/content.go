@@ -38,10 +38,10 @@ const (
 	StatDevotion   = "devotion" // how deeply the Life holds its Faith, 0–100
 )
 
-// Stats lists the stats in a fixed order.
+// Stats lists the writable Life stats in a fixed order. Wealth is derived from Money.
 var Stats = []string{
 	StatHealth, StatHappiness, StatRelations, StatKnowledge,
-	StatWealth, StatPower, StatRenown, StatHeat, StatUnderworld, StatDevotion,
+	StatPower, StatRenown, StatHeat, StatUnderworld, StatDevotion,
 }
 
 // StatRange is the inclusive range of a stat.
@@ -90,11 +90,11 @@ type Env struct {
 
 // Life is the shared configuration of a Life (life.yml).
 type Life struct {
-	Modifiers  MortalityModifiers `yaml:"mortality_modifiers"`
-	StartStats map[string]int     `yaml:"start_stats"`
-	StartSkill int                `yaml:"start_skill"`
-	// WealthPerFifth raises the starting Wealth for each income fifth above the poorest.
-	WealthPerFifth int `yaml:"wealth_per_fifth"`
+	Modifiers        MortalityModifiers `yaml:"mortality_modifiers"`
+	StartStats       map[string]int     `yaml:"start_stats"`
+	StartSkill       int                `yaml:"start_skill"`
+	NominalUnits2010 map[string]float64 `yaml:"nominal_units_2010"` // estimated local units per international dollar
+	Debt             *Debt              `yaml:"debt"`
 	// HeatCooling is how much Heat disappears every year.
 	HeatCooling int          `yaml:"heat_cooling"`
 	EventChance float64      `yaml:"event_chance"`
@@ -144,9 +144,9 @@ type MortalityModifiers struct {
 type Outcome struct {
 	Weight  float64        `yaml:"weight"`
 	Text    string         `yaml:"text"`
-	Effects map[string]int `yaml:"effects"` // stat deltas
-	Skills  map[string]int `yaml:"skills"`  // Skill deltas
-	Then    string         `yaml:"then"`    // id of a follow-up event (next year)
+	Effects Effects        `yaml:"effects"`
+	Skills  map[string]int `yaml:"skills"` // Skill deltas
+	Then    string         `yaml:"then"`   // id of a follow-up event (next year)
 	// Bad marks an unfavourable outcome; the share of Bad weight is the choice's risk.
 	Bad bool `yaml:"bad"`
 	// Odds modify Weight from Skills, stats, Heat, Underworld ties and the Territory–year.
@@ -177,7 +177,8 @@ type Event struct {
 	Text     string `yaml:"text"`
 	When     string `yaml:"when"`
 	// Pursuits: the event needs one of them as main or secondary Pursuit (empty = any).
-	Pursuits []string `yaml:"pursuits"`
+	Pursuits     []string `yaml:"pursuits"`
+	DebtDecision bool     `yaml:"debt_decision"` // choices are supplied by the Life's loan terms
 	// Realms: an Afterlife event, drawn only while the Soul is in one of them (empty = a Life event).
 	Realms []string `yaml:"realms"`
 	// Scenario: the card belongs to a World Line scenario and is drawn only while it is active in the Life's Territory.
@@ -327,6 +328,13 @@ func Load(fsys fs.FS) (*Bundle, error) {
 			add(s.file, err)
 		}
 	}
+	if b.Life.Debt != nil {
+		for _, id := range []string{DebtOfferID, DebtDueID} {
+			if event := b.Event(id); event == nil || !event.DebtDecision {
+				add("life.yml", fmt.Errorf("debt needs event %q with debt_decision", id))
+			}
+		}
+	}
 
 	if len(errs) > 0 {
 		return nil, errors.Join(errs...)
@@ -377,6 +385,11 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		}
 	}
 	switch {
+	case e.DebtDecision:
+		if (e.ID != DebtOfferID && e.ID != DebtDueID) || len(e.Outcomes) != 0 ||
+			len(e.Choices) != 0 || len(e.Realms) != 0 || e.Title == "" || e.Text == "" {
+			bad("debt_decision requires a loan card id, title and text and no authored outcomes or choices")
+		}
 	case len(e.Outcomes) > 0 && len(e.Choices) > 0:
 		bad("must have either outcomes or choices, not both")
 	case len(e.Outcomes) == 0 && len(e.Choices) == 0:
@@ -410,6 +423,9 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	// A Life event changes the Life's stats; an Afterlife event the stats of its Realms' Cosmologies.
 	validEffect := validStat
 	if len(e.Realms) > 0 {
+		if o.Effects.Money != 0 {
+			errs = append(errs, fmt.Errorf("event %q %s: mortal money effect in an Afterlife event", eventID, where))
+		}
 		validEffect = func(s string) bool {
 			return !slices.ContainsFunc(e.Realms, func(id string) bool {
 				r := b.Afterlife.Realm(id)
@@ -421,8 +437,8 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 			})
 		}
 	}
-	for s := range o.Effects {
-		if !validEffect(s) {
+	for s := range o.Effects.Stats {
+		if s == StatWealth || !validEffect(s) {
 			errs = append(errs, fmt.Errorf("event %q %s: unknown stat %q", eventID, where, s))
 		}
 	}
@@ -437,7 +453,7 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 		}
 	}
 	if o.Then != "" {
-		if _, ok := b.byID[o.Then]; !ok {
+		if target := b.byID[o.Then]; target == nil || target.DebtDecision {
 			errs = append(errs, fmt.Errorf("event %q %s: broken reference then=%q", eventID, where, o.Then))
 		}
 	}
@@ -458,8 +474,16 @@ func (b *Bundle) checkLife(add func(file string, err error)) {
 	if l.StartSkill < 0 || l.StartSkill > 100 {
 		bad("start_skill %d is outside [0,100]", l.StartSkill)
 	}
-	if l.HeatCooling < 0 || l.WealthPerFifth < 0 {
-		bad("heat_cooling and wealth_per_fifth must be >= 0")
+	if l.HeatCooling < 0 {
+		bad("heat_cooling must be >= 0")
+	}
+	for id, units := range l.NominalUnits2010 {
+		if b.World.Territory(id) == nil || !positiveFinite(units) {
+			bad("nominal_units_2010: invalid Territory or rate for %q", id)
+		}
+	}
+	if l.Debt != nil {
+		checkDebt(l.Debt, bad)
 	}
 	f := l.Figures
 	if f.Max < 4 || f.Max > 40 {

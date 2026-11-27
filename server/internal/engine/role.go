@@ -30,11 +30,12 @@ const (
 
 // deathInfo is what the Afterlife keeps of the Life that ended: the mortal clock starts at its death year.
 type deathInfo struct {
-	year     int
-	faith    string
-	standing string
-	terr     *content.Territory
-	figures  []Figure
+	year      int
+	faith     string
+	standing  string
+	terr      *content.Territory
+	worldLine []*content.Scenario
+	figures   []Figure
 }
 
 // afterIn is what a Soul brings into an Afterlife.

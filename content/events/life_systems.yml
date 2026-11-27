@@ -20,20 +20,20 @@
       outcomes:
         - weight: 3
           text: Chuyến hàng trôi chảy, bạn thu về chút lãi.
-          effects: { wealth: 4, relations: 2 }
+          effects: { money: 0.4, relations: 2 }
           skills: { commerce: 2 }
           deeds: [trade]
         - weight: 1
           bad: true
           text: Giá cả biến động, bạn lỗ một ít.
-          effects: { wealth: -2 }
+          effects: { money: -0.2 }
           deeds: [trade]
     - id: cheat
       label: Ép giá, lừa khéo
       outcomes:
         - weight: 2
           text: Bạn hốt được món hời.
-          effects: { wealth: 8, renown: -1 }
+          effects: { money: 0.8, renown: -1 }
           skills: { deception: 2 }
           deeds: [fraud]
           odds:
@@ -41,7 +41,7 @@
         - weight: 2
           bad: true
           text: Đối tác phát giác, rêu rao khắp chợ.
-          effects: { wealth: -3, renown: -6, heat: 8 }
+          effects: { money: -0.3, renown: -6, heat: 8 }
           deeds: [fraud]
           odds:
             - { when: "heat >= 40", mult: 1.8, why: tai mắt đang dò xét quanh bạn }
@@ -101,7 +101,7 @@
       outcomes:
         - weight: 2
           text: Phi vụ trót lọt, bạn có phần.
-          effects: { wealth: 8, underworld: 4, power: 2, heat: 10 }
+          effects: { money: 0.8, underworld: 4, power: 2, heat: 10 }
           skills: { stealth: 2 }
           deeds: [theft]
           odds:
@@ -134,7 +134,7 @@
       outcomes:
         - weight: 3
           text: Phong bì vừa đặt xuống, con dấu đã đóng.
-          effects: { power: 3, wealth: -6 }
+          effects: { power: 3, money: -0.6 }
           skills: { persuasion: 1 }
           deeds: [bribery]
           odds:
@@ -142,7 +142,7 @@
         - weight: 1
           bad: true
           text: Viên chức từ chối thẳng thừng, ghi tên bạn lại.
-          effects: { wealth: -3, heat: 12, renown: -4 }
+          effects: { money: -0.3, heat: 12, renown: -4 }
           deeds: [bribery]
           odds:
             - { when: "gdp >= 10", mult: 3.0, why: gặp đúng người khó mua chuộc }
@@ -151,7 +151,7 @@
       outcomes:
         - weight: 1
           text: Chờ mòn mỏi mấy tháng trời, tờ giấy phép rồi cũng về tay bạn.
-          effects: { happiness: -2, wealth: -1 }
+          effects: { happiness: -2, money: -0.1 }
 
 - id: kind_stranger
   status: reviewed
@@ -188,7 +188,7 @@
       outcomes:
         - weight: 1
           text: Bạn tạm ẩn mình, mọi chuyện nguội dần.
-          effects: { heat: -15, wealth: -2 }
+          effects: { heat: -15, money: -0.2 }
     - id: bluff
       label: Trơ mặt đối phó
       outcomes:
@@ -226,7 +226,7 @@
       outcomes:
         - weight: 1
           text: Bạn được bà con quanh vùng nhớ tới.
-          effects: { renown: 4, wealth: -2 }
+          effects: { renown: 4, money: -0.2 }
           deeds: [charity]
 
 - id: child_trouble
@@ -262,17 +262,17 @@
       outcomes:
         - weight: 2
           text: Khoản đầu tư đẻ ra lãi.
-          effects: { wealth: 6 }
+          effects: { money: 0.6 }
           skills: { commerce: 1 }
           odds:
             - { when: "skills.commerce >= 30", mult: 2.0, why: con mắt buôn bán sắc sảo }
         - weight: 2
           bad: true
           text: Khoản đầu tư mất trắng.
-          effects: { wealth: -4 }
+          effects: { money: -0.4 }
     - id: spend
       label: Sắm sửa cho mình và gia đình
       outcomes:
         - weight: 1
           text: Cả nhà được một dịp vui vầy.
-          effects: { happiness: 4, relations: 2, wealth: -1 }
+          effects: { happiness: 4, relations: 2, money: -0.1 }

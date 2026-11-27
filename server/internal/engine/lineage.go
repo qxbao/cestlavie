@@ -21,10 +21,11 @@ const (
 // stream, so the simulation does not change what an Afterlife draws.
 type lineage struct {
 	rng             *rand.Rand
-	members         []Figure            // descendants (Generation >= 1, Role child) and old enemies (Generation 0)
+	members         []Figure            // descendants (Generation >= 1), spouse and old enemies
 	married         map[int]BirthParent // the father in each descendant's household
 	children        map[int]int
 	nameSeed        uint64
+	worldLine       []*content.Scenario
 	faith, standing string
 	said            struct{ gone, starving bool }
 	dirty           bool
@@ -33,11 +34,11 @@ type lineage struct {
 // newLineage takes the descendants and enemies that were alive when the Life ended.
 func newLineage(seed uint64, death deathInfo) *lineage {
 	ly := &lineage{
-		rng: newRand(mix(seed, 0, 9)), nameSeed: seed, faith: death.faith, standing: death.standing,
+		rng: newRand(mix(seed, 0, 9)), nameSeed: seed, faith: death.faith, standing: death.standing, worldLine: death.worldLine,
 		married: map[int]BirthParent{}, children: map[int]int{},
 	}
 	for _, f := range death.figures {
-		if !f.Alive || (f.Role != content.RoleChild && f.Role != content.RoleEnemy) {
+		if !f.Alive || (!f.isHeir() && f.Role != content.RoleEnemy) {
 			continue
 		}
 		g := 0
@@ -54,7 +55,9 @@ func newLineage(seed uint64, death deathInfo) *lineage {
 // the chance, a haunting raises it), grown members marry and married ones have children.
 func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 	r := &c.Afterlife.Cycle.Lineage
-	m := &terr.At(year).Mortality
+	ty := terr.At(year)
+	m := &ty.Mortality
+	market := economyAt(terr, year, ly.worldLine).market()
 	n := len(ly.members) // children born this year do not age in it
 	for i := range n {
 		f := &ly.members[i]
@@ -62,6 +65,11 @@ func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 			continue
 		}
 		f.Age++
+		if f.Money > 0 {
+			if rank := market.wealthRank(f.Money); rank != f.Wealth {
+				f.Wealth, ly.dirty = rank, true
+			}
+		}
 		q := m.Q(f.Age)
 		for range abs(f.Blessing) {
 			if f.Blessing > 0 {
@@ -72,6 +80,9 @@ func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 		}
 		if ly.rng.Float64() < min(q, 1) {
 			f.Alive, ly.dirty = false, true
+			if ly.children[f.ID] > 0 && f.Money > 0 {
+				ly.transferEstate(f, market)
+			}
 			continue
 		}
 		if f.Role != content.RoleChild {
@@ -93,7 +104,6 @@ func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 			ly.children[f.ID]++
 			seed := ly.rng.Uint64()
 			rng := newRand(seed)
-			ty := terr.At(year)
 			sex := drawSex(rng, ty.MaleBirthShare)
 			faith, standing := namingBackground(newRand(mix(seed, 0, 16)), ty, father.Faith, father.Standing)
 			name := c.DrawName(rng, terr.ID, year, sex, faith, standing, father.Name)
@@ -101,8 +111,33 @@ func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 				ID: len(ly.members) + 1, Name: name.Display, BirthName: name, Sex: sex, Faith: faith, Standing: standing,
 				Role: content.RoleChild, Alive: true,
 				Attachment: 70, Loyalty: 80, Generation: f.Generation + 1, paternal: &father,
+				lineageParent: f.ID,
 			})
 			ly.dirty = true
+		}
+	}
+}
+
+// transferEstate moves a descendant's assets to their living children. Without
+// a recipient in the simulated lineage the balance stays with the estate.
+func (ly *lineage) transferEstate(parent *Figure, market moneyMarket) {
+	heirs := 0
+	for _, f := range ly.members {
+		if f.Alive && f.lineageParent == parent.ID {
+			heirs++
+		}
+	}
+	if heirs == 0 {
+		return
+	}
+	share := parent.Money / float64(heirs)
+	parent.Money, parent.Wealth = 0, 0
+	for i := range ly.members {
+		f := &ly.members[i]
+		if f.Alive && f.lineageParent == parent.ID {
+			f.Money += share
+			f.InheritedMoney += share
+			f.Wealth = market.wealthRank(f.Money)
 		}
 	}
 }
@@ -122,24 +157,25 @@ func (ly *lineage) birthFamily(c *content.Bundle, terr *content.Territory, year 
 			continue
 		}
 		if f.Sex == "male" {
-			return BirthFamily{Father: f.parentAt(year)}
+			return BirthFamily{Father: f.parentAt(year), IncomeFifth: min(fifths, f.Wealth/20+1)}
 		}
 		father, married := ly.married[f.ID]
 		if !married {
 			father = ly.partner(c, terr, year, f)
 		}
-		return BirthFamily{Mother: f.parentAt(year), Father: father}
+		return BirthFamily{Mother: f.parentAt(year), Father: father, IncomeFifth: min(fifths, f.Wealth/20+1)}
 	}
 	// A lineage of minors can welcome a new sibling through their paternal family.
 	for _, f := range ly.members {
 		if f.Alive && f.Generation > 0 {
 			if f.paternal != nil && f.paternal.Name.Surname != "" {
-				return BirthFamily{Father: *f.paternal}
+				return BirthFamily{Father: *f.paternal, IncomeFifth: min(fifths, f.Wealth/20+1)}
 			}
 			rng := newRand(mix(ly.nameSeed, f.ID, 14))
 			age := f.Age + 25
 			name := c.DrawName(rng, terr.ID, year-age, "male", ly.faith, ly.standing, f.BirthName)
-			return BirthFamily{Father: BirthParent{Name: name, BirthYear: year - age, Faith: ly.faith, Standing: ly.standing}}
+			return BirthFamily{Father: BirthParent{Name: name, BirthYear: year - age, Faith: ly.faith, Standing: ly.standing},
+				IncomeFifth: min(fifths, f.Wealth/20+1)}
 		}
 	}
 	return BirthFamily{}
@@ -169,7 +205,7 @@ func (ly *lineage) alive() (heirs, enemies []Figure) {
 		case !f.Alive:
 		case f.Role == content.RoleChild:
 			heirs = append(heirs, f)
-		default:
+		case f.Role == content.RoleEnemy:
 			enemies = append(enemies, f)
 		}
 	}

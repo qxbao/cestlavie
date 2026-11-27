@@ -3,6 +3,17 @@
   "title": "life.yml",
   "type": "object",
   "additionalProperties": false,
+  "definitions": {
+    "debtAnswer": {
+      "type": "object",
+      "required": ["label", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "label": { "type": "string" },
+        "text": { "type": "string" }
+      }
+    }
+  },
   "required": [
     "mortality_modifiers",
     "start_stats",
@@ -10,7 +21,6 @@
     "birth_text",
     "death_text",
     "start_skill",
-    "wealth_per_fifth",
     "heat_cooling",
     "deeds",
     "figures",
@@ -25,7 +35,6 @@
         "happiness",
         "relations",
         "knowledge",
-        "wealth",
         "power",
         "renown",
         "heat",
@@ -55,11 +64,6 @@
           "maximum": 100
         },
         "knowledge": {
-          "type": "integer",
-          "minimum": 0,
-          "maximum": 100
-        },
-        "wealth": {
           "type": "integer",
           "minimum": 0,
           "maximum": 100
@@ -149,13 +153,75 @@
       "minimum": 0,
       "maximum": 100
     },
-    "wealth_per_fifth": {
-      "type": "integer",
-      "minimum": 0
-    },
     "heat_cooling": {
       "type": "integer",
       "minimum": 0
+    },
+    "nominal_units_2010": {
+      "type": "object",
+      "additionalProperties": { "type": "number", "exclusiveMinimum": 0 }
+    },
+    "debt": {
+      "type": "object",
+      "required": ["term", "principal", "work_share", "why", "decline", "repay", "lenders", "defaults"],
+      "additionalProperties": false,
+      "properties": {
+        "term": { "type": "integer", "minimum": 1 },
+        "principal": { "type": "number", "exclusiveMinimum": 0 },
+        "work_share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "why": { "type": "string" },
+        "decline": { "$ref": "#/definitions/debtAnswer" },
+        "repay": { "$ref": "#/definitions/debtAnswer" },
+        "lenders": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "text", "years", "rate"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "text": { "type": "string" },
+              "years": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" } },
+              "rate": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        },
+        "defaults": {
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "label", "text", "pay_share"],
+            "if": { "properties": { "id": { "const": "dark_creditors" } } },
+            "then": { "required": ["collection"], "properties": { "pay_share": { "exclusiveMaximum": 1 } } },
+            "else": { "not": { "required": ["collection"] } },
+            "properties": {
+              "id": { "enum": ["seizure", "flight", "work", "dark_creditors", "prison"] },
+              "label": { "type": "string" },
+              "text": { "type": "string" },
+              "pay_share": { "type": "number", "minimum": 0, "maximum": 1 },
+              "collection": {
+                "type": "object",
+                "required": ["rate", "text"],
+                "additionalProperties": false,
+                "properties": {
+                  "rate": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+                  "text": { "type": "string", "minLength": 1 }
+                }
+              },
+              "effects": {
+                "type": "object",
+                "propertyNames": { "not": { "const": "wealth" } },
+                "additionalProperties": { "type": "integer" }
+              }
+            }
+          }
+        }
+      }
     },
     "deeds": {
       "type": "array",
@@ -176,7 +242,7 @@
         "betray_heat",
         "texts"
       ],
-      "properties": {
+  "properties": {
         "max": {
           "type": "integer",
           "minimum": 4,

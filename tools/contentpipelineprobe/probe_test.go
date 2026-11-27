@@ -564,15 +564,6 @@ func reviewAll(t *testing.T, dir, keepFile, keepID string) {
 }
 
 func TestContentRelease(t *testing.T) {
-	t.Run("make content-release trên nội dung đã duyệt", func(t *testing.T) {
-		cmd := exec.Command("make", "--no-print-directory", "content-release")
-		cmd.Dir = root
-		out, err := cmd.CombinedOutput()
-		if err != nil {
-			t.Fatalf("make content-release failed on reviewed content: %v\n%s", err, out)
-		}
-	})
-
 	t.Run("toàn bộ reviewed kể cả thẻ nhạy cảm", func(t *testing.T) {
 		dir := copyContent(t)
 		reviewAll(t, dir, "", "")

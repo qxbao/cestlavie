@@ -490,9 +490,9 @@ func (a *Afterlife) resolve(eventID, title string, outs []content.Outcome, fromC
 	if fromChoice || len(hits[pickIdx]) > 0 {
 		e.Explanation = explainHits(a.c, hits[pickIdx])
 	}
-	for _, s := range sortedKeys(pick.Effects) {
-		a.apply(s, pick.Effects[s])
-		e.Effects = append(e.Effects, Effect{Stat: s, Delta: pick.Effects[s]})
+	for _, s := range sortedKeys(pick.Effects.Stats) {
+		a.apply(s, pick.Effects.Stats[s])
+		e.Effects = append(e.Effects, Effect{Stat: s, Delta: pick.Effects.Stats[s]})
 	}
 	for _, f := range pick.Figures {
 		a.meet(f.Role, f.Attachment, f.Loyalty)

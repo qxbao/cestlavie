@@ -134,8 +134,8 @@ type GateOption struct {
 	Years       [2]int   `yaml:"years"`
 	Territories []string `yaml:"territories"`
 	// Start (Life stat deltas) and Imprint are the cost the next Life carries.
-	Start   map[string]int `yaml:"start"`
-	Imprint string         `yaml:"imprint"`
+	Start   Effects `yaml:"start"`
+	Imprint string  `yaml:"imprint"`
 
 	program *vm.Program
 }
@@ -159,12 +159,12 @@ type Realm struct {
 
 // Imprint is what an Afterlife leaves on a Soul: it lasts Lives Lives, then fades.
 type Imprint struct {
-	ID    string         `yaml:"id"`
-	Name  string         `yaml:"name"`
-	Text  string         `yaml:"text"`
-	Kind  string         `yaml:"kind"`
-	Lives int            `yaml:"lives"`
-	Start map[string]int `yaml:"start"` // Life stat deltas at birth
+	ID    string  `yaml:"id"`
+	Name  string  `yaml:"name"`
+	Text  string  `yaml:"text"`
+	Kind  string  `yaml:"kind"`
+	Lives int     `yaml:"lives"`
+	Start Effects `yaml:"start"` // Life effects at birth
 	// Skills are Skill deltas at birth.
 	Skills map[string]int `yaml:"skills"`
 	// WipeMemory empties the shared past-life memory stat when the Imprint is gained.
@@ -441,7 +441,7 @@ func (b *Bundle) checkImprint(a *Afterlife, i *Imprint, bad func(error)) {
 	if !slices.Contains(ImprintKinds, i.Kind) {
 		f("kind %q must be one of %v", i.Kind, ImprintKinds)
 	}
-	for s := range i.Start {
+	for s := range i.Start.Stats {
 		if !validStat(s) {
 			f("start: unknown stat %q", s)
 		}
@@ -599,7 +599,7 @@ func (b *Bundle) checkRealm(a *Afterlife, r *Realm, bad func(error)) {
 				of("broken reference territories=%q", t)
 			}
 		}
-		for s := range o.Start {
+		for s := range o.Start.Stats {
 			if !validStat(s) {
 				of("start: unknown stat %q", s)
 			}

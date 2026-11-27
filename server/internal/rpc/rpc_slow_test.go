@@ -4,6 +4,7 @@ package rpc_test
 
 import (
 	"context"
+	"math"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -15,6 +16,7 @@ import (
 	"github.com/testcontainers/testcontainers-go"
 	tcpostgres "github.com/testcontainers/testcontainers-go/modules/postgres"
 	"github.com/testcontainers/testcontainers-go/wait"
+	"google.golang.org/protobuf/proto"
 
 	"cestlavie/server/content"
 	pb "cestlavie/server/gen/cestlavie/v1"
@@ -106,6 +108,10 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	if got := start.Msg.Life.GetIdentity().GetName(); got != "An Bình" {
 		t.Fatalf("first Life name = %q", got)
 	}
+	if money := start.Msg.Life.GetMoney(); money.GetYear() != 1900 || !money.GetHouseholdIncome() ||
+		money.GetNetWorth().GetReal() <= 0 || money.GetYearlyIncome().GetNominal() <= 0 || money.GetIncomeRank() <= 0 {
+		t.Fatalf("StartLife has an incomplete Money snapshot: %v", money)
+	}
 	for _, bad := range []*pb.StartLifeRequest{{Territory: "atlantis"}, {BirthYear: 1700}} {
 		if _, err := client.StartLife(ctx, connect.NewRequest(bad)); connect.CodeOf(err) != connect.CodeInvalidArgument {
 			t.Fatalf("StartLife(%v) must be rejected, got: %v", bad, err)
@@ -130,6 +136,37 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	if dec == nil || adv.Msg.Years[len(adv.Msg.Years)-1].Age < 7 {
 		t.Fatal("never reached a decision card at age 7 or later")
 	}
+	year := adv.Msg.Years[len(adv.Msg.Years)-1]
+	money := year.GetMoney()
+	budget := money.GetBudget()
+	income := money.GetYearlyIncome()
+	if income.GetReal() <= 0 || income.GetNominal() <= 0 || money.GetCurrencyId() == "" ||
+		budget.GetFood().GetNominal() <= 0 || !proto.Equal(money, adv.Msg.Life.GetMoney()) {
+		t.Fatalf("Advance did not return a complete year budget and matching Money snapshot: %v", money)
+	}
+	rank := int32(50)
+	if year.Age < 18 {
+		rank = 20*adv.Msg.Life.GetIncomeFifth() - 10
+	}
+	if money.GetIncomeRank() != rank || money.GetHouseholdIncome() != (year.Age < 18) {
+		t.Fatalf("age %d income snapshot has the wrong rank or source: %v", year.Age, money)
+	}
+	factor := income.GetNominal() / income.GetReal()
+	lines := []*pb.MoneyAmount{budget.GetFood(), budget.GetHousing(), budget.GetTransport(),
+		budget.GetHealth(), budget.GetOther(), budget.GetSavings(), budget.GetDebtPayment()}
+	var total float64
+	for _, line := range lines {
+		total += line.GetReal()
+	}
+	if math.Abs(total-income.GetReal()) > 1e-8 {
+		t.Fatalf("budget lines sum to %v real dollars, want the yearly income %v", total, income.GetReal())
+	}
+	for _, amount := range append(lines, money.GetNetWorth(), money.GetLastYearChange(), money.GetSavings(), money.GetDebt()) {
+		want := amount.GetReal() * factor
+		if amount == nil || math.Abs(amount.GetNominal()-want) > max(1e-8, math.Abs(want)*1e-12) {
+			t.Fatalf("Money amount is missing or has the wrong nominal value: %v", amount)
+		}
+	}
 	choice, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
 		LifeId: lifeID, DecisionNo: adv.Msg.Life.DecisionNo, ChoiceId: dec.Choices[0].Id,
 	}))
@@ -138,6 +175,13 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	}
 	if choice.Msg.Life.DecisionNo != 1 || len(choice.Msg.Outcome) == 0 {
 		t.Fatalf("choice was not recorded: %+v", choice.Msg)
+	}
+	checkpoint, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: lifeID}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if chosenMoney := choice.Msg.Life.GetMoney(); chosenMoney == nil || !proto.Equal(chosenMoney, checkpoint.Msg.Life.GetMoney()) {
+		t.Fatalf("GetLife did not replay the Money snapshot after Choose: got %v, want %v", checkpoint.Msg.Life.GetMoney(), chosenMoney)
 	}
 	// Choosing again with the old decision_no must be rejected (duplicate-write guard).
 	if _, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
@@ -213,7 +257,8 @@ func lastDecision(a *pb.AdvanceResponse) *pb.Decision {
 }
 
 func sameView(a, b *pb.LifeView) bool {
-	return a.LifeId == b.LifeId && a.Year == b.Year && a.Age == b.Age && a.DecisionNo == b.DecisionNo &&
+	return proto.Equal(a.GetMoney(), b.GetMoney()) &&
+		a.LifeId == b.LifeId && a.Year == b.Year && a.Age == b.Age && a.DecisionNo == b.DecisionNo &&
 		a.Status == b.Status && a.ContentVersion == b.ContentVersion &&
 		a.Territory == b.Territory && a.Standing == b.Standing && a.Faith == b.Faith && a.IncomeFifth == b.IncomeFifth &&
 		a.Stats.Health == b.Stats.Health && a.Stats.Happiness == b.Stats.Happiness &&

@@ -24,7 +24,7 @@
         - weight: 2
           bad: true
           text: "Bạn ngủ quên lỡ buổi công phu đầu tiên, người giữ chùa đành hẹn khi khác."
-          effects: { wealth: -3, happiness: -3 }
+          effects: { money: -0.3, happiness: -3 }
     - id: step_back
       label: "Chỉ xin qua đêm"
       outcomes:
@@ -89,7 +89,7 @@
         - weight: 2
           bad: true
           text: "Bạn đánh sớm quá, mọi người lục tục ra sân giữa lúc trời còn tối mịt."
-          effects: { wealth: -3, happiness: -3 }
+          effects: { money: -0.3, happiness: -3 }
     - id: step_back
       label: "Nhờ người chỉ nhịp"
       outcomes:
@@ -156,7 +156,7 @@
         - weight: 2
           bad: true
           text: "Người trông chùa trách bạn nhận khách quá đông, nhà bếp xoay không kịp."
-          effects: { wealth: -3, happiness: -3 }
+          effects: { money: -0.3, happiness: -3 }
     - id: step_back
       label: "Chia chỗ nghỉ với hàng xóm"
       outcomes:
@@ -191,7 +191,7 @@
         - weight: 2
           bad: true
           text: "Bạn chép lẫn hai câu với nhau, đành bỏ ra viết lại cả trang."
-          effects: { wealth: -4, happiness: -4 }
+          effects: { money: -0.4, happiness: -4 }
     - id: step_back
       label: "Giữ cả hai cách đọc"
       outcomes:
@@ -257,7 +257,7 @@
         - weight: 2
           bad: true
           text: "Bạn vội khuyên quá sớm, người ấy gấp ngay lá thư lại, không kể nữa."
-          effects: { wealth: -4, happiness: -4 }
+          effects: { money: -0.4, happiness: -4 }
     - id: step_back
       label: "Cho mượn giấy bút"
       outcomes:
@@ -315,14 +315,14 @@
         - weight: 4
           text: "Người ấy góp tiền sửa bếp, nhưng mấy cụ già phật ý bỏ về sớm."
           then: path_monk_3_donor
-          effects: { wealth: 5, devotion: 3, relations: -3 }
+          effects: { money: 0.5, devotion: 3, relations: -3 }
           skills: { spirituality: 2 }
           odds:
             - { when: "skills.spirituality >= 24", mult: 1.45, why: "bạn đã quen nếp sinh hoạt trong chùa" }
         - weight: 2
           bad: true
           text: "Cả người dâng lễ lẫn khách cũ đều phật ý."
-          effects: { wealth: -4, happiness: -4 }
+          effects: { money: -0.4, happiness: -4 }
     - id: step_back
       label: "Giữ thứ tự như mọi ngày"
       outcomes:
@@ -356,7 +356,7 @@
         - weight: 2
           bad: true
           text: "Bạn hẹn trùng giờ, một người chờ lâu quá đành bỏ về."
-          effects: { wealth: -5, power: -2, happiness: -5 }
+          effects: { money: -0.5, power: -2, happiness: -5 }
     - id: step_back
       label: "Nhờ người khác chia lớp"
       outcomes:
@@ -415,7 +415,7 @@
         - weight: 4
           text: "Mái ngói sửa xong trước mùa mưa, người trong chùa đành tập quen với tấm bảng mới."
           then: path_monk_4_unfair_favor
-          effects: { wealth: 7, devotion: 4, power: 4, relations: -3 }
+          effects: { money: 0.7, devotion: 4, power: 4, relations: -3 }
           skills: { spirituality: 2 }
           figures:
             - { role: patron, attachment: 35, loyalty: 68 }
@@ -424,7 +424,7 @@
         - weight: 2
           bad: true
           text: "Nhà tài trợ được thể còn muốn định luôn cả giờ mở cửa chùa."
-          effects: { wealth: -5, power: -2, happiness: -5 }
+          effects: { money: -0.5, power: -2, happiness: -5 }
     - id: step_back
       label: "Góp từng khoản nhỏ"
       outcomes:
@@ -494,7 +494,7 @@
         - weight: 2
           bad: true
           text: "Mấy người quanh chùa xì xào phản đối, bạn phải đứng ra giải thích."
-          effects: { wealth: -5, power: -2, happiness: -5 }
+          effects: { money: -0.5, power: -2, happiness: -5 }
     - id: step_back
       label: "Nhờ người làng đưa họ đi tiếp"
       outcomes:
@@ -528,7 +528,7 @@
         - weight: 2
           bad: true
           text: "Người bị chất vấn trước mặt khách cho rằng mình bị làm nhục."
-          effects: { wealth: -6, power: -3, happiness: -6 }
+          effects: { money: -0.6, power: -3, happiness: -6 }
     - id: step_back
       label: "Kiểm kho rồi mới họp"
       outcomes:
@@ -594,7 +594,7 @@
         - weight: 2
           bad: true
           text: "Người giúp rút lại lời, nền nhà bỏ trống thêm một mùa mưa nắng."
-          effects: { wealth: -6, power: -3, happiness: -6 }
+          effects: { money: -0.6, power: -3, happiness: -6 }
     - id: step_back
       label: "Giữ nền cho nhà chung"
       outcomes:
@@ -653,14 +653,14 @@
         - weight: 4
           text: "Bạn giữ được khoản trợ giúp, nhưng chùa bên cắt đứt mọi lời qua lại."
           then: path_monk_5_succession
-          effects: { wealth: 9, devotion: 5, power: 4, relations: -3 }
+          effects: { money: 0.9, devotion: 5, power: 4, relations: -3 }
           skills: { spirituality: 2 }
           odds:
             - { when: "skills.spirituality >= 52", mult: 1.45, why: "bạn đã quen nếp sinh hoạt trong chùa" }
         - weight: 2
           bad: true
           text: "Hai người vốn bất hòa đều quay sang trách bạn."
-          effects: { wealth: -6, power: -3, happiness: -6 }
+          effects: { money: -0.6, power: -3, happiness: -6 }
           figures:
             - { role: enemy, attachment: 15, loyalty: 0 }
     - id: step_back
@@ -695,7 +695,7 @@
         - weight: 2
           bad: true
           text: "Những người phản đối xin hoãn việc giao chìa khóa."
-          effects: { wealth: -7, power: -4, happiness: -7 }
+          effects: { money: -0.7, power: -4, happiness: -7 }
     - id: step_back
       label: "Đề cử một người khác"
       outcomes:
@@ -759,7 +759,7 @@
         - weight: 2
           bad: true
           text: "Hai nơi rút người vì thấy ý kiến mình bị bỏ qua."
-          effects: { wealth: -7, power: -4, happiness: -7 }
+          effects: { money: -0.7, power: -4, happiness: -7 }
     - id: step_back
       label: "Đề nghị luân phiên"
       outcomes:
@@ -823,7 +823,7 @@
         - weight: 2
           bad: true
           text: "Một nhóm bỏ về trước khi người nhận việc cất tiếng."
-          effects: { wealth: -7, power: -4, happiness: -7 }
+          effects: { money: -0.7, power: -4, happiness: -7 }
     - id: step_back
       label: "Chờ người kế nhiệm tự quyết"
       outcomes:

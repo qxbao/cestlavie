@@ -12,7 +12,6 @@
         "happiness",
         "relations",
         "knowledge",
-        "wealth",
         "power",
         "renown",
         "heat",
@@ -37,10 +36,14 @@
         },
         "effects": {
           "type": "object",
-          "description": "Life stats; in an event with `realms`, the stats of the Realm's Cosmology (and memory)",
+          "description": "Life stats and Money in years of median income. An event with realms uses Cosmology stats.",
           "propertyNames": {
             "type": "string",
-            "pattern": "^[a-z_]+$"
+            "pattern": "^[a-z_]+$",
+            "not": { "const": "wealth" }
+          },
+          "properties": {
+            "money": { "type": "number" }
           },
           "additionalProperties": {
             "type": "integer"
@@ -171,6 +174,7 @@
         "once": {
           "type": "boolean"
         },
+        "debt_decision": { "const": true, "description": "The Money engine supplies this card's choices." },
         "outcomes": {
           "type": "array",
           "minItems": 1,
@@ -222,6 +226,7 @@
         }
       },
       "oneOf": [
+        { "required": ["debt_decision"] },
         {
           "required": [
             "outcomes"

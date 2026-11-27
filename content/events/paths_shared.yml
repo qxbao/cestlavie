@@ -133,7 +133,7 @@
       outcomes:
         - weight: 1
           text: Người lớn dúi cho bạn vài đồng lẻ ăn quà.
-          effects: { wealth: 1, relations: 1 }
+          effects: { money: 0.1, relations: 1 }
     - id: wander
       label: Lượn lờ quanh các sạp hàng
       outcomes:
@@ -189,19 +189,19 @@
       outcomes:
         - weight: 1
           text: Đời sống không đột biến nhưng vững chãi, yên ổn.
-          effects: { wealth: 2, happiness: 1 }
+          effects: { money: 0.2, happiness: 1 }
     - id: gamble
       label: Liều một nước đi lớn
       outcomes:
         - weight: 2
           text: Nước liều ăn cả, tiền bạc lên theo.
-          effects: { wealth: 7, power: 1 }
+          effects: { money: 0.7, power: 1 }
           odds:
             - { when: "relations >= 60", mult: 1.4, why: có người sẵn sàng đỡ lưng cho bạn }
         - weight: 2
           bad: true
           text: Tính sai nước, bạn mất trắng một khoản.
-          effects: { wealth: -5, happiness: -3 }
+          effects: { money: -0.5, happiness: -3 }
 
 - id: adult_health
   status: reviewed
@@ -215,13 +215,13 @@
       outcomes:
         - weight: 1
           text: Sức khỏe hồi dần, đổi lại mất khối thời gian và tiền thuốc thang.
-          effects: { health: 4, wealth: -2 }
+          effects: { health: 4, money: -0.2 }
     - id: push
       label: Gượng làm việc tiếp
       outcomes:
         - weight: 2
           text: Bạn cắn răng gượng làm rồi cũng qua khỏi.
-          effects: { wealth: 2 }
+          effects: { money: 0.2 }
         - weight: 1
           bad: true
           text: Bệnh quật nặng hơn, bạn kiệt sức nằm bệt.
@@ -268,11 +268,11 @@
       outcomes:
         - weight: 2
           text: Bạn cắn răng gồng mình qua những năm tháng ngặt nghèo.
-          effects: { happiness: -2, wealth: -1 }
+          effects: { happiness: -2, money: -0.1 }
         - weight: 1
           bad: true
           text: Cơn biến động cuốn phăng một phần cơ nghiệp.
-          effects: { wealth: -5, health: -3 }
+          effects: { money: -0.5, health: -3 }
           odds:
             - { when: "gdp <= 3", mult: 1.5, why: xứ sở còn quá nghèo để che chắn cho dân }
     - id: leave
@@ -280,12 +280,12 @@
       outcomes:
         - weight: 2
           text: Bạn tay trắng gây dựng lại ở miền đất lạ.
-          effects: { wealth: -2, relations: -3, happiness: 1 }
+          effects: { money: -0.2, relations: -3, happiness: 1 }
           skills: { persuasion: 1 }
         - weight: 1
           bad: true
           text: Đường tha hương chông gai gấp bội phần bạn tưởng.
-          effects: { health: -4, wealth: -3 }
+          effects: { health: -4, money: -0.3 }
 
 - id: adult_kin
   status: reviewed
@@ -299,24 +299,24 @@
       outcomes:
         - weight: 1
           text: Người thân ghi tạc tấm lòng ấy suốt đời.
-          effects: { relations: 3, wealth: -3, happiness: 2 }
+          effects: { relations: 3, money: -0.3, happiness: 2 }
           deeds: [charity]
     - id: lend
       label: Cho vay có giấy tờ
       outcomes:
         - weight: 2
           text: Đến hẹn, người ta mang tiền trả đủ.
-          effects: { wealth: 1, relations: 1 }
+          effects: { money: 0.1, relations: 1 }
         - weight: 1
           bad: true
           text: Tiền đi không hẹn ngày về, mặt cũng thưa dần.
-          effects: { wealth: -3, relations: -2 }
+          effects: { money: -0.3, relations: -2 }
     - id: refuse
       label: Khéo léo từ chối
       outcomes:
         - weight: 1
           text: Tình nghĩa họ hàng từ đó nguội lạnh hẳn.
-          effects: { relations: -3, wealth: 1 }
+          effects: { relations: -3, money: 0.1 }
 
 # --- Arrest and its continuations ----------------------------------------------------------
 
@@ -332,7 +332,7 @@
       outcomes:
         - weight: 3
           text: Tiền trao tận tay, tập hồ sơ của bạn bỗng nhiên biến mất.
-          effects: { wealth: -14, heat: -25 }
+          effects: { money: -1.4, heat: -25 }
           deeds: [bribery]
           odds:
             - { when: "wealth >= 30", mult: 2.0, why: bạn còn đủ tiền để lo lót }
@@ -341,7 +341,7 @@
         - weight: 2
           bad: true
           text: Kẻ cầm tiền trở mặt, bạn mất trắng cả của lẫn tự do.
-          effects: { wealth: -8, heat: 10, renown: -5 }
+          effects: { money: -0.8, heat: 10, renown: -5 }
           deeds: [bribery]
           then: prison_life
     - id: flee
@@ -349,7 +349,7 @@
       outcomes:
         - weight: 2
           text: Bạn lẩn vào màn đêm, đổi tên họ làm lại từ đầu ở xứ khác.
-          effects: { heat: -20, wealth: -25, power: -15, relations: -6, underworld: -3 }
+          effects: { heat: -20, money: -2.5, power: -15, relations: -6, underworld: -3 }
           skills: { stealth: 1 }
           odds:
             - { when: "skills.stealth >= 30", mult: 2.0, why: bạn lẩn tránh rất khéo }
@@ -387,7 +387,7 @@
             - { when: "wealth >= 40", mult: 1.5, why: bạn thuê được người biện hộ giỏi }
         - weight: 2
           text: Bạn nộp khoản phạt nặng để đổi lấy tự do.
-          effects: { wealth: -25, heat: -15, renown: -4 }
+          effects: { money: -2.5, heat: -15, renown: -4 }
         - weight: 2
           bad: true
           text: Tòa tuyên án, bạn vào tù.
@@ -405,18 +405,18 @@
   outcomes:
     - weight: 3
       text: Bạn gặm nhấm những năm tháng đằng đẵng sau song sắt.
-      effects: { health: -6, happiness: -8, wealth: -45, power: -30, heat: -30 }
+      effects: { health: -6, happiness: -8, money: -4.5, power: -30, heat: -30 }
     - weight: 2
       text: Trong trại bạn bắt mối với những tay anh chị cứng cựa, học đủ ngón nghề.
-      effects: { underworld: 8, heat: -30, happiness: -5, relations: -3, wealth: -30, power: -20 }
+      effects: { underworld: 8, heat: -30, happiness: -5, relations: -3, money: -3.0, power: -20 }
       skills: { combat: 2, deception: 1 }
     - weight: 2
       text: Bạn vùi đầu vào sách vở, học lấy một nghề, bước ra khỏi trại như người khác.
-      effects: { knowledge: 4, heat: -30, happiness: -2, wealth: -35, power: -25 }
+      effects: { knowledge: 4, heat: -30, happiness: -2, money: -3.5, power: -25 }
       skills: { scholarship: 2, craft: 1 }
       deeds: [study]
     - weight: 1
       text: Cải tạo tốt, bạn được giảm án ra sớm.
-      effects: { heat: -20, wealth: -20, power: -12, renown: -2 }
+      effects: { heat: -20, money: -2.0, power: -12, renown: -2 }
       odds:
         - { when: "relations >= 50", mult: 2.0, why: gia đình chạy giấy xin giảm án }

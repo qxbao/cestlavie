@@ -508,12 +508,19 @@ func TestUnderworldProbeAfterlifeLengthAndRealms(t *testing.T) {
 	})
 
 	t.Run("hell_depth_stat", func(t *testing.T) {
-		// This Life enters the Ten Courts. Play the available actions that raise karma and
-		// descend a level so changes to the general card pool do not decide Hell coverage.
-		p := uwStart(t, c, 4119)
-		p.life()
-		if !p.judgment() || p.s.Afterlife().Realm().ID != "ten_courts" {
-			t.Fatalf("the descent must start in the Ten Courts, verdict: %+v", p.s.Verdict())
+		// Find a fixed-seed Life that enters the Ten Courts before exercising the descent.
+		// A change in Life cards may change the verdict for a particular seed.
+		var p *uwPlay
+		for seed := uint64(4119); seed < 4139; seed++ {
+			candidate := uwStart(t, c, seed)
+			candidate.life()
+			if candidate.judgment() && candidate.s.Afterlife().Realm().ID == "ten_courts" {
+				p = candidate
+				break
+			}
+		}
+		if p == nil {
+			t.Fatal("none of the fixed seeds reached the Ten Courts for the descent")
 		}
 		levelOne := false
 		for p.s.Stage() == engine.StageAfterlife && p.s.Afterlife().Year() < 150 {

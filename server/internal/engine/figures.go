@@ -19,13 +19,17 @@ type Figure struct {
 	Role           string             `json:"role"`
 	Age            int                `json:"age"`
 	Alive          bool               `json:"alive"`
-	Attachment     int                `json:"attachment"` // how close the Figure is to the Life, 0–100
-	Loyalty        int                `json:"loyalty"`    // how far the Figure can be trusted, 0–100
+	Attachment     int                `json:"attachment"`       // how close the Figure is to the Life, 0–100
+	Loyalty        int                `json:"loyalty"`          // how far the Figure can be trusted, 0–100
+	Money          float64            `json:"money,omitempty"`  // constant international dollars
+	Wealth         int                `json:"wealth,omitempty"` // rank in the Territory-year
+	InheritedMoney float64            `json:"inherited_money,omitempty"`
 	// Blessing and Generation matter for the living world an Afterlife watches: a blessing (+) or haunting (-)
 	// the Soul laid on the Figure, and how far a descendant is from the dead Life (0 = not a descendant).
-	Blessing   int `json:"blessing,omitempty"`
-	Generation int `json:"generation,omitempty"`
-	paternal   *BirthParent
+	Blessing      int `json:"blessing,omitempty"`
+	Generation    int `json:"generation,omitempty"`
+	paternal      *BirthParent
+	lineageParent int // the resident parent's Figure ID for a child born during lineage simulation
 }
 
 // Figures returns a copy of the roster (the living and the dead, in the order they appeared).
@@ -130,6 +134,9 @@ func (l *Life) newFigure(role string, age, attachment, loyalty int) *Figure {
 	})
 	l.figDirty = true
 	f := &l.figures[len(l.figures)-1]
+	if f.isHeir() {
+		f.Money, f.Wealth = l.market.wealthAtRank(0.5), 50
+	}
 	if role == content.RoleChild {
 		f.paternal = &father
 	}
@@ -145,6 +152,34 @@ func (l *Life) newFigure(role string, age, attachment, loyalty int) *Figure {
 		}
 	}
 	return f
+}
+
+func (f Figure) isHeir() bool {
+	return f.Alive && (f.Role == content.RoleChild || f.Role == content.RoleSpouse)
+}
+
+// transferEstate distributes the remaining net estate at death. The Life's final Money
+// and Legacy still describe its position before distribution.
+func (l *Life) transferEstate() {
+	heirs := 0
+	for _, f := range l.figures {
+		if f.isHeir() {
+			heirs++
+		}
+	}
+	if heirs == 0 {
+		return
+	}
+	share := max(0, l.money.NetWorth) / float64(heirs)
+	for i := range l.figures {
+		f := &l.figures[i]
+		if f.isHeir() {
+			f.InheritedMoney = share
+			f.Money += share
+			f.Wealth = l.market.wealthRank(f.Money)
+		}
+	}
+	l.figDirty = true
 }
 
 // addFigure adds a Figure from an outcome; zero attachment/loyalty take the role's defaults.

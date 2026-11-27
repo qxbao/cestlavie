@@ -20,7 +20,7 @@
       outcomes:
         - weight: 3
           text: Hàng đến nơi trót lọt, bạn được chia phần hậu hĩnh.
-          effects: { wealth: 3, underworld: 4, heat: 4 }
+          effects: { money: 0.3, underworld: 4, heat: 4 }
           skills: { stealth: 2 }
           deeds: [theft]
           odds:
@@ -28,7 +28,7 @@
         - weight: 1
           bad: true
           text: Trạm gác tóm gọn bạn ngay khi hàng còn trên tay.
-          effects: { wealth: -4, heat: 22, renown: -3 }
+          effects: { money: -0.4, heat: 22, renown: -3 }
           deeds: [theft]
           odds:
             - { when: "heat >= 35", mult: 2.0, why: tai mắt đang để ý bạn }
@@ -39,13 +39,13 @@
       outcomes:
         - weight: 2
           text: Bạn ém lại một phần, bỏ túi êm ru không ai hay.
-          effects: { wealth: 6, underworld: 2, heat: 5 }
+          effects: { money: 0.6, underworld: 2, heat: 5 }
           skills: { deception: 2 }
           deeds: [theft]
         - weight: 2
           bad: true
           text: Đàn anh phát hiện, cho người dằn mặt bạn một trận.
-          effects: { health: -6, underworld: -4, wealth: -3, relations: -2 }
+          effects: { health: -6, underworld: -4, money: -0.3, relations: -2 }
           deeds: [theft]
     - id: quit
       label: Từ chối, rút về đời thường
@@ -85,7 +85,7 @@
       outcomes:
         - weight: 3
           text: Chủ tiệm vội nộp đủ, tên tuổi bạn bắt đầu có trọng lượng.
-          effects: { wealth: 5, underworld: 4, heat: 7, renown: -2 }
+          effects: { money: 0.5, underworld: 4, heat: 7, renown: -2 }
           skills: { persuasion: 1, combat: 1 }
           deeds: [violence]
           odds:
@@ -93,7 +93,7 @@
         - weight: 2
           bad: true
           text: Chủ tiệm lén báo nhà chức trách, bạn bị truy bắt.
-          effects: { heat: 22, wealth: -4, renown: -4 }
+          effects: { heat: 22, money: -0.4, renown: -4 }
           deeds: [violence]
           odds:
             - { when: "heat >= 40", mult: 1.8, why: bạn đã bị để ý quá nhiều }
@@ -103,7 +103,7 @@
       outcomes:
         - weight: 2
           text: Tiếng tăm lan khắp khu phố, không ai dám khất tiền nữa.
-          effects: { wealth: 7, underworld: 6, heat: 12, renown: -4 }
+          effects: { money: 0.7, underworld: 6, heat: 12, renown: -4 }
           skills: { combat: 2 }
           deeds: [violence]
         - weight: 2
@@ -117,7 +117,7 @@
       outcomes:
         - weight: 2
           text: Chủ tiệm mang ơn, từ đó nộp tiền đều đặn.
-          effects: { wealth: 3, underworld: 2, relations: 2, heat: 2 }
+          effects: { money: 0.3, underworld: 2, relations: 2, heat: 2 }
           skills: { persuasion: 2 }
           odds:
             - { when: "skills.persuasion >= 25", mult: 1.5, why: bạn nói chuyện khéo léo }
@@ -139,7 +139,7 @@
       outcomes:
         - weight: 1.5
           text: Bạn ngồi lên ghế đầu, hàng chục tay chân răm rắp nghe lệnh.
-          effects: { wealth: 22, power: 10, underworld: 5, heat: 15, renown: -3 }
+          effects: { money: 2.2, power: 14, underworld: 5, heat: 15, renown: -3 }
           deeds: [violence]
           odds:
             - { when: "alive.accomplice >= 2", mult: 1.6, why: bạn có nhiều người trung thành sau lưng }
@@ -147,7 +147,7 @@
         - weight: 2
           bad: true
           text: Phe đối thủ đánh úp, bạn mất cả tiền bạc lẫn thế lực.
-          effects: { wealth: -14, power: -7, health: -8, heat: 20 }
+          effects: { money: -1.4, power: -12, health: -8, heat: 20 }
           deeds: [violence]
           then: arrest
     - id: front
@@ -155,20 +155,20 @@
       outcomes:
         - weight: 3
           text: Bạn nắm thực quyền trong bóng tối, chẳng cần lộ mặt.
-          effects: { wealth: 7, power: 5, underworld: 3, heat: 5 }
+          effects: { money: 0.7, power: 5, underworld: 3, heat: 5 }
           skills: { persuasion: 1 }
           odds:
             - { when: "skills.persuasion >= 35", mult: 1.4, why: bạn thu phục được người dưới trướng }
         - weight: 1
           bad: true
           text: Kẻ được bạn dựng lên bỗng trở mặt phản bội.
-          effects: { wealth: -5, power: -4, underworld: -5 }
+          effects: { money: -0.5, power: -4, underworld: -5 }
     - id: retire
       label: Rút lui lúc đang thắng thế
       outcomes:
         - weight: 1
           text: Bạn rửa tay gác kiếm, mang theo số tiền đã gom được.
-          effects: { underworld: -15, heat: -15, wealth: 4, happiness: 3 }
+          effects: { underworld: -15, heat: -15, money: 0.4, happiness: 3 }
 
 - id: gang_front_business
   status: reviewed
@@ -183,7 +183,7 @@
       outcomes:
         - weight: 3
           text: Cơ sở làm ăn phát đạt, che chắn gọn ghẽ mọi nguồn thu ngầm.
-          effects: { wealth: 6, heat: -8, renown: 2 }
+          effects: { money: 0.6, heat: -8, renown: 2 }
           skills: { commerce: 2 }
           deeds: [trade]
           odds:
@@ -191,7 +191,7 @@
         - weight: 1
           bad: true
           text: Dòng tiền bất minh lọt vào mắt nhà chức trách.
-          effects: { heat: 18, wealth: -4 }
+          effects: { heat: 18, money: -0.4 }
           odds:
             - { when: "gdp >= 15", mult: 1.6, why: dòng tiền bị soi xét rất gắt }
           then: arrest
@@ -200,11 +200,11 @@
       outcomes:
         - weight: 2
           text: Tiền nằm yên, an toàn nhưng không sinh lời.
-          effects: { wealth: 1 }
+          effects: { money: 0.1 }
         - weight: 1
           bad: true
           text: Kho tiền bị trộm cuỗm sạch.
-          effects: { wealth: -8, happiness: -3 }
+          effects: { money: -0.8, happiness: -3 }
 
 - id: gang_front_business_modern
   status: reviewed
@@ -228,7 +228,7 @@
       outcomes:
         - weight: 3
           text: Người đó chịu ở lại, tạm thời.
-          effects: { wealth: -5, heat: -5 }
+          effects: { money: -0.5, heat: -5 }
     - id: cut
       label: Cắt đứt trước khi trở mặt
       outcomes:
@@ -269,14 +269,14 @@
       outcomes:
         - weight: 2
           text: Phi vụ thắng lớn, tên bạn thành huyền thoại trong giới giang hồ.
-          effects: { wealth: 35, power: 15, underworld: 10, heat: 25, renown: -6 }
+          effects: { money: 3.5, power: 23, underworld: 10, heat: 25, renown: -6 }
           deeds: [theft, violence]
           odds:
             - { when: "alive.accomplice >= 2", mult: 1.5, why: bên cạnh bạn toàn những tay đáng tin }
         - weight: 2
           bad: true
           text: Phi vụ vỡ lở, cả băng nhóm tan tác mỗi người một ngả.
-          effects: { wealth: -25, power: -15, underworld: -15, health: -8, heat: 30 }
+          effects: { money: -2.5, power: -24, underworld: -15, health: -8, heat: 30 }
           deeds: [theft, violence]
           then: arrest
     - id: pass

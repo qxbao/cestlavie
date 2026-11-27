@@ -59,10 +59,10 @@
   outcomes:
     - weight: 2
       text: "Rau củ đắt đỏ, mâm cơm đành đạm bạc đi, nhưng cả nhà vẫn gượng cười."
-      effects: { wealth: -3, happiness: -2 }
+      effects: { money: -0.3, happiness: -2 }
     - weight: 1
       text: "Nhờ mảnh vườn nhỏ có giàn che nắng, bạn vẫn hái đủ rau ăn, còn san sẻ được cho hàng xóm."
-      effects: { relations: 3, wealth: 1 }
+      effects: { relations: 3, money: 0.1 }
 
 - id: future_heat_cooling_center
   status: reviewed
@@ -120,18 +120,18 @@
       outcomes:
         - weight: 2
           text: "Vụ đầu còn vất vả, nhưng đến vụ sau bạn đã quen tay. Thu nhập tuy khác xưa nhưng vẫn đủ sống."
-          effects: { wealth: 2, knowledge: 2, health: -1 }
+          effects: { money: 0.2, knowledge: 2, health: -1 }
         - weight: 1
           bad: true
           text: "Giống mới không chịu đất; vốn liếng đổ xuống sông, bạn đành vay mượn thêm."
-          effects: { wealth: -6, happiness: -3 }
+          effects: { money: -0.6, happiness: -3 }
     - id: hold
       label: "Giữ nguyên ruộng, hy vọng mùa sau"
       outcomes:
         - weight: 1
           bad: true
           text: "Mùa sau nước mặn còn vào sâu hơn. Ruộng nhà bạn gần như mất trắng."
-          effects: { wealth: -8, happiness: -4 }
+          effects: { money: -0.8, happiness: -4 }
 
 - id: future_sea_flooded_street
   status: reviewed
@@ -148,7 +148,7 @@
       effects: { health: -1, knowledge: 1 }
     - weight: 1
       text: "Nước tràn vào nhà làm hỏng cả góc đồ đạc. Bạn hì hục dọn suốt buổi, người mệt rũ."
-      effects: { wealth: -3, happiness: -2 }
+      effects: { money: -0.3, happiness: -2 }
 
 - id: future_sea_leaving_village
   status: reviewed
@@ -165,20 +165,20 @@
       outcomes:
         - weight: 2
           text: "Bạn bắt đầu lại ở nơi đất cao, xa mồ mả tổ tiên. Chỗ mới lạ lẫm nhưng an toàn hơn."
-          effects: { wealth: -3, happiness: -3, health: 1, relations: -1 }
+          effects: { money: -0.3, happiness: -3, health: 1, relations: -1 }
         - weight: 1
           text: "Bà con cùng làng vẫn ở gần nhau, cùng dựng lại xóm mới. Nỗi nhớ quê vơi đi phần nào."
-          effects: { relations: 3, happiness: -1, wealth: -2 }
+          effects: { relations: 3, happiness: -1, money: -0.2 }
     - id: stay
       label: "Ở lại giữ nhà và mồ mả"
       outcomes:
         - weight: 2
           text: "Bạn nâng nền nhà, đắp bờ bao quanh. Cuộc sống nhọc nhằn hơn nhưng bạn không phải rời quê."
-          effects: { wealth: -5, happiness: 1, health: -2 }
+          effects: { money: -0.5, happiness: 1, health: -2 }
         - weight: 1
           bad: true
           text: "Đợt triều cao kỷ lục đánh vỡ bờ bao. Bạn mất quá nửa đồ đạc, phải bồng bế chạy lũ giữa đêm."
-          effects: { wealth: -8, health: -6, happiness: -5 }
+          effects: { money: -0.8, health: -6, happiness: -5 }
 
 - id: future_sea_dike_work
   status: reviewed
@@ -212,7 +212,7 @@
       outcomes:
         - weight: 2
           text: "Bạn được nhận một căn hộ nhỏ ở khu mới. Quanh bạn là những gương mặt cùng cảnh ngộ, cùng dựng lại cuộc sống."
-          effects: { wealth: 1, happiness: 2, relations: 2 }
+          effects: { money: 0.1, happiness: 2, relations: 2 }
         - weight: 1
           text: "Hồ sơ ngâm mãi chưa thấy hồi âm, bạn vẫn phải sống tạm bợ qua ngày."
           effects: { happiness: -3 }
@@ -221,7 +221,7 @@
       outcomes:
         - weight: 1
           text: "Bạn từ chối. Cuộc sống ở nơi cũ khó khăn hơn, nhưng đó vẫn là nhà của bạn."
-          effects: { happiness: 1, wealth: -2 }
+          effects: { happiness: 1, money: -0.2 }
 
 # ---- great_drought: Hạn lớn và nạn đói ----
 - id: future_drought_dry_well
@@ -256,17 +256,17 @@
       outcomes:
         - weight: 1
           text: "Cả xóm cùng nấu chung nồi cháo loãng. Ai cũng đói nhưng không ai bị bỏ lại phía sau."
-          effects: { relations: 5, happiness: 2, health: -2, wealth: -2 }
+          effects: { relations: 5, happiness: 2, health: -2, money: -0.2 }
     - id: hoard
       label: "Tích trữ cho gia đình mình"
       outcomes:
         - weight: 2
           text: "Nhà bạn đủ ăn qua cơn ngặt, nhưng mỗi lần ngang cổng hàng xóm, họ đều ngoảnh mặt tránh ánh nhìn."
-          effects: { health: 1, relations: -5, wealth: -1 }
+          effects: { health: 1, relations: -5, money: -0.1 }
         - weight: 1
           bad: true
           text: "Chuyện tích trữ bị lộ, đám đông giận dữ kéo đến. Bạn phải nhượng lại phần lớn số lương thực."
-          effects: { relations: -6, wealth: -4, heat: 6 }
+          effects: { relations: -6, money: -0.4, heat: 6 }
 
 - id: future_drought_exodus
   status: reviewed
@@ -280,7 +280,7 @@
   outcomes:
     - weight: 2
       text: "Bạn quyết định theo họ lên phố làm thuê. Công việc nặng nhọc nhưng ngày nào cũng có bát cơm."
-      effects: { wealth: 2, health: -3, relations: -1, happiness: -2 }
+      effects: { money: 0.2, health: -3, relations: -1, happiness: -2 }
     - weight: 1
       text: "Bạn ở lại, trông nom nhà cửa cho những người đã đi. Xóm vắng, bóng bạn đổ dài trên con đường làng."
       effects: { happiness: -3, relations: -1, health: -1 }

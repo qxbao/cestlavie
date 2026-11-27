@@ -5,6 +5,12 @@
   "type": "object",
   "additionalProperties": false,
   "definitions": {
+    "lifeEffects": {
+      "type": "object",
+      "propertyNames": { "not": { "const": "wealth" } },
+      "properties": { "money": { "type": "number", "description": "Years of median income" } },
+      "additionalProperties": { "type": "integer" }
+    },
     "cardStatus": { "type": "string", "enum": ["draft", "checked", "reviewed"], "description": "review state: draft (new), checked (passed the AI wording/accuracy pass), reviewed (human); see contentlint -release" },
     "cardSensitive": { "type": "boolean", "description": "Vietnamese politics, religion, sex, children or genocide: reviewed 100% by a human" },
     "cardScene": { "type": "array", "items": { "type": "string", "pattern": "^[a-z_]+$" }, "description": "scene tags from the vocabulary of scene_vocab.yml (checked by contentlint)" },
@@ -178,7 +184,7 @@
                 "when": { "type": "string" },
                 "years": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
                 "territories": { "type": "array", "items": { "type": "string" } },
-                "start": { "type": "object", "additionalProperties": { "type": "integer" } },
+                "start": { "$ref": "#/definitions/lifeEffects" },
                 "imprint": { "type": "string" }
               }
             }
@@ -198,7 +204,7 @@
           "text": { "type": "string" },
           "kind": { "enum": ["positive", "negative", "mixed"] },
           "lives": { "type": "integer", "minimum": 1, "maximum": 3 },
-          "start": { "type": "object", "additionalProperties": { "type": "integer" } },
+          "start": { "$ref": "#/definitions/lifeEffects" },
           "skills": { "type": "object", "additionalProperties": { "type": "integer" } },
           "wipe_memory": { "type": "boolean" }
         }

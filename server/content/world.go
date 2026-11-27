@@ -122,7 +122,9 @@ type TerritoryYear struct {
 	Faith          []float64 // by FaithIDs
 	Standing       []float64 // by StandingIDs
 	Currency       Currency
-	PriceLevel     Value // continuous Territory price index, 2010 = 100
+	PriceLevel     Value   // continuous Territory price index, 2010 = 100
+	NominalIndex   float64 // period cash units per 2010 unit, adjusted for price level
+	CurrencyChange *CurrencyChange
 	Sectors        EmploymentShares
 }
 
@@ -293,6 +295,7 @@ func loadWorld(files map[string][]byte, add func(file string, err error)) *World
 		}
 		t.years = buildYears(t.ID, df, wf.From, wf.To, w.Sources, func(err error) { add("world/"+tw.ID, err) })
 		loadCurrencyChanges(t, df, wf.From, wf.To, w.Sources, func(err error) { add("world/"+tw.ID, err) })
+		t.indexNominalCurrency()
 	}
 	for id := range data {
 		if !declared[id] {

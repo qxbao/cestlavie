@@ -19,7 +19,7 @@
       outcomes:
         - weight: 2
           text: Chuyến hàng về trót lọt, lãi thu về dày tay.
-          effects: { wealth: 7, relations: 1 }
+          effects: { money: 1.4, relations: 1, renown: 6 }
           skills: { commerce: 2 }
           deeds: [trade]
           odds:
@@ -27,20 +27,20 @@
         - weight: 2
           bad: true
           text: Hàng hỏng giữa đường, vốn liếng mất trắng.
-          effects: { wealth: -3, happiness: -2 }
+          effects: { money: -0.3, happiness: -2 }
           deeds: [trade]
     - id: small
       label: Góp vốn nhỏ cho chắc
       outcomes:
         - weight: 3
           text: Bạn thu về chút lãi vừa tầm.
-          effects: { wealth: 3 }
+          effects: { money: 0.6, renown: 3 }
           skills: { commerce: 1 }
           deeds: [trade]
         - weight: 1
           bad: true
           text: Chỉ vừa hòa vốn.
-          effects: { wealth: -1 }
+          effects: { money: -0.1 }
     - id: pass
       label: Chờ dịp khác
       outcomes:
@@ -79,18 +79,18 @@
       outcomes:
         - weight: 3
           text: Bạn nộp đủ định mức, trên dưới đều yên.
-          effects: { wealth: 2, power: 1 }
+          effects: { money: 0.2, power: 1 }
           deeds: [trade]
         - weight: 1
           bad: true
           text: Chỉ tiêu quá nặng, bạn làm kiệt sức vẫn không dư đồng nào.
-          effects: { health: -2, wealth: -1 }
+          effects: { health: -2, money: -0.1 }
     - id: side
       label: Buôn thêm ngoài sổ sách
       outcomes:
         - weight: 2
           text: Hàng chợ đen quay vòng, lãi gấp mấy lần lương.
-          effects: { wealth: 6, heat: 6 }
+          effects: { money: 0.6, heat: 6 }
           skills: { commerce: 2 }
           deeds: [trade]
           odds:
@@ -98,7 +98,7 @@
         - weight: 2
           bad: true
           text: Lô hàng bị tịch thu, bạn nhận án cảnh cáo.
-          effects: { wealth: -5, heat: 12, renown: -3 }
+          effects: { money: -0.5, heat: 12, renown: -3 }
           deeds: [trade]
 
 - id: trade_slump
@@ -114,11 +114,11 @@
       outcomes:
         - weight: 2
           text: Bạn trụ qua được, vẫn giữ chân khách quen.
-          effects: { wealth: -2, relations: 2 }
+          effects: { money: -0.2, relations: 2 }
         - weight: 1
           bad: true
           text: Bạn cạn sạch vốn trước khi bão tan.
-          effects: { wealth: -4, happiness: -3 }
+          effects: { money: -0.4, happiness: -3 }
           odds:
             - { when: "wealth <= 10", mult: 2.0, why: không còn đồng vốn dự trữ nào }
     - id: expand
@@ -126,14 +126,14 @@
       outcomes:
         - weight: 2
           text: Thị trường vừa ấm lại, bạn đã bỏ xa đối thủ.
-          effects: { wealth: 9 }
+          effects: { money: 0.9 }
           skills: { commerce: 2 }
           odds:
             - { when: "wealth >= 25", mult: 1.8, why: còn đủ vốn ra tay đúng lúc }
         - weight: 2
           bad: true
           text: Cơn suy thoái kéo dài quá dự tính, tiền kẹt cứng.
-          effects: { wealth: -4, happiness: -2 }
+          effects: { money: -0.4, happiness: -2 }
 
 - id: trade_partner
   status: reviewed
@@ -148,7 +148,7 @@
       outcomes:
         - weight: 3
           text: Hai bên bù trừ cho nhau, tiền lãi chia đều.
-          effects: { wealth: 5, relations: 2 }
+          effects: { money: 0.9, relations: 2, renown: 5 }
           figures:
             - { role: friend, attachment: 45, loyalty: 60 }
           odds:
@@ -156,13 +156,13 @@
         - weight: 1
           bad: true
           text: Người ta cuỗm một mớ rồi lặn mất tăm.
-          effects: { wealth: -4, relations: -3 }
+          effects: { money: -0.4, relations: -3 }
     - id: alone
       label: Tự làm một mình
       outcomes:
         - weight: 1
           text: Bạn giữ trọn quyền quyết định, làm ăn vừa tầm.
-          effects: { wealth: 2 }
+          effects: { money: 0.2 }
 
 - id: trade_guild
   status: reviewed
@@ -177,23 +177,23 @@
       outcomes:
         - weight: 2
           text: Giới buôn nể trọng và đứng ra che chở cho bạn.
-          effects: { renown: 4, power: 3, wealth: -2 }
+          effects: { renown: 12, power: 3, money: -0.2 }
           deeds: [trade]
         - weight: 1
           bad: true
           text: Tiền phí, tiền thuế ngốn gần hết phần lãi.
-          effects: { wealth: -4 }
+          effects: { money: -0.4 }
     - id: evade
       label: Tìm cách né thuế
       outcomes:
         - weight: 2
           text: Phần lớn tiền lãi nằm gọn lại trong túi bạn.
-          effects: { wealth: 4, heat: 5 }
+          effects: { money: 0.4, heat: 5 }
           deeds: [fraud]
         - weight: 2
           bad: true
           text: Bên thuế phát hiện sổ sách khuất tất, phạt rất nặng.
-          effects: { wealth: -5, renown: -3, heat: 10 }
+          effects: { money: -0.5, renown: -3, heat: 10 }
           deeds: [fraud]
           odds:
             - { when: "gdp >= 10", mult: 1.5, why: cơ quan thuế làm việc chặt chẽ }
@@ -212,15 +212,15 @@
       outcomes:
         - weight: 2
           text: Cơ nghiệp vẫn giữ nguyên trong tay người nhà.
-          effects: { relations: 4, happiness: 3 }
+          effects: { relations: 4, happiness: 6, renown: 6 }
           odds:
             - { when: "alive.child >= 1", mult: 2.0, why: bạn có con cháu nối nghiệp }
         - weight: 1
           text: Chẳng ai nối nghiệp, bạn đành bán lại cơ ngơi.
-          effects: { wealth: -2, happiness: -2 }
+          effects: { money: -0.2, happiness: -2 }
     - id: sell
       label: Bán đi rồi nghỉ ngơi
       outcomes:
         - weight: 1
           text: Bạn gom tiền về, thảnh thơi dưỡng già.
-          effects: { wealth: 4, happiness: 2 }
+          effects: { money: 0.7, happiness: 2, renown: 6 }
