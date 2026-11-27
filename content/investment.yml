@@ -10,7 +10,13 @@ assets:
     title: "Mảnh ruộng"
     price: 0.16
     yield: 0.022
-    when: 'age >= 18 && (territory startsWith "vietnam" || territory in ["china", "india"])'
+    # No private land market under collectivisation: China 1956 on; the North from 1958 and the South
+    # from 1976 until the 1993 Land Law made land-use rights transferable.
+    when: >-
+      age >= 18 && (territory == "india"
+      || territory == "china" && year < 1956
+      || territory in ["vietnam_north", "vietnam_north_central"] && (year < 1958 || year >= 1993)
+      || territory in ["vietnam_south", "vietnam_south_central"] && (year < 1976 || year >= 1993))
   - id: house
     title: "Căn nhà"
     price: 0.8
@@ -41,7 +47,14 @@ assets:
     price: 0.65
     upkeep: 0.027
     transport: "Đi ô tô"
-    when: 'age >= 18 && year >= 1905'
+    # Private cars: none for sale in the PRC until 1984, the DRV/North after 1955 or the South after 1975
+    # until Đổi Mới markets opened (1990); Soviet citizens could buy cars again from 1946.
+    when: >-
+      age >= 18 && year >= 1905
+      && !(territory == "russia" && year >= 1918 && year < 1946)
+      && !(territory == "china" && (year < 1920 || year >= 1950 && year < 1984))
+      && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1955 && year < 1990)
+      && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year < 1990)
   - id: shop
     title: "Gian hàng"
     price: 0.31
@@ -56,7 +69,14 @@ assets:
     title: "Cổ phiếu"
     price: 0.09
     yield: 0.013
-    when: 'age >= 18 && (territory in ["uk", "usa"] || year >= 2000)'
+    # Stock markets open to private buyers: London and New York throughout; Bombay from 1875; Shanghai
+    # 1891–1949 and again from 1990; Russia before 1918 and from 1992; Vietnam from 2000.
+    when: >-
+      age >= 18 && (territory in ["uk", "usa"]
+      || territory == "india" && year >= 1875
+      || territory == "china" && (year >= 1891 && year < 1950 || year >= 1990)
+      || territory == "russia" && (year < 1918 || year >= 1992)
+      || territory startsWith "vietnam" && year >= 2000)
 
 businesses:
   - id: brick_kiln

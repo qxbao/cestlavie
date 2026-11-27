@@ -129,7 +129,7 @@ func (a *Afterlife) MortalYear() int { return a.death.year + a.year }
 func (a *Afterlife) Mortal() MortalView {
 	y := a.MortalYear()
 	t := a.death.terr
-	return MortalView{Year: y, Territory: t.ID, TerritoryName: t.NameVI, PolityName: t.PolityAt(y).NameVI}
+	return MortalView{Year: y, Territory: t.ID, TerritoryName: t.NameAt(y), PolityName: t.PolityAt(y).NameVI}
 }
 
 // CanCross reports why the Soul cannot cross into the mortal world now (nil if it can): the Role's rank

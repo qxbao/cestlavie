@@ -14,7 +14,7 @@ type residenceDeparture struct {
 
 // Residence reports the Life's current Territory and whether it lives in town or country.
 func (l *Life) Residence() Residence {
-	return Residence{Territory: l.terr.ID, TerritoryName: l.terr.NameVI, Kind: l.residenceKind}
+	return Residence{Territory: l.terr.ID, TerritoryName: l.terr.NameAt(l.year), Kind: l.residenceKind}
 }
 
 func residenceKind(seed uint64, year int, urbanShare float64) string {

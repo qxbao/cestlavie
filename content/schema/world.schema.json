@@ -38,6 +38,19 @@
           "name_vi": {
             "type": "string"
           },
+          "era_names": {
+            "type": "array",
+            "description": "Later Vietnamese display names, each used from its year on (in year order).",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["from", "name_vi"],
+              "properties": {
+                "from": { "type": "integer" },
+                "name_vi": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
           "default_faith": {
             "enum": [
               "christian",

@@ -98,14 +98,21 @@ type Polity struct {
 	To     int    `yaml:"to"`
 }
 
+// EraName is the Vietnamese display name a Territory takes from a year on.
+type EraName struct {
+	From   int    `yaml:"from"`
+	NameVI string `yaml:"name_vi"`
+}
+
 type worldFile struct {
 	From        int `yaml:"from"`
 	To          int `yaml:"to"`
 	Territories []struct {
-		ID       string   `yaml:"id"`
-		Name     string   `yaml:"name"`
-		NameVI   string   `yaml:"name_vi"`
-		Polities []Polity `yaml:"polities"`
+		ID       string    `yaml:"id"`
+		Name     string    `yaml:"name"`
+		NameVI   string    `yaml:"name_vi"`
+		EraNames []EraName `yaml:"era_names"` // later names, in year order
+		Polities []Polity  `yaml:"polities"`
 		// DefaultFaith is what "no religion" at birth means in this Territory.
 		DefaultFaith string `yaml:"default_faith"`
 		// Branches splits a Faith into denominations: the share of each branch among the Territory's
@@ -136,7 +143,9 @@ type TerritoryYear struct {
 
 // Territory is a stable geographic area (modern borders) with its Polities and yearly data.
 type Territory struct {
-	ID, Name, NameVI string
+	ID, Name string
+	nameVI   string    // Vietnamese name before the first era name
+	eraNames []EraName // later Vietnamese names, in year order
 	// DefaultFaith is what a Life recorded as "no religion" is judged as (the Territory's folk or cultural religion).
 	DefaultFaith    string
 	Polities        []Polity
@@ -194,6 +203,18 @@ func (t *Territory) PolityAt(year int) *Polity {
 		}
 	}
 	return &t.Polities[len(t.Polities)-1]
+}
+
+// NameAt returns the Territory's Vietnamese display name in a year.
+func (t *Territory) NameAt(year int) string {
+	name := t.nameVI
+	for _, e := range t.eraNames {
+		if year < e.From {
+			break
+		}
+		name = e.NameVI
+	}
+	return name
 }
 
 // World is the Territory–year data of the game.
@@ -267,7 +288,12 @@ func loadWorld(files map[string][]byte, add func(file string, err error)) *World
 	declared := map[string]bool{}
 	for _, tw := range wf.Territories {
 		declared[tw.ID] = true
-		t := &Territory{ID: tw.ID, Name: tw.Name, NameVI: tw.NameVI, DefaultFaith: tw.DefaultFaith, Polities: tw.Polities, from: wf.From}
+		t := &Territory{ID: tw.ID, Name: tw.Name, nameVI: tw.NameVI, eraNames: tw.EraNames, DefaultFaith: tw.DefaultFaith, Polities: tw.Polities, from: wf.From}
+		for i, e := range tw.EraNames {
+			if e.NameVI == "" || e.From <= wf.From || e.From > wf.To || i > 0 && e.From <= tw.EraNames[i-1].From {
+				add("world/world.yml", fmt.Errorf("territory %q: era name #%d needs name_vi and a year after %d, after the previous era name, up to %d", tw.ID, i, wf.From, wf.To))
+			}
+		}
 		if tw.DefaultFaith == "none" || !slices.Contains(FaithIDs, tw.DefaultFaith) {
 			add("world/world.yml", fmt.Errorf("territory %q: default_faith %q must be a Faith other than none", tw.ID, tw.DefaultFaith))
 		}

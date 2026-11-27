@@ -29,7 +29,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 
 **Waiting on the user**
 - Review of the phase 3d, 3e and 3f draft cards (occupations, career, investment, historical holding losses, migration). Four former path promotion cards (civil_promotion, military_promotion, gang_boss, corrupt_patron) were reworded and set back to `draft`. The Irish emigration card is gated on `branch == "catholic"` as a stand-in for an Irish-born Life.
-- The Residence line shows each Territory's `name_vi` (e.g. Nam Kỳ, Bắc Trung Kỳ), which reads as colonial-era naming after 1945: decide whether Territory display names should change by era.
+- Vietnamese Territory names now change by era (`era_names` in `content/world/world.yml`): Kỳ names until the DRV (1945) in the North or the State of Vietnam (1949) in the South, then Nam/Trung Việt (1949–1955), Nam/Trung Phần (1956–1975) and the Bộ names (from 1945 in the North, 1976 in the South). Check the choice of the RVN-era names.
 - Pending Bint knowledge candidates.
 
 **Next, in order**

@@ -81,7 +81,7 @@ func (s *Service) ListSouls(ctx context.Context, _ *connect.Request[pb.ListSouls
 			BirthYear: r.BirthYear, UpdatedAt: r.UpdatedAt.Time.Format(time.RFC3339),
 		}
 		if t := s.c.World.Territory(r.Territory); t != nil {
-			sum.TerritoryName = t.NameVI
+			sum.TerritoryName = t.NameAt(int(r.BirthYear))
 		}
 		out.Souls = append(out.Souls, sum)
 	}
@@ -127,7 +127,7 @@ func (s *Service) chronicleLife(rec engine.LifeRecord) *pb.ChronicleLife {
 		},
 	}
 	if t := s.c.World.Territory(rec.Territory); t != nil {
-		l.TerritoryName = t.NameVI
+		l.TerritoryName = t.NameAt(rec.BirthYear)
 	}
 	if r := s.c.Afterlife.Realm(rec.Realm); r != nil {
 		l.RealmName = r.Name

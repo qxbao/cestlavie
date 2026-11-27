@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -57,10 +58,7 @@ func (l *Life) debtCard() *Decision {
 	var choices []ChoiceOption
 	for _, lender := range d.Lenders {
 		if lenderInYear(lender, l.year) {
-			risk := RiskLow
-			if lender.Rate >= 0.15 {
-				risk = RiskHigh
-			}
+			risk := loanRisk(lender.Rate)
 			choices = append(choices, ChoiceOption{ID: borrowPrefix + lender.ID, Risk: risk,
 				Label: interestLabel("Vay tiền từ "+lender.Name, lender.Rate)})
 		}
@@ -78,6 +76,23 @@ func interestLabel(label string, interest float64) string {
 	rate := strconv.FormatFloat(interest*100, 'f', 2, 64)
 	rate = strings.Replace(strings.TrimRight(strings.TrimRight(rate, "0"), "."), ".", ",", 1)
 	return fmt.Sprintf("%s (lãi %s%% mỗi năm)", label, rate)
+}
+
+// loanRisk labels a loan by its interest: at 15% a year or more the debt is hard to repay.
+func loanRisk(rate float64) string {
+	if rate >= 0.15 {
+		return RiskHigh
+	}
+	return RiskLow
+}
+
+// riskier returns the higher of two risk labels ("" counts as no risk).
+func riskier(a, b string) string {
+	order := []string{"", RiskLow, RiskMedium, RiskHigh, RiskReckless}
+	if slices.Index(order, a) > slices.Index(order, b) {
+		return a
+	}
+	return b
 }
 
 func lenderInYear(lender content.Lender, year int) bool {

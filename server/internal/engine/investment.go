@@ -257,7 +257,8 @@ func (l *Life) openBusiness(def content.Business) ([]Entry, error) {
 		choices = append(choices, ChoiceOption{ID: "capital", Label: "Dùng tiền dành dụm", Risk: def.Risk})
 	}
 	if lender := l.businessLender(); lender != nil {
-		choices = append(choices, ChoiceOption{ID: "loan", Label: interestLabel("Vay tiền từ "+lender.Name, lender.Rate), Risk: RiskHigh})
+		choices = append(choices, ChoiceOption{ID: "loan", Label: interestLabel("Vay tiền từ "+lender.Name, lender.Rate),
+			Risk: riskier(def.Risk, loanRisk(lender.Rate))})
 	}
 	if len(choices) == 0 {
 		return nil, fmt.Errorf("no financing is available for %q", def.ID)

@@ -368,7 +368,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 	main, second := l.Pursuit()
 	v := &pb.LifeView{
 		LifeId: row.ID.String(), BirthYear: int32(o.Year),
-		Territory: o.Territory, TerritoryName: t.NameVI, PolityName: t.PolityAt(o.Year).NameVI,
+		Territory: o.Territory, TerritoryName: t.NameAt(o.Year), PolityName: t.PolityAt(o.Year).NameVI,
 		Standing: o.Standing, Faith: l.Faith(), IncomeFifth: int32(o.IncomeFifth),
 		Year: int32(l.Year()), Age: int32(l.Age()), Stats: statsPB(l.Stats()),
 		Status: st, DecisionNo: int32(len(row.Choices)), ContentVersion: row.ContentVersion,
