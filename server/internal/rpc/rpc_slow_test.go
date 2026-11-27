@@ -4,6 +4,7 @@ package rpc_test
 
 import (
 	"context"
+	"fmt"
 	"math"
 	"net/http"
 	"net/http/httptest"
@@ -450,6 +451,81 @@ func sameView(a, b *pb.LifeView) bool {
 
 // A Soul chains Life → Judgment → Afterlife → Rebirth Gate → Life through the same RPCs, and the whole
 // chain is rebuilt identically after a server restart.
+func TestReopenMigratedJudgment(t *testing.T) {
+	ctx := context.Background()
+	b, err := content.Load(os.DirFS("../../../content"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	const birthYear = 1984
+	const deathYear = birthYear + 1
+	b.Investment.Spends = append(b.Investment.Spends, content.Spend{ID: "test_move_to_usa", MoveTo: "usa"})
+	// The spend simulates the birth year in Vietnam before changing Residence.
+	b.World.Territory("vietnam_north").At(birthYear).Mortality = content.NewMortality(0, 0, 1)
+	b.World.Territory("usa").At(deathYear).Mortality = content.NewMortality(1, 0, 1)
+	b.Afterlife.Judgments = []*content.Judgment{{
+		Cosmology: "underworld", Faiths: content.FaithIDs,
+		Rules: []content.JudgmentRule{{Realm: "ten_courts", Text: "Phiên xử đã xong."}},
+	}}
+	client, setToken, stop := startServerWithContent(t, b)
+	defer stop()
+	guest, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	setToken(guest.Msg.GetToken())
+	start, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: birthYear, Territory: "vietnam_north"}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	life := start.Msg.GetLife()
+	id := life.GetLifeId()
+	moved, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+		LifeId: id, DecisionNo: life.GetDecisionNo(), ChoiceId: fmt.Sprintf("invest:%d:spend:test_move_to_usa", birthYear),
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := moved.Msg.GetLife().GetResidence().GetTerritory(); got != "usa" {
+		t.Fatalf("Residence after moving = %q, want usa", got)
+	}
+	death, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: id}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	last := death.Msg.GetYears()
+	if len(last) != 1 || last[0].GetYear() != deathYear || !last[0].GetDied() || last[0].GetPicture().GetCostume() != "western_modern" {
+		t.Fatalf("expected a final mortal Picture in %d with the US costume, got %v", deathYear, last)
+	}
+	reopened, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: id}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	life = reopened.Msg.GetLife()
+	if life.GetStage() != "judgment" || life.GetTerritory() != "vietnam_north" ||
+		life.GetResidence().GetTerritory() != "usa" || life.GetYear() != deathYear {
+		t.Fatalf("reopened Judgment must keep the birth Territory and the final Residence: %v", life)
+	}
+
+	if _, err = client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+		LifeId: id, DecisionNo: life.GetDecisionNo(), ChoiceId: "continue",
+	})); err != nil {
+		t.Fatal(err)
+	}
+	afterlife, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: id}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	years := afterlife.Msg.GetYears()
+	if len(years) == 0 {
+		t.Fatal("the Afterlife should advance past Judgment")
+	}
+	soul := years[0].GetPicture().GetSoul()
+	if soul.GetRoleName() != "Quan trường cõi âm" || soul.GetRankName() != "Cô hồn lang thang" {
+		t.Fatalf("the first Afterlife Picture should carry its Role and rank names: %v", soul)
+	}
+}
+
 func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 	ctx := context.Background()
 	b, err := content.Load(os.DirFS("../../../content"))

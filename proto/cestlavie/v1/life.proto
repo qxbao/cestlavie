@@ -220,8 +220,8 @@ message Decision {
   Picture picture = 7;   // the scene drawn on the card
 }
 
-// Picture is the scene descriptor of a year or card: names for the web to compose into a shadow-puppet
-// stage from its own part atlas. Setting, era, time, season, weather, props and overlays are tags of the scene
+// Picture is the scene descriptor of a year or card. The web composes a pixel-art diorama from its sprite atlas.
+// Setting, era, time, season, weather, props and overlays are tags of the scene
 // vocabulary; realm, soul.role and soul.rank are ids of the Afterlife content.
 message Picture {
   string kind = 1; // life | afterlife | crossing
@@ -238,7 +238,7 @@ message Picture {
   PictureSoul soul = 12;
   bool ghostly = 13; // crossing: the mortal scene tinted ghostly, the Soul translucent
   string costume = 14; // the dress of the Figures by Territory and era (a name of the web atlas)
-  string focal = 15;   // a prop tag of the card drawn large at the centre of the stage ("" = none)
+  string focal = 15;   // a prop tag of the card shown at the centre of the diorama ("" = none)
 }
 
 message ScenePerson {
@@ -246,12 +246,14 @@ message ScenePerson {
   int32 age = 2;
 }
 
-// PictureSoul is the Soul's silhouette; empty ids are a faint wandering spirit.
+// PictureSoul describes the Soul as it appears in this Picture; empty ids describe a wandering spirit.
 message PictureSoul {
   string role = 1;
   string rank = 2;
   int32 rank_no = 3; // 1 = bottom of the ladder
   int32 ranks = 4;
+  string role_name = 5; // Vietnamese display name at the pictured year or decision
+  string rank_name = 6; // Vietnamese display name at the pictured year or decision
 }
 
 // MortalView is where and when a crossing happens: the mortal world on the mortal clock (the death year
@@ -535,7 +537,7 @@ message LifeView {
   repeated CredentialView credential_catalogue = 45;
   InvestmentView investments = 46;
   string death_line = 47; // Vietnamese death line, set while awaiting Judgment
-  Residence residence = 48; // current mortal Residence
+  Residence residence = 48; // current mortal Residence in Life, final Residence at Judgment
   double birth_life_expectancy = 49;
   repeated int32 life_happiness = 50; // yearly Happiness, indexed by age
   repeated double cohort_survival = 51; // fraction surviving to each exact age, starting at 0

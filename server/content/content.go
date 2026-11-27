@@ -615,6 +615,19 @@ func collect(fsys fs.FS) (map[string][]byte, error) {
 // version: approving a card through the review page must not change which content a Life was played on.
 var reviewLine = regexp.MustCompile(`(?m)^[ \t]*(?:- )?(?:status|sensitive):[^\n]*\n`)
 
+// Hash the diorama comment edits as their original lines so saved Lives can replay.
+// Match only those exact comments. Scene vocabulary data still participates in the hash.
+var legacySceneComments = strings.NewReplacer(
+	"\n# The vocabulary of scene descriptors for the pixel-art diorama. Cards may carry `scene: [market, night, fire]`;\n",
+	"\n# The vocabulary of scene descriptors (phase 8a, shadow-puppet stage 8a+). Cards may carry `scene: [market, night, fire]`;\n",
+	"\n# The costumes the web sprite atlas draws. A name must be listed here to be used in `settings`.\n",
+	"\n# The dress puppets wear, by name; the web atlas draws each one. A name must be listed here to be used in `settings`.\n",
+	"\n# Prop tags that, when a card carries them, are drawn as the focus of the diorama\n",
+	"\n# Prop tags that, when a card carries them, are staged as the focal puppet or prop at the centre of the screen\n",
+	"\n# The focus of an interlude: Judgment shows the judge's throne.\n",
+	"\n# The focal of a stage that is not a card: Judgment is staged on the judge's throne.\n",
+)
+
 func version(files map[string][]byte) string {
 	names := make([]string, 0, len(files))
 	for n := range files {
@@ -628,7 +641,11 @@ func version(files map[string][]byte) string {
 		}
 		h.Write([]byte(n))
 		h.Write([]byte{0})
-		h.Write(reviewLine.ReplaceAll(bytes.ReplaceAll(files[n], []byte("\r\n"), []byte("\n")), nil))
+		raw := bytes.ReplaceAll(files[n], []byte("\r\n"), []byte("\n"))
+		if n == "scene_vocab.yml" {
+			raw = []byte(legacySceneComments.Replace(string(raw)))
+		}
+		h.Write(reviewLine.ReplaceAll(raw, nil))
 		h.Write([]byte{0})
 	}
 	return hex.EncodeToString(h.Sum(nil))[:12]

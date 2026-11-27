@@ -8,12 +8,13 @@ Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not ho
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-28, after phase 9.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-28, after phase 9b-1.
 
 **In flight**
-- Nothing; phase 9 is complete.
+- Phase 9b-2 Occupation outfits (`01M8FBGJZGCK5Q8W454J03JJXN`).
 
 **Recently landed**
+- Phase 9b-1 Pixel renderer and portraits (`01M8FBGJS0NW2VVQEE2GXQ044C`): the 320 × 180 Canvas diorama replaces the SVG stage. Life and Soul portraits appear beside the identity text. Checked in the game on desktop and at 375 px. In a Chrome component fixture at 375 px with 4× CPU throttling, median main-thread scene-change time fell from 9.47 ms to 4.46 ms, with a p95 of 5.28 ms and a maximum of 6.74 ms over 120 Canvas samples. The YAML comment change preserves existing content versions.
 - Phase 9 Playtest & balance pass, three child tickets:
   - 9-1 Balance — `01M8EVDT11GGZEK3YVXSA8RQNW`: harsher bad outcomes on the three dark paths, so each one's worst 10% falls below its bright pair (asserted, ≥ 1 point); after-death fairness compares Role holders only and fails when any of the four Cosmologies (Norse included) has too few to judge; the Ten Courts ladder tops out from Afterlife year 60 to keep the Afterlife within 1.35× a Life's cards.
   - 9-2 Pacing — `01M8EVDT7CXVDP4VVFEN9CR9SZ`: every Pursuit at 2–3 years per decision card and a 15–22 min 70-year Life at 1× (asserted, `balancesim` reports the estimate); four draft interlude cards space out the denser Pursuits; the simulation samples Family as a secondary Pursuit, so the zero Lineage axes were a sampling artefact; Revolutionary public outcomes give Renown; every variety bucket below 30%.
@@ -45,7 +46,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Pending Bint knowledge candidates.
 
 **Next, in order**
-1. Phase 9b Pixel-art scenes (ADR 0009), three child tickets created, not yet run: 9b-1 renderer and portraits `01M8FBGJS0NW2VVQEE2GXQ044C` → 9b-2 Occupation outfits `01M8FBGJZGCK5Q8W454J03JJXN` → 9b-3 art pass `01M8FBGK5BKPH9TW78CBH1JDP8`. Before 9b-1 lands, measure the shadow-puppet scene change at 375 px with 4× CPU throttle as the baseline (target under 8 ms per change).
+1. Phase 9b-3 art pass (`01M8FBGK5BKPH9TW78CBH1JDP8`) after 9b-2 lands.
 2. Phase 10 Launch per the table below.
 
 **Known gaps**

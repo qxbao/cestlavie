@@ -143,8 +143,9 @@ const imprintScene = scene("imprint", "Dấu ấn quá nhiều", "Hãy chọn m�
 ]);
 
 test("skipping to Judgment focuses its choices for the keyboard", async () => {
-  const starting = view(0, 1900, 0);
-  const judged = view(0, 1901, 1, { status: 2, stage: "judgment", pending: judgmentScene });
+  const person = identity("An Bình");
+  const starting = view(0, 1900, 0, { identity: person });
+  const judged = view(0, 1902, 2, { identity: person, status: 2, stage: "judgment", pending: judgmentScene });
   const choose = clock.fn(async () => ({
     life: view(1, 0, 0, { stage: "afterlife", realm: shadow }), outcome: [],
   }));
@@ -152,20 +153,24 @@ test("skipping to Judgment focuses its choices for the keyboard", async () => {
     getLife: async () => ({ life: starting }),
     advance: async ({ decisionNo }: { decisionNo: number }) => ({
       life: decisionNo === 0 ? judged : view(1, 0, 0, { stage: "afterlife", realm: shadow }),
-      years: decisionNo === 0 ? [y(1901, { died: true })] : [],
+      years: decisionNo === 0 ? [y(1901, { entries: [{ text: "Bạn nghe tiếng mưa." }] }), y(1902, { died: true })] : [],
     }),
     choose,
   } as unknown as Api;
   render(
     <QueryClientProvider client={new QueryClient()}>
-      <App api={api} initialLifeId="L1" />
+      <App api={api} initialLifeId="L1" msPerYear={300} />
     </QueryClientProvider>,
   );
   const skip = await screen.findByRole<HTMLButtonElement>("button", { name: vi.controls.nextDecision });
   await waitFor(() => expect(skip.disabled).toBe(false));
+  expect(screen.getByRole("img", { name: "Chân dung của bạn, 0 tuổi" })).toBeTruthy();
+  await screen.findByText("Bạn nghe tiếng mưa.");
+  expect(screen.getByRole("img", { name: "Chân dung của bạn, 1 tuổi" })).toBeTruthy();
   skip.focus();
   fireEvent.click(skip);
   const card = await screen.findByRole("region", { name: judgmentScene.title });
+  expect(screen.getByRole("img", { name: "Chân dung của bạn, 2 tuổi" })).toBeTruthy();
   expect(card.contains(document.activeElement)).toBe(true);
   fireEvent.keyDown(document.activeElement!, { key: "1" });
   await waitFor(() => expect(choose).toHaveBeenCalledWith({ lifeId: "L1", decisionNo: 0, choiceId: "continue" }));
@@ -251,9 +256,15 @@ const fake = {
           }
         }
         return {
-          life: view(fake.realmSpent ? 4 : 2, year, year, { stage: "afterlife", realm: shadow, role, quests, pursuits: realmPursuits, pursuitMain: "shadow_wander", figures: [], afterlifeMoney: wallet }),
+          life: view(fake.realmSpent ? 4 : 2, year, year, { stage: "afterlife", identity: identity(fake.firstName), realm: shadow, role, quests, pursuits: realmPursuits, pursuitMain: "shadow_wander", figures: [], afterlifeMoney: wallet }),
           years: fake.realmSpent ? [year === 2 ? ay(2) : ay(3, { decision: crossingCard })] : [
-            ay(1, { afterlifeMoney: 12n, afterlifeSpending: [realmSpend], entries: [{ text: "Sương mù phủ kín mọi lối đi." }] }),
+            ay(1, {
+              afterlifeMoney: 12n, afterlifeSpending: [realmSpend], entries: [{ text: "Sương mù phủ kín mọi lối đi." }],
+              picture: {
+                kind: "afterlife", realm: "shadow",
+                soul: { role: role.id, roleName: role.name, rank: "guard", rankNo: 1, ranks: 3, rankName: "Quỷ sai canh giữ" },
+              },
+            }),
             ay(2, { decision: crossingCard }),
           ],
         };
@@ -277,7 +288,7 @@ const fake = {
     if (fake.phase === "crossed") {
       fake.phase = "gate";
       fake.last = view(3, 3, 3, {
-        stage: "gate", realm: shadow, pursuits: realmPursuits, pursuitMain: "shadow_gate", pending: gateScene,
+        stage: "gate", identity: identity(fake.firstName), realm: shadow, role, pursuits: realmPursuits, pursuitMain: "shadow_gate", pending: gateScene,
         gate: { forced: false, options: gateOptions },
       });
       return { life: fake.last, years: [ay(3, { entries: [{ text: "Cửa luân hồi mở ra trước mặt bạn." }] })] };
@@ -319,16 +330,16 @@ const fake = {
         if (req.choiceId === realmSpend.choiceId) {
           fake.realmSpent = true;
           return {
-            life: view(3, 1, 1, { stage: "afterlife", realm: shadow, afterlifeMoney: { ...wallet, balance: 7n } }),
+            life: view(3, 1, 1, { stage: "afterlife", identity: identity(fake.firstName), realm: shadow, afterlifeMoney: { ...wallet, balance: 7n } }),
             outcome: [{ text: "Đã có người dẫn đường." }],
           };
         }
         fake.phase = "crossed";
-        fake.last = view(4, 2, 2, { stage: "afterlife", realm: shadow, role, quests, pursuits: realmPursuits, pursuitMain: "shadow_wander", figures: [] });
+        fake.last = view(4, 2, 2, { stage: "afterlife", identity: identity(fake.firstName), realm: shadow, role, quests, pursuits: realmPursuits, pursuitMain: "shadow_wander", figures: [] });
         return { life: fake.last, outcome: [{ text: "Bạn đứng yên cho đến khi hơi thở cuối cùng tắt." }] };
       case "dead":
         fake.phase = "afterlife";
-        fake.last = view(3, 0, 0, { stage: "afterlife", realm: shadow, pursuits: realmPursuits, pursuitMain: "shadow_wander", figures: [] });
+        fake.last = view(3, 0, 0, { stage: "afterlife", identity: identity(fake.firstName), realm: shadow, pursuits: realmPursuits, pursuitMain: "shadow_wander", figures: [] });
         return { life: fake.last, outcome: [{ text: judgmentScene.text }] };
       case "gate":
         fake.phase = "imprint";
@@ -382,6 +393,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   fireEvent.change(screen.getByLabelText("Tên Kiếp đầu (không bắt buộc)"), { target: { value: "An Bình" } });
   fireEvent.click(screen.getByText("Bắt đầu Kiếp"));
   expect(await screen.findByText("An Bình")).toBeTruthy();
+  expect(screen.getByRole("img", { name: "Chân dung của bạn, 0 tuổi" })).toBeTruthy();
 
   // The clock is running (no card yet): the roster shows. The picker follows the displayed year:
   // trade is closed in 1900, and the explanation of an automatic outcome shows in the feed.
@@ -516,10 +528,12 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
     expect(fake.chosen).toEqual([...beforeAuto, "job:potter"]);
     await act(() => clock.advanceTimersByTimeAsync(150));
     expect(screen.getByRole("main", { name: "Màn hình chết" })).toBeTruthy();
+    expect(screen.getByRole("img", { name: "Chân dung của bạn, 3 tuổi" })).toBeTruthy();
     await act(() => clock.advanceTimersByTimeAsync(1_999));
     expect(screen.getByRole("main", { name: "Màn hình chết" })).toBeTruthy();
     await act(() => clock.advanceTimersByTimeAsync(1));
     const judgment = screen.getByRole("region", { name: "Phán xét" });
+    expect(screen.getByRole("img", { name: "Chân dung của bạn, 3 tuổi" })).toBeTruthy();
     const judgmentFeed = screen.getByRole("list", { name: "Dòng năm" });
     expect(yearsIn(judgmentFeed)).toEqual(["1900", "1901", "1902", "1903"]);
     expect(within(judgmentFeed).getByText("Bạn qua đời vì bệnh lao.")).toBeTruthy();
@@ -547,6 +561,8 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   // The Afterlife runs on the same clock with the Realm's stats and Realm Pursuits; the Pursuit that
   // opens the Rebirth Gate can be picked while the clock runs.
   expect(await screen.findByText("Sương mù phủ kín mọi lối đi.")).toBeTruthy();
+  expect(screen.getByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Quỷ sai canh giữ" })).toBeTruthy();
+  expect(screen.queryByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Âm sai" })).toBeNull();
   expect(screen.getByText(/^Ở Hậu kiếp, thời gian/)).toBeTruthy();
   expect(within(screen.getByRole("region", { name: "Tiền ở Hậu kiếp" })).getByText("12 Tiền âm phủ")).toBeTruthy();
   let loseBatchResponse: () => void = () => {};
@@ -578,6 +594,9 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(yearsIn(afterlifeFeed).slice(-3)).toEqual(["1", "2", "3"]);
   expect(fake.afterlifeCursors).toEqual([3, 3, 4]);
   expect(screen.getByRole("region", { name: "Vai trò" }).textContent).toContain("Âm sai (2/3)");
+  const rankedPortrait = "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Âm sai";
+  expect(screen.getByRole("img", { name: rankedPortrait })).toBeTruthy();
+  expect(screen.getByText("Âm phủ – Lục Đạo · Cõi Âm")).toBeTruthy();
   expect(screen.getByRole("region", { name: "Nhật ký nhiệm vụ" }).textContent).toContain("Qua ranh giới hai cõi");
   expect(crossing.textContent).toContain("Năm 1921 · Vương quốc Anh");
   expect(crossing.textContent).toContain("Hà (Con, 12 tuổi)");
@@ -592,6 +611,8 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
 
   // The Rebirth Gate lists its options with their costs.
   const gate = await screen.findByRole("region", { name: "Cửa luân hồi" });
+  expect(screen.getByRole("img", { name: rankedPortrait })).toBeTruthy();
+  expect(screen.getByText("An Bình")).toBeTruthy();
   expect(fake.pursuitCalls[1]).toEqual(expect.objectContaining({ main: "shadow_gate", atYear: 4 }));
   expect(gate.textContent).toContain("Cái giá là một tuổi thơ lam lũ.");
   expect(gate.textContent).toContain("Cái giá là một khởi đầu không có chút của cải nào.");

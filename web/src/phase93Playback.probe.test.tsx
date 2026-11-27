@@ -183,7 +183,7 @@ test("the new Kalpa after the mortal-world collapse has a Vietnamese scene descr
   });
   screen.getByRole("heading", { name: "Đại kiếp" });
   const picture = screen.getByRole("img", {
-    description: (text) => text !== "Màn rối bóng sáng đèn." && text !== labels.scene.collapse &&
+    description: (text) => text !== labels.scene.untagged && text !== labels.scene.collapse &&
       /[ăâđêôơưàáảãạèéẻẽẹìíỉĩịòóỏõọùúủũụỳýỷỹỵ]/iu.test(text),
   });
   expect(picture).toBeTruthy();

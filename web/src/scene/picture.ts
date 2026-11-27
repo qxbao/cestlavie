@@ -14,6 +14,6 @@ export interface ScenePicture {
   overlays?: string[];
   realm?: string;
   depth?: number;
-  soul?: { role?: string; rank?: string };
+  soul?: { role?: string; rank?: string; rankNo?: number; ranks?: number; roleName?: string; rankName?: string };
   ghostly?: boolean;
 }

@@ -5,7 +5,8 @@ import type { CurrencyConversion, Decision, Figure, HistoryNote, ImprintView, Le
 import { Chronicle } from "./Chronicle";
 import { ContextHint } from "./ContextHint";
 import { AccountControls } from "./AccountControls";
-import { LifeIdentity } from "./Identity";
+import { LifeIdentity, SoulIdentity } from "./Identity";
+import { costumeAt } from "./scene/atlas/territoryCostumes";
 import { label, vi } from "./i18n";
 import { AfterlifeMoneyPanel, BusinessPanel, MoneyPanel, moneyNumber } from "./MoneyPanel";
 import { SceneView, type ScenePicture } from "./scene/SceneView";
@@ -263,23 +264,21 @@ function ImprintList({ imprints }: { imprints: ImprintView[] }) {
   );
 }
 
-/** The shadow-puppet stage, the main frame of the play screen (about a third of the viewport height). The card, when
- *  there is one, speaks as the dalang, the narrator, at the lower edge of the screen. */
-function Stage({ picture, line, turn, still, realmName, worldScene }: {
-  picture: ScenePicture; line?: string; turn?: number; still: boolean; realmName?: string; worldScene?: "end" | "kalpa";
+/** The diorama and the narrator's line at its lower edge. */
+function Stage({ picture, line, turn, realmName, worldScene }: {
+  picture: ScenePicture; line?: string; turn?: number; realmName?: string; worldScene?: "end" | "kalpa";
 }) {
   return (
-    <figure className="shrink-0">
+    <figure className="mx-auto w-full shrink-0 max-w-[max(320px,calc(33dvh*16/9))]">
       <SceneView
         picture={picture}
         realmName={realmName}
         worldScene={worldScene}
         turn={turn}
-        still={still}
-        className={`mx-auto block aspect-video w-full max-w-[calc(33dvh*16/9)] ${line ? "rounded-t" : "rounded"}`}
+        className={line ? "rounded-t" : "rounded"}
       />
       {line && (
-        <figcaption className="dalang mx-auto max-w-[calc(33dvh*16/9)] rounded-b px-3 py-2 text-sm md:text-base">{line}</figcaption>
+        <figcaption className="scene-width scene-caption mx-auto max-w-full rounded-b px-3 py-2 text-sm md:text-base">{line}</figcaption>
       )}
     </figure>
   );
@@ -689,7 +688,11 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
         </p>
         {last.identity && (
           <div className="mt-4 text-left">
-            <LifeIdentity identity={last.identity} />
+            <LifeIdentity identity={last.identity} portrait={{
+              age: last.age,
+              costume: run.shown?.picture?.costume
+                 || costumeAt(run.shown?.residence?.territory ?? last.residence?.territory ?? run.snapshot?.residence?.territory ?? last.territory, last.year),
+            }} />
           </div>
         )}
         {last.legacy && <LegacyPanel legacy={last.legacy} />}
@@ -706,6 +709,7 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
   const now: Year | null = run.shown;
   const life = run.life;
   const snapshot = run.snapshot;
+  const atJudgment = run.stage === "judgment" && !!run.scene;
   const afterlifeScene = !!run.scene && (run.stage === "gate" || run.stage === "potion");
   const inAfterlife = !!(now?.realmId || snapshot?.realm || (afterlifeScene && life.realm));
   const inLife = !inAfterlife && !run.scene;
@@ -721,10 +725,21 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
   const afterlifeOptions = afterlifeScene ? life.afterlifeSpending : now ? now.afterlifeSpending : snapshot?.afterlifeSpending;
   const investmentCard = run.decision && investments?.pending && run.decision.eventId === investments.pending.eventId;
   const speaking = run.scene ?? run.decision;
-  const stagePicture: ScenePicture = speaking?.picture ?? now?.picture ?? { kind: inAfterlife ? "afterlife" : "life" };
+  const stagePicture: ScenePicture = speaking?.picture ?? now?.picture ?? (inAfterlife ? {
+    kind: "afterlife",
+    realm: now?.realmId || snapshot?.realm?.id || life.realm?.id,
+    soul: { role: life.role?.id, rankNo: life.role?.rankNo, ranks: life.role?.ranks },
+  } : { kind: "life" });
   const stageLine = speaking?.text;
   const stageRealm = life.judgment?.realm === stagePicture.realm ? life.judgment?.realmName
     : life.realm?.id === stagePicture.realm ? life.realm?.name : undefined;
+  const portraitResidence = now?.residence ?? (atJudgment ? life.residence : undefined) ?? snapshot?.residence;
+  const lifeCostume = (!inAfterlife && stagePicture.kind === "life" ? stagePicture.costume : now?.picture?.costume)
+    || costumeAt(portraitResidence?.territory ?? life.territory, atJudgment ? life.year : year);
+  const visibleRealm = stagePicture.realm || now?.realmId;
+  const identityRealm = visibleRealm && snapshot?.realm?.id === visibleRealm ? snapshot.realm : life.realm ?? snapshot?.realm;
+  const portraitSoul = (run.scene ? run.scene.picture : speaking?.picture ?? now?.picture)?.soul;
+  const portraitRole = run.scene || now ? life.role : snapshot?.role;
   const notesShown = showHistoryNotes ? new Set<string>() : undefined;
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-4 p-4 md:min-h-0">
@@ -790,10 +805,13 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
         <ShareLifeButton key={`${life.lifeId}/${life.livesLived}`} api={features} lifeId={life.lifeId} lifeNo={life.livesLived}
           displayedYear={inLife ? year : life.money?.year ?? life.year} />
       )}
-      <Stage picture={stagePicture} line={stageLine} turn={now?.year} still={run.speed >= 8} realmName={stageRealm}
+      <Stage picture={stagePicture} line={stageLine} turn={now?.year} realmName={stageRealm}
         worldScene={run.scene && (run.stage === "end" || run.stage === "kalpa") ? run.stage : undefined} />
       {inAfterlife && <ContextHint topic="afterlife" />}
-      {!inAfterlife && life.identity && <LifeIdentity identity={life.identity} />}
+      {life.identity && (inAfterlife
+        ? <SoulIdentity name={life.identity.name} soul={portraitSoul} fallbackRole={portraitRole} realm={identityRealm}
+          ghostly={stagePicture.kind === "crossing" || !!stagePicture.ghostly || run.decision?.scene === "crossing"} />
+        : <LifeIdentity identity={life.identity} portrait={{ age: atJudgment ? life.age : now?.age ?? snapshot?.age ?? life.age, costume: lifeCostume }} />)}
       {inAfterlife ? <RealmStatBars life={life} values={now?.realmStats} /> : <StatBars stats={now?.stats ?? life.stats} />}
       {run.scene && <Scene scene={run.scene} life={life} busy={run.busy || !online} auto={run.auto} onChoose={run.choose} />}
       {run.decision && !(investmentCard && run.spendingOpen) && (

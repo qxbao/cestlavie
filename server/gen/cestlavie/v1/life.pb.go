@@ -1685,8 +1685,8 @@ func (x *Decision) GetPicture() *Picture {
 	return nil
 }
 
-// Picture is the scene descriptor of a year or card: names for the web to compose into a shadow-puppet
-// stage from its own part atlas. Setting, era, time, season, weather, props and overlays are tags of the scene
+// Picture is the scene descriptor of a year or card. The web composes a pixel-art diorama from its sprite atlas.
+// Setting, era, time, season, weather, props and overlays are tags of the scene
 // vocabulary; realm, soul.role and soul.rank are ids of the Afterlife content.
 type Picture struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -1704,7 +1704,7 @@ type Picture struct {
 	Soul          *PictureSoul           `protobuf:"bytes,12,opt,name=soul,proto3" json:"soul,omitempty"`
 	Ghostly       bool                   `protobuf:"varint,13,opt,name=ghostly,proto3" json:"ghostly,omitempty"` // crossing: the mortal scene tinted ghostly, the Soul translucent
 	Costume       string                 `protobuf:"bytes,14,opt,name=costume,proto3" json:"costume,omitempty"`  // the dress of the Figures by Territory and era (a name of the web atlas)
-	Focal         string                 `protobuf:"bytes,15,opt,name=focal,proto3" json:"focal,omitempty"`      // a prop tag of the card drawn large at the centre of the stage ("" = none)
+	Focal         string                 `protobuf:"bytes,15,opt,name=focal,proto3" json:"focal,omitempty"`      // a prop tag of the card shown at the centre of the diorama ("" = none)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1896,13 +1896,15 @@ func (x *ScenePerson) GetAge() int32 {
 	return 0
 }
 
-// PictureSoul is the Soul's silhouette; empty ids are a faint wandering spirit.
+// PictureSoul describes the Soul as it appears in this Picture; empty ids describe a wandering spirit.
 type PictureSoul struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Role          string                 `protobuf:"bytes,1,opt,name=role,proto3" json:"role,omitempty"`
 	Rank          string                 `protobuf:"bytes,2,opt,name=rank,proto3" json:"rank,omitempty"`
 	RankNo        int32                  `protobuf:"varint,3,opt,name=rank_no,json=rankNo,proto3" json:"rank_no,omitempty"` // 1 = bottom of the ladder
 	Ranks         int32                  `protobuf:"varint,4,opt,name=ranks,proto3" json:"ranks,omitempty"`
+	RoleName      string                 `protobuf:"bytes,5,opt,name=role_name,json=roleName,proto3" json:"role_name,omitempty"` // Vietnamese display name at the pictured year or decision
+	RankName      string                 `protobuf:"bytes,6,opt,name=rank_name,json=rankName,proto3" json:"rank_name,omitempty"` // Vietnamese display name at the pictured year or decision
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1963,6 +1965,20 @@ func (x *PictureSoul) GetRanks() int32 {
 		return x.Ranks
 	}
 	return 0
+}
+
+func (x *PictureSoul) GetRoleName() string {
+	if x != nil {
+		return x.RoleName
+	}
+	return ""
+}
+
+func (x *PictureSoul) GetRankName() string {
+	if x != nil {
+		return x.RankName
+	}
+	return ""
 }
 
 // MortalView is where and when a crossing happens: the mortal world on the mortal clock (the death year
@@ -3984,7 +4000,7 @@ type LifeView struct {
 	CredentialCatalogue []*CredentialView       `protobuf:"bytes,45,rep,name=credential_catalogue,json=credentialCatalogue,proto3" json:"credential_catalogue,omitempty"`
 	Investments         *InvestmentView         `protobuf:"bytes,46,opt,name=investments,proto3" json:"investments,omitempty"`
 	DeathLine           string                  `protobuf:"bytes,47,opt,name=death_line,json=deathLine,proto3" json:"death_line,omitempty"` // Vietnamese death line, set while awaiting Judgment
-	Residence           *Residence              `protobuf:"bytes,48,opt,name=residence,proto3" json:"residence,omitempty"`                  // current mortal Residence
+	Residence           *Residence              `protobuf:"bytes,48,opt,name=residence,proto3" json:"residence,omitempty"`                  // current mortal Residence in Life, final Residence at Judgment
 	BirthLifeExpectancy float64                 `protobuf:"fixed64,49,opt,name=birth_life_expectancy,json=birthLifeExpectancy,proto3" json:"birth_life_expectancy,omitempty"`
 	LifeHappiness       []int32                 `protobuf:"varint,50,rep,packed,name=life_happiness,json=lifeHappiness,proto3" json:"life_happiness,omitempty"`     // yearly Happiness, indexed by age
 	CohortSurvival      []float64               `protobuf:"fixed64,51,rep,packed,name=cohort_survival,json=cohortSurvival,proto3" json:"cohort_survival,omitempty"` // fraction surviving to each exact age, starting at 0
@@ -6119,12 +6135,14 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x05focal\x18\x0f \x01(\tR\x05focal\"3\n" +
 	"\vScenePerson\x12\x12\n" +
 	"\x04role\x18\x01 \x01(\tR\x04role\x12\x10\n" +
-	"\x03age\x18\x02 \x01(\x05R\x03age\"d\n" +
+	"\x03age\x18\x02 \x01(\x05R\x03age\"\x9e\x01\n" +
 	"\vPictureSoul\x12\x12\n" +
 	"\x04role\x18\x01 \x01(\tR\x04role\x12\x12\n" +
 	"\x04rank\x18\x02 \x01(\tR\x04rank\x12\x17\n" +
 	"\arank_no\x18\x03 \x01(\x05R\x06rankNo\x12\x14\n" +
-	"\x05ranks\x18\x04 \x01(\x05R\x05ranks\"\xb4\x01\n" +
+	"\x05ranks\x18\x04 \x01(\x05R\x05ranks\x12\x1b\n" +
+	"\trole_name\x18\x05 \x01(\tR\broleName\x12\x1b\n" +
+	"\trank_name\x18\x06 \x01(\tR\brankName\"\xb4\x01\n" +
 	"\n" +
 	"MortalView\x12\x12\n" +
 	"\x04year\x18\x01 \x01(\x05R\x04year\x12\x1c\n" +

@@ -185,8 +185,17 @@ func (s *Service) GetLife(ctx context.Context, msg *connect.Request[pb.GetLifeRe
 	if err != nil {
 		return nil, err
 	}
+	if sl.Stage() == engine.StageLife {
+		// A batch that ended in death may have reached Judgment without logging a choice.
+		var saved struct {
+			Stage engine.Stage `json:"stage"`
+		}
+		if json.Unmarshal(row.Snapshot, &saved) == nil && saved.Stage == engine.StageJudgment {
+			sl.Advance()
+		}
+	}
 	life := view(row, sl)
-	if r := life.Residence; r != nil {
+	if r := life.Residence; r != nil && sl.Stage() == engine.StageLife {
 		// A reopened feed starts at the replay position and needs that year's context.
 		year := life.Year
 		if life.GetInvestments().GetPending() != nil {
@@ -520,6 +529,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 	}
 	if sl.Stage() == engine.StageJudgment {
 		v.DeathLine = l.DeathLine()
+		v.Residence = residencePB(sl.Content(), l.Residence(), l.Year())
 	}
 	if id := sl.Arriving(); id != "" {
 		im := sl.Content().Afterlife.Imprint(id)
@@ -588,7 +598,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 	}
 	switch sl.Stage() { // the scenes between stages are answered with Choose; event cards come with the years
 	case engine.StageJudgment, engine.StageGate, engine.StagePotion, engine.StageImprint, engine.StageEnd, engine.StageKalpa:
-		v.Pending = decisionPB(sl.Pending())
+		v.Pending = decisionPB(sl.Pending(), sl.Content().Afterlife)
 	}
 	return v
 }
@@ -686,7 +696,7 @@ func yearPB(sl *engine.Soul, y engine.Year) *pb.Year {
 	out := &pb.Year{
 		Year: int32(y.Year), Age: int32(y.Age), Died: y.Died, DeathCause: y.DeathCause, Stats: statsPB(y.Stats),
 		Skills: skillsPB(y.Skills), Figures: figuresPB(y.Figures), Living: figuresPB(y.Living), OpenPursuits: y.Open,
-		RealmStats: skillsPB(y.Realm), RealmId: y.RealmID, Picture: picturePB(y.Picture),
+		RealmStats: skillsPB(y.Realm), RealmId: y.RealmID, Picture: picturePB(y.Picture, sl.Content().Afterlife),
 		Money: moneyPB(y.Money), AfterlifeMoney: y.AfterlifeMoney, AfterlifeSpending: spendingPB(y.AfterlifeSpending),
 		Residence: residencePB(sl.Content(), y.Residence, y.Year),
 	}
@@ -705,7 +715,7 @@ func yearPB(sl *engine.Soul, y engine.Year) *pb.Year {
 	if y.Investments != nil {
 		out.Investments = investmentsPB(*y.Investments, y.Money.NominalFactor)
 	}
-	out.Decision = decisionPB(y.Decision)
+	out.Decision = decisionPB(y.Decision, sl.Content().Afterlife)
 	return out
 }
 
@@ -746,7 +756,7 @@ func businessPB(b engine.BusinessHolding) *pb.BusinessHolding {
 }
 
 func investmentsPB(v engine.InvestmentView, factor float64) *pb.InvestmentView {
-	out := &pb.InvestmentView{Pending: decisionPB(v.Pending)}
+	out := &pb.InvestmentView{Pending: decisionPB(v.Pending, nil)}
 	for _, a := range v.Assets {
 		out.Assets = append(out.Assets, &pb.AssetHolding{Id: a.ID, Title: a.Title, Transport: a.Transport, Value: a.Value})
 	}
@@ -824,7 +834,7 @@ func moneyPB(m engine.Money) *pb.Money {
 	}
 }
 
-func picturePB(p *engine.Picture) *pb.Picture {
+func picturePB(p *engine.Picture, afterlife *content.Afterlife) *pb.Picture {
 	if p == nil {
 		return nil
 	}
@@ -837,15 +847,23 @@ func picturePB(p *engine.Picture) *pb.Picture {
 	}
 	if s := p.Soul; s != nil {
 		out.Soul = &pb.PictureSoul{Role: s.Role, Rank: s.Rank, RankNo: int32(s.RankNo), Ranks: int32(s.Ranks)}
+		if afterlife != nil && s.Role != "" {
+			if role := afterlife.Role(s.Role); role != nil {
+				out.Soul.RoleName = role.Name
+				if rank := role.Rank(s.Rank); rank != nil {
+					out.Soul.RankName = rank.Name
+				}
+			}
+		}
 	}
 	return out
 }
 
-func decisionPB(d *engine.Decision) *pb.Decision {
+func decisionPB(d *engine.Decision, afterlife *content.Afterlife) *pb.Decision {
 	if d == nil {
 		return nil
 	}
-	pd := &pb.Decision{EventId: d.EventID, Title: d.Title, Text: d.Text, Scene: d.Scene, Picture: picturePB(d.Picture)}
+	pd := &pb.Decision{EventId: d.EventID, Title: d.Title, Text: d.Text, Scene: d.Scene, Picture: picturePB(d.Picture, afterlife)}
 	if m := d.Mortal; m != nil {
 		pd.Mortal = &pb.MortalView{Year: int32(m.Year), Territory: m.Territory, TerritoryName: m.TerritoryName, PolityName: m.PolityName}
 		if m.Figure != nil {

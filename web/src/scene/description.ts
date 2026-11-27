@@ -29,5 +29,5 @@ export function sceneDescription(picture: ScenePicture, realmName: string | unde
       description: description ? `${line} ${description}` : line,
     };
   }
-  return { title, description: description || text.litStage };
+  return { title, description: description || text.untagged };
 }
