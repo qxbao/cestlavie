@@ -2,9 +2,9 @@
 SELECT * FROM souls WHERE token_hash = $1 AND NOT guest_retired;
 
 -- name: CreateLife :one
-INSERT INTO lives (soul_id, seed, birth_year, territory, content_version, first_life_name)
+INSERT INTO lives (soul_id, seed, birth_year, territory, content_version, first_life_name, choices)
 SELECT souls.id, sqlc.arg(seed)::bigint, sqlc.arg(birth_year)::integer, sqlc.arg(territory)::text,
-       sqlc.arg(content_version)::text, sqlc.arg(first_life_name)::text
+       sqlc.arg(content_version)::text, sqlc.arg(first_life_name)::text, sqlc.arg(choices)::text[]
 FROM souls
 WHERE souls.id = sqlc.arg(soul_id) AND merged_into IS NULL AND (NOT guest_retired OR sqlc.arg(oauth)::boolean)
 FOR SHARE
@@ -22,6 +22,12 @@ WHERE id = $1 AND status = $2 AND cardinality(choices) = sqlc.arg(action_count):
 UPDATE lives
 SET choices = array_append(choices, $2::text), snapshot = $4, updated_at = now()
 WHERE id = $1 AND cardinality(choices) = $3::int AND status = 'running';
+
+-- Append a batch and its Kin input together under one cursor check.
+-- name: AppendChoices :execrows
+UPDATE lives
+SET choices = choices || sqlc.arg(actions)::text[], snapshot = sqlc.arg(snapshot), updated_at = now()
+WHERE id = sqlc.arg(id) AND cardinality(choices) = sqlc.arg(action_count)::int AND status = 'running';
 
 -- name: ListSouls :many
 SELECT * FROM lives WHERE soul_id = $1 ORDER BY created_at, id;

@@ -2,18 +2,23 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~94% done** (by completed phase weights below).
+**Progress to MVP: ~98% done** (by completed phase weights below).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-27, after phase 8.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-28, after phase 9.
 
 **In flight**
-- Nothing; phase 8 is complete.
+- Nothing; phase 9 is complete.
 
 **Recently landed**
+- Phase 9 Playtest & balance pass, three child tickets:
+  - 9-1 Balance — `01M8EVDT11GGZEK3YVXSA8RQNW`: harsher bad outcomes on the three dark paths, so each one's worst 10% falls below its bright pair (asserted, ≥ 1 point); after-death fairness compares Role holders only and fails when any of the four Cosmologies (Norse included) has too few to judge; the Ten Courts ladder tops out from Afterlife year 60 to keep the Afterlife within 1.35× a Life's cards.
+  - 9-2 Pacing — `01M8EVDT7CXVDP4VVFEN9CR9SZ`: every Pursuit at 2–3 years per decision card and a 15–22 min 70-year Life at 1× (asserted, `balancesim` reports the estimate); four draft interlude cards space out the denser Pursuits; the simulation samples Family as a secondary Pursuit, so the zero Lineage axes were a sampling artefact; Revolutionary public outcomes give Renown; every variety bucket below 30%.
+  - 9-3 Bug bash — `01M8EVDTDT5ZS11P0ZAXZRX7EZ`: focus moves to the card, the Scene and the home heading; auto mode runs through death and Judgment into the Afterlife; the Kalpa scene has its own description; each history note is sent once (also on a reopened Life with a pending investment card); `make polish-check` and the vi-voice-polish skill cover `facts[].note.text` in `content/briefs/`; guest provisioning converges across tabs; a "no religion" birth falls back to folk religion and the Underworld in every Territory (design: Afterlife); Kin is recorded at birth and refreshed before every batch of years, so first Lives can meet familiar Souls and closed Souls stop counting; the currency probe fingerprints only GDP and Gini.
+  - Browser-checked at desktop and 375 px: focus after the first-run screen and on a skip to Judgment (key 1 chooses), auto mode into the Afterlife, a history note shown once.
 - Phase 8 UX & visual design, three child tickets:
   - 8-1 Controls — `01M8EB5ZR1QEM3JJN98K3BDYKP`: "Đến quyết định tiếp theo", auto mode (a card waits ~2 s as "Tự động chọn…", then a random option goes through the choice log; any key or tap leaves it; Spend & invest unused), light/dark theme per device that leaves the stage unchanged; a resent skip after a lost response returns the same Afterlife batch.
   - 8-2 Side panels — `01M8EB5ZZBSD7068MX9HAP33EC`: life map coloured by Happiness, birth-cohort survival curve from the engine mortality model, Territory–year facts with source ids, 356 draft Vietnamese history notes (83 sensitive) behind an off-by-default toggle; right column on desktop, closed bottom drawer at 375 px.
@@ -34,24 +39,20 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Browser checks cover a Life on desktop and 375 px (job offer card, Money panel, Spend & invest dialog, death line, Residence line), the End of the Three Worlds scene, the Abiding exit and a filled Chronicle. A migration in the browser (needs a Vietnamese or UK Life of the right years), Afterlife and crossing scenes, the Afterlife Money panel, and a Christian, Islamic or Norse Afterlife still need a browser check.
 
 **Waiting on the user**
-- Review of the phase 3d, 3e and 3f draft cards (occupations, career, investment, historical holding losses, migration): 13 approved so far, 77 still `draft` (43 in `content/investment.yml`, 14 in `career_ranks.yml`). Four former path promotion cards (civil_promotion, military_promotion, gang_boss, corrupt_patron) were reworded and set back to `draft`. The Irish emigration card is gated on `branch == "catholic"` as a stand-in for an Irish-born Life.
-- Review of the 356 phase 8-2 history notes in `content/briefs/` (all `draft`, 83 `sensitive`), through the dev review page.
+- Review of the remaining drafts through the dev review page: 232 history notes in `content/briefs/` and the four phase 9-2 interlude cards (`content/events/pursuit_interludes.yml`).
 - Vietnamese Territory names now change by era (`era_names` in `content/world/world.yml`): Kỳ names until the DRV (1945) in the North or the State of Vietnam (1949) in the South, then Nam/Trung Việt (1949–1955), Nam/Trung Phần (1956–1975) and the Bộ names (from 1945 in the North, 1976 in the South). Check the choice of the RVN-era names.
 - Before launch: register the Google and Discord OAuth apps with callbacks `/auth/google/callback` and `/auth/discord/callback` on `PUBLIC_ORIGIN`, and set `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` and `DISCORD_CLIENT_ID`/`DISCORD_CLIENT_SECRET` (ADR 0008).
 - Pending Bint knowledge candidates.
 
 **Next, in order**
-1. Phases 9 and 10 per the table below.
+1. Phase 10 Launch per the table below.
 
 **Known gaps**
-- Familiar Souls (5a review): the other Souls are recorded at Judgment, so a Soul's first Life never meets familiar Souls, while balancesim reports a rate as if it could; Dissolved/Abiding Souls still count as familiar and as lineages to be reborn into (decide whether a closed Soul's living lineage stays open); rebirth into one's own lineage reuses only the lineage's place and year, not its family.
-- 5b: a Life alive at the End that holds 3 Imprints now still sees the Kalpa scene after dropping one (fixed by hand after review). A child recorded as 'no religion' in the USA is judged into Limbo while the Chronicle shows 'Không tôn giáo': check the default Faith of a no-religion birth per Territory.
+- Rebirth into one's own lineage still reuses only its place and year. The new Life draws a fresh family.
+- Familiar Souls (9-3 review, low): a Rebirth Gate already open keeps the heir drawn when it opened, so a Soul whose lineage-holder Soul closes while it waits at the Gate can still choose that lineage; a Gate opened by a spend during Choose uses the Kin of the last batch (`server/internal/engine/soul.go` `lineageHeir`, `afterlife_money.go`).
 - Wall-time checks (`make check` budget, the balance run) swing with machine load; the balance run warns above 60 s and fails above 120 s.
 - `make check` takes about 33–36 s on an idle machine (budget 60 s) after the engine and `contentlint` tests went parallel (`t.Parallel()`; the frozen probes stay serial). The proof-path balance run in `make check-slow` takes ~105 s under parallel load (warns above 60 s, fails above 120 s); with the phase 9 pacing, variety and coverage checks the whole `tools/balancesim` slow package takes ~5 min, and `make check-slow` ~8 min.
-- Accounts (phase 7 review, accepted): if another tab signs out and back in between the two guest-provisioning attempts, the last attempt fails and the tab shows the guest state until it is focused again (`web/src/api.ts`, finding `01M8E4P57TTX94RGHX89KDA1QG.8`).
 - Saved Lives and content versions (found in review `01M8EAJMTDWSGGPCBZHVAK8DM4.1`): `GetLife`/`Advance` refuse a stored Life whose content version differs from the running content, so every content change (even a display-only one) strands saved Lives. Phase 10 needs a policy before launch (keep old bundles, migrate, or replay only behavior-changing versions).
-- History notes (phase 8-2 review, medium): `make polish-check` and the vi-voice-polish skill do not cover `content/briefs/`, so note wording can only be fixed by hand (`01M8EB5ZZBSD7068MX9HAP33EC.7`); `Advance` attaches every eligible note to each year and the client removes duplicates, so the payload repeats a period's notes every year (`server/internal/rpc/service.go` `residencePB`, `.8`).
-- Phase 8 keyboard and auto-mode rough edges (low): focus falls back to `<body>` when "Đến quyết định tiếp theo" disables itself as a card appears, and after the first-run screen is acknowledged, so a keyboard player must Tab to the card before keys 1–4 work; auto mode stops at the death summary and needs a click (which ends auto) to reach Judgment; the Kalpa scene after the worlds end during a Life gets only the generic "Màn rối bóng sáng đèn." description.
 - The team overview `cestlavie-tong-quan.html` (outside the repo) predates Afterlife Roles, the Kalpa, the review pipeline and the shadow-puppet style.
 
 ## MVP
@@ -81,7 +82,7 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 3f | Causes of death | Cause drawn from the Territory–era cause-of-death mix, shifted by Habits and Occupation; shown on the death line and read by Judgment | 2 | ✅ |
 | 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ✅ |
 | 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install; life map, birth-cohort survival curve, Territory–year facts panel, history-notes toggle (off by default); controls: to next decision, auto mode, light/dark theme | 4 | ✅ |
-| 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies, pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ⏳ |
+| 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies, pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ✅ |
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
 | | **Total** | | **131** | |
 

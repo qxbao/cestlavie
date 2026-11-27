@@ -62,7 +62,7 @@ function useStaging(picture: ScenePicture, turn: string | number | undefined, st
 /** A shadow-puppet stage: a lit screen with a painted backdrop, puppets planted on the rail in front of it, the
  *  gunungan on both sides and the audience below. Everything is looked up in the atlas by the names of the Picture;
  *  nothing here knows a Territory, a Realm or a Role. */
-export function SceneView({ picture, atlas = defaultAtlas, className, turn, still = false, realmName, endOfWorlds = false }: {
+export function SceneView({ picture, atlas = defaultAtlas, className, turn, still = false, realmName, worldScene }: {
   picture: ScenePicture;
   atlas?: Atlas;
   className?: string;
@@ -71,7 +71,7 @@ export function SceneView({ picture, atlas = defaultAtlas, className, turn, stil
   /** Fast play: no stage transitions. */
   still?: boolean;
   realmName?: string;
-  endOfWorlds?: boolean;
+  worldScene?: "end" | "kalpa";
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const reduce = useSyncExternalStore(subscribeToMotion, reducedMotion);
@@ -99,7 +99,7 @@ export function SceneView({ picture, atlas = defaultAtlas, className, turn, stil
   const cast = castOf(picture, atlas);
   const leaving = !staticStage && staging.out ? castOf(staging.out, atlas) : [];
   const phased = !staticStage;
-  const { title, description } = sceneDescription(picture, realmName, endOfWorlds);
+  const { title, description } = sceneDescription(picture, realmName, worldScene);
   const inPhase: Phase | undefined = phased ? "in" : undefined;
   const gun = st.gunungan;
 

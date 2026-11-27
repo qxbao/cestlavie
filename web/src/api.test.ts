@@ -60,6 +60,30 @@ test("a delayed signed-in lookup preserves the guest created after sign-out", as
   await expect(secondTab.startLife({})).resolves.toMatchObject({ life: { lifeId: "guest-life" } });
 });
 
+test("guest provisioning refreshes the session after both attempts are rejected", async () => {
+  const signedIn = { signedIn: true, providers: [], csrf: "latest-proof" };
+  let attempts = 0;
+  vi.stubGlobal("fetch", async (input: URL | string, options?: RequestInit) => {
+    const path = new URL(input).pathname.split("/").at(-1);
+    if (path === "session") {
+      return Response.json(attempts === 2 ? signedIn : { signedIn: false, providers: [] });
+    }
+    if (path === "CreateGuestSoul") {
+      attempts++;
+      return Response.json({ code: "permission_denied" }, { status: 403 });
+    }
+    expect(path).toBe("StartLife");
+    expect(new Headers(options?.headers).get("X-CSRF-Token")).toBe(signedIn.csrf);
+    return Response.json({ life: { lifeId: "signed-in-life" } });
+  });
+
+  const onSession = vi.fn();
+  const api = createApi(origin, onSession);
+  await expect(api.startLife({})).resolves.toMatchObject({ life: { lifeId: "signed-in-life" } });
+  expect(attempts).toBe(2);
+  expect(onSession).toHaveBeenLastCalledWith(signedIn, true);
+});
+
 test("a rejected write refreshes the session even with an older lookup in flight", async () => {
   localStorage.setItem(tokenKey, "old-guest");
   const guest = { signedIn: false, providers: [] };

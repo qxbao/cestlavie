@@ -1,5 +1,11 @@
 package engine
 
+import (
+	"slices"
+
+	"cestlavie/server/content"
+)
+
 // Residence is where a Life lives in the mortal world.
 type Residence struct {
 	Territory     string `json:"territory"`
@@ -15,6 +21,38 @@ type residenceDeparture struct {
 // Residence reports the Life's current Territory and whether it lives in town or country.
 func (l *Life) Residence() Residence {
 	return Residence{Territory: l.terr.ID, TerritoryName: l.terr.NameAt(l.year), Kind: l.residenceKind}
+}
+
+// NewHistoryNotes reports the notes first eligible at this Residence and year in the Life's feed.
+// Brief periods are inclusive, so a currently eligible note is old if it also covered the last
+// earlier year in which the Life occupied this Territory.
+func (l *Life) NewHistoryNotes(r Residence, year int) []content.HistoryNote {
+	notes := l.c.HistoryNotes(r.Territory, year)
+	if len(notes) == 0 {
+		return nil
+	}
+	start, last := l.birthYear, l.birthYear-1
+	for _, departure := range l.departures {
+		end := min(departure.year, year-1)
+		if departure.territory == r.Territory && end >= start {
+			last = end
+		}
+		start = departure.year
+	}
+	if l.terr.ID == r.Territory && year > start {
+		last = year - 1
+	}
+	if last < l.birthYear {
+		return notes
+	}
+	previous := l.c.HistoryNotes(r.Territory, last)
+	var fresh []content.HistoryNote
+	for _, note := range notes {
+		if !slices.ContainsFunc(previous, func(old content.HistoryNote) bool { return old.ID == note.ID }) {
+			fresh = append(fresh, note)
+		}
+	}
+	return fresh
 }
 
 func residenceKind(seed uint64, year int, urbanShare float64) string {

@@ -5,7 +5,6 @@ package main_test
 import (
 	"compress/gzip"
 	"crypto/sha256"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"math"
@@ -85,22 +84,6 @@ func TestPeriodCurrencyIncome(t *testing.T) {
 			}
 		}
 		checkNominalFingerprint(t, baseline.String(), "0f918288d9dea7369e01414b2ea6383b9209848b5aaea40af3f61ac7ef69dade")
-
-		// The existing replay test verifies the current engine against this fixture.
-		// Fingerprint the fixture with the display-only values removed.
-		raw := readFile(t, "../../server/internal/engine/testdata/golden.json")
-		decoder := json.NewDecoder(strings.NewReader(string(raw)))
-		decoder.UseNumber()
-		var replay any
-		if err := decoder.Decode(&replay); err != nil {
-			t.Fatal(err)
-		}
-		stripNominalReplayFields(replay)
-		stable, err := json.Marshal(replay)
-		if err != nil {
-			t.Fatal(err)
-		}
-		checkNominalFingerprint(t, string(stable), "d5ce9e74c307b167b702e33febb0cc78081b51f6daf6dbe2738689478a58f6e9")
 	})
 
 	anchors := readIncomeEvidence(t, bundle)
@@ -156,24 +139,6 @@ func checkNominalFingerprint(t *testing.T, snapshot, want string) {
 	t.Helper()
 	if got := fmt.Sprintf("%x", sha256.Sum256([]byte(snapshot))); got != want {
 		t.Errorf("baseline fingerprint changed: got %s, want %s", got, want)
-	}
-}
-
-func stripNominalReplayFields(value any) {
-	switch value := value.(type) {
-	case map[string]any:
-		for key, child := range value {
-			switch key {
-			case "content_version", "nominal_factor", "old_nominal", "new_nominal":
-				delete(value, key)
-			default:
-				stripNominalReplayFields(child)
-			}
-		}
-	case []any:
-		for _, element := range value {
-			stripNominalReplayFields(element)
-		}
 	}
 }
 

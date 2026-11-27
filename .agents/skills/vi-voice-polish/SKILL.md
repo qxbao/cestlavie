@@ -21,14 +21,16 @@ Only the **string value** of player-facing keys in these files:
   - keys: `title`, `name`, `text`, `label`, `why`, and any key ending in `_text`, `_title`,
     `_continue`, `_stay` (e.g. `cost_text`, `figure_text`, `gate_title`), plus `prefix`, `luck`,
     `death`, `betrayal`, `child`, `meet`, `dissolution`
+- `content/briefs/<territory>/<period>.yml`: only `facts[].note.text`, the Vietnamese History Note a
+  player can turn on. The English `fact`, `sources` and every other key stay as they are.
 - `web/src/i18n.ts`: string values only, **except** the sections `stats`, `skills`, `risk`, `legacy`,
   `roles` — those are fixed display names that must match `docs/game-design.md`.
 
 Everything else is off limits, because code and tests read it: ids, `when`/odds expressions, `effects`,
 `weight`, `bad`, `deeds`, `then`, `status`, `sensitive`, `brief`, `scene`, YAML anchors (`&name`) and
 aliases (`*name`), comments, key order, file layout. Do not add, remove, split or merge cards, choices
-or outcomes. Never touch `content/world/`, `content/schema/`, `content/briefs/`, or `content/reviews/` (except the
-ledger, which only `polishcheck -record` writes).
+or outcomes. Never touch `content/world/`, `content/schema/`, the rest of `content/briefs/`, or
+`content/reviews/` (except the ledger, which only `polishcheck -record` writes).
 
 Cards of any review status may be polished (draft, checked, reviewed). Leave the `status` line alone:
 the guardrail lists every changed reviewed or sensitive card for a human to glance at.

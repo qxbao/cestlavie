@@ -31,7 +31,7 @@ func (s *Service) kinOf(ctx context.Context, self store.Life) ([]engine.Kin, err
 	}
 	var kin []engine.Kin
 	for _, r := range rows {
-		if r.ID == self.ID {
+		if r.ID == self.ID || r.Status != statusRunning {
 			continue
 		}
 		var snap snapshotLineage
@@ -44,6 +44,30 @@ func (s *Service) kinOf(ctx context.Context, self store.Life) ([]engine.Kin, err
 		kin = append(kin, k)
 	}
 	return kin, nil
+}
+
+// prepareKinForAdvance keeps the inputs for this batch stable if it is replayed.
+func (s *Service) prepareKinForAdvance(ctx context.Context, row store.Life, sl *engine.Soul) ([]string, error) {
+	kin := sl.Kin()
+	if len(kin) == 0 || (sl.Stage() != engine.StageLife && sl.Stage() != engine.StageAfterlife) {
+		return nil, nil
+	}
+	open, err := s.kinOf(ctx, row)
+	if err != nil {
+		return nil, connect.NewError(connect.CodeInternal, err)
+	}
+	ids := make(map[string]bool, len(open))
+	for _, k := range open {
+		ids[k.Soul] = true
+	}
+	active := kin[:0]
+	for _, k := range kin {
+		if ids[k.Soul] {
+			active = append(active, k)
+		}
+	}
+	sl.UpdateKin(active)
+	return []string{engine.KinUpdateAction(active)}, nil
 }
 
 // closeIfEnded files a Soul that Dissolved or Abided into the Chronicle: its status and the record of every
@@ -131,6 +155,18 @@ func (s *Service) chronicleLife(rec engine.LifeRecord) *pb.ChronicleLife {
 	}
 	if r := s.c.Afterlife.Realm(rec.Realm); r != nil {
 		l.RealmName = r.Name
+		if rec.Faith == "none" {
+			// Older Chronicles kept the Life's affiliation. Its stored first Realm reflects the
+			// Judgment actually played, including the previous defaults for Christian and Hindu births.
+			switch {
+			case r.Cosmology == "christianity":
+				l.Faith = "christian"
+			case rec.Territory == "india":
+				l.Faith = "hindu"
+			default:
+				l.Faith = "folk"
+			}
+		}
 	}
 	l.Scenarios = scenarioNames(s.c, rec.Scenarios)
 	for _, d := range rec.AfterlifeDeeds {

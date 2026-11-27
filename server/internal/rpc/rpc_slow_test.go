@@ -90,6 +90,75 @@ func startServerWithContent(t testing.TB, b *content.Bundle) (client cestlaviev1
 	return client, func(s string) { token = s }, func() { srv.Close(); pool.Close() }
 }
 
+// Advance sends each history note once per Life, across batches and a retried batch.
+func TestAdvanceHistoryNotes(t *testing.T) {
+	ctx := context.Background()
+	client, setToken, stop := startServer(t)
+	defer stop()
+	guest, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	setToken(guest.Msg.Token)
+
+	const noteID = "history-uk-1900-1945-01"
+	for attempt := 0; attempt < 5; attempt++ {
+		start, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1901, Territory: "uk"}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		life := start.Msg.Life
+		count := 0
+		years := 0
+		batches := 0
+		cursor := life.DecisionNo
+		req := &pb.AdvanceRequest{LifeId: life.LifeId, DecisionNo: &cursor}
+		for batchNo := 0; batchNo < 3; batchNo++ {
+			batch, err := client.Advance(ctx, connect.NewRequest(req))
+			if err != nil {
+				t.Fatal(err)
+			}
+			life = batch.Msg.Life
+			if batchNo == 0 {
+				retry, err := client.Advance(ctx, connect.NewRequest(req))
+				if err != nil || !proto.Equal(batch.Msg, retry.Msg) {
+					t.Fatalf("retry did not reproduce the first batch: %v", err)
+				}
+			}
+			if len(life.Residence.GetHistoryNotes()) != 0 {
+				t.Fatal("Advance snapshot repeated notes outside the year feed")
+			}
+			for _, year := range batch.Msg.Years {
+				for _, note := range year.Residence.GetHistoryNotes() {
+					if note.Id == noteID {
+						count++
+					}
+				}
+			}
+			years += len(batch.Msg.Years)
+			batches++
+			card := lastDecision(batch.Msg)
+			if life.Stage != "life" || len(card.GetChoices()) == 0 {
+				break
+			}
+			chosen, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+				LifeId: life.LifeId, DecisionNo: life.DecisionNo, ChoiceId: card.Choices[0].Id,
+			}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			cursor = chosen.Msg.Life.DecisionNo
+		}
+		if count != 1 {
+			t.Fatalf("note %s appeared %d times in %d years", noteID, count, years)
+		}
+		if batches > 1 {
+			return
+		}
+	}
+	t.Fatal("could not exercise a multi-batch Life")
+}
+
 // Guest Soul → Life → advance to a decision card → choose; after a server restart
 // the Life is rebuilt identically and can be played on to death.
 func TestLifeSurvivesServerRestart(t *testing.T) {
@@ -204,7 +273,7 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if choice.Msg.Life.DecisionNo != 1 || len(choice.Msg.Outcome) == 0 {
+	if choice.Msg.Life.DecisionNo != adv.Msg.Life.DecisionNo+1 || len(choice.Msg.Outcome) == 0 {
 		t.Fatalf("choice was not recorded: %+v", choice.Msg)
 	}
 	checkpoint, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: lifeID}))
@@ -216,7 +285,7 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	}
 	// Choosing again with the old decision_no must be rejected (duplicate-write guard).
 	if _, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
-		LifeId: lifeID, DecisionNo: 0, ChoiceId: dec.Choices[0].Id,
+		LifeId: lifeID, DecisionNo: adv.Msg.Life.DecisionNo, ChoiceId: dec.Choices[0].Id,
 	})); connect.CodeOf(err) != connect.CodeFailedPrecondition {
 		t.Fatalf("stale decision_no must be rejected, got: %v", err)
 	}
@@ -224,17 +293,17 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	// logged next to the choices and survives the restart below.
 	cardYear := adv.Msg.Years[len(adv.Msg.Years)-1].Year
 	if _, err := client.SetPursuit(ctx, connect.NewRequest(&pb.SetPursuitRequest{
-		LifeId: lifeID, DecisionNo: 1, AtYear: cardYear, Main: "no_such_pursuit",
+		LifeId: lifeID, DecisionNo: choice.Msg.Life.DecisionNo, AtYear: cardYear, Main: "no_such_pursuit",
 	})); connect.CodeOf(err) != connect.CodeInvalidArgument {
 		t.Fatalf("an unavailable Pursuit must be rejected, got: %v", err)
 	}
 	sp, err := client.SetPursuit(ctx, connect.NewRequest(&pb.SetPursuitRequest{
-		LifeId: lifeID, DecisionNo: 1, AtYear: cardYear, Main: "study", Secondary: "daily",
+		LifeId: lifeID, DecisionNo: choice.Msg.Life.DecisionNo, AtYear: cardYear, Main: "study", Secondary: "daily",
 	}))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if v := sp.Msg.Life; v.DecisionNo != 2 || v.PursuitMain != "study" || v.PursuitSecondary != "daily" || len(v.Figures) == 0 {
+	if v := sp.Msg.Life; v.DecisionNo <= choice.Msg.Life.DecisionNo || v.PursuitMain != "study" || v.PursuitSecondary != "daily" || len(v.Figures) == 0 {
 		t.Fatalf("Pursuit change was not recorded: %+v", v)
 	}
 	before, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: lifeID}))

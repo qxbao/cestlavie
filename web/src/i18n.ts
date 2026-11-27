@@ -19,6 +19,8 @@ export const vi = {
     crossing: "Cảnh dương gian",
     endOfWorlds: "Diệt vong tam giới",
     collapse: "Màn rối bóng kể cảnh ba cõi cùng sụp đổ.",
+    kalpa: "Đại kiếp",
+    kalpaCrossing: "Ba cõi vừa tàn. Trên màn rối bóng, một thế giới mới dần hiện ra.",
     litStage: "Màn rối bóng sáng đèn.",
     settings: {
       village: "làng quê", city: "thành phố", stilt_house: "nhà sàn",

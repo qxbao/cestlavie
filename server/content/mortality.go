@@ -34,7 +34,10 @@ type Mortality struct {
 func NewMortality(u5, adult, old float64) Mortality {
 	m := Mortality{U5: u5, Adult: adult, Old: old}
 	m.q0 = 1 - math.Pow(1-u5, infantExponent)
-	m.q14 = 1 - math.Pow((1-u5)/(1-m.q0), 0.25)
+	m.q14 = 1 // u5 = 1 leaves no infant survivors to condition on (0/0)
+	if u5 < 1 {
+		m.q14 = 1 - math.Pow((1-u5)/(1-m.q0), 0.25)
+	}
 	m.h15 = -math.Log(1-adult) * adultSlope / math.Expm1(45*adultSlope)
 	m.q514 = math.Max(0.25*m.q14, 1-math.Exp(-0.8*m.h15))
 	m.h60 = old * m.h15 * math.Exp(45*adultSlope)

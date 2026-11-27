@@ -9,11 +9,20 @@ export function WelcomeGate({ children }: { children: (openWelcome: () => void) 
   const [reopened, setReopened] = useState(false);
   const showing = !acknowledged || reopened;
   const heading = useRef<HTMLHeadingElement>(null);
+  const home = useRef<HTMLDivElement>(null);
+  const returningHome = useRef(false);
   useEffect(() => {
-    if (showing) heading.current?.focus();
+    if (showing) {
+      heading.current?.focus();
+    } else if (returningHome.current) {
+      returningHome.current = false;
+      home.current?.querySelector<HTMLElement>("main h1")?.focus();
+    }
   }, [showing]);
 
-  if (!showing) return children(() => setReopened(true));
+  if (!showing) {
+    return <div className="contents" ref={home}>{children(() => setReopened(true))}</div>;
+  }
 
   return (
     <main className="mx-auto w-full max-w-xl space-y-4 px-4 py-6 sm:px-8">
@@ -26,6 +35,7 @@ export function WelcomeGate({ children }: { children: (openWelcome: () => void) 
         type="button"
         className="rounded bg-amber-500 px-4 py-2 font-medium text-stone-900"
         onClick={() => {
+          returningHome.current = true;
           if (!acknowledged) {
             markDeviceSeen(welcomeKey);
             setAcknowledged(true);

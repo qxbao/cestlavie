@@ -7,7 +7,7 @@ function describeTag(tags: Readonly<Record<string, string>>, id?: string): strin
   return id && Object.hasOwn(tags, id) ? tags[id] : undefined;
 }
 
-export function sceneDescription(picture: ScenePicture, realmName: string | undefined, endOfWorlds: boolean) {
+export function sceneDescription(picture: ScenePicture, realmName: string | undefined, worldScene?: "end" | "kalpa") {
   const text = vi.scene;
   const title = picture.kind === "afterlife" ? text.afterlife : picture.kind === "crossing" ? text.crossing : text.life;
   const setting = realmName || describeTag(text.settings, picture.setting);
@@ -22,8 +22,12 @@ export function sceneDescription(picture: ScenePicture, realmName: string | unde
   const details = [setting, ...atmosphere, ...props, ...events, picture.ghostly ? text.ghostly : undefined]
     .filter((part): part is string => !!part);
   const description = details.length ? `${list.format(details)}.` : "";
-  if (endOfWorlds) {
-    return { title: text.endOfWorlds, description: description ? `${text.collapse} ${description}` : text.collapse };
+  if (worldScene) {
+    const line = worldScene === "kalpa" ? text.kalpaCrossing : text.collapse;
+    return {
+      title: worldScene === "kalpa" ? text.kalpa : text.endOfWorlds,
+      description: description ? `${line} ${description}` : line,
+    };
   }
   return { title, description: description || text.litStage };
 }

@@ -139,20 +139,22 @@ export function createApi(baseUrl = "/", onSession?: (session: AccountSession, i
     if (current.signedIn || storedToken()) return current;
     pendingGuest ??= (async () => {
       const request = { deviceToken: newDeviceToken() };
-      let guest;
-      try {
-        guest = await client.createGuestSoul(request);
-      } catch (error) {
-        if (!isAuthRejection(ConnectError.from(error).code)) throw error;
-        // Another tab may have signed in after we checked the session.
-        const refreshed = await refreshSession();
-        if (refreshed.signedIn || storedToken()) return;
-        guest = await client.createGuestSoul(request);
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const guest = await client.createGuestSoul(request);
+          if (account?.signedIn || storedToken()) return;
+          localStorage.setItem(TOKEN_KEY, guest.token);
+          // Provisioning is the first use of a guest identity.
+          identity = guest.token;
+          return;
+        } catch (error) {
+          if (!isAuthRejection(ConnectError.from(error).code)) throw error;
+          // Another tab can change the session before either attempt.
+          const refreshed = await refreshSession();
+          if (refreshed.signedIn || storedToken()) return;
+          if (attempt === 1) throw error;
+        }
       }
-      if (account?.signedIn || storedToken()) return;
-      localStorage.setItem(TOKEN_KEY, guest.token);
-      // Provisioning is the first use of a guest identity.
-      identity = guest.token;
     })().finally(() => {
       pendingGuest = undefined;
     });

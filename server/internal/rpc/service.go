@@ -23,6 +23,7 @@ import (
 	"cestlavie/server/gen/cestlavie/v1/cestlaviev1connect"
 	"cestlavie/server/internal/engine"
 	"cestlavie/server/internal/store"
+	"cestlavie/server/internal/store/sqlcgen"
 )
 
 type ctxKey struct{}
@@ -146,18 +147,28 @@ func (s *Service) StartLife(ctx context.Context, msg *connect.Request[pb.StartLi
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
 	seed := int64(binary.BigEndian.Uint64(raw[:]) >> 1) // 63 bits, non-negative
-	return s.startLife(ctx, seed, engine.Birth{Year: int(req.BirthYear), Territory: req.Territory, Name: strings.TrimSpace(req.Name)})
+	kin, err := s.kinOf(ctx, store.Life{})
+	if err != nil {
+		return nil, connect.NewError(connect.CodeInternal, err)
+	}
+	return s.startLife(ctx, seed, engine.Birth{Year: int(req.BirthYear), Territory: req.Territory, Name: strings.TrimSpace(req.Name)}, kin...)
 }
 
-func (s *Service) startLife(ctx context.Context, seed int64, birth engine.Birth) (*connect.Response[pb.StartLifeResponse], error) {
+func (s *Service) startLife(ctx context.Context, seed int64, birth engine.Birth, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
 	sl, err := engine.StartSoul(s.c, uint64(seed), birth)
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
 	}
 	o := sl.Life().Origin()
 	account := accountOf(ctx)
+	choices := []string{}
+	if len(kin) > 0 {
+		sl.SetKin(kin)
+		choices = append(choices, engine.BirthKinAction(kin))
+	}
 	row, err := s.q.CreateLife(ctx, store.CreateLifeParams{
 		SoulID: account.id, Oauth: account.oauth, Seed: seed, BirthYear: int32(o.Year), Territory: o.Territory, ContentVersion: s.c.Version, FirstLifeName: birth.Name,
+		Choices: choices,
 	})
 	if errors.Is(err, pgx.ErrNoRows) {
 		return nil, connect.NewError(connect.CodeUnauthenticated, errors.New("inactive account"))
@@ -174,7 +185,16 @@ func (s *Service) GetLife(ctx context.Context, msg *connect.Request[pb.GetLifeRe
 	if err != nil {
 		return nil, err
 	}
-	return connect.NewResponse(&pb.GetLifeResponse{Life: view(row, sl)}), nil
+	life := view(row, sl)
+	if r := life.Residence; r != nil {
+		// A reopened feed starts at the replay position and needs that year's context.
+		year := life.Year
+		if life.GetInvestments().GetPending() != nil {
+			year = life.GetMoney().GetYear()
+		}
+		addHistoryNotes(r, sl.Content().HistoryNotes(r.Territory, int(year)))
+	}
+	return connect.NewResponse(&pb.GetLifeResponse{Life: life}), nil
 }
 
 // Advance plays the Soul on to the next decision: an event card, the end of a Life, the Rebirth Gate or
@@ -188,51 +208,65 @@ func (s *Service) Advance(ctx context.Context, msg *connect.Request[pb.AdvanceRe
 	}
 	replayRow := row
 	recoverBatch := false
+	choiceCount := len(row.Choices)
 	if req.DecisionNo != nil {
 		cursor := int(req.GetDecisionNo())
-		if cursor != len(row.Choices) {
-			if cursor < 0 || cursor != len(row.Choices)-1 || row.Choices[cursor] != engine.AdvanceAction {
+		if cursor != choiceCount {
+			if cursor < 0 || cursor > choiceCount || !isAdvanceBatch(row.Choices[cursor:]) {
 				return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("stale decision_no"))
 			}
-			// The last batch committed, but its response may have been lost. Replay from
-			// before that action and return the same years with the committed cursor.
+			// Reproduce a committed batch with its recorded Kin and original cursor.
 			recoverBatch = true
-			replayRow.Choices = row.Choices[:cursor]
+			if row.Choices[choiceCount-1] == engine.AdvanceAction {
+				replayRow.Choices = row.Choices[:choiceCount-1]
+			}
 		}
 	}
 	sl, err := s.replay(replayRow, "")
 	if err != nil {
 		return nil, err
 	}
-	years := sl.AdvanceWithSpending()
-	switch {
-	case recoverBatch:
-		// The cursor and snapshot already reflect this Advance.
-	case sl.Stage() == engine.StageAfterlife && sl.Pending() == nil && len(years) > 0:
-		// The stretch hit its cap without a decision: log it so the next Advance continues after it.
-		n, err := s.q.AppendChoice(ctx, store.AppendChoiceParams{
-			ID: row.ID, Column2: engine.AdvanceAction, Column3: int32(len(row.Choices)), Snapshot: snapshot(sl),
-		})
+	var actions []string
+	if !recoverBatch && (choiceCount == 0 || !engine.IsKinUpdate(row.Choices[choiceCount-1])) {
+		actions, err = s.prepareKinForAdvance(ctx, row, sl)
 		if err != nil {
+			return nil, err
+		}
+	}
+	years := sl.AdvanceWithSpending()
+	if !recoverBatch {
+		if len(years) == 0 {
+			actions = nil
+		} else if sl.Stage() == engine.StageAfterlife && sl.Pending() == nil {
+			// The stretch hit its cap without a decision. Log it so the next Advance continues.
+			actions = append(actions, engine.AdvanceAction)
+		}
+		if len(actions) > 0 {
+			if err := s.appendChoices(ctx, &row, sl, actions); err != nil {
+				return nil, err
+			}
+		} else if err := s.saveProgress(ctx, row, sl); err != nil {
 			return nil, connect.NewError(connect.CodeInternal, err)
 		}
-		if n == 0 {
-			return nil, connect.NewError(connect.CodeAborted, errors.New("concurrent advance"))
-		}
-		row.Choices = append(row.Choices, engine.AdvanceAction)
-	default:
-		if err := s.saveProgress(ctx, row, sl); err != nil {
-			return nil, connect.NewError(connect.CodeInternal, err)
-		}
-		if err := s.closeIfEnded(ctx, &row, sl); err != nil { // Abiding ends the Soul into the Chronicle
-			return nil, connect.NewError(connect.CodeInternal, err)
-		}
+	}
+	if err := s.closeIfEnded(ctx, &row, sl); err != nil {
+		return nil, connect.NewError(connect.CodeInternal, err)
 	}
 	out := &pb.AdvanceResponse{Life: view(row, sl)}
 	for _, y := range years {
-		out.Years = append(out.Years, yearPB(sl.Content(), y))
+		out.Years = append(out.Years, yearPB(sl, y))
 	}
 	return connect.NewResponse(out), nil
+}
+
+func isAdvanceBatch(actions []string) bool {
+	if len(actions) > 0 && engine.IsKinUpdate(actions[0]) {
+		actions = actions[1:]
+		if len(actions) == 0 {
+			return true
+		}
+	}
+	return len(actions) == 1 && actions[0] == engine.AdvanceAction
 }
 
 // Choose answers the pending decision: an event card, the Judgment scene, a Rebirth Gate option (or
@@ -253,41 +287,32 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 	if err != nil {
 		return nil, err
 	}
+	var actions []string
 	if sl.Stage() == engine.StageJudgment && req.ChoiceId == engine.ChoiceContinue {
 		// The Soul is about to meet its own other Souls: record what it may know of them.
 		kin, err := s.kinOf(ctx, row)
 		if err != nil {
 			return nil, connect.NewError(connect.CodeInternal, err)
 		}
-		act := engine.KinAction(kin)
-		n, err := s.q.AppendChoice(ctx, store.AppendChoiceParams{ID: row.ID, Column2: act, Column3: int32(len(row.Choices)), Snapshot: snapshot(sl)})
-		if err != nil {
-			return nil, connect.NewError(connect.CodeInternal, err)
-		}
-		if n == 0 {
-			return nil, connect.NewError(connect.CodeAborted, errors.New("duplicate choice or the Soul changed"))
-		}
-		row.Choices = append(row.Choices, act)
+		actions = append(actions, engine.KinAction(kin))
 		sl.SetKin(kin)
 	}
+	residenceBefore := sl.Life().Residence().Territory
 	entries, err := sl.Choose(req.ChoiceId)
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
 	}
-	n, err := s.q.AppendChoice(ctx, store.AppendChoiceParams{
-		ID: row.ID, Column2: req.ChoiceId, Column3: int32(len(row.Choices)), Snapshot: snapshot(sl),
-	})
-	if err != nil {
-		return nil, connect.NewError(connect.CodeInternal, err)
+	if err := s.appendChoices(ctx, &row, sl, append(actions, req.ChoiceId)); err != nil {
+		return nil, err
 	}
-	if n == 0 {
-		return nil, connect.NewError(connect.CodeAborted, errors.New("duplicate choice or the Soul changed"))
-	}
-	row.Choices = append(row.Choices, req.ChoiceId)
 	if err := s.closeIfEnded(ctx, &row, sl); err != nil { // Dissolution ends the Soul into the Chronicle
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
 	out := &pb.ChooseResponse{Life: view(row, sl)}
+	if r := out.Life.Residence; r != nil && r.Territory != residenceBefore {
+		l := sl.Life()
+		addHistoryNotes(r, l.NewHistoryNotes(l.Residence(), l.Money().Year))
+	}
 	for _, e := range entries {
 		out.Outcome = append(out.Outcome, entryPB(e))
 	}
@@ -313,26 +338,20 @@ func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPur
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
 	}
 	action := engine.PursuitAction(int(req.AtYear), req.Main, req.Secondary)
-	n, err := s.q.AppendChoice(ctx, store.AppendChoiceParams{
-		ID: row.ID, Column2: action, Column3: int32(len(row.Choices)), Snapshot: snapshot(sl),
-	})
+	kinActions, err := s.prepareKinForAdvance(ctx, row, sl)
 	if err != nil {
-		return nil, connect.NewError(connect.CodeInternal, err)
+		return nil, err
 	}
-	if n == 0 {
-		return nil, connect.NewError(connect.CodeAborted, errors.New("duplicate action or the Soul changed"))
-	}
-	row.Choices = append(row.Choices, action)
 	years := sl.AdvanceWithSpending()
-	if err := s.saveProgress(ctx, row, sl); err != nil {
-		return nil, connect.NewError(connect.CodeInternal, err)
+	if err := s.appendChoices(ctx, &row, sl, append([]string{action}, kinActions...)); err != nil {
+		return nil, err
 	}
 	if err := s.closeIfEnded(ctx, &row, sl); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
 	out := &pb.SetPursuitResponse{Life: view(row, sl)}
 	for _, y := range years {
-		out.Years = append(out.Years, yearPB(sl.Content(), y))
+		out.Years = append(out.Years, yearPB(sl, y))
 	}
 	return connect.NewResponse(out), nil
 }
@@ -360,23 +379,17 @@ func (s *Service) ActOnWork(ctx context.Context, msg *connect.Request[pb.ActOnWo
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
 	}
-	n, err := s.q.AppendChoice(ctx, store.AppendChoiceParams{
-		ID: row.ID, Column2: action, Column3: int32(len(row.Choices)), Snapshot: snapshot(sl),
-	})
+	kinActions, err := s.prepareKinForAdvance(ctx, row, sl)
 	if err != nil {
-		return nil, connect.NewError(connect.CodeInternal, err)
+		return nil, err
 	}
-	if n == 0 {
-		return nil, connect.NewError(connect.CodeAborted, errors.New("duplicate action or the Soul changed"))
-	}
-	row.Choices = append(row.Choices, action)
 	years := sl.AdvanceWithSpending()
-	if err := s.saveProgress(ctx, row, sl); err != nil {
-		return nil, connect.NewError(connect.CodeInternal, err)
+	if err := s.appendChoices(ctx, &row, sl, append([]string{action}, kinActions...)); err != nil {
+		return nil, err
 	}
 	out := &pb.ActOnWorkResponse{Life: view(row, sl)}
 	for _, y := range years {
-		out.Years = append(out.Years, yearPB(sl.Content(), y))
+		out.Years = append(out.Years, yearPB(sl, y))
 	}
 	for _, e := range entries {
 		out.Outcome = append(out.Outcome, entryPB(e))
@@ -434,6 +447,29 @@ func (s *Service) saveProgress(ctx context.Context, row store.Life, sl *engine.S
 	return s.q.SaveProgress(ctx, store.SaveProgressParams{
 		ID: row.ID, Status: row.Status, Snapshot: snapshot(sl), ActionCount: int32(len(row.Choices)),
 	})
+}
+
+func (s *Service) appendChoices(ctx context.Context, row *store.Life, sl *engine.Soul, actions []string) error {
+	cursor, state := int32(len(row.Choices)), snapshot(sl)
+	var n int64
+	var err error
+	if len(actions) == 1 {
+		n, err = s.q.AppendChoice(ctx, store.AppendChoiceParams{
+			ID: row.ID, Column2: actions[0], Column3: cursor, Snapshot: state,
+		})
+	} else {
+		n, err = s.q.AppendChoices(ctx, sqlcgen.AppendChoicesParams{
+			ID: row.ID, Actions: actions, ActionCount: cursor, Snapshot: state,
+		})
+	}
+	if err != nil {
+		return connect.NewError(connect.CodeInternal, err)
+	}
+	if n == 0 {
+		return connect.NewError(connect.CodeAborted, errors.New("duplicate action or the Soul changed"))
+	}
+	row.Choices = append(row.Choices, actions...)
+	return nil
 }
 
 func snapshot(sl *engine.Soul) []byte {
@@ -646,13 +682,16 @@ func nominalConversionPB(q engine.NominalConversion) *pb.NominalConversion {
 	return out
 }
 
-func yearPB(c *content.Bundle, y engine.Year) *pb.Year {
+func yearPB(sl *engine.Soul, y engine.Year) *pb.Year {
 	out := &pb.Year{
 		Year: int32(y.Year), Age: int32(y.Age), Died: y.Died, DeathCause: y.DeathCause, Stats: statsPB(y.Stats),
 		Skills: skillsPB(y.Skills), Figures: figuresPB(y.Figures), Living: figuresPB(y.Living), OpenPursuits: y.Open,
 		RealmStats: skillsPB(y.Realm), RealmId: y.RealmID, Picture: picturePB(y.Picture),
 		Money: moneyPB(y.Money), AfterlifeMoney: y.AfterlifeMoney, AfterlifeSpending: spendingPB(y.AfterlifeSpending),
-		Residence: residencePB(c, y.Residence, y.Year),
+		Residence: residencePB(sl.Content(), y.Residence, y.Year),
+	}
+	if out.Residence != nil {
+		addHistoryNotes(out.Residence, sl.Life().NewHistoryNotes(y.Residence, y.Year))
 	}
 	if income := y.AfterlifeIncome; income != (engine.AfterlifeIncome{}) {
 		out.AfterlifeIncome = &pb.AfterlifeIncome{Offerings: income.Offerings, Role: income.Role, Pursuit: income.Pursuit}
@@ -693,11 +732,13 @@ func residencePB(c *content.Bundle, r engine.Residence, year int) *pb.Residence 
 			facts.FaithShares = append(facts.FaithShares, &pb.FaithShare{Faith: content.FaithIDs[i], Share: share})
 		}
 	}
-	residence := &pb.Residence{Territory: r.Territory, TerritoryName: territory.NameAt(year), Kind: r.Kind, Facts: facts}
-	for _, note := range c.HistoryNotes(r.Territory, year) {
+	return &pb.Residence{Territory: r.Territory, TerritoryName: territory.NameAt(year), Kind: r.Kind, Facts: facts}
+}
+
+func addHistoryNotes(residence *pb.Residence, notes []content.HistoryNote) {
+	for _, note := range notes {
 		residence.HistoryNotes = append(residence.HistoryNotes, &pb.HistoryNote{Id: note.ID, Text: note.Text, Source: note.Source})
 	}
-	return residence
 }
 
 func businessPB(b engine.BusinessHolding) *pb.BusinessHolding {

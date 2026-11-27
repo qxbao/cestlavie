@@ -35,6 +35,16 @@ const baseI18n = `export const vi = {
 };
 `
 
+const briefPath = "content/briefs/uk/1900-1945.yml"
+const baseBrief = `facts:
+  - text: The first buses crossed the bridge.
+    source: an_archive
+    note:
+      id: history-uk-bus
+      status: draft
+      text: Xe buýt chạy qua cầu.
+`
+
 // repo makes a git repository with the base files committed, then applies edit to the card file.
 func repo(t *testing.T, editCard, editI18n func(string) string) string {
 	t.Helper()
@@ -55,6 +65,7 @@ func repo(t *testing.T, editCard, editI18n func(string) string) string {
 		}
 	}
 	write("content/events/a.yml", baseCard)
+	write(briefPath, baseBrief)
 	write("web/src/i18n.ts", baseI18n)
 	gitDo("init", "-q")
 	gitDo("add", ".")
@@ -67,6 +78,32 @@ func repo(t *testing.T, editCard, editI18n func(string) string) string {
 func same(s string) string { return s }
 
 func TestPolishGuardrail(t *testing.T) {
+	t.Run("only note wording is polishable in a brief", func(t *testing.T) {
+		dir := repo(t, same, same)
+		path := filepath.Join(dir, briefPath)
+		for _, change := range []struct {
+			from, to string
+			allowed  bool
+		}{
+			{"Xe buýt chạy qua cầu.", "Xe buýt bắt đầu qua cầu.", true},
+			{"The first buses", "The last buses", false},
+			{"an_archive", "other_archive", false},
+		} {
+			if err := os.WriteFile(path, []byte(strings.Replace(baseBrief, change.from, change.to, 1)), 0o644); err != nil {
+				t.Fatal(err)
+			}
+			r, err := run(dir, "HEAD")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if change.allowed && (len(r.errors) != 0 || len(r.changed) != 1) {
+				t.Fatalf("note wording should pass: %+v", r)
+			}
+			if !change.allowed && !strings.Contains(strings.Join(r.errors, "\n"), "is not player text") {
+				t.Fatalf("%q should be guarded: %+v", change.from, r)
+			}
+		}
+	})
 	for _, tc := range []struct {
 		name       string
 		card, i18n func(string) string
@@ -167,6 +204,26 @@ func TestLedgerSkipsWhatWasPolished(t *testing.T) {
 	}
 	if got := due(); !strings.Contains(got, "  bribe\n") {
 		t.Fatalf("a card edited after its polish must be due again:\n%s", got)
+	}
+
+	if got := due(); !strings.Contains(got, "  history-uk-bus\n") {
+		t.Fatalf("a history note must be due before polish:\n%s", got)
+	}
+	if err := record(dir, []string{briefPath}, &b); err != nil {
+		t.Fatal(err)
+	}
+	p = filepath.Join(dir, briefPath)
+	if err := os.WriteFile(p, []byte(strings.Replace(baseBrief, "The first buses", "The last buses", 1)), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if got := due(); strings.Contains(got, "  history-uk-bus\n") {
+		t.Fatalf("an English fact edit must leave a recorded note current:\n%s", got)
+	}
+	if err := os.WriteFile(p, []byte(strings.Replace(baseBrief, "Xe buýt chạy qua cầu.", "Xe buýt bắt đầu qua cầu.", 1)), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if got := due(); !strings.Contains(got, "  history-uk-bus\n") {
+		t.Fatalf("edited note wording must be due again:\n%s", got)
 	}
 }
 

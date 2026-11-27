@@ -39,6 +39,33 @@ func (q *Queries) AppendChoice(ctx context.Context, arg AppendChoiceParams) (int
 	return result.RowsAffected(), nil
 }
 
+const appendChoices = `-- name: AppendChoices :execrows
+UPDATE lives
+SET choices = choices || $1::text[], snapshot = $2, updated_at = now()
+WHERE id = $3 AND cardinality(choices) = $4::int AND status = 'running'
+`
+
+type AppendChoicesParams struct {
+	Actions     []string
+	Snapshot    json.RawMessage
+	ID          uuid.UUID
+	ActionCount int32
+}
+
+// Append a batch and its Kin input together under one cursor check.
+func (q *Queries) AppendChoices(ctx context.Context, arg AppendChoicesParams) (int64, error) {
+	result, err := q.db.Exec(ctx, appendChoices,
+		arg.Actions,
+		arg.Snapshot,
+		arg.ID,
+		arg.ActionCount,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const closeSoul = `-- name: CloseSoul :exec
 UPDATE lives SET status = $2, chronicle = $3, closed_at = now(), snapshot = $4, updated_at = now()
 WHERE id = $1 AND status = 'running'
@@ -103,11 +130,11 @@ func (q *Queries) CreateAccountSession(ctx context.Context, arg CreateAccountSes
 }
 
 const createLife = `-- name: CreateLife :one
-INSERT INTO lives (soul_id, seed, birth_year, territory, content_version, first_life_name)
+INSERT INTO lives (soul_id, seed, birth_year, territory, content_version, first_life_name, choices)
 SELECT souls.id, $1::bigint, $2::integer, $3::text,
-       $4::text, $5::text
+       $4::text, $5::text, $6::text[]
 FROM souls
-WHERE souls.id = $6 AND merged_into IS NULL AND (NOT guest_retired OR $7::boolean)
+WHERE souls.id = $7 AND merged_into IS NULL AND (NOT guest_retired OR $8::boolean)
 FOR SHARE
 RETURNING id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name
 `
@@ -118,6 +145,7 @@ type CreateLifeParams struct {
 	Territory      string
 	ContentVersion string
 	FirstLifeName  string
+	Choices        []string
 	SoulID         uuid.UUID
 	Oauth          bool
 }
@@ -129,6 +157,7 @@ func (q *Queries) CreateLife(ctx context.Context, arg CreateLifeParams) (Life, e
 		arg.Territory,
 		arg.ContentVersion,
 		arg.FirstLifeName,
+		arg.Choices,
 		arg.SoulID,
 		arg.Oauth,
 	)

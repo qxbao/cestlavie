@@ -286,11 +286,33 @@ func TestJudgmentFollowsFaithDevotionAndDeeds(t *testing.T) {
 		}
 	}
 	// "No religion" at birth is the default Faith its Territory declares in world.yml.
-	for terr, want := range map[string]string{"vietnam_north": "folk", "china": "folk", "india": "hindu", "usa": "christian", "uk": "christian", "russia": "christian"} {
-		if v := engine.Judge(c, terr, "none", false, 45, 60, nil); strings.SplitN(v.Faith, ":", 2)[0] != want || v.Dissolution {
-			t.Errorf("no religion in %s must be judged as %q, got %+v", terr, want, v)
+	for _, terr := range []string{"vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "india", "usa", "uk", "russia"} {
+		if v := engine.Judge(c, terr, "none", false, 45, 60, nil); v.Faith != "folk" || v.Dissolution {
+			t.Errorf("no religion in %s must be judged as Folk Faith, got %+v", terr, v)
 		}
 	}
+	t.Run("unaffiliated USA birth records the Judgment Faith", func(t *testing.T) {
+		c := loadSample(t)
+		birth := engine.Birth{Year: 2000, Territory: "usa"}
+		for seed := uint64(1); seed <= 30; seed++ {
+			d := newDriver(t, c, seed, birth)
+			if d.s.Life().Faith() != "none" {
+				continue
+			}
+			d.until(engine.StageJudgment)
+			if d.s.Life().Faith() != "none" {
+				continue
+			}
+			if v := d.s.Verdict(); v.Faith != "folk" || v.Cosmology != "underworld" || v.Dissolution {
+				t.Fatalf("unaffiliated birth should reach the Folk Judgment: %+v", v)
+			}
+			if got := d.s.Chronicle()[0].Faith; got != "folk" {
+				t.Fatalf("Chronicle Faith = %q, want folk", got)
+			}
+			return
+		}
+		t.Fatal("no unaffiliated Life reached Judgment")
+	})
 	if v := engine.Judge(c, "vietnam_south", "buddhist", true, 90, 60, deeds("charity", "service")); !v.Dissolution || v.Realm != "" {
 		t.Errorf("a confirmed atheist must dissolve, got %+v", v)
 	}
@@ -301,6 +323,81 @@ func TestJudgmentFollowsFaithDevotionAndDeeds(t *testing.T) {
 	if *before != *after {
 		t.Fatalf("the same Judgment inputs returned a different verdict after the endowment changed: %+v -> %+v", before, after)
 	}
+}
+
+func TestFirstLifeReplaysFamiliarSoulEncounter(t *testing.T) {
+	t.Parallel()
+	c := loadSample(t)
+	c.Afterlife.Cycle.Familiar = content.Familiar{Chance: 1, Age: [2]int{1, 1}}
+	c.Events = []*content.Event{c.Event("anomaly_familiar_stranger")}
+	birth := engine.Birth{Year: 2000, Territory: "uk"}
+	kin := []engine.Kin{{Soul: "other", Territory: "uk", Year: 2000}}
+	const seed = 8
+	first, err := engine.StartSoul(c, seed, birth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	first.SetKin(kin)
+	replayed, err := engine.ReplaySoul(c, seed, birth, []string{engine.BirthKinAction(kin)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	first.Advance()
+	replayed.Advance()
+	for _, soul := range []*engine.Soul{first, replayed} {
+		if d := soul.Pending(); d == nil || d.EventID != "anomaly_familiar_stranger" || soul.Lives() != 1 {
+			t.Fatalf("the first Life should meet a familiar Soul: %+v", d)
+		}
+	}
+	replayed, err = engine.ReplaySoul(c, seed, birth, []string{
+		engine.BirthKinAction(kin), engine.KinUpdateAction(nil),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	replayed.Advance()
+	if d := replayed.Pending(); d != nil && d.EventID == "anomaly_familiar_stranger" {
+		t.Fatal("a Soul closed before the first Advance must not produce a familiar encounter")
+	}
+}
+
+func TestRebirthGateReplaysKinUpdate(t *testing.T) {
+	t.Parallel()
+	c := loadSandbox(t)
+	c.Afterlife.Cycle.Rebirth.Chance = 1
+	kin := []engine.Kin{{Soul: "other", Territory: "vietnam_north", Year: 1960, Living: 4}}
+	isLineage := func(o engine.GateOption) bool { return o.ID == content.LineageGateID }
+	for seed := uint64(1); seed <= 40; seed++ {
+		d := newDriver(t, c, seed, cycleBirth)
+		d.until(engine.StageJudgment)
+		if d.s.Verdict().Dissolution {
+			continue
+		}
+		d.s.SetKin(kin)
+		d.log = append(d.log, engine.KinAction(kin))
+		d.choose(engine.ChoiceContinue)
+		d.toTorment()
+		if d.s.Afterlife().Heirs() != 0 {
+			continue
+		}
+		d.pursuit(d.s.Afterlife().Year(), d.gatePursuit(), "")
+		d.log = append(d.log, engine.KinUpdateAction(nil))
+		d.until(engine.StageGate)
+		if !slices.ContainsFunc(d.s.Gate().Options, isLineage) {
+			continue
+		}
+		replayed, err := engine.ReplaySoul(c, seed, cycleBirth, d.log)
+		if err != nil {
+			t.Fatal(err)
+		}
+		replayed.AdvanceToDecision()
+		gate := replayed.Gate()
+		if gate == nil || gate.Forced || slices.ContainsFunc(gate.Options, isLineage) {
+			t.Fatalf("the Gate still offers the closed Soul's lineage: %+v", gate)
+		}
+		return
+	}
+	t.Fatal("no sample reached a chosen Gate with only the other Soul's lineage")
 }
 
 // A Conversion accepted after a confirmed atheism ends the atheism: the Life is judged by its new Faith.

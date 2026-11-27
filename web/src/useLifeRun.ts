@@ -24,6 +24,13 @@ export const stageOf = (life: LifeView | null | undefined): Stage => (life?.stag
 /** The stages whose decision is a scene answered with Choose, outside the year stream. */
 const SCENES: Stage[] = ["judgment", "gate", "potion", "imprint", "end", "kalpa"];
 
+function withEarlierHistoryNotes(residence: Residence, earlier: Residence | undefined): Residence {
+  if (!earlier?.historyNotes?.length) return residence;
+  const notes = new Map(earlier.historyNotes.map((note) => [note.id, note]));
+  for (const note of residence.historyNotes ?? []) notes.set(note.id, note);
+  return { ...residence, historyNotes: [...notes.values()] };
+}
+
 /**
  * The clock lives on the client (ADR 0001: the server keeps no clock). The server returns the
  * whole stretch of years up to the next decision; this hook plays them one by one at the chosen
@@ -50,6 +57,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const [speed, setSpeed] = useState<Speed>(1);
   const shownYear = useRef(0);
   const bufferedYears = useRef<Year[]>([]);
+  const reopenedLife = useRef<LifeView | undefined>(undefined);
 
   const updateFeedResidence = (year: number, residence?: Residence) => {
     if (!residence) return;
@@ -59,7 +67,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         if (item?.kind !== "year" || item.year.realmId) continue;
         if (item.year.year !== year || item.year.residence?.territory === residence.territory) break;
         const updated = items.slice();
-        updated[i] = { ...item, year: { ...item.year, residence } };
+        // Moving can replace the first year that carried the old Territory's notes.
+        updated[i] = { ...item, year: { ...item.year, residence: withEarlierHistoryNotes(residence, item.year.residence) } };
         return updated;
       }
       return items;
@@ -83,6 +92,19 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     mutationFn: (cursor: Pick<LifeView, "lifeId" | "decisionNo">) => api.advance(cursor),
     onSuccess: (res) => {
       setLife(res.life ?? null);
+      const reopened = reopenedLife.current;
+      const first = res.years[0];
+      if (reopened && first) {
+        reopenedLife.current = undefined;
+        const residence = first.residence;
+        const context = reopened.residence;
+        const displayYear = reopened.investments?.pending ? reopened.money?.year : reopened.year;
+        if (residence && context?.historyNotes.length && first.year === displayYear &&
+          residence.territory === context.territory) {
+          replaceYears([{ ...first, residence: withEarlierHistoryNotes(residence, context) }, ...res.years.slice(1)]);
+          return;
+        }
+      }
       replaceYears(res.years);
     },
   });
@@ -95,6 +117,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       setPaused(false);
       setSkipping(false);
       bufferedYears.current = [];
+      reopenedLife.current = res.life?.residence?.historyNotes?.length ? res.life : undefined;
       setAuto(false);
     setSpendingOpen(false);
       setShown(null);
@@ -259,12 +282,17 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     ? life.pending ?? null : null;
   const autoDecision = scene ?? (life?.investments?.pending ? null : decision);
   const autoChoices = online && auto && !controlBusy && !spendingOpen ? autoDecision?.choices : undefined;
+  const autoAcknowledge = online && auto && !controlBusy && deathScreen;
   const submitChoice = choose.mutate;
   useEffect(() => {
     if (!auto) return;
-    const timer = autoChoices?.length ? setTimeout(() => {
-      const option = autoChoices[Math.floor(Math.random() * autoChoices.length)];
-      if (option) submitChoice({ choiceId: option.id });
+    const timer = autoAcknowledge || autoChoices?.length ? setTimeout(() => {
+      if (autoAcknowledge) {
+        setDead(false);
+      } else if (autoChoices?.length) {
+        const option = autoChoices[Math.floor(Math.random() * autoChoices.length)];
+        if (option) submitChoice({ choiceId: option.id });
+      }
     }, 2_000) : undefined;
     const stop = () => {
       clearTimeout(timer);
@@ -279,7 +307,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       window.removeEventListener("click", stop, true);
       clearTimeout(timer);
     };
-  }, [auto, autoChoices, submitChoice]);
+  }, [auto, autoAcknowledge, autoChoices, submitChoice]);
 
   return {
     life, snapshot, living, feed, decision, dead: deathScreen, abided, stage, scene, paused, speed, shown, roster,

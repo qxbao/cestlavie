@@ -265,15 +265,15 @@ function ImprintList({ imprints }: { imprints: ImprintView[] }) {
 
 /** The shadow-puppet stage, the main frame of the play screen (about a third of the viewport height). The card, when
  *  there is one, speaks as the dalang, the narrator, at the lower edge of the screen. */
-function Stage({ picture, line, turn, still, realmName, endOfWorlds }: {
-  picture: ScenePicture; line?: string; turn?: number; still: boolean; realmName?: string; endOfWorlds: boolean;
+function Stage({ picture, line, turn, still, realmName, worldScene }: {
+  picture: ScenePicture; line?: string; turn?: number; still: boolean; realmName?: string; worldScene?: "end" | "kalpa";
 }) {
   return (
     <figure className="shrink-0">
       <SceneView
         picture={picture}
         realmName={realmName}
-        endOfWorlds={endOfWorlds}
+        worldScene={worldScene}
         turn={turn}
         still={still}
         className={`mx-auto block aspect-video w-full max-w-[calc(33dvh*16/9)] ${line ? "rounded-t" : "rounded"}`}
@@ -291,12 +291,16 @@ function Scene({ scene, life, busy, auto, onChoose }: {
   scene: Decision; life: LifeView; busy: boolean; auto: boolean; onChoose: (id: string) => void;
 }) {
   const stage = stageOf(life);
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus();
+  }, [stage, scene.eventId]);
   const cost = (id: string) => life.gate?.options.find((o) => o.id === id)?.costText;
   const arriving = life.arrivingImprint;
   return (
     <section aria-label={scene.title} className="rounded border border-violet-400 bg-page-panel p-4"
       onKeyDown={(event) => chooseWithKey(event, scene.choices, busy || auto, onChoose)}>
-      <h2 className="text-lg font-semibold">{scene.title}</h2>
+      <h2 ref={heading} tabIndex={-1} className="text-lg font-semibold">{scene.title}</h2>
       {stage === "judgment" && <ContextHint topic="judgment" />}
       {stage === "judgment" && life.judgment && !life.judgment.dissolution && (
         <p className="mt-2 text-page-violet">
@@ -483,6 +487,10 @@ function LegacyPanel({ legacy }: { legacy: Legacy }) {
 function DecisionCard({ decision, busy, onChoose, showText, auto = false }: {
   decision: Decision; busy: boolean; onChoose: (id: string) => void; showText?: boolean; auto?: boolean;
 }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    heading.current?.focus();
+  }, [decision.eventId]);
   const crossing = decision.scene === "crossing";
   const quest = decision.scene === "quest";
   const frame = crossing
@@ -498,7 +506,7 @@ function DecisionCard({ decision, busy, onChoose, showText, auto = false }: {
       {(crossing || quest) && (
         <p className="text-xs uppercase tracking-wide text-page-muted">{aria}</p>
       )}
-      <h2 className="text-lg font-semibold text-page-ink">{decision.title}</h2>
+      <h2 ref={heading} tabIndex={-1} className="text-lg font-semibold text-page-ink">{decision.title}</h2>
       {decision.mortal && <MortalPlace m={decision.mortal} />}
       {showText && decision.text && <p className="mt-2 text-page-ink">{decision.text}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
@@ -618,7 +626,7 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
   if (!run.life) {
     return (
       <main className="mx-auto w-full max-w-xl px-4 py-6 text-center sm:p-8">
-        <h1 className="text-3xl font-semibold">C'est la vie</h1>
+        <h1 tabIndex={-1} className="text-3xl font-semibold">C'est la vie</h1>
         {onOpenWelcome && (
           <button type="button" className="mt-4 rounded px-2 py-1 underline" onClick={onOpenWelcome}>
             {vi.welcome.open}
@@ -783,7 +791,7 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
           displayedYear={inLife ? year : life.money?.year ?? life.year} />
       )}
       <Stage picture={stagePicture} line={stageLine} turn={now?.year} still={run.speed >= 8} realmName={stageRealm}
-        endOfWorlds={!!run.scene && run.stage === "end"} />
+        worldScene={run.scene && (run.stage === "end" || run.stage === "kalpa") ? run.stage : undefined} />
       {inAfterlife && <ContextHint topic="afterlife" />}
       {!inAfterlife && life.identity && <LifeIdentity identity={life.identity} />}
       {inAfterlife ? <RealmStatBars life={life} values={now?.realmStats} /> : <StatBars stats={now?.stats ?? life.stats} />}

@@ -123,7 +123,11 @@ const card = {
   ],
 };
 const decisionYear = y(1902, {
-  decision: card, money: money(1902, 60), investments: { ...heldInvestments, options: [moveSpend] }, residence: originalResidence,
+  decision: card, money: money(1902, 60), investments: { ...heldInvestments, options: [moveSpend] },
+  residence: {
+    ...originalResidence,
+    historyNotes: [{ id: "north-1902", text: "Chợ phiên họp ngay bên bến đò.", source: "Gourou" }],
+  },
 });
 const imprint = (id: string, name: string, kind: string, left: number) => ({ id, name, text: `${name}.`, kind, left });
 const held = [imprint("shattered", "Hồn vỡ", "negative", 3), imprint("scar", "Vết hằn khổ đau", "negative", 1), imprint("oath", "Lời thề cũ", "mixed", 2)];
@@ -137,6 +141,62 @@ const gateScene = scene("gate", "Cửa luân hồi", "Mỗi lối đi đều có
 const imprintScene = scene("imprint", "Dấu ấn quá nhiều", "Hãy chọn một dấu ấn để buông bỏ.", [
   ["shattered", "Hồn vỡ"], ["scar", "Vết hằn khổ đau"], ["oath", "Lời thề cũ"], ["blessing", "Phúc ấm"],
 ]);
+
+test("skipping to Judgment focuses its choices for the keyboard", async () => {
+  const starting = view(0, 1900, 0);
+  const judged = view(0, 1901, 1, { status: 2, stage: "judgment", pending: judgmentScene });
+  const choose = clock.fn(async () => ({
+    life: view(1, 0, 0, { stage: "afterlife", realm: shadow }), outcome: [],
+  }));
+  const api = {
+    getLife: async () => ({ life: starting }),
+    advance: async ({ decisionNo }: { decisionNo: number }) => ({
+      life: decisionNo === 0 ? judged : view(1, 0, 0, { stage: "afterlife", realm: shadow }),
+      years: decisionNo === 0 ? [y(1901, { died: true })] : [],
+    }),
+    choose,
+  } as unknown as Api;
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <App api={api} initialLifeId="L1" />
+    </QueryClientProvider>,
+  );
+  const skip = await screen.findByRole<HTMLButtonElement>("button", { name: vi.controls.nextDecision });
+  await waitFor(() => expect(skip.disabled).toBe(false));
+  skip.focus();
+  fireEvent.click(skip);
+  const card = await screen.findByRole("region", { name: judgmentScene.title });
+  expect(card.contains(document.activeElement)).toBe(true);
+  fireEvent.keyDown(document.activeElement!, { key: "1" });
+  await waitFor(() => expect(choose).toHaveBeenCalledWith({ lifeId: "L1", decisionNo: 0, choiceId: "continue" }));
+});
+
+test("reopening a pending investment restores the notes for its displayed year", async () => {
+  const pending = scene("investment", "Vốn đầu tư", "", [["decline", "Thôi"]]);
+  const investmentYear = 1975;
+  const note = { id: "history-usa-1945-1975-06", text: "Tàu Apollo 11 đáp xuống Mặt Trăng tháng 7 năm 1969.", source: "NASA" };
+  const residence = { territory: "usa", territoryName: "Hoa Kỳ", kind: "urban", historyNotes: [note] };
+  const saved = view(1, investmentYear + 1, 25, {
+    money: money(investmentYear, 60),
+    residence,
+    investments: { ...investments, pending },
+  });
+  const api = {
+    getLife: async () => ({ life: saved }),
+    advance: async () => ({
+      life: saved,
+      years: [y(investmentYear, { decision: pending, residence: { ...residence, historyNotes: [] } })],
+    }),
+  } as unknown as Api;
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <App api={api} initialLifeId="L1" msPerYear={20} />
+    </QueryClientProvider>,
+  );
+  await screen.findByRole("heading", { name: pending.title });
+  fireEvent.click(screen.getByRole("checkbox", { name: vi.sidePanels.historyNotes }));
+  expect(screen.getByText(note.text)).toBeTruthy();
+});
 
 // Fake server: Life 1 stops at a decision card and dies, the Judgment scene sends the Soul to the
 // Realm, the Realm's Pursuit opens the Rebirth Gate, a fourth Imprint asks which to drop, and the
@@ -312,8 +372,9 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   await expectAccessible(firstVisit.container);
   expect(screen.queryByRole("button", { name: "Bắt đầu Kiếp" })).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Tôi đã đọc" }));
+  expect(document.activeElement).toBe(screen.getByRole("heading", { name: "C'est la vie" }));
   firstVisit.unmount();
-  const { container } = mountGame();
+  const { container, unmount } = mountGame();
   expect(screen.queryByRole("heading", { name: /18\+/ })).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Giới thiệu và cảnh báo nội dung" }));
   expect(screen.getByRole("heading", { name: /18\+/ })).toBeTruthy();
@@ -392,8 +453,10 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
 
   const skip = screen.getByRole<HTMLButtonElement>("button", { name: "Đến quyết định tiếp theo" });
   await waitFor(() => expect(skip.disabled).toBe(false));
+  skip.focus();
   fireEvent.click(skip);
-  expect(await screen.findByRole("region", { name: "Thẻ quyết định" })).toBeTruthy();
+  const card = await screen.findByRole("region", { name: "Thẻ quyết định" });
+  expect(card.contains(document.activeElement)).toBe(true);
   const yearsIn = (list: HTMLElement) =>
     within(list).getAllByRole("listitem").map((line) => line.firstChild?.textContent ?? "").filter((text) => /^\d+$/.test(text));
   expect(yearsIn(yearFeed)).toEqual(["1900", "1901", "1902"]);
@@ -422,6 +485,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(facts.getByText("3.000.000")).toBeTruthy();
   expect(facts.getByText("estimate")).toBeTruthy();
   expect(screen.getByText("Bến cảng đón thêm tàu buôn.")).toBeTruthy();
+  expect(screen.getByText("Chợ phiên họp ngay bên bến đò.")).toBeTruthy();
   fireEvent.click(noteToggle);
   expect(screen.queryByText("Bến cảng đón thêm tàu buôn.")).toBeNull();
   expect(await screen.findByRole("region", { name: "Thẻ quyết định" })).toBeTruthy();
@@ -450,31 +514,35 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
     expect(fake.chosen).toEqual(beforeAuto);
     await act(() => clock.advanceTimersByTimeAsync(1));
     expect(fake.chosen).toEqual([...beforeAuto, "job:potter"]);
+    await act(() => clock.advanceTimersByTimeAsync(150));
+    expect(screen.getByRole("main", { name: "Màn hình chết" })).toBeTruthy();
+    await act(() => clock.advanceTimersByTimeAsync(1_999));
+    expect(screen.getByRole("main", { name: "Màn hình chết" })).toBeTruthy();
+    await act(() => clock.advanceTimersByTimeAsync(1));
+    const judgment = screen.getByRole("region", { name: "Phán xét" });
+    const judgmentFeed = screen.getByRole("list", { name: "Dòng năm" });
+    expect(yearsIn(judgmentFeed)).toEqual(["1900", "1901", "1902", "1903"]);
+    expect(within(judgmentFeed).getByText("Bạn qua đời vì bệnh lao.")).toBeTruthy();
+    expect(screen.getByText("Vì tay nghề vững vàng.")).toBeTruthy();
+    expect(screen.getByText("An Bình")).toBeTruthy();
+    expect(screen.getByText("Nữ")).toBeTruthy();
+    expect(screen.getByText("Ham tìm hiểu")).toBeTruthy();
+    expect(screen.getAllByText("Tay nghề").length).toBeGreaterThan(0);
+    expect(screen.getByRole("region", { name: "Di sản" })).toBeTruthy();
+    expect(screen.getByText("Dấu ấn lịch sử")).toBeTruthy();
+    expect(within(judgment).getByText(/^Tôn giáo khi qua đời/)).toBeTruthy();
+    expect(judgment.textContent).toContain("Cõi giới: Cõi Âm");
+    await act(() => clock.advanceTimersByTimeAsync(1_999));
+    expect(fake.chosen).toEqual([...beforeAuto, "job:potter"]);
+    await act(() => clock.advanceTimersByTimeAsync(1));
+    expect(fake.chosen).toEqual([...beforeAuto, "job:potter", "continue"]);
     fireEvent.keyDown(document.body, { key: "Escape" });
     await act(() => clock.advanceTimersByTimeAsync(1));
-    expect(screen.getByText("Vì tay nghề vững vàng.")).toBeTruthy();
-    expect(skip.disabled).toBe(false);
-    fireEvent.click(skip);
-    await act(() => clock.advanceTimersByTimeAsync(1));
+    await act(() => clock.advanceTimersByTimeAsync(150));
   } finally {
     random.mockRestore();
     clock.useRealTimers();
   }
-
-  // Skipping through the last year keeps it in the feed and opens Judgment directly.
-  expect(await screen.findByRole("region", { name: "Phán xét" })).toBeTruthy();
-  expect(yearsIn(yearFeed)).toEqual(["1900", "1901", "1902", "1903"]);
-  expect(feed.getByText("Bạn qua đời vì bệnh lao.")).toBeTruthy();
-  expect(screen.getByText("An Bình")).toBeTruthy();
-  expect(screen.getByText("Nữ")).toBeTruthy();
-  expect(screen.getByText("Ham tìm hiểu")).toBeTruthy();
-  expect(screen.getAllByText("Tay nghề").length).toBeGreaterThan(0);
-  expect(screen.getByRole("region", { name: "Di sản" })).toBeTruthy();
-  expect(screen.getByText("Dấu ấn lịch sử")).toBeTruthy();
-  const judgment = await screen.findByRole("region", { name: "Phán xét" });
-  expect(within(judgment).getByText(/^Tôn giáo khi qua đời/)).toBeTruthy();
-  expect(judgment.textContent).toContain("Cõi giới: Cõi Âm");
-  fireEvent.click(screen.getByText("Bước tiếp"));
 
   // The Afterlife runs on the same clock with the Realm's stats and Realm Pursuits; the Pursuit that
   // opens the Rebirth Gate can be picked while the clock runs.
@@ -542,4 +610,19 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(rebornMap.getByLabelText("1921 · Hạnh phúc 50")).toBeTruthy();
   expect(fake.chosen).toEqual(["invest:1900:asset:bicycle", moveSpend.choiceId, "job:potter", "continue", realmSpend.choiceId, "watch", "industrial_town", "scar"]);
   expect(screen.getByRole("region", { name: "Dấu ấn" }).textContent).toContain("Hồn vỡ");
+
+  unmount();
+  const kalpa = scene("kalpa", "Vượt Đại kiếp", "Bạn bước sang Đại kiếp mới.", [["continue", "Bước tiếp"]]);
+  const kalpaLife = view(0, 2075, 70, { stage: "kalpa", pending: kalpa });
+  const kalpaApi = {
+    ...fake,
+    getLife: async () => ({ life: kalpaLife }),
+    advance: async () => ({ life: kalpaLife, years: [] }),
+  } as unknown as Api;
+  render(
+    <QueryClientProvider client={new QueryClient()}>
+      <App api={kalpaApi} initialLifeId="kalpa-life" />
+    </QueryClientProvider>,
+  );
+  expect(await screen.findByRole("img", { name: "Đại kiếp", description: /ba cõi vừa tàn.*thế giới mới/i })).toBeTruthy();
 }, 20_000);

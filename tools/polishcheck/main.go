@@ -62,9 +62,10 @@ func main() {
 	}
 }
 
-// Polishable is where the voice pass may write: player text only. Everything else under content/
-// (generated world tables, schemas, briefs, review verdicts) is off limits.
-var polishable = []string{"content/events/", "content/afterlife/", "content/pursuits.yml", "content/life.yml", "web/src/i18n.ts"}
+// Polishable is where the voice pass may write player text.
+const briefsDir = "content/briefs"
+
+var polishable = []string{"content/events/", "content/afterlife/", briefsDir + "/", "content/pursuits.yml", "content/life.yml", "web/src/i18n.ts"}
 
 func isPolishable(p string) bool {
 	return slices.ContainsFunc(polishable, func(x string) bool { return p == x || strings.HasSuffix(x, "/") && strings.HasPrefix(p, x) })
@@ -82,6 +83,19 @@ func textKey(k string) bool {
 		}
 	}
 	return false
+}
+
+func yamlTextKey(file, path, key string) bool {
+	if !strings.HasPrefix(file, briefsDir+"/") {
+		return textKey(key)
+	}
+	// YAML document -> facts sequence -> one fact's note -> its Vietnamese text.
+	factPath, ok := strings.CutPrefix(path, "[0].facts[")
+	if !ok {
+		return false
+	}
+	_, field, _ := strings.Cut(factPath, "]")
+	return field == ".note.text"
 }
 
 type report struct {
@@ -145,7 +159,7 @@ func run(root, base string) (*report, error) {
 			continue // the polish ledger (-record) and the review verdicts (review page, contentreview)
 		}
 		if !isPolishable(p) {
-			r.errf("%s: outside the polishable files (events, afterlife, pursuits.yml, life.yml, web/src/i18n.ts)", p)
+			r.errf("%s: outside the polishable files (events, afterlife, briefs, pursuits.yml, life.yml, web/src/i18n.ts)", p)
 			continue
 		}
 		old, err := git(root, "show", base+":"+p)
@@ -261,7 +275,7 @@ func walk(r *report, file, path string, a, b *yaml.Node, inText bool, c *card) {
 			}
 			k := a.Content[i-1].Value
 			child = strings.TrimPrefix(path+"."+k, ".")
-			isText = textKey(k)
+			isText = yamlTextKey(file, child, k)
 		} else {
 			child = fmt.Sprintf("%s[%d]", path, i)
 		}

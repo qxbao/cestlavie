@@ -128,7 +128,13 @@ func TestSharedLife(t *testing.T) {
 	}
 	token(guest.Msg.Token)
 	unchanged, err := owner.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: source.LifeId}))
-	if err != nil || !proto.Equal(unchanged.Msg.Life, chosen.Msg.Life) {
-		t.Fatalf("the signed-out visit and seeded play changed the source Life: %v, %v", unchanged, err)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// A reopened Life also carries its current year's history notes, which Choose does not resend.
+	reopened := proto.Clone(unchanged.Msg.Life).(*pb.LifeView)
+	reopened.Residence.HistoryNotes = nil
+	if !proto.Equal(reopened, chosen.Msg.Life) {
+		t.Fatalf("the signed-out visit and seeded play changed the source Life: %v", unchanged)
 	}
 }

@@ -1,7 +1,7 @@
 package main
 
 // The polish ledger (content/reviews/polish.yml) remembers which text units the voice pass has already
-// handled, with a hash of their wording at that time, so a later run skips them. A unit is a card (a
+// handled, with a hash of their wording at that time, so a later run skips them. A unit is a card or history note (a
 // mapping with a `status`, keyed by its id path as on the review page), the texts of a file that sit
 // outside any card ("<file>#rest"), or web/src/i18n.ts as a whole. A unit is due again when it is new
 // or its wording changed since it was recorded (a new draft, a human edit).
@@ -43,7 +43,7 @@ func (u unit) hash() string {
 // units lists every polishable text unit under root, in file order.
 func units(root string) ([]unit, error) {
 	var out []unit
-	for _, dir := range []string{"content/events", "content/afterlife"} {
+	for _, dir := range []string{"content/events", "content/afterlife", briefsDir} {
 		err := filepath.WalkDir(filepath.Join(root, dir), func(p string, d fs.DirEntry, err error) error {
 			if errors.Is(err, fs.ErrNotExist) && p == filepath.Join(root, dir) {
 				return fs.SkipDir
@@ -89,8 +89,8 @@ func fileUnits(path, rel string) ([]unit, error) {
 	rest := unit{key: rel + "#rest", file: rel}
 	byKey := map[string]*unit{}
 	var order []string
-	var visit func(n *yaml.Node, ids []string, owner string, inText bool)
-	visit = func(n *yaml.Node, ids []string, owner string, inText bool) {
+	var visit func(n *yaml.Node, ids []string, owner, path string, inText bool)
+	visit = func(n *yaml.Node, ids []string, owner, path string, inText bool) {
 		if n.Kind == yaml.AliasNode {
 			return // the anchored original is counted once, where it is written
 		}
@@ -125,18 +125,22 @@ func fileUnits(path, rel string) ([]unit, error) {
 				}
 			}
 			for i := 0; i+1 < len(n.Content); i += 2 {
-				visit(n.Content[i+1], ids, owner, textKey(n.Content[i].Value) || inText)
+				key := n.Content[i].Value
+				child := strings.TrimPrefix(path+"."+key, ".")
+				visit(n.Content[i+1], ids, owner, child, yamlTextKey(rel, child, key) || inText)
 			}
 			return
 		}
-		for _, c := range n.Content {
-			visit(c, ids, owner, inText)
+		for i, c := range n.Content {
+			visit(c, ids, owner, fmt.Sprintf("%s[%d]", path, i), inText)
 		}
 	}
-	visit(&doc, nil, "", false)
+	visit(&doc, nil, "", "", false)
 	var out []unit
 	for _, k := range order {
-		out = append(out, *byKey[k])
+		if u := byKey[k]; len(u.texts) > 0 || !strings.HasPrefix(rel, briefsDir+"/") {
+			out = append(out, *u)
+		}
 	}
 	if len(rest.texts) > 0 {
 		out = append(out, rest)

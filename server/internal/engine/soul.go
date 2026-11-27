@@ -181,6 +181,9 @@ func (s *Soul) canReplayAtCutoff(action string, year int) bool {
 	if _, ok := parseKinAction(action); ok {
 		return false
 	}
+	if IsKinUpdate(action) {
+		return s.life.Year() <= year
+	}
 	s.advanceLifeThrough(year)
 	return s.stage == StageLife && s.life.Pending() != nil && s.life.Year() <= year
 }
@@ -199,6 +202,14 @@ func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice st
 		return nil, err
 	}
 	for i, id := range log {
+		if i == 0 && strings.HasPrefix(id, birthKinPrefix+kinPrefix) {
+			kin, ok := parseKinAction(strings.TrimPrefix(id, birthKinPrefix))
+			if !ok {
+				return nil, fmt.Errorf("replay action #0: invalid birth Kin")
+			}
+			s.SetKin(kin)
+			continue
+		}
 		if lifeNo > 0 {
 			if s.lives > lifeNo {
 				break
@@ -233,6 +244,14 @@ func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice st
 			s.SetKin(k)
 			continue
 		}
+		if IsKinUpdate(id) {
+			kin, ok := parseKinAction(strings.TrimPrefix(id, kinUpdatePrefix))
+			if !ok {
+				return nil, fmt.Errorf("replay action #%d: invalid Kin update", i)
+			}
+			s.UpdateKin(kin)
+			continue
+		}
 		if id == AdvanceAction {
 			next := choice
 			if i+1 < len(log) {
@@ -254,6 +273,27 @@ func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice st
 		s.AdvanceForChoice(choice)
 	}
 	return s, nil
+}
+
+const birthKinPrefix = "birth-"
+
+// BirthKinAction records the open Souls known before a newly created Soul plays its first Life.
+func BirthKinAction(kin []Kin) string { return birthKinPrefix + KinAction(kin) }
+
+const kinUpdatePrefix = "update-"
+
+// KinUpdateAction records the Kin available when the next batch of years is simulated.
+func KinUpdateAction(kin []Kin) string { return kinUpdatePrefix + KinAction(kin) }
+
+// IsKinUpdate reports whether the entry records a batch's Kin.
+func IsKinUpdate(action string) bool { return strings.HasPrefix(action, kinUpdatePrefix+kinPrefix) }
+
+// UpdateKin updates eligibility for future years. A decision already drawn keeps its options.
+func (s *Soul) UpdateKin(kin []Kin) {
+	s.SetKin(kin)
+	if s.stage == StageAfterlife {
+		s.after.familiar = len(s.kin)
+	}
 }
 
 // AdvanceAction is the action-log entry of an Afterlife stretch the client has played to its cap
@@ -513,7 +553,8 @@ func (s *Soul) endLife() {
 	l := s.life
 	s.verdict = judgeAs(s.c, l.Origin().Territory, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds(), l.deathCause)
 	s.stage = StageJudgment
-	rec := LifeRecord{Identity: l.Identity(), No: s.lives, BirthYear: l.Origin().Year, Territory: l.Origin().Territory, Faith: l.Faith(), Age: l.Age(),
+	faith, _, _ := strings.Cut(s.verdict.Faith, ":")
+	rec := LifeRecord{Identity: l.Identity(), No: s.lives, BirthYear: l.Origin().Year, Territory: l.Origin().Territory, Faith: faith, Age: l.Age(),
 		Realm: s.verdict.Realm, Realms: []string{}, Kalpa: s.kalpa, Scenarios: l.Scenarios()}
 	if lg := l.Legacy(); lg != nil {
 		rec.Legacy = *lg

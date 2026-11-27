@@ -4,11 +4,16 @@ package rpc_test
 
 import (
 	"context"
+	"os"
+	"slices"
 	"strings"
 	"testing"
 
 	"connectrpc.com/connect"
+	"github.com/jackc/pgx/v5/pgxpool"
+	"google.golang.org/protobuf/proto"
 
+	"cestlavie/server/content"
 	pb "cestlavie/server/gen/cestlavie/v1"
 )
 
@@ -28,12 +33,14 @@ func TestAccountKeepsManySoulsAcrossRestarts(t *testing.T) {
 	}
 	setToken(deviceToken)
 	var ids []string
+	var lastCursor int32
 	for _, year := range []int32{1900, 1950} {
 		s, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: year, Territory: "uk"}))
 		if err != nil {
 			t.Fatal(err)
 		}
 		ids = append(ids, s.Msg.Life.LifeId)
+		lastCursor = s.Msg.Life.DecisionNo
 	}
 	stop()
 
@@ -54,6 +61,10 @@ func TestAccountKeepsManySoulsAcrossRestarts(t *testing.T) {
 	if cont, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: ids[0]})); err != nil || cont.Msg.Life.BirthYear != 1900 {
 		t.Fatalf("an unfinished Soul can be continued: %v %v", cont, err)
 	}
+	second, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: ids[1]}))
+	if err != nil || lastCursor == 0 || second.Msg.Life.DecisionNo != lastCursor || second.Msg.Life.Age != 0 {
+		t.Fatalf("the second Soul's first Life should resume with its birth input and without advancing: %v %v", second, err)
+	}
 
 	other, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{DeviceToken: strings.Repeat("x", 40)}))
 	if err != nil {
@@ -65,6 +76,141 @@ func TestAccountKeepsManySoulsAcrossRestarts(t *testing.T) {
 	}
 	if _, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: ids[0]})); connect.CodeOf(err) != connect.CodeNotFound {
 		t.Fatalf("another account's Soul must not be reachable, got %v", err)
+	}
+
+	t.Run("closed Souls with living descendants are ineligible", func(t *testing.T) {
+		pool, err := pgxpool.New(ctx, dsn)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer pool.Close()
+		// A closed Soul can still have descendants in its last saved snapshot.
+		const snapshot = `{"lineage":{"territory":"uk","year":1950,"living":3}}`
+		for i, status := range []string{"dissolved", "abided"} {
+			if _, err := pool.Exec(ctx, "UPDATE lives SET status = $1, snapshot = $2::jsonb WHERE id::text = $3", status, snapshot, ids[i]); err != nil {
+				t.Fatal(err)
+			}
+		}
+		setToken(deviceToken)
+		start, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 2000, Territory: "uk"}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if start.Msg.Life.DecisionNo != 0 {
+			t.Fatalf("an account with only closed Souls has no eligible birth Kin: %v", start.Msg.Life.DecisionNo)
+		}
+	})
+}
+
+func TestKinClosesBetweenBatches(t *testing.T) {
+	ctx := t.Context()
+	bundle, err := content.Load(os.DirFS("../../../content"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	const territory, born, dies, realm = "usa", 1950, 1954, "ten_courts"
+	for year := born; year < dies; year++ {
+		bundle.World.Territory(territory).At(year).Mortality = content.NewMortality(0, 0, 0)
+	}
+	bundle.World.Territory(territory).At(dies).Mortality = content.NewMortality(1, 1, 1)
+	bundle.Occupations, bundle.Afterlife.Roles = nil, nil
+	bundle.Life.EventChance = 1
+	bundle.Afterlife.Cycle.Familiar = content.Familiar{Age: [2]int{1, 1}, Chance: 1}
+	bundle.Afterlife.Cycle.Rebirth.Chance = 1
+	bundle.Events = []*content.Event{bundle.Event("anomaly_familiar_stranger")}
+	bundle.Afterlife.Judgments = []*content.Judgment{{
+		Cosmology: "underworld", Faiths: content.FaithIDs,
+		Rules: []content.JudgmentRule{{Realm: realm}},
+	}}
+	court := bundle.Afterlife.Realm(realm)
+	court.Pursuits = []content.RealmPursuit{{ID: "wait", Default: true}, {ID: "rebirth", Gate: true}}
+	court.Gate = []content.GateOption{{ID: "nearby", Years: [2]int{1960, 1960}, Territories: []string{territory}}}
+	client, setToken, stop := startServerWithContent(t, bundle)
+	defer stop()
+	pool, err := pgxpool.New(ctx, dsn)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer pool.Close()
+
+	for _, tc := range []struct {
+		status      string
+		closeAtGate bool
+	}{{"dissolved", false}, {"abided", true}} {
+		t.Run(tc.status, func(t *testing.T) {
+			guest, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			setToken(guest.Msg.Token)
+			start := func() *pb.LifeView {
+				t.Helper()
+				started, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: born, Territory: territory}))
+				if err != nil {
+					t.Fatal(err)
+				}
+				return started.Msg.Life
+			}
+			other := start()
+			const lineage = `{"lineage":{"territory":"usa","year":1954,"living":3}}`
+			setOther := func(status string) {
+				t.Helper()
+				if _, err := pool.Exec(ctx, "UPDATE lives SET status = $1, snapshot = $2::jsonb WHERE id::text = $3", status, lineage, other.LifeId); err != nil {
+					t.Fatal(err)
+				}
+			}
+			setOther("running")
+			observer := start()
+			if !tc.closeAtGate {
+				setOther(tc.status)
+			}
+			advance := func(v *pb.LifeView) *pb.AdvanceResponse {
+				t.Helper()
+				batch, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: v.LifeId, DecisionNo: &v.DecisionNo}))
+				if err != nil {
+					t.Fatal(err)
+				}
+				return batch.Msg
+			}
+			choose := func(v *pb.LifeView, choice string) *pb.LifeView {
+				t.Helper()
+				chosen, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{LifeId: v.LifeId, DecisionNo: v.DecisionNo, ChoiceId: choice}))
+				if err != nil {
+					t.Fatal(err)
+				}
+				return chosen.Msg.Life
+			}
+			batch := advance(observer)
+			if retry := advance(observer); !proto.Equal(batch, retry) {
+				t.Fatal("retry did not return the same batch after the Kin update")
+			}
+			observer = batch.Life
+			if tc.closeAtGate {
+				if card := lastDecision(batch); card.GetEventId() != "anomaly_familiar_stranger" {
+					t.Fatalf("expected a familiar encounter while the other Soul was open: %v", card)
+				}
+				observer = choose(observer, "greet")
+				observer = advance(observer).Life
+			}
+			if observer.Stage != "judgment" {
+				t.Fatalf("expected Judgment without any further familiar encounter: %v", observer.Pending)
+			}
+			observer = choose(observer, "continue")
+			if tc.closeAtGate {
+				setOther(tc.status)
+			}
+			gate, err := client.SetPursuit(ctx, connect.NewRequest(&pb.SetPursuitRequest{
+				LifeId: observer.LifeId, DecisionNo: observer.DecisionNo, AtYear: observer.Year, Main: "rebirth",
+			}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			g := gate.Msg.Life.GetGate()
+			if g == nil || g.Forced || slices.ContainsFunc(g.Options, func(o *pb.GateOption) bool { return o.Id == content.LineageGateID }) {
+				t.Fatalf("expected a chosen Gate without the closed Soul's lineage: %v", g)
+			}
+			choose(gate.Msg.Life, "nearby") // replay must reach the same Gate after the recorded Kin update
+		})
 	}
 }
 
