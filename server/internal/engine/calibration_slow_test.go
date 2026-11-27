@@ -6,6 +6,7 @@ import (
 	"math"
 	"testing"
 
+	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
 )
 
@@ -81,4 +82,135 @@ func TestSimulatedMortalityMatchesTables(t *testing.T) {
 			t.Logf("%s %d: u5 %.4f (table %.4f), e0 %.2f (table %.2f)", s.territory, s.year, gotU5, wantU5, gotE0, frozen.E0)
 		})
 	}
+}
+
+func frozenCauseWorld(t *testing.T, territory string, year int) *content.Bundle {
+	t.Helper()
+	c := loadSample(t)
+	c.Life.EventChance = 0
+	c.Life.Debt = nil
+	c.Occupations = nil
+	tr := c.World.Territory(territory)
+	frozen := *tr.At(year)
+	for y := c.World.From; y <= c.World.To; y++ {
+		*tr.At(y) = frozen
+	}
+	return c
+}
+
+func causeBulkLife(t *testing.T, c *content.Bundle, territory string, seed uint64) *engine.Life {
+	t.Helper()
+	life, err := engine.Start(c, seed, engine.Birth{Year: c.World.From, Territory: territory})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return life
+}
+
+func terminalCauseYear(t *testing.T, life *engine.Life) engine.Year {
+	t.Helper()
+	for {
+		years := life.Advance()
+		if len(years) == 0 {
+			t.Fatal("Life ended without a death")
+		}
+		last := years[len(years)-1]
+		if last.Died {
+			if last.DeathCause == "" {
+				t.Fatal("mortal death has no cause")
+			}
+			return last
+		}
+		if last.Decision != nil {
+			if _, err := life.Choose(last.Decision.Choices[0].ID); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+}
+
+func TestSimulatedCauseMix(t *testing.T) {
+	const n = 2400
+	for _, sample := range []struct {
+		territory string
+		year      int
+		want      map[string]float64
+	}{
+		{"india", 1850, map[string]float64{"cholera": .09, "tuberculosis": .13, "infection": .38, "cardiovascular": .06}},
+		{"uk", 1900, map[string]float64{"cholera": .005, "tuberculosis": .10, "infection": .25, "cardiovascular": .23}},
+		{"usa", 2000, map[string]float64{"lung_cancer": .05, "cancer": .17, "road_accident": .014, "cardiovascular": .32}},
+	} {
+		t.Run(sample.territory, func(t *testing.T) {
+			c := frozenCauseWorld(t, sample.territory, sample.year)
+			counts := make(map[string]int)
+			for seed := uint64(1); seed <= n; seed++ {
+				counts[terminalCauseYear(t, causeBulkLife(t, c, sample.territory, seed)).DeathCause]++
+			}
+			for cause, want := range sample.want {
+				got := float64(counts[cause]) / n
+				tol := 4 * math.Sqrt(want*(1-want)/n)
+				if math.Abs(got-want) > tol {
+					t.Errorf("%d %s: observed %.3f, data %.3f (tolerance %.3f)", sample.year, cause, got, want, tol)
+				}
+			}
+		})
+	}
+	t.Run("tobacco", func(t *testing.T) {
+		c := frozenCauseWorld(t, "usa", 2000)
+		// Keep the same mortality inputs on both sides of the paired experiment.
+		for i := range c.Investment.Habits {
+			c.Investment.Habits[i].HealthCost = 0
+			c.Investment.Habits[i].Cost = 0
+		}
+		for i := range c.Investment.Spends {
+			if c.Investment.Spends[i].ID == "start_tobacco" {
+				c.Investment.Spends[i].Price = 0
+			}
+		}
+		var paired, smokers, controls int
+		for seed := uint64(1); seed <= n; seed++ {
+			exposed := causeBulkLife(t, c, "usa", seed)
+			if _, err := exposed.Choose("invest:1868:spend:start_tobacco"); err != nil {
+				continue // the Life did not reach the exposure year
+			}
+			paired++
+			if terminalCauseYear(t, exposed).DeathCause == "lung_cancer" {
+				smokers++
+			}
+			control := causeBulkLife(t, c, "usa", seed)
+			if terminalCauseYear(t, control).DeathCause == "lung_cancer" {
+				controls++
+			}
+		}
+		t.Logf("lung cancer: %d smokers, %d controls, %d paired Lives", smokers, controls, paired)
+		if paired < n/2 || smokers < controls+paired/25 {
+			t.Errorf("lung cancer must increase by at least 4 points: smokers %d, controls %d, paired %d", smokers, controls, paired)
+		}
+	})
+	t.Run("mining", func(t *testing.T) {
+		c := frozenCauseWorld(t, "uk", 1900)
+		var paired, miners, controls int
+		for seed := uint64(1); seed <= n; seed++ {
+			exposed := causeBulkLife(t, c, "uk", seed)
+			if _, err := exposed.ApplyWorkAction("work:1868:apply:miner"); err != nil || exposed.Occupation().ID != "miner" {
+				continue
+			}
+			death := terminalCauseYear(t, exposed)
+			if death.Work.Occupation != "miner" {
+				continue
+			}
+			paired++
+			if death.DeathCause == "other_accident" {
+				miners++
+			}
+			control := causeBulkLife(t, c, "uk", seed)
+			if terminalCauseYear(t, control).DeathCause == "other_accident" {
+				controls++
+			}
+		}
+		t.Logf("accident deaths: %d miners, %d controls, %d paired Lives", miners, controls, paired)
+		if paired < 100 || miners < controls+paired/25 {
+			t.Errorf("mining must increase accident deaths by at least 4 points: miners %d, controls %d, paired %d", miners, controls, paired)
+		}
+	})
 }

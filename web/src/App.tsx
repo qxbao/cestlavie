@@ -621,6 +621,7 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
     return (
       <main className="mx-auto max-w-xl p-8 text-center" aria-label="Màn hình chết">
         <h1 className="text-3xl font-semibold">Kiếp đã kết thúc</h1>
+        {last.deathLine && <p className="mt-2 text-stone-700">{last.deathLine}</p>}
         <p className="mt-2 text-stone-400">
           {last.birthYear} – {last.year}, thọ {last.age} tuổi
         </p>

@@ -162,6 +162,30 @@ func TestLint(t *testing.T) {
 	})
 }
 
+func TestLintRejectsMissingCauseMix(t *testing.T) {
+	dir := t.TempDir()
+	if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {
+		t.Fatal(err)
+	}
+	path := filepath.Join(dir, "world", "uk.yml")
+	raw, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The generated mix is the last field of each annual row. Drop it from one year.
+	if start := bytes.Index(raw, []byte(", cause_mix: ")); start >= 0 {
+		end := start + bytes.IndexByte(raw[start:], '\n')
+		raw = append(raw[:start], append([]byte("}"), raw[end:]...)...)
+	}
+	if err := os.WriteFile(path, raw, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	var report bytes.Buffer
+	if err := Lint(dir, &report); err == nil || !strings.Contains(report.String(), "cause_mix has unknown source") {
+		t.Fatalf("contentlint accepted a Territory-year with no cause mix: %v\n%s", err, report.String())
+	}
+}
+
 func TestLintRejectsRomanizedChineseNativeName(t *testing.T) {
 	dir := t.TempDir()
 	if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {

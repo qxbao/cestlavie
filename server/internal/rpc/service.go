@@ -386,6 +386,9 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		v.Occupations = jobOffersPB(jobs)
 		v.CredentialCatalogue = credentialsPB(credentials)
 	}
+	if sl.Stage() == engine.StageJudgment {
+		v.DeathLine = l.DeathLine()
+	}
 	if id := sl.Arriving(); id != "" {
 		im := sl.Content().Afterlife.Imprint(id)
 		v.ArrivingImprint = &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Left: int32(im.Lives)}
@@ -549,7 +552,7 @@ func nominalConversionPB(q engine.NominalConversion) *pb.NominalConversion {
 
 func yearPB(y engine.Year) *pb.Year {
 	out := &pb.Year{
-		Year: int32(y.Year), Age: int32(y.Age), Died: y.Died, Stats: statsPB(y.Stats),
+		Year: int32(y.Year), Age: int32(y.Age), Died: y.Died, DeathCause: y.DeathCause, Stats: statsPB(y.Stats),
 		Skills: skillsPB(y.Skills), Figures: figuresPB(y.Figures), Living: figuresPB(y.Living), OpenPursuits: y.Open,
 		RealmStats: skillsPB(y.Realm), RealmId: y.RealmID, Picture: picturePB(y.Picture),
 		Money: moneyPB(y.Money), AfterlifeMoney: y.AfterlifeMoney, AfterlifeSpending: spendingPB(y.AfterlifeSpending),

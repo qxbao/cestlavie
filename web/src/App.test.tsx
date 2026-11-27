@@ -132,9 +132,10 @@ const fake = {
         return {
           life: view(1, 1903, 3, {
             status: 2, legacy, stage: "judgment", pending: judgmentScene, identity: identity(fake.firstName),
+            deathLine: "Bạn qua đời vì bệnh lao.",
             judgment: { faith: "buddhist", dissolution: false, realm: "shadow", realmName: "Cõi Âm", text: judgmentScene.text },
           }),
-          years: [y(1903, { died: true, entries: [{ text: "Bạn đã qua đời." }] })],
+          years: [y(1903, { died: true, entries: [{ text: "Bạn qua đời vì bệnh lao." }] })],
         };
       case "afterlife":
         return {
@@ -282,6 +283,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   fireEvent.click(screen.getByText("Nhận việc ở lò gốm"));
   expect(await screen.findByText("Vì tay nghề vững vàng.")).toBeTruthy();
   expect(await screen.findByText("Kiếp đã kết thúc")).toBeTruthy();
+  expect(screen.getByText("Bạn qua đời vì bệnh lao.")).toBeTruthy();
   expect(screen.getByText("An Bình")).toBeTruthy();
   expect(screen.getByText("Nữ")).toBeTruthy();
   expect(screen.getByText("Ham tìm hiểu")).toBeTruthy();

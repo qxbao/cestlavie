@@ -33,6 +33,9 @@ judgment:
       - when: "devotion >= 60 && deeds.charity + deeds.devotion + deeds.service >= 3"
         realm: heaven
         text: Công đức và lòng tin của bạn đủ đầy, rành rọt. Mười điện tiễn bạn lên Thiên Đình.
+      - when: 'age < 30 && death_cause in ["homicide", "war"]'
+        realm: wrongly_dead
+        text: Bạn mất mạng vì bạo lực khi tuổi đời còn trẻ. Thập Điện xét nỗi oan và đưa bạn vào Uổng Tử Thành.
       - when: "age < 30 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud == 0"
         realm: wrongly_dead
         text: Bạn ra đi sớm khi chưa mắc tội nào. Mười điện xét thấy oan ức, đưa bạn vào Uổng Tử Thành.
@@ -64,6 +67,9 @@ judgment:
       - when: "devotion >= 40"
         realm: ancestors
         text: Nghi lễ của người sống đã mở lối. Bạn bước vào cõi tổ tiên, nơi bao linh hồn thân thuộc đang quây quần.
+      - when: 'age < 30 && death_cause in ["homicide", "war"]'
+        realm: wrongly_dead
+        text: Bạn mất mạng vì bạo lực khi tuổi đời còn trẻ. Thập Điện xét nỗi oan và đưa bạn vào Uổng Tử Thành.
       - when: "age < 30 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud == 0"
         realm: wrongly_dead
         text: Bạn ra đi sớm khi chưa mắc tội nào. Mười điện xét thấy oan ức, đưa bạn vào Uổng Tử Thành.
@@ -91,6 +97,9 @@ judgment:
       - when: "devotion >= 40"
         realm: ancestors
         text: Con cháu vẫn thắp hương gọi tên bạn. Bạn về cõi tổ tiên, nơi những người đi trước đã chờ sẵn.
+      - when: 'age < 30 && death_cause in ["homicide", "war"]'
+        realm: wrongly_dead
+        text: Bạn mất mạng vì bạo lực khi tuổi đời còn trẻ. Thập Điện xét nỗi oan và đưa bạn vào Uổng Tử Thành.
       - when: "age < 30 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud == 0"
         realm: wrongly_dead
         text: Bạn đi quá sớm khi chưa mắc nợ ai. Người đời thương tiếc gọi là chết oan, đưa bạn vào Uổng Tử Thành.

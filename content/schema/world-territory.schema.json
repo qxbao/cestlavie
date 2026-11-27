@@ -76,9 +76,41 @@
             "standing",
             "currency",
             "price_level",
-            "sectors"
+            "sectors",
+            "cause_mix",
+            "maternal_mortality"
           ],
           "properties": {
+            "cause_mix": {
+              "type": "object",
+              "description": "Sourced shares of deaths by cause, summing to 1.",
+              "additionalProperties": false,
+              "required": ["s", "e", "v"],
+              "properties": {
+                "s": {"type": "string", "minLength": 1},
+                "e": {"type": "boolean"},
+                "v": {
+                  "type": "object",
+                  "propertyNames": {
+                    "enum": ["cholera", "tuberculosis", "infection", "famine", "battle", "war",
+                      "homicide", "road_accident", "other_accident", "lung_cancer", "cancer",
+                      "cardiovascular", "liver_disease", "overdose", "other", "influenza"]
+                  },
+                  "additionalProperties": {"type": "number", "minimum": 0, "maximum": 1}
+                }
+              }
+            },
+            "maternal_mortality": {
+              "description": "Maternal death risk per live birth, source ID, and estimate flag.",
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "prefixItems": [
+                {"type": "number", "minimum": 0, "maximum": 1},
+                {"type": "string", "minLength": 1},
+                {"type": "boolean"}
+              ]
+            },
             "currency": {
               "type": "object",
               "additionalProperties": false,

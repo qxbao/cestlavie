@@ -168,6 +168,11 @@ func TestEndOfTheThreeWorldsFindsALife(t *testing.T) {
 			for _, y := range l.Advance() {
 				for _, e := range y.Entries {
 					if e.EventID == engine.EndOfWorldsEvent {
+						if !y.Died || y.DeathCause != "end_of_worlds" || !slices.ContainsFunc(y.Entries, func(entry engine.Entry) bool {
+							return entry.EventID == "death" && entry.Text == l.DeathLine() && entry.Text != ""
+						}) {
+							t.Fatalf("the End in %d must record a death and its cause, got %+v", y.Year, y.Entries)
+						}
 						found = append(found, y.Year)
 					}
 				}

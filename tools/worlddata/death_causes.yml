@@ -1,0 +1,76 @@
+# Project-authored percentages of all deaths. See docs/data-sources.md for the
+# historical references and method. Omitted causes have zero baseline weight.
+profiles:
+  early_europe: {cholera: 5, tuberculosis: 16, infection: 34, homicide: 1, other_accident: 5, lung_cancer: 0.5, cancer: 2, cardiovascular: 9, liver_disease: 1.5, other: 26}
+  early_usa: {cholera: 4, tuberculosis: 15, infection: 32, homicide: 2, other_accident: 6, lung_cancer: 0.5, cancer: 3, cardiovascular: 11, liver_disease: 1.5, other: 25}
+  early_asia: {cholera: 9, tuberculosis: 13, infection: 38, famine: 3, homicide: 1, other_accident: 3, lung_cancer: 0.3, cancer: 2, cardiovascular: 6, liver_disease: 1.7, overdose: 0.2, other: 22.8}
+  transition_europe: {cholera: 0.5, tuberculosis: 10, infection: 25, homicide: 0.5, road_accident: 1, other_accident: 5, lung_cancer: 1, cancer: 8, cardiovascular: 23, liver_disease: 2, other: 24}
+  transition_usa: {cholera: 0.2, tuberculosis: 9, infection: 20, homicide: 1.5, road_accident: 2, other_accident: 5, lung_cancer: 2, cancer: 9, cardiovascular: 26, liver_disease: 2, other: 23.3}
+  transition_asia: {cholera: 5, tuberculosis: 15, infection: 34, famine: 2, homicide: 1, road_accident: 0.5, other_accident: 4, lung_cancer: 0.5, cancer: 3, cardiovascular: 10, liver_disease: 2, overdose: 0.2, other: 22.8}
+  postwar_west: {tuberculosis: 2, infection: 8, homicide: 1, road_accident: 3, other_accident: 4, lung_cancer: 4, cancer: 13, cardiovascular: 44, liver_disease: 2, other: 19}
+  postwar_asia: {cholera: 1, tuberculosis: 10, infection: 26, famine: 0.5, homicide: 1, road_accident: 2, other_accident: 4, lung_cancer: 1, cancer: 5, cardiovascular: 21, liver_disease: 2.5, overdose: 0.1, other: 25.9}
+  late_west: {tuberculosis: 0.3, infection: 6, homicide: 1, road_accident: 2, other_accident: 3, lung_cancer: 7, cancer: 15, cardiovascular: 43, liver_disease: 2, overdose: 0.7, other: 20}
+  late_asia: {cholera: 0.2, tuberculosis: 5, infection: 20, famine: 0.2, homicide: 1, road_accident: 3, other_accident: 4, lung_cancer: 2, cancer: 7, cardiovascular: 30, liver_disease: 3, overdose: 0.1, other: 24.5}
+  modern_uk: {tuberculosis: 0.1, infection: 6, homicide: 0.1, road_accident: 0.4, other_accident: 2, lung_cancer: 5.5, cancer: 20, cardiovascular: 31, liver_disease: 2, overdose: 0.4, other: 32.5}
+  modern_usa: {tuberculosis: 0.1, infection: 6, homicide: 0.8, road_accident: 1.4, other_accident: 3, lung_cancer: 5, cancer: 17, cardiovascular: 32, liver_disease: 2, overdose: 2.7, other: 30}
+  modern_russia: {tuberculosis: 1, infection: 5, homicide: 1.4, road_accident: 1.5, other_accident: 3.5, lung_cancer: 3, cancer: 11, cardiovascular: 48, liver_disease: 3, overdose: 0.6, other: 22}
+  modern_china: {tuberculosis: 0.4, infection: 5, homicide: 0.2, road_accident: 2, other_accident: 3, lung_cancer: 6, cancer: 15, cardiovascular: 42, liver_disease: 2, overdose: 0.1, other: 24.3}
+  modern_india: {cholera: 0.1, tuberculosis: 3, infection: 14, homicide: 0.5, road_accident: 2.5, other_accident: 3, lung_cancer: 1, cancer: 8, cardiovascular: 29, liver_disease: 2, overdose: 0.2, other: 36.7}
+  modern_vietnam: {cholera: 0.1, tuberculosis: 2, infection: 10, homicide: 0.4, road_accident: 3, other_accident: 3, lung_cancer: 4, cancer: 12, cardiovascular: 32, liver_disease: 4, overdose: 0.5, other: 29}
+
+# Each baseline holds until the next change. The latest profile also serves as
+# the baseline through 2075. Future distributions are estimates.
+timelines:
+  uk:      {1850: early_europe, 1900: transition_europe, 1945: postwar_west, 1975: late_west, 2000: modern_uk}
+  usa:     {1850: early_usa, 1900: transition_usa, 1945: postwar_west, 1975: late_west, 2000: modern_usa}
+  russia:  {1850: early_europe, 1900: transition_europe, 1945: postwar_west, 1975: late_west, 2000: modern_russia}
+  china:   {1850: early_asia, 1900: transition_asia, 1945: postwar_asia, 1975: late_asia, 2000: modern_china}
+  india:   {1850: early_asia, 1900: transition_asia, 1945: postwar_asia, 1975: late_asia, 2000: modern_india}
+  vietnam: {1850: early_asia, 1900: transition_asia, 1945: postwar_asia, 1975: late_asia, 2000: modern_vietnam}
+
+# Shocks reserve a share of deaths during inclusive windows. Remaining deaths
+# follow the baseline proportions. The Territory-only rows refine Vietnam.
+shocks:
+  all:
+    - {from: 1918, to: 1918, shares: {influenza: 12}}
+    - {from: 1919, to: 1919, shares: {influenza: 5}}
+  uk:
+    - {from: 1914, to: 1918, shares: {battle: 8, war: 0.3}}
+    - {from: 1939, to: 1945, shares: {battle: 3, war: 2}}
+  usa:
+    - {from: 1861, to: 1865, shares: {battle: 8, war: 3}}
+    - {from: 1917, to: 1918, shares: {battle: 1.5}}
+    - {from: 1942, to: 1945, shares: {battle: 2.5}}
+  russia:
+    - {from: 1914, to: 1921, shares: {battle: 9, war: 6}}
+    - {from: 1941, to: 1945, shares: {battle: 14, war: 20}}
+  china:
+    - {from: 1850, to: 1864, shares: {battle: 3, war: 13}}
+    - {from: 1937, to: 1945, shares: {battle: 5, war: 12}}
+    - {from: 1946, to: 1949, shares: {battle: 4, war: 7}}
+    - {from: 1959, to: 1961, shares: {famine: 25}}
+  india:
+    - {from: 1943, to: 1944, shares: {famine: 8}}
+    - {from: 1947, to: 1948, shares: {war: 2, homicide: 2}}
+  vietnam:
+    - {from: 1946, to: 1954, shares: {battle: 3, war: 4}}
+    - {from: 1965, to: 1975, shares: {battle: 5, war: 6}}
+  vietnam_north:
+    - {from: 1944, to: 1945, shares: {famine: 23}}
+  vietnam_north_central:
+    - {from: 1944, to: 1945, shares: {famine: 12}}
+    - {from: 1965, to: 1972, shares: {war: 3}}
+  vietnam_south_central:
+    - {from: 1965, to: 1975, shares: {battle: 2, war: 5}}
+  vietnam_south:
+    - {from: 1965, to: 1975, shares: {battle: 2, war: 2}}
+
+# Rounded estimates of maternal deaths per 100,000 live births. Interpolate
+# between anchors and hold the last value through the end of the timeline.
+maternal_per_100000_births:
+  uk:      {1850: 600, 1900: 450, 1950: 90, 2000: 12, 2023: 10}
+  usa:     {1850: 750, 1900: 700, 1950: 90, 2000: 14, 2023: 20}
+  russia:  {1850: 850, 1900: 750, 1950: 240, 2000: 55, 2023: 14}
+  china:   {1850: 1000, 1900: 900, 1950: 750, 2000: 60, 2023: 18}
+  india:   {1850: 1100, 1900: 1000, 1950: 800, 2000: 380, 2023: 80}
+  vietnam: {1850: 1000, 1900: 900, 1950: 650, 2000: 100, 2023: 50}

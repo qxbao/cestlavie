@@ -55,20 +55,22 @@ type Shares struct {
 }
 
 type yearRow struct {
-	Births         Value         `yaml:"births"`
-	MaleBirthShare Value         `yaml:"male_birth_share"`
-	Pop            Value         `yaml:"pop"`
-	U5             Value         `yaml:"u5"`
-	Adult          Value         `yaml:"adult"`
-	Old            Value         `yaml:"old"`
-	E0             Value         `yaml:"e0"`
-	GDP            Value         `yaml:"gdp"`
-	Gini           Value         `yaml:"gini"`
-	Faith          Shares        `yaml:"faith"`
-	Standing       Shares        `yaml:"standing"`
-	Currency       currencyRow   `yaml:"currency"`
-	PriceLevel     Value         `yaml:"price_level"`
-	Sectors        employmentRow `yaml:"sectors"`
+	Births            Value         `yaml:"births"`
+	MaleBirthShare    Value         `yaml:"male_birth_share"`
+	Pop               Value         `yaml:"pop"`
+	U5                Value         `yaml:"u5"`
+	Adult             Value         `yaml:"adult"`
+	Old               Value         `yaml:"old"`
+	E0                Value         `yaml:"e0"`
+	GDP               Value         `yaml:"gdp"`
+	Gini              Value         `yaml:"gini"`
+	Faith             Shares        `yaml:"faith"`
+	Standing          Shares        `yaml:"standing"`
+	Currency          currencyRow   `yaml:"currency"`
+	PriceLevel        Value         `yaml:"price_level"`
+	Sectors           employmentRow `yaml:"sectors"`
+	CauseMix          Shares        `yaml:"cause_mix"`
+	MaternalMortality Value         `yaml:"maternal_mortality"`
 }
 
 type dataFile struct {
@@ -113,19 +115,21 @@ type worldFile struct {
 
 // TerritoryYear is the data of one Territory in one year.
 type TerritoryYear struct {
-	Births, Pop    float64
-	MaleBirthShare float64
-	E0             float64 // life expectancy at birth, as published (the model is checked against it)
-	GDP            float64 // GDP per capita, PPP, international dollars
-	Gini           float64 // 0–1
-	Mortality      Mortality
-	Faith          []float64 // by FaithIDs
-	Standing       []float64 // by StandingIDs
-	Currency       Currency
-	PriceLevel     Value   // continuous Territory price index, 2010 = 100
-	NominalIndex   float64 // period cash units per 2010 unit, adjusted for price level
-	CurrencyChange *CurrencyChange
-	Sectors        EmploymentShares
+	Births, Pop       float64
+	MaleBirthShare    float64
+	E0                float64 // life expectancy at birth, as published (the model is checked against it)
+	GDP               float64 // GDP per capita, PPP, international dollars
+	Gini              float64 // 0–1
+	Mortality         Mortality
+	Faith             []float64 // by FaithIDs
+	Standing          []float64 // by StandingIDs
+	Currency          Currency
+	PriceLevel        Value   // continuous Territory price index, 2010 = 100
+	NominalIndex      float64 // period cash units per 2010 unit, adjusted for price level
+	CurrencyChange    *CurrencyChange
+	Sectors           EmploymentShares
+	CauseMix          []float64 // by DeathCauseIDs
+	MaternalMortality float64   // risk per live birth
 }
 
 // Territory is a stable geographic area (modern borders) with its Polities and yearly data.
@@ -365,11 +369,13 @@ func buildYears(id string, df *dataFile, from, to int, srcs map[string]Source, b
 		check("gdp", row.GDP, 10, 1e7)
 		check("gini", row.Gini, 0, 0.95)
 		check("price_level", row.PriceLevel, math.SmallestNonzeroFloat64, math.MaxFloat64)
+		check("maternal_mortality", row.MaternalMortality, 0, 1)
 		currency := loadCurrency(row.Currency, where, srcs, bad)
 		sectors := loadEmployment(row.Sectors, where, srcs, bad)
 		faith, ok1 := shares(where, "faith", row.Faith, FaithIDs, srcs, bad)
 		standing, ok2 := shares(where, "standing", row.Standing, StandingIDs, srcs, bad)
-		if !ok1 || !ok2 {
+		causes, ok3 := shares(where, "cause_mix", row.CauseMix, DeathCauseIDs[:], srcs, bad)
+		if !ok1 || !ok2 || !ok3 {
 			continue
 		}
 		out[y-from] = TerritoryYear{
@@ -377,7 +383,8 @@ func buildYears(id string, df *dataFile, from, to int, srcs map[string]Source, b
 			MaleBirthShare: row.MaleBirthShare.V,
 			Mortality:      NewMortality(row.U5.V, row.Adult.V, row.Old.V),
 			Faith:          faith, Standing: standing,
-			Currency: currency, PriceLevel: row.PriceLevel, Sectors: sectors,
+			Currency: currency, PriceLevel: row.PriceLevel, Sectors: sectors, CauseMix: causes,
+			MaternalMortality: row.MaternalMortality.V,
 		}
 	}
 	return out

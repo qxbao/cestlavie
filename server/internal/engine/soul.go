@@ -412,7 +412,7 @@ func (s *Soul) endLife() {
 	}
 	s.imprints = kept
 	l := s.life
-	s.verdict = JudgeAs(s.c, l.Territory().ID, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds())
+	s.verdict = judgeAs(s.c, l.Territory().ID, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds(), l.deathCause)
 	s.stage = StageJudgment
 	rec := LifeRecord{Identity: l.Identity(), No: s.lives, BirthYear: l.Origin().Year, Territory: l.Territory().ID, Faith: l.Faith(), Age: l.Age(),
 		Realm: s.verdict.Realm, Realms: []string{}, Kalpa: s.kalpa, Scenarios: l.Scenarios()}

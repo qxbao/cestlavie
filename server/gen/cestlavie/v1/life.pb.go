@@ -2855,8 +2855,9 @@ type Year struct {
 	AfterlifeIncome *AfterlifeIncome `protobuf:"bytes,16,opt,name=afterlife_income,json=afterlifeIncome,proto3" json:"afterlife_income,omitempty"`
 	// Use these while displaying this year. Gate and potion scenes use LifeView.afterlife_spending.
 	AfterlifeSpending []*AfterlifeSpendOption `protobuf:"bytes,17,rep,name=afterlife_spending,json=afterlifeSpending,proto3" json:"afterlife_spending,omitempty"`
-	Work              *WorkView               `protobuf:"bytes,18,opt,name=work,proto3" json:"work,omitempty"`               // Life only, at the same moment as stats
-	Investments       *InvestmentView         `protobuf:"bytes,19,opt,name=investments,proto3" json:"investments,omitempty"` // use the options of the year on screen
+	Work              *WorkView               `protobuf:"bytes,18,opt,name=work,proto3" json:"work,omitempty"`                               // Life only, at the same moment as stats
+	Investments       *InvestmentView         `protobuf:"bytes,19,opt,name=investments,proto3" json:"investments,omitempty"`                 // use the options of the year on screen
+	DeathCause        string                  `protobuf:"bytes,20,opt,name=death_cause,json=deathCause,proto3" json:"death_cause,omitempty"` // cause id, set in the final mortal year
 	unknownFields     protoimpl.UnknownFields
 	sizeCache         protoimpl.SizeCache
 }
@@ -3022,6 +3023,13 @@ func (x *Year) GetInvestments() *InvestmentView {
 		return x.Investments
 	}
 	return nil
+}
+
+func (x *Year) GetDeathCause() string {
+	if x != nil {
+		return x.DeathCause
+	}
+	return ""
 }
 
 // The verdict of Judgment, shown as a qualitative scene (no numbers).
@@ -3559,6 +3567,7 @@ type LifeView struct {
 	Occupations         []*JobOffer             `protobuf:"bytes,44,rep,name=occupations,proto3" json:"occupations,omitempty"` // catalogue for direct applications
 	CredentialCatalogue []*CredentialView       `protobuf:"bytes,45,rep,name=credential_catalogue,json=credentialCatalogue,proto3" json:"credential_catalogue,omitempty"`
 	Investments         *InvestmentView         `protobuf:"bytes,46,opt,name=investments,proto3" json:"investments,omitempty"`
+	DeathLine           string                  `protobuf:"bytes,47,opt,name=death_line,json=deathLine,proto3" json:"death_line,omitempty"` // Vietnamese death line, set while awaiting Judgment
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -3913,6 +3922,13 @@ func (x *LifeView) GetInvestments() *InvestmentView {
 		return x.Investments
 	}
 	return nil
+}
+
+func (x *LifeView) GetDeathLine() string {
+	if x != nil {
+		return x.DeathLine
+	}
+	return ""
 }
 
 type CreateGuestSoulRequest struct {
@@ -5430,7 +5446,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x06offers\x18\x05 \x03(\v2\x16.cestlavie.v1.JobOfferR\x06offers\x12\x18\n" +
 	"\aretired\x18\x06 \x01(\bR\aretired\x12>\n" +
 	"\vcredentials\x18\a \x03(\v2\x1c.cestlavie.v1.CredentialViewR\vcredentials\x12\x14\n" +
-	"\x05focus\x18\b \x01(\tR\x05focus\"\xf1\a\n" +
+	"\x05focus\x18\b \x01(\tR\x05focus\"\x92\b\n" +
 	"\x04Year\x12\x12\n" +
 	"\x04year\x18\x01 \x01(\x05R\x04year\x12\x10\n" +
 	"\x03age\x18\x02 \x01(\x05R\x03age\x12-\n" +
@@ -5452,7 +5468,9 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x10afterlife_income\x18\x10 \x01(\v2\x1d.cestlavie.v1.AfterlifeIncomeR\x0fafterlifeIncome\x12Q\n" +
 	"\x12afterlife_spending\x18\x11 \x03(\v2\".cestlavie.v1.AfterlifeSpendOptionR\x11afterlifeSpending\x12*\n" +
 	"\x04work\x18\x12 \x01(\v2\x16.cestlavie.v1.WorkViewR\x04work\x12>\n" +
-	"\vinvestments\x18\x13 \x01(\v2\x1c.cestlavie.v1.InvestmentViewR\vinvestments\x1a9\n" +
+	"\vinvestments\x18\x13 \x01(\v2\x1c.cestlavie.v1.InvestmentViewR\vinvestments\x12\x1f\n" +
+	"\vdeath_cause\x18\x14 \x01(\tR\n" +
+	"deathCause\x1a9\n" +
 	"\vSkillsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\x1a=\n" +
@@ -5496,7 +5514,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x05gifts\x18\x04 \x03(\tR\x05gifts\x12\x1f\n" +
 	"\vnative_name\x18\x05 \x01(\tR\n" +
 	"nativeName\x12\x16\n" +
-	"\x06pinyin\x18\x06 \x01(\tR\x06pinyin\"\xff\x0f\n" +
+	"\x06pinyin\x18\x06 \x01(\tR\x06pinyin\"\x9e\x10\n" +
 	"\bLifeView\x12\x17\n" +
 	"\alife_id\x18\x01 \x01(\tR\x06lifeId\x12\x1d\n" +
 	"\n" +
@@ -5548,7 +5566,9 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x04work\x18+ \x01(\v2\x16.cestlavie.v1.WorkViewR\x04work\x128\n" +
 	"\voccupations\x18, \x03(\v2\x16.cestlavie.v1.JobOfferR\voccupations\x12O\n" +
 	"\x14credential_catalogue\x18- \x03(\v2\x1c.cestlavie.v1.CredentialViewR\x13credentialCatalogue\x12>\n" +
-	"\vinvestments\x18. \x01(\v2\x1c.cestlavie.v1.InvestmentViewR\vinvestments\x1a9\n" +
+	"\vinvestments\x18. \x01(\v2\x1c.cestlavie.v1.InvestmentViewR\vinvestments\x12\x1d\n" +
+	"\n" +
+	"death_line\x18/ \x01(\tR\tdeathLine\x1a9\n" +
 	"\vSkillsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\";\n" +

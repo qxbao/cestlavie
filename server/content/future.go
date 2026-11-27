@@ -17,18 +17,22 @@ const AllTerritories = "all"
 
 // Modifier names of a scenario: what it does to the Territory–year data of its window.
 const (
-	ModMortality = "mortality" // multiplies the yearly death risk (0.2–5)
-	ModGDP       = "gdp"       // multiplies GDP per capita (0.2–3)
-	ModGini      = "gini"      // adds to income inequality (−0.2–0.2)
-	ModUnrest    = "unrest"    // adds to the unrest the cards read as `unrest` (0–1)
+	ModMortality    = "mortality"     // multiplies the yearly death risk (0.2–5)
+	ModBattleDeaths = "battle_deaths" // adds weight for combatant deaths (0–1)
+	ModWarDeaths    = "war_deaths"    // adds weight for civilian war deaths (0–1)
+	ModGDP          = "gdp"           // multiplies GDP per capita (0.2–3)
+	ModGini         = "gini"          // adds to income inequality (−0.2–0.2)
+	ModUnrest       = "unrest"        // adds to the unrest the cards read as `unrest` (0–1)
 )
 
 // modifierRange is the allowed range of each modifier.
 var modifierRange = map[string][2]float64{
-	ModMortality: {0.2, 5},
-	ModGDP:       {0.2, 3},
-	ModGini:      {-0.2, 0.2},
-	ModUnrest:    {0, 1},
+	ModMortality:    {0.2, 5},
+	ModBattleDeaths: {0, 1},
+	ModWarDeaths:    {0, 1},
+	ModGDP:          {0.2, 3},
+	ModGini:         {-0.2, 0.2},
+	ModUnrest:       {0, 1},
 }
 
 // Scenario is an authored future of 2025–2075: it may happen (Probability), then bends the data of the

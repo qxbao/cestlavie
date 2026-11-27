@@ -232,7 +232,7 @@ func (l *Life) hasAlive(role string) bool {
 // ageFigures runs a year of the roster: everyone ages, may die, may have children, and
 // loyalty drifts. An accomplice whose loyalty has fallen too low may betray the Life, which
 // turns them into an enemy and raises Heat.
-func (l *Life) ageFigures() []Entry {
+func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 	cfg := l.c.Life.Figures
 	text := func(t, name string) string { return strings.ReplaceAll(t, "{name}", name) }
 	m := &l.terr.At(l.year).Mortality
@@ -274,10 +274,10 @@ func (l *Life) ageFigures() []Entry {
 
 	if l.canHaveChild() && l.rng.Float64() < cfg.ChildChance {
 		if c := l.newChild(); c != nil {
-			out = append(out, Entry{EventID: "figure_child", Text: text(cfg.Texts.Child, c.Name)})
+			return append(out, Entry{EventID: "figure_child", Text: text(cfg.Texts.Child, c.Name)}), true
 		}
 	}
-	return out
+	return out, false
 }
 
 // canHaveChild: a living spouse of child-bearing age, an adult Life and room for another child.

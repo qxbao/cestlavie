@@ -95,13 +95,14 @@ type Judgment struct {
 	Rules    []JudgmentRule `yaml:"rules"`
 }
 
-// JudgmentEnv is what Judgment rules see: the Faith, Devotion and the neutral Deed log (ADR 0002).
+// JudgmentEnv gives Faith rules the neutral Deed log and facts about the Life and its death (ADR 0002).
 type JudgmentEnv struct {
-	Faith    string         `expr:"faith"`
-	Branch   string         `expr:"branch"` // the denomination within the Faith ("" if it has none)
-	Devotion int            `expr:"devotion"`
-	Deeds    map[string]int `expr:"deeds"` // count by Deed kind
-	Age      int            `expr:"age"`
+	Faith      string         `expr:"faith"`
+	Branch     string         `expr:"branch"` // the denomination within the Faith ("" if it has none)
+	Devotion   int            `expr:"devotion"`
+	Deeds      map[string]int `expr:"deeds"` // count by Deed kind
+	Age        int            `expr:"age"`
+	DeathCause string         `expr:"death_cause"` // empty when there was no mortal death
 	// Realm is the Realm Judgment chose; only Role entry conditions see it.
 	Realm string `expr:"realm"`
 }

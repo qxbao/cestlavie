@@ -101,13 +101,14 @@ type Life struct {
 	NominalUnits2010 map[string]float64 `yaml:"nominal_units_2010"` // estimated local units per international dollar
 	Debt             *Debt              `yaml:"debt"`
 	// HeatCooling is how much Heat disappears every year.
-	HeatCooling int          `yaml:"heat_cooling"`
-	EventChance float64      `yaml:"event_chance"`
-	BirthText   string       `yaml:"birth_text"`
-	DeathText   string       `yaml:"death_text"`
-	Deeds       []string     `yaml:"deeds"` // ids of the neutral Deeds events may record
-	Figures     FigureConfig `yaml:"figures"`
-	Explain     Explain      `yaml:"explain"`
+	HeatCooling int               `yaml:"heat_cooling"`
+	EventChance float64           `yaml:"event_chance"`
+	BirthText   string            `yaml:"birth_text"`
+	DeathText   string            `yaml:"death_text"`
+	DeathCauses map[string]string `yaml:"death_causes"`
+	Deeds       []string          `yaml:"deeds"` // ids of the neutral Deeds events may record
+	Figures     FigureConfig      `yaml:"figures"`
+	Explain     Explain           `yaml:"explain"`
 }
 
 // FigureConfig drives the persistent roster of Figures.
@@ -527,6 +528,20 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 // checkLife validates the Life settings added with the Life systems.
 func (b *Bundle) checkLife(add func(file string, err error)) {
 	l, bad := &b.Life, func(format string, a ...any) { add("life.yml", fmt.Errorf(format, a...)) }
+	if strings.Count(l.DeathText, "{cause}") != 1 {
+		bad("death_text must contain one {cause} placeholder")
+	}
+	causes := slices.Concat(DeathCauseIDs[:], specialDeathCauses)
+	for _, id := range causes {
+		if strings.TrimSpace(l.DeathCauses[id]) == "" {
+			bad("death_causes missing text for %q", id)
+		}
+	}
+	for id := range l.DeathCauses {
+		if !slices.Contains(causes, id) {
+			bad("death_causes has unknown cause %q", id)
+		}
+	}
 	if l.StartSkill < 0 || l.StartSkill > 100 {
 		bad("start_skill %d is outside [0,100]", l.StartSkill)
 	}

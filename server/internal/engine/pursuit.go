@@ -89,7 +89,7 @@ func (l *Life) SetPursuit(year int, main, second string) error {
 
 // yearly runs the year-by-year growth that is not an event: the Pursuits' growth and chance
 // meetings, Heat cooling and the roster of Figures.
-func (l *Life) yearly() []Entry {
+func (l *Life) yearly() (entries []Entry, childBorn bool) {
 	var out []Entry
 	// A Pursuit the Life has aged or moved out of is dropped back to the default.
 	env := l.env()
@@ -105,7 +105,8 @@ func (l *Life) yearly() []Entry {
 		out = append(out, l.pursue(l.c.Pursuit(l.second))...)
 	}
 	l.apply(content.StatHeat, -l.c.Life.HeatCooling)
-	return append(out, l.ageFigures()...)
+	figures, childBorn := l.ageFigures()
+	return append(out, figures...), childBorn
 }
 
 // pursue applies one year of a Pursuit: stats, Skills and chance meetings.

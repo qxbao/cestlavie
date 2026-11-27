@@ -213,6 +213,43 @@ func playToJudgment(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth
 	return d
 }
 
+func TestDeathCauseJudgment(t *testing.T) {
+	c := loadSample(t)
+	c.Life.EventChance, c.Life.Debt, c.Occupations = 1, nil, nil
+	const born, died = 1900, 1924
+	uk := c.World.Territory("uk")
+	for year := born; year < died; year++ {
+		uk.At(year).Mortality = content.NewMortality(0, 0, 0)
+	}
+	uk.At(died).Mortality = content.NewMortality(0, 1, 1)
+	for _, tc := range []struct {
+		cause   string
+		outcome content.Outcome
+		realm   string
+	}{
+		{"battle", content.Outcome{Weight: 1, Faith: "other", Branch: "asatru"}, "valhalla"},
+		{"tuberculosis", content.Outcome{Weight: 1, Faith: "other", Branch: "asatru"}, "hel"},
+		{"homicide", content.Outcome{Weight: 1, Faith: "folk", Deeds: []string{"theft"}}, "wrongly_dead"},
+		{"tuberculosis", content.Outcome{Weight: 1, Faith: "folk", Deeds: []string{"theft"}}, "ten_courts"},
+	} {
+		t.Run(tc.realm, func(t *testing.T) {
+			mix := make([]float64, len(content.DeathCauseIDs))
+			mix[slices.Index(content.DeathCauseIDs[:], tc.cause)] = 1
+			uk.At(died).CauseMix = mix
+			c.Events = []*content.Event{{ID: "judgment_fixture", Weight: 1, Once: true, Outcomes: []content.Outcome{tc.outcome}}}
+			d := playToJudgment(t, c, 7, engine.Birth{Year: born, Territory: "uk"})
+			firstLife := d.segs[len(d.segs)-1].Years
+			last := firstLife[len(firstLife)-1]
+			if last.Age != died-born || last.DeathCause != tc.cause {
+				t.Fatalf("expected %s death at age %d, got %s at age %d", tc.cause, died-born, last.DeathCause, last.Age)
+			}
+			if v := d.s.Verdict(); v.Realm != tc.realm {
+				t.Fatalf("%s death led to %s, want %s", tc.cause, v.Realm, tc.realm)
+			}
+		})
+	}
+}
+
 // Judgment picks the first Realm from the Faith's rules over the Deed log and Devotion; changing only
 // the Deed log, or only Devotion, changes the Realm. Only confirmed atheism dissolves a Soul, and a Life
 // recorded as "no religion" is judged as folk religion.

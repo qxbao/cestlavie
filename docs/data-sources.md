@@ -34,6 +34,7 @@ modified (interpolated, split, recombined); no endorsement by the United Nations
 | `e0` | life expectancy at birth, as published | WPP `LEx` from 1950; before 1950 era anchors. It is the reference the engine is checked against |
 | `gdp`, `gini` | GDP per capita (PPP, international dollars); income Gini (0–1) | Gapminder; after the last published year GDP follows a neutral growth baseline and Gini is held (estimated) |
 | `faith`, `standing` | Faith shares; Birth Standing shares (free / slave / serf / caste / persecuted) | project estimates at historical rates, interpolated between anchor years |
+| `cause_mix` | shares of deaths by cause in the Territory and year of death | source id `death_cause_estimate`. All entries are project estimates. |
 
 ## Known limits ("true to the spirit of the era")
 
@@ -56,6 +57,49 @@ make world-data
 ```
 
 `fetch -update-lock` re-pins the raw files after deliberately changing a source URL.
+
+## Causes of death
+
+`tools/worlddata/death_causes.yml` contains all-age cause shares for the game. The
+early profiles reflect the prominence of tuberculosis and other infections before
+the rise of cancer and cardiovascular disease as leading causes in national
+registers. The modern profiles follow the broad national patterns in the WHO's
+2000–2021 estimates. These are authored percentages with grouped causes and an
+unclassified remainder. They reproduce no third-party data tables.
+
+- Office for National Statistics, [Causes of death over 100 years](https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/articles/causesofdeathover100years/2017-09-18),
+  for the transition from infectious to noncommunicable diseases in England and Wales.
+- World Health Organization, [Global Health Estimates](https://www.who.int/data/global-health-estimates),
+  for the relative importance of modern causes in each country, and
+  [Cholera](https://www.who.int/news-room/fact-sheets/detail/cholera), for the historical
+  pandemics and current distribution.
+- [Correlates of War War Data](https://correlatesofwar.org/data-sets/cow-war/) and
+  [UCDP Battle-Related Deaths](https://ucdp.uu.se/downloads/), for war timing,
+  including the renewed Chinese Civil War from 1946 through 1949.
+  David G. Marr, *Vietnam 1945: The Quest for Power*, and Amartya Sen, *Poverty and
+  Famines*, inform the Vietnam and Bengal famine windows. The event windows and
+  the combatant and civilian shares are gameplay approximations.
+- The CDC's [1918 pandemic history](https://archive.cdc.gov/www_cdc_gov/flu/pandemic-resources/1918-pandemic-h1n1.html)
+  informs a separate influenza share in 1918 and 1919. The shared shares across
+  Territories are gameplay estimates.
+- The UN Office on Drugs and Crime, [A Century of International Drug Control](https://www.unodc.org/documents/data-and-analysis/Studies/100_Years_of_Drug_Control.pdf),
+  documents historical opium use. Early Asian profiles reserve a small estimated
+  overdose share so the opium Habit can affect the draw.
+- The WHO, [Trends in Maternal Mortality 2000 to 2023](https://www.who.int/publications/i/item/9789240108462),
+  and Irvine Loudon, *Death in Childbirth* (1992), inform rounded estimates per
+  100,000 live births. Earlier country anchors are approximations. The generator
+  interpolates on a log scale and holds the last estimate through 2075.
+
+The generator holds each profile through its era and reserves additional cause
+shares during the listed conflict, epidemic or famine years. Vietnam's four Territories share
+a baseline with regional adjustments. The last profiles carry through 2075.
+Every generated cause mix carries `e: true`. The game weights the mix for individual
+Habits and Occupation at death. A newborn's draw substitutes a neonatal cause for
+selected adult disease and overdose categories. The separate
+`maternal_mortality` series applies at a female Life's recorded childbirth.
+The regional war World Line scenario adds combatant and civilian war weights
+only in the Territories and years it affects.
+These weights and rates are gameplay estimates.
 
 ## Economic data
 

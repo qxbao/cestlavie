@@ -119,6 +119,7 @@ type Year struct {
 	Entries           []Entry                `json:"entries,omitempty"`
 	Decision          *Decision              `json:"decision,omitempty"`
 	Died              bool                   `json:"died,omitempty"`
+	DeathCause        string                 `json:"death_cause,omitempty"`
 	Stats             Stats                  `json:"stats"` // after the year's effects (before the choice if there is a card)
 	Money             Money                  `json:"money,omitzero"`
 	AfterlifeMoney    int64                  `json:"afterlife_money,omitempty"`
@@ -139,6 +140,8 @@ type Year struct {
 // Life is a running Life.
 type Life struct {
 	c               *content.Bundle
+	deathCause      string
+	deathLine       string
 	seed            uint64 // also mixed into the scene draw, so Lives born the same year see different skies
 	rng             *rand.Rand
 	birthYear       int
@@ -457,18 +460,15 @@ func (l *Life) step() Year {
 		l.endFired = true
 		e := l.c.Afterlife.EndOfWorlds
 		y.Entries = append(y.Entries, Entry{EventID: EndOfWorldsEvent, Title: e.Title, Text: e.LifeText})
-		// The mortal timeline stops here: the Life ends in this year and the Soul goes on to Judgment.
-		l.status = Dead
-		l.transferEstate()
-		l.seal(&y)
-		return y
+		return l.recordDeath(y, EndOfWorldsEvent)
 	}
 
 	// Mortality: the Territory–year table at this age, scaled by the individual hazard modifier
 	// (Birth Standing, income fifth) and by Health relative to its starting value.
-	m := &l.terr.At(l.year).Mortality
-	q := m.Q(age)
-	q = math.Min(1, q*mortalityMult(activeAt(l.worldLine, l.year, l.origin.Territory)))
+	conditions := l.terr.At(l.year)
+	scenarios := activeAt(l.worldLine, l.year, l.origin.Territory)
+	q := conditions.Mortality.Q(age)
+	q = math.Min(1, q*mortalityMult(scenarios))
 	if l.stats.Health <= 0 {
 		q = 1
 	} else {
@@ -476,12 +476,7 @@ func (l *Life) step() Year {
 		q = 1 - math.Pow(1-q, l.hazard*math.Max(healthMod, 0.2))
 	}
 	if l.rng.Float64() < q {
-		y.Entries = append(y.Entries, Entry{EventID: "death", Text: l.c.Life.DeathText})
-		y.Died = true
-		l.status = Dead
-		l.transferEstate()
-		l.seal(&y)
-		return y
+		return l.recordDeath(y, l.drawDeathCause(conditions.CauseMix, scenarios))
 	}
 	if age == 0 { // a newborn has no events
 		l.seal(&y)
@@ -494,7 +489,11 @@ func (l *Life) step() Year {
 	if e, short := l.settleBudget(); short {
 		y.Entries = append(y.Entries, e)
 	}
-	y.Entries = append(y.Entries, l.yearly()...)
+	entries, childBorn := l.yearly()
+	y.Entries = append(y.Entries, entries...)
+	if childBorn && l.origin.Sex == "female" && l.workRand(l.year, maternalStream).Float64() < conditions.MaternalMortality {
+		return l.recordDeath(y, "maternal")
+	}
 	l.advanceFocus()
 	y.Entries = append(y.Entries, l.advanceWork()...)
 	y.Open = l.openPursuits()
