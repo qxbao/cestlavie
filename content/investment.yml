@@ -2,8 +2,8 @@
 assets:
   - id: bicycle
     title: "Xe đạp"
-    price: 0.025
-    upkeep: 0.002
+    real_price: 200
+    real_upkeep: 10
     transport: "Đi xe đạp"
     when: 'age >= 12 && year >= 1885'
   - id: rice_field
@@ -38,14 +38,16 @@ assets:
     when: 'age >= 16'
   - id: motorbike
     title: "Xe máy"
-    price: 0.14
-    upkeep: 0.006
+    real_price: 2000
+    real_upkeep: 150
     transport: "Đi xe máy"
     when: 'age >= 16 && year >= 1950'
   - id: car
     title: "Ô tô"
-    price: 0.65
-    upkeep: 0.027
+    # Vehicles are traded goods: a fixed price in today's dollars, so they cost years of income where
+    # incomes are low (a car in 1905 Tonkin) and months where they are high.
+    real_price: 15000
+    real_upkeep: 1500
     transport: "Đi ô tô"
     # Private cars: none for sale in the PRC until 1984, the DRV/North after 1955 or the South after 1975
     # until Đổi Mới markets opened (1990); Soviet citizens could buy cars again from 1946.

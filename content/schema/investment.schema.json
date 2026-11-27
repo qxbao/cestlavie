@@ -35,11 +35,17 @@
     "darkRisk": {"if": {"required": ["dark"], "properties": {"dark": {"const": true}}}, "then": {"required": ["risk"]}},
     "asset": {
       "type": "object",
-      "required": ["id", "title", "price"],
+      "required": ["id", "title"],
+      "oneOf": [
+        {"required": ["price"], "not": {"anyOf": [{"required": ["real_price"]}, {"required": ["real_upkeep"]}]}},
+        {"required": ["real_price"], "not": {"anyOf": [{"required": ["price"]}, {"required": ["upkeep"]}]}}
+      ],
       "additionalProperties": false,
       "properties": {
         "id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "price": {"$ref": "#/$defs/positive"},
+        "real_price": {"$ref": "#/$defs/positive", "description": "Price in today's dollars, the same everywhere (traded goods)."},
         "yield": {"$ref": "#/$defs/nonnegative"}, "upkeep": {"$ref": "#/$defs/nonnegative"},
+        "real_upkeep": {"$ref": "#/$defs/nonnegative", "description": "Yearly upkeep in today's dollars, with real_price."},
         "transport": {"type": "string"}, "when": {"type": "string"}, "effects": {"$ref": "#/$defs/effects"}
       }
     },

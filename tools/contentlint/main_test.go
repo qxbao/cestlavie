@@ -137,7 +137,7 @@ func TestLint(t *testing.T) {
 		if !ok {
 			t.Fatal("the investment catalogue is missing its spends section")
 		}
-		holdings = strings.Replace(holdings, "price: 0.025", "price: -1", 1)
+		holdings = strings.Replace(holdings, "real_price: 200", "real_price: -1", 1)
 		spends = strings.ReplaceAll(spends, "    dark: true\n", "")
 		spends = strings.Replace(spends, "habit: tobacco", "habit: missing_habit", 1)
 		spends = strings.Replace(spends, "cost: 0.015\n    health_cost: 1", "cost: 0.015\n    health_cost: 0", 1)

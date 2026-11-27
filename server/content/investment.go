@@ -18,17 +18,28 @@ type Investment struct {
 	Habits     []Habit    `yaml:"habits"`
 }
 
-// Asset prices and annual cash flows are in years of Territory-year median income.
+// Asset prices and annual cash flows are in years of Territory-year median income, except traded goods
+// (vehicles), which cost the same real amount everywhere: real_price and real_upkeep in today's dollars.
 type Asset struct {
-	ID        string  `yaml:"id"`
-	Title     string  `yaml:"title"`
-	Price     float64 `yaml:"price"`
-	Yield     float64 `yaml:"yield"`
-	Upkeep    float64 `yaml:"upkeep"`
-	Transport string  `yaml:"transport"`
-	Effects   Effects `yaml:"effects"`
-	When      string  `yaml:"when"`
-	when      *vm.Program
+	ID         string  `yaml:"id"`
+	Title      string  `yaml:"title"`
+	Price      float64 `yaml:"price"`
+	RealPrice  float64 `yaml:"real_price"`
+	Yield      float64 `yaml:"yield"`
+	Upkeep     float64 `yaml:"upkeep"`
+	RealUpkeep float64 `yaml:"real_upkeep"`
+	Transport  string  `yaml:"transport"`
+	Effects    Effects `yaml:"effects"`
+	When       string  `yaml:"when"`
+	when       *vm.Program
+}
+
+// PriceAt returns the asset's price in real money for a Territory-year median income.
+func (a Asset) PriceAt(medianIncome float64) float64 {
+	if a.RealPrice > 0 {
+		return a.RealPrice
+	}
+	return a.Price * medianIncome
 }
 
 func (a Asset) Available(env Env) bool { return matches(a.when, env) }
@@ -130,8 +141,10 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 	for i := range b.Investment.Assets {
 		asset := &b.Investment.Assets[i]
 		checkID("asset", asset.ID, asset.Title)
-		if !positiveFinite(asset.Price) || !nonnegativeFinite(asset.Upkeep) || !nonnegativeFinite(asset.Yield) {
-			bad(fmt.Errorf("asset %q needs a positive price and nonnegative yield and upkeep", asset.ID))
+		traded := asset.RealPrice != 0 || asset.RealUpkeep != 0
+		if traded && (asset.Price != 0 || asset.Upkeep != 0 || !positiveFinite(asset.RealPrice) || !nonnegativeFinite(asset.RealUpkeep)) ||
+			!traded && (!positiveFinite(asset.Price) || !nonnegativeFinite(asset.Upkeep)) || !nonnegativeFinite(asset.Yield) {
+			bad(fmt.Errorf("asset %q needs a positive price (or real_price, with real_upkeep instead of upkeep) and nonnegative yield and upkeep", asset.ID))
 		}
 		checkEffects("asset", asset.ID, asset.Effects)
 		asset.when = investmentCondition("asset", asset.ID, asset.When, bad)

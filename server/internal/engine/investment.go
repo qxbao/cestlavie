@@ -116,7 +116,7 @@ func (l *Life) investmentOptions() []SpendOption {
 	}
 	for _, def := range c.Assets {
 		if def.Available(env) && !l.ownsAsset(def.ID) {
-			price := def.Price * l.market.medianIncome
+			price := def.PriceAt(l.market.medianIncome)
 			add("asset", def.ID, def.Title, price, false, "", l.money.Savings >= price)
 		}
 	}
@@ -170,7 +170,7 @@ func (l *Life) chooseInvestment(action string) ([]Entry, error) {
 			if def.ID != id || !def.Available(l.investmentEnv()) || l.ownsAsset(id) {
 				continue
 			}
-			price := def.Price * l.market.medianIncome
+			price := def.PriceAt(l.market.medianIncome)
 			if price > l.money.Savings {
 				break
 			}
@@ -454,7 +454,8 @@ func (l *Life) advanceInvestments() []Entry {
 	}
 	median := l.market.medianIncome
 	for _, asset := range inv.assets {
-		l.money.YearlyIncome += (asset.def.Yield - asset.def.Upkeep + asset.def.Effects.Money) * median
+		// RealUpkeep is in real money already; relative upkeep scales with the median income.
+		l.money.YearlyIncome += (asset.def.Yield-asset.def.Upkeep+asset.def.Effects.Money)*median - asset.def.RealUpkeep
 		for stat, delta := range asset.def.Effects.Stats {
 			l.apply(stat, delta)
 		}
