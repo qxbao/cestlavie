@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, type ReactNode } from "react";
 import type { AfterlifeSpendOption, Entry, SpendOption } from "./gen/cestlavie/v1/life_pb";
 import { vi } from "./i18n";
 import { moneyNumber, nominalMoney } from "./MoneyPanel";
+import { ContextHint } from "./ContextHint";
 
 export function SpendDialog({ children, unit, options, outcome, busy, error, onSpend, onClose }: {
   children?: ReactNode;
@@ -43,6 +44,7 @@ export function SpendDialog({ children, unit, options, outcome, busy, error, onS
           {vi.money.close}
         </button>
       </header>
+      <ContextHint topic="spend" />
       {error && <p role="alert" className="mb-3 text-sm text-page-error">{vi.money.spendError}</p>}
       {outcome.length > 0 && (
         <div role="status" className="mb-3 space-y-1 rounded border border-page-border p-2 text-sm">

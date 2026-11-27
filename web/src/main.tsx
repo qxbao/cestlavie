@@ -5,6 +5,7 @@ import { App } from "./App";
 import { createApi } from "./api";
 import { vi } from "./i18n";
 import { SharedLife } from "./SharedLife";
+import { WelcomeGate } from "./WelcomeGate";
 import "./styles.css";
 
 const queryClient = new QueryClient();
@@ -89,7 +90,7 @@ if (!reviewing) {
   });
 }
 
-function Game() {
+function Game({ onOpenWelcome, online }: { onOpenWelcome: () => void; online: boolean }) {
   const version = useSyncExternalStore(subscribe, getAccountVersion);
   const [hash, setHash] = useState(window.location.hash);
   const [initialLife, setInitialLife] = useState<{ id: string; version: number }>();
@@ -107,6 +108,8 @@ function Game() {
   }
   return (
     <App key={version} api={api} features={api}
+      online={online}
+      onOpenWelcome={onOpenWelcome}
       initialLifeId={initialLife?.version === version ? initialLife.id : undefined}
       handoffStartedLife={(id) => {
         if (version === accountVersion) return false;
@@ -118,6 +121,34 @@ function Game() {
   );
 }
 
+function subscribeToNetwork(change: () => void) {
+  window.addEventListener("online", change);
+  window.addEventListener("offline", change);
+  return () => {
+    window.removeEventListener("online", change);
+    window.removeEventListener("offline", change);
+  };
+}
+
+function GameShell() {
+  const online = useSyncExternalStore(subscribeToNetwork, () => navigator.onLine);
+  return (
+    <div className="game-shell flex min-h-dvh flex-col text-page-ink md:h-dvh">
+      <ThemeToggle />
+      {!online && (
+        <p role="alert" className="sticky top-0 z-50 border-y border-page-border bg-page-panel px-4 py-2 text-center font-medium">
+          {vi.offline}
+        </p>
+      )}
+      <WelcomeGate>{(onOpenWelcome) => (
+        <div className="contents" inert={!online}>
+          <Game onOpenWelcome={onOpenWelcome} online={online} />
+        </div>
+      )}</WelcomeGate>
+    </div>
+  );
+}
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
@@ -126,10 +157,7 @@ createRoot(document.getElementById("root")!).render(
           <ReviewPage />
         </Suspense>
       ) : (
-        <div className="game-shell flex min-h-dvh flex-col text-page-ink md:h-dvh">
-          <ThemeToggle />
-          <Game />
-        </div>
+        <GameShell />
       )}
     </QueryClientProvider>
   </StrictMode>,

@@ -3,6 +3,57 @@
  * GLOSSARY.md. Ids are the ones the server sends.
  */
 export const vi = {
+  welcome: {
+    open: "Giới thiệu và cảnh báo nội dung",
+    intro: "Bạn sống qua nhiều Kiếp, từ lúc chào đời đến Phán xét, rồi bước vào Hậu kiếp. Những lựa chọn của bạn có thể để lại dấu vết qua nhiều Kiếp.",
+    warning: "Cảnh báo nội dung 18+",
+    themes: "Câu chuyện có thể đề cập đến chiến tranh, tội phạm, chế độ nô lệ, ma túy và những chủ đề đen tối khác.",
+    boundaries: "Trò chơi không có nội dung tình dục liên quan đến người chưa thành niên hay hướng dẫn thực hiện các hành vi nguy hiểm hoặc phạm pháp ngoài đời.",
+    acknowledge: "Tôi đã đọc",
+  },
+  dismissHint: "Đã hiểu",
+  offline: "Cần kết nối mạng",
+  scene: {
+    life: "Cảnh trong Kiếp",
+    afterlife: "Cảnh Hậu kiếp",
+    crossing: "Cảnh dương gian",
+    endOfWorlds: "Diệt vong tam giới",
+    collapse: "Màn rối bóng kể cảnh ba cõi cùng sụp đổ.",
+    litStage: "Màn rối bóng sáng đèn.",
+    settings: {
+      village: "làng quê", city: "thành phố", stilt_house: "nhà sàn",
+      western_street: "phố phương Tây", market: "chợ",
+    },
+    eras: { old: "thời xưa", modern: "thời hiện đại" },
+    times: { day: "ban ngày", night: "ban đêm" },
+    seasons: { spring: "mùa xuân", summer: "mùa hè", autumn: "mùa thu", winter: "mùa đông" },
+    weather: { clear: "trời quang", rain: "trời mưa", fog: "có sương mù", snow: "tuyết rơi" },
+    props: {
+      desk: "bàn làm việc", market_stall: "sạp hàng", rifle: "súng trường",
+      gambling_table: "bàn đánh bạc", altar: "bàn thờ", hearth: "bếp lửa",
+      envelope: "phong bì", throne: "ngai", ledger: "sổ ghi chép",
+    },
+    overlays: { fire: "hỏa hoạn", flood: "lũ lụt", famine: "nạn đói" },
+    ghostly: "bóng Linh hồn thấp thoáng",
+  },
+  hints: {
+    money: {
+      text: "Bảng này ghi thu nhập, chi phí và các khoản nợ bằng tiền đang lưu hành ở nơi bạn sống.",
+      dismiss: "Đã hiểu gợi ý về bảng Tiền",
+    },
+    spend: {
+      text: "Ở đây bạn có thể xem giá rồi chọn mua, bán hoặc đầu tư. Đồng hồ tạm dừng khi bảng này mở.",
+      dismiss: "Đã hiểu gợi ý về Chi tiêu và đầu tư",
+    },
+    judgment: {
+      text: "Tôn giáo khi qua đời quyết định cách nhìn nhận những Hành vi của bạn trong Kiếp vừa qua.",
+      dismiss: "Đã hiểu gợi ý về Phán xét",
+    },
+    afterlife: {
+      text: "Ở Hậu kiếp, thời gian tính theo số năm bạn đã ở Hậu kiếp, kể cả khi chuyển sang Cõi giới khác. Bạn có thể chọn Hướng đi tại đây.",
+      dismiss: "Đã hiểu gợi ý về Hậu kiếp",
+    },
+  },
   controls: {
     nextDecision: "Đến quyết định tiếp theo",
     auto: "Tự động",

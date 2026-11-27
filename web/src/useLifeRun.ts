@@ -33,7 +33,7 @@ const SCENES: Stage[] = ["judgment", "gate", "potion", "imprint", "end", "kalpa"
  * Pursuit only holds it for the round trip: the server re-simulates the years after the displayed
  * one and the queue is swapped.
  */
-export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife?: (id: string) => boolean) {
+export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife?: (id: string) => boolean, online = true) {
   const [life, setLife] = useState<LifeView | null>(null);
   const [snapshot, setSnapshot] = useState<LifeView | null>(null);
   const [queue, setQueue] = useState<Year[]>([]);
@@ -204,7 +204,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const failedAdvance = advance.isError ? advance.variables : undefined;
   const retryAdvance = failedAdvance?.lifeId === lifeId && failedAdvance?.decisionNo === decisionNo ? failedAdvance : undefined;
   // A failed Advance must not reveal a partial skip or discard years already fetched.
-  const ticking = !(skipping && retryAdvance) && (skipping || !paused) && !spendingOpen && !decision
+  const ticking = online && !(skipping && retryAdvance) && (skipping || !paused) && !spendingOpen && !decision
     && !deathScreen && !controlBusy && (queue.length > 0 || skipping);
   const hasPendingScene = life?.pending !== undefined;
   const askMore = advance.mutate;
@@ -258,7 +258,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const scene = life && SCENES.includes(stage) && queue.length === 0 && !skipping && !deathScreen && !advance.isPending
     ? life.pending ?? null : null;
   const autoDecision = scene ?? (life?.investments?.pending ? null : decision);
-  const autoChoices = auto && !controlBusy && !spendingOpen ? autoDecision?.choices : undefined;
+  const autoChoices = online && auto && !controlBusy && !spendingOpen ? autoDecision?.choices : undefined;
   const submitChoice = choose.mutate;
   useEffect(() => {
     if (!auto) return;

@@ -3,6 +3,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import { playerError, type Api, type GameApi } from "./api";
 import type { CurrencyConversion, Decision, Figure, HistoryNote, ImprintView, Legacy, LifeView, MortalView, Stats, WorkView, Year } from "./gen/cestlavie/v1/life_pb";
 import { Chronicle } from "./Chronicle";
+import { ContextHint } from "./ContextHint";
 import { AccountControls } from "./AccountControls";
 import { LifeIdentity } from "./Identity";
 import { label, vi } from "./i18n";
@@ -12,6 +13,7 @@ import { SpendDialog } from "./SpendDialog";
 import { ShareLifeButton } from "./ShareLifeButton";
 import { SPEEDS, stageOf, useLifeRun, type FeedItem, type Roster } from "./useLifeRun";
 import { FactsPanel, LifeMap, SidePanelLayout, SurvivalCurve } from "./SidePanels";
+import { chooseWithKey, decisionKey } from "./decisionKeys";
 
 type StatKey = keyof typeof vi.stats;
 const STAT_KEYS = Object.keys(vi.stats) as StatKey[];
@@ -19,6 +21,17 @@ const STAT_KEYS = Object.keys(vi.stats) as StatKey[];
 /** Bar fill in percent; Renown runs from −100 to 100. */
 function fill(key: StatKey, v: number): number {
   return key === "renown" ? (v + 100) / 2 : v;
+}
+
+function ValueBar({ value, percent = value, color }: { value: number; percent?: number; color: string }) {
+  return (
+    <>
+      <span aria-hidden="true" className="h-2 flex-1 rounded bg-page-track">
+        <span className={`block h-full rounded ${color}`} style={{ width: `${percent}%` }} />
+      </span>
+      <span className="min-w-[4ch] text-right text-xs tabular-nums text-page-ink">{value}</span>
+    </>
+  );
 }
 
 /** The Cosmology stats of the Afterlife (and the shared past-life memory), with their display names. */
@@ -30,8 +43,8 @@ function RealmStatBars({ life, values }: { life: LifeView; values?: Record<strin
         return (
           <div key={st.id}>
             <dt className="text-xs text-page-muted">{st.name}</dt>
-            <dd className="mt-1 h-2 rounded bg-page-track" title={`${v}`}>
-              <div className="h-2 rounded bg-violet-400" style={{ width: `${v}%` }} />
+            <dd className="flex items-center gap-2">
+              <ValueBar value={v} color="bg-page-violet" />
             </dd>
           </div>
         );
@@ -44,17 +57,18 @@ function StatBars({ stats }: { stats?: Stats }) {
   if (!stats) return null;
   return (
     <dl className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
-      {STAT_KEYS.map((key) => (
-        <div key={key}>
-          <dt className="text-xs text-page-muted">{vi.stats[key]}</dt>
-          <dd className="mt-1 h-2 rounded bg-page-track" title={`${stats[key]}`}>
-            <div
-              className={`h-2 rounded ${key === "heat" ? "bg-red-500" : "bg-amber-500"}`}
-              style={{ width: `${fill(key, stats[key] ?? 0)}%` }}
-            />
-          </dd>
-        </div>
-      ))}
+      {STAT_KEYS.map((key) => {
+        const value = stats[key] ?? 0;
+        return (
+          <div key={key}>
+            <dt className="text-xs text-page-muted">{vi.stats[key]}</dt>
+            <dd className="flex items-center gap-2" title={`${value}`}>
+              <ValueBar value={value} percent={fill(key, value)}
+                color={key === "heat" ? "bg-page-error" : "bg-page-amber"} />
+            </dd>
+          </div>
+        );
+      })}
     </dl>
   );
 }
@@ -251,11 +265,15 @@ function ImprintList({ imprints }: { imprints: ImprintView[] }) {
 
 /** The shadow-puppet stage, the main frame of the play screen (about a third of the viewport height). The card, when
  *  there is one, speaks as the dalang, the narrator, at the lower edge of the screen. */
-function Stage({ picture, line, turn, still }: { picture: ScenePicture; line?: string; turn?: number; still: boolean }) {
+function Stage({ picture, line, turn, still, realmName, endOfWorlds }: {
+  picture: ScenePicture; line?: string; turn?: number; still: boolean; realmName?: string; endOfWorlds: boolean;
+}) {
   return (
     <figure className="shrink-0">
       <SceneView
         picture={picture}
+        realmName={realmName}
+        endOfWorlds={endOfWorlds}
         turn={turn}
         still={still}
         className={`mx-auto block aspect-video w-full max-w-[calc(33dvh*16/9)] ${line ? "rounded-t" : "rounded"}`}
@@ -269,15 +287,17 @@ function Stage({ picture, line, turn, still }: { picture: ScenePicture; line?: s
 
 /** The scene between two stages: the Judgment, the Rebirth Gate's options with their costs, the Imprint to
  *  drop. The clock is stopped; the answer goes through Choose. */
-function Scene({ scene, life, busy, onChoose }: {
-  scene: Decision; life: LifeView; busy: boolean; onChoose: (id: string) => void;
+function Scene({ scene, life, busy, auto, onChoose }: {
+  scene: Decision; life: LifeView; busy: boolean; auto: boolean; onChoose: (id: string) => void;
 }) {
   const stage = stageOf(life);
   const cost = (id: string) => life.gate?.options.find((o) => o.id === id)?.costText;
   const arriving = life.arrivingImprint;
   return (
-    <section aria-label={scene.title} className="rounded border border-violet-400 bg-page-panel p-4">
+    <section aria-label={scene.title} className="rounded border border-violet-400 bg-page-panel p-4"
+      onKeyDown={(event) => chooseWithKey(event, scene.choices, busy || auto, onChoose)}>
       <h2 className="text-lg font-semibold">{scene.title}</h2>
+      {stage === "judgment" && <ContextHint topic="judgment" />}
       {stage === "judgment" && life.judgment && !life.judgment.dissolution && (
         <p className="mt-2 text-page-violet">
           {vi.afterlife.judgmentRealm}: {life.judgment.realmName}
@@ -290,13 +310,15 @@ function Scene({ scene, life, busy, onChoose }: {
         </p>
       )}
       <div className="mt-3 flex flex-col gap-2">
-        {scene.choices.map((c) => (
+        {scene.choices.map((c, i) => (
           <button
             key={c.id}
             disabled={busy}
+            aria-keyshortcuts={auto ? undefined : decisionKey(i)}
             className="rounded bg-violet-300 px-4 py-2 text-left font-medium text-stone-900 disabled:opacity-50"
             onClick={() => onChoose(c.id)}
           >
+            {!auto && decisionKey(i) && <kbd aria-hidden="true" className="mr-2 font-sans">{decisionKey(i)}.</kbd>}
             {stage === "imprint" ? `${vi.afterlife.drop} ${c.label}` : c.label}
             {stage === "gate" && cost(c.id) && (
               <span className="block text-sm font-normal text-stone-700">{cost(c.id)}</span>
@@ -372,9 +394,7 @@ function SkillBars({ skills }: { skills: Record<string, number> }) {
       {Object.entries(vi.skills).map(([id, name]) => (
         <div key={id} className="flex items-center gap-2 text-sm">
           <span className="w-24 shrink-0 text-page-muted">{name}</span>
-          <div className="h-2 flex-1 rounded bg-page-track" title={`${skills[id] ?? 0}`}>
-            <div className="h-2 rounded bg-sky-500" style={{ width: `${skills[id] ?? 0}%` }} />
-          </div>
+          <ValueBar value={skills[id] ?? 0} color="bg-page-sky" />
         </div>
       ))}
     </section>
@@ -449,8 +469,8 @@ function LegacyPanel({ legacy }: { legacy: Legacy }) {
         {axes.map(([key, v]) => (
           <div key={key} className="flex items-center gap-3 text-sm">
             <dt className="w-32 shrink-0 text-page-muted">{vi.legacy[key]}</dt>
-            <dd className="h-2 flex-1 rounded bg-page-track" title={`${v}`}>
-              <div className="h-2 rounded bg-amber-500" style={{ width: `${v}%` }} />
+            <dd className="flex flex-1 items-center gap-2">
+              <ValueBar value={v} color="bg-page-amber" />
             </dd>
           </div>
         ))}
@@ -460,8 +480,8 @@ function LegacyPanel({ legacy }: { legacy: Legacy }) {
 }
 
 /** An event card, a quest step or a crossing: a crossing is drawn apart from the Realm scenes. */
-function DecisionCard({ decision, busy, onChoose, showText }: {
-  decision: Decision; busy: boolean; onChoose: (id: string) => void; showText?: boolean;
+function DecisionCard({ decision, busy, onChoose, showText, auto = false }: {
+  decision: Decision; busy: boolean; onChoose: (id: string) => void; showText?: boolean; auto?: boolean;
 }) {
   const crossing = decision.scene === "crossing";
   const quest = decision.scene === "quest";
@@ -473,7 +493,8 @@ function DecisionCard({ decision, busy, onChoose, showText }: {
   const button = crossing ? "bg-sky-300" : quest ? "bg-violet-300" : "bg-amber-500";
   const aria = crossing ? vi.afterlife.crossingScene : quest ? vi.afterlife.questScene : "Thẻ quyết định";
   return (
-    <section aria-label={aria} className={`rounded border p-4 ${frame}`}>
+    <section aria-label={aria} className={`rounded border p-4 ${frame}`}
+      onKeyDown={(event) => chooseWithKey(event, decision.choices, busy || auto, onChoose)}>
       {(crossing || quest) && (
         <p className="text-xs uppercase tracking-wide text-page-muted">{aria}</p>
       )}
@@ -481,13 +502,15 @@ function DecisionCard({ decision, busy, onChoose, showText }: {
       {decision.mortal && <MortalPlace m={decision.mortal} />}
       {showText && decision.text && <p className="mt-2 text-page-ink">{decision.text}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
-        {decision.choices.map((c) => (
+        {decision.choices.map((c, i) => (
           <button
             key={c.id}
             disabled={busy}
+            aria-keyshortcuts={auto ? undefined : decisionKey(i)}
             className={`rounded px-4 py-2 text-left font-medium text-stone-900 disabled:opacity-50 ${button}`}
             onClick={() => onChoose(c.id)}
           >
+            {!auto && decisionKey(i) && <kbd aria-hidden="true" className="mr-2 font-sans">{decisionKey(i)}.</kbd>}
             {c.label}
             {c.risk && (
               <span className={`ml-2 rounded px-2 py-0.5 text-xs font-normal ${RISK_STYLE[c.risk] ?? ""}`}>
@@ -506,14 +529,14 @@ function StartSoulForm({ title, busy, onStart }: {
 }) {
   const [name, setName] = useState("");
   return (
-    <form className="flex flex-wrap items-end gap-2" onSubmit={(event) => {
+    <form className="flex min-w-0 flex-wrap items-end gap-2" onSubmit={(event) => {
       event.preventDefault();
       if (!busy) onStart(name.trim());
     }}>
-      <label className="flex flex-col gap-1 text-left text-sm">
+      <label className="flex min-w-0 max-w-full flex-col gap-1 text-left text-sm">
         {vi.identity.firstName}
         <input
-          className="rounded border border-page-border bg-page-panel px-3 py-2"
+          className="min-w-0 max-w-full rounded border border-page-border bg-page-panel px-3 py-2"
           value={name}
           onChange={(event) => setName(event.target.value)}
           maxLength={80}
@@ -567,11 +590,13 @@ function SoulList({ api, busy, onResume, onStart, onChronicle }: {
   );
 }
 
-export function App({ api, msPerYear, features, initialLifeId, handoffStartedLife }: {
+export function App({ api, msPerYear, features, initialLifeId, handoffStartedLife, onOpenWelcome, online = true }: {
   api: Api; msPerYear?: number; features?: GameApi; initialLifeId?: string;
   handoffStartedLife?: (id: string) => boolean;
+  onOpenWelcome?: () => void;
+  online?: boolean;
 }) {
-  const run = useLifeRun(api, msPerYear, handoffStartedLife);
+  const run = useLifeRun(api, msPerYear, handoffStartedLife, online);
   const { resume } = run;
   const openedLife = useRef<string | undefined>(undefined);
   const [page, setPage] = useState<"play" | "chronicle">("play");
@@ -592,8 +617,13 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
 
   if (!run.life) {
     return (
-      <main className="mx-auto max-w-xl p-8 text-center">
+      <main className="mx-auto w-full max-w-xl px-4 py-6 text-center sm:p-8">
         <h1 className="text-3xl font-semibold">C'est la vie</h1>
+        {onOpenWelcome && (
+          <button type="button" className="mt-4 rounded px-2 py-1 underline" onClick={onOpenWelcome}>
+            {vi.welcome.open}
+          </button>
+        )}
         {features && <AccountControls api={features} />}
         <SoulList api={api} busy={run.busy} onResume={run.resume} onStart={run.start} onChronicle={() => setPage("chronicle")} />
         {run.error && <p role="alert" className="mt-4 text-page-error">{playerError(run.error, vi.lifeActionFailed)}</p>}
@@ -685,6 +715,8 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
   const speaking = run.scene ?? run.decision;
   const stagePicture: ScenePicture = speaking?.picture ?? now?.picture ?? { kind: inAfterlife ? "afterlife" : "life" };
   const stageLine = speaking?.text;
+  const stageRealm = life.judgment?.realm === stagePicture.realm ? life.judgment?.realmName
+    : life.realm?.id === stagePicture.realm ? life.realm?.name : undefined;
   const notesShown = showHistoryNotes ? new Set<string>() : undefined;
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-4 p-4 md:min-h-0">
@@ -750,11 +782,17 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
         <ShareLifeButton key={`${life.lifeId}/${life.livesLived}`} api={features} lifeId={life.lifeId} lifeNo={life.livesLived}
           displayedYear={inLife ? year : life.money?.year ?? life.year} />
       )}
-      <Stage picture={stagePicture} line={stageLine} turn={now?.year} still={run.speed >= 8} />
+      <Stage picture={stagePicture} line={stageLine} turn={now?.year} still={run.speed >= 8} realmName={stageRealm}
+        endOfWorlds={!!run.scene && run.stage === "end"} />
+      {inAfterlife && <ContextHint topic="afterlife" />}
       {!inAfterlife && life.identity && <LifeIdentity identity={life.identity} />}
       {inAfterlife ? <RealmStatBars life={life} values={now?.realmStats} /> : <StatBars stats={now?.stats ?? life.stats} />}
-      <div className="order-1 flex min-w-0 flex-1 flex-col gap-4 md:order-none md:min-h-0 md:flex-row">
-        <ol ref={feedRef} className="max-h-[35svh] min-w-0 shrink-0 space-y-1 overflow-y-auto wrap-anywhere md:max-h-none md:flex-1" aria-label="Dòng năm">
+      {run.scene && <Scene scene={run.scene} life={life} busy={run.busy || !online} auto={run.auto} onChoose={run.choose} />}
+      {run.decision && !(investmentCard && run.spendingOpen) && (
+        <DecisionCard decision={run.decision} busy={run.busy || !online} auto={run.auto} onChoose={investmentCard ? run.spend : run.choose} />
+      )}
+      <div className="flex min-w-0 flex-1 flex-col gap-4 md:min-h-24 md:flex-row">
+        <ol ref={feedRef} tabIndex={0} className="max-h-[35svh] min-w-0 shrink-0 space-y-1 overflow-y-auto wrap-anywhere md:max-h-none md:flex-1" aria-label="Dòng năm">
           {run.feed.map((item, i) => {
             const notes = notesShown && item.kind === "year" ? item.year.residence?.historyNotes?.filter((note) => {
               const key = `${item.lifeNo}/${note.id}`;
@@ -798,13 +836,9 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
           <ImprintList imprints={life.imprints ?? []} />
         </aside>
       </div>
-      {run.scene && <Scene scene={run.scene} life={life} busy={run.busy} onChoose={run.choose} />}
-      {run.decision && !(investmentCard && run.spendingOpen) && (
-        <DecisionCard decision={run.decision} busy={run.busy} onChoose={investmentCard ? run.spend : run.choose} />
-      )}
       {run.error && <p role="alert" className="text-page-error">{playerError(run.error, vi.lifeActionFailed)}</p>}
       {run.spendingError && !run.spendingOpen && <p role="alert" className="text-page-error">{vi.money.spendError}</p>}
-      {run.spendingOpen && (
+      {online && run.spendingOpen && (
         <SpendDialog
           unit={wallet?.name || money?.currencyUnit || money?.currencySymbol || ""}
           options={(inAfterlife ? afterlifeOptions : investments?.options) ?? []}

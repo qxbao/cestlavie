@@ -2,18 +2,23 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~91% done** (by completed phase weights below).
+**Progress to MVP: ~94% done** (by completed phase weights below).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-27, after phase 7.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-27, after phase 8.
 
 **In flight**
-- Nothing; phase 7 is complete.
+- Nothing; phase 8 is complete.
 
 **Recently landed**
+- Phase 8 UX & visual design, three child tickets:
+  - 8-1 Controls — `01M8EB5ZR1QEM3JJN98K3BDYKP`: "Đến quyết định tiếp theo", auto mode (a card waits ~2 s as "Tự động chọn…", then a random option goes through the choice log; any key or tap leaves it; Spend & invest unused), light/dark theme per device that leaves the stage unchanged; a resent skip after a lost response returns the same Afterlife batch.
+  - 8-2 Side panels — `01M8EB5ZZBSD7068MX9HAP33EC`: life map coloured by Happiness, birth-cohort survival curve from the engine mortality model, Territory–year facts with source ids, 356 draft Vietnamese history notes (83 sensitive) behind an off-by-default toggle; right column on desktop, closed bottom drawer at 375 px.
+  - 8-3 Shell — `01M8EB606P0CSX1SGEHJF7HDTP`: first-run screen with the 18+ content warning (once per device, reopenable), first-time hints, keys 1–4 on a focused card, reduced motion, Vietnamese scene descriptions, axe in the smoke test, installable PWA (vite-plugin-pwa, shell-only precache, "Cần kết nối mạng" offline). The PWA switch and the Afterlife hint fix were finished outside Bint after the Codex sandbox could not reach the npm registry or a browser.
+  - Browser-checked at desktop and 375 px in both themes; axe finds no serious or critical violations.
 - Phase 7 Accounts & persistence — `01M8E0X9ZWH3KCGYN4BJ42JT6M`, fixes `01M8E4P57TTX94RGHX89KDA1QG` (ADR 0008): a device-token guest upgrades in place to a Google or Discord account, and a later sign-in merges the guest's Souls into the existing account and retires the guest token; server-side cookie sessions with a CSRF proof; private-by-link shares of one Life (`#/kiem/<id>`) capped at the year the owner had seen, replayed at the stored content version or shown from the saved Chronicle; "Chơi lại kiếp này" starts a new Soul from the same Life seed and birth year; a fake OAuth provider in dev builds only. Browser-checked at desktop and 375 px: sign-in keeps Souls, a second guest merges, sign-out in another tab, a signed-out share and a replay.
 - Phase 3e Residence & migration — `01M8CTRG7VEPWVJYSHGA2Q8VSA`: a rural/urban Residence drawn from a new Territory–year urbanisation series; migration by card (1954 North-to-South from the North and North-Central, boat people, contract labour to Cochinchina, Irish emigrants via Liverpool…) or by a move spend, with risk on illegal routes; Occupations tied to the old Territory end on a move; history cards, mortality and World Line scenarios follow the Territory of Residence (ADR 0007) while Judgment keeps the Territory of birth's default Faith; Residence shown under the year clock.
 - Phase 6 content waves (6a–6g): 1,363 cards (54 sourced history briefs, Anomalies and historical figures, six new Pursuits), reviewed; overlap stayed below 30% across all 54 groups.
@@ -30,12 +35,13 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 
 **Waiting on the user**
 - Review of the phase 3d, 3e and 3f draft cards (occupations, career, investment, historical holding losses, migration): 13 approved so far, 77 still `draft` (43 in `content/investment.yml`, 14 in `career_ranks.yml`). Four former path promotion cards (civil_promotion, military_promotion, gang_boss, corrupt_patron) were reworded and set back to `draft`. The Irish emigration card is gated on `branch == "catholic"` as a stand-in for an Irish-born Life.
+- Review of the 356 phase 8-2 history notes in `content/briefs/` (all `draft`, 83 `sensitive`), through the dev review page.
 - Vietnamese Territory names now change by era (`era_names` in `content/world/world.yml`): Kỳ names until the DRV (1945) in the North or the State of Vietnam (1949) in the South, then Nam/Trung Việt (1949–1955), Nam/Trung Phần (1956–1975) and the Bộ names (from 1945 in the North, 1976 in the South). Check the choice of the RVN-era names.
 - Before launch: register the Google and Discord OAuth apps with callbacks `/auth/google/callback` and `/auth/discord/callback` on `PUBLIC_ORIGIN`, and set `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` and `DISCORD_CLIENT_ID`/`DISCORD_CLIENT_SECRET` (ADR 0008).
 - Pending Bint knowledge candidates.
 
 **Next, in order**
-1. Phases 7, 8, 9, 10 per the table below.
+1. Phases 9 and 10 per the table below.
 
 **Known gaps**
 - After-death fairness (4b-2 review): the standing metric scores Souls without a Role as 0, and Toll-houses, Limbo and Barzakh have no Role, so bright Orthodox Lives look worse than they are. The balancesim check only logs Cosmologies with fewer than 40 Souls of a kind. Check Norse coverage in phase 9 because its floor is 0.5 and entry depends on Conversion, including the Ásatrú Anomaly added in phase 6g. Compare Role holders only or add a second measure, and fail when an expected Cosmology is skipped.
@@ -47,6 +53,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Accounts (phase 7 review, accepted): if another tab signs out and back in between the two guest-provisioning attempts, the last attempt fails and the tab shows the guest state until it is focused again (`web/src/api.ts`, finding `01M8E4P57TTX94RGHX89KDA1QG.8`).
 - Saved Lives and content versions (found in review `01M8EAJMTDWSGGPCBZHVAK8DM4.1`): `GetLife`/`Advance` refuse a stored Life whose content version differs from the running content, so every content change (even a display-only one) strands saved Lives. Phase 10 needs a policy before launch (keep old bundles, migrate, or replay only behavior-changing versions).
 - History notes (phase 8-2 review, medium): `make polish-check` and the vi-voice-polish skill do not cover `content/briefs/`, so note wording can only be fixed by hand (`01M8EB5ZZBSD7068MX9HAP33EC.7`); `Advance` attaches every eligible note to each year and the client removes duplicates, so the payload repeats a period's notes every year (`server/internal/rpc/service.go` `residencePB`, `.8`).
+- Phase 8 keyboard and auto-mode rough edges (low): focus falls back to `<body>` when "Đến quyết định tiếp theo" disables itself as a card appears, and after the first-run screen is acknowledged, so a keyboard player must Tab to the card before keys 1–4 work; auto mode stops at the death summary and needs a click (which ends auto) to reach Judgment; the Kalpa scene after the worlds end during a Life gets only the generic "Màn rối bóng sáng đèn." description.
 - The team overview `cestlavie-tong-quan.html` (outside the repo) predates Afterlife Roles, the Kalpa, the review pipeline and the shadow-puppet style.
 
 ## MVP
@@ -75,12 +82,12 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 3e | Residence & migration | Rural/urban Residence by urbanisation rate; migration between Territories with content (card or spend, risky illegal routes); history cards follow the Territory of Residence (ADR 0007) | 5 | ✅ |
 | 3f | Causes of death | Cause drawn from the Territory–era cause-of-death mix, shifted by Habits and Occupation; shown on the death line and read by Judgment | 2 | ✅ |
 | 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ✅ |
-| 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install; life map, birth-cohort survival curve, Territory–year facts panel, history-notes toggle (off by default); controls: to next decision, auto mode, light/dark theme | 4 | ⏳ |
+| 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install; life map, birth-cohort survival curve, Territory–year facts panel, history-notes toggle (off by default); controls: to next decision, auto mode, light/dark theme | 4 | ✅ |
 | 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies (incl. the known gap: dark paths' worst 10% must fall harder than bright ones — today the floor is set by early deaths, so the rule is reported, not asserted), pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ⏳ |
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
 | | **Total** | | **131** | |
 
-Completed phase weight: 119 / 131 ≈ 91%.
+Completed phase weight: 123 / 131 ≈ 94%.
 
 ### Order and dependencies
 

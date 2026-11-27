@@ -2,12 +2,48 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
+import { VitePWA } from "vite-plugin-pwa";
 
 // The Go server the dev proxy talks to (DEV_API=http://localhost:18080 to run a second copy).
 const api = process.env.DEV_API ?? "http://localhost:8080";
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    VitePWA({
+      registerType: "autoUpdate",
+      strategies: "generateSW",
+      injectRegister: "script-defer", // build only; devOptions keeps the dev server worker-free
+      devOptions: { enabled: false },
+      includeManifestIcons: false, // the glob below already precaches public/icon-*.png
+      manifest: {
+        id: "/",
+        name: "C'est la vie",
+        short_name: "C'est la vie",
+        lang: "vi",
+        start_url: "/",
+        scope: "/",
+        display: "standalone",
+        background_color: "#171310",
+        theme_color: "#171310",
+        icons: [
+          { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
+          { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
+        ],
+      },
+      workbox: {
+        // Shell only: the game is online-only, so RPC, auth and dev routes always go to the network.
+        // The plugin precaches manifest.webmanifest itself.
+        globPatterns: ["**/*.{html,js,css,svg,png}"],
+        // A new deploy must take over at the next load; a waiting worker would keep serving the old
+        // shell against a newer server. (The plugin only sets these itself with injectRegister "auto".)
+        skipWaiting: true,
+        clientsClaim: true,
+        navigateFallbackDenylist: [/^\/cestlavie\.v1\./, /^\/auth\//, /^\/dev\//],
+      },
+    }),
+  ],
   server: {
     // Dev: proxy RPC to the Go server so CORS is not needed.
     proxy: {
@@ -16,5 +52,9 @@ export default defineConfig({
       "/dev/review": api, // dev-only content review API (server built with -tags dev)
     },
   },
-  test: { environment: "jsdom", include: ["src/**/*.test.{ts,tsx}"] },
+  test: {
+    environment: "jsdom",
+    include: ["src/**/*.test.{ts,tsx}"],
+    pool: "threads",
+  },
 });

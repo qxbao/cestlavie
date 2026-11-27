@@ -1,5 +1,6 @@
 import type { AfterlifeIncome, AfterlifeMoney, InvestmentView, Money, MoneyAmount } from "./gen/cestlavie/v1/life_pb";
 import { vi } from "./i18n";
+import { ContextHint } from "./ContextHint";
 
 const numbers = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
 
@@ -35,6 +36,7 @@ export function MoneyPanel({ money, investments }: { money: Money; investments?:
   return (
     <section aria-label={v.title} className="money-sheet min-w-0 rounded border p-3 wrap-anywhere">
       <h2 className="mb-2 font-semibold text-page-amber">{v.title}</h2>
+      <ContextHint topic="money" />
       <dl className="grid grid-cols-2 gap-3 text-sm">
         <MoneyRow name={v.netWorth} amount={money.netWorth} unit={unit} />
         <MoneyRow name={v.savings} amount={money.savings} unit={unit} />

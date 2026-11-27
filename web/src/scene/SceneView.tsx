@@ -1,8 +1,9 @@
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useState, useSyncExternalStore, type ReactNode } from "react";
 import { atlas as defaultAtlas, STAGE, THEATRE, type Atlas, type Layer, type Palette, type Stamp } from "./atlas";
 import { castOf } from "./cast";
 import type { ScenePicture } from "./picture";
 import { paint, PuppetShape, type Phase } from "./Puppet";
+import { sceneDescription } from "./description";
 
 export type { ScenePicture } from "./picture";
 
@@ -28,8 +29,16 @@ function layerPath(l: Layer, pal: Palette, key: string, dy = 0): ReactNode {
   return <path key={key} d={l.d} transform={dy ? `translate(0 ${dy})` : undefined} fill={pal.layers[l.depth]} />;
 }
 
+const motionQuery = "(prefers-reduced-motion: reduce)";
+
 function reducedMotion(): boolean {
-  return typeof window !== "undefined" && typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  return window.matchMedia?.(motionQuery).matches ?? false;
+}
+
+function subscribeToMotion(change: () => void) {
+  const media = window.matchMedia?.(motionQuery);
+  media?.addEventListener("change", change);
+  return () => media?.removeEventListener("change", change);
 }
 
 /** The signature of what stands on the stage: when it changes, the old puppets are pulled down and new ones planted. */
@@ -41,7 +50,7 @@ function signature(p: ScenePicture, turn: string | number | undefined): string {
 function useStaging(picture: ScenePicture, turn: string | number | undefined, still: boolean) {
   const sig = signature(picture, turn);
   const [st, setSt] = useState<{ sig: string; picture: ScenePicture; out: ScenePicture | null }>({ sig, picture, out: null });
-  if (st.sig !== sig) setSt({ sig, picture, out: still || reducedMotion() ? null : st.picture });
+  if (st.sig !== sig) setSt({ sig, picture, out: still ? null : st.picture });
   useEffect(() => {
     if (!st.out) return;
     const t = setTimeout(() => setSt((s) => (s.sig === st.sig ? { ...s, out: null } : s)), PULL_MS);
@@ -53,7 +62,7 @@ function useStaging(picture: ScenePicture, turn: string | number | undefined, st
 /** A shadow-puppet stage: a lit screen with a painted backdrop, puppets planted on the rail in front of it, the
  *  gunungan on both sides and the audience below. Everything is looked up in the atlas by the names of the Picture;
  *  nothing here knows a Territory, a Realm or a Role. */
-export function SceneView({ picture, atlas = defaultAtlas, className, turn, still = false }: {
+export function SceneView({ picture, atlas = defaultAtlas, className, turn, still = false, realmName, endOfWorlds = false }: {
   picture: ScenePicture;
   atlas?: Atlas;
   className?: string;
@@ -61,9 +70,13 @@ export function SceneView({ picture, atlas = defaultAtlas, className, turn, stil
   turn?: string | number;
   /** Fast play: no stage transitions. */
   still?: boolean;
+  realmName?: string;
+  endOfWorlds?: boolean;
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9]/g, "");
-  const staging = useStaging(picture, turn, still);
+  const reduce = useSyncExternalStore(subscribeToMotion, reducedMotion);
+  const staticStage = still || reduce;
+  const staging = useStaging(picture, turn, staticStage);
   const realm = picture.realm ? atlas.realms[picture.realm] : undefined;
   const paletteKey = realm?.palette ?? (picture.kind === "afterlife" ? atlas.fallbackPalette : (picture.time ?? "day"));
   const pal = atlas.palettes[paletteKey] ?? atlas.palettes[atlas.fallbackPalette];
@@ -84,8 +97,9 @@ export function SceneView({ picture, atlas = defaultAtlas, className, turn, stil
   const id = (n: string) => `${uid}-${n}`;
   const url = (n: string) => `url(#${id(n)})`;
   const cast = castOf(picture, atlas);
-  const leaving = staging.out ? castOf(staging.out, atlas) : [];
-  const phased = !still;
+  const leaving = !staticStage && staging.out ? castOf(staging.out, atlas) : [];
+  const phased = !staticStage;
+  const { title, description } = sceneDescription(picture, realmName, endOfWorlds);
   const inPhase: Phase | undefined = phased ? "in" : undefined;
   const gun = st.gunungan;
 
@@ -109,14 +123,18 @@ export function SceneView({ picture, atlas = defaultAtlas, className, turn, stil
     <svg
       viewBox={`0 0 ${THEATRE.w} ${THEATRE.h}`}
       preserveAspectRatio="xMidYMid meet"
-      aria-hidden="true"
+      role="img"
+      aria-labelledby={id("title")}
+      aria-describedby={id("description")}
       className={`stage ${className ?? ""}`}
       data-scene={picture.kind}
       data-palette={paletteKey}
       data-ghostly={ghostly || undefined}
-      data-still={still || undefined}
+      data-still={staticStage || undefined}
       data-lamp={pal.lamp}
     >
+      <title id={id("title")}>{title}</title>
+      <desc id={id("description")}>{description}</desc>
       <defs>
         <radialGradient id={id("cloth")} cx="0.5" cy="0.5" r="0.75">
           <stop offset="0" stopColor={st.cloth[0]} />
