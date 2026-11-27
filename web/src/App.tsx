@@ -1,11 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import type { Api } from "./api";
-import type { Decision, Figure, ImprintView, Legacy, LifeView, MortalView, Stats, Year } from "./gen/cestlavie/v1/life_pb";
+import type { CurrencyConversion, Decision, Figure, ImprintView, Legacy, LifeView, MortalView, Stats, WorkView, Year } from "./gen/cestlavie/v1/life_pb";
 import { Chronicle } from "./Chronicle";
 import { LifeIdentity } from "./Identity";
 import { label, vi } from "./i18n";
+import { AfterlifeMoneyPanel, BusinessPanel, MoneyPanel, moneyNumber } from "./MoneyPanel";
 import { SceneView, type ScenePicture } from "./scene/SceneView";
+import { SpendDialog } from "./SpendDialog";
 import { SPEEDS, stageOf, useLifeRun, type FeedItem, type Roster } from "./useLifeRun";
 
 type StatKey = keyof typeof vi.stats;
@@ -61,7 +63,34 @@ const RISK_STYLE: Record<string, string> = {
   reckless: "bg-red-900 text-red-200",
 };
 
-function FeedLine({ item }: { item: FeedItem }) {
+function ConversionLine({ text, conversion }: { text: string; conversion: CurrencyConversion }) {
+  const bands = conversion.savingsDepositQuote?.bands ?? [];
+  return (
+    <span className="my-1 block border-l-2 border-amber-700 pl-2 text-amber-200">
+      <strong className="mr-2">{vi.money.conversion}</strong>
+      <span>{text || vi.money.conversionRate(moneyNumber(conversion.rate))}</span>
+      {bands.length > 0 && (
+        <span className="mt-1 block text-sm">
+          <span className="font-medium">{vi.money.savingsDeposit}</span>
+          {bands.map(({ rate, upTo }, index) => {
+            const lower = bands[index - 1]?.upTo;
+            return (
+              <span key={upTo ?? "unbounded"} className="block">
+                {vi.money.savingsDepositBand(
+                  moneyNumber(rate),
+                  lower === undefined ? undefined : moneyNumber(lower),
+                  upTo === undefined ? undefined : moneyNumber(upTo),
+                )}
+              </span>
+            );
+          })}
+        </span>
+      )}
+    </span>
+  );
+}
+
+const FeedLine = memo(function FeedLine({ item }: { item: FeedItem }) {
   if (item.kind === "outcome") {
     return (
       <li className="ml-12 text-amber-300">
@@ -84,13 +113,65 @@ function FeedLine({ item }: { item: FeedItem }) {
         </span>
         {year.entries.map((e, i) => (
           <span key={i}>
-            {e.text}{" "}
+            {e.conversion ? (
+              <ConversionLine text={e.text} conversion={e.conversion} />
+            ) : <>{e.text}{" "}</>}
             {e.explanation && <span className="block text-sm text-stone-400">{e.explanation}</span>}
           </span>
         ))}
         {year.decision && <span className="text-amber-300">{year.decision.title}…</span>}
       </span>
     </li>
+  );
+});
+
+function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch, onFocus }: {
+  work: WorkView; age: number; busy: boolean; error: boolean;
+  hasOfferCard: boolean; onAccept: (id: string) => void; onSearch: () => void; onFocus: (id: string) => void;
+}) {
+  const v = vi.work;
+  const offers = work.offers ?? [];
+  return (
+    <section aria-label={v.occupation} className="money-sheet min-w-0 rounded border p-3 text-sm wrap-anywhere">
+      <h2 className="mb-1 font-semibold text-amber-200">{v.occupation}</h2>
+      <p>{work.occupationName || (work.retired ? v.retired : v.none)}</p>
+      {work.rankName && (
+        <dl className="flex flex-wrap gap-x-2">
+          <dt className="text-stone-400">{v.rank}</dt><dd>{work.rankName}</dd>
+        </dl>
+      )}
+      {!hasOfferCard && offers.length > 0 && (
+        <div className="mt-3">
+          <h3 className="font-medium text-amber-200">{v.offers}</h3>
+          <ul className="mt-1 space-y-1">
+            {offers.map((offer) => (
+              <li key={offer.id}>
+                <button type="button" className="w-full rounded border border-amber-800 px-3 py-1 text-left text-amber-200 disabled:opacity-50" disabled={busy} onClick={() => onAccept(offer.id)}>
+                  {offer.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {age >= 18 && !work.retired && offers.length === 0 && (
+        <button type="button" className="mt-2 rounded border border-amber-800 px-3 py-1 text-amber-200 disabled:opacity-50" disabled={busy} onClick={onSearch}>
+          {v.search}
+        </button>
+      )}
+      <label className="mt-3 grid gap-1">
+        <span className="text-stone-400">{v.focus}</span>
+        <select
+          className="min-w-0 rounded border border-stone-700 bg-stone-950 px-2 py-1 disabled:opacity-50"
+          value={work.focus || "balanced"}
+          disabled={busy}
+          onChange={(event) => onFocus(event.target.value)}
+        >
+          {Object.entries(v.focuses).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
+        </select>
+      </label>
+      {error && <p role="alert" className="mt-2 text-red-300">{v.error}</p>}
+    </section>
   );
 }
 
@@ -371,7 +452,9 @@ function LegacyPanel({ legacy }: { legacy: Legacy }) {
 }
 
 /** An event card, a quest step or a crossing: a crossing is drawn apart from the Realm scenes. */
-function DecisionCard({ decision, busy, onChoose }: { decision: Decision; busy: boolean; onChoose: (id: string) => void }) {
+function DecisionCard({ decision, busy, onChoose, showText }: {
+  decision: Decision; busy: boolean; onChoose: (id: string) => void; showText?: boolean;
+}) {
   const crossing = decision.scene === "crossing";
   const quest = decision.scene === "quest";
   const frame = crossing
@@ -388,6 +471,7 @@ function DecisionCard({ decision, busy, onChoose }: { decision: Decision; busy: 
       )}
       <h2 className="text-lg font-semibold text-stone-100">{decision.title}</h2>
       {decision.mortal && <MortalPlace m={decision.mortal} />}
+      {showText && decision.text && <p className="mt-2 text-stone-300">{decision.text}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
         {decision.choices.map((c) => (
           <button
@@ -478,10 +562,10 @@ function SoulList({ api, busy, onResume, onStart, onChronicle }: {
 export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
   const run = useLifeRun(api, msPerYear);
   const [page, setPage] = useState<"play" | "chronicle">("play");
-  const endRef = useRef<HTMLLIElement>(null);
+  const feedRef = useRef<HTMLOListElement>(null);
   useEffect(() => {
-    // A block body: newer browsers return a Promise from scrollIntoView, and an effect may only return a cleanup.
-    void endRef.current?.scrollIntoView?.({ block: "end" });
+    const feed = feedRef.current;
+    if (feed) feed.scrollTop = feed.scrollHeight;
   }, [run.feed.length]);
 
   if (page === "chronicle") return <Chronicle api={api} onBack={() => setPage("play")} />;
@@ -561,14 +645,25 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
 
   const now: Year | null = run.shown;
   const life = run.life;
-  const inAfterlife = run.stage === "afterlife" || ((run.stage === "gate" || run.stage === "potion" || run.stage === "abiding") && !!life.realm);
-  const year = now?.year ?? (inAfterlife ? 0 : life.birthYear);
-  const age = now?.age ?? 0;
+  const snapshot = run.snapshot;
+  const afterlifeScene = !!run.scene && (run.stage === "gate" || run.stage === "potion");
+  const inAfterlife = !!(now?.realmId || snapshot?.realm || (afterlifeScene && life.realm));
+  const inLife = !inAfterlife && !run.scene;
+  const year = now?.year ?? (inAfterlife ? snapshot?.year ?? 0 : snapshot?.money?.year ?? life.birthYear);
+  const age = now?.age ?? (inAfterlife ? year : year - life.birthYear);
+  const money = inLife ? now ? now.money : snapshot?.money : undefined;
+  const investments = inLife ? now ? now.investments : snapshot?.investments : undefined;
+  const work = inLife ? now ? now.work : snapshot?.work : undefined;
+  const wallet = inAfterlife
+    ? afterlifeScene ? life.afterlifeMoney : now?.realmId ? life.afterlifeMoney ?? snapshot?.afterlifeMoney : snapshot?.afterlifeMoney
+    : undefined;
+  const afterlifeOptions = afterlifeScene ? life.afterlifeSpending : now ? now.afterlifeSpending : snapshot?.afterlifeSpending;
+  const investmentCard = run.decision && investments?.pending && run.decision.eventId === investments.pending.eventId;
   const speaking = run.scene ?? run.decision;
   const stagePicture: ScenePicture = speaking?.picture ?? now?.picture ?? { kind: inAfterlife ? "afterlife" : "life" };
   const stageLine = speaking?.text;
   return (
-    <main className="mx-auto flex h-dvh max-w-4xl flex-col gap-4 p-4">
+    <main className="mx-auto flex min-h-dvh max-w-4xl flex-col gap-4 p-4 md:h-dvh">
       <header className="flex flex-wrap items-center gap-3">
         <button className="rounded border border-stone-600 px-3 py-1" onClick={run.togglePause}>
           {run.paused ? "Tiếp tục" : "Tạm dừng"}
@@ -591,18 +686,36 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
             : `${year} · ${age} tuổi`}
           {life.kalpa > 1 ? ` · ${vi.cycle.kalpa} ${life.kalpa}` : ""}
         </span>
+        {(money || (wallet && (!run.scene || afterlifeScene))) && (
+          <button type="button" className="rounded border border-amber-700 px-3 py-1 text-amber-800" onClick={run.openSpending}>
+            {vi.money.spend}
+          </button>
+        )}
       </header>
       <Stage picture={stagePicture} line={stageLine} turn={now?.year} still={run.speed >= 8} />
       {!inAfterlife && life.identity && <LifeIdentity identity={life.identity} />}
       {inAfterlife ? <RealmStatBars life={life} values={now?.realmStats} /> : <StatBars stats={now?.stats ?? life.stats} />}
-      <div className="flex min-h-0 flex-1 flex-col gap-4 md:flex-row">
-        <ol className="flex-1 space-y-1 overflow-y-auto" aria-label="Dòng năm">
+      <div className="order-1 flex min-w-0 flex-1 flex-col gap-4 md:order-none md:min-h-0 md:flex-row">
+        <ol ref={feedRef} className="max-h-[35svh] min-w-0 shrink-0 space-y-1 overflow-y-auto wrap-anywhere md:max-h-none md:flex-1" aria-label="Dòng năm">
           {run.feed.map((item, i) => (
             <FeedLine key={i} item={item} />
           ))}
-          <li ref={endRef} />
         </ol>
-        <aside className="w-full shrink-0 space-y-4 overflow-y-auto md:w-72">
+        <aside className="w-full min-w-0 shrink-0 space-y-4 wrap-anywhere md:w-72 md:overflow-y-auto">
+          {money && <MoneyPanel money={money} investments={investments} />}
+          {wallet && (
+            <AfterlifeMoneyPanel
+              wallet={wallet}
+              balance={afterlifeScene ? wallet.balance : now?.afterlifeMoney ?? wallet.balance}
+              income={afterlifeScene ? undefined : now?.afterlifeIncome}
+            />
+          )}
+          {work && (
+            <WorkPanel work={work} age={age} busy={run.busy || !!investmentCard} error={run.workError}
+              hasOfferCard={run.decision?.eventId === "job_offer"} onAccept={run.acceptJob}
+              onSearch={run.searchForWork} onFocus={run.setFocus} />
+          )}
+          {investments && <BusinessPanel businesses={investments.businesses ?? []} />}
           <PursuitPicker life={life} open={now?.openPursuits ?? []} busy={run.pursuitBusy} onChange={run.setPursuit} />
           {!inAfterlife && <SkillBars skills={now?.skills ?? life.skills ?? {}} />}
           {inAfterlife && <RolePanel life={life} />}
@@ -613,8 +726,26 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
         </aside>
       </div>
       {run.scene && <Scene scene={run.scene} life={life} busy={run.busy} onChoose={run.choose} />}
-      {run.decision && <DecisionCard decision={run.decision} busy={run.busy} onChoose={run.choose} />}
+      {run.decision && !(investmentCard && run.spendingOpen) && (
+        <DecisionCard decision={run.decision} busy={run.busy} onChoose={investmentCard ? run.spend : run.choose} />
+      )}
       {run.error && <p role="alert" className="text-red-400">{run.error.message}</p>}
+      {run.spendingError && !run.spendingOpen && <p role="alert" className="text-red-400">{vi.money.spendError}</p>}
+      {run.spendingOpen && (
+        <SpendDialog
+          unit={wallet?.name || money?.currencyUnit || money?.currencySymbol || ""}
+          options={(inAfterlife ? afterlifeOptions : investments?.options) ?? []}
+          outcome={run.spendOutcome}
+          busy={run.busy}
+          error={run.spendingError}
+          onSpend={run.spend}
+          onClose={run.closeSpending}
+        >
+          {investmentCard && investments.pending ? (
+            <DecisionCard decision={investments.pending} busy={run.busy} onChoose={run.spend} showText />
+          ) : null}
+        </SpendDialog>
+      )}
     </main>
   );
 }
