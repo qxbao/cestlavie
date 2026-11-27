@@ -122,7 +122,7 @@ export const vi = {
     close: "Đóng",
     noOptions: "Hiện chưa có khoản nào để chi.",
     unaffordable: "Chưa đủ tiền",
-    spendError: "Giao dịch chưa thực hiện được. Bạn có thể thử lại.",
+    spendError: "Giao dịch chưa thực hiện được. Bạn thử lại sau.",
     actions: {
       asset: "Mua của cải",
       business: "Mở cơ nghiệp",
@@ -139,7 +139,7 @@ export const vi = {
     offers: "Lời mời làm việc",
     search: "Tìm việc",
     focus: "Trọng tâm",
-    error: "Chưa thực hiện được thay đổi. Bạn có thể thử lại.",
+    error: "Chưa lưu được thay đổi. Bạn thử lại sau.",
     focuses: {
       balanced: "Cân bằng",
       work: "Công việc",

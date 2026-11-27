@@ -11,7 +11,7 @@
       label: Dựa vào công trạng
       outcomes:
         - weight: 2
-          text: Cấp trên ghi nhận công trạng của bạn và giao thêm nhiều việc hệ trọng.
+          text: Cấp trên ghi công, giao thêm cho bạn nhiều việc hệ trọng.
           effects: { power: 9, renown: 3, money: 0.3 }
           odds:
             - { when: "knowledge >= 50", mult: 1.4, why: kiến thức của bạn hơn hẳn đối thủ }
@@ -23,7 +23,7 @@
       label: Nhờ đường dây quen biết
       outcomes:
         - weight: 2
-          text: Nhờ có tiếng nói đỡ từ bên trên, bạn được giao thêm quyền hành.
+          text: Nhờ người trên đỡ lời, bạn được giao thêm quyền hành.
           effects: { power: 6, relations: 2, money: 0.1 }
           deeds: [bribery]
           odds:
@@ -72,7 +72,7 @@
   weight: 5
   choices:
     - id: merit
-      label: Dựa vào thực lực, chiến công
+      label: Dựa vào chiến công
       outcomes:
         - weight: 2
           text: Bạn được ghi công, cấp trên tin cậy giao thêm trọng trách.
@@ -84,7 +84,7 @@
           text: Kẻ khéo luồn cúi hơn lại được cất nhắc thay bạn.
           effects: { happiness: -3 }
     - id: patron
-      label: Tìm người trên đỡ đầu
+      label: Nhờ người trên đỡ đầu
       outcomes:
         - weight: 2
           text: Nhờ một sĩ quan cấp cao nói giúp, bạn lọt vào mắt xanh của cấp trên.
@@ -93,7 +93,7 @@
             - { when: "alive.patron >= 1", mult: 2.0, why: bạn có người có thế lực chống lưng }
         - weight: 1
           bad: true
-          text: Tiếng chạy chọt lan ra khiến anh em đồng đội xa lánh.
+          text: Tiếng chạy chọt lan ra, anh em đồng đội dần xa lánh.
           effects: { relations: -3, renown: -2 }
 
 - id: gang_boss
@@ -152,14 +152,14 @@
       label: Bỏ tiền lót tay
       outcomes:
         - weight: 3
-          text: Tiền đã lót tay, bạn được chia phần trong nguồn thu béo bở ấy.
+          text: Phong bì đã trao, bạn được chia phần trong nguồn thu béo bở ấy.
           effects: { power: 13, money: -0.6, heat: 6 }
           deeds: [bribery]
           odds:
             - { when: "alive.patron >= 1", mult: 1.6, why: người đỡ đầu đứng ra bảo lãnh cho bạn }
         - weight: 1
           bad: true
-          text: Kẻ nhận tiền của bạn bỗng rớt đài trước khi kịp lo việc cho bạn.
+          text: Kẻ nhận tiền của bạn bỗng rớt đài trước khi kịp lo xong việc.
           effects: { money: -1.4, power: -4, heat: 12 }
           deeds: [bribery]
     - id: undermine
@@ -174,7 +174,7 @@
             - { when: "skills.persuasion >= 30", mult: 1.5, why: bạn khéo uốn lưỡi khiến ai nghe cũng tin }
         - weight: 2
           bad: true
-          text: Đối thủ phản đòn, đẩy bạn vào thế thù địch với cả đám đông.
+          text: Đối thủ phản đòn, đẩy bạn vào thế đối đầu với cả đám đông.
           effects: { power: -4, renown: -5, heat: 12 }
           figures:
             - { role: enemy, attachment: 10, loyalty: 0 }
@@ -251,7 +251,7 @@
       label: Làm nốt phần đang dở
       outcomes:
         - weight: 1
-          text: Mưa ập đến khi mọi người vừa xong việc. Bạn về với đôi vai áo ướt sũng.
+          text: Mưa ập đến vừa lúc xong việc. Bạn về với đôi vai áo ướt sũng.
 
 - id: work_land_new_hands
   status: draft
@@ -290,12 +290,12 @@
       label: Xin xem lại một lần
       outcomes:
         - weight: 1
-          text: Xem kỹ lần nữa, bạn nhận ra có một bước lúc nãy mình đã bỏ sót.
+          text: Xem kỹ lần nữa, bạn nhận ra mình đã bỏ sót một bước.
 
 - id: work_shop_flawed_batch
   status: draft
   title: Lô hàng bị trả lại
-  text: Một lô hàng vừa giao đã bị trả lại. Bạn được nhờ xem lỗi bắt đầu từ công đoạn nào.
+  text: Một lô hàng vừa giao bị trả lại. Mọi người nhờ bạn dò xem lỗi từ công đoạn nào.
   scene: [day]
   weight: 1
   once: true
@@ -304,7 +304,7 @@
       label: Kiểm lại từng công đoạn
       outcomes:
         - weight: 1
-          text: Bạn tìm ra chỗ sai trước khi lô kế tiếp được giao đi.
+          text: Bạn tìm ra chỗ sai trước khi lô hàng kế tiếp xuất đi.
     - id: ask
       label: Hỏi những người đã làm lô hàng
       outcomes:
@@ -348,7 +348,7 @@
       label: Hỏi xem có việc gì cần phụ
       outcomes:
         - weight: 1
-          text: Bạn giúp một người làm nốt phần việc đang dở và biết thêm cách mọi người phối hợp với nhau.
+          text: Bạn phụ một tay làm nốt phần việc đang dở, nhờ vậy hiểu thêm cách mọi người phối hợp.
 
 - id: work_service_taking_over
   status: draft
@@ -372,7 +372,7 @@
 - id: work_service_handover
   status: draft
   title: Bàn giao công việc
-  text: Người mới được giao một phần việc trước đây do bạn phụ trách. Họ mang đến một danh sách dài những điều muốn hỏi.
+  text: Người mới tiếp quản phần việc trước đây bạn phụ trách, mang theo cả một danh sách dài những điều muốn hỏi.
   scene: [day]
   weight: 1
   once: true
