@@ -175,6 +175,7 @@ type Life struct {
 	figDirty        bool // the roster changed since the last Year snapshot
 	deeds           []Deed
 	happySum        int // sum of yearly Happiness, for the Legacy
+	lifeHappiness   []int32
 	yearsSeen       int
 	status          Status
 	used            map[string]bool
@@ -316,6 +317,9 @@ func (l *Life) Year() int { return l.year }
 // Age returns the current age.
 func (l *Life) Age() int { return l.year - l.birthYear }
 
+// LifeHappiness returns the Happiness at each yearly snapshot, starting at birth.
+func (l *Life) LifeHappiness() []int32 { return slices.Clone(l.lifeHappiness) }
+
 // Pending returns the pending decision card (nil if none).
 func (l *Life) Pending() *Decision {
 	if l.investment.decision != nil {
@@ -400,6 +404,7 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 }
 
 func (l *Life) finishChoice() {
+	l.lifeHappiness[len(l.lifeHappiness)-1] = int32(l.stats.Happiness)
 	l.pending, l.cur = nil, nil
 	l.pendingDebt = ""
 	l.status = Running
@@ -562,6 +567,7 @@ func (l *Life) seal(y *Year) {
 		l.figDirty = false
 	}
 	l.happySum += l.stats.Happiness
+	l.lifeHappiness = append(l.lifeHappiness, int32(y.Stats.Happiness))
 	l.yearsSeen++
 }
 

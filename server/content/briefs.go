@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"path"
 	"slices"
+	"strconv"
 	"strings"
 )
 
@@ -29,8 +30,38 @@ type CardMeta struct {
 
 // Fact is one sourced historical fact of a brief.
 type Fact struct {
-	Text   string `yaml:"text"`
-	Source string `yaml:"source"`
+	Text   string       `yaml:"text"`
+	Source string       `yaml:"source"`
+	Note   *HistoryNote `yaml:"note,omitempty"`
+}
+
+// HistoryNote is a player-facing translation of a sourced brief fact.
+type HistoryNote struct {
+	ID        string `yaml:"id"`
+	Status    string `yaml:"status"`
+	Text      string `yaml:"text"`
+	Sensitive bool   `yaml:"sensitive,omitempty"`
+	Source    string `yaml:"-"`
+}
+
+type notePeriod struct {
+	from, to int
+	notes    []HistoryNote
+}
+
+// HistoryNotes returns the notes whose inclusive brief periods cover this Residence and year.
+func (b *Bundle) HistoryNotes(territory string, year int) []HistoryNote {
+	var notes []HistoryNote
+	for _, p := range b.notePeriods[territory] {
+		if p.from <= year && year <= p.to {
+			if notes == nil {
+				notes = p.notes
+			} else {
+				notes = slices.Concat(notes, p.notes)
+			}
+		}
+	}
+	return notes
 }
 
 // Brief is the set of sourced facts the cards of one bucket (Territory × period) must follow.
@@ -55,6 +86,8 @@ func (b *Bundle) Briefs() []*Brief {
 // loadBriefs reads briefs/<territory>/<period>.yml. World must already be loaded.
 func (b *Bundle) loadBriefs(files map[string][]byte, add func(file string, err error)) {
 	b.briefs = map[string]*Brief{}
+	b.notePeriods = map[string][]notePeriod{}
+	noteIDs := map[string]bool{}
 	names := make([]string, 0)
 	for name := range files {
 		if strings.HasPrefix(name, "briefs/") {
@@ -74,6 +107,7 @@ func (b *Bundle) loadBriefs(files map[string][]byte, add func(file string, err e
 		}
 		if !slices.Contains(Periods, period) {
 			add(name, fmt.Errorf("brief period %q is not one of %s", period, strings.Join(Periods, ", ")))
+			continue
 		}
 		br := &Brief{ID: terr + "/" + period}
 		if err := decode(files[name], br); err != nil {
@@ -83,6 +117,10 @@ func (b *Bundle) loadBriefs(files map[string][]byte, add func(file string, err e
 		if len(br.Facts) == 0 {
 			add(name, fmt.Errorf("brief has no facts"))
 		}
+		from, to, _ := strings.Cut(period, "-")
+		start, _ := strconv.Atoi(from)
+		end, _ := strconv.Atoi(to)
+		p := notePeriod{from: start, to: end}
 		for i, f := range br.Facts {
 			if strings.TrimSpace(f.Text) == "" {
 				add(name, fmt.Errorf("fact %d has no text", i))
@@ -90,8 +128,22 @@ func (b *Bundle) loadBriefs(files map[string][]byte, add func(file string, err e
 			if strings.TrimSpace(f.Source) == "" {
 				add(name, fmt.Errorf("fact %d has no source", i))
 			}
+			if note := f.Note; note != nil {
+				if !strings.HasPrefix(note.ID, "history-") || noteIDs[note.ID] {
+					add(name, fmt.Errorf("history note %q needs a unique id starting with history-", note.ID))
+				}
+				noteIDs[note.ID] = true
+				if !ValidStatus(note.Status) || strings.TrimSpace(note.Text) == "" {
+					add(name, fmt.Errorf("history note %q needs review status and text", note.ID))
+				}
+				note.Source = f.Source
+				p.notes = append(p.notes, *note)
+			}
 		}
 		b.briefs[br.ID] = br
+		if len(p.notes) > 0 {
+			b.notePeriods[terr] = append(b.notePeriods[terr], p)
+		}
 	}
 }
 

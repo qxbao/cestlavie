@@ -230,7 +230,7 @@ func (s *Service) Advance(ctx context.Context, msg *connect.Request[pb.AdvanceRe
 	}
 	out := &pb.AdvanceResponse{Life: view(row, sl)}
 	for _, y := range years {
-		out.Years = append(out.Years, yearPB(y))
+		out.Years = append(out.Years, yearPB(sl.Content(), y))
 	}
 	return connect.NewResponse(out), nil
 }
@@ -332,7 +332,7 @@ func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPur
 	}
 	out := &pb.SetPursuitResponse{Life: view(row, sl)}
 	for _, y := range years {
-		out.Years = append(out.Years, yearPB(y))
+		out.Years = append(out.Years, yearPB(sl.Content(), y))
 	}
 	return connect.NewResponse(out), nil
 }
@@ -376,7 +376,7 @@ func (s *Service) ActOnWork(ctx context.Context, msg *connect.Request[pb.ActOnWo
 	}
 	out := &pb.ActOnWorkResponse{Life: view(row, sl)}
 	for _, y := range years {
-		out.Years = append(out.Years, yearPB(y))
+		out.Years = append(out.Years, yearPB(sl.Content(), y))
 	}
 	for _, e := range entries {
 		out.Outcome = append(out.Outcome, entryPB(e))
@@ -461,7 +461,9 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 	main, second := l.Pursuit()
 	v := &pb.LifeView{
 		LifeId: row.ID.String(), BirthYear: int32(o.Year),
-		Territory: o.Territory, TerritoryName: t.NameAt(o.Year), PolityName: t.PolityAt(o.Year).NameVI,
+		BirthLifeExpectancy: t.At(o.Year).E0, LifeHappiness: l.LifeHappiness(),
+		CohortSurvival: t.CohortSurvival(o.Year),
+		Territory:      o.Territory, TerritoryName: t.NameAt(o.Year), PolityName: t.PolityAt(o.Year).NameVI,
 		Standing: o.Standing, Faith: l.Faith(), IncomeFifth: int32(o.IncomeFifth),
 		Year: int32(l.Year()), Age: int32(l.Age()), Stats: statsPB(l.Stats()),
 		Status: st, DecisionNo: int32(len(row.Choices)), ContentVersion: row.ContentVersion,
@@ -472,7 +474,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		Money:    moneyPB(l.Money()),
 	}
 	if sl.Stage() == engine.StageLife {
-		v.Residence = residencePB(l.Residence())
+		v.Residence = residencePB(sl.Content(), l.Residence(), l.Money().Year)
 		investments := l.Investments()
 		v.Investments = investmentsPB(investments, l.Money().NominalFactor)
 		v.Work = workPB(l.Work())
@@ -644,13 +646,13 @@ func nominalConversionPB(q engine.NominalConversion) *pb.NominalConversion {
 	return out
 }
 
-func yearPB(y engine.Year) *pb.Year {
+func yearPB(c *content.Bundle, y engine.Year) *pb.Year {
 	out := &pb.Year{
 		Year: int32(y.Year), Age: int32(y.Age), Died: y.Died, DeathCause: y.DeathCause, Stats: statsPB(y.Stats),
 		Skills: skillsPB(y.Skills), Figures: figuresPB(y.Figures), Living: figuresPB(y.Living), OpenPursuits: y.Open,
 		RealmStats: skillsPB(y.Realm), RealmId: y.RealmID, Picture: picturePB(y.Picture),
 		Money: moneyPB(y.Money), AfterlifeMoney: y.AfterlifeMoney, AfterlifeSpending: spendingPB(y.AfterlifeSpending),
-		Residence: residencePB(y.Residence),
+		Residence: residencePB(c, y.Residence, y.Year),
 	}
 	if income := y.AfterlifeIncome; income != (engine.AfterlifeIncome{}) {
 		out.AfterlifeIncome = &pb.AfterlifeIncome{Offerings: income.Offerings, Role: income.Role, Pursuit: income.Pursuit}
@@ -668,11 +670,34 @@ func yearPB(y engine.Year) *pb.Year {
 	return out
 }
 
-func residencePB(r engine.Residence) *pb.Residence {
-	if r.Territory == "" {
+func residencePB(c *content.Bundle, r engine.Residence, year int) *pb.Residence {
+	territory := c.World.Territory(r.Territory)
+	if territory == nil {
 		return nil
 	}
-	return &pb.Residence{Territory: r.Territory, TerritoryName: r.TerritoryName, Kind: r.Kind}
+	at := territory.At(year)
+	source := at.FactSources
+	facts := &pb.TerritoryFacts{
+		Year:           int32(year),
+		Population:     &pb.SourcedNumber{Value: at.Pop, SourceId: source.Population},
+		LifeExpectancy: &pb.SourcedNumber{Value: at.E0, SourceId: source.LifeExpectancy},
+		GdpPerCapita:   &pb.SourcedNumber{Value: at.GDP, SourceId: source.GDPPerCapita},
+		UrbanShare:     &pb.SourcedNumber{Value: at.UrbanShare, SourceId: source.UrbanShare},
+		Gini:           &pb.SourcedNumber{Value: at.Gini, SourceId: source.Gini},
+		FaithSourceId:  source.Faith,
+		Currency:       &pb.SourcedName{Name: at.Currency.Unit, SourceId: at.Currency.Src},
+		Polity:         &pb.SourcedName{Name: territory.PolityAt(year).NameVI, SourceId: content.PolitySourceID},
+	}
+	for i, share := range at.Faith {
+		if share > 0 {
+			facts.FaithShares = append(facts.FaithShares, &pb.FaithShare{Faith: content.FaithIDs[i], Share: share})
+		}
+	}
+	residence := &pb.Residence{Territory: r.Territory, TerritoryName: territory.NameAt(year), Kind: r.Kind, Facts: facts}
+	for _, note := range c.HistoryNotes(r.Territory, year) {
+		residence.HistoryNotes = append(residence.HistoryNotes, &pb.HistoryNote{Id: note.ID, Text: note.Text, Source: note.Source})
+	}
+	return residence
 }
 
 func businessPB(b engine.BusinessHolding) *pb.BusinessHolding {

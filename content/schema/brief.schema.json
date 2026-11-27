@@ -15,7 +15,18 @@
         "required": ["text", "source"],
         "properties": {
           "text": { "type": "string", "description": "one checkable fact, in English" },
-          "source": { "type": "string", "description": "where it comes from (work, archive or URL)" }
+          "source": { "type": "string", "description": "where it comes from (work, archive or URL)" },
+          "note": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "status", "text"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "status": { "enum": ["draft", "checked", "reviewed"] },
+              "sensitive": { "type": "boolean" },
+              "text": { "type": "string", "minLength": 1, "description": "Vietnamese history note sourced to the enclosing fact" }
+            }
+          }
         }
       }
     }

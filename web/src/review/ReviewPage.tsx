@@ -40,6 +40,7 @@ type CardBody = {
   title?: string;
   name?: string;
   text?: string;
+  source?: string;
   when?: string;
   pursuits?: string[];
   scene?: string[];
@@ -331,7 +332,7 @@ export function ReviewPage({ api = devReviewApi }: { api?: ReviewApi }) {
                 </Chip>
                 {samples.get(groupOf(card))?.has(card.key) && <Chip tone="amber">Cần người đọc</Chip>}
                 {card.sensitive && <Chip tone="rose">Nhạy cảm</Chip>}
-                <Chip tone="stone">{card.kind}</Chip>
+                <Chip tone="stone">{card.kind === "history_note" ? vi.sidePanels.historyNotes : card.kind}</Chip>
                 <span className="font-mono text-stone-500">
                   {card.file} · {card.key}
                 </span>
@@ -400,7 +401,7 @@ function CardView({ card }: { card: ReviewCard }) {
   if (!b) return <pre className="whitespace-pre-wrap rounded bg-stone-900 p-4 text-sm">{card.text}</pre>;
   return (
     <article className="rounded-lg border border-stone-700 bg-stone-900 p-5">
-      <h2 style={cardFont} className="text-2xl text-stone-100">{b.title ?? b.name ?? card.title}</h2>
+      <h2 style={cardFont} className="text-2xl text-stone-100">{b.title ?? b.name ?? (card.kind === "history_note" ? vi.sidePanels.historyNotes : card.title)}</h2>
       {b.text && (
         <p style={cardFont} className="mt-2 text-lg leading-relaxed text-stone-200">
           {b.text}
@@ -417,6 +418,7 @@ function CardView({ card }: { card: ReviewCard }) {
         )}
         {b.pursuits && <Meta label="Hướng đi">{b.pursuits.join(", ")}</Meta>}
         {b.scene && <Meta label="Cảnh">{b.scene.join(", ")}</Meta>}
+        {b.source && <Meta label={vi.sidePanels.source}>{b.source}</Meta>}
         {card.brief && <Meta label="Brief">{card.brief}</Meta>}
       </dl>
 

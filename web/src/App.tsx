@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { memo, useEffect, useRef, useState } from "react";
 import { playerError, type Api, type GameApi } from "./api";
-import type { CurrencyConversion, Decision, Figure, ImprintView, Legacy, LifeView, MortalView, Stats, WorkView, Year } from "./gen/cestlavie/v1/life_pb";
+import type { CurrencyConversion, Decision, Figure, HistoryNote, ImprintView, Legacy, LifeView, MortalView, Stats, WorkView, Year } from "./gen/cestlavie/v1/life_pb";
 import { Chronicle } from "./Chronicle";
 import { AccountControls } from "./AccountControls";
 import { LifeIdentity } from "./Identity";
@@ -11,6 +11,7 @@ import { SceneView, type ScenePicture } from "./scene/SceneView";
 import { SpendDialog } from "./SpendDialog";
 import { ShareLifeButton } from "./ShareLifeButton";
 import { SPEEDS, stageOf, useLifeRun, type FeedItem, type Roster } from "./useLifeRun";
+import { FactsPanel, LifeMap, SidePanelLayout, SurvivalCurve } from "./SidePanels";
 
 type StatKey = keyof typeof vi.stats;
 const STAT_KEYS = Object.keys(vi.stats) as StatKey[];
@@ -92,7 +93,7 @@ function ConversionLine({ text, conversion }: { text: string; conversion: Curren
   );
 }
 
-const FeedLine = memo(function FeedLine({ item }: { item: FeedItem }) {
+const FeedLine = memo(function FeedLine({ item, notes }: { item: FeedItem; notes?: HistoryNote[] }) {
   if (item.kind === "outcome") {
     return (
       <li className="ml-12 text-page-amber">
@@ -122,6 +123,11 @@ const FeedLine = memo(function FeedLine({ item }: { item: FeedItem }) {
           </span>
         ))}
         {year.decision && <span className="text-page-amber">{year.decision.title}…</span>}
+        {notes?.map((note) => (
+          <span key={note.id} className="mt-1 block border-l-2 border-page-border pl-2 text-sm text-page-muted">
+            {note.text} <cite className="wrap-anywhere text-xs">({note.source})</cite>
+          </span>
+        ))}
       </span>
     </li>
   );
@@ -570,6 +576,7 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
   const openedLife = useRef<string | undefined>(undefined);
   const [page, setPage] = useState<"play" | "chronicle">("play");
   const feedRef = useRef<HTMLOListElement>(null);
+  const [showHistoryNotes, setShowHistoryNotes] = useState(false);
   useEffect(() => {
     const feed = feedRef.current;
     if (feed) feed.scrollTop = feed.scrollHeight;
@@ -678,6 +685,7 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
   const speaking = run.scene ?? run.decision;
   const stagePicture: ScenePicture = speaking?.picture ?? now?.picture ?? { kind: inAfterlife ? "afterlife" : "life" };
   const stageLine = speaking?.text;
+  const notesShown = showHistoryNotes ? new Set<string>() : undefined;
   return (
     <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-4 p-4 md:min-h-0">
       <header className="flex flex-wrap items-center gap-3">
@@ -725,6 +733,12 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
             <dd>{residence.territoryName} · {residence.kind === "urban" ? vi.residence.urban : vi.residence.rural}</dd>
           </dl>
         )}
+        {inLife && life.birthLifeExpectancy > 0 && (
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={showHistoryNotes} onChange={(event) => setShowHistoryNotes(event.target.checked)} />
+            {vi.sidePanels.historyNotes}
+          </label>
+        )}
         {!run.auto && (money || (wallet && (!run.scene || afterlifeScene))) && (
           <button type="button" className="rounded border border-page-amber-border px-3 py-1 text-page-amber disabled:opacity-50"
             disabled={run.skipping} onClick={run.openSpending}>
@@ -741,11 +755,25 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
       {inAfterlife ? <RealmStatBars life={life} values={now?.realmStats} /> : <StatBars stats={now?.stats ?? life.stats} />}
       <div className="order-1 flex min-w-0 flex-1 flex-col gap-4 md:order-none md:min-h-0 md:flex-row">
         <ol ref={feedRef} className="max-h-[35svh] min-w-0 shrink-0 space-y-1 overflow-y-auto wrap-anywhere md:max-h-none md:flex-1" aria-label="Dòng năm">
-          {run.feed.map((item, i) => (
-            <FeedLine key={i} item={item} />
-          ))}
+          {run.feed.map((item, i) => {
+            const notes = notesShown && item.kind === "year" ? item.year.residence?.historyNotes?.filter((note) => {
+              const key = `${item.lifeNo}/${note.id}`;
+              if (notesShown.has(key)) return false;
+              notesShown.add(key);
+              return true;
+            }) : undefined;
+            return <FeedLine key={i} item={item} notes={notes?.length ? notes : undefined} />;
+          })}
         </ol>
         <aside className="w-full min-w-0 shrink-0 space-y-4 wrap-anywhere md:w-72 md:overflow-y-auto">
+          {inLife && life.birthLifeExpectancy > 0 && (
+            <SidePanelLayout key={`${life.lifeId}/${life.livesLived}`}>
+              <LifeMap birthYear={life.birthYear} lifeExpectancy={life.birthLifeExpectancy}
+                happiness={now ? life.lifeHappiness.slice(0, age + 1) : snapshot?.lifeHappiness ?? []} />
+              {!!life.cohortSurvival?.length && <SurvivalCurve survival={life.cohortSurvival} age={age} />}
+              {residence?.facts && <FactsPanel facts={residence.facts} territoryName={residence.territoryName} />}
+            </SidePanelLayout>
+          )}
           {run.scene && run.stage === "judgment" && life.legacy && <LegacyPanel legacy={life.legacy} />}
           {money && <MoneyPanel money={money} investments={investments} />}
           {wallet && (

@@ -118,6 +118,23 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	if got := start.Msg.Life.GetIdentity().GetName(); got != "An Bình" {
 		t.Fatalf("first Life name = %q", got)
 	}
+	// The 1900 and 1901 UK rows give the first two cohort hazards. Age two
+	// survival (87.017%) differs from applying the birth-year row at both ages.
+	curve := start.Msg.Life.GetCohortSurvival()
+	if start.Msg.Life.GetBirthLifeExpectancy() != 47 || len(curve) < 3 ||
+		curve[0] != 1 || math.Abs(curve[2]-0.8701726) > 1e-7 || curve[len(curve)-1] != 0 {
+		t.Fatalf("invalid UK 1900 birth expectancy or cohort curve: %v", curve)
+	}
+	facts := start.Msg.Life.GetResidence().GetFacts()
+	if facts.GetYear() != 1900 || facts.GetPopulation().GetValue() != 37980000 ||
+		facts.GetPopulation().GetSourceId() != "gapminder" || facts.GetLifeExpectancy().GetValue() != 47 ||
+		facts.GetGdpPerCapita().GetValue() != 7005 || facts.GetUrbanShare().GetValue() != 0.72 ||
+		facts.GetGini().GetValue() != 0.52 || facts.GetFaithSourceId() != "estimate" ||
+		facts.GetCurrency().GetSourceId() != "uk_currency" ||
+		facts.GetPolity().GetSourceId() != "polity_timeline" ||
+		facts.GetPolity().GetName() != "Vương quốc Liên hiệp Anh và Ireland" {
+		t.Fatalf("invalid UK 1900 facts: %v", facts)
+	}
 	if money := start.Msg.Life.GetMoney(); money.GetYear() != 1900 || !money.GetHouseholdIncome() ||
 		money.GetNetWorth().GetReal() <= 0 || money.GetYearlyIncome().GetNominal() <= 0 || money.GetIncomeRank() <= 0 {
 		t.Fatalf("StartLife has an incomplete Money snapshot: %v", money)
@@ -147,6 +164,10 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 		t.Fatal("never reached a decision card at age 7 or later")
 	}
 	year := adv.Msg.Years[len(adv.Msg.Years)-1]
+	if got := adv.Msg.Life.GetLifeHappiness(); len(got) != int(year.Age)+1 ||
+		got[year.Age] != year.GetStats().GetHappiness() {
+		t.Fatalf("yearly Happiness does not match the years played: %v", got)
+	}
 	money := year.GetMoney()
 	budget := money.GetBudget()
 	income := money.GetYearlyIncome()

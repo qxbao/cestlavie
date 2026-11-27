@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Api } from "./api";
-import type { Decision, Entry, Figure, LifeView, Year } from "./gen/cestlavie/v1/life_pb";
+import type { Decision, Entry, Figure, LifeView, Residence, Year } from "./gen/cestlavie/v1/life_pb";
 
 export const SPEEDS = [1, 2, 4, 8, 16] as const;
 export type Speed = (typeof SPEEDS)[number];
@@ -11,7 +11,7 @@ export const MS_PER_YEAR = 15_000;
 
 /** One line of the year stream: either a server year or the outcome after a choice. */
 export type FeedItem =
-  | { kind: "year"; year: Year }
+  | { kind: "year"; year: Year; lifeNo: number }
   | { kind: "outcome"; entries: Entry[] };
 
 /** The roster as of a year; later years add the time that has passed to the ages. */
@@ -51,6 +51,21 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const shownYear = useRef(0);
   const bufferedYears = useRef<Year[]>([]);
 
+  const updateFeedResidence = (year: number, residence?: Residence) => {
+    if (!residence) return;
+    setFeed((items) => {
+      for (let i = items.length - 1; i >= 0; i--) {
+        const item = items[i];
+        if (item?.kind !== "year" || item.year.realmId) continue;
+        if (item.year.year !== year || item.year.residence?.territory === residence.territory) break;
+        const updated = items.slice();
+        updated[i] = { ...item, year: { ...item.year, residence } };
+        return updated;
+      }
+      return items;
+    });
+  };
+
   // Advance may return the displayed year again when a dated action leaves a decision there.
   const replaceYears = (years: Year[]) => {
     const current = shownYear.current;
@@ -58,6 +73,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     if (refreshed) {
       setShown(refreshed);
       setDecision(refreshed.decision ?? null);
+      updateFeedResidence(current, refreshed.residence);
     }
     const remaining = current > 0 ? years.filter((year) => year.year > current) : years;
     setQueue(remaining);
@@ -120,8 +136,10 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         setLiving(next?.living ?? []);
         setSpendingOpen(false);
       } else if (shown && (spend || next.money?.year === shown.year)) {
+        updateFeedResidence(shown.year, next.residence);
         setShown({
           ...shown,
+          stats: spend && next.money?.year === shown.year ? next.stats ?? shown.stats : shown.stats,
           residence: next.residence ?? shown.residence,
           money: next.money,
           work: next.work,
@@ -181,6 +199,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   // could be shown after at_year and then silently replaced.
   const controlBusy = choose.isPending || setPursuit.isPending || actOnWork.isPending || advance.isPending;
   const lifeId = life?.lifeId;
+  const lifeNo = life?.livesLived ?? 0;
   const decisionNo = life?.decisionNo;
   const failedAdvance = advance.isError ? advance.variables : undefined;
   const retryAdvance = failedAdvance?.lifeId === lifeId && failedAdvance?.decisionNo === decisionNo ? failedAdvance : undefined;
@@ -216,7 +235,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       let nextLiving: Figure[] | undefined;
       const shownItems: FeedItem[] = [];
       for (const year of revealed) {
-        shownItems.push({ kind: "year", year });
+        shownItems.push({ kind: "year", year, lifeNo });
         if (year.figures?.length) nextRoster = { year: year.year, figures: year.figures };
         if (year.living?.length) nextLiving = year.living;
       }
@@ -230,7 +249,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       if (last.died && !(skipping && stage === "judgment" && hasPendingScene)) setDead(true);
     }, skipping ? 0 : msPerYear / speed);
     return () => clearTimeout(timer);
-  }, [ticking, skipping, queue, stage, lifeId, decisionNo, hasPendingScene, askMore, speed, msPerYear]);
+  }, [ticking, skipping, queue, stage, lifeId, lifeNo, decisionNo, hasPendingScene, askMore, speed, msPerYear]);
 
   // The scene of the stage the Soul is in, once the years before it have been played.
   // An Abiding Soul has left the Cycle: its last years are played, then the Soul rests.

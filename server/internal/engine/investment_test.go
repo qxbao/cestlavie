@@ -16,7 +16,10 @@ func TestLifeInvestmentReplay(t *testing.T) {
 	c.Investment.Assets = append(c.Investment.Assets, content.Asset{ID: "test_asset", Title: "Xe đạp", Price: .01})
 	c.Investment.Businesses = append(c.Investment.Businesses, content.Business{ID: "test_business", Title: "Lò gạch", Price: .01})
 	c.Investment.Habits = append(c.Investment.Habits, content.Habit{ID: "test_habit", Title: "Thuốc lá"})
-	c.Investment.Spends = append(c.Investment.Spends, content.Spend{ID: "test_spend", Title: "Mua thuốc lá", Dark: true, Risk: "high", Deed: "trade", Habit: "test_habit", MaxPerYear: 1})
+	c.Investment.Spends = append(c.Investment.Spends, content.Spend{
+		ID: "test_spend", Title: "Mua thuốc lá", Dark: true, Risk: "high", Deed: "trade", Habit: "test_habit", MaxPerYear: 1,
+		Effects: content.Effects{Stats: map[string]int{content.StatHappiness: 5}},
+	})
 	c.Investment.Spends = append(c.Investment.Spends, content.Spend{ID: "test_move", Title: "Chuyển vào Nam", Price: .01, MoveTo: "vietnam_south", MaxPerYear: 1})
 	birth := engine.Birth{Year: 1984, Territory: "vietnam_north"}
 	const seed = 5
@@ -33,6 +36,7 @@ func TestLifeInvestmentReplay(t *testing.T) {
 	if len(after.Assets) != 1 || after.Assets[0].ID != "test_asset" || life.Money().Savings >= before.Savings || life.Money().NetWorth != before.NetWorth {
 		t.Fatalf("buying an Asset should exchange savings for a holding: before %+v, after %+v, holdings %+v", before, life.Money(), after.Assets)
 	}
+	happiness := life.Stats().Happiness
 	log := []string{action}
 	for _, next := range []string{"invest:1984:business:test_business", "invest:1984:finance:loan", "invest:1984:spend:test_spend"} {
 		if _, err := life.Choose(next); err != nil {
@@ -66,6 +70,11 @@ func TestLifeInvestmentReplay(t *testing.T) {
 	}
 	if replay.Residence() != life.Residence() {
 		t.Fatal("the dated move did not replay the Residence")
+	}
+	wantHappiness := []int32{int32(happiness + 5)}
+	if !slices.Equal(life.LifeHappiness(), wantHappiness) || !slices.Equal(replay.LifeHappiness(), wantHappiness) {
+		t.Fatalf("the birth year's Happiness after spending must match live play and replay: want %v, got %v and %v",
+			wantHappiness, life.LifeHappiness(), replay.LifeHappiness())
 	}
 	soul, err := engine.ReplaySoul(c, seed, birth, log)
 	if err != nil {

@@ -431,8 +431,9 @@ func (l *Life) loseHoldings(assets, businesses []string) float64 {
 	return loss
 }
 
-// An optional spend can change the snapshot of an already pending year.
+// An optional spend can change the snapshot of the last lived year.
 func (l *Life) refreshInvestmentYear() {
+	l.lifeHappiness[len(l.lifeHappiness)-1] = int32(l.stats.Happiness)
 	if l.cur != nil {
 		l.cur.Money, l.cur.Stats = l.money, l.stats
 		l.cur.Residence = l.Residence()

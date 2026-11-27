@@ -78,3 +78,13 @@ func (m *Mortality) LifeExpectancy() float64 {
 	}
 	return e
 }
+
+// CohortSurvival follows the base mortality of a birth cohort as it ages in this Territory.
+func (t *Territory) CohortSurvival(birthYear int) []float64 {
+	survival := make([]float64, MaxAge+2)
+	survival[0] = 1
+	for age := 0; age <= MaxAge; age++ {
+		survival[age+1] = survival[age] * (1 - t.At(birthYear+age).Mortality.Q(age))
+	}
+	return survival
+}

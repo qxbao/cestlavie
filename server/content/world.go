@@ -80,7 +80,10 @@ type dataFile struct {
 	CurrencyChanges []currencyChangeRow `yaml:"currency_changes"`
 }
 
-// Source is an entry of the source registry (world/sources.yml).
+// PolitySourceID identifies the authored Polity timelines in world/world.yml.
+const PolitySourceID = "polity_timeline"
+
+// Source describes the provenance of a World value.
 type Source struct {
 	ID          string `yaml:"id"`
 	Name        string `yaml:"name"`
@@ -139,6 +142,12 @@ type TerritoryYear struct {
 	Sectors           EmploymentShares
 	CauseMix          []float64 // by DeathCauseIDs
 	MaternalMortality float64   // risk per live birth
+	FactSources       FactSources
+}
+
+// FactSources retains attribution for the values exposed in the Territory-year panel.
+type FactSources struct {
+	Population, LifeExpectancy, GDPPerCapita, UrbanShare, Gini, Faith string
 }
 
 // Territory is a stable geographic area (modern borders) with its Polities and yearly data.
@@ -415,6 +424,10 @@ func buildYears(id string, df *dataFile, from, to int, srcs map[string]Source, b
 			Faith:          faith, Standing: standing,
 			Currency: currency, PriceLevel: row.PriceLevel, Sectors: sectors, CauseMix: causes,
 			MaternalMortality: row.MaternalMortality.V,
+			FactSources: FactSources{
+				Population: row.Pop.Src, LifeExpectancy: row.E0.Src, GDPPerCapita: row.GDP.Src,
+				UrbanShare: row.UrbanShare.Src, Gini: row.Gini.Src, Faith: row.Faith.Src,
+			},
 		}
 	}
 	return out

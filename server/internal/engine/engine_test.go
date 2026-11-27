@@ -119,6 +119,10 @@ func play(t *testing.T, c *content.Bundle, seed uint64, birth engine.Birth, swit
 			t.Fatal(err)
 		}
 		seg.Result = res
+		year := seg.Years[len(seg.Years)-1]
+		if got, want := l.LifeHappiness()[year.Age], int32(l.Stats().Happiness); got != want {
+			t.Fatalf("Happiness for %d after %s: got %d, want %d", year.Year, seg.Choice, got, want)
+		}
 		log = append(log, seg.Choice)
 		segs = append(segs, seg)
 	}

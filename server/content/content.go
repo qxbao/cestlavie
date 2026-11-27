@@ -251,6 +251,7 @@ type Bundle struct {
 	Scenarios   []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
 	byID        map[string]*Event
 	briefs      map[string]*Brief
+	notePeriods map[string][]notePeriod
 	names       map[string]*nameBook
 	Occupations []*Occupation
 	Investment  Investment

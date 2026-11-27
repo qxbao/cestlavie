@@ -25,10 +25,10 @@ import (
 // Unbucketed is the bucket of cards that follow no brief.
 const Unbucketed = "unbucketed"
 
-// Card is one reviewable card: an event, a quest step or a crossing.
+// Card is one reviewable content item.
 type Card struct {
 	Key       string `json:"key"`  // event id, or "<role>/<quest>/<step>" / "<role>/<crossing>"
-	Kind      string `json:"kind"` // event | step | crossing
+	Kind      string `json:"kind"` // event | step | crossing | history_note
 	File      string `json:"file"` // slash path relative to the content directory
 	Title     string `json:"title"`
 	Status    string `json:"status"`
@@ -43,7 +43,7 @@ type Card struct {
 }
 
 // scanPaths are the files and directories holding cards.
-var scanPaths = []string{"events", "afterlife", "investment.yml"}
+var scanPaths = []string{"events", "afterlife", "investment.yml", "briefs"}
 
 // List returns every card under dir (the content directory), ordered by file then position.
 func List(dir string) ([]Card, error) {
@@ -76,7 +76,16 @@ func List(dir string) ([]Card, error) {
 				return nil, fmt.Errorf("%s: %w", p, err)
 			}
 			rel, _ := filepath.Rel(dir, p)
-			collect(&doc, nil, "", filepath.ToSlash(rel), &cards)
+			file := filepath.ToSlash(rel)
+			if strings.HasPrefix(file, "briefs/") {
+				notes, err := briefNoteCards(&doc, file)
+				if err != nil {
+					return nil, fmt.Errorf("%s: %w", p, err)
+				}
+				cards = append(cards, notes...)
+			} else {
+				collect(&doc, nil, "", file, &cards)
+			}
 		}
 	}
 	return cards, nil
@@ -192,7 +201,7 @@ func Find(dir, key string) (Card, error) {
 
 var statusLine = regexp.MustCompile(`^(\s*(?:- )?status:\s*)\S+`)
 
-// SetStatus sets a card's status in its file, touching only that line (comments, anchors and layout stay).
+// SetStatus sets a card's status in its file.
 func SetStatus(dir, key, status string) error {
 	return SetStatuses(dir, map[string]string{key: status})
 }
@@ -227,15 +236,23 @@ func SetStatuses(dir string, statuses map[string]string) error {
 		if err != nil {
 			return err
 		}
-		lines := bytes.Split(raw, []byte("\n"))
-		for _, c := range list {
-			i := c.line - 1
-			if i < 0 || i >= len(lines) || !statusLine.Match(lines[i]) {
-				return fmt.Errorf("%s:%d: cannot find the status line", c.File, c.line)
+		if strings.HasPrefix(file, "briefs/") {
+			raw, err = updateBriefStatuses(raw, statuses)
+			if err != nil {
+				return fmt.Errorf("%s: %w", file, err)
 			}
-			lines[i] = statusLine.ReplaceAll(lines[i], []byte("${1}"+statuses[c.Key]))
+		} else {
+			lines := bytes.Split(raw, []byte("\n"))
+			for _, c := range list {
+				i := c.line - 1
+				if i < 0 || i >= len(lines) || !statusLine.Match(lines[i]) {
+					return fmt.Errorf("%s:%d: cannot find the status line", c.File, c.line)
+				}
+				lines[i] = statusLine.ReplaceAll(lines[i], []byte("${1}"+statuses[c.Key]))
+			}
+			raw = bytes.Join(lines, []byte("\n"))
 		}
-		if err := os.WriteFile(p, bytes.Join(lines, []byte("\n")), 0o644); err != nil {
+		if err := os.WriteFile(p, raw, 0o644); err != nil {
 			return err
 		}
 	}

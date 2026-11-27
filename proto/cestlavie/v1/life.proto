@@ -357,6 +357,42 @@ message Residence {
   string territory = 1;
   string territory_name = 2; // Vietnamese display name
   string kind = 3; // rural | urban
+  TerritoryFacts facts = 4;
+  repeated HistoryNote history_notes = 5; // sourced notes for this Residence and year
+}
+
+message HistoryNote {
+  string id = 1;
+  string text = 2;
+  string source = 3;
+}
+
+message SourcedNumber {
+  double value = 1;
+  string source_id = 2;
+}
+
+message SourcedName {
+  string name = 1;
+  string source_id = 2;
+}
+
+message FaithShare {
+  string faith = 1;
+  double share = 2;
+}
+
+message TerritoryFacts {
+  int32 year = 1;
+  SourcedNumber population = 2;
+  SourcedNumber life_expectancy = 3;
+  SourcedNumber gdp_per_capita = 4;
+  SourcedNumber urban_share = 5;
+  SourcedNumber gini = 6;
+  repeated FaithShare faith_shares = 7;
+  string faith_source_id = 8;
+  SourcedName currency = 9;
+  SourcedName polity = 10;
 }
 
 message Year {
@@ -500,6 +536,9 @@ message LifeView {
   InvestmentView investments = 46;
   string death_line = 47; // Vietnamese death line, set while awaiting Judgment
   Residence residence = 48; // current mortal Residence
+  double birth_life_expectancy = 49;
+  repeated int32 life_happiness = 50; // yearly Happiness, indexed by age
+  repeated double cohort_survival = 51; // fraction surviving to each exact age, starting at 0
 }
 
 message CreateGuestSoulRequest {

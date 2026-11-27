@@ -39,6 +39,8 @@ const legacy = { wealth: 40, power: 10, longevity: 5, happiness: 55, lineage: 0,
 const identity = (name: string) => ({ name, sex: "female", temperament: "curious", gifts: ["craft"], nativeName: "", pinyin: "" });
 const view = (decisionNo: number, year: number, age: number, extra: object = {}) => ({
   lifeId: "L1", birthYear: 1900, year, age, stats, status: 1, decisionNo, contentVersion: "v", stage: "life",
+  birthLifeExpectancy: 38, lifeHappiness: year === 1902 ? [50, 35, 75] : [],
+  cohortSurvival: [1, 0.97, 0.91, 0.72, 0.49, 0.21, 0.09, 0],
   skills, pursuitMain: "daily", pursuitSecondary: "", pursuits, figures: [mother], deeds: [], imprints: [], ...extra,
 });
 const y = (year: number, extra: object = {}) => ({
@@ -49,8 +51,16 @@ const money = (year: number, netWorth: number) => ({
   yearlyIncome: { nominal: 120, real: 480 }, incomeRank: 40,
   budget: { food: { nominal: 36, real: 144 } },
 });
-const originalResidence = { territory: "vietnam_north", territoryName: "Miền Bắc", kind: "rural" };
-const movedResidence = { territory: "vietnam_south", territoryName: "Miền Nam", kind: "urban" };
+const originalResidence = {
+  territory: "vietnam_north", territoryName: "Miền Bắc", kind: "rural",
+  facts: { year: 1900, population: { value: 5000000, sourceId: "gapminder" }, faithShares: [] },
+  historyNotes: [{ id: "north", text: "Các làng ven sông góp công đắp đê.", source: "Gourou" }],
+};
+const movedResidence = {
+  territory: "vietnam_south", territoryName: "Miền Nam", kind: "urban",
+  facts: { year: 1902, population: { value: 3000000, sourceId: "estimate" }, faithShares: [] },
+  historyNotes: [{ id: "south", text: "Bến cảng đón thêm tàu buôn.", source: "Goscha" }],
+};
 const moveSpend = {
   id: "move_vietnam_south", choiceId: "invest:1902:spend:move_vietnam_south", kind: "spend",
   title: "Chuyển vào miền Nam", price: { nominal: 10, real: 40 }, affordable: true,
@@ -136,7 +146,7 @@ const fake = {
         }
         return {
           life: view(0, 1902, 2, {
-            identity: identity(fake.firstName), money: money(1902, 999),
+            identity: identity(fake.firstName), money: money(1902, 999), lifeHappiness: [fake.bought ? 52 : 50, 35, 75],
           }),
           years: fake.bought
             ? [timePasses, decisionYear]
@@ -179,8 +189,8 @@ const fake = {
         };
       case "life2":
         return {
-          life: view(4, 1921, 0, { birthYear: 1921, imprints: held.slice(0, 2).concat([imprint("blessing", "Phúc ấm", "positive", 2)]) }),
-          years: [y(1921, { entries: [{ text: "Bạn chào đời lần nữa." }], figures: [mother] })],
+          life: view(4, 1921, 0, { birthYear: 1921, lifeHappiness: [50], imprints: held.slice(0, 2).concat([imprint("blessing", "Phúc ấm", "positive", 2)]) }),
+          years: [y(1921, { age: 0, entries: [{ text: "Bạn chào đời lần nữa." }], figures: [mother] })],
         };
       default:
         return { life: fake.last, years: [] };
@@ -208,7 +218,13 @@ const fake = {
       case "life1":
         if (req.choiceId === "invest:1900:asset:bicycle") {
           fake.bought = true;
-          return { life: view(1, 1900, 0, { identity: identity(fake.firstName), money: money(1900, 60), investments: heldInvestments, residence: originalResidence }), outcome: [{ text: "Việc mua bán đã xong." }] };
+          return {
+            life: view(1, 1900, 0, {
+              identity: identity(fake.firstName), money: money(1900, 60), investments: heldInvestments, residence: originalResidence,
+              stats: { ...stats, happiness: 52 }, lifeHappiness: [52],
+            }),
+            outcome: [{ text: "Việc mua bán đã xong." }],
+          };
         }
         if (req.choiceId === moveSpend.choiceId) {
           await fake.moveReady;
@@ -281,6 +297,20 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   // The clock is running (no card yet): the roster shows. The picker follows the displayed year:
   // trade is closed in 1900, and the explanation of an automatic outcome shows in the feed.
   expect(await screen.findByText("Bạn chào đời.")).toBeTruthy();
+  const drawer = screen.getByRole("button", { name: "Thông tin về Kiếp" });
+  expect(drawer.getAttribute("aria-expanded")).toBe("false");
+  fireEvent.click(drawer);
+  expect(drawer.getAttribute("aria-expanded")).toBe("true");
+  fireEvent.click(screen.getByRole("button", { name: "Đóng thông tin về Kiếp" }));
+  expect(drawer.getAttribute("aria-expanded")).toBe("false");
+  const lifeMap = within(screen.getByRole("region", { name: "Bản đồ Kiếp" }));
+  expect(lifeMap.getAllByRole("listitem")).toHaveLength(1);
+  expect(lifeMap.getByLabelText("1900 · Hạnh phúc 50")).toBeTruthy();
+  expect(lifeMap.getByText("Tuổi thọ kỳ vọng lúc sinh: 38 tuổi")).toBeTruthy();
+  const cohort = within(screen.getByRole("region", { name: "Người sinh cùng năm" }));
+  for (const milestone of [90, 75, 50, 25, 10]) {
+    expect(cohort.getByText(`${milestone}%`)).toBeTruthy();
+  }
   expect(screen.getByText("Lan")).toBeTruthy();
   expect(screen.queryByRole("region", { name: "Thẻ quyết định" })).toBeNull();
   expect((screen.getAllByRole("option", { name: "Buôn bán" })[0] as HTMLOptionElement).disabled).toBe(true);
@@ -290,6 +320,14 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(within(moneyPanel).getByText("36 đồng")).toBeTruthy();
   expect(within(moneyPanel).getByText("144 đô la theo giá hiện nay")).toBeTruthy();
   expect(screen.getByText("Miền Bắc · Nông thôn")).toBeTruthy();
+  const facts = within(screen.getByRole("region", { name: "Dữ kiện địa phương" }));
+  expect(facts.getByText("5.000.000")).toBeTruthy();
+  expect(facts.getByText("gapminder")).toBeTruthy();
+  const noteToggle = screen.getByRole<HTMLInputElement>("checkbox", { name: "Ghi chú lịch sử" });
+  expect(noteToggle.checked).toBe(false);
+  expect(screen.queryByText("Các làng ven sông góp công đắp đê.")).toBeNull();
+  fireEvent.click(noteToggle);
+  expect(screen.getByText("Các làng ven sông góp công đắp đê.")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Chi tiêu và đầu tư" }));
   const spending = screen.getByRole("dialog", { name: "Chi tiêu và đầu tư" });
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 200)); });
@@ -298,10 +336,13 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(within(spending).getByText("60 đô la theo giá hiện nay")).toBeTruthy();
   fireEvent.click(within(spending).getByRole("button", { name: /Xe đạp/ }));
   expect(await within(spending).findByText("Việc mua bán đã xong.")).toBeTruthy();
+  expect(lifeMap.getByLabelText("1900 · Hạnh phúc 52")).toBeTruthy();
+  expect(screen.getByText("Hạnh phúc", { selector: "dt" }).nextElementSibling?.getAttribute("title")).toBe("52");
   expect(within(moneyPanel).getAllByText("Xe đạp")).toHaveLength(2);
   expect(screen.queryByText("Vì vận may.")).toBeNull();
   fireEvent.click(within(spending).getByRole("button", { name: "Đóng" }));
   expect(await screen.findByText("Vì vận may.")).toBeTruthy();
+  expect(cohort.getByText("97% người sinh cùng năm với bạn còn sống")).toBeTruthy();
   const yearFeed = screen.getByRole("list", { name: "Dòng năm" });
   const feed = within(yearFeed);
   expect(feed.getByText(/^10 rúp cũ ăn 1 rúp mới\./)).toBeTruthy();
@@ -324,6 +365,9 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   const yearsIn = (list: HTMLElement) =>
     within(list).getAllByRole("listitem").map((line) => line.firstChild?.textContent ?? "").filter((text) => /^\d+$/.test(text));
   expect(yearsIn(yearFeed)).toEqual(["1900", "1901", "1902"]);
+  expect(lifeMap.getAllByRole("listitem")).toHaveLength(3);
+  expect(lifeMap.getByLabelText("1901 · Hạnh phúc 35").style.backgroundColor)
+    .not.toBe(lifeMap.getByLabelText("1902 · Hạnh phúc 75").style.backgroundColor);
   expect(fake.pursuitCalls).toEqual([expect.objectContaining({ main: "trade", atYear: 1901 })]);
   expect(screen.getByText("Rủi ro cao")).toBeTruthy();
   expect(screen.queryByText("Kiếp đã kết thúc")).toBeNull();
@@ -341,6 +385,12 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
     finishMove();
   }
   expect(await screen.findByText("Miền Nam · Thành thị")).toBeTruthy();
+  expect(facts.getByText("Miền Nam · 1902")).toBeTruthy();
+  expect(facts.getByText("3.000.000")).toBeTruthy();
+  expect(facts.getByText("estimate")).toBeTruthy();
+  expect(screen.getByText("Bến cảng đón thêm tàu buôn.")).toBeTruthy();
+  fireEvent.click(noteToggle);
+  expect(screen.queryByText("Bến cảng đón thêm tàu buôn.")).toBeNull();
   expect(await screen.findByRole("region", { name: "Thẻ quyết định" })).toBeTruthy();
   await waitFor(() => expect(auto.disabled).toBe(false));
 
@@ -449,6 +499,9 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
 
   // The next Life starts, carrying the Imprints.
   expect(await screen.findByText("Bạn chào đời lần nữa.")).toBeTruthy();
+  const rebornMap = within(screen.getByRole("region", { name: "Bản đồ Kiếp" }));
+  expect(rebornMap.getAllByRole("listitem")).toHaveLength(1);
+  expect(rebornMap.getByLabelText("1921 · Hạnh phúc 50")).toBeTruthy();
   expect(fake.chosen).toEqual(["invest:1900:asset:bicycle", moveSpend.choiceId, "job:potter", "continue", realmSpend.choiceId, "watch", "industrial_town", "scar"]);
   expect(screen.getByRole("region", { name: "Dấu ấn" }).textContent).toContain("Hồn vỡ");
 }, 20_000);
