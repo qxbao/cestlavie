@@ -1,0 +1,169 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+- id: migration_1954
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1945-1975
+  scene: [city, day]
+  title: "Chuyến tàu vào Nam"
+  text: "Sau Hiệp định Genève, người trong xóm rủ nhau xuống Hải Phòng để đi tàu vào Nam. Nhà bạn phải quyết định có đi cùng họ không."
+  when: 'year >= 1954 && year <= 1955 && age >= 12'
+  weight: 1
+  once: true
+  choices:
+    - id: migration_1954_go
+      label: "Đi tàu vào Nam"
+      outcomes:
+        - weight: 1
+          text: "Tàu cập bến Sài Gòn. Gia đình bạn tạm ở cùng những người vừa xuống tàu."
+          move_to: vietnam_south
+    - id: migration_1954_stay
+      label: "Ở lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn tiễn những người hàng xóm rồi về nhà."
+
+- id: migration_1954_north_central
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1945-1975
+  scene: [village, envelope]
+  title: "Rời xứ đạo vào Nam"
+  text: "Sau Hiệp định Genève, mấy nhà trong xứ đạo chuẩn bị xuống thuyền vào Nam. Người nhà hỏi bạn có đi cùng không."
+  when: 'year >= 1954 && year <= 1955 && age >= 12 && polity == "drv"'
+  weight: 2
+  once: true
+  choices:
+    - id: migration_1954_north_central_go
+      label: "Theo gia đình vào Nam"
+      outcomes:
+        - weight: 1
+          text: "Bạn theo gia đình vào Nam. Mấy ngày đầu, cả nhà ở nhờ một gia đình cùng quê."
+          move_to: vietnam_south
+    - id: migration_1954_north_central_stay
+      label: "Ở lại quê"
+      outcomes:
+        - weight: 1
+          text: "Bạn tiễn người nhà ra bến và dặn họ viết thư khi đến nơi."
+
+- id: migration_cochinchina_contract
+  status: draft
+  brief: vietnam_north_central/1900-1945
+  scene: [market, ledger]
+  title: "Mộ phu đồn điền"
+  text: "Một người đi mộ phu đến chợ tìm người làm cho đồn điền cao su ở Nam Kỳ. Tiền ứng trước đủ để nhà bạn trả một món nợ."
+  when: 'year >= 1910 && year <= 1939 && age >= 18 && age <= 45'
+  weight: 0.7
+  once: true
+  choices:
+    - id: migration_cochinchina_sign
+      label: "Nhận việc ở Nam Kỳ"
+      outcomes:
+        - weight: 1
+          text: "Bạn vào Nam Kỳ làm việc. Hết ngày làm đầu tiên, vai bạn đau nhức vì chưa quen việc."
+          move_to: vietnam_south
+          effects: { health: -2 }
+    - id: migration_cochinchina_decline
+      label: "Từ chối"
+      outcomes:
+        - weight: 1
+          text: "Bạn trả lại tờ khế ước và đi về."
+
+- id: migration_boat_departure
+  status: draft
+  sensitive: true
+  brief: vietnam_south/1975-2000
+  scene: [stilt_house, night]
+  title: "Rời quê bằng đường biển"
+  text: "Một người quen muốn rời Việt Nam bằng thuyền mà không có giấy phép. Họ hỏi bạn có đi cùng không. Bạn biết có những chuyến thuyền đã mất tích ngoài biển."
+  when: 'year >= 1978 && year <= 1989 && age >= 18'
+  weight: 0.7
+  once: true
+  choices:
+    - id: migration_boat_go
+      label: "Đi cùng"
+      outcomes:
+        - weight: 6
+          text: "Thuyền cập bờ an toàn. Sau một thời gian ở trại tị nạn, bạn được nhận sang Mỹ định cư."
+          move_to: usa
+        - weight: 4
+          bad: true
+          text: "Thuyền phải quay lại vì nước tràn vào khoang. Bạn lên bờ, kiệt sức và mất số tiền đã góp cho chuyến đi."
+          effects: { health: -7, money: -0.04 }
+    - id: migration_boat_stay
+      label: "Ở lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại và nhờ người quen báo tin khi tới nơi."
+
+- id: migration_irish_emigration
+  status: draft
+  brief: uk/1850-1900
+  scene: [western_street, day]
+  title: "Rời Ireland sang Mỹ"
+  text: "Người thân bên Mỹ gửi thư về, ghi sẵn địa chỉ để bạn tìm đến. Từ bến tàu gần nhà ở Ireland có tàu sang Liverpool để nối chuyến đi New York."
+  when: 'year >= 1868 && year <= 1888 && age >= 18 && polity == "uk_gb_ireland" && branch == "catholic"'
+  weight: 0.7
+  once: true
+  choices:
+    - id: migration_irish_book
+      label: "Mua vé sang Mỹ"
+      outcomes:
+        - weight: 1
+          text: "Tàu cập bến New York. Bạn tìm đến địa chỉ ghi trong thư, nơi người thân đã dọn sẵn một chỗ ngủ."
+          move_to: usa
+          effects: { money: -0.025 }
+    - id: migration_irish_stay
+      label: "Ở lại Ireland"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang lá thư về nhà và viết thư trả lời."
+
+- id: migration_reunification_rail
+  status: draft
+  brief: vietnam_south_central/1975-2000
+  scene: [village, envelope]
+  title: "Đi tàu tìm việc"
+  text: "Người thân ở miền Nam viết thư báo rằng chỗ họ đang cần người làm. Nếu đi tàu, bạn có thể mang theo cả hòm đồ nghề."
+  when: 'year >= 1986 && year <= 2000 && age >= 17 && age <= 55'
+  weight: 5
+  once: true
+  choices:
+    - id: migration_rail_south
+      label: "Đáp tàu vào miền Nam"
+      outcomes:
+        - weight: 1
+          text: "Người thân đón bạn ở ga. Họ đã thu xếp chỗ ngủ cho bạn trong vài ngày đầu."
+          move_to: vietnam_south
+    - id: migration_rail_stay
+      label: "Ở lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn viết thư cảm ơn và cất hòm đồ nghề dưới gầm giường."
+
+- id: migration_workshop_branches
+  status: draft
+  brief: vietnam_south_central/2025-2075
+  scene: [market, day]
+  title: "Việc ở hai xưởng"
+  text: "Xưởng quen có việc ở hai nơi, một ở miền Bắc, một ở miền Nam. Người chủ hỏi bạn có muốn chuyển đi làm cùng họ không."
+  when: 'year >= 2025 && age >= 18 && age <= 60'
+  weight: 9
+  once: true
+  choices:
+    - id: migration_workshop_north
+      label: "Ra miền Bắc"
+      outcomes:
+        - weight: 1
+          text: "Bạn dọn ra miền Bắc. Ngày đầu đi làm, bạn phải hỏi đường hai lần."
+          move_to: vietnam_north
+    - id: migration_workshop_south
+      label: "Vào miền Nam"
+      outcomes:
+        - weight: 1
+          text: "Bạn dọn vào miền Nam. Người phòng bên cho bạn mượn chiếc quạt trong đêm đầu tiên."
+          move_to: vietnam_south
+    - id: migration_workshop_stay
+      label: "Ở lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn báo lại rằng vẫn muốn tìm việc gần nơi mình đang ở."

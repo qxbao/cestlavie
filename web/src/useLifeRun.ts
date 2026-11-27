@@ -107,6 +107,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR) {
       } else if (shown && (spend || next.money?.year === shown.year)) {
         setShown({
           ...shown,
+          residence: next.residence ?? shown.residence,
           money: next.money,
           work: next.work,
           investments: next.investments,

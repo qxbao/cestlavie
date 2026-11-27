@@ -57,6 +57,7 @@ type Shares struct {
 type yearRow struct {
 	Births            Value         `yaml:"births"`
 	MaleBirthShare    Value         `yaml:"male_birth_share"`
+	UrbanShare        Value         `yaml:"urban_share"`
 	Pop               Value         `yaml:"pop"`
 	U5                Value         `yaml:"u5"`
 	Adult             Value         `yaml:"adult"`
@@ -117,6 +118,7 @@ type worldFile struct {
 type TerritoryYear struct {
 	Births, Pop       float64
 	MaleBirthShare    float64
+	UrbanShare        float64
 	E0                float64 // life expectancy at birth, as published (the model is checked against it)
 	GDP               float64 // GDP per capita, PPP, international dollars
 	Gini              float64 // 0–1
@@ -361,6 +363,7 @@ func buildYears(id string, df *dataFile, from, to int, srcs map[string]Source, b
 		}
 		check("births", row.Births, 1, 1e10)
 		check("male_birth_share", row.MaleBirthShare, 0.01, 0.99)
+		check("urban_share", row.UrbanShare, 0, 1)
 		check("pop", row.Pop, 1, 1e11)
 		check("u5", row.U5, 0.0001, 0.9)
 		check("adult", row.Adult, 0.0001, 0.99)
@@ -381,6 +384,7 @@ func buildYears(id string, df *dataFile, from, to int, srcs map[string]Source, b
 		out[y-from] = TerritoryYear{
 			Births: row.Births.V, Pop: row.Pop.V, E0: row.E0.V, GDP: row.GDP.V, Gini: row.Gini.V,
 			MaleBirthShare: row.MaleBirthShare.V,
+			UrbanShare:     row.UrbanShare.V,
 			Mortality:      NewMortality(row.U5.V, row.Adult.V, row.Old.V),
 			Faith:          faith, Standing: standing,
 			Currency: currency, PriceLevel: row.PriceLevel, Sectors: sectors, CauseMix: causes,

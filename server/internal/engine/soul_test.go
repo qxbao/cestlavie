@@ -792,10 +792,11 @@ func TestGoldenSoulReplay(t *testing.T) {
 		t.Fatal(err)
 	}
 	investments := goldenMortalInvestments(t, shipped)
+	migration := goldenMigration(t, shipped)
 	got, err := json.MarshalIndent(map[string]any{
 		"seed": seed, "birth_year": year, "origin": origin, "content_version": c.Version,
 		"actions": log, "imprints": soul.Imprints(), "segments": segs, "afterlife_money": moneyChain,
-		"employment": playEmployment(t, c), "investments": investments,
+		"employment": playEmployment(t, c), "investments": investments, "migration": migration,
 	}, "", " ")
 	if err != nil {
 		t.Fatal(err)

@@ -3,6 +3,7 @@
  * GLOSSARY.md. Ids are the ones the server sends.
  */
 export const vi = {
+  residence: { label: "Nơi ở", rural: "Nông thôn", urban: "Thành thị" },
   identity: {
     firstName: "Tên Kiếp đầu (không bắt buộc)",
     sex: "Giới tính",

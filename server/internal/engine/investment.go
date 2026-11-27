@@ -328,6 +328,9 @@ func (l *Life) answerInvestment(action, kind, answer string) ([]Entry, error) {
 }
 
 func (l *Life) canSpend(def content.Spend) bool {
+	if def.MoveTo != "" && def.MoveTo == l.terr.ID {
+		return false
+	}
 	if def.MaxPerYear > 0 && l.investment.spentYear == l.money.Year && l.investment.spent[def.ID] >= def.MaxPerYear {
 		return false
 	}
@@ -366,6 +369,7 @@ func (l *Life) takeSpend(action string, def content.Spend) Entry {
 	if def.Habit != "" {
 		l.takeHabit(def.Habit)
 	}
+	l.moveTo(def.MoveTo, l.money.Year, &entry)
 	l.refreshInvestmentYear()
 	return entry
 }
@@ -430,12 +434,14 @@ func (l *Life) loseHoldings(assets, businesses []string) float64 {
 func (l *Life) refreshInvestmentYear() {
 	if l.cur != nil {
 		l.cur.Money, l.cur.Stats = l.money, l.stats
+		l.cur.Residence = l.Residence()
+		l.cur.Work = l.Work()
 		if l.pendingDebt == content.DebtDueID {
 			card := l.debtCard()
 			card.Picture = l.cur.Decision.Picture
 			l.cur.Decision = card
 		} else if l.pending != nil {
-			l.cur.Decision = l.decisionOf(l.pending)
+			l.cur.Decision = l.Pending()
 		}
 	}
 }

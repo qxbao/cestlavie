@@ -275,6 +275,24 @@ businesses:
     when: 'age >= 18'
 
 spends:
+  - id: move_vietnam_south
+    title: "Chuyển vào miền Nam"
+    text: "Bạn trả tiền đi đường và thuê chỗ trọ cho những ngày đầu ở miền Nam."
+    status: draft
+    scene: [market]
+    when: 'age >= 18 && year >= 1986 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central"]'
+    price: 0.04
+    max_per_year: 1
+    move_to: vietnam_south
+  - id: move_vietnam_north
+    title: "Chuyển ra miền Bắc"
+    text: "Bạn trả tiền đi đường và thuê chỗ trọ cho những ngày đầu ở miền Bắc."
+    status: draft
+    scene: [market]
+    when: 'age >= 18 && year >= 1986 && territory in ["vietnam_north_central", "vietnam_south_central", "vietnam_south"]'
+    price: 0.04
+    max_per_year: 1
+    move_to: vietnam_north
   - id: help_neighbor
     title: "Đỡ đần hàng xóm"
     text: "Bạn góp một ít tiền để nhà bên kịp lo bữa tối."

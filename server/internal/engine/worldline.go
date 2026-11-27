@@ -52,16 +52,26 @@ func (l *Life) WorldLine() []string {
 	return out
 }
 
-// Scenarios returns the scenarios the Life lived through so far: those of its World Line that touch its Territory
-// and whose window overlaps the years it has lived.
+// Scenarios returns the World Line scenarios whose Territory and years overlap a Residence of this Life.
 func (l *Life) Scenarios() []string {
 	out := []string{}
 	for _, s := range l.worldLine {
-		if s.Touches(l.origin.Territory) && s.Years[0] <= l.year && s.Years[1] >= l.birthYear {
+		if l.livedThrough(s) {
 			out = append(out, s.ID)
 		}
 	}
 	return out
+}
+
+func (l *Life) livedThrough(s *content.Scenario) bool {
+	from := l.birthYear
+	for _, departure := range l.departures {
+		if s.Years[0] <= departure.year && s.Years[1] >= from && s.Touches(departure.territory) {
+			return true
+		}
+		from = departure.year
+	}
+	return s.Years[0] <= l.money.Year && s.Years[1] >= from && s.Touches(l.terr.ID)
 }
 
 // eligibleScenario reports whether a scenario card may be drawn now.
@@ -69,5 +79,5 @@ func (l *Life) eligibleScenario(e *content.Event) bool {
 	if e.Scenario == "" {
 		return true
 	}
-	return slices.ContainsFunc(activeAt(l.worldLine, l.year, l.origin.Territory), func(s *content.Scenario) bool { return s.ID == e.Scenario })
+	return slices.ContainsFunc(activeAt(l.worldLine, l.year, l.terr.ID), func(s *content.Scenario) bool { return s.ID == e.Scenario })
 }

@@ -247,6 +247,39 @@ func TestBirthDrawFollowsTheData(t *testing.T) {
 			t.Fatalf("%s %d: male share %.3f, want %.3f ± 0.035", cohort.territory, cohort.year, got, cohort.maleShare)
 		}
 	}
+
+	for _, cohort := range []struct {
+		territory string
+		year      int
+		urban     float64
+	}{
+		{"usa", 1860, 0.24},
+		{"usa", 2005, 0.81},
+		{"china", 2005, 0.43},
+	} {
+		w.Territory(cohort.territory).At(cohort.year).UrbanShare = cohort.urban
+		urban := 0
+		for seed := uint64(1); seed <= n; seed++ {
+			life, err := engine.Start(c, seed, engine.Birth{Territory: cohort.territory, Year: cohort.year})
+			if err != nil {
+				t.Fatal(err)
+			}
+			residence := life.Residence()
+			if residence.Territory != cohort.territory {
+				t.Fatalf("Residence %q differs from initial Territory %q", residence.Territory, cohort.territory)
+			}
+			switch residence.Kind {
+			case "urban":
+				urban++
+			case "rural":
+			default:
+				t.Fatalf("unknown Residence kind %q", residence.Kind)
+			}
+		}
+		if got := float64(urban) / n; math.Abs(got-cohort.urban) > 0.035 {
+			t.Fatalf("%s %d: urban share %.3f, want %.3f ± 0.035", cohort.territory, cohort.year, got, cohort.urban)
+		}
+	}
 }
 
 func TestBirthNamesFollowTheFamily(t *testing.T) {

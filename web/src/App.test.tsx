@@ -49,6 +49,12 @@ const money = (year: number, netWorth: number) => ({
   yearlyIncome: { nominal: 120, real: 480 }, incomeRank: 40,
   budget: { food: { nominal: 36, real: 144 } },
 });
+const originalResidence = { territory: "vietnam_north", territoryName: "Miền Bắc", kind: "rural" };
+const movedResidence = { territory: "vietnam_south", territoryName: "Miền Nam", kind: "urban" };
+const moveSpend = {
+  id: "move_vietnam_south", choiceId: "invest:1902:spend:move_vietnam_south", kind: "spend",
+  title: "Chuyển vào miền Nam", price: { nominal: 10, real: 40 }, affordable: true,
+};
 const investments = {
   assets: [], businesses: [], hobbies: [], habits: [],
   options: [{
@@ -63,6 +69,7 @@ const heldInvestments = {
 const work = { occupationName: "Thợ gốm", rankName: "Thợ cả", focus: "balanced", offers: [] };
 const timePasses = y(1901, {
   work,
+  residence: originalResidence,
   entries: [
     { text: "Bạn nhặt được tiền.", explanation: "Vì vận may." },
     {
@@ -90,6 +97,9 @@ const card = {
   eventId: "job_offer", title: "Lời mời làm việc", text: "Lò gốm đang tìm người.",
   choices: [{ id: "job:potter", label: "Nhận việc ở lò gốm", risk: "high" }],
 };
+const decisionYear = y(1902, {
+  decision: card, money: money(1902, 60), investments: { ...heldInvestments, options: [moveSpend] }, residence: originalResidence,
+});
 const imprint = (id: string, name: string, kind: string, left: number) => ({ id, name, text: `${name}.`, kind, left });
 const held = [imprint("shattered", "Hồn vỡ", "negative", 3), imprint("scar", "Vết hằn khổ đau", "negative", 1), imprint("oath", "Lời thề cũ", "mixed", 2)];
 const town = { id: "industrial_town", label: "Một thị trấn công nghiệp ở Anh đầu thế kỷ XX", costText: "Cái giá là một tuổi thơ lam lũ." };
@@ -116,16 +126,22 @@ const fake = {
     void _;
     switch (fake.phase) {
       case "life1":
+        if (fake.chosen.includes(moveSpend.choiceId)) {
+          return {
+            life: fake.last,
+            years: [{ ...decisionYear, money: money(1902, 50), investments: heldInvestments, residence: movedResidence }],
+          };
+        }
         return {
           life: view(0, 1902, 2, {
             identity: identity(fake.firstName), money: money(1902, 999),
           }),
           years: fake.bought
-            ? [timePasses, y(1902, { decision: card })]
+            ? [timePasses, decisionYear]
             : [
-              y(1900, { entries: [{ text: "Bạn chào đời." }], figures: [mother], openPursuits: ["daily"], money: money(1900, 60), investments }),
+              y(1900, { entries: [{ text: "Bạn chào đời." }], figures: [mother], openPursuits: ["daily"], money: money(1900, 60), investments, residence: originalResidence }),
               timePasses,
-              y(1902, { decision: card }),
+              decisionYear,
             ],
         };
       case "dead":
@@ -169,11 +185,11 @@ const fake = {
       });
       return { life: fake.last, years: [ay(3, { entries: [{ text: "Cửa luân hồi mở ra trước mặt bạn." }] })] };
     }
-    return { life: view(1, 1902, 2, { pursuitMain: req.main }), years: [y(1901), y(1902, { decision: card })] };
+    return { life: view(1, 1902, 2, { pursuitMain: req.main }), years: [y(1901), decisionYear] };
   },
   actOnWork: async (req: { atYear: number; action: string; target: string }) => {
     fake.workCalls.push(req);
-    return { life: view(2, 1902, 2), years: [y(1902, { decision: card })], outcome: [] };
+    return { life: view(2, 1902, 2), years: [decisionYear], outcome: [] };
   },
   choose: async (req: { choiceId: string }) => {
     fake.chosen.push(req.choiceId);
@@ -181,7 +197,16 @@ const fake = {
       case "life1":
         if (req.choiceId === "invest:1900:asset:bicycle") {
           fake.bought = true;
-          return { life: view(1, 1900, 0, { identity: identity(fake.firstName), money: money(1900, 60), investments: heldInvestments }), outcome: [{ text: "Việc mua bán đã xong." }] };
+          return { life: view(1, 1900, 0, { identity: identity(fake.firstName), money: money(1900, 60), investments: heldInvestments, residence: originalResidence }), outcome: [{ text: "Việc mua bán đã xong." }] };
+        }
+        if (req.choiceId === moveSpend.choiceId) {
+          fake.last = view(2, 1902, 2, {
+            identity: identity(fake.firstName), money: money(1902, 50), investments: heldInvestments, residence: movedResidence,
+          });
+          return {
+            life: fake.last,
+            outcome: [{ text: "Bạn đã dọn vào miền Nam." }],
+          };
         }
         fake.phase = "dead";
         fake.last = view(2, 1903, 3);
@@ -248,6 +273,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(within(moneyPanel).getByText("10 đồng")).toBeTruthy();
   expect(within(moneyPanel).getByText("36 đồng")).toBeTruthy();
   expect(within(moneyPanel).getByText("144 đô la theo giá hiện nay")).toBeTruthy();
+  expect(screen.getByText("Miền Bắc · Nông thôn")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Chi tiêu và đầu tư" }));
   const spending = screen.getByRole("dialog", { name: "Chi tiêu và đầu tư" });
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 200)); });
@@ -257,6 +283,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   fireEvent.click(within(spending).getByRole("button", { name: /Xe đạp/ }));
   expect(await within(spending).findByText("Việc mua bán đã xong.")).toBeTruthy();
   expect(within(moneyPanel).getAllByText("Xe đạp")).toHaveLength(2);
+  expect(screen.queryByText("Vì vận may.")).toBeNull();
   fireEvent.click(within(spending).getByRole("button", { name: "Đóng" }));
   expect(await screen.findByText("Vì vận may.")).toBeTruthy();
   const feed = within(screen.getByRole("list", { name: "Dòng năm" }));
@@ -278,6 +305,13 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(fake.pursuitCalls).toEqual([expect.objectContaining({ main: "trade", atYear: 1901 })]);
   expect(screen.getByText("Rủi ro cao")).toBeTruthy();
   expect(screen.queryByText("Kiếp đã kết thúc")).toBeNull();
+
+  fireEvent.click(screen.getByRole("button", { name: "Chi tiêu và đầu tư" }));
+  const moveDialog = screen.getByRole("dialog", { name: "Chi tiêu và đầu tư" });
+  fireEvent.click(within(moveDialog).getByRole("button", { name: /Chuyển vào miền Nam/ }));
+  expect(await screen.findByText("Miền Nam · Thành thị")).toBeTruthy();
+  fireEvent.click(within(moveDialog).getByRole("button", { name: "Đóng" }));
+  expect(await screen.findByRole("region", { name: "Thẻ quyết định" })).toBeTruthy();
 
   // The Life ends: the death screen shows the Legacy, then the Judgment scene.
   fireEvent.click(screen.getByText("Nhận việc ở lò gốm"));
@@ -335,6 +369,6 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
 
   // The next Life starts, carrying the Imprints.
   expect(await screen.findByText("Bạn chào đời lần nữa.")).toBeTruthy();
-  expect(fake.chosen).toEqual(["invest:1900:asset:bicycle", "job:potter", "continue", realmSpend.choiceId, "watch", "industrial_town", "scar"]);
+  expect(fake.chosen).toEqual(["invest:1900:asset:bicycle", moveSpend.choiceId, "job:potter", "continue", realmSpend.choiceId, "watch", "industrial_town", "scar"]);
   expect(screen.getByRole("region", { name: "Dấu ấn" }).textContent).toContain("Hồn vỡ");
 }, 20_000);

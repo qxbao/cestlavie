@@ -2,18 +2,19 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~85% done** (by completed phase weights below).
+**Progress to MVP: ~89% done** (by completed phase weights below).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-27, after phase 3f.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-27, after phase 3e.
 
 **In flight**
-- Phase 3e Residence & migration — `01M8CTRG7VEPWVJYSHGA2Q8VSA` (Bint b-do running).
+- Nothing; phase 3 is complete.
 
 **Recently landed**
+- Phase 3e Residence & migration — `01M8CTRG7VEPWVJYSHGA2Q8VSA`: a rural/urban Residence drawn from a new Territory–year urbanisation series; migration by card (1954 North-to-South from the North and North-Central, boat people, contract labour to Cochinchina, Irish emigrants via Liverpool…) or by a move spend, with risk on illegal routes; Occupations tied to the old Territory end on a move; history cards, mortality and World Line scenarios follow the Territory of Residence (ADR 0007) while Judgment keeps the Territory of birth's default Faith; Residence shown under the year clock.
 - Phase 6 content waves (6a–6g): 1,363 cards (54 sourced history briefs, Anomalies and historical figures, six new Pursuits), reviewed; overlap stayed below 30% across all 54 groups.
 - Phase 3d Money, Occupations & spending, plan ticket `01M8CTN1KXBVTTMCSE7G7X6WPP` (ADR 0005 and 0006), child tickets on the Codex harness:
   - 3d-0 Identity at birth — `01M8CTQXYK6VDHPM39ESW7KAB0`: sex at historical rates, culture-structured names (SSA 1880–2025 and ONS 1996–2025 counts via `tools/namedata`, sourced estimates elsewhere), Temperament, Gifts, a chosen first-Life name, surnames down the lineage.
@@ -24,14 +25,15 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   - 3d-5 Afterlife Money — `01M8CTR1JXQTJBSVRZV1800SCK`: per-Cosmology currencies (none for Islam) with a funeral endowment, descendants' offerings and Role/Pursuit pay; priced attempts quoted per displayed year and replayed through the choice log; bribery Deeds kept in the Chronicle.
   - 3d-6 Money UI — `01M8CTR2A6ZH9Z934BTTMF16MA`: Money, Business and Occupation panels with period-currency amounts over today's dollars; a Spend & invest dialog that pauses the clock; redenominations in the feed with deposit bands; Afterlife Money in each Cosmology's currency.
 - Phase 3f Causes of death — `01M8CTRGZJ4BE7BQJ11PJ590AV`: every death draws a cause from a sourced Territory–era mix (`tools/worlddata/death_causes.yml`; shocks for 1918–19 influenza and the Chinese Civil War, maternal and perinatal causes, World Line war deaths), shifted by Habits and Occupation; shown on the death line and passed to Judgment (Norse battle deaths, Uổng Tử Thành for early violent deaths).
-- Browser checks cover a Life on desktop and 375 px (job offer card, Money panel, Spend & invest dialog, death line), the End of the Three Worlds scene, the Abiding exit and a filled Chronicle. Afterlife and crossing scenes, the Afterlife Money panel, and a Christian, Islamic or Norse Afterlife still need a browser check.
+- Browser checks cover a Life on desktop and 375 px (job offer card, Money panel, Spend & invest dialog, death line, Residence line), the End of the Three Worlds scene, the Abiding exit and a filled Chronicle. A migration in the browser (needs a Vietnamese or UK Life of the right years), Afterlife and crossing scenes, the Afterlife Money panel, and a Christian, Islamic or Norse Afterlife still need a browser check.
 
 **Waiting on the user**
-- Review of the phase 3d and 3f draft cards (occupations, career, investment, historical holding losses). Four former path promotion cards (civil_promotion, military_promotion, gang_boss, corrupt_patron) were reworded and set back to `draft`.
+- Review of the phase 3d, 3e and 3f draft cards (occupations, career, investment, historical holding losses, migration). Four former path promotion cards (civil_promotion, military_promotion, gang_boss, corrupt_patron) were reworded and set back to `draft`. The Irish emigration card is gated on `branch == "catholic"` as a stand-in for an Irish-born Life.
+- The Residence line shows each Territory's `name_vi` (e.g. Nam Kỳ, Bắc Trung Kỳ), which reads as colonial-era naming after 1945: decide whether Territory display names should change by era.
 - Pending Bint knowledge candidates.
 
 **Next, in order**
-1. Finish phase 3e.
+1. Bring `make check` back under its 60 s budget (see Known gaps).
 2. Then 7, 8, 9, 10 per the table below.
 
 **Known gaps**
@@ -40,7 +42,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - 5b: a Life alive at the End that holds 3 Imprints now still sees the Kalpa scene after dropping one (fixed by hand after review). A child recorded as 'no religion' in the USA is judged into Limbo while the Chronicle shows 'Không tôn giáo': check the default Faith of a no-religion birth per Territory.
 - Balance: dark paths' worst 10% do not fall harder than bright ones yet (reported as KNOWN GAP in `make check-slow`, tuned in phase 9).
 - Wall-time checks (`make check` budget, the balance run) swing with machine load; the balance run warns above 60 s and fails above 120 s.
-- `make check` takes 54–57 s on an idle machine after phase 3d (budget 60 s) and 90–113 s while a Bint ticket runs in parallel; history cards are gated by their brief bucket before their `when`. The balance run in `make check-slow` takes ~105 s under parallel load (warns above 60 s, fails above 120 s).
+- `make check` takes 68 s on an idle machine after phase 3e, over its 60 s budget (90–113 s while a Bint ticket runs in parallel). The critical path is `server/internal/engine`: 67 top-level tests, ~59 s, all serial (no `t.Parallel()`), led by the frozen 3d-3 probes (TestOccupationLifeProbe 8 s, TestOccupationCatalogueProbe 3 s). Cut or parallelise there (check shared content fixtures before adding `t.Parallel()`). The balance run in `make check-slow` takes ~105 s under parallel load (warns above 60 s, fails above 120 s).
 - The team overview `cestlavie-tong-quan.html` (outside the repo) predates Afterlife Roles, the Kalpa, the review pipeline and the shadow-puppet style.
 
 ## MVP
@@ -66,7 +68,7 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 5b | Future & World Line | Authored 2025–2075 scenarios (conflicts, climate, AI, pandemics) drawn per Soul into a fixed World Line; End of the Three Worlds outcome: Kalpa turn (timeline restarts at 1850, new World Line, Kalpa-crosser Imprint, one-time exit to Abiding/Buddhahood) | 4 | ✅ |
 | 6 | Content waves | Historical events and Pursuit content per Territory and era (wars, famines, revolutions, colonial rule, partition…), more dark and bright paths, Anomalies, historical figures in the Afterlife (died before 1950). Several waves, each a ticket; LLM-drafted, human-reviewed | 20 | ✅ |
 | 3d | Money, Occupations & spending | Identity at birth (sex per ADR 0006, culture-structured names, Temperament, Gifts); Money as the truth with Wealth derived (ADR 0005); period currencies with inflation and redenominations; income, cost of living, debt, inheritance; Occupations with rank ladders, job offers by sector shares, Credentials, retirement, Focus; Assets, Businesses, Hobbies, Habits and the Spend & invest panel (bright and dark); Afterlife Money per Cosmology (Islam left out); money panel UI. Child tickets: 3d-0 identity → 3d-1 economic data → 3d-2 Money engine → 3d-3 Occupations + Focus → 3d-4 Assets, Businesses, spending, Hobbies, Habits; 3d-5 Afterlife Money (after 3d-2); 3d-6 UI (after 3d-4 and 3d-5) | 15 | ✅ |
-| 3e | Residence & migration | Rural/urban Residence by urbanisation rate; migration between Territories with content (card or spend, risky illegal routes); history cards follow the Territory of Residence (needs an ADR) | 5 | ⏳ ticket created |
+| 3e | Residence & migration | Rural/urban Residence by urbanisation rate; migration between Territories with content (card or spend, risky illegal routes); history cards follow the Territory of Residence (ADR 0007) | 5 | ✅ |
 | 3f | Causes of death | Cause drawn from the Territory–era cause-of-death mix, shifted by Habits and Occupation; shown on the death line and read by Judgment | 2 | ✅ |
 | 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ⏳ |
 | 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install; life map, birth-cohort survival curve, Territory–year facts panel, history-notes toggle (off by default); controls: to next decision, auto mode, light/dark theme | 4 | ⏳ |
@@ -74,7 +76,7 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
 | | **Total** | | **131** | |
 
-Completed phase weight: 111 / 131 ≈ 85%.
+Completed phase weight: 116 / 131 ≈ 89%.
 
 ### Order and dependencies
 

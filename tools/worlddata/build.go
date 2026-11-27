@@ -36,6 +36,7 @@ const firstWPPYear = 1950
 const historicalSexRatio = 105
 
 type anchors struct {
+	Urban     map[string]map[int]float64            `yaml:"urban_share"`
 	E0        map[string]map[int]float64            `yaml:"e0"`
 	U5        map[string]map[int]float64            `yaml:"u5"`
 	Gini      map[string]map[int]float64            `yaml:"gini"`
@@ -70,6 +71,7 @@ type shr struct {
 type yearData struct {
 	births, pop, u5, adult, old, e0, gdp, gini val
 	maleBirthShare, maternalMortality          val
+	urbanShare                                 val
 	faith, standing, causeMix                  shr
 }
 
@@ -121,6 +123,19 @@ func build(cache, out string) error {
 		rows, err := territoryRows(id, nations[nationOf(id)], from, to, &a)
 		if err != nil {
 			return err
+		}
+		urban := a.Urban[id]
+		if len(urban) < 2 {
+			return fmt.Errorf("territory %q needs at least two urban_share anchors", id)
+		}
+		for year, share := range urban {
+			if math.IsNaN(share) || share < 0 || share > 1 {
+				return fmt.Errorf("territory %q year %d: urban_share %v is outside [0,1]", id, year, share)
+			}
+		}
+		urbanCurve := newCurve(urban)
+		for y := from; y <= to; y++ {
+			rows[y].urbanShare = val{urbanCurve.at(y, false), "estimate", true}
 		}
 		economicRows, changes, err := economy.economyFor(id, from, to)
 		if err != nil {
@@ -617,8 +632,8 @@ func render(id string, rows map[int]*yearData, economicRows map[int]economyYear,
 	b.WriteString("years:\n")
 	for y := from; y <= to; y++ {
 		d := rows[y]
-		fmt.Fprintf(&b, "  %d: {births: %s, male_birth_share: %s, pop: %s, u5: %s, adult: %s, old: %s, e0: %s, gdp: %s, gini: %s, faith: %s, standing: %s",
-			y, fv(d.births, 0), fv(d.maleBirthShare, 6), fv(d.pop, 0), fv(d.u5, 5), fv(d.adult, 5), fv(d.old, 4), fv(d.e0, 2), fv(d.gdp, 0), fv(d.gini, 3),
+		fmt.Fprintf(&b, "  %d: {births: %s, male_birth_share: %s, urban_share: %s, pop: %s, u5: %s, adult: %s, old: %s, e0: %s, gdp: %s, gini: %s, faith: %s, standing: %s",
+			y, fv(d.births, 0), fv(d.maleBirthShare, 6), fv(d.urbanShare, 5), fv(d.pop, 0), fv(d.u5, 5), fv(d.adult, 5), fv(d.old, 4), fv(d.e0, 2), fv(d.gdp, 0), fv(d.gini, 3),
 			fs(d.faith, content.FaithIDs), fs(d.standing, content.StandingIDs))
 		renderEconomy(&b, economicRows[y])
 		fmt.Fprintf(&b, ", cause_mix: %s, maternal_mortality: %s", fs(d.causeMix, content.DeathCauseIDs[:]), fv(d.maternalMortality, 7))

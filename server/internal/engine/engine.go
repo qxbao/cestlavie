@@ -114,6 +114,8 @@ type Decision struct {
 // Year is the result of simulating one year.
 type Year struct {
 	Investments       *InvestmentView        `json:"investments,omitempty"`
+	Residence         Residence              `json:"residence,omitzero"`
+	CardTerritory     string                 `json:"-"` // Territory at the start of the year's card draw
 	Year              int                    `json:"year"`
 	Age               int                    `json:"age"`
 	Entries           []Entry                `json:"entries,omitempty"`
@@ -148,6 +150,8 @@ type Life struct {
 	origin          Origin
 	identity        Identity
 	terr            *content.Territory
+	residenceKind   string
+	departures      []residenceDeparture
 	faith           string  // the Faith the Life holds now (the birth Faith until a Conversion)
 	branch          string  // the denomination within it (the birth one until a Conversion)
 	atheist         bool    // deliberate atheism was confirmed: the Life ends in Dissolution
@@ -234,23 +238,24 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 	}
 	o.Sex = drawSex(newRand(mix(seed, 0, 10)), t.At(o.Year).MaleBirthShare)
 	l := &Life{
-		c:           c,
-		seed:        seed,
-		rng:         rng,
-		birthYear:   o.Year,
-		origin:      o,
-		terr:        t,
-		faith:       o.Faith,
-		branch:      o.Branch,
-		hazard:      hazard,
-		year:        o.Year,
-		skills:      map[string]int{},
-		main:        c.DefaultPursuit().ID,
-		status:      Running,
-		used:        map[string]bool{},
-		memory:      max(0, min(100, m.Memory)),
-		familiar:    max(0, m.Familiar),
-		familiarAge: m.FamiliarAge,
+		c:             c,
+		seed:          seed,
+		rng:           rng,
+		birthYear:     o.Year,
+		origin:        o,
+		terr:          t,
+		residenceKind: residenceKind(seed, o.Year, t.At(o.Year).UrbanShare),
+		faith:         o.Faith,
+		branch:        o.Branch,
+		hazard:        hazard,
+		year:          o.Year,
+		skills:        map[string]int{},
+		main:          c.DefaultPursuit().ID,
+		status:        Running,
+		used:          map[string]bool{},
+		memory:        max(0, min(100, m.Memory)),
+		familiar:      max(0, m.Familiar),
+		familiarAge:   m.FamiliarAge,
 	}
 	kalpa, wseed := m.Kalpa, m.WorldSeed
 	if kalpa == 0 {
@@ -294,7 +299,7 @@ func (l *Life) Atheist() bool { return l.atheist }
 func (l *Life) Origin() Origin { return l.origin }
 
 // Territory returns the Territory the Life was born in.
-func (l *Life) Territory() *content.Territory { return l.terr }
+func (l *Life) Territory() *content.Territory { return l.c.World.Territory(l.origin.Territory) }
 
 // Status returns the current status.
 func (l *Life) Status() Status { return l.status }
@@ -322,7 +327,8 @@ func (l *Life) Pending() *Decision {
 	if l.pending == nil {
 		return nil
 	}
-	return l.decisionOf(l.pending)
+	// A spend may change Residence while this card is still awaiting an answer.
+	return l.decisionOf(l.pending, l.cur.Decision.Picture)
 }
 
 // Advance simulates year after year until a decision card or death and returns the years
@@ -341,7 +347,7 @@ func (l *Life) advance(quote bool) []Year {
 	}
 	if l.investment.decision != nil {
 		y := Year{Year: l.money.Year, Age: l.money.Year - l.birthYear, Stats: l.stats, Skills: maps.Clone(l.skills),
-			Money: l.money, Decision: l.investment.decision, Picture: l.investment.decision.Picture, Work: l.Work()}
+			Money: l.money, Decision: l.investment.decision, Picture: l.investment.decision.Picture, Work: l.Work(), Residence: l.Residence()}
 		return []Year{withQuotes(y)}
 	}
 	var out []Year
@@ -445,7 +451,7 @@ func Replay(c *content.Bundle, seed uint64, b Birth, log []string) (*Life, error
 // step simulates exactly one year.
 func (l *Life) step() Year {
 	age := l.Age()
-	y := Year{Year: l.year, Age: age}
+	y := Year{Year: l.year, Age: age, CardTerritory: l.terr.ID}
 	l.openMoneyYear()
 	if e, converted := l.conversionEntry(); converted {
 		y.Entries = append(y.Entries, e)
@@ -466,7 +472,7 @@ func (l *Life) step() Year {
 	// Mortality: the Territory–year table at this age, scaled by the individual hazard modifier
 	// (Birth Standing, income fifth) and by Health relative to its starting value.
 	conditions := l.terr.At(l.year)
-	scenarios := activeAt(l.worldLine, l.year, l.origin.Territory)
+	scenarios := activeAt(l.worldLine, l.year, l.terr.ID)
 	q := conditions.Mortality.Q(age)
 	q = math.Min(1, q*mortalityMult(scenarios))
 	if l.stats.Health <= 0 {
@@ -512,7 +518,7 @@ func (l *Life) step() Year {
 		l.used[ev.ID] = true
 		if len(ev.Choices) > 0 {
 			l.pending = ev
-			return l.stopForCard(y, l.decisionOf(ev))
+			return l.stopForCard(y, l.decisionOf(ev, l.picture(ev.Scene)))
 		}
 		y.Entries = append(y.Entries, l.resolve(ev.ID, ev.Title, ev.Outcomes, false))
 	} else if l.money.Debt == 0 {
@@ -541,6 +547,7 @@ func (l *Life) stopForCard(y Year, card *Decision) Year {
 
 // seal records the end-of-year snapshot in y.
 func (l *Life) seal(y *Year) {
+	y.Residence = l.Residence()
 	if y.Decision != nil {
 		y.Picture = y.Decision.Picture
 	} else {
@@ -587,7 +594,7 @@ func (l *Life) envAt(year int) content.Env {
 		Wealth: wealth, Power: l.stats.Power, Renown: l.stats.Renown,
 		Heat: l.stats.Heat, Underworld: l.stats.Underworld, Devotion: l.stats.Devotion, Faith: l.faith, Branch: l.branch,
 		Skills: l.skills, Alive: alive,
-		Standing: l.origin.Standing, Territory: l.origin.Territory, Polity: l.terr.PolityAt(year).ID,
+		Standing: l.origin.Standing, Territory: l.terr.ID, Polity: l.terr.PolityAt(year).ID,
 		Sex:     l.origin.Sex,
 		Pursuit: l.main, Secondary: l.second, Memory: l.memory, Familiar: l.familiarIf(),
 		GDP: e.gdp / 1000, Gini: e.gini, Kalpa: l.kalpa, Unrest: e.unrest,
@@ -605,7 +612,7 @@ func (l *Life) pickEvent() *content.Event {
 	if len(l.queue) > 0 {
 		id := l.queue[0]
 		l.queue = l.queue[1:]
-		if e := l.c.Event(id); e != nil && e.InOccupation(jobID, l.work.rank) {
+		if e := l.c.Event(id); e != nil && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) {
 			return e
 		}
 	}
@@ -619,7 +626,7 @@ func (l *Life) pickEvent() *content.Event {
 		if e.DebtDecision || e.ID == content.JobOfferID || (l.used[e.ID] && e.Once) || len(e.Realms) > 0 || !e.InOccupation(jobID, l.work.rank) {
 			continue
 		}
-		if !e.InBucket(l.origin.Territory, l.year) || !l.eligibleScenario(e) {
+		if !e.InBucket(l.terr.ID, l.year) || !l.eligibleScenario(e) {
 			continue
 		}
 		if len(e.Pursuits) > 0 && !slices.Contains(e.Pursuits, l.main) && !slices.Contains(e.Pursuits, l.second) {
@@ -709,6 +716,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	if pick.Then != "" {
 		l.queue = append(l.queue, pick.Then)
 	}
+	l.moveTo(pick.MoveTo, l.year, &e)
 	return e
 }
 
@@ -756,8 +764,8 @@ func riskIn(env content.Env, outs []content.Outcome) string {
 	}
 }
 
-func (l *Life) decisionOf(e *content.Event) *Decision {
-	d := &Decision{EventID: e.ID, Title: e.Title, Text: e.Text, Picture: l.picture(e.Scene)}
+func (l *Life) decisionOf(e *content.Event, picture *Picture) *Decision {
+	d := &Decision{EventID: e.ID, Title: e.Title, Text: e.Text, Picture: picture}
 	for _, c := range e.Choices {
 		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: l.riskOf(c.Outcomes)})
 	}

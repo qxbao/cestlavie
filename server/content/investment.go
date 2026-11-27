@@ -64,6 +64,7 @@ type Spend struct {
 	Hobby      string   `yaml:"hobby"`
 	Habit      string   `yaml:"habit"`
 	MaxPerYear int      `yaml:"max_per_year"`
+	MoveTo     string   `yaml:"move_to"`
 	when       *vm.Program
 }
 
@@ -187,6 +188,9 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 		}
 		if spend.Deed != "" && !slices.Contains(b.Life.Deeds, spend.Deed) {
 			bad(fmt.Errorf("spend %q: unknown deed %q", spend.ID, spend.Deed))
+		}
+		if spend.MoveTo != "" && b.World.Territory(spend.MoveTo) == nil {
+			bad(fmt.Errorf("spend %q: unknown destination Territory %q", spend.ID, spend.MoveTo))
 		}
 		spend.when = investmentCondition("spend", spend.ID, spend.When, bad)
 	}

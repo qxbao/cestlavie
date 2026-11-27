@@ -206,13 +206,17 @@ func (l *Life) jobOfferCard() *Decision {
 		return nil
 	}
 	l.work.offers = offers
-	choices := make([]ChoiceOption, 0, len(offers)+1)
-	for _, offer := range offers {
+	return l.jobOfferDecision(ev, l.picture(ev.Scene))
+}
+
+func (l *Life) jobOfferDecision(ev *content.Event, picture *Picture) *Decision {
+	choices := make([]ChoiceOption, 0, len(l.work.offers)+1)
+	for _, offer := range l.work.offers {
 		choices = append(choices, ChoiceOption{ID: jobChoicePrefix + offer.ID, Label: offer.Name, Risk: RiskLow})
 	}
 	decline := ev.Choices[0]
 	choices = append(choices, ChoiceOption{ID: decline.ID, Label: decline.Label, Risk: l.riskOf(decline.Outcomes)})
-	return &Decision{EventID: ev.ID, Title: ev.Title, Text: ev.Text, Choices: choices, Picture: l.picture(ev.Scene)}
+	return &Decision{EventID: ev.ID, Title: ev.Title, Text: ev.Text, Choices: choices, Picture: picture}
 }
 
 func (l *Life) chooseJobOffer(choiceID string) ([]Entry, error) {
@@ -363,5 +367,23 @@ func (l *Life) changeEmployment(effect string, entry *Entry) {
 	if effect == "dismiss" {
 		l.work = employment{}
 		entry.Text += " Bạn mất việc."
+	}
+}
+
+func (l *Life) transferEmployment(year int, entry *Entry) {
+	job := l.work.job
+	if job == nil && len(l.work.offers) == 0 {
+		return
+	}
+	env := l.workEnv(year)
+	if job != nil && (!job.CanApply(env) || !job.Ranks[l.work.rank].Available(env)) {
+		l.work = employment{offers: l.work.offers}
+		entry.Text += " Ở nơi mới, bạn không thể tiếp tục công việc cũ."
+	}
+	if len(l.work.offers) != 0 {
+		l.work.offers = slices.DeleteFunc(l.work.offers, func(offer JobOffer) bool {
+			return !l.c.Occupation(offer.ID).Available(env)
+		})
+		l.cur.Decision = l.jobOfferDecision(l.c.Event(content.JobOfferID), l.cur.Decision.Picture)
 	}
 }

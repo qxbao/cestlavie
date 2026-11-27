@@ -655,6 +655,7 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
   const money = inLife ? now ? now.money : snapshot?.money : undefined;
   const investments = inLife ? now ? now.investments : snapshot?.investments : undefined;
   const work = inLife ? now ? now.work : snapshot?.work : undefined;
+  const residence = inLife ? now?.residence ?? snapshot?.residence : undefined;
   const wallet = inAfterlife
     ? afterlifeScene ? life.afterlifeMoney : now?.realmId ? life.afterlifeMoney ?? snapshot?.afterlifeMoney : snapshot?.afterlifeMoney
     : undefined;
@@ -687,6 +688,12 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
             : `${year} · ${age} tuổi`}
           {life.kalpa > 1 ? ` · ${vi.cycle.kalpa} ${life.kalpa}` : ""}
         </span>
+        {residence && (
+          <dl className="flex flex-wrap gap-x-2 text-sm text-stone-400">
+            <dt>{vi.residence.label}</dt>
+            <dd>{residence.territoryName} · {residence.kind === "urban" ? vi.residence.urban : vi.residence.rural}</dd>
+          </dl>
+        )}
         {(money || (wallet && (!run.scene || afterlifeScene))) && (
           <button type="button" className="rounded border border-amber-700 px-3 py-1 text-amber-800" onClick={run.openSpending}>
             {vi.money.spend}

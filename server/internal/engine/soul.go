@@ -412,9 +412,9 @@ func (s *Soul) endLife() {
 	}
 	s.imprints = kept
 	l := s.life
-	s.verdict = judgeAs(s.c, l.Territory().ID, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds(), l.deathCause)
+	s.verdict = judgeAs(s.c, l.Origin().Territory, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds(), l.deathCause)
 	s.stage = StageJudgment
-	rec := LifeRecord{Identity: l.Identity(), No: s.lives, BirthYear: l.Origin().Year, Territory: l.Territory().ID, Faith: l.Faith(), Age: l.Age(),
+	rec := LifeRecord{Identity: l.Identity(), No: s.lives, BirthYear: l.Origin().Year, Territory: l.Origin().Territory, Faith: l.Faith(), Age: l.Age(),
 		Realm: s.verdict.Realm, Realms: []string{}, Kalpa: s.kalpa, Scenarios: l.Scenarios()}
 	if lg := l.Legacy(); lg != nil {
 		rec.Legacy = *lg
@@ -437,7 +437,7 @@ func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
 		return []Entry{e}, nil
 	}
 	in := afterIn{
-		death: deathInfo{year: s.life.Year(), terr: s.life.Territory(), figures: s.life.Figures(),
+		death: deathInfo{year: s.life.Year(), terr: s.life.terr, figures: s.life.Figures(),
 			faith: s.life.Faith(), standing: s.life.Origin().Standing, worldLine: s.life.worldLine},
 		endSeen:  s.life.endFired,
 		familiar: len(s.kin),

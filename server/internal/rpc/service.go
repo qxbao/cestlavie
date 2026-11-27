@@ -379,6 +379,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		Money:    moneyPB(l.Money()),
 	}
 	if sl.Stage() == engine.StageLife {
+		v.Residence = residencePB(l.Residence())
 		investments := l.Investments()
 		v.Investments = investmentsPB(investments, l.Money().NominalFactor)
 		v.Work = workPB(l.Work())
@@ -556,6 +557,7 @@ func yearPB(y engine.Year) *pb.Year {
 		Skills: skillsPB(y.Skills), Figures: figuresPB(y.Figures), Living: figuresPB(y.Living), OpenPursuits: y.Open,
 		RealmStats: skillsPB(y.Realm), RealmId: y.RealmID, Picture: picturePB(y.Picture),
 		Money: moneyPB(y.Money), AfterlifeMoney: y.AfterlifeMoney, AfterlifeSpending: spendingPB(y.AfterlifeSpending),
+		Residence: residencePB(y.Residence),
 	}
 	if income := y.AfterlifeIncome; income != (engine.AfterlifeIncome{}) {
 		out.AfterlifeIncome = &pb.AfterlifeIncome{Offerings: income.Offerings, Role: income.Role, Pursuit: income.Pursuit}
@@ -571,6 +573,13 @@ func yearPB(y engine.Year) *pb.Year {
 	}
 	out.Decision = decisionPB(y.Decision)
 	return out
+}
+
+func residencePB(r engine.Residence) *pb.Residence {
+	if r.Territory == "" {
+		return nil
+	}
+	return &pb.Residence{Territory: r.Territory, TerritoryName: r.TerritoryName, Kind: r.Kind}
 }
 
 func businessPB(b engine.BusinessHolding) *pb.BusinessHolding {

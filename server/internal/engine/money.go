@@ -125,15 +125,7 @@ func (l *Life) openMoneyYear() {
 	}
 	l.money.Year = l.year
 	l.moneyOpening = l.money.NetWorth
-	y := l.terr.At(l.year)
-	l.economy = economyAt(l.terr, l.year, l.worldLine)
-	l.market = l.economy.market()
-	l.stats.Wealth = l.market.wealthRank(l.money.NetWorth)
-	l.money.CurrencyID, l.money.CurrencyUnit, l.money.CurrencySymbol = y.Currency.ID, y.Currency.Unit, y.Currency.Symbol
-	l.money.NominalFactor = y.NominalIndex
-	if units := l.c.Life.NominalUnits2010[l.terr.ID]; units > 0 {
-		l.money.NominalFactor *= units
-	}
+	l.setMoneyMarket(l.year)
 	l.money.HouseholdIncome = l.Age() < adultAge
 	l.money.IncomeRank = 50
 	if l.money.HouseholdIncome {
@@ -149,6 +141,18 @@ func (l *Life) openMoneyYear() {
 		l.updateIncomeRank()
 	}
 	l.money.LastYearChange, l.money.Budget, l.money.BelowSubsistence = 0, Budget{}, false
+}
+
+func (l *Life) setMoneyMarket(year int) {
+	y := l.terr.At(year)
+	l.economy = economyAt(l.terr, year, l.worldLine)
+	l.market = l.economy.market()
+	l.stats.Wealth = l.market.wealthRank(l.money.NetWorth)
+	l.money.CurrencyID, l.money.CurrencyUnit, l.money.CurrencySymbol = y.Currency.ID, y.Currency.Unit, y.Currency.Symbol
+	l.money.NominalFactor = y.NominalIndex
+	if units := l.c.Life.NominalUnits2010[l.terr.ID]; units > 0 {
+		l.money.NominalFactor *= units
+	}
 }
 
 func (l *Life) updateIncomeRank() {

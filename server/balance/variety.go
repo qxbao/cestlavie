@@ -91,7 +91,7 @@ func playCards(c *content.Bundle, territory string, year int, seed uint64, birth
 	preferred := preference.Perm(len(c.Pursuits))
 	seen := map[string]bool{}
 	sightings := 0
-	observe := func(id string, at int) error {
+	observe := func(id string, year engine.Year) error {
 		event := c.Event(id)
 		if event == nil {
 			return nil // Engine-generated entries such as birth and death are not cards.
@@ -100,8 +100,8 @@ func playCards(c *content.Bundle, territory string, year int, seed uint64, birth
 		if event.Brief == "" {
 			return nil
 		}
-		if !event.InBucket(territory, at) {
-			return fmt.Errorf("card %s from %s appeared in %s in %d (seed %d)", id, event.Brief, territory, at, seed)
+		if !event.InBucket(year.CardTerritory, year.Year) {
+			return fmt.Errorf("card %s from %s appeared in %s in %d (seed %d)", id, event.Brief, year.CardTerritory, year.Year, seed)
 		}
 		if event.Brief == birthBrief {
 			sightings++
@@ -131,12 +131,12 @@ func playCards(c *content.Bundle, territory string, year int, seed uint64, birth
 		}
 		for _, year := range l.Advance() {
 			for _, e := range year.Entries {
-				if err := observe(e.EventID, year.Year); err != nil {
+				if err := observe(e.EventID, year); err != nil {
 					return nil, 0, err
 				}
 			}
 			if d := year.Decision; d != nil {
-				if err := observe(d.EventID, year.Year); err != nil {
+				if err := observe(d.EventID, year); err != nil {
 					return nil, 0, err
 				}
 				if _, err := l.Choose(d.Choices[pick.IntN(len(d.Choices))].ID); err != nil {

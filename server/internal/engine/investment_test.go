@@ -16,6 +16,7 @@ func TestLifeInvestmentReplay(t *testing.T) {
 	c.Investment.Businesses = append(c.Investment.Businesses, content.Business{ID: "test_business", Title: "Lò gạch", Price: .01})
 	c.Investment.Habits = append(c.Investment.Habits, content.Habit{ID: "test_habit", Title: "Thuốc lá"})
 	c.Investment.Spends = append(c.Investment.Spends, content.Spend{ID: "test_spend", Title: "Mua thuốc lá", Dark: true, Risk: "high", Deed: "trade", Habit: "test_habit", MaxPerYear: 1})
+	c.Investment.Spends = append(c.Investment.Spends, content.Spend{ID: "test_move", Title: "Chuyển vào Nam", Price: .01, MoveTo: "vietnam_south", MaxPerYear: 1})
 	birth := engine.Birth{Year: 1984, Territory: "vietnam_north"}
 	const seed = 5
 	life, err := engine.Start(c, seed, birth)
@@ -45,12 +46,25 @@ func TestLifeInvestmentReplay(t *testing.T) {
 	if _, err := life.Choose(log[len(log)-1]); err == nil {
 		t.Fatal("the same spend should be unavailable a second time that year")
 	}
+	move := "invest:1984:spend:test_move"
+	savings := life.Money().Savings
+	if _, err := life.Choose(move); err != nil {
+		t.Fatal(err)
+	}
+	log = append(log, move)
+	if life.Residence().Territory != "vietnam_south" || life.Origin().Territory != "vietnam_north" || life.Money().Savings >= savings {
+		t.Fatalf("paid move: Residence %+v, Origin %+v, savings %.2f", life.Residence(), life.Origin(), life.Money().Savings)
+	}
+	after = life.Investments()
 	replay, err := engine.Replay(c, seed, birth, log)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if !reflect.DeepEqual(replay.Investments(), after) || replay.Money() != life.Money() {
 		t.Fatal("the dated investment action did not replay identically")
+	}
+	if replay.Residence() != life.Residence() {
+		t.Fatal("the dated move did not replay the Residence")
 	}
 	soul, err := engine.ReplaySoul(c, seed, birth, log)
 	if err != nil {

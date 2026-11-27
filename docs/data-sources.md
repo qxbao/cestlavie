@@ -35,6 +35,7 @@ modified (interpolated, split, recombined); no endorsement by the United Nations
 | `gdp`, `gini` | GDP per capita (PPP, international dollars); income Gini (0–1) | Gapminder; after the last published year GDP follows a neutral growth baseline and Gini is held (estimated) |
 | `faith`, `standing` | Faith shares; Birth Standing shares (free / slave / serf / caste / persecuted) | project estimates at historical rates, interpolated between anchor years |
 | `cause_mix` | shares of deaths by cause in the Territory and year of death | source id `death_cause_estimate`. All entries are project estimates. |
+| `urban_share` | share of the Territory population that lives in urban areas | project estimates in `tools/worlddata/anchors.yml`, linearly interpolated. The [World Bank's urban population indicator](https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS) is a reference for recent national magnitudes. Vietnam's four Territories have separate authored estimates. Every row is flagged estimated. |
 
 ## Known limits ("true to the spirit of the era")
 

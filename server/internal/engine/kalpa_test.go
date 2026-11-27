@@ -198,6 +198,33 @@ func TestScenarioBendsTheYearsAndBringsItsCards(t *testing.T) {
 	if got := other.Scenarios(); len(got) != 0 {
 		t.Fatalf("a Territory the scenario does not touch lives through none of it: %v", got)
 	}
+
+	calm.Investment.Spends = append(calm.Investment.Spends,
+		content.Spend{ID: "test_move_to_usa", MoveTo: "usa"},
+		content.Spend{ID: "test_move_to_india", MoveTo: "india"},
+	)
+	birth := engine.Birth{Year: 2029, Territory: "india"}
+	migrant, err := engine.Start(calm, 1, birth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	log := []string{"invest:2029:spend:test_move_to_usa", "invest:2030:spend:test_move_to_india"}
+	if _, err := migrant.Choose(log[0]); err != nil {
+		t.Fatal(err)
+	}
+	if got := migrant.Scenarios(); len(got) != 0 {
+		t.Fatalf("the storm is still in the future in 2029: %v", got)
+	}
+	if _, err := migrant.Choose(log[1]); err != nil {
+		t.Fatal(err)
+	}
+	replayed, err := engine.Replay(calm, 1, birth, log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := replayed.Scenarios(); !slices.Equal(got, []string{"test_storm"}) || !slices.Equal(got, migrant.Scenarios()) {
+		t.Fatalf("the storm experienced in the USA stays in the replay after returning to India: %v", got)
+	}
 }
 
 // A Soul at the End of the Three Worlds crosses the Kalpa (the counter goes up, the timeline restarts, the Soul takes

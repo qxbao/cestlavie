@@ -350,6 +350,12 @@ message WorkView {
   string focus = 8;
 }
 
+message Residence {
+  string territory = 1;
+  string territory_name = 2; // Vietnamese display name
+  string kind = 3; // rural | urban
+}
+
 message Year {
   int32 year = 1;
   int32 age = 2;
@@ -379,6 +385,7 @@ message Year {
   WorkView work = 18; // Life only, at the same moment as stats
   InvestmentView investments = 19; // use the options of the year on screen
   string death_cause = 20; // cause id, set in the final mortal year
+  Residence residence = 21; // Life only, for the year on screen
 }
 
 // The verdict of Judgment, shown as a qualitative scene (no numbers).
@@ -489,6 +496,7 @@ message LifeView {
   repeated CredentialView credential_catalogue = 45;
   InvestmentView investments = 46;
   string death_line = 47; // Vietnamese death line, set while awaiting Judgment
+  Residence residence = 48; // current mortal Residence
 }
 
 message CreateGuestSoulRequest {

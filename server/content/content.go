@@ -170,6 +170,7 @@ type Outcome struct {
 	Atheism    bool   `yaml:"atheism"`
 	Employment string `yaml:"employment"` // demote or dismiss the current Occupation
 	Credential string `yaml:"credential"`
+	MoveTo     string `yaml:"move_to"` // destination Territory of a successful move
 }
 
 // Choice is one option of a decision card.
@@ -452,6 +453,9 @@ func (b *Bundle) checkEvent(e *Event) []error {
 func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	eventID := e.ID
 	var errs []error
+	if o.MoveTo != "" && (len(e.Realms) != 0 || b.World.Territory(o.MoveTo) == nil) {
+		errs = append(errs, fmt.Errorf("event %q %s: move_to %q needs a known Territory and a Life card", eventID, where, o.MoveTo))
+	}
 	for _, id := range o.AssetLoss {
 		if !slices.ContainsFunc(b.Investment.Assets, func(a Asset) bool { return a.ID == id }) {
 			errs = append(errs, fmt.Errorf("event %q %s: broken reference asset_loss=%q", eventID, where, id))
