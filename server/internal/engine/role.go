@@ -188,14 +188,18 @@ func (a *Afterlife) available(p *content.RealmPursuit) bool {
 }
 
 // rankYear applies the growth of the rank for one year.
-func (a *Afterlife) rankYear() {
+func (a *Afterlife) rankYear() int64 {
 	if a.role == nil {
-		return
+		return 0
 	}
 	k := &a.role.Ranks[a.rank]
 	for _, s := range sortedKeys(k.Growth) {
 		a.apply(s, k.Growth[s])
 	}
+	if m := a.cosmo.Money; m != nil {
+		return a.earn(m.RolePay, a.rank+1)
+	}
+	return 0
 }
 
 // climb promotes or demotes the Soul by one rank when the conditions hold, and rolls the threat to a

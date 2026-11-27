@@ -255,6 +255,13 @@ func TestJudgmentFollowsFaithDevotionAndDeeds(t *testing.T) {
 	if v := engine.Judge(c, "vietnam_south", "buddhist", true, 90, 60, deeds("charity", "service")); !v.Dissolution || v.Realm != "" {
 		t.Errorf("a confirmed atheist must dissolve, got %+v", v)
 	}
+	input := deeds("charity", "bribery")
+	before := engine.Judge(c, "vietnam_south", "buddhist", false, 55, 60, input)
+	c.Afterlife.Cosmology(before.Cosmology).Money = &content.AfterlifeCurrency{FuneralEndowment: 1_000_000_000_000}
+	after := engine.Judge(c, "vietnam_south", "buddhist", false, 55, 60, input)
+	if *before != *after {
+		t.Fatalf("the same Judgment inputs returned a different verdict after the endowment changed: %+v -> %+v", before, after)
+	}
 }
 
 // A Conversion accepted after a confirmed atheism ends the atheism: the Life is judged by its new Faith.
@@ -499,6 +506,94 @@ func playChain(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) (*d
 	return d, origin
 }
 
+func goldenAfterlifeMoney(t *testing.T, c *content.Bundle) map[string]any {
+	t.Helper()
+	const seed = 10
+	d := afterlifeOf(t, c, seed)
+	if d == nil || d.realm().ID != "ten_courts" {
+		t.Fatal("the seeded Soul must enter the Ten Courts")
+	}
+	if !slices.ContainsFunc(d.s.Afterlife().Living(), func(f engine.Figure) bool {
+		return f.Alive && f.Generation > 0 && f.Wealth >= 70
+	}) {
+		t.Fatalf("the seeded Life must leave a rich descendant: %+v", d.s.Afterlife().Living())
+	}
+	opening := d.s.AfterlifeMoney().Balance
+	d.pursuit(0, "courts_serve", "")
+	years := d.s.Advance()
+	wantIncome := engine.AfterlifeIncome{Offerings: 880_000_000, Role: 100_000_000, Pursuit: 50_000_000}
+	if len(years) == 0 || years[0].AfterlifeIncome != wantIncome {
+		t.Fatalf("the first year must credit the rich descendant, Role and Pursuit: %#v", years)
+	}
+	quote := func(id string) engine.AfterlifeSpendOption {
+		t.Helper()
+		options := d.s.AfterlifeMoneyOptions()
+		for _, o := range options {
+			if o.ID == id && o.Affordable {
+				return o
+			}
+		}
+		t.Fatalf("expected an affordable %s quote in %s: %+v", id, d.s.Stage(), options)
+		return engine.AfterlifeSpendOption{}
+	}
+	verdict := *d.s.Verdict()
+	beforeBribe := d.s.AfterlifeMoney().Balance
+	bribeQuote := quote("bribe_guard")
+	bribe := d.choose(bribeQuote.ChoiceID)
+	if len(bribe) != 1 || bribe[0].AfterlifeMoneyChange != -100_000_000 ||
+		d.s.AfterlifeMoney().Balance != beforeBribe-100_000_000 || len(bribe[0].Effects) != 1 ||
+		*d.s.Verdict() != verdict {
+		t.Fatalf("the guard bribe must debit the wallet without changing Judgment: %+v", bribe)
+	}
+	balance := d.s.AfterlifeMoney().Balance
+	if _, err := d.s.Choose(bribeQuote.ChoiceID); err == nil || d.s.AfterlifeMoney().Balance != balance {
+		t.Fatal("the same quote was accepted twice or charged on rejection")
+	}
+	deeds := d.s.AfterlifeDeeds()
+	if len(deeds) != 1 || deeds[0].Kind != "bribery" || deeds[0].EventID != "bribe_guard" {
+		t.Fatalf("expected the guard bribe in the Afterlife Deed log: %+v", deeds)
+	}
+	d.openGate()
+	beforeGate := d.s.AfterlifeMoney().Balance
+	paid := d.choose(quote("buy_rebirth_gate").ChoiceID)
+	if len(paid) != 2 || paid[0].AfterlifeMoneyChange != -500_000_000 || paid[1].EventID != "gate" ||
+		d.s.Stage() != engine.StagePotion {
+		t.Fatalf("expected the paid Rebirth Gate option to take the Soul to the potion scene: %s %+v", d.s.Stage(), paid)
+	}
+	remainder := d.s.AfterlifeMoney().Balance
+	if remainder <= 0 || remainder != beforeGate-500_000_000 {
+		t.Fatalf("expected a positive remainder after the Gate payment: %d -> %d", beforeGate, remainder)
+	}
+	replayed, err := engine.ReplaySoul(c, seed, cycleBirth, d.log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if replayed.Stage() != d.s.Stage() || !reflect.DeepEqual(replayed.AfterlifeMoney(), d.s.AfterlifeMoney()) ||
+		!reflect.DeepEqual(replayed.AfterlifeDeeds(), deeds) || *replayed.Verdict() != verdict {
+		t.Fatal("replay did not reproduce the paid Gate and the bribery Deed")
+	}
+	d.choose(engine.ChoiceDrink)
+	if d.s.Stage() != engine.StageLife {
+		t.Fatalf("the paid Rebirth Gate must lead to a new Life, got %s", d.s.Stage())
+	}
+	if wallet := d.s.AfterlifeMoney(); wallet.CurrencyID != "" || wallet.Balance != 0 {
+		t.Fatalf("the new Life carried a balance across rebirth: %+v", wallet)
+	}
+	replayed, err = engine.ReplaySoul(c, seed, cycleBirth, d.log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if replayed.Stage() != d.s.Stage() || replayed.Life().Origin() != d.s.Life().Origin() ||
+		replayed.Life().Money() != d.s.Life().Money() || replayed.AfterlifeMoney().Balance != 0 {
+		t.Fatal("replay did not reproduce the next Life")
+	}
+	return map[string]any{
+		"seed": seed, "birth": cycleBirth, "actions": d.log, "opening_balance": opening,
+		"first_income": years[0].AfterlifeIncome, "bribe": bribe, "afterlife_deeds": deeds,
+		"paid_gate": paid, "remainder": remainder, "rebirth": d.s.Life().Origin(),
+	}
+}
+
 // The whole cycle is reproduced by replaying seed + first birth + action log, and matches the golden file.
 func TestGoldenSoulReplay(t *testing.T) {
 	c := loadSample(t)
@@ -651,9 +746,10 @@ func TestGoldenSoulReplay(t *testing.T) {
 		t.Fatalf("replay must carry the same Imprints and be reborn in the same place")
 	}
 
+	moneyChain := goldenAfterlifeMoney(t, c)
 	got, err := json.MarshalIndent(map[string]any{
 		"seed": seed, "birth_year": year, "origin": origin, "content_version": c.Version,
-		"actions": log, "imprints": soul.Imprints(), "segments": segs,
+		"actions": log, "imprints": soul.Imprints(), "segments": segs, "afterlife_money": moneyChain,
 	}, "", " ")
 	if err != nil {
 		t.Fatal(err)

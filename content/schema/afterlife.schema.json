@@ -36,6 +36,7 @@
         "id": { "type": "string" },
         "name": { "type": "string" },
         "when": { "type": "string" },
+        "paid": { "type": "boolean" },
         "growth": { "type": "object", "additionalProperties": { "type": "integer" } },
         "meets": { "type": "array", "items": { "type": "object" } },
         "to": { "type": "string" },
@@ -129,6 +130,49 @@
         }
       }
     },
+    "money": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "denominations", "funeral_endowment", "offering_per_wealth", "role_pay", "pursuit_pay", "spending"],
+        "properties": {
+          "id": { "type": "string", "description": "the Cosmology whose currency this is" },
+          "name": { "type": "string", "minLength": 1 },
+          "issuer": { "type": "string" },
+          "denominations": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 } },
+          "funeral_endowment": { "type": "integer", "minimum": 1 },
+          "offering_per_wealth": { "type": "integer", "minimum": 1 },
+          "role_pay": { "type": "integer", "minimum": 1 },
+          "pursuit_pay": { "type": "integer", "minimum": 1 },
+          "spending": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "status", "scene", "title", "kind", "price", "chance", "text", "refused_text"],
+              "properties": {
+                "id": { "type": "string", "minLength": 1 },
+                "status": { "$ref": "#/definitions/cardStatus" },
+                "sensitive": { "$ref": "#/definitions/cardSensitive" },
+                "scene": { "$ref": "#/definitions/cardScene" },
+                "title": { "type": "string", "minLength": 1 },
+                "realm": { "type": "string" },
+                "kind": { "enum": ["bribe", "bridge", "gate", "potion", "guide", "rank", "rite"] },
+                "target": { "type": "string" },
+                "price": { "type": "integer", "minimum": 1 },
+                "chance": { "type": "integer", "minimum": 1, "maximum": 99 },
+                "stat": { "type": "string" },
+                "delta": { "type": "integer" },
+                "text": { "type": "string", "minLength": 1 },
+                "refused_text": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
     "realms": {
       "type": "array",
       "items": {
@@ -154,6 +198,7 @@
                 "name": { "type": "string" },
                 "when": { "type": "string", "description": "expr-lang over the Soul's Cosmology stats: soul.<id>" },
                 "default": { "type": "boolean" },
+                "paid": { "type": "boolean" },
                 "growth": { "type": "object", "additionalProperties": { "type": "integer" } },
                 "meets": {
                   "type": "array",

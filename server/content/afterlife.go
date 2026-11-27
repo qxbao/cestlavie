@@ -47,7 +47,8 @@ type Cosmology struct {
 	SecondDeathImprint string `yaml:"second_death_imprint"`
 	// Potion (optional) is the scene at a chosen Rebirth Gate where the Soul decides whether to keep its
 	// past-life memory (Meng Po's soup in the Underworld – Six Paths).
-	Potion *Potion `yaml:"potion"`
+	Potion *Potion            `yaml:"potion"`
+	Money  *AfterlifeCurrency `yaml:"-"`
 }
 
 // PotionChoice is one answer to the Potion scene.
@@ -112,6 +113,7 @@ type RealmPursuit struct {
 	Name    string         `yaml:"name"`
 	When    string         `yaml:"when"` // expr over Env (Soul stats, Realm…)
 	Default bool           `yaml:"default"`
+	Paid    bool           `yaml:"paid"`   // earns the Cosmology's Pursuit pay when practiced
 	Growth  map[string]int `yaml:"growth"` // Cosmology stat deltas per year
 	Meets   []Meet         `yaml:"meets"`  // inhabitants and factions met, as Figures
 	To      string         `yaml:"to"`
@@ -204,15 +206,16 @@ type Afterlife struct {
 
 // afterFile is the shape of one content/afterlife/*.yml file; every key is optional.
 type afterFile struct {
-	Texts       *Texts       `yaml:"texts"`
-	Memory      *MemoryStat  `yaml:"memory"`
-	Cosmologies []*Cosmology `yaml:"cosmologies"`
-	Realms      []*Realm     `yaml:"realms"`
-	Imprints    []*Imprint   `yaml:"imprints"`
-	Judgment    []*Judgment  `yaml:"judgment"`
-	Roles       []*Role      `yaml:"roles"`
-	EndOfWorlds *EndOfWorlds `yaml:"end_of_worlds"`
-	Cycle       *Cycle       `yaml:"cycle"`
+	Texts       *Texts              `yaml:"texts"`
+	Memory      *MemoryStat         `yaml:"memory"`
+	Cosmologies []*Cosmology        `yaml:"cosmologies"`
+	Realms      []*Realm            `yaml:"realms"`
+	Imprints    []*Imprint          `yaml:"imprints"`
+	Judgment    []*Judgment         `yaml:"judgment"`
+	Roles       []*Role             `yaml:"roles"`
+	EndOfWorlds *EndOfWorlds        `yaml:"end_of_worlds"`
+	Cycle       *Cycle              `yaml:"cycle"`
+	Money       []AfterlifeCurrency `yaml:"money"`
 }
 
 // Cosmology looks a Cosmology up by id (nil if unknown).
@@ -346,6 +349,7 @@ func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, er
 		return
 	}
 	file := map[any]string{} // where each item came from, for error messages
+	var currencies []*AfterlifeCurrency
 	hasMemory, hasTexts, hasEnd, hasCycle := false, false, false, false
 	for _, name := range names {
 		var f afterFile
@@ -361,6 +365,10 @@ func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, er
 		}
 		for _, c := range f.Cosmologies {
 			a.Cosmologies, file[c] = append(a.Cosmologies, c), name
+		}
+		for i := range f.Money {
+			m := &f.Money[i]
+			currencies, file[m] = append(currencies, m), name
 		}
 		for _, r := range f.Realms {
 			a.Realms, file[r] = append(a.Realms, r), name
@@ -396,6 +404,9 @@ func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, er
 	}
 	for _, r := range a.Realms {
 		b.checkRealm(a, r, func(err error) { add(file[r], err) })
+	}
+	for _, m := range currencies {
+		b.checkMoney(a, m, func(err error) { add(file[m], err) })
 	}
 	if e := a.EndOfWorlds; !hasEnd || slices.Contains([]string{e.Title, e.LifeText, e.AfterlifeText, e.SceneText, e.Cross.Label, e.Cross.Text, e.Abide.Label, e.Abide.Text}, "") {
 		add("afterlife/", errors.New("end_of_worlds: title, life_text, afterlife_text, scene_text, cross and abide must be given"))

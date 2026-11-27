@@ -254,11 +254,12 @@ type Entry struct {
 	Text    string                 `protobuf:"bytes,3,opt,name=text,proto3" json:"text,omitempty"`
 	Effects []*Effect              `protobuf:"bytes,4,rep,name=effects,proto3" json:"effects,omitempty"`
 	// One line saying why the roll went this way (e.g. "Vì Heat đang cao; …"). Never carries numbers.
-	Explanation   string              `protobuf:"bytes,5,opt,name=explanation,proto3" json:"explanation,omitempty"`
-	MoneyChange   float64             `protobuf:"fixed64,6,opt,name=money_change,json=moneyChange,proto3" json:"money_change,omitempty"` // change in constant international dollars
-	Conversion    *CurrencyConversion `protobuf:"bytes,7,opt,name=conversion,proto3" json:"conversion,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Explanation          string              `protobuf:"bytes,5,opt,name=explanation,proto3" json:"explanation,omitempty"`
+	MoneyChange          float64             `protobuf:"fixed64,6,opt,name=money_change,json=moneyChange,proto3" json:"money_change,omitempty"` // change in constant international dollars
+	Conversion           *CurrencyConversion `protobuf:"bytes,7,opt,name=conversion,proto3" json:"conversion,omitempty"`
+	AfterlifeMoneyChange int64               `protobuf:"varint,8,opt,name=afterlife_money_change,json=afterlifeMoneyChange,proto3" json:"afterlife_money_change,omitempty"` // in the current Cosmology's currency
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *Entry) Reset() {
@@ -338,6 +339,13 @@ func (x *Entry) GetConversion() *CurrencyConversion {
 		return x.Conversion
 	}
 	return nil
+}
+
+func (x *Entry) GetAfterlifeMoneyChange() int64 {
+	if x != nil {
+		return x.AfterlifeMoneyChange
+	}
+	return 0
 }
 
 type CurrencyConversion struct {
@@ -562,6 +570,226 @@ func (x *CurrencyRateBand) GetRate() float64 {
 	return 0
 }
 
+type AfterlifeMoney struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	CurrencyId    string                 `protobuf:"bytes,1,opt,name=currency_id,json=currencyId,proto3" json:"currency_id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Issuer        string                 `protobuf:"bytes,3,opt,name=issuer,proto3" json:"issuer,omitempty"`
+	Denominations []int64                `protobuf:"varint,4,rep,packed,name=denominations,proto3" json:"denominations,omitempty"`
+	Balance       int64                  `protobuf:"varint,5,opt,name=balance,proto3" json:"balance,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AfterlifeMoney) Reset() {
+	*x = AfterlifeMoney{}
+	mi := &file_cestlavie_v1_life_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AfterlifeMoney) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AfterlifeMoney) ProtoMessage() {}
+
+func (x *AfterlifeMoney) ProtoReflect() protoreflect.Message {
+	mi := &file_cestlavie_v1_life_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AfterlifeMoney.ProtoReflect.Descriptor instead.
+func (*AfterlifeMoney) Descriptor() ([]byte, []int) {
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *AfterlifeMoney) GetCurrencyId() string {
+	if x != nil {
+		return x.CurrencyId
+	}
+	return ""
+}
+
+func (x *AfterlifeMoney) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *AfterlifeMoney) GetIssuer() string {
+	if x != nil {
+		return x.Issuer
+	}
+	return ""
+}
+
+func (x *AfterlifeMoney) GetDenominations() []int64 {
+	if x != nil {
+		return x.Denominations
+	}
+	return nil
+}
+
+func (x *AfterlifeMoney) GetBalance() int64 {
+	if x != nil {
+		return x.Balance
+	}
+	return 0
+}
+
+type AfterlifeIncome struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Offerings     int64                  `protobuf:"varint,1,opt,name=offerings,proto3" json:"offerings,omitempty"`
+	Role          int64                  `protobuf:"varint,2,opt,name=role,proto3" json:"role,omitempty"`
+	Pursuit       int64                  `protobuf:"varint,3,opt,name=pursuit,proto3" json:"pursuit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AfterlifeIncome) Reset() {
+	*x = AfterlifeIncome{}
+	mi := &file_cestlavie_v1_life_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AfterlifeIncome) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AfterlifeIncome) ProtoMessage() {}
+
+func (x *AfterlifeIncome) ProtoReflect() protoreflect.Message {
+	mi := &file_cestlavie_v1_life_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AfterlifeIncome.ProtoReflect.Descriptor instead.
+func (*AfterlifeIncome) Descriptor() ([]byte, []int) {
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *AfterlifeIncome) GetOfferings() int64 {
+	if x != nil {
+		return x.Offerings
+	}
+	return 0
+}
+
+func (x *AfterlifeIncome) GetRole() int64 {
+	if x != nil {
+		return x.Role
+	}
+	return 0
+}
+
+func (x *AfterlifeIncome) GetPursuit() int64 {
+	if x != nil {
+		return x.Pursuit
+	}
+	return 0
+}
+
+type AfterlifeSpendOption struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	ChoiceId      string                 `protobuf:"bytes,2,opt,name=choice_id,json=choiceId,proto3" json:"choice_id,omitempty"` // submit with Choose and the decision_no of the response that carried this quote
+	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
+	Kind          string                 `protobuf:"bytes,4,opt,name=kind,proto3" json:"kind,omitempty"`
+	Price         int64                  `protobuf:"varint,5,opt,name=price,proto3" json:"price,omitempty"`
+	Affordable    bool                   `protobuf:"varint,6,opt,name=affordable,proto3" json:"affordable,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AfterlifeSpendOption) Reset() {
+	*x = AfterlifeSpendOption{}
+	mi := &file_cestlavie_v1_life_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AfterlifeSpendOption) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AfterlifeSpendOption) ProtoMessage() {}
+
+func (x *AfterlifeSpendOption) ProtoReflect() protoreflect.Message {
+	mi := &file_cestlavie_v1_life_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AfterlifeSpendOption.ProtoReflect.Descriptor instead.
+func (*AfterlifeSpendOption) Descriptor() ([]byte, []int) {
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *AfterlifeSpendOption) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *AfterlifeSpendOption) GetChoiceId() string {
+	if x != nil {
+		return x.ChoiceId
+	}
+	return ""
+}
+
+func (x *AfterlifeSpendOption) GetTitle() string {
+	if x != nil {
+		return x.Title
+	}
+	return ""
+}
+
+func (x *AfterlifeSpendOption) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
+}
+
+func (x *AfterlifeSpendOption) GetPrice() int64 {
+	if x != nil {
+		return x.Price
+	}
+	return 0
+}
+
+func (x *AfterlifeSpendOption) GetAffordable() bool {
+	if x != nil {
+		return x.Affordable
+	}
+	return false
+}
+
 type MoneyAmount struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Real          float64                `protobuf:"fixed64,1,opt,name=real,proto3" json:"real,omitempty"`       // constant international dollars
@@ -572,7 +800,7 @@ type MoneyAmount struct {
 
 func (x *MoneyAmount) Reset() {
 	*x = MoneyAmount{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[6]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -584,7 +812,7 @@ func (x *MoneyAmount) String() string {
 func (*MoneyAmount) ProtoMessage() {}
 
 func (x *MoneyAmount) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[6]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -597,7 +825,7 @@ func (x *MoneyAmount) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MoneyAmount.ProtoReflect.Descriptor instead.
 func (*MoneyAmount) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{6}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *MoneyAmount) GetReal() float64 {
@@ -629,7 +857,7 @@ type Budget struct {
 
 func (x *Budget) Reset() {
 	*x = Budget{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[7]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -641,7 +869,7 @@ func (x *Budget) String() string {
 func (*Budget) ProtoMessage() {}
 
 func (x *Budget) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[7]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -654,7 +882,7 @@ func (x *Budget) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Budget.ProtoReflect.Descriptor instead.
 func (*Budget) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{7}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *Budget) GetFood() *MoneyAmount {
@@ -727,7 +955,7 @@ type Money struct {
 
 func (x *Money) Reset() {
 	*x = Money{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[8]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -739,7 +967,7 @@ func (x *Money) String() string {
 func (*Money) ProtoMessage() {}
 
 func (x *Money) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[8]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -752,7 +980,7 @@ func (x *Money) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Money.ProtoReflect.Descriptor instead.
 func (*Money) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{8}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *Money) GetYear() int32 {
@@ -858,7 +1086,7 @@ type ChoiceOption struct {
 
 func (x *ChoiceOption) Reset() {
 	*x = ChoiceOption{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[9]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -870,7 +1098,7 @@ func (x *ChoiceOption) String() string {
 func (*ChoiceOption) ProtoMessage() {}
 
 func (x *ChoiceOption) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[9]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -883,7 +1111,7 @@ func (x *ChoiceOption) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChoiceOption.ProtoReflect.Descriptor instead.
 func (*ChoiceOption) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{9}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *ChoiceOption) GetId() string {
@@ -924,7 +1152,7 @@ type Decision struct {
 
 func (x *Decision) Reset() {
 	*x = Decision{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[10]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -936,7 +1164,7 @@ func (x *Decision) String() string {
 func (*Decision) ProtoMessage() {}
 
 func (x *Decision) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[10]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -949,7 +1177,7 @@ func (x *Decision) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Decision.ProtoReflect.Descriptor instead.
 func (*Decision) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{10}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *Decision) GetEventId() string {
@@ -1027,7 +1255,7 @@ type Picture struct {
 
 func (x *Picture) Reset() {
 	*x = Picture{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[11]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1039,7 +1267,7 @@ func (x *Picture) String() string {
 func (*Picture) ProtoMessage() {}
 
 func (x *Picture) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[11]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1052,7 +1280,7 @@ func (x *Picture) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Picture.ProtoReflect.Descriptor instead.
 func (*Picture) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{11}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *Picture) GetKind() string {
@@ -1170,7 +1398,7 @@ type ScenePerson struct {
 
 func (x *ScenePerson) Reset() {
 	*x = ScenePerson{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[12]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1182,7 +1410,7 @@ func (x *ScenePerson) String() string {
 func (*ScenePerson) ProtoMessage() {}
 
 func (x *ScenePerson) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[12]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1195,7 +1423,7 @@ func (x *ScenePerson) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ScenePerson.ProtoReflect.Descriptor instead.
 func (*ScenePerson) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{12}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ScenePerson) GetRole() string {
@@ -1225,7 +1453,7 @@ type PictureSoul struct {
 
 func (x *PictureSoul) Reset() {
 	*x = PictureSoul{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[13]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1237,7 +1465,7 @@ func (x *PictureSoul) String() string {
 func (*PictureSoul) ProtoMessage() {}
 
 func (x *PictureSoul) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[13]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1250,7 +1478,7 @@ func (x *PictureSoul) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PictureSoul.ProtoReflect.Descriptor instead.
 func (*PictureSoul) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{13}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *PictureSoul) GetRole() string {
@@ -1296,7 +1524,7 @@ type MortalView struct {
 
 func (x *MortalView) Reset() {
 	*x = MortalView{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[14]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1308,7 +1536,7 @@ func (x *MortalView) String() string {
 func (*MortalView) ProtoMessage() {}
 
 func (x *MortalView) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[14]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1321,7 +1549,7 @@ func (x *MortalView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use MortalView.ProtoReflect.Descriptor instead.
 func (*MortalView) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{14}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *MortalView) GetYear() int32 {
@@ -1376,7 +1604,7 @@ type RoleView struct {
 
 func (x *RoleView) Reset() {
 	*x = RoleView{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[15]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1388,7 +1616,7 @@ func (x *RoleView) String() string {
 func (*RoleView) ProtoMessage() {}
 
 func (x *RoleView) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[15]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1401,7 +1629,7 @@ func (x *RoleView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RoleView.ProtoReflect.Descriptor instead.
 func (*RoleView) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{15}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *RoleView) GetId() string {
@@ -1474,7 +1702,7 @@ type QuestLogEntry struct {
 
 func (x *QuestLogEntry) Reset() {
 	*x = QuestLogEntry{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[16]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1486,7 +1714,7 @@ func (x *QuestLogEntry) String() string {
 func (*QuestLogEntry) ProtoMessage() {}
 
 func (x *QuestLogEntry) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[16]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1499,7 +1727,7 @@ func (x *QuestLogEntry) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use QuestLogEntry.ProtoReflect.Descriptor instead.
 func (*QuestLogEntry) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{16}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *QuestLogEntry) GetId() string {
@@ -1558,7 +1786,7 @@ type Figure struct {
 
 func (x *Figure) Reset() {
 	*x = Figure{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[17]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1570,7 +1798,7 @@ func (x *Figure) String() string {
 func (*Figure) ProtoMessage() {}
 
 func (x *Figure) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[17]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1583,7 +1811,7 @@ func (x *Figure) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Figure.ProtoReflect.Descriptor instead.
 func (*Figure) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{17}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *Figure) GetId() int32 {
@@ -1683,7 +1911,7 @@ type PursuitInfo struct {
 
 func (x *PursuitInfo) Reset() {
 	*x = PursuitInfo{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[18]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1695,7 +1923,7 @@ func (x *PursuitInfo) String() string {
 func (*PursuitInfo) ProtoMessage() {}
 
 func (x *PursuitInfo) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[18]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1708,7 +1936,7 @@ func (x *PursuitInfo) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PursuitInfo.ProtoReflect.Descriptor instead.
 func (*PursuitInfo) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{18}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *PursuitInfo) GetId() string {
@@ -1759,7 +1987,7 @@ type Deed struct {
 
 func (x *Deed) Reset() {
 	*x = Deed{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[19]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1771,7 +1999,7 @@ func (x *Deed) String() string {
 func (*Deed) ProtoMessage() {}
 
 func (x *Deed) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[19]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1784,7 +2012,7 @@ func (x *Deed) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Deed.ProtoReflect.Descriptor instead.
 func (*Deed) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{19}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *Deed) GetYear() int32 {
@@ -1830,7 +2058,7 @@ type Legacy struct {
 
 func (x *Legacy) Reset() {
 	*x = Legacy{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[20]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1842,7 +2070,7 @@ func (x *Legacy) String() string {
 func (*Legacy) ProtoMessage() {}
 
 func (x *Legacy) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[20]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1855,7 +2083,7 @@ func (x *Legacy) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Legacy.ProtoReflect.Descriptor instead.
 func (*Legacy) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{20}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *Legacy) GetWealth() int32 {
@@ -1921,15 +2149,19 @@ type Year struct {
 	RealmId    string           `protobuf:"bytes,11,opt,name=realm_id,json=realmId,proto3" json:"realm_id,omitempty"`
 	Picture    *Picture         `protobuf:"bytes,12,opt,name=picture,proto3" json:"picture,omitempty"` // the scene of the year (that of the card when there is one)
 	// The living world the Afterlife watches (descendants and old enemies), only in years where it changed.
-	Living        []*Figure `protobuf:"bytes,13,rep,name=living,proto3" json:"living,omitempty"`
-	Money         *Money    `protobuf:"bytes,14,opt,name=money,proto3" json:"money,omitempty"` // Life only, at the same moment as stats
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Living          []*Figure        `protobuf:"bytes,13,rep,name=living,proto3" json:"living,omitempty"`
+	Money           *Money           `protobuf:"bytes,14,opt,name=money,proto3" json:"money,omitempty"`                                          // Life only, at the same moment as stats
+	AfterlifeMoney  int64            `protobuf:"varint,15,opt,name=afterlife_money,json=afterlifeMoney,proto3" json:"afterlife_money,omitempty"` // Afterlife only, in the current Cosmology's currency
+	AfterlifeIncome *AfterlifeIncome `protobuf:"bytes,16,opt,name=afterlife_income,json=afterlifeIncome,proto3" json:"afterlife_income,omitempty"`
+	// Use these while displaying this year. Gate and potion scenes use LifeView.afterlife_spending.
+	AfterlifeSpending []*AfterlifeSpendOption `protobuf:"bytes,17,rep,name=afterlife_spending,json=afterlifeSpending,proto3" json:"afterlife_spending,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *Year) Reset() {
 	*x = Year{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[21]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1941,7 +2173,7 @@ func (x *Year) String() string {
 func (*Year) ProtoMessage() {}
 
 func (x *Year) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[21]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1954,7 +2186,7 @@ func (x *Year) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Year.ProtoReflect.Descriptor instead.
 func (*Year) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{21}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *Year) GetYear() int32 {
@@ -2055,6 +2287,27 @@ func (x *Year) GetMoney() *Money {
 	return nil
 }
 
+func (x *Year) GetAfterlifeMoney() int64 {
+	if x != nil {
+		return x.AfterlifeMoney
+	}
+	return 0
+}
+
+func (x *Year) GetAfterlifeIncome() *AfterlifeIncome {
+	if x != nil {
+		return x.AfterlifeIncome
+	}
+	return nil
+}
+
+func (x *Year) GetAfterlifeSpending() []*AfterlifeSpendOption {
+	if x != nil {
+		return x.AfterlifeSpending
+	}
+	return nil
+}
+
 // The verdict of Judgment, shown as a qualitative scene (no numbers).
 type Judgment struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -2069,7 +2322,7 @@ type Judgment struct {
 
 func (x *Judgment) Reset() {
 	*x = Judgment{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[22]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2081,7 +2334,7 @@ func (x *Judgment) String() string {
 func (*Judgment) ProtoMessage() {}
 
 func (x *Judgment) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[22]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2094,7 +2347,7 @@ func (x *Judgment) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Judgment.ProtoReflect.Descriptor instead.
 func (*Judgment) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{22}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *Judgment) GetFaith() string {
@@ -2143,7 +2396,7 @@ type RealmStat struct {
 
 func (x *RealmStat) Reset() {
 	*x = RealmStat{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[23]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2155,7 +2408,7 @@ func (x *RealmStat) String() string {
 func (*RealmStat) ProtoMessage() {}
 
 func (x *RealmStat) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[23]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2168,7 +2421,7 @@ func (x *RealmStat) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RealmStat.ProtoReflect.Descriptor instead.
 func (*RealmStat) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{23}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *RealmStat) GetId() string {
@@ -2205,7 +2458,7 @@ type RealmView struct {
 
 func (x *RealmView) Reset() {
 	*x = RealmView{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[24]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2217,7 +2470,7 @@ func (x *RealmView) String() string {
 func (*RealmView) ProtoMessage() {}
 
 func (x *RealmView) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[24]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2230,7 +2483,7 @@ func (x *RealmView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RealmView.ProtoReflect.Descriptor instead.
 func (*RealmView) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{24}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *RealmView) GetId() string {
@@ -2272,7 +2525,7 @@ type GateOption struct {
 
 func (x *GateOption) Reset() {
 	*x = GateOption{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[25]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2284,7 +2537,7 @@ func (x *GateOption) String() string {
 func (*GateOption) ProtoMessage() {}
 
 func (x *GateOption) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[25]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2297,7 +2550,7 @@ func (x *GateOption) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GateOption.ProtoReflect.Descriptor instead.
 func (*GateOption) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{25}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *GateOption) GetId() string {
@@ -2332,7 +2585,7 @@ type GateView struct {
 
 func (x *GateView) Reset() {
 	*x = GateView{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[26]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2344,7 +2597,7 @@ func (x *GateView) String() string {
 func (*GateView) ProtoMessage() {}
 
 func (x *GateView) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[26]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2357,7 +2610,7 @@ func (x *GateView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GateView.ProtoReflect.Descriptor instead.
 func (*GateView) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{26}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *GateView) GetForced() bool {
@@ -2387,7 +2640,7 @@ type ImprintView struct {
 
 func (x *ImprintView) Reset() {
 	*x = ImprintView{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[27]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2399,7 +2652,7 @@ func (x *ImprintView) String() string {
 func (*ImprintView) ProtoMessage() {}
 
 func (x *ImprintView) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[27]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2412,7 +2665,7 @@ func (x *ImprintView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImprintView.ProtoReflect.Descriptor instead.
 func (*ImprintView) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{27}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *ImprintView) GetId() string {
@@ -2465,7 +2718,7 @@ type Identity struct {
 
 func (x *Identity) Reset() {
 	*x = Identity{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[28]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2477,7 +2730,7 @@ func (x *Identity) String() string {
 func (*Identity) ProtoMessage() {}
 
 func (x *Identity) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[28]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2490,7 +2743,7 @@ func (x *Identity) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Identity.ProtoReflect.Descriptor instead.
 func (*Identity) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{28}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *Identity) GetName() string {
@@ -2565,31 +2818,34 @@ type LifeView struct {
 	// Where the Soul is: "life" | "judgment" | "afterlife" | "gate" | "potion" | "imprint" | "dissolved" | "abiding". In
 	// "judgment", "gate", "potion" and "imprint" the clock stops on `pending`; answer it with Choose. In
 	// "afterlife" the years of Advance carry realm_stats and pursuits are the Realm's.
-	Stage           string           `protobuf:"bytes,22,opt,name=stage,proto3" json:"stage,omitempty"`
-	Pending         *Decision        `protobuf:"bytes,23,opt,name=pending,proto3" json:"pending,omitempty"`                                        // the scene to answer in the judgment, gate, potion and imprint stages
-	Judgment        *Judgment        `protobuf:"bytes,24,opt,name=judgment,proto3" json:"judgment,omitempty"`                                      // set from the end of the Life until the Soul leaves Judgment
-	Realm           *RealmView       `protobuf:"bytes,25,opt,name=realm,proto3" json:"realm,omitempty"`                                            // set in the afterlife and gate stages
-	Gate            *GateView        `protobuf:"bytes,26,opt,name=gate,proto3" json:"gate,omitempty"`                                              // set in the gate stage
-	Imprints        []*ImprintView   `protobuf:"bytes,27,rep,name=imprints,proto3" json:"imprints,omitempty"`                                      // the Imprints held (at most 3)
-	ArrivingImprint *ImprintView     `protobuf:"bytes,28,opt,name=arriving_imprint,json=arrivingImprint,proto3" json:"arriving_imprint,omitempty"` // the fourth Imprint, awaiting the drop-one choice
-	LivesLived      int32            `protobuf:"varint,29,opt,name=lives_lived,json=livesLived,proto3" json:"lives_lived,omitempty"`               // Lives started so far, the current one included
-	Memory          int32            `protobuf:"varint,30,opt,name=memory,proto3" json:"memory,omitempty"`                                         // the shared past-life memory the Soul carries
-	Role            *RoleView        `protobuf:"bytes,31,opt,name=role,proto3" json:"role,omitempty"`                                              // the Afterlife Role held, set in the afterlife and gate stages when there is one
-	Quests          []*QuestLogEntry `protobuf:"bytes,32,rep,name=quests,proto3" json:"quests,omitempty"`                                          // the quest log of the Afterlife
-	Living          []*Figure        `protobuf:"bytes,33,rep,name=living,proto3" json:"living,omitempty"`                                          // the descendants and old enemies of the dead Life, in the Afterlife
-	Starving        bool             `protobuf:"varint,34,opt,name=starving,proto3" json:"starving,omitempty"`                                     // no living descendant remembers the Soul and its Veneration is gone
-	Heirs           int32            `protobuf:"varint,35,opt,name=heirs,proto3" json:"heirs,omitempty"`                                           // living descendants
-	Kalpa           int32            `protobuf:"varint,36,opt,name=kalpa,proto3" json:"kalpa,omitempty"`                                           // the Kalpa the Soul lives in (1 = the first)
-	Scenarios       []string         `protobuf:"bytes,37,rep,name=scenarios,proto3" json:"scenarios,omitempty"`                                    // names of the World Line scenarios the Life lived through so far
-	Identity        *Identity        `protobuf:"bytes,38,opt,name=identity,proto3" json:"identity,omitempty"`
-	Money           *Money           `protobuf:"bytes,39,opt,name=money,proto3" json:"money,omitempty"` // most recent economic snapshot of the Life
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	Stage             string                  `protobuf:"bytes,22,opt,name=stage,proto3" json:"stage,omitempty"`
+	Pending           *Decision               `protobuf:"bytes,23,opt,name=pending,proto3" json:"pending,omitempty"`                                        // the scene to answer in the judgment, gate, potion and imprint stages
+	Judgment          *Judgment               `protobuf:"bytes,24,opt,name=judgment,proto3" json:"judgment,omitempty"`                                      // set from the end of the Life until the Soul leaves Judgment
+	Realm             *RealmView              `protobuf:"bytes,25,opt,name=realm,proto3" json:"realm,omitempty"`                                            // set in the afterlife and gate stages
+	Gate              *GateView               `protobuf:"bytes,26,opt,name=gate,proto3" json:"gate,omitempty"`                                              // set in the gate stage
+	Imprints          []*ImprintView          `protobuf:"bytes,27,rep,name=imprints,proto3" json:"imprints,omitempty"`                                      // the Imprints held (at most 3)
+	ArrivingImprint   *ImprintView            `protobuf:"bytes,28,opt,name=arriving_imprint,json=arrivingImprint,proto3" json:"arriving_imprint,omitempty"` // the fourth Imprint, awaiting the drop-one choice
+	LivesLived        int32                   `protobuf:"varint,29,opt,name=lives_lived,json=livesLived,proto3" json:"lives_lived,omitempty"`               // Lives started so far, the current one included
+	Memory            int32                   `protobuf:"varint,30,opt,name=memory,proto3" json:"memory,omitempty"`                                         // the shared past-life memory the Soul carries
+	Role              *RoleView               `protobuf:"bytes,31,opt,name=role,proto3" json:"role,omitempty"`                                              // the Afterlife Role held, set in the afterlife and gate stages when there is one
+	Quests            []*QuestLogEntry        `protobuf:"bytes,32,rep,name=quests,proto3" json:"quests,omitempty"`                                          // the quest log of the Afterlife
+	Living            []*Figure               `protobuf:"bytes,33,rep,name=living,proto3" json:"living,omitempty"`                                          // the descendants and old enemies of the dead Life, in the Afterlife
+	Starving          bool                    `protobuf:"varint,34,opt,name=starving,proto3" json:"starving,omitempty"`                                     // no living descendant remembers the Soul and its Veneration is gone
+	Heirs             int32                   `protobuf:"varint,35,opt,name=heirs,proto3" json:"heirs,omitempty"`                                           // living descendants
+	Kalpa             int32                   `protobuf:"varint,36,opt,name=kalpa,proto3" json:"kalpa,omitempty"`                                           // the Kalpa the Soul lives in (1 = the first)
+	Scenarios         []string                `protobuf:"bytes,37,rep,name=scenarios,proto3" json:"scenarios,omitempty"`                                    // names of the World Line scenarios the Life lived through so far
+	Identity          *Identity               `protobuf:"bytes,38,opt,name=identity,proto3" json:"identity,omitempty"`
+	Money             *Money                  `protobuf:"bytes,39,opt,name=money,proto3" json:"money,omitempty"`                                         // most recent economic snapshot of the Life
+	AfterlifeMoney    *AfterlifeMoney         `protobuf:"bytes,40,opt,name=afterlife_money,json=afterlifeMoney,proto3" json:"afterlife_money,omitempty"` // absent outside a funded Afterlife
+	AfterlifeSpending []*AfterlifeSpendOption `protobuf:"bytes,41,rep,name=afterlife_spending,json=afterlifeSpending,proto3" json:"afterlife_spending,omitempty"`
+	AfterlifeDeeds    []*Deed                 `protobuf:"bytes,42,rep,name=afterlife_deeds,json=afterlifeDeeds,proto3" json:"afterlife_deeds,omitempty"` // active Afterlife, or the one just completed at rebirth
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
 }
 
 func (x *LifeView) Reset() {
 	*x = LifeView{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[29]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2601,7 +2857,7 @@ func (x *LifeView) String() string {
 func (*LifeView) ProtoMessage() {}
 
 func (x *LifeView) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[29]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2614,7 +2870,7 @@ func (x *LifeView) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use LifeView.ProtoReflect.Descriptor instead.
 func (*LifeView) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{29}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *LifeView) GetLifeId() string {
@@ -2890,6 +3146,27 @@ func (x *LifeView) GetMoney() *Money {
 	return nil
 }
 
+func (x *LifeView) GetAfterlifeMoney() *AfterlifeMoney {
+	if x != nil {
+		return x.AfterlifeMoney
+	}
+	return nil
+}
+
+func (x *LifeView) GetAfterlifeSpending() []*AfterlifeSpendOption {
+	if x != nil {
+		return x.AfterlifeSpending
+	}
+	return nil
+}
+
+func (x *LifeView) GetAfterlifeDeeds() []*Deed {
+	if x != nil {
+		return x.AfterlifeDeeds
+	}
+	return nil
+}
+
 type CreateGuestSoulRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// A token the device generated and keeps; the same token always reaches the same account. Empty = the server
@@ -2901,7 +3178,7 @@ type CreateGuestSoulRequest struct {
 
 func (x *CreateGuestSoulRequest) Reset() {
 	*x = CreateGuestSoulRequest{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[30]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2913,7 +3190,7 @@ func (x *CreateGuestSoulRequest) String() string {
 func (*CreateGuestSoulRequest) ProtoMessage() {}
 
 func (x *CreateGuestSoulRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[30]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2926,7 +3203,7 @@ func (x *CreateGuestSoulRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGuestSoulRequest.ProtoReflect.Descriptor instead.
 func (*CreateGuestSoulRequest) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{30}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *CreateGuestSoulRequest) GetDeviceToken() string {
@@ -2946,7 +3223,7 @@ type CreateGuestSoulResponse struct {
 
 func (x *CreateGuestSoulResponse) Reset() {
 	*x = CreateGuestSoulResponse{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[31]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2958,7 +3235,7 @@ func (x *CreateGuestSoulResponse) String() string {
 func (*CreateGuestSoulResponse) ProtoMessage() {}
 
 func (x *CreateGuestSoulResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[31]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2971,7 +3248,7 @@ func (x *CreateGuestSoulResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGuestSoulResponse.ProtoReflect.Descriptor instead.
 func (*CreateGuestSoulResponse) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{31}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *CreateGuestSoulResponse) GetSoulId() string {
@@ -3002,7 +3279,7 @@ type StartLifeRequest struct {
 
 func (x *StartLifeRequest) Reset() {
 	*x = StartLifeRequest{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[32]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3014,7 +3291,7 @@ func (x *StartLifeRequest) String() string {
 func (*StartLifeRequest) ProtoMessage() {}
 
 func (x *StartLifeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[32]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3027,7 +3304,7 @@ func (x *StartLifeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartLifeRequest.ProtoReflect.Descriptor instead.
 func (*StartLifeRequest) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{32}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *StartLifeRequest) GetBirthYear() int32 {
@@ -3060,7 +3337,7 @@ type StartLifeResponse struct {
 
 func (x *StartLifeResponse) Reset() {
 	*x = StartLifeResponse{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[33]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3072,7 +3349,7 @@ func (x *StartLifeResponse) String() string {
 func (*StartLifeResponse) ProtoMessage() {}
 
 func (x *StartLifeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[33]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3085,7 +3362,7 @@ func (x *StartLifeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartLifeResponse.ProtoReflect.Descriptor instead.
 func (*StartLifeResponse) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{33}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *StartLifeResponse) GetLife() *LifeView {
@@ -3104,7 +3381,7 @@ type GetLifeRequest struct {
 
 func (x *GetLifeRequest) Reset() {
 	*x = GetLifeRequest{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[34]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3116,7 +3393,7 @@ func (x *GetLifeRequest) String() string {
 func (*GetLifeRequest) ProtoMessage() {}
 
 func (x *GetLifeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[34]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3129,7 +3406,7 @@ func (x *GetLifeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLifeRequest.ProtoReflect.Descriptor instead.
 func (*GetLifeRequest) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{34}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *GetLifeRequest) GetLifeId() string {
@@ -3148,7 +3425,7 @@ type GetLifeResponse struct {
 
 func (x *GetLifeResponse) Reset() {
 	*x = GetLifeResponse{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[35]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3160,7 +3437,7 @@ func (x *GetLifeResponse) String() string {
 func (*GetLifeResponse) ProtoMessage() {}
 
 func (x *GetLifeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[35]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3173,7 +3450,7 @@ func (x *GetLifeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetLifeResponse.ProtoReflect.Descriptor instead.
 func (*GetLifeResponse) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{35}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *GetLifeResponse) GetLife() *LifeView {
@@ -3192,7 +3469,7 @@ type AdvanceRequest struct {
 
 func (x *AdvanceRequest) Reset() {
 	*x = AdvanceRequest{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[36]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3204,7 +3481,7 @@ func (x *AdvanceRequest) String() string {
 func (*AdvanceRequest) ProtoMessage() {}
 
 func (x *AdvanceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[36]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3217,7 +3494,7 @@ func (x *AdvanceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdvanceRequest.ProtoReflect.Descriptor instead.
 func (*AdvanceRequest) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{36}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *AdvanceRequest) GetLifeId() string {
@@ -3237,7 +3514,7 @@ type AdvanceResponse struct {
 
 func (x *AdvanceResponse) Reset() {
 	*x = AdvanceResponse{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[37]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3249,7 +3526,7 @@ func (x *AdvanceResponse) String() string {
 func (*AdvanceResponse) ProtoMessage() {}
 
 func (x *AdvanceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[37]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3262,7 +3539,7 @@ func (x *AdvanceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AdvanceResponse.ProtoReflect.Descriptor instead.
 func (*AdvanceResponse) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{37}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *AdvanceResponse) GetYears() []*Year {
@@ -3290,7 +3567,7 @@ type ChooseRequest struct {
 
 func (x *ChooseRequest) Reset() {
 	*x = ChooseRequest{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[38]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3302,7 +3579,7 @@ func (x *ChooseRequest) String() string {
 func (*ChooseRequest) ProtoMessage() {}
 
 func (x *ChooseRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[38]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3315,7 +3592,7 @@ func (x *ChooseRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChooseRequest.ProtoReflect.Descriptor instead.
 func (*ChooseRequest) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{38}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *ChooseRequest) GetLifeId() string {
@@ -3349,7 +3626,7 @@ type ChooseResponse struct {
 
 func (x *ChooseResponse) Reset() {
 	*x = ChooseResponse{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[39]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3361,7 +3638,7 @@ func (x *ChooseResponse) String() string {
 func (*ChooseResponse) ProtoMessage() {}
 
 func (x *ChooseResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[39]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3374,7 +3651,7 @@ func (x *ChooseResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChooseResponse.ProtoReflect.Descriptor instead.
 func (*ChooseResponse) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{39}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *ChooseResponse) GetOutcome() []*Entry {
@@ -3404,7 +3681,7 @@ type SetPursuitRequest struct {
 
 func (x *SetPursuitRequest) Reset() {
 	*x = SetPursuitRequest{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[40]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3416,7 +3693,7 @@ func (x *SetPursuitRequest) String() string {
 func (*SetPursuitRequest) ProtoMessage() {}
 
 func (x *SetPursuitRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[40]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3429,7 +3706,7 @@ func (x *SetPursuitRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPursuitRequest.ProtoReflect.Descriptor instead.
 func (*SetPursuitRequest) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{40}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *SetPursuitRequest) GetLifeId() string {
@@ -3477,7 +3754,7 @@ type SetPursuitResponse struct {
 
 func (x *SetPursuitResponse) Reset() {
 	*x = SetPursuitResponse{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[41]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3489,7 +3766,7 @@ func (x *SetPursuitResponse) String() string {
 func (*SetPursuitResponse) ProtoMessage() {}
 
 func (x *SetPursuitResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[41]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3502,7 +3779,7 @@ func (x *SetPursuitResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetPursuitResponse.ProtoReflect.Descriptor instead.
 func (*SetPursuitResponse) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{41}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *SetPursuitResponse) GetYears() []*Year {
@@ -3535,7 +3812,7 @@ type SoulSummary struct {
 
 func (x *SoulSummary) Reset() {
 	*x = SoulSummary{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[42]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3547,7 +3824,7 @@ func (x *SoulSummary) String() string {
 func (*SoulSummary) ProtoMessage() {}
 
 func (x *SoulSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[42]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3560,7 +3837,7 @@ func (x *SoulSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SoulSummary.ProtoReflect.Descriptor instead.
 func (*SoulSummary) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{42}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *SoulSummary) GetLifeId() string {
@@ -3620,7 +3897,7 @@ type ListSoulsRequest struct {
 
 func (x *ListSoulsRequest) Reset() {
 	*x = ListSoulsRequest{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[43]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3632,7 +3909,7 @@ func (x *ListSoulsRequest) String() string {
 func (*ListSoulsRequest) ProtoMessage() {}
 
 func (x *ListSoulsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[43]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3645,7 +3922,7 @@ func (x *ListSoulsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSoulsRequest.ProtoReflect.Descriptor instead.
 func (*ListSoulsRequest) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{43}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{46}
 }
 
 type ListSoulsResponse struct {
@@ -3657,7 +3934,7 @@ type ListSoulsResponse struct {
 
 func (x *ListSoulsResponse) Reset() {
 	*x = ListSoulsResponse{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[44]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3669,7 +3946,7 @@ func (x *ListSoulsResponse) String() string {
 func (*ListSoulsResponse) ProtoMessage() {}
 
 func (x *ListSoulsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[44]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3682,7 +3959,7 @@ func (x *ListSoulsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListSoulsResponse.ProtoReflect.Descriptor instead.
 func (*ListSoulsResponse) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{44}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ListSoulsResponse) GetSouls() []*SoulSummary {
@@ -3694,28 +3971,29 @@ func (x *ListSoulsResponse) GetSouls() []*SoulSummary {
 
 // One Life of a closed Soul in the Chronicle.
 type ChronicleLife struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	No            int32                  `protobuf:"varint,1,opt,name=no,proto3" json:"no,omitempty"`
-	BirthYear     int32                  `protobuf:"varint,2,opt,name=birth_year,json=birthYear,proto3" json:"birth_year,omitempty"`
-	TerritoryName string                 `protobuf:"bytes,3,opt,name=territory_name,json=territoryName,proto3" json:"territory_name,omitempty"`
-	Faith         string                 `protobuf:"bytes,4,opt,name=faith,proto3" json:"faith,omitempty"`
-	Age           int32                  `protobuf:"varint,5,opt,name=age,proto3" json:"age,omitempty"`
-	Legacy        *Legacy                `protobuf:"bytes,6,opt,name=legacy,proto3" json:"legacy,omitempty"`
-	RealmName     string                 `protobuf:"bytes,7,opt,name=realm_name,json=realmName,proto3" json:"realm_name,omitempty"`    // the Realm Judgment chose (empty after Dissolution)
-	RealmNames    []string               `protobuf:"bytes,8,rep,name=realm_names,json=realmNames,proto3" json:"realm_names,omitempty"` // every Realm of its Afterlife, in order
-	RoleName      string                 `protobuf:"bytes,9,opt,name=role_name,json=roleName,proto3" json:"role_name,omitempty"`
-	RankName      string                 `protobuf:"bytes,10,opt,name=rank_name,json=rankName,proto3" json:"rank_name,omitempty"`
-	Ending        string                 `protobuf:"bytes,11,opt,name=ending,proto3" json:"ending,omitempty"`       // reborn | dissolved | abiding | kalpa
-	Kalpa         int32                  `protobuf:"varint,12,opt,name=kalpa,proto3" json:"kalpa,omitempty"`        // the Kalpa the Life was lived in
-	Scenarios     []string               `protobuf:"bytes,13,rep,name=scenarios,proto3" json:"scenarios,omitempty"` // names of the World Line scenarios the Life lived through
-	Identity      *Identity              `protobuf:"bytes,14,opt,name=identity,proto3" json:"identity,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	No             int32                  `protobuf:"varint,1,opt,name=no,proto3" json:"no,omitempty"`
+	BirthYear      int32                  `protobuf:"varint,2,opt,name=birth_year,json=birthYear,proto3" json:"birth_year,omitempty"`
+	TerritoryName  string                 `protobuf:"bytes,3,opt,name=territory_name,json=territoryName,proto3" json:"territory_name,omitempty"`
+	Faith          string                 `protobuf:"bytes,4,opt,name=faith,proto3" json:"faith,omitempty"`
+	Age            int32                  `protobuf:"varint,5,opt,name=age,proto3" json:"age,omitempty"`
+	Legacy         *Legacy                `protobuf:"bytes,6,opt,name=legacy,proto3" json:"legacy,omitempty"`
+	RealmName      string                 `protobuf:"bytes,7,opt,name=realm_name,json=realmName,proto3" json:"realm_name,omitempty"`    // the Realm Judgment chose (empty after Dissolution)
+	RealmNames     []string               `protobuf:"bytes,8,rep,name=realm_names,json=realmNames,proto3" json:"realm_names,omitempty"` // every Realm of its Afterlife, in order
+	RoleName       string                 `protobuf:"bytes,9,opt,name=role_name,json=roleName,proto3" json:"role_name,omitempty"`
+	RankName       string                 `protobuf:"bytes,10,opt,name=rank_name,json=rankName,proto3" json:"rank_name,omitempty"`
+	Ending         string                 `protobuf:"bytes,11,opt,name=ending,proto3" json:"ending,omitempty"`       // reborn | dissolved | abiding | kalpa
+	Kalpa          int32                  `protobuf:"varint,12,opt,name=kalpa,proto3" json:"kalpa,omitempty"`        // the Kalpa the Life was lived in
+	Scenarios      []string               `protobuf:"bytes,13,rep,name=scenarios,proto3" json:"scenarios,omitempty"` // names of the World Line scenarios the Life lived through
+	Identity       *Identity              `protobuf:"bytes,14,opt,name=identity,proto3" json:"identity,omitempty"`
+	AfterlifeDeeds []*Deed                `protobuf:"bytes,15,rep,name=afterlife_deeds,json=afterlifeDeeds,proto3" json:"afterlife_deeds,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ChronicleLife) Reset() {
 	*x = ChronicleLife{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[45]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3727,7 +4005,7 @@ func (x *ChronicleLife) String() string {
 func (*ChronicleLife) ProtoMessage() {}
 
 func (x *ChronicleLife) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[45]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3740,7 +4018,7 @@ func (x *ChronicleLife) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChronicleLife.ProtoReflect.Descriptor instead.
 func (*ChronicleLife) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{45}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ChronicleLife) GetNo() int32 {
@@ -3841,6 +4119,13 @@ func (x *ChronicleLife) GetIdentity() *Identity {
 	return nil
 }
 
+func (x *ChronicleLife) GetAfterlifeDeeds() []*Deed {
+	if x != nil {
+		return x.AfterlifeDeeds
+	}
+	return nil
+}
+
 type ChronicleSoul struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	LifeId        string                 `protobuf:"bytes,1,opt,name=life_id,json=lifeId,proto3" json:"life_id,omitempty"`
@@ -3854,7 +4139,7 @@ type ChronicleSoul struct {
 
 func (x *ChronicleSoul) Reset() {
 	*x = ChronicleSoul{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[46]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3866,7 +4151,7 @@ func (x *ChronicleSoul) String() string {
 func (*ChronicleSoul) ProtoMessage() {}
 
 func (x *ChronicleSoul) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[46]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3879,7 +4164,7 @@ func (x *ChronicleSoul) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChronicleSoul.ProtoReflect.Descriptor instead.
 func (*ChronicleSoul) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{46}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ChronicleSoul) GetLifeId() string {
@@ -3925,7 +4210,7 @@ type GetChronicleRequest struct {
 
 func (x *GetChronicleRequest) Reset() {
 	*x = GetChronicleRequest{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[47]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3937,7 +4222,7 @@ func (x *GetChronicleRequest) String() string {
 func (*GetChronicleRequest) ProtoMessage() {}
 
 func (x *GetChronicleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[47]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3950,7 +4235,7 @@ func (x *GetChronicleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetChronicleRequest.ProtoReflect.Descriptor instead.
 func (*GetChronicleRequest) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{47}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{50}
 }
 
 type GetChronicleResponse struct {
@@ -3962,7 +4247,7 @@ type GetChronicleResponse struct {
 
 func (x *GetChronicleResponse) Reset() {
 	*x = GetChronicleResponse{}
-	mi := &file_cestlavie_v1_life_proto_msgTypes[48]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3974,7 +4259,7 @@ func (x *GetChronicleResponse) String() string {
 func (*GetChronicleResponse) ProtoMessage() {}
 
 func (x *GetChronicleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cestlavie_v1_life_proto_msgTypes[48]
+	mi := &file_cestlavie_v1_life_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3987,7 +4272,7 @@ func (x *GetChronicleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetChronicleResponse.ProtoReflect.Descriptor instead.
 func (*GetChronicleResponse) Descriptor() ([]byte, []int) {
-	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{48}
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{51}
 }
 
 func (x *GetChronicleResponse) GetSouls() []*ChronicleSoul {
@@ -4018,7 +4303,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	" \x01(\x05R\bdevotion\"2\n" +
 	"\x06Effect\x12\x12\n" +
 	"\x04stat\x18\x01 \x01(\tR\x04stat\x12\x14\n" +
-	"\x05delta\x18\x02 \x01(\x05R\x05delta\"\x83\x02\n" +
+	"\x05delta\x18\x02 \x01(\x05R\x05delta\"\xb9\x02\n" +
 	"\x05Entry\x12\x19\n" +
 	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
@@ -4028,7 +4313,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\fmoney_change\x18\x06 \x01(\x01R\vmoneyChange\x12@\n" +
 	"\n" +
 	"conversion\x18\a \x01(\v2 .cestlavie.v1.CurrencyConversionR\n" +
-	"conversion\"\xd1\x02\n" +
+	"conversion\x124\n" +
+	"\x16afterlife_money_change\x18\b \x01(\x03R\x14afterlifeMoneyChange\"\xd1\x02\n" +
 	"\x12CurrencyConversion\x12\x12\n" +
 	"\x04from\x18\x01 \x01(\tR\x04from\x12\x0e\n" +
 	"\x02to\x18\x02 \x01(\tR\x02to\x12\x12\n" +
@@ -4050,7 +4336,27 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x10CurrencyRateBand\x12\x18\n" +
 	"\x05up_to\x18\x01 \x01(\x01H\x00R\x04upTo\x88\x01\x01\x12\x12\n" +
 	"\x04rate\x18\x02 \x01(\x01R\x04rateB\b\n" +
-	"\x06_up_to\";\n" +
+	"\x06_up_to\"\x9d\x01\n" +
+	"\x0eAfterlifeMoney\x12\x1f\n" +
+	"\vcurrency_id\x18\x01 \x01(\tR\n" +
+	"currencyId\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x16\n" +
+	"\x06issuer\x18\x03 \x01(\tR\x06issuer\x12$\n" +
+	"\rdenominations\x18\x04 \x03(\x03R\rdenominations\x12\x18\n" +
+	"\abalance\x18\x05 \x01(\x03R\abalance\"]\n" +
+	"\x0fAfterlifeIncome\x12\x1c\n" +
+	"\tofferings\x18\x01 \x01(\x03R\tofferings\x12\x12\n" +
+	"\x04role\x18\x02 \x01(\x03R\x04role\x12\x18\n" +
+	"\apursuit\x18\x03 \x01(\x03R\apursuit\"\xa3\x01\n" +
+	"\x14AfterlifeSpendOption\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
+	"\tchoice_id\x18\x02 \x01(\tR\bchoiceId\x12\x14\n" +
+	"\x05title\x18\x03 \x01(\tR\x05title\x12\x12\n" +
+	"\x04kind\x18\x04 \x01(\tR\x04kind\x12\x14\n" +
+	"\x05price\x18\x05 \x01(\x03R\x05price\x12\x1e\n" +
+	"\n" +
+	"affordable\x18\x06 \x01(\bR\n" +
+	"affordable\";\n" +
 	"\vMoneyAmount\x12\x12\n" +
 	"\x04real\x18\x01 \x01(\x01R\x04real\x12\x18\n" +
 	"\anominal\x18\x02 \x01(\x01R\anominal\"\xfc\x02\n" +
@@ -4174,7 +4480,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\tlongevity\x18\x03 \x01(\x05R\tlongevity\x12\x1c\n" +
 	"\thappiness\x18\x04 \x01(\x05R\thappiness\x12\x18\n" +
 	"\alineage\x18\x05 \x01(\x05R\alineage\x12'\n" +
-	"\x0fhistorical_mark\x18\x06 \x01(\x05R\x0ehistoricalMark\"\xbf\x05\n" +
+	"\x0fhistorical_mark\x18\x06 \x01(\x05R\x0ehistoricalMark\"\x85\a\n" +
 	"\x04Year\x12\x12\n" +
 	"\x04year\x18\x01 \x01(\x05R\x04year\x12\x10\n" +
 	"\x03age\x18\x02 \x01(\x05R\x03age\x12-\n" +
@@ -4191,7 +4497,10 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\brealm_id\x18\v \x01(\tR\arealmId\x12/\n" +
 	"\apicture\x18\f \x01(\v2\x15.cestlavie.v1.PictureR\apicture\x12,\n" +
 	"\x06living\x18\r \x03(\v2\x14.cestlavie.v1.FigureR\x06living\x12)\n" +
-	"\x05money\x18\x0e \x01(\v2\x13.cestlavie.v1.MoneyR\x05money\x1a9\n" +
+	"\x05money\x18\x0e \x01(\v2\x13.cestlavie.v1.MoneyR\x05money\x12'\n" +
+	"\x0fafterlife_money\x18\x0f \x01(\x03R\x0eafterlifeMoney\x12H\n" +
+	"\x10afterlife_income\x18\x10 \x01(\v2\x1d.cestlavie.v1.AfterlifeIncomeR\x0fafterlifeIncome\x12Q\n" +
+	"\x12afterlife_spending\x18\x11 \x03(\v2\".cestlavie.v1.AfterlifeSpendOptionR\x11afterlifeSpending\x1a9\n" +
 	"\vSkillsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\x1a=\n" +
@@ -4235,7 +4544,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x05gifts\x18\x04 \x03(\tR\x05gifts\x12\x1f\n" +
 	"\vnative_name\x18\x05 \x01(\tR\n" +
 	"nativeName\x12\x16\n" +
-	"\x06pinyin\x18\x06 \x01(\tR\x06pinyin\"\xb1\f\n" +
+	"\x06pinyin\x18\x06 \x01(\tR\x06pinyin\"\x88\x0e\n" +
 	"\bLifeView\x12\x17\n" +
 	"\alife_id\x18\x01 \x01(\tR\x06lifeId\x12\x1d\n" +
 	"\n" +
@@ -4280,7 +4589,10 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x05kalpa\x18$ \x01(\x05R\x05kalpa\x12\x1c\n" +
 	"\tscenarios\x18% \x03(\tR\tscenarios\x122\n" +
 	"\bidentity\x18& \x01(\v2\x16.cestlavie.v1.IdentityR\bidentity\x12)\n" +
-	"\x05money\x18' \x01(\v2\x13.cestlavie.v1.MoneyR\x05money\x1a9\n" +
+	"\x05money\x18' \x01(\v2\x13.cestlavie.v1.MoneyR\x05money\x12E\n" +
+	"\x0fafterlife_money\x18( \x01(\v2\x1c.cestlavie.v1.AfterlifeMoneyR\x0eafterlifeMoney\x12Q\n" +
+	"\x12afterlife_spending\x18) \x03(\v2\".cestlavie.v1.AfterlifeSpendOptionR\x11afterlifeSpending\x12;\n" +
+	"\x0fafterlife_deeds\x18* \x03(\v2\x12.cestlavie.v1.DeedR\x0eafterlifeDeeds\x1a9\n" +
 	"\vSkillsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\";\n" +
@@ -4336,7 +4648,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"updated_at\x18\a \x01(\tR\tupdatedAt\"\x12\n" +
 	"\x10ListSoulsRequest\"D\n" +
 	"\x11ListSoulsResponse\x12/\n" +
-	"\x05souls\x18\x01 \x03(\v2\x19.cestlavie.v1.SoulSummaryR\x05souls\"\xb5\x03\n" +
+	"\x05souls\x18\x01 \x03(\v2\x19.cestlavie.v1.SoulSummaryR\x05souls\"\xf2\x03\n" +
 	"\rChronicleLife\x12\x0e\n" +
 	"\x02no\x18\x01 \x01(\x05R\x02no\x12\x1d\n" +
 	"\n" +
@@ -4355,7 +4667,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x06ending\x18\v \x01(\tR\x06ending\x12\x14\n" +
 	"\x05kalpa\x18\f \x01(\x05R\x05kalpa\x12\x1c\n" +
 	"\tscenarios\x18\r \x03(\tR\tscenarios\x122\n" +
-	"\bidentity\x18\x0e \x01(\v2\x16.cestlavie.v1.IdentityR\bidentity\"\xa6\x01\n" +
+	"\bidentity\x18\x0e \x01(\v2\x16.cestlavie.v1.IdentityR\bidentity\x12;\n" +
+	"\x0fafterlife_deeds\x18\x0f \x03(\v2\x12.cestlavie.v1.DeedR\x0eafterlifeDeeds\"\xa6\x01\n" +
 	"\rChronicleSoul\x12\x17\n" +
 	"\alife_id\x18\x01 \x01(\tR\x06lifeId\x12\x16\n" +
 	"\x06status\x18\x02 \x01(\tR\x06status\x12\x1b\n" +
@@ -4396,7 +4709,7 @@ func file_cestlavie_v1_life_proto_rawDescGZIP() []byte {
 }
 
 var file_cestlavie_v1_life_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_cestlavie_v1_life_proto_msgTypes = make([]protoimpl.MessageInfo, 52)
+var file_cestlavie_v1_life_proto_msgTypes = make([]protoimpl.MessageInfo, 55)
 var file_cestlavie_v1_life_proto_goTypes = []any{
 	(LifeStatus)(0),                 // 0: cestlavie.v1.LifeStatus
 	(*Stats)(nil),                   // 1: cestlavie.v1.Stats
@@ -4405,52 +4718,55 @@ var file_cestlavie_v1_life_proto_goTypes = []any{
 	(*CurrencyConversion)(nil),      // 4: cestlavie.v1.CurrencyConversion
 	(*NominalConversion)(nil),       // 5: cestlavie.v1.NominalConversion
 	(*CurrencyRateBand)(nil),        // 6: cestlavie.v1.CurrencyRateBand
-	(*MoneyAmount)(nil),             // 7: cestlavie.v1.MoneyAmount
-	(*Budget)(nil),                  // 8: cestlavie.v1.Budget
-	(*Money)(nil),                   // 9: cestlavie.v1.Money
-	(*ChoiceOption)(nil),            // 10: cestlavie.v1.ChoiceOption
-	(*Decision)(nil),                // 11: cestlavie.v1.Decision
-	(*Picture)(nil),                 // 12: cestlavie.v1.Picture
-	(*ScenePerson)(nil),             // 13: cestlavie.v1.ScenePerson
-	(*PictureSoul)(nil),             // 14: cestlavie.v1.PictureSoul
-	(*MortalView)(nil),              // 15: cestlavie.v1.MortalView
-	(*RoleView)(nil),                // 16: cestlavie.v1.RoleView
-	(*QuestLogEntry)(nil),           // 17: cestlavie.v1.QuestLogEntry
-	(*Figure)(nil),                  // 18: cestlavie.v1.Figure
-	(*PursuitInfo)(nil),             // 19: cestlavie.v1.PursuitInfo
-	(*Deed)(nil),                    // 20: cestlavie.v1.Deed
-	(*Legacy)(nil),                  // 21: cestlavie.v1.Legacy
-	(*Year)(nil),                    // 22: cestlavie.v1.Year
-	(*Judgment)(nil),                // 23: cestlavie.v1.Judgment
-	(*RealmStat)(nil),               // 24: cestlavie.v1.RealmStat
-	(*RealmView)(nil),               // 25: cestlavie.v1.RealmView
-	(*GateOption)(nil),              // 26: cestlavie.v1.GateOption
-	(*GateView)(nil),                // 27: cestlavie.v1.GateView
-	(*ImprintView)(nil),             // 28: cestlavie.v1.ImprintView
-	(*Identity)(nil),                // 29: cestlavie.v1.Identity
-	(*LifeView)(nil),                // 30: cestlavie.v1.LifeView
-	(*CreateGuestSoulRequest)(nil),  // 31: cestlavie.v1.CreateGuestSoulRequest
-	(*CreateGuestSoulResponse)(nil), // 32: cestlavie.v1.CreateGuestSoulResponse
-	(*StartLifeRequest)(nil),        // 33: cestlavie.v1.StartLifeRequest
-	(*StartLifeResponse)(nil),       // 34: cestlavie.v1.StartLifeResponse
-	(*GetLifeRequest)(nil),          // 35: cestlavie.v1.GetLifeRequest
-	(*GetLifeResponse)(nil),         // 36: cestlavie.v1.GetLifeResponse
-	(*AdvanceRequest)(nil),          // 37: cestlavie.v1.AdvanceRequest
-	(*AdvanceResponse)(nil),         // 38: cestlavie.v1.AdvanceResponse
-	(*ChooseRequest)(nil),           // 39: cestlavie.v1.ChooseRequest
-	(*ChooseResponse)(nil),          // 40: cestlavie.v1.ChooseResponse
-	(*SetPursuitRequest)(nil),       // 41: cestlavie.v1.SetPursuitRequest
-	(*SetPursuitResponse)(nil),      // 42: cestlavie.v1.SetPursuitResponse
-	(*SoulSummary)(nil),             // 43: cestlavie.v1.SoulSummary
-	(*ListSoulsRequest)(nil),        // 44: cestlavie.v1.ListSoulsRequest
-	(*ListSoulsResponse)(nil),       // 45: cestlavie.v1.ListSoulsResponse
-	(*ChronicleLife)(nil),           // 46: cestlavie.v1.ChronicleLife
-	(*ChronicleSoul)(nil),           // 47: cestlavie.v1.ChronicleSoul
-	(*GetChronicleRequest)(nil),     // 48: cestlavie.v1.GetChronicleRequest
-	(*GetChronicleResponse)(nil),    // 49: cestlavie.v1.GetChronicleResponse
-	nil,                             // 50: cestlavie.v1.Year.SkillsEntry
-	nil,                             // 51: cestlavie.v1.Year.RealmStatsEntry
-	nil,                             // 52: cestlavie.v1.LifeView.SkillsEntry
+	(*AfterlifeMoney)(nil),          // 7: cestlavie.v1.AfterlifeMoney
+	(*AfterlifeIncome)(nil),         // 8: cestlavie.v1.AfterlifeIncome
+	(*AfterlifeSpendOption)(nil),    // 9: cestlavie.v1.AfterlifeSpendOption
+	(*MoneyAmount)(nil),             // 10: cestlavie.v1.MoneyAmount
+	(*Budget)(nil),                  // 11: cestlavie.v1.Budget
+	(*Money)(nil),                   // 12: cestlavie.v1.Money
+	(*ChoiceOption)(nil),            // 13: cestlavie.v1.ChoiceOption
+	(*Decision)(nil),                // 14: cestlavie.v1.Decision
+	(*Picture)(nil),                 // 15: cestlavie.v1.Picture
+	(*ScenePerson)(nil),             // 16: cestlavie.v1.ScenePerson
+	(*PictureSoul)(nil),             // 17: cestlavie.v1.PictureSoul
+	(*MortalView)(nil),              // 18: cestlavie.v1.MortalView
+	(*RoleView)(nil),                // 19: cestlavie.v1.RoleView
+	(*QuestLogEntry)(nil),           // 20: cestlavie.v1.QuestLogEntry
+	(*Figure)(nil),                  // 21: cestlavie.v1.Figure
+	(*PursuitInfo)(nil),             // 22: cestlavie.v1.PursuitInfo
+	(*Deed)(nil),                    // 23: cestlavie.v1.Deed
+	(*Legacy)(nil),                  // 24: cestlavie.v1.Legacy
+	(*Year)(nil),                    // 25: cestlavie.v1.Year
+	(*Judgment)(nil),                // 26: cestlavie.v1.Judgment
+	(*RealmStat)(nil),               // 27: cestlavie.v1.RealmStat
+	(*RealmView)(nil),               // 28: cestlavie.v1.RealmView
+	(*GateOption)(nil),              // 29: cestlavie.v1.GateOption
+	(*GateView)(nil),                // 30: cestlavie.v1.GateView
+	(*ImprintView)(nil),             // 31: cestlavie.v1.ImprintView
+	(*Identity)(nil),                // 32: cestlavie.v1.Identity
+	(*LifeView)(nil),                // 33: cestlavie.v1.LifeView
+	(*CreateGuestSoulRequest)(nil),  // 34: cestlavie.v1.CreateGuestSoulRequest
+	(*CreateGuestSoulResponse)(nil), // 35: cestlavie.v1.CreateGuestSoulResponse
+	(*StartLifeRequest)(nil),        // 36: cestlavie.v1.StartLifeRequest
+	(*StartLifeResponse)(nil),       // 37: cestlavie.v1.StartLifeResponse
+	(*GetLifeRequest)(nil),          // 38: cestlavie.v1.GetLifeRequest
+	(*GetLifeResponse)(nil),         // 39: cestlavie.v1.GetLifeResponse
+	(*AdvanceRequest)(nil),          // 40: cestlavie.v1.AdvanceRequest
+	(*AdvanceResponse)(nil),         // 41: cestlavie.v1.AdvanceResponse
+	(*ChooseRequest)(nil),           // 42: cestlavie.v1.ChooseRequest
+	(*ChooseResponse)(nil),          // 43: cestlavie.v1.ChooseResponse
+	(*SetPursuitRequest)(nil),       // 44: cestlavie.v1.SetPursuitRequest
+	(*SetPursuitResponse)(nil),      // 45: cestlavie.v1.SetPursuitResponse
+	(*SoulSummary)(nil),             // 46: cestlavie.v1.SoulSummary
+	(*ListSoulsRequest)(nil),        // 47: cestlavie.v1.ListSoulsRequest
+	(*ListSoulsResponse)(nil),       // 48: cestlavie.v1.ListSoulsResponse
+	(*ChronicleLife)(nil),           // 49: cestlavie.v1.ChronicleLife
+	(*ChronicleSoul)(nil),           // 50: cestlavie.v1.ChronicleSoul
+	(*GetChronicleRequest)(nil),     // 51: cestlavie.v1.GetChronicleRequest
+	(*GetChronicleResponse)(nil),    // 52: cestlavie.v1.GetChronicleResponse
+	nil,                             // 53: cestlavie.v1.Year.SkillsEntry
+	nil,                             // 54: cestlavie.v1.Year.RealmStatsEntry
+	nil,                             // 55: cestlavie.v1.LifeView.SkillsEntry
 }
 var file_cestlavie_v1_life_proto_depIdxs = []int32{
 	2,  // 0: cestlavie.v1.Entry.effects:type_name -> cestlavie.v1.Effect
@@ -4458,88 +4774,94 @@ var file_cestlavie_v1_life_proto_depIdxs = []int32{
 	5,  // 2: cestlavie.v1.CurrencyConversion.savings_deposit_quote:type_name -> cestlavie.v1.NominalConversion
 	5,  // 3: cestlavie.v1.CurrencyConversion.holding_quotes:type_name -> cestlavie.v1.NominalConversion
 	6,  // 4: cestlavie.v1.NominalConversion.bands:type_name -> cestlavie.v1.CurrencyRateBand
-	7,  // 5: cestlavie.v1.Budget.food:type_name -> cestlavie.v1.MoneyAmount
-	7,  // 6: cestlavie.v1.Budget.housing:type_name -> cestlavie.v1.MoneyAmount
-	7,  // 7: cestlavie.v1.Budget.transport:type_name -> cestlavie.v1.MoneyAmount
-	7,  // 8: cestlavie.v1.Budget.health:type_name -> cestlavie.v1.MoneyAmount
-	7,  // 9: cestlavie.v1.Budget.other:type_name -> cestlavie.v1.MoneyAmount
-	7,  // 10: cestlavie.v1.Budget.savings:type_name -> cestlavie.v1.MoneyAmount
-	7,  // 11: cestlavie.v1.Budget.debt_payment:type_name -> cestlavie.v1.MoneyAmount
-	7,  // 12: cestlavie.v1.Money.net_worth:type_name -> cestlavie.v1.MoneyAmount
-	7,  // 13: cestlavie.v1.Money.yearly_income:type_name -> cestlavie.v1.MoneyAmount
-	7,  // 14: cestlavie.v1.Money.last_year_change:type_name -> cestlavie.v1.MoneyAmount
-	7,  // 15: cestlavie.v1.Money.savings:type_name -> cestlavie.v1.MoneyAmount
-	8,  // 16: cestlavie.v1.Money.budget:type_name -> cestlavie.v1.Budget
-	7,  // 17: cestlavie.v1.Money.debt:type_name -> cestlavie.v1.MoneyAmount
-	10, // 18: cestlavie.v1.Decision.choices:type_name -> cestlavie.v1.ChoiceOption
-	15, // 19: cestlavie.v1.Decision.mortal:type_name -> cestlavie.v1.MortalView
-	12, // 20: cestlavie.v1.Decision.picture:type_name -> cestlavie.v1.Picture
-	13, // 21: cestlavie.v1.Picture.figures:type_name -> cestlavie.v1.ScenePerson
-	14, // 22: cestlavie.v1.Picture.soul:type_name -> cestlavie.v1.PictureSoul
-	18, // 23: cestlavie.v1.MortalView.figure:type_name -> cestlavie.v1.Figure
+	10, // 5: cestlavie.v1.Budget.food:type_name -> cestlavie.v1.MoneyAmount
+	10, // 6: cestlavie.v1.Budget.housing:type_name -> cestlavie.v1.MoneyAmount
+	10, // 7: cestlavie.v1.Budget.transport:type_name -> cestlavie.v1.MoneyAmount
+	10, // 8: cestlavie.v1.Budget.health:type_name -> cestlavie.v1.MoneyAmount
+	10, // 9: cestlavie.v1.Budget.other:type_name -> cestlavie.v1.MoneyAmount
+	10, // 10: cestlavie.v1.Budget.savings:type_name -> cestlavie.v1.MoneyAmount
+	10, // 11: cestlavie.v1.Budget.debt_payment:type_name -> cestlavie.v1.MoneyAmount
+	10, // 12: cestlavie.v1.Money.net_worth:type_name -> cestlavie.v1.MoneyAmount
+	10, // 13: cestlavie.v1.Money.yearly_income:type_name -> cestlavie.v1.MoneyAmount
+	10, // 14: cestlavie.v1.Money.last_year_change:type_name -> cestlavie.v1.MoneyAmount
+	10, // 15: cestlavie.v1.Money.savings:type_name -> cestlavie.v1.MoneyAmount
+	11, // 16: cestlavie.v1.Money.budget:type_name -> cestlavie.v1.Budget
+	10, // 17: cestlavie.v1.Money.debt:type_name -> cestlavie.v1.MoneyAmount
+	13, // 18: cestlavie.v1.Decision.choices:type_name -> cestlavie.v1.ChoiceOption
+	18, // 19: cestlavie.v1.Decision.mortal:type_name -> cestlavie.v1.MortalView
+	15, // 20: cestlavie.v1.Decision.picture:type_name -> cestlavie.v1.Picture
+	16, // 21: cestlavie.v1.Picture.figures:type_name -> cestlavie.v1.ScenePerson
+	17, // 22: cestlavie.v1.Picture.soul:type_name -> cestlavie.v1.PictureSoul
+	21, // 23: cestlavie.v1.MortalView.figure:type_name -> cestlavie.v1.Figure
 	3,  // 24: cestlavie.v1.Year.entries:type_name -> cestlavie.v1.Entry
-	11, // 25: cestlavie.v1.Year.decision:type_name -> cestlavie.v1.Decision
+	14, // 25: cestlavie.v1.Year.decision:type_name -> cestlavie.v1.Decision
 	1,  // 26: cestlavie.v1.Year.stats:type_name -> cestlavie.v1.Stats
-	50, // 27: cestlavie.v1.Year.skills:type_name -> cestlavie.v1.Year.SkillsEntry
-	18, // 28: cestlavie.v1.Year.figures:type_name -> cestlavie.v1.Figure
-	51, // 29: cestlavie.v1.Year.realm_stats:type_name -> cestlavie.v1.Year.RealmStatsEntry
-	12, // 30: cestlavie.v1.Year.picture:type_name -> cestlavie.v1.Picture
-	18, // 31: cestlavie.v1.Year.living:type_name -> cestlavie.v1.Figure
-	9,  // 32: cestlavie.v1.Year.money:type_name -> cestlavie.v1.Money
-	24, // 33: cestlavie.v1.RealmView.stats:type_name -> cestlavie.v1.RealmStat
-	26, // 34: cestlavie.v1.GateView.options:type_name -> cestlavie.v1.GateOption
-	1,  // 35: cestlavie.v1.LifeView.stats:type_name -> cestlavie.v1.Stats
-	0,  // 36: cestlavie.v1.LifeView.status:type_name -> cestlavie.v1.LifeStatus
-	52, // 37: cestlavie.v1.LifeView.skills:type_name -> cestlavie.v1.LifeView.SkillsEntry
-	19, // 38: cestlavie.v1.LifeView.pursuits:type_name -> cestlavie.v1.PursuitInfo
-	18, // 39: cestlavie.v1.LifeView.figures:type_name -> cestlavie.v1.Figure
-	20, // 40: cestlavie.v1.LifeView.deeds:type_name -> cestlavie.v1.Deed
-	21, // 41: cestlavie.v1.LifeView.legacy:type_name -> cestlavie.v1.Legacy
-	11, // 42: cestlavie.v1.LifeView.pending:type_name -> cestlavie.v1.Decision
-	23, // 43: cestlavie.v1.LifeView.judgment:type_name -> cestlavie.v1.Judgment
-	25, // 44: cestlavie.v1.LifeView.realm:type_name -> cestlavie.v1.RealmView
-	27, // 45: cestlavie.v1.LifeView.gate:type_name -> cestlavie.v1.GateView
-	28, // 46: cestlavie.v1.LifeView.imprints:type_name -> cestlavie.v1.ImprintView
-	28, // 47: cestlavie.v1.LifeView.arriving_imprint:type_name -> cestlavie.v1.ImprintView
-	16, // 48: cestlavie.v1.LifeView.role:type_name -> cestlavie.v1.RoleView
-	17, // 49: cestlavie.v1.LifeView.quests:type_name -> cestlavie.v1.QuestLogEntry
-	18, // 50: cestlavie.v1.LifeView.living:type_name -> cestlavie.v1.Figure
-	29, // 51: cestlavie.v1.LifeView.identity:type_name -> cestlavie.v1.Identity
-	9,  // 52: cestlavie.v1.LifeView.money:type_name -> cestlavie.v1.Money
-	30, // 53: cestlavie.v1.StartLifeResponse.life:type_name -> cestlavie.v1.LifeView
-	30, // 54: cestlavie.v1.GetLifeResponse.life:type_name -> cestlavie.v1.LifeView
-	22, // 55: cestlavie.v1.AdvanceResponse.years:type_name -> cestlavie.v1.Year
-	30, // 56: cestlavie.v1.AdvanceResponse.life:type_name -> cestlavie.v1.LifeView
-	3,  // 57: cestlavie.v1.ChooseResponse.outcome:type_name -> cestlavie.v1.Entry
-	30, // 58: cestlavie.v1.ChooseResponse.life:type_name -> cestlavie.v1.LifeView
-	22, // 59: cestlavie.v1.SetPursuitResponse.years:type_name -> cestlavie.v1.Year
-	30, // 60: cestlavie.v1.SetPursuitResponse.life:type_name -> cestlavie.v1.LifeView
-	43, // 61: cestlavie.v1.ListSoulsResponse.souls:type_name -> cestlavie.v1.SoulSummary
-	21, // 62: cestlavie.v1.ChronicleLife.legacy:type_name -> cestlavie.v1.Legacy
-	29, // 63: cestlavie.v1.ChronicleLife.identity:type_name -> cestlavie.v1.Identity
-	46, // 64: cestlavie.v1.ChronicleSoul.lives:type_name -> cestlavie.v1.ChronicleLife
-	47, // 65: cestlavie.v1.GetChronicleResponse.souls:type_name -> cestlavie.v1.ChronicleSoul
-	31, // 66: cestlavie.v1.LifeService.CreateGuestSoul:input_type -> cestlavie.v1.CreateGuestSoulRequest
-	33, // 67: cestlavie.v1.LifeService.StartLife:input_type -> cestlavie.v1.StartLifeRequest
-	35, // 68: cestlavie.v1.LifeService.GetLife:input_type -> cestlavie.v1.GetLifeRequest
-	37, // 69: cestlavie.v1.LifeService.Advance:input_type -> cestlavie.v1.AdvanceRequest
-	39, // 70: cestlavie.v1.LifeService.Choose:input_type -> cestlavie.v1.ChooseRequest
-	41, // 71: cestlavie.v1.LifeService.SetPursuit:input_type -> cestlavie.v1.SetPursuitRequest
-	44, // 72: cestlavie.v1.LifeService.ListSouls:input_type -> cestlavie.v1.ListSoulsRequest
-	48, // 73: cestlavie.v1.LifeService.GetChronicle:input_type -> cestlavie.v1.GetChronicleRequest
-	32, // 74: cestlavie.v1.LifeService.CreateGuestSoul:output_type -> cestlavie.v1.CreateGuestSoulResponse
-	34, // 75: cestlavie.v1.LifeService.StartLife:output_type -> cestlavie.v1.StartLifeResponse
-	36, // 76: cestlavie.v1.LifeService.GetLife:output_type -> cestlavie.v1.GetLifeResponse
-	38, // 77: cestlavie.v1.LifeService.Advance:output_type -> cestlavie.v1.AdvanceResponse
-	40, // 78: cestlavie.v1.LifeService.Choose:output_type -> cestlavie.v1.ChooseResponse
-	42, // 79: cestlavie.v1.LifeService.SetPursuit:output_type -> cestlavie.v1.SetPursuitResponse
-	45, // 80: cestlavie.v1.LifeService.ListSouls:output_type -> cestlavie.v1.ListSoulsResponse
-	49, // 81: cestlavie.v1.LifeService.GetChronicle:output_type -> cestlavie.v1.GetChronicleResponse
-	74, // [74:82] is the sub-list for method output_type
-	66, // [66:74] is the sub-list for method input_type
-	66, // [66:66] is the sub-list for extension type_name
-	66, // [66:66] is the sub-list for extension extendee
-	0,  // [0:66] is the sub-list for field type_name
+	53, // 27: cestlavie.v1.Year.skills:type_name -> cestlavie.v1.Year.SkillsEntry
+	21, // 28: cestlavie.v1.Year.figures:type_name -> cestlavie.v1.Figure
+	54, // 29: cestlavie.v1.Year.realm_stats:type_name -> cestlavie.v1.Year.RealmStatsEntry
+	15, // 30: cestlavie.v1.Year.picture:type_name -> cestlavie.v1.Picture
+	21, // 31: cestlavie.v1.Year.living:type_name -> cestlavie.v1.Figure
+	12, // 32: cestlavie.v1.Year.money:type_name -> cestlavie.v1.Money
+	8,  // 33: cestlavie.v1.Year.afterlife_income:type_name -> cestlavie.v1.AfterlifeIncome
+	9,  // 34: cestlavie.v1.Year.afterlife_spending:type_name -> cestlavie.v1.AfterlifeSpendOption
+	27, // 35: cestlavie.v1.RealmView.stats:type_name -> cestlavie.v1.RealmStat
+	29, // 36: cestlavie.v1.GateView.options:type_name -> cestlavie.v1.GateOption
+	1,  // 37: cestlavie.v1.LifeView.stats:type_name -> cestlavie.v1.Stats
+	0,  // 38: cestlavie.v1.LifeView.status:type_name -> cestlavie.v1.LifeStatus
+	55, // 39: cestlavie.v1.LifeView.skills:type_name -> cestlavie.v1.LifeView.SkillsEntry
+	22, // 40: cestlavie.v1.LifeView.pursuits:type_name -> cestlavie.v1.PursuitInfo
+	21, // 41: cestlavie.v1.LifeView.figures:type_name -> cestlavie.v1.Figure
+	23, // 42: cestlavie.v1.LifeView.deeds:type_name -> cestlavie.v1.Deed
+	24, // 43: cestlavie.v1.LifeView.legacy:type_name -> cestlavie.v1.Legacy
+	14, // 44: cestlavie.v1.LifeView.pending:type_name -> cestlavie.v1.Decision
+	26, // 45: cestlavie.v1.LifeView.judgment:type_name -> cestlavie.v1.Judgment
+	28, // 46: cestlavie.v1.LifeView.realm:type_name -> cestlavie.v1.RealmView
+	30, // 47: cestlavie.v1.LifeView.gate:type_name -> cestlavie.v1.GateView
+	31, // 48: cestlavie.v1.LifeView.imprints:type_name -> cestlavie.v1.ImprintView
+	31, // 49: cestlavie.v1.LifeView.arriving_imprint:type_name -> cestlavie.v1.ImprintView
+	19, // 50: cestlavie.v1.LifeView.role:type_name -> cestlavie.v1.RoleView
+	20, // 51: cestlavie.v1.LifeView.quests:type_name -> cestlavie.v1.QuestLogEntry
+	21, // 52: cestlavie.v1.LifeView.living:type_name -> cestlavie.v1.Figure
+	32, // 53: cestlavie.v1.LifeView.identity:type_name -> cestlavie.v1.Identity
+	12, // 54: cestlavie.v1.LifeView.money:type_name -> cestlavie.v1.Money
+	7,  // 55: cestlavie.v1.LifeView.afterlife_money:type_name -> cestlavie.v1.AfterlifeMoney
+	9,  // 56: cestlavie.v1.LifeView.afterlife_spending:type_name -> cestlavie.v1.AfterlifeSpendOption
+	23, // 57: cestlavie.v1.LifeView.afterlife_deeds:type_name -> cestlavie.v1.Deed
+	33, // 58: cestlavie.v1.StartLifeResponse.life:type_name -> cestlavie.v1.LifeView
+	33, // 59: cestlavie.v1.GetLifeResponse.life:type_name -> cestlavie.v1.LifeView
+	25, // 60: cestlavie.v1.AdvanceResponse.years:type_name -> cestlavie.v1.Year
+	33, // 61: cestlavie.v1.AdvanceResponse.life:type_name -> cestlavie.v1.LifeView
+	3,  // 62: cestlavie.v1.ChooseResponse.outcome:type_name -> cestlavie.v1.Entry
+	33, // 63: cestlavie.v1.ChooseResponse.life:type_name -> cestlavie.v1.LifeView
+	25, // 64: cestlavie.v1.SetPursuitResponse.years:type_name -> cestlavie.v1.Year
+	33, // 65: cestlavie.v1.SetPursuitResponse.life:type_name -> cestlavie.v1.LifeView
+	46, // 66: cestlavie.v1.ListSoulsResponse.souls:type_name -> cestlavie.v1.SoulSummary
+	24, // 67: cestlavie.v1.ChronicleLife.legacy:type_name -> cestlavie.v1.Legacy
+	32, // 68: cestlavie.v1.ChronicleLife.identity:type_name -> cestlavie.v1.Identity
+	23, // 69: cestlavie.v1.ChronicleLife.afterlife_deeds:type_name -> cestlavie.v1.Deed
+	49, // 70: cestlavie.v1.ChronicleSoul.lives:type_name -> cestlavie.v1.ChronicleLife
+	50, // 71: cestlavie.v1.GetChronicleResponse.souls:type_name -> cestlavie.v1.ChronicleSoul
+	34, // 72: cestlavie.v1.LifeService.CreateGuestSoul:input_type -> cestlavie.v1.CreateGuestSoulRequest
+	36, // 73: cestlavie.v1.LifeService.StartLife:input_type -> cestlavie.v1.StartLifeRequest
+	38, // 74: cestlavie.v1.LifeService.GetLife:input_type -> cestlavie.v1.GetLifeRequest
+	40, // 75: cestlavie.v1.LifeService.Advance:input_type -> cestlavie.v1.AdvanceRequest
+	42, // 76: cestlavie.v1.LifeService.Choose:input_type -> cestlavie.v1.ChooseRequest
+	44, // 77: cestlavie.v1.LifeService.SetPursuit:input_type -> cestlavie.v1.SetPursuitRequest
+	47, // 78: cestlavie.v1.LifeService.ListSouls:input_type -> cestlavie.v1.ListSoulsRequest
+	51, // 79: cestlavie.v1.LifeService.GetChronicle:input_type -> cestlavie.v1.GetChronicleRequest
+	35, // 80: cestlavie.v1.LifeService.CreateGuestSoul:output_type -> cestlavie.v1.CreateGuestSoulResponse
+	37, // 81: cestlavie.v1.LifeService.StartLife:output_type -> cestlavie.v1.StartLifeResponse
+	39, // 82: cestlavie.v1.LifeService.GetLife:output_type -> cestlavie.v1.GetLifeResponse
+	41, // 83: cestlavie.v1.LifeService.Advance:output_type -> cestlavie.v1.AdvanceResponse
+	43, // 84: cestlavie.v1.LifeService.Choose:output_type -> cestlavie.v1.ChooseResponse
+	45, // 85: cestlavie.v1.LifeService.SetPursuit:output_type -> cestlavie.v1.SetPursuitResponse
+	48, // 86: cestlavie.v1.LifeService.ListSouls:output_type -> cestlavie.v1.ListSoulsResponse
+	52, // 87: cestlavie.v1.LifeService.GetChronicle:output_type -> cestlavie.v1.GetChronicleResponse
+	80, // [80:88] is the sub-list for method output_type
+	72, // [72:80] is the sub-list for method input_type
+	72, // [72:72] is the sub-list for extension type_name
+	72, // [72:72] is the sub-list for extension extendee
+	0,  // [0:72] is the sub-list for field type_name
 }
 
 func init() { file_cestlavie_v1_life_proto_init() }
@@ -4554,7 +4876,7 @@ func file_cestlavie_v1_life_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cestlavie_v1_life_proto_rawDesc), len(file_cestlavie_v1_life_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   52,
+			NumMessages:   55,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

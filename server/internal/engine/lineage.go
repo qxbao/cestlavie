@@ -183,9 +183,13 @@ func (ly *lineage) birthFamily(c *content.Bundle, terr *content.Territory, year 
 
 // yield is the Veneration the living descendants give this year, and whether anyone alive still remembers
 // the ancestor (a descendant of a generation the yield table covers).
-func (ly *lineage) yield(v *content.Veneration, faith string) (gain int, remembered bool) {
+func (ly *lineage) yield(v *content.Veneration, faith string) (gain int, remembered bool, wealth int) {
 	for _, f := range ly.members {
-		if !f.Alive || f.Generation < 1 || f.Generation > len(v.Yield) {
+		if !f.Alive || f.Generation < 1 {
+			continue
+		}
+		wealth += f.Wealth
+		if f.Generation > len(v.Yield) {
 			continue
 		}
 		remembered = true
@@ -195,7 +199,7 @@ func (ly *lineage) yield(v *content.Veneration, faith string) (gain int, remembe
 	if p, ok := v.FaithPercent[faith]; ok {
 		pct = p
 	}
-	return gain * pct / 100, remembered
+	return gain * pct / 100, remembered, wealth
 }
 
 // alive returns the living descendants (heirs) and the living old enemies.
@@ -264,13 +268,16 @@ func (a *Afterlife) Veneration() int { return a.stats[content.StatVeneration] }
 func (a *Afterlife) Starving() bool { return a.starving }
 
 // lineageYear runs one year of the living world and of the offerings it makes.
-func (a *Afterlife) lineageYear() []Entry {
+func (a *Afterlife) lineageYear(income *AfterlifeIncome) []Entry {
 	if a.ly == nil {
 		return nil
 	}
 	cfg := &a.c.Afterlife.Cycle.Veneration
 	a.ly.step(a.c, a.death.terr, a.death.year+a.year)
-	gain, remembered := a.ly.yield(cfg, a.death.faith)
+	gain, remembered, wealth := a.ly.yield(cfg, a.death.faith)
+	if m := a.cosmo.Money; m != nil {
+		income.Offerings = a.earn(m.OfferingPerWealth, wealth)
+	}
 	a.stats[content.StatVeneration] = clamp100(a.stats[content.StatVeneration] + gain)
 	if a.ly.dirty {
 		a.livingDirty, a.ly.dirty = true, false

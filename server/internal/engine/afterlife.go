@@ -38,6 +38,9 @@ type Afterlife struct {
 	pending  *content.Event
 	cur      *Year
 	started  bool
+	money    int64
+	spent    map[string]bool
+	deeds    []Deed
 
 	// Afterlife Roles and the mortal clock (see role.go).
 	role       *content.Role // nil when no Role's entry condition held at Judgment
@@ -162,15 +165,29 @@ const stretch = 30
 // Advance simulates year after year until an event card, the Rebirth Gate or the second death (or until
 // `stretch` years have run), and returns the years run. Called while a card is pending, it returns that same card without advancing.
 func (a *Afterlife) Advance() []Year {
+	return a.advance(false)
+}
+
+func (a *Afterlife) advance(quoteSpending bool) []Year {
 	switch a.status {
 	case Dead, AtGate, Abiding, AtEnd:
 		return nil
 	case Deciding:
-		return []Year{*a.cur}
+		y := *a.cur
+		y.AfterlifeMoney = a.money
+		y.Realm = a.Stats()
+		if quoteSpending {
+			y.AfterlifeSpending = a.moneyOptions(StageAfterlife, nil)
+		}
+		return []Year{y}
 	}
 	var out []Year
 	for a.status == Running && len(out) < stretch {
-		out = append(out, a.step())
+		y := a.step()
+		if quoteSpending {
+			y.AfterlifeSpending = a.moneyOptions(StageAfterlife, nil)
+		}
+		out = append(out, y)
 	}
 	return out
 }
@@ -278,7 +295,7 @@ func (a *Afterlife) step() Year {
 	if a.stats[a.cosmo.Vital] <= 0 { // an event card of the year before drained the Soul
 		return a.secondDeath(y)
 	}
-	y.Entries = append(y.Entries, a.lineageYear()...)
+	y.Entries = append(y.Entries, a.lineageYear(&y.AfterlifeIncome)...)
 	if a.stats[a.cosmo.Vital] <= 0 { // starving drained the Soul
 		return a.secondDeath(y)
 	}
@@ -315,10 +332,21 @@ func (a *Afterlife) step() Year {
 	}
 
 	y.Entries = append(y.Entries, a.grow(main)...)
-	if a.second != "" && a.year%2 == 0 { // the secondary Pursuit grows at half rate
-		y.Entries = append(y.Entries, a.grow(a.pursuit(a.second))...)
+	paid := 0
+	if main.Paid {
+		paid++
 	}
-	a.rankYear()
+	if a.second != "" && a.year%2 == 0 { // the secondary Pursuit grows at half rate
+		second := a.pursuit(a.second)
+		y.Entries = append(y.Entries, a.grow(second)...)
+		if second.Paid {
+			paid++
+		}
+	}
+	if m := a.cosmo.Money; m != nil {
+		y.AfterlifeIncome.Pursuit = a.earn(m.PursuitPay, paid)
+	}
+	y.AfterlifeIncome.Role = a.rankYear()
 	if a.stats[a.cosmo.Vital] <= 0 {
 		y.Open = a.openPursuits()
 		return a.secondDeath(y)
@@ -366,6 +394,7 @@ func (a *Afterlife) seal(y *Year) {
 		y.Picture = a.picture(nil)
 	}
 	y.Realm = maps.Clone(a.stats)
+	y.AfterlifeMoney = a.money
 	if a.figDirty {
 		y.Figures = a.Figures()
 		a.figDirty = false

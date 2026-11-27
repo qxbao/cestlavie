@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 
@@ -51,11 +52,16 @@ func TestMain(m *testing.M) {
 // startServer builds a fresh "server process" (pool + handler) on the same database.
 func startServer(t *testing.T) (client cestlaviev1connect.LifeServiceClient, setToken func(string), stop func()) {
 	t.Helper()
-	ctx := context.Background()
 	b, err := content.Load(os.DirFS("../../../content"))
 	if err != nil {
 		t.Fatal(err)
 	}
+	return startServerWithContent(t, b)
+}
+
+func startServerWithContent(t *testing.T, b *content.Bundle) (client cestlaviev1connect.LifeServiceClient, setToken func(string), stop func()) {
+	t.Helper()
+	ctx := context.Background()
 	if err := store.Migrate(ctx, dsn); err != nil {
 		t.Fatal(err)
 	}
@@ -271,7 +277,20 @@ func sameView(a, b *pb.LifeView) bool {
 // chain is rebuilt identically after a server restart.
 func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 	ctx := context.Background()
-	client, setToken, stop := startServer(t)
+	b, err := content.Load(os.DirFS("../../../content"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	b.Afterlife.Judgments = []*content.Judgment{{
+		Cosmology: "underworld", Faiths: content.FaithIDs,
+		Rules: []content.JudgmentRule{{Realm: "ten_courts", Text: "Phiên xử đã xong."}},
+	}}
+	b.Afterlife.Roles = nil
+	b.Events = slices.DeleteFunc(b.Events, func(e *content.Event) bool { return len(e.Realms) > 0 })
+	underworld := b.Afterlife.Cosmology("underworld").Money
+	underworld.FuneralEndowment, underworld.OfferingPerWealth, underworld.PursuitPay = 1, 1, 100_000_000
+	b.Afterlife.Realm("ten_courts").DefaultPursuit().Paid = true
+	client, setToken, stop := startServerWithContent(t, b)
 	soul, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
 	if err != nil {
 		t.Fatal(err)
@@ -303,19 +322,79 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 	}
 	seen := map[string]bool{}
 	gated := false
+	purchased := false
 	for i := 0; i < 600 && !(v.Stage == "life" && v.LivesLived == 2); i++ {
 		seen[v.Stage] = true
 		switch v.Stage {
 		case "judgment", "gate", "potion", "imprint":
 			choice := v.Pending.Choices[0].Id
-			if v.Stage == "gate" && v.Gate != nil && !v.Gate.Forced && (len(v.Gate.Options) < 2 || len(v.Gate.Options) > 3) {
-				t.Fatalf("a chosen Gate offers 2–3 options, got %d", len(v.Gate.Options))
+			if v.Stage == "gate" && v.Gate != nil && !v.Gate.Forced {
+				count := 0
+				for _, o := range v.Gate.Options {
+					if o.GetId() != content.LineageGateID {
+						count++
+					}
+				}
+				if count < 2 || count > 3 {
+					t.Fatalf("a chosen Gate offers 2–3 options before the lineage offer, got %d", count)
+				}
 			}
 			choose(choice)
 			gated = gated || seen["gate"]
 		case "afterlife":
 			if v.Realm == nil || len(v.Realm.Stats) == 0 {
 				t.Fatalf("the Afterlife view must carry its Realm: %+v", v)
+			}
+			if !purchased {
+				batch, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: id}))
+				if err != nil {
+					t.Fatal(err)
+				}
+				v = batch.Msg.Life
+				if v.GetAfterlifeMoney().GetCurrencyId() != "underworld" || len(batch.Msg.Years) != 30 {
+					t.Fatalf("expected a capped Afterlife batch: %d years, %v", len(batch.Msg.Years), v.GetAfterlifeMoney())
+				}
+				displayed := batch.Msg.Years[11]
+				var bribe *pb.AfterlifeSpendOption
+				for _, option := range displayed.GetAfterlifeSpending() {
+					if option.GetId() == "bribe_guard" {
+						bribe = option
+					}
+				}
+				if displayed.GetYear() != 12 || v.GetYear() != 30 || bribe == nil || bribe.GetPrice() != 100_000_000 || !bribe.GetAffordable() {
+					t.Fatalf("expected an affordable year-12 guard bribe quote in a batch ending at year 30: %v", bribe)
+				}
+				judge := func(y *pb.Year) *pb.AfterlifeSpendOption {
+					for _, o := range y.GetAfterlifeSpending() {
+						if o.GetId() == "bribe_judge" {
+							return o
+						}
+					}
+					return nil
+				}
+				if early := judge(batch.Msg.Years[0]); early == nil || early.GetAffordable() || !judge(displayed).GetAffordable() {
+					t.Fatal("the Judge's quote must become affordable when the displayed year's income covers it")
+				}
+				before := displayed.GetAfterlifeMoney()
+				choose(bribe.GetChoiceId())
+				purchased = true
+				if got := v.GetAfterlifeMoney().GetBalance(); v.GetYear() != displayed.GetYear() || got != before-100_000_000 {
+					t.Fatalf("bribe charged the wrong year or amount: year %d, %d -> %d", v.GetYear(), before, got)
+				}
+				if len(v.GetAfterlifeDeeds()) != 1 || v.GetAfterlifeDeeds()[0].GetKind() != "bribery" {
+					t.Fatalf("bribe did not record its Deed: %v", v.GetAfterlifeDeeds())
+				}
+				_, err = client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+					LifeId: id, DecisionNo: v.DecisionNo, ChoiceId: bribe.GetChoiceId(),
+				}))
+				if connect.CodeOf(err) != connect.CodeInvalidArgument {
+					t.Fatalf("a quote can only be purchased once: %v", err)
+				}
+				reloaded, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: id}))
+				if err != nil || reloaded.Msg.Life.DecisionNo != v.DecisionNo ||
+					reloaded.Msg.Life.GetAfterlifeMoney().GetBalance() != v.GetAfterlifeMoney().GetBalance() {
+					t.Fatalf("the rejected purchase changed the replayed Life: %v, %v", reloaded, err)
+				}
 			}
 			var gate string
 			for _, p := range v.Pursuits {
@@ -342,6 +421,12 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 			}
 		}
 	}
+	if !purchased || v.GetAfterlifeMoney() != nil {
+		t.Fatalf("expected an Afterlife purchase and no wallet at rebirth: purchased=%v, wallet=%v", purchased, v.GetAfterlifeMoney())
+	}
+	if deeds := v.GetAfterlifeDeeds(); len(deeds) != 1 || deeds[0].GetEventId() != "bribe_guard" {
+		t.Fatalf("the completed Afterlife's Deed must be visible at rebirth: %v", deeds)
+	}
 	if v.Stage != "life" || v.LivesLived != 2 || !seen["judgment"] || !seen["afterlife"] || !seen["gate"] {
 		t.Fatalf("the Soul must chain Life → Afterlife → Life, saw %v, ended in %q after %d Lives", seen, v.Stage, v.LivesLived)
 	}
@@ -351,7 +436,7 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 
 	// The chain survives a server restart.
 	stop()
-	client, setToken, stop = startServer(t)
+	client, setToken, stop = startServerWithContent(t, b)
 	defer stop()
 	setToken(soul.Msg.Token)
 	after, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: id}))

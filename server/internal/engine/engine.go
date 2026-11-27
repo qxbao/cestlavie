@@ -72,12 +72,13 @@ type Effect struct {
 
 // Entry is one event line within a year.
 type Entry struct {
-	EventID     string              `json:"event_id"`
-	Title       string              `json:"title,omitempty"`
-	Text        string              `json:"text"`
-	Effects     []Effect            `json:"effects,omitempty"`
-	MoneyChange float64             `json:"money_change,omitempty"` // real Money gained or spent
-	Conversion  *CurrencyConversion `json:"conversion,omitempty"`
+	EventID              string              `json:"event_id"`
+	Title                string              `json:"title,omitempty"`
+	Text                 string              `json:"text"`
+	Effects              []Effect            `json:"effects,omitempty"`
+	MoneyChange          float64             `json:"money_change,omitempty"` // real Money gained or spent
+	AfterlifeMoneyChange int64               `json:"afterlife_money_change,omitempty"`
+	Conversion           *CurrencyConversion `json:"conversion,omitempty"`
 	// Explanation is the one line saying why the roll went this way. It never carries numbers.
 	Explanation string `json:"explanation,omitempty"`
 }
@@ -112,17 +113,20 @@ type Decision struct {
 
 // Year is the result of simulating one year.
 type Year struct {
-	Year     int            `json:"year"`
-	Age      int            `json:"age"`
-	Entries  []Entry        `json:"entries,omitempty"`
-	Decision *Decision      `json:"decision,omitempty"`
-	Died     bool           `json:"died,omitempty"`
-	Stats    Stats          `json:"stats"` // after the year's effects (before the choice if there is a card)
-	Money    Money          `json:"money,omitzero"`
-	Skills   map[string]int `json:"skills"`                  // same moment
-	Figures  []Figure       `json:"figures,omitempty"`       // the roster, only in years where it changed
-	Living   []Figure       `json:"living,omitempty"`        // Afterlife: the descendants and old enemies, only in years where they changed
-	Open     []string       `json:"open_pursuits,omitempty"` // ids of the Pursuits available this year
+	Year              int                    `json:"year"`
+	Age               int                    `json:"age"`
+	Entries           []Entry                `json:"entries,omitempty"`
+	Decision          *Decision              `json:"decision,omitempty"`
+	Died              bool                   `json:"died,omitempty"`
+	Stats             Stats                  `json:"stats"` // after the year's effects (before the choice if there is a card)
+	Money             Money                  `json:"money,omitzero"`
+	AfterlifeMoney    int64                  `json:"afterlife_money,omitempty"`
+	AfterlifeIncome   AfterlifeIncome        `json:"afterlife_income,omitzero"`
+	AfterlifeSpending []AfterlifeSpendOption `json:"afterlife_spending,omitempty"`
+	Skills            map[string]int         `json:"skills"`                  // same moment
+	Figures           []Figure               `json:"figures,omitempty"`       // the roster, only in years where it changed
+	Living            []Figure               `json:"living,omitempty"`        // Afterlife: the descendants and old enemies, only in years where they changed
+	Open              []string               `json:"open_pursuits,omitempty"` // ids of the Pursuits available this year
 	// In the Afterlife, Year and Age count the years in the Realm, Realm holds the Cosmology stats
 	// (the shared memory stat included) and RealmID the Realm the year was spent in.
 	Realm   map[string]int `json:"realm,omitempty"`

@@ -32,7 +32,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
    - 3d-2 Money engine — `01M8CTQZDPGASEPW4CQP24Y7GH` — landed: real-terms Money (income, savings, debt ledger with loan offers and five ways to default), Wealth derived from Money as the income-fifth rank, redenominations in the feed, estates passed to living lineage children, World Line shocks applied to income; card `wealth` effects migrated to `money`.
    - 3d-3 Occupations and Focus — `01M8CTR04JCJ1ZDSY6C0JEMPF6` (after 3d-2)
    - 3d-4 Assets, Businesses, Hobbies, Habits, spending — `01M8CTR0VNH2FBRHP6EHP119FT` (after 3d-3)
-   - 3d-5 Afterlife Money — `01M8CTR1JXQTJBSVRZV1800SCK` (after 3d-2)
+   - 3d-5 Afterlife Money — `01M8CTR1JXQTJBSVRZV1800SCK` — landed: per-Cosmology currencies (Underworld spirit money, Christian obols, Norse gold rings; none for Islam) with a funeral endowment, descendants' offerings and Role/Pursuit pay; priced attempts (bribes, Naihe passage, a Rebirth Gate option, buying off Meng Po, guides, a rank, Purgatory rites) quoted per displayed year and replayed through the choice log; bribery Deeds kept in the Chronicle.
    - 3d-6 Money UI — `01M8CTR2A6ZH9Z934BTTMF16MA` (after 3d-4 and 3d-5)
 2. Phase 3e Residence & migration — `01M8CTRG7VEPWVJYSHGA2Q8VSA` (after 3d-6); phase 3f Causes of death — `01M8CTRGZJ4BE7BQJ11PJ590AV` (after 3d-4).
 3. Then 7, 8, 9, 10 per the table below.

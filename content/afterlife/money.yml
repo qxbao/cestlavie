@@ -1,0 +1,138 @@
+# yaml-language-server: $schema=../schema/afterlife.schema.json
+money:
+  - id: underworld
+    name: Tiền âm phủ
+    issuer: Ngân Hàng Địa Phủ
+    denominations: [1000000, 100000000, 10000000000, 1000000000000]
+    funeral_endowment: 1000000000
+    offering_per_wealth: 10000000
+    role_pay: 100000000
+    pursuit_pay: 50000000
+    spending:
+      - id: bribe_guard
+        status: draft
+        scene: [envelope]
+        title: Hối lộ lính canh
+        kind: bribe
+        realm: ten_courts
+        price: 100000000
+        chance: 75
+        stat: karma
+        delta: -4
+        text: Lính canh giấu xấp tiền vào tay áo rồi gạch bớt một dòng trong sổ.
+        refused_text: Lính canh cất tiền, nhưng chẳng sửa một chữ.
+      - id: bribe_judge
+        status: draft
+        scene: [throne]
+        title: Hối lộ phán quan
+        kind: bribe
+        realm: ten_courts
+        price: 1000000000
+        chance: 45
+        stat: karma
+        delta: -12
+        text: Phán quan khép sổ, bảo thư lại xét nhẹ tay.
+        refused_text: Xấp tiền biến mất dưới án thư. Phán quan vẫn đọc nguyên những gì đã ghi.
+      - id: nai_he_passage
+        status: draft
+        scene: [fog]
+        title: Trả tiền qua cầu Nại Hà
+        kind: bridge
+        realm: ten_courts
+        price: 500000000
+        chance: 75
+        text: Người gác cầu vẫy bạn sang. Bên kia là Cửa luân hồi.
+        refused_text: Người gác cầu cuộn xấp tiền lại, bảo lượt qua cầu hôm nay đã hết.
+      - id: buy_rebirth_gate
+        status: draft
+        scene: [ledger]
+        title: Trả tiền xin đầu thai vào nhà khoa bảng
+        kind: gate
+        realm: ten_courts
+        target: scholar_house
+        price: 500000000
+        chance: 80
+        text: Thư lại lật sổ, chỉ cho bạn một suất còn trống.
+        refused_text: Thư lại cầm tiền, lật hết cuốn sổ rồi lắc đầu.
+      - id: buy_off_meng_po
+        status: draft
+        scene: [hearth]
+        title: Mua chuộc Mạnh Bà
+        kind: potion
+        price: 1000000000
+        chance: 45
+        text: Mạnh Bà đẩy bát canh sang một bên, ra hiệu cho bạn đi.
+        refused_text: Mạnh Bà cất tiền. Bát canh vẫn nằm ngay trước mặt bạn.
+      - id: underworld_guide
+        status: draft
+        scene: [fog]
+        title: Thuê người dẫn đường lên Vọng Hương Đài
+        kind: guide
+        realm: ten_courts
+        target: homeward_terrace
+        price: 250000000
+        chance: 70
+        text: Người dẫn đường đưa bạn qua một lối bên hông điện rồi lên đài.
+        refused_text: Người dẫn đường nhận tiền, đi trước một đoạn rồi mất hút giữa đám đông.
+      - id: buy_rank
+        status: draft
+        scene: [ledger]
+        title: Bỏ tiền mua chức
+        kind: rank
+        price: 2000000000
+        chance: 40
+        text: Người giữ sổ bổ nhiệm ghi tên bạn vào chỗ trống.
+        refused_text: Tiền đã trao tay, nhưng tên bạn vẫn vắng trong sổ bổ nhiệm.
+  - id: christianity
+    name: Đồng obol
+    denominations: [1]
+    funeral_endowment: 2
+    offering_per_wealth: 1
+    role_pay: 2
+    pursuit_pay: 1
+    spending:
+      - id: purgatory_mass
+        status: draft
+        sensitive: true
+        scene: [altar]
+        title: Xin lễ cầu hồn
+        kind: rite
+        realm: purgatory
+        price: 2
+        chance: 65
+        stat: grace
+        delta: 4
+        text: Tiếng cầu kinh vọng tới. Bạn thấy lòng nhẹ đi đôi chút.
+        refused_text: Lễ đã tan. Bạn vẫn ngồi một mình giữa bãi tro.
+      - id: purgatory_indulgence
+        status: draft
+        sensitive: true
+        scene: [altar]
+        title: Xin ơn toàn xá
+        kind: rite
+        realm: purgatory
+        price: 6
+        chance: 50
+        stat: sin
+        delta: -6
+        text: Lời cầu nguyện đem lại chút an ủi giữa những ngày thanh luyện.
+        refused_text: Bạn chờ mãi mà phần khổ hạnh vẫn chưa vơi.
+  - id: norse
+    name: Vòng vàng
+    denominations: [1]
+    funeral_endowment: 1
+    offering_per_wealth: 1
+    role_pay: 1
+    pursuit_pay: 1
+    spending:
+      - id: norse_guide
+        status: draft
+        scene: [snow]
+        title: Thuê người dẫn đường xuống Hel
+        kind: guide
+        realm: valhalla
+        target: hel
+        price: 3
+        chance: 70
+        text: Người dẫn đường xỏ vòng vàng vào tay rồi đưa bạn tới Hel.
+        refused_text: Người dẫn đường đã cầm vàng, nhưng đến hẹn vẫn chẳng thấy đâu.

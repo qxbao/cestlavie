@@ -134,7 +134,7 @@ func (s *Service) Advance(ctx context.Context, msg *connect.Request[pb.AdvanceRe
 	if err != nil {
 		return nil, err
 	}
-	years := sl.Advance()
+	years := sl.AdvanceWithSpending()
 	if sl.Stage() == engine.StageAfterlife && sl.Pending() == nil && len(years) > 0 {
 		// The stretch hit its cap without a decision: log it so the next Advance continues after it.
 		n, err := s.q.AppendChoice(ctx, store.AppendChoiceParams{
@@ -164,7 +164,7 @@ func (s *Service) Advance(ctx context.Context, msg *connect.Request[pb.AdvanceRe
 // "stay") or the Imprint to drop.
 func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequest]) (*connect.Response[pb.ChooseResponse], error) {
 	req := msg.Msg
-	row, sl, err := s.load(ctx, req.LifeId)
+	row, err := s.loadRow(ctx, req.LifeId)
 	if err != nil {
 		return nil, err
 	}
@@ -174,8 +174,12 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 	if row.Status != statusRunning {
 		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("the Soul is closed"))
 	}
-	sl.AdvanceToDecision()                  // reach the pending decision card or scene (deterministic)
-	if sl.Stage() == engine.StageJudgment { // the Soul is about to meet its own other Souls: record what it may know of them
+	sl, err := s.replay(row, req.ChoiceId)
+	if err != nil {
+		return nil, err
+	}
+	if sl.Stage() == engine.StageJudgment && req.ChoiceId == engine.ChoiceContinue {
+		// The Soul is about to meet its own other Souls: record what it may know of them.
 		kin, err := s.kinOf(ctx, row)
 		if err != nil {
 			return nil, connect.NewError(connect.CodeInternal, err)
@@ -244,7 +248,7 @@ func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPur
 		return nil, connect.NewError(connect.CodeAborted, errors.New("duplicate action or the Soul changed"))
 	}
 	row.Choices = append(row.Choices, action)
-	years := sl.Advance()
+	years := sl.AdvanceWithSpending()
 	if err := s.q.SaveProgress(ctx, store.SaveProgressParams{ID: row.ID, Status: row.Status, Snapshot: snapshot(sl)}); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
@@ -260,27 +264,40 @@ func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPur
 
 // load reads the Life row (of the right Soul) and rebuilds the engine by replay.
 func (s *Service) load(ctx context.Context, id string) (store.Life, *engine.Soul, error) {
+	row, err := s.loadRow(ctx, id)
+	if err != nil {
+		return store.Life{}, nil, err
+	}
+	sl, err := s.replay(row, "")
+	return row, sl, err
+}
+
+func (s *Service) loadRow(ctx context.Context, id string) (store.Life, error) {
 	lid, err := uuid.Parse(id)
 	if err != nil {
-		return store.Life{}, nil, connect.NewError(connect.CodeInvalidArgument, errors.New("invalid life_id"))
+		return store.Life{}, connect.NewError(connect.CodeInvalidArgument, errors.New("invalid life_id"))
 	}
 	row, err := s.q.GetLife(ctx, store.GetLifeParams{ID: lid, SoulID: soulID(ctx)})
 	if errors.Is(err, pgx.ErrNoRows) {
-		return store.Life{}, nil, connect.NewError(connect.CodeNotFound, errors.New("no such Life"))
+		return store.Life{}, connect.NewError(connect.CodeNotFound, errors.New("no such Life"))
 	} else if err != nil {
-		return store.Life{}, nil, connect.NewError(connect.CodeInternal, err)
+		return store.Life{}, connect.NewError(connect.CodeInternal, err)
 	}
 	if row.ContentVersion != s.c.Version {
-		return store.Life{}, nil, connect.NewError(connect.CodeFailedPrecondition,
+		return store.Life{}, connect.NewError(connect.CodeFailedPrecondition,
 			errors.New("the Life was created with a different content version and cannot be reproduced"))
 	}
-	sl, err := engine.ReplaySoul(s.c, uint64(row.Seed), engine.Birth{
+	return row, nil
+}
+
+func (s *Service) replay(row store.Life, choice string) (*engine.Soul, error) {
+	sl, err := engine.ReplaySoulBeforeChoice(s.c, uint64(row.Seed), engine.Birth{
 		Year: int(row.BirthYear), Territory: row.Territory, Name: row.FirstLifeName,
-	}, row.Choices)
+	}, row.Choices, choice)
 	if err != nil {
-		return store.Life{}, nil, connect.NewError(connect.CodeInternal, err)
+		return nil, connect.NewError(connect.CodeInternal, err)
 	}
-	return row, sl, nil
+	return sl, nil
 }
 
 func snapshot(sl *engine.Soul) []byte {
@@ -349,7 +366,16 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		})
 	}
 	for _, d := range l.Deeds() {
-		v.Deeds = append(v.Deeds, &pb.Deed{Year: int32(d.Year), Age: int32(d.Age), Kind: d.Kind, EventId: d.EventID})
+		v.Deeds = append(v.Deeds, deedPB(d))
+	}
+	if m := sl.AfterlifeMoney(); m.CurrencyID != "" {
+		v.AfterlifeMoney = &pb.AfterlifeMoney{
+			CurrencyId: m.CurrencyID, Name: m.Name, Issuer: m.Issuer, Denominations: m.Denominations, Balance: m.Balance,
+		}
+	}
+	v.AfterlifeSpending = spendingPB(sl.AfterlifeMoneyOptions())
+	for _, d := range sl.AfterlifeDeeds() {
+		v.AfterlifeDeeds = append(v.AfterlifeDeeds, deedPB(d))
 	}
 	if lg := l.Legacy(); lg != nil {
 		v.Legacy = &pb.Legacy{
@@ -432,8 +458,15 @@ func statsPB(s engine.Stats) *pb.Stats {
 	}
 }
 
+func deedPB(d engine.Deed) *pb.Deed {
+	return &pb.Deed{Year: int32(d.Year), Age: int32(d.Age), Kind: d.Kind, EventId: d.EventID}
+}
+
 func entryPB(e engine.Entry) *pb.Entry {
-	out := &pb.Entry{EventId: e.EventID, Title: e.Title, Text: e.Text, Explanation: e.Explanation, MoneyChange: e.MoneyChange}
+	out := &pb.Entry{
+		EventId: e.EventID, Title: e.Title, Text: e.Text, Explanation: e.Explanation,
+		MoneyChange: e.MoneyChange, AfterlifeMoneyChange: e.AfterlifeMoneyChange,
+	}
 	if c := e.Conversion; c != nil {
 		out.Conversion = &pb.CurrencyConversion{From: c.From, To: c.To, Rate: c.Rate,
 			RealNetWorth: c.RealNetWorth, OldNominal: c.OldNominal, NewNominal: c.NewNominal}
@@ -463,12 +496,25 @@ func yearPB(y engine.Year) *pb.Year {
 		Year: int32(y.Year), Age: int32(y.Age), Died: y.Died, Stats: statsPB(y.Stats),
 		Skills: skillsPB(y.Skills), Figures: figuresPB(y.Figures), Living: figuresPB(y.Living), OpenPursuits: y.Open,
 		RealmStats: skillsPB(y.Realm), RealmId: y.RealmID, Picture: picturePB(y.Picture),
-		Money: moneyPB(y.Money),
+		Money: moneyPB(y.Money), AfterlifeMoney: y.AfterlifeMoney, AfterlifeSpending: spendingPB(y.AfterlifeSpending),
+	}
+	if income := y.AfterlifeIncome; income != (engine.AfterlifeIncome{}) {
+		out.AfterlifeIncome = &pb.AfterlifeIncome{Offerings: income.Offerings, Role: income.Role, Pursuit: income.Pursuit}
 	}
 	for _, e := range y.Entries {
 		out.Entries = append(out.Entries, entryPB(e))
 	}
 	out.Decision = decisionPB(y.Decision)
+	return out
+}
+
+func spendingPB(options []engine.AfterlifeSpendOption) []*pb.AfterlifeSpendOption {
+	out := make([]*pb.AfterlifeSpendOption, 0, len(options))
+	for _, o := range options {
+		out = append(out, &pb.AfterlifeSpendOption{
+			Id: o.ID, ChoiceId: o.ChoiceID, Title: o.Title, Kind: o.Kind, Price: o.Price, Affordable: o.Affordable,
+		})
+	}
 	return out
 }
 

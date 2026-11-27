@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math/rand/v2"
 	"slices"
+	"strings"
 
 	"cestlavie/server/content"
 )
@@ -99,6 +100,12 @@ func StartSoul(c *content.Bundle, seed uint64, b Birth) (*Soul, error) {
 // The log holds the same entries as for a Life (card choices, PursuitAction) plus the choices made in
 // the scenes between stages. Pass the resolved Origin year and Territory as the Birth.
 func ReplaySoul(c *content.Bundle, seed uint64, b Birth, log []string) (*Soul, error) {
+	return ReplaySoulBeforeChoice(c, seed, b, log, "")
+}
+
+// ReplaySoulBeforeChoice rebuilds the logged state for a proposed choice. An Afterlife spending
+// choice can stop the latest capped Advance at the year the player actually reached.
+func ReplaySoulBeforeChoice(c *content.Bundle, seed uint64, b Birth, log []string, choice string) (*Soul, error) {
 	s, err := StartSoul(c, seed, b)
 	if err != nil {
 		return nil, err
@@ -116,13 +123,24 @@ func ReplaySoul(c *content.Bundle, seed uint64, b Birth, log []string) (*Soul, e
 			continue
 		}
 		if id == AdvanceAction {
-			s.Advance()
+			next := choice
+			if i+1 < len(log) {
+				next = log[i+1]
+			}
+			if s.stage == StageAfterlife && s.after.inNextStretch(next) {
+				s.AdvanceForChoice(next)
+			} else {
+				s.Advance()
+			}
 			continue
 		}
-		s.AdvanceToDecision()
+		s.AdvanceForChoice(id)
 		if _, err := s.Choose(id); err != nil {
 			return nil, fmt.Errorf("replay action #%d: %w", i, err)
 		}
+	}
+	if choice != "" {
+		s.AdvanceForChoice(choice)
 	}
 	return s, nil
 }
@@ -192,6 +210,15 @@ func (s *Soul) Lives() int { return s.lives }
 // Rebirth Gate or the second death, and returns the years run. In the scenes between stages it returns
 // nothing: the player answers with Choose.
 func (s *Soul) Advance() []Year {
+	return s.advance(false)
+}
+
+// AdvanceWithSpending includes the spending quotes for each year of a batch sent to the client.
+func (s *Soul) AdvanceWithSpending() []Year {
+	return s.advance(true)
+}
+
+func (s *Soul) advance(quoteSpending bool) []Year {
 	switch s.stage {
 	case StageLife:
 		years := s.life.Advance()
@@ -200,7 +227,7 @@ func (s *Soul) Advance() []Year {
 		}
 		return years
 	case StageAfterlife:
-		years := s.after.Advance()
+		years := s.after.advance(quoteSpending)
 		s.settle()
 		return years
 	}
@@ -291,6 +318,9 @@ func (s *Soul) Pending() *Decision {
 // Choose answers Pending: an event card of the Life or Afterlife, the Judgment scene, a Rebirth Gate
 // option (or ChoiceStay) or the Imprint to drop.
 func (s *Soul) Choose(id string) ([]Entry, error) {
+	if strings.HasPrefix(id, afterlifeSpendPrefix) {
+		return s.spendAfterlifeMoney(id)
+	}
 	switch s.stage {
 	case StageLife:
 		return s.life.Choose(id)
@@ -377,6 +407,7 @@ func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
 		in.role = s.c.Afterlife.Role(s.verdict.Role)
 	}
 	s.after = startAfterlife(s.c, mix(s.seed, s.lives-1, 2), s.verdict.Realm, s.memory, in)
+	e.AfterlifeMoneyChange = s.after.endow(s.life)
 	s.stage = StageAfterlife
 	return []Entry{e}, nil
 }
@@ -430,7 +461,10 @@ func (s *Soul) takeGate(id string) ([]Entry, error) {
 	if i < 0 {
 		return nil, fmt.Errorf("option %q does not belong to the Rebirth Gate", id)
 	}
-	opt := s.gate.opts[i]
+	return s.takeGateOption(s.gate.opts[i]), nil
+}
+
+func (s *Soul) takeGateOption(opt content.GateOption) []Entry {
 	s.rebirth = &opt
 	s.seen = s.Lineage()
 	s.closeRecord(EndingReborn)
@@ -454,11 +488,11 @@ func (s *Soul) takeGate(id string) ([]Entry, error) {
 			s.memory = 0 // the potion is forced down a Soul that has no choice
 		} else {
 			s.stage = StagePotion
-			return entry, nil
+			return entry
 		}
 	}
 	s.takeImprints()
-	return entry, nil
+	return entry
 }
 
 // takePotion answers the potion scene: drinking wipes the memory, refusing keeps it (at least the
@@ -573,6 +607,10 @@ func (s *Soul) reborn() {
 	l, err := StartWith(s.c, mix(s.seed, s.lives, 1), b, m)
 	if err != nil { // the content linter guarantees a valid era and Territories
 		panic(fmt.Sprintf("rebirth option %q: %v", opt.ID, err))
+	}
+	if s.after != nil && len(s.records) > 0 {
+		// The potion scene can add a Deed after the Gate closed the Chronicle record.
+		s.records[len(s.records)-1].AfterlifeDeeds = s.after.Deeds()
 	}
 	s.lives++
 	s.life, s.after, s.verdict, s.rebirth, s.grng = l, nil, nil, nil, nil

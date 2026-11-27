@@ -66,6 +66,7 @@ message Entry {
   string explanation = 5;
   double money_change = 6; // change in constant international dollars
   CurrencyConversion conversion = 7;
+  int64 afterlife_money_change = 8; // in the current Cosmology's currency
 }
 
 message CurrencyConversion {
@@ -91,6 +92,29 @@ message NominalConversion {
 message CurrencyRateBand {
   optional double up_to = 1; // inclusive upper limit in old units, absent for the final band
   double rate = 2; // old units per new unit for this band
+}
+
+message AfterlifeMoney {
+  string currency_id = 1;
+  string name = 2;
+  string issuer = 3;
+  repeated int64 denominations = 4;
+  int64 balance = 5;
+}
+
+message AfterlifeIncome {
+  int64 offerings = 1;
+  int64 role = 2;
+  int64 pursuit = 3;
+}
+
+message AfterlifeSpendOption {
+  string id = 1;
+  string choice_id = 2; // submit with Choose and the decision_no of the response that carried this quote
+  string title = 3;
+  string kind = 4;
+  int64 price = 5;
+  bool affordable = 6;
 }
 
 message MoneyAmount {
@@ -272,6 +296,10 @@ message Year {
   // The living world the Afterlife watches (descendants and old enemies), only in years where it changed.
   repeated Figure living = 13;
   Money money = 14; // Life only, at the same moment as stats
+  int64 afterlife_money = 15; // Afterlife only, in the current Cosmology's currency
+  AfterlifeIncome afterlife_income = 16;
+  // Use these while displaying this year. Gate and potion scenes use LifeView.afterlife_spending.
+  repeated AfterlifeSpendOption afterlife_spending = 17;
 }
 
 // The verdict of Judgment, shown as a qualitative scene (no numbers).
@@ -374,6 +402,9 @@ message LifeView {
   repeated string scenarios = 37; // names of the World Line scenarios the Life lived through so far
   Identity identity = 38;
   Money money = 39; // most recent economic snapshot of the Life
+  AfterlifeMoney afterlife_money = 40; // absent outside a funded Afterlife
+  repeated AfterlifeSpendOption afterlife_spending = 41;
+  repeated Deed afterlife_deeds = 42; // active Afterlife, or the one just completed at rebirth
 }
 
 message CreateGuestSoulRequest {
@@ -466,6 +497,7 @@ message ChronicleLife {
   int32 kalpa = 12;   // the Kalpa the Life was lived in
   repeated string scenarios = 13; // names of the World Line scenarios the Life lived through
   Identity identity = 14;
+  repeated Deed afterlife_deeds = 15;
 }
 message ChronicleSoul {
   string life_id = 1;

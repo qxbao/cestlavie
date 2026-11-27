@@ -66,6 +66,7 @@ func TestLint(t *testing.T) {
 		{"event with a scene tag outside the vocabulary", "", "scene-unknown-tag", "unknown scene tag \"no_such_tag\""},
 		{"Imprint lasts too many Lives", "", "imprint-bad-lives", "lives 5 is outside [1,3]"},
 		{"Realm of an unknown Cosmology", "", "realm-unknown-cosmology", "unknown cosmology \"nowhere\""},
+		{"Afterlife Money crosses Cosmologies", "", "money-cross-cosmology", "spending option \"invalid_guide\": target must be another Realm of the same Cosmology"},
 		{"Realm Pursuit travels to an unknown Realm", "", "realm-travel-unknown", "travel to \"nowhere\" must lead to another Realm of the same Cosmology"},
 		{"Realm Pursuit grows an unknown stat", "", "realm-pursuit-bad-stat", "growth: unknown stat \"luck\""},
 		{"Rebirth Gate with fewer than two options", "", "gate-too-few-options", "needs at least 2 options"},

@@ -88,20 +88,21 @@ const (
 
 // LifeRecord is what the Chronicle keeps of one Life of a Soul.
 type LifeRecord struct {
-	Identity  Identity `json:"identity"`
-	No        int      `json:"no"` // 1 = the first Life
-	BirthYear int      `json:"birth_year"`
-	Territory string   `json:"territory"`
-	Faith     string   `json:"faith"`
-	Age       int      `json:"age"`
-	Legacy    Legacy   `json:"legacy"`
-	Realm     string   `json:"realm"`  // the Realm Judgment sent the Soul to ("" after Dissolution)
-	Realms    []string `json:"realms"` // every Realm of the Afterlife, in order
-	Role      string   `json:"role"`   // the Afterlife Role held at the end ("" if none)
-	Rank      string   `json:"rank"`
-	Ending    string   `json:"ending"`    // "" while the Soul has not left this Life's Afterlife yet
-	Kalpa     int      `json:"kalpa"`     // the Kalpa the Life was lived in
-	Scenarios []string `json:"scenarios"` // the World Line scenarios the Life lived through
+	Identity       Identity `json:"identity"`
+	No             int      `json:"no"` // 1 = the first Life
+	BirthYear      int      `json:"birth_year"`
+	Territory      string   `json:"territory"`
+	Faith          string   `json:"faith"`
+	Age            int      `json:"age"`
+	Legacy         Legacy   `json:"legacy"`
+	Realm          string   `json:"realm"`  // the Realm Judgment sent the Soul to ("" after Dissolution)
+	Realms         []string `json:"realms"` // every Realm of the Afterlife, in order
+	Role           string   `json:"role"`   // the Afterlife Role held at the end ("" if none)
+	Rank           string   `json:"rank"`
+	Ending         string   `json:"ending"`    // "" while the Soul has not left this Life's Afterlife yet
+	Kalpa          int      `json:"kalpa"`     // the Kalpa the Life was lived in
+	Scenarios      []string `json:"scenarios"` // the World Line scenarios the Life lived through
+	AfterlifeDeeds []Deed   `json:"afterlife_deeds,omitempty"`
 }
 
 // Chronicle returns the record of every Life the Soul has lived, the one in progress last.
@@ -109,6 +110,10 @@ func (s *Soul) Chronicle() []LifeRecord {
 	records := slices.Clone(s.records)
 	for i := range records {
 		records[i].Identity.Gifts = slices.Clone(records[i].Identity.Gifts)
+		records[i].AfterlifeDeeds = slices.Clone(records[i].AfterlifeDeeds)
+	}
+	if s.after != nil && len(records) > 0 {
+		records[len(records)-1].AfterlifeDeeds = s.after.Deeds()
 	}
 	return records
 }

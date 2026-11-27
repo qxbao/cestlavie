@@ -133,6 +133,9 @@ func (s *Service) chronicleLife(rec engine.LifeRecord) *pb.ChronicleLife {
 		l.RealmName = r.Name
 	}
 	l.Scenarios = scenarioNames(s.c, rec.Scenarios)
+	for _, d := range rec.AfterlifeDeeds {
+		l.AfterlifeDeeds = append(l.AfterlifeDeeds, deedPB(d))
+	}
 	l.RealmNames = []string{}
 	for _, id := range rec.Realms {
 		if r := s.c.Afterlife.Realm(id); r != nil {
