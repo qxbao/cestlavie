@@ -26,11 +26,12 @@ Do not copy the name, text or UI of 1in8b.
 
 ## Scenes and graphics
 
-- Every year and every card is staged as a **shadow-puppet play** in the spirit of Javanese wayang kulit (reference: `docs/reference/wayang-kulit-reference.png`). One shared stage frames every scene: an ivory screen backlit by an oil lamp that flickers, a rail at the bottom where puppets are planted, gunungan (tree-of-life) shapes on both sides, a dark audience silhouette in the foreground. Each Life is one play on the stage of the Cycle.
-- Figures are puppets in profile with jointed arms, visible control rods, perforated ornament the lamp shines through and painted fills with gold edges; their costume and silhouette follow the Territory and era (áo dài/khăn đóng, Qing robes, sari/dhoti, Western dress, period uniforms).
-- Depth follows shadow-play physics: puppets pressed to the screen are sharp and coloured, puppets held back become larger, darker, blurred shadows; plus the screen backdrop and the audience foreground.
-- In the Afterlife the lamp colour follows the Realm (Underworld cold blue, Hell red, Heavenly Court gold) and the backdrop changes; the stage stays. A new year pulls the old puppets down and plants new ones with a lamp flicker; decision cards appear as the narrator's (dalang's) lines at the edge of the screen; all motion is off under reduced motion.
-- Drawn in code (SVG) from a part atlas kept apart from the renderer, so hand-drawn puppets can replace it later. Not pixel art, nothing resembling 1in8b.
+- Every year and every card is shown as a **pixel-art diorama** (ADR 0009): the setting of the Territory and era, with the Figures of the roster at their age in front of it. The look is this game's own (palette, composition, sprites); nothing may be modelled on 1in8b.
+- Figures' costume and silhouette follow the Territory and era (áo dài/khăn đóng, Qing robes, sari/dhoti, Western dress, period uniforms).
+- Depth is shown by shadow: near Figures are drawn in colour, far Figures are dark, colourless silhouettes (never blurred).
+- In the Afterlife the light colour follows the Realm (Underworld cold blue, Hell red, Heavenly Court gold) and the backdrop changes. Decision cards appear as the narrator's line at the lower edge of the scene; all motion is off under reduced motion.
+- Drawn from a sprite atlas kept apart from the renderer, so hand-drawn sprites can replace it later.
+- A **portrait** sits beside the name in the identity block. In a Life (and at Judgment and on the death screen) it is the player at their age band (child, teen, adult, elder), in the Territory–era costume, or in the work outfit of their Occupation while they hold one; every Occupation names one outfit from a short list (farmer, worker, office, trader, soldier, clergy, healer, student, underworld, artist…) drawn in an old and a modern cut and tinted by the Territory costume. In the Afterlife and at the Rebirth Gate the identity block shows the Soul: a sprite per Role, a rank marker (none, headgear, headgear with gold trim, a halo while reigning) or a faint wandering spirit without a Role, lit by the Realm, translucent during a crossing.
 - The engine sends a **scene descriptor** with every year and card (Life: setting by Territory and era, time/season/weather, Figures from the roster at their age, Pursuit props, event overlays; Afterlife: Realm backdrop and depth, Soul by Role and rank; crossing: mortal scene tinted ghostly, the Soul as a translucent shadow). Cards may add scene tags from a vocabulary checked by contentlint.
 
 ## Content

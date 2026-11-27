@@ -8,7 +8,7 @@ export const vi = {
     intro: "Bạn sống qua nhiều Kiếp, từ lúc chào đời đến Phán xét, rồi bước vào Hậu kiếp. Những lựa chọn của bạn có thể để lại dấu vết qua nhiều Kiếp.",
     warning: "Cảnh báo nội dung 18+",
     themes: "Câu chuyện có thể đề cập đến chiến tranh, tội phạm, chế độ nô lệ, ma túy và những chủ đề đen tối khác.",
-    boundaries: "Trò chơi không có nội dung tình dục liên quan đến người chưa thành niên hay hướng dẫn thực hiện các hành vi nguy hiểm hoặc phạm pháp ngoài đời.",
+    boundaries: "Trò chơi không có nội dung tình dục liên quan đến người chưa thành niên, cũng không hướng dẫn các hành vi nguy hiểm hay phạm pháp ngoài đời.",
     acknowledge: "Tôi đã đọc",
   },
   dismissHint: "Đã hiểu",
@@ -48,11 +48,11 @@ export const vi = {
       dismiss: "Đã hiểu gợi ý về Chi tiêu và đầu tư",
     },
     judgment: {
-      text: "Tôn giáo khi qua đời quyết định cách nhìn nhận những Hành vi của bạn trong Kiếp vừa qua.",
+      text: "Tôn giáo khi qua đời quyết định cách nhìn nhận những Hành vi trong Kiếp vừa qua.",
       dismiss: "Đã hiểu gợi ý về Phán xét",
     },
     afterlife: {
-      text: "Ở Hậu kiếp, thời gian tính theo số năm bạn đã ở Hậu kiếp, kể cả khi chuyển sang Cõi giới khác. Bạn có thể chọn Hướng đi tại đây.",
+      text: "Ở Hậu kiếp, thời gian tính theo tổng số năm bạn lưu lại, kể cả khi chuyển sang Cõi giới khác. Bạn có thể chọn Hướng đi tại đây.",
       dismiss: "Đã hiểu gợi ý về Hậu kiếp",
     },
   },
