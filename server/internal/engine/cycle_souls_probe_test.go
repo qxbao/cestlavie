@@ -159,24 +159,27 @@ func csChildren(figs []engine.Figure) (alive, all int) {
 	return alive, all
 }
 
-// csFindSeed returns the first seed whose first Life (played as csPlay does) ends with a roster
-// that pass accepts.
+const csReplayYears, csReplayActions = 80, 300
+
+// csFindSeed finds a first Life with the requested roster and enough Afterlife
+// years to exercise a long replay.
 func csFindSeed(t *testing.T, c *content.Bundle, family bool, pass func([]engine.Figure) bool) uint64 {
 	t.Helper()
 	for seed := uint64(1); seed <= 300; seed++ {
-		if _, _, _, figs := csPlay(t, c, seed, family, 0, 1<<20); figs != nil && pass(figs) {
+		_, _, end, figs := csPlay(t, c, seed, family, csReplayYears, csReplayActions)
+		if figs != nil && pass(figs) && end.After != nil && end.After.Year >= csReplayYears {
 			return seed
 		}
 	}
-	t.Fatal("no seed in 1..300 gives a first Life with the wanted lineage")
+	t.Fatal("no seed in 1..300 gives the wanted lineage and a long Afterlife")
 	return 0
 }
 
 func csReplayExact(t *testing.T, c *content.Bundle, seed uint64, family bool) {
 	t.Helper()
-	log, _, played, _ := csPlay(t, c, seed, family, 80, 300)
-	if played.After == nil && played.Lives < 2 {
-		t.Fatalf("seed %d: the Soul never reached the Afterlife (stage %s)", seed, played.Stage)
+	log, _, played, _ := csPlay(t, c, seed, family, csReplayYears, csReplayActions)
+	if played.After == nil || played.After.Year < csReplayYears {
+		t.Fatalf("seed %d: the Soul stopped before %d Afterlife years (stage %s)", seed, csReplayYears, played.Stage)
 	}
 	// Pass the resolved Origin, as ReplaySoul asks.
 	first, err := engine.StartSoul(c, seed, engine.Birth{})
@@ -211,10 +214,10 @@ func TestCycleSoulsProbe(t *testing.T) {
 	t.Run("several Souls of one player played one after another stay independent", func(t *testing.T) {
 		kin := csFindSeed(t, c, true, func(f []engine.Figure) bool { alive, _ := csChildren(f); return alive >= 1 })
 		other := csFindSeed(t, c, false, func(f []engine.Figure) bool { _, all := csChildren(f); return all == 0 })
-		_, yearsAlone, aloneEnd, _ := csPlay(t, c, kin, true, 80, 300)
-		csPlay(t, c, other, false, 80, 300) // another Soul of the same player, played in between
-		csPlay(t, c, kin+1000, true, 80, 300)
-		_, yearsAfter, afterEnd, _ := csPlay(t, c, kin, true, 80, 300)
+		_, yearsAlone, aloneEnd, _ := csPlay(t, c, kin, true, csReplayYears, csReplayActions)
+		csPlay(t, c, other, false, csReplayYears, csReplayActions) // another Soul of the same player, played in between
+		csPlay(t, c, kin+1000, true, csReplayYears, csReplayActions)
+		_, yearsAfter, afterEnd, _ := csPlay(t, c, kin, true, csReplayYears, csReplayActions)
 		if a, b := csJSON(t, yearsAlone), csJSON(t, yearsAfter); a != b {
 			t.Fatal("the same Soul shows different years once other Souls were played in the same process: cross-Soul data must enter only as recorded input")
 		}

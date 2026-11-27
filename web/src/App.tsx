@@ -386,7 +386,7 @@ function DecisionCard({ decision, busy, onChoose }: { decision: Decision; busy: 
       {(crossing || quest) && (
         <p className="text-xs uppercase tracking-wide text-stone-400">{aria}</p>
       )}
-      <h2 className="text-lg font-semibold">{decision.title}</h2>
+      <h2 className="text-lg font-semibold text-stone-100">{decision.title}</h2>
       {decision.mortal && <MortalPlace m={decision.mortal} />}
       <div className="mt-3 flex flex-wrap gap-2">
         {decision.choices.map((c) => (

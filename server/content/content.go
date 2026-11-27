@@ -54,38 +54,41 @@ func StatRange(s string) (lo, hi int) {
 
 // Env is the environment condition expressions are evaluated in.
 type Env struct {
-	Age        int            `expr:"age"`
-	Year       int            `expr:"year"`
-	Health     int            `expr:"health"`
-	Happiness  int            `expr:"happiness"`
-	Relations  int            `expr:"relations"`
-	Knowledge  int            `expr:"knowledge"`
-	Wealth     int            `expr:"wealth"`
-	Power      int            `expr:"power"`
-	Renown     int            `expr:"renown"`
-	Heat       int            `expr:"heat"`
-	Underworld int            `expr:"underworld"`
-	Devotion   int            `expr:"devotion"`
-	Skills     map[string]int `expr:"skills"` // by Skill id
-	Alive      map[string]int `expr:"alive"`  // living Figures by role
-	Standing   string         `expr:"standing"`
-	Sex        string         `expr:"sex"`
-	Territory  string         `expr:"territory"`
-	Polity     string         `expr:"polity"`
-	Pursuit    string         `expr:"pursuit"`
-	Secondary  string         `expr:"secondary"`
-	GDP        float64        `expr:"gdp"`  // Territory–year GDP per capita (thousand international dollars)
-	Gini       float64        `expr:"gini"` // Territory–year income inequality, 0–1
-	Faith      string         `expr:"faith"`
-	Branch     string         `expr:"branch"`   // the denomination within the Faith ("" if it has none)
-	Memory     int            `expr:"memory"`   // past-life memory carried into the Life (an Anomaly needs some)
-	Familiar   int            `expr:"familiar"` // the player's other Souls a familiar stranger can come from (an Anomaly needs one)
-	Realm      string         `expr:"realm"`    // the Realm of the Afterlife ("" in a Life)
-	Soul       map[string]int `expr:"soul"`     // Cosmology stats by id, in the Afterlife
-	Role       string         `expr:"role"`     // the Afterlife Role held ("" if none)
-	Rank       string         `expr:"rank"`     // the rank id in that Role
-	Kalpa      int            `expr:"kalpa"`    // the Soul's Kalpa (1 = the first; an Anomaly of a former Kalpa needs more)
-	Unrest     float64        `expr:"unrest"`   // unrest the World Line adds to the Territory–year (0 without a scenario)
+	Age             int             `expr:"age"`
+	Year            int             `expr:"year"`
+	Health          int             `expr:"health"`
+	Happiness       int             `expr:"happiness"`
+	Relations       int             `expr:"relations"`
+	Knowledge       int             `expr:"knowledge"`
+	Wealth          int             `expr:"wealth"`
+	Power           int             `expr:"power"`
+	Renown          int             `expr:"renown"`
+	Heat            int             `expr:"heat"`
+	Underworld      int             `expr:"underworld"`
+	Devotion        int             `expr:"devotion"`
+	Skills          map[string]int  `expr:"skills"` // by Skill id
+	Alive           map[string]int  `expr:"alive"`  // living Figures by role
+	Standing        string          `expr:"standing"`
+	Sex             string          `expr:"sex"`
+	Territory       string          `expr:"territory"`
+	Polity          string          `expr:"polity"`
+	Pursuit         string          `expr:"pursuit"`
+	Secondary       string          `expr:"secondary"`
+	GDP             float64         `expr:"gdp"`  // Territory–year GDP per capita (thousand international dollars)
+	Gini            float64         `expr:"gini"` // Territory–year income inequality, 0–1
+	Faith           string          `expr:"faith"`
+	Branch          string          `expr:"branch"`   // the denomination within the Faith ("" if it has none)
+	Memory          int             `expr:"memory"`   // past-life memory carried into the Life (an Anomaly needs some)
+	Familiar        int             `expr:"familiar"` // the player's other Souls a familiar stranger can come from (an Anomaly needs one)
+	Realm           string          `expr:"realm"`    // the Realm of the Afterlife ("" in a Life)
+	Soul            map[string]int  `expr:"soul"`     // Cosmology stats by id, in the Afterlife
+	Role            string          `expr:"role"`     // the Afterlife Role held ("" if none)
+	Rank            string          `expr:"rank"`     // the rank id in that Role
+	Kalpa           int             `expr:"kalpa"`    // the Soul's Kalpa (1 = the first; an Anomaly of a former Kalpa needs more)
+	Unrest          float64         `expr:"unrest"`   // unrest the World Line adds to the Territory–year (0 without a scenario)
+	Occupation      string          `expr:"occupation"`
+	OccupationYears int             `expr:"occupation_years"`
+	Credentials     map[string]bool `expr:"credentials"`
 }
 
 // Life is the shared configuration of a Life (life.yml).
@@ -159,7 +162,9 @@ type Outcome struct {
 	// Branch is the denomination a Conversion joins (default: the main branch of the Faith in the Territory).
 	Branch string `yaml:"branch"`
 	// Atheism is the confirmed, deliberate rejection of every Faith: the Life ends in Dissolution.
-	Atheism bool `yaml:"atheism"`
+	Atheism    bool   `yaml:"atheism"`
+	Employment string `yaml:"employment"` // demote or dismiss the current Occupation
+	Credential string `yaml:"credential"`
 }
 
 // Choice is one option of a decision card.
@@ -188,8 +193,9 @@ type Event struct {
 	Outcomes []Outcome `yaml:"outcomes"`
 	Choices  []Choice  `yaml:"choices"`
 
-	program *vm.Program
-	bucket  *bucket // the Territory and years of its brief, nil without one
+	program  *vm.Program
+	bucket   *bucket        // the Territory and years of its brief, nil without one
+	jobRanks map[string]int // earliest rank that can draw this card, by Occupation
 }
 
 // bucket is the Territory and year span (both ends included) of a brief "<territory>/<from>-<to>".
@@ -203,6 +209,15 @@ type bucket struct {
 // so history cards of other buckets cost almost nothing however many there are. True for a card with no brief.
 func (e *Event) InBucket(territory string, year int) bool {
 	return e.bucket == nil || e.bucket.territory == territory && year >= e.bucket.from && year <= e.bucket.to
+}
+
+// InOccupation reports whether a rank card is available to the current Occupation.
+func (e *Event) InOccupation(id string, rank int) bool {
+	if len(e.jobRanks) == 0 {
+		return true
+	}
+	first, ok := e.jobRanks[id]
+	return ok && rank >= first
 }
 
 // Eligible reports whether the event's condition holds for env.
@@ -220,17 +235,22 @@ func (e *Event) Eligible(env Env) (bool, error) {
 
 // Bundle is all content, loaded and validated.
 type Bundle struct {
-	Version   string // content hash, stored with the Life so it can be reproduced
-	Life      Life
-	World     *World
-	Afterlife *Afterlife
-	Scene     *SceneVocab // the scene vocabulary and what scenes are inferred from
-	Pursuits  []*Pursuit  // in file order; exactly one is the default
-	Events    []*Event    // ordered by id so results are deterministic
-	Scenarios []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
-	byID      map[string]*Event
-	briefs    map[string]*Brief
-	names     map[string]*nameBook
+	Version     string // content hash, stored with the Life so it can be reproduced
+	Life        Life
+	World       *World
+	Afterlife   *Afterlife
+	Scene       *SceneVocab // the scene vocabulary and what scenes are inferred from
+	Pursuits    []*Pursuit  // in file order; exactly one is the default
+	Events      []*Event    // ordered by id so results are deterministic
+	Scenarios   []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
+	byID        map[string]*Event
+	briefs      map[string]*Brief
+	names       map[string]*nameBook
+	Occupations []*Occupation
+	Retirement  []RetirementRule
+	occupations map[string]*Occupation
+	Credentials []*Credential
+	credentials map[string]*Credential
 }
 
 // Event looks an event up by id.
@@ -264,6 +284,8 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	b.loadAfterlife(files, add)
 	rawP, okP := files["pursuits.yml"]
 	b.loadPursuits(rawP, okP, func(err error) { add("pursuits.yml", err) })
+	b.loadCredentials(files["credentials.yml"], func(err error) { add("credentials.yml", err) })
+	b.loadOccupations(files["occupations.yml"], func(err error) { add("occupations.yml", err) })
 	b.checkScene(add)
 	for _, id := range StandingIDs {
 		if m, ok := b.Life.Modifiers.Standing[id]; !ok || m <= 0 {
@@ -328,6 +350,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 			add(s.file, err)
 		}
 	}
+	b.linkRankCards(func(err error) { add("occupations.yml", err) })
 	if b.Life.Debt != nil {
 		for _, id := range []string{DebtOfferID, DebtDueID} {
 			if event := b.Event(id); event == nil || !event.DebtDecision {
@@ -385,6 +408,11 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		}
 	}
 	switch {
+	case e.ID == JobOfferID:
+		if e.When != "false" || len(e.Choices) != 1 || e.Choices[0].ID != JobDeclineID ||
+			len(e.Outcomes) != 0 || len(e.Realms) != 0 || e.DebtDecision {
+			bad("job_offer requires when: 'false', the job_decline choice, and no outcomes or Realms")
+		}
 	case e.DebtDecision:
 		if (e.ID != DebtOfferID && e.ID != DebtDueID) || len(e.Outcomes) != 0 ||
 			len(e.Choices) != 0 || len(e.Realms) != 0 || e.Title == "" || e.Text == "" {
@@ -417,6 +445,15 @@ func (b *Bundle) checkEvent(e *Event) []error {
 func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	eventID := e.ID
 	var errs []error
+	if o.Employment != "" && o.Employment != "demote" && o.Employment != "dismiss" {
+		errs = append(errs, fmt.Errorf("event %q %s: unknown employment effect %q", eventID, where, o.Employment))
+	}
+	if o.Credential != "" && b.Credential(o.Credential) == nil {
+		errs = append(errs, fmt.Errorf("event %q %s: broken reference credential=%q", eventID, where, o.Credential))
+	}
+	if len(e.Realms) != 0 && (o.Employment != "" || o.Credential != "") {
+		errs = append(errs, fmt.Errorf("event %q %s: employment effects require a Life card", eventID, where))
+	}
 	if o.Weight <= 0 {
 		errs = append(errs, fmt.Errorf("event %q %s: weight must be > 0", eventID, where))
 	}
@@ -453,7 +490,7 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 		}
 	}
 	if o.Then != "" {
-		if target := b.byID[o.Then]; target == nil || target.DebtDecision {
+		if target := b.byID[o.Then]; target == nil || target.DebtDecision || target.ID == JobOfferID {
 			errs = append(errs, fmt.Errorf("event %q %s: broken reference then=%q", eventID, where, o.Then))
 		}
 	}

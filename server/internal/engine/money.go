@@ -140,6 +140,15 @@ func (l *Life) openMoneyYear() {
 		l.money.IncomeRank = birthIncomeRank(l.origin.IncomeFifth)
 	}
 	l.money.YearlyIncome = l.market.incomeAtRank(l.money.IncomeRank)
+	if job := l.work.job; job != nil {
+		l.money.YearlyIncome *= job.Ranks[l.work.rank].Income * (0.9 + float64(l.skills[job.Skill])/500)
+	} else if l.work.retired {
+		l.money.YearlyIncome *= l.retirement(l.year).Pension
+	}
+	if l.work.job != nil || l.work.retired {
+		z := math.Log(l.money.YearlyIncome/l.market.medianIncome) / (l.market.incomeSpread * math.Sqrt2)
+		l.money.IncomeRank = int(math.Round(50 * (1 + math.Erf(z))))
+	}
 	l.money.LastYearChange, l.money.Budget, l.money.BelowSubsistence = 0, Budget{}, false
 }
 

@@ -111,6 +111,18 @@ func ReplaySoulBeforeChoice(c *content.Bundle, seed uint64, b Birth, log []strin
 		return nil, err
 	}
 	for i, id := range log {
+		if year, focus, ok := parseFocusAction(id); ok {
+			if err := s.SetFocus(year, focus); err != nil {
+				return nil, fmt.Errorf("replay action #%d: %w", i, err)
+			}
+			continue
+		}
+		if isWorkAction(id) {
+			if _, err := s.ApplyWorkAction(id); err != nil {
+				return nil, fmt.Errorf("replay action #%d: %w", i, err)
+			}
+			continue
+		}
 		if year, main, second, ok := parsePursuitAction(id); ok {
 			if err := s.SetPursuit(year, main, second); err != nil {
 				return nil, fmt.Errorf("replay action #%d: %w", i, err)
@@ -344,6 +356,30 @@ func (s *Soul) Choose(id string) ([]Entry, error) {
 		return s.dropImprint(id)
 	}
 	return nil, fmt.Errorf("nothing to choose (stage %s)", s.stage)
+}
+
+// ApplyWorkAction applies a dated action to the current Life.
+func (s *Soul) ApplyWorkAction(action string) ([]Entry, error) {
+	if s.stage != StageLife {
+		return nil, fmt.Errorf("work actions require a living Life")
+	}
+	entries, err := s.life.ApplyWorkAction(action)
+	if s.life.Status() == Dead {
+		s.endLife()
+	}
+	return entries, err
+}
+
+// SetFocus changes the current Life's Focus, as for Life.SetFocus.
+func (s *Soul) SetFocus(year int, id string) error {
+	if s.stage != StageLife {
+		return fmt.Errorf("Focus changes require a living Life")
+	}
+	err := s.life.SetFocus(year, id)
+	if s.life.Status() == Dead {
+		s.endLife()
+	}
+	return err
 }
 
 // SetPursuit changes the Pursuit of the Life, or the Realm Pursuit of the Afterlife, as for Life.SetPursuit.

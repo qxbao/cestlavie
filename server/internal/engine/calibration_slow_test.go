@@ -35,6 +35,7 @@ func TestSimulatedMortalityMatchesTables(t *testing.T) {
 			c := loadSample(t)
 			c.Life.EventChance = 0 // no random event cards
 			c.Life.Debt = nil      // no scheduled loan decisions
+			c.Occupations = nil    // no job boards
 			w := c.World
 			tr := w.Territory(s.territory)
 			frozen := *tr.At(s.year)

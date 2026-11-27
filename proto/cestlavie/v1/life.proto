@@ -22,6 +22,8 @@ service LifeService {
   // the next year; the response carries the re-simulated years after at_year, which replace
   // whatever the client had queued. An unavailable Pursuit is rejected (INVALID_ARGUMENT).
   rpc SetPursuit(SetPursuitRequest) returns (SetPursuitResponse);
+  // ActOnWork runs a dated Life action and replaces the stretch after at_year.
+  rpc ActOnWork(ActOnWorkRequest) returns (ActOnWorkResponse);
   // ListSouls lists every Soul of the account (running or closed), to continue one or start another.
   rpc ListSouls(ListSoulsRequest) returns (ListSoulsResponse);
   // GetChronicle returns the record of the account's closed Souls (Dissolution or Abiding), every Life of each.
@@ -274,6 +276,31 @@ message Legacy {
   int32 historical_mark = 6; // infamy counts exactly like fame
 }
 
+message JobOffer {
+  string id = 1;
+  string name = 2;
+  string pursuit = 3;
+  string sector = 4;
+}
+
+message CredentialView {
+  string id = 1;
+  string name = 2;
+  bool recognised = 3;
+  bool forged = 4;
+}
+
+message WorkView {
+  string occupation = 1;
+  string occupation_name = 2;
+  string rank = 3;
+  string rank_name = 4;
+  repeated JobOffer offers = 5;
+  bool retired = 6;
+  repeated CredentialView credentials = 7;
+  string focus = 8;
+}
+
 message Year {
   int32 year = 1;
   int32 age = 2;
@@ -300,6 +327,7 @@ message Year {
   AfterlifeIncome afterlife_income = 16;
   // Use these while displaying this year. Gate and potion scenes use LifeView.afterlife_spending.
   repeated AfterlifeSpendOption afterlife_spending = 17;
+  WorkView work = 18; // Life only, at the same moment as stats
 }
 
 // The verdict of Judgment, shown as a qualitative scene (no numbers).
@@ -405,6 +433,9 @@ message LifeView {
   AfterlifeMoney afterlife_money = 40; // absent outside a funded Afterlife
   repeated AfterlifeSpendOption afterlife_spending = 41;
   repeated Deed afterlife_deeds = 42; // active Afterlife, or the one just completed at rebirth
+  WorkView work = 43;
+  repeated JobOffer occupations = 44; // catalogue for direct applications
+  repeated CredentialView credential_catalogue = 45;
 }
 
 message CreateGuestSoulRequest {
@@ -467,6 +498,21 @@ message SetPursuitResponse {
 }
 
 // One Soul of the account, for the list where the player continues one or starts another.
+message ActOnWorkRequest {
+  string life_id = 1;
+  int32 decision_no = 2;
+  int32 at_year = 3;
+  // focus, search, accept, apply, retire, study_credential, night_school, buy, or forge.
+  string action = 4;
+  string target = 5; // Focus, Occupation or Credential id when needed.
+}
+
+message ActOnWorkResponse {
+  LifeView life = 1;
+  repeated Year years = 2;
+  repeated Entry outcome = 3;
+}
+
 message SoulSummary {
   string life_id = 1;
   string status = 2; // running | dissolved | abided

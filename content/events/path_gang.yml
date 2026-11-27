@@ -126,50 +126,6 @@
           text: Đàn anh chê bạn yếu tay.
           effects: { underworld: -3, relations: -2 }
 
-- id: gang_boss
-  status: reviewed
-  title: Chiếc ghế đầu
-  text: Một tay đầu sỏ vừa ngã ngựa, cả địa bàn đang trống ghế cầm đầu.
-  when: age >= 25 && underworld >= 55
-  pursuits: [gang]
-  weight: 7
-  choices:
-    - id: seize
-      label: Thâu tóm địa bàn
-      outcomes:
-        - weight: 1.5
-          text: Bạn ngồi lên ghế đầu, hàng chục tay chân răm rắp nghe lệnh.
-          effects: { money: 2.2, power: 14, underworld: 5, heat: 15, renown: -3 }
-          deeds: [violence]
-          odds:
-            - { when: "alive.accomplice >= 2", mult: 1.6, why: bạn có nhiều người trung thành sau lưng }
-            - { when: "skills.combat >= 40", mult: 1.3, why: không ai dám thách thức bạn trực tiếp }
-        - weight: 2
-          bad: true
-          text: Phe đối thủ đánh úp, bạn mất cả tiền bạc lẫn thế lực.
-          effects: { money: -1.4, power: -12, health: -8, heat: 20 }
-          deeds: [violence]
-          then: arrest
-    - id: front
-      label: Đứng sau giật dây, đẩy người lên thay
-      outcomes:
-        - weight: 3
-          text: Bạn nắm thực quyền trong bóng tối, chẳng cần lộ mặt.
-          effects: { money: 0.7, power: 5, underworld: 3, heat: 5 }
-          skills: { persuasion: 1 }
-          odds:
-            - { when: "skills.persuasion >= 35", mult: 1.4, why: bạn thu phục được người dưới trướng }
-        - weight: 1
-          bad: true
-          text: Kẻ được bạn dựng lên bỗng trở mặt phản bội.
-          effects: { money: -0.5, power: -4, underworld: -5 }
-    - id: retire
-      label: Rút lui lúc đang thắng thế
-      outcomes:
-        - weight: 1
-          text: Bạn rửa tay gác kiếm, mang theo số tiền đã gom được.
-          effects: { underworld: -15, heat: -15, money: 0.4, happiness: 3 }
-
 - id: gang_front_business
   status: reviewed
   title: Vỏ bọc làm ăn

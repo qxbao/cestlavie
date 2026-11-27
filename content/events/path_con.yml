@@ -224,36 +224,6 @@
           text: Người kia nguôi ngoai, đổi lại túi bạn vơi đi một khoản.
           effects: { money: -0.6, heat: -12 }
 
-- id: con_partner
-  status: reviewed
-  title: Đồng bọn đòi chia phần
-  text: Kẻ chung hội chung thuyền đòi chia đôi phần lợi, dù chính bạn là người bày ra cả ván cờ.
-  when: age >= 20 && alive.accomplice >= 1
-  pursuits: [con]
-  weight: 5
-  choices:
-    - id: split
-      label: Chấp nhận chia đều
-      outcomes:
-        - weight: 3
-          text: Hai bên đều hả hê, tình nghĩa càng thêm bền chặt.
-          effects: { money: -0.5, heat: -4 }
-    - id: cheat
-      label: Nuốt phần lớn, lừa luôn đồng bọn
-      outcomes:
-        - weight: 2
-          text: Người kia ngây thơ chẳng mảy may nghi ngờ.
-          effects: { money: 1.0 }
-          skills: { deception: 1 }
-          deeds: [fraud]
-        - weight: 2
-          bad: true
-          text: Đồng bọn đánh hơi thấy gian trá, lập tức trở mặt đi tố cáo.
-          effects: { money: -1.2, heat: 22, renown: -5, relations: -3 }
-          figures:
-            - { role: enemy, attachment: 10, loyalty: 0 }
-          then: arrest
-
 - id: con_grand_score
   status: reviewed
   title: Mối làm ăn đời người

@@ -1,0 +1,364 @@
+package engine
+
+import (
+	"fmt"
+	"math/rand/v2"
+	"slices"
+	"strconv"
+	"strings"
+
+	"cestlavie/server/content"
+)
+
+type JobOffer struct {
+	ID      string `json:"id"`
+	Name    string `json:"name"`
+	Pursuit string `json:"pursuit"`
+	Sector  string `json:"sector"`
+}
+
+// OccupationView identifies the current Occupation and rank.
+type OccupationView struct {
+	ID   string `json:"id"`
+	Rank string `json:"rank"`
+}
+
+type WorkView struct {
+	Occupation     string           `json:"occupation,omitempty"`
+	OccupationName string           `json:"occupation_name,omitempty"`
+	Rank           string           `json:"rank,omitempty"`
+	RankName       string           `json:"rank_name,omitempty"`
+	Offers         []JobOffer       `json:"offers,omitempty"`
+	Retired        bool             `json:"retired,omitempty"`
+	Credentials    []CredentialView `json:"credentials,omitempty"`
+	Focus          string           `json:"focus,omitempty"`
+}
+
+type employment struct {
+	job           *content.Occupation
+	rank          int
+	since         int
+	hired         int
+	retired       bool
+	offers        []JobOffer // set while the corresponding Decision is pending
+	searching     bool
+	nextOfferYear int
+}
+
+// Occupation returns the current Occupation and rank, or empty IDs when unemployed.
+func (l *Life) Occupation() OccupationView {
+	if job := l.work.job; job != nil {
+		return OccupationView{ID: job.ID, Rank: job.Ranks[l.work.rank].ID}
+	}
+	return OccupationView{}
+}
+
+func (l *Life) Work() WorkView {
+	w := WorkView{Offers: slices.Clone(l.work.offers), Retired: l.work.retired, Focus: l.focus}
+	if job := l.work.job; job != nil {
+		held := l.Occupation()
+		w.Occupation, w.OccupationName = held.ID, job.Name
+		w.Rank, w.RankName = held.Rank, job.Ranks[l.work.rank].Name
+	}
+	if len(l.credentials) > 0 {
+		env := l.workEnv(l.year)
+		for _, c := range l.c.Credentials {
+			if forged, held := l.credentials[c.ID]; held {
+				w.Credentials = append(w.Credentials, CredentialView{ID: c.ID, Name: c.Name, Recognised: env.Credentials[c.ID], Forged: forged})
+			}
+		}
+	}
+	return w
+}
+
+// WorkOptions lists the Occupations available for direct applications and Credentials on offer.
+func (l *Life) WorkOptions() ([]JobOffer, []CredentialView) {
+	env := l.workEnv(l.year)
+	var jobs []JobOffer
+	if env.Age >= adultAge && !l.work.retired {
+		for _, o := range l.c.Occupations {
+			if o != l.work.job && o.CanApply(env) {
+				jobs = append(jobs, JobOffer{ID: o.ID, Name: o.Name, Pursuit: o.Pursuit, Sector: o.Sector})
+			}
+		}
+	}
+	var credentials []CredentialView
+	if env.Age >= 14 {
+		for _, c := range l.c.Credentials {
+			if c.Recognised(env) {
+				credentials = append(credentials, CredentialView{ID: c.ID, Name: c.Name, Recognised: true})
+			}
+		}
+	}
+	return jobs, credentials
+}
+
+// WorkAction encodes a dated player action in the choice log.
+func WorkAction(year int, kind, target string) string {
+	return fmt.Sprintf("work:%d:%s:%s", year, kind, target)
+}
+
+func isWorkAction(action string) bool { return strings.HasPrefix(action, "work:") }
+
+// ApplyWorkAction applies a selection made at the displayed year.
+func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
+	parts := strings.Split(action, ":")
+	if len(parts) != 4 || parts[0] != "work" {
+		return nil, fmt.Errorf("invalid work action %q", action)
+	}
+	at, err := strconv.Atoi(parts[1])
+	if err != nil {
+		return nil, fmt.Errorf("invalid work action year %q", parts[1])
+	}
+	if err := l.advanceToWorkYear(at); err != nil {
+		return nil, err
+	}
+	kind, target := parts[2], parts[3]
+	switch kind {
+	case studyCredentialAction, "night_school", "buy", "forge":
+		return l.acquireCredential(at, kind, target)
+	}
+	if at-l.birthYear < adultAge || l.work.retired {
+		return nil, fmt.Errorf("work actions require a working-age Life")
+	}
+	switch kind {
+	case "accept":
+		if len(l.work.offers) == 0 {
+			return nil, fmt.Errorf("there is no pending job offer")
+		}
+		return l.Choose(jobChoicePrefix + target)
+	case "search":
+		if len(l.work.offers) == 0 {
+			// Allow the current card to finish before the next offer board.
+			l.work.searching = true
+		}
+		return nil, nil
+	case "apply":
+		job := l.c.Occupation(target)
+		if job == nil || job == l.work.job || !job.CanApply(l.workEnv(at)) {
+			return nil, fmt.Errorf("Occupation %q is unavailable", target)
+		}
+		if l.applicationYear == at {
+			return nil, fmt.Errorf("the Life has already applied this year")
+		}
+		l.applicationYear = at
+		odds := 0.20 + float64(l.skills[job.Skill])*0.004
+		if l.workRand(at, 0xd1b54a32d192ed03).Float64() >= odds {
+			return []Entry{{EventID: "application_declined", Text: "Nơi bạn tìm đến không nhận bạn."}}, nil
+		}
+		return []Entry{l.takeJob(job, at)}, nil
+	case "retire":
+		if at-l.birthYear < l.retirement(at).Age {
+			return nil, fmt.Errorf("this Life has not reached retirement age")
+		}
+		if len(l.work.offers) != 0 {
+			l.finishChoice()
+		}
+		l.work = employment{retired: true}
+		return []Entry{{EventID: "retirement", Text: "Bạn nghỉ hưu."}}, nil
+	default:
+		return nil, fmt.Errorf("unknown work action %q", kind)
+	}
+}
+
+func (l *Life) advanceToWorkYear(at int) error {
+	if l.status == Dead || at < l.year-1 || at < l.birthYear {
+		return fmt.Errorf("year %d is unavailable", at)
+	}
+	for l.status == Running && l.year <= at {
+		l.step()
+	}
+	if l.status == Dead || l.status == Deciding && l.year != at {
+		return fmt.Errorf("the Life cannot act at %d", at)
+	}
+	return nil
+}
+
+func (l *Life) takeJob(job *content.Occupation, year int) Entry {
+	if len(l.work.offers) != 0 {
+		l.finishChoice()
+	}
+	l.work = employment{job: job, since: year + 1, hired: year + 1}
+	return Entry{EventID: "job_accepted", Title: job.Name, Text: "Bạn nhận việc.",
+		Explanation: "Bạn đáp ứng các điều kiện để bắt đầu công việc này."}
+}
+
+const (
+	jobChoicePrefix    = "job:"
+	jobOfferRetryYears = 6
+)
+
+func (l *Life) jobOfferCard() *Decision {
+	if l.Age() < adultAge || l.work.retired ||
+		!l.work.searching && (l.work.job != nil || l.year < l.work.nextOfferYear) {
+		return nil
+	}
+	ev := l.c.Event(content.JobOfferID)
+	if ev == nil {
+		return nil
+	}
+	offers := l.drawOffers(l.year)
+	l.work.searching = false
+	if len(offers) < 2 {
+		return nil
+	}
+	l.work.offers = offers
+	choices := make([]ChoiceOption, 0, len(offers)+1)
+	for _, offer := range offers {
+		choices = append(choices, ChoiceOption{ID: jobChoicePrefix + offer.ID, Label: offer.Name, Risk: RiskLow})
+	}
+	decline := ev.Choices[0]
+	choices = append(choices, ChoiceOption{ID: decline.ID, Label: decline.Label, Risk: l.riskOf(decline.Outcomes)})
+	return &Decision{EventID: ev.ID, Title: ev.Title, Text: ev.Text, Choices: choices, Picture: l.picture(ev.Scene)}
+}
+
+func (l *Life) chooseJobOffer(choiceID string) ([]Entry, error) {
+	if choiceID == content.JobDeclineID {
+		ev := l.c.Event(content.JobOfferID)
+		entry := l.resolve(ev.ID, "", ev.Choices[0].Outcomes, true)
+		l.work.offers = nil
+		// Leave some room for other Life cards before offering work again.
+		l.work.nextOfferYear = l.year + jobOfferRetryYears
+		l.finishChoice()
+		return []Entry{entry}, nil
+	}
+	id, ok := strings.CutPrefix(choiceID, jobChoicePrefix)
+	if ok && slices.ContainsFunc(l.work.offers, func(offer JobOffer) bool { return offer.ID == id }) {
+		if job := l.c.Occupation(id); job != nil && job.Available(l.workEnv(l.year)) {
+			return []Entry{l.takeJob(job, l.year)}, nil
+		}
+	}
+	return nil, fmt.Errorf("job offer choice %q is unavailable", choiceID)
+}
+
+func (l *Life) workEnv(year int) content.Env {
+	env := l.env()
+	env.Year, env.Age, env.Polity = year, year-l.birthYear, l.terr.PolityAt(year).ID
+	if year != l.year {
+		env.Credentials = nil
+		l.setWorkEnv(&env)
+	}
+	return env
+}
+
+func (l *Life) workRand(year int, stream uint64) *rand.Rand {
+	return rand.New(rand.NewPCG(l.seed^stream, uint64(year)+stream))
+}
+
+func (l *Life) drawOffers(year int) []JobOffer {
+	env := l.workEnv(year)
+	var sectors [3][]*content.Occupation
+	for _, o := range l.c.Occupations {
+		if o != l.work.job && o.Available(env) {
+			switch o.Sector {
+			case "agriculture":
+				sectors[0] = append(sectors[0], o)
+			case "industry":
+				sectors[1] = append(sectors[1], o)
+			case "services":
+				sectors[2] = append(sectors[2], o)
+			}
+		}
+	}
+	s := l.terr.At(year).Sectors
+	shares := [3]float64{s.Agriculture, s.Industry, s.Services}
+	rng := l.workRand(year, 0xc6bc279692b5cc83)
+	limit := 2 + rng.IntN(3)
+	offers := make([]JobOffer, 0, limit)
+	for range limit {
+		var weights [3]float64
+		var total float64
+		for i, jobs := range sectors {
+			if len(jobs) != 0 {
+				weights[i] = max(0.000001, shares[i])
+				total += weights[i]
+			}
+		}
+		if total == 0 {
+			break
+		}
+		draw := rng.Float64() * total
+		sector := 0
+		for i, weight := range weights {
+			if weight == 0 {
+				continue
+			}
+			sector = i
+			if draw < weight {
+				break
+			}
+			draw -= weight
+		}
+		jobs := sectors[sector]
+		n := rng.IntN(len(jobs))
+		o := jobs[n]
+		offers = append(offers, JobOffer{ID: o.ID, Name: o.Name, Pursuit: o.Pursuit, Sector: o.Sector})
+		jobs[n] = jobs[len(jobs)-1]
+		sectors[sector] = jobs[:len(jobs)-1]
+	}
+	return offers
+}
+
+func (l *Life) retirement(year int) content.RetirementRule {
+	polity := l.terr.PolityAt(year).ID
+	for _, r := range l.c.Retirement {
+		if r.Polity == polity && year >= r.From && year <= r.To {
+			return r
+		}
+	}
+	return content.RetirementRule{Age: 65}
+}
+
+func (l *Life) advanceWork() []Entry {
+	job := l.work.job
+	if job == nil {
+		return nil
+	}
+	rank := &job.Ranks[l.work.rank]
+	for stat, delta := range rank.Growth.Stats {
+		l.apply(stat, delta)
+	}
+	for skill, delta := range rank.Growth.Skills {
+		l.skills[skill] = min(100, max(0, l.skills[skill]+delta))
+	}
+	if l.work.rank+1 == len(job.Ranks) {
+		return nil
+	}
+	next := &job.Ranks[l.work.rank+1]
+	years := l.year - l.work.since + 1
+	if years < next.MinYears {
+		return nil
+	}
+	env := l.env()
+	if !next.Available(env) {
+		return nil
+	}
+	odds := 0.08 + float64(env.Skills[job.Skill])*0.004 + float64(env.Relations)*0.002 +
+		float64(years-next.MinYears)*0.045 + float64(env.Alive[content.RolePatron])*0.04
+	if job.Kind == "dark" {
+		odds -= float64(env.Heat) * 0.003
+	}
+	if l.workRand(l.year, 0x165667b19e3779f9).Float64() >= min(0.95, max(0.02, odds)) {
+		return nil
+	}
+	l.work.rank++
+	l.work.since = l.year + 1
+	return []Entry{{EventID: "job_promotion", Title: next.Name, Text: "Bạn được thăng bậc.",
+		Explanation: "Kỹ năng, thâm niên và các mối quan hệ góp phần vào cơ hội thăng bậc."}}
+}
+
+func (l *Life) changeEmployment(effect string, entry *Entry) {
+	if l.work.job == nil || effect == "" {
+		return
+	}
+	if effect == "demote" && l.work.rank > 0 {
+		l.work.rank--
+		l.work.since = l.year + 1
+		entry.Text += " Bạn bị giáng bậc."
+		return
+	}
+	if effect == "dismiss" {
+		l.work = employment{}
+		entry.Text += " Bạn mất việc."
+	}
+}

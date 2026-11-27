@@ -1,0 +1,171 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "occupations.yml",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "occupations",
+    "retirement"
+  ],
+  "properties": {
+    "occupations": {
+      "type": "array",
+      "minItems": 60,
+      "maxItems": 80,
+      "items": {
+        "$ref": "#/definitions/occupation"
+      }
+    },
+    "retirement": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/retirement"
+      }
+    }
+  },
+  "definitions": {
+    "occupation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "pursuit",
+        "sector",
+        "kind",
+        "skill",
+        "ranks"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "pursuit": {
+          "type": "string"
+        },
+        "sector": {
+          "enum": [
+            "agriculture",
+            "industry",
+            "services"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "bright",
+            "grey",
+            "dark"
+          ]
+        },
+        "skill": {
+          "$ref": "events.schema.json#/definitions/skill"
+        },
+        "proof_path": {
+          "type": "boolean"
+        },
+        "when": {
+          "type": "string"
+        },
+        "offer_when": {
+          "type": "string"
+        },
+        "credentials": {
+          "$ref": "#/definitions/ids"
+        },
+        "ranks": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/definitions/rank"
+          }
+        }
+      }
+    },
+    "rank": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "income",
+        "cards"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "income": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "min_years": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "when": {
+          "type": "string"
+        },
+        "credentials": {
+          "$ref": "#/definitions/ids"
+        },
+        "cards": {
+          "allOf": [
+            { "$ref": "#/definitions/ids" },
+            { "minItems": 1 }
+          ]
+        },
+        "growth": {
+          "$ref": "pursuits.schema.json#/items/properties/growth"
+        }
+      }
+    },
+    "retirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "polity",
+        "from",
+        "to",
+        "age",
+        "pension"
+      ],
+      "properties": {
+        "polity": {
+          "type": "string"
+        },
+        "from": {
+          "type": "integer"
+        },
+        "to": {
+          "type": "integer"
+        },
+        "age": {
+          "type": "integer",
+          "minimum": 18
+        },
+        "pension": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true
+    }
+  }
+}

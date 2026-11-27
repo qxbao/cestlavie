@@ -47,6 +47,12 @@ func TestDescendantsFeedVenerationAndNoLineageStarves(t *testing.T) {
 			continue
 		}
 		heirs := d.s.Afterlife().Heirs()
+		var childSurnames []string
+		for _, f := range d.s.Life().Figures() {
+			if f.Role == content.RoleChild && f.Alive {
+				childSurnames = append(childSurnames, f.BirthName.Surname)
+			}
+		}
 		var openingMoney float64
 		for _, f := range d.s.Afterlife().Living() {
 			openingMoney += f.Money
@@ -56,15 +62,7 @@ func TestDescendantsFeedVenerationAndNoLineageStarves(t *testing.T) {
 			continue // the Soul had its second death or reached the Gate on the way
 		}
 		a := d.s.Afterlife()
-		father := d.s.Life().Identity().BirthName
-		if d.s.Life().Origin().Sex == "female" {
-			for _, f := range d.s.Life().Figures() {
-				if f.Role == content.RoleSpouse {
-					father = f.BirthName
-					break
-				}
-			}
-		}
+		var lineageSurnames []string
 		var closingMoney float64
 		for _, f := range a.Living() {
 			closingMoney += f.Money
@@ -73,9 +71,12 @@ func TestDescendantsFeedVenerationAndNoLineageStarves(t *testing.T) {
 			if f.Role == content.RoleChild && (f.Name == "" || f.BirthName.Surname == "") {
 				t.Fatalf("descendant has no structured name: %+v", f)
 			}
-			if f.Generation == 1 && f.BirthName.Surname != father.Surname {
-				t.Fatalf("child changed the father's surname entering the Afterlife: %+v", f)
+			if f.Generation == 1 {
+				lineageSurnames = append(lineageSurnames, f.BirthName.Surname)
 			}
+		}
+		if !slices.Equal(childSurnames, lineageSurnames) {
+			t.Fatalf("seed %d: surviving children's surnames changed from %v to %v in the Afterlife", seed, childSurnames, lineageSurnames)
 		}
 		if math.Abs(closingMoney-openingMoney) > 1e-7 {
 			t.Fatalf("seed %d: lineage births and estate transfers changed total Money from %g to %g", seed, openingMoney, closingMoney)

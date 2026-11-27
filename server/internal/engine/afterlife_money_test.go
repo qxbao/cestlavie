@@ -9,11 +9,15 @@ import (
 	"cestlavie/server/internal/engine"
 )
 
+// tenCourtsSeed plays a Life that reaches the Ten Courts with an affordable Meng Po payment. It moved
+// from 10 to 18 when Occupation draws shifted the random stream (as for goldenAfterlifeMoney).
+const tenCourtsSeed = 18
+
 func TestAfterlifeSpendingDuringAdvance(t *testing.T) {
 	c := loadSample(t)
 	c.Afterlife.Roles = nil
 	c.Events = slices.DeleteFunc(c.Events, func(e *content.Event) bool { return len(e.Realms) > 0 })
-	d := afterlifeOf(t, c, 10)
+	d := afterlifeOf(t, c, tenCourtsSeed)
 	if d == nil || d.realm().ID != "ten_courts" {
 		t.Fatal("the fixture needs a Soul in the Ten Courts")
 	}
@@ -30,7 +34,7 @@ func TestAfterlifeSpendingDuringAdvance(t *testing.T) {
 		t.Fatalf("expected an affordable year-12 quote and a later balance, got %+v", year)
 	}
 	choice := year.AfterlifeSpending[quote].ChoiceID
-	soul, err := engine.ReplaySoulBeforeChoice(c, 10, cycleBirth, d.log, choice)
+	soul, err := engine.ReplaySoulBeforeChoice(c, tenCourtsSeed, cycleBirth, d.log, choice)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -40,7 +44,7 @@ func TestAfterlifeSpendingDuringAdvance(t *testing.T) {
 	if soul.Afterlife().Year() != 12 || soul.AfterlifeMoney().Balance != year.AfterlifeMoney-100_000_000 {
 		t.Fatal("the purchase must debit the displayed year, with no income from later years")
 	}
-	replayed, err := engine.ReplaySoul(c, 10, cycleBirth, append(d.log, choice))
+	replayed, err := engine.ReplaySoul(c, tenCourtsSeed, cycleBirth, append(d.log, choice))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -58,7 +62,7 @@ func TestMengPoPaymentSurvivesRebirth(t *testing.T) {
 		t.Fatal("the Underworld needs a Meng Po payment")
 	}
 	spending[i].Chance = 99
-	d := afterlifeOf(t, c, 10)
+	d := afterlifeOf(t, c, tenCourtsSeed)
 	if d == nil || d.realm().ID != "ten_courts" {
 		t.Fatal("the fixture needs a Soul in the Ten Courts")
 	}
@@ -81,7 +85,7 @@ func TestMengPoPaymentSurvivesRebirth(t *testing.T) {
 	if record := d.s.Chronicle()[0]; !reflect.DeepEqual(record.AfterlifeDeeds, deeds) {
 		t.Fatalf("the completed Chronicle record lost the Deed: %+v", record)
 	}
-	replayed, err := engine.ReplaySoul(c, 10, cycleBirth, d.log)
+	replayed, err := engine.ReplaySoul(c, tenCourtsSeed, cycleBirth, d.log)
 	if err != nil {
 		t.Fatal(err)
 	}

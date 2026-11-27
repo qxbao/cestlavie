@@ -93,6 +93,7 @@ func TestLint(t *testing.T) {
 		{"scenario window starts in the fixed past", "", "scenario-bad-window", "the past up to 2025 is fixed"},
 		{"scenario touches an unknown Territory", "", "scenario-unknown-territory", "unknown Territory \"atlantis\""},
 		{"scenario with an unknown modifier", "", "scenario-bad-modifier", "unknown modifier \"luck\""},
+		{"invalid Occupation ladder", "testdata/bad-occupation", "", "must have 3–6 ranks\nwhen expression\nbroken reference credentials=\ninvalid or duplicate card"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -111,8 +112,10 @@ func TestLint(t *testing.T) {
 			if err == nil {
 				t.Fatalf("must report an error containing %q, but was clean", tc.wantErr)
 			}
-			if !strings.Contains(out.String(), tc.wantErr) {
-				t.Fatalf("%q missing from the report:\n%s", tc.wantErr, out.String())
+			for _, want := range strings.Split(tc.wantErr, "\n") {
+				if !strings.Contains(out.String(), want) {
+					t.Fatalf("%q missing from the report:\n%s", want, out.String())
+				}
 			}
 			if n := strings.Count(out.String(), "ERROR"); n != 1 && tc.overlay != "" {
 				t.Fatalf("a bad fixture must produce exactly its own error, got %d:\n%s", n, out.String())

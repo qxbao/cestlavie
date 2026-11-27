@@ -1,0 +1,38 @@
+- id: job_offer
+  status: draft
+  title: Lời mời làm việc
+  text: Có vài nơi đang cần người. Bạn muốn nhận việc nào?
+  when: 'false' # The engine supplies offers from the current labour market.
+  scene: [day]
+  weight: 1
+  choices:
+    - id: job_decline
+      label: Chưa nhận việc
+      outcomes:
+        - weight: 1
+          text: Bạn không nhận lời mời nào.
+
+- id: work_reduction
+  status: draft
+  title: Bớt người làm
+  text: Chủ chỗ làm báo rằng từ mùa tới sẽ cần ít người hơn.
+  when: 'occupation_years >= 7 && occupation in ["field_worker", "farmhand", "herder", "orchard_worker", "dairy_worker", "carpenter", "shop_assistant", "mill_worker"]'
+  scene: [day]
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: Đến cuối mùa, chủ trả công còn thiếu rồi bảo bạn thu xếp ra về.
+      employment: dismiss
+- id: work_demotion
+  status: draft
+  title: Giao lại việc cũ
+  text: Sau một đợt làm ăn thua lỗ, chủ xưởng đổi người phụ trách.
+  when: 'occupation_years >= 4 && occupation in ["loom_worker", "brickmaker", "smith", "mason", "line_worker", "tailor"]'
+  scene: [day]
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: Bạn bị hạ xuống một bậc, phần việc đang giữ giao lại cho người khác.
+      employment: demote

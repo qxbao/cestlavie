@@ -132,49 +132,55 @@ type Year struct {
 	Realm   map[string]int `json:"realm,omitempty"`
 	RealmID string         `json:"realm_id,omitempty"`
 	Picture *Picture       `json:"scene_picture,omitempty"` // the scene of the year (that of the card when there is one)
+	Work    WorkView       `json:"work,omitzero"`
 }
 
 // Life is a running Life.
 type Life struct {
-	c            *content.Bundle
-	seed         uint64 // also mixed into the scene draw, so Lives born the same year see different skies
-	rng          *rand.Rand
-	birthYear    int
-	origin       Origin
-	identity     Identity
-	terr         *content.Territory
-	faith        string  // the Faith the Life holds now (the birth Faith until a Conversion)
-	branch       string  // the denomination within it (the birth one until a Conversion)
-	atheist      bool    // deliberate atheism was confirmed: the Life ends in Dissolution
-	memory       int     // past-life memory carried in (0 for a Soul that drank Meng Po's soup)
-	familiar     int     // the player's other Souls (recorded input): a familiar stranger can only come from them
-	familiarAge  int     // the one age at which a familiar stranger can come (-1 = none this Life)
-	hazard       float64 // individual death-hazard modifier (Birth Standing, income fifth)
-	year         int
-	stats        Stats
-	money        Money
-	moneyOpening float64
-	market       moneyMarket
-	economy      yearlyEconomy
-	loan         loan
-	pendingDebt  string
-	skills       map[string]int
-	main         string // main Pursuit id
-	second       string // secondary Pursuit id, "" if none
-	figures      []Figure
-	figDirty     bool // the roster changed since the last Year snapshot
-	deeds        []Deed
-	happySum     int // sum of yearly Happiness, for the Legacy
-	yearsSeen    int
-	status       Status
-	used         map[string]bool
-	queue        []string
-	pending      *content.Event
-	started      bool                // whether the birth year (age 0) has been emitted
-	endFired     bool                // the End of the Three Worlds already happened during this Life
-	kalpa        int                 // the Kalpa the Life is lived in
-	worldLine    []*content.Scenario // the Soul's World Line in that Kalpa
-	cur          *Year
+	c               *content.Bundle
+	seed            uint64 // also mixed into the scene draw, so Lives born the same year see different skies
+	rng             *rand.Rand
+	birthYear       int
+	origin          Origin
+	identity        Identity
+	terr            *content.Territory
+	faith           string  // the Faith the Life holds now (the birth Faith until a Conversion)
+	branch          string  // the denomination within it (the birth one until a Conversion)
+	atheist         bool    // deliberate atheism was confirmed: the Life ends in Dissolution
+	memory          int     // past-life memory carried in (0 for a Soul that drank Meng Po's soup)
+	familiar        int     // the player's other Souls (recorded input): a familiar stranger can only come from them
+	familiarAge     int     // the one age at which a familiar stranger can come (-1 = none this Life)
+	hazard          float64 // individual death-hazard modifier (Birth Standing, income fifth)
+	year            int
+	stats           Stats
+	money           Money
+	moneyOpening    float64
+	market          moneyMarket
+	economy         yearlyEconomy
+	loan            loan
+	pendingDebt     string
+	skills          map[string]int
+	main            string // main Pursuit id
+	second          string // secondary Pursuit id, "" if none
+	figures         []Figure
+	figDirty        bool // the roster changed since the last Year snapshot
+	deeds           []Deed
+	happySum        int // sum of yearly Happiness, for the Legacy
+	yearsSeen       int
+	status          Status
+	used            map[string]bool
+	queue           []string
+	pending         *content.Event
+	started         bool                // whether the birth year (age 0) has been emitted
+	endFired        bool                // the End of the Three Worlds already happened during this Life
+	kalpa           int                 // the Kalpa the Life is lived in
+	worldLine       []*content.Scenario // the Soul's World Line in that Kalpa
+	cur             *Year
+	work            employment
+	applicationYear int
+	credentials     map[string]bool
+	credentialYear  int
+	focus           string
 }
 
 // Start begins a new Life. The zero Birth draws the year (uniformly over the World range) and
@@ -302,7 +308,7 @@ func (l *Life) Age() int { return l.year - l.birthYear }
 
 // Pending returns the pending decision card (nil if none).
 func (l *Life) Pending() *Decision {
-	if l.pendingDebt != "" {
+	if l.status == Deciding && l.pending == nil {
 		return l.cur.Decision
 	}
 	if l.pending == nil {
@@ -331,6 +337,9 @@ func (l *Life) Advance() []Year {
 func (l *Life) Choose(choiceID string) ([]Entry, error) {
 	if l.status != Deciding {
 		return nil, fmt.Errorf("no pending decision card (status %s)", l.status)
+	}
+	if l.cur != nil && l.cur.Decision.EventID == content.JobOfferID {
+		return l.chooseJobOffer(choiceID)
 	}
 	if l.pendingDebt != "" {
 		e, err := l.chooseDebt(choiceID)
@@ -371,6 +380,18 @@ func Replay(c *content.Bundle, seed uint64, b Birth, log []string) (*Life, error
 		return nil, err
 	}
 	for i, id := range log {
+		if year, focus, ok := parseFocusAction(id); ok {
+			if err := l.SetFocus(year, focus); err != nil {
+				return nil, fmt.Errorf("replay action #%d: %w", i, err)
+			}
+			continue
+		}
+		if isWorkAction(id) {
+			if _, err := l.ApplyWorkAction(id); err != nil {
+				return nil, fmt.Errorf("replay action #%d: %w", i, err)
+			}
+			continue
+		}
 		if year, main, second, ok := parsePursuitAction(id); ok {
 			if err := l.SetPursuit(year, main, second); err != nil {
 				return nil, fmt.Errorf("replay action #%d: %w", i, err)
@@ -440,6 +461,8 @@ func (l *Life) step() Year {
 		y.Entries = append(y.Entries, e)
 	}
 	y.Entries = append(y.Entries, l.yearly()...)
+	l.advanceFocus()
+	y.Entries = append(y.Entries, l.advanceWork()...)
 	y.Open = l.openPursuits()
 
 	if l.money.Debt > 0 {
@@ -448,15 +471,15 @@ func (l *Life) step() Year {
 		}
 	}
 
+	if card := l.jobOfferCard(); card != nil {
+		return l.stopForCard(y, card)
+	}
+
 	if ev := l.pickEvent(); ev != nil {
 		l.used[ev.ID] = true
 		if len(ev.Choices) > 0 {
 			l.pending = ev
-			l.status = Deciding
-			y.Decision = l.decisionOf(ev)
-			l.seal(&y)
-			l.cur = &y
-			return y
+			return l.stopForCard(y, l.decisionOf(ev))
 		}
 		y.Entries = append(y.Entries, l.resolve(ev.ID, ev.Title, ev.Outcomes, false))
 	} else if l.money.Debt == 0 {
@@ -471,8 +494,12 @@ func (l *Life) step() Year {
 
 func (l *Life) stopForDebt(y Year, card *Decision) Year {
 	l.pendingDebt = card.EventID
-	l.status = Deciding
 	card.Picture = l.picture(l.c.Event(card.EventID).Scene)
+	return l.stopForCard(y, card)
+}
+
+func (l *Life) stopForCard(y Year, card *Decision) Year {
+	l.status = Deciding
 	y.Decision = card
 	l.seal(&y)
 	l.cur = &y
@@ -488,6 +515,7 @@ func (l *Life) seal(y *Year) {
 	}
 	y.Stats = l.stats
 	y.Money = l.money
+	y.Work = l.Work()
 	y.Skills = maps.Clone(l.skills)
 	if l.figDirty {
 		y.Figures = l.Figures()
@@ -514,7 +542,7 @@ func (l *Life) env() content.Env {
 			alive[f.Role]++
 		}
 	}
-	return content.Env{
+	env := content.Env{
 		Age: l.Age(), Year: l.year,
 		Health: l.stats.Health, Happiness: l.stats.Happiness,
 		Relations: l.stats.Relations, Knowledge: l.stats.Knowledge,
@@ -526,14 +554,22 @@ func (l *Life) env() content.Env {
 		Pursuit: l.main, Secondary: l.second, Memory: l.memory, Familiar: l.familiarIf(),
 		GDP: e.gdp / 1000, Gini: e.gini, Kalpa: l.kalpa, Unrest: e.unrest,
 	}
+	l.setWorkEnv(&env)
+	return env
 }
 
 // pickEvent takes a queued follow-up first, then draws at random by weight.
 func (l *Life) pickEvent() *content.Event {
+	jobID := ""
+	if l.work.job != nil {
+		jobID = l.work.job.ID
+	}
 	if len(l.queue) > 0 {
 		id := l.queue[0]
 		l.queue = l.queue[1:]
-		return l.c.Event(id)
+		if e := l.c.Event(id); e != nil && e.InOccupation(jobID, l.work.rank) {
+			return e
+		}
 	}
 	if l.rng.Float64() >= l.c.Life.EventChance {
 		return nil
@@ -542,7 +578,7 @@ func (l *Life) pickEvent() *content.Event {
 	var cands []*content.Event
 	var total float64
 	for _, e := range l.c.Events {
-		if e.DebtDecision || (l.used[e.ID] && e.Once) || len(e.Realms) > 0 {
+		if e.DebtDecision || e.ID == content.JobOfferID || (l.used[e.ID] && e.Once) || len(e.Realms) > 0 || !e.InOccupation(jobID, l.work.rank) {
 			continue
 		}
 		if !e.InBucket(l.origin.Territory, l.year) || !l.eligibleScenario(e) {
@@ -592,6 +628,10 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	}
 	pick := outs[pickIdx]
 	e := Entry{EventID: eventID, Title: title, Text: pick.Text}
+	l.changeEmployment(pick.Employment, &e)
+	if credential := l.c.Credential(pick.Credential); credential != nil && credential.Recognised(env) {
+		l.grantCredential(pick.Credential, false)
+	}
 	if fromChoice || len(hits[pickIdx]) > 0 {
 		e.Explanation = l.explain(hits[pickIdx])
 	}

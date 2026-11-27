@@ -262,6 +262,50 @@ func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPur
 	return connect.NewResponse(out), nil
 }
 
+// ActOnWork logs a dated Life action and returns the replacement stretch for the client clock.
+func (s *Service) ActOnWork(ctx context.Context, msg *connect.Request[pb.ActOnWorkRequest]) (*connect.Response[pb.ActOnWorkResponse], error) {
+	req := msg.Msg
+	row, sl, err := s.load(ctx, req.LifeId)
+	if err != nil {
+		return nil, err
+	}
+	if int(req.DecisionNo) != len(row.Choices) || row.Status != statusRunning {
+		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("stale decision_no or closed Soul"))
+	}
+	at := int(req.AtYear)
+	var action string
+	var entries []engine.Entry
+	if req.Action == "focus" {
+		action = engine.FocusAction(at, req.Target)
+		err = sl.SetFocus(at, req.Target)
+	} else {
+		action = engine.WorkAction(at, req.Action, req.Target)
+		entries, err = sl.ApplyWorkAction(action)
+	}
+	if err != nil {
+		return nil, connect.NewError(connect.CodeInvalidArgument, err)
+	}
+	n, err := s.q.AppendChoice(ctx, store.AppendChoiceParams{
+		ID: row.ID, Column2: action, Column3: int32(len(row.Choices)), Snapshot: snapshot(sl),
+	})
+	if err != nil {
+		return nil, connect.NewError(connect.CodeInternal, err)
+	}
+	if n == 0 {
+		return nil, connect.NewError(connect.CodeAborted, errors.New("duplicate action or the Soul changed"))
+	}
+	row.Choices = append(row.Choices, action)
+	years := sl.Advance()
+	out := &pb.ActOnWorkResponse{Life: view(row, sl)}
+	for _, y := range years {
+		out.Years = append(out.Years, yearPB(y))
+	}
+	for _, e := range entries {
+		out.Outcome = append(out.Outcome, entryPB(e))
+	}
+	return connect.NewResponse(out), nil
+}
+
 // load reads the Life row (of the right Soul) and rebuilds the engine by replay.
 func (s *Service) load(ctx context.Context, id string) (store.Life, *engine.Soul, error) {
 	row, err := s.loadRow(ctx, id)
@@ -333,6 +377,12 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		Kalpa: int32(sl.Kalpa()), Scenarios: scenarioNames(sl.Content(), l.Scenarios()),
 		Identity: identityPB(l.Identity()),
 		Money:    moneyPB(l.Money()),
+	}
+	if sl.Stage() == engine.StageLife {
+		v.Work = workPB(l.Work())
+		jobs, credentials := l.WorkOptions()
+		v.Occupations = jobOffersPB(jobs)
+		v.CredentialCatalogue = credentialsPB(credentials)
 	}
 	if id := sl.Arriving(); id != "" {
 		im := sl.Content().Afterlife.Imprint(id)
@@ -504,6 +554,9 @@ func yearPB(y engine.Year) *pb.Year {
 	for _, e := range y.Entries {
 		out.Entries = append(out.Entries, entryPB(e))
 	}
+	if y.Money.CurrencyID != "" {
+		out.Work = workPB(y.Work)
+	}
 	out.Decision = decisionPB(y.Decision)
 	return out
 }
@@ -514,6 +567,34 @@ func spendingPB(options []engine.AfterlifeSpendOption) []*pb.AfterlifeSpendOptio
 		out = append(out, &pb.AfterlifeSpendOption{
 			Id: o.ID, ChoiceId: o.ChoiceID, Title: o.Title, Kind: o.Kind, Price: o.Price, Affordable: o.Affordable,
 		})
+	}
+	return out
+}
+
+func workPB(w engine.WorkView) *pb.WorkView {
+	focus := w.Focus
+	if focus == "" {
+		focus = "balanced"
+	}
+	return &pb.WorkView{
+		Occupation: w.Occupation, OccupationName: w.OccupationName, Rank: w.Rank,
+		RankName: w.RankName, Offers: jobOffersPB(w.Offers), Retired: w.Retired,
+		Credentials: credentialsPB(w.Credentials), Focus: focus,
+	}
+}
+
+func jobOffersPB(offers []engine.JobOffer) []*pb.JobOffer {
+	var out []*pb.JobOffer
+	for _, o := range offers {
+		out = append(out, &pb.JobOffer{Id: o.ID, Name: o.Name, Pursuit: o.Pursuit, Sector: o.Sector})
+	}
+	return out
+}
+
+func credentialsPB(credentials []engine.CredentialView) []*pb.CredentialView {
+	var out []*pb.CredentialView
+	for _, c := range credentials {
+		out = append(out, &pb.CredentialView{Id: c.ID, Name: c.Name, Recognised: c.Recognised, Forged: c.Forged})
 	}
 	return out
 }

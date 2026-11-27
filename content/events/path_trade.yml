@@ -135,35 +135,6 @@
           text: Cơn suy thoái kéo dài quá dự tính, tiền kẹt cứng.
           effects: { money: -0.4, happiness: -2 }
 
-- id: trade_partner
-  status: reviewed
-  title: Người cộng sự
-  text: Có người ngỏ ý góp chung vốn, lời ăn lỗ chịu để mở rộng làm ăn.
-  when: age >= 22 && wealth >= 10
-  pursuits: [trade]
-  weight: 4
-  choices:
-    - id: partner
-      label: Nhận lời hợp tác
-      outcomes:
-        - weight: 3
-          text: Hai bên bù trừ cho nhau, tiền lãi chia đều.
-          effects: { money: 0.9, relations: 2, renown: 5 }
-          figures:
-            - { role: friend, attachment: 45, loyalty: 60 }
-          odds:
-            - { when: "relations >= 50", mult: 1.4, why: bạn biết chọn người đáng tin }
-        - weight: 1
-          bad: true
-          text: Người ta cuỗm một mớ rồi lặn mất tăm.
-          effects: { money: -0.4, relations: -3 }
-    - id: alone
-      label: Tự làm một mình
-      outcomes:
-        - weight: 1
-          text: Bạn giữ trọn quyền quyết định, làm ăn vừa tầm.
-          effects: { money: 0.2 }
-
 - id: trade_guild
   status: reviewed
   title: Hội buôn và thuế má

@@ -52,11 +52,12 @@ func TestDebtChoicesReplay(t *testing.T) {
 					if err != nil {
 						t.Fatal(err)
 					}
-					if r.Life().Money() != after || r.Life().Stats() != d.s.Life().Stats() ||
-						!reflect.DeepEqual(r.Advance(), d.s.Advance()) {
+					sameState := r.Life().Money() == after && r.Life().Stats() == d.s.Life().Stats()
+					years := d.s.Advance()
+					if !sameState || !reflect.DeepEqual(r.Advance(), years) {
 						t.Fatal("the debt choices did not replay exactly")
 					}
-					if action == "work" && (d.s.Life().Money().Debt >= after.Debt || d.s.Life().Money().Budget.DebtPayment <= 0) {
+					if action == "work" && (len(years) == 0 || years[0].Money.Debt >= after.Debt || years[0].Money.Budget.DebtPayment <= 0) {
 						t.Fatal("working off the debt must withhold income and reduce the outstanding balance")
 					}
 					if action == "dark_creditors" {

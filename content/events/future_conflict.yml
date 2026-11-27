@@ -252,19 +252,20 @@
           effects: { happiness: -1 }
 
 - id: future_crash_layoffs
-  status: reviewed
+  status: draft
   scene: [city, desk, day]
-  title: "Thư thôi việc"
-  text: "Cả phòng nhận cùng một bức thư: công ty buộc phải cắt giảm nhân sự. Người ta lặng lẽ thu dọn bàn làm việc."
-  when: "age>=20 && age<=60"
+  title: "Cắt giảm người"
+  text: "Chỗ bạn làm buộc phải cắt giảm người. Ai nấy lặng lẽ thu dọn đồ đạc."
+  when: 'age >= 20 && age <= 60 && occupation != ""'
   scenario: financial_crash
   weight: 8
   once: true
   outcomes:
     - weight: 2
       bad: true
-      text: "Bạn mất việc trong đợt cắt giảm. Mấy tháng sau bạn mới tìm được chỗ làm mới với lương thấp hơn."
+      text: "Đợt cắt giảm lần này có tên bạn."
       effects: { money: -0.6, happiness: -5, relations: -1 }
+      employment: dismiss
     - weight: 1
       text: "Bạn thoát được đợt cắt giảm, nhưng phải gánh thêm phần việc của người đã đi."
       effects: { happiness: -2, health: -2, money: 0.1 }

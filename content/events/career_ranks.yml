@@ -1,0 +1,448 @@
+# Cards referenced by the Occupation catalogue, in addition to their era conditions.
+- id: civil_promotion
+  status: draft
+  title: Cơ hội tiến thân
+  text: Cấp trên đang cần người gánh một việc lớn, nhiều người đang nhắm tới.
+  when: age >= 28 && age <= 62 && power >= 20
+  pursuits: [civil]
+  weight: 5
+  choices:
+    - id: merit
+      label: Dựa vào công trạng
+      outcomes:
+        - weight: 2
+          text: Cấp trên ghi nhận công trạng của bạn và giao thêm nhiều việc hệ trọng.
+          effects: { power: 9, renown: 3, money: 0.3 }
+          odds:
+            - { when: "knowledge >= 50", mult: 1.4, why: kiến thức của bạn hơn hẳn đối thủ }
+        - weight: 2
+          bad: true
+          text: Kẻ có thế lực hơn nẫng tay trên việc ấy ngay trước mắt bạn.
+          effects: { happiness: -3 }
+    - id: connect
+      label: Nhờ đường dây quen biết
+      outcomes:
+        - weight: 2
+          text: Nhờ có tiếng nói đỡ từ bên trên, bạn được giao thêm quyền hành.
+          effects: { power: 6, relations: 2, money: 0.1 }
+          deeds: [bribery]
+          odds:
+            - { when: "alive.patron >= 1", mult: 1.8, why: người đỡ đầu của bạn còn nhiều thế lực }
+        - weight: 1
+          bad: true
+          text: Chuyện chạy chọt lọt ra ngoài, ai nấy đều bàn tán.
+          effects: { renown: -4, heat: 6 }
+          deeds: [bribery]
+
+- id: trade_partner
+  status: reviewed
+  title: Người cộng sự
+  text: Có người ngỏ ý góp chung vốn, lời ăn lỗ chịu để mở rộng làm ăn.
+  when: age >= 22 && wealth >= 10
+  pursuits: [trade]
+  weight: 4
+  choices:
+    - id: partner
+      label: Nhận lời hợp tác
+      outcomes:
+        - weight: 3
+          text: Hai bên bù trừ cho nhau, tiền lãi chia đều.
+          effects: { money: 0.9, relations: 2, renown: 5 }
+          figures:
+            - { role: friend, attachment: 45, loyalty: 60 }
+          odds:
+            - { when: "relations >= 50", mult: 1.4, why: bạn biết chọn người đáng tin }
+        - weight: 1
+          bad: true
+          text: Người ta cuỗm một mớ rồi lặn mất tăm.
+          effects: { money: -0.4, relations: -3 }
+    - id: alone
+      label: Tự làm một mình
+      outcomes:
+        - weight: 1
+          text: Bạn giữ trọn quyền quyết định, làm ăn vừa tầm.
+          effects: { money: 0.2 }
+
+- id: military_promotion
+  status: draft
+  title: Xét khen thưởng
+  text: Cấp trên đang mở đợt xét khen thưởng, tên bạn nằm trong danh sách đề cử.
+  when: age >= 24 && age <= 55 && power >= 12
+  pursuits: [military]
+  weight: 5
+  choices:
+    - id: merit
+      label: Dựa vào thực lực, chiến công
+      outcomes:
+        - weight: 2
+          text: Bạn được ghi công, cấp trên tin cậy giao thêm trọng trách.
+          effects: { power: 7, renown: 3, money: 0.2 }
+          odds:
+            - { when: "renown >= 15", mult: 1.5, why: chiến công của bạn ai cũng biết }
+        - weight: 2
+          bad: true
+          text: Kẻ khéo luồn cúi hơn lại được cất nhắc thay bạn.
+          effects: { happiness: -3 }
+    - id: patron
+      label: Tìm người trên đỡ đầu
+      outcomes:
+        - weight: 2
+          text: Nhờ một sĩ quan cấp cao nói giúp, bạn lọt vào mắt xanh của cấp trên.
+          effects: { power: 5, relations: 2 }
+          odds:
+            - { when: "alive.patron >= 1", mult: 2.0, why: bạn có người có thế lực chống lưng }
+        - weight: 1
+          bad: true
+          text: Tiếng chạy chọt lan ra khiến anh em đồng đội xa lánh.
+          effects: { relations: -3, renown: -2 }
+
+- id: gang_boss
+  status: draft
+  title: Địa bàn bỏ ngỏ
+  text: Một tay đầu sỏ vừa ngã ngựa, địa bàn ấy đang không người cầm trịch.
+  when: age >= 25 && underworld >= 55
+  pursuits: [gang]
+  weight: 7
+  choices:
+    - id: seize
+      label: Thâu tóm địa bàn
+      outcomes:
+        - weight: 1.5
+          text: Bạn thâu tóm phần lớn địa bàn, hàng chục tay chân răm rắp nghe lệnh.
+          effects: { money: 2.2, power: 14, underworld: 5, heat: 15, renown: -3 }
+          deeds: [violence]
+          odds:
+            - { when: "alive.accomplice >= 2", mult: 1.6, why: bạn có nhiều người trung thành sau lưng }
+            - { when: "skills.combat >= 40", mult: 1.3, why: không ai dám thách thức bạn trực tiếp }
+        - weight: 2
+          bad: true
+          text: Phe đối thủ đánh úp, bạn mất cả tiền bạc lẫn thế lực.
+          effects: { money: -1.4, power: -12, health: -8, heat: 20 }
+          deeds: [violence]
+          then: arrest
+    - id: front
+      label: Đứng sau giật dây, đẩy người lên thay
+      outcomes:
+        - weight: 3
+          text: Bạn nắm thực quyền trong bóng tối, chẳng cần lộ mặt.
+          effects: { money: 0.7, power: 5, underworld: 3, heat: 5 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 35", mult: 1.4, why: bạn thu phục được người dưới trướng }
+        - weight: 1
+          bad: true
+          text: Kẻ được bạn dựng lên bỗng trở mặt phản bội.
+          effects: { money: -0.5, power: -4, underworld: -5 }
+    - id: retire
+      label: Rút lui lúc đang thắng thế
+      outcomes:
+        - weight: 1
+          text: Bạn rửa tay gác kiếm, mang theo số tiền đã gom được.
+          effects: { underworld: -15, heat: -15, money: 0.4, happiness: 3 }
+
+- id: corrupt_patron
+  status: draft
+  title: Chạy chọt
+  text: Một chỗ béo bở vừa có giá, giới thạo tin đều ngầm hiểu cái giá ấy.
+  when: age >= 25 && power >= 10 && wealth >= 10
+  pursuits: [corrupt]
+  weight: 7
+  choices:
+    - id: buy
+      label: Bỏ tiền lót tay
+      outcomes:
+        - weight: 3
+          text: Tiền đã lót tay, bạn được chia phần trong nguồn thu béo bở ấy.
+          effects: { power: 13, money: -0.6, heat: 6 }
+          deeds: [bribery]
+          odds:
+            - { when: "alive.patron >= 1", mult: 1.6, why: người đỡ đầu đứng ra bảo lãnh cho bạn }
+        - weight: 1
+          bad: true
+          text: Kẻ nhận tiền của bạn bỗng rớt đài trước khi kịp lo việc cho bạn.
+          effects: { money: -1.4, power: -4, heat: 12 }
+          deeds: [bribery]
+    - id: undermine
+      label: Tung tin xấu hạ bệ đối thủ
+      outcomes:
+        - weight: 2
+          text: Đối thủ ngã ngựa, phần béo bở của kẻ đó dồn sang tay bạn.
+          effects: { power: 7, renown: -3, heat: 5 }
+          skills: { persuasion: 1, deception: 1 }
+          deeds: [fraud]
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.5, why: bạn khéo uốn lưỡi khiến ai nghe cũng tin }
+        - weight: 2
+          bad: true
+          text: Đối thủ phản đòn, đẩy bạn vào thế thù địch với cả đám đông.
+          effects: { power: -4, renown: -5, heat: 12 }
+          figures:
+            - { role: enemy, attachment: 10, loyalty: 0 }
+    - id: wait
+      label: Chờ thời cơ
+      outcomes:
+        - weight: 2
+          text: Bạn tiến từng bước chậm mà chắc.
+          effects: { power: 2, money: 0.1 }
+
+- id: con_partner
+  status: reviewed
+  title: Đồng bọn đòi chia phần
+  text: Kẻ chung hội chung thuyền đòi chia đôi phần lợi, dù chính bạn là người bày ra cả ván cờ.
+  when: age >= 20 && alive.accomplice >= 1
+  pursuits: [con]
+  weight: 5
+  choices:
+    - id: split
+      label: Chấp nhận chia đều
+      outcomes:
+        - weight: 3
+          text: Hai bên đều hả hê, tình nghĩa càng thêm bền chặt.
+          effects: { money: -0.5, heat: -4 }
+    - id: cheat
+      label: Nuốt phần lớn, lừa luôn đồng bọn
+      outcomes:
+        - weight: 2
+          text: Người kia ngây thơ chẳng mảy may nghi ngờ.
+          effects: { money: 1.0 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 2
+          bad: true
+          text: Đồng bọn đánh hơi thấy gian trá, lập tức trở mặt đi tố cáo.
+          effects: { money: -1.2, heat: 22, renown: -5, relations: -3 }
+          figures:
+            - { role: enemy, attachment: 10, loyalty: 0 }
+          then: arrest
+- id: work_land_first_shift
+  status: draft
+  title: Buổi làm đầu tiên
+  text: Bạn đi theo người làm lâu năm để học việc. Vừa tới nơi, người ấy đã bảo bạn xắn tay áo.
+  when: occupation_years <= 2
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: follow
+      label: Làm theo người chỉ việc
+      outcomes:
+        - weight: 1
+          text: Cuối buổi, bạn tự làm được phần việc ban sáng còn phải hỏi.
+    - id: ask
+      label: Hỏi những chỗ chưa rõ
+      outcomes:
+        - weight: 1
+          text: Người ấy dừng tay giải thích. Đến lượt mình, bạn biết cần để ý chỗ nào.
+
+- id: work_land_read_the_weather
+  status: draft
+  title: Nhìn trời tính việc
+  text: Trời đang quang, nhưng gió bỗng đổi chiều. Mọi người nhìn sang bạn, chờ xem có nên làm tiếp.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: pack
+      label: Thu dọn ngay
+      outcomes:
+        - weight: 1
+          text: Vừa kịp thu dọn thì mưa đổ xuống.
+    - id: finish
+      label: Làm nốt phần đang dở
+      outcomes:
+        - weight: 1
+          text: Mưa ập đến khi mọi người vừa xong việc. Bạn về với đôi vai áo ướt sũng.
+
+- id: work_land_new_hands
+  status: draft
+  title: Người mới vào làm
+  text: Mấy người mới đến đứng chờ bạn chia việc. Có người từng làm qua, có người còn lóng ngóng.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: pair
+      label: Xếp người mới làm cùng người cũ
+      outcomes:
+        - weight: 1
+          text: Đến cuối buổi, ai cũng biết phần việc của mình.
+    - id: show
+      label: Tự tay chỉ việc
+      outcomes:
+        - weight: 1
+          text: Bạn đi qua từng chỗ làm, chỉ cách cầm dụng cụ và nhắc mọi người hỏi ngay khi vướng.
+
+- id: work_shop_first_task
+  status: draft
+  title: Làm thử một lần
+  text: Người chỉ việc làm mẫu cho bạn xem, rồi lùi sang một bên để bạn tự làm.
+  when: occupation_years <= 2
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: try
+      label: Thử ngay
+      outcomes:
+        - weight: 1
+          text: Lần đầu còn vụng, nhưng đến lần thứ hai bạn đã biết chỗ mình làm sai.
+    - id: watch
+      label: Xin xem lại một lần
+      outcomes:
+        - weight: 1
+          text: Xem kỹ lần nữa, bạn nhận ra có một bước lúc nãy mình đã bỏ sót.
+
+- id: work_shop_flawed_batch
+  status: draft
+  title: Lô hàng bị trả lại
+  text: Một lô hàng vừa giao đã bị trả lại. Bạn được nhờ xem lỗi bắt đầu từ công đoạn nào.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: inspect
+      label: Kiểm lại từng công đoạn
+      outcomes:
+        - weight: 1
+          text: Bạn tìm ra chỗ sai trước khi lô kế tiếp được giao đi.
+    - id: ask
+      label: Hỏi những người đã làm lô hàng
+      outcomes:
+        - weight: 1
+          text: Một người nhớ ra vật liệu hôm ấy khác mọi khi. Cả nhóm quay lại kiểm chỗ đó trước.
+
+- id: work_shop_late_delivery
+  status: draft
+  title: Vật liệu về trễ
+  text: Bên giao vật liệu báo sẽ đến muộn. Cả nhóm quay sang hỏi bạn nên làm gì trong lúc chờ.
+  scene: [day, rain]
+  weight: 1
+  once: true
+  choices:
+    - id: reorder
+      label: Đổi thứ tự công việc
+      outcomes:
+        - weight: 1
+          text: Mọi người làm trước phần đã có đủ vật liệu.
+    - id: check
+      label: Kiểm lại đồ nghề trong lúc chờ
+      outcomes:
+        - weight: 1
+          text: Bạn phát hiện một dụng cụ đã mòn. Cả nhóm đổi kịp trước khi vật liệu đến.
+
+- id: work_service_first_day
+  status: draft
+  title: Làm quen chỗ mới
+  text: Một người làm cùng dẫn bạn đi một vòng. Bạn cố nhớ tên từng người và chỗ để đồ.
+  when: occupation_years <= 2
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: introduce
+      label: Tự giới thiệu với mọi người
+      outcomes:
+        - weight: 1
+          text: Đến cuối ngày, đã có người gọi đúng tên bạn.
+    - id: learn
+      label: Hỏi xem có việc gì cần phụ
+      outcomes:
+        - weight: 1
+          text: Bạn giúp một người làm nốt phần việc đang dở và biết thêm cách mọi người phối hợp với nhau.
+
+- id: work_service_taking_over
+  status: draft
+  title: Một buổi thay người
+  text: Một người làm cùng xin nghỉ đột xuất. Họ nhờ bạn trông giúp phần việc đang dở.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: cover
+      label: Nhận làm thay
+      outcomes:
+        - weight: 1
+          text: Bạn ghi lại những việc đã làm và những việc còn vướng để người ấy dễ tiếp tục khi quay lại.
+    - id: share
+      label: Nhờ mọi người chia nhau làm
+      outcomes:
+        - weight: 1
+          text: Mỗi người nhận một phần. Bạn giữ danh sách để cuối buổi kiểm lại cho khỏi sót.
+
+- id: work_service_handover
+  status: draft
+  title: Bàn giao công việc
+  text: Người mới được giao một phần việc trước đây do bạn phụ trách. Họ mang đến một danh sách dài những điều muốn hỏi.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: show
+      label: Cùng làm những phần khó
+      outcomes:
+        - weight: 1
+          text: Bạn dành trọn một buổi để cùng họ làm qua những việc khó nhất.
+    - id: notes
+      label: Viết lại những điều dễ quên
+      outcomes:
+        - weight: 1
+          text: Bạn để lại một tờ ghi chú. Hôm sau, người mới đem tờ giấy đến hỏi thêm đúng một chỗ.
+
+- id: work_discreet_first_task
+  status: draft
+  title: Một việc nhỏ
+  text: Người dẫn bạn vào nhóm giao cho bạn một việc vặt rồi bảo cứ làm xong đã, chuyện khác tính sau.
+  when: occupation_years <= 2
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: accept
+      label: Nhận việc
+      outcomes:
+        - weight: 1
+          text: Khi bạn quay về, họ đã để sẵn phần công của bạn.
+    - id: ask
+      label: Hỏi trước về tiền công
+      outcomes:
+        - weight: 1
+          text: Họ nói rõ bạn sẽ được bao nhiêu rồi mới giục bạn lên đường.
+
+- id: work_discreet_delayed_pay
+  status: draft
+  title: Đến hẹn chưa trả
+  text: Đã qua hai lần hẹn mà người thuê bạn vẫn chưa trả đủ tiền công. Mỗi lần gặp, họ lại bảo chờ thêm.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: demand
+      label: Yêu cầu trả ngay
+      outcomes:
+        - weight: 1
+          text: Bạn đòi được phần còn thiếu. Từ đó, hai bên ít qua lại.
+    - id: pause
+      label: Dừng nhận việc mới
+      outcomes:
+        - weight: 1
+          text: Bạn bảo sẽ quay lại khi họ trả đủ. Mấy ngày sau, họ tự tìm đến.
+
+- id: work_discreet_group_dispute
+  status: draft
+  title: Chia phần
+  text: Hai người trong nhóm cãi nhau vì ai cũng cho rằng mình bị chia ít. Họ tìm đến bạn để phân xử.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: listen
+      label: Nghe từng người trình bày
+      outcomes:
+        - weight: 1
+          text: Buổi nói chuyện kéo dài đến khuya mới ngã ngũ.
+    - id: recount
+      label: Cùng kiểm lại phần đã chia
+      outcomes:
+        - weight: 1
+          text: Đến khi đặt mọi thứ ra trước mặt, hai người mới thấy họ đã tính trùng một phần.
+

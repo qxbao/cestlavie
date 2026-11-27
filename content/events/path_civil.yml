@@ -7,10 +7,10 @@
 #   - from 1980: the competitive public-service exam.
 
 - id: civil_exam_imperial
-  status: reviewed
+  status: draft
   title: Khoa thi
   text: Khoa thi mở ra, hàng ngàn sĩ tử đổ về trường thi. Cả họ trông vào bài làm của bạn.
-  when: year < 1920 && age >= 12 && age <= 50 && (territory == "china" || territory startsWith "vietnam")
+  when: 'age >= 12 && age <= 50 && ((territory == "china" && year < 1906) || (territory startsWith "vietnam" && year <= 1919 && !(territory == "vietnam_south" && year > 1867)))'
   pursuits: [civil]
   weight: 6
   choices: &civil_exam_choices
@@ -19,6 +19,7 @@
       outcomes:
         - weight: 2
           text: Tên bạn được xướng lên trên bảng vàng.
+          credential: imperial_degree
           effects: { knowledge: 5, renown: 4, power: 9 }
           skills: { scholarship: 3 }
           deeds: [study]
@@ -35,6 +36,7 @@
       outcomes:
         - weight: 2
           text: Bạn qua mặt được giám khảo, trót lọt đỗ đạt.
+          credential: imperial_degree
           effects: { power: 8, renown: 2 }
           skills: { deception: 2 }
           deeds: [fraud, bribery]
@@ -52,7 +54,7 @@
   status: reviewed
   title: Kỳ sát hạch vào ngạch
   text: Muốn chen chân vào ngạch viên chức, bạn phải vượt qua kỳ sát hạch khắt khe.
-  when: year < 1920 && age >= 14 && age <= 50 && !(territory == "china" || territory startsWith "vietnam")
+  when: 'year < 1920 && age >= 14 && age <= 50 && !(territory startsWith "vietnam") && (territory != "china" || year >= 1906)'
   pursuits: [civil]
   weight: 6
   choices: *civil_exam_choices
@@ -171,41 +173,6 @@
         - weight: 1
           text: Bạn giữ được chiếc ghế, nhưng lòng chẳng yên.
           effects: { power: 1, happiness: -1 }
-
-- id: civil_promotion
-  status: reviewed
-  title: Cơ hội thăng chức
-  text: Một ghế cao hơn vừa bỏ trống, nhiều người đang nhắm tới.
-  when: age >= 28 && age <= 62 && power >= 20
-  pursuits: [civil]
-  weight: 5
-  choices:
-    - id: merit
-      label: Dựa vào công trạng
-      outcomes:
-        - weight: 2
-          text: Ghế ấy về tay bạn.
-          effects: { power: 9, renown: 3, money: 0.3 }
-          odds:
-            - { when: "knowledge >= 50", mult: 1.4, why: kiến thức của bạn hơn hẳn đối thủ }
-        - weight: 2
-          bad: true
-          text: Kẻ có thế lực hơn nẫng tay trên chiếc ghế ấy ngay trước mắt bạn.
-          effects: { happiness: -3 }
-    - id: connect
-      label: Nhờ đường dây quen biết
-      outcomes:
-        - weight: 2
-          text: Nhờ có tiếng nói đỡ từ bên trên, bạn được bổ nhiệm.
-          effects: { power: 6, relations: 2, money: 0.1 }
-          deeds: [bribery]
-          odds:
-            - { when: "alive.patron >= 1", mult: 1.8, why: người đỡ đầu của bạn còn nhiều thế lực }
-        - weight: 1
-          bad: true
-          text: Chuyện chạy chọt lọt ra ngoài, ai nấy đều bàn tán.
-          effects: { renown: -4, heat: 6 }
-          deeds: [bribery]
 
 - id: civil_reform
   status: reviewed

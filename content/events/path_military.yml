@@ -151,39 +151,6 @@
           effects: { renown: -3, power: -1 }
           deeds: [violence]
 
-- id: military_promotion
-  status: reviewed
-  title: Xét thăng cấp
-  text: Cấp trên đang mở đợt xét thăng cấp, tên bạn nằm trong danh sách đề cử.
-  when: age >= 24 && age <= 55 && power >= 12
-  pursuits: [military]
-  weight: 5
-  choices:
-    - id: merit
-      label: Dựa vào thực lực, chiến công
-      outcomes:
-        - weight: 2
-          text: Bạn chính thức được thăng lên một cấp.
-          effects: { power: 7, renown: 3, money: 0.2 }
-          odds:
-            - { when: "renown >= 15", mult: 1.5, why: chiến công của bạn ai cũng biết }
-        - weight: 2
-          bad: true
-          text: Kẻ khéo luồn cúi hơn lại được cất nhắc thay bạn.
-          effects: { happiness: -3 }
-    - id: patron
-      label: Tìm người trên đỡ đầu
-      outcomes:
-        - weight: 2
-          text: Nhờ một sĩ quan cấp cao tiến cử, bạn thuận lợi lên chức.
-          effects: { power: 5, relations: 2 }
-          odds:
-            - { when: "alive.patron >= 1", mult: 2.0, why: bạn có người có thế lực chống lưng }
-        - weight: 1
-          bad: true
-          text: Tiếng chạy chọt lan ra khiến anh em đồng đội xa lánh.
-          effects: { relations: -3, renown: -2 }
-
 - id: military_order
   status: reviewed
   title: Mệnh lệnh khó nuốt

@@ -23,6 +23,8 @@ func futureSandbox(t *testing.T, scenarios, cards string, keepEvents bool) *cont
 	}
 	drop, _ := filepath.Glob(filepath.Join(dir, "events", "future_*.yml"))
 	if !keepEvents {
+		// The stripped scenario fixture omits the Occupation ladders and their cards.
+		drop = append(drop, filepath.Join(dir, "occupations.yml"))
 		all, _ := filepath.Glob(filepath.Join(dir, "events", "*.yml"))
 		for _, p := range all {
 			switch filepath.Base(p) {

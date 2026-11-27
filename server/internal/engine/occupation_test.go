@@ -1,0 +1,379 @@
+package engine_test
+
+import (
+	"math"
+	"reflect"
+	"slices"
+	"strings"
+	"testing"
+
+	"cestlavie/server/content"
+	"cestlavie/server/internal/engine"
+)
+
+func TestFocusReplay(t *testing.T) {
+	c := loadSample(t)
+	birth := engine.Birth{Year: 1880, Territory: "russia"}
+	const seed = 17
+	l, err := engine.Start(c, seed, birth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	action := engine.FocusAction(1880, "health")
+	if err := l.SetFocus(1880, "health"); err != nil {
+		t.Fatal(err)
+	}
+	r, err := engine.Replay(c, seed, birth, []string{action})
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := l.Advance()
+	baseline, err := engine.Start(c, seed, birth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	normal := baseline.Advance()
+	if len(got) == 0 || len(normal) < 2 || got[0].Year != 1881 ||
+		got[0].Work.Focus != "health" || got[0].Stats.Health != normal[1].Stats.Health+1 ||
+		!reflect.DeepEqual(got, r.Advance()) {
+		t.Fatal("Health Focus must take effect in the following year and survive replay")
+	}
+}
+
+func TestCredentialRecognition(t *testing.T) {
+	c := loadSample(t)
+	for _, tt := range []struct {
+		birth int
+		want  bool
+	}{{2002, true}, {1862, false}} {
+		l, err := engine.Start(c, 17, engine.Birth{Year: tt.birth, Territory: "russia"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for l.Year() < tt.birth+18 && l.Status() != engine.Dead {
+			if l.Status() == engine.Deciding {
+				if _, err := l.Choose(l.Pending().Choices[0].ID); err != nil {
+					t.Fatal(err)
+				}
+			} else {
+				_ = l.SetPursuit(l.Year(), "daily", "")
+			}
+		}
+		_, err = l.ApplyWorkAction(engine.WorkAction(tt.birth+18, "night_school", "school_certificate"))
+		if (err == nil) != tt.want {
+			t.Fatalf("birth %d: night school error = %v, want success %v", tt.birth, err, tt.want)
+		}
+		if tt.want && (len(l.Work().Credentials) != 1 || l.Work().Credentials[0].ID != "school_certificate") {
+			t.Fatalf("night school should grant a recognised Credential: %+v", l.Work())
+		}
+	}
+	t.Run("earn while choosing a job", func(t *testing.T) {
+		birth := engine.Birth{Year: 1980, Territory: "russia"}
+		const seed = 1
+		l, err := engine.Start(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var log []string
+		for {
+			l.Advance()
+			d := l.Pending()
+			if d == nil {
+				t.Fatal("Life ended before receiving a job board")
+			}
+			if d.EventID == content.JobOfferID {
+				break
+			}
+			log = append(log, d.Choices[0].ID)
+			if _, err := l.Choose(d.Choices[0].ID); err != nil {
+				t.Fatal(err)
+			}
+		}
+		board := l.Pending()
+		credential := engine.WorkAction(l.Year(), "night_school", "school_certificate")
+		if _, err := l.ApplyWorkAction(credential); err != nil {
+			t.Fatal(err)
+		}
+		if !reflect.DeepEqual(l.Pending(), board) {
+			t.Fatal("earning a Credential changed the pending job board")
+		}
+		choice := board.Choices[0].ID
+		if _, err := l.Choose(choice); err != nil {
+			t.Fatal(err)
+		}
+		r, err := engine.Replay(c, seed, birth, append(log, credential, choice))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if l.Occupation().ID == "" || !reflect.DeepEqual(l.Work(), r.Work()) {
+			t.Fatal("the job and Credential must both survive replay")
+		}
+	})
+}
+
+func TestOccupationTransitions(t *testing.T) {
+	c := loadSample(t)
+	p := playEmployment(t, c)
+	var startingPayRank int
+	var raisedPay bool
+	for _, y := range p.Years {
+		if y.Work.Occupation == "" {
+			continue
+		}
+		if startingPayRank == 0 {
+			startingPayRank = y.Money.IncomeRank
+		}
+		raisedPay = raisedPay || y.Money.IncomeRank > startingPayRank
+	}
+	if !raisedPay {
+		t.Fatal("rank progression did not raise pay relative to the Territory-year median")
+	}
+	checkJobSearch(t, c, p)
+	checkRetirement(t, c, engine.Birth{Year: 1925, Territory: "russia"}, 1985, 0.45)
+	checkRetirement(t, c, engine.Birth{Year: 1850, Territory: "uk"}, 1920, 0.25)
+	checkDirectApplication(t, c)
+}
+
+func checkDirectApplication(t *testing.T, c *content.Bundle) {
+	t.Helper()
+	birth := engine.Birth{Year: 1980, Territory: "russia"}
+	for seed := uint64(1); seed <= 16; seed++ {
+		l, err := engine.Start(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		for l.Status() != engine.Dead {
+			l.Advance()
+			d := l.Pending()
+			if d == nil || l.Age() > 18 {
+				break
+			}
+			if d.EventID == content.JobOfferID && l.Skills()["scholarship"] < 15 {
+				if slices.ContainsFunc(l.Work().Offers, func(o engine.JobOffer) bool { return o.ID == "school_teacher" }) {
+					t.Fatal("the job board offered teaching below its Skill cutoff")
+				}
+				entries, err := l.ApplyWorkAction(engine.WorkAction(l.Year(), "apply", "school_teacher"))
+				if err != nil || len(entries) != 1 || entries[0].EventID != "job_accepted" && entries[0].EventID != "application_declined" {
+					t.Fatalf("a direct application below the board cutoff must be considered: %v, %v", entries, err)
+				}
+				return
+			}
+			if _, err := l.Choose(d.Choices[0].ID); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	t.Fatal("no seeded Life reached a job board below the teaching cutoff")
+}
+
+func checkJobSearch(t *testing.T, c *content.Bundle, p employmentReplay) {
+	t.Helper()
+	i := slices.IndexFunc(p.Log, func(action string) bool { return strings.HasPrefix(action, "job:") })
+	if i < 0 {
+		t.Fatal("the employment log needs a job acceptance")
+	}
+	log := slices.Clone(p.Log[:i+1])
+	l, err := engine.Replay(c, p.Seed, p.Birth, log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	current := l.Occupation()
+	search := engine.WorkAction(l.Year()-1, "search", "")
+	if _, err := l.ApplyWorkAction(search); err != nil {
+		t.Fatal(err)
+	}
+	l.Advance()
+	board := l.Pending()
+	offers := l.Work().Offers
+	if board == nil || board.EventID != content.JobOfferID || len(offers) < 2 || len(offers) > 4 ||
+		len(board.Choices) != len(offers)+1 || l.Occupation().ID != current.ID {
+		t.Fatalf("search while employed should show a job board: %+v", l.Work())
+	}
+	r, err := engine.Replay(c, p.Seed, p.Birth, append(log, search))
+	if err != nil {
+		t.Fatal(err)
+	}
+	r.Advance()
+	if !reflect.DeepEqual(r.Pending(), board) || !reflect.DeepEqual(r.Work().Offers, offers) {
+		t.Fatal("choice log did not reproduce the requested job board")
+	}
+	if _, err := l.Choose(content.JobDeclineID); err != nil {
+		t.Fatal(err)
+	}
+	if l.Pending() != nil || len(l.Work().Offers) != 0 || l.Occupation().ID != current.ID {
+		t.Fatal("declining should clear the job board and keep the player's Occupation")
+	}
+}
+
+func checkRetirement(t *testing.T, c *content.Bundle, birth engine.Birth, at int, share float64) {
+	t.Helper()
+	for seed := uint64(1); seed <= 24; seed++ {
+		retired, err := engine.Start(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		working, err := engine.Start(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		reach := func(l *engine.Life, year int) bool {
+			for l.Year() <= year && l.Status() != engine.Dead {
+				if l.Status() == engine.Deciding {
+					if l.Year() == year {
+						return true
+					}
+					if _, err := l.Choose(pensionComparisonChoice(l.Pending())); err != nil {
+						t.Fatal(err)
+					}
+				} else {
+					_ = l.SetPursuit(l.Year(), "daily", "")
+				}
+			}
+			return l.Status() != engine.Dead
+		}
+		if !reach(retired, at) || !reach(working, at) {
+			continue
+		}
+		if _, err := retired.ApplyWorkAction(engine.WorkAction(at, "retire", "")); err != nil {
+			t.Fatalf("%s retirement at age %d: %v", birth.Territory, at-birth.Year, err)
+		}
+		// Resolve the current card before observing pension income the next year.
+		for _, l := range []*engine.Life{retired, working} {
+			if l.Status() == engine.Deciding && l.Year() == at {
+				if _, err := l.Choose(pensionComparisonChoice(l.Pending())); err != nil {
+					t.Fatal(err)
+				}
+			}
+		}
+		if !reach(retired, at+1) || !reach(working, at+1) {
+			continue
+		}
+		if !retired.Work().Retired || working.Money().YearlyIncome <= 0 ||
+			math.Abs(retired.Money().YearlyIncome/working.Money().YearlyIncome-share) > 1e-9 {
+			t.Fatalf("%s %d: pension and ordinary income: %.2f and %.2f", birth.Territory, at+1, retired.Money().YearlyIncome, working.Money().YearlyIncome)
+		}
+		return
+	}
+	t.Fatalf("no seeded Life in %s lived through its first pension year", birth.Territory)
+}
+
+func pensionComparisonChoice(d *engine.Decision) string {
+	if d.EventID == content.JobOfferID {
+		return content.JobDeclineID
+	}
+	return d.Choices[0].ID
+}
+
+type employmentReplay struct {
+	Seed  uint64         `json:"seed"`
+	Birth engine.Birth   `json:"birth"`
+	Log   []string       `json:"actions"`
+	Hired []engine.Entry `json:"hired"`
+	Years []engine.Year  `json:"years"`
+}
+
+func playEmployment(t *testing.T, c *content.Bundle) employmentReplay {
+	t.Helper()
+	birth := engine.Birth{Year: 1862, Territory: "russia"}
+	const seed = 17
+	l, err := engine.Start(c, seed, birth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := employmentReplay{Seed: seed, Birth: birth}
+	var promoted, dismissed bool
+	for l.Status() != engine.Dead {
+		years := l.Advance()
+		hiredNow := false
+		for i, y := range years {
+			if len(p.Hired) != 0 {
+				p.Years = append(p.Years, y)
+				for _, e := range y.Entries {
+					promoted = promoted || e.EventID == "job_promotion" && e.Explanation != ""
+					dismissed = dismissed || e.EventID == "work_reduction" && y.Work.Occupation == ""
+				}
+				if dismissed && len(y.Work.Offers) >= 2 {
+					if !promoted {
+						t.Fatal("the Life lost its job before experiencing a promotion with a reason")
+					}
+					r, err := engine.Replay(c, seed, birth, p.Log)
+					if err != nil {
+						t.Fatal(err)
+					}
+					if got := r.Advance(); len(got) <= i || !reflect.DeepEqual(got[:i+1], years[:i+1]) {
+						t.Fatal("the replay did not reproduce the employment history")
+					}
+					return p
+				}
+				continue
+			}
+			if len(y.Work.Offers) == 0 {
+				continue
+			}
+			// Replay to the displayed year, as the RPC does while the client clock runs.
+			l, err = engine.Replay(c, seed, birth, p.Log)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(y.Work.Offers) < 2 || len(y.Work.Offers) > 4 {
+				t.Fatalf("first offer count = %d, want 2–4", len(y.Work.Offers))
+			}
+			if _, err := l.ApplyWorkAction(engine.WorkAction(y.Year, "apply", "software_worker")); err == nil {
+				t.Fatal("direct application offered work from a later era")
+			}
+			var job string
+			for _, o := range y.Work.Offers {
+				switch o.ID {
+				case "field_worker", "farmhand", "herder", "orchard_worker", "dairy_worker", "carpenter", "shop_assistant", "mill_worker":
+					job = o.ID
+				}
+				if job != "" {
+					break
+				}
+			}
+			if job == "" {
+				t.Fatalf("the seed needs a job with a closure card, got %+v", y.Work.Offers)
+			}
+			l.Advance()
+			if d := l.Pending(); d == nil || d.EventID != content.JobOfferID {
+				t.Fatal("first offers must be presented as a job board")
+			}
+			var choice string
+			for _, option := range l.Pending().Choices {
+				if strings.HasSuffix(option.ID, ":"+job) {
+					choice = option.ID
+					break
+				}
+			}
+			p.Hired, err = l.Choose(choice)
+			if err != nil {
+				t.Fatal(err)
+			}
+			p.Log = append(p.Log, choice)
+			r, err := engine.Replay(c, seed, birth, p.Log)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := r.Work(); got.Occupation != job || got.Rank == "" || !reflect.DeepEqual(got, l.Work()) {
+				t.Fatalf("replayed employment = %+v", got)
+			}
+			p.Years = append(p.Years, y)
+			hiredNow = true
+			break
+		}
+		d := l.Pending()
+		if d == nil {
+			if hiredNow {
+				continue
+			}
+			break
+		}
+		choice := d.Choices[0].ID
+		if _, err := l.Choose(choice); err != nil {
+			t.Fatal(err)
+		}
+		p.Log = append(p.Log, choice)
+	}
+	t.Fatalf("incomplete employment history: hired=%v promoted=%v dismissed=%v", p.Hired, promoted, dismissed)
+	return employmentReplay{}
+}

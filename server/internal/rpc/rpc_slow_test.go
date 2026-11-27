@@ -216,6 +216,7 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	employed := workCheckpoint(t, ctx, client)
 
 	// --- Restart the server: new pool and handler, data survives only in Postgres ---
 	stop()
@@ -232,6 +233,10 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	}
 	if got := after.Msg.Life.GetIdentity().GetName(); got != "An Bình" {
 		t.Fatalf("first Life name after restart = %q", got)
+	}
+	workAfter, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: employed.LifeId}))
+	if err != nil || !proto.Equal(employed.Work, workAfter.Msg.Life.Work) {
+		t.Fatalf("Work and Focus did not survive restart: %v, %v", workAfter, err)
 	}
 	// Play on until death.
 	for i := 0; i < 100; i++ {
@@ -253,6 +258,64 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 		}
 	}
 	t.Fatal("the Life never ended")
+}
+
+func workCheckpoint(t *testing.T, ctx context.Context, client cestlaviev1connect.LifeServiceClient) *pb.LifeView {
+	t.Helper()
+	for range 8 {
+		start, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1950, Territory: "uk"}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		id := start.Msg.Life.LifeId
+		for range 20 {
+			a, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: id}))
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, y := range a.Msg.Years {
+				offers := y.GetWork().GetOffers()
+				if len(offers) == 0 {
+					continue
+				}
+				focused, err := client.ActOnWork(ctx, connect.NewRequest(&pb.ActOnWorkRequest{
+					LifeId: id, DecisionNo: a.Msg.Life.DecisionNo, AtYear: y.Year, Action: "focus", Target: "health",
+				}))
+				if err != nil {
+					t.Fatal(err)
+				}
+				if len(focused.Msg.Years) != 1 || y.GetDecision() == nil ||
+					!proto.Equal(focused.Msg.Years[0].GetDecision(), y.GetDecision()) {
+					t.Fatal("Focus change altered the pending job board")
+				}
+				_, err = client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+					LifeId: id, DecisionNo: focused.Msg.Life.DecisionNo, ChoiceId: y.GetDecision().GetChoices()[0].GetId(),
+				}))
+				if err != nil {
+					t.Fatal(err)
+				}
+				checkpoint, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: id}))
+				if err != nil {
+					t.Fatal(err)
+				}
+				if w := checkpoint.Msg.Life.GetWork(); w.GetOccupation() != offers[0].Id || w.GetRank() == "" || w.GetFocus() != "health" {
+					t.Fatalf("replayed work checkpoint = %v", w)
+				}
+				return checkpoint.Msg.Life
+			}
+			d := lastDecision(a.Msg)
+			if d == nil || a.Msg.Life.Status != pb.LifeStatus_LIFE_STATUS_RUNNING {
+				break
+			}
+			if _, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+				LifeId: id, DecisionNo: a.Msg.Life.DecisionNo, ChoiceId: d.Choices[0].Id,
+			})); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
+	t.Fatal("no Life reached its first job offers")
+	return nil
 }
 
 func lastDecision(a *pb.AdvanceResponse) *pb.Decision {

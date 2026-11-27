@@ -265,11 +265,13 @@ func TestJudgmentFollowsFaithDevotionAndDeeds(t *testing.T) {
 }
 
 // A Conversion accepted after a confirmed atheism ends the atheism: the Life is judged by its new Faith.
+// A Conversion card still unseen after the atheism card is rare (about one Life in a hundred), so the
+// sample uses a birth whose first seeds hold several such Lives rather than a single one.
 func TestConversionAfterAtheismEndsIt(t *testing.T) {
 	c := loadSandbox(t)
 	seen := 0
-	for seed := uint64(1); seed <= 60; seed++ {
-		d := newDriver(t, c, seed, engine.Birth{Year: 2000, Territory: "vietnam_south"})
+	for seed := uint64(1); seed <= 90; seed++ {
+		d := newDriver(t, c, seed, engine.Birth{Year: 1990, Territory: "india"})
 		d.atheism, d.convert = true, true
 		d.until(engine.StageJudgment)
 		if d.confirms > 0 && d.after > 0 && !d.s.Life().Atheist() { // a Conversion took
@@ -508,7 +510,7 @@ func playChain(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) (*d
 
 func goldenAfterlifeMoney(t *testing.T, c *content.Bundle) map[string]any {
 	t.Helper()
-	const seed = 10
+	const seed = 18 // seed 10 no longer reaches the Ten Courts once Occupations draw from the Life's RNG
 	d := afterlifeOf(t, c, seed)
 	if d == nil || d.realm().ID != "ten_courts" {
 		t.Fatal("the seeded Soul must enter the Ten Courts")
@@ -521,7 +523,7 @@ func goldenAfterlifeMoney(t *testing.T, c *content.Bundle) map[string]any {
 	opening := d.s.AfterlifeMoney().Balance
 	d.pursuit(0, "courts_serve", "")
 	years := d.s.Advance()
-	wantIncome := engine.AfterlifeIncome{Offerings: 880_000_000, Role: 100_000_000, Pursuit: 50_000_000}
+	wantIncome := engine.AfterlifeIncome{Offerings: 820_000_000, Role: 100_000_000, Pursuit: 50_000_000}
 	if len(years) == 0 || years[0].AfterlifeIncome != wantIncome {
 		t.Fatalf("the first year must credit the rich descendant, Role and Pursuit: %#v", years)
 	}
@@ -750,6 +752,7 @@ func TestGoldenSoulReplay(t *testing.T) {
 	got, err := json.MarshalIndent(map[string]any{
 		"seed": seed, "birth_year": year, "origin": origin, "content_version": c.Version,
 		"actions": log, "imprints": soul.Imprints(), "segments": segs, "afterlife_money": moneyChain,
+		"employment": playEmployment(t, c),
 	}, "", " ")
 	if err != nil {
 		t.Fatal(err)

@@ -130,51 +130,6 @@
   weight: 7
   choices: *corrupt_embezzle_choices
 
-- id: corrupt_patron
-  status: reviewed
-  title: Chạy chức
-  text: Chiếc ghế béo bở đang bỏ trống, giới thạo tin đều ngầm hiểu nó đã có giá.
-  when: age >= 25 && power >= 10 && wealth >= 10
-  pursuits: [corrupt]
-  weight: 7
-  choices:
-    - id: buy
-      label: Bỏ tiền mua chức
-      outcomes:
-        - weight: 3
-          text: Bạn ngồi vào ghế mới, kéo theo cả một nguồn thu béo bở.
-          effects: { power: 13, money: -0.6, heat: 6 }
-          deeds: [bribery]
-          odds:
-            - { when: "alive.patron >= 1", mult: 1.6, why: người đỡ đầu đứng ra bảo lãnh cho bạn }
-        - weight: 1
-          bad: true
-          text: Kẻ nhận tiền của bạn bỗng rớt đài trước khi kịp cất nhắc bạn.
-          effects: { money: -1.4, power: -4, heat: 12 }
-          deeds: [bribery]
-    - id: undermine
-      label: Tung tin xấu hạ bệ đối thủ
-      outcomes:
-        - weight: 2
-          text: Đối thủ ngã ngựa, bạn ung dung bước lên thế chỗ.
-          effects: { power: 7, renown: -3, heat: 5 }
-          skills: { persuasion: 1, deception: 1 }
-          deeds: [fraud]
-          odds:
-            - { when: "skills.persuasion >= 30", mult: 1.5, why: bạn khéo uốn lưỡi khiến ai nghe cũng tin }
-        - weight: 2
-          bad: true
-          text: Đối thủ phản đòn, đẩy bạn vào thế thù địch với cả đám đông.
-          effects: { power: -4, renown: -5, heat: 12 }
-          figures:
-            - { role: enemy, attachment: 10, loyalty: 0 }
-    - id: wait
-      label: Chờ thời cơ
-      outcomes:
-        - weight: 2
-          text: Bạn tiến từng bước chậm mà chắc.
-          effects: { power: 2, money: 0.1 }
-
 - id: corrupt_inspection
   status: reviewed
   title: Đoàn thanh tra

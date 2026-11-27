@@ -1,6 +1,6 @@
 // Package balance runs bulk simulations of Lives to check that the proof paths are balanced
 // (design: Life, "balanced by bulk simulation"). It drives the engine through its public API
-// only: the Pursuit is forced, every decision card is answered at random.
+// only: the Pursuit is forced, with a matching proof Occupation where available.
 //
 // The package is not internal so that tools/balancesim (a separate module) can use it.
 package balance
@@ -117,6 +117,13 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
+	var job string
+	for _, occupation := range c.Occupations {
+		if occupation.Pursuit == cfg.Pursuit && occupation.ProofPath {
+			job = occupation.ID
+			break
+		}
+	}
 	res := make([]life, cfg.Lives)
 	errs := make([]error, cfg.Lives)
 	workers := cfg.Workers
@@ -137,7 +144,7 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 				seed := cfg.Seed + uint64(i)
 				year := from + int(rand.New(rand.NewPCG(seed, 0xbb67ae8584caa73b)).IntN(to-from+1))
 				birth := engine.Birth{Year: year, Territory: cfg.Cohort.Territory}
-				res[i], errs[i] = runLife(&open, cfg.Pursuit, seed, birth)
+				res[i], errs[i] = runLife(&open, cfg.Pursuit, job, seed, birth)
 			}
 		})
 	}
@@ -153,7 +160,7 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 // endlessWorldYears pushes the simulated world's last year out of reach of any Life.
 const endlessWorldYears = 200
 
-func runLife(c *content.Bundle, target string, seed uint64, birth engine.Birth) (life, error) {
+func runLife(c *content.Bundle, target, job string, seed uint64, birth engine.Birth) (life, error) {
 	var out life
 	pick := rand.New(rand.NewPCG(seed, 0x6a09e667f3bcc909))
 	l, err := engine.Start(c, seed, birth)
@@ -174,7 +181,10 @@ func runLife(c *content.Bundle, target string, seed uint64, birth engine.Birth) 
 			if strings.HasPrefix(d.EventID, ArrestPrefix) {
 				out.arrested = true
 			}
-			ch := d.Choices[pick.IntN(len(d.Choices))].ID
+			ch := content.JobDeclineID
+			if d.EventID != content.JobOfferID {
+				ch = d.Choices[pick.IntN(len(d.Choices))].ID
+			}
 			if _, err := l.Choose(ch); err != nil {
 				return out, err
 			}
@@ -195,6 +205,11 @@ func runLife(c *content.Bundle, target string, seed uint64, birth engine.Birth) 
 		// An error after the year ran (the Pursuit closed with the new year) is harmless.
 		if err := l.SetPursuit(at, main, ""); err != nil && l.Year() == at && l.Status() == engine.Running {
 			return out, err
+		}
+		if job != "" && main == target && at-birth.Year >= 18 && l.Status() != engine.Dead {
+			if takeProofOccupation(l, job, at) {
+				out.cards++
+			}
 		}
 	}
 	out.years = max(0, l.Age()-5)

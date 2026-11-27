@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file cestlavie/v1/life.proto.
  */
 export const file_cestlavie_v1_life: GenFile = /*@__PURE__*/
-  fileDesc("ChdjZXN0bGF2aWUvdjEvbGlmZS5wcm90bxIMY2VzdGxhdmllLnYxIrMBCgVTdGF0cxIOCgZoZWFsdGgYASABKAUSEQoJaGFwcGluZXNzGAIgASgFEhEKCXJlbGF0aW9ucxgDIAEoBRIRCglrbm93bGVkZ2UYBCABKAUSDgoGd2VhbHRoGAUgASgFEg0KBXBvd2VyGAYgASgFEg4KBnJlbm93bhgHIAEoBRIMCgRoZWF0GAggASgFEhIKCnVuZGVyd29ybGQYCSABKAUSEAoIZGV2b3Rpb24YCiABKAUiJQoGRWZmZWN0EgwKBHN0YXQYASABKAkSDQoFZGVsdGEYAiABKAUi3gEKBUVudHJ5EhAKCGV2ZW50X2lkGAEgASgJEg0KBXRpdGxlGAIgASgJEgwKBHRleHQYAyABKAkSJQoHZWZmZWN0cxgEIAMoCzIULmNlc3RsYXZpZS52MS5FZmZlY3QSEwoLZXhwbGFuYXRpb24YBSABKAkSFAoMbW9uZXlfY2hhbmdlGAYgASgBEjQKCmNvbnZlcnNpb24YByABKAsyIC5jZXN0bGF2aWUudjEuQ3VycmVuY3lDb252ZXJzaW9uEh4KFmFmdGVybGlmZV9tb25leV9jaGFuZ2UYCCABKAMi9wEKEkN1cnJlbmN5Q29udmVyc2lvbhIMCgRmcm9tGAEgASgJEgoKAnRvGAIgASgJEgwKBHJhdGUYAyABKAESFgoOcmVhbF9uZXRfd29ydGgYBCABKAESEwoLb2xkX25vbWluYWwYBSABKAESEwoLbmV3X25vbWluYWwYBiABKAESPgoVc2F2aW5nc19kZXBvc2l0X3F1b3RlGAcgASgLMh8uY2VzdGxhdmllLnYxLk5vbWluYWxDb252ZXJzaW9uEjcKDmhvbGRpbmdfcXVvdGVzGAggAygLMh8uY2VzdGxhdmllLnYxLk5vbWluYWxDb252ZXJzaW9uIn0KEU5vbWluYWxDb252ZXJzaW9uEhMKC29sZF9ub21pbmFsGAEgASgBEhMKC25ld19ub21pbmFsGAIgASgBEg8KB2hvbGRpbmcYAyABKAkSLQoFYmFuZHMYBCADKAsyHi5jZXN0bGF2aWUudjEuQ3VycmVuY3lSYXRlQmFuZCI+ChBDdXJyZW5jeVJhdGVCYW5kEhIKBXVwX3RvGAEgASgBSACIAQESDAoEcmF0ZRgCIAEoAUIICgZfdXBfdG8iawoOQWZ0ZXJsaWZlTW9uZXkSEwoLY3VycmVuY3lfaWQYASABKAkSDAoEbmFtZRgCIAEoCRIOCgZpc3N1ZXIYAyABKAkSFQoNZGVub21pbmF0aW9ucxgEIAMoAxIPCgdiYWxhbmNlGAUgASgDIkMKD0FmdGVybGlmZUluY29tZRIRCglvZmZlcmluZ3MYASABKAMSDAoEcm9sZRgCIAEoAxIPCgdwdXJzdWl0GAMgASgDInUKFEFmdGVybGlmZVNwZW5kT3B0aW9uEgoKAmlkGAEgASgJEhEKCWNob2ljZV9pZBgCIAEoCRINCgV0aXRsZRgDIAEoCRIMCgRraW5kGAQgASgJEg0KBXByaWNlGAUgASgDEhIKCmFmZm9yZGFibGUYBiABKAgiLAoLTW9uZXlBbW91bnQSDAoEcmVhbBgBIAEoARIPCgdub21pbmFsGAIgASgBIr0CCgZCdWRnZXQSJwoEZm9vZBgBIAEoCzIZLmNlc3RsYXZpZS52MS5Nb25leUFtb3VudBIqCgdob3VzaW5nGAIgASgLMhkuY2VzdGxhdmllLnYxLk1vbmV5QW1vdW50EiwKCXRyYW5zcG9ydBgDIAEoCzIZLmNlc3RsYXZpZS52MS5Nb25leUFtb3VudBIpCgZoZWFsdGgYBCABKAsyGS5jZXN0bGF2aWUudjEuTW9uZXlBbW91bnQSKAoFb3RoZXIYBSABKAsyGS5jZXN0bGF2aWUudjEuTW9uZXlBbW91bnQSKgoHc2F2aW5ncxgGIAEoCzIZLmNlc3RsYXZpZS52MS5Nb25leUFtb3VudBIvCgxkZWJ0X3BheW1lbnQYByABKAsyGS5jZXN0bGF2aWUudjEuTW9uZXlBbW91bnQitAMKBU1vbmV5EgwKBHllYXIYASABKAUSEwoLY3VycmVuY3lfaWQYAiABKAkSFQoNY3VycmVuY3lfdW5pdBgDIAEoCRIXCg9jdXJyZW5jeV9zeW1ib2wYBCABKAkSLAoJbmV0X3dvcnRoGAUgASgLMhkuY2VzdGxhdmllLnYxLk1vbmV5QW1vdW50EjAKDXllYXJseV9pbmNvbWUYBiABKAsyGS5jZXN0bGF2aWUudjEuTW9uZXlBbW91bnQSEwoLaW5jb21lX3JhbmsYByABKAUSMwoQbGFzdF95ZWFyX2NoYW5nZRgIIAEoCzIZLmNlc3RsYXZpZS52MS5Nb25leUFtb3VudBIqCgdzYXZpbmdzGAkgASgLMhkuY2VzdGxhdmllLnYxLk1vbmV5QW1vdW50EiQKBmJ1ZGdldBgKIAEoCzIULmNlc3RsYXZpZS52MS5CdWRnZXQSGAoQaG91c2Vob2xkX2luY29tZRgLIAEoCBIZChFiZWxvd19zdWJzaXN0ZW5jZRgMIAEoCBInCgRkZWJ0GA0gASgLMhkuY2VzdGxhdmllLnYxLk1vbmV5QW1vdW50IjcKDENob2ljZU9wdGlvbhIKCgJpZBgBIAEoCRINCgVsYWJlbBgCIAEoCRIMCgRyaXNrGAMgASgJIscBCghEZWNpc2lvbhIQCghldmVudF9pZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIMCgR0ZXh0GAMgASgJEisKB2Nob2ljZXMYBCADKAsyGi5jZXN0bGF2aWUudjEuQ2hvaWNlT3B0aW9uEg0KBXNjZW5lGAUgASgJEigKBm1vcnRhbBgGIAEoCzIYLmNlc3RsYXZpZS52MS5Nb3J0YWxWaWV3EiYKB3BpY3R1cmUYByABKAsyFS5jZXN0bGF2aWUudjEuUGljdHVyZSKpAgoHUGljdHVyZRIMCgRraW5kGAEgASgJEg8KB3NldHRpbmcYAiABKAkSCwoDZXJhGAMgASgJEgwKBHRpbWUYBCABKAkSDgoGc2Vhc29uGAUgASgJEg8KB3dlYXRoZXIYBiABKAkSKgoHZmlndXJlcxgHIAMoCzIZLmNlc3RsYXZpZS52MS5TY2VuZVBlcnNvbhINCgVwcm9wcxgIIAMoCRIQCghvdmVybGF5cxgJIAMoCRINCgVyZWFsbRgKIAEoCRINCgVkZXB0aBgLIAEoBRInCgRzb3VsGAwgASgLMhkuY2VzdGxhdmllLnYxLlBpY3R1cmVTb3VsEg8KB2dob3N0bHkYDSABKAgSDwoHY29zdHVtZRgOIAEoCRINCgVmb2NhbBgPIAEoCSIoCgtTY2VuZVBlcnNvbhIMCgRyb2xlGAEgASgJEgsKA2FnZRgCIAEoBSJJCgtQaWN0dXJlU291bBIMCgRyb2xlGAEgASgJEgwKBHJhbmsYAiABKAkSDwoHcmFua19ubxgDIAEoBRINCgVyYW5rcxgEIAEoBSKAAQoKTW9ydGFsVmlldxIMCgR5ZWFyGAEgASgFEhEKCXRlcnJpdG9yeRgCIAEoCRIWCg50ZXJyaXRvcnlfbmFtZRgDIAEoCRITCgtwb2xpdHlfbmFtZRgEIAEoCRIkCgZmaWd1cmUYBSABKAsyFC5jZXN0bGF2aWUudjEuRmlndXJlIocBCghSb2xlVmlldxIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEgwKBHJhbmsYAyABKAkSEQoJcmFua19uYW1lGAQgASgJEg8KB3Jhbmtfbm8YBSABKAUSDQoFcmFua3MYBiABKAUSEAoIcmVpZ25pbmcYByABKAgSDgoGdHJhdmVsGAggAygJIlkKDVF1ZXN0TG9nRW50cnkSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgVzdGF0ZRgDIAEoCRIOCgZwbGF5ZWQYBCADKAkSDwoHY3VycmVudBgFIAEoCSLPAQoGRmlndXJlEgoKAmlkGAEgASgFEgwKBG5hbWUYAiABKAkSDAoEcm9sZRgDIAEoCRILCgNhZ2UYBCABKAUSDQoFYWxpdmUYBSABKAgSEgoKYXR0YWNobWVudBgGIAEoBRIPCgdsb3lhbHR5GAcgASgFEhAKCGJsZXNzaW5nGAggASgFEhIKCmdlbmVyYXRpb24YCSABKAUSDgoGd2VhbHRoGAogASgFEg0KBW1vbmV5GAsgASgBEhcKD2luaGVyaXRlZF9tb25leRgMIAEoASJcCgtQdXJzdWl0SW5mbxIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEg8KB21pbl9hZ2UYAyABKAUSDwoHbWF4X2FnZRgEIAEoBRIRCglhdmFpbGFibGUYBSABKAgiQQoERGVlZBIMCgR5ZWFyGAEgASgFEgsKA2FnZRgCIAEoBRIMCgRraW5kGAMgASgJEhAKCGV2ZW50X2lkGAQgASgJIncKBkxlZ2FjeRIOCgZ3ZWFsdGgYASABKAUSDQoFcG93ZXIYAiABKAUSEQoJbG9uZ2V2aXR5GAMgASgFEhEKCWhhcHBpbmVzcxgEIAEoBRIPCgdsaW5lYWdlGAUgASgFEhcKD2hpc3RvcmljYWxfbWFyaxgGIAEoBSLCBQoEWWVhchIMCgR5ZWFyGAEgASgFEgsKA2FnZRgCIAEoBRIkCgdlbnRyaWVzGAMgAygLMhMuY2VzdGxhdmllLnYxLkVudHJ5EigKCGRlY2lzaW9uGAQgASgLMhYuY2VzdGxhdmllLnYxLkRlY2lzaW9uEgwKBGRpZWQYBSABKAgSIgoFc3RhdHMYBiABKAsyEy5jZXN0bGF2aWUudjEuU3RhdHMSLgoGc2tpbGxzGAcgAygLMh4uY2VzdGxhdmllLnYxLlllYXIuU2tpbGxzRW50cnkSJQoHZmlndXJlcxgIIAMoCzIULmNlc3RsYXZpZS52MS5GaWd1cmUSFQoNb3Blbl9wdXJzdWl0cxgJIAMoCRI3CgtyZWFsbV9zdGF0cxgKIAMoCzIiLmNlc3RsYXZpZS52MS5ZZWFyLlJlYWxtU3RhdHNFbnRyeRIQCghyZWFsbV9pZBgLIAEoCRImCgdwaWN0dXJlGAwgASgLMhUuY2VzdGxhdmllLnYxLlBpY3R1cmUSJAoGbGl2aW5nGA0gAygLMhQuY2VzdGxhdmllLnYxLkZpZ3VyZRIiCgVtb25leRgOIAEoCzITLmNlc3RsYXZpZS52MS5Nb25leRIXCg9hZnRlcmxpZmVfbW9uZXkYDyABKAMSNwoQYWZ0ZXJsaWZlX2luY29tZRgQIAEoCzIdLmNlc3RsYXZpZS52MS5BZnRlcmxpZmVJbmNvbWUSPgoSYWZ0ZXJsaWZlX3NwZW5kaW5nGBEgAygLMiIuY2VzdGxhdmllLnYxLkFmdGVybGlmZVNwZW5kT3B0aW9uGi0KC1NraWxsc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoBToCOAEaMQoPUmVhbG1TdGF0c0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoBToCOAEiXwoISnVkZ21lbnQSDQoFZmFpdGgYASABKAkSEwoLZGlzc29sdXRpb24YAiABKAgSDQoFcmVhbG0YAyABKAkSEgoKcmVhbG1fbmFtZRgEIAEoCRIMCgR0ZXh0GAUgASgJIjQKCVJlYWxtU3RhdBIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEg0KBXZhbHVlGAMgASgFImAKCVJlYWxtVmlldxIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEhEKCWNvc21vbG9neRgDIAEoCRImCgVzdGF0cxgEIAMoCzIXLmNlc3RsYXZpZS52MS5SZWFsbVN0YXQiOgoKR2F0ZU9wdGlvbhIKCgJpZBgBIAEoCRINCgVsYWJlbBgCIAEoCRIRCgljb3N0X3RleHQYAyABKAkiRQoIR2F0ZVZpZXcSDgoGZm9yY2VkGAEgASgIEikKB29wdGlvbnMYAiADKAsyGC5jZXN0bGF2aWUudjEuR2F0ZU9wdGlvbiJRCgtJbXByaW50VmlldxIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEgwKBHRleHQYAyABKAkSDAoEa2luZBgEIAEoCRIMCgRsZWZ0GAUgASgFIm4KCElkZW50aXR5EgwKBG5hbWUYASABKAkSCwoDc2V4GAIgASgJEhMKC3RlbXBlcmFtZW50GAMgASgJEg0KBWdpZnRzGAQgAygJEhMKC25hdGl2ZV9uYW1lGAUgASgJEg4KBnBpbnlpbhgGIAEoCSLTCgoITGlmZVZpZXcSDwoHbGlmZV9pZBgBIAEoCRISCgpiaXJ0aF95ZWFyGAIgASgFEgwKBHllYXIYAyABKAUSCwoDYWdlGAQgASgFEiIKBXN0YXRzGAUgASgLMhMuY2VzdGxhdmllLnYxLlN0YXRzEigKBnN0YXR1cxgGIAEoDjIYLmNlc3RsYXZpZS52MS5MaWZlU3RhdHVzEhMKC2RlY2lzaW9uX25vGAcgASgFEhcKD2NvbnRlbnRfdmVyc2lvbhgIIAEoCRIRCgl0ZXJyaXRvcnkYCSABKAkSFgoOdGVycml0b3J5X25hbWUYCiABKAkSEwoLcG9saXR5X25hbWUYCyABKAkSEAoIc3RhbmRpbmcYDCABKAkSDQoFZmFpdGgYDSABKAkSFAoMaW5jb21lX2ZpZnRoGA4gASgFEjIKBnNraWxscxgPIAMoCzIiLmNlc3RsYXZpZS52MS5MaWZlVmlldy5Ta2lsbHNFbnRyeRIUCgxwdXJzdWl0X21haW4YECABKAkSGQoRcHVyc3VpdF9zZWNvbmRhcnkYESABKAkSKwoIcHVyc3VpdHMYEiADKAsyGS5jZXN0bGF2aWUudjEuUHVyc3VpdEluZm8SJQoHZmlndXJlcxgTIAMoCzIULmNlc3RsYXZpZS52MS5GaWd1cmUSIQoFZGVlZHMYFCADKAsyEi5jZXN0bGF2aWUudjEuRGVlZBIkCgZsZWdhY3kYFSABKAsyFC5jZXN0bGF2aWUudjEuTGVnYWN5Eg0KBXN0YWdlGBYgASgJEicKB3BlbmRpbmcYFyABKAsyFi5jZXN0bGF2aWUudjEuRGVjaXNpb24SKAoIanVkZ21lbnQYGCABKAsyFi5jZXN0bGF2aWUudjEuSnVkZ21lbnQSJgoFcmVhbG0YGSABKAsyFy5jZXN0bGF2aWUudjEuUmVhbG1WaWV3EiQKBGdhdGUYGiABKAsyFi5jZXN0bGF2aWUudjEuR2F0ZVZpZXcSKwoIaW1wcmludHMYGyADKAsyGS5jZXN0bGF2aWUudjEuSW1wcmludFZpZXcSMwoQYXJyaXZpbmdfaW1wcmludBgcIAEoCzIZLmNlc3RsYXZpZS52MS5JbXByaW50VmlldxITCgtsaXZlc19saXZlZBgdIAEoBRIOCgZtZW1vcnkYHiABKAUSJAoEcm9sZRgfIAEoCzIWLmNlc3RsYXZpZS52MS5Sb2xlVmlldxIrCgZxdWVzdHMYICADKAsyGy5jZXN0bGF2aWUudjEuUXVlc3RMb2dFbnRyeRIkCgZsaXZpbmcYISADKAsyFC5jZXN0bGF2aWUudjEuRmlndXJlEhAKCHN0YXJ2aW5nGCIgASgIEg0KBWhlaXJzGCMgASgFEg0KBWthbHBhGCQgASgFEhEKCXNjZW5hcmlvcxglIAMoCRIoCghpZGVudGl0eRgmIAEoCzIWLmNlc3RsYXZpZS52MS5JZGVudGl0eRIiCgVtb25leRgnIAEoCzITLmNlc3RsYXZpZS52MS5Nb25leRI1Cg9hZnRlcmxpZmVfbW9uZXkYKCABKAsyHC5jZXN0bGF2aWUudjEuQWZ0ZXJsaWZlTW9uZXkSPgoSYWZ0ZXJsaWZlX3NwZW5kaW5nGCkgAygLMiIuY2VzdGxhdmllLnYxLkFmdGVybGlmZVNwZW5kT3B0aW9uEisKD2FmdGVybGlmZV9kZWVkcxgqIAMoCzISLmNlc3RsYXZpZS52MS5EZWVkGi0KC1NraWxsc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoBToCOAEiLgoWQ3JlYXRlR3Vlc3RTb3VsUmVxdWVzdBIUCgxkZXZpY2VfdG9rZW4YASABKAkiOQoXQ3JlYXRlR3Vlc3RTb3VsUmVzcG9uc2USDwoHc291bF9pZBgBIAEoCRINCgV0b2tlbhgCIAEoCSJHChBTdGFydExpZmVSZXF1ZXN0EhIKCmJpcnRoX3llYXIYASABKAUSEQoJdGVycml0b3J5GAIgASgJEgwKBG5hbWUYAyABKAkiOQoRU3RhcnRMaWZlUmVzcG9uc2USJAoEbGlmZRgBIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldyIhCg5HZXRMaWZlUmVxdWVzdBIPCgdsaWZlX2lkGAEgASgJIjcKD0dldExpZmVSZXNwb25zZRIkCgRsaWZlGAEgASgLMhYuY2VzdGxhdmllLnYxLkxpZmVWaWV3IiEKDkFkdmFuY2VSZXF1ZXN0Eg8KB2xpZmVfaWQYASABKAkiWgoPQWR2YW5jZVJlc3BvbnNlEiEKBXllYXJzGAEgAygLMhIuY2VzdGxhdmllLnYxLlllYXISJAoEbGlmZRgCIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldyJICg1DaG9vc2VSZXF1ZXN0Eg8KB2xpZmVfaWQYASABKAkSEwoLZGVjaXNpb25fbm8YAiABKAUSEQoJY2hvaWNlX2lkGAMgASgJIlwKDkNob29zZVJlc3BvbnNlEiQKB291dGNvbWUYASADKAsyEy5jZXN0bGF2aWUudjEuRW50cnkSJAoEbGlmZRgCIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldyJrChFTZXRQdXJzdWl0UmVxdWVzdBIPCgdsaWZlX2lkGAEgASgJEhMKC2RlY2lzaW9uX25vGAIgASgFEg8KB2F0X3llYXIYAyABKAUSDAoEbWFpbhgEIAEoCRIRCglzZWNvbmRhcnkYBSABKAkiXQoSU2V0UHVyc3VpdFJlc3BvbnNlEiEKBXllYXJzGAEgAygLMhIuY2VzdGxhdmllLnYxLlllYXISJAoEbGlmZRgCIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldyKSAQoLU291bFN1bW1hcnkSDwoHbGlmZV9pZBgBIAEoCRIOCgZzdGF0dXMYAiABKAkSDQoFc3RhZ2UYAyABKAkSEwoLbGl2ZXNfbGl2ZWQYBCABKAUSEgoKYmlydGhfeWVhchgFIAEoBRIWCg50ZXJyaXRvcnlfbmFtZRgGIAEoCRISCgp1cGRhdGVkX2F0GAcgASgJIhIKEExpc3RTb3Vsc1JlcXVlc3QiPQoRTGlzdFNvdWxzUmVzcG9uc2USKAoFc291bHMYASADKAsyGS5jZXN0bGF2aWUudjEuU291bFN1bW1hcnki4QIKDUNocm9uaWNsZUxpZmUSCgoCbm8YASABKAUSEgoKYmlydGhfeWVhchgCIAEoBRIWCg50ZXJyaXRvcnlfbmFtZRgDIAEoCRINCgVmYWl0aBgEIAEoCRILCgNhZ2UYBSABKAUSJAoGbGVnYWN5GAYgASgLMhQuY2VzdGxhdmllLnYxLkxlZ2FjeRISCgpyZWFsbV9uYW1lGAcgASgJEhMKC3JlYWxtX25hbWVzGAggAygJEhEKCXJvbGVfbmFtZRgJIAEoCRIRCglyYW5rX25hbWUYCiABKAkSDgoGZW5kaW5nGAsgASgJEg0KBWthbHBhGAwgASgFEhEKCXNjZW5hcmlvcxgNIAMoCRIoCghpZGVudGl0eRgOIAEoCzIWLmNlc3RsYXZpZS52MS5JZGVudGl0eRIrCg9hZnRlcmxpZmVfZGVlZHMYDyADKAsyEi5jZXN0bGF2aWUudjEuRGVlZCJ+Cg1DaHJvbmljbGVTb3VsEg8KB2xpZmVfaWQYASABKAkSDgoGc3RhdHVzGAIgASgJEhEKCWNsb3NlZF9hdBgDIAEoCRIqCgVsaXZlcxgEIAMoCzIbLmNlc3RsYXZpZS52MS5DaHJvbmljbGVMaWZlEg0KBWthbHBhGAUgASgFIhUKE0dldENocm9uaWNsZVJlcXVlc3QiQgoUR2V0Q2hyb25pY2xlUmVzcG9uc2USKgoFc291bHMYASADKAsyGy5jZXN0bGF2aWUudjEuQ2hyb25pY2xlU291bCqLAQoKTGlmZVN0YXR1cxIbChdMSUZFX1NUQVRVU19VTlNQRUNJRklFRBAAEhcKE0xJRkVfU1RBVFVTX1JVTk5JTkcQARIUChBMSUZFX1NUQVRVU19ERUFEEAISGQoVTElGRV9TVEFUVVNfRElTU09MVkVEEAMSFgoSTElGRV9TVEFUVVNfQUJJREVEEAQyhgUKC0xpZmVTZXJ2aWNlEl4KD0NyZWF0ZUd1ZXN0U291bBIkLmNlc3RsYXZpZS52MS5DcmVhdGVHdWVzdFNvdWxSZXF1ZXN0GiUuY2VzdGxhdmllLnYxLkNyZWF0ZUd1ZXN0U291bFJlc3BvbnNlEkwKCVN0YXJ0TGlmZRIeLmNlc3RsYXZpZS52MS5TdGFydExpZmVSZXF1ZXN0Gh8uY2VzdGxhdmllLnYxLlN0YXJ0TGlmZVJlc3BvbnNlEkYKB0dldExpZmUSHC5jZXN0bGF2aWUudjEuR2V0TGlmZVJlcXVlc3QaHS5jZXN0bGF2aWUudjEuR2V0TGlmZVJlc3BvbnNlEkYKB0FkdmFuY2USHC5jZXN0bGF2aWUudjEuQWR2YW5jZVJlcXVlc3QaHS5jZXN0bGF2aWUudjEuQWR2YW5jZVJlc3BvbnNlEkMKBkNob29zZRIbLmNlc3RsYXZpZS52MS5DaG9vc2VSZXF1ZXN0GhwuY2VzdGxhdmllLnYxLkNob29zZVJlc3BvbnNlEk8KClNldFB1cnN1aXQSHy5jZXN0bGF2aWUudjEuU2V0UHVyc3VpdFJlcXVlc3QaIC5jZXN0bGF2aWUudjEuU2V0UHVyc3VpdFJlc3BvbnNlEkwKCUxpc3RTb3VscxIeLmNlc3RsYXZpZS52MS5MaXN0U291bHNSZXF1ZXN0Gh8uY2VzdGxhdmllLnYxLkxpc3RTb3Vsc1Jlc3BvbnNlElUKDEdldENocm9uaWNsZRIhLmNlc3RsYXZpZS52MS5HZXRDaHJvbmljbGVSZXF1ZXN0GiIuY2VzdGxhdmllLnYxLkdldENocm9uaWNsZVJlc3BvbnNlQi9aLWNlc3RsYXZpZS9zZXJ2ZXIvZ2VuL2Nlc3RsYXZpZS92MTtjZXN0bGF2aWV2MWIGcHJvdG8z");
+  fileDesc("ChdjZXN0bGF2aWUvdjEvbGlmZS5wcm90bxIMY2VzdGxhdmllLnYxIrMBCgVTdGF0cxIOCgZoZWFsdGgYASABKAUSEQoJaGFwcGluZXNzGAIgASgFEhEKCXJlbGF0aW9ucxgDIAEoBRIRCglrbm93bGVkZ2UYBCABKAUSDgoGd2VhbHRoGAUgASgFEg0KBXBvd2VyGAYgASgFEg4KBnJlbm93bhgHIAEoBRIMCgRoZWF0GAggASgFEhIKCnVuZGVyd29ybGQYCSABKAUSEAoIZGV2b3Rpb24YCiABKAUiJQoGRWZmZWN0EgwKBHN0YXQYASABKAkSDQoFZGVsdGEYAiABKAUi3gEKBUVudHJ5EhAKCGV2ZW50X2lkGAEgASgJEg0KBXRpdGxlGAIgASgJEgwKBHRleHQYAyABKAkSJQoHZWZmZWN0cxgEIAMoCzIULmNlc3RsYXZpZS52MS5FZmZlY3QSEwoLZXhwbGFuYXRpb24YBSABKAkSFAoMbW9uZXlfY2hhbmdlGAYgASgBEjQKCmNvbnZlcnNpb24YByABKAsyIC5jZXN0bGF2aWUudjEuQ3VycmVuY3lDb252ZXJzaW9uEh4KFmFmdGVybGlmZV9tb25leV9jaGFuZ2UYCCABKAMi9wEKEkN1cnJlbmN5Q29udmVyc2lvbhIMCgRmcm9tGAEgASgJEgoKAnRvGAIgASgJEgwKBHJhdGUYAyABKAESFgoOcmVhbF9uZXRfd29ydGgYBCABKAESEwoLb2xkX25vbWluYWwYBSABKAESEwoLbmV3X25vbWluYWwYBiABKAESPgoVc2F2aW5nc19kZXBvc2l0X3F1b3RlGAcgASgLMh8uY2VzdGxhdmllLnYxLk5vbWluYWxDb252ZXJzaW9uEjcKDmhvbGRpbmdfcXVvdGVzGAggAygLMh8uY2VzdGxhdmllLnYxLk5vbWluYWxDb252ZXJzaW9uIn0KEU5vbWluYWxDb252ZXJzaW9uEhMKC29sZF9ub21pbmFsGAEgASgBEhMKC25ld19ub21pbmFsGAIgASgBEg8KB2hvbGRpbmcYAyABKAkSLQoFYmFuZHMYBCADKAsyHi5jZXN0bGF2aWUudjEuQ3VycmVuY3lSYXRlQmFuZCI+ChBDdXJyZW5jeVJhdGVCYW5kEhIKBXVwX3RvGAEgASgBSACIAQESDAoEcmF0ZRgCIAEoAUIICgZfdXBfdG8iawoOQWZ0ZXJsaWZlTW9uZXkSEwoLY3VycmVuY3lfaWQYASABKAkSDAoEbmFtZRgCIAEoCRIOCgZpc3N1ZXIYAyABKAkSFQoNZGVub21pbmF0aW9ucxgEIAMoAxIPCgdiYWxhbmNlGAUgASgDIkMKD0FmdGVybGlmZUluY29tZRIRCglvZmZlcmluZ3MYASABKAMSDAoEcm9sZRgCIAEoAxIPCgdwdXJzdWl0GAMgASgDInUKFEFmdGVybGlmZVNwZW5kT3B0aW9uEgoKAmlkGAEgASgJEhEKCWNob2ljZV9pZBgCIAEoCRINCgV0aXRsZRgDIAEoCRIMCgRraW5kGAQgASgJEg0KBXByaWNlGAUgASgDEhIKCmFmZm9yZGFibGUYBiABKAgiLAoLTW9uZXlBbW91bnQSDAoEcmVhbBgBIAEoARIPCgdub21pbmFsGAIgASgBIr0CCgZCdWRnZXQSJwoEZm9vZBgBIAEoCzIZLmNlc3RsYXZpZS52MS5Nb25leUFtb3VudBIqCgdob3VzaW5nGAIgASgLMhkuY2VzdGxhdmllLnYxLk1vbmV5QW1vdW50EiwKCXRyYW5zcG9ydBgDIAEoCzIZLmNlc3RsYXZpZS52MS5Nb25leUFtb3VudBIpCgZoZWFsdGgYBCABKAsyGS5jZXN0bGF2aWUudjEuTW9uZXlBbW91bnQSKAoFb3RoZXIYBSABKAsyGS5jZXN0bGF2aWUudjEuTW9uZXlBbW91bnQSKgoHc2F2aW5ncxgGIAEoCzIZLmNlc3RsYXZpZS52MS5Nb25leUFtb3VudBIvCgxkZWJ0X3BheW1lbnQYByABKAsyGS5jZXN0bGF2aWUudjEuTW9uZXlBbW91bnQitAMKBU1vbmV5EgwKBHllYXIYASABKAUSEwoLY3VycmVuY3lfaWQYAiABKAkSFQoNY3VycmVuY3lfdW5pdBgDIAEoCRIXCg9jdXJyZW5jeV9zeW1ib2wYBCABKAkSLAoJbmV0X3dvcnRoGAUgASgLMhkuY2VzdGxhdmllLnYxLk1vbmV5QW1vdW50EjAKDXllYXJseV9pbmNvbWUYBiABKAsyGS5jZXN0bGF2aWUudjEuTW9uZXlBbW91bnQSEwoLaW5jb21lX3JhbmsYByABKAUSMwoQbGFzdF95ZWFyX2NoYW5nZRgIIAEoCzIZLmNlc3RsYXZpZS52MS5Nb25leUFtb3VudBIqCgdzYXZpbmdzGAkgASgLMhkuY2VzdGxhdmllLnYxLk1vbmV5QW1vdW50EiQKBmJ1ZGdldBgKIAEoCzIULmNlc3RsYXZpZS52MS5CdWRnZXQSGAoQaG91c2Vob2xkX2luY29tZRgLIAEoCBIZChFiZWxvd19zdWJzaXN0ZW5jZRgMIAEoCBInCgRkZWJ0GA0gASgLMhkuY2VzdGxhdmllLnYxLk1vbmV5QW1vdW50IjcKDENob2ljZU9wdGlvbhIKCgJpZBgBIAEoCRINCgVsYWJlbBgCIAEoCRIMCgRyaXNrGAMgASgJIscBCghEZWNpc2lvbhIQCghldmVudF9pZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIMCgR0ZXh0GAMgASgJEisKB2Nob2ljZXMYBCADKAsyGi5jZXN0bGF2aWUudjEuQ2hvaWNlT3B0aW9uEg0KBXNjZW5lGAUgASgJEigKBm1vcnRhbBgGIAEoCzIYLmNlc3RsYXZpZS52MS5Nb3J0YWxWaWV3EiYKB3BpY3R1cmUYByABKAsyFS5jZXN0bGF2aWUudjEuUGljdHVyZSKpAgoHUGljdHVyZRIMCgRraW5kGAEgASgJEg8KB3NldHRpbmcYAiABKAkSCwoDZXJhGAMgASgJEgwKBHRpbWUYBCABKAkSDgoGc2Vhc29uGAUgASgJEg8KB3dlYXRoZXIYBiABKAkSKgoHZmlndXJlcxgHIAMoCzIZLmNlc3RsYXZpZS52MS5TY2VuZVBlcnNvbhINCgVwcm9wcxgIIAMoCRIQCghvdmVybGF5cxgJIAMoCRINCgVyZWFsbRgKIAEoCRINCgVkZXB0aBgLIAEoBRInCgRzb3VsGAwgASgLMhkuY2VzdGxhdmllLnYxLlBpY3R1cmVTb3VsEg8KB2dob3N0bHkYDSABKAgSDwoHY29zdHVtZRgOIAEoCRINCgVmb2NhbBgPIAEoCSIoCgtTY2VuZVBlcnNvbhIMCgRyb2xlGAEgASgJEgsKA2FnZRgCIAEoBSJJCgtQaWN0dXJlU291bBIMCgRyb2xlGAEgASgJEgwKBHJhbmsYAiABKAkSDwoHcmFua19ubxgDIAEoBRINCgVyYW5rcxgEIAEoBSKAAQoKTW9ydGFsVmlldxIMCgR5ZWFyGAEgASgFEhEKCXRlcnJpdG9yeRgCIAEoCRIWCg50ZXJyaXRvcnlfbmFtZRgDIAEoCRITCgtwb2xpdHlfbmFtZRgEIAEoCRIkCgZmaWd1cmUYBSABKAsyFC5jZXN0bGF2aWUudjEuRmlndXJlIocBCghSb2xlVmlldxIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEgwKBHJhbmsYAyABKAkSEQoJcmFua19uYW1lGAQgASgJEg8KB3Jhbmtfbm8YBSABKAUSDQoFcmFua3MYBiABKAUSEAoIcmVpZ25pbmcYByABKAgSDgoGdHJhdmVsGAggAygJIlkKDVF1ZXN0TG9nRW50cnkSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgVzdGF0ZRgDIAEoCRIOCgZwbGF5ZWQYBCADKAkSDwoHY3VycmVudBgFIAEoCSLPAQoGRmlndXJlEgoKAmlkGAEgASgFEgwKBG5hbWUYAiABKAkSDAoEcm9sZRgDIAEoCRILCgNhZ2UYBCABKAUSDQoFYWxpdmUYBSABKAgSEgoKYXR0YWNobWVudBgGIAEoBRIPCgdsb3lhbHR5GAcgASgFEhAKCGJsZXNzaW5nGAggASgFEhIKCmdlbmVyYXRpb24YCSABKAUSDgoGd2VhbHRoGAogASgFEg0KBW1vbmV5GAsgASgBEhcKD2luaGVyaXRlZF9tb25leRgMIAEoASJcCgtQdXJzdWl0SW5mbxIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEg8KB21pbl9hZ2UYAyABKAUSDwoHbWF4X2FnZRgEIAEoBRIRCglhdmFpbGFibGUYBSABKAgiQQoERGVlZBIMCgR5ZWFyGAEgASgFEgsKA2FnZRgCIAEoBRIMCgRraW5kGAMgASgJEhAKCGV2ZW50X2lkGAQgASgJIncKBkxlZ2FjeRIOCgZ3ZWFsdGgYASABKAUSDQoFcG93ZXIYAiABKAUSEQoJbG9uZ2V2aXR5GAMgASgFEhEKCWhhcHBpbmVzcxgEIAEoBRIPCgdsaW5lYWdlGAUgASgFEhcKD2hpc3RvcmljYWxfbWFyaxgGIAEoBSJFCghKb2JPZmZlchIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEg8KB3B1cnN1aXQYAyABKAkSDgoGc2VjdG9yGAQgASgJIk4KDkNyZWRlbnRpYWxWaWV3EgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEgoKcmVjb2duaXNlZBgDIAEoCBIOCgZmb3JnZWQYBCABKAgi0wEKCFdvcmtWaWV3EhIKCm9jY3VwYXRpb24YASABKAkSFwoPb2NjdXBhdGlvbl9uYW1lGAIgASgJEgwKBHJhbmsYAyABKAkSEQoJcmFua19uYW1lGAQgASgJEiYKBm9mZmVycxgFIAMoCzIWLmNlc3RsYXZpZS52MS5Kb2JPZmZlchIPCgdyZXRpcmVkGAYgASgIEjEKC2NyZWRlbnRpYWxzGAcgAygLMhwuY2VzdGxhdmllLnYxLkNyZWRlbnRpYWxWaWV3Eg0KBWZvY3VzGAggASgJIugFCgRZZWFyEgwKBHllYXIYASABKAUSCwoDYWdlGAIgASgFEiQKB2VudHJpZXMYAyADKAsyEy5jZXN0bGF2aWUudjEuRW50cnkSKAoIZGVjaXNpb24YBCABKAsyFi5jZXN0bGF2aWUudjEuRGVjaXNpb24SDAoEZGllZBgFIAEoCBIiCgVzdGF0cxgGIAEoCzITLmNlc3RsYXZpZS52MS5TdGF0cxIuCgZza2lsbHMYByADKAsyHi5jZXN0bGF2aWUudjEuWWVhci5Ta2lsbHNFbnRyeRIlCgdmaWd1cmVzGAggAygLMhQuY2VzdGxhdmllLnYxLkZpZ3VyZRIVCg1vcGVuX3B1cnN1aXRzGAkgAygJEjcKC3JlYWxtX3N0YXRzGAogAygLMiIuY2VzdGxhdmllLnYxLlllYXIuUmVhbG1TdGF0c0VudHJ5EhAKCHJlYWxtX2lkGAsgASgJEiYKB3BpY3R1cmUYDCABKAsyFS5jZXN0bGF2aWUudjEuUGljdHVyZRIkCgZsaXZpbmcYDSADKAsyFC5jZXN0bGF2aWUudjEuRmlndXJlEiIKBW1vbmV5GA4gASgLMhMuY2VzdGxhdmllLnYxLk1vbmV5EhcKD2FmdGVybGlmZV9tb25leRgPIAEoAxI3ChBhZnRlcmxpZmVfaW5jb21lGBAgASgLMh0uY2VzdGxhdmllLnYxLkFmdGVybGlmZUluY29tZRI+ChJhZnRlcmxpZmVfc3BlbmRpbmcYESADKAsyIi5jZXN0bGF2aWUudjEuQWZ0ZXJsaWZlU3BlbmRPcHRpb24SJAoEd29yaxgSIAEoCzIWLmNlc3RsYXZpZS52MS5Xb3JrVmlldxotCgtTa2lsbHNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAU6AjgBGjEKD1JlYWxtU3RhdHNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAU6AjgBIl8KCEp1ZGdtZW50Eg0KBWZhaXRoGAEgASgJEhMKC2Rpc3NvbHV0aW9uGAIgASgIEg0KBXJlYWxtGAMgASgJEhIKCnJlYWxtX25hbWUYBCABKAkSDAoEdGV4dBgFIAEoCSI0CglSZWFsbVN0YXQSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgV2YWx1ZRgDIAEoBSJgCglSZWFsbVZpZXcSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIRCgljb3Ntb2xvZ3kYAyABKAkSJgoFc3RhdHMYBCADKAsyFy5jZXN0bGF2aWUudjEuUmVhbG1TdGF0IjoKCkdhdGVPcHRpb24SCgoCaWQYASABKAkSDQoFbGFiZWwYAiABKAkSEQoJY29zdF90ZXh0GAMgASgJIkUKCEdhdGVWaWV3Eg4KBmZvcmNlZBgBIAEoCBIpCgdvcHRpb25zGAIgAygLMhguY2VzdGxhdmllLnYxLkdhdGVPcHRpb24iUQoLSW1wcmludFZpZXcSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIMCgR0ZXh0GAMgASgJEgwKBGtpbmQYBCABKAkSDAoEbGVmdBgFIAEoBSJuCghJZGVudGl0eRIMCgRuYW1lGAEgASgJEgsKA3NleBgCIAEoCRITCgt0ZW1wZXJhbWVudBgDIAEoCRINCgVnaWZ0cxgEIAMoCRITCgtuYXRpdmVfbmFtZRgFIAEoCRIOCgZwaW55aW4YBiABKAki4gsKCExpZmVWaWV3Eg8KB2xpZmVfaWQYASABKAkSEgoKYmlydGhfeWVhchgCIAEoBRIMCgR5ZWFyGAMgASgFEgsKA2FnZRgEIAEoBRIiCgVzdGF0cxgFIAEoCzITLmNlc3RsYXZpZS52MS5TdGF0cxIoCgZzdGF0dXMYBiABKA4yGC5jZXN0bGF2aWUudjEuTGlmZVN0YXR1cxITCgtkZWNpc2lvbl9ubxgHIAEoBRIXCg9jb250ZW50X3ZlcnNpb24YCCABKAkSEQoJdGVycml0b3J5GAkgASgJEhYKDnRlcnJpdG9yeV9uYW1lGAogASgJEhMKC3BvbGl0eV9uYW1lGAsgASgJEhAKCHN0YW5kaW5nGAwgASgJEg0KBWZhaXRoGA0gASgJEhQKDGluY29tZV9maWZ0aBgOIAEoBRIyCgZza2lsbHMYDyADKAsyIi5jZXN0bGF2aWUudjEuTGlmZVZpZXcuU2tpbGxzRW50cnkSFAoMcHVyc3VpdF9tYWluGBAgASgJEhkKEXB1cnN1aXRfc2Vjb25kYXJ5GBEgASgJEisKCHB1cnN1aXRzGBIgAygLMhkuY2VzdGxhdmllLnYxLlB1cnN1aXRJbmZvEiUKB2ZpZ3VyZXMYEyADKAsyFC5jZXN0bGF2aWUudjEuRmlndXJlEiEKBWRlZWRzGBQgAygLMhIuY2VzdGxhdmllLnYxLkRlZWQSJAoGbGVnYWN5GBUgASgLMhQuY2VzdGxhdmllLnYxLkxlZ2FjeRINCgVzdGFnZRgWIAEoCRInCgdwZW5kaW5nGBcgASgLMhYuY2VzdGxhdmllLnYxLkRlY2lzaW9uEigKCGp1ZGdtZW50GBggASgLMhYuY2VzdGxhdmllLnYxLkp1ZGdtZW50EiYKBXJlYWxtGBkgASgLMhcuY2VzdGxhdmllLnYxLlJlYWxtVmlldxIkCgRnYXRlGBogASgLMhYuY2VzdGxhdmllLnYxLkdhdGVWaWV3EisKCGltcHJpbnRzGBsgAygLMhkuY2VzdGxhdmllLnYxLkltcHJpbnRWaWV3EjMKEGFycml2aW5nX2ltcHJpbnQYHCABKAsyGS5jZXN0bGF2aWUudjEuSW1wcmludFZpZXcSEwoLbGl2ZXNfbGl2ZWQYHSABKAUSDgoGbWVtb3J5GB4gASgFEiQKBHJvbGUYHyABKAsyFi5jZXN0bGF2aWUudjEuUm9sZVZpZXcSKwoGcXVlc3RzGCAgAygLMhsuY2VzdGxhdmllLnYxLlF1ZXN0TG9nRW50cnkSJAoGbGl2aW5nGCEgAygLMhQuY2VzdGxhdmllLnYxLkZpZ3VyZRIQCghzdGFydmluZxgiIAEoCBINCgVoZWlycxgjIAEoBRINCgVrYWxwYRgkIAEoBRIRCglzY2VuYXJpb3MYJSADKAkSKAoIaWRlbnRpdHkYJiABKAsyFi5jZXN0bGF2aWUudjEuSWRlbnRpdHkSIgoFbW9uZXkYJyABKAsyEy5jZXN0bGF2aWUudjEuTW9uZXkSNQoPYWZ0ZXJsaWZlX21vbmV5GCggASgLMhwuY2VzdGxhdmllLnYxLkFmdGVybGlmZU1vbmV5Ej4KEmFmdGVybGlmZV9zcGVuZGluZxgpIAMoCzIiLmNlc3RsYXZpZS52MS5BZnRlcmxpZmVTcGVuZE9wdGlvbhIrCg9hZnRlcmxpZmVfZGVlZHMYKiADKAsyEi5jZXN0bGF2aWUudjEuRGVlZBIkCgR3b3JrGCsgASgLMhYuY2VzdGxhdmllLnYxLldvcmtWaWV3EisKC29jY3VwYXRpb25zGCwgAygLMhYuY2VzdGxhdmllLnYxLkpvYk9mZmVyEjoKFGNyZWRlbnRpYWxfY2F0YWxvZ3VlGC0gAygLMhwuY2VzdGxhdmllLnYxLkNyZWRlbnRpYWxWaWV3Gi0KC1NraWxsc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoBToCOAEiLgoWQ3JlYXRlR3Vlc3RTb3VsUmVxdWVzdBIUCgxkZXZpY2VfdG9rZW4YASABKAkiOQoXQ3JlYXRlR3Vlc3RTb3VsUmVzcG9uc2USDwoHc291bF9pZBgBIAEoCRINCgV0b2tlbhgCIAEoCSJHChBTdGFydExpZmVSZXF1ZXN0EhIKCmJpcnRoX3llYXIYASABKAUSEQoJdGVycml0b3J5GAIgASgJEgwKBG5hbWUYAyABKAkiOQoRU3RhcnRMaWZlUmVzcG9uc2USJAoEbGlmZRgBIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldyIhCg5HZXRMaWZlUmVxdWVzdBIPCgdsaWZlX2lkGAEgASgJIjcKD0dldExpZmVSZXNwb25zZRIkCgRsaWZlGAEgASgLMhYuY2VzdGxhdmllLnYxLkxpZmVWaWV3IiEKDkFkdmFuY2VSZXF1ZXN0Eg8KB2xpZmVfaWQYASABKAkiWgoPQWR2YW5jZVJlc3BvbnNlEiEKBXllYXJzGAEgAygLMhIuY2VzdGxhdmllLnYxLlllYXISJAoEbGlmZRgCIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldyJICg1DaG9vc2VSZXF1ZXN0Eg8KB2xpZmVfaWQYASABKAkSEwoLZGVjaXNpb25fbm8YAiABKAUSEQoJY2hvaWNlX2lkGAMgASgJIlwKDkNob29zZVJlc3BvbnNlEiQKB291dGNvbWUYASADKAsyEy5jZXN0bGF2aWUudjEuRW50cnkSJAoEbGlmZRgCIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldyJrChFTZXRQdXJzdWl0UmVxdWVzdBIPCgdsaWZlX2lkGAEgASgJEhMKC2RlY2lzaW9uX25vGAIgASgFEg8KB2F0X3llYXIYAyABKAUSDAoEbWFpbhgEIAEoCRIRCglzZWNvbmRhcnkYBSABKAkiXQoSU2V0UHVyc3VpdFJlc3BvbnNlEiEKBXllYXJzGAEgAygLMhIuY2VzdGxhdmllLnYxLlllYXISJAoEbGlmZRgCIAEoCzIWLmNlc3RsYXZpZS52MS5MaWZlVmlldyJpChBBY3RPbldvcmtSZXF1ZXN0Eg8KB2xpZmVfaWQYASABKAkSEwoLZGVjaXNpb25fbm8YAiABKAUSDwoHYXRfeWVhchgDIAEoBRIOCgZhY3Rpb24YBCABKAkSDgoGdGFyZ2V0GAUgASgJIoIBChFBY3RPbldvcmtSZXNwb25zZRIkCgRsaWZlGAEgASgLMhYuY2VzdGxhdmllLnYxLkxpZmVWaWV3EiEKBXllYXJzGAIgAygLMhIuY2VzdGxhdmllLnYxLlllYXISJAoHb3V0Y29tZRgDIAMoCzITLmNlc3RsYXZpZS52MS5FbnRyeSKSAQoLU291bFN1bW1hcnkSDwoHbGlmZV9pZBgBIAEoCRIOCgZzdGF0dXMYAiABKAkSDQoFc3RhZ2UYAyABKAkSEwoLbGl2ZXNfbGl2ZWQYBCABKAUSEgoKYmlydGhfeWVhchgFIAEoBRIWCg50ZXJyaXRvcnlfbmFtZRgGIAEoCRISCgp1cGRhdGVkX2F0GAcgASgJIhIKEExpc3RTb3Vsc1JlcXVlc3QiPQoRTGlzdFNvdWxzUmVzcG9uc2USKAoFc291bHMYASADKAsyGS5jZXN0bGF2aWUudjEuU291bFN1bW1hcnki4QIKDUNocm9uaWNsZUxpZmUSCgoCbm8YASABKAUSEgoKYmlydGhfeWVhchgCIAEoBRIWCg50ZXJyaXRvcnlfbmFtZRgDIAEoCRINCgVmYWl0aBgEIAEoCRILCgNhZ2UYBSABKAUSJAoGbGVnYWN5GAYgASgLMhQuY2VzdGxhdmllLnYxLkxlZ2FjeRISCgpyZWFsbV9uYW1lGAcgASgJEhMKC3JlYWxtX25hbWVzGAggAygJEhEKCXJvbGVfbmFtZRgJIAEoCRIRCglyYW5rX25hbWUYCiABKAkSDgoGZW5kaW5nGAsgASgJEg0KBWthbHBhGAwgASgFEhEKCXNjZW5hcmlvcxgNIAMoCRIoCghpZGVudGl0eRgOIAEoCzIWLmNlc3RsYXZpZS52MS5JZGVudGl0eRIrCg9hZnRlcmxpZmVfZGVlZHMYDyADKAsyEi5jZXN0bGF2aWUudjEuRGVlZCJ+Cg1DaHJvbmljbGVTb3VsEg8KB2xpZmVfaWQYASABKAkSDgoGc3RhdHVzGAIgASgJEhEKCWNsb3NlZF9hdBgDIAEoCRIqCgVsaXZlcxgEIAMoCzIbLmNlc3RsYXZpZS52MS5DaHJvbmljbGVMaWZlEg0KBWthbHBhGAUgASgFIhUKE0dldENocm9uaWNsZVJlcXVlc3QiQgoUR2V0Q2hyb25pY2xlUmVzcG9uc2USKgoFc291bHMYASADKAsyGy5jZXN0bGF2aWUudjEuQ2hyb25pY2xlU291bCqLAQoKTGlmZVN0YXR1cxIbChdMSUZFX1NUQVRVU19VTlNQRUNJRklFRBAAEhcKE0xJRkVfU1RBVFVTX1JVTk5JTkcQARIUChBMSUZFX1NUQVRVU19ERUFEEAISGQoVTElGRV9TVEFUVVNfRElTU09MVkVEEAMSFgoSTElGRV9TVEFUVVNfQUJJREVEEAQy1AUKC0xpZmVTZXJ2aWNlEl4KD0NyZWF0ZUd1ZXN0U291bBIkLmNlc3RsYXZpZS52MS5DcmVhdGVHdWVzdFNvdWxSZXF1ZXN0GiUuY2VzdGxhdmllLnYxLkNyZWF0ZUd1ZXN0U291bFJlc3BvbnNlEkwKCVN0YXJ0TGlmZRIeLmNlc3RsYXZpZS52MS5TdGFydExpZmVSZXF1ZXN0Gh8uY2VzdGxhdmllLnYxLlN0YXJ0TGlmZVJlc3BvbnNlEkYKB0dldExpZmUSHC5jZXN0bGF2aWUudjEuR2V0TGlmZVJlcXVlc3QaHS5jZXN0bGF2aWUudjEuR2V0TGlmZVJlc3BvbnNlEkYKB0FkdmFuY2USHC5jZXN0bGF2aWUudjEuQWR2YW5jZVJlcXVlc3QaHS5jZXN0bGF2aWUudjEuQWR2YW5jZVJlc3BvbnNlEkMKBkNob29zZRIbLmNlc3RsYXZpZS52MS5DaG9vc2VSZXF1ZXN0GhwuY2VzdGxhdmllLnYxLkNob29zZVJlc3BvbnNlEk8KClNldFB1cnN1aXQSHy5jZXN0bGF2aWUudjEuU2V0UHVyc3VpdFJlcXVlc3QaIC5jZXN0bGF2aWUudjEuU2V0UHVyc3VpdFJlc3BvbnNlEkwKCUFjdE9uV29yaxIeLmNlc3RsYXZpZS52MS5BY3RPbldvcmtSZXF1ZXN0Gh8uY2VzdGxhdmllLnYxLkFjdE9uV29ya1Jlc3BvbnNlEkwKCUxpc3RTb3VscxIeLmNlc3RsYXZpZS52MS5MaXN0U291bHNSZXF1ZXN0Gh8uY2VzdGxhdmllLnYxLkxpc3RTb3Vsc1Jlc3BvbnNlElUKDEdldENocm9uaWNsZRIhLmNlc3RsYXZpZS52MS5HZXRDaHJvbmljbGVSZXF1ZXN0GiIuY2VzdGxhdmllLnYxLkdldENocm9uaWNsZVJlc3BvbnNlQi9aLWNlc3RsYXZpZS9zZXJ2ZXIvZ2VuL2Nlc3RsYXZpZS92MTtjZXN0bGF2aWV2MWIGcHJvdG8z");
 
 /**
  * @generated from message cestlavie.v1.Stats
@@ -1153,6 +1153,122 @@ export const LegacySchema: GenMessage<Legacy> = /*@__PURE__*/
   messageDesc(file_cestlavie_v1_life, 23);
 
 /**
+ * @generated from message cestlavie.v1.JobOffer
+ */
+export type JobOffer = Message<"cestlavie.v1.JobOffer"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string pursuit = 3;
+   */
+  pursuit: string;
+
+  /**
+   * @generated from field: string sector = 4;
+   */
+  sector: string;
+};
+
+/**
+ * Describes the message cestlavie.v1.JobOffer.
+ * Use `create(JobOfferSchema)` to create a new message.
+ */
+export const JobOfferSchema: GenMessage<JobOffer> = /*@__PURE__*/
+  messageDesc(file_cestlavie_v1_life, 24);
+
+/**
+ * @generated from message cestlavie.v1.CredentialView
+ */
+export type CredentialView = Message<"cestlavie.v1.CredentialView"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: bool recognised = 3;
+   */
+  recognised: boolean;
+
+  /**
+   * @generated from field: bool forged = 4;
+   */
+  forged: boolean;
+};
+
+/**
+ * Describes the message cestlavie.v1.CredentialView.
+ * Use `create(CredentialViewSchema)` to create a new message.
+ */
+export const CredentialViewSchema: GenMessage<CredentialView> = /*@__PURE__*/
+  messageDesc(file_cestlavie_v1_life, 25);
+
+/**
+ * @generated from message cestlavie.v1.WorkView
+ */
+export type WorkView = Message<"cestlavie.v1.WorkView"> & {
+  /**
+   * @generated from field: string occupation = 1;
+   */
+  occupation: string;
+
+  /**
+   * @generated from field: string occupation_name = 2;
+   */
+  occupationName: string;
+
+  /**
+   * @generated from field: string rank = 3;
+   */
+  rank: string;
+
+  /**
+   * @generated from field: string rank_name = 4;
+   */
+  rankName: string;
+
+  /**
+   * @generated from field: repeated cestlavie.v1.JobOffer offers = 5;
+   */
+  offers: JobOffer[];
+
+  /**
+   * @generated from field: bool retired = 6;
+   */
+  retired: boolean;
+
+  /**
+   * @generated from field: repeated cestlavie.v1.CredentialView credentials = 7;
+   */
+  credentials: CredentialView[];
+
+  /**
+   * @generated from field: string focus = 8;
+   */
+  focus: string;
+};
+
+/**
+ * Describes the message cestlavie.v1.WorkView.
+ * Use `create(WorkViewSchema)` to create a new message.
+ */
+export const WorkViewSchema: GenMessage<WorkView> = /*@__PURE__*/
+  messageDesc(file_cestlavie_v1_life, 26);
+
+/**
  * @generated from message cestlavie.v1.Year
  */
 export type Year = Message<"cestlavie.v1.Year"> & {
@@ -1263,6 +1379,13 @@ export type Year = Message<"cestlavie.v1.Year"> & {
    * @generated from field: repeated cestlavie.v1.AfterlifeSpendOption afterlife_spending = 17;
    */
   afterlifeSpending: AfterlifeSpendOption[];
+
+  /**
+   * Life only, at the same moment as stats
+   *
+   * @generated from field: cestlavie.v1.WorkView work = 18;
+   */
+  work?: WorkView | undefined;
 };
 
 /**
@@ -1270,7 +1393,7 @@ export type Year = Message<"cestlavie.v1.Year"> & {
  * Use `create(YearSchema)` to create a new message.
  */
 export const YearSchema: GenMessage<Year> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 24);
+  messageDesc(file_cestlavie_v1_life, 27);
 
 /**
  * The verdict of Judgment, shown as a qualitative scene (no numbers).
@@ -1313,7 +1436,7 @@ export type Judgment = Message<"cestlavie.v1.Judgment"> & {
  * Use `create(JudgmentSchema)` to create a new message.
  */
 export const JudgmentSchema: GenMessage<Judgment> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 25);
+  messageDesc(file_cestlavie_v1_life, 28);
 
 /**
  * @generated from message cestlavie.v1.RealmStat
@@ -1340,7 +1463,7 @@ export type RealmStat = Message<"cestlavie.v1.RealmStat"> & {
  * Use `create(RealmStatSchema)` to create a new message.
  */
 export const RealmStatSchema: GenMessage<RealmStat> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 26);
+  messageDesc(file_cestlavie_v1_life, 29);
 
 /**
  * The Realm of the Afterlife and its Cosmology's stats.
@@ -1374,7 +1497,7 @@ export type RealmView = Message<"cestlavie.v1.RealmView"> & {
  * Use `create(RealmViewSchema)` to create a new message.
  */
 export const RealmViewSchema: GenMessage<RealmView> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 27);
+  messageDesc(file_cestlavie_v1_life, 30);
 
 /**
  * @generated from message cestlavie.v1.GateOption
@@ -1403,7 +1526,7 @@ export type GateOption = Message<"cestlavie.v1.GateOption"> & {
  * Use `create(GateOptionSchema)` to create a new message.
  */
 export const GateOptionSchema: GenMessage<GateOption> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 28);
+  messageDesc(file_cestlavie_v1_life, 31);
 
 /**
  * An open Rebirth Gate. A forced one (second death) holds exactly one option.
@@ -1427,7 +1550,7 @@ export type GateView = Message<"cestlavie.v1.GateView"> & {
  * Use `create(GateViewSchema)` to create a new message.
  */
 export const GateViewSchema: GenMessage<GateView> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 29);
+  messageDesc(file_cestlavie_v1_life, 32);
 
 /**
  * @generated from message cestlavie.v1.ImprintView
@@ -1468,7 +1591,7 @@ export type ImprintView = Message<"cestlavie.v1.ImprintView"> & {
  * Use `create(ImprintViewSchema)` to create a new message.
  */
 export const ImprintViewSchema: GenMessage<ImprintView> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 30);
+  messageDesc(file_cestlavie_v1_life, 33);
 
 /**
  * Identity is the birth identity of one Life.
@@ -1516,7 +1639,7 @@ export type Identity = Message<"cestlavie.v1.Identity"> & {
  * Use `create(IdentitySchema)` to create a new message.
  */
 export const IdentitySchema: GenMessage<Identity> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 31);
+  messageDesc(file_cestlavie_v1_life, 34);
 
 /**
  * LifeView is a snapshot of the Life after the most recent action.
@@ -1794,6 +1917,23 @@ export type LifeView = Message<"cestlavie.v1.LifeView"> & {
    * @generated from field: repeated cestlavie.v1.Deed afterlife_deeds = 42;
    */
   afterlifeDeeds: Deed[];
+
+  /**
+   * @generated from field: cestlavie.v1.WorkView work = 43;
+   */
+  work?: WorkView | undefined;
+
+  /**
+   * catalogue for direct applications
+   *
+   * @generated from field: repeated cestlavie.v1.JobOffer occupations = 44;
+   */
+  occupations: JobOffer[];
+
+  /**
+   * @generated from field: repeated cestlavie.v1.CredentialView credential_catalogue = 45;
+   */
+  credentialCatalogue: CredentialView[];
 };
 
 /**
@@ -1801,7 +1941,7 @@ export type LifeView = Message<"cestlavie.v1.LifeView"> & {
  * Use `create(LifeViewSchema)` to create a new message.
  */
 export const LifeViewSchema: GenMessage<LifeView> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 32);
+  messageDesc(file_cestlavie_v1_life, 35);
 
 /**
  * @generated from message cestlavie.v1.CreateGuestSoulRequest
@@ -1821,7 +1961,7 @@ export type CreateGuestSoulRequest = Message<"cestlavie.v1.CreateGuestSoulReques
  * Use `create(CreateGuestSoulRequestSchema)` to create a new message.
  */
 export const CreateGuestSoulRequestSchema: GenMessage<CreateGuestSoulRequest> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 33);
+  messageDesc(file_cestlavie_v1_life, 36);
 
 /**
  * @generated from message cestlavie.v1.CreateGuestSoulResponse
@@ -1843,7 +1983,7 @@ export type CreateGuestSoulResponse = Message<"cestlavie.v1.CreateGuestSoulRespo
  * Use `create(CreateGuestSoulResponseSchema)` to create a new message.
  */
 export const CreateGuestSoulResponseSchema: GenMessage<CreateGuestSoulResponse> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 34);
+  messageDesc(file_cestlavie_v1_life, 37);
 
 /**
  * @generated from message cestlavie.v1.StartLifeRequest
@@ -1876,7 +2016,7 @@ export type StartLifeRequest = Message<"cestlavie.v1.StartLifeRequest"> & {
  * Use `create(StartLifeRequestSchema)` to create a new message.
  */
 export const StartLifeRequestSchema: GenMessage<StartLifeRequest> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 35);
+  messageDesc(file_cestlavie_v1_life, 38);
 
 /**
  * @generated from message cestlavie.v1.StartLifeResponse
@@ -1893,7 +2033,7 @@ export type StartLifeResponse = Message<"cestlavie.v1.StartLifeResponse"> & {
  * Use `create(StartLifeResponseSchema)` to create a new message.
  */
 export const StartLifeResponseSchema: GenMessage<StartLifeResponse> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 36);
+  messageDesc(file_cestlavie_v1_life, 39);
 
 /**
  * @generated from message cestlavie.v1.GetLifeRequest
@@ -1910,7 +2050,7 @@ export type GetLifeRequest = Message<"cestlavie.v1.GetLifeRequest"> & {
  * Use `create(GetLifeRequestSchema)` to create a new message.
  */
 export const GetLifeRequestSchema: GenMessage<GetLifeRequest> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 37);
+  messageDesc(file_cestlavie_v1_life, 40);
 
 /**
  * @generated from message cestlavie.v1.GetLifeResponse
@@ -1927,7 +2067,7 @@ export type GetLifeResponse = Message<"cestlavie.v1.GetLifeResponse"> & {
  * Use `create(GetLifeResponseSchema)` to create a new message.
  */
 export const GetLifeResponseSchema: GenMessage<GetLifeResponse> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 38);
+  messageDesc(file_cestlavie_v1_life, 41);
 
 /**
  * @generated from message cestlavie.v1.AdvanceRequest
@@ -1944,7 +2084,7 @@ export type AdvanceRequest = Message<"cestlavie.v1.AdvanceRequest"> & {
  * Use `create(AdvanceRequestSchema)` to create a new message.
  */
 export const AdvanceRequestSchema: GenMessage<AdvanceRequest> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 39);
+  messageDesc(file_cestlavie_v1_life, 42);
 
 /**
  * @generated from message cestlavie.v1.AdvanceResponse
@@ -1966,7 +2106,7 @@ export type AdvanceResponse = Message<"cestlavie.v1.AdvanceResponse"> & {
  * Use `create(AdvanceResponseSchema)` to create a new message.
  */
 export const AdvanceResponseSchema: GenMessage<AdvanceResponse> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 40);
+  messageDesc(file_cestlavie_v1_life, 43);
 
 /**
  * @generated from message cestlavie.v1.ChooseRequest
@@ -1993,7 +2133,7 @@ export type ChooseRequest = Message<"cestlavie.v1.ChooseRequest"> & {
  * Use `create(ChooseRequestSchema)` to create a new message.
  */
 export const ChooseRequestSchema: GenMessage<ChooseRequest> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 41);
+  messageDesc(file_cestlavie_v1_life, 44);
 
 /**
  * @generated from message cestlavie.v1.ChooseResponse
@@ -2015,7 +2155,7 @@ export type ChooseResponse = Message<"cestlavie.v1.ChooseResponse"> & {
  * Use `create(ChooseResponseSchema)` to create a new message.
  */
 export const ChooseResponseSchema: GenMessage<ChooseResponse> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 42);
+  messageDesc(file_cestlavie_v1_life, 45);
 
 /**
  * @generated from message cestlavie.v1.SetPursuitRequest
@@ -2056,7 +2196,7 @@ export type SetPursuitRequest = Message<"cestlavie.v1.SetPursuitRequest"> & {
  * Use `create(SetPursuitRequestSchema)` to create a new message.
  */
 export const SetPursuitRequestSchema: GenMessage<SetPursuitRequest> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 43);
+  messageDesc(file_cestlavie_v1_life, 46);
 
 /**
  * @generated from message cestlavie.v1.SetPursuitResponse
@@ -2078,11 +2218,79 @@ export type SetPursuitResponse = Message<"cestlavie.v1.SetPursuitResponse"> & {
  * Use `create(SetPursuitResponseSchema)` to create a new message.
  */
 export const SetPursuitResponseSchema: GenMessage<SetPursuitResponse> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 44);
+  messageDesc(file_cestlavie_v1_life, 47);
 
 /**
  * One Soul of the account, for the list where the player continues one or starts another.
  *
+ * @generated from message cestlavie.v1.ActOnWorkRequest
+ */
+export type ActOnWorkRequest = Message<"cestlavie.v1.ActOnWorkRequest"> & {
+  /**
+   * @generated from field: string life_id = 1;
+   */
+  lifeId: string;
+
+  /**
+   * @generated from field: int32 decision_no = 2;
+   */
+  decisionNo: number;
+
+  /**
+   * @generated from field: int32 at_year = 3;
+   */
+  atYear: number;
+
+  /**
+   * focus, search, accept, apply, retire, study_credential, night_school, buy, or forge.
+   *
+   * @generated from field: string action = 4;
+   */
+  action: string;
+
+  /**
+   * Focus, Occupation or Credential id when needed.
+   *
+   * @generated from field: string target = 5;
+   */
+  target: string;
+};
+
+/**
+ * Describes the message cestlavie.v1.ActOnWorkRequest.
+ * Use `create(ActOnWorkRequestSchema)` to create a new message.
+ */
+export const ActOnWorkRequestSchema: GenMessage<ActOnWorkRequest> = /*@__PURE__*/
+  messageDesc(file_cestlavie_v1_life, 48);
+
+/**
+ * @generated from message cestlavie.v1.ActOnWorkResponse
+ */
+export type ActOnWorkResponse = Message<"cestlavie.v1.ActOnWorkResponse"> & {
+  /**
+   * @generated from field: cestlavie.v1.LifeView life = 1;
+   */
+  life?: LifeView | undefined;
+
+  /**
+   * @generated from field: repeated cestlavie.v1.Year years = 2;
+   */
+  years: Year[];
+
+  /**
+   * @generated from field: repeated cestlavie.v1.Entry outcome = 3;
+   */
+  outcome: Entry[];
+};
+
+/**
+ * Describes the message cestlavie.v1.ActOnWorkResponse.
+ * Use `create(ActOnWorkResponseSchema)` to create a new message.
+ */
+export const ActOnWorkResponseSchema: GenMessage<ActOnWorkResponse> = /*@__PURE__*/
+  messageDesc(file_cestlavie_v1_life, 49);
+
+/**
  * @generated from message cestlavie.v1.SoulSummary
  */
 export type SoulSummary = Message<"cestlavie.v1.SoulSummary"> & {
@@ -2135,7 +2343,7 @@ export type SoulSummary = Message<"cestlavie.v1.SoulSummary"> & {
  * Use `create(SoulSummarySchema)` to create a new message.
  */
 export const SoulSummarySchema: GenMessage<SoulSummary> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 45);
+  messageDesc(file_cestlavie_v1_life, 50);
 
 /**
  * @generated from message cestlavie.v1.ListSoulsRequest
@@ -2148,7 +2356,7 @@ export type ListSoulsRequest = Message<"cestlavie.v1.ListSoulsRequest"> & {
  * Use `create(ListSoulsRequestSchema)` to create a new message.
  */
 export const ListSoulsRequestSchema: GenMessage<ListSoulsRequest> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 46);
+  messageDesc(file_cestlavie_v1_life, 51);
 
 /**
  * @generated from message cestlavie.v1.ListSoulsResponse
@@ -2165,7 +2373,7 @@ export type ListSoulsResponse = Message<"cestlavie.v1.ListSoulsResponse"> & {
  * Use `create(ListSoulsResponseSchema)` to create a new message.
  */
 export const ListSoulsResponseSchema: GenMessage<ListSoulsResponse> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 47);
+  messageDesc(file_cestlavie_v1_life, 52);
 
 /**
  * One Life of a closed Soul in the Chronicle.
@@ -2264,7 +2472,7 @@ export type ChronicleLife = Message<"cestlavie.v1.ChronicleLife"> & {
  * Use `create(ChronicleLifeSchema)` to create a new message.
  */
 export const ChronicleLifeSchema: GenMessage<ChronicleLife> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 48);
+  messageDesc(file_cestlavie_v1_life, 53);
 
 /**
  * @generated from message cestlavie.v1.ChronicleSoul
@@ -2307,7 +2515,7 @@ export type ChronicleSoul = Message<"cestlavie.v1.ChronicleSoul"> & {
  * Use `create(ChronicleSoulSchema)` to create a new message.
  */
 export const ChronicleSoulSchema: GenMessage<ChronicleSoul> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 49);
+  messageDesc(file_cestlavie_v1_life, 54);
 
 /**
  * @generated from message cestlavie.v1.GetChronicleRequest
@@ -2320,7 +2528,7 @@ export type GetChronicleRequest = Message<"cestlavie.v1.GetChronicleRequest"> & 
  * Use `create(GetChronicleRequestSchema)` to create a new message.
  */
 export const GetChronicleRequestSchema: GenMessage<GetChronicleRequest> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 50);
+  messageDesc(file_cestlavie_v1_life, 55);
 
 /**
  * @generated from message cestlavie.v1.GetChronicleResponse
@@ -2337,7 +2545,7 @@ export type GetChronicleResponse = Message<"cestlavie.v1.GetChronicleResponse"> 
  * Use `create(GetChronicleResponseSchema)` to create a new message.
  */
 export const GetChronicleResponseSchema: GenMessage<GetChronicleResponse> = /*@__PURE__*/
-  messageDesc(file_cestlavie_v1_life, 51);
+  messageDesc(file_cestlavie_v1_life, 56);
 
 /**
  * @generated from enum cestlavie.v1.LifeStatus
@@ -2446,6 +2654,16 @@ export const LifeService: GenService<{
     methodKind: "unary";
     input: typeof SetPursuitRequestSchema;
     output: typeof SetPursuitResponseSchema;
+  },
+  /**
+   * ActOnWork runs a dated Life action and replaces the stretch after at_year.
+   *
+   * @generated from rpc cestlavie.v1.LifeService.ActOnWork
+   */
+  actOnWork: {
+    methodKind: "unary";
+    input: typeof ActOnWorkRequestSchema;
+    output: typeof ActOnWorkResponseSchema;
   },
   /**
    * ListSouls lists every Soul of the account (running or closed), to continue one or start another.
