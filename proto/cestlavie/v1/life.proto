@@ -533,6 +533,8 @@ message GetLifeResponse {
 
 message AdvanceRequest {
   string life_id = 1;
+  // Action-log position before advancing. Repeat it to recover the last capped Afterlife batch.
+  optional int32 decision_no = 2;
 }
 message AdvanceResponse {
   repeated Year years = 1;

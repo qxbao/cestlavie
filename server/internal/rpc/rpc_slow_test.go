@@ -431,9 +431,17 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 				t.Fatalf("the Afterlife view must carry its Realm: %+v", v)
 			}
 			if !purchased {
-				batch, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: id}))
+				cursor := v.DecisionNo
+				request := &pb.AdvanceRequest{LifeId: id, DecisionNo: &cursor}
+				batch, err := client.Advance(ctx, connect.NewRequest(request))
 				if err != nil {
 					t.Fatal(err)
+				}
+				// The first response could be lost after the batch was committed. The same
+				// request must return those years without appending a second action.
+				resend, err := client.Advance(ctx, connect.NewRequest(request))
+				if err != nil || !proto.Equal(batch.Msg, resend.Msg) {
+					t.Fatalf("retry changed or skipped the capped batch: %v", err)
 				}
 				v = batch.Msg.Life
 				if v.GetAfterlifeMoney().GetCurrencyId() != "underworld" || len(batch.Msg.Years) != 30 {

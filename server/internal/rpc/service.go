@@ -182,12 +182,33 @@ func (s *Service) GetLife(ctx context.Context, msg *connect.Request[pb.GetLifeRe
 // has played the years and the response has no decision.
 func (s *Service) Advance(ctx context.Context, msg *connect.Request[pb.AdvanceRequest]) (*connect.Response[pb.AdvanceResponse], error) {
 	req := msg.Msg
-	row, sl, err := s.load(ctx, req.LifeId)
+	row, err := s.loadRow(ctx, req.LifeId)
+	if err != nil {
+		return nil, err
+	}
+	replayRow := row
+	recoverBatch := false
+	if req.DecisionNo != nil {
+		cursor := int(req.GetDecisionNo())
+		if cursor != len(row.Choices) {
+			if cursor < 0 || cursor != len(row.Choices)-1 || row.Choices[cursor] != engine.AdvanceAction {
+				return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("stale decision_no"))
+			}
+			// The last batch committed, but its response may have been lost. Replay from
+			// before that action and return the same years with the committed cursor.
+			recoverBatch = true
+			replayRow.Choices = row.Choices[:cursor]
+		}
+	}
+	sl, err := s.replay(replayRow, "")
 	if err != nil {
 		return nil, err
 	}
 	years := sl.AdvanceWithSpending()
-	if sl.Stage() == engine.StageAfterlife && sl.Pending() == nil && len(years) > 0 {
+	switch {
+	case recoverBatch:
+		// The cursor and snapshot already reflect this Advance.
+	case sl.Stage() == engine.StageAfterlife && sl.Pending() == nil && len(years) > 0:
 		// The stretch hit its cap without a decision: log it so the next Advance continues after it.
 		n, err := s.q.AppendChoice(ctx, store.AppendChoiceParams{
 			ID: row.ID, Column2: engine.AdvanceAction, Column3: int32(len(row.Choices)), Snapshot: snapshot(sl),
@@ -199,11 +220,13 @@ func (s *Service) Advance(ctx context.Context, msg *connect.Request[pb.AdvanceRe
 			return nil, connect.NewError(connect.CodeAborted, errors.New("concurrent advance"))
 		}
 		row.Choices = append(row.Choices, engine.AdvanceAction)
-	} else if err := s.saveProgress(ctx, row, sl); err != nil {
-		return nil, connect.NewError(connect.CodeInternal, err)
-	}
-	if err := s.closeIfEnded(ctx, &row, sl); err != nil { // Abiding ends the Soul into the Chronicle
-		return nil, connect.NewError(connect.CodeInternal, err)
+	default:
+		if err := s.saveProgress(ctx, row, sl); err != nil {
+			return nil, connect.NewError(connect.CodeInternal, err)
+		}
+		if err := s.closeIfEnded(ctx, &row, sl); err != nil { // Abiding ends the Soul into the Chronicle
+			return nil, connect.NewError(connect.CodeInternal, err)
+		}
 	}
 	out := &pb.AdvanceResponse{Life: view(row, sl)}
 	for _, y := range years {

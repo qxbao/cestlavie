@@ -44,9 +44,12 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const [decision, setDecision] = useState<Decision | null>(null);
   const [dead, setDead] = useState(false);
   const [paused, setPaused] = useState(false);
+  const [skipping, setSkipping] = useState(false);
+  const [auto, setAuto] = useState(false);
   const [spendingOpen, setSpendingOpen] = useState(false);
   const [speed, setSpeed] = useState<Speed>(1);
   const shownYear = useRef(0);
+  const bufferedYears = useRef<Year[]>([]);
 
   // Advance may return the displayed year again when a dated action leaves a decision there.
   const replaceYears = (years: Year[]) => {
@@ -56,11 +59,12 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       setShown(refreshed);
       setDecision(refreshed.decision ?? null);
     }
-    setQueue(current > 0 ? years.filter((year) => year.year > current) : years);
+    const remaining = current > 0 ? years.filter((year) => year.year > current) : years;
+    setQueue(remaining);
   };
 
   const advance = useMutation({
-    mutationFn: (lifeId: string) => api.advance({ lifeId }),
+    mutationFn: (cursor: Pick<LifeView, "lifeId" | "decisionNo">) => api.advance(cursor),
     onSuccess: (res) => {
       setLife(res.life ?? null);
       replaceYears(res.years);
@@ -73,6 +77,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       setDecision(null);
       setDead(false);
       setPaused(false);
+      setSkipping(false);
+      bufferedYears.current = [];
+      setAuto(false);
     setSpendingOpen(false);
       setShown(null);
       shownYear.current = 0;
@@ -80,7 +87,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       setLiving(res.life?.living ?? []);
       setLife(res.life ?? null);
     setSnapshot(res.life ?? null);
-      if (res.life) advance.mutate(res.life.lifeId);
+      if (res.life) advance.mutate({ lifeId: res.life.lifeId, decisionNo: res.life.decisionNo });
   };
   const start = useMutation({
     mutationFn: (name: string) => api.startLife({ name }),
@@ -101,8 +108,10 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       setSnapshot(next);
       setLife(next);
       setQueue([]);
+      setSkipping(false);
       setDead(false);
       const investmentCard = next?.investments?.pending ?? null;
+      if (investmentCard) setAuto(false);
       setDecision(sameStage ? investmentCard : null);
       if (!sameStage) {
         shownYear.current = 0;
@@ -122,9 +131,10 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         });
       }
       if (next && stageOf(next) !== "dissolved" && !(sameStage && (next.pending || investmentCard))) {
-        advance.mutate(next.lifeId);
+        advance.mutate({ lifeId: next.lifeId, decisionNo: next.decisionNo });
       }
     },
+    onError: () => setAuto(false),
   });
   const setPursuit = useMutation({
     mutationFn: (p: { main: string; secondary: string }) =>
@@ -165,42 +175,112 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   });
 
   const stage = stageOf(life);
-  const head = queue[0];
   // The death screen of a Life stands between its last year and the Judgment scene.
   const deathScreen = dead && stage === "judgment";
   // Hold the clock while a Pursuit change is in flight: otherwise years from the old simulation
   // could be shown after at_year and then silently replaced.
   const controlBusy = choose.isPending || setPursuit.isPending || actOnWork.isPending || advance.isPending;
-  const ticking = !paused && !spendingOpen && !decision && !deathScreen && !controlBusy && head !== undefined;
   const lifeId = life?.lifeId;
+  const decisionNo = life?.decisionNo;
+  const failedAdvance = advance.isError ? advance.variables : undefined;
+  const retryAdvance = failedAdvance?.lifeId === lifeId && failedAdvance?.decisionNo === decisionNo ? failedAdvance : undefined;
+  // A failed Advance must not reveal a partial skip or discard years already fetched.
+  const ticking = !(skipping && retryAdvance) && (skipping || !paused) && !spendingOpen && !decision
+    && !deathScreen && !controlBusy && (queue.length > 0 || skipping);
+  const hasPendingScene = life?.pending !== undefined;
   const askMore = advance.mutate;
   useEffect(() => {
     if (!ticking) return;
     const timer = setTimeout(() => {
-      shownYear.current = head.year;
-      setQueue((q) => q.slice(1));
-      setFeed((f) => [...f, { kind: "year", year: head }]);
-      setShown(head);
-      if ((head.figures?.length ?? 0) > 0) setRoster({ year: head.year, figures: head.figures });
-      if ((head.living?.length ?? 0) > 0) setLiving(head.living);
-      if (head.decision) setDecision(head.decision); // a decision card always stops the clock
-      if (head.died) setDead(true);
-      // An Afterlife stretch ended without a card, the Gate or the second death: ask for the next one.
-      if (queue.length === 1 && stage === "afterlife" && !head.decision && !head.died && lifeId) askMore(lifeId);
-    }, msPerYear / speed);
+      const stopAt = skipping ? queue.findIndex((year) => year.decision || year.died) : 0;
+      const years = stopAt < 0 ? queue : queue.slice(0, stopAt + 1);
+      const tail = years.at(-1);
+      // An Afterlife response may end at the server's simulation cap. Hold these years until the
+      // next decision arrives, so a skip reveals the whole stretch as one feed update.
+      if (tail && years.length === queue.length && stage === "afterlife" && !tail.decision && !tail.died && lifeId && decisionNo !== undefined) {
+        if (skipping) bufferedYears.current.push(...years);
+        askMore({ lifeId, decisionNo });
+        if (skipping) {
+          setQueue([]);
+          return;
+        }
+      }
+      const revealed = skipping ? [...bufferedYears.current, ...years] : years;
+      if (skipping) {
+        bufferedYears.current = [];
+        setSkipping(false);
+      }
+      const last = revealed.at(-1);
+      if (!last) return;
+      let nextRoster: Roster | undefined;
+      let nextLiving: Figure[] | undefined;
+      const shownItems: FeedItem[] = [];
+      for (const year of revealed) {
+        shownItems.push({ kind: "year", year });
+        if (year.figures?.length) nextRoster = { year: year.year, figures: year.figures };
+        if (year.living?.length) nextLiving = year.living;
+      }
+      shownYear.current = last.year;
+      setQueue(queue.slice(years.length));
+      setFeed((f) => [...f, ...shownItems]);
+      setShown(last);
+      if (nextRoster) setRoster(nextRoster);
+      if (nextLiving) setLiving(nextLiving);
+      if (last.decision) setDecision(last.decision);
+      if (last.died && !(skipping && stage === "judgment" && hasPendingScene)) setDead(true);
+    }, skipping ? 0 : msPerYear / speed);
     return () => clearTimeout(timer);
-  }, [ticking, head, queue.length, stage, lifeId, askMore, speed, msPerYear]);
+  }, [ticking, skipping, queue, stage, lifeId, decisionNo, hasPendingScene, askMore, speed, msPerYear]);
 
   // The scene of the stage the Soul is in, once the years before it have been played.
   // An Abiding Soul has left the Cycle: its last years are played, then the Soul rests.
-  const abided = stage === "abiding" && queue.length === 0 && !advance.isPending;
+  const abided = stage === "abiding" && queue.length === 0 && !skipping && !advance.isPending;
 
-  const scene = life && SCENES.includes(stage) && queue.length === 0 && !deathScreen && !advance.isPending ? life.pending ?? null : null;
+  const scene = life && SCENES.includes(stage) && queue.length === 0 && !skipping && !deathScreen && !advance.isPending
+    ? life.pending ?? null : null;
+  const autoDecision = scene ?? (life?.investments?.pending ? null : decision);
+  const autoChoices = auto && !controlBusy && !spendingOpen ? autoDecision?.choices : undefined;
+  const submitChoice = choose.mutate;
+  useEffect(() => {
+    if (!auto) return;
+    const timer = autoChoices?.length ? setTimeout(() => {
+      const option = autoChoices[Math.floor(Math.random() * autoChoices.length)];
+      if (option) submitChoice({ choiceId: option.id });
+    }, 2_000) : undefined;
+    const stop = () => {
+      clearTimeout(timer);
+      setAuto(false);
+    };
+    window.addEventListener("keydown", stop, true);
+    window.addEventListener("pointerdown", stop, true);
+    window.addEventListener("click", stop, true);
+    return () => {
+      window.removeEventListener("keydown", stop, true);
+      window.removeEventListener("pointerdown", stop, true);
+      window.removeEventListener("click", stop, true);
+      clearTimeout(timer);
+    };
+  }, [auto, autoChoices, submitChoice]);
 
   return {
     life, snapshot, living, feed, decision, dead: deathScreen, abided, stage, scene, paused, speed, shown, roster,
-    spendingOpen,
+    spendingOpen, skipping,
+    auto,
+    autoChoosing: !!autoChoices?.length,
+    canStartAuto: !spendingOpen && !life?.investments?.pending && !(choose.isPending && choose.variables?.spend),
+    startAuto: () => {
+      setPaused(false);
+      setAuto(true);
+    },
+    stopAuto: () => setAuto(false),
+    canSkip: !spendingOpen && !decision && !scene && !deathScreen && !abided
+      && (!!retryAdvance || (!skipping && (advance.isPending || (!controlBusy && queue.length > 0)))),
+    skipToDecision: () => {
+      if (retryAdvance) askMore(retryAdvance);
+      setSkipping(true);
+    },
     openSpending: () => {
+      if (auto || skipping) return;
       if (choose.variables?.spend) choose.reset();
       setSpendingOpen(true);
     },
@@ -210,7 +290,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     spendOutcome: (choose.variables?.spend && choose.data?.outcome) || [],
     workError: actOnWork.isError,
     busy: start.isPending || resume.isPending || controlBusy,
-    pursuitBusy: controlBusy,
+    pursuitBusy: controlBusy || skipping,
     error: start.error ?? resume.error ?? advance.error ?? (choose.variables?.spend ? null : choose.error) ?? setPursuit.error,
     start: useCallback((name: string) => start.mutate(name), [start]),
     /** Continues an unfinished Soul of the account. */
@@ -222,6 +302,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       setQueue([]);
       setFeed([]);
       setDecision(null);
+      setSkipping(false);
+      bufferedYears.current = [];
+      setAuto(false);
     },
     choose: (choiceId: string) => choose.mutate({ choiceId }),
     spend: (choiceId: string) => choose.mutate({ choiceId, spend: true }),

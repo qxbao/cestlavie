@@ -18,13 +18,13 @@ export function SharedLife({ api, id, onPlay }: { api: GameApi; id: string; onPl
         <a href="/" className="text-sm underline">{vi.share.home}</a>
       </div>
       {life.isPending && <p role="status">…</p>}
-      {life.isError && <p role="alert" className="text-red-400">{vi.share.loadFailed}</p>}
+      {life.isError && <p role="alert" className="text-page-error">{vi.share.loadFailed}</p>}
       {value?.chronicle && (
         <>
           <h2 className="font-medium">{value.replay ? vi.share.replayRecord : vi.share.storedRecord}</h2>
           <ol><ChronicleLifeCard life={value.chronicle} /></ol>
           {value.replay && (
-            <p className="text-sm text-stone-300">
+            <p className="text-sm text-page-ink">
               {vi.share.year} {value.replay.year}
               {stats && ` · ${vi.stats.health} ${stats.health} · ${vi.stats.happiness} ${stats.happiness}`}
             </p>
@@ -33,7 +33,7 @@ export function SharedLife({ api, id, onPlay }: { api: GameApi; id: string; onPl
             disabled={play.isPending} onClick={() => play.mutate()}>
             {vi.share.replay}
           </button>
-          {play.isError && <p role="alert" className="text-red-400">{vi.share.replayFailed}</p>}
+          {play.isError && <p role="alert" className="text-page-error">{vi.share.replayFailed}</p>}
         </>
       )}
     </main>

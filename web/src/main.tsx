@@ -3,6 +3,7 @@ import { StrictMode, Suspense, lazy, useEffect, useState, useSyncExternalStore }
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { createApi } from "./api";
+import { vi } from "./i18n";
 import { SharedLife } from "./SharedLife";
 import "./styles.css";
 
@@ -30,6 +31,51 @@ const ReviewPage = import.meta.env.DEV
   ? lazy(() => import("./review/ReviewPage").then((m) => ({ default: m.ReviewPage })))
   : null;
 const reviewing = ReviewPage !== null && location.hash === "#/review";
+
+type Theme = "light" | "dark";
+const themeKey = "cestlavie.theme";
+const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
+const subscribeToTheme = (change: () => void) => {
+  systemTheme.addEventListener("change", change);
+  return () => systemTheme.removeEventListener("change", change);
+};
+const systemIsDark = () => systemTheme.matches;
+
+function savedTheme(): Theme | null {
+  try {
+    const saved = window.localStorage.getItem(themeKey);
+    return saved === "light" || saved === "dark" ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
+const initialTheme = reviewing ? null : savedTheme();
+if (initialTheme) document.documentElement.dataset.theme = initialTheme;
+
+function ThemeToggle() {
+  const [theme, setTheme] = useState(initialTheme);
+  const prefersDark = useSyncExternalStore(subscribeToTheme, systemIsDark);
+  const dark = theme === null ? prefersDark : theme === "dark";
+  const toggle = () => {
+    const next = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    setTheme(next);
+    try {
+      window.localStorage.setItem(themeKey, next);
+    } catch {
+      // Blocked storage still allows a toggle for this page.
+    }
+  };
+  return (
+    <div className="mx-auto flex h-12 w-full max-w-4xl shrink-0 items-center justify-end px-4">
+      <button type="button" aria-pressed={dark} onClick={toggle}
+        className="rounded border border-page-border bg-page-panel px-3 py-1 text-sm">
+        {vi.controls.darkTheme}
+      </button>
+    </div>
+  );
+}
 
 if (!reviewing) {
   document.addEventListener("visibilitychange", () => {
@@ -80,7 +126,10 @@ createRoot(document.getElementById("root")!).render(
           <ReviewPage />
         </Suspense>
       ) : (
-        <Game />
+        <div className="game-shell flex min-h-dvh flex-col text-page-ink md:h-dvh">
+          <ThemeToggle />
+          <Game />
+        </div>
       )}
     </QueryClientProvider>
   </StrictMode>,

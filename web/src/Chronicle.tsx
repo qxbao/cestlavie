@@ -19,8 +19,8 @@ function LegacyBars({ legacy }: { legacy: Legacy }) {
     <dl className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2" aria-label={vi.legacyTitle}>
       {axes.map(([key, v]) => (
         <div key={key} className="flex items-center gap-2 text-sm">
-          <dt className="w-28 shrink-0 text-stone-400">{vi.legacy[key]}</dt>
-          <dd className="h-2 flex-1 rounded bg-stone-800" title={`${v}`}>
+          <dt className="w-28 shrink-0 text-page-muted">{vi.legacy[key]}</dt>
+          <dd className="h-2 flex-1 rounded bg-page-track" title={`${v}`}>
             <div className="h-2 rounded bg-amber-500" style={{ width: `${v}%` }} />
           </dd>
         </div>
@@ -33,12 +33,12 @@ export function ChronicleLifeCard({ life, action }: { life: ChronicleLife; actio
   const row = (name: string, value: string) =>
     value ? (
       <div className="flex flex-wrap gap-x-2 text-sm">
-        <dt className="text-stone-400">{name}:</dt>
+        <dt className="text-page-muted">{name}:</dt>
         <dd>{value}</dd>
       </div>
     ) : null;
   return (
-    <li className="rounded border border-stone-700 bg-stone-900 p-3 text-stone-100">
+    <li className="rounded border border-page-border bg-page-panel p-3 text-page-ink">
       <h4 className="font-medium">
         {vi.chronicle.life} {life.no} · {vi.chronicle.kalpa} {life.kalpa} · {life.birthYear} · {life.territoryName} · {life.age} {vi.figures.age}
       </h4>
@@ -62,11 +62,11 @@ function SoulEntry({ soul, no, features }: { soul: ChronicleSoul; no: number; fe
     <li className="space-y-2">
       <h3 className="font-semibold">
         {vi.cycle.soul} {no} · {label(vi.cycle.status, soul.status)}
-        <span className="ml-2 text-sm font-normal text-stone-400">
+        <span className="ml-2 text-sm font-normal text-page-muted">
           {vi.chronicle.kalpa} {soul.kalpa}
         </span>
         {soul.closedAt && (
-          <span className="ml-2 text-sm font-normal text-stone-500">
+          <span className="ml-2 text-sm font-normal text-page-muted">
             {vi.chronicle.closed} {soul.closedAt.slice(0, 10)}
           </span>
         )}
@@ -92,13 +92,13 @@ export function Chronicle({ api, onBack, features }: { api: Api; onBack: () => v
     <main className="mx-auto max-w-2xl space-y-4 p-4 md:p-8" aria-label={vi.chronicle.title}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-2xl font-semibold">{vi.chronicle.title}</h1>
-        <button className="rounded border border-stone-600 px-3 py-1" onClick={onBack}>
+        <button className="rounded border border-page-border px-3 py-1" onClick={onBack}>
           {vi.chronicle.back}
         </button>
       </div>
-      {isPending && <p className="text-stone-400">…</p>}
-      {error && <p role="alert" className="text-red-400">{playerError(error, vi.chronicle.loadFailed)}</p>}
-      {data && data.souls.length === 0 && <p className="text-stone-400">{vi.chronicle.empty}</p>}
+      {isPending && <p className="text-page-muted">…</p>}
+      {error && <p role="alert" className="text-page-error">{playerError(error, vi.chronicle.loadFailed)}</p>}
+      {data && data.souls.length === 0 && <p className="text-page-muted">{vi.chronicle.empty}</p>}
       <ul className="space-y-6">
         {(data?.souls ?? []).map((s, i) => (
           <SoulEntry key={s.lifeId} soul={s} no={numbers.get(s.lifeId) ?? i + 1} features={features} />

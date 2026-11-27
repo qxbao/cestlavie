@@ -4301,8 +4301,10 @@ func (x *GetLifeResponse) GetLife() *LifeView {
 }
 
 type AdvanceRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	LifeId        string                 `protobuf:"bytes,1,opt,name=life_id,json=lifeId,proto3" json:"life_id,omitempty"`
+	state  protoimpl.MessageState `protogen:"open.v1"`
+	LifeId string                 `protobuf:"bytes,1,opt,name=life_id,json=lifeId,proto3" json:"life_id,omitempty"`
+	// Action-log position before advancing. Repeat it to recover the last capped Afterlife batch.
+	DecisionNo    *int32 `protobuf:"varint,2,opt,name=decision_no,json=decisionNo,proto3,oneof" json:"decision_no,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4342,6 +4344,13 @@ func (x *AdvanceRequest) GetLifeId() string {
 		return x.LifeId
 	}
 	return ""
+}
+
+func (x *AdvanceRequest) GetDecisionNo() int32 {
+	if x != nil && x.DecisionNo != nil {
+		return *x.DecisionNo
+	}
+	return 0
 }
 
 type AdvanceResponse struct {
@@ -5973,9 +5982,12 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x0eGetLifeRequest\x12\x17\n" +
 	"\alife_id\x18\x01 \x01(\tR\x06lifeId\"=\n" +
 	"\x0fGetLifeResponse\x12*\n" +
-	"\x04life\x18\x01 \x01(\v2\x16.cestlavie.v1.LifeViewR\x04life\")\n" +
+	"\x04life\x18\x01 \x01(\v2\x16.cestlavie.v1.LifeViewR\x04life\"_\n" +
 	"\x0eAdvanceRequest\x12\x17\n" +
-	"\alife_id\x18\x01 \x01(\tR\x06lifeId\"g\n" +
+	"\alife_id\x18\x01 \x01(\tR\x06lifeId\x12$\n" +
+	"\vdecision_no\x18\x02 \x01(\x05H\x00R\n" +
+	"decisionNo\x88\x01\x01B\x0e\n" +
+	"\f_decision_no\"g\n" +
 	"\x0fAdvanceResponse\x12(\n" +
 	"\x05years\x18\x01 \x03(\v2\x12.cestlavie.v1.YearR\x05years\x12*\n" +
 	"\x04life\x18\x02 \x01(\v2\x16.cestlavie.v1.LifeViewR\x04life\"f\n" +
@@ -6316,6 +6328,7 @@ func file_cestlavie_v1_life_proto_init() {
 		return
 	}
 	file_cestlavie_v1_life_proto_msgTypes[5].OneofWrappers = []any{}
+	file_cestlavie_v1_life_proto_msgTypes[49].OneofWrappers = []any{}
 	file_cestlavie_v1_life_proto_msgTypes[64].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{

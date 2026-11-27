@@ -3,6 +3,13 @@
  * GLOSSARY.md. Ids are the ones the server sends.
  */
 export const vi = {
+  controls: {
+    nextDecision: "Đến quyết định tiếp theo",
+    auto: "Tự động",
+    stopAuto: "Dừng tự động",
+    autoChoosing: "Tự động chọn…",
+    darkTheme: "Giao diện tối",
+  },
   lifeActionFailed: "Chưa thực hiện được thao tác trong Kiếp này. Bạn có thể thử lại.",
   account: {
     signIn: "Đăng nhập",

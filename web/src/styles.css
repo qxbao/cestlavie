@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+@theme {
+  --color-page-background: light-dark(#fbf9f6, #171310);
+  --color-page-panel: light-dark(#fff, #241e19);
+  --color-page-ink: light-dark(#251f1a, #f5eee8);
+  --color-page-muted: light-dark(#5f544b, #bcb0a4);
+  --color-page-border: light-dark(#9a8979, #756557);
+  --color-page-track: light-dark(#e9e0d7, #3b3129);
+  --color-page-amber: light-dark(#774000, #f3cc86);
+  --color-page-amber-border: light-dark(#a16931, #a86d35);
+  --color-page-violet: light-dark(#603297, #dfc4ff);
+  --color-page-sky: light-dark(#235882, #b5ddff);
+  --color-page-sky-panel: light-dark(#edf7fd, #0e283c);
+  --color-page-error: light-dark(#a42c36, #ffa6aa);
+}
+
+:root:has(.game-shell) {
+  color-scheme: light dark;
+  background: var(--color-page-background);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 /* The shadow-puppet stage. Every animation lives inside the no-preference block: with reduced motion the stage is
    still, and `data-still` (fast play) switches the transitions off as well. */
 .stage {
@@ -60,7 +88,11 @@
 }
 
 .money-sheet {
-  border-color: #6b4727;
-  background: radial-gradient(ellipse at top left, #2b1b10, #120d09 72%);
-  color: #f1e4c3;
+  border-color: var(--color-page-amber-border);
+  background: radial-gradient(
+    ellipse at top left,
+    light-dark(#fff2e0, #2b1b10),
+    light-dark(#fffaf3, #17110d) 72%
+  );
+  color: var(--color-page-ink);
 }

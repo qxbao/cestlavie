@@ -7,15 +7,15 @@ export function LifeIdentity({ identity }: { identity: Identity }) {
       <p className="font-semibold">{identity.name}</p>
       <dl className="flex flex-wrap gap-x-4 gap-y-1 text-xs">
         <div>
-          <dt className="text-stone-400">{vi.identity.sex}</dt>
+          <dt className="text-page-muted">{vi.identity.sex}</dt>
           <dd>{label(vi.identity.sexes, identity.sex)}</dd>
         </div>
         <div>
-          <dt className="text-stone-400">{vi.identity.temperament}</dt>
+          <dt className="text-page-muted">{vi.identity.temperament}</dt>
           <dd>{label(vi.identity.temperaments, identity.temperament)}</dd>
         </div>
         <div>
-          <dt className="text-stone-400">{vi.identity.gifts}</dt>
+          <dt className="text-page-muted">{vi.identity.gifts}</dt>
           <dd>{identity.gifts.map((gift) => label(vi.skills, gift)).join(", ") || vi.identity.noGifts}</dd>
         </div>
       </dl>

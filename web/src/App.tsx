@@ -28,8 +28,8 @@ function RealmStatBars({ life, values }: { life: LifeView; values?: Record<strin
         const v = values?.[st.id] ?? st.value;
         return (
           <div key={st.id}>
-            <dt className="text-xs text-stone-400">{st.name}</dt>
-            <dd className="mt-1 h-2 rounded bg-stone-800" title={`${v}`}>
+            <dt className="text-xs text-page-muted">{st.name}</dt>
+            <dd className="mt-1 h-2 rounded bg-page-track" title={`${v}`}>
               <div className="h-2 rounded bg-violet-400" style={{ width: `${v}%` }} />
             </dd>
           </div>
@@ -45,8 +45,8 @@ function StatBars({ stats }: { stats?: Stats }) {
     <dl className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
       {STAT_KEYS.map((key) => (
         <div key={key}>
-          <dt className="text-xs text-stone-400">{vi.stats[key]}</dt>
-          <dd className="mt-1 h-2 rounded bg-stone-800" title={`${stats[key]}`}>
+          <dt className="text-xs text-page-muted">{vi.stats[key]}</dt>
+          <dd className="mt-1 h-2 rounded bg-page-track" title={`${stats[key]}`}>
             <div
               className={`h-2 rounded ${key === "heat" ? "bg-red-500" : "bg-amber-500"}`}
               style={{ width: `${fill(key, stats[key] ?? 0)}%` }}
@@ -68,7 +68,7 @@ const RISK_STYLE: Record<string, string> = {
 function ConversionLine({ text, conversion }: { text: string; conversion: CurrencyConversion }) {
   const bands = conversion.savingsDepositQuote?.bands ?? [];
   return (
-    <span className="my-1 block border-l-2 border-amber-700 pl-2 text-amber-200">
+    <span className="my-1 block border-l-2 border-page-amber-border pl-2 text-page-amber">
       <strong className="mr-2">{vi.money.conversion}</strong>
       <span>{text || vi.money.conversionRate(moneyNumber(conversion.rate))}</span>
       {bands.length > 0 && (
@@ -95,11 +95,11 @@ function ConversionLine({ text, conversion }: { text: string; conversion: Curren
 const FeedLine = memo(function FeedLine({ item }: { item: FeedItem }) {
   if (item.kind === "outcome") {
     return (
-      <li className="ml-12 text-amber-300">
+      <li className="ml-12 text-page-amber">
         {item.entries.map((e, i) => (
           <span key={i}>
             {e.text}{" "}
-            {e.explanation && <span className="block text-sm text-stone-400">{e.explanation}</span>}
+            {e.explanation && <span className="block text-sm text-page-muted">{e.explanation}</span>}
           </span>
         ))}
       </li>
@@ -108,9 +108,9 @@ const FeedLine = memo(function FeedLine({ item }: { item: FeedItem }) {
   const { year } = item;
   return (
     <li className="flex gap-3">
-      <span className="w-12 shrink-0 text-right text-stone-500">{year.year}</span>
+      <span className="w-12 shrink-0 text-right text-page-muted">{year.year}</span>
       <span>
-        <span className="mr-2 text-stone-500">
+        <span className="mr-2 text-page-muted">
           {year.realmId ? `(${vi.afterlife.yearInRealm} ${year.age})` : `(${year.age} tuổi)`}
         </span>
         {year.entries.map((e, i) => (
@@ -118,10 +118,10 @@ const FeedLine = memo(function FeedLine({ item }: { item: FeedItem }) {
             {e.conversion ? (
               <ConversionLine text={e.text} conversion={e.conversion} />
             ) : <>{e.text}{" "}</>}
-            {e.explanation && <span className="block text-sm text-stone-400">{e.explanation}</span>}
+            {e.explanation && <span className="block text-sm text-page-muted">{e.explanation}</span>}
           </span>
         ))}
-        {year.decision && <span className="text-amber-300">{year.decision.title}…</span>}
+        {year.decision && <span className="text-page-amber">{year.decision.title}…</span>}
       </span>
     </li>
   );
@@ -135,20 +135,20 @@ function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch, o
   const offers = work.offers ?? [];
   return (
     <section aria-label={v.occupation} className="money-sheet min-w-0 rounded border p-3 text-sm wrap-anywhere">
-      <h2 className="mb-1 font-semibold text-amber-200">{v.occupation}</h2>
+      <h2 className="mb-1 font-semibold text-page-amber">{v.occupation}</h2>
       <p>{work.occupationName || (work.retired ? v.retired : v.none)}</p>
       {work.rankName && (
         <dl className="flex flex-wrap gap-x-2">
-          <dt className="text-stone-400">{v.rank}</dt><dd>{work.rankName}</dd>
+          <dt className="text-page-muted">{v.rank}</dt><dd>{work.rankName}</dd>
         </dl>
       )}
       {!hasOfferCard && offers.length > 0 && (
         <div className="mt-3">
-          <h3 className="font-medium text-amber-200">{v.offers}</h3>
+          <h3 className="font-medium text-page-amber">{v.offers}</h3>
           <ul className="mt-1 space-y-1">
             {offers.map((offer) => (
               <li key={offer.id}>
-                <button type="button" className="w-full rounded border border-amber-800 px-3 py-1 text-left text-amber-200 disabled:opacity-50" disabled={busy} onClick={() => onAccept(offer.id)}>
+                <button type="button" className="w-full rounded border border-page-amber-border px-3 py-1 text-left text-page-amber disabled:opacity-50" disabled={busy} onClick={() => onAccept(offer.id)}>
                   {offer.name}
                 </button>
               </li>
@@ -157,14 +157,14 @@ function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch, o
         </div>
       )}
       {age >= 18 && !work.retired && offers.length === 0 && (
-        <button type="button" className="mt-2 rounded border border-amber-800 px-3 py-1 text-amber-200 disabled:opacity-50" disabled={busy} onClick={onSearch}>
+        <button type="button" className="mt-2 rounded border border-page-amber-border px-3 py-1 text-page-amber disabled:opacity-50" disabled={busy} onClick={onSearch}>
           {v.search}
         </button>
       )}
       <label className="mt-3 grid gap-1">
-        <span className="text-stone-400">{v.focus}</span>
+        <span className="text-page-muted">{v.focus}</span>
         <select
-          className="min-w-0 rounded border border-stone-700 bg-stone-950 px-2 py-1 disabled:opacity-50"
+          className="min-w-0 rounded border border-page-border bg-page-panel px-2 py-1 disabled:opacity-50"
           value={work.focus || "balanced"}
           disabled={busy}
           onChange={(event) => onFocus(event.target.value)}
@@ -172,7 +172,7 @@ function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch, o
           {Object.entries(v.focuses).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
         </select>
       </label>
-      {error && <p role="alert" className="mt-2 text-red-300">{v.error}</p>}
+      {error && <p role="alert" className="mt-2 text-page-error">{v.error}</p>}
     </section>
   );
 }
@@ -189,10 +189,10 @@ function PursuitPicker({
   };
   const select = (name: string, value: string, withNone: boolean, set: (v: string) => void) => (
     <label className="flex items-center justify-between gap-2 text-sm">
-      <span className="text-stone-400">{name}</span>
+      <span className="text-page-muted">{name}</span>
       <select
         aria-label={name}
-        className="rounded border border-stone-600 bg-stone-900 px-2 py-1"
+        className="rounded border border-page-border bg-page-panel px-2 py-1"
         disabled={busy}
         value={value}
         onChange={(e) => set(e.target.value)}
@@ -233,7 +233,7 @@ function ImprintList({ imprints }: { imprints: ImprintView[] }) {
             <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
               {label(vi.afterlife.kinds, im.kind)}
             </span>
-            <span className="block text-xs text-stone-500">
+            <span className="block text-xs text-page-muted">
               {vi.afterlife.imprintLeft} {im.left} {vi.afterlife.imprintLives}
             </span>
           </li>
@@ -270,17 +270,17 @@ function Scene({ scene, life, busy, onChoose }: {
   const cost = (id: string) => life.gate?.options.find((o) => o.id === id)?.costText;
   const arriving = life.arrivingImprint;
   return (
-    <section aria-label={scene.title} className="rounded border border-violet-400 bg-stone-900 p-4">
+    <section aria-label={scene.title} className="rounded border border-violet-400 bg-page-panel p-4">
       <h2 className="text-lg font-semibold">{scene.title}</h2>
       {stage === "judgment" && life.judgment && !life.judgment.dissolution && (
-        <p className="mt-2 text-violet-300">
+        <p className="mt-2 text-page-violet">
           {vi.afterlife.judgmentRealm}: {life.judgment.realmName}
         </p>
       )}
-      {stage === "gate" && life.gate?.forced && <p className="mt-2 text-sm text-stone-400">{vi.afterlife.forcedGate}</p>}
+      {stage === "gate" && life.gate?.forced && <p className="mt-2 text-sm text-page-muted">{vi.afterlife.forcedGate}</p>}
       {stage === "imprint" && arriving && (
-        <p className="mt-2 text-sm text-stone-400">
-          {vi.afterlife.imprintNew}: <span className="font-medium text-stone-200">{arriving.name}</span>. {arriving.text}
+        <p className="mt-2 text-sm text-page-muted">
+          {vi.afterlife.imprintNew}: <span className="font-medium text-page-ink">{arriving.name}</span>. {arriving.text}
         </p>
       )}
       <div className="mt-3 flex flex-col gap-2">
@@ -311,7 +311,7 @@ function RolePanel({ life }: { life: LifeView }) {
       <h2 className="font-semibold">{vi.afterlife.roleTitle}</h2>
       <p className="text-sm">
         <span className="font-medium">{role.name}</span>
-        <span className="block text-stone-400">
+        <span className="block text-page-muted">
           {vi.afterlife.rank} {role.rankName} ({role.rankNo}/{role.ranks})
           {role.reigning && <span className="ml-2 rounded bg-violet-900 px-1.5 py-0.5 text-xs text-violet-200">{vi.afterlife.reigning}</span>}
         </span>
@@ -331,12 +331,12 @@ function QuestLog({ life }: { life: LifeView }) {
         {quests.map((q) => (
           <li key={q.id}>
             <span className="font-medium">{q.name}</span>{" "}
-            <span className="text-xs text-stone-400">({label(vi.afterlife.questStates, q.state)})</span>
-            <ol className="ml-4 list-decimal text-xs text-stone-400">
+            <span className="text-xs text-page-muted">({label(vi.afterlife.questStates, q.state)})</span>
+            <ol className="ml-4 list-decimal text-xs text-page-muted">
               {q.played.map((p, i) => (
                 <li key={i}>{p}</li>
               ))}
-              {q.current && <li className="text-violet-300">{q.current}</li>}
+              {q.current && <li className="text-page-violet">{q.current}</li>}
             </ol>
           </li>
         ))}
@@ -348,10 +348,10 @@ function QuestLog({ life }: { life: LifeView }) {
 /** Where and when a crossing happens: the mortal world on the mortal clock, apart from the Realm. */
 function MortalPlace({ m }: { m: MortalView }) {
   return (
-    <p className="text-sm text-sky-300">
+    <p className="text-sm text-page-sky">
       {vi.afterlife.crossingYear} {m.year} · {m.territoryName} · {m.polityName}
       {m.figure && (
-        <span className="ml-2 text-sky-200">
+        <span className="ml-2 text-page-sky">
           {m.figure.name} ({label(vi.roles, m.figure.role)}, {m.figure.age} {vi.figures.age})
         </span>
       )}
@@ -365,8 +365,8 @@ function SkillBars({ skills }: { skills: Record<string, number> }) {
       <h2 className="font-semibold">{vi.skillsTitle}</h2>
       {Object.entries(vi.skills).map(([id, name]) => (
         <div key={id} className="flex items-center gap-2 text-sm">
-          <span className="w-24 shrink-0 text-stone-400">{name}</span>
-          <div className="h-2 flex-1 rounded bg-stone-800" title={`${skills[id] ?? 0}`}>
+          <span className="w-24 shrink-0 text-page-muted">{name}</span>
+          <div className="h-2 flex-1 rounded bg-page-track" title={`${skills[id] ?? 0}`}>
             <div className="h-2 rounded bg-sky-500" style={{ width: `${skills[id] ?? 0}%` }} />
           </div>
         </div>
@@ -381,12 +381,12 @@ function LivingList({ living, starving }: { living: Figure[]; starving: boolean 
   return (
     <section aria-label={vi.living.title} className="space-y-1">
       <h2 className="font-semibold">{vi.living.title}</h2>
-      {starving && <p className="text-sm text-red-300">{vi.living.starving}</p>}
+      {starving && <p className="text-sm text-page-error">{vi.living.starving}</p>}
       <ul className="space-y-1 text-sm">
         {living.map((f) => (
-          <li key={f.id} className={f.alive ? "" : "text-stone-500 line-through"}>
+          <li key={f.id} className={f.alive ? "" : "text-page-muted line-through"}>
             <span className="font-medium">{f.name}</span>{" "}
-            <span className="text-stone-400">
+            <span className="text-page-muted">
               {f.generation > 0 ? (vi.living.generations[f.generation] || ` `) : label(vi.roles, f.role)}, {f.age} {vi.figures.age}
               {f.alive ? "" : ` ()`}
             </span>
@@ -409,14 +409,14 @@ function FigureList({ roster, year }: { roster: Roster | null; year: number }) {
       <h2 className="font-semibold">{vi.figures.title}</h2>
       <ul className="space-y-1 text-sm">
         {(roster?.figures ?? []).map((f: Figure) => (
-          <li key={f.id} className={f.alive ? "" : "text-stone-500 line-through"}>
+          <li key={f.id} className={f.alive ? "" : "text-page-muted line-through"}>
             <span className="font-medium">{f.name}</span>{" "}
-            <span className="text-stone-400">
+            <span className="text-page-muted">
               {label(vi.roles, f.role)}, {f.alive ? f.age + passed : f.age} {vi.figures.age}
               {f.alive ? "" : ` (${vi.figures.dead})`}
             </span>
             {f.alive && (
-              <span className="block text-xs text-stone-500">
+              <span className="block text-xs text-page-muted">
                 {vi.figures.attachment} {f.attachment} · {vi.figures.loyalty} {f.loyalty}
               </span>
             )}
@@ -442,8 +442,8 @@ function LegacyPanel({ legacy }: { legacy: Legacy }) {
       <dl className="mt-2 space-y-2">
         {axes.map(([key, v]) => (
           <div key={key} className="flex items-center gap-3 text-sm">
-            <dt className="w-32 shrink-0 text-stone-400">{vi.legacy[key]}</dt>
-            <dd className="h-2 flex-1 rounded bg-stone-800" title={`${v}`}>
+            <dt className="w-32 shrink-0 text-page-muted">{vi.legacy[key]}</dt>
+            <dd className="h-2 flex-1 rounded bg-page-track" title={`${v}`}>
               <div className="h-2 rounded bg-amber-500" style={{ width: `${v}%` }} />
             </dd>
           </div>
@@ -460,20 +460,20 @@ function DecisionCard({ decision, busy, onChoose, showText }: {
   const crossing = decision.scene === "crossing";
   const quest = decision.scene === "quest";
   const frame = crossing
-    ? "border-sky-400 bg-sky-950"
+    ? "border-sky-400 bg-page-sky-panel"
     : quest
-      ? "border-violet-400 bg-stone-900"
-      : "border-amber-500 bg-stone-900";
+      ? "border-violet-400 bg-page-panel"
+      : "border-amber-500 bg-page-panel";
   const button = crossing ? "bg-sky-300" : quest ? "bg-violet-300" : "bg-amber-500";
   const aria = crossing ? vi.afterlife.crossingScene : quest ? vi.afterlife.questScene : "Thẻ quyết định";
   return (
     <section aria-label={aria} className={`rounded border p-4 ${frame}`}>
       {(crossing || quest) && (
-        <p className="text-xs uppercase tracking-wide text-stone-400">{aria}</p>
+        <p className="text-xs uppercase tracking-wide text-page-muted">{aria}</p>
       )}
-      <h2 className="text-lg font-semibold text-stone-100">{decision.title}</h2>
+      <h2 className="text-lg font-semibold text-page-ink">{decision.title}</h2>
       {decision.mortal && <MortalPlace m={decision.mortal} />}
-      {showText && decision.text && <p className="mt-2 text-stone-300">{decision.text}</p>}
+      {showText && decision.text && <p className="mt-2 text-page-ink">{decision.text}</p>}
       <div className="mt-3 flex flex-wrap gap-2">
         {decision.choices.map((c) => (
           <button
@@ -507,7 +507,7 @@ function StartSoulForm({ title, busy, onStart }: {
       <label className="flex flex-col gap-1 text-left text-sm">
         {vi.identity.firstName}
         <input
-          className="rounded border border-stone-600 bg-stone-900 px-3 py-2"
+          className="rounded border border-page-border bg-page-panel px-3 py-2"
           value={name}
           onChange={(event) => setName(event.target.value)}
           maxLength={80}
@@ -533,10 +533,10 @@ function SoulList({ api, busy, onResume, onStart, onChronicle }: {
       {running.length > 0 && <h2 className="font-semibold">{vi.cycle.soulsTitle}</h2>}
       <ul className="space-y-2">
         {running.map((s) => (
-          <li key={s.lifeId} className="flex flex-wrap items-center justify-between gap-2 rounded border border-stone-700 bg-stone-900 p-3 text-stone-100">
+          <li key={s.lifeId} className="flex flex-wrap items-center justify-between gap-2 rounded border border-page-border bg-page-panel p-3 text-page-ink">
             <span className="text-sm">
               <span className="font-medium">{vi.cycle.soul} {numbers.get(s.lifeId)}</span>{" "}
-              <span className="text-stone-400">
+              <span className="text-page-muted">
                 {s.livesLived} {vi.cycle.lives} · {vi.cycle.born} {s.birthYear}
                 {s.territoryName ? ` · ${s.territoryName}` : ""}
               </span>
@@ -553,7 +553,7 @@ function SoulList({ api, busy, onResume, onStart, onChronicle }: {
       </ul>
       <div className="flex flex-wrap gap-2">
         <StartSoulForm title={running.length > 0 ? vi.cycle.newSoul : "Bắt đầu Kiếp"} busy={busy} onStart={onStart} />
-        <button className="rounded border border-stone-600 px-4 py-2" onClick={onChronicle}>
+        <button className="rounded border border-page-border px-4 py-2" onClick={onChronicle}>
           {vi.chronicle.title}
         </button>
       </div>
@@ -589,7 +589,7 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
         <h1 className="text-3xl font-semibold">C'est la vie</h1>
         {features && <AccountControls api={features} />}
         <SoulList api={api} busy={run.busy} onResume={run.resume} onStart={run.start} onChronicle={() => setPage("chronicle")} />
-        {run.error && <p role="alert" className="mt-4 text-red-400">{playerError(run.error, vi.lifeActionFailed)}</p>}
+        {run.error && <p role="alert" className="mt-4 text-page-error">{playerError(run.error, vi.lifeActionFailed)}</p>}
       </main>
     );
   }
@@ -598,13 +598,13 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
     return (
       <main className="mx-auto max-w-xl p-8 text-center" aria-label={vi.afterlife.dissolvedTitle}>
         <h1 className="text-3xl font-semibold">{vi.afterlife.dissolvedTitle}</h1>
-        <p className="mt-4 text-stone-300">{run.life.judgment?.text}</p>
+        <p className="mt-4 text-page-ink">{run.life.judgment?.text}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-2">
           <StartSoulForm title={vi.afterlife.newSoul} busy={run.busy} onStart={run.start} />
-          <button className="rounded border border-stone-600 px-4 py-2" onClick={() => setPage("chronicle")}>
+          <button className="rounded border border-page-border px-4 py-2" onClick={() => setPage("chronicle")}>
             {vi.chronicle.title}
           </button>
-          <button className="rounded border border-stone-600 px-4 py-2" onClick={run.leave}>
+          <button className="rounded border border-page-border px-4 py-2" onClick={run.leave}>
             {vi.cycle.toList}
           </button>
         </div>
@@ -616,13 +616,13 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
     return (
       <main className="mx-auto max-w-xl p-8 text-center" aria-label={vi.afterlife.abidedTitle}>
         <h1 className="text-3xl font-semibold">{vi.afterlife.abidedTitle}</h1>
-        <p className="mt-4 text-stone-300">{vi.afterlife.abidedText}</p>
+        <p className="mt-4 text-page-ink">{vi.afterlife.abidedText}</p>
         <div className="mt-8 flex flex-wrap justify-center gap-2">
           <StartSoulForm title={vi.afterlife.newSoul} busy={run.busy} onStart={run.start} />
-          <button className="rounded border border-stone-600 px-4 py-2" onClick={() => setPage("chronicle")}>
+          <button className="rounded border border-page-border px-4 py-2" onClick={() => setPage("chronicle")}>
             {vi.chronicle.title}
           </button>
-          <button className="rounded border border-stone-600 px-4 py-2" onClick={run.leave}>
+          <button className="rounded border border-page-border px-4 py-2" onClick={run.leave}>
             {vi.cycle.toList}
           </button>
         </div>
@@ -635,11 +635,11 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
     return (
       <main className="mx-auto max-w-xl p-8 text-center" aria-label="Màn hình chết">
         <h1 className="text-3xl font-semibold">Kiếp đã kết thúc</h1>
-        {last.deathLine && <p className="mt-2 text-stone-700">{last.deathLine}</p>}
-        <p className="mt-2 text-stone-400">
+        {last.deathLine && <p className="mt-2">{last.deathLine}</p>}
+        <p className="mt-2 text-page-muted">
           {last.birthYear} – {last.year}, thọ {last.age} tuổi
         </p>
-        <p className="mt-1 text-sm text-stone-500">
+        <p className="mt-1 text-sm text-page-muted">
           {last.territoryName} · {last.polityName}
         </p>
         {last.identity && (
@@ -679,37 +679,55 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
   const stagePicture: ScenePicture = speaking?.picture ?? now?.picture ?? { kind: inAfterlife ? "afterlife" : "life" };
   const stageLine = speaking?.text;
   return (
-    <main className="mx-auto flex min-h-dvh max-w-4xl flex-col gap-4 p-4 md:h-dvh">
+    <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-4 p-4 md:min-h-0">
       <header className="flex flex-wrap items-center gap-3">
-        <button className="rounded border border-stone-600 px-3 py-1" onClick={run.togglePause}>
+        <button className="rounded border border-page-border px-3 py-1" onClick={run.togglePause}>
           {run.paused ? "Tiếp tục" : "Tạm dừng"}
         </button>
+        <button type="button" className="rounded border border-page-border px-3 py-1 disabled:opacity-50"
+          disabled={!run.canSkip} onClick={run.skipToDecision}>
+          {vi.controls.nextDecision}
+        </button>
+        {/* Releasing the stop button after pointerdown cancels auto without activating its replacement. */}
+        {run.auto ? (
+          <button key="stop-auto" type="button" className="rounded bg-amber-500 px-3 py-1 font-medium text-stone-900"
+            onClick={run.stopAuto}>
+            {vi.controls.stopAuto}
+          </button>
+        ) : (
+          <button key="start-auto" type="button" className="rounded border border-page-border px-3 py-1 disabled:opacity-50"
+            disabled={!run.canStartAuto} onClick={run.startAuto}>
+            {vi.controls.auto}
+          </button>
+        )}
+        {run.autoChoosing && <span role="status">{vi.controls.autoChoosing}</span>}
         <div className="flex gap-1" role="group" aria-label="Tốc độ">
           {SPEEDS.map((s) => (
             <button
               key={s}
               aria-pressed={run.speed === s}
-              className={`rounded px-2 py-1 ${run.speed === s ? "bg-amber-500 text-stone-900" : "border border-stone-600"}`}
+              className={`rounded px-2 py-1 ${run.speed === s ? "bg-amber-500 text-stone-900" : "border border-page-border"}`}
               onClick={() => run.setSpeed(s)}
             >
               {s}×
             </button>
           ))}
         </div>
-        <span className="text-stone-400">
+        <span className="text-page-muted">
           {inAfterlife
             ? `${life.realm?.name ?? ""} · ${vi.afterlife.yearInRealm} ${year}`
             : `${year} · ${age} tuổi`}
           {life.kalpa > 1 ? ` · ${vi.cycle.kalpa} ${life.kalpa}` : ""}
         </span>
         {residence && (
-          <dl className="flex flex-wrap gap-x-2 text-sm text-stone-400">
+          <dl className="flex flex-wrap gap-x-2 text-sm text-page-muted">
             <dt>{vi.residence.label}</dt>
             <dd>{residence.territoryName} · {residence.kind === "urban" ? vi.residence.urban : vi.residence.rural}</dd>
           </dl>
         )}
-        {(money || (wallet && (!run.scene || afterlifeScene))) && (
-          <button type="button" className="rounded border border-amber-700 px-3 py-1 text-amber-800" onClick={run.openSpending}>
+        {!run.auto && (money || (wallet && (!run.scene || afterlifeScene))) && (
+          <button type="button" className="rounded border border-page-amber-border px-3 py-1 text-page-amber disabled:opacity-50"
+            disabled={run.skipping} onClick={run.openSpending}>
             {vi.money.spend}
           </button>
         )}
@@ -728,6 +746,7 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
           ))}
         </ol>
         <aside className="w-full min-w-0 shrink-0 space-y-4 wrap-anywhere md:w-72 md:overflow-y-auto">
+          {run.scene && run.stage === "judgment" && life.legacy && <LegacyPanel legacy={life.legacy} />}
           {money && <MoneyPanel money={money} investments={investments} />}
           {wallet && (
             <AfterlifeMoneyPanel
@@ -755,8 +774,8 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
       {run.decision && !(investmentCard && run.spendingOpen) && (
         <DecisionCard decision={run.decision} busy={run.busy} onChoose={investmentCard ? run.spend : run.choose} />
       )}
-      {run.error && <p role="alert" className="text-red-400">{playerError(run.error, vi.lifeActionFailed)}</p>}
-      {run.spendingError && !run.spendingOpen && <p role="alert" className="text-red-400">{vi.money.spendError}</p>}
+      {run.error && <p role="alert" className="text-page-error">{playerError(run.error, vi.lifeActionFailed)}</p>}
+      {run.spendingError && !run.spendingOpen && <p role="alert" className="text-page-error">{vi.money.spendError}</p>}
       {run.spendingOpen && (
         <SpendDialog
           unit={wallet?.name || money?.currencyUnit || money?.currencySymbol || ""}
