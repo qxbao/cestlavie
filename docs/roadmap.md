@@ -2,18 +2,19 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~89% done** (by completed phase weights below).
+**Progress to MVP: ~91% done** (by completed phase weights below).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-27, phase 7 planned.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-27, after phase 7.
 
 **In flight**
-- Phase 7 Accounts & persistence — `01M8E0X9ZWH3KCGYN4BJ42JT6M` (worktree): planned (ADR 0008, guest bearer token kept and retired on upgrade or merge, cookie sessions with CSRF proof, private-by-link shares, a dev-only fake OAuth provider); implementation next.
+- Nothing; phase 7 is complete.
 
 **Recently landed**
+- Phase 7 Accounts & persistence — `01M8E0X9ZWH3KCGYN4BJ42JT6M`, fixes `01M8E4P57TTX94RGHX89KDA1QG` (ADR 0008): a device-token guest upgrades in place to a Google or Discord account, and a later sign-in merges the guest's Souls into the existing account and retires the guest token; server-side cookie sessions with a CSRF proof; private-by-link shares of one Life (`#/kiem/<id>`) capped at the year the owner had seen, replayed at the stored content version or shown from the saved Chronicle; "Chơi lại kiếp này" starts a new Soul from the same Life seed and birth year; a fake OAuth provider in dev builds only. Browser-checked at desktop and 375 px: sign-in keeps Souls, a second guest merges, sign-out in another tab, a signed-out share and a replay.
 - Phase 3e Residence & migration — `01M8CTRG7VEPWVJYSHGA2Q8VSA`: a rural/urban Residence drawn from a new Territory–year urbanisation series; migration by card (1954 North-to-South from the North and North-Central, boat people, contract labour to Cochinchina, Irish emigrants via Liverpool…) or by a move spend, with risk on illegal routes; Occupations tied to the old Territory end on a move; history cards, mortality and World Line scenarios follow the Territory of Residence (ADR 0007) while Judgment keeps the Territory of birth's default Faith; Residence shown under the year clock.
 - Phase 6 content waves (6a–6g): 1,363 cards (54 sourced history briefs, Anomalies and historical figures, six new Pursuits), reviewed; overlap stayed below 30% across all 54 groups.
 - Phase 3d Money, Occupations & spending, plan ticket `01M8CTN1KXBVTTMCSE7G7X6WPP` (ADR 0005 and 0006), child tickets on the Codex harness:
@@ -30,6 +31,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 **Waiting on the user**
 - Review of the phase 3d, 3e and 3f draft cards (occupations, career, investment, historical holding losses, migration): 13 approved so far, 77 still `draft` (43 in `content/investment.yml`, 14 in `career_ranks.yml`). Four former path promotion cards (civil_promotion, military_promotion, gang_boss, corrupt_patron) were reworded and set back to `draft`. The Irish emigration card is gated on `branch == "catholic"` as a stand-in for an Irish-born Life.
 - Vietnamese Territory names now change by era (`era_names` in `content/world/world.yml`): Kỳ names until the DRV (1945) in the North or the State of Vietnam (1949) in the South, then Nam/Trung Việt (1949–1955), Nam/Trung Phần (1956–1975) and the Bộ names (from 1945 in the North, 1976 in the South). Check the choice of the RVN-era names.
+- Before launch: register the Google and Discord OAuth apps with callbacks `/auth/google/callback` and `/auth/discord/callback` on `PUBLIC_ORIGIN`, and set `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` and `DISCORD_CLIENT_ID`/`DISCORD_CLIENT_SECRET` (ADR 0008).
 - Pending Bint knowledge candidates.
 
 **Next, in order**
@@ -42,6 +44,8 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Balance: dark paths' worst 10% do not fall harder than bright ones yet (reported as KNOWN GAP in `make check-slow`, tuned in phase 9).
 - Wall-time checks (`make check` budget, the balance run) swing with machine load; the balance run warns above 60 s and fails above 120 s.
 - `make check` takes about 33–36 s on an idle machine (budget 60 s) after the engine and `contentlint` tests went parallel (`t.Parallel()`; the frozen probes stay serial). The balance run in `make check-slow` takes ~105 s under parallel load (warns above 60 s, fails above 120 s).
+- Accounts (phase 7 review, accepted): if another tab signs out and back in between the two guest-provisioning attempts, the last attempt fails and the tab shows the guest state until it is focused again (`web/src/api.ts`, finding `01M8E4P57TTX94RGHX89KDA1QG.8`).
+- Money display: a Qing China Life in 1898 showed a net worth of 31,696,326,478.54 lượng bạc beside 218.22 today's dollars; the period-currency amount looks off by many orders of magnitude (check the Territory–year currency rate and price level in `tools/worlddata/economy.yml`).
 - The team overview `cestlavie-tong-quan.html` (outside the repo) predates Afterlife Roles, the Kalpa, the review pipeline and the shadow-puppet style.
 
 ## MVP
@@ -69,13 +73,13 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 3d | Money, Occupations & spending | Identity at birth (sex per ADR 0006, culture-structured names, Temperament, Gifts); Money as the truth with Wealth derived (ADR 0005); period currencies with inflation and redenominations; income, cost of living, debt, inheritance; Occupations with rank ladders, job offers by sector shares, Credentials, retirement, Focus; Assets, Businesses, Hobbies, Habits and the Spend & invest panel (bright and dark); Afterlife Money per Cosmology (Islam left out); money panel UI. Child tickets: 3d-0 identity → 3d-1 economic data → 3d-2 Money engine → 3d-3 Occupations + Focus → 3d-4 Assets, Businesses, spending, Hobbies, Habits; 3d-5 Afterlife Money (after 3d-2); 3d-6 UI (after 3d-4 and 3d-5) | 15 | ✅ |
 | 3e | Residence & migration | Rural/urban Residence by urbanisation rate; migration between Territories with content (card or spend, risky illegal routes); history cards follow the Territory of Residence (ADR 0007) | 5 | ✅ |
 | 3f | Causes of death | Cause drawn from the Territory–era cause-of-death mix, shifted by Habits and Occupation; shown on the death line and read by Judgment | 2 | ✅ |
-| 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ⏳ |
+| 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ✅ |
 | 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install; life map, birth-cohort survival curve, Territory–year facts panel, history-notes toggle (off by default); controls: to next decision, auto mode, light/dark theme | 4 | ⏳ |
 | 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies (incl. the known gap: dark paths' worst 10% must fall harder than bright ones — today the floor is set by early deaths, so the rule is reported, not asserted), pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ⏳ |
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
 | | **Total** | | **131** | |
 
-Completed phase weight: 116 / 131 ≈ 89%.
+Completed phase weight: 119 / 131 ≈ 91%.
 
 ### Order and dependencies
 

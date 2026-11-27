@@ -533,7 +533,9 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 		t.Fatalf("rebuilt Soul differs from before the restart:\n%v\n%v", v, after.Msg.Life)
 	}
 
-	share, err := client.CreateLifeShare(ctx, connect.NewRequest(&pb.CreateLifeShareRequest{LifeId: id, LifeNo: 2}))
+	share, err := client.CreateLifeShare(ctx, connect.NewRequest(&pb.CreateLifeShareRequest{
+		LifeId: id, LifeNo: 2, DisplayedYear: &v.Year,
+	}))
 	if err != nil {
 		t.Fatal(err)
 	}

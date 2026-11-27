@@ -34,21 +34,36 @@ func TestSharedLife(t *testing.T) {
 		t.Fatal(err)
 	}
 	source := start.Msg.Life
-	advance, err := owner.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: source.LifeId}))
+	advance, err := owner.ActOnWork(ctx, connect.NewRequest(&pb.ActOnWorkRequest{
+		LifeId: source.LifeId, AtYear: 1937, Action: "focus", Target: "health",
+	}))
 	if err != nil {
 		t.Fatal(err)
 	}
-	played, decision := advance.Msg.Life, lastDecision(advance.Msg)
-	if played.DecisionNo != 0 || played.Year <= source.Year || len(decision.GetChoices()) == 0 {
-		t.Fatalf("expected years of play and an unanswered card before the first logged choice: year=%d actions=%d", played.Year, played.DecisionNo)
+	played := advance.Msg.Life
+	if played.GetDecisionNo() != 1 || played.GetYear() <= source.Year || len(advance.Msg.Years) == 0 {
+		t.Fatalf("Focus did not return a later stretch: %v", played)
 	}
-	share, err := owner.CreateLifeShare(ctx, connect.NewRequest(&pb.CreateLifeShareRequest{LifeId: source.LifeId, LifeNo: 1}))
+	decision := advance.Msg.Years[len(advance.Msg.Years)-1].Decision
+	if len(decision.GetChoices()) == 0 {
+		t.Fatal("expected the Focus stretch to end at a card")
+	}
+	share, err := owner.CreateLifeShare(ctx, connect.NewRequest(&pb.CreateLifeShareRequest{
+		LifeId: source.LifeId, LifeNo: 1, DisplayedYear: &played.Year,
+	}))
 	if err != nil || len(share.Msg.ShareId) < 22 {
 		t.Fatalf("no opaque share was created: %v, %v", share, err)
 	}
 	id := share.Msg.ShareId
 	chosen, err := owner.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
 		LifeId: source.LifeId, DecisionNo: played.DecisionNo, ChoiceId: decision.GetChoices()[0].GetId(),
+	}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	birth := int32(1937)
+	early, err := owner.CreateLifeShare(ctx, connect.NewRequest(&pb.CreateLifeShareRequest{
+		LifeId: source.LifeId, LifeNo: 1, DisplayedYear: &birth,
 	}))
 	if err != nil {
 		t.Fatal(err)
@@ -69,6 +84,14 @@ func TestSharedLife(t *testing.T) {
 		t.Fatalf("shared Life is at year %d and Chronicle age %d, want year %d and age %d",
 			view.Msg.Replay.GetYear(), view.Msg.Chronicle.GetAge(), played.Year, played.Age)
 	}
+	if view.Msg.ProtoReflect().Descriptor().Fields().ByNumber(3) != nil {
+		t.Fatal("public share still exposes a seed")
+	}
+	earlyView, err := owner.GetSharedLife(ctx, get(early.Msg.ShareId))
+	if err != nil || earlyView.Msg.Replay.GetYear() != birth || earlyView.Msg.Chronicle.GetAge() != 0 ||
+		len(earlyView.Msg.Replay.GetDeeds()) != 0 || !proto.Equal(earlyView.Msg.Replay.GetStats(), source.Stats) {
+		t.Fatalf("birth-year share included later progress: %v, %v", earlyView, err)
+	}
 	if _, err := owner.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: source.LifeId})); connect.CodeOf(err) != connect.CodeUnauthenticated {
 		t.Fatalf("signed-out viewer could advance the source: %v", err)
 	}
@@ -80,6 +103,10 @@ func TestSharedLife(t *testing.T) {
 	fallback, err := visitor.GetSharedLife(ctx, get(id))
 	if err != nil || fallback.Msg.Replay != nil || !proto.Equal(fallback.Msg.Chronicle, view.Msg.Chronicle) {
 		t.Fatalf("version mismatch did not use the stored Chronicle: %v, %v", fallback, err)
+	}
+	earlyFallback, err := visitor.GetSharedLife(ctx, get(early.Msg.ShareId))
+	if err != nil || earlyFallback.Msg.Replay != nil || !proto.Equal(earlyFallback.Msg.Chronicle, earlyView.Msg.Chronicle) {
+		t.Fatalf("version mismatch did not preserve the birth-year cutoff: %v, %v", earlyFallback, err)
 	}
 	account, err := visitor.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
 	if err != nil {
@@ -95,8 +122,9 @@ func TestSharedLife(t *testing.T) {
 		t.Fatal(err)
 	}
 	freshShared, err := visitor.GetSharedLife(ctx, get(freshLink.Msg.ShareId))
-	if err != nil || freshShared.Msg.Seed != view.Msg.Seed || freshShared.Msg.Replay.GetYear() != 1937 || freshShared.Msg.Chronicle.GetAge() != 0 {
-		t.Fatalf("replay share should still be at birth with the original seed: %v, %v", freshShared, err)
+	if err != nil || freshShared.Msg.Replay.GetYear() != 1937 || freshShared.Msg.Chronicle.GetAge() != 0 ||
+		!proto.Equal(fresh.Msg.Life.Identity, source.Identity) {
+		t.Fatalf("replay share should start at birth with the original identity: %v, %v", freshShared, err)
 	}
 	token(guest.Msg.Token)
 	unchanged, err := owner.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: source.LifeId}))

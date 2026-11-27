@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { StrictMode, Suspense, lazy, useEffect, useState } from "react";
+import { StrictMode, Suspense, lazy, useEffect, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
 import { createApi } from "./api";
@@ -7,7 +7,22 @@ import { SharedLife } from "./SharedLife";
 import "./styles.css";
 
 const queryClient = new QueryClient();
-const api = createApi();
+const accountChanges = new EventTarget();
+let accountVersion = 0;
+const api = createApi("/", (session, identityChanged) => {
+  queryClient.setQueryData(["account"], session);
+  if (!identityChanged) return;
+  accountVersion++;
+  // Clear data even for an unmounted Chronicle, and refetch any active account queries.
+  void queryClient.resetQueries({ predicate: ({ queryKey }) =>
+    queryKey[0] === "souls" || queryKey[0] === "chronicle" });
+  accountChanges.dispatchEvent(new Event("change"));
+});
+const subscribe = (change: () => void) => {
+  accountChanges.addEventListener("change", change);
+  return () => accountChanges.removeEventListener("change", change);
+};
+const getAccountVersion = () => accountVersion;
 
 // The content review page exists only in dev builds: import.meta.env.DEV is false in production, so the
 // bundler drops this branch and the page never ships.
@@ -16,9 +31,22 @@ const ReviewPage = import.meta.env.DEV
   : null;
 const reviewing = ReviewPage !== null && location.hash === "#/review";
 
+if (!reviewing) {
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState !== "visible") return;
+    // Start a new lookup even when the account query began before this tab became visible.
+    void queryClient.cancelQueries({ queryKey: ["account"] }).then(() =>
+      queryClient.fetchQuery({ queryKey: ["account"], queryFn: api.refreshSession, retry: false }),
+    ).catch(() => {
+      // The account query displays the localized error.
+    });
+  });
+}
+
 function Game() {
+  const version = useSyncExternalStore(subscribe, getAccountVersion);
   const [hash, setHash] = useState(window.location.hash);
-  const [initialLifeId, setInitialLifeId] = useState<string>();
+  const [initialLife, setInitialLife] = useState<{ id: string; version: number }>();
   useEffect(() => {
     const change = () => setHash(window.location.hash);
     window.addEventListener("hashchange", change);
@@ -27,11 +55,21 @@ function Game() {
   const shared = /^#\/kiem\/([^/]+)$/.exec(hash)?.[1];
   if (shared) {
     return <SharedLife api={api} id={shared} onPlay={(id) => {
-      setInitialLifeId(id);
+      setInitialLife({ id, version: accountVersion });
       window.location.hash = "";
     }} />;
   }
-  return <App api={api} features={api} initialLifeId={initialLifeId} />;
+  return (
+    <App key={version} api={api} features={api}
+      initialLifeId={initialLife?.version === version ? initialLife.id : undefined}
+      handoffStartedLife={(id) => {
+        if (version === accountVersion) return false;
+        // The mutation began in the App for the previous account. Resume in the current App.
+        setInitialLife({ id, version: accountVersion });
+        return true;
+      }}
+    />
+  );
 }
 
 createRoot(document.getElementById("root")!).render(

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math/rand/v2"
 	"slices"
+	"strconv"
 	"strings"
 
 	"cestlavie/server/content"
@@ -106,13 +107,14 @@ func ReplaySoul(c *content.Bundle, seed uint64, b Birth, log []string) (*Soul, e
 // ReplaySoulBeforeChoice rebuilds the logged state for a proposed choice. An Afterlife spending
 // choice can stop the latest capped Advance at the year the player actually reached.
 func ReplaySoulBeforeChoice(c *content.Bundle, seed uint64, b Birth, log []string, choice string) (*Soul, error) {
-	return replaySoul(c, seed, b, log, choice, 0, nil)
+	return replaySoul(c, seed, b, log, choice, 0, nil, 0)
 }
 
 // LifePosition records the visible end of a Life replay, which can be ahead of the last logged choice.
 type LifePosition struct {
-	Year   int
-	Status Status
+	Year        int
+	Status      Status
+	ThroughYear bool // show the state after this year, without replaying any later action
 }
 
 // ReplaySoulLife rebuilds a selected Life through its saved position, including the effects of prior Lives.
@@ -121,12 +123,18 @@ func ReplaySoulLife(c *content.Bundle, seed uint64, b Birth, log []string, no in
 		return nil, LifeRecord{}, fmt.Errorf("invalid Life number: %d", no)
 	}
 	var life *Life
-	s, err := replaySoul(c, seed, b, log, "", no, &life)
+	var cutoff int
+	if position.ThroughYear {
+		cutoff = position.Year
+	}
+	s, err := replaySoul(c, seed, b, log, "", no, &life, cutoff)
 	if err != nil {
 		return nil, LifeRecord{}, err
 	}
 	if s.lives == no {
-		if s.stage == StageLife && (position.Year > s.life.Year() ||
+		if cutoff != 0 {
+			s.advanceLifeThrough(cutoff)
+		} else if s.stage == StageLife && (position.Year > s.life.Year() ||
 			(position.Year == s.life.Year() && position.Status != "" && position.Status != s.life.Status())) {
 			s.Advance()
 		}
@@ -139,10 +147,42 @@ func ReplaySoulLife(c *content.Bundle, seed uint64, b Birth, log []string, no in
 	if no <= len(records) {
 		return life, records[no-1], nil
 	}
+	year := life.Year()
+	if cutoff != 0 {
+		// A year without a pending card leaves the engine cursor at the next year.
+		year = min(year, cutoff)
+	}
 	return life, LifeRecord{
 		Identity: life.Identity(), No: no, BirthYear: life.Origin().Year, Territory: life.Origin().Territory,
-		Faith: life.Faith(), Age: life.Age(), Kalpa: s.Kalpa(), Scenarios: life.Scenarios(),
+		Faith: life.Faith(), Age: year - life.Origin().Year, Kalpa: s.Kalpa(), Scenarios: life.Scenarios(),
 	}, nil
+}
+
+func (s *Soul) advanceLifeThrough(year int) {
+	for s.stage == StageLife && s.life.Status() == Running && s.life.Pending() == nil && s.life.Year() <= year {
+		s.life.step()
+		if s.life.Status() == Dead {
+			s.endLife()
+		}
+	}
+}
+
+func (s *Soul) canReplayAtCutoff(action string, year int) bool {
+	if s.stage != StageLife || action == AdvanceAction {
+		return false
+	}
+	kind, rest, _ := strings.Cut(action, ":")
+	switch kind {
+	case "focus", "pursuit", "work", "invest":
+		date, _, _ := strings.Cut(rest, ":")
+		at, err := strconv.Atoi(date)
+		return err == nil && at <= year
+	}
+	if _, ok := parseKinAction(action); ok {
+		return false
+	}
+	s.advanceLifeThrough(year)
+	return s.stage == StageLife && s.life.Pending() != nil && s.life.Year() <= year
 }
 
 // LifeSeed gives the seed of a Life by its number in the Soul, including for archived records.
@@ -153,7 +193,7 @@ func LifeSeed(soulSeed uint64, no int) uint64 {
 	return mix(soulSeed, no-1, 1)
 }
 
-func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice string, lifeNo int, selected **Life) (*Soul, error) {
+func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice string, lifeNo int, selected **Life, cutoff int) (*Soul, error) {
 	s, err := StartSoul(c, seed, b)
 	if err != nil {
 		return nil, err
@@ -165,6 +205,9 @@ func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice st
 			}
 			if s.lives == lifeNo {
 				*selected = s.life
+				if cutoff != 0 && !s.canReplayAtCutoff(id, cutoff) {
+					break
+				}
 			}
 		}
 		if year, focus, ok := parseFocusAction(id); ok {

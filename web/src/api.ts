@@ -1,6 +1,7 @@
-import { createClient, type Client, type Interceptor } from "@connectrpc/connect";
+import { Code, ConnectError, createClient, type Client, type Interceptor } from "@connectrpc/connect";
 import { createConnectTransport } from "@connectrpc/connect-web";
 import { LifeService } from "./gen/cestlavie/v1/life_pb";
+import { vi } from "./i18n";
 
 const TOKEN_KEY = "cestlavie.token";
 
@@ -15,93 +16,180 @@ export type GameApi = Api & ShareApi & {
   signOut: () => Promise<void>;
 };
 
+type SessionLookup = { result: Promise<AccountSession>; controller: AbortController; pending: boolean };
+
+function accountIdentity(session: AccountSession, guestToken: string | null): string | null {
+  return session.signedIn ? `cookie:${session.csrf ?? ""}` : guestToken;
+}
+
+class SessionError extends ConnectError {
+  constructor() {
+    super(vi.account.sessionFailed, Code.Unavailable);
+  }
+}
+
+export function playerError(error: Error, fallback: string): string {
+  return error instanceof SessionError ? vi.account.sessionFailed : fallback;
+}
+
 /** A fresh device token: 64 hex characters from the browser's random source. */
 function newDeviceToken(): string {
   const raw = crypto.getRandomValues(new Uint8Array(32));
   return Array.from(raw, (b) => b.toString(16).padStart(2, "0")).join("");
 }
 
+function isAuthRejection(code: Code): boolean {
+  return code === Code.PermissionDenied || code === Code.Unauthenticated;
+}
+
 /**
  * Guest account: the device token lives in localStorage and is made on first use. The server keys the account
  * by it, so a reload (or a restart of the server) reaches the same Souls.
  */
-export function createApi(baseUrl = "/"): GameApi {
+export function createApi(baseUrl = "/", onSession?: (session: AccountSession, identityChanged: boolean) => void) {
   const endpoint = (path: string) => new URL(path, new URL(baseUrl, window.location.href));
   let account: AccountSession | undefined;
-  let pendingSession: Promise<AccountSession> | undefined;
-  const session = () => {
-    pendingSession ??= (async () => {
-      const response = await fetch(endpoint("/auth/session"), { credentials: "same-origin" });
-      if (!response.ok) throw new Error("session unavailable");
-      account = await response.json() as AccountSession;
-      if (account.signedIn) localStorage.removeItem(TOKEN_KEY);
-      return account;
-    })().catch((error: unknown) => {
-      pendingSession = undefined;
-      throw error;
-    });
-    return pendingSession;
+  let identity: string | null | undefined;
+  let latestLookup: SessionLookup | undefined;
+  const storedToken = () => localStorage.getItem(TOKEN_KEY);
+  const discardToken = (token: string | null) => {
+    if (token !== null && token === storedToken()) localStorage.removeItem(TOKEN_KEY);
   };
+  const publishSession = (current: AccountSession) => {
+    const nextIdentity = accountIdentity(current, storedToken());
+    const changed = identity !== undefined && identity !== nextIdentity;
+    identity = nextIdentity;
+    onSession?.(current, changed);
+  };
+  const fetchSession = async (signal: AbortSignal): Promise<AccountSession> => {
+    const response = await fetch(endpoint("/auth/session"), { credentials: "same-origin", signal });
+    if (!response.ok) throw new SessionError();
+    return await response.json() as AccountSession;
+  };
+  const refreshSession = (): Promise<AccountSession> => {
+    const tokenAtLookup = storedToken();
+    const previous = latestLookup;
+    const controller = new AbortController();
+    // Explicit refreshes start after the event that made the previous result stale.
+    const request: SessionLookup = {
+      pending: true,
+      controller,
+      result: fetchSession(controller.signal).then((current) => {
+        if (latestLookup && latestLookup !== request) return latestLookup.result;
+        if (tokenAtLookup !== storedToken()) return refreshSession();
+        if (current.signedIn) discardToken(tokenAtLookup);
+        account = current;
+        publishSession(current);
+        return current;
+      }, () => {
+        if (latestLookup && latestLookup !== request) return latestLookup.result;
+        account = undefined;
+        throw new SessionError();
+      }).finally(() => {
+        request.pending = false;
+      }),
+    };
+    latestLookup = request;
+    if (previous?.pending) previous.controller.abort();
+    return request.result;
+  };
+  const session = () => {
+    if (latestLookup?.pending) return latestLookup.result;
+    if (account && storedToken() === (account.signedIn ? null : identity)) return Promise.resolve(account);
+    return refreshSession();
+  };
+
   const withToken: Interceptor = (next) => async (req) => {
-    if (req.method.name !== "GetSharedLife") {
-      if (account?.csrf) {
-        req.header.set("X-CSRF-Token", account.csrf);
-      } else {
-        const token = localStorage.getItem(TOKEN_KEY);
-        if (token) req.header.set("Authorization", `Bearer ${token}`);
+    if (req.method.name === "GetSharedLife" || req.method.name === "CreateGuestSoul") return next(req);
+    const authenticate = async () => {
+      const current = await ensureAccount();
+      const token = current.signedIn ? null : storedToken();
+      const header = new Headers(req.header);
+      if (current.csrf) header.set("X-CSRF-Token", current.csrf);
+      if (token) header.set("Authorization", `Bearer ${token}`);
+      return { header, token, owner: accountIdentity(current, token) };
+    };
+    const send = async ({ header, token, owner }: Awaited<ReturnType<typeof authenticate>>) => {
+      const response = await next({ ...req, header });
+      const createsLife = req.method.name === "StartLife" || req.method.name === "ReplaySharedLife";
+      // A completed creation may be opened by an App that mounted after this request was sent.
+      if (createsLife && (owner !== identity || token !== storedToken())) {
+        throw new ConnectError("account changed", Code.Canceled);
+      }
+      return response;
+    };
+    for (let retried = false; ; retried = true) {
+      const credentials = await authenticate();
+      try {
+        return await send(credentials);
+      } catch (error) {
+        const code = ConnectError.from(error).code;
+        if (!isAuthRejection(code)) throw error;
+        if (code === Code.Unauthenticated) discardToken(credentials.token);
+        // The last rejection still invalidates the local session.
+        await refreshSession();
+        if (retried) throw error;
       }
     }
-    return next(req);
   };
   const client = createClient(LifeService, createConnectTransport({ baseUrl, interceptors: [withToken] }));
   let pendingGuest: Promise<void> | undefined;
   const ensureAccount = async () => {
-    if ((await session()).signedIn || localStorage.getItem(TOKEN_KEY)) return;
-    pendingGuest ??= client.createGuestSoul({ deviceToken: newDeviceToken() }).then((guest) => {
+    const current = await session();
+    if (current.signedIn || storedToken()) return current;
+    pendingGuest ??= (async () => {
+      const request = { deviceToken: newDeviceToken() };
+      let guest;
+      try {
+        guest = await client.createGuestSoul(request);
+      } catch (error) {
+        if (!isAuthRejection(ConnectError.from(error).code)) throw error;
+        // Another tab may have signed in after we checked the session.
+        const refreshed = await refreshSession();
+        if (refreshed.signedIn || storedToken()) return;
+        guest = await client.createGuestSoul(request);
+      }
+      if (account?.signedIn || storedToken()) return;
       localStorage.setItem(TOKEN_KEY, guest.token);
-    }).finally(() => {
+      // Provisioning is the first use of a guest identity.
+      identity = guest.token;
+    })().finally(() => {
       pendingGuest = undefined;
     });
     await pendingGuest;
+    return session();
   };
-  const startLife: Api["startLife"] = async (req, opts) => {
-    await ensureAccount();
-    return client.startLife(req, opts);
-  };
-  const listSouls: Api["listSouls"] = async (req, opts) => {
-    await ensureAccount();
-    return client.listSouls(req, opts);
-  };
-  const getChronicle: Api["getChronicle"] = async (req, opts) => {
-    await ensureAccount();
-    return client.getChronicle(req, opts);
-  };
-  const replaySharedLife: ShareApi["replaySharedLife"] = async (req, opts) => {
-    await ensureAccount();
-    return client.replaySharedLife(req, opts);
-  };
-  const signIn: GameApi["signIn"] = async (provider) => {
-    await ensureAccount();
-    const response = await fetch(endpoint(`/auth/${provider}/start`), {
+  const startSignIn = (provider: AccountSession["providers"][number], token: string | null) =>
+    fetch(endpoint(`/auth/${provider}/start`), {
       method: "POST",
       credentials: "same-origin",
-      headers: { Authorization: `Bearer ${localStorage.getItem(TOKEN_KEY) ?? ""}` },
+      headers: { Authorization: `Bearer ${token ?? ""}` },
     });
+  const signIn: GameApi["signIn"] = async (provider) => {
+    if ((await ensureAccount()).signedIn) return;
+    const token = storedToken();
+    let response = await startSignIn(provider, token);
+    if (response.status === 401) {
+      discardToken(token);
+      await refreshSession();
+      if ((await ensureAccount()).signedIn) return;
+      response = await startSignIn(provider, storedToken());
+    }
     if (!response.ok) throw new Error("sign-in unavailable");
     const { url } = await response.json() as { url: string };
     window.location.assign(url);
   };
   const signOut: GameApi["signOut"] = async () => {
-    const current = await session();
+    const current = await refreshSession();
+    if (!current.signedIn) return;
     const response = await fetch(endpoint("/auth/sign-out"), {
       method: "POST",
       credentials: "same-origin",
       headers: { "X-CSRF-Token": current.csrf ?? "" },
     });
     if (!response.ok) throw new Error("sign-out unavailable");
-    localStorage.removeItem(TOKEN_KEY);
     window.history.replaceState(null, "", "/");
     window.location.reload();
   };
-  return { ...client, startLife, listSouls, getChronicle, replaySharedLife, session, signIn, signOut };
+  return { ...client, session, refreshSession, signIn, signOut };
 }

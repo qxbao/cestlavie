@@ -624,6 +624,7 @@ message GetChronicleResponse {
 message CreateLifeShareRequest {
   string life_id = 1; // the Soul's saved row
   int32 life_no = 2; // 1-based Life number within the Soul
+  optional int32 displayed_year = 3; // the last mortal year shown to the owner
 }
 message CreateLifeShareResponse {
   string share_id = 1;
@@ -632,9 +633,10 @@ message GetSharedLifeRequest {
   string share_id = 1;
 }
 message GetSharedLifeResponse {
+  reserved 3;
+  reserved "seed";
   ChronicleLife chronicle = 1;
   SharedLifeReplay replay = 2; // present when the stored content version matches
-  fixed64 seed = 3;
 }
 message SharedLifeReplay {
   int32 year = 1;

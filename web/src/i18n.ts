@@ -3,6 +3,7 @@
  * GLOSSARY.md. Ids are the ones the server sends.
  */
 export const vi = {
+  lifeActionFailed: "Chưa thực hiện được thao tác trong Kiếp này. Bạn có thể thử lại.",
   account: {
     signIn: "Đăng nhập",
     signOut: "Đăng xuất",
@@ -213,6 +214,7 @@ export const vi = {
   },
   chronicle: {
     title: "Biên niên sử",
+    loadFailed: "Chưa tải được Biên niên sử. Bạn có thể thử lại.",
     empty: "Chưa có Linh hồn nào khép lại hành trình.",
     life: "Kiếp",
     faith: "Tín ngưỡng",

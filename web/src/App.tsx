@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { memo, useEffect, useRef, useState } from "react";
-import type { Api, GameApi } from "./api";
+import { playerError, type Api, type GameApi } from "./api";
 import type { CurrencyConversion, Decision, Figure, ImprintView, Legacy, LifeView, MortalView, Stats, WorkView, Year } from "./gen/cestlavie/v1/life_pb";
 import { Chronicle } from "./Chronicle";
 import { AccountControls } from "./AccountControls";
@@ -561,10 +561,11 @@ function SoulList({ api, busy, onResume, onStart, onChronicle }: {
   );
 }
 
-export function App({ api, msPerYear, features, initialLifeId }: {
+export function App({ api, msPerYear, features, initialLifeId, handoffStartedLife }: {
   api: Api; msPerYear?: number; features?: GameApi; initialLifeId?: string;
+  handoffStartedLife?: (id: string) => boolean;
 }) {
-  const run = useLifeRun(api, msPerYear);
+  const run = useLifeRun(api, msPerYear, handoffStartedLife);
   const { resume } = run;
   const openedLife = useRef<string | undefined>(undefined);
   const [page, setPage] = useState<"play" | "chronicle">("play");
@@ -588,7 +589,7 @@ export function App({ api, msPerYear, features, initialLifeId }: {
         <h1 className="text-3xl font-semibold">C'est la vie</h1>
         {features && <AccountControls api={features} />}
         <SoulList api={api} busy={run.busy} onResume={run.resume} onStart={run.start} onChronicle={() => setPage("chronicle")} />
-        {run.error && <p role="alert" className="mt-4 text-red-400">{run.error.message}</p>}
+        {run.error && <p role="alert" className="mt-4 text-red-400">{playerError(run.error, vi.lifeActionFailed)}</p>}
       </main>
     );
   }
@@ -714,7 +715,8 @@ export function App({ api, msPerYear, features, initialLifeId }: {
         )}
       </header>
       {features && (
-        <ShareLifeButton key={`${life.lifeId}/${life.livesLived}`} api={features} lifeId={life.lifeId} lifeNo={life.livesLived} />
+        <ShareLifeButton key={`${life.lifeId}/${life.livesLived}`} api={features} lifeId={life.lifeId} lifeNo={life.livesLived}
+          displayedYear={inLife ? year : life.money?.year ?? life.year} />
       )}
       <Stage picture={stagePicture} line={stageLine} turn={now?.year} still={run.speed >= 8} />
       {!inAfterlife && life.identity && <LifeIdentity identity={life.identity} />}
@@ -753,7 +755,7 @@ export function App({ api, msPerYear, features, initialLifeId }: {
       {run.decision && !(investmentCard && run.spendingOpen) && (
         <DecisionCard decision={run.decision} busy={run.busy} onChoose={investmentCard ? run.spend : run.choose} />
       )}
-      {run.error && <p role="alert" className="text-red-400">{run.error.message}</p>}
+      {run.error && <p role="alert" className="text-red-400">{playerError(run.error, vi.lifeActionFailed)}</p>}
       {run.spendingError && !run.spendingOpen && <p role="alert" className="text-red-400">{vi.money.spendError}</p>}
       {run.spendingOpen && (
         <SpendDialog

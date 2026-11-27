@@ -93,8 +93,11 @@ func (s *Service) auth() connect.Interceptor {
 				return nil, connect.NewError(connect.CodeUnauthenticated, errors.New("missing token"))
 			}
 			soul, err := s.q.GetSoulByTokenHash(ctx, hashToken(tok))
-			if err != nil {
+			if errors.Is(err, pgx.ErrNoRows) {
 				return nil, connect.NewError(connect.CodeUnauthenticated, errors.New("invalid token"))
+			}
+			if err != nil {
+				return nil, connect.NewError(connect.CodeInternal, err)
 			}
 			return next(context.WithValue(ctx, ctxKey{}, principal{id: soul.ID}), req)
 		}
@@ -345,6 +348,9 @@ func (s *Service) ActOnWork(ctx context.Context, msg *connect.Request[pb.ActOnWo
 	}
 	row.Choices = append(row.Choices, action)
 	years := sl.AdvanceWithSpending()
+	if err := s.saveProgress(ctx, row, sl); err != nil {
+		return nil, connect.NewError(connect.CodeInternal, err)
+	}
 	out := &pb.ActOnWorkResponse{Life: view(row, sl)}
 	for _, y := range years {
 		out.Years = append(out.Years, yearPB(y))

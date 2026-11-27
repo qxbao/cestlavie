@@ -33,7 +33,7 @@ const SCENES: Stage[] = ["judgment", "gate", "potion", "imprint", "end", "kalpa"
  * Pursuit only holds it for the round trip: the server re-simulates the years after the displayed
  * one and the queue is swapped.
  */
-export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR) {
+export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife?: (id: string) => boolean) {
   const [life, setLife] = useState<LifeView | null>(null);
   const [snapshot, setSnapshot] = useState<LifeView | null>(null);
   const [queue, setQueue] = useState<Year[]>([]);
@@ -82,7 +82,13 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR) {
     setSnapshot(res.life ?? null);
       if (res.life) advance.mutate(res.life.lifeId);
   };
-  const start = useMutation({ mutationFn: (name: string) => api.startLife({ name }), onSuccess: open });
+  const start = useMutation({
+    mutationFn: (name: string) => api.startLife({ name }),
+    onSuccess: (res) => {
+      if (res.life && handoffStartedLife?.(res.life.lifeId)) return;
+      open(res);
+    },
+  });
   const resume = useMutation({ mutationFn: (lifeId: string) => api.getLife({ lifeId }), onSuccess: open });
   const choose = useMutation({
     mutationFn: ({ choiceId }: { choiceId: string; spend?: boolean }) =>

@@ -5261,8 +5261,9 @@ func (x *GetChronicleResponse) GetSouls() []*ChronicleSoul {
 
 type CreateLifeShareRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	LifeId        string                 `protobuf:"bytes,1,opt,name=life_id,json=lifeId,proto3" json:"life_id,omitempty"`  // the Soul's saved row
-	LifeNo        int32                  `protobuf:"varint,2,opt,name=life_no,json=lifeNo,proto3" json:"life_no,omitempty"` // 1-based Life number within the Soul
+	LifeId        string                 `protobuf:"bytes,1,opt,name=life_id,json=lifeId,proto3" json:"life_id,omitempty"`                             // the Soul's saved row
+	LifeNo        int32                  `protobuf:"varint,2,opt,name=life_no,json=lifeNo,proto3" json:"life_no,omitempty"`                            // 1-based Life number within the Soul
+	DisplayedYear *int32                 `protobuf:"varint,3,opt,name=displayed_year,json=displayedYear,proto3,oneof" json:"displayed_year,omitempty"` // the last mortal year shown to the owner
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5307,6 +5308,13 @@ func (x *CreateLifeShareRequest) GetLifeId() string {
 func (x *CreateLifeShareRequest) GetLifeNo() int32 {
 	if x != nil {
 		return x.LifeNo
+	}
+	return 0
+}
+
+func (x *CreateLifeShareRequest) GetDisplayedYear() int32 {
+	if x != nil && x.DisplayedYear != nil {
+		return *x.DisplayedYear
 	}
 	return 0
 }
@@ -5403,7 +5411,6 @@ type GetSharedLifeResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Chronicle     *ChronicleLife         `protobuf:"bytes,1,opt,name=chronicle,proto3" json:"chronicle,omitempty"`
 	Replay        *SharedLifeReplay      `protobuf:"bytes,2,opt,name=replay,proto3" json:"replay,omitempty"` // present when the stored content version matches
-	Seed          uint64                 `protobuf:"fixed64,3,opt,name=seed,proto3" json:"seed,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5450,13 +5457,6 @@ func (x *GetSharedLifeResponse) GetReplay() *SharedLifeReplay {
 		return x.Replay
 	}
 	return nil
-}
-
-func (x *GetSharedLifeResponse) GetSeed() uint64 {
-	if x != nil {
-		return x.Seed
-	}
-	return 0
 }
 
 type SharedLifeReplay struct {
@@ -6050,18 +6050,19 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x05kalpa\x18\x05 \x01(\x05R\x05kalpa\"\x15\n" +
 	"\x13GetChronicleRequest\"I\n" +
 	"\x14GetChronicleResponse\x121\n" +
-	"\x05souls\x18\x01 \x03(\v2\x1b.cestlavie.v1.ChronicleSoulR\x05souls\"J\n" +
+	"\x05souls\x18\x01 \x03(\v2\x1b.cestlavie.v1.ChronicleSoulR\x05souls\"\x89\x01\n" +
 	"\x16CreateLifeShareRequest\x12\x17\n" +
 	"\alife_id\x18\x01 \x01(\tR\x06lifeId\x12\x17\n" +
-	"\alife_no\x18\x02 \x01(\x05R\x06lifeNo\"4\n" +
+	"\alife_no\x18\x02 \x01(\x05R\x06lifeNo\x12*\n" +
+	"\x0edisplayed_year\x18\x03 \x01(\x05H\x00R\rdisplayedYear\x88\x01\x01B\x11\n" +
+	"\x0f_displayed_year\"4\n" +
 	"\x17CreateLifeShareResponse\x12\x19\n" +
 	"\bshare_id\x18\x01 \x01(\tR\ashareId\"1\n" +
 	"\x14GetSharedLifeRequest\x12\x19\n" +
-	"\bshare_id\x18\x01 \x01(\tR\ashareId\"\x9e\x01\n" +
+	"\bshare_id\x18\x01 \x01(\tR\ashareId\"\x96\x01\n" +
 	"\x15GetSharedLifeResponse\x129\n" +
 	"\tchronicle\x18\x01 \x01(\v2\x1b.cestlavie.v1.ChronicleLifeR\tchronicle\x126\n" +
-	"\x06replay\x18\x02 \x01(\v2\x1e.cestlavie.v1.SharedLifeReplayR\x06replay\x12\x12\n" +
-	"\x04seed\x18\x03 \x01(\x06R\x04seed\"{\n" +
+	"\x06replay\x18\x02 \x01(\v2\x1e.cestlavie.v1.SharedLifeReplayR\x06replayJ\x04\b\x03\x10\x04R\x04seed\"{\n" +
 	"\x10SharedLifeReplay\x12\x12\n" +
 	"\x04year\x18\x01 \x01(\x05R\x04year\x12)\n" +
 	"\x05stats\x18\x02 \x01(\v2\x13.cestlavie.v1.StatsR\x05stats\x12(\n" +
@@ -6315,6 +6316,7 @@ func file_cestlavie_v1_life_proto_init() {
 		return
 	}
 	file_cestlavie_v1_life_proto_msgTypes[5].OneofWrappers = []any{}
+	file_cestlavie_v1_life_proto_msgTypes[64].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import type { ReactNode } from "react";
-import type { Api, GameApi } from "./api";
+import { playerError, type Api, type GameApi } from "./api";
 import type { ChronicleLife, ChronicleSoul, Legacy } from "./gen/cestlavie/v1/life_pb";
 import { LifeIdentity } from "./Identity";
 import { label, vi } from "./i18n";
@@ -74,7 +74,7 @@ function SoulEntry({ soul, no, features }: { soul: ChronicleSoul; no: number; fe
       <ol className="space-y-2" aria-label={`${vi.chronicle.title} ${no}`}>
         {soul.lives.map((l) => (
           <ChronicleLifeCard key={l.no} life={l} action={features && (
-            <ShareLifeButton api={features} lifeId={soul.lifeId} lifeNo={l.no} />
+            <ShareLifeButton api={features} lifeId={soul.lifeId} lifeNo={l.no} displayedYear={l.birthYear + l.age} />
           )} />
         ))}
       </ol>
@@ -97,7 +97,7 @@ export function Chronicle({ api, onBack, features }: { api: Api; onBack: () => v
         </button>
       </div>
       {isPending && <p className="text-stone-400">…</p>}
-      {error && <p role="alert" className="text-red-400">{error.message}</p>}
+      {error && <p role="alert" className="text-red-400">{playerError(error, vi.chronicle.loadFailed)}</p>}
       {data && data.souls.length === 0 && <p className="text-stone-400">{vi.chronicle.empty}</p>}
       <ul className="space-y-6">
         {(data?.souls ?? []).map((s, i) => (

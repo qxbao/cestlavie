@@ -16,6 +16,9 @@ import (
 	"cestlavie/server/internal/store/sqlcgen"
 )
 
+// The share's Chronicle supplies the cutoff year when this replay mode is stored.
+const shareThroughYear = "through_year"
+
 func (s *Service) CreateLifeShare(ctx context.Context, req *connect.Request[pb.CreateLifeShareRequest]) (*connect.Response[pb.CreateLifeShareResponse], error) {
 	row, err := s.ownedRow(ctx, req.Msg.LifeId)
 	if err != nil {
@@ -25,6 +28,29 @@ func (s *Service) CreateLifeShare(ctx context.Context, req *connect.Request[pb.C
 	record, status, err := s.shareRecord(row, no)
 	if err != nil {
 		return nil, err
+	}
+	replayMode := string(status)
+	displayed := record.BirthYear + record.Age
+	if req.Msg.DisplayedYear != nil {
+		displayed = int(req.Msg.GetDisplayedYear())
+	} else if status == engine.Running || status == engine.Deciding {
+		// Older clients do not tell us which part of the current stretch they have seen; a finished
+		// Life was seen whole.
+		displayed = record.BirthYear
+	}
+	if displayed < record.BirthYear {
+		return nil, connect.NewError(connect.CodeInvalidArgument, errors.New("displayed year precedes birth"))
+	}
+	if displayed < record.BirthYear+record.Age {
+		if row.ContentVersion != s.c.Version {
+			return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("cannot replay the requested year"))
+		}
+		_, record, err = engine.ReplaySoulLife(s.c, uint64(row.Seed), originalBirth(row), row.Choices, no,
+			engine.LifePosition{Year: displayed, ThroughYear: true})
+		if err != nil {
+			return nil, connect.NewError(connect.CodeInternal, err)
+		}
+		replayMode = shareThroughYear
 	}
 	chronicle, err := protojson.Marshal(s.chronicleLife(record))
 	if err != nil {
@@ -39,7 +65,7 @@ func (s *Service) CreateLifeShare(ctx context.Context, req *connect.Request[pb.C
 		KeyHash: hashToken(id), LifeID: row.ID, LifeNo: int32(no), ActionCount: int32(len(row.Choices)),
 		Seed: int64(engine.LifeSeed(uint64(row.Seed), no)), BirthYear: int32(record.BirthYear),
 		Territory: record.Territory, FirstLifeName: name, ContentVersion: row.ContentVersion, Chronicle: chronicle,
-		LifeStatus: string(status),
+		LifeStatus: replayMode,
 	}); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
@@ -102,7 +128,7 @@ func (s *Service) GetSharedLife(ctx context.Context, req *connect.Request[pb.Get
 	if err != nil {
 		return nil, err
 	}
-	msg := &pb.GetSharedLifeResponse{Chronicle: &pb.ChronicleLife{}, Seed: uint64(share.Seed)}
+	msg := &pb.GetSharedLifeResponse{Chronicle: &pb.ChronicleLife{}}
 	if err := protojson.Unmarshal(share.Chronicle, msg.Chronicle); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
@@ -116,12 +142,13 @@ func (s *Service) GetSharedLife(ctx context.Context, req *connect.Request[pb.Get
 		}
 		position := engine.LifePosition{
 			Year: int(msg.Chronicle.BirthYear + msg.Chronicle.Age), Status: engine.Status(share.LifeStatus),
+			ThroughYear: share.LifeStatus == shareThroughYear,
 		}
 		life, _, err := engine.ReplaySoulLife(s.c, uint64(row.Seed), originalBirth(row), row.Choices[:share.ActionCount], int(share.LifeNo), position)
 		if err != nil {
 			return nil, connect.NewError(connect.CodeInternal, err)
 		}
-		msg.Replay = &pb.SharedLifeReplay{Year: int32(life.Year()), Stats: statsPB(life.Stats())}
+		msg.Replay = &pb.SharedLifeReplay{Year: int32(min(position.Year, life.Year())), Stats: statsPB(life.Stats())}
 		for _, deed := range life.Deeds() {
 			msg.Replay.Deeds = append(msg.Replay.Deeds, deedPB(deed))
 		}

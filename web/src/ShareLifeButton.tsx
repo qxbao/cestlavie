@@ -3,15 +3,17 @@ import { useState } from "react";
 import type { GameApi } from "./api";
 import { vi } from "./i18n";
 
-export function ShareLifeButton({ api, lifeId, lifeNo }: { api: GameApi; lifeId: string; lifeNo: number }) {
-  const share = useMutation({ mutationFn: () => api.createLifeShare({ lifeId, lifeNo }) });
+export function ShareLifeButton({ api, lifeId, lifeNo, displayedYear }: {
+  api: GameApi; lifeId: string; lifeNo: number; displayedYear: number;
+}) {
+  const share = useMutation({ mutationFn: (year: number) => api.createLifeShare({ lifeId, lifeNo, displayedYear: year }) });
   const [copy, setCopy] = useState<"copied" | "copyFailed">();
   const url = share.data ? new URL(`/#/kiem/${share.data.shareId}`, window.location.origin).href : undefined;
   const buttonClass = "rounded border border-stone-600 px-3 py-1 disabled:opacity-50";
   return (
     <div className="my-2 min-w-0 space-y-2 text-sm">
       {!url && (
-        <button type="button" className={buttonClass} disabled={share.isPending} onClick={() => share.mutate()}>
+        <button type="button" className={buttonClass} disabled={share.isPending} onClick={() => share.mutate(displayedYear)}>
           {vi.share.create}
         </button>
       )}
@@ -19,7 +21,7 @@ export function ShareLifeButton({ api, lifeId, lifeNo }: { api: GameApi; lifeId:
         <div className="flex flex-wrap gap-2">
           <input
             aria-label={vi.share.link}
-            className="min-w-0 flex-1 rounded border border-stone-700 bg-stone-900 px-2"
+            className="min-w-0 flex-1 rounded border border-stone-700 bg-stone-900 px-2 text-stone-100"
             value={url}
             readOnly
             onFocus={(event) => event.currentTarget.select()}
