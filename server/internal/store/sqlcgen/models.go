@@ -11,6 +11,13 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+type AccountSession struct {
+	TokenHash string
+	AccountID uuid.UUID
+	Csrf      string
+	ExpiresAt pgtype.Timestamptz
+}
+
 type Life struct {
 	ID             uuid.UUID
 	SoulID         uuid.UUID
@@ -28,8 +35,39 @@ type Life struct {
 	FirstLifeName  string
 }
 
+type LifeShare struct {
+	KeyHash        string
+	LifeID         uuid.UUID
+	LifeNo         int32
+	ActionCount    int32
+	Seed           int64
+	BirthYear      int32
+	Territory      string
+	FirstLifeName  string
+	ContentVersion string
+	Chronicle      json.RawMessage
+	LifeStatus     string
+}
+
+type OauthAttempt struct {
+	StateHash   string
+	BrowserHash string
+	Provider    string
+	GuestID     uuid.UUID
+	Verifier    string
+	ExpiresAt   pgtype.Timestamptz
+}
+
+type OauthIdentity struct {
+	Provider  string
+	Subject   string
+	AccountID uuid.UUID
+}
+
 type Soul struct {
-	ID        uuid.UUID
-	TokenHash string
-	CreatedAt pgtype.Timestamptz
+	ID           uuid.UUID
+	TokenHash    string
+	CreatedAt    pgtype.Timestamptz
+	GuestRetired bool
+	MergedInto   pgtype.UUID
 }

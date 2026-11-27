@@ -8,6 +8,8 @@ import (
 	"testing"
 )
 
+const hasFakeOAuth = true
+
 // The dev build mounts the review API (the production counterpart is nodev_test.go).
 func TestDevAPIPresentInDevBuild(t *testing.T) {
 	mux := http.NewServeMux()

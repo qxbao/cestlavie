@@ -12,6 +12,7 @@ export default defineConfig({
     // Dev: proxy RPC to the Go server so CORS is not needed.
     proxy: {
       "/cestlavie.v1.LifeService": api,
+      "/auth": api,
       "/dev/review": api, // dev-only content review API (server built with -tags dev)
     },
   },

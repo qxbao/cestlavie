@@ -3,6 +3,31 @@
  * GLOSSARY.md. Ids are the ones the server sends.
  */
 export const vi = {
+  account: {
+    signIn: "Đăng nhập",
+    signOut: "Đăng xuất",
+    providers: { google: "Google", discord: "Discord", fake: "Tài khoản thử" },
+    signedIn: "Đã đăng nhập",
+    signInFailed: "Chưa đăng nhập được. Bạn có thể thử lại.",
+    signOutFailed: "Chưa đăng xuất được. Bạn có thể thử lại.",
+    sessionFailed: "Chưa tải được thông tin tài khoản.",
+  },
+  share: {
+    title: "Kiếp được chia sẻ",
+    create: "Chia sẻ Kiếp này",
+    link: "Liên kết chia sẻ",
+    copy: "Sao chép liên kết",
+    copied: "Đã sao chép liên kết",
+    copyFailed: "Bạn có thể chọn và sao chép liên kết.",
+    createFailed: "Chưa tạo được liên kết chia sẻ.",
+    loadFailed: "Không mở được liên kết chia sẻ.",
+    replay: "Chơi lại kiếp này",
+    replayFailed: "Chưa bắt đầu được Kiếp mới.",
+    replayRecord: "Diễn biến tại thời điểm chia sẻ",
+    storedRecord: "Biên niên sử đã lưu",
+    year: "Năm",
+    home: "Về trang đầu",
+  },
   residence: { label: "Nơi ở", rural: "Nông thôn", urban: "Thành thị" },
   identity: {
     firstName: "Tên Kiếp đầu (không bắt buộc)",

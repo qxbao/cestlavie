@@ -1,0 +1,142 @@
+package rpc
+
+import (
+	"context"
+	"crypto/rand"
+	"encoding/json"
+	"errors"
+
+	"connectrpc.com/connect"
+	"github.com/jackc/pgx/v5"
+	"google.golang.org/protobuf/encoding/protojson"
+
+	pb "cestlavie/server/gen/cestlavie/v1"
+	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/store"
+	"cestlavie/server/internal/store/sqlcgen"
+)
+
+func (s *Service) CreateLifeShare(ctx context.Context, req *connect.Request[pb.CreateLifeShareRequest]) (*connect.Response[pb.CreateLifeShareResponse], error) {
+	row, err := s.ownedRow(ctx, req.Msg.LifeId)
+	if err != nil {
+		return nil, err
+	}
+	no := int(req.Msg.LifeNo)
+	record, status, err := s.shareRecord(row, no)
+	if err != nil {
+		return nil, err
+	}
+	chronicle, err := protojson.Marshal(s.chronicleLife(record))
+	if err != nil {
+		return nil, connect.NewError(connect.CodeInternal, err)
+	}
+	name := ""
+	if no == 1 {
+		name = row.FirstLifeName
+	}
+	id := rand.Text()
+	if err := s.q.CreateLifeShare(ctx, sqlcgen.CreateLifeShareParams{
+		KeyHash: hashToken(id), LifeID: row.ID, LifeNo: int32(no), ActionCount: int32(len(row.Choices)),
+		Seed: int64(engine.LifeSeed(uint64(row.Seed), no)), BirthYear: int32(record.BirthYear),
+		Territory: record.Territory, FirstLifeName: name, ContentVersion: row.ContentVersion, Chronicle: chronicle,
+		LifeStatus: string(status),
+	}); err != nil {
+		return nil, connect.NewError(connect.CodeInternal, err)
+	}
+	return connect.NewResponse(&pb.CreateLifeShareResponse{ShareId: id}), nil
+}
+
+func (s *Service) shareRecord(row store.Life, no int) (engine.LifeRecord, engine.Status, error) {
+	if row.ContentVersion == s.c.Version {
+		var saved struct {
+			Lives  int           `json:"lives"`
+			Year   int           `json:"year"`
+			Stage  engine.Stage  `json:"stage"`
+			Status engine.Status `json:"life_status"`
+		}
+		if err := json.Unmarshal(row.Snapshot, &saved); err != nil {
+			return engine.LifeRecord{}, "", connect.NewError(connect.CodeInternal, err)
+		}
+		var position engine.LifePosition
+		if saved.Lives == no {
+			position = engine.LifePosition{Year: saved.Year, Status: saved.Status}
+			if position.Status == "" && saved.Stage != "" && saved.Stage != engine.StageLife {
+				position.Status = engine.Dead // Older snapshots only stored the Cycle stage.
+			}
+		}
+		life, record, err := engine.ReplaySoulLife(s.c, uint64(row.Seed), originalBirth(row), row.Choices, no, position)
+		if err != nil {
+			return engine.LifeRecord{}, "", connect.NewError(connect.CodeFailedPrecondition, err)
+		}
+		return record, life.Status(), nil
+	}
+	var records []engine.LifeRecord
+	if err := json.Unmarshal(row.Chronicle, &records); err != nil {
+		return engine.LifeRecord{}, "", connect.NewError(connect.CodeInternal, err)
+	}
+	for _, record := range records {
+		if record.No == no {
+			return record, engine.Dead, nil
+		}
+	}
+	return engine.LifeRecord{}, "", connect.NewError(connect.CodeFailedPrecondition, errors.New("no saved Chronicle for this Life"))
+}
+
+func originalBirth(row store.Life) engine.Birth {
+	return engine.Birth{Year: int(row.BirthYear), Territory: row.Territory, Name: row.FirstLifeName}
+}
+
+func (s *Service) lifeShare(ctx context.Context, id string) (sqlcgen.LifeShare, error) {
+	share, err := s.q.GetLifeShare(ctx, hashToken(id))
+	if errors.Is(err, pgx.ErrNoRows) {
+		return share, connect.NewError(connect.CodeNotFound, errors.New("no such shared Life"))
+	}
+	if err != nil {
+		return share, connect.NewError(connect.CodeInternal, err)
+	}
+	return share, nil
+}
+
+func (s *Service) GetSharedLife(ctx context.Context, req *connect.Request[pb.GetSharedLifeRequest]) (*connect.Response[pb.GetSharedLifeResponse], error) {
+	share, err := s.lifeShare(ctx, req.Msg.ShareId)
+	if err != nil {
+		return nil, err
+	}
+	msg := &pb.GetSharedLifeResponse{Chronicle: &pb.ChronicleLife{}, Seed: uint64(share.Seed)}
+	if err := protojson.Unmarshal(share.Chronicle, msg.Chronicle); err != nil {
+		return nil, connect.NewError(connect.CodeInternal, err)
+	}
+	if share.ContentVersion == s.c.Version {
+		row, err := s.q.GetSharedSoul(ctx, share.KeyHash)
+		if err != nil {
+			return nil, connect.NewError(connect.CodeInternal, err)
+		}
+		if int(share.ActionCount) > len(row.Choices) {
+			return nil, connect.NewError(connect.CodeInternal, errors.New("shared action log is incomplete"))
+		}
+		position := engine.LifePosition{
+			Year: int(msg.Chronicle.BirthYear + msg.Chronicle.Age), Status: engine.Status(share.LifeStatus),
+		}
+		life, _, err := engine.ReplaySoulLife(s.c, uint64(row.Seed), originalBirth(row), row.Choices[:share.ActionCount], int(share.LifeNo), position)
+		if err != nil {
+			return nil, connect.NewError(connect.CodeInternal, err)
+		}
+		msg.Replay = &pb.SharedLifeReplay{Year: int32(life.Year()), Stats: statsPB(life.Stats())}
+		for _, deed := range life.Deeds() {
+			msg.Replay.Deeds = append(msg.Replay.Deeds, deedPB(deed))
+		}
+	}
+	response := connect.NewResponse(msg)
+	response.Header().Set("Cache-Control", "private, no-store")
+	return response, nil
+}
+
+func (s *Service) ReplaySharedLife(ctx context.Context, req *connect.Request[pb.ReplaySharedLifeRequest]) (*connect.Response[pb.StartLifeResponse], error) {
+	share, err := s.lifeShare(ctx, req.Msg.ShareId)
+	if err != nil {
+		return nil, err
+	}
+	return s.startLife(ctx, share.Seed, engine.Birth{
+		Year: int(share.BirthYear), Territory: share.Territory, Name: share.FirstLifeName,
+	})
+}

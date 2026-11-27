@@ -41,8 +41,16 @@ func main() {
 	}
 	defer pool.Close()
 
+	accounts, err := rpc.NewAccounts(pool, env("PUBLIC_ORIGIN", "http://localhost:5173"), map[string]rpc.OAuthCredentials{
+		"google":  {ClientID: os.Getenv("GOOGLE_CLIENT_ID"), ClientSecret: os.Getenv("GOOGLE_CLIENT_SECRET")},
+		"discord": {ClientID: os.Getenv("DISCORD_CLIENT_ID"), ClientSecret: os.Getenv("DISCORD_CLIENT_SECRET")},
+	})
+	if err != nil {
+		log.Fatal(err)
+	}
 	mux := http.NewServeMux()
-	mux.Handle(rpc.NewHandler(store.New(pool), bundle))
+	accounts.Register(mux)
+	mux.Handle(rpc.NewHandler(store.New(pool), bundle, accounts))
 	registerDev(mux, contentDir)
 	addr := env("ADDR", ":8080")
 	log.Printf("listening on %s (content %s)", addr, bundle.Version)

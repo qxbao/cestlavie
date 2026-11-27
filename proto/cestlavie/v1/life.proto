@@ -28,6 +28,9 @@ service LifeService {
   rpc ListSouls(ListSoulsRequest) returns (ListSoulsResponse);
   // GetChronicle returns the record of the account's closed Souls (Dissolution or Abiding), every Life of each.
   rpc GetChronicle(GetChronicleRequest) returns (GetChronicleResponse);
+  rpc CreateLifeShare(CreateLifeShareRequest) returns (CreateLifeShareResponse);
+  rpc GetSharedLife(GetSharedLifeRequest) returns (GetSharedLifeResponse);
+  rpc ReplaySharedLife(ReplaySharedLifeRequest) returns (StartLifeResponse);
 }
 
 enum LifeStatus {
@@ -616,4 +619,28 @@ message ChronicleSoul {
 message GetChronicleRequest {}
 message GetChronicleResponse {
   repeated ChronicleSoul souls = 1;
+}
+
+message CreateLifeShareRequest {
+  string life_id = 1; // the Soul's saved row
+  int32 life_no = 2; // 1-based Life number within the Soul
+}
+message CreateLifeShareResponse {
+  string share_id = 1;
+}
+message GetSharedLifeRequest {
+  string share_id = 1;
+}
+message GetSharedLifeResponse {
+  ChronicleLife chronicle = 1;
+  SharedLifeReplay replay = 2; // present when the stored content version matches
+  fixed64 seed = 3;
+}
+message SharedLifeReplay {
+  int32 year = 1;
+  Stats stats = 2;
+  repeated Deed deeds = 3;
+}
+message ReplaySharedLifeRequest {
+  string share_id = 1;
 }

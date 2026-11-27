@@ -1,18 +1,21 @@
--- name: CreateSoul :one
-INSERT INTO souls (token_hash) VALUES ($1) RETURNING *;
-
 -- name: GetSoulByTokenHash :one
-SELECT * FROM souls WHERE token_hash = $1;
+SELECT * FROM souls WHERE token_hash = $1 AND NOT guest_retired;
 
 -- name: CreateLife :one
 INSERT INTO lives (soul_id, seed, birth_year, territory, content_version, first_life_name)
-VALUES ($1, $2, $3, $4, $5, $6) RETURNING *;
+SELECT souls.id, sqlc.arg(seed)::bigint, sqlc.arg(birth_year)::integer, sqlc.arg(territory)::text,
+       sqlc.arg(content_version)::text, sqlc.arg(first_life_name)::text
+FROM souls
+WHERE souls.id = sqlc.arg(soul_id) AND merged_into IS NULL AND (NOT guest_retired OR sqlc.arg(oauth)::boolean)
+FOR SHARE
+RETURNING *;
 
 -- name: GetLife :one
 SELECT * FROM lives WHERE id = $1 AND soul_id = $2;
 
 -- name: SaveProgress :exec
-UPDATE lives SET status = $2, snapshot = $3, updated_at = now() WHERE id = $1;
+UPDATE lives SET snapshot = $3, updated_at = now()
+WHERE id = $1 AND status = $2 AND cardinality(choices) = sqlc.arg(action_count)::int;
 
 -- Append a choice; succeeds only if the current number of choices equals $3 (blocks duplicate/stale writes).
 -- name: AppendChoice :execrows
@@ -31,4 +34,61 @@ WHERE id = $1 AND status = 'running';
 -- A guest account is its device token: the same token reaches the same account.
 -- name: GetOrCreateSoul :one
 INSERT INTO souls (token_hash) VALUES ($1)
-ON CONFLICT (token_hash) DO UPDATE SET token_hash = EXCLUDED.token_hash RETURNING *;
+ON CONFLICT (token_hash) DO UPDATE SET token_hash = EXCLUDED.token_hash
+WHERE NOT souls.guest_retired
+RETURNING *;
+
+-- name: CreateOAuthAttempt :exec
+INSERT INTO oauth_attempts (state_hash, browser_hash, provider, guest_id, verifier, expires_at)
+VALUES ($1, $2, $3, $4, $5, now() + interval '10 minutes');
+
+-- name: ConsumeOAuthAttempt :one
+DELETE FROM oauth_attempts
+WHERE state_hash = $1 AND browser_hash = $2 AND provider = $3 AND expires_at > now()
+RETURNING guest_id, verifier;
+
+-- name: DeleteExpiredOAuthAttempts :exec
+DELETE FROM oauth_attempts WHERE expires_at <= now();
+
+-- name: LockOAuthIdentity :exec
+SELECT pg_advisory_xact_lock(hashtextextended(sqlc.arg(identity_key)::text, 0));
+
+-- name: LockGuest :one
+SELECT id FROM souls WHERE id = $1 AND NOT guest_retired FOR UPDATE;
+
+-- name: GetOAuthAccount :one
+SELECT account_id FROM oauth_identities WHERE provider = $1 AND subject = $2;
+
+-- name: CreateOAuthIdentity :exec
+INSERT INTO oauth_identities (provider, subject, account_id) VALUES ($1, $2, $3);
+
+-- name: TransferSouls :exec
+UPDATE lives SET soul_id = sqlc.arg(owner_id) WHERE soul_id = sqlc.arg(guest_id);
+
+-- name: RetireGuest :exec
+UPDATE souls SET guest_retired = true, merged_into = NULLIF(sqlc.arg(owner_id)::uuid, id)
+WHERE id = sqlc.arg(guest_id);
+
+-- name: CreateAccountSession :exec
+INSERT INTO account_sessions (token_hash, account_id, csrf, expires_at)
+VALUES ($1, $2, $3, now() + interval '30 days');
+
+-- name: GetAccountSession :one
+SELECT account_id, csrf FROM account_sessions WHERE token_hash = $1 AND expires_at > now();
+
+-- name: DeleteAccountSession :exec
+DELETE FROM account_sessions WHERE token_hash = $1;
+
+-- name: DeleteExpiredAccountSessions :exec
+DELETE FROM account_sessions WHERE expires_at <= now();
+
+-- name: CreateLifeShare :exec
+INSERT INTO life_shares
+(key_hash, life_id, life_no, action_count, seed, birth_year, territory, first_life_name, content_version, chronicle, life_status)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11);
+
+-- name: GetLifeShare :one
+SELECT * FROM life_shares WHERE key_hash = $1;
+
+-- name: GetSharedSoul :one
+SELECT lives.* FROM life_shares JOIN lives ON lives.id = life_shares.life_id WHERE key_hash = $1;

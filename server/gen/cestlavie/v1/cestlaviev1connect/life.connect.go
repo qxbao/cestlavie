@@ -53,6 +53,15 @@ const (
 	// LifeServiceGetChronicleProcedure is the fully-qualified name of the LifeService's GetChronicle
 	// RPC.
 	LifeServiceGetChronicleProcedure = "/cestlavie.v1.LifeService/GetChronicle"
+	// LifeServiceCreateLifeShareProcedure is the fully-qualified name of the LifeService's
+	// CreateLifeShare RPC.
+	LifeServiceCreateLifeShareProcedure = "/cestlavie.v1.LifeService/CreateLifeShare"
+	// LifeServiceGetSharedLifeProcedure is the fully-qualified name of the LifeService's GetSharedLife
+	// RPC.
+	LifeServiceGetSharedLifeProcedure = "/cestlavie.v1.LifeService/GetSharedLife"
+	// LifeServiceReplaySharedLifeProcedure is the fully-qualified name of the LifeService's
+	// ReplaySharedLife RPC.
+	LifeServiceReplaySharedLifeProcedure = "/cestlavie.v1.LifeService/ReplaySharedLife"
 )
 
 // LifeServiceClient is a client for the cestlavie.v1.LifeService service.
@@ -76,6 +85,9 @@ type LifeServiceClient interface {
 	ListSouls(context.Context, *connect.Request[v1.ListSoulsRequest]) (*connect.Response[v1.ListSoulsResponse], error)
 	// GetChronicle returns the record of the account's closed Souls (Dissolution or Abiding), every Life of each.
 	GetChronicle(context.Context, *connect.Request[v1.GetChronicleRequest]) (*connect.Response[v1.GetChronicleResponse], error)
+	CreateLifeShare(context.Context, *connect.Request[v1.CreateLifeShareRequest]) (*connect.Response[v1.CreateLifeShareResponse], error)
+	GetSharedLife(context.Context, *connect.Request[v1.GetSharedLifeRequest]) (*connect.Response[v1.GetSharedLifeResponse], error)
+	ReplaySharedLife(context.Context, *connect.Request[v1.ReplaySharedLifeRequest]) (*connect.Response[v1.StartLifeResponse], error)
 }
 
 // NewLifeServiceClient constructs a client for the cestlavie.v1.LifeService service. By default, it
@@ -143,20 +155,41 @@ func NewLifeServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(lifeServiceMethods.ByName("GetChronicle")),
 			connect.WithClientOptions(opts...),
 		),
+		createLifeShare: connect.NewClient[v1.CreateLifeShareRequest, v1.CreateLifeShareResponse](
+			httpClient,
+			baseURL+LifeServiceCreateLifeShareProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("CreateLifeShare")),
+			connect.WithClientOptions(opts...),
+		),
+		getSharedLife: connect.NewClient[v1.GetSharedLifeRequest, v1.GetSharedLifeResponse](
+			httpClient,
+			baseURL+LifeServiceGetSharedLifeProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("GetSharedLife")),
+			connect.WithClientOptions(opts...),
+		),
+		replaySharedLife: connect.NewClient[v1.ReplaySharedLifeRequest, v1.StartLifeResponse](
+			httpClient,
+			baseURL+LifeServiceReplaySharedLifeProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("ReplaySharedLife")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // lifeServiceClient implements LifeServiceClient.
 type lifeServiceClient struct {
-	createGuestSoul *connect.Client[v1.CreateGuestSoulRequest, v1.CreateGuestSoulResponse]
-	startLife       *connect.Client[v1.StartLifeRequest, v1.StartLifeResponse]
-	getLife         *connect.Client[v1.GetLifeRequest, v1.GetLifeResponse]
-	advance         *connect.Client[v1.AdvanceRequest, v1.AdvanceResponse]
-	choose          *connect.Client[v1.ChooseRequest, v1.ChooseResponse]
-	setPursuit      *connect.Client[v1.SetPursuitRequest, v1.SetPursuitResponse]
-	actOnWork       *connect.Client[v1.ActOnWorkRequest, v1.ActOnWorkResponse]
-	listSouls       *connect.Client[v1.ListSoulsRequest, v1.ListSoulsResponse]
-	getChronicle    *connect.Client[v1.GetChronicleRequest, v1.GetChronicleResponse]
+	createGuestSoul  *connect.Client[v1.CreateGuestSoulRequest, v1.CreateGuestSoulResponse]
+	startLife        *connect.Client[v1.StartLifeRequest, v1.StartLifeResponse]
+	getLife          *connect.Client[v1.GetLifeRequest, v1.GetLifeResponse]
+	advance          *connect.Client[v1.AdvanceRequest, v1.AdvanceResponse]
+	choose           *connect.Client[v1.ChooseRequest, v1.ChooseResponse]
+	setPursuit       *connect.Client[v1.SetPursuitRequest, v1.SetPursuitResponse]
+	actOnWork        *connect.Client[v1.ActOnWorkRequest, v1.ActOnWorkResponse]
+	listSouls        *connect.Client[v1.ListSoulsRequest, v1.ListSoulsResponse]
+	getChronicle     *connect.Client[v1.GetChronicleRequest, v1.GetChronicleResponse]
+	createLifeShare  *connect.Client[v1.CreateLifeShareRequest, v1.CreateLifeShareResponse]
+	getSharedLife    *connect.Client[v1.GetSharedLifeRequest, v1.GetSharedLifeResponse]
+	replaySharedLife *connect.Client[v1.ReplaySharedLifeRequest, v1.StartLifeResponse]
 }
 
 // CreateGuestSoul calls cestlavie.v1.LifeService.CreateGuestSoul.
@@ -204,6 +237,21 @@ func (c *lifeServiceClient) GetChronicle(ctx context.Context, req *connect.Reque
 	return c.getChronicle.CallUnary(ctx, req)
 }
 
+// CreateLifeShare calls cestlavie.v1.LifeService.CreateLifeShare.
+func (c *lifeServiceClient) CreateLifeShare(ctx context.Context, req *connect.Request[v1.CreateLifeShareRequest]) (*connect.Response[v1.CreateLifeShareResponse], error) {
+	return c.createLifeShare.CallUnary(ctx, req)
+}
+
+// GetSharedLife calls cestlavie.v1.LifeService.GetSharedLife.
+func (c *lifeServiceClient) GetSharedLife(ctx context.Context, req *connect.Request[v1.GetSharedLifeRequest]) (*connect.Response[v1.GetSharedLifeResponse], error) {
+	return c.getSharedLife.CallUnary(ctx, req)
+}
+
+// ReplaySharedLife calls cestlavie.v1.LifeService.ReplaySharedLife.
+func (c *lifeServiceClient) ReplaySharedLife(ctx context.Context, req *connect.Request[v1.ReplaySharedLifeRequest]) (*connect.Response[v1.StartLifeResponse], error) {
+	return c.replaySharedLife.CallUnary(ctx, req)
+}
+
 // LifeServiceHandler is an implementation of the cestlavie.v1.LifeService service.
 type LifeServiceHandler interface {
 	CreateGuestSoul(context.Context, *connect.Request[v1.CreateGuestSoulRequest]) (*connect.Response[v1.CreateGuestSoulResponse], error)
@@ -225,6 +273,9 @@ type LifeServiceHandler interface {
 	ListSouls(context.Context, *connect.Request[v1.ListSoulsRequest]) (*connect.Response[v1.ListSoulsResponse], error)
 	// GetChronicle returns the record of the account's closed Souls (Dissolution or Abiding), every Life of each.
 	GetChronicle(context.Context, *connect.Request[v1.GetChronicleRequest]) (*connect.Response[v1.GetChronicleResponse], error)
+	CreateLifeShare(context.Context, *connect.Request[v1.CreateLifeShareRequest]) (*connect.Response[v1.CreateLifeShareResponse], error)
+	GetSharedLife(context.Context, *connect.Request[v1.GetSharedLifeRequest]) (*connect.Response[v1.GetSharedLifeResponse], error)
+	ReplaySharedLife(context.Context, *connect.Request[v1.ReplaySharedLifeRequest]) (*connect.Response[v1.StartLifeResponse], error)
 }
 
 // NewLifeServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -288,6 +339,24 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(lifeServiceMethods.ByName("GetChronicle")),
 		connect.WithHandlerOptions(opts...),
 	)
+	lifeServiceCreateLifeShareHandler := connect.NewUnaryHandler(
+		LifeServiceCreateLifeShareProcedure,
+		svc.CreateLifeShare,
+		connect.WithSchema(lifeServiceMethods.ByName("CreateLifeShare")),
+		connect.WithHandlerOptions(opts...),
+	)
+	lifeServiceGetSharedLifeHandler := connect.NewUnaryHandler(
+		LifeServiceGetSharedLifeProcedure,
+		svc.GetSharedLife,
+		connect.WithSchema(lifeServiceMethods.ByName("GetSharedLife")),
+		connect.WithHandlerOptions(opts...),
+	)
+	lifeServiceReplaySharedLifeHandler := connect.NewUnaryHandler(
+		LifeServiceReplaySharedLifeProcedure,
+		svc.ReplaySharedLife,
+		connect.WithSchema(lifeServiceMethods.ByName("ReplaySharedLife")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/cestlavie.v1.LifeService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case LifeServiceCreateGuestSoulProcedure:
@@ -308,6 +377,12 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 			lifeServiceListSoulsHandler.ServeHTTP(w, r)
 		case LifeServiceGetChronicleProcedure:
 			lifeServiceGetChronicleHandler.ServeHTTP(w, r)
+		case LifeServiceCreateLifeShareProcedure:
+			lifeServiceCreateLifeShareHandler.ServeHTTP(w, r)
+		case LifeServiceGetSharedLifeProcedure:
+			lifeServiceGetSharedLifeHandler.ServeHTTP(w, r)
+		case LifeServiceReplaySharedLifeProcedure:
+			lifeServiceReplaySharedLifeHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -351,4 +426,16 @@ func (UnimplementedLifeServiceHandler) ListSouls(context.Context, *connect.Reque
 
 func (UnimplementedLifeServiceHandler) GetChronicle(context.Context, *connect.Request[v1.GetChronicleRequest]) (*connect.Response[v1.GetChronicleResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetChronicle is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) CreateLifeShare(context.Context, *connect.Request[v1.CreateLifeShareRequest]) (*connect.Response[v1.CreateLifeShareResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.CreateLifeShare is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) GetSharedLife(context.Context, *connect.Request[v1.GetSharedLifeRequest]) (*connect.Response[v1.GetSharedLifeResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetSharedLife is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) ReplaySharedLife(context.Context, *connect.Request[v1.ReplaySharedLifeRequest]) (*connect.Response[v1.StartLifeResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.ReplaySharedLife is not implemented"))
 }

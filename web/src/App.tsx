@@ -1,13 +1,15 @@
 import { useQuery } from "@tanstack/react-query";
 import { memo, useEffect, useRef, useState } from "react";
-import type { Api } from "./api";
+import type { Api, GameApi } from "./api";
 import type { CurrencyConversion, Decision, Figure, ImprintView, Legacy, LifeView, MortalView, Stats, WorkView, Year } from "./gen/cestlavie/v1/life_pb";
 import { Chronicle } from "./Chronicle";
+import { AccountControls } from "./AccountControls";
 import { LifeIdentity } from "./Identity";
 import { label, vi } from "./i18n";
 import { AfterlifeMoneyPanel, BusinessPanel, MoneyPanel, moneyNumber } from "./MoneyPanel";
 import { SceneView, type ScenePicture } from "./scene/SceneView";
 import { SpendDialog } from "./SpendDialog";
+import { ShareLifeButton } from "./ShareLifeButton";
 import { SPEEDS, stageOf, useLifeRun, type FeedItem, type Roster } from "./useLifeRun";
 
 type StatKey = keyof typeof vi.stats;
@@ -559,21 +561,32 @@ function SoulList({ api, busy, onResume, onStart, onChronicle }: {
   );
 }
 
-export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
+export function App({ api, msPerYear, features, initialLifeId }: {
+  api: Api; msPerYear?: number; features?: GameApi; initialLifeId?: string;
+}) {
   const run = useLifeRun(api, msPerYear);
+  const { resume } = run;
+  const openedLife = useRef<string | undefined>(undefined);
   const [page, setPage] = useState<"play" | "chronicle">("play");
   const feedRef = useRef<HTMLOListElement>(null);
   useEffect(() => {
     const feed = feedRef.current;
     if (feed) feed.scrollTop = feed.scrollHeight;
   }, [run.feed.length]);
+  useEffect(() => {
+    if (initialLifeId && initialLifeId !== openedLife.current) {
+      openedLife.current = initialLifeId;
+      resume(initialLifeId);
+    }
+  }, [initialLifeId, resume]);
 
-  if (page === "chronicle") return <Chronicle api={api} onBack={() => setPage("play")} />;
+  if (page === "chronicle") return <Chronicle api={api} features={features} onBack={() => setPage("play")} />;
 
   if (!run.life) {
     return (
       <main className="mx-auto max-w-xl p-8 text-center">
         <h1 className="text-3xl font-semibold">C'est la vie</h1>
+        {features && <AccountControls api={features} />}
         <SoulList api={api} busy={run.busy} onResume={run.resume} onStart={run.start} onChronicle={() => setPage("chronicle")} />
         {run.error && <p role="alert" className="mt-4 text-red-400">{run.error.message}</p>}
       </main>
@@ -700,6 +713,9 @@ export function App({ api, msPerYear }: { api: Api; msPerYear?: number }) {
           </button>
         )}
       </header>
+      {features && (
+        <ShareLifeButton key={`${life.lifeId}/${life.livesLived}`} api={features} lifeId={life.lifeId} lifeNo={life.livesLived} />
+      )}
       <Stage picture={stagePicture} line={stageLine} turn={now?.year} still={run.speed >= 8} />
       {!inAfterlife && life.identity && <LifeIdentity identity={life.identity} />}
       {inAfterlife ? <RealmStatBars life={life} values={now?.realmStats} /> : <StatBars stats={now?.stats ?? life.stats} />}

@@ -27,6 +27,11 @@ import (
 
 type ctxKey struct{}
 
+type principal struct {
+	id    uuid.UUID
+	oauth bool
+}
+
 // A Life row is a whole Soul: its action log runs through every Life and Afterlife. Its status stays
 // running until a deliberate atheism dissolves the Soul.
 // minDeviceToken is the shortest device token accepted (a guessable one would let anyone in).
@@ -39,13 +44,17 @@ const (
 
 // Service implements LifeService.
 type Service struct {
-	q *store.Queries
-	c *content.Bundle
+	q        *store.Queries
+	c        *content.Bundle
+	accounts *Accounts
 }
 
 // NewHandler returns the path and http.Handler of LifeService (with guest auth attached).
-func NewHandler(q *store.Queries, c *content.Bundle) (string, http.Handler) {
+func NewHandler(q *store.Queries, c *content.Bundle, accounts ...*Accounts) (string, http.Handler) {
 	s := &Service{q: q, c: c}
+	if len(accounts) > 0 {
+		s.accounts = accounts[0]
+	}
 	return cestlaviev1connect.NewLifeServiceHandler(s, connect.WithInterceptors(s.auth()))
 }
 
@@ -57,7 +66,26 @@ func hashToken(t string) string {
 func (s *Service) auth() connect.Interceptor {
 	return connect.UnaryInterceptorFunc(func(next connect.UnaryFunc) connect.UnaryFunc {
 		return func(ctx context.Context, req connect.AnyRequest) (connect.AnyResponse, error) {
-			if req.Spec().Procedure == cestlaviev1connect.LifeServiceCreateGuestSoulProcedure {
+			procedure := req.Spec().Procedure
+			if procedure == cestlaviev1connect.LifeServiceGetSharedLifeProcedure {
+				return next(ctx, req)
+			}
+			if s.accounts != nil {
+				cookie := (&http.Request{Header: req.Header()}).CookiesNamed(sessionCookie)
+				if len(cookie) == 1 {
+					session, err := s.accounts.readSession(ctx, cookie[0])
+					switch {
+					case err == nil:
+						if !readOnlyRPC(procedure) && !s.accounts.validCSRF(req.Header(), session.Csrf) {
+							return nil, connect.NewError(connect.CodePermissionDenied, errors.New("invalid CSRF proof"))
+						}
+						return next(context.WithValue(ctx, ctxKey{}, principal{id: session.AccountID, oauth: true}), req)
+					case !errors.Is(err, pgx.ErrNoRows):
+						return nil, connect.NewError(connect.CodeInternal, err)
+					}
+				}
+			}
+			if procedure == cestlaviev1connect.LifeServiceCreateGuestSoulProcedure {
 				return next(ctx, req)
 			}
 			tok, ok := strings.CutPrefix(req.Header().Get("Authorization"), "Bearer ")
@@ -68,12 +96,23 @@ func (s *Service) auth() connect.Interceptor {
 			if err != nil {
 				return nil, connect.NewError(connect.CodeUnauthenticated, errors.New("invalid token"))
 			}
-			return next(context.WithValue(ctx, ctxKey{}, soul.ID), req)
+			return next(context.WithValue(ctx, ctxKey{}, principal{id: soul.ID}), req)
 		}
 	})
 }
 
-func soulID(ctx context.Context) uuid.UUID { return ctx.Value(ctxKey{}).(uuid.UUID) }
+func readOnlyRPC(procedure string) bool {
+	switch procedure {
+	case cestlaviev1connect.LifeServiceGetLifeProcedure, cestlaviev1connect.LifeServiceListSoulsProcedure,
+		cestlaviev1connect.LifeServiceGetChronicleProcedure:
+		return true
+	default:
+		return false
+	}
+}
+
+func accountOf(ctx context.Context) principal { return ctx.Value(ctxKey{}).(principal) }
+func soulID(ctx context.Context) uuid.UUID    { return accountOf(ctx).id }
 
 func (s *Service) CreateGuestSoul(ctx context.Context, msg *connect.Request[pb.CreateGuestSoulRequest]) (*connect.Response[pb.CreateGuestSoulResponse], error) {
 	tok := msg.Msg.DeviceToken // the device's own token: the same one always reaches the same account
@@ -88,6 +127,9 @@ func (s *Service) CreateGuestSoul(ctx context.Context, msg *connect.Request[pb.C
 		tok = hex.EncodeToString(raw[:])
 	}
 	soul, err := s.q.GetOrCreateSoul(ctx, hashToken(tok))
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil, connect.NewError(connect.CodeUnauthenticated, errors.New("retired guest token"))
+	}
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
@@ -101,15 +143,22 @@ func (s *Service) StartLife(ctx context.Context, msg *connect.Request[pb.StartLi
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
 	seed := int64(binary.BigEndian.Uint64(raw[:]) >> 1) // 63 bits, non-negative
-	name := strings.TrimSpace(req.Name)
-	sl, err := engine.StartSoul(s.c, uint64(seed), engine.Birth{Year: int(req.BirthYear), Territory: req.Territory, Name: name})
+	return s.startLife(ctx, seed, engine.Birth{Year: int(req.BirthYear), Territory: req.Territory, Name: strings.TrimSpace(req.Name)})
+}
+
+func (s *Service) startLife(ctx context.Context, seed int64, birth engine.Birth) (*connect.Response[pb.StartLifeResponse], error) {
+	sl, err := engine.StartSoul(s.c, uint64(seed), birth)
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
 	}
 	o := sl.Life().Origin()
+	account := accountOf(ctx)
 	row, err := s.q.CreateLife(ctx, store.CreateLifeParams{
-		SoulID: soulID(ctx), Seed: seed, BirthYear: int32(o.Year), Territory: o.Territory, ContentVersion: s.c.Version, FirstLifeName: name,
+		SoulID: account.id, Oauth: account.oauth, Seed: seed, BirthYear: int32(o.Year), Territory: o.Territory, ContentVersion: s.c.Version, FirstLifeName: birth.Name,
 	})
+	if errors.Is(err, pgx.ErrNoRows) {
+		return nil, connect.NewError(connect.CodeUnauthenticated, errors.New("inactive account"))
+	}
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
@@ -147,7 +196,7 @@ func (s *Service) Advance(ctx context.Context, msg *connect.Request[pb.AdvanceRe
 			return nil, connect.NewError(connect.CodeAborted, errors.New("concurrent advance"))
 		}
 		row.Choices = append(row.Choices, engine.AdvanceAction)
-	} else if err := s.q.SaveProgress(ctx, store.SaveProgressParams{ID: row.ID, Status: row.Status, Snapshot: snapshot(sl)}); err != nil {
+	} else if err := s.saveProgress(ctx, row, sl); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
 	if err := s.closeIfEnded(ctx, &row, sl); err != nil { // Abiding ends the Soul into the Chronicle
@@ -249,7 +298,7 @@ func (s *Service) SetPursuit(ctx context.Context, msg *connect.Request[pb.SetPur
 	}
 	row.Choices = append(row.Choices, action)
 	years := sl.AdvanceWithSpending()
-	if err := s.q.SaveProgress(ctx, store.SaveProgressParams{ID: row.ID, Status: row.Status, Snapshot: snapshot(sl)}); err != nil {
+	if err := s.saveProgress(ctx, row, sl); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
 	if err := s.closeIfEnded(ctx, &row, sl); err != nil {
@@ -317,6 +366,18 @@ func (s *Service) load(ctx context.Context, id string) (store.Life, *engine.Soul
 }
 
 func (s *Service) loadRow(ctx context.Context, id string) (store.Life, error) {
+	row, err := s.ownedRow(ctx, id)
+	if err != nil {
+		return store.Life{}, err
+	}
+	if row.ContentVersion != s.c.Version {
+		return store.Life{}, connect.NewError(connect.CodeFailedPrecondition,
+			errors.New("the Life was created with a different content version and cannot be reproduced"))
+	}
+	return row, nil
+}
+
+func (s *Service) ownedRow(ctx context.Context, id string) (store.Life, error) {
 	lid, err := uuid.Parse(id)
 	if err != nil {
 		return store.Life{}, connect.NewError(connect.CodeInvalidArgument, errors.New("invalid life_id"))
@@ -326,10 +387,6 @@ func (s *Service) loadRow(ctx context.Context, id string) (store.Life, error) {
 		return store.Life{}, connect.NewError(connect.CodeNotFound, errors.New("no such Life"))
 	} else if err != nil {
 		return store.Life{}, connect.NewError(connect.CodeInternal, err)
-	}
-	if row.ContentVersion != s.c.Version {
-		return store.Life{}, connect.NewError(connect.CodeFailedPrecondition,
-			errors.New("the Life was created with a different content version and cannot be reproduced"))
 	}
 	return row, nil
 }
@@ -344,10 +401,17 @@ func (s *Service) replay(row store.Life, choice string) (*engine.Soul, error) {
 	return sl, nil
 }
 
+func (s *Service) saveProgress(ctx context.Context, row store.Life, sl *engine.Soul) error {
+	return s.q.SaveProgress(ctx, store.SaveProgressParams{
+		ID: row.ID, Status: row.Status, Snapshot: snapshot(sl), ActionCount: int32(len(row.Choices)),
+	})
+}
+
 func snapshot(sl *engine.Soul) []byte {
 	l := sl.Life()
 	b, _ := json.Marshal(map[string]any{
-		"stage": sl.Stage(), "lives": sl.Lives(), "lineage": sl.Lineage(), "year": l.Year(), "age": l.Age(), "stats": l.Stats(), "skills": l.Skills(),
+		"stage": sl.Stage(), "life_status": l.Status(), "lives": sl.Lives(), "lineage": sl.Lineage(),
+		"year": l.Year(), "age": l.Age(), "stats": l.Stats(), "skills": l.Skills(),
 	})
 	return b
 }

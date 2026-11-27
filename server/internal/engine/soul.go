@@ -106,11 +106,67 @@ func ReplaySoul(c *content.Bundle, seed uint64, b Birth, log []string) (*Soul, e
 // ReplaySoulBeforeChoice rebuilds the logged state for a proposed choice. An Afterlife spending
 // choice can stop the latest capped Advance at the year the player actually reached.
 func ReplaySoulBeforeChoice(c *content.Bundle, seed uint64, b Birth, log []string, choice string) (*Soul, error) {
+	return replaySoul(c, seed, b, log, choice, 0, nil)
+}
+
+// LifePosition records the visible end of a Life replay, which can be ahead of the last logged choice.
+type LifePosition struct {
+	Year   int
+	Status Status
+}
+
+// ReplaySoulLife rebuilds a selected Life through its saved position, including the effects of prior Lives.
+func ReplaySoulLife(c *content.Bundle, seed uint64, b Birth, log []string, no int, position LifePosition) (*Life, LifeRecord, error) {
+	if no < 1 {
+		return nil, LifeRecord{}, fmt.Errorf("invalid Life number: %d", no)
+	}
+	var life *Life
+	s, err := replaySoul(c, seed, b, log, "", no, &life)
+	if err != nil {
+		return nil, LifeRecord{}, err
+	}
+	if s.lives == no {
+		if s.stage == StageLife && (position.Year > s.life.Year() ||
+			(position.Year == s.life.Year() && position.Status != "" && position.Status != s.life.Status())) {
+			s.Advance()
+		}
+		life = s.life
+	}
+	if life == nil {
+		return nil, LifeRecord{}, fmt.Errorf("no Life numbered %d", no)
+	}
+	records := s.Chronicle()
+	if no <= len(records) {
+		return life, records[no-1], nil
+	}
+	return life, LifeRecord{
+		Identity: life.Identity(), No: no, BirthYear: life.Origin().Year, Territory: life.Origin().Territory,
+		Faith: life.Faith(), Age: life.Age(), Kalpa: s.Kalpa(), Scenarios: life.Scenarios(),
+	}, nil
+}
+
+// LifeSeed gives the seed of a Life by its number in the Soul, including for archived records.
+func LifeSeed(soulSeed uint64, no int) uint64 {
+	if no == 1 {
+		return soulSeed
+	}
+	return mix(soulSeed, no-1, 1)
+}
+
+func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice string, lifeNo int, selected **Life) (*Soul, error) {
 	s, err := StartSoul(c, seed, b)
 	if err != nil {
 		return nil, err
 	}
 	for i, id := range log {
+		if lifeNo > 0 {
+			if s.lives > lifeNo {
+				break
+			}
+			if s.lives == lifeNo {
+				*selected = s.life
+			}
+		}
 		if year, focus, ok := parseFocusAction(id); ok {
 			if err := s.SetFocus(year, focus); err != nil {
 				return nil, fmt.Errorf("replay action #%d: %w", i, err)
@@ -643,7 +699,7 @@ func (s *Soul) reborn() {
 	m.Kalpa, m.WorldSeed = s.kalpa, s.seed
 	m.FamiliarAge = s.familiarAge(s.lives + 1) // the Life about to start
 
-	l, err := StartWith(s.c, mix(s.seed, s.lives, 1), b, m)
+	l, err := StartWith(s.c, LifeSeed(s.seed, s.lives+1), b, m)
 	if err != nil { // the content linter guarantees a valid era and Territories
 		panic(fmt.Sprintf("rebirth option %q: %v", opt.ID, err))
 	}

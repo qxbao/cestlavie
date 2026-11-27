@@ -50,7 +50,7 @@ func TestMain(m *testing.M) {
 }
 
 // startServer builds a fresh "server process" (pool + handler) on the same database.
-func startServer(t *testing.T) (client cestlaviev1connect.LifeServiceClient, setToken func(string), stop func()) {
+func startServer(t testing.TB) (client cestlaviev1connect.LifeServiceClient, setToken func(string), stop func()) {
 	t.Helper()
 	b, err := content.Load(os.DirFS("../../../content"))
 	if err != nil {
@@ -59,7 +59,7 @@ func startServer(t *testing.T) (client cestlaviev1connect.LifeServiceClient, set
 	return startServerWithContent(t, b)
 }
 
-func startServerWithContent(t *testing.T, b *content.Bundle) (client cestlaviev1connect.LifeServiceClient, setToken func(string), stop func()) {
+func startServerWithContent(t testing.TB, b *content.Bundle) (client cestlaviev1connect.LifeServiceClient, setToken func(string), stop func()) {
 	t.Helper()
 	ctx := context.Background()
 	if err := store.Migrate(ctx, dsn); err != nil {
@@ -70,7 +70,11 @@ func startServerWithContent(t *testing.T, b *content.Bundle) (client cestlaviev1
 		t.Fatal(err)
 	}
 	mux := http.NewServeMux()
-	mux.Handle(rpc.NewHandler(store.New(pool), b))
+	accounts, err := rpc.NewAccounts(pool, "https://game.example", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	mux.Handle(rpc.NewHandler(store.New(pool), b, accounts))
 	srv := httptest.NewServer(mux)
 
 	token := ""
@@ -527,5 +531,16 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 	if !sameView(v, after.Msg.Life) || after.Msg.Life.Stage != v.Stage || after.Msg.Life.LivesLived != v.LivesLived ||
 		len(after.Msg.Life.Imprints) != len(v.Imprints) {
 		t.Fatalf("rebuilt Soul differs from before the restart:\n%v\n%v", v, after.Msg.Life)
+	}
+
+	share, err := client.CreateLifeShare(ctx, connect.NewRequest(&pb.CreateLifeShareRequest{LifeId: id, LifeNo: 2}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	setToken("")
+	shared, err := client.GetSharedLife(ctx, connect.NewRequest(&pb.GetSharedLifeRequest{ShareId: share.Msg.ShareId}))
+	if err != nil || shared.Msg.Chronicle.GetNo() != 2 || shared.Msg.Chronicle.GetBirthYear() != v.BirthYear ||
+		!proto.Equal(shared.Msg.Chronicle.GetIdentity(), v.Identity) || shared.Msg.Replay.GetYear() != v.Year {
+		t.Fatalf("share did not reproduce the selected second Life: %v, %v", shared, err)
 	}
 }

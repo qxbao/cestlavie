@@ -8,6 +8,8 @@ import (
 	"testing"
 )
 
+const hasFakeOAuth = false
+
 // The dev review API must not exist in a production build.
 func TestDevAPIAbsentInProduction(t *testing.T) {
 	mux := http.NewServeMux()

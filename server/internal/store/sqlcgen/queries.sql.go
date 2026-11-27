@@ -62,28 +62,75 @@ func (q *Queries) CloseSoul(ctx context.Context, arg CloseSoulParams) error {
 	return err
 }
 
+const consumeOAuthAttempt = `-- name: ConsumeOAuthAttempt :one
+DELETE FROM oauth_attempts
+WHERE state_hash = $1 AND browser_hash = $2 AND provider = $3 AND expires_at > now()
+RETURNING guest_id, verifier
+`
+
+type ConsumeOAuthAttemptParams struct {
+	StateHash   string
+	BrowserHash string
+	Provider    string
+}
+
+type ConsumeOAuthAttemptRow struct {
+	GuestID  uuid.UUID
+	Verifier string
+}
+
+func (q *Queries) ConsumeOAuthAttempt(ctx context.Context, arg ConsumeOAuthAttemptParams) (ConsumeOAuthAttemptRow, error) {
+	row := q.db.QueryRow(ctx, consumeOAuthAttempt, arg.StateHash, arg.BrowserHash, arg.Provider)
+	var i ConsumeOAuthAttemptRow
+	err := row.Scan(&i.GuestID, &i.Verifier)
+	return i, err
+}
+
+const createAccountSession = `-- name: CreateAccountSession :exec
+INSERT INTO account_sessions (token_hash, account_id, csrf, expires_at)
+VALUES ($1, $2, $3, now() + interval '30 days')
+`
+
+type CreateAccountSessionParams struct {
+	TokenHash string
+	AccountID uuid.UUID
+	Csrf      string
+}
+
+func (q *Queries) CreateAccountSession(ctx context.Context, arg CreateAccountSessionParams) error {
+	_, err := q.db.Exec(ctx, createAccountSession, arg.TokenHash, arg.AccountID, arg.Csrf)
+	return err
+}
+
 const createLife = `-- name: CreateLife :one
 INSERT INTO lives (soul_id, seed, birth_year, territory, content_version, first_life_name)
-VALUES ($1, $2, $3, $4, $5, $6) RETURNING id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name
+SELECT souls.id, $1::bigint, $2::integer, $3::text,
+       $4::text, $5::text
+FROM souls
+WHERE souls.id = $6 AND merged_into IS NULL AND (NOT guest_retired OR $7::boolean)
+FOR SHARE
+RETURNING id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name
 `
 
 type CreateLifeParams struct {
-	SoulID         uuid.UUID
 	Seed           int64
 	BirthYear      int32
 	Territory      string
 	ContentVersion string
 	FirstLifeName  string
+	SoulID         uuid.UUID
+	Oauth          bool
 }
 
 func (q *Queries) CreateLife(ctx context.Context, arg CreateLifeParams) (Life, error) {
 	row := q.db.QueryRow(ctx, createLife,
-		arg.SoulID,
 		arg.Seed,
 		arg.BirthYear,
 		arg.Territory,
 		arg.ContentVersion,
 		arg.FirstLifeName,
+		arg.SoulID,
+		arg.Oauth,
 	)
 	var i Life
 	err := row.Scan(
@@ -105,14 +152,122 @@ func (q *Queries) CreateLife(ctx context.Context, arg CreateLifeParams) (Life, e
 	return i, err
 }
 
-const createSoul = `-- name: CreateSoul :one
-INSERT INTO souls (token_hash) VALUES ($1) RETURNING id, token_hash, created_at
+const createLifeShare = `-- name: CreateLifeShare :exec
+INSERT INTO life_shares
+(key_hash, life_id, life_no, action_count, seed, birth_year, territory, first_life_name, content_version, chronicle, life_status)
+VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
 `
 
-func (q *Queries) CreateSoul(ctx context.Context, tokenHash string) (Soul, error) {
-	row := q.db.QueryRow(ctx, createSoul, tokenHash)
-	var i Soul
-	err := row.Scan(&i.ID, &i.TokenHash, &i.CreatedAt)
+type CreateLifeShareParams struct {
+	KeyHash        string
+	LifeID         uuid.UUID
+	LifeNo         int32
+	ActionCount    int32
+	Seed           int64
+	BirthYear      int32
+	Territory      string
+	FirstLifeName  string
+	ContentVersion string
+	Chronicle      json.RawMessage
+	LifeStatus     string
+}
+
+func (q *Queries) CreateLifeShare(ctx context.Context, arg CreateLifeShareParams) error {
+	_, err := q.db.Exec(ctx, createLifeShare,
+		arg.KeyHash,
+		arg.LifeID,
+		arg.LifeNo,
+		arg.ActionCount,
+		arg.Seed,
+		arg.BirthYear,
+		arg.Territory,
+		arg.FirstLifeName,
+		arg.ContentVersion,
+		arg.Chronicle,
+		arg.LifeStatus,
+	)
+	return err
+}
+
+const createOAuthAttempt = `-- name: CreateOAuthAttempt :exec
+INSERT INTO oauth_attempts (state_hash, browser_hash, provider, guest_id, verifier, expires_at)
+VALUES ($1, $2, $3, $4, $5, now() + interval '10 minutes')
+`
+
+type CreateOAuthAttemptParams struct {
+	StateHash   string
+	BrowserHash string
+	Provider    string
+	GuestID     uuid.UUID
+	Verifier    string
+}
+
+func (q *Queries) CreateOAuthAttempt(ctx context.Context, arg CreateOAuthAttemptParams) error {
+	_, err := q.db.Exec(ctx, createOAuthAttempt,
+		arg.StateHash,
+		arg.BrowserHash,
+		arg.Provider,
+		arg.GuestID,
+		arg.Verifier,
+	)
+	return err
+}
+
+const createOAuthIdentity = `-- name: CreateOAuthIdentity :exec
+INSERT INTO oauth_identities (provider, subject, account_id) VALUES ($1, $2, $3)
+`
+
+type CreateOAuthIdentityParams struct {
+	Provider  string
+	Subject   string
+	AccountID uuid.UUID
+}
+
+func (q *Queries) CreateOAuthIdentity(ctx context.Context, arg CreateOAuthIdentityParams) error {
+	_, err := q.db.Exec(ctx, createOAuthIdentity, arg.Provider, arg.Subject, arg.AccountID)
+	return err
+}
+
+const deleteAccountSession = `-- name: DeleteAccountSession :exec
+DELETE FROM account_sessions WHERE token_hash = $1
+`
+
+func (q *Queries) DeleteAccountSession(ctx context.Context, tokenHash string) error {
+	_, err := q.db.Exec(ctx, deleteAccountSession, tokenHash)
+	return err
+}
+
+const deleteExpiredAccountSessions = `-- name: DeleteExpiredAccountSessions :exec
+DELETE FROM account_sessions WHERE expires_at <= now()
+`
+
+func (q *Queries) DeleteExpiredAccountSessions(ctx context.Context) error {
+	_, err := q.db.Exec(ctx, deleteExpiredAccountSessions)
+	return err
+}
+
+const deleteExpiredOAuthAttempts = `-- name: DeleteExpiredOAuthAttempts :exec
+DELETE FROM oauth_attempts WHERE expires_at <= now()
+`
+
+func (q *Queries) DeleteExpiredOAuthAttempts(ctx context.Context) error {
+	_, err := q.db.Exec(ctx, deleteExpiredOAuthAttempts)
+	return err
+}
+
+const getAccountSession = `-- name: GetAccountSession :one
+SELECT account_id, csrf FROM account_sessions WHERE token_hash = $1 AND expires_at > now()
+`
+
+type GetAccountSessionRow struct {
+	AccountID uuid.UUID
+	Csrf      string
+}
+
+func (q *Queries) GetAccountSession(ctx context.Context, tokenHash string) (GetAccountSessionRow, error) {
+	row := q.db.QueryRow(ctx, getAccountSession, tokenHash)
+	var i GetAccountSessionRow
+	err := row.Scan(&i.AccountID, &i.Csrf)
 	return i, err
 }
 
@@ -147,27 +302,106 @@ func (q *Queries) GetLife(ctx context.Context, arg GetLifeParams) (Life, error) 
 	return i, err
 }
 
+const getLifeShare = `-- name: GetLifeShare :one
+SELECT key_hash, life_id, life_no, action_count, seed, birth_year, territory, first_life_name, content_version, chronicle, life_status FROM life_shares WHERE key_hash = $1
+`
+
+func (q *Queries) GetLifeShare(ctx context.Context, keyHash string) (LifeShare, error) {
+	row := q.db.QueryRow(ctx, getLifeShare, keyHash)
+	var i LifeShare
+	err := row.Scan(
+		&i.KeyHash,
+		&i.LifeID,
+		&i.LifeNo,
+		&i.ActionCount,
+		&i.Seed,
+		&i.BirthYear,
+		&i.Territory,
+		&i.FirstLifeName,
+		&i.ContentVersion,
+		&i.Chronicle,
+		&i.LifeStatus,
+	)
+	return i, err
+}
+
+const getOAuthAccount = `-- name: GetOAuthAccount :one
+SELECT account_id FROM oauth_identities WHERE provider = $1 AND subject = $2
+`
+
+type GetOAuthAccountParams struct {
+	Provider string
+	Subject  string
+}
+
+func (q *Queries) GetOAuthAccount(ctx context.Context, arg GetOAuthAccountParams) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, getOAuthAccount, arg.Provider, arg.Subject)
+	var account_id uuid.UUID
+	err := row.Scan(&account_id)
+	return account_id, err
+}
+
 const getOrCreateSoul = `-- name: GetOrCreateSoul :one
 INSERT INTO souls (token_hash) VALUES ($1)
-ON CONFLICT (token_hash) DO UPDATE SET token_hash = EXCLUDED.token_hash RETURNING id, token_hash, created_at
+ON CONFLICT (token_hash) DO UPDATE SET token_hash = EXCLUDED.token_hash
+WHERE NOT souls.guest_retired
+RETURNING id, token_hash, created_at, guest_retired, merged_into
 `
 
 // A guest account is its device token: the same token reaches the same account.
 func (q *Queries) GetOrCreateSoul(ctx context.Context, tokenHash string) (Soul, error) {
 	row := q.db.QueryRow(ctx, getOrCreateSoul, tokenHash)
 	var i Soul
-	err := row.Scan(&i.ID, &i.TokenHash, &i.CreatedAt)
+	err := row.Scan(
+		&i.ID,
+		&i.TokenHash,
+		&i.CreatedAt,
+		&i.GuestRetired,
+		&i.MergedInto,
+	)
+	return i, err
+}
+
+const getSharedSoul = `-- name: GetSharedSoul :one
+SELECT lives.id, lives.soul_id, lives.seed, lives.birth_year, lives.content_version, lives.choices, lives.status, lives.snapshot, lives.created_at, lives.updated_at, lives.territory, lives.chronicle, lives.closed_at, lives.first_life_name FROM life_shares JOIN lives ON lives.id = life_shares.life_id WHERE key_hash = $1
+`
+
+func (q *Queries) GetSharedSoul(ctx context.Context, keyHash string) (Life, error) {
+	row := q.db.QueryRow(ctx, getSharedSoul, keyHash)
+	var i Life
+	err := row.Scan(
+		&i.ID,
+		&i.SoulID,
+		&i.Seed,
+		&i.BirthYear,
+		&i.ContentVersion,
+		&i.Choices,
+		&i.Status,
+		&i.Snapshot,
+		&i.CreatedAt,
+		&i.UpdatedAt,
+		&i.Territory,
+		&i.Chronicle,
+		&i.ClosedAt,
+		&i.FirstLifeName,
+	)
 	return i, err
 }
 
 const getSoulByTokenHash = `-- name: GetSoulByTokenHash :one
-SELECT id, token_hash, created_at FROM souls WHERE token_hash = $1
+SELECT id, token_hash, created_at, guest_retired, merged_into FROM souls WHERE token_hash = $1 AND NOT guest_retired
 `
 
 func (q *Queries) GetSoulByTokenHash(ctx context.Context, tokenHash string) (Soul, error) {
 	row := q.db.QueryRow(ctx, getSoulByTokenHash, tokenHash)
 	var i Soul
-	err := row.Scan(&i.ID, &i.TokenHash, &i.CreatedAt)
+	err := row.Scan(
+		&i.ID,
+		&i.TokenHash,
+		&i.CreatedAt,
+		&i.GuestRetired,
+		&i.MergedInto,
+	)
 	return i, err
 }
 
@@ -210,17 +444,73 @@ func (q *Queries) ListSouls(ctx context.Context, soulID uuid.UUID) ([]Life, erro
 	return items, nil
 }
 
+const lockGuest = `-- name: LockGuest :one
+SELECT id FROM souls WHERE id = $1 AND NOT guest_retired FOR UPDATE
+`
+
+func (q *Queries) LockGuest(ctx context.Context, id uuid.UUID) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, lockGuest, id)
+	var id_2 uuid.UUID
+	err := row.Scan(&id_2)
+	return id_2, err
+}
+
+const lockOAuthIdentity = `-- name: LockOAuthIdentity :exec
+SELECT pg_advisory_xact_lock(hashtextextended($1::text, 0))
+`
+
+func (q *Queries) LockOAuthIdentity(ctx context.Context, identityKey string) error {
+	_, err := q.db.Exec(ctx, lockOAuthIdentity, identityKey)
+	return err
+}
+
+const retireGuest = `-- name: RetireGuest :exec
+UPDATE souls SET guest_retired = true, merged_into = NULLIF($1::uuid, id)
+WHERE id = $2
+`
+
+type RetireGuestParams struct {
+	OwnerID uuid.UUID
+	GuestID uuid.UUID
+}
+
+func (q *Queries) RetireGuest(ctx context.Context, arg RetireGuestParams) error {
+	_, err := q.db.Exec(ctx, retireGuest, arg.OwnerID, arg.GuestID)
+	return err
+}
+
 const saveProgress = `-- name: SaveProgress :exec
-UPDATE lives SET status = $2, snapshot = $3, updated_at = now() WHERE id = $1
+UPDATE lives SET snapshot = $3, updated_at = now()
+WHERE id = $1 AND status = $2 AND cardinality(choices) = $4::int
 `
 
 type SaveProgressParams struct {
-	ID       uuid.UUID
-	Status   string
-	Snapshot json.RawMessage
+	ID          uuid.UUID
+	Status      string
+	Snapshot    json.RawMessage
+	ActionCount int32
 }
 
 func (q *Queries) SaveProgress(ctx context.Context, arg SaveProgressParams) error {
-	_, err := q.db.Exec(ctx, saveProgress, arg.ID, arg.Status, arg.Snapshot)
+	_, err := q.db.Exec(ctx, saveProgress,
+		arg.ID,
+		arg.Status,
+		arg.Snapshot,
+		arg.ActionCount,
+	)
+	return err
+}
+
+const transferSouls = `-- name: TransferSouls :exec
+UPDATE lives SET soul_id = $1 WHERE soul_id = $2
+`
+
+type TransferSoulsParams struct {
+	OwnerID uuid.UUID
+	GuestID uuid.UUID
+}
+
+func (q *Queries) TransferSouls(ctx context.Context, arg TransferSoulsParams) error {
+	_, err := q.db.Exec(ctx, transferSouls, arg.OwnerID, arg.GuestID)
 	return err
 }

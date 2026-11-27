@@ -1,8 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
-import type { Api } from "./api";
+import type { ReactNode } from "react";
+import type { Api, GameApi } from "./api";
 import type { ChronicleLife, ChronicleSoul, Legacy } from "./gen/cestlavie/v1/life_pb";
 import { LifeIdentity } from "./Identity";
 import { label, vi } from "./i18n";
+import { ShareLifeButton } from "./ShareLifeButton";
 
 function LegacyBars({ legacy }: { legacy: Legacy }) {
   const axes: [keyof typeof vi.legacy, number][] = [
@@ -27,7 +29,7 @@ function LegacyBars({ legacy }: { legacy: Legacy }) {
   );
 }
 
-function LifeCard({ life }: { life: ChronicleLife }) {
+export function ChronicleLifeCard({ life, action }: { life: ChronicleLife; action?: ReactNode }) {
   const row = (name: string, value: string) =>
     value ? (
       <div className="flex flex-wrap gap-x-2 text-sm">
@@ -50,11 +52,12 @@ function LifeCard({ life }: { life: ChronicleLife }) {
         {row(vi.chronicle.worldLine, life.scenarios.length > 0 ? life.scenarios.join(", ") : vi.chronicle.noScenarios)}
       </dl>
       {life.legacy && <LegacyBars legacy={life.legacy} />}
+      {action}
     </li>
   );
 }
 
-function SoulEntry({ soul, no }: { soul: ChronicleSoul; no: number }) {
+function SoulEntry({ soul, no, features }: { soul: ChronicleSoul; no: number; features?: GameApi }) {
   return (
     <li className="space-y-2">
       <h3 className="font-semibold">
@@ -70,7 +73,9 @@ function SoulEntry({ soul, no }: { soul: ChronicleSoul; no: number }) {
       </h3>
       <ol className="space-y-2" aria-label={`${vi.chronicle.title} ${no}`}>
         {soul.lives.map((l) => (
-          <LifeCard key={l.no} life={l} />
+          <ChronicleLifeCard key={l.no} life={l} action={features && (
+            <ShareLifeButton api={features} lifeId={soul.lifeId} lifeNo={l.no} />
+          )} />
         ))}
       </ol>
     </li>
@@ -78,7 +83,7 @@ function SoulEntry({ soul, no }: { soul: ChronicleSoul; no: number }) {
 }
 
 /** The Chronicle: every Soul of the account that Dissolved or Abided, with each of its Lives. */
-export function Chronicle({ api, onBack }: { api: Api; onBack: () => void }) {
+export function Chronicle({ api, onBack, features }: { api: Api; onBack: () => void; features?: GameApi }) {
   const { data, isPending, error } = useQuery({ queryKey: ["chronicle"], queryFn: () => api.getChronicle({}), retry: false });
   // A Soul keeps the number it has in the account's list (creation order), open or closed.
   const souls = useQuery({ queryKey: ["souls"], queryFn: () => api.listSouls({}), retry: false });
@@ -96,7 +101,7 @@ export function Chronicle({ api, onBack }: { api: Api; onBack: () => void }) {
       {data && data.souls.length === 0 && <p className="text-stone-400">{vi.chronicle.empty}</p>}
       <ul className="space-y-6">
         {(data?.souls ?? []).map((s, i) => (
-          <SoulEntry key={s.lifeId} soul={s} no={numbers.get(s.lifeId) ?? i + 1} />
+          <SoulEntry key={s.lifeId} soul={s} no={numbers.get(s.lifeId) ?? i + 1} features={features} />
         ))}
       </ul>
     </main>
