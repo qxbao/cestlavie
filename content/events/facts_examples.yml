@@ -4,7 +4,7 @@
 - id: facts_example_split
   status: draft
   title: "Nhà chia đôi"
-  text: "Cha mẹ ngồi xuống nói với bạn rất nghiêm túc: họ sẽ không sống chung nữa. Bạn phải chọn ở với ai."
+  text: "Cha mẹ ngồi xuống nói chuyện thẳng thắn: hai người sẽ không sống chung nữa. Bạn phải chọn ở với ai."
   when: 'age == 15 && year == 1990 && territory == "uk" && !facts.parents_divorced && alive.mother > 0 && alive.father > 0'
   scene: [hearth]
   weight: 10000
@@ -22,7 +22,7 @@
       label: "Ở với cha"
       outcomes:
         - weight: 1
-          text: "Bạn ở lại ngôi nhà cũ cùng cha. Mẹ dọn đi và hứa sẽ thường xuyên về thăm."
+          text: "Bạn ở lại ngôi nhà cũ cùng cha. Mẹ dọn đi, hứa sẽ thường xuyên về thăm."
           effects: { happiness: -3 }
           facts: { set: [parents_divorced], set_values: { lives_with: father } }
           plan: { event: facts_example_next, in_years: 2 }

@@ -27,7 +27,7 @@
   weight: 5
   choices:
     - id: comply
-      label: Trình đủ giấy tờ và nộp lệ phí
+      label: Trình đủ giấy tờ, nộp lệ phí
       outcomes:
         - weight: 3
           text: Mọi thứ đúng quy định. Bạn nộp lệ phí rồi tiễn đoàn ra cửa.
@@ -45,7 +45,7 @@
           deeds: [bribery]
         - weight: 1
           bad: true
-          text: Người kiểm tra từ chối và ghi lại việc bạn đưa tiền.
+          text: Người kiểm tra gạt tay từ chối, ghi thẳng vào biên bản chuyện bạn đưa tiền.
           effects: { money: -0.05, heat: 6 }
           deeds: [bribery]
           odds:
@@ -63,7 +63,7 @@
       label: Tặng khách một món nhỏ để cảm ơn
       outcomes:
         - weight: 1
-          text: Người khách cười toe. Từ đó, bạn có thêm mấy mối quen đều đặn.
+          text: Người khách cười tươi. Từ đó, bạn có thêm mấy mối quen đều đặn.
           effects: { money: 0.03, relations: 2, happiness: 1 }
     - id: ignore
       label: Cứ làm như mọi ngày
@@ -113,7 +113,7 @@
           effects: { money: 0.05 }
           skills: { commerce: 1 }
           odds:
-            - { when: "skills.commerce >= 15", mult: 1.4, why: bạn tính được lúc nào nên lấy nhiều lúc nào nên lấy ít }
+            - { when: "skills.commerce >= 15", mult: 1.4, why: "bạn tính được lúc nào nên ôm hàng, lúc nào nên giữ chừng" }
         - weight: 2
           bad: true
           text: Hàng bán chậm, đến hạn bạn phải vay chỗ khác để trả.
@@ -157,7 +157,7 @@
 - id: business_big_order
   status: draft
   title: Một đơn hàng lớn
-  text: Một người mua lớn hỏi xem bạn có nhận trọn một đơn hàng trong ba tháng hay không.
+  text: Một mối buôn lớn hỏi bạn có dám nhận trọn một đơn hàng trong ba tháng không.
   when: 'len(businesses) > 0 && age >= 18 && skills.commerce >= 8'
   scene: [ledger, desk]
   weight: 4
@@ -166,12 +166,12 @@
       label: Nhận đơn, làm cả đêm
       outcomes:
         - weight: 3
-          text: Bạn giao đúng hẹn. Người mua trả đủ và hẹn đơn sau.
+          text: Bạn giao đúng hẹn. Khách trả đủ tiền, hẹn tiếp đơn sau.
           effects: { money: 0.08, health: -1, renown: 1 }
           skills: { commerce: 2 }
         - weight: 1
           bad: true
-          text: Bạn giao chậm và phải chịu phạt theo hợp đồng.
+          text: Hàng giao chậm hẹn, bạn phải chịu phạt theo giao kèo.
           effects: { money: -0.04, health: -2, happiness: -2 }
     - id: pass
       label: Từ chối, vì sợ không kịp
@@ -182,7 +182,7 @@
 - id: business_flood_loss
   status: draft
   title: Nước vào kho hàng
-  text: Mưa lớn kéo dài, nước tràn vào kho và làm ướt cả một lô hàng.
+  text: Mưa lớn kéo dài, nước tràn vào kho làm ướt sũng cả một lô hàng.
   when: 'len(businesses) > 0 && age >= 18'
   scene: [village]
   weight: 3
@@ -204,7 +204,7 @@
       label: Thu xếp nghỉ ngơi cùng nhà
       outcomes:
         - weight: 1
-          text: Bạn gác việc một buổi để ăn cơm cùng cả nhà. Ai cũng thấy nhẹ lòng.
+          text: Bạn gác việc một buổi để ăn cơm cùng cả nhà. Cả nhà đều vui.
           effects: { relations: 2, happiness: 2, health: 1 }
     - id: work_on
       label: Hứa sẽ nghỉ khi cơ nghiệp vững hơn

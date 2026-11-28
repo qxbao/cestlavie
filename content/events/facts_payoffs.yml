@@ -5,7 +5,7 @@
   status: draft
   sensitive: true
   title: "Dòng ghi cũ trong hồ sơ"
-  text: "Bạn nộp đơn xin thị thực cho một chuyến đi bình thường. Nhân viên lật vài trang, dừng lại ở một dòng và bảo rằng hồ sơ của bạn có ghi một lần bị trục xuất, nên đơn bị cấm nhập cảnh theo quy định."
+  text: "Bạn nộp đơn xin thị thực cho một chuyến đi bình thường. Nhân viên lật vài trang, dừng lại ở một dòng và bảo hồ sơ từng ghi một lần bị trục xuất, nên đơn bị từ chối theo quy định cấm nhập cảnh."
   when: 'facts.deported && age >= 22 && age <= 70 && !facts.migrated'
   scene: [desk, envelope]
   weight: 2
@@ -113,7 +113,7 @@
       label: "Kể cho bạn nghe, không giấu"
       outcomes:
         - weight: 1
-          text: "Bạn kể suốt buổi tối. Nói ra được rồi, bạn thấy lòng nhẹ đi, như đặt xuống một cái bao đã mang quá lâu."
+          text: "Trút ra được hết, lòng bạn nhẹ bẫng như vừa đặt xuống gánh nặng mang quá lâu."
           effects: { happiness: 3, relations: 2 }
     - id: change_subject
       label: "Đánh trống lảng sang chuyện khác"
@@ -265,7 +265,7 @@
       label: "Khuyến khích em thử, kể mặt tốt nhiều hơn"
       outcomes:
         - weight: 1
-          text: "Bạn nói về nơi ở mới và những cơ hội. Đứa em sáng mắt lên, và bạn hơi áy náy vì đã bỏ bớt phần khó."
+          text: "Bạn nói về nơi ở mới và những cơ hội. Đứa em sáng mắt lên, nhưng lòng bạn hơi gợn vì đã lờ đi phần khó khăn."
           effects: { relations: 2, happiness: 1 }
     - id: discourage
       label: "Khuyên em ở lại, đừng đi"
@@ -305,7 +305,7 @@
       label: "Rút hồ sơ, tính chuyện ở lại"
       outcomes:
         - weight: 1
-          text: "Bạn rút hồ sơ và thấy nhẹ người. Bạn dồn sức vào cuộc sống ở nơi mình đang đứng."
+          text: "Bạn rút hồ sơ, lòng nhẹ hẳn. Bạn dồn sức vào cuộc sống ở nơi mình đang đứng."
           effects: { happiness: 2 }
           facts: { clear: [abroad_route] }
 

@@ -208,7 +208,7 @@ roles:
             sensitive: true
             scene: [night, fire]
             title: Người môi giới
-            text: Một con quỷ lâu năm giao cho bạn việc đứng ngã ba đường, nơi người sống hay dừng chân khi đã hết cách. Gã dặn rằng khế ước tốt là khế ước người ta tự nguyện ký, và bạn có thể chọn cách mở lời.
+            text: Một con quỷ lâu năm giao cho bạn việc đứng ngã ba đường, nơi người sống hay dừng chân khi đã hết cách. Gã dặn rằng khế ước tốt là khế ước người ta tự nguyện ký, còn mở lời thế nào là tùy bạn.
             choices:
               - { id: "fair_terms", label: "Nói rõ cái giá ngay từ đầu", text: "Gã nhún vai, bảo cách ấy tốn công và ít lời, nhưng không ai trách được bạn lừa gạt.", effects: { spirit: 1, power: 1 }, next: "crossroads" }
               - { id: "fine_print", label: "Giấu giá vào dòng chữ nhỏ", text: "Gã bật cười hài lòng. Cách này nhanh và lời, và sổ nợ của bạn cũng dày thêm.", effects: { power: 2, sin: 1 }, next: "crossroads" }
@@ -227,7 +227,7 @@ roles:
             title: Đến kỳ đòi nợ
             text: Con quỷ lâu năm hỏi bạn đã làm xong việc chưa. Gã chìa tay ra đòi phần của mình, và bạn thấy trên bàn gã nằm sẵn cây bút lông đen.
             choices:
-              - { id: "pay_share", label: "Đưa đủ phần cho gã", text: "Gã đếm phần của mình, gật đầu, rồi ghi tên bạn vào cuốn sổ riêng của gã. Bạn vừa có thêm một chỗ dựa, và một kẻ biết rõ bạn.", effects: { power: 2, sin: 1 } }
+              - { id: "pay_share", label: "Đưa đủ phần cho gã", text: "Gã đếm phần của mình, gật đầu, rồi ghi tên bạn vào cuốn sổ riêng của gã. Bạn vừa có thêm một chỗ dựa, vừa có thêm một kẻ nắm thóp mình.", effects: { power: 2, sin: 1 } }
               - { id: "short_share", label: "Chỉ đưa một nửa, nói rằng chưa kiếm đủ", text: "Gã nheo mắt nhìn bạn rất lâu. Rồi gã cười, bảo bạn học nhanh, và cũng nên nhớ ai cũng học nhanh như vậy.", effects: { power: 1, spirit: -1 } }
       - id: fief_and_fire
         name: Lãnh địa dưới vực
@@ -240,7 +240,7 @@ roles:
             title: Quân dịch của lãnh địa
             text: Mùa này hoàng tử đòi mỗi công tước góp thêm quân. Tiểu quỷ trong lãnh địa của bạn đã kiệt sức vì khuân đá và canh gác, nhưng hạn nộp thì chẳng chờ ai.
             choices:
-              - { id: "squeeze", label: "Dồn thêm quân dịch cho đủ số", text: "Hạn được giữ trọn. Đám tiểu quỷ cúi đầu nhận lệnh, không ai nói gì, và cái im lặng ấy nặng hơn tiếng phản đối.", effects: { power: 2, spirit: -1 }, next: "border_dispute" }
+              - { id: "squeeze", label: "Dồn thêm quân dịch cho đủ số", text: "Hạn được giữ trọn. Đám tiểu quỷ cúi đầu nhận lệnh không một lời; sự im lặng ấy còn nặng hơn tiếng phản đối.", effects: { power: 2, spirit: -1 }, next: "border_dispute" }
               - { id: "bargain_levy", label: "Xin hoãn và hứa nộp bù vào kỳ sau", text: "Hoàng tử nhận lời nhưng ghi một vết đen bên tên bạn. Đám tiểu quỷ lặng lẽ biết ơn bạn.", effects: { grace: 1, power: 1 }, next: "border_dispute" }
           - id: border_dispute
             status: draft
@@ -262,7 +262,7 @@ roles:
             title: Cái tên cũ
             text: Một hoàng tử lớn tuổi hơn kể cho bạn nghe, giữa đêm, về cái tên ông từng mang trước khi sa xuống. Ông hỏi bạn có còn nhớ tên mình thuở chưa bị ghi vào sổ không.
             choices:
-              - { id: "recall", label: "Nói ra cái tên cũ của mình", text: "Cái tên rơi xuống giữa hai người như hòn đá xuống giếng sâu. Ông gật đầu, và lâu lắm không ai nói thêm lời nào.", effects: { grace: 1, spirit: 1 }, next: "chapel" }
+              - { id: "recall", label: "Nói ra cái tên cũ của mình", text: "Cái tên rơi xuống giữa hai người như hòn đá chạm đáy giếng sâu. Ông gật đầu, rồi hồi lâu chẳng ai nói thêm lời nào.", effects: { grace: 1, spirit: 1 }, next: "chapel" }
               - { id: "bury_name", label: "Đáp rằng bạn chẳng còn nhớ", text: "Ông nhìn bạn như thể hiểu đây là lời nói dối cần thiết, rồi đổi sang chuyện khác.", effects: { power: 1, sin: 1 }, next: "chapel" }
           - id: chapel
             status: draft
@@ -402,7 +402,7 @@ roles:
         figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đứng chôn chân ở ngã ba đường lúc nửa đêm, trong túi chỉ còn vài đồng và một lá thư chưa gửi."
         refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
         choices:
-          - { id: "offer", label: "Thì thầm một lời hứa đổi lấy điều họ cần", text: "Người ấy ngẩng đầu lên như vừa nghe tiếng ai gọi. Gió thổi mạnh, và lá thư trong tay họ rung lên.", effects: { power: 2, sin: 1 } }
+          - { id: "offer", label: "Thì thầm một lời hứa đổi lấy điều họ cần", text: "Người ấy ngẩng đầu lên như vừa nghe tiếng ai gọi. Gió thổi mạnh làm lá thư trong tay họ rung lên.", effects: { power: 2, sin: 1 } }
           - { id: "silent", label: "Đứng im, để họ tự chọn lối", text: "Người ấy đứng thêm lát nữa rồi rẽ sang con đường quen. Bạn không rõ mình vừa mất hay vừa giữ được gì.", effects: { spirit: 1 } }
           - { id: "nudge_home", label: "Thổi nhẹ để họ quay về hướng nhà", text: "Người ấy rùng mình, kéo áo che ngực rồi đi ngược về hướng ánh đèn xa. Bạn nhìn theo, lòng bối rối.", effects: { grace: 1, sin: -1 } }
       - id: last_chapel
@@ -415,7 +415,7 @@ roles:
         figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, quỳ lặng trước ngọn nến sắp tàn trong nhà nguyện cũ, môi mấp máy cầu cho bạn."
         refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
         choices:
-          - { id: "kneel", label: "Quỳ xuống phía sau, im lặng", text: "Bạn chẳng đọc nổi một lời, nhưng đầu gối bạn chạm đá lạnh, và ngọn nến chao đi rồi sáng lại.", effects: { grace: 2, sin: -1 } }
+          - { id: "kneel", label: "Quỳ xuống phía sau, im lặng", text: "Bạn chẳng đọc nổi một lời, chỉ thấy đầu gối chạm đá lạnh; ngọn nến chao đi rồi sáng bừng lại.", effects: { grace: 2, sin: -1 } }
           - { id: "snuff", label: "Thổi tắt ngọn nến", text: "Người ấy thở ra rồi thắp lại, tay run. Bạn đứng trong bóng tối nhìn bàn tay ấy, và chẳng hả hê như đã tưởng.", effects: { power: 1, spirit: -1, sin: 1 } }
           - { id: "leave_chapel", label: "Quay đi trước khi nến tàn", text: "Bạn bước ra cửa hông, nhưng tiếng cầu nguyện vẫn bám theo một quãng dài.", effects: { spirit: 1 } }
       - id: hell_hierarchy_gambler_table
@@ -441,14 +441,14 @@ roles:
         figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trước đám đông, {name}, {age} tuổi, đứng trên bục cao, giọng sang sảng khen mình giữ đạo đức hơn thiên hạ, mắt liếc sang kẻ khác."
         refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
         choices:
-          - { id: "flatter", label: "Thì thầm rằng ông là người duy nhất xứng đáng", text: "Người ấy ưỡn ngực lên, giọng càng vang. Đám đông vỗ tay, nhưng vài người cúi mặt đi chỗ khác.", effects: { power: 2, sin: 1 } }
+          - { id: "flatter", label: "Thì thầm rằng chỉ có họ mới xứng đáng", text: "Người ấy ưỡn ngực lên, giọng càng vang. Đám đông vỗ tay, nhưng vài người cúi mặt đi chỗ khác.", effects: { power: 2, sin: 1 } }
           - { id: "trip", label: "Làm bậc thang bục cao lung lay một thoáng", text: "Người ấy loạng choạng, bám vào thành bục rồi cười gượng. Giọng nói dịu xuống hẳn.", effects: { grace: 1, spirit: 1 } }
       - id: hell_hierarchy_accomplice_confession
         status: draft
         sensitive: true
         scene: [night, altar]
         title: Lời xưng tội trong căn phòng nhỏ
-        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong căn phòng nhỏ có song cửa gỗ, một người ngồi cúi đầu, chuẩn bị kể ra một chuyện mà đã giấu rất nhiều năm."
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong căn phòng nhỏ có song cửa gỗ, một người ngồi cúi đầu, chuẩn bị kể ra một chuyện đã giấu suốt nhiều năm."
         figure_roles: [accomplice, friend]
         figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong căn phòng nhỏ có song cửa gỗ, {name}, {age} tuổi, ngồi cúi đầu, chuẩn bị kể ra việc hai người đã cùng làm, mà người ấy giấu bấy lâu."
         refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
@@ -466,5 +466,5 @@ roles:
         figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Quanh chiếc bàn lớn, {name}, {age} tuổi, ngồi đối diện những người còn lại, tay đặt trên giấy tờ chia gia sản, mắt không rời phần của người khác."
         refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
         choices:
-          - { id: "stoke", label: "Thì thầm vào tai từng người rằng họ bị thiệt", text: "Giọng nói nhỏ dần thành tiếng quát, rồi cả bàn đứng dậy. Bạn thấy mình có quyền, và mệt.", effects: { power: 2, sin: 1, spirit: -1 } }
+          - { id: "stoke", label: "Thì thầm vào tai từng người rằng họ bị thiệt", text: "Giọng nói nhỏ dần thành tiếng quát, rồi cả bàn đứng bật dậy. Bạn thấy uy quyền trong tay mình, kèm theo cơn mệt mỏi.", effects: { power: 2, sin: 1, spirit: -1 } }
           - { id: "calm", label: "Làm ngọn đèn trên bàn chập chờn để họ chùng lại", text: "Cả bàn ngừng nói, nhìn ngọn đèn rồi nhìn nhau. Một người khẽ bảo thôi mai bàn tiếp.", effects: { grace: 1, sin: -1 } }
