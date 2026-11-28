@@ -313,7 +313,7 @@
   status: draft
   title: "Căn nhà của mẹ"
   text: "Từ ngày cha mẹ không sống chung, bạn lớn lên trong căn nhà của mẹ. Giờ bạn đã trưởng thành, mẹ ngồi nhìn bạn rất lâu rồi hỏi bạn có định dọn ra riêng không."
-  when: 'facts.lives_with == "mother" && age >= 20 && age <= 35'
+  when: 'facts.lives_with == "mother" && alive.mother > 0 && age >= 20 && age <= 35'
   scene: [hearth]
   weight: 3
   once: true
@@ -341,7 +341,7 @@
   status: draft
   title: "Căn nhà của cha"
   text: "Từ ngày cha mẹ không sống chung, bạn ở lại với cha. Hôm nay cha lặng lẽ kể cho bạn nghe những năm tháng một mình nuôi bạn, điều mà trước giờ ông chưa từng nhắc."
-  when: 'facts.lives_with == "father" && age >= 20 && age <= 40'
+  when: 'facts.lives_with == "father" && alive.father > 0 && age >= 20 && age <= 40'
   scene: [hearth, night]
   weight: 3
   once: true

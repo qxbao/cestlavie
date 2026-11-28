@@ -105,6 +105,25 @@ type Env struct {
 	FactAge     map[string]int `expr:"fact_age"`
 	// Bond is the attachment (0–100) of the living partner or spouse, 0 without one (the love and family arc).
 	Bond int `expr:"bond"`
+	// Abroad is true while the Life lives outside its Territory of birth.
+	Abroad bool `expr:"abroad"`
+	// InSchool, InService (military service), InPrison and InCare (a care home) say what the Life is doing this
+	// year; the last two have no cards yet and stay false.
+	InSchool  bool `expr:"in_school"`
+	InService bool `expr:"in_service"`
+	InPrison  bool `expr:"in_prison"`
+	InCare    bool `expr:"in_care"`
+	// Home is the household context: who lives with the Life this year (ADR 0013).
+	Home Home `expr:"home"`
+}
+
+// Home is the derived view of who lives with the Life, read in `when` as home.with, home.parents,
+// home.partner and home.children_here.
+type Home struct {
+	With         []string `expr:"with"`          // roles of the living Figures under the same roof, one entry per Figure
+	Parents      int      `expr:"parents"`       // living parents under the same roof
+	Partner      string   `expr:"partner"`       // "none", "dating", "spouse" or "apart" (a partner or spouse living elsewhere)
+	ChildrenHere int      `expr:"children_here"` // living children under the same roof
 }
 
 // MoveToOrigin is the `move_to` value that sends a Life back to its Territory of birth (a return or a deportation).

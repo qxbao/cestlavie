@@ -732,7 +732,7 @@
   status: draft
   title: "Gia đình đã chọn"
   text: "Cha mẹ gọi bạn ngồi xuống và nói rằng họ đã tìm được người phù hợp, nhà tử tế, chuyện hai bên đã bàn gần xong. Họ chỉ còn chờ bạn gật đầu."
-  when: "age >= 16 && age <= 32 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && !facts.refused_match && !facts.matchmade && ((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) && territory in [\"india\", \"russia\"]"
+  when: "age >= 16 && age <= 32 && (alive.mother > 0 || alive.father > 0) && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && !facts.refused_match && !facts.matchmade && ((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) && territory in [\"india\", \"russia\"]"
   scene: [hearth]
   weight: 12
   choices:

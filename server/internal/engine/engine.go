@@ -676,6 +676,7 @@ func (l *Life) envAt(year int) content.Env {
 		GDP: e.gdp / 1000, Gini: e.gini, Kalpa: l.kalpa, Unrest: e.unrest,
 	}
 	l.setWorkEnv(&env)
+	l.setHomeEnv(&env)
 	return env
 }
 
