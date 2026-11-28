@@ -689,6 +689,511 @@
           text: "Bạn đến sớm và có việc ngay tuần ấy. Anh bạn đồng hương không gửi thư nào về sau."
           effects: { money: 0.3, relations: -2 }
 
+# Additional 1850-1900 decisions
+
+- id: hist_cn_early_war_mill_key
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [village, rain]
+  title: "Người đợi ở cối xay"
+  text: "Chiến sự ở hạ lưu Trường Giang làm đường chở thóc đứt quãng. Chủ cối xay đi lánh. Người ở lại coi cối nhờ bạn gọi những nhà còn thóc tới chia lượt."
+  when: 'year >= 1853 && year <= 1864 && age >= 9 && age <= 14 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Chạy dọc xóm báo giờ cho từng nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn gặp người đang gánh thóc trên đường nên nhắc họ đừng đi sớm. Tới chiều, trước cửa cối chỉ còn một nhà chờ."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Chờ ở đầu đường để báo cho người tới"
+      outcomes:
+        - weight: 1
+          text: "Những nhà đi ngang biết ngay giờ đến lượt mình. Có một nhà ở xa không nghe tin, người coi cối phải ghé nhắc vào hôm sau."
+          effects: {relations: 1, happiness: -1}
+
+- id: hist_cn_early_war_shared_well
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [village, day]
+  title: "Lượt lấy nước ở xóm lạ"
+  text: "Chiến sự ở hạ lưu Trường Giang khiến người ta lánh từ làng này sang làng khác. Một đứa trẻ gánh hai vò đến giếng, chưa biết xóm bạn lấy nước theo lượt."
+  when: 'year >= 1854 && year <= 1864 && age >= 9 && age <= 15 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ chỗ xếp hàng rồi gánh giúp một vò"
+      outcomes:
+        - weight: 1
+          text: "Cả hai đến lượt trước khi trời tối. Lần sau, đứa trẻ chừa sẵn cho bạn một chỗ đứng bên thành giếng."
+          effects: {relations: 2, health: -1}
+    - id: second
+      label: "Nhường lượt rồi quay về"
+      outcomes:
+        - weight: 1
+          text: "Bạn về tay không. Hôm sau, bạn ra giếng sớm hơn và thấy hai vò nước vẫn đặt ngay ngắn bên nhau."
+          effects: {happiness: -1, health: 1}
+
+- id: hist_cn_early_press_paper_drying
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [city, rain]
+  title: "Giấy hong dưới mái"
+  text: "Giấy dành cho một chuyến in kinh từ Nam Kinh được phơi nhờ dưới mái kho. Người coi kho mời bạn trông giấy trong lúc đi lấy thêm than. Trời sắp đổ mưa."
+  when: 'year >= 1866 && year <= 1881 && age >= 14 && age <= 26 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhận trông và dời giàn ra xa cửa"
+      outcomes:
+        - weight: 1
+          text: "Gió lùa nước vào tận ngưỡng. Giấy của nhà in vẫn khô và người coi kho thưởng thêm một ít tiền công."
+          effects: {money: 0.07, relations: 2}
+    - id: second
+      label: "Giúp kéo giàn vào rồi đi"
+      outcomes:
+        - weight: 1
+          text: "Giàn giấy nằm sát tường. Bạn về kịp trước mưa nhưng người coi kho phải tìm thêm người ở lại."
+          effects: {happiness: 1}
+
+- id: hist_cn_early_press_errata_leaf
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [city, desk]
+  title: "Tờ giấy kẹp trong cuốn kinh"
+  text: "Chủ hiệu nhận một lô kinh in từ Nam Kinh. Người mua đem trả một cuốn vì dấu mực che mất cả dòng. Chủ hiệu hỏi bạn có nên mời người mua cùng rà những cuốn còn lại."
+  when: 'year >= 1867 && year <= 1888 && age >= 17 && age <= 62 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Mời người mua rà sách rồi đánh dấu các bản lỗi"
+      outcomes:
+        - weight: 1
+          text: "Hai cuốn khác cũng thiếu cùng một dòng. Chủ hiệu cất riêng chúng và mời bạn tiếp tục soát sách."
+          effects: {knowledge: 2, relations: 2}
+          skills: {scholarship: 1}
+    - id: second
+      label: "Đem một cuốn rõ chữ ra đổi ngay"
+      outcomes:
+        - weight: 1
+          text: "Người mua nhận sách và về kịp chuyến đò. Các cuốn khác vẫn nằm nguyên trong lô."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_cn_early_late_qing_study_slip
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [village, desk]
+  title: "Thẻ tre đánh dấu trang"
+  text: "Người dạy chữ cho mượn sách để trẻ trong làng học thuộc. Bản của bạn có hai tờ dính vào nhau. Đứa ngồi gần chìa ra quyển còn lành nhưng cũng cần mang về."
+  when: 'year >= 1852 && year <= 1875 && age >= 8 && age <= 15 && residence == "rural" && in_school'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Chép hai trang rồi trả sách cho bạn ấy"
+      outcomes:
+        - weight: 1
+          text: "Đến tối bạn chép xong, mực làm đen cả mép tay. Hôm sau bạn đọc trôi chảy hơn."
+          effects: {knowledge: 3, health: -1}
+    - id: second
+      label: "Cùng đọc ngay khi còn sáng"
+      outcomes:
+        - weight: 1
+          text: "Hai đứa ngồi bên cửa, thay phiên đọc cho hết bài. Bạn vẫn chưa thuộc hết nhưng có người tập cùng."
+          effects: {knowledge: 1, relations: 2}
+
+- id: hist_cn_early_inscription_bamboo
+  status: draft
+  brief: china/1850-1900
+  scene: [village, hearth]
+  title: "Lời nhắn buộc vào giỏ"
+  text: "Một nhà không có người biết chữ nhờ bạn đưa lời hẹn ra chợ cho người mua tre. Họ sợ nói miệng đến nơi lại mất ngày hẹn."
+  when: 'year >= 1858 && year <= 1874 && age >= 24 && age <= 70 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ người biết chữ viết lời hẹn lên giấy"
+      outcomes:
+        - weight: 1
+          text: "Tờ giấy khiến hai bên khỏi phải đi tìm nhau thêm một buổi. Nhà bán tre nhớ bữa bạn đứng ra giúp."
+          effects: {relations: 3, money: -0.02}
+    - id: second
+      label: "Đích thân qua chợ nhắn lại lời hẹn"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm đúng người ở cuối dãy sạp. Lúc quay về, phiên chợ đã tan gần hết."
+          effects: {relations: 1, health: -1}
+
+- id: hist_cn_early_famine_broken_scale
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [market, famine]
+  title: "Quả cân ở điểm phát gạo"
+  text: "Nạn đói lan qua nhiều tỉnh miền Bắc. Ở một điểm phát gạo, quả cân vừa bị sứt. Người đứng hàng bắt đầu ngờ phần mình bị hụt."
+  when: 'year >= 1876 && year <= 1879 && age >= 19 && age <= 67 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Mượn ống đong chung, chia trước mặt mọi người"
+      outcomes:
+        - weight: 1
+          text: "Mỗi lượt chậm hơn nhưng ai cũng nhìn thấy phần được đong. Người đứng cuối hàng thôi chen lên."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Chuyển sang phát theo bát nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Hàng người đi nhanh hơn. Vài người quay lại xin đong thêm vì bát nhà họ không bằng nhau."
+          effects: {health: 1, relations: -1}
+
+- id: hist_cn_early_famine_travel_basket
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [village, famine]
+  title: "Chiếc giỏ nhẹ tênh"
+  text: "Một người trong làng định đi tìm lương thực. Đứa trẻ nhà bên sắp theo họ, buộc chiếc giỏ rỗng vào lưng. Bạn còn một miếng bánh để dành."
+  when: 'year >= 1877 && year <= 1879 && age >= 10 && age <= 16 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Gói bánh đặt vào giỏ"
+      outcomes:
+        - weight: 1
+          text: "Đứa trẻ mở giỏ ở đầu đường, cất phần bánh vào túi áo rồi ngoái lại chào."
+          effects: {relations: 2, health: -1}
+    - id: second
+      label: "Cho mượn áo dày để đi đường"
+      outcomes:
+        - weight: 1
+          text: "Người nhà bên vá lại đường chỉ ở tay áo rồi mới lên đường. Bữa tối, bạn vẫn còn phần bánh của mình."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_cn_early_famine_receipt
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [city, ledger]
+  title: "Tờ biên nhận cứu đói"
+  text: "Người quyên gạo ở phố chuẩn bị chở hàng cứu đói lên miền Bắc. Một nhà muốn góp bao gạo cuối mà chỉ xin tờ ghi nhận để cả nhà biết gạo đã đi đâu."
+  when: 'year >= 1877 && year <= 1879 && age >= 26 && age <= 62 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Đếm từng bao cho người giao ghi trước khi bốc hàng"
+      outcomes:
+        - weight: 1
+          text: "Người giao gạo nhìn thấy số bao trên sổ và ký nhận. Đến chiều, chuyến hàng khởi hành với người áp tải đã hẹn."
+          effects: {knowledge: 1, relations: 3, health: -1}
+          deeds: [service]
+    - id: second
+      label: "Chờ người phụ trách quay lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn khỏi phải đứng cân đếm lại. Nhà mang gạo phải ngồi chờ, song cuối cùng nhận được giấy có tên mình."
+          effects: {relations: 1, happiness: -1}
+
+- id: hist_cn_early_famine_seed_exchange
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [village, spring]
+  title: "Đổi giống sau mùa đói"
+  text: "Sau nạn đói ở miền Bắc, người ta ra chợ tìm lại hạt giống. Một người bán còn ít giống kê và nhận đổi lấy một buổi sửa mái."
+  when: 'year >= 1879 && year <= 1883 && age >= 20 && age <= 67 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhận sửa mái để lấy giống"
+      outcomes:
+        - weight: 1
+          text: "Đến tối mái kín và bạn mang về được một bọc hạt. Tay đau, nhưng bạn có thứ để gieo."
+          effects: {relations: 1, health: -2, money: 0.06}
+    - id: second
+      label: "Góp tiền mua chung một bọc"
+      outcomes:
+        - weight: 1
+          text: "Hai nhà đều có phần gieo mà bạn vẫn đi làm được. Phần của mỗi nhà vừa đủ một khoảnh cạnh bờ."
+          effects: {money: -0.06, relations: 2}
+
+- id: hist_cn_early_silk_wrapper_marks
+  status: draft
+  brief: china/1850-1900
+  scene: [market, ledger]
+  title: "Dấu phấn trên thúng tơ"
+  text: "Một chuyến tơ ra Thượng Hải chờ gom hàng. Hai thúng giống hệt nhau, còn người mua đòi tách lô theo người gửi. Người đóng hàng nhờ bạn nhớ dấu trên từng thúng trong lúc cân."
+  when: 'year >= 1862 && year <= 1892 && age >= 17 && age <= 58 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Tách thúng theo dấu trước khi chuyển"
+      outcomes:
+        - weight: 1
+          text: "Tới bến, mỗi thúng được giao đúng người. Người gánh hàng xin giữ cách xếp ấy cho chuyến sau."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Buộc từng lô bằng dây riêng"
+      outcomes:
+        - weight: 1
+          text: "Hàng lên xe sớm. Một bó bị lẫn nhưng người gửi nhận ra ngay khi lần theo dây."
+          effects: {happiness: 1, relations: 1}
+
+- id: hist_cn_early_shanghai_backload
+  status: draft
+  brief: china/1850-1900
+  scene: [market, day]
+  title: "Chuyến xe chiều về rỗng"
+  text: "Người chở lụa tới Thượng Hải sẽ quay về với xe trống. Bạn có thể nhờ họ nhận một lô hàng nhỏ của mấy chủ sạp, nhưng phải đứng ra hẹn giờ lấy."
+  when: 'year >= 1868 && year <= 1896 && age >= 22 && age <= 62 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Gom hàng để chia tiền xe"
+      outcomes:
+        - weight: 1
+          text: "Gặp một nhà đến muộn, bạn vẫn giữ được giờ khởi hành. Mấy chủ sạp mời bạn đứng ra lần sau."
+          effects: {money: 0.12, relations: 2}
+          skills: {commerce: 1}
+          deeds: [trade]
+    - id: second
+      label: "Giới thiệu để chủ sạp tự hẹn"
+      outcomes:
+        - weight: 1
+          text: "Bạn khỏi theo dõi cả chuyến. Một chủ sạp cảm ơn và hứa báo lại giá cước sau khi giao hàng."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_cn_early_shanghai_news_delivery
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [city, day]
+  title: "Báo đến muộn"
+  text: "Một hiệu ở Thượng Hải nhận báo in để bán. Khách buổi sáng đã đi gần hết thì báo mới tới. Chủ hiệu hỏi bạn có muốn đem một xấp ra bến rao không."
+  when: 'year >= 1872 && year <= 1890 && age >= 13 && age <= 17 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Ra bến bán cho khách chờ đò"
+      outcomes:
+        - weight: 1
+          text: "Bạn bán hết trước chuyến đò cuối và giữ lại một ít tiền. Cổ họng khản tới tối."
+          effects: {money: 0.08, health: -1}
+    - id: second
+      label: "Chia báo cho các quán trà gần hiệu"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi ít hơn. Mỗi quán mua vài tờ, còn chủ hiệu biết chỗ nào muốn đặt báo đều."
+          effects: {relations: 2, knowledge: 1}
+
+- id: hist_cn_early_arsenal_measure
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [city, desk]
+  title: "Vạch chia trên thước xưởng"
+  text: "Xưởng Giang Nam ở Thượng Hải đặt người học việc tập đọc sơ đồ. Một người thợ rủ bạn cùng xem mấy tờ bản vẽ, đúng lúc bạn đã hẹn một buổi làm thuê."
+  when: 'year >= 1866 && year <= 1889 && age >= 18 && age <= 51 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ chỉ cách đọc vạch chia"
+      outcomes:
+        - weight: 1
+          text: "Bạn hiểu vì sao bản vẽ và chi tiết phải cùng một đơn vị. Bạn cũng phải tìm việc bù cho buổi bị mất."
+          effects: {knowledge: 3, money: -0.09}
+    - id: second
+      label: "Giữ buổi làm, mượn bản vẽ xem sau"
+      outcomes:
+        - weight: 1
+          text: "Tiền công vẫn đủ, và chiều hôm sau người thợ chỉ cho bạn một chỗ dễ nhầm trên thước."
+          effects: {knowledge: 1, money: 0.06}
+
+- id: hist_cn_early_telegraph_wrong_name
+  status: draft
+  brief: china/1850-1900
+  scene: [city, envelope]
+  title: "Tên người nhận bị nhòe"
+  text: "Tuyến điện tín giữa Thiên Tân và Thượng Hải đã hoạt động. Một hiệu buôn nhận tin đổi ngày giao hàng, nhưng tên người nhận trên phiếu chép lại bị nhòe. Người chủ hỏi bạn có nên đợi xác nhận."
+  when: 'year >= 1882 && year <= 1898 && age >= 19 && age <= 68 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Xin đối chiếu bản lưu ở trạm"
+      outcomes:
+        - weight: 1
+          text: "Trạm đọc lại đúng tên rồi đóng dấu xác nhận. Kiện hàng đi chậm một buổi và tránh được chuyến xe vô ích."
+          effects: {knowledge: 2, money: -0.03}
+    - id: second
+      label: "Báo trước cho những người có thể liên quan"
+      outcomes:
+        - weight: 1
+          text: "Một người nhận ra ngày giao trên tin. Các hiệu khác mất công hỏi lại, rồi họ cũng gạch được lịch nhầm."
+          effects: {relations: 2, happiness: -1}
+
+- id: hist_cn_early_liaodong_freight_delay
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [market, rain]
+  title: "Hàng chờ tin từ Liêu Đông"
+  text: "Tin giao tranh ở Liêu Đông làm người nhận hàng xin hoãn một chuyến về phía bắc. Mấy người có hàng gửi chung tranh cãi ai sẽ trả chỗ kho chờ."
+  when: 'year >= 1894 && year <= 1895 && age >= 20 && age <= 66 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Thương lượng chia tiền kho theo phần hàng"
+      outcomes:
+        - weight: 1
+          text: "Chủ kho đồng ý giữ chỗ, và mọi người ghi lại phần mình. Bạn mất một khoản nhỏ nhưng biết lô hàng đang ở đâu."
+          effects: {money: -0.08, relations: 2}
+    - id: second
+      label: "Xin trả lại hàng cho từng người"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất phần của mình ngay. Chỗ kho được giải phóng, còn những người ở xa phải nhờ người khác nhận hộ."
+          effects: {happiness: 1, relations: -1}
+
+- id: hist_cn_early_reform_class_notes
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [city, desk]
+  title: "Tờ đề mục năm Mậu Tuất"
+  text: "Tin về những đề nghị đổi cách dạy ở triều đình đến hiệu sách. Người chép thuê bày một tờ đề mục nháp có toán và địa lý, hỏi bạn có muốn thử giải một đề không."
+  when: 'year == 1898 && age >= 14 && age <= 27 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ người chép giải thích rồi làm thử một đề"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm sai phép tính đầu tiên rồi tự sửa được. Người chép giữ lại lời giải để lần sau bàn tiếp."
+          effects: {knowledge: 3, happiness: 1}
+    - id: second
+      label: "Hỏi xem có bản đồ nào muốn cho xem thử"
+      outcomes:
+        - weight: 1
+          text: "Người chép mở bản đồ trong một cuốn sách cũ. Bạn nhận ra con sông quen thuộc uốn quanh cả những vùng mình chưa đi qua."
+          effects: {knowledge: 2, relations: 1}
+
+- id: hist_cn_early_reform_books_afterward
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [city, desk]
+  title: "Tấm bản đồ phủ sau tấm liếp"
+  text: "Sau khi những đề nghị đổi cách dạy năm 1898 bị bác, một người dạy địa lý chuyển sang giảng ít người trong gian sau. Một người chở hàng muốn học cách đọc bản đồ nhưng ngại không đủ tiền học chung."
+  when: 'year >= 1898 && year <= 1899 && age >= 20 && age <= 60 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Xin một buổi cùng người chở hàng tập xem bản đồ"
+      outcomes:
+        - weight: 1
+          text: "Người dạy đồng ý cho cả hai dùng chung tấm bản đồ. Người chở hàng chỉ được đường đi quen của mình và tìm ra chỗ có thể xuống bến ít vòng hơn."
+          effects: {knowledge: 2, relations: 2, money: -0.03}
+    - id: second
+      label: "Đề nghị đổi giờ học lấy việc chuyển đồ"
+      outcomes:
+        - weight: 1
+          text: "Người dạy đang cần chuyển mấy hòm sách nên nhận lời. Người chở hàng phải đợi đến cuối tuần nhưng vẫn thu xếp được một buổi học."
+          effects: {relations: 2, happiness: -1}
+
+- id: hist_cn_early_unbound_shoes
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [city, market_stall]
+  title: "Đôi giày đế rộng"
+  text: "Một nhóm ở phố bàn cách thôi bó chân cho trẻ. Người đóng giày thử bày vài đôi đế rộng rồi hỏi bạn đôi nào dễ đi nhất khi phải qua mặt đường đá."
+  when: 'year >= 1884 && year <= 1899 && age >= 14 && age <= 27 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Thử bước và chỉ chỗ đế bị cấn"
+      outcomes:
+        - weight: 1
+          text: "Người đóng giày sửa lại đường viền. Tới phiên sau đã có người dừng chân hỏi giá đôi đầu tiên."
+          effects: {knowledge: 1, relations: 2}
+    - id: second
+      label: "Hỏi thử những nhà đã đặt giày"
+      outcomes:
+        - weight: 1
+          text: "Một người đưa bạn xem đôi giày cũ mòn ở gót. Người đóng giày nghe chuyện rồi ghi lại để thử kiểu khác."
+          effects: {knowledge: 2, happiness: 1}
+
+- id: hist_cn_early_handloom_cold_light
+  status: draft
+  sensitive: true
+  brief: china/1850-1900
+  scene: [village, winter]
+  title: "Khung cửi bên cửa sổ"
+  text: "Trong nhà có người dệt vải để đem ra chợ. Mùa đông, chỗ sáng cạnh cửa sổ chỉ đủ đặt khung cửi hoặc sàng thóc. Bạn được nhờ xếp lại gian nhà."
+  when: 'year >= 1858 && year <= 1882 && age >= 14 && age <= 41 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Kê khung cửi sát cửa vào buổi sáng"
+      outcomes:
+        - weight: 1
+          text: "Người dệt nhìn rõ đường chỉ, làm xong đoạn khó trước trưa. Đến lượt sàng thóc, bạn phải mang sàng ra hiên lạnh."
+          effects: {relations: 2, health: -1}
+    - id: second
+      label: "Đổi chỗ làm theo buổi"
+      outcomes:
+        - weight: 1
+          text: "Kê lại cái khung hai lần khiến bạn mỏi vai, nhưng cả hai việc đều xong trước khi tắt nắng."
+          effects: {health: -1, happiness: 2}
+
+- id: hist_cn_early_market_teacher_ink
+  status: draft
+  brief: china/1850-1900
+  scene: [market, desk]
+  title: "Thỏi mực gãy đôi"
+  text: "Một người dạy chữ mang vài thỏi mực ra chợ đổi lấy giấy. Một thỏi gãy giữa đường, và có người hỏi mua nửa thỏi để tập viết khế ước."
+  when: 'year >= 1860 && year <= 1886 && age >= 22 && age <= 69 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Giúp chia mực theo phần và hỏi giá từng nửa"
+      outcomes:
+        - weight: 1
+          text: "Hai người mua đều có thỏi vừa tay. Người dạy chữ gom đủ tiền đổi giấy cho buổi học sau."
+          effects: {relations: 2, knowledge: 1}
+    - id: second
+      label: "Giữ nguyên hai nửa để đổi một xấp giấy"
+      outcomes:
+        - weight: 1
+          text: "Người bán giấy nhận mực và trả đủ xấp. Người muốn mua nửa thỏi phải chờ phiên chợ tới."
+          effects: {happiness: 1, relations: 1}
+
 # 1900-1945
 
 - id: hist_cn_early_boxer_chest
@@ -1346,3 +1851,101 @@
         - weight: 1
           text: "Bạn thiu thiu ngủ đến ga mình. Một hành khách khác đã đứng lên nhường chỗ."
           effects: { health: 1, relations: -1 }
+
+# Additional 1900-1945 decisions
+
+- id: hist_cn_exam_hall_trunk
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [city, desk]
+  title: "Chiếc hòm bên trường thi cũ"
+  text: "Sau khi triều Thanh bỏ khoa cử, một người giữ nhà trọ gom đồ của những người từng tới ôn thi. Họ không biết một hòm giấy nên trả cho ai vì dây tên đã mất."
+  when: 'year >= 1905 && year <= 1908 && age >= 14 && age <= 37 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Tìm người từng ở cùng gian để hỏi"
+      outcomes:
+        - weight: 1
+          text: "Người ấy nhận ra hình hoa gỗ trên nắp. Hòm được chuyển lại và chủ trọ giữ được chỗ trống trong gian sau."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Cất riêng hòm và nhờ chủ nhà trọ nói cho khách cũ biết"
+      outcomes:
+        - weight: 1
+          text: "Một người nghe tin tới gõ cửa vào tuần sau. Bạn phải đợi thêm, nhưng hòm về đúng nhà."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_cn_may_fourth_shop_hours
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [market, day]
+  title: "Giờ mở lại của dãy hiệu"
+  text: "Trong đợt biểu tình và bãi thị của phong trào Ngũ Tứ, một người giao hàng phát hiện dãy hiệu sẽ đóng cửa sớm. Họ còn ba nơi phải giao và hỏi bạn nên đi đâu trước."
+  when: 'year >= 1919 && year <= 1920 && age >= 17 && age <= 61 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Tìm hiệu còn nhận hàng tới cuối buổi"
+      outcomes:
+        - weight: 1
+          text: "Họ giao được hai nơi và biết chỗ thứ ba cần hẹn lại. Một chủ hiệu xin người giao nhắc giờ cho chuyến sau."
+          effects: {relations: 2, knowledge: 2}
+    - id: second
+      label: "Hẹn các hiệu lấy hàng ở một nơi chung"
+      outcomes:
+        - weight: 1
+          text: "Nửa số hàng đến tay người nhận trong ngày. Người giao mất thêm một buổi chờ người tới muộn."
+          effects: {relations: 1, health: -1}
+
+- id: hist_cn_famine_relief_bundle_lids
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [village, famine]
+  title: "Nắp thúng trên xe cứu tế"
+  text: "Trong nạn đói ở miền Bắc, xe chở lương thực tới một điểm phát thì mưa. Người coi xe tìm đồ che thúng, nhưng mấy tấm nắp đang chắn chỗ ngồi của người chờ."
+  when: 'year >= 1920 && year <= 1921 && age >= 15 && age <= 60 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Hỏi mượn nắp, rồi tìm chỗ chờ có mái"
+      outcomes:
+        - weight: 1
+          text: "Hạt không bị ướt. Mấy người đang ngồi chuyển theo, còn bạn ở lại phụ dỡ tới khi xe nhẹ."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Đưa xe sát hiên để dỡ dưới mái"
+      outcomes:
+        - weight: 1
+          text: "Người coi xe phải quay đầu lại. Đồ xuống khô, và tới lượt sau mọi người biết chừa lối ra khi có xe."
+          effects: {relations: 2, knowledge: 1}
+
+- id: hist_cn_wartime_inland_lecture_time
+  status: draft
+  sensitive: true
+  brief: china/1900-1945
+  scene: [city, desk]
+  title: "Một gian phòng dùng hai lượt"
+  text: "Khi các trường dời vào nội địa tránh chiến sự, một trường mượn phòng để tổ chức buổi giảng. Người trông phòng lại hẹn một nhóm khác cùng giờ."
+  when: 'year >= 1937 && year <= 1942 && age >= 12 && age <= 32 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Đề nghị chia giờ cho cả hai nhóm"
+      outcomes:
+        - weight: 1
+          text: "Nhóm đến sau nghe giảng ngắn hơn. Người trông phòng giữ lịch mới, lần tới khỏi phải gọi cả hai nhóm cùng về."
+          effects: {knowledge: 2, relations: 3}
+    - id: second
+      label: "Đi hỏi xem còn gian nào trống gần đó"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm được chỗ nhỏ cho một nhóm. Họ phải đứng nghe một lúc nhưng buổi giảng bắt đầu đúng hẹn."
+          effects: {relations: 2, health: -1}

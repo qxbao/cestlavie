@@ -566,3 +566,238 @@
           text: "Cả nhà ăn cơm đông đủ, dẫn cháu đi thăm đình làng và mộ ông bà. Ngày chia tay, cháu quay lại vẫy tay đến khi khuất hẳn."
           effects: { happiness: 4, relations: 3, money: -0.03 }
           kin: [{ role: child, bond: 3 }]
+
+# Routines and obligations after arrival or return. These cards do not change legal status.
+- id: abroad_new_room_tradeoff
+  status: draft
+  title: "Hai chỗ ở vừa tầm tiền"
+  text: "Một căn phòng gần những nơi bạn hay đến nhưng tối nào cũng nghe tiếng người lên xuống. Chỗ còn lại yên hơn, đổi lại bạn phải đi xa mới mua được thứ cần."
+  when: 'abroad && age >= 18 && years_here <= 3 && len(home.with) == 0 && savings >= 0.025 && !assets.house && !state_housing && facts.status_abroad in ["worker", "resident", "citizen"]'
+  scene: [hearth, desk]
+  weight: 3
+  once: true
+  choices:
+    - id: near
+      label: "Chọn căn phòng gần"
+      outcomes:
+        - weight: 1
+          text: "Bạn dọn ít đồ sang và sớm quen với những người ra vào. Đêm đầu, phải đợi đến khi cầu thang im hẳn bạn mới ngủ được."
+          effects: {relations: 2, happiness: -1, money: -0.025}
+    - id: quiet
+      label: "Chọn chỗ ở yên tĩnh hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn về tới nơi muộn hơn dự tính, nhưng lần đầu sau nhiều ngày có thể nằm xuống mà không cần đợi ai yên tiếng."
+          effects: {happiness: 2, money: -0.02}
+
+- id: abroad_work_count_hours
+  status: draft
+  title: "Buổi làm còn thiếu trong sổ"
+  text: "Khi tính lại tiền công, bạn thấy thiếu một buổi mình nhớ đã làm. Người giữ sổ vẫn còn ở đó, còn đồng nghiệp từng làm cùng buổi ấy đang chuẩn bị về."
+  when: 'abroad && facts.status_abroad == "worker" && occupation in ["carpenter", "loom_worker", "brickmaker", "mill_worker", "line_worker", "shop_assistant", "tailor"] && occupation_years >= 1 && age >= 18 && !retired'
+  scene: [desk, ledger]
+  weight: 3
+  once: true
+  choices:
+    - id: together
+      label: "Nhờ đồng nghiệp cùng đối chiếu"
+      outcomes:
+        - weight: 1
+          text: "Hai người nhắc lại được việc đã làm hôm đó. Người giữ sổ tìm thấy chỗ bỏ sót và trả bù phần tiền công."
+          effects: {relations: 2, money: 0.02}
+    - id: next_day
+      label: "Tự mang phần ghi chép đến hỏi hôm sau"
+      outcomes:
+        - weight: 2
+          text: "Nhờ ghi lại sự việc ngay lúc về, hôm sau bạn chỉ đúng dòng cần xem. Số tiền được tính lại."
+          effects: {money: 0.02, knowledge: 1}
+        - weight: 1
+          bad: true
+          text: "Người giữ sổ tìm một lúc rồi nói chưa có gì để đối chiếu. Bạn giữ lại phần ghi chép nhưng khoản ấy vẫn chưa được trả."
+          effects: {happiness: -2}
+
+- id: abroad_portfolio_first_show
+  status: draft
+  title: "Một việc từng làm ở quê"
+  text: "Ở buổi gặp người cùng nghề, có người hỏi bạn từng làm được việc gì trước khi sang đây. Bạn có thể cho họ xem một bản mẫu, hoặc xin họ góp ý về cách người ở đây làm việc ấy."
+  when: 'abroad && age >= 23 && years_here <= 8 && facts.status_abroad in ["worker", "resident", "citizen"] && facts.edu in ["bachelor", "master", "doctorate"] && facts.field in ["engineering", "it", "arts"] && !retired'
+  scene: [desk, day]
+  weight: 3
+  once: true
+  choices:
+    - id: show
+      label: "Đưa bản mẫu và kể cách bạn đã làm"
+      outcomes:
+        - weight: 1
+          text: "Cuộc nói chuyện đi xa hơn một buổi giới thiệu. Người xem hỏi bạn có thể mang thêm một bản khác đến lần sau không."
+          effects: {relations: 2}
+          skills: {persuasion: 1}
+    - id: ask
+      label: "Xin họ chỉ ra chỗ cần sửa cho hợp cách làm ở đây"
+      outcomes:
+        - weight: 1
+          text: "Họ chỉ cho bạn một khác biệt mà trước giờ bạn không nghĩ tới. Bạn về sửa lại bản mẫu trong buổi tối."
+          effects: {knowledge: 2}
+          skills: {craft: 1}
+
+- id: abroad_student_two_study_groups
+  status: draft
+  title: "Buổi học thêm sau giờ"
+  text: "Hai nhóm rủ bạn cùng chuẩn bị bài. Một nhóm có người có thể giải thích bằng tiếng bạn quen, nhóm kia muốn đổi cho nhau phần mình làm khó nhất."
+  when: 'abroad && age >= 16 && age <= 45 && facts.status_abroad == "student" && facts.studied_abroad && years_here <= 2'
+  scene: [desk, day]
+  weight: 3
+  once: true
+  choices:
+    - id: explain
+      label: "Chọn nhóm có người giải thích cho bạn"
+      outcomes:
+        - weight: 1
+          text: "Đến cuối buổi, bạn hiểu chỗ đã vướng suốt mấy ngày. Người giải thích lại nhờ bạn xem giúp một phần họ chưa làm được."
+          effects: {knowledge: 2, happiness: 1}
+    - id: exchange
+      label: "Đổi bài với nhóm còn lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn phải hỏi lại nhiều lần mới hiểu người kia cần gì. Đến lúc ra về, cả hai đã hẹn buổi sau mang bài đến đọc tiếp."
+          effects: {relations: 2}
+          skills: {scholarship: 1}
+
+- id: abroad_child_keepsake_choice
+  status: draft
+  sensitive: true
+  title: "Gửi gì cho con ở quê"
+  text: "Con gửi lời hỏi nơi bạn sống trông ra sao. Bạn tìm được một tấm ảnh để gửi, nhưng còn muốn kể điều gì đó chỉ hai người mới hiểu."
+  when: 'abroad && age >= 20 && facts.family_left && grown_children > 0 && home.children_here == 0 && kin.estranged.child == 0'
+  scene: [desk, envelope]
+  weight: 3
+  once: true
+  choices:
+    - id: share_place
+      label: "Gửi ảnh và kể về một ngày ở nơi mới"
+      outcomes:
+        - weight: 1
+          text: "Con đáp rằng giờ đã có thể hình dung bạn đi đâu mỗi sáng. Mẩu thư gọi đúng cả tên con đường ở trước cửa."
+          effects: {relations: 2, money: -0.01}
+          kin: [{role: child, bond: 5}]
+    - id: shared_memory
+      label: "Viết về một chuyện hai người từng làm cùng nhau"
+      outcomes:
+        - weight: 1
+          text: "Con nhớ một chi tiết mà chính bạn đã quên. Đọc đoạn con viết thêm, bạn thấy chuyện xưa bỗng đầy đủ hơn."
+          effects: {happiness: 2}
+          kin: [{role: child, bond: 3}]
+
+- id: abroad_resident_street_book
+  status: draft
+  title: "Cuốn sách nhỏ về khu phố"
+  text: "Một nhóm hàng xóm đang gom chuyện về những người từng đến sống ở đây. Họ mời bạn kể chuyện mình, hoặc giúp họ hỏi chuyện một người mới dọn tới."
+  when: 'abroad && age >= 20 && years_here >= 7 && facts.status_abroad in ["resident", "citizen"]'
+  scene: [city, desk]
+  weight: 3
+  once: true
+  choices:
+    - id: write
+      label: "Kể lại một ngày đầu tiên của mình"
+      outcomes:
+        - weight: 1
+          text: "Có người nhận ra chi tiết về ngõ cũ và đem tới một bức ảnh bạn chưa từng thấy. Hai người nhìn ảnh mãi để tìm đúng chỗ mình nhớ."
+          effects: {happiness: 2, knowledge: 1}
+    - id: listen
+      label: "Ngồi nghe người mới tới kể chuyện"
+      outcomes:
+        - weight: 1
+          text: "Bạn để họ kể theo cách của mình, rồi đọc lại từng đoạn đã ghi. Lúc chia tay, họ hỏi lần tới có thể kể thêm một chuyện nữa không."
+          effects: {relations: 3}
+          skills: {persuasion: 1}
+
+- id: abroad_old_room_return_plan
+  status: draft
+  title: "Một lời rủ về quê làm ăn"
+  text: "Có người ở quê ngỏ ý muốn làm chung nếu bạn về. Họ mới nói được việc gì sẽ chia cho ai, còn bạn vẫn đang sắp xếp cuộc sống ở đây."
+  when: 'abroad && age >= 23 && age <= 65 && years_here >= 5 && facts.status_abroad in ["resident", "citizen"] && facts.migrated == territory && !facts.passport_held'
+  scene: [ledger, envelope]
+  weight: 3
+  once: true
+  choices:
+    - id: ask_for_outline
+      label: "Dành thời gian bàn kỹ chuyện làm chung"
+      outcomes:
+        - weight: 1
+          text: "Qua mấy lần hỏi đáp, hai bên nói rõ được khoản nào sẽ góp và khoản nào còn chưa lo nổi. Bạn giữ lại dự tính, chưa hẹn ngày về."
+          effects: {knowledge: 2, relations: 1}
+          skills: {commerce: 1}
+    - id: close_offer
+      label: "Nói rõ mình muốn ở lại"
+      outcomes:
+        - weight: 1
+          text: "Người ấy tiếc một lúc, rồi bảo sẽ tính sang cách khác. Từ hôm đó, bạn dám nhận một việc dài hơi đang bỏ ngỏ ở đây."
+          effects: {happiness: 2}
+
+- id: abroad_return_skill_exchange
+  status: draft
+  title: "Truyền lại một tay nghề"
+  text: "Sau khi về quê, có người thấy cách bạn làm việc hơi khác trước và ngỏ ý muốn học. Họ hẹn một buổi bạn vẫn dành để làm nốt việc của mình."
+  when: '!abroad && facts.returned && years_here <= 7 && age >= 23 && occupation in ["carpenter", "tailor", "brickmaker", "mechanic", "smith", "welder"] && skills.craft >= 20 && !retired'
+  scene: [desk, day]
+  weight: 3
+  once: true
+  choices:
+    - id: teach
+      label: "Dành buổi đó cho người sang học"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ chỗ dễ hỏng trước rồi để họ tự làm phần còn lại. Việc riêng phải lùi một hôm, nhưng người học quay lại khoe đã làm được."
+          effects: {relations: 3, money: -0.015}
+    - id: keep_hours
+      label: "Làm cho xong việc, hẹn họ sang hôm rảnh"
+      outcomes:
+        - weight: 1
+          text: "Bạn xong việc đúng hẹn và giữ được khoản công. Người ấy bảo hôm khác sẽ ghé khi cả hai có thời gian."
+          effects: {money: 0.015, happiness: 1}
+
+- id: abroad_bar_send_words
+  status: draft
+  sensitive: true
+  title: "Lời nhắn cho buổi gặp ở bên kia"
+  text: "Một người từng quen bạn lúc ở nước ngoài báo sắp có buổi gặp lại. Trong thời gian bị cấm nhập cảnh, bạn chỉ có thể góp mặt qua lời nhắn họ đem tới."
+  when: '!abroad && age >= 18 && facts.deported && facts.entry_bar'
+  scene: [desk, envelope]
+  weight: 3
+  once: true
+  choices:
+    - id: read_for_group
+      label: "Nhờ họ đọc lời mình trước mọi người"
+      outcomes:
+        - weight: 1
+          text: "Sau buổi gặp, họ gửi lại vài lời đáp. Có một câu đùa cũ, lâu rồi bạn mới nghe có người nhắc."
+          effects: {relations: 3}
+    - id: send_one_person
+      label: "Viết riêng cho người đã báo tin"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể được vì sao những buổi gặp ấy vẫn quan trọng với mình. Họ hồi âm chỉ mấy dòng, nhưng đọc xong bạn thấy nhẹ lòng."
+          effects: {happiness: 2, relations: 1}
+
+- id: abroad_irregular_food_for_two
+  status: draft
+  sensitive: true
+  title: "Ngồi lại ăn một bữa"
+  text: "Một người gặp bạn vài lần đặt thêm một phần ăn rồi mời bạn ngồi chung. Những chuyện về giấy tờ còn làm bạn mệt, còn họ chỉ hỏi có muốn ăn cùng không."
+  when: 'abroad && facts.status_abroad == "irregular" && age >= 18 && years_here >= 1'
+  scene: [hearth, day]
+  weight: 3
+  once: true
+  choices:
+    - id: share
+      label: "Ngồi xuống và cùng ăn"
+      outcomes:
+        - weight: 1
+          text: "Hai người kể cho nhau nghe về những món từng thích. Đến khi hết bữa, người ấy nhớ được tên một món bạn tưởng họ đã quên."
+          effects: {happiness: 2, relations: 1}
+    - id: another_day
+      label: "Cảm ơn rồi xin hẹn hôm khác"
+      outcomes:
+        - weight: 1
+          text: "Người ấy gật đầu, bảo hôm nào thuận thì ghé. Đi được một đoạn, bạn đã nghĩ xem lần sau mình muốn đem món gì tới."
+          effects: {happiness: 1}

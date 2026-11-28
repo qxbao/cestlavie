@@ -1285,3 +1285,287 @@
         - weight: 1
           text: "Hai người thay nhau canh, kể cho nhau nghe chuyện cũ. Ngọn lửa nhỏ vẫn cháy đều, đêm như ngắn lại."
           effects: { spirit: 1, rancor: -1 }
+
+# Everyday decisions in Valhalla.
+
+- id: al_norse_w3_val_new_dish
+  status: draft
+  scene: [night, hearth]
+  title: "Một đĩa khác lệ"
+  text: "Một người trong bếp đem ra đĩa quả chua ăn kèm món quay. Mấy người quen vị cũ nhăn mặt, còn người làm đĩa quả hỏi bạn có nên mang vào cất đi không."
+  realms: [valhalla]
+  when: "year >= 5"
+  weight: 2
+  once: true
+  choices:
+    - id: try
+      label: "Mời cả bàn nếm cùng một miếng thịt"
+      outcomes:
+        - weight: 3
+          text: "Người thử đầu tiên với ngay lấy miếng thứ hai. Đến lúc đĩa đi hết vòng, có người xin đem sang bàn bên."
+          effects: { glory: 1, spirit: 1 }
+        - weight: 2
+          text: "Có người vẫn nhăn mặt sau khi nếm. Người trong bếp phải nghe vài câu đùa, nhưng ít ra họ biết ở bàn này có bạn thích món mới."
+          effects: { spirit: 1 }
+    - id: side
+      label: "Để đĩa ở đầu bàn cho ai thích thì lấy"
+      outcomes:
+        - weight: 1
+          text: "Đĩa quả vơi dần. Đến cuối bữa, một người ban đầu chê chua đi hỏi xem bữa sau có thêm không."
+          effects: { spirit: 1, rancor: -1 }
+
+- id: al_norse_w3_val_supper_signal
+  status: draft
+  scene: [night, hearth]
+  title: "Tiếng gọi tới cuối sảnh"
+  text: "Dãy bàn cuối sảnh thường bỏ lỡ lời gọi lấy canh vì đúng lúc đó người ngoài sân ùa vào. Người chia canh muốn thử cách khác, hỏi bạn nên làm sao để ai cũng biết đến lượt mình."
+  realms: [valhalla]
+  weight: 2
+  once: true
+  choices:
+    - id: pass
+      label: "Nhờ từng bàn gọi bàn kế bên"
+      outcomes:
+        - weight: 1
+          text: "Lời gọi chuyền qua hết các bàn, mất một lúc mới tới chỗ cuối. Nồi canh đã nguội bớt, nhưng cả dãy đều có phần."
+          effects: { glory: 1, spirit: 1 }
+    - id: carry
+      label: "Mang nồi tới tận dãy cuối"
+      outcomes:
+        - weight: 3
+          text: "Người cuối sảnh kéo nhau lại đỡ tay bạn. Đến khi nồi vơi, những người ở dãy đầu cũng đã sang tìm cách phụ."
+          effects: { spirit: 1, rancor: -1 }
+        - weight: 2
+          text: "Bạn lách qua mấy dãy ghế chật mãi mới tới nơi, phải đặt nồi xuống nghỉ hai lượt. Buổi tối đó, bạn ngồi ăn sau cùng."
+          effects: { spirit: -1 }
+
+- id: al_norse_w3_val_roof_light
+  status: draft
+  scene: [day]
+  title: "Một ô sáng trên mái"
+  text: "Một tấm khiên cũ được gỡ khỏi mái để sửa. Ánh sáng rọi xuống chiếc bàn thấp, nơi người vá áo thường phải ngồi nheo mắt."
+  realms: [valhalla]
+  weight: 2
+  once: true
+  choices:
+    - id: ask
+      label: "Đề nghị để trống ô mái thêm một buổi"
+      outcomes:
+        - weight: 1
+          text: "Mọi người kéo đồ cần vá đến đúng vệt nắng. Lúc ánh sáng chuyển sang cạnh bàn, họ nhấc cả bàn đi theo."
+          effects: { spirit: 1 }
+    - id: move
+      label: "Dọn một góc sát cửa sổ để đặt bàn vá"
+      outcomes:
+        - weight: 1
+          text: "Bạn phải xin mấy người đang chơi dở nhường chỗ. Bực một lúc, họ cũng dời sang chỗ khác, còn bàn vá có được ánh sáng cho những ngày sau."
+          effects: { glory: 1, rancor: -1 }
+
+- id: al_norse_w3_val_names_of_work
+  status: draft
+  scene: [night, ledger]
+  title: "Những người được nhắc tên"
+  text: "Thi nhân định hát về cuộc giao đấu ngoài sân, rồi hỏi bạn còn ai đáng được nhắc đến. Trong bản nháp mới có tên hai người đứng giữa sân."
+  realms: [valhalla]
+  when: "year >= 3"
+  weight: 2
+  once: true
+  choices:
+    - id: helpers
+      label: "Kể về những người dọn sân và mang nước"
+      outcomes:
+        - weight: 1
+          text: "Bài hát dài hơn một đoạn. Người quét sân ngẩng lên khi nghe thấy tên mình, rồi cúi xuống giấu nụ cười."
+          effects: { glory: 1, spirit: 1 }
+    - id: brief
+      label: "Giữ bài hát ngắn, dành lời cảm ơn cho sau bữa"
+      outcomes:
+        - weight: 1
+          text: "Thi nhân hát xong đúng lúc đồ ăn được bưng ra. Đến khi dọn bát, bạn sang chỗ người mang nước để cảm ơn cho đàng hoàng."
+          effects: { rancor: -1 }
+
+- id: al_norse_w3_val_boast_guest
+  status: draft
+  scene: [night, hearth]
+  title: "Một lượt kể ngoài lệ"
+  text: "Đến lượt kể chiến tích, người ngồi đối diện chỉ nhớ một lần mình được người khác đưa về nhà. Họ hỏi nhỏ bạn có chuyện nào để kể thay không."
+  realms: [valhalla]
+  weight: 2
+  once: true
+  choices:
+    - id: make_room
+      label: "Mời họ kể chuyện được đưa về nhà"
+      outcomes:
+        - weight: 3
+          text: "Cả bàn nghe tới đoạn có người đứng đợi sau cửa thì lặng đi. Người kể có vẻ ngạc nhiên vì chẳng ai giục chuyển sang chuyện khác."
+          effects: { spirit: 2, rancor: -1 }
+        - weight: 2
+          text: "Có người giục kể chuyện ngoài sân. Bạn dành phần mình để nghe nốt, dù vài người đã quay sang bàn bên."
+          effects: { spirit: 1, glory: -1 }
+    - id: cover
+      label: "Kể trước để họ khỏi bị gọi tên"
+      outcomes:
+        - weight: 1
+          text: "Câu chuyện của bạn được cả bàn hưởng ứng. Người đối diện nâng chén cảm ơn, rồi lặng lẽ nghe đến hết."
+          effects: { glory: 1 }
+
+# Everyday decisions in Hel.
+
+- id: al_norse_w3_hel_wall_map
+  status: draft
+  scene: [day, fog]
+  title: "Đường về chỗ nằm"
+  text: "Một người mới đến cứ rẽ nhầm vào lối cụt. Họ xin bạn vẽ đường đi, nhưng trên vách đá ẩm, nét nào cũng nhòe sau một lúc."
+  realms: [hel]
+  weight: 2
+  once: true
+  choices:
+    - id: signs
+      label: "Chỉ cho họ những dấu có sẵn trên vách"
+      outcomes:
+        - weight: 1
+          text: "Họ nhắc lại thứ tự các vệt đá rồi tự đi thử. Lần này, bạn nghe tiếng họ gọi từ đúng cửa."
+          effects: { glory: 1, spirit: 1 }
+    - id: walk
+      label: "Đi cùng họ cho tới khi quen lối"
+      outcomes:
+        - weight: 1
+          text: "Hai người đi thêm một vòng nữa để nhớ từng chỗ rẽ. Khi trở lại sảnh, bạn hay thêm một lối tắt chính mình cũng chưa biết."
+          effects: { spirit: 1, rancor: -1 }
+
+- id: al_norse_w3_hel_unclaimed_wrap
+  status: draft
+  scene: [day]
+  title: "Chiếc khăn để quên"
+  text: "Có người nhận chiếc khăn để quên trên ghế là của mình. Người ngồi cạnh bạn nhớ đã thấy một người khác dùng chiếc khăn ấy, nhưng ngại lên tiếng trước cả dãy."
+  realms: [hel]
+  weight: 2
+  once: true
+  choices:
+    - id: ask
+      label: "Hỏi nhỏ người vừa nhận khăn"
+      outcomes:
+        - weight: 1
+          text: "Họ lật lại góc khăn, nhìn thấy một mũi khâu lạ mới biết đã nhận nhầm. Chiếc khăn được trả về ghế, còn bạn với họ đi tìm chiếc còn lại."
+          effects: { spirit: 1, rancor: -1 }
+    - id: hold
+      label: "Nhờ đặt khăn ở chỗ ai cũng có thể nhận lại"
+      outcomes:
+        - weight: 1
+          text: "Sáng sau, chiếc khăn đã có người lấy. Bạn không biết ai nhận, chỉ biết trên ghế không còn ai cãi nhau."
+          effects: { glory: 1 }
+
+- id: al_norse_w3_hel_knock_in_hall
+  status: draft
+  scene: [night, hearth]
+  title: "Gọi người qua màn sương"
+  text: "Từ chỗ ngồi bên vách, hai người thường gọi mà chẳng nghe thấy nhau. Một người đề nghị gõ vào phiến đá, còn người ngủ gần đó xin đừng làm ồn."
+  realms: [hel]
+  weight: 2
+  once: true
+  choices:
+    - id: light
+      label: "Đặt đèn ở chỗ cả hai bên nhìn thấy"
+      outcomes:
+        - weight: 3
+          text: "Chỉ một lần đưa đèn ra, người bên kia đã biết có ai tìm. Người nằm gần vách vẫn ngủ yên."
+          effects: { glory: 1, spirit: 1 }
+        - weight: 2
+          text: "Lúc sương dày, ngọn đèn trông chẳng khác gì một vệt sáng trên vách. Bạn phải đi nửa hành lang để nói cho họ biết."
+          effects: { spirit: -1 }
+    - id: seats
+      label: "Hỏi xem hai người có muốn đổi chỗ ngồi không"
+      outcomes:
+        - weight: 1
+          text: "Họ dời sang cùng một bên vách. Chỗ cũ bớt tiếng gọi, còn ở chỗ mới, hai người bắt đầu nói nhỏ được với nhau."
+          effects: { rancor: -1 }
+
+- id: al_norse_w3_hel_clay_pieces
+  status: draft
+  scene: [day, hearth]
+  title: "Mấy mảnh sành"
+  text: "Có người nhặt những mảnh sành nhiều màu để xếp hình quê cũ trên nền đá. Người khác vừa tới cũng nhận ra dáng bờ sông, nhưng nhớ khúc quanh theo một cách khác."
+  realms: [hel]
+  weight: 2
+  once: true
+  choices:
+    - id: both
+      label: "Chừa một khoảng để xếp thêm khúc sông thứ hai"
+      outcomes:
+        - weight: 1
+          text: "Đến khi xếp xong, hai người mới biết mình nhớ hai bờ khác nhau của cùng một dòng sông. Họ kiếm thêm mảnh sành để nối lại."
+          effects: { spirit: 2 }
+    - id: first
+      label: "Để người bày ra kể hết chuyện trước"
+      outcomes:
+        - weight: 1
+          text: "Người kia ngồi nghe tới cuối rồi mượn một mảnh xanh để chỉ đúng chỗ từng đứng. Hai người nhìn khúc sông nhỏ thêm một lúc lâu."
+          effects: { glory: 1, rancor: -1 }
+
+- id: al_norse_w3_hel_leaving_place
+  status: draft
+  scene: [night, hearth]
+  title: "Chỗ trống sau lời chào"
+  text: "Một người hay ngồi cùng bạn sắp rời Hel. Họ muốn để lại cái ghế thấp cho người cần, nhưng trong sảnh vẫn có người nghĩ ghế ấy phải bỏ trống để nhớ họ."
+  realms: [hel]
+  when: "year >= 8"
+  weight: 2
+  once: true
+  choices:
+    - id: offer
+      label: "Chuyển ghế ra chỗ người mới thường dừng lại"
+      outcomes:
+        - weight: 1
+          text: "Người đầu tiên ngồi xuống hỏi sao chiếc ghế vừa tầm đến vậy. Bạn kéo ghế lại gần và kể chuyện người chọn nó ngày trước."
+          effects: { spirit: 1, rancor: -1 }
+    - id: wait
+      label: "Để ghế ở chỗ cũ thêm một bữa"
+      outcomes:
+        - weight: 1
+          text: "Mọi người kể xong những chuyện còn nhớ rồi mới cùng nhấc ghế ra. Đêm ấy bạn nhớ rõ tiếng chân ghế cọ lên nền đá."
+          effects: { spirit: 1 }
+
+- id: al_norse_w3_hel_memory_smell
+  status: draft
+  scene: [night, hearth]
+  title: "Mùi trên mảnh áo"
+  text: "Một mảnh áo lấy ra khỏi hòm phảng phất mùi lá khô. Hai người nhận mình từng biết mùi ấy, nhưng lúc nhắc đến nơi chốn thì mỗi người lại nhớ một nơi."
+  realms: [hel]
+  when: "year >= 4"
+  weight: 2
+  once: true
+  choices:
+    - id: listen
+      label: "Nghe họ kể lần lượt về hai nơi"
+      outcomes:
+        - weight: 1
+          text: "Một người kể về bếp nhà, người kia kể về gác phơi lá. Khi ngồi xuống, bạn nhận ra mình còn nhớ một mùi tương tự ở nơi thứ ba."
+          effects: { spirit: 1, rancor: -1 }
+    - id: return
+      label: "Gấp áo lại và nhờ họ giữ riêng phần ký ức ấy"
+      outcomes:
+        - weight: 1
+          text: "Không ai tranh đúng sai nữa. Người cất áo chừa một khe trên nắp hòm, như thể muốn để mùi quen ở lại ngoài sảnh."
+          effects: { spirit: 1 }
+
+- id: al_norse_w3_hel_earlier_step
+  status: draft
+  scene: [day, fog]
+  title: "Tiếng bước lạc nhịp"
+  text: "Một người đi qua sảnh chậm hơn trước, mỗi lần gót chân chạm nền đá là mấy người lại nhìn theo. Họ hỏi bạn có chỗ nào yên hơn để đi lại một lát không."
+  realms: [hel]
+  weight: 2
+  once: true
+  choices:
+    - id: quiet
+      label: "Cùng họ đi ở hành lang vắng"
+      outcomes:
+        - weight: 1
+          text: "Ở hành lang, hai người đi chậm đến mức nghe được tiếng áo cọ vào nhau. Lúc về, họ nhờ bạn cứ giữ nhịp ấy."
+          effects: { spirit: 1, rancor: -1 }
+    - id: common
+      label: "Hỏi họ có muốn bạn đi cạnh ngay trong sảnh không"
+      outcomes:
+        - weight: 1
+          text: "Bạn bước theo nhịp của họ. Dãy ghế tách ra nhường lối, rồi ai nấy quay về với việc đang làm."
+          effects: { glory: 1, spirit: 1 }

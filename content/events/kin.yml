@@ -307,3 +307,422 @@
         - weight: 1
           text: "Hai người chào hỏi qua loa rồi mỗi người một ngả. Cả hai đều biết mình đã để tình bạn nguội dần."
           kin: [{ role: friend, bond: -2 }]
+
+
+# Keeping, changing and cautiously resuming ties across Life stages.
+
+- id: kin_wide_friend_side
+  status: draft
+  sensitive: true
+  title: "Hai ý trong một nhóm"
+  text: "Khi nhóm bàn xem nên chơi gì, {friend} có một ý riêng. Mấy đứa khác đã bỏ sang trò mới và giục bạn đi cùng."
+  when: "age >= 7 && age <= 12 && alive.friend > 0 && kin.estranged.friend == 0"
+  scene: [day]
+  weight: 3
+  once: true
+  choices:
+    - id: hear
+      label: "Ở lại nghe bạn nói hết"
+      outcomes:
+        - weight: 1
+          text: "{friend} nói nốt ý mình. Hai đứa làm thử, rồi nhớ lại lúc đầu chẳng ai chịu nghe hết câu."
+          effects: { happiness: 1 }
+          kin: [{ role: friend, bond: 4 }]
+    - id: follow
+      label: "Theo nhóm rồi rủ bạn chơi sau"
+      outcomes:
+        - weight: 1
+          text: "Bạn chơi nốt lượt với cả nhóm. Lúc quay lại, hai đứa vẫn còn đủ thời gian để thử ý của {friend}."
+          effects: { relations: 1 }
+          kin: [{ role: friend, bond: 1 }]
+
+- id: kin_wide_friend_confidence
+  status: draft
+  sensitive: true
+  title: "Chuyện chỉ kể với bạn"
+  text: "{friend} kể một chuyện làm người ấy bối rối và nhờ bạn giữ kín. Sau đó, một người quen hỏi bạn vì sao {friend} có vẻ khác mọi hôm."
+  when: "age >= 13 && age <= 19 && kin.close.friend > 0 && kin.estranged.friend == 0"
+  scene: [hearth]
+  weight: 4
+  once: true
+  choices:
+    - id: keep
+      label: "Nói đó là chuyện riêng của bạn ấy"
+      outcomes:
+        - weight: 1
+          text: "Người kia hỏi thêm một câu rồi thôi. Đến lần gặp sau, {friend} kể nốt điều lần trước còn bỏ dở."
+          effects: { relations: 1 }
+          kin: [{ role: friend, bond: 4 }]
+    - id: refer
+      label: "Gợi họ hỏi thăm trực tiếp"
+      outcomes:
+        - weight: 1
+          text: "Người kia đi tìm {friend}. Bạn đã giữ kín câu chuyện, nhưng lần tới cả hai muốn nói rõ nên hỏi thăm nhau đến đâu."
+          kin: [{ role: friend, bond: 1 }]
+
+- id: kin_wide_friend_cancel
+  status: draft
+  title: "Buổi hẹn phải dời"
+  text: "Bạn đã hẹn gặp {friend}, nhưng việc khác bỗng chen đúng lúc. Nếu đi, phần việc kia sẽ phải để sang hôm sau."
+  when: "age >= 20 && age <= 64 && alive.friend > 0 && kin.estranged.friend == 0"
+  scene: [day]
+  weight: 5
+  once: true
+  choices:
+    - id: meet
+      label: "Giữ đúng hẹn"
+      outcomes:
+        - weight: 1
+          text: "{friend} đã đợi sẵn. Hai người gặp nhau như đã hẹn, rồi bạn phải về sớm để thu xếp phần việc dở."
+          effects: { happiness: 1 }
+          kin: [{ role: friend, bond: 4 }]
+    - id: reschedule
+      label: "Báo sớm và hẹn ngày khác"
+      outcomes:
+        - weight: 1
+          text: "{friend} có thể đổi sang một ngày khác. Sau khi báo xong, bạn làm nốt việc mà không phải thấp thỏm sợ để người ấy đợi."
+          kin: [{ role: friend, bond: 1 }]
+
+- id: kin_wide_friend_split_cost
+  status: draft
+  title: "Phần tiền còn lẻ"
+  text: "Bạn và {friend} vừa mua chung một món dùng cho cả hai. Khi chia tiền, một phần lẻ vẫn chưa biết ai trả."
+  when: "age >= 19 && age <= 78 && alive.friend > 0 && kin.estranged.friend == 0"
+  scene: [market]
+  weight: 3
+  once: true
+  choices:
+    - id: take
+      label: "Nhận phần lẻ lần này"
+      outcomes:
+        - weight: 1
+          text: "Bạn trả nốt phần lẻ. {friend} cất tiền, hẹn lần sau để mình nhận phần đó."
+          effects: { money: -0.002 }
+          kin: [{ role: friend, bond: 3 }]
+    - id: agree
+      label: "Thống nhất cách chia cho những lần sau"
+      outcomes:
+        - weight: 1
+          text: "Hai người tính lại cho gọn. Khoản lần này được chia rõ, và lần sau khỏi phải đứng bàn mãi trước quầy."
+          effects: { relations: 1 }
+          kin: [{ role: friend, bond: 1 }]
+
+- id: kin_wide_friend_accept_boundary
+  status: draft
+  title: "Lời chào ngắn của bạn cũ"
+  text: "Một người quen nói {friend} muốn gửi lời chào. Lời nhắn chỉ có thế, không kèm lời hẹn hay đòi hỏi gì."
+  when: "age >= 24 && age <= 104 && alive.friend == 1 && kin.estranged.friend == 1"
+  scene: [envelope]
+  weight: 2
+  once: true
+  choices:
+    - id: answer
+      label: "Gửi lại một lời chào"
+      outcomes:
+        - weight: 3
+          text: "{friend} gửi thêm một lời hỏi thăm. Hai người có thể nói chuyện trở lại, bắt đầu từ những điều nhỏ nhất."
+          effects: { happiness: 2 }
+          kin: [{ role: friend, reconcile: true, bond: 7 }]
+        - weight: 2
+          text: "Bạn gửi lời chào, rồi không nghe thêm gì. Vậy cũng đủ cho lần này."
+    - id: wait
+      label: "Để lời chào dừng ở đây"
+      outcomes:
+        - weight: 1
+          text: "Bạn cảm ơn người chuyển lời. Hôm đó bạn không đáp thêm, và người ấy cũng không giục."
+
+- id: kin_wide_sibling_light
+  status: draft
+  sensitive: true
+  title: "Chỗ gần ngọn đèn"
+  text: "Cả bạn và {sibling} đều muốn ngồi ở chỗ sáng nhất trong nhà. Phần việc của hai người chưa xong, mà chỗ ấy chỉ đủ cho một người."
+  when: "age >= 7 && age <= 17 && alive.sibling > 0 && kin.estranged.sibling == 0 && \"sibling\" in home.with"
+  scene: [night, hearth]
+  weight: 5
+  once: true
+  choices:
+    - id: take_turns
+      label: "Chia nhau từng lượt"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm được một phần rồi nhường chỗ. Khi đến lượt lần nữa, {sibling} nhớ dịch đèn về phía bạn."
+          effects: { relations: 1 }
+          kin: [{ role: sibling, bond: 3 }]
+    - id: later
+      label: "Nhường chỗ rồi làm sau"
+      outcomes:
+        - weight: 1
+          text: "Bạn chờ cho việc bên kia xong. Đến khi ngồi vào chỗ sáng, mọi thứ xung quanh đã yên."
+          effects: { happiness: 1 }
+          kin: [{ role: sibling, bond: 1 }]
+
+- id: kin_wide_sibling_saved_item
+  status: draft
+  title: "Món đồ hai người từng dùng"
+  text: "{sibling} tìm thấy một món đồ hai người từng dùng chung và hỏi ai nên giữ. Nó đã cũ, nhưng bạn vẫn nhớ ngay mình từng dùng nó làm gì."
+  when: "age >= 19 && age <= 75 && alive.sibling > 0 && kin.estranged.sibling == 0"
+  scene: [hearth]
+  weight: 3
+  once: true
+  choices:
+    - id: offer
+      label: "Để người ấy giữ"
+      outcomes:
+        - weight: 1
+          text: "{sibling} vuốt qua vết sờn rồi cất món đồ. Hai người nói thêm vài chuyện lâu rồi chưa nhắc đến."
+          effects: { happiness: 1 }
+          kin: [{ role: sibling, bond: 3 }]
+    - id: ask
+      label: "Nói mình muốn giữ lần này"
+      outcomes:
+        - weight: 1
+          text: "{sibling} đưa cho bạn. Bạn cất món đồ đi và hẹn hôm khác sẽ mang ra cho hai người cùng xem."
+          kin: [{ role: sibling, bond: 1 }]
+
+- id: kin_wide_sibling_clear_due
+  status: draft
+  title: "Mượn một món đang cần"
+  text: "{sibling} hỏi mượn một món đồ bạn cũng sắp cần dùng. Hai người đều có thể đợi, nhưng chẳng ai muốn để việc của mình dở dang."
+  when: "age >= 22 && age <= 79 && alive.sibling > 0 && kin.estranged.sibling == 0"
+  scene: [day]
+  weight: 4
+  once: true
+  choices:
+    - id: lend
+      label: "Cho mượn và hẹn lúc trả"
+      outcomes:
+        - weight: 1
+          text: "{sibling} trả lại vào đúng lúc bạn cần. Hai người nhẹ cả người vì không ai phải đi tìm đồ."
+          effects: { happiness: 1 }
+          kin: [{ role: sibling, bond: 3 }]
+    - id: finish
+      label: "Xin dùng xong rồi mới cho mượn"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm xong việc rồi đem sang. {sibling} phải đợi một lát nhưng biết chính xác khi nào có thể bắt đầu."
+          kin: [{ role: sibling, bond: 1 }]
+
+- id: kin_wide_sibling_short_visit
+  status: draft
+  title: "Gặp lại một lúc"
+  text: "{sibling} nhờ người quen hỏi bạn có muốn gặp một lát ở chỗ cả hai đều dễ đi tới không. Người ấy để bạn tự chọn giờ."
+  when: "age >= 24 && age <= 104 && alive.sibling == 1 && kin.estranged.sibling == 1"
+  scene: [day]
+  weight: 2
+  once: true
+  choices:
+    - id: short
+      label: "Hẹn chỉ gặp một lát"
+      outcomes:
+        - weight: 3
+          text: "Hai người gặp nhau, nói được đôi câu mà không quay lại cuộc cãi cũ. Lúc chia tay, lần sau đã dễ hẹn hơn."
+          effects: { relations: 2 }
+          kin: [{ role: sibling, reconcile: true, bond: 6 }]
+        - weight: 2
+          text: "Hai người chỉ nói được chuyện đường đi. Bạn giữ đúng giờ đã hẹn và ra về khi thấy chưa thể nói thêm."
+          effects: { happiness: -1 }
+    - id: decline
+      label: "Nhắn lại rằng mình chưa sẵn sàng"
+      outcomes:
+        - weight: 1
+          text: "Người quen chuyển lời. Lời hẹn dừng lại ở đó, để sau này mỗi người còn có thể tự quyết định."
+
+- id: kin_wide_parent_make_space
+  status: draft
+  title: "Chỗ để đồ trong nhà"
+  text: "Cha hoặc mẹ muốn đổi chỗ một món vẫn dùng mỗi ngày cho dễ lấy. Chỗ mới vừa tầm người ấy, nhưng ở đúng nơi bạn thường đặt đồ."
+  when: "age >= 24 && age <= 80 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0 && home.parents > 0"
+  scene: [hearth]
+  weight: 3
+  once: true
+  choices:
+    - id: move
+      label: "Xê đồ của mình sang một bên"
+      outcomes:
+        - weight: 1
+          text: "Hai người dọn xong trong chốc lát. Lần sau cần lấy món ấy, cha hoặc mẹ tự với tay tới được."
+          effects: { relations: 1 }
+          kin: [{ role: parent, bond: 3 }]
+    - id: try_both
+      label: "Thử bố trí lại cả hai chỗ"
+      outcomes:
+        - weight: 1
+          text: "Bạn phải chuyển vài món nữa, nhưng cuối cùng cả hai đều có chỗ thuận tay. Hai người nhớ cách xếp mới dần qua từng ngày."
+          effects: { knowledge: 1 }
+          kin: [{ role: parent, bond: 2 }]
+
+- id: kin_wide_parent_short_stop
+  status: draft
+  title: "Buổi ghé qua ngắn"
+  text: "Bạn có thể ghé thăm cha hoặc mẹ, nhưng hôm nay chỉ có một quãng rảnh. Nếu đợi tới ngày rảnh hẳn, chưa biết bao giờ mới thu xếp được."
+  when: "age >= 25 && age <= 82 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0 && home.parents == 0 && !abroad"
+  scene: [hearth]
+  weight: 4
+  once: true
+  choices:
+    - id: stop
+      label: "Xin ghé qua một lát"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghé vừa đủ để ngồi uống một chén nước. Lúc ra về, cha hoặc mẹ nhắc lần sau cứ tới dù chỉ được ít phút."
+          effects: { happiness: 1 }
+          kin: [{ role: parent, bond: 4 }]
+    - id: book
+      label: "Hẹn một ngày có thể ở lâu hơn"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm được một ngày thuận tiện. Bạn dành sẵn quãng đó, khỏi phải vừa gặp vừa nhìn giờ."
+          kin: [{ role: parent, bond: 2 }]
+
+- id: kin_wide_parent_keys
+  status: draft
+  title: "Việc cha mẹ vẫn muốn tự làm"
+  text: "Cha hoặc mẹ nhắc tới một việc thường ngày vừa trở nên khó hơn. Người ấy muốn bạn chỉ giúp một đoạn để phần còn lại vẫn có thể tự làm."
+  when: "age >= 32 && age <= 86 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0 && home.parents == 0 && oldest_parent >= 65"
+  scene: [hearth]
+  weight: 5
+  once: true
+  choices:
+    - id: ask
+      label: "Hỏi xem nên giúp đúng chỗ nào"
+      outcomes:
+        - weight: 1
+          text: "Bạn giúp phần được nhờ rồi chờ. Khi việc xong, cha hoặc mẹ kể lại đoạn mình đã tự xoay xở như thế nào."
+          effects: { relations: 1 }
+          kin: [{ role: parent, bond: 4 }]
+    - id: offer
+      label: "Đề nghị làm cùng từ đầu tới cuối"
+      outcomes:
+        - weight: 1
+          text: "Hai người cùng làm nhanh hơn. Sau đó, cha hoặc mẹ chỉ rõ lần tới muốn tự giữ phần nào."
+          effects: { happiness: 1 }
+          kin: [{ role: parent, bond: 2 }]
+
+- id: kin_wide_parent_letter_open
+  status: draft
+  title: "Mảnh giấy gửi qua người quen"
+  text: "Cha hoặc mẹ gửi qua một người quen mảnh giấy hỏi bạn có khỏe không. Đã lâu hai người không gửi cho nhau một lời nào."
+  when: "age >= 23 && age <= 99 && alive.mother + alive.father == 1 && kin.estranged.parent == 1 && home.parents == 0 && facts.edu != \"\""
+  scene: [envelope]
+  weight: 2
+  once: true
+  choices:
+    - id: reply
+      label: "Viết lại vài dòng vừa đủ"
+      outcomes:
+        - weight: 3
+          text: "Mảnh giấy hồi đáp đến chậm, nhưng lần này cha hoặc mẹ kể thêm một chuyện trong nhà. Hai người đã có một chỗ để bắt đầu nói lại."
+          effects: { happiness: 2 }
+          kin: [{ role: parent, reconcile: true, bond: 6 }]
+        - weight: 2
+          text: "Bạn gửi hồi âm và không được trả lời thêm. Mấy dòng mình đã viết vẫn là điều bạn muốn người ấy biết."
+    - id: keep
+      label: "Giữ mảnh giấy, chưa hồi âm"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp mảnh giấy theo nếp cũ. Khi nào có lời muốn nói, bạn vẫn còn nhớ phải gửi qua đâu."
+
+- id: kin_wide_child_take_break
+  status: draft
+  sensitive: true
+  title: "Lúc con cần bạn ở cạnh"
+  text: "Bạn vừa định làm nốt một việc thì nghe tiếng con ở phòng bên. Việc kia có thể chờ, nhưng nếu dừng giữa chừng bạn sẽ phải làm lại một đoạn."
+  when: "age >= 23 && age <= 70 && alive.child > 0 && kin.estranged.child == 0 && home.children_here > 0 && alive.child == home.children_here"
+  scene: [hearth]
+  weight: 4
+  once: true
+  choices:
+    - id: pause
+      label: "Đặt việc xuống và sang với con"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở cạnh con tới khi con yên. Khi trở lại, bạn mất một lúc mới nối được phần đang làm."
+          effects: { happiness: 1 }
+          kin: [{ role: child, bond: 4 }]
+    - id: finish
+      label: "Làm xong đoạn này rồi sang"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm nốt phần dở và sang ngay. Con vẫn còn cần bạn, nhưng hai người có thể ở bên nhau mà bạn chẳng phải nghĩ tới chỗ làm dở nữa."
+          kin: [{ role: child, bond: 2 }]
+
+- id: kin_wide_child_advice
+  status: draft
+  title: "Lời khuyên cho con đã lớn"
+  text: "Một người con đã lớn kể với bạn về việc mình đang phân vân. Bạn đã từng gặp chuyện gần giống và có một cách nghĩ rất rõ."
+  when: "age >= 40 && age <= 110 && grown_children > 0 && grown_children == alive.child && kin.estranged.child == 0"
+  scene: [hearth]
+  weight: 5
+  once: true
+  choices:
+    - id: listen
+      label: "Hỏi con đang nghiêng về cách nào"
+      outcomes:
+        - weight: 1
+          text: "Con kể ra điều còn ngại nói. Nghe xong, bạn hiểu vì sao cách mình từng chọn chưa chắc hợp với con."
+          effects: { relations: 1 }
+          kin: [{ role: child, bond: 4 }]
+    - id: tell
+      label: "Kể lại lần mình phải quyết định"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể cả phần mình từng làm sai. Con nghe hết rồi nói mình sẽ cân nhắc phần nào có thể áp dụng được."
+          effects: { happiness: 1 }
+          kin: [{ role: child, bond: 2 }]
+
+- id: kin_wide_child_change_tradition
+  status: draft
+  title: "Chọn một nếp mới"
+  text: "Con đã lớn và muốn đổi cách cả nhà vẫn thu xếp những buổi gặp. Mấy lần trước, hai người đã to tiếng vì ai cũng muốn giữ cách của mình."
+  when: "age >= 45 && age <= 110 && grown_children > 0 && grown_children == alive.child && kin.estranged.child == 0"
+  scene: [hearth]
+  weight: 3
+  once: true
+  choices:
+    - id: trial
+      label: "Thử làm theo cách con đề nghị lần này"
+      outcomes:
+        - weight: 1
+          text: "Bạn mất một lúc mới quen với cách mới. Cuối buổi, bạn nhận ra cả hai vẫn có được phần thời gian mình mong."
+          effects: { happiness: 1 }
+          kin: [{ role: child, bond: 3 }]
+    - id: alternate
+      label: "Đề nghị thay đổi luân phiên"
+      outcomes:
+        - weight: 1
+          text: "Hai người thống nhất lần này chọn cách mới, lần sau quay về cách cũ. Con thấy mình có thể bàn tiếp nếu cách nào bất tiện."
+          effects: { relations: 1 }
+          kin: [{ role: child, bond: 3 }]
+    - id: pause_visits
+      label: "Xin tạm dừng những buổi gặp"
+      when: "alive.child == 1"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói cả hai nên thôi hẹn gặp một thời gian. Con không tranh luận thêm, chỉ dặn khi nào muốn nói chuyện lại thì cho con biết."
+          kin: [{ role: child, estrange: true }]
+          plan: { event: kin_wide_child_find_meeting, in_years: 3 }
+
+- id: kin_wide_child_find_meeting
+  status: draft
+  title: "Gặp ở một chỗ khác"
+  text: "Con đã lớn. Sau một thời gian không qua lại, con ngỏ ý gặp bạn ở một chỗ cả hai chưa từng tới cùng nhau."
+  when: "age >= 45 && age <= 110 && grown_children == 1 && alive.child == 1 && kin.estranged.child == 1"
+  planned: true
+  scene: [day]
+  weight: 2
+  once: true
+  choices:
+    - id: meet
+      label: "Chọn một chỗ và nhận lời"
+      outcomes:
+        - weight: 3
+          text: "Hai người tới nơi mà không phải đi qua những chỗ gợi chuyện cũ. Cuộc gặp kết thúc bằng một lời hẹn khác."
+          effects: { happiness: 2 }
+          kin: [{ role: child, reconcile: true, bond: 7 }]
+        - weight: 2
+          text: "Bạn và con ngồi một lát. Chưa ai tìm được lời để nói tiếp, nhưng cả hai có thể ra về mà không nặng lời."
+    - id: later
+      label: "Xin thêm thời gian rồi sẽ trả lời"
+      outcomes:
+        - weight: 1
+          text: "Con đồng ý chờ lời bạn. Bạn giữ lời hẹn ở đó, lần này biết rằng mình vẫn còn có thể nhận."

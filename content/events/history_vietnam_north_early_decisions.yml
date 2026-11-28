@@ -578,6 +578,175 @@
           text: "Phiên chợ đã tan, nhưng bạn bán nốt cho người đi đường với giá thấp hơn dự kiến."
           effects: { money: 0.02 }
 
+# Additional 1850-1900 decisions
+
+- id: hist_vn_hanoi_citadel_held_orders
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1850-1900
+  salience: major
+  scene: [city, market]
+  title: "Chỗ giao hàng sau khi thành đổi chủ"
+  text: "Sau khi quân Pháp đánh chiếm thành Hà Nội lần thứ hai, một người giao hàng từ ngoài thành không tìm thấy điểm giao cũ. Họ hỏi bạn có nên giữ hàng thêm một buổi hay đưa về bến."
+  when: 'year >= 1882 && year <= 1883 && age >= 12 && age <= 79 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ tìm người nhận ở chỗ họp chợ mới"
+      outcomes:
+        - weight: 1
+          text: "Người nhận lấy được hàng trước lúc phiên chợ tan. Bạn nghe thêm đoạn nào quanh thành vẫn còn phải đi vòng."
+          effects: {relations: 2, knowledge: 2}
+    - id: second
+      label: "Nhờ người ở bến đưa lời nhắn đi trước"
+      outcomes:
+        - weight: 1
+          text: "Người giao quay về bến cùng hàng còn nguyên. Đến chiều họ nhận được lời hẹn ở một nơi không phải đi vòng."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_vn_dyke_work_shared_mat
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1850-1900
+  scene: [village, rain]
+  title: "Chỗ hong áo ở chân đê"
+  text: "Người làng thay nhau qua đê đắp đất. Mấy chiếc áo ướt để chung trên tấm phên, một người sắp đổi phiên nhờ bạn tìm hộ chiếc có dây buộc màu sáng."
+  when: 'year >= 1874 && year <= 1894 && age >= 12 && age <= 17 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Tìm chiếc áo rồi xếp lại áo cho từng phiên"
+      outcomes:
+        - weight: 1
+          text: "Người ấy mặc đúng áo để về. Lượt sau tìm được đồ của mình ngay và treo lại tấm phên ở chỗ ráo."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Đưa họ tấm vải khô trong lúc chờ"
+      outcomes:
+        - weight: 1
+          text: "Họ đỡ lạnh rồi tự tìm lại áo. Bạn giữ được chỗ đứng dưới mái cho tới khi tạnh."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_vn_craft_market_place_token
+  status: draft
+  brief: vietnam_north/1850-1900
+  scene: [market, market_stall]
+  title: "Thẻ chỗ mất mặt chữ"
+  text: "Ở chợ phiên, người coi chợ thu tiền từng chỗ đặt hàng. Một người đem gốm tới làm mất dấu trên thẻ, mà chỗ thường ngồi vừa có người trải chiếu."
+  when: 'year >= 1869 && year <= 1895 && age >= 18 && age <= 61 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ người coi chợ xem lại lượt đã thu"
+      outcomes:
+        - weight: 1
+          text: "Người giữ sổ tìm được số tiền đã nhận. Họ chỉ chỗ mới đủ gần lối gánh đồ ra mà khỏi xô sang chiếu bên."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Giúp chuyển gốm qua chỗ còn trống"
+      outcomes:
+        - weight: 1
+          text: "Người bán bày được hàng trước giờ đông. Bạn đổi lại chỗ gánh đồ vào ngày sau để khỏi phải chen."
+          effects: {relations: 2, health: -1}
+
+- id: hist_vn_silversmith_carry_pouch
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1850-1900
+  scene: [city, desk]
+  title: "Túi vải theo đường phố nghề"
+  text: "Ở phố thợ bạc Hà Nội, người thợ sai mang một món nhỏ tới hiệu sửa khóa. Vừa ra cửa, người mang thấy túi bị tuột chỉ ở đáy và hỏi bạn có nên quay lại không."
+  when: 'year >= 1880 && year <= 1897 && age >= 14 && age <= 35 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Xin mượn túi khác, mang món đồ trở vào bọc lại"
+      outcomes:
+        - weight: 1
+          text: "Họ giao tới đúng hiệu dù chậm hơn một lượt. Người thợ dặn lần sau kiểm miệng túi ngay trên quầy."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Giúp giữ túi từ dưới đáy cho tới hiệu"
+      outcomes:
+        - weight: 1
+          text: "Hai người đến kịp trước lúc hiệu đóng cửa. Đường chỉ đứt thêm một đoạn nhưng món đồ vẫn còn nguyên."
+          effects: {relations: 2, health: -1}
+
+- id: hist_vn_hai_phong_rice_warehouse_dry
+  status: draft
+  brief: vietnam_north/1850-1900
+  scene: [market, rain]
+  title: "Chỗ khô giữa kho bến"
+  text: "Ghe gạo tới bến Hải Phòng giữa lúc kho đang xếp hàng. Mấy bao đặt sát vách ẩm cần chuyển ngay, mà xe kế đã đợi ngoài cửa."
+  when: 'year >= 1889 && year <= 1900 && age >= 20 && age <= 61 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ người đẩy xe chuyển bao vào giữa kho trước"
+      outcomes:
+        - weight: 1
+          text: "Số bao khô vẫn đi kịp chuyến. Người giữ kho cho bạn biết lối ra khác để xe sau khỏi phải đợi."
+          effects: {knowledge: 1, relations: 3}
+    - id: second
+      label: "Tách bao ẩm, hẹn cân lại vào ngày sau"
+      outcomes:
+        - weight: 1
+          text: "Bao khô rời kho trước. Người bên kho có thêm việc, còn bạn bớt một buổi đứng canh hàng."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_vn_citadel_rubble_passage
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1850-1900
+  scene: [city, day]
+  title: "Trẻ đi vòng qua chân thành"
+  text: "Đợt phá thành Hà Nội để mở phố làm lối qua tường cũ bị chắn. Một nhóm trẻ định chạy qua đống gạch để về sớm, còn người đang dỡ gạch bảo chờ họ chuyển xong."
+  when: 'year >= 1894 && year <= 1897 && age >= 12 && age <= 17 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn nhóm đi vòng theo lối còn thông"
+      outcomes:
+        - weight: 1
+          text: "Mọi người về có muộn một chút. Lần sau, mấy người bày hàng ven lối biết nhắc cả nhóm đi đường nào."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Đợi người chuyển gạch dọn xong một lượt"
+      outcomes:
+        - weight: 1
+          text: "Sau khi dọn, họ chỉ chỗ bước qua an toàn. Bạn biết giờ nào nên tránh con đường này vào ngày khác."
+          effects: {knowledge: 2, happiness: -1}
+
+- id: hist_vn_parish_school_door_board
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1850-1900
+  scene: [village, desk]
+  title: "Tấm bảng ngoài cửa nhà xứ"
+  text: "Trẻ học chữ Quốc ngữ ở một lớp của nhà xứ dùng chung bảng viết. Trời sáng, người dạy mang bảng ra cửa, nhưng gió lật mấy tờ bài đặt bên cạnh."
+  when: 'year >= 1878 && year <= 1897 && age >= 8 && age <= 14 && in_school && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Tìm hai hòn đá nhỏ giữ mép bài"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm tiếp tục tập chữ ngay ngoài cửa. Người dạy nhờ bạn cất hai hòn đá để buổi sau dùng lại."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Đề nghị mang bài vào trong, để bảng ngoài hiên"
+      outcomes:
+        - weight: 1
+          text: "Tờ bài khỏi bay. Mấy người lần lượt ra xem chữ rồi vào viết, phải chờ lâu hơn một chút."
+          effects: {knowledge: 1, happiness: 1}
+
 - id: hist_vn_early_bridge_gang
   status: reviewed
   sensitive: true
@@ -957,6 +1126,7 @@
   status: reviewed
   sensitive: true
   brief: vietnam_north/1900-1945
+  salience: major
   scene: [village, famine]
   title: "Tiếng gõ cửa của người đói"
   text: "Giữa nạn đói, một gia đình lạ từ làng xa gõ cửa xin ăn. Bồ gạo nhà bạn chỉ còn đủ cho mình đến tháng sau."

@@ -611,6 +611,463 @@
 
 # russia/1900-1945
 
+# Additional 1850-1900 decisions
+
+- id: hist_ru_early_emancipation_child_sheet
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, desk]
+  title: "Tờ chiếu gấp tư"
+  text: "Sau khi có chiếu giải phóng nông nô tư hữu, một người lớn mượn được bản chép và nhờ bạn lần trang. Hai nhà trong xóm muốn nghe, mà tờ giấy bắt đầu rách nếp."
+  when: 'year >= 1861 && year <= 1862 && age >= 9 && age <= 12 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Giữ tờ giấy mở để người lớn đọc cho cả xóm"
+      outcomes:
+        - weight: 1
+          text: "Mấy người nghe phát hiện họ đã nhầm chuyện được tự do với chuyện được giao ruộng. Tờ giấy còn nguyên khi bạn trả."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Giúp bọc lại giấy rồi mang sang từng nhà"
+      outcomes:
+        - weight: 1
+          text: "Hai nhà được xem vào hai buổi khác nhau. Người giữ bản chép cảm ơn vì tờ giấy không rách thêm."
+          effects: {relations: 3, happiness: 1}
+
+- id: hist_ru_early_redemption_land_compare
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, ledger]
+  title: "Hai khoản trên tờ tính ruộng"
+  text: "Một nhà vừa nhận tờ tính tiền chuộc ruộng sau giải phóng nông nô. Họ muốn biết khoản nào phải nộp năm nay và khoản nào là số còn nợ."
+  when: 'year >= 1868 && year <= 1888 && age >= 17 && age <= 56 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Ngồi giúp họ tách từng khoản"
+      outcomes:
+        - weight: 1
+          text: "Người nhà đem đúng số cần nộp và giữ gạo cho đến phiên chợ. Bạn biết lần sau nên tìm con số ở dòng nào."
+          effects: {knowledge: 2, relations: 2, health: -1}
+    - id: second
+      label: "Nhờ người ghi sổ làng giải thích lại"
+      outcomes:
+        - weight: 1
+          text: "Tới buổi sau, họ có được lời giải thích ngay từ người lập sổ. Bạn giữ được giờ làm của mình."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_ru_early_land_strip_footpath
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, spring]
+  title: "Lối qua mảnh ruộng chia lại"
+  text: "Sau lần công xã chia lại ruộng, đường đi tắt bỗng cắt ngang phần đất mới của một nhà. Người giữ ruộng muốn rào luôn, còn cả xóm quen đi qua để tới chợ."
+  when: 'year >= 1865 && year <= 1884 && age >= 15 && age <= 51 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ đo một lối dọc theo bờ"
+      outcomes:
+        - weight: 1
+          text: "Lối dài thêm một đoạn nhưng chừa được luống mới gieo. Mấy người vẫn đi tắt trước đó sang giúp chuyển rào."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Dùng đường vòng và báo trước cho hàng xóm"
+      outcomes:
+        - weight: 1
+          text: "Người giữ ruộng đặt rào ngay trong ngày. Cả xóm đi xa hơn nhưng khỏi giẫm phải mầm cây."
+          effects: {happiness: 1, health: -1}
+
+- id: hist_ru_early_redemption_due_day
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, ledger]
+  title: "Buổi chợ trùng ngày nộp"
+  text: "Đến ngày nộp khoản chuộc ruộng, một nhà định mang lúa ra bán cho kịp giờ, nhưng xe của họ gãy càng. Họ hỏi bạn có thể đổi lượt sang chợ với họ không."
+  when: 'year >= 1870 && year <= 1894 && age >= 23 && age <= 68 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhường chuyến đầu cho họ"
+      outcomes:
+        - weight: 1
+          text: "Nhà ấy nộp kịp, còn bạn phải chờ phiên chiều và bán được ít hơn."
+          effects: {relations: 3, money: -0.08}
+    - id: second
+      label: "Đi đúng lượt, giúp họ đặt chỗ chuyến sau"
+      outcomes:
+        - weight: 1
+          text: "Họ đưa được lúa đi muộn hơn. Người thu tiền cho họ nộp vào hôm khác, sau một chuyến đi hỏi thêm."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_ru_early_zemstvo_book_bundle
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, desk]
+  title: "Bọc sách trên xe trượt"
+  text: "Hội đồng địa phương gửi thêm sách vỡ lòng đến trường làng. Bọc sách nặng và muốn kéo về phải đi qua đoạn đường có tuyết dồn cao đến đầu gối."
+  when: 'year >= 1870 && year <= 1885 && age >= 9 && age <= 15 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Rủ một bạn cùng kéo bọc về"
+      outcomes:
+        - weight: 1
+          text: "Các cuốn sách tới nơi trước giờ đọc. Hai đứa được chọn sách trước rồi thay nhau cất xe."
+          effects: {relations: 2, knowledge: 2, health: -1}
+          deeds: [service]
+    - id: second
+      label: "Quay về tìm người lớn ra nhận"
+      outcomes:
+        - weight: 1
+          text: "Bọc sách khô nguyên tới trường. Bạn không phải lội thêm một lượt qua đoạn đường tuyết."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_ru_early_zemstvo_clinic_visit
+  status: draft
+  brief: russia/1850-1900
+  scene: [village, envelope]
+  title: "Mẩu giấy ghi giờ thầy thuốc đến"
+  text: "Người làm ở trạm xá của hội đồng địa phương gửi lịch thăm làng. Một xóm ở xa chưa nhận được tin, trong lúc bạn đã có việc khác phải đi."
+  when: 'year >= 1872 && year <= 1891 && age >= 19 && age <= 68 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Rẽ qua nói giờ hẹn cho từng nhà"
+      outcomes:
+        - weight: 1
+          text: "Buổi khám có thêm mấy người tới kịp. Bạn về muộn nhưng người ở xóm xa đốt lửa đợi bạn sưởi tay."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Nhờ người đưa hàng ghé báo lúc quay về"
+      outcomes:
+        - weight: 1
+          text: "Tin đến chậm hơn dự tính. Người đưa hàng gặp được người coi xóm và nhờ họ chuyển lời cho những nhà còn lại."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_ru_early_zemstvo_road_snow
+  status: draft
+  brief: russia/1850-1900
+  scene: [village, snow]
+  title: "Đường vòng sau đợt tuyết"
+  text: "Hội đồng địa phương sửa đường chính, nhưng đoạn qua đồng vừa bị tuyết vùi. Người đánh xe hỏi bạn có nên xin dọn đường vòng trước để mang khách đến trạm xá không."
+  when: 'year >= 1868 && year <= 1882 && age >= 18 && age <= 62 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Đi cùng để chỉ đoạn đường dễ dọn"
+      outcomes:
+        - weight: 1
+          text: "Một xe qua được trước tối. Đến lúc xong, bạn phải đi bộ phần đường mà mình định ngồi xe."
+          effects: {relations: 3, health: -2}
+    - id: second
+      label: "Gửi lời nhắn rồi đợi đường chính thông"
+      outcomes:
+        - weight: 1
+          text: "Xe không mắc lại ngoài đồng. Người cần qua trạm xá đổi giờ đi và đợi thêm một buổi."
+          effects: {happiness: 1, relations: -1}
+
+- id: hist_ru_early_volga_seed_sample
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, famine]
+  title: "Mẻ hạt nhẹ sau vụ mất"
+  text: "Sau vụ mất mùa ở vùng sông Volga, người đi lấy tin hỏi làng còn gì để gieo vụ tới. Một nhà đem ra nắm hạt lép và muốn bạn kể rõ vì sao họ hết giống."
+  when: 'year >= 1891 && year <= 1892 && age >= 21 && age <= 68 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nói rõ số giống còn lại"
+      outcomes:
+        - weight: 1
+          text: "Người đi hỏi ghi tách hạt làm giống khỏi phần để ăn. Làng nhận được lời hẹn hỏi thêm nơi cấp giống."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Nhờ họ ghi cả những nhà khác đang thiếu"
+      outcomes:
+        - weight: 1
+          text: "Họ quay lại hỏi thêm mấy nhà. Bản ghi xong muộn nhưng có đủ tên người cần giống."
+          effects: {relations: 2, health: -1}
+
+- id: hist_ru_early_volga_relief_message
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, famine]
+  title: "Lịch phát bữa bên kia đồng"
+  text: "Trong nạn đói, một bếp cứu tế dời buổi phát bữa vì xe lương thực đến chậm. Một người chạy tin nhờ bạn báo cho nhóm đang tới từ xóm bên."
+  when: 'year >= 1891 && year <= 1892 && age >= 12 && age <= 17 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Đi đón những người đang đi giữa đồng"
+      outcomes:
+        - weight: 1
+          text: "Họ quay về trước khi lạnh thêm, rồi cử người trở lại hỏi vào hôm sau. Bạn lấm bùn tới đầu gối."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Đợi cạnh bếp để chỉ giờ mới khi họ tới"
+      outcomes:
+        - weight: 1
+          text: "Người đầu tiên biết giờ vừa kịp báo lại cho cả nhóm. Bạn xin được chỗ ngồi trong lúc đợi."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_ru_early_volga_cart_share
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, snow, famine]
+  title: "Chuyến xe chở bột tới bếp"
+  text: "Xe bột cho bếp cứu đói chưa qua được lối tuyết. Người chở hỏi mấy nhà ai có thể nhận ít bao trên xe nhỏ để đi nốt đoạn đường."
+  when: 'year >= 1891 && year <= 1892 && age >= 28 && age <= 67 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Giúp chuyển bao cho xe nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Bếp nhận đủ bột cho buổi sau. Bạn về muộn, còn người chở quay lại gom nốt những thứ khác."
+          effects: {relations: 3, health: -2}
+          deeds: [charity]
+    - id: second
+      label: "Giữ xe cùng người chở chờ đường thông"
+      outcomes:
+        - weight: 1
+          text: "Không bao nào bị ướt hay rách. Bếp phải nấu ít hơn hôm đó, rồi mới nhận đủ vào hôm sau."
+          effects: {happiness: 1, relations: -1}
+
+- id: hist_ru_early_rail_misrouted_crate
+  status: draft
+  brief: russia/1850-1900
+  scene: [city, envelope]
+  title: "Địa danh trên đáy thùng"
+  text: "Một kiện hàng đi tàu về ga, mặt ngoài chỉ còn mẩu tên đã rách. Người giữ kho nhờ bạn xem phía đáy thùng còn dấu của người gửi hay không."
+  when: 'year >= 1878 && year <= 1894 && age >= 19 && age <= 60 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Đối chiếu dấu dưới thùng với phiếu hàng"
+      outcomes:
+        - weight: 1
+          text: "Kiện được chuyển đúng ga cùng chuyến sau, khỏi nằm chờ thêm một tuần. Người giữ kho nhớ bạn lần đi hỏi giá cước."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Để nguyên kiện và gửi thư hỏi nơi gửi"
+      outcomes:
+        - weight: 1
+          text: "Thư hồi âm cho biết chính xác địa chỉ. Kiện đến trễ nhưng người nhận biết vì sao phải đợi."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_ru_early_rail_camp_boot_mender
+  status: draft
+  brief: russia/1850-1900
+  scene: [village, snow]
+  title: "Đôi ủng gửi từ lán dựng đường"
+  text: "Từ khi các đoạn đường sắt về phía Siberia bắt đầu được xây, người nhà dọc tuyến nhận đồ của thợ mang về sửa. Một người quen muốn gửi mấy đôi ủng theo xe bạn đã hẹn."
+  when: 'year >= 1891 && year <= 1900 && age >= 20 && age <= 66 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Gom đồ sửa vào một chuyến chung"
+      outcomes:
+        - weight: 1
+          text: "Người thợ giày sửa được cả lượt và trả đúng xe về. Bạn nhận một phần tiền người thợ trả cho việc gom đồ."
+          effects: {money: 0.09, relations: 2}
+          skills: {commerce: 1}
+          deeds: [trade]
+    - id: second
+      label: "Giao cho người quen mượn chỗ xe riêng"
+      outcomes:
+        - weight: 1
+          text: "Đôi ủng được trả chậm hơn nhưng tránh thất lạc giữa nhiều gói. Bạn không phải giữ sổ đồ gửi."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_ru_early_rail_platform_board
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [city, rain]
+  title: "Tấm ván qua chỗ đọng nước"
+  text: "Một xe chở khách đến ga khi sân vừa đọng nước. Nhân viên nhờ bạn chuyển một tấm ván ngắn tới lối xuống xe, chỗ có người mang nhiều đồ đang đợi."
+  when: 'year >= 1885 && year <= 1900 && age >= 12 && age <= 17 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Chuyển ván tới ngay"
+      outcomes:
+        - weight: 1
+          text: "Những giỏ đồ được đưa qua khô ráo. Đôi giày của bạn vẫn ướt vì phải lội xuống kê ván."
+          effects: {relations: 2, health: -1}
+    - id: second
+      label: "Đi gọi người cầm thêm ván"
+      outcomes:
+        - weight: 1
+          text: "Hai người làm được lối dài hơn. Khách đợi một lúc nhưng khỏi phải nhấc giỏ qua vũng sâu."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_ru_early_hearth_bread_turn
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [village, hearth]
+  title: "Lượt bánh cuối trong lò"
+  text: "Bếp lò giữ hơi nóng đủ nướng thêm một mẻ. Người hàng xóm đem bột tới đúng lúc nhà bạn muốn hong nốt đồ ướt. Bạn được nhờ trông lò."
+  when: 'year >= 1859 && year <= 1878 && age >= 9 && age <= 16 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Đợi bánh chín rồi hong đồ"
+      outcomes:
+        - weight: 1
+          text: "Mùi bánh vào tận gian trong. Bạn ôm đống đồ ẩm chờ khá lâu, nhưng người hàng xóm cắt riêng cho bạn một góc bánh."
+          effects: {relations: 2, health: -1}
+    - id: second
+      label: "Để dành hơi nóng cho quần áo"
+      outcomes:
+        - weight: 1
+          text: "Đồ khô kịp trước tối. Người hàng xóm hẹn hôm khác mang bột sang và lần này đi về tay không."
+          effects: {health: 1, happiness: 1}
+
+- id: hist_ru_early_market_harness_repair
+  status: draft
+  brief: russia/1850-1900
+  scene: [market, rain]
+  title: "Dây kéo đứt trước ngày chợ"
+  text: "Một người làm thuê theo mùa sắp đi phiên chợ thì dây kéo xe đứt. Người thợ da đang bận, còn bạn biết một nhà có dây dùng tạm."
+  when: 'year >= 1873 && year <= 1890 && age >= 21 && age <= 63 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Đi mượn dây và đứng tên giúp"
+      outcomes:
+        - weight: 1
+          text: "Xe đi được trước trưa. Hôm sau người đánh xe trả dây và đem biếu nhà cho mượn một ít bánh."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Chở giúp một phần hàng tới chợ"
+      outcomes:
+        - weight: 1
+          text: "Họ bán được ít hàng trong ngày. Bạn được chia tiền công, nhưng chuyến sau xe vẫn phải nằm lại để sửa."
+          effects: {money: 0.08, relations: 1}
+
+- id: hist_ru_early_riot_glazier_window
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  brief: russia/1850-1900
+  scene: [city, rain]
+  title: "Khung cửa kính sau đêm bạo động"
+  text: "Sau đợt bạo động nhắm vào người Do Thái, một nhà trong phố còn nguyên đồ đạc nhưng mất kính cửa hàng. Người thợ kính hỏi bạn có thể giúp che mưa trong lúc họ đi lấy khung khác không."
+  when: 'year >= 1881 && year <= 1882 && age >= 22 && age <= 64 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Che tạm cửa và ở lại đỡ chuyển đồ"
+      outcomes:
+        - weight: 1
+          text: "Hàng trong cửa không ướt thêm. Người nhà sắp được chỗ ngủ khô và mời bạn uống một chén trà nóng."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Giúp họ mang đồ sang kho bên cạnh"
+      outcomes:
+        - weight: 1
+          text: "Cửa hàng chưa mở lại được, nhưng đồ quý được cất khô. Nhà bên đồng ý cho họ giữ chỗ đến hết tuần."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_ru_early_riot_distant_letter
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [city, envelope]
+  title: "Tin gửi tới người thân ở xa"
+  text: "Sau tin bạo động nhắm vào người Do Thái ở miền nam Đế quốc Nga, một người quen muốn báo tin họ vẫn an toàn cho họ hàng. Họ cầm thư mà chưa biết địa chỉ nhà mới."
+  when: 'year >= 1881 && year <= 1882 && age >= 15 && age <= 57 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Giúp tìm địa chỉ qua một người cùng phố"
+      outcomes:
+        - weight: 1
+          text: "Người ấy nhớ tên con phố vừa đổi nhà. Lá thư đi đúng nơi và có người gửi tin lại."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Giữ thư đến khi có địa chỉ chắc chắn"
+      outcomes:
+        - weight: 1
+          text: "Thư đi chậm hơn một chuyến. Người viết quay lại bổ sung dòng nhắn rằng cả nhà đã có nơi ở."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_ru_early_factory_shared_corner
+  status: draft
+  brief: russia/1850-1900
+  scene: [city, hearth]
+  title: "Chỗ treo áo trong phòng thuê"
+  text: "Phố gần xưởng có nhiều người từ làng lên làm công và thuê chung một góc nhà. Một người ở cùng phòng hỏi có thể dời móc áo để họ treo đồ ướt qua đêm không."
+  when: 'year >= 1878 && year <= 1898 && age >= 18 && age <= 52 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Dời đồ, nhường một phần vách gần lò"
+      outcomes:
+        - weight: 1
+          text: "Áo của họ khô trước ca sớm. Bạn phải thu xếp lại chỗ ngồi, nhưng hôm sau họ chừa thêm chỗ cho bạn."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Giúp họ tìm chỗ phơi ngoài buồng"
+      outcomes:
+        - weight: 1
+          text: "Quần áo khô chậm hơn. Hai người giữ được lối đi trong phòng và thống nhất chỗ phơi vào lần mưa tới."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_ru_early_factory_meal_clock
+  status: draft
+  sensitive: true
+  brief: russia/1850-1900
+  scene: [city, day]
+  title: "Phần ăn trước hồi còi"
+  text: "Ở phố xưởng, người bán thức ăn múc chậm vào giờ nghỉ ca. Người đứng đầu hàng xin mua luôn cả phần của mấy người phía sau, còn người bán sợ tính nhầm tiền."
+  when: 'year >= 1883 && year <= 1900 && age >= 16 && age <= 54 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Đếm đủ phần cho từng người rồi chuyển cùng lượt"
+      outcomes:
+        - weight: 1
+          text: "Mọi người về cổng xưởng trước hồi còi. Người bán nhớ cách bạn chia, lần sau đặt sẵn thêm mấy cái bát."
+          effects: {knowledge: 1, relations: 2}
+    - id: second
+      label: "Xếp từng lượt và nhường người sắp vào ca"
+      outcomes:
+        - weight: 1
+          text: "Bạn ăn muộn hơn, nhưng người bán không lẫn món và có người giữ hộ bạn chỗ ngồi."
+          effects: {relations: 2, health: -1}
+
 - id: hist_ru_early_strike_box
   status: reviewed
   sensitive: true

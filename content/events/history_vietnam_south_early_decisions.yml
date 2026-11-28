@@ -537,6 +537,366 @@
           text: "Bạn đi hội vui, nhưng đến lượt nhà bạn có ít người sang giúp."
           effects: { happiness: 2, relations: -1 }
 
+# Additional 1850-1900 decisions
+
+- id: hist_vs_river_decree_ferry
+  status: draft
+  sensitive: true
+  brief: vietnam_south/1850-1900
+  salience: major
+  scene: [market, day]
+  title: "Bến đò sau năm đổi chủ"
+  text: "Sau khi Pháp sáp nhập ba tỉnh miền Tây, tin đổi chính quyền tới một bến đò trong vùng. Người đưa đò ngại bến đò phải đổi chỗ đón khách. Một nhóm đi chợ nhờ bạn hỏi lại."
+  when: 'year >= 1867 && year <= 1869 && age >= 10 && age <= 85'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Ra hỏi người lái đò rồi báo cho cả nhóm"
+      outcomes:
+        - weight: 1
+          text: "Chỗ đón vẫn ở bến cũ. Bạn về cùng nhóm trước tối, còn người chèo đò nhờ lần sau nói giúp giờ đổi chuyến."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Đợi ở chợ tới khi có tin chắc chắn"
+      outcomes:
+        - weight: 1
+          text: "Một người từ bến lên báo đò vẫn chạy. Cả nhóm sang được bờ bên kia khi chợ đã vãn."
+          effects: {happiness: -1, health: 1}
+
+- id: hist_vs_canal_silt_steps
+  status: draft
+  sensitive: true
+  brief: vietnam_south/1850-1900
+  scene: [stilt_house, rain]
+  title: "Bậc đất trước giờ nước ròng"
+  text: "Con rạch mới đào đưa thêm ghe tới xóm. Nước rút để lộ một bậc đất trơn, người có hàng muốn để lại một tấm ván cho khách bước xuống."
+  when: 'year >= 1872 && year <= 1895 && age >= 15 && age <= 63 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng đặt ván ở lối ghe hay ghé"
+      outcomes:
+        - weight: 1
+          text: "Người xuống ghe đỡ trượt. Bạn phải dời ván mỗi khi nước đổi, nhưng người chèo ghe hứa giúp."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Dẫn khách sang bậc đất có cọc vịn"
+      outcomes:
+        - weight: 1
+          text: "Mọi người đi thêm một đoạn song tránh được chỗ trơn. Người có hàng đem ván về dùng trong kho."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_vs_rice_mill_sample_tray
+  status: draft
+  brief: vietnam_south/1850-1900
+  scene: [market, ledger]
+  title: "Mâm gạo đem so ở vựa"
+  text: "Vựa gạo nhận hai mẻ xay để bán về Chợ Lớn. Một người muốn cất riêng mẻ có nhiều tấm nhưng nhãn bị rơi khỏi cả hai bao."
+  when: 'year >= 1875 && year <= 1892 && age >= 18 && age <= 63 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ người xay thử so hai nắm gạo"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận ra ngay mẻ đã sàng lại. Người mua nhận đủ loại đã hẹn và bớt phải cân lần nữa."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Giữ cả hai bao chờ người đã giao mẻ xay"
+      outcomes:
+        - weight: 1
+          text: "Người giao quay lại và nhận ra dây buộc. Đến chiều mẻ gạo mới ra khỏi vựa."
+          effects: {relations: 1, happiness: -1}
+
+- id: hist_vs_rice_delta_freight_shed
+  status: draft
+  brief: vietnam_south/1850-1900
+  scene: [market, rain]
+  title: "Mái che trước giờ cân"
+  text: "Gạo từ các ghe vào Chợ Lớn còn phải đợi cân. Một chủ hàng muốn mượn góc mái che đặt bao, người khuân vác lại cần lối qua."
+  when: 'year >= 1887 && year <= 1900 && age >= 19 && age <= 62 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng kê bao dọc mép tường để chừa lối"
+      outcomes:
+        - weight: 1
+          text: "Xe vẫn qua được, bao gạo không bị mưa tạt. Chủ hàng nhờ bạn quay lại giúp ở chuyến sau."
+          effects: {relations: 2, health: -1, money: 0.04}
+    - id: second
+      label: "Nhờ vựa cho dời giờ cân tới khi tạnh"
+      outcomes:
+        - weight: 1
+          text: "Bao gạo ở nguyên trên ghe. Người khuân vác xong việc sớm hơn, còn người bán phải đợi thêm một buổi."
+          effects: {happiness: 1, relations: 1}
+
+- id: hist_vs_train_market_first_cart
+  status: draft
+  sensitive: true
+  brief: vietnam_south/1850-1900
+  scene: [market, day]
+  title: "Xe chở rau không kịp chuyến sớm"
+  text: "Tuyến Sài Gòn–Mỹ Tho đưa thêm khách tới ga. Người trồng rau gần đó tính gửi một giỏ rau ra bán, nhưng xe nhà họ tới sau giờ tàu chạy."
+  when: 'year >= 1885 && year <= 1895 && age >= 16 && age <= 56 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng mang rau sang phiên chợ cạnh ga"
+      outcomes:
+        - weight: 1
+          text: "Rau bán được ngay cho khách vừa xuống. Người trồng nhờ bạn tính giờ mang giỏ ra sớm hơn hôm sau."
+          effects: {relations: 2, money: 0.05}
+    - id: second
+      label: "Gửi nhờ một chuyến ghe quanh vùng"
+      outcomes:
+        - weight: 1
+          text: "Giỏ đi chậm hơn tàu nhưng rau còn tươi khi tới tay người bán. Bạn tránh mất buổi ở ga."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_vs_rail_ferry_shared_queue
+  status: draft
+  sensitive: true
+  brief: vietnam_south/1850-1900
+  scene: [stilt_house, day]
+  title: "Chuyến đò sau khi tàu tới"
+  text: "Sau khi tàu đến, khách xuống tìm đò đi tiếp. Một người lái đò chỉ còn chỗ cho vài giỏ hàng và nhờ bạn hỏi xem giỏ nào cần tới chợ sớm."
+  when: 'year >= 1886 && year <= 1900 && age >= 12 && age <= 17 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Tìm người gửi hàng cần đi chuyến này"
+      outcomes:
+        - weight: 1
+          text: "Hai giỏ rau kịp tới chợ. Người gửi còn lại đồng ý chờ vì hàng của họ giữ lâu được."
+          effects: {relations: 2, knowledge: 1}
+    - id: second
+      label: "Báo giờ đò sau để người có hàng tự tính"
+      outcomes:
+        - weight: 1
+          text: "Một nhà để giỏ lại chờ chuyến sau. Người lái đò đi đúng giờ và nhắc bạn nhớ lối đón khách."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_vs_khmer_temple_lost_basket
+  status: draft
+  sensitive: true
+  brief: vietnam_south/1850-1900
+  scene: [village, altar]
+  title: "Giỏ tre để nhờ ngoài chùa"
+  text: "Khách qua một xóm Khmer ghé chùa lễ rồi ra bến. Hai người để giỏ ở cùng một chỗ, khi quay lại chỉ còn một giỏ ngay cạnh chân cột."
+  when: 'year >= 1870 && year <= 1898 && age >= 12 && age <= 31 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Hỏi người quét sân có thấy giỏ được dời đi đâu"
+      outcomes:
+        - weight: 1
+          text: "Người quét sân chỉ chỗ đã dời giỏ cho khỏi nắng. Khách lấy đúng đồ và kịp ra bến."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Đứng giữ giỏ còn lại để khách kia quay về tìm"
+      outcomes:
+        - weight: 1
+          text: "Hai khách gặp lại bên cột và nhận ra mỗi người đã cầm một món của người kia."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_vs_cholon_hall_guest_board
+  status: draft
+  sensitive: true
+  brief: vietnam_south/1850-1900
+  scene: [city, day]
+  title: "Tấm phản chờ người đi ghe"
+  text: "Ở Chợ Lớn, một hội quán giúp người mới tới tìm chỗ nghỉ. Một người quen hỏi bạn có biết nhà trọ nào nhận người đến sau chuyến ghe cuối hay không."
+  when: 'year >= 1881 && year <= 1900 && age >= 18 && age <= 56 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Hỏi trước một nhà trọ gần bến rồi chuyển lời"
+      outcomes:
+        - weight: 1
+          text: "Người mới tới có chỗ ngủ khi đường đã vắng. Nhà trọ nhận người muộn nhưng xin được báo trước lần sau."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Chỉ họ quay lại hội quán hỏi người trực"
+      outcomes:
+        - weight: 1
+          text: "Người trực tìm được nhà trọ ở đường khác. Bạn tới bến đúng giờ mà vẫn biết họ đã có chỗ."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_vs_giadinhs_notice_rice_scale
+  status: draft
+  sensitive: true
+  brief: vietnam_south/1850-1900
+  scene: [market, desk]
+  title: "Tờ báo gấp quanh quả cân"
+  text: "Một người đem Gia Định Báo ra chợ. Vài người muốn nghe đọc trong lúc đợi cân gạo, nhưng người cầm báo phải sang sạp khác trước khi hết lượt."
+  when: 'year >= 1865 && year <= 1886 && age >= 15 && age <= 46 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ họ để lại báo cho người biết chữ trong chợ"
+      outcomes:
+        - weight: 1
+          text: "Người đọc xong một mẩu rồi cất báo khô dưới mái. Khách đến muộn được nghe lại vào cuối buổi."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Đưa họ đi trước, hẹn lần sau đọc vào đầu chợ"
+      outcomes:
+        - weight: 1
+          text: "Người cầm báo giữ được hẹn ở sạp kia. Hôm sau, họ quay lại sớm và đem theo tờ báo còn nguyên."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_vs_quoc_ngu_class_slate
+  status: draft
+  sensitive: true
+  brief: vietnam_south/1850-1900
+  scene: [city, desk]
+  title: "Hai nét chữ trên bảng con"
+  text: "Ở một trường dạy chữ Quốc ngữ, tấm bảng con của bạn bị mẻ cạnh. Người ngồi bên muốn cho mượn bảng, nhưng họ cũng cần làm xong bài."
+  when: 'year >= 1876 && year <= 1898 && age >= 8 && age <= 14 && in_school && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng chia bảng thành hai phần"
+      outcomes:
+        - weight: 1
+          text: "Hai bài vừa khít mặt bảng. Người dạy chỉ ra hai nét dễ lẫn và cả hai sửa kịp."
+          effects: {knowledge: 3, relations: 1}
+    - id: second
+      label: "Xin một chỗ trên bảng lớn vào cuối buổi"
+      outcomes:
+        - weight: 1
+          text: "Bạn đợi thêm một lúc. Người dạy đọc lại đề rồi cho bạn làm thử trước khi về."
+          effects: {knowledge: 2, happiness: 1}
+
+- id: hist_vs_tram_cho_lon_bundle
+  status: draft
+  sensitive: true
+  brief: vietnam_south/1850-1900
+  scene: [city, day]
+  title: "Gói hàng ở chỗ lên tàu"
+  text: "Tàu hơi nước chạy giữa Sài Gòn và Chợ Lớn. Một người mang theo gói đồ cồng kềnh. Đến chỗ lên tàu họ mới biết gói không lọt cửa."
+  when: 'year >= 1882 && year <= 1894 && age >= 14 && age <= 56 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Giúp buộc lại gói rồi đứng chờ chuyến sau"
+      outcomes:
+        - weight: 1
+          text: "Gói lọt cửa và vẫn buộc chắc. Người mang hàng nhờ bạn giữ hộ một đoạn dây."
+          effects: {relations: 2, health: -1}
+    - id: second
+      label: "Tách gói đồ thành hai phần để lên chuyến này"
+      outcomes:
+        - weight: 1
+          text: "Hai phần đều sang tới nơi. Người mang phải quay lại dò xem có thiếu món gì khi buộc."
+          effects: {happiness: 1, knowledge: 1}
+
+- id: hist_vs_silver_small_change
+  status: draft
+  brief: vietnam_south/1850-1900
+  scene: [market, market_stall]
+  title: "Tiền lẻ trong cùng một đĩa"
+  text: "Ở chợ có cả tiền kẽm và tiền lẻ bằng bạc. Một người bán đã hẹn giá với khách theo tiền kẽm, tới lúc trả mới thấy khách chỉ mang bạc."
+  when: 'year >= 1879 && year <= 1895 && age >= 18 && age <= 71 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Giúp họ hỏi đổi vừa đủ ở quầy bên"
+      outcomes:
+        - weight: 1
+          text: "Hai bên trả đúng giá đã hẹn. Người bán chừa sẵn một ít tiền kẽm cho khách tới sau."
+          effects: {relations: 2, knowledge: 1}
+    - id: second
+      label: "Nhờ người bán gói theo số bạc khách đang có"
+      outcomes:
+        - weight: 1
+          text: "Khách nhận phần nhiều hơn dự tính, còn người bán bớt phải đi đổi tiền giữa phiên."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_vs_land_tax_flooded_path
+  status: draft
+  sensitive: true
+  brief: vietnam_south/1850-1900
+  scene: [stilt_house, rain]
+  title: "Đường mưa tới chỗ nộp thuế"
+  text: "Người thu thuế đi qua từng xóm. Một nhà đã hỏi giờ nộp, nhưng đoạn đường ra chỗ hẹn vừa ngập nên muốn gửi lời xin dời buổi."
+  when: 'year >= 1877 && year <= 1895 && age >= 19 && age <= 68 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Mang lời nhắn theo lối còn đi được"
+      outcomes:
+        - weight: 1
+          text: "Người thu tiền hẹn nhà ấy sang chuyến sau. Bạn mất thêm một quãng lội nhưng không phải giữ tiền hộ."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Nhờ người đi đò nhắn khi họ ghé bến"
+      outcomes:
+        - weight: 1
+          text: "Lời nhắn tới muộn hơn dự định. Nhà ấy vẫn được hẹn lại, còn bạn khỏi đi khi nước đang lên."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_vs_bay_nui_return_food
+  status: draft
+  sensitive: true
+  brief: vietnam_south/1850-1900
+  scene: [village, altar]
+  title: "Phần bánh chờ người đi lễ"
+  text: "Một nhóm vừa đi lễ ở vùng Bảy Núi trở về. Có người mệt xin ngồi nghỉ cạnh quầy, đúng lúc người bán định dọn nốt mấy phần bánh mang về."
+  when: 'year >= 1870 && year <= 1900 && age >= 16 && age <= 63 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ để lại một phần rồi bưng nước ra"
+      outcomes:
+        - weight: 1
+          text: "Người đi đường ăn xong mới theo kịp nhóm. Người bán hẹn lần sau giữ riêng vài phần tới cuối buổi."
+          effects: {relations: 3, money: -0.03}
+    - id: second
+      label: "Chỉ chỗ có nước và gọi người cùng nhóm quay lại"
+      outcomes:
+        - weight: 1
+          text: "Người cùng nhóm tới kịp để đem theo phần ăn còn lại. Bạn giúp người bán dọn chỗ trước mưa."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_vs_pasteur_notice_route
+  status: draft
+  sensitive: true
+  brief: vietnam_south/1850-1900
+  scene: [city, envelope]
+  title: "Lời nhắn hỏi buổi chích ngừa"
+  text: "Tin Viện Pasteur ở Sài Gòn có chích ngừa đến một xóm xa. Người muốn hỏi đường còn ngại đi một chuyến mà không gặp ai làm việc."
+  when: 'year >= 1892 && year <= 1900 && age >= 16 && age <= 53 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Hỏi người đã ghé qua rồi nói lại đường tới"
+      outcomes:
+        - weight: 1
+          text: "Người đã đi chỉ đủ dấu mốc qua mấy con đường. Mấy người nghe tin hẹn nhau đi chung cho khỏi lạc."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Nhờ một người thường ra phố hỏi giờ giúp"
+      outcomes:
+        - weight: 1
+          text: "Tối đó họ mang về giờ làm việc. Ai muốn đi có thể thu xếp sớm hơn hôm sau."
+          effects: {relations: 2, happiness: 1}
+
 - id: hist_vs_early_rubber_tap
   status: reviewed
   brief: vietnam_south/1900-1945
