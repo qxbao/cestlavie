@@ -13,6 +13,11 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 **In flight**
 - Phase 9c UI redesign (ADR 0010, `docs/ui-design.md`): run directly with parallel subagents, not through Bint, at the user's request. It covers the landing, birth, play screen (Life and Afterlife), death sequence and Chronicle, plus the effect-hint and income-rank engine additions.
 
+- Six phase 9c arcs on worktrees: Pursuit picker (Life and Afterlife), love & family, schooling, emigration, Cơ nghiệp + Spend mechanics (ADR 0012). Check speed landed: `make check` ~70 s → 33–45 s.
+
+**Next**
+- Second wave from 1in8b's update notes (ADR 0013, `docs/reference/1in8b-update-notes.md`): stats fade, repetition control, household context, illness arcs, the material world by era, then arc extensions, late life and debt, friends and kin, UI, safety (assisted dying is a choice where legal) and a Vietnamese history wave.
+
 **Recently landed**
 - Phase 9b-3 art pass (`01M8FBGK5BKPH9TW78CBH1JDP8`): refined the pixel art across all five settings in both eras, three Realm families, Figures, costumes, work outfits, props, overlays, Soul Roles and rank markers. Tuned the colours for rain, snow and fog. Browser captures at desktop and 375 px cover all settings and Realm families and show Life and Soul portrait examples. The median time to compose 10,000 crowded frames was 1.03× the baseline.
 - Phase 9b-2 Occupation outfits (`01M8FBGJZGCK5Q8W454J03JJXN`): all 71 Occupations use an outfit from the validated catalogue. Life portraits use the old or modern cut and the Territory palette, update their tint on a move and return to the Territory costume on retirement. The golden replay changed only in its content version. The 10,000-Life military simulation took 1.10× the baseline time.
