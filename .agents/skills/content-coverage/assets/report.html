@@ -185,11 +185,12 @@ function header() {
 }
 
 function goals() {
-  const rows = DATA.dimensions.filter((d) => d.target).map((d) => [d.title, d.target - d.missing, d.target, d.progress, d.missing]);
+  const goalRow = (name, target, progress, missing = 0) => [name, target - missing, target, progress, missing];
+  const rows = DATA.dimensions.filter((d) => d.target).map((d) => goalRow(d.title, d.target, d.progress, d.missing));
   const m = DATA.matrix;
   if (m.progress) {
     const target = m.targets.reduce((a, v) => a + v, 0) * (m.rows.length - 1);
-    rows.unshift([L.goalCells, target - m.missing, target, m.progress, m.missing]);
+    rows.unshift(goalRow(L.goalCells, target, m.progress, m.missing));
   }
   if (!rows.length) { $("goals").innerHTML = `<tr><td class="meta">${L.noGoals}</td></tr>`; return; }
   rows.sort((a, b) => a[3] - b[3]);
