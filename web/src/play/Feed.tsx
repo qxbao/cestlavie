@@ -2,6 +2,7 @@ import { memo, useMemo, useState } from "react";
 import type { CurrencyConversion, Entry, HistoryNote, Year } from "../gen/cestlavie/v1/life_pb";
 import { vi } from "../i18n";
 import { moneyNumber } from "../money";
+import { HelpBox } from "../safety";
 import type { FeedItem } from "../useLifeRun";
 import { play } from "./strings";
 
@@ -141,6 +142,7 @@ const RowLine = memo(function RowLine({ row }: { row: Row }) {
       <span className="ledger-age" title={"year" in row && row.year ? String(row.year) : undefined}>{row.age}</span>
       <span className="min-w-0">
         {row.kind === "entry" && <EntryText entry={row.entry} milestone={row.milestone} />}
+        {row.kind === "entry" && <HelpBox tags={row.entry.heavy} />}
         {row.kind === "note" && <HistoryNoteLine note={row.note} />}
         {row.kind === "decision" && (
           <span className="block text-fg-2">

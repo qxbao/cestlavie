@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AccountControls } from "./AccountControls";
 import type { GameApi } from "./api";
+import { GentleToggle, HelpMenuItem } from "./safety";
 import { ThemeToggle } from "./ThemeToggle";
 
 /** The "⋯" menu every screen carries (docs/ui-design.md §1b): account, theme, and the screen's own extras
@@ -30,6 +31,8 @@ export function ShellMenu({ api, label = "Tùy chọn khác", children }: { api?
       <div hidden={!open} className="panel absolute right-0 top-12 z-50 grid w-72 gap-0.5 p-1.5">
         {children}
         <ThemeToggle />
+        <GentleToggle />
+        <HelpMenuItem api={api} />
         {api && <AccountControls api={api} />}
       </div>
     </div>

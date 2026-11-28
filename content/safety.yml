@@ -1,0 +1,28 @@
+# yaml-language-server: $schema=schema/safety.schema.json
+# Heavy-content policy (ADR 0013 decision 10). A card or Moment may carry `heavy: [suicide | sexual_violence |
+# violence | drugs | abuse | death_of_child]`. What each tag does is decided here, never in code:
+#
+# - "Bớt cảnh nặng" (a Soul setting, recorded in its action log) skips every heavy-tagged card and Moment.
+# - show_help_for: the client shows the help-line box beside a ledger line whose tags include one of these.
+# - hide_in_shares: a line with one of these tags never reaches a share page or the shareable death record.
+# - method_words: a card tagged suicide or sexual_violence is never a choice (the loader refuses it) and its text may
+#   not contain any of these words: such a card never shows a method (and the reason is left unsaid by writing it so).
+# - death_heavy: the death line of a cause carries these tags (so the box shows beside it).
+show_help_for: [suicide, sexual_violence, abuse, drugs]
+hide_in_shares: [suicide, sexual_violence, abuse]
+method_words:
+  - treo cổ
+  - dây thừng
+  - nhảy lầu
+  - nhảy cầu
+  - nhảy sông
+  - thuốc ngủ
+  - uống thuốc
+  - thuốc độc
+  - cắt cổ tay
+  - tự bắn
+  - bằng súng
+  - bằng dao
+  - khí gas
+death_heavy:
+  overdose: [drugs]

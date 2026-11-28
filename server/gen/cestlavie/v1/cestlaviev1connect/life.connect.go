@@ -62,6 +62,9 @@ const (
 	// LifeServiceReplaySharedLifeProcedure is the fully-qualified name of the LifeService's
 	// ReplaySharedLife RPC.
 	LifeServiceReplaySharedLifeProcedure = "/cestlavie.v1.LifeService/ReplaySharedLife"
+	// LifeServiceGetHelpLinesProcedure is the fully-qualified name of the LifeService's GetHelpLines
+	// RPC.
+	LifeServiceGetHelpLinesProcedure = "/cestlavie.v1.LifeService/GetHelpLines"
 )
 
 // LifeServiceClient is a client for the cestlavie.v1.LifeService service.
@@ -88,6 +91,9 @@ type LifeServiceClient interface {
 	CreateLifeShare(context.Context, *connect.Request[v1.CreateLifeShareRequest]) (*connect.Response[v1.CreateLifeShareResponse], error)
 	GetSharedLife(context.Context, *connect.Request[v1.GetSharedLifeRequest]) (*connect.Response[v1.GetSharedLifeResponse], error)
 	ReplaySharedLife(context.Context, *connect.Request[v1.ReplaySharedLifeRequest]) (*connect.Response[v1.StartLifeResponse], error)
+	// GetHelpLines returns the help lines for a Territory (and the general ones) and which heavy tags show the box.
+	// Public: static content, no account needed.
+	GetHelpLines(context.Context, *connect.Request[v1.GetHelpLinesRequest]) (*connect.Response[v1.GetHelpLinesResponse], error)
 }
 
 // NewLifeServiceClient constructs a client for the cestlavie.v1.LifeService service. By default, it
@@ -173,6 +179,12 @@ func NewLifeServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(lifeServiceMethods.ByName("ReplaySharedLife")),
 			connect.WithClientOptions(opts...),
 		),
+		getHelpLines: connect.NewClient[v1.GetHelpLinesRequest, v1.GetHelpLinesResponse](
+			httpClient,
+			baseURL+LifeServiceGetHelpLinesProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("GetHelpLines")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -190,6 +202,7 @@ type lifeServiceClient struct {
 	createLifeShare  *connect.Client[v1.CreateLifeShareRequest, v1.CreateLifeShareResponse]
 	getSharedLife    *connect.Client[v1.GetSharedLifeRequest, v1.GetSharedLifeResponse]
 	replaySharedLife *connect.Client[v1.ReplaySharedLifeRequest, v1.StartLifeResponse]
+	getHelpLines     *connect.Client[v1.GetHelpLinesRequest, v1.GetHelpLinesResponse]
 }
 
 // CreateGuestSoul calls cestlavie.v1.LifeService.CreateGuestSoul.
@@ -252,6 +265,11 @@ func (c *lifeServiceClient) ReplaySharedLife(ctx context.Context, req *connect.R
 	return c.replaySharedLife.CallUnary(ctx, req)
 }
 
+// GetHelpLines calls cestlavie.v1.LifeService.GetHelpLines.
+func (c *lifeServiceClient) GetHelpLines(ctx context.Context, req *connect.Request[v1.GetHelpLinesRequest]) (*connect.Response[v1.GetHelpLinesResponse], error) {
+	return c.getHelpLines.CallUnary(ctx, req)
+}
+
 // LifeServiceHandler is an implementation of the cestlavie.v1.LifeService service.
 type LifeServiceHandler interface {
 	CreateGuestSoul(context.Context, *connect.Request[v1.CreateGuestSoulRequest]) (*connect.Response[v1.CreateGuestSoulResponse], error)
@@ -276,6 +294,9 @@ type LifeServiceHandler interface {
 	CreateLifeShare(context.Context, *connect.Request[v1.CreateLifeShareRequest]) (*connect.Response[v1.CreateLifeShareResponse], error)
 	GetSharedLife(context.Context, *connect.Request[v1.GetSharedLifeRequest]) (*connect.Response[v1.GetSharedLifeResponse], error)
 	ReplaySharedLife(context.Context, *connect.Request[v1.ReplaySharedLifeRequest]) (*connect.Response[v1.StartLifeResponse], error)
+	// GetHelpLines returns the help lines for a Territory (and the general ones) and which heavy tags show the box.
+	// Public: static content, no account needed.
+	GetHelpLines(context.Context, *connect.Request[v1.GetHelpLinesRequest]) (*connect.Response[v1.GetHelpLinesResponse], error)
 }
 
 // NewLifeServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -357,6 +378,12 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(lifeServiceMethods.ByName("ReplaySharedLife")),
 		connect.WithHandlerOptions(opts...),
 	)
+	lifeServiceGetHelpLinesHandler := connect.NewUnaryHandler(
+		LifeServiceGetHelpLinesProcedure,
+		svc.GetHelpLines,
+		connect.WithSchema(lifeServiceMethods.ByName("GetHelpLines")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/cestlavie.v1.LifeService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case LifeServiceCreateGuestSoulProcedure:
@@ -383,6 +410,8 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 			lifeServiceGetSharedLifeHandler.ServeHTTP(w, r)
 		case LifeServiceReplaySharedLifeProcedure:
 			lifeServiceReplaySharedLifeHandler.ServeHTTP(w, r)
+		case LifeServiceGetHelpLinesProcedure:
+			lifeServiceGetHelpLinesHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -438,4 +467,8 @@ func (UnimplementedLifeServiceHandler) GetSharedLife(context.Context, *connect.R
 
 func (UnimplementedLifeServiceHandler) ReplaySharedLife(context.Context, *connect.Request[v1.ReplaySharedLifeRequest]) (*connect.Response[v1.StartLifeResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.ReplaySharedLife is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) GetHelpLines(context.Context, *connect.Request[v1.GetHelpLinesRequest]) (*connect.Response[v1.GetHelpLinesResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetHelpLines is not implemented"))
 }

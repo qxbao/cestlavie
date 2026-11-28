@@ -27,6 +27,12 @@ judgment:
       - when: "deeds.theft + deeds.bribery >= 3 && devotion < 50"
         realm: hungry_ghosts
         text: Lòng tham chưa nguôi theo bạn qua cửa tử. Bạn rơi vào cõi ngạ quỷ, bụng trương to mà cổ họng nhỏ như sợi chỉ.
+      # Assisted dying (ADR 0013 decision 10), read mildly: Buddhism weighs the mind at the moment of death, and a
+      # death chosen out of pain and not out of hatred is no heavy weight. It only keeps the Pure Land and the heavens
+      # for the devout whose merit is full; everyone else goes before the Ten Courts to have the intention weighed.
+      - when: "deeds.assisted_dying >= 1 && devotion < 90"
+        realm: ten_courts
+        text: Bạn ra đi theo ý mình giữa cơn bệnh nặng, không vì oán giận ai. Mười điện chỉ cân xem lòng bạn lúc ấy, rồi cho bạn đứng chờ như mọi người.
       - when: "devotion >= 90 && deeds.charity + deeds.devotion + deeds.service >= 5"
         realm: pure_land
         text: Nghiệp lành của bạn nhẹ như hoa sen. Ánh sáng từ phương Tây dẫn bạn về Tịnh Độ, nơi không còn khổ não.
@@ -42,7 +48,9 @@ judgment:
       - realm: ten_courts
         text: Cán cân nghiệp dừng ngay chính giữa. Bạn đứng trước Mười điện Diêm Vương, chờ tới phiên xử.
   # Hinduism reads the Deeds as karma too, but has no Pure Land: the devout rise to the heavens (svarga),
-  # and the rites of the living open the way to the ancestors (pitrloka).
+  # and the rites of the living open the way to the ancestors (pitrloka). Assisted dying has no rule here (ADR 0013
+  # decision 10): Hindu traditions are not of one mind about a death chosen at the end of a long illness (some honour a
+  # chosen end for the very old), so the Deed is recorded and Judgment reads it as neutral.
   - cosmology: underworld
     faiths: [hindu]
     rules:
@@ -76,6 +84,8 @@ judgment:
       - realm: ten_courts
         text: Cán cân nghiệp dừng ngay chính giữa. Bạn đứng trước Mười điện Diêm Vương, chờ tới phiên xử.
   # Folk religion and ancestor worship, and the Faiths with no Cosmology of their own yet.
+  # Assisted dying has no rule for these Faiths either: folk practice and the Faiths judged here until they have their
+  # own Cosmology hold no single teaching on it, so Judgment reads the Deed as neutral (ADR 0013 decision 10).
   - cosmology: underworld
     faiths: [folk, jewish, other]
     rules:

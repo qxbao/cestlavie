@@ -10,6 +10,7 @@ import (
 	"github.com/jackc/pgx/v5"
 	"google.golang.org/protobuf/encoding/protojson"
 
+	"cestlavie/server/content"
 	pb "cestlavie/server/gen/cestlavie/v1"
 	"cestlavie/server/internal/engine"
 	"cestlavie/server/internal/store"
@@ -150,6 +151,9 @@ func (s *Service) GetSharedLife(ctx context.Context, req *connect.Request[pb.Get
 		}
 		msg.Replay = &pb.SharedLifeReplay{Year: int32(min(position.Year, life.Year())), Stats: statsPB(life.Stats())}
 		for _, deed := range life.Deeds() {
+			if content.HasHeavy(s.c.HeavyOf(deed.EventID), s.c.Safety.HideInShares) {
+				continue // a line tagged suicide, sexual violence or abuse never goes on a share page
+			}
 			msg.Replay.Deeds = append(msg.Replay.Deeds, deedPB(deed))
 		}
 	}
@@ -165,5 +169,5 @@ func (s *Service) ReplaySharedLife(ctx context.Context, req *connect.Request[pb.
 	}
 	return s.startLife(ctx, share.Seed, engine.Birth{
 		Year: int(share.BirthYear), Territory: share.Territory, Name: share.FirstLifeName,
-	})
+	}, false)
 }

@@ -212,6 +212,30 @@
     "death_text": {
       "type": "string"
     },
+    "assisted_dying": {
+      "type": "object",
+      "description": "Assisted dying (ADR 0013 decision 10): where and when the law allows it, and the planned card that offers it in an illness arc. Shares are estimates, marked in each note.",
+      "additionalProperties": false,
+      "required": ["card", "after_years", "laws"],
+      "properties": {
+        "card": { "type": "string", "description": "id of the planned card" },
+        "after_years": { "type": "integer", "minimum": 0, "description": "years after the illness is named that the engine plans the card" },
+        "laws": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["territory", "from_year", "share"],
+            "properties": {
+              "territory": { "type": "string" },
+              "from_year": { "type": "integer" },
+              "share": { "type": "number", "minimum": 0, "maximum": 1, "description": "fraction of the Territory's Lives living under a law that allows it from this year (0 repeals it)" },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
     "illness": {
       "type": "object",
       "description": "Illness arcs (ADR 0013 decision 4): a long-illness death draw becomes symptoms, a diagnosis card, care, then remission or death with the disease's cause. See docs/game-design.md.",

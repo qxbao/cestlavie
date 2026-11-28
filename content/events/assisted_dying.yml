@@ -1,0 +1,36 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Assisted dying (ADR 0013 decision 10; life.yml `assisted_dying` holds the law). Unlike suicide, which is never a
+# choice, this is a lawful, medical choice offered only where and when the law allows it (`assisted_dying`), only to an
+# adult (`age >= 18`) in the late stage of a serious illness arc (`facts.illness`). The loader refuses a card with a
+# death outcome that does not carry all three conditions, is not planned, or has no choice that keeps the Life going.
+# The engine plans this card after an illness is named; "not now" plans it again. The text is told without judgment,
+# kind and plain, and never names a method. Sensitive and draft.
+- id: assisted_dying_offer
+  status: draft
+  sensitive: true
+  title: "Một lựa chọn về những ngày cuối"
+  text: "Bệnh của bạn đã vào giai đoạn nặng. Nơi bạn sống có luật cho phép người bệnh nặng được chọn cách ra đi êm ái, với sự đồng ý của thầy thuốc. Bác sĩ nói rõ đây là quyết định của riêng bạn, và việc chăm sóc vẫn tiếp tục dù bạn chọn thế nào. Người nhà ngồi cạnh bạn, sẽ ở lại với bạn dù bạn quyết định ra sao."
+  when: 'assisted_dying && age >= 18 && facts.illness in ["lung_cancer", "cancer", "heart", "liver", "kidney"] && facts.illness_stage == "diagnosed" && health <= 65'
+  scene: [hearth]
+  weight: 1
+  planned: true
+  choices:
+    - id: assisted
+      label: "Chọn ra đi theo cách pháp luật cho phép"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói với bác sĩ rằng bạn đã nghĩ kỹ. Mọi thủ tục được làm đúng theo quy định, và người nhà ở bên bạn. Bạn nói lời cuối với những người thân thương, rồi ra đi nhẹ nhàng."
+          deeds: [assisted_dying]
+          death: assisted_dying
+    - id: keep_care
+      label: "Tiếp tục điều trị và được chăm sóc"
+      outcomes:
+        - weight: 1
+          text: "Bạn cảm ơn bác sĩ và nói bạn muốn tiếp tục như hiện nay. Mọi người ở lại bên bạn, việc chăm sóc vẫn như trước."
+          effects: { happiness: 1 }
+    - id: not_now
+      label: "Chưa phải lúc, để bạn nghĩ thêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin thêm thời gian để nghĩ. Bác sĩ gật đầu và nói bạn có thể hỏi lại bất cứ lúc nào."
+          plan: { event: assisted_dying_offer, in_years: 1 }

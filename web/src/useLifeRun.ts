@@ -2,6 +2,7 @@ import { vi } from "./i18n";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Api } from "./api";
+import { gentleField } from "./safety";
 import type { ChoiceTaken, Decision, Entry, Figure, LifeFact, LifeView, Residence, Year } from "./gen/cestlavie/v1/life_pb";
 
 export const SPEEDS = [1, 2, 4, 8, 16] as const;
@@ -203,7 +204,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       if (res.life) advance.mutate({ lifeId: res.life.lifeId, decisionNo: res.life.decisionNo });
   };
   const start = useMutation({
-    mutationFn: (name: string) => api.startLife({ name }),
+    mutationFn: (name: string) => api.startLife({ name, ...(gentleField().gentle ? { gentle: true } : {}) }),
     onSuccess: (res) => {
       // A Soul now open makes an earlier failed resume moot: its error must not linger on the play screen.
       resume.reset();
@@ -220,7 +221,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   });
   const choose = useMutation({
     mutationFn: ({ choiceId }: { choiceId: string; spend?: boolean }) =>
-      api.choose({ lifeId: life!.lifeId, decisionNo: life!.decisionNo, choiceId }),
+      api.choose({ lifeId: life!.lifeId, decisionNo: life!.decisionNo, choiceId, ...gentleField() }),
     onSuccess: (res, { choiceId, spend }) => {
       const next = res.life ?? null;
       const displayedStage = scene ? stage : shown ? (shown.realmId ? "afterlife" : "life") : stageOf(snapshot);

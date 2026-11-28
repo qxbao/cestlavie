@@ -83,6 +83,10 @@ _Avoid_: karma, morality points, sin
 A small passive line of everyday life with no choice (a card from `content/moments/` or a system line built from data); one to three a year fill the ledger between decision cards.
 _Avoid_: flavour text, filler, random event
 
+**Heavy tag** (cảnh nặng):
+A label on a card or Moment (`heavy: [suicide, sexual_violence, violence, drugs, abuse, death_of_child]`) naming a hard subject it touches. The "Bớt cảnh nặng" setting of a Soul skips every heavy-tagged card; help lines show beside some tags and shares leave out others (`content/safety.yml`).
+_Avoid_: trigger warning, NSFW flag
+
 **Judgment** (Phán xét):
 The Faith of a Life interpreting its Deeds to decide the Realm and Afterlife consequences. There is no shared moral measure across Faiths.
 _Avoid_: karma score

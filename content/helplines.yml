@@ -1,0 +1,41 @@
+# yaml-language-server: $schema=schema/helplines.schema.json
+# Help lines shown beside hard moments (ADR 0013 decision 10; content/safety.yml says which). Per Territory, plus the
+# `general` ones shown anywhere. Every entry is `verified: false`: NONE of these numbers has been checked by a human
+# against its own source, and nothing is released until each one is (the release check lists them). Numbers are
+# written only where the author was confident the line exists; a missing line is a TODO, not an invention.
+#
+# A Territory with no number here shows only the general lines and the text of the box.
+# TODO (verify, then fill): a mental-health crisis line for China and Russia; a mental-health and a domestic-violence
+# line for Vietnam; sexual-violence support lines for India, Russia, China and Vietnam.
+general:
+  - name: "Danh bạ đường dây hỗ trợ theo từng nước"
+    url: "https://findahelpline.com"
+    note: "Tìm đường dây hỗ trợ ở nơi bạn sống"
+    verified: false
+territories:
+  uk:
+    - { name: "Samaritans (Anh)", number: "116 123", note: "Miễn phí, nghe bạn bất cứ lúc nào", verified: false }
+    - { name: "Shout (Anh)", number: "85258", note: "Nhắn tin, miễn phí", verified: false }
+    - { name: "Đường dây quốc gia về bạo lực gia đình (Anh)", number: "0808 2000 247", note: "Miễn phí", verified: false }
+  usa:
+    - { name: "Đường dây 988 về khủng hoảng và tự tử (Mỹ)", number: "988", note: "Gọi hoặc nhắn tin, miễn phí", verified: false }
+    - { name: "Đường dây quốc gia về bạo lực gia đình (Mỹ)", number: "1-800-799-7233", note: "Miễn phí", verified: false }
+    - { name: "RAINN, đường dây quốc gia hỗ trợ nạn nhân bị xâm hại tình dục (Mỹ)", number: "1-800-656-4673", note: "Miễn phí", verified: false }
+    - { name: "SAMHSA, đường dây quốc gia về nghiện chất (Mỹ)", number: "1-800-662-4357", note: "Miễn phí", verified: false }
+  india:
+    - { name: "Tele-MANAS, đường dây sức khỏe tinh thần (Ấn Độ)", number: "14416", note: "Miễn phí", verified: false }
+    - { name: "Childline (Ấn Độ)", number: "1098", note: "Dành cho trẻ em cần giúp đỡ", verified: false }
+    - { name: "Số khẩn cấp (Ấn Độ)", number: "112", verified: false }
+  russia:
+    - { name: "Số khẩn cấp (Nga)", number: "112", verified: false }
+    - { name: "Điện thoại tin cậy dành cho trẻ em (Nga)", number: "8-800-2000-122", note: "Miễn phí", verified: false }
+  china:
+    - { name: "Cấp cứu y tế (Trung Quốc)", number: "120", verified: false }
+    - { name: "Công an (Trung Quốc)", number: "110", verified: false }
+  vietnam_north: &vietnam
+    - { name: "Tổng đài quốc gia bảo vệ trẻ em (Việt Nam)", number: "111", note: "Miễn phí", verified: false }
+    - { name: "Cấp cứu y tế (Việt Nam)", number: "115", verified: false }
+    - { name: "Công an (Việt Nam)", number: "113", verified: false }
+  vietnam_north_central: *vietnam
+  vietnam_south_central: *vietnam
+  vietnam_south: *vietnam

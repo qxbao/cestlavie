@@ -159,6 +159,7 @@ func (l *Life) beginArc(cause string, age int) ([]Entry, bool) {
 		l.setFacts(hook)
 		l.illnessSince = l.year
 		l.plans = append(l.plans, plan{event: d.Diagnosis, year: l.year + delay})
+		l.planAssistedOffer(l.year + delay)
 		return []Entry{{EventID: "illness_" + d.ID, Text: text, Kind: KindSystem, Tone: tone}}, true
 	}
 	return nil, false

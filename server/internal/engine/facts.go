@@ -142,7 +142,7 @@ func (l *Life) duePlan(jobID string) *content.Event {
 			continue
 		}
 		l.plans = slices.Delete(l.plans, i, i+1)
-		if e := l.c.Event(p.event); e != nil && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) && l.plannedHolds(e) {
+		if e := l.c.Event(p.event); e != nil && !l.skipHeavy(e.Heavy) && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) && l.plannedHolds(e) {
 			return e
 		}
 	}

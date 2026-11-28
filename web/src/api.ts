@@ -7,7 +7,7 @@ const TOKEN_KEY = "cestlavie.token";
 
 /** The API contract the UI uses; tests substitute a fake. */
 type LifeClient = Client<typeof LifeService>;
-type ShareApi = Pick<LifeClient, "createLifeShare" | "getSharedLife" | "replaySharedLife">;
+type ShareApi = Pick<LifeClient, "createLifeShare" | "getSharedLife" | "replaySharedLife" | "getHelpLines">;
 export type Api = Omit<LifeClient, keyof ShareApi>;
 export type AccountSession = { signedIn: boolean; providers: Array<"google" | "discord" | "fake">; csrf?: string };
 export type GameApi = Api & ShareApi & {
@@ -100,7 +100,7 @@ export function createApi(baseUrl = "/", onSession?: (session: AccountSession, i
   };
 
   const withToken: Interceptor = (next) => async (req) => {
-    if (req.method.name === "GetSharedLife" || req.method.name === "CreateGuestSoul") return next(req);
+    if (req.method.name === "GetSharedLife" || req.method.name === "CreateGuestSoul" || req.method.name === "GetHelpLines") return next(req);
     const authenticate = async () => {
       const current = await ensureAccount();
       const token = current.signedIn ? null : storedToken();

@@ -1,0 +1,17 @@
+# Sample BROKEN content: an outcome ends the Life by choice on a card that is gated but not planned (offered by the illness arc only).
+- id: bad_assisted
+  status: draft
+  sensitive: true
+  title: A
+  text: A
+  when: 'assisted_dying && age >= 18 && facts.illness == "cancer"'
+  weight: 1
+  choices:
+    - id: yes
+      label: A
+      outcomes:
+        - { weight: 1, text: A xong, deeds: [assisted_dying], death: assisted_dying }
+    - id: no
+      label: B
+      outcomes:
+        - { weight: 1, text: B xong }

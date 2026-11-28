@@ -18,6 +18,7 @@ import { FocusChips } from "./FocusChips";
 import { FigureList, ImprintList, LivingList, QuestLog, RolePanel, WorkPanel } from "./panels";
 import { PathCard } from "./PathCard";
 import { realmLight } from "./realmLight";
+import { HelpProvider } from "../safety";
 import { Stage } from "./Stage";
 import { play } from "./strings";
 import { TabBar, type Tab } from "./TabBar";
@@ -143,6 +144,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
   );
 
   return (
+    <HelpProvider api={features} territory={life.territory}>
     <div ref={root} className="play-root flex min-h-dvh flex-1 flex-col">
       {wash > 0 && <div key={wash} className="skin-wash" data-to={skin} aria-hidden="true" />}
       <Hud run={run} inAfterlife={inAfterlife} age={age} year={year} name={life.identity?.name} realmName={life.realm?.name}
@@ -264,5 +266,6 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
         </SpendDialog>
       )}
     </div>
+    </HelpProvider>
   );
 }

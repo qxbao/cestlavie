@@ -264,7 +264,10 @@ type Entry struct {
 	Tone   string `protobuf:"bytes,10,opt,name=tone,proto3" json:"tone,omitempty"`     // "good" | "hard" | "plain"
 	Source string `protobuf:"bytes,11,opt,name=source,proto3" json:"source,omitempty"` // the data source of a statistic line (empty otherwise), to be shown with it
 	// "main|secondary" Pursuit ids when this card changed the Pursuit: the client adds the ledger line for the change.
-	Pursuit       string `protobuf:"bytes,12,opt,name=pursuit,proto3" json:"pursuit,omitempty"`
+	Pursuit string `protobuf:"bytes,12,opt,name=pursuit,proto3" json:"pursuit,omitempty"`
+	// The heavy tags of the card or Moment the line is from (content `heavy`): the client shows the help-line box
+	// beside the tags GetHelpLines names, and a share leaves the line out. Field numbers 40+ are the safety item's.
+	Heavy         []string `protobuf:"bytes,40,rep,name=heavy,proto3" json:"heavy,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -381,6 +384,13 @@ func (x *Entry) GetPursuit() string {
 		return x.Pursuit
 	}
 	return ""
+}
+
+func (x *Entry) GetHeavy() []string {
+	if x != nil {
+		return x.Heavy
+	}
+	return nil
 }
 
 type CurrencyConversion struct {
@@ -2285,11 +2295,13 @@ type Decision struct {
 	Choices []*ChoiceOption        `protobuf:"bytes,4,rep,name=choices,proto3" json:"choices,omitempty"`
 	// "quest" for a step of a quest line, "crossing" for a scene of the mortal world; empty for an event
 	// card or a scene between stages. A crossing renders apart from the Realm scenes.
-	Scene         string            `protobuf:"bytes,5,opt,name=scene,proto3" json:"scene,omitempty"`
-	Mortal        *MortalView       `protobuf:"bytes,6,opt,name=mortal,proto3" json:"mortal,omitempty"`     // set in a crossing
-	Picture       *Picture          `protobuf:"bytes,7,opt,name=picture,proto3" json:"picture,omitempty"`   // the scene drawn on the card
-	Figures       []*ComparedAmount `protobuf:"bytes,8,rep,name=figures,proto3" json:"figures,omitempty"`   // amounts to compare before choosing (the current job, an estimate)
-	Previous      string            `protobuf:"bytes,9,opt,name=previous,proto3" json:"previous,omitempty"` // the choice id answered the last time this card came ("" = none); auto mode takes it
+	Scene    string            `protobuf:"bytes,5,opt,name=scene,proto3" json:"scene,omitempty"`
+	Mortal   *MortalView       `protobuf:"bytes,6,opt,name=mortal,proto3" json:"mortal,omitempty"`     // set in a crossing
+	Picture  *Picture          `protobuf:"bytes,7,opt,name=picture,proto3" json:"picture,omitempty"`   // the scene drawn on the card
+	Figures  []*ComparedAmount `protobuf:"bytes,8,rep,name=figures,proto3" json:"figures,omitempty"`   // amounts to compare before choosing (the current job, an estimate)
+	Previous string            `protobuf:"bytes,9,opt,name=previous,proto3" json:"previous,omitempty"` // the choice id answered the last time this card came ("" = none); auto mode takes it
+	// The heavy tags of the card (content `heavy`): the client shows the help-line box beside the tags GetHelpLines names.
+	Heavy         []string `protobuf:"bytes,40,rep,name=heavy,proto3" json:"heavy,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2385,6 +2397,13 @@ func (x *Decision) GetPrevious() string {
 		return x.Previous
 	}
 	return ""
+}
+
+func (x *Decision) GetHeavy() []string {
+	if x != nil {
+		return x.Heavy
+	}
+	return nil
 }
 
 // Picture is the scene descriptor of a year or card. The web composes a pixel-art diorama from its sprite atlas.
@@ -4919,8 +4938,10 @@ type LifeView struct {
 	LifeHappiness       []int32                 `protobuf:"varint,50,rep,packed,name=life_happiness,json=lifeHappiness,proto3" json:"life_happiness,omitempty"`     // yearly Happiness, indexed by age
 	CohortSurvival      []float64               `protobuf:"fixed64,51,rep,packed,name=cohort_survival,json=cohortSurvival,proto3" json:"cohort_survival,omitempty"` // fraction surviving to each exact age, starting at 0
 	Facts               []*LifeFact             `protobuf:"bytes,52,rep,name=facts,proto3" json:"facts,omitempty"`                                                  // the Life facts held now, in the order content declares them
-	unknownFields       protoimpl.UnknownFields
-	sizeCache           protoimpl.SizeCache
+	// The Soul's "Bớt cảnh nặng" setting as the engine has it (heavy-tagged cards and Moments are skipped).
+	Gentle        bool `protobuf:"varint,60,opt,name=gentle,proto3" json:"gentle,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *LifeView) Reset() {
@@ -5317,6 +5338,13 @@ func (x *LifeView) GetFacts() []*LifeFact {
 	return nil
 }
 
+func (x *LifeView) GetGentle() bool {
+	if x != nil {
+		return x.Gentle
+	}
+	return false
+}
+
 type CreateGuestSoulRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// A token the device generated and keeps; the same token always reaches the same account. Empty = the server
@@ -5424,7 +5452,9 @@ type StartLifeRequest struct {
 	// Optional display name for this Soul's first Life. Empty draws a name.
 	Name string `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
 	// Country id (e.g. "vietnam"): with no territory, the Territory is drawn among the country's by real births.
-	Country       string `protobuf:"bytes,4,opt,name=country,proto3" json:"country,omitempty"`
+	Country string `protobuf:"bytes,4,opt,name=country,proto3" json:"country,omitempty"`
+	// "Bớt cảnh nặng": the Soul starts with heavy-tagged cards and Moments skipped. Recorded in the action log.
+	Gentle        bool `protobuf:"varint,20,opt,name=gentle,proto3" json:"gentle,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5485,6 +5515,13 @@ func (x *StartLifeRequest) GetCountry() string {
 		return x.Country
 	}
 	return ""
+}
+
+func (x *StartLifeRequest) GetGentle() bool {
+	if x != nil {
+		return x.Gentle
+	}
+	return false
 }
 
 type StartLifeResponse struct {
@@ -5844,10 +5881,13 @@ func (x *AdvanceResponse) GetLife() *LifeView {
 }
 
 type ChooseRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	LifeId        string                 `protobuf:"bytes,1,opt,name=life_id,json=lifeId,proto3" json:"life_id,omitempty"`
-	DecisionNo    int32                  `protobuf:"varint,2,opt,name=decision_no,json=decisionNo,proto3" json:"decision_no,omitempty"`
-	ChoiceId      string                 `protobuf:"bytes,3,opt,name=choice_id,json=choiceId,proto3" json:"choice_id,omitempty"`
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	LifeId     string                 `protobuf:"bytes,1,opt,name=life_id,json=lifeId,proto3" json:"life_id,omitempty"`
+	DecisionNo int32                  `protobuf:"varint,2,opt,name=decision_no,json=decisionNo,proto3" json:"decision_no,omitempty"`
+	ChoiceId   string                 `protobuf:"bytes,3,opt,name=choice_id,json=choiceId,proto3" json:"choice_id,omitempty"`
+	// The device's current "Bớt cảnh nặng" setting; when it differs from the Soul's, the change is logged and takes
+	// effect from the years after this answer. Absent = leave the Soul's setting as it is.
+	Gentle        *bool `protobuf:"varint,20,opt,name=gentle,proto3,oneof" json:"gentle,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5901,6 +5941,13 @@ func (x *ChooseRequest) GetChoiceId() string {
 		return x.ChoiceId
 	}
 	return ""
+}
+
+func (x *ChooseRequest) GetGentle() bool {
+	if x != nil && x.Gentle != nil {
+		return *x.Gentle
+	}
+	return false
 }
 
 type ChooseResponse struct {
@@ -7010,6 +7057,178 @@ func (x *ReplaySharedLifeRequest) GetShareId() string {
 	return ""
 }
 
+type HelpLine struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Name          string                 `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	Number        string                 `protobuf:"bytes,2,opt,name=number,proto3" json:"number,omitempty"` // may be empty when there is a url
+	Url           string                 `protobuf:"bytes,3,opt,name=url,proto3" json:"url,omitempty"`
+	Note          string                 `protobuf:"bytes,4,opt,name=note,proto3" json:"note,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HelpLine) Reset() {
+	*x = HelpLine{}
+	mi := &file_cestlavie_v1_life_proto_msgTypes[84]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HelpLine) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HelpLine) ProtoMessage() {}
+
+func (x *HelpLine) ProtoReflect() protoreflect.Message {
+	mi := &file_cestlavie_v1_life_proto_msgTypes[84]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HelpLine.ProtoReflect.Descriptor instead.
+func (*HelpLine) Descriptor() ([]byte, []int) {
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{84}
+}
+
+func (x *HelpLine) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *HelpLine) GetNumber() string {
+	if x != nil {
+		return x.Number
+	}
+	return ""
+}
+
+func (x *HelpLine) GetUrl() string {
+	if x != nil {
+		return x.Url
+	}
+	return ""
+}
+
+func (x *HelpLine) GetNote() string {
+	if x != nil {
+		return x.Note
+	}
+	return ""
+}
+
+type GetHelpLinesRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Territory     string                 `protobuf:"bytes,1,opt,name=territory,proto3" json:"territory,omitempty"` // may be empty: only the general lines are returned
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetHelpLinesRequest) Reset() {
+	*x = GetHelpLinesRequest{}
+	mi := &file_cestlavie_v1_life_proto_msgTypes[85]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetHelpLinesRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetHelpLinesRequest) ProtoMessage() {}
+
+func (x *GetHelpLinesRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cestlavie_v1_life_proto_msgTypes[85]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetHelpLinesRequest.ProtoReflect.Descriptor instead.
+func (*GetHelpLinesRequest) Descriptor() ([]byte, []int) {
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{85}
+}
+
+func (x *GetHelpLinesRequest) GetTerritory() string {
+	if x != nil {
+		return x.Territory
+	}
+	return ""
+}
+
+type GetHelpLinesResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Lines         []*HelpLine            `protobuf:"bytes,1,rep,name=lines,proto3" json:"lines,omitempty"`
+	ShowFor       []string               `protobuf:"bytes,2,rep,name=show_for,json=showFor,proto3" json:"show_for,omitempty"`                  // heavy tags beside whose lines the client shows the box
+	HideInShares  []string               `protobuf:"bytes,3,rep,name=hide_in_shares,json=hideInShares,proto3" json:"hide_in_shares,omitempty"` // heavy tags whose lines the client leaves out of anything it shares or sums up
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetHelpLinesResponse) Reset() {
+	*x = GetHelpLinesResponse{}
+	mi := &file_cestlavie_v1_life_proto_msgTypes[86]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetHelpLinesResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetHelpLinesResponse) ProtoMessage() {}
+
+func (x *GetHelpLinesResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cestlavie_v1_life_proto_msgTypes[86]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetHelpLinesResponse.ProtoReflect.Descriptor instead.
+func (*GetHelpLinesResponse) Descriptor() ([]byte, []int) {
+	return file_cestlavie_v1_life_proto_rawDescGZIP(), []int{86}
+}
+
+func (x *GetHelpLinesResponse) GetLines() []*HelpLine {
+	if x != nil {
+		return x.Lines
+	}
+	return nil
+}
+
+func (x *GetHelpLinesResponse) GetShowFor() []string {
+	if x != nil {
+		return x.ShowFor
+	}
+	return nil
+}
+
+func (x *GetHelpLinesResponse) GetHideInShares() []string {
+	if x != nil {
+		return x.HideInShares
+	}
+	return nil
+}
+
 var File_cestlavie_v1_life_proto protoreflect.FileDescriptor
 
 const file_cestlavie_v1_life_proto_rawDesc = "" +
@@ -7031,7 +7250,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	" \x01(\x05R\bdevotion\"2\n" +
 	"\x06Effect\x12\x12\n" +
 	"\x04stat\x18\x01 \x01(\tR\x04stat\x12\x14\n" +
-	"\x05delta\x18\x02 \x01(\x05R\x05delta\"\x93\x03\n" +
+	"\x05delta\x18\x02 \x01(\x05R\x05delta\"\xa9\x03\n" +
 	"\x05Entry\x12\x19\n" +
 	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
@@ -7047,7 +7266,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x04tone\x18\n" +
 	" \x01(\tR\x04tone\x12\x16\n" +
 	"\x06source\x18\v \x01(\tR\x06source\x12\x18\n" +
-	"\apursuit\x18\f \x01(\tR\apursuit\"\xd1\x02\n" +
+	"\apursuit\x18\f \x01(\tR\apursuit\x12\x14\n" +
+	"\x05heavy\x18( \x03(\tR\x05heavy\"\xd1\x02\n" +
 	"\x12CurrencyConversion\x12\x12\n" +
 	"\x04from\x18\x01 \x01(\tR\x04from\x12\x0e\n" +
 	"\x02to\x18\x02 \x01(\tR\x02to\x12\x12\n" +
@@ -7227,7 +7447,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\fChoiceEffect\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x1c\n" +
 	"\tdirection\x18\x02 \x01(\x05R\tdirection\x12\x14\n" +
-	"\x05delta\x18\x03 \x01(\x05R\x05delta\"\xd2\x02\n" +
+	"\x05delta\x18\x03 \x01(\x05R\x05delta\"\xe8\x02\n" +
 	"\bDecision\x12\x19\n" +
 	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
@@ -7237,7 +7457,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x06mortal\x18\x06 \x01(\v2\x18.cestlavie.v1.MortalViewR\x06mortal\x12/\n" +
 	"\apicture\x18\a \x01(\v2\x15.cestlavie.v1.PictureR\apicture\x126\n" +
 	"\afigures\x18\b \x03(\v2\x1c.cestlavie.v1.ComparedAmountR\afigures\x12\x1a\n" +
-	"\bprevious\x18\t \x01(\tR\bprevious\"\x9b\x03\n" +
+	"\bprevious\x18\t \x01(\tR\bprevious\x12\x14\n" +
+	"\x05heavy\x18( \x03(\tR\x05heavy\"\x9b\x03\n" +
 	"\aPicture\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x18\n" +
 	"\asetting\x18\x02 \x01(\tR\asetting\x12\x10\n" +
@@ -7471,7 +7692,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x05gifts\x18\x04 \x03(\tR\x05gifts\x12\x1f\n" +
 	"\vnative_name\x18\x05 \x01(\tR\n" +
 	"nativeName\x12\x16\n" +
-	"\x06pinyin\x18\x06 \x01(\tR\x06pinyin\"\x87\x12\n" +
+	"\x06pinyin\x18\x06 \x01(\tR\x06pinyin\"\x9f\x12\n" +
 	"\bLifeView\x12\x17\n" +
 	"\alife_id\x18\x01 \x01(\tR\x06lifeId\x12\x1d\n" +
 	"\n" +
@@ -7530,7 +7751,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x15birth_life_expectancy\x181 \x01(\x01R\x13birthLifeExpectancy\x12%\n" +
 	"\x0elife_happiness\x182 \x03(\x05R\rlifeHappiness\x12'\n" +
 	"\x0fcohort_survival\x183 \x03(\x01R\x0ecohortSurvival\x12,\n" +
-	"\x05facts\x184 \x03(\v2\x16.cestlavie.v1.LifeFactR\x05facts\x1a9\n" +
+	"\x05facts\x184 \x03(\v2\x16.cestlavie.v1.LifeFactR\x05facts\x12\x16\n" +
+	"\x06gentle\x18< \x01(\bR\x06gentle\x1a9\n" +
 	"\vSkillsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\";\n" +
@@ -7538,13 +7760,14 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\fdevice_token\x18\x01 \x01(\tR\vdeviceToken\"H\n" +
 	"\x17CreateGuestSoulResponse\x12\x17\n" +
 	"\asoul_id\x18\x01 \x01(\tR\x06soulId\x12\x14\n" +
-	"\x05token\x18\x02 \x01(\tR\x05token\"}\n" +
+	"\x05token\x18\x02 \x01(\tR\x05token\"\x95\x01\n" +
 	"\x10StartLifeRequest\x12\x1d\n" +
 	"\n" +
 	"birth_year\x18\x01 \x01(\x05R\tbirthYear\x12\x1c\n" +
 	"\tterritory\x18\x02 \x01(\tR\tterritory\x12\x12\n" +
 	"\x04name\x18\x03 \x01(\tR\x04name\x12\x18\n" +
-	"\acountry\x18\x04 \x01(\tR\acountry\"?\n" +
+	"\acountry\x18\x04 \x01(\tR\acountry\x12\x16\n" +
+	"\x06gentle\x18\x14 \x01(\bR\x06gentle\"?\n" +
 	"\x11StartLifeResponse\x12*\n" +
 	"\x04life\x18\x01 \x01(\v2\x16.cestlavie.v1.LifeViewR\x04life\")\n" +
 	"\x0eGetLifeRequest\x12\x17\n" +
@@ -7570,12 +7793,14 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\f_decision_no\"g\n" +
 	"\x0fAdvanceResponse\x12(\n" +
 	"\x05years\x18\x01 \x03(\v2\x12.cestlavie.v1.YearR\x05years\x12*\n" +
-	"\x04life\x18\x02 \x01(\v2\x16.cestlavie.v1.LifeViewR\x04life\"f\n" +
+	"\x04life\x18\x02 \x01(\v2\x16.cestlavie.v1.LifeViewR\x04life\"\x8e\x01\n" +
 	"\rChooseRequest\x12\x17\n" +
 	"\alife_id\x18\x01 \x01(\tR\x06lifeId\x12\x1f\n" +
 	"\vdecision_no\x18\x02 \x01(\x05R\n" +
 	"decisionNo\x12\x1b\n" +
-	"\tchoice_id\x18\x03 \x01(\tR\bchoiceId\"k\n" +
+	"\tchoice_id\x18\x03 \x01(\tR\bchoiceId\x12\x1b\n" +
+	"\x06gentle\x18\x14 \x01(\bH\x00R\x06gentle\x88\x01\x01B\t\n" +
+	"\a_gentle\"k\n" +
 	"\x0eChooseResponse\x12-\n" +
 	"\aoutcome\x18\x01 \x03(\v2\x13.cestlavie.v1.EntryR\aoutcome\x12*\n" +
 	"\x04life\x18\x02 \x01(\v2\x16.cestlavie.v1.LifeViewR\x04life\"\x98\x01\n" +
@@ -7660,14 +7885,25 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x05stats\x18\x02 \x01(\v2\x13.cestlavie.v1.StatsR\x05stats\x12(\n" +
 	"\x05deeds\x18\x03 \x03(\v2\x12.cestlavie.v1.DeedR\x05deeds\"4\n" +
 	"\x17ReplaySharedLifeRequest\x12\x19\n" +
-	"\bshare_id\x18\x01 \x01(\tR\ashareId*\x8b\x01\n" +
+	"\bshare_id\x18\x01 \x01(\tR\ashareId\"\\\n" +
+	"\bHelpLine\x12\x12\n" +
+	"\x04name\x18\x01 \x01(\tR\x04name\x12\x16\n" +
+	"\x06number\x18\x02 \x01(\tR\x06number\x12\x10\n" +
+	"\x03url\x18\x03 \x01(\tR\x03url\x12\x12\n" +
+	"\x04note\x18\x04 \x01(\tR\x04note\"3\n" +
+	"\x13GetHelpLinesRequest\x12\x1c\n" +
+	"\tterritory\x18\x01 \x01(\tR\tterritory\"\x85\x01\n" +
+	"\x14GetHelpLinesResponse\x12,\n" +
+	"\x05lines\x18\x01 \x03(\v2\x16.cestlavie.v1.HelpLineR\x05lines\x12\x19\n" +
+	"\bshow_for\x18\x02 \x03(\tR\ashowFor\x12$\n" +
+	"\x0ehide_in_shares\x18\x03 \x03(\tR\fhideInShares*\x8b\x01\n" +
 	"\n" +
 	"LifeStatus\x12\x1b\n" +
 	"\x17LIFE_STATUS_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13LIFE_STATUS_RUNNING\x10\x01\x12\x14\n" +
 	"\x10LIFE_STATUS_DEAD\x10\x02\x12\x19\n" +
 	"\x15LIFE_STATUS_DISSOLVED\x10\x03\x12\x16\n" +
-	"\x12LIFE_STATUS_ABIDED\x10\x042\xea\a\n" +
+	"\x12LIFE_STATUS_ABIDED\x10\x042\xc1\b\n" +
 	"\vLifeService\x12^\n" +
 	"\x0fCreateGuestSoul\x12$.cestlavie.v1.CreateGuestSoulRequest\x1a%.cestlavie.v1.CreateGuestSoulResponse\x12L\n" +
 	"\tStartLife\x12\x1e.cestlavie.v1.StartLifeRequest\x1a\x1f.cestlavie.v1.StartLifeResponse\x12F\n" +
@@ -7681,7 +7917,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\fGetChronicle\x12!.cestlavie.v1.GetChronicleRequest\x1a\".cestlavie.v1.GetChronicleResponse\x12^\n" +
 	"\x0fCreateLifeShare\x12$.cestlavie.v1.CreateLifeShareRequest\x1a%.cestlavie.v1.CreateLifeShareResponse\x12X\n" +
 	"\rGetSharedLife\x12\".cestlavie.v1.GetSharedLifeRequest\x1a#.cestlavie.v1.GetSharedLifeResponse\x12Z\n" +
-	"\x10ReplaySharedLife\x12%.cestlavie.v1.ReplaySharedLifeRequest\x1a\x1f.cestlavie.v1.StartLifeResponseB/Z-cestlavie/server/gen/cestlavie/v1;cestlaviev1b\x06proto3"
+	"\x10ReplaySharedLife\x12%.cestlavie.v1.ReplaySharedLifeRequest\x1a\x1f.cestlavie.v1.StartLifeResponse\x12U\n" +
+	"\fGetHelpLines\x12!.cestlavie.v1.GetHelpLinesRequest\x1a\".cestlavie.v1.GetHelpLinesResponseB/Z-cestlavie/server/gen/cestlavie/v1;cestlaviev1b\x06proto3"
 
 var (
 	file_cestlavie_v1_life_proto_rawDescOnce sync.Once
@@ -7696,7 +7933,7 @@ func file_cestlavie_v1_life_proto_rawDescGZIP() []byte {
 }
 
 var file_cestlavie_v1_life_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_cestlavie_v1_life_proto_msgTypes = make([]protoimpl.MessageInfo, 87)
+var file_cestlavie_v1_life_proto_msgTypes = make([]protoimpl.MessageInfo, 90)
 var file_cestlavie_v1_life_proto_goTypes = []any{
 	(LifeStatus)(0),                 // 0: cestlavie.v1.LifeStatus
 	(*Stats)(nil),                   // 1: cestlavie.v1.Stats
@@ -7783,9 +8020,12 @@ var file_cestlavie_v1_life_proto_goTypes = []any{
 	(*GetSharedLifeResponse)(nil),   // 82: cestlavie.v1.GetSharedLifeResponse
 	(*SharedLifeReplay)(nil),        // 83: cestlavie.v1.SharedLifeReplay
 	(*ReplaySharedLifeRequest)(nil), // 84: cestlavie.v1.ReplaySharedLifeRequest
-	nil,                             // 85: cestlavie.v1.Year.SkillsEntry
-	nil,                             // 86: cestlavie.v1.Year.RealmStatsEntry
-	nil,                             // 87: cestlavie.v1.LifeView.SkillsEntry
+	(*HelpLine)(nil),                // 85: cestlavie.v1.HelpLine
+	(*GetHelpLinesRequest)(nil),     // 86: cestlavie.v1.GetHelpLinesRequest
+	(*GetHelpLinesResponse)(nil),    // 87: cestlavie.v1.GetHelpLinesResponse
+	nil,                             // 88: cestlavie.v1.Year.SkillsEntry
+	nil,                             // 89: cestlavie.v1.Year.RealmStatsEntry
+	nil,                             // 90: cestlavie.v1.LifeView.SkillsEntry
 }
 var file_cestlavie_v1_life_proto_depIdxs = []int32{
 	2,   // 0: cestlavie.v1.Entry.effects:type_name -> cestlavie.v1.Effect
@@ -7850,9 +8090,9 @@ var file_cestlavie_v1_life_proto_depIdxs = []int32{
 	3,   // 59: cestlavie.v1.Year.entries:type_name -> cestlavie.v1.Entry
 	26,  // 60: cestlavie.v1.Year.decision:type_name -> cestlavie.v1.Decision
 	1,   // 61: cestlavie.v1.Year.stats:type_name -> cestlavie.v1.Stats
-	85,  // 62: cestlavie.v1.Year.skills:type_name -> cestlavie.v1.Year.SkillsEntry
+	88,  // 62: cestlavie.v1.Year.skills:type_name -> cestlavie.v1.Year.SkillsEntry
 	33,  // 63: cestlavie.v1.Year.figures:type_name -> cestlavie.v1.Figure
-	86,  // 64: cestlavie.v1.Year.realm_stats:type_name -> cestlavie.v1.Year.RealmStatsEntry
+	89,  // 64: cestlavie.v1.Year.realm_stats:type_name -> cestlavie.v1.Year.RealmStatsEntry
 	27,  // 65: cestlavie.v1.Year.picture:type_name -> cestlavie.v1.Picture
 	33,  // 66: cestlavie.v1.Year.living:type_name -> cestlavie.v1.Figure
 	12,  // 67: cestlavie.v1.Year.money:type_name -> cestlavie.v1.Money
@@ -7866,7 +8106,7 @@ var file_cestlavie_v1_life_proto_depIdxs = []int32{
 	52,  // 75: cestlavie.v1.GateView.options:type_name -> cestlavie.v1.GateOption
 	1,   // 76: cestlavie.v1.LifeView.stats:type_name -> cestlavie.v1.Stats
 	0,   // 77: cestlavie.v1.LifeView.status:type_name -> cestlavie.v1.LifeStatus
-	87,  // 78: cestlavie.v1.LifeView.skills:type_name -> cestlavie.v1.LifeView.SkillsEntry
+	90,  // 78: cestlavie.v1.LifeView.skills:type_name -> cestlavie.v1.LifeView.SkillsEntry
 	35,  // 79: cestlavie.v1.LifeView.pursuits:type_name -> cestlavie.v1.PursuitInfo
 	33,  // 80: cestlavie.v1.LifeView.figures:type_name -> cestlavie.v1.Figure
 	36,  // 81: cestlavie.v1.LifeView.deeds:type_name -> cestlavie.v1.Deed
@@ -7915,35 +8155,38 @@ var file_cestlavie_v1_life_proto_depIdxs = []int32{
 	83,  // 124: cestlavie.v1.GetSharedLifeResponse.replay:type_name -> cestlavie.v1.SharedLifeReplay
 	1,   // 125: cestlavie.v1.SharedLifeReplay.stats:type_name -> cestlavie.v1.Stats
 	36,  // 126: cestlavie.v1.SharedLifeReplay.deeds:type_name -> cestlavie.v1.Deed
-	57,  // 127: cestlavie.v1.LifeService.CreateGuestSoul:input_type -> cestlavie.v1.CreateGuestSoulRequest
-	59,  // 128: cestlavie.v1.LifeService.StartLife:input_type -> cestlavie.v1.StartLifeRequest
-	61,  // 129: cestlavie.v1.LifeService.GetLife:input_type -> cestlavie.v1.GetLifeRequest
-	64,  // 130: cestlavie.v1.LifeService.Advance:input_type -> cestlavie.v1.AdvanceRequest
-	66,  // 131: cestlavie.v1.LifeService.Choose:input_type -> cestlavie.v1.ChooseRequest
-	68,  // 132: cestlavie.v1.LifeService.SetPursuit:input_type -> cestlavie.v1.SetPursuitRequest
-	70,  // 133: cestlavie.v1.LifeService.ActOnWork:input_type -> cestlavie.v1.ActOnWorkRequest
-	73,  // 134: cestlavie.v1.LifeService.ListSouls:input_type -> cestlavie.v1.ListSoulsRequest
-	77,  // 135: cestlavie.v1.LifeService.GetChronicle:input_type -> cestlavie.v1.GetChronicleRequest
-	79,  // 136: cestlavie.v1.LifeService.CreateLifeShare:input_type -> cestlavie.v1.CreateLifeShareRequest
-	81,  // 137: cestlavie.v1.LifeService.GetSharedLife:input_type -> cestlavie.v1.GetSharedLifeRequest
-	84,  // 138: cestlavie.v1.LifeService.ReplaySharedLife:input_type -> cestlavie.v1.ReplaySharedLifeRequest
-	58,  // 139: cestlavie.v1.LifeService.CreateGuestSoul:output_type -> cestlavie.v1.CreateGuestSoulResponse
-	60,  // 140: cestlavie.v1.LifeService.StartLife:output_type -> cestlavie.v1.StartLifeResponse
-	62,  // 141: cestlavie.v1.LifeService.GetLife:output_type -> cestlavie.v1.GetLifeResponse
-	65,  // 142: cestlavie.v1.LifeService.Advance:output_type -> cestlavie.v1.AdvanceResponse
-	67,  // 143: cestlavie.v1.LifeService.Choose:output_type -> cestlavie.v1.ChooseResponse
-	69,  // 144: cestlavie.v1.LifeService.SetPursuit:output_type -> cestlavie.v1.SetPursuitResponse
-	71,  // 145: cestlavie.v1.LifeService.ActOnWork:output_type -> cestlavie.v1.ActOnWorkResponse
-	74,  // 146: cestlavie.v1.LifeService.ListSouls:output_type -> cestlavie.v1.ListSoulsResponse
-	78,  // 147: cestlavie.v1.LifeService.GetChronicle:output_type -> cestlavie.v1.GetChronicleResponse
-	80,  // 148: cestlavie.v1.LifeService.CreateLifeShare:output_type -> cestlavie.v1.CreateLifeShareResponse
-	82,  // 149: cestlavie.v1.LifeService.GetSharedLife:output_type -> cestlavie.v1.GetSharedLifeResponse
-	60,  // 150: cestlavie.v1.LifeService.ReplaySharedLife:output_type -> cestlavie.v1.StartLifeResponse
-	139, // [139:151] is the sub-list for method output_type
-	127, // [127:139] is the sub-list for method input_type
-	127, // [127:127] is the sub-list for extension type_name
-	127, // [127:127] is the sub-list for extension extendee
-	0,   // [0:127] is the sub-list for field type_name
+	85,  // 127: cestlavie.v1.GetHelpLinesResponse.lines:type_name -> cestlavie.v1.HelpLine
+	57,  // 128: cestlavie.v1.LifeService.CreateGuestSoul:input_type -> cestlavie.v1.CreateGuestSoulRequest
+	59,  // 129: cestlavie.v1.LifeService.StartLife:input_type -> cestlavie.v1.StartLifeRequest
+	61,  // 130: cestlavie.v1.LifeService.GetLife:input_type -> cestlavie.v1.GetLifeRequest
+	64,  // 131: cestlavie.v1.LifeService.Advance:input_type -> cestlavie.v1.AdvanceRequest
+	66,  // 132: cestlavie.v1.LifeService.Choose:input_type -> cestlavie.v1.ChooseRequest
+	68,  // 133: cestlavie.v1.LifeService.SetPursuit:input_type -> cestlavie.v1.SetPursuitRequest
+	70,  // 134: cestlavie.v1.LifeService.ActOnWork:input_type -> cestlavie.v1.ActOnWorkRequest
+	73,  // 135: cestlavie.v1.LifeService.ListSouls:input_type -> cestlavie.v1.ListSoulsRequest
+	77,  // 136: cestlavie.v1.LifeService.GetChronicle:input_type -> cestlavie.v1.GetChronicleRequest
+	79,  // 137: cestlavie.v1.LifeService.CreateLifeShare:input_type -> cestlavie.v1.CreateLifeShareRequest
+	81,  // 138: cestlavie.v1.LifeService.GetSharedLife:input_type -> cestlavie.v1.GetSharedLifeRequest
+	84,  // 139: cestlavie.v1.LifeService.ReplaySharedLife:input_type -> cestlavie.v1.ReplaySharedLifeRequest
+	86,  // 140: cestlavie.v1.LifeService.GetHelpLines:input_type -> cestlavie.v1.GetHelpLinesRequest
+	58,  // 141: cestlavie.v1.LifeService.CreateGuestSoul:output_type -> cestlavie.v1.CreateGuestSoulResponse
+	60,  // 142: cestlavie.v1.LifeService.StartLife:output_type -> cestlavie.v1.StartLifeResponse
+	62,  // 143: cestlavie.v1.LifeService.GetLife:output_type -> cestlavie.v1.GetLifeResponse
+	65,  // 144: cestlavie.v1.LifeService.Advance:output_type -> cestlavie.v1.AdvanceResponse
+	67,  // 145: cestlavie.v1.LifeService.Choose:output_type -> cestlavie.v1.ChooseResponse
+	69,  // 146: cestlavie.v1.LifeService.SetPursuit:output_type -> cestlavie.v1.SetPursuitResponse
+	71,  // 147: cestlavie.v1.LifeService.ActOnWork:output_type -> cestlavie.v1.ActOnWorkResponse
+	74,  // 148: cestlavie.v1.LifeService.ListSouls:output_type -> cestlavie.v1.ListSoulsResponse
+	78,  // 149: cestlavie.v1.LifeService.GetChronicle:output_type -> cestlavie.v1.GetChronicleResponse
+	80,  // 150: cestlavie.v1.LifeService.CreateLifeShare:output_type -> cestlavie.v1.CreateLifeShareResponse
+	82,  // 151: cestlavie.v1.LifeService.GetSharedLife:output_type -> cestlavie.v1.GetSharedLifeResponse
+	60,  // 152: cestlavie.v1.LifeService.ReplaySharedLife:output_type -> cestlavie.v1.StartLifeResponse
+	87,  // 153: cestlavie.v1.LifeService.GetHelpLines:output_type -> cestlavie.v1.GetHelpLinesResponse
+	141, // [141:154] is the sub-list for method output_type
+	128, // [128:141] is the sub-list for method input_type
+	128, // [128:128] is the sub-list for extension type_name
+	128, // [128:128] is the sub-list for extension extendee
+	0,   // [0:128] is the sub-list for field type_name
 }
 
 func init() { file_cestlavie_v1_life_proto_init() }
@@ -7954,6 +8197,7 @@ func file_cestlavie_v1_life_proto_init() {
 	file_cestlavie_v1_life_proto_msgTypes[5].OneofWrappers = []any{}
 	file_cestlavie_v1_life_proto_msgTypes[62].OneofWrappers = []any{}
 	file_cestlavie_v1_life_proto_msgTypes[63].OneofWrappers = []any{}
+	file_cestlavie_v1_life_proto_msgTypes[65].OneofWrappers = []any{}
 	file_cestlavie_v1_life_proto_msgTypes[78].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
@@ -7961,7 +8205,7 @@ func file_cestlavie_v1_life_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cestlavie_v1_life_proto_rawDesc), len(file_cestlavie_v1_life_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   87,
+			NumMessages:   90,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
