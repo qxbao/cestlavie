@@ -110,3 +110,15 @@
   .decision-option, .decision-auto-bar, .modal-leaving, .modal-leaving .modal-card, .spend-dialog { animation: none; }
   .decision-option, .spend-option { transition: none; }
 }
+
+/* "Để sau": the folded card. It sits where the card was (top of the centre column), sticky under the HUD. */
+.decision-aside {
+  position: sticky; top: 5.5rem; z-index: 25;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.75rem 1rem; border-color: color-mix(in srgb, var(--skin-accent) 55%, transparent);
+  animation: modal-pop 220ms cubic-bezier(0.18, 0.9, 0.25, 1.15) both;
+}
+.decision-aside-btn { position: absolute; top: 0.75rem; right: 0.75rem; min-height: 2rem; padding: 0.25rem 0.8rem; font-size: 0.8125rem; }
+.decision-card { position: relative; }
+.decision-card .decision-kicker { padding-right: 5rem; }
+.decision-scene > .decision-title { padding-right: 5rem; }

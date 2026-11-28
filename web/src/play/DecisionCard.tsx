@@ -96,8 +96,28 @@ const DESKTOP = "(min-width: 1024px)";
 /** A modal portalled into the closest `.game-shell` (so the skin tokens apply), dimmed backdrop, pop-in card.
  *  From 1024px it covers only the centre column (side columns stay readable, as in 1in8b); below, the page. Escape does not close it: a choice is required. On unmount a faded clone
  *  of the backdrop plays the exit, so the caller's state change is never delayed. */
-function Modal({ label: name, lacquer, onKeyDown, children }: {
-  label: string; lacquer?: boolean; onKeyDown: (event: KeyboardEvent<HTMLElement>) => void; children: ReactNode;
+function Modal({ label: name, title, lacquer, onKeyDown, children }: {
+  label: string; title: string; lacquer?: boolean; onKeyDown: (event: KeyboardEvent<HTMLElement>) => void; children: ReactNode;
+}) {
+  // "Để sau" (1in8b's set aside): the card folds into a bar in the page so the player can read the ledger and
+  // panels; the clock stays stopped because the card is still unanswered. "Mở lại" brings the modal back.
+  const [aside, setAside] = useState(false);
+  if (aside) {
+    return (
+      <div role="status" className="decision-aside panel">
+        <div className="min-w-0">
+          <p className="text-sm font-semibold">{s.aside.waiting}</p>
+          <p className="truncate text-sm text-fg-2">{title}</p>
+        </div>
+        <button type="button" className="btn btn-primary shrink-0" onClick={() => setAside(false)}>{s.aside.reopen}</button>
+      </div>
+    );
+  }
+  return <ModalBody label={name} lacquer={lacquer} onKeyDown={onKeyDown} onAside={() => setAside(true)}>{children}</ModalBody>;
+}
+
+function ModalBody({ label: name, lacquer, onKeyDown, onAside, children }: {
+  label: string; lacquer?: boolean; onKeyDown: (event: KeyboardEvent<HTMLElement>) => void; onAside: () => void; children: ReactNode;
 }) {
   const marker = useRef<HTMLSpanElement>(null);
   const backdrop = useRef<HTMLDivElement>(null);
@@ -149,6 +169,7 @@ function Modal({ label: name, lacquer, onKeyDown, children }: {
               trapTab(event);
               onKeyDown(event);
             }}>
+            <button type="button" className="decision-aside-btn btn btn-ghost" onClick={onAside}>{s.aside.button}</button>
             {children}
           </section>
         </div>,
@@ -197,7 +218,7 @@ export function DecisionCard({ decision, busy, onChoose, showText, auto = false,
       <section aria-label={aria} className="decision-card decision-inline panel" onKeyDown={onKeyDown}>{body}</section>
     );
   }
-  return <Modal key={decision.eventId} label={aria} onKeyDown={onKeyDown}>{body}</Modal>;
+  return <Modal key={decision.eventId} label={aria} title={decision.title} onKeyDown={onKeyDown}>{body}</Modal>;
 }
 
 /** The scene between two stages: the Judgment, the Rebirth Gate's options with their costs, the Imprint to
@@ -210,7 +231,7 @@ export function Scene({ scene, life, busy, auto, onChoose, autoChoosing, autoPic
   const cost = (id: string) => life.gate?.options.find((o) => o.id === id)?.costText;
   const arriving = life.arrivingImprint;
   return (
-    <Modal key={`${stage}/${scene.eventId}`} label={scene.title} lacquer
+    <Modal key={`${stage}/${scene.eventId}`} label={scene.title} title={scene.title} lacquer
       onKeyDown={(event) => chooseWithKey(event, scene.choices, busy || auto, onChoose)}>
       <h2 tabIndex={-1} className="decision-title text-gold">{scene.title}</h2>
       {stage === "judgment" && <ContextHint topic="judgment" />}
