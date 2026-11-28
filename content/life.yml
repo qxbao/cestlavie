@@ -84,6 +84,39 @@ debt:
       pay_share: 0.4
       effects: { health: -10, happiness: -15, relations: -12 }
 heat_cooling: 3
+# Hedonic adaptation (ADR 0013). Every year Happiness and Relations drift toward a baseline: the part above it fades
+# at gain_fade (about half in a year, most of it in two), the part below it heals at loss_recovery (slower). The
+# baseline is `baseline` plus the delta of every shift whose `when` holds. Shifts read lasting state only:
+# `temperament`, `focus` (the Focus in force), `bond`, `alive`, `age`, and facts with `fact_age` (years since set).
+adaptation:
+  stats:
+    happiness:
+      baseline: 50
+      gain_fade: 0.5
+      loss_recovery: 0.25
+      shifts:
+        - { when: 'temperament == "calm"', delta: 4 }
+        - { when: 'temperament == "steadfast" || temperament == "outgoing"', delta: 2 }
+        - { when: 'temperament == "impetuous"', delta: -2 }
+        - { when: 'focus == "hobby"', delta: 4 }
+        - { when: 'focus == "balanced" || focus == "family-friends"', delta: 2 }
+        - { when: 'focus == "work"', delta: -2 }
+        - { when: "bond >= 60", delta: 4 }
+        - { when: "facts.widowed && fact_age.widowed < 4", delta: -8 }
+        - { when: "facts.divorced && fact_age.divorced < 3", delta: -6 }
+    relations:
+      baseline: 50
+      gain_fade: 0.5
+      loss_recovery: 0.25
+      shifts:
+        - { when: 'temperament == "outgoing"', delta: 6 }
+        - { when: 'temperament == "cautious"', delta: -3 }
+        - { when: 'focus == "family-friends"', delta: 10 }
+        - { when: 'focus == "work" || focus == "self-improvement"', delta: -3 }
+        - { when: "bond >= 60", delta: 6 }
+        - { when: "age >= 25 && bond == 0 && alive.child == 0 && alive.sibling == 0", delta: -6 }
+        - { when: "facts.widowed && fact_age.widowed < 4", delta: -8 }
+        - { when: "facts.divorced && fact_age.divorced < 3", delta: -6 }
 # Roughly one decision card every 2–3 years of a Life.
 event_chance: 0.45
 birth_text: Bạn chào đời.

@@ -75,6 +75,10 @@ func (l *Life) setFacts(h *content.FactHook) {
 				l.facts = map[string]string{}
 			}
 			l.facts[id] = v
+			if l.factYear == nil {
+				l.factYear = map[string]int{}
+			}
+			l.factYear[id] = l.year
 			changed = true
 		}
 	}
@@ -87,6 +91,7 @@ func (l *Life) setFacts(h *content.FactHook) {
 	for _, id := range h.Clear {
 		if _, ok := l.facts[id]; ok {
 			delete(l.facts, id)
+			delete(l.factYear, id)
 			changed = true
 		}
 	}

@@ -98,6 +98,11 @@ type Env struct {
 	Origin    string `expr:"origin"`
 	Residence string `expr:"residence"`
 	YearsHere int    `expr:"years_here"`
+	// Focus, Temperament and FactAge are filled only for the yearly stat adaptation (`adaptation.shifts`): the Focus in
+	// force, the Temperament, and the years since each set fact was set.
+	Focus       string         `expr:"focus"`
+	Temperament string         `expr:"temperament"`
+	FactAge     map[string]int `expr:"fact_age"`
 	// Bond is the attachment (0–100) of the living partner or spouse, 0 without one (the love and family arc).
 	Bond int `expr:"bond"`
 }
@@ -114,7 +119,9 @@ type Life struct {
 	Debt             *Debt              `yaml:"debt"`
 	Household        Household          `yaml:"household"`
 	// HeatCooling is how much Heat disappears every year.
-	HeatCooling int               `yaml:"heat_cooling"`
+	HeatCooling int `yaml:"heat_cooling"`
+	// Adaptation fades Happiness and Relations back toward a baseline shaped by lasting state (ADR 0013). Optional.
+	Adaptation  *Adaptation       `yaml:"adaptation"`
 	EventChance float64           `yaml:"event_chance"`
 	BirthText   string            `yaml:"birth_text"`
 	DeathText   string            `yaml:"death_text"`
@@ -657,6 +664,7 @@ func (b *Bundle) checkLife(add func(file string, err error)) {
 	if l.HeatCooling < 0 {
 		bad("heat_cooling must be >= 0")
 	}
+	b.checkAdaptation(l.Adaptation, bad)
 	for id, units := range l.NominalUnits2010 {
 		if b.World.Territory(id) == nil || !positiveFinite(units) {
 			bad("nominal_units_2010: invalid Territory or rate for %q", id)
