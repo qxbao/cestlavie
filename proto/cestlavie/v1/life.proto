@@ -190,6 +190,7 @@ message SpendOption {
   MoneyAmount price = 6;
   bool dark = 7;
   bool affordable = 8;
+  repeated ChoiceEffect effects = 9; // what this spend tends to change
 }
 
 message InvestmentView {
@@ -206,6 +207,18 @@ message ChoiceOption {
   string label = 2;
   // Qualitative risk: "low" | "medium" | "high" | "reckless". Exact odds are never sent.
   string risk = 3;
+  // What this option tends to change, strongest first (at most 3). Empty when nothing stands out.
+  repeated ChoiceEffect effects = 4;
+}
+
+// One effect hint on an option: the expected direction of a stat or of money, weighted over the
+// option's outcome table. Exact numbers are never sent.
+message ChoiceEffect {
+  // A Stats field name ("health", "happiness", "knowledge", "relationships", "power", "renown",
+  // "heat", "underworld", "devotion", "wealth"), "money", or a Realm stat id in the Afterlife.
+  string key = 1;
+  // +1 / -1 for a mild expected change, +2 / -2 for a strong one.
+  int32 direction = 2;
 }
 
 message Decision {

@@ -1,4 +1,100 @@
 @import "tailwindcss";
+@import "@fontsource/be-vietnam-pro/vietnamese-400.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-500.css";
+@import "@fontsource/be-vietnam-pro/vietnamese-600.css";
+@import "@fontsource/be-vietnam-pro/latin-400.css";
+@import "@fontsource/be-vietnam-pro/latin-500.css";
+@import "@fontsource/be-vietnam-pro/latin-600.css";
+@import "@fontsource/alegreya/vietnamese-400.css";
+@import "@fontsource/alegreya/vietnamese-500.css";
+@import "@fontsource/alegreya/vietnamese-700.css";
+@import "@fontsource/alegreya/vietnamese-400-italic.css";
+@import "@fontsource/alegreya/latin-400.css";
+@import "@fontsource/alegreya/latin-500.css";
+@import "@fontsource/alegreya/latin-700.css";
+@import "@fontsource/alegreya/latin-400-italic.css";
+@import "@fontsource/vt323/vietnamese-400.css";
+@import "@fontsource/vt323/latin-400.css";
+
+/* Phase 9c design system (docs/ui-design.md). Life skin: giấy điệp paper in Đông Hồ colours;
+   Afterlife skin (and a Life's dark theme): sơn mài lacquer with gold leaf. */
+@theme {
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+  --font-display: "Alegreya", Georgia, serif;
+  --font-pixel: "VT323", ui-monospace, monospace;
+
+  --color-paper: #e9e4da;
+  --color-paper-sheen: #f4f0e8;
+  --color-paper-2: #ddd5c6;
+  --color-rule: #bfb29c;
+  --color-ink: #1d1b18;
+  --color-ink-2: #5a5248;
+  --color-son: #ae2b1f;
+  --color-hoe: #c99316;
+  --color-cham: #27486f;
+  --color-la: #4c7638;
+
+  --color-lacquer: #130e0b;
+  --color-lacquer-2: #20170f;
+  --color-lacquer-rule: #3a2c1f;
+  --color-eggshell: #ece3cf;
+  --color-eggshell-2: #a99a82;
+  --color-gold: #c9a24c;
+  --color-son-dark: #c0412f;
+
+  --color-realm-underworld: #5e80a8;
+  --color-realm-hell: #b9472f;
+  --color-realm-heaven: #e3b94f;
+}
+
+/* Skin-relative tokens: components use these (bg-surface, text-fg, border-line, bg-accent…) so one
+   class works on paper and on lacquer. The skin is chosen by data-skin on .game-shell (life | afterlife)
+   and the theme (light | dark). */
+@theme inline {
+  --color-surface: var(--skin-surface);
+  --color-surface-2: var(--skin-surface-2);
+  --color-line: var(--skin-line);
+  --color-fg: var(--skin-fg);
+  --color-fg-2: var(--skin-fg-2);
+  --color-accent: var(--skin-accent);
+  --color-accent-fg: var(--skin-accent-fg);
+  --color-glow: var(--skin-glow);
+}
+
+.game-shell {
+  --skin-surface: light-dark(var(--color-paper), var(--color-lacquer));
+  --skin-surface-2: light-dark(var(--color-paper-2), var(--color-lacquer-2));
+  --skin-line: light-dark(var(--color-rule), var(--color-lacquer-rule));
+  --skin-fg: light-dark(var(--color-ink), var(--color-eggshell));
+  --skin-fg-2: light-dark(var(--color-ink-2), var(--color-eggshell-2));
+  --skin-accent: light-dark(var(--color-son), var(--color-son-dark));
+  --skin-accent-fg: light-dark(#fff6ec, #fff6ec);
+  --skin-glow: transparent;
+  font-family: var(--font-sans);
+}
+
+.game-shell[data-skin="afterlife"] {
+  color-scheme: dark;
+  --skin-surface: var(--color-lacquer);
+  --skin-surface-2: var(--color-lacquer-2);
+  --skin-line: var(--color-lacquer-rule);
+  --skin-fg: var(--color-eggshell);
+  --skin-fg-2: var(--color-eggshell-2);
+  --skin-accent: var(--color-gold);
+  --skin-accent-fg: var(--color-lacquer);
+  --skin-glow: var(--color-gold);
+}
+.game-shell[data-realm-light="underworld"] { --skin-glow: var(--color-realm-underworld); }
+.game-shell[data-realm-light="hell"] { --skin-glow: var(--color-realm-hell); }
+.game-shell[data-realm-light="heaven"] { --skin-glow: var(--color-realm-heaven); }
+
+@media (prefers-reduced-motion: reduce) {
+  .game-shell *, .game-shell *::before, .game-shell *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+}
 
 @theme {
   --color-page-background: light-dark(#fbf9f6, #171310);
@@ -17,7 +113,14 @@
 
 :root:has(.game-shell) {
   color-scheme: light dark;
-  background: var(--color-page-background);
+  background: var(--skin-surface, var(--color-paper));
+}
+
+.game-shell {
+  background:
+    radial-gradient(ellipse at 20% 0%, light-dark(var(--color-paper-sheen), #1c1410) 0%, transparent 60%),
+    var(--skin-surface);
+  color: var(--skin-fg);
 }
 
 :root[data-theme="light"] {

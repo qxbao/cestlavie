@@ -368,3 +368,6 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     setSpeed,
   };
 }
+
+/** Everything the screens read from and do to the running Life. */
+export type LifeRun = ReturnType<typeof useLifeRun>;
