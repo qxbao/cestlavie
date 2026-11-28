@@ -1,0 +1,3023 @@
+- id: work_field_worker_w4_harvest_share
+  status: draft
+  title: Chia phần sau vụ gặt
+  text: Người làm công cãi nhau với chủ ruộng về phần lúa được chia. Cả nhóm quay sang nhìn bạn, người được họ nể nhất.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: speak_for_crew
+      label: Đứng ra nói thay cả nhóm
+      outcomes:
+        - weight: 2
+          text: Chủ ruộng nhượng thêm một phần. Cả nhóm nhớ ơn bạn đã dám lên tiếng.
+          effects: { relations: 3, renown: 2 }
+        - weight: 1
+          bad: true
+          text: Chủ ruộng giữ nguyên phần chia và từ đó để mắt đến bạn nhiều hơn.
+          effects: { renown: -2, money: -0.2 }
+    - id: stay_out
+      label: Đứng ngoài, để họ tự dàn xếp
+      outcomes:
+        - weight: 1
+          text: Chuyện được dàn xếp qua loa. Bạn giữ yên phần mình nhưng bị cho là rụt rè.
+          effects: { relations: -1 }
+
+- id: work_field_worker_w4_slow_newcomer
+  status: draft
+  title: Người mới làm chậm tay
+  text: Một người mới vào nhóm gặt rất chậm, cả hàng bị kéo lùi. Mọi người bắt đầu thì thầm than phiền.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: coach
+      label: Kèm cặp từng bước cho người ấy
+      outcomes:
+        - weight: 2
+          text: Sau vài hôm người ấy bắt kịp nhịp. Cả nhóm bớt kêu ca và chủ ruộng cũng để ý đến bạn.
+          effects: { renown: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          text: Người ấy vẫn chậm, bạn mất nhiều công mà chẳng được gì thêm.
+          effects: { money: -0.1 }
+    - id: lighter_task
+      label: Chuyển người ấy sang việc nhẹ hơn
+      outcomes:
+        - weight: 1
+          text: Hàng gặt chạy đều trở lại, nhưng người ấy tủi thân vì bị gạt ra rìa.
+          effects: { relations: -2 }
+
+- id: work_field_worker_w4_owner_walk
+  status: draft
+  title: Chủ ruộng đi xem thửa đất
+  text: Chủ ruộng đi dọc bờ, dừng lại hỏi vì sao một thửa lúa lên kém. Bạn biết thửa ấy bị úng nước từ đầu vụ.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: tell_truth
+      label: Nói thật về chỗ úng nước
+      outcomes:
+        - weight: 2
+          text: Chủ ruộng gật đầu, cho đào thêm rãnh thoát. Từ đó người ấy tin bạn hơn.
+          effects: { renown: 2, relations: 2 }
+        - weight: 1
+          bad: true
+          text: Chủ ruộng cho rằng bạn viện cớ để chữa lỗi, trừ bớt tiền công.
+          effects: { money: -0.2 }
+    - id: blame_seed
+      label: Đổ cho giống lúa xấu
+      outcomes:
+        - weight: 1
+          text: Chủ ruộng bỏ qua, nhưng chuyện úng nước vẫn còn đó cho vụ sau.
+          effects: { money: -0.1 }
+
+- id: work_herder_w4_birthing_night
+  status: draft
+  title: Đêm đàn đẻ dồn
+  text: Giữa mùa sinh sản, nhiều con cái chuyển dạ cùng một đêm. Mình bạn không đỡ xuể hết.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: stay_up
+      label: Thức suốt đêm đỡ từng con
+      outcomes:
+        - weight: 2
+          text: Sáng ra đàn thêm nhiều con non khỏe mạnh. Chủ đàn thưởng cho bạn một con giống.
+          effects: { money: 0.2, renown: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn kiệt sức và ngã bệnh mấy ngày sau đó.
+          effects: { health: -4 }
+    - id: call_help
+      label: Gọi thêm người trong xóm đến phụ
+      outcomes:
+        - weight: 1
+          text: Có thêm người, việc xong sớm nhưng bạn phải trả công cho họ.
+          effects: { money: -0.1, relations: 2 }
+
+- id: work_herder_w4_lowball_buyer
+  status: draft
+  title: Lái buôn trả giá thấp
+  text: Một lái buôn đến mua mấy con non, trả giá thấp hơn nhiều so với giá chợ. Chủ đàn đi vắng, bạn phải quyết.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: haggle
+      label: Mặc cả từng con
+      outcomes:
+        - weight: 2
+          text: Lái buôn nâng giá lên gần bằng giá chợ. Chủ đàn khen bạn biết tính.
+          effects: { money: 0.2, renown: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Lái buôn bỏ đi, mấy con non phải nuôi thêm cả tháng.
+          effects: { money: -0.1 }
+    - id: wait_owner
+      label: Hẹn chờ chủ đàn về
+      outcomes:
+        - weight: 1
+          text: Chủ đàn tự bán với giá tốt hơn, nhưng chẳng nhắc gì đến công của bạn.
+
+- id: work_herder_w4_long_drive
+  status: draft
+  title: Chuyến dắt đàn đường xa
+  text: Cả đàn phải sang bãi cỏ mới ở mãi bên kia con sông. Có lối tắt qua chỗ nước xiết và lối vòng dài hơn nhiều ngày.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: shortcut
+      label: Lùa đàn qua lối tắt
+      outcomes:
+        - weight: 2
+          text: Cả đàn qua sông an toàn, đến bãi mới sớm mấy ngày.
+          effects: { renown: 3 }
+        - weight: 1
+          bad: true
+          text: Nước cuốn đi hai con yếu nhất, bạn bị chủ đàn quở trách.
+          effects: { money: -0.3, renown: -3 }
+    - id: long_way
+      label: Đi vòng cho chắc
+      outcomes:
+        - weight: 1
+          text: Cả đàn đến nơi đủ cả, chỉ chậm vài hôm và hết thêm lương thực dọc đường.
+          effects: { money: -0.1 }
+
+- id: work_farmhand_w4_seed_store
+  status: draft
+  title: Kho giống cho vụ sau
+  text: Giá thóc đang cao. Người trong xóm rủ bạn bán bớt phần giống để lấy tiền, dù vụ sau sẽ phải mua lại.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: keep_seed
+      label: Giữ nguyên kho giống
+      outcomes:
+        - weight: 2
+          text: Vụ sau bạn có giống tốt, không phải vay ai. Người trong xóm còn sang xin bớt ít giống của bạn.
+          effects: { relations: 2, renown: 1 }
+        - weight: 1
+          text: Giá thóc còn lên nữa, bạn tiếc vì không bán sớm.
+          effects: { money: -0.1 }
+    - id: sell_half
+      label: Bán một nửa lấy tiền
+      outcomes:
+        - weight: 1
+          text: Bạn có khoản tiền kha khá, nhưng đến vụ sau phải mua giống với giá đắt.
+          effects: { money: 0.2 }
+        - weight: 1
+          bad: true
+          text: Vụ sau thiếu giống, bạn phải vay công để gieo cho kịp.
+          effects: { money: -0.3 }
+
+- id: work_farmhand_w4_flooded_sowing
+  status: draft
+  title: Ruộng ngập đúng ngày gieo
+  text: Nước tràn vào thửa đất đã làm xong, đúng vào hôm cả nhóm định gieo. Hạt giống đã chia sẵn.
+  scene: [day, rain]
+  weight: 1
+  once: true
+  choices:
+    - id: drain_first
+      label: Tháo nước rồi gieo muộn
+      outcomes:
+        - weight: 2
+          text: Hạt giống lên đều dù muộn mấy ngày. Cả nhóm phục bạn kiên nhẫn.
+          effects: { renown: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Trời lại mưa thêm, đất chưa ráo, một phần hạt thối trong đất.
+          effects: { money: -0.2 }
+    - id: sow_anyway
+      label: Gieo luôn cho kịp ngày
+      outcomes:
+        - weight: 1
+          text: Hạt lên không đều, bạn phải gieo dặm lại tốn thêm công.
+          effects: { money: -0.1 }
+
+- id: work_farmhand_w4_early_rest
+  status: draft
+  title: Cả nhóm đòi nghỉ sớm
+  text: Trời nóng bức, người trong nhóm gieo kêu mệt và đòi nghỉ từ giữa buổi. Ruộng còn nhiều hàng chưa xong.
+  scene: [day, clear]
+  weight: 1
+  once: true
+  choices:
+    - id: let_rest
+      label: Cho nghỉ rồi làm bù buổi chiều
+      outcomes:
+        - weight: 2
+          text: Cả nhóm khỏe lại, buổi chiều làm nhanh hơn cả dự tính.
+          effects: { relations: 2 }
+        - weight: 1
+          text: Chiều mưa đến sớm, phần ruộng còn lại phải để sang hôm sau.
+          effects: { money: -0.1 }
+    - id: push_on
+      label: Giục làm cho xong hàng cuối
+      outcomes:
+        - weight: 1
+          text: Ruộng xong đúng hạn, nhưng một người kiệt sức phải nằm nghỉ cả ngày.
+          effects: { relations: -2, health: -1 }
+
+- id: work_orchard_worker_w4_early_picking
+  status: draft
+  title: Thương lái đòi hái non
+  text: Thương lái đến vườn, muốn mua cả vụ với giá tốt nhưng đòi hái ngay khi quả còn xanh.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: refuse
+      label: Từ chối, đợi quả chín
+      outcomes:
+        - weight: 2
+          text: Quả chín bán được giá cao hơn nhiều. Người coi vườn gật gù vì bạn giữ tiếng cho vườn.
+          effects: { money: 0.2, renown: 2 }
+        - weight: 1
+          bad: true
+          text: Thương lái bỏ đi, mưa đến làm rụng một phần quả trước khi bán được.
+          effects: { money: -0.2 }
+    - id: sell_green
+      label: Chiều ý thương lái
+      outcomes:
+        - weight: 1
+          text: Có tiền ngay nhưng quả hái non bị chê, tiếng vườn cũng giảm đi.
+          effects: { money: 0.1, renown: -2 }
+
+- id: work_orchard_worker_w4_pest_outbreak
+  status: draft
+  title: Sâu bệnh lan trong vườn
+  text: Một góc vườn bắt đầu có lá quăn và quả sần. Nếu để lâu, bệnh sẽ lan sang cả khu cây khỏe.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: cut_infected
+      label: Chặt bỏ những cây đã bệnh
+      outcomes:
+        - weight: 2
+          text: Bệnh dừng lại ở góc vườn ấy. Bạn mất mấy cây nhưng giữ được cả khu còn lại.
+          effects: { money: -0.1, renown: 3 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Bệnh đã kịp lan xa hơn bạn tưởng, vụ này mất mát nhiều.
+          effects: { money: -0.3 }
+    - id: treat_all
+      label: Phun thuốc cho cả vườn
+      outcomes:
+        - weight: 1
+          text: Bệnh giảm đi nhưng thuốc tốn kém, chủ vườn càu nhàu về khoản chi.
+          effects: { money: -0.2 }
+
+- id: work_orchard_worker_w4_pruning_lesson
+  status: draft
+  title: Dạy người mới tỉa cành
+  text: Người mới vào vườn tỉa cành quá tay, cây trơ gần hết tán. Người coi vườn giao bạn dạy lại cho đúng.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: show_by_hand
+      label: Làm mẫu từng cây một
+      outcomes:
+        - weight: 2
+          text: Người mới nhớ nhanh, mùa sau cây ra nhiều quả. Bạn được tin giao thêm việc.
+          effects: { renown: 2, relations: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          text: Mất cả tuần mà người ấy vẫn còn vụng, bạn nản lòng.
+          effects: { happiness: -1 }
+    - id: just_scold
+      label: Trách cho nhớ rồi để người ấy tự học
+      outcomes:
+        - weight: 1
+          text: Người mới sợ bạn, thêm mấy cây bị hỏng vì không dám hỏi.
+          effects: { money: -0.1, relations: -2 }
+
+- id: work_dairy_worker_w4_late_cooling
+  status: draft
+  title: Thùng sữa chưa kịp làm mát
+  text: Xe thu mua đến trễ, mà mấy thùng sữa sáng đã để giữa trời nóng. Mùi chua đã thoang thoảng.
+  scene: [day, clear]
+  weight: 1
+  once: true
+  choices:
+    - id: pool_cold
+      label: Chuyển gấp vào chỗ mát và nhúng nước lạnh
+      outcomes:
+        - weight: 2
+          text: Sữa giữ được vị, xe đến nhận đủ số thùng. Quản trại ghi nhận sự nhanh tay của bạn.
+          effects: { renown: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Hai thùng vẫn bị chua và phải đổ đi.
+          effects: { money: -0.2 }
+    - id: mix_and_send
+      label: Pha chung với sữa tươi rồi giao
+      outcomes:
+        - weight: 1
+          text: Bên thu mua không nhận ra ngay, nhưng bạn thấp thỏm mấy hôm liền.
+          effects: { happiness: -2 }
+        - weight: 1
+          bad: true
+          text: Bên thu mua phát hiện, trại bị phạt và bạn mất lòng tin.
+          effects: { money: -0.4, renown: -4 }
+
+- id: work_dairy_worker_w4_lead_cow_fever
+  status: draft
+  title: Con bò đầu đàn lên cơn sốt
+  text: Con bò cho nhiều sữa nhất trại bỗng bỏ ăn và thở nặng. Người chữa bệnh cho thú ở xa, đến chiều mới tới được.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: nurse_it
+      label: Ở lại chăm nó cho đến khi người đến
+      outcomes:
+        - weight: 2
+          text: Nhờ được chăm kỹ, nó qua cơn nguy. Quản trại mừng và thưởng bạn một khoản.
+          effects: { money: 0.2, renown: 2 }
+        - weight: 1
+          bad: true
+          text: Nó vẫn không qua khỏi, nhưng quản trại biết bạn đã hết lòng.
+          effects: { money: -0.1, relations: 2 }
+    - id: keep_working
+      label: Tiếp tục các việc khác của trại
+      outcomes:
+        - weight: 1
+          text: Việc của trại chạy đều, nhưng con bò yếu thêm trước khi người chữa bệnh đến.
+          effects: { money: -0.2 }
+
+- id: work_dairy_worker_w4_short_record
+  status: draft
+  title: Người thu mua ghi thiếu sữa
+  text: Phiếu của người thu mua ghi thiếu mấy chục lít so với số bạn đã đong. Người ấy nói do thùng bị hao.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: recheck
+      label: Đòi cùng đong lại trước mặt
+      outcomes:
+        - weight: 2
+          text: Đong lại thì đủ số. Người thu mua đỏ mặt sửa phiếu, từ đó không dám ghi bừa.
+          effects: { money: 0.1, renown: 2 }
+        - weight: 1
+          bad: true
+          text: Người thu mua nổi nóng, từ đó đến thu chậm hơn và hay kiếm chuyện với trại.
+          effects: { relations: -3 }
+    - id: accept_loss
+      label: Chịu thiệt cho yên chuyện
+      outcomes:
+        - weight: 1
+          text: Số lít hao ấy bạn gánh vào phần mình, và nó cứ lặp lại những lần sau.
+          effects: { money: -0.2 }
+
+- id: work_beekeeper_w4_hive_move
+  status: draft
+  title: Chuyển tổ ong theo mùa hoa
+  text: Hoa gần trại đã tàn, còn bãi hoa mới ở cách xa nửa ngày đường. Phải chuyển cả dãy tổ ong đi trong một đêm.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: move_night
+      label: Chuyển ngay trong đêm cho ong yên
+      outcomes:
+        - weight: 2
+          text: Sáng ra ong đã bay quanh bãi hoa mới. Vụ mật sau cho nhiều hơn hẳn.
+          effects: { money: 0.2, renown: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Xe xóc làm vỡ mấy tổ, ong tản mác và đốt bạn mấy chỗ.
+          effects: { money: -0.2, health: -2 }
+    - id: wait_dawn
+      label: Đợi sáng rồi mới chuyển
+      outcomes:
+        - weight: 1
+          text: Ong chậm nhập bãi mới mấy ngày, vụ mật sút đi một chút.
+          effects: { money: -0.1 }
+
+- id: work_beekeeper_w4_fake_honey
+  status: draft
+  title: Khách hỏi mật pha đường
+  text: Một người buôn đến, nói sẽ lấy nhiều mật nếu bạn pha thêm nước đường vào cho đầy chai. Giá hỏi cao hơn hẳn.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: refuse_mix
+      label: Từ chối, chỉ bán mật nguyên chất
+      outcomes:
+        - weight: 2
+          text: Người buôn lắc đầu bỏ đi, nhưng khách quen nghe chuyện lại càng tin mật của trại.
+          effects: { renown: 3, relations: 1 }
+        - weight: 1
+          text: Cả mùa chẳng có mối lớn nào thay thế, tiền thu về ít hơn mong đợi.
+          effects: { money: -0.1 }
+    - id: mix_some
+      label: Pha ít thôi, chắc không ai nhận ra
+      outcomes:
+        - weight: 1
+          text: Lô hàng đi suôn sẻ và bạn có thêm khoản tiền lớn.
+          effects: { money: 0.3 }
+        - weight: 1
+          bad: true
+          text: Có người nếm ra vị lạ, tiếng của trại bị tổn hại.
+          effects: { renown: -4, money: -0.2 }
+
+- id: work_beekeeper_w4_neighbor_complaint
+  status: draft
+  title: Hàng xóm sợ ong đốt
+  text: Nhà bên cạnh than rằng ong bay sang đốt con nhỏ của họ và đòi dọn hết dãy tổ đi chỗ khác.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: move_hives
+      label: Dời dãy tổ ra xa hơn
+      outcomes:
+        - weight: 2
+          text: Hàng xóm dịu lại, còn mua mật của bạn để làm quà. Ong vẫn có đủ hoa ở chỗ mới.
+          effects: { relations: 3, money: -0.1 }
+        - weight: 1
+          text: Chỗ mới ít hoa, vụ mật năm ấy sút hẳn.
+          effects: { money: -0.2 }
+    - id: plant_hedge
+      label: Trồng hàng rào cây cao chắn đường bay
+      outcomes:
+        - weight: 1
+          text: Hàng rào mất cả năm mới lớn, nhưng từ đó ong bay cao và không còn đụng đến ai.
+          effects: { relations: 2, money: -0.1 }
+          skills: { craft: 1 }
+
+- id: work_irrigation_worker_w4_dry_season
+  status: draft
+  title: Mùa khô tranh nước
+  text: Nước kênh cạn dần giữa mùa khô. Các nhà cuối kênh đến xin mở cống thêm, còn nhà đầu kênh đòi giữ nguyên.
+  scene: [day, clear]
+  weight: 1
+  once: true
+  choices:
+    - id: share_turns
+      label: Chia lượt nước đều cho từng nhà
+      outcomes:
+        - weight: 2
+          text: Chia xong, ai cũng được một ít. Có người than nhưng không ai cãi được vì lượt rõ ràng.
+          effects: { renown: 3, relations: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Nhà đầu kênh lén mở cống riêng trong đêm, bạn phải đứng ra giải quyết.
+          effects: { relations: -3 }
+    - id: favor_head
+      label: Ưu tiên nhà đầu kênh trả công tốt
+      outcomes:
+        - weight: 1
+          text: Bạn nhận được thêm tiền, nhưng cuối kênh trách bạn thiên vị.
+          effects: { money: 0.2, renown: -3, relations: -2 }
+
+- id: work_irrigation_worker_w4_flood_gate
+  status: draft
+  title: Cống phải mở giữa cơn lũ
+  text: Mưa lớn khiến nước dâng nhanh. Phải mở cống xả để giữ đê, nhưng nước sẽ tràn vào mấy thửa ruộng thấp.
+  scene: [night, rain]
+  weight: 1
+  once: true
+  choices:
+    - id: open_now
+      label: Mở cống ngay để bảo vệ đê
+      outcomes:
+        - weight: 2
+          text: Đê giữ được. Mấy thửa thấp bị ngập nhưng cả vùng thoát nạn.
+          effects: { renown: 3, relations: -1 }
+        - weight: 1
+          bad: true
+          text: Chủ mấy thửa ngập tìm đến trách bạn và đòi đền.
+          effects: { money: -0.2, relations: -3 }
+    - id: warn_first
+      label: Chạy báo trước cho các nhà thấp
+      outcomes:
+        - weight: 1
+          text: Các nhà kịp dọn đồ, nhưng đê chịu thêm một lúc và nứt nhẹ một đoạn.
+          effects: { relations: 2, money: -0.1 }
+
+- id: work_irrigation_worker_w4_new_ditch
+  status: draft
+  title: Đào mương mới qua đất người
+  text: Người coi kênh giao bạn dẫn nhóm đào mương mới. Tuyến ngắn nhất lại cắt ngang vườn một nhà không muốn nhường đất.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: negotiate
+      label: Đến nói chuyện, hứa dẫn nước cho vườn họ
+      outcomes:
+        - weight: 2
+          text: Chủ vườn đồng ý, mương đào xong sớm và cả hai bên đều có nước.
+          effects: { renown: 2, relations: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Chủ vườn đòi quá nhiều, cuối cùng phải đi tuyến vòng dài hơn.
+          effects: { money: -0.2 }
+    - id: go_around
+      label: Chọn tuyến vòng cho yên chuyện
+      outcomes:
+        - weight: 1
+          text: Mương dài thêm và tốn thêm công đào, nhưng chẳng ai oán trách.
+          effects: { money: -0.1 }
+
+- id: work_fisher_w4_storm_warning
+  status: draft
+  title: Bão đến trước khi thuyền về
+  text: Gió đổi hướng, trời ngả sẫm. Đội thuyền vẫn còn lưới ngoài khơi, và người cầm lái đang hỏi ý bạn.
+  scene: [day, rain]
+  weight: 1
+  once: true
+  choices:
+    - id: cut_nets
+      label: Bỏ lưới, quay thuyền vào bờ ngay
+      outcomes:
+        - weight: 2
+          text: Cả thuyền về kịp trước cơn bão. Mất mẻ lưới nhưng người đều bình an.
+          effects: { money: -0.2, renown: 3 }
+        - weight: 1
+          bad: true
+          text: Sóng đã nổi dữ dọc đường, thuyền về trong hoảng loạn và có người bị thương.
+          effects: { health: -3, money: -0.2 }
+    - id: haul_first
+      label: Kéo nốt mẻ lưới rồi mới về
+      outcomes:
+        - weight: 1
+          text: Mẻ cá đầy khoang bán được giá cao, nhưng sóng đánh cả thuyền chao đảo suốt đường về.
+          effects: { money: 0.3, health: -2 }
+        - weight: 1
+          bad: true
+          text: Cơn bão ập đến sớm, thuyền hư nặng và cả mẻ cá mất sạch.
+          effects: { money: -0.5, health: -4 }
+
+- id: work_fisher_w4_buyer_ring
+  status: draft
+  title: Lái cá ép giá cả bến
+  text: Mấy lái cá ở bến bắt tay nhau trả giá thấp cho mọi thuyền. Đội thuyền của bạn muốn có người đứng ra nói.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: sell_elsewhere
+      label: Chở cá sang bến khác bán
+      outcomes:
+        - weight: 2
+          text: Bến kia trả giá tốt hơn. Lái cá bến cũ thấy vậy phải nâng giá lên.
+          effects: { money: 0.2, renown: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Cá để lâu trên đường nên mất tươi, bạn bán lỗ ở bến kia.
+          effects: { money: -0.2 }
+    - id: accept_price
+      label: Chịu giá cho kịp bán
+      outcomes:
+        - weight: 1
+          text: Cá bán hết trong ngày nhưng tiền thu về mỏng, cả đội thở dài.
+          effects: { money: -0.1 }
+
+- id: work_fisher_w4_boat_share
+  status: draft
+  title: Chia phần mẻ cá lớn
+  text: Đội thuyền bắt được mẻ cá lớn nhất mùa. Mọi người đòi chia theo công, người lại đòi chia đều.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: by_work
+      label: Chia theo công sức từng người
+      outcomes:
+        - weight: 2
+          text: Ai cũng thấy hợp lý, chỉ có người phụ lưới hơi tủi.
+          effects: { renown: 2 }
+        - weight: 1
+          bad: true
+          text: Người ít phần ấm ức rồi bỏ đội đi nơi khác.
+          effects: { relations: -3 }
+    - id: even_share
+      label: Chia đều cho cả đội
+      outcomes:
+        - weight: 1
+          text: Cả đội vui vẻ, nhưng những người giỏi nghề thấy mình bị thiệt.
+          effects: { relations: 2, money: -0.1 }
+
+- id: work_forestry_worker_w4_fire_watch
+  status: draft
+  title: Khói bốc lên từ khoảnh rừng khô
+  text: Giữa mùa khô, một cột khói mỏng bốc lên từ phía sườn đồi. Người coi rừng đi vắng, chỉ có bạn nhìn thấy.
+  scene: [day, clear]
+  weight: 1
+  once: true
+  choices:
+    - id: put_out
+      label: Chạy tới dập lửa và gọi người đến
+      outcomes:
+        - weight: 2
+          text: Lửa mới lan ít, cả toán kịp dập tắt. Người coi rừng ghi công cho bạn.
+          effects: { renown: 4, health: -1 }
+        - weight: 1
+          bad: true
+          text: Lửa lan nhanh hơn dự tính, mất một khoảnh cây non trước khi dập được.
+          effects: { money: -0.3, health: -3 }
+    - id: run_report
+      label: Chạy về báo rồi chờ người
+      outcomes:
+        - weight: 1
+          text: Có thêm nhiều người đến dập, nhưng lửa đã kịp ăn rộng ra một vạt rừng.
+          effects: { money: -0.2 }
+
+- id: work_forestry_worker_w4_felling_order
+  status: draft
+  title: Lệnh chặt cả khoảnh còn non
+  text: Chủ rừng muốn chặt sớm cả khoảnh cây chưa đủ tuổi để kịp một đơn hàng lớn. Bạn biết khoảnh ấy còn cần vài năm nữa.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: argue
+      label: Trình bày vì sao nên chờ
+      outcomes:
+        - weight: 2
+          text: Chủ rừng nghe và chỉ chặt một nửa. Mấy năm sau khoảnh còn lại lên gỗ tốt.
+          effects: { renown: 3 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Chủ rừng gạt đi, bắt cả toán chặt và nhớ bạn là người hay cãi.
+          effects: { renown: -2, relations: -1 }
+    - id: obey
+      label: Làm theo lệnh
+      outcomes:
+        - weight: 1
+          text: Đơn hàng giao đúng hạn, nhưng gỗ non bị chê và bán không được giá.
+          effects: { money: -0.1 }
+
+- id: work_forestry_worker_w4_log_road
+  status: draft
+  title: Đường kéo gỗ sạt sau mưa
+  text: Sau trận mưa dài, đường kéo gỗ xuống núi bị sạt một đoạn. Hàng gỗ đã chất sẵn và bên mua đang đợi.
+  scene: [day, rain]
+  weight: 1
+  once: true
+  choices:
+    - id: repair_road
+      label: Gọi cả toán sửa đường rồi mới kéo
+      outcomes:
+        - weight: 2
+          text: Sau hai ngày đường lại thông, hàng đi trót lọt và không hư gì.
+          effects: { renown: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          text: Mưa lại đổ thêm, công sửa đường mất hết, hàng giao trễ cả tuần.
+          effects: { money: -0.2 }
+    - id: haul_risky
+      label: Kéo luôn qua đoạn sạt cho kịp hẹn
+      outcomes:
+        - weight: 1
+          text: Xe qua được, hàng giao đúng hạn, bạn thở phào.
+          effects: { money: 0.1 }
+        - weight: 1
+          bad: true
+          text: Đất sụt dưới bánh xe, gỗ lăn xuống dốc và có người bị thương.
+          effects: { health: -4, money: -0.4 }
+
+- id: work_market_gardener_w4_price_crash
+  status: draft
+  title: Giá rau tụt giữa mùa
+  text: Cả vùng cùng trúng rau nên giá ở chợ rớt mạnh. Rau của vườn đã đến lúc phải hái, không thể để lâu.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: pickle_some
+      label: Muối hoặc phơi bớt để giữ lâu
+      outcomes:
+        - weight: 2
+          text: Phần muối phơi bán được giá tốt vào những tháng thiếu rau. Người coi vườn khen bạn khéo.
+          effects: { money: 0.1, renown: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          text: Trời ẩm làm hỏng mẻ phơi, bạn mất cả công lẫn rau.
+          effects: { money: -0.1 }
+    - id: sell_cheap
+      label: Bán hết ngay với giá rẻ
+      outcomes:
+        - weight: 1
+          text: Rau hết sạch trong ngày nhưng tiền thu chẳng đủ bù công.
+          effects: { money: -0.1 }
+
+- id: work_market_gardener_w4_stall_rent
+  status: draft
+  title: Người giữ chợ tăng tiền chỗ bán
+  text: Người giữ chợ báo tiền chỗ ngồi sẽ tăng gấp rưỡi từ tháng sau. Người coi vườn bảo bạn tìm cách.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: find_other
+      label: Tìm chỗ bán khác, hoặc đem rau đến tận nhà khách
+      outcomes:
+        - weight: 2
+          text: Có mấy nhà đặt rau cố định, không phải trả tiền chỗ. Bạn có thêm mối quen.
+          effects: { money: 0.1, relations: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          text: Đi giao tốn nhiều công, tiền thu về chẳng hơn là mấy.
+          effects: { money: -0.1 }
+    - id: pay_more
+      label: Chịu trả giá mới
+      outcomes:
+        - weight: 1
+          text: Chỗ bán vẫn đông khách, nhưng tiền lời mỏng hơn trước.
+          effects: { money: -0.1 }
+
+- id: work_market_gardener_w4_late_frost
+  status: draft
+  title: Sương muối đêm cuối vụ
+  text: Đêm nay trời lạnh bất thường, có thể có sương muối. Luống rau non sắp hái sẽ héo hết nếu không che.
+  scene: [night, fog]
+  weight: 1
+  once: true
+  choices:
+    - id: cover_all
+      label: Thức đêm che từng luống
+      outcomes:
+        - weight: 2
+          text: Sáng ra rau còn xanh nguyên, các vườn bên cạnh thì cháy lá. Rau của vườn bán được giá cao.
+          effects: { money: 0.3, renown: 2 }
+        - weight: 1
+          bad: true
+          text: Bạn thức trắng đêm mà vẫn không che hết, một phần luống bị hỏng.
+          effects: { money: -0.1, health: -2 }
+    - id: cover_best
+      label: Che những luống tốt nhất rồi đi nghỉ
+      outcomes:
+        - weight: 1
+          text: Luống tốt còn nguyên, phần còn lại thiệt hại nhưng bạn đỡ mệt.
+          effects: { money: -0.1 }
+
+- id: work_estate_overseer_w4_runaway_hand
+  status: draft
+  title: Người làm bỏ trốn giữa vụ
+  text: Một người làm trong toán của bạn biến mất ngay giữa vụ thu hoạch. Chủ đồn điền đòi bạn tìm người hoặc đền phần việc.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: cover_work
+      label: Chia phần việc cho cả toán, không truy đuổi
+      outcomes:
+        - weight: 2
+          text: Cả toán gồng thêm mà kịp vụ. Họ biết bạn không bắt người đi, nên dần nể bạn hơn.
+          effects: { relations: 3, renown: 1 }
+        - weight: 1
+          bad: true
+          text: Chủ đồn điền cho rằng bạn nhẹ tay, trừ tiền thưởng của bạn.
+          effects: { money: -0.2, renown: -2 }
+    - id: hunt_him
+      label: Cho người đi tìm và dẫn về
+      outcomes:
+        - weight: 1
+          text: Người ấy bị dẫn về và bị phạt. Chủ hài lòng, nhưng cả toán lặng lẽ tránh mặt bạn.
+          effects: { money: 0.1, relations: -4 }
+
+- id: work_estate_overseer_w4_crop_failure
+  status: draft
+  title: Vụ mất mùa và sổ nợ
+  text: Một vụ hỏng nặng, số công và số lúa chẳng khớp nhau. Chủ đồn điền muốn bạn ghi lại cho đẹp sổ sách.
+  scene: [day, rain]
+  weight: 1
+  once: true
+  choices:
+    - id: honest_ledger
+      label: Ghi đúng số thực
+      outcomes:
+        - weight: 2
+          text: Chủ nhíu mày nhưng chấp nhận, vì đã có người khác báo tin xấu trước. Ông nhớ bạn là người khai thật.
+          effects: { renown: 3 }
+        - weight: 1
+          bad: true
+          text: Chủ đổ cả lỗi lên người ghi sổ, bạn bị trừ thưởng và mang tiếng.
+          effects: { money: -0.3, renown: -2 }
+    - id: fix_ledger
+      label: Sửa số cho đẹp
+      outcomes:
+        - weight: 1
+          text: Sổ sách trơn tru và chủ hài lòng, nhưng bạn lo ngày nào đó có người đối chiếu.
+          effects: { money: 0.1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: Người kiểm sổ tìm ra chỗ sửa, chủ đẩy hết trách nhiệm sang bạn.
+          effects: { money: -0.4, renown: -5 }
+
+- id: work_estate_overseer_w4_sick_camp
+  status: draft
+  title: Bệnh nổ ra trong khu ở của người làm
+  text: Bệnh sốt lan nhanh trong khu ở của người làm. Chủ muốn giữ cả toán đi làm, còn người ốm nằm la liệt.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: stop_work
+      label: Xin cho nghỉ để chăm người bệnh
+      outcomes:
+        - weight: 2
+          text: Chủ miễn cưỡng đồng ý vài ngày. Bệnh dịu bớt và cả toán nhớ chuyện bạn đã đứng ra xin.
+          effects: { relations: 4, money: -0.1 }
+        - weight: 1
+          bad: true
+          text: Chủ từ chối và mắng bạn mềm yếu, bệnh lan thêm.
+          effects: { renown: -2, relations: -1 }
+    - id: keep_working
+      label: Giữ nguyên nhịp làm việc
+      outcomes:
+        - weight: 1
+          text: Mùa vụ giữ được tiến độ, nhưng có người chết vì bệnh và cả toán căm ghét bạn.
+          effects: { money: 0.2, relations: -5, happiness: -3 }
+
+- id: work_poacher_w4_warden_trap
+  status: draft
+  title: Người gác rừng chờ ở đường mòn
+  text: Có người báo rằng gác rừng đã biết đường mòn quen thuộc của toán và sẽ chờ ở đó đêm nay. Bẫy đã giăng sẵn bên trong.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: change_route
+      label: Đổi sang lối khác, bỏ bẫy lại
+      outcomes:
+        - weight: 2
+          text: Toán tránh được tay gác rừng, nhưng bẫy bị gỡ mất mấy cái.
+          effects: { money: -0.2, heat: 2 }
+        - weight: 1
+          bad: true
+          text: Lối mới trơn và hẹp, có người trượt ngã bị thương.
+          effects: { health: -2, money: -0.1 }
+    - id: go_anyway
+      label: Cứ đi như thường, mạo hiểm thu bẫy
+      outcomes:
+        - weight: 1
+          text: Gác rừng không thấy đâu, toán thu được đủ bẫy và con mồi.
+          effects: { money: 0.3, heat: 3 }
+        - weight: 2
+          bad: true
+          text: Gác rừng bất ngờ bước ra từ bóng cây, cả toán bị bắt quả tang.
+          effects: { money: -0.5, heat: 15, renown: -4 }
+          then: arrest
+
+- id: work_poacher_w4_buyer_demand
+  status: draft
+  title: Mối mua đòi thứ khó săn
+  text: Người mua quen đặt riêng một loại thú hiếm với giá rất cao. Muốn bắt được phải vào sâu trong rừng cấm.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: take_order
+      label: Nhận đơn và dẫn toán vào sâu
+      outcomes:
+        - weight: 2
+          text: Sau nhiều đêm, toán mang về thứ được đặt. Món tiền lớn nhất từ trước đến nay.
+          effects: { money: 0.6, heat: 6, renown: -2 }
+        - weight: 1
+          bad: true
+          text: Toán bị bắt gặp ngay giữa rừng cấm khi đang mang hàng ra.
+          effects: { money: -0.4, heat: 15, renown: -4 }
+          then: arrest
+    - id: decline
+      label: Từ chối, bảo toán không đủ sức
+      outcomes:
+        - weight: 1
+          text: Người mua tìm toán khác. Bạn giữ được thân, nhưng cả toán nhìn bạn có vẻ tiếc.
+          effects: { relations: -1 }
+
+- id: work_poacher_w4_informer
+  status: draft
+  title: Có kẻ trong toán bị nghi mách tin
+  text: Gần đây hễ toán vào rừng là gặp gác rừng chặn sẵn. Cả nhóm xì xào rằng có người trong toán đi báo.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: test_them
+      label: Báo mỗi người một lối đi giả để thử
+      outcomes:
+        - weight: 2
+          text: Một lối bị gác rừng chặn, toán biết ngay ai mách và lặng lẽ cho người ấy ra khỏi nhóm.
+          effects: { renown: 2, heat: 2 }
+          skills: { stealth: 1 }
+        - weight: 1
+          bad: true
+          text: Cả hai lối đều bị chặn vì tin tức rò từ nơi khác, toán vẫn lao đao nghi kỵ nhau.
+          effects: { relations: -3, heat: 4 }
+    - id: shut_up
+      label: Dẹp chuyện, cho cả toán nghỉ một thời gian
+      outcomes:
+        - weight: 1
+          text: Cả toán nghỉ mấy tuần, thu nhập hao nhưng không ai bị bắt.
+          effects: { money: -0.2 }
+
+- id: work_illegal_logger_w4_ranger_bribe
+  status: draft
+  title: Người kiểm lâm ngỏ ý
+  text: Một người kiểm lâm chặn xe gỗ ở đoạn đường vắng, nhìn hàng rồi nói nhỏ rằng có thể bỏ qua nếu bạn chịu chia phần.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: pay_share
+      label: Chia phần để người ấy cho đi
+      outcomes:
+        - weight: 2
+          text: Xe qua trót lọt. Người kiểm lâm từ đó là mối quen, nhưng phần chia ngày một đòi nhiều.
+          effects: { money: -0.2, heat: 3 }
+        - weight: 1
+          bad: true
+          text: Người kiểm lâm nhận tiền rồi vẫn báo lên cấp trên để lấy công.
+          effects: { money: -0.5, heat: 14, renown: -4 }
+          then: arrest
+    - id: unload_run
+      label: Bỏ lại xe gỗ, tẩu thoát vào rừng
+      outcomes:
+        - weight: 1
+          text: Bạn thoát thân nhưng mất cả xe lẫn hàng, cả toán phải làm lại từ đầu.
+          effects: { money: -0.6, heat: 5 }
+
+- id: work_illegal_logger_w4_falling_tree
+  status: draft
+  title: Cây đổ trật hướng
+  text: Giữa đêm đốn gỗ lén, cây đổ trật hướng, đè xuống người phụ việc. Tiếng động vang xa trong rừng.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: carry_out
+      label: Cứu người rồi cho cả toán rút ngay
+      outcomes:
+        - weight: 2
+          text: Người bị thương được đưa ra kịp lúc. Cả toán giữ im chuyện ấy để khỏi lộ.
+          effects: { health: -1, relations: 3, heat: 4, money: -0.2 }
+        - weight: 1
+          bad: true
+          text: Có người nghe tiếng động và lần theo, cả toán bị chặn giữa đường.
+          effects: { money: -0.4, heat: 12 }
+          then: arrest
+    - id: leave_him
+      label: Bỏ người ấy lại cho khỏi vướng
+      outcomes:
+        - weight: 1
+          text: Cả toán thoát an toàn, nhưng chuyện bỏ người ở lại in sâu vào tâm trí bạn mãi.
+          effects: { happiness: -5, relations: -5 }
+
+- id: work_illegal_logger_w4_buyer_mill
+  status: draft
+  title: Xưởng gỗ nhận hàng không giấy tờ
+  text: Một chủ xưởng gỗ nhận mua hết hàng của toán nếu giao đều đặn, nhưng muốn toán đóng dấu giả lên từng khúc.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: accept_contract
+      label: Nhận mối làm ăn đều đặn
+      outcomes:
+        - weight: 2
+          text: Tiền về đều đặn suốt mấy tháng. Cả toán sống khá hơn trước.
+          effects: { money: 0.4, heat: 5 }
+        - weight: 1
+          bad: true
+          text: Một khúc gỗ bị kiểm tra và dấu giả bị phát giác, cả toán bị truy.
+          effects: { money: -0.4, heat: 14, renown: -4 }
+          then: arrest
+    - id: sell_scattered
+      label: Vẫn bán lẻ cho nhiều nơi
+      outcomes:
+        - weight: 1
+          text: Giá thấp hơn nhưng rủi ro chia đều, không ai nhớ mặt toán.
+          effects: { money: 0.1, heat: 1 }
+
+- id: work_river_netting_w4_net_ban
+  status: draft
+  title: Lệnh cấm lưới siết thêm
+  text: Nơi bạn đánh cá vừa dán lệnh cấm mới, phạt nặng người dùng lưới mắt nhỏ. Cả nhóm hỏi bạn nên tiếp tục không.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: switch_net
+      label: Đổi sang lưới hợp lệ
+      outcomes:
+        - weight: 2
+          text: Mẻ cá ít đi, nhưng cả nhóm yên tâm làm ăn và không ai bị hỏi thăm.
+          effects: { money: -0.1, renown: 2 }
+        - weight: 1
+          text: Lưới mới đắt và cá lọt nhiều, mấy tuần đầu thu rất kém.
+          effects: { money: -0.3 }
+    - id: keep_netting
+      label: Giữ lưới cũ, đổi giờ thả
+      outcomes:
+        - weight: 1
+          text: Thả lưới trước bình minh, cả nhóm vẫn có cá mà không bị bắt gặp.
+          effects: { money: 0.2, heat: 3 }
+        - weight: 1
+          bad: true
+          text: Tuần tra bất ngờ đổi giờ, cả nhóm bị lập biên bản và tịch thu lưới.
+          effects: { money: -0.4, heat: 10, renown: -3 }
+          then: arrest
+
+- id: work_river_netting_w4_rival_crew
+  status: draft
+  title: Nhóm khác đòi chia vùng nước
+  text: Một nhóm đánh lưới khác tìm đến, nói vùng nước này là của họ và đòi bạn rút đi hoặc chia tiền.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: split_water
+      label: Thỏa thuận chia vùng theo giờ
+      outcomes:
+        - weight: 2
+          text: Hai nhóm luân phiên nhau, ai cũng yên tâm thả lưới và không ai tố ai.
+          effects: { relations: 3, money: 0.1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Thỏa thuận chỉ giữ được vài ngày rồi nhóm kia lấn thêm.
+          effects: { money: -0.2, relations: -2 }
+    - id: stand_ground
+      label: Giữ chỗ, không nhường
+      outcomes:
+        - weight: 1
+          text: Nhóm kia nhượng bộ, nhưng từ đó có thù và hay rình bạn.
+          effects: { renown: 2, relations: -3 }
+        - weight: 1
+          bad: true
+          text: Nhóm kia tố bạn với người tuần tra để loại đối thủ.
+          effects: { heat: 10, money: -0.3 }
+          then: arrest
+
+- id: work_river_netting_w4_dead_fish
+  status: draft
+  title: Cá chết nổi đầy mặt nước
+  text: Một mẻ lưới kéo lên toàn cá chết mềm, mùi lạ. Có người trong nhóm muốn đem bán nốt cho khỏi uổng.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: dump_catch
+      label: Đổ bỏ cả mẻ
+      outcomes:
+        - weight: 2
+          text: Cả nhóm tiếc của nhưng giữ được người khỏe mạnh. Về sau thấy bạn đúng khi có người ăn cá ở chỗ khác bị ngộ độc.
+          effects: { money: -0.2, renown: 2 }
+        - weight: 1
+          text: Cá đã chết hết cả đoạn sông mấy ngày sau, nhóm phải đi xa hơn để làm ăn.
+          effects: { money: -0.3 }
+    - id: sell_quick
+      label: Bán gấp trước khi ai biết
+      outcomes:
+        - weight: 1
+          text: Cá bán hết, tiền chia đều trong nhóm, và chưa ai trách gì.
+          effects: { money: 0.2, heat: 2 }
+        - weight: 1
+          bad: true
+          text: Có người ăn phải cá độc và nhập viện, người ta lần ra nguồn cá.
+          effects: { money: -0.5, heat: 12, renown: -5 }
+          then: arrest
+
+- id: work_rice_farmer_w4_flood_sow
+  status: draft
+  title: Nước lên cao đúng lúc cấy
+  text: Mưa nguồn đổ về, nước lên cao ngập cả thửa mạ đang cần cấy. Có thể chờ nước rút hoặc cấy ngay.
+  scene: [day, rain]
+  weight: 1
+  once: true
+  choices:
+    - id: wait_down
+      label: Đợi nước rút rồi mới cấy
+      outcomes:
+        - weight: 2
+          text: Mạ vẫn còn tốt sau mấy ngày chờ, cấy xong là bén rễ ngay.
+          effects: { renown: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Nước rút chậm, mạ già đi và vụ lúa năng suất kém.
+          effects: { money: -0.3 }
+    - id: plant_deep
+      label: Cấy ngay trong nước sâu
+      outcomes:
+        - weight: 1
+          text: Cả nhóm lội sâu cấy từng hàng, may nước không lên thêm nên lúa bén được.
+          effects: { health: -1, money: 0.1 }
+
+- id: work_rice_farmer_w4_land_dispute
+  status: draft
+  title: Cãi nhau về bờ ruộng
+  text: Nhà bên cạnh cho rằng bờ ruộng đã bị dời vào phần đất của họ. Hai bên kéo nhau ra đứng giữa thửa.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: measure_again
+      label: Mời người lớn tuổi trong xóm đến đo lại
+      outcomes:
+        - weight: 2
+          text: Bờ ruộng đúng như xưa. Nhà bên nhận sai và từ đó thân thiết hơn.
+          effects: { renown: 2, relations: 3 }
+        - weight: 1
+          bad: true
+          text: Người lớn tuổi xử bạn phải lùi vào vài tấc đất, bạn chịu thiệt.
+          effects: { money: -0.1, relations: 1 }
+    - id: push_back
+      label: Giữ nguyên bờ, không nhường
+      outcomes:
+        - weight: 1
+          text: Nhà bên bỏ đi hằm hằm, hai nhà giữ mối bất hòa suốt nhiều vụ.
+          effects: { relations: -4 }
+
+- id: work_rice_farmer_w4_pest_swarm
+  status: draft
+  title: Rầy nâu kéo về
+  text: Một buổi sáng, đám rầy phủ kín gốc lúa đang làm đòng. Ai cũng hoảng, còn người coi vụ chờ bạn đưa cách.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: drain_dry
+      label: Tháo nước phơi ruộng và bắt thủ công
+      outcomes:
+        - weight: 2
+          text: Rầy giảm dần, ruộng của nhóm giữ được gần hết sản lượng khi ruộng xung quanh hư.
+          effects: { money: 0.2, renown: 3 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Rầy kéo từ ruộng bên sang quá đông, cả nhóm mất nửa vụ.
+          effects: { money: -0.4 }
+    - id: buy_spray
+      label: Mua thuốc phun cho cả ruộng
+      outcomes:
+        - weight: 1
+          text: Thuốc diệt được rầy nhưng tốn tiền và ruộng bị ảnh hưởng nước.
+          effects: { money: -0.2 }
+
+- id: work_tea_worker_w4_picker_wage
+  status: draft
+  title: Người hái đòi thêm công
+  text: Mùa chè rộ, người hái đòi tăng tiền công vì lá nhiều và sức người hết. Chủ vườn không muốn tăng.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: bridge_gap
+      label: Xin chủ thêm khoản thưởng theo sản lượng
+      outcomes:
+        - weight: 2
+          text: Chủ đồng ý trả thưởng, người hái làm hăng hơn và vụ chè không bị bỏ dở.
+          effects: { renown: 3, relations: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Chủ từ chối, người hái bỏ đi một phần, lá già trên cây.
+          effects: { money: -0.2, relations: -1 }
+    - id: threaten_quit
+      label: Nói thẳng người hái sẽ bị thay nếu không làm
+      outcomes:
+        - weight: 1
+          text: Ai cũng im lặng và làm tiếp, nhưng nỗi bất bình còn nguyên.
+          effects: { relations: -3, money: 0.1 }
+
+- id: work_tea_worker_w4_buyer_taste
+  status: draft
+  title: Thương lái nếm thử mẻ chè
+  text: Một thương lái sành đến nếm chè và chê hương hơi khói. Anh ta định ra giá thấp cho cả lô.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: admit_flaw
+      label: Nhận lỗi sao hơi lửa quá và đề nghị giá thấp hơn một chút
+      outcomes:
+        - weight: 2
+          text: Thương lái thấy bạn thật thà nên giữ mối, lô sau chè đạt hơn.
+          effects: { money: 0.1, renown: 2 }
+        - weight: 1
+          text: Thương lái ép giá thấp hơn dự tính, bạn chịu lỗ để giữ mối.
+          effects: { money: -0.2 }
+    - id: argue_taste
+      label: Cãi rằng đó chính là hương chè đặc trưng
+      outcomes:
+        - weight: 1
+          text: Thương lái thấy lý lẽ có phần đúng và mua theo giá cũ.
+          effects: { money: 0.2, renown: 1 }
+        - weight: 1
+          bad: true
+          text: Thương lái bỏ sang vườn khác, bạn mất cả lô.
+          effects: { money: -0.3, renown: -2 }
+
+- id: work_tea_worker_w4_hillside_slip
+  status: draft
+  title: Sườn đồi sạt trong mùa mưa
+  text: Mưa lớn làm sạt một mảng đồi chè. Hàng chè đã trồng nhiều năm bị trôi xuống thung lũng.
+  scene: [day, rain]
+  weight: 1
+  once: true
+  choices:
+    - id: replant_terrace
+      label: Đắp bậc lại rồi trồng dặm
+      outcomes:
+        - weight: 2
+          text: Hàng chè mới bén rễ, bậc đồi vững hơn xưa. Chủ vườn ghi nhận công của bạn.
+          effects: { renown: 3, money: -0.1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Trận mưa khác lại làm trôi bậc mới đắp, bạn phải làm lại từ đầu.
+          effects: { money: -0.3 }
+    - id: abandon_slope
+      label: Bỏ mảng đồi ấy, tập trung phần còn lại
+      outcomes:
+        - weight: 1
+          text: Phần còn lại giữ tốt, nhưng sản lượng cả vườn giảm hẳn năm sau.
+          effects: { money: -0.2 }
+
+- id: work_tractor_operator_w4_breakdown_field
+  status: draft
+  title: Máy chết giữa cánh đồng
+  text: Chiếc máy cày dừng hẳn giữa thửa đất đang cày dở. Người thuê máy đứng nhìn, còn phụ tùng thì ở xa cả ngày đường.
+  scene: [day, clear]
+  weight: 1
+  once: true
+  choices:
+    - id: fix_on_site
+      label: Tự tháo ra, chế đồ thay thế tại chỗ
+      outcomes:
+        - weight: 2
+          text: Sau nửa ngày lúi húi, máy chạy lại và thửa đất cày xong. Người thuê khen tay nghề của bạn.
+          effects: { renown: 3 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Chỗ chế tạm hỏng thêm, bạn phải đưa máy về xưởng và đền người thuê.
+          effects: { money: -0.3 }
+    - id: send_for_part
+      label: Cử người đi lấy phụ tùng chính hãng
+      outcomes:
+        - weight: 1
+          text: Hai ngày sau máy chạy lại, chỉ là người thuê sốt ruột vì cày muộn.
+          effects: { money: -0.1, relations: -1 }
+
+- id: work_tractor_operator_w4_crew_training
+  status: draft
+  title: Dạy người mới cầm lái máy
+  text: Chủ giao bạn dạy một người trẻ lái máy cày. Người ấy hăng hái nhưng nóng vội, đã suýt kéo máy xuống mương.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: patient_lessons
+      label: Dạy từng bước, chưa vội cho lái một mình
+      outcomes:
+        - weight: 2
+          text: Sau một tuần, người ấy lái vững. Chủ tin bạn hơn và giao thêm máy.
+          effects: { renown: 2, money: 0.1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          text: Người ấy nản vì bị giữ lâu quá và bỏ đi tìm việc khác.
+          effects: { relations: -1 }
+    - id: let_try
+      label: Cho thử lái luôn trên đồng
+      outcomes:
+        - weight: 1
+          text: Người ấy lái trơn tru ngoài dự đoán, và cả hai cười với nhau.
+          effects: { relations: 2 }
+        - weight: 1
+          bad: true
+          text: Máy trượt xuống mương, hỏng một bánh và bạn bị chủ trách nặng.
+          effects: { money: -0.4, renown: -3 }
+
+- id: work_tractor_operator_w4_fuel_theft
+  status: draft
+  title: Dầu trong thùng hao bất thường
+  text: Mấy tuần nay thùng dầu của đội máy hao nhanh hơn số giờ chạy. Có người trong đội bị nghi bán dầu lén.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: watch_night
+      label: Thức đêm canh để biết rõ ai làm
+      outcomes:
+        - weight: 2
+          text: Bạn bắt gặp người lấy dầu và nói riêng với họ. Dầu không hao nữa và không ai bị mang tiếng.
+          effects: { renown: 2, relations: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          text: Cả đêm chẳng thấy gì, bạn mệt mà vẫn chưa biết ai.
+          effects: { health: -1 }
+    - id: tell_owner
+      label: Báo thẳng cho chủ biết nghi ngờ
+      outcomes:
+        - weight: 1
+          text: Chủ cho khóa thùng dầu, nhưng cả đội biết bạn đã báo và nhìn bạn khác đi.
+          effects: { relations: -3 }
+
+- id: work_carpenter_w4_big_order
+  status: draft
+  title: Đơn đóng cả dãy cửa
+  text: Một chủ nhà đặt đóng cả dãy cửa và khung trong một tháng. Xưởng chưa bao giờ nhận đơn lớn như vậy.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: take_helpers
+      label: Nhận đơn và thuê thêm thợ phụ
+      outcomes:
+        - weight: 2
+          text: Đơn xong đúng hạn, chủ nhà giới thiệu thêm khách. Xưởng nở mặt nhờ bạn điều phối.
+          effects: { money: 0.3, renown: 3 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Thợ phụ làm ẩu, nhiều cánh cửa phải làm lại và đơn trễ hạn.
+          effects: { money: -0.3, renown: -2 }
+    - id: decline_big
+      label: Từ chối vì sợ không kịp
+      outcomes:
+        - weight: 1
+          text: Xưởng khác nhận đơn ấy. Bạn giữ yên ổn nhưng bỏ lỡ cơ hội hiếm.
+          effects: { money: -0.1 }
+
+- id: work_carpenter_w4_old_beam
+  status: draft
+  title: Dầm gỗ cũ trong nhà cổ
+  text: Chủ một ngôi nhà cổ nhờ bạn sửa mái. Dầm chính đã mục một phần, thay mới thì tốn kém, giữ lại thì khó chắc.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: replace_beam
+      label: Khuyên thay cả dầm chính
+      outcomes:
+        - weight: 2
+          text: Chủ nhà nghe theo và ngôi nhà vững lại. Cả xóm biết tiếng bạn làm kỹ.
+          effects: { renown: 3, money: 0.1 }
+        - weight: 1
+          text: Chủ nhà chê tốn kém, thuê người khác sửa rẻ hơn.
+          effects: { money: -0.1 }
+    - id: patch_beam
+      label: Gia cố chỗ mục và giữ lại dầm
+      outcomes:
+        - weight: 1
+          text: Mái giữ được thêm nhiều năm, chủ nhà tiết kiệm được khoản lớn.
+          effects: { money: 0.1, relations: 2 }
+        - weight: 1
+          bad: true
+          text: Mùa mưa sau, dầm lại nứt thêm và chủ nhà quay lại phàn nàn.
+          effects: { renown: -3, money: -0.2 }
+
+- id: work_carpenter_w4_rival_workshop
+  status: draft
+  title: Xưởng bên kia bán rẻ hơn
+  text: Một xưởng mộc mới mở gần đây chào giá thấp hơn hẳn, khách quen bắt đầu sang bên đó.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: sell_quality
+      label: Giữ giá, nhấn mạnh độ bền của đồ mình làm
+      outcomes:
+        - weight: 2
+          text: Khách khó tính vẫn chọn xưởng bạn vì sản phẩm dùng lâu hơn.
+          effects: { renown: 2, money: 0.1 }
+        - weight: 1
+          text: Khách quen thưa dần, xưởng ế ẩm một thời gian.
+          effects: { money: -0.2 }
+    - id: cut_price
+      label: Hạ giá cho bằng xưởng kia
+      outcomes:
+        - weight: 1
+          text: Khách giữ lại được nhưng lời mỏng, bạn làm nhiều mà không dư mấy.
+          effects: { money: -0.1, health: -1 }
+
+- id: work_loom_worker_w4_pattern_order
+  status: draft
+  title: Đơn dệt hoa văn khó
+  text: Một khách sang trọng đặt tấm vải dệt hoa văn phức tạp, thợ nào cũng ngại nhận. Thợ cả giao bạn dẫn đầu.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: take_lead
+      label: Nhận việc, tự vẽ lại ô mẫu
+      outcomes:
+        - weight: 2
+          text: Tấm vải dệt xong đẹp hơn mẫu gốc. Khách thưởng thêm và xưởng có thêm tiếng.
+          effects: { money: 0.3, renown: 3 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Mẫu bị lệch vài ô, khách đòi dệt lại và xưởng mất thêm sợi.
+          effects: { money: -0.3, renown: -2 }
+    - id: pass_senior
+      label: Nhường cho thợ lâu năm hơn
+      outcomes:
+        - weight: 1
+          text: Người ấy dệt vững và bạn học được vài mánh nhỏ khi đứng xem.
+          skills: { craft: 1 }
+
+- id: work_loom_worker_w4_strike_whisper
+  status: draft
+  title: Thợ dệt rủ nhau đòi tăng công
+  text: Trong xưởng có tiếng thì thầm rủ nhau ngừng máy một buổi để đòi tăng công. Họ muốn bạn đứng đầu vì bạn là thợ cả.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: bring_demands
+      label: Đại diện mang yêu sách lên chủ xưởng
+      outcomes:
+        - weight: 2
+          text: Chủ nhượng một phần, thợ dệt được thêm tiền ca đêm. Bạn được nể nhưng bị để ý.
+          effects: { relations: 4, renown: 2 }
+        - weight: 1
+          bad: true
+          text: Chủ nổi giận và hạ chức bạn xuống làm thợ thường.
+          effects: { money: -0.3, relations: 2, renown: -2 }
+    - id: calm_down
+      label: Khuyên mọi người đừng ngừng máy
+      outcomes:
+        - weight: 1
+          text: Xưởng vẫn chạy, chủ hài lòng, nhưng thợ dệt coi bạn là người của chủ.
+          effects: { money: 0.1, relations: -3 }
+
+- id: work_loom_worker_w4_cloth_inspection
+  status: draft
+  title: Người mua kiểm cả cuộn vải
+  text: Người mua đến kiểm cả cuộn vải mới, soi từng mét dưới ánh sáng. Họ tìm thấy hai chỗ sợi thưa.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: own_it
+      label: Nhận lỗi, đề nghị giảm giá phần ấy
+      outcomes:
+        - weight: 2
+          text: Người mua thấy bạn thẳng thắn và giữ mối làm ăn lâu dài.
+          effects: { money: -0.1, renown: 3 }
+        - weight: 1
+          text: Người mua giảm giá nhiều hơn bạn muốn.
+          effects: { money: -0.3 }
+    - id: blame_light
+      label: Nói do ánh sáng làm lầm mắt
+      outcomes:
+        - weight: 1
+          text: Người mua cười gượng và nhận cuộn vải, nhưng sau này soi kỹ hơn mỗi lần.
+          effects: { renown: -1 }
+        - weight: 1
+          bad: true
+          text: Người mua cho là bạn che đậy và trả cuộn vải lại.
+          effects: { money: -0.4, renown: -3 }
+
+- id: work_brickmaker_w4_kiln_fire
+  status: draft
+  title: Lò gạch cháy quá lửa
+  text: Giữa đêm nung, gió đổi hướng khiến lò cháy quá lửa. Gạch phía trong có nguy cơ chảy hoặc nứt hàng loạt.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: shut_vent
+      label: Bịt bớt cửa gió, giữ lửa xuống từ từ
+      outcomes:
+        - weight: 2
+          text: Lửa dịu đi, phần lớn mẻ gạch giữ được. Thợ cả khen bạn bình tĩnh.
+          effects: { renown: 3, money: -0.1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Lò nguội không đều, một nửa mẻ nứt và phải đập bỏ.
+          effects: { money: -0.3 }
+    - id: open_all
+      label: Mở hết cửa cho nguội nhanh
+      outcomes:
+        - weight: 1
+          text: Lò nguội nhanh nhưng gạch vỡ gần hết, bạn mang vết bỏng ở tay.
+          effects: { money: -0.4, health: -2 }
+
+- id: work_brickmaker_w4_big_contract
+  status: draft
+  title: Hợp đồng gạch cho cả công trình
+  text: Một chủ thầu muốn mua toàn bộ gạch của lò trong ba tháng cho một công trình lớn, với giá hơi thấp.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: negotiate_price
+      label: Mặc cả, đòi trả trước một phần
+      outcomes:
+        - weight: 2
+          text: Chủ thầu đồng ý trả trước và giá nhích lên. Lò có việc ổn định cả mùa.
+          effects: { money: 0.3, renown: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          text: Chủ thầu không chịu trả trước, hợp đồng thành giá thấp và trả chậm.
+          effects: { money: -0.1 }
+    - id: take_as_is
+      label: Nhận luôn cho chắc đầu ra
+      outcomes:
+        - weight: 1
+          text: Lò chạy hết công suất cả mùa nhưng tiền về mỏng và chậm.
+          effects: { money: 0.1, health: -1 }
+
+- id: work_brickmaker_w4_apprentice_burn
+  status: draft
+  title: Người học việc bị bỏng
+  text: Người học việc ở lò gạch bị bỏng tay khi bốc gạch nóng chưa đủ nguội. Cả lò nhìn xem thợ cả xử trí thế nào.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: care_first
+      label: Dừng việc, đưa người ấy đi chữa trước
+      outcomes:
+        - weight: 2
+          text: Vết bỏng được chữa kịp, người học việc nể bạn hơn và nhớ lời dặn về sau.
+          effects: { relations: 3, money: -0.1 }
+        - weight: 1
+          text: Mẻ gạch bốc chậm và bị mưa làm hỏng một phần.
+          effects: { money: -0.2 }
+    - id: keep_going
+      label: Cho người ấy tự băng, tiếp tục việc
+      outcomes:
+        - weight: 1
+          text: Mẻ gạch xong kịp giờ, nhưng vết bỏng nặng thêm và cả lò dè chừng bạn.
+          effects: { relations: -3, money: 0.1 }
+
+- id: work_smith_w4_noble_order
+  status: draft
+  title: Đơn rèn vũ khí cho nhà quyền thế
+  text: Một người quyền thế đặt rèn một lô dao kiếm và đòi giao gấp, chẳng chịu nghe lý do. Hạn quá gấp so với sức lò.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: work_through
+      label: Thức đêm rèn cho kịp
+      outcomes:
+        - weight: 2
+          text: Lô hàng giao đúng hạn, người ấy hài lòng và thưởng hậu hĩnh.
+          effects: { money: 0.4, renown: 3, health: -1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Rèn gấp nên mấy lưỡi bị nứt, người ấy nổi giận và phạt tiền.
+          effects: { money: -0.4, renown: -3 }
+    - id: ask_time
+      label: Xin thêm vài ngày để làm cho tử tế
+      outcomes:
+        - weight: 1
+          text: Người ấy gắt gỏng nhưng cho thêm thời gian, lô hàng đạt yêu cầu.
+          effects: { renown: 1 }
+
+- id: work_smith_w4_apprentice_hammer
+  status: draft
+  title: Người học việc vung búa quá tay
+  text: Người học việc mới lên đe lần đầu và đập phồng cả mẻ sắt đã nung đỏ. Thợ cả giao bạn dạy lại.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: show_rhythm
+      label: Đứng bên búa nhịp để người ấy theo
+      outcomes:
+        - weight: 2
+          text: Sau vài buổi, nhịp búa của người ấy đều tay và biết nhìn màu lửa. Lò có thêm một thợ tin cậy.
+          effects: { renown: 2, relations: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          text: Người ấy vẫn không bắt kịp, bạn tốn nhiều sắt mà không thấy tiến bộ.
+          effects: { money: -0.1 }
+    - id: strict_line
+      label: Bắt làm lại từ việc nhỏ như kéo bễ
+      outcomes:
+        - weight: 1
+          text: Người ấy buồn nhưng chịu khó, vài tuần sau mới được cầm búa lại.
+          effects: { relations: -1 }
+
+- id: work_smith_w4_plow_dispute
+  status: draft
+  title: Khách chê lưỡi cày mau cùn
+  text: Một người nông dân quay lại lò, chê lưỡi cày bạn rèn mau cùn và đòi đền. Bạn nhớ là sắt mua về hơi non.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: remake
+      label: Rèn lại miễn phí
+      outcomes:
+        - weight: 2
+          text: Lưỡi cày mới bền hơn hẳn. Người nông dân đi kể khắp nơi chuyện lò rèn bạn biết giữ chữ tín.
+          effects: { money: -0.1, renown: 3 }
+        - weight: 1
+          text: Sắt vẫn là sắt non, lưỡi cày mới chỉ khá hơn một chút.
+          effects: { money: -0.2 }
+    - id: refuse_refund
+      label: Từ chối, nói lỗi do cách dùng
+      outcomes:
+        - weight: 1
+          text: Người nông dân bỏ đi và kể xấu về lò rèn trong xóm.
+          effects: { renown: -3, relations: -1 }
+
+- id: work_mason_w4_collapse_scare
+  status: draft
+  title: Giàn giáo kêu rắc giữa buổi
+  text: Giàn giáo tầng trên phát ra tiếng rắc khi có người leo lên. Chủ nhà thúc làm tiếp vì bên mua đang chờ.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: stop_check
+      label: Cho cả nhóm xuống, kiểm lại cả giàn
+      outcomes:
+        - weight: 2
+          text: Bạn tìm ra đoạn cột mục và thay kịp. Chủ nhà càu nhàu rồi cũng thừa nhận quyết định đúng.
+          effects: { renown: 3, money: -0.1 }
+        - weight: 1
+          text: Kiểm tra mất cả buổi chiều mà chẳng thấy gì, chủ nhà mất kiên nhẫn.
+          effects: { money: -0.1, renown: -1 }
+    - id: push_on
+      label: Cho làm tiếp, chỉ dặn cẩn thận
+      outcomes:
+        - weight: 1
+          text: Giàn chịu được hết buổi, công việc xong sớm.
+          effects: { money: 0.1 }
+        - weight: 1
+          bad: true
+          text: Giàn gãy một đoạn, có người ngã và bị thương nặng.
+          effects: { health: -5, money: -0.4, renown: -3 }
+
+- id: work_mason_w4_client_change
+  status: draft
+  title: Chủ nhà đổi bản vẽ giữa chừng
+  text: Khi tường đã xây quá nửa, chủ nhà muốn dời cửa sổ và thêm một gian. Bạn biết sửa lúc này sẽ tốn công gấp đôi.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: price_change
+      label: Báo giá thêm rõ ràng rồi mới làm
+      outcomes:
+        - weight: 2
+          text: Chủ nhà thấy hợp lý và trả thêm. Công trình đẹp hơn và bạn có thêm mối giới thiệu.
+          effects: { money: 0.2, renown: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Chủ nhà không chịu trả thêm và cắt bớt tiền công vì bạn chậm.
+          effects: { money: -0.3 }
+    - id: do_free
+      label: Làm luôn không đòi thêm
+      outcomes:
+        - weight: 1
+          text: Chủ nhà vui vẻ, nhưng cả nhóm của bạn phải làm thêm không công.
+          effects: { relations: -2, money: -0.2, renown: 2 }
+
+- id: work_mason_w4_wall_rain
+  status: draft
+  title: Mưa đến khi vữa chưa khô
+  text: Bức tường mới xây xong đúng chiều thì mưa ập tới. Vữa chưa kịp ăn, nước có thể rửa trôi mạch.
+  scene: [day, rain]
+  weight: 1
+  once: true
+  choices:
+    - id: cover_wall
+      label: Gom bạt và vải che cả bức tường
+      outcomes:
+        - weight: 2
+          text: Tường khô đều, không rạn nứt. Chủ thầu thấy bạn lo cho công trình.
+          effects: { renown: 3 }
+          skills: { craft: 1 }
+        - weight: 1
+          text: Gió làm tốc bạt, một góc tường vẫn bị nước trôi và phải trát lại.
+          effects: { money: -0.1 }
+    - id: leave_it
+      label: Để mặc, hôm sau trát lại chỗ hỏng
+      outcomes:
+        - weight: 1
+          text: Hôm sau chỗ hỏng chẳng nhiều, bạn trát lại trong nửa buổi.
+          effects: { money: -0.1 }
+        - weight: 1
+          bad: true
+          text: Mưa kéo dài, cả mặt tường phải đục bỏ và xây lại.
+          effects: { money: -0.4, renown: -2 }
+
+- id: work_miner_w4_shaft_collapse
+  status: draft
+  title: Đường hầm sụt phía sau lưng
+  text: Một tiếng ầm vang lên, đoạn hầm phía sau toán bạn sụt xuống. Còn một nhánh hầm khác đi ngược và chật hơn.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: take_side
+      label: Dẫn cả toán chui qua nhánh hầm nhỏ
+      outcomes:
+        - weight: 2
+          text: Cả toán thoát ra chật vật nhưng đủ người. Họ nhớ ơn bạn rất lâu.
+          effects: { relations: 4, renown: 3, health: -1 }
+        - weight: 1
+          bad: true
+          text: Nhánh hầm hẹp cũng bắt đầu rung, có người bị thương lúc chạy ra.
+          effects: { health: -4, renown: 1 }
+    - id: dig_back
+      label: Ở lại đào lối cũ mở ra
+      outcomes:
+        - weight: 1
+          text: Sau nhiều giờ, lối cũ thông và cả toán ra được, kiệt sức nhưng nguyên vẹn.
+          effects: { health: -2, relations: 2 }
+
+- id: work_miner_w4_wage_cut
+  status: draft
+  title: Chủ mỏ cắt tiền công
+  text: Giá quặng giảm, chủ mỏ báo cắt tiền công của toàn ca. Những người trong toán nhìn bạn, trưởng ca mới.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: bargain
+      label: Xin giữ nguyên công nhưng chịu tăng sản lượng
+      outcomes:
+        - weight: 2
+          text: Chủ đồng ý với điều kiện toán gồng thêm. Toán thấy bạn đã cố hết sức.
+          effects: { relations: 2, health: -1 }
+        - weight: 1
+          bad: true
+          text: Chủ gạt đi, công giảm thật và toán trách bạn vì không giữ được.
+          effects: { money: -0.2, relations: -3 }
+    - id: accept_cut
+      label: Báo toán chấp nhận mức mới
+      outcomes:
+        - weight: 1
+          text: Toán nhận mức mới trong im lặng, nhưng dần có người bỏ sang mỏ khác.
+          effects: { money: -0.1, relations: -2 }
+
+- id: work_miner_w4_new_vein
+  status: draft
+  title: Mạch quặng mới ở đầu tầng
+  text: Toán của bạn đào thấy một mạch quặng giàu hơn hẳn. Chủ mỏ chưa biết, và nếu báo thì tiền công cả toán có thể được tính lại.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: report_vein
+      label: Báo ngay cho chủ mỏ
+      outcomes:
+        - weight: 2
+          text: Chủ thưởng cho cả toán và cho bạn lên phụ trách mạch mới.
+          effects: { money: 0.3, renown: 3 }
+        - weight: 1
+          text: Chủ nhận hết công, toán chỉ được lời khen suông.
+          effects: { relations: 1 }
+    - id: hold_quiet
+      label: Cùng toán giữ kín một thời gian
+      outcomes:
+        - weight: 1
+          text: Cả toán đào riêng được ít quặng tốt, nhưng thấp thỏm sợ bị phát hiện.
+          effects: { money: 0.2, heat: 3 }
+        - weight: 1
+          bad: true
+          text: Có người nói lỡ miệng, chủ mỏ biết và cho toán thôi việc.
+          effects: { money: -0.4, renown: -4 }
+
+- id: work_mill_worker_w4_flood_wheel
+  status: draft
+  title: Nước lũ dồn vào bánh xe cối xay
+  text: Sau mưa lớn, nước chảy xiết làm bánh xe quay quá nhanh, nghe kêu rít. Bột chưa xay xong và khách đang đợi.
+  scene: [day, rain]
+  weight: 1
+  once: true
+  choices:
+    - id: slow_water
+      label: Tháo bớt nước, chấp nhận xay chậm
+      outcomes:
+        - weight: 2
+          text: Cối quay vững, bột xay ra mịn và đều. Chủ coi bạn là người cẩn thận.
+          effects: { renown: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          text: Khách chờ lâu và bỏ sang chỗ khác.
+          effects: { money: -0.2 }
+    - id: run_full
+      label: Cứ để cối quay hết tốc lực
+      outcomes:
+        - weight: 1
+          text: Bột xong nhanh, khách hài lòng và bạn lời được một khoản.
+          effects: { money: 0.2 }
+        - weight: 1
+          bad: true
+          text: Trục gãy, cối dừng cả tuần và chủ bắt bạn gánh phần sửa.
+          effects: { money: -0.5, renown: -2 }
+
+- id: work_mill_worker_w4_miller_dust
+  status: draft
+  title: Bụi bột làm người ho
+  text: Người làm lâu trong xưởng bắt đầu ho khan và khó thở vì bụi bột. Bạn nghĩ cần thêm chỗ thoáng và khăn che.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: propose_fix
+      label: Đề nghị chủ làm thêm ô cửa và phát khăn che
+      outcomes:
+        - weight: 2
+          text: Chủ nghe theo vì sợ mất thợ giỏi. Cả xưởng nhẹ ngực hơn.
+          effects: { relations: 3, renown: 2, health: 1 }
+        - weight: 1
+          text: Chủ cho rằng bạn bày vẽ và gạt phắt đi.
+          effects: { renown: -1, health: -1 }
+    - id: cover_own
+      label: Tự lo khăn che cho mình
+      outcomes:
+        - weight: 1
+          text: Bạn đỡ ho nhưng cả xưởng vẫn chịu cảnh cũ.
+          effects: { money: -0.1 }
+
+- id: work_mill_worker_w4_grain_buyer
+  status: draft
+  title: Lái buôn thu lúa mới
+  text: Một lái buôn lớn muốn mua hết bột của xưởng với giá thấp hơn thường nhưng trả ngay tiền mặt. Xưởng đang cần tiền sửa cối.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: sell_all
+      label: Bán hết cho lái buôn
+      outcomes:
+        - weight: 2
+          text: Xưởng có tiền sửa cối kịp lúc, khách quen chỉ phải chờ một tuần.
+          effects: { money: 0.1, renown: 1 }
+        - weight: 1
+          bad: true
+          text: Khách quen không có bột mua, nhiều người bỏ sang xưởng khác.
+          effects: { renown: -3, money: -0.2 }
+    - id: sell_half
+      label: Bán một nửa, giữ phần cho khách quen
+      outcomes:
+        - weight: 1
+          text: Xưởng đủ tiền mà vẫn giữ được khách, chỉ là sửa cối chậm hơn.
+          effects: { relations: 2, money: -0.1 }
+
+- id: work_rail_worker_w4_track_flaw
+  status: draft
+  title: Đường ray nứt trước giờ tàu chạy
+  text: Bạn phát hiện một đoạn ray nứt chỉ ít phút trước khi chuyến tàu đến. Không kịp thay mới, chỉ có thể làm dấu hiệu.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: signal_stop
+      label: Chạy ra đoạn đường trước và ra dấu dừng tàu
+      outcomes:
+        - weight: 2
+          text: Tàu dừng kịp. Cả tổ ghi nhận bạn đã cứu cả đoàn tàu.
+          effects: { renown: 5, health: -1 }
+          skills: { craft: 1 }
+        - weight: 1
+          text: Người lái tàu giận vì bị dừng giữa đường nhưng rồi hiểu ra lý do.
+          effects: { renown: 2 }
+    - id: report_station
+      label: Chạy về báo trạm chờ chỉ thị
+      outcomes:
+        - weight: 1
+          text: Trạm cho người ra thay ray, tàu chậm hơn nhiều so với giờ nhưng không có chuyện gì.
+          effects: { renown: 1 }
+        - weight: 1
+          bad: true
+          text: Báo chậm một nhịp, tàu chạy qua đoạn nứt và hỏng một toa.
+          effects: { money: -0.2, renown: -3 }
+
+- id: work_rail_worker_w4_night_crew
+  status: draft
+  title: Tổ làm đêm thiếu người
+  text: Có nhiều người trong tổ ốm cùng lúc, đợt sửa đường đêm nay không đủ người. Cấp trên bảo bạn lo liệu.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: ask_volunteers
+      label: Gọi thêm người làm ngoài giờ với công cao hơn
+      outcomes:
+        - weight: 2
+          text: Đủ người, việc xong trước sáng. Cấp trên thấy bạn xoay xở khéo.
+          effects: { money: -0.1, renown: 3 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          text: Chỉ có hai người nhận, đoạn đường phải sửa dở dang để sang hôm sau.
+          effects: { renown: -1 }
+    - id: shorten_job
+      label: Làm ít đoạn quan trọng nhất thôi
+      outcomes:
+        - weight: 1
+          text: Phần quan trọng xong, phần còn lại để sang tuần sau không sao.
+          effects: { renown: 1 }
+
+- id: work_rail_worker_w4_supplier_rail
+  status: draft
+  title: Ray đợt mới có dấu hiệu kém
+  text: Lô ray mới nhập về có vài thanh lõi rỗng. Người giao hàng khẳng định không sao và giục ký nhận.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: reject_batch
+      label: Từ chối ký, đòi kiểm cả lô
+      outcomes:
+        - weight: 2
+          text: Cả lô bị trả về, người giao phải đổi hàng. Cấp trên gật đầu vì bạn giữ chất lượng.
+          effects: { renown: 3 }
+        - weight: 1
+          bad: true
+          text: Người giao gây khó, tiến độ chậm và cấp trên trách bạn làm lỡ việc.
+          effects: { renown: -2, relations: -2 }
+    - id: sign_anyway
+      label: Ký nhận để khỏi chậm tiến độ
+      outcomes:
+        - weight: 1
+          text: Công trình theo tiến độ, những thanh ray ấy chưa gây chuyện gì.
+          effects: { money: 0.1 }
+        - weight: 1
+          bad: true
+          text: Một thanh ray gãy sau vài tháng và bạn bị gọi ra giải thích.
+          effects: { renown: -4, money: -0.2 }
+
+- id: work_mechanic_w4_unpaid_repair
+  status: draft
+  title: Khách không chịu trả tiền sửa
+  text: Chiếc xe sửa xong nhưng chủ xe nói máy vẫn kêu và không chịu trả. Bạn biết tiếng kêu ấy do ông ta lái ẩu mà ra.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: demo_ride
+      label: Cùng ông ta chạy thử để chỉ rõ nguyên nhân
+      outcomes:
+        - weight: 2
+          text: Chạy thử xong ông ta nhận cách lái của mình có vấn đề, trả đủ tiền và còn giới thiệu khách.
+          effects: { money: 0.2, renown: 2 }
+        - weight: 1
+          text: Ông ta vẫn cãi nhưng trả một nửa cho xong.
+          effects: { money: 0.1, renown: -1 }
+    - id: redo_free
+      label: Sửa lại không lấy tiền cho êm chuyện
+      outcomes:
+        - weight: 1
+          text: Ông ta hài lòng, nhưng xưởng lỗ công và phụ tùng.
+          effects: { money: -0.2 }
+
+- id: work_mechanic_w4_apprentice_hands
+  status: draft
+  title: Người học việc tháo nhầm bộ phận
+  text: Người học việc tháo nhầm một bộ phận quan trọng của chiếc xe đang sửa dở, rồi không nhớ đã để ở đâu.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: reassemble_together
+      label: Cùng người ấy lần ngược từng bước đã làm
+      outcomes:
+        - weight: 2
+          text: Cả hai tìm ra bộ phận ấy và lắp lại. Người học việc rút kinh nghiệm và tin bạn hơn.
+          effects: { relations: 3, renown: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          text: Mất cả buổi mới tìm ra, khách phải chờ thêm.
+          effects: { money: -0.1 }
+    - id: take_over
+      label: Tự bạn làm lại cho nhanh
+      outcomes:
+        - weight: 1
+          text: Xe xong nhanh nhưng người học việc chẳng học thêm được gì.
+          effects: { relations: -1 }
+
+- id: work_mechanic_w4_fleet_deal
+  status: draft
+  title: Chủ đội xe muốn ký bảo dưỡng trọn gói
+  text: Một chủ đội xe chở hàng đề nghị xưởng bảo dưỡng cả đội theo hợp đồng dài hạn. Giá thấp nhưng việc đều.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: sign_deal
+      label: Thương lượng và ký hợp đồng
+      outcomes:
+        - weight: 2
+          text: Xưởng có việc ổn định quanh năm, bạn được giao phụ trách cả đội xe.
+          effects: { money: 0.3, renown: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Chủ đội xe trả chậm, xưởng thiếu vốn mua phụ tùng.
+          effects: { money: -0.3 }
+    - id: stay_free
+      label: Từ chối, giữ cách làm tự do
+      outcomes:
+        - weight: 1
+          text: Xưởng tự chủ, khách lẻ vẫn đều nhưng thu nhập lên xuống thất thường.
+          effects: { money: -0.1 }
+
+- id: work_electrician_w4_blackout_night
+  status: draft
+  title: Cả khu mất điện giữa đêm
+  text: Cả dãy phố mất điện giữa đêm, người dân kéo đến nhờ bạn xem. Chỗ hỏng có thể nằm ở nhiều nơi.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: trace_line
+      label: Lần theo đường dây từng đoạn một
+      outcomes:
+        - weight: 2
+          text: Bạn tìm ra mối nối cháy và sửa xong trước sáng. Cả khu mang ơn bạn.
+          effects: { renown: 4, relations: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Mệt và vội, bạn bị điện giật nhẹ vào tay trước khi tìm ra chỗ hỏng.
+          effects: { health: -3, renown: 1 }
+    - id: wait_company
+      label: Chờ người của nhà cung cấp điện đến
+      outcomes:
+        - weight: 1
+          text: Sáng họ mới đến, dân phàn nàn nhưng không ai trách bạn.
+          effects: { renown: -1 }
+
+- id: work_electrician_w4_wiring_shortcut
+  status: draft
+  title: Chủ nhà đòi đi dây cho rẻ
+  text: Chủ nhà muốn đi dây điện cho cả căn nhà với giá rẻ, chỉ dùng dây mỏng và ít cầu chì. Họ nói nhà chẳng dùng nhiều.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: explain_risk
+      label: Giải thích rủi ro và đề nghị tăng cỡ dây
+      outcomes:
+        - weight: 2
+          text: Chủ nhà nghe và chịu chi thêm. Nhiều năm sau nhà vẫn an toàn và họ nhớ bạn.
+          effects: { money: 0.1, renown: 3 }
+        - weight: 1
+          text: Chủ nhà thuê thợ khác làm giá rẻ, bạn mất mối.
+          effects: { money: -0.1 }
+    - id: do_cheap
+      label: Làm đúng ý chủ nhà
+      outcomes:
+        - weight: 1
+          text: Việc xong nhanh, bạn nhận tiền gọn, và bạn mong không có gì xảy ra.
+          effects: { money: 0.2, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: Mấy năm sau đường dây chập cháy và cả khu nhà nghe tên bạn bị nhắc đến.
+          effects: { renown: -5, money: -0.2 }
+
+- id: work_electrician_w4_apprentice_shock
+  status: draft
+  title: Thợ phụ chạm nhầm dây mang điện
+  text: Người thợ phụ của bạn chạm nhầm một dây còn điện và bị giật ngã ra sàn. Anh ta còn tỉnh nhưng tay run.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: cut_power_help
+      label: Ngắt điện rồi sơ cứu và đưa đi khám
+      outcomes:
+        - weight: 2
+          text: Người ấy chỉ bị thương nhẹ và nghỉ vài ngày. Về sau luôn nhớ kiểm tra điện trước khi chạm.
+          effects: { relations: 3, renown: 2, money: -0.1 }
+        - weight: 1
+          bad: true
+          text: Vết bỏng nặng hơn tưởng, người ấy phải nằm lâu và chủ xưởng quở bạn thiếu giám sát.
+          effects: { renown: -3, money: -0.3 }
+    - id: shake_off
+      label: Bảo người ấy nghỉ chút rồi làm tiếp
+      outcomes:
+        - weight: 1
+          text: Người ấy gượng làm tiếp, nhưng đêm đó thấy mệt và lòng ấm ức với bạn.
+          effects: { relations: -3 }
+
+- id: work_welder_w4_pressure_tank
+  status: draft
+  title: Bình chứa hàn lại mối cũ
+  text: Một xưởng đưa bình chứa có áp lực đến nhờ hàn lại mối rò. Họ giục lấy ngay vì đang cần dùng.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: test_first
+      label: Hàn xong và thử áp trước khi giao
+      outcomes:
+        - weight: 2
+          text: Phép thử phát hiện thêm một mối yếu, bạn hàn lại cho chắc. Xưởng tin tưởng bạn từ đó.
+          effects: { renown: 3, money: 0.1 }
+          skills: { craft: 1 }
+        - weight: 1
+          text: Thử áp mất cả chiều, khách bực vì chậm.
+          effects: { money: -0.1 }
+    - id: hand_over_fast
+      label: Hàn nhanh rồi giao ngay
+      outcomes:
+        - weight: 1
+          text: Khách vừa lòng với thời gian làm nhanh và trả đủ.
+          effects: { money: 0.2 }
+        - weight: 1
+          bad: true
+          text: Bình lại rò khi dùng, người đứng gần bị thương nhẹ và bạn bị gọi tới chịu trách nhiệm.
+          effects: { money: -0.4, renown: -4 }
+
+- id: work_welder_w4_eye_damage
+  status: draft
+  title: Mắt cay xè sau nhiều ngày hàn
+  text: Mấy ngày liền hàn không đủ kính che, mắt bạn cay xè và nhìn mờ. Công việc đang dồn và không ai thay được.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: rest_eyes
+      label: Nghỉ vài ngày và nhờ người trông giùm
+      outcomes:
+        - weight: 2
+          text: Mắt hồi dần và bạn nhớ luôn mang kính che từ đó.
+          effects: { health: 1, money: -0.1 }
+        - weight: 1
+          text: Việc bị chậm, chủ xưởng không vui nhưng không ép.
+          effects: { renown: -1, money: -0.1 }
+    - id: push_through
+      label: Cố làm cho xong đơn
+      outcomes:
+        - weight: 1
+          text: Đơn xong đúng hạn, bạn nhận tiền thưởng nhưng mắt xấu đi.
+          effects: { money: 0.2, health: -3 }
+
+- id: work_welder_w4_ship_hull
+  status: draft
+  title: Việc hàn trên thân tàu cũ
+  text: Một chủ tàu thuê toán của bạn hàn lại thân tàu cũ, hứa trả hậu nếu xong trước mùa nước. Thép đã mỏng nhiều chỗ.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: replace_plates
+      label: Đề nghị thay hẳn những tấm quá mỏng
+      outcomes:
+        - weight: 2
+          text: Chủ tàu đồng ý, tàu lại ra khơi vững vàng và bạn được nhận làm các chuyến sửa sau.
+          effects: { money: 0.2, renown: 3 }
+        - weight: 1
+          text: Chủ tàu chê tốn kém và dùng toán khác.
+          effects: { money: -0.1 }
+    - id: patch_cover
+      label: Vá bên ngoài cho kịp hạn
+      outcomes:
+        - weight: 1
+          text: Tàu qua được mùa nước đầu, chủ tàu hài lòng.
+          effects: { money: 0.2 }
+        - weight: 1
+          bad: true
+          text: Thân tàu lại rò giữa chuyến, chủ tàu đổ lỗi cho bạn.
+          effects: { renown: -4, money: -0.3 }
+
+- id: work_line_worker_w4_night_shift
+  status: draft
+  title: Chuyển sang ca đêm
+  text: Chủ nhà máy muốn chuyển cả tổ sang ca đêm để chạy thêm đơn. Công cao hơn nhưng ngủ ngày thì khó ngủ ngon.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: accept_night
+      label: Nhận ca đêm để lấy thêm công
+      outcomes:
+        - weight: 2
+          text: Tiền công tăng thấy rõ, cả tổ quen dần và chủ xưởng ghi nhớ.
+          effects: { money: 0.2, renown: 1, health: -1 }
+        - weight: 1
+          bad: true
+          text: Thiếu ngủ kéo dài làm bạn sai sót và bị khiển trách.
+          effects: { health: -3, renown: -1 }
+    - id: ask_rotate
+      label: Xin luân phiên ca với cả tổ
+      outcomes:
+        - weight: 1
+          text: Chủ đồng ý một nửa. Cả tổ bớt kiệt sức, bạn được nể vì đã đứng ra nói.
+          effects: { relations: 3 }
+          skills: { persuasion: 1 }
+
+- id: work_line_worker_w4_machine_jam
+  status: draft
+  title: Dây chuyền kẹt giữa ca
+  text: Một bộ phận trên dây chuyền kẹt cứng, cả hàng chờ phía sau. Người sửa máy chưa đến và quản đốc đang gấp.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: stop_line
+      label: Dừng dây chuyền rồi gỡ đúng cách
+      outcomes:
+        - weight: 2
+          text: Dây chuyền chạy lại sau nửa giờ. Quản đốc ghi nhận bạn không liều lĩnh.
+          effects: { renown: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          text: Tắc nghẽn lan thêm, cả ca lùi vài giờ.
+          effects: { money: -0.1 }
+    - id: clear_running
+      label: Thò tay gỡ khi máy còn chạy
+      outcomes:
+        - weight: 1
+          text: Gỡ xong gọn, bạn được khen nhanh tay.
+          effects: { renown: 2 }
+        - weight: 1
+          bad: true
+          text: Bộ phận quay ngược và kẹp vào tay bạn.
+          effects: { health: -5, money: -0.2 }
+
+- id: work_line_worker_w4_quota_race
+  status: draft
+  title: Thi đua định mức giữa các tổ
+  text: Quản đốc phát động thi đua giữa các tổ, tổ nào vượt định mức sẽ có thưởng. Tổ trưởng cũ vừa nghỉ, người ta nhìn bạn.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: balanced_pace
+      label: Giữ nhịp đều, chia việc theo sức từng người
+      outcomes:
+        - weight: 2
+          text: Tổ vượt định mức đúng một chút và ít người mệt. Quản đốc hài lòng.
+          effects: { money: 0.1, relations: 2, renown: 2 }
+        - weight: 1
+          text: Tổ không đứng đầu, nhưng không ai phàn nàn.
+          effects: { relations: 1 }
+    - id: push_hard
+      label: Thúc cả tổ chạy hết sức
+      outcomes:
+        - weight: 1
+          text: Tổ thắng và nhận thưởng, nhưng nhiều người kiệt sức.
+          effects: { money: 0.3, relations: -3, health: -1 }
+        - weight: 1
+          bad: true
+          text: Chạy gấp nên lô hàng lỗi nhiều và tổ bị trừ thưởng.
+          effects: { money: -0.2, renown: -2 }
+
+- id: work_tailor_w4_wedding_order
+  status: draft
+  title: Đơn may cả lô áo cưới
+  text: Một gia đình giàu đặt may áo cho cả họ trong nửa tháng để kịp đám cưới. Số người nhiều và mỗi người một số đo.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: hire_hands
+      label: Thuê thêm thợ phụ và chia việc rõ ràng
+      outcomes:
+        - weight: 2
+          text: Cả lô áo xong đúng ngày cưới. Gia đình hài lòng và giới thiệu thêm khách.
+          effects: { money: 0.3, renown: 3 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Mấy bộ lệch số đo và phải sửa gấp, gia đình phàn nàn.
+          effects: { money: -0.2, renown: -2 }
+    - id: do_alone
+      label: Nhận một mình, thức khuya làm
+      outcomes:
+        - weight: 1
+          text: Đơn xong gấp gáp, bạn kiệt sức nhưng thu nhập khá.
+          effects: { money: 0.3, health: -2 }
+
+- id: work_tailor_w4_cloth_supplier
+  status: draft
+  title: Nhà cung cấp vải đổi giá
+  text: Nhà cung cấp vải quen báo giá mới cao hơn nhiều. Khách đã chốt giá với nhà may từ trước.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: find_new
+      label: Tìm nguồn vải khác rẻ hơn và kiểm kỹ chất lượng
+      outcomes:
+        - weight: 2
+          text: Bạn tìm được vải tốt giá phải chăng và giữ được lời cho nhà may.
+          effects: { money: 0.1, renown: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          text: Vải mới kém hơn kỳ vọng, một phần phải bỏ đi.
+          effects: { money: -0.2 }
+    - id: raise_price
+      label: Xin khách chịu thêm một chút giá
+      outcomes:
+        - weight: 1
+          text: Khách khó chịu nhưng đồng ý, dù vài người từ nay ít tới hơn.
+          effects: { renown: -1, money: 0.1 }
+
+- id: work_tailor_w4_apprentice_scissors
+  status: draft
+  title: Người học việc cắt sai tấm vải đắt
+  text: Người học việc cắt nhầm tấm vải lụa đắt tiền của khách. Chủ nhà may đang đứng gần, ai cũng im lặng.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: save_cloth
+      label: Nhận phần, tìm cách cắt lại thành món nhỏ khác
+      outcomes:
+        - weight: 2
+          text: Phần vải còn lại được làm thành món nhỏ khéo. Người học việc cảm kích và khách không để ý.
+          effects: { relations: 3, renown: 1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Khách phát hiện tấm vải ngắn đi và đòi đền.
+          effects: { money: -0.4, renown: -2 }
+    - id: report_owner
+      label: Báo thẳng cho chủ nhà may
+      outcomes:
+        - weight: 1
+          text: Chủ nhà may đền cho khách và quở người học việc. Bạn bị coi là hay mách.
+          effects: { relations: -3 }
+
+- id: work_engineer_w4_site_collapse_risk
+  status: draft
+  title: Móng công trình có dấu hiệu lún
+  text: Khi kiểm tra, bạn thấy một góc móng công trình có dấu hiệu lún. Chủ đầu tư giục tiếp tục vì đã trễ tiến độ.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: halt_site
+      label: Yêu cầu dừng để gia cố móng
+      outcomes:
+        - weight: 2
+          text: Dừng một tháng nhưng công trình vững sau đó. Về sau mọi người trọng nể ý kiến bạn.
+          effects: { renown: 4, money: -0.1 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Chủ đầu tư nổi giận, thay người giám sát khác và bạn mất dự án.
+          effects: { money: -0.4, renown: -2 }
+    - id: note_only
+      label: Ghi chú vào sổ nhưng để công trình tiếp tục
+      outcomes:
+        - weight: 1
+          text: Công trình hoàn thành đúng hạn, chỗ lún không xấu thêm.
+          effects: { money: 0.1 }
+        - weight: 1
+          bad: true
+          text: Vài năm sau tường nứt, người ta lần theo sổ và gọi bạn ra giải thích.
+          effects: { renown: -5, money: -0.3 }
+
+- id: work_engineer_w4_junior_mistake
+  status: draft
+  title: Kỹ sư trẻ tính sai tải trọng
+  text: Một kỹ sư trẻ trong nhóm tính sai tải trọng của một cây cầu nhỏ. Lỗi mới bị bạn phát hiện, chưa ai khác biết.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: coach_fix
+      label: Cùng người ấy tính lại và sửa bản vẽ
+      outcomes:
+        - weight: 2
+          text: Bản vẽ được chỉnh trước khi thi công. Người trẻ biết ơn và học nhanh hơn.
+          effects: { relations: 3, renown: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          text: Mất thêm nhiều ngày tính lại, tiến độ bị chậm.
+          effects: { money: -0.1 }
+    - id: report_chief
+      label: Báo thẳng lên cấp trên
+      outcomes:
+        - weight: 1
+          text: Cấp trên xử lý nghiêm và người trẻ bị chuyển đi, còn bạn bị coi là lạnh lùng.
+          effects: { relations: -3, renown: 1 }
+
+- id: work_engineer_w4_tender_choice
+  status: draft
+  title: Hai nhà thầu cùng xin dự án
+  text: Hai nhà thầu cùng xin làm một dự án do bạn chấm. Một bên giá thấp mà cẩu thả, một bên giá cao mà đáng tin.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: choose_reliable
+      label: Chọn nhà thầu đáng tin
+      outcomes:
+        - weight: 2
+          text: Công trình xong đẹp và bền. Cấp trên ghi nhận bạn lo xa.
+          effects: { renown: 3, money: -0.1 }
+        - weight: 1
+          text: Bên giá thấp tức giận và nói xấu bạn khắp nơi.
+          effects: { renown: -2 }
+    - id: choose_cheap
+      label: Chọn nhà thầu giá thấp để tiết kiệm
+      outcomes:
+        - weight: 1
+          text: Ngân sách thừa ra một phần, cấp trên hài lòng với con số.
+          effects: { money: 0.2 }
+        - weight: 1
+          bad: true
+          text: Chất lượng kém, công trình phải sửa lại và bạn bị nêu tên.
+          effects: { renown: -4, money: -0.3 }
+
+- id: work_chemist_w4_batch_test
+  status: draft
+  title: Mẻ thử vượt ngưỡng cho phép
+  text: Một mẻ sản phẩm của xưởng cho kết quả thử vượt ngưỡng cho phép một chút. Cả lô đã đóng gói sẵn để giao.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: hold_batch
+      label: Giữ cả lô lại và báo lên
+      outcomes:
+        - weight: 2
+          text: Lô hàng được xử lý lại. Xưởng mất tiền nhưng giữ được uy tín và nhớ bạn.
+          effects: { renown: 4, money: -0.1 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Chủ xưởng cho rằng bạn làm lớn chuyện và giao việc khác.
+          effects: { renown: -1, money: -0.2 }
+    - id: round_numbers
+      label: Làm tròn số cho đạt rồi giao
+      outcomes:
+        - weight: 1
+          text: Lô hàng đi suôn sẻ, bạn lo canh cánh cả tháng.
+          effects: { money: 0.1, happiness: -3 }
+        - weight: 1
+          bad: true
+          text: Khách phát hiện sai lệch và gửi khiếu nại đến tận chủ xưởng.
+          effects: { renown: -5, money: -0.4 }
+
+- id: work_chemist_w4_new_formula
+  status: draft
+  title: Công thức mới của riêng bạn
+  text: Sau nhiều tháng thử, bạn tìm ra công thức rẻ hơn mà vẫn đạt chất lượng. Chủ xưởng chưa biết nó do ai nghĩ ra.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: present_credit
+      label: Trình bày rõ công thức là của bạn
+      outcomes:
+        - weight: 2
+          text: Chủ xưởng thưởng và ghi tên bạn lên hồ sơ. Công thức được dùng cho nhiều dây chuyền.
+          effects: { money: 0.3, renown: 4 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Cấp trên nhận hết công và bạn chỉ được lời khen suông.
+          effects: { renown: -1, relations: -1 }
+    - id: sell_outside
+      label: Lặng lẽ bán ý tưởng cho nơi khác
+      outcomes:
+        - weight: 1
+          text: Bạn nhận một khoản tiền lớn, nhưng thấp thỏm sợ bị biết.
+          effects: { money: 0.5, heat: 4, renown: -2 }
+        - weight: 1
+          bad: true
+          text: Chủ xưởng biết và sa thải bạn, đồng thời cảnh báo các nơi khác.
+          effects: { money: -0.4, renown: -6 }
+
+- id: work_chemist_w4_lab_spill
+  status: draft
+  title: Đổ hóa chất trong phòng thử
+  text: Một bình hóa chất vỡ trên bàn thử, khói bốc lên trong phòng. Có hai người trẻ đang ở gần.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: clear_room
+      label: Đưa mọi người ra rồi mới xử lý chỗ đổ
+      outcomes:
+        - weight: 2
+          text: Cả phòng ra ngoài an toàn. Chỗ đổ được dọn kỹ và bạn là người chỉ huy bình tĩnh.
+          effects: { renown: 3, relations: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Hơi hóa chất làm bạn choáng váng và phải nghỉ mấy ngày.
+          effects: { health: -3 }
+    - id: clean_fast
+      label: Tự xử lý ngay để khỏi mất mẻ thử
+      outcomes:
+        - weight: 1
+          text: Mẻ thử giữ được, nhưng bạn hít phải hơi nặng và ho cả đêm.
+          effects: { health: -2, money: 0.1 }
+
+- id: work_bootleg_distiller_w4_big_buyer
+  status: draft
+  title: Mối lớn đặt cả chum rượu
+  text: Một chủ quán lớn đặt mua cả chục chum rượu, trả gấp đôi giá thường. Muốn giao đủ phải nấu liền mấy đêm.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: brew_all
+      label: Nhận đơn và nấu liền mấy đêm
+      outcomes:
+        - weight: 2
+          text: Rượu giao đủ, chủ quán trả hậu và hẹn đặt thêm. Khói bếp mấy đêm khiến vài người trong xóm để ý.
+          effects: { money: 0.5, heat: 6 }
+        - weight: 1
+          bad: true
+          text: Hàng xóm báo tin, đoàn kiểm tra ập đến giữa mẻ nấu cuối.
+          effects: { money: -0.5, heat: 15, renown: -4 }
+          then: arrest
+    - id: split_batches
+      label: Chia đơn thành nhiều lần giao nhỏ
+      outcomes:
+        - weight: 1
+          text: Giao chậm hơn nhưng khói bếp ít và không ai để ý. Chủ quán hơi bực vì chờ.
+          effects: { money: 0.2, heat: 2 }
+
+- id: work_bootleg_distiller_w4_apprentice_leak
+  status: draft
+  title: Người phụ lỡ miệng về lò rượu
+  text: Người phụ việc uống say, kể với người lạ chỗ nấu rượu của lò. Hôm sau có tin người ngoài hỏi thăm.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: move_site
+      label: Dọn lò sang chỗ khác ngay
+      outcomes:
+        - weight: 2
+          text: Lò dọn kịp trước khi có người đến. Bạn mất vài ngày công nhưng giữ được lò.
+          effects: { money: -0.2, heat: 2 }
+        - weight: 1
+          bad: true
+          text: Trên đường chuyển nồi, cả toán bị bắt gặp.
+          effects: { money: -0.4, heat: 14, renown: -3 }
+          then: arrest
+    - id: warn_him
+      label: Nhắc người phụ im miệng và giữ nguyên lò
+      outcomes:
+        - weight: 1
+          text: Không ai đến, câu chuyện lắng xuống. Người phụ biết sợ và kín tiếng hơn.
+          effects: { heat: 3, relations: -1 }
+
+- id: work_bootleg_distiller_w4_rival_still
+  status: draft
+  title: Lò rượu đối thủ bán rẻ hơn
+  text: Một lò rượu lậu khác mở trong vùng và bán rẻ hơn hẳn. Khách quen bắt đầu thưa dần.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: better_quality
+      label: Giữ giá, chú trọng chất lượng rượu
+      outcomes:
+        - weight: 2
+          text: Người sành uống vẫn tìm đến lò bạn. Tiếng thơm rượu lan thêm.
+          effects: { renown: 2, money: 0.1 }
+          skills: { craft: 1 }
+        - weight: 1
+          text: Khách thưa hẳn, lò nhàn rỗi một thời gian.
+          effects: { money: -0.2 }
+    - id: tip_off
+      label: Gửi tin nặc danh để đoàn kiểm tra tìm lò kia
+      outcomes:
+        - weight: 1
+          text: Lò kia bị dẹp, nhưng đoàn kiểm tra rảo quanh vùng thêm mấy ngày.
+          effects: { money: 0.1, heat: 5 }
+        - weight: 1
+          bad: true
+          text: Đoàn kiểm tra lần ra cả lò của bạn.
+          effects: { money: -0.4, heat: 13 }
+          then: arrest
+
+- id: work_counterfeit_workshop_w4_bigger_batch
+  status: draft
+  title: Mối đặt số lượng lớn
+  text: Người đứng sau đặt một lô hàng nhái lớn gấp ba bình thường, hứa trả hậu nếu giao kịp. Xưởng nhỏ chưa đủ chỗ.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: expand_quietly
+      label: Thuê thêm chỗ kín và người tin cậy
+      outcomes:
+        - weight: 2
+          text: Lô hàng giao kịp, tiền về đầy túi. Bạn cũng có thêm vài mối quen dưới phố.
+          effects: { money: 0.5, heat: 5, underworld: 2 }
+        - weight: 1
+          bad: true
+          text: Người mới thuê lỡ miệng, xưởng bị đột kích khi đang đóng gói.
+          effects: { money: -0.5, heat: 15, renown: -4 }
+          then: arrest
+    - id: only_normal
+      label: Chỉ nhận số lượng như cũ
+      outcomes:
+        - weight: 1
+          text: Mối ấy tìm xưởng khác. Bạn mất cơ hội nhưng giữ được an toàn.
+          effects: { money: -0.1 }
+
+- id: work_counterfeit_workshop_w4_cheat_buyer
+  status: draft
+  title: Khách quay lại đòi trả hàng
+  text: Một khách quen quay lại lò, nói hàng giả bị người ta nhận ra và đòi trả tiền. Giọng ông ta không nhỏ.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: refund_quiet
+      label: Hoàn tiền và nhờ ông ta im lặng
+      outcomes:
+        - weight: 2
+          text: Ông ta nhận tiền, đi một mạch. Bạn mất công nhưng yên chuyện.
+          effects: { money: -0.2, heat: 2 }
+        - weight: 1
+          bad: true
+          text: Ông ta vẫn đi nói với người khác, tin lan nhanh đến người có quyền.
+          effects: { money: -0.3, heat: 12, renown: -3 }
+          then: arrest
+    - id: threaten
+      label: Dọa ông ta nếu làm lớn chuyện
+      outcomes:
+        - weight: 1
+          text: Ông ta sợ và rút lui, nhưng giữ mối hận trong lòng.
+          effects: { heat: 4, relations: -3 }
+
+- id: work_counterfeit_workshop_w4_quality_upgrade
+  status: draft
+  title: Bản mẫu giống quá thật
+  text: Bạn tạo ra một bản mẫu giống thật đến mức chính người trong xưởng cũng khó phân biệt. Chủ xưởng muốn dùng ngay.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: sell_dear
+      label: Đưa ra giá cao hơn thông thường
+      outcomes:
+        - weight: 2
+          text: Giá hàng tăng, chủ xưởng thưởng bạn một phần và nể tay nghề.
+          effects: { money: 0.4, renown: 1, heat: 4 }
+          skills: { deception: 1 }
+        - weight: 1
+          bad: true
+          text: Hàng quá giống bị người mua đối chiếu, truy ngược đến xưởng.
+          effects: { money: -0.4, heat: 14, renown: -3 }
+          then: arrest
+    - id: keep_prototype
+      label: Giữ bản mẫu làm kỷ niệm, chưa đưa ra
+      outcomes:
+        - weight: 1
+          text: Chủ xưởng hơi tiếc, nhưng không ai tra ra điều gì.
+          effects: { relations: -1 }
+
+- id: work_illegal_miner_w4_flooded_gallery
+  status: draft
+  title: Nước tràn vào hầm lậu
+  text: Sau mưa lớn, nước ngầm tràn vào hầm đào lậu nơi toán đang làm. Hầm không có lối thoát nước đàng hoàng.
+  scene: [night, rain]
+  weight: 1
+  once: true
+  choices:
+    - id: evacuate
+      label: Cho cả toán ra ngay, bỏ lại dụng cụ
+      outcomes:
+        - weight: 2
+          text: Mọi người ra kịp, dụng cụ mất nhưng không ai bị thương. Cả toán nhớ ơn bạn.
+          effects: { money: -0.3, relations: 3, renown: 2 }
+        - weight: 1
+          bad: true
+          text: Nước dâng nhanh hơn, có người bị thương lúc chạy ra.
+          effects: { health: -4, money: -0.3 }
+    - id: pump_out
+      label: Ở lại tát nước giữ hầm
+      outcomes:
+        - weight: 1
+          text: Sau một đêm mệt lả, hầm giữ được và đào tiếp được.
+          effects: { health: -2, money: 0.1 }
+        - weight: 1
+          bad: true
+          text: Hầm sập một đoạn, có người bị vùi và cả toán lộ chuyện.
+          effects: { health: -5, heat: 8, money: -0.3 }
+
+- id: work_illegal_miner_w4_foreign_buyer
+  status: draft
+  title: Người mua lạ trả giá rất cao
+  text: Một người mua lạ mặt ngỏ ý mua hết số quặng toán đào được, trả cao gấp đôi mối cũ. Ông ta không muốn nói tên.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: sell_stranger
+      label: Bán cho người lạ
+      outcomes:
+        - weight: 2
+          text: Giao dịch trót lọt và cả toán ăn một bữa no. Người ấy không bao giờ quay lại.
+          effects: { money: 0.5, heat: 4 }
+        - weight: 1
+          bad: true
+          text: Người mua là kẻ nhử mồi của người kiểm tra, cả toán bị bắt.
+          effects: { money: -0.5, heat: 16, renown: -4 }
+          then: arrest
+    - id: stay_old_buyer
+      label: Giữ mối cũ cho chắc
+      outcomes:
+        - weight: 1
+          text: Giá thấp hơn nhưng yên tâm, mối cũ còn quý bạn thêm vì giữ chữ tín.
+          effects: { relations: 2, money: 0.1 }
+
+- id: work_illegal_miner_w4_claim_fight
+  status: draft
+  title: Toán khác đòi đất đào
+  text: Một toán khác kéo đến, nói bãi đào này là của họ và đòi bạn rút đi. Hai bên đã chửi nhau mấy hồi.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: share_claim
+      label: Đề nghị chia bãi, mỗi bên một nửa
+      outcomes:
+        - weight: 2
+          text: Hai bên bắt tay chia bãi. Nhờ vậy cả hai yên ổn đào mà không ai báo nhau.
+          effects: { relations: 3, money: 0.1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Thỏa thuận chỉ giữ được vài ngày rồi họ lấn thêm và đánh nhau.
+          effects: { health: -2, relations: -3, heat: 5 }
+    - id: hold_ground
+      label: Giữ nguyên bãi, không nhượng
+      outcomes:
+        - weight: 1
+          text: Toán kia lùi, nhưng từ đó thù oán và chực chờ mách người ngoài.
+          effects: { relations: -3, heat: 4 }
+
+- id: work_unsafe_foreman_w4_accident
+  status: draft
+  title: Tai nạn trong ca của bạn
+  text: Một thợ bị máy kẹp tay trong ca bạn trông nom. Nếu báo, cả xưởng sẽ bị kiểm tra vì thiếu che chắn máy.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: report_and_pay
+      label: Báo đúng sự thật và lo chữa cho người thợ
+      outcomes:
+        - weight: 2
+          text: Người thợ được chữa kịp. Chủ xưởng tức giận nhưng thợ cả xưởng nể bạn hơn.
+          effects: { relations: 4, renown: 2, money: -0.2 }
+        - weight: 1
+          bad: true
+          text: Xưởng bị kiểm tra và phạt nặng, chủ trút giận lên bạn.
+          effects: { money: -0.4, renown: -2, heat: 6 }
+    - id: cover_up
+      label: Giấu chuyện, nói thợ bị thương ngoài giờ
+      outcomes:
+        - weight: 1
+          text: Chuyện chìm xuống, nhưng người thợ nhìn bạn bằng ánh mắt khác hẳn.
+          effects: { money: 0.1, relations: -4, heat: 4 }
+        - weight: 1
+          bad: true
+          text: Người thợ khai thật với người kiểm tra, bạn bị truy cứu cả việc giấu.
+          effects: { money: -0.4, heat: 14, renown: -4 }
+          then: arrest
+
+- id: work_unsafe_foreman_w4_fake_book
+  status: draft
+  title: Sổ giờ làm hai phiên bản
+  text: Chủ xưởng bảo bạn ghi hai sổ giờ làm, một sổ thật để trả công và một sổ ngắn hơn để trình thanh tra.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: keep_both
+      label: Ghi hai sổ theo lời chủ
+      outcomes:
+        - weight: 2
+          text: Thanh tra xem sổ giả và gật đầu cho qua. Chủ thưởng bạn một khoản đều đặn.
+          effects: { money: 0.3, heat: 4 }
+        - weight: 1
+          bad: true
+          text: Thanh tra đối chiếu với lời khai của thợ và phát hiện chênh lệch.
+          effects: { money: -0.4, heat: 14, renown: -4 }
+          then: arrest
+    - id: refuse_book
+      label: Từ chối ghi sổ giả
+      outcomes:
+        - weight: 1
+          text: Chủ nhìn bạn lạnh lùng và giao việc ca ngày vất vả hơn, nhưng bạn giữ được lương tâm.
+          effects: { money: -0.1, happiness: 2 }
+
+- id: work_unsafe_foreman_w4_night_inspector_visit
+  status: draft
+  title: Thanh tra đến bất ngờ giữa ca
+  text: Người thanh tra đến ngoài lịch, đúng lúc nhiều thợ đang làm quá giờ trong xưởng thiếu lối thoát hiểm.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: stall_inspector
+      label: Giữ chân người ấy ở cửa trong khi cho thợ nghỉ
+      outcomes:
+        - weight: 2
+          text: Người thợ nghỉ kịp, thanh tra chỉ thấy xưởng gọn gàng. Chủ nể tài xoay xở của bạn.
+          effects: { renown: 1, money: 0.1, heat: 4 }
+          skills: { deception: 1 }
+        - weight: 1
+          bad: true
+          text: Thanh tra nhận ra có điều khuất tất, xưởng bị đình chỉ và bạn bị gọi lên làm việc.
+          effects: { money: -0.4, heat: 14, renown: -3 }
+          then: arrest
+    - id: open_doors
+      label: Để thanh tra vào xem như bình thường
+      outcomes:
+        - weight: 1
+          text: Xưởng bị lập biên bản và phải sửa lối thoát, nhưng khỏi bị truy cứu nặng.
+          effects: { money: -0.3, renown: 1 }
+
+- id: work_scrap_fence_w4_hot_scrap
+  status: draft
+  title: Lô phế liệu còn nguyên dấu xưởng
+  text: Người bán mang đến một lô phế liệu còn nguyên dấu của một nhà máy. Có vẻ họ lấy trộm đêm qua.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: refuse_lot
+      label: Từ chối mua lô hàng này
+      outcomes:
+        - weight: 2
+          text: Người bán bỏ đi. Hôm sau có người hỏi thăm về lô hàng ấy, bạn nói không biết.
+          effects: { renown: 1, heat: 1 }
+        - weight: 1
+          text: Người bán nhớ mặt bạn và về sau không còn mang hàng tốt đến.
+          effects: { money: -0.1 }
+    - id: strip_marks
+      label: Mua rẻ rồi cạo sạch dấu trước khi bán lại
+      outcomes:
+        - weight: 1
+          text: Hàng đi hết trong một tuần, bạn lời đậm.
+          effects: { money: 0.4, heat: 5 }
+        - weight: 1
+          bad: true
+          text: Nhà máy truy ra người mua và bạn bị gọi lên làm việc.
+          effects: { money: -0.5, heat: 15, renown: -4 }
+          then: arrest
+
+- id: work_scrap_fence_w4_toxic_load
+  status: draft
+  title: Thùng lạ lẫn trong đống phế liệu
+  text: Khi tháo dỡ một lô hàng, bạn thấy mấy thùng kín có mùi hắc và vết loang trên nền đất. Không ghi nhãn gì.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: seal_dispose
+      label: Đóng kín và nhờ nơi xử lý đúng cách
+      outcomes:
+        - weight: 2
+          text: Bạn mất một khoản chi phí nhưng không ai bị ngộ độc. Người xử lý biết bạn làm việc cẩn thận.
+          effects: { money: -0.2, renown: 2, health: 1 }
+        - weight: 1
+          bad: true
+          text: Mùi hắc đã kịp làm hai người thợ chóng mặt và phải nghỉ vài hôm.
+          effects: { health: -2, money: -0.1 }
+    - id: dump_river
+      label: Đổ bỏ ra bãi vắng cho khuất mắt
+      outcomes:
+        - weight: 1
+          text: Chuyện chìm xuống, nhưng bãi ấy ngày càng hôi và có người để ý.
+          effects: { heat: 5 }
+        - weight: 1
+          bad: true
+          text: Có người đi qua bãi vắng ngất xỉu, người ta lần ngược đến chỗ bạn.
+          effects: { heat: 14, money: -0.4, renown: -5 }
+          then: arrest
+
+- id: work_scrap_fence_w4_big_buyer
+  status: draft
+  title: Mối lớn đòi hàng đều đặn
+  text: Một xưởng luyện ngỏ ý mua đều đặn cả xe phế liệu mỗi tuần. Muốn đủ hàng phải nhận cả nguồn không rõ gốc.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: take_regular
+      label: Nhận hợp đồng đều và mở rộng nguồn hàng
+      outcomes:
+        - weight: 2
+          text: Tiền về đều mỗi tuần. Bãi phế liệu nhộn nhịp hơn.
+          effects: { money: 0.4, heat: 4 }
+        - weight: 1
+          bad: true
+          text: Một nguồn hàng bị người ta tố là hàng cắp, kéo theo bạn vào vụ điều tra.
+          effects: { money: -0.4, heat: 13, renown: -3 }
+          then: arrest
+    - id: stay_small
+      label: Giữ quy mô nhỏ, chỉ nhận hàng quen
+      outcomes:
+        - weight: 1
+          text: Thu nhập khiêm tốn nhưng ít người để ý đến bãi.
+          effects: { money: 0.1, heat: 1 }
+
+- id: work_seamstress_workshop_w4_inspector_ring
+  status: draft
+  title: Người tuần tra gõ cửa tổ may
+  text: Một người tuần tra tìm đến tổ may chui, nói đã có người báo hàng chục người làm trong gian nhỏ không phép.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: pay_fee
+      label: Nói khéo và nộp một khoản để họ bỏ qua
+      outcomes:
+        - weight: 2
+          text: Người tuần tra nhận khoản ấy và ra về, hẹn có thể quay lại.
+          effects: { money: -0.3, heat: 3 }
+        - weight: 1
+          bad: true
+          text: Người tuần tra không chịu và ghi tên cả tổ.
+          effects: { money: -0.3, heat: 12, renown: -3 }
+          then: arrest
+    - id: send_home
+      label: Cho thợ nghỉ ngay và nói chỉ làm may cho nhà
+      outcomes:
+        - weight: 1
+          text: Người tuần tra xem qua rồi đi. Tổ phải nghỉ mấy hôm mới dám làm lại.
+          effects: { money: -0.2, heat: 2 }
+
+- id: work_seamstress_workshop_w4_unpaid_wages
+  status: draft
+  title: Chủ hàng trả chậm tiền gia công
+  text: Chủ hàng trả chậm tiền gia công đã ba tuần. Người trong tổ đòi bạn lo tiền công trước khi ai nấy nghỉ việc.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: advance_pay
+      label: Ứng tạm tiền của mình trả cho tổ
+      outcomes:
+        - weight: 2
+          text: Tổ giữ được nhịp làm và chủ hàng trả bù sau đó. Mọi người quý bạn thêm.
+          effects: { money: -0.2, relations: 3, renown: 2 }
+        - weight: 1
+          bad: true
+          text: Chủ hàng chây ì thêm mấy tuần, bạn lao đao vì khoản đã ứng.
+          effects: { money: -0.4 }
+    - id: press_owner
+      label: Đến tận nơi đòi chủ hàng và dọa ngừng làm
+      outcomes:
+        - weight: 1
+          text: Chủ hàng trả một phần để giữ mối, bạn nhẹ người.
+          effects: { money: 0.1, relations: 1 }
+        - weight: 1
+          text: Chủ hàng cắt hợp đồng và chuyển sang tổ khác.
+          effects: { money: -0.3, renown: -1 }
+
+- id: work_seamstress_workshop_w4_big_label
+  status: draft
+  title: Người ngoài đưa mác hàng nổi tiếng
+  text: Một người ngoài đem tới cả cuộn mác của hiệu nổi tiếng và nhờ may gắn vào hàng của tổ. Họ trả rất hậu.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: sew_labels
+      label: Nhận may và gắn mác
+      outcomes:
+        - weight: 2
+          text: Lô hàng bán chạy và tiền công gấp đôi. Bạn biết hàng đó đang đứng trên ranh giới.
+          effects: { money: 0.4, heat: 5 }
+        - weight: 1
+          bad: true
+          text: Hiệu thật phát hiện hàng giả và kiện, người ta lần đến tổ may.
+          effects: { money: -0.5, heat: 14, renown: -4 }
+          then: arrest
+    - id: refuse_labels
+      label: Từ chối, chỉ may hàng không mác
+      outcomes:
+        - weight: 1
+          text: Người ngoài bỏ đi tìm tổ khác. Công việc của tổ ổn định, ít lời nhưng yên thân.
+          effects: { money: -0.1 }

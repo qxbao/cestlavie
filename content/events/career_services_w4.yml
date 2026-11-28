@@ -1,0 +1,3414 @@
+# Wave 4 draft cards: higher-rank situations for services Occupations.
+- id: work_shop_assistant_w4_stock_shortfall
+  status: draft
+  title: Kho hàng hụt số
+  text: Kiểm kho cuối kỳ, bạn thấy số hàng thiếu so với sổ. Chủ cửa hàng hỏi bạn xem đã có chuyện gì.
+  scene: [day, ledger]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Báo thẳng số hụt cho chủ
+      outcomes:
+        - weight: 2
+          text: Chủ cửa hàng cùng bạn rà lại từng ngày và tìm ra chỗ ghi nhầm. Ông ghi nhận sự thẳng thắn của bạn.
+          effects: { renown: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Số hụt là thật. Chủ im lặng rất lâu rồi trừ vào phần thưởng cuối năm của cả cửa hàng.
+          effects: { money: -0.1, relations: -1 }
+    - id: c2
+      label: Tự bù phần thiếu từ tiền túi
+      outcomes:
+        - weight: 1
+          text: Sổ khớp trở lại, nhưng ví bạn mỏng đi thấy rõ.
+          effects: { money: -0.2, happiness: -1 }
+
+- id: work_shop_assistant_w4_rival_discount
+  status: draft
+  title: Cửa hàng bên kia hạ giá
+  text: Cửa hàng đối diện treo biển giảm giá, khách quen bắt đầu ghé sang xem. Chủ giao bạn quyết định cách đối phó.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Hạ giá theo để giữ khách
+      outcomes:
+        - weight: 2
+          text: Khách quay lại đông, nhưng lãi mỏng đi suốt mấy tháng.
+          effects: { money: -0.1, renown: 1 }
+        - weight: 1
+          bad: true
+          text: Hai bên đua giá đến mức cả hai cùng lỗ. Chủ trách bạn đã nhượng bộ quá tay.
+          effects: { money: -0.3, relations: -1 }
+    - id: c2
+      label: Giữ giá và nhấn mạnh hàng tốt
+      outcomes:
+        - weight: 2
+          text: Khách quen nhận ra hàng bên bạn bền hơn và ở lại. Bạn nói chuyện với họ dễ dàng hơn.
+          effects: { renown: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Một phần khách bỏ sang bên kia, doanh thu tháng ấy sụt hẳn.
+          effects: { money: -0.2 }
+
+- id: work_shop_assistant_w4_shift_quarrel
+  status: draft
+  title: Hai người cãi nhau vì lượt trực
+  text: Hai người bán trong cửa hàng cãi nhau to tiếng về lượt trực ngày lễ. Khách đứng nhìn, còn bạn là người phải phân xử.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Chia lại lượt cho công bằng
+      outcomes:
+        - weight: 2
+          text: Hai người chịu nhường nhau một bước. Cửa hàng yên ổn trở lại.
+          effects: { relations: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Cả hai đều thấy mình thiệt, và im lặng giận bạn suốt tuần.
+          effects: { happiness: -1 }
+    - id: c2
+      label: Nhận trực ngày lễ thay cả hai
+      outcomes:
+        - weight: 1
+          text: Hai người ngượng và nể bạn hơn, nhưng bạn mất một ngày nghỉ hiếm hoi.
+          effects: { renown: 2, happiness: -2 }
+
+- id: work_civil_office_w4_inspection_visit
+  status: draft
+  title: Đoàn thanh tra đến công sở
+  text: Một đoàn thanh tra về xem sổ sách và hồ sơ của phòng. Bạn phát hiện cấp dưới đã ghi sai một khoản trong đợt trước.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nhận phần trách nhiệm của người đứng đầu
+      outcomes:
+        - weight: 2
+          text: Đoàn ghi nhận bạn tự khai lỗi sớm. Khoản sai được sửa mà không ai bị xử nặng.
+          effects: { renown: 1 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: Đoàn vẫn phạt phòng một lần cảnh cáo, và tên bạn nằm trong biên bản.
+          effects: { renown: -2 }
+    - id: c2
+      label: Chỉ rõ người đã ghi sai
+      outcomes:
+        - weight: 1
+          bad: true
+          text: Đoàn ghi tên người ấy, còn bạn thoát khỏi chuyện. Cả phòng nhìn bạn khác đi.
+          effects: { relations: -2, renown: -1 }
+
+- id: work_civil_office_w4_rival_for_post
+  status: draft
+  title: Người cạnh tranh chức vụ
+  text: Một đồng nghiệp cũng nhắm vào chiếc ghế trống của phòng. Người ấy mời bạn uống nước, lời lẽ nghe vừa thân thiện vừa dò xét.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Làm tốt việc của mình, không đáp trả
+      outcomes:
+        - weight: 2
+          text: Mấy tháng sau, cấp trên nhắc đến việc bạn xử lý đúng hạn nhiều hồ sơ khó.
+          effects: { renown: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Người kia được chọn trước vì quen biết rộng hơn. Bạn đành chờ đợt sau.
+          effects: { renown: -1, happiness: -1 }
+    - id: c2
+      label: Nhờ một người quen nói đỡ với cấp trên
+      outcomes:
+        - weight: 1
+          text: Lời nói đỡ có hiệu quả, nhưng cũng để lại một món nợ ân tình.
+          effects: { renown: 1, relations: 1 }
+          skills: { persuasion: 1 }
+
+- id: work_wholesale_trade_w4_late_cargo
+  status: draft
+  title: Lô hàng đến muộn
+  text: Lô hàng bạn nhận chuyển đến muộn mất mấy ngày vì đường xá. Người mua đòi giảm giá, nếu không họ sẽ tìm nguồn khác.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Giảm giá để giữ mối
+      outcomes:
+        - weight: 2
+          text: Mối làm ăn được giữ vững. Bạn chịu thiệt một chuyến nhưng được họ nhớ ơn.
+          effects: { money: -0.2, renown: 1 }
+        - weight: 1
+          bad: true
+          text: Họ nhận hàng rồi vẫn kêu ca, lần sau lại đòi giảm tiếp.
+          effects: { money: -0.3 }
+    - id: c2
+      label: Nêu rõ đường bị hỏng và giữ giá
+      outcomes:
+        - weight: 2
+          text: Người mua hiểu ra và trả đủ. Họ coi bạn là người nói có sách.
+          effects: { money: 0.2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Họ bỏ sang chỗ khác và nói xấu bạn với vài người cùng chợ.
+          effects: { renown: -2 }
+
+- id: work_wholesale_trade_w4_squeeze_small_sellers
+  status: draft
+  title: Rủ nhau ép giá người bán nhỏ
+  text: Mấy thương lái lớn trong vùng rủ bạn cùng hạ giá thu mua để ép những người bán nhỏ. Ai nhập cuộc đều có lời hơn.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Tham gia nhóm ép giá
+      outcomes:
+        - weight: 2
+          text: Giá thu mua xuống thấp, lãi của bạn tăng rõ. Những người bán nhỏ nhìn bạn bằng ánh mắt khác.
+          effects: { money: 0.5, renown: -2 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: Người bán nhỏ gom nhau lại bán thẳng cho nơi khác, nhóm thương lái tan rã và bạn mất mối.
+          effects: { money: -0.2, renown: -1 }
+    - id: c2
+      label: Từ chối và giữ giá cũ
+      outcomes:
+        - weight: 1
+          text: Bạn kiếm ít hơn nhưng giữ được những mối bán lâu năm và tiếng tốt.
+          effects: { renown: 2, relations: 1 }
+          deeds: [trade]
+
+- id: work_army_service_w4_temporary_command
+  status: draft
+  title: Quyền chỉ huy tạm
+  text: Người chỉ huy tổ bị ốm, và bạn được giao tạm quyền. Có một lính mới run đến mức không cầm vững đồ nghề.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Kèm cặp người lính, chia việc nhẹ cho họ
+      outcomes:
+        - weight: 2
+          text: Người lính dần lấy lại bình tĩnh. Cả tổ làm xong việc đúng hạn.
+          effects: { renown: 2, relations: 1 }
+          skills: { combat: 1 }
+        - weight: 1
+          bad: true
+          text: Sự nhẹ nhàng ấy khiến vài người khác sinh ỷ lại, việc chậm lại một ngày.
+          effects: { renown: -1 }
+    - id: c2
+      label: Quát cho người ấy tỉnh lại
+      outcomes:
+        - weight: 1
+          text: Người lính cắn răng làm theo. Cả tổ im lặng hơn, nhưng làm đúng lệnh.
+          effects: { happiness: -1 }
+          skills: { combat: 1 }
+
+- id: work_army_service_w4_short_rations
+  status: draft
+  title: Khẩu phần bị hụt
+  text: Thức ăn về đơn vị ngày một ít đi. Bạn nghi người giữ kho đã âm thầm bán bớt ra ngoài.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Báo lên cấp trên
+      outcomes:
+        - weight: 2
+          text: Cấp trên cho kiểm tra và khẩu phần trở lại đủ. Người giữ kho bị điều đi nơi khác.
+          effects: { renown: 2, relations: -1 }
+        - weight: 1
+          bad: true
+          text: Không tìm được bằng chứng, người giữ kho ghi hận và gây khó dễ cho bạn.
+          effects: { relations: -2, happiness: -1 }
+    - id: c2
+      label: Giữ im lặng và nhận phần chia nhỏ
+      outcomes:
+        - weight: 1
+          text: Bạn có thêm vài thứ để bán lại, nhưng luôn thấy cắn rứt.
+          effects: { money: 0.2, happiness: -1, heat: 4 }
+          deeds: [bribery]
+
+- id: work_gang_network_w4_territory_pact
+  status: draft
+  title: Đề nghị chia địa bàn
+  text: Một nhóm khác mời bạn ngồi lại chia địa bàn thay vì tranh giành. Người của bạn nửa muốn thỏa thuận, nửa muốn đánh một trận.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Chấp nhận chia địa bàn
+      outcomes:
+        - weight: 2
+          text: Hai bên yên ổn một thời gian, thu nhập đều đặn hơn.
+          effects: { money: 0.3, underworld: 2, heat: 3 }
+        - weight: 1
+          bad: true
+          text: Phía bên kia bội ước giữa chừng, người của bạn bị đánh úp.
+          effects: { health: -4, heat: 10 }
+    - id: c2
+      label: Từ chối và củng cố địa bàn
+      outcomes:
+        - weight: 1
+          text: Bạn giữ được địa bàn nhưng cả khu bắt đầu có người tuần tra thường xuyên.
+          effects: { underworld: 3, heat: 8 }
+          skills: { combat: 1 }
+          deeds: [violence]
+
+- id: work_gang_network_w4_informer_hunt
+  status: draft
+  title: Có kẻ báo tin
+  text: Có tin một người trong nhóm đã nói chuyện với người của chính quyền. Ai cũng nhìn bạn chờ quyết định.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Âm thầm tìm ra kẻ ấy và đuổi khỏi nhóm
+      outcomes:
+        - weight: 2
+          text: Người ấy bị đuổi đi mà không ai bị thương. Nhóm biết bạn tỉnh táo.
+          effects: { underworld: 2, heat: 3 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn nhầm người, và người bị nghi mang theo mối hận đi báo thật.
+          effects: { heat: 16, relations: -2 }
+          then: arrest
+    - id: c2
+      label: Làm ngơ chuyện ấy
+      outcomes:
+        - weight: 1
+          text: Không có chuyện gì xảy ra ngay, nhưng sự nghi kỵ bám lấy cả nhóm.
+          effects: { heat: 4, happiness: -1 }
+
+- id: work_corrupt_office_w4_audit_trail
+  status: draft
+  title: Cuộc kiểm toán bất ngờ
+  text: Một đoàn kiểm tra bất ngờ về xem sổ cấp phép. Có những khoản đã qua tay bạn mà chứng từ không khớp.
+  scene: [day, ledger]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Sửa chứng từ cho kịp trước khi đoàn tới
+      outcomes:
+        - weight: 2
+          text: Sổ sách khớp. Đoàn ra về không ghi điều gì.
+          effects: { heat: -3 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: Một chữ ký sửa vội bị nhận ra. Đoàn lập biên bản ngay tại chỗ.
+          effects: { heat: 20, renown: -3 }
+          then: arrest
+    - id: c2
+      label: Nhờ cấp trên che chở
+      outcomes:
+        - weight: 1
+          text: Cấp trên giúp một lần, nhưng ghi nhớ món nợ này rất lâu.
+          effects: { heat: -2, money: -0.3 }
+          deeds: [bribery]
+
+- id: work_corrupt_office_w4_young_whistleblower
+  status: draft
+  title: Người trẻ muốn tố cáo
+  text: Một cán bộ trẻ trong phòng nhận ra các khoản bất thường và nói riêng với bạn rằng họ định báo lên trên.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Thuyết phục người ấy rằng chuyện này có lý do
+      outcomes:
+        - weight: 2
+          text: Người ấy lưỡng lự rồi im lặng, ít nhất là tạm thời.
+          effects: { heat: 3 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Người ấy nhận ra bạn nói dối và báo luôn lên trên.
+          effects: { heat: 15, renown: -3 }
+          then: arrest
+    - id: c2
+      label: Chia phần để họ cùng chung thuyền
+      outcomes:
+        - weight: 1
+          text: Người ấy nhận và không còn nhắc gì đến chuyện báo cáo.
+          effects: { money: -0.2, heat: 6 }
+          deeds: [bribery]
+
+- id: work_confidence_trickster_w4_old_mark
+  status: draft
+  title: Nạn nhân cũ nhận ra bạn
+  text: Giữa đám đông, một người từng bị bạn lừa nhìn thẳng vào mặt bạn. Họ chưa nói gì, nhưng bước chân đã đổi hướng.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Đổi giọng và nhận mình nhầm người
+      outcomes:
+        - weight: 2
+          text: Người ấy ngập ngừng, rồi bỏ đi và tự trách mình nhìn lầm.
+          effects: { heat: -1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: Họ không mắc lừa lần hai và gọi người đến.
+          effects: { heat: 18, renown: -3 }
+          then: arrest
+    - id: c2
+      label: Biến mất khỏi nơi ấy ngay
+      outcomes:
+        - weight: 1
+          text: Bạn mất một mối làm ăn quen nhưng thoát được.
+          effects: { money: -0.2, heat: 2 }
+
+- id: work_confidence_trickster_w4_partner_cut
+  status: draft
+  title: Đồng bọn đòi chia lại
+  text: Người cùng bạn dựng mánh lần trước cho rằng phần chia thiếu công bằng và đòi thêm, nếu không sẽ nói với người khác.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Chia thêm cho người ấy
+      outcomes:
+        - weight: 2
+          text: Người ấy hài lòng và hai bên tiếp tục làm ăn như cũ.
+          effects: { money: -0.3, heat: 2 }
+        - weight: 1
+          bad: true
+          text: Người ấy nhận rồi vẫn đòi thêm lần sau.
+          effects: { money: -0.5, happiness: -1 }
+    - id: c2
+      label: Cắt đứt và không đưa thêm gì
+      outcomes:
+        - weight: 1
+          text: Người ấy bực bội và để lại lời nhắn đe dọa, nhưng không hành động ngay.
+          effects: { heat: 5, relations: -2 }
+          skills: { deception: 1 }
+
+- id: work_lecturer_w4_suspect_thesis
+  status: draft
+  title: Bài luận đáng ngờ
+  text: Bạn đọc bài luận của một sinh viên giỏi và thấy nhiều đoạn quen quen, giống hệt một tài liệu cũ. Sinh viên ấy đang cần điểm tốt nghiệp.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Gọi sinh viên lên hỏi thẳng
+      outcomes:
+        - weight: 2
+          text: Sinh viên thú nhận và viết lại. Bạn thấy mình làm đúng việc của người thầy.
+          effects: { renown: 1, happiness: 1 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Người ấy chối bỏ và nhờ người nhà tới phòng khoa phàn nàn. Bạn mất nhiều ngày giải thích.
+          effects: { renown: -2, happiness: -2 }
+    - id: c2
+      label: Cho điểm thấp mà không nói rõ lý do
+      outcomes:
+        - weight: 1
+          text: Sinh viên khó chịu nhưng không dám cãi. Chuyện qua đi, chưa ai học được gì.
+          effects: { happiness: -1 }
+
+- id: work_lecturer_w4_promotion_board
+  status: draft
+  title: Hội đồng xét chức danh
+  text: Hội đồng sắp họp xét chức danh mới. Một đồng nghiệp cạnh tranh có nhiều bài viết hơn, còn bạn được sinh viên quý hơn.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Dồn sức viết thêm một bài nghiên cứu
+      outcomes:
+        - weight: 2
+          text: Bài được nhận đăng đúng lúc, và bạn có thêm lý lẽ trước hội đồng.
+          effects: { renown: 2 }
+          skills: { scholarship: 2 }
+        - weight: 1
+          bad: true
+          text: Bài chưa kịp xong, còn bạn kiệt sức vì thức khuya.
+          effects: { health: -2, happiness: -2 }
+    - id: c2
+      label: Nhờ sinh viên và đồng nghiệp xác nhận chất lượng giảng dạy
+      outcomes:
+        - weight: 1
+          text: Hội đồng ghi nhận lời đánh giá tốt, dù đó không phải điều quyết định.
+          effects: { renown: 1, relations: 1 }
+          skills: { persuasion: 1 }
+
+- id: work_school_teacher_w4_pupil_leaves
+  status: draft
+  title: Học trò sắp nghỉ học
+  text: Một học trò chăm chỉ nhất lớp sắp nghỉ để đi làm phụ giúp gia đình. Em ấy không dám nói thẳng với bạn.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Đến tận nhà nói chuyện với phụ huynh
+      outcomes:
+        - weight: 2
+          text: Gia đình bàn lại và cho em học thêm một năm, buổi chiều em phụ việc nhà.
+          effects: { renown: 2, happiness: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Gia đình quá khó khăn, em vẫn nghỉ học. Bạn gửi lại cho em vài quyển sách.
+          effects: { happiness: -2 }
+    - id: c2
+      label: Tôn trọng quyết định của gia đình
+      outcomes:
+        - weight: 1
+          text: Em nghỉ học trong yên lặng. Bạn thấy lớp trống đi một chỗ.
+          effects: { happiness: -1 }
+
+- id: work_school_teacher_w4_class_visit
+  status: draft
+  title: Người đến dự giờ
+  text: Cấp trên báo sẽ đến dự giờ bất ngờ, đúng buổi học bạn đã bỏ dở bài soạn vì bận việc nhà.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Dạy tự nhiên như mọi ngày
+      outcomes:
+        - weight: 2
+          text: Học trò hào hứng trả lời, người dự giờ gật gù ghi chép.
+          effects: { renown: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Bài giảng hụt hơi giữa chừng. Người dự giờ ghi lại nhận xét không mấy dễ chịu.
+          effects: { renown: -2 }
+    - id: c2
+      label: Nhờ một đồng nghiệp dạy thay bài khó
+      outcomes:
+        - weight: 1
+          text: Buổi học trôi chảy, nhưng bạn nợ đồng nghiệp một lời cảm ơn khá lớn.
+          effects: { relations: 1, renown: 1 }
+
+- id: work_school_teacher_w4_influential_parent
+  status: draft
+  title: Phụ huynh có thế lực
+  text: Con của một nhà có thế lực trong vùng học kém, nhưng phụ huynh muốn bạn ghi điểm cao để em được lên lớp.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Giữ nguyên điểm thật
+      outcomes:
+        - weight: 2
+          text: Phụ huynh bực bội nhưng cũng đồng ý cho em học thêm. Danh tiếng ngay thẳng của bạn được nhắc đến.
+          effects: { renown: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Họ gây khó dễ bạn qua vài người quen, và công việc kéo theo nhiều phiền toái.
+          effects: { renown: -1, relations: -2 }
+    - id: c2
+      label: Nâng điểm cho em một chút
+      outcomes:
+        - weight: 1
+          text: Em lên lớp, còn phụ huynh nhớ đến bạn. Nhưng bạn không còn tự tin khi chấm điểm.
+          effects: { money: 0.1, happiness: -1 }
+          deeds: [bribery]
+
+- id: work_care_worker_w4_tired_family
+  status: draft
+  title: Người nhà đã kiệt sức
+  text: Người nhà của bệnh nhân mệt đến mức quát tháo ngay trước giường bệnh. Bệnh nhân co người lại.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Đưa người nhà ra ngoài và nói chuyện riêng
+      outcomes:
+        - weight: 2
+          text: Người nhà bật khóc và xin lỗi. Họ nhận ra mình cũng cần nghỉ.
+          effects: { relations: 1, happiness: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Họ không muốn nghe và xin đổi người chăm khác.
+          effects: { renown: -1 }
+    - id: c2
+      label: Dỗ bệnh nhân bình tĩnh trước
+      outcomes:
+        - weight: 1
+          text: Bệnh nhân yên tâm, còn người nhà tự dịu xuống dần.
+          effects: { happiness: 1, health: -1 }
+
+- id: work_care_worker_w4_night_wander
+  status: draft
+  title: Người bệnh lang thang trong đêm
+  text: Giữa đêm, một người bệnh lẫn lộn bỏ giường đi ra cổng. Chỉ có mình bạn đang trực.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Chạy theo và dìu người ấy trở lại
+      outcomes:
+        - weight: 2
+          text: Bạn tìm thấy người ấy ngoài đường, run rẩy nhưng vô sự. Sáng hôm sau cả khoa biết chuyện.
+          effects: { renown: 2, health: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: Bạn trượt chân khi đuổi theo và bị đau, người ấy cũng cảm lạnh vì sương đêm.
+          effects: { health: -4, renown: -1 }
+    - id: c2
+      label: Gọi thêm người đi cùng
+      outcomes:
+        - weight: 1
+          text: Cả nhóm tìm được người ấy sau một lúc, mọi chuyện ổn nhưng bạn bị nhắc là rời vị trí.
+          effects: { renown: 1 }
+
+- id: work_care_worker_w4_burnout
+  status: draft
+  title: Kiệt sức vì chăm sóc
+  text: Nhiều đêm trực liền khiến bạn mệt tới mức đứng không vững. Người phụ trách vẫn xếp thêm ca cho bạn.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Xin nghỉ vài ngày
+      outcomes:
+        - weight: 2
+          text: Bạn được nghỉ và hồi sức. Người thay bạn làm việc tạm ổn.
+          effects: { health: 3, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: Người phụ trách cau mày và ghi nhớ chuyện này khi xếp việc sau.
+          effects: { renown: -1 }
+    - id: c2
+      label: Gắng làm nốt ca
+      outcomes:
+        - weight: 1
+          text: Bạn vượt qua được tuần ấy, nhưng người rệu rã đi.
+          effects: { health: -5, renown: 1 }
+          deeds: [service]
+
+- id: work_courier_w4_stranger_parcel
+  status: draft
+  title: Gói hàng của người lạ
+  text: Một người lạ nhờ bạn chuyển thêm một gói nhỏ đã niêm phong, tiền công hậu hĩnh, không cho mở ra xem.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Từ chối nhận gói
+      outcomes:
+        - weight: 2
+          text: Người ấy bỏ đi. Bạn không bao giờ biết trong gói có gì, nhưng thấy yên lòng.
+          effects: { renown: 1 }
+    - id: c2
+      label: Nhận chuyển và không hỏi gì
+      outcomes:
+        - weight: 2
+          text: Gói tới nơi an toàn, bạn được trả công gấp đôi.
+          effects: { money: 0.3 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: Gói bị giữ lại giữa đường để kiểm tra. Bạn mất nhiều ngày giải thích.
+          effects: { heat: 10, renown: -2 }
+
+- id: work_courier_w4_flooded_road
+  status: draft
+  title: Đường bị ngập
+  text: Mưa lớn khiến con đường quen thuộc ngập sâu, trong khi bạn mang một bức thư báo tin gấp cho một gia đình.
+  scene: [rain]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Lội qua đoạn ngập
+      outcomes:
+        - weight: 2
+          text: Bạn đưa thư đúng lúc. Gia đình nhìn bạn đẫm nước mà không nói nên lời.
+          effects: { renown: 2, health: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: Nước chảy xiết cuốn trôi một phần bao thư, bạn trầy xước khi bám vào bờ.
+          effects: { health: -4 }
+    - id: c2
+      label: Đi vòng theo đường xa
+      outcomes:
+        - weight: 1
+          text: Thư đến chậm một ngày nhưng nguyên vẹn. Người nhận hiểu và cảm ơn.
+          effects: { happiness: -1 }
+
+- id: work_courier_w4_new_courier
+  status: draft
+  title: Người mới làm mất thư
+  text: Bạn được giao dẫn một người mới vào nghề. Chưa đầy hai ngày người ấy đã làm mất một bức thư quan trọng.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nhận lỗi thay và cùng đi tìm
+      outcomes:
+        - weight: 2
+          text: Hai người tìm lại được thư trong một sạp ven đường. Người mới nhớ ơn bạn.
+          effects: { renown: 1, relations: 1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Thư không còn, bạn phải đền và xin lỗi người nhận.
+          effects: { money: -0.3, renown: -1 }
+    - id: c2
+      label: Báo cho người quản lý
+      outcomes:
+        - weight: 1
+          text: Người mới bị khiển trách nặng. Bạn thấy mình hơi nhẫn tâm.
+          effects: { happiness: -1, renown: 1 }
+
+- id: work_bookkeeper_w4_adjust_figures
+  status: draft
+  title: Nhờ chỉnh con số
+  text: Chủ nhờ bạn ghi lệch vài khoản để giảm số phải nộp. Ông nói ai cũng làm vậy, và bạn sẽ không bị trách.
+  scene: [day, ledger]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Từ chối và giải thích rủi ro
+      outcomes:
+        - weight: 2
+          text: Chủ hậm hực nhưng cuối cùng cũng nhận ra bạn bảo vệ ông. Chuyện qua đi.
+          effects: { renown: 1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Chủ nhờ người khác làm, và nói bạn quá cứng nhắc.
+          effects: { relations: -1 }
+    - id: c2
+      label: Chỉnh theo lời chủ
+      outcomes:
+        - weight: 2
+          text: Sổ sách nhìn hợp lý, chủ nhẹ người và thưởng bạn.
+          effects: { money: 0.3, heat: 4 }
+          skills: { commerce: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: Có người kiểm tra lại và thấy điểm lệch, bạn bị gọi lên giải trình.
+          effects: { heat: 14, renown: -2 }
+
+- id: work_bookkeeper_w4_old_error
+  status: draft
+  title: Lỗi của năm trước
+  text: Khi tổng kết cuối năm, bạn phát hiện một con số do chính mình ghi nhầm từ năm ngoái, khiến cửa hàng nộp thừa một khoản.
+  scene: [day, ledger]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Thú nhận và sửa lại
+      outcomes:
+        - weight: 2
+          text: Chủ thở dài, rồi cảm ơn bạn đã nói thật. Khoản thừa được hoàn lại một phần.
+          effects: { renown: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Chủ nổi giận vì phải mất công sửa với người ngoài.
+          effects: { relations: -1, renown: -1 }
+    - id: c2
+      label: Lặng lẽ điều chỉnh trong sổ năm nay
+      outcomes:
+        - weight: 1
+          text: Con số tự khớp lại, nhưng bạn không còn yên tâm mỗi lần mở sổ.
+          effects: { happiness: -1 }
+          deeds: [fraud]
+
+- id: work_bookkeeper_w4_two_owners
+  status: draft
+  title: Hai chủ hùn vốn tranh nhau
+  text: Hai người chủ cùng góp vốn đều bảo bạn ghi riêng một cuốn sổ, và mỗi người đều nói người kia gian dối.
+  scene: [day, ledger]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Giữ một cuốn sổ duy nhất, công khai cho cả hai
+      outcomes:
+        - weight: 2
+          text: Cả hai nhìn thấy số thật và thôi tranh cãi. Họ nể tính ngay thẳng của bạn.
+          effects: { renown: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Cả hai đều cho rằng bạn thiên vị người kia và để mất lòng nhau.
+          effects: { relations: -2 }
+    - id: c2
+      label: Tạm nghe lời một bên
+      outcomes:
+        - weight: 1
+          text: Một người hài lòng, một người nghi bạn. Việc làm ăn vẫn đi tiếp nhưng bất an.
+          effects: { money: 0.1, relations: -1 }
+
+- id: work_cook_w4_off_ingredient
+  status: draft
+  title: Nguyên liệu bắt đầu ôi
+  text: Khách đã đông kín mà phần thịt cá để từ hôm trước có mùi hơi lạ. Chủ bếp chưa kịp mua thêm.
+  scene: [day, hearth]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Bỏ phần hàng ấy dù thiếu món
+      outcomes:
+        - weight: 2
+          text: Khách chờ lâu hơn một chút, nhưng không ai đau bụng. Chủ bếp gật đầu với bạn.
+          effects: { renown: 1, money: -0.1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Bếp thiếu món và vài khách bực bội bỏ về.
+          effects: { renown: -1, money: -0.2 }
+    - id: c2
+      label: Nấu thật kỹ với nhiều gia vị
+      outcomes:
+        - weight: 1
+          text: Khách khen món đậm đà, nhưng bạn lo suốt đêm.
+          effects: { money: 0.1, happiness: -1 }
+          deeds: [fraud]
+
+- id: work_cook_w4_recipe_change
+  status: draft
+  title: Đòi đổi công thức
+  text: Chủ muốn bạn bớt nguyên liệu trong món chủ lực để giữ giá, dù khách quen đã quen vị đậm.
+  scene: [day, hearth]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Giữ công thức cũ và xin ít bớt tiền lãi
+      outcomes:
+        - weight: 2
+          text: Khách quen vẫn tới đều. Chủ hơi tiếc lãi nhưng cũng nhận ra giá trị tay nghề.
+          effects: { renown: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Chủ không đồng ý và khiển trách bạn trước mặt người khác.
+          effects: { relations: -1, happiness: -1 }
+    - id: c2
+      label: Bớt nguyên liệu theo lời chủ
+      outcomes:
+        - weight: 1
+          text: Món vẫn bán được, nhưng một vài người sành ăn lắc đầu và không quay lại.
+          effects: { money: 0.2, renown: -2 }
+
+- id: work_cook_w4_grand_banquet
+  status: draft
+  title: Tiệc lớn thiếu người
+  text: Có một tiệc lớn đặt trước cho cả trăm người. Hai người phụ bếp báo ốm vào buổi sáng.
+  scene: [day, hearth]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Gánh thêm phần việc và tự điều phối
+      outcomes:
+        - weight: 2
+          text: Tiệc xong trọn vẹn. Chủ khen công khai, còn bạn mệt lả.
+          effects: { renown: 3, health: -2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Món ra chậm, khách phàn nàn, bạn cũng bỏng tay vì vội.
+          effects: { health: -3, renown: -1 }
+    - id: c2
+      label: Xin chủ cho giảm bớt món
+      outcomes:
+        - weight: 1
+          text: Chủ bàn lại với khách và giảm thực đơn. Tiệc diễn ra êm hơn.
+          effects: { renown: 1 }
+          skills: { persuasion: 1 }
+
+- id: work_innkeeper_w4_odd_guest
+  status: draft
+  title: Vị khách lạ ở trọ
+  text: Một khách lạ thuê phòng sát cuối hành lang, trả tiền trước mấy ngày và dặn đừng ai vào dọn.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Làm theo ý khách và không hỏi
+      outcomes:
+        - weight: 2
+          text: Khách đi trong yên lặng và để lại tiền thưởng hậu hĩnh.
+          effects: { money: 0.3 }
+        - weight: 1
+          bad: true
+          text: Có người đến hỏi về khách ấy, và bạn bị nghi là che giấu.
+          effects: { heat: 8, renown: -1 }
+    - id: c2
+      label: Nhẹ nhàng hỏi thăm vì sao không cần dọn
+      outcomes:
+        - weight: 1
+          text: Khách cười gượng, nói mình mệt cần yên tĩnh, rồi nhờ bạn mang thêm nước ấm.
+          effects: { relations: 1 }
+          skills: { persuasion: 1 }
+
+- id: work_innkeeper_w4_sick_traveler
+  status: draft
+  title: Lữ khách ốm nặng
+  text: Một lữ khách đổ bệnh giữa đêm, không đủ tiền thuốc lẫn tiền trọ. Những khách khác bắt đầu xì xào.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Cho ở nhờ và nhờ thầy thuốc xem giúp
+      outcomes:
+        - weight: 2
+          text: Người ấy khỏe lại sau mấy hôm và hứa trả khi có tiền. Tiếng tốt của nhà trọ lan xa.
+          effects: { money: -0.2, renown: 3 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: Bệnh kéo dài, tiền thuốc tốn nhiều hơn dự tính và người ấy không có gì trả.
+          effects: { money: -0.4, happiness: -1 }
+    - id: c2
+      label: Nhờ người đưa ra ngoài chữa nơi khác
+      outcomes:
+        - weight: 1
+          text: Người ấy được đưa đi, nhà trọ yên ổn. Bạn thấy hơi khó chịu trong bụng.
+          effects: { happiness: -1, renown: -1 }
+
+- id: work_innkeeper_w4_tax_demand
+  status: draft
+  title: Người đến thu thuế
+  text: Một người thu thuế ghé qua, kiểm tra từng phòng và ngầm đòi thêm một phần ngoài thuế để bỏ qua vài lỗi vặt.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Chỉ nộp đúng phần thuế quy định
+      outcomes:
+        - weight: 2
+          text: Người ấy bĩu môi rồi ghi biên nhận, không làm khó thêm.
+          effects: { money: -0.1, renown: 1 }
+        - weight: 1
+          bad: true
+          text: Người ấy chỉ ra thêm vài lỗi và phạt nhà trọ một khoản.
+          effects: { money: -0.4 }
+    - id: c2
+      label: Biếu thêm một phần để yên chuyện
+      outcomes:
+        - weight: 1
+          text: Người ấy nhận và hẹn lần sau ghé uống nước, bạn biết mình bị ghi vào danh sách quen.
+          effects: { money: -0.2, heat: 4 }
+          deeds: [bribery]
+
+- id: work_boat_operator_w4_storm_crossing
+  status: draft
+  title: Gió nổi giữa sông
+  text: Đang đưa khách sang sông thì gió nổi và sóng lớn dần. Khách trên thuyền bắt đầu sợ hãi.
+  scene: [rain]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Quay đầu về bến gần nhất
+      outcomes:
+        - weight: 2
+          text: Bạn đưa thuyền vào bờ an toàn. Khách cảm ơn dù phải đi vòng.
+          effects: { renown: 1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Sóng đánh mạnh khiến thuyền suýt lật, bạn kéo được thuyền vào bờ nhưng ướt hết cả người.
+          effects: { health: -3 }
+    - id: c2
+      label: Tiếp tục sang bờ đối diện
+      outcomes:
+        - weight: 1
+          text: Thuyền qua được trong gang tấc. Khách run bần bật nhưng sống sót.
+          effects: { health: -2, renown: 1 }
+          skills: { craft: 1 }
+
+- id: work_boat_operator_w4_overload
+  status: draft
+  title: Khách nài chở quá tải
+  text: Cuối chợ, một nhóm đông người nài bạn chở hết trong một chuyến vì chuyến sau đã hết. Thuyền chỉ vừa chở được nửa số ấy.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Từ chối và chia thành hai chuyến
+      outcomes:
+        - weight: 2
+          text: Có tiếng càu nhàu, nhưng ai cũng sang an toàn. Người lớn tuổi để ý tới sự cẩn thận của bạn.
+          effects: { renown: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Nhóm khách giận và sang bến khác tìm người chở.
+          effects: { money: -0.2 }
+    - id: c2
+      label: Nhận chở cả nhóm để kiếm thêm
+      outcomes:
+        - weight: 2
+          text: Thuyền chòng chành nhưng đến bờ. Bạn nhận được khoản tiền thêm đáng kể.
+          effects: { money: 0.4 }
+        - weight: 1
+          bad: true
+          text: Thuyền nghiêng giữa sông, có người rớt xuống nước và bạn mất tiếng tốt.
+          effects: { health: -3, renown: -3 }
+
+- id: work_boat_operator_w4_rival_landing
+  status: draft
+  title: Bến đò đối thủ
+  text: Một bến đò mới mở gần đó với giá rẻ hơn, và khách quen bắt đầu rỉ tai nhau chuyện ấy.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Giữ giá và chu đáo hơn với khách
+      outcomes:
+        - weight: 2
+          text: Khách quen ở lại. Chuyến đò của bạn nổi tiếng đầm ấm.
+          effects: { renown: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Một phần khách chuyển sang bến mới, thu nhập hao đi.
+          effects: { money: -0.2 }
+    - id: c2
+      label: Rủ chủ bến mới hùn chung lịch chuyến
+      outcomes:
+        - weight: 1
+          text: Hai bên chia giờ chạy, thu nhập đều hơn, dù bạn mất đi chút tự do.
+          effects: { money: 0.1, relations: 1 }
+          skills: { commerce: 1 }
+
+- id: work_dock_worker_w4_injured_mate
+  status: draft
+  title: Người cùng ca bị thương
+  text: Một người bạn cùng ca bị thùng hàng đè vào chân. Chủ bãi muốn coi như chưa có gì để khỏi bị làm phiền.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Làm to chuyện để người ấy được đền bù
+      outcomes:
+        - weight: 2
+          text: Chủ bãi miễn cưỡng chi tiền thuốc. Đồng nghiệp biết bạn đứng về phía họ.
+          effects: { renown: 2, relations: 2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: Chủ bãi ghi nhớ và xếp bạn vào ca nặng hơn.
+          effects: { health: -2, relations: -1 }
+    - id: c2
+      label: Giúp người ấy lặng lẽ về nhà
+      outcomes:
+        - weight: 1
+          text: Người ấy cảm ơn nhưng vết thương vẫn không được đền gì.
+          effects: { happiness: -1, relations: 1 }
+
+- id: work_dock_worker_w4_strike_call
+  status: draft
+  title: Rủ nhau ngừng việc
+  text: Một nhóm đồng nghiệp rủ cả bãi cùng ngừng bốc dỡ để đòi tăng công. Chủ bãi đe dọa sẽ thuê người khác.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Cùng ngừng việc với mọi người
+      outcomes:
+        - weight: 2
+          text: Chủ bãi nhượng bộ một phần. Công của cả bãi tăng chút ít.
+          effects: { money: 0.2, renown: 2, relations: 1 }
+        - weight: 1
+          bad: true
+          text: Chủ bãi thuê người khác thay thế, và bạn mất việc nhiều ngày.
+          effects: { money: -0.5, heat: 5 }
+    - id: c2
+      label: Tiếp tục làm việc như cũ
+      outcomes:
+        - weight: 1
+          text: Bạn giữ được công, nhưng nhiều người nhìn bạn lạnh nhạt.
+          effects: { money: 0.1, relations: -2 }
+
+- id: work_dock_worker_w4_promoted_foreman
+  status: draft
+  title: Được giao làm quản đốc
+  text: Chủ bãi giao bạn trông nom một nhóm bốc dỡ và nhắc phải đuổi bớt những người làm chậm.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Giữ hết mọi người và chia việc theo sức
+      outcomes:
+        - weight: 2
+          text: Nhóm làm đều hơn và biết ơn bạn. Chủ bãi hơi khó chịu nhưng chấp nhận.
+          effects: { renown: 2, relations: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Tiến độ chậm đi, chủ bãi mất kiên nhẫn.
+          effects: { money: -0.1, renown: -1 }
+    - id: c2
+      label: Cho người yếu nhất nghỉ việc
+      outcomes:
+        - weight: 1
+          text: Tiến độ nhanh hơn, nhưng cả nhóm nhìn bạn khác đi.
+          effects: { money: 0.2, relations: -2 }
+
+- id: work_postal_clerk_w4_undeliverable_letter
+  status: draft
+  title: Bức thư không địa chỉ
+  text: Trong đống thư tồn có một bức thư dày, địa chỉ nhòe gần hết. Bên trong hình như có ảnh và tiền.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Tìm cách truy ra người nhận
+      outcomes:
+        - weight: 2
+          text: Sau nhiều ngày hỏi han, bạn tìm được người nhận. Họ đón thư mà rưng rưng.
+          effects: { renown: 2, happiness: 1 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: Bạn mất công mãi mà không tìm ra, đành cất vào kho thư lạc.
+          effects: { happiness: -1 }
+    - id: c2
+      label: Chuyển vào kho thư lạc theo quy định
+      outcomes:
+        - weight: 1
+          text: Việc làm đúng quy định nhưng bạn thấy hơi tiếc.
+          effects: { happiness: -1 }
+
+- id: work_postal_clerk_w4_missing_money_order
+  status: draft
+  title: Thư gửi tiền thất lạc
+  text: Một người dân đến khiếu nại rằng thư gửi tiền của họ chưa tới tay người nhận, trong khi sổ ghi là đã chuyển.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Lục lại sổ và đi hỏi từng người đã qua tay
+      outcomes:
+        - weight: 2
+          text: Bạn tìm ra chỗ ghi nhầm và bù lại khoản thiếu. Người dân biết ơn.
+          effects: { renown: 2 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: Sổ sách rối đến mức không tìm ra, bưu cục phải đền một phần.
+          effects: { money: -0.2, renown: -1 }
+    - id: c2
+      label: Bảo người dân chờ thêm một tháng
+      outcomes:
+        - weight: 1
+          text: Người dân ra về với vẻ nghi ngờ. Chuyện chưa xong.
+          effects: { renown: -2 }
+
+- id: work_postal_clerk_w4_post_inspection
+  status: draft
+  title: Đợt kiểm tra bưu cục
+  text: Cấp trên báo sắp có đoàn kiểm tra thư tín và sổ tem. Có những thùng thư chưa kịp phân loại.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Ở lại làm đêm cho kịp
+      outcomes:
+        - weight: 2
+          text: Mọi thứ gọn gàng khi đoàn đến. Đoàn khen ngợi cách làm việc của bạn.
+          effects: { renown: 2, health: -1 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn vẫn không kịp hết, một vài lỗi bị ghi vào biên bản.
+          effects: { renown: -1, health: -1 }
+    - id: c2
+      label: Nhờ đồng nghiệp chia việc
+      outcomes:
+        - weight: 1
+          text: Cả nhóm cùng làm và kịp ngày. Không khí vui hơn dự đoán.
+          effects: { relations: 1 }
+          skills: { persuasion: 1 }
+
+- id: work_reporter_w4_unverified_tip
+  status: draft
+  title: Tin chưa kiểm chứng
+  text: Một nguồn tin quen đưa cho bạn chuyện nóng về một vị chức sắc. Đối thủ cũng sắp đăng, nhưng chưa có gì chắc chắn.
+  scene: [night, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Kiểm chứng thêm rồi mới đăng
+      outcomes:
+        - weight: 2
+          text: Bạn đăng chậm nửa ngày nhưng chính xác. Độc giả để ý tới sự cẩn trọng của bạn.
+          effects: { renown: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Tờ đối thủ đăng trước và thu hút hết sự chú ý.
+          effects: { renown: -1 }
+    - id: c2
+      label: Đăng ngay để không bị chậm chân
+      outcomes:
+        - weight: 2
+          text: Tin gây chấn động và bán chạy.
+          effects: { money: 0.3, renown: 1 }
+        - weight: 1
+          bad: true
+          text: Tin sai một chi tiết quan trọng và bạn phải đăng đính chính.
+          effects: { renown: -3 }
+
+- id: work_reporter_w4_editor_pressure
+  status: draft
+  title: Chủ bút muốn đổi bài
+  text: Chủ bút muốn bạn bỏ một đoạn phản ánh về người quen của người đăng quảng cáo lớn.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Giữ nguyên bài và giải thích
+      outcomes:
+        - weight: 2
+          text: Chủ bút nhượng bộ, và bài gây tiếng vang tốt.
+          effects: { renown: 3 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Bài bị gạch cả đoạn, và bạn thấy mình như người câm.
+          effects: { renown: -1, happiness: -2 }
+    - id: c2
+      label: Bỏ đoạn đó cho yên chuyện
+      outcomes:
+        - weight: 1
+          text: Bài vẫn đăng, nhưng lời ít sức nặng. Chủ bút hài lòng.
+          effects: { money: 0.1, happiness: -1 }
+
+- id: work_reporter_w4_angry_subject
+  status: draft
+  title: Nhân vật bài viết nổi giận
+  text: Người bị nhắc tên trong bài của bạn kéo đến tận tòa soạn, đòi bạn xin lỗi trước mặt mọi người.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nghe họ nói và đính chính chỗ sai
+      outcomes:
+        - weight: 2
+          text: Người ấy dịu lại khi thấy bạn lắng nghe. Hai bên ngồi lại, bài sau chính xác hơn.
+          effects: { renown: 1 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Họ không nguôi giận và đe dọa kiện.
+          effects: { money: -0.2, renown: -1 }
+    - id: c2
+      label: Giữ nguyên lập trường
+      outcomes:
+        - weight: 1
+          text: Bạn không lùi bước, và vài đồng nghiệp coi đó là điều đáng nể.
+          effects: { renown: 1, relations: -1 }
+
+- id: work_actor_w4_lead_role_rival
+  status: draft
+  title: Tranh vai chính
+  text: Vai chính của vở mới đang để ngỏ. Một diễn viên cùng đoàn cũng muốn vai ấy, và người ấy thân với người viết kịch.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Dồn sức tập và diễn thử thật tốt
+      outcomes:
+        - weight: 2
+          text: Người dàn dựng chọn bạn sau buổi diễn thử. Bạn rạng rỡ cả đêm.
+          effects: { renown: 3, happiness: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn tập quá sức, giọng khàn đi và vai về tay người kia.
+          effects: { health: -2, renown: -1 }
+    - id: c2
+      label: Nhường vai cho người kia
+      outcomes:
+        - weight: 1
+          text: Hai người bắt tay, bạn nhận vai phụ nhưng được nể trọng.
+          effects: { relations: 2, renown: 1 }
+
+- id: work_actor_w4_stage_fright
+  status: draft
+  title: Run sợ trước giờ diễn
+  text: Trước đêm diễn lớn, bạn đột nhiên quên mất lời thoại. Khán phòng đã chật ních người.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Hít thở và nhờ người nhắc vai giúp
+      outcomes:
+        - weight: 2
+          text: Lời thoại trở lại ngay khi bạn bước ra sân khấu. Tiếng vỗ tay vang khắp phòng.
+          effects: { renown: 3 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn vấp mấy câu đầu, khán giả xì xào, nhưng vẫn diễn trọn vở.
+          effects: { renown: -1, happiness: -1 }
+    - id: c2
+      label: Xin lùi giờ diễn một chút
+      outcomes:
+        - weight: 1
+          text: Đoàn chịu lùi nửa giờ, nhưng người dàn dựng ghi nhớ.
+          effects: { relations: -1, happiness: 1 }
+
+- id: work_actor_w4_touring_offer
+  status: draft
+  title: Lời mời đi lưu diễn
+  text: Một đoàn lớn mời bạn đi lưu diễn nhiều tháng ở xa, bỏ lại gia đình và công việc ổn định.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nhận lời đi diễn
+      outcomes:
+        - weight: 2
+          text: Chuyến đi mở ra nhiều khán giả mới và tiếng tăm lan rộng.
+          effects: { money: 0.3, renown: 3, relations: -1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Đoàn trả công chậm, chuyến đi nhọc nhằn hơn dự tính.
+          effects: { money: -0.2, health: -2 }
+    - id: c2
+      label: Ở lại với đoàn quen
+      outcomes:
+        - weight: 1
+          text: Bạn giữ được sự yên ổn, nhưng đôi lúc vẫn nhớ lời mời ấy.
+          effects: { happiness: -1, relations: 1 }
+
+- id: work_administrator_w4_budget_cut
+  status: draft
+  title: Cắt giảm ngân sách
+  text: Cấp trên báo phải giảm ngân sách của phòng, và bạn phải quyết định ai nên bị rút khỏi dự án.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Chia đều mức giảm cho mọi người
+      outcomes:
+        - weight: 2
+          text: Ai cũng hơi tiếc nhưng chấp nhận. Việc vẫn trôi chảy.
+          effects: { relations: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Dự án quan trọng thiếu người làm, tiến độ chậm lại.
+          effects: { renown: -1 }
+    - id: c2
+      label: Rút người từ dự án ít quan trọng nhất
+      outcomes:
+        - weight: 1
+          text: Quyết định hợp lý, nhưng người bị rút ghi nhớ mãi.
+          effects: { renown: 1, relations: -2 }
+
+- id: work_administrator_w4_overlooked_colleague
+  status: draft
+  title: Người làm việc thầm lặng
+  text: Một đồng nghiệp làm việc rất giỏi nhưng ít nói, luôn bị bỏ quên khi xét thưởng. Bạn đang là người lập danh sách.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Ghi tên người ấy đầu danh sách
+      outcomes:
+        - weight: 2
+          text: Người ấy rất ngạc nhiên và xúc động. Cả phòng thấy bạn công bằng.
+          effects: { renown: 2, relations: 2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: Có người khác thấy bất công và cằn nhằn sau lưng bạn.
+          effects: { relations: -1 }
+    - id: c2
+      label: Giữ danh sách theo thông lệ
+      outcomes:
+        - weight: 1
+          text: Mọi việc êm xuôi, nhưng bạn thấy lương tâm không yên.
+          effects: { happiness: -1 }
+
+- id: work_administrator_w4_reorganisation
+  status: draft
+  title: Đợt sắp xếp lại phòng ban
+  text: Ban lãnh đạo muốn gộp hai phòng làm một. Nhiều người lo mất vị trí, còn bạn được giao phần việc thực hiện.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Họp thẳng thắn với cả hai phòng
+      outcomes:
+        - weight: 2
+          text: Mọi người biết rõ kế hoạch và bớt lo. Việc sáp nhập diễn ra tương đối êm.
+          effects: { renown: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Buổi họp thành cuộc tranh cãi gay gắt, vài người xin nghỉ việc.
+          effects: { renown: -1, relations: -2 }
+    - id: c2
+      label: Làm theo kế hoạch của cấp trên, không bàn thêm
+      outcomes:
+        - weight: 1
+          text: Việc hoàn thành nhanh, nhưng bạn trở thành người ít được quý.
+          effects: { money: 0.2, relations: -1 }
+
+- id: work_nurse_w4_night_shift_error
+  status: draft
+  title: Lỗi trong ca đêm
+  text: Giữa ca đêm, bạn nhận ra mình đã chia nhầm liều thuốc cho một bệnh nhân, may mà chưa kịp dùng.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Báo ngay cho người phụ trách ca
+      outcomes:
+        - weight: 2
+          text: Mọi việc được sửa kịp. Người phụ trách ghi nhận sự trung thực của bạn.
+          effects: { renown: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn bị nhắc nhở và phải viết tường trình, nhưng bệnh nhân vô sự.
+          effects: { renown: -1, happiness: -1 }
+    - id: c2
+      label: Lặng lẽ sửa lại và không nói ra
+      outcomes:
+        - weight: 1
+          text: Mọi chuyện trôi qua, nhưng bạn nhớ mãi cảm giác thót tim đêm ấy.
+          effects: { happiness: -2 }
+
+- id: work_nurse_w4_difficult_patient
+  status: draft
+  title: Bệnh nhân khó tính
+  text: Một bệnh nhân từ chối uống thuốc và xua đuổi mọi người, kể cả bác sĩ. Người nhà lại bảo bạn phải ép uống.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Ngồi xuống nghe vì sao người ấy từ chối
+      outcomes:
+        - weight: 2
+          text: Người bệnh kể nỗi sợ của mình rồi chịu uống thuốc. Người nhà cảm kích.
+          effects: { renown: 2 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: Người bệnh vẫn từ chối, và bạn mất cả buổi mà chưa được gì.
+          effects: { happiness: -1 }
+    - id: c2
+      label: Nhờ bác sĩ nói chuyện cùng
+      outcomes:
+        - weight: 1
+          text: Bác sĩ thuyết phục được người bệnh, bạn thở phào.
+          effects: { relations: 1 }
+
+- id: work_nurse_w4_head_nurse_offer
+  status: draft
+  title: Đề nghị làm y tá trưởng
+  text: Khoa cần một y tá trưởng, và cấp trên nhắc đến tên bạn. Việc này đồng nghĩa với nhiều giấy tờ, ít thời gian bên giường bệnh.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nhận chức mới
+      outcomes:
+        - weight: 2
+          text: Bạn điều hành khoa trôi chảy, thu nhập khá hơn dù ít được chăm bệnh nhân trực tiếp.
+          effects: { money: 0.3, renown: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Giấy tờ và đòi hỏi của cấp trên chiếm hết thời gian, bạn kiệt sức.
+          effects: { health: -3, happiness: -2 }
+    - id: c2
+      label: Từ chối và ở lại bên giường bệnh
+      outcomes:
+        - weight: 1
+          text: Bạn tiếp tục làm điều mình thích, được bệnh nhân quý.
+          effects: { happiness: 2, renown: 1 }
+
+- id: work_bus_driver_w4_drunk_passenger
+  status: draft
+  title: Hành khách say rượu
+  text: Một hành khách say rượu lên xe vào buổi tối, quậy phá và làm các hành khách khác sợ hãi.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Dừng xe và yêu cầu người ấy xuống
+      outcomes:
+        - weight: 2
+          text: Người ấy loạng choạng xuống xe, các hành khách thở phào cảm ơn bạn.
+          effects: { renown: 1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Người ấy nổi giận, đấm vào cửa xe làm bạn bị thương nhẹ.
+          effects: { health: -2, renown: 1 }
+    - id: c2
+      label: Bình tĩnh dỗ người ấy ngồi yên
+      outcomes:
+        - weight: 1
+          text: Người ấy ngủ gục đến cuối tuyến. Bạn lái tiếp, mệt nhưng bình yên.
+          effects: { happiness: -1 }
+          skills: { craft: 1 }
+
+- id: work_bus_driver_w4_breakdown_on_route
+  status: draft
+  title: Xe hỏng giữa đường
+  text: Xe chết máy trên đoạn đường vắng khi trời đã tối, còn đông hành khách trên xe.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Tự xem xét máy và sửa
+      outcomes:
+        - weight: 2
+          text: Bạn tìm ra chỗ hỏng và sửa tạm, xe lại chạy. Hành khách vỗ tay.
+          effects: { renown: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn không sửa được, phải chờ người đến cứu hộ mất cả đêm.
+          effects: { renown: -1, health: -1 }
+    - id: c2
+      label: Gọi người đến cứu hộ và trấn an hành khách
+      outcomes:
+        - weight: 1
+          text: Người đến đưa xe về bến. Hành khách chờ lâu nhưng không ai phàn nàn nhiều.
+          effects: { renown: 1 }
+
+- id: work_bus_driver_w4_route_dispute
+  status: draft
+  title: Tranh chấp tuyến xe
+  text: Một chủ xe khác chạy cùng tuyến và đón khách ngay trước mặt bạn. Mấy người lái xe khác rủ bạn chặn xe người ấy.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Từ chối và đi theo giờ giấc của mình
+      outcomes:
+        - weight: 2
+          text: Bạn vẫn giữ được lượng khách quen nhờ chạy đúng giờ.
+          effects: { renown: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Người kia lấy hết khách tại điểm đón đông nhất.
+          effects: { money: -0.2 }
+    - id: c2
+      label: Cùng chặn xe người ấy
+      outcomes:
+        - weight: 1
+          text: Cuộc chặn xe gây ồn ào, cả nhóm bị gọi lên làm việc với cơ quan quản lý.
+          effects: { heat: 8, relations: -1 }
+          deeds: [violence]
+
+- id: work_laboratory_tech_w4_contaminated_sample
+  status: draft
+  title: Mẫu bị nhiễm bẩn
+  text: Bạn nhận ra một mẫu xét nghiệm quan trọng đã bị nhiễm bẩn khi chuyển tới, nhưng bệnh nhân đang chờ kết quả.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Báo lỗi và xin lấy mẫu mới
+      outcomes:
+        - weight: 2
+          text: Mẫu mới cho kết quả chính xác. Bác sĩ nể trọng sự cẩn thận của bạn.
+          effects: { renown: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Bệnh nhân phải chờ thêm, và gia đình giận dữ với phòng xét nghiệm.
+          effects: { renown: -1 }
+    - id: c2
+      label: Chạy mẫu cũ và ghi chú sai số
+      outcomes:
+        - weight: 1
+          text: Kết quả có độ tin cậy thấp. Bạn lo lắng suốt mấy ngày.
+          effects: { happiness: -2 }
+
+- id: work_laboratory_tech_w4_machine_failure
+  status: draft
+  title: Máy móc hỏng giữa đợt xét nghiệm
+  text: Máy chính của phòng hỏng giữa đợt xét nghiệm gấp. Bạn có thể dùng phương pháp cũ chậm hơn, hoặc chờ sửa.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Dùng phương pháp thủ công suốt đêm
+      outcomes:
+        - weight: 2
+          text: Bạn trả kết quả đúng hạn, kiệt sức nhưng tự hào.
+          effects: { renown: 3, health: -2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn mệt đến mức nhầm một mẫu, kết quả phải làm lại.
+          effects: { renown: -1, health: -2 }
+    - id: c2
+      label: Chờ máy sửa xong rồi làm
+      outcomes:
+        - weight: 1
+          text: Kết quả trễ một ngày, nhưng chính xác. Cấp trên không trách.
+          effects: { happiness: 1 }
+
+- id: work_laboratory_tech_w4_trainee_mistake
+  status: draft
+  title: Người học việc ghi sai
+  text: Bạn phụ trách một người mới. Người ấy ghi nhầm số mẫu vào sổ và không dám nói.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Chỉ ra lỗi và kèm cặp người ấy
+      outcomes:
+        - weight: 2
+          text: Người mới sửa sai và học được cách kiểm tra lại. Phòng làm việc yên tâm.
+          effects: { renown: 1, relations: 1 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Người ấy xấu hổ và nghỉ việc ít lâu sau.
+          effects: { happiness: -1 }
+    - id: c2
+      label: Tự sửa lỗi cho gọn
+      outcomes:
+        - weight: 1
+          text: Số sách khớp, nhưng người mới vẫn chưa biết mình sai chỗ nào.
+          effects: { happiness: -1 }
+
+- id: work_software_worker_w4_late_night_bug
+  status: draft
+  title: Lỗi giữa đêm
+  text: Hệ thống ngừng chạy lúc nửa đêm, nhiều người đang chờ. Bạn là người duy nhất trong nhóm nhấc máy.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Thức đêm tìm ra lỗi
+      outcomes:
+        - weight: 2
+          text: Bạn tìm ra chỗ sai và sửa trước khi trời sáng. Nhóm nhớ ơn bạn.
+          effects: { renown: 2, health: -1 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn sửa nhầm chỗ và làm hỏng thêm một phần khác.
+          effects: { renown: -1, health: -2 }
+    - id: c2
+      label: Gọi người cùng nhóm dậy hỗ trợ
+      outcomes:
+        - weight: 1
+          text: Hai người cùng sửa xong nhanh hơn, dù ai cũng ngái ngủ.
+          effects: { relations: 1 }
+
+- id: work_software_worker_w4_tight_deadline
+  status: draft
+  title: Hạn chót gấp
+  text: Khách hàng đòi giao sản phẩm sớm hơn hai tuần so với dự định. Nhóm chưa kịp kiểm tra kỹ.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Xin thêm thời gian và nói rõ rủi ro
+      outcomes:
+        - weight: 2
+          text: Khách chấp nhận lùi ngày. Nhóm thở phào vì không bị ép làm vội.
+          effects: { renown: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Khách không chịu và chuyển sang nhóm khác.
+          effects: { money: -0.3, renown: -1 }
+    - id: c2
+      label: Cả nhóm làm gấp theo hạn
+      outcomes:
+        - weight: 1
+          text: Sản phẩm giao đúng hạn nhưng còn nhiều lỗi vặt. Cả nhóm mệt mỏi.
+          effects: { money: 0.2, health: -3, happiness: -2 }
+
+- id: work_software_worker_w4_code_review_clash
+  status: draft
+  title: Bất đồng khi xem mã
+  text: Một đồng nghiệp lâu năm chê cách viết của bạn trước mặt cả nhóm. Bạn cho rằng cách làm của mình không sai.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Giải thích bình tĩnh và đưa ví dụ
+      outcomes:
+        - weight: 2
+          text: Người kia hiểu ra, hai người cùng sửa lại. Nhóm thấy bạn chững chạc.
+          effects: { renown: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Cuộc tranh luận nóng lên, cả hai bực bội đến hết ngày.
+          effects: { relations: -1 }
+    - id: c2
+      label: Sửa lại theo ý người ấy
+      outcomes:
+        - weight: 1
+          text: Mã chạy tốt hơn, dù bạn vẫn còn thấy hơi ấm ức.
+          effects: { happiness: -1 }
+          skills: { scholarship: 1 }
+
+- id: work_call_centre_w4_angry_caller
+  status: draft
+  title: Cuộc gọi giận dữ
+  text: Một khách hàng gọi đến mắng bạn suốt nửa giờ vì một lỗi không phải của bạn. Người giám sát đang nghe.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Giữ giọng bình tĩnh và xin lỗi thay công ty
+      outcomes:
+        - weight: 2
+          text: Khách dịu dần và cảm ơn bạn khi gác máy. Người giám sát ghi nhận.
+          effects: { renown: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Khách vẫn gắt đến cuối, bạn kiệt sức cả buổi chiều.
+          effects: { happiness: -2 }
+    - id: c2
+      label: Chuyển cuộc gọi cho người giám sát
+      outcomes:
+        - weight: 1
+          text: Người giám sát xử lý được, nhưng bạn thấy mình bất lực.
+          effects: { happiness: -1 }
+
+- id: work_call_centre_w4_sales_quota
+  status: draft
+  title: Chỉ tiêu bán hàng
+  text: Cấp trên đặt chỉ tiêu bán thêm gói dịch vụ trong mỗi cuộc gọi. Muốn đạt, bạn phải nói tốt hơn những gì gói ấy thật sự có.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nói đúng những gì có trong gói
+      outcomes:
+        - weight: 2
+          text: Doanh số thấp hơn nhưng ít khách phàn nàn. Cấp trên miễn cưỡng chấp nhận.
+          effects: { renown: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn bị nhắc nhở vì không đạt chỉ tiêu và mất khoản thưởng.
+          effects: { money: -0.2 }
+    - id: c2
+      label: Nói quá lên để đạt chỉ tiêu
+      outcomes:
+        - weight: 2
+          text: Bạn đạt chỉ tiêu và được thưởng.
+          effects: { money: 0.3, renown: -1 }
+          skills: { persuasion: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: Nhiều khách quay lại khiếu nại, và bạn bị gọi lên giải trình.
+          effects: { heat: 8, renown: -2 }
+
+- id: work_call_centre_w4_team_trainer
+  status: draft
+  title: Dẫn dắt người mới
+  text: Cấp trên giao bạn kèm cặp một nhóm người mới. Có người rất nhanh, có người lúng túng và hay nghỉ giữa ca.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Kèm riêng từng người theo cách họ học nhanh
+      outcomes:
+        - weight: 2
+          text: Cả nhóm tiến bộ rõ. Cấp trên nhận ra khả năng của bạn.
+          effects: { renown: 2, relations: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn mất quá nhiều thời gian cho người chậm, việc của mình bị trễ.
+          effects: { happiness: -1 }
+    - id: c2
+      label: Đưa cho họ kịch bản chung và để tự làm
+      outcomes:
+        - weight: 1
+          text: Phần lớn theo kịp, vài người bỏ việc sau vài tuần.
+          effects: { renown: -1 }
+
+- id: work_delivery_dispatch_w4_double_booked
+  status: draft
+  title: Hai đơn trùng giờ
+  text: Hai khách quan trọng cùng đặt giao hàng vào đúng một giờ, mà bạn chỉ còn một xe trống.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Gọi một khách xin dời giờ
+      outcomes:
+        - weight: 2
+          text: Khách thông cảm và hẹn lại. Hai đơn đều được giao yên ổn.
+          effects: { renown: 1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Khách bực và hủy đơn.
+          effects: { money: -0.2, renown: -1 }
+    - id: c2
+      label: Mượn xe của người quen để giao cả hai
+      outcomes:
+        - weight: 1
+          text: Cả hai đơn đúng giờ, bạn trả công cho người quen một chút.
+          effects: { money: -0.1, relations: 1 }
+          skills: { commerce: 1 }
+
+- id: work_delivery_dispatch_w4_rain_surge
+  status: draft
+  title: Đơn tăng vọt vì mưa
+  text: Trời mưa lớn, số đơn tăng gấp đôi trong khi nhiều người giao không muốn ra đường.
+  scene: [rain]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Trả thêm tiền cho người nhận chạy ngày mưa
+      outcomes:
+        - weight: 2
+          text: Đủ người đi giao, đơn trôi chảy. Người giao nhớ cách bạn cư xử.
+          effects: { money: -0.1, relations: 2, renown: 1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Chi phí tăng mà đơn vẫn chậm, cuối tháng lãi giảm.
+          effects: { money: -0.3 }
+    - id: c2
+      label: Từ chối bớt đơn mới
+      outcomes:
+        - weight: 1
+          text: Số đơn giảm nhưng không ai bị bắt chạy trong mưa, và bạn nhận một số lời trách từ khách.
+          effects: { renown: -1, relations: 1 }
+
+- id: work_delivery_dispatch_w4_lost_goods
+  status: draft
+  title: Hàng giá trị bị mất
+  text: Một kiện hàng đắt tiền biến mất sau khi giao. Người giao hàng cam đoan đã bàn giao đúng người.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Lần ngược từng bước để tìm ra
+      outcomes:
+        - weight: 2
+          text: Bạn tìm thấy kiện hàng ở một kho trung gian. Khách nhận lại mà không giận.
+          effects: { renown: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Không tìm được, bạn phải đền cho khách.
+          effects: { money: -0.5, renown: -1 }
+    - id: c2
+      label: Đền ngay cho khách để giữ mối
+      outcomes:
+        - weight: 1
+          text: Khách nhận tiền và còn hợp tác tiếp, dù bạn mất một khoản đáng kể.
+          effects: { money: -0.4, renown: 1 }
+
+- id: work_pawn_agent_w4_stolen_goods_pledge
+  status: draft
+  title: Món đồ cầm có lai lịch xấu
+  text: Một người mang đến món đồ quý để cầm, giá rất rẻ so với giá trị. Bạn ngờ đó là đồ không sạch.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Từ chối nhận món đồ
+      outcomes:
+        - weight: 2
+          text: Người ấy bỏ đi và không quay lại. Bạn giữ được tiếng sạch.
+          effects: { renown: 1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Người ấy ghi hận và lan truyền lời xấu về bạn.
+          effects: { renown: -1, heat: 3 }
+    - id: c2
+      label: Nhận với giá cực rẻ
+      outcomes:
+        - weight: 2
+          text: Bạn bán lại với giá cao và kiếm lời lớn.
+          effects: { money: 0.5, heat: 5 }
+          skills: { commerce: 1 }
+          deeds: [theft]
+        - weight: 1
+          bad: true
+          text: Chủ thật của món đồ lần tới tận nơi, và người ta tìm đến bạn.
+          effects: { heat: 18, renown: -3 }
+          then: arrest
+
+- id: work_pawn_agent_w4_desperate_borrower
+  status: draft
+  title: Người vay cùng đường
+  text: Một người quen mang cả gia sản đến cầm để trả nợ gấp, và nhờ bạn đừng bán trong ba tháng.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Giữ lời hứa và không bán
+      outcomes:
+        - weight: 2
+          text: Người ấy chuộc lại đồ đúng hạn và nhớ ơn bạn rất lâu.
+          effects: { renown: 2, relations: 1 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: Hết hạn mà họ không chuộc nổi. Bạn mất một khoản vốn đọng.
+          effects: { money: -0.2 }
+    - id: c2
+      label: Bán sớm khi có người trả giá cao
+      outcomes:
+        - weight: 1
+          text: Bạn lãi lớn, nhưng người quen nhìn bạn bằng ánh mắt trách móc.
+          effects: { money: 0.4, relations: -2, renown: -1 }
+
+- id: work_pawn_agent_w4_evaluator_dispute
+  status: draft
+  title: Tranh luận về giá món đồ
+  text: Một khách tin rằng bạn định giá món nữ trang của họ quá thấp, và gọi thêm vài người đến làm chứng.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Mời một người thợ có tiếng đến định giá
+      outcomes:
+        - weight: 2
+          text: Người thợ xác nhận giá bạn đưa. Khách xấu hổ và chịu giá.
+          effects: { renown: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Người thợ định giá cao hơn bạn, bạn phải trả thêm và mất uy tín.
+          effects: { money: -0.3, renown: -1 }
+    - id: c2
+      label: Nâng giá cho khách vui lòng
+      outcomes:
+        - weight: 1
+          text: Khách vui vẻ ra về, nhưng lãi của bạn mỏng hẳn.
+          effects: { money: -0.2, renown: 1 }
+
+- id: work_unlicensed_lender_w4_default_on_loan
+  status: draft
+  title: Con nợ trốn tránh
+  text: Một con nợ lớn lẩn trốn không trả tiền, và nhiều người khác chờ xem bạn xử lý ra sao.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Cho người đi tìm và đòi trực tiếp
+      outcomes:
+        - weight: 2
+          text: Con nợ trả đủ khi thấy người đến tận nhà. Những người khác dè chừng bạn hơn.
+          effects: { money: 0.4, underworld: 2, heat: 4 }
+          skills: { commerce: 1 }
+          deeds: [violence]
+        - weight: 1
+          bad: true
+          text: Cuộc đòi nợ biến thành xô xát, và có người báo với cơ quan trật tự.
+          effects: { heat: 15, health: -3 }
+          then: arrest
+    - id: c2
+      label: Xóa nợ và giữ tiếng nhân hậu
+      outcomes:
+        - weight: 1
+          text: Bạn mất một khoản vốn, nhưng nhiều người kéo đến vay hơn vì tin bạn.
+          effects: { money: -0.4, renown: 1, relations: 1 }
+          deeds: [charity]
+
+- id: work_unlicensed_lender_w4_tax_check
+  status: draft
+  title: Đợt kiểm tra cho vay
+  text: Có tin cơ quan thuế sẽ kiểm tra những người cho vay ngoài sổ sách. Một vài người quen đã bị gọi lên.
+  scene: [day, ledger]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Đốt bớt sổ ghi riêng
+      outcomes:
+        - weight: 2
+          text: Đợt kiểm tra qua đi mà không có bằng chứng nào. Bạn thở ra nhẹ nhõm.
+          effects: { heat: -3, money: -0.1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: Một người vay đã có sẵn bản ghi và đưa cho người kiểm tra.
+          effects: { heat: 18, renown: -3 }
+          then: arrest
+    - id: c2
+      label: Tạm ngừng cho vay vài tháng
+      outcomes:
+        - weight: 1
+          text: Bạn mất thu nhập một thời gian nhưng không ai tìm tới bạn.
+          effects: { money: -0.3, heat: -2 }
+
+- id: work_unlicensed_lender_w4_interest_pressure
+  status: draft
+  title: Lãi chồng lãi
+  text: Một gia đình vay của bạn đã không trả nổi lãi. Họ xin được chờ, nhưng người khác trong nghề nói bạn mềm yếu.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Cho gia hạn và giảm bớt lãi
+      outcomes:
+        - weight: 2
+          text: Gia đình trả đều hơn và giới thiệu thêm khách vay.
+          effects: { money: 0.1, renown: 1 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: Họ vẫn chậm, bạn lỗ khoản vốn đã bỏ ra.
+          effects: { money: -0.3 }
+    - id: c2
+      label: Siết chặt và lấy tài sản thế chấp
+      outcomes:
+        - weight: 2
+          text: Bạn thu hồi vốn đủ và còn lãi, nhưng cả xóm biết chuyện.
+          effects: { money: 0.4, renown: -3, relations: -1 }
+        - weight: 1
+          bad: true
+          text: Cả xóm kéo đến phản đối, một người tố cáo bạn với chính quyền.
+          effects: { heat: 12, renown: -3 }
+
+- id: work_illicit_gambler_w4_cheating_player
+  status: draft
+  title: Có kẻ gian lận
+  text: Một tay chơi hào phóng liên tục thắng một cách khó tin. Bạn nghi người ấy dùng mánh.
+  scene: [night, gambling_table]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Bắt quả tang và đuổi khỏi sòng
+      outcomes:
+        - weight: 2
+          text: Mánh bị lộ, kẻ gian lận bị đuổi. Dân chơi thấy sòng của bạn công bằng.
+          effects: { underworld: 2, renown: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Người ấy có người đứng sau và quay lại gây rối.
+          effects: { heat: 10, health: -3 }
+    - id: c2
+      label: Làm ngơ vì người ấy tiêu nhiều tiền
+      outcomes:
+        - weight: 1
+          text: Sòng thu về khá, nhưng vài tay chơi bắt đầu nghi.
+          effects: { money: 0.3, underworld: -1 }
+
+- id: work_illicit_gambler_w4_raid_warning
+  status: draft
+  title: Tin sắp có cuộc vây ráp
+  text: Một người quen báo ngầm rằng đêm tới có cuộc vây ráp các sòng lậu trong khu.
+  scene: [night, gambling_table]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Đóng sòng đêm ấy
+      outcomes:
+        - weight: 2
+          text: Đêm đó sòng vắng lặng. Sáng hôm sau bạn nghe vài sòng khác đã bị lục soát.
+          effects: { money: -0.1, heat: -3 }
+        - weight: 1
+          bad: true
+          text: Tin báo là giả, bạn mất một đêm làm ăn vô ích.
+          effects: { money: -0.3 }
+    - id: c2
+      label: Cứ mở như thường và cử người canh cửa
+      outcomes:
+        - weight: 2
+          text: Đêm không có gì xảy ra, sòng thu lớn.
+          effects: { money: 0.4, heat: 4 }
+        - weight: 1
+          bad: true
+          text: Cuộc vây ráp xảy ra thật. Bạn kịp chạy nhưng sòng bị niêm phong.
+          effects: { heat: 20, money: -0.5 }
+          then: arrest
+
+- id: work_illicit_gambler_w4_big_loser
+  status: draft
+  title: Con bạc thua sạch
+  text: Một người thua sạch tiền cả nhà tại sòng của bạn, quỳ xuống van xin được hoàn lại.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Trả lại một phần để người ấy gượng dậy
+      outcomes:
+        - weight: 2
+          text: Người ấy khóc mà cảm ơn, và không bao giờ tới sòng nữa. Bạn thấy nhẹ lòng.
+          effects: { money: -0.2, renown: 1, happiness: 1 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: Người ấy nhận tiền rồi quay lại tìm cách gỡ gạc, làm sòng thêm rắc rối.
+          effects: { heat: 5 }
+    - id: c2
+      label: Từ chối vì luật của sòng
+      outcomes:
+        - weight: 1
+          text: Người ấy bỏ đi. Vài ngày sau có tin gia đình người ấy rơi vào cảnh khốn cùng.
+          effects: { happiness: -2, renown: -1 }
+
+- id: work_smuggling_broker_w4_customs_patrol
+  status: draft
+  title: Đội tuần tra siết chặt
+  text: Đội tuần tra vừa siết lại đường vận chuyển quen thuộc. Người của bạn đứng trước hai lựa chọn.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Đổi sang tuyến phụ dài hơn
+      outcomes:
+        - weight: 2
+          text: Hàng đi muộn nhưng an toàn. Bạn thêm một mối quen ở tuyến mới.
+          effects: { money: 0.2, underworld: 1, heat: 2 }
+          skills: { stealth: 1 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: Tuyến phụ cũng có người canh. Lô hàng bị giữ lại.
+          effects: { money: -0.4, heat: 14 }
+          then: arrest
+    - id: c2
+      label: Chờ thêm vài tuần cho bớt căng
+      outcomes:
+        - weight: 1
+          text: Việc buôn chậm lại, nhưng không ai bị chú ý.
+          effects: { money: -0.2, heat: -2 }
+
+- id: work_smuggling_broker_w4_carrier_caught
+  status: draft
+  title: Người vận chuyển bị bắt
+  text: Một người làm cho bạn bị bắt giữa đường. Người nhà họ tìm đến, còn đồng bọn lo họ sẽ khai ra.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Chi tiền thuê người bênh vực và lo cho gia đình
+      outcomes:
+        - weight: 2
+          text: Người ấy ít bị trừng phạt và vẫn giữ im lặng. Nhóm tin bạn hơn.
+          effects: { money: -0.4, underworld: 2, heat: 3 }
+          deeds: [bribery]
+        - weight: 1
+          bad: true
+          text: Người ấy khai vài chi tiết để được nhẹ tội, và lần theo đó người ta tìm tới bạn.
+          effects: { heat: 20, renown: -2 }
+          then: arrest
+    - id: c2
+      label: Cắt đứt mọi liên hệ
+      outcomes:
+        - weight: 1
+          text: Bạn tránh được rủi ro trước mắt, nhưng nhóm coi bạn là kẻ phản bạn.
+          effects: { underworld: -2, relations: -2, heat: 3 }
+
+- id: work_smuggling_broker_w4_big_consignment
+  status: draft
+  title: Lô hàng lớn nhất
+  text: Một mối lớn đặt cả lô hàng, lãi gấp mấy lần thường lệ, nhưng chỉ thành công nếu mọi khâu đều khớp.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nhận lô hàng và tự giám sát từng khâu
+      outcomes:
+        - weight: 2
+          text: Lô hàng qua trọn vẹn, và bạn thành người có tên trong giới.
+          effects: { money: 1.0, underworld: 3, heat: 6 }
+          skills: { stealth: 1 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: Có một khâu rò rỉ, người ta chặn lô hàng và lần theo bạn.
+          effects: { money: -0.5, heat: 22 }
+          then: arrest
+    - id: c2
+      label: Chia nhỏ ra nhiều chuyến cho an toàn
+      outcomes:
+        - weight: 1
+          text: Việc chậm hơn nhưng ổn, và lãi cũng giảm đi.
+          effects: { money: 0.3, heat: 3 }
+          deeds: [trade]
+
+- id: work_black_market_dealer_w4_price_gouging
+  status: draft
+  title: Hàng khan, giá nhảy vọt
+  text: Một món hàng thiết yếu khan hiếm đến mức bạn có thể nâng giá lên gấp ba mà vẫn có người mua.
+  scene: [day, market_stall]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nâng giá gấp ba
+      outcomes:
+        - weight: 2
+          text: Bạn thu lời lớn, nhưng có người trong khu nhìn bạn đầy căm ghét.
+          effects: { money: 0.8, renown: -3, heat: 4 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: Một nhóm người dân gom nhau báo với cơ quan quản lý.
+          effects: { heat: 15, money: -0.2 }
+          then: arrest
+    - id: c2
+      label: Giữ giá vừa phải cho người nghèo
+      outcomes:
+        - weight: 1
+          text: Lãi mỏng, nhưng nhiều người nhớ bạn là người bán đứng đắn.
+          effects: { renown: 2, relations: 1 }
+          deeds: [charity]
+
+- id: work_black_market_dealer_w4_informant_buyer
+  status: draft
+  title: Người mua lạ mặt
+  text: Một người mua lạ mặt hỏi mua số lượng lớn và hỏi nhiều điều về nguồn hàng. Bạn ngờ đó là người của chính quyền.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Từ chối bán và biến mất vài hôm
+      outcomes:
+        - weight: 2
+          text: Người lạ không xuất hiện lại. Bạn thấy mình đã tránh một cái bẫy.
+          effects: { heat: -2 }
+          skills: { stealth: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn nhầm, người ấy chỉ là khách bình thường và bỏ sang chỗ khác.
+          effects: { money: -0.3 }
+    - id: c2
+      label: Bán thử một lượng nhỏ để dò xét
+      outcomes:
+        - weight: 2
+          text: Người ấy trả tiền sòng phẳng, và hóa ra là khách hàng tốt.
+          effects: { money: 0.4 }
+        - weight: 1
+          bad: true
+          text: Đúng là người của chính quyền, bạn bị bắt quả tang.
+          effects: { heat: 20, renown: -3 }
+          then: arrest
+
+- id: work_black_market_dealer_w4_rival_stall
+  status: draft
+  title: Tranh khu chợ ngầm
+  text: Một người bán khác mở sạp ngay cạnh khu quen của bạn và hạ giá cạnh tranh.
+  scene: [night, market_stall]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Đưa người đến cảnh cáo
+      outcomes:
+        - weight: 2
+          text: Người kia dọn sang chỗ khác. Bạn giữ được khu quen.
+          effects: { underworld: 2, heat: 4 }
+          deeds: [violence]
+        - weight: 1
+          bad: true
+          text: Người kia báo người quản lý chợ, bạn bị gọi lên.
+          effects: { heat: 14, renown: -2 }
+    - id: c2
+      label: Hạ giá theo cho khách ở lại
+      outcomes:
+        - weight: 1
+          text: Hai bên đều lãi mỏng, nhưng không ai bị phiền.
+          effects: { money: -0.1, heat: 1 }
+
+- id: work_bribe_broker_w4_double_dealing
+  status: draft
+  title: Hai bên cùng đưa tiền
+  text: Hai khách đối nghịch cùng nhờ bạn lo lót cho một viên chức, mỗi người đều đưa khoản lớn hơn người kia.
+  scene: [day, envelope]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nhận việc của người trả cao nhất
+      outcomes:
+        - weight: 2
+          text: Việc xong theo ý người trả cao. Người kia im lặng tiếc nuối.
+          effects: { money: 0.6, heat: 5, underworld: 1 }
+          skills: { persuasion: 1 }
+          deeds: [bribery]
+        - weight: 1
+          bad: true
+          text: Người thua biết chuyện và tố bạn với viên chức khác.
+          effects: { heat: 18, renown: -2 }
+          then: arrest
+    - id: c2
+      label: Từ chối cả hai để giữ uy tín
+      outcomes:
+        - weight: 1
+          text: Bạn mất cả hai khoản, nhưng không ai phàn nàn về mình.
+          effects: { renown: 1, heat: -1 }
+
+- id: work_bribe_broker_w4_honest_official
+  status: draft
+  title: Viên chức không chịu nhận
+  text: Một viên chức cần cho việc của khách lớn tỏ ra ngay thẳng, không nhận món quà nào của bạn.
+  scene: [day, envelope]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Dừng lại và báo khách rằng việc không thành
+      outcomes:
+        - weight: 2
+          text: Khách hơi thất vọng nhưng không trách, bạn tránh được rắc rối.
+          effects: { renown: 1 }
+          deeds: [bribery]
+        - weight: 1
+          bad: true
+          text: Khách nghi bạn lấy tiền mà không làm, và nói xấu bạn trong giới.
+          effects: { money: -0.3, renown: -2 }
+    - id: c2
+      label: Tìm cách đi vòng qua người cấp trên của ông ấy
+      outcomes:
+        - weight: 2
+          text: Một người trong cấp trên nhận lời, việc xong ngoài sức tưởng.
+          effects: { money: 0.6, heat: 6 }
+          skills: { persuasion: 1 }
+          deeds: [bribery]
+        - weight: 1
+          bad: true
+          text: Chính viên chức ngay thẳng nghe tin và báo lên.
+          effects: { heat: 20, renown: -3 }
+          then: arrest
+
+- id: work_bribe_broker_w4_client_blackmail
+  status: draft
+  title: Khách đe dọa vạch trần
+  text: Một khách cũ cho rằng mình đã bị bạn tính phí quá cao và dọa kể cho người khác nghe chuyện bạn từng làm.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Trả thêm khoản để người ấy im lặng
+      outcomes:
+        - weight: 2
+          text: Người ấy nhận và biến mất khỏi đời bạn.
+          effects: { money: -0.3, heat: 2 }
+        - weight: 1
+          bad: true
+          text: Người ấy nhận rồi vẫn đòi thêm lần nữa.
+          effects: { money: -0.6, happiness: -1 }
+    - id: c2
+      label: Thách người ấy cứ việc nói
+      outcomes:
+        - weight: 2
+          text: Người ấy không dám, vì chính họ cũng có phần trong chuyện.
+          effects: { heat: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Người ấy nói thật, và tin lan nhanh trong giới.
+          effects: { heat: 15, renown: -2 }
+          then: arrest
+
+- id: work_document_fraud_w4_perfect_forgery
+  status: draft
+  title: Tờ giấy hoàn hảo
+  text: Bạn vừa làm xong một bản giấy tờ giả rất khéo. Khách đặt bản ấy đang trả giá cao nhưng bạn thấy có điều không ổn trong cách họ nhìn.
+  scene: [night, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Giao bản giả và nhận tiền
+      outcomes:
+        - weight: 2
+          text: Khách trả đủ, bạn giữ lại một ít để mua dụng cụ mới.
+          effects: { money: 0.5, heat: 5 }
+          skills: { craft: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: Khách bị bắt khi dùng giấy tờ và khai ra bạn.
+          effects: { heat: 20, renown: -3 }
+          then: arrest
+    - id: c2
+      label: Từ chối vì thấy có gì bất ổn
+      outcomes:
+        - weight: 1
+          text: Khách giận nhưng bỏ đi. Vài ngày sau bạn nghe tin có người bị bắt gần đó.
+          effects: { heat: -3 }
+          skills: { craft: 1 }
+
+- id: work_document_fraud_w4_new_security_mark
+  status: draft
+  title: Dấu bảo mật mới
+  text: Cơ quan cấp giấy tờ vừa thêm một dấu chống làm giả mà bạn chưa biết cách tạo ra.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Dò tìm cách làm dấu mới
+      outcomes:
+        - weight: 2
+          text: Sau nhiều đêm thử nghiệm, bạn làm được dấu giống đến khó phân biệt.
+          effects: { money: -0.2, heat: 3 }
+          skills: { craft: 2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: Bản thử bị lộ khi một khách dùng thử, và người ta bắt đầu điều tra.
+          effects: { heat: 16, money: -0.3 }
+          then: arrest
+    - id: c2
+      label: Ngừng làm loại giấy tờ đó
+      outcomes:
+        - weight: 1
+          text: Bạn mất một nguồn thu lớn nhưng không ai chú ý tới bạn.
+          effects: { money: -0.3, heat: -3 }
+
+- id: work_document_fraud_w4_apprentice_forger
+  status: draft
+  title: Học trò muốn học nghề
+  text: Một người trẻ nghèo đến xin học nghề của bạn, hứa sẽ giữ kín. Người ấy khéo tay nhưng không đáng tin hết.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nhận người ấy làm học trò
+      outcomes:
+        - weight: 2
+          text: Người ấy học nhanh và giúp bạn có thêm thu nhập.
+          effects: { money: 0.3, underworld: 1 }
+          skills: { craft: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: Người ấy khoe khoang với bạn bè, và tin truyền đến tai người của chính quyền.
+          effects: { heat: 15, renown: -2 }
+          then: arrest
+    - id: c2
+      label: Từ chối và khuyên người ấy tìm nghề khác
+      outcomes:
+        - weight: 1
+          text: Người ấy đi, bạn thấy mình giữ được an toàn cho cả hai.
+          effects: { relations: 1 }
+
+- id: work_ticket_scalper_w4_fake_ticket_seller
+  status: draft
+  title: Vé giả trà trộn
+  text: Có người bán vé giả ngay cạnh chỗ bạn, và vài khách đã tìm đến bạn khiếu nại, tưởng bạn bán.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Đứng ra báo người của sân và chỉ mặt kẻ bán vé giả
+      outcomes:
+        - weight: 2
+          text: Người của sân đuổi kẻ ấy đi, các khách quen tin bạn hơn.
+          effects: { renown: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Người của sân quay sang nghi cả bạn và kiểm tra giấy tờ của bạn.
+          effects: { heat: 6, renown: -1 }
+    - id: c2
+      label: Đền cho khách bị lừa để giữ tiếng
+      outcomes:
+        - weight: 1
+          text: Khách cảm ơn và quay lại. Bạn mất tiền nhưng giữ được mối.
+          effects: { money: -0.2, renown: 1 }
+
+- id: work_ticket_scalper_w4_sold_out_show
+  status: draft
+  title: Buổi diễn cháy vé
+  text: Một buổi diễn được mong đợi nhất năm sắp bán hết vé. Bạn có thể gom vé trước và bán lại giá cao ngất.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Gom thật nhiều vé trước để bán lại
+      outcomes:
+        - weight: 2
+          text: Vé hết trong nháy mắt, bạn lãi gấp bốn lần.
+          effects: { money: 0.9, renown: -1, heat: 3 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: Buổi diễn bị hủy vì thời tiết, và bạn kẹt số vé không bán được.
+          effects: { money: -0.6 }
+    - id: c2
+      label: Chỉ mua vừa đủ cho khách quen
+      outcomes:
+        - weight: 1
+          text: Lãi vừa phải, khách quen biết ơn.
+          effects: { money: 0.2, renown: 1 }
+
+- id: work_ticket_scalper_w4_venue_crackdown
+  status: draft
+  title: Sân diễn siết chặt
+  text: Ban tổ chức một sân diễn bắt đầu kiểm soát vé nghiêm ngặt và ra lệnh đuổi những người bán lại.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Đổi sang một sân diễn khác
+      outcomes:
+        - weight: 2
+          text: Bạn tìm được chỗ ít bị kiểm soát và tiếp tục làm ăn.
+          effects: { money: 0.1 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: Sân mới cũng có người của ban tổ chức, và bạn bị lập biên bản.
+          effects: { heat: 10, money: -0.2 }
+    - id: c2
+      label: Làm quen với người gác cổng để được châm chước
+      outcomes:
+        - weight: 1
+          text: Người gác cổng nhận chút quà và để bạn đứng ở góc khuất.
+          effects: { money: -0.1, heat: 4 }
+          skills: { persuasion: 1 }
+          deeds: [bribery]
+
+- id: work_underground_bookmaker_w4_huge_winner
+  status: draft
+  title: Người thắng quá lớn
+  text: Một người đặt cược trúng khoản quá lớn và đòi bạn trả đủ ngay, trong khi quỹ của bạn không đủ.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Trả đủ bằng cách vay tạm
+      outcomes:
+        - weight: 2
+          text: Bạn trả đủ, người ấy lan truyền tiếng bạn chịu chơi, khách kéo đến đông hơn.
+          effects: { money: -0.5, underworld: 2, renown: 1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Món nợ tạm chồng lên, bạn phải chạy khắp nơi xoay xở.
+          effects: { money: -0.7, happiness: -2 }
+    - id: c2
+      label: Xin trả dần theo tháng
+      outcomes:
+        - weight: 1
+          text: Người ấy bực nhưng chịu. Một số khách nghi ngờ khả năng trả của bạn.
+          effects: { underworld: -1, renown: -1 }
+
+- id: work_underground_bookmaker_w4_rigged_match
+  status: draft
+  title: Trận đấu bị dàn xếp
+  text: Một người quen cho bạn biết một trận đấu sắp bị dàn xếp và gợi ý nên cân nhắc nhận kèo thế nào.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Dựa vào tin để đặt bên chắc thắng
+      outcomes:
+        - weight: 2
+          text: Tin đúng, bạn lãi lớn mà không ai biết.
+          effects: { money: 0.7, heat: 5 }
+          skills: { commerce: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: Tin sai, bạn mất một khoản lớn.
+          effects: { money: -0.5 }
+    - id: c2
+      label: Bỏ qua tin và nhận cược như thường
+      outcomes:
+        - weight: 1
+          text: Một đêm bình thường, bạn thu lời đều.
+          effects: { money: 0.1 }
+
+- id: work_underground_bookmaker_w4_police_sweep
+  status: draft
+  title: Cuộc càn quét tụ điểm
+  text: Một tụ điểm bạn thu cược bị càn quét. Bạn thoát được lần này, nhưng nhiều khách quen bị giữ lại.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Dời hẳn sang địa điểm mới
+      outcomes:
+        - weight: 2
+          text: Bạn lẩn tránh thành công, khách quen mới tìm đến chỗ mới.
+          effects: { money: -0.1, heat: -2 }
+          skills: { stealth: 1 }
+        - weight: 1
+          bad: true
+          text: Địa điểm mới cũng bị theo dõi, và một người khách bị bắt khai ra bạn.
+          effects: { heat: 18, renown: -2 }
+          then: arrest
+    - id: c2
+      label: Nằm im vài tháng chờ yên
+      outcomes:
+        - weight: 1
+          text: Bạn mất thu nhập, nhưng không bị chú ý nữa.
+          effects: { money: -0.3, heat: -4 }
+
+- id: work_disinformation_broker_w4_paying_client
+  status: draft
+  title: Khách trả giá cao
+  text: Một khách giàu muốn bạn tung tin xấu về đối thủ của họ, và trả trước một nửa.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nhận việc và bịa tin tinh vi
+      outcomes:
+        - weight: 2
+          text: Tin lan nhanh, đối thủ khốn đốn và khách trả nốt phần còn lại.
+          effects: { money: 0.7, heat: 6 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: Có người lần ra nguồn tin và chỉ thẳng vào bạn.
+          effects: { heat: 18, renown: -3 }
+          then: arrest
+    - id: c2
+      label: Từ chối và trả lại tiền
+      outcomes:
+        - weight: 1
+          text: Khách bực nhưng không làm gì. Bạn thấy nhẹ nhõm.
+          effects: { money: -0.2, heat: -1 }
+
+- id: work_disinformation_broker_w4_truth_fights_back
+  status: draft
+  title: Sự thật bị đào lên
+  text: Một nhà báo bắt đầu lần ngược các tin bịa mà bạn tung ra. Người ấy đã tìm đến nơi bạn từng làm việc.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Xóa dấu vết và đổi nơi làm việc
+      outcomes:
+        - weight: 2
+          text: Người ấy mất dấu bạn, chuyện bị bỏ dở.
+          effects: { money: -0.2, heat: -2 }
+          skills: { stealth: 1 }
+        - weight: 1
+          bad: true
+          text: Một dấu vết nhỏ còn sót lại đủ để người ấy kết nối bạn.
+          effects: { heat: 16, renown: -3 }
+          then: arrest
+    - id: c2
+      label: Tung tin khác để đánh lạc hướng
+      outcomes:
+        - weight: 2
+          text: Người ấy mất công theo hướng sai, và bạn có thêm khách.
+          effects: { money: 0.3, heat: 4 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: Tin mới làm rối thêm, và người ta càng chú ý tới nguồn.
+          effects: { heat: 14 }
+
+- id: work_disinformation_broker_w4_cause_a_panic
+  status: draft
+  title: Tin bịa gây hoảng loạn
+  text: Một tin bạn tung ra gây hoảng loạn ngoài dự tính. Có người vì tin ấy mà mất tiền, mất việc làm.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Âm thầm tung tin đính chính
+      outcomes:
+        - weight: 2
+          text: Tin đính chính làm dịu đám đông. Bạn chịu mất uy tín nghề.
+          effects: { money: -0.2, happiness: 1, heat: -2 }
+        - weight: 1
+          bad: true
+          text: Tin đính chính bị nghi ngờ, và sự việc càng rối.
+          effects: { heat: 10, happiness: -2 }
+    - id: c2
+      label: Mặc kệ, tập trung vào việc tiếp theo
+      outcomes:
+        - weight: 1
+          text: Bạn tiếp tục làm việc, nhưng thấy lương tâm nặng trĩu.
+          effects: { money: 0.2, happiness: -3, heat: 4 }
+          deeds: [fraud]
+
+- id: work_physician_w4_uncertain_diagnosis
+  status: draft
+  title: Chẩn đoán chưa chắc
+  text: Một bệnh nhân có triệu chứng khó hiểu. Bạn nghi một bệnh nặng nhưng chưa đủ bằng chứng, trong khi gia đình đang sốt ruột.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nói thẳng điều chưa chắc và đề nghị theo dõi thêm
+      outcomes:
+        - weight: 2
+          text: Gia đình hiểu và đồng ý chờ. Kết quả sau đó xác nhận nhận định của bạn.
+          effects: { renown: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Gia đình hoang mang, đổi sang thầy thuốc khác.
+          effects: { renown: -1 }
+    - id: c2
+      label: Trấn an rằng không có gì nghiêm trọng
+      outcomes:
+        - weight: 1
+          text: Gia đình yên lòng, còn bạn thấy bứt rứt cho đến khi bệnh nhân khỏi.
+          effects: { happiness: -1 }
+
+- id: work_physician_w4_surgery_complication
+  status: draft
+  title: Biến chứng sau ca mổ
+  text: Sau một ca phẫu thuật khó, bệnh nhân gặp biến chứng. Người nhà đòi biết liệu có phải do sai sót.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Giải thích thẳng thắn những gì đã xảy ra
+      outcomes:
+        - weight: 2
+          text: Người nhà đau buồn nhưng hiểu, và bệnh nhân qua cơn nguy kịch.
+          effects: { renown: 2, happiness: -1 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Người nhà không chấp nhận và kéo đến phản ánh với cấp trên bạn.
+          effects: { renown: -2 }
+    - id: c2
+      label: Chuyển bớt trách nhiệm sang người khác
+      outcomes:
+        - weight: 1
+          text: Bạn tạm thoát khỏi chỉ trích, nhưng đồng nghiệp xì xào.
+          effects: { relations: -2, renown: -1 }
+
+- id: work_physician_w4_poor_patient
+  status: draft
+  title: Bệnh nhân không có tiền
+  text: Một người bệnh nghèo không đủ tiền chữa trị, trong khi khoa bạn đang thiếu thuốc và phải ưu tiên.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Chữa miễn phí và chịu thiệt
+      outcomes:
+        - weight: 2
+          text: Người bệnh khỏi bệnh, tên bạn được người trong vùng nhắc tới bằng sự quý mến.
+          effects: { money: -0.2, renown: 3 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: Thuốc ít khiến bệnh nhân khác trì hoãn điều trị, bạn bị phê bình.
+          effects: { renown: -1, happiness: -1 }
+    - id: c2
+      label: Giữ theo quy định, chỉ chữa người trả được
+      outcomes:
+        - weight: 1
+          text: Việc ổn thỏa theo sổ sách, nhưng bạn nhớ mãi gương mặt người bệnh.
+          effects: { happiness: -2, money: 0.1 }
+
+- id: work_graduate_teacher_w4_new_curriculum
+  status: draft
+  title: Chương trình học mới
+  text: Nhà trường đổi sang chương trình học mới và nhiều bài bạn từng dạy phải bỏ. Cả tổ môn đều lúng túng.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Dành thời gian soạn lại và chia sẻ cho đồng nghiệp
+      outcomes:
+        - weight: 2
+          text: Cả tổ học theo cách của bạn, các bài giảng trôi chảy hơn. Hiệu trưởng ghi nhận.
+          effects: { renown: 2, relations: 1 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn soạn nhiều nhưng bài mới chưa vừa với học trò, kết quả đợt đầu thấp.
+          effects: { health: -1, renown: -1 }
+    - id: c2
+      label: Dạy theo cách cũ và chỉnh dần
+      outcomes:
+        - weight: 1
+          text: Việc dạy không có gì thay đổi lớn, nhưng một số người nhận xét bạn bảo thủ.
+          effects: { renown: -1 }
+
+- id: work_graduate_teacher_w4_exam_cheating
+  status: draft
+  title: Gian lận trong kỳ thi
+  text: Bạn bắt gặp một học trò có thành tích tốt chép bài trong kỳ thi quan trọng. Em ấy đang nuôi hy vọng đi học tiếp.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Báo đúng quy định và khuyên em học lại
+      outcomes:
+        - weight: 2
+          text: Em chịu hình phạt và hiểu ra. Năm sau em thi lại, trung thực hơn.
+          effects: { renown: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Gia đình em phản ứng gay gắt và gây áp lực lên bạn.
+          effects: { relations: -2, renown: -1 }
+    - id: c2
+      label: Nhắc nhở riêng và bỏ qua chuyện
+      outcomes:
+        - weight: 1
+          text: Em xấu hổ và chăm hơn, nhưng bạn không chắc mình đã làm đúng.
+          effects: { happiness: -1 }
+
+- id: work_graduate_teacher_w4_head_of_year
+  status: draft
+  title: Làm giáo viên chủ nhiệm khối
+  text: Bạn được đề nghị phụ trách cả một khối lớp. Việc ấy cho bạn quyền quyết định nhiều hơn, nhưng thêm nhiều họp hành.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nhận trách nhiệm mới
+      outcomes:
+        - weight: 2
+          text: Bạn xây dựng được nề nếp. Phụ huynh và học trò nể trọng.
+          effects: { renown: 3, money: 0.2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Công việc chồng chất khiến bạn kiệt sức và ít có thời gian cho lớp.
+          effects: { health: -2, happiness: -2 }
+    - id: c2
+      label: Từ chối để giữ thời gian cho giờ dạy
+      outcomes:
+        - weight: 1
+          text: Bạn tiếp tục dạy giỏi và yên ổn.
+          effects: { happiness: 2 }
+
+- id: work_researcher_w4_failed_experiment
+  status: draft
+  title: Thí nghiệm thất bại
+  text: Sau nhiều tháng làm việc, kết quả thí nghiệm cho thấy giả thuyết của bạn sai. Nhà tài trợ đang chờ báo cáo.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Báo cáo thẳng kết quả âm tính
+      outcomes:
+        - weight: 2
+          text: Nhà tài trợ nể sự trung thực và cho phép mở hướng mới.
+          effects: { renown: 2 }
+          skills: { scholarship: 2 }
+        - weight: 1
+          bad: true
+          text: Nhà tài trợ giảm kinh phí vì kết quả không như mong đợi.
+          effects: { money: -0.3, renown: -1 }
+    - id: c2
+      label: Chọn lọc dữ liệu để kết quả đẹp hơn
+      outcomes:
+        - weight: 2
+          text: Báo cáo được khen, nhưng bạn thấy lo ngại.
+          effects: { money: 0.2, renown: 1, heat: 3 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: Một nhà nghiên cứu khác nghi ngờ và đòi xem lại dữ liệu gốc.
+          effects: { heat: 14, renown: -3 }
+
+- id: work_researcher_w4_credit_dispute
+  status: draft
+  title: Tranh nhau tên trên bài báo
+  text: Một đồng nghiệp trẻ cho rằng bạn lấy phần lớn công của họ trong bài báo cáo mới, và đòi đứng tên đầu.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nhường tên đứng đầu cho người ấy
+      outcomes:
+        - weight: 2
+          text: Người ấy rất cảm kích, nhóm đoàn kết hơn.
+          effects: { renown: 1, relations: 2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: Bài đăng không được coi trọng như dự kiến, và bạn thấy hơi tiếc.
+          effects: { happiness: -1 }
+    - id: c2
+      label: Giữ nguyên thứ tự theo đóng góp
+      outcomes:
+        - weight: 1
+          text: Bài được nhận đúng như thứ tự, nhưng người trẻ bất bình và rời nhóm.
+          effects: { renown: 1, relations: -2 }
+
+- id: work_researcher_w4_grant_deadline
+  status: draft
+  title: Hạn nộp đề tài
+  text: Hạn nộp đề xuất xin tài trợ lớn sắp đến. Nếu được, nhóm của bạn sẽ có kinh phí nhiều năm.
+  scene: [night, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Thức khuya viết cho kịp và chặt chẽ
+      outcomes:
+        - weight: 2
+          text: Đề xuất được nhận, nhóm có kinh phí ổn định.
+          effects: { money: 0.4, renown: 2, health: -1 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Đề xuất không được chọn, còn bạn kiệt sức.
+          effects: { health: -3, happiness: -2 }
+    - id: c2
+      label: Nộp bản ngắn gọn hơn đã có
+      outcomes:
+        - weight: 1
+          text: Kết quả là lưng chừng, nhóm nhận kinh phí nhỏ.
+          effects: { money: 0.1 }
+
+- id: work_lawyer_w4_guilty_client
+  status: draft
+  title: Thân chủ có tội
+  text: Thân chủ của bạn thú thật đã làm điều mình bị cáo buộc, nhưng vẫn muốn bạn bào chữa để được tha.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Bào chữa trong khuôn khổ sự thật
+      outcomes:
+        - weight: 2
+          text: Bạn lập luận để thân chủ nhận mức án hợp lý. Tòa ghi nhận cách làm của bạn.
+          effects: { renown: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Thân chủ không hài lòng và ngưng thuê bạn.
+          effects: { money: -0.2 }
+    - id: c2
+      label: Tìm kẽ hở để thân chủ thoát tội
+      outcomes:
+        - weight: 2
+          text: Thân chủ được tha, bạn thu phí lớn nhưng thấy cắn rứt.
+          effects: { money: 0.6, happiness: -2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Kẽ hở bị tòa bác bỏ, và bạn mất tiếng với các thẩm phán.
+          effects: { renown: -2 }
+
+- id: work_lawyer_w4_witness_pressure
+  status: draft
+  title: Nhân chứng bị gây áp lực
+  text: Nhân chứng quan trọng của bạn bị người nhà đối phương dọa dẫm, và có dấu hiệu sắp rút lời khai.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Báo ngay cho tòa và xin bảo vệ nhân chứng
+      outcomes:
+        - weight: 2
+          text: Tòa tăng cường bảo vệ nhân chứng, vụ án tiếp tục theo hướng có lợi.
+          effects: { renown: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Tòa xử chậm, nhân chứng vẫn rút lời khai.
+          effects: { renown: -1, happiness: -1 }
+    - id: c2
+      label: Thuyết phục nhân chứng giữ vững lời khai
+      outcomes:
+        - weight: 1
+          text: Nhân chứng đứng vững, nhưng bạn cảm thấy mình đã đẩy họ vào nguy hiểm.
+          effects: { renown: 1, happiness: -1 }
+          skills: { persuasion: 1 }
+
+- id: work_lawyer_w4_partner_offer
+  status: draft
+  title: Mời làm đối tác văn phòng
+  text: Một văn phòng luật lớn mời bạn làm đối tác, nhưng bạn sẽ phải nhận cả những vụ án mà bạn chưa chắc tán thành.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nhận lời
+      outcomes:
+        - weight: 2
+          text: Bạn có nguồn việc ổn định và thu nhập tăng, dù một số vụ kéo dài cả năm.
+          effects: { money: 0.5, renown: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Một vụ gây tai tiếng làm bạn mất uy tín theo cả văn phòng.
+          effects: { renown: -2 }
+    - id: c2
+      label: Từ chối để tiếp tục nhận vụ mình chọn
+      outcomes:
+        - weight: 1
+          text: Bạn giữ được sự độc lập, thu nhập kém hơn nhưng nhiều người nể.
+          effects: { renown: 2, happiness: 1 }
+
+- id: work_finance_officer_w4_risky_loan
+  status: draft
+  title: Khoản vay rủi ro
+  text: Một khách quen xin vay khoản lớn cho một việc làm ăn nhiều rủi ro. Cấp trên khuyên bạn nên duyệt.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Từ chối vì rủi ro quá cao
+      outcomes:
+        - weight: 2
+          text: Việc làm ăn của khách đổ vỡ vài tháng sau. Cấp trên nhận ra bạn đúng.
+          effects: { renown: 2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Khách làm ăn thành công và cấp trên trách bạn bỏ lỡ cơ hội.
+          effects: { renown: -1 }
+    - id: c2
+      label: Duyệt khoản vay theo lời cấp trên
+      outcomes:
+        - weight: 2
+          text: Khoản vay sinh lời, cả phòng được thưởng.
+          effects: { money: 0.3, renown: 1 }
+        - weight: 1
+          bad: true
+          text: Khách không trả nổi, và nợ xấu ghi vào hồ sơ của bạn.
+          effects: { money: -0.4, renown: -2 }
+
+- id: work_finance_officer_w4_insider_tip
+  status: draft
+  title: Tin nội bộ
+  text: Một đồng nghiệp tiết lộ sắp có thương vụ lớn ảnh hưởng đến giá cổ phiếu, và rủ bạn mua trước.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Từ chối và không dùng thông tin ấy
+      outcomes:
+        - weight: 2
+          text: Thương vụ ra công khai, và có người bị điều tra vì dùng tin nội bộ. Bạn thở ra nhẹ nhõm.
+          effects: { renown: 2, heat: -2 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn bỏ lỡ cơ hội kiếm lời và hơi tiếc.
+          effects: { happiness: -1 }
+    - id: c2
+      label: Mua trước theo lời rủ
+      outcomes:
+        - weight: 2
+          text: Giá lên đúng như nói, bạn lãi lớn.
+          effects: { money: 0.8, heat: 5 }
+          skills: { commerce: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: Cơ quan giám sát phát hiện các giao dịch bất thường của nhóm.
+          effects: { heat: 20, renown: -3 }
+          then: arrest
+
+- id: work_finance_officer_w4_branch_pressure
+  status: draft
+  title: Chỉ tiêu cấp chi nhánh
+  text: Cấp trên đặt chỉ tiêu cao cho chi nhánh. Muốn đạt, bạn phải thúc ép khách mua các sản phẩm họ chưa cần.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Chỉ tư vấn những gì khách cần
+      outcomes:
+        - weight: 2
+          text: Chi nhánh không đạt chỉ tiêu nhưng khách tin tưởng và giới thiệu thêm.
+          effects: { renown: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Cấp trên không hài lòng và trừ phần thưởng của bạn.
+          effects: { money: -0.2 }
+    - id: c2
+      label: Thúc khách mua cho đủ chỉ tiêu
+      outcomes:
+        - weight: 2
+          text: Chi nhánh đạt chỉ tiêu, bạn được thưởng thêm.
+          effects: { money: 0.4, renown: -1 }
+        - weight: 1
+          bad: true
+          text: Nhiều khách đòi hủy hợp đồng, và chi nhánh bị nhắc nhở.
+          effects: { renown: -3, heat: 6 }
+
+- id: work_software_engineer_w4_architecture_choice
+  status: draft
+  title: Chọn kiến trúc hệ thống
+  text: Nhóm bạn phải chọn giữa cách làm nhanh nhưng khó mở rộng, và cách làm chậm hơn nhưng bền vững lâu dài.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Chọn cách bền vững dù chậm hơn
+      outcomes:
+        - weight: 2
+          text: Hệ thống chạy ổn định nhiều năm. Nhóm cảm ơn quyết định ấy.
+          effects: { renown: 2 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Sản phẩm ra chậm, và khách hàng chuyển sang đối thủ.
+          effects: { money: -0.2, renown: -1 }
+    - id: c2
+      label: Chọn cách nhanh để kịp thị trường
+      outcomes:
+        - weight: 2
+          text: Sản phẩm ra đúng lúc, nhóm được thưởng.
+          effects: { money: 0.3, renown: 1 }
+        - weight: 1
+          bad: true
+          text: Mã rối dần, các lỗi mới liên tục xuất hiện.
+          effects: { happiness: -2, renown: -1 }
+
+- id: work_software_engineer_w4_outage
+  status: draft
+  title: Sự cố ngừng hệ thống
+  text: Hệ thống bạn phụ trách ngừng chạy giữa giờ cao điểm. Hàng nghìn người dùng bị ảnh hưởng và cấp trên liên tục hỏi.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Dẫn dắt nhóm tìm nguyên nhân từng bước
+      outcomes:
+        - weight: 2
+          text: Sau vài giờ nhóm tìm ra lỗi và sửa. Bạn viết báo cáo rõ ràng để lần sau tránh lặp lại.
+          effects: { renown: 2, health: -1 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn hoảng và sửa vội, làm sự cố kéo dài thêm.
+          effects: { renown: -2, happiness: -2 }
+    - id: c2
+      label: Quay về phiên bản cũ ngay lập tức
+      outcomes:
+        - weight: 1
+          text: Hệ thống chạy lại nhanh, và nguyên nhân thật vẫn chưa rõ.
+          effects: { renown: 1 }
+
+- id: work_software_engineer_w4_tech_lead_offer
+  status: draft
+  title: Đề nghị làm trưởng nhóm
+  text: Cấp trên đề nghị bạn làm trưởng nhóm kỹ thuật, nghĩa là ít viết mã hơn và nhiều họp hành, nhận xét người khác.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nhận vị trí mới
+      outcomes:
+        - weight: 2
+          text: Nhóm làm việc ăn ý hơn khi có người định hướng. Thu nhập của bạn tăng.
+          effects: { money: 0.4, renown: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: Họp hành nuốt hết thời gian, bạn bực bội vì xa dần việc viết mã.
+          effects: { happiness: -2 }
+    - id: c2
+      label: Từ chối và tiếp tục viết mã
+      outcomes:
+        - weight: 1
+          text: Bạn giữ được thứ mình yêu thích, nhưng cơ hội thăng tiến chậm lại.
+          effects: { happiness: 2, money: -0.1 }
+
+- id: work_designer_w4_client_wants_copy
+  status: draft
+  title: Khách muốn sao chép
+  text: Một khách quan trọng đưa bạn xem tác phẩm của người khác và nhờ làm gần giống hệt, chỉ đổi vài chi tiết.
+  scene: [day, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Từ chối và đề xuất ý tưởng riêng
+      outcomes:
+        - weight: 2
+          text: Khách ngạc nhiên rồi chấp nhận ý tưởng của bạn. Tác phẩm được khen là độc đáo.
+          effects: { renown: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Khách bỏ sang người khác dễ tính hơn.
+          effects: { money: -0.2 }
+    - id: c2
+      label: Làm theo yêu cầu, đổi một vài chi tiết
+      outcomes:
+        - weight: 2
+          text: Khách hài lòng, bạn nhận khoản công khá.
+          effects: { money: 0.3, renown: -1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: Tác giả gốc nhận ra và công khai trách bạn.
+          effects: { renown: -3 }
+
+- id: work_designer_w4_exhibition_chance
+  status: draft
+  title: Cơ hội triển lãm
+  text: Một phòng trưng bày mời bạn góp tác phẩm vào buổi triển lãm lớn, nhưng chỉ còn đúng một tháng để chuẩn bị.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Dốc toàn lực làm tác phẩm mới
+      outcomes:
+        - weight: 2
+          text: Tác phẩm được nhiều người dừng lại ngắm, và bạn nhận được vài đơn đặt hàng.
+          effects: { renown: 3, money: 0.2, health: -1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn làm gấp quá nên tác phẩm không đạt ý, người xem lướt qua.
+          effects: { renown: -1, happiness: -2 }
+    - id: c2
+      label: Chọn trưng bày tác phẩm cũ đã trau chuốt
+      outcomes:
+        - weight: 1
+          text: Tác phẩm cũ vẫn được khen, nhưng ít gây bất ngờ.
+          effects: { renown: 1 }
+
+- id: work_designer_w4_creative_block
+  status: draft
+  title: Cạn ý tưởng
+  text: Nhiều tuần liền bạn không nghĩ ra được thứ gì mới. Khách đang chờ và bạn bắt đầu nghi ngờ khả năng của mình.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Nghỉ ngơi và đi xem các nơi khác
+      outcomes:
+        - weight: 2
+          text: Một cảnh vật bất ngờ đánh thức ý tưởng, bạn trở lại làm việc hào hứng.
+          effects: { happiness: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: Bạn nghỉ nhiều mà ý tưởng vẫn bặt tăm, khách đã chờ quá lâu.
+          effects: { money: -0.2 }
+    - id: c2
+      label: Cố ép làm cho xong
+      outcomes:
+        - weight: 1
+          text: Sản phẩm hoàn thành nhưng bạn thấy nó nhạt nhòa.
+          effects: { money: 0.2, happiness: -2 }
+
+- id: work_military_officer_w4_order_dilemma
+  status: draft
+  title: Mệnh lệnh khó xử
+  text: Cấp trên ra lệnh điều đơn vị bạn vào một nhiệm vụ mà bạn thấy nhiều rủi ro, dù lý do được nêu có vẻ hợp lý.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Chấp hành và chuẩn bị kỹ nhất có thể
+      outcomes:
+        - weight: 2
+          text: Nhiệm vụ hoàn thành với ít thương vong. Cấp trên khen ngợi.
+          effects: { renown: 2 }
+          skills: { combat: 1 }
+        - weight: 1
+          bad: true
+          text: Có mất mát lớn hơn dự kiến, bạn mang theo sự day dứt.
+          effects: { happiness: -2, renown: -1 }
+    - id: c2
+      label: Trình bày rủi ro và xin điều chỉnh kế hoạch
+      outcomes:
+        - weight: 1
+          text: Cấp trên cân nhắc và sửa đổi một phần, dù mất lòng một vài người.
+          effects: { renown: 1, relations: -1 }
+          skills: { persuasion: 1 }
+
+- id: work_military_officer_w4_soldier_discipline
+  status: draft
+  title: Kỷ luật một chiến sĩ
+  text: Một chiến sĩ giỏi của đơn vị vi phạm kỷ luật nặng khi uống rượu trong lúc trực. Đơn vị đang theo dõi bạn xử lý.
+  scene: [night]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Xử lý đúng theo quy định
+      outcomes:
+        - weight: 2
+          text: Cả đơn vị thấy kỷ luật được giữ nghiêm. Người ấy chịu phạt mà không oán.
+          effects: { renown: 2 }
+          skills: { combat: 1 }
+        - weight: 1
+          bad: true
+          text: Người ấy ghi hận và thái độ cả tổ lạnh đi.
+          effects: { relations: -2, renown: -1 }
+    - id: c2
+      label: Nhắc nhở riêng và bỏ qua
+      outcomes:
+        - weight: 1
+          text: Người ấy biết ơn nhưng một số người khác nghĩ bạn thiên vị.
+          effects: { relations: 1, renown: -1 }
+
+- id: work_military_officer_w4_promotion_board
+  status: draft
+  title: Cuộc xét thăng quân hàm
+  text: Hội đồng sắp xét thăng quân hàm. Một đồng nghiệp có quan hệ rộng hơn cũng là ứng viên cho vị trí duy nhất.
+  scene: [day]
+  weight: 1
+  once: true
+  choices:
+    - id: c1
+      label: Dựa vào thành tích của đơn vị
+      outcomes:
+        - weight: 2
+          text: Thành tích rõ ràng khiến hội đồng chọn bạn.
+          effects: { renown: 3 }
+          skills: { combat: 1 }
+        - weight: 1
+          bad: true
+          text: Hội đồng chọn người có quan hệ rộng, bạn ở lại thêm một năm.
+          effects: { renown: -1, happiness: -1 }
+    - id: c2
+      label: Nhờ một người quen tin cậy nói giúp
+      outcomes:
+        - weight: 1
+          text: Lời nói giúp có tác dụng, nhưng bạn thấy hơi áy náy.
+          effects: { renown: 1, relations: 1 }
+          skills: { persuasion: 1 }
+
