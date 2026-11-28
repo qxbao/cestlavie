@@ -2955,7 +2955,10 @@ type Figure struct {
 	Money               float64                `protobuf:"fixed64,11,opt,name=money,proto3" json:"money,omitempty"`                                         // constant international dollars
 	InheritedMoney      float64                `protobuf:"fixed64,12,opt,name=inherited_money,json=inheritedMoney,proto3" json:"inherited_money,omitempty"` // part of Money inherited from the dead Life
 	InheritedBusinesses []*BusinessHolding     `protobuf:"bytes,13,rep,name=inherited_businesses,json=inheritedBusinesses,proto3" json:"inherited_businesses,omitempty"`
-	Apart               bool                   `protobuf:"varint,14,opt,name=apart,proto3" json:"apart,omitempty"` // no longer lives with the player (a Life fact says so); attachment fades each year
+	Apart               bool                   `protobuf:"varint,14,opt,name=apart,proto3" json:"apart,omitempty"`                             // no longer lives with the player (a Life fact says so); attachment fades each year
+	Twin                bool                   `protobuf:"varint,15,opt,name=twin,proto3" json:"twin,omitempty"`                               // born in a pair with a sibling or a child (the family panel says "sinh đôi")
+	Estranged           bool                   `protobuf:"varint,16,opt,name=estranged,proto3" json:"estranged,omitempty"`                     // the player has turned away from this Figure until a reconciliation
+	BestFriend          bool                   `protobuf:"varint,17,opt,name=best_friend,json=bestFriend,proto3" json:"best_friend,omitempty"` // the best friend of childhood or the teens
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -3084,6 +3087,27 @@ func (x *Figure) GetInheritedBusinesses() []*BusinessHolding {
 func (x *Figure) GetApart() bool {
 	if x != nil {
 		return x.Apart
+	}
+	return false
+}
+
+func (x *Figure) GetTwin() bool {
+	if x != nil {
+		return x.Twin
+	}
+	return false
+}
+
+func (x *Figure) GetEstranged() bool {
+	if x != nil {
+		return x.Estranged
+	}
+	return false
+}
+
+func (x *Figure) GetBestFriend() bool {
+	if x != nil {
+		return x.BestFriend
 	}
 	return false
 }
@@ -7287,7 +7311,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x14\n" +
 	"\x05state\x18\x03 \x01(\tR\x05state\x12\x16\n" +
 	"\x06played\x18\x04 \x03(\tR\x06played\x12\x18\n" +
-	"\acurrent\x18\x05 \x01(\tR\acurrent\"\x9d\x03\n" +
+	"\acurrent\x18\x05 \x01(\tR\acurrent\"\xf0\x03\n" +
 	"\x06Figure\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x05R\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +
@@ -7307,7 +7331,11 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x05money\x18\v \x01(\x01R\x05money\x12'\n" +
 	"\x0finherited_money\x18\f \x01(\x01R\x0einheritedMoney\x12P\n" +
 	"\x14inherited_businesses\x18\r \x03(\v2\x1d.cestlavie.v1.BusinessHoldingR\x13inheritedBusinesses\x12\x14\n" +
-	"\x05apart\x18\x0e \x01(\bR\x05apart\"F\n" +
+	"\x05apart\x18\x0e \x01(\bR\x05apart\x12\x12\n" +
+	"\x04twin\x18\x0f \x01(\bR\x04twin\x12\x1c\n" +
+	"\testranged\x18\x10 \x01(\bR\testranged\x12\x1f\n" +
+	"\vbest_friend\x18\x11 \x01(\bR\n" +
+	"bestFriend\"F\n" +
 	"\bLifeFact\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x12\x14\n" +

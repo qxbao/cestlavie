@@ -194,6 +194,8 @@ func (l *Life) hookPartner(h *content.PartnerHook) {
 			l.marryNames(f)
 			l.figDirty = true
 		}
+	case h.Friend:
+		l.friendBecomesPartner()
 	case h.End:
 		i := l.firstAlive(content.RolePartner)
 		if i < 0 {
@@ -234,6 +236,7 @@ func (l *Life) bond() int {
 // fillFamilyNames fills {partner} (the living partner or spouse, else the latest ex) and {child} (the newest child)
 // into an outcome's text, so that a card can tell the name of the person it just brought in.
 func (l *Life) fillFamilyNames(text string) string {
+	text = l.fillKinNames(text)
 	if !strings.Contains(text, "{") {
 		return text
 	}

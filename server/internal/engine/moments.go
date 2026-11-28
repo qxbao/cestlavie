@@ -104,6 +104,8 @@ func (l *Life) applyMoment(m *content.Moment) Entry {
 		l.changeMoney(e.MoneyChange)
 	}
 	l.setFacts(m.Facts)
+	l.hookKin(m.Kin)
+	e.Text = l.fillFamilyNames(e.Text)
 	return e
 }
 

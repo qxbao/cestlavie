@@ -1,0 +1,309 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Friends and kin (ADR 0013, decision 7): a first best friend, closeness that grows with time together and fades
+# with silence, turning away from a parent, a sibling or a friend ("keep a distance" switches closeness off until a
+# reconciliation card, planned some years later, succeeds). {friend}, {mother}, {father}, {sibling} and {estranged}
+# in an outcome text are the names of the closest living Figure of that role. Every card is a draft: only a human approves.
+
+- id: kin_childhood_friend
+  status: draft
+  title: "Người bạn đầu tiên"
+  text: "Có một đứa trẻ cùng tuổi hay đứng nhìn bạn chơi từ đầu ngõ. Hôm nay, đứa trẻ ấy chìa ra một món đồ chơi tự làm."
+  when: "age >= 7 && age <= 11 && alive.friend == 0"
+  scene: [hearth]
+  weight: 14
+  choices:
+    - id: play
+      label: "Rủ chơi cùng"
+      outcomes:
+        - weight: 4
+          text: "Hai đứa chơi đến khi trời tối. Từ hôm đó, {friend} thành người bạn mà bạn muốn kể mọi chuyện."
+          effects: { happiness: 2 }
+          figures: [{ role: friend, attachment: 55, loyalty: 70 }]
+        - weight: 1
+          bad: true
+          text: "Đứa trẻ ngượng ngùng chạy mất. Bạn đứng nhìn theo, hơi tiếc."
+    - id: shy
+      label: "Đứng nhìn từ xa"
+      outcomes:
+        - weight: 1
+          text: "Bạn nép sau cánh cửa cho đến khi đứa trẻ bỏ đi. Lát sau bạn thấy hơi buồn mà không rõ vì sao."
+
+- id: kin_teen_friend
+  status: draft
+  title: "Người bạn tâm giao"
+  text: "Ở lớp, ở xóm hay ở chỗ làm thêm, có một người ngồi gần bạn và hợp ý với bạn lạ thường. Hai người hay nói chuyện đến quên cả giờ."
+  when: "age >= 13 && age <= 18 && !facts.best_friend"
+  scene: [hearth]
+  weight: 12
+  choices:
+    - id: open_up
+      label: "Mở lòng kể chuyện"
+      outcomes:
+        - weight: 4
+          text: "Bạn kể những điều chưa từng nói với ai. {friend} lắng nghe rồi kể lại chuyện của mình, và cả hai thấy mình không còn cô đơn."
+          effects: { happiness: 2, relations: 2 }
+          figures: [{ role: friend, attachment: 55, loyalty: 70 }]
+        - weight: 1
+          bad: true
+          text: "Bạn vừa ngỏ lòng thì có chuyện làm hai người lỡ dịp. Cuộc trò chuyện dang dở, và cả hai đều ngại nhắc lại."
+          effects: { happiness: -1 }
+    - id: keep_light
+      label: "Chỉ làm bạn xã giao"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ chuyện nhẹ nhàng, không kể gì sâu xa. Hai người vẫn chào nhau mỗi ngày, chỉ vậy thôi."
+
+- id: kin_friend_trip
+  status: draft
+  title: "Chuyến đi cùng bạn"
+  text: "Một người bạn lâu năm rủ bạn đi xa vài ngày. Chuyến đi tốn kém và phải xoay xở công việc, nhưng đã lâu hai người chưa có dịp như thế."
+  when: "age >= 14 && kin.close.friend > 0 && kin.estranged.friend == 0"
+  scene: [hearth]
+  weight: 8
+  small: true
+  choices:
+    - id: go
+      label: "Đi cùng"
+      outcomes:
+        - weight: 1
+          text: "Đường xa, xe xóc, nhưng chuyện trò suốt dọc đường làm bạn nhẹ lòng. {friend} và bạn trở về thân thiết hơn trước."
+          effects: { happiness: 2, money: -0.05 }
+          kin: [{ role: friend, bond: 8 }]
+    - id: stay
+      label: "Thôi, bận quá"
+      outcomes:
+        - weight: 1
+          text: "Bạn từ chối khéo. {friend} nói không sao, nhưng lời rủ lần sau chắc sẽ thưa hơn."
+          kin: [{ role: friend, bond: -3 }]
+
+- id: kin_friend_in_need
+  status: draft
+  title: "Bạn cần giúp"
+  text: "Một người bạn đến tìm bạn, nói ấp úng mãi mới ngỏ lời nhờ giúp một việc khó. Rõ ràng người ấy đã nghĩ rất lâu trước khi mở lời."
+  when: "age >= 16 && alive.friend > 0 && kin.estranged.friend == 0"
+  scene: [hearth]
+  weight: 8
+  choices:
+    - id: help
+      label: "Giúp hết sức"
+      outcomes:
+        - weight: 1
+          text: "Bạn bỏ thời gian và một ít tiền để giúp {friend} qua cơn khó. Người bạn không nói cảm ơn nhiều, nhưng nắm tay bạn rất chặt."
+          effects: { relations: 2, money: -0.1 }
+          deeds: [charity]
+          kin: [{ role: friend, bond: 10 }]
+    - id: decline
+      label: "Từ chối nhẹ nhàng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói mình không giúp được và mong người bạn thông cảm. {friend} gật đầu rồi về, không nói gì thêm."
+          effects: { relations: -1 }
+          kin: [{ role: friend, bond: -6 }]
+    - id: distance
+      label: "Giữ khoảng cách"
+      outcomes:
+        - weight: 1
+          text: "Bạn từ chối thẳng và nói rõ bạn không muốn bị kéo vào chuyện này nữa. {friend} im lặng nhìn bạn rồi quay đi."
+          effects: { relations: -2 }
+          kin: [{ role: friend, estrange: true }]
+          plan: { event: kin_reconcile_friend, in_years: 3 }
+
+- id: kin_reconcile_friend
+  status: draft
+  title: "Chuyện cũ với người bạn"
+  text: "Nhiều năm rồi bạn và người bạn cũ không nói chuyện. Hôm nay, tình cờ có người nhắc đến tên người ấy, và bạn nhận ra mình vẫn còn nhớ."
+  when: "kin.estranged.friend > 0"
+  scene: [hearth]
+  weight: 1
+  planned: true
+  choices:
+    - id: reach_out
+      label: "Chủ động liên lạc"
+      outcomes:
+        - weight: 3
+          text: "Bạn viết vài dòng xin lỗi vì chuyện cũ. Câu trả lời đến sau ít ngày, ngắn thôi nhưng đủ để hai người nối lại tình bạn."
+          effects: { happiness: 3, relations: 2 }
+          kin: [{ role: friend, reconcile: true, bond: 10 }]
+          odds:
+            - { when: "kin.close.friend > 0", mult: 1.5, why: "tình bạn ấy từng rất sâu đậm" }
+        - weight: 1
+          bad: true
+          text: "Bạn liên lạc, nhưng người bạn chỉ đáp lại lạnh nhạt. Có những vết nứt cần thêm thời gian."
+          effects: { happiness: -1 }
+          plan: { event: kin_reconcile_friend, in_years: 3 }
+    - id: let_go
+      label: "Để mọi chuyện như cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn gạt chuyện ấy sang một bên. Có những người chỉ còn là một cái tên trong ký ức."
+
+- id: kin_parent_visit
+  status: draft
+  title: "Về thăm nhà"
+  text: "Đã lâu bạn chưa về thăm nhà. Hôm nay có dịp nghỉ vài ngày, nhưng đường xa và còn nhiều việc đang chờ."
+  when: "age >= 18 && age <= 65 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0 && home.parents == 0"
+  scene: [hearth]
+  weight: 8
+  small: true
+  choices:
+    - id: visit
+      label: "Thu xếp về thăm"
+      outcomes:
+        - weight: 1
+          text: "Bạn về nhà, ngồi ăn bữa cơm quen thuộc và nghe chuyện làng xóm. Lúc ra về, người nhà cứ đứng ở cửa nhìn theo rất lâu."
+          effects: { happiness: 2, money: -0.03 }
+          kin: [{ role: parent, bond: 8 }]
+    - id: call
+      label: "Chỉ hỏi thăm qua lời nhắn"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi lời hỏi thăm và hẹn dịp khác. Hồi đáp đến nhanh, ngắn gọn và dịu dàng."
+          kin: [{ role: parent, bond: 2 }]
+    - id: busy
+      label: "Để dịp khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn lại để việc làm lấn át. Khi nhớ ra thì đã qua mất mấy tháng."
+          effects: { happiness: -1 }
+          kin: [{ role: parent, bond: -3 }]
+
+- id: kin_parent_quarrel
+  status: draft
+  title: "Cha mẹ không đồng ý"
+  text: "Cha hoặc mẹ không đồng tình với con đường bạn đang đi và nói thẳng điều đó. Cuộc trò chuyện nhanh chóng thành một cuộc cãi vã."
+  when: "age >= 18 && age <= 55 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0"
+  scene: [hearth]
+  weight: 5
+  choices:
+    - id: listen
+      label: "Lắng nghe và nhượng bộ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nén lời, ngồi nghe hết. Sau cùng cả hai nhượng nhau một bước, dù chẳng ai thật sự hài lòng."
+          effects: { happiness: -1 }
+          kin: [{ role: parent, bond: 4 }]
+    - id: argue
+      label: "Cãi lại đến cùng"
+      outcomes:
+        - weight: 1
+          text: "Hai bên cùng nặng lời. Bạn bỏ ra ngoài và để mặc căn nhà im lặng sau lưng."
+          effects: { happiness: -2, relations: -1 }
+          kin: [{ role: parent, bond: -8 }]
+    - id: distance
+      label: "Giữ khoảng cách"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói rõ mình sẽ tự quyết định, rồi thôi không về nữa. Nhà không nhắn gì, bạn cũng không nhắn lại."
+          effects: { happiness: -2, relations: -2 }
+          kin: [{ role: parent, estrange: true }]
+          plan: { event: kin_reconcile_parent, in_years: 4 }
+
+- id: kin_reconcile_parent
+  status: draft
+  title: "Nối lại với cha mẹ"
+  text: "Đã mấy năm bạn và cha mẹ không nói chuyện. Hôm nay, một người họ hàng nhắn rằng người trong nhà vẫn hay nhắc đến bạn."
+  when: "(alive.mother > 0 || alive.father > 0) && kin.estranged.parent > 0"
+  scene: [hearth]
+  weight: 1
+  planned: true
+  choices:
+    - id: return_home
+      label: "Về nhà một chuyến"
+      outcomes:
+        - weight: 3
+          text: "Cánh cửa mở ra, chẳng ai nhắc lại lời cũ. Bữa cơm hôm ấy ít nói, nhưng ai cũng ăn rất chậm."
+          effects: { happiness: 4, relations: 2 }
+          kin: [{ role: parent, reconcile: true, bond: 12 }]
+          odds:
+            - { when: "kin.close.parent > 0", mult: 1.5, why: "tình cảm gia đình vẫn còn nguyên" }
+        - weight: 1
+          bad: true
+          text: "Bạn về nhưng chưa ai chịu xuống nước trước. Bạn ra về trong im lặng, nặng lòng hơn lúc đến."
+          effects: { happiness: -2 }
+          plan: { event: kin_reconcile_parent, in_years: 3 }
+    - id: not_yet
+      label: "Chưa sẵn sàng"
+      outcomes:
+        - weight: 1
+          text: "Bạn gạt tin nhắn đi. Có những vết thương cần nhiều thời gian hơn bạn tưởng."
+
+- id: kin_sibling_quarrel
+  status: draft
+  title: "Mâu thuẫn anh chị em"
+  text: "Anh chị em của bạn và bạn bất đồng chuyện chia phần việc chăm sóc gia đình. Cuộc nói chuyện trở nên căng thẳng."
+  when: "age >= 20 && alive.sibling > 0 && kin.estranged.sibling == 0"
+  scene: [hearth]
+  weight: 5
+  choices:
+    - id: make_peace
+      label: "Xuống nước hòa giải"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận phần thiệt về mình để chuyện êm đi. {sibling} dịu lại, và cả hai cùng ngượng ngùng."
+          effects: { happiness: -1, relations: 1 }
+          kin: [{ role: sibling, bond: 6 }]
+    - id: stand_firm
+      label: "Giữ ý mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn không nhường. Sau cuộc cãi, hai người vẫn nói chuyện với nhau nhưng giọng đã xa hơn trước."
+          effects: { relations: -1 }
+          kin: [{ role: sibling, bond: -7 }]
+    - id: distance
+      label: "Giữ khoảng cách"
+      outcomes:
+        - weight: 1
+          text: "Bạn thôi không qua lại nữa. Những dịp giỗ chạp, lễ tết sau này, chỗ ngồi của {estranged} bỗng trở nên trống trải."
+          effects: { happiness: -1, relations: -2 }
+          kin: [{ role: sibling, estrange: true }]
+          plan: { event: kin_reconcile_sibling, in_years: 4 }
+
+- id: kin_reconcile_sibling
+  status: draft
+  title: "Nối lại với anh chị em"
+  text: "Sau nhiều năm không qua lại, anh chị em của bạn nhắn đúng một câu hỏi thăm ngắn. Bạn đọc đi đọc lại mà chưa biết trả lời thế nào."
+  when: "kin.estranged.sibling > 0"
+  scene: [hearth]
+  weight: 1
+  planned: true
+  choices:
+    - id: reply
+      label: "Trả lời và hẹn gặp"
+      outcomes:
+        - weight: 3
+          text: "Hai người gặp nhau, cùng ngại ngùng rồi cùng bật cười. Chuyện cũ không ai muốn nhắc nữa."
+          effects: { happiness: 3, relations: 2 }
+          kin: [{ role: sibling, reconcile: true, bond: 10 }]
+        - weight: 1
+          bad: true
+          text: "Cuộc gặp chỉ toàn những câu khách sáo. Hai người chia tay mà lòng đều còn vướng."
+          effects: { happiness: -1 }
+          plan: { event: kin_reconcile_sibling, in_years: 3 }
+    - id: ignore
+      label: "Để đó, chưa trả lời"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất tin nhắn đi. Lần sau chưa chắc đã có người nhắn lại."
+
+- id: kin_old_friend_returns
+  status: draft
+  title: "Người bạn cũ tìm đến"
+  text: "Một người bạn từng rất thân với bạn bỗng ghé thăm sau nhiều năm bặt tin. Hai người đứng nhìn nhau ngượng ngùng ở ngưỡng cửa."
+  when: "age >= 20 && alive.friend > 0 && kin.close.friend == 0 && kin.estranged.friend == 0"
+  scene: [hearth]
+  weight: 6
+  small: true
+  choices:
+    - id: invite
+      label: "Mời vào uống chén trà"
+      outcomes:
+        - weight: 1
+          text: "Chén trà nguội lúc nào chẳng hay, hai người mải nhắc lại những chuyện đã xa. Khi {friend} ra về, hai bên hứa sẽ gặp thường hơn."
+          effects: { happiness: 2, relations: 1 }
+          kin: [{ role: friend, bond: 15 }]
+    - id: brief
+      label: "Chào hỏi vài câu"
+      outcomes:
+        - weight: 1
+          text: "Hai người chào hỏi qua loa rồi mỗi người một ngả. Cả hai đều biết mình đã để tình bạn nguội dần."
+          kin: [{ role: friend, bond: -2 }]

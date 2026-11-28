@@ -555,6 +555,102 @@
           "type": "integer",
           "minimum": 0
         },
+        "kin": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Friends and kin (ADR 0013): closeness drift, best friend, friend to partner, grief, remembrance, twins and newborn names",
+          "properties": {
+            "close_at": { "type": "integer", "minimum": 1, "maximum": 100, "description": "attachment from which a Figure counts as close (kin.close in conditions)" },
+            "floor": { "type": "integer", "minimum": 0, "maximum": 100, "description": "silence does not take attachment below this" },
+            "silence_after": { "type": "integer", "minimum": 0, "description": "years without contact before silence costs attachment" },
+            "roles": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object", "additionalProperties": false,
+                "properties": {
+                  "shared": { "type": "integer", "minimum": 0, "description": "attachment gained a year while sharing the roof" },
+                  "silence": { "type": "integer", "minimum": 0, "description": "attachment lost a year after silence_after years without contact" },
+                  "roof": { "enum": ["", "home", "always", "child"], "description": "when the Figure shares the roof: while the Life is a child at home, while not apart, or while the Figure is a child at home" }
+                }
+              }
+            },
+            "focus": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "object", "additionalProperties": false, "required": ["gain", "roles"],
+                "properties": {
+                  "gain": { "type": "integer", "minimum": 0 },
+                  "roles": { "type": "array", "items": { "type": "string" } }
+                }
+              }
+            },
+            "best_friend": {
+              "type": "object", "additionalProperties": false,
+              "properties": {
+                "min_attachment": { "type": "integer", "minimum": 1, "maximum": 100 },
+                "fact": { "type": "string", "description": "flag fact held while a best friend is alive" },
+                "stages": {
+                  "type": "array",
+                  "items": {
+                    "type": "object", "additionalProperties": false, "required": ["id", "ages", "text"],
+                    "properties": {
+                      "id": { "type": "string" },
+                      "ages": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+                      "text": { "type": "string", "description": "{name} is the friend" }
+                    }
+                  }
+                }
+              }
+            },
+            "friend_partner": {
+              "type": "object", "additionalProperties": false,
+              "properties": {
+                "min_age": { "type": "integer", "minimum": 14 },
+                "age_gap": { "type": "integer", "minimum": 0 },
+                "bonus": { "type": "integer", "minimum": 0, "maximum": 100 }
+              }
+            },
+            "grief": {
+              "type": "object", "additionalProperties": false,
+              "description": "loss = (attachment/attachment_div + years known/years_div) x weight",
+              "properties": {
+                "min_attachment": { "type": "integer", "minimum": 0 },
+                "attachment_div": { "type": "integer", "minimum": 1 },
+                "years_div": { "type": "integer", "minimum": 1 },
+                "weights": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0 } },
+                "best_friend_mult": { "type": "number", "minimum": 0 },
+                "long_life_age": { "type": "integer", "minimum": 0 },
+                "long_life_mult": { "type": "number", "minimum": 0 },
+                "max": { "type": "integer", "minimum": 1 },
+                "relations_share": { "type": "number", "minimum": 0, "maximum": 1 }
+              }
+            },
+            "remembrance": {
+              "type": "object", "additionalProperties": false,
+              "properties": {
+                "min_attachment": { "type": "integer", "minimum": 0 },
+                "years": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 5 } },
+                "lines": {
+                  "type": "array",
+                  "items": {
+                    "type": "object", "additionalProperties": false, "required": ["roles", "years", "text"],
+                    "properties": {
+                      "roles": { "type": "array", "items": { "type": "string" } },
+                      "years": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 5 } },
+                      "territories": { "type": "array", "items": { "type": "string" } },
+                      "text": { "type": "string", "description": "{name} is the dead Figure" }
+                    }
+                  }
+                }
+              }
+            },
+            "twins": { "type": "object", "additionalProperties": false, "properties": { "rate": { "type": "number", "minimum": 0, "maximum": 0.1 } } },
+            "names": {
+              "type": "object", "additionalProperties": false,
+              "properties": { "retries": { "type": "integer", "minimum": 0 }, "near_min_len": { "type": "integer", "minimum": 0 } }
+            }
+          }
+        },
         "texts": {
           "type": "object",
           "additionalProperties": false,
