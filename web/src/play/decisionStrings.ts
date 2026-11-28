@@ -5,5 +5,6 @@ export const decisionStrings = {
   fact: "Số liệu",
   effectsLabel: "Có thể thay đổi",
   dark: "Việc ngầm",
+  autoPick: "Tự động sẽ chọn",
   affordable: "Đủ tiền",
 } as const;

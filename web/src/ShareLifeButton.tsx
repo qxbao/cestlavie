@@ -10,7 +10,7 @@ export function ShareLifeButton({ api, lifeId, lifeNo, displayedYear }: {
   const share = useMutation({ mutationFn: (year: number) => api.createLifeShare({ lifeId, lifeNo, displayedYear: year }) });
   const [copy, setCopy] = useState<"copied" | "copyFailed">();
   const url = share.data ? new URL(`/#/kiem/${share.data.shareId}`, window.location.origin).href : undefined;
-  const buttonClass = "border border-line bg-surface-2/60 px-2 py-1 text-fg hover:bg-surface-2 disabled:opacity-50";
+  const buttonClass = "btn btn-ghost min-h-8 px-3 py-1 text-xs";
   return (
     <div className="min-w-0 space-y-1 text-xs">
       {!url && (
@@ -22,7 +22,7 @@ export function ShareLifeButton({ api, lifeId, lifeNo, displayedYear }: {
         <div className="flex min-w-0 flex-wrap gap-1">
           <input
             aria-label={vi.share.link}
-            className="min-w-0 flex-1 border border-line bg-surface px-2 py-1 text-fg"
+            className="field min-h-8 min-w-0 flex-1 px-2 py-1 text-xs"
             value={url}
             readOnly
             onFocus={(event) => event.currentTarget.select()}

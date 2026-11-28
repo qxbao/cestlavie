@@ -1,5 +1,5 @@
-import { useLayoutEffect, useMemo, useRef } from "react";
-import type { Identity, RealmView, RoleView } from "./gen/cestlavie/v1/life_pb";
+import { Fragment, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
+import type { Identity, RealmView, Residence, RoleView, WorkView } from "./gen/cestlavie/v1/life_pb";
 import { label, vi } from "./i18n";
 import { blit } from "./scene/blit";
 import { composePortrait, type LifePortraitAppearance } from "./scene/composePortrait";
@@ -8,51 +8,98 @@ import type { IndexedFrame } from "./scene/raster";
 import { canChi } from "./play/canChi";
 import { play } from "./play/strings";
 
-function Portrait({ frame, alt }: { frame: IndexedFrame; alt: string }) {
+function Portrait({ frame, alt, stamp }: { frame: IndexedFrame; alt: string; stamp?: ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useLayoutEffect(() => {
     if (canvas.current) blit(canvas.current, frame);
   }, [frame]);
   return (
-    <div className="pixel-frame shrink-0 p-0">
-      <canvas ref={canvas} width={48} height={48} className="pixel-image w-24" role="img" aria-label={alt} />
+    <div className="relative shrink-0">
+      <div className="overflow-hidden rounded-xl bg-surface ring-1 ring-line">
+        {/* 48 px frame at a whole 2x, so the pixels stay square. */}
+        <canvas ref={canvas} width={48} height={48} className="pixel-image w-24" role="img" aria-label={alt} />
+      </div>
+      {stamp}
     </div>
   );
 }
 
-export function LifeIdentity({ identity, portrait, birth }: {
-  identity: Identity; portrait?: LifePortraitAppearance; birth?: { year: number; place: string };
+/** The passport page frame: a coloured strip (son on paper, gold on lacquer), the portrait and name, then a label/value grid. */
+function BookPage({ label: pageLabel, title, strip, portrait, name, sub, rows, watermark }: {
+  label: string; title: string; strip?: string; portrait: ReactNode; name: string; sub?: string; rows: [string, ReactNode][];
+  watermark?: ReactNode;
 }) {
-  const { age, costume, era, work } = portrait ?? {};
-  const { occupation, outfit, retired } = work ?? {};
+  return (
+    <section aria-label={pageLabel} className="panel relative overflow-hidden">
+      <div className="flex items-baseline justify-between gap-3 bg-accent px-4 py-1.5 text-accent-fg">
+        <span className="font-display text-[0.9375rem] font-bold tracking-wide">{title}</span>
+        {strip && <span className="min-w-0 truncate text-right text-sm font-semibold">{strip}</span>}
+      </div>
+      {watermark}
+      <div className="relative space-y-3 p-4">
+        <div className="flex items-start gap-3">
+          {portrait}
+          <div className="min-w-0 flex-1 pt-1">
+            <p className="font-display text-xl font-bold leading-tight [text-wrap:balance] line-clamp-2 break-words">{name}</p>
+            {sub && <p className="mt-1 text-xs text-fg-2">{sub}</p>}
+          </div>
+        </div>
+        <dl className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1">
+          {rows.map(([name, value]) => (
+            <Fragment key={name}>
+              <dt className="pt-0.5 text-xs text-fg-2">{name}</dt>
+              <dd className="min-w-0 text-sm font-semibold leading-snug">{value}</dd>
+            </Fragment>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+/** Income fifth as five dots, 1 = poorest. */
+function IncomeDots({ fifth }: { fifth: number }) {
+  return (
+    <span role="img" aria-label={play.identity.income(fifth)} className="tracking-[0.2em] text-accent">
+      {"●".repeat(fifth)}<span className="text-fg-2/50">{"●".repeat(5 - fifth)}</span>
+    </span>
+  );
+}
+
+export function LifeIdentity({ identity, portrait, birth, residence, work, faith, incomeFifth }: {
+  identity: Identity; portrait?: LifePortraitAppearance; birth?: { year: number; place: string };
+  residence?: Residence; work?: WorkView; faith?: string; incomeFifth?: number;
+}) {
+  const { age, costume, era, work: look } = portrait ?? {};
+  const { occupation, outfit, retired } = look ?? {};
   const image = useMemo(() => age === undefined ? undefined : composePortrait({
     kind: "life", sex: identity.sex, age, costume, era,
     work: occupation && outfit ? { occupation, outfit, retired: !!retired } : undefined,
   }), [age, identity.sex, costume, era, occupation, outfit, retired]);
   const seal = birth ? canChi(birth.year) : "";
+  const f = play.identity.fields;
+  const education = (work?.credentials ?? []).filter((c) => c.recognised).map((c) => c.name).join(", ");
+  const job = work?.occupationName || (work?.retired ? vi.work.retired : "");
+  const rows: [string, ReactNode][] = ([
+    [f.sex, label(vi.identity.sexes, identity.sex)],
+    birth ? [f.born, play.identity.bornAt(birth.place, birth.year)] : undefined,
+    residence ? [f.residence, `${residence.territoryName} · ${residence.kind === "urban" ? vi.residence.urban : vi.residence.rural}`] : undefined,
+    faith ? [f.faith, label(vi.faiths, faith)] : undefined,
+    incomeFifth && incomeFifth >= 1 && incomeFifth <= 5 ? [f.income, <IncomeDots fifth={incomeFifth} />] : undefined,
+    education ? [f.education, education] : undefined,
+    job ? [f.occupation, job] : undefined,
+    [f.temperament, label(vi.identity.temperaments, identity.temperament)],
+    [f.gifts, identity.gifts.map((gift) => label(vi.skills, gift)).join(", ") || vi.identity.noGifts],
+  ] as ([string, ReactNode] | undefined)[]).filter((row): row is [string, ReactNode] => !!row);
+  // The Can Chi seal sits in the page like red ink pressed into the paper: large, faint, behind the text.
+  const stamp = seal && (
+    <span className="id-seal-mark" role="img" aria-label={play.identity.seal(seal)}>{seal}</span>
+  );
   return (
-    <section aria-label={play.identity.page} className="play-panel flex items-start gap-3">
-      {image && age !== undefined && <Portrait frame={image} alt={vi.identity.lifePortrait(age)} />}
-      <div className="min-w-0 flex-1 space-y-1">
-        <p className="font-display text-2xl font-bold leading-tight">{identity.name}</p>
-        {birth && <p className="text-xs text-fg-2">{play.identity.born(birth.year, birth.place)}</p>}
-        <dl className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          <div>
-            <dt className="text-xs text-fg-2">{vi.identity.sex}</dt>
-            <dd>{label(vi.identity.sexes, identity.sex)}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-fg-2">{vi.identity.temperament}</dt>
-            <dd>{label(vi.identity.temperaments, identity.temperament)}</dd>
-          </div>
-          <div>
-            <dt className="text-xs text-fg-2">{vi.identity.gifts}</dt>
-            <dd>{identity.gifts.map((gift) => label(vi.skills, gift)).join(", ") || vi.identity.noGifts}</dd>
-          </div>
-        </dl>
-      </div>
-      {seal && <span className="seal" role="img" aria-label={play.identity.seal(seal)}>{seal}</span>}
-    </section>
+    <BookPage label={play.identity.page} title={play.identity.book} name={identity.name} rows={rows}
+      strip={birth ? `${play.identity.bornYear(birth.year)} · ${seal}` : undefined}
+      watermark={stamp}
+      portrait={image && age !== undefined ? <Portrait frame={image} alt={vi.identity.lifePortrait(age)} /> : null} />
   );
 }
 
@@ -75,13 +122,14 @@ export function SoulIdentity({ name, soul, fallbackRole, realm, ghostly }: {
     : roleId ? vi.identity.soulPortrait : vi.identity.wanderingPortrait;
   const cosmologies: Readonly<Record<string, string>> = vi.identity.cosmologies;
   const cosmology = realm?.cosmology && Object.hasOwn(cosmologies, realm.cosmology) ? cosmologies[realm.cosmology] : "";
+  const f = play.identity.fields;
+  const rows: [string, ReactNode][] = ([
+    realm?.name ? [f.realm, realm.name] : undefined,
+    [f.role, roleName || play.identity.wandering],
+    rankName ? [f.rank, rankName] : undefined,
+  ] as ([string, ReactNode] | undefined)[]).filter((row): row is [string, ReactNode] => !!row);
   return (
-    <section aria-label={play.identity.soulPage} className="play-panel flex items-center gap-3">
-      <Portrait frame={image} alt={alt} />
-      <div className="min-w-0 space-y-1">
-        <p className="font-display text-2xl font-bold leading-tight">{name}</p>
-        {realm?.name && <p className="text-xs text-fg-2">{[cosmology, realm.name].filter(Boolean).join(" · ")}</p>}
-      </div>
-    </section>
+    <BookPage label={play.identity.soulPage} title={play.identity.soulBook} sub={[cosmology, realm?.name].filter(Boolean).join(" · ")} name={name} rows={rows}
+      portrait={<Portrait frame={image} alt={alt} />} />
   );
 }

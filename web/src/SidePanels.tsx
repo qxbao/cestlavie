@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { vi } from "./i18n";
+import { play } from "./play/strings";
 import type { TerritoryFacts } from "./gen/cestlavie/v1/life_pb";
 
 /** The world panels (life map, survival curve, facts) in one stack; they sit in the "Thế giới" tab or the right column. */
@@ -15,20 +16,20 @@ export function LifeMap({ birthYear, lifeExpectancy, happiness }: {
   const expectedAge = Math.round(lifeExpectancy);
   const expectedLabel = vi.sidePanels.birthLifeExpectancy(expectedAge);
   const marker = "outline-2 outline-offset-1 outline-fg";
-  const columns = 12;
+  const columns = 10;
   return (
-    <section aria-label={vi.sidePanels.lifeMap} className="play-panel space-y-2">
-      <h2 className="font-medium">{vi.sidePanels.lifeMap}</h2>
-      <ol role="list" className="grid w-fit auto-rows-3 grid-cols-[repeat(12,0.75rem)] gap-1">
+    <section aria-label={vi.sidePanels.lifeMap} className="panel space-y-3 p-4">
+      <h2 className="panel-title">{vi.sidePanels.lifeMap}</h2>
+      <ol role="list" className="grid grid-cols-10 gap-1">
           {happiness.map((value, age) => {
             const label = `${birthYear + age} · ${vi.stats.happiness} ${value}`;
             return (
-              <li key={age} aria-label={label} title={label} className={`size-3 rounded-xs ${age === expectedAge ? marker : ""}`}
+              <li key={age} aria-label={label} title={label} className={`aspect-square rounded-[3px] transition-colors duration-500 ${age === expectedAge ? marker : ""}`}
                 style={{ backgroundColor: `hsl(${value * 1.2} 65% 43%)` }} />
             );
           })}
         {expectedAge >= happiness.length && (
-          <li aria-hidden="true" title={expectedLabel} className={`size-3 rounded-xs ${marker}`}
+          <li aria-hidden="true" title={expectedLabel} className={`aspect-square rounded-[3px] ${marker}`}
             style={{ gridColumn: expectedAge % columns + 1, gridRow: Math.floor(expectedAge / columns) + 1 }} />
         )}
       </ol>
@@ -46,8 +47,8 @@ export function SurvivalCurve({ survival, age }: { survival: number[]; age: numb
   const x = (year: number) => 31 + 205 * year / Math.max(lastAge, 1);
   const y = (value: number) => 10 + 100 * (1 - value);
   return (
-    <section aria-label={vi.sidePanels.cohort} className="play-panel space-y-2">
-      <h2 className="font-medium">{vi.sidePanels.cohort}</h2>
+    <section aria-label={vi.sidePanels.cohort} className="panel space-y-3 p-4">
+      <h2 className="panel-title">{vi.sidePanels.cohort}</h2>
       <svg viewBox="0 0 248 130" className="w-full" role="img" aria-label={vi.sidePanels.cohort}>
         {milestones.map((percent) => (
           <g key={percent} className="text-fg-2">
@@ -85,17 +86,26 @@ export function FactsPanel({ facts, territoryName }: { facts: TerritoryFacts; te
     [labels.polity, facts.polity?.name, facts.polity?.sourceId],
   ];
   return (
-    <section aria-label={labels.facts} className="play-panel space-y-2">
-      <h2 className="font-medium">{labels.facts}</h2>
-      <p className="text-sm text-fg-2">{territoryName} · {facts.year}</p>
-      <dl className="space-y-2 text-sm">
-        {rows.map(([label, value, source]) => value && (
-          <div className="border-t border-line pt-1" key={label}>
-            <dt className="text-fg-2">{label}</dt>
-            <dd>{value} {source && <span className="text-xs text-fg-2">(<span>{source}</span>)</span>}</dd>
-          </div>
-        ))}
+    <section aria-label={labels.facts} className="panel p-4">
+    <details className="fold">
+      <summary>
+        <span>
+          <span className="panel-title block">{labels.facts}</span>
+          <span className="block text-sm text-fg-2">{territoryName} · {facts.year}</span>
+        </span>
+      </summary>
+      <dl className="mt-3 space-y-2 text-sm">
+        {rows.map(([label, value, source]) => {
+          const sourceName = source ? play.sources[source] : undefined;
+          return value && (
+            <div className="border-t border-line pt-2" key={label}>
+              <dt className="text-fg-2">{label}</dt>
+              <dd>{value} {sourceName && <span className="text-xs text-fg-2">(<span>{sourceName}</span>)</span>}</dd>
+            </div>
+          );
+        })}
       </dl>
+    </details>
     </section>
   );
 }

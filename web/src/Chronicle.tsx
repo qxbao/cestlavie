@@ -7,6 +7,7 @@ import type { ChronicleLife, ChronicleSoul, Legacy } from "./gen/cestlavie/v1/li
 import { LifeIdentity } from "./Identity";
 import { label, vi } from "./i18n";
 import { ShareLifeButton } from "./ShareLifeButton";
+import { ShellMenu } from "./ShellMenu";
 
 function LegacyBars({ legacy }: { legacy: Legacy }) {
   const axes: [keyof typeof vi.legacy, number][] = [
@@ -22,8 +23,8 @@ function LegacyBars({ legacy }: { legacy: Legacy }) {
       {axes.map(([key, v]) => (
         <div key={key} className="flex items-center gap-2 text-xs">
           <dt className="w-24 shrink-0 text-fg-2">{vi.legacy[key]}</dt>
-          <dd className="h-2 flex-1 bg-surface-2 outline outline-1 outline-line" title={`${v}`}>
-            <div className="h-full bg-hoe" style={{ width: `${v}%` }} />
+          <dd className="h-2 flex-1 overflow-hidden rounded-full bg-surface-2" title={`${v}`}>
+            <div className="h-full rounded-full bg-hoe" style={{ width: `${v}%` }} />
           </dd>
         </div>
       ))}
@@ -43,10 +44,10 @@ export function ChronicleLifeCard({ life, action }: { life: ChronicleLife; actio
   const endingName = label(vi.chronicle.endings, life.ending);
   const worldLine = life.scenarios.length > 0
     ? <span className="inline-flex flex-wrap gap-1">{life.scenarios.map((s) => (
-      <span key={s} className="border border-line px-1.5 text-xs">{s}</span>))}</span>
+      <span key={s} className="rounded-full bg-surface-2 px-2 text-xs">{s}</span>))}</span>
     : vi.chronicle.noScenarios;
   return (
-    <li className="paper-sheet relative min-w-0 border border-line p-4 text-fg shadow-lg">
+    <li className="paper-sheet relative min-w-0 rounded-2xl p-5 text-fg shadow-lg">
       {life.ending && (
         <span className="ledger-stamp absolute right-3 top-3 px-2 py-0.5 text-xl text-son" aria-hidden="true">{endingName}</span>
       )}
@@ -83,8 +84,8 @@ function SoulBook({ no, soul, open, onOpen }: { no: number; soul: ChronicleSoul;
         aria-label={strings.shelf.open(no)}
         title={`${vi.cycle.soul} ${no} · ${label(vi.cycle.status, soul.status)}`}
         onClick={onOpen}
-        className={`soul-book flex w-11 items-center justify-between gap-2 border-x-4 px-1 py-3 font-display text-lg ${abided
-          ? "border-gold/60 bg-gold text-lacquer" : "border-lacquer-rule bg-cham text-eggshell"}`}
+        className={`soul-book flex w-11 items-center justify-between gap-2 rounded-t-lg px-1 py-3 font-display text-lg ${abided
+          ? "bg-gold text-lacquer" : "bg-cham text-eggshell"}`}
         style={{ height: `${height}rem` }}
       >
         <span aria-hidden="true">{strings.shelf.soulNo(no)}</span>
@@ -134,9 +135,12 @@ export function Chronicle({ api, onBack, features }: { api: Api; onBack: () => v
       <div className="mx-auto w-full max-w-5xl space-y-6 p-4 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="font-display text-3xl text-gold md:text-4xl">{vi.chronicle.title}</h1>
-          <button className="border border-line px-3 py-1 text-fg-2 hover:text-fg" onClick={onBack}>
-            {vi.chronicle.back}
-          </button>
+          <div className="flex items-center gap-2">
+            <button className="btn btn-ghost" onClick={onBack}>
+              {vi.chronicle.back}
+            </button>
+            <ShellMenu api={features} />
+          </div>
         </div>
         {isPending && <p className="text-fg-2">…</p>}
         {error && <p role="alert" className="text-page-error">{playerError(error, vi.chronicle.loadFailed)}</p>}

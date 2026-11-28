@@ -35,27 +35,27 @@ export function SpendDialog({ children, unit, options, outcome, busy, error, onS
       ref={ref}
       aria-labelledby={titleId}
       aria-modal="true"
-      className="spend-dialog m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-xl overflow-y-auto p-4 wrap-anywhere"
+      className="spend-dialog modal-card panel m-auto wrap-anywhere"
       onCancel={(event) => {
         event.preventDefault();
         onClose();
       }}
     >
       <header className="mb-4 flex items-center justify-between gap-3">
-        <h2 id={titleId} className="font-display text-2xl font-bold text-accent">{vi.money.spend}</h2>
-        <button type="button" autoFocus onClick={onClose} className="border-2 border-line px-3 py-1">
+        <h2 id={titleId} className="decision-title text-accent">{vi.money.spend}</h2>
+        <button type="button" autoFocus onClick={onClose} className="btn btn-ghost">
           {vi.money.close}
         </button>
       </header>
       <ContextHint topic="spend" />
       {error && <p role="alert" className="mb-3 text-sm text-son">{vi.money.spendError}</p>}
       {outcome.length > 0 && (
-        <div role="status" className="mb-3 space-y-1 border-l-4 border-la bg-surface-2 p-2 text-sm">
+        <div role="status" className="mb-3 space-y-1 rounded-xl bg-la/15 p-3 text-sm">
           {outcome.map((entry, i) => <p key={i}>{entry.text}</p>)}
         </div>
       )}
       {children ?? (options.length ? (
-        <ul className="space-y-3 p-1">
+        <ul className="space-y-2">
           {options.map((option) => {
             const kind = vi.money.actions[option.kind as keyof typeof vi.money.actions];
             const riskId = "risk" in option ? option.risk : undefined;
@@ -75,7 +75,7 @@ export function SpendDialog({ children, unit, options, outcome, busy, error, onS
                   className="spend-option flex w-full min-w-0 flex-wrap justify-between gap-x-4 gap-y-1"
                 >
                   <span className="min-w-0 font-medium">{option.title}</span>
-                  {price && <span className="min-w-0 font-pixel text-xl tabular-nums text-accent">{price}</span>}
+                  {price && <span className="min-w-0 font-pixel text-2xl tabular-nums text-accent">{price}</span>}
                   {hint && <span className="w-full text-sm text-fg-2">{hint}</span>}
                   <span className="flex w-full flex-wrap items-center gap-x-3 text-xs text-fg-2">
                     {kind && <span>{kind}</span>}

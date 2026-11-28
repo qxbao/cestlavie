@@ -41,8 +41,8 @@ function StatRow({ id, name, value, percent, centered, hatched, tone }: {
     setFlash((f) => ({ delta: value - shown, n: (f?.n ?? 0) + 1 }));
   }
   return (
-    <div className={`relative grid grid-cols-[minmax(5.5rem,38%)_minmax(0,1fr)] items-center gap-2 ${tone}`} data-stat={id}>
-      <dt className="text-sm text-fg-2">{name}</dt>
+    <div className={`relative grid grid min-h-7 grid-cols-[5.5rem_minmax(0,1fr)] items-center gap-2 ${tone}`} data-stat={id}>
+      <dt className="text-[0.8125rem] text-fg-2">{name}</dt>
       <dd className="flex items-center gap-2" title={`${value}`}>
         <ValueBar percent={percent} centered={centered} hatched={hatched} />
         <span className="stat-value w-[3.5ch] text-right text-fg">{value}</span>
@@ -57,12 +57,15 @@ function StatRow({ id, name, value, percent, centered, hatched, tone }: {
 /** The Cosmology stats of the Afterlife (and the shared past-life memory), with their display names. */
 export function RealmStatBars({ life, values }: { life: LifeView; values?: Record<string, number> }) {
   return (
-    <dl className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-1" aria-label={life.realm?.name || play.stats.realmLabel}>
-      {(life.realm?.stats ?? []).map((st) => {
-        const v = values?.[st.id] ?? st.value;
-        return <StatRow key={st.id} id={st.id} name={st.name} value={v} percent={v} tone="stat-realm" />;
-      })}
-    </dl>
+    <section className="panel p-4">
+      <h2 className="panel-title mb-2">{life.realm?.name || play.stats.realmLabel}</h2>
+      <dl className="grid gap-y-1" aria-label={life.realm?.name || play.stats.realmLabel}>
+        {(life.realm?.stats ?? []).map((st) => {
+          const v = values?.[st.id] ?? st.value;
+          return <StatRow key={st.id} id={st.id} name={st.name} value={v} percent={v} tone="stat-realm" />;
+        })}
+      </dl>
+    </section>
   );
 }
 
@@ -70,23 +73,26 @@ export function StatBars({ stats }: { stats?: Stats }) {
   if (!stats) return null;
   const keys = [...CORE, ...EXTRA.filter((key) => (stats[key] ?? 0) !== 0)];
   return (
-    <dl className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-1" aria-label={play.stats.label}>
-      {keys.map((key) => {
-        const value = stats[key] ?? 0;
-        return (
-          <StatRow key={key} id={key} name={vi.stats[key]} value={value} percent={fill(key, value)}
-            centered={key === "renown"} hatched={key === "heat"} tone={`stat-${key}`} />
-        );
-      })}
-    </dl>
+    <section className="panel p-4">
+      <h2 className="panel-title mb-2">{play.stats.label}</h2>
+      <dl className="grid gap-y-1" aria-label={play.stats.label}>
+        {keys.map((key) => {
+          const value = stats[key] ?? 0;
+          return (
+            <StatRow key={key} id={key} name={vi.stats[key]} value={value} percent={fill(key, value)}
+              centered={key === "renown"} hatched={key === "heat"} tone={`stat-${key}`} />
+          );
+        })}
+      </dl>
+    </section>
   );
 }
 
 export function SkillBars({ skills }: { skills: Record<string, number> }) {
   return (
-    <section aria-label={vi.skillsTitle} className="play-panel">
-      <h2>{vi.skillsTitle}</h2>
-      <dl className="space-y-1.5">
+    <section aria-label={vi.skillsTitle} className="sub-block">
+      <h3 className="mb-2 font-semibold">{vi.skillsTitle}</h3>
+      <dl className="space-y-1">
         {Object.entries(vi.skills).map(([id, name]) => (
           <StatRow key={id} id={id} name={name} value={skills[id] ?? 0} percent={skills[id] ?? 0} tone="stat-skill" />
         ))}
@@ -105,9 +111,9 @@ export function LegacyPanel({ legacy }: { legacy: Legacy }) {
     ["historicalMark", legacy.historicalMark],
   ];
   return (
-    <section aria-label={vi.legacyTitle} className="play-panel text-left">
-      <h2>{vi.legacyTitle}</h2>
-      <dl className="mt-2 space-y-1.5">
+    <section aria-label={vi.legacyTitle} className="panel p-4 text-left">
+      <h2 className="panel-title">{vi.legacyTitle}</h2>
+      <dl className="mt-2 space-y-1">
         {axes.map(([key, v]) => (
           <StatRow key={key} id={key} name={vi.legacy[key]} value={v} percent={v} tone="stat-legacy" />
         ))}

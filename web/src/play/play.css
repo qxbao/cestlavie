@@ -1,102 +1,74 @@
 /* Play screen (docs/ui-design.md §5–8). Plain CSS on the skin tokens set by styles.css:
    --skin-surface, --skin-surface-2, --skin-line, --skin-fg, --skin-fg-2, --skin-accent, --skin-accent-fg, --skin-glow. */
 
-/* Pixel frame: a 2 px stepped border (notched corners), glowing in the Realm light in the Afterlife. */
-.pixel-frame {
-  --frame: var(--skin-fg);
-  margin: 2px;
-  background: var(--skin-surface-2);
-  box-shadow:
-    0 -2px 0 0 var(--frame), 0 2px 0 0 var(--frame), -2px 0 0 0 var(--frame), 2px 0 0 0 var(--frame),
-    0 6px 0 -2px color-mix(in srgb, var(--frame) 25%, transparent);
+/* Details (collapsed blocks): a quiet disclosure row, no marker glyph from the browser. */
+.fold > summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold > summary::after {
+  content: ""; width: 0.5rem; height: 0.5rem; margin-right: 0.25rem; flex: none;
+  border-right: 2px solid var(--skin-fg-2); border-bottom: 2px solid var(--skin-fg-2);
+  transform: rotate(45deg); transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.game-shell[data-skin="afterlife"] .pixel-frame {
-  --frame: var(--skin-glow, var(--color-gold));
-  box-shadow:
-    0 -2px 0 0 var(--frame), 0 2px 0 0 var(--frame), -2px 0 0 0 var(--frame), 2px 0 0 0 var(--frame),
-    0 0 28px -2px color-mix(in srgb, var(--frame) 55%, transparent);
-}
-
-/* Pixel pressed-shadow buttons: 2 px offset, no blur; pressing collapses the shadow. */
-.pixel-btn {
-  --shadow: var(--skin-fg);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  min-height: 2.25rem;
-  padding: 0 0.75rem;
-  border: 2px solid var(--skin-fg);
-  background: var(--skin-surface);
-  color: var(--skin-fg);
-  font-family: var(--font-pixel);
-  font-size: 1.25rem;
-  line-height: 1;
-  box-shadow: 2px 2px 0 0 var(--shadow);
-  cursor: pointer;
-  transition: transform 60ms steps(2), box-shadow 60ms steps(2);
-}
-.pixel-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--skin-fg) 8%, var(--skin-surface)); }
-.pixel-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--shadow); }
-.pixel-btn:disabled { opacity: 0.45; cursor: not-allowed; }
-.pixel-btn[aria-pressed="true"], .pixel-btn[data-primary] {
-  background: var(--skin-accent);
-  border-color: var(--skin-accent);
-  color: var(--skin-accent-fg);
-  --shadow: color-mix(in srgb, var(--skin-accent) 55%, black);
-}
-.pixel-btn[data-text] { font-family: var(--font-sans); font-size: 0.875rem; font-weight: 500; }
-.pixel-btn-group { display: inline-flex; gap: 0.25rem; }
-
-/* Panels: surface-2 blocks with a 1 px line and a small radius. */
-.play-panel {
-  min-width: 0;
-  border: 1px solid var(--skin-line);
-  border-radius: 6px;
-  background: var(--skin-surface-2);
-  padding: 0.75rem;
-  overflow-wrap: anywhere;
-}
-.play-panel > h2, .play-heading { font-weight: 600; margin-bottom: 0.25rem; }
-.money-panel { border-color: color-mix(in srgb, var(--color-hoe) 55%, var(--skin-line)); }
-.game-shell[data-skin="afterlife"] .money-panel { border-color: color-mix(in srgb, var(--color-gold) 55%, var(--skin-line)); }
+.fold[open] > summary::after { transform: rotate(-135deg); }
+.sub-block { border-top: 1px solid var(--skin-line); padding-top: 0.75rem; margin-top: 0.75rem; }
 
 /* HUD */
 .hud {
-  background: color-mix(in srgb, var(--skin-surface) 92%, transparent);
-  backdrop-filter: blur(6px);
+  background: color-mix(in srgb, var(--skin-surface) 90%, transparent);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--skin-line);
 }
 .age-number { font-family: var(--font-pixel); line-height: 0.8; font-variant-numeric: tabular-nums; display: inline-block; }
-.age-roll { animation: age-roll 380ms cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+.age-roll { animation: age-roll 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes age-roll {
-  0% { transform: translateY(55%); opacity: 0; }
+  0% { transform: translateY(40%); opacity: 0; }
   100% { transform: translateY(0); opacity: 1; }
 }
-.progress-track { height: 4px; background: var(--skin-line); }
-.progress-fill { height: 100%; background: var(--skin-accent); transition: width 600ms steps(12); }
+.hud-btn { min-height: 2.25rem; padding: 0.375rem 0.875rem; font-size: 0.875rem; }
+.hud-icon { min-height: 2.25rem; min-width: 2.25rem; padding: 0.375rem; }
+.progress-track { height: 2px; background: var(--skin-line); }
+.progress-fill { height: 100%; background: color-mix(in srgb, var(--skin-fg-2) 70%, transparent); transition: width 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+/* The year clock: fills from 0 to 100% over one year's real duration, restarted by its key at every new year. */
+.year-track { height: 3px; background: color-mix(in srgb, var(--skin-line) 60%, transparent); overflow: hidden; }
+.year-fill { height: 100%; width: 100%; background: var(--skin-accent); transform-origin: left center; transform: scaleX(0);
+  animation: year-run var(--year-ms, 1000ms) linear forwards; }
+@keyframes year-run { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .year-fill { animation-timing-function: steps(4, end); } }
+
+/* Money: a flat list. */
+.money-figure { font-family: var(--font-display); font-weight: 700; font-size: 1.4375rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.money-bar { display: flex; height: 0.5rem; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--skin-fg) 10%, transparent); }
+.money-bar > span { display: block; height: 100%; }
 
 /* Stats */
-.stat-track { position: relative; height: 0.625rem; background: color-mix(in srgb, var(--skin-fg) 14%, transparent); }
-.stat-fill { position: absolute; top: 0; bottom: 0; transition: left 500ms ease-out, width 500ms ease-out; }
-.stat-centre { position: absolute; top: -2px; bottom: -2px; left: 50%; width: 2px; margin-left: -1px; background: var(--skin-fg); opacity: 0.7; }
+.stat-track { position: relative; height: 0.5rem; border-radius: 999px; overflow: hidden; background: color-mix(in srgb, var(--skin-fg) 12%, transparent); }
+.stat-fill { position: absolute; top: 0; bottom: 0; border-radius: 999px; transition: left 700ms cubic-bezier(0.2, 0.8, 0.2, 1), width 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.stat-centre { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--skin-fg); opacity: 0.6; }
 .stat-hatched { background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgb(0 0 0 / 0.28) 3px 5px); }
-.stat-value { font-family: var(--font-pixel); font-size: 1.375rem; line-height: 1; font-variant-numeric: tabular-nums; }
-.stat-flash { position: absolute; right: 0; top: -0.25rem; font-family: var(--font-pixel); font-size: 1.25rem; pointer-events: none; animation: stat-flash 1.6s ease-out forwards; }
+.stat-value { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat-flash { position: absolute; right: 0; top: -0.25rem; font-family: var(--font-display); font-weight: 700; font-size: 1rem; pointer-events: none; animation: stat-flash 1.6s ease-out forwards; }
 @keyframes stat-flash {
   0% { opacity: 0; transform: translateY(4px); }
   15% { opacity: 1; }
   100% { opacity: 0; transform: translateY(-14px); }
 }
 
-/* Sổ đời: ruled paper with a red margin column. */
-.ledger { background: var(--skin-surface-2); border: 1px solid var(--skin-line); border-radius: 6px; }
-.ledger-line { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); border-bottom: 1px solid color-mix(in srgb, var(--skin-line) 70%, transparent); }
-.ledger-margin { border-right: 2px solid color-mix(in srgb, var(--skin-accent) 55%, transparent); padding: 0.375rem 0.5rem 0.375rem 0; text-align: right; line-height: 1.1; }
-.ink-in { animation: ink-in 300ms ease-out both; }
+/* Focus pills */
+.pill { border-radius: 999px; padding: 0.25rem 0.75rem; font-size: 0.8125rem; font-weight: 500; line-height: 1.3; cursor: pointer;
+  background: color-mix(in srgb, var(--skin-fg) 7%, transparent); color: var(--skin-fg);
+  transition: background-color 160ms ease, color 160ms ease, transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.pill:hover:not(:disabled) { background: color-mix(in srgb, var(--skin-fg) 14%, transparent); }
+.pill:active:not(:disabled) { transform: scale(0.96); }
+.pill[aria-pressed="true"] { background: var(--skin-accent); color: var(--skin-accent-fg); }
+.pill:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* Sổ đời: a calm ruled page; the margin keeps year and age. */
+.ledger-line { display: grid; grid-template-columns: 3.75rem minmax(0, 1fr); border-top: 1px solid color-mix(in srgb, var(--skin-line) 60%, transparent); }
+.ledger-margin { padding: 0.5rem 0.75rem 0 0; text-align: right; line-height: 1.15; }
+.ink-in { animation: ink-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
 @keyframes ink-in {
-  0% { opacity: 0.1; filter: blur(3px); }
-  100% { opacity: 1; filter: blur(0); }
+  0% { opacity: 0; transform: translateY(6px); filter: blur(2px); }
+  100% { opacity: 1; transform: translateY(0); filter: blur(0); }
 }
 
 /* Skin shift: a wash of the new skin's light across the page. */
@@ -108,28 +80,27 @@
   100% { opacity: 0; }
 }
 
-/* Scene stage: the narrator's line under the frame. */
-.stage-caption { font-family: var(--font-display); font-style: italic; font-size: 1.0625rem; line-height: 1.5; }
+/* Scene stage: the banner, then a caption block (place, household) and the narrator's line beneath it. */
+.stage { position: relative; overflow: hidden; border-radius: 14px; }
+.stage-caption { font-family: var(--font-display); font-style: italic; font-size: 1rem; line-height: 1.5; padding: 0.25rem 1rem 0.75rem; animation: caption-in 520ms cubic-bezier(0.2, 0.8, 0.2, 1) both; background: var(--skin-surface-2); color: var(--skin-fg); }
+@keyframes caption-in { from { opacity: 0; transform: translateY(8px); } }
 
 /* Tab bar */
-.tab-bar { padding-bottom: env(safe-area-inset-bottom); background: var(--skin-surface); border-top: 2px solid var(--skin-fg); }
-.tab-btn { position: relative; min-height: 3rem; font-size: 0.8125rem; font-weight: 500; color: var(--skin-fg-2); }
+.tab-bar { padding-bottom: env(safe-area-inset-bottom); background: var(--skin-surface); border-top: 1px solid var(--skin-line); }
+.tab-btn { position: relative; min-height: 3rem; font-size: 0.8125rem; font-weight: 500; color: var(--skin-fg-2); transition: color 160ms ease; }
 .tab-btn[aria-selected="true"] { color: var(--skin-accent); font-weight: 600; }
-.tab-btn[aria-selected="true"]::before { content: ""; position: absolute; left: 25%; right: 25%; top: -2px; height: 4px; background: var(--skin-accent); }
+.tab-btn[aria-selected="true"]::before { content: ""; position: absolute; left: 30%; right: 30%; top: 0; height: 3px; border-radius: 0 0 3px 3px; background: var(--skin-accent); }
 
 /* Identity seal: a round son-red seal printed with the Can Chi birth year. */
-.seal {
+.id-seal {
+  flex: none;
   display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 9999px;
   border: 2px solid var(--color-son); color: var(--color-son); background: transparent;
   font-family: var(--font-display); font-weight: 700; font-size: 0.8125rem; line-height: 1; text-align: center;
   transform: rotate(-8deg); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-son) 25%, transparent);
 }
-.game-shell[data-skin="afterlife"] .seal, :root[data-theme="dark"] .seal { border-color: var(--color-son-dark); color: var(--color-son-dark); }
+.game-shell[data-skin="afterlife"] .id-seal, :root[data-theme="dark"] .id-seal { border-color: var(--color-son-dark); color: var(--color-son-dark); }
 
-.chip { border: 2px solid var(--skin-line); background: var(--skin-surface); text-align: left; cursor: pointer; padding: 0.375rem 0.625rem; border-radius: 4px; transition: border-color 100ms; }
-.chip:hover:not(:disabled) { border-color: var(--skin-fg); }
-.chip[aria-pressed="true"] { border-color: var(--skin-accent); background: color-mix(in srgb, var(--skin-accent) 14%, var(--skin-surface)); }
-.chip:disabled { opacity: 0.55; cursor: not-allowed; }
 
 .game-shell .play-root :focus-visible, .game-shell .death-root :focus-visible { outline: 2px solid var(--skin-accent); outline-offset: 2px; box-shadow: none; }
 
@@ -152,3 +123,40 @@
 .tone-fortune { color: light-dark(var(--color-la), #9bcb82); }
 .tone-money { color: light-dark(#8a6208, var(--color-hoe)); border-color: var(--color-hoe); }
 .tone-note { color: light-dark(var(--color-cham), #7fa3d6); border-color: light-dark(var(--color-cham), #7fa3d6); }
+
+/* Body text 15 px on the play screen (Tailwind's text-sm is 14 px). */
+.play-root { font-size: 0.9375rem; }
+.play-root .text-sm { font-size: 0.875rem; line-height: 1.4; }
+
+/* Focus chips: the name and its one-line effect hint, the chosen one filled. */
+.focus-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 0.125rem; text-align: left; border-radius: 12px; padding: 0.5rem 0.75rem;
+  background: color-mix(in srgb, var(--skin-fg) 7%, transparent); color: var(--skin-fg); cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.focus-chip:hover:not(:disabled) { background: color-mix(in srgb, var(--skin-fg) 14%, transparent); }
+.focus-chip:active:not(:disabled) { transform: scale(0.97); }
+.focus-chip[aria-pressed="true"] { background: var(--skin-accent); color: var(--skin-accent-fg); }
+.focus-chip:disabled { opacity: 0.5; cursor: not-allowed; }
+.focus-chip small { font-size: 0.75rem; opacity: 0.8; }
+
+/* Scene banner: the 320x180 canvas cropped to a wide strip, anchored low where the Figures stand
+   (feet at y 123 and 153; heads stay above y 100 of the crop on desktop, y 20 on mobile). */
+.stage .scene-viewport { aspect-ratio: 2 / 1; }
+.stage .scene-viewport canvas { width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; image-rendering: pixelated; }
+@media (min-width: 1024px) { .stage .scene-viewport { aspect-ratio: 3 / 1; } }
+.stage-meta { padding: 0.5rem 1rem 0.625rem; background: var(--skin-surface-2); }
+
+/* The Can Chi seal as a watermark: big, faint son ink in the lower corner of the Nam Tào page. */
+.id-seal-mark {
+  position: absolute; right: -0.75rem; bottom: -0.75rem; z-index: 0; pointer-events: none;
+  display: grid; place-items: center; width: 9rem; height: 9rem; border-radius: 9999px;
+  border: 5px solid var(--color-son); color: var(--color-son);
+  box-shadow: inset 0 0 0 3px transparent, inset 0 0 0 7px color-mix(in srgb, var(--color-son) 70%, transparent);
+  font-family: var(--font-display); font-weight: 700; font-size: 1.6rem; line-height: 1.05; text-align: center;
+  opacity: 0.16; transform: rotate(-14deg);
+  mix-blend-mode: multiply;
+}
+.game-shell[data-skin="afterlife"] .id-seal-mark, :root[data-theme="dark"] .id-seal-mark {
+  border-color: var(--color-son-dark); color: var(--color-son-dark);
+  box-shadow: inset 0 0 0 7px color-mix(in srgb, var(--color-son-dark) 70%, transparent);
+  mix-blend-mode: screen; opacity: 0.22;
+}

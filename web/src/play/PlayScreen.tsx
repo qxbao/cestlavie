@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { playerError, type GameApi } from "../api";
 import { ContextHint } from "../ContextHint";
 import { LifeIdentity, SoulIdentity } from "../Identity";
@@ -13,14 +13,15 @@ import type { LifeRun } from "../useLifeRun";
 import { RealmStatBars, LegacyPanel, SkillBars, StatBars } from "./bars";
 import { DecisionCard, Scene } from "./DecisionCard";
 import { Feed } from "./Feed";
-import { Hud, Toolbar } from "./Hud";
-import { FigureList, ImprintList, LivingList, PursuitPicker, QuestLog, RolePanel, WorkPanel } from "./panels";
+import { Hud } from "./Hud";
+import { FigureList, FocusChips, ImprintList, LivingList, PursuitPicker, QuestLog, RolePanel, WorkPanel } from "./panels";
 import { realmLight } from "./realmLight";
 import { Stage } from "./Stage";
 import { play } from "./strings";
 import { TabBar, type Tab } from "./TabBar";
 import "./play.css";
 
+const HOUSEHOLD = new Set(["mother", "father", "sibling", "spouse", "child"]);
 const LIFE_TABS: Tab[] = [
   { id: "feed", label: play.lifeTabs.feed }, { id: "self", label: play.lifeTabs.self },
   { id: "family", label: play.lifeTabs.family }, { id: "world", label: play.lifeTabs.world },
@@ -96,62 +97,79 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
   const tabs = inAfterlife ? AFTERLIFE_TABS : LIFE_TABS;
   const active = tabs.some((t) => t.id === tab) ? tab : "feed";
   const pane = (id: string) => (active === id ? "space-y-3" : "hidden space-y-3 lg:block");
-  const sheetUp = !!(run.decision && !(investmentCard && run.spendingOpen)) || !!run.scene;
   const lifeExpectancy = inLife ? life.birthLifeExpectancy : 0;
   const place = residence ? `${residence.territoryName} · ${residence.kind === "urban" ? vi.residence.urban : vi.residence.rural}` : undefined;
+  // The household: the living family Figures, aged to the shown year.
+  const passed = Math.max(0, year - (run.roster?.year ?? year));
+  const household = inLife ? (run.roster?.figures ?? []).filter((f) => f.alive && HOUSEHOLD.has(f.role)) : [];
+  const where = residence ? `${residence.kind === "urban" ? vi.residence.urban : vi.residence.rural} ${residence.territoryName}` : "";
+  const caption = inLife ? play.caption.line(where, household.map((f) => f.role)) : undefined;
+  const focusContext = [work?.occupationName || (work?.retired ? vi.work.retired : play.focus.noWork), work?.rankName, place]
+    .filter(Boolean).join(" · ");
+  // Sổ đời shows the current Life only: from its first year on (its Afterlife years carry the same number).
+  const firstOfLife = run.feed.findIndex((item) => item.kind === "year" && item.lifeNo === (life.livesLived ?? 0));
+  const currentFeed = useMemo(() => firstOfLife < 0 ? [] : run.feed.slice(firstOfLife), [run.feed, firstOfLife]);
   const canSpend = !run.auto && (money || (wallet && (!run.scene || afterlifeScene)));
+  const spendButton = canSpend ? (
+    <button type="button" className="btn btn-primary w-full" disabled={run.skipping} onClick={run.openSpending}>
+      {vi.money.spend}
+    </button>
+  ) : undefined;
+  const menu = (
+    <>
+      {features && (
+        <ShareLifeButton key={`${life.lifeId}/${life.livesLived}`} api={features} lifeId={life.lifeId} lifeNo={life.livesLived}
+          displayedYear={inLife ? year : life.money?.year ?? life.year} />
+      )}
+      {inLife && life.birthLifeExpectancy > 0 && (
+        <label className="flex items-center gap-2 text-sm">
+          <input type="checkbox" className="size-4 accent-accent" checked={showHistoryNotes}
+            onChange={(event) => setShowHistoryNotes(event.target.checked)} />
+          {vi.sidePanels.historyNotes}
+        </label>
+      )}
+    </>
+  );
 
   return (
     <div ref={root} className="play-root flex min-h-dvh flex-1 flex-col">
       {wash > 0 && <div key={wash} className="skin-wash" data-to={skin} aria-hidden="true" />}
-      <Hud run={run} inAfterlife={inAfterlife} age={age} year={year} realmName={life.realm?.name} kalpa={life.kalpa}
-        place={place} lifeExpectancy={lifeExpectancy} />
-      <main className={`mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-3 px-3 pt-3 lg:grid lg:grid-cols-[320px_minmax(0,1fr)_340px] lg:items-start lg:gap-5 lg:px-6 lg:pb-8 ${sheetUp ? "pb-[62dvh]" : "pb-20"}`}>
-        {/* Centre: the scene, the card, the ledger. */}
+      <Hud run={run} inAfterlife={inAfterlife} age={age} year={year} name={life.identity?.name} realmName={life.realm?.name}
+        kalpa={life.kalpa} place={place} lifeExpectancy={lifeExpectancy} features={features} menu={menu} />
+      <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-3 px-4 pb-24 pt-3 lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:px-6 lg:pb-10 xl:grid-cols-[340px_minmax(0,1fr)_340px]">
+        {/* Centre: the scene with its caption, the focus pills, the ledger. */}
         <div className="contents lg:order-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
-          <Stage picture={stagePicture} line={stageLine} turn={now?.year} realmName={stageRealm}
+          <Stage picture={stagePicture} place={caption} household={household.map((f) => play.caption.member(f.name, f.age + passed))} line={stageLine} turn={now?.year} realmName={stageRealm}
             worldScene={run.scene && (run.stage === "end" || run.stage === "kalpa") ? run.stage : undefined} />
-          <Toolbar
-            spend={canSpend && (
-              <button type="button" className="pixel-btn" data-text disabled={run.skipping} onClick={run.openSpending}>
-                {vi.money.spend}
-              </button>
-            )}
-            notes={inLife && life.birthLifeExpectancy > 0 && (
-              <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" className="size-4 accent-accent" checked={showHistoryNotes}
-                  onChange={(event) => setShowHistoryNotes(event.target.checked)} />
-                {vi.sidePanels.historyNotes}
-              </label>
-            )}
-          >
-            {features && (
-              <ShareLifeButton key={`${life.lifeId}/${life.livesLived}`} api={features} lifeId={life.lifeId} lifeNo={life.livesLived}
-                displayedYear={inLife ? year : life.money?.year ?? life.year} />
-            )}
-          </Toolbar>
           {inAfterlife && <ContextHint topic="afterlife" />}
           {run.scene && (
-            <Scene scene={run.scene} life={life} busy={run.busy || !online} auto={run.auto} autoChoosing={run.autoChoosing}
+            <Scene scene={run.scene} life={life} autoPick={run.autoPick} busy={run.busy || !online} auto={run.auto} autoChoosing={run.autoChoosing}
               onChoose={run.choose} />
           )}
           {run.decision && !(investmentCard && run.spendingOpen) && (
-            <DecisionCard decision={run.decision} busy={run.busy || !online} auto={run.auto} autoChoosing={run.autoChoosing}
+            <DecisionCard decision={run.decision} autoPick={run.autoPick} busy={run.busy || !online} auto={run.auto} autoChoosing={run.autoChoosing}
               age={age} year={year} onChoose={investmentCard ? run.spend : run.choose} />
           )}
           {run.scene && run.stage === "judgment" && life.legacy && <LegacyPanel legacy={life.legacy} />}
+          {work && (
+            <div className={`panel px-4 py-3 ${active === "feed" ? "" : "hidden lg:block"}`}>
+              <FocusChips value={work.focus || "balanced"} age={age} context={focusContext} busy={run.busy || !!investmentCard} onFocus={run.setFocus} />
+            </div>
+          )}
           <div className={active === "feed" ? "" : "hidden lg:block"}>
-            <Feed feed={run.feed} showNotes={showHistoryNotes} />
+            <Feed feed={currentFeed} showNotes={showHistoryNotes} />
           </div>
         </div>
 
-        {/* Left: the person, then the money. */}
+        {/* Left: the person, the money, then the collapsed path. */}
         <div className="contents lg:order-1 lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
           <div className={pane(inAfterlife ? "soul" : "self")}>
             {life.identity && (inAfterlife
               ? <SoulIdentity name={life.identity.name} soul={portraitSoul} fallbackRole={portraitRole} realm={identityRealm}
                 ghostly={stagePicture.kind === "crossing" || !!stagePicture.ghostly || run.decision?.scene === "crossing"} />
-              : <LifeIdentity identity={life.identity} birth={{ year: life.birthYear, place: life.territoryName }} portrait={{
+              : <LifeIdentity identity={life.identity} birth={{ year: life.birthYear, place: life.territoryName }}
+                residence={portraitResidence} work={atJudgment ? now?.work ?? life.work : work} faith={life.faith}
+                incomeFifth={life.incomeFifth} portrait={{
                 age: atJudgment ? life.age : now?.age ?? snapshot?.age ?? life.age,
                 work: atJudgment ? now?.work ?? life.work : work,
                 ...portraitCostume(lifePicture, portraitResidence?.territory ?? life.territory,
@@ -159,30 +177,37 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
               }} />)}
             {inAfterlife ? <RealmStatBars life={life} values={now?.realmStats} /> : <StatBars stats={now?.stats ?? life.stats} />}
             {inAfterlife && <RolePanel life={life} />}
-            {work && (
-              <WorkPanel work={work} age={age} busy={run.busy || !!investmentCard} error={run.workError}
-                hasOfferCard={run.decision?.eventId === "job_offer"} onAccept={run.acceptJob}
-                onSearch={run.searchForWork} onFocus={run.setFocus} />
-            )}
-            <PursuitPicker life={life} open={now?.openPursuits ?? []} busy={run.pursuitBusy} onChange={run.setPursuit} />
-            {!inAfterlife && <SkillBars skills={now?.skills ?? life.skills ?? {}} />}
-            {inAfterlife && <ImprintList imprints={life.imprints ?? []} />}
           </div>
           <div className={pane("money")}>
-            {money && <MoneyPanel money={money} investments={investments} />}
+            {money && <MoneyPanel money={money} investments={investments} action={spendButton} />}
             {wallet && (
               <AfterlifeMoneyPanel
                 wallet={wallet}
                 balance={afterlifeScene ? wallet.balance : now?.afterlifeMoney ?? wallet.balance}
                 income={afterlifeScene ? undefined : now?.afterlifeIncome}
+                action={spendButton}
               />
             )}
             {investments && <BusinessPanel businesses={investments.businesses ?? []} />}
           </div>
+          <div className={pane(inAfterlife ? "soul" : "self")}>
+            <details className="panel fold p-4">
+              <summary><span className="panel-title">{play.path.title}</span></summary>
+              <div className="mt-3 space-y-0">
+                <PursuitPicker life={life} open={now?.openPursuits ?? []} busy={run.pursuitBusy} onChange={run.setPursuit} />
+                {work && (
+                  <WorkPanel work={work} age={age} busy={run.busy || !!investmentCard} error={run.workError}
+                    hasOfferCard={run.decision?.eventId === "job_offer"} onAccept={run.acceptJob} onSearch={run.searchForWork} />
+                )}
+                {!inAfterlife && <SkillBars skills={now?.skills ?? life.skills ?? {}} />}
+              </div>
+            </details>
+            {inAfterlife && <ImprintList imprints={life.imprints ?? []} />}
+          </div>
         </div>
 
         {/* Right: the people, then the world. */}
-        <div className="contents lg:order-3 lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
+        <div className="contents lg:order-3 lg:col-span-2 lg:grid lg:min-w-0 lg:grid-cols-2 lg:items-start lg:gap-3 xl:col-span-1 xl:flex xl:flex-col xl:items-stretch">
           {inAfterlife ? (
             <>
               <div className={pane("quests")}><QuestLog life={life} /></div>
@@ -193,11 +218,11 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
             </>
           ) : (
             <>
-              <div className={pane("family")}>
+              <div className={`${pane("family")} lg:col-span-2 xl:col-span-1`}>
                 <FigureList roster={run.roster} year={year} />
                 <ImprintList imprints={life.imprints ?? []} />
               </div>
-              <div className={pane("world")}>
+              <div className={`${pane("world")} lg:col-span-2 xl:col-span-1`}>
                 {inLife && life.birthLifeExpectancy > 0 && (
                   <SidePanelLayout key={`${life.lifeId}/${life.livesLived}`}>
                     <LifeMap birthYear={life.birthYear} lifeExpectancy={life.birthLifeExpectancy}
@@ -210,8 +235,8 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
             </>
           )}
         </div>
-        {run.error && <p role="alert" className="tone-hardship lg:order-4 lg:col-span-3">{playerError(run.error, vi.lifeActionFailed)}</p>}
-        {run.spendingError && !run.spendingOpen && <p role="alert" className="tone-hardship lg:order-4 lg:col-span-3">{vi.money.spendError}</p>}
+        {run.error && <p role="alert" className="tone-hardship lg:order-4 lg:col-span-full">{playerError(run.error, vi.lifeActionFailed)}</p>}
+        {run.spendingError && !run.spendingOpen && <p role="alert" className="tone-hardship lg:order-4 lg:col-span-full">{vi.money.spendError}</p>}
       </main>
       <TabBar tabs={tabs} active={active} onSelect={setTab} />
       {online && run.spendingOpen && (

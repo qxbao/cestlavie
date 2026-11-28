@@ -92,7 +92,7 @@ test("Chân dung trong Kiếp theo tuổi và giới tính, lúc qua đời và 
   const deathScreen = await screen.findByRole("main", { name: "Màn hình chết" });
   expect.soft(within(deathScreen).queryByRole("img", { name: "Chân dung của bạn, 70 tuổi" }), "portrait at death").not.toBeNull();
   fireEvent.click(within(deathScreen).getByRole("button", { name: "Vào Phán xét" }));
-  await screen.findByRole("region", { name: "Phán xét" });
+  await screen.findByRole("dialog", { name: "Phán xét" });
   expect.soft(screen.queryByRole("img", { name: "Chân dung của bạn, 70 tuổi" }), "portrait at Judgment").not.toBeNull();
   deathView.unmount();
 
@@ -121,7 +121,7 @@ test("Chân dung trong Kiếp theo tuổi và giới tính, lúc qua đời và 
       entries: [{ text: "Bạn đi qua một hành lang dài." }],
     })];
     const view = open(snapshot, batch);
-    if (atGate) await screen.findByRole("region", { name: "Cửa luân hồi" });
+    if (atGate) await screen.findByRole("dialog", { name: "Cửa luân hồi" });
     else await screen.findByText("Bạn đi qua một hành lang dài.");
     expect.soft(screen.queryByRole("img", { name: variant.alt }), variant.label).not.toBeNull();
     expect.soft(screen.queryAllByText(name).length, `${variant.label}: last Life's name`).toBeGreaterThan(0);

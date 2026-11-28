@@ -1,6 +1,7 @@
 /** What the landing's Tùy chọn block can ask of a new Soul. Both fields go straight into StartLifeRequest; an
- *  empty one lets the server draw it (year uniformly, Territory by real births of that year). */
-export interface StartOptions { birthYear?: number; territory?: string }
+ *  empty one lets the server draw it (year uniformly, Territory by real births of that year). The player picks a
+ *  country; within one the server draws the Territory by real births (docs/reference/1in8b-deviations.md, row 21). */
+export interface StartOptions { birthYear?: number; country?: string }
 
 export type Era = "random" | "past" | "present" | "future";
 export const eras: readonly Era[] = ["random", "past", "present", "future"];
@@ -8,20 +9,17 @@ const eraYears: Record<Exclude<Era, "random">, readonly [number, number]> = {
   past: [1850, 1949], present: [1950, 2025], future: [2026, 2075],
 };
 
-/** The Territory ids of content/world, in the order the options list them. */
-export const territoryIds = [
-  "vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south",
-  "china", "india", "russia", "uk", "usa",
-] as const;
+/** The country ids of content/world/world.yml, in the order the options list them. */
+export const countryIds = ["vietnam", "china", "india", "russia", "uk", "usa"] as const;
 
 /** A chosen era becomes one year inside its span; "random" leaves the draw to the server. */
-export function resolveStartOptions(era: Era, territory: string, pick: () => number = Math.random): StartOptions {
+export function resolveStartOptions(era: Era, country: string, pick: () => number = Math.random): StartOptions {
   const options: StartOptions = {};
   if (era !== "random") {
     const [from, to] = eraYears[era];
     options.birthYear = from + Math.floor(pick() * (to - from + 1));
   }
-  if (territory) options.territory = territory;
+  if (country) options.country = country;
   return options;
 }
 

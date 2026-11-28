@@ -10,6 +10,7 @@ import { Funeral } from "./Funeral";
 import { pickMoments, type Moment } from "./highlights";
 import { MemorialPortrait } from "./MemorialPortrait";
 import { LifeRecord } from "./LifeRecord";
+import { ShellMenu } from "../ShellMenu";
 import { strings } from "./strings";
 import "./death.css";
 
@@ -127,12 +128,13 @@ export function DeathScreen({ run, features }: { run: LifeRun; features?: GameAp
   const interactive = step.kind !== "record";
   return (
     <main className="lacquer-ground flex min-h-0 flex-1 flex-col overflow-y-auto" aria-label={strings.ariaLabel}>
-      <header className="flex items-center gap-3 px-4 pt-4 md:px-8">
+      <header className="relative flex items-center gap-3 px-4 pt-4 md:px-8">
         {portrait}
         <div>
           <h1 className="font-display text-2xl text-gold">{strings.title}</h1>
           <p className="text-sm text-fg-2">{stepName}</p>
         </div>
+        <div className="ml-auto"><ShellMenu api={features} /></div>
       </header>
       {/* A tap anywhere on the scene is the same as the Next button, which holds the focus for the keyboard. */}
       <section
@@ -153,23 +155,23 @@ export function DeathScreen({ run, features }: { run: LifeRun; features?: GameAp
             bornIn={life.territoryName} restedIn={life.residence?.territoryName || life.territoryName} line={life.deathLine} />
         )}
         {step.kind === "record" && (
-          <div className="paper-sheet w-full max-w-4xl shadow-2xl">
+          <div className="paper-sheet w-full max-w-4xl overflow-hidden rounded-2xl shadow-2xl">
             <LifeRecord life={life} moments={moments} features={features} />
           </div>
         )}
       </section>
-      <footer className="sticky bottom-0 flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface/90 px-4 py-3 backdrop-blur md:px-8">
+      <footer className="sticky bottom-0 flex flex-wrap items-center justify-between gap-2 bg-surface/90 px-4 py-3 backdrop-blur md:px-8">
         <div className="flex flex-wrap items-center gap-2">
           {step.kind !== "record" && (
-            <button type="button" className="border border-line px-3 py-2 text-fg-2 hover:text-fg" onClick={skip}>
+            <button type="button" className="btn btn-ghost" onClick={skip}>
               {strings.skip}
             </button>
           )}
-          <button type="button" className="border border-line px-3 py-2 text-fg-2 hover:text-fg" onClick={finish}>
+          <button type="button" className="btn btn-ghost" onClick={finish}>
             {vi.afterlife.toJudgment}
           </button>
         </div>
-        <button ref={nextButton} type="button" className="bg-accent px-6 py-2 font-medium text-accent-fg" onClick={advance}>
+        <button ref={nextButton} type="button" className="btn btn-primary px-6" onClick={advance}>
           {step.kind === "record" || (short && last) ? strings.record.close : strings.next}
         </button>
       </footer>

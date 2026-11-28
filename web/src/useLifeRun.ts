@@ -1,5 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Api } from "./api";
 import type { Decision, Entry, Figure, LifeView, Residence, Year } from "./gen/cestlavie/v1/life_pb";
 
@@ -21,6 +21,9 @@ type ShownYear = Year & { pictureTerritory?: string };
 /** Where the Soul is in its cycle (LifeView.stage); an older server leaves it empty, which is a Life. */
 export type Stage = "life" | "judgment" | "afterlife" | "gate" | "potion" | "imprint" | "end" | "kalpa" | "dissolved" | "abiding";
 export const stageOf = (life: LifeView | null | undefined): Stage => (life?.stage || "life") as Stage;
+
+/** A uniform random index, drawn once per card (kept out of the hook body so renders stay pure). */
+const randomIndex = (n: number) => Math.floor(Math.random() * n);
 
 /** The stages whose decision is a scene answered with Choose, outside the year stream. */
 const SCENES: Stage[] = ["judgment", "gate", "potion", "imprint", "end", "kalpa"];
@@ -110,8 +113,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     },
   });
   /** Begins playing a Soul that the server has just made or that the player picks from the list. */
-  const open = (res: { life?: LifeView }) => {
-      setFeed([]);
+  const open = (res: { life?: LifeView; years?: Year[] }) => {
+    // A resumed Soul brings the years already played, so the ledger (Sổ đời) is whole after a reload.
+    setFeed((res.years ?? []).map((year) => ({ kind: "year" as const, year, lifeNo: res.life?.livesLived ?? 0 })));
     setQueue([]);
       setDecision(null);
       setDead(false);
@@ -284,6 +288,12 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const scene = life && SCENES.includes(stage) && queue.length === 0 && !skipping && !deathScreen && !advance.isPending
     ? life.pending ?? null : null;
   const autoDecision = scene ?? (life?.investments?.pending ? null : decision);
+  // Picked when the card appears (so the card can highlight it), uniformly at random as before.
+  const pickable = autoDecision?.choices;
+  const pickedId = useMemo(
+    () => (pickable?.length ? pickable[randomIndex(pickable.length)]?.id : undefined),
+    [pickable],
+  );
   const autoChoices = online && auto && !controlBusy && !spendingOpen ? autoDecision?.choices : undefined;
   const autoAcknowledge = online && auto && !controlBusy && deathScreen;
   const submitChoice = choose.mutate;
@@ -293,7 +303,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       if (autoAcknowledge) {
         setDead(false);
       } else if (autoChoices?.length) {
-        const option = autoChoices[Math.floor(Math.random() * autoChoices.length)];
+        const option = autoChoices.find((c) => c.id === pickedId) ?? autoChoices[0];
         if (option) submitChoice({ choiceId: option.id });
       }
     }, 2_000) : undefined;
@@ -310,13 +320,17 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       window.removeEventListener("click", stop, true);
       clearTimeout(timer);
     };
-  }, [auto, autoAcknowledge, autoChoices, submitChoice]);
+  }, [auto, autoAcknowledge, autoChoices, pickedId, submitChoice]);
 
   return {
     life, snapshot, living, feed, decision, dead: deathScreen, abided, stage, scene, paused, speed, shown, roster,
+    /** The year clock is running: the next year shows after `yearMs` (0 while skipping). The HUD bar fills over it. */
+    ticking, yearMs: skipping ? 0 : msPerYear / speed,
     spendingOpen, skipping,
     auto,
     autoChoosing: !!autoChoices?.length,
+    /** The option auto mode will choose when its countdown ends (chosen when the card appears). */
+    autoPick: autoChoices?.length ? pickedId : undefined,
     canStartAuto: !spendingOpen && !life?.investments?.pending && !(choose.isPending && choose.variables?.spend),
     startAuto: () => {
       setPaused(false);

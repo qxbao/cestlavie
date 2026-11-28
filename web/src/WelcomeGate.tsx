@@ -5,11 +5,11 @@ import { landingText } from "./landing/strings";
  *  a short line is always shown and the full text sits behind a disclosure. */
 export function WelcomeNote() {
   return (
-    <div className="max-w-md text-sm text-eggshell" style={{ textShadow: "0 1px 0 #130e0b" }}>
+    <div className="hero-note max-w-md text-sm leading-relaxed text-eggshell/85">
       <p>{landingText.noteShort}</p>
-      <details className="mt-1">
-        <summary className="cursor-pointer underline">{vi.welcome.open}</summary>
-        <div className="mt-2 space-y-2 bg-lacquer/80 p-3 text-left">
+      <details className="mt-2">
+        <summary className="cursor-pointer underline underline-offset-2">{vi.welcome.open}</summary>
+        <div className="panel mt-3 space-y-2 p-4 text-left text-eggshell">
           <p>{vi.welcome.intro}</p>
           <h2 className="font-semibold">{vi.welcome.warning}</h2>
           <p>{vi.welcome.themes}</p>

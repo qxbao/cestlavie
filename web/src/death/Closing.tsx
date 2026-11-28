@@ -25,7 +25,7 @@ export function Closing({ name, birthYear, deathYear, onDone }: {
   return (
     <div className="relative flex min-h-0 flex-1 flex-col items-center justify-center gap-6 p-6" onClick={onDone}>
       <div className="relative w-full max-w-md">
-        <div className="burn-page paper-sheet px-8 py-10 text-center shadow-2xl">
+        <div className="burn-page paper-sheet rounded-2xl px-8 py-10 text-center shadow-2xl">
           <p className="font-pixel text-2xl text-fg-2">{strings.closing.book}</p>
           <p className="mt-2 font-display text-3xl">{name}</p>
           <p className="font-pixel text-2xl text-fg-2">{birthYear} – {deathYear}</p>
@@ -42,7 +42,7 @@ export function Closing({ name, birthYear, deathYear, onDone }: {
           ))}
         </div>
       </div>
-      <button type="button" className="border border-line px-4 py-2 text-fg-2 hover:text-fg"
+      <button type="button" className="btn btn-ghost"
         onClick={(event) => { event.stopPropagation(); onDone(); }}>
         {vi.afterlife.toJudgment}
       </button>

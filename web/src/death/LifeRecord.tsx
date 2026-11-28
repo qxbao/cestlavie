@@ -13,7 +13,7 @@ const numbers = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
 
 function Fact({ name, children }: { name: string; children: ReactNode }) {
   return (
-    <div className="border border-line bg-surface-2/50 p-3">
+    <div className="rounded-xl bg-surface-2/60 p-3">
       <dt className="font-pixel text-lg leading-none text-fg-2">{name}</dt>
       <dd className="mt-1 font-display text-lg leading-snug">{children}</dd>
     </div>

@@ -31,7 +31,15 @@ export const landingText = {
     era: "Thời đại",
     eras: { random: "Ngẫu nhiên", past: "Xưa (1850–1949)", present: "Hiện đại (1950–2025)", future: "Tương lai (2026–2075)" },
     territory: "Nơi sinh",
-    territoryDrawn: "Theo số người sinh thật",
+    territoryDrawn: "Ngẫu nhiên (theo số người sinh thật)",
+    countries: {
+      vietnam: "Việt Nam",
+      china: "Trung Quốc",
+      india: "Ấn Độ",
+      russia: "Nga",
+      uk: "Anh",
+      usa: "Hoa Kỳ",
+    } as Record<string, string>,
     territories: {
       vietnam_north: "Bắc Bộ",
       vietnam_north_central: "Bắc Trung Bộ",

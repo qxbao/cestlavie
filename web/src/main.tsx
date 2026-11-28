@@ -2,11 +2,12 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { StrictMode, Suspense, lazy, useEffect, useState, useSyncExternalStore } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { playingLife } from "./playingTab";
 import { createApi } from "./api";
 import { vi } from "./i18n";
 import { SharedLife } from "./SharedLife";
-import { AccountControls } from "./AccountControls";
 import "./styles.css";
+import "./ThemeToggle"; // applies the saved theme before first paint
 
 const queryClient = new QueryClient();
 const accountChanges = new EventTarget();
@@ -33,49 +34,6 @@ const ReviewPage = import.meta.env.DEV
   : null;
 const reviewing = ReviewPage !== null && location.hash === "#/review";
 
-type Theme = "light" | "dark";
-const themeKey = "cestlavie.theme";
-const systemTheme = window.matchMedia("(prefers-color-scheme: dark)");
-const subscribeToTheme = (change: () => void) => {
-  systemTheme.addEventListener("change", change);
-  return () => systemTheme.removeEventListener("change", change);
-};
-const systemIsDark = () => systemTheme.matches;
-
-function savedTheme(): Theme | null {
-  try {
-    const saved = window.localStorage.getItem(themeKey);
-    return saved === "light" || saved === "dark" ? saved : null;
-  } catch {
-    return null;
-  }
-}
-
-const initialTheme = reviewing ? null : savedTheme();
-if (initialTheme) document.documentElement.dataset.theme = initialTheme;
-
-function ThemeToggle() {
-  const [theme, setTheme] = useState(initialTheme);
-  const prefersDark = useSyncExternalStore(subscribeToTheme, systemIsDark);
-  const dark = theme === null ? prefersDark : theme === "dark";
-  const toggle = () => {
-    const next = dark ? "light" : "dark";
-    document.documentElement.dataset.theme = next;
-    setTheme(next);
-    try {
-      window.localStorage.setItem(themeKey, next);
-    } catch {
-      // Blocked storage still allows a toggle for this page.
-    }
-  };
-  return (
-    <button type="button" aria-pressed={dark} onClick={toggle}
-      className="border-2 border-line bg-surface px-3 py-1 text-sm">
-      {vi.controls.darkTheme}
-    </button>
-  );
-}
-
 if (!reviewing) {
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState !== "visible") return;
@@ -91,7 +49,11 @@ if (!reviewing) {
 function Game({ online }: { online: boolean }) {
   const version = useSyncExternalStore(subscribe, getAccountVersion);
   const [hash, setHash] = useState(window.location.hash);
-  const [initialLife, setInitialLife] = useState<{ id: string; version: number }>();
+  // A reload of this tab reopens the Soul it was playing (playingTab.ts); a new tab starts on the landing.
+  const [initialLife, setInitialLife] = useState<{ id: string; version: number } | undefined>(() => {
+    const id = playingLife();
+    return id ? { id, version: accountVersion } : undefined;
+  });
   useEffect(() => {
     const change = () => setHash(window.location.hash);
     window.addEventListener("hashchange", change);
@@ -131,10 +93,6 @@ function GameShell() {
   const online = useSyncExternalStore(subscribeToNetwork, () => navigator.onLine);
   return (
     <div className="game-shell flex min-h-dvh flex-col text-fg">
-      <header className="relative z-40 flex h-10 shrink-0 items-center justify-end gap-2 px-3">
-        <AccountControls api={api} />
-        <ThemeToggle />
-      </header>
       {!online && (
         <p role="alert" className="sticky top-0 z-50 border-y border-page-border bg-page-panel px-4 py-2 text-center font-medium">
           {vi.offline}

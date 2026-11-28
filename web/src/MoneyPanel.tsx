@@ -1,4 +1,5 @@
 import type { AfterlifeIncome, AfterlifeMoney, InvestmentView, Money, MoneyAmount } from "./gen/cestlavie/v1/life_pb";
+import type { ReactNode } from "react";
 import { vi } from "./i18n";
 import { ContextHint } from "./ContextHint";
 import { play } from "./play/strings";
@@ -13,85 +14,112 @@ export function nominalMoney(amount: number, unit: string): string {
   return unit ? `${moneyNumber(amount)} ${unit}` : moneyNumber(amount);
 }
 
-function MoneyRow({ name, amount, unit, divideBy = 1 }: {
-  name: string; amount?: MoneyAmount; unit: string; divideBy?: number;
-}) {
-  if (!amount) return null;
-  return (
-    <div>
-      <dt className="text-fg-2">{name}</dt>
-      <dd className="font-pixel text-2xl leading-none tabular-nums">
-        {nominalMoney(amount.nominal / divideBy, unit)}
-        <small className="mt-0.5 block font-sans text-xs text-fg-2">{vi.money.realDollars(moneyNumber(amount.real / divideBy))}</small>
-      </dd>
-    </div>
-  );
+const compact = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 });
+
+/** A readable amount: "7,4 triệu đồng", "1,2 tỷ đồng", "224.000 đồng". Below one million the full number shows. */
+export function compactMoney(amount: number, unit: string): string {
+  const abs = Math.abs(amount);
+  let text = moneyNumber(amount);
+  if (abs >= 1e9 || Math.round(abs / 1e5) / 10 >= 1000) text = `${compact.format(amount / 1e9)} tỷ`;
+  else if (abs >= 1e6) text = `${abs >= 1e8 ? moneyNumber(Math.round(amount / 1e6)) : compact.format(amount / 1e6)} triệu`;
+  return unit ? `${text} ${unit}` : text;
 }
 
-/** The income percentile within the Territory in plain words. */
+const BUDGET_COLOURS: Record<string, string> = {
+  food: "#c9722b", housing: "#7a8f3a", transport: "#3f7fa6", health: "#b04a4a", other: "#8a7aa8", savings: "#4c9a5a", debtPayment: "#6b6b6b",
+};
+
+/** The income rank in words. */
 function incomeRankWords(rank: number): string {
   const r = play.money.rank;
   return rank >= 90 ? r.top : rank >= 70 ? r.high : rank >= 40 ? r.middle : rank >= 20 ? r.low : r.bottom;
 }
 
-export function MoneyPanel({ money, investments }: { money: Money; investments?: InvestmentView }) {
+function Figure({ name, amount, unit, divideBy = 1, signed = false, children }: {
+  name: string; amount?: MoneyAmount; unit: string; divideBy?: number; signed?: boolean; children?: ReactNode;
+}) {
+  if (!amount) return null;
+  const nominal = amount.nominal / divideBy;
+  const tone = signed ? nominal > 0 ? "tone-fortune" : nominal < 0 ? "tone-hardship" : "" : "";
+  const text = compactMoney(nominal, unit);
+  return (
+    <div>
+      <dt className="text-[0.8125rem] text-fg-2">{name}</dt>
+      <dd>
+        <span className={`money-figure block ${tone}`} title={nominalMoney(nominal, unit)}>{signed && nominal > 0 ? "+" : ""}{text}</span>
+        <small className="block text-xs text-fg-2">{vi.money.realDollars(moneyNumber(amount.real / divideBy))}</small>
+        {children}
+      </dd>
+    </div>
+  );
+}
+
+export function MoneyPanel({ money, investments, action }: { money: Money; investments?: InvestmentView; action?: ReactNode }) {
   const v = vi.money;
   const unit = money.currencyUnit || money.currencySymbol;
   const budget = money.budget;
   const assets = investments?.assets ?? [];
   const transport = [...new Set(assets.map((asset) => asset.transport).filter(Boolean))];
+  const lines = Object.keys(v.budget).flatMap((key) => {
+    const amount = budget?.[key as keyof typeof v.budget];
+    return amount && amount.nominal > 0 ? [{ key, name: v.budget[key as keyof typeof v.budget], amount }] : [];
+  });
+  const total = lines.reduce((sum, line) => sum + line.amount.nominal, 0);
   return (
-    <section aria-label={v.title} className="play-panel money-panel">
-      <h2 className="mb-2 font-semibold tone-money">{v.title}</h2>
+    <section aria-label={v.title} className="panel p-4">
+      <h2 className="panel-title mb-2 tone-money">{v.title}</h2>
       <ContextHint topic="money" />
       <dl className="grid grid-cols-2 gap-3 text-sm">
-        <MoneyRow name={v.netWorth} amount={money.netWorth} unit={unit} />
-        <MoneyRow name={v.savings} amount={money.savings} unit={unit} />
-        <MoneyRow name={v.yearlyIncome} amount={money.yearlyIncome} unit={unit} />
-        <MoneyRow name={v.monthlyIncome} amount={money.yearlyIncome} unit={unit} divideBy={12} />
+        <Figure name={v.netWorth} amount={money.netWorth} unit={unit} />
+        <Figure name={v.yearlyIncome} amount={money.yearlyIncome} unit={unit}>
+          <small className="block text-xs text-fg-2">{play.money.monthly(compactMoney((money.yearlyIncome?.nominal ?? 0) / 12, unit))}</small>
+        </Figure>
+      </dl>
+      <dl className="mt-3 space-y-2 text-sm">
         <div>
-          <dt className="text-fg-2">{v.incomeRank}</dt>
-          <dd>
-            {incomeRankWords(money.incomeRank)}
+          <dt className="text-[0.8125rem] text-fg-2">{v.incomeRank}</dt>
+          <dd>{incomeRankWords(money.incomeRank)}
             <small className="block text-xs text-fg-2">{play.money.above(moneyNumber(money.incomeRank))}</small>
           </dd>
         </div>
-        <MoneyRow name={v.lastYearChange} amount={money.lastYearChange} unit={unit} />
-        {!!money.debt?.real && <MoneyRow name={v.debt} amount={money.debt} unit={unit} />}
-      </dl>
-      {money.householdIncome && <p className="mt-2 text-xs text-fg-2">{v.householdIncome}</p>}
-      {budget && (
-        <div className="mt-3 border-t border-line pt-2">
-          <h3 className="text-sm font-medium tone-money">{v.budgetTitle}</h3>
-          <dl className="mt-2 space-y-1 text-sm">
-            {Object.entries(v.budget).map(([key, name]) => {
-              const amount = budget[key as keyof typeof v.budget];
-              if (!amount || (key === "debtPayment" && amount.nominal === 0)) return null;
-              return (
-                <div key={key} className="flex justify-between gap-2">
-                  <dt className="min-w-0 text-fg-2">{name}</dt>
-                  <dd className="min-w-0 text-right tabular-nums">
-                    {nominalMoney(amount.nominal, unit)}
-                    <small className="block text-fg-2">{v.realDollars(moneyNumber(amount.real))}</small>
-                  </dd>
-                </div>
-              );
-            })}
-          </dl>
+        {money.householdIncome && <p className="text-xs text-fg-2">{v.householdIncome}</p>}
+        <div className="grid grid-cols-2 gap-3">
+          <Figure name={v.lastYearChange} amount={money.lastYearChange} unit={unit} signed />
+          <Figure name={v.savings} amount={money.savings} unit={unit} />
+          {!!money.debt?.real && <Figure name={v.debt} amount={money.debt} unit={unit} />}
         </div>
-      )}
-      {investments && (
-        <div className="mt-3 border-t border-line pt-2 text-sm">
-          <h3 className="font-medium tone-money">{v.assets}</h3>
-          {assets.length ? (
-            <ul className="mt-1 space-y-1">
-              {assets.map((asset) => <li key={asset.id}>{asset.title}</li>)}
-            </ul>
-          ) : <p className="text-fg-2">{v.noAssets}</p>}
-          <dl className="mt-2">
-            <dt className="text-fg-2">{v.transport}</dt>
-            <dd>{transport.join(", ") || v.noTransport}</dd>
-          </dl>
+        {investments && (
+          <>
+            <div>
+              <dt className="text-[0.8125rem] text-fg-2">{v.assets}</dt>
+              <dd>{assets.length ? assets.map((asset) => asset.title).join(", ") : <span className="text-fg-2">{v.noAssets}</span>}</dd>
+            </div>
+            <div>
+              <dt className="text-[0.8125rem] text-fg-2">{v.transport}</dt>
+              <dd>{transport.join(", ") || <span className="text-fg-2">{v.noTransport}</span>}</dd>
+            </div>
+          </>
+        )}
+      </dl>
+      {action && <div className="mt-3 flex">{action}</div>}
+      {total > 0 && (
+        <div className="mt-3 border-t border-line pt-3">
+          <h3 className="text-[0.8125rem] text-fg-2">{play.money.where}</h3>
+          <div className="money-bar mt-2" role="img" aria-label={play.money.where}>
+            {lines.map(({ key, name, amount }) => (
+              <span key={key} title={`${name}: ${compactMoney(amount.nominal, unit)}`}
+                style={{ width: `${(100 * amount.nominal) / total}%`, background: BUDGET_COLOURS[key] }} />
+            ))}
+          </div>
+          <ul className="mt-2 space-y-0.5 text-xs">
+            {lines.map(({ key, name, amount }) => (
+              <li key={key} className="flex items-center gap-2">
+                <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ background: BUDGET_COLOURS[key] }} />
+                <span className="min-w-0 flex-1 text-fg-2">{name}</span>
+                <span className="tabular-nums" title={`${nominalMoney(amount.nominal, unit)} · ${v.realDollars(moneyNumber(amount.real))}`}>{compactMoney(amount.nominal, unit)}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
     </section>
@@ -101,8 +129,8 @@ export function MoneyPanel({ money, investments }: { money: Money; investments?:
 export function BusinessPanel({ businesses }: { businesses: InvestmentView["businesses"] }) {
   const v = vi.money;
   return (
-    <section aria-label={v.business} className="play-panel money-panel text-sm">
-      <h2 className="mb-2 font-semibold tone-money">{v.business}</h2>
+    <section aria-label={v.business} className="panel p-4 text-sm">
+      <h2 className="panel-title mb-3 tone-money">{v.business}</h2>
       {businesses.length ? (
         <ul className="divide-y divide-line">
           {businesses.map((business) => (
@@ -125,14 +153,14 @@ export function BusinessPanel({ businesses }: { businesses: InvestmentView["busi
   );
 }
 
-export function AfterlifeMoneyPanel({ wallet, balance, income }: {
-  wallet: AfterlifeMoney; balance: bigint; income?: AfterlifeIncome;
+export function AfterlifeMoneyPanel({ wallet, balance, income, action }: {
+  wallet: AfterlifeMoney; balance: bigint; income?: AfterlifeIncome; action?: ReactNode;
 }) {
   const v = vi.money;
   return (
-    <section aria-label={v.afterlifeTitle} className="play-panel money-panel">
-      <h2 className="font-semibold tone-money">{v.afterlifeTitle}</h2>{" "}
-      <p className="mt-1 font-pixel text-2xl tabular-nums">{moneyNumber(balance)} {wallet.name}</p>
+    <section aria-label={v.afterlifeTitle} className="panel p-4">
+      <h2 className="panel-title tone-money">{v.afterlifeTitle}</h2>{" "}
+      <p className="mt-2"><span className="money-figure whitespace-nowrap">{moneyNumber(balance)}</span> <span className="text-sm text-fg-2">{wallet.name}</span></p>
       {income && (
         <dl className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-xs">
           <dt className="text-fg-2">{v.offerings}</dt><dd>{moneyNumber(income.offerings)}</dd>
@@ -140,6 +168,7 @@ export function AfterlifeMoneyPanel({ wallet, balance, income }: {
           <dt className="text-fg-2">{v.pursuitPay}</dt><dd>{moneyNumber(income.pursuit)}</dd>
         </dl>
       )}
+      {action && <div className="mt-4 flex">{action}</div>}
     </section>
   );
 }

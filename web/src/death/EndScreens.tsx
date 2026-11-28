@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
+import type { GameApi } from "../api";
 import { vi } from "../i18n";
 import { StartSoulForm } from "../landing/Landing";
+import { ShellMenu } from "../ShellMenu";
 import type { LifeRun } from "../useLifeRun";
 import { strings } from "./strings";
 import "./death.css";
@@ -16,13 +18,14 @@ const MOTES = Array.from({ length: 22 }, (_, i) => ({
  * The end of a Soul, Dissolution or Abiding: a solemn lacquer page in gold type. Dissolution lets the Soul
  * scatter into motes; Abiding rests it in a steady halo.
  */
-export function EndScreen({ run, onChronicle }: { run: LifeRun; onChronicle: () => void }) {
+export function EndScreen({ run, onChronicle, features }: { run: LifeRun; onChronicle: () => void; features?: GameApi }) {
   const dissolved = !run.abided;
   const life = run.life;
   const title = dissolved ? vi.afterlife.dissolvedTitle : vi.afterlife.abidedTitle;
-  const buttonClass = "border border-line px-4 py-2 text-fg-2 hover:text-fg";
+  const buttonClass = "btn btn-ghost";
   return (
     <main className="lacquer-ground relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-y-auto px-6 py-10 text-center" aria-label={title}>
+      <div className="absolute right-3 top-3 z-20"><ShellMenu api={features} /></div>
       {dissolved ? (
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           {MOTES.map((m, i) => (

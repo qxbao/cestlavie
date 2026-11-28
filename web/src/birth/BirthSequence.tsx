@@ -112,7 +112,7 @@ export function BirthSequence({ life, onBegin }: { life: LifeView; onBegin: () =
             <Reel items={places} kind="place" />
             <Reel items={years} kind="year" />
           </div>
-          <button type="button" className="birth-skip" onClick={() => setSkipped(true)}>{birthText.skip}</button>
+          <button type="button" className="btn btn-ghost birth-skip" onClick={() => setSkipped(true)}>{birthText.skip}</button>
         </div>
       )}
       <div className="birth-book">
@@ -137,7 +137,7 @@ export function BirthSequence({ life, onBegin }: { life: LifeView; onBegin: () =
               ))}
             </dl>
             <div className="birth-actions">
-              <button type="button" className="birth-begin" onClick={begin}>{birthText.begin}</button>
+              <button type="button" className="btn btn-primary birth-begin" onClick={begin}>{birthText.begin}</button>
             </div>
           </div>
         </div>

@@ -38,7 +38,9 @@ export function Hero({ children }: { children: ReactNode }) {
     <section ref={root} className="hero" aria-label={landingText.heroLabel} onPointerMove={move}>
       <div className="hero-stage" aria-hidden="true">
         <div className="hero-slides">
-          {heroSlots.map((_, i) => <Slide key={i} index={i} />)}
+          <div className="hero-drift">
+            {heroSlots.map((_, i) => <Slide key={i} index={i} />)}
+          </div>
         </div>
         <div className="hero-mist hero-mist-far" />
         <div className="hero-mist hero-mist-near" />

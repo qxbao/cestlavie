@@ -3,16 +3,23 @@ import { label, vi } from "../i18n";
 import { stageOf, type Roster } from "../useLifeRun";
 import { play } from "./strings";
 
-/** "Năm nay dồn sức cho": one chip per Focus with a one-line hint of what it raises (see engine focus.go). */
-export function FocusChips({ value, busy, onFocus }: { value: string; busy: boolean; onFocus: (id: string) => void }) {
+/** "Năm nay dồn sức cho": the Occupation context, then one chip per Focus with its effect hint beneath (see engine focus.go). */
+export function FocusChips({ value, age, context, busy, onFocus }: {
+  value: string; age: number; context: string; busy: boolean; onFocus: (id: string) => void;
+}) {
   return (
-    <div role="group" aria-label={vi.work.focus} className="mt-3">
-      <h3 className="mb-1.5 font-display text-lg font-bold">{play.focus.title}</h3>
-      <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+    <div role="group" aria-label={vi.work.focus} className="space-y-2">
+      <div>
+        <p className="font-display text-lg font-bold leading-tight">{play.focus.title}</p>
+        <p className="text-sm text-fg-2">{context}</p>
+      </div>
+      {age < 6 && <p className="text-sm">{play.focus.babyNote}</p>}
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         {Object.entries(vi.work.focuses).map(([id, name]) => (
-          <button key={id} type="button" className="chip" aria-pressed={value === id} disabled={busy} onClick={() => onFocus(id)}>
-            <span className="block font-medium">{name}</span>
-            <span className="block text-xs text-fg-2">{play.focus.hints[id as keyof typeof play.focus.hints]}</span>
+          <button key={id} type="button" className="focus-chip" aria-pressed={value === id} disabled={busy}
+            onClick={() => onFocus(id)}>
+            <span className="text-sm font-semibold leading-tight">{name}</span>
+            <small>{play.focus.hints[id as keyof typeof play.focus.hints]}</small>
           </button>
         ))}
       </div>
@@ -20,15 +27,15 @@ export function FocusChips({ value, busy, onFocus }: { value: string; busy: bool
   );
 }
 
-export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch, onFocus }: {
+export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch }: {
   work: WorkView; age: number; busy: boolean; error: boolean;
-  hasOfferCard: boolean; onAccept: (id: string) => void; onSearch: () => void; onFocus: (id: string) => void;
+  hasOfferCard: boolean; onAccept: (id: string) => void; onSearch: () => void;
 }) {
   const v = vi.work;
   const offers = work.offers ?? [];
   return (
-    <section aria-label={v.occupation} className="play-panel money-panel text-sm">
-      <h2 className="mb-1 font-semibold">{v.occupation}</h2>
+    <section aria-label={v.occupation} className="sub-block text-sm">
+      <h3 className="mb-1 font-semibold">{v.occupation}</h3>
       <p>{work.occupationName || (work.retired ? v.retired : v.none)}</p>
       {work.rankName && (
         <dl className="flex flex-wrap gap-x-2">
@@ -37,11 +44,11 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
       )}
       {!hasOfferCard && offers.length > 0 && (
         <div className="mt-3">
-          <h3 className="font-medium">{v.offers}</h3>
+          <h4 className="font-medium">{v.offers}</h4>
           <ul className="mt-1 space-y-1">
             {offers.map((offer) => (
               <li key={offer.id}>
-                <button type="button" className="pixel-btn w-full justify-start" data-text disabled={busy} onClick={() => onAccept(offer.id)}>
+                <button type="button" className="btn btn-ghost w-full justify-start" disabled={busy} onClick={() => onAccept(offer.id)}>
                   {offer.name}
                 </button>
               </li>
@@ -50,11 +57,10 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
         </div>
       )}
       {age >= 18 && !work.retired && offers.length === 0 && (
-        <button type="button" className="pixel-btn mt-2" data-text disabled={busy} onClick={onSearch}>
+        <button type="button" className="btn btn-ghost mt-2" disabled={busy} onClick={onSearch}>
           {v.search}
         </button>
       )}
-      <FocusChips value={work.focus || "balanced"} busy={busy} onFocus={onFocus} />
       {error && <p role="alert" className="mt-2 tone-hardship">{v.error}</p>}
     </section>
   );
@@ -75,7 +81,7 @@ export function PursuitPicker({
       <span className="text-fg-2">{name}</span>
       <select
         aria-label={name}
-        className="rounded border border-line bg-surface px-2 py-1 text-fg"
+        className="rounded-lg border border-line bg-surface px-2 py-1.5 text-fg"
         disabled={busy}
         value={value}
         onChange={(e) => set(e.target.value)}
@@ -90,8 +96,8 @@ export function PursuitPicker({
     </label>
   );
   return (
-    <section aria-label={vi.pursuit.title} className="play-panel space-y-2">
-      <h2 className="font-semibold">{vi.pursuit.title}</h2>
+    <section aria-label={vi.pursuit.title} className="space-y-2">
+      <h3 className="font-semibold">{vi.pursuit.title}</h3>
       {select(vi.pursuit.main, life.pursuitMain, false, (v) => onChange(v, life.pursuitSecondary === v ? "" : life.pursuitSecondary))}
       {withSecondary && select(vi.pursuit.secondary, life.pursuitSecondary, true, (v) => onChange(life.pursuitMain, v))}
     </section>
@@ -107,8 +113,8 @@ export const KIND_STYLE: Record<string, string> = {
 export function ImprintList({ imprints }: { imprints: ImprintView[] }) {
   if (imprints.length === 0) return null;
   return (
-    <section aria-label={vi.afterlife.imprintsTitle} className="play-panel space-y-1">
-      <h2 className="font-semibold">{vi.afterlife.imprintsTitle}</h2>
+    <section aria-label={vi.afterlife.imprintsTitle} className="panel space-y-3 p-4">
+      <h2 className="panel-title">{vi.afterlife.imprintsTitle}</h2>
       <ul className="space-y-1 text-sm">
         {imprints.map((im) => (
           <li key={im.id} title={im.text}>
@@ -131,8 +137,8 @@ export function RolePanel({ life }: { life: LifeView }) {
   const role = life.role;
   if (!role) return null;
   return (
-    <section aria-label={vi.afterlife.roleTitle} className="play-panel space-y-1">
-      <h2 className="font-semibold">{vi.afterlife.roleTitle}</h2>
+    <section aria-label={vi.afterlife.roleTitle} className="panel space-y-3 p-4">
+      <h2 className="panel-title">{vi.afterlife.roleTitle}</h2>
       <p className="text-sm">
         <span className="font-medium">{role.name}</span>
         <span className="block text-fg-2">
@@ -149,8 +155,8 @@ export function QuestLog({ life }: { life: LifeView }) {
   const quests = life.quests ?? [];
   if (quests.length === 0) return null;
   return (
-    <section aria-label={vi.afterlife.questsTitle} className="play-panel space-y-1">
-      <h2 className="font-semibold">{vi.afterlife.questsTitle}</h2>
+    <section aria-label={vi.afterlife.questsTitle} className="panel space-y-3 p-4">
+      <h2 className="panel-title">{vi.afterlife.questsTitle}</h2>
       <ul className="space-y-1 text-sm">
         {quests.map((q) => (
           <li key={q.id}>
@@ -173,8 +179,8 @@ export function QuestLog({ life }: { life: LifeView }) {
 export function LivingList({ living, starving }: { living: Figure[]; starving: boolean }) {
   if (living.length === 0 && !starving) return null;
   return (
-    <section aria-label={vi.living.title} className="play-panel space-y-1">
-      <h2 className="font-semibold">{vi.living.title}</h2>
+    <section aria-label={vi.living.title} className="panel space-y-3 p-4">
+      <h2 className="panel-title">{vi.living.title}</h2>
       {starving && <p className="text-sm tone-hardship">{vi.living.starving}</p>}
       <ul className="space-y-1 text-sm">
         {living.map((f) => (
@@ -199,21 +205,23 @@ export function LivingList({ living, starving }: { living: Figure[]; starving: b
 export function FigureList({ roster, year }: { roster: Roster | null; year: number }) {
   const passed = Math.max(0, year - (roster?.year ?? year));
   return (
-    <section aria-label={vi.figures.title} className="play-panel space-y-1">
-      <h2 className="font-semibold">{vi.figures.title}</h2>
-      <ul className="space-y-1 text-sm">
+    <section aria-label={vi.figures.title} className="panel w-full space-y-3 p-4">
+      <h2 className="panel-title">{vi.figures.title}</h2>
+      <ul className="space-y-3 text-sm">
         {(roster?.figures ?? []).map((f: Figure) => (
-          <li key={f.id} className={f.alive ? "" : "text-fg-2 line-through"}>
-            <span className="font-medium">{f.name}</span>{" "}
-            <span className="text-fg-2">
-              {label(vi.roles, f.role)}, {f.alive ? f.age + passed : f.age} {vi.figures.age}
-              {f.alive ? "" : ` (${vi.figures.dead})`}
+          <li key={f.id} className={`flex items-center gap-3 ${f.alive ? "" : "text-fg-2"}`}
+            title={f.alive ? play.family.bond(f.attachment, f.loyalty) : undefined}>
+            <span aria-hidden="true" className={`grid size-9 shrink-0 place-items-center rounded-full font-display font-bold ${
+              f.alive ? "bg-accent/15 text-accent" : "bg-fg/10 text-fg-2"}`}>
+              {play.family.initial(f.name)}
             </span>
-            {f.alive && (
+            <span className="min-w-0">
+              <span className={`block font-medium ${f.alive ? "" : "line-through"}`}>{f.name}</span>
               <span className="block text-xs text-fg-2">
-                {vi.figures.attachment} {f.attachment} · {vi.figures.loyalty} {f.loyalty}
+                {label(vi.roles, f.role)} · {f.alive ? f.age + passed : f.age} {vi.figures.age}
+                {f.alive ? "" : ` · ${vi.figures.dead}`}
               </span>
-            )}
+            </span>
           </li>
         ))}
       </ul>

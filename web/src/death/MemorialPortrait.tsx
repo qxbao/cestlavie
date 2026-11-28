@@ -17,6 +17,6 @@ export function MemorialPortrait({ sex, portrait }: { sex: string; portrait: Lif
   }, [frame]);
   return (
     <canvas ref={canvas} width={48} height={48} role="img" aria-label={vi.identity.lifePortrait(age)}
-      className="pixel-image w-16 shrink-0 bg-black outline outline-2 outline-gold [filter:grayscale(0.55)_sepia(0.2)]" />
+      className="pixel-image w-16 shrink-0 rounded-lg bg-black outline outline-1 outline-gold/60 [filter:grayscale(0.55)_sepia(0.2)]" />
   );
 }

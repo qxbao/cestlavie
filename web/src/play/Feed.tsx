@@ -74,10 +74,10 @@ function HistoryNoteLine({ note }: { note: HistoryNote }) {
 export const FeedLine = memo(function FeedLine({ item, notes }: { item: FeedItem; notes?: HistoryNote[] }) {
   if (item.kind === "outcome") {
     return (
-      <li className="ink-in border-b border-line/70 py-1.5 pl-[4.5rem] pr-2 tone-money">
+      <li className="ink-in ml-[3.75rem] border-l-2 border-hoe/60 py-2 pl-4 pr-5 leading-relaxed tone-money">
         {item.entries.map((e, i) => (
           <span key={i} className="block">
-            <span aria-hidden="true">▸ </span>{e.text}
+            {e.text}
             {e.explanation && <span className="block text-sm text-fg-2">{e.explanation}</span>}
           </span>
         ))}
@@ -87,20 +87,17 @@ export const FeedLine = memo(function FeedLine({ item, notes }: { item: FeedItem
   const { year } = item;
   const last = year.entries.length - 1;
   // A quiet year writes nothing in the ledger: the life map and the Age counter still mark it.
-  if (year.entries.length === 0 && !year.decision && !notes?.length) return null;
+  if (year.entries.length === 0 && !notes?.length) return null;
   return (
     <li className="ledger-line">
-      <span className="stat-value pl-1 pt-1.5 text-right text-xl text-accent">{year.year}</span>
-      <span className="row-start-2 col-start-1 pr-2 text-right text-xs text-fg-2">
+      <span className="ledger-margin stat-value col-start-1 row-start-1 pb-0 text-fg-2">{year.year}</span>
+      <span className="col-start-1 row-start-2 pr-3 text-right text-xs text-fg-2">
         {year.realmId ? `${vi.afterlife.yearInRealm} ${year.age}` : play.feed.ageAt(year.age)}
       </span>
-      <span className="ink-in col-start-2 row-span-2 row-start-1 block min-w-0 py-1.5 pl-3 pr-2 leading-relaxed">
+      <span className="ink-in col-start-2 row-span-2 row-start-1 block min-w-0 py-2 pl-4 pr-4 leading-relaxed">
         {year.entries.map((e, i) => (
           <EntryText key={i} entry={e} milestone={(year.age === 0 && i === 0 && !year.realmId) || (year.died && i === last)} />
         ))}
-        {year.decision && (
-          <span className="block text-sm text-fg-2"><span aria-hidden="true">▸ </span>{year.decision.title}…</span>
-        )}
         {notes?.map((note) => <HistoryNoteLine key={note.id} note={note} />)}
       </span>
     </li>
@@ -132,14 +129,14 @@ export function Feed({ feed, showNotes }: { feed: FeedItem[]; showNotes: boolean
   const lines = [];
   for (let i = feed.length - 1; i >= first; i--) lines.push(<FeedLine key={i} item={feed[i]!} notes={notes.get(i)} />);
   return (
-    <section className="ledger min-w-0">
-      <h2 className="border-b border-line px-3 py-2 font-display text-xl font-bold">{play.feed.title}</h2>
+    <section className="panel min-w-0 overflow-hidden">
+      <h2 className="panel-title px-4 py-3">{play.feed.title}</h2>
       <ol aria-label="Dòng năm" className="wrap-anywhere">
         {lines}
-        {feed.length === 0 && <li className="px-3 py-4 text-fg-2">{play.feed.empty}</li>}
+        {feed.length === 0 && <li className="px-4 pb-4 text-fg-2">{play.feed.empty}</li>}
       </ol>
       {first > 0 && (
-        <button type="button" className="pixel-btn m-3" data-text onClick={() => setLimit((n) => n + PAGE)}>{play.feed.older}</button>
+        <button type="button" className="btn btn-ghost m-4" onClick={() => setLimit((n) => n + PAGE)}>{play.feed.older}</button>
       )}
     </section>
   );

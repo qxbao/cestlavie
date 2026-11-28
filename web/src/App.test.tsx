@@ -168,7 +168,7 @@ test("skipping to Judgment focuses its choices for the keyboard", async () => {
   expect(screen.getByRole("img", { name: "Chân dung của bạn, 1 tuổi" })).toBeTruthy();
   skip.focus();
   fireEvent.click(skip);
-  const card = await screen.findByRole("region", { name: judgmentScene.title });
+  const card = await screen.findByRole("dialog", { name: judgmentScene.title });
   expect(screen.getByRole("img", { name: "Chân dung của bạn, 2 tuổi" })).toBeTruthy();
   expect(card.contains(document.activeElement)).toBe(true);
   fireEvent.keyDown(document.activeElement!, { key: "1" });
@@ -198,6 +198,7 @@ test("reopening a pending investment restores the notes for its displayed year",
     </QueryClientProvider>,
   );
   await screen.findByRole("heading", { name: pending.title });
+  fireEvent.click(screen.getByRole("button", { name: "Tùy chọn khác" }));
   fireEvent.click(screen.getByRole("checkbox", { name: vi.sidePanels.historyNotes }));
   expect(screen.getByText(note.text)).toBeTruthy();
 });
@@ -442,7 +443,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   fireEvent.click(screen.getByRole("button", { name: "Đầu thai" }));
   // The birth sequence stands before play and holds the clock until the page is turned.
   fireEvent.click(await screen.findByRole("button", { name: "Bắt đầu Kiếp này" }));
-  expect(await screen.findByText("An Bình")).toBeTruthy();
+  expect((await screen.findAllByText("An Bình")).length).toBeGreaterThan(0);
   expect(screen.getByRole("img", { name: "Chân dung của bạn, 0 tuổi" })).toBeTruthy();
 
   // The clock is running (no card yet): the roster shows. The picker follows the displayed year:
@@ -458,18 +459,21 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
     expect(cohort.getByText(`${milestone}%`)).toBeTruthy();
   }
   expect(screen.getByText("Lan")).toBeTruthy();
-  expect(screen.queryByRole("region", { name: "Thẻ quyết định" })).toBeNull();
+  expect(screen.queryByRole("dialog", { name: "Thẻ quyết định" })).toBeNull();
   expect((screen.getAllByRole("option", { name: "Buôn bán" })[0] as HTMLOptionElement).disabled).toBe(true);
   const moneyPanel = screen.getByRole("region", { name: "Tiền" });
   expect(within(moneyPanel).getByText(/^Bảng này ghi/)).toBeTruthy();
-  expect(within(moneyPanel).getByText("60 đồng")).toBeTruthy();
-  expect(within(moneyPanel).getByText("10 đồng")).toBeTruthy();
-  expect(within(moneyPanel).getByText("36 đồng")).toBeTruthy();
-  expect(within(moneyPanel).getByText("144 đô la theo giá hiện nay")).toBeTruthy();
-  expect(screen.getByText("Miền Bắc · Nông thôn")).toBeTruthy();
+  // Each amount is a figure plus the currency name, inside one <dd>, or a small line.
+  const amount = (text: string) => within(moneyPanel).getAllByText((_, el) => ["DD", "SMALL"].includes(el?.tagName ?? "") && (el?.textContent ?? "").startsWith(text));
+  expect(amount("60 đồng")).toHaveLength(1);
+  expect(amount("10 đồng")).toHaveLength(1);
+  expect(within(moneyPanel).getAllByTitle(/^36 đồng/)).toHaveLength(1);
+  expect(within(moneyPanel).getByTitle("36 đồng · 144 đô la theo giá hiện nay")).toBeTruthy();
+  expect(screen.getAllByText("Miền Bắc · Nông thôn").length).toBeGreaterThan(0);
   const facts = within(screen.getByRole("region", { name: "Dữ kiện địa phương" }));
   expect(facts.getByText("5.000.000")).toBeTruthy();
-  expect(facts.getByText("gapminder")).toBeTruthy();
+  expect(facts.getByText("Gapminder")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Tùy chọn khác" }));
   const noteToggle = screen.getByRole<HTMLInputElement>("checkbox", { name: "Ghi chú lịch sử" });
   expect(noteToggle.checked).toBe(false);
   expect(screen.queryByText("Các làng ven sông góp công đắp đê.")).toBeNull();
@@ -481,7 +485,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   await expectAccessible(container);
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 200)); });
   expect(screen.queryByText("Vì vận may.")).toBeNull();
-  expect(within(moneyPanel).getByText("60 đồng")).toBeTruthy();
+  expect(amount("60 đồng")).toHaveLength(1);
   expect(within(spending).getByText("60 đô la theo giá hiện nay")).toBeTruthy();
   fireEvent.click(within(spending).getByRole("button", { name: /Xe đạp/ }));
   expect(await within(spending).findByText("Việc mua bán đã xong.")).toBeTruthy();
@@ -511,7 +515,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   await waitFor(() => expect(skip.disabled).toBe(false));
   skip.focus();
   fireEvent.click(skip);
-  const card = await screen.findByRole("region", { name: "Thẻ quyết định" });
+  const card = await screen.findByRole("dialog", { name: "Thẻ quyết định" });
   expect(card.contains(document.activeElement)).toBe(true);
   const yearsIn = (list: HTMLElement) =>
     within(list).getAllByRole("listitem").map((line) => line.firstChild?.textContent ?? "").filter((text) => /^\d+$/.test(text)).reverse(); // the ledger is newest first
@@ -536,15 +540,15 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   } finally {
     finishMove();
   }
-  expect(await screen.findByText("Miền Nam · Thành thị")).toBeTruthy();
+  expect((await screen.findAllByText("Miền Nam · Thành thị")).length).toBeGreaterThan(0);
   expect(facts.getByText("Miền Nam · 1902")).toBeTruthy();
   expect(facts.getByText("3.000.000")).toBeTruthy();
-  expect(facts.getByText("estimate")).toBeTruthy();
+  expect(facts.getByText("ước tính")).toBeTruthy();
   expect(screen.getByText("Bến cảng đón thêm tàu buôn.")).toBeTruthy();
   expect(screen.getByText("Chợ phiên họp ngay bên bến đò.")).toBeTruthy();
   fireEvent.click(noteToggle);
   expect(screen.queryByText("Bến cảng đón thêm tàu buôn.")).toBeNull();
-  expect(await screen.findByRole("region", { name: "Thẻ quyết định" })).toBeTruthy();
+  expect(await screen.findByRole("dialog", { name: "Thẻ quyết định" })).toBeTruthy();
   await waitFor(() => expect(auto.disabled).toBe(false));
 
   const beforeAuto = [...fake.chosen];
@@ -576,15 +580,16 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
     await act(() => clock.advanceTimersByTimeAsync(1_999));
     expect(screen.getByRole("main", { name: "Màn hình chết" })).toBeTruthy();
     await act(() => clock.advanceTimersByTimeAsync(1));
-    const judgment = screen.getByRole("region", { name: "Phán xét" });
+    const judgment = screen.getByRole("dialog", { name: "Phán xét" });
     expect(screen.getByRole("img", { name: "Chân dung của bạn, 3 tuổi" })).toBeTruthy();
     const judgmentFeed = screen.getByRole("list", { name: "Dòng năm" });
-    expect(yearsIn(judgmentFeed)).toEqual(["1900", "1901", "1902", "1903"]);
+    expect(yearsIn(judgmentFeed)).toEqual(["1900", "1901", "1903"]); // 1902 only held the decision card, which leaves no ledger line
     expect(within(judgmentFeed).getByText("Bạn qua đời vì bệnh lao.")).toBeTruthy();
     expect(screen.getByText("Vì tay nghề vững vàng.")).toBeTruthy();
-    expect(screen.getByText("An Bình")).toBeTruthy();
-    expect(screen.getByText("Nữ")).toBeTruthy();
-    expect(screen.getByText("Ham tìm hiểu")).toBeTruthy();
+    expect(screen.getAllByText("An Bình").length).toBeGreaterThan(0);
+    // The Nam Tào card shows sex · Temperament · Gifts on one meta line.
+    expect(screen.getAllByText(/Nữ/).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/Ham tìm hiểu/).length).toBeGreaterThan(0);
     expect(screen.getAllByText("Tay nghề").length).toBeGreaterThan(0);
     expect(screen.getByRole("region", { name: "Di sản" })).toBeTruthy();
     expect(screen.getByText("Dấu ấn lịch sử")).toBeTruthy();
@@ -608,13 +613,13 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(screen.getByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Quỷ sai canh giữ" })).toBeTruthy();
   expect(screen.queryByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Âm sai" })).toBeNull();
   expect(screen.getByText(/^Ở Hậu kiếp, thời gian/)).toBeTruthy();
-  expect(within(screen.getByRole("region", { name: "Tiền ở Hậu kiếp" })).getByText("12 Tiền âm phủ")).toBeTruthy();
+  expect(screen.getByRole("region", { name: "Tiền ở Hậu kiếp" }).textContent).toContain("12 Tiền âm phủ");
   let loseBatchResponse: () => void = () => {};
   fake.cappedBatchResponse = new Promise<void>((resolve) => { loseBatchResponse = resolve; });
   fireEvent.click(screen.getByRole("button", { name: "Chi tiêu và đầu tư" }));
   const realmDialog = screen.getByRole("dialog", { name: "Chi tiêu và đầu tư" });
   fireEvent.click(within(realmDialog).getByRole("button", { name: /Thuê người dẫn đường/ }));
-  expect(await screen.findByText("7 Tiền âm phủ")).toBeTruthy();
+  await waitFor(() => expect(screen.getByRole("region", { name: "Tiền ở Hậu kiếp" }).textContent).toContain("7 Tiền âm phủ"));
   fireEvent.click(within(realmDialog).getByRole("button", { name: "Đóng" }));
   expect(screen.getByText("Hồn lực")).toBeTruthy();
   expect(screen.getByText("Cõi Âm · Năm thứ 1")).toBeTruthy();
@@ -634,8 +639,9 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   await waitFor(() => expect(skipAfterlife.disabled).toBe(false));
   expect(yearsIn(afterlifeFeed).at(-1)).toBe("1");
   fireEvent.click(skipAfterlife);
-  const crossing = await screen.findByRole("region", { name: "Cảnh dương gian" });
-  expect(yearsIn(afterlifeFeed).slice(-2)).toEqual(["1", "3"]); // the fake's year 2 is quiet and leaves no ledger line
+  const crossing = await screen.findByRole("dialog", { name: "Cảnh dương gian" });
+  // The retried batch is applied once: Afterlife year 1 appears once, years 2–3 are quiet or hold only the crossing card.
+  expect(yearsIn(afterlifeFeed).filter((y) => y === "1")).toHaveLength(1);
   expect(fake.afterlifeCursors).toEqual([3, 3, 4]);
   expect(screen.getByRole("region", { name: "Vai trò" }).textContent).toContain("Âm sai (2/3)");
   const rankedPortrait = "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Âm sai";
@@ -644,7 +650,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(screen.getByRole("region", { name: "Nhật ký nhiệm vụ" }).textContent).toContain("Qua ranh giới hai cõi");
   expect(crossing.textContent).toContain("Năm 1921 · Vương quốc Anh");
   expect(crossing.textContent).toContain("Hà (Con, 12 tuổi)");
-  expect(screen.queryByRole("region", { name: "Thẻ quyết định" })).toBeNull();
+  expect(screen.queryByRole("dialog", { name: "Thẻ quyết định" })).toBeNull();
   const watch = within(crossing).getByRole("button", { name: "Lặng lẽ đứng nhìn" });
   watch.focus();
   fireEvent.keyDown(watch, { key: "1" });
@@ -654,16 +660,16 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   fireEvent.change(screen.getByLabelText("Chính"), { target: { value: "shadow_gate" } });
 
   // The Rebirth Gate lists its options with their costs.
-  const gate = await screen.findByRole("region", { name: "Cửa luân hồi" });
+  const gate = await screen.findByRole("dialog", { name: "Cửa luân hồi" });
   expect(screen.getByRole("img", { name: rankedPortrait })).toBeTruthy();
-  expect(screen.getByText("An Bình")).toBeTruthy();
+  expect(screen.getAllByText("An Bình").length).toBeGreaterThan(0);
   expect(fake.pursuitCalls[1]).toEqual(expect.objectContaining({ main: "shadow_gate", atYear: 4 }));
   expect(gate.textContent).toContain("Cái giá là một tuổi thơ lam lũ.");
   expect(gate.textContent).toContain("Cái giá là một khởi đầu không có chút của cải nào.");
   fireEvent.click(screen.getByText(town.label));
 
   // A fourth Imprint: the player drops one of their choice.
-  const drop = await screen.findByRole("region", { name: "Dấu ấn quá nhiều" });
+  const drop = await screen.findByRole("dialog", { name: "Dấu ấn quá nhiều" });
   expect(drop.textContent).toContain("Phúc ấm");
   fireEvent.click(screen.getByText("Buông bỏ Vết hằn khổ đau"));
 

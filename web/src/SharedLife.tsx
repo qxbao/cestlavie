@@ -3,6 +3,7 @@ import type { GameApi } from "./api";
 import { ChronicleLifeCard } from "./Chronicle";
 import "./death/death.css";
 import { vi } from "./i18n";
+import { ShellMenu } from "./ShellMenu";
 
 /** A Life someone shared: its page of the ledger, and a button to play it again. */
 export function SharedLife({ api, id, onPlay }: { api: GameApi; id: string; onPlay: (lifeId: string) => void }) {
@@ -18,7 +19,10 @@ export function SharedLife({ api, id, onPlay }: { api: GameApi; id: string; onPl
       <div className="mx-auto w-full max-w-xl space-y-4 p-4 md:p-8">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h1 className="font-display text-3xl text-gold">{vi.share.title}</h1>
-          <a href="/" className="text-sm text-fg-2 underline hover:text-fg">{vi.share.home}</a>
+          <div className="flex items-center gap-2">
+            <a href="/" className="btn btn-ghost">{vi.share.home}</a>
+            <ShellMenu api={api} />
+          </div>
         </div>
         {life.isPending && <p role="status">…</p>}
         {life.isError && <p role="alert" className="text-page-error">{vi.share.loadFailed}</p>}
@@ -32,7 +36,7 @@ export function SharedLife({ api, id, onPlay }: { api: GameApi; id: string; onPl
                 {stats && ` · ${vi.stats.health} ${stats.health} · ${vi.stats.happiness} ${stats.happiness}`}
               </p>
             )}
-            <button type="button" className="bg-accent px-6 py-2 font-medium text-accent-fg disabled:opacity-60"
+            <button type="button" className="btn btn-primary px-6"
               disabled={play.isPending} onClick={() => play.mutate()}>
               {vi.share.replay}
             </button>

@@ -7,6 +7,7 @@ import { EndScreen } from "./death/EndScreens";
 import { Landing } from "./landing/Landing";
 import { msPerYearFor, savedLifeMinutes, type LifeMinutes, type StartOptions } from "./landing/startOptions";
 import { PlayScreen } from "./play/PlayScreen";
+import { rememberPlaying } from "./playingTab";
 import { stageOf, useLifeRun } from "./useLifeRun";
 
 /** Picks the screen for where the Soul is: the landing, the birth of a Life, play, the death sequence, the end of a
@@ -45,6 +46,21 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
   }, [initialLifeId, resume]);
 
   const life = run.life;
+  // Remember the open Soul for this tab so a reload comes back to it; leaving to the landing forgets it.
+  const openId = life?.lifeId;
+  const hadLife = useRef(false);
+  useEffect(() => {
+    if (openId) {
+      hadLife.current = true;
+      rememberPlaying(openId);
+    } else if (hadLife.current) {
+      rememberPlaying(undefined);
+    }
+  }, [openId]);
+  // A remembered Soul that can no longer be opened (deleted, another account) must not trap the tab.
+  useEffect(() => {
+    if (run.error && !openId && initialLifeId) rememberPlaying(undefined);
+  }, [run.error, openId, initialLifeId]);
   const birthKey = life ? `${life.lifeId}:${life.livesLived}:${life.birthYear}` : "";
   if (birthKey !== tracked) {
     // A new Life came into view: one opened from the list or a link has already begun.
@@ -71,7 +87,7 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
 
   if (!life) {
     return (
-      <Landing api={api} busy={run.busy} error={run.error}
+      <Landing api={api} features={features} busy={run.busy} error={run.error}
         lifeMinutes={lifeMinutes} onLifeMinutes={setLifeMinutes}
         onResume={(id) => {
           setResuming(true);
@@ -91,7 +107,7 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
       if (paused) togglePause();
     }} />;
   }
-  if (stageOf(life) === "dissolved" || run.abided) return <EndScreen run={run} onChronicle={() => setPage("chronicle")} />;
+  if (stageOf(life) === "dissolved" || run.abided) return <EndScreen run={run} features={features} onChronicle={() => setPage("chronicle")} />;
   if (run.dead) return <DeathScreen run={run} features={features} />;
   return <PlayScreen run={run} features={features} online={online} />;
 }
