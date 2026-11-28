@@ -1,0 +1,196 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife milestone cards (ui-design §10): they ask "what do you do here?" and answer through the `pursuit`
+# hook. All are draft. The arrival and rank cards are queued by the engine under the id
+# `milestone_arrive_<realm>` and `milestone_rank_<role>_<rank>` (so `when: "false"` keeps them out of the
+# random draw); the Rebirth Gate cards are ordinary cards of the Realm. The file name starts with `afterlife_`
+# so the test sandboxes, which replace the shipped Realms, leave it out.
+
+- id: milestone_arrive_ten_courts
+  status: draft
+  title: "Giữa Thập Điện"
+  text: "Bạn đứng giữa hàng dài linh hồn chờ tới phiên xử, dưới bầu trời xám không có buổi sáng. Còn lâu mới tới lượt bạn, và bạn phải quyết định dùng thời gian chờ này ra sao."
+  when: "false"
+  realms: [ten_courts]
+  scene: [night]
+  weight: 1
+  choices:
+    - id: wait
+      label: "Đứng chờ cho tới phiên"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng yên trong hàng, nghe tiếng thì thầm của những linh hồn quanh mình."
+          pursuit: { main: courts_wait }
+    - id: serve
+      label: "Xin làm việc vặt cho các điện"
+      outcomes:
+        - weight: 1
+          text: "Một quỷ sai gật đầu, giao cho bạn xấp sổ sách cần chuyển qua từng điện."
+          pursuit: { main: courts_serve }
+    - id: atone
+      label: "Làm việc thiện để chuộc lỗi"
+      outcomes:
+        - weight: 1
+          text: "Bạn giúp những linh hồn yếu hơn đứng vững trong hàng. Gánh nặng trong lòng bạn nhẹ đi đôi chút."
+          pursuit: { main: courts_atone }
+    - id: argue
+      label: "Chuẩn bị lời cãi với phán quan"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhẩm đi nhẩm lại những điều mình sẽ nói, quyết không chịu án oan."
+          pursuit: { main: courts_argue }
+
+- id: milestone_arrive_homeward_terrace
+  status: draft
+  title: "Trên Vọng Hương Đài"
+  text: "Gió từ dương gian thổi qua đài cao. Từ đây bạn nhìn thấy mờ mờ quê nhà. Bạn muốn làm gì khi đứng ở nơi này?"
+  when: "false"
+  realms: [homeward_terrace]
+  scene: [night]
+  weight: 1
+  choices:
+    - id: gaze
+      label: "Nhìn về quê nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng rất lâu, cố nhận ra mái nhà cũ giữa làn sương."
+          pursuit: { main: terrace_gaze }
+    - id: pray
+      label: "Cầu nguyện cho người ở lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn chắp tay hướng về dương gian, khấn cho những người bạn đã để lại phía sau."
+          pursuit: { main: terrace_pray }
+    - id: rest
+      label: "Ngồi lặng lẽ cạnh những linh hồn khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm một chỗ trống, ngồi xuống cạnh một người lạ. Không ai nói gì, nhưng cả hai đều thấy đỡ cô đơn."
+          pursuit: { main: terrace_rest }
+
+- id: milestone_arrive_hungry_ghosts
+  status: draft
+  title: "Cõi ngạ quỷ"
+  text: "Cái đói ở đây không phải của dạ dày mà của cả hồn. Quanh bạn, những bóng người gầy guộc lang thang tìm chút hương khói. Bạn sẽ sống ra sao ở nơi này?"
+  when: "false"
+  realms: [hungry_ghosts]
+  scene: [night, fog]
+  weight: 1
+  choices:
+    - id: wander
+      label: "Lang thang tìm cúng phẩm"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi từ cổng đình này sang bàn thờ khác, ngửi nhờ chút khói hương."
+          pursuit: { main: ghost_wander }
+    - id: beg
+      label: "Đứng xin nơi cổng chùa"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng lặng bên cổng chùa, nghe tiếng tụng kinh và chờ ai đó nhớ đến mình."
+          pursuit: { main: ghost_beg }
+    - id: raid
+      label: "Giành giật đồ cúng của kẻ khác"
+      outcomes:
+        - weight: 1
+          text: "Cơn đói thắng lý trí. Bạn lao vào tranh phần với những bóng người khác."
+          pursuit: { main: ghost_raid }
+
+- id: milestone_arrive_heaven
+  status: draft
+  title: "Trước cổng Thiên Đình"
+  text: "Mây trắng trải dưới chân, tiếng nhạc từ đâu vọng lại. Người ta cho bạn ở lại, nhưng không ai bảo bạn phải làm gì. Bạn muốn sống ở đây thế nào?"
+  when: "false"
+  realms: [heaven]
+  scene: [day]
+  weight: 1
+  choices:
+    - id: serve
+      label: "Giúp việc cho Thiên Đình"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận một việc nhỏ trong cung, và thấy yên lòng khi có việc để làm."
+          pursuit: { main: heaven_serve }
+    - id: feast
+      label: "Dự yến tiệc trên mây"
+      outcomes:
+        - weight: 1
+          text: "Bạn theo đám đông vào yến tiệc, ăn uống và cười nói quên hết ngày giờ."
+          pursuit: { main: heaven_feast }
+    - id: study
+      label: "Nghe giảng đạo"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm đến chỗ có tiếng giảng đạo, ngồi vào hàng sau cùng và lắng nghe."
+          pursuit: { main: heaven_study }
+
+- id: milestone_rank_underworld_service_tenth_king
+  status: draft
+  title: "Ngai Chuyển Luân Vương"
+  text: "Bạn ngồi lên ngai thứ mười, nơi mọi linh hồn đều đi qua trước khi rẽ vào một trong sáu nẻo. Quyền hành lớn, và cách bạn dùng nó sẽ in dấu lên cả triều đình."
+  when: "false"
+  realms: [ten_courts]
+  scene: [night, throne]
+  weight: 1
+  choices:
+    - id: judge
+      label: "Phân định sáu nẻo luân hồi"
+      outcomes:
+        - weight: 1
+          text: "Bạn cân từng bản án, đưa mỗi linh hồn về đúng nẻo của mình."
+          pursuit: { main: reign_judge }
+    - id: audit
+      label: "Duyệt lại các bản án oan"
+      outcomes:
+        - weight: 1
+          text: "Bạn lật lại những hồ sơ cũ, tìm những người đã bị xử sai."
+          pursuit: { main: reign_audit }
+    - id: feast
+      label: "Mở tiệc cho quần thần"
+      outcomes:
+        - weight: 1
+          text: "Bạn mở yến mời quần thần. Tiếng cười lan khắp điện, tạm át mùi sổ sách và hương tro."
+          pursuit: { main: reign_feast }
+
+- id: milestone_gate_terrace
+  status: draft
+  title: "Cửa luân hồi hé mở"
+  text: "Một luồng sáng mờ hiện ra cuối cầu, nơi những linh hồn lần lượt bước sang. Cánh cửa chưa đóng, và bạn có thể chọn đi qua hoặc ở lại thêm một thời gian."
+  when: "age >= 6"
+  realms: [homeward_terrace]
+  scene: [night, fog]
+  weight: 3
+  once: true
+  choices:
+    - id: go
+      label: "Bước tới Cửa luân hồi"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn lại lần cuối rồi bước về phía ánh sáng."
+          pursuit: { main: terrace_gate }
+    - id: stay
+      label: "Ở lại thêm một thời gian"
+      outcomes:
+        - weight: 1
+          text: "Bạn lùi lại một bước. Cánh cửa vẫn mở, còn bạn thì chưa sẵn sàng."
+
+- id: milestone_gate_ten_courts
+  status: draft
+  title: "Lối ra khỏi Thập Điện"
+  text: "Giữa tiếng gọi tên và tiếng sổ sách lật, bạn nhận ra một lối đi nhỏ dẫn tới Cửa luân hồi. Không ai ngăn bạn, cũng không ai giục bạn."
+  when: "age >= 10"
+  realms: [ten_courts]
+  scene: [night]
+  weight: 3
+  once: true
+  choices:
+    - id: go
+      label: "Đến Cửa luân hồi"
+      outcomes:
+        - weight: 1
+          text: "Bạn rời hàng, men theo lối nhỏ về phía ánh sáng cuối cầu."
+          pursuit: { main: courts_gate }
+    - id: stay
+      label: "Ở lại thêm một thời gian"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn lối đi một lúc rồi quay lại hàng. Còn nhiều điều bạn muốn làm cho xong."

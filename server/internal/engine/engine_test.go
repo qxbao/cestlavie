@@ -7,6 +7,7 @@ import (
 	"os"
 	"path"
 	"reflect"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -35,7 +36,7 @@ func loadSandbox(t *testing.T) *content.Bundle {
 	// into the Norse Faith) would shift the seeded Lives of these scenarios, so they stay out of the sandbox too.
 	for name := range files {
 		// Afterlife Moments name the shipped Realms too
-		if strings.HasPrefix(name, "events/afterlife_") || strings.HasPrefix(name, "moments/afterlife_") {
+		if strings.HasPrefix(name, "events/afterlife_") || strings.HasPrefix(name, "moments/afterlife_") || milestoneFiles[name] {
 			delete(files, name)
 		}
 	}
@@ -58,6 +59,10 @@ func loadSandbox(t *testing.T) *content.Bundle {
 func loadSample(t *testing.T) *content.Bundle {
 	t.Helper()
 	files := shippedContent(t)
+	// The Pursuit milestone cards would shift the seeded Lives and overwrite the Pursuits these scenarios set.
+	for name := range milestoneFiles {
+		delete(files, name)
+	}
 	overlay(t, files, "testdata/extra-content")
 	b, err := content.Load(files)
 	if err != nil {
@@ -441,4 +446,35 @@ func TestBirthOverrideAndRebuild(t *testing.T) {
 	if b.Origin() != o || !reflect.DeepEqual(a.Advance(), b.Advance()) {
 		t.Fatalf("a Life rebuilt from its resolved origin differs: %+v vs %+v", o, b.Origin())
 	}
+}
+
+// shippedFS is the game content as shipped but without the Pursuit milestone cards, for the scripted replays
+// of the shipped content: those cards add decisions and shift the seeded Lives, so they are covered by one
+// test of their own (TestPursuitMilestoneCards) and kept out of every scripted log.
+func shippedFS() fs.FS { return hideFS{os.DirFS("../../../content")} }
+
+type hideFS struct{ fs.FS }
+
+var milestoneFiles = map[string]bool{"events/milestones.yml": true, "events/afterlife_milestones.yml": true}
+
+func (h hideFS) Open(name string) (fs.File, error) {
+	if milestoneFiles[name] {
+		return nil, fs.ErrNotExist
+	}
+	f, err := h.FS.Open(name)
+	if dir, ok := f.(fs.ReadDirFile); ok && err == nil {
+		return hideDir{dir, name}, nil
+	}
+	return f, err
+}
+
+// hideDir lists a directory without the hidden files.
+type hideDir struct {
+	fs.ReadDirFile
+	name string
+}
+
+func (d hideDir) ReadDir(n int) ([]fs.DirEntry, error) {
+	entries, err := d.ReadDirFile.ReadDir(n)
+	return slices.DeleteFunc(entries, func(e fs.DirEntry) bool { return milestoneFiles[path.Join(d.name, e.Name())] }), err
 }

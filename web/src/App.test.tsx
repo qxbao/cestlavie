@@ -467,7 +467,11 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   }
   expect(screen.getByText("Lan")).toBeTruthy();
   expect(screen.queryByRole("dialog", { name: "Thẻ quyết định" })).toBeNull();
-  expect((screen.getAllByRole("option", { name: "Buôn bán" })[0] as HTMLOptionElement).disabled).toBe(true);
+  // A Pursuit that is not open in the year on screen is listed but dimmed and cannot be chosen.
+  fireEvent.click(screen.getByRole("button", { name: "Đổi hướng đi" }));
+  const lockedPicker = screen.getByRole("dialog", { name: "Chọn hướng đi" });
+  expect((within(lockedPicker).getByRole("radio", { name: /Buôn bán/ }) as HTMLButtonElement).disabled).toBe(true);
+  fireEvent.click(within(lockedPicker).getByRole("button", { name: "Đóng" }));
   const moneyPanel = screen.getByRole("region", { name: "Tiền" });
   expect(within(moneyPanel).getByText(/^Bảng này ghi/)).toBeTruthy();
   // Each amount is a figure plus the currency name, inside one <dd>, or a small line.
@@ -515,8 +519,12 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
   expect(focus.getAttribute("aria-pressed")).toBe("true");
   expect(fake.workCalls).toEqual([expect.objectContaining({ atYear: 1901, action: "focus", target: "health" })]);
-  expect((screen.getAllByRole("option", { name: "Buôn bán" })[0] as HTMLOptionElement).disabled).toBe(false);
-  fireEvent.change(screen.getByLabelText("Chính"), { target: { value: "trade" } });
+  // "Đổi hướng đi" opens the picker: choose the main Pursuit, skip the secondary one, confirm.
+  fireEvent.click(screen.getByRole("button", { name: "Đổi hướng đi" }));
+  const picker = screen.getByRole("dialog", { name: "Chọn hướng đi" });
+  fireEvent.click(within(picker).getByRole("radio", { name: /Buôn bán/ }));
+  fireEvent.click(within(picker).getByRole("button", { name: "Tiếp tục" }));
+  fireEvent.click(within(picker).getByRole("button", { name: "Xác nhận" }));
 
   const skip = screen.getByRole<HTMLButtonElement>("button", { name: "Đến quyết định tiếp theo" });
   await waitFor(() => expect(skip.disabled).toBe(false));
@@ -666,9 +674,12 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   watch.focus();
   fireEvent.keyDown(watch, { key: "1" });
   expect(await screen.findByText("Bạn trở về cõi âm.")).toBeTruthy();
-  expect(screen.getAllByRole("option", { name: "Lang thang trong sương" }).length).toBeGreaterThan(0);
-  expect(screen.queryByLabelText("Phụ")).toBeNull(); // Realm Pursuits that travel or open the Gate are main only
-  fireEvent.change(screen.getByLabelText("Chính"), { target: { value: "shadow_gate" } });
+  fireEvent.click(screen.getByRole("button", { name: "Đổi hướng đi" }));
+  const realmPicker = screen.getByRole("dialog", { name: "Chọn hướng đi" });
+  expect(within(realmPicker).getByRole("radio", { name: /Lang thang trong sương/ })).toBeTruthy();
+  expect(within(realmPicker).queryByRole("button", { name: "Tiếp tục" })).toBeNull(); // a Soul picks no secondary Pursuit
+  fireEvent.click(within(realmPicker).getByRole("radio", { name: /Đến Cửa luân hồi/ }));
+  fireEvent.click(within(realmPicker).getByRole("button", { name: "Xác nhận" }));
 
   // The Rebirth Gate lists its options with their costs.
   const gate = await screen.findByRole("dialog", { name: "Cửa luân hồi" });

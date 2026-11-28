@@ -6,13 +6,17 @@
   "items": {
     "type": "object",
     "additionalProperties": false,
-    "required": ["id", "name", "min_age", "max_age"],
+    "required": ["id", "name", "group", "summary", "matters", "min_age", "max_age"],
     "properties": {
       "id": { "type": "string" },
       "name": { "type": "string" },
       "min_age": { "type": "integer", "minimum": 0, "maximum": 120 },
       "max_age": { "type": "integer", "minimum": 0, "maximum": 120 },
       "when": { "type": "string", "description": "expr-lang condition (Birth Standing, Territory, era…); variables as in events plus standing, territory, polity, gdp, gini" },
+      "group": { "type": "string", "description": "the kind it is listed under in the picker" },
+      "summary": { "type": "string", "description": "one line: what it leads to" },
+      "matters": { "type": "string", "description": "the stats and Skills that count" },
+      "locked": { "type": "string", "description": "reason shown while `when` keeps it shut (required with `when`)" },
       "default": { "type": "boolean", "description": "exactly one Pursuit: always available, the Life starts here and falls back to it" },
       "growth": {
         "type": "object",

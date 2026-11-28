@@ -6,7 +6,6 @@ import (
 	"encoding/json"
 	"fmt"
 	"io/fs"
-	"os"
 	"reflect"
 	"regexp"
 	"slices"
@@ -426,7 +425,7 @@ func loadAfterlifeMoneyProbe(t *testing.T, allowRole bool) *content.Bundle {
 			fmt.Fprintf(&card, "          branch: %s\n", tc.branch)
 		}
 	}
-	root := os.DirFS("../../../content")
+	root := shippedFS()
 	const path = "events/path_trade.yml"
 	raw, err := fs.ReadFile(root, path)
 	if err != nil {

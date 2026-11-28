@@ -7,6 +7,9 @@
 # the Territory, the era, etc.; ages are inclusive.
 - id: daily
   name: Đời thường
+  group: Đời thường
+  summary: Sống bình dân qua ngày, không theo đuổi gì đặc biệt.
+  matters: Sức khỏe, Hạnh phúc
   min_age: 0
   max_age: 120
   default: true
@@ -16,6 +19,10 @@
 
 - id: study
   name: Đèn sách
+  group: Học hành
+  summary: Cắm đầu vào sách vở, mở đường cho nghề nghiệp sau này.
+  matters: Tri thức, Học vấn
+  locked: Thân phận của bạn không được đến trường
   min_age: 7
   max_age: 45
   # Formal schooling is closed to the unfree in most eras (a sample rule: other paths stay open).
@@ -29,6 +36,9 @@
 
 - id: trade
   name: Buôn bán
+  group: Làm ăn
+  summary: Buôn bán nhỏ, kiếm lời và làm quen nhiều người.
+  matters: Buôn bán, Thuyết phục, Quan hệ
   min_age: 14
   max_age: 75
   growth:
@@ -41,6 +51,9 @@
 
 - id: gang
   name: Giang hồ
+  group: Giang hồ
+  summary: Theo băng nhóm, có thế lực ngầm nhưng dễ vướng pháp luật.
+  matters: Võ lực, Ẩn mình, Mạng lưới ngầm, Hiềm nghi
   min_age: 14
   max_age: 60
   growth:
@@ -53,6 +66,9 @@
 
 - id: faith
   name: Đời tu hành
+  group: Tu hành
+  summary: Sống theo đạo, giữ lòng thanh tịnh và tìm ý nghĩa.
+  matters: Tâm linh, Sùng đạo
   min_age: 12
   max_age: 120
   growth:
@@ -63,6 +79,9 @@
 
 - id: family
   name: Lo toan gia đình
+  group: Đời thường
+  summary: Dành sức lo cho gia đình, vợ chồng và con cái.
+  matters: Quan hệ, Hạnh phúc
   min_age: 16
   max_age: 80
   growth:
@@ -77,6 +96,9 @@
 # boss), corrupt (bribery, embezzlement, climbing power), con (impersonation, fraud, new identities).
 - id: civil
   name: Đường công danh
+  group: Quan trường
+  summary: Thi cử, ra làm quan hay viên chức, từng bước lên chức.
+  matters: Học vấn, Thuyết phục, Tri thức
   min_age: 8
   max_age: 65
   growth:
@@ -89,6 +111,9 @@
 
 - id: military
   name: Binh nghiệp
+  group: Quan trường
+  summary: Vào quân ngũ, lên cấp bậc bằng chiến công và kỷ luật.
+  matters: Võ lực, Quyền lực, Thanh danh
   min_age: 16
   max_age: 55
   growth:
@@ -101,6 +126,9 @@
 
 - id: corrupt
   name: Quan trường nhũng lạm
+  group: Giang hồ
+  summary: Dùng chức vụ để vơ vét và leo cao, nhưng luôn bị dòm ngó.
+  matters: Thuyết phục, Lừa lọc, Quyền lực, Hiềm nghi
   min_age: 20
   max_age: 70
   growth:
@@ -113,6 +141,9 @@
 
 - id: con
   name: Lừa đảo
+  group: Giang hồ
+  summary: Sống bằng mánh khóe, mạo danh và lừa người để kiếm tiền.
+  matters: Lừa lọc, Thuyết phục, Hiềm nghi
   min_age: 16
   max_age: 70
   growth:
@@ -126,6 +157,10 @@
 # Phase 6f. These ladders represent particular forms of work available in the listed settings.
 - id: monk
   name: Nương cửa chùa
+  group: Tu hành
+  summary: Nương nhờ cửa chùa, sống thanh đạm và tu tập.
+  matters: Tâm linh, Sùng đạo, Thuyết phục
+  locked: Chưa có chùa chiền nào đón nhận ở nơi và thời này
   min_age: 16
   max_age: 120
   when: year < 2025 && (territory in ["vietnam_north", "vietnam_south", "china"] || (territory == "usa" && year >= 1950))
@@ -138,6 +173,10 @@
 
 - id: spy
   name: Nghề do thám
+  group: Giang hồ
+  summary: Làm tai mắt cho một bên, sống giữa bí mật và nguy hiểm.
+  matters: Ẩn mình, Lừa lọc, Hiềm nghi
+  locked: Chưa có nghề này ở nơi và thời của bạn
   min_age: 18
   max_age: 72
   when: year >= 1900 && territory in ["uk", "usa", "russia", "china", "vietnam_north", "vietnam_south"]
@@ -151,6 +190,10 @@
 
 - id: trafficker
   name: Đường dây mua bán người
+  group: Giang hồ
+  summary: Cầm đầu đường dây mua bán người, tiền nhiều mà tội nặng.
+  matters: Lừa lọc, Mạng lưới ngầm, Hiềm nghi
+  locked: Chưa có đường dây này ở nơi và thời của bạn
   min_age: 18
   max_age: 72
   when: year >= 1900 && territory in ["vietnam_north", "vietnam_south", "uk", "usa", "india", "china"]
@@ -164,6 +207,10 @@
 
 - id: artist
   name: Nghiệp sáng tác
+  group: Nghệ thuật
+  summary: Sáng tác, biểu diễn, sống bằng tay nghề và tiếng tăm.
+  matters: Tay nghề, Thuyết phục, Tri thức
+  locked: Chưa có nghề này ở nơi và thời của bạn
   min_age: 16
   max_age: 95
   when: year >= 1880 && territory in ["vietnam_north", "vietnam_south", "china", "india", "russia", "uk", "usa"]
@@ -177,6 +224,10 @@
 
 - id: revolutionary
   name: Đường cách mạng
+  group: Quan trường
+  summary: Dấn thân vì lý tưởng, chịu truy bắt để đổi thay thời cuộc.
+  matters: Thuyết phục, Học vấn, Hiềm nghi
+  locked: Chưa có phong trào này ở nơi và thời của bạn
   min_age: 17
   max_age: 75
   when: year >= 1880 && year < 2025 && territory in ["vietnam_north", "vietnam_south", "china", "russia", "india", "usa"]
@@ -190,6 +241,10 @@
 
 - id: healer
   name: Nghề chữa bệnh
+  group: Học hành
+  summary: Chữa bệnh cứu người, được kính trọng và có thu nhập ổn định.
+  matters: Tay nghề, Học vấn, Tri thức
+  locked: Chưa có nghề này ở nơi và thời của bạn
   min_age: 16
   max_age: 85
   when: year >= 1880 && territory in ["vietnam_north", "vietnam_south", "india", "uk", "usa"]

@@ -15,7 +15,8 @@ import { DecisionCard, Scene } from "./DecisionCard";
 import { Feed } from "./Feed";
 import { Hud } from "./Hud";
 import { FocusChips } from "./FocusChips";
-import { FigureList, ImprintList, LivingList, PursuitPicker, QuestLog, RolePanel, WorkPanel } from "./panels";
+import { FigureList, ImprintList, LivingList, QuestLog, RolePanel, WorkPanel } from "./panels";
+import { PathCard } from "./PathCard";
 import { realmLight } from "./realmLight";
 import { Stage } from "./Stage";
 import { play } from "./strings";
@@ -114,6 +115,16 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
       {vi.money.spend}
     </button>
   ) : undefined;
+  // "Con đường" sits right under the family card; Occupation and Skills fold inside it.
+  const pathCard = (
+    <PathCard life={life} open={now?.openPursuits ?? []} age={age} busy={run.pursuitBusy} onChange={run.setPursuit}>
+      {work && (
+        <WorkPanel work={work} age={age} busy={run.busy || !!investmentCard} error={run.workError}
+          hasOfferCard={run.decision?.eventId === "job_offer"} onAccept={run.acceptJob} onSearch={run.searchForWork} />
+      )}
+      {!inAfterlife && <SkillBars skills={now?.skills ?? life.skills ?? {}} />}
+    </PathCard>
+  );
   const menu = (
     <>
       {features && (
@@ -190,17 +201,6 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
             {investments && <BusinessPanel businesses={investments.businesses ?? []} />}
           </div>
           <div className={pane(inAfterlife ? "soul" : "self")}>
-            <details className="panel fold p-4">
-              <summary><span className="panel-title">{play.path.title}</span></summary>
-              <div className="mt-3 space-y-0">
-                <PursuitPicker life={life} open={now?.openPursuits ?? []} busy={run.pursuitBusy} onChange={run.setPursuit} />
-                {work && (
-                  <WorkPanel work={work} age={age} busy={run.busy || !!investmentCard} error={run.workError}
-                    hasOfferCard={run.decision?.eventId === "job_offer"} onAccept={run.acceptJob} onSearch={run.searchForWork} />
-                )}
-                {!inAfterlife && <SkillBars skills={now?.skills ?? life.skills ?? {}} />}
-              </div>
-            </details>
             {inAfterlife && <ImprintList imprints={life.imprints ?? []} />}
           </div>
         </div>
@@ -213,12 +213,14 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
               <div className={pane("living")}>
                 <LivingList living={run.living} starving={life.starving} />
                 <FigureList roster={run.roster} year={year} />
+                {pathCard}
               </div>
             </>
           ) : (
             <>
               <div className={`${pane("family")} lg:col-span-2 xl:col-span-1`}>
                 <FigureList roster={run.roster} year={year} />
+                {pathCard}
                 <ImprintList imprints={life.imprints ?? []} />
               </div>
               <div className={`${pane("world")} lg:col-span-2 xl:col-span-1`}>

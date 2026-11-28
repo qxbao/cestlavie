@@ -891,7 +891,7 @@ func TestGoldenSoulReplay(t *testing.T) {
 
 	moneyChain := goldenAfterlifeMoney(t, c)
 	// The investment log also replays against the shipped catalogue without test-only events.
-	shipped, err := content.Load(os.DirFS("../../../content"))
+	shipped, err := content.Load(shippedFS())
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -951,7 +951,7 @@ func (d *driver) crossed() bool {
 // Catholic, the USA Protestant, Russia Orthodox.
 func TestChristianJudgmentDiffersByDenomination(t *testing.T) {
 	t.Parallel()
-	c, err := content.Load(os.DirFS("../../../content"))
+	c, err := content.Load(shippedFS())
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -284,7 +284,8 @@ func (b *Bundle) checkPlanHook(where string, h *PlanHook) []error {
 }
 
 // checkPursuitHook validates a `pursuit` hook.
-func (b *Bundle) checkPursuitHook(where string, h *PursuitHook) []error {
+// A Life card names Life Pursuits; an Afterlife card names Pursuits of its own Realms or of a Role's ranks.
+func (b *Bundle) checkPursuitHook(e *Event, where string, h *PursuitHook) []error {
 	if h == nil {
 		return nil
 	}
@@ -293,7 +294,7 @@ func (b *Bundle) checkPursuitHook(where string, h *PursuitHook) []error {
 		errs = append(errs, fmt.Errorf("%s: pursuit.main is required", where))
 	}
 	for _, id := range []string{h.Main, h.Secondary} {
-		if id != "" && b.Pursuit(id) == nil {
+		if id != "" && !b.knownPursuit(e, id) {
 			errs = append(errs, fmt.Errorf("%s: broken reference pursuit=%q", where, id))
 		}
 	}
@@ -326,4 +327,25 @@ func (b *Bundle) checkPartnerHook(where string, h *PartnerHook) []error {
 		errs = append(errs, fmt.Errorf("%s: partner.add %q must be partner or spouse", where, h.Add))
 	}
 	return errs
+}
+
+// knownPursuit reports whether the Pursuit id exists for the card: a Life Pursuit, or for an Afterlife card
+// a Pursuit of one of its Realms or of any Role's ranks.
+func (b *Bundle) knownPursuit(e *Event, id string) bool {
+	if len(e.Realms) == 0 {
+		return b.Pursuit(id) != nil
+	}
+	for _, rid := range e.Realms {
+		if r := b.Afterlife.Realm(rid); r != nil && r.Pursuit(id) != nil {
+			return true
+		}
+	}
+	for _, role := range b.Afterlife.Roles {
+		for _, k := range role.Ranks {
+			if slices.ContainsFunc(k.Pursuits, func(p RealmPursuit) bool { return p.ID == id }) {
+				return true
+			}
+		}
+	}
+	return false
 }

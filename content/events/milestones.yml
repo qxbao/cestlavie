@@ -1,0 +1,193 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Milestone cards (ui-design §10): at the turning points of a Life and an Afterlife they ask "what life do you
+# want?" and answer through the `pursuit` hook. All are draft. The player can always change the Pursuit later
+# with "Đổi hướng đi"; these cards only offer the moment.
+#
+# Life: the two age cards are drawn once, at the first card of the age window, because a single year is easily
+# missed (the yearly card chance is below one). The job-loss and retirement cards are scheduled by the engine
+# (content.MilestoneJobLost / MilestoneRetired) and so carry `when: "false"`. A choice without a `pursuit` keeps
+# the current one.
+#
+
+- id: milestone_15
+  status: draft
+  title: "Ngã rẽ tuổi mười lăm"
+  text: "Bạn đã lớn đến mức người nhà thôi hỏi bạn thích gì, mà bắt đầu hỏi bạn định làm gì. Con đường sắp tới còn rộng, nhưng bạn nên chọn một hướng để dồn sức."
+  when: 'age >= 15 && age <= 17 && standing != "slave" && standing != "serf"'
+  scene: [day, hearth]
+  weight: 10000
+  once: true
+  choices:
+    - id: study
+      label: "Theo đường học hành"
+      outcomes:
+        - weight: 1
+          text: "Bạn quyết ngồi lại với sách vở. Những buổi tối dài bên ngọn đèn bắt đầu."
+          pursuit: { main: study }
+    - id: trade
+      label: "Ra chợ học buôn bán"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin theo một người quen ra chợ, học cách cân đong và mặc cả từ những việc nhỏ nhất."
+          pursuit: { main: trade }
+    - id: faith
+      label: "Tìm đến nơi tu hành"
+      outcomes:
+        - weight: 1
+          text: "Bạn dành ngày càng nhiều thời gian nơi thờ tự, và lòng thấy nhẹ đi lạ thường."
+          pursuit: { main: faith }
+    - id: daily
+      label: "Cứ sống bình thường đã"
+      outcomes:
+        - weight: 1
+          text: "Bạn chưa vội chọn. Ngày tháng cứ thế trôi, và mọi lối rẽ vẫn còn đó."
+          effects: { happiness: 1 }
+          pursuit: { main: daily }
+
+- id: milestone_15_unfree
+  status: draft
+  title: "Ngã rẽ tuổi mười lăm"
+  text: "Cổng trường không mở cho thân phận của bạn, nhưng không ai cấm bạn nghĩ về ngày mai. Bạn đã đủ lớn để tìm một lối đi cho riêng mình."
+  when: 'age >= 15 && age <= 17 && (standing == "slave" || standing == "serf")'
+  scene: [day, hearth]
+  weight: 10000
+  once: true
+  choices:
+    - id: trade
+      label: "Dành dụm làm chút buôn bán nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận những việc vặt kiếm thêm, gom từng đồng để một ngày nào đó tự lo cho mình."
+          pursuit: { main: trade }
+    - id: faith
+      label: "Tìm chỗ nương tựa nơi tu hành"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm đến nơi thờ tự, nơi chẳng ai hỏi bạn thuộc về ai."
+          pursuit: { main: faith }
+    - id: gang
+      label: "Theo đám giang hồ trong vùng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhập bọn với những kẻ sống ngoài lề luật lệ. Họ trọng sức hơn trọng lai lịch."
+          effects: { underworld: 2 }
+          pursuit: { main: gang }
+    - id: daily
+      label: "Cúi đầu làm lụng như mọi ngày"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ nếp sống cũ, chờ một cơ hội tốt hơn."
+          pursuit: { main: daily }
+
+- id: milestone_18
+  status: draft
+  title: "Tuổi mười tám"
+  text: "Bạn bước vào tuổi trưởng thành. Cả nhà, hàng xóm và chính bạn đều đang đợi xem bạn sẽ chọn đời mình ra sao."
+  when: "age >= 18 && age <= 20"
+  scene: [day]
+  weight: 10000
+  once: true
+  choices:
+    - id: keep
+      label: "Giữ nguyên hướng đang đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy hướng đi hiện tại vẫn đúng, nên chỉ siết chặt hơn những gì mình đã chọn."
+    - id: civil
+      label: "Thi cử, tìm đường công danh"
+      outcomes:
+        - weight: 1
+          text: "Bạn sửa soạn bút nghiên, nhắm đến con đường quan trường dài và hẹp."
+          pursuit: { main: civil }
+    - id: military
+      label: "Nhập ngũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin vào quân ngũ, đổi cuộc sống quen thuộc lấy kỷ luật và một bộ quân phục."
+          pursuit: { main: military }
+    - id: trade
+      label: "Mở đường làm ăn"
+      outcomes:
+        - weight: 1
+          text: "Bạn gom vốn liếng ít ỏi, bắt đầu những mối buôn đầu tiên của riêng mình."
+          pursuit: { main: trade }
+    - id: gang
+      label: "Theo con đường giang hồ"
+      outcomes:
+        - weight: 1
+          text: "Bạn chọn lối đi ngoài vòng pháp luật, nơi tiền đến nhanh và nợ cũng đến nhanh."
+          pursuit: { main: gang }
+    - id: family
+      label: "Lo cho gia đình trước"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại bên người thân, gánh bớt việc nhà và dựng một mái ấm riêng."
+          pursuit: { main: family }
+
+- id: milestone_job_lost
+  status: draft
+  title: "Hết việc"
+  text: "Công việc không còn là của bạn nữa. Căn nhà bỗng yên ắng lạ, và bạn có thời gian để hỏi mình muốn làm gì tiếp theo."
+  when: "false"
+  scene: [day]
+  weight: 1
+  choices:
+    - id: trade
+      label: "Xoay xở buôn bán nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Bạn gom chút vốn, thử sức ở chợ. Việc không dễ, nhưng ít nhất bạn tự quyết cho mình."
+          pursuit: { main: trade }
+    - id: family
+      label: "Ở nhà lo cho gia đình"
+      outcomes:
+        - weight: 1
+          text: "Bạn dành thời gian cho người thân, thứ mà lâu nay bạn vẫn nợ họ."
+          effects: { happiness: 1 }
+          pursuit: { main: family }
+    - id: faith
+      label: "Tìm lại lòng mình nơi tu hành"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến nơi thờ tự, ngồi lặng rất lâu rồi thấy lòng đỡ nặng."
+          pursuit: { main: faith }
+    - id: keep
+      label: "Đi tìm việc tương tự"
+      outcomes:
+        - weight: 1
+          text: "Bạn gõ cửa từng nơi quen biết, vẫn giữ hướng đi cũ."
+
+- id: milestone_retired
+  status: draft
+  title: "Nghỉ hưu"
+  text: "Bạn đã nghỉ làm. Buổi sáng đầu tiên không có việc để đi, bạn tự hỏi những năm tháng còn lại sẽ dành cho điều gì."
+  when: "false"
+  scene: [day, hearth]
+  weight: 1
+  choices:
+    - id: family
+      label: "Quây quần với con cháu"
+      outcomes:
+        - weight: 1
+          text: "Nhà đông hơn và ồn hơn, nhưng bạn thấy mình có ích trong từng bữa cơm."
+          effects: { happiness: 2 }
+          pursuit: { main: family }
+    - id: faith
+      label: "Dành thời gian tu hành"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến nơi thờ tự mỗi sớm, sống chậm lại và nghĩ nhiều về những điều đã qua."
+          pursuit: { main: faith }
+    - id: trade
+      label: "Buôn bán nhỏ cho đỡ rảnh"
+      outcomes:
+        - weight: 1
+          text: "Bạn mở một quầy nhỏ trước nhà, bán ít mà quen nhiều người."
+          pursuit: { main: trade }
+    - id: daily
+      label: "Thong thả sống từng ngày"
+      outcomes:
+        - weight: 1
+          text: "Bạn uống trà, đi dạo, nhìn con phố đổi thay mà không vội làm gì."
+          effects: { happiness: 1 }
+          pursuit: { main: daily }

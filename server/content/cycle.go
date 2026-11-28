@@ -71,7 +71,10 @@ type WatchAnswer struct {
 
 // Watch is the Pursuit of watching the living: every Interval years it raises a scene of the mortal world.
 type Watch struct {
-	Name     string      `yaml:"name"` // the display name of the Pursuit
+	Name     string      `yaml:"name"`    // the display name of the Pursuit
+	Group    string      `yaml:"group"`   // the picker group it is listed under
+	Summary  string      `yaml:"summary"` // one line: what it leads to
+	Locked   string      `yaml:"locked"`  // why it is shut while there is nothing to spend or nobody to watch
 	Interval int         `yaml:"interval"`
 	Title    string      `yaml:"title"`
 	Text     string      `yaml:"text"`
@@ -121,8 +124,8 @@ func (b *Bundle) checkCycle(a *Afterlife, bad func(error)) {
 	}
 	b.checkAfterlifeLedger(&c.Ledger, bad)
 	w := c.Watch
-	if w.Name == "" || w.Title == "" || w.Text == "" || w.Away == "" || w.AwayText == "" || w.Interval < 1 {
-		f("watch needs a name, title, text, away answer and an interval of at least 1")
+	if w.Name == "" || w.Group == "" || w.Summary == "" || w.Locked == "" || w.Title == "" || w.Text == "" || w.Away == "" || w.AwayText == "" || w.Interval < 1 {
+		f("watch needs a name, group, summary, locked reason, title, text, away answer and an interval of at least 1")
 	}
 	for _, ans := range []WatchAnswer{w.Bless, w.Haunt} {
 		if ans.Cost < 1 || ans.Cost > 100 || !strings.Contains(ans.Label, "{name}") || !strings.Contains(ans.Text, "{name}") {

@@ -12,7 +12,6 @@ package engine_test
 
 import (
 	"encoding/json"
-	"os"
 	"slices"
 	"strings"
 	"testing"
@@ -23,7 +22,7 @@ import (
 
 func csLoad(t *testing.T) *content.Bundle {
 	t.Helper()
-	c, err := content.Load(os.DirFS("../../../content"))
+	c, err := content.Load(shippedFS())
 	if err != nil {
 		t.Fatalf("content must load: %v", err)
 	}

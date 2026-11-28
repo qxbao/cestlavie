@@ -81,6 +81,7 @@ func startAfterlife(c *content.Bundle, seed uint64, realmID string, memory int, 
 		a.stats[s.ID] = s.Start
 	}
 	a.syncDepth()
+	a.queueMilestone(content.MilestoneArrivePrefix + r.ID)
 	return a
 }
 
@@ -124,14 +125,110 @@ func (a *Afterlife) env() content.Env {
 	return env
 }
 
-// Pursuits lists the Pursuits of the Realm and of the Soul's rank with their availability now.
+// Pursuits lists the Pursuits of the Realm and of the Soul's rank with their availability now, each described
+// for the picker: the line, what counts, the group (the Realm, or the Role for a rank's own) and, while shut,
+// the reason.
 func (a *Afterlife) Pursuits() []PursuitInfo {
 	all := a.allPursuits()
 	out := make([]PursuitInfo, 0, len(all))
 	for _, p := range all {
-		out = append(out, PursuitInfo{ID: p.ID, Name: p.Name, Available: a.available(p)})
+		info := a.describe(p)
+		info.Group = a.pursuitGroup(p)
+		info.Available = a.available(p)
+		if !info.Available {
+			info.LockedReason = a.lockedReason(p)
+		}
+		out = append(out, info)
 	}
 	return out
+}
+
+// pursuitGroup names the group a Pursuit is listed under: the Realm, watching the living, or the Role's own.
+func (a *Afterlife) pursuitGroup(p *content.RealmPursuit) string {
+	switch {
+	case p.ID == content.WatchPursuit:
+		return a.c.Afterlife.Cycle.Watch.Group
+	case slices.ContainsFunc(a.realm.Pursuits, func(q content.RealmPursuit) bool { return q.ID == p.ID }):
+		return a.realm.Name
+	case a.role != nil:
+		return a.role.Name
+	}
+	return a.realm.Name
+}
+
+// describe fills the id, name, line and "what counts" of a Realm Pursuit: the content's own summary, or one
+// derived from where it leads (travel, Gate, Abiding) or what it grows.
+func (a *Afterlife) describe(p *content.RealmPursuit) PursuitInfo {
+	info := PursuitInfo{ID: p.ID, Name: p.Name, Summary: p.Summary}
+	cosmo := a.cosmo
+	switch {
+	case p.ID == content.WatchPursuit:
+		info.Summary = a.c.Afterlife.Cycle.Watch.Summary
+		info.Matters = "Phụng tự"
+	case p.To != "":
+		if info.Summary == "" {
+			if to := a.c.Afterlife.Realm(p.To); to != nil {
+				info.Summary = "Đi tới " + to.Name + "."
+			}
+		}
+		info.Matters = cosmo.Requirement(p.When)
+	case p.Gate:
+		if info.Summary == "" {
+			info.Summary = "Mở cửa luân hồi để chọn kiếp sau."
+		}
+		info.Matters = cosmo.Requirement(p.When)
+	case p.Abide:
+		if info.Summary == "" {
+			info.Summary = "Rời vòng luân hồi, ở lại mãi mãi."
+		}
+		info.Matters = cosmo.Requirement(p.When)
+	default:
+		var up, down, all []string
+		for _, s := range sortedKeys(p.Growth) {
+			all = append(all, cosmo.StatName(s))
+			if p.Growth[s] > 0 {
+				up = append(up, cosmo.StatName(s))
+			} else if p.Growth[s] < 0 {
+				down = append(down, cosmo.StatName(s))
+			}
+		}
+		info.Matters = strings.Join(all, ", ")
+		if info.Summary == "" {
+			info.Summary = growthLine(up, down)
+		}
+	}
+	return info
+}
+
+// growthLine is the derived one-liner of a Pursuit that only changes stats.
+func growthLine(up, down []string) string {
+	switch {
+	case len(up) > 0 && len(down) > 0:
+		return "Tăng " + strings.Join(up, ", ") + ", đổi lại giảm " + strings.Join(down, ", ") + "."
+	case len(up) > 0:
+		return "Tăng " + strings.Join(up, ", ") + "."
+	case len(down) > 0:
+		return "Giảm " + strings.Join(down, ", ") + "."
+	}
+	return "Sống qua ngày, không đổi gì nhiều."
+}
+
+// lockedReason says why the Soul cannot take the Pursuit now.
+func (a *Afterlife) lockedReason(p *content.RealmPursuit) string {
+	switch {
+	case p.ID == content.WatchPursuit:
+		return a.c.Afterlife.Cycle.Watch.Locked
+	case !p.Available(a.env()):
+		if p.Locked != "" {
+			return p.Locked
+		}
+		if r := a.cosmo.Requirement(p.When); r != "" {
+			return "Cần " + r
+		}
+	case p.To != "":
+		return "Chức vụ của bạn chưa có quyền đi tới cõi khác"
+	}
+	return "Chưa đủ điều kiện"
 }
 
 func (a *Afterlife) openPursuits() []string {
@@ -289,6 +386,33 @@ func (a *Afterlife) enter(realmID string) {
 	a.realmSince = a.year - 1 // the year of arrival is the first in the Realm
 	a.main, a.second = a.realm.DefaultPursuit().ID, ""
 	a.syncDepth()
+	a.queueMilestone(content.MilestoneArrivePrefix + realmID)
+}
+
+// milestoneCard raises a queued milestone card at once, ahead of a Role's quest card: "what do you do here?" comes
+// first on arrival. It reports whether the year ends on that decision.
+func (a *Afterlife) milestoneCard(y *Year) bool {
+	if len(a.queue) == 0 || !strings.HasPrefix(a.queue[0], "milestone_") {
+		return false
+	}
+	ev := a.c.Event(a.queue[0])
+	a.queue = a.queue[1:]
+	if ev == nil || len(ev.Choices) == 0 {
+		return false
+	}
+	a.used[ev.ID] = true
+	a.pending, a.status = ev, Deciding
+	y.Decision = a.decisionOf(ev)
+	a.seal(y)
+	a.cur = y
+	return true
+}
+
+// queueMilestone queues the milestone card of that id (when the content has it) as the next Afterlife card.
+func (a *Afterlife) queueMilestone(id string) {
+	if a.c.Event(id) != nil {
+		a.queue = append(a.queue, id)
+	}
 }
 
 // syncDepth makes the Cosmology's depth stat mirror the Depth of the current Realm.
@@ -390,6 +514,9 @@ func (a *Afterlife) stepYear() Year {
 		return y
 	}
 	y.Open = a.openPursuits()
+	if a.milestoneCard(&y) {
+		return y
+	}
 	if a.questCard(&y) {
 		return y
 	}
