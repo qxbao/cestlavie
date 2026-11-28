@@ -21,6 +21,9 @@
       "items": {
         "$ref": "#/definitions/retirement"
       }
+    },
+    "job_search": {
+      "$ref": "#/definitions/job_search"
     }
   },
   "definitions": {
@@ -161,6 +164,62 @@
         "pension": {
           "type": "number",
           "minimum": 0
+        }
+      }
+    },
+    "job_search": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base", "min_raise", "referral_relations", "start_text", "fail_title", "fail_text", "fail_why", "no_better_why", "none_why", "reasons", "sectors"],
+      "properties": {
+        "base": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "chance a search finds work before odds" },
+        "min_raise": { "type": "number", "minimum": 0, "exclusiveMaximum": 1, "description": "pay rise an offer to an employed Life needs, unless it starts at a higher rank" },
+        "referral_relations": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "start_text": { "type": "string", "minLength": 1 },
+        "fail_title": { "type": "string", "minLength": 1 },
+        "fail_text": { "type": "string", "pattern": "\\{why\\}" },
+        "fail_why": { "type": "string", "minLength": 1 },
+        "no_better_why": { "type": "string", "minLength": 1 },
+        "none_why": { "type": "string", "minLength": 1 },
+        "odds": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["mult", "why"],
+            "properties": {
+              "when": { "type": "string", "description": "expr-lang condition as in when, plus recession, state_jobs and work_years" },
+              "mult": { "type": "number", "exclusiveMinimum": 0 },
+              "why": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "reasons": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["experience", "credential", "referral", "rank_up", "sector", "vacancy"],
+          "properties": {
+            "experience": { "type": "string", "pattern": "\\{years\\}" },
+            "credential": { "type": "string", "pattern": "\\{credential\\}" },
+            "referral": { "type": "string", "minLength": 1 },
+            "rank_up": { "type": "string", "minLength": 1 },
+            "sector": { "type": "string", "pattern": "\\{sector\\}" },
+            "vacancy": { "type": "string", "minLength": 1 }
+          }
+        },
+        "sectors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["agriculture", "industry", "services"],
+          "properties": {
+            "agriculture": { "type": "string", "minLength": 1 },
+            "industry": { "type": "string", "minLength": 1 },
+            "services": { "type": "string", "minLength": 1 }
+          }
+        },
+        "credential_names": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "minLength": 1 }
         }
       }
     },

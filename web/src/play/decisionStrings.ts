@@ -9,4 +9,5 @@ export const decisionStrings = {
   lastTime: "Lần trước bạn chọn",
   aside: { button: "Để sau", waiting: "Một quyết định đang chờ bạn", reopen: "Mở lại" },
   affordable: "Đủ tiền",
+  job: { perYear: "/năm", samePay: "bằng lương cũ" },
 } as const;

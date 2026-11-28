@@ -214,7 +214,9 @@ type Spend struct {
 	Residence string `yaml:"residence"`
 	// Plan schedules a card for a later year (a row that promises "next year there will be a card").
 	Plan *PlanHook `yaml:"plan"`
-	when *vm.Program
+	// JobSearch makes the row start the job search, the same as the "Tìm việc" button (job_search in occupations.yml).
+	JobSearch bool `yaml:"job_search"`
+	when      *vm.Program
 }
 
 func (s Spend) Available(env Env) bool { return matches(s.when, env) }
@@ -351,6 +353,12 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 	}
 	for i := range b.Investment.Spends {
 		spend := &b.Investment.Spends[i]
+		if spend.JobSearch {
+			// The row starts the same search as the "Tìm việc" button, so it writes the same line.
+			if b.JobSearch.StartText != "" && spend.Text != b.JobSearch.StartText || spend.Price != 0 || spend.Plan != nil || spend.MaxPerYear != 1 {
+				bad(fmt.Errorf("spend %q: a job_search row is free, plans nothing, is taken once a year and its text is job_search.start_text", spend.ID))
+			}
+		}
 		checkCard("spend", spend.ID, spend.Title, spend.Text, spend.Status, spend.Scene)
 		checkEffects("spend", spend.ID, spend.Effects)
 		if !nonnegativeFinite(spend.Price) || spend.MaxPerYear < 1 || !investmentRisk(spend.Dark, spend.Risk) {

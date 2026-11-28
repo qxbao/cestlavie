@@ -3,7 +3,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Api } from "./api";
 import { gentleField } from "./safety";
-import type { ChoiceTaken, Decision, Entry, Figure, KeptMoment, LifeFact, LifeView, Residence, Year } from "./gen/cestlavie/v1/life_pb";
+import type { ChoiceTaken, Decision, Entry, Figure, InvestmentView, KeptMoment, LifeFact, LifeView, Residence, WorkView, Year } from "./gen/cestlavie/v1/life_pb";
 
 export const SPEEDS = [1, 2, 4, 8, 16] as const;
 export type Speed = (typeof SPEEDS)[number];
@@ -327,6 +327,19 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       if (action === "accept") {
         setShown((year) => year?.work ? { ...year, work: { ...year.work, offers: [] } } : year);
         setSnapshot((view) => view?.work ? { ...view, work: { ...view.work, offers: [] } } : view);
+      }
+      if (action === "search") {
+        // The search runs once a year: the button and the spend row "Tìm việc khác" both show it as taken.
+        const searched = <T extends { work?: WorkView; investments?: InvestmentView }>(view: T): T => ({
+          ...view,
+          work: view.work && { ...view.work, searched: true },
+          investments: view.investments && {
+            ...view.investments,
+            options: view.investments.options.map((o) => (o.jobSearch ? { ...o, taken: true, affordable: false } : o)),
+          },
+        });
+        setShown((year) => (year ? searched(year) : year));
+        setSnapshot((view) => (view ? searched(view) : view));
       }
       replaceYears(res.years);
       if (action === "focus" && target) {

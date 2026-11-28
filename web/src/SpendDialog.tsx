@@ -103,9 +103,11 @@ function Row({ group, unit, busy, asking, onSpend }: {
   const [head] = group.options;
   if (!head) return null;
   const first = head.option;
-  const affordable = groupAffordable(group);
+  // A row already used this year (the job search, once a year from here or from "Tìm việc") stays in place, disabled.
+  const taken = "taken" in first && first.taken;
+  const affordable = taken || groupAffordable(group);
   const single = group.options.length === 1;
-  const hint = "hint" in first && first.hint ? first.hint : "";
+  const hint = taken ? vi.work.searched : "hint" in first && first.hint ? first.hint : "";
   const lines = [single ? describe(first) : "", affordable ? "" : `· ${vi.money.unaffordable}`].filter(Boolean).join(" ");
   const description = (
     <>
@@ -120,7 +122,7 @@ function Row({ group, unit, busy, asking, onSpend }: {
       <li>
         <button
           type="button"
-          disabled={busy || !option.affordable}
+          disabled={busy || !option.affordable || taken}
           data-dark={isDark(option)}
           data-plan={isPlan(option)}
           onClick={() => onSpend(option)}

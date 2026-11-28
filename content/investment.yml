@@ -496,21 +496,21 @@ spends:
     plan: {event: business_offer, in_years: 1}
   - id: look_for_other_job
     title: "Tìm việc khác"
-    text: "Bạn nhắn người quen, xem tin tuyển người và thử gõ cửa vài chỗ khác."
-    hint: "Miễn phí. Năm sau sẽ có tin về chỗ làm khác. Sau mỗi lần tìm, bạn phải đợi vài năm mới tìm tiếp được."
-    status: reviewed
+    text: "Bạn bắt đầu đi tìm việc: nhắn người quen, xem tin tuyển người và gõ cửa vài chỗ."
+    hint: "Miễn phí, mỗi năm một lần. Năm sau sẽ có vài chỗ để chọn, hoặc biết vì sao chưa nơi nào nhận."
+    status: draft
     scene: [desk]
-    when: 'age >= 18 && age <= 62 && !retired && !in_prison && !facts.job_search_rest'
+    when: 'age >= 18 && age <= 62 && !retired && !in_prison'
     price: 0
     max_per_year: 1
-    plan: {event: job_search_result, in_years: 1}
+    job_search: true
   - id: try_dream_job
     title: "Thử sức với công việc từng mong muốn"
     text: "Bạn gạt chuyện lương lậu sang một bên và gửi hồ sơ vào chỗ mình vẫn mơ ước từ lâu."
-    hint: "Miễn phí. Năm sau sẽ có tin trả lời. Sau mỗi lần thử, bạn phải đợi vài năm mới thử lại được."
-    status: reviewed
+    hint: "Miễn phí, mỗi năm một lần. Năm sau sẽ có tin trả lời."
+    status: draft
     scene: [desk]
-    when: 'age >= 18 && age <= 50 && !retired && !in_prison && !facts.job_search_rest'
+    when: 'age >= 18 && age <= 50 && !retired && !in_prison'
     price: 0
     max_per_year: 1
     plan: {event: dream_job_try, in_years: 1}

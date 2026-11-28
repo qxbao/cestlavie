@@ -115,6 +115,8 @@ type ChoiceOption struct {
 	Price  float64 `json:"price,omitempty"`
 	// EndsSoul marks an option that closes the Soul (Abiding): auto mode never takes it.
 	EndsSoul bool `json:"ends_soul,omitempty"`
+	// Offer is the job behind an option of the job board: rank, pay and the reason it is offered.
+	Offer *JobOffer `json:"offer,omitempty"`
 }
 
 // Decision is the pending decision card.
@@ -236,6 +238,7 @@ type Life struct {
 	work            employment
 	resume          resumeRank // the step a Life fell back to after losing a job above the lowest step (arc_hooks.go)
 	applicationYear int
+	jobSearchYear   int // the year of the last job search; its result comes the year after (jobsearch.go)
 	credentials     map[string]bool
 	credentialYear  int
 	focus           string
@@ -607,6 +610,7 @@ func (l *Life) stepYearRaw() Year {
 	}
 	l.advanceFocus()
 	y.Entries = append(y.Entries, l.advanceWork()...)
+	y.Entries = append(y.Entries, l.resolveJobSearch()...)
 	y.Open = l.openPursuits()
 	y.Entries = append(y.Entries, l.systemLines(age)...)
 	y.Entries = append(y.Entries, l.drawMoments(age, len(y.Entries))...)
@@ -617,9 +621,11 @@ func (l *Life) stepYearRaw() Year {
 		}
 	}
 
-	if card := l.jobOfferCard(); card != nil {
+	card, missed := l.jobOfferCard()
+	if card != nil {
 		return l.stopForCard(y, card)
 	}
+	y.Entries = append(y.Entries, missed...)
 
 	if ev := l.pickEvent(); ev != nil {
 		l.used[ev.ID] = true

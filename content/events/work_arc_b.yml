@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../schema/events.schema.json
 # Work, extensions (ADR 0013 decision 8, part B): offers through a friend, an ex-colleague or a relative who puts you
-# forward (the `employment: search` hook opens the job board next year); the free plan rows "Tìm việc khác" and "Thử
-# sức với công việc từng mong muốn" (investment.yml) with their cooldown (the fact job_search_rest); the civil-service
+# forward (the `employment: search` hook opens the job board next year); the free plan row "Thử sức với công việc từng
+# mong muốn" (investment.yml; "Tìm việc khác" starts the engine's job search, occupations.yml job_search); the civil-service
 # exam with a year of study, competition and an age limit; state job assignment in the socialist years; a job lost
 # after taking on more makes the next job in the same trade restart one step lower (engine, arc_hooks.go).
 # Draft: only a human approves.
@@ -11,7 +11,7 @@
   status: reviewed
   title: "Bạn thân giới thiệu việc"
   text: "Người bạn thân đang làm ở chỗ thiếu người, bảo đã ghi sẵn tên bạn vào danh sách, chỉ chờ bạn gật đầu."
-  when: 'age >= 20 && age <= 60 && !retired && kin.close.friend > 0 && !facts.job_search_rest'
+  when: 'age >= 20 && age <= 60 && !retired && kin.close.friend > 0'
   scene: [day, desk]
   weight: 3
   small: true
@@ -24,8 +24,6 @@
           effects: { relations: 2, happiness: 1 }
           kin: [{ role: friend, bond: 3 }]
           employment: search
-          facts: { set: [job_search_rest] }
-          plan: { event: job_search_rest_end, in_years: 2 }
         - weight: 1
           text: "Người phụ trách nghe xong rồi lắc đầu bảo chỗ đó vừa có người nhận. Bạn thân rối rít xin lỗi, khiến bạn chỉ thấy ngại ngùng hơn là buồn."
           effects: { happiness: -1 }
@@ -40,7 +38,7 @@
   status: reviewed
   title: "Lời nhắn từ đồng nghiệp cũ"
   text: "Một người từng làm chung nhắn bảo chỗ mới của họ đang cần người thạo việc như bạn, và họ đã tiến cử tên bạn với cấp trên."
-  when: 'age >= 22 && age <= 58 && !retired && occupation != "" && occupation_years >= 3 && !facts.job_search_rest'
+  when: 'age >= 22 && age <= 58 && !retired && occupation != "" && occupation_years >= 3'
   scene: [day, desk]
   weight: 3
   small: true
@@ -52,8 +50,6 @@
           text: "Đồng nghiệp cũ dắt bạn vào gặp thẳng người phụ trách. Nhờ có lời nói đỡ, hồ sơ của bạn được duyệt ngay, sang năm sẽ có vài chỗ để chọn."
           effects: { relations: 1, happiness: 1 }
           employment: search
-          facts: { set: [job_search_rest] }
-          plan: { event: job_search_rest_end, in_years: 2 }
         - weight: 1
           text: "Vị trí ấy vừa có người khác nhận mất. Đồng nghiệp cũ dặn có suất mới sẽ báo bạn ngay."
     - id: stay_put
@@ -67,7 +63,7 @@
   status: reviewed
   title: "Người nhà tiến cử"
   text: "Anh chị em trong nhà báo chỗ quen đang thiếu người, đã mở lời giới thiệu bạn với người phụ trách."
-  when: 'age >= 18 && age <= 55 && !retired && alive.sibling > 0 && !facts.job_search_rest'
+  when: 'age >= 18 && age <= 55 && !retired && alive.sibling > 0'
   scene: [day, hearth]
   weight: 3
   small: true
@@ -80,15 +76,11 @@
           effects: { relations: 2 }
           kin: [{ role: sibling, bond: 3 }]
           employment: search
-          facts: { set: [job_search_rest] }
-          plan: { event: job_search_rest_end, in_years: 2 }
         - weight: 1
           bad: true
           text: "Chỗ ấy gật đầu nhận, nhưng biết bạn đi cửa người nhà nên đồng nghiệp xung quanh giữ kẽ, chẳng ai chịu mở lòng."
           effects: { relations: -2, happiness: -1 }
           employment: search
-          facts: { set: [job_search_rest] }
-          plan: { event: job_search_rest_end, in_years: 2 }
     - id: find_own
       label: "Tự đi xin, không nhờ người nhà"
       outcomes:
@@ -96,32 +88,7 @@
           text: "Bạn bảo muốn tự lực cánh sinh. Anh chị em nghe vậy hơi hụt hẫng nhưng cũng tôn trọng, không nhắc lại nữa."
           effects: { happiness: 1 }
 
-# --- The free search rows ---------------------------------------------------------------------------------------------
-- id: job_search_result
-  status: reviewed
-  title: "Hồi âm tìm việc"
-  text: "Sau mấy tuần chạy đôn chạy đáo hỏi han và gửi hồ sơ, cuối cùng cũng có tin về."
-  when: "false"
-  still: 'age >= 18 && !retired'
-  scene: [desk, day]
-  weight: 1
-  outcomes:
-    - weight: 3
-      text: "Vài nơi hẹn ngày gặp mặt. Sang năm bạn sẽ có ít nhiều lời mời để cân nhắc."
-      effects: { happiness: 1 }
-      employment: search
-      facts: { set: [job_search_rest] }
-      plan: { event: job_search_rest_end, in_years: 2 }
-      odds:
-        - { when: 'relations >= 40', mult: 1.4, why: "bạn quen nhiều người sẵn lòng nói giúp" }
-        - { when: 'skills.persuasion >= 25', mult: 1.3, why: "bạn biết cách trình bày mình với người tuyển" }
-    - weight: 2
-      bad: true
-      text: "Phần lớn nơi gửi đơn bặt vô âm tín, vài chỗ từ chối thẳng thừng. Bạn xếp chồng giấy tờ lại, đành chờ dịp khác."
-      effects: { happiness: -2 }
-      facts: { set: [job_search_rest] }
-      plan: { event: job_search_rest_end, in_years: 2 }
-
+# --- The free dream-job row -------------------------------------------------------------------------------------------
 - id: dream_job_try
   status: reviewed
   title: "Tin từ chỗ hằng mong"
@@ -135,8 +102,6 @@
       text: "Họ gọi bạn vào hỏi chuyện, rồi hẹn ngày báo tin. Sang năm bạn sẽ có vài nơi để chọn, trong đó có cả chỗ mình hằng ao ước."
       effects: { happiness: 3, knowledge: 1 }
       employment: search
-      facts: { set: [job_search_rest] }
-      plan: { event: job_search_rest_end, in_years: 3 }
       odds:
         - { when: 'knowledge >= 55', mult: 1.5, why: "học vấn của bạn đủ để người tuyển để mắt đến hồ sơ" }
         - { when: 'skills.scholarship >= 30', mult: 1.3, why: "bạn có kiến thức vững cho vị trí này" }
@@ -145,21 +110,6 @@
       bad: true
       text: "Đơn từ đổ về hàng trăm bản, hồ sơ của bạn lọt thỏm cuối chồng. Bạn nhận lại một tờ thư cảm ơn lịch sự, chấm hết."
       effects: { happiness: -3 }
-      facts: { set: [job_search_rest] }
-      plan: { event: job_search_rest_end, in_years: 3 }
-
-- id: job_search_rest_end
-  status: reviewed
-  title: "Tới lúc tìm việc lại"
-  text: "Đã qua vài năm kể từ đợt bạn đi xin việc lần trước."
-  when: "false"
-  still: 'facts.job_search_rest'
-  scene: [desk]
-  weight: 1
-  outcomes:
-    - weight: 1
-      text: "Bạn thấy đã đến lúc có thể thử sức tìm chỗ mới."
-      facts: { clear: [job_search_rest] }
 
 - id: work_cutback_after_promotion
   status: reviewed

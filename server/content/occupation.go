@@ -109,12 +109,17 @@ func (b *Bundle) loadOccupations(raw []byte, bad func(error)) {
 	var file struct {
 		Occupations []*Occupation    `yaml:"occupations"`
 		Retirement  []RetirementRule `yaml:"retirement"`
+		JobSearch   *JobSearch       `yaml:"job_search"`
 	}
 	if err := decode(raw, &file); err != nil {
 		bad(err)
 		return
 	}
 	b.Occupations, b.Retirement = file.Occupations, file.Retirement
+	b.checkJobSearch(file.JobSearch, bad)
+	if file.JobSearch != nil {
+		b.JobSearch = *file.JobSearch
+	}
 	if n := len(b.Occupations); n < 60 || n > 95 {
 		bad(fmt.Errorf("Occupation catalogue has %d entries, want 60–95", n))
 	}

@@ -975,3 +975,53 @@ retirement:
   - {polity: srv, from: 1995, to: 2075, age: 60, pension: 0.42}
   - {polity: republic_of_india, from: 1995, to: 2075, age: 60, pension: 0.32}
   - {polity: russian_federation, from: 1992, to: 2075, age: 65, pension: 0.40}
+
+# The job search (server/internal/engine/jobsearch.go): the "Tìm việc" button and the free row "Tìm việc khác"
+# (investment.yml) start the same search, once a year. The next year brings the job board or one line naming the
+# strongest reason against the search (the `why` of the lowest multiplier that applied, else fail_why). Each offer on
+# the board shows its rank, yearly pay, the change against the current pay and one reason line.
+job_search:
+  base: 0.78
+  min_raise: 0.05
+  referral_relations: 45
+  start_text: "Bạn bắt đầu đi tìm việc: nhắn người quen, xem tin tuyển người và gõ cửa vài chỗ."
+  fail_title: "Chưa tìm được chỗ làm"
+  fail_text: "Cả năm đi tìm mà chưa được chỗ nào như ý: {why}."
+  fail_why: "lần này chưa gặp nơi nào đang cần người"
+  no_better_why: "có nơi gọi, nhưng không chỗ nào trả hơn chỗ bạn đang làm"
+  none_why: "quanh bạn chưa có chỗ nào tuyển người như bạn"
+  odds:
+    - { when: 'state_jobs', mult: 0.4, why: "việc làm do nhà nước phân công, chỗ tư nhân tuyển người gần như không có" }
+    - { when: 'recession', mult: 0.65, why: "kinh tế đang khó, nhiều nơi còn đang cắt bớt người" }
+    - { when: 'age > 50', mult: 0.7, why: "người tuyển thường chuộng người trẻ hơn" }
+    - { when: 'facts.reeducation || facts.class_label', mult: 0.6, why: "lý lịch của bạn bị soi kỹ, nhiều nơi ngại nhận" }
+    - { when: 'heat >= 50', mult: 0.6, why: "người tuyển đã nghe những lời đồn không hay về bạn" }
+    - { when: 'relations < 15', mult: 0.8, why: "bạn ít người quen để hỏi thăm chỗ làm" }
+    - { when: 'relations >= 50', mult: 1.2, why: "bạn quen nhiều người sẵn lòng nói giúp" }
+    - { when: 'facts.edu in ["vocational", "bachelor", "master", "doctorate"]', mult: 1.15, why: "bạn có bằng cấp để trình ra" }
+    - { when: 'work_years >= 5', mult: 1.15, why: "bạn đã có nhiều năm đi làm" }
+  reasons:
+    experience: "{years} năm bạn {job} được tính"
+    credential: "Hợp với {credential} của bạn"
+    referral: "Người quen giới thiệu"
+    rank_up: "Nơi mới nhận bạn ở bậc cao hơn"
+    sector: "Ngành {sector} đang cần người"
+    vacancy: "Chỗ này đang thiếu người"
+  sectors: { agriculture: "nông nghiệp", industry: "công nghiệp", services: "dịch vụ" }
+  credential_names:
+    school_certificate: "bằng tốt nghiệp trung học"
+    lower_secondary_certificate: "bằng tốt nghiệp trung học cơ sở"
+    trade_certificate: "chứng chỉ nghề"
+    nursing_certificate: "chứng chỉ y tá"
+    imperial_degree: "học vị khoa cử"
+    bachelor_engineering: "bằng Kỹ thuật"
+    bachelor_economics: "bằng Kinh tế – tài chính"
+    bachelor_medicine: "bằng Y – dược"
+    bachelor_education: "bằng Sư phạm"
+    bachelor_law: "bằng Luật"
+    bachelor_chemistry: "bằng Hóa học"
+    bachelor_it: "bằng Công nghệ thông tin"
+    bachelor_arts: "bằng Nghệ thuật"
+    bachelor_military: "bằng Quân sự"
+    master_degree: "bằng thạc sĩ"
+    doctorate_degree: "bằng tiến sĩ"

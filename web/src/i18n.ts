@@ -306,6 +306,7 @@ export const vi = {
     retired: "Đã nghỉ hưu",
     offers: "Lời mời làm việc",
     search: "Tìm việc",
+    searched: "Đã đi tìm năm nay",
     focus: "Trọng tâm",
     error: "Chưa lưu được thay đổi. Bạn thử lại sau.",
     focuses: {
