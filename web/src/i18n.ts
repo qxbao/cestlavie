@@ -5,10 +5,10 @@
 export const vi = {
   welcome: {
     open: "Giới thiệu và cảnh báo nội dung",
-    intro: "Bạn sống qua nhiều Kiếp, từ lúc chào đời đến Phán xét, rồi bước vào Hậu kiếp. Những lựa chọn của bạn có thể để lại dấu vết qua nhiều Kiếp.",
+    intro: "Bạn sống qua hết Kiếp này đến Kiếp khác, từ lúc chào đời đến Phán xét, rồi bước vào Hậu kiếp. Mỗi lựa chọn đều có thể để lại dấu vết sang tận Kiếp sau.",
     warning: "Cảnh báo nội dung 18+",
-    themes: "Câu chuyện có thể đề cập đến chiến tranh, tội phạm, chế độ nô lệ, ma túy và những chủ đề đen tối khác.",
-    boundaries: "Trò chơi không có nội dung tình dục liên quan đến người chưa thành niên, cũng không hướng dẫn các hành vi nguy hiểm hay phạm pháp ngoài đời.",
+    themes: "Câu chuyện có đề cập đến chiến tranh, tội phạm, chế độ nô lệ, ma túy cùng nhiều mảng tối khác.",
+    boundaries: "Trò chơi tuyệt đối không có nội dung tình dục liên quan đến trẻ vị thành niên, cũng không chỉ dẫn hành vi nguy hiểm hay phạm pháp ngoài đời.",
     acknowledge: "Tôi đã đọc",
   },
   dismissHint: "Đã hiểu",
@@ -40,7 +40,7 @@ export const vi = {
   },
   hints: {
     money: {
-      text: "Bảng này ghi thu nhập, chi phí và các khoản nợ bằng tiền đang lưu hành ở nơi bạn sống.",
+      text: "Bảng này ghi thu nhập, chi tiêu và nợ nần bằng thứ tiền đang lưu hành tại nơi bạn sống.",
       dismiss: "Đã hiểu gợi ý về bảng Tiền",
     },
     judgment: {
@@ -59,14 +59,14 @@ export const vi = {
     autoChoosing: "Tự động chọn…",
     darkTheme: "Giao diện tối",
   },
-  lifeActionFailed: "Chưa thực hiện được thao tác trong Kiếp này. Bạn có thể thử lại.",
+  lifeActionFailed: "Thao tác chưa thực hiện được. Bạn thử lại sau.",
   account: {
     signIn: "Đăng nhập",
     signOut: "Đăng xuất",
     providers: { google: "Google", discord: "Discord", fake: "Tài khoản thử" },
     signedIn: "Đã đăng nhập",
-    signInFailed: "Chưa đăng nhập được. Bạn có thể thử lại.",
-    signOutFailed: "Chưa đăng xuất được. Bạn có thể thử lại.",
+    signInFailed: "Chưa đăng nhập được. Bạn thử lại nhé.",
+    signOutFailed: "Chưa đăng xuất được. Bạn thử lại nhé.",
     sessionFailed: "Chưa tải được thông tin tài khoản.",
   },
   share: {
@@ -75,7 +75,7 @@ export const vi = {
     link: "Liên kết chia sẻ",
     copy: "Sao chép liên kết",
     copied: "Đã sao chép liên kết",
-    copyFailed: "Bạn có thể chọn và sao chép liên kết.",
+    copyFailed: "Chưa sao chép được, bạn chọn liên kết để chép thủ công nhé.",
     createFailed: "Chưa tạo được liên kết chia sẻ.",
     loadFailed: "Không mở được liên kết chia sẻ.",
     replay: "Chơi lại Kiếp này",
@@ -282,7 +282,7 @@ export const vi = {
     dissolvedTitle: "Linh hồn đã tan biến",
     newSoul: "Bắt đầu Linh hồn mới",
     abidedTitle: "Linh hồn đã an trú",
-    abidedText: "Bạn đã dứt vòng luân hồi, ở lại chốn này mãi mãi.",
+    abidedText: "Bạn đã dứt vòng luân hồi, an trú nơi này mãi mãi.",
     roleTitle: "Vai trò",
     rank: "Bậc",
     reigning: "Đang trị vì",
@@ -307,7 +307,7 @@ export const vi = {
   },
   chronicle: {
     title: "Biên niên sử",
-    loadFailed: "Chưa tải được Biên niên sử. Bạn có thể thử lại.",
+    loadFailed: "Chưa tải được Biên niên sử. Bạn thử lại nhé.",
     empty: "Chưa có Linh hồn nào khép lại hành trình.",
     life: "Kiếp",
     faith: "Tôn giáo",
@@ -338,7 +338,7 @@ export const vi = {
     generation: "đời thứ",
     blessed: "được ban phúc",
     haunted: "bị quấy nhiễu",
-    starving: "Không còn ai thắp hương cho bạn. Bạn đang đói khát.",
+    starving: "Chẳng còn ai thắp hương cho bạn. Linh hồn đang đói khát.",
   },
   skillsTitle: "Kỹ năng",
   legacyTitle: "Di sản",
