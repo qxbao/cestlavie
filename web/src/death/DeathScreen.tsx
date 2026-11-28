@@ -88,7 +88,7 @@ export function DeathScreen({ run, features }: { run: LifeRun; features?: GameAp
 
   const moments = pickMoments(run.feed, life.livesLived, {
     year: life.year, age: life.age, line: life.deathLine, picture: deathPicture,
-  });
+  }, run.kept);
   const short = life.age < 1;
   const steps: Step[] = short ? [{ kind: "epitaph" }] : [
     ...moments.map((_, index): Step => ({ kind: "moment", index })),

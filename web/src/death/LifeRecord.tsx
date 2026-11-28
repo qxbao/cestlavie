@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { GameApi } from "../api";
-import type { LifeView } from "../gen/cestlavie/v1/life_pb";
+import type { FocusShare, Figure, LifeView } from "../gen/cestlavie/v1/life_pb";
 import { label, vi } from "../i18n";
 import { compactMoney, compactNumber, nominalMoney } from "../money";
 import { StatBars } from "../play/bars";
@@ -29,6 +29,24 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+/** "Mai, 34 tuổi · Nam, mất lúc 5 tuổi": one line per child, as they stand at the end of the Life. */
+function ChildLines({ kids }: { kids: Figure[] }) {
+  if (kids.length === 0) return <p className="text-fg-2">{strings.record.noChildren}</p>;
+  return (
+    <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
+      {kids.map((c) => <li key={c.id} className="border-b border-line/60 py-1">{strings.record.childLine(c.name, c.age, c.alive)}</li>)}
+    </ul>
+  );
+}
+
+/** "Gia đình & bạn bè 45%, Nghề nghiệp 30% và Học hỏi 15%": the three Focuses that took the most adult years. */
+function adultYearsLine(shares: readonly FocusShare[]): string {
+  const total = shares.reduce((sum, f) => sum + f.years, 0);
+  const top = shares.slice(0, 3).map((f) => `${f.name} ${Math.round((f.years / total) * 100)}%`);
+  const list = top.length > 1 ? `${top.slice(0, -1).join(", ")} và ${top.at(-1)}` : top[0] ?? "";
+  return strings.record.adultYears(list);
+}
+
 /** The life record page: facts, Legacy, the life map and survival curve, the people, the moments and sharing. */
 export function LifeRecord({ life, moments, features }: { life: LifeView; moments: Moment[]; features?: GameApi }) {
   const residence = life.residence;
@@ -38,6 +56,7 @@ export function LifeRecord({ life, moments, features }: { life: LifeView; moment
   const living = life.figures.filter((f) => f.alive && f.role !== "enemy" && f.role !== "accomplice" && f.role !== "ex").length;
   const pursuit = life.pursuits.find((p) => p.id === life.pursuitMain)?.name;
   const work = life.work;
+  const kids = life.figures.filter((f) => f.role === "child");
   const people = life.figures.filter((f) => f.role !== "enemy" || !f.alive).slice(0, 10);
   const worth = money?.netWorth;
   return (
@@ -91,11 +110,18 @@ export function LifeRecord({ life, moments, features }: { life: LifeView; moment
           <ol className="space-y-3">
             {moments.map((m) => (
               <li key={m.id} className="grid grid-cols-[5.5rem_1fr] gap-3">
-                <span className="font-pixel text-xl leading-tight text-son">{m.year}<br /><span className="text-fg-2">{vi.sidePanels.age(m.age)}</span></span>
+                <span className="font-pixel text-xl leading-tight text-son">{m.kind === "kept" && <span aria-label={strings.kinds.kept}>★ </span>}{m.year}<br /><span className="text-fg-2">{vi.sidePanels.age(m.age)}</span></span>
                 <p className="font-display text-lg leading-snug">{m.line}</p>
               </li>
             ))}
           </ol>
+        </Section>
+      )}
+
+      {(kids.length > 0 || life.focusYears.length > 0 || life.age >= 18) && (
+        <Section title={strings.record.lookBack}>
+          <ChildLines kids={kids} />
+          {life.focusYears.length > 0 && <p className="font-display text-lg leading-snug">{adultYearsLine(life.focusYears)}</p>}
         </Section>
       )}
 

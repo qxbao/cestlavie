@@ -2,7 +2,7 @@ import { vi } from "./i18n";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Api } from "./api";
-import type { ChoiceTaken, Decision, Entry, Figure, LifeFact, LifeView, Residence, Year } from "./gen/cestlavie/v1/life_pb";
+import type { ChoiceTaken, Decision, Entry, Figure, KeptMoment, LifeFact, LifeView, Residence, Year } from "./gen/cestlavie/v1/life_pb";
 
 export const SPEEDS = [1, 2, 4, 8, 16] as const;
 export type Speed = (typeof SPEEDS)[number];
@@ -49,6 +49,18 @@ type ShownYear = Year & { pictureTerritory?: string };
 export type Stage = "life" | "judgment" | "afterlife" | "gate" | "potion" | "imprint" | "end" | "kalpa" | "dissolved" | "abiding";
 export const stageOf = (life: LifeView | null | undefined): Stage => (life?.stage || "life") as Stage;
 
+/** A ledger line the player stars (Kỷ niệm); the server keeps at most this many per Life. */
+export type MomentTarget = { lifeNo: number; year: number; age: number; afterlife: boolean; text: string };
+export const MAX_KEPT_MOMENTS = 12;
+export const momentKey = (m: Pick<MomentTarget, "lifeNo" | "year" | "afterlife" | "text">) => `${m.lifeNo}|${m.year}|${m.afterlife ? 1 : 0}|${m.text.trim()}`;
+
+/** A short notice over the play screen: the run stopped on (sticky) or paused at (a toast) a big event of the Life. */
+export type RunNotice = { kind: string; sticky: boolean };
+
+/** How long a run at 4× or faster rests on a big event, in real milliseconds. */
+const MAJOR_PAUSE_MS = 1_400;
+const reducedMotion = () => typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
 /** A uniform random index, drawn once per card (kept out of the hook body so renders stay pure). */
 const randomIndex = (n: number) => Math.floor(Math.random() * n);
 
@@ -85,6 +97,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const [paused, setPaused] = useState(false);
   const [skipping, setSkipping] = useState(false);
   const [auto, setAuto] = useState(false);
+  const [kept, setKept] = useState<KeptMoment[]>([]);
+  const [notice, setNotice] = useState<RunNotice | null>(null);
   const [spendingOpen, setSpendingOpen] = useState(false);
   const [speed, setSpeed] = useState<Speed>(1);
   // The shown year is in progress: begun, its lines being revealed one by one, not yet at its end.
@@ -192,6 +206,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       bufferedYears.current = [];
       reopenedLife.current = res.life?.residence?.historyNotes?.length ? res.life : undefined;
       setAuto(false);
+    setKept(res.life?.keptMoments ?? []);
+    setNotice(null);
     setSpendingOpen(false);
       setShown(null);
       shownYear.current = 0;
@@ -275,6 +291,10 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     },
     onError: () => setAuto(false),
   });
+  const starMoment = useMutation({
+    mutationFn: (moment: MomentTarget) => api.starMoment({ lifeId: life!.lifeId, moment }),
+    onSuccess: (res) => setKept(res.keptMoments),
+  });
   const setPursuit = useMutation({
     mutationFn: (p: { main: string; secondary: string }) =>
       api.setPursuit({
@@ -349,6 +369,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     const settle = (year: Year, skipped: boolean) => {
       if (year.decision) setDecision(year.decision);
       if (year.died && !(skipped && stage === "judgment" && hasPendingScene)) setDead(true);
+      if (skipped && year.major && !year.decision && !year.died) setNotice({ kind: year.majorKind, sticky: true });
     };
     const canAskMore = stage === "afterlife" && !!lifeId && decisionNo !== undefined;
 
@@ -365,6 +386,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       shownYear.current = year.year;
       setQueue(q);
       setFeed((f) => [...f, { kind: "year", year, lifeNo }]);
+      setNotice(null);
       setShown(year);
       if (year.figures?.length) setRoster({ year: year.year, figures: year.figures });
       if (year.factsChanged) setFacts(year.facts ?? []);
@@ -384,6 +406,12 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       if (!year) return;
       settle(year, false);
       if (year.decision || year.died) return;
+      // A fast run rests a moment on a big event, with a one-line toast.
+      if (year.major && speed >= 4 && !reducedMotion() && q.length > 0) {
+        setNotice({ kind: year.majorKind, sticky: false });
+        timer = setTimeout(next, MAJOR_PAUSE_MS);
+        return;
+      }
       // An Afterlife stretch ends at the server's simulation cap: ask for more.
       if (q.length === 0) {
         if (canAskMore) askMore({ lifeId: lifeId!, decisionNo: decisionNo! });
@@ -411,7 +439,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         }
         return;
       }
-      const stopAt = q.findIndex((year) => year.decision || year.died);
+      const stopAt = q.findIndex((year) => year.decision || year.died || year.major);
       const years = stopAt < 0 ? q : q.slice(0, stopAt + 1);
       const tail = years.at(-1);
       // An Afterlife response may end at the server's simulation cap. Hold these years until the
@@ -535,6 +563,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     /** Entries of the year in progress that the ledger shows (undefined: the last year is fully shown). */
     revealed: yearOpen ? revealed : undefined,
     spendingOpen, skipping,
+    notice, dismissNotice: () => setNotice(null),
+    /** The Moments (Kỷ niệm) starred in this Soul, with the star toggle and whether the Life has room for one more. */
+    kept, toggleMoment: (m: MomentTarget) => starMoment.mutate(m), momentBusy: starMoment.isPending,
     auto,
     autoChoosing: !!autoChoices?.length,
     /** The option auto mode will choose when its countdown ends (chosen when the card appears). */
@@ -548,6 +579,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     canSkip: !spendingOpen && !decision && !scene && !deathScreen && !abided
       && (!!retryAdvance || (!skipping && (advance.isPending || (!controlBusy && (queue.length > 0 || yearOpen))))),
     skipToDecision: () => {
+      setNotice(null);
       if (retryAdvance) askMore(retryAdvance);
       setSkipping(true);
     },

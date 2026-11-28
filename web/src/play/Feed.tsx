@@ -2,7 +2,7 @@ import { memo, useMemo, useState } from "react";
 import type { CurrencyConversion, Entry, HistoryNote, Year } from "../gen/cestlavie/v1/life_pb";
 import { vi } from "../i18n";
 import { moneyNumber } from "../money";
-import type { FeedItem } from "../useLifeRun";
+import { MAX_KEPT_MOMENTS, momentKey, type FeedItem, type MomentTarget } from "../useLifeRun";
 import { play } from "./strings";
 
 export function ConversionLine({ text, conversion }: { text: string; conversion: CurrencyConversion }) {
@@ -83,7 +83,7 @@ function HistoryNoteLine({ note }: { note: HistoryNote }) {
 
 /** One row of "Ghi chép cuộc đời": a single entry, note or decision, with the age it happened at. */
 type Row =
-  | { kind: "entry"; key: string; age: string; year?: number; entry: Entry; milestone: boolean }
+  | { kind: "entry"; key: string; age: string; year?: number; entry: Entry; milestone: boolean; moment?: MomentTarget }
   | { kind: "note"; key: string; age: string; year?: number; note: HistoryNote }
   | { kind: "decision"; key: string; age: string; title: string; choice?: string };
 
@@ -96,6 +96,7 @@ function ageLabel(age: number, afterlife: boolean): string {
 function rowsOf(feed: FeedItem[], notes: Map<number, HistoryNote[]>, limit: number, revealed?: number): Row[] {
   const rows: Row[] = [];
   let lastAge = "";
+  let at = { lifeNo: 0, year: 0, age: 0, afterlife: false }; // where the stream is, for the lines of a choice
   const chronological: Row[][] = [];
   // The year still being played: only its first `revealed` lines are in the ledger.
   const playing = revealed === undefined ? -1 : feed.findLastIndex((item) => item.kind === "year");
@@ -105,12 +106,14 @@ function rowsOf(feed: FeedItem[], notes: Map<number, HistoryNote[]>, limit: numb
       const { year } = item;
       const age = ageLabel(year.age, !!year.realmId);
       lastAge = age;
+      at = { lifeNo: item.lifeNo, year: year.year, age: year.age, afterlife: !!year.realmId };
       const last = year.entries.length - 1;
       year.entries.forEach((entry, j) => {
         if (!entry.text.trim() && !entry.conversion) return;
         group.push({
           kind: "entry", key: `${i}.${j}`, age, year: year.year, entry,
           milestone: (year.age === 0 && j === 0 && !year.realmId) || (year.died && j === last),
+          moment: entry.conversion ? undefined : { ...at, text: entry.text.trim() },
         });
       });
       const total = group.length;
@@ -123,7 +126,10 @@ function rowsOf(feed: FeedItem[], notes: Map<number, HistoryNote[]>, limit: numb
       const age = item.age === undefined ? lastAge : ageLabel(item.age, !!item.afterlife);
       if (item.decision) group.push({ kind: "decision", key: `${i}.d`, age, title: item.decision, choice: item.choice });
       item.entries.forEach((entry, j) => {
-        if (entry.text.trim()) group.push({ kind: "entry", key: `${i}.${j}`, age, entry, milestone: false });
+        if (entry.text.trim()) {
+          const place = item.age === undefined ? at : { ...at, age: item.age, afterlife: !!item.afterlife };
+          group.push({ kind: "entry", key: `${i}.${j}`, age, entry, milestone: false, moment: { ...place, text: entry.text.trim() } });
+        }
       });
     }
     chronological.push(group);
@@ -135,11 +141,25 @@ function rowsOf(feed: FeedItem[], notes: Map<number, HistoryNote[]>, limit: numb
   return rows.slice(0, limit);
 }
 
-const RowLine = memo(function RowLine({ row }: { row: Row }) {
+function StarButton({ starred, disabled, onClick }: { starred: boolean; disabled: boolean; onClick: () => void }) {
+  return (
+    <button type="button" className="ledger-star" aria-pressed={starred} disabled={disabled && !starred}
+      aria-label={starred ? play.feed.unstar : play.feed.star} title={disabled && !starred ? play.feed.starFull(MAX_KEPT_MOMENTS) : starred ? play.feed.unstar : play.feed.star}
+      onClick={onClick}>
+      <span aria-hidden="true">{starred ? "★" : "☆"}</span>
+    </button>
+  );
+}
+
+const RowLine = memo(function RowLine({ row, starred, full, onStar }: {
+  row: Row; starred: boolean; full: boolean; onStar?: (m: MomentTarget) => void;
+}) {
+  const moment = row.kind === "entry" ? row.moment : undefined;
   return (
     <li className="ledger-row ink-in" data-year={"year" in row && row.year ? row.year : undefined}>
       <span className="ledger-age" title={"year" in row && row.year ? String(row.year) : undefined}>{row.age}</span>
-      <span className="min-w-0">
+      <span className="min-w-0 ledger-body">
+        {moment && onStar && <StarButton starred={starred} disabled={full} onClick={() => onStar(moment)} />}
         {row.kind === "entry" && <EntryText entry={row.entry} milestone={row.milestone} />}
         {row.kind === "note" && <HistoryNoteLine note={row.note} />}
         {row.kind === "decision" && (
@@ -157,7 +177,11 @@ const PAGE = 200;
 
 /** "Ghi chép cuộc đời" (1in8b's life record): one line per event, newest first. History notes show once per
  *  Territory when asked for. */
-export function Feed({ feed, showNotes, revealed }: { feed: FeedItem[]; showNotes: boolean; revealed?: number }) {
+export function Feed({ feed, showNotes, revealed, kept = [], onStar }: {
+  feed: FeedItem[]; showNotes: boolean; revealed?: number;
+  /** The Moments starred in this Soul; a star toggles through `onStar`. */
+  kept?: readonly { lifeNo: number; year: number; afterlife: boolean; text: string }[]; onStar?: (m: MomentTarget) => void;
+}) {
   const [limit, setLimit] = useState(PAGE);
   const notes = useMemo(() => {
     const result = new Map<number, HistoryNote[]>();
@@ -177,14 +201,22 @@ export function Feed({ feed, showNotes, revealed }: { feed: FeedItem[]; showNote
   }, [feed, showNotes]);
   const rows = useMemo(() => rowsOf(feed, notes, limit + 1, revealed), [feed, notes, limit, revealed]);
   const more = rows.length > limit;
+  const keptKeys = useMemo(() => new Set(kept.map(momentKey)), [kept]);
+  const lifeNo = feed.findLast((item) => item.kind === "year")?.lifeNo ?? 0;
+  const keptHere = kept.filter((m) => m.lifeNo === lifeNo).length;
   return (
     <section className="panel min-w-0 overflow-hidden">
       <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 pb-2 pt-3">
         <h2 className="panel-title">{play.feed.title}</h2>
-        <span className="text-xs text-fg-2">{play.feed.newestFirst}</span>
+        <span className="text-xs text-fg-2">
+          {onStar && keptHere > 0 && <>{play.feed.kept(keptHere, MAX_KEPT_MOMENTS)} · </>}{play.feed.newestFirst}
+        </span>
       </div>
       <ol aria-label="Dòng năm" tabIndex={0} className="ledger-scroll wrap-anywhere">
-        {rows.slice(0, limit).map((row) => <RowLine key={row.key} row={row} />)}
+        {rows.slice(0, limit).map((row) => (
+          <RowLine key={row.key} row={row} onStar={onStar} full={keptHere >= MAX_KEPT_MOMENTS}
+            starred={row.kind === "entry" && !!row.moment && keptKeys.has(momentKey(row.moment))} />
+        ))}
         {rows.length === 0 && <li className="px-4 pb-4 text-fg-2">{play.feed.empty}</li>}
       </ol>
       {more && (

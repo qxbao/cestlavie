@@ -1,9 +1,9 @@
-import type { Entry, Year } from "../gen/cestlavie/v1/life_pb";
+import type { Entry, KeptMoment, Year } from "../gen/cestlavie/v1/life_pb";
 import type { ScenePicture } from "../scene/SceneView";
 import type { FeedItem } from "../useLifeRun";
 import { strings } from "./strings";
 
-export type MomentKind = "birth" | "milestone" | "hardship" | "choice" | "death";
+export type MomentKind = "birth" | "milestone" | "hardship" | "choice" | "death" | "kept";
 
 /** One highlight of the Life: a diorama, the age and one line. */
 export interface Moment {
@@ -57,12 +57,19 @@ function candidateOf(item: FeedItem & { kind: "year" }, outcome?: Entry[]): Cand
 }
 
 /**
- * Picks the moments to look back on from the feed of the Life that has just ended: its birth, up to six
- * highlights spread over its years (the biggest swings, hardships and decisions taken) and its death.
+ * Picks the moments to look back on from the feed of the Life that has just ended. The lines the player starred
+ * (Kỷ niệm) lead; then its birth and highlights spread over its years (the biggest swings, hardships and decisions
+ * taken) fill what is left of MAX_MOMENTS; the death closes the list.
  */
 export function pickMoments(feed: FeedItem[], lifeNo: number, death: {
   year: number; age: number; line: string; picture: ScenePicture;
-}): Moment[] {
+}, kept: readonly KeptMoment[] = []): Moment[] {
+  const starred: Moment[] = kept.filter((k) => k.lifeNo === lifeNo && !k.afterlife).map((k, i) => ({
+    id: `kept:${i}`, year: k.year, age: k.age, kind: "kept", kicker: strings.kinds.kept, line: k.text,
+    picture: feed.find((item): item is FeedItem & { kind: "year" } =>
+      item.kind === "year" && item.lifeNo === lifeNo && item.year.year === k.year)?.year.picture ?? { kind: "life" },
+  }));
+  const room = Math.max(0, MAX_MOMENTS - 1 - starred.length);
   const candidates: Candidate[] = [];
   let birth: Candidate | undefined;
   feed.forEach((item, index) => {
@@ -75,7 +82,7 @@ export function pickMoments(feed: FeedItem[], lifeNo: number, death: {
   });
 
   const picks: Candidate[] = [];
-  const count = Math.min(MAX_PICKS - (birth ? 1 : 0), candidates.length);
+  const count = Math.max(0, Math.min(Math.min(MAX_PICKS, room) - (birth && room > 0 ? 1 : 0), candidates.length));
   for (let slice = 0; slice < count; slice++) {
     const from = Math.floor((slice * candidates.length) / count);
     const to = Math.floor(((slice + 1) * candidates.length) / count);
@@ -84,7 +91,7 @@ export function pickMoments(feed: FeedItem[], lifeNo: number, death: {
     if (best) picks.push(best);
   }
 
-  const moments: Moment[] = [...(birth ? [birth] : []), ...picks].map((c) => ({
+  const moments: Moment[] = [...(birth && room > 0 ? [birth] : []), ...picks].map((c) => ({
     id: `${c.year.year}`,
     year: c.year.year,
     age: c.year.age,
@@ -93,6 +100,7 @@ export function pickMoments(feed: FeedItem[], lifeNo: number, death: {
     line: c.line,
     kind: c === birth ? "birth" : c.kind,
   }));
+  moments.unshift(...starred);
   moments.push({
     id: "death", year: death.year, age: death.age, picture: death.picture,
     kicker: strings.kinds.death, line: death.line, kind: "death",

@@ -98,3 +98,6 @@ SELECT * FROM life_shares WHERE key_hash = $1;
 
 -- name: GetSharedSoul :one
 SELECT lives.* FROM life_shares JOIN lives ON lives.id = life_shares.life_id WHERE key_hash = $1;
+
+-- name: SetMoments :exec
+UPDATE lives SET moments = $3 WHERE id = $1 AND soul_id = $2;

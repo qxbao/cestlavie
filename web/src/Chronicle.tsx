@@ -3,7 +3,7 @@ import { useState, type ReactNode } from "react";
 import { playerError, type Api, type GameApi } from "./api";
 import "./death/death.css";
 import { strings } from "./death/strings";
-import type { ChronicleLife, ChronicleSoul, Legacy } from "./gen/cestlavie/v1/life_pb";
+import type { ChronicleLife, ChronicleSoul, KeptMoment, Legacy } from "./gen/cestlavie/v1/life_pb";
 import { LifeIdentity } from "./Identity";
 import { label, vi } from "./i18n";
 import { ShareLifeButton } from "./ShareLifeButton";
@@ -33,7 +33,7 @@ function LegacyBars({ legacy }: { legacy: Legacy }) {
 }
 
 /** One Life as a page of the ledger: portrait, where and when, the Afterlife it went through, the ending and Legacy. */
-export function ChronicleLifeCard({ life, action }: { life: ChronicleLife; action?: ReactNode }) {
+export function ChronicleLifeCard({ life, action, kept = [] }: { life: ChronicleLife; action?: ReactNode; kept?: readonly KeptMoment[] }) {
   const row = (name: string, value: ReactNode) =>
     value ? (
       <div className="flex flex-wrap gap-x-2 text-sm">
@@ -54,6 +54,16 @@ export function ChronicleLifeCard({ life, action }: { life: ChronicleLife; actio
       <h4 className="pr-24 font-display text-xl leading-tight">
         {vi.chronicle.life} {life.no} · {vi.chronicle.kalpa} {life.kalpa} · {life.birthYear} · {life.territoryName} · {life.age} {vi.figures.age}
       </h4>
+      {kept.length > 0 && (
+        <section aria-label={strings.record.keptTitle} className="mt-3 space-y-1 border-t border-line pt-3">
+          <h5 className="text-sm font-semibold text-son">{strings.record.keptTitle}</h5>
+          <ul className="space-y-1 text-sm">
+            {kept.map((m) => (
+              <li key={`${m.year}/${m.text}`}><span aria-hidden="true">★ </span><span className="text-fg-2">{m.year} · {vi.sidePanels.age(m.age)} · </span>{m.text}</li>
+            ))}
+          </ul>
+        </section>
+      )}
       {life.identity && (
         <div className="mt-3">
           <LifeIdentity identity={life.identity} portrait={{ age: life.age }} />
@@ -111,7 +121,7 @@ function SoulPages({ soul, no, features }: { soul: ChronicleSoul; no: number; fe
       </h2>
       <ol className="grid gap-4 lg:grid-cols-2" aria-label={`${vi.chronicle.title} ${no}`}>
         {soul.lives.map((l) => (
-          <ChronicleLifeCard key={l.no} life={l} action={features && (
+          <ChronicleLifeCard key={l.no} life={l} kept={soul.keptMoments.filter((m) => m.lifeNo === l.no)} action={features && (
             <ShareLifeButton api={features} lifeId={soul.lifeId} lifeNo={l.no} displayedYear={l.birthYear + l.age} />
           )} />
         ))}

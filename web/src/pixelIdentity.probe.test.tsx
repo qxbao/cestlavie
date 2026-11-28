@@ -46,7 +46,7 @@ function open(life: LifeView, batch: Year[]) {
     setPursuit: unexpected,
     actOnWork: unexpected,
     listSouls: unexpected,
-    getChronicle: unexpected,
+    getChronicle: unexpected, starMoment: unexpected,
   } satisfies Api;
   return render(
     <QueryClientProvider client={new QueryClient()}>
