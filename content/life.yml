@@ -145,7 +145,7 @@ late_life:
       - { id: spouse_first, spouse: 0.5 }
       - { id: home_to_one, favoured: 0.4 }
       - { id: part_to_cause, cause: 0.2, cause_text: "{pct}% di sản được dành cho một việc thiện theo ý bạn." }
-heat_cooling: 3
+heat_cooling: 2
 # Hedonic adaptation (ADR 0013). Every year Happiness and Relations drift toward a baseline: the part above it fades
 # at gain_fade (about half in a year, most of it in two), the part below it heals at loss_recovery (slower). The
 # baseline is `baseline` plus the delta of every shift whose `when` holds. Shifts read lasting state only:
@@ -166,6 +166,7 @@ adaptation:
         - { when: "bond >= 60", delta: 4 }
         - { when: "facts.widowed && fact_age.widowed < 4", delta: -8 }
         - { when: "facts.divorced && fact_age.divorced < 3", delta: -6 }
+        - { when: "heat >= 40", delta: -12 }
     relations:
       baseline: 50
       gain_fade: 0.5
@@ -180,7 +181,7 @@ adaptation:
         - { when: "facts.widowed && fact_age.widowed < 4", delta: -8 }
         - { when: "facts.divorced && fact_age.divorced < 3", delta: -6 }
 # Roughly one decision card every 2–3 years of a Life.
-event_chance: 0.45
+event_chance: 0.36
 birth_text: Bạn chào đời.
 death_text: "Bạn qua đời vì {cause}."
 death_causes:
