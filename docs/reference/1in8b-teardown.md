@@ -94,8 +94,44 @@ A record of a full playthrough of 1in8b.life (v0.10.96 beta, English UI, desktop
 - In auto mode the card stays a moment with a countdown bar and the pre-selected option highlighted. Tap to stop, Turn off auto, or Hide decision cards.
 
 **Other:**
-- *Spend & invest* modal: it pauses time and shows money saved. Each option has a price, an effect hint and an "on credit" variant: dinner and gifts, a trip with friends or alone, night school, hobby gear or a new pastime, moving to the city or abroad, a bicycle. "Ways of living" sits at the bottom.
+- *Spend & invest* modal: see §4b (studied in full on 2026-11-28, Vietnamese UI, an adult in rural China, 1996).
 - *Toasts* for passive changes ("Your work came to an end this year…").
+
+
+## 4b. Spend & invest dialog in full (vi UI, adult, 2026-11-28)
+
+The structure is reproduced here; the wording is our own summary.
+
+1. **Header:** a small accent kicker "Chi tiêu · đầu tư" and a "Đóng" text button. The header stays fixed while the body scrolls.
+2. **Title:** a serif line "Tiền tiết kiệm <amount>". Under it, one paragraph: amounts are in the player's own currency, this year's income is X, spending changes happiness, relations, health and the future, and time stops while you choose.
+3. **"Nên làm lúc này"** (an uppercase label) introduces about 6 bordered rows chosen for the moment. There are two row types:
+   - **Single action:** bold title on the left, with the effect line under it in grey. The effects are *exact deltas* such as "Quan hệ +4 · Hạnh phúc +2", or arrows for indirect effects such as "Sức khỏe ↑ nếu thường xuyên đạp xe". On the right is the price in monospace, with "quy theo giá Việt Nam" under it, or "Miễn phí".
+   - **Grouped action:** bold title with a one-line description, then **pills**, one per variant, each showing label and price. Examples:
+     - a domestic trip, with one pill per companion (spouse, friends, mother, siblings, alone);
+     - courses and vocational training;
+     - find a new job or work evenings and weekends;
+     - hobbies, with gear for each hobby plus "find a new pastime";
+     - moving to the city or looking for work abroad;
+     - "plan to have a child", with pills to propose it or to look into adoption.
+   - **Plans that schedule a card next year:** "Tìm hiểu việc khởi nghiệp", "Chuẩn bị ứng cử…", "Thử sức với công việc từng mong muốn", "Ngỏ lời chuyện ly hôn". The description ends with "năm sau sẽ có thẻ…".
+4. **"Xem thêm (N)":** a collapsed disclosure holding the rest of the rows.
+   - Goods: TV and fridge, bicycle, motorbike, car.
+   - Spending on people and health: treating friends, allowance and hospital fees for parents, health check-ups.
+   - Night school, donations, and a rental property with three purchase pills.
+   - Unaffordable rows stay listed but are dimmed, with "· Không đủ tiền" at the end of the effect line.
+5. **"Lối sống":** a collapsed disclosure whose summary line shows the current settings ("Giữ tiền ở: Tiền gửi ngân hàng · Tiền hiếu hỉ: chu đáo · Ăn uống: như mọi người"). Inside are labelled groups, each a single-choice pill row followed by an explanation paragraph:
+   - **Đầu tư tiền nhàn rỗi:** bank deposit, bonds, index stocks, a property fund, or picking stocks yourself.
+   - **Tiền hiếu hỉ:** generous, half, or token.
+   - **Họ của con:** the father's or the mother's surname.
+   - **Bảo hiểm:** basic or fuller.
+   - **Ăn uống:** like those around you, lighter and healthier, or eating out.
+   - **Tự động:** toggle pills for recurring spends, each with its frequency ("hằng năm", "hai năm một lần"). Examples are a check-up, courses, a job search, parents' allowance, dinners and gifts, a trip with its companion, treating friends, donations and hobby lessons. An explanation paragraph says when they fire: only when savings are several times the cost.
+6. **Footer:** a centred "Đóng" button.
+
+**What we lack.**
+- **Fields:** exact effect deltas on options, a companion or variant grouping key, and a "why disabled" reason.
+- **Data:** a relevance order for "Nên làm lúc này".
+- **Mechanics:** Lifestyle settings (where savings are kept, gift-giving level, child surname, insurance, diet), recurring automatic spends, and plan rows that schedule next year's card.
 
 ## 5. End of a life
 
