@@ -26,11 +26,13 @@ type PursuitInfo struct {
 // Standing, era, Territory).
 func (l *Life) Pursuits() []PursuitInfo {
 	env := l.env()
+	var boxed any = env // boxed once for every Pursuit
 	out := make([]PursuitInfo, 0, len(l.c.Pursuits))
 	for _, p := range l.c.Pursuits {
+		ok := p.AvailableBoxed(env.Age, boxed)
 		out = append(out, PursuitInfo{
-			ID: p.ID, Name: p.Name, MinAge: p.MinAge, MaxAge: p.MaxAge, Available: p.Available(env),
-			Summary: p.Summary, Matters: p.Matters, Group: p.Group, LockedReason: p.LockedReason(env),
+			ID: p.ID, Name: p.Name, MinAge: p.MinAge, MaxAge: p.MaxAge, Available: ok,
+			Summary: p.Summary, Matters: p.Matters, Group: p.Group, LockedReason: p.LockedReasonFor(env, ok),
 		})
 	}
 	return out

@@ -40,8 +40,9 @@ type BaselineShift struct {
 // BaselineIn is the level the stat returns to in env: the base plus every shift that holds, kept within 0–100.
 func (a *AdaptedStat) BaselineIn(env Env) int {
 	v := a.Baseline
+	var boxed any = env // boxed once: each shift would otherwise copy the whole Env
 	for _, s := range a.Shifts {
-		if out, err := vm.Run(s.program, env); err == nil && out == true {
+		if out, err := run(s.program, boxed); err == nil && out == true {
 			v += s.Delta
 		}
 	}

@@ -10,6 +10,7 @@ import (
 	"math"
 	"math/rand/v2"
 	"runtime"
+	"runtime/debug"
 	"slices"
 	"strings"
 	"sync"
@@ -151,6 +152,9 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 	w := *c.World
 	w.To += endlessWorldYears
 	open.World = &w
+	// A bulk run allocates short-lived environments by the gigabyte; collecting less often, with the live heap
+	// small next to the garbage, cuts about a quarter of its wall time.
+	defer debug.SetGCPercent(debug.SetGCPercent(400))
 	var wg sync.WaitGroup
 	for wk := range workers {
 		wg.Go(func() {
@@ -206,6 +210,9 @@ func runLife(c *content.Bundle, target string, job *content.Occupation, seed uin
 			ch := content.JobDeclineID
 			if d.EventID != content.JobOfferID {
 				ch = d.Choices[pick.IntN(len(d.Choices))].ID
+				if withFamily && wantsFamily(d.EventID) && !investments {
+					ch = d.Choices[0].ID // the first answer of the love arc's cards is the one that goes forward
+				}
 			}
 			if _, err := l.Choose(ch); err != nil {
 				return out, err
@@ -388,4 +395,18 @@ func distribution(vals []float64) Dist {
 		lowSum += v
 	}
 	return Dist{Median: q(0.5), Mean: mean, P10: q(0.1), P90: q(0.9), Std: math.Sqrt(sq / float64(len(vals))), Low10: lowSum / float64(len(low))}
+}
+
+// wantsFamily is true for the cards of the love and family arc that move a relationship forward (meeting,
+// marrying, having a child). A Life that took the Family Pursuit answers them with their first choice, except
+// in a proof-path comparison (WithInvestments), whose Lives answer every card at random as the gates were tuned;
+// every other card is answered at random. Without it a random answer ends a quarter of the dating
+// and a third of the engagements, and barely one Life in forty has a child.
+func wantsFamily(eventID string) bool {
+	for _, prefix := range []string{"love_meet_", "love_arranged_", "love_propose", "love_child_"} {
+		if strings.HasPrefix(eventID, prefix) {
+			return true
+		}
+	}
+	return false
 }

@@ -9,12 +9,17 @@ import (
 // LockedReason says why the Life cannot take the Pursuit at this age and in env ("" when it can): the age
 // window first, then the Pursuit's own `locked` text for its `when` condition.
 func (p *Pursuit) LockedReason(env Env) string {
+	return p.LockedReasonFor(env, p.Available(env))
+}
+
+// LockedReasonFor is LockedReason when the caller already knows whether the Pursuit is available.
+func (p *Pursuit) LockedReasonFor(env Env, available bool) string {
 	switch {
 	case env.Age < p.MinAge:
 		return fmt.Sprintf("Từ %d tuổi", p.MinAge)
 	case env.Age > p.MaxAge:
 		return fmt.Sprintf("Chỉ đến %d tuổi", p.MaxAge)
-	case p.Available(env):
+	case available:
 		return ""
 	case p.Locked != "":
 		return p.Locked

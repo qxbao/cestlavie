@@ -72,13 +72,22 @@ type Pursuit struct {
 
 // Available reports whether the Pursuit can be taken in env (age window and condition).
 func (p *Pursuit) Available(env Env) bool {
-	if env.Age < p.MinAge || env.Age > p.MaxAge {
+	if env.Age < p.MinAge || env.Age > p.MaxAge || p.program == nil {
+		return env.Age >= p.MinAge && env.Age <= p.MaxAge
+	}
+	return p.AvailableBoxed(env.Age, env)
+}
+
+// AvailableBoxed is Available for a caller that checks many Pursuits against one env and has boxed it once
+// (copying the whole Env into an interface for every check was a large share of a bulk run's allocations).
+func (p *Pursuit) AvailableBoxed(age int, env any) bool {
+	if age < p.MinAge || age > p.MaxAge {
 		return false
 	}
 	if p.program == nil {
 		return true
 	}
-	out, err := expr.Run(p.program, env)
+	out, err := run(p.program, env)
 	if err != nil {
 		return false
 	}
