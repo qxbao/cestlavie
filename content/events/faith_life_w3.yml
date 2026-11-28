@@ -1,0 +1,979 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Wave 3 of faith-life decisions: more rites, duties against work or money, doubt, grief, diaspora and state pressure
+# where historical, for each Faith. Faith `other` cards are bound to the Territory and period of the community they
+# show (Sikh, Taoist, Cao Dai, Hoa Hao, Old Believers), since the world data gives that Faith no branches. All cards are draft.
+
+# ---------------------------------------------------------------- christian
+
+- id: faith_w3_christian_midnight_mass
+  status: draft
+  sensitive: true
+  title: "Lễ nửa đêm Giáng sinh"
+  text: "Đêm Giáng sinh, nhà thờ làm lễ lúc nửa đêm. Sáng hôm sau bạn phải có mặt ở chỗ làm từ sớm, và đường về nhà thì xa."
+  when: 'faith == "christian" && age >= 18 && age <= 65'
+  scene: [night]
+  weight: 5
+  once: true
+  choices:
+    - id: attend
+      label: "Dự trọn buổi lễ rồi đi làm trong cơn buồn ngủ"
+      outcomes:
+        - { weight: 2, text: "Tiếng hát trong nhà thờ đầy người làm bạn quên cả mệt. Sáng ra bạn ngáp suốt buổi nhưng vẫn mỉm cười.", effects: { devotion: 3, happiness: 1, health: -1 } }
+        - { weight: 1, bad: true, text: "Bạn ngủ gật trong giờ làm và bị nhắc nhở trước mặt mọi người.", effects: { devotion: 2, money: -0.1 } }
+    - id: early_mass
+      label: "Dự lễ sớm buổi chiều, đi ngủ đúng giờ"
+      outcomes:
+        - { weight: 1, text: "Buổi lễ chiều vắng và lặng hơn, bạn về nhà sớm và ngủ một giấc ngon.", effects: { devotion: 1, health: 1 } }
+
+- id: faith_w3_christian_parish_school
+  status: draft
+  sensitive: true
+  title: "Chọn trường cho đứa trẻ trong nhà"
+  text: "Giáo xứ có một trường học do các sơ trông coi, học phí cao hơn trường công và xa nhà hơn. Người thân khuyên mỗi bên một kiểu."
+  when: 'faith == "christian" && age >= 26 && age <= 50'
+  scene: [day]
+  weight: 5
+  once: true
+  choices:
+    - id: parish
+      label: "Cho học trường của giáo xứ"
+      outcomes:
+        - { weight: 2, text: "Đứa trẻ học nề nếp và thuộc lòng nhiều bài thánh ca. Học phí làm tháng nào nhà bạn cũng phải tính toán.", effects: { devotion: 2, knowledge: 1, money: -0.3 } }
+        - { weight: 1, bad: true, text: "Đường đi xa, đứa trẻ hay mệt và thôi không muốn đến lớp nữa.", effects: { money: -0.3, happiness: -1 } }
+    - id: public
+      label: "Cho học trường công gần nhà"
+      outcomes:
+        - { weight: 1, text: "Đứa trẻ có nhiều bạn cùng xóm, còn bạn tự dạy thêm kinh nguyện vào buổi tối.", effects: { relations: 1, money: 0.1 } }
+
+- id: faith_w3_christian_lent_feast
+  status: draft
+  sensitive: true
+  title: "Mùa Chay và bữa tiệc"
+  text: "Giữa Mùa Chay, đồng nghiệp mời bạn đến tiệc mừng thăng chức của họ, bàn ăn toàn món thịt."
+  when: 'faith == "christian" && age >= 16 && age <= 70'
+  scene: [night, hearth]
+  weight: 5
+  once: true
+  choices:
+    - id: keep_lent
+      label: "Đến dự, chỉ ăn rau và cá"
+      outcomes:
+        - { weight: 2, text: "Người chủ tiệc ngạc nhiên rồi dọn thêm cho bạn một đĩa cá hấp. Cả bàn hỏi bạn về Mùa Chay.", effects: { devotion: 3, relations: 1 } }
+        - { weight: 1, bad: true, text: "Vài người trêu bạn kén ăn, và bạn ngồi gượng gạo đến cuối tiệc.", effects: { devotion: 2, relations: -1 } }
+    - id: eat_all
+      label: "Ăn như mọi người, nghĩ rằng lòng thành mới quan trọng"
+      outcomes:
+        - { weight: 1, text: "Bữa tiệc vui, nhưng về đến nhà bạn vẫn thấy mình nợ một lời với chính mình.", effects: { relations: 2, devotion: -2 } }
+
+- id: faith_w3_christian_after_loss
+  status: draft
+  sensitive: true
+  title: "Giận sau cái tang"
+  text: "Người thân của bạn mất quá sớm sau một trận bệnh. Mỗi lần nghe người ta nói 'đó là ý Chúa', bạn thấy nghẹn ở cổ."
+  when: 'faith == "christian" && age >= 20 && age <= 75'
+  scene: [rain, night]
+  weight: 5
+  once: true
+  choices:
+    - id: talk_priest
+      label: "Tìm đến người chăn dắt giáo xứ và nói hết nỗi giận"
+      outcomes:
+        - { weight: 2, text: "Người ấy không cố giải thích, chỉ ngồi nghe đến hết buổi chiều. Bạn ra về mệt nhưng nhẹ hơn.", effects: { devotion: 2, happiness: 1 } }
+        - { weight: 1, bad: true, text: "Những lời an ủi sáo mòn làm bạn càng thêm xa lạ với nhà thờ.", effects: { devotion: -2, happiness: -1 } }
+    - id: stay_away
+      label: "Bỏ lễ một thời gian, để nỗi đau tự dịu đi"
+      outcomes:
+        - { weight: 1, text: "Mấy tuần trôi qua trong im lặng. Khi quay lại, chỗ ngồi cũ vẫn để trống chờ bạn.", effects: { devotion: -2, happiness: 1 } }
+
+- id: faith_w3_christian_parish_soup
+  status: draft
+  sensitive: true
+  title: "Bữa cháo của giáo xứ"
+  text: "Mùa đông, giáo xứ nấu cháo cho những người không nhà cửa và thiếu người phụ bếp. Cuối tuần là lúc bạn hiếm hoi được nghỉ."
+  when: 'faith == "christian" && age >= 22 && age <= 72'
+  scene: [winter, hearth]
+  weight: 5
+  once: true
+  choices:
+    - id: help
+      label: "Đến phụ bếp và múc cháo"
+      outcomes:
+        - { weight: 1, text: "Có người ăn xong cứ nắm tay bạn không nói được lời nào. Bạn về nhà người ngấm lạnh mà lòng ấm.", effects: { devotion: 2, happiness: 2, relations: 1 }, deeds: [charity] }
+    - id: donate_only
+      label: "Gửi gạo và tiền, nghỉ ngơi ở nhà"
+      outcomes:
+        - { weight: 1, text: "Phần gạo của bạn được cảm ơn trong bản tin tuần sau, còn bạn có một ngày cuối tuần trọn vẹn.", effects: { money: -0.1, health: 1, devotion: 1 } }
+
+- id: faith_w3_christian_catholic_migration
+  status: draft
+  sensitive: true
+  title: "Hồ sơ di cư của họ đạo"
+  text: "Năm ấy tin lan nhanh rằng cả họ đạo sẽ xuống tàu vào phía nam. Người già khóc, người trẻ gói đồ, còn bạn phải quyết định ở hay đi."
+  when: 'faith == "christian" && branch == "catholic" && territory == "vietnam_north" && year >= 1954 && year <= 1955 && age >= 10'
+  scene: [day]
+  weight: 12
+  once: true
+  choices:
+    - id: go_south
+      label: "Theo họ đạo vào phía nam"
+      outcomes:
+        - { weight: 2, text: "Chuyến tàu chật người, bạn đứng suốt đêm giữa tiếng kinh Mân Côi. Đến nơi bạn chỉ còn bộ đồ trên người, nhưng cả họ vẫn ở bên nhau.", effects: { devotion: 3, money: -0.5, relations: 1 } }
+        - { weight: 1, bad: true, text: "Trại tiếp đón đông nghẹt, bạn ốm mất mấy tuần trong gian lều nhỏ.", effects: { devotion: 2, health: -2, money: -0.5 } }
+    - id: stay
+      label: "Ở lại giữ nhà, giữ mộ tổ tiên"
+      outcomes:
+        - { weight: 1, text: "Nhà thờ vắng người hẳn đi. Bạn vẫn thắp nến mỗi tối Chủ nhật bên cửa sổ, nghĩ về những người đã đi xa.", effects: { devotion: 1, happiness: -1, relations: -1 } }
+
+# ---------------------------------------------------------------- muslim
+
+- id: faith_w3_muslim_quran_school
+  status: draft
+  sensitive: true
+  title: "Lớp học đọc kinh buổi chiều"
+  text: "Thầy ở thánh đường nhận dạy các em đọc kinh vào buổi chiều, trùng giờ bạn vẫn phải phụ việc nhà hoặc học thêm bài ở trường."
+  when: 'faith == "muslim" && age >= 6 && age <= 15'
+  scene: [day]
+  weight: 6
+  once: true
+  choices:
+    - id: attend
+      label: "Đến lớp đều mỗi chiều"
+      outcomes:
+        - { weight: 2, text: "Sau một mùa mưa bạn đọc trôi chảy những bài đầu. Thầy gật đầu hài lòng, người nhà thì tự hào.", effects: { devotion: 3, knowledge: 1 } }
+        - { weight: 1, bad: true, text: "Bài ở trường bị bỏ dở, cuối kỳ điểm của bạn tụt xuống.", effects: { devotion: 2, knowledge: -1 } }
+    - id: some_days
+      label: "Đi những ngày rảnh, bù lại việc học ở trường"
+      outcomes:
+        - { weight: 1, text: "Bạn theo kịp bài ở trường, còn phần đọc kinh chỉ tiến chậm.", effects: { knowledge: 1, devotion: 1 } }
+
+- id: faith_w3_muslim_interest_loan
+  status: draft
+  sensitive: true
+  title: "Khoản vay có lãi"
+  text: "Bạn cần vốn để mở rộng việc làm ăn nhỏ. Ngân hàng cho vay ngay, nhưng có lãi, điều mà đạo của bạn cấm."
+  when: 'faith == "muslim" && age >= 25 && age <= 62'
+  scene: [desk, day]
+  weight: 5
+  once: true
+  choices:
+    - id: refuse
+      label: "Không vay, nhờ người trong cộng đồng cho mượn không lãi"
+      outcomes:
+        - { weight: 2, text: "Một người quen cho mượn một nửa số tiền và dặn trả khi nào có. Việc làm ăn lớn chậm hơn dự tính nhưng bạn ngủ yên.", effects: { devotion: 3, relations: 1, money: 0.1 } }
+        - { weight: 1, bad: true, text: "Không đủ vốn, cơ hội năm ấy qua tay người khác.", effects: { devotion: 2, money: -0.2 } }
+    - id: borrow
+      label: "Vay ngân hàng vì không còn đường nào khác"
+      outcomes:
+        - { weight: 1, text: "Việc làm ăn mở rộng được, nhưng mỗi kỳ trả lãi bạn lại thấy day dứt.", effects: { money: 0.3, devotion: -2 } }
+
+- id: faith_w3_muslim_company_dinner
+  status: draft
+  sensitive: true
+  title: "Bữa tiệc cuối năm của công ty"
+  text: "Công ty đặt tiệc cuối năm ở một nhà hàng không có món hợp phép đạo. Người quản lý nói ai vắng mặt sẽ bị coi là không hòa đồng."
+  when: 'faith == "muslim" && territory in ["uk", "usa", "russia", "china"] && age >= 20 && age <= 62'
+  scene: [night]
+  weight: 5
+  once: true
+  choices:
+    - id: attend_light
+      label: "Đến chào mọi người, chỉ gọi món chay và nước"
+      outcomes:
+        - { weight: 2, text: "Bạn ngồi đủ lâu để cụng ly nước chúc mừng. Có đồng nghiệp hỏi thêm về cách bạn ăn uống và cảm ơn bạn đã giải thích.", effects: { relations: 2, devotion: 1 } }
+        - { weight: 1, bad: true, text: "Bàn tiệc ồn ào và bạn thấy mình lạc lõng, ra về sớm.", effects: { relations: -1, devotion: 1 } }
+    - id: skip
+      label: "Từ chối lịch sự và xin tặng quà thay"
+      outcomes:
+        - { weight: 1, text: "Quản lý gật đầu cho qua, nhưng cả phòng nhắc chuyện ấy mấy tuần liền.", effects: { devotion: 2, relations: -1 } }
+
+- id: faith_w3_muslim_burial_day
+  status: draft
+  sensitive: true
+  title: "Lo tang trong ngày"
+  text: "Người thân của bạn mất. Đạo dạy phải an táng sớm, nhưng ở nơi bạn sống thủ tục giấy tờ mất cả vài ngày và nghĩa trang không có khu riêng."
+  when: 'faith == "muslim" && territory in ["uk", "usa", "russia"] && age >= 25 && age <= 80'
+  scene: [rain, day]
+  weight: 5
+  once: true
+  choices:
+    - id: press
+      label: "Chạy khắp các cơ quan để xin làm kịp trong ngày"
+      outcomes:
+        - { weight: 2, text: "Một viên chức thấu hiểu đóng dấu giúp bạn, và buổi tối cả cộng đồng đứng đầy bên huyệt. Bạn kiệt sức nhưng thanh thản.", effects: { devotion: 3, relations: 2, health: -1 } }
+        - { weight: 1, bad: true, text: "Giấy tờ không kịp, bạn ngồi canh người thân thêm hai đêm trong đau xót.", effects: { devotion: 1, happiness: -2 } }
+    - id: wait
+      label: "Chờ làm đủ thủ tục rồi mới an táng"
+      outcomes:
+        - { weight: 1, text: "Mọi việc theo đúng trình tự, nhưng người già trong họ lắc đầu vì thấy phải đợi lâu.", effects: { devotion: -1, relations: -1 } }
+
+- id: faith_w3_muslim_long_summer_fast
+  status: draft
+  sensitive: true
+  title: "Ramadan giữa mùa ngày dài"
+  text: "Ramadan năm nay rơi vào mùa hè phương bắc, mặt trời lặn rất muộn. Một ngày nhịn ăn kéo dài gần mười tám giờ."
+  when: 'faith == "muslim" && territory in ["uk", "russia"] && year >= 2010 && year <= 2040 && age >= 16 && age <= 65'
+  scene: [summer, day]
+  weight: 8
+  once: true
+  choices:
+    - id: full
+      label: "Nhịn trọn như mọi năm"
+      outcomes:
+        - { weight: 2, text: "Bạn nghỉ trưa trong phòng yên tĩnh và uống thật nhiều nước sau giờ mở chay. Tháng ấy qua đi và bạn tự hào vì đã giữ trọn.", effects: { devotion: 4, health: -1 } }
+        - { weight: 1, bad: true, text: "Ngày làm việc dài làm bạn kiệt sức, một buổi chiều bạn suýt ngất trên đường.", effects: { devotion: 3, health: -3 } }
+    - id: adapt
+      label: "Theo giờ của nơi gần xích đạo như vài vị học giả cho phép"
+      outcomes:
+        - { weight: 1, text: "Bạn giữ được sức làm việc, và trò chuyện với người thầy trong cộng đồng để hiểu cách làm ấy cho đúng.", effects: { health: 1, devotion: 1, knowledge: 1 } }
+
+- id: faith_w3_muslim_sadaqa_neighbour
+  status: draft
+  sensitive: true
+  title: "Người hàng xóm hết gạo"
+  text: "Bạn biết nhà hàng xóm đã hết gạo mà không dám nói. Tiền của nhà bạn cũng không dư dả gì."
+  when: 'faith == "muslim" && age >= 20 && age <= 80'
+  scene: [hearth, day]
+  weight: 5
+  once: true
+  choices:
+    - id: give_quiet
+      label: "Gửi gạo kín đáo, không để họ biết người gửi"
+      outcomes:
+        - { weight: 1, text: "Sáng hôm sau bao gạo đã nằm trước cửa nhà họ. Họ không bao giờ hỏi, và bạn cũng không nói.", effects: { devotion: 3, money: -0.2, happiness: 1 }, deeds: [charity] }
+    - id: invite
+      label: "Mời họ sang ăn cơm như một bữa thường"
+      outcomes:
+        - { weight: 2, text: "Hai nhà ngồi ăn chung, chuyện trò đến khuya. Về sau họ nhớ ơn bạn bằng những việc nhỏ.", effects: { relations: 3, money: -0.1 } }
+        - { weight: 1, bad: true, text: "Họ ngượng và từ chối, bạn đành mang phần cơm sang tận nhà.", effects: { relations: 1, money: -0.1 } }
+
+- id: faith_w3_muslim_elder_mediation
+  status: draft
+  sensitive: true
+  title: "Nhờ người có uy tín phân xử"
+  text: "Hai gia đình trong cộng đồng tranh nhau mảnh đất bỏ hoang. Mọi người nhìn bạn, vì cả hai bên đều nể lời bạn."
+  when: 'faith == "muslim" && age >= 30 && age <= 72'
+  scene: [day]
+  weight: 5
+  once: true
+  choices:
+    - id: mediate
+      label: "Nhận hòa giải, mời hai bên ngồi lại"
+      outcomes:
+        - { weight: 2, text: "Bạn nghe từng người nói hết, rồi đề nghị chia đất theo cách ai cũng giữ được thể diện. Hai nhà bắt tay trước thánh đường.", effects: { relations: 3, devotion: 2 } }
+        - { weight: 1, bad: true, text: "Một bên cho rằng bạn thiên vị, mối thù lại sâu thêm.", effects: { relations: -2 } }
+    - id: decline
+      label: "Xin từ chối, mời một vị trưởng lão khác"
+      outcomes:
+        - { weight: 1, text: "Bạn tránh được rắc rối, nhưng nhiều người tiếc là bạn đã không đứng ra.", effects: { relations: -1, happiness: 1 } }
+
+# ---------------------------------------------------------------- hindu
+
+- id: faith_w3_hindu_horoscope_match
+  status: draft
+  sensitive: true
+  title: "Xem lá số trước hôn sự"
+  text: "Hai gia đình đã ưng ý nhau nhưng thầy xem lá số nói tuổi của hai người không hợp. Bên nhà bạn chưa biết nên nghe lời ai."
+  when: 'faith == "hindu" && territory == "india" && age >= 18 && age <= 40'
+  scene: [altar, day]
+  weight: 6
+  once: true
+  choices:
+    - id: follow
+      label: "Nghe theo thầy, hoãn bàn chuyện cưới"
+      outcomes:
+        - { weight: 1, text: "Hai nhà tiếc nuối nhưng vẫn giữ tình thân. Một năm sau một mối khác được nhắc tới và lá số lần này lành hơn.", effects: { devotion: 2, happiness: -1, relations: 1 } }
+    - id: ask_another
+      label: "Xin một vị thầy khác xem lại"
+      outcomes:
+        - { weight: 2, text: "Vị thầy thứ hai chọn được một ngày tốt cho hai nhà. Cả họ thở phào.", effects: { relations: 2, happiness: 2 } }
+        - { weight: 1, bad: true, text: "Hai vị thầy nói trái ngược nhau, họ hàng cãi nhau mất mấy tuần.", effects: { relations: -2 } }
+
+- id: faith_w3_hindu_shared_meal
+  status: draft
+  sensitive: true
+  title: "Bữa ăn chung ở chỗ làm"
+  text: "Ở xưởng, người quản lý mời tất cả mọi người ăn chung một bữa cơm vào ngày lễ. Có người trong nhóm mà gia đình bạn xưa nay không ngồi chung mâm."
+  when: 'faith == "hindu" && territory == "india" && year >= 1900 && age >= 16 && age <= 60'
+  scene: [day]
+  weight: 5
+  once: true
+  choices:
+    - id: sit
+      label: "Ngồi ăn chung với mọi người"
+      outcomes:
+        - { weight: 2, text: "Bữa cơm diễn ra bình thường hơn bạn lo. Người ngồi cạnh kể bạn nghe chuyện nhà họ và cả hai cùng cười.", effects: { relations: 2, happiness: 1, devotion: -1 } }
+        - { weight: 1, bad: true, text: "Người lớn tuổi trong họ nghe chuyện, trách móc bạn và nhiều ngày không nói chuyện.", effects: { relations: -2 } }
+    - id: bring_own
+      label: "Mang cơm nhà, ngồi gần nhưng ăn riêng"
+      outcomes:
+        - { weight: 1, text: "Người nhà bạn yên lòng, còn đồng nghiệp lặng lẽ thôi không mời bạn những lần sau.", effects: { relations: -1, devotion: 1 } }
+
+- id: faith_w3_hindu_canteen
+  status: draft
+  sensitive: true
+  title: "Căng tin chỉ có món thịt"
+  text: "Ở nơi làm việc mới, căng tin gần như chỉ bán món thịt. Bạn ăn chay từ nhỏ và đi tìm quán khác thì mất nửa giờ nghỉ trưa."
+  when: 'faith == "hindu" && territory in ["uk", "usa"] && year >= 1950 && age >= 18 && age <= 62'
+  scene: [day, desk]
+  weight: 5
+  once: true
+  choices:
+    - id: ask
+      label: "Đề nghị căng tin thêm món chay"
+      outcomes:
+        - { weight: 2, text: "Vài đồng nghiệp cũng ký tên cùng bạn. Tuần sau căng tin có thêm món đậu và cơm cà ri.", effects: { relations: 2, devotion: 1 } }
+        - { weight: 1, bad: true, text: "Đề nghị bị gạt đi, bạn thành người hay đòi hỏi trong mắt vài người.", effects: { relations: -1 } }
+    - id: bring_lunch
+      label: "Tự nấu mang theo mỗi ngày"
+      outcomes:
+        - { weight: 1, text: "Mỗi sáng bạn dậy sớm hơn một chút, nhưng bữa trưa của bạn thơm cả góc phòng. Có người xin thử một miếng.", effects: { money: 0.1, health: 1, relations: 1 } }
+
+- id: faith_w3_hindu_mourning_days
+  status: draft
+  sensitive: true
+  title: "Những ngày làm lễ tang"
+  text: "Người thân của bạn vừa mất. Nghi lễ tưởng niệm kéo dài nhiều ngày, mà chỗ làm chỉ cho nghỉ đúng một ngày."
+  when: 'faith == "hindu" && age >= 25 && age <= 70'
+  scene: [altar, day]
+  weight: 5
+  once: true
+  choices:
+    - id: observe
+      label: "Xin nghỉ đủ những ngày làm lễ"
+      outcomes:
+        - { weight: 2, text: "Người quản lý lặng im một lúc rồi chấp thuận. Bạn ngồi bên bàn thờ nhỏ cùng người trong nhà, thấy mình trọn nghĩa với người đã đi.", effects: { devotion: 3, money: -0.3, relations: 1 } }
+        - { weight: 1, bad: true, text: "Bạn bị trừ lương và nhắc nhở, nhưng vẫn làm lễ đến cùng.", effects: { devotion: 3, money: -0.5 } }
+    - id: short
+      label: "Làm lễ rút gọn, quay về làm việc"
+      outcomes:
+        - { weight: 1, text: "Công việc vẫn giữ được, còn trong lòng bạn có một khoảng trống chưa lấp.", effects: { money: 0.1, devotion: -1, happiness: -1 } }
+
+- id: faith_w3_hindu_temple_fund
+  status: draft
+  sensitive: true
+  title: "Quỹ sửa đền"
+  text: "Ban trị sự kêu gọi mỗi nhà góp tiền sửa mái đền cũ. Có người thắc mắc sổ sách chưa rõ ràng và nhìn bạn chờ bạn lên tiếng."
+  when: 'faith == "hindu" && age >= 30 && age <= 72'
+  scene: [altar, day]
+  weight: 5
+  once: true
+  choices:
+    - id: ask_books
+      label: "Xin xem sổ thu chi trước khi góp"
+      outcomes:
+        - { weight: 2, text: "Ban trị sự trình sổ trước buổi họp, và bạn thấy mọi khoản đều rõ. Sau đó nhiều nhà góp thêm.", effects: { relations: 1, devotion: 1, money: -0.2 } }
+        - { weight: 1, bad: true, text: "Câu hỏi của bạn khiến vài người phật lòng và bạn bị gạt khỏi ban hôm sau.", effects: { relations: -2 } }
+    - id: just_give
+      label: "Góp phần mình và không hỏi thêm"
+      outcomes:
+        - { weight: 1, text: "Mái đền được lợp lại. Bạn đứng ngắm ngôi đền sáng màu, tin rằng việc thiện không cần tính từng đồng.", effects: { devotion: 2, money: -0.2, happiness: 1 }, deeds: [charity] }
+
+- id: faith_w3_hindu_fast_illness
+  status: draft
+  sensitive: true
+  title: "Ngày nhịn ăn lúc đang ốm"
+  text: "Đến ngày nhịn ăn lớn trong năm thì bạn đang sốt nhẹ và thầy thuốc dặn phải ăn cháo, uống thuốc đúng giờ."
+  when: 'faith == "hindu" && age >= 16 && age <= 75'
+  scene: [altar, rain]
+  weight: 5
+  once: true
+  choices:
+    - id: keep
+      label: "Giữ ngày nhịn ăn, chỉ uống nước"
+      outcomes:
+        - { weight: 1, bad: true, text: "Cơn sốt nặng hơn, bạn phải nằm liệt giường mấy ngày. Người nhà bảo lòng thành của bạn Thần đã thấu.", effects: { devotion: 3, health: -3 } }
+    - id: adapt
+      label: "Ăn cháo, uống thuốc và cầu nguyện thay"
+      outcomes:
+        - { weight: 2, text: "Bạn thắp một ngọn đèn nhỏ và đọc kinh bên giường. Mấy hôm sau cơn sốt lui.", effects: { health: 1, devotion: 1 } }
+        - { weight: 1, text: "Người nhà bạn nhắc rằng đạo cũng dạy giữ gìn thân thể. Lời ấy làm bạn yên lòng.", effects: { health: 1, relations: 1 } }
+
+- id: faith_w3_hindu_diaspora_language
+  status: draft
+  sensitive: true
+  title: "Con cháu quên tiếng quê"
+  text: "Các cháu lớn lên ở xứ người, nói tiếng bản xứ nhanh hơn tiếng của ông bà. Chúng ngơ ngác khi bạn đọc những bài kinh quen thuộc."
+  when: 'faith == "hindu" && territory in ["uk", "usa"] && year >= 1960 && age >= 38 && age <= 78'
+  scene: [hearth, night]
+  weight: 5
+  once: true
+  choices:
+    - id: weekend_class
+      label: "Đưa các cháu đến lớp cuối tuần ở đền"
+      outcomes:
+        - { weight: 2, text: "Vài tháng sau các cháu tự đọc được một bài ngắn và khoe với bạn, mắt sáng lên.", effects: { devotion: 2, relations: 2, happiness: 1 } }
+        - { weight: 1, bad: true, text: "Các cháu chán những buổi học và vòi vĩnh được ở nhà.", effects: { relations: -1 } }
+    - id: tell_stories
+      label: "Kể chuyện xưa bằng tiếng bản xứ vào mỗi tối"
+      outcomes:
+        - { weight: 1, text: "Các cháu nghe say sưa dù không hiểu hết những chữ cổ. Bạn thấy mình đang trao lại một điều gì đó theo cách khác.", effects: { relations: 2, devotion: 1 } }
+
+# ---------------------------------------------------------------- buddhist
+
+- id: faith_w3_buddhist_mourning_rites
+  status: draft
+  sensitive: true
+  title: "Lễ cầu siêu cho người đã mất"
+  text: "Người thân vừa mất, họ hàng muốn làm lễ cầu siêu linh đình bảy tuần liền. Nhà bạn thì chỉ vừa đủ ăn."
+  when: 'faith == "buddhist" && age >= 20 && age <= 80'
+  scene: [altar, rain]
+  weight: 5
+  once: true
+  choices:
+    - id: grand
+      label: "Làm lễ đầy đủ như họ muốn"
+      outcomes:
+        - { weight: 2, text: "Tiếng kinh trong nhà vang suốt bảy tuần. Họ hàng xa gần đến đông đủ, và bạn thấy lòng mình bớt trống.", effects: { devotion: 3, relations: 2, money: -0.5 } }
+        - { weight: 1, bad: true, text: "Chi phí vượt xa dự tính, nhà bạn phải vay thêm.", effects: { devotion: 2, money: -0.8 } }
+    - id: simple
+      label: "Làm đơn giản, tự tụng kinh cùng người trong nhà"
+      outcomes:
+        - { weight: 1, text: "Mỗi tối cả nhà ngồi quanh bàn thờ nhỏ, đọc từng đoạn kinh. Bạn tin lòng thành quan trọng hơn lễ vật.", effects: { devotion: 2, money: -0.1, relations: 1 } }
+
+- id: faith_w3_buddhist_pest_work
+  status: draft
+  sensitive: true
+  title: "Chuột trong kho"
+  text: "Chuột phá hỏng cả mấy bao thóc trong kho bạn trông coi. Chủ kho giao cho bạn việc bẫy chuột, mà bạn đã thọ giới không sát sinh."
+  when: 'faith == "buddhist" && age >= 18 && age <= 62'
+  scene: [night]
+  weight: 5
+  once: true
+  choices:
+    - id: trap_alive
+      label: "Dùng bẫy sống và thả chuột ra xa"
+      outcomes:
+        - { weight: 2, text: "Bạn đi bộ ra bãi hoang thả từng lồng. Thóc đỡ hao dần, còn người làm cùng cười bạn mà cũng nể.", effects: { devotion: 2, happiness: 1 } }
+        - { weight: 1, bad: true, text: "Chuột quay lại nhiều hơn, chủ kho mất kiên nhẫn.", effects: { devotion: 2, money: -0.2 } }
+    - id: use_poison
+      label: "Làm theo lệnh chủ kho"
+      outcomes:
+        - { weight: 1, text: "Kho sạch bóng chuột chỉ sau vài hôm. Ban đêm bạn khó ngủ và đọc kinh sám hối.", effects: { money: 0.1, devotion: -3, happiness: -1 } }
+
+- id: faith_w3_buddhist_family_ordination
+  status: draft
+  sensitive: true
+  title: "Người thân xin xuất gia"
+  text: "Một người trong nhà bạn nói muốn xuất gia vào chùa. Cả họ xôn xao, vì người ấy là chỗ dựa của nhiều người."
+  when: 'faith == "buddhist" && age >= 30 && age <= 68'
+  scene: [altar, night]
+  weight: 5
+  once: true
+  choices:
+    - id: support
+      label: "Đứng về phía người thân và thuyết phục họ hàng"
+      outcomes:
+        - { weight: 2, text: "Ngày lễ xuống tóc cả nhà đến đông đủ. Người ấy chắp tay cúi chào và bạn thấy nghẹn ngào mà vui.", effects: { devotion: 3, relations: 1, happiness: 1 } }
+        - { weight: 1, bad: true, text: "Vài người trong họ giận bạn và nói bạn khuyến khích bỏ gia đình.", effects: { devotion: 2, relations: -2 } }
+    - id: ask_wait
+      label: "Xin người ấy chờ vài năm, lo xong việc nhà trước"
+      outcomes:
+        - { weight: 1, text: "Người ấy đồng ý chờ. Cả hai biết lời hẹn này không dễ dàng gì.", effects: { relations: 1, devotion: -1 } }
+
+- id: faith_w3_buddhist_rice_for_temple
+  status: draft
+  sensitive: true
+  title: "Cúng dường và bữa cơm nhà"
+  text: "Gần đến lễ lớn, nhà chùa kêu gọi cúng dường gạo. Nhà bạn cuối vụ chỉ còn đủ gạo ăn hết tháng."
+  when: 'faith == "buddhist" && age >= 25 && age <= 70'
+  scene: [autumn, hearth]
+  weight: 5
+  once: true
+  choices:
+    - id: give_half
+      label: "Cúng nửa phần gạo, ăn dè phần còn lại"
+      outcomes:
+        - { weight: 2, text: "Cuối tháng bữa cơm nhà bạn loãng đi nhưng ai cũng ăn đủ. Sư thầy cảm ơn bạn bằng một cái gật đầu.", effects: { devotion: 3, money: -0.2, health: -1 }, deeds: [charity] }
+        - { weight: 1, text: "Hàng xóm biết chuyện mang sang thêm rau, bữa ăn không đến nỗi thiếu.", effects: { devotion: 3, relations: 2, money: -0.2 } }
+    - id: give_flower
+      label: "Dâng hoa quả và công sức, giữ lại gạo cho nhà"
+      outcomes:
+        - { weight: 1, text: "Bạn quét sân chùa cả buổi chiều. Người ta nói công sức đôi khi quý hơn của cải.", effects: { devotion: 2, happiness: 1 } }
+
+- id: faith_w3_buddhist_vesak_ban
+  status: draft
+  sensitive: true
+  title: "Lệnh cấm treo cờ Phật Đản"
+  text: "Mùa Phật Đản năm ấy có lệnh cấm treo cờ Phật giáo trước nhà. Các chùa gửi lời kêu gọi mọi người cùng treo cờ và đến lễ."
+  when: 'faith == "buddhist" && territory in ["vietnam_south", "vietnam_south_central"] && year == 1963 && age >= 12'
+  scene: [day]
+  weight: 14
+  once: true
+  choices:
+    - id: hang_flag
+      label: "Vẫn treo cờ và đến dự lễ ở chùa"
+      outcomes:
+        - { weight: 2, text: "Sân chùa đông nghẹt, tiếng niệm Phật vang lên suốt buổi sáng. Bạn thấy mình đứng giữa một nỗi lo lớn mà vẫn bình tĩnh.", effects: { devotion: 4, relations: 1 } }
+        - { weight: 1, bad: true, text: "Người đứng cạnh bạn bị đưa đi hỏi chuyện, và bạn nơm nớp lo nhiều ngày sau đó.", effects: { devotion: 3, happiness: -2 } }
+    - id: pray_home
+      label: "Ở nhà, thắp hương và tụng kinh thầm"
+      outcomes:
+        - { weight: 1, text: "Bạn giữ lễ trong yên lặng, nghe tiếng chuông chùa từ xa vọng đến và cầu mong mọi chuyện êm ả.", effects: { devotion: 1, happiness: -1 } }
+
+- id: faith_w3_buddhist_big_statue
+  status: draft
+  sensitive: true
+  title: "Quỹ đúc tượng lớn"
+  text: "Ban hộ tự muốn đúc một pho tượng thật lớn trước chùa, còn xóm bạn vẫn thiếu một ngôi trường cho trẻ nhỏ."
+  when: 'faith == "buddhist" && age >= 30 && age <= 72'
+  scene: [altar, day]
+  weight: 5
+  once: true
+  choices:
+    - id: school
+      label: "Đề nghị chia một phần quỹ cho lớp học của xóm"
+      outcomes:
+        - { weight: 2, text: "Sư trụ trì lắng nghe rồi đồng ý dành một gian chùa làm lớp học. Bạn thấy việc thiện nào cũng đi cùng nhau được.", effects: { devotion: 2, relations: 2, knowledge: 1 }, deeds: [charity] }
+        - { weight: 1, bad: true, text: "Ban hộ tự không chịu đổi ý, và bạn bị cho là không biết kính Phật.", effects: { relations: -2 } }
+    - id: statue
+      label: "Góp phần mình cho pho tượng"
+      outcomes:
+        - { weight: 1, text: "Ngày lễ an vị tượng người đến đông, bạn đứng ở hàng cuối và thấy mình cũng góp một phần nhỏ.", effects: { devotion: 2, money: -0.2 } }
+
+# ---------------------------------------------------------------- folk
+
+- id: faith_w3_folk_lucky_day
+  status: draft
+  sensitive: true
+  title: "Chọn ngày tốt để khởi công"
+  text: "Nhà bạn định dựng lại gian bếp. Thầy xem ngày chọn một hôm cách đó cả tháng, trong khi mùa mưa sắp đến."
+  when: 'faith == "folk" && age >= 22 && age <= 62'
+  scene: [day]
+  weight: 5
+  once: true
+  choices:
+    - id: wait
+      label: "Chờ đúng ngày thầy chọn"
+      outcomes:
+        - { weight: 2, text: "Ngày khởi công cả họ kéo đến phụ giúp, người già dặn dò từng điều. Bạn thấy việc xây nhà như có thêm phúc.", effects: { devotion: 2, relations: 2 } }
+        - { weight: 1, bad: true, text: "Mưa đến sớm hơn dự đoán, bếp chưa xong đã dột.", effects: { devotion: 1, money: -0.3 } }
+    - id: earlier
+      label: "Xin thầy chọn thêm một ngày gần hơn"
+      outcomes:
+        - { weight: 1, text: "Thầy nhẩm tính rồi chọn một ngày khác. Bạn làm kịp trước mùa mưa và bớt lo.", effects: { devotion: 1, money: 0.1 } }
+
+- id: faith_w3_folk_ghost_month
+  status: draft
+  sensitive: true
+  title: "Cúng cô hồn tháng Bảy"
+  text: "Đến rằm tháng Bảy, hàng xóm bày mâm cúng cô hồn đầy ắp ngoài ngõ. Nhà bạn đang chật vật, mà bỏ qua thì vợ chồng người cạnh nhà sẽ nhìn bằng con mắt khác."
+  when: 'faith == "folk" && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"] && age >= 20 && age <= 75'
+  scene: [night, summer]
+  weight: 5
+  once: true
+  choices:
+    - id: full_tray
+      label: "Sắm mâm cúng đầy đủ như mọi nhà"
+      outcomes:
+        - { weight: 1, text: "Khói hương nghi ngút đầu ngõ. Trẻ con trong xóm chờ chia bánh kẹo, và bạn thấy lễ này gần gũi hơn mình nghĩ.", effects: { devotion: 2, money: -0.3, relations: 1 } }
+    - id: modest
+      label: "Cúng đơn giản bằng ít cháo và hương hoa"
+      outcomes:
+        - { weight: 2, text: "Bạn thắp nén hương, đặt bát cháo loãng ngoài cửa. Không ai chê, vài người còn khen bạn có lòng.", effects: { devotion: 1, money: -0.05 } }
+        - { weight: 1, bad: true, text: "Có người xì xào rằng nhà bạn keo kiệt với người đã khuất.", effects: { relations: -1 } }
+
+- id: faith_w3_folk_land_geomancy
+  status: draft
+  sensitive: true
+  title: "Mảnh đất nhìn ra hướng xấu"
+  text: "Bạn đã chọn được mảnh đất vừa túi tiền để dựng nhà. Thầy phong thủy nói hướng đất xấu, nhưng một mảnh khác lại đắt hơn nhiều."
+  when: 'faith == "folk" && age >= 25 && age <= 60'
+  scene: [day]
+  weight: 5
+  once: true
+  choices:
+    - id: pay_more
+      label: "Mua mảnh đất mà thầy cho là tốt"
+      outcomes:
+        - { weight: 2, text: "Nhà dựng xong, cả xóm đến mừng. Bạn thấy vững lòng dù túi tiền vơi đi.", effects: { devotion: 2, money: -0.8, happiness: 1 } }
+        - { weight: 1, bad: true, text: "Giá đất đắt khiến bạn phải vay thêm, mấy năm sau vẫn còn trả nợ.", effects: { devotion: 1, money: -1.0 } }
+    - id: build_cheap
+      label: "Giữ mảnh đất rẻ và xin thầy chỉ cách hóa giải"
+      outcomes:
+        - { weight: 1, text: "Thầy bày cho bạn đặt thêm bình phong và trồng cây trước cửa. Nhà bạn yên ổn và bạn chẳng thấy điềm xấu nào.", effects: { money: 0.1, devotion: 1 } }
+
+- id: faith_w3_folk_votive_paper
+  status: draft
+  sensitive: true
+  title: "Vàng mã cho ngày giỗ"
+  text: "Đến ngày giỗ lớn, họ hàng bàn nhau sắm nhà giấy, xe giấy và cả tập vàng mã cho người đã khuất. Số tiền ấy không nhỏ."
+  when: 'faith == "folk" && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"] && age >= 25 && age <= 75'
+  scene: [altar, day]
+  weight: 5
+  once: true
+  choices:
+    - id: full
+      label: "Sắm đủ như họ hàng bàn"
+      outcomes:
+        - { weight: 1, text: "Ngọn lửa hóa vàng bùng lên giữa sân, người trong họ đứng quanh lặng lẽ. Bạn thấy nghĩa vụ đã trọn.", effects: { devotion: 2, money: -0.4, relations: 1 } }
+    - id: lean
+      label: "Đề nghị chỉ cúng hoa quả và nén hương, dành tiền làm việc thiện"
+      outcomes:
+        - { weight: 2, text: "Nhiều người đồng tình, một số bà con già thì lắc đầu. Cuối cùng cả họ đưa số tiền ấy cho trường học của làng.", effects: { relations: 1, devotion: 1, money: -0.1 }, deeds: [charity] }
+        - { weight: 1, bad: true, text: "Người cao tuổi trong họ giận, cho rằng bạn bất kính với tổ tiên.", effects: { relations: -2, devotion: 1 } }
+
+- id: faith_w3_folk_altar_move
+  status: draft
+  sensitive: true
+  title: "Bàn thờ trong căn hộ nhỏ"
+  text: "Vì công việc, bạn chuyển lên thành phố thuê một căn phòng chật hẹp. Bàn thờ tổ tiên không còn chỗ đặt như ở nhà cũ."
+  when: 'faith == "folk" && age >= 22 && age <= 60'
+  scene: [altar, day]
+  weight: 5
+  once: true
+  choices:
+    - id: bring_altar
+      label: "Mang bàn thờ theo, đặt ở góc cao nhất của phòng"
+      outcomes:
+        - { weight: 2, text: "Căn phòng nhỏ có mùi hương dịu. Người ở cạnh phòng hỏi han và đôi khi ghé xin nén hương.", effects: { devotion: 3, happiness: 1 } }
+        - { weight: 1, bad: true, text: "Chủ nhà phàn nàn mùi khói hương và dặn bạn đừng đốt nữa.", effects: { devotion: 1, relations: -1 } }
+    - id: leave_home
+      label: "Để bàn thờ ở quê, về thắp hương vào những ngày lễ"
+      outcomes:
+        - { weight: 1, text: "Mỗi lần về quê bạn quét bàn thờ và nói với tổ tiên những chuyện đang lo. Người nhà thấy bạn vẫn không quên gốc.", effects: { relations: 1, devotion: 1 } }
+
+- id: faith_w3_folk_grave_dispute
+  status: draft
+  sensitive: true
+  title: "Mộ phần trong dòng họ"
+  text: "Trong họ có người muốn cải táng và dời mộ ông bà sang đất khác, người khác không đồng ý. Cả họ chờ bạn bày tỏ."
+  when: 'faith == "folk" && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"] && age >= 35 && age <= 78'
+  scene: [day]
+  weight: 5
+  once: true
+  choices:
+    - id: keep_grave
+      label: "Giữ nguyên mộ phần, không đụng đến"
+      outcomes:
+        - { weight: 2, text: "Người muốn dời mộ nín lặng rồi đồng ý. Cả họ lại cùng nhau phát cỏ mộ như mọi năm.", effects: { relations: 1, devotion: 1 } }
+        - { weight: 1, bad: true, text: "Một nhánh họ giận và hơn một năm không đến giỗ chung.", effects: { relations: -2 } }
+    - id: move_grave
+      label: "Ủng hộ cải táng sau khi xem ngày"
+      outcomes:
+        - { weight: 1, text: "Lễ cải táng diễn ra yên ổn. Bạn đứng nhìn nấm mộ mới và nghĩ đến những người đã từng đứng ở đây.", effects: { devotion: 1, money: -0.3, relations: 1 } }
+
+- id: faith_w3_folk_exam_shrine
+  status: draft
+  sensitive: true
+  title: "Đền cầu thi trước kỳ thi"
+  text: "Kỳ thi quan trọng sắp đến. Bạn bè rủ nhau đi lễ ở ngôi đền nổi tiếng, mà cả buổi đi đường mất thêm một ngày ôn bài."
+  when: 'faith == "folk" && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"] && age >= 14 && age <= 26'
+  scene: [day]
+  weight: 5
+  once: true
+  choices:
+    - id: go
+      label: "Đi lễ cùng bạn bè rồi mới ôn tiếp"
+      outcomes:
+        - { weight: 2, text: "Bạn dâng nén hương, khấn nhỏ rồi ngồi ăn bánh ven đường cùng cả nhóm. Về nhà bạn học tập trung hơn trước.", effects: { devotion: 1, happiness: 2, knowledge: 1 } }
+        - { weight: 1, bad: true, text: "Đường về trễ, bạn mệt và học dở dang đến tối.", effects: { devotion: 1, knowledge: -1 } }
+    - id: study
+      label: "Ở nhà ôn bài, nhờ người nhà thắp hương hộ"
+      outcomes:
+        - { weight: 1, text: "Nén hương trên bàn thờ nhà cháy suốt buổi tối, còn bạn thuộc thêm được một chương.", effects: { knowledge: 2, devotion: 1 } }
+
+# ---------------------------------------------------------------- jewish
+
+- id: faith_w3_jewish_school_choice
+  status: draft
+  sensitive: true
+  title: "Chọn trường cho đứa trẻ"
+  text: "Cộng đồng có một trường dạy chữ Do Thái và truyền thống, nhưng học phí cao. Trường công gần nhà tốt, mà đứa trẻ sẽ ít nghe đến lịch lễ của mình."
+  when: 'faith == "jewish" && territory in ["uk", "usa", "russia"] && age >= 26 && age <= 50'
+  scene: [day]
+  weight: 5
+  once: true
+  choices:
+    - id: community_school
+      label: "Cho học trường của cộng đồng"
+      outcomes:
+        - { weight: 2, text: "Đứa trẻ thuộc lòng các bài hát lễ và kể bạn nghe những câu chuyện mới ở lớp. Học phí khiến nhà bạn phải tính toán kỹ.", effects: { devotion: 3, money: -0.4, relations: 1 } }
+        - { weight: 1, bad: true, text: "Đường đi xa và phí tăng lên mỗi năm, bạn đành tìm thêm việc phụ.", effects: { devotion: 2, money: -0.5, health: -1 } }
+    - id: public_school
+      label: "Cho học trường công, dạy thêm vào cuối tuần"
+      outcomes:
+        - { weight: 1, text: "Đứa trẻ có nhiều bạn bè khác đạo và thích thú giải thích cho họ về ngày Sa-bát.", effects: { relations: 2, money: 0.1, devotion: 1 } }
+
+- id: faith_w3_jewish_workplace_holiday
+  status: draft
+  sensitive: true
+  title: "Tiệc lễ chung của công ty"
+  text: "Công ty tổ chức tiệc lễ cuối năm với cây thông và quà tặng, mọi người đều được mời, còn các ngày lễ của bạn thì không ai nhắc tới."
+  when: 'faith == "jewish" && territory in ["uk", "usa"] && year >= 1950 && age >= 20 && age <= 62'
+  scene: [night]
+  weight: 5
+  once: true
+  choices:
+    - id: share
+      label: "Dự tiệc và mời mọi người cùng ăn bánh trong lễ của mình vào dịp khác"
+      outcomes:
+        - { weight: 2, text: "Tuần lễ nhà bạn, bạn mang một khay bánh đến chỗ làm. Người quản lý ghi lại ngày lễ vào lịch chung của phòng.", effects: { relations: 2, devotion: 1 } }
+        - { weight: 1, bad: true, text: "Một vài đồng nghiệp hỏi những câu vụng về làm bạn phải giải thích mãi.", effects: { relations: 1, happiness: -1 } }
+    - id: decline
+      label: "Cảm ơn và ở nhà nghỉ với gia đình"
+      outcomes:
+        - { weight: 1, text: "Buổi tối ở nhà yên tĩnh, nhưng hôm sau đồng nghiệp bàn tán là bạn không hòa đồng.", effects: { devotion: 1, relations: -1 } }
+
+- id: faith_w3_jewish_exit_visa
+  status: draft
+  sensitive: true
+  title: "Đơn xin được ra đi"
+  text: "Nhà bạn muốn nộp đơn xin xuất cảnh để đến sống ở nơi cộng đồng mình đông hơn. Ai nộp đơn đều có thể mất việc và bị gọi lên hỏi chuyện."
+  when: 'faith == "jewish" && territory == "russia" && year >= 1971 && year <= 1990 && age >= 22 && age <= 62'
+  scene: [desk]
+  weight: 10
+  once: true
+  choices:
+    - id: apply
+      label: "Nộp đơn và chịu hậu quả"
+      outcomes:
+        - { weight: 2, text: "Bạn bị đuổi việc và phải làm thuê lặt vặt. Mỗi tối nhóm bạn trong cộng đồng gặp nhau học tiếng Do Thái và chờ tin.", effects: { devotion: 3, money: -0.6, relations: 1 } }
+        - { weight: 1, bad: true, text: "Đơn bị bác, người ta gọi bạn lên nhiều lần để răn đe.", effects: { devotion: 3, money: -0.6, happiness: -2 } }
+    - id: wait
+      label: "Chờ thời, giữ việc và giữ nghi lễ trong nhà"
+      outcomes:
+        - { weight: 1, text: "Bạn giữ được công việc, và mỗi dịp lễ nhà bạn vẫn thắp nến sau tấm rèm kín.", effects: { devotion: 1, money: 0.1, happiness: -1 } }
+
+# ---------------------------------------------------------------- none
+
+- id: faith_w3_none_parent_funeral
+  status: draft
+  sensitive: true
+  title: "Điều mong muốn cuối cùng của cha mẹ"
+  text: "Cha mẹ bạn sống cả đời không theo tôn giáo nào, nhưng lúc cuối lại mong có một buổi lễ cầu nguyện nhỏ. Bạn bè của bạn thì cho đó là chuyện thừa."
+  when: 'faith == "none" && age >= 30 && age <= 65'
+  scene: [rain, day]
+  weight: 5
+  once: true
+  choices:
+    - id: honour
+      label: "Mời người làm lễ theo điều cha mẹ mong"
+      outcomes:
+        - { weight: 2, text: "Bạn đứng ngoài hàng người đọc kinh nhưng nghe rất kỹ. Với cha mẹ, buổi lễ ấy hẳn là điều an ủi.", effects: { relations: 2, happiness: 1 } }
+        - { weight: 1, bad: true, text: "Họ hàng bàn tán đủ điều về việc bạn tổ chức lễ mà không có đức tin.", effects: { relations: -1 } }
+    - id: own_way
+      label: "Tổ chức buổi tưởng niệm của gia đình, mỗi người kể một kỷ niệm"
+      outcomes:
+        - { weight: 1, text: "Mỗi người đứng lên kể một chuyện nhỏ về cha mẹ. Cả nhà bật cười rồi bật khóc, và bạn thấy buổi ấy đủ đầy.", effects: { relations: 2, happiness: 1 } }
+
+- id: faith_w3_none_own_vows
+  status: draft
+  sensitive: true
+  title: "Lời hứa tự viết"
+  text: "Bạn và người bạn đời muốn có một buổi lễ cưới không theo nghi thức tôn giáo nào, chỉ có lời hứa do hai người tự viết. Hai bên họ hàng lại mong có người chủ lễ."
+  when: 'faith == "none" && age >= 20 && age <= 45'
+  scene: [day]
+  weight: 5
+  once: true
+  choices:
+    - id: own_ceremony
+      label: "Giữ buổi lễ do hai người tự soạn"
+      outcomes:
+        - { weight: 2, text: "Bạn đọc lời hứa trước bạn bè, giọng run nhưng rõ. Nhiều người lau nước mắt, kể cả các cụ trong họ.", effects: { happiness: 3, relations: 1 } }
+        - { weight: 1, bad: true, text: "Vài người lớn tuổi thấy buổi lễ thiếu trang trọng và rời đi sớm.", effects: { relations: -2, happiness: 1 } }
+    - id: add_elder
+      label: "Mời một người lớn trong họ đứng ra nói vài lời chúc"
+      outcomes:
+        - { weight: 1, text: "Người lớn nói vài câu giản dị, làm không khí ấm hơn. Hai bên họ đều hài lòng.", effects: { relations: 2, happiness: 1 } }
+
+- id: faith_w3_none_weekend_volunteer
+  status: draft
+  sensitive: true
+  title: "Cuối tuần làm việc thiện"
+  text: "Một hội thiện nguyện gần nhà đang thiếu người dạy chữ cho trẻ em nghèo vào cuối tuần. Họ không hỏi bạn theo đạo gì."
+  when: 'faith == "none" && age >= 20 && age <= 70'
+  scene: [day]
+  weight: 5
+  once: true
+  choices:
+    - id: join
+      label: "Nhận dạy mỗi cuối tuần"
+      outcomes:
+        - { weight: 2, text: "Một đứa trẻ lần đầu đọc trôi một đoạn văn và quay sang cười với bạn. Bạn thấy khoảnh khắc ấy đáng với cả tuần mệt.", effects: { happiness: 3, knowledge: 1, relations: 1 }, deeds: [service] }
+        - { weight: 1, bad: true, text: "Công việc chính bận hơn và bạn đuối sức, phải xin nghỉ giữa chừng.", effects: { happiness: 1, health: -1 } }
+    - id: occasionally
+      label: "Chỉ giúp những dịp hội cần"
+      outcomes:
+        - { weight: 1, text: "Bạn giúp được vài buổi, cũng đủ để thấy mình có ích mà không bị ràng buộc.", effects: { happiness: 1, relations: 1 } }
+
+- id: faith_w3_none_friend_prayer
+  status: draft
+  sensitive: true
+  title: "Người bạn cầu nguyện cho bạn"
+  text: "Bạn nằm viện sau một trận ốm nặng. Người bạn thân vốn rất sùng đạo nói họ đang cầu nguyện cho bạn mỗi tối."
+  when: 'faith == "none" && age >= 25 && age <= 80'
+  scene: [rain, night]
+  weight: 5
+  once: true
+  choices:
+    - id: thank
+      label: "Cảm ơn và để họ cầu nguyện theo cách của họ"
+      outcomes:
+        - { weight: 2, text: "Bạn không tin lời cầu ấy sẽ chữa bệnh, nhưng biết có người nghĩ đến mình mỗi tối làm bạn mau khỏe hơn.", effects: { relations: 2, health: 1, happiness: 1 } }
+        - { weight: 1, text: "Người bạn mang cho bạn một bát cháo nóng và không nhắc gì đến đạo. Bạn thấy điều ấy đáng quý hơn mọi lời.", effects: { relations: 2, happiness: 1 } }
+    - id: say_gently
+      label: "Nói nhẹ nhàng rằng bạn không theo đạo, nhưng rất biết ơn"
+      outcomes:
+        - { weight: 1, text: "Người bạn gật đầu, im lặng một lúc rồi bảo mình hiểu. Tình bạn không vì thế mà lạnh đi.", effects: { relations: 1, happiness: 1 } }
+
+- id: faith_w3_none_retirement_days
+  status: draft
+  sensitive: true
+  title: "Những ngày dài sau khi nghỉ hưu"
+  text: "Nghỉ làm rồi, những ngày dài trống trải hơn bạn tưởng. Nhiều người cùng tuổi tìm đến chùa, nhà thờ để có người trò chuyện, còn bạn chưa biết tìm đâu."
+  when: 'faith == "none" && age >= 58 && age <= 78'
+  scene: [day, autumn]
+  weight: 5
+  once: true
+  choices:
+    - id: club
+      label: "Tham gia câu lạc bộ đọc sách hoặc dưỡng sinh trong khu phố"
+      outcomes:
+        - { weight: 2, text: "Mỗi sáng bạn ra công viên tập cùng nhóm bạn mới. Sức khỏe khá hơn và ngày dài đã có chỗ để đi.", effects: { health: 2, relations: 2, happiness: 1 } }
+        - { weight: 1, text: "Buổi đọc sách đầu tiên chỉ có vài người, nhưng bạn thấy mình muốn quay lại.", effects: { knowledge: 1, relations: 1 } }
+    - id: garden
+      label: "Cặm cụi với mảnh vườn nhỏ sau nhà"
+      outcomes:
+        - { weight: 1, text: "Bạn nhìn từng luống rau lên xanh và nghĩ đến chuyện đời. Mọi thứ đều đi qua, chỉ riêng lúc này là đáng giữ.", effects: { health: 1, happiness: 2 } }
+
+- id: faith_w3_none_denunciation
+  status: draft
+  sensitive: true
+  title: "Buổi họp phê phán tín đồ"
+  text: "Cơ quan tổ chức một buổi họp phê phán những người còn đi lễ, và giao cho bạn đứng lên phát biểu. Trong số bị nêu tên có người hàng xóm bạn quen."
+  when: 'faith == "none" && territory in ["russia", "china"] && year >= 1929 && year <= 1985 && age >= 20 && age <= 60'
+  scene: [desk, day]
+  weight: 8
+  once: true
+  choices:
+    - id: speak_general
+      label: "Phát biểu chung chung, không nêu tên ai"
+      outcomes:
+        - { weight: 2, text: "Cả buổi họp trôi qua, ai cũng được yên. Người hàng xóm gặp bạn sau đó chỉ gật đầu nhẹ.", effects: { relations: 1, happiness: -1 } }
+        - { weight: 1, bad: true, text: "Cấp trên chê bạn thiếu nhiệt tình và ghi vào sổ.", effects: { money: -0.2, happiness: -1 } }
+    - id: decline_quietly
+      label: "Xin phép không phát biểu vì lý do sức khỏe"
+      outcomes:
+        - { weight: 1, text: "Bạn giữ được lương tâm, còn người quản lý nhìn bạn lâu hơn bình thường.", effects: { happiness: 1, relations: 1, money: -0.1 } }
+
+# ---------------------------------------------------------------- other
+
+- id: faith_w3_other_sikh_langar
+  status: draft
+  sensitive: true
+  title: "Bếp ăn chung của đền"
+  text: "Đền của người Sikh mở bếp ăn chung miễn phí mỗi ngày, ai đến cũng được ngồi xuống đất ăn cùng nhau. Hôm nay bếp thiếu người phụ."
+  when: 'faith == "other" && territory == "india" && age >= 14 && age <= 72'
+  scene: [day]
+  weight: 5
+  once: true
+  choices:
+    - id: help_kitchen
+      label: "Ở lại nhào bột và rửa nồi cùng mọi người"
+      outcomes:
+        - { weight: 2, text: "Bạn ngồi bên bếp lò, tay dính đầy bột, nghe chuyện của những người xa lạ ghé qua. Cả buổi chiều trôi mà bạn không hay.", effects: { devotion: 3, happiness: 2, relations: 1 }, deeds: [service] }
+        - { weight: 1, bad: true, text: "Việc nhà bạn bị bỏ dở, người nhà phàn nàn khi bạn về trễ.", effects: { devotion: 3, relations: -1 } }
+    - id: bring_food
+      label: "Mang lương thực đến góp vào bếp rồi về làm việc"
+      outcomes:
+        - { weight: 1, text: "Người coi bếp nhận bao lúa mì của bạn và gật đầu cảm ơn. Bạn vừa góp được phần mình vừa kịp việc nhà.", effects: { devotion: 2, money: -0.1 }, deeds: [charity] }
+
+- id: faith_w3_other_sikh_turban
+  status: draft
+  sensitive: true
+  title: "Khăn quấn đầu ở xưởng"
+  text: "Xưởng mới đặt ra quy định mọi người phải đội mũ bảo hộ. Với bạn, chiếc khăn quấn trên đầu là điều không bỏ được vì đạo."
+  when: 'faith == "other" && territory == "uk" && year >= 1950 && year <= 1995 && age >= 18 && age <= 62'
+  scene: [day]
+  weight: 6
+  once: true
+  choices:
+    - id: ask_exemption
+      label: "Trình bày với quản đốc và xin được miễn"
+      outcomes:
+        - { weight: 2, text: "Quản đốc nghe bạn nói xong, hỏi vài câu rồi gật đầu. Bạn vẫn làm việc với chiếc khăn trên đầu và công nhân khác dần quen.", effects: { devotion: 3, relations: 1 } }
+        - { weight: 1, bad: true, text: "Xưởng từ chối thẳng và bạn phải tìm việc khác, bớt lương mấy tháng.", effects: { devotion: 3, money: -0.4 } }
+    - id: wear_helmet
+      label: "Đội mũ bảo hộ cho yên chuyện"
+      outcomes:
+        - { weight: 1, text: "Bạn giữ được việc nhưng cả tuần đầu bạn cứ sờ lên đầu, thấy như thiếu một thứ gì.", effects: { money: 0.1, devotion: -3, happiness: -1 } }
+
+- id: faith_w3_other_taoist_temple
+  status: draft
+  sensitive: true
+  title: "Đạo quán bị đập phá"
+  text: "Những nhóm người kéo đến đập phá đạo quán gần nhà, tượng và kinh sách bị ném ra sân. Người ta đang tìm những ai còn giữ đồ cũ."
+  when: 'faith == "other" && territory == "china" && year >= 1966 && year <= 1976 && age >= 14'
+  scene: [night]
+  weight: 12
+  once: true
+  choices:
+    - id: hide_scriptures
+      label: "Giấu vài cuốn kinh dưới sàn nhà"
+      outcomes:
+        - { weight: 2, text: "Đêm ấy bạn nhấc từng tấm ván, ôm mấy cuốn kinh cũ xuống hầm. Nhiều năm sau, chúng được lấy lên và lại có người đọc.", effects: { devotion: 3, happiness: -1 } }
+        - { weight: 1, bad: true, text: "Hàng xóm báo tin và nhóm kiểm tra tìm thấy kinh sách của bạn. Bạn bị gọi lên viết bản kiểm điểm.", effects: { devotion: 2, happiness: -3, money: -0.3 } }
+    - id: stay_out
+      label: "Đóng cửa ở yên trong nhà"
+      outcomes:
+        - { weight: 1, text: "Bạn nghe tiếng đập phá bên ngoài mà không dám ra. Sau đó bạn tự nhủ rằng giữ được người còn quan trọng hơn giữ được tượng.", effects: { happiness: -2, devotion: -1 } }
+
+- id: faith_w3_other_caodai_midnight
+  status: draft
+  sensitive: true
+  title: "Giờ Tý ở thánh thất"
+  text: "Đạo Cao Đài có lễ vào giờ Tý, đúng nửa đêm, ở thánh thất đầu làng. Sáng sớm bạn lại phải ra ruộng hoặc xuống bến từ lúc trời chưa sáng."
+  when: 'faith == "other" && territory == "vietnam_south" && year >= 1926 && age >= 16 && age <= 70'
+  scene: [night]
+  weight: 6
+  once: true
+  choices:
+    - id: attend
+      label: "Mặc áo trắng đi dự lễ như mọi đêm"
+      outcomes:
+        - { weight: 2, text: "Tiếng chuông, tiếng kinh hòa nhịp trong thánh thất. Bạn về nhà gần sáng, ngủ được chút ít rồi ra đồng với tinh thần lạ lùng minh mẫn.", effects: { devotion: 3, happiness: 1, health: -1 } }
+        - { weight: 1, bad: true, text: "Mệt quá, bạn ngủ gục giữa buổi làm và phải nghỉ nửa ngày công.", effects: { devotion: 2, health: -2, money: -0.1 } }
+    - id: attend_sometimes
+      label: "Dự lễ vào những kỳ lớn, ngày thường tụng kinh tại nhà"
+      outcomes:
+        - { weight: 1, text: "Bạn xin phép chức sắc trong thánh thất và được thông cảm. Cả nhà tụng kinh chung một lần mỗi tối.", effects: { devotion: 1, health: 1, relations: 1 } }
+
+- id: faith_w3_other_hoahao_simple_feast
+  status: draft
+  sensitive: true
+  title: "Giỗ nhà không cúng mặn"
+  text: "Nhà bạn theo Phật giáo Hòa Hảo nên đám giỗ chỉ cúng hoa quả và nước trong, không bày mâm cỗ thịt cá. Bà con họ hàng đến dự lại quen với cỗ bàn đầy đủ."
+  when: 'faith == "other" && territory == "vietnam_south" && year >= 1939 && age >= 20 && age <= 75'
+  scene: [altar, day]
+  weight: 6
+  once: true
+  choices:
+    - id: explain
+      label: "Giải thích cho họ hàng và mời dùng cơm chay"
+      outcomes:
+        - { weight: 2, text: "Mâm cơm chay giản dị mà ai cũng ăn hết. Người cậu trong họ khen món canh nấu thanh và xin bạn công thức.", effects: { devotion: 3, relations: 2, money: 0.1 } }
+        - { weight: 1, bad: true, text: "Vài người chê mâm cỗ sơ sài và không giấu vẻ thất vọng.", effects: { devotion: 2, relations: -1 } }
+    - id: two_tables
+      label: "Làm thêm một mâm mặn cho khách, giữ bàn thờ theo đạo nhà"
+      outcomes:
+        - { weight: 1, text: "Họ hàng vui vẻ, bàn thờ vẫn thanh đạm. Bạn thấy hơi áy náy khi nấu món mình không ăn.", effects: { relations: 2, money: -0.2, devotion: -1 } }
+
+- id: faith_w3_other_old_believer_register
+  status: draft
+  sensitive: true
+  title: "Giấy khai sinh của người Cựu giáo"
+  text: "Cộng đồng Cựu giáo của bạn không chịu làm lễ ở nhà thờ chính thức, nhưng giấy khai sinh và giấy hôn thú chỉ được cấp khi có chữ ký của cha xứ nhà thờ ấy."
+  when: 'faith == "other" && territory == "russia" && year >= 1850 && year <= 1904 && age >= 18 && age <= 60'
+  scene: [desk]
+  weight: 8
+  once: true
+  choices:
+    - id: register
+      label: "Đến làm thủ tục ở nhà thờ chính thức để có giấy tờ"
+      outcomes:
+        - { weight: 1, text: "Giấy tờ đầy đủ, con bạn đi học và nhận ruộng được. Nhưng trong cộng đồng có người nhìn bạn khác đi.", effects: { money: 0.2, devotion: -2, relations: -1 } }
+    - id: community_record
+      label: "Chỉ ghi vào sổ của cộng đồng, chịu thiệt về giấy tờ"
+      outcomes:
+        - { weight: 2, text: "Cả cộng đồng giữ kín sổ ghi tên, lễ cưới theo cách cũ vẫn được làm. Việc làm ăn của bạn lại gặp nhiều trở ngại.", effects: { devotion: 3, relations: 1, money: -0.3 } }
+        - { weight: 1, bad: true, text: "Quan lại làng bắt bạn nộp phạt vì giấy tờ không hợp lệ.", effects: { devotion: 2, money: -0.5 } }
