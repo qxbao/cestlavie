@@ -1,4 +1,4 @@
-//go:build slow
+//go:build balance
 
 // Loại đầu vào: báo cáo in ra của lệnh tools/balancesim trên content/ đã commit (tần suất rút từng kịch bản của Thế tuyến, số Linh hồn đi tới Ngày tận thế Tam giới)
 

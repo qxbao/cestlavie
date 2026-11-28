@@ -29,6 +29,8 @@ How work moves from an idea to a commit. Read this with `docs/roadmap.md` (what 
 
 ## Content pipeline
 
+Adding content (ADR 0014): `make check` runs engine tests on the fixture catalogue, so new cards do not break it. The golden replay runs on shipped content: after a content change run `make golden` (it searches the seeds again) and commit the diff. The balance gates (`make balance-gates`) measure the shipped catalogue on purpose: pacing, dark vs bright, every Realm reachable, Afterlife vs Life density. Run them after a content wave; a red gate means retune the content (weights, `when`, odds), not the gate.
+
 Order for every content wave: **Bint writes (draft) → Gemini polishes the voice → AI pass checks wording and accuracy (checked) → human reviews (reviewed) → commit**.
 
 - Polish: the user runs Gemini/Antigravity with `.agents/skills/vi-voice-polish`. `make polish-todo` lists what is due (the ledger `content/reviews/polish.yml` skips what was polished, unless its wording changed); `make polish-check` (tools/polishcheck) rejects any change that is not player wording. Status changes are accepted only when a review verdict backs them.

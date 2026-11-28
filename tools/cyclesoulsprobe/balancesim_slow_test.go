@@ -1,4 +1,4 @@
-//go:build slow
+//go:build balance
 
 // Loại đầu vào: báo cáo in ra của lệnh tools/balancesim trên content/ đã commit (tỉ lệ tái sinh vào dòng dõi của chính mình, tỉ lệ gặp Linh hồn quen)
 

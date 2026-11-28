@@ -1,0 +1,28 @@
+name: Balance
+
+# The balance gates (make balance-gates) simulate the shipped content in bulk. They are too slow for every push,
+# so they run nightly and on demand; a red run means the content needs retuning (docs/workflow.md).
+on:
+  schedule:
+    - cron: '0 19 * * *' # 02:00 in Vietnam
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  balance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: |
+            server/go.sum
+            tools/go.sum
+      - name: Run the balance gates
+        run: make balance-gates

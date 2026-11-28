@@ -1,4 +1,4 @@
-//go:build slow
+//go:build balance
 
 // Loại đầu vào: civil/corrupt, trade/con, military/gang
 

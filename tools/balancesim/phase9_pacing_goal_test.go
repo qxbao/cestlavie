@@ -1,4 +1,4 @@
-//go:build slow
+//go:build balance
 
 // Loại đầu vào: daily, study, trade, gang, faith, family, civil, military, corrupt, con, monk, spy, trafficker, artist, revolutionary, healer, Afterlife journeys, Territory × period buckets
 

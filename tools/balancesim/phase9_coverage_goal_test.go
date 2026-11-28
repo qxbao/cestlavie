@@ -1,4 +1,4 @@
-//go:build slow
+//go:build balance
 
 // Loại đầu vào: underworld absent, christianity absent, islam absent, norse absent
 

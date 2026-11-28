@@ -17,7 +17,7 @@ BUDGET_FAIL ?= 120
 export GOGC ?= 400
 BUF         ?= go run github.com/bufbuild/buf/cmd/buf@v1.75.0
 
-.PHONY: golden approve-all polish-todo polish-check content-coverage content-release dev-server balancesim check check-slow check-steps web-deps lint lint-go lint-web test test-go-server test-go-tools test-web content-lint gen world-data build dev-db dev-db-down
+.PHONY: golden balance-gates approve-all polish-todo polish-check content-coverage content-release dev-server balancesim check check-slow check-steps web-deps lint lint-go lint-web test test-go-server test-go-tools test-web content-lint gen world-data build dev-db dev-db-down
 
 check:
 	@start=$$(date +%s); status=0; \
@@ -93,6 +93,12 @@ dev-server:
 check-slow:
 	cd server && go test -tags slow,dev -count=1 ./...
 	cd tools && go test -tags slow -count=1 ./...
+
+# Balance gates (build tag balance): bulk simulations of the shipped content, with samples big enough to trust.
+# Not part of check-slow or CD (they take tens of minutes on a small runner): run after a content wave, and the
+# nightly Balance workflow runs them. A failure means retune content, not the gate.
+balance-gates:
+	cd tools && go test -tags balance -count=1 -timeout 120m ./...
 
 # Searches each golden section's seed again and rewrites testdata/golden.json and golden.sha256; review the diff.
 golden:
