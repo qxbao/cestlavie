@@ -14,9 +14,23 @@ const armyJob = "army_service"
 // plans, so it adds no state of its own.
 func (l *Life) setHomeEnv(env *content.Env) {
 	env.Abroad = l.terr.ID != l.origin.Territory
-	env.InService = env.Occupation == armyJob
+	env.InService = env.Occupation == armyJob || l.facts[content.FactInService] != ""
+	env.InPrison = l.facts[content.FactInPrison] != ""
 	env.InSchool = l.inSchool(env.Age)
 	env.Home = l.homeAt(env.Abroad)
+}
+
+// confinement names where the Life is held this year (ADR 0015): content.FactInPrison, content.FactInService for
+// conscripted service, or "" when it is free. A confined Life draws only the cards and Moments written for its place
+// and holds no job board.
+func (l *Life) confinement() string {
+	switch {
+	case l.facts[content.FactInPrison] != "":
+		return content.FactInPrison
+	case l.facts[content.FactInService] != "":
+		return content.FactInService
+	}
+	return ""
 }
 
 func (l *Life) homeAt(abroad bool) content.Home {

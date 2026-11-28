@@ -135,9 +135,16 @@ func (l *Life) schedule(h *content.PlanHook, from int) {
 
 // duePlan takes the first scheduled card that is due; one that can no longer be drawn here is dropped.
 func (l *Life) duePlan(jobID string) *content.Event {
+	place := l.confinement()
 	for i := 0; i < len(l.plans); {
 		p := l.plans[i]
 		if p.year > l.year {
+			i++
+			continue
+		}
+		// A confined Life (ADR 0015) keeps a plan written for the outside until it is free again.
+		if e := l.c.Event(p.event); place != "" && e != nil && !e.DrawableIn(place) {
+			l.plans[i].year = l.year + 1
 			i++
 			continue
 		}

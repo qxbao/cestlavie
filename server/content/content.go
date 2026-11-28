@@ -117,8 +117,8 @@ type Env struct {
 	Kin KinEnv `expr:"kin"`
 	// Abroad is true while the Life lives outside its Territory of birth.
 	Abroad bool `expr:"abroad"`
-	// InSchool, InService (military service), InPrison and InCare (a care home) say what the Life is doing this
-	// year; the last two have no cards yet and stay false.
+	// InSchool, InService (military service: an army_service job or the in_service fact), InPrison (the in_prison
+	// fact) and InCare (a care home) say what the Life is doing this year (ADR 0013, ADR 0015).
 	InSchool  bool `expr:"in_school"`
 	InService bool `expr:"in_service"`
 	InPrison  bool `expr:"in_prison"`
@@ -343,6 +343,7 @@ type Event struct {
 
 	program  *vm.Program
 	still    *vm.Program
+	confine  confinement    // the confinement conditions its `when` reads (ADR 0015)
 	bucket   *bucket        // the Territory and years of its brief, nil without one
 	jobRanks map[string]int // earliest rank that can draw this card, by Occupation
 }
@@ -601,6 +602,7 @@ func (b *Bundle) checkEvent(e *Event) []error {
 			bad("when expression %q is invalid: %v", e.When, err)
 		}
 		e.program = p
+		e.confine = confinementOf(e.When)
 		errs = append(errs, b.checkFactRefs(fmt.Sprintf("event %q when", e.ID), e.When)...)
 	}
 	switch {

@@ -263,3 +263,23 @@ facts:
     label: "Đã đỗ kỳ thi công chức"
   - id: assigned
     label: "Đã được nhà nước phân công công tác"
+
+  # Confinement (ADR 0015; content/events/prison.yml, content/events/service.yml). in_prison a Life serving a
+  # sentence and in_service one away on conscripted service: both live apart from the household, hold no job board
+  # and draw only the cards and Moments whose `when` reads `in_prison` / `in_service`. served_time and served are what
+  # stays afterwards (read by later cards); sentence is the length the trial gave, read by the release cards.
+  - id: in_prison
+    label: "Đang thụ án trong tù"
+    apart_from: [mother, father, sibling, spouse, partner, child]
+  - id: sentence
+    values:
+      - { id: short, label: "Bị kết án dưới hai năm tù" }
+      - { id: medium, label: "Bị kết án vài năm tù" }
+      - { id: long, label: "Bị kết án nhiều năm tù" }
+  - id: served_time
+    label: "Từng ở tù"
+  - id: in_service
+    label: "Đang đi nghĩa vụ quân sự"
+    apart_from: [mother, father, sibling, spouse, partner, child]
+  - id: served
+    label: "Đã đi nghĩa vụ quân sự"

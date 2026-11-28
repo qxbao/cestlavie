@@ -99,7 +99,7 @@ func (l *Life) Work() WorkView {
 func (l *Life) WorkOptions() ([]JobOffer, []CredentialView) {
 	env := l.workEnv(l.year)
 	var jobs []JobOffer
-	if env.Age >= adultAge && !l.work.retired {
+	if env.Age >= adultAge && !l.work.retired && l.confinement() == "" {
 		for _, o := range l.c.Occupations {
 			if o != l.work.job && o.CanApply(env) {
 				jobs = append(jobs, JobOffer{ID: o.ID, Name: o.Name, Pursuit: o.Pursuit, Sector: o.Sector})
@@ -221,7 +221,7 @@ const (
 // jobOfferCard opens the job board when a search or a referral found work, or now and then while unemployed. A
 // search or referral that finds no offer the Life would take writes the line saying so instead.
 func (l *Life) jobOfferCard() (*Decision, []Entry) {
-	if l.Age() < adultAge || l.work.retired ||
+	if l.Age() < adultAge || l.work.retired || l.confinement() != "" ||
 		!l.work.searching && (l.work.job != nil || l.year < l.work.nextOfferYear) {
 		return nil, nil
 	}
