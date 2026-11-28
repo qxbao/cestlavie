@@ -53,6 +53,8 @@
         - weight: 3
           text: "Bạn nhận việc ở một cửa hàng, làm những ca người khác không muốn. Cuối tuần có tiền gửi về quê, dù chưa nhiều."
           effects: { money: 0.05, health: -1 }
+          odds:
+            - { when: 'temperament == "impetuous"', mult: 1.2, why: "bạn vốn bốc đồng, nhận việc nhanh nên vào làm ngay" }
         - weight: 1
           bad: true
           text: "Công việc không đúng như lời hứa, và bạn phải làm thêm giờ mà không được trả thêm."
@@ -119,6 +121,8 @@
         - weight: 2
           text: "Mỗi sáng bạn học thuộc thêm chục chữ, mỗi chiều ra chợ thử dùng. Chủ quán đã bắt đầu sửa lại cách phát âm cho bạn."
           skills: { scholarship: 3 }
+          odds:
+            - { when: 'temperament == "curious"', mult: 1.3, why: "bạn vốn ham tìm hiểu, học tiếng mới rất nhanh" }
         - weight: 1
           text: "Bạn gặp một người bạn học bản xứ, nói chuyện nhiều đến mức quên cả mệt."
           effects: { relations: 2 }
@@ -600,6 +604,8 @@
           effects: { happiness: -6, money: -0.05 }
           move_to: origin
           facts: { set: [deported], clear: [migrated, status_abroad] }
+          odds:
+            - { when: 'temperament == "outgoing"', mult: 1.2, why: "bạn vốn cởi mở, quen nhiều người nên dễ bị lộ" }
 
 - id: abroad_return_home
   status: reviewed
@@ -652,6 +658,8 @@
           bad: true
           text: "Bạn làm quá sức rồi đổ bệnh. Nằm một mình trong phòng trọ, nỗi nhớ quê trở lại gấp đôi."
           effects: { health: -3, happiness: -3 }
+          odds:
+            - { when: 'temperament == "steadfast"', mult: 1.2, why: "bạn vốn kiên định, cắm đầu làm đến quá sức" }
     - id: think_return
       label: "Tính chuyện về hẳn"
       outcomes:
@@ -703,6 +711,8 @@
         - weight: 2
           text: "Hội của người cùng quê nhận bạn vào, giúp bạn thuê được một căn nhà do chính họ góp tiền mua. Bạn không còn một mình."
           effects: { relations: 3, happiness: 1 }
+          odds:
+            - { when: 'temperament == "outgoing"', mult: 1.3, why: "bạn vốn cởi mở, dễ tìm được người cùng quê giúp đỡ" }
         - weight: 1
           bad: true
           text: "Bạn lên tiếng nhưng không ai lắng nghe. Hôm sau, có người đi ngang cửa nhà bạn và nhổ xuống đất."

@@ -54,6 +54,8 @@
           bad: true
           text: "Bạn chăm không xuể, mệt lử mà người ốm vẫn chưa đỡ."
           effects: { health: -3, happiness: -2 }
+          odds:
+            - { when: 'temperament == "steadfast"', mult: 0.75, why: "bạn vốn kiên định, chăm sóc đến nơi đến chốn" }
     - id: step_back
       label: "Thuê người trông giúp"
       outcomes:
@@ -142,6 +144,7 @@
           skills: { persuasion: 1 }
           odds:
             - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn biết nói cho người ta nghe lọt" }
+            - { when: 'temperament == "calm"', mult: 1.3, why: "bạn vốn điềm đạm, nghe hết lời từng người nên dễ hòa giải" }
         - weight: 2
           bad: true
           text: "Cả hai cùng cho rằng bạn bênh bên kia, giận lại quay sang bạn."

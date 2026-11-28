@@ -19,9 +19,14 @@
           text: "Hai đứa chơi đến khi trời tối. Từ hôm đó, {friend} thành người bạn mà bạn muốn kể mọi chuyện."
           effects: { happiness: 2 }
           figures: [{ role: friend, attachment: 55, loyalty: 70 }]
+          odds:
+            - { when: 'temperament == "impetuous"', mult: 1.2, why: "bạn vốn bốc đồng, chạy ra rủ chơi ngay, không ngần ngại" }
         - weight: 1
           bad: true
           text: "Đứa trẻ ngượng ngùng chạy mất. Bạn đứng nhìn theo, hơi tiếc."
+          odds:
+            - { when: 'temperament == "cautious"', mult: 1.3, why: "bạn vốn thận trọng, ngại bắt chuyện với người lạ" }
+            - { when: 'temperament == "outgoing"', mult: 0.7, why: "bạn vốn cởi mở, dễ kết bạn với trẻ lạ" }
     - id: shy
       label: "Đứng nhìn từ xa"
       outcomes:
@@ -131,6 +136,8 @@
           text: "Bạn liên lạc, nhưng người bạn chỉ đáp lại lạnh nhạt. Có những vết nứt cần thêm thời gian."
           effects: { happiness: -1 }
           plan: { event: kin_reconcile_friend, in_years: 3 }
+          odds:
+            - { when: 'temperament == "calm"', mult: 0.75, why: "bạn vốn điềm đạm, lời xin lỗi nghe thật lòng" }
     - id: let_go
       label: "Để mọi chuyện như cũ"
       outcomes:
@@ -221,6 +228,8 @@
           text: "Bạn về nhưng chưa ai chịu xuống nước trước. Bạn ra về trong im lặng, nặng lòng hơn lúc đến."
           effects: { happiness: -2 }
           plan: { event: kin_reconcile_parent, in_years: 3 }
+          odds:
+            - { when: 'temperament == "steadfast"', mult: 0.75, why: "bạn vốn kiên định, kiên nhẫn với cha mẹ đến cùng" }
     - id: not_yet
       label: "Chưa sẵn sàng"
       outcomes:

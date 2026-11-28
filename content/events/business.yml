@@ -36,6 +36,8 @@
           bad: true
           text: Có một mục thiếu giấy tờ, bạn phải nộp phạt trước khi được mở cửa lại.
           effects: { money: -0.04, happiness: -1 }
+          odds:
+            - { when: 'temperament == "cautious"', mult: 0.75, why: "bạn vốn thận trọng, giấy tờ lúc nào cũng soát kỹ" }
     - id: grease
       label: Đưa phong bì cho yên chuyện
       outcomes:
@@ -118,6 +120,8 @@
           bad: true
           text: Hàng bán chậm, đến hạn bạn phải vay chỗ khác để trả.
           effects: { money: -0.05, happiness: -2 }
+          odds:
+            - { when: 'temperament == "cautious"', mult: 0.7, why: "bạn vốn thận trọng, tính kỹ hạn trả trước khi nhận chịu" }
     - id: decline
       label: Chỉ lấy hàng trả tiền ngay
       outcomes:
@@ -173,6 +177,8 @@
           bad: true
           text: Hàng giao chậm hẹn, bạn phải chịu phạt theo giao kèo.
           effects: { money: -0.04, health: -2, happiness: -2 }
+          odds:
+            - { when: 'temperament == "calm"', mult: 1.2, why: "bạn vốn điềm đạm, không thích gấp gáp nên hay trễ hẹn" }
     - id: pass
       label: Từ chối, vì sợ không kịp
       outcomes:

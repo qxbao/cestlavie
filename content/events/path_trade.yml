@@ -26,11 +26,16 @@
             - { when: "facts.field == \"economics\"", mult: 1.3, why: "bạn nắm vững sổ sách thương vụ" }
             - { when: "facts.field == \"engineering\"", mult: 1.2, why: "bạn lo được khâu vận chuyển và tổ chức" }
             - { when: "skills.commerce >= 30", mult: 1.8, why: con mắt buôn bán sắc sảo }
+            - { when: 'temperament == "impetuous"', mult: 1.2, why: "bạn vốn bốc đồng, dám góp vốn lớn nên có khi lãi đậm" }
+            - { when: 'temperament == "cautious"', mult: 0.85, why: "bạn vốn thận trọng, ngại góp hết sức nên lãi mỏng hơn" }
         - weight: 2
           bad: true
           text: Hàng hỏng giữa đường, vốn liếng mất trắng.
           effects: { money: -0.3, happiness: -2 }
           deeds: [trade]
+          odds:
+            - { when: 'temperament == "impetuous"', mult: 1.2, why: "bạn vốn bốc đồng, dễ góp vốn khi chưa tính kỹ" }
+            - { when: 'temperament == "cautious"', mult: 0.75, why: "bạn vốn thận trọng, tính kỹ đường đi của chuyến hàng" }
     - id: small
       label: Góp vốn nhỏ cho chắc
       outcomes:
