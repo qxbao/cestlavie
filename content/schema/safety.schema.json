@@ -1,0 +1,13 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "safety.yml",
+  "description": "Heavy-content policy (ADR 0013 decision 10): what each heavy tag does.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "show_help_for": { "type": "array", "items": { "enum": ["suicide", "sexual_violence", "violence", "drugs", "abuse", "death_of_child"] }, "description": "tags beside whose lines the client shows the help-line box" },
+    "hide_in_shares": { "type": "array", "items": { "enum": ["suicide", "sexual_violence", "violence", "drugs", "abuse", "death_of_child"] }, "description": "tags whose lines never reach a share page or the shareable death record" },
+    "method_words": { "type": "array", "items": { "type": "string" }, "description": "words a card tagged suicide or sexual_violence may not contain" },
+    "death_heavy": { "type": "object", "additionalProperties": { "type": "array", "items": { "enum": ["suicide", "sexual_violence", "violence", "drugs", "abuse", "death_of_child"] } }, "description": "heavy tags of the death line of a cause" }
+  }
+}

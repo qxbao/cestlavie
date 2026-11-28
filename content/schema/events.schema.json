@@ -101,6 +101,7 @@
           "description": "Sets the Pursuit like a change by the player (the Realm Pursuit in the Afterlife); an unavailable Pursuit is skipped. The secondary is cleared when omitted.",
           "properties": { "main": { "type": "string" }, "secondary": { "type": "string" } }
         },
+        "death": { "const": "assisted_dying", "description": "ends the Life by choice: only assisted dying, only on a planned card whose `when` holds assisted_dying, age >= 18 and facts.illness, with a choice that keeps the Life going; the outcome must record the assisted_dying Deed" },
         "partner": {
           "type": "object",
           "additionalProperties": false,
@@ -208,6 +209,7 @@
       "properties": {
         "status": { "type": "string", "enum": ["draft", "checked", "reviewed"], "description": "review state: draft (new), checked (passed the AI wording/accuracy pass), reviewed (human); see contentlint -release" },
         "sensitive": { "type": "boolean", "description": "Vietnamese politics, religion, sex, children or genocide: reviewed 100% by a human" },
+        "heavy": { "type": "array", "uniqueItems": true, "items": { "enum": ["suicide", "sexual_violence", "violence", "drugs", "abuse", "death_of_child"] }, "description": "heavy subjects the card touches: Bớt cảnh nặng skips it, help lines may show beside it, shares may leave it out (content/safety.yml). A card tagged suicide or sexual_violence is never a choice and never names a method" },
         "brief": { "type": "string", "pattern": "^[a-z_]+/[0-9]{4}-[0-9]{4}$", "description": "id of the fact brief the card follows: <territory>/<period>" },
         "salience": { "const": "major", "description": "a defining event of its Territory and period (needs once): in a year where one is eligible the draw takes it before ordinary cards and skips the event-chance roll, so it reaches every Life it touches" },
         "scene": { "type": "array", "items": { "type": "string", "pattern": "^[a-z_]+$" }, "description": "scene tags from the vocabulary of scene_vocab.yml (checked by contentlint)" },

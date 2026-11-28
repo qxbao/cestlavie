@@ -19,7 +19,7 @@ func (l *Life) recordDeath(y Year, cause string) Year {
 	l.deathCause = cause
 	l.deathLine = strings.ReplaceAll(l.c.Life.DeathText, "{cause}", l.c.Life.DeathCauses[cause])
 	y.DeathCause = cause
-	y.Entries = append(y.Entries, Entry{EventID: "death", Text: l.deathLine})
+	y.Entries = append(y.Entries, Entry{EventID: "death", Text: l.deathLine, Heavy: l.c.Safety.DeathHeavy[cause]})
 	y.Died = true
 	l.status = Dead
 	y.Entries = append(y.Entries, l.transferEstate()...)

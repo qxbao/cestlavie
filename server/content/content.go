@@ -138,6 +138,9 @@ type Env struct {
 	OldestParent  int     `expr:"oldest_parent"`
 	GrownChildren int     `expr:"grown_children"`
 	ChildBond     int     `expr:"child_bond"`
+	// AssistedDying is true when assisted dying is lawful where and when this Life lives (life.yml `assisted_dying`).
+	// A Life lives in a lawful place or not by a fixed draw, so the answer never flips between two reads in a year.
+	AssistedDying bool `expr:"assisted_dying"`
 }
 
 // Home is the derived view of who lives with the Life, read in `when` as home.with, home.parents,
@@ -181,6 +184,8 @@ type Life struct {
 	Illness Illness `yaml:"illness"`
 	// LateLife holds the rates of retirement and the will (late_life.go); the debt endgame is part of `debt`.
 	LateLife LateLife `yaml:"late_life"`
+	// AssistedDying is the law and the offer of assisted dying (safety.go); optional.
+	AssistedDying AssistedDying `yaml:"assisted_dying"`
 }
 
 // Household configures the family's money, kept apart from the Life's own until it leaves home (ADR 0011).
@@ -271,6 +276,9 @@ type Outcome struct {
 	Kin []KinHook `yaml:"kin"`
 	// Retire ends or changes the working life: "retire", "forced" or "part_time" (late_life.go).
 	Retire string `yaml:"retire"`
+	// Death ends the Life with this cause right after the choice. Only "assisted_dying" is allowed, and only on a
+	// card whose `when` makes it lawful and age-gated (checkAssistedDying).
+	Death string `yaml:"death"`
 }
 
 // Choice is one option of a decision card.
@@ -387,7 +395,10 @@ type Bundle struct {
 	Retirement       []RetirementRule
 	occupations      map[string]*Occupation
 	Credentials      []*Credential
-	Facts            FactConfig     // the declared Life facts and the household and partner settings (facts.yml)
+	Facts            FactConfig   // the declared Life facts and the household and partner settings (facts.yml)
+	Safety           SafetyPolicy // heavy-content policy (safety.yml)
+	Help             HelpLines    // help lines by Territory (helplines.yml)
+	heavyMoments     map[string][]string
 	Focuses          []*Focus       // age-banded Focus sets (focuses.yml)
 	FocusStatuses    []*FocusStatus // context lines of a Life without an Occupation
 	credentials      map[string]*Credential
@@ -423,6 +434,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	}
 
 	b.World = loadWorld(files, add)
+	b.loadSafety(files["safety.yml"], files["helplines.yml"], add)
 	b.loadFacts(files["facts.yml"], func(err error) { add("facts.yml", err) })
 	b.loadNames(files, add)
 	b.loadFuture(files, add)
@@ -505,6 +517,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 		}
 	}
 	b.checkSpendHooks(add)
+	b.checkAssistedDyingConfig(add)
 	b.loadMoments(files, add)
 	b.loadAfterlifeMoments(files, add)
 	b.checkMomentConfig(add)
@@ -532,6 +545,8 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		errs = append(errs, fmt.Errorf("event %q: "+format, append([]any{e.ID}, a...)...))
 	}
 	errs = append(errs, b.checkMeta(fmt.Sprintf("event %q", e.ID), e.CardMeta)...)
+	errs = append(errs, b.checkHeavy(fmt.Sprintf("event %q", e.ID), e.Heavy, len(e.Choices) > 0, eventLines(e))...)
+	errs = append(errs, b.checkAssistedDying(e)...)
 	if e.Weight <= 0 {
 		bad("weight must be > 0")
 	}

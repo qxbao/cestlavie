@@ -24,10 +24,10 @@ const magnitude = (entry: Entry) => entry.effects.reduce((sum, effect) => sum + 
 const loss = (entry: Entry) => entry.effects.reduce((sum, effect) => sum + Math.min(effect.delta, 0), 0);
 
 /** The entry of a year that matters most: the one that moved the stats furthest. */
-function strongest(year: Year): Entry | undefined {
+function strongest(year: Year, shareable: (entry: Entry) => boolean): Entry | undefined {
   let best: Entry | undefined;
   for (const entry of year.entries) {
-    if (!entry.text.trim()) continue;
+    if (!entry.text.trim() || !shareable(entry)) continue;
     if (!best || magnitude(entry) > magnitude(best)) best = entry;
   }
   return best;
@@ -42,13 +42,13 @@ interface Candidate {
   kind: MomentKind;
 }
 
-function candidateOf(item: FeedItem & { kind: "year" }, outcome?: Entry[]): Candidate | undefined {
+function candidateOf(item: FeedItem & { kind: "year" }, shareable: (entry: Entry) => boolean, outcome?: Entry[]): Candidate | undefined {
   const { year } = item;
-  const entry = strongest(year);
+  const entry = strongest(year, shareable);
   if (!entry) return undefined;
   const decision = year.decision;
   // A decision card is followed by the outcome of the choice; that is the line worth remembering.
-  const taken = decision ? outcome?.find((e) => e.text.trim()) : undefined;
+  const taken = decision ? outcome?.find((e) => e.text.trim() && shareable(e)) : undefined;
   const shown = taken ?? entry;
   const hardship = year.entries.reduce((sum, e) => sum + loss(e), 0);
   const score = year.entries.reduce((sum, e) => sum + magnitude(e), 0) + (decision ? 8 : 0) + (taken ? magnitude(taken) : 0);
@@ -63,7 +63,9 @@ function candidateOf(item: FeedItem & { kind: "year" }, outcome?: Entry[]): Cand
  */
 export function pickMoments(feed: FeedItem[], lifeNo: number, death: {
   year: number; age: number; line: string; picture: ScenePicture;
-}, kept: readonly KeptMoment[] = []): Moment[] {
+}, kept: readonly KeptMoment[] = [], hidden: readonly string[] = []): Moment[] {
+  // A line with a heavy tag that content/safety.yml keeps out of shares is never a highlight (ADR 0013 decision 10).
+  const shareable = (entry: Entry) => !entry.heavy?.some((tag) => hidden.includes(tag));
   const starred: Moment[] = kept.filter((k) => k.lifeNo === lifeNo && !k.afterlife).map((k, i) => ({
     id: `kept:${i}`, year: k.year, age: k.age, kind: "kept", kicker: strings.kinds.kept, line: k.text,
     picture: feed.find((item): item is FeedItem & { kind: "year" } =>
@@ -75,7 +77,7 @@ export function pickMoments(feed: FeedItem[], lifeNo: number, death: {
   feed.forEach((item, index) => {
     if (item.kind !== "year" || item.lifeNo !== lifeNo || item.year.realmId || item.year.died) return;
     const next = feed[index + 1];
-    const found = candidateOf(item, next?.kind === "outcome" ? next.entries : undefined);
+    const found = candidateOf(item, shareable, next?.kind === "outcome" ? next.entries : undefined);
     if (!found) return;
     if (!birth && found.year.age === 0) birth = found;
     else if (found.year.age > 0) candidates.push(found);

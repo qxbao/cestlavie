@@ -7,6 +7,7 @@ import type { FeedItem, LifeRun } from "../useLifeRun";
 import { Closing } from "./Closing";
 import { CrossFade } from "./CrossFade";
 import { Funeral } from "./Funeral";
+import { useHelpLines } from "../safety";
 import { pickMoments, type Moment } from "./highlights";
 import { MemorialPortrait } from "./MemorialPortrait";
 import { LifeRecord } from "./LifeRecord";
@@ -86,9 +87,10 @@ export function DeathScreen({ run, features }: { run: LifeRun; features?: GameAp
   const deathPicture: ScenePicture = run.shown?.picture ?? lastLifePicture(run.feed) ?? { kind: "life" };
   const name = life.identity?.name || strings.anonymous;
 
+  const { hideInShares } = useHelpLines(features, "");
   const moments = pickMoments(run.feed, life.livesLived, {
     year: life.year, age: life.age, line: life.deathLine, picture: deathPicture,
-  }, run.kept);
+  }, run.kept, hideInShares);
   const short = life.age < 1;
   const steps: Step[] = short ? [{ kind: "epitaph" }] : [
     ...moments.map((_, index): Step => ({ kind: "moment", index })),

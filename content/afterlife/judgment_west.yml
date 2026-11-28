@@ -40,6 +40,12 @@ judgment:
       - when: "devotion < 15 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 1"
         realm: circle_6
         text: Bạn từng quay lưng với đức tin và chẳng mấy khi ngoái lại. Bạn tỉnh dậy giữa những nấm mộ bật nắp.
+      # Assisted dying (ADR 0013 decision 10): the Catholic Church teaches that ending a life is gravely wrong
+      # (Catechism 2277), and also that fear, suffering and distress can lessen the guilt (2282). So a mild weight: the
+      # Soul does not go straight to Paradise, but to Purgatory, and never to Hell for this alone.
+      - when: "deeds.assisted_dying >= 1"
+        realm: purgatory
+        text: Bạn đã chọn giờ ra đi giữa cơn đau. Giáo hội coi đó là một vết nặng, nhưng cũng biết nỗi sợ và đớn đau làm nhẹ đi lỗi ấy. Bạn bước vào Luyện Ngục để được thanh tẩy, không phải để chịu phạt.
       - when: "devotion >= 75 && deeds.charity + deeds.devotion + deeds.service >= 4 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud <= 1"
         realm: paradise
         text: Đời bạn làm nhiều việc lành, trước lúc nhắm mắt cũng kịp xưng tội. Cửa Thiên Đàng rộng mở đón bạn.
@@ -62,12 +68,19 @@ judgment:
       - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 4 && devotion < 40"
         realm: circle_5
         text: Bạn bay lên giữa không trung; qua mỗi trạm, ma quỷ lại đòi một món nợ cũ. Không trả nổi ở những trạm cuối, cơn giận kéo bạn về đầm nước đen Styx.
+      # Assisted dying (ADR 0013 decision 10): the Orthodox Church holds that life is a gift not ours to end, and still
+      # prays for the dying. Mild weight: the soul is held at the toll-houses and not taken straight to Paradise.
+      - when: "deeds.assisted_dying >= 1"
+        realm: toll_houses
+        text: Bạn bay lên giữa không trung và đến trạm giữ lỗi của người đã chọn giờ ra đi. Ma quỷ đòi nợ, nhưng thiên thần nhắc đến nỗi đau của bạn. Lời cầu nguyện của người còn sống giúp bạn đi tiếp qua những trạm còn lại.
       - when: "devotion >= 75 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud <= 1"
         realm: paradise
         text: Bạn bay lên giữa không trung; qua từng trạm, ma quỷ lục tìm mà chẳng thấy lỗi nào đáng kể. Thiên thần chỉ gật đầu, đưa bạn thẳng vào Thiên Đàng.
       - realm: toll_houses
         text: Bạn bay lên giữa không trung; hết trạm này đến trạm khác hiện ra, mỗi trạm giữ một tội. Có trạm bạn lướt qua nhẹ nhàng, có trạm buộc bạn dừng lại thật lâu, ngóng lời cầu nguyện của người còn sống.
   # Protestants (and any denomination with no rules of its own): faith decides, straight to Heaven or Hell.
+  # Assisted dying has no rule here (ADR 0013 decision 10): Protestant churches differ widely on it, and salvation
+  # rests on faith, not on a single deed, so Judgment reads the Deed as neutral.
   - cosmology: christianity
     faiths: [christian]
     rules:
@@ -105,6 +118,12 @@ judgment:
       - when: "age < 14"
         realm: jannah
         text: Bạn ra đi khi còn nhỏ, chưa đến tuổi phải chịu trách nhiệm về việc mình làm. Bạn được đón vào khu vườn.
+      # Assisted dying (ADR 0013 decision 10): Islamic scholars agree that ending a life is forbidden, life being a trust
+      # from God (Quran 4:29), so the Deed keeps the Soul from the Garden straight away. The Fire stays for those who
+      # turned away from faith (below); a believer waits in the Barzakh instead, and the rules after this one apply.
+      - when: "deeds.assisted_dying >= 1 && devotion >= 20"
+        realm: barzakh
+        text: Bạn đã chọn giờ ra đi dù mạng sống là điều được gửi gắm. Hai thiên thần hỏi bạn về những điều bạn từng tin, và bạn lặng lẽ nằm chờ ở vùng mờ giữa hai thế giới, mong được thương xót.
       - when: "devotion >= 80 && deeds.charity + deeds.devotion + deeds.service >= 3"
         realm: jannah
         text: Bạn sống ngay thẳng, luôn nhớ tới người nghèo. Cổng khu vườn mở ra; hai thiên thần cất lời chào ôn hòa.
@@ -114,6 +133,8 @@ judgment:
       - realm: barzakh
         text: Bạn nằm yên giữa hai thế giới; hai thiên thần đến hỏi về những điều bạn từng tin. Bạn lặng lẽ chờ ngày mọi linh hồn được gọi dậy.
   # The Norse (thin): a Life that took up Ásatrú. The fighter is chosen for Valhalla; everyone else goes to Hel.
+  # Assisted dying has no rule here (ADR 0013 decision 10): the Norse hold no teaching against a chosen end, so
+  # Judgment reads the Deed as neutral.
   - cosmology: norse
     faiths: [other]
     branches: [asatru]

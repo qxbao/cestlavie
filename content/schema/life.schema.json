@@ -6,11 +6,18 @@
   "definitions": {
     "debtAnswer": {
       "type": "object",
-      "required": ["label", "text"],
+      "required": [
+        "label",
+        "text"
+      ],
       "additionalProperties": false,
       "properties": {
-        "label": { "type": "string" },
-        "text": { "type": "string" }
+        "label": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
       }
     }
   },
@@ -95,27 +102,63 @@
     "household": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["leave_age", "leave_home_gift", "inherit_share", "gift_text", "inherit_text"],
+      "required": [
+        "leave_age",
+        "leave_home_gift",
+        "inherit_share",
+        "gift_text",
+        "inherit_text"
+      ],
       "description": "the family's money, kept apart from the Life's own until the Life leaves home (ADR 0011)",
       "properties": {
-        "leave_age": { "type": "integer", "minimum": 14, "maximum": 25, "description": "age at which the Life leaves the household and receives the gift" },
+        "leave_age": {
+          "type": "integer",
+          "minimum": 14,
+          "maximum": 25,
+          "description": "age at which the Life leaves the household and receives the gift"
+        },
         "leave_home_gift": {
-          "type": "array", "minItems": 5, "maxItems": 5, "items": { "type": "number", "minimum": 0 },
+          "type": "array",
+          "minItems": 5,
+          "maxItems": 5,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
           "description": "gift on leaving home by income fifth (poorest first), in years of the Territory-year's median income"
         },
-        "inherit_share": { "type": "number", "minimum": 0, "maximum": 1, "description": "share of the household's wealth shared out when a parent dies; the Life gets its part among the living siblings" },
-        "gift_text": { "type": "string", "minLength": 1 },
-        "inherit_text": { "type": "string", "minLength": 1, "description": "{name} is the parent" }
+        "inherit_share": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "share of the household's wealth shared out when a parent dies; the Life gets its part among the living siblings"
+        },
+        "gift_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "inherit_text": {
+          "type": "string",
+          "minLength": 1,
+          "description": "{name} is the parent"
+        }
       }
     },
     "moments": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["per_year"],
+      "required": [
+        "per_year"
+      ],
       "properties": {
         "per_year": {
-          "type": "array", "minItems": 1, "maxItems": 7,
-          "items": { "type": "number", "minimum": 0 },
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "items": {
+            "type": "number",
+            "minimum": 0
+          },
           "description": "weights of drawing 0, 1, 2, ... Moment cards in a year"
         }
       }
@@ -123,22 +166,64 @@
     "repetition": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["seen_weight", "moment_repeat", "busy", "small"],
+      "required": [
+        "seen_weight",
+        "moment_repeat",
+        "busy",
+        "small"
+      ],
       "properties": {
-        "seen_weight": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "draw-weight multiplier of a card the Soul met in an earlier Life" },
-        "moment_repeat": { "enum": ["on_change", "always"], "description": "on_change: a repeatable Moment is told again only after the Life's situation changed" },
+        "seen_weight": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "description": "draw-weight multiplier of a card the Soul met in an earlier Life"
+        },
+        "moment_repeat": {
+          "enum": [
+            "on_change",
+            "always"
+          ],
+          "description": "on_change: a repeatable Moment is told again only after the Life's situation changed"
+        },
         "busy": {
-          "type": "object", "additionalProperties": false, "required": ["other_lines", "max_moments"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "other_lines",
+            "max_moments"
+          ],
           "properties": {
-            "other_lines": { "type": "integer", "minimum": 0, "description": "lines a year holds before its Moments for it to count as busy (0 = never busy)" },
-            "max_moments": { "type": "integer", "minimum": 0, "description": "Moments a busy year may draw" }
+            "other_lines": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "lines a year holds before its Moments for it to count as busy (0 = never busy)"
+            },
+            "max_moments": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Moments a busy year may draw"
+            }
           }
         },
         "small": {
-          "type": "object", "additionalProperties": false, "required": ["cap", "cooldown"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cap",
+            "cooldown"
+          ],
           "properties": {
-            "cap": { "type": "integer", "minimum": 1, "description": "small cards per Life" },
-            "cooldown": { "type": "integer", "minimum": 0, "description": "years between small cards" }
+            "cap": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "small cards per Life"
+            },
+            "cooldown": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "years between small cards"
+            }
           }
         }
       }
@@ -148,53 +233,167 @@
       "additionalProperties": false,
       "properties": {
         "cohort": {
-          "type": "object", "additionalProperties": false, "required": ["ages", "text"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ages",
+            "text"
+          ],
           "properties": {
-            "ages": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 119 } },
-            "text": { "type": "string", "description": "{territory} and {pct} are replaced" }
+            "ages": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 119
+              }
+            },
+            "text": {
+              "type": "string",
+              "description": "{territory} and {pct} are replaced"
+            }
           }
         },
         "stats": {
           "type": "array",
           "items": {
-            "type": "object", "additionalProperties": false, "required": ["id", "metric", "ages", "text"],
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "metric",
+              "ages",
+              "text"
+            ],
             "properties": {
-              "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
-              "metric": { "enum": ["e0", "gdp", "urban"] },
-              "ages": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 119 } },
-              "text": { "type": "string", "description": "{territory}, {year} and {value} are replaced" }
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z0-9_]+$"
+              },
+              "metric": {
+                "enum": [
+                  "e0",
+                  "gdp",
+                  "urban"
+                ]
+              },
+              "ages": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 119
+                }
+              },
+              "text": {
+                "type": "string",
+                "description": "{territory}, {year} and {value} are replaced"
+              }
             }
           }
         },
         "occupation": {
-          "type": "object", "additionalProperties": false, "required": ["years", "text"],
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "years",
+            "text"
+          ],
           "properties": {
-            "years": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 120 }, "description": "years held in the current Occupation" },
-            "text": { "type": "string", "description": "{job}, {rank} and {years} are replaced" }
+            "years": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 120
+              },
+              "description": "years held in the current Occupation"
+            },
+            "text": {
+              "type": "string",
+              "description": "{job}, {rank} and {years} are replaced"
+            }
           }
         },
         "figures": {
           "type": "array",
           "items": {
-            "type": "object", "additionalProperties": false, "required": ["roles", "ages", "text"],
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "roles",
+              "ages",
+              "text"
+            ],
             "properties": {
-              "roles": { "type": "array", "items": { "enum": ["mother", "father", "sibling", "partner", "spouse", "child", "friend", "ex", "enemy", "accomplice", "patron"] } },
-              "ages": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 119 } },
-              "text": { "type": "string", "description": "{name} and {age} are replaced" }
+              "roles": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "mother",
+                    "father",
+                    "sibling",
+                    "partner",
+                    "spouse",
+                    "child",
+                    "friend",
+                    "ex",
+                    "enemy",
+                    "accomplice",
+                    "patron"
+                  ]
+                }
+              },
+              "ages": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 119
+                }
+              },
+              "text": {
+                "type": "string",
+                "description": "{name} and {age} are replaced"
+              }
             }
           }
         },
         "money": {
-          "type": "object", "additionalProperties": false,
+          "type": "object",
+          "additionalProperties": false,
           "properties": {
-            "from_age": { "type": "integer", "minimum": 0, "maximum": 119 },
-            "first_savings": { "type": "string" },
-            "debt_cleared": { "type": "string" },
+            "from_age": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 119
+            },
+            "first_savings": {
+              "type": "string"
+            },
+            "debt_cleared": {
+              "type": "string"
+            },
             "net_worth": {
-              "type": "object", "additionalProperties": false, "required": ["years", "text"],
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "years",
+                "text"
+              ],
               "properties": {
-                "years": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "description": "multiples of the Territory-year's median yearly income" },
-                "text": { "type": "string", "description": "{n} is replaced" }
+                "years": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "description": "multiples of the Territory-year's median yearly income"
+                },
+                "text": {
+                  "type": "string",
+                  "description": "{n} is replaced"
+                }
               }
             }
           }
@@ -220,34 +419,98 @@
         "retirement": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["early_years", "early_cut", "max_cut", "forced_cut_share", "part_time_share", "cut_text"],
+          "required": [
+            "early_years",
+            "early_cut",
+            "max_cut",
+            "forced_cut_share",
+            "part_time_share",
+            "cut_text"
+          ],
           "properties": {
-            "early_years": { "type": "integer", "minimum": 0, "maximum": 15, "description": "early retirement opens this many years before the legal age" },
-            "early_cut": { "type": "number", "minimum": 0, "maximum": 1, "description": "share of the pension lost per year before the legal age" },
-            "max_cut": { "type": "number", "minimum": 0, "maximum": 1 },
-            "forced_cut_share": { "type": "number", "minimum": 0, "maximum": 1, "description": "the part of that cut a forced retirement bears" },
-            "part_time_share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "share of the pay while part-time" },
-            "cut_text": { "type": "string", "description": "ledger line when the pension is cut; {cut} is the percent" }
+            "early_years": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 15,
+              "description": "early retirement opens this many years before the legal age"
+            },
+            "early_cut": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "share of the pension lost per year before the legal age"
+            },
+            "max_cut": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "forced_cut_share": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "the part of that cut a forced retirement bears"
+            },
+            "part_time_share": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1,
+              "description": "share of the pay while part-time"
+            },
+            "cut_text": {
+              "type": "string",
+              "description": "ledger line when the pension is cut; {cut} is the percent"
+            }
           }
         },
         "will": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["options", "received_text"],
+          "required": [
+            "options",
+            "received_text"
+          ],
           "properties": {
-            "received_text": { "type": "string", "description": "ledger line for an heir; {name} and {pct} (percent of the estate)" },
+            "received_text": {
+              "type": "string",
+              "description": "ledger line for an heir; {name} and {pct} (percent of the estate)"
+            },
             "options": {
               "type": "array",
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["id"],
+                "required": [
+                  "id"
+                ],
                 "properties": {
-                  "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "a value of the fact will" },
-                  "spouse": { "type": "number", "minimum": 0, "maximum": 1, "description": "share of the estate set aside for the living spouse" },
-                  "favoured": { "type": "number", "minimum": 0, "maximum": 1, "description": "share set aside for the child the Life is closest to (the family home)" },
-                  "cause": { "type": "number", "minimum": 0, "maximum": 1, "description": "share left to a cause outside the family (records a charity Deed)" },
-                  "cause_text": { "type": "string", "description": "ledger line when a cause receives a share; {pct}" }
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_]*$",
+                    "description": "a value of the fact will"
+                  },
+                  "spouse": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "share of the estate set aside for the living spouse"
+                  },
+                  "favoured": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "share set aside for the child the Life is closest to (the family home)"
+                  },
+                  "cause": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1,
+                    "description": "share left to a cause outside the family (records a charity Deed)"
+                  },
+                  "cause_text": {
+                    "type": "string",
+                    "description": "ledger line when a cause receives a share; {pct}"
+                  }
                 }
               }
             }
@@ -259,40 +522,141 @@
       "type": "object",
       "description": "Illness arcs (ADR 0013 decision 4): a long-illness death draw becomes symptoms, a diagnosis card, care, then remission or death with the disease's cause. See docs/game-design.md.",
       "additionalProperties": false,
-      "required": ["escalate", "early_death_mult", "early_remission_mult", "survivor_hazard", "diseases", "care", "screening"],
+      "required": [
+        "escalate",
+        "early_death_mult",
+        "early_remission_mult",
+        "survivor_hazard",
+        "diseases",
+        "care",
+        "screening"
+      ],
       "properties": {
-        "escalate": { "type": "number", "minimum": 1 },
-        "early_death_mult": { "type": "number", "exclusiveMinimum": 0 },
-        "early_remission_mult": { "type": "number", "exclusiveMinimum": 0 },
-        "survivor_hazard": { "type": "number", "minimum": 1 },
+        "escalate": {
+          "type": "number",
+          "minimum": 1
+        },
+        "early_death_mult": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "early_remission_mult": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "survivor_hazard": {
+          "type": "number",
+          "minimum": 1
+        },
         "diseases": {
           "type": "array",
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "label", "from", "cause", "share", "min_age", "max_age", "delay_years", "death_chance", "care_from", "symptoms", "remission", "diagnosis"],
+            "required": [
+              "id",
+              "label",
+              "from",
+              "cause",
+              "share",
+              "min_age",
+              "max_age",
+              "delay_years",
+              "death_chance",
+              "care_from",
+              "symptoms",
+              "remission",
+              "diagnosis"
+            ],
             "properties": {
-              "id": { "type": "string", "pattern": "^[a-z_]+$" },
-              "label": { "type": "string" },
-              "from": { "type": "string", "description": "the cause of the Territory-year mix whose death draw this arc plays out" },
-              "cause": { "type": "string", "description": "the death cause when the Life dies in the arc (needs a death_causes text)" },
-              "share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
-              "min_age": { "type": "integer", "minimum": 18 },
-              "max_age": { "type": "integer" },
-              "from_year": { "type": "integer" },
-              "to_year": { "type": "integer" },
-              "territories": { "type": "array", "items": { "type": "string" } },
-              "sex": { "enum": ["male", "female"] },
-              "screenable": { "type": "boolean" },
-              "delay_years": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer", "minimum": 0 } },
-              "death_chance": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
-              "remission_chance": { "type": "number", "minimum": 0, "exclusiveMaximum": 1 },
-              "care_from": { "type": "integer" },
-              "health_loss": { "type": "integer", "minimum": 0, "maximum": 10 },
-              "symptoms": { "type": "string" },
-              "early": { "type": "string" },
-              "remission": { "type": "string" },
-              "diagnosis": { "type": "string", "description": "id of the planned diagnosis card" }
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z_]+$"
+              },
+              "label": {
+                "type": "string"
+              },
+              "from": {
+                "type": "string",
+                "description": "the cause of the Territory-year mix whose death draw this arc plays out"
+              },
+              "cause": {
+                "type": "string",
+                "description": "the death cause when the Life dies in the arc (needs a death_causes text)"
+              },
+              "share": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "min_age": {
+                "type": "integer",
+                "minimum": 18
+              },
+              "max_age": {
+                "type": "integer"
+              },
+              "from_year": {
+                "type": "integer"
+              },
+              "to_year": {
+                "type": "integer"
+              },
+              "territories": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "sex": {
+                "enum": [
+                  "male",
+                  "female"
+                ]
+              },
+              "screenable": {
+                "type": "boolean"
+              },
+              "delay_years": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              },
+              "death_chance": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "remission_chance": {
+                "type": "number",
+                "minimum": 0,
+                "exclusiveMaximum": 1
+              },
+              "care_from": {
+                "type": "integer"
+              },
+              "health_loss": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 10
+              },
+              "symptoms": {
+                "type": "string"
+              },
+              "early": {
+                "type": "string"
+              },
+              "remission": {
+                "type": "string"
+              },
+              "diagnosis": {
+                "type": "string",
+                "description": "id of the planned diagnosis card"
+              }
             }
           }
         },
@@ -301,14 +665,41 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "death_mult", "remission_mult", "cost"],
+            "required": [
+              "id",
+              "death_mult",
+              "remission_mult",
+              "cost"
+            ],
             "properties": {
-              "id": { "enum": ["none", "traditional", "standard", "intensive"] },
-              "modern": { "type": "boolean" },
-              "death_mult": { "type": "number", "exclusiveMinimum": 0 },
-              "remission_mult": { "type": "number", "minimum": 0 },
-              "cost": { "type": "number", "minimum": 0, "maximum": 5, "description": "yearly, in years of median income" },
-              "text": { "type": "string" }
+              "id": {
+                "enum": [
+                  "none",
+                  "traditional",
+                  "standard",
+                  "intensive"
+                ]
+              },
+              "modern": {
+                "type": "boolean"
+              },
+              "death_mult": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "remission_mult": {
+                "type": "number",
+                "minimum": 0
+              },
+              "cost": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 5,
+                "description": "yearly, in years of median income"
+              },
+              "text": {
+                "type": "string"
+              }
             }
           }
         },
@@ -317,25 +708,61 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["mult"],
+            "required": [
+              "mult"
+            ],
             "properties": {
-              "territories": { "type": "array", "items": { "type": "string" } },
-              "from_year": { "type": "integer" },
-              "to_year": { "type": "integer" },
-              "mult": { "type": "number", "minimum": 0, "maximum": 1 }
+              "territories": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "from_year": {
+                "type": "integer"
+              },
+              "to_year": {
+                "type": "integer"
+              },
+              "mult": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              }
             }
           }
         },
         "screening": {
           "type": "object",
           "additionalProperties": false,
-          "required": ["group", "option", "min_age", "find_chance", "early_chance"],
+          "required": [
+            "group",
+            "option",
+            "min_age",
+            "find_chance",
+            "early_chance"
+          ],
           "properties": {
-            "group": { "type": "string" },
-            "option": { "type": "string" },
-            "min_age": { "type": "integer", "minimum": 18 },
-            "find_chance": { "type": "number", "minimum": 0, "maximum": 1 },
-            "early_chance": { "type": "number", "minimum": 0, "maximum": 1 }
+            "group": {
+              "type": "string"
+            },
+            "option": {
+              "type": "string"
+            },
+            "min_age": {
+              "type": "integer",
+              "minimum": 18
+            },
+            "find_chance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "early_chance": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
           }
         },
         "chronic": {
@@ -343,30 +770,90 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "onset", "find_chance", "hazard", "known_hazard", "found"],
+            "required": [
+              "id",
+              "onset",
+              "find_chance",
+              "hazard",
+              "known_hazard",
+              "found"
+            ],
             "properties": {
-              "id": { "type": "string" },
-              "from_year": { "type": "integer" },
-              "territories": { "type": "array", "items": { "type": "string" } },
-              "onset": {
-                "type": "array", "minItems": 1,
+              "id": {
+                "type": "string"
+              },
+              "from_year": {
+                "type": "integer"
+              },
+              "territories": {
+                "type": "array",
                 "items": {
-                  "type": "object", "additionalProperties": false, "required": ["to", "chance"],
-                  "properties": { "to": { "type": "integer" }, "chance": { "type": "number", "minimum": 0, "maximum": 1 } }
+                  "type": "string"
                 }
               },
-              "find_chance": { "type": "number", "minimum": 0, "maximum": 1 },
-              "hazard": { "type": "number", "minimum": 1 },
-              "known_hazard": { "type": "number", "minimum": 1 },
-              "found": { "type": "string" }
+              "onset": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "to",
+                    "chance"
+                  ],
+                  "properties": {
+                    "to": {
+                      "type": "integer"
+                    },
+                    "chance": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  }
+                }
+              },
+              "find_chance": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "hazard": {
+                "type": "number",
+                "minimum": 1
+              },
+              "known_hazard": {
+                "type": "number",
+                "minimum": 1
+              },
+              "found": {
+                "type": "string"
+              }
             }
           }
         },
         "risk_mods": {
           "type": "array",
           "items": {
-            "type": "object", "additionalProperties": false, "required": ["group", "option", "mult"],
-            "properties": { "group": { "type": "string" }, "option": { "type": "string" }, "mult": { "type": "number", "exclusiveMinimum": 0 } }
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "group",
+              "option",
+              "mult"
+            ],
+            "properties": {
+              "group": {
+                "type": "string"
+              },
+              "option": {
+                "type": "string"
+              },
+              "mult": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
           }
         }
       }
@@ -374,7 +861,10 @@
     "death_causes": {
       "type": "object",
       "description": "Vietnamese cause phrases used in death_text.",
-      "additionalProperties": {"type": "string", "minLength": 1}
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      }
     },
     "mortality_modifiers": {
       "type": "object",
@@ -392,15 +882,45 @@
           "type": "object",
           "description": "Hazard multipliers of living with few ties after from_age (1in8b v0.5.80); each is >= 1, the product is capped by max.",
           "additionalProperties": false,
-          "required": ["from_age", "no_partner", "no_children", "alone", "low_relations", "relations_below", "max"],
+          "required": [
+            "from_age",
+            "no_partner",
+            "no_children",
+            "alone",
+            "low_relations",
+            "relations_below",
+            "max"
+          ],
           "properties": {
-            "from_age": { "type": "integer", "minimum": 18 },
-            "no_partner": { "type": "number", "minimum": 1 },
-            "no_children": { "type": "number", "minimum": 1 },
-            "alone": { "type": "number", "minimum": 1 },
-            "low_relations": { "type": "number", "minimum": 1 },
-            "relations_below": { "type": "integer", "minimum": 0, "maximum": 100 },
-            "max": { "type": "number", "minimum": 1 }
+            "from_age": {
+              "type": "integer",
+              "minimum": 18
+            },
+            "no_partner": {
+              "type": "number",
+              "minimum": 1
+            },
+            "no_children": {
+              "type": "number",
+              "minimum": 1
+            },
+            "alone": {
+              "type": "number",
+              "minimum": 1
+            },
+            "low_relations": {
+              "type": "number",
+              "minimum": 1
+            },
+            "relations_below": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "max": {
+              "type": "number",
+              "minimum": 1
+            }
           }
         },
         "standing": {
@@ -450,28 +970,61 @@
     "adaptation": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["stats"],
+      "required": [
+        "stats"
+      ],
       "properties": {
         "stats": {
           "type": "object",
-          "propertyNames": { "enum": ["happiness", "relations"] },
+          "propertyNames": {
+            "enum": [
+              "happiness",
+              "relations"
+            ]
+          },
           "additionalProperties": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["baseline", "gain_fade", "loss_recovery"],
+            "required": [
+              "baseline",
+              "gain_fade",
+              "loss_recovery"
+            ],
             "properties": {
-              "baseline": { "type": "integer", "minimum": 0, "maximum": 100 },
-              "gain_fade": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
-              "loss_recovery": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+              "baseline": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 100
+              },
+              "gain_fade": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "loss_recovery": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
               "shifts": {
                 "type": "array",
                 "items": {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["when", "delta"],
+                  "required": [
+                    "when",
+                    "delta"
+                  ],
                   "properties": {
-                    "when": { "type": "string", "minLength": 1 },
-                    "delta": { "type": "integer", "minimum": -100, "maximum": 100 }
+                    "when": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "delta": {
+                      "type": "integer",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
                   }
                 }
               }
@@ -482,33 +1035,89 @@
     },
     "nominal_units_2010": {
       "type": "object",
-      "additionalProperties": { "type": "number", "exclusiveMinimum": 0 }
+      "additionalProperties": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      }
     },
     "debt": {
       "type": "object",
-      "required": ["term", "principal", "work_share", "why", "decline", "repay", "lenders", "defaults"],
+      "required": [
+        "term",
+        "principal",
+        "work_share",
+        "why",
+        "decline",
+        "repay",
+        "lenders",
+        "defaults"
+      ],
       "additionalProperties": false,
       "properties": {
-        "term": { "type": "integer", "minimum": 1 },
-        "principal": { "type": "number", "exclusiveMinimum": 0 },
-        "work_share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
-        "why": { "type": "string" },
-        "decline": { "$ref": "#/definitions/debtAnswer" },
-        "repay": { "$ref": "#/definitions/debtAnswer" },
+        "term": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "principal": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "work_share": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "why": {
+          "type": "string"
+        },
+        "decline": {
+          "$ref": "#/definitions/debtAnswer"
+        },
+        "repay": {
+          "$ref": "#/definitions/debtAnswer"
+        },
         "lenders": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "name", "text", "years", "rate"],
+            "required": [
+              "id",
+              "name",
+              "text",
+              "years",
+              "rate"
+            ],
             "properties": {
-              "id": { "type": "string" },
-              "name": { "type": "string" },
-              "text": { "type": "string" },
-              "years": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" } },
-              "rate": { "type": "number", "minimum": 0, "maximum": 1 },
-              "cap_factor": { "type": "number", "minimum": 0, "maximum": 5, "description": "scales the credit cap for this lender (default 1)" }
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "years": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "integer"
+                }
+              },
+              "rate": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "cap_factor": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 5,
+                "description": "scales the credit cap for this lender (default 1)"
+              }
             }
           }
         },
@@ -516,59 +1125,185 @@
           "type": "object",
           "description": "The cap on what a Life can owe: income_years of its yearly income plus asset_share of what it owns, never below floor (all in years of median income). A loan offer is cut down to the room the cap leaves, and none is made below min_offer.",
           "additionalProperties": false,
-          "required": ["income_years", "asset_share", "floor", "min_offer"],
+          "required": [
+            "income_years",
+            "asset_share",
+            "floor",
+            "min_offer"
+          ],
           "properties": {
-            "income_years": { "type": "number", "exclusiveMinimum": 0 },
-            "asset_share": { "type": "number", "minimum": 0, "maximum": 1 },
-            "floor": { "type": "number", "exclusiveMinimum": 0 },
-            "min_offer": { "type": "number", "exclusiveMinimum": 0 }
+            "income_years": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "asset_share": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "floor": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "min_offer": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
           }
         },
         "distress": {
           "type": "object",
           "description": "The ladder of a debt past the cap and beyond the Life's cash: a cut-back year, then asset sales, garnishment from garnish_after, and from bankrupt_after a debt card that must be answered.",
           "additionalProperties": false,
-          "required": ["cut_back", "sale_discount", "sale_text", "garnish_after", "garnish_share", "garnish_text", "bankrupt_after", "source_text", "payable_text"],
+          "required": [
+            "cut_back",
+            "sale_discount",
+            "sale_text",
+            "garnish_after",
+            "garnish_share",
+            "garnish_text",
+            "bankrupt_after",
+            "source_text",
+            "payable_text"
+          ],
           "properties": {
             "cut_back": {
-              "type": "object", "additionalProperties": false, "required": ["text"],
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "text"
+              ],
               "properties": {
-                "text": { "type": "string" },
-                "effects": { "type": "object", "propertyNames": { "not": { "const": "wealth" } }, "additionalProperties": { "type": "integer" } }
+                "text": {
+                  "type": "string"
+                },
+                "effects": {
+                  "type": "object",
+                  "propertyNames": {
+                    "not": {
+                      "const": "wealth"
+                    }
+                  },
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                }
               }
             },
-            "sale_discount": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
-            "sale_text": { "type": "string", "description": "{asset} is replaced" },
-            "garnish_after": { "type": "integer", "minimum": 1 },
-            "garnish_share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
-            "garnish_text": { "type": "string" },
-            "garnish_effects": { "type": "object", "propertyNames": { "not": { "const": "wealth" } }, "additionalProperties": { "type": "integer" } },
-            "bankrupt_after": { "type": "integer", "minimum": 1 },
-            "source_text": { "type": "string", "description": "where a loan came from; {name} is the lender" },
-            "payable_text": { "type": "string", "description": "where a debt that is not a loan came from" }
+            "sale_discount": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "sale_text": {
+              "type": "string",
+              "description": "{asset} is replaced"
+            },
+            "garnish_after": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "garnish_share": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1
+            },
+            "garnish_text": {
+              "type": "string"
+            },
+            "garnish_effects": {
+              "type": "object",
+              "propertyNames": {
+                "not": {
+                  "const": "wealth"
+                }
+              },
+              "additionalProperties": {
+                "type": "integer"
+              }
+            },
+            "bankrupt_after": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "source_text": {
+              "type": "string",
+              "description": "where a loan came from; {name} is the lender"
+            },
+            "payable_text": {
+              "type": "string",
+              "description": "where a debt that is not a loan came from"
+            }
           }
         },
         "bankruptcy": {
           "type": "object",
           "description": "The court route out of an unpayable debt, offered on the debt card only where the law of the Territory and year has one.",
           "additionalProperties": false,
-          "required": ["label", "text", "pay_share", "lockout_years", "laws"],
+          "required": [
+            "label",
+            "text",
+            "pay_share",
+            "lockout_years",
+            "laws"
+          ],
           "properties": {
-            "label": { "type": "string" },
-            "text": { "type": "string" },
-            "pay_share": { "type": "number", "minimum": 0, "maximum": 1 },
-            "lockout_years": { "type": "integer", "minimum": 1 },
-            "effects": { "type": "object", "propertyNames": { "not": { "const": "wealth" } }, "additionalProperties": { "type": "integer" } },
+            "label": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            },
+            "pay_share": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "lockout_years": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "effects": {
+              "type": "object",
+              "propertyNames": {
+                "not": {
+                  "const": "wealth"
+                }
+              },
+              "additionalProperties": {
+                "type": "integer"
+              }
+            },
             "laws": {
               "type": "array",
               "minItems": 1,
               "items": {
-                "type": "object", "additionalProperties": false, "required": ["territories", "from", "to", "note"],
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "territories",
+                  "from",
+                  "to",
+                  "note"
+                ],
                 "properties": {
-                  "territories": { "type": "array", "minItems": 1, "items": { "type": "string" } },
-                  "from": { "type": "integer" },
-                  "to": { "type": "integer" },
-                  "note": { "type": "string", "description": "the law, with its year (approximate)" }
+                  "territories": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "from": {
+                    "type": "integer"
+                  },
+                  "to": {
+                    "type": "integer"
+                  },
+                  "note": {
+                    "type": "string",
+                    "description": "the law, with its year (approximate)"
+                  }
                 }
               }
             }
@@ -581,28 +1316,86 @@
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["id", "label", "text", "pay_share"],
-            "if": { "properties": { "id": { "const": "dark_creditors" } } },
-            "then": { "required": ["collection"], "properties": { "pay_share": { "exclusiveMaximum": 1 } } },
-            "else": { "not": { "required": ["collection"] } },
+            "required": [
+              "id",
+              "label",
+              "text",
+              "pay_share"
+            ],
+            "if": {
+              "properties": {
+                "id": {
+                  "const": "dark_creditors"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "collection"
+              ],
+              "properties": {
+                "pay_share": {
+                  "exclusiveMaximum": 1
+                }
+              }
+            },
+            "else": {
+              "not": {
+                "required": [
+                  "collection"
+                ]
+              }
+            },
             "properties": {
-              "id": { "enum": ["seizure", "flight", "work", "dark_creditors", "prison"] },
-              "label": { "type": "string" },
-              "text": { "type": "string" },
-              "pay_share": { "type": "number", "minimum": 0, "maximum": 1 },
+              "id": {
+                "enum": [
+                  "seizure",
+                  "flight",
+                  "work",
+                  "dark_creditors",
+                  "prison"
+                ]
+              },
+              "label": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "pay_share": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
               "collection": {
                 "type": "object",
-                "required": ["rate", "text"],
+                "required": [
+                  "rate",
+                  "text"
+                ],
                 "additionalProperties": false,
                 "properties": {
-                  "rate": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
-                  "text": { "type": "string", "minLength": 1 }
+                  "rate": {
+                    "type": "number",
+                    "exclusiveMinimum": 0,
+                    "maximum": 1
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1
+                  }
                 }
               },
               "effects": {
                 "type": "object",
-                "propertyNames": { "not": { "const": "wealth" } },
-                "additionalProperties": { "type": "integer" }
+                "propertyNames": {
+                  "not": {
+                    "const": "wealth"
+                  }
+                },
+                "additionalProperties": {
+                  "type": "integer"
+                }
               }
             }
           }
@@ -628,7 +1421,7 @@
         "betray_heat",
         "texts"
       ],
-  "properties": {
+      "properties": {
         "max": {
           "type": "integer",
           "minimum": 4,
@@ -640,9 +1433,20 @@
           "maximum": 1,
           "description": "yearly chance of an unplanned child before contraception_from"
         },
-        "child_chance_modern": { "type": "number", "minimum": 0, "maximum": 1, "description": "yearly chance of an unplanned child from contraception_from on" },
-        "contraception_from": { "type": "integer", "minimum": 0 },
-        "childfree_fact": { "type": "string", "description": "the fact that, once set, stops unplanned children" },
+        "child_chance_modern": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "yearly chance of an unplanned child from contraception_from on"
+        },
+        "contraception_from": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "childfree_fact": {
+          "type": "string",
+          "description": "the fact that, once set, stops unplanned children"
+        },
         "max_children": {
           "type": "integer",
           "minimum": 0
@@ -666,94 +1470,264 @@
           "additionalProperties": false,
           "description": "Friends and kin (ADR 0013): closeness drift, best friend, friend to partner, grief, remembrance, twins and newborn names",
           "properties": {
-            "close_at": { "type": "integer", "minimum": 1, "maximum": 100, "description": "attachment from which a Figure counts as close (kin.close in conditions)" },
-            "floor": { "type": "integer", "minimum": 0, "maximum": 100, "description": "silence does not take attachment below this" },
-            "silence_after": { "type": "integer", "minimum": 0, "description": "years without contact before silence costs attachment" },
+            "close_at": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "description": "attachment from which a Figure counts as close (kin.close in conditions)"
+            },
+            "floor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100,
+              "description": "silence does not take attachment below this"
+            },
+            "silence_after": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "years without contact before silence costs attachment"
+            },
             "roles": {
               "type": "object",
               "additionalProperties": {
-                "type": "object", "additionalProperties": false,
+                "type": "object",
+                "additionalProperties": false,
                 "properties": {
-                  "shared": { "type": "integer", "minimum": 0, "description": "attachment gained a year while sharing the roof" },
-                  "silence": { "type": "integer", "minimum": 0, "description": "attachment lost a year after silence_after years without contact" },
-                  "roof": { "enum": ["", "home", "always", "child"], "description": "when the Figure shares the roof: while the Life is a child at home, while not apart, or while the Figure is a child at home" }
+                  "shared": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "attachment gained a year while sharing the roof"
+                  },
+                  "silence": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "description": "attachment lost a year after silence_after years without contact"
+                  },
+                  "roof": {
+                    "enum": [
+                      "",
+                      "home",
+                      "always",
+                      "child"
+                    ],
+                    "description": "when the Figure shares the roof: while the Life is a child at home, while not apart, or while the Figure is a child at home"
+                  }
                 }
               }
             },
             "focus": {
               "type": "object",
               "additionalProperties": {
-                "type": "object", "additionalProperties": false, "required": ["gain", "roles"],
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "gain",
+                  "roles"
+                ],
                 "properties": {
-                  "gain": { "type": "integer", "minimum": 0 },
-                  "roles": { "type": "array", "items": { "type": "string" } }
+                  "gain": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "roles": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             },
             "best_friend": {
-              "type": "object", "additionalProperties": false,
+              "type": "object",
+              "additionalProperties": false,
               "properties": {
-                "min_attachment": { "type": "integer", "minimum": 1, "maximum": 100 },
-                "fact": { "type": "string", "description": "flag fact held while a best friend is alive" },
+                "min_attachment": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100
+                },
+                "fact": {
+                  "type": "string",
+                  "description": "flag fact held while a best friend is alive"
+                },
                 "stages": {
                   "type": "array",
                   "items": {
-                    "type": "object", "additionalProperties": false, "required": ["id", "ages", "text"],
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "id",
+                      "ages",
+                      "text"
+                    ],
                     "properties": {
-                      "id": { "type": "string" },
-                      "ages": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
-                      "text": { "type": "string", "description": "{name} is the friend" }
+                      "id": {
+                        "type": "string"
+                      },
+                      "ages": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer"
+                        },
+                        "minItems": 2,
+                        "maxItems": 2
+                      },
+                      "text": {
+                        "type": "string",
+                        "description": "{name} is the friend"
+                      }
                     }
                   }
                 }
               }
             },
             "friend_partner": {
-              "type": "object", "additionalProperties": false,
+              "type": "object",
+              "additionalProperties": false,
               "properties": {
-                "min_age": { "type": "integer", "minimum": 14 },
-                "age_gap": { "type": "integer", "minimum": 0 },
-                "bonus": { "type": "integer", "minimum": 0, "maximum": 100 }
+                "min_age": {
+                  "type": "integer",
+                  "minimum": 14
+                },
+                "age_gap": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "bonus": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                }
               }
             },
             "grief": {
-              "type": "object", "additionalProperties": false,
+              "type": "object",
+              "additionalProperties": false,
               "description": "loss = (attachment/attachment_div + years known/years_div) x weight",
               "properties": {
-                "min_attachment": { "type": "integer", "minimum": 0 },
-                "attachment_div": { "type": "integer", "minimum": 1 },
-                "years_div": { "type": "integer", "minimum": 1 },
-                "weights": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0 } },
-                "best_friend_mult": { "type": "number", "minimum": 0 },
-                "long_life_age": { "type": "integer", "minimum": 0 },
-                "long_life_mult": { "type": "number", "minimum": 0 },
-                "max": { "type": "integer", "minimum": 1 },
-                "relations_share": { "type": "number", "minimum": 0, "maximum": 1 }
+                "min_attachment": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "attachment_div": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "years_div": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "weights": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                },
+                "best_friend_mult": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "long_life_age": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "long_life_mult": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "relations_share": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
               }
             },
             "remembrance": {
-              "type": "object", "additionalProperties": false,
+              "type": "object",
+              "additionalProperties": false,
               "properties": {
-                "min_attachment": { "type": "integer", "minimum": 0 },
-                "years": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 5 } },
+                "min_attachment": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "years": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 5
+                  }
+                },
                 "lines": {
                   "type": "array",
                   "items": {
-                    "type": "object", "additionalProperties": false, "required": ["roles", "years", "text"],
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "roles",
+                      "years",
+                      "text"
+                    ],
                     "properties": {
-                      "roles": { "type": "array", "items": { "type": "string" } },
-                      "years": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 5 } },
-                      "territories": { "type": "array", "items": { "type": "string" } },
-                      "text": { "type": "string", "description": "{name} is the dead Figure" }
+                      "roles": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "years": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 5
+                        }
+                      },
+                      "territories": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      },
+                      "text": {
+                        "type": "string",
+                        "description": "{name} is the dead Figure"
+                      }
                     }
                   }
                 }
               }
             },
-            "twins": { "type": "object", "additionalProperties": false, "properties": { "rate": { "type": "number", "minimum": 0, "maximum": 0.1 } } },
+            "twins": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "rate": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.1
+                }
+              }
+            },
             "names": {
-              "type": "object", "additionalProperties": false,
-              "properties": { "retries": { "type": "integer", "minimum": 0 }, "near_min_len": { "type": "integer", "minimum": 0 } }
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "retries": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "near_min_len": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
             }
           }
         },
@@ -801,6 +1775,56 @@
         },
         "luck": {
           "type": "string"
+        }
+      }
+    },
+    "assisted_dying": {
+      "type": "object",
+      "description": "Assisted dying (ADR 0013 decision 10): where and when the law allows it, and the planned card that offers it in an illness arc. Shares are estimates, marked in each note.",
+      "additionalProperties": false,
+      "required": [
+        "card",
+        "after_years",
+        "laws"
+      ],
+      "properties": {
+        "card": {
+          "type": "string",
+          "description": "id of the planned card"
+        },
+        "after_years": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "years after the illness is named that the engine plans the card"
+        },
+        "laws": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "territory",
+              "from_year",
+              "share"
+            ],
+            "properties": {
+              "territory": {
+                "type": "string"
+              },
+              "from_year": {
+                "type": "integer"
+              },
+              "share": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "fraction of the Territory's Lives living under a law that allows it from this year (0 repeals it)"
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          }
         }
       }
     }

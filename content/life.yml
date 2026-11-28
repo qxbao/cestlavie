@@ -203,6 +203,7 @@ death_causes:
   end_of_worlds: biến cố diệt vong tam giới
   perinatal: biến chứng sơ sinh
   maternal: biến chứng khi sinh con
+  assisted_dying: được hỗ trợ ra đi theo mong muốn của chính mình
   # Causes only an illness arc ends in (the `illness` block below).
   stroke: đột quỵ
   kidney_disease: suy thận
@@ -395,8 +396,26 @@ illness:
   risk_mods:
     - { group: diet, option: light, mult: 0.95 }
     - { group: diet, option: eating_out, mult: 1.03 }
+# Assisted dying (ADR 0013 decision 10): offered only where and when the law allows it, only in an illness arc, never
+# under 18 (the card's `when` enforces all three, and the loader refuses a card that does not). A Territory with no
+# law here does not allow it: Vietnam, China, India and Russia have none, and the UK has none as of 2025 (a bill was
+# before Parliament; a scenario after 2025 may change that, so this stays data). `share` is the fraction of the
+# Territory's Lives living under a law that allows it: the USA has it state by state, so it is a rising share.
+# The shares are ESTIMATES from the population of the states with a law in force (Oregon 1997; Washington and Montana
+# 2009; Vermont 2013; California and Colorado 2016; the District of Columbia 2017; Hawaii, New Jersey and Maine 2019;
+# New Mexico 2021), rounded, not a source; verify before release.
+assisted_dying:
+  card: assisted_dying_offer
+  after_years: 2
+  laws:
+    - { territory: usa, from_year: 1997, share: 0.012, note: "estimate: Oregon only, about 1% of the US population" }
+    - { territory: usa, from_year: 2009, share: 0.035, note: "estimate: Oregon, Washington and Montana" }
+    - { territory: usa, from_year: 2013, share: 0.036, note: "estimate: adds Vermont" }
+    - { territory: usa, from_year: 2016, share: 0.15, note: "estimate: adds California and Colorado" }
+    - { territory: usa, from_year: 2019, share: 0.2, note: "estimate: adds Hawaii, New Jersey and Maine" }
+    - { territory: usa, from_year: 2021, share: 0.21, note: "estimate: adds New Mexico" }
 # Neutral Deeds a Life records; the Faith interprets them at Judgment (ADR 0002).
-deeds: [theft, bribery, violence, fraud, charity, devotion, study, trade, service, baptism, gambling]
+deeds: [theft, bribery, violence, fraud, charity, devotion, study, trade, service, baptism, gambling, assisted_dying]
 figures:
   max: 20
   # Children come by choice ("Có con?", content/events/love_family.yml). Only a small chance of an unplanned child is

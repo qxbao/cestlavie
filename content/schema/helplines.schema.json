@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "helplines.yml",
+  "description": "Help lines shown beside hard moments (ADR 0013 decision 10). Never invent a number: a missing line is a comment, not an entry.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "general": { "type": "array", "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "verified"],
+      "properties": {
+        "name": { "type": "string" },
+        "number": { "type": "string" },
+        "url": { "type": "string" },
+        "note": { "type": "string" },
+        "verified": { "type": "boolean", "description": "true only once a human has checked the number against its own source; every entry starts false and the release check lists the rest" }
+      }
+    } },
+    "territories": { "type": "object", "additionalProperties": { "type": "array", "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "verified"],
+      "properties": {
+        "name": { "type": "string" },
+        "number": { "type": "string" },
+        "url": { "type": "string" },
+        "note": { "type": "string" },
+        "verified": { "type": "boolean", "description": "true only once a human has checked the number against its own source; every entry starts false and the release check lists the rest" }
+      }
+    } } }
+  }
+}

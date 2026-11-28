@@ -214,6 +214,14 @@ func (b *Bundle) loadMoments(files map[string][]byte, add func(file string, err 
 		}
 	}
 	sort.Slice(b.Moments, func(i, j int) bool { return b.Moments[i].ID < b.Moments[j].ID })
+	for _, m := range b.Moments {
+		if len(m.Heavy) > 0 {
+			if b.heavyMoments == nil {
+				b.heavyMoments = map[string][]string{}
+			}
+			b.heavyMoments[m.ID] = m.Heavy
+		}
+	}
 }
 
 func (b *Bundle) checkMoment(m *Moment) []error {
@@ -222,6 +230,7 @@ func (b *Bundle) checkMoment(m *Moment) []error {
 		errs = append(errs, fmt.Errorf("moment %q: "+format, append([]any{m.ID}, a...)...))
 	}
 	errs = append(errs, b.checkMeta(fmt.Sprintf("moment %q", m.ID), m.CardMeta)...)
+	errs = append(errs, b.checkHeavy(fmt.Sprintf("moment %q", m.ID), m.Heavy, false, []string{m.Text})...)
 	if len(strings.TrimSpace(m.Text)) < 8 {
 		bad("text is too short")
 	}

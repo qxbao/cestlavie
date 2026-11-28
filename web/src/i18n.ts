@@ -9,6 +9,7 @@ export const vi = {
     warning: "Cảnh báo nội dung 18+",
     themes: "Câu chuyện có đề cập đến chiến tranh, tội phạm, chế độ nô lệ, ma túy cùng nhiều mảng tối khác.",
     boundaries: "Trò chơi tuyệt đối không có nội dung tình dục liên quan đến trẻ vị thành niên, cũng không chỉ dẫn hành vi nguy hiểm hay phạm pháp ngoài đời.",
+    gentle: "Nếu muốn nhẹ nhàng hơn, bạn có thể bật «Bớt cảnh nặng» ngay lúc này hoặc bất cứ khi nào trong menu ⋯. Bạn cũng sẽ thấy các đường dây hỗ trợ ở đó, và bên cạnh những cảnh khó khăn.",
     acknowledge: "Tôi đã đọc",
   },
   dismissHint: "Đã hiểu",
@@ -58,6 +59,13 @@ export const vi = {
     stopAuto: "Dừng tự động",
     autoChoosing: "Tự động chọn…",
     darkTheme: "Giao diện tối",
+  },
+  // Safety (ADR 0013 decision 10): the heavy-scene setting and the help-line box. The numbers come from the server.
+  safety: {
+    gentle: "Bớt cảnh nặng",
+    gentleHint: "Bỏ bớt những cảnh nặng nề như bạo lực, ma túy hay bạo hành. Thay đổi có hiệu lực từ lần bạn trả lời quyết định tiếp theo.",
+    helpTitle: "Nếu bạn đang gặp khó khăn",
+    helpIntro: "Bạn không phải đi một mình. Nếu bạn hoặc ai đó quanh bạn đang gặp nguy hiểm ngay lúc này, hãy gọi số khẩn cấp ở nơi bạn sống. Những đường dây dưới đây có người sẵn sàng lắng nghe.",
   },
   lifeActionFailed: "Thao tác chưa thực hiện được. Bạn thử lại sau.",
   account: {

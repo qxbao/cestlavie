@@ -33,6 +33,9 @@ service LifeService {
   rpc CreateLifeShare(CreateLifeShareRequest) returns (CreateLifeShareResponse);
   rpc GetSharedLife(GetSharedLifeRequest) returns (GetSharedLifeResponse);
   rpc ReplaySharedLife(ReplaySharedLifeRequest) returns (StartLifeResponse);
+  // GetHelpLines returns the help lines for a Territory (and the general ones) and which heavy tags show the box.
+  // Public: static content, no account needed.
+  rpc GetHelpLines(GetHelpLinesRequest) returns (GetHelpLinesResponse);
 }
 
 enum LifeStatus {
@@ -81,6 +84,9 @@ message Entry {
   string source = 11; // the data source of a statistic line (empty otherwise), to be shown with it
   // "main|secondary" Pursuit ids when this card changed the Pursuit: the client adds the ledger line for the change.
   string pursuit = 12;
+  // The heavy tags of the card or Moment the line is from (content `heavy`): the client shows the help-line box
+  // beside the tags GetHelpLines names, and a share leaves the line out. Field numbers 40+ are the safety item's.
+  repeated string heavy = 40;
 }
 
 message CurrencyConversion {
@@ -311,6 +317,8 @@ message Decision {
   Picture picture = 7;   // the scene drawn on the card
   repeated ComparedAmount figures = 8; // amounts to compare before choosing (the current job, an estimate)
   string previous = 9; // the choice id answered the last time this card came ("" = none); auto mode takes it
+  // The heavy tags of the card (content `heavy`): the client shows the help-line box beside the tags GetHelpLines names.
+  repeated string heavy = 40;
 }
 
 // Picture is the scene descriptor of a year or card. The web composes a pixel-art diorama from its sprite atlas.
@@ -670,6 +678,8 @@ message LifeView {
   repeated int32 life_happiness = 50; // yearly Happiness, indexed by age
   repeated double cohort_survival = 51; // fraction surviving to each exact age, starting at 0
   repeated LifeFact facts = 52; // the Life facts held now, in the order content declares them
+  // The Soul's "Bớt cảnh nặng" setting as the engine has it (heavy-tagged cards and Moments are skipped).
+  bool gentle = 60;
   repeated KeptMoment kept_moments = 53; // the Moments (Kỷ niệm) the player starred, in the order starred
   repeated FocusShare focus_years = 54;  // adult years by Focus, longest first (the death sequence looks back on them)
 }
@@ -716,6 +726,8 @@ message StartLifeRequest {
   string name = 3;
   // Country id (e.g. "vietnam"): with no territory, the Territory is drawn among the country's by real births.
   string country = 4;
+  // "Bớt cảnh nặng": the Soul starts with heavy-tagged cards and Moments skipped. Recorded in the action log.
+  bool gentle = 20;
 }
 message StartLifeResponse {
   LifeView life = 1;
@@ -765,6 +777,9 @@ message ChooseRequest {
   string life_id = 1;
   int32 decision_no = 2;
   string choice_id = 3;
+  // The device's current "Bớt cảnh nặng" setting; when it differs from the Soul's, the change is logged and takes
+  // effect from the years after this answer. Absent = leave the Soul's setting as it is.
+  optional bool gentle = 20;
 }
 message ChooseResponse {
   repeated Entry outcome = 1;
@@ -868,4 +883,19 @@ message SharedLifeReplay {
 }
 message ReplaySharedLifeRequest {
   string share_id = 1;
+}
+
+message HelpLine {
+  string name = 1;
+  string number = 2; // may be empty when there is a url
+  string url = 3;
+  string note = 4;
+}
+message GetHelpLinesRequest {
+  string territory = 1; // may be empty: only the general lines are returned
+}
+message GetHelpLinesResponse {
+  repeated HelpLine lines = 1;
+  repeated string show_for = 2; // heavy tags beside whose lines the client shows the box
+  repeated string hide_in_shares = 3; // heavy tags whose lines the client leaves out of anything it shares or sums up
 }

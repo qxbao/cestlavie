@@ -70,7 +70,7 @@ func (s *Service) auth() connect.Interceptor {
 	return connect.UnaryInterceptorFunc(func(next connect.UnaryFunc) connect.UnaryFunc {
 		return func(ctx context.Context, req connect.AnyRequest) (connect.AnyResponse, error) {
 			procedure := req.Spec().Procedure
-			if procedure == cestlaviev1connect.LifeServiceGetSharedLifeProcedure {
+			if procedure == cestlaviev1connect.LifeServiceGetSharedLifeProcedure || procedure == cestlaviev1connect.LifeServiceGetHelpLinesProcedure {
 				return next(ctx, req)
 			}
 			if s.accounts != nil {
@@ -153,10 +153,10 @@ func (s *Service) StartLife(ctx context.Context, msg *connect.Request[pb.StartLi
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
-	return s.startLife(ctx, seed, engine.Birth{Year: int(req.BirthYear), Territory: req.Territory, Country: req.Country, Name: strings.TrimSpace(req.Name)}, kin...)
+	return s.startLife(ctx, seed, engine.Birth{Year: int(req.BirthYear), Territory: req.Territory, Country: req.Country, Name: strings.TrimSpace(req.Name)}, req.Gentle, kin...)
 }
 
-func (s *Service) startLife(ctx context.Context, seed int64, birth engine.Birth, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
+func (s *Service) startLife(ctx context.Context, seed int64, birth engine.Birth, gentle bool, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
 	sl, err := engine.StartSoul(s.c, uint64(seed), birth)
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
@@ -164,6 +164,10 @@ func (s *Service) startLife(ctx context.Context, seed int64, birth engine.Birth,
 	o := sl.Life().Origin()
 	account := accountOf(ctx)
 	choices := []string{}
+	if gentle { // "Bớt cảnh nặng" is a recorded input: the log's first entry, so every replay draws the same Life
+		sl.SetGentle(true)
+		choices = append(choices, engine.BirthGentleAction(true))
+	}
 	if len(kin) > 0 {
 		sl.SetKin(kin)
 		choices = append(choices, engine.BirthKinAction(kin))
@@ -323,6 +327,11 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 		}
 		actions = append(actions, engine.KinAction(kin))
 		sl.SetKin(kin)
+	}
+	if req.Gentle != nil && req.GetGentle() != sl.Gentle() {
+		// The player changed the setting: log it just before the answer, which makes it current for the years after.
+		actions = append(actions, engine.GentleAction(req.GetGentle()))
+		sl.ChangeGentle(req.GetGentle())
 	}
 	residenceBefore := sl.Life().Residence().Territory
 	entries, err := sl.Choose(req.ChoiceId)
@@ -523,7 +532,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 	t := l.Territory()
 	main, second := l.Pursuit()
 	v := &pb.LifeView{
-		LifeId: row.ID.String(), BirthYear: int32(o.Year),
+		LifeId: row.ID.String(), BirthYear: int32(o.Year), Gentle: sl.Gentle(),
 		BirthLifeExpectancy: t.At(o.Year).E0, LifeHappiness: l.LifeHappiness(),
 		CohortSurvival: t.CohortSurvival(o.Year),
 		Territory:      o.Territory, TerritoryName: t.NameAt(o.Year), PolityName: t.PolityAt(o.Year).NameVI,
@@ -698,7 +707,7 @@ func entryPB(e engine.Entry) *pb.Entry {
 	out := &pb.Entry{
 		EventId: e.EventID, Title: e.Title, Text: e.Text, Explanation: e.Explanation,
 		MoneyChange: e.MoneyChange, AfterlifeMoneyChange: e.AfterlifeMoneyChange,
-		Kind: e.Kind, Tone: e.Tone, Source: e.Source, Pursuit: e.Pursuit,
+		Kind: e.Kind, Tone: e.Tone, Source: e.Source, Pursuit: e.Pursuit, Heavy: e.Heavy,
 	}
 	if out.Kind == "" {
 		out.Kind = engine.KindEvent
@@ -949,7 +958,7 @@ func decisionPB(d *engine.Decision, afterlife *content.Afterlife, factor float64
 	if d == nil {
 		return nil
 	}
-	pd := &pb.Decision{EventId: d.EventID, Title: d.Title, Text: d.Text, Scene: d.Scene, Previous: d.Previous, Picture: picturePB(d.Picture, afterlife)}
+	pd := &pb.Decision{EventId: d.EventID, Title: d.Title, Text: d.Text, Scene: d.Scene, Previous: d.Previous, Heavy: d.Heavy, Picture: picturePB(d.Picture, afterlife)}
 	if m := d.Mortal; m != nil {
 		pd.Mortal = &pb.MortalView{Year: int32(m.Year), Territory: m.Territory, TerritoryName: m.TerritoryName, PolityName: m.PolityName}
 		if m.Figure != nil {

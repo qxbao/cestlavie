@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type 
 import { createPortal } from "react-dom";
 import type { ChoiceOption, Decision, LifeView, MortalView } from "../gen/cestlavie/v1/life_pb";
 import { ContextHint } from "../ContextHint";
+import { HelpBox } from "../safety";
 import { label, vi } from "../i18n";
 import { stageOf } from "../useLifeRun";
 import { chooseWithKey, decisionKey } from "../decisionKeys";
@@ -212,6 +213,7 @@ export function DecisionCard({ decision, busy, onChoose, showText, auto = false,
       <h2 ref={heading} tabIndex={-1} className="decision-title">{decision.title}</h2>
       {decision.mortal && <MortalPlace m={decision.mortal} />}
       {decision.text && <p className="decision-text">{decision.text}</p>}
+      <HelpBox tags={decision.heavy} />
       {(decision.figures ?? []).length > 0 && (
         <dl className="mt-2 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm">
           {(decision.figures ?? []).map((figure) => (

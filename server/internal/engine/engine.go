@@ -88,6 +88,10 @@ type Entry struct {
 	Source string `json:"source,omitempty"`
 	// Pursuit is "main|secondary" when the card changed the Pursuit (the ledger shows it like a player's change).
 	Pursuit string `json:"pursuit,omitempty"`
+	// Heavy are the heavy tags of the card or Moment the line is from (content/safety.yml says what the client does
+	// with them: help lines, and what a share leaves out).
+	Heavy []string `json:"heavy,omitempty"`
+	death string   // set by an outcome that ends the Life by choice (Life.Choose)
 }
 
 // Risk labels of a choice: qualitative, never a percentage.
@@ -120,6 +124,8 @@ type Decision struct {
 	// Previous is the choice id the player gave the last time this `remember` card came (empty = none): the
 	// card shows it as the last answer and auto mode takes it.
 	Previous string `json:"previous,omitempty"`
+	// Heavy are the heavy tags of the card (the client shows help lines beside the ones content/safety.yml names).
+	Heavy []string `json:"heavy,omitempty"`
 	// Scene marks a quest step or a mortal-world crossing (empty for an event card or a stage scene);
 	// Mortal says where and when a crossing happens.
 	Scene   string      `json:"scene,omitempty"`
@@ -233,6 +239,8 @@ type Life struct {
 	factYear        map[string]int // the year each set fact last changed, for `fact_age` in the stat adaptation
 	factsDirty      bool           // the facts changed since the last Year snapshot
 	plans           []plan
+	gentle          bool            // "Bớt cảnh nặng": heavy-tagged cards and Moments are never drawn (safety.go)
+	finalYear       *Year           // the year of a death by choice, kept until the client asks for it (Soul.advance)
 	illnessSince    int             // the year the active illness arc began
 	chronicHidden   map[string]bool // chronic conditions the Life has but does not know yet
 	homeEpoch       int             // the number of homes the Life has had before this one (see home.go)
@@ -259,6 +267,8 @@ type Mods struct {
 	Familiar int
 	// FamiliarAge is the age at which the familiar stranger comes (-1 = this Life has none).
 	FamiliarAge int
+	// Gentle skips every heavy-tagged card and Moment (the Soul's "Bớt cảnh nặng" setting, recorded input).
+	Gentle bool
 	// Kalpa and WorldSeed fix the World Line: the Soul's Kalpa and seed. Zero Kalpa = a Life on its own (Kalpa 1, its own seed).
 	Kalpa     int
 	WorldSeed uint64
@@ -305,6 +315,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		seenBefore:    m.seen,
 		familiar:      max(0, m.Familiar),
 		familiarAge:   m.FamiliarAge,
+		gentle:        m.Gentle,
 	}
 	kalpa, wseed := m.Kalpa, m.WorldSeed
 	if kalpa == 0 {
@@ -457,6 +468,9 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 		l.answers[l.pending.ID] = ch.ID
 	}
 	e := l.resolve(l.pending.ID, "", ch.Outcomes, true)
+	if e.death != "" {
+		return l.dieByChoice(e), nil
+	}
 	l.finishChoice()
 	return []Entry{e}, nil
 }
@@ -692,8 +706,9 @@ func (l *Life) envAt(year int) content.Env {
 		Skills: l.skills, Alive: alive, Facts: l.factEnv(),
 		Origin: l.origin.Territory, Residence: l.residenceKind, YearsHere: l.yearsHere(year), Bond: l.bond(), Kin: l.kinEnv(),
 		Standing: l.origin.Standing, Territory: l.terr.ID, Polity: l.terr.PolityAt(year).ID,
-		Sex:     l.origin.Sex,
-		Pursuit: l.main, Secondary: l.second, Memory: l.memory, Familiar: l.familiarIf(),
+		Sex:           l.origin.Sex,
+		AssistedDying: l.assistedLegal(),
+		Pursuit:       l.main, Secondary: l.second, Memory: l.memory, Familiar: l.familiarIf(),
 		GDP: e.gdp / 1000, Gini: e.gini, Kalpa: l.kalpa, Unrest: e.unrest,
 	}
 	home := l.homeFor(year)
@@ -713,7 +728,7 @@ func (l *Life) pickEvent() *content.Event {
 	if len(l.queue) > 0 {
 		id := l.queue[0]
 		l.queue = l.queue[1:]
-		if e := l.c.Event(id); e != nil && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) && l.plannedHolds(e) {
+		if e := l.c.Event(id); e != nil && !l.skipHeavy(e.Heavy) && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) && l.plannedHolds(e) {
 			return e
 		}
 	}
@@ -765,7 +780,7 @@ func (l *Life) drawable(e *content.Event, env content.Env, jobID string) bool {
 	if e.DebtDecision || e.ID == content.JobOfferID || e.Planned || (l.used[e.ID] && e.Once) || len(e.Realms) > 0 || !e.InOccupation(jobID, l.work.rank) {
 		return false
 	}
-	if !e.InBucket(l.terr.ID, l.year) || !l.eligibleScenario(e) {
+	if !e.InBucket(l.terr.ID, l.year) || !l.eligibleScenario(e) || l.skipHeavy(e.Heavy) {
 		return false
 	}
 	if len(e.Pursuits) > 0 && !slices.Contains(e.Pursuits, l.main) && !slices.Contains(e.Pursuits, l.second) {
@@ -819,7 +834,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 		r -= w
 	}
 	pick := outs[pickIdx]
-	e := Entry{EventID: eventID, Title: title, Text: pick.Text}
+	e := Entry{EventID: eventID, Title: title, Text: pick.Text, Heavy: l.c.HeavyOf(eventID), death: pick.Death}
 	l.changeEmployment(pick.Employment, &e)
 	if credential := l.c.Credential(pick.Credential); credential != nil && credential.Recognised(env) {
 		l.grantCredential(pick.Credential, false)
@@ -921,7 +936,7 @@ func riskIn(env content.Env, outs []content.Outcome) string {
 }
 
 func (l *Life) decisionOf(e *content.Event, picture *Picture) *Decision {
-	d := &Decision{EventID: e.ID, Title: l.fillFamilyNames(e.Title), Text: l.fillFamilyNames(e.Text), Picture: picture}
+	d := &Decision{EventID: e.ID, Title: l.fillFamilyNames(e.Title), Text: l.fillFamilyNames(e.Text), Picture: picture, Heavy: e.Heavy}
 	env := l.env()
 	for i := range e.Choices {
 		c := &e.Choices[i]

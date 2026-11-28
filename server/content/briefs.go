@@ -24,6 +24,9 @@ type CardMeta struct {
 	Status    string `yaml:"status"`    // draft | reviewed
 	Sensitive bool   `yaml:"sensitive"` // Vietnamese politics, religion, sex, children, genocide
 	Brief     string `yaml:"brief"`     // brief id "<territory>/<period>" (optional)
+	// Heavy lists the heavy subjects the card touches (HeavyTags). "Bớt cảnh nặng" skips the card, help lines show
+	// beside it, and shares may leave it out (content/safety.yml).
+	Heavy []string `yaml:"heavy"`
 	// Scene tags (optional) add to the scene inferred for the card; each must be in the vocabulary of scene_vocab.yml.
 	Scene []string `yaml:"scene"`
 }

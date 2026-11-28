@@ -2,6 +2,7 @@ import { memo, useMemo, useState } from "react";
 import type { CurrencyConversion, Entry, HistoryNote, Year } from "../gen/cestlavie/v1/life_pb";
 import { vi } from "../i18n";
 import { moneyNumber } from "../money";
+import { HelpBox } from "../safety";
 import { MAX_KEPT_MOMENTS, momentKey, type FeedItem, type MomentTarget } from "../useLifeRun";
 import { play } from "./strings";
 
@@ -161,6 +162,7 @@ const RowLine = memo(function RowLine({ row, starred, full, onStar }: {
       <span className="min-w-0 ledger-body">
         {moment && onStar && <StarButton starred={starred} disabled={full} onClick={() => onStar(moment)} />}
         {row.kind === "entry" && <EntryText entry={row.entry} milestone={row.milestone} />}
+        {row.kind === "entry" && <HelpBox tags={row.entry.heavy} />}
         {row.kind === "note" && <HistoryNoteLine note={row.note} />}
         {row.kind === "decision" && (
           <span className="block text-fg-2">

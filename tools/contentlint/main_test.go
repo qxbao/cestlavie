@@ -98,6 +98,9 @@ func TestLint(t *testing.T) {
 		{"spouse wording without a spouse guard", "", "wording-spouse", "wording spouse_wording: \"wording_spouse\""},
 		{"school wording without a schooling guard", "", "wording-school", "wording school_wording: \"wording_school\""},
 		{"parents rejoicing without a living parent guard", "", "wording-parents", "wording parents_joy: \"wording_parents\""},
+		{"suicide card offering a choice", "", "heavy-suicide-choice", "must not offer choices"},
+		{"sexual violence card naming a method", "", "heavy-method-word", "must not name a method"},
+		{"assisted dying card that is not planned by the illness arc", "", "assisted-dying-ungated", "must be planned"},
 		{"invalid Occupation ladder", "testdata/bad-occupation", "", "must have 3–6 ranks\nwhen expression\nbroken reference credentials=\ninvalid or duplicate card"},
 	}
 	for _, tc := range cases {

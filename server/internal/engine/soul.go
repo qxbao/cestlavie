@@ -61,29 +61,31 @@ type Gate struct {
 // Soul is the player's whole cycle: Lives and Afterlives chained through one action log. Like a Life
 // it is a function of (seed, first birth, content version, action log): Replay rebuilds it exactly.
 type Soul struct {
-	c         *content.Bundle
-	seed      uint64
-	lives     int // Lives started so far, the current one included
-	kalpa     int // the Kalpa the Soul lives in (1 = the first)
-	life      *Life
-	after     *Afterlife
-	stage     Stage
-	imprints  []HeldImprint
-	memory    int // the shared past-life memory, carried between Afterlives
-	verdict   *Verdict
-	gate      *Gate
-	grng      *rand.Rand          // the draws of the open Gate: forced option, then year and Territory
-	rebirth   *content.GateOption // the option taken, until the next Life starts
-	incoming  []string            // Imprints waiting to be taken
-	forced    string              // the second-death Imprint waiting: it cannot be refused
-	kin       []Kin               // the player's other Souls, as recorded input (see KinAction)
-	records   []LifeRecord        // the Chronicle entry of each Life
-	heir      *Kin                // the lineage the open Gate may be born into
-	seen      Kin                 // the lineage of the last Afterlife, once it is over
-	tracing   bool                // keep the years of the current Life and its Afterlife (replays only)
-	trace     []Year
-	cardsSeen map[string]bool // card ids met in finished Lives: drawn less often in later Lives (repetition control)
-	taken     []TakenChoice   // the cards answered in the current Life and its Afterlife (replays only)
+	c             *content.Bundle
+	seed          uint64
+	lives         int // Lives started so far, the current one included
+	kalpa         int // the Kalpa the Soul lives in (1 = the first)
+	life          *Life
+	after         *Afterlife
+	stage         Stage
+	imprints      []HeldImprint
+	memory        int // the shared past-life memory, carried between Afterlives
+	verdict       *Verdict
+	gate          *Gate
+	grng          *rand.Rand          // the draws of the open Gate: forced option, then year and Territory
+	rebirth       *content.GateOption // the option taken, until the next Life starts
+	incoming      []string            // Imprints waiting to be taken
+	forced        string              // the second-death Imprint waiting: it cannot be refused
+	kin           []Kin               // the player's other Souls, as recorded input (see KinAction)
+	gentle        bool                // "Bớt cảnh nặng" (safety.go)
+	gentlePending *bool               // a change of it that waits for the next answer
+	records       []LifeRecord        // the Chronicle entry of each Life
+	heir          *Kin                // the lineage the open Gate may be born into
+	seen          Kin                 // the lineage of the last Afterlife, once it is over
+	tracing       bool                // keep the years of the current Life and its Afterlife (replays only)
+	trace         []Year
+	cardsSeen     map[string]bool // card ids met in finished Lives: drawn less often in later Lives (repetition control)
+	taken         []TakenChoice   // the cards answered in the current Life and its Afterlife (replays only)
 }
 
 // TakenChoice is a card the player answered, with where it sits among the PlayedYears: it follows
@@ -251,6 +253,9 @@ func (s *Soul) canReplayAtCutoff(action string, year int) bool {
 	if _, ok := parseKinAction(action); ok {
 		return false
 	}
+	if _, ok := parseGentleAction(action); ok {
+		return true
+	}
 	if IsKinUpdate(action) {
 		return s.life.Year() <= year
 	}
@@ -274,7 +279,12 @@ func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice st
 	s.tracing = true
 	s.wireTrace()
 	for i, id := range log {
-		if i == 0 && strings.HasPrefix(id, birthKinPrefix+kinPrefix) {
+		if done, err := s.replayGentle(i, id); err != nil {
+			return nil, err
+		} else if done {
+			continue
+		}
+		if (i == 0 || i == 1 && strings.HasPrefix(log[0], birthGentlePfx)) && strings.HasPrefix(id, birthKinPrefix+kinPrefix) {
 			kin, ok := parseKinAction(strings.TrimPrefix(id, birthKinPrefix))
 			if !ok {
 				return nil, fmt.Errorf("replay action #0: invalid birth Kin")
@@ -453,6 +463,10 @@ func (s *Soul) advance(quoteSpending bool) []Year {
 		years := s.after.advance(quoteSpending)
 		s.settle()
 		return years
+	case StageJudgment:
+		if y := s.life.takeFinalYear(); y != nil {
+			return []Year{*y}
+		}
 	}
 	return nil
 }
@@ -565,6 +579,7 @@ func (s *Soul) Choose(id string) ([]Entry, error) {
 }
 
 func (s *Soul) choose(id string) ([]Entry, error) {
+	s.applyGentle()
 	if isInvestmentAction(id) && s.stage != StageLife {
 		return nil, fmt.Errorf("investment requires a living Life")
 	}
@@ -573,7 +588,11 @@ func (s *Soul) choose(id string) ([]Entry, error) {
 	}
 	switch s.stage {
 	case StageLife:
-		return s.life.Choose(id)
+		entries, err := s.life.Choose(id)
+		if err == nil && s.life.Status() == Dead { // a death by choice: Judgment follows, the death year is still to be told
+			s.endLife()
+		}
+		return entries, err
 	case StageAfterlife:
 		return s.after.Choose(id)
 	case StageJudgment:
@@ -896,6 +915,7 @@ func (s *Soul) reborn() {
 	m.Kalpa, m.WorldSeed = s.kalpa, s.seed
 	m.seen = maps.Clone(s.cardsSeen)
 	m.FamiliarAge = s.familiarAge(s.lives + 1) // the Life about to start
+	m.Gentle = s.gentle
 
 	l, err := StartWith(s.c, LifeSeed(s.seed, s.lives+1), b, m)
 	if err != nil { // the content linter guarantees a valid era and Territories
