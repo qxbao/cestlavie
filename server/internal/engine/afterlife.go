@@ -21,6 +21,7 @@ const AtEnd Status = "end"
 // stats plus the shared past-life memory, Realm Pursuits, inhabitants as Figures and Realm events. It
 // shares Advance/Choose/SetPursuit with Life; a Soul chains Lives and Afterlives (see Soul).
 type Afterlife struct {
+	rec      *[]Year // the Soul's trace of played years, when it keeps one
 	c        *content.Bundle
 	seed     uint64 // mixed into the crossing scene draw
 	rng      *rand.Rand
@@ -273,8 +274,16 @@ func (a *Afterlife) syncDepth() {
 	}
 }
 
-// step simulates exactly one year of the Afterlife.
+// step simulates exactly one year of the Afterlife and hands it to the trace, if one is kept.
 func (a *Afterlife) step() Year {
+	y := a.stepYear()
+	if a.rec != nil {
+		*a.rec = append(*a.rec, y)
+	}
+	return y
+}
+
+func (a *Afterlife) stepYear() Year {
 	a.year++
 	y := Year{Year: a.year, Age: a.year, RealmID: a.realm.ID}
 	if !a.started {

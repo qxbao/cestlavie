@@ -161,7 +161,7 @@ func readPortfolioCatalogues(t *testing.T) map[string][]portfolioRow {
 		}
 		if entry.IsDir() {
 			switch path {
-			case "afterlife", "briefs", "events", "names", "reviews", "schema", "world":
+			case "afterlife", "briefs", "events", "moments", "names", "reviews", "schema", "world":
 				return fs.SkipDir
 			}
 			return nil

@@ -83,7 +83,7 @@ type yfile struct {
 }
 
 func skipDir(rel string) bool {
-	for _, p := range []string{"schema", "reviews", "briefs"} {
+	for _, p := range []string{"schema", "reviews", "briefs", "moments"} {
 		if rel == p || strings.HasPrefix(rel, p+"/") {
 			return true
 		}

@@ -55,10 +55,18 @@ const offers = [
   { id: "carpenter", name: "Làm mộc", pursuit: "daily", sector: "industry" },
   { id: "shop_assistant", name: "Trông cửa hàng", pursuit: "trade", sector: "services" },
 ] as const;
-const work = create(WorkViewSchema, { offers: [...offers], focus: "balanced" });
+const focusOptions = [
+  { id: "balanced", name: "Cân bằng", default: true, effects: [] },
+  { id: "work", name: "Công việc", effects: [{ key: "skill:craft", direction: 1 }] },
+  { id: "family-friends", name: "Gia đình và bạn bè", effects: [{ key: "relations", direction: 1 }] },
+  { id: "health", name: "Sức khỏe", effects: [{ key: "health", direction: 1 }] },
+  { id: "self-improvement", name: "Trau dồi bản thân", effects: [{ key: "skill:scholarship", direction: 1 }] },
+  { id: "hobby", name: "Sở thích", effects: [{ key: "happiness", direction: 1 }] },
+];
+const work = create(WorkViewSchema, { offers: [...offers], focus: "balanced", focusOptions });
 const employed = create(WorkViewSchema, {
   occupation: "field_worker", occupationName: "Làm ruộng thuê",
-  rank: "worker", rankName: "Người làm ruộng lành nghề", focus: "balanced",
+  rank: "worker", rankName: "Người làm ruộng lành nghề", focus: "balanced", focusOptions,
 });
 const birthYear = 1951;
 const adult = create(LifeViewSchema, {

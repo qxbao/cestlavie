@@ -81,6 +81,11 @@ type Entry struct {
 	Conversion           *CurrencyConversion `json:"conversion,omitempty"`
 	// Explanation is the one line saying why the roll went this way. It never carries numbers.
 	Explanation string `json:"explanation,omitempty"`
+	// Kind says which stream the line is from: "" or "event" (a card), "moment" or "system". Tone colours the
+	// line (good | hard | plain, "" = plain) and Source names the data source of a statistic line.
+	Kind   string `json:"kind,omitempty"`
+	Tone   string `json:"tone,omitempty"`
+	Source string `json:"source,omitempty"`
 }
 
 // Risk labels of a choice: qualitative, never a percentage.
@@ -143,6 +148,7 @@ type Year struct {
 
 // Life is a running Life.
 type Life struct {
+	rec             *[]Year // the Soul's trace of played years, when it keeps one
 	c               *content.Bundle
 	deathCause      string
 	deathLine       string
@@ -430,7 +436,7 @@ func Replay(c *content.Bundle, seed uint64, b Birth, log []string) (*Life, error
 			continue
 		}
 		if year, focus, ok := parseFocusAction(id); ok {
-			if err := l.SetFocus(year, focus); err != nil {
+			if err := l.setFocus(year, focus, false); err != nil {
 				return nil, fmt.Errorf("replay action #%d: %w", i, err)
 			}
 			continue
@@ -455,8 +461,16 @@ func Replay(c *content.Bundle, seed uint64, b Birth, log []string) (*Life, error
 	return l, nil
 }
 
-// step simulates exactly one year.
+// step simulates exactly one year and hands it to the trace, if one is kept (see Soul.PlayedYears).
 func (l *Life) step() Year {
+	y := l.stepYear()
+	if l.rec != nil {
+		*l.rec = append(*l.rec, y)
+	}
+	return y
+}
+
+func (l *Life) stepYear() Year {
 	age := l.Age()
 	y := Year{Year: l.year, Age: age, CardTerritory: l.terr.ID}
 	l.openMoneyYear()
@@ -510,6 +524,8 @@ func (l *Life) step() Year {
 	l.advanceFocus()
 	y.Entries = append(y.Entries, l.advanceWork()...)
 	y.Open = l.openPursuits()
+	y.Entries = append(y.Entries, l.systemLines(age)...)
+	y.Entries = append(y.Entries, l.drawMoments(age)...)
 
 	if l.money.Debt > 0 {
 		if card := l.debtCard(); card != nil {

@@ -3,6 +3,7 @@
 package rpc
 
 import (
+	"cmp"
 	"context"
 	"crypto/rand"
 	"crypto/sha256"
@@ -151,7 +152,7 @@ func (s *Service) StartLife(ctx context.Context, msg *connect.Request[pb.StartLi
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
-	return s.startLife(ctx, seed, engine.Birth{Year: int(req.BirthYear), Territory: req.Territory, Name: strings.TrimSpace(req.Name)}, kin...)
+	return s.startLife(ctx, seed, engine.Birth{Year: int(req.BirthYear), Territory: req.Territory, Country: req.Country, Name: strings.TrimSpace(req.Name)}, kin...)
 }
 
 func (s *Service) startLife(ctx context.Context, seed int64, birth engine.Birth, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
@@ -185,6 +186,7 @@ func (s *Service) GetLife(ctx context.Context, msg *connect.Request[pb.GetLifeRe
 	if err != nil {
 		return nil, err
 	}
+	played := sl.PlayedYears() // before the extra Advance below: the client's Advance returns those years
 	if sl.Stage() == engine.StageLife {
 		// A batch that ended in death may have reached Judgment without logging a choice.
 		var saved struct {
@@ -203,7 +205,11 @@ func (s *Service) GetLife(ctx context.Context, msg *connect.Request[pb.GetLifeRe
 		}
 		addHistoryNotes(r, sl.Content().HistoryNotes(r.Territory, int(year)))
 	}
-	return connect.NewResponse(&pb.GetLifeResponse{Life: life}), nil
+	out := &pb.GetLifeResponse{Life: life}
+	for _, y := range played {
+		out.Years = append(out.Years, yearPB(sl, y))
+	}
+	return connect.NewResponse(out), nil
 }
 
 // Advance plays the Soul on to the next decision: an event card, the end of a Life, the Rebirth Gate or
@@ -668,6 +674,13 @@ func entryPB(e engine.Entry) *pb.Entry {
 	out := &pb.Entry{
 		EventId: e.EventID, Title: e.Title, Text: e.Text, Explanation: e.Explanation,
 		MoneyChange: e.MoneyChange, AfterlifeMoneyChange: e.AfterlifeMoneyChange,
+		Kind: e.Kind, Tone: e.Tone, Source: e.Source,
+	}
+	if out.Kind == "" {
+		out.Kind = engine.KindEvent
+	}
+	if out.Tone == "" {
+		out.Tone = content.TonePlain
 	}
 	if c := e.Conversion; c != nil {
 		out.Conversion = &pb.CurrencyConversion{From: c.From, To: c.To, Rate: c.Rate,
@@ -790,8 +803,20 @@ func spendingPB(options []engine.AfterlifeSpendOption) []*pb.AfterlifeSpendOptio
 	return out
 }
 
+func focusOptionsPB(options []engine.FocusOption) []*pb.FocusOption {
+	var out []*pb.FocusOption
+	for _, o := range options {
+		p := &pb.FocusOption{Id: o.ID, Name: o.Name, Default: o.Default}
+		for _, e := range o.Effects {
+			p.Effects = append(p.Effects, &pb.ChoiceEffect{Key: e.Key, Direction: int32(e.Direction)})
+		}
+		out = append(out, p)
+	}
+	return out
+}
+
 func workPB(w engine.WorkView) *pb.WorkView {
-	focus := w.Focus
+	focus := cmp.Or(w.ActiveFocus, w.Focus)
 	if focus == "" {
 		focus = "balanced"
 	}
@@ -799,6 +824,7 @@ func workPB(w engine.WorkView) *pb.WorkView {
 		Occupation: w.Occupation, OccupationName: w.OccupationName, Rank: w.Rank,
 		RankName: w.RankName, Offers: jobOffersPB(w.Offers), Retired: w.Retired,
 		Credentials: credentialsPB(w.Credentials), Focus: focus, Outfit: w.Outfit,
+		FocusOptions: focusOptionsPB(w.FocusOptions), FocusStatus: w.FocusStatus,
 	}
 }
 

@@ -1,0 +1,50 @@
+# yaml-language-server: $schema=schema/focuses.schema.json
+# Trọng tâm theo độ tuổi. Mỗi mục có một khoảng tuổi [min_age, max_age]; cùng một id có thể xuất hiện ở nhiều khoảng
+# (balanced, hobby…) để lựa chọn của người chơi còn nguyên khi sang khoảng tuổi khác. Mỗi tuổi từ 6 trở đi có đúng một
+# mục `default: true` (không điều kiện, không tác dụng); dưới 6 tuổi không có trọng tâm. Sáu id của người lớn
+# (work, balanced, family-friends, health, self-improvement, hobby) được nhật ký lựa chọn đã lưu nhắc tới nên không đổi.
+# Tác dụng mỗi năm: stats (±1, ±2), skills (kỹ năng hoặc `job` = kỹ năng của nghề đang làm), money (phần của thu nhập trung vị).
+
+statuses:
+  - {min_age: 0, max_age: 5, text: "Còn nhỏ, được người nhà chăm sóc"}
+  - {min_age: 6, max_age: 17, when: 'standing != "slave" && (year >= 1900 || wealth >= 40)', text: Tuổi đến trường}
+  - {min_age: 6, max_age: 17, text: Sống cùng gia đình}
+  - {min_age: 18, max_age: 120, text: Chưa có việc làm}
+
+focuses:
+  # Tuổi nhỏ và thiếu niên (6–17)
+  - {id: balanced, name: Như thường lệ, min_age: 6, max_age: 17, default: true}
+  - {id: chores, name: Giúp việc nhà, min_age: 6, max_age: 14, status: Phụ giúp việc nhà, stats: {relations: 1}}
+  - id: study
+    name: Chăm học
+    min_age: 6
+    max_age: 17
+    when: 'standing != "slave" && (year >= 1900 || wealth >= 40)'
+    status: Đang đi học
+    stats: {knowledge: 1}
+    skills: {scholarship: 1}
+  - {id: friends, name: Bạn bè và vui chơi, min_age: 6, max_age: 17, stats: {relations: 1, happiness: 1}}
+  - {id: sports, name: Thể thao, min_age: 6, max_age: 17, stats: {health: 1}}
+  - id: child-work
+    name: Đi làm phụ giúp nhà
+    min_age: 8
+    max_age: 14
+    when: 'year < 1930 || gdp < 8 || standing != "free"'
+    status: Phải đi làm sớm để phụ giúp gia đình
+    stats: {health: -1}
+    skills: {craft: 1}
+    money: 0.03
+  - {id: part-time, name: Làm thêm, min_age: 15, max_age: 17, status: Đi làm thêm, skills: {craft: 1}, money: 0.03}
+  - {id: hobby, name: Sở thích, min_age: 6, max_age: 120, stats: {happiness: 1}, hobbies: true}
+
+  # Người lớn (18–64)
+  - {id: balanced, name: Cân bằng, min_age: 18, max_age: 64, default: true}
+  - {id: work, name: Công việc, min_age: 18, max_age: 64, skills: {job: 1}}
+  - {id: family-friends, name: Gia đình và bạn bè, min_age: 18, max_age: 64, stats: {relations: 1}}
+  - {id: health, name: Sức khỏe, min_age: 18, max_age: 120, stats: {health: 1}}
+  - {id: self-improvement, name: Trau dồi bản thân, min_age: 18, max_age: 64, skills: {scholarship: 1}}
+
+  # Người cao tuổi (65 trở lên)
+  - {id: balanced, name: Thong thả, min_age: 65, max_age: 120, default: true}
+  - {id: family-friends, name: Gia đình và con cháu, min_age: 65, max_age: 120, stats: {relations: 1}}
+  - {id: work, name: Còn làm việc, min_age: 65, max_age: 120, requires_job: true, skills: {job: 1}}

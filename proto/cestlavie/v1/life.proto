@@ -72,6 +72,11 @@ message Entry {
   double money_change = 6; // change in constant international dollars
   CurrencyConversion conversion = 7;
   int64 afterlife_money_change = 8; // in the current Cosmology's currency
+  // Which stream the line is from: "event" (a card), "moment" (a passive everyday line) or "system" (built by the
+  // engine from data: cohort survival, family events, statistics).
+  string kind = 9;
+  string tone = 10; // "good" | "hard" | "plain"
+  string source = 11; // the data source of a statistic line (empty otherwise), to be shown with it
 }
 
 message CurrencyConversion {
@@ -367,6 +372,17 @@ message WorkView {
   repeated CredentialView credentials = 7;
   string focus = 8;
   string outfit = 9; // scene vocabulary outfit ID for the held Occupation
+  repeated FocusOption focus_options = 10; // the Focus on offer at the displayed age (empty before age 6)
+  string focus_status = 11; // context line when no Occupation is held (e.g. a child at school); empty otherwise
+}
+
+// One Focus of the age-banded set. `focus` of WorkView names the one in force (the band default unless chosen).
+message FocusOption {
+  string id = 1;
+  string name = 2; // Vietnamese display name
+  bool default = 3; // the band default
+  // Expected yearly change; key is a Stats field, "money", or "skill:<id>" for a Skill.
+  repeated ChoiceEffect effects = 4;
 }
 
 message Residence {
@@ -574,6 +590,8 @@ message StartLifeRequest {
   string territory = 2;
   // Optional display name for this Soul's first Life. Empty draws a name.
   string name = 3;
+  // Country id (e.g. "vietnam"): with no territory, the Territory is drawn among the country's by real births.
+  string country = 4;
 }
 message StartLifeResponse {
   LifeView life = 1;
@@ -584,6 +602,9 @@ message GetLifeRequest {
 }
 message GetLifeResponse {
   LifeView life = 1;
+  // The years of the current Life (and its Afterlife so far) already played, in order, so a reopened
+  // client can rebuild its ledger. The years Advance still has to return are not included.
+  repeated Year years = 2;
 }
 
 message AdvanceRequest {

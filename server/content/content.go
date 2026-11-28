@@ -109,6 +109,10 @@ type Life struct {
 	Deeds       []string          `yaml:"deeds"` // ids of the neutral Deeds events may record
 	Figures     FigureConfig      `yaml:"figures"`
 	Explain     Explain           `yaml:"explain"`
+	// Moments configures the per-year Moment stream; SystemLines holds the templates of the lines the engine
+	// builds from data. Both are optional: without them a Life has neither.
+	Moments     *MomentConfig `yaml:"moments"`
+	SystemLines *SystemLines  `yaml:"system_lines"`
 }
 
 // FigureConfig drives the persistent roster of Figures.
@@ -241,24 +245,27 @@ func (e *Event) Eligible(env Env) (bool, error) {
 
 // Bundle is all content, loaded and validated.
 type Bundle struct {
-	Version     string // content hash, stored with the Life so it can be reproduced
-	Life        Life
-	World       *World
-	Afterlife   *Afterlife
-	Scene       *SceneVocab // the scene vocabulary and what scenes are inferred from
-	Pursuits    []*Pursuit  // in file order; exactly one is the default
-	Events      []*Event    // ordered by id so results are deterministic
-	Scenarios   []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
-	byID        map[string]*Event
-	briefs      map[string]*Brief
-	notePeriods map[string][]notePeriod
-	names       map[string]*nameBook
-	Occupations []*Occupation
-	Investment  Investment
-	Retirement  []RetirementRule
-	occupations map[string]*Occupation
-	Credentials []*Credential
-	credentials map[string]*Credential
+	Version       string // content hash, stored with the Life so it can be reproduced
+	Life          Life
+	World         *World
+	Afterlife     *Afterlife
+	Scene         *SceneVocab // the scene vocabulary and what scenes are inferred from
+	Pursuits      []*Pursuit  // in file order; exactly one is the default
+	Events        []*Event    // ordered by id so results are deterministic
+	Moments       []*Moment   // ordered by id (content/moments/*.yml)
+	Scenarios     []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
+	byID          map[string]*Event
+	briefs        map[string]*Brief
+	notePeriods   map[string][]notePeriod
+	names         map[string]*nameBook
+	Occupations   []*Occupation
+	Investment    Investment
+	Retirement    []RetirementRule
+	occupations   map[string]*Occupation
+	Credentials   []*Credential
+	Focuses       []*Focus       // age-banded Focus sets (focuses.yml)
+	FocusStatuses []*FocusStatus // context lines of a Life without an Occupation
+	credentials   map[string]*Credential
 }
 
 // Event looks an event up by id.
@@ -293,6 +300,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	rawP, okP := files["pursuits.yml"]
 	b.loadPursuits(rawP, okP, func(err error) { add("pursuits.yml", err) })
 	b.loadCredentials(files["credentials.yml"], func(err error) { add("credentials.yml", err) })
+	b.loadFocuses(files["focuses.yml"], func(err error) { add("focuses.yml", err) })
 	b.loadOccupations(files["occupations.yml"], func(err error) { add("occupations.yml", err) })
 	b.loadInvestment(files["investment.yml"], func(err error) { add("investment.yml", err) })
 	b.checkScene(add)
@@ -359,6 +367,8 @@ func Load(fsys fs.FS) (*Bundle, error) {
 			add(s.file, err)
 		}
 	}
+	b.loadMoments(files, add)
+	b.checkMomentConfig(add)
 	b.linkRankCards(func(err error) { add("occupations.yml", err) })
 	if b.Life.Debt != nil {
 		for _, id := range []string{DebtOfferID, DebtDueID} {
@@ -628,6 +638,9 @@ var legacySceneComments = strings.NewReplacer(
 	"\n# The focal of a stage that is not a card: Judgment is staged on the judge's throne.\n",
 )
 
+// inlineReviewState matches the review state of a card written in a one-line flow mapping (moments/*.yml).
+var inlineReviewState = regexp.MustCompile(`\b(?:status|sensitive):\s*[A-Za-z]+\s*,?[ \t]*`)
+
 func version(files map[string][]byte) string {
 	names := make([]string, 0, len(files))
 	for n := range files {
@@ -645,7 +658,11 @@ func version(files map[string][]byte) string {
 		if n == "scene_vocab.yml" {
 			raw = []byte(legacySceneComments.Replace(string(raw)))
 		}
-		h.Write(reviewLine.ReplaceAll(raw, nil))
+		raw = reviewLine.ReplaceAll(raw, nil)
+		if strings.HasPrefix(n, "moments/") {
+			raw = inlineReviewState.ReplaceAll(raw, nil)
+		}
+		h.Write(raw)
 		h.Write([]byte{0})
 	}
 	return hex.EncodeToString(h.Sum(nil))[:12]

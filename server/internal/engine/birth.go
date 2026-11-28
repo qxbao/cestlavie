@@ -13,6 +13,7 @@ import (
 type Birth struct {
 	Year      int    // calendar year within the World range
 	Territory string // Territory id
+	Country   string // Country id: with no Territory, the Territory is drawn among the Country's by real births
 	Name      string // optional display name of the Life being started
 }
 
@@ -77,18 +78,28 @@ func draw(c *content.Bundle, rng *rand.Rand, b Birth) (Origin, *content.Territor
 		year = b.Year
 	}
 
+	if b.Country != "" && !w.HasCountry(b.Country) {
+		return Origin{}, nil, 0, fmt.Errorf("unknown country %q", b.Country)
+	}
 	t := w.Territory(b.Territory)
 	switch {
 	case b.Territory != "" && t == nil:
 		return Origin{}, nil, 0, fmt.Errorf("unknown Territory %q", b.Territory)
 	case t == nil:
+		pool := w.Territories
+		if b.Country != "" {
+			pool = slices.DeleteFunc(slices.Clone(pool), func(c *content.Territory) bool { return c.Country != b.Country })
+		}
+		if len(pool) == 0 {
+			return Origin{}, nil, 0, fmt.Errorf("country %q has no Territory", b.Country)
+		}
 		var total float64
-		for _, c := range w.Territories {
+		for _, c := range pool {
 			total += c.At(year).Births
 		}
 		r := terrDraw * total
-		t = w.Territories[len(w.Territories)-1]
-		for _, c := range w.Territories {
+		t = pool[len(pool)-1]
+		for _, c := range pool {
 			if r < c.At(year).Births {
 				t = c
 				break

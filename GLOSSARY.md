@@ -106,7 +106,7 @@ One of eight learned abilities (Scholarship, Commerce, Combat, Craft, Persuasion
 _Avoid_: talent, perk
 
 **Focus** (Trọng tâm):
-Where a Life puts its time this year (work, balance, family and friends, health, self-improvement, hobbies); changed any time, with mild effects. Distinct from the Pursuit (the direction) and the Occupation (the job).
+Where a Life puts its time this year; changed any time, with mild effects. The set depends on age (`content/focuses.yml`): none before 6, childhood and teen lines (chores, study, friends, sports, part-time work), the adult set (work, balance, family and friends, health, self-improvement, hobbies), then an elder set. Distinct from the Pursuit (the direction) and the Occupation (the job).
 _Avoid_: priority, mode
 
 **Temperament** (Tính khí):

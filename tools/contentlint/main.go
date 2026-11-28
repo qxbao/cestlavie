@@ -47,8 +47,8 @@ func Lint(dir string, w interface{ Write([]byte) (int, error) }) error {
 		}
 		return fmt.Errorf("contentlint: %w", err)
 	}
-	fmt.Fprintf(w, "OK %s: %d events, %d Territories %d–%d, version %s\n",
-		dir, len(b.Events), len(b.World.Territories), b.World.From, b.World.To, b.Version)
+	fmt.Fprintf(w, "OK %s: %d events, %d moments, %d Territories %d–%d, version %s\n",
+		dir, len(b.Events), len(b.Moments), len(b.World.Territories), b.World.From, b.World.To, b.Version)
 	return nil
 }
 

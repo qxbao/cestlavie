@@ -41,7 +41,7 @@ var textKeys = map[string]bool{
 
 // skipped content directories: no cards there.
 func skipDir(rel string) bool {
-	for _, p := range []string{"schema", "world", "reviews", "briefs"} {
+	for _, p := range []string{"schema", "world", "reviews", "briefs", "moments"} {
 		if rel == p || strings.HasPrefix(rel, p+"/") {
 			return true
 		}

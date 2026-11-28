@@ -28,7 +28,7 @@ const Unbucketed = "unbucketed"
 // Card is one reviewable content item.
 type Card struct {
 	Key       string `json:"key"`  // event id, or "<role>/<quest>/<step>" / "<role>/<crossing>"
-	Kind      string `json:"kind"` // event | step | crossing | history_note
+	Kind      string `json:"kind"` // event | moment | step | crossing | history_note
 	File      string `json:"file"` // slash path relative to the content directory
 	Title     string `json:"title"`
 	Status    string `json:"status"`
@@ -43,7 +43,7 @@ type Card struct {
 }
 
 // scanPaths are the files and directories holding cards.
-var scanPaths = []string{"events", "afterlife", "investment.yml", "briefs"}
+var scanPaths = []string{"events", "moments", "afterlife", "investment.yml", "briefs"}
 
 // List returns every card under dir (the content directory), ordered by file then position.
 func List(dir string) ([]Card, error) {
@@ -119,7 +119,7 @@ func collect(n *yaml.Node, ids []string, section, file string, out *[]Card) {
 			if file == "investment.yml" {
 				key = "investment:" + section + "/" + key
 			}
-			c := Card{Key: key, Kind: kindOf(section), File: file, Status: status.Value, line: status.Line}
+			c := Card{Key: key, Kind: kindOf(section, file), File: file, Status: status.Value, line: status.Line}
 			for i := 0; i+1 < len(n.Content); i += 2 {
 				v := n.Content[i+1]
 				switch n.Content[i].Value {
@@ -148,7 +148,10 @@ func collect(n *yaml.Node, ids []string, section, file string, out *[]Card) {
 	}
 }
 
-func kindOf(section string) string {
+func kindOf(section, file string) string {
+	if strings.HasPrefix(file, "moments/") {
+		return "moment"
+	}
 	switch section {
 	case "steps":
 		return "step"
@@ -199,7 +202,9 @@ func Find(dir, key string) (Card, error) {
 	return Card{}, fmt.Errorf("no card %q", key)
 }
 
-var statusLine = regexp.MustCompile(`^(\s*(?:- )?status:\s*)\S+`)
+// statusLine matches the status of a card written on its own line or inside a one-line flow mapping
+// ("- {id: x, status: draft, ...}"); only the status word is replaced.
+var statusLine = regexp.MustCompile(`((?:^|[{,])\s*(?:- )?status:\s*)[a-z]+`)
 
 // SetStatus sets a card's status in its file.
 func SetStatus(dir, key, status string) error {

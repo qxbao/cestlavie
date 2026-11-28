@@ -108,10 +108,12 @@ type EraName struct {
 }
 
 type worldFile struct {
-	From        int `yaml:"from"`
-	To          int `yaml:"to"`
+	From        int       `yaml:"from"`
+	To          int       `yaml:"to"`
+	Countries   []Country `yaml:"countries"`
 	Territories []struct {
 		ID       string    `yaml:"id"`
+		Country  string    `yaml:"country"`
 		Name     string    `yaml:"name"`
 		NameVI   string    `yaml:"name_vi"`
 		EraNames []EraName `yaml:"era_names"` // later names, in year order
@@ -153,6 +155,7 @@ type FactSources struct {
 // Territory is a stable geographic area (modern borders) with its Polities and yearly data.
 type Territory struct {
 	ID, Name string
+	Country  string    // id of the Country the Territory belongs to
 	nameVI   string    // Vietnamese name before the first era name
 	eraNames []EraName // later Vietnamese names, in year order
 	// DefaultFaith is what a Life recorded as "no religion" is judged as (the Territory's folk or cultural religion).
@@ -229,9 +232,21 @@ func (t *Territory) NameAt(year int) string {
 // World is the Territory–year data of the game.
 type World struct {
 	From, To    int
+	Countries   []Country    // in world.yml order
 	Territories []*Territory // in world.yml order
 	Sources     map[string]Source
 	byID        map[string]*Territory
+}
+
+// Country is what a player picks as a birthplace: one or more Territories.
+type Country struct {
+	ID     string `yaml:"id"`
+	NameVI string `yaml:"name_vi"`
+}
+
+// HasCountry reports whether id is a declared Country.
+func (w *World) HasCountry(id string) bool {
+	return slices.ContainsFunc(w.Countries, func(c Country) bool { return c.ID == id })
 }
 
 // Territory looks a Territory up by id (nil if unknown).
@@ -294,10 +309,19 @@ func loadWorld(files map[string][]byte, add func(file string, err error)) *World
 		data[df.Territory] = &df
 	}
 
+	w.Countries = wf.Countries
+	for i, c := range wf.Countries {
+		if c.ID == "" || c.NameVI == "" || slices.ContainsFunc(wf.Countries[:i], func(o Country) bool { return o.ID == c.ID }) {
+			add("world/world.yml", fmt.Errorf("country #%d needs a unique id and name_vi", i))
+		}
+	}
 	declared := map[string]bool{}
 	for _, tw := range wf.Territories {
 		declared[tw.ID] = true
-		t := &Territory{ID: tw.ID, Name: tw.Name, nameVI: tw.NameVI, eraNames: tw.EraNames, DefaultFaith: tw.DefaultFaith, Polities: tw.Polities, from: wf.From}
+		if !w.HasCountry(tw.Country) {
+			add("world/world.yml", fmt.Errorf("territory %q: country %q is not declared in countries", tw.ID, tw.Country))
+		}
+		t := &Territory{ID: tw.ID, Country: tw.Country, Name: tw.Name, nameVI: tw.NameVI, eraNames: tw.EraNames, DefaultFaith: tw.DefaultFaith, Polities: tw.Polities, from: wf.From}
 		for i, e := range tw.EraNames {
 			if e.NameVI == "" || e.From <= wf.From || e.From > wf.To || i > 0 && e.From <= tw.EraNames[i-1].From {
 				add("world/world.yml", fmt.Errorf("territory %q: era name #%d needs name_vi and a year after %d, after the previous era name, up to %d", tw.ID, i, wf.From, wf.To))

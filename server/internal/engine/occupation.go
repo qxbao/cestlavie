@@ -3,6 +3,7 @@ package engine
 import (
 	"fmt"
 	"math/rand/v2"
+	"reflect"
 	"slices"
 	"strconv"
 	"strings"
@@ -33,6 +34,10 @@ type WorkView struct {
 	Retired        bool             `json:"retired,omitempty"`
 	Credentials    []CredentialView `json:"credentials,omitempty"`
 	Focus          string           `json:"focus,omitempty"`
+	// Presentation of the age-banded Focus set, excluded from replay JSON.
+	ActiveFocus  string        `json:"-"`
+	FocusOptions []FocusOption `json:"-"`
+	FocusStatus  string        `json:"-"`
 }
 
 type employment struct {
@@ -56,6 +61,7 @@ func (l *Life) Occupation() OccupationView {
 
 func (l *Life) Work() WorkView {
 	w := WorkView{Offers: slices.Clone(l.work.offers), Retired: l.work.retired, Focus: l.focus}
+	w.ActiveFocus, w.FocusOptions, w.FocusStatus = l.focusView()
 	if job := l.work.job; job != nil {
 		held := l.Occupation()
 		w.Occupation, w.OccupationName = held.ID, job.Name
@@ -388,4 +394,10 @@ func (l *Life) transferEmployment(year int, entry *Entry) {
 		})
 		l.cur.Decision = l.jobOfferDecision(l.c.Event(content.JobOfferID), l.cur.Decision.Picture)
 	}
+}
+
+// IsZero lets omitzero ignore the presentation-only Focus fields, so a Life's replay JSON is unchanged by them.
+func (w WorkView) IsZero() bool {
+	w.ActiveFocus, w.FocusOptions, w.FocusStatus = "", nil, ""
+	return reflect.ValueOf(w).IsZero()
 }

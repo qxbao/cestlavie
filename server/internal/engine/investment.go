@@ -462,7 +462,7 @@ func (l *Life) advanceInvestments() []Entry {
 			l.apply(stat, delta)
 		}
 	}
-	if l.focus == "hobby" {
+	if f := l.activeFocus(l.year); f != nil && f.Hobbies {
 		for _, hobby := range inv.hobbies {
 			l.apply(content.StatHappiness, min(2, hobby.Level))
 		}

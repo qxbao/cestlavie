@@ -246,7 +246,7 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 		f.Age++
 		if l.rng.Float64() < m.Q(f.Age) {
 			f.Alive, l.figDirty = false, true
-			e := Entry{EventID: "figure_death", Text: text(cfg.Texts.Death, f.Name)}
+			e := Entry{EventID: "figure_death", Text: text(cfg.Texts.Death, f.Name), Kind: KindSystem, Tone: content.ToneHard}
 			if f.Attachment >= 40 { // losing someone close hurts
 				grief := -max(1, f.Attachment/20)
 				l.apply(content.StatHappiness, grief)
@@ -266,7 +266,7 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 			f.Role, f.Loyalty, f.Attachment, l.figDirty = content.RoleEnemy, 0, f.Attachment/3, true
 			l.apply(content.StatHeat, cfg.BetrayHeat)
 			out = append(out, Entry{
-				EventID: "figure_betrayal", Text: text(cfg.Texts.Betrayal, f.Name),
+				EventID: "figure_betrayal", Text: text(cfg.Texts.Betrayal, f.Name), Kind: KindSystem, Tone: content.ToneHard,
 				Effects: []Effect{{Stat: content.StatHeat, Delta: cfg.BetrayHeat}},
 			})
 		}
@@ -274,7 +274,7 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 
 	if l.canHaveChild() && l.rng.Float64() < cfg.ChildChance {
 		if c := l.newChild(); c != nil {
-			return append(out, Entry{EventID: "figure_child", Text: text(cfg.Texts.Child, c.Name)}), true
+			return append(out, Entry{EventID: "figure_child", Text: text(cfg.Texts.Child, c.Name), Kind: KindSystem, Tone: content.ToneGood}), true
 		}
 	}
 	return out, false

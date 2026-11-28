@@ -14,7 +14,8 @@ import { RealmStatBars, LegacyPanel, SkillBars, StatBars } from "./bars";
 import { DecisionCard, Scene } from "./DecisionCard";
 import { Feed } from "./Feed";
 import { Hud } from "./Hud";
-import { FigureList, FocusChips, ImprintList, LivingList, PursuitPicker, QuestLog, RolePanel, WorkPanel } from "./panels";
+import { FocusChips } from "./FocusChips";
+import { FigureList, ImprintList, LivingList, PursuitPicker, QuestLog, RolePanel, WorkPanel } from "./panels";
 import { realmLight } from "./realmLight";
 import { Stage } from "./Stage";
 import { play } from "./strings";
@@ -104,8 +105,6 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
   const household = inLife ? (run.roster?.figures ?? []).filter((f) => f.alive && HOUSEHOLD.has(f.role)) : [];
   const where = residence ? `${residence.kind === "urban" ? vi.residence.urban : vi.residence.rural} ${residence.territoryName}` : "";
   const caption = inLife ? play.caption.line(where, household.map((f) => f.role)) : undefined;
-  const focusContext = [work?.occupationName || (work?.retired ? vi.work.retired : play.focus.noWork), work?.rankName, place]
-    .filter(Boolean).join(" · ");
   // Sổ đời shows the current Life only: from its first year on (its Afterlife years carry the same number).
   const firstOfLife = run.feed.findIndex((item) => item.kind === "year" && item.lifeNo === (life.livesLived ?? 0));
   const currentFeed = useMemo(() => firstOfLife < 0 ? [] : run.feed.slice(firstOfLife), [run.feed, firstOfLife]);
@@ -153,7 +152,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
           {run.scene && run.stage === "judgment" && life.legacy && <LegacyPanel legacy={life.legacy} />}
           {work && (
             <div className={`panel px-4 py-3 ${active === "feed" ? "" : "hidden lg:block"}`}>
-              <FocusChips value={work.focus || "balanced"} age={age} context={focusContext} busy={run.busy || !!investmentCard} onFocus={run.setFocus} />
+              <FocusChips work={work} age={age} place={place} auto={run.auto} busy={run.busy || !!investmentCard} onFocus={run.setFocus} />
             </div>
           )}
           <div className={active === "feed" ? "" : "hidden lg:block"}>

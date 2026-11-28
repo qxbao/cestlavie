@@ -15,6 +15,20 @@
     "to": {
       "type": "integer"
     },
+    "countries": {
+      "type": "array",
+      "minItems": 1,
+      "description": "what a player picks at birth; a country with several Territories draws one by its real births",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name_vi"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "name_vi": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "territories": {
       "type": "array",
       "minItems": 1,
@@ -23,6 +37,7 @@
         "additionalProperties": false,
         "required": [
           "id",
+          "country",
           "name",
           "name_vi",
           "default_faith",
@@ -31,6 +46,10 @@
         "properties": {
           "id": {
             "type": "string"
+          },
+          "country": {
+            "type": "string",
+            "description": "id of the country in countries"
           },
           "name": {
             "type": "string"

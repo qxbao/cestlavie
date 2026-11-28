@@ -188,7 +188,7 @@ func TestOccupationLifeProbe(t *testing.T) {
 	}{{1880, "agriculture"}, {2020, "services"}} {
 		t.Run(fmt.Sprintf("%d_%s", era.year, era.sector), func(t *testing.T) {
 			boards, total, dominant := 0, 0, 0
-			for seed := uint64(1); seed <= 720 && boards < 50; seed++ {
+			for seed := uint64(1); seed <= 1100 && boards < 50; seed++ {
 				// Sample different working ages so the survey does not encode the first-offer age.
 				birth := engine.Birth{Year: era.year - 12 - int(seed%13), Territory: "russia"}
 				life := startCareerLife(t, b, seed, birth)

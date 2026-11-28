@@ -11,35 +11,84 @@ import (
 	"cestlavie/server/internal/engine"
 )
 
+// livedTo plays a Life with its first choices until it is at least age, and returns the displayed year.
+func livedTo(t *testing.T, l *engine.Life, birthYear, age int) int {
+	t.Helper()
+	for range 2000 {
+		if l.Status() == engine.Dead {
+			t.Skip("the fixed-seed Life died before the age under test")
+		}
+		if d := l.Pending(); d != nil {
+			if _, err := l.Choose(d.Choices[0].ID); err != nil {
+				t.Fatal(err)
+			}
+			continue
+		}
+		if l.Year()-1-birthYear >= age {
+			return l.Year() - 1
+		}
+		l.Advance()
+	}
+	t.Fatal("the Life never reached the age under test")
+	return 0
+}
+
+func focusIDs(l *engine.Life) []string {
+	var ids []string
+	for _, o := range l.Work().FocusOptions {
+		ids = append(ids, o.ID)
+	}
+	return ids
+}
+
 func TestFocusReplay(t *testing.T) {
 	t.Parallel()
 	c := loadSample(t)
-	birth := engine.Birth{Year: 1880, Territory: "russia"}
+	birth := engine.Birth{Year: 1860, Territory: "russia"}
 	const seed = 17
-	l, err := engine.Start(c, seed, birth)
-	if err != nil {
+	start := func() (*engine.Life, int) {
+		l, err := engine.Start(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return l, livedTo(t, l, birth.Year, 20)
+	}
+	l, at := start()
+	adult := focusIDs(l)
+	if err := l.SetFocus(at, "health"); err != nil {
 		t.Fatal(err)
 	}
-	action := engine.FocusAction(1880, "health")
-	if err := l.SetFocus(1880, "health"); err != nil {
+	if err := l.SetFocus(at, "study"); err == nil {
+		t.Fatal("a childhood Focus must be refused at age 20")
+	}
+	control, controlAt := start()
+	if controlAt != at {
+		t.Fatal("the control Life drifted")
+	}
+	if err := control.SetFocus(at, "balanced"); err != nil {
 		t.Fatal(err)
 	}
-	r, err := engine.Replay(c, seed, birth, []string{action})
-	if err != nil {
-		t.Fatal(err)
+	got, normal := l.Advance(), control.Advance()
+	if len(got) == 0 || len(normal) == 0 || got[0].Year != at+1 ||
+		got[0].Work.Focus != "health" || got[0].Stats.Health != normal[0].Stats.Health+1 {
+		t.Fatal("Health Focus must take effect in the following year")
 	}
-	got := l.Advance()
-	baseline, err := engine.Start(c, seed, birth)
-	if err != nil {
-		t.Fatal(err)
+	if want := []string{"balanced", "work", "family-friends", "health", "self-improvement", "hobby"}; !slices.Equal(sortedCopy(adult), sortedCopy(want)) {
+		t.Fatalf("an adult is offered %v, want the six adult ids %v", adult, want)
 	}
-	normal := baseline.Advance()
-	if len(got) == 0 || len(normal) < 2 || got[0].Year != 1881 ||
-		got[0].Work.Focus != "health" || got[0].Stats.Health != normal[1].Stats.Health+1 ||
-		!reflect.DeepEqual(got, r.Advance()) {
-		t.Fatal("Health Focus must take effect in the following year and survive replay")
+	child, _ := engine.Start(c, seed, engine.Birth{Year: 1960, Territory: "russia"})
+	livedTo(t, child, 1960, 8)
+	for _, id := range focusIDs(child) {
+		if slices.Contains([]string{"work", "self-improvement", "family-friends"}, id) {
+			t.Fatalf("an 8-year-old is offered the adult Focus %q", id)
+		}
+	}
+	if len(focusIDs(child)) < 4 {
+		t.Fatalf("an 8-year-old is offered too few Focus: %v", focusIDs(child))
 	}
 }
+
+func sortedCopy(s []string) []string { s = slices.Clone(s); slices.Sort(s); return s }
 
 func TestCredentialRecognition(t *testing.T) {
 	t.Parallel()

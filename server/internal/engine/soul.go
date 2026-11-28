@@ -79,6 +79,31 @@ type Soul struct {
 	records  []LifeRecord        // the Chronicle entry of each Life
 	heir     *Kin                // the lineage the open Gate may be born into
 	seen     Kin                 // the lineage of the last Afterlife, once it is over
+	tracing  bool                // keep the years of the current Life and its Afterlife (replays only)
+	trace    []Year
+}
+
+// wireTrace points the running Life and Afterlife at the trace.
+func (s *Soul) wireTrace() {
+	if !s.tracing {
+		return
+	}
+	s.life.rec = &s.trace
+	if s.after != nil {
+		s.after.rec = &s.trace
+	}
+}
+
+// PlayedYears returns the years the current Life, and its Afterlife so far, have simulated, in order.
+// Only a Soul rebuilt by a Replay function keeps them. A year that still holds an unanswered card is
+// left out: Advance returns it again.
+func (s *Soul) PlayedYears() []Year {
+	out := slices.Clone(s.trace)
+	if n := len(out); n > 0 && out[n-1].Decision != nil && s.Pending() != nil &&
+		(s.stage == StageLife || s.stage == StageAfterlife) {
+		out = out[:n-1]
+	}
+	return out
 }
 
 func newRand(seed uint64) *rand.Rand { return rand.New(rand.NewPCG(seed, seed^0x9e3779b97f4a7c15)) }
@@ -201,6 +226,8 @@ func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice st
 	if err != nil {
 		return nil, err
 	}
+	s.tracing = true
+	s.wireTrace()
 	for i, id := range log {
 		if i == 0 && strings.HasPrefix(id, birthKinPrefix+kinPrefix) {
 			kin, ok := parseKinAction(strings.TrimPrefix(id, birthKinPrefix))
@@ -222,7 +249,7 @@ func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice st
 			}
 		}
 		if year, focus, ok := parseFocusAction(id); ok {
-			if err := s.SetFocus(year, focus); err != nil {
+			if err := s.setFocus(year, focus, false); err != nil {
 				return nil, fmt.Errorf("replay action #%d: %w", i, err)
 			}
 			continue
@@ -513,11 +540,13 @@ func (s *Soul) ApplyWorkAction(action string) ([]Entry, error) {
 }
 
 // SetFocus changes the current Life's Focus, as for Life.SetFocus.
-func (s *Soul) SetFocus(year int, id string) error {
+func (s *Soul) SetFocus(year int, id string) error { return s.setFocus(year, id, true) }
+
+func (s *Soul) setFocus(year int, id string, strict bool) error {
 	if s.stage != StageLife {
 		return fmt.Errorf("Focus changes require a living Life")
 	}
-	err := s.life.SetFocus(year, id)
+	err := s.life.setFocus(year, id, strict)
 	if s.life.Status() == Dead {
 		s.endLife()
 	}
@@ -586,6 +615,7 @@ func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
 		in.role = s.c.Afterlife.Role(s.verdict.Role)
 	}
 	s.after = startAfterlife(s.c, mix(s.seed, s.lives-1, 2), s.verdict.Realm, s.memory, in)
+	s.wireTrace()
 	e.AfterlifeMoneyChange = s.after.endow(s.life)
 	s.stage = StageAfterlife
 	return []Entry{e}, nil
@@ -794,6 +824,8 @@ func (s *Soul) reborn() {
 	s.lives++
 	s.life, s.after, s.verdict, s.rebirth, s.grng = l, nil, nil, nil, nil
 	s.stage = StageLife
+	s.trace = nil
+	s.wireTrace()
 }
 
 // leaveEnd answers the End of the Three Worlds scene. Crossing turns the Kalpa: the counter goes up, the

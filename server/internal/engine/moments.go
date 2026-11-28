@@ -1,0 +1,133 @@
+package engine
+
+import (
+	"fmt"
+	"math"
+	"slices"
+	"strings"
+
+	"cestlavie/server/content"
+)
+
+// Entry kinds (Entry.Kind): the stream a ledger line comes from. A card's line has the empty kind.
+const (
+	KindEvent  = "event"
+	KindMoment = "moment"
+	KindSystem = "system"
+)
+
+// momentStream seeds the Moment stream's own draw. It never touches the Life's main RNG, so the pacing and
+// the outcomes of decision cards do not depend on how many Moments were drawn (only on what they nudged).
+const momentStream = 0x5e6c1b3f9a47d2c5
+
+// drawMoments draws the year's Moments: how many comes from content/life.yml (moments.per_year), then that many
+// distinct eligible cards by weight, each applied as a tiny nudge.
+func (l *Life) drawMoments(age int) []Entry {
+	cfg := l.c.Life.Moments
+	if cfg == nil || len(l.c.Moments) == 0 {
+		return nil
+	}
+	rng := l.workRand(l.year, momentStream)
+	var total float64
+	for _, w := range cfg.PerYear {
+		total += w
+	}
+	k, r := len(cfg.PerYear)-1, rng.Float64()*total
+	for i, w := range cfg.PerYear {
+		if r < w {
+			k = i
+			break
+		}
+		r -= w
+	}
+	if k == 0 {
+		return nil
+	}
+	env := l.env()
+	var cands []*content.Moment
+	for _, m := range l.c.Moments {
+		if (m.Single() && l.used[momentKey(m.ID)]) || !m.InAges(age) || !m.InBucket(l.terr.ID, l.year) {
+			continue
+		}
+		if ok, err := m.Eligible(env); err != nil || !ok {
+			continue
+		}
+		cands = append(cands, m)
+	}
+	var out []Entry
+	for ; k > 0 && len(cands) > 0; k-- {
+		var sum float64
+		for _, m := range cands {
+			sum += m.Weight
+		}
+		pick, x := len(cands)-1, rng.Float64()*sum
+		for i, m := range cands {
+			if x < m.Weight {
+				pick = i
+				break
+			}
+			x -= m.Weight
+		}
+		m := cands[pick]
+		cands = append(cands[:pick:pick], cands[pick+1:]...)
+		l.used[momentKey(m.ID)] = true
+		out = append(out, l.applyMoment(m))
+	}
+	return out
+}
+
+func momentKey(id string) string { return "moment:" + id }
+
+func (l *Life) applyMoment(m *content.Moment) Entry {
+	e := Entry{EventID: m.ID, Text: m.Text, Kind: KindMoment, Tone: m.Tone}
+	for _, s := range content.MomentStats {
+		if d := m.Effects.Stat(s); d != 0 {
+			l.apply(s, d)
+			e.Effects = append(e.Effects, Effect{Stat: s, Delta: d})
+		}
+	}
+	if m.Effects.Money != 0 {
+		e.MoneyChange = m.Effects.Money * l.market.medianIncome
+		l.changeMoney(e.MoneyChange)
+	}
+	return e
+}
+
+// systemLines builds the year's lines from data the engine holds: the birth cohort's survival and the
+// sourced statistics of the Territory–year at life-stage ages. The Vietnamese templates are content.
+func (l *Life) systemLines(age int) []Entry {
+	cfg := l.c.Life.SystemLines
+	if cfg == nil {
+		return nil
+	}
+	var out []Entry
+	if cfg.Cohort.Text != "" && slices.Contains(cfg.Cohort.Ages, age) {
+		if t := l.c.World.Territory(l.origin.Territory); t != nil && age <= content.MaxAge {
+			pct := int(math.Round(100 * t.CohortSurvival(l.birthYear)[age]))
+			text := strings.NewReplacer("{territory}", t.NameAt(l.birthYear), "{pct}", fmt.Sprint(max(1, min(99, pct)))).Replace(cfg.Cohort.Text)
+			out = append(out, Entry{EventID: "cohort_survival", Text: text, Kind: KindSystem, Tone: content.TonePlain})
+		}
+	}
+	at := l.terr.At(l.year)
+	for _, s := range cfg.Stats {
+		if !slices.Contains(s.Ages, age) {
+			continue
+		}
+		var value, src string
+		switch s.Metric {
+		case content.MetricLifeExpectancy:
+			value, src = fmt.Sprintf("%.0f", at.E0), at.FactSources.LifeExpectancy
+		case content.MetricGDP:
+			value, src = strings.Replace(fmt.Sprintf("%.1f", at.GDP/1000), ".", ",", 1), at.FactSources.GDPPerCapita
+		case content.MetricUrban:
+			value, src = fmt.Sprintf("%.0f", at.UrbanShare*100), at.FactSources.UrbanShare
+		}
+		source := src
+		if known, ok := l.c.World.Sources[src]; ok {
+			source = known.Name
+		}
+		text := strings.NewReplacer("{territory}", l.terr.NameAt(l.year), "{year}", fmt.Sprint(l.year), "{value}", value).Replace(s.Text)
+		out = append(out, Entry{EventID: "stat_" + s.ID, Text: text, Kind: KindSystem, Tone: content.TonePlain, Source: source})
+	}
+	return out
+}

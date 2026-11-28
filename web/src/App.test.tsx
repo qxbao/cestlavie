@@ -87,7 +87,15 @@ const heldInvestments = {
   ...investments, options: [],
   assets: [{ id: "bicycle", title: "Xe đạp", transport: "Xe đạp", value: 60 }],
 };
-const work = { occupationName: "Thợ gốm", rankName: "Thợ cả", focus: "balanced", offers: [] };
+const focusOptions = [
+  { id: "balanced", name: "Cân bằng", default: true, effects: [] },
+  { id: "work", name: "Công việc", effects: [{ key: "skill:craft", direction: 1 }] },
+  { id: "family-friends", name: "Gia đình và bạn bè", effects: [{ key: "relations", direction: 1 }] },
+  { id: "health", name: "Sức khỏe", effects: [{ key: "health", direction: 1 }] },
+  { id: "self-improvement", name: "Trau dồi bản thân", effects: [{ key: "skill:scholarship", direction: 1 }] },
+  { id: "hobby", name: "Sở thích", effects: [{ key: "happiness", direction: 1 }] },
+];
+const work = { occupationName: "Thợ gốm", rankName: "Thợ cả", focus: "balanced", offers: [], focusOptions };
 const timePasses = y(1901, {
   work,
   residence: originalResidence,
@@ -518,7 +526,8 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   const card = await screen.findByRole("dialog", { name: "Thẻ quyết định" });
   expect(card.contains(document.activeElement)).toBe(true);
   const yearsIn = (list: HTMLElement) =>
-    within(list).getAllByRole("listitem").map((line) => line.firstChild?.textContent ?? "").filter((text) => /^\d+$/.test(text)).reverse(); // the ledger is newest first
+    // One row per event, newest first: read each row's year, oldest first, once per year.
+    [...new Set(within(list).getAllByRole("listitem").map((line) => line.dataset.year ?? "").filter(Boolean).reverse())];
   expect(yearsIn(yearFeed)).toEqual(["1900", "1901", "1902"]);
   expect(lifeMap.getAllByRole("listitem")).toHaveLength(3);
   expect(lifeMap.getByLabelText("1901 · Hạnh phúc 35").style.backgroundColor)

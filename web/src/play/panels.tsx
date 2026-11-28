@@ -3,30 +3,6 @@ import { label, vi } from "../i18n";
 import { stageOf, type Roster } from "../useLifeRun";
 import { play } from "./strings";
 
-/** "Năm nay dồn sức cho": the Occupation context, then one chip per Focus with its effect hint beneath (see engine focus.go). */
-export function FocusChips({ value, age, context, busy, onFocus }: {
-  value: string; age: number; context: string; busy: boolean; onFocus: (id: string) => void;
-}) {
-  return (
-    <div role="group" aria-label={vi.work.focus} className="space-y-2">
-      <div>
-        <p className="font-display text-lg font-bold leading-tight">{play.focus.title}</p>
-        <p className="text-sm text-fg-2">{context}</p>
-      </div>
-      {age < 6 && <p className="text-sm">{play.focus.babyNote}</p>}
-      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-        {Object.entries(vi.work.focuses).map(([id, name]) => (
-          <button key={id} type="button" className="focus-chip" aria-pressed={value === id} disabled={busy}
-            onClick={() => onFocus(id)}>
-            <span className="text-sm font-semibold leading-tight">{name}</span>
-            <small>{play.focus.hints[id as keyof typeof play.focus.hints]}</small>
-          </button>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch }: {
   work: WorkView; age: number; busy: boolean; error: boolean;
   hasOfferCard: boolean; onAccept: (id: string) => void; onSearch: () => void;
@@ -77,11 +53,11 @@ export function PursuitPicker({
     return open.includes(id);
   };
   const select = (name: string, value: string, withNone: boolean, set: (v: string) => void) => (
-    <label className="flex items-center justify-between gap-2 text-sm">
-      <span className="text-fg-2">{name}</span>
+    <label className="flex min-w-0 items-center gap-2 text-sm">
+      <span className="w-12 shrink-0 text-fg-2">{name}</span>
       <select
         aria-label={name}
-        className="rounded-lg border border-line bg-surface px-2 py-1.5 text-fg"
+        className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-2 py-1.5 text-fg"
         disabled={busy}
         value={value}
         onChange={(e) => set(e.target.value)}

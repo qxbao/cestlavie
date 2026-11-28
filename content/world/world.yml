@@ -5,8 +5,17 @@
 # branches splits a Faith into denominations (rough shares among its followers, phase 4b-2: Catholic, Orthodox, Protestant incl. Anglican); default_faith is the Faith a Life recorded as "no religion" at birth is judged as (the Territory's folk or cultural religion).
 from: 1850
 to: 2075
+# Countries are what a player picks at birth; a country with several Territories draws one by its real births.
+countries:
+  - { id: vietnam, name_vi: Việt Nam }
+  - { id: china, name_vi: Trung Quốc }
+  - { id: india, name_vi: Ấn Độ }
+  - { id: russia, name_vi: Nga }
+  - { id: uk, name_vi: Anh }
+  - { id: usa, name_vi: Hoa Kỳ }
 territories:
   - id: vietnam_north
+    country: vietnam
     name: Northern Vietnam (Tonkin)
     name_vi: Bắc Kỳ
     era_names: [{ from: 1945, name_vi: Bắc Bộ }]
@@ -18,6 +27,7 @@ territories:
       - { id: drv, name: Democratic Republic of Vietnam, name_vi: Việt Nam Dân chủ Cộng hòa, from: 1945, to: 1975 }
       - { id: srv, name: Socialist Republic of Vietnam, name_vi: Cộng hòa Xã hội Chủ nghĩa Việt Nam, from: 1976, to: 2075 }
   - id: vietnam_north_central
+    country: vietnam
     name: North-Central Vietnam (Thanh Hóa to Quảng Bình)
     name_vi: Bắc Trung Kỳ
     era_names: [{ from: 1945, name_vi: Bắc Trung Bộ }]
@@ -29,6 +39,7 @@ territories:
       - { id: drv, name: Democratic Republic of Vietnam, name_vi: Việt Nam Dân chủ Cộng hòa, from: 1945, to: 1975 }
       - { id: srv, name: Socialist Republic of Vietnam, name_vi: Cộng hòa Xã hội Chủ nghĩa Việt Nam, from: 1976, to: 2075 }
   - id: vietnam_south_central
+    country: vietnam
     name: South-Central Vietnam (Quảng Trị to Bình Thuận, with the Central Highlands)
     name_vi: Nam Trung Kỳ
     era_names: [{ from: 1949, name_vi: Trung Việt }, { from: 1956, name_vi: Trung Phần }, { from: 1976, name_vi: Nam Trung Bộ }]
@@ -41,6 +52,7 @@ territories:
       - { id: rvn, name: Republic of Vietnam, name_vi: Việt Nam Cộng hòa, from: 1955, to: 1975 }
       - { id: srv, name: Socialist Republic of Vietnam, name_vi: Cộng hòa Xã hội Chủ nghĩa Việt Nam, from: 1976, to: 2075 }
   - id: vietnam_south
+    country: vietnam
     name: Southern Vietnam (Cochinchina)
     name_vi: Nam Kỳ
     era_names: [{ from: 1949, name_vi: Nam Việt }, { from: 1956, name_vi: Nam Phần }, { from: 1976, name_vi: Nam Bộ }]
@@ -54,6 +66,7 @@ territories:
       - { id: rvn, name: Republic of Vietnam, name_vi: Việt Nam Cộng hòa, from: 1955, to: 1975 }
       - { id: srv, name: Socialist Republic of Vietnam, name_vi: Cộng hòa Xã hội Chủ nghĩa Việt Nam, from: 1976, to: 2075 }
   - id: china
+    country: china
     name: China
     name_vi: Trung Quốc
     default_faith: folk
@@ -63,6 +76,7 @@ territories:
       - { id: roc, name: Republic of China, name_vi: Trung Hoa Dân Quốc, from: 1912, to: 1948 }
       - { id: prc, name: People's Republic of China, name_vi: Cộng hòa Nhân dân Trung Hoa, from: 1949, to: 2075 }
   - id: usa
+    country: usa
     name: United States
     name_vi: Hoa Kỳ
     default_faith: folk
@@ -70,6 +84,7 @@ territories:
     polities:
       - { id: usa, name: United States of America, name_vi: Hợp chúng quốc Hoa Kỳ, from: 1850, to: 2075 }
   - id: uk
+    country: uk
     name: United Kingdom
     name_vi: Vương quốc Anh
     default_faith: folk
@@ -78,6 +93,7 @@ territories:
       - { id: uk_gb_ireland, name: United Kingdom of Great Britain and Ireland, name_vi: Vương quốc Liên hiệp Anh và Ireland, from: 1850, to: 1921 }
       - { id: uk_gb_ni, name: United Kingdom of Great Britain and Northern Ireland, name_vi: Vương quốc Liên hiệp Anh và Bắc Ireland, from: 1922, to: 2075 }
   - id: russia
+    country: russia
     name: Russia
     name_vi: Nga
     default_faith: folk
@@ -88,6 +104,7 @@ territories:
       - { id: ussr, name: Union of Soviet Socialist Republics, name_vi: Liên bang Cộng hòa Xã hội Chủ nghĩa Xô viết, from: 1922, to: 1991 }
       - { id: russian_federation, name: Russian Federation, name_vi: Liên bang Nga, from: 1992, to: 2075 }
   - id: india
+    country: india
     name: India
     name_vi: Ấn Độ
     default_faith: folk

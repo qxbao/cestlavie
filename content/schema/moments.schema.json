@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "moments/*.yml",
+  "description": "Moments: small passive lines of everyday life with no choice (docs/game-design.md, Moments). The engine draws 1–3 a year on a stream of their own, apart from decision cards.",
+  "type": "array",
+  "items": { "$ref": "#/definitions/moment" },
+  "definitions": {
+    "moment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "text", "ages"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9_]+$" },
+        "status": { "enum": ["draft", "checked", "reviewed"] },
+        "text": { "type": "string", "minLength": 8, "description": "One or two short Vietnamese sentences, second person (bạn), past tense of the year just lived." },
+        "ages": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": { "type": "integer", "minimum": 0, "maximum": 120 },
+          "description": "[min, max] age, both included"
+        },
+        "when": { "type": "string", "description": "expr over the Life env (same names as events: age, year, sex, territory, standing, faith, occupation, alive, skills, health…)" },
+        "weight": { "type": "number", "exclusiveMinimum": 0, "default": 1 },
+        "once": { "type": "boolean", "default": true, "description": "drawn at most once per Life (default true)" },
+        "brief": { "type": "string", "pattern": "^[a-z_]+/[0-9]{4}-[0-9]{4}$", "description": "fact brief <territory>/<period>: drawn only in that Territory of Residence and period" },
+        "effects": {
+          "type": "object",
+          "description": "small nudges only: stats within ±3, money within ±0.1 years of median income",
+          "additionalProperties": false,
+          "properties": {
+            "health": { "type": "integer", "minimum": -3, "maximum": 3 },
+            "happiness": { "type": "integer", "minimum": -3, "maximum": 3 },
+            "relations": { "type": "integer", "minimum": -3, "maximum": 3 },
+            "knowledge": { "type": "integer", "minimum": -3, "maximum": 3 },
+            "devotion": { "type": "integer", "minimum": -3, "maximum": 3 },
+            "money": { "type": "number", "minimum": -0.1, "maximum": 0.1 }
+          }
+        },
+        "tone": { "enum": ["good", "hard", "plain"], "default": "plain", "description": "how the ledger colours the line" },
+        "sensitive": { "type": "boolean" },
+        "scene": { "type": "array", "items": { "type": "string", "pattern": "^[a-z_]+$" } }
+      }
+    }
+  }
+}

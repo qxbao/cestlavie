@@ -720,3 +720,66 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 		t.Fatalf("share did not reproduce the selected second Life: %v, %v", shared, err)
 	}
 }
+
+func TestCountryBirthAndReopenedLedger(t *testing.T) {
+	ctx := context.Background()
+	client, setToken, stop := startServer(t)
+	defer stop()
+	soul, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	setToken(soul.Msg.Token)
+
+	// A country draws one of its own Territories; an unknown country is refused.
+	for range 8 {
+		res, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{Country: "vietnam"}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !strings.HasPrefix(res.Msg.Life.Territory, "vietnam_") {
+			t.Fatalf("country vietnam gave %v", res.Msg.Life.Territory)
+		}
+	}
+	if _, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{Country: "atlantis"})); connect.CodeOf(err) != connect.CodeInvalidArgument {
+		t.Fatalf("unknown country must be rejected, got: %v", err)
+	}
+
+	// A reopened Life returns the years already answered, and none that Advance returns again.
+	for range 200 {
+		start, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1950, Territory: "vietnam_south"}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		id := start.Msg.Life.LifeId
+		adv, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: id}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		dec := lastDecision(adv.Msg)
+		if dec == nil {
+			continue
+		}
+		first := adv.Msg.Years
+		got, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: id}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(got.Msg.Years) != 0 {
+			t.Fatalf("reopened at a card: %d years, want none (Advance returns them)", len(got.Msg.Years))
+		}
+		if _, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+			LifeId: id, DecisionNo: adv.Msg.Life.DecisionNo, ChoiceId: dec.Choices[0].Id})); err != nil {
+			t.Fatal(err)
+		}
+		got, err = client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: id}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if len(got.Msg.Years) != len(first) || got.Msg.Years[len(first)-1].Year != first[len(first)-1].Year {
+			t.Fatalf("reopened after the card: %d years, want %d", len(got.Msg.Years), len(first))
+		}
+		return
+	}
+	t.Fatal("never reached a decision card")
+}

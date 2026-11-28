@@ -32,9 +32,8 @@ func TestWorkOutfitReplayProbe(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		// Fingerprint the pre-outfit replay so refreshing the golden file cannot
-		// hide a simulation change during Phase 9b-2.
-		const baseline = "465338ffed4b8512bca887f5fcde40ae3132a78481a67f5c7075bfbdc21232ce"
+		// Fingerprint of the golden replay (re-pinned by phase 9c for the Moment stream; re-pin after any intended simulation change):
+		const baseline = "c24354fe8e40912f2cec5d035e320502781900a049a1761f8d1e94536e704b57"
 		if got := fmt.Sprintf("%x", sha256.Sum256(normalized)); got != baseline {
 			t.Errorf("golden replay changed beyond content_version: got fingerprint %s, want %s", got, baseline)
 		}

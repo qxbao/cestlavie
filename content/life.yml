@@ -116,3 +116,18 @@ explain:
   prefix: Vì
   sep: "; "
   luck: Phần lớn do vận may.
+# Moment stream (phase 9c): the weights of drawing 0, 1, 2, 3 Moment cards (content/moments/) in a year.
+# With the decision cards, the engine's other lines and the system lines below this gives about 2 or more ledger lines a year.
+moments:
+  per_year: [0.05, 0.25, 0.4, 0.3]
+# Lines the engine builds from data it holds. {territory}, {pct}, {year} and {value} are replaced.
+system_lines:
+  # Survival of the birth cohort, from the same mortality model that decides the Life's own death.
+  cohort:
+    ages: [1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+    text: "Trong số những đứa trẻ sinh cùng năm với bạn ở {territory}, khoảng {pct}% vẫn còn sống."
+  # Sourced statistics of the Territory–year at life-stage ages; the line carries the source's name.
+  stats:
+    - { id: life_expectancy, metric: e0, ages: [6, 18, 45], text: "Năm {year}, tuổi thọ trung bình khi sinh ở {territory} là khoảng {value} năm." }
+    - { id: urban_share, metric: urban, ages: [12, 35], text: "Năm {year}, khoảng {value}% dân cư ở {territory} sống ở thành thị." }
+    - { id: income, metric: gdp, ages: [25, 55], text: "Năm {year}, thu nhập bình quân đầu người ở {territory} khoảng {value} nghìn đô la quốc tế mỗi năm." }
