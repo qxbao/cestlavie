@@ -470,9 +470,18 @@ func TestLifeSystemsProbe(t *testing.T) {
 				prev, ok1 := statOf(r.years[i-1], eq("heat"))
 				cur, ok2 := statOf(r.years[i], eq("heat"))
 				m, _ := r.years[i].(map[string]any)
+				// Quiet: no decision and no line that moves Heat (Moments and Figure lines do not count:
+				// demanding a year with no line at all made the check hang on which seeds happen to have one).
 				quiet := m["decision"] == nil
-				if ents, _ := m["entries"].([]any); len(ents) > 0 {
-					quiet = false
+				ents, _ := m["entries"].([]any)
+				for _, e := range ents {
+					em, _ := e.(map[string]any)
+					effs, _ := em["effects"].([]any)
+					for _, ef := range effs {
+						if efm, _ := ef.(map[string]any); efm["stat"] == "heat" {
+							quiet = false
+						}
+					}
 				}
 				if ok1 && ok2 && quiet && cur < prev {
 					return

@@ -227,6 +227,66 @@ roles:
             choices:
               - { id: "carry", label: "Nhận nó như một phần của mình", text: "Bạn chấp nhận rằng điều đã qua không sửa được, và bước tiếp nhẹ hơn.", effects: { burden: -2, iman: 1 } }
               - { id: "pass_on", label: "Làm một việc tương tự cho người khác", text: "Bạn giúp một người mới đến tìm bóng râm. Việc nhỏ ấy khiến món nợ cũ như vơi đi ít nhiều.", effects: { burden: -1, iman: 2, spirit: -1 } }
+      - id: companion_road
+        name: Người đồng hành
+        ranks: [penitent]
+        steps:
+          - id: thirst
+            status: draft
+            sensitive: true
+            scene: [day, fire]
+            title: Người cùng khát
+            text: Một người cùng chịu phạt khuỵu xuống giữa đá nóng, môi nứt nẻ, và hỏi bạn còn chút sức nào để ngồi lại với họ không.
+            choices:
+              - { id: "sit", label: "Ngồi xuống cạnh họ, chia nhau sự im lặng", text: "Hai người ngồi lặng đến khi cơn khát dịu đi. Bạn hiểu rằng có mặt bên nhau đã là một sự giúp.", effects: { burden: -1, iman: 1, spirit: -1 }, next: "witness" }
+              - { id: "remind", label: "Nhắc họ nhớ một lời cầu nguyện thuở nhỏ", text: "Họ đọc theo bạn, ngập ngừng rồi đều dần. Giọng hai người hòa vào nhau giữa bãi đá.", effects: { iman: 2, spirit: -1 }, next: "witness" }
+          - id: witness
+            status: draft
+            sensitive: true
+            scene: [day, hearth]
+            title: Phần bố thí không ai thấy
+            text: Giữa cơn nóng, bạn thấy một thoáng dương gian mở ra. Ở đó có người đang làm một việc thiện nhân danh bạn.
+            crossing: charity_for_the_departed
+            next: shared_relief
+          - id: shared_relief
+            status: draft
+            sensitive: true
+            scene: [night, fire]
+            title: Chia lại phần nhẹ
+            text: Khi bạn trở lại bãi đá, người bạn cùng khát hỏi vì sao bạn trông nhẹ nhõm hơn. Bạn có thể kể lại điều bạn đã thấy, hoặc giữ nó cho riêng mình.
+            choices:
+              - { id: "tell", label: "Kể cho họ nghe điều bạn đã thấy", text: "Mắt họ sáng lên một chút. Hy vọng, dù nhỏ, truyền từ người này sang người kia như một ngọn đèn.", effects: { iman: 2, burden: -1 } }
+              - { id: "keep", label: "Giữ lại cho riêng mình", text: "Bạn ngồi yên với điều ấy cho tới khi trời tối. Nó ấm hơn bạn tưởng, và đủ để bạn đi tiếp.", effects: { burden: -2, spirit: 1 } }
+      - id: guiding_the_lost
+        name: Dẫn người lạc lối
+        ranks: [pathfinder]
+        steps:
+          - id: denial
+            status: draft
+            sensitive: true
+            scene: [day, fire]
+            title: Người không chịu nhận
+            text: Một người mới đến nhất quyết rằng mình không đáng phải ở đây, và không chịu nhìn bạn khi bạn chỉ cho họ chỗ có bóng râm.
+            choices:
+              - { id: "listen", label: "Để họ nói hết, rồi mới đáp", text: "Họ nói rất lâu, và tới cuối thì giọng nhỏ dần. Một người đã nói hết lời oán thán thường dễ nghe người khác hơn.", effects: { iman: 1, spirit: -1 }, next: "debt" }
+              - { id: "mirror", label: "Kể họ nghe chuyện của chính bạn", text: "Bạn kể về ngày đầu của mình giữa bãi đá. Họ không đáp, nhưng chịu ngồi xuống dưới bóng râm.", effects: { burden: -1, iman: 1 }, next: "debt" }
+          - id: debt
+            status: draft
+            sensitive: true
+            scene: [day, hearth]
+            title: Món nợ được trả
+            text: Người mới đến nhắc tới một món nợ cũ còn dang dở ở dương gian. Bạn thấy một khe hở mở ra, đủ để hai người cùng nhìn qua.
+            crossing: debt_repaid
+            next: first_shade
+          - id: first_shade
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Bóng râm đầu tiên
+            text: Người mới đến lặng lẽ nhận bóng râm bạn chỉ cho. Họ hỏi bạn đã dẫn bao nhiêu người như thế này rồi, và bạn chợt nhận ra mình chưa từng đếm.
+            choices:
+              - { id: "humble", label: "Đáp rằng mình chỉ là người đi trước vài bước", text: "Họ gật đầu. Có những người dẫn đường chẳng cần được gọi bằng tên nào lớn hơn thế.", effects: { iman: 2, spirit: -1 } }
+              - { id: "continue", label: "Dắt họ đi tiếp tới người mới kế bên", text: "Bạn đi tiếp, không ngoái lại. Ngày còn dài và còn nhiều người cần chỗ mát.", effects: { iman: 1, burden: -1 } }
     crossings:
       - id: family_recitation
         status: reviewed
@@ -240,6 +300,30 @@ roles:
         choices:
           - { id: "listen", label: "Ngồi nghe tới hết", text: "Mỗi câu kinh đọc lên làm gánh trên vai bạn nhẹ đi một chút. Bạn ngồi tới khi họ dừng lại.", effects: { burden: -3, iman: 1 } }
           - { id: "thank", label: "Thì thầm cảm ơn", text: "Không ai nghe thấy, nhưng người đọc dừng lại một nhịp rồi tiếp tục, giọng ấm hơn.", effects: { iman: 2 } }
+      - id: charity_for_the_departed
+        status: draft
+        sensitive: true
+        scene: [day, hearth]
+        title: Bố thí nhân danh người đã khuất
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Một gia đình chia bánh và nước cho những người nghèo trước cổng nhà, nhân danh người đã khuất."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, chia bánh và nước cho những người nghèo trước cổng nhà, nhân danh bạn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "witness", label: "Đứng lặng nhìn tới khi mọi người ra về", text: "Từng chiếc bánh được trao đi làm gánh trên vai bạn nhẹ bớt một chút. Bạn ở lại tới khi sân vắng.", effects: { burden: -3, iman: 1 } }
+          - { id: "bless", label: "Thì thầm cầu mong họ được bình an", text: "Không ai nghe thấy, nhưng một người trong họ ngẩng lên, như vừa cảm thấy điều gì ấm áp lướt qua.", effects: { iman: 2, spirit: -1 } }
+      - id: debt_repaid
+        status: draft
+        sensitive: true
+        scene: [day, hearth]
+        title: Món nợ cũ được trả
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trước một ngôi nhà nhỏ, một người đặt lại số tiền còn thiếu của người đã khuất vào tay chủ nợ, rồi cúi đầu xin lỗi."
+        figure_roles: [child, sibling, friend]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đặt lại số tiền còn thiếu vào tay chủ nợ, rồi cúi đầu xin lỗi thay cho bạn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "release", label: "Mong chủ nợ rộng lòng bỏ qua", text: "Chủ nợ im lặng một lúc rồi gật đầu. Bạn thấy món nợ ấy rơi khỏi vai mình như một chiếc áo ướt.", effects: { burden: -3, iman: 1 } }
+          - { id: "thank", label: "Thầm cảm ơn người đã trả hộ", text: "Họ không biết bạn ở đó, nhưng bước ra về nhẹ nhõm hơn lúc đến.", effects: { iman: 2, burden: -1 } }
   - id: valkyrie_path
     cosmology: norse
     name: Con đường Valkyrie
@@ -329,6 +413,57 @@ roles:
             choices:
               - { id: "welcome", label: "Ngồi nói chuyện với họ cả đêm", text: "Họ dần hồi tỉnh, và bắt đầu cười. Khi trời sáng, họ đã nhận ra nhau.", effects: { glory: 1, spirit: 1 } }
               - { id: "report", label: "Báo cáo ngắn gọn rồi đi nghỉ", text: "Odin gật đầu, không hỏi thêm. Bạn ngả lưng xuống một chiếc ghế dài, mệt rã người.", effects: { glory: 2, spirit: -1 } }
+      - id: before_the_wolf
+        name: Luyện cho ngày tận thế
+        ranks: [einherjar]
+        steps:
+          - id: shield_wall
+            status: draft
+            scene: [day, fire]
+            title: Hàng khiên trong sân
+            text: Một Einherjar già gọi bạn vào hàng khiên, bảo rằng ngày tận thế sẽ không có chỗ cho kẻ chỉ biết đánh một mình.
+            choices:
+              - { id: "hold", label: "Giữ vững hàng, che cho người bên cạnh", text: "Cú đánh dồn vào khiên của bạn, nhưng hàng không vỡ. Ông già gật đầu rất khẽ.", effects: { glory: 1, spirit: 1 }, next: "old_tale" }
+              - { id: "charge", label: "Phá hàng, lao lên đầu", text: "Bạn xông lên trước và ngã đầu tiên. Cả sân cười, nhưng ông già lắc đầu.", effects: { glory: 2, spirit: -1 }, next: "old_tale" }
+          - id: old_tale
+            status: draft
+            sensitive: true
+            scene: [night, fire]
+            title: Chuyện về con sói
+            text: Đêm đó ông già kể về con sói Fenrir sẽ xé xích khi Ragnarok tới. Ông bảo mình đã nghe chuyện ấy từ lúc còn sống, và vẫn chưa hết sợ.
+            choices:
+              - { id: "admit", label: "Thú nhận rằng bạn cũng sợ", text: "Ông già bật cười và rót thêm mật ong cho bạn. Có những nỗi sợ nói ra rồi lại thành bạn đồng hành.", effects: { spirit: 2 } }
+              - { id: "vow", label: "Thề sẽ đứng ở hàng đầu khi ngày ấy tới", text: "Ông nhìn bạn một lúc lâu. Lời thề nghe vang, nhưng ông chỉ bảo bạn hãy ngủ đi.", effects: { glory: 2, rancor: 1 } }
+      - id: oath_of_the_spear
+        name: Lời thề của ngọn giáo
+        ranks: [valkyrie]
+        steps:
+          - id: freyja_share
+            status: draft
+            sensitive: true
+            scene: [day, throne]
+            title: Phần của Freyja
+            text: Một Valkyrie khác nhắc bạn rằng Freyja cũng có quyền nhận một nửa số người ngã xuống ở mỗi trận đánh. Nàng mời bạn dự bữa tiệc ở cánh đồng của nàng trước khi bạn lên đường.
+            choices:
+              - { id: "attend", label: "Nhận lời, ngồi vào bàn của nàng", text: "Bàn tiệc ấy không ồn ào như đại sảnh. Bạn nghe nhiều hơn nói, và ra về hiểu hơn về những người mình sắp chọn.", effects: { spirit: 2 }, next: "last_words_step" }
+              - { id: "decline", label: "Khước từ, nói rằng bạn bận việc của Odin", text: "Nàng mỉm cười, không giận. Nhưng bạn thấy có ai đó trong bàn tiệc nhìn theo bạn rất lâu.", effects: { glory: 1, rancor: 1 }, next: "last_words_step" }
+          - id: last_words_step
+            status: draft
+            sensitive: true
+            scene: [night, fog]
+            title: Lời trăn trối
+            text: Giữa lúc bay xuống, bạn nghe một người sắp tắt thở gọi tên ai đó. Bạn dừng ngựa lại để nghe.
+            crossing: last_words
+            next: spear_oath
+          - id: spear_oath
+            status: draft
+            sensitive: true
+            scene: [night, throne]
+            title: Ngọn giáo nặng hơn
+            text: Trở về đại sảnh, bạn thấy cây giáo bạc nặng hơn thường lệ. Odin không hỏi gì, chỉ nhìn thật lâu, như đã biết điều bạn mang về.
+            choices:
+              - { id: "bear", label: "Nói rằng bạn sẽ cân nhắc kỹ hơn khi chọn", text: "Odin gật đầu, rót thêm mật ong. Ngài không nói bạn đúng hay sai, chỉ để bạn ngồi đó.", effects: { glory: 1, spirit: 1 } }
+              - { id: "harden", label: "Nói rằng ngọn giáo đã được dùng đúng cách", text: "Ngài im lặng. Bạn đoán điều ấy cũng là một câu trả lời.", effects: { glory: 2, spirit: -1 } }
     crossings:
       - id: choosing_field
         status: reviewed
@@ -353,6 +488,18 @@ roles:
         choices:
           - { id: "escort", label: "Đi theo thuyền một đoạn", text: "Bạn theo con thuyền tới khi ngọn lửa nhỏ như vì sao. Quay lại, lòng bạn lặng đi.", effects: { glory: 1, spirit: 1 } }
           - { id: "sing", label: "Hát cùng những người trên bờ", text: "Giọng bạn hòa vào tiếng hát của họ, chẳng ai hay có thêm một giọng. Khi bài hát dứt, ngọn đuốc bùng sáng một lần.", effects: { glory: 2, spirit: -1 } }
+      - id: last_words
+        status: draft
+        sensitive: true
+        scene: [night, fog]
+        title: Lời trăn trối
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trên bãi giao tranh, một chiến binh sắp tắt thở thì thầm gọi tên người thân ở quê nhà."
+        figure_roles: [child, spouse, sibling, friend]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, nằm trên bãi giao tranh, thì thầm gọi tên người ở quê nhà."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "carry", label: "Hứa mang lời ấy tới nơi", text: "Bạn đặt tay lên trán người ấy. Họ thở ra nhẹ nhõm, dù chẳng biết ai vừa nghe.", effects: { glory: 1, spirit: 1 } }
+          - { id: "stay", label: "Ngồi bên họ tới hơi thở cuối", text: "Bạn không nói gì, chỉ ngồi đó. Khi mọi chuyện xong, bạn thấy mình đã quen thêm một điều nặng nề.", effects: { spirit: 2, glory: -1 } }
   - id: draugr_barrow
     cosmology: norse
     name: Bóng ở gò mộ
@@ -437,6 +584,54 @@ roles:
             choices:
               - { id: "heed", label: "Ghi nhớ lời dặn", text: "Bạn nghe, và lần đầu thấy mình không còn tức giận nữa. Chỉ buồn.", effects: { rancor: -1, spirit: 1 } }
               - { id: "scoff", label: "Cười khẩy và quay đi", text: "Ông già không giận. Ông chỉ nhìn theo bạn rất lâu rồi lại nhìn xuống đống lửa.", effects: { rancor: 2 } }
+      - id: restless_grudge
+        name: Nỗi oán chưa nguôi
+        ranks: [draugr]
+        steps:
+          - id: grave_goods
+            status: draft
+            scene: [night, fog]
+            title: Đồ chôn theo
+            text: Bạn nhận ra mình đang ngồi giữa những món đồ từng được chôn theo, một chiếc nhẫn, một con dao, một chiếc sừng uống rượu. Chúng vẫn mang hơi ấm của người đã đặt chúng xuống.
+            choices:
+              - { id: "guard", label: "Giữ chặt chúng, không cho ai chạm tới", text: "Bạn ôm chúng như ôm chính mình. Sương quanh gò dày thêm một chút.", effects: { rancor: 2, spirit: -1 }, next: "named_grudge" }
+              - { id: "let_go", label: "Đặt chúng lại chỗ cũ, để yên", text: "Bạn đặt từng món về chỗ của nó. Gò mộ có vẻ yên hơn, như vừa thở ra.", effects: { spirit: 1, glory: 1 }, next: "named_grudge" }
+          - id: named_grudge
+            status: draft
+            scene: [night]
+            title: Cái tên của nỗi oán
+            text: Một draugr già hỏi thẳng bạn rằng điều gì khiến bạn chưa nằm yên được. Bạn nhận ra mình chưa bao giờ nói điều ấy thành lời.
+            choices:
+              - { id: "say", label: "Nói ra, dù khó nghe", text: "Lời nói rơi giữa đống lửa nhỏ. Ông già im lặng, rồi gật đầu như đã hiểu hết.", effects: { rancor: -1, spirit: 1 } }
+              - { id: "deny", label: "Đáp rằng chẳng có gì cả", text: "Ông già không hỏi thêm. Chỉ có tiếng lửa cháy giữa hai người, và nỗi oán vẫn ở đó.", effects: { rancor: 2 } }
+      - id: lord_of_the_mist
+        name: Chúa của sương mù
+        ranks: [barrow_lord]
+        steps:
+          - id: young_one
+            status: draft
+            scene: [night, fog]
+            title: Draugr trẻ xin chỗ
+            text: Một draugr trẻ tìm tới gò của bạn, xin được ngồi lại. Cậu ta chưa biết cách giữ cho cơn giận khỏi tràn ra thành tiếng gào.
+            choices:
+              - { id: "teach", label: "Nhận cậu ta và dạy cách giữ mình", text: "Cậu ta ngồi sát lửa, nghe bạn nói. Bạn thấy trong cậu một phần của mình thuở trước.", effects: { glory: 1, spirit: 1 }, next: "stray" }
+              - { id: "test", label: "Thử sức cậu ta trước khi nhận", text: "Hai bên đánh nhau tới khi sương rối loạn. Cuối cùng cậu ta gục xuống, thở dốc, và bạn cho cậu ngồi lại.", effects: { rancor: 1, glory: 1 }, next: "stray" }
+          - id: stray
+            status: draft
+            sensitive: true
+            scene: [night, fog]
+            title: Người lạc trong sương
+            text: Sương quanh gò dày lên, và bạn cảm thấy có người sống vừa bước vào vùng sương ấy mà chẳng biết mình đang ở đâu.
+            crossing: lost_in_the_mist
+            next: oath_of_mist
+          - id: oath_of_mist
+            status: draft
+            scene: [night, fog]
+            title: Lời thề của sương
+            text: Các draugr nhỏ hơn đứng quanh bạn, chờ xem một chúa gò mộ quyết định thế nào với người sống rơi vào sương của mình.
+            choices:
+              - { id: "mercy", label: "Lập lệ rằng sương chỉ giữ kẻ có ác ý", text: "Một vài draugr gật đầu, vài kẻ khác lầm bầm. Gò mộ của bạn mang tiếng khó đoán từ đó.", effects: { spirit: 1, glory: 1 } }
+              - { id: "fear", label: "Lập lệ rằng không ai được bước vào sương", text: "Người sống tránh xa gò từ đó. Các draugr hài lòng, và bạn thấy gò mình yên hơn, nhưng cũng cô đơn hơn.", effects: { rancor: 2, spirit: -1 } }
     crossings:
       - id: barrow_night
         status: reviewed
@@ -451,3 +646,15 @@ roles:
           - { id: "scare", label: "Làm đèn lồng chớp tắt", text: "Người ấy dừng bước, tái mặt, và bước nhanh hơn. Bạn thấy lòng mình vừa hả vừa trống.", effects: { rancor: 2, spirit: -1 } }
           - { id: "watch", label: "Đứng im nhìn người ấy đi qua", text: "Người ấy đi mất sau khúc cua. Bạn đứng thêm một lúc rồi quay về gò.", effects: { spirit: 1 } }
           - { id: "light", label: "Soi sáng con đường cho người ấy", text: "Ngọn đèn bỗng sáng hơn, và người ấy thở ra nhẹ nhõm. Bạn biết rằng không ai ngờ ơn ấy đến từ gò mộ.", effects: { rancor: -1, glory: 1 } }
+      - id: lost_in_the_mist
+        status: draft
+        sensitive: true
+        scene: [night, fog]
+        title: Lạc trong sương
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Một người đi đường lạc vào sương mù quanh gò mộ, tay lần theo hàng rào cũ, gọi vọng vào đêm mà chẳng ai đáp."
+        figure_roles: [friend, enemy, accomplice]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, lạc vào sương mù quanh gò mộ, tay lần theo hàng rào cũ, gọi vọng vào đêm mà chẳng ai đáp."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "guide", label: "Xua sương để chỉ cho người ấy lối ra", text: "Sương rẽ sang hai bên, và người ấy bước nhanh ra đường lớn mà không dám ngoái đầu.", effects: { spirit: 1, glory: 1 } }
+          - { id: "keep", label: "Để người ấy quanh quẩn trong sương", text: "Người ấy đi vòng quanh gò mấy lượt, tới khi trời sáng mới thoát. Bạn thấy lòng mình vừa hả vừa nặng.", effects: { rancor: 2, spirit: -1 } }

@@ -1,0 +1,249 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Everyday decisions for the Đời tu hành Pursuit: faith-neutral cards plus one card per major faith (buddhist, christian, muslim, hindu, folk).
+- id: path_faith_night_doubt
+  status: draft
+  sensitive: true
+  title: "Đêm nghi ngờ"
+  text: "Có những đêm bạn nằm thao thức, tự hỏi những điều mình vẫn tin có thật sự đúng không."
+  pursuits: [faith]
+  when: "age >= 16 && skills.spirituality < 29"
+  scene: [altar, night]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Ngồi lặng lẽ với nỗi nghi ngờ"
+      outcomes:
+        - weight: 4
+          text: "Bạn không vội tìm đáp án, và đến sáng thấy lòng nhẹ đi như vừa trút được gánh."
+          effects: { devotion: 3, happiness: 2 }
+          skills: { spirituality: 1 }
+          odds:
+            - { when: "skills.spirituality >= 16", mult: 1.4, why: "bạn đã quen ngồi yên với chính mình" }
+        - weight: 2
+          bad: true
+          text: "Càng nghĩ bạn càng rối, sáng ra mệt mỏi mà lòng vẫn nặng trĩu."
+          effects: { devotion: -2, happiness: -3 }
+    - id: step_back
+      label: "Tìm người từng trải để hỏi"
+      outcomes:
+        - weight: 1
+          text: "Người ấy kể bạn nghe những đêm tương tự của chính họ, bạn thấy mình không đơn độc."
+          effects: { relations: 2, devotion: 1 }
+
+- id: path_faith_beggar_door
+  status: draft
+  sensitive: true
+  title: "Người xin ăn trước cửa"
+  text: "Một người lạ, áo quần rách rưới, đứng trước cửa bạn xin chút gì lót dạ."
+  pursuits: [faith]
+  when: "age >= 14 && skills.spirituality < 29"
+  scene: [altar, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Chia phần cơm của mình"
+      outcomes:
+        - weight: 4
+          text: "Người ấy ăn xong cúi đầu cảm ơn rồi đi, bạn thấy lòng bình yên lạ."
+          effects: { devotion: 3, happiness: 2, money: -0.1 }
+          skills: { spirituality: 1 }
+          odds:
+            - { when: "skills.spirituality >= 16", mult: 1.4, why: "bạn đã quen sẻ chia" }
+        - weight: 2
+          bad: true
+          text: "Người lạ nhận phần rồi chê ít, bỏ đi để lại bạn bối rối."
+          effects: { happiness: -2, money: -0.1 }
+    - id: step_back
+      label: "Chỉ chỗ có người phát cơm"
+      outcomes:
+        - weight: 1
+          text: "Người ấy theo hướng bạn chỉ mà đi, bạn thấy mình làm chưa đủ."
+          effects: { devotion: 1 }
+
+- id: path_faith_fast_day
+  status: draft
+  sensitive: true
+  title: "Ngày giữ chay"
+  text: "Đến ngày giữ chay, bụng bạn cồn cào mà bạn bè lại rủ ăn chung một bữa ngon."
+  pursuits: [faith]
+  when: "age >= 14"
+  scene: [altar, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Giữ chay trọn ngày"
+      outcomes:
+        - weight: 4
+          text: "Qua ngày ấy, bạn thấy người nhẹ và đầu óc sáng hơn thường lệ."
+          effects: { devotion: 3, health: 1 }
+          skills: { spirituality: 1 }
+          odds:
+            - { when: "skills.spirituality >= 16", mult: 1.4, why: "bạn đã quen giữ mình" }
+        - weight: 2
+          bad: true
+          text: "Bụng đói làm bạn cáu gắt, đến chiều nói lời nặng với người trong nhà."
+          effects: { devotion: -1, relations: -2 }
+    - id: step_back
+      label: "Nhận lời ăn nhưng chọn món nhẹ"
+      outcomes:
+        - weight: 1
+          text: "Bạn dùng ít, ngồi cạnh bạn bè mà vẫn không phạm điều mình giữ."
+          effects: { relations: 1, devotion: 1 }
+
+- id: path_faith_buddhist_full_moon
+  status: draft
+  sensitive: true
+  title: "Ngày rằm lên chùa"
+  text: "Rằm tháng này nhiều người đi lễ chùa. Bạn thấy hàng người xếp dài tới tận cổng."
+  pursuits: [faith]
+  when: "age >= 12 && faith == 'buddhist' && skills.spirituality < 29"
+  scene: [altar, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Dâng hương và nghe giảng"
+      outcomes:
+        - weight: 4
+          text: "Tiếng kinh cùng khói hương làm lòng bạn lắng xuống, bạn ra về với tâm thế nhẹ nhàng."
+          effects: { devotion: 3, happiness: 2 }
+          skills: { spirituality: 1 }
+          odds:
+            - { when: "skills.spirituality >= 16", mult: 1.4, why: "bạn đã quen đi lễ đều đặn" }
+        - weight: 2
+          bad: true
+          text: "Đông người chen lấn, bạn đứng cả buổi mà không nghe rõ lời giảng."
+          effects: { devotion: -1, happiness: -2 }
+    - id: step_back
+      label: "Mang hoa quả cúng rồi về"
+      outcomes:
+        - weight: 1
+          text: "Bạn dâng lễ xong lặng lẽ ra về, trên đường cảm thấy lòng yên ổn."
+          effects: { devotion: 1, happiness: 1 }
+
+- id: path_faith_christian_sunday
+  status: draft
+  sensitive: true
+  title: "Buổi lễ cuối tuần"
+  text: "Chuông nhà thờ vang từ sáng sớm. Sáng nay trời lạnh, chiếc giường thật khó rời."
+  pursuits: [faith]
+  when: "age >= 12 && faith == 'christian' && skills.spirituality < 29"
+  scene: [altar, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Dậy sớm đến dự lễ"
+      outcomes:
+        - weight: 4
+          text: "Bạn hát thánh ca cùng mọi người, ra về ai cũng chào hỏi nhau thân thiết."
+          effects: { devotion: 3, relations: 2 }
+          skills: { spirituality: 1 }
+          odds:
+            - { when: "skills.spirituality >= 16", mult: 1.4, why: "bạn đã quen đi lễ đúng giờ" }
+        - weight: 2
+          bad: true
+          text: "Bạn đến muộn, phải đứng ngoài cửa và bỏ lỡ phần lớn buổi lễ."
+          effects: { devotion: -1, happiness: -2 }
+    - id: step_back
+      label: "Cầu nguyện tại nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc lời kinh một mình trong nhà, cảm thấy ấm áp nhưng thiếu tiếng hát chung."
+          effects: { devotion: 1 }
+
+- id: path_faith_muslim_fasting
+  status: draft
+  sensitive: true
+  title: "Tháng nhịn ăn ban ngày"
+  text: "Mùa nhịn ăn ban ngày bắt đầu. Mặt trời lên cao, bạn vẫn còn cả buổi chiều phải làm việc."
+  pursuits: [faith]
+  when: "age >= 14 && faith == 'muslim' && skills.spirituality < 29"
+  scene: [altar, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Giữ trọn ngày nhịn ăn"
+      outcomes:
+        - weight: 4
+          text: "Lúc hoàng hôn cả nhà ngồi ăn chung, bữa cơm nhỏ mà thấy ngon lạ."
+          effects: { devotion: 3, relations: 2 }
+          skills: { spirituality: 1 }
+          odds:
+            - { when: "skills.spirituality >= 16", mult: 1.4, why: "bạn đã quen kỷ luật bản thân" }
+        - weight: 2
+          bad: true
+          text: "Bạn kiệt sức giữa chiều, phải nghỉ làm sớm và thấy mình thiếu vững vàng."
+          effects: { health: -2, happiness: -2 }
+    - id: step_back
+      label: "Nhờ người giúp phần việc nặng"
+      outcomes:
+        - weight: 1
+          text: "Có người nhận hộ phần việc nặng, bạn giữ được ngày nhịn ăn mà không quá mệt."
+          effects: { devotion: 2, relations: 1 }
+
+- id: path_faith_hindu_lamps
+  status: draft
+  sensitive: true
+  title: "Lễ thắp đèn"
+  text: "Cả khu phố đang thắp đèn trước cửa nhà. Hàng xóm ngỏ ý nhờ bạn cùng chuẩn bị một dãy đèn dài."
+  pursuits: [faith]
+  when: "age >= 12 && faith == 'hindu' && skills.spirituality < 29"
+  scene: [altar, night]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Cùng nhau thắp đèn"
+      outcomes:
+        - weight: 4
+          text: "Ánh đèn chạy dọc con phố, ai nhìn cũng thấy ấm lòng, bạn ở lại chuyện trò đến khuya."
+          effects: { devotion: 3, relations: 2, happiness: 2 }
+          skills: { spirituality: 1 }
+          odds:
+            - { when: "skills.spirituality >= 16", mult: 1.4, why: "bạn đã quen chuẩn bị lễ cúng" }
+        - weight: 2
+          bad: true
+          text: "Gió lớn thổi tắt nhiều ngọn đèn, bạn phải thắp lại mãi rồi bỏ dở."
+          effects: { devotion: -1, happiness: -2 }
+    - id: step_back
+      label: "Thắp một ngọn đèn nhỏ trước nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn thắp một ngọn trước cửa, ngồi nhìn ánh sáng nhỏ ấy rất lâu."
+          effects: { devotion: 1, happiness: 1 }
+
+- id: path_faith_folk_ancestors
+  status: draft
+  sensitive: true
+  title: "Ngày cúng tổ tiên"
+  text: "Ngày giỗ tới, cả họ tụ họp bày cỗ trước bàn thờ. Người lớn mong bạn thắp hương trước."
+  pursuits: [faith]
+  when: "age >= 12 && faith == 'folk' && skills.spirituality < 29"
+  scene: [altar, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Đứng ra thắp hương"
+      outcomes:
+        - weight: 4
+          text: "Khói hương nghi ngút, bạn khấn khẽ rồi cả họ cùng ngồi ăn bữa cơm chung."
+          effects: { devotion: 3, relations: 2 }
+          skills: { spirituality: 1 }
+          odds:
+            - { when: "skills.spirituality >= 16", mult: 1.4, why: "bạn đã quen cúng lễ trong nhà" }
+        - weight: 2
+          bad: true
+          text: "Bạn quên mất lời khấn giữa lúc đông người, ngượng ngùng rút lui."
+          effects: { devotion: -1, happiness: -2 }
+    - id: step_back
+      label: "Phụ giúp bày cỗ"
+      outcomes:
+        - weight: 1
+          text: "Bạn lo phần dọn cỗ, để người lớn tuổi thắp hương và khấn."
+          effects: { relations: 2, devotion: 1 }

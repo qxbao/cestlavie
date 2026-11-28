@@ -1,0 +1,241 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Everyday decisions for the Đèn sách Pursuit: books, nights of study, doubt. No schooling-system mechanics.
+- id: path_study_borrowed_book
+  status: draft
+  title: "Cuốn sách mượn"
+  text: "Một người quen cho bạn mượn cuốn sách dày, dặn chỉ giữ được đến hết mùa này."
+  pursuits: [study]
+  when: "age >= 8 && skills.scholarship < 29"
+  scene: [desk, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Đọc kỹ từng chương"
+      outcomes:
+        - weight: 4
+          text: "Bạn chép lại những đoạn quan trọng, trả sách đúng hẹn mà đầu óc đã thông thêm nhiều."
+          effects: { knowledge: 3, happiness: 1 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "skills.scholarship >= 16", mult: 1.4, why: "bạn đã quen ngồi với sách vở" }
+        - weight: 2
+          bad: true
+          text: "Bạn đọc dở dang, đến hẹn phải trả sách mà nhiều chỗ chưa kịp hiểu."
+          effects: { knowledge: 1, happiness: -2 }
+    - id: step_back
+      label: "Chỉ đọc những chương cần"
+      outcomes:
+        - weight: 1
+          text: "Bạn chọn đọc vài chương hợp mình, vừa đủ sức rồi trả lại đúng ngày."
+          effects: { knowledge: 1 }
+
+- id: path_study_hard_problem
+  status: draft
+  title: "Bài toán khó"
+  text: "Có một bài bạn nghĩ mãi vẫn không ra, đã ba hôm nay nằm đâu cũng thấy nó."
+  pursuits: [study]
+  when: "age >= 8 && skills.scholarship < 29"
+  scene: [desk, night]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Ngồi nghĩ tiếp đến cùng"
+      outcomes:
+        - weight: 4
+          text: "Tới đêm thứ tư đáp án bỗng hiện ra, bạn thấy lòng sáng bừng."
+          effects: { knowledge: 3, happiness: 2 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "skills.scholarship >= 16", mult: 1.4, why: "bạn đã quen cách suy nghĩ từng bước" }
+        - weight: 2
+          bad: true
+          text: "Bạn nghĩ mãi mà không ra, sáng dậy mệt rã người vì thiếu ngủ."
+          effects: { health: -2, happiness: -2 }
+    - id: step_back
+      label: "Hỏi người giỏi hơn"
+      outcomes:
+        - weight: 1
+          text: "Người ấy chỉ cho bạn hướng đi, bạn tự giải nốt phần còn lại."
+          effects: { knowledge: 2, relations: 1 }
+
+- id: path_study_late_lamp
+  status: draft
+  title: "Đèn khuya"
+  text: "Bài học dồn lại nhiều, đến tối bạn vẫn chưa muốn buông sách dù mắt đã mỏi."
+  pursuits: [study]
+  when: "age >= 10 && skills.scholarship < 29"
+  scene: [desk, night]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Thức thêm một canh"
+      outcomes:
+        - weight: 4
+          text: "Bạn học thuộc phần cần nhớ trước khi đèn cạn dầu, ngủ muộn nhưng lòng nhẹ nhõm."
+          effects: { knowledge: 3, health: -1 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "skills.scholarship >= 16", mult: 1.4, why: "bạn đã quen học khuya" }
+        - weight: 2
+          bad: true
+          text: "Mắt cay, đầu nặng, bạn đọc mãi mà chữ nào cũng trôi đi."
+          effects: { health: -3, happiness: -2 }
+    - id: step_back
+      label: "Đi ngủ sớm, mai học tiếp"
+      outcomes:
+        - weight: 1
+          text: "Sáng hôm sau đầu óc tỉnh táo, bạn học nhanh hơn hẳn đêm qua."
+          effects: { health: 1, knowledge: 1 }
+
+- id: path_study_teacher_remark
+  status: draft
+  title: "Lời người thầy"
+  text: "Người dạy bạn dừng lại bên bàn, nói rằng bạn học nhanh nhưng còn thiếu tính kiên nhẫn."
+  pursuits: [study]
+  when: "age >= 8 && age <= 40"
+  scene: [desk, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận lời và sửa mình"
+      outcomes:
+        - weight: 4
+          text: "Bạn ghi nhớ từng lời, những tuần sau chữ viết gọn gàng và bài làm chắc tay hơn."
+          effects: { knowledge: 2, happiness: 1 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn biết nhận lời góp ý" }
+        - weight: 2
+          bad: true
+          text: "Bạn nghe mà thấy nóng mặt, cả buổi không thiết học nữa."
+          effects: { happiness: -3 }
+    - id: step_back
+      label: "Hỏi thêm cách sửa"
+      outcomes:
+        - weight: 1
+          text: "Người thầy chỉ cho bạn mấy cách luyện, bạn cảm ơn rồi áp dụng dần."
+          effects: { knowledge: 1, relations: 1 }
+
+- id: path_study_better_peer
+  status: draft
+  title: "Người học giỏi hơn"
+  text: "Một bạn cùng học luôn hiểu bài trước bạn một bước, nhiều người nhìn bạn rồi đem ra so sánh."
+  pursuits: [study]
+  when: "age >= 10 && age <= 40 && skills.scholarship < 29"
+  scene: [desk, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Rủ bạn ấy học chung"
+      outcomes:
+        - weight: 4
+          text: "Hai người học chung nhau, mỗi bên bù chỗ yếu cho bên kia."
+          effects: { knowledge: 3, relations: 2 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "skills.scholarship >= 16", mult: 1.4, why: "bạn đã có nền nếp học vững" }
+        - weight: 2
+          bad: true
+          text: "Bạn ấy khéo giấu bài, cả hai cùng thấy gượng gạo."
+          effects: { relations: -2, happiness: -1 }
+    - id: step_back
+      label: "Tự cố gắng riêng"
+      outcomes:
+        - weight: 1
+          text: "Bạn học riêng nhiều hơn, không so đo nữa, dần thấy mình vững hơn."
+          effects: { knowledge: 2 }
+
+- id: path_study_copy_notes
+  status: draft
+  title: "Chép bài của bạn"
+  text: "Bài sắp tới hạn mà bạn chưa kịp làm xong. Một người bạn đẩy vở sang cho bạn chép tạm."
+  pursuits: [study]
+  when: "age >= 10 && age <= 40"
+  scene: [desk, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Nói thật rằng mình chưa làm kịp"
+      outcomes:
+        - weight: 4
+          text: "Người nhận bài gật đầu, cho bạn thêm ít hôm với điều kiện làm cho tử tế."
+          effects: { knowledge: 2, renown: 1 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "người ta tin lời bạn nói thẳng thắn" }
+        - weight: 2
+          bad: true
+          text: "Người nhận bài trách bạn chậm trễ, lời trách khiến bạn nhớ lâu."
+          effects: { renown: -2, happiness: -2 }
+    - id: step_back
+      label: "Chép tạm cho kịp hạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp kịp hạn nhưng chữ nào cũng không hiểu, lòng thấy chênh vênh."
+          effects: { knowledge: -1, happiness: -2 }
+
+- id: path_study_public_talk
+  status: draft
+  title: "Buổi nói chuyện"
+  text: "Có người đến nói chuyện cho cả vùng nghe về những điều bạn đang học. Chỗ ngồi chen chúc."
+  pursuits: [study]
+  when: "age >= 12 && age <= 45 && skills.scholarship < 29"
+  scene: [day, clear]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Đến nghe và ghi chép"
+      outcomes:
+        - weight: 4
+          text: "Bạn ghi chép cẩn thận, về nhà đọc lại thấy mở ra nhiều ý mới."
+          effects: { knowledge: 3, happiness: 1 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "skills.scholarship >= 16", mult: 1.4, why: "bạn biết nghe và ghi lại điều cốt yếu" }
+        - weight: 2
+          bad: true
+          text: "Chỗ đông người ồn ào, bạn nghe được rất ít mà lại mất cả buổi chiều."
+          effects: { happiness: -2 }
+    - id: step_back
+      label: "Ở nhà tự học tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn tự học tại nhà, sau nghe người đi dự kể lại những chỗ đáng nhớ."
+          effects: { knowledge: 1 }
+
+- id: path_study_thinking_quit
+  status: draft
+  title: "Muốn bỏ dở"
+  text: "Học mãi vẫn thấy mình chưa tiến bộ bao nhiêu. Bạn bắt đầu tự hỏi có đáng theo nữa không."
+  pursuits: [study]
+  when: "age >= 12 && age <= 45"
+  scene: [desk, rain]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Cố thêm một mùa nữa"
+      outcomes:
+        - weight: 4
+          text: "Mấy tháng sau bạn bỗng thấy những điều khó hôm nào nay đã dễ hiểu."
+          effects: { knowledge: 3, happiness: 2 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "skills.scholarship >= 16", mult: 1.4, why: "bạn đã học đủ lâu để quen sự chậm rãi" }
+        - weight: 2
+          bad: true
+          text: "Bạn cố mà vẫn bí, cuối mùa mệt mỏi hơn lúc đầu."
+          effects: { knowledge: 1, happiness: -3 }
+    - id: step_back
+      label: "Nghỉ ít ngày cho tỉnh đầu"
+      outcomes:
+        - weight: 1
+          text: "Nghỉ ngơi xong bạn quay lại học nhẹ nhàng hơn, không còn bị đè nặng như trước."
+          effects: { happiness: 2, health: 1 }
