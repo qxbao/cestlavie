@@ -85,6 +85,9 @@ type SpendOption struct {
 	Group, GroupTitle, GroupText, Variant string
 	Hint                                  string // the line under a plan row
 	Plan                                  bool   // the row schedules a card for next year
+	// JobSearch marks the row that starts the job search; Taken shows it as already done this year (it is then
+	// not available: the search runs once a year, from this row or the "Tìm việc" button).
+	JobSearch, Taken bool
 }
 
 type investment struct {
@@ -182,10 +185,11 @@ func (l *Life) investmentOptions() []SpendOption {
 		}
 	}
 	for _, def := range c.Spends {
-		if def.Available(env) && l.canSpend(def) {
+		taken := def.JobSearch && l.searchedIn(env.Year)
+		if def.Available(env) && (taken || l.canSpend(def)) {
 			price := def.Price * l.market.medianIncome
-			o := add("spend", def.ID, def.Title, price, def.Dark, def.Risk, l.money.Savings >= price, def.Effects)
-			o.Hint, o.Plan = def.Hint, def.Plan != nil
+			o := add("spend", def.ID, def.Title, price, def.Dark, def.Risk, l.money.Savings >= price && !taken, def.Effects)
+			o.Hint, o.Plan, o.JobSearch, o.Taken = def.Hint, def.Plan != nil, def.JobSearch, taken
 			if def.Group != "" {
 				for _, g := range c.SpendGroups {
 					if g.ID == def.Group {
@@ -406,6 +410,9 @@ func (l *Life) answerInvestment(action, kind, answer string) ([]Entry, error) {
 }
 
 func (l *Life) canSpend(def content.Spend) bool {
+	if def.JobSearch && !l.canSearchWork(l.money.Year) {
+		return false
+	}
 	if def.Plan != nil && (slices.ContainsFunc(l.plans, func(p plan) bool { return p.event == def.Plan.Event }) ||
 		def.Plan.Event == content.BusinessOfferID && len(l.investment.businesses) >= l.c.Investment.BusinessRules.MaxStakes) {
 		return false
@@ -461,6 +468,9 @@ func (l *Life) applySpend(action string, def content.Spend) Entry {
 	l.moveTo(def.MoveTo, l.money.Year, &entry)
 	l.moveWithin(def.Residence, &entry)
 	l.schedule(def.Plan, l.money.Year)
+	if def.JobSearch {
+		l.jobSearchYear = l.money.Year
+	}
 	return entry
 }
 

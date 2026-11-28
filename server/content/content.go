@@ -105,6 +105,12 @@ type Env struct {
 	Focus       string         `expr:"focus"`
 	Temperament string         `expr:"temperament"`
 	FactAge     map[string]int `expr:"fact_age"`
+	// Recession, StateJobs and WorkYears are filled only for the job-search odds (`job_search.odds`): a fall of
+	// GDP per person or heavy unrest this year, a year in which private trade is banned in the Territory
+	// (`business_bans`, so the state assigns the jobs), and the years the Life has held any Occupation.
+	Recession bool `expr:"recession"`
+	StateJobs bool `expr:"state_jobs"`
+	WorkYears int  `expr:"work_years"`
 	// Bond is the attachment (0–100) of the living partner or spouse, 0 without one (the love and family arc).
 	Bond int `expr:"bond"`
 	// Kin is who the Life is close to or estranged from, by Figure role (friends and kin, ADR 0013).
@@ -406,6 +412,7 @@ type Bundle struct {
 	Occupations      []*Occupation
 	Investment       Investment
 	Retirement       []RetirementRule
+	JobSearch        JobSearch // the odds and lines of a job search (occupations.yml `job_search`)
 	occupations      map[string]*Occupation
 	Credentials      []*Credential
 	Facts            FactConfig   // the declared Life facts and the household and partner settings (facts.yml)

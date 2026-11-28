@@ -840,7 +840,7 @@ func investmentsPB(v engine.InvestmentView, factor float64) *pb.InvestmentView {
 			Id: s.ID, ChoiceId: s.ChoiceID, Kind: s.Kind, Title: s.Title, Risk: s.Risk, Dark: s.Dark,
 			Affordable: s.Affordable, Price: amountPB(s.Price, factor),
 			Effects: effectsPB(s.Effects), Group: s.Group, GroupTitle: s.GroupTitle, GroupText: s.GroupText,
-			Variant: s.Variant, Hint: s.Hint, Plan: s.Plan,
+			Variant: s.Variant, Hint: s.Hint, Plan: s.Plan, JobSearch: s.JobSearch, Taken: s.Taken,
 		})
 	}
 	out.MaxStakes = int32(v.MaxStakes)
@@ -890,7 +890,7 @@ func workPB(w engine.WorkView) *pb.WorkView {
 		Occupation: w.Occupation, OccupationName: w.OccupationName, Rank: w.Rank,
 		RankName: w.RankName, Offers: jobOffersPB(w.Offers), Retired: w.Retired,
 		Credentials: credentialsPB(w.Credentials), Focus: focus, Outfit: w.Outfit,
-		FocusOptions: focusOptionsPB(w.FocusOptions), FocusStatus: w.FocusStatus,
+		FocusOptions: focusOptionsPB(w.FocusOptions), FocusStatus: w.FocusStatus, Searched: w.Searched,
 	}
 }
 
@@ -977,6 +977,10 @@ func decisionPB(d *engine.Decision, afterlife *content.Afterlife, factor float64
 		option := &pb.ChoiceOption{Id: c.ID, Label: c.Label, Risk: c.Risk, Effects: effectsPB(c.Effects), Detail: c.Detail, EndsSoul: c.EndsSoul}
 		if c.Price > 0 {
 			option.Price = amountPB(c.Price, factor)
+		}
+		if o := c.Offer; o != nil {
+			option.Offer = &pb.JobOffer{Id: o.ID, Name: o.Name, Pursuit: o.Pursuit, Sector: o.Sector, RankName: o.RankName,
+				Pay: amountPB(o.Pay, factor), Compared: o.Compared, PayChange: int32(o.PayChange), Reason: o.Reason}
 		}
 		pd.Choices = append(pd.Choices, option)
 	}

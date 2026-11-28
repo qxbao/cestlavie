@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import type { ChoiceOption, Decision, LifeView, MortalView } from "../gen/cestlavie/v1/life_pb";
+import type { ChoiceOption, Decision, JobOffer, LifeView, MortalView } from "../gen/cestlavie/v1/life_pb";
 import { ContextHint } from "../ContextHint";
 import { HelpBox } from "../safety";
 import { label, vi } from "../i18n";
@@ -22,6 +22,21 @@ function MortalPlace({ m }: { m: MortalView }) {
         </span>
       )}
     </p>
+  );
+}
+
+/** The detail of a job board offer (as on 1in8b's board): the starting rank, the yearly pay with its change against
+ *  the current pay (none while unemployed), then the one reason the job is offered. */
+function OfferLines({ offer, unit }: { offer: JobOffer; unit: string }) {
+  const change = !offer.compared ? "" : offer.payChange === 0 ? s.job.samePay
+    : `${offer.payChange > 0 ? "+" : "−"}${Math.abs(offer.payChange)}%`;
+  const pay = offer.pay ? `${compactMoney(offer.pay.nominal, unit)}${s.job.perYear}` : "";
+  const facts = [offer.rankName, pay, change].filter(Boolean).join(" · ");
+  return (
+    <>
+      {facts && <span className="decision-effects" title={offer.pay ? nominalMoney(offer.pay.nominal, unit) : undefined}>{facts}</span>}
+      {offer.reason && <span className="decision-effects">{offer.reason}</span>}
+    </>
   );
 }
 
@@ -55,6 +70,7 @@ function Option({ choice, index, busy, auto, picked, previous, extra, prefix, un
         {previous && !picked && <span className="decision-auto-pick">{s.lastTime}</span>}
         <span className="decision-option-label">{prefix}{choice.label}{price && <b className="ml-2 font-mono text-sm tabular-nums" title={choice.price ? nominalMoney(choice.price.nominal, unit ?? "") : undefined}>{price}</b>}</span>
         {choice.detail && <span className="decision-effects">{choice.detail}</span>}
+        {choice.offer && <OfferLines offer={choice.offer} unit={unit ?? ""} />}
         {note && <span className="decision-effects">{note}</span>}
       </span>
       {choice.risk && (

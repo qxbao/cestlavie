@@ -34,9 +34,12 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
         </div>
       )}
       {age >= 18 && !work.retired && offers.length === 0 && (
-        <button type="button" className="btn btn-ghost mt-2" disabled={busy} onClick={onSearch}>
-          {v.search}
-        </button>
+        <div className="mt-2 flex flex-wrap items-center gap-x-2">
+          <button type="button" className="btn btn-ghost" disabled={busy || work.searched} onClick={onSearch}>
+            {v.search}
+          </button>
+          {work.searched && <span className="text-xs text-fg-2">{v.searched}</span>}
+        </div>
       )}
       {error && <div className="mt-2"><Notice>{v.error}</Notice></div>}
     </section>

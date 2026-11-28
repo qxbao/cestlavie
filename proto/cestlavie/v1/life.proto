@@ -273,6 +273,8 @@ message SpendOption {
   string variant = 13; // the pill label inside a group
   string hint = 14; // the line under a plan row
   bool plan = 15; // the row schedules a card for next year
+  bool job_search = 16; // the row starts the job search, like the "Tìm việc" button of WorkView
+  bool taken = 17; // the row was already used this year (the job search runs once a year); show it disabled
 }
 
 message InvestmentView {
@@ -297,6 +299,7 @@ message ChoiceOption {
   string detail = 5; // a line under the label (an engine card such as the business offer)
   MoneyAmount price = 6; // what the option costs, when it has a price
   bool ends_soul = 7; // the option closes the Soul (Abiding): auto mode never takes it
+  JobOffer offer = 8; // an option of the job board: the job's rank, pay and the reason it is offered
 }
 
 // One effect hint on an option: the expected direction of a stat or of money, weighted over the
@@ -457,6 +460,11 @@ message JobOffer {
   string name = 2;
   string pursuit = 3;
   string sector = 4;
+  string rank_name = 5; // the rank the job starts at
+  MoneyAmount pay = 6; // yearly pay in the Life's money (set on the job board's ChoiceOption)
+  bool compared = 7; // pay_change is meaningful: the Life holds a job now
+  int32 pay_change = 8; // percent against the current pay, rounded; 0 = the same pay
+  string reason = 9; // one Vietnamese line: why this job is offered
 }
 
 message CredentialView {
@@ -478,6 +486,7 @@ message WorkView {
   string outfit = 9; // scene vocabulary outfit ID for the held Occupation
   repeated FocusOption focus_options = 10; // the Focus on offer at the displayed age (empty before age 6)
   string focus_status = 11; // context line when no Occupation is held (e.g. a child at school); empty otherwise
+  bool searched = 12; // the Life already looked for work in this year: the search runs once a year
 }
 
 // One Focus of the age-banded set. `focus` of WorkView names the one in force (the band default unless chosen).
