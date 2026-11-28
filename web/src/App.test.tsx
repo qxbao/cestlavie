@@ -509,7 +509,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(cohort.getByText("97% người sinh cùng năm với bạn còn sống")).toBeTruthy();
   const yearFeed = screen.getByRole("list", { name: "Dòng năm" });
   const feed = within(yearFeed);
-  expect(feed.getByText(/^10 rúp cũ ăn 1 rúp mới\./)).toBeTruthy();
+  expect(await feed.findByText(/^10 rúp cũ ăn 1 rúp mới\./)).toBeTruthy(); // the line reveals on the year clock
   expect(feed.getByText("Phần đến 3.000 đơn vị tiền cũ được đổi theo tỷ lệ 1 đổi 1.")).toBeTruthy();
   expect(feed.getByText("Phần trên 3.000 đến 10.000 đơn vị tiền cũ được đổi theo tỷ lệ 1,5 đổi 1.")).toBeTruthy();
   expect(feed.getByText("Phần trên 10.000 đơn vị tiền cũ được đổi theo tỷ lệ 2 đổi 1.")).toBeTruthy();

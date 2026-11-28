@@ -39,6 +39,7 @@ export const landingText = {
   soulsError: "Chưa tải được danh sách Linh hồn. Bạn vẫn có thể đầu thai mới.",
   retry: "Thử lại",
   options: {
+    startWith: "Bắt đầu với các tùy chọn này",
     title: "Tùy chọn",
     hint: "Với lựa chọn mặc định, bạn đầu thai ngay.",
     era: "Thời đại",

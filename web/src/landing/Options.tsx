@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { vi } from "../i18n";
-import { eras, lifeMinutes, countryIds, type Era, type LifeMinutes } from "./startOptions";
+import { eras, lifeMinutes, type Era, type LifeMinutes } from "./startOptions";
 import { landingText } from "./strings";
 
 const text = landingText.options;
@@ -24,11 +24,12 @@ function Group({ legend, children }: { legend: string; children: ReactNode }) {
 }
 
 /** Tùy chọn: collapsed; the defaults let the player start at once. */
-export function Options({ open, onToggle, name, onName, era, onEra, country, onCountry, minutes, onMinutes }: {
+export function Options({ open, onToggle, name, onName, era, onEra, minutes, onMinutes, start }: {
   open: boolean; onToggle: (open: boolean) => void;
+  /** The start button at the foot of the panel (it submits the landing form): its label and whether it is locked. */
+  start: { label: string; disabled: boolean };
   name: string; onName: (name: string) => void;
   era: Era; onEra: (era: Era) => void;
-  country: string; onCountry: (country: string) => void;
   minutes: LifeMinutes; onMinutes: (minutes: LifeMinutes) => void;
 }) {
   return (
@@ -45,16 +46,16 @@ export function Options({ open, onToggle, name, onName, era, onEra, country, onC
           {eras.map((value) => <Choice key={value} label={text.eras[value]} selected={era === value} onSelect={() => onEra(value)} />)}
         </Group>
         <Group legend={text.territory}>
-          <Choice label={text.territoryDrawn} selected={country === ""} onSelect={() => onCountry("")} />
-          {countryIds.map((id) => (
-            <Choice key={id} label={text.countries[id] ?? id} selected={country === id} onSelect={() => onCountry(id)} />
-          ))}
+          {/* Nobody chooses where they are born: the birthplace is always drawn (settled 2026-11-29). */}
+          <Choice label={text.territoryDrawn} selected onSelect={() => {}} />
         </Group>
         <Group legend={text.length}>
           {lifeMinutes.map((value) => (
             <Choice key={value} label={text.lengths[value] ?? String(value)} selected={minutes === value} onSelect={() => onMinutes(value)} />
           ))}
         </Group>
+        <button type="submit" className="btn btn-primary px-8" disabled={start.disabled} aria-label={text.startWith}
+          aria-describedby={start.disabled ? "landing-full" : undefined}>{start.label}</button>
       </div>
     </details>
   );

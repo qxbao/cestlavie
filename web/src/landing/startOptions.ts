@@ -13,7 +13,7 @@ const eraYears: Record<Exclude<Era, "random">, readonly [number, number]> = {
 export const countryIds = ["vietnam", "china", "india", "russia", "uk", "usa"] as const;
 
 /** A chosen era becomes one year inside its span; "random" leaves the draw to the server. */
-export function resolveStartOptions(era: Era, country: string, pick: () => number = Math.random): StartOptions {
+export function resolveStartOptions(era: Era, country = "", pick: () => number = Math.random): StartOptions {
   const options: StartOptions = {};
   if (era !== "random") {
     const [from, to] = eraYears[era];
