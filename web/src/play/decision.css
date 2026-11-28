@@ -85,15 +85,24 @@
   animation: modal-pop 320ms cubic-bezier(0.18, 0.9, 0.25, 1.15) both;
 }
 .spend-dialog::backdrop { background: rgb(10 7 5 / 0.55); backdrop-filter: blur(3px); }
-.spend-option {
-  display: block; text-align: left; border-radius: 14px; padding: 0.7rem 0.9rem;
-  background: color-mix(in srgb, var(--skin-fg) 6%, transparent);
-  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 160ms ease;
+.spend-title { font-size: 1.5rem; }
+.spend-close { font-size: 0.875rem; color: var(--skin-fg-2); }
+.spend-close:hover { color: var(--skin-fg); text-decoration: underline; }
+.spend-row {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; width: 100%;
+  text-align: left; font-size: 0.875rem; border-radius: 12px; padding: 0.55rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--skin-fg) 14%, transparent);
+  transition: background-color 160ms ease;
 }
-.spend-option:enabled:hover { background: color-mix(in srgb, var(--skin-fg) 12%, transparent); }
-.spend-option:enabled:active { transform: scale(0.97); }
-.spend-option:disabled { opacity: 0.55; }
-.spend-option[data-dark="true"] { box-shadow: inset 3px 0 0 var(--color-son); }
+button.spend-option:enabled:hover { background: color-mix(in srgb, var(--skin-fg) 8%, transparent); }
+.spend-row:disabled { opacity: 0.55; }
+.spend-row[data-dark="true"] { box-shadow: inset 3px 0 0 var(--color-son); }
+.spend-pill {
+  font-size: 0.8125rem; padding: 0.2rem 0.7rem; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--skin-fg) 35%, transparent);
+}
+.spend-pill:enabled:hover { background: color-mix(in srgb, var(--skin-fg) 10%, transparent); }
+.spend-pill:disabled { opacity: 0.5; }
 
 .context-hint {
   background: color-mix(in srgb, var(--skin-surface-2) 88%, transparent);
@@ -108,7 +117,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .decision-option, .decision-auto-bar, .modal-leaving, .modal-leaving .modal-card, .spend-dialog { animation: none; }
-  .decision-option, .spend-option { transition: none; }
+  .decision-option, .spend-row { transition: none; }
 }
 
 /* "Để sau": the folded card. It sits where the card was (top of the centre column), sticky under the HUD. */

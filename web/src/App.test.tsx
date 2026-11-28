@@ -488,7 +488,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(screen.getByText("Các làng ven sông góp công đắp đê.")).toBeTruthy();
   fireEvent.click(screen.getByRole("button", { name: "Chi tiêu và đầu tư" }));
   const spending = screen.getByRole("dialog", { name: "Chi tiêu và đầu tư" });
-  expect(within(spending).getByText(/^Ở đây bạn có thể/)).toBeTruthy();
+  expect(within(spending).getByText(/^Số tiền tính theo/)).toBeTruthy();
   await expectAccessible(container);
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 200)); });
   expect(screen.queryByText("Vì vận may.")).toBeNull();
@@ -500,7 +500,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(screen.getByText("Hạnh phúc", { selector: "dt" }).nextElementSibling?.getAttribute("title")).toBe("52");
   expect(within(moneyPanel).getAllByText("Xe đạp")).toHaveLength(2);
   expect(screen.queryByText("Vì vận may.")).toBeNull();
-  fireEvent.click(within(spending).getByRole("button", { name: "Đóng" }));
+  fireEvent.click(within(spending).getAllByRole("button", { name: "Đóng" })[0]!);
   expect(await screen.findByText("Vì vận may.")).toBeTruthy();
   expect(cohort.getByText("97% người sinh cùng năm với bạn còn sống")).toBeTruthy();
   const yearFeed = screen.getByRole("list", { name: "Dòng năm" });
@@ -537,13 +537,12 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
 
   fireEvent.click(screen.getByRole("button", { name: "Chi tiêu và đầu tư" }));
   const moveDialog = screen.getByRole("dialog", { name: "Chi tiêu và đầu tư" });
-  expect(within(moveDialog).queryByText(/^Ở đây bạn có thể/)).toBeNull();
   let finishMove: () => void = () => {};
   fake.moveReady = new Promise<void>((resolve) => { finishMove = resolve; });
   const auto = screen.getByRole<HTMLButtonElement>("button", { name: vi.controls.auto, hidden: true });
   try {
     fireEvent.click(within(moveDialog).getByRole("button", { name: /Chuyển vào miền Nam/ }));
-    fireEvent.click(within(moveDialog).getByRole("button", { name: "Đóng" }));
+    fireEvent.click(within(moveDialog).getAllByRole("button", { name: "Đóng" })[0]!);
     expect(auto.disabled).toBe(true);
   } finally {
     finishMove();
@@ -632,7 +631,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   const realmDialog = screen.getByRole("dialog", { name: "Chi tiêu và đầu tư" });
   fireEvent.click(within(realmDialog).getByRole("button", { name: /Thuê người dẫn đường/ }));
   await waitFor(() => expect(screen.getByRole("region", { name: "Tiền ở Hậu kiếp" }).textContent).toContain("7 Tiền âm phủ"));
-  fireEvent.click(within(realmDialog).getByRole("button", { name: "Đóng" }));
+  fireEvent.click(within(realmDialog).getAllByRole("button", { name: "Đóng" })[0]!);
   expect(screen.getByText("Hồn lực")).toBeTruthy();
   expect(screen.getByText("Cõi Âm · Năm thứ 1")).toBeTruthy();
 

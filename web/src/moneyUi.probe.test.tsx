@@ -138,7 +138,7 @@ function openSpend() {
 }
 
 function closeSpend(dialog: HTMLElement) {
-  const close = within(dialog).queryByRole("button", { name: /đóng|quay lại|hủy|thoát/iu });
+  const close = within(dialog).queryAllByRole("button", { name: /đóng|quay lại|hủy|thoát/iu })[0];
   if (close) fireEvent.click(close);
   else fireEvent.keyDown(dialog, { key: "Escape" });
   expect(screen.queryByRole("dialog")).toBeNull();

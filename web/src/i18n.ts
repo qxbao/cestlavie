@@ -43,10 +43,6 @@ export const vi = {
       text: "Bảng này ghi thu nhập, chi phí và các khoản nợ bằng tiền đang lưu hành ở nơi bạn sống.",
       dismiss: "Đã hiểu gợi ý về bảng Tiền",
     },
-    spend: {
-      text: "Ở đây bạn có thể xem giá rồi chọn mua, bán hoặc đầu tư. Đồng hồ tạm dừng khi bảng này mở.",
-      dismiss: "Đã hiểu gợi ý về Chi tiêu và đầu tư",
-    },
     judgment: {
       text: "Tôn giáo khi qua đời quyết định cách nhìn nhận những Hành vi trong Kiếp vừa qua.",
       dismiss: "Đã hiểu gợi ý về Phán xét",
@@ -239,6 +235,10 @@ export const vi = {
     realDollars: (amount: string) => `${amount} đô la theo giá hiện nay`,
     spend: "Chi tiêu và đầu tư",
     close: "Đóng",
+    savedTitle: (amount: string) => `Tiền để dành: ${amount}`,
+    spendIntro: "Số tiền tính theo tiền của nơi bạn sống. Mỗi khoản chi đều ảnh hưởng đến hạnh phúc, các mối quan hệ, sức khỏe và tương lai của bạn. Thời gian dừng lại trong lúc bạn chọn.",
+    worthIt: "Đáng làm lúc này",
+    waysOfLiving: "Cách sống",
     noOptions: "Hiện chưa có khoản nào để chi.",
     unaffordable: "Chưa đủ tiền",
     spendError: "Giao dịch chưa thực hiện được. Bạn thử lại sau.",

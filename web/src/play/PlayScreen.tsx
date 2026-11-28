@@ -241,6 +241,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
       {online && run.spendingOpen && (
         <SpendDialog
           unit={wallet?.name || money?.currencyUnit || money?.currencySymbol || ""}
+          saved={inAfterlife ? Number(wallet?.balance ?? 0n) : money?.savings?.nominal ?? 0}
           options={(inAfterlife ? afterlifeOptions : investments?.options) ?? []}
           outcome={run.spendOutcome}
           busy={run.busy}
