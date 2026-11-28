@@ -1,0 +1,261 @@
+# UI design system (phase 9c)
+
+The web client's look and layout, settled with the user on 2026-11-28 (grill rounds on the redesign; ADR 0010). Read `docs/reference/1in8b-teardown.md` for the genre patterns this builds on. Player-facing words follow AGENTS.md "Player-facing Vietnamese text"; display names come from `web/src/i18n.ts`.
+
+## 1. Brief
+
+- **Subject:** a Vietnamese-first life-and-afterlife simulation. A Soul is born somewhere real between 1850 and 2075, lives year by year, dies, is judged, waits in the Afterlife, and is born again.
+- **Audience:** Vietnamese players aged 18+, mostly on phones and in short sessions.
+- **Job of the UI:** make one Life readable at a glance and every choice meaningful, and make birth, death and crossing into the Afterlife feel like moments, not page swaps.
+- **The game must look like a game, not a document.** That means pixel scenes, a HUD, a big Start button, and plenty of motion that answers what happens. The user asked for animation not to be spared, with reduced motion as the off switch.
+
+## 2. Identity: Sổ Sinh Tử
+
+In folk belief, Nam Tào keeps the book of births and Bắc Đẩu the book of deaths. The UI is that ledger.
+- **A Life** is a page being written in ink. The skin is giấy điệp paper (pearl sheen) in Đông Hồ woodblock colours, with seal marks in son red.
+- **Birth** is Nam Tào opening a new page and stamping the seal.
+- **Death** is Bắc Đẩu closing the page with his seal.
+- **The Afterlife** is the same book turned to its dark side, in sơn mài lacquer with gold leaf. The light is tinted by the Realm, as in ADR 0009.
+- **Crossing from Life to Afterlife:** the paper page burns at the edges like vàng mã and leaves lacquer behind.
+
+Things not to use (ADR 0010):
+- civil-registry chrome such as serial numbers, MRZ lines or "No.";
+- 1in8b's pink and teal;
+- a warm cream with a terracotta accent;
+- small caps labels everywhere.
+
+## 3. Tokens
+
+All colours live in `web/src/styles.css` as `@theme` tokens. Tailwind classes use the token names (`bg-paper`, `text-ink`, `text-son`…).
+
+### Life skin: giấy điệp (light)
+
+| Token | Hex | Use |
+|---|---|---|
+| `paper` | `#E9E4DA` | page background (with a faint fibre texture and a pearl sheen gradient toward `#F4F0E8`) |
+| `paper-2` | `#DDD5C6` | panels, pressed board |
+| `rule` | `#BFB29C` | ledger ruling, borders |
+| `ink` | `#1D1B18` | text (than lá tre black) |
+| `ink-2` | `#5A5248` | secondary text |
+| `son` | `#AE2B1F` | primary action, seals, hardship lines |
+| `hoe` | `#C99316` | hoa hòe yellow: Happiness, highlights, auto countdown |
+| `cham` | `#27486F` | indigo: Knowledge, links, statistics |
+| `la` | `#4C7638` | leaf green: Health, gains |
+
+### Afterlife skin: sơn mài (dark), and the dark theme of a Life
+
+| Token | Hex | Use |
+|---|---|---|
+| `lacquer` | `#130E0B` | page background (deep black-brown with a subtle lacquer gloss gradient) |
+| `lacquer-2` | `#20170F` | panels |
+| `lacquer-rule` | `#3A2C1F` | borders |
+| `eggshell` | `#ECE3CF` | text (cracked eggshell inlay) |
+| `eggshell-2` | `#A99A82` | secondary text |
+| `gold` | `#C9A24C` | gold leaf: headings, primary action in the Afterlife |
+| `son-dark` | `#C0412F` | lacquer red |
+
+Realm light tints the scene frame, the page glow and the primary button:
+- Underworld: `#5E80A8`
+- Hell: `#B9472F`
+- Heavenly Court and Heaven: `#E3B94F`
+- Other Realms: gold
+
+Light/dark: a Life follows the theme toggle (paper skin in light, lacquer skin with Đông Hồ accents in dark). The Afterlife always uses the lacquer skin.
+
+### Stat colours
+
+| Stat | Colour |
+|---|---|
+| Sức khỏe | `la` |
+| Hạnh phúc | `hoe` |
+| Tri thức | `cham` |
+| Quan hệ | `son` |
+| Tài sản | shown as money, never as a bar |
+| Quyền lực | `gold` |
+| Thanh danh | `cham`; the bar is centred because the range is −100 to 100 |
+| Hiềm nghi | `son` hatched |
+| Mạng lưới ngầm | `ink-2` |
+| Sùng đạo | `hoe` light |
+
+## 4. Type
+
+All three families are free on Google Fonts (OFL) with full Vietnamese support. They are self-hosted with `@fontsource` packages for the PWA.
+
+| Role | Family | Use |
+|---|---|---|
+| Display and narrative | **Alegreya** 400/500/700, italic | names, screen titles, decision titles, the narrator's line, epitaphs |
+| UI and body | **Be Vietnam Pro** 400/500/600 | everything else: labels, feed lines, buttons, panels |
+| Game counters | **VT323** | the Age number, year, speed buttons, money figures, stat values, the pixel HUD; never for sentences |
+
+- Scale, a major third on 16 px: 12 · 14 · 16 · 20 · 25 · 31 · 39 · 49. The Age counter is 56 px on mobile and 88 px on desktop in VT323.
+- Body text is 16 px on mobile and 15 px in dense desktop panels. Line-height is 1.5 for sans and 1.55 for the Alegreya narrative.
+- Feed and narrative lines are at most about 70 characters wide.
+- Labels are sentence case. Do not add uppercase eyebrows above every heading.
+
+## 5. Layout
+
+### Hard rules
+1. **One page scroll.** No nested scroll boxes, no `h-dvh` shell, and no `overflow-y-auto` on the feed or the panels. The only exceptions are a modal, a bottom sheet and the Spend dialog's body.
+2. **Tight gutters.** Use 12 px side padding on mobile and 16–24 px on desktop, with a max content width of 1440 px. The game is dense; use the width.
+3. **Mobile first.** Design at 375 px, then widen.
+
+### Mobile (< 1024 px)
+
+```
+┌─────────────────────────────┐
+│ HUD (sticky)                │ Age 34 (VT323 big) · 1987 · Huế, nông thôn
+│ ▶︎ 1× 2× 4× 8× 16×  ⏭  Auto  │ progress: birth → life expectancy
+├─────────────────────────────┤
+│ Scene (full width, 16:9)    │ pixel diorama, narrator caption below
+├─────────────────────────────┤
+│ [tab content, page flow]    │ Sổ đời = feed (default)
+│                             │ Bản thân = identity, 4 core stats, extra stats,
+│                             │   Pursuit, Occupation + Focus chips, Skills
+│                             │ Gia đình = Figures roster, household
+│                             │ Thế giới = life map, survival curve, facts
+│                             │ Tiền = Money, Business, Spend & invest
+├─────────────────────────────┤
+│ Tab bar (sticky bottom)     │ Sổ đời · Bản thân · Gia đình · Thế giới · Tiền
+└─────────────────────────────┘
+Decision: bottom sheet over the lower half, scene visible above.
+```
+
+In the Afterlife the tabs become Sổ đời · Linh hồn (Realm stats, Role, Imprints) · Nhiệm vụ (quests) · Dương gian (the living, blessings) · Tiền.
+
+### Desktop (≥ 1024 px)
+
+```
+┌──────────────────────────────────────────────────────────────────────┐
+│ HUD: Age 34 · 1987 · name · place      ▶︎ speeds ⏭ Auto  Tiền  ☾  ⋯  │
+│ ───────────── progress to life expectancy ───────────────            │
+├──────────────┬────────────────────────────────────┬──────────────────┤
+│ Bản thân     │ Scene + caption                    │ Gia đình         │
+│ portrait,    │ This year's focus chips            │ Figures, household│
+│ name, seal   │ Decision card (overlays here)      │ Thế giới         │
+│ 4 core stats │ Sổ đời feed (newest first)         │ life map,        │
+│ extra stats  │                                    │ survival curve,  │
+│ Pursuit      │                                    │ facts            │
+│ Occupation   │                                    │                  │
+│ Money        │                                    │                  │
+└──────────────┴────────────────────────────────────┴──────────────────┘
+columns ≈ 320 / fluid / 340 px; the whole page scrolls
+```
+
+## 6. Components
+
+- **HUD:**
+  - The Age number in VT323, plus a line with the year, Can Chi year (e.g. "Ất Mùi"), place and Kalpa when above 1.
+  - Controls: play/pause, the speed segment, next decision, Auto and Spend.
+  - A thin progress bar in `son` from birth to the life expectancy at birth.
+  - In the Afterlife: the Realm name and Realm year, in gold.
+- **Identity card ("trang sổ Nam Tào"):**
+  - Pixel portrait, name in Alegreya, sex, Temperament, Gifts and birth place/year.
+  - A round son-red seal printed with the Can Chi birth year.
+  - The household line: who the player lives with.
+- **Stats:**
+  - The 4 core stats are always shown: Sức khỏe, Hạnh phúc, Tri thức, Quan hệ.
+  - The others appear only while non-zero or when the current Pursuit uses them.
+  - Values are in VT323. A change animates as the bar slides, plus a +n/−n flash in the stat colour.
+  - Fix: Thanh danh at 0 must read as the centre of a centred bar, not as half full.
+- **Feed (Sổ đời):**
+  - Newest first, on ruled paper. The year and age sit in a narrow red margin column.
+  - Line kinds are styled apart:
+    - milestone: bold;
+    - hardship: `son`;
+    - good fortune: `la`;
+    - statistic or history note: an indented `cham` line with its source;
+    - decision taken: a small "▸ title · choice" line;
+    - money conversion: `hoe`.
+  - New lines ink in: the text fades from a blur of ink to sharp, about 300 ms.
+- **Decision card:**
+  - A kicker that says what kind of card it is (crossing, quest or ordinary), the age and year, the title in Alegreya, and the text.
+  - An optional fact box (`cham`, with its source) for cards with a `brief`.
+  - Numbered options. Each option shows its **effect hint** (e.g. "Thu nhập↑ Quan hệ↓", from the engine) and its risk chip.
+  - Auto mode: a `hoe` countdown bar with "Tự động chọn…", and a tap stops it.
+  - Mobile is a bottom sheet; desktop overlays the centre column. The clock stops.
+  - Judgment, Rebirth Gate, potion and Imprint scenes use the same card in the lacquer skin.
+- **Focus chips ("Năm nay dồn sức cho"):** one chip per Focus, each with a one-line hint of what it raises or lowers. They replace the `<select>` in the Occupation panel.
+- **Panels:** paper-2 or lacquer-2 blocks with a 1 px `rule` border and a small radius. Headings in Be Vietnam Pro 600.
+- **Buttons:** one primary per screen, `son` on paper or `gold` on lacquer, with a pressed pixel shadow (2 px offset, no blur). Secondary buttons are outlined. Speed buttons are a VT323 segmented control.
+- **Pixel frame:** the scene and the landing menu blocks use a 2 px stepped pixel border, not a rounded border.
+
+## 7. Screens
+
+### Landing (replaces the Soul list and the separate welcome gate)
+1. **Hero: a full-viewport pixel diorama** that plays one Cycle in about 20 seconds and loops. It runs village by day → dusk → night → the Nại Hà bridge in Underworld light → dawn with a newborn. The title "C'est la vie" sits over it in Alegreya, with one line of premise and a big **Đầu thai** Start button.
+2. **Tiếp tục:** a card for each running Soul, showing the portrait, current name, age, place and Kalpa, with a Continue button. It replaces "Linh hồn 3".
+3. **Tùy chọn** (collapsed; the defaults let the player start at once):
+   - era: past, present, future or random;
+   - Territory: drawn by births or chosen;
+   - length of a Life: about 15, 25 or 40 minutes, mapped to the client clock;
+   - first name.
+
+   `StartLifeRequest` already takes `birth_year` and `territory`.
+4. **Luân hồi:** three framed panels (Kiếp → Phán xét → Hậu kiếp) that explain the loop.
+5. **Kệ Kiếp:** the Chronicle shelf, with the portraits of past Lives standing in a row.
+6. **The 18+ content note** inline near the Start button, with the full text behind a disclosure. There is no separate gate screen.
+7. **Account controls** in a small top-right menu. An account error is shown once, with a retry, and never left as a permanent red line.
+
+### Birth
+1. **Lot drawing:** the Territory names cycle like a lottery drum in Alegreya, then stop on the result with the year and its odds.
+2. **Nam Tào's page:** the page unrolls and the seal stamps (scale 1.4 → 1 with a slight rotation and an ink spread).
+3. **Birth facts:**
+   - Territory, Polity, place (rural or urban), family Standing, parents' work, siblings, Faith, life expectancy and under-5 mortality;
+   - the comparison with the player's real country, once English or a country setting exists (after MVP).
+4. **"Bắt đầu Kiếp này"** turns the page into the play screen.
+
+### Play: Life and Afterlife
+As laid out in §5. Year ticks animate:
+- the Age counter rolls;
+- the scene cross-fades;
+- feed lines ink in;
+- stat bars slide.
+
+### Death (before Judgment)
+1. **Last moments:** 5–8 highlight scenes (picked client-side from milestone and hardship lines), each with its age and line. Tap to advance; Skip is always shown.
+2. **Funeral** following the Faith.
+3. **Epitaph:** the name, the years, born in and laid to rest in, the days lived, and the death line.
+4. **Life record:**
+   - a facts grid;
+   - Legacy on 6 axes;
+   - the life map and survival curve;
+   - income-rank and wealth curves when the data exists;
+   - moments to remember;
+   - Share.
+5. **Bắc Đẩu's seal** closes the book, then the vàng-mã burn transition into the Judgment scene.
+
+A death in the first year shortens this to the epitaph and the transition.
+
+### Chronicle
+A shelf of Souls. Each opens to its Lives as ledger pages with portraits, Realms passed and Legacy.
+
+## 8. Motion catalogue
+
+All motion is off under `prefers-reduced-motion`, which falls back to instant swaps or fades of 150 ms or less.
+
+| Moment | Motion |
+|---|---|
+| Landing hero | looping Cycle diorama (pixel steps, not smooth tweening), parallax layers, drifting incense smoke |
+| Start / Đầu thai | page-turn into the lot drawing |
+| Lot drawing | drum spin with deceleration |
+| Seal | stamp with ink spread |
+| Year tick | Age counter rolls; scene cross-fades; feed line inks in; stat delta flash |
+| Decision | sheet or card rises; options stagger in by 40 ms; auto countdown bar |
+| Choice made | chosen option presses (pixel shadow collapses); the sheet drops |
+| Death | scene desaturates; last moments cross-fade; candle flicker; seal closes |
+| Life → Afterlife | paper edges burn into lacquer (CSS mask with a noise texture), embers rise |
+| Realm change | lacquer glow shifts to the new Realm tint |
+| Rebirth | lacquer cracks into light and the paper page returns |
+
+Use CSS keyframes and the Web Animations API. A small helper may be added, and Motion (`motion` on npm) is allowed (already listed in `game-design.md`). Keep canvas scene rendering in `web/src/scene/`; animation wraps it.
+
+## 9. Engine additions in this phase
+
+- **Effect hint per choice:** a short summary of which stats and money tend to go up or down. It is derived from the choice's outcome table weighted by probability, is sent on `Choice`, and covers decision cards and spend options.
+- **Income rank:** the player's income percentile within the Territory of Residence, shown in the money panel.
+
+Everything else in the teardown's gap list waits until after MVP:
+- the four people born in the same second;
+- memorials and other social features;
+- keepsakes;
+- music.

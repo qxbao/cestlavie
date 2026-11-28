@@ -11,7 +11,7 @@ Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not ho
 Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-28, after phase 9b.
 
 **In flight**
-- Nothing.
+- Phase 9c UI redesign (ADR 0010, `docs/ui-design.md`): run directly with parallel subagents, not through Bint, at the user's request. It covers the landing, birth, play screen (Life and Afterlife), death sequence and Chronicle, plus the effect-hint and income-rank engine additions.
 
 **Recently landed**
 - Phase 9b-3 art pass (`01M8FBGK5BKPH9TW78CBH1JDP8`): refined the pixel art across all five settings in both eras, three Realm families, Figures, costumes, work outfits, props, overlays, Soul Roles and rank markers. Tuned the colours for rain, snow and fog. Browser captures at desktop and 375 px cover all settings and Realm families and show Life and Soul portrait examples. The median time to compose 10,000 crowded frames was 1.03× the baseline.
@@ -48,7 +48,8 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Pending Bint knowledge candidates.
 
 **Next, in order**
-1. Phase 10 Launch per the table below.
+1. Phase 9c UI redesign.
+2. Phase 10 Launch per the table below.
 
 **Known gaps**
 - Rebirth into one's own lineage still reuses only its place and year. The new Life draws a fresh family.
@@ -87,10 +88,11 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install; life map, birth-cohort survival curve, Territory–year facts panel, history-notes toggle (off by default); controls: to next decision, auto mode, light/dark theme | 4 | ✅ |
 | 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies, pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ✅ |
 | 9b | Pixel-art scenes | Pixel-art diorama on canvas replacing the shadow-puppet SVG stage (ADR 0009); Life and Soul portraits in the identity block; work outfits by Occupation; art pass | 4 | ✅ |
+| 9c | UI redesign | Sổ Sinh Tử design system (ADR 0010, `docs/ui-design.md`): game-like landing, birth sequence, one-scroll play screen with HUD, mobile tab bar and desktop three columns, decision sheet with effect hints, death sequence, Chronicle; engine effect hints and income rank | 5 | ⏳ |
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
-| | **Total** | | **135** | |
+| | **Total** | | **140** | |
 
-Completed phase weight: 132 / 135 ≈ 98%.
+Completed phase weight: 132 / 140 ≈ 94%.
 
 ### Order and dependencies
 
@@ -99,7 +101,7 @@ Completed phase weight: 132 / 135 ≈ 98%.
 - 5b can run in parallel with 4b (world data only).
 - 6 can start after 3b for Life content; Afterlife content waves start after 4b.
 - 3d runs after phase 6 (its `wealth:` → `money:` migration touches every content file) and before 9; design in `docs/game-design.md` (Money, Occupations and spending; Identity, daily life and the gaps against the genre). 3e runs after 3d; 3f after 3d-4 (it needs Habits).
-- 8 can start any time after 4a; 9 and 10 come last.
+- 8 can start any time after 4a; 9, 9c and 10 come last, in that order.
 
 ## After MVP
 

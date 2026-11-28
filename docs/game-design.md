@@ -10,7 +10,7 @@ A life simulation inspired by the "live a random life drawn from real statistics
 2. **Afterlife and the Cycle.** Life → Afterlife → Life…, each phase affecting the others, looping endlessly until the player chooses to end it.
 3. **Controlled surrealism.** The earthly world follows history with rare Anomalies; the Afterlife is fully surreal.
 
-Do not copy the name, text or UI of 1in8b.
+The game builds openly on 1in8b and must beat its UI (ADR 0010): its patterns, layout and features may be reused; its text, names, art, logo, palette and civil-registry voice may not. The UI design system is `docs/ui-design.md`.
 
 ## Platform & architecture
 
@@ -26,7 +26,7 @@ Do not copy the name, text or UI of 1in8b.
 
 ## Scenes and graphics
 
-- Every year and every card is shown as a **pixel-art diorama** (ADR 0009): the setting of the Territory and era, with the Figures of the roster at their age in front of it. The look is this game's own (palette, composition, sprites); nothing may be modelled on 1in8b.
+- Every year and every card is shown as a **pixel-art diorama** (ADR 0009): the setting of the Territory and era, with the Figures of the roster at their age in front of it. The palette, composition and sprites are this game's own and are never drawn from 1in8b art (ADR 0010).
 - Figures' costume and silhouette follow the Territory and era (áo dài/khăn đóng, Qing robes, sari/dhoti, Western dress, period uniforms).
 - Depth is shown by shadow: near Figures are drawn in colour, far Figures are dark, colourless silhouettes (never blurred).
 - In the Afterlife the light colour follows the Realm (Underworld cold blue, Hell red, Heavenly Court gold) and the backdrop changes. Decision cards appear as the narrator's line at the lower edge of the scene; all motion is off under reduced motion.
