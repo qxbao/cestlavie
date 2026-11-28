@@ -1,0 +1,1220 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Wave 3 Afterlife events of Islam (Barzakh, Jannah, Jahannam). Restrained, sensitive, draft: only a human approves.
+
+# --- Barzakh ---
+
+- id: al_islam_w3_bar_unfinished_ledger
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Trang sổ còn bỏ trống"
+  text: "Trong giấc chờ, bạn nhớ ra một khoản nợ nhỏ chưa trả cho người hàng xóm cũ. Món nợ chẳng đáng là bao, nhưng bạn vẫn thấy nó nằm đó."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: ask_family
+      label: "Gửi lời nhắn nhờ người nhà trả giúp"
+      outcomes:
+        - weight: 1
+          text: "Lời nhắn đi rất xa. Một hôm bạn thấy nhẹ người, và biết món nợ ấy đã được trả."
+          effects: { burden: -2, iman: 1 }
+    - id: sit_with_it
+      label: "Ngồi yên với nỗi áy náy"
+      outcomes:
+        - weight: 1
+          text: "Bạn không vội tìm cách thoát khỏi nó. Áy náy nằm cạnh bạn như một người bạn nghiêm khắc."
+          effects: { burden: 1, spirit: 1 }
+
+- id: al_islam_w3_bar_neighbour_prayer
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Lời cầu của người láng giềng"
+  text: "Một giọng đọc kinh vọng tới, nhưng không phải giọng người nhà. Là người láng giềng bạn từng ít khi chào hỏi."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: thank
+      label: "Gửi lời cảm ơn đi theo tiếng đọc"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghĩ lại những lần mình đi ngang mà không ngẩng đầu. Lời cầu ấy làm bạn thấy mình nợ họ nhiều hơn mình tưởng."
+          effects: { iman: 2, burden: -1 }
+    - id: wonder
+      label: "Tự hỏi vì sao họ nhớ tới bạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn không tìm ra câu trả lời. Chỉ biết rằng một việc nhỏ bạn từng làm đã ở lại trong lòng họ."
+          effects: { spirit: 1 }
+
+- id: al_islam_w3_bar_pilgrim_dream
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Giấc mơ về chuyến đi xa"
+  text: "Bạn mơ thấy mình đang đi trong một đoàn người mặc áo trắng, chân trần, cùng hướng về một nơi. Chẳng ai hỏi bạn là ai."
+  realms: [barzakh]
+  weight: 2
+  choices:
+    - id: walk
+      label: "Bước tiếp cùng đoàn người"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi cho tới khi tỉnh. Dư vị của giấc mơ ở lại, êm như tiếng bước chân đều."
+          effects: { iman: 2 }
+    - id: stay_back
+      label: "Đứng lại ven đường nhìn họ đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn bóng họ khuất dần và nhận ra mình vẫn còn đang chờ một điều gì đó."
+          effects: { burden: 1, spirit: 1 }
+
+- id: al_islam_w3_bar_wall_of_mist
+  status: draft
+  sensitive: true
+  scene: [fog]
+  title: "Bức tường sương"
+  text: "Phía trước bạn là một bức tường sương dày. Không có cửa, cũng không có tiếng gọi, chỉ có sự im lặng đều đặn."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: wait
+      label: "Chờ bên bức tường"
+      outcomes:
+        - weight: 1
+          text: "Bạn chờ lâu hơn bạn tưởng. Sự chờ đợi dạy bạn kiên nhẫn mà chẳng cần một lời giảng."
+          effects: { iman: 1, spirit: 1 }
+    - id: push
+      label: "Đưa tay đẩy thử"
+      outcomes:
+        - weight: 1
+          text: "Sương lùi lại một sải tay rồi khép về chỗ cũ. Bạn hiểu có những lối không do mình mở."
+          effects: { iman: 1, spirit: -1 }
+
+- id: al_islam_w3_bar_mothers_voice
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Giọng đọc của người lớn tuổi"
+  text: "Từ dương gian vọng lên một giọng đọc kinh run run của một người lớn tuổi. Bạn nghe ra nhịp ngập ngừng quen thuộc."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: listen_all
+      label: "Nghe hết từng câu, không bỏ sót"
+      outcomes:
+        - weight: 1
+          text: "Giọng ấy dừng lại vài lần để lấy hơi, rồi tiếp tục. Khi tiếng đọc tắt, bạn thấy lòng mình lắng xuống."
+          effects: { burden: -2, iman: 1 }
+    - id: weep
+      label: "Để nước mắt rơi"
+      outcomes:
+        - weight: 1
+          text: "Bạn khóc không thành tiếng. Nước mắt ấy không làm bạn yếu đi, chỉ làm bạn nhớ mình từng được yêu."
+          effects: { burden: -1, spirit: -1 }
+
+- id: al_islam_w3_bar_borrowed_words
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Câu trả lời mượn"
+  text: "Bạn nhớ một câu nói đẹp bạn từng học thuộc để người khác nghe. Giờ đây bạn thấy câu ấy chưa chắc đã là của lòng mình."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: own_words
+      label: "Thử nói bằng lời của chính mình"
+      outcomes:
+        - weight: 1
+          text: "Lời của bạn vụng hơn, nhưng thật. Bạn thấy nhẹ như vừa cởi một tấm áo không vừa."
+          effects: { iman: 2, burden: -1 }
+    - id: keep_words
+      label: "Giữ câu cũ cho chắc chắn"
+      outcomes:
+        - weight: 1
+          text: "Câu cũ vẫn đẹp, vẫn trôi chảy. Nhưng nó không chạm được vào chỗ bạn muốn nó chạm."
+          effects: { spirit: 1 }
+
+- id: al_islam_w3_bar_charity_remembered
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Phần của người đói"
+  text: "Bạn nhớ một bữa ăn bạn chia đôi cho người lạ ghé qua cửa. Bữa ấy chẳng ai ghi lại, vậy mà nó trở về rõ từng chi tiết."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: hold
+      label: "Giữ ký ức ấy làm chỗ dựa"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy mình có một chỗ để tựa lưng khi những câu hỏi khó kéo đến."
+          effects: { iman: 2 }
+    - id: more
+      label: "Cố nhớ thêm những lần khác"
+      outcomes:
+        - weight: 1
+          text: "Nhớ tới lần thứ ba, bạn nhớ ra cả những lần mình quay mặt đi. Ký ức tốt và xấu đến cùng nhau."
+          effects: { iman: 1, burden: 1 }
+
+- id: al_islam_w3_bar_other_traveller
+  status: draft
+  sensitive: true
+  scene: [fog]
+  title: "Người bạn đồng hành trong chờ đợi"
+  text: "Một linh hồn lạ ngồi xuống cạnh bạn, ánh mắt đầy lo lắng. Họ nói họ không nhớ nổi mình đã sống ra sao."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: comfort
+      label: "Kể cho họ nghe điều bạn nhớ"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể chậm rãi, chọn những chuyện bình thường. Họ gật đầu, và dần dần nhớ ra một đoạn đời của mình."
+          effects: { iman: 1, burden: -1 }
+    - id: silent
+      label: "Ngồi cùng họ trong im lặng"
+      outcomes:
+        - weight: 1
+          text: "Không ai nói gì. Nhưng khi bạn đứng dậy, họ đã bớt run."
+          effects: { spirit: 1, iman: 1 }
+
+- id: al_islam_w3_bar_first_night
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Đêm đầu tiên"
+  text: "Bạn chợt nhớ lại đêm đầu tiên đến vùng chờ: chỉ có bóng tối, tiếng thì thầm và nỗi sợ chưa có tên."
+  realms: [barzakh]
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Giờ đây nỗi sợ ấy chỉ còn như một chiếc bóng nhỏ. Bạn thấy mình đã đi được một quãng không ngắn."
+      effects: { spirit: 1 }
+
+- id: al_islam_w3_bar_scent_of_rain
+  status: draft
+  sensitive: true
+  scene: [day, rain]
+  title: "Mùi đất sau mưa"
+  text: "Một làn gió mang theo mùi đất sau cơn mưa đầu mùa. Bạn nhớ cánh đồng quê, nhớ cả tiếng người nhà gọi vào ăn cơm."
+  realms: [barzakh]
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn hít sâu cho tới khi mùi ấy tan. Một nỗi nhớ êm, không đau."
+      effects: { spirit: 1, burden: -1 }
+
+- id: al_islam_w3_bar_apology_unsent
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Lời xin lỗi chưa gửi"
+  text: "Bạn có một lời xin lỗi dành cho người đã mất trước bạn. Giờ bạn không biết họ ở nơi nào trong vùng chờ này."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: call_out
+      label: "Nói lời ấy thành tiếng giữa sương"
+      outcomes:
+        - weight: 1
+          text: "Sương không đáp lại. Nhưng bạn nói xong, và có những điều chỉ cần được nói xong."
+          effects: { burden: -2 }
+    - id: search
+      label: "Đi tìm họ giữa những bóng người"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi rất lâu mà không gặp. Cuối cùng bạn dừng lại, tha thứ cho chính mình một phần."
+          effects: { burden: -1, spirit: -1 }
+
+- id: al_islam_w3_bar_old_teacher
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Người thầy dạy đọc"
+  text: "Bạn nhớ người thầy từng kiên nhẫn dạy bạn đọc những dòng đầu tiên. Ông ấy có còn nhớ bạn không, bạn tự hỏi."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: recite
+      label: "Đọc lại những dòng thầy dạy"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc sai một chữ, rồi tự sửa. Như thể có ai đó đang gật đầu nghe."
+          effects: { iman: 2 }
+    - id: thank_teacher
+      label: "Thầm cảm ơn rồi thôi"
+      outcomes:
+        - weight: 1
+          text: "Lời cảm ơn không cần tới nơi mới có ý nghĩa. Bạn thấy lòng ấm lên."
+          effects: { iman: 1, burden: -1 }
+
+- id: al_islam_w3_bar_heavy_sleep
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Giấc ngủ nặng"
+  text: "Cơn buồn ngủ ập tới nặng nề, như thể cả vùng chờ đang ru bạn. Bạn biết nếu ngủ thiếp đi, mình có thể quên nhiều thứ."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: resist
+      label: "Gắng thức, nhẩm lại những điều đáng nhớ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhẩm tên từng người thân, từng việc tốt. Đêm kéo dài, nhưng bạn còn nguyên."
+          effects: { iman: 1, spirit: -1 }
+    - id: yield
+      label: "Để giấc ngủ cuốn đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngủ rất sâu. Khi tỉnh, vài ký ức đã nhạt, nhưng gánh nặng cũng nhẹ đi."
+          effects: { burden: -1, iman: -1 }
+
+- id: al_islam_w3_bar_friday_echo
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Tiếng vọng ngày thứ Sáu"
+  text: "Tới ngày thứ Sáu, bạn nghe thấy tiếng người sống tụ họp để cầu nguyện, xa như tiếng sóng. Bạn đứng dậy theo thói quen cũ."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: join
+      label: "Đứng cùng hàng, thầm cầu nguyện"
+      outcomes:
+        - weight: 1
+          text: "Bạn không thấy ai bên cạnh, nhưng hàng người vẫn ở đó. Tiếng cầu nguyện của bạn hòa vào họ."
+          effects: { iman: 2, burden: -1 }
+    - id: listen
+      label: "Đứng lặng lắng nghe từ xa"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe cho tới khi tiếng cuối cùng tắt. Một nỗi bình yên nhẹ ở lại."
+          effects: { iman: 1, spirit: 1 }
+
+- id: al_islam_w3_bar_burned_bridge
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Chiếc cầu đã cháy"
+  text: "Bạn nhớ một người bạn mà mình đã cắt đứt vì lòng tự ái. Nhiều năm sau, hai người chẳng ai chịu nói trước."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: forgive
+      label: "Tha thứ trong lòng, dù họ không hay"
+      outcomes:
+        - weight: 1
+          text: "Bạn thả lòng tự ái xuống như thả một hòn đá khỏi tay. Bạn nhẹ đi trông thấy."
+          effects: { burden: -2, iman: 1 }
+    - id: justify
+      label: "Tự nhủ mình không có lỗi"
+      outcomes:
+        - weight: 1
+          text: "Lý lẽ của bạn nghe vẫn chắc chắn. Nhưng nó không còn làm bạn yên như trước."
+          effects: { burden: 1, spirit: 1 }
+
+- id: al_islam_w3_bar_lantern_children
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Đèn của lũ trẻ"
+  text: "Từ phía dương gian có tiếng trẻ con cười, tay cầm đèn lồng chạy dọc ngõ. Bạn nhớ mình cũng từng như thế."
+  realms: [barzakh]
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn mỉm cười theo tiếng cười ấy. Giữa vùng chờ im lặng, đó là một món quà."
+      effects: { spirit: 2 }
+
+- id: al_islam_w3_bar_question_again
+  status: draft
+  sensitive: true
+  scene: [fog]
+  title: "Câu hỏi quay lại"
+  text: "Một câu hỏi bạn đã trả lời lâu rồi lại trở về, như thể có điều gì chưa trọn. Lần này bạn thấy đáp án có khác."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: revise
+      label: "Trả lời lại, thành thật hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn thừa nhận một điều trước đây mình né tránh. Câu trả lời mới khó nói hơn, nhưng vững hơn."
+          effects: { iman: 2, burden: -1 }
+    - id: same
+      label: "Nhắc lại câu cũ"
+      outcomes:
+        - weight: 1
+          text: "Câu hỏi lùi đi, không ép bạn. Nhưng bạn thấy rõ mình đã bỏ lỡ điều gì."
+          effects: { burden: 1 }
+
+- id: al_islam_w3_bar_shared_water
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Ngụm nước chia đôi"
+  text: "Bạn nhớ cơn khát giữa đường dài và ngụm nước một người lạ chìa cho. Ký ức ấy ngọt đến lạ."
+  realms: [barzakh]
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn biết ơn người ấy lần nữa, dẫu chẳng nhớ nổi mặt. Biết ơn thì không cần mặt."
+      effects: { iman: 1, burden: -1 }
+
+- id: al_islam_w3_bar_whispers_of_doubt
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Tiếng thì thầm hoài nghi"
+  text: "Một tiếng thì thầm nhỏ rỉ vào đầu bạn rằng tất cả những điều bạn tin chỉ là sự an ủi. Giọng ấy nghe rất giống giọng của chính bạn."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: answer_doubt
+      label: "Nhớ lại những điều bạn đã thấy tận mắt"
+      outcomes:
+        - weight: 1
+          text: "Bạn đếm từng điều: cuộc gặp, nỗi sợ, tiếng đọc kinh. Giọng thì thầm yếu dần."
+          effects: { iman: 2, spirit: -1 }
+    - id: let_doubt
+      label: "Để hoài nghi nói hết"
+      outcomes:
+        - weight: 1
+          text: "Nó nói rất lâu rồi tự cạn. Bạn còn lại nguyên với những điều không ai chứng minh được."
+          effects: { iman: 1, burden: 1 }
+
+- id: al_islam_w3_bar_scattered_prayer_beads
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Chuỗi hạt rơi vãi"
+  text: "Bạn thấy trong tay mình một chuỗi hạt đứt dây, hạt lăn khắp nơi. Từng hạt là một lần bạn từng nhắc tên điều thiêng liêng."
+  realms: [barzakh]
+  weight: 3
+  choices:
+    - id: gather
+      label: "Nhặt từng hạt, xâu lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhặt chậm rãi, vừa nhặt vừa nhẩm. Khi xâu xong, chuỗi hạt ngắn hơn trước nhưng sáng hơn."
+          effects: { iman: 2 }
+    - id: leave
+      label: "Để chúng nằm đó"
+      outcomes:
+        - weight: 1
+          text: "Những hạt lăn xa dần rồi biến mất. Bạn nhìn tay mình trống trải, và không hối tiếc lắm."
+          effects: { burden: -1, iman: -1 }
+
+# --- Jannah ---
+
+- id: al_islam_w3_jan_river_of_milk
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Dòng sông trắng đục"
+  text: "Bạn đi dọc một dòng sông chảy chậm, nước trắng và mát. Người ta nói mỗi dòng ở đây có một vị riêng, và bạn chưa thử vị nào."
+  realms: [jannah]
+  weight: 3
+  choices:
+    - id: drink
+      label: "Cúi xuống uống một ngụm"
+      outcomes:
+        - weight: 1
+          text: "Vị ngọt dịu như sữa của những buổi sáng thơ ấu. Bạn thấy mình nhẹ hẳn."
+          effects: { spirit: 1, burden: -1 }
+    - id: watch
+      label: "Ngồi nhìn dòng nước trôi"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngắm cho tới khi nghĩ ngợi tan hết. Dòng sông không cần bạn làm gì cả."
+          effects: { iman: 1 }
+
+- id: al_islam_w3_jan_shade_of_tree
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Cây có bóng ngàn năm"
+  text: "Một cây cổ thụ tỏa bóng rộng, người ta kể có thể đi dưới bóng nó cả trăm năm mà chưa hết. Dưới gốc có chỗ trống đủ cho bạn ngồi."
+  realms: [jannah]
+  weight: 3
+  choices:
+    - id: sit
+      label: "Ngồi nghỉ dưới bóng cây"
+      outcomes:
+        - weight: 1
+          text: "Bạn tựa lưng vào thân cây. Lần đầu sau rất lâu, bạn không nghĩ tới việc phải đi đâu."
+          effects: { spirit: 2 }
+    - id: walk_on
+      label: "Đi dọc bóng cây xem nó dài đến đâu"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi mãi mà bóng vẫn còn. Sự bao la ấy làm bạn thấy mình nhỏ mà không cô đơn."
+          effects: { iman: 1, spirit: 1 }
+
+- id: al_islam_w3_jan_reunion_parents
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Gặp lại người đã nuôi nấng"
+  text: "Bên một luống hoa, bạn nhận ra bóng dáng của người đã từng nuôi nấng bạn. Họ đứng đó như thể đã chờ từ trước."
+  realms: [jannah]
+  weight: 3
+  choices:
+    - id: embrace
+      label: "Chạy tới ôm lấy họ"
+      outcomes:
+        - weight: 1
+          text: "Cả hai đứng im rất lâu. Chẳng ai nhắc tới những năm xa cách."
+          effects: { spirit: 2, burden: -1 }
+    - id: bow
+      label: "Cúi đầu cảm ơn trước tiên"
+      outcomes:
+        - weight: 1
+          text: "Họ nâng bạn dậy, cười hiền. Những lời cảm ơn bạn chuẩn bị từ lâu bỗng thành thừa."
+          effects: { iman: 1, spirit: 1 }
+
+- id: al_islam_w3_jan_forgotten_wish
+  status: draft
+  scene: [day]
+  title: "Điều ước đã quên"
+  text: "Một quả chín rơi vào tay bạn, và vị của nó gợi lên một điều ước bạn từng có từ thuở nhỏ mà tưởng đã quên."
+  realms: [jannah]
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi ăn từ từ, nhớ lại dáng mình hồi bé. Điều ước ấy chẳng còn cần thành sự thật, chỉ cần được nhớ."
+      effects: { spirit: 1, burden: -1 }
+
+- id: al_islam_w3_jan_new_arrival
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Người mới đến cổng vườn"
+  text: "Một linh hồn mới tới, đứng ngập ngừng nơi cổng vườn, mắt đầy lo lắng chưa tan. Họ chưa tin rằng mình được vào."
+  realms: [jannah]
+  weight: 3
+  choices:
+    - id: welcome
+      label: "Ra đón, chúc họ bình an"
+      outcomes:
+        - weight: 1
+          text: "Họ đáp lại lời chúc bằng giọng nghẹn. Hai người cùng bước vào dưới bóng cây."
+          effects: { iman: 1, spirit: 1 }
+    - id: give_space
+      label: "Để họ có thời gian tự bước vào"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng xa nhìn. Khi họ bước qua, bạn biết có những bước chân phải tự đi."
+          effects: { iman: 1 }
+
+- id: al_islam_w3_jan_garden_work
+  status: draft
+  scene: [day]
+  title: "Muốn làm một việc gì đó"
+  text: "Nghỉ ngơi đã lâu, tay bạn bỗng thấy ngứa ngáy muốn làm một việc. Nhìn quanh, bạn thấy một luống hoa có vẻ cần người chăm."
+  realms: [jannah]
+  weight: 3
+  choices:
+    - id: tend
+      label: "Cúi xuống nhổ cỏ, tưới nước"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm tỉ mẩn như hồi còn ở dương gian. Hoa không cần bạn, nhưng việc làm thì cần."
+          effects: { spirit: 1, iman: 1 }
+    - id: rest
+      label: "Ngắm hoa mà không làm gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn thử học cách không làm gì cả. Hóa ra đó cũng là một việc khó."
+          effects: { spirit: 2, burden: -1 }
+
+- id: al_islam_w3_jan_greeting_all
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Lời chào không dứt"
+  text: "Đi tới đâu bạn cũng nghe người ta chúc nhau bình an. Không có lời nào mang ý khác, không có ai chào cho có lệ."
+  realms: [jannah]
+  weight: 3
+  choices:
+    - id: return_greeting
+      label: "Chúc lại từng người qua đường"
+      outcomes:
+        - weight: 1
+          text: "Bạn đáp tới mỏi miệng mà vẫn muốn đáp thêm. Lời chào hóa ra không bao giờ cạn."
+          effects: { iman: 2 }
+    - id: smile_only
+      label: "Chỉ mỉm cười đáp lại"
+      outcomes:
+        - weight: 1
+          text: "Nụ cười của bạn được hiểu ngay. Bạn thấy không cần thêm chữ nào."
+          effects: { spirit: 1, iman: 1 }
+
+- id: al_islam_w3_jan_old_enemy
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Người từng là kẻ thù"
+  text: "Trên lối đi, bạn gặp người từng có mối thù lớn với bạn. Họ cũng ở trong vườn, và cũng nhận ra bạn."
+  realms: [jannah]
+  weight: 3
+  choices:
+    - id: greet_first
+      label: "Chủ động chúc họ bình an"
+      outcomes:
+        - weight: 1
+          text: "Họ sững lại, rồi đáp lời. Mối thù cũ như một cái bóng, ra tới nắng thì tan."
+          effects: { iman: 2, burden: -1 }
+    - id: pass_by
+      label: "Gật đầu chào rồi đi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Hai người đi lướt qua nhau lặng lẽ. Chẳng còn giận, nhưng cũng chưa thân."
+          effects: { spirit: 1 }
+
+- id: al_islam_w3_jan_whispering_leaves
+  status: draft
+  scene: [day]
+  title: "Lá thì thầm"
+  text: "Gió lướt qua tán cây, lá xào xạc nghe như một bản nhạc không lời. Bạn có cảm giác chúng đang nói điều gì đó với riêng bạn."
+  realms: [jannah]
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn nghiêng đầu nghe. Dù không hiểu lời, bạn thấy mình được an ủi."
+      effects: { spirit: 1 }
+
+- id: al_islam_w3_jan_empty_seat
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Chỗ ngồi còn trống"
+  text: "Giữa nhóm người quây quần có một chỗ trống, dành cho người thân của bạn chưa tới. Mọi người chừa chỗ ấy mà không ai nói ra."
+  realms: [jannah]
+  weight: 3
+  choices:
+    - id: keep_waiting
+      label: "Giữ chỗ cho họ, kiên nhẫn chờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi cạnh chỗ trống và kể cho mọi người nghe về người sắp tới. Chờ đợi hóa thành niềm vui."
+          effects: { iman: 1, spirit: 1 }
+    - id: go_barzakh
+      label: "Nghĩ tới việc quay lại vùng chờ đón họ"
+      outcomes:
+        - weight: 1
+          text: "Bạn chưa đi, nhưng ý nghĩ ấy ở lại. Lòng thương không biết mệt."
+          effects: { iman: 1, burden: 1 }
+
+- id: al_islam_w3_jan_brocade_robe
+  status: draft
+  scene: [day]
+  title: "Tấm áo xanh lục"
+  text: "Có người đưa bạn một tấm áo dệt bằng chỉ xanh lục mềm như lụa. Bạn nhớ những ngày mình chỉ có một bộ áo vá."
+  realms: [jannah]
+  weight: 2
+  choices:
+    - id: wear
+      label: "Mặc vào, thấy vừa vặn lạ kỳ"
+      outcomes:
+        - weight: 1
+          text: "Áo vừa như đã may riêng cho bạn từ trước. Bạn đứng lặng một lúc, rồi mỉm cười."
+          effects: { spirit: 1, burden: -1 }
+    - id: give_old
+      label: "Hỏi xem còn ai cần hơn mình không"
+      outcomes:
+        - weight: 1
+          text: "Người đưa áo cười, đưa thêm một tấm nữa. Bạn hiểu ở đây lòng tốt không làm ai thiếu đi."
+          effects: { iman: 2 }
+
+- id: al_islam_w3_jan_morning_light
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Buổi sáng không có bóng đêm"
+  text: "Bạn thức dậy trong ánh sáng dịu, không có nắng gắt mà cũng chẳng có bóng tối. Bạn nhớ những buổi sớm dậy làm lụng ở dương gian."
+  realms: [jannah]
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng dậy chậm rãi, không phải vội việc gì. Buổi sáng ấy đủ đầy như một lời cầu đã được đáp."
+      effects: { spirit: 1, iman: 1 }
+
+- id: al_islam_w3_jan_stories_swapped
+  status: draft
+  scene: [day]
+  title: "Kể chuyện đời mình"
+  text: "Dưới một mái vòm mát, mọi người ngồi kể cho nhau nghe chuyện cuộc đời mình, cả những chuyện vụng dại. Tới lượt bạn."
+  realms: [jannah]
+  weight: 3
+  choices:
+    - id: tell_hard
+      label: "Kể cả chuyện bạn từng xấu hổ"
+      outcomes:
+        - weight: 1
+          text: "Không ai cười, nhiều người gật đầu như hiểu. Chuyện xấu hổ hóa ra nhẹ hơn khi nói ra."
+          effects: { burden: -2, iman: 1 }
+    - id: tell_light
+      label: "Chỉ kể những chuyện vui"
+      outcomes:
+        - weight: 1
+          text: "Tiếng cười lan ra khắp vòm. Bạn thấy vui, dù vẫn giữ lại một điều trong lòng."
+          effects: { spirit: 2 }
+
+- id: al_islam_w3_jan_inherited_garden
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Vườn của người đi trước"
+  text: "Bạn đi ngang một mảnh vườn nhỏ, nghe nói do một người nghèo từng chung tay trồng nên một cái giếng cho làng. Giờ vườn này là phần thưởng của họ."
+  realms: [jannah]
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn nghĩ tới những việc nhỏ mà mình từng làm cho người khác. Không việc nào đáng để khoe, nhưng không việc nào mất đi."
+      effects: { iman: 1, burden: -1 }
+
+- id: al_islam_w3_jan_dawn_recitation
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Tiếng đọc lúc sớm"
+  text: "Một giọng đọc trầm vang lên đâu đó giữa vườn, ngân dài trong không khí mát. Mọi người dừng việc, ngồi nghe."
+  realms: [jannah]
+  weight: 3
+  choices:
+    - id: join_listen
+      label: "Ngồi xuống cùng lắng nghe"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhắm mắt, nghe tới câu cuối. Khi mở mắt ra, ai nấy đều mang vẻ mặt thanh thản."
+          effects: { iman: 2 }
+    - id: join_recite
+      label: "Khẽ đọc theo những câu bạn thuộc"
+      outcomes:
+        - weight: 1
+          text: "Giọng bạn nhỏ, nhưng không lạc nhịp. Bạn thấy mình hòa vào điều lớn hơn mình."
+          effects: { iman: 1, spirit: 1 }
+
+- id: al_islam_w3_jan_weary_one
+  status: draft
+  scene: [day]
+  title: "Linh hồn còn mệt mỏi"
+  text: "Bạn gặp một người ngồi bên suối, nét mặt vẫn mang dáng vẻ của người từng chịu quá nhiều khổ. Họ nói họ chưa quen với sự yên bình."
+  realms: [jannah]
+  weight: 3
+  choices:
+    - id: sit_beside
+      label: "Ngồi xuống cạnh và cùng nghe nước chảy"
+      outcomes:
+        - weight: 1
+          text: "Một lúc sau vai họ chùng xuống. Bạn không nói gì, và đó là điều họ cần."
+          effects: { iman: 1, spirit: 1 }
+    - id: tell_tale
+      label: "Kể họ nghe chuyện nhà bạn để họ nguôi"
+      outcomes:
+        - weight: 1
+          text: "Họ bật cười khẽ ở một chỗ không ngờ. Tiếng cười ấy làm cả hai thấy nhẹ."
+          effects: { spirit: 1, burden: -1 }
+
+- id: al_islam_w3_jan_far_wall
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Tường ngăn giữa hai vùng"
+  text: "Từ bờ vườn, bạn thoáng thấy làn hơi nóng bốc lên ở phía xa. Có người đứng nhìn về đó, lặng đi."
+  realms: [jannah]
+  weight: 2
+  choices:
+    - id: pray_for
+      label: "Thầm cầu cho những người ở bên kia"
+      outcomes:
+        - weight: 1
+          text: "Lời cầu của bạn đi theo làn hơi nóng và tan vào đó. Bạn chẳng biết nó có tới, nhưng bạn thấy mình bớt vô tâm."
+          effects: { iman: 2, spirit: -1 }
+    - id: turn_back
+      label: "Quay lưng về phía vườn xanh"
+      outcomes:
+        - weight: 1
+          text: "Bạn bước đi, lòng vẫn lấn cấn một chút. Nhưng khu vườn quá êm để bạn lo lâu."
+          effects: { spirit: 1 }
+
+- id: al_islam_w3_jan_music_of_water
+  status: draft
+  scene: [day]
+  title: "Tiếng nước hát"
+  text: "Nước chảy qua mấy phiến đá tạo thành một giai điệu nhẹ, lặp đi lặp lại mà không nhàm. Bạn nhớ bài hát ru mẹ từng hát."
+  realms: [jannah]
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn khẽ hát theo, sai nhịp rồi lại đúng. Chẳng ai bảo bạn dừng lại."
+      effects: { spirit: 2 }
+
+- id: al_islam_w3_jan_the_last_question
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Còn điều gì bạn muốn nữa không"
+  text: "Giữa vườn, một giọng nói dịu hỏi bạn còn mong ước điều gì. Bạn thấy mình đã có đủ, nhưng câu hỏi vẫn mở ra một khoảng trống nhỏ."
+  realms: [jannah]
+  weight: 2
+  choices:
+    - id: wish_others
+      label: "Ước cho những người chưa tới được đây"
+      outcomes:
+        - weight: 1
+          text: "Câu trả lời vang lên thành một lời nguyện dài. Bạn thấy lòng mình rộng thêm một chút."
+          effects: { iman: 2, spirit: -1 }
+    - id: wish_nothing
+      label: "Đáp rằng bạn đã đủ"
+      outcomes:
+        - weight: 1
+          text: "Giọng nói lặng đi, như hài lòng. Bạn nhận ra sự đủ đầy cũng là một điều để học."
+          effects: { spirit: 1, iman: 1 }
+
+- id: al_islam_w3_jan_childhood_game
+  status: draft
+  scene: [day]
+  title: "Trò chơi thuở bé"
+  text: "Một nhóm trẻ con đang chơi trò quen thuộc mà bạn từng chơi hồi nhỏ. Có đứa vẫy tay rủ bạn vào."
+  realms: [jannah]
+  weight: 2
+  choices:
+    - id: play
+      label: "Nhập cuộc chơi cùng bọn trẻ"
+      outcomes:
+        - weight: 1
+          text: "Bạn chạy, bạn cười, quên hết tuổi tác. Lúc mệt, bạn ngồi bệt xuống cỏ và vẫn còn cười."
+          effects: { spirit: 2 }
+    - id: watch_play
+      label: "Đứng xem và nhớ lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhớ cả những người bạn thuở ấy. Có người còn sống, có người đã đi, và bạn thấy biết ơn tất cả."
+          effects: { iman: 1, spirit: 1 }
+
+- id: al_islam_w3_jan_house_of_praise
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Nơi tụ họp ngợi ca"
+  text: "Có một khoảng sân rộng nơi mọi người tụ họp ngợi ca vào những giờ nhất định. Hôm nay bạn được mời đứng vào hàng."
+  realms: [jannah]
+  weight: 3
+  choices:
+    - id: stand_in_line
+      label: "Bước vào hàng người"
+      outcomes:
+        - weight: 1
+          text: "Giọng bạn hòa với vài trăm giọng khác mà vẫn nghe được chính mình. Đó là một niềm vui khó gọi tên."
+          effects: { iman: 2 }
+    - id: sit_behind
+      label: "Ngồi phía sau lắng nghe"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe tiếng ngợi ca dâng lên rồi lắng xuống như thủy triều. Lòng bạn cũng dâng rồi lắng theo."
+          effects: { iman: 1, spirit: 1 }
+
+# --- Jahannam ---
+
+- id: al_islam_w3_jah_dry_riverbed
+  status: draft
+  sensitive: true
+  scene: [day, fire]
+  title: "Lòng sông cạn"
+  text: "Bạn đi dọc một lòng sông khô nứt nẻ. Đáy sông còn dấu nước cũ, nhưng không có lấy một giọt."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: follow_bed
+      label: "Đi theo lòng sông xem nó dẫn tới đâu"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi rất xa mà không thấy nước. Nhưng bước đi có hướng làm bạn bớt tuyệt vọng."
+          effects: { spirit: -1, burden: -1 }
+    - id: sit_and_wait
+      label: "Ngồi xuống chờ gió đổi chiều"
+      outcomes:
+        - weight: 1
+          text: "Bạn chờ, và gió đổi chiều thật, dù chỉ mang tới một hơi mát mỏng như sợi chỉ."
+          effects: { iman: 1, spirit: -1 }
+
+- id: al_islam_w3_jah_bitter_memory
+  status: draft
+  sensitive: true
+  scene: [fire]
+  title: "Lời nói làm đau người"
+  text: "Giữa hơi nóng, bạn nhớ ra một lời cay nghiệt mình từng nói với người thân, trong cơn giận. Họ chưa bao giờ nhắc lại."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: own_it
+      label: "Nhận lỗi trong lòng, không biện bạch"
+      outcomes:
+        - weight: 1
+          text: "Nỗi đau ấy sắc nhưng sạch. Bạn thấy một phần gánh rơi xuống khỏi vai."
+          effects: { burden: -3, spirit: -1 }
+    - id: excuse
+      label: "Tìm lý do cho cơn giận ngày ấy"
+      outcomes:
+        - weight: 1
+          text: "Lý do nghe có vẻ hợp lý, nhưng ngọn lửa không đổi. Bạn mệt hơn mà chưa nhẹ hơn."
+          effects: { burden: 1, spirit: -1 }
+
+- id: al_islam_w3_jah_heat_of_stone
+  status: draft
+  sensitive: true
+  scene: [day, fire]
+  title: "Hòn đá nguội một góc"
+  text: "Giữa nền đá nóng, bạn thấy một phiến đá nhỏ đã nguội, vừa đủ cho hai người đứng. Một linh hồn khác cũng vừa nhìn thấy nó."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: share_stone
+      label: "Mời họ đứng chung"
+      outcomes:
+        - weight: 1
+          text: "Hai người đứng sát nhau trên phiến đá. Chẳng ai nói gì, nhưng cả hai đều thở dài nhẹ nhõm."
+          effects: { burden: -2, iman: 1 }
+    - id: take_stone
+      label: "Bước lên trước, chiếm lấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng một mình trên phiến đá. Hơi mát ấy ngắn ngủi và chợt có vị đắng."
+          effects: { burden: 2, spirit: 1 }
+
+- id: al_islam_w3_jah_voice_of_regret
+  status: draft
+  sensitive: true
+  scene: [fire]
+  title: "Tiếng ăn năn"
+  text: "Một linh hồn gần đó lặp đi lặp lại tiếng ăn năn, giọng khản đặc. Họ có vẻ không còn biết mình đang nói với ai."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: join_regret
+      label: "Cùng thì thầm lời ăn năn của mình"
+      outcomes:
+        - weight: 1
+          text: "Hai giọng khàn đan vào nhau. Không ai đáp, nhưng bạn thấy lời mình không rơi vào khoảng trống."
+          effects: { burden: -2, iman: 1 }
+    - id: cover_ears
+      label: "Bịt tai, không muốn nghe"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe vẫn rõ, chỉ là không còn thấy mình dính dáng. Sự xa lánh ấy làm bạn cô đơn."
+          effects: { burden: 1, spirit: -1 }
+
+- id: al_islam_w3_jah_ash_wind
+  status: draft
+  sensitive: true
+  scene: [fire, fog]
+  title: "Gió tro"
+  text: "Một cơn gió mang theo tro nóng quét ngang. Mọi người co rúm lại, tìm chỗ náu."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: shield_other
+      label: "Che chắn cho người yếu hơn"
+      outcomes:
+        - weight: 1
+          text: "Tro bám đầy lưng bạn, nhưng người kia thoát được. Cái đau ấy lại là cái đau dễ chịu."
+          effects: { burden: -2, spirit: -1 }
+    - id: shield_self
+      label: "Tự rúc vào khe đá"
+      outcomes:
+        - weight: 1
+          text: "Bạn thoát khỏi đợt gió, nhưng tai vẫn nghe tiếng người khác kêu. Bạn không quên được."
+          effects: { burden: 1, spirit: 1 }
+
+- id: al_islam_w3_jah_tally_of_years
+  status: draft
+  sensitive: true
+  scene: [fire]
+  title: "Đếm năm"
+  text: "Bạn thấy mình đang đếm số năm trôi qua trong lửa. Số đếm lớn dần, và bạn tự hỏi nó sẽ kéo dài tới đâu."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: stop_counting
+      label: "Ngừng đếm, chỉ chịu cho hết hôm nay"
+      outcomes:
+        - weight: 1
+          text: "Bạn quên con số, chỉ còn nhớ hơi thở. Hóa ra một ngày dễ chịu hơn một vạn ngày."
+          effects: { spirit: 1, burden: -1 }
+    - id: keep_counting
+      label: "Tiếp tục đếm để giữ lấy cảm giác về thời gian"
+      outcomes:
+        - weight: 1
+          text: "Con số lớn thêm, nhưng bạn vẫn còn biết mình là ai. Đó cũng là một cách chống đỡ."
+          effects: { iman: 1, spirit: -1 }
+
+- id: al_islam_w3_jah_thirst_shared
+  status: draft
+  sensitive: true
+  scene: [day, fire]
+  title: "Cơn khát chung"
+  text: "Cả nhóm người quanh bạn khát tới nứt môi. Bạn nhớ ở dương gian mình từng bỏ qua một người xin nước."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: remember_him
+      label: "Thầm xin lỗi người ấy"
+      outcomes:
+        - weight: 1
+          text: "Lời xin lỗi không làm bớt khát, nhưng làm bớt nặng. Bạn thấy mình khác đi một chút."
+          effects: { burden: -2, iman: 1 }
+    - id: bear_alone
+      label: "Cắn răng chịu, không nghĩ tới ai"
+      outcomes:
+        - weight: 1
+          text: "Cơn khát lấn cả suy nghĩ. Bạn chịu được, nhưng lòng không sáng thêm."
+          effects: { spirit: -1, burden: 1 }
+
+- id: al_islam_w3_jah_gate_far_light
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Ánh sáng ở chân trời"
+  text: "Phía chân trời có một vệt sáng nhỏ, xa lắm. Có người bảo đó chỉ là ảo ảnh, có người nói đó là lối ra."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: hope_light
+      label: "Nhìn vệt sáng và giữ lấy hy vọng"
+      outcomes:
+        - weight: 1
+          text: "Bạn không biết nó là gì, nhưng nhìn nó, bạn đỡ nặng nề. Hy vọng cũng là một cách chịu đựng."
+          effects: { iman: 2, spirit: -1 }
+    - id: distrust_light
+      label: "Không tin, cúi mặt xuống"
+      outcomes:
+        - weight: 1
+          text: "Bạn cúi nhìn bàn chân mình. Không thất vọng, nhưng cũng không hy vọng."
+          effects: { burden: 1 }
+
+- id: al_islam_w3_jah_blackened_hands
+  status: draft
+  sensitive: true
+  scene: [fire]
+  title: "Đôi bàn tay đen"
+  text: "Bạn nhìn xuống đôi bàn tay đã sạm đen vì khói. Bạn nhớ những việc chúng từng làm, cả việc tốt lẫn việc xấu."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: open_hands
+      label: "Xòe tay ra nhận cả hai"
+      outcomes:
+        - weight: 1
+          text: "Bạn không giấu điều nào. Khói bám chặt hơn, rồi bất ngờ nhạt dần."
+          effects: { burden: -2, iman: 1 }
+    - id: hide_hands
+      label: "Giấu tay sau lưng"
+      outcomes:
+        - weight: 1
+          text: "Bạn giấu được với người khác, không giấu được với chính mình."
+          effects: { burden: 1, spirit: -1 }
+
+- id: al_islam_w3_jah_fellow_sufferer
+  status: draft
+  sensitive: true
+  scene: [fire]
+  title: "Người cùng chịu"
+  text: "Một linh hồn ngồi cạnh bạn và hỏi tại sao bạn lại ở đây. Họ nói không có ý phán xét, chỉ muốn biết."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: honest_answer
+      label: "Kể thật điều bạn đã làm"
+      outcomes:
+        - weight: 1
+          text: "Họ nghe xong, không nói gì, chỉ đặt tay lên vai bạn. Cái chạm ấy ấm hơn ngọn lửa."
+          effects: { burden: -2, iman: 1 }
+    - id: lie_answer
+      label: "Nói một nửa sự thật"
+      outcomes:
+        - weight: 1
+          text: "Họ gật đầu như tin. Bạn lại thêm một điều phải nhớ để giấu."
+          effects: { burden: 1 }
+
+- id: al_islam_w3_jah_heat_lessens
+  status: draft
+  sensitive: true
+  scene: [day, fire]
+  title: "Lửa dịu đi một thoáng"
+  text: "Có một khoảnh khắc ngắn mà sức nóng như dịu xuống, như thể ai đó ở nơi xa vừa cầu nguyện cho các linh hồn nơi đây."
+  realms: [jahannam]
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Bạn thở ra thật dài. Chẳng biết lời cầu của ai, bạn thầm cảm ơn."
+      effects: { burden: -1, spirit: 1 }
+
+- id: al_islam_w3_jah_seeds_of_good
+  status: draft
+  sensitive: true
+  scene: [fire]
+  title: "Việc thiện còn sót lại"
+  text: "Giữa nỗi hối hận, bạn bất ngờ nhớ ra một việc tốt mình đã quên hẳn. Nó nhỏ, nhưng nó có thật."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: hold_deed
+      label: "Giữ chặt ký ức ấy"
+      outcomes:
+        - weight: 1
+          text: "Việc tốt nhỏ ấy sáng như hạt than còn ấm. Bạn bám vào nó cho tới khi cơn nóng qua đi."
+          effects: { iman: 2, burden: -1 }
+    - id: doubt_deed
+      label: "Cho rằng nó chẳng đáng kể"
+      outcomes:
+        - weight: 1
+          text: "Bạn gạt nó đi, nhưng nó vẫn nằm đó. Có những điều thiện không cần bạn tin mới tồn tại."
+          effects: { iman: 1, spirit: -1 }
+
+- id: al_islam_w3_jah_silence_of_night
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Đêm trong lửa"
+  text: "Trời tối lại, ngọn lửa hắt lên những bóng đen dài. Bạn nghe rõ hơn tiếng thở của chính mình."
+  realms: [jahannam]
+  weight: 2
+  outcomes:
+    - weight: 1
+      text: "Trong tiếng thở ấy, bạn nghe ra một nhịp đều đặn. Bạn bám theo nhịp đó cho tới sáng."
+      effects: { spirit: 1, iman: 1 }
+
+- id: al_islam_w3_jah_cooling_rain
+  status: draft
+  sensitive: true
+  scene: [day, rain]
+  title: "Cơn mưa không tới"
+  text: "Bạn nghe tiếng sấm xa, ngửi thấy mùi mưa, nhưng đám mây không bao giờ tới. Mọi người ngẩng mặt chờ."
+  realms: [jahannam]
+  weight: 2
+  choices:
+    - id: keep_hope
+      label: "Vẫn ngẩng mặt chờ"
+      outcomes:
+        - weight: 1
+          text: "Mưa không tới, nhưng việc chờ làm cho bạn thấy mình còn mong được điều tốt hơn."
+          effects: { iman: 1, spirit: -1 }
+    - id: lower_head
+      label: "Cúi đầu, không chờ nữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn cúi xuống, chịu đựng như cũ. Một nỗi mỏi nặng nề nhưng bình thản."
+          effects: { burden: -1, spirit: -1 }
+
+- id: al_islam_w3_jah_forgiven_voice
+  status: draft
+  sensitive: true
+  scene: [fire]
+  title: "Lời tha thứ từ nơi xa"
+  text: "Một lời tha thứ vọng lại từ người bạn từng làm tổn thương. Họ ở dương gian, và họ vừa nhắc tên bạn."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: accept
+      label: "Nhận lấy lời tha thứ với lòng biết ơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy một nút thắt trong lòng được gỡ. Lửa vẫn còn đó, nhưng nặng nề đã bớt."
+          effects: { burden: -3, iman: 1 }
+    - id: refuse
+      label: "Cho rằng mình không xứng được tha"
+      outcomes:
+        - weight: 1
+          text: "Lời tha thứ vẫn ở đó, chờ bạn. Bạn chưa dám nhận, nhưng bạn đã nghe."
+          effects: { burden: -1, spirit: -1 }
+
+- id: al_islam_w3_jan_pomegranate_split
+  status: draft
+  scene: [day]
+  title: "Quả lựu bổ đôi"
+  text: "Bạn bổ một quả lựu chín, hạt đỏ lấp lánh như viên ngọc. Bên cạnh có người đang nhìn, không dám hỏi xin."
+  realms: [jannah]
+  weight: 2
+  choices:
+    - id: share_fruit
+      label: "Chia cho họ một nửa"
+      outcomes:
+        - weight: 1
+          text: "Hai người ăn cùng nhau, hạt đỏ dính đầy kẽ tay. Quả lựu chia đôi mà vị lại ngọt gấp đôi."
+          effects: { iman: 1, spirit: 1 }
+    - id: eat_slowly
+      label: "Ăn chậm từng hạt một mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn ăn thong thả, thấy đủ đầy. Nhưng bạn nhìn sang, và thấy mình hơi tiếc."
+          effects: { spirit: 1, burden: 1 }
+
+- id: al_islam_w3_jah_cracked_earth
+  status: draft
+  sensitive: true
+  scene: [day, fire]
+  title: "Mặt đất nứt"
+  text: "Đất dưới chân nứt thành những đường sâu, khói mỏng bốc lên từ các khe. Một lối đi hẹp chạy giữa các vết nứt."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: careful_walk
+      label: "Bước từng bước thận trọng"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi chậm, tính từng bước. Sự cẩn thận ấy dạy bạn kiên nhẫn hơn bất cứ lời nào."
+          effects: { spirit: -1, iman: 1 }
+    - id: hurry
+      label: "Chạy vội cho qua"
+      outcomes:
+        - weight: 1
+          text: "Bạn vượt qua, nhưng chân bị bỏng vì trượt xuống một khe. Nỗi đau nhắc bạn đừng vội vàng."
+          effects: { spirit: -2, burden: -1 }
+
+- id: al_islam_w3_jah_unspoken_thanks
+  status: draft
+  sensitive: true
+  scene: [fire]
+  title: "Lời cảm ơn chưa nói"
+  text: "Bạn nhớ một người từng giúp bạn khi bạn túng quẫn, và bạn chưa bao giờ cảm ơn cho đàng hoàng."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: say_thanks
+      label: "Nói lời cảm ơn với khoảng không"
+      outcomes:
+        - weight: 1
+          text: "Gió nóng nuốt lấy lời bạn, nhưng bạn thấy mình đã làm điều cần làm."
+          effects: { burden: -2, iman: 1 }
+    - id: brush_off
+      label: "Cho rằng giờ đã muộn"
+      outcomes:
+        - weight: 1
+          text: "Bạn gạt nỗi nhớ đi, nhưng nó trở lại ngay khi bạn chợp mắt."
+          effects: { burden: 1 }
+
+- id: al_islam_w3_jah_burden_unloaded
+  status: draft
+  sensitive: true
+  scene: [fire]
+  title: "Cởi bớt gánh"
+  text: "Bạn cảm thấy mình đang cõng một thứ vô hình, mỗi bước đi lại nặng thêm. Có người nói gánh ấy chính là những việc bạn chưa chịu nhận."
+  realms: [jahannam]
+  weight: 3
+  choices:
+    - id: name_them
+      label: "Gọi tên từng việc, từng điều một"
+      outcomes:
+        - weight: 1
+          text: "Mỗi lần gọi tên, bạn thấy gánh nhẹ đi một chút. Gọi xong, vai bạn nhẹ hẳn dù đôi chân còn run."
+          effects: { burden: -3, spirit: -1 }
+    - id: carry_on
+      label: "Tiếp tục cõng như cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đã quen với sức nặng ấy tới mức ngờ rằng không còn nó thì mình là ai."
+          effects: { burden: 1, spirit: 1 }

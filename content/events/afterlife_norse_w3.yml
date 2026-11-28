@@ -1,0 +1,1284 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Norse Afterlife wave 3: sixty more events for Valhalla and Hel. Draft: only a human approves.
+# --- Valhalla ---
+
+- id: al_norse_w3_val_shield_wall
+  status: draft
+  sensitive: true
+  scene: [day, fire]
+  title: "Bức tường khiên"
+  text: "Sáng nay các Einherjar xếp thành tường khiên giữa sân, và người chỉ huy còn thiếu một chỗ ở hàng đầu. Mắt ông dừng lại ở bạn."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: front
+      label: "Bước vào hàng đầu"
+      outcomes:
+        - weight: 1
+          text: "Khiên chạm khiên, vai chạm vai. Bạn chịu đòn đầu tiên và không lùi, nên cả hàng cũng không lùi."
+          effects: { glory: 2, spirit: -1 }
+    - id: rear
+      label: "Đứng hàng sau, lo che cho người phía trước"
+      outcomes:
+        - weight: 1
+          text: "Chẳng ai hô tên bạn, nhưng người đứng trước nhớ rằng lưng mình đã được che."
+          effects: { glory: 1, spirit: 1 }
+
+- id: al_norse_w3_val_valkyrie_cup
+  status: draft
+  scene: [night, fire]
+  title: "Chén của Valkyrie"
+  text: "Một Valkyrie đi dọc các dãy bàn, rót mật ong vào từng chiếc sừng. Đến chỗ bạn, nàng dừng lại và hỏi bạn muốn được rót đầy hay một nửa."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: full
+      label: "Xin đầy sừng"
+      outcomes:
+        - weight: 1
+          text: "Nàng rót tràn miệng sừng, mật ong chảy xuống tay bạn. Cả bàn cười, và bạn cũng cười theo."
+          effects: { spirit: 1, glory: 1 }
+    - id: half
+      label: "Xin một nửa, để dành phần kia cho người đến sau"
+      outcomes:
+        - weight: 1
+          text: "Nàng nhìn bạn lâu hơn mọi người khác rồi gật đầu, không nói gì."
+          effects: { glory: 1, rancor: -1 }
+
+- id: al_norse_w3_val_sleipnir
+  status: draft
+  scene: [day]
+  title: "Con ngựa tám chân"
+  text: "Trước cổng đại sảnh có người dắt một con ngựa xám tám chân, con ngựa của Odin, cho mọi người vuốt ve. Người giữ ngựa hỏi bạn có muốn dắt nó đi một vòng không."
+  realms: [valhalla]
+  weight: 2
+  choices:
+    - id: lead
+      label: "Nhận dây cương và dắt đi"
+      outcomes:
+        - weight: 1
+          text: "Con ngựa bước nhẹ như không chạm đất. Bạn đi hết vòng mà tim vẫn đập nhanh."
+          effects: { glory: 1, spirit: 1 }
+    - id: stroke
+      label: "Chỉ xin được vuốt bờm nó"
+      outcomes:
+        - weight: 1
+          text: "Bờm nó ấm như người sống. Bạn đứng đó khá lâu, quên mất bữa tiệc đang đợi."
+          effects: { spirit: 1, rancor: -1 }
+
+- id: al_norse_w3_val_wound_healing
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Vết thương liền lại"
+  text: "Đêm xuống, vết chém trên vai bạn khép miệng ngay trước mắt. Người bên cạnh bảo rằng ở đây chẳng ai được giữ một vết sẹo để kể."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: tell
+      label: "Kể lại trận đánh cho người ngồi cạnh nghe, thay cho vết sẹo"
+      outcomes:
+        - weight: 1
+          text: "Lời kể của bạn thay chỗ vết sẹo. Người nghe gật gù, rồi kể lại trận của họ."
+          effects: { glory: 1, spirit: 1 }
+    - id: grieve
+      label: "Tiếc nuối nhìn chỗ da lành lặn"
+      outcomes:
+        - weight: 1
+          text: "Bạn xoa chỗ da trơn nhẵn mà thấy mất đi một thứ gì đó. Nỗi tiếc ấy ở lại lâu hơn vết thương."
+          effects: { rancor: 1, spirit: -1 }
+
+- id: al_norse_w3_val_goat_mead
+  status: draft
+  scene: [night]
+  title: "Con dê và vại mật"
+  text: "Con dê Heiðrún đứng trên mái đại sảnh gặm lá cây Læraðr, và mật ong chảy từ vú nó đầy các vại. Hôm nay vại ở góc bàn bạn đã cạn."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: fetch
+      label: "Cầm vại ra hứng lại cho cả bàn"
+      outcomes:
+        - weight: 1
+          text: "Bạn bê vại nặng vào sảnh, tay ướt mật. Cả bàn reo lên như đón một người vừa thắng trận."
+          effects: { glory: 1, spirit: 1 }
+    - id: wait
+      label: "Chờ người khác mang ra"
+      outcomes:
+        - weight: 1
+          text: "Một người trẻ hơn đứng dậy. Bạn ngồi yên, hơi xấu hổ vì mình không đứng dậy trước."
+          effects: { spirit: 1, glory: -1 }
+
+- id: al_norse_w3_val_new_arrival
+  status: draft
+  sensitive: true
+  scene: [day, throne]
+  title: "Người mới ngã xuống"
+  text: "Một chiến binh mới đến cổng đại sảnh, áo còn thấm máu của trận cuối. Người ấy nhìn quanh bối rối, chưa tin mình đã chết."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: guide
+      label: "Dẫn người ấy vào và chỉ chỗ ngồi"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói với người ấy rằng đau đớn đã qua rồi. Người ấy thở ra một hơi dài, rồi ngồi xuống."
+          effects: { glory: 1, rancor: -1 }
+    - id: duel
+      label: "Rủ người ấy ra sân thử tay ngay"
+      outcomes:
+        - weight: 1
+          text: "Người ấy đỡ được ba đòn rồi bật cười. Bạn nhận ra mình vừa có thêm một bạn tập."
+          effects: { glory: 1, spirit: -1 }
+
+- id: al_norse_w3_val_oath_horn
+  status: draft
+  scene: [night, fire]
+  title: "Lời thề trên sừng"
+  text: "Theo lệ cũ, trước đêm đánh lớn mỗi người nâng sừng thề một lời. Đến lượt, cả bàn chờ xem bạn thề điều gì."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: bold
+      label: "Thề sẽ đứng cạnh Odin trong ngày tận thế"
+      outcomes:
+        - weight: 1
+          text: "Cả sảnh gõ sừng vang dội. Lời thề nặng hơn bạn tưởng, nhưng bạn không rút lại."
+          effects: { glory: 2, spirit: -1 }
+    - id: humble
+      label: "Thề giữ lưng cho người bên trái"
+      outcomes:
+        - weight: 1
+          text: "Lời thề nhỏ, nhưng người bên trái nhìn bạn rất lâu. Từ đó hai người luôn ngồi cạnh nhau."
+          effects: { glory: 1, spirit: 1 }
+
+- id: al_norse_w3_val_odin_ravens
+  status: draft
+  scene: [day, throne]
+  title: "Hai con quạ của Odin"
+  text: "Huginn và Muninn đáp xuống vai ngài, thì thầm điều gì đó vào tai. Rồi một con quạ nghiêng đầu nhìn thẳng vào bạn."
+  realms: [valhalla]
+  weight: 2
+  choices:
+    - id: stare
+      label: "Nhìn lại con quạ"
+      outcomes:
+        - weight: 1
+          text: "Con quạ kêu một tiếng khàn rồi bay đi. Bạn không biết nó đã thấy gì, nhưng thấy lòng nhẹ hẳn."
+          effects: { glory: 1, spirit: 1 }
+    - id: offer
+      label: "Đưa cho nó một miếng thịt trên đĩa"
+      outcomes:
+        - weight: 1
+          text: "Nó mổ miếng thịt, rồi để lại một chiếc lông đen trên bàn bạn. Có người bảo đó là điềm lành."
+          effects: { glory: 1, rancor: -1 }
+
+- id: al_norse_w3_val_old_rival
+  status: draft
+  sensitive: true
+  scene: [day, fire]
+  title: "Kẻ thù cũ ngoài sân"
+  text: "Ở sân giao đấu, bạn nhận ra gương mặt người từng đối đầu với bạn khi còn sống. Ở đây người ấy cũng cầm kiếm, cũng chờ ai đó bước ra."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: fight
+      label: "Bước ra thách đấu lại"
+      outcomes:
+        - weight: 1
+          text: "Trận này hòa. Cả hai nằm thở dốc trên cát, rồi cùng bật cười vì cái chết đã không còn là chuyện lớn nữa."
+          effects: { glory: 1, rancor: -1 }
+    - id: avoid
+      label: "Quay đi, giả như chưa thấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn tránh được trận đấu nhưng không tránh được ánh mắt của người ấy. Nó đi theo bạn suốt bữa tiệc."
+          effects: { rancor: 1, spirit: 1 }
+
+- id: al_norse_w3_val_ragnarok_watch
+  status: draft
+  sensitive: true
+  scene: [night, snow]
+  title: "Phiên gác cổng phía bắc"
+  text: "Đến lượt bạn đứng gác ở cổng phía bắc, nơi người ta bảo quân của Muspell sẽ tràn vào. Đêm tĩnh lặng, và có tiếng gió lạ ngoài cổng."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: vigil
+      label: "Đứng thẳng suốt đêm, mắt không rời bóng tối"
+      outcomes:
+        - weight: 1
+          text: "Chẳng có gì tới. Sáng ra bạn mệt rã rời mà thấy mình đã làm một việc đáng làm."
+          effects: { glory: 1, spirit: -1 }
+    - id: sing
+      label: "Hát khe khẽ cho đỡ sợ"
+      outcomes:
+        - weight: 1
+          text: "Người gác ở cổng bên nghe thấy và hát đáp lại. Cả đêm hai bài hát vang xa trong gió."
+          effects: { spirit: 1, rancor: -1 }
+
+- id: al_norse_w3_val_runes
+  status: draft
+  scene: [night, fire]
+  title: "Chữ rune khắc trên cột"
+  text: "Một cụ già ngồi khắc rune lên cột đại sảnh, mỗi chữ là tên một người đã ngã xuống. Cụ hỏi bạn muốn khắc tên ai."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: friend
+      label: "Khắc tên một người bạn đồng hành"
+      outcomes:
+        - weight: 1
+          text: "Cụ khắc chậm rãi, nét đục sâu. Bạn đặt tay lên chữ ấy và thấy gỗ còn ấm."
+          effects: { glory: 1, rancor: -1 }
+    - id: foe
+      label: "Khắc tên một đối thủ đáng nể"
+      outcomes:
+        - weight: 1
+          text: "Cụ nhướng mày, nhưng vẫn khắc. Cột này thờ cả những người từng là địch thủ."
+          effects: { glory: 2, spirit: -1 }
+
+- id: al_norse_w3_val_thor_hammer
+  status: draft
+  scene: [day]
+  title: "Tiếng sấm trên mái"
+  text: "Một tiếng nổ lớn làm rung nóc đại sảnh. Người ta bảo Thor vừa về từ cuộc săn người khổng lồ, và đang đi ngang cổng cùng chiếc búa."
+  realms: [valhalla]
+  weight: 2
+  choices:
+    - id: greet
+      label: "Ra cổng chào ngài"
+      outcomes:
+        - weight: 1
+          text: "Ngài gật đầu với bạn, bàn tay to như tấm khiên vỗ nhẹ lên vai bạn. Cả ngày hôm ấy vai bạn còn tê."
+          effects: { glory: 1, spirit: 1 }
+    - id: stay
+      label: "Ở yên trong sảnh, nghe tiếng sấm xa dần"
+      outcomes:
+        - weight: 1
+          text: "Tiếng sấm lăn qua mái rồi tắt. Bạn thấy yên ổn lạ, như đang ngồi trong ngôi nhà vững chãi."
+          effects: { spirit: 2, glory: -1 }
+
+- id: al_norse_w3_val_blade_gift
+  status: draft
+  scene: [day, fire]
+  title: "Thanh kiếm của người thợ rèn"
+  text: "Một người thợ rèn, cũng đã ngã xuống như bạn, đưa cho bạn thanh kiếm anh vừa rèn xong. Anh bảo kiếm không để treo, mà để dùng."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: take
+      label: "Nhận kiếm và ra sân thử ngay"
+      outcomes:
+        - weight: 1
+          text: "Thanh kiếm cân tay đến lạ. Bạn thắng hai trận liền, và tên người thợ rèn được nhắc nhiều hơn tên bạn."
+          effects: { glory: 2, spirit: -1 }
+    - id: praise
+      label: "Khen thanh kiếm rồi trả lại cho anh giữ"
+      outcomes:
+        - weight: 1
+          text: "Anh cười, bảo bạn là người đầu tiên từ chối mà vẫn làm anh vui."
+          effects: { spirit: 1, glory: 1 }
+
+- id: al_norse_w3_val_homesick
+  status: draft
+  scene: [night, fire]
+  title: "Nhớ mái nhà ven biển"
+  text: "Giữa tiếng cười của bữa tiệc, bạn bỗng nhớ mùi gió biển ở nơi mình từng sống. Không ai hỏi vì sao bạn im lặng."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: confide
+      label: "Kể cho người bên cạnh nghe"
+      outcomes:
+        - weight: 1
+          text: "Người ấy cũng nhớ một bờ biển khác. Hai người ngồi lặng, rồi cụng sừng không nói."
+          effects: { spirit: 1, rancor: -1 }
+    - id: bury
+      label: "Uống cạn sừng và hát to hơn mọi người"
+      outcomes:
+        - weight: 1
+          text: "Tiếng hát của bạn át được nỗi nhớ, nhưng sáng hôm sau nó vẫn ở nguyên chỗ cũ."
+          effects: { glory: 1, spirit: -1 }
+
+- id: al_norse_w3_val_young_swordsman
+  status: draft
+  scene: [day]
+  title: "Linh hồn trẻ xin học kiếm"
+  text: "Một linh hồn trẻ chết quá sớm, chưa kịp thành chiến binh, đến xin bạn dạy cách cầm kiếm. Tay run, nhưng mắt không lảng."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: teach
+      label: "Nhận dạy mỗi sáng"
+      outcomes:
+        - weight: 1
+          text: "Vài mùa sau người trẻ ấy đỡ được đòn của bạn. Bạn thấy trong đó một phần tuổi trẻ đã mất của mình."
+          effects: { glory: 1, spirit: 1 }
+    - id: direct
+      label: "Chỉ sang một người dạy giỏi hơn"
+      outcomes:
+        - weight: 1
+          text: "Người trẻ cúi đầu cảm ơn rồi đi. Bạn nhìn theo, không chắc mình đã làm đúng."
+          effects: { rancor: 1, spirit: 1 }
+
+- id: al_norse_w3_val_wolf_howl
+  status: draft
+  sensitive: true
+  scene: [night, snow]
+  title: "Tiếng sói ngoài tường"
+  text: "Đêm nay có tiếng sói tru ngoài tường, dài hơn thường lệ. Người già trong sảnh nói đó là Fenrir đang thử sợi xích."
+  realms: [valhalla]
+  weight: 2
+  choices:
+    - id: laugh
+      label: "Nâng sừng thách nó tru to hơn"
+      outcomes:
+        - weight: 1
+          text: "Cả bàn cười vang và nâng sừng theo. Tiếng sói im, còn tiếng cười ở lại rất lâu."
+          effects: { glory: 1, spirit: 1 }
+    - id: listen
+      label: "Im lặng đếm từng tiếng tru"
+      outcomes:
+        - weight: 1
+          text: "Bạn đếm đến khi buồn ngủ. Tiếng sói nghe như một lời nhắc hơn là một lời đe dọa."
+          effects: { rancor: -1, spirit: -1 }
+
+- id: al_norse_w3_val_gift_to_hel
+  status: draft
+  scene: [day]
+  title: "Gửi quà xuống Hel"
+  text: "Có người sắp xuống Hel thăm người thân và hỏi có ai muốn gửi gì không. Bạn còn một mẩu thịt khô và một chiếc nhẫn bạc nhỏ."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: ring
+      label: "Gửi chiếc nhẫn cho người đã khuất ở Hel"
+      outcomes:
+        - weight: 1
+          text: "Người ấy hứa sẽ trao tận tay. Bạn nhẹ lòng như vừa trả được một món nợ cũ."
+          effects: { spirit: 1, rancor: -1 }
+    - id: meat
+      label: "Chỉ gửi mẩu thịt khô"
+      outcomes:
+        - weight: 1
+          text: "Mẩu thịt nhỏ, vậy mà người nhận ở bên kia vẫn khóc khi thấy. Bạn nghe kể lại sau này."
+          effects: { glory: 1, spirit: 1 }
+
+- id: al_norse_w3_val_funeral_ship
+  status: draft
+  scene: [night, fire]
+  title: "Vị thủ lĩnh từ con thuyền cháy"
+  text: "Một thủ lĩnh lớn vừa đến, và người ta nói thuyền của ông đã cháy ngoài biển dưới trần để tiễn ông lên đây. Cả sảnh đứng dậy khi ông bước vào."
+  realms: [valhalla]
+  weight: 2
+  choices:
+    - id: stand
+      label: "Đứng dậy cùng mọi người và nâng sừng"
+      outcomes:
+        - weight: 1
+          text: "Ông đáp lễ từng người một. Khi tới bạn, ông gật đầu như đã biết bạn từ lâu."
+          effects: { glory: 1, spirit: 1 }
+    - id: ask
+      label: "Hỏi ông xem làng ông có hát về ông không"
+      outcomes:
+        - weight: 1
+          text: "Ông cười buồn, bảo rằng người ta hát, nhưng hát sai nhiều chỗ lắm."
+          effects: { glory: 1, rancor: -1 }
+
+- id: al_norse_w3_val_gambling_dice
+  status: draft
+  scene: [night, fire]
+  title: "Ván xúc xắc"
+  text: "Cuối bàn có mấy người chơi xúc xắc xương để đặt cược những miếng thịt ngon nhất. Họ chừa cho bạn một chỗ ngồi."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: play
+      label: "Ngồi vào chơi một ván"
+      outcomes:
+        - weight: 1
+          text: "Bạn thua miếng thịt ngon nhất nhưng thắng được tiếng cười. Cả bàn chơi đến sáng."
+          effects: { spirit: 1, glory: 1 }
+    - id: watch
+      label: "Đứng sau lưng xem và đoán"
+      outcomes:
+        - weight: 1
+          text: "Bạn đoán trúng ba ván liền. Họ bảo bạn nên ngồi vào, và bạn cười không đáp."
+          effects: { spirit: 1 }
+
+- id: al_norse_w3_val_blood_brothers
+  status: draft
+  sensitive: true
+  scene: [day, fire]
+  title: "Kết nghĩa máu"
+  text: "Một người đã cùng bạn đánh nhau suốt nhiều mùa ngoài sân đề nghị kết nghĩa. Theo lệ, hai người phải trộn máu và thề không bao giờ giơ kiếm vào nhau."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: swear
+      label: "Nhận lời và trộn máu"
+      outcomes:
+        - weight: 1
+          text: "Từ đó bên cạnh bạn luôn có một người không cần ngoái lại. Ngày tận thế gần hơn, nhưng bạn sợ ít hơn."
+          effects: { glory: 1, spirit: 1 }
+    - id: refuse
+      label: "Từ chối vì muốn được tự do giao đấu"
+      outcomes:
+        - weight: 1
+          text: "Người ấy thất vọng nhưng gật đầu hiểu. Hai người vẫn đấu với nhau, chỉ là xa hơn một chút."
+          effects: { glory: 1, rancor: 1 }
+
+- id: al_norse_w3_val_mortal_prayer
+  status: draft
+  scene: [night]
+  title: "Lời cầu từ dưới trần"
+  text: "Một lời khấn mỏng như khói bay lên đại sảnh. Có người ở ven biển đang nhắc tên bạn khi rót rượu xuống đất."
+  realms: [valhalla]
+  weight: 2
+  choices:
+    - id: answer
+      label: "Nâng sừng đáp lại về phía lời khấn"
+      outcomes:
+        - weight: 1
+          text: "Bạn rót một giọt mật ong ra sàn. Khói tan, và bạn biết có người ở dưới kia chưa quên mình."
+          effects: { glory: 1, rancor: -1 }
+    - id: let_go
+      label: "Để lời khấn trôi qua, không đáp"
+      outcomes:
+        - weight: 1
+          text: "Khói mỏng dần. Bạn tự nhủ rằng người sống cần được sống, không cần bạn nhớ họ mãi."
+          effects: { spirit: 1, glory: -1 }
+
+- id: al_norse_w3_val_wrestle_giant
+  status: draft
+  scene: [day, fire]
+  title: "Đấu vật với người to xác"
+  text: "Ngoài sân có một Einherjar to gấp đôi bạn, thách mọi người đấu vật. Mấy người đã nằm sấp, và cả sân đang cười."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: try
+      label: "Bước vào đấu dù biết mình nhỏ hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn bị nhấc bổng và ném đi, nhưng đã chạm được vào chân hắn. Cả sân vỗ tay cho cú ngã ấy."
+          effects: { glory: 1, spirit: -1 }
+    - id: trick
+      label: "Rủ hắn thi uống mật ong thay cho đấu vật"
+      outcomes:
+        - weight: 1
+          text: "Hắn nhận lời. Bạn thua cuộc thi, nhưng cả sân nhớ cái cách bạn đứng dậy rồi cười."
+          effects: { spirit: 1, glory: 1 }
+
+- id: al_norse_w3_val_quiet_corner
+  status: draft
+  scene: [night, fire]
+  title: "Góc yên tĩnh trong sảnh"
+  text: "Giữa đại sảnh ồn ào có một góc nhỏ, nơi một người lặng lẽ mài kiếm mỗi tối. Chỗ ngồi cạnh người ấy còn trống."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: sit
+      label: "Ngồi xuống, không nói gì"
+      outcomes:
+        - weight: 1
+          text: "Tiếng đá mài đều đều đưa bạn vào một khoảng yên tĩnh hiếm có giữa cảnh náo nhiệt."
+          effects: { spirit: 1, rancor: -1 }
+    - id: ask
+      label: "Hỏi người ấy vì sao không dự tiệc"
+      outcomes:
+        - weight: 1
+          text: "Người ấy trả lời rằng mình đang chờ ngày phải dùng đến thanh kiếm này. Bạn nghe mà thấy ớn lạnh."
+          effects: { glory: 1, spirit: -1 }
+
+- id: al_norse_w3_val_odin_riddle
+  status: draft
+  sensitive: true
+  scene: [night, throne]
+  title: "Câu đố của ông lão một mắt"
+  text: "Một ông già đội mũ rộng vành, chỉ có một mắt, hỏi bạn một câu đố trước cả sảnh. Ai trả lời được thì được ngồi cạnh ngài, ai không thì phải hát một bài."
+  realms: [valhalla]
+  weight: 2
+  choices:
+    - id: answer
+      label: "Trả lời thật lòng điều bạn nghĩ"
+      outcomes:
+        - weight: 1
+          text: "Câu trả lời không hẳn đúng, nhưng ngài cười, bảo đó là câu trả lời của một người từng sống thật."
+          effects: { glory: 2, spirit: -1 }
+    - id: sing
+      label: "Nhận hát một bài để khỏi đoán"
+      outcomes:
+        - weight: 1
+          text: "Giọng bạn run, nhưng cả sảnh hát hòa theo ở đoạn điệp khúc. Bạn không nhớ đã vui đến thế từ bao giờ."
+          effects: { spirit: 1, glory: 1 }
+
+- id: al_norse_w3_val_absent_share
+  status: draft
+  scene: [night, fire]
+  title: "Phần của người vắng mặt"
+  text: "Bàn bên cạnh có một chỗ trống, người ngồi đó vừa bị gọi đi nơi khác. Phần thịt của người ấy vẫn nguyên trên đĩa."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: keep
+      label: "Giữ phần ấy cho người trở về"
+      outcomes:
+        - weight: 1
+          text: "Khi người ấy về, thịt vẫn còn ấm trong tấm vải bạn phủ lên. Người ấy ăn mà không nói được lời nào."
+          effects: { glory: 1, spirit: 1 }
+    - id: share
+      label: "Chia phần ấy cho người đói bụng nhất"
+      outcomes:
+        - weight: 1
+          text: "Người nhận ăn ngấu nghiến rồi nhìn bạn biết ơn. Chẳng ai trách bạn, vì ở đây bữa nào cũng đủ."
+          effects: { spirit: 1 }
+
+- id: al_norse_w3_val_witness_quarrel
+  status: draft
+  sensitive: true
+  scene: [day, fire]
+  title: "Làm chứng cho một chiến công"
+  text: "Hai Einherjar cãi nhau về một chiến công và nhờ bạn làm chứng. Cả hai đều nói thật theo cách của mình."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: fair
+      label: "Nói rằng cả hai đều có phần"
+      outcomes:
+        - weight: 1
+          text: "Hai người im lặng một lúc rồi cùng nâng sừng. Câu nói của bạn được nhắc lại nhiều bữa sau."
+          effects: { glory: 1, rancor: -1 }
+    - id: side
+      label: "Đứng về phía người bạn quý hơn"
+      outcomes:
+        - weight: 1
+          text: "Người kia lặng lẽ quay đi. Bạn thắng cuộc cãi mà mất đi một người quen."
+          effects: { glory: 1, rancor: 1 }
+
+- id: al_norse_w3_val_dawn_cockerel
+  status: draft
+  scene: [day]
+  title: "Con gà vàng gáy sáng"
+  text: "Con gà vàng Gullinkambi gáy trên mái, đánh thức các chiến binh dậy cho một ngày giao đấu nữa. Hôm nay bạn đã dậy trước nó."
+  realms: [valhalla]
+  weight: 3
+  choices:
+    - id: walk
+      label: "Ra sân đi dạo một mình trước khi mọi người dậy"
+      outcomes:
+        - weight: 1
+          text: "Sân vắng lặng, cát còn nguyên dấu chân hôm qua. Bạn đứng đó khá lâu, thấy lòng yên hiếm có."
+          effects: { spirit: 1, rancor: -1 }
+    - id: drill
+      label: "Luyện kiếm một mình cho nóng người"
+      outcomes:
+        - weight: 1
+          text: "Khi mọi người ra sân, bạn đã đẫm mồ hôi. Họ nhìn bạn khác đi một chút."
+          effects: { glory: 1, spirit: -1 }
+
+- id: al_norse_w3_val_forgotten_name
+  status: draft
+  scene: [night, fire]
+  title: "Quên mất tên mình"
+  text: "Có một đêm bạn không nhớ nổi tên mình khi còn sống. Một Valkyrie ngồi xuống nói rằng ở đây điều ấy xảy ra với nhiều người, và bạn không cần hoảng."
+  realms: [valhalla]
+  weight: 2
+  choices:
+    - id: ask
+      label: "Nhờ nàng nhắc lại những gì nàng biết về bạn"
+      outcomes:
+        - weight: 1
+          text: "Nàng kể về một trận đánh bạn đã quên. Nghe xong bạn nhớ ra cả tên mình."
+          effects: { glory: 1, spirit: 1 }
+    - id: new_name
+      label: "Để mọi người gọi bạn bằng một tên mới ở đây"
+      outcomes:
+        - weight: 1
+          text: "Cả bàn thử vài cái tên rồi chọn một. Bạn mang nó như chiếc áo mới, hơi rộng nhưng ấm."
+          effects: { spirit: 1, rancor: -1 }
+
+- id: al_norse_w3_val_bifrost
+  status: draft
+  scene: [night, fog]
+  title: "Cầu Bifröst lúc rạng"
+  text: "Từ ngưỡng sảnh bạn thấy cầu Bifröst sáng như cầu vồng. Heimdall, người gác cầu, hỏi bạn có muốn đứng cùng ngài một đêm nghe cỏ mọc."
+  realms: [valhalla]
+  weight: 2
+  choices:
+    - id: stay
+      label: "Ở lại đứng cùng ngài suốt đêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe tiếng len mọc trên lưng cừu xa và tiếng gió chạm lá. Ngài bảo ngài nghe nhiều như vậy mỗi đêm."
+          effects: { glory: 1, spirit: 1 }
+    - id: decline
+      label: "Cảm ơn rồi quay về sảnh"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngoái lại, thấy ngài vẫn đứng đó, nhỏ bé giữa ánh cầu vồng."
+          effects: { spirit: 1, rancor: -1 }
+
+- id: al_norse_w3_val_last_toast
+  status: draft
+  sensitive: true
+  scene: [night, fire, throne]
+  title: "Chén cuối trước trận lớn"
+  text: "Có tin rằng cả sảnh sắp bị gọi đi chiến đấu, có thể là đêm nay, có thể là nhiều năm nữa. Người ta rót chén cuối và chờ ai đó đứng lên nói vài lời."
+  realms: [valhalla]
+  weight: 2
+  choices:
+    - id: speak
+      label: "Đứng lên nói về những người đã cùng bạn ngồi đây"
+      outcomes:
+        - weight: 1
+          text: "Giọng bạn nghẹn ở câu cuối. Không ai cười, và mọi chiếc sừng cùng giơ lên."
+          effects: { glory: 2, spirit: -1 }
+    - id: silent
+      label: "Nâng sừng im lặng cùng mọi người"
+      outcomes:
+        - weight: 1
+          text: "Cả sảnh uống cạn không một lời. Nỗi sợ vẫn còn, nhưng bạn không còn phải mang nó một mình."
+          effects: { spirit: 1, rancor: -1 }
+
+# --- Hel ---
+
+- id: al_norse_w3_hel_gate_garm
+  status: draft
+  scene: [night, fog]
+  title: "Con chó Garm ở cửa hang"
+  text: "Con chó Garm nằm canh cửa hang Gnipahellir, bộ ngực dính máu khô. Nó nhìn bạn đi qua, không sủa, như đang cân xem bạn thuộc về nơi nào."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: pass
+      label: "Bước qua, mắt nhìn thẳng"
+      outcomes:
+        - weight: 1
+          text: "Nó gầm khẽ rồi nằm xuống. Bạn bước tiếp, tim đập mạnh nhưng chân không chùn."
+          effects: { glory: 1, spirit: -1 }
+    - id: bone
+      label: "Đặt xuống trước mặt nó một khúc bánh khô"
+      outcomes:
+        - weight: 1
+          text: "Nó ngửi rồi liếm sạch. Từ đó mỗi lần đi ngang, nó ngẩng đầu nhìn bạn như quen mặt."
+          effects: { rancor: -1, spirit: 1 }
+
+- id: al_norse_w3_hel_wall_queen
+  status: draft
+  sensitive: true
+  scene: [night, throne]
+  title: "Ghế của nữ thần"
+  text: "Trong đại sảnh Éljúðnir, nữ thần Hel ngồi trên ghế đá, nửa mặt sống, nửa mặt chết. Bà hỏi bạn có điều gì xin được gửi lên những người còn đang sống."
+  realms: [hel]
+  weight: 2
+  choices:
+    - id: message
+      label: "Nhờ bà chuyển một lời nhắn bình yên"
+      outcomes:
+        - weight: 1
+          text: "Bà không hứa gì, nhưng bạn thấy lời nhắn nhẹ hẳn đi sau khi nói ra."
+          effects: { rancor: -1, spirit: 1 }
+    - id: nothing
+      label: "Cúi đầu, nói rằng bạn không xin gì"
+      outcomes:
+        - weight: 1
+          text: "Bà gật nhẹ. Bạn nhận ra lần đầu tiên mình không đòi hỏi một điều gì."
+          effects: { glory: 1, spirit: 1 }
+
+- id: al_norse_w3_hel_balder_mourning
+  status: draft
+  scene: [night, fog]
+  title: "Chỗ ngồi chờ của Baldr"
+  text: "Ở góc xa của đại sảnh có một chiếc ghế chạm hoa, nơi Baldr ngồi chờ ngày được trở về. Ai đi ngang cũng khẽ cúi đầu."
+  realms: [hel]
+  weight: 2
+  choices:
+    - id: bow
+      label: "Cúi đầu như mọi người"
+      outcomes:
+        - weight: 1
+          text: "Chiếc ghế chạm hoa vẫn im lặng, nhưng ở đây ai cũng biết mình đang chờ cùng nhau."
+          effects: { glory: 1, rancor: -1 }
+    - id: sit_near
+      label: "Ngồi cạnh một lúc để ngài đỡ lẻ loi"
+      outcomes:
+        - weight: 1
+          text: "Một người khác lại ngồi xuống cạnh bạn, rồi thêm một người nữa. Chỗ ấy ấm dần lên theo cách lạ lùng."
+          effects: { spirit: 1, glory: 1 }
+
+- id: al_norse_w3_hel_straw_death
+  status: draft
+  scene: [night, fog]
+  title: "Chết trên giường rơm"
+  text: "Một người già đến Hel, nằm run rẩy vì tủi, bảo mình chết trên giường rơm chứ không chết giữa chiến trường. Có người trong sảnh quay mặt đi."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: comfort
+      label: "Ngồi xuống bên và nói rằng cái chết nào cũng đến hạn"
+      outcomes:
+        - weight: 1
+          text: "Người già nắm tay bạn thật chặt. Bạn thấy giữa hai bàn tay có một thứ gì đó vững hơn lời nói."
+          effects: { spirit: 1, rancor: -1 }
+    - id: silent
+      label: "Lặng lẽ đặt một tấm da lên vai người ấy"
+      outcomes:
+        - weight: 1
+          text: "Người già không nói gì, chỉ kéo tấm da lên che đôi vai gầy. Lát sau bạn thấy họ đã ngủ."
+          effects: { glory: 1, spirit: 1 }
+
+- id: al_norse_w3_hel_frost_loom
+  status: draft
+  scene: [night, fog]
+  title: "Khung dệt băng"
+  text: "Các bà cụ ở Hel dệt vải từ sương và sợi băng, rồi hỏi bạn có muốn dệt thử một mảnh. Sợi mỏng, dễ đứt, nhưng ai dệt xong cũng thấy lòng bớt trống."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: weave
+      label: "Ngồi xuống dệt cùng"
+      outcomes:
+        - weight: 1
+          text: "Mảnh vải của bạn xiêu vẹo nhưng chắc tay. Các bà cụ treo nó lên giữa những mảnh đẹp hơn."
+          effects: { glory: 1, rancor: -1 }
+    - id: watch
+      label: "Chỉ ngồi xem họ dệt"
+      outcomes:
+        - weight: 1
+          text: "Tiếng thoi đều đều như nhịp thở. Bạn xem đến khi ngủ gật mà không hay."
+          effects: { spirit: 1 }
+
+- id: al_norse_w3_hel_naglfar
+  status: draft
+  sensitive: true
+  scene: [night, snow]
+  title: "Móng tay người chết"
+  text: "Người ta bảo con thuyền Naglfar của ngày tận thế được đóng từ móng tay những kẻ chết. Một bà cụ cẩn thận cắt móng tay cho mọi người để thuyền đừng thành sớm."
+  realms: [hel]
+  weight: 2
+  choices:
+    - id: cut
+      label: "Đưa tay cho bà cắt, để làm chậm ngày ấy"
+      outcomes:
+        - weight: 1
+          text: "Bà cắt rất khẽ rồi giấu móng đi. Bạn thấy mình đã làm được một việc nhỏ chống lại số phận."
+          effects: { glory: 1, rancor: -1 }
+    - id: laugh
+      label: "Cười và bảo chuyện ấy chỉ là lời ru dỗ trẻ"
+      outcomes:
+        - weight: 1
+          text: "Bà không giận, chỉ khẽ lắc đầu. Cả đêm đó bạn không ngủ ngon."
+          effects: { rancor: 1, spirit: -1 }
+
+- id: al_norse_w3_hel_barrow_name
+  status: draft
+  scene: [night, fog]
+  title: "Tên được gọi từ gò mộ"
+  text: "Ở trần gian, ai đó đang đứng trên gò mộ của bạn và gọi tên bạn. Tiếng gọi lọt qua sương Hel, nhỏ và run."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: answer
+      label: "Đáp lại dù biết họ không nghe được"
+      outcomes:
+        - weight: 1
+          text: "Giọng bạn tan vào sương, nhưng người đứng trên gò dường như ngẩng lên. Bạn cảm thấy mình được nhớ."
+          effects: { glory: 1, rancor: -1 }
+    - id: turn
+      label: "Quay đi để họ khỏi nhớ thêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn bước vào sương sâu hơn. Tiếng gọi nhạt dần, và lòng bạn nặng mà thanh thản."
+          effects: { spirit: 1, glory: -1 }
+
+- id: al_norse_w3_hel_shared_bread
+  status: draft
+  scene: [night, fog]
+  title: "Bánh chia đôi"
+  text: "Ở Hel không ai đói, nhưng người ta vẫn giữ lệ chia bánh khi một hồn mới đến. Một cô bé, hồn mới, đang cầm nửa ổ bánh nhìn quanh."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: sit
+      label: "Ngồi xuống cạnh bé và chia bánh"
+      outcomes:
+        - weight: 1
+          text: "Bé ăn từng miếng nhỏ, kể chuyện mẹ mình. Bạn nghe hết, dù nghe mãi cũng không thấy chán."
+          effects: { spirit: 1, rancor: -1 }
+    - id: send
+      label: "Chỉ bé đến bếp lửa chung, nơi có người lớn"
+      outcomes:
+        - weight: 1
+          text: "Bé cảm ơn rồi đi. Bạn thấy mình hơi lạnh nhạt, nhưng ở đó có nhiều người hơn bạn."
+          effects: { glory: 1, spirit: -1 }
+
+- id: al_norse_w3_hel_naming_dead
+  status: draft
+  scene: [night, fog]
+  title: "Đọc tên người đã khuất"
+  text: "Mỗi tối một người đứng lên đọc tên những ai đã ở Hel từ lâu để họ khỏi bị lãng quên. Tối nay người ấy mệt và hỏi bạn có đọc thay không."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: read
+      label: "Nhận đọc thay, từng cái tên một"
+      outcomes:
+        - weight: 1
+          text: "Có những tên bạn đọc sai, và có người sửa nhẹ từ đám đông. Đến cuối, cả sảnh cùng đọc với bạn."
+          effects: { glory: 1, spirit: 1 }
+    - id: decline
+      label: "Từ chối vì sợ đọc sai"
+      outcomes:
+        - weight: 1
+          text: "Một người khác đứng lên thế chỗ. Bạn ngồi nghe, thầm hứa lần sau sẽ đứng dậy."
+          effects: { rancor: 1, spirit: 1 }
+
+- id: al_norse_w3_hel_unsaid_words
+  status: draft
+  scene: [night, fog]
+  title: "Lời chưa kịp nói"
+  text: "Bạn nhớ người cuối cùng ở bên giường lúc bạn chết, và điều bạn chưa kịp nói với họ. Một linh hồn già cạnh bạn hỏi bạn đang nghĩ gì."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: confess
+      label: "Nói thật cho người ấy nghe"
+      outcomes:
+        - weight: 1
+          text: "Người già nghe xong, khẽ bảo rằng lời ấy đã được nghe từ lâu rồi. Bạn ngồi im, thấy mắt cay."
+          effects: { rancor: -2, spirit: 1 }
+    - id: hold
+      label: "Giữ kín, lắc đầu bảo không có gì"
+      outcomes:
+        - weight: 1
+          text: "Người già không gặng hỏi. Bạn nhìn ngọn lửa xanh mà thấy lời ấy vẫn nằm đó."
+          effects: { rancor: 1, spirit: -1 }
+
+- id: al_norse_w3_hel_bridge_modgud
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Cầu Gjallarbrú"
+  text: "Ở đầu cầu vàng bắc qua sông Gjöll, cô gái canh cầu Móðguðr hỏi tên từng người qua. Nàng bảo bạn đi nhẹ như một linh hồn còn chưa quen với cái chết."
+  realms: [hel]
+  weight: 2
+  choices:
+    - id: say_name
+      label: "Nói tên mình rõ ràng"
+      outcomes:
+        - weight: 1
+          text: "Nàng nhắc lại tên bạn, rồi mỉm cười nhẹ như một người quen lâu năm."
+          effects: { glory: 1, spirit: 1 }
+    - id: ask
+      label: "Hỏi nàng đã đứng đây bao lâu"
+      outcomes:
+        - weight: 1
+          text: "Nàng bảo từ trước khi có ai đếm. Bạn đứng cạnh nàng một lúc, nghe sông Gjöll chảy."
+          effects: { glory: 1, rancor: -1 }
+
+- id: al_norse_w3_hel_old_feud
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Mối thù ở dưới trần"
+  text: "Bạn thấy kẻ từng hại gia đình mình ngồi ở cuối sảnh. Ở đây người ấy bé nhỏ, im lặng, không còn gì để giương lên."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: confront
+      label: "Đến gần nói rõ điều bạn chưa từng nói"
+      outcomes:
+        - weight: 1
+          text: "Người ấy nghe, không chối, không cãi. Bạn nói hết, và thấy cơn giận lắng xuống lạ lùng."
+          effects: { rancor: -2, spirit: -1 }
+    - id: leave
+      label: "Dời sang bếp lửa khác ngồi"
+      outcomes:
+        - weight: 1
+          text: "Bạn tránh được một cuộc cãi vã, nhưng nỗi giận vẫn dõi theo bạn từ cuối sảnh."
+          effects: { rancor: 1, spirit: 1 }
+
+- id: al_norse_w3_hel_warm_stone
+  status: draft
+  scene: [night, fog]
+  title: "Hòn đá còn ấm"
+  text: "Bạn tìm thấy một hòn đá giữ được chút hơi ấm lạ giữa cái lạnh của Hel. Chỉ có một hòn, và cạnh đó có người đang run."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: give
+      label: "Trao hòn đá cho người đang run"
+      outcomes:
+        - weight: 1
+          text: "Người ấy ôm hòn đá, khẽ gật đầu cảm ơn. Bàn tay bạn nguội đi, nhưng lòng thì không."
+          effects: { glory: 1, spirit: 1 }
+    - id: share
+      label: "Đặt hòn đá giữa hai người, cùng hơ tay"
+      outcomes:
+        - weight: 1
+          text: "Hai người ngồi sát nhau quanh hòn đá, kể cho nhau nghe tên quê mình."
+          effects: { spirit: 1, rancor: -1 }
+
+- id: al_norse_w3_hel_valkyrie_calling
+  status: draft
+  scene: [day, fog]
+  title: "Tiếng gọi của Valkyrie"
+  text: "Một Valkyrie hiện giữa sương, hỏi bạn có từng ngã xuống trong một trận nào xứng đáng không. Nàng đang tìm những người còn bị bỏ sót."
+  realms: [hel]
+  weight: 2
+  choices:
+    - id: tell
+      label: "Kể lại một việc bạn đã làm cho người khác"
+      outcomes:
+        - weight: 1
+          text: "Nàng nghe hết, gật đầu, rồi ghi nhớ điều gì đó vào lòng. Bạn thấy mình được đo bằng một thước khác."
+          effects: { glory: 2, spirit: -1 }
+    - id: refuse
+      label: "Nói rằng bạn đã quen với chỗ này"
+      outcomes:
+        - weight: 1
+          text: "Nàng cười, không ép. Bạn ngồi lại, thấy nơi này đã thành nhà mình lúc nào không hay."
+          effects: { rancor: -1, spirit: 1 }
+
+- id: al_norse_w3_hel_old_song
+  status: draft
+  scene: [night, fog]
+  title: "Khúc hát ru từ trần gian"
+  text: "Từ xa lọt xuống một khúc hát ru mà mẹ bạn từng hát. Bạn không biết ai hát, hay chỉ là ký ức của mình."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: hum
+      label: "Hát theo khe khẽ"
+      outcomes:
+        - weight: 1
+          text: "Vài người xung quanh cũng ngân nga theo. Khúc ru nhẹ trải ra khắp sảnh như một tấm chăn."
+          effects: { spirit: 1, rancor: -1 }
+    - id: still
+      label: "Ngồi im nghe cho đến khi tắt hẳn"
+      outcomes:
+        - weight: 1
+          text: "Khúc ru tắt dần. Bạn ngồi thêm một lúc trong im lặng, chưa muốn ai nói gì."
+          effects: { glory: 1, spirit: 1 }
+
+- id: al_norse_w3_hel_empty_cup
+  status: draft
+  scene: [night, fog]
+  title: "Chén không ai uống"
+  text: "Trên bàn dài có một chiếc chén đầy mà không ai chạm tới, của người chưa bao giờ đến. Người ta cứ rót, từ năm này qua năm khác."
+  realms: [hel]
+  weight: 2
+  choices:
+    - id: drink
+      label: "Uống thay người ấy một ngụm"
+      outcomes:
+        - weight: 1
+          text: "Rượu nhạt và lạnh, nhưng có vị của một lời chúc. Bạn đặt chén xuống, thấy mình đã nhận hộ một món quà."
+          effects: { glory: 1, spirit: 1 }
+    - id: pour
+      label: "Rót thêm cho chén đầy mãi"
+      outcomes:
+        - weight: 1
+          text: "Cả bàn lặng lẽ nhìn bạn rót. Một người khẽ bảo cảm ơn, dù không rõ cho ai."
+          effects: { rancor: -1, glory: 1 }
+
+- id: al_norse_w3_hel_cold_forge
+  status: draft
+  scene: [night, fire]
+  title: "Lò rèn nguội"
+  text: "Một người thợ rèn ở Hel gõ búa lên đe suốt ngày, dù chẳng có gì để rèn và lửa chỉ xanh nhợt. Ông hỏi bạn có muốn đứng cạnh kéo ống thổi."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: help
+      label: "Nhận kéo ống thổi cùng ông"
+      outcomes:
+        - weight: 1
+          text: "Lửa không đỏ lên nhưng tiếng gõ có nhịp. Cả buổi bạn thấy hai người như đang làm một việc có nghĩa."
+          effects: { glory: 1, spirit: 1 }
+    - id: ask
+      label: "Hỏi ông vì sao vẫn rèn khi chẳng có gì để rèn"
+      outcomes:
+        - weight: 1
+          text: "Ông bảo tay phải biết việc khi ngày ấy đến. Bạn gật đầu, không nói thêm."
+          effects: { glory: 1, rancor: -1 }
+
+- id: al_norse_w3_hel_unburied
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Người không có gò mộ"
+  text: "Một linh hồn ngồi riêng một góc, bảo rằng thi thể mình chẳng được chôn cất tử tế nên chưa ai gọi tên. Người ấy chẳng trách ai, chỉ im lặng."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: name
+      label: "Gọi tên người ấy to lên trong sảnh"
+      outcomes:
+        - weight: 1
+          text: "Cả sảnh cùng quay lại. Người ấy ngẩng đầu, và đôi vai chùng xuống như vừa trút được tảng đá."
+          effects: { glory: 1, rancor: -1 }
+    - id: sit
+      label: "Ngồi xuống bên, không nói gì"
+      outcomes:
+        - weight: 1
+          text: "Hai người ngồi bên nhau cả đêm. Sáng ra người ấy bảo rằng có ai ngồi cạnh cũng đủ rồi."
+          effects: { spirit: 1, glory: 1 }
+
+- id: al_norse_w3_hel_frozen_river
+  status: draft
+  scene: [day, snow]
+  title: "Dòng sông đóng băng"
+  text: "Con sông Élivágar chảy qua Hel đã đóng băng cứng đến lòng sông. Có người nhảy lên băng trượt chơi như trẻ con, và mời bạn nhập hội."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: slide
+      label: "Chạy lên băng trượt cùng họ"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngã ba lần và cười cả ba lần. Ở Hel mà vẫn còn được cười như thế thật là lạ."
+          effects: { spirit: 1, rancor: -1 }
+    - id: bank
+      label: "Ngồi trên bờ vỗ tay cổ vũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn xem họ chơi, thấy mình như đang xem lại thời ấu thơ của chính mình."
+          effects: { glory: 1, spirit: 1 }
+
+- id: al_norse_w3_hel_wolf_pack
+  status: draft
+  sensitive: true
+  scene: [night, snow]
+  title: "Đàn sói ở bìa sương"
+  text: "Đàn sói của vùng Járnviðr lảng vảng ở bìa sương, mắt đỏ như than. Người ta bảo chúng đang đợi một ngày được thả ra."
+  realms: [hel]
+  weight: 2
+  choices:
+    - id: stare
+      label: "Đứng nhìn thẳng vào chúng"
+      outcomes:
+        - weight: 1
+          text: "Con đầu đàn quay đi trước. Bạn run tay, nhưng biết mình không lùi."
+          effects: { glory: 1, spirit: -1 }
+    - id: fire
+      label: "Nhóm một đống lửa cho các hồn mới đỡ sợ"
+      outcomes:
+        - weight: 1
+          text: "Lửa xanh nhợt nhạt, nhưng các hồn mới xúm lại. Bạn nghe tiếng thì thầm của họ như tiếng cầu nguyện."
+          effects: { glory: 1, rancor: -1 }
+
+- id: al_norse_w3_hel_moss_bed
+  status: draft
+  scene: [night, fog]
+  title: "Chỗ ngủ phủ rêu"
+  text: "Một bà cụ chỉ cho bạn chỗ ngủ phủ rêu, bảo rằng nằm đó thì giấc ngủ nhẹ và không mơ. Bà nói đã giữ chỗ ấy cho một người cả trăm năm nay."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: take
+      label: "Nhận chỗ nằm với lòng biết ơn"
+      outcomes:
+        - weight: 1
+          text: "Rêu mát và mềm. Bạn ngủ một giấc sâu, và khi tỉnh thấy mình nhẹ như chiếc lá."
+          effects: { spirit: 2, glory: -1 }
+    - id: yield
+      label: "Nhường chỗ cho người run rẩy hơn"
+      outcomes:
+        - weight: 1
+          text: "Bà cụ nhìn bạn rất lâu rồi gật đầu. Bạn ngồi canh cho người ấy ngủ."
+          effects: { glory: 1, rancor: -1 }
+
+- id: al_norse_w3_hel_wayfarer
+  status: draft
+  scene: [night, fog]
+  title: "Kẻ lữ hành từ phương Nam"
+  text: "Một linh hồn từ miền đất xa, nơi người ta không thờ các thần Bắc Âu, lạc vào Hel và ngơ ngác hỏi đường. Người ấy nói tiếng lạ mà bạn vẫn đoán được ý."
+  realms: [hel]
+  weight: 2
+  choices:
+    - id: guide
+      label: "Dẫn người ấy đi cùng và chỉ chỗ ngồi"
+      outcomes:
+        - weight: 1
+          text: "Hai người đi bên nhau không cần hiểu hết lời nhau. Ở cuối đường, người ấy mỉm cười và chỉ lên ngực mình."
+          effects: { spirit: 1, glory: 1 }
+    - id: point
+      label: "Chỉ hướng đến cửa tái sinh rồi thôi"
+      outcomes:
+        - weight: 1
+          text: "Người ấy cúi đầu cảm ơn rồi bước về hướng bạn chỉ. Bạn ngẫm, không rõ mình giúp hay bỏ rơi."
+          effects: { rancor: 1, spirit: 1 }
+
+- id: al_norse_w3_hel_unfinished_tale
+  status: draft
+  scene: [night, fire]
+  title: "Câu chuyện dang dở"
+  text: "Một người kể chuyện già bỗng quên đoạn cuối câu chuyện đang kể dở. Cả sảnh nhìn ông, và ông nhìn bạn như xin giúp."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: finish
+      label: "Bịa đoạn kết cho trọn chuyện"
+      outcomes:
+        - weight: 1
+          text: "Đoạn kết của bạn vụng về, nhưng người nghe vỗ tay. Ông già thở ra, rồi bắt đầu một chuyện khác."
+          effects: { glory: 1, spirit: 1 }
+    - id: leave
+      label: "Để chuyện dang dở, nhắc ông kể lại vào đêm khác"
+      outcomes:
+        - weight: 1
+          text: "Cả sảnh gật gù. Có những chuyện, để dở thì nhớ lâu hơn."
+          effects: { rancor: -1, glory: 1 }
+
+- id: al_norse_w3_hel_pledge_return
+  status: draft
+  scene: [night, fog]
+  title: "Lời hẹn trở về"
+  text: "Một người sắp đến Cửa tái sinh nắm tay bạn, hứa sẽ kể cho bạn nghe thế giới trần ra sao nếu họ kịp nhớ. Họ biết lời hứa ấy gần như không thể giữ."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: accept
+      label: "Gật đầu và chúc người ấy thượng lộ bình an"
+      outcomes:
+        - weight: 1
+          text: "Người ấy bước đi, ngoái lại một lần. Bạn biết lời hứa đã đủ, dù chẳng bao giờ được thực hiện."
+          effects: { glory: 1, rancor: -1 }
+    - id: refuse
+      label: "Bảo người ấy đừng hứa những điều không giữ được"
+      outcomes:
+        - weight: 1
+          text: "Người ấy cúi đầu, rồi cười buồn. Lời bạn thật, và chính vì thật nên cả hai đều nhớ."
+          effects: { spirit: 1, glory: -1 }
+
+- id: al_norse_w3_hel_ragnarok_count
+  status: draft
+  sensitive: true
+  scene: [night, snow]
+  title: "Vạch đếm trên tường"
+  text: "Trên tường đá có người khắc vạch để đếm số năm trước ngày tận thế. Ai cũng có một cái vạch riêng, và người ta mời bạn khắc cái của mình."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: carve
+      label: "Khắc vạch cùng mọi người"
+      outcomes:
+        - weight: 1
+          text: "Nét khắc của bạn nằm giữa hàng ngàn nét khác. Bạn thấy mình là một phần của một cuộc chờ đợi lớn."
+          effects: { glory: 1, rancor: 1 }
+    - id: smooth
+      label: "Xoa nhẵn một chỗ trên tường và ngồi tựa vào"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi tựa, không khắc, không đếm. Bên cạnh có người nhìn bạn như bắt đầu muốn làm theo."
+          effects: { rancor: -1, spirit: 1 }
+
+- id: al_norse_w3_hel_child_dead
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Đứa trẻ hỏi về cha mẹ"
+  text: "Một đứa trẻ ngồi ở ngưỡng cửa hỏi bạn khi nào cha mẹ nó sẽ đến. Nó hỏi bằng giọng không biết rằng điều đó có thể là rất lâu."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: story
+      label: "Kể cho bé nghe một câu chuyện để bé chờ cho vui"
+      outcomes:
+        - weight: 1
+          text: "Bé nghe mê mẩn rồi tựa đầu vào vai bạn. Bạn kể chậm lại để câu chuyện dài hơn."
+          effects: { spirit: 1, rancor: -1 }
+    - id: honest
+      label: "Nói thật rằng chưa biết, nhưng bé không phải chờ một mình"
+      outcomes:
+        - weight: 1
+          text: "Bé im lặng một lúc rồi gật đầu. Bé nắm lấy vạt áo bạn và không buông."
+          effects: { glory: 1, spirit: 1 }
+
+- id: al_norse_w3_hel_two_halls
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Hai đại sảnh"
+  text: "Từ ngưỡng cửa Hel bạn thấy xa xa ánh vàng của Valhalla. Có người bảo họ chưa từng ghen với nơi ấy, và có người nói dối rất vụng."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: admit
+      label: "Thừa nhận rằng đôi khi bạn có ghen"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm bật cười nhẹ nhõm. Sau đó mọi người thôi nói dối và kể nhiều chuyện thật hơn."
+          effects: { rancor: -1, spirit: 1 }
+    - id: deny
+      label: "Nói rằng bạn thích sự yên tĩnh của Hel hơn"
+      outcomes:
+        - weight: 1
+          text: "Câu nói nghe vừa đúng vừa không đúng. Bạn tự hỏi mình đã nói cho họ hay cho chính mình."
+          effects: { glory: 1, rancor: 1 }
+
+- id: al_norse_w3_hel_mist_garden
+  status: draft
+  scene: [day, fog]
+  title: "Vườn sương"
+  text: "Giữa Hel có một mảnh vườn nhỏ, nơi các linh hồn trồng thứ cỏ xanh nhợt lên từ đá. Chẳng ai ăn được, nhưng ai cũng tưới."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: tend
+      label: "Nhận chăm một luống nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Cỏ lên chậm, mỗi ngày bạn đều ra xem. Cái việc chẳng ai cần ấy lại giữ bạn vững."
+          effects: { spirit: 1, glory: 1 }
+    - id: sit
+      label: "Ngồi bên bờ vườn nhìn người khác làm"
+      outcomes:
+        - weight: 1
+          text: "Mùi đất ẩm làm bạn nhớ đồng quê. Bạn ngồi đó đến khi sương xuống."
+          effects: { rancor: -1, spirit: 1 }
+
+- id: al_norse_w3_hel_hunted_by_dream
+  status: draft
+  scene: [night, fog]
+  title: "Cơn ác mộng giữa Hel"
+  text: "Giữa giấc ngủ nông của Hel bạn thấy lại giây phút cuối đời mình. Bạn choàng tỉnh, thở dốc, và một linh hồn ngồi cạnh đã chờ sẵn."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: share
+      label: "Kể giấc mơ cho người ấy nghe"
+      outcomes:
+        - weight: 1
+          text: "Người ấy nói rằng họ cũng thấy y như vậy mỗi đêm. Hai người ngồi nhìn lửa xanh cho đến sáng."
+          effects: { rancor: -1, spirit: 1 }
+    - id: bear
+      label: "Lau mồ hôi, bảo mình không sao"
+      outcomes:
+        - weight: 1
+          text: "Người ấy không hỏi thêm, chỉ để bình nước bên cạnh bạn. Bạn uống, thấy mình đỡ run."
+          effects: { glory: 1, spirit: -1 }
+
+- id: al_norse_w3_hel_last_fire
+  status: draft
+  scene: [night, fire]
+  title: "Ngọn lửa cuối đêm"
+  text: "Khi cả sảnh đã ngủ, ngọn lửa xanh còn lại chỉ bằng lòng bàn tay. Có người phải ở lại giữ nó, vì ai cũng nói Hel mà tắt lửa thì ngày tận thế sẽ đến sớm."
+  realms: [hel]
+  weight: 3
+  choices:
+    - id: keep
+      label: "Ở lại giữ lửa đến sáng"
+      outcomes:
+        - weight: 1
+          text: "Bạn thức cùng ngọn lửa bé, khẽ thêm từng thanh sương khô. Sáng ra có người đặt tay lên vai bạn nhưng không nói gì."
+          effects: { glory: 1, spirit: -1 }
+    - id: share
+      label: "Gọi thêm một người cùng thức cho đỡ lẻ loi"
+      outcomes:
+        - weight: 1
+          text: "Hai người thay nhau canh, kể nhau nghe chuyện cũ. Ngọn lửa bé không tắt, và đêm bớt dài."
+          effects: { spirit: 1, rancor: -1 }

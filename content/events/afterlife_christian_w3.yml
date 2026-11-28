@@ -1,0 +1,1130 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events of Christianity, wave 3: Paradise, Purgatory, Limbo, the toll-houses and the nine circles (Dante's
+# structure, public domain). Faithful to Catholic and Orthodox tradition; no mockery; every circle leaves a way up
+# (ADR 0002). Touches the dead and sacred matters, so every card is sensitive. All cards are draft.
+
+# --- Paradise ---
+
+- id: al_christian_w3_par_banquet
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Bàn tiệc không đầy"
+  text: "Một chiếc bàn dài trải khăn trắng đặt giữa đồng hoa, còn trống một chỗ ngồi. Người bên cạnh mỉm cười, bảo chỗ ấy vẫn để dành cho một người chưa tới."
+  realms: [paradise]
+  weight: 3
+  choices:
+    - id: sit_other
+      label: "Ngồi xuống và chờ cùng mọi người"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi đó, rót nước cho người bên cạnh. Chiếc ghế kế bên vẫn trống, nhưng bàn tiệc chưa lúc nào thấy thiếu."
+          effects: { grace: 1, spirit: 1 }
+    - id: pray_arrive
+      label: "Đứng dậy cầu nguyện cho người chưa tới"
+      outcomes:
+        - weight: 1
+          text: "Lời cầu của bạn bay lên như khói hương. Cả bàn lặng đi, rồi lặng lẽ cùng bạn đọc tiếp."
+          effects: { grace: 2, spirit: -1 }
+
+- id: al_christian_w3_par_saint_memory
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Vị thánh nhớ tên bạn"
+  text: "Một vị thánh bước qua hành lang sáng, dừng lại chào bạn bằng đúng cái tên cha mẹ đặt cho. Ngài bảo mỗi lời cầu nguyện của bạn dưới trần gian đều có người nghe."
+  realms: [paradise]
+  weight: 2
+  choices:
+    - id: thank
+      label: "Cúi đầu cảm tạ"
+      outcomes:
+        - weight: 1
+          text: "Vị thánh chạm nhẹ lên trán bạn rồi đi tiếp. Bạn đứng yên rất lâu, lòng nhẹ như vừa được tha."
+          effects: { grace: 1, sin: -1 }
+    - id: ask_more
+      label: "Hỏi xem có lời cầu nào bạn đã bỏ lỡ"
+      outcomes:
+        - weight: 1
+          text: "Ngài mỉm cười, kể cho bạn nghe vài lời cầu thầm lặng nhất. Bạn nhận ra mình từng được thương nhiều hơn mình tưởng."
+          effects: { grace: 1, spirit: 1 }
+
+- id: al_christian_w3_par_unfinished_debt
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Món nợ cũ chưa trả"
+  text: "Giữa cảnh thanh bình, bạn nhớ ra một món nợ chưa kịp trả cho người còn sống. Nỗi nhớ ấy nhỏ thôi, nhưng không chịu tan."
+  realms: [paradise]
+  weight: 2
+  choices:
+    - id: intercede
+      label: "Cầu xin cho người ấy được bình an thay món nợ"
+      outcomes:
+        - weight: 1
+          text: "Bạn cầu cho người ấy suốt một buổi sáng. Khi dừng lại, món nợ vẫn còn, nhưng không còn nặng."
+          effects: { grace: 1, sin: -1, spirit: -1 }
+    - id: let_go
+      label: "Phó thác cho lòng thương xót"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt nỗi nhớ ấy xuống như đặt một chiếc lá xuống mặt nước. Nó trôi đi, êm ả."
+          effects: { spirit: 1 }
+
+# --- Purgatory ---
+
+- id: al_christian_w3_pur_terrace_climb
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Bậc thang của núi"
+  text: "Con đường lên núi thanh luyện chia thành từng bậc, mỗi bậc nhẹ hơn bậc trước. Một linh hồn ngồi nghỉ bên vách đá, bảo bạn đừng vội: chỉ có thể leo khi trời còn sáng."
+  realms: [purgatory]
+  weight: 3
+  choices:
+    - id: wait_light
+      label: "Ngồi nghỉ, đợi trời sáng hẳn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đợi, và ánh sáng đến đúng lúc. Bước chân bạn nhẹ đi như vừa buông được một hòn đá."
+          effects: { sin: -1, grace: 1 }
+    - id: push_on
+      label: "Cố leo tiếp trong ánh chiều"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi thêm một đoạn rồi trượt chân. Có người đỡ bạn dậy, không nói một lời trách."
+          effects: { sin: -1, spirit: -1 }
+
+- id: al_christian_w3_pur_proud_stones
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Những kẻ đội đá"
+  text: "Ở một bậc núi, những linh hồn đi lom khom dưới sức nặng của tảng đá trên lưng, mắt cúi xuống đất. Một người ngẩng lên, nhờ bạn cùng đi một đoạn cho đỡ cô đơn."
+  realms: [purgatory]
+  weight: 3
+  choices:
+    - id: walk_bent
+      label: "Cúi người đi cùng họ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi cùng, lưng cong như họ. Lạ thay, gánh nặng của chính bạn dường như cũng nhẹ đi."
+          effects: { sin: -2, spirit: -1 }
+    - id: stay_upright
+      label: "Đứng thẳng, chúc họ may mắn"
+      outcomes:
+        - weight: 1
+          text: "Họ gật đầu cảm ơn rồi đi tiếp. Bạn đứng lại, thấy mình hơi xa họ hơn lúc nãy."
+          effects: { sin: 1, spirit: 1 }
+
+- id: al_christian_w3_pur_envy_eyes
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Đôi mắt khâu lại"
+  text: "Một hàng linh hồn ngồi sát vách đá, mắt khâu chặt bằng chỉ mảnh, nương vào nhau mà nghe tiếng cầu nguyện. Một người đưa tay mò mẫm, hỏi có ai đang đứng gần."
+  realms: [purgatory]
+  weight: 2
+  choices:
+    - id: take_hand
+      label: "Nắm lấy tay và cùng cầu nguyện"
+      outcomes:
+        - weight: 1
+          text: "Bàn tay ấy run nhẹ rồi yên lại. Bạn thấy lòng mình vơi bớt những tị hiềm cũ."
+          effects: { sin: -2, grace: 1 }
+    - id: describe_world
+      label: "Kể cho họ nghe ánh sáng trên núi"
+      outcomes:
+        - weight: 1
+          text: "Họ nghe say sưa như nghe kể chuyện cổ tích. Có người khẽ mỉm cười lần đầu từ rất lâu."
+          effects: { grace: 1, spirit: -1 }
+
+- id: al_christian_w3_pur_mass_below
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Thánh lễ dưới trần gian"
+  text: "Từ rất xa, bạn nghe một thánh lễ được cử hành để cầu cho các linh hồn nơi đây. Có tên bạn trong lời nguyện, đọc bởi một giọng bạn không nhận ra."
+  realms: [purgatory]
+  weight: 2
+  choices:
+    - id: join
+      label: "Đáp lời nguyện, cầu cho người đang cầu cho mình"
+      outcomes:
+        - weight: 1
+          text: "Hai tiếng nguyện hòa vào nhau giữa hai thế giới. Bạn thấy sợi xích vô hình trên vai lỏng ra một nấc."
+          effects: { sin: -2, grace: 1, spirit: -1 }
+    - id: weep
+      label: "Lặng lẽ khóc"
+      outcomes:
+        - weight: 1
+          text: "Nước mắt ở đây không nóng cũng không lạnh. Khi dứt, bạn thấy lòng mình trong hơn."
+          effects: { sin: -1, spirit: 1 }
+
+# --- Limbo ---
+
+- id: al_christian_w3_limbo_new_arrival
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Linh hồn mới tới"
+  text: "Một đứa trẻ mới đến đồng cỏ xám, đứng ngơ ngác giữa lối đi. Các em khác đang chơi, chưa ai để ý. Em nhìn bạn như chờ ai đó nói cho em biết đây là đâu."
+  realms: [limbo]
+  weight: 3
+  choices:
+    - id: welcome
+      label: "Dắt em vào chơi cùng mọi người"
+      outcomes:
+        - weight: 1
+          text: "Em nắm tay bạn thật chặt rồi dần buông ra, chạy theo đám bạn mới. Bạn đứng nhìn theo, thấy mình hữu ích."
+          effects: { grace: 1, spirit: 1 }
+    - id: explain
+      label: "Ngồi xuống giải thích nhẹ nhàng nơi này là gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói chậm, chọn từng chữ. Em nghe xong gật đầu, hỏi một câu mà bạn không đáp được."
+          effects: { grace: 1 }
+
+- id: al_christian_w3_limbo_sky_door
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Cánh cửa trên trời"
+  text: "Lũ trẻ bảo, lâu lâu trên bầu trời xám lại có một khe sáng nhỏ như cánh cửa hé. Chưa ai biết khe sáng ấy dẫn đi đâu, nhưng mỗi lần nó hiện ra, cả đồng cỏ đều im lặng."
+  realms: [limbo]
+  weight: 3
+  choices:
+    - id: gaze
+      label: "Đứng nhìn khe sáng đến khi nó khép lại"
+      outcomes:
+        - weight: 1
+          text: "Ánh sáng ấy rơi trên mặt bạn như một cái chạm nhẹ. Bạn không hiểu gì, nhưng lòng lại đầy hy vọng."
+          effects: { grace: 2, spirit: -1 }
+    - id: lift_child
+      label: "Nâng một em nhỏ lên cho em nhìn rõ hơn"
+      outcomes:
+        - weight: 1
+          text: "Em reo lên khe khẽ, bàn tay nhỏ chạm vào khoảng sáng. Bạn thấy tay mình ấm hẳn."
+          effects: { grace: 1, spirit: 1 }
+
+- id: al_christian_w3_limbo_mother_prayer
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Lời nguyện của người mẹ"
+  text: "Một bóng người phụ nữ đứng ở rìa đồng cỏ, tay chắp lại. Chị nói chị cầu nguyện cho đứa con chưa kịp chào đời, và nhờ bạn nhắn lại những lời ấy cho các em nhỏ ở đây."
+  realms: [limbo]
+  weight: 2
+  choices:
+    - id: carry_words
+      label: "Nhận lời, kể lại cho các em nghe"
+      outcomes:
+        - weight: 1
+          text: "Các em nghe xong lặng đi, rồi một em hỏi liệu người mẹ ấy có còn nhớ không. Bạn đáp là còn."
+          effects: { grace: 1, spirit: -1 }
+    - id: stay_beside
+      label: "Đứng cạnh chị, cùng cầu nguyện lặng lẽ"
+      outcomes:
+        - weight: 1
+          text: "Hai người đứng cạnh nhau, không cần nói thêm. Gió thổi qua đồng cỏ xám, êm như một lời ru."
+          effects: { grace: 1, sin: -1 }
+
+- id: al_christian_w3_limbo_wise_book
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Cuốn sách chưa ai đọc xong"
+  text: "Một người lớn tuổi ngồi dưới gốc cây xám, giở cuốn sách dày đã sờn gáy. Ông bảo mình đọc mãi mà chưa hết, vì mỗi lần đọc lại thấy một nghĩa khác."
+  realms: [limbo]
+  weight: 2
+  choices:
+    - id: read_together
+      label: "Ngồi xuống đọc chung"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc to một đoạn, ông nghe và gật gù. Cả hai chợt nhận ra họ đang chờ cùng một điều."
+          effects: { grace: 1, spirit: 1 }
+    - id: question
+      label: "Hỏi ông có sợ không"
+      outcomes:
+        - weight: 1
+          text: "Ông im một lúc lâu rồi bảo không sợ, chỉ nhớ. Bạn hiểu và không hỏi thêm."
+          effects: { spirit: 1 }
+
+# --- Toll-houses ---
+
+- id: al_christian_w3_toll_guardian_angel
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Thiên thần hộ mệnh lên tiếng"
+  text: "Giữa chặng đường qua các trạm, thiên thần hộ mệnh của bạn khẽ nói, giọng buồn nhưng không trách. Người nhắc lại những lúc bạn đã không nghe theo tiếng gọi ấy."
+  realms: [toll_houses]
+  weight: 3
+  choices:
+    - id: listen
+      label: "Lắng nghe từng lời, không cãi lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe hết. Khi thiên thần dứt lời, bạn thấy mình nhẹ hơn một chút và dám bước tiếp."
+          effects: { sin: -2, grace: 1 }
+    - id: explain_self
+      label: "Giải thích vì sao mình đã làm vậy"
+      outcomes:
+        - weight: 1
+          text: "Thiên thần nghe bạn nói, không phản bác, chỉ gật đầu. Bạn không biết mình đã được hiểu hay chỉ được chịu đựng."
+          effects: { sin: 1, spirit: 1 }
+
+- id: al_christian_w3_toll_village_prayer
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Lời nguyện từ nhà thờ nhỏ"
+  text: "Đến một trạm đông đúc, bạn nghe đâu đó tiếng cầu nguyện của một bà lão trong nhà thờ làng xa lắc. Lời nguyện nhỏ như hơi thở, nhưng đi xuyên qua mọi trạm."
+  realms: [toll_houses]
+  weight: 2
+  choices:
+    - id: borrow_prayer
+      label: "Đọc theo lời nguyện ấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc theo từng chữ. Trạm canh thấy bạn mang theo một lời cầu, bèn lặng lẽ nhường lối."
+          effects: { grace: 2, sin: -1, spirit: -1 }
+    - id: refuse_help
+      label: "Tự bước qua bằng sức mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn bước đi một mình, kiên quyết. Lời cầu nguyện vẫn bay theo sau bạn, kiên nhẫn như một chiếc bóng."
+          effects: { spirit: 1, grace: -1 }
+
+- id: al_christian_w3_toll_lost_pilgrim
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Người hành hương lạc lối"
+  text: "Một linh hồn ngồi bệt bên đường giữa hai trạm, bảo mình sợ không dám bước tiếp vì nhớ quá nhiều điều đã làm. Người ấy hỏi bạn có thể đi cùng không."
+  realms: [toll_houses]
+  weight: 2
+  choices:
+    - id: walk_along
+      label: "Đi cùng, trò chuyện cho đỡ sợ"
+      outcomes:
+        - weight: 1
+          text: "Hai người đi chầm chậm, kể cho nhau nghe những lầm lỗi cũ. Đến trạm sau, cả hai đều đỡ run hơn."
+          effects: { grace: 1, sin: -1 }
+    - id: encourage
+      label: "Động viên rồi đi tiếp một mình"
+      outcomes:
+        - weight: 1
+          text: "Người ấy nhìn theo bạn, rồi gượng đứng dậy. Bạn không rõ họ có theo kịp không."
+          effects: { spirit: 1 }
+
+# --- Circle 1: the Threshold (virtuous who never knew Christ) ---
+
+- id: al_christian_w3_c1_philosopher_circle
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Vòng người nghe giảng"
+  text: "Trên thảm cỏ xanh dưới lâu đài, một vị hiền triết ngồi giảng cho cả vòng người nghe. Ông nói về điều thiện, điều đẹp và nỗi chờ đợi một ánh sáng mà ông chưa từng biết tên."
+  realms: [circle_1]
+  weight: 3
+  choices:
+    - id: sit_listen
+      label: "Ngồi xuống nghe đến cuối buổi"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe say sưa. Khi buổi giảng tan, bạn thấy mình hiểu thêm một điều giản dị về lẽ sống."
+          effects: { spirit: 1, grace: 1 }
+    - id: ask_light
+      label: "Hỏi ông về ánh sáng mà ông chờ"
+      outcomes:
+        - weight: 1
+          text: "Ông im lặng một lúc rồi mỉm cười, bảo có những điều chỉ chờ được chứ chẳng giải thích được."
+          effects: { grace: 1 }
+
+- id: al_christian_w3_c1_child_vigil
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Canh thức cho những em bé"
+  text: "Ở góc thềm ngục, vài em nhỏ ngồi quây quanh một ngọn đèn nhỏ, chẳng hiểu vì sao mình phải ở đây. Một người lớn bảo cần có ai ở lại với các em cho đến sáng."
+  realms: [circle_1]
+  weight: 2
+  choices:
+    - id: stay_night
+      label: "Ở lại canh cùng các em đến sáng"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể chuyện cho các em nghe đến khi mắt các em díu lại. Đèn vẫn cháy, và bạn thấy mình có ích."
+          effects: { grace: 1, sin: -1 }
+    - id: bring_lamp
+      label: "Mang thêm đèn cho các em"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi tìm thêm vài đốm sáng nhỏ đem về. Các em reo khẽ, góc thềm sáng hẳn lên."
+          effects: { grace: 1, spirit: -1 }
+
+- id: al_christian_w3_c1_poet_guide
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Nhà thơ làm người dẫn đường"
+  text: "Một thi nhân khoác áo choàng xám nhận làm người dẫn đường, nhưng ông bảo chỉ dẫn được đến bờ ranh giữa các vòng, không đi sâu hơn. Ông hỏi bạn muốn nghe chuyện gì trên đường."
+  realms: [circle_1]
+  weight: 2
+  choices:
+    - id: ask_verse
+      label: "Xin ông đọc một khổ thơ"
+      outcomes:
+        - weight: 1
+          text: "Giọng ông trầm xuống như tiếng đàn. Bạn nghe mà quên cả quãng đường dài."
+          effects: { spirit: 1, grace: 1 }
+    - id: ask_past
+      label: "Hỏi ông về thời còn sống"
+      outcomes:
+        - weight: 1
+          text: "Ông kể ngắn gọn, giọng đều đều. Cuối cùng ông bảo thứ ông nhớ nhất là tiếng mưa trên mái nhà."
+          effects: { spirit: 1 }
+
+- id: al_christian_w3_c1_empty_hall
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Đại sảnh không tiếng nói"
+  text: "Bạn bước vào đại sảnh của lâu đài xám. Những bóng người nghiêm trang đứng dọc tường, nhìn bạn bằng ánh mắt hiền mà xa. Chẳng ai lên tiếng, như thể mọi lời đều đã cạn."
+  realms: [circle_1]
+  weight: 2
+  choices:
+    - id: speak_first
+      label: "Cất lời chào trước"
+      outcomes:
+        - weight: 1
+          text: "Một người cúi đầu đáp lại, rồi người khác. Đại sảnh dần có tiếng thì thầm ấm áp."
+          effects: { grace: 1, spirit: 1 }
+    - id: stand_still
+      label: "Đứng lặng cùng họ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng lâu đến nỗi quên mất mình đã đến để làm gì. Nỗi yên lặng ấy không nặng, nhưng cũng không nhẹ."
+          effects: { spirit: -1, sin: -1 }
+
+# --- Circle 2: the Whirlwind (lust) ---
+
+- id: al_christian_w3_c2_lovers_story
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Đôi người kể chuyện"
+  text: "Giữa cơn lốc, hai bóng người bay sát nhau bỗng ghé lại, xin một lúc để kể chuyện của mình. Họ bảo tình yêu của họ từng đẹp, rồi hóa ra đã lấn át mọi điều khác."
+  realms: [circle_2]
+  weight: 3
+  choices:
+    - id: listen_pity
+      label: "Nghe hết với lòng thương cảm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe đến hết. Họ khóc, rồi gió lại cuốn họ đi. Bạn đứng lại, thương họ nhiều hơn là trách."
+          effects: { grace: 1, sin: -1 }
+    - id: warn_self
+      label: "Lặng lẽ tự hỏi mình đã từng làm điều tương tự chưa"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhớ lại vài điều cũ và thấy xấu hổ. Cơn lốc dường như dịu đi một chút."
+          effects: { sin: -1, spirit: -1 }
+
+- id: al_christian_w3_c2_storm_shelter
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Hốc đá giữa cơn gió"
+  text: "Bạn thấy một hốc đá nhỏ giữa cơn lốc, đủ chỗ cho vài người trú. Một linh hồn đang co ro bên trong, run rẩy, ra hiệu cho bạn vào."
+  realms: [circle_2]
+  weight: 2
+  choices:
+    - id: shelter
+      label: "Vào trú cùng và chia nhau hơi ấm"
+      outcomes:
+        - weight: 1
+          text: "Hai người ngồi sát bên nhau cho đến khi gió dịu. Chẳng ai nói gì, nhưng cả hai đều bớt sợ."
+          effects: { grace: 1, spirit: 1 }
+    - id: push_on
+      label: "Gắng đi tiếp, không nghỉ"
+      outcomes:
+        - weight: 1
+          text: "Gió quật bạn nhiều lần nhưng bạn vẫn đứng được. Bạn thấy mình cứng cỏi hơn, và cô độc hơn."
+          effects: { spirit: 1, grace: -1 }
+
+- id: al_christian_w3_c2_letter_unsent
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Bức thư không gửi"
+  text: "Một mảnh giấy bay vào tay bạn giữa cơn gió. Trên đó là những dòng chữ nguệch ngoạc của ai đó, viết cho một người mà họ đã phụ."
+  realms: [circle_2]
+  weight: 2
+  choices:
+    - id: keep_hope
+      label: "Giữ lại, mong gặp được người viết"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ mảnh giấy suốt cả đoạn đường. Khi gặp được chủ nhân, họ ôm lấy nó mà nghẹn ngào."
+          effects: { grace: 1, sin: -1 }
+    - id: let_fly
+      label: "Thả cho gió mang đi"
+      outcomes:
+        - weight: 1
+          text: "Mảnh giấy bay vút lên rồi mất hút. Bạn mong nó đến được nơi cần đến."
+          effects: { spirit: 1 }
+
+- id: al_christian_w3_c2_calm_corner
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Góc lặng trong cơn lốc"
+  text: "Ở một góc rất nhỏ, gió bỗng lặng đi một lúc. Một cụ già ngồi đó, bảo mình đến đây để thở. Cụ mời bạn ngồi xuống."
+  realms: [circle_2]
+  weight: 2
+  choices:
+    - id: sit_breathe
+      label: "Ngồi xuống thở cùng cụ"
+      outcomes:
+        - weight: 1
+          text: "Bạn thở chậm theo nhịp của cụ. Khi gió nổi lại, bạn thấy mình vững hơn một chút."
+          effects: { spirit: 1, sin: -1 }
+    - id: ask_how
+      label: "Hỏi cụ làm sao tìm được góc này"
+      outcomes:
+        - weight: 1
+          text: "Cụ cười, bảo cụ chẳng tìm, chỉ thôi chống lại gió một lúc. Bạn ngẫm mãi câu ấy."
+          effects: { spirit: 1 }
+
+# --- Circle 3: Cold Rain (gluttony) ---
+
+- id: al_christian_w3_c3_shared_crust
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Mẩu bánh chia đôi"
+  text: "Giữa bãi bùn lạnh, bạn nhặt được một mẩu bánh nhỏ. Bên cạnh, một linh hồn gầy guộc nhìn nó mà không dám xin, chỉ siết chặt tay vào vạt áo ướt."
+  realms: [circle_3]
+  weight: 3
+  choices:
+    - id: split
+      label: "Chia đôi mẩu bánh"
+      outcomes:
+        - weight: 1
+          text: "Mẩu bánh bé tí, nhưng cả hai ăn chậm như ăn một bữa tiệc. Mưa vẫn rơi, mà bạn bớt thấy lạnh."
+          effects: { grace: 1, sin: -1 }
+    - id: eat_alone
+      label: "Giấu đi và ăn một mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn ăn vội, chẳng thấy no. Khi ngẩng lên, linh hồn kia đã đi xa, để lại một khoảng trống trong bạn."
+          effects: { sin: 1, spirit: 1 }
+
+- id: al_christian_w3_c3_rain_prayer
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Lời cầu dưới mưa"
+  text: "Mưa lạnh trút xuống đều đều, nặng và hôi. Một giọng nói thì thầm cầu nguyện ngay cạnh bạn, bằng thứ tiếng bạn từng nghe từ thuở bé."
+  realms: [circle_3]
+  weight: 2
+  choices:
+    - id: pray_along
+      label: "Đọc theo lời cầu ấy"
+      outcomes:
+        - weight: 1
+          text: "Giọng bạn run run, nhưng mưa như nhẹ đi. Bạn thấy lòng sáng lên một góc nhỏ."
+          effects: { grace: 2, spirit: -1 }
+    - id: hold_silent
+      label: "Giữ im lặng nghe"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe đến hết lời cầu ấy, lòng ấm lên một chút."
+          effects: { grace: 1 }
+
+- id: al_christian_w3_c3_old_table_friend
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Người bạn cũ bên bàn tiệc"
+  text: "Bạn nhận ra một người từng cùng bạn ngồi bên bàn tiệc thuở sống. Giờ người ấy nằm sấp trong bùn, nhìn bạn bằng đôi mắt quen mà tủi."
+  realms: [circle_3]
+  weight: 2
+  choices:
+    - id: help_up
+      label: "Đỡ người ấy ngồi dậy"
+      outcomes:
+        - weight: 1
+          text: "Người ấy nặng như đá nhưng bạn đỡ được. Hai người ngồi bên nhau, chẳng nhắc gì đến bữa tiệc xưa."
+          effects: { grace: 1, spirit: -1 }
+    - id: recall
+      label: "Nhắc lại những ngày vui cũ"
+      outcomes:
+        - weight: 1
+          text: "Người ấy cười một lúc rồi khóc. Mưa vẫn lạnh, nhưng chuyện cũ ấm hơn."
+          effects: { spirit: 1, sin: -1 }
+
+- id: al_christian_w3_c3_three_headed_guard
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Con chó ba đầu chặn đường"
+  text: "Con chó khổng lồ gầm gừ giữa lối đi, ba cái đầu đều đòi ăn. Nó chắn mất lối duy nhất qua vũng bùn, mắt nhìn bạn hau háu."
+  realms: [circle_3]
+  weight: 2
+  choices:
+    - id: toss_mud
+      label: "Ném một nắm bùn cho nó dịu đi"
+      outcomes:
+        - weight: 1
+          text: "Nó nhai nắm bùn ngấu nghiến rồi ngoan ra. Bạn lách qua, người run bần bật."
+          effects: { spirit: -1, sin: -1 }
+    - id: wait_patient
+      label: "Đứng yên chờ nó chán"
+      outcomes:
+        - weight: 1
+          text: "Nó gầm một lúc lâu rồi nằm xuống. Bạn từ từ đi qua, không dám thở mạnh."
+          effects: { spirit: 1 }
+
+# --- Circle 4: the Scales (greed and prodigality) ---
+
+- id: al_christian_w3_c4_endless_roll
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Vòng quay không dứt"
+  text: "Hai đoàn người đẩy những tảng nặng ngược chiều, va vào nhau rồi quay lại, mắng nhau những lời đã cũ mòn. Một người trong đoàn dừng lại, nhờ bạn đỡ giúp tảng đá một lúc."
+  realms: [circle_4]
+  weight: 3
+  choices:
+    - id: help_push
+      label: "Giúp đẩy một đoạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đẩy đến mỏi lưng. Người ấy cảm ơn, rồi cả hai buông tay, nhẹ nhõm hơn trước."
+          effects: { sin: -1, grace: 1 }
+    - id: stand_between
+      label: "Đứng giữa, khuyên hai bên ngừng mắng nhau"
+      outcomes:
+        - weight: 1
+          text: "Hai bên ngớ ra, ngừng lại một nhịp. Rồi họ lại đẩy, nhưng lần này lặng lẽ hơn."
+          effects: { grace: 1, spirit: -1 }
+
+- id: al_christian_w3_c4_open_purse
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Túi tiền mở miệng"
+  text: "Dưới chân bạn là một chiếc túi đầy đồng xu bạc, đang rơi vãi khắp lối. Một người hớt hải chạy theo nhặt, nước mắt nước mũi."
+  realms: [circle_4]
+  weight: 2
+  choices:
+    - id: return_coins
+      label: "Nhặt giúp và trả hết cho người ấy"
+      outcomes:
+        - weight: 1
+          text: "Người ấy ôm túi, bật khóc vì chưa ai từng giúp mình. Bạn thấy lòng nhẹ hẫng."
+          effects: { sin: -2, grace: 1 }
+    - id: pocket_one
+      label: "Giấu một đồng cho mình"
+      outcomes:
+        - weight: 1
+          text: "Đồng bạc nóng bỏng trong lòng bàn tay. Bạn chẳng dùng được vào việc gì."
+          effects: { sin: 2, spirit: 1 }
+
+- id: al_christian_w3_c4_shorn_monk
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Người cạo đầu"
+  text: "Một người mặc áo thầy tu cũ nát cúi gằm giữa đoàn, đầu cạo trọc. Ông thì thầm với bạn rằng ông từng nhận quá nhiều của người nghèo mà không trả lại."
+  realms: [circle_4]
+  weight: 2
+  choices:
+    - id: comfort
+      label: "An ủi, bảo ông còn có thể ăn năn"
+      outcomes:
+        - weight: 1
+          text: "Ông ngước nhìn bạn, đôi mắt ráo hoảnh. Ông cúi đầu thật sâu rồi lặng lẽ đi tiếp."
+          effects: { grace: 1, sin: -1 }
+    - id: hear_all
+      label: "Nghe ông kể hết chuyện"
+      outcomes:
+        - weight: 1
+          text: "Ông kể liền một mạch, như đã giấu bao năm. Nghe xong bạn thấy nặng lòng, nhưng cũng hiểu hơn."
+          effects: { spirit: -1, grace: 1 }
+
+- id: al_christian_w3_c4_fair_share
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Cuộc chia công bằng"
+  text: "Hai linh hồn cãi nhau về chiếc áo nhỏ nhặt được trong bùn, mỗi bên giữ một tay áo. Cả hai quay sang nhờ bạn phân xử."
+  realms: [circle_4]
+  weight: 2
+  choices:
+    - id: cut_half
+      label: "Đề nghị mỗi người một nửa"
+      outcomes:
+        - weight: 1
+          text: "Hai người ngần ngừ rồi chấp nhận. Mỗi người mang theo nửa chiếc áo, đi chậm và đỡ cau có."
+          effects: { grace: 1, spirit: -1 }
+    - id: give_one
+      label: "Khuyên người nhiều của hơn nhường cho người còn lại"
+      outcomes:
+        - weight: 1
+          text: "Một người lặng đi, rồi buông chiếc áo ra. Người kia nhìn, rồi chia lại cho nửa tay áo."
+          effects: { grace: 1, sin: -1 }
+
+# --- Circle 5: the Styx (wrath and sullenness) ---
+
+- id: al_christian_w3_c5_swamp_whisper
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Tiếng thì thầm dưới bùn"
+  text: "Mặt đầm Styx sủi bọt từng chỗ, và dưới đó có tiếng nói đứt quãng của những kẻ lặn không ngóc đầu lên được. Họ cứ lặp đi lặp lại một câu: tôi từng buồn."
+  realms: [circle_5]
+  weight: 3
+  choices:
+    - id: kneel_listen
+      label: "Quỳ xuống bờ đầm lắng nghe"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe được một đoạn dài những điều họ chưa từng nói với ai. Bạn thấy lòng mình mềm đi."
+          effects: { grace: 1, sin: -1, spirit: -1 }
+    - id: call_name
+      label: "Gọi một cái tên, hy vọng có người đáp"
+      outcomes:
+        - weight: 1
+          text: "Mặt bùn gợn lên một đợt sóng nhỏ. Bạn không biết có ai nghe hay chỉ là gió."
+          effects: { spirit: 1 }
+
+- id: al_christian_w3_c5_boat_crossing
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Con thuyền qua đầm"
+  text: "Một người lái đò nhỏ thó chống sào qua đầm đục, hỏi bạn muốn sang bờ bên kia không. Ông nói giá của chuyến đò là một lời xin lỗi mà bạn đang giấu."
+  realms: [circle_5]
+  weight: 2
+  choices:
+    - id: pay_apology
+      label: "Nói lời xin lỗi với người bạn đã làm tổn thương"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói ra, giọng khàn đặc. Chiếc đò lướt đi êm ả và bạn thấy nhẹ cả người."
+          effects: { sin: -2, grace: 1 }
+    - id: refuse
+      label: "Từ chối, tự lội qua"
+      outcomes:
+        - weight: 1
+          text: "Bùn ngập đến cổ, nhưng bạn bước qua được. Bạn mệt, và vẫn còn nguyên điều chưa nói."
+          effects: { spirit: 1, sin: 1 }
+
+- id: al_christian_w3_c5_clean_hands
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Đôi tay sạch trong bùn"
+  text: "Bên bờ đầm có một linh hồn đang cố rửa tay mình sạch, rửa mãi mà tay vẫn lấm lem. Họ bảo mình giận quá lâu, đến nỗi không nhớ mình giận ai."
+  realms: [circle_5]
+  weight: 2
+  choices:
+    - id: hold_hands
+      label: "Nắm lấy bàn tay lấm ấy"
+      outcomes:
+        - weight: 1
+          text: "Bùn dính sang tay bạn, nhưng người ấy khẽ thở ra. Giận dữ trong họ như bớt đi một nửa."
+          effects: { grace: 1, sin: -1 }
+    - id: suggest_stop
+      label: "Khuyên họ thôi rửa, ngồi nghỉ"
+      outcomes:
+        - weight: 1
+          text: "Họ ngồi xuống, nhìn đôi tay một lúc lâu. Rồi họ gật đầu, rất khẽ."
+          effects: { spirit: 1 }
+
+- id: al_christian_w3_c5_bright_ripple
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Gợn sáng trên mặt đầm"
+  text: "Giữa mặt nước đục, một gợn sáng nhỏ lướt qua rồi mất, như có ai thả một hòn sỏi từ trên cao. Gần đó, một linh hồn ngẩng đầu lên lần đầu tiên."
+  realms: [circle_5]
+  weight: 2
+  choices:
+    - id: follow_ripple
+      label: "Theo gợn sáng đi dọc bờ"
+      outcomes:
+        - weight: 1
+          text: "Gợn sáng dẫn bạn đến một khoảng nước trong hơn, nơi vài linh hồn đang khẽ hát. Bạn ở lại nghe."
+          effects: { grace: 1, spirit: 1 }
+    - id: lift_other
+      label: "Gọi người kia nhìn lên cùng bạn"
+      outcomes:
+        - weight: 1
+          text: "Cả hai ngước lên một lúc lâu. Bầu trời vẫn tối, nhưng cả hai đều thấy mình không đơn độc."
+          effects: { grace: 1, sin: -1 }
+
+# --- Circle 6: the Burning Tombs (heresy) ---
+
+- id: al_christian_w3_c6_open_lid
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Nắp mộ hé mở"
+  text: "Một nắp mộ đỏ lửa hé ra và có tiếng gọi vọng lên, khàn đặc. Người nằm trong đó xin bạn ở lại nói chuyện một lát, vì chẳng ai ghé qua từ rất lâu."
+  realms: [circle_6]
+  weight: 3
+  choices:
+    - id: talk
+      label: "Ngồi xuống bên mộ trò chuyện"
+      outcomes:
+        - weight: 1
+          text: "Giọng bên trong kể về những điều từng tin, và vì sao đã xa rời. Bạn nghe không phán xét, chỉ nghe."
+          effects: { grace: 1, spirit: -1 }
+    - id: pray_him
+      label: "Đọc một lời cầu nguyện cho người ấy"
+      outcomes:
+        - weight: 1
+          text: "Lửa trong mộ dịu đi một chút. Giọng bên trong lặng đi, rồi cảm ơn thật khẽ."
+          effects: { grace: 1, sin: -1 }
+
+- id: al_christian_w3_c6_doubt_quarrel
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Cuộc cãi vã về điều tin"
+  text: "Hai linh hồn đứng giữa các nấm mộ, tranh cãi nảy lửa về một điều giáo lý mà cả hai đều hiểu sai. Họ nhờ bạn nói xem ai đúng."
+  realms: [circle_6]
+  weight: 2
+  choices:
+    - id: neither
+      label: "Bảo cả hai nên thôi cãi, cùng nghỉ một lát"
+      outcomes:
+        - weight: 1
+          text: "Họ im lặng nhìn nhau rồi ngồi xuống. Giữa các nấm mộ, tiếng cãi vã tắt dần."
+          effects: { grace: 1, spirit: -1 }
+    - id: ask_humble
+      label: "Hỏi họ có thể sai ở chỗ nào"
+      outcomes:
+        - weight: 1
+          text: "Câu hỏi làm cả hai ngẩn người. Một người thở dài, người kia gật đầu chậm rãi."
+          effects: { spirit: 1, sin: -1 }
+
+- id: al_christian_w3_c6_letter_to_church
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Thư gửi những người còn tin"
+  text: "Một người nằm trong mộ đưa qua khe nắp một mảnh giấy cháy xém, nhờ bạn chuyển cho các tín hữu còn sống: người ấy muốn nói mình đã hối lỗi, tuy muộn."
+  realms: [circle_6]
+  weight: 2
+  choices:
+    - id: promise
+      label: "Hứa sẽ cầu nguyện thay cho lời ấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất giữ lời nhắn và cầu nguyện mỗi khi có dịp. Người ấy lặng lẽ cúi đầu cảm ơn."
+          effects: { grace: 1, sin: -1 }
+    - id: hold_paper
+      label: "Giữ mảnh giấy bên mình"
+      outcomes:
+        - weight: 1
+          text: "Mảnh giấy nằm trong lòng bàn tay bạn, nóng và nhẹ như tro. Bạn mang nó đi, không biết cất ở đâu cho phải."
+          effects: { spirit: 1 }
+
+- id: al_christian_w3_c6_cooled_stone
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Tảng đá nguội"
+  text: "Giữa thành mộ lửa, có một nấm mộ nguội lạnh bất ngờ, lửa như đã tắt từ lâu. Một người ngồi trên nắp mộ ấy, bảo mình đã bắt đầu tin trở lại, nhưng chưa dám đứng lên."
+  realms: [circle_6]
+  weight: 2
+  choices:
+    - id: offer_hand
+      label: "Đưa tay đỡ người ấy đứng dậy"
+      outcomes:
+        - weight: 1
+          text: "Người ấy run run đứng lên. Lửa quanh họ vẫn cháy, nhưng bạn thấy họ nhìn lên cao."
+          effects: { grace: 2, spirit: -1 }
+    - id: sit_beside
+      label: "Ngồi bên cạnh, chờ họ tự đứng"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi bên cạnh cho đến khi họ sẵn sàng. Có những bước chỉ tự mình mới đi được."
+          effects: { grace: 1, sin: -1 }
+
+# --- Circle 7: the Red River (violence) ---
+
+- id: al_christian_w3_c7_wood_of_thorns
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Rừng cây thì thầm"
+  text: "Trong khu rừng cây xoắn, mỗi cành đều khẽ rên khi gió qua. Người ta bảo đó là những kẻ đã tự lìa đời, và có một cành vừa gọi tên bạn bằng giọng rất nhỏ."
+  realms: [circle_7]
+  weight: 3
+  choices:
+    - id: speak_kind
+      label: "Nói nhẹ nhàng, bảo họ không bị bỏ rơi"
+      outcomes:
+        - weight: 1
+          text: "Cành cây run run, một giọt nhựa đỏ rơi xuống. Bạn ở lại bên họ đến khi tiếng rên lắng xuống."
+          effects: { grace: 2, spirit: -1 }
+    - id: tend
+      label: "Vuốt nhẹ cành cây, im lặng"
+      outcomes:
+        - weight: 1
+          text: "Cành cây dịu lại dưới tay bạn. Bạn không nói gì, và đó có lẽ là điều họ cần."
+          effects: { grace: 1, sin: -1 }
+
+- id: al_christian_w3_c7_river_shore
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Người đứng bên bờ sông đỏ"
+  text: "Một người đứng ngập đến đầu gối bên bờ sông đỏ, nhìn đăm đăm vào dòng nước. Người ấy bảo mình từng lấy đi một mạng người và chưa dám nhìn thẳng vào ai sau đó."
+  realms: [circle_7]
+  weight: 2
+  choices:
+    - id: stay_with
+      label: "Ở lại cạnh người ấy, không nói gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại đến khi người ấy dám ngẩng lên. Lần đầu tiên, họ nhìn thẳng vào bạn."
+          effects: { grace: 1, spirit: -1 }
+    - id: tell_repent
+      label: "Khuyên họ ăn năn thật lòng"
+      outcomes:
+        - weight: 1
+          text: "Người ấy gật đầu, nước mắt rơi xuống dòng sông đỏ. Màu nước dường như nhạt đi chốc lát."
+          effects: { sin: -2, grace: 1 }
+
+- id: al_christian_w3_c7_burning_sand
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Cát bỏng"
+  text: "Trên bãi cát nóng rát, những bông lửa rơi chậm như tuyết. Một người đàn ông nằm co quắp, che đầu bằng hai tay, bảo mình chẳng còn sức đi tiếp."
+  realms: [circle_7]
+  weight: 2
+  choices:
+    - id: carry
+      label: "Dìu người ấy đến chỗ cát mát hơn"
+      outcomes:
+        - weight: 1
+          text: "Chân bạn rát buốt, nhưng bạn đưa được người ấy sang chỗ mát. Họ gục đầu vào vai bạn mà thở."
+          effects: { grace: 1, sin: -1, spirit: -1 }
+    - id: shield
+      label: "Che bóng cho người ấy bằng áo của bạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng che cho đến khi những bông lửa thưa dần. Họ gật đầu cảm ơn mà không nói nên lời."
+          effects: { grace: 1, spirit: -1 }
+
+- id: al_christian_w3_c7_centaur_escort
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Nhân mã áp giải"
+  text: "Một nhân mã tay cầm cung, dừng bên bạn. Hắn bảo mình chỉ làm việc canh giữ, và hỏi bạn có muốn đi dọc bờ sông an toàn hơn, nếu bạn chịu nghe hắn kể chuyện."
+  realms: [circle_7]
+  weight: 2
+  choices:
+    - id: hear_story
+      label: "Nghe hắn kể suốt đường đi"
+      outcomes:
+        - weight: 1
+          text: "Chuyện của hắn dài và buồn như những người hắn canh giữ. Bạn đi hết bờ sông mà không bị tên nào bắn."
+          effects: { spirit: 1, sin: -1 }
+    - id: decline
+      label: "Cảm ơn nhưng đi một mình"
+      outcomes:
+        - weight: 1
+          text: "Hắn nhún vai nhìn bạn đi. Bạn mất nhiều công sức hơn, nhưng được tự chọn lối."
+          effects: { spirit: 1, grace: -1 }
+
+# --- Circle 8: Malebolge (fraud) ---
+
+- id: al_christian_w3_c8_flatterer_pit
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Hố của kẻ xu nịnh"
+  text: "Dưới hào sâu hôi hám, những kẻ từng nịnh bợ người quyền thế nay ngụp lặn trong bùn bẩn. Một người ngóc đầu, xin bạn nói với họ một câu thật lòng."
+  realms: [circle_8]
+  weight: 3
+  choices:
+    - id: say_true
+      label: "Nói một câu chân thật, dù hơi buồn"
+      outcomes:
+        - weight: 1
+          text: "Người ấy lặng đi rồi gật đầu, như chưa từng nghe câu nào thật đến thế. Bạn đi tiếp, lòng nhẹ đi."
+          effects: { grace: 1, sin: -1 }
+    - id: kind_silence
+      label: "Im lặng cúi đầu chào"
+      outcomes:
+        - weight: 1
+          text: "Cái cúi đầu của bạn làm người ấy khẽ khàng đáp lại. Không ai nói gì, và như thế cũng đủ."
+          effects: { spirit: 1 }
+
+- id: al_christian_w3_c8_seller_of_holy
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Kẻ buôn của thánh"
+  text: "Một người đội mũ mệnh phụ lật ngược chân lên trời, cầu xin bạn chuyển một lời cho một người sống: rằng ông ta ân hận vì đã bán những điều thiêng liêng lấy tiền."
+  realms: [circle_8]
+  weight: 2
+  choices:
+    - id: pass_word
+      label: "Nhận chuyển lời, dù không chắc làm được"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận lời bằng cả tấm lòng. Ông ta khóc, nước mắt chảy ngược lên trán, rơi xuống như mưa."
+          effects: { grace: 1, sin: -1 }
+    - id: hold_back
+      label: "Từ chối vì không dám hứa điều chưa chắc"
+      outcomes:
+        - weight: 1
+          text: "Ông ta gật đầu, bảo như vậy cũng là thật. Bạn hơi ngượng nhưng thấy mình trung thực."
+          effects: { spirit: 1 }
+
+- id: al_christian_w3_c8_borrowed_face
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Gương mặt mượn"
+  text: "Một người đeo gương mặt không phải của mình, lấm lét tiến lại gần bạn. Họ bảo đã đóng giả quá lâu nên không còn nhớ mình là ai, và hỏi bạn có nhận ra họ không."
+  realms: [circle_8]
+  weight: 2
+  choices:
+    - id: help_recall
+      label: "Giúp họ nhớ lại tên thật"
+      outcomes:
+        - weight: 1
+          text: "Hai người cùng lần lại từng mảnh ký ức. Khi nhớ ra tên mình, người ấy bật khóc."
+          effects: { grace: 1, spirit: -1 }
+    - id: say_you
+      label: "Nói thật là bạn chưa từng gặp họ"
+      outcomes:
+        - weight: 1
+          text: "Họ gật đầu chậm rãi, như vừa được xác nhận một điều đau. Rồi họ cảm ơn bạn đã không nói dối."
+          effects: { spirit: 1, sin: -1 }
+
+- id: al_christian_w3_c8_hands_of_thief
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Bàn tay kẻ trộm"
+  text: "Một người nhìn đôi bàn tay mình như nhìn vật lạ, bảo chúng luôn tự ý lấy đồ của người khác ngay cả bây giờ. Người ấy nhờ bạn nắm giữ tay họ một lúc."
+  realms: [circle_8]
+  weight: 2
+  choices:
+    - id: hold_hands
+      label: "Nắm tay họ chặt cho đến khi họ yên"
+      outcomes:
+        - weight: 1
+          text: "Đôi bàn tay ấy run lên rồi dần lặng. Người ấy cúi đầu, thì thầm lời cảm ơn."
+          effects: { grace: 1, sin: -1 }
+    - id: teach_pray
+      label: "Dạy họ chắp tay cầu nguyện"
+      outcomes:
+        - weight: 1
+          text: "Họ chắp tay một cách vụng về. Lần đầu tiên, đôi tay ấy không mò mẫm gì hết."
+          effects: { grace: 2, spirit: -1 }
+
+# --- Circle 9: Cocytus (treachery) ---
+
+- id: al_christian_w3_c9_frozen_confession
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Lời xưng tội dưới băng"
+  text: "Dưới lớp băng trong, một gương mặt mấp máy môi, cố nói điều gì. Bạn ghé tai sát mặt băng và nghe ra một lời xưng tội kể về người từng tin tưởng mình."
+  realms: [circle_9]
+  weight: 3
+  choices:
+    - id: listen_all
+      label: "Nghe hết lời xưng tội"
+      outcomes:
+        - weight: 1
+          text: "Bạn lắng nghe đến khi môi người ấy ngừng chuyển động. Có lẽ đây là lần đầu có người nghe họ nói."
+          effects: { grace: 1, sin: -1, spirit: -1 }
+    - id: breathe_ice
+      label: "Hà hơi cho băng mỏng đi chỗ mặt người ấy"
+      outcomes:
+        - weight: 1
+          text: "Một khoảng băng mờ đi, đủ để người ấy nhìn thấy bầu trời xám. Họ khép mắt lại, bình yên chốc lát."
+          effects: { grace: 1, spirit: -1 }
+
+- id: al_christian_w3_c9_cold_wind_of_wings
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Gió từ đôi cánh"
+  text: "Từ phía xa, một luồng gió lạnh thổi tới từng đợt đều đặn, nặng như nhịp đập đôi cánh khổng lồ. Mỗi lần gió thổi, mặt hồ lại đóng băng dày thêm một chút."
+  realms: [circle_9]
+  weight: 2
+  choices:
+    - id: shield_other
+      label: "Che gió cho một linh hồn đang run"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng chắn gió cho người ấy cho tới khi từng đợt gió thưa dần. Người ấy ngẩng lên, mắt đỏ hoe."
+          effects: { grace: 1, spirit: -1 }
+    - id: keep_walking
+      label: "Cúi đầu đi tiếp, chống chọi từng bước"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi liền một mạch qua đoạn gió nặng nhất. Người bạn lạnh cứng, nhưng bước chân vẫn đều."
+          effects: { spirit: 1, sin: -1 }
+
+- id: al_christian_w3_c9_betrayed_friend
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Người từng bị phản"
+  text: "Bạn gặp người từng bị phụ bạc, nay cũng ở dưới này vì những lỗi khác. Người ấy nhìn bạn rất lâu rồi nói: điều xảy ra cũ rồi, ta không còn giữ nữa."
+  realms: [circle_9]
+  weight: 2
+  choices:
+    - id: accept_pardon
+      label: "Nhận lời tha thứ và cúi đầu cảm ơn"
+      outcomes:
+        - weight: 1
+          text: "Hai người đứng bên nhau trong cái lạnh. Bạn thấy một sợi xích vô hình tuột khỏi tay."
+          effects: { sin: -2, grace: 1 }
+    - id: ask_how
+      label: "Hỏi làm sao người ấy tha thứ nổi"
+      outcomes:
+        - weight: 1
+          text: "Người ấy chỉ mỉm cười, bảo giữ mãi thì nặng lắm. Bạn ngẫm lại điều đó khi đi tiếp."
+          effects: { grace: 1, spirit: 1 }
+
+- id: al_christian_w3_c9_hole_of_light
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Khe sáng dưới đáy"
+  text: "Giữa hồ băng, không ai ngờ lại có một khe nhỏ hé ra chút ánh sáng ấm, như tia nắng đầu ngày. Vài linh hồn bò tới gần, nhưng chẳng ai dám chạm vào."
+  realms: [circle_9]
+  weight: 2
+  choices:
+    - id: touch_light
+      label: "Đưa tay chạm vào ánh sáng"
+      outcomes:
+        - weight: 1
+          text: "Hơi ấm lan khắp bàn tay, rồi cả cánh tay. Các linh hồn khác lặng lẽ bò tới gần, và khe sáng không tắt."
+          effects: { grace: 2, spirit: -1 }
+    - id: guard_light
+      label: "Ngồi canh để khe sáng khỏi bị đóng băng"
+      outcomes:
+        - weight: 1
+          text: "Bạn canh đến khi mỏi, rồi một người khác nhận lấy việc ấy. Khe sáng vẫn còn đó."
+          effects: { grace: 1, sin: -1 }
