@@ -614,9 +614,9 @@ func TestAbrahamicNorseProbeContent(t *testing.T) {
 		}
 	}
 
-	t.Run("about_150_cards", func(t *testing.T) {
-		if n := len(cards); n < 120 || n > 220 {
-			t.Errorf("the Christian, Islamic and Norse Cosmologies hold %d cards (events, quest steps, crossings), want about 150", n)
+	t.Run("at_least_120_cards", func(t *testing.T) { // the phase-6 wave shipped about 150; later waves only add
+		if n := len(cards); n < 120 {
+			t.Errorf("the Christian, Islamic and Norse Cosmologies hold %d cards (events, quest steps, crossings), want at least 120", n)
 		}
 	})
 

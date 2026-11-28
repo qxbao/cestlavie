@@ -299,7 +299,7 @@
   scene: [village, hearth]
   title: "Lời hỏi cưới người theo đạo"
   text: "Một người ở làng đạo bên cạnh để ý bạn và nhờ bà mối sang hỏi. Cha mẹ bạn thờ cúng tổ tiên, e ngại chuyện khác đạo."
-  when: 'year >= 1850 && year <= 1900 && age >= 18 && age <= 30'
+  when: '(year >= 1850 && year <= 1900 && age >= 18 && age <= 30) && alive.mother + alive.father > 0'
   weight: 8
   once: true
   choices:
@@ -649,7 +649,7 @@
   scene: [village, altar]
   title: "Chia phần hương hỏa"
   text: "Cha mẹ mất, anh chị em bạn họp để chia ruộng và phần thờ cúng. Ruộng hương hỏa giao cho một người giữ, người ấy phải lo cúng giỗ."
-  when: 'year >= 1850 && year <= 1900 && age >= 25 && age <= 60'
+  when: '(year >= 1850 && year <= 1900 && age >= 25 && age <= 60) && alive.mother + alive.father == 0'
   weight: 8
   once: true
   choices:
@@ -730,7 +730,7 @@
   scene: [city, desk]
   title: "Trường Pháp–Việt ở tỉnh lỵ"
   text: "Từ khi các khoa thi cũ chấm dứt, tỉnh lỵ mở trường Pháp–Việt dạy chữ Quốc ngữ và tiếng Pháp. Nhà bạn nghèo, đi học nghĩa là xa nhà."
-  when: 'year >= 1919 && year <= 1944 && age >= 8 && age <= 16 && polity == "french_annam"'
+  when: '(year >= 1919 && year <= 1944 && age >= 8 && age <= 16 && polity == "french_annam") && alive.mother + alive.father > 0'
   weight: 8
   once: true
   choices:
@@ -756,7 +756,7 @@
   scene: [village, day]
   title: "Người tuyển dân đi Pháp"
   text: "Trong chiến tranh ở châu Âu, người tuyển đến các làng ở Trung Kỳ đòi thợ và lính sang Pháp. Họ trả trước tiền, hứa lương hằng tháng."
-  when: 'year >= 1915 && year <= 1918 && age >= 18 && age <= 40 && polity == "french_annam"'
+  when: '(year >= 1915 && year <= 1918 && age >= 18 && age <= 40 && polity == "french_annam") && alive.mother + alive.father > 0'
   weight: 8
   once: true
   choices:

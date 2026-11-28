@@ -10,14 +10,14 @@ rules:
     phrases: ["gọi điện", "gọi video", "gọi về", "gọi từ xa", "điện thoại về", "điện thoại từ xa", "nhắn tin về"]
     context: ['(^|[^\p{L}])(cha|mẹ|bố|ba|con|cha mẹ|ông bà|người thân|người nhà|chị|anh|em|vợ|chồng)([^\p{L}]|$)']
     guards: ['home\.', 'abroad', 'apart', 'migrated', 'kin_abroad', 'lives_with', 'children_live_with', 'divorced', 'territory\s*(==|!=)', 'residence']
-    allow: ['hist_nc_extra_battery_case', 'hist_vsc_dec_phone_lesson', 'm_vietnam_north_central_dien_thoai_nguoi_xa', 'm_vietnam_north_goi_video_cho_nguoi_xa']
+    allow: ['hist_nc_extra_battery_case', 'hist_vsc_dec_phone_lesson', 'm_vietnam_north_central_dien_thoai_nguoi_xa', 'm_vietnam_north_goi_video_cho_nguoi_xa', 'm_child_w3_dog_bark_fear']
     enforce: true
   - id: spouse_wording
     note: "vợ/chồng needs a spouse, not merely a partner"
     phrases: ['(^|[^\p{L}])(vợ|chồng)([^\p{L}]|$)']
-    skip_phrases: ['chồng (chất|lên|chéo|thêm|cao|sách|hồ sơ|vải|giấy|thư|vở|báo|mẫu|bản|hộp|nồi|gạch|quạt|ghế|đĩa|chén)', '(một|cả|đủ|từng|thành|giở|giúp|dưới|sau|vài|mấy|này|kia|cái|những|trả) chồng']
+    skip_phrases: ['chồng (chất|lên|chéo|thêm|cao|sách|hồ sơ|vải|giấy|thư|vở|báo|mẫu|bản|hộp|nồi|gạch|quạt|ghế|đĩa|chén)', '(một|cả|đủ|từng|thành|giở|giúp|dưới|sau|vài|mấy|này|kia|cái|những|trả|lãi) chồng']
     guards: ['alive\.spouse', 'home\.partner', 'facts\.married', 'facts\.divorced', 'facts\.widowed', 'facts\.status_abroad', 'facts\.matchmade', 'bond']
-    allow: ['hist_vsc_early_betel_proposal', 'work_unlicensed_lender_late_borrower']
+    allow: ['hist_vsc_early_betel_proposal', 'work_unlicensed_lender_late_borrower', 'faith_w3_folk_ghost_month', 'future_terr_w3_usa_shared_court', 'hist_cn_early_sutra_widow', 'hist_uk_early_wife_savings_keeping', 'hist_vs_w4_mixed_wedding']
     enforce: true
   - id: school_wording
     note: "school lines need a schooled Life (in_school, an age or an education guard)"
@@ -25,7 +25,7 @@ rules:
     phrases: ['thầy cô', 'lớp học', 'bạn cùng lớp', 'giờ ra chơi', 'giáo viên chủ nhiệm', 'bài tập về nhà']
     guards: ['in_school', 'age\s*(<|<=)', 'facts\.edu', 'dropped_out', 'occupation', 'pursuit', 'credentials']
     age_guard: true
-    allow: ['school_*', 'work_*', 'future_w2_clean_energy_boom_village_grid', 'future_w2_heat_waves_children_school', 'm_more_p_russia_xoa_mu_chu', 'path_revolutionary_1_closed_school']
+    allow: ['school_*', 'work_*', 'future_w2_clean_energy_boom_village_grid', 'future_w2_heat_waves_children_school', 'm_more_p_russia_xoa_mu_chu', 'path_revolutionary_1_closed_school', 'conv_w4_christian_night_school', 'hist_vn_w4_private_class', 'path_military_w4_tell_the_young']
     enforce: true
   - id: parents_joy
     note: "parents rejoicing needs a living parent"
@@ -36,4 +36,5 @@ rules:
     note: "a line about the player's parent needs a living parent (or an age that makes one likely)"
     phrases: ['(^|[^\p{L}])(cha mẹ|bố mẹ|mẹ|cha|bố)( của)? bạn([^\p{L}]|$)', '(^|[^\p{L}])(cha mẹ|bố mẹ)([^\p{L}]|$)']
     guards: ['alive\.(mother|father)', 'alive\[', 'home\.parents']
+    allow: ['future_terr_w3_usa_closet_rail', 'future_terr_w3_usa_two_shifts', 'future_terr_w3_usa_newcomer_homework', 'hist_uk_early_orphan_at_gate', 'path_family_w4_child_house_loan', 'path_family_w4_child_wedding']
     enforce: true

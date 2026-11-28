@@ -175,8 +175,8 @@ func TestHistoryNotesFromBriefsThroughReview(t *testing.T) {
 			}
 		})
 	}
-	if len(matched) < 250 || len(matched) > 400 {
-		t.Errorf("expected about 300 distinct sourced history notes in the review catalogue, got %d", len(matched))
+	if len(matched) < 250 { // the phase-8 wave shipped about 300 notes; later waves only add
+		t.Errorf("expected at least 250 distinct sourced history notes in the review catalogue, got %d", len(matched))
 	}
 
 	t.Run("ghi chú qua quy trình duyệt", func(t *testing.T) {
