@@ -193,25 +193,25 @@
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   min-height: 2.5rem; padding: 0.5rem 1rem; border-radius: 999px;
   font-weight: 600; line-height: 1.1;
-  transition: transform 160ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 160ms ease, box-shadow 160ms ease;
+  transition: filter 140ms ease;
 }
-.btn:active { transform: scale(0.97); }
+/* Hover and press only change the filter (docs/ui-design.md "Buttons"): a button keeps its own colour, so a row of
+   buttons never ends up looking alike after one was hovered or pressed. */
+.btn:hover:not(:disabled) { filter: brightness(1.12); }
+.btn:active:not(:disabled) { filter: brightness(0.92); }
 .btn:disabled { opacity: 0.5; }
 .btn-primary {
   background: var(--skin-accent); color: var(--skin-accent-fg);
   box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--skin-accent) 70%, transparent);
 }
-.btn-primary:hover { background: color-mix(in srgb, var(--skin-accent) 88%, white); }
 .btn-ghost {
   background: color-mix(in srgb, var(--skin-fg) 6%, transparent);
   color: var(--skin-fg);
 }
-.btn-ghost:hover { background: color-mix(in srgb, var(--skin-fg) 12%, transparent); }
 .btn-outline {
   background: transparent; color: var(--skin-fg);
   border: 1px solid color-mix(in srgb, var(--skin-fg) 35%, transparent);
 }
-.btn-outline:hover { background: color-mix(in srgb, var(--skin-fg) 8%, transparent); }
 .btn-ghost[aria-pressed="true"] { background: var(--skin-fg); color: var(--skin-surface); }
 
 /* Modal: centred card over a dimmed, slightly blurred backdrop; pops in, drops out. */

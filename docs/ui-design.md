@@ -194,6 +194,9 @@ columns ≈ 320 / fluid / 340 px; the whole page scrolls
 - **Panels** (second pass, 2026-11-28): use the shared `.panel` class in `styles.css`. It is a soft block: surface-2 at 88%, a 1 px hairline at 10% of the text colour, 14 px radius and a deep, faint drop shadow. Titles use `.panel-title` (Alegreya 700). **No pixel frames, stepped borders or notched corners anywhere.** The user rejected them: pixel art lives only inside scenes and portraits.
 - **Buttons:** use the shared `.btn` with `.btn-primary` (one per screen; `son` on paper, `gold` on lacquer) or `.btn-ghost`. Both are rounded pills and press with a slight scale. The speed control is a row of small `.btn-ghost` pills, with VT323 digits and `aria-pressed` for the active one.
 
+### Buttons (settled 2026-11-29)
+- Hover and press change only the button's `filter` (brightness up on hover, a little down on press). A button keeps its own colour and size: no background swap on hover, no scale on press, so a row of buttons never ends up looking alike. Menu rows keep their quiet row highlight.
+
 ### Errors and confirmations (settled 2026-11-29)
 - A problem is reported only through `<Notice>` (`web/src/ui/Notice.tsx`). It is a flat surface with a red mark, a short message and its way out (retry, close). In the flow of a page it sits as a block; for a transient action it floats at the bottom and closes by itself.
 - An action that cannot be undone (deleting a Soul, closing a business, a sale) asks through `<ConfirmDialog>`. It is a modal, the safe choice has the focus, and the action button is red.
