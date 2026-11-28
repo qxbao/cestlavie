@@ -229,3 +229,39 @@ facts:
     label: "Đang giấu một mối quan hệ ngoài hôn nhân"
   - id: cohabiting
     label: "Sống chung không hôn thú"
+  # Arc extensions, part B (ADR 0013 decision 8; content/events/emigration_arc_b.yml, business_arc_b.yml, work_arc_b.yml).
+  # licence_abroad: a doctor's, pharmacist's or lawyer's licence re-earned abroad (credentials.yml reads it).
+  # family_left, child_with_grandparents and children_abroad: who stays behind or lives far away.
+  # entry_bar: a deportation that bars the way back for some years. recruitment_debt and passport_held: the
+  # migrant-worker abuse arc. business_hard: a hard year with a named cause that comes before a closure.
+  # job_search_rest: the cooldown of the free job-search rows. civil_pass: the civil-service exam passed.
+  - id: licence_abroad
+    label: "Đã thi lại bằng hành nghề ở nước ngoài"
+  - id: family_left
+    label: "Người nhà ở quê chờ bạn"
+    apart_from: [spouse, partner, child]
+  - id: child_with_grandparents
+    label: "Con ở lại quê với ông bà"
+    apart_from: [child]
+  - id: children_abroad
+    label: "Các con ở lại nước ngoài"
+    apart_from: [child]
+  - id: third_move
+    label: "Đã chuyển sang nước thứ ba"
+  - id: entry_bar
+    label: "Bị cấm nhập cảnh một thời gian"
+  - id: recruitment_debt
+    label: "Còn nợ phí môi giới lao động"
+  - id: passport_held
+    label: "Hộ chiếu bị chủ giữ"
+  - id: business_hard
+    values:
+      - { id: big_store, label: "Một cửa hàng lớn mở gần cơ nghiệp" }
+      - { id: lost_client, label: "Cơ nghiệp mất một mối khách lớn" }
+      - { id: rent_rise, label: "Tiền thuê chỗ buôn bán tăng mạnh" }
+  - id: job_search_rest
+    label: "Vừa tìm việc, chưa thể tìm tiếp"
+  - id: civil_pass
+    label: "Đã đỗ kỳ thi công chức"
+  - id: assigned
+    label: "Đã được nhà nước phân công công tác"

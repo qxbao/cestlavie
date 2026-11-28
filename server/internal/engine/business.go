@@ -382,7 +382,11 @@ func (l *Life) businessActions(b ownedBusiness) []BusinessAction {
 	apart := l.apartRoles()
 	loanable := b.Value * r.BorrowRatio
 	out = append(out, act("borrow", "Vay thế chấp", loanable, true, lender != nil && b.Pledged == 0))
-	out = append(out, act("sell", "Bán", b.Value*r.SellRate, true, true))
+	sellTitle := "Bán"
+	if l.isSmallSale(&b) {
+		sellTitle = r.SmallSaleTitle
+	}
+	out = append(out, act("sell", sellTitle, b.Value*l.saleRate(&b), true, true))
 	for _, f := range l.figures {
 		if f.Alive && f.Role == content.RoleChild && f.Age >= bizEnoughAdult && !apart[f.Role] {
 			out = append(out, act("heir."+fmt.Sprint(f.ID), "Giao cho "+f.Name, 0, false, b.Pledged == 0))
@@ -446,8 +450,11 @@ func (l *Life) chooseBusiness(action, arg string) ([]Entry, error) {
 		entry.Text = "Bạn đem " + strings.ToLower(b.Title) + " thế chấp để vay tiền."
 		entry.MoneyChange = amount
 	case "sell", "close":
-		rate := r.SellRate
+		rate := l.saleRate(b)
 		text := "Bạn bán " + strings.ToLower(b.Title) + "."
+		if verb == "sell" && l.isSmallSale(b) {
+			text += " " + strings.ReplaceAll(r.SmallSaleText, "{title}", strings.ToLower(b.Title))
+		}
 		if verb == "close" {
 			rate, text = r.CloseRecovery, "Bạn đóng cửa "+strings.ToLower(b.Title)+" và thanh lý những gì còn lại."
 		}

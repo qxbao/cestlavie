@@ -230,6 +230,7 @@ type Life struct {
 	worldLine       []*content.Scenario // the Soul's World Line in that Kalpa
 	cur             *Year
 	work            employment
+	resume          resumeRank // the step a Life fell back to after losing a job above the lowest step (arc_hooks.go)
 	applicationYear int
 	credentials     map[string]bool
 	credentialYear  int
@@ -885,6 +886,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	l.hookPartner(pick.Partner)
 	l.hookKin(pick.Kin)
 	l.hookRetire(pick.Retire, &e)
+	l.hookBusiness(pick.Business, &e)
 	e.Text = l.fillFamilyNames(e.Text)
 	l.hookPursuit(pick.Pursuit, &e)
 	l.moveTo(pick.MoveTo, l.year, &e)

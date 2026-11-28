@@ -197,6 +197,10 @@ func (l *Life) takeJob(job *content.Occupation, year int) Entry {
 		l.finishChoice()
 	}
 	l.work = employment{job: job, since: year + 1, hired: year + 1}
+	if l.resume.job == job.ID && l.resume.rank < len(job.Ranks) && job.Ranks[l.resume.rank].Available(l.workEnv(year)) {
+		l.work.rank = l.resume.rank // a job lost after a promotion restarts one step lower
+	}
+	l.resume = resumeRank{}
 	return Entry{EventID: "job_accepted", Title: job.Name, Text: "Bạn nhận việc.",
 		Explanation: "Bạn đáp ứng các điều kiện để bắt đầu công việc này."}
 }
@@ -374,6 +378,10 @@ func (l *Life) advanceWork() []Entry {
 }
 
 func (l *Life) changeEmployment(effect string, entry *Entry) {
+	if effect == "search" {
+		l.searchWork()
+		return
+	}
 	if l.work.job == nil || effect == "" {
 		return
 	}
@@ -384,6 +392,9 @@ func (l *Life) changeEmployment(effect string, entry *Entry) {
 		return
 	}
 	if effect == "dismiss" {
+		if l.work.rank > 0 {
+			l.resume = resumeRank{job: l.work.job.ID, rank: l.work.rank - 1}
+		}
 		l.work = employment{}
 		l.plans = append(l.plans, plan{event: content.MilestoneJobLost, year: l.year + 1})
 		entry.Text += " Bạn mất việc."
