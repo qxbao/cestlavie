@@ -28,7 +28,11 @@ func futureSandbox(t *testing.T, scenarios, cards string, keepEvents bool) *cont
 		// The stripped scenario fixture omits the Occupation ladders and their cards.
 		drop = append(drop, "occupations.yml")
 		for name := range files {
-			if dir, base := path.Split(name); dir == "events/" && (base != "anomalies.yml" && base != "debt.yml") {
+			dir, base := path.Split(name)
+			switch {
+			case dir != "events/":
+			case base == "anomalies.yml", base == "debt.yml", base == "emigration.yml", base == "emigration_life.yml": // the spends plan their cards
+			default:
 				drop = append(drop, name)
 			}
 		}

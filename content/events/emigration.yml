@@ -1,0 +1,496 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Emigration arc (ADR 0012, second arc). The free row "Tìm hiểu cơ hội ra nước ngoài" plans abroad_scout for next year;
+# the hub offers only the routes that were real for the Life's place and era (choice `when`). Each route runs the same
+# gates: exit papers, visa, arrival (the dispatcher that moves the Life), then residence, work permit and
+# naturalisation years later. A gate rolls on factors (odds multipliers with a reason shown to the player), never a
+# flat chance. Draft: only a human approves.
+#
+# State-controlled exit, reused in odds: the USSR, the PRC before 1986, and Vietnam under the DRV and until 1989.
+- id: abroad_scout
+  status: draft
+  sensitive: true
+  title: "Những con đường ra nước ngoài"
+  text: "Sau nhiều tháng hỏi han, bạn đã biết những cánh cửa nào thật sự còn mở cho người ở hoàn cảnh của mình, và mỗi cánh cửa đòi hỏi những gì."
+  when: "false"
+  scene: [desk, envelope]
+  weight: 1
+  choices:
+    - id: ussr_labour
+      label: "Đăng ký đi lao động hợp tác ở Liên Xô"
+      when: 'territory startsWith "vietnam" && year >= 1981 && year <= 1991 && age >= 18 && age <= 40'
+      outcomes:
+        - weight: 1
+          text: "Cơ quan lao động địa phương nhận hồ sơ theo chỉ tiêu của hiệp định giữa hai nước. Bạn nộp đơn rồi chờ xét duyệt."
+          facts: { set_values: { abroad_route: ussr_labour } }
+          then: abroad_exit_check
+    - id: russia_trade
+      label: "Sang Nga buôn bán ở các khu chợ lớn"
+      when: 'territory startsWith "vietnam" && year >= 1992 && age >= 18 && age <= 55'
+      outcomes:
+        - weight: 1
+          text: "Người quen đã có sạp ở chợ bên Nga nhận đỡ đầu cho bạn. Bạn bắt đầu gom vốn và lo giấy tờ."
+          facts: { set_values: { abroad_route: russia_trade } }
+          then: abroad_exit_check
+    - id: uk_work
+      label: "Xin sang Anh làm việc"
+      when: 'territory != "uk" && age >= 18 && age <= 55 && ((territory == "india" && year >= 1948) || (territory == "usa" && year >= 1948) || (territory == "china" && year >= 1985) || (territory == "russia" && year >= 1992) || (territory startsWith "vietnam" && year >= 1990))'
+      outcomes:
+        - weight: 1
+          text: "Bạn gom giấy tờ, thư giới thiệu và tiền tàu xe để xin sang Anh làm việc."
+          facts: { set_values: { abroad_route: uk_work } }
+          then: abroad_exit_check
+    - id: usa_work
+      label: "Xin visa việc làm sang Mỹ"
+      when: 'territory != "usa" && year >= 1968 && age >= 18 && age <= 55 && (territory == "india" || territory == "uk" || (territory == "china" && year >= 1980) || (territory == "russia" && year >= 1989) || (territory startsWith "vietnam" && year >= 1995))'
+      outcomes:
+        - weight: 1
+          text: "Bạn chuẩn bị hồ sơ xin sang Mỹ làm việc, kèm bằng cấp và thư giới thiệu."
+          facts: { set_values: { abroad_route: usa_work } }
+          then: abroad_exit_check
+    - id: usa_orderly
+      label: "Đăng ký theo Chương trình ra đi có trật tự"
+      when: 'territory startsWith "vietnam" && year >= 1982 && year <= 1999 && age >= 16'
+      outcomes:
+        - weight: 1
+          text: "Bạn đăng ký để được xét cho sang Mỹ theo thỏa thuận giữa Việt Nam, Liên Hợp Quốc và Mỹ, không phải liều mình vượt biển. Hồ sơ đi qua nhiều khâu, ở khâu nào cũng phải chờ."
+          facts: { set_values: { abroad_route: usa_orderly } }
+          then: abroad_exit_check
+    - id: china_work
+      label: "Sang Trung Quốc làm ăn hoặc dạy ngoại ngữ"
+      when: 'territory != "china" && year >= 1979 && age >= 18 && age <= 60 && (territory != "russia" || year >= 1988) && (!(territory startsWith "vietnam") || year >= 1991)'
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe tin ở Trung Quốc các thành phố ven biển đang cần người làm ăn và người dạy ngoại ngữ. Bạn bắt đầu tìm nơi nhận mình."
+          facts: { set_values: { abroad_route: china_work } }
+          then: abroad_exit_check
+    - id: study_usa
+      label: "Du học ở Mỹ"
+      when: 'territory != "usa" && year >= 1950 && age >= 16 && age <= 40 && (territory != "china" || year >= 1979) && (territory != "russia" || year >= 1989) && (!(territory startsWith "vietnam") || polity == "rvn" || year >= 1995)'
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp hồ sơ vào các trường ở Mỹ, kèm học bạ, thư giới thiệu và kết quả thi."
+          facts: { set_values: { abroad_route: study_usa } }
+          then: abroad_exit_check
+    - id: study_uk
+      label: "Du học ở Anh"
+      when: 'territory != "uk" && year >= 1948 && age >= 16 && age <= 40 && (territory != "china" || year >= 1979) && (territory != "russia" || year >= 1989) && (!(territory startsWith "vietnam") || polity == "rvn" || year >= 1990)'
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp hồ sơ vào các trường ở Anh, kèm học bạ, thư giới thiệu và kết quả thi."
+          facts: { set_values: { abroad_route: study_uk } }
+          then: abroad_exit_check
+    - id: study_russia
+      label: "Du học ở Liên Xô hoặc Nga"
+      when: 'territory != "russia" && age >= 16 && age <= 35 && ((territory startsWith "vietnam" && polity != "rvn" && polity != "state_of_vietnam" && year >= 1955) || (territory == "china" && year >= 1950 && year <= 1960) || (territory == "india" && year >= 1960))'
+      outcomes:
+        - weight: 1
+          text: "Bạn đăng ký thi tuyển đi học ở Liên Xô hoặc Nga, theo học bổng của nhà nước hoặc tự túc."
+          facts: { set_values: { abroad_route: study_russia } }
+          then: abroad_exit_check
+    - id: study_china
+      label: "Du học ở Trung Quốc"
+      when: 'territory != "china" && year >= 1979 && age >= 16 && age <= 40 && (territory != "russia" || year >= 1988) && (!(territory startsWith "vietnam") || year >= 1991)'
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp hồ sơ xin học ở một trường đại học Trung Quốc, học bổng hoặc tự túc."
+          facts: { set_values: { abroad_route: study_china } }
+          then: abroad_exit_check
+    - id: marriage_usa
+      label: "Kết hôn với người ở Mỹ"
+      when: 'territory != "usa" && age >= 18 && age <= 50 && ((territory == "uk" && year >= 1946) || year >= 1970) && (territory != "china" || year >= 1980) && (territory != "russia" || year >= 1990) && (!(territory startsWith "vietnam") || year >= 1990)'
+      outcomes:
+        - weight: 1
+          text: "Một người đang sống ở Mỹ ngỏ ý kết hôn với bạn. Hai bên làm hồ sơ bảo lãnh để bạn sang đó."
+          facts: { set_values: { abroad_route: marriage_usa } }
+          then: abroad_exit_check
+    - id: marriage_uk
+      label: "Kết hôn với người ở Anh"
+      when: 'territory != "uk" && age >= 18 && age <= 50 && ((territory == "india" && year >= 1950) || (territory == "usa" && year >= 1946) || (year >= 1970 && (territory != "china" || year >= 1980) && (territory != "russia" || year >= 1990) && (!(territory startsWith "vietnam") || year >= 1990)))'
+      outcomes:
+        - weight: 1
+          text: "Một người đang sống ở Anh ngỏ ý kết hôn với bạn. Hai bên làm hồ sơ bảo lãnh để bạn sang đó."
+          facts: { set_values: { abroad_route: marriage_uk } }
+          then: abroad_exit_check
+    - id: reunion
+      label: "Đoàn tụ với người thân đã định cư ở nước ngoài"
+      when: 'facts.kin_abroad != ""'
+      outcomes:
+        - weight: 1
+          text: "Người thân đã đứng ra bảo lãnh. Bạn gom giấy tờ chứng minh quan hệ gia đình rồi nộp hồ sơ."
+          facts: { set_values: { abroad_route: reunion } }
+          then: abroad_exit_check
+    - id: irregular
+      label: "Đi bằng đường không chính thức"
+      when: 'age >= 18 && age <= 50 && ((territory startsWith "vietnam" && year >= 1978) || (territory == "china" && year >= 1985) || (territory == "india" && year >= 1990) || (territory == "russia" && year >= 1992))'
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe người ta nói đến những đường dây đưa người đi mà không cần giấy tờ hợp lệ, với giá cao và không bảo đảm điều gì. Bạn tìm cách gặp một người dẫn đường."
+          facts: { set_values: { abroad_route: irregular } }
+          then: abroad_irregular
+    - id: later
+      label: "Để sau, chưa phải lúc"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất những thông tin đã gom được vào ngăn kéo. Cánh cửa nào còn mở thì sẽ còn mở, hoặc không."
+
+- id: abroad_exit_check
+  status: draft
+  title: "Giấy tờ xuất cảnh"
+  text: "Muốn rời nơi mình sống, bạn cần hộ chiếu và, ở nhiều nơi, một giấy phép của nhà nước cho phép ra đi. Hồ sơ đã nộp, giờ là lúc chờ câu trả lời."
+  when: "false"
+  still: 'facts.abroad_route != ""'
+  scene: [desk, envelope]
+  weight: 1
+  choices:
+    - id: apply
+      label: "Nộp hồ sơ xin giấy tờ xuất cảnh"
+      outcomes:
+        - weight: 8
+          text: "Giấy tờ xuất cảnh được cấp. Bạn cầm hộ chiếu trong tay mà chưa dám tin."
+          effects: { money: -0.01 }
+          then: abroad_visa
+          odds:
+            - { when: '(polity == "ussr" || (polity == "prc" && year < 1986) || (territory startsWith "vietnam" && (polity == "drv" || (year >= 1976 && year < 1990))))', mult: 0.35, why: "nhà nước nơi bạn sống chỉ cho một số ít người ra đi" }
+            - { when: 'facts.abroad_route == "ussr_labour"', mult: 3, why: "danh sách lao động theo hiệp định đã có chỉ tiêu cho mỗi địa phương" }
+            - { when: 'facts.abroad_route == "ussr_labour" && relations >= 40', mult: 1.5, why: "đơn vị địa phương giới thiệu bạn" }
+            - { when: 'facts.abroad_route == "ussr_labour" && power >= 25', mult: 1.4, why: "có người trong bộ máy đỡ lời cho bạn" }
+            - { when: 'facts.abroad_route == "ussr_labour" && age > 35', mult: 0.4, why: "bạn đã quá tuổi theo yêu cầu của đợt tuyển" }
+            - { when: 'facts.abroad_route == "usa_orderly"', mult: 1.8, why: "chương trình ra đi có trật tự được hai bên thỏa thuận" }
+            - { when: 'knowledge >= 50 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china"]', mult: 1.6, why: "điểm thi và học bạ của bạn tốt" }
+            - { when: 'territory == "india" && year >= 1983 && knowledge < 30', mult: 0.7, why: "người ít học muốn đi làm xa phải qua bước kiểm tra riêng của nhà nước" }
+            - { when: 'heat >= 40', mult: 0.3, why: "hồ sơ của bạn từng bị chú ý" }
+            - { when: 'facts.deported', mult: 0.5, why: "lần bị trục xuất trước còn ghi trong hồ sơ" }
+        - weight: 1
+          bad: true
+          text: "Hồ sơ bị trả lại. Tên bạn nằm trong diện cần theo dõi, nên không ai dám ký."
+          facts: { clear: [abroad_route] }
+          effects: { happiness: -4 }
+          odds:
+            - { when: 'heat >= 40', mult: 6, why: "hồ sơ của bạn từng bị chú ý" }
+            - { when: 'facts.deported', mult: 4, why: "lần bị trục xuất trước còn ghi trong hồ sơ" }
+        - weight: 0.6
+          bad: true
+          text: "Giấy khám sức khỏe không đạt, nên hồ sơ bị gạt ra ngay từ vòng đầu."
+          facts: { clear: [abroad_route] }
+          effects: { happiness: -3 }
+          odds:
+            - { when: 'health < 45', mult: 6, why: "sức khỏe của bạn không đạt yêu cầu" }
+        - weight: 1.2
+          bad: true
+          text: "Chỉ tiêu năm nay đã hết, hồ sơ của bạn bị gác lại và không ai hẹn ngày trả lời."
+          facts: { clear: [abroad_route] }
+          effects: { happiness: -3 }
+          odds:
+            - { when: '(polity == "ussr" || (polity == "prc" && year < 1986) || (territory startsWith "vietnam" && (polity == "drv" || (year >= 1976 && year < 1990))))', mult: 4, why: "nhà nước nơi bạn sống siết chặt việc ra đi" }
+        - weight: 1.5
+          text: "Hồ sơ nằm chờ ở một bàn xét duyệt nào đó. Người ta hẹn bạn nộp lại sang năm."
+          effects: { happiness: -1 }
+          plan: { event: abroad_exit_check, in_years: 1 }
+    - id: withdraw
+      label: "Rút hồ sơ"
+      outcomes:
+        - weight: 1
+          text: "Bạn rút hồ sơ khỏi quầy. Việc ra đi nghĩ lại thì còn nhiều điều chưa chắc."
+          facts: { clear: [abroad_route] }
+
+- id: abroad_visa
+  status: draft
+  title: "Thị thực"
+  text: "Hồ sơ đã sang đến cơ quan nhập cư của nước đích. Họ xem bạn là ai, bạn có gì, và nước họ lúc này cần hay ngại người như bạn."
+  when: "false"
+  still: 'facts.abroad_route != ""'
+  scene: [desk, envelope]
+  weight: 1
+  choices:
+    - id: apply
+      label: "Nộp hồ sơ xin thị thực"
+      outcomes:
+        - weight: 6
+          text: "Thị thực được cấp. Tờ giấy nhỏ ấy đổi cả hướng đi của đời bạn."
+          effects: { money: -0.02 }
+          then: abroad_arrive
+          odds:
+            - { when: 'facts.abroad_route == "ussr_labour"', mult: 4, why: "hợp đồng giữa hai nước đã lo thủ tục nhập cảnh cho người lao động" }
+            - { when: 'facts.abroad_route == "russia_trade" && year <= 2006', mult: 1.4, why: "nước Nga thập niên 1990 và 2000 mở cửa cho thương nhân nước ngoài" }
+            - { when: 'facts.abroad_route == "russia_trade" && year >= 2007', mult: 0.6, why: "từ năm 2007 nước Nga siết chặt giấy phép buôn bán của người nước ngoài" }
+            - { when: 'facts.abroad_route == "uk_work" && territory == "india" && year <= 1961', mult: 3, why: "luật quốc tịch năm 1948 cho người thuộc Khối Thịnh vượng chung nhập cảnh tự do" }
+            - { when: 'facts.abroad_route == "uk_work" && year >= 1962 && year <= 1970', mult: 0.7, why: "luật nhập cư năm 1962 chỉ cấp phiếu việc làm theo chỉ tiêu" }
+            - { when: 'facts.abroad_route == "uk_work" && year >= 1971', mult: 0.55, why: "từ năm 1971 nước Anh đã đóng cửa với người lao động phổ thông" }
+            - { when: 'facts.abroad_route == "uk_work" && year >= 1971 && credentials.nursing_certificate', mult: 2.5, why: "ngành y tá đang thiếu người" }
+            - { when: 'facts.abroad_route == "usa_work" && year <= 1989', mult: 0.6, why: "hạn ngạch của Mỹ theo ưu tiên nghề nghiệp còn hẹp" }
+            - { when: 'facts.abroad_route == "usa_work" && year >= 1990 && knowledge >= 55', mult: 1.8, why: "luật năm 1990 mở thêm thị thực cho lao động trình độ cao" }
+            - { when: 'facts.abroad_route == "usa_work" && year >= 2000 && (territory == "india" || territory == "china")', mult: 0.7, why: "hàng chờ của người nộp đơn từ nước đông dân rất dài" }
+            - { when: 'facts.abroad_route == "usa_orderly" && facts.kin_abroad == "usa"', mult: 2.5, why: "đã có người thân ở Mỹ đứng ra bảo lãnh" }
+            - { when: 'facts.abroad_route == "usa_orderly" && year >= 1995', mult: 0.6, why: "chương trình đã thu hẹp dần và sắp khép lại" }
+            - { when: 'facts.abroad_route == "china_work" && year <= 1991', mult: 0.5, why: "Trung Quốc mới mở cửa, còn rất ít chỗ cho người nước ngoài" }
+            - { when: 'facts.abroad_route == "china_work" && year >= 1992', mult: 1.6, why: "sau năm 1992 Trung Quốc cần người nước ngoài dạy ngoại ngữ và làm ăn" }
+            - { when: 'facts.abroad_route == "china_work" && occupation == "school_teacher"', mult: 2, why: "một trường sẵn sàng bảo lãnh cho bạn" }
+            - { when: 'knowledge >= 60 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china"]', mult: 2, why: "hồ sơ học tập của bạn nổi bật" }
+            - { when: 'knowledge < 35 && facts.abroad_route in ["study_usa", "study_uk", "study_russia", "study_china"]', mult: 0.4, why: "hồ sơ học tập của bạn chưa đủ mạnh" }
+            - { when: 'wealth < 30 && facts.abroad_route in ["study_usa", "study_uk"]', mult: 0.5, why: "bạn chưa chứng minh được học phí và sinh hoạt phí" }
+            - { when: 'facts.abroad_route == "study_russia" && territory startsWith "vietnam" && year <= 1991', mult: 2.5, why: "học bổng theo hiệp định giữa hai nhà nước" }
+            - { when: 'facts.abroad_route in ["marriage_usa", "marriage_uk"] && relations >= 50', mult: 1.4, why: "hồ sơ quan hệ của bạn và người bảo lãnh thuyết phục" }
+            - { when: 'facts.abroad_route == "reunion"', mult: 2, why: "đã có người thân bảo lãnh" }
+            - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "usa" && year >= 1990 && (territory == "india" || territory == "china" || territory startsWith "vietnam")', mult: 0.6, why: "hàng chờ bảo lãnh người thân từ nước bạn rất dài" }
+            - { when: 'skills.scholarship >= 40', mult: 1.3, why: "vốn ngoại ngữ của bạn khá" }
+            - { when: 'wealth >= 70', mult: 1.4, why: "bạn chứng minh được tài chính vững" }
+            - { when: 'occupation != "" && facts.abroad_route in ["uk_work", "usa_work", "china_work"]', mult: 1.3, why: "bạn đang có việc làm, dễ tìm được nơi bảo lãnh" }
+            - { when: 'facts.overstayed', mult: 0.5, why: "bạn từng ở quá hạn giấy tờ" }
+            - { when: 'facts.deported', mult: 0.3, why: "lần bị trục xuất trước còn ghi trong hồ sơ" }
+        - weight: 1
+          bad: true
+          text: "Cán bộ xét hồ sơ cho rằng bạn chưa chứng minh được đủ tiền để sống ở đó và quay về."
+          effects: { money: -0.02 }
+          then: abroad_visa_appeal
+          odds:
+            - { when: 'wealth < 30', mult: 4, why: "tài sản của bạn chưa đủ để chứng minh khả năng tự lo" }
+            - { when: 'facts.abroad_route == "ussr_labour"', mult: 0.05, why: "người lao động theo hiệp định không phải chứng minh tài chính" }
+        - weight: 0.5
+          bad: true
+          text: "Hồ sơ của bạn bị giữ lại để kiểm tra thêm, rồi trả về với dòng chữ khô khốc: không đủ điều kiện."
+          effects: { money: -0.02 }
+          then: abroad_visa_appeal
+          odds:
+            - { when: 'heat >= 35', mult: 6, why: "hồ sơ của bạn có dấu vết bị chú ý" }
+            - { when: 'facts.deported', mult: 5, why: "lần bị trục xuất trước còn ghi trong hồ sơ" }
+            - { when: 'facts.overstayed', mult: 4, why: "bạn từng ở quá hạn giấy tờ" }
+        - weight: 0.8
+          bad: true
+          text: "Bài kiểm tra ngoại ngữ và buổi phỏng vấn cho thấy bạn chưa đủ vốn tiếng để sống và làm việc ở đó."
+          effects: { money: -0.02 }
+          then: abroad_visa_appeal
+          odds:
+            - { when: 'skills.scholarship < 25', mult: 3.5, why: "vốn ngoại ngữ của bạn còn yếu" }
+            - { when: 'facts.abroad_route == "ussr_labour"', mult: 0.2, why: "người lao động theo hiệp định được học tiếng sau khi tới nơi" }
+            - { when: '(territory == "uk" || territory == "usa") && facts.abroad_route in ["uk_work", "usa_work", "study_usa", "study_uk", "marriage_usa", "marriage_uk"]', mult: 0.05, why: "bạn đã nói sẵn thứ tiếng của nước đó" }
+        - weight: 1.2
+          bad: true
+          text: "Nước đích đóng cửa đợt tuyển năm nay. Chính sách đã đổi, và hồ sơ như của bạn không còn được nhận."
+          effects: { money: -0.02, happiness: -3 }
+          facts: { clear: [abroad_route] }
+          odds:
+            - { when: 'facts.abroad_route == "uk_work" && year >= 1971', mult: 3, why: "luật nhập cư của Anh từ năm 1971 chỉ nhận rất ít người" }
+            - { when: 'facts.abroad_route == "uk_work" && year >= 1962 && year <= 1970', mult: 2.5, why: "luật năm 1962 hạn chế người từ Khối Thịnh vượng chung" }
+            - { when: 'facts.abroad_route == "usa_work" && year <= 1989', mult: 2.2, why: "hạn ngạch của Mỹ rất chặt" }
+            - { when: 'facts.abroad_route == "china_work" && year <= 1991', mult: 3, why: "chính sách của Trung Quốc đối với người nước ngoài còn rất chặt" }
+            - { when: 'facts.abroad_route == "russia_trade" && year >= 2007', mult: 3, why: "nước Nga đã siết chặt giấy phép của người nước ngoài" }
+            - { when: 'year >= 2020 && year <= 2021', mult: 4, why: "biên giới đóng cửa vì đại dịch" }
+        - weight: 1.5
+          text: "Hồ sơ nằm trong hàng chờ. Người ta hẹn bạn quay lại sau một thời gian."
+          effects: { happiness: -1 }
+          plan: { event: abroad_visa, in_years: 1 }
+          odds:
+            - { when: 'facts.abroad_route == "reunion"', mult: 2, why: "hàng chờ bảo lãnh người thân thường rất dài" }
+    - id: withdraw
+      label: "Rút hồ sơ"
+      outcomes:
+        - weight: 1
+          text: "Bạn rút hồ sơ khỏi cơ quan nhập cư. Lệ phí đã nộp thì không lấy lại được."
+          effects: { money: -0.01 }
+          facts: { clear: [abroad_route] }
+
+- id: abroad_visa_appeal
+  status: draft
+  title: "Khiếu nại kết quả thị thực"
+  text: "Lá thư từ chối ghi rõ lý do và cho phép bạn khiếu nại một lần, kèm giấy tờ bổ sung."
+  when: "false"
+  still: 'facts.abroad_route != ""'
+  scene: [desk]
+  weight: 1
+  choices:
+    - id: appeal
+      label: "Làm đơn khiếu nại và bổ sung hồ sơ"
+      outcomes:
+        - weight: 1.5
+          text: "Hồ sơ bổ sung được chấp nhận. Lần này người ta đọc kỹ hơn và đóng dấu cho phép bạn đi."
+          effects: { money: -0.02 }
+          then: abroad_arrive
+          odds:
+            - { when: 'skills.persuasion >= 30', mult: 1.5, why: "bạn trình bày thuyết phục" }
+            - { when: 'wealth >= 50', mult: 1.4, why: "giấy tờ tài chính bổ sung có sức nặng" }
+            - { when: 'facts.kin_abroad != ""', mult: 1.4, why: "người thân ở nước đích đứng ra bảo đảm" }
+            - { when: 'heat >= 40', mult: 0.3, why: "hồ sơ của bạn từng bị chú ý" }
+        - weight: 3
+          bad: true
+          text: "Khiếu nại bị bác. Lá thư thứ hai ngắn hơn lá thư đầu và không còn chỗ cho bạn khiếu nại tiếp."
+          effects: { money: -0.02, happiness: -4 }
+          facts: { clear: [abroad_route] }
+    - id: accept
+      label: "Chấp nhận kết quả"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp lá thư lại, không khiếu nại. Có những cánh cửa chỉ gõ được một lần."
+          effects: { happiness: -2 }
+          facts: { clear: [abroad_route] }
+
+# The dispatcher: the file is complete, the Life travels. One outcome per route; the reason line names the route.
+- id: abroad_arrive
+  status: draft
+  sensitive: true
+  title: "Lên đường"
+  text: "Giấy tờ đã đủ, vé đã mua. Ngày đi đến, và sau lưng bạn là nơi mình lớn lên."
+  when: "false"
+  still: 'facts.abroad_route != ""'
+  scene: [city, night]
+  weight: 1
+  outcomes:
+    - weight: 1
+      text: "Chuyến tàu chở những người lao động như bạn lăn bánh sang Liên Xô. Nơi ở là một ký túc xá của nhà máy, mùa đông đầu tiên lạnh hơn mọi điều bạn từng tưởng tượng."
+      effects: { money: -0.02, relations: -2 }
+      move_to: russia
+      facts: { set_values: { migrated: russia, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_russia
+      plan: { event: abroad_ussr_contract_end, in_years: 4 }
+      odds:
+        - { when: 'facts.abroad_route == "ussr_labour"', mult: 1000000, why: "bạn đi theo diện lao động hợp tác giữa hai nước" }
+    - weight: 1
+      text: "Bạn đáp chuyến bay đến Mát-xcơ-va với vài chục kiện hàng và địa chỉ một sạp ở chợ. Ngày đầu, bạn chưa hiểu nổi một tấm biển."
+      effects: { money: -0.12, relations: -2 }
+      move_to: russia
+      facts: { set_values: { migrated: russia, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_russia
+      plan: { event: abroad_trader_customs, in_years: 2 }
+      odds:
+        - { when: 'facts.abroad_route == "russia_trade"', mult: 1000000, why: "bạn đi theo diện thương nhân sang Nga" }
+    - weight: 1
+      text: "Bạn đặt chân đến một nước lạnh và ẩm, nơi mọi thứ từ cách chào đến cách xếp hàng đều khác. Tiền tàu xe gần như vắt kiệt khoản dành dụm."
+      effects: { money: -0.2, relations: -3 }
+      move_to: uk
+      facts: { set_values: { migrated: uk, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_uk
+      plan: { event: abroad_residence, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "uk_work"', mult: 1000000, why: "bạn đi theo diện làm việc sang Anh" }
+    - weight: 1
+      text: "Máy bay hạ cánh xuống một sân bay lớn hơn cả thị trấn bạn lớn lên. Bạn cầm chặt chiếc va li và tờ giấy ghi địa chỉ nơi sẽ ở tạm."
+      effects: { money: -0.2, relations: -3 }
+      move_to: usa
+      facts: { set_values: { migrated: usa, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_usa
+      plan: { event: abroad_residence, in_years: 4 }
+      odds:
+        - { when: 'facts.abroad_route == "usa_work"', mult: 1000000, why: "bạn đi theo diện việc làm sang Mỹ" }
+    - weight: 1
+      text: "Sau những tháng chờ ở trại và những buổi học định hướng, bạn lên chuyến bay sang Mỹ. Người ta đã chuẩn bị sẵn một chỗ ở và một người dẫn đường cho gia đình mới đến."
+      effects: { money: -0.05, happiness: 2 }
+      move_to: usa
+      facts: { set_values: { migrated: usa, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_usa
+      plan: { event: abroad_naturalisation, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "usa_orderly"', mult: 1000000, why: "bạn đi theo chương trình ra đi có trật tự" }
+    - weight: 1
+      text: "Bạn đến một thành phố đang đổi từng tháng, nơi người ta ăn nói lớn tiếng và làm việc không nghỉ. Một người quen đón bạn ở ga."
+      effects: { money: -0.1, relations: -2 }
+      move_to: china
+      facts: { set_values: { migrated: china, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_china
+      plan: { event: abroad_residence, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "china_work"', mult: 1000000, why: "bạn đi theo diện làm ăn sang Trung Quốc" }
+    - weight: 1
+      text: "Bạn nhập học ở Mỹ với một chiếc va li và tấm thư mời. Phòng ký túc nhỏ hơn bạn nghĩ, nhưng thư viện thì lớn hơn bạn từng mơ."
+      effects: { money: -0.3 }
+      move_to: usa
+      facts: { set_values: { migrated: usa, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_usa
+      plan: { event: abroad_study_end, in_years: 4 }
+      odds:
+        - { when: 'facts.abroad_route == "study_usa"', mult: 1000000, why: "bạn đi du học ở Mỹ" }
+    - weight: 1
+      text: "Bạn nhập học ở Anh. Phòng trọ lạnh, bữa ăn nhạt, nhưng các thầy cô lắng nghe bạn nói cho hết câu."
+      effects: { money: -0.25 }
+      move_to: uk
+      facts: { set_values: { migrated: uk, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_uk
+      plan: { event: abroad_study_end, in_years: 3 }
+      odds:
+        - { when: 'facts.abroad_route == "study_uk"', mult: 1000000, why: "bạn đi du học ở Anh" }
+    - weight: 1
+      text: "Bạn nhập học ở một trường ở Nga, bắt đầu bằng một năm học tiếng. Ký túc xá đông người, bếp chung lúc nào cũng thơm mùi mấy nước."
+      effects: { money: -0.05 }
+      move_to: russia
+      facts: { set_values: { migrated: russia, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_russia
+      plan: { event: abroad_study_end, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "study_russia"', mult: 1000000, why: "bạn đi du học ở Liên Xô hoặc Nga" }
+    - weight: 1
+      text: "Bạn nhập học ở Trung Quốc và bắt đầu từ lớp dự bị tiếng Hán. Bài đầu tiên là cách xin thêm một chén trà."
+      effects: { money: -0.1 }
+      move_to: china
+      facts: { set_values: { migrated: china, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_china
+      plan: { event: abroad_study_end, in_years: 4 }
+      odds:
+        - { when: 'facts.abroad_route == "study_china"', mult: 1000000, why: "bạn đi du học ở Trung Quốc" }
+    - weight: 1
+      text: "Bạn sang Mỹ theo diện vợ chồng. Người đón bạn ở sân bay giới thiệu bạn với người thân bằng một giọng hơi lạ, như thể cả hai đang tập làm quen với nhau."
+      effects: { money: -0.15, relations: 2 }
+      move_to: usa
+      facts: { set_values: { migrated: usa, status_abroad: spouse }, clear: [abroad_route] }
+      then: abroad_spouse_interview
+      plan: { event: abroad_residence, in_years: 3 }
+      odds:
+        - { when: 'facts.abroad_route == "marriage_usa"', mult: 1000000, why: "bạn đi theo diện kết hôn sang Mỹ" }
+    - weight: 1
+      text: "Bạn sang Anh theo diện vợ chồng. Người đón bạn ở ga đưa bạn về nhà, nơi mọi thứ từ ấm trà đến cách treo áo đều phải làm quen."
+      effects: { money: -0.15, relations: 2 }
+      move_to: uk
+      facts: { set_values: { migrated: uk, status_abroad: spouse }, clear: [abroad_route] }
+      then: abroad_spouse_interview
+      plan: { event: abroad_residence, in_years: 3 }
+      odds:
+        - { when: 'facts.abroad_route == "marriage_uk"', mult: 1000000, why: "bạn đi theo diện kết hôn sang Anh" }
+    - weight: 1
+      text: "Người thân đón bạn ở sân bay với cái ôm rất chặt. Bạn ở nhờ nhà họ cho đến khi tự lo được chỗ ở."
+      effects: { money: -0.12, relations: 3 }
+      move_to: usa
+      facts: { set_values: { migrated: usa, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_usa
+      plan: { event: abroad_naturalisation, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "usa"', mult: 1000000, why: "bạn đi đoàn tụ với người thân ở Mỹ" }
+    - weight: 1
+      text: "Người thân đón bạn ở ga và đưa về căn phòng đã dọn sẵn. Bữa cơm đầu tiên có đủ những món bạn tưởng chỉ còn ở quê."
+      effects: { money: -0.12, relations: 3 }
+      move_to: uk
+      facts: { set_values: { migrated: uk, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_uk
+      plan: { event: abroad_naturalisation, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "uk"', mult: 1000000, why: "bạn đi đoàn tụ với người thân ở Anh" }
+    - weight: 1
+      text: "Người thân đón bạn ở ga và dẫn đến chỗ ở họ thuê sẵn, gần khu chợ có người cùng quê."
+      effects: { money: -0.1, relations: 3 }
+      move_to: russia
+      facts: { set_values: { migrated: russia, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_russia
+      plan: { event: abroad_residence, in_years: 3 }
+      odds:
+        - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "russia"', mult: 1000000, why: "bạn đi đoàn tụ với người thân ở Nga" }
+    - weight: 1
+      text: "Người thân đón bạn ở ga và đưa về căn hộ chật mà họ thuê, nơi có sẵn một chỗ ngủ cho bạn."
+      effects: { money: -0.1, relations: 3 }
+      move_to: china
+      facts: { set_values: { migrated: china, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_china
+      plan: { event: abroad_residence, in_years: 3 }
+      odds:
+        - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "china"', mult: 1000000, why: "bạn đi đoàn tụ với người thân ở Trung Quốc" }
+    - weight: 1
+      text: "Qua bao nhiêu đoạn đường và bao nhiêu lần đổi tay người dẫn, bạn cũng đặt chân lên đất Mỹ. Bạn không có giấy tờ, chỉ có một số điện thoại của người quen."
+      effects: { money: -0.05, health: -3 }
+      move_to: usa
+      facts: { set_values: { migrated: usa, status_abroad: irregular }, clear: [abroad_route] }
+      then: abroad_first_year_usa
+      odds:
+        - { when: 'facts.abroad_route == "irregular" && (territory == "china" || (territory startsWith "vietnam" && year <= 1995))', mult: 1000000, why: "đường dây bạn đi dẫn về phía Mỹ" }
+    - weight: 1
+      text: "Sau nhiều chặng, trong xe tải, trên thuyền và ngủ nhờ nhà người lạ, bạn đến được nước Anh. Bạn không có giấy tờ, chỉ có tên một người đồng hương và địa chỉ một khu trọ."
+      effects: { money: -0.05, health: -3 }
+      move_to: uk
+      facts: { set_values: { migrated: uk, status_abroad: irregular }, clear: [abroad_route] }
+      then: abroad_first_year_uk
+      odds:
+        - { when: 'facts.abroad_route == "irregular" && !(territory == "china" || (territory startsWith "vietnam" && year <= 1995))', mult: 1000000, why: "đường dây bạn đi dẫn về phía Anh" }

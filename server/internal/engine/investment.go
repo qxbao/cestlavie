@@ -372,6 +372,7 @@ func (l *Life) takeSpend(action string, def content.Spend) Entry {
 		l.takeHabit(def.Habit)
 	}
 	l.moveTo(def.MoveTo, l.money.Year, &entry)
+	l.moveWithin(def.Residence, &entry)
 	l.schedule(def.Plan, l.money.Year)
 	l.refreshInvestmentYear()
 	return entry

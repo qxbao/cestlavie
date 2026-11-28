@@ -30,3 +30,53 @@ facts:
       - { id: father, label: "Sống cùng cha", apart_from: [mother] }
   - id: dating
     label: "Đang hẹn hò"
+
+  # Emigration arc (ADR 0012, second arc). migrated holds the Territory the Life lives in abroad; abroad_route is
+  # the file being processed (cleared on arrival or when the Life gives up); status_abroad is the legal footing
+  # abroad, which later gates read; kin_abroad is the Territory where a relative has settled.
+  - id: migrated
+    values:
+      - { id: russia, label: "Đang sống ở Nga" }
+      - { id: uk, label: "Đang sống ở Anh" }
+      - { id: usa, label: "Đang sống ở Mỹ" }
+      - { id: china, label: "Đang sống ở Trung Quốc" }
+  - id: status_abroad
+    values:
+      - { id: irregular, label: "Ở nước ngoài không giấy tờ hợp lệ" }
+      - { id: student, label: "Du học sinh" }
+      - { id: worker, label: "Làm việc theo giấy phép" }
+      - { id: spouse, label: "Ở lại theo diện vợ chồng" }
+      - { id: resident, label: "Có quyền cư trú lâu dài" }
+      - { id: citizen, label: "Đã nhập quốc tịch" }
+  - id: abroad_route
+    values:
+      - { id: ussr_labour, label: "Đang làm hồ sơ đi lao động ở Liên Xô" }
+      - { id: russia_trade, label: "Đang làm hồ sơ sang Nga buôn bán" }
+      - { id: uk_work, label: "Đang làm hồ sơ sang Anh làm việc" }
+      - { id: usa_work, label: "Đang làm hồ sơ sang Mỹ làm việc" }
+      - { id: usa_orderly, label: "Đang làm hồ sơ ra đi theo chương trình có trật tự" }
+      - { id: china_work, label: "Đang làm hồ sơ sang Trung Quốc làm ăn" }
+      - { id: study_usa, label: "Đang làm hồ sơ du học Mỹ" }
+      - { id: study_uk, label: "Đang làm hồ sơ du học Anh" }
+      - { id: study_russia, label: "Đang làm hồ sơ du học Nga" }
+      - { id: study_china, label: "Đang làm hồ sơ du học Trung Quốc" }
+      - { id: marriage_usa, label: "Đang làm hồ sơ kết hôn sang Mỹ" }
+      - { id: marriage_uk, label: "Đang làm hồ sơ kết hôn sang Anh" }
+      - { id: reunion, label: "Đang làm hồ sơ đoàn tụ gia đình" }
+      - { id: irregular, label: "Đang tìm đường đi không chính thức" }
+  - id: kin_abroad
+    values:
+      - { id: russia, label: "Có người thân định cư ở Nga" }
+      - { id: uk, label: "Có người thân định cư ở Anh" }
+      - { id: usa, label: "Có người thân định cư ở Mỹ" }
+      - { id: china, label: "Có người thân định cư ở Trung Quốc" }
+  - id: studied_abroad
+    label: "Từng du học nước ngoài"
+  - id: smuggler_debt
+    label: "Còn nợ đường dây đưa người"
+  - id: overstayed
+    label: "Từng ở quá hạn giấy tờ"
+  - id: deported
+    label: "Từng bị trục xuất"
+  - id: returned
+    label: "Đã về nước sau thời gian ở xa"
