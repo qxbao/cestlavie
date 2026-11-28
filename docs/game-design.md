@@ -59,6 +59,13 @@ The game builds openly on 1in8b and must beat its UI (ADR 0010): its patterns, l
 ## Life
 
 - Time runs in real time, year by year, like 1in8b (1×–16×, pause, auto mode). The server simulates up to the next decision and returns the event stream; the client plays it back on a clock. Decision cards always stop the clock; no penalty for hesitating.
+- **Two streams per year** (phase 9c, 2026-11-28, modelled on 1in8b's density). Decision cards keep their phase 9 pacing, one every 2–3 years. A second stream of **Moments** fills the ledger with at least 2 lines a year on average:
+  - **Moment cards** (`content/moments/*.yml`, schema `moments.schema.json`): small passive lines of everyday life with no choice. They are banded by age, can be generic or tied to a Territory and era, and carry only tiny nudges (±3 stats, ±0.1 years of income). The engine draws 1–3 a year.
+  - **System lines** built from data the engine already holds:
+    - birth-cohort survival milestones;
+    - family events (a birth, marriage or death among the Figures, a change of work);
+    - money milestones;
+    - sourced statistic lines from the Territory–year data and briefs.
 - First Life's birthplace: drawn from real births of that year, normalized over Territories that have content (year drawn uniformly, see World); the player may pick year/Territory when creating a Soul. From the second Life on, the Afterlife skews the distribution. Rebirth year is decided by the Realm/Judgment, anywhere in 1850–2075 (the Afterlife is outside time).
 - Core stats 0–100: Health, Happiness, Relationships, Knowledge. Resource: Money, with Wealth (era-adjusted) derived from it (see Money, Occupations and spending). Plus: Power, Renown (can be negative), Heat (cools down), Underworld ties. Stats raise odds; they never decide outcomes.
 - Outcomes are probability tables of consequences. Dark actions: odds depend on skill, Underworld ties, Heat and the Territory–year context (rule of law, corruption, war). Failure has many branches (bribery, flight, switching sides); arrest is one branch, not an endpoint.

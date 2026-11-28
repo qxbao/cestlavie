@@ -23,6 +23,13 @@ C'est la vie openly builds on 1in8b.
 - Sơn mài lacquer for the Afterlife.
 - Pixel sprites drawn for this game (ADR 0009).
 
+**Every deviation is justified.** Wherever C'est la vie differs from 1in8b, `docs/reference/1in8b-deviations.md` must record three things:
+- whether the change is an improvement;
+- why;
+- whether to keep it.
+
+A deviation that is neither an improvement nor forced, by this ADR or by our own mechanics, reverts to the 1in8b pattern. The register is updated in the same commit as the change.
+
 This replaces the sentence in ADR 0009 that said the game "must not resemble 1in8b". The rest of ADR 0009 stands. The design system is `docs/ui-design.md`.
 
 ## Considered options

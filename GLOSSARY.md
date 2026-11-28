@@ -79,6 +79,10 @@ A Life changing its Faith while alive.
 An act recorded during a Life; neutral, carrying no built-in label of good or evil.
 _Avoid_: karma, morality points, sin
 
+**Moment** (Khoảnh khắc):
+A small passive line of everyday life with no choice (a card from `content/moments/` or a system line built from data); one to three a year fill the ledger between decision cards.
+_Avoid_: flavour text, filler, random event
+
 **Judgment** (Phán xét):
 The Faith of a Life interpreting its Deeds to decide the Realm and Afterlife consequences. There is no shared moral measure across Faiths.
 _Avoid_: karma score

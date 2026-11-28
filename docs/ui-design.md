@@ -9,6 +9,21 @@ The web client's look and layout, settled with the user on 2026-11-28 (grill rou
 - **Job of the UI:** make one Life readable at a glance and every choice meaningful, and make birth, death and crossing into the Afterlife feel like moments, not page swaps.
 - **The game must look like a game, not a document.** That means pixel scenes, a HUD, a big Start button, and plenty of motion that answers what happens. The user asked for animation not to be spared, with reduced motion as the off switch.
 
+## 1b. Play-screen layout (second pass)
+
+Desktop:
+- **HUD:** Age | name · year Can Chi · place | controls | "⋯" menu. The menu holds the account, theme, Share and history notes.
+- **Left column:** compact Nam Tào card (portrait, name, seal, one meta line), the 4 core stats (+ extras), and money (net worth, income, rank, Spend). "Con đường" is collapsed and holds the Pursuit, Occupation and Skills.
+- **Centre column:** the scene with its caption overlaid at its foot, a compact row of Focus pills, then the Sổ đời ledger.
+- **Right column:**
+  - Family: mini portrait, relation, age and work. Attachment and loyalty show only on hover.
+  - The life map, with squares filling the width.
+  - Survival by birth cohort.
+  - Local facts, collapsed. Sources show as readable names, never raw ids.
+- **Ledger:** records only what happened and which option was chosen, not a "▸ pending title…" line.
+
+Mobile keeps the bottom tabs, each tab holding the same blocks.
+
 ## 2. Identity: Sổ Sinh Tử
 
 In folk belief, Nam Tào keeps the book of births and Bắc Đẩu the book of deaths. The UI is that ledger.
@@ -117,7 +132,7 @@ All three families are free on Google Fonts (OFL) with full Vietnamese support. 
 ├─────────────────────────────┤
 │ Tab bar (sticky bottom)     │ Sổ đời · Bản thân · Gia đình · Thế giới · Tiền
 └─────────────────────────────┘
-Decision: bottom sheet over the lower half, scene visible above.
+Decision: a centred modal (see §6).
 ```
 
 In the Afterlife the tabs become Sổ đời · Linh hồn (Realm stats, Role, Imprints) · Nhiệm vụ (quests) · Dương gian (the living, blessings) · Tiền.
@@ -172,17 +187,22 @@ columns ≈ 320 / fluid / 340 px; the whole page scrolls
   - An optional fact box (`cham`, with its source) for cards with a `brief`.
   - Numbered options. Each option shows its **effect hint** (e.g. "Thu nhập↑ Quan hệ↓", from the engine) and its risk chip.
   - Auto mode: a `hoe` countdown bar with "Tự động chọn…", and a tap stops it.
-  - Mobile is a bottom sheet; desktop overlays the centre column. The clock stops.
-  - Judgment, Rebirth Gate, potion and Imprint scenes use the same card in the lacquer skin.
+  - It is a **centred modal on every screen size**. The page dims and blurs behind it (`.modal-backdrop` and `.modal-card` in `styles.css`), the scene stays faintly visible, and the clock stops. The modal pops in, and options stagger in.
+  - A choice presses, the modal shrinks away and the outcome inks into the ledger.
+  - Judgment, Rebirth Gate, potion and Imprint scenes use the same modal in the lacquer skin.
 - **Focus chips ("Năm nay dồn sức cho"):** one chip per Focus, each with a one-line hint of what it raises or lowers. They replace the `<select>` in the Occupation panel.
-- **Panels:** paper-2 or lacquer-2 blocks with a 1 px `rule` border and a small radius. Headings in Be Vietnam Pro 600.
-- **Buttons:** one primary per screen, `son` on paper or `gold` on lacquer, with a pressed pixel shadow (2 px offset, no blur). Secondary buttons are outlined. Speed buttons are a VT323 segmented control.
-- **Pixel frame:** the scene and the landing menu blocks use a 2 px stepped pixel border, not a rounded border.
+- **Panels** (second pass, 2026-11-28): use the shared `.panel` class in `styles.css`. It is a soft block: surface-2 at 88%, a 1 px hairline at 10% of the text colour, 14 px radius and a deep, faint drop shadow. Titles use `.panel-title` (Alegreya 700). **No pixel frames, stepped borders or notched corners anywhere.** The user rejected them: pixel art lives only inside scenes and portraits.
+- **Buttons:** use the shared `.btn` with `.btn-primary` (one per screen; `son` on paper, `gold` on lacquer) or `.btn-ghost`. Both are rounded pills and press with a slight scale. The speed control is a row of small `.btn-ghost` pills, with VT323 digits and `aria-pressed` for the active one.
 
 ## 7. Screens
 
 ### Landing (replaces the Soul list and the separate welcome gate)
-1. **Hero: a full-viewport pixel diorama** that plays one Cycle in about 20 seconds and loops. It runs village by day → dusk → night → the Nại Hà bridge in Underworld light → dawn with a newborn. The title "C'est la vie" sits over it in Alegreya, with one line of premise and a big **Đầu thai** Start button.
+1. **Hero: a full-viewport pixel diorama.** Requirements:
+   - The text block is centred vertically, with generous spacing between title, rule, premise, button and note.
+   - A dark radial scrim sits behind the text so the title never fights the sprites.
+   - All motion is smooth: ease curves and cross-fades, never `steps()`.
+
+   The diorama that plays one Cycle in about 20 seconds and loops. It runs village by day → dusk → night → the Nại Hà bridge in Underworld light → dawn with a newborn. The title "C'est la vie" sits over it in Alegreya, with one line of premise and a big **Đầu thai** Start button.
 2. **Tiếp tục:** a card for each running Soul, showing the portrait, current name, age, place and Kalpa, with a Continue button. It replaces "Linh hồn 3".
 3. **Tùy chọn** (collapsed; the defaults let the player start at once):
    - era: past, present, future or random;
@@ -232,6 +252,8 @@ A shelf of Souls. Each opens to its Lives as ledger pages with portraits, Realms
 ## 8. Motion catalogue
 
 All motion is off under `prefers-reduced-motion`, which falls back to instant swaps or fades of 150 ms or less.
+
+Motion must be **smooth**: use ease-out or spring-like cubic-bézier curves, 60 fps transforms and opacity, and cross-fades between scenes. Do not use `steps()` timing to fake a pixel look; the pixel look comes from the sprites, not from choppy motion.
 
 | Moment | Motion |
 |---|---|
