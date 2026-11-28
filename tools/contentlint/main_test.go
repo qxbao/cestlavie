@@ -3,24 +3,87 @@ package main
 import (
 	"bytes"
 	"cestlavie/server/content/review"
+	"io"
 	"io/fs"
+	"maps"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
+	"testing/fstest"
 )
 
-// overlaid copies the sample content into a temporary directory and lays the files of
-// testdata/<overlay> over it, so a bad fixture only holds the file that is broken.
-func overlaid(t *testing.T, overlay string) string {
+// shippedFiles holds every file of the shipped content, read from disk once per test binary: copying the tree
+// to a temporary directory for every fixture (and removing it again) cost more than the lint itself.
+var shippedFiles = sync.OnceValues(func() (map[string][]byte, error) {
+	out := map[string][]byte{}
+	root := os.DirFS("../../content")
+	err := fs.WalkDir(root, ".", func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() {
+			return err
+		}
+		raw, err := fs.ReadFile(root, p)
+		out[p] = raw
+		return err
+	})
+	return out, err
+})
+
+// tree is a private in-memory copy of the shipped content that a test may change (the file bytes are shared and
+// are replaced, never modified in place). Lint reads it without touching the disk.
+type tree struct {
+	t  *testing.T
+	fs fstest.MapFS
+}
+
+func shipped(t *testing.T) *tree {
 	t.Helper()
-	dir := t.TempDir()
-	if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {
+	files, err := shippedFiles()
+	if err != nil {
 		t.Fatal(err)
 	}
+	m := make(fstest.MapFS, len(files)+4)
+	for name, raw := range files {
+		m[name] = &fstest.MapFile{Data: raw}
+	}
+	return &tree{t, m}
+}
+
+func (d *tree) read(name string) []byte {
+	d.t.Helper()
+	f, ok := d.fs[name]
+	if !ok {
+		d.t.Fatalf("%s is not in the content", name)
+	}
+	return f.Data
+}
+
+func (d *tree) write(name string, data []byte) {
+	d.t.Helper()
+	d.fs[name] = &fstest.MapFile{Data: data}
+}
+
+func (d *tree) lint(w io.Writer) error { return LintFS(d.fs, "content", w) }
+
+// onDisk writes the tree to a temporary directory, for the code that works on a path (the release gate).
+func (d *tree) onDisk() string {
+	d.t.Helper()
+	dir := d.t.TempDir()
+	if err := os.CopyFS(dir, d.fs); err != nil {
+		d.t.Fatal(err)
+	}
+	return dir
+}
+
+// overlaid is the sample content with the files of testdata/<overlay> laid over it, so a bad fixture only
+// holds the file that is broken.
+func overlaid(t *testing.T, overlay string) *tree {
+	t.Helper()
+	d := shipped(t)
 	src := filepath.Join("testdata", overlay)
-	err := filepath.WalkDir(src, func(p string, d fs.DirEntry, err error) error {
-		if err != nil || d.IsDir() {
+	err := filepath.WalkDir(src, func(p string, e fs.DirEntry, err error) error {
+		if err != nil || e.IsDir() {
 			return err
 		}
 		rel, _ := filepath.Rel(src, p)
@@ -28,16 +91,13 @@ func overlaid(t *testing.T, overlay string) string {
 		if err != nil {
 			return err
 		}
-		to := filepath.Join(dir, rel)
-		if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
-			return err
-		}
-		return os.WriteFile(to, raw, 0o644)
+		d.write(filepath.ToSlash(rel), raw)
+		return nil
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	return dir
+	return d
 }
 
 func TestLint(t *testing.T) {
@@ -106,12 +166,13 @@ func TestLint(t *testing.T) {
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
-			dir := tc.dir
-			if tc.overlay != "" {
-				dir = overlaid(t, tc.overlay)
-			}
 			var out bytes.Buffer
-			err := Lint(dir, &out)
+			var err error
+			if tc.overlay != "" {
+				err = overlaid(t, tc.overlay).lint(&out)
+			} else {
+				err = Lint(tc.dir, &out)
+			}
 			if tc.wantErr == "" {
 				if err != nil {
 					t.Fatalf("must be clean, got: %v\n%s", err, out.String())
@@ -133,16 +194,8 @@ func TestLint(t *testing.T) {
 	}
 	t.Run("invalid investment catalogue", func(t *testing.T) {
 		t.Parallel()
-		dir := t.TempDir()
-		if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {
-			t.Fatal(err)
-		}
-		file := filepath.Join(dir, "investment.yml")
-		raw, err := os.ReadFile(file)
-		if err != nil {
-			t.Fatal(err)
-		}
-		catalogue := strings.ReplaceAll(string(raw), "\r\n", "\n")
+		d := shipped(t)
+		catalogue := strings.ReplaceAll(string(d.read("investment.yml")), "\r\n", "\n")
 		holdings, spends, ok := strings.Cut(catalogue, "spends:\n")
 		if !ok {
 			t.Fatal("the investment catalogue is missing its spends section")
@@ -151,11 +204,9 @@ func TestLint(t *testing.T) {
 		spends = strings.ReplaceAll(spends, "    dark: true\n", "")
 		spends = strings.Replace(spends, "habit: tobacco", "habit: missing_habit", 1)
 		spends = strings.Replace(spends, "cost: 0.015\n    health_cost: 1", "cost: 0.015\n    health_cost: 0", 1)
-		if err := os.WriteFile(file, []byte(holdings+"spends:\n"+spends), 0o644); err != nil {
-			t.Fatal(err)
-		}
+		d.write("investment.yml", []byte(holdings+"spends:\n"+spends))
 		var out bytes.Buffer
-		if err := Lint(dir, &out); err == nil {
+		if err := d.lint(&out); err == nil {
 			t.Fatal("the invalid investment catalogue passed")
 		}
 		for _, want := range []string{
@@ -174,15 +225,8 @@ func TestLint(t *testing.T) {
 
 func TestLintRejectsInvalidOutfit(t *testing.T) {
 	t.Parallel()
-	dir := t.TempDir()
-	if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {
-		t.Fatal(err)
-	}
-	file := filepath.Join(dir, "occupations.yml")
-	raw, err := os.ReadFile(file)
-	if err != nil {
-		t.Fatal(err)
-	}
+	base := shipped(t)
+	raw := base.read("occupations.yml")
 	outfit := []byte("    outfit: farmer\n")
 	for _, tc := range []struct {
 		name        string
@@ -195,25 +239,18 @@ func TestLintRejectsInvalidOutfit(t *testing.T) {
 		{"declared without a sprite", []byte("    outfit: astronaut\n"), true, `scene_vocab.yml: outfits: unsupported outfit "astronaut"`},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			if err := os.WriteFile(file, bytes.Replace(raw, outfit, tc.replacement, 1), 0o644); err != nil {
-				t.Fatal(err)
-			}
+			d := &tree{t, maps.Clone(base.fs)}
+			d.write("occupations.yml", bytes.Replace(raw, outfit, tc.replacement, 1))
 			if tc.declare {
-				path := filepath.Join(dir, "scene_vocab.yml")
-				vocab, err := os.ReadFile(path)
-				if err != nil {
-					t.Fatal(err)
-				}
+				vocab := d.read("scene_vocab.yml")
 				withAstronaut := bytes.Replace(vocab, []byte(", artist]"), []byte(", artist, astronaut]"), 1)
 				if bytes.Equal(vocab, withAstronaut) {
 					t.Fatal("fixture did not extend the outfit vocabulary")
 				}
-				if err := os.WriteFile(path, withAstronaut, 0o644); err != nil {
-					t.Fatal(err)
-				}
+				d.write("scene_vocab.yml", withAstronaut)
 			}
 			var report bytes.Buffer
-			if err := Lint(dir, &report); err == nil || !strings.Contains(report.String(), tc.want) {
+			if err := d.lint(&report); err == nil || !strings.Contains(report.String(), tc.want) {
 				t.Fatalf("want %s, got %v\n%s", tc.want, err, report.String())
 			}
 		})
@@ -222,49 +259,31 @@ func TestLintRejectsInvalidOutfit(t *testing.T) {
 
 func TestLintRejectsMissingCauseMix(t *testing.T) {
 	t.Parallel()
-	dir := t.TempDir()
-	if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {
-		t.Fatal(err)
-	}
-	path := filepath.Join(dir, "world", "uk.yml")
-	raw, err := os.ReadFile(path)
-	if err != nil {
-		t.Fatal(err)
-	}
+	d := shipped(t)
+	raw := bytes.Clone(d.read("world/uk.yml"))
 	// The generated mix is the last field of each annual row. Drop it from one year.
 	if start := bytes.Index(raw, []byte(", cause_mix: ")); start >= 0 {
 		end := start + bytes.IndexByte(raw[start:], '\n')
 		raw = append(raw[:start], append([]byte("}"), raw[end:]...)...)
 	}
-	if err := os.WriteFile(path, raw, 0o644); err != nil {
-		t.Fatal(err)
-	}
+	d.write("world/uk.yml", raw)
 	var report bytes.Buffer
-	if err := Lint(dir, &report); err == nil || !strings.Contains(report.String(), "cause_mix has unknown source") {
+	if err := d.lint(&report); err == nil || !strings.Contains(report.String(), "cause_mix has unknown source") {
 		t.Fatalf("contentlint accepted a Territory-year with no cause mix: %v\n%s", err, report.String())
 	}
 }
 
 func TestLintRejectsRomanizedChineseNativeName(t *testing.T) {
 	t.Parallel()
-	dir := t.TempDir()
-	if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {
-		t.Fatal(err)
-	}
-	file := filepath.Join(dir, "names", "china.yml")
-	raw, err := os.ReadFile(file)
-	if err != nil {
-		t.Fatal(err)
-	}
+	d := shipped(t)
+	raw := d.read("names/china.yml")
 	broken := bytes.Replace(raw, []byte(`"native":"李"`), []byte(`"native":"Li"`), 1)
 	if bytes.Equal(raw, broken) {
 		t.Fatal("fixture did not replace a Chinese surname")
 	}
-	if err := os.WriteFile(file, broken, 0o644); err != nil {
-		t.Fatal(err)
-	}
+	d.write("names/china.yml", broken)
 	var report bytes.Buffer
-	if err := Lint(dir, &report); err == nil || !strings.Contains(report.String(), "needs Han characters and pinyin") {
+	if err := d.lint(&report); err == nil || !strings.Contains(report.String(), "needs Han characters and pinyin") {
 		t.Fatalf("contentlint did not reject a romanized native spelling: %v\n%s", err, report.String())
 	}
 }
@@ -273,7 +292,7 @@ func TestLintRejectsRomanizedChineseNativeName(t *testing.T) {
 func TestRelease(t *testing.T) {
 	t.Parallel()
 	var out bytes.Buffer
-	dir := overlaid(t, "card-unknown-brief-none")
+	dir := overlaid(t, "card-unknown-brief-none").onDisk()
 	// Start from no verdicts: the real review files carry humans' flags, which would reopen whole groups.
 	if err := os.RemoveAll(filepath.Join(dir, "reviews")); err != nil {
 		t.Fatal(err)

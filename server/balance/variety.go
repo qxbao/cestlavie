@@ -3,6 +3,8 @@ package balance
 import (
 	"fmt"
 	"math/rand/v2"
+	"runtime"
+	"sync"
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
@@ -32,48 +34,77 @@ func MeasureVariety(c *content.Bundle, livesPerBucket int, seed uint64) ([]Varie
 	if livesPerBucket < 2 {
 		return nil, fmt.Errorf("variety needs at least two Lives per bucket, got %d", livesPerBucket)
 	}
-	var out []Variety
+	type bucket struct {
+		territory string
+		period    [2]int
+		from, to  int
+	}
+	var buckets []bucket
 	for _, t := range c.World.Territories {
 		for _, p := range VarietyPeriods {
 			from, to := max(p[0], c.World.From), min(p[1], c.World.To)
-			if from > to {
-				continue
+			if from <= to {
+				buckets = append(buckets, bucket{t.ID, p, from, to})
 			}
-			brief := fmt.Sprintf("%s/%d-%d", t.ID, p[0], p[1])
-			v := Variety{Territory: t.ID, From: p[0], To: p[1], Lives: livesPerBucket}
-			seen := make([]map[string]bool, livesPerBucket)
-			for i := range seen {
-				s := seed + uint64(i)
-				year := from + rand.New(rand.NewPCG(s, 0x3c6ef372fe94f82b)).IntN(to-from+1)
-				cards, sightings, err := playCards(c, t.ID, year, s, brief)
-				if err != nil {
-					return nil, err
-				}
-				seen[i] = cards
-				v.BriefSightings += sightings
-			}
-			sum, pairs := 0.0, 0
-			for i := 0; i+1 < len(seen); i += 2 {
-				a, b := seen[i], seen[i+1]
-				if len(a)+len(b) == 0 {
-					continue
-				}
-				common := 0
-				for id := range a {
-					if b[id] {
-						common++
-					}
-				}
-				sum += float64(common) / (float64(len(a)+len(b)) / 2)
-				pairs++
-			}
-			if pairs > 0 {
-				v.Shared = sum / float64(pairs)
-			}
-			out = append(out, v)
+		}
+	}
+	// The buckets are independent (each Life has its own seed), so they run side by side and keep their order.
+	out := make([]Variety, len(buckets))
+	errs := make([]error, len(buckets))
+	var wg sync.WaitGroup
+	sem := make(chan struct{}, runtime.GOMAXPROCS(0))
+	for i, bk := range buckets {
+		wg.Add(1)
+		sem <- struct{}{}
+		go func() {
+			defer wg.Done()
+			defer func() { <-sem }()
+			out[i], errs[i] = measureBucket(c, bk.territory, bk.period, bk.from, bk.to, livesPerBucket, seed)
+		}()
+	}
+	wg.Wait()
+	for _, err := range errs {
+		if err != nil {
+			return nil, err
 		}
 	}
 	return out, nil
+}
+
+// measureBucket plays the Lives of one Territory × period bucket and measures their overlap.
+func measureBucket(c *content.Bundle, territory string, p [2]int, from, to, livesPerBucket int, seed uint64) (Variety, error) {
+	brief := fmt.Sprintf("%s/%d-%d", territory, p[0], p[1])
+	v := Variety{Territory: territory, From: p[0], To: p[1], Lives: livesPerBucket}
+	seen := make([]map[string]bool, livesPerBucket)
+	for i := range seen {
+		s := seed + uint64(i)
+		year := from + rand.New(rand.NewPCG(s, 0x3c6ef372fe94f82b)).IntN(to-from+1)
+		cards, sightings, err := playCards(c, territory, year, s, brief)
+		if err != nil {
+			return v, err
+		}
+		seen[i] = cards
+		v.BriefSightings += sightings
+	}
+	sum, pairs := 0.0, 0
+	for i := 0; i+1 < len(seen); i += 2 {
+		a, b := seen[i], seen[i+1]
+		if len(a)+len(b) == 0 {
+			continue
+		}
+		common := 0
+		for id := range a {
+			if b[id] {
+				common++
+			}
+		}
+		sum += float64(common) / (float64(len(a)+len(b)) / 2)
+		pairs++
+	}
+	if pairs > 0 {
+		v.Shared = sum / float64(pairs)
+	}
+	return v, nil
 }
 
 // playCards lives one Life with seeded Pursuit preferences and answers. It checks brief gating

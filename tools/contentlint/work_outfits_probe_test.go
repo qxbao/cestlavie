@@ -84,10 +84,6 @@ func TestWorkOutfitsContentProbe(t *testing.T) {
 		})
 	}
 
-	dir := t.TempDir()
-	if err := os.CopyFS(dir, os.DirFS(source)); err != nil {
-		t.Fatal(err)
-	}
 	for _, tc := range []struct {
 		name   string
 		outfit string
@@ -117,11 +113,10 @@ func TestWorkOutfitsContentProbe(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			if err := os.WriteFile(filepath.Join(dir, "occupations.yml"), raw, 0o644); err != nil {
-				t.Fatal(err)
-			}
+			dir := shipped(t)
+			dir.write("occupations.yml", raw)
 			var report bytes.Buffer
-			err = Lint(dir, &report)
+			err = dir.lint(&report)
 			if err == nil {
 				t.Fatal("contentlint accepted an Occupation with an invalid outfit")
 			}

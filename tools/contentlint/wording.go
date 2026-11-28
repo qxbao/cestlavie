@@ -6,8 +6,10 @@ import (
 	"io"
 	"maps"
 	"regexp"
+	"runtime"
 	"slices"
 	"strings"
+	"sync"
 
 	"gopkg.in/yaml.v3"
 
@@ -51,7 +53,7 @@ func loadWordingRules(raw []byte) ([]*wordingRule, error) {
 	compile := func(src []string) ([]*regexp.Regexp, error) {
 		var out []*regexp.Regexp
 		for _, s := range src {
-			re, err := regexp.Compile("(?i)" + s)
+			re, err := regexp.Compile(s)
 			if err != nil {
 				return nil, err
 			}
@@ -86,6 +88,8 @@ func (r *wordingRule) allowed(id string) bool {
 	return false
 }
 
+// hit reports whether the line uses a phrase of the rule. text must be lower case: the expressions are
+// compiled without (?i) (case folding made them several times slower) and are written in lower case.
 func (r *wordingRule) hit(text string) bool {
 	for _, s := range r.skip {
 		text = s.ReplaceAllString(text, " ")
@@ -107,6 +111,7 @@ func (r *wordingRule) hit(text string) bool {
 	return false
 }
 
+// guarded reports whether the (lower case) `when` carries a guard of the rule.
 func (r *wordingRule) guarded(when string) bool {
 	for _, g := range r.guards {
 		if g.MatchString(when) {
@@ -116,40 +121,68 @@ func (r *wordingRule) guarded(when string) bool {
 	return false
 }
 
+// wordingItem is one line to check with the `when` that guards it.
+type wordingItem struct {
+	card, where, line, when string
+	ageGuarded              bool
+}
+
 // Wording checks every Life card (events with their choices, Moments) against the rules.
 func Wording(b *content.Bundle) ([]WordingFinding, error) {
 	rules, err := loadWordingRules(wordingYAML)
 	if err != nil {
 		return nil, err
 	}
-	var out []WordingFinding
-	check := func(card, where, line, when string, ageGuarded bool) {
-		for _, r := range rules {
-			if strings.HasPrefix(when, "false") || r.allowed(card) || !r.hit(line) || r.guarded(when) || r.AgeGuard && ageGuarded {
-				continue
-			}
-			out = append(out, WordingFinding{Rule: r.ID, Card: card, Where: where, Line: line, Enforce: r.Enforce})
-		}
-	}
+	var items []wordingItem
 	for _, e := range b.Events {
 		if len(e.Realms) > 0 {
 			continue
 		}
-		check(e.ID, "text", e.Text, e.When, false)
+		items = append(items, wordingItem{e.ID, "text", e.Text, e.When, false})
 		for _, o := range e.Outcomes {
-			check(e.ID, "outcome", o.Text, e.When, false)
+			items = append(items, wordingItem{e.ID, "outcome", o.Text, e.When, false})
 		}
 		for _, c := range e.Choices {
 			when := e.When + " && " + c.When
-			check(e.ID, "choice "+c.ID, c.Label, when, false)
+			items = append(items, wordingItem{e.ID, "choice " + c.ID, c.Label, when, false})
 			for _, o := range c.Outcomes {
-				check(e.ID, "choice "+c.ID, o.Text, when, false)
+				items = append(items, wordingItem{e.ID, "choice " + c.ID, o.Text, when, false})
 			}
 		}
 	}
 	for _, m := range b.Moments {
-		aged := len(m.Ages) == 2 && m.Ages[1] <= 18
-		check(m.ID, "moment", m.Text, m.When, aged)
+		items = append(items, wordingItem{m.ID, "moment", m.Text, m.When, len(m.Ages) == 2 && m.Ages[1] <= 18})
+	}
+	// The lines are independent and the regular expressions slow, so the items are checked in parallel chunks
+	// whose findings are joined in item order (the result is the same as one sequential pass).
+	const chunk = 256
+	chunks := make([][]WordingFinding, (len(items)+chunk-1)/chunk)
+	var wg sync.WaitGroup
+	sem := make(chan struct{}, runtime.GOMAXPROCS(0))
+	for ci := range chunks {
+		wg.Add(1)
+		sem <- struct{}{}
+		go func() {
+			defer wg.Done()
+			defer func() { <-sem }()
+			for _, it := range items[ci*chunk : min((ci+1)*chunk, len(items))] {
+				if strings.HasPrefix(it.when, "false") {
+					continue
+				}
+				line, when := strings.ToLower(it.line), strings.ToLower(it.when)
+				for _, r := range rules {
+					if r.allowed(it.card) || !r.hit(line) || r.guarded(when) || r.AgeGuard && it.ageGuarded {
+						continue
+					}
+					chunks[ci] = append(chunks[ci], WordingFinding{Rule: r.ID, Card: it.card, Where: it.where, Line: it.line, Enforce: r.Enforce})
+				}
+			}
+		}()
+	}
+	wg.Wait()
+	var out []WordingFinding
+	for _, c := range chunks {
+		out = append(out, c...)
 	}
 	slices.SortStableFunc(out, func(a, b WordingFinding) int {
 		return strings.Compare(a.Rule+" "+a.Card, b.Rule+" "+b.Card)

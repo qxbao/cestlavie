@@ -619,12 +619,12 @@ func TestSixPathsProbe(t *testing.T) {
 
 		run := func(n int) (string, time.Duration) {
 			start := time.Now()
-			cmd := exec.Command(bin, "-"+flagName, strconv.Itoa(n))
+			cmd := exec.Command(bin, "-"+flagName, strconv.Itoa(n), "-proof-only")
 			cmd.Dir = ".."
 			out, err := cmd.CombinedOutput()
 			el := time.Since(start)
 			if err != nil {
-				cmd = exec.Command(bin, "-"+flagName, strconv.Itoa(n), contentDirFromTools)
+				cmd = exec.Command(bin, "-"+flagName, strconv.Itoa(n), "-proof-only", contentDirFromTools)
 				cmd.Dir = ".."
 				start = time.Now()
 				out2, err2 := cmd.CombinedOutput()

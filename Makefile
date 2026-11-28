@@ -11,6 +11,9 @@
 
 BUDGET_WARN ?= 60
 BUDGET_FAIL ?= 120
+# The simulation tests allocate a lot against a large loaded bundle; a lazier GC cut the CPU time of the suite by
+# about a third. Tests and the tools they start inherit it.
+export GOGC ?= 400
 BUF         ?= go run github.com/bufbuild/buf/cmd/buf@v1.75.0
 
 .PHONY: approve-all polish-todo polish-check content-coverage content-release dev-server balancesim check check-slow check-steps web-deps lint lint-go lint-web test test-go-server test-go-tools test-web content-lint gen world-data build dev-db dev-db-down

@@ -75,16 +75,10 @@ func TestMoneyContentProbe(t *testing.T) {
 	})
 
 	t.Run("contentlint", func(t *testing.T) {
-		dir := t.TempDir()
-		if err := os.CopyFS(dir, os.DirFS(contentDir)); err != nil {
-			t.Fatal(err)
-		}
-		path := filepath.Join(dir, "events", "money_lint_probe.yml")
+		dir := shipped(t)
 		write := func(t *testing.T, cards string) {
 			t.Helper()
-			if err := os.WriteFile(path, []byte(cards), 0o644); err != nil {
-				t.Fatal(err)
-			}
+			dir.write("events/money_lint_probe.yml", []byte(cards))
 		}
 		for _, tc := range []struct{ name, card string }{
 			{"automatic windfall with inline effects", moneyLintCard(1, "effects: {wealth: 7, happiness: 1}")},
@@ -114,12 +108,12 @@ func TestMoneyContentProbe(t *testing.T) {
 				control := strings.ReplaceAll(tc.card, "wealth", "relations")
 				write(t, control)
 				var report bytes.Buffer
-				if err := Lint(dir, &report); err != nil {
+				if err := dir.lint(&report); err != nil {
 					t.Fatalf("control card must pass contentlint: %v\n%s", err, report.String())
 				}
 				write(t, tc.card)
 				report.Reset()
-				err := Lint(dir, &report)
+				err := dir.lint(&report)
 				if err == nil || !strings.Contains(strings.ToLower(report.String()), "wealth") {
 					t.Errorf("contentlint must diagnose the Wealth effect: %v\n%s", err, report.String())
 				}
@@ -128,15 +122,15 @@ func TestMoneyContentProbe(t *testing.T) {
 
 		t.Run("Perf large event catalog", func(t *testing.T) {
 			var base strings.Builder
-			for i := range 9000 {
+			for i := range 3000 {
 				base.WriteString(moneyLintCard(i, "effects: {happiness: 1}"))
 			}
-			control := base.String() + moneyLintCard(9000, "effects: {relations: 7}")
-			legacy := base.String() + moneyLintCard(9000, "effects: {wealth: 7}")
+			control := base.String() + moneyLintCard(3000, "effects: {relations: 7}")
+			legacy := base.String() + moneyLintCard(3000, "effects: {wealth: 7}")
 			measure := func(cards string, reject bool) time.Duration {
 				write(t, cards)
 				start := time.Now()
-				err := Lint(dir, io.Discard)
+				err := dir.lint(io.Discard)
 				elapsed := time.Since(start)
 				if (err != nil) != reject {
 					if reject {

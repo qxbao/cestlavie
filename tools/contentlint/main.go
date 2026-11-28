@@ -11,6 +11,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"io/fs"
 	"os"
 
 	"cestlavie/server/content"
@@ -40,7 +41,12 @@ func main() {
 
 // Lint checks the content directory dir; it prints one line per error to w and returns an error if any.
 func Lint(dir string, w interface{ Write([]byte) (int, error) }) error {
-	b, err := content.Load(os.DirFS(dir))
+	return LintFS(os.DirFS(dir), dir, w)
+}
+
+// LintFS is Lint over any file system; dir only labels the reports.
+func LintFS(fsys fs.FS, dir string, w interface{ Write([]byte) (int, error) }) error {
+	b, err := content.Load(fsys)
 	if err != nil {
 		var multi interface{ Unwrap() []error }
 		if errors.As(err, &multi) {

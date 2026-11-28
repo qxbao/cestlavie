@@ -51,24 +51,10 @@ func TestTerritoryNameContent(t *testing.T) {
 
 	t.Run("missing Territory catalogue fails contentlint", func(t *testing.T) {
 		// Remove a whole catalogue without substituting an invented YAML schema.
-		// CopyFS never writes into the shipped content directory.
-		dir, err := os.MkdirTemp(".", "identity-probe-")
-		if err != nil {
-			t.Fatal(err)
-		}
-		t.Cleanup(func() {
-			if err := os.RemoveAll(dir); err != nil {
-				t.Error(err)
-			}
-		})
-		if err := os.CopyFS(dir, os.DirFS(root)); err != nil {
-			t.Fatal(err)
-		}
-		if err := os.Remove(filepath.Join(dir, "names", "russia.yml")); err != nil && !os.IsNotExist(err) {
-			t.Fatal(err)
-		}
+		d := shipped(t)
+		delete(d.fs, "names/russia.yml")
 		var diagnostics strings.Builder
-		if err := Lint(dir, &diagnostics); err == nil {
+		if err := d.lint(&diagnostics); err == nil {
 			t.Fatal("contentlint accepted a World with no Russian name catalogue")
 		}
 		if report := strings.ToLower(diagnostics.String()); !strings.Contains(report, "russia") || !strings.Contains(report, "name") {
