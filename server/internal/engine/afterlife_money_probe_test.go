@@ -20,6 +20,19 @@ import (
 	"cestlavie/server/internal/engine"
 )
 
+// arcStub replaces events/love_family.yml in fixtures that marry by their own card: the divorce plan row of
+// investment.yml still needs its hearing card.
+const arcStub = `- id: love_divorce_hearing
+  status: draft
+  title: Phiên xử thử
+  text: Phiên xử ly hôn.
+  when: "false"
+  planned: true
+  weight: 1
+  outcomes:
+    - { weight: 1, text: Tòa hẹn lại. }
+`
+
 const estateCard = "afterlife_money_probe_estate"
 const familyCard = "afterlife_money_probe_family"
 
@@ -432,7 +445,8 @@ func loadAfterlifeMoneyProbe(t *testing.T, allowRole bool) *content.Bundle {
 	if err != nil {
 		t.Fatal(err)
 	}
-	overrides := fstest.MapFS{path: {Data: append(raw, card.String()...)}}
+	// The fixture marries and stays single by its own card: the love and family arc is left out of it.
+	overrides := fstest.MapFS{path: {Data: append(raw, card.String()...)}, "events/love_family.yml": {Data: []byte(arcStub)}}
 	if !allowRole {
 		const rolePath = "afterlife/roles.yml"
 		raw, err := fs.ReadFile(root, rolePath)

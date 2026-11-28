@@ -452,6 +452,17 @@ spends:
     deed: gambling
     risk: medium
     dark: true
+  # Divorce follows the law of the time and place (approximate milestones: UK 1857 act, Soviet decree 1917,
+  # China's 1931 civil code, India's 1955 act, Vietnam 1950 on); the hearing card comes next year.
+  - id: file_divorce
+    title: "Nộp đơn ly hôn"
+    text: "Bạn nộp đơn và đóng lệ phí. Tòa sẽ hẹn ngày xét vào năm sau."
+    status: draft
+    scene: [desk]
+    when: 'age >= 18 && alive.spouse > 0 && facts.married && ((territory == "uk" && year >= 1858) || territory == "usa" || (territory == "russia" && year >= 1918) || (territory == "china" && year >= 1931) || (territory == "india" && year >= 1955) || (territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && year >= 1950))'
+    price: 0.03
+    max_per_year: 1
+    plan: { event: love_divorce_hearing, in_years: 1 }
 
 hobbies:
   - {id: reading, title: "Đọc sách", max_level: 5}

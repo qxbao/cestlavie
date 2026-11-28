@@ -150,7 +150,7 @@ func TestResidenceMigrationByCard(t *testing.T) {
 				if residenceOf(startBirth(t, c, 1, b)).territory == "" {
 					t.Fatal("no public Residence to observe before taking a migration card")
 				}
-				for seed := uint64(1); seed <= 512; seed++ {
+				for seed := uint64(1); seed <= 1024; seed++ {
 					if playMigrationCard(t, c, b, seed, route) {
 						return
 					}

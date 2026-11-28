@@ -466,7 +466,7 @@ func TestOnlyConfirmedAtheismDissolves(t *testing.T) {
 func TestAfterlifeRunsOnTheSameAPI(t *testing.T) {
 	t.Parallel()
 	c := loadSandbox(t)
-	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
+	d := playToJudgment(t, c, 2, engine.Birth{Year: 1900, Territory: "vietnam_south"})
 	if v := d.s.Verdict(); v.Dissolution || c.Afterlife.Realm(v.Realm) == nil {
 		t.Fatalf("the Judgment must pick a Realm: %+v", v)
 	}
@@ -496,7 +496,7 @@ func TestAfterlifeRunsOnTheSameAPI(t *testing.T) {
 func TestSecondDeathForcesRebirth(t *testing.T) {
 	t.Parallel()
 	c := loadSandbox(t)
-	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
+	d := playToJudgment(t, c, 2, engine.Birth{Year: 1900, Territory: "vietnam_south"})
 	d.choose(engine.ChoiceContinue)
 	d.toTorment()
 	d.dieAgain()
@@ -535,7 +535,7 @@ func TestSecondDeathForcesRebirth(t *testing.T) {
 func TestRebirthGateAndImprints(t *testing.T) {
 	t.Parallel()
 	c := loadSandbox(t)
-	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
+	d := playToJudgment(t, c, 2, engine.Birth{Year: 1900, Territory: "vietnam_south"})
 	d.choose(engine.ChoiceContinue)
 
 	// A chosen Gate without merit: 2 options, each with a cost; it can be left.
@@ -651,7 +651,7 @@ func playChain(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) (*d
 
 func goldenAfterlifeMoney(t *testing.T, c *content.Bundle) map[string]any {
 	t.Helper()
-	const seed = 18 // seed 10 no longer reaches the Ten Courts once Occupations draw from the Life's RNG
+	const seed = 18 // the love and family arc changed which seeds reach the Ten Courts with a rich descendant (was 18)
 	d := afterlifeOf(t, c, seed)
 	if d == nil || d.realm().ID != "ten_courts" {
 		t.Fatal("the seeded Soul must enter the Ten Courts")
@@ -664,7 +664,7 @@ func goldenAfterlifeMoney(t *testing.T, c *content.Bundle) map[string]any {
 	opening := d.s.AfterlifeMoney().Balance
 	d.pursuit(0, "courts_serve", "")
 	years := d.s.Advance()
-	wantIncome := engine.AfterlifeIncome{Offerings: 820_000_000, Role: 100_000_000, Pursuit: 50_000_000}
+	wantIncome := engine.AfterlifeIncome{Offerings: 790_000_000, Role: 100_000_000, Pursuit: 50_000_000}
 	if len(years) == 0 || years[0].AfterlifeIncome != wantIncome {
 		t.Fatalf("the first year must credit the rich descendant, Role and Pursuit: %#v", years)
 	}

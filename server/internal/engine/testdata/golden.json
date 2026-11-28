@@ -3,11 +3,12 @@
   "watch",
   "hero",
   "fight",
-  "accept",
+  "try",
   "job:counterfeit_workshop",
-  "money:decline",
+  "propose",
+  "grand",
   "bribe",
-  "invest",
+  "have",
   "continue",
   "face",
   "speak",
@@ -22,23 +23,22 @@
    "first",
    "hero",
    "help",
-   "first",
-   "stay",
+   "obey",
+   "grand",
    "job:field_worker",
+   "first",
    "money:decline",
    "first",
-   "invest",
-   "pursuit:1922:family:",
-   "hold",
+   "pursuit:1923:family:",
    "mediate",
-   "first",
-   "first",
+   "apologise",
+   "have",
+   "have",
    "bribe",
-   "job:estate_overseer",
-   "invest",
-   "steady",
-   "change",
-   "listen",
+   "job:irrigation_worker",
+   "first",
+   "mediate",
+   "apologise",
    "continue",
    "pursuit:0:courts_serve:",
    "afterlife_spend:1:bribe_guard",
@@ -76,11 +76,11 @@
    }
   ],
   "first_income": {
-   "offerings": 820000000,
+   "offerings": 790000000,
    "role": 100000000,
    "pursuit": 50000000
   },
-  "opening_balance": 7520248628,
+  "opening_balance": 6119007519,
   "paid_gate": [
    {
     "event_id": "buy_rebirth_gate",
@@ -104,11 +104,11 @@
    "branch": "catholic",
    "income_fifth": 5
   },
-  "remainder": 8700248628,
+  "remainder": 7239007519,
   "seed": 18
  },
  "birth_year": 1900,
- "content_version": "8af153c9092b",
+ "content_version": "85ddb41cdbf9",
  "employment": {
   "seed": 17,
   "birth": {
@@ -122,6 +122,7 @@
    "job:herder",
    "first",
    "money:decline",
+   "first",
    "first",
    "rest"
   ],
@@ -416,13 +417,13 @@
      }
     ],
     "decision": {
-     "event_id": "hist_ru_platform_bundle",
-     "title": "Gói đồ dưới mái ga",
-     "text": "Ga tỉnh nhận chuyến tàu muộn. Một người khách nhờ bạn trông gói đồ trong lúc đi hỏi đường.",
+     "event_id": "hist_ru_rural_round",
+     "title": "Chuyến xe đến trạm xá",
+     "text": "Y sĩ của hội đồng địa phương sắp rời làng. Nhà bên cần chỗ trên xe, còn khách ở chợ chịu trả tiền cho cả chuyến.",
      "choices": [
       {
        "id": "first",
-       "label": "Đợi cạnh gói đồ",
+       "label": "Chở người nhà bên đến trạm xá",
        "risk": "low",
        "effects": [
         {
@@ -433,24 +434,24 @@
       },
       {
        "id": "second",
-       "label": "Bán chỗ ngồi của người gửi gói đồ",
+       "label": "Lấy tiền hai lượt nhưng dành cả xe cho hàng",
        "risk": "low",
        "effects": [
         {
          "key": "money",
-         "direction": 1
+         "direction": 2
         }
        ]
       }
      ],
      "scene_picture": {
       "kind": "life",
-      "setting": "city",
+      "setting": "village",
       "era": "old",
       "costume": "russian",
       "time": "day",
       "season": "spring",
-      "weather": "fog",
+      "weather": "snow",
       "figures": [
        {
         "role": "mother",
@@ -556,12 +557,12 @@
     ],
     "scene_picture": {
      "kind": "life",
-     "setting": "city",
+     "setting": "village",
      "era": "old",
      "costume": "russian",
      "time": "day",
      "season": "spring",
-     "weather": "fog",
+     "weather": "snow",
      "figures": [
       {
        "role": "mother",
@@ -700,7 +701,7 @@
     "stats": {
      "health": 65,
      "happiness": 58,
-     "relations": 57,
+     "relations": 58,
      "knowledge": 31,
      "wealth": 87,
      "power": 0,
@@ -889,27 +890,60 @@
       ],
       "kind": "moment",
       "tone": "good"
-     },
-     {
-      "event_id": "friendship",
-      "title": "Một người bạn",
-      "text": "Tình bạn nở rộ.",
-      "effects": [
+     }
+    ],
+    "decision": {
+     "event_id": "hist_ru_bridge_planks",
+     "title": "Ván qua suối",
+     "text": "Đường do hội đồng địa phương trông coi vừa bị nước xô lệch hai tấm ván. Người giữ cầu thuê bạn thay chúng.",
+     "choices": [
+      {
+       "id": "first",
+       "label": "Chọn ván khô cho nhịp giữa",
+       "risk": "low",
+       "effects": [
+        {
+         "key": "renown",
+         "direction": 1
+        }
+       ]
+      },
+      {
+       "id": "second",
+       "label": "Để dành ván tốt đem bán",
+       "risk": "low",
+       "effects": [
+        {
+         "key": "money",
+         "direction": 2
+        }
+       ]
+      }
+     ],
+     "scene_picture": {
+      "kind": "life",
+      "setting": "village",
+      "era": "old",
+      "costume": "russian",
+      "time": "day",
+      "season": "summer",
+      "weather": "rain",
+      "figures": [
        {
-        "stat": "happiness",
-        "delta": 3
+        "role": "mother",
+        "age": 55
        },
        {
-        "stat": "relations",
-        "delta": 6
+        "role": "friend",
+        "age": 19
        }
       ]
      }
-    ],
+    },
     "stats": {
      "health": 65,
-     "happiness": 61,
-     "relations": 65,
+     "happiness": 58,
+     "relations": 60,
      "knowledge": 31,
      "wealth": 87,
      "power": 0,
@@ -1028,7 +1062,7 @@
      "costume": "russian",
      "time": "day",
      "season": "summer",
-     "weather": "clear",
+     "weather": "rain",
      "figures": [
       {
        "role": "mother",
@@ -1074,12 +1108,6 @@
       "money_change": 5880.075825788939,
       "kind": "system",
       "tone": "good"
-     },
-     {
-      "event_id": "job_promotion",
-      "title": "Người chăn đàn",
-      "text": "Bạn được thăng bậc.",
-      "explanation": "Kỹ năng, thâm niên và các mối quan hệ góp phần vào cơ hội thăng bậc."
      },
      {
       "event_id": "m_youth_apprentice_blister",
@@ -1138,30 +1166,30 @@
     ],
     "stats": {
      "health": 65,
-     "happiness": 57,
-     "relations": 66,
+     "happiness": 54,
+     "relations": 61,
      "knowledge": 32,
      "wealth": 91,
      "power": 0,
-     "renown": 0,
+     "renown": 3,
      "heat": 0,
      "underworld": 0,
      "devotion": 21
     },
     "money": {
      "year": 1884,
-     "net_worth": 25324.04777875999,
-     "yearly_income": 1468.6518471491893,
+     "net_worth": 25324.24017856529,
+     "yearly_income": 1471.8585105709124,
      "income_rank": 42,
-     "last_year_change": 5968.194936617892,
-     "savings": 25324.04777875999,
+     "last_year_change": 5968.387336423195,
+     "savings": 25324.24017856529,
      "budget": {
-      "food": 453.76011429974477,
-      "housing": 417.0476799092218,
-      "transport": 139.01589330307394,
-      "health": 139.01589330307394,
-      "other": 231.69315550512323,
-      "savings": 88.11911082895153
+      "food": 453.7601142997449,
+      "housing": 418.4040985366108,
+      "transport": 139.4680328455369,
+      "health": 139.4680328455369,
+      "other": 232.4467214092282,
+      "savings": 88.31151063425477
      },
      "currency_id": "ru_imperial_ruble",
      "currency_unit": "rúp",
@@ -1171,7 +1199,7 @@
     "skills": {
      "combat": 15,
      "commerce": 5,
-     "craft": 9,
+     "craft": 10,
      "deception": 5,
      "persuasion": 5,
      "scholarship": 5,
@@ -1269,8 +1297,8 @@
     "work": {
      "occupation": "herder",
      "occupation_name": "Chăn gia súc",
-     "rank": "worker",
-     "rank_name": "Người chăn đàn"
+     "rank": "hand",
+     "rank_name": "Người phụ chăn đàn"
     }
    },
    {
@@ -1284,7 +1312,7 @@
     "entries": [
      {
       "event_id": "occupation_years",
-      "text": "Đã 5 năm bạn gắn bó với công việc chăn gia súc, hiện giữ vị trí người chăn đàn.",
+      "text": "Đã 5 năm bạn gắn bó với công việc chăn gia súc, hiện giữ vị trí người phụ chăn đàn.",
       "kind": "system",
       "tone": "plain"
      },
@@ -1327,30 +1355,30 @@
     ],
     "stats": {
      "health": 66,
-     "happiness": 59,
-     "relations": 66,
+     "happiness": 56,
+     "relations": 61,
      "knowledge": 32,
      "wealth": 90,
      "power": 0,
-     "renown": 0,
+     "renown": 3,
      "heat": 0,
      "underworld": 0,
      "devotion": 21
     },
     "money": {
      "year": 1885,
-     "net_worth": 25421.53669701824,
-     "yearly_income": 1624.8153043041864,
-     "income_rank": 47,
-     "last_year_change": 97.48891825825194,
-     "savings": 25421.53669701824,
+     "net_worth": 25413.320786944292,
+     "yearly_income": 1484.6768063166535,
+     "income_rank": 42,
+     "last_year_change": 89.0806083790012,
+     "savings": 25413.320786944292,
      "budget": {
-      "food": 456.716848319943,
-      "housing": 481.7742919766965,
-      "transport": 160.59143065889882,
-      "health": 160.59143065889882,
-      "other": 267.65238443149804,
-      "savings": 97.48891825825126
+      "food": 456.7168483199429,
+      "housing": 422.49570732797,
+      "transport": 140.83190244265666,
+      "health": 140.83190244265666,
+      "other": 234.71983740442778,
+      "savings": 89.08060837899939
      },
      "currency_id": "ru_imperial_ruble",
      "currency_unit": "rúp",
@@ -1360,7 +1388,7 @@
     "skills": {
      "combat": 15,
      "commerce": 5,
-     "craft": 10,
+     "craft": 11,
      "deception": 5,
      "persuasion": 5,
      "scholarship": 5,
@@ -1458,8 +1486,8 @@
     "work": {
      "occupation": "herder",
      "occupation_name": "Chăn gia súc",
-     "rank": "worker",
-     "rank_name": "Người chăn đàn"
+     "rank": "hand",
+     "rank_name": "Người phụ chăn đàn"
     }
    },
    {
@@ -1578,30 +1606,30 @@
     },
     "stats": {
      "health": 65,
-     "happiness": 60,
-     "relations": 67,
+     "happiness": 57,
+     "relations": 62,
      "knowledge": 32,
      "wealth": 91,
      "power": 0,
-     "renown": 0,
+     "renown": 3,
      "heat": 0,
      "underworld": 0,
      "devotion": 21
     },
     "money": {
      "year": 1886,
-     "net_worth": 25515.442964929207,
-     "yearly_income": 1565.1044651827915,
-     "income_rank": 47,
-     "last_year_change": 93.90626791096656,
-     "savings": 25515.442964929207,
+     "net_worth": 25499.127339036084,
+     "yearly_income": 1430.109201529877,
+     "income_rank": 42,
+     "last_year_change": 85.80655209179167,
+     "savings": 25499.127339036084,
      "budget": {
-      "food": 438.97644419875405,
-      "housing": 464.4997888828815,
-      "transport": 154.8332629609605,
-      "health": 154.8332629609605,
-      "other": 258.0554382682675,
-      "savings": 93.90626791096747
+      "food": 438.97644419875394,
+      "housing": 407.39679235769864,
+      "transport": 135.79893078589953,
+      "health": 135.79893078589953,
+      "other": 226.33155130983258,
+      "savings": 85.80655209179281
      },
      "currency_id": "ru_imperial_ruble",
      "currency_unit": "rúp",
@@ -1611,7 +1639,7 @@
     "skills": {
      "combat": 15,
      "commerce": 5,
-     "craft": 11,
+     "craft": 12,
      "deception": 5,
      "persuasion": 5,
      "scholarship": 5,
@@ -1713,8 +1741,8 @@
     "work": {
      "occupation": "herder",
      "occupation_name": "Chăn gia súc",
-     "rank": "worker",
-     "rank_name": "Người chăn đàn"
+     "rank": "hand",
+     "rank_name": "Người phụ chăn đàn"
     }
    },
    {
@@ -1735,7 +1763,7 @@
      },
      {
       "event_id": "occupation_years",
-      "text": "Đã 7 năm bạn gắn bó với công việc chăn gia súc, hiện giữ vị trí người chăn đàn.",
+      "text": "Đã 7 năm bạn gắn bó với công việc chăn gia súc, hiện giữ vị trí người phụ chăn đàn.",
       "kind": "system",
       "tone": "plain"
      },
@@ -1818,30 +1846,30 @@
     },
     "stats": {
      "health": 65,
-     "happiness": 59,
-     "relations": 71,
+     "happiness": 56,
+     "relations": 66,
      "knowledge": 32,
      "wealth": 89,
      "power": 0,
-     "renown": 0,
+     "renown": 3,
      "heat": 0,
      "underworld": 0,
      "devotion": 21
     },
     "money": {
      "year": 1887,
-     "net_worth": 25291.916228803275,
-     "yearly_income": 1834.0331744810637,
-     "income_rank": 47,
-     "last_year_change": 110.04199046886424,
-     "savings": 25291.916228803275,
+     "net_worth": 25266.10865630342,
+     "yearly_income": 1675.8340643688782,
+     "income_rank": 42,
+     "last_year_change": 100.55004386213113,
+     "savings": 25266.10865630342,
      "budget": {
-      "food": 513.2890259064011,
-      "housing": 544.8159711476094,
-      "transport": 181.6053237158698,
-      "health": 181.6053237158698,
-      "other": 302.67553952644965,
-      "savings": 110.04199046886401
+      "food": 513.2890259064012,
+      "housing": 477.897747570155,
+      "transport": 159.29924919005165,
+      "health": 159.29924919005165,
+      "other": 265.4987486500861,
+      "savings": 100.55004386213272
      },
      "currency_id": "ru_imperial_ruble",
      "currency_unit": "rúp",
@@ -1851,7 +1879,7 @@
     "skills": {
      "combat": 15,
      "commerce": 5,
-     "craft": 12,
+     "craft": 13,
      "deception": 5,
      "persuasion": 5,
      "scholarship": 5,
@@ -1949,8 +1977,8 @@
     "work": {
      "occupation": "herder",
      "occupation_name": "Chăn gia súc",
-     "rank": "worker",
-     "rank_name": "Người chăn đàn"
+     "rank": "hand",
+     "rank_name": "Người phụ chăn đàn"
     }
    },
    {
@@ -1962,6 +1990,12 @@
     "year": 1888,
     "age": 26,
     "entries": [
+     {
+      "event_id": "job_promotion",
+      "title": "Người chăn đàn",
+      "text": "Bạn được thăng bậc.",
+      "explanation": "Kỹ năng, thâm niên và các mối quan hệ góp phần vào cơ hội thăng bậc."
+     },
      {
       "event_id": "m_adult_market_price",
       "text": "Giá cả lại nhích lên. Bạn ra chợ, mua ít đi một chút mà không nói với ai.",
@@ -2014,30 +2048,30 @@
     ],
     "stats": {
      "health": 69,
-     "happiness": 58,
-     "relations": 71,
+     "happiness": 55,
+     "relations": 66,
      "knowledge": 33,
      "wealth": 89,
      "power": 0,
-     "renown": 0,
+     "renown": 3,
      "heat": 0,
      "underworld": 0,
      "devotion": 21
     },
     "money": {
      "year": 1888,
-     "net_worth": 25008.10182510965,
-     "yearly_income": 1770.3808339106968,
-     "income_rank": 47,
-     "last_year_change": 106.22285003464276,
-     "savings": 25008.10182510965,
+     "net_worth": 24973.13128076125,
+     "yearly_income": 1617.6646364349522,
+     "income_rank": 42,
+     "last_year_change": 97.0598781860972,
+     "savings": 24973.13128076125,
      "budget": {
-      "food": 494.40225308260693,
-      "housing": 526.3900788570517,
-      "transport": 175.4633596190172,
-      "health": 175.4633596190172,
-      "other": 292.438932698362,
-      "savings": 106.22285003464185
+      "food": 494.4022530826069,
+      "housing": 461.79112732481167,
+      "transport": 153.9303757749372,
+      "health": 153.9303757749372,
+      "other": 256.550626291562,
+      "savings": 97.0598781860972
      },
      "currency_id": "ru_imperial_ruble",
      "currency_unit": "rúp",
@@ -2047,7 +2081,7 @@
     "skills": {
      "combat": 15,
      "commerce": 5,
-     "craft": 13,
+     "craft": 14,
      "deception": 5,
      "persuasion": 5,
      "scholarship": 5,
@@ -2227,23 +2261,23 @@
     },
     "stats": {
      "health": 70,
-     "happiness": 58,
-     "relations": 70,
+     "happiness": 55,
+     "relations": 65,
      "knowledge": 33,
      "wealth": 90,
      "power": 0,
-     "renown": 0,
+     "renown": 3,
      "heat": 0,
      "underworld": 0,
      "devotion": 21
     },
     "money": {
      "year": 1889,
-     "net_worth": 25112.888863260952,
+     "net_worth": 25077.91831891255,
      "yearly_income": 1746.4506358550245,
      "income_rank": 50,
      "last_year_change": 104.78703815130211,
-     "savings": 25112.888863260952,
+     "savings": 25077.91831891255,
      "budget": {
       "food": 459.66580735704247,
       "housing": 531.8990056560062,
@@ -2260,7 +2294,7 @@
     "skills": {
      "combat": 15,
      "commerce": 5,
-     "craft": 13,
+     "craft": 14,
      "deception": 5,
      "persuasion": 5,
      "scholarship": 5,
@@ -2329,15 +2363,17 @@
  ],
  "investments": {
   "actions": [
-   "hero",
-   "study",
    "help",
    "watch",
+   "fight",
+   "obey",
+   "grand",
    "invest:1950:asset:rice_field",
    "invest:1950:business:brick_kiln",
    "invest:1950:finance:loan",
    "invest:1950:spend:start_gambling",
-   "job:farmhand",
+   "job:rice_farmer",
+   "invest",
    "money:repay",
    "hand_over"
   ],
@@ -2424,30 +2460,32 @@
    "money_change": -122.31387949786021,
    "explanation": "Phần lớn do vận may."
   },
-  "seed": 5
+  "seed": 16
  },
  "migration": {
   "migration_1954": {
    "actions": [
     "hero",
+    "fight",
     "help",
     "watch",
-    "stay",
-    "stay",
-    "job:herder",
-    "follow",
+    "study",
+    "obey",
+    "grand",
+    "job:forestry_worker",
+    "money:decline",
     "invest",
-    "first",
+    "steady",
     "migration_1954_go",
-    "rest",
+    "have",
+    "have",
+    "steady",
     "first",
-    "first",
-    "job:irrigation_worker"
+    "mediate"
    ],
    "birth_year": 1930,
    "history_after_move": [
-    "hist_s_rubber_patch",
-    "hist_s_canal_detour"
+    "hist_s_garden_boat"
    ],
    "origin": "vietnam_north",
    "outcome": [
@@ -2462,22 +2500,21 @@
     "territory_name": "Nam Phần",
     "kind": "rural"
    },
-   "seed": 38
+   "seed": 89
   },
   "migration_boat_departure": {
    "actions": [
     "help",
     "study",
     "first",
-    "hero",
-    "first",
-    "job:fisher",
-    "first",
+    "try",
+    "propose",
+    "job:herder",
+    "grand",
+    "have",
     "money:decline",
-    "first",
-    "first",
-    "first",
-    "first",
+    "apologise",
+    "job:farmhand",
     "bribe",
     "migration_boat_go"
    ],
@@ -2494,16 +2531,16 @@
        "delta": -7
       }
      ],
-     "money_change": -49.75360450086454,
+     "money_change": -48.77839565472873,
      "explanation": "Phần lớn do vận may."
     }
    ],
    "residence": {
     "territory": "vietnam_south",
     "territory_name": "Nam Bộ",
-    "kind": "urban"
+    "kind": "rural"
    },
-   "seed": 31
+   "seed": 39
   }
  },
  "origin": {
@@ -5869,24 +5906,23 @@
       }
      ],
      "decision": {
-      "event_id": "kind_stranger",
-      "title": "Người lạ tốt bụng",
-      "text": "Một người có chút địa vị để ý đến bạn.",
+      "event_id": "love_meet_friends",
+      "title": "Người quen của bạn bè",
+      "text": "Một người bạn rủ bạn đi chơi cùng nhóm. Giữa đám đông có một người cứ nhìn về phía bạn và bắt chuyện rất tự nhiên.",
       "choices": [
        {
-        "id": "accept",
-        "label": "Nhận lời giúp đỡ",
-        "risk": "low",
-        "effects": [
-         {
-          "key": "relations",
-          "direction": 1
-         }
-        ]
+        "id": "try",
+        "label": "Thử tìm hiểu",
+        "risk": "low"
        },
        {
-        "id": "decline",
-        "label": "Từ chối khéo",
+        "id": "distance",
+        "label": "Giữ khoảng cách",
+        "risk": "low"
+       },
+       {
+        "id": "not_now",
+        "label": "Chưa muốn",
         "risk": "low"
        }
       ],
@@ -5911,6 +5947,9 @@
          "role": "sibling",
          "age": 24
         }
+       ],
+       "props": [
+        "hearth"
        ]
       }
      },
@@ -6063,22 +6102,25 @@
         "role": "sibling",
         "age": 24
        }
+      ],
+      "props": [
+       "hearth"
       ]
      }
     }
    ],
-   "choice": "accept",
+   "choice": "try",
    "result": [
     {
-     "event_id": "kind_stranger",
-     "text": "Người ấy trở thành người đỡ đầu của bạn.",
+     "event_id": "love_meet_friends",
+     "text": "Câu chuyện kéo dài đến lúc cả nhóm đã ra về. Bạn bắt đầu hẹn hò với Debra Smith. Những buổi gặp sau đó đến rất tự nhiên.",
      "effects": [
       {
-       "stat": "relations",
-       "delta": 4
+       "stat": "happiness",
+       "delta": 2
       }
      ],
-     "explanation": "Phần lớn do vận may."
+     "explanation": "Vì bạn được nhiều người quý mến."
     }
    ]
   },
@@ -6107,22 +6149,22 @@
        "tone": "good"
       },
       {
-       "event_id": "m_more_f_dad_tired",
-       "text": "Cha về muộn, ngồi xuống mà không nói gì, rồi nhấc đôi chân lên ghế. Bạn mang cho ông chén nước.",
+       "event_id": "m_more_f_dad_proud",
+       "text": "Bạn nghe loáng thoáng cha khoe về mình với người quen. Cha chưa bao giờ nói điều đó với bạn.",
        "effects": [
         {
          "stat": "happiness",
-         "delta": -1
+         "delta": 1
         }
        ],
        "kind": "moment",
-       "tone": "hard"
+       "tone": "good"
       }
      ],
      "stats": {
       "health": 73,
-      "happiness": 50,
-      "relations": 63,
+      "happiness": 54,
+      "relations": 59,
       "knowledge": 23,
       "wealth": 69,
       "power": 0,
@@ -6244,11 +6286,11 @@
        "sex": "female",
        "faith": "christian",
        "standing": "free",
-       "role": "patron",
+       "role": "partner",
        "age": 18,
        "alive": true,
-       "attachment": 40,
-       "loyalty": 63
+       "attachment": 55,
+       "loyalty": 68
       }
      ],
      "open_pursuits": [
@@ -6286,11 +6328,18 @@
         "age": 25
        },
        {
-        "role": "patron",
+        "role": "partner",
         "age": 18
        }
       ]
-     }
+     },
+     "facts": [
+      {
+       "id": "dating",
+       "label": "Đang hẹn hò"
+      }
+     ],
+     "facts_changed": true
     },
     {
      "residence": {
@@ -6322,18 +6371,6 @@
        "tone": "good"
       },
       {
-       "event_id": "m_youth_first_love",
-       "text": "Có người nắm tay bạn lần đầu. Trên đường về, bạn quên cả lối đi.",
-       "effects": [
-        {
-         "stat": "happiness",
-         "delta": 2
-        }
-       ],
-       "kind": "moment",
-       "tone": "good"
-      },
-      {
        "event_id": "m_youth_festival_night",
        "text": "Đêm hội, bạn đi giữa đám đông đèn lồng và tiếng trống. Có lúc bạn bị cuốn đi, rồi lại cười.",
        "effects": [
@@ -6346,16 +6383,16 @@
        "tone": "good"
       },
       {
-       "event_id": "m_more_e_friend_rift",
-       "text": "Chỉ vì một câu lỡ miệng mà bạn và đứa bạn thân giận nhau. Đứa nào cũng cố chấp chờ người kia mở lời trước.",
-       "effects": [
-        {
-         "stat": "relations",
-         "delta": -2
-        }
-       ],
+       "event_id": "m_youth_crush",
+       "text": "Bạn để ý một người, cả tuần chỉ nghĩ cách làm sao cho họ chú ý lại. Rồi chẳng ai mở lời.",
        "kind": "moment",
-       "tone": "hard"
+       "tone": "plain"
+      },
+      {
+       "event_id": "m_more_e_crush_glance",
+       "text": "Có người liếc nhìn bạn một cái rồi vội quay đi. Cả ngày hôm ấy bạn cứ vắt óc đoán xem ánh mắt đó có ý gì.",
+       "kind": "moment",
+       "tone": "plain"
       }
      ],
      "decision": {
@@ -6401,7 +6438,7 @@
          "age": 26
         },
         {
-         "role": "patron",
+         "role": "partner",
          "age": 19
         }
        ]
@@ -6409,8 +6446,8 @@
      },
      "stats": {
       "health": 73,
-      "happiness": 53,
-      "relations": 61,
+      "happiness": 55,
+      "relations": 59,
       "knowledge": 23,
       "wealth": 62,
       "power": 0,
@@ -6530,11 +6567,11 @@
        "sex": "female",
        "faith": "christian",
        "standing": "free",
-       "role": "patron",
+       "role": "partner",
        "age": 19,
        "alive": true,
-       "attachment": 40,
-       "loyalty": 63
+       "attachment": 55,
+       "loyalty": 68
       }
      ],
      "open_pursuits": [
@@ -6574,7 +6611,7 @@
         "age": 26
        },
        {
-        "role": "patron",
+        "role": "partner",
         "age": 19
        }
       ]
@@ -6626,69 +6663,55 @@
        "tone": "plain"
       },
       {
-       "event_id": "m_more_f_sib_grow_apart",
-       "text": "Anh chị em ngày một ít gặp bạn. Không có chuyện gì xảy ra, chỉ là mỗi người một con đường.",
-       "effects": [
-        {
-         "stat": "relations",
-         "delta": -2
-        }
-       ],
+       "event_id": "m_more_f_dad_quiet",
+       "text": "Cha vốn ít lời, buổi tối chỉ lặng lẽ ngồi cạnh bên. Chừng ấy thôi cũng đủ để bạn thấy vững dạ.",
        "kind": "moment",
-       "tone": "hard"
+       "tone": "plain"
       },
       {
-       "event_id": "m_youth_boss_scold",
-       "text": "Bạn bị người đứng đầu quở trước mặt mọi người vì một lỗi nhỏ. Cả ngày hôm đó bạn lầm lũi làm việc, chẳng nói câu nào.",
+       "event_id": "m_youth_apprentice_blister",
+       "text": "Tay bạn phồng rộp vì việc mới. Người đi trước chỉ cười, bảo qua mùa này rồi sẽ chai.",
        "effects": [
         {
-         "stat": "happiness",
-         "delta": -1
+         "stat": "knowledge",
+         "delta": 1
         }
        ],
        "kind": "moment",
-       "tone": "hard"
+       "tone": "good"
       }
      ],
      "decision": {
-      "event_id": "loan_offer",
-      "title": "Một khoản vay",
-      "text": "Bạn có thể vay một khoản, đến hạn trả cả gốc lẫn lãi.",
+      "event_id": "love_propose",
+      "title": "Cưới không?",
+      "text": "Bạn và người ấy đã bên nhau được ít lâu. Hai bên gia đình bắt đầu hỏi khi nào hai người định ngày.",
       "choices": [
        {
-        "id": "money:decline",
-        "label": "Không vay",
+        "id": "propose",
+        "label": "Ngỏ lời cầu hôn",
+        "risk": "low",
+        "effects": [
+         {
+          "key": "happiness",
+          "direction": 1
+         }
+        ]
+       },
+       {
+        "id": "wait",
+        "label": "Chưa phải lúc",
         "risk": "low"
        },
        {
-        "id": "money:borrow:family",
-        "label": "Vay tiền từ người nhà (lãi 2% mỗi năm)",
-        "risk": "low"
-       },
-       {
-        "id": "money:borrow:landlord",
-        "label": "Vay tiền từ chủ đất (lãi 12% mỗi năm)",
-        "risk": "low"
-       },
-       {
-        "id": "money:borrow:moneylender",
-        "label": "Vay tiền từ người cho vay (lãi 16% mỗi năm)",
-        "risk": "high"
-       },
-       {
-        "id": "money:borrow:rotating_credit",
-        "label": "Vay tiền từ hội góp vốn (lãi 5% mỗi năm)",
-        "risk": "low"
-       },
-       {
-        "id": "money:borrow:bank",
-        "label": "Vay tiền từ ngân hàng (lãi 7% mỗi năm)",
-        "risk": "low"
-       },
-       {
-        "id": "money:borrow:loan_shark",
-        "label": "Vay tiền từ người cho vay nặng lãi (lãi 30% mỗi năm)",
-        "risk": "high"
+        "id": "part",
+        "label": "Chia tay",
+        "risk": "low",
+        "effects": [
+         {
+          "key": "happiness",
+          "direction": -1
+         }
+        ]
        }
       ],
       "scene_picture": {
@@ -6713,17 +6736,20 @@
          "age": 27
         },
         {
-         "role": "patron",
+         "role": "partner",
          "age": 20
         }
+       ],
+       "props": [
+        "hearth"
        ]
       }
      },
      "stats": {
       "health": 73,
-      "happiness": 52,
+      "happiness": 55,
       "relations": 59,
-      "knowledge": 23,
+      "knowledge": 24,
       "wealth": 65,
       "power": 0,
       "renown": 1,
@@ -6842,11 +6868,11 @@
        "sex": "female",
        "faith": "christian",
        "standing": "free",
-       "role": "patron",
+       "role": "partner",
        "age": 20,
        "alive": true,
-       "attachment": 40,
-       "loyalty": 60
+       "attachment": 55,
+       "loyalty": 65
       }
      ],
      "open_pursuits": [
@@ -6886,9 +6912,12 @@
         "age": 27
        },
        {
-        "role": "patron",
+        "role": "partner",
         "age": 20
        }
+      ],
+      "props": [
+       "hearth"
       ]
      },
      "work": {
@@ -6899,12 +6928,18 @@
      }
     }
    ],
-   "choice": "money:decline",
+   "choice": "propose",
    "result": [
     {
-     "event_id": "loan_offer",
-     "text": "Bạn xoay xở bằng số tiền đang có.",
-     "explanation": "Điều khoản đã định sẵn hệ quả của từng lựa chọn."
+     "event_id": "love_propose",
+     "text": "Bạn nói điều đã nghĩ từ lâu. Debra Taylor im lặng một chút rồi gật đầu, mắt đỏ hoe. Hai người báo tin cho gia đình ngay trong tối đó.",
+     "effects": [
+      {
+       "stat": "happiness",
+       "delta": 4
+      }
+     ],
+     "explanation": "Phần lớn do vận may."
     }
    ]
   },
@@ -6933,11 +6968,11 @@
        "tone": "plain"
       },
       {
-       "event_id": "m_youth_morning_run",
-       "text": "Bạn tập dậy sớm, đi bộ một vòng khi trời còn mát. Vài tuần sau, cầu thang không còn làm bạn thở dốc.",
+       "event_id": "m_youth_mentor_word",
+       "text": "Có người nói với bạn một câu tưởng như vu vơ. Nhiều năm sau bạn vẫn còn nhớ.",
        "effects": [
         {
-         "stat": "health",
+         "stat": "knowledge",
          "delta": 1
         }
        ],
@@ -6945,23 +6980,94 @@
        "tone": "good"
       },
       {
-       "event_id": "m_more_e_blue_day",
-       "text": "Hôm nay chẳng có chuyện gì xảy ra mà lòng bạn cứ trĩu nặng. Bạn đi bộ một vòng thật dài, mãi đến lúc trời tối hẳn mới về.",
+       "event_id": "m_love_married_meal",
+       "text": "Bữa cơm tối nay có đủ cả nhà. Chẳng có chuyện gì đặc biệt, chỉ là cả hai cùng ăn chậm hơn thường lệ.",
        "effects": [
         {
          "stat": "happiness",
-         "delta": -2
+         "delta": 1
         }
        ],
        "kind": "moment",
-       "tone": "hard"
+       "tone": "good"
       }
      ],
+     "decision": {
+      "event_id": "love_wedding",
+      "title": "Đám cưới",
+      "text": "Đến lúc lo ngày cưới. Họ hàng hai bên đã nhắc từ lâu, và ai cũng có ý kiến về việc nên làm lớn hay nhỏ.",
+      "choices": [
+       {
+        "id": "grand",
+        "label": "Làm cho linh đình",
+        "risk": "low",
+        "effects": [
+         {
+          "key": "money",
+          "direction": -1
+         },
+         {
+          "key": "happiness",
+          "direction": 1
+         },
+         {
+          "key": "relations",
+          "direction": 1
+         }
+        ]
+       },
+       {
+        "id": "modest",
+        "label": "Làm giản dị",
+        "risk": "low",
+        "effects": [
+         {
+          "key": "money",
+          "direction": -1
+         },
+         {
+          "key": "happiness",
+          "direction": 1
+         }
+        ]
+       }
+      ],
+      "scene_picture": {
+       "kind": "life",
+       "setting": "western_street",
+       "era": "old",
+       "costume": "western_modern",
+       "time": "night",
+       "season": "spring",
+       "weather": "clear",
+       "figures": [
+        {
+         "role": "father",
+         "age": 57
+        },
+        {
+         "role": "sibling",
+         "age": 24
+        },
+        {
+         "role": "sibling",
+         "age": 28
+        },
+        {
+         "role": "spouse",
+         "age": 21
+        }
+       ],
+       "props": [
+        "hearth"
+       ]
+      }
+     },
      "stats": {
-      "health": 74,
-      "happiness": 50,
+      "health": 73,
+      "happiness": 60,
       "relations": 59,
-      "knowledge": 23,
+      "knowledge": 25,
       "wealth": 67,
       "power": 0,
       "renown": 1,
@@ -7071,7 +7177,7 @@
       },
       {
        "id": 5,
-       "name": "Debra Smith",
+       "name": "Debra Taylor",
        "birth_name": {
         "display": "Debra Smith",
         "given": "Debra",
@@ -7080,11 +7186,12 @@
        "sex": "female",
        "faith": "christian",
        "standing": "free",
-       "role": "patron",
+       "married_surname": "Taylor",
+       "role": "spouse",
        "age": 21,
        "alive": true,
-       "attachment": 40,
-       "loyalty": 58
+       "attachment": 65,
+       "loyalty": 63
       }
      ],
      "open_pursuits": [
@@ -7125,9 +7232,12 @@
         "age": 28
        },
        {
-        "role": "patron",
+        "role": "spouse",
         "age": 21
        }
+      ],
+      "props": [
+       "hearth"
       ]
      },
      "work": {
@@ -7135,8 +7245,39 @@
       "occupation_name": "Làm hàng nhái",
       "rank": "entry",
       "rank_name": "Người phụ đóng gói"
-     }
-    },
+     },
+     "facts": [
+      {
+       "id": "married",
+       "label": "Đã kết hôn"
+      }
+     ],
+     "facts_changed": true
+    }
+   ],
+   "choice": "grand",
+   "result": [
+    {
+     "event_id": "love_wedding",
+     "text": "Lễ cưới ở nhà thờ, tiệc chiêu đãi ở sảnh làng. Bạn lo trọn vẹn cho bữa tiệc và ai cũng vui vẻ ra về.",
+     "effects": [
+      {
+       "stat": "happiness",
+       "delta": 3
+      },
+      {
+       "stat": "relations",
+       "delta": 2
+      }
+     ],
+     "money_change": -2101.386732569073,
+     "explanation": "Vì theo lệ cưới hỏi nơi bạn sống."
+    }
+   ]
+  },
+  {
+   "stage": "life",
+   "years": [
     {
      "residence": {
       "territory": "uk",
@@ -7146,18 +7287,6 @@
      "year": 1921,
      "age": 21,
      "entries": [
-      {
-       "event_id": "figure_death",
-       "text": "Debra Smith qua đời.",
-       "effects": [
-        {
-         "stat": "happiness",
-         "delta": -2
-        }
-       ],
-       "kind": "system",
-       "tone": "hard"
-      },
       {
        "event_id": "job_promotion",
        "title": "Thợ làm hàng nhái",
@@ -7183,10 +7312,16 @@
        "tone": "good"
       },
       {
-       "event_id": "m_more_f_family_holiday",
-       "text": "Dịp lễ, họ hàng người thân quây quần đông đủ. Mâm cơm chật kín, tiếng cười rộn rã khiến bạn nhớ mãi không quên.",
+       "event_id": "m_more_f_family_quarrel",
+       "text": "Trong nhà có chuyện cãi cọ vặt vãnh. Bữa cơm sau đó nặng nề im ắng, ai nấy chỉ cúi mặt gắp phần mình.",
+       "effects": [
+        {
+         "stat": "relations",
+         "delta": -1
+        }
+       ],
        "kind": "moment",
-       "tone": "plain"
+       "tone": "hard"
       },
       {
        "event_id": "m_more_f_dad_fix",
@@ -7195,8 +7330,8 @@
        "tone": "plain"
       },
       {
-       "event_id": "m_more_e_crush_glance",
-       "text": "Có người liếc nhìn bạn một cái rồi vội quay đi. Cả ngày hôm ấy bạn cứ vắt óc đoán xem ánh mắt đó có ý gì.",
+       "event_id": "m_love_married_chores",
+       "text": "Hai người chia nhau việc nhà, mỗi người một góc, thỉnh thoảng nhắc nhau một câu về chuyện ngày mai.",
        "kind": "moment",
        "tone": "plain"
       }
@@ -7261,16 +7396,20 @@
         {
          "role": "sibling",
          "age": 29
+        },
+        {
+         "role": "spouse",
+         "age": 22
         }
        ]
       }
      },
      "stats": {
-      "health": 75,
-      "happiness": 48,
-      "relations": 59,
-      "knowledge": 23,
-      "wealth": 70,
+      "health": 74,
+      "happiness": 63,
+      "relations": 60,
+      "knowledge": 25,
+      "wealth": 67,
       "power": 0,
       "renown": 1,
       "heat": 0,
@@ -7279,11 +7418,11 @@
      },
      "money": {
       "year": 1921,
-      "net_worth": 21291.013887678488,
+      "net_worth": 19189.627155109414,
       "yearly_income": 4821.432349135221,
       "income_rank": 43,
       "last_year_change": 289.2859409481134,
-      "savings": 21291.013887678488,
+      "savings": 19189.627155109414,
       "budget": {
        "food": 1416.7384833345131,
        "housing": 1401.9335661836674,
@@ -7375,11 +7514,11 @@
        "age": 29,
        "alive": true,
        "attachment": 68,
-       "loyalty": 72
+       "loyalty": 78
       },
       {
        "id": 5,
-       "name": "Debra Smith",
+       "name": "Debra Taylor",
        "birth_name": {
         "display": "Debra Smith",
         "given": "Debra",
@@ -7388,11 +7527,12 @@
        "sex": "female",
        "faith": "christian",
        "standing": "free",
-       "role": "patron",
+       "married_surname": "Taylor",
+       "role": "spouse",
        "age": 22,
-       "alive": false,
-       "attachment": 40,
-       "loyalty": 58
+       "alive": true,
+       "attachment": 65,
+       "loyalty": 62
       }
      ],
      "open_pursuits": [
@@ -7431,6 +7571,10 @@
        {
         "role": "sibling",
         "age": 29
+       },
+       {
+        "role": "spouse",
+        "age": 22
        }
       ]
      },
@@ -7481,8 +7625,8 @@
        "tone": "plain"
       },
       {
-       "event_id": "m_more_p_uk_nhac_kich",
-       "text": "Tối cuối tuần bạn đi xem nhạc kịch ở nhà hát bình dân, cười chảy nước mắt trước những màn tấu hài duyên dáng.",
+       "event_id": "m_more_f_sp_laugh",
+       "text": "Hai người cùng bật cười vì một chuyện chẳng ai thuật lại được. Cả nhà nghe tiếng cười mà không biết vì sao.",
        "effects": [
         {
          "stat": "happiness",
@@ -7493,8 +7637,8 @@
        "tone": "good"
       },
       {
-       "event_id": "m_more_e_festival_day",
-       "text": "Ngày lễ, cả nhà dọn dẹp, nấu nướng, mặc đồ đẹp nhất. Có những ngày chỉ đáng nhớ vì mọi người ngồi cùng nhau.",
+       "event_id": "m_more_e_fair_day",
+       "text": "Ngày phiên chợ lớn, bạn đi dạo giữa tiếng rao và mùi thức ăn. Bạn không mua gì, mà vẫn như đã được một chuyến đi xa.",
        "effects": [
         {
          "stat": "happiness",
@@ -7505,52 +7649,37 @@
        "tone": "good"
       },
       {
-       "event_id": "m_youth_mentor_word",
-       "text": "Có người nói với bạn một câu tưởng như vu vơ. Nhiều năm sau bạn vẫn còn nhớ.",
-       "effects": [
-        {
-         "stat": "knowledge",
-         "delta": 1
-        }
-       ],
+       "event_id": "m_youth_leave_home",
+       "text": "Bạn xa nhà ít hôm. Đêm đầu tiên, mới thấy những tiếng động quen thuộc ở nhà lại nhớ đến thế.",
        "kind": "moment",
-       "tone": "good"
+       "tone": "plain"
       }
      ],
      "decision": {
-      "event_id": "windfall",
-      "title": "Món tiền bất ngờ",
-      "text": "Một món tiền bỗng dưng rơi vào tay bạn.",
+      "event_id": "love_child_ask",
+      "title": "Có con?",
+      "text": "Hai người đã sống với nhau đủ lâu để nghĩ đến chuyện con cái. Họ hàng thì đã hỏi nhiều lần.",
       "choices": [
        {
-        "id": "invest",
-        "label": "Đem đi đầu tư",
-        "risk": "high",
-        "effects": [
-         {
-          "key": "money",
-          "direction": 1
-         }
-        ]
-       },
-       {
-        "id": "spend",
-        "label": "Sắm sửa cho mình và gia đình",
+        "id": "have",
+        "label": "Có con",
         "risk": "low",
         "effects": [
          {
           "key": "happiness",
           "direction": 1
-         },
-         {
-          "key": "money",
-          "direction": -1
-         },
-         {
-          "key": "relations",
-          "direction": 1
          }
         ]
+       },
+       {
+        "id": "not_yet",
+        "label": "Chưa muốn có con",
+        "risk": "low"
+       },
+       {
+        "id": "never",
+        "label": "Không có con",
+        "risk": "low"
        }
       ],
       "scene_picture": {
@@ -7573,16 +7702,23 @@
         {
          "role": "sibling",
          "age": 30
+        },
+        {
+         "role": "spouse",
+         "age": 23
         }
+       ],
+       "props": [
+        "hearth"
        ]
       }
      },
      "stats": {
-      "health": 75,
-      "happiness": 50,
-      "relations": 59,
-      "knowledge": 24,
-      "wealth": 65,
+      "health": 74,
+      "happiness": 65,
+      "relations": 60,
+      "knowledge": 25,
+      "wealth": 61,
       "power": 3,
       "renown": 1,
       "heat": 0,
@@ -7591,11 +7727,11 @@
      },
      "money": {
       "year": 1922,
-      "net_worth": 18383.80929203095,
+      "net_worth": 16282.422559461877,
       "yearly_income": 5374.040047256586,
       "income_rank": 47,
-      "last_year_change": 322.4424028353933,
-      "savings": 18383.80929203095,
+      "last_year_change": 322.4424028353951,
+      "savings": 16282.422559461877,
       "budget": {
        "food": 1484.765851148318,
        "housing": 1605.074306972793,
@@ -7653,7 +7789,7 @@
        "age": 59,
        "alive": true,
        "attachment": 65,
-       "loyalty": 71
+       "loyalty": 72
       },
       {
        "id": 3,
@@ -7670,7 +7806,7 @@
        "age": 26,
        "alive": true,
        "attachment": 57,
-       "loyalty": 67
+       "loyalty": 65
       },
       {
        "id": 4,
@@ -7687,11 +7823,11 @@
        "age": 30,
        "alive": true,
        "attachment": 68,
-       "loyalty": 70
+       "loyalty": 81
       },
       {
        "id": 5,
-       "name": "Debra Smith",
+       "name": "Debra Taylor",
        "birth_name": {
         "display": "Debra Smith",
         "given": "Debra",
@@ -7700,11 +7836,12 @@
        "sex": "female",
        "faith": "christian",
        "standing": "free",
-       "role": "patron",
-       "age": 22,
-       "alive": false,
-       "attachment": 40,
-       "loyalty": 58
+       "married_surname": "Taylor",
+       "role": "spouse",
+       "age": 23,
+       "alive": true,
+       "attachment": 65,
+       "loyalty": 63
       }
      ],
      "open_pursuits": [
@@ -7743,7 +7880,14 @@
        {
         "role": "sibling",
         "age": 30
+       },
+       {
+        "role": "spouse",
+        "age": 23
        }
+      ],
+      "props": [
+       "hearth"
       ]
      },
      "work": {
@@ -7754,12 +7898,21 @@
      }
     }
    ],
-   "choice": "invest",
+   "choice": "have",
    "result": [
     {
-     "event_id": "windfall",
-     "text": "Khoản đầu tư mất trắng.",
-     "money_change": -2256.48305645641,
+     "event_id": "love_child_ask",
+     "text": "Hai người quyết định sẽ có con. Ít lâu sau, Kelly Taylor chào đời. Căn nhà đổi nhịp từ ngày ấy, thức đêm nhiều hơn mà cười cũng nhiều hơn.",
+     "effects": [
+      {
+       "stat": "happiness",
+       "delta": 4
+      },
+      {
+       "stat": "relations",
+       "delta": 1
+      }
+     ],
      "explanation": "Phần lớn do vận may."
     }
    ]
@@ -7777,68 +7930,18 @@
      "age": 23,
      "entries": [
       {
-       "event_id": "figure_death",
-       "text": "Thomas Taylor qua đời.",
-       "effects": [
-        {
-         "stat": "happiness",
-         "delta": -3
-        }
-       ],
-       "kind": "system",
-       "tone": "hard"
-      },
-      {
-       "event_id": "household_inheritance",
-       "text": "Thomas Taylor qua đời và để lại cho bạn một phần tài sản của gia đình.",
-       "money_change": 2604.047032000565,
-       "kind": "system",
-       "tone": "good"
-      },
-      {
-       "event_id": "occupation_years",
-       "text": "Đã 5 năm bạn gắn bó với công việc làm hàng nhái, hiện giữ vị trí thợ làm hàng nhái.",
-       "kind": "system",
-       "tone": "plain"
-      },
-      {
-       "event_id": "m_more_e_lucky_find",
-       "text": "Món đồ bạn tưởng đã mất hẳn lại nằm gọn sau tủ. Bạn kể cho cả nhà nghe như vừa tìm được báu vật.",
-       "effects": [
-        {
-         "stat": "happiness",
-         "delta": 1
-        }
-       ],
-       "kind": "moment",
-       "tone": "good"
-      },
-      {
-       "event_id": "m_more_e_fair_day",
-       "text": "Ngày phiên chợ lớn, bạn đi dạo giữa tiếng rao và mùi thức ăn. Bạn không mua gì, mà vẫn như đã được một chuyến đi xa.",
-       "effects": [
-        {
-         "stat": "happiness",
-         "delta": 1
-        }
-       ],
-       "kind": "moment",
-       "tone": "good"
-      },
-      {
-       "event_id": "m_more_f_sib_borrow",
-       "text": "Anh chị em ngỏ lời mượn bạn một khoản nhỏ. Bạn đưa ngay, cả hai đều ngầm hiểu chẳng cần nhắc chuyện trả.",
-       "money_change": -57.853704378434635,
-       "kind": "moment",
-       "tone": "hard"
+       "event_id": "death",
+       "text": "Bạn qua đời vì một bệnh nhiễm trùng."
       }
      ],
+     "died": true,
+     "death_cause": "infection",
      "stats": {
-      "health": 75,
-      "happiness": 49,
-      "relations": 59,
-      "knowledge": 24,
-      "wealth": 65,
+      "health": 74,
+      "happiness": 69,
+      "relations": 61,
+      "knowledge": 25,
+      "wealth": 60,
       "power": 3,
       "renown": 1,
       "heat": 0,
@@ -7847,18 +7950,18 @@
      },
      "money": {
       "year": 1923,
-      "net_worth": 19004.924095061746,
+      "net_worth": 16282.422559461877,
       "yearly_income": 5523.408864417912,
       "income_rank": 47,
-      "last_year_change": 2877.5978594872067,
-      "savings": 19004.924095061746,
+      "last_year_change": 0,
+      "savings": 16282.422559461877,
       "budget": {
-       "food": 1522.7094992403995,
-       "housing": 1651.1826749905968,
-       "transport": 550.3942249968655,
-       "health": 550.3942249968655,
-       "other": 917.3237083281093,
-       "savings": 331.4045318650751
+       "food": 0,
+       "housing": 0,
+       "transport": 0,
+       "health": 0,
+       "other": 0,
+       "savings": 0
       },
       "currency_id": "gbp_predecimal",
       "currency_unit": "bảng Anh",
@@ -7869,7 +7972,7 @@
       "combat": 9,
       "commerce": 7,
       "craft": 5,
-      "deception": 10,
+      "deception": 9,
       "persuasion": 7,
       "scholarship": 5,
       "spirituality": 13,
@@ -7906,10 +8009,10 @@
        "faith": "christian",
        "standing": "free",
        "role": "father",
-       "age": 60,
-       "alive": false,
+       "age": 59,
+       "alive": true,
        "attachment": 65,
-       "loyalty": 71
+       "loyalty": 72
       },
       {
        "id": 3,
@@ -7923,10 +8026,10 @@
        "faith": "christian",
        "standing": "free",
        "role": "sibling",
-       "age": 27,
+       "age": 26,
        "alive": true,
        "attachment": 57,
-       "loyalty": 67
+       "loyalty": 65
       },
       {
        "id": 4,
@@ -7940,14 +8043,14 @@
        "faith": "christian",
        "standing": "free",
        "role": "sibling",
-       "age": 31,
+       "age": 30,
        "alive": true,
        "attachment": 68,
-       "loyalty": 70
+       "loyalty": 81
       },
       {
        "id": 5,
-       "name": "Debra Smith",
+       "name": "Debra Taylor",
        "birth_name": {
         "display": "Debra Smith",
         "given": "Debra",
@@ -7956,28 +8059,36 @@
        "sex": "female",
        "faith": "christian",
        "standing": "free",
-       "role": "patron",
-       "age": 22,
-       "alive": false,
-       "attachment": 40,
-       "loyalty": 58
+       "married_surname": "Taylor",
+       "role": "spouse",
+       "age": 23,
+       "alive": true,
+       "attachment": 65,
+       "loyalty": 63,
+       "money": 8141.211279730938,
+       "wealth": 39,
+       "inherited_money": 8141.211279730938
+      },
+      {
+       "id": 6,
+       "name": "Kelly Taylor",
+       "birth_name": {
+        "display": "Kelly Taylor",
+        "given": "Kelly",
+        "surname": "Taylor"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "role": "child",
+       "age": 0,
+       "alive": true,
+       "attachment": 70,
+       "loyalty": 80,
+       "money": 19423.626562012985,
+       "wealth": 65,
+       "inherited_money": 8141.211279730938
       }
-     ],
-     "open_pursuits": [
-      "daily",
-      "study",
-      "trade",
-      "gang",
-      "faith",
-      "family",
-      "civil",
-      "military",
-      "corrupt",
-      "con",
-      "spy",
-      "trafficker",
-      "artist",
-      "healer"
      ],
      "scene_picture": {
       "kind": "life",
@@ -7989,96 +8100,24 @@
       "weather": "rain",
       "figures": [
        {
-        "role": "sibling",
-        "age": 27
+        "role": "father",
+        "age": 59
        },
        {
         "role": "sibling",
-        "age": 31
-       }
-      ]
-     },
-     "work": {
-      "occupation": "counterfeit_workshop",
-      "occupation_name": "Làm hàng nhái",
-      "rank": "established",
-      "rank_name": "Thợ làm hàng nhái"
-     }
-    },
-    {
-     "residence": {
-      "territory": "uk",
-      "territory_name": "Vương quốc Anh",
-      "kind": "rural"
-     },
-     "year": 1924,
-     "age": 24,
-     "entries": [
-      {
-       "event_id": "death",
-       "text": "Bạn qua đời vì một bệnh nhiễm trùng."
-      }
-     ],
-     "died": true,
-     "death_cause": "infection",
-     "stats": {
-      "health": 75,
-      "happiness": 49,
-      "relations": 59,
-      "knowledge": 24,
-      "wealth": 64,
-      "power": 3,
-      "renown": 1,
-      "heat": 0,
-      "underworld": 0,
-      "devotion": 20
-     },
-     "money": {
-      "year": 1924,
-      "net_worth": 19004.924095061746,
-      "yearly_income": 5767.040052333692,
-      "income_rank": 47,
-      "last_year_change": 0,
-      "savings": 19004.924095061746,
-      "budget": {
-       "food": 0,
-       "housing": 0,
-       "transport": 0,
-       "health": 0,
-       "other": 0,
-       "savings": 0
-      },
-      "currency_id": "gbp_predecimal",
-      "currency_unit": "bảng Anh",
-      "currency_symbol": "£",
-      "nominal_factor": 0.017124904358146165
-     },
-     "skills": {
-      "combat": 9,
-      "commerce": 7,
-      "craft": 5,
-      "deception": 10,
-      "persuasion": 7,
-      "scholarship": 5,
-      "spirituality": 13,
-      "stealth": 13
-     },
-     "scene_picture": {
-      "kind": "life",
-      "setting": "western_street",
-      "era": "old",
-      "costume": "western_modern",
-      "time": "day",
-      "season": "autumn",
-      "weather": "clear",
-      "figures": [
-       {
-        "role": "sibling",
-        "age": 27
+        "age": 26
        },
        {
         "role": "sibling",
-        "age": 31
+        "age": 30
+       },
+       {
+        "role": "spouse",
+        "age": 23
+       },
+       {
+        "role": "child",
+        "age": 0
        }
       ]
      },
@@ -8117,12 +8156,10 @@
        "text": "Luyện Ngục là chốn thanh tẩy chứ không phải nơi hành hạ. Từ một linh hồn thống hối, bạn có thể bước lên từng bậc, mỗi bậc nhẹ đi một phần gánh nặng, cho tới khi tự tay cầm đèn dẫn lối cho người sau."
       },
       {
-       "event_id": "lineage_gone",
-       "text": "Dòng dõi bạn đã đứt đoạn, không còn ai thắp một nén hương cho bạn."
-      },
-      {
-       "event_id": "starving",
-       "text": "Bụng đói cồn cào, chẳng còn lễ vật nào dâng lên. Linh hồn bạn bắt đầu héo mòn."
+       "event_id": "offering",
+       "text": "Năm nay con cháu dâng hương, Phụng tự của bạn tăng thêm 3.",
+       "kind": "system",
+       "tone": "good"
       },
       {
        "event_id": "am_purgatory_excuse",
@@ -8191,11 +8228,56 @@
       "underworld": 0,
       "devotion": 0
      },
-     "afterlife_money": 8,
+     "afterlife_money": 72,
      "afterlife_income": {
+      "offerings": 64,
       "role": 2
      },
      "skills": null,
+     "living": [
+      {
+       "id": 1,
+       "name": "Debra Taylor",
+       "birth_name": {
+        "display": "Debra Smith",
+        "given": "Debra",
+        "surname": "Smith"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "married_surname": "Taylor",
+       "role": "spouse",
+       "age": 24,
+       "alive": true,
+       "attachment": 65,
+       "loyalty": 63,
+       "money": 8141.211279730938,
+       "wealth": 38,
+       "inherited_money": 8141.211279730938
+      },
+      {
+       "id": 2,
+       "name": "Kelly Taylor",
+       "birth_name": {
+        "display": "Kelly Taylor",
+        "given": "Kelly",
+        "surname": "Taylor"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "role": "child",
+       "age": 1,
+       "alive": true,
+       "attachment": 70,
+       "loyalty": 80,
+       "money": 19423.626562012985,
+       "wealth": 64,
+       "inherited_money": 8141.211279730938,
+       "generation": 1
+      }
+     ],
      "open_pursuits": [
       "pur_endure",
       "pur_pray",
@@ -8210,7 +8292,7 @@
       "power": 10,
       "sin": 38,
       "spirit": 69,
-      "veneration": 0
+      "veneration": 3
      },
      "realm_id": "purgatory",
      "scene_picture": {
@@ -8253,6 +8335,12 @@
      "year": 2,
      "age": 2,
      "entries": [
+      {
+       "event_id": "offering",
+       "text": "Năm nay con cháu dâng hương, Phụng tự của bạn tăng thêm 3.",
+       "kind": "system",
+       "tone": "good"
+      },
       {
        "event_id": "am_purgatory_unchanging_sky",
        "text": "Bầu trời đỏ nhạt chẳng đổi sắc từ lâu. Bạn chợt không chắc mình đã ở đây bao nhiêu mùa.",
@@ -8326,11 +8414,56 @@
       "underworld": 0,
       "devotion": 0
      },
-     "afterlife_money": 10,
+     "afterlife_money": 137,
      "afterlife_income": {
+      "offerings": 63,
       "role": 2
      },
      "skills": null,
+     "living": [
+      {
+       "id": 1,
+       "name": "Debra Taylor",
+       "birth_name": {
+        "display": "Debra Smith",
+        "given": "Debra",
+        "surname": "Smith"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "married_surname": "Taylor",
+       "role": "spouse",
+       "age": 25,
+       "alive": true,
+       "attachment": 65,
+       "loyalty": 63,
+       "money": 8141.211279730938,
+       "wealth": 37,
+       "inherited_money": 8141.211279730938
+      },
+      {
+       "id": 2,
+       "name": "Kelly Taylor",
+       "birth_name": {
+        "display": "Kelly Taylor",
+        "given": "Kelly",
+        "surname": "Taylor"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "role": "child",
+       "age": 2,
+       "alive": true,
+       "attachment": 70,
+       "loyalty": 80,
+       "money": 19423.626562012985,
+       "wealth": 63,
+       "inherited_money": 8141.211279730938,
+       "generation": 1
+      }
+     ],
      "open_pursuits": [
       "pur_endure",
       "pur_pray",
@@ -8345,7 +8478,7 @@
       "power": 10,
       "sin": 32,
       "spirit": 67,
-      "veneration": 0
+      "veneration": 6
      },
      "realm_id": "purgatory",
      "scene_picture": {
@@ -8388,6 +8521,12 @@
      "year": 3,
      "age": 3,
      "entries": [
+      {
+       "event_id": "offering",
+       "text": "Năm nay con cháu dâng hương, Phụng tự của bạn tăng thêm 3.",
+       "kind": "system",
+       "tone": "good"
+      },
       {
        "event_id": "am_purgatory_lighter_load",
        "text": "Sáng nay gánh trên vai nhẹ hơn một chút. Bạn không dám nói ra, sợ nó nặng trở lại.",
@@ -8457,11 +8596,56 @@
       "underworld": 0,
       "devotion": 0
      },
-     "afterlife_money": 12,
+     "afterlife_money": 204,
      "afterlife_income": {
+      "offerings": 65,
       "role": 2
      },
      "skills": null,
+     "living": [
+      {
+       "id": 1,
+       "name": "Debra Taylor",
+       "birth_name": {
+        "display": "Debra Smith",
+        "given": "Debra",
+        "surname": "Smith"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "married_surname": "Taylor",
+       "role": "spouse",
+       "age": 26,
+       "alive": true,
+       "attachment": 65,
+       "loyalty": 63,
+       "money": 8141.211279730938,
+       "wealth": 38,
+       "inherited_money": 8141.211279730938
+      },
+      {
+       "id": 2,
+       "name": "Kelly Taylor",
+       "birth_name": {
+        "display": "Kelly Taylor",
+        "given": "Kelly",
+        "surname": "Taylor"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "role": "child",
+       "age": 3,
+       "alive": true,
+       "attachment": 70,
+       "loyalty": 80,
+       "money": 19423.626562012985,
+       "wealth": 65,
+       "inherited_money": 8141.211279730938,
+       "generation": 1
+      }
+     ],
      "open_pursuits": [
       "pur_endure",
       "pur_pray",
@@ -8476,7 +8660,7 @@
       "power": 10,
       "sin": 25,
       "spirit": 66,
-      "veneration": 0
+      "veneration": 9
      },
      "realm_id": "purgatory",
      "scene_picture": {
@@ -8522,6 +8706,12 @@
      "age": 4,
      "entries": [
       {
+       "event_id": "offering",
+       "text": "Năm nay con cháu dâng hương, Phụng tự của bạn tăng thêm 3.",
+       "kind": "system",
+       "tone": "good"
+      },
+      {
        "event_id": "figure_meet",
        "text": "Bạn gặp Frederick Smith."
       },
@@ -8562,8 +8752,9 @@
       "underworld": 0,
       "devotion": 0
      },
-     "afterlife_money": 14,
+     "afterlife_money": 268,
      "afterlife_income": {
+      "offerings": 62,
       "role": 2
      },
      "skills": null,
@@ -8586,12 +8777,57 @@
        "loyalty": 60
       }
      ],
+     "living": [
+      {
+       "id": 1,
+       "name": "Debra Taylor",
+       "birth_name": {
+        "display": "Debra Smith",
+        "given": "Debra",
+        "surname": "Smith"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "married_surname": "Taylor",
+       "role": "spouse",
+       "age": 27,
+       "alive": true,
+       "attachment": 65,
+       "loyalty": 63,
+       "money": 8141.211279730938,
+       "wealth": 36,
+       "inherited_money": 8141.211279730938
+      },
+      {
+       "id": 2,
+       "name": "Kelly Taylor",
+       "birth_name": {
+        "display": "Kelly Taylor",
+        "given": "Kelly",
+        "surname": "Taylor"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "role": "child",
+       "age": 4,
+       "alive": true,
+       "attachment": 70,
+       "loyalty": 80,
+       "money": 19423.626562012985,
+       "wealth": 62,
+       "inherited_money": 8141.211279730938,
+       "generation": 1
+      }
+     ],
      "open_pursuits": [
       "pur_endure",
       "pur_pray",
       "pur_wait",
       "pur_complain",
-      "pur_gate"
+      "pur_gate",
+      "watch_living"
      ],
      "realm": {
       "depth": 0,
@@ -8599,8 +8835,8 @@
       "memory": 0,
       "power": 10,
       "sin": 18,
-      "spirit": 62,
-      "veneration": 0
+      "spirit": 63,
+      "veneration": 12
      },
      "realm_id": "purgatory",
      "scene_picture": {
@@ -8618,6 +8854,12 @@
      "year": 5,
      "age": 5,
      "entries": [
+      {
+       "event_id": "offering",
+       "text": "Năm nay con cháu dâng hương, Phụng tự của bạn tăng thêm 3.",
+       "kind": "system",
+       "tone": "good"
+      },
       {
        "event_id": "realm_years",
        "text": "Bạn đã ở Luyện Ngục được 5 năm.",
@@ -8663,7 +8905,7 @@
      "decision": {
       "event_id": "crossing:all_souls_mass",
       "title": "Thánh lễ cầu cho các linh hồn",
-      "text": "Bạn đứng giữa dương gian năm 1929, ở Vương quốc Anh, dưới thời Vương quốc Liên hiệp Anh và Bắc Ireland. Mary Taylor, 32 tuổi, đứng trong nhà thờ, khẽ đọc tên bạn giữa bao cái tên khác.",
+      "text": "Bạn đứng giữa dương gian năm 1928, ở Vương quốc Anh, dưới thời Vương quốc Liên hiệp Anh và Bắc Ireland. Thomas Taylor, 64 tuổi, đứng trong nhà thờ, khẽ đọc tên bạn giữa bao cái tên khác.",
       "choices": [
        {
         "id": "receive",
@@ -8690,26 +8932,26 @@
       ],
       "scene": "crossing",
       "mortal": {
-       "year": 1929,
+       "year": 1928,
        "territory": "uk",
        "territory_name": "Vương quốc Anh",
        "polity_name": "Vương quốc Liên hiệp Anh và Bắc Ireland",
        "figure": {
-        "id": 3,
-        "name": "Mary Taylor",
+        "id": 2,
+        "name": "Thomas Taylor",
         "birth_name": {
-         "display": "Mary Taylor",
-         "given": "Mary",
+         "display": "Thomas Taylor",
+         "given": "Thomas",
          "surname": "Taylor"
         },
-        "sex": "female",
+        "sex": "male",
         "faith": "christian",
         "standing": "free",
-        "role": "sibling",
-        "age": 32,
+        "role": "father",
+        "age": 64,
         "alive": true,
-        "attachment": 57,
-        "loyalty": 67
+        "attachment": 65,
+        "loyalty": 72
        }
       },
       "scene_picture": {
@@ -8718,12 +8960,12 @@
        "era": "old",
        "costume": "western_modern",
        "time": "day",
-       "season": "winter",
+       "season": "autumn",
        "weather": "rain",
        "figures": [
         {
-         "role": "sibling",
-         "age": 32
+         "role": "father",
+         "age": 64
         }
        ],
        "props": [
@@ -8750,8 +8992,9 @@
       "underworld": 0,
       "devotion": 0
      },
-     "afterlife_money": 16,
+     "afterlife_money": 332,
      "afterlife_income": {
+      "offerings": 62,
       "role": 2
      },
      "skills": null,
@@ -8761,7 +9004,8 @@
       "pur_wait",
       "pur_complain",
       "pur_to_paradise",
-      "pur_gate"
+      "pur_gate",
+      "watch_living"
      ],
      "realm": {
       "depth": 0,
@@ -8769,8 +9013,8 @@
       "memory": 0,
       "power": 10,
       "sin": 14,
-      "spirit": 61,
-      "veneration": 0
+      "spirit": 62,
+      "veneration": 15
      },
      "realm_id": "purgatory",
      "scene_picture": {
@@ -8812,6 +9056,12 @@
      "age": 6,
      "entries": [
       {
+       "event_id": "offering",
+       "text": "Năm nay con cháu dâng hương, Phụng tự của bạn tăng thêm 3.",
+       "kind": "system",
+       "tone": "good"
+      },
+      {
        "event_id": "gate",
        "text": "Một cánh cửa mở ra giữa muôn vệt sáng; tiếng chuông từ xa vọng lại, gọi bạn trở về cõi sống."
       }
@@ -8828,16 +9078,63 @@
       "underworld": 0,
       "devotion": 0
      },
-     "afterlife_money": 16,
+     "afterlife_money": 394,
+     "afterlife_income": {
+      "offerings": 62
+     },
      "skills": null,
+     "living": [
+      {
+       "id": 1,
+       "name": "Debra Taylor",
+       "birth_name": {
+        "display": "Debra Smith",
+        "given": "Debra",
+        "surname": "Smith"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "married_surname": "Taylor",
+       "role": "spouse",
+       "age": 29,
+       "alive": true,
+       "attachment": 65,
+       "loyalty": 63,
+       "money": 8141.211279730938,
+       "wealth": 35,
+       "inherited_money": 8141.211279730938
+      },
+      {
+       "id": 2,
+       "name": "Kelly Taylor",
+       "birth_name": {
+        "display": "Kelly Taylor",
+        "given": "Kelly",
+        "surname": "Taylor"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "role": "child",
+       "age": 6,
+       "alive": true,
+       "attachment": 70,
+       "loyalty": 80,
+       "money": 19423.626562012985,
+       "wealth": 62,
+       "inherited_money": 8141.211279730938,
+       "generation": 1
+      }
+     ],
      "realm": {
       "depth": 0,
       "grace": 33,
       "memory": 0,
       "power": 10,
       "sin": 11,
-      "spirit": 61,
-      "veneration": 0
+      "spirit": 62,
+      "veneration": 18
      },
      "realm_id": "purgatory",
      "scene_picture": {

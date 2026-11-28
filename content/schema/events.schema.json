@@ -88,8 +88,8 @@
         "partner": {
           "type": "object",
           "additionalProperties": false,
-          "description": "Exactly one of add (a new partner or spouse, sex drawn from facts.yml partner.same_sex), promote (partner becomes spouse) or end (the partnership ends: the partner or spouse becomes an ex).",
-          "properties": { "add": { "enum": ["partner", "spouse"] }, "promote": { "const": true }, "end": { "const": true } }
+          "description": "One of add (a new partner or spouse, sex drawn from facts.yml partner.same_sex), promote (partner becomes spouse) or end (the partnership ends: the partner or spouse becomes an ex); or a bond change alone or with an add. bond changes the attachment of the living partner or spouse.",
+          "properties": { "add": { "enum": ["partner", "spouse"] }, "promote": { "const": true }, "end": { "const": true }, "bond": { "type": "integer", "minimum": -100, "maximum": 100 } }
         },
         "credential": { "type": "string" },
         "asset_loss": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
@@ -154,6 +154,7 @@
             "properties": {
               "role": {
                 "enum": [
+                  "child",
                   "partner",
                   "spouse",
                   "friend",
@@ -211,6 +212,10 @@
         },
         "once": {
           "type": "boolean"
+        },
+        "planned": {
+          "type": "boolean",
+          "description": "never drawn at random: only as a follow-up (then) or a planned card (plan), and only while its `when` holds then"
         },
         "debt_decision": { "const": true, "description": "The Money engine supplies this card's choices." },
         "outcomes": {

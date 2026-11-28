@@ -218,7 +218,7 @@ func (b *Bundle) checkOdds(eventID, where string, o *Outcome) []error {
 func (b *Bundle) checkFigures(eventID, where string, o *Outcome) []error {
 	var errs []error
 	for _, f := range o.Figures {
-		if !slices.Contains(addableRoles, f.Role) {
+		if f.Role != RoleChild && !slices.Contains(addableRoles, f.Role) {
 			errs = append(errs, fmt.Errorf("event %q %s: figure role %q cannot be added", eventID, where, f.Role))
 		}
 		if f.Attachment < 0 || f.Attachment > 100 || f.Loyalty < 0 || f.Loyalty > 100 {

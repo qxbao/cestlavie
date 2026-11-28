@@ -170,7 +170,7 @@ func TestFiguresPersistAndAccompliceBetrays(t *testing.T) {
 		at30, year30 := l.Figures(), l.Year()
 		if year30 < 1970 {
 			for _, f := range at30 {
-				if f.Role != content.RoleSpouse || !f.Alive {
+				if f.Role != content.RoleSpouse || !f.Alive || f.Sex == l.Origin().Sex { // a same-sex partner follows no surname custom
 					continue
 				}
 				id := l.Identity()

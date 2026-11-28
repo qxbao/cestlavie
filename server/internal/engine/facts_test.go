@@ -153,3 +153,66 @@ func TestLifeFactsPlanAndPartnerSurviveReload(t *testing.T) {
 		t.Errorf("pursuit ledger lines = %v, want [study|]", ledger)
 	}
 }
+
+// The love and family arc (content/events/love_family.yml): a Life that courts, proposes and chooses "Có con?" gets a
+// spouse and a child; one that chooses to live without children is never given one, and the fact keeps the question away.
+func TestLoveArcChildrenComeByChoice(t *testing.T) {
+	t.Parallel()
+	c := loadSample(t)
+	play := func(seed uint64, prefer ...string) *engine.Life {
+		l, err := engine.Start(c, seed, engine.Birth{Year: 1990, Territory: "uk"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for l.Status() != engine.Dead {
+			if l.Status() == engine.Deciding {
+				d := l.Pending()
+				choice := d.Choices[0].ID
+				if d.EventID == content.JobOfferID {
+					choice = content.JobDeclineID
+				}
+				for _, want := range prefer {
+					if slices.ContainsFunc(d.Choices, func(o engine.ChoiceOption) bool { return o.ID == want }) {
+						choice = want
+						break
+					}
+				}
+				if _, err := l.Choose(choice); err != nil {
+					t.Fatal(err)
+				}
+				continue
+			}
+			at := l.Year()
+			if err := l.SetPursuit(at, c.DefaultPursuit().ID, ""); err != nil && l.Year() == at && l.Status() == engine.Running {
+				t.Fatal(err)
+			}
+		}
+		return l
+	}
+	children := func(l *engine.Life) (n int) {
+		for _, f := range l.Figures() {
+			if f.Role == content.RoleChild {
+				n++
+			}
+		}
+		return n
+	}
+	has := func(l *engine.Life, id string) bool {
+		return slices.ContainsFunc(l.Facts(), func(f engine.FactView) bool { return f.ID == id })
+	}
+	var withChild, childfree int
+	for seed := uint64(1); seed <= 150 && (withChild == 0 || childfree == 0); seed++ {
+		if l := play(seed, "try", "propose", "modest", "have", "later"); children(l) > 0 {
+			withChild++
+		}
+		if l := play(seed, "try", "propose", "modest", "never", "enough"); has(l, "childfree") {
+			childfree++
+			if n := children(l); n != 0 {
+				t.Fatalf("seed %d chose to live without children and still has %d", seed, n)
+			}
+		}
+	}
+	if withChild == 0 || childfree == 0 {
+		t.Fatalf("no seed married and chose children (%d) or chose to live without them (%d)", withChild, childfree)
+	}
+}

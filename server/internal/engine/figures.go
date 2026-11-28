@@ -214,6 +214,12 @@ func (f *Figure) inheritBusiness(stake BusinessHolding, heirs int) {
 
 // addFigure adds a Figure from an outcome; zero attachment/loyalty take the role's defaults.
 func (l *Life) addFigure(role string, attachment, loyalty int) *Figure {
+	if role == content.RoleChild { // a child by choice: a newborn of the living spouse
+		if !l.canHaveChildByChoice() {
+			return nil
+		}
+		return l.newFigure(role, 0, orDefault(attachment, 70), orDefault(loyalty, 80))
+	}
 	return l.meet(role, attachment, loyalty)
 }
 
@@ -287,12 +293,50 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 		}
 	}
 
-	if l.canHaveChild() && l.rng.Float64() < cfg.ChildChance {
+	if l.canHaveChild() && l.rng.Float64() < l.unplannedChildChance() {
 		if c := l.newChild(); c != nil {
 			return append(out, Entry{EventID: "figure_child", Text: text(cfg.Texts.Child, c.Name), Kind: KindSystem, Tone: content.ToneGood}), true
 		}
 	}
 	return out, false
+}
+
+func orDefault(v, d int) int {
+	if v == 0 {
+		return d
+	}
+	return v
+}
+
+// unplannedChildChance is the yearly chance of a child nobody chose: small before contraception, smaller after,
+// and none once the Life has chosen to live without children.
+func (l *Life) unplannedChildChance() float64 {
+	cfg := l.c.Life.Figures
+	if _, free := l.facts[cfg.ChildfreeFact]; free && cfg.ChildfreeFact != "" {
+		return 0
+	}
+	if cfg.ContraceptionFrom > 0 && l.year >= cfg.ContraceptionFrom {
+		return cfg.ChildChanceModern
+	}
+	return cfg.ChildChance
+}
+
+// canHaveChildByChoice: a living spouse, an adult Life of child-bearing age and room for another child.
+func (l *Life) canHaveChildByChoice() bool {
+	if l.Age() < 16 || l.Age() > 55 || len(l.figures) >= l.c.Life.Figures.Max || !l.hasAlive(content.RoleSpouse) {
+		return false
+	}
+	return l.children() < l.c.Life.Figures.MaxChildren
+}
+
+func (l *Life) children() int {
+	n := 0
+	for _, f := range l.figures {
+		if f.Role == content.RoleChild {
+			n++
+		}
+	}
+	return n
 }
 
 // canHaveChild: a living spouse of child-bearing age, an adult Life and room for another child.
