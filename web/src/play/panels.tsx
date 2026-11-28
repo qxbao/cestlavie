@@ -2,6 +2,7 @@ import type { Figure, ImprintView, LifeView, WorkView } from "../gen/cestlavie/v
 import { label, vi } from "../i18n";
 import type { Roster } from "../useLifeRun";
 import { play } from "./strings";
+import { Notice } from "../ui/Notice";
 
 export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch }: {
   work: WorkView; age: number; busy: boolean; error: boolean;
@@ -37,7 +38,7 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
           {v.search}
         </button>
       )}
-      {error && <p role="alert" className="mt-2 tone-hardship">{v.error}</p>}
+      {error && <div className="mt-2"><Notice>{v.error}</Notice></div>}
     </section>
   );
 }

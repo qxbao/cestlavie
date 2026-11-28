@@ -8,33 +8,64 @@ export function SidePanelLayout({ children }: { children: ReactNode }) {
   return <div className="space-y-3">{children}</div>;
 }
 
-export function LifeMap({ birthYear, lifeExpectancy, happiness }: {
+/** Bản đồ Kiếp (1in8b's life map pattern): one square a year in rows of ten, reaching past the life expectancy.
+ *  Lived years take a warmer tone the happier they were; the year shown now is ringed in red and the expected
+ *  last year in light; big turns of the year (a marriage, a child, a move) carry a small mark. */
+export function LifeMap({ birthYear, lifeExpectancy, happiness, age, marks = {}, sex = "", place = "" }: {
   birthYear: number;
   lifeExpectancy: number;
   happiness: number[];
+  age: number;
+  marks?: Record<number, string>;
+  sex?: string;
+  place?: string;
 }) {
+  const t = vi.sidePanels;
   const expectedAge = Math.round(lifeExpectancy);
-  const expectedLabel = vi.sidePanels.birthLifeExpectancy(expectedAge);
-  const marker = "outline-2 outline-offset-1 outline-fg";
-  const columns = 10;
+  const lived = happiness.length;
+  const squares = Math.ceil((Math.max(expectedAge, lived - 1) + 10) / 10) * 10;
+  const tone = (value: number) => `color-mix(in srgb, var(--color-gold) ${Math.round(18 + Math.max(0, Math.min(100, value)) * 0.72)}%, var(--skin-surface-2))`;
+  const years = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 1 }).format(lifeExpectancy);
   return (
-    <section aria-label={vi.sidePanels.lifeMap} className="panel space-y-3 p-4">
-      <h2 className="panel-title">{vi.sidePanels.lifeMap}</h2>
-      <ol role="list" className="grid grid-cols-10 gap-1">
-          {happiness.map((value, age) => {
-            const label = `${birthYear + age} · ${vi.stats.happiness} ${value}`;
-            return (
-              <li key={age} aria-label={label} title={label} className={`aspect-square rounded-[3px] transition-colors duration-500 ${age === expectedAge ? marker : ""}`}
-                style={{ backgroundColor: `hsl(${value * 1.2} 65% 43%)` }} />
-            );
-          })}
-        {expectedAge >= happiness.length && (
-          <li aria-hidden="true" title={expectedLabel} className={`aspect-square rounded-[3px] ${marker}`}
-            style={{ gridColumn: expectedAge % columns + 1, gridRow: Math.floor(expectedAge / columns) + 1 }} />
-        )}
+    <section aria-label={t.lifeMap} className="panel space-y-3 p-4">
+      <div className="flex items-baseline justify-between gap-2">
+        <h2 className="panel-title">{t.lifeMap}</h2>
+        <span className="text-xs text-fg-2">{t.mapScale}</span>
+      </div>
+      <ol role="list" className="life-map">
+        {Array.from({ length: squares }, (_, year) => {
+          const value = year < lived ? happiness[year] : undefined;
+          const mark = marks[year];
+          const label = value === undefined ? `${birthYear + year}`
+            : `${birthYear + year} · ${vi.stats.happiness} ${value}${mark ? ` · ${t.mapMarkNames[mark] ?? ""}` : ""}`;
+          return (
+            <li key={year} title={label} aria-label={value === undefined ? undefined : label} aria-hidden={value === undefined ? true : undefined}
+              className="life-map-year" data-now={year === age} data-expected={year === expectedAge}
+              style={value === undefined ? undefined : { backgroundColor: tone(value) }}>
+              {mark && <span aria-hidden="true">{t.mapMarks[mark]}</span>}
+            </li>
+          );
+        })}
       </ol>
-      <p className="text-xs text-fg-2">{expectedLabel}</p>
+      <p className="flex flex-wrap items-center gap-1.5 text-xs text-fg-2">
+        {t.mapScale} · {t.mapLess}
+        {[20, 55, 90].map((v) => <span key={v} aria-hidden="true" className="life-map-swatch" style={{ backgroundColor: tone(v) }} />)}
+        {t.mapMore}
+      </p>
+      <p className="text-xs text-fg-2">
+        {place ? t.mapExpected(t.mapWho[sex] ?? "một người", place, years, birthYear) : t.birthLifeExpectancy(expectedAge)} {t.mapNow}
+      </p>
     </section>
+  );
+}
+
+/** The switch for the history notes in the life record, beside the local facts they come from. */
+export function HistoryNotesSwitch({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+  return (
+    <button type="button" aria-pressed={on} className="panel menu-item px-4 py-3" onClick={() => onChange(!on)}>
+      {vi.sidePanels.historyNotes}
+      <span aria-hidden="true" className="menu-switch" />
+    </button>
   );
 }
 

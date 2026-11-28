@@ -4,6 +4,7 @@ import { ChronicleLifeCard } from "./Chronicle";
 import "./death/death.css";
 import { vi } from "./i18n";
 import { ShellMenu } from "./ShellMenu";
+import { Notice } from "./ui/Notice";
 
 /** A Life someone shared: its page of the ledger, and a button to play it again. */
 export function SharedLife({ api, id, onPlay }: { api: GameApi; id: string; onPlay: (lifeId: string) => void }) {
@@ -25,7 +26,7 @@ export function SharedLife({ api, id, onPlay }: { api: GameApi; id: string; onPl
           </div>
         </div>
         {life.isPending && <p role="status">…</p>}
-        {life.isError && <p role="alert" className="text-page-error">{vi.share.loadFailed}</p>}
+        {life.isError && <Notice onRetry={() => void life.refetch()}>{vi.share.loadFailed}</Notice>}
         {value?.chronicle && (
           <>
             <h2 className="font-display text-xl text-fg-2">{value.replay ? vi.share.replayRecord : vi.share.storedRecord}</h2>
@@ -40,7 +41,7 @@ export function SharedLife({ api, id, onPlay }: { api: GameApi; id: string; onPl
               disabled={play.isPending} onClick={() => play.mutate()}>
               {vi.share.replay}
             </button>
-            {play.isError && <p role="alert" className="text-page-error">{vi.share.replayFailed}</p>}
+            {play.isError && <Notice floating onClose={() => play.reset()}>{vi.share.replayFailed}</Notice>}
           </>
         )}
       </div>

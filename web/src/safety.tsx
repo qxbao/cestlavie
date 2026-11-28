@@ -101,7 +101,7 @@ export function HelpBox({ tags }: { tags?: readonly string[] }) {
   const { lines, showFor } = useContext(HelpContext);
   if (!tags?.some((tag) => showFor.includes(tag)) || lines.length === 0) return null;
   return (
-    <details className="help-box mt-2 border-l-2 pl-2 text-sm text-fg-2">
+    <details className="help-box mt-2 text-sm text-fg-2">
       <summary className="cursor-pointer">{vi.safety.helpTitle}</summary>
       <p className="mt-1">{vi.safety.helpIntro}</p>
       <HelpList lines={lines} />

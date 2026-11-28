@@ -8,6 +8,7 @@ import { vi } from "./i18n";
 import { SharedLife } from "./SharedLife";
 import "./styles.css";
 import "./ThemeToggle"; // applies the saved theme before first paint
+import { Notice } from "./ui/Notice";
 
 const queryClient = new QueryClient();
 const accountChanges = new EventTarget();
@@ -94,9 +95,7 @@ function GameShell() {
   return (
     <div className="game-shell flex min-h-dvh flex-col text-fg">
       {!online && (
-        <p role="alert" className="sticky top-0 z-50 border-y border-page-border bg-page-panel px-4 py-2 text-center font-medium">
-          {vi.offline}
-        </p>
+        <Notice floating>{vi.offline}</Notice>
       )}
       <div className="contents" inert={!online}>
         <Game online={online} />

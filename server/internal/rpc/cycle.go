@@ -1,6 +1,7 @@
 package rpc
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -93,16 +94,24 @@ func (s *Service) ListSouls(ctx context.Context, _ *connect.Request[pb.ListSouls
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
-	out := &pb.ListSoulsResponse{}
+	out := &pb.ListSoulsResponse{MaxRunning: MaxRunningSouls}
 	for _, r := range rows {
 		var snap struct {
 			Stage string `json:"stage"`
 			Lives int32  `json:"lives"`
+			Name  string `json:"name"`
 		}
 		_ = json.Unmarshal(r.Snapshot, &snap)
 		sum := &pb.SoulSummary{
 			LifeId: r.ID.String(), Status: r.Status, Stage: snap.Stage, LivesLived: max(snap.Lives, 1),
 			BirthYear: r.BirthYear, UpdatedAt: r.UpdatedAt.Time.Format(time.RFC3339),
+			Outdated: r.Status == statusRunning && r.ContentVersion != s.c.Version,
+			// The character the Soul is living now (or lived last); older rows saved before the name fall back to the
+			// first Life's chosen name.
+			Name: cmp.Or(snap.Name, r.FirstLifeName),
+		}
+		if sum.Name == "" { // saved before the name was kept: redraw the first Life's birth, which needs no choices
+			sum.Name = s.birthName(r)
 		}
 		if t := s.c.World.Territory(r.Territory); t != nil {
 			sum.TerritoryName = t.NameAt(int(r.BirthYear))
@@ -110,6 +119,17 @@ func (s *Service) ListSouls(ctx context.Context, _ *connect.Request[pb.ListSouls
 		out.Souls = append(out.Souls, sum)
 	}
 	return connect.NewResponse(out), nil
+}
+
+// birthName is the name the first Life of a Soul was born with, drawn again from its seed, year and place on the
+// current content. It stands in for a name the Soul's save did not keep; for an outdated Soul it can differ if
+// the name lists or naming rules changed since.
+func (s *Service) birthName(r store.Life) string {
+	sl, err := engine.StartSoul(s.c, uint64(r.Seed), engine.Birth{Year: int(r.BirthYear), Territory: r.Territory, Name: r.FirstLifeName})
+	if err != nil {
+		return ""
+	}
+	return sl.Life().Identity().Name
 }
 
 func (s *Service) GetChronicle(ctx context.Context, _ *connect.Request[pb.GetChronicleRequest]) (*connect.Response[pb.GetChronicleResponse], error) {

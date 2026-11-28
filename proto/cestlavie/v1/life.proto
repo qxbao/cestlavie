@@ -28,6 +28,11 @@ service LifeService {
   rpc ActOnWork(ActOnWorkRequest) returns (ActOnWorkResponse);
   // ListSouls lists every Soul of the account (running or closed), to continue one or start another.
   rpc ListSouls(ListSoulsRequest) returns (ListSoulsResponse);
+  // DeleteSoul deletes one of the account's Souls for good, with its share links.
+  rpc DeleteSoul(DeleteSoulRequest) returns (DeleteSoulResponse);
+  // RestartSoul replaces an outdated Soul (made with older content) by a new one from the same seed, birth year and
+  // place, played on the current content.
+  rpc RestartSoul(RestartSoulRequest) returns (StartLifeResponse);
   // GetChronicle returns the record of the account's closed Souls (Dissolution or Abiding), every Life of each.
   rpc GetChronicle(GetChronicleRequest) returns (GetChronicleResponse);
   rpc CreateLifeShare(CreateLifeShareRequest) returns (CreateLifeShareResponse);
@@ -823,10 +828,22 @@ message SoulSummary {
   int32 birth_year = 5; // of the first Life
   string territory_name = 6;
   string updated_at = 7; // RFC 3339
+  // A running Soul made with older content: it cannot be played on; it can be restarted or deleted.
+  bool outdated = 8;
+  string name = 9; // the character the Soul is living now, or lived last
 }
 message ListSoulsRequest {}
 message ListSoulsResponse {
   repeated SoulSummary souls = 1;
+  // How many running Souls an account may hold; StartLife fails with resource_exhausted at this many.
+  int32 max_running = 2;
+}
+message DeleteSoulRequest {
+  string life_id = 1;
+}
+message DeleteSoulResponse {}
+message RestartSoulRequest {
+  string life_id = 1;
 }
 
 // One Life of a closed Soul in the Chronicle.

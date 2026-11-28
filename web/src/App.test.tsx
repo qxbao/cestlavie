@@ -206,7 +206,7 @@ test("reopening a pending investment restores the notes for its displayed year",
   );
   await screen.findByRole("heading", { name: pending.title });
   fireEvent.click(screen.getByRole("button", { name: "Tùy chọn khác" }));
-  fireEvent.click(screen.getByRole("checkbox", { name: vi.sidePanels.historyNotes }));
+  fireEvent.click(screen.getByRole("button", { name: vi.sidePanels.historyNotes }));
   expect(screen.getByText(note.text)).toBeTruthy();
 });
 
@@ -448,7 +448,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   await waitFor(() => expect(screen.queryByText(/Tôi đã đủ 18 tuổi/)).toBeNull());
   await expectAccessible(container);
   fireEvent.change(screen.getByLabelText("Tên Kiếp đầu (không bắt buộc)"), { target: { value: "An Bình" } });
-  fireEvent.click(screen.getByRole("button", { name: "Đầu thai" }));
+  fireEvent.click(screen.getByRole("button", { name: "Bắt đầu" }));
   // The birth sequence stands before play and holds the clock until the page is turned.
   fireEvent.click(await screen.findByRole("button", { name: "Bắt đầu Kiếp này" }));
   expect((await screen.findAllByText("An Bình")).length).toBeGreaterThan(0);
@@ -461,7 +461,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   const lifeMap = within(screen.getByRole("region", { name: "Bản đồ Kiếp" }));
   expect(lifeMap.getAllByRole("listitem")).toHaveLength(1);
   expect(lifeMap.getByLabelText("1900 · Hạnh phúc 50")).toBeTruthy();
-  expect(lifeMap.getByText("Tuổi thọ kỳ vọng lúc sinh: 38 tuổi")).toBeTruthy();
+  expect(lifeMap.getByText(/kỳ vọng.*38/i)).toBeTruthy();
   const cohort = within(screen.getByRole("region", { name: "Người sinh cùng năm" }));
   for (const milestone of [90, 75, 50, 25, 10]) {
     expect(cohort.getByText(`${milestone}%`)).toBeTruthy();
@@ -485,9 +485,8 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   const facts = within(screen.getByRole("region", { name: "Dữ kiện địa phương" }));
   expect(facts.getByText("5.000.000")).toBeTruthy();
   expect(facts.getByText("Gapminder")).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Tùy chọn khác" }));
-  const noteToggle = screen.getByRole<HTMLInputElement>("checkbox", { name: "Ghi chú lịch sử" });
-  expect(noteToggle.checked).toBe(false);
+  const noteToggle = screen.getByRole("button", { name: "Ghi chú lịch sử" });
+  expect(noteToggle.getAttribute("aria-pressed")).toBe("false");
   expect(screen.queryByText("Các làng ven sông góp công đắp đê.")).toBeNull();
   fireEvent.click(noteToggle);
   expect(screen.getByText("Các làng ven sông góp công đắp đê.")).toBeTruthy();

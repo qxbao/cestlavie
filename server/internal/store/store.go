@@ -30,6 +30,7 @@ type (
 	AppendChoiceParams = sqlcgen.AppendChoiceParams
 	CloseSoulParams    = sqlcgen.CloseSoulParams
 	SetMomentsParams   = sqlcgen.SetMomentsParams
+	DeleteLifeParams   = sqlcgen.DeleteLifeParams
 )
 
 // New creates Queries on a pgx connection or pool.

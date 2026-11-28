@@ -261,3 +261,15 @@
   min-width: 0;
   max-width: 100%;
 }
+
+/* Bản đồ Kiếp: one square a year (SidePanels.tsx LifeMap). */
+.life-map { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.25rem; }
+.life-map-year {
+  display: grid; place-items: center; aspect-ratio: 1; border-radius: 3px;
+  background: color-mix(in srgb, var(--skin-fg) 7%, transparent);
+  font-size: 0.7rem; line-height: 1; color: var(--color-ink);
+  transition: background-color 500ms ease;
+}
+.life-map-year[data-expected="true"] { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--skin-fg) 70%, transparent); }
+.life-map-year[data-now="true"] { box-shadow: inset 0 0 0 2px var(--color-son); }
+.life-map-swatch { display: inline-block; width: 0.75rem; height: 0.75rem; border-radius: 2px; }

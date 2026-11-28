@@ -29,7 +29,10 @@ class SessionError extends ConnectError {
 }
 
 export function playerError(error: Error, fallback: string): string {
-  return error instanceof SessionError ? vi.account.sessionFailed : fallback;
+  if (error instanceof SessionError) return vi.account.sessionFailed;
+  // The server refuses a new Soul once the account holds the most running Souls (rpc.MaxRunningSouls).
+  if (ConnectError.from(error).code === Code.ResourceExhausted) return vi.soulLimit;
+  return fallback;
 }
 
 /** A fresh device token: 64 hex characters from the browser's random source. */

@@ -13,7 +13,7 @@ The web client's look and layout, settled with the user on 2026-11-28 (grill rou
 
 Desktop:
 - **HUD:** Age | name · year Can Chi · place | controls | "⋯" menu. The menu holds the account, theme, Share and history notes.
-- **Left column:** compact Nam Tào card (portrait, name, seal, one meta line), the 4 core stats (+ extras), and money (net worth, income, rank, Spend). "Con đường" is collapsed and holds the Pursuit, Occupation and Skills.
+- **Left column:** compact Nam Tào card (portrait, name, seal, one meta line), the 4 core stats (+ extras), and money (net worth, income, rank, Spend). "Định hướng" is collapsed and holds the Pursuit, Occupation and Skills.
 - **Centre column:** the scene with its caption overlaid at its foot, a compact row of Focus pills, then the Sổ đời ledger.
 - **Right column:**
   - Family: mini portrait, relation, age and work. Attachment and loyalty show only on hover.
@@ -194,6 +194,12 @@ columns ≈ 320 / fluid / 340 px; the whole page scrolls
 - **Panels** (second pass, 2026-11-28): use the shared `.panel` class in `styles.css`. It is a soft block: surface-2 at 88%, a 1 px hairline at 10% of the text colour, 14 px radius and a deep, faint drop shadow. Titles use `.panel-title` (Alegreya 700). **No pixel frames, stepped borders or notched corners anywhere.** The user rejected them: pixel art lives only inside scenes and portraits.
 - **Buttons:** use the shared `.btn` with `.btn-primary` (one per screen; `son` on paper, `gold` on lacquer) or `.btn-ghost`. Both are rounded pills and press with a slight scale. The speed control is a row of small `.btn-ghost` pills, with VT323 digits and `aria-pressed` for the active one.
 
+### Errors and confirmations (settled 2026-11-29)
+- A problem is reported only through `<Notice>` (`web/src/ui/Notice.tsx`). It is a flat surface with a red mark, a short message and its way out (retry, close). In the flow of a page it sits as a block; for a transient action it floats at the bottom and closes by itself.
+- An action that cannot be undone (deleting a Soul, closing a business, a sale) asks through `<ConfirmDialog>`. It is a modal, the safe choice has the focus, and the action button is red.
+- Never use a bare red line of text, a coloured left border on a rounded box, or the browser's `alert`/`confirm`. An ESLint rule rejects a hand-made `role="alert"` and `alert()`/`confirm()` outside `Notice.tsx`.
+- Portals mount inside `.game-shell`, where the skin tokens are defined, so modals and toasts keep their background.
+
 ## 7. Screens
 
 ### Landing (replaces the Soul list and the separate welcome gate)
@@ -285,7 +291,7 @@ Everything else in the teardown's gap list waits until after MVP:
 
 ## 10. Choosing a Pursuit (settled 2026-11-28, Life and Afterlife alike)
 
-- **The "Con đường" card** sits right under the family card ("Nhân vật"). It shows the current Pursuit as a chip, a one-line description and a "Đổi hướng đi" button.
+- **The "Định hướng" card** leads the right column, above the family card ("Quan hệ") (renamed and reordered 2026-11-29). It shows the current Pursuit as a chip, a one-line description and a "Đổi hướng đi" button.
 - **"Đổi hướng đi"** opens a modal of described cards, grouped by kind.
   - Each card says what the Pursuit leads to, which stats or Skills matter, and why it is locked if it is (age, era, place, Realm, Role).
   - The player chooses a main Pursuit, then an optional secondary one (a Life only).

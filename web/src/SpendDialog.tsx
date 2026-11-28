@@ -5,6 +5,7 @@ import { compactMoney, moneyNumber, nominalMoney } from "./money";
 import { decisionStrings } from "./play/decisionStrings";
 import { effectHint } from "./play/effects";
 import "./play/decision.css";
+import { Notice } from "./ui/Notice";
 
 type Option = SpendOption | AfterlifeSpendOption;
 type Group = { key: string; title: string; text: string; options: { option: Option; variant: string }[] };
@@ -126,7 +127,7 @@ function Row({ group, unit, busy, asking, onSpend }: {
           className="spend-row spend-option"
         >
           <span className="min-w-0 space-y-1">
-            <span className="block font-semibold">{option.title}</span>
+            <span className="block font-semibold spend-row-title">{option.title}</span>
             {description}
             {asking === option.choiceId && <span className="block text-sm font-semibold text-son">{vi.money.spendConfirm}</span>}
             <Marks option={option} />
@@ -144,7 +145,7 @@ function Row({ group, unit, busy, asking, onSpend }: {
   return (
     <li className="spend-row spend-group" data-dark={group.options.some(({ option }) => isDark(option))} data-dim={!affordable}>
       <div className="min-w-0 space-y-1">
-        <span className="block font-semibold">{group.title}</span>
+        <span className="block font-semibold spend-row-title">{group.title}</span>
         {description}
         <div className="flex flex-wrap gap-2 pt-1">
           {group.options.map(({ option, variant }) => {
@@ -338,7 +339,7 @@ export function SpendDialog({
           {vi.money.spendIntro}
           {income !== undefined && ` ${vi.money.spendIncome(compactMoney(income, unit))}`}
         </p>
-        {error && <p role="alert" className="mt-3 text-sm text-son">{vi.money.spendError}</p>}
+        {error && <div className="mt-3"><Notice>{vi.money.spendError}</Notice></div>}
         {outcome.length > 0 && (
           <div role="status" className="mt-3 space-y-1 rounded-xl bg-la/15 p-3 text-sm">
             {outcome.map((entry, i) => <p key={i}>{entry.text}</p>)}

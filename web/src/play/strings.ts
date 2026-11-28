@@ -16,7 +16,7 @@ export const play = {
     realmYear: (n: number) => `Năm thứ ${n}`,
   },
   menu: "Tùy chọn khác",
-  path: { title: "Con đường", hint: "Hướng đi, nghề nghiệp, kỹ năng" },
+  path: { title: "Định hướng", hint: "Hướng đi, nghề nghiệp, kỹ năng" },
   pursuit: {
     change: "Đổi hướng đi",
     details: "Nghề nghiệp và kỹ năng",

@@ -100,7 +100,8 @@ export function LifeRecord({ life, moments, features }: { life: LifeView; moment
 
       <div className="grid gap-4 md:grid-cols-2">
         {life.lifeHappiness.length > 0 && life.birthLifeExpectancy > 0 && (
-          <LifeMap birthYear={life.birthYear} lifeExpectancy={life.birthLifeExpectancy} happiness={life.lifeHappiness} />
+          <LifeMap birthYear={life.birthYear} lifeExpectancy={life.birthLifeExpectancy} happiness={life.lifeHappiness}
+            age={life.age} sex={life.identity?.sex} place={life.territoryName} />
         )}
         {life.cohortSurvival.length > 1 && <SurvivalCurve survival={life.cohortSurvival} age={life.age} />}
       </div>

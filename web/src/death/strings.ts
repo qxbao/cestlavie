@@ -79,7 +79,7 @@ export const strings = {
   },
   shelf: {
     title: "Kệ sổ Linh hồn",
-    open: (no: number) => `Mở sổ Linh hồn ${no}`,
+    open: (name: string) => `Mở sổ của ${name}`,
     lives: (count: number) => `${count} Kiếp`,
     soulNo: (no: number) => `Linh hồn ${no}`,
   },

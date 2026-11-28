@@ -101,3 +101,14 @@ SELECT lives.* FROM life_shares JOIN lives ON lives.id = life_shares.life_id WHE
 
 -- name: SetMoments :exec
 UPDATE lives SET moments = $3 WHERE id = $1 AND soul_id = $2;
+
+-- The Souls of an account that can still be played (the limit counts these; closed Souls live in the Chronicle).
+-- name: CountRunningSouls :one
+SELECT count(*) FROM lives WHERE soul_id = $1 AND status = 'running';
+
+-- Deleting a Soul removes its share links first, then the Soul.
+-- name: DeleteLifeShares :exec
+DELETE FROM life_shares WHERE life_id = $1;
+
+-- name: DeleteLife :execrows
+DELETE FROM lives WHERE id = $1 AND soul_id = $2;

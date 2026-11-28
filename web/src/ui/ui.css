@@ -1,0 +1,59 @@
+/* Notice and ConfirmDialog (Notice.tsx): the one look for problems and for "are you sure". */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.625rem 0.625rem 0.625rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--skin-surface-2, var(--skin-surface));
+  color: var(--skin-fg);
+}
+.notice-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--color-son);
+  color: #fff6ec;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+.notice-text { flex: 1 1 auto; min-width: 0; font-size: 0.925rem; line-height: 1.45; }
+.notice-actions { display: flex; flex: none; gap: 0.25rem; }
+.notice-button { min-height: 2rem; padding: 0.25rem 0.75rem; font-size: 0.875rem; }
+.notice-close { width: 2rem; padding: 0; font-size: 1.1rem; }
+.notice-floating {
+  position: fixed;
+  z-index: 60;
+  left: 50%;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  width: min(32rem, calc(100% - 2rem));
+  transform: translateX(-50%);
+  box-shadow: 0 16px 40px -16px rgb(0 0 0 / 0.6);
+  animation: notice-rise 260ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes notice-rise { from { opacity: 0; transform: translate(-50%, 12px); } }
+
+.confirm-dialog {
+  width: min(100% - 2rem, 26rem);
+  padding: 1.5rem;
+  background: var(--skin-surface);
+  color: var(--skin-fg);
+  border: 0;
+  border-radius: 0.75rem;
+  box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.7);
+}
+.confirm-dialog::backdrop { background: rgb(10 6 4 / 0.6); backdrop-filter: blur(2px); }
+.confirm-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; line-height: 1.2; }
+.confirm-body { margin-top: 0.75rem; color: var(--skin-fg-2); line-height: 1.55; }
+.confirm-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem; }
+
+.btn-danger { background: var(--color-son); color: #fff6ec; box-shadow: 0 8px 24px -10px color-mix(in srgb, var(--color-son) 70%, transparent); }
+.btn-danger:hover { background: color-mix(in srgb, var(--color-son) 88%, white); }
+
+@media (prefers-reduced-motion: reduce) {
+  .notice-floating { animation: none; }
+}

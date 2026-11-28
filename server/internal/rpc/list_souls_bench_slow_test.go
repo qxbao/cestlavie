@@ -8,6 +8,7 @@ import (
 	"connectrpc.com/connect"
 
 	pb "cestlavie/server/gen/cestlavie/v1"
+	"cestlavie/server/internal/rpc"
 )
 
 func BenchmarkListSoulsLargeAccount(b *testing.B) {
@@ -19,7 +20,7 @@ func BenchmarkListSoulsLargeAccount(b *testing.B) {
 		b.Fatal(err)
 	}
 	setToken(guest.Msg.Token)
-	const souls = 1000
+	const souls = rpc.MaxRunningSouls // an account holds at most this many running Souls
 	for range souls {
 		if _, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1900, Territory: "uk"})); err != nil {
 			b.Fatal(err)

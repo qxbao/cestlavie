@@ -2,7 +2,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import type { GameApi } from "./api";
 import { vi } from "./i18n";
-import { landingText } from "./landing/strings";
+import { Notice } from "./ui/Notice";
 
 const toastMs = 8_000;
 
@@ -49,11 +49,7 @@ export function AccountControls({ api }: { api: GameApi }) {
         </button>
       ))}
       {notice && (
-        <div role="alert" className="flex items-center gap-2 rounded-xl border border-son bg-surface-2 p-2 text-sm">
-          <span className="min-w-0 flex-1">{notice}</span>
-          <button type="button" className="btn btn-ghost min-h-8 px-3 py-1" onClick={retry}>{landingText.retry}</button>
-          <button type="button" aria-label={vi.dismissHint} className="btn btn-ghost min-h-8 w-8 p-0" onClick={() => setDismissed(failureKey)}>×</button>
-        </div>
+        <Notice onRetry={retry} onClose={() => setDismissed(failureKey)}>{notice}</Notice>
       )}
     </div>
   );

@@ -157,6 +157,14 @@ func (s *Service) StartLife(ctx context.Context, msg *connect.Request[pb.StartLi
 }
 
 func (s *Service) startLife(ctx context.Context, seed int64, birth engine.Birth, gentle bool, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
+	if err := s.roomForSoul(ctx); err != nil { // at most MaxRunningSouls playable Souls per account
+		return nil, err
+	}
+	return s.startLifeChecked(ctx, seed, birth, gentle, kin...)
+}
+
+// startLifeChecked starts a Soul once the caller has made room for it.
+func (s *Service) startLifeChecked(ctx context.Context, seed int64, birth engine.Birth, gentle bool, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
 	sl, err := engine.StartSoul(s.c, uint64(seed), birth)
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
@@ -511,7 +519,7 @@ func (s *Service) appendChoices(ctx context.Context, row *store.Life, sl *engine
 func snapshot(sl *engine.Soul) []byte {
 	l := sl.Life()
 	b, _ := json.Marshal(map[string]any{
-		"stage": sl.Stage(), "life_status": l.Status(), "lives": sl.Lives(), "lineage": sl.Lineage(),
+		"stage": sl.Stage(), "life_status": l.Status(), "lives": sl.Lives(), "lineage": sl.Lineage(), "name": l.Identity().Name,
 		"year": l.Year(), "age": l.Age(), "stats": l.Stats(), "skills": l.Skills(), "facts": l.Facts(),
 	})
 	return b

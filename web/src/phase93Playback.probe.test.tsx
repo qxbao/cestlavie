@@ -200,7 +200,7 @@ test("sparse History Notes remain visible after later years are revealed", async
   screen.getByText("Bạn tập đi.");
   expect(screen.queryByText(note)).toBeNull();
   fireEvent.click(screen.getByRole("button", { name: "Tùy chọn khác" }));
-  fireEvent.click(screen.getByRole("checkbox", { name: labels.sidePanels.historyNotes }));
+  fireEvent.click(screen.getByRole("button", { name: labels.sidePanels.historyNotes }));
   expect(screen.getAllByText(note)).toHaveLength(1);
   expect(screen.getAllByText((text) => text.includes(source))).toHaveLength(1);
 });

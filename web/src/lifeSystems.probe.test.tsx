@@ -56,7 +56,7 @@ async function startLife(api: Api) {
       <App api={api} />
     </QueryClientProvider>,
   );
-  fireEvent.click(screen.getByRole("button", { name: "Đầu thai" }));
+  fireEvent.click(screen.getByRole("button", { name: "Bắt đầu" }));
   await act(() => vi.advanceTimersByTimeAsync(0));
   fireEvent.click(screen.getByRole("button", { name: "Bắt đầu Kiếp này" }));
   await act(() => vi.advanceTimersByTimeAsync(0));

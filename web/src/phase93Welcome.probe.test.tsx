@@ -3,6 +3,7 @@
 import { act, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { vi as labels } from "./i18n";
+import { landingText } from "./landing/strings";
 
 test("a first visit opens the intro and 18+ warning as a modal over the landing", async () => {
   localStorage.clear();
@@ -18,10 +19,10 @@ test("a first visit opens the intro and 18+ warning as a modal over the landing"
   });
   try {
     await act(async () => { await import("./main"); });
-    expect(screen.getByRole("button", { name: "Đầu thai" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: landingText.start })).toBeTruthy();
     expect(screen.getByText(/Tôi đã đủ 18 tuổi/)).toBeTruthy();
     expect(screen.getByText(labels.welcome.open)).toBeTruthy();
-    expect(screen.getByRole("heading", { level: 1, name: "C'est la vie" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: landingText.title })).toBeTruthy();
   } finally {
     vi.unstubAllGlobals();
     root.remove();

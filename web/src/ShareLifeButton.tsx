@@ -2,19 +2,20 @@ import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import type { GameApi } from "./api";
 import { vi } from "./i18n";
+import { Notice } from "./ui/Notice";
 
 /** Makes a link to this Life and copies it. Compact so it fits in the play bar as well as on a record page. */
-export function ShareLifeButton({ api, lifeId, lifeNo, displayedYear }: {
-  api: GameApi; lifeId: string; lifeNo: number; displayedYear: number;
+export function ShareLifeButton({ api, lifeId, lifeNo, displayedYear, menu = false }: {
+  api: GameApi; lifeId: string; lifeNo: number; displayedYear: number; menu?: boolean;
 }) {
   const share = useMutation({ mutationFn: (year: number) => api.createLifeShare({ lifeId, lifeNo, displayedYear: year }) });
   const [copy, setCopy] = useState<"copied" | "copyFailed">();
   const url = share.data ? new URL(`/#/kiem/${share.data.shareId}`, window.location.origin).href : undefined;
   const buttonClass = "btn btn-ghost min-h-8 px-3 py-1 text-xs";
   return (
-    <div className="min-w-0 space-y-1 text-xs">
+    <div className={menu ? "min-w-0 space-y-1" : "min-w-0 space-y-1 text-xs"}>
       {!url && (
-        <button type="button" className={buttonClass} disabled={share.isPending} onClick={() => share.mutate(displayedYear)}>
+        <button type="button" className={menu ? "menu-item" : buttonClass} disabled={share.isPending} onClick={() => share.mutate(displayedYear)}>
           {vi.share.create}
         </button>
       )}
@@ -43,7 +44,7 @@ export function ShareLifeButton({ api, lifeId, lifeNo, displayedYear }: {
         </div>
       )}
       {copy && <p role="status" className="text-fg-2">{vi.share[copy]}</p>}
-      {share.isError && <p role="alert" className="text-page-error">{vi.share.createFailed}</p>}
+      {share.isError && <Notice floating onClose={() => share.reset()}>{vi.share.createFailed}</Notice>}
     </div>
   );
 }

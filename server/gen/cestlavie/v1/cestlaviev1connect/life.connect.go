@@ -52,6 +52,10 @@ const (
 	LifeServiceActOnWorkProcedure = "/cestlavie.v1.LifeService/ActOnWork"
 	// LifeServiceListSoulsProcedure is the fully-qualified name of the LifeService's ListSouls RPC.
 	LifeServiceListSoulsProcedure = "/cestlavie.v1.LifeService/ListSouls"
+	// LifeServiceDeleteSoulProcedure is the fully-qualified name of the LifeService's DeleteSoul RPC.
+	LifeServiceDeleteSoulProcedure = "/cestlavie.v1.LifeService/DeleteSoul"
+	// LifeServiceRestartSoulProcedure is the fully-qualified name of the LifeService's RestartSoul RPC.
+	LifeServiceRestartSoulProcedure = "/cestlavie.v1.LifeService/RestartSoul"
 	// LifeServiceGetChronicleProcedure is the fully-qualified name of the LifeService's GetChronicle
 	// RPC.
 	LifeServiceGetChronicleProcedure = "/cestlavie.v1.LifeService/GetChronicle"
@@ -90,6 +94,11 @@ type LifeServiceClient interface {
 	ActOnWork(context.Context, *connect.Request[v1.ActOnWorkRequest]) (*connect.Response[v1.ActOnWorkResponse], error)
 	// ListSouls lists every Soul of the account (running or closed), to continue one or start another.
 	ListSouls(context.Context, *connect.Request[v1.ListSoulsRequest]) (*connect.Response[v1.ListSoulsResponse], error)
+	// DeleteSoul deletes one of the account's Souls for good, with its share links.
+	DeleteSoul(context.Context, *connect.Request[v1.DeleteSoulRequest]) (*connect.Response[v1.DeleteSoulResponse], error)
+	// RestartSoul replaces an outdated Soul (made with older content) by a new one from the same seed, birth year and
+	// place, played on the current content.
+	RestartSoul(context.Context, *connect.Request[v1.RestartSoulRequest]) (*connect.Response[v1.StartLifeResponse], error)
 	// GetChronicle returns the record of the account's closed Souls (Dissolution or Abiding), every Life of each.
 	GetChronicle(context.Context, *connect.Request[v1.GetChronicleRequest]) (*connect.Response[v1.GetChronicleResponse], error)
 	CreateLifeShare(context.Context, *connect.Request[v1.CreateLifeShareRequest]) (*connect.Response[v1.CreateLifeShareResponse], error)
@@ -165,6 +174,18 @@ func NewLifeServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(lifeServiceMethods.ByName("ListSouls")),
 			connect.WithClientOptions(opts...),
 		),
+		deleteSoul: connect.NewClient[v1.DeleteSoulRequest, v1.DeleteSoulResponse](
+			httpClient,
+			baseURL+LifeServiceDeleteSoulProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("DeleteSoul")),
+			connect.WithClientOptions(opts...),
+		),
+		restartSoul: connect.NewClient[v1.RestartSoulRequest, v1.StartLifeResponse](
+			httpClient,
+			baseURL+LifeServiceRestartSoulProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("RestartSoul")),
+			connect.WithClientOptions(opts...),
+		),
 		getChronicle: connect.NewClient[v1.GetChronicleRequest, v1.GetChronicleResponse](
 			httpClient,
 			baseURL+LifeServiceGetChronicleProcedure,
@@ -209,6 +230,8 @@ type lifeServiceClient struct {
 	starMoment       *connect.Client[v1.StarMomentRequest, v1.StarMomentResponse]
 	actOnWork        *connect.Client[v1.ActOnWorkRequest, v1.ActOnWorkResponse]
 	listSouls        *connect.Client[v1.ListSoulsRequest, v1.ListSoulsResponse]
+	deleteSoul       *connect.Client[v1.DeleteSoulRequest, v1.DeleteSoulResponse]
+	restartSoul      *connect.Client[v1.RestartSoulRequest, v1.StartLifeResponse]
 	getChronicle     *connect.Client[v1.GetChronicleRequest, v1.GetChronicleResponse]
 	createLifeShare  *connect.Client[v1.CreateLifeShareRequest, v1.CreateLifeShareResponse]
 	getSharedLife    *connect.Client[v1.GetSharedLifeRequest, v1.GetSharedLifeResponse]
@@ -261,6 +284,16 @@ func (c *lifeServiceClient) ListSouls(ctx context.Context, req *connect.Request[
 	return c.listSouls.CallUnary(ctx, req)
 }
 
+// DeleteSoul calls cestlavie.v1.LifeService.DeleteSoul.
+func (c *lifeServiceClient) DeleteSoul(ctx context.Context, req *connect.Request[v1.DeleteSoulRequest]) (*connect.Response[v1.DeleteSoulResponse], error) {
+	return c.deleteSoul.CallUnary(ctx, req)
+}
+
+// RestartSoul calls cestlavie.v1.LifeService.RestartSoul.
+func (c *lifeServiceClient) RestartSoul(ctx context.Context, req *connect.Request[v1.RestartSoulRequest]) (*connect.Response[v1.StartLifeResponse], error) {
+	return c.restartSoul.CallUnary(ctx, req)
+}
+
 // GetChronicle calls cestlavie.v1.LifeService.GetChronicle.
 func (c *lifeServiceClient) GetChronicle(ctx context.Context, req *connect.Request[v1.GetChronicleRequest]) (*connect.Response[v1.GetChronicleResponse], error) {
 	return c.getChronicle.CallUnary(ctx, req)
@@ -307,6 +340,11 @@ type LifeServiceHandler interface {
 	ActOnWork(context.Context, *connect.Request[v1.ActOnWorkRequest]) (*connect.Response[v1.ActOnWorkResponse], error)
 	// ListSouls lists every Soul of the account (running or closed), to continue one or start another.
 	ListSouls(context.Context, *connect.Request[v1.ListSoulsRequest]) (*connect.Response[v1.ListSoulsResponse], error)
+	// DeleteSoul deletes one of the account's Souls for good, with its share links.
+	DeleteSoul(context.Context, *connect.Request[v1.DeleteSoulRequest]) (*connect.Response[v1.DeleteSoulResponse], error)
+	// RestartSoul replaces an outdated Soul (made with older content) by a new one from the same seed, birth year and
+	// place, played on the current content.
+	RestartSoul(context.Context, *connect.Request[v1.RestartSoulRequest]) (*connect.Response[v1.StartLifeResponse], error)
 	// GetChronicle returns the record of the account's closed Souls (Dissolution or Abiding), every Life of each.
 	GetChronicle(context.Context, *connect.Request[v1.GetChronicleRequest]) (*connect.Response[v1.GetChronicleResponse], error)
 	CreateLifeShare(context.Context, *connect.Request[v1.CreateLifeShareRequest]) (*connect.Response[v1.CreateLifeShareResponse], error)
@@ -378,6 +416,18 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(lifeServiceMethods.ByName("ListSouls")),
 		connect.WithHandlerOptions(opts...),
 	)
+	lifeServiceDeleteSoulHandler := connect.NewUnaryHandler(
+		LifeServiceDeleteSoulProcedure,
+		svc.DeleteSoul,
+		connect.WithSchema(lifeServiceMethods.ByName("DeleteSoul")),
+		connect.WithHandlerOptions(opts...),
+	)
+	lifeServiceRestartSoulHandler := connect.NewUnaryHandler(
+		LifeServiceRestartSoulProcedure,
+		svc.RestartSoul,
+		connect.WithSchema(lifeServiceMethods.ByName("RestartSoul")),
+		connect.WithHandlerOptions(opts...),
+	)
 	lifeServiceGetChronicleHandler := connect.NewUnaryHandler(
 		LifeServiceGetChronicleProcedure,
 		svc.GetChronicle,
@@ -428,6 +478,10 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 			lifeServiceActOnWorkHandler.ServeHTTP(w, r)
 		case LifeServiceListSoulsProcedure:
 			lifeServiceListSoulsHandler.ServeHTTP(w, r)
+		case LifeServiceDeleteSoulProcedure:
+			lifeServiceDeleteSoulHandler.ServeHTTP(w, r)
+		case LifeServiceRestartSoulProcedure:
+			lifeServiceRestartSoulHandler.ServeHTTP(w, r)
 		case LifeServiceGetChronicleProcedure:
 			lifeServiceGetChronicleHandler.ServeHTTP(w, r)
 		case LifeServiceCreateLifeShareProcedure:
@@ -481,6 +535,14 @@ func (UnimplementedLifeServiceHandler) ActOnWork(context.Context, *connect.Reque
 
 func (UnimplementedLifeServiceHandler) ListSouls(context.Context, *connect.Request[v1.ListSoulsRequest]) (*connect.Response[v1.ListSoulsResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.ListSouls is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) DeleteSoul(context.Context, *connect.Request[v1.DeleteSoulRequest]) (*connect.Response[v1.DeleteSoulResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.DeleteSoul is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) RestartSoul(context.Context, *connect.Request[v1.RestartSoulRequest]) (*connect.Response[v1.StartLifeResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.RestartSoul is not implemented"))
 }
 
 func (UnimplementedLifeServiceHandler) GetChronicle(context.Context, *connect.Request[v1.GetChronicleRequest]) (*connect.Response[v1.GetChronicleResponse], error) {

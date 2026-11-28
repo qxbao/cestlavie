@@ -4,7 +4,7 @@ import { stageOf } from "../useLifeRun";
 import { PursuitDialog } from "./PursuitDialog";
 import { play } from "./strings";
 
-/** "Con đường" (docs/ui-design.md §10): the current Pursuit as a chip with its one-line summary and the button that
+/** "Định hướng" (docs/ui-design.md §10): the current Pursuit as a chip with its one-line summary and the button that
  *  opens the picker. Occupation and Skills fold away inside. The same card serves a Life and an Afterlife. */
 export function PathCard({ life, open, age, busy, onChange, children }: {
   life: LifeView; open: string[]; age: number; busy: boolean;

@@ -7,7 +7,7 @@ import { AfterlifeMoneyPanel, BusinessCard, MoneyPanel, nominalFactor } from "..
 import { portraitCostume } from "../portrait";
 import type { ScenePicture } from "../scene/SceneView";
 import { ShareLifeButton } from "../ShareLifeButton";
-import { FactsPanel, LifeMap, SidePanelLayout, SurvivalCurve } from "../SidePanels";
+import { FactsPanel, HistoryNotesSwitch, LifeMap, SidePanelLayout, SurvivalCurve } from "../SidePanels";
 import { SpendDialog } from "../SpendDialog";
 import type { LifeRun } from "../useLifeRun";
 import { RealmStatBars, LegacyPanel, SkillBars, StatBars } from "./bars";
@@ -25,6 +25,7 @@ import { TabBar, type Tab } from "./TabBar";
 import { RunNotice } from "./RunNotice";
 import "./play.css";
 import "./extras.css";
+import { Notice } from "../ui/Notice";
 
 const HOUSEHOLD = new Set(["mother", "father", "sibling", "spouse", "child"]);
 const LIFE_TABS: Tab[] = [
@@ -100,6 +101,16 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
     setWash((n) => n + 1);
   }
 
+  // The big turns of the Life shown on its map: the age of each marriage, child, move or divorce.
+  const lifeMarks = useMemo(() => {
+    const marks: Record<number, string> = {};
+    for (const item of run.feed) {
+      if (item.kind === "year" && item.lifeNo === (life.livesLived ?? 0) && item.year.majorKind && item.year.age >= 0) {
+        if (vi.sidePanels.mapMarks[item.year.majorKind]) marks[item.year.age] = item.year.majorKind;
+      }
+    }
+    return marks;
+  }, [run.feed, life.livesLived]);
   const tabs = inAfterlife ? AFTERLIFE_TABS : LIFE_TABS;
   const active = tabs.some((t) => t.id === tab) ? tab : "feed";
   const pane = (id: string) => (active === id ? "space-y-3" : "hidden space-y-3 lg:block");
@@ -119,7 +130,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
       {vi.money.spend}
     </button>
   ) : undefined;
-  // "Con đường" sits right under the family card; Occupation and Skills fold inside it.
+  // "Định hướng" leads the column, above "Quan hệ"; Occupation and Skills fold inside it.
   const pathCard = (
     <PathCard life={life} open={now?.openPursuits ?? []} age={age} busy={run.pursuitBusy} onChange={run.setPursuit}>
       {work && (
@@ -133,14 +144,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
     <>
       {features && (
         <ShareLifeButton key={`${life.lifeId}/${life.livesLived}`} api={features} lifeId={life.lifeId} lifeNo={life.livesLived}
-          displayedYear={inLife ? year : life.money?.year ?? life.year} />
-      )}
-      {inLife && life.birthLifeExpectancy > 0 && (
-        <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" className="size-4 accent-accent" checked={showHistoryNotes}
-            onChange={(event) => setShowHistoryNotes(event.target.checked)} />
-          {vi.sidePanels.historyNotes}
-        </label>
+          displayedYear={inLife ? year : life.money?.year ?? life.year} menu />
       )}
     </>
   );
@@ -221,32 +225,34 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
               <div className={pane("quests")}><QuestLog life={life} /></div>
               <div className={pane("living")}>
                 <LivingList living={run.living} starving={life.starving} />
-                <FigureList roster={run.roster} year={year} />
                 {pathCard}
+                <FigureList roster={run.roster} year={year} />
               </div>
             </>
           ) : (
             <>
               <div className={`${pane("family")} lg:col-span-2 xl:col-span-1`}>
-                <FigureList roster={run.roster} year={year} />
                 {pathCard}
+                <FigureList roster={run.roster} year={year} />
                 <ImprintList imprints={life.imprints ?? []} />
               </div>
               <div className={`${pane("world")} lg:col-span-2 xl:col-span-1`}>
                 {inLife && life.birthLifeExpectancy > 0 && (
                   <SidePanelLayout key={`${life.lifeId}/${life.livesLived}`}>
-                    <LifeMap birthYear={life.birthYear} lifeExpectancy={life.birthLifeExpectancy}
-                      happiness={now ? life.lifeHappiness.slice(0, age + 1) : snapshot?.lifeHappiness ?? []} />
+                    <LifeMap birthYear={life.birthYear} lifeExpectancy={life.birthLifeExpectancy} age={age}
+                      happiness={now ? life.lifeHappiness.slice(0, age + 1) : snapshot?.lifeHappiness ?? []}
+                      marks={lifeMarks} sex={life.identity?.sex} place={life.territoryName} />
                     {!!life.cohortSurvival?.length && <SurvivalCurve survival={life.cohortSurvival} age={age} />}
                     {residence?.facts && <FactsPanel facts={residence.facts} territoryName={residence.territoryName} />}
+                    <HistoryNotesSwitch on={showHistoryNotes} onChange={setShowHistoryNotes} />
                   </SidePanelLayout>
                 )}
               </div>
             </>
           )}
         </div>
-        {run.error && <p role="alert" className="tone-hardship lg:order-4 lg:col-span-full">{playerError(run.error, vi.lifeActionFailed)}</p>}
-        {run.spendingError && !run.spendingOpen && <p role="alert" className="tone-hardship lg:order-4 lg:col-span-full">{vi.money.spendError}</p>}
+        {run.error && <Notice floating>{playerError(run.error, vi.lifeActionFailed)}</Notice>}
+        {run.spendingError && !run.spendingOpen && <Notice floating>{vi.money.spendError}</Notice>}
       </main>
       <TabBar tabs={tabs} active={active} onSelect={setTab} />
       {online && run.spendingOpen && (

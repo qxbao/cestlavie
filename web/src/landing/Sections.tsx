@@ -1,11 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
-import { useLayoutEffect, useMemo, useRef, type CSSProperties } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Api } from "../api";
 import type { SoulSummary } from "../gen/cestlavie/v1/life_pb";
 import { vi } from "../i18n";
 import { blit } from "../scene/blit";
 import { composePortrait } from "../scene/composePortrait";
 import type { IndexedFrame } from "../scene/raster";
+import { ConfirmDialog } from "../ui/Notice";
 import { landingText } from "./strings";
 
 function PixelPortrait({ frame, alt, className }: { frame: IndexedFrame; alt?: string; className: string }) {
@@ -19,31 +20,50 @@ function PixelPortrait({ frame, alt, className }: { frame: IndexedFrame; alt?: s
 
 const stageText = (stage: string) => landingText.stages[stage] ?? landingText.stages.life;
 
-/** Tiếp tục: one card for each running Soul. */
-export function ContinueCards({ souls, busy, onResume }: {
-  souls: readonly { soul: SoulSummary; no: number }[]; busy: boolean; onResume: (id: string) => void;
+/** Tiếp tục: one card for each running Soul, with its delete (asked twice) and, when outdated, its restart. */
+export function ContinueCards({ souls, busy, max, onResume, onRemove, onRestart }: {
+  souls: readonly { soul: SoulSummary; no: number }[]; busy: boolean; max: number;
+  onResume: (id: string) => void; onRemove: (id: string) => void; onRestart: (id: string) => void;
 }) {
   const wanderer = useMemo(() => composePortrait({ kind: "soul" }), []);
+  const [asking, setAsking] = useState("");
   if (souls.length === 0) return null;
+  const t = landingText.souls;
   return (
     <section aria-labelledby="landing-continue" className="space-y-3">
       <div>
         <h2 id="landing-continue" className="panel-title text-3xl">{landingText.continueTitle}</h2>
-        <p className="text-fg-2">{landingText.continueHint}</p>
+        <p className="text-fg-2">{landingText.continueHint} · {t.count(souls.length, max)}</p>
       </div>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))] gap-4">
-        {souls.map(({ soul, no }, i) => (
+        {souls.map(({ soul }, i) => (
           <li key={soul.lifeId} className="panel landing-rise flex min-w-0 flex-wrap items-center gap-4 p-4" style={{ "--n": i } as CSSProperties}>
-            <PixelPortrait frame={wanderer} className="w-16 shrink-0 rounded-lg bg-lacquer" />
+            <PixelPortrait frame={wanderer} className={`w-16 shrink-0 rounded-lg bg-lacquer${soul.outdated ? " opacity-50" : ""}`} />
             <div className="min-w-[9rem] flex-1">
-              <p id={`soul-${soul.lifeId}`} className="panel-title">{landingText.soulNo(no)}</p>
+              <p id={`soul-${soul.lifeId}`} className="panel-title">
+                {soul.name || landingText.soulOrigin(soul.territoryName, soul.birthYear)}{soul.outdated && <span className="ml-2 text-sm text-son">{t.outdated}</span>}
+              </p>
               <p className="text-sm">{landingText.lifeNo(soul.livesLived + 1)} · {stageText(soul.stage)}</p>
               <p className="truncate text-sm text-fg-2">{landingText.bornAt(soul.birthYear, soul.territoryName)}</p>
             </div>
-            <button type="button" className="btn btn-ghost shrink-0" disabled={busy}
-              aria-describedby={`soul-${soul.lifeId}`} onClick={() => onResume(soul.lifeId)}>
-              {vi.cycle.continue}
-            </button>
+            {soul.outdated && <p className="w-full text-sm text-fg-2">{t.outdatedNote}</p>}
+            {asking === soul.lifeId && (
+              <ConfirmDialog title={t.removeTitle(soul.name || landingText.soulOrigin(soul.territoryName, soul.birthYear))} confirm={t.remove} busy={busy}
+                onCancel={() => setAsking("")} onConfirm={() => { setAsking(""); onRemove(soul.lifeId); }}>
+                {t.removeBody}
+              </ConfirmDialog>
+            )}
+            <div className="flex shrink-0 flex-wrap gap-2">
+                {soul.outdated ? (
+                  <button type="button" className="btn btn-ghost" disabled={busy} title={t.restartNote}
+                    aria-describedby={`soul-${soul.lifeId}`} onClick={() => onRestart(soul.lifeId)}>{t.restart}</button>
+                ) : (
+                  <button type="button" className="btn btn-ghost" disabled={busy}
+                    aria-describedby={`soul-${soul.lifeId}`} onClick={() => onResume(soul.lifeId)}>{vi.cycle.continue}</button>
+                )}
+                <button type="button" className="btn btn-ghost" disabled={busy}
+                  aria-describedby={`soul-${soul.lifeId}`} onClick={() => setAsking(soul.lifeId)}>{t.remove}</button>
+            </div>
           </li>
         ))}
       </ul>

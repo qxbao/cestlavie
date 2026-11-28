@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type CSSProperties } from "react";
 import { playerError, type Api, type GameApi } from "../api";
 import { vi } from "../i18n";
@@ -10,6 +10,7 @@ import { ContinueCards, LifeShelf, LoopPanels } from "./Sections";
 import { resolveStartOptions, saveLifeMinutes, type Era, type LifeMinutes, type StartOptions } from "./startOptions";
 import { landingText } from "./strings";
 import "./landing.css";
+import { Notice } from "../ui/Notice";
 
 export function StartSoulForm({ title, busy, onStart }: {
   title: string; busy: boolean; onStart: (name: string) => void;
@@ -56,6 +57,17 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
   const all = souls.data?.souls ?? [];
   // A Soul keeps the number it has in creation order, the same one the Chronicle shows.
   const running = all.flatMap((soul, i) => soul.status === "running" ? [{ soul, no: i + 1 }] : []);
+  const max = souls.data?.maxRunning || 8;
+  const full = running.length >= max; // the server refuses a ninth running Soul too
+  const client = useQueryClient();
+  const refresh = () => void client.invalidateQueries({ queryKey: ["souls"] });
+  const remove = useMutation({ mutationFn: (lifeId: string) => api.deleteSoul({ lifeId }), onSettled: refresh });
+  const restart = useMutation({
+    mutationFn: (lifeId: string) => api.restartSoul({ lifeId }),
+    onSuccess: (res) => { refresh(); if (res.life) onResume(res.life.lifeId); },
+    onError: refresh,
+  });
+  const soulBusy = busy || remove.isPending || restart.isPending;
 
   const openOptions = () => {
     setOptionsOpen(true);
@@ -71,31 +83,32 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
       <div className="floating-menu"><ShellMenu api={features} /></div>
       <form onSubmit={(event) => {
         event.preventDefault();
-        if (!busy) onStart(name.trim(), resolveStartOptions(era, country));
+        if (!busy && !full) onStart(name.trim(), resolveStartOptions(era, country));
       }}>
         <Hero>
           <h1 tabIndex={-1} aria-label={landingText.title} className="hero-title">{heroTitle}</h1>
           <div className="hero-rule" aria-hidden="true" />
           <p className="hero-premise">{landingText.premise}</p>
           <div className="hero-actions">
-            <button type="submit" className="btn btn-primary hero-start" disabled={busy}>{busy ? landingText.starting : landingText.start}</button>
+            <button type="submit" className="btn btn-primary hero-start" disabled={busy || full}
+              aria-describedby={full ? "landing-full" : undefined}>{busy ? landingText.starting : landingText.start}</button>
             <button type="button" className="btn btn-ghost" aria-expanded={optionsOpen} aria-controls="landing-options" onClick={openOptions}>
               {landingText.options.title}
             </button>
             <WelcomeNote />
+            {full && <p id="landing-full" className="hero-note w-full text-sm text-eggshell">{landingText.souls.full(max)}</p>}
           </div>
         </Hero>
-        {error && (
-          <p role="alert" className="mx-auto mt-4 max-w-[96rem] px-4 text-son sm:px-8">{playerError(error, vi.lifeActionFailed)}</p>
-        )}
+        {error && <Notice floating>{playerError(error, vi.lifeActionFailed)}</Notice>}
         <div className="mx-auto max-w-[96rem] space-y-12 px-4 py-10 sm:px-8">
-          <ContinueCards souls={running} busy={busy} onResume={onResume} />
-          {souls.isError && (
-            <p className="flex flex-wrap items-center gap-3 text-fg-2">
-              {landingText.soulsError}
-              <button type="button" className="btn btn-ghost" onClick={() => void souls.refetch()}>{landingText.retry}</button>
-            </p>
+          <ContinueCards souls={running} busy={soulBusy} max={max} onResume={onResume}
+            onRemove={(id) => remove.mutate(id)} onRestart={(id) => restart.mutate(id)} />
+          {(remove.error ?? restart.error) && (
+            <Notice floating onClose={() => { remove.reset(); restart.reset(); }}>
+              {playerError((remove.error ?? restart.error)!, landingText.souls.actionFailed)}
+            </Notice>
           )}
+          {souls.isError && <Notice onRetry={() => void souls.refetch()}>{landingText.soulsError}</Notice>}
           <Options open={optionsOpen} onToggle={setOptionsOpen} name={name} onName={setName} era={era} onEra={setEra}
             country={country} onCountry={setCountry} minutes={lifeMinutes} onMinutes={chooseLength} />
         </div>

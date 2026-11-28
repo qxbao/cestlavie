@@ -113,6 +113,18 @@ func (q *Queries) ConsumeOAuthAttempt(ctx context.Context, arg ConsumeOAuthAttem
 	return i, err
 }
 
+const countRunningSouls = `-- name: CountRunningSouls :one
+SELECT count(*) FROM lives WHERE soul_id = $1 AND status = 'running'
+`
+
+// The Souls of an account that can still be played (the limit counts these; closed Souls live in the Chronicle).
+func (q *Queries) CountRunningSouls(ctx context.Context, soulID uuid.UUID) (int64, error) {
+	row := q.db.QueryRow(ctx, countRunningSouls, soulID)
+	var count int64
+	err := row.Scan(&count)
+	return count, err
+}
+
 const createAccountSession = `-- name: CreateAccountSession :exec
 INSERT INTO account_sessions (token_hash, account_id, csrf, expires_at)
 VALUES ($1, $2, $3, now() + interval '30 days')
@@ -282,6 +294,33 @@ DELETE FROM oauth_attempts WHERE expires_at <= now()
 
 func (q *Queries) DeleteExpiredOAuthAttempts(ctx context.Context) error {
 	_, err := q.db.Exec(ctx, deleteExpiredOAuthAttempts)
+	return err
+}
+
+const deleteLife = `-- name: DeleteLife :execrows
+DELETE FROM lives WHERE id = $1 AND soul_id = $2
+`
+
+type DeleteLifeParams struct {
+	ID     uuid.UUID
+	SoulID uuid.UUID
+}
+
+func (q *Queries) DeleteLife(ctx context.Context, arg DeleteLifeParams) (int64, error) {
+	result, err := q.db.Exec(ctx, deleteLife, arg.ID, arg.SoulID)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
+const deleteLifeShares = `-- name: DeleteLifeShares :exec
+DELETE FROM life_shares WHERE life_id = $1
+`
+
+// Deleting a Soul removes its share links first, then the Soul.
+func (q *Queries) DeleteLifeShares(ctx context.Context, lifeID uuid.UUID) error {
+	_, err := q.db.Exec(ctx, deleteLifeShares, lifeID)
 	return err
 }
 

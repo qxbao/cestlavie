@@ -9,7 +9,7 @@ import { play } from "./strings";
 export function ConversionLine({ text, conversion }: { text: string; conversion: CurrencyConversion }) {
   const bands = conversion.savingsDepositQuote?.bands ?? [];
   return (
-    <span className="my-1 block tone-money border-l-2 pl-2">
+    <span className="my-1 block tone-money">
       <strong className="mr-2">{vi.money.conversion}</strong>
       <span>{text || vi.money.conversionRate(moneyNumber(conversion.rate))}</span>
       {bands.length > 0 && (
@@ -76,7 +76,7 @@ function EntryText({ entry, milestone }: { entry: Entry; milestone: boolean }) {
 
 function HistoryNoteLine({ note }: { note: HistoryNote }) {
   return (
-    <span className="mt-1 block tone-note border-l-2 pl-2 text-sm">
+    <span className="mt-1 block tone-note text-sm italic">
       {note.text} <cite className="wrap-anywhere text-xs not-italic text-fg-2">({play.feed.source}: {note.source})</cite>
     </span>
   );

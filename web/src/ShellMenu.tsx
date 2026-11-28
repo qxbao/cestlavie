@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { AccountControls } from "./AccountControls";
 import type { GameApi } from "./api";
-import { GentleToggle, HelpMenuItem } from "./safety";
+import { GentleToggle } from "./safety";
 import { ThemeToggle } from "./ThemeToggle";
 
-/** The "⋯" menu every screen carries (docs/ui-design.md §1b): account, theme, and the screen's own extras
- *  (the play HUD adds Share and the history-notes switch). */
+/** The "⋯" menu every screen carries (docs/ui-design.md §1b): the screen's own extras (the play HUD adds Share),
+ *  theme, "Bớt cảnh nặng" and the account, each one row of the same kind. */
 export function ShellMenu({ api, label = "Tùy chọn khác", children }: { api?: GameApi; label?: string; children?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -32,7 +32,6 @@ export function ShellMenu({ api, label = "Tùy chọn khác", children }: { api?
         {children}
         <ThemeToggle />
         <GentleToggle />
-        <HelpMenuItem api={api} />
         {api && <AccountControls api={api} />}
       </div>
     </div>

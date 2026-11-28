@@ -448,9 +448,54 @@ func workCheckpoint(t *testing.T, ctx context.Context, client cestlaviev1connect
 				t.Fatal(err)
 			}
 		}
+		dropSoul(t, ctx, client, id)
 	}
 	t.Fatal("no Life reached its first job offers")
 	return nil
+}
+
+// dropSoul deletes a Soul a test is done with, so a long search stays under the account's limit of running Souls.
+func dropSoul(t *testing.T, ctx context.Context, client cestlaviev1connect.LifeServiceClient, id string) {
+	t.Helper()
+	if _, err := client.DeleteSoul(ctx, connect.NewRequest(&pb.DeleteSoulRequest{LifeId: id})); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// An account holds at most MaxRunningSouls running Souls: the next start is refused until one is deleted, and a
+// deleted Soul is gone from the list and can no longer be opened.
+func TestSoulLimitAndDelete(t *testing.T) {
+	ctx := context.Background()
+	client, setToken, stop := startServer(t)
+	defer stop()
+	guest, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	setToken(guest.Msg.Token)
+	var ids []string
+	for range rpc.MaxRunningSouls {
+		res, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1950, Territory: "uk"}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		ids = append(ids, res.Msg.Life.LifeId)
+	}
+	if _, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{})); connect.CodeOf(err) != connect.CodeResourceExhausted {
+		t.Fatalf("a start past the limit must be refused with resource_exhausted, got %v", err)
+	}
+	list, err := client.ListSouls(ctx, connect.NewRequest(&pb.ListSoulsRequest{}))
+	if err != nil || list.Msg.MaxRunning != rpc.MaxRunningSouls || len(list.Msg.Souls) != rpc.MaxRunningSouls ||
+		list.Msg.Souls[0].Name == "" {
+		t.Fatalf("ListSouls = %v (max %d, want %d named Souls), %v", len(list.Msg.GetSouls()), list.Msg.GetMaxRunning(), rpc.MaxRunningSouls, err)
+	}
+	dropSoul(t, ctx, client, ids[0])
+	if _, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: ids[0]})); connect.CodeOf(err) != connect.CodeNotFound {
+		t.Fatalf("a deleted Soul must be gone, got %v", err)
+	}
+	if _, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{})); err != nil {
+		t.Fatalf("a start after a delete must succeed: %v", err)
+	}
 }
 
 func lastDecision(a *pb.AdvanceResponse) *pb.Decision {
@@ -763,6 +808,7 @@ func TestCountryBirthAndReopenedLedger(t *testing.T) {
 		if !strings.HasPrefix(res.Msg.Life.Territory, "vietnam_") {
 			t.Fatalf("country vietnam gave %v", res.Msg.Life.Territory)
 		}
+		dropSoul(t, ctx, client, res.Msg.Life.LifeId)
 	}
 	if _, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{Country: "atlantis"})); connect.CodeOf(err) != connect.CodeInvalidArgument {
 		t.Fatalf("unknown country must be rejected, got: %v", err)
@@ -781,6 +827,7 @@ func TestCountryBirthAndReopenedLedger(t *testing.T) {
 		}
 		dec := lastDecision(adv.Msg)
 		if dec == nil {
+			dropSoul(t, ctx, client, id)
 			continue
 		}
 		first := adv.Msg.Years

@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, type ReactNode } from "react";
 import { playerError, type Api, type GameApi } from "./api";
 import "./death/death.css";
@@ -6,6 +6,8 @@ import { strings } from "./death/strings";
 import type { ChronicleLife, ChronicleSoul, KeptMoment, Legacy } from "./gen/cestlavie/v1/life_pb";
 import { LifeIdentity } from "./Identity";
 import { label, vi } from "./i18n";
+import { landingText } from "./landing/strings";
+import { ConfirmDialog, Notice } from "./ui/Notice";
 import { ShareLifeButton } from "./ShareLifeButton";
 import { ShellMenu } from "./ShellMenu";
 
@@ -91,25 +93,34 @@ function SoulBook({ no, soul, open, onOpen }: { no: number; soul: ChronicleSoul;
       <button
         type="button"
         aria-pressed={open}
-        aria-label={strings.shelf.open(no)}
-        title={`${vi.cycle.soul} ${no} · ${label(vi.cycle.status, soul.status)}`}
+        aria-label={strings.shelf.open(soulName(soul, no))}
+        title={`${soulName(soul, no)} · ${label(vi.cycle.status, soul.status)}`}
         onClick={onOpen}
         className={`soul-book flex w-11 items-center justify-between gap-2 rounded-t-lg px-1 py-3 font-display text-lg ${abided
           ? "bg-gold text-lacquer" : "bg-cham text-eggshell"}`}
         style={{ height: `${height}rem` }}
       >
-        <span aria-hidden="true">{strings.shelf.soulNo(no)}</span>
+        <span aria-hidden="true" className="soul-book-name">{soulName(soul, no)}</span>
         <span aria-hidden="true" className="font-pixel text-base opacity-80">{soul.lives.length}</span>
       </button>
     </li>
   );
 }
 
-function SoulPages({ soul, no, features }: { soul: ChronicleSoul; no: number; features?: GameApi }) {
+/** What a closed Soul is called: the character of its last Life, or its number when no name was kept. */
+function soulName(soul: ChronicleSoul, no: number): string {
+  return soul.lives.at(-1)?.identity?.name || strings.shelf.soulNo(no);
+}
+
+function SoulPages({ soul, no, features, onRemove, removing }: {
+  soul: ChronicleSoul; no: number; features?: GameApi; onRemove: () => void; removing: boolean;
+}) {
+  const [asking, setAsking] = useState(false);
+  const t = landingText.souls;
   return (
-    <section aria-label={strings.shelf.soulNo(no)} className="space-y-3">
+    <section aria-label={soulName(soul, no)} className="space-y-3">
       <h2 className="font-display text-2xl text-gold">
-        {vi.cycle.soul} {no} · {label(vi.cycle.status, soul.status)}
+        {soulName(soul, no)} · {label(vi.cycle.status, soul.status)}
         <span className="ml-3 font-sans text-sm font-normal text-fg-2">
           {vi.chronicle.kalpa} {soul.kalpa} · {strings.shelf.lives(soul.lives.length)}
         </span>
@@ -119,6 +130,13 @@ function SoulPages({ soul, no, features }: { soul: ChronicleSoul; no: number; fe
           </span>
         )}
       </h2>
+      <button type="button" className="btn btn-ghost" disabled={removing} onClick={() => setAsking(true)}>{t.remove}</button>
+      {asking && (
+        <ConfirmDialog title={t.removeTitle(soulName(soul, no))} confirm={t.remove} busy={removing}
+          onCancel={() => setAsking(false)} onConfirm={() => { setAsking(false); onRemove(); }}>
+          {t.removeBody}
+        </ConfirmDialog>
+      )}
       <ol className="grid gap-4 lg:grid-cols-2" aria-label={`${vi.chronicle.title} ${no}`}>
         {soul.lives.map((l) => (
           <ChronicleLifeCard key={l.no} life={l} kept={soul.keptMoments.filter((m) => m.lifeNo === l.no)} action={features && (
@@ -140,6 +158,15 @@ export function Chronicle({ api, onBack, features }: { api: Api; onBack: () => v
   const list = data?.souls ?? [];
   const open = list.find((s) => s.lifeId === picked) ?? list[0];
   const noOf = (s: ChronicleSoul) => numbers.get(s.lifeId) ?? list.indexOf(s) + 1;
+  const client = useQueryClient();
+  const remove = useMutation({
+    mutationFn: (lifeId: string) => api.deleteSoul({ lifeId }),
+    onSettled: () => {
+      setPicked(undefined);
+      void client.invalidateQueries({ queryKey: ["chronicle"] });
+      void client.invalidateQueries({ queryKey: ["souls"] });
+    },
+  });
   return (
     <main className="lacquer-ground flex min-h-0 flex-1 flex-col overflow-y-auto" aria-label={vi.chronicle.title}>
       <div className="mx-auto w-full max-w-5xl space-y-6 p-4 md:p-8">
@@ -153,7 +180,7 @@ export function Chronicle({ api, onBack, features }: { api: Api; onBack: () => v
           </div>
         </div>
         {isPending && <p className="text-fg-2">…</p>}
-        {error && <p role="alert" className="text-page-error">{playerError(error, vi.chronicle.loadFailed)}</p>}
+        {error && <Notice>{playerError(error, vi.chronicle.loadFailed)}</Notice>}
         {data && list.length === 0 && <p className="font-display text-xl italic text-fg-2">{vi.chronicle.empty}</p>}
         {list.length > 0 && (
           <>
@@ -165,7 +192,9 @@ export function Chronicle({ api, onBack, features }: { api: Api; onBack: () => v
               </ul>
               <div className="shelf-plank" aria-hidden="true" />
             </section>
-            {open && <SoulPages key={open.lifeId} soul={open} no={noOf(open)} features={features} />}
+            {remove.error && <Notice floating onClose={() => remove.reset()}>{playerError(remove.error, landingText.souls.actionFailed)}</Notice>}
+            {open && <SoulPages key={open.lifeId} soul={open} no={noOf(open)} features={features}
+              onRemove={() => remove.mutate(open.lifeId)} removing={remove.isPending} />}
           </>
         )}
       </div>
