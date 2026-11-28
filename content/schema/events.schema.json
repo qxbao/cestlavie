@@ -75,7 +75,7 @@
           "description": "Conversion: the Life now holds this Faith"
         },
         "employment": { "enum": ["demote", "dismiss"] },
-        "move_to": { "type": "string", "minLength": 1, "description": "Destination Territory of a successful move." },
+        "move_to": { "type": "string", "minLength": 1, "description": "Destination Territory of a successful move, or \"origin\" for the Territory of birth (a return or a deportation)." },
         "facts": { "$ref": "#/definitions/factHook" },
         "plan": { "$ref": "#/definitions/planHook" },
         "pursuit": {
@@ -205,6 +205,7 @@
           "type": "string",
           "description": "expr-lang expression; variables: age, year, health, happiness, relations, knowledge, wealth, power, renown, heat, underworld, skills.<id>, alive.<role>, standing, territory, polity, pursuit, secondary, gdp, gini"
         },
+        "still": { "type": "string", "description": "expr-lang condition checked when a queued (then) or scheduled (plan) card comes due; the card is dropped if it no longer holds" },
         "weight": {
           "type": "number",
           "exclusiveMinimum": 0
@@ -238,6 +239,7 @@
               "label": {
                 "type": "string"
               },
+                "when": { "type": "string", "description": "expr-lang condition: the choice is offered only while it holds; keep at least one choice without it" },
               "outcomes": {
                 "type": "array",
                 "minItems": 1,

@@ -164,6 +164,7 @@ type Life struct {
 	identity        Identity
 	terr            *content.Territory
 	residenceKind   string
+	kindChosen      bool // the player moved between town and country: job offers then lean to the new setting
 	departures      []residenceDeparture
 	faith           string  // the Faith the Life holds now (the birth Faith until a Conversion)
 	branch          string  // the denomination within it (the birth one until a Conversion)
@@ -411,7 +412,7 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 	}
 	var ch *content.Choice
 	for i := range l.pending.Choices {
-		if l.pending.Choices[i].ID == choiceID {
+		if l.pending.Choices[i].ID == choiceID && l.pending.Choices[i].Available(l.env()) {
 			ch = &l.pending.Choices[i]
 		}
 	}
@@ -637,6 +638,7 @@ func (l *Life) envAt(year int) content.Env {
 		Wealth: wealth, Power: l.stats.Power, Renown: l.stats.Renown,
 		Heat: l.stats.Heat, Underworld: l.stats.Underworld, Devotion: l.stats.Devotion, Faith: l.faith, Branch: l.branch,
 		Skills: l.skills, Alive: alive, Facts: l.factEnv(),
+		Origin: l.origin.Territory, Residence: l.residenceKind, YearsHere: l.yearsHere(year),
 		Standing: l.origin.Standing, Territory: l.terr.ID, Polity: l.terr.PolityAt(year).ID,
 		Sex:     l.origin.Sex,
 		Pursuit: l.main, Secondary: l.second, Memory: l.memory, Familiar: l.familiarIf(),
@@ -655,7 +657,7 @@ func (l *Life) pickEvent() *content.Event {
 	if len(l.queue) > 0 {
 		id := l.queue[0]
 		l.queue = l.queue[1:]
-		if e := l.c.Event(id); e != nil && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) {
+		if e := l.c.Event(id); e != nil && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) {
 			return e
 		}
 	}
@@ -818,8 +820,12 @@ func riskIn(env content.Env, outs []content.Outcome) string {
 
 func (l *Life) decisionOf(e *content.Event, picture *Picture) *Decision {
 	d := &Decision{EventID: e.ID, Title: e.Title, Text: e.Text, Picture: picture}
-	for _, c := range e.Choices {
-		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: l.riskOf(c.Outcomes), Effects: outcomeHints(l.env(), c.Outcomes)})
+	env := l.env()
+	for i := range e.Choices {
+		c := &e.Choices[i]
+		if c.Available(env) {
+			d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes), Effects: outcomeHints(env, c.Outcomes)})
+		}
 	}
 	return d
 }

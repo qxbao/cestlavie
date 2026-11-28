@@ -64,13 +64,57 @@ func residenceKind(seed uint64, year int, urbanShare float64) string {
 }
 
 func (l *Life) moveTo(id string, year int, entry *Entry) {
+	if id == content.MoveToOrigin {
+		id = l.origin.Territory
+	}
 	if id == "" || id == l.terr.ID {
 		return
 	}
 	l.departures = append(l.departures, residenceDeparture{territory: l.terr.ID, year: year})
 	l.terr = l.c.World.Territory(id)
 	l.residenceKind = residenceKind(l.seed, year, l.terr.At(year).UrbanShare)
+	l.kindChosen = false
 	l.setMoneyMarket(year)
 	l.updateIncomeRank()
 	l.transferEmployment(year, entry)
+}
+
+// yearsHere counts the years since the Life arrived in its current Territory (its age if it never moved).
+func (l *Life) yearsHere(year int) int {
+	since := l.birthYear
+	if n := len(l.departures); n > 0 {
+		since = l.departures[n-1].year
+	}
+	return max(0, year-since)
+}
+
+// sectorLean scales the weight of each sector in the job offers of a Life that moved to town or country: the
+// Territory's employment shares describe the whole Territory, so a Life in town meets fewer farm jobs and a
+// Life in the country fewer office and factory jobs.
+func sectorLean(kind string, chosen bool) [3]float64 {
+	if !chosen {
+		return [3]float64{1, 1, 1}
+	}
+	if kind == "urban" {
+		return [3]float64{0.35, 1.1, 1.1}
+	}
+	return [3]float64{1.25, 0.8, 0.8}
+}
+
+// moveWithin changes between town and country in the Life's own Territory. A job that does not exist in the new
+// surroundings (farm work in town, a salaried job in the village) is lost, and new offers follow the new setting.
+func (l *Life) moveWithin(kind string, entry *Entry) {
+	if kind == "" || kind == l.residenceKind {
+		return
+	}
+	l.residenceKind, l.kindChosen = kind, true
+	if job := l.work.job; job != nil && (kind == "urban") == (job.Sector == "agriculture") {
+		l.work = employment{offers: l.work.offers}
+		if kind == "urban" {
+			entry.Text += " Ở thành phố bạn không còn đất để làm công việc cũ."
+		} else {
+			entry.Text += " Ở quê không có chỗ cho công việc cũ của bạn."
+		}
+	}
+	l.updateIncomeRank()
 }

@@ -1,0 +1,843 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Emigration arc, part two: the first year in each destination, the gates years after arrival (work permit,
+# residence, naturalisation), irregular crossings, and the long life of a migrant (homesickness, remittances,
+# discrimination, language, a visit home, return). Cards that carry `when: "false"` are reached only through
+# then/plan; the random ones read the facts `migrated`, `status_abroad` and `kin_abroad`. Draft: only a human approves.
+
+# --- First year abroad -------------------------------------------------------------------------------------------
+- id: abroad_first_year_uk
+  status: draft
+  title: "Những tháng đầu ở Anh"
+  text: "Nước Anh không đón bạn bằng vòng tay mở rộng. Việc đầu tiên là tìm một chỗ ở và một việc làm, trong một thành phố mà không ai biết bạn là ai."
+  when: "false"
+  still: 'facts.migrated == "uk"'
+  scene: [western_street, day]
+  weight: 1
+  choices:
+    - id: factory
+      label: "Nhận việc ở xưởng mà người đồng hương mách"
+      outcomes:
+        - weight: 3
+          text: "Bạn vào làm ca đêm ở một xưởng dệt. Lương thấp nhưng đều, và quanh bạn có nhiều người cùng quê."
+          effects: { money: 0.05, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Chủ xưởng trả thấp hơn lời hứa ban đầu, và không ai ở đây bênh bạn."
+          effects: { money: -0.02, happiness: -2 }
+          odds:
+            - { when: 'facts.status_abroad == "irregular"', mult: 3, why: "bạn không có giấy tờ nên khó đòi quyền lợi" }
+            - { when: 'skills.persuasion >= 25', mult: 0.5, why: "bạn dám mặc cả với chủ xưởng" }
+    - id: housing
+      label: "Tìm chỗ ở trước rồi mới tính việc"
+      outcomes:
+        - weight: 2
+          text: "Sau nhiều lần bị từ chối ở các cửa nhà cho thuê, bạn thuê được một phòng chung với mấy người đồng hương."
+          effects: { relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Chủ nhà đòi tiền thuê cao gấp đôi vì biết bạn không có nhiều lựa chọn."
+          effects: { money: -0.04, happiness: -2 }
+
+- id: abroad_first_year_usa
+  status: draft
+  title: "Năm đầu ở Mỹ"
+  text: "Mọi thứ ở Mỹ đều rộng hơn bạn nghĩ: đường, cửa hàng, cả khoảng cách giữa người với người. Bạn phải vừa kiếm sống vừa học cách sống ở đây."
+  when: "false"
+  still: 'facts.migrated == "usa"'
+  scene: [western_street, day]
+  weight: 1
+  choices:
+    - id: first_job
+      label: "Nhận ngay việc đầu tiên tìm được"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận việc ở một cửa hàng, làm những ca người khác không muốn. Cuối tuần có tiền gửi về quê, dù chưa nhiều."
+          effects: { money: 0.05, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Công việc không đúng như lời hứa, và bạn phải làm thêm giờ mà không được trả thêm."
+          effects: { money: -0.02, happiness: -2 }
+          odds:
+            - { when: 'facts.status_abroad == "irregular"', mult: 3, why: "bạn không có giấy tờ nên khó đòi quyền lợi" }
+    - id: study_first
+      label: "Dành năm đầu học tiếng và học nghề"
+      outcomes:
+        - weight: 2
+          text: "Bạn đăng ký lớp buổi tối, ban ngày làm việc lặt vặt. Mệt, nhưng đến cuối năm bạn nghe hiểu được người xung quanh."
+          effects: { money: -0.02 }
+          skills: { scholarship: 3 }
+        - weight: 1
+          text: "Lớp học đông người cùng cảnh. Bạn quen thêm vài người bạn, và tiếng của bạn khá lên rõ rệt."
+          effects: { relations: 2 }
+          skills: { scholarship: 2 }
+
+- id: abroad_first_year_russia
+  status: draft
+  title: "Mùa đông đầu tiên ở Nga"
+  text: "Mùa đông đến sớm hơn bạn tưởng, và lạnh hơn mọi điều người ta kể. Việc đầu tiên là sắm đồ ấm và học đủ tiếng để mua một chiếc bánh mì."
+  when: "false"
+  still: 'facts.migrated == "russia"'
+  scene: [city, night]
+  weight: 1
+  choices:
+    - id: dorm
+      label: "Ở khu tập thể gần nơi làm việc hoặc học"
+      outcomes:
+        - weight: 3
+          text: "Khu tập thể đông người cùng cảnh. Bếp chung nấu đủ món, và bạn học được mấy câu tiếng Nga đầu tiên từ người trực tầng."
+          effects: { relations: 1, health: -1 }
+          skills: { scholarship: 2 }
+        - weight: 1
+          bad: true
+          text: "Ống sưởi hỏng giữa tháng rét nhất, và cả tầng phải ngủ chung một phòng cho đỡ lạnh."
+          effects: { health: -3, happiness: -2 }
+    - id: market_room
+      label: "Thuê chỗ gần chợ cùng người đồng hương"
+      outcomes:
+        - weight: 2
+          text: "Bạn chia một căn phòng chật với mấy người cùng quê. Tiền thuê rẻ, và sáng sáng có người rủ bạn ra chợ sớm."
+          effects: { money: 0.02, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Cảnh sát kiểm tra giấy tờ ngay giữa chợ. Bạn thoát được, nhưng phải mất một khoản mới yên chuyện."
+          effects: { money: -0.04, heat: 3 }
+          odds:
+            - { when: 'facts.status_abroad == "irregular"', mult: 3, why: "giấy tờ của bạn không còn hợp lệ" }
+
+- id: abroad_first_year_china
+  status: draft
+  title: "Những tháng đầu ở Trung Quốc"
+  text: "Thành phố mới ồn ào và đổi từng tháng. Chữ trên mọi tấm biển đều là chữ Hán, và bạn mới chỉ nhận ra vài chữ."
+  when: "false"
+  still: 'facts.migrated == "china"'
+  scene: [city, day]
+  weight: 1
+  choices:
+    - id: learn
+      label: "Học tiếng Hán thật chăm"
+      outcomes:
+        - weight: 2
+          text: "Mỗi sáng bạn học thuộc thêm chục chữ, mỗi chiều ra chợ thử dùng. Chủ quán đã bắt đầu sửa lại cách phát âm cho bạn."
+          skills: { scholarship: 3 }
+        - weight: 1
+          text: "Bạn gặp một người bạn học bản xứ, nói chuyện nhiều đến mức quên cả mệt."
+          effects: { relations: 2 }
+          skills: { scholarship: 2 }
+    - id: contacts
+      label: "Nhờ người quen dẫn việc trước"
+      outcomes:
+        - weight: 2
+          text: "Người quen giới thiệu bạn với một xưởng đang cần người biết ngoại ngữ. Công việc đều, nhưng bạn vẫn lệ thuộc người dẫn."
+          effects: { money: 0.04 }
+        - weight: 1
+          bad: true
+          text: "Chỗ làm được hứa hóa ra chỉ là lời nói. Bạn mất mấy tháng đầu để tìm việc khác."
+          effects: { money: -0.03, happiness: -2 }
+
+# --- Route-specific follow-ups ---------------------------------------------------------------------------------
+- id: abroad_ussr_contract_end
+  status: draft
+  sensitive: true
+  title: "Hết hợp đồng"
+  text: "Hợp đồng lao động sắp hết hạn. Xung quanh, đất nước này đang đổi thay rất nhanh, và đơn vị chủ quản bắt đầu hỏi từng người định thế nào."
+  when: "false"
+  still: 'facts.migrated == "russia"'
+  scene: [city, ledger]
+  weight: 1
+  choices:
+    - id: go_home
+      label: "Về nước theo hợp đồng"
+      outcomes:
+        - weight: 1
+          text: "Bạn xếp hành lý: một chiếc xe đạp, một cái máy khâu, mấy cuộn vải. Số hàng mang về quê là thành quả của những năm làm việc xa nhà."
+          effects: { money: 0.25, happiness: 2, relations: 2 }
+          move_to: origin
+          facts: { set: [returned], clear: [migrated, status_abroad] }
+    - id: stay
+      label: "Ở lại làm ăn ngoài hợp đồng"
+      outcomes:
+        - weight: 3
+          text: "Bạn rời đơn vị cũ, ở lại làm cho một người quen bán hàng ở chợ. Giấy tờ lao động đã hết hạn, và bạn sống bằng thứ giấy tạm."
+          effects: { money: 0.05, heat: 4 }
+          facts: { set_values: { status_abroad: irregular }, set: [overstayed] }
+          odds:
+            - { when: 'relations >= 45', mult: 1.5, why: "có người quen đỡ đầu cho bạn ở lại" }
+        - weight: 1
+          bad: true
+          text: "Cảnh sát kiểm tra giấy tờ, rồi đưa bạn ra sân bay để về nước. Phần dành dụm của bạn mất đi một nửa."
+          effects: { money: -0.1, happiness: -5, heat: 5 }
+          move_to: origin
+          facts: { set: [deported, overstayed], clear: [migrated, status_abroad] }
+          odds:
+            - { when: 'relations < 30', mult: 2, why: "không có ai đỡ lời cho bạn" }
+
+- id: abroad_trader_customs
+  status: draft
+  title: "Hàng bị giữ ở hải quan"
+  text: "Mấy kiện hàng bạn nhập về nằm trong kho hải quan. Người ta nói muốn lấy ra thì phải có giấy tờ đầy đủ, mà đầy đủ là thế nào thì chẳng ai nói rõ."
+  when: "false"
+  still: 'facts.migrated == "russia"'
+  scene: [market, ledger]
+  weight: 1
+  choices:
+    - id: paperwork
+      label: "Chạy giấy tờ cho đúng thủ tục"
+      outcomes:
+        - weight: 3
+          text: "Mất mấy tuần và nhiều lần xếp hàng, nhưng lô hàng cũng được thông quan."
+          effects: { money: -0.03 }
+          plan: { event: abroad_residence, in_years: 3 }
+          odds:
+            - { when: 'skills.commerce >= 25', mult: 1.5, why: "bạn rành thủ tục buôn bán" }
+        - weight: 2
+          bad: true
+          text: "Một phần lô hàng bị tịch thu vì giấy tờ không khớp. Bạn nhận phần còn lại và học một bài đắt giá."
+          effects: { money: -0.12, happiness: -2 }
+          plan: { event: abroad_residence, in_years: 3 }
+    - id: bribe
+      label: "Đưa tiền cho nhanh"
+      outcomes:
+        - weight: 3
+          text: "Lô hàng ra khỏi kho ngay trong tuần, nhưng chi phí cao hơn lệ phí chính thức nhiều."
+          effects: { money: -0.05, heat: 2 }
+          plan: { event: abroad_residence, in_years: 3 }
+        - weight: 2
+          bad: true
+          text: "Người nhận tiền không giữ lời. Bạn vừa mất tiền vừa bị ghi tên vào sổ theo dõi."
+          effects: { money: -0.12, heat: 5 }
+          plan: { event: abroad_residence, in_years: 3 }
+
+- id: abroad_spouse_interview
+  status: draft
+  title: "Buổi phỏng vấn của cơ quan nhập cư"
+  text: "Cơ quan nhập cư muốn chắc rằng cuộc hôn nhân của bạn là thật. Người ta hỏi riêng từng người những chuyện rất nhỏ trong nhà."
+  when: "false"
+  still: 'facts.status_abroad == "spouse"'
+  scene: [desk]
+  weight: 1
+  choices:
+    - id: honest
+      label: "Trả lời thật thà"
+      outcomes:
+        - weight: 3
+          text: "Hai lời kể khớp nhau ở những chỗ quan trọng. Viên chức đóng dấu rồi chúc hai người hạnh phúc."
+          effects: { happiness: 2 }
+          odds:
+            - { when: 'relations >= 50', mult: 1.5, why: "quan hệ của hai người bền thật" }
+        - weight: 1
+          bad: true
+          text: "Hai lời kể lệch nhau ở vài chi tiết nhỏ, nên hồ sơ bị giữ lại để xét thêm. Về đến nhà, hai người im lặng một lúc lâu."
+          effects: { happiness: -3, relations: -2 }
+    - id: prepared
+      label: "Cùng ôn lại câu trả lời cho thật khớp"
+      outcomes:
+        - weight: 2
+          text: "Hai người trả lời trôi chảy đến mức viên chức chỉ hỏi thêm vài câu. Chuyện được xử lý nhanh gọn."
+          effects: { happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Câu trả lời khớp đến mức viên chức nghi ngờ và gọi hai người vào hai phòng riêng. Hồ sơ bị giữ lại hồi lâu."
+          effects: { happiness: -3, relations: -2 }
+
+- id: abroad_study_end
+  status: draft
+  title: "Học xong rồi thì sao?"
+  text: "Khóa học đã đến hồi kết. Thị thực du học của bạn sắp hết hạn, và bạn phải chọn."
+  when: "false"
+  still: 'facts.status_abroad == "student"'
+  scene: [desk]
+  weight: 1
+  choices:
+    - id: stay_work
+      label: "Xin giấy phép làm việc để ở lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm nơi nhận mình làm rồi làm hồ sơ xin giấy phép."
+          then: abroad_work_permit
+    - id: study_more
+      label: "Học tiếp lên cao hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đăng ký học thêm một bậc nữa. Học bổng chỉ đủ nửa chi phí, phần còn lại bạn tự lo bằng việc làm thêm."
+          effects: { knowledge: 3, money: -0.12 }
+          skills: { scholarship: 3 }
+          plan: { event: abroad_study_end, in_years: 3 }
+    - id: go_home
+      label: "Về nước với tấm bằng"
+      outcomes:
+        - weight: 1
+          text: "Bạn trở về với tấm bằng và vốn ngoại ngữ. Người trong họ ra ga đón, tay ai cũng cầm một món quà nhỏ."
+          effects: { happiness: 1, relations: 2, money: 0.05 }
+          move_to: origin
+          facts: { set: [returned], clear: [migrated, status_abroad] }
+
+- id: abroad_work_permit
+  status: draft
+  title: "Giấy phép làm việc"
+  text: "Để ở lại sau khi học xong, bạn cần giấy phép làm việc. Người ta sẽ hỏi ai nhận bạn vào làm, và vì sao nước họ cần một người như bạn."
+  when: "false"
+  still: 'facts.status_abroad == "student"'
+  scene: [desk, envelope]
+  weight: 1
+  choices:
+    - id: apply
+      label: "Nộp hồ sơ xin giấy phép làm việc"
+      outcomes:
+        - weight: 5
+          text: "Giấy phép làm việc được cấp. Bạn đổi từ ký túc xá sang một căn phòng thuê, và tên bạn nằm trên bảng lương đầu tiên."
+          effects: { money: 0.03, happiness: 2 }
+          facts: { set_values: { status_abroad: worker } }
+          plan: { event: abroad_residence, in_years: 4 }
+          odds:
+            - { when: 'occupation != ""', mult: 1.8, why: "đã có nơi nhận bạn vào làm" }
+            - { when: 'knowledge >= 55', mult: 1.5, why: "trình độ và ngành học phù hợp vị trí đang cần người" }
+            - { when: 'territory == "china"', mult: 0.4, why: "Trung Quốc ít cho sinh viên nước ngoài ở lại làm việc" }
+            - { when: 'territory == "usa" && year >= 1990', mult: 0.7, why: "thị thực lao động của Mỹ có hạn ngạch và phải rút thăm" }
+            - { when: 'territory == "uk" && year >= 2012 && year <= 2020', mult: 0.5, why: "từ năm 2012 nước Anh siết việc ở lại làm việc sau khi học" }
+            - { when: 'heat >= 35', mult: 0.3, why: "hồ sơ của bạn có dấu vết bị chú ý" }
+        - weight: 1.5
+          bad: true
+          text: "Không ai chịu đứng ra bảo lãnh cho bạn. Không có nơi nhận làm, hồ sơ bị từ chối ngay vòng đầu."
+          effects: { happiness: -4 }
+          then: abroad_return_home
+          odds:
+            - { when: 'occupation == ""', mult: 4, why: "chưa có nơi nhận bạn vào làm" }
+        - weight: 1
+          bad: true
+          text: "Danh sách nghề được tuyển năm nay không có ngành của bạn, và hạn ngạch đã đầy từ sớm."
+          effects: { happiness: -4 }
+          then: abroad_return_home
+          odds:
+            - { when: 'territory == "usa" && year >= 1990', mult: 2.5, why: "thị thực lao động của Mỹ giới hạn bằng hạn ngạch và rút thăm" }
+            - { when: 'territory == "uk" && year >= 2012 && year <= 2020', mult: 3, why: "từ năm 2012 nước Anh siết việc ở lại làm việc sau khi học" }
+            - { when: 'territory == "china" || territory == "russia"', mult: 2.5, why: "nước này ít khi cho sinh viên nước ngoài ở lại làm việc" }
+        - weight: 0.7
+          bad: true
+          text: "Cơ quan nhập cư cho rằng trình độ của bạn chưa đủ cho vị trí cần tuyển."
+          effects: { happiness: -3 }
+          then: abroad_return_home
+          odds:
+            - { when: 'knowledge < 40', mult: 3.5, why: "trình độ và ngành học chưa đủ cho vị trí đang cần" }
+        - weight: 1.2
+          text: "Hồ sơ nằm trong hàng chờ. Người ta hẹn bạn quay lại sau ít tháng, và thị thực của bạn đã được gia hạn tạm."
+          effects: { happiness: -1 }
+          plan: { event: abroad_work_permit, in_years: 1 }
+    - id: skip
+      label: "Thôi, không xin nữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn quyết định không xin. Giờ chỉ còn câu hỏi về hay ở."
+          then: abroad_return_home
+
+# --- Gates after arrival: residence and naturalisation ---------------------------------------------------------
+- id: abroad_residence
+  status: draft
+  title: "Xin cư trú lâu dài"
+  text: "Giấy phép của bạn chỉ có hạn. Muốn ở lại đây lâu dài, bạn phải xin quyền cư trú, và nước này sẽ xét xem bạn đã sống ở đây thế nào."
+  when: "false"
+  still: 'facts.migrated != "" && facts.status_abroad != "citizen" && facts.status_abroad != "resident"'
+  scene: [desk]
+  weight: 0.001
+  choices:
+    - id: apply
+      label: "Nộp đơn xin cư trú lâu dài"
+      outcomes:
+        - weight: 5
+          text: "Bạn được cấp quyền cư trú lâu dài. Lần đầu sau nhiều năm, bạn không còn đếm ngày hết hạn."
+          effects: { happiness: 3 }
+          facts: { set_values: { status_abroad: resident } }
+          plan: { event: abroad_naturalisation, in_years: 5 }
+          odds:
+            - { when: 'territory == "china"', mult: 0.04, why: "Trung Quốc rất hiếm khi cấp quyền thường trú cho người nước ngoài" }
+            - { when: 'territory == "russia"', mult: 0.5, why: "Nga cấp quyền cư trú theo chỉ tiêu hằng năm khá hẹp" }
+            - { when: 'facts.status_abroad == "spouse"', mult: 2.5, why: "bạn ở lại theo diện vợ chồng" }
+            - { when: 'years_here >= 5', mult: 1.5, why: "bạn đã sống ở đây nhiều năm" }
+            - { when: 'wealth >= 60', mult: 1.3, why: "thu nhập của bạn ổn định" }
+            - { when: 'occupation != ""', mult: 1.3, why: "bạn đang có việc làm hợp pháp" }
+            - { when: 'facts.overstayed', mult: 0.4, why: "bạn từng ở quá hạn giấy tờ" }
+            - { when: 'heat >= 35', mult: 0.4, why: "hồ sơ của bạn có dấu vết bị chú ý" }
+        - weight: 1
+          bad: true
+          text: "Đơn bị từ chối vì thu nhập của bạn chưa đủ để bảo đảm không cần trợ cấp."
+          effects: { happiness: -4 }
+          then: abroad_residence_appeal
+          odds:
+            - { when: 'wealth < 30', mult: 4, why: "thu nhập của bạn chưa đủ để bảo đảm tự lo liệu" }
+        - weight: 0.5
+          bad: true
+          text: "Đơn bị từ chối: người xét hồ sơ nêu rõ những lần vi phạm trong quá khứ của bạn."
+          effects: { happiness: -4 }
+          then: abroad_residence_appeal
+          odds:
+            - { when: 'heat >= 35', mult: 5, why: "hồ sơ của bạn có dấu vết bị chú ý" }
+            - { when: 'facts.overstayed', mult: 4, why: "bạn từng ở quá hạn giấy tờ" }
+        - weight: 1
+          bad: true
+          text: "Chỉ tiêu cư trú năm nay đã đầy. Người ta xin lỗi bạn bằng một mẫu thư in sẵn."
+          effects: { happiness: -4 }
+          then: abroad_return_home
+          odds:
+            - { when: 'territory == "china"', mult: 8, why: "Trung Quốc rất hiếm khi cấp quyền thường trú cho người nước ngoài" }
+            - { when: 'territory == "russia"', mult: 3, why: "chỉ tiêu cư trú hằng năm của Nga rất hẹp" }
+        - weight: 1.5
+          text: "Hồ sơ vẫn nằm chờ. Người ta cho bạn gia hạn tạm thêm một năm."
+          effects: { happiness: -1 }
+          plan: { event: abroad_residence, in_years: 1 }
+    - id: later
+      label: "Chưa nộp, để sang năm"
+      outcomes:
+        - weight: 1
+          text: "Bạn gia hạn giấy tờ tạm thêm một lần nữa và gác chuyện cư trú lại."
+          plan: { event: abroad_residence, in_years: 2 }
+
+- id: abroad_residence_appeal
+  status: draft
+  title: "Kháng cáo quyết định cư trú"
+  text: "Lá thư từ chối cho bạn một thời hạn ngắn để kháng cáo. Quá hạn đó, bạn phải rời đi."
+  when: "false"
+  still: 'facts.migrated != ""'
+  scene: [desk]
+  weight: 1
+  choices:
+    - id: appeal
+      label: "Kháng cáo và nhờ người bênh vực"
+      outcomes:
+        - weight: 2
+          text: "Phiên xét lại nghe bạn nói hết. Quyết định cũ được hủy, và bạn nhận quyền cư trú lâu dài."
+          effects: { money: -0.03, happiness: 3 }
+          facts: { set_values: { status_abroad: resident } }
+          plan: { event: abroad_naturalisation, in_years: 5 }
+          odds:
+            - { when: 'skills.persuasion >= 30', mult: 1.5, why: "bạn trình bày thuyết phục" }
+            - { when: 'relations >= 50', mult: 1.4, why: "nhiều người ở đây đứng ra bảo đảm cho bạn" }
+            - { when: 'heat >= 40', mult: 0.3, why: "hồ sơ của bạn có dấu vết bị chú ý" }
+        - weight: 2.5
+          bad: true
+          text: "Kháng cáo bị bác. Bạn được ba tháng để thu xếp việc rời đi."
+          effects: { money: -0.03, happiness: -4 }
+          then: abroad_return_home
+    - id: accept
+      label: "Chấp nhận kết quả"
+      outcomes:
+        - weight: 1
+          text: "Bạn không kháng cáo. Bạn biết rồi cũng phải nghĩ đến chuyện đi tiếp."
+          effects: { happiness: -2 }
+          then: abroad_return_home
+
+- id: abroad_naturalisation
+  status: draft
+  title: "Nhập quốc tịch"
+  text: "Bạn đã sống ở đây đủ lâu để nghĩ đến chuyện đổi quốc tịch. Đổi là thêm một chỗ dựa, cũng là rời bỏ một phần cũ."
+  when: "false"
+  still: 'facts.migrated != "" && facts.status_abroad != "citizen" && facts.status_abroad != "irregular"'
+  scene: [desk]
+  weight: 0.001
+  choices:
+    - id: apply
+      label: "Nộp đơn nhập quốc tịch"
+      outcomes:
+        - weight: 5
+          text: "Bạn đứng giữa một căn phòng đông người xa lạ, đọc lời tuyên thệ bằng thứ tiếng từng là của người khác. Tay bạn run khi cầm giấy chứng nhận."
+          effects: { money: -0.03, happiness: 3, relations: 2 }
+          facts: { set_values: { status_abroad: citizen } }
+          odds:
+            - { when: 'territory == "china"', mult: 0.01, why: "Trung Quốc gần như không cho người nước ngoài nhập quốc tịch" }
+            - { when: 'territory == "russia"', mult: 0.6, why: "Nga đặt điều kiện nặng với người không đến từ các nước thuộc Liên Xô cũ" }
+            - { when: 'years_here < 5', mult: 0.2, why: "bạn chưa đủ số năm cư trú tối thiểu" }
+            - { when: 'years_here >= 10', mult: 1.4, why: "bạn đã sống ở đây hơn mười năm" }
+            - { when: 'skills.scholarship >= 35', mult: 1.4, why: "bạn qua dễ dàng bài kiểm tra ngôn ngữ và lịch sử" }
+            - { when: 'heat >= 35', mult: 0.3, why: "hồ sơ của bạn có dấu vết bị chú ý" }
+            - { when: 'facts.overstayed', mult: 0.4, why: "bạn từng ở quá hạn giấy tờ" }
+            - { when: 'wealth < 25', mult: 0.7, why: "thu nhập của bạn thất thường" }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt bài kiểm tra ngôn ngữ. Viên chức khuyên bạn học thêm rồi nộp lại sau hai năm."
+          effects: { money: -0.03, happiness: -3 }
+          plan: { event: abroad_naturalisation, in_years: 2 }
+          odds:
+            - { when: 'skills.scholarship < 25', mult: 4, why: "vốn ngoại ngữ của bạn còn yếu" }
+        - weight: 0.5
+          bad: true
+          text: "Đơn bị từ chối: hồ sơ của bạn còn những dòng chưa được xóa từ những năm trước."
+          effects: { money: -0.03, happiness: -4 }
+          odds:
+            - { when: 'heat >= 35', mult: 5, why: "hồ sơ của bạn có dấu vết bị chú ý" }
+            - { when: 'facts.overstayed', mult: 4, why: "bạn từng ở quá hạn giấy tờ" }
+        - weight: 1.5
+          text: "Hồ sơ vẫn nằm chờ trong một hàng dài. Người ta hẹn bạn sang năm."
+          effects: { happiness: -1 }
+          plan: { event: abroad_naturalisation, in_years: 1 }
+    - id: keep
+      label: "Giữ nguyên quốc tịch cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất tờ đơn chưa điền vào ngăn kéo. Giấy tờ này nói quá nhiều về nơi bạn thuộc về."
+
+# --- Irregular crossings ---------------------------------------------------------------------------------------
+- id: abroad_irregular
+  status: draft
+  sensitive: true
+  title: "Đường đi không chính thức"
+  text: "Người dẫn đường nói giá, nói tuyến, nói những điều bạn không nên hỏi. Nhiều người trước bạn đã đến nơi. Cũng có những người không bao giờ gửi tin về."
+  when: "false"
+  still: 'facts.abroad_route == "irregular"'
+  scene: [night, envelope]
+  weight: 1
+  choices:
+    - id: pay
+      label: "Trả tiền cho đường dây"
+      outcomes:
+        - weight: 4
+          text: "Chuyến đi trót lọt. Qua mấy chặng đêm và những lần đổi tay người dẫn, bạn đến được nơi cần đến."
+          effects: { money: -0.15, health: -2 }
+          then: abroad_arrive
+          odds:
+            - { when: 'wealth >= 60', mult: 1.5, why: "bạn trả giá cao hơn cho chuyến đi an toàn hơn" }
+            - { when: 'skills.stealth >= 25', mult: 1.3, why: "bạn biết giữ kín và tránh bị chú ý" }
+            - { when: 'health < 40', mult: 0.5, why: "sức khỏe của bạn yếu so với những chặng đường dài" }
+            - { when: 'age > 45', mult: 0.5, why: "tuổi của bạn không hợp với những chặng đường dài" }
+        - weight: 2
+          bad: true
+          text: "Bạn đến được nơi cần đến, nhưng chưa kịp thở đã bị bắt làm trả nợ. Khoản tiền đường dây ghi trong sổ lớn hơn nhiều so với lời hứa ban đầu."
+          effects: { money: -0.1, happiness: -4 }
+          facts: { set: [smuggler_debt] }
+          then: abroad_arrive
+          plan: { event: abroad_smuggler_debt, in_years: 2 }
+          odds:
+            - { when: 'wealth < 30', mult: 2.5, why: "bạn không đủ tiền trả trước nên phải vay đường dây" }
+        - weight: 1.5
+          bad: true
+          text: "Bạn bị chặn lại ở biên giới và bị đưa về, trắng tay và mang theo một dòng ghi trong hồ sơ."
+          effects: { money: -0.12, happiness: -5, heat: 6 }
+          facts: { set: [deported], clear: [abroad_route] }
+          odds:
+            - { when: 'facts.deported', mult: 2, why: "nhà chức trách đã biết mặt bạn" }
+            - { when: 'skills.stealth >= 25', mult: 0.6, why: "bạn biết giữ kín và tránh bị chú ý" }
+        - weight: 0.6
+          bad: true
+          text: "Chuyến đi gặp nạn giữa đường. Bạn sống sót, nhưng nhiều người cùng đi thì không. Bạn trở về với đôi tay trắng và những đêm mất ngủ."
+          effects: { money: -0.15, health: -12, happiness: -8 }
+          facts: { clear: [abroad_route] }
+          odds:
+            - { when: 'territory startsWith "vietnam" && year <= 1989', mult: 2, why: "những chuyến vượt biển cuối thập niên 1970 và 1980 có rất nhiều rủi ro" }
+    - id: refuse
+      label: "Bỏ ý định"
+      outcomes:
+        - weight: 1
+          text: "Bạn trả lại số điện thoại của người dẫn đường. Có những cái giá mà bạn không biết mình có trả nổi hay không."
+          facts: { clear: [abroad_route] }
+
+- id: abroad_smuggler_debt
+  status: draft
+  sensitive: true
+  title: "Món nợ đường dây"
+  text: "Món nợ chưa trả hết. Những người ghi nợ biết bạn ở đâu, và họ muốn có tiền hoặc sức lao động."
+  when: "false"
+  still: 'facts.smuggler_debt'
+  scene: [night, ledger]
+  weight: 1
+  choices:
+    - id: work_off
+      label: "Làm trừ nợ cho họ"
+      outcomes:
+        - weight: 1
+          text: "Nhiều tháng làm không nghỉ, ăn ngủ ngay nơi làm. Cuối cùng người ta gạch tên bạn khỏi sổ, và bạn được đi."
+          effects: { health: -4, happiness: -4 }
+          facts: { clear: [smuggler_debt] }
+    - id: seek_help
+      label: "Tìm đến cơ quan chức năng hoặc tổ chức cứu trợ"
+      outcomes:
+        - weight: 2
+          text: "Một tổ chức cứu trợ ghi lời khai và nhận bảo vệ bạn. Bạn mất việc cũ, nhưng không còn ai đòi nợ bằng đe dọa."
+          effects: { happiness: 2, heat: 2 }
+          facts: { clear: [smuggler_debt] }
+          odds:
+            - { when: 'skills.persuasion >= 25', mult: 1.4, why: "bạn kể rành rọt và khiến người nghe tin" }
+        - weight: 2
+          bad: true
+          text: "Bạn bị coi là người cư trú trái phép chứ không phải nạn nhân, và bị đưa ra sân bay về nước."
+          effects: { happiness: -5, heat: 4 }
+          move_to: origin
+          facts: { set: [deported], clear: [migrated, status_abroad, smuggler_debt] }
+
+- id: abroad_status_irregular
+  status: draft
+  sensitive: true
+  title: "Sống không giấy tờ"
+  text: "Nhiều năm rồi bạn sống ở đây mà không có giấy tờ hợp lệ. Mỗi lần có tiếng gõ cửa, bạn lại giật mình."
+  when: 'facts.status_abroad == "irregular" && years_here >= 2'
+  scene: [night, hearth]
+  weight: 3
+  once: true
+  choices:
+    - id: regularise
+      label: "Tìm cách hợp thức hóa"
+      outcomes:
+        - weight: 2
+          text: "Một đợt xét duyệt cho người ở lâu năm trùng vào lúc hồ sơ của bạn đến. Bạn nhận giấy phép làm việc đầu tiên sau từng ấy năm."
+          effects: { happiness: 4, money: -0.03 }
+          facts: { set_values: { status_abroad: worker } }
+          plan: { event: abroad_residence, in_years: 3 }
+          odds:
+            - { when: 'years_here >= 5', mult: 1.5, why: "bạn đã ở đây đủ lâu để được xét" }
+            - { when: 'relations >= 50', mult: 1.3, why: "nhiều người ở đây đứng ra làm chứng cho bạn" }
+            - { when: 'heat >= 35', mult: 0.4, why: "hồ sơ của bạn có dấu vết bị chú ý" }
+        - weight: 1.5
+          bad: true
+          text: "Khi bạn đến nộp hồ sơ, người ta kiểm tra và giữ bạn lại. Vài tuần sau, bạn bị đưa về nước."
+          effects: { happiness: -6, money: -0.05 }
+          move_to: origin
+          facts: { set: [deported], clear: [migrated, status_abroad] }
+    - id: hide
+      label: "Tiếp tục sống ẩn mình"
+      outcomes:
+        - weight: 3
+          text: "Bạn lại thêm một năm làm việc sau lưng người khác. Không ai hỏi giấy tờ, và bạn không dám nghỉ phút nào."
+          effects: { happiness: -2, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Một đợt kiểm tra bất ngờ ập đến chỗ làm. Bạn bị giữ lại, rồi bị đưa về nước."
+          effects: { happiness: -6, money: -0.05 }
+          move_to: origin
+          facts: { set: [deported], clear: [migrated, status_abroad] }
+
+- id: abroad_return_home
+  status: draft
+  title: "Về nước hay ở lại?"
+  text: "Giấy tờ không còn đường gia hạn. Bạn phải chọn: về nước, hoặc ở lại dù không có giấy tờ."
+  when: "false"
+  still: 'facts.migrated != ""'
+  scene: [desk, night]
+  weight: 1
+  choices:
+    - id: go_home
+      label: "Về nước"
+      outcomes:
+        - weight: 1
+          text: "Bạn xếp đồ, trả phòng rồi ra sân bay. Về đến nơi, mọi thứ vừa quen vừa lạ, như một chiếc áo cũ đã hơi chật."
+          effects: { happiness: -1, relations: 2 }
+          move_to: origin
+          facts: { set: [returned], clear: [migrated, status_abroad] }
+    - id: stay_anyway
+      label: "Ở lại dù không có giấy tờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn quyết định ở lại. Từ hôm đó, tên bạn không còn nằm trên giấy tờ nào ở đây."
+          effects: { happiness: -2, heat: 4 }
+          facts: { set_values: { status_abroad: irregular }, set: [overstayed] }
+
+# --- A migrant's life --------------------------------------------------------------------------------------------
+- id: abroad_homesick
+  status: draft
+  title: "Nhớ quê"
+  text: "Một mùi thức ăn quen, một bài hát vọng ra từ cửa sổ nhà ai, và bạn bỗng thấy mình ở rất xa."
+  when: 'facts.migrated != "" && years_here >= 1 && years_here <= 12'
+  scene: [night, hearth]
+  weight: 3
+  once: true
+  choices:
+    - id: write_home
+      label: "Viết thư hoặc gọi về quê"
+      outcomes:
+        - weight: 1
+          text: "Giọng người nhà bên kia nghe nhỏ và xa, nhưng cả hai bên đều nói được nhiều hơn dự định."
+          effects: { money: -0.01, happiness: 2, relations: 1 }
+    - id: work_harder
+      label: "Vùi đầu vào công việc"
+      outcomes:
+        - weight: 2
+          text: "Bạn làm thêm giờ, tự nhủ nhớ nhà là chuyện của người rảnh. Số tiền trong túi dày thêm, nhưng đêm nào bạn cũng thức."
+          effects: { money: 0.03, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Bạn làm quá sức rồi đổ bệnh. Nằm một mình trong phòng trọ, nỗi nhớ quê trở lại gấp đôi."
+          effects: { health: -3, happiness: -3 }
+    - id: think_return
+      label: "Tính chuyện về hẳn"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi tính lại những gì đã được, những gì đã mất, và những gì còn chờ ở quê."
+          then: abroad_return_home
+
+- id: abroad_remittance
+  status: draft
+  title: "Tiền gửi về nhà"
+  text: "Người nhà ở quê nhắn tin: mái nhà dột, em nhỏ cần tiền học, một khoản nợ đến hạn. Họ không đòi, chỉ kể."
+  when: 'facts.migrated != "" && years_here >= 2 && age >= 18 && age <= 65'
+  scene: [envelope, ledger]
+  weight: 3
+  once: true
+  choices:
+    - id: send_much
+      label: "Gửi một khoản lớn"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi gần hết số tiền dành dụm. Vài tuần sau, một lá thư kể mái nhà đã được sửa xong, cả xóm đều biết ai gửi tiền."
+          effects: { money: -0.06, relations: 3, happiness: 1 }
+    - id: send_some
+      label: "Gửi một ít"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi một phần thu nhập tháng đó. Không đủ để lo hết, nhưng đủ để người nhà biết bạn vẫn nghĩ đến họ."
+          effects: { money: -0.02, relations: 1 }
+    - id: refuse
+      label: "Từ chối, bạn cũng còn khó khăn"
+      outcomes:
+        - weight: 1
+          text: "Bạn viết rằng mình cũng đang chật vật, và đọc lại lá thư ba lần trước khi gửi. Người nhà không nói gì, nhưng thư về thưa dần."
+          effects: { relations: -3, happiness: -1 }
+
+- id: abroad_discrimination_uk
+  status: draft
+  sensitive: true
+  title: "Tấm biển ngoài cửa"
+  text: "Nhiều nhà cho thuê ở đây dán thông báo rõ ràng: không nhận người nước ngoài. Có nơi viết thẳng, có nơi chỉ lắc đầu khi thấy mặt bạn."
+  when: 'facts.migrated == "uk" && year >= 1950 && year <= 1976 && years_here <= 15'
+  scene: [western_street, day]
+  weight: 3
+  once: true
+  choices:
+    - id: complain
+      label: "Lên tiếng và tìm hội đồng hương hỗ trợ"
+      outcomes:
+        - weight: 2
+          text: "Hội của người cùng quê nhận bạn vào, giúp bạn thuê được một căn nhà do chính họ góp tiền mua. Bạn không còn một mình."
+          effects: { relations: 3, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn lên tiếng nhưng không ai lắng nghe. Hôm sau, có người đi ngang cửa nhà bạn và nhổ xuống đất."
+          effects: { happiness: -3, relations: -1 }
+    - id: endure
+      label: "Nhẫn nhịn và tìm tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi hết cửa này sang cửa khác, cuối cùng cũng có người cho thuê một căn phòng ẩm, giá cao hơn thường lệ."
+          effects: { money: -0.03, happiness: -2 }
+
+- id: abroad_discrimination_other
+  status: draft
+  sensitive: true
+  title: "Ánh mắt nhìn người ngoài"
+  text: "Ở đây bạn là người nói giọng lạ, ăn món lạ, mặc áo lạ. Có những ánh mắt chỉ nhìn bạn lâu hơn một chút, có những lời nói thì không còn là nhìn nữa."
+  when: 'facts.migrated in ["usa", "russia"] && years_here <= 15'
+  scene: [city, day]
+  weight: 3
+  once: true
+  choices:
+    - id: report
+      label: "Báo với chính quyền hoặc người quản lý"
+      outcomes:
+        - weight: 1
+          text: "Người ta ghi lại lời bạn và hứa sẽ xem xét. Chuyện không thay đổi nhiều, nhưng bạn thấy mình đã không im lặng."
+          effects: { happiness: 1, heat: 1 }
+        - weight: 1
+          bad: true
+          text: "Báo xong bạn lại bị để ý nhiều hơn. Có người đi theo bạn đến tận cửa."
+          effects: { happiness: -3, health: -1 }
+          odds:
+            - { when: 'facts.status_abroad == "irregular"', mult: 3, why: "bạn không có giấy tờ nên không dám làm lớn chuyện" }
+    - id: community
+      label: "Tìm đến người cùng quê và đi lại theo nhóm"
+      outcomes:
+        - weight: 1
+          text: "Bạn cùng mấy người đồng hương đi chợ, đi làm theo giờ nhất định. Ít khi ai dám gây chuyện với cả nhóm."
+          effects: { relations: 2, happiness: 1 }
+    - id: ignore
+      label: "Làm như không nghe thấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn bước nhanh hơn và không quay đầu lại. Tối đó, bạn ngồi rất lâu mà không bật đèn."
+          effects: { happiness: -3 }
+
+- id: abroad_language
+  status: draft
+  title: "Học tiếng nơi mới"
+  text: "Bạn nghe được nhiều hơn nói được. Mỗi lần mở miệng là một lần đoán xem người đối diện hiểu mình đến đâu."
+  when: 'facts.migrated != "" && years_here <= 3 && skills.scholarship < 60'
+  scene: [desk]
+  weight: 3
+  once: true
+  choices:
+    - id: class
+      label: "Đăng ký lớp buổi tối"
+      outcomes:
+        - weight: 1
+          text: "Tuần nào bạn cũng đi học sau giờ làm. Đến cuối năm, bạn đọc được thông báo mà không phải nhờ ai."
+          effects: { money: -0.01 }
+          skills: { scholarship: 4 }
+    - id: street
+      label: "Học qua công việc và hàng xóm"
+      outcomes:
+        - weight: 1
+          text: "Bạn học từng câu từ người bán hàng, đồng nghiệp và đứa trẻ nhà bên. Không có thầy, nhưng cũng không có ngày nào bạn thôi học."
+          skills: { scholarship: 2, persuasion: 1 }
+          effects: { relations: 1 }
+
+- id: abroad_visit_home
+  status: draft
+  title: "Về thăm quê"
+  text: "Đã nhiều năm bạn chưa về. Người nhà ở quê nhắn rằng sân trước đã khác, và có những người không còn đợi bạn được nữa."
+  when: 'facts.migrated != "" && years_here >= 4 && age <= 70'
+  scene: [village, day]
+  weight: 2
+  once: true
+  choices:
+    - id: visit
+      label: "Về thăm quê"
+      when: 'facts.status_abroad != "irregular"'
+      outcomes:
+        - weight: 6
+          text: "Bạn về trong vài tuần. Người nhà ra tận đầu ngõ đón, và bà con đến xem bạn đã đổi thế nào. Chia tay là phần khó nhất."
+          effects: { money: -0.08, happiness: 3, relations: 3 }
+        - weight: 1
+          bad: true
+          text: "Chuyến về làm bạn nhận ra mình đã khác quá nhiều so với những người ở lại. Có những câu chuyện không còn chung ngôn ngữ."
+          effects: { money: -0.08, happiness: -2 }
+    - id: gifts
+      label: "Gửi quà về thay"
+      outcomes:
+        - weight: 1
+          text: "Bạn gói quà gửi về, kèm một bức thư dài. Hôm nhận được hồi âm, bạn đọc đi đọc lại cho đến khi thuộc lòng."
+          effects: { money: -0.02, relations: 1 }
+
+# --- Moving inside the Territory --------------------------------------------------------------------------------
+- id: move_city_arrival
+  status: draft
+  title: "Năm đầu ở thành phố"
+  text: "Thành phố đông hơn và nhanh hơn quê. Mọi thứ đều phải trả bằng tiền, và chỗ ở cũng không còn rộng như trước."
+  when: "false"
+  scene: [city, day]
+  weight: 1
+  outcomes:
+    - weight: 3
+      text: "Bạn tìm được việc ở một xưởng gần chỗ trọ. Lương cao hơn ở quê, dù chi phí cũng cao hơn."
+      effects: { money: 0.03, relations: -1 }
+      odds:
+        - { when: 'skills.craft >= 20 || skills.commerce >= 20', mult: 1.5, why: "bạn có nghề trong tay" }
+        - { when: 'relations >= 50', mult: 1.3, why: "có người quen mách việc" }
+    - weight: 2
+      text: "Mấy tháng đầu bạn làm việc lặt vặt, ngủ chung và ăn bữa đạm bạc. Bạn học cách đi lại trong thành phố qua từng lần lạc đường."
+      effects: { money: -0.02, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Tiền thuê tăng giữa năm, bạn phải dọn đi giữa mùa mưa. Một người hàng xóm cũ giúp bạn khiêng đồ."
+      effects: { money: -0.04, happiness: -2 }
+
+- id: move_village_arrival
+  status: draft
+  title: "Năm đầu ở quê"
+  text: "Quê vẫn thế, chỉ có bạn là khác. Người ta hỏi chuyện thành phố, rồi trở lại với việc đồng áng như chưa có gì xảy ra."
+  when: "false"
+  scene: [village, day]
+  weight: 1
+  outcomes:
+    - weight: 3
+      text: "Bạn nhận lại mảnh vườn của nhà và làm quen dần với nhịp mùa vụ. Chi phí thấp hơn, nhưng tiền mặt cũng ít đi."
+      effects: { money: -0.01, happiness: 2, relations: 2 }
+    - weight: 2
+      text: "Việc làm ở quê khan hiếm. Bạn làm thuê theo mùa cho những nhà quen, ngày công trả bằng thóc nhiều hơn bằng tiền."
+      effects: { money: -0.02, happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Mùa đó thời tiết xấu, vụ thu hoạch thiếu. Cả xóm chia nhau từng bữa cơm."
+      effects: { money: -0.03, happiness: -2 }

@@ -76,6 +76,8 @@ type Spend struct {
 	Habit      string   `yaml:"habit"`
 	MaxPerYear int      `yaml:"max_per_year"`
 	MoveTo     string   `yaml:"move_to"`
+	// Residence moves the Life within its Territory: "urban" or "rural" (the spend is hidden while it already lives so).
+	Residence string `yaml:"residence"`
 	// Plan schedules a card for a later year (a row that promises "next year there will be a card").
 	Plan *PlanHook `yaml:"plan"`
 	when *vm.Program
@@ -206,6 +208,9 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 		}
 		if spend.MoveTo != "" && b.World.Territory(spend.MoveTo) == nil {
 			bad(fmt.Errorf("spend %q: unknown destination Territory %q", spend.ID, spend.MoveTo))
+		}
+		if spend.Residence != "" && spend.Residence != "urban" && spend.Residence != "rural" {
+			bad(fmt.Errorf("spend %q: residence must be urban or rural", spend.ID))
 		}
 		spend.when = investmentCondition("spend", spend.ID, spend.When, bad)
 	}

@@ -277,6 +277,10 @@ func (l *Life) drawOffers(year int) []JobOffer {
 	}
 	s := l.terr.At(year).Sectors
 	shares := [3]float64{s.Agriculture, s.Industry, s.Services}
+	lean := sectorLean(l.residenceKind, l.kindChosen)
+	for i := range shares {
+		shares[i] *= lean[i]
+	}
 	rng := l.workRand(year, 0xc6bc279692b5cc83)
 	limit := 2 + rng.IntN(3)
 	offers := make([]JobOffer, 0, limit)

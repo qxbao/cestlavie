@@ -93,7 +93,15 @@ type Env struct {
 	Credentials     map[string]bool `expr:"credentials"`
 	// Facts holds every declared Life fact: a flag as a bool, a fact with values as its value ("" when unset).
 	Facts map[string]any `expr:"facts"`
+	// Origin is the Territory of birth; Residence is "urban" or "rural"; YearsHere counts the years since the Life
+	// arrived in its current Territory (its age if it never moved).
+	Origin    string `expr:"origin"`
+	Residence string `expr:"residence"`
+	YearsHere int    `expr:"years_here"`
 }
+
+// MoveToOrigin is the `move_to` value that sends a Life back to its Territory of birth (a return or a deportation).
+const MoveToOrigin = "origin"
 
 // Life is the shared configuration of a Life (life.yml).
 type Life struct {
@@ -197,10 +205,17 @@ type Outcome struct {
 
 // Choice is one option of a decision card.
 type Choice struct {
-	ID       string    `yaml:"id"`
-	Label    string    `yaml:"label"`
+	ID    string `yaml:"id"`
+	Label string `yaml:"label"`
+	// When hides the choice unless the condition holds, so a card offers only the options that are real for the
+	// Life. At least one choice of a card has no `when`.
+	When     string    `yaml:"when"`
 	Outcomes []Outcome `yaml:"outcomes"`
+	when     *vm.Program
 }
+
+// Available reports whether the choice is offered to a Life in env.
+func (c *Choice) Available(env Env) bool { return matches(c.when, env) }
 
 // Event is either automatic (Outcomes) or a decision card (Choices).
 type Event struct {
@@ -220,8 +235,12 @@ type Event struct {
 	Once     bool      `yaml:"once"`
 	Outcomes []Outcome `yaml:"outcomes"`
 	Choices  []Choice  `yaml:"choices"`
+	// Still drops a card that was queued (then) or scheduled (plan) for a later year if it no longer holds when the card
+	// comes due, for example a residence card for a Life that has since gone home. Random draws use When instead.
+	Still string `yaml:"still"`
 
 	program  *vm.Program
+	still    *vm.Program
 	bucket   *bucket        // the Territory and years of its brief, nil without one
 	jobRanks map[string]int // earliest rank that can draw this card, by Occupation
 }
@@ -247,6 +266,9 @@ func (e *Event) InOccupation(id string, rank int) bool {
 	first, ok := e.jobRanks[id]
 	return ok && rank >= first
 }
+
+// StillHolds reports whether a queued or scheduled card is still meaningful for env (true without a `still`).
+func (e *Event) StillHolds(env Env) bool { return matches(e.still, env) }
 
 // Eligible reports whether the event's condition holds for env.
 func (e *Event) Eligible(env Env) (bool, error) {
@@ -441,6 +463,10 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		e.program = p
 		errs = append(errs, b.checkFactRefs(fmt.Sprintf("event %q when", e.ID), e.When)...)
 	}
+	if e.Still != "" {
+		e.still = compileEnv(e.Still, func(err error) { bad("still expression %q is invalid: %v", e.Still, err) })
+		errs = append(errs, b.checkFactRefs(fmt.Sprintf("event %q still", e.ID), e.Still)...)
+	}
 	if terr, period, ok := strings.Cut(e.Brief, "/"); ok {
 		from, to, _ := strings.Cut(period, "-")
 		f, err1 := strconv.Atoi(from)
@@ -471,11 +497,19 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		errs = append(errs, b.checkOutcome(e, fmt.Sprintf("outcomes[%d]", i), &e.Outcomes[i])...)
 	}
 	seen := map[string]bool{}
-	for _, c := range e.Choices {
+	open := 0
+	for i := range e.Choices {
+		c := &e.Choices[i]
 		if c.ID == "" || seen[c.ID] || strings.Contains(c.ID, ":") {
 			bad("choice has a missing or duplicate id %q", c.ID)
 		}
 		seen[c.ID] = true
+		if c.When == "" {
+			open++
+		} else {
+			c.when = compileEnv(c.When, func(err error) { bad("choice %q when expression %q is invalid: %v", c.ID, c.When, err) })
+			errs = append(errs, b.checkFactRefs(fmt.Sprintf("event %q choice %q when", e.ID, c.ID), c.When)...)
+		}
 		if len(c.Outcomes) == 0 {
 			bad("choice %q has no outcomes", c.ID)
 		}
@@ -483,13 +517,16 @@ func (b *Bundle) checkEvent(e *Event) []error {
 			errs = append(errs, b.checkOutcome(e, fmt.Sprintf("choices[%s].outcomes[%d]", c.ID, i), &c.Outcomes[i])...)
 		}
 	}
+	if len(e.Choices) > 0 && open == 0 {
+		bad("needs a choice without when, so the card is never empty")
+	}
 	return errs
 }
 
 func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	eventID := e.ID
 	var errs []error
-	if o.MoveTo != "" && (len(e.Realms) != 0 || b.World.Territory(o.MoveTo) == nil) {
+	if o.MoveTo != "" && (len(e.Realms) != 0 || o.MoveTo != MoveToOrigin && b.World.Territory(o.MoveTo) == nil) {
 		errs = append(errs, fmt.Errorf("event %q %s: move_to %q needs a known Territory and a Life card", eventID, where, o.MoveTo))
 	}
 	for _, id := range o.AssetLoss {

@@ -315,6 +315,67 @@ spends:
     price: 0.04
     max_per_year: 1
     move_to: vietnam_north
+  # Moving between village and city inside the Territory (era cost; the year ranges keep one row visible at a time).
+  - id: move_to_city_early
+    title: "Chuyển lên thành phố"
+    text: "Bạn bán bớt đồ đạc, xuống chuyến xe sớm rồi thuê một chỗ ngủ chung trong khu phố thợ."
+    status: draft
+    scene: [city]
+    when: 'age >= 16 && residence == "rural" && year < 1950'
+    price: 0.03
+    max_per_year: 1
+    residence: urban
+    plan: {event: move_city_arrival, in_years: 1}
+  - id: move_to_city_mid
+    title: "Chuyển lên thành phố"
+    text: "Bạn lo giấy tờ cư trú, thuê một góc phòng ở thành phố và gửi lại ruộng vườn cho người nhà."
+    status: draft
+    scene: [city]
+    when: 'age >= 16 && residence == "rural" && year >= 1950 && year < 1990 && !(territory == "china" && year < 1984)'
+    price: 0.05
+    max_per_year: 1
+    residence: urban
+    plan: {event: move_city_arrival, in_years: 1}
+  - id: move_to_city_late
+    title: "Chuyển lên thành phố"
+    text: "Bạn đặt cọc một phòng trọ, thuê xe chở đồ và bắt đầu tìm việc ở thành phố."
+    status: draft
+    scene: [city]
+    when: 'age >= 16 && residence == "rural" && year >= 1990 && year < 2025'
+    price: 0.09
+    max_per_year: 1
+    residence: urban
+    plan: {event: move_city_arrival, in_years: 1}
+  - id: move_to_city_future
+    title: "Chuyển lên thành phố"
+    text: "Bạn đặt cọc một căn phòng nhỏ qua ứng dụng, chuyển đồ đạc lên thành phố và tìm việc ở đó."
+    status: draft
+    scene: [city]
+    when: 'age >= 16 && residence == "rural" && year >= 2025'
+    price: 0.12
+    max_per_year: 1
+    residence: urban
+    plan: {event: move_city_arrival, in_years: 1}
+  - id: move_to_village
+    title: "Về quê"
+    text: "Bạn gom đồ đạc, thanh toán tiền nhà và đi chuyến xe về quê."
+    status: draft
+    scene: [village]
+    when: 'age >= 16 && residence == "urban"'
+    price: 0.025
+    max_per_year: 1
+    residence: rural
+    plan: {event: move_village_arrival, in_years: 1}
+  # A free row whose card arrives the next year and offers only the routes that were real for this Life's place and era.
+  - id: explore_abroad
+    title: "Tìm hiểu cơ hội ra nước ngoài"
+    text: "Bạn hỏi thăm người quen, đọc thông báo và xem nơi nào còn mở cửa cho người như mình."
+    status: draft
+    scene: [desk]
+    when: 'age >= 16 && year >= 1946 && facts.migrated == "" && facts.abroad_route == ""'
+    price: 0
+    max_per_year: 1
+    plan: {event: abroad_scout, in_years: 1}
   - id: help_neighbor
     title: "Đỡ đần hàng xóm"
     text: "Bạn góp một ít tiền để nhà bên kịp lo bữa tối."
