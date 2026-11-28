@@ -25,6 +25,8 @@ type Report struct {
 	Matrix         Matrix      `json:"matrix"`
 	Dimensions     []Dimension `json:"dimensions"`
 	Thresholds     string      `json:"thresholds"`
+	// Progress is the mean share of the targets reached over the dimensions that have one (0–100).
+	Progress float64 `json:"progress,omitempty"`
 }
 
 type Totals struct {
@@ -48,8 +50,13 @@ type Dimension struct {
 	Thin   int     `json:"thin"`
 	// Distinct counts each card once across the catalog rows: far below the sum of the rows means
 	// the items share the same cards (71 Occupations drawing on a handful of rank cards).
-	Distinct int   `json:"distinct"`
-	Rows     []Row `json:"rows"`
+	Distinct int `json:"distinct"`
+	// Target is the sum of the rows' targets, Missing the cards still needed below them, Progress the
+	// share reached (0–100); all zero when targets.yml has no entry for the dimension.
+	Target   int     `json:"target,omitempty"`
+	Missing  int     `json:"missing,omitempty"`
+	Progress float64 `json:"progress,omitempty"`
+	Rows     []Row   `json:"rows"`
 }
 
 type Row struct {
@@ -64,6 +71,7 @@ type Row struct {
 	Flag      string  `json:"flag,omitempty"` // empty | thin | set_only | read_only | unused
 	Detail    string  `json:"detail,omitempty"`
 	Delta     *int    `json:"delta,omitempty"`
+	Target    int     `json:"target,omitempty"` // final card count aimed at (targets.yml)
 }
 
 // Matrix is Territory × period: cards a Life born in that Territory can meet in that period
@@ -74,6 +82,10 @@ type Matrix struct {
 	Cols  []Row   `json:"cols"`
 	Cells [][]int `json:"cells"`
 	Delta [][]int `json:"delta,omitempty"`
+	// Targets is the per-cell target of each period column; Missing and Progress cover the Territory rows.
+	Targets  []int   `json:"targets,omitempty"`
+	Missing  int     `json:"missing,omitempty"`
+	Progress float64 `json:"progress,omitempty"`
 }
 
 // item is one catalog entry of a dimension.

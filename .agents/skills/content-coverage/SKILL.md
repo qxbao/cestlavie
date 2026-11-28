@@ -1,6 +1,6 @@
 ---
 name: content-coverage
-description: Measure how widely C'est la vie's content covers the game and say what to write next. Runs `make content-coverage` (tools/contentcoverage), which counts every card (events, decisions, Moments, Afterlife events and Moments, quest steps, crossings) per Territory, period, Territory × period, life stage, Pursuit, Occupation, sector, Faith, conversion, World Line scenario, Cosmology, Realm, Afterlife Role, Life fact, file and scene tag against each catalog, then writes an HTML report the agent completes with insights and ranked next steps. Use it whenever the user asks what content is missing or thin, where content is heavy, for content statistics or coverage by occupation, country, religion, era or everyday life, what to write next, or when planning a new content wave or brief, even if they never say "coverage".
+description: Measure how widely C'est la vie's content covers the game and say what to write next. Runs `make content-coverage` (tools/contentcoverage), which counts every card (events, decisions, Moments, Afterlife events and Moments, quest steps, crossings) per Territory, period, Territory × period, life stage, Pursuit, Occupation, sector, Faith, conversion, World Line scenario, Cosmology, Realm, Afterlife Role, Life fact, file and scene tag against each catalog, measures each against the final content targets in `assets/targets.yml`, then writes an HTML report the agent completes with insights and ranked next steps. Use it whenever the user asks what content is missing or thin, where content is heavy, for content statistics or coverage by occupation, country, religion, era or everyday life, what to write next, or when planning a new content wave or brief, even if they never say "coverage".
 ---
 
 # Content coverage
@@ -37,6 +37,10 @@ Read the JSON, not the HTML: the HTML holds the same data on one line. What it c
   on that dimension; it is never flagged.
 - `matrix`: Territory × period, the cards a Life born in that Territory can meet in that period (a card
   of that Territory without a year bound counts in every period). The `_any` row is the shared pool.
+- Targets (from `assets/targets.yml`): `progress` (overall, the mean over dimensions), and per dimension
+  `target`, `missing` (cards still needed below each item's target) and `progress`; per row `target`;
+  `matrix.targets` (per period column), `matrix.missing`, `matrix.progress`. Dimensions without a
+  target (period, sector, tone, file, scene) have none.
 - Life facts use their own flags: `set_only` (set, never read: a hook with no payoff), `read_only`
   (read, never set: a card that can never fire), `unused`.
 
@@ -59,6 +63,10 @@ Pursuit or Role a Life can take that has few cards, a stage of life that repeats
 never read. A gap the design does not need yet (a scene tag no art uses, a faith the world data barely
 has) is a note, not a priority. Say so rather than padding the list.
 
+The targets are the user's stated goal for a rich game: plan against `missing`, not only against the
+median. The report's "Mục tiêu cuối" table lists the dimensions from least to most reached. Change
+`assets/targets.yml` only when the user or the design changes the goal, and say so.
+
 ## 4. Write the insights into the report
 
 Copy the structure of `assets/insights.html` (Summary, Strong areas, Biggest gaps, Next steps, Reading
@@ -66,7 +74,9 @@ the numbers). Write it in the chat's language, as HTML, and replace the `<!-- IN
 the generated `.html` with it (Edit the file; the marker appears once). Rules:
 
 - Every number comes from the JSON. Quote the item's label and key.
-- Next steps: 5–7 items, ranked High / Medium / Low. Each one names the dimension and item, about how many
+- Start the summary with the overall progress to the targets and its change since the last report.
+- Next steps: 5–7 items, ranked High / Medium / Low, ordered mostly by the cards missing to the target
+  where players meet the gap (a Territory × period cell, a Pursuit, an Occupation) before the rest. Each one names the dimension and item, about how many
   cards to add and of which kind, the target file under `content/` (an existing file when one fits), and
   why now (the roadmap item or design goal it serves).
 - New cards are always `status: draft`; content work follows `docs/workflow.md` (briefs, the content

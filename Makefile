@@ -73,7 +73,7 @@ polish-todo:
 # Coverage report for the content-coverage skill: cards per Territory, period, Pursuit, Occupation, Faith, Realm…
 # against each catalog. COVERAGE_LANG=en for English labels.
 content-coverage:
-	cd tools && go run ./contentcoverage -out-dir ../docs/reports -template ../.agents/skills/content-coverage/assets/report.html -lang $(or $(COVERAGE_LANG),vi) ../content
+	cd tools && go run ./contentcoverage -out-dir ../docs/reports -template ../.agents/skills/content-coverage/assets/report.html -targets ../.agents/skills/content-coverage/assets/targets.yml -lang $(or $(COVERAGE_LANG),vi) ../content
 
 content-release:
 	cd tools && go run ./contentlint -release ../content

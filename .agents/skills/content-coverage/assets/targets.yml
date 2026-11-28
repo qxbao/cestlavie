@@ -1,0 +1,41 @@
+# Final content targets: how many cards each item should have for the game to feel rich.
+# The coverage report shows every item against its target and how many cards are still missing.
+#
+# Yardstick: a 70-year Life meets about 25–35 decisions and one or two lines a year. The game is
+# "rich" when a player can live about ten Lives in the same Territory and era without meeting most
+# cards twice. Pursuits aim at the depth of the fullest paths today (monk, healer, artist: ~29).
+# Change a number here when the design changes; the report reads this file on every run.
+#
+# Per dimension: `each` is the target of every catalog item, `items` overrides single items.
+# Dimensions without an entry (period, sector, tone, file, scene) are shown without a target.
+dimensions:
+  kind:
+    items: {event: 600, decision: 3000, moment: 1500, afterlife_event: 500, afterlife_moment: 600, quest_step: 300, crossing: 80}
+  # Cards of the Territory itself (brief, condition or per-Territory file); the matrix below splits them by period.
+  territory: {each: 450}
+  # Age bands weighted by their length in years (childhood 13, youth 12, adult 35, elder ~20).
+  stage:
+    items: {childhood: 1100, youth: 1300, adult: 2600, elder: 1600}
+  pursuit: {each: 30}
+  # Rank cards and occupation conditions: about two cards of its own per rank on top of the shared ones.
+  occupation: {each: 8}
+  faith:
+    each: 25
+    items: {jewish: 15, other: 10}
+  conversion: {each: 3}
+  scenario: {each: 12}
+  cosmology:
+    items: {underworld: 500, christianity: 400, islam: 300, norse: 300}
+  realm: {each: 30}
+  role: {each: 25}
+  # Each fact set by at least one card and read by two or three.
+  fact: {each: 4}
+
+# Territory × period: cards of one Territory meetable in one period, about two per year of the period.
+matrix:
+  "1850-1900": 100
+  "1900-1945": 90
+  "1945-1975": 60
+  "1975-2000": 50
+  "2000-2025": 50
+  "2025-2075": 100
