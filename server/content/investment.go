@@ -103,33 +103,33 @@ func (g LifestyleGroup) Option(id string) *LifestyleOption {
 // BusinessRules are the numbers every Business type shares. Multipliers and cuts apply to a type's own
 // closure risk and profit quality; money is in years of the Territory-year's median income.
 type BusinessRules struct {
-	MaxStakes        int      `yaml:"max_stakes"`         // businesses held at once
-	LeadingSize      int      `yaml:"leading_size"`       // the size of a leading firm, which no recession closes
-	FirstYearClosure float64  `yaml:"first_year_closure"` // closure multiplier in the first year
-	RecessionClosure float64  `yaml:"recession_closure"`  // closure multiplier in a recession, but for a leading firm
-	LeadingClosure   float64  `yaml:"leading_closure"`    // closure multiplier of a leading firm
-	RecessionDrop    float64  `yaml:"recession_drop"`     // a fall of GDP per person (share) that counts as a recession
-	ExperienceYears  int      `yaml:"experience_years"`   // years in the trade that give the full benefit
-	ExperienceCut    float64  `yaml:"experience_cut"`     // the most that experience takes off the closure risk
-	SkillCut         float64  `yaml:"skill_cut"`          // the most the commerce Skill takes off
-	EducationCut     float64  `yaml:"education_cut"`      // the most Knowledge takes off (and the least it adds)
-	StaffWage        float64  `yaml:"staff_wage"`         // yearly pay of one worker
-	StaffCapacity    float64  `yaml:"staff_capacity"`     // the capacity one worker adds, 1 being the owner full time
-	StaffPerSize     int      `yaml:"staff_per_size"`     // workers a size can hold
-	PartTime         float64  `yaml:"part_time"`          // the capacity of an owner who also holds a job
-	SellRate         float64  `yaml:"sell_rate"`          // the share of its value a sale brings
-	CloseRecovery    float64  `yaml:"close_recovery"`     // the share of its value a closure gives back
+	MaxStakes        int     `yaml:"max_stakes"`         // businesses held at once
+	LeadingSize      int     `yaml:"leading_size"`       // the size of a leading firm, which no recession closes
+	FirstYearClosure float64 `yaml:"first_year_closure"` // closure multiplier in the first year
+	RecessionClosure float64 `yaml:"recession_closure"`  // closure multiplier in a recession, but for a leading firm
+	LeadingClosure   float64 `yaml:"leading_closure"`    // closure multiplier of a leading firm
+	RecessionDrop    float64 `yaml:"recession_drop"`     // a fall of GDP per person (share) that counts as a recession
+	ExperienceYears  int     `yaml:"experience_years"`   // years in the trade that give the full benefit
+	ExperienceCut    float64 `yaml:"experience_cut"`     // the most that experience takes off the closure risk
+	SkillCut         float64 `yaml:"skill_cut"`          // the most the commerce Skill takes off
+	EducationCut     float64 `yaml:"education_cut"`      // the most Knowledge takes off (and the least it adds)
+	StaffWage        float64 `yaml:"staff_wage"`         // yearly pay of one worker
+	StaffCapacity    float64 `yaml:"staff_capacity"`     // the capacity one worker adds, 1 being the owner full time
+	StaffPerSize     int     `yaml:"staff_per_size"`     // workers a size can hold
+	PartTime         float64 `yaml:"part_time"`          // the capacity of an owner who also holds a job
+	SellRate         float64 `yaml:"sell_rate"`          // the share of its value a sale brings
+	CloseRecovery    float64 `yaml:"close_recovery"`     // the share of its value a closure gives back
 	// A one-person shop of the first size has no buyer for the business itself: a sale brings only its fittings and
 	// stock, SmallSaleRate of the value (at most SellRate), with SmallSaleTitle on the sell action.
-	SmallSaleRate  float64 `yaml:"small_sale_rate"`
-	SmallSaleTitle string  `yaml:"small_sale_title"`
-	SmallSaleText  string  `yaml:"small_sale_text"` // {title} is the business
-	BorrowRatio      float64  `yaml:"borrow_ratio"`       // the share of its value that can be borrowed against it
-	RaidHeat         float64  `yaml:"raid_heat"`          // raid risk added by each Heat point of a dark business
-	OfferSize        int      `yaml:"offer_size"`         // how many types the offer card lists
-	DarkOfferHeat    int      `yaml:"dark_offer_heat"`    // Heat or Underworld ties that bring dark types onto the card
-	Stages           []string `yaml:"stages"`             // the name of each size, smallest first
-	GoodYear         []string `yaml:"good_year"`          // yearly lines; {title} is the business
+	SmallSaleRate    float64  `yaml:"small_sale_rate"`
+	SmallSaleTitle   string   `yaml:"small_sale_title"`
+	SmallSaleText    string   `yaml:"small_sale_text"` // {title} is the business
+	BorrowRatio      float64  `yaml:"borrow_ratio"`    // the share of its value that can be borrowed against it
+	RaidHeat         float64  `yaml:"raid_heat"`       // raid risk added by each Heat point of a dark business
+	OfferSize        int      `yaml:"offer_size"`      // how many types the offer card lists
+	DarkOfferHeat    int      `yaml:"dark_offer_heat"` // Heat or Underworld ties that bring dark types onto the card
+	Stages           []string `yaml:"stages"`          // the name of each size, smallest first
+	GoodYear         []string `yaml:"good_year"`       // yearly lines; {title} is the business
 	HardYear         []string `yaml:"hard_year"`
 	FirstYearFailure []string `yaml:"first_year_failure"`
 }
