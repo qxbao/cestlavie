@@ -123,3 +123,35 @@ facts:
       - { id: me, label: "Các con sống cùng bạn" }
       - { id: ex, label: "Các con sống cùng người cũ", apart_from: [child] }
       - { id: shared, label: "Các con ở luân phiên hai nhà" }
+
+  # Illness arcs (life.yml `illness`, content/events/illness.yml, content/moments/illness.yml). illness is the active
+  # disease; illness_stage whether it is only felt (symptoms) or named (diagnosed); illness_care the care chosen on
+  # the diagnosis card; illness_early whether a check-up caught it early; survivor a Life that got through one.
+  # hypertension and diabetes are chronic conditions the Life knows of (found at a check-up or by chance).
+  - id: illness
+    values:
+      - { id: lung_cancer, label: "Đang chữa ung thư phổi" }
+      - { id: cancer, label: "Đang chữa ung thư" }
+      - { id: heart, label: "Đang chữa bệnh tim" }
+      - { id: stroke, label: "Đang hồi phục sau đột quỵ" }
+      - { id: liver, label: "Đang chữa bệnh gan" }
+      - { id: kidney, label: "Đang chữa bệnh thận" }
+      - { id: dementia, label: "Đang sống với chứng sa sút trí tuệ" }
+  - id: illness_stage
+    values:
+      - { id: symptoms, label: "Đã có triệu chứng, chưa rõ bệnh" }
+      - { id: diagnosed, label: "Đã biết bệnh" }
+  - id: illness_care
+    values:
+      - { id: none, label: "Không chữa trị" }
+      - { id: traditional, label: "Chữa theo cách cổ truyền" }
+      - { id: standard, label: "Điều trị theo phác đồ" }
+      - { id: intensive, label: "Điều trị chuyên sâu" }
+  - id: illness_early
+    label: "Bệnh được phát hiện sớm"
+  - id: survivor
+    label: "Đã vượt qua một cơn bệnh nặng"
+  - id: hypertension
+    label: "Bị cao huyết áp"
+  - id: diabetes
+    label: "Bị tiểu đường"

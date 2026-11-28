@@ -227,6 +227,8 @@ type Life struct {
 	factYear        map[string]int // the year each set fact last changed, for `fact_age` in the stat adaptation
 	factsDirty      bool           // the facts changed since the last Year snapshot
 	plans           []plan
+	illnessSince    int             // the year the active illness arc began
+	chronicHidden   map[string]bool // chronic conditions the Life has but does not know yet
 }
 
 // Start begins a new Life. The zero Birth draws the year (uniformly over the World range) and
@@ -540,16 +542,26 @@ func (l *Life) stepYear() Year {
 		q = 1
 	} else {
 		healthMod := 1 + float64(l.c.Life.StartStats[content.StatHealth]-l.stats.Health)/100
-		q = 1 - math.Pow(1-q, l.hazard*math.Max(healthMod, 0.2))
+		q = 1 - math.Pow(1-q, l.hazard*l.riskMult(age)*math.Max(healthMod, 0.2))
 	}
+	q = l.withArc(q)
 	if l.rng.Float64() < q {
-		return l.recordDeath(y, l.drawDeathCause(conditions.CauseMix, scenarios))
+		if d := l.activeDisease(); d != nil { // death in an illness arc: the arc fixes the cause
+			return l.recordDeath(y, d.Cause)
+		}
+		cause := l.drawDeathCause(conditions.CauseMix, scenarios)
+		arc, started := l.beginArc(cause, age)
+		if !started {
+			return l.recordDeath(y, cause)
+		}
+		y.Entries = append(y.Entries, arc...) // a long illness plays this death out instead of a sudden one
 	}
 	if age == 0 { // a newborn has no events
 		l.seal(&y)
 		l.year++
 		return y
 	}
+	y.Entries = append(y.Entries, l.advanceIllness(age)...)
 
 	if e, gifted := l.leaveHome(); gifted {
 		y.Entries = append(y.Entries, e)

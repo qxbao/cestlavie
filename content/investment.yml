@@ -1035,3 +1035,17 @@ lifestyle:
         cost: 0.01
         effects: {happiness: 1}
         every: 2
+  # Check-ups (ADR 0013 decision 4): the rates are in life.yml `illness.screening`.
+  - id: checkup
+    title: "Khám sức khỏe"
+    text: "Chỉ đi khám khi thấy đau thì tiết kiệm, nhưng bệnh âm thầm có thể bị bỏ sót. Khám định kỳ tốn thêm mỗi năm, bù lại dễ phát hiện sớm huyết áp cao, tiểu đường hay một khối u còn nhỏ."
+    default: when_ill
+    options:
+      - id: when_ill
+        title: "Khi nào đau mới đi"
+        text: "Đi khám khi có triệu chứng."
+      - id: regular
+        title: "Khám định kỳ"
+        text: "Mỗi năm một lần, từ tuổi ba mươi. Tốn thêm, nhưng bệnh dễ được phát hiện sớm."
+        when: 'year >= 1950'
+        cost: 0.008

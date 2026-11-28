@@ -154,6 +154,8 @@ type Life struct {
 	SystemLines *SystemLines  `yaml:"system_lines"`
 	// Repetition keeps the same lines and cards from coming again and again (ADR 0013); optional.
 	Repetition *Repetition `yaml:"repetition"`
+	// Illness configures the illness arcs (illness.go); optional.
+	Illness Illness `yaml:"illness"`
 }
 
 // Household configures the family's money, kept apart from the Life's own until it leaves home (ADR 0011).
@@ -203,6 +205,8 @@ type MortalityModifiers struct {
 	IncomeExponent float64 `yaml:"income_exponent"`
 	// Standing is the relative hazard of each Birth Standing, normalised over the Territory–year's shares.
 	Standing map[string]float64 `yaml:"standing"`
+	// SocialTies raises the hazard of a Life with few ties after FromAge (optional, illness.go).
+	SocialTies *SocialTies `yaml:"social_ties"`
 }
 
 // Outcome is a weighted result.
@@ -459,6 +463,8 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	b.loadMoments(files, add)
 	b.loadAfterlifeMoments(files, add)
 	b.checkMomentConfig(add)
+	b.checkIllness(add)
+	b.checkSocialTies(add)
 	b.linkRankCards(func(err error) { add("occupations.yml", err) })
 	if b.Life.Debt != nil {
 		for _, id := range []string{DebtOfferID, DebtDueID} {
@@ -674,6 +680,9 @@ func (b *Bundle) checkLife(add func(file string, err error)) {
 		bad("death_text must contain one {cause} placeholder")
 	}
 	causes := slices.Concat(DeathCauseIDs[:], specialDeathCauses)
+	for _, d := range l.Illness.Diseases {
+		causes = append(causes, d.Cause) // an arc may end in a cause of its own (stroke, dementia…)
+	}
 	for _, id := range causes {
 		if strings.TrimSpace(l.DeathCauses[id]) == "" {
 			bad("death_causes missing text for %q", id)

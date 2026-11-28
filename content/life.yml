@@ -6,6 +6,16 @@ mortality_modifiers:
   income_exponent: 0.12
   # Relative hazard of each Birth Standing (normalised over the Territory–year's shares).
   standing: { free: 1.0, slave: 1.6, serf: 1.3, caste: 1.25, persecuted: 1.3 }
+  # Few ties raise the hazard after from_age (1in8b v0.5.80: no spouse and no children at 60 is about 1–1.5 years shorter).
+  # The multipliers stack (no partner, no child, and neither at all) and the product is capped by max.
+  social_ties:
+    from_age: 60
+    no_partner: 1.05
+    no_children: 1.03
+    alone: 1.04
+    low_relations: 1.06
+    relations_below: 30
+    max: 1.3
 start_stats:
   health: 70
   happiness: 50
@@ -141,6 +151,198 @@ death_causes:
   end_of_worlds: biến cố diệt vong tam giới
   perinatal: biến chứng sơ sinh
   maternal: biến chứng khi sinh con
+  # Causes only an illness arc ends in (the `illness` block below).
+  stroke: đột quỵ
+  kidney_disease: suy thận
+  dementia: chứng sa sút trí tuệ
+# Illness arcs (ADR 0013 decision 4, docs/game-design.md "Illness arcs"). A sudden death draw whose cause is `from`
+# becomes this arc with chance `share` (at an eligible age, sex, Territory and year). The arc raises the yearly death
+# chance (`death_chance`, times `escalate` per year, times the care's death_mult) and fixes the death cause. Standard and
+# intensive care exist only from `care_from`; screening can catch a screenable disease early from that year on.
+# Care costs are yearly, in years of median income, before the discounts of public health care.
+illness:
+  escalate: 1.25
+  early_death_mult: 0.5
+  early_remission_mult: 2
+  survivor_hazard: 1.15
+  diseases:
+    - id: lung_cancer
+      label: ung thư phổi
+      from: lung_cancer
+      cause: lung_cancer
+      share: 0.7
+      min_age: 35
+      max_age: 110
+      screenable: true
+      delay_years: [1, 2]
+      death_chance: 0.28
+      remission_chance: 0.06
+      care_from: 1960
+      health_loss: 3
+      diagnosis: illness_dx_lung_cancer
+      symptoms: "Bạn ho dai dẳng nhiều tuần liền, hơi thở ngắn dần và người sút cân. Bạn tự nhủ chắc chỉ là cảm lạnh kéo dài."
+      early: "Buổi khám định kỳ cho thấy một vết mờ nhỏ ở phổi. Bác sĩ nói phát hiện sớm là một điều may."
+      remission: "Các lần khám sau đó đều tốt hơn. Bác sĩ nói bệnh đã lui, nhưng bạn vẫn cần được theo dõi đều đặn."
+    - id: cancer
+      label: ung thư
+      from: cancer
+      cause: cancer
+      share: 0.75
+      min_age: 25
+      max_age: 110
+      screenable: true
+      delay_years: [1, 2]
+      death_chance: 0.22
+      remission_chance: 0.12
+      care_from: 1950
+      health_loss: 3
+      diagnosis: illness_dx_cancer
+      symptoms: "Bạn sờ thấy một chỗ cứng bất thường, người mệt mỏi và ăn không ngon. Bạn chưa muốn nghĩ đến điều xấu nhất."
+      early: "Buổi khám định kỳ phát hiện một khối u nhỏ khi bạn còn chưa thấy triệu chứng nào. Bác sĩ nói phát hiện sớm là một điều may."
+      remission: "Kết quả mới nhất cho thấy bệnh đã lui. Bác sĩ dặn bạn vẫn phải tái khám đều đặn."
+    - id: heart
+      label: bệnh tim
+      from: cardiovascular
+      cause: cardiovascular
+      share: 0.4
+      min_age: 40
+      max_age: 110
+      screenable: true
+      delay_years: [0, 2]
+      death_chance: 0.2
+      remission_chance: 0.04
+      care_from: 1960
+      health_loss: 2
+      diagnosis: illness_dx_heart
+      symptoms: "Bạn hay tức ngực và hụt hơi mỗi khi leo dốc hay lên cầu thang. Cơn đau qua nhanh nên bạn chưa nói với ai."
+      early: "Buổi khám định kỳ cho thấy tim bạn đang yếu đi dù bạn chưa thấy đau. Bác sĩ nói còn kịp chữa."
+      remission: "Tim bạn ổn định trở lại sau thời gian điều trị. Bạn học cách sống chậm hơn và lắng nghe cơ thể."
+    - id: stroke
+      label: đột quỵ
+      from: cardiovascular
+      cause: stroke
+      share: 0.35
+      min_age: 45
+      max_age: 110
+      delay_years: [0, 0]
+      death_chance: 0.3
+      remission_chance: 0.1
+      care_from: 1960
+      health_loss: 3
+      diagnosis: illness_dx_stroke
+      symptoms: "Một bên tay bạn bỗng yếu đi và lời nói líu lại. Người nhà hốt hoảng đưa bạn đi cấp cứu."
+      early: "Buổi khám định kỳ ghi nhận dấu hiệu bất thường ở mạch máu. Bác sĩ dặn bạn phải điều trị ngay."
+      remission: "Bạn hồi phục dần, từng chút một. Tay đã cử động được và lời nói cũng rõ hơn."
+    - id: liver
+      label: bệnh gan
+      from: liver_disease
+      cause: liver_disease
+      share: 0.7
+      min_age: 30
+      max_age: 110
+      screenable: true
+      delay_years: [1, 2]
+      death_chance: 0.25
+      remission_chance: 0.03
+      care_from: 1970
+      health_loss: 2
+      diagnosis: illness_dx_liver
+      symptoms: "Bạn thấy mệt, chán ăn, bụng chướng và da hơi vàng. Người nhà bảo bạn nên đi khám."
+      early: "Xét nghiệm trong buổi khám định kỳ cho thấy gan bạn đang tổn thương dù bạn chưa thấy khó chịu. Bác sĩ nói còn kịp chữa."
+      remission: "Gan bạn khá lên rõ rệt. Bác sĩ dặn bạn giữ nếp sống lành mạnh để bệnh không quay lại."
+    - id: kidney
+      label: bệnh thận
+      from: other
+      cause: kidney_disease
+      share: 0.12
+      min_age: 45
+      max_age: 110
+      screenable: true
+      delay_years: [1, 2]
+      death_chance: 0.2
+      remission_chance: 0
+      care_from: 1965
+      health_loss: 2
+      diagnosis: illness_dx_kidney
+      symptoms: "Chân bạn phù lên mỗi chiều, người mệt và nước tiểu đổi màu. Bạn nghĩ chắc do làm việc quá sức."
+      early: "Xét nghiệm trong buổi khám định kỳ cho thấy thận bạn đang yếu dần dù bạn chưa thấy khó chịu. Bác sĩ nói còn kịp chữa."
+      remission: "Thận bạn hoạt động ổn định hơn. Bạn biết sự ổn định này cần được giữ gìn từng ngày."
+    - id: dementia
+      label: sa sút trí tuệ
+      from: other
+      cause: dementia
+      share: 0.18
+      min_age: 65
+      max_age: 110
+      delay_years: [1, 3]
+      death_chance: 0.18
+      remission_chance: 0
+      care_from: 1980
+      health_loss: 1
+      diagnosis: illness_dx_dementia
+      symptoms: "Bạn hay quên những việc vừa làm và có lúc lạc lối trên con đường quen. Người thân bắt đầu để ý và lo lắng."
+      early: "Buổi khám định kỳ ghi nhận trí nhớ của bạn đang suy giảm. Bác sĩ nói bạn cần được theo dõi sớm."
+      remission: "Triệu chứng không nặng thêm nữa. Bạn và người thân biết rằng những ngày tốt hơn vẫn còn sẽ đến."
+  # How an illness is treated. `modern` care works only from the disease's care_from; before that it counts as none.
+  care:
+    - { id: none, death_mult: 1.15, remission_mult: 0.3, cost: 0 }
+    - id: traditional
+      death_mult: 0.95
+      remission_mult: 0.6
+      cost: 0.02
+      text: "Bạn tiếp tục dùng thuốc và bài thuốc dân gian theo lời người quen mách. Chi phí không nhiều, nhưng bạn cũng không chắc nó giúp được bao nhiêu."
+    - id: standard
+      modern: true
+      death_mult: 0.6
+      remission_mult: 1
+      cost: 0.15
+      text: "Bạn đều đặn đến bệnh viện điều trị theo hướng dẫn của bác sĩ. Việc này tốn kém, nhưng bạn có người đồng hành."
+    - id: intensive
+      modern: true
+      death_mult: 0.4
+      remission_mult: 1.6
+      cost: 0.6
+      text: "Bạn theo phương án điều trị tốt nhất có thể, ở những cơ sở chuyên sâu. Khoản chi rất lớn, nhưng bạn muốn thử mọi cách."
+  # Public health care and insurance: the smallest multiplier that applies is the share of the cost the Life pays.
+  cost_discounts:
+    - { territories: [uk], from_year: 1948, mult: 0.05 }
+    - { territories: [russia], from_year: 1930, to_year: 1991, mult: 0.05 }
+    - { territories: [russia], from_year: 1993, mult: 0.5 }
+    - { territories: [china], from_year: 1950, to_year: 1979, mult: 0.25 }
+    - { territories: [china], from_year: 2009, mult: 0.5 }
+    - { territories: [vietnam_north, vietnam_north_central], from_year: 1955, to_year: 1989, mult: 0.25 }
+    - { territories: [vietnam_north, vietnam_north_central, vietnam_south, vietnam_south_central], from_year: 2009, mult: 0.5 }
+    - { territories: [usa], from_year: 1966, mult: 0.7 }
+    - { territories: [india], from_year: 2018, mult: 0.7 }
+  # The "Khám sức khỏe" lifestyle option (content/investment.yml): finds hidden chronic conditions and catches a
+  # screenable disease early.
+  screening:
+    group: checkup
+    option: regular
+    min_age: 30
+    find_chance: 0.5
+    early_chance: 0.55
+  # Chronic conditions: found only at a check-up, or by chance (`find_chance`) when they bring the Life to a doctor.
+  # Until known they raise the hazard by `hazard`; once known and treated, by `known_hazard`.
+  chronic:
+    - id: hypertension
+      from_year: 1930
+      onset: [{ to: 39, chance: 0.004 }, { to: 59, chance: 0.015 }, { to: 120, chance: 0.03 }]
+      find_chance: 0.06
+      hazard: 1.25
+      known_hazard: 1.08
+      found: "Bác sĩ đo huyết áp và nói huyết áp của bạn đã cao từ lâu. Bạn chưa thấy đau gì, nhưng từ nay phải ăn mặn ít hơn và uống thuốc đều."
+    - id: diabetes
+      from_year: 1925
+      onset: [{ to: 39, chance: 0.003 }, { to: 59, chance: 0.01 }, { to: 120, chance: 0.02 }]
+      find_chance: 0.05
+      hazard: 1.3
+      known_hazard: 1.1
+      found: "Xét nghiệm cho thấy đường trong máu bạn cao hơn mức bình thường. Bạn sẽ phải để ý bữa ăn và theo dõi đều từ nay."
+  # Diet (lifestyle group `diet`): the hazard of the whole Life and the onset of chronic conditions.
+  risk_mods:
+    - { group: diet, option: light, mult: 0.95 }
+    - { group: diet, option: eating_out, mult: 1.03 }
 # Neutral Deeds a Life records; the Faith interprets them at Judgment (ADR 0002).
 deeds: [theft, bribery, violence, fraud, charity, devotion, study, trade, service, baptism, gambling]
 figures:
