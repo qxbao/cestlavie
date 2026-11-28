@@ -4,13 +4,13 @@
  */
 export const vi = {
   welcome: {
-    open: "Giới thiệu và cảnh báo nội dung",
-    intro: "Bạn sống qua hết Kiếp này đến Kiếp khác, từ lúc chào đời đến Phán xét, rồi bước vào Hậu kiếp. Mỗi lựa chọn đều có thể để lại dấu vết sang tận Kiếp sau.",
-    warning: "Cảnh báo nội dung 18+",
-    themes: "Câu chuyện có đề cập đến chiến tranh, tội phạm, chế độ nô lệ, ma túy cùng nhiều mảng tối khác.",
-    boundaries: "Trò chơi tuyệt đối không có nội dung tình dục liên quan đến trẻ vị thành niên, cũng không chỉ dẫn hành vi nguy hiểm hay phạm pháp ngoài đời.",
-    gentle: "Nếu muốn nhẹ nhàng hơn, bạn có thể bật «Bớt cảnh nặng» ngay lúc này hoặc bất cứ khi nào trong menu ⋯. Bạn cũng sẽ thấy các đường dây hỗ trợ ở đó, và bên cạnh những cảnh khó khăn.",
-    acknowledge: "Tôi đã đọc",
+    open: "Giới thiệu và cảnh báo 18+",
+    title: "Trước khi bắt đầu",
+    intro: "Bạn sống hết Kiếp này đến Kiếp khác: chết đi, qua Phán xét và Hậu kiếp, rồi đầu thai lại. Điều bạn chọn hôm nay có thể theo bạn sang Kiếp sau.",
+    warning: "Dành cho người từ 18 tuổi.",
+    themes: "Trong game có chiến tranh, tội ác, ma túy, nô lệ và nhiều chuyện đau lòng khác.",
+    boundaries: "Không có nội dung tình dục với trẻ vị thành niên, và không hướng dẫn làm điều nguy hiểm hay phạm pháp ngoài đời.",
+    acknowledge: "Đã hiểu",
   },
   dismissHint: "Đã hiểu",
   offline: "Cần kết nối mạng",
@@ -63,7 +63,7 @@ export const vi = {
   // Safety (ADR 0013 decision 10): the heavy-scene setting and the help-line box. The numbers come from the server.
   safety: {
     gentle: "Bớt cảnh nặng",
-    gentleHint: "Bỏ bớt những cảnh nặng nề như bạo lực, ma túy hay bạo hành. Thay đổi có hiệu lực từ lần bạn trả lời quyết định tiếp theo.",
+    gentleHint: "Bỏ bớt cảnh bạo lực, ma túy, bạo hành. Đổi lúc nào cũng được trong menu ⋯.",
     helpTitle: "Nếu bạn đang gặp khó khăn",
     helpIntro: "Bạn không phải đi một mình. Nếu bạn hoặc ai đó quanh bạn đang gặp nguy hiểm ngay lúc này, hãy gọi số khẩn cấp ở nơi bạn sống. Những đường dây dưới đây có người sẵn sàng lắng nghe.",
   },

@@ -442,9 +442,11 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
       <App api={fake} msPerYear={150} />
     </QueryClientProvider>,
   );
-  // The 18+ note sits next to the Start button and never blocks it; the full text is behind a disclosure.
+  // A first visit opens the intro and 18+ warning as a modal; it closes with "Đã hiểu" and stays a link afterwards.
   expect(screen.getByText(/Dành cho người từ 18 tuổi/)).toBeTruthy();
-  expect(screen.getByText("Giới thiệu và cảnh báo nội dung")).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Đã hiểu" }));
+  expect(screen.queryByText(/Dành cho người từ 18 tuổi/)).toBeNull();
+  expect(screen.getByRole("button", { name: "Giới thiệu và cảnh báo 18+" })).toBeTruthy();
   await expectAccessible(container);
   fireEvent.change(screen.getByLabelText("Tên Kiếp đầu (không bắt buộc)"), { target: { value: "An Bình" } });
   fireEvent.click(screen.getByRole("button", { name: "Đầu thai" }));

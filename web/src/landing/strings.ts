@@ -5,7 +5,6 @@ export const landingText = {
   start: "Đầu thai",
   starting: "Đang đầu thai…",
   heroLabel: "Một vòng Luân hồi: làng quê ban ngày, hoàng hôn, đêm, cõi âm, rồi bình minh có đứa trẻ chào đời",
-  noteShort: "Dành cho người từ 18 tuổi. Bấm Đầu thai nghĩa là bạn đã đọc cảnh báo nội dung.",
   noteMore: "Đọc đầy đủ cảnh báo",
   continueTitle: "Tiếp tục",
   continueHint: "Những Linh hồn đang đi dở.",

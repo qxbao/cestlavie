@@ -1,10 +1,10 @@
-// Loại đầu vào: trang đầu của thiết bị chưa từng chơi, cảnh báo 18+ nằm ngay cạnh nút Đầu thai và không chặn màn hình
+// Loại đầu vào: trang đầu của thiết bị chưa từng chơi, phần giới thiệu và cảnh báo 18+ tự mở thành một modal
 
 import { act, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { vi as labels } from "./i18n";
 
-test("a first visit shows the 18+ note beside the Start button instead of a blocking screen", async () => {
+test("a first visit opens the intro and 18+ warning as a modal over the landing", async () => {
   localStorage.clear();
   const root = document.createElement("div");
   root.id = "root";
