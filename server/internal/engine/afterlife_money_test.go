@@ -7,25 +7,35 @@ import (
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/seedsearch"
 )
 
-// tenCourtsSeed plays a Life that reaches the Ten Courts with an affordable Meng Po payment. It moved
-// from 10 to 18 when Occupation draws shifted the random stream, and to 16 when the schooling arc did (as for goldenAfterlifeMoney).
-const tenCourtsSeed = 34
+// tenCourts plays the lowest seed whose Life (with a family, see afterlifeOf) is judged into the Ten Courts, leaves
+// heirs behind and an estate whose funeral rite pays for Meng Po's soup (1,000,000,000 in Underworld money).
+func tenCourts(t *testing.T, c *content.Bundle) (*driver, uint64) {
+	t.Helper()
+	in := func(seed uint64) *driver {
+		if d := afterlifeOf(t, c, seed); d != nil && d.realm().ID == "ten_courts" && d.s.Afterlife().Heirs() > 0 &&
+			d.s.AfterlifeMoney().Balance >= 1_000_000_000 {
+			return d
+		}
+		return nil
+	}
+	seed, ok := seedsearch.First(1, 60, func(seed uint64) bool { return in(seed) != nil })
+	if !ok {
+		t.Fatal("no fixture Soul enters the Ten Courts with heirs")
+	}
+	return in(seed), seed
+}
 
 func TestAfterlifeSpendingDuringAdvance(t *testing.T) {
-	t.Skip("seed or golden moved with ADR 0013 wave 2; re-pin pending (docs/roadmap.md, final pass step 2)")
 	t.Parallel()
-	c := loadSample(t)
+	c := loadFixture(t)
 	c.Afterlife.Roles = nil
-	c.Events = slices.DeleteFunc(c.Events, func(e *content.Event) bool { return len(e.Realms) > 0 })
-	d := afterlifeOf(t, c, tenCourtsSeed)
-	if d == nil || d.realm().ID != "ten_courts" {
-		t.Fatal("the fixture needs a Soul in the Ten Courts")
-	}
+	d, seed := tenCourts(t, c)
 	years := d.s.AdvanceWithSpending()
 	if len(years) != 30 || d.s.Pending() != nil {
-		t.Fatalf("expected a capped stretch without a decision, got %d years", len(years))
+		t.Fatalf("expected a capped stretch without a decision, got %d years, pending %+v", len(years), d.s.Pending())
 	}
 	d.log = append(d.log, engine.AdvanceAction)
 	year := years[11]
@@ -36,7 +46,7 @@ func TestAfterlifeSpendingDuringAdvance(t *testing.T) {
 		t.Fatalf("expected an affordable year-12 quote and a later balance, got %+v", year)
 	}
 	choice := year.AfterlifeSpending[quote].ChoiceID
-	soul, err := engine.ReplaySoulBeforeChoice(c, tenCourtsSeed, cycleBirth, d.log, choice)
+	soul, err := engine.ReplaySoulBeforeChoice(c, seed, cycleBirth, d.log, choice)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -46,7 +56,7 @@ func TestAfterlifeSpendingDuringAdvance(t *testing.T) {
 	if soul.Afterlife().Year() != 12 || soul.AfterlifeMoney().Balance != year.AfterlifeMoney-100_000_000 {
 		t.Fatal("the purchase must debit the displayed year, with no income from later years")
 	}
-	replayed, err := engine.ReplaySoul(c, tenCourtsSeed, cycleBirth, append(d.log, choice))
+	replayed, err := engine.ReplaySoul(c, seed, cycleBirth, append(d.log, choice))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -58,17 +68,14 @@ func TestAfterlifeSpendingDuringAdvance(t *testing.T) {
 
 func TestMengPoPaymentSurvivesRebirth(t *testing.T) {
 	t.Parallel()
-	c := loadSample(t)
+	c := loadFixture(t)
 	spending := c.Afterlife.Cosmology("underworld").Money.Spending
 	i := slices.IndexFunc(spending, func(o content.AfterlifeSpend) bool { return o.Kind == content.SpendPotion })
 	if i < 0 {
 		t.Fatal("the Underworld needs a Meng Po payment")
 	}
 	spending[i].Chance = 99
-	d := afterlifeOf(t, c, tenCourtsSeed)
-	if d == nil || d.realm().ID != "ten_courts" {
-		t.Fatal("the fixture needs a Soul in the Ten Courts")
-	}
+	d, seed := tenCourts(t, c)
 	d.openGate()
 	d.choose(d.s.Gate().Options[0].ID)
 	options := d.s.AfterlifeMoneyOptions()
@@ -88,7 +95,7 @@ func TestMengPoPaymentSurvivesRebirth(t *testing.T) {
 	if record := d.s.Chronicle()[0]; !reflect.DeepEqual(record.AfterlifeDeeds, deeds) {
 		t.Fatalf("the completed Chronicle record lost the Deed: %+v", record)
 	}
-	replayed, err := engine.ReplaySoul(c, tenCourtsSeed, cycleBirth, d.log)
+	replayed, err := engine.ReplaySoul(c, seed, cycleBirth, d.log)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -98,9 +105,24 @@ func TestMengPoPaymentSurvivesRebirth(t *testing.T) {
 }
 
 func TestAfterlifeMoneyIncomeAndCurrency(t *testing.T) {
-	t.Skip("seed or golden moved with ADR 0013 wave 2; re-pin pending (docs/roadmap.md, final pass step 2)")
 	t.Parallel()
-	c := loadSample(t)
+	c := loadFixture(t)
+	judge := func(cosmology, realm string) {
+		c.Afterlife.Judgments = []*content.Judgment{{
+			Cosmology: cosmology, Faiths: content.FaithIDs,
+			Rules: []content.JudgmentRule{{Realm: realm, Text: "Phiên xử đã xong."}},
+		}}
+	}
+	// The Life leaves living descendants and an estate worth at least a median year, the scale of a funeral rite
+	// that endows even the coarsest currency (one Norse gold ring); the Underworld endows 10^9 for it.
+	judge("underworld", "ten_courts")
+	seed, ok := seedsearch.First(1, 60, func(seed uint64) bool {
+		d := afterlifeOf(t, c, seed)
+		return d != nil && d.s.Life().Money().NetWorth > 0 && d.s.Afterlife().Heirs() > 0 && d.s.AfterlifeMoney().Balance >= 1_000_000_000
+	})
+	if !ok {
+		t.Fatal("no seeded Life left an estate and living descendants")
+	}
 	for _, tc := range []struct {
 		cosmology, realm, pursuit string
 		denominations             []int64
@@ -112,20 +134,10 @@ func TestAfterlifeMoneyIncomeAndCurrency(t *testing.T) {
 	} {
 		t.Run(tc.cosmology, func(t *testing.T) {
 			// Run the same seeded Life for each Cosmology so estate and kin are comparable.
-			c.Afterlife.Judgments = []*content.Judgment{{
-				Cosmology: tc.cosmology, Faiths: content.FaithIDs,
-				Rules: []content.JudgmentRule{{Realm: tc.realm, Text: "Phiên xử đã xong."}},
-			}}
-			var d *driver
-			for seed := uint64(1); seed <= 40; seed++ {
-				d = afterlifeOf(t, c, seed)
-				if d != nil && d.s.Life().Money().NetWorth > 0 && d.s.Afterlife().Heirs() > 0 {
-					break
-				}
-				d = nil
-			}
+			judge(tc.cosmology, tc.realm)
+			d := afterlifeOf(t, c, seed)
 			if d == nil {
-				t.Fatal("no seeded Life left a positive estate and living descendants")
+				t.Fatal("the seeded Life dissolved")
 			}
 			wallet, estate := d.s.AfterlifeMoney(), d.s.Life().Money()
 			if tc.pursuit != "" {

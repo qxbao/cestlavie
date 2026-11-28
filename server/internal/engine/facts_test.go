@@ -7,6 +7,7 @@ import (
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/seedsearch"
 )
 
 // driveTo plays a Soul on, answering every card with its first option, until the pending card is `id`.
@@ -38,29 +39,26 @@ func figureOf(l *engine.Life, role string) (engine.Figure, bool) {
 	return engine.Figure{}, false
 }
 
-// A card of the example arc (content/events/facts_examples.yml) sets facts, a plan and a partner; later cards read
+// A card of the fixture arc (testdata/fixture/events/facts.yml) sets facts, a plan and a partner; later cards read
 // the facts in their odds, the planned card arrives two years on, also after a reload from the choice log.
 func TestLifeFactsPlanAndPartnerSurviveReload(t *testing.T) {
-	t.Skip("seed or golden moved with ADR 0013 wave 2; re-pin pending (docs/roadmap.md, final pass step 2)")
 	t.Parallel()
-	c := loadSample(t)
+	c := loadFixture(t)
 	birth := engine.Birth{Year: 1975, Territory: "uk"}
-	var s *engine.Soul
-	var seed uint64
-	var log []string
-	for seed = 1; ; seed++ {
-		if seed > 200 {
-			t.Fatal("no seed reaches the first example card")
+	reaches := func(seed uint64) (*engine.Soul, []string, bool) {
+		s, err := engine.StartSoul(c, seed, birth)
+		if err != nil {
+			t.Error(err)
+			return nil, nil, false
 		}
-		var err error
-		if s, err = engine.StartSoul(c, seed, birth); err != nil {
-			t.Fatal(err)
-		}
-		var ok bool
-		if log, ok = driveTo(t, s, nil, "facts_example_split"); ok {
-			break
-		}
+		log, ok := driveTo(t, s, nil, "fx_facts_split")
+		return s, log, ok
 	}
+	seed, ok := seedsearch.First(1, 200, func(seed uint64) bool { _, _, ok := reaches(seed); return ok })
+	if !ok {
+		t.Fatal("no seed reaches the first fixture card")
+	}
+	s, log, _ := reaches(seed)
 	atSplit, startYear := slices.Clone(log), s.Life().Year()
 
 	if _, err := s.Choose("mother"); err != nil {
@@ -69,9 +67,7 @@ func TestLifeFactsPlanAndPartnerSurviveReload(t *testing.T) {
 	log = append(log, "mother")
 	var labels []string
 	for _, f := range s.Life().Facts() {
-		if f.ID != "edu" && f.ID != "best_friend" { // the schooling arc and the friendships set their own facts on the way
-			labels = append(labels, f.Label)
-		}
+		labels = append(labels, f.Label)
 	}
 	if want := []string{"Cha mẹ đã ly hôn", "Sống cùng mẹ"}; !slices.Equal(labels, want) {
 		t.Fatalf("facts after the choice = %v, want %v", labels, want)
@@ -81,7 +77,7 @@ func TestLifeFactsPlanAndPartnerSurviveReload(t *testing.T) {
 	}
 
 	// The plan: the next card arrives exactly two years later, whatever else was drawn in between.
-	log, ok := driveTo(t, s, log, "facts_example_next")
+	log, ok = driveTo(t, s, log, "fx_facts_next")
 	if !ok || s.Life().Year() != startYear+2 {
 		t.Fatalf("planned card not pending at %d (year %d)", startYear+2, s.Life().Year())
 	}
@@ -96,7 +92,7 @@ func TestLifeFactsPlanAndPartnerSurviveReload(t *testing.T) {
 	if p, ok := figureOf(s.Life(), content.RolePartner); !ok || p.Apart {
 		t.Fatalf("the card adds a partner who is not apart: %+v", p)
 	}
-	log, ok = driveTo(t, s, log, "facts_example_commit") // the `then` of the card above, gated by facts.dating and alive.partner
+	log, ok = driveTo(t, s, log, "fx_facts_commit") // the `then` of the card above, gated by facts.dating and alive.partner
 	if !ok {
 		t.Fatal("the partner card did not follow")
 	}
@@ -130,7 +126,7 @@ func TestLifeFactsPlanAndPartnerSurviveReload(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	midLog, ok = driveTo(t, mid, midLog, "facts_example_next")
+	midLog, ok = driveTo(t, mid, midLog, "fx_facts_next")
 	if !ok || mid.Life().Year() != startYear+2 {
 		t.Fatalf("after a reload the planned card is pending at year %d, want %d", mid.Life().Year(), startYear+2)
 	}

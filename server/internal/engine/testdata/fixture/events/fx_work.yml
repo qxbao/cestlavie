@@ -1,0 +1,14 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014), not game content: a closure card that dismisses a long-serving worker of the land or
+# a small shop, for the employment history of occupation_test.go.
+- id: fx_work_reduction
+  status: draft
+  title: Bớt người làm
+  text: Chủ chỗ làm cho hay từ mùa tới sẽ bớt người.
+  when: 'occupation_years >= 7 && occupation in ["field_worker", "farmhand", "herder", "orchard_worker", "dairy_worker", "carpenter", "shop_assistant", "mill_worker"]'
+  weight: 50
+  once: true
+  outcomes:
+    - weight: 1
+      text: Chủ trả nốt tiền công rồi bảo bạn thu xếp ra về.
+      employment: dismiss

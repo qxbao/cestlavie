@@ -433,6 +433,15 @@ const SalienceMajor = "major"
 // Majors lists the Life events with Salience "major", ordered by id.
 func (b *Bundle) Majors() []*Event { return b.majors }
 
+// KeepDraws narrows every random card draw (Life, major and Afterlife cards) to the events keep accepts. The other
+// events still resolve by id, so plans, follow-ups, diagnoses and debt cards keep working. Engine tests use it to
+// run on a fixture catalogue that adding shipped content never changes (ADR 0014).
+func (b *Bundle) KeepDraws(keep func(*Event) bool) {
+	drop := func(e *Event) bool { return !keep(e) }
+	b.Events = slices.DeleteFunc(slices.Clone(b.Events), drop)
+	b.majors = slices.DeleteFunc(slices.Clone(b.majors), drop)
+}
+
 // Load reads content from fsys (rooted at the content/ directory). It returns a joined error on any problem.
 func Load(fsys fs.FS) (*Bundle, error) {
 	var errs []error

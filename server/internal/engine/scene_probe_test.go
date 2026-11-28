@@ -454,7 +454,6 @@ func spTokenSets(scenes []map[string]any) []map[string]bool {
 }
 
 func TestSceneDescriptorProbe(t *testing.T) {
-	t.Skip("seed or golden moved with ADR 0013 wave 2; re-pin pending (docs/roadmap.md, final pass step 2)")
 	t.Parallel()
 	c := loadSandbox(t)
 
@@ -568,15 +567,17 @@ func TestSceneDescriptorProbe(t *testing.T) {
 	})
 
 	t.Run("Life year with a war event (overlay)", func(t *testing.T) {
+		// The fixture's war card (testdata/fixture) carries the fire overlay; nothing else in the fixture does.
+		fixture := loadSandboxFixture(t)
 		war := regexp.MustCompile(`(?i)war|fire|battle`)
 		found := false
 		for seed := uint64(1); seed <= 12 && !found; seed++ {
-			r := spPlayLife(t, c, seed, engine.Birth{Year: 1890, Territory: "uk"}, "military")
+			r := spPlayLife(t, fixture, seed, engine.Birth{Year: 1890, Territory: "uk"}, "military")
 			spRequireScenes(t, "military", r)
 			for _, y := range r.years {
-				hit := y.y.Decision != nil && y.y.Decision.EventID == "military_war"
+				hit := y.y.Decision != nil && y.y.Decision.EventID == "fx_military_war"
 				for _, e := range y.y.Entries {
-					hit = hit || e.EventID == "military_war"
+					hit = hit || e.EventID == "fx_military_war"
 				}
 				if !hit {
 					continue

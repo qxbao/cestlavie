@@ -1,0 +1,22 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014), not game content: an adult of southern Vietnam in the 1980s is asked to leave by boat
+# for the USA; the crossing always lands.
+- id: fx_boat_departure
+  status: draft
+  title: "Rời quê bằng đường biển"
+  text: "Người quen rủ bạn đi thuyền rời Việt Nam."
+  when: 'territory == "vietnam_south" && year >= 1980 && year <= 1989 && age >= 25 && age <= 40'
+  weight: 50
+  once: true
+  choices:
+    - id: fx_boat_go
+      label: "Đi cùng"
+      outcomes:
+        - weight: 1
+          text: "Thuyền cập bờ an toàn, bạn được nhận sang Mỹ định cư."
+          move_to: usa
+    - id: fx_boat_stay
+      label: "Ở lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại."

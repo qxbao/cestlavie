@@ -1,10 +1,12 @@
 package engine_test
 
 import (
+	"bytes"
+	"crypto/sha256"
 	"encoding/json"
+	"fmt"
 	"math"
 	"os"
-	"path/filepath"
 	"reflect"
 	"slices"
 	"strings"
@@ -12,10 +14,12 @@ import (
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/seedsearch"
 )
 
 // driver plays a Soul through the public API only, answering every decision by one fixed policy:
-// the first option, except that deliberate atheism is never confirmed (unless atheism is set).
+// the first option, except that deliberate atheism is never confirmed (unless atheism is set). The atheism and
+// Conversion cards are known by the end of their ids, so the fixture copies (fx_…) count as well.
 type driver struct {
 	t        *testing.T
 	c        *content.Bundle
@@ -41,16 +45,16 @@ func newDriver(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) *dr
 
 func (d *driver) pick(p *engine.Decision) string {
 	switch {
-	case p.EventID == "atheism_doubt" && !d.atheism:
+	case strings.HasSuffix(p.EventID, "atheism_doubt") && !d.atheism:
 		return "hold"
-	case p.EventID == "atheism_doubt":
+	case strings.HasSuffix(p.EventID, "atheism_doubt"):
 		return "ponder"
-	case p.EventID == "atheism_confirm" && !d.atheism:
+	case strings.HasSuffix(p.EventID, "atheism_confirm") && !d.atheism:
 		return "retreat"
-	case p.EventID == "atheism_confirm":
+	case strings.HasSuffix(p.EventID, "atheism_confirm"):
 		d.confirms++
 		return "confirm"
-	case strings.HasPrefix(p.EventID, "conversion_") && d.confirms > 0:
+	case strings.HasPrefix(strings.TrimPrefix(p.EventID, "fx_"), "conversion_") && d.confirms > 0:
 		if d.convert {
 			d.after++
 			return p.Choices[0].ID
@@ -400,27 +404,26 @@ func TestRebirthGateReplaysKinUpdate(t *testing.T) {
 	t.Fatal("no sample reached a chosen Gate with only the other Soul's lineage")
 }
 
-// A Conversion accepted after a confirmed atheism ends the atheism: the Life is judged by its new Faith.
-// A Conversion card still unseen after the atheism card is rare (a few Lives in a few hundred), so the
-// sample uses a birth whose seeds hold such Lives and stops at the first two.
+// A Conversion accepted after a confirmed atheism ends the atheism: the Life is judged by its new Faith. The fixture
+// offers the atheism card in youth and a Conversion later in the Life.
 func TestConversionAfterAtheismEndsIt(t *testing.T) {
-	t.Skip("seed or golden moved with ADR 0013 wave 2; re-pin pending (docs/roadmap.md, final pass step 2)")
 	t.Parallel()
-	c := loadSandbox(t)
-	seen := 0
-	for seed := uint64(1); seed <= 200 && seen < 2; seed++ {
+	c := loadSandboxFixture(t)
+	converted := func(seed uint64) *driver {
 		d := newDriver(t, c, seed, engine.Birth{Year: 1960, Territory: "india"})
 		d.atheism, d.convert = true, true
 		d.until(engine.StageJudgment)
 		if d.confirms > 0 && d.after > 0 && !d.s.Life().Atheist() { // a Conversion took
-			seen++
-			if d.s.Verdict().Dissolution {
-				t.Fatalf("seed %d: converted after atheism but the Soul dissolved", seed)
-			}
+			return d
 		}
+		return nil
 	}
-	if seen == 0 {
+	seed, ok := seedsearch.First(1, 200, func(seed uint64) bool { return converted(seed) != nil })
+	if !ok {
 		t.Fatal("no seed confirmed atheism and then converted")
+	}
+	if converted(seed).s.Verdict().Dissolution {
+		t.Fatalf("seed %d: converted after atheism but the Soul dissolved", seed)
 	}
 }
 
@@ -428,7 +431,7 @@ func TestConversionAfterAtheismEndsIt(t *testing.T) {
 // the Realm of its Territory's folk religion (here the Underworld).
 func TestOnlyConfirmedAtheismDissolves(t *testing.T) {
 	t.Parallel()
-	c := loadSandbox(t)
+	c := loadSandboxFixture(t)
 	dissolved, folk := 0, 0
 	for seed := uint64(1); seed <= 60; seed++ {
 		for _, atheism := range []bool{false, true} {
@@ -650,23 +653,45 @@ func playChain(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) (*d
 	return d, origin
 }
 
-func goldenAfterlifeMoney(t *testing.T, c *content.Bundle) map[string]any {
+// richTenCourts plays the Soul of seed to the Ten Courts and returns it when its Life left a rich descendant.
+func richTenCourts(t *testing.T, c *content.Bundle, seed uint64) *driver {
 	t.Helper()
-	const seed = 34 // a seed that reaches the Ten Courts with a rich descendant (re-picked after the schooling and love arcs)
 	d := afterlifeOf(t, c, seed)
-	if d == nil || d.realm().ID != "ten_courts" {
-		t.Fatal("the seeded Soul must enter the Ten Courts")
-	}
-	if !slices.ContainsFunc(d.s.Afterlife().Living(), func(f engine.Figure) bool {
+	if d == nil || d.realm().ID != "ten_courts" || !slices.ContainsFunc(d.s.Afterlife().Living(), func(f engine.Figure) bool {
 		return f.Alive && f.Generation > 0 && f.Wealth >= 70
 	}) {
-		t.Fatalf("the seeded Life must leave a rich descendant: %+v", d.s.Afterlife().Living())
+		return nil
+	}
+	return d
+}
+
+func goldenAfterlifeMoney(t *testing.T, c *content.Bundle, recorded uint64) map[string]any {
+	t.Helper()
+	// a seed that reaches the Ten Courts with a rich descendant and whose first guard bribe takes
+	seed := goldenSeed(t, recorded, 1, 2000, "afterlife money", func(seed uint64) bool {
+		d := richTenCourts(t, c, seed)
+		if d == nil {
+			return false
+		}
+		d.pursuit(0, "courts_serve", "")
+		d.s.Advance()
+		i := slices.IndexFunc(d.s.AfterlifeMoneyOptions(), func(o engine.AfterlifeSpendOption) bool { return o.ID == "bribe_guard" && o.Affordable })
+		if i < 0 {
+			return false
+		}
+		bribe, err := d.s.Choose(d.s.AfterlifeMoneyOptions()[i].ChoiceID)
+		return err == nil && len(bribe) == 1 && len(bribe[0].Effects) == 1
+	})
+	d := richTenCourts(t, c, seed)
+	if d == nil {
+		t.Fatalf("seed %d: the Soul must enter the Ten Courts with a rich descendant", seed)
 	}
 	opening := d.s.AfterlifeMoney().Balance
 	d.pursuit(0, "courts_serve", "")
 	years := d.s.Advance()
-	wantIncome := engine.AfterlifeIncome{Offerings: 750_000_000, Role: 100_000_000, Pursuit: 50_000_000}
-	if len(years) == 0 || years[0].AfterlifeIncome != wantIncome {
+	// A descendant of Wealth 70 or more makes offerings of at least 70 times the Underworld's 10,000,000 per Wealth.
+	if len(years) == 0 || years[0].AfterlifeIncome.Offerings < 700_000_000 ||
+		years[0].AfterlifeIncome.Role != 100_000_000 || years[0].AfterlifeIncome.Pursuit != 50_000_000 {
 		t.Fatalf("the first year must credit the rich descendant, Role and Pursuit: %#v", years)
 	}
 	quote := func(id string) engine.AfterlifeSpendOption {
@@ -738,14 +763,115 @@ func goldenAfterlifeMoney(t *testing.T, c *content.Bundle) map[string]any {
 	}
 }
 
-// The whole cycle is reproduced by replaying seed + first birth + action log, and matches the golden file.
-// goldenSoulSeed is the seed of the golden Life -> Afterlife -> Life chain, which runs on the shipped content (the
-// role tests run on the sandbox and pin roleSeed). It moves when new Life content shifts the random stream.
-const goldenSoulSeed = 31
+// goldenRecord holds the seeds the golden file recorded for its sections. The golden replay runs on the shipped
+// content on purpose (ADR 0014): a normal run replays these seeds, and `make golden` (-update) searches each section's
+// lowest qualifying seed again and rewrites the file, so a content change shows as a reviewed golden diff.
+type goldenRecord struct {
+	Seed           uint64 `json:"seed"`
+	AfterlifeMoney struct {
+		Seed uint64 `json:"seed"`
+	} `json:"afterlife_money"`
+	Employment struct {
+		Seed uint64 `json:"seed"`
+	} `json:"employment"`
+	Investments struct {
+		Seed uint64 `json:"seed"`
+	} `json:"investments"`
+	Migration map[string]struct {
+		Seed uint64 `json:"seed"`
+	} `json:"migration"`
+}
 
+const goldenPath, goldenFingerprintPath = "testdata/golden.json", "testdata/golden.sha256"
+
+// readGoldenRecord reads the seeds of the golden file; with -update it returns none, as every seed is searched again.
+func readGoldenRecord(t *testing.T) goldenRecord {
+	t.Helper()
+	var r goldenRecord
+	if *update {
+		return r
+	}
+	raw, err := os.ReadFile(goldenPath)
+	if err != nil {
+		t.Fatalf("golden file missing (run make golden): %v", err)
+	}
+	if err := json.Unmarshal(raw, &r); err != nil {
+		t.Fatal(err)
+	}
+	return r
+}
+
+// goldenSeed is the seed of a golden section: the recorded one, or with -update the lowest seed in [from, to] that
+// qualifies.
+func goldenSeed(t *testing.T, recorded, from, to uint64, section string, qualifies func(seed uint64) bool) uint64 {
+	t.Helper()
+	if !*update {
+		if recorded == 0 {
+			t.Fatalf("the golden file records no seed for %s (run make golden)", section)
+		}
+		return recorded
+	}
+	seed, ok := seedsearch.First(from, to, qualifies)
+	if !ok {
+		t.Fatalf("no seed in %d–%d shows the golden %s", from, to, section)
+	}
+	return seed
+}
+
+// goldenFingerprint is the fingerprint of the golden replay without its content version, which
+// TestWorkOutfitReplayProbe compares with testdata/golden.sha256.
+func goldenFingerprint(t *testing.T, raw []byte) string {
+	t.Helper()
+	var replay map[string]any
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder.UseNumber()
+	if err := decoder.Decode(&replay); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := replay["content_version"].(string); !ok {
+		t.Fatal("the golden replay must record its content version")
+	}
+	delete(replay, "content_version")
+	normalized, err := json.Marshal(replay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return fmt.Sprintf("%x", sha256.Sum256(normalized))
+}
+
+// goldenChainShows reports whether the Soul walked Life, Judgment, Afterlife and the Gate into a second Life, its Afterlife
+// held a Role promotion and a mortal crossing, and its first Life showed household income at 17 and its own at 18.
+func goldenChainShows(d *driver) bool {
+	if d.s.Lives() != 2 || d.s.Stage() != engine.StageLife {
+		return false
+	}
+	for _, want := range []engine.Stage{engine.StageLife, engine.StageJudgment, engine.StageAfterlife, engine.StageGate} {
+		if !d.seen[want] {
+			return false
+		}
+	}
+	var childIncome, adultIncome, crossing bool
+	for _, s := range d.segs {
+		for _, y := range s.Years {
+			if s.Stage == string(engine.StageLife) && !y.Died && y.Age > 0 {
+				childIncome = childIncome || y.Age == 17 && y.Money.HouseholdIncome && y.Money.IncomeRank > 50
+				adultIncome = adultIncome || y.Age == 18 && !y.Money.HouseholdIncome && y.Money.IncomeRank == 50
+			}
+			crossing = crossing || y.Decision != nil && y.Decision.Scene == engine.SceneCrossing
+		}
+	}
+	return childIncome && adultIncome && crossing && d.promoted()
+}
+
+// The whole cycle is reproduced by replaying seed + first birth + action log, and matches the golden file.
 func TestGoldenSoulReplay(t *testing.T) {
-	t.Skip("seed or golden moved with ADR 0013 wave 2; re-pin pending (docs/roadmap.md, final pass step 2)")
 	c := loadSample(t)
+	t.Cleanup(func() {
+		if t.Failed() {
+			t.Log("if the change is intended, regenerate the golden replay with `make golden` and review its diff")
+		}
+	})
+	recorded := readGoldenRecord(t)
 	t.Run("household below subsistence", func(t *testing.T) {
 		for seed := uint64(1); seed <= 30; seed++ {
 			l, err := engine.Start(c, seed, engine.Birth{Year: 1900, Territory: "uk"})
@@ -840,8 +966,13 @@ func TestGoldenSoulReplay(t *testing.T) {
 		}
 		t.Fatal("no seeded Life reached the reform with savings across all three deposit bands")
 	})
-	const seed, year = goldenSoulSeed, 1900
-	d, origin := playChain(t, c, seed, engine.Birth{Year: year, Territory: "uk"})
+	const year = 1900
+	birth := engine.Birth{Year: year, Territory: "uk"}
+	seed := goldenSeed(t, recorded.Seed, 1, 400, "chain", func(seed uint64) bool {
+		d, _ := playChain(t, c, seed, birth)
+		return goldenChainShows(d)
+	})
+	d, origin := playChain(t, c, seed, birth)
 	segs, log, soul := d.segs, d.log, d.s
 	if got, want := segs[0].Years[0].Stats.Wealth, 20*origin.IncomeFifth-10; got != want {
 		t.Fatalf("birth Wealth = %d, want the midpoint of the birth income fifth (%d)", got, want)
@@ -895,22 +1026,29 @@ func TestGoldenSoulReplay(t *testing.T) {
 		t.Fatalf("replay must carry the same Imprints and be reborn in the same place")
 	}
 
-	moneyChain := goldenAfterlifeMoney(t, c)
+	moneyChain := goldenAfterlifeMoney(t, c, recorded.AfterlifeMoney.Seed)
 	// The investment log also replays against the shipped catalogue (without the schooling arc) without test-only events.
 	shipped := loadPinned(t)
-	investments := goldenMortalInvestments(t, shipped)
-	migration := goldenMigration(t, shipped)
+	investments := goldenMortalInvestments(t, shipped, recorded.Investments.Seed)
+	migration := goldenMigration(t, shipped, recorded)
+	employment := playEmployment(t, c, goldenSeed(t, recorded.Employment.Seed, 1, 400, "employment", func(seed uint64) bool {
+		_, why := employmentHistory(t, c, seed)
+		return why == ""
+	}))
 	got, err := json.MarshalIndent(map[string]any{
 		"seed": seed, "birth_year": year, "origin": origin, "content_version": c.Version,
 		"actions": log, "imprints": soul.Imprints(), "segments": segs, "afterlife_money": moneyChain,
-		"employment": playEmployment(t, c), "investments": investments, "migration": migration,
+		"employment": employment, "investments": investments, "migration": migration,
 	}, "", " ")
 	if err != nil {
 		t.Fatal(err)
 	}
-	path := filepath.Join("testdata", "golden.json")
+	path := goldenPath
 	if *update {
 		if err := os.WriteFile(path, append(got, '\n'), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(goldenFingerprintPath, []byte(goldenFingerprint(t, got)+"\n"), 0o644); err != nil {
 			t.Fatal(err)
 		}
 	}

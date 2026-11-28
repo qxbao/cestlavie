@@ -15,6 +15,7 @@ import (
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/seedsearch"
 )
 
 type observedResidence struct {
@@ -130,7 +131,6 @@ var (
 )
 
 func TestResidenceMigrationByCard(t *testing.T) {
-	t.Skip("seed or golden moved with ADR 0013 wave 2; re-pin pending (docs/roadmap.md, final pass step 2)")
 	c := identityContent(t)
 	for _, route := range []migrationCohort{
 		{"1954 North-to-South migration/origin and destination history briefs", "vietnam_south", []string{"vietnam_north"}, 1929, 1954, 1956, false, true},
@@ -151,10 +151,10 @@ func TestResidenceMigrationByCard(t *testing.T) {
 				if residenceOf(startBirth(t, c, 1, b)).territory == "" {
 					t.Fatal("no public Residence to observe before taking a migration card")
 				}
-				for seed := uint64(1); seed <= 1024; seed++ {
-					if playMigrationCard(t, c, b, seed, route) {
-						return
-					}
+				// A migration card is one draw among the whole catalogue of its Territory and years: search the
+				// seeds in parallel for the first Life that takes it (ADR 0014), as the route grows rarer with content.
+				if _, ok := seedsearch.First(1, 8192, func(seed uint64) bool { return playMigrationCard(t, c, b, seed, route) }); ok {
+					return
 				}
 			}
 			t.Errorf("no replay from %v during %d–%d demonstrated %s", route.origins, route.first, route.last, route.kind)

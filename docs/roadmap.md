@@ -27,7 +27,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 
 **Final pass after wave 2** (in this order)
 1. Fix the 46 contentlint wording findings (`cd tools && go run ./contentlint -wording ../content`). Also fix the two probes that still expect old card counts (history notes ~300 vs 411, Abrahamic/Norse ~150 vs 464), and the three Norse cards that name a deity without `sensitive`.
-2. Re-pin every seed-pinned test and regenerate the golden replay and the `TestWorkOutfitReplayProbe` fingerprint once.
+2. ~~Re-pin every seed-pinned test~~ Done by ADR 0014: the skipped tests run on the fixture catalogue (`server/internal/engine/testdata/fixture`) or search seeds (`seedsearch.First`); `make golden` regenerates the golden replay and its fingerprint. The same pass fixed "Có con?" (`love_child_ask`), which only ~17% of married Lives met: the wedding now plans it two years on.
 3. Tune balance once (pacing, dark vs bright, gang catch rate), starting from the saved retune patch: `event_chance` 0.39, dark-path tails, and the Soviet primary-school fix.
 4. Browser-check every wave-2 feature, then update the `content-coverage` skill (`.agents/skills/content-coverage`) with catalogs for the new systems.
 
@@ -75,7 +75,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   - A nurse who holds only `nursing_certificate` has no way to re-earn the licence abroad, because the certificate has no field fact.
   - Parents have no stored trade, so a business taken over from a parent picks its trade from weighted outcomes.
   - `business: {open}` skips silently when the stakes are full or private trade is banned, so the card text can promise a business that never opens.
-  - Two more seed-moved tests are waiting for the re-pin: `TestAfterlifeMoneyIncomeAndCurrency/norse` and `TestEndOfTheThreeWorldsProbe`.
+  - `migration_1954` (weight 1) is drowned in the 1954 northern catalogue: about 1 Life in 2,500 meets it, far below the share of the North that went South.
 - **Balance (after the wave-2 retune, b51d0710)**
   - Pacing and the Afterlife card ratio cannot both pass by content alone. With `event_chance` 0.36 pacing passes, but the Afterlife holds about 1.4–1.5× a Life's cards against the 1.35 limit, because about half of Afterlife cards bypass the draw (quest steps, crossings, arrivals).
   - Fixing it needs one of: an `afterlife_event_chance`, sparser quest steps, or a simulator that does not decline every job offer on Pursuits without a proof Occupation (about 4 lost cards per Life on artist).

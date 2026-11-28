@@ -14,6 +14,7 @@ import (
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/seedsearch"
 )
 
 // Resolve public outputs that are being added by this change so the probe can run
@@ -346,35 +347,45 @@ func TestBirthTemperamentAndGifts(t *testing.T) {
 
 func TestExistingBirthCardsBothSexes(t *testing.T) {
 	c := identityContent(t)
+	birth := engine.Birth{Year: 1900, Territory: "vietnam_north"}
+	// toStranger plays a Life of the sex with its first options up to the kind_stranger card and answers it; it
+	// returns the Figures the answer added, or false when the Life never met the card.
+	toStranger := func(seed uint64, sex string) ([]engine.Figure, bool) {
+		l := startBirth(t, c, seed, birth)
+		if birthSex(l) != sex {
+			return nil, false
+		}
+		for range 64 {
+			l.Advance()
+			d := l.Pending()
+			if d == nil || len(d.Choices) == 0 {
+				return nil, false
+			}
+			before := len(l.Figures())
+			if _, err := l.Choose(d.Choices[0].ID); err != nil {
+				t.Errorf("cannot answer card %s: %v", d.EventID, err)
+				return nil, false
+			}
+			if d.EventID == "kind_stranger" {
+				return l.Figures()[before:], true
+			}
+		}
+		return nil, false
+	}
 	for _, sex := range []string{"female", "male"} {
 		t.Run(sex, func(t *testing.T) {
-			for seed := uint64(1); seed <= 128; seed++ {
-				l := startBirth(t, c, seed, engine.Birth{Year: 1900, Territory: "vietnam_north"})
-				if birthSex(l) != sex {
-					continue
-				}
-				for range 64 {
-					l.Advance()
-					d := l.Pending()
-					if d == nil || len(d.Choices) == 0 {
-						break
-					}
-					before := len(l.Figures())
-					if _, err := l.Choose(d.Choices[0].ID); err != nil {
-						t.Fatalf("cannot answer card %s: %v", d.EventID, err)
-					}
-					if d.EventID != "kind_stranger" {
-						continue
-					}
-					for _, f := range l.Figures()[before:] {
-						if f.Role == content.RolePatron && len(strings.Fields(f.Name)) >= 2 {
-							return
-						}
-					}
-					t.Fatalf("the existing kind_stranger card produced no named patron: %v", l.Figures()[before:])
+			// The card is one draw among the shipped catalogue: search the seeds in parallel (ADR 0014).
+			seed, ok := seedsearch.First(1, 4096, func(seed uint64) bool { _, ok := toStranger(seed, sex); return ok })
+			if !ok {
+				t.Fatal("no Life of this sex could reach and answer the existing kind_stranger card")
+			}
+			added, _ := toStranger(seed, sex)
+			for _, f := range added {
+				if f.Role == content.RolePatron && len(strings.Fields(f.Name)) >= 2 {
+					return
 				}
 			}
-			t.Fatal("no Life of this sex could reach and answer the existing kind_stranger card")
+			t.Fatalf("the existing kind_stranger card produced no named patron: %v", added)
 		})
 	}
 }
