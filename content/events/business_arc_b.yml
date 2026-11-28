@@ -29,6 +29,8 @@
           effects: { money: -0.05, happiness: -2 }
           facts: { set_values: { business_hard: big_store } }
           plan: { event: biz_closing_choice, in_years: 1 }
+          odds:
+            - { when: 'recession', mult: 1.3, why: "kinh tế đang khó, khách ưu tiên nơi bán rẻ" }
     - id: match_price
       label: "Hạ giá theo cửa hàng lớn"
       outcomes:
@@ -64,6 +66,7 @@
           plan: { event: biz_closing_choice, in_years: 1 }
           odds:
             - { when: 'temperament == "outgoing"', mult: 0.75, why: "bạn vốn cởi mở, dễ làm quen khách mới" }
+            - { when: 'recession', mult: 1.3, why: "kinh tế đang khó, chỗ nào cũng cắt bớt đơn hàng" }
     - id: win_back
       label: "Sang gặp mối cũ, xin giữ lại"
       outcomes:
@@ -72,6 +75,8 @@
           effects: { money: -0.03 }
           facts: { set_values: { business_hard: lost_client } }
           plan: { event: biz_closing_choice, in_years: 1 }
+          odds:
+            - { when: 'recession', mult: 0.7, why: "kinh tế đang khó, mối cũ cũng ép giá và cắt bớt đơn" }
         - weight: 1
           bad: true
           text: "Họ nghe xong chỉ cảm ơn rồi lắc đầu. Về tới nơi, bạn ngồi thừ nhìn cuốn sổ đơn hàng trống trơn."
@@ -97,6 +102,7 @@
           plan: { event: biz_closing_choice, in_years: 1 }
           odds:
             - { when: 'temperament == "calm"', mult: 0.85, why: "bạn vốn điềm đạm, ít khi mặc cả quyết liệt" }
+            - { when: 'recession', mult: 1.3, why: "kinh tế đang khó, nhiều mặt bằng bỏ trống nên chủ nhà dễ nhượng" }
         - weight: 1
           bad: true
           text: "Chủ nhà nhất quyết không bớt. Bạn cắn răng nhận giá mới, thấy tiền lãi cuối tháng mỏng dính."
@@ -105,6 +111,7 @@
           plan: { event: biz_closing_choice, in_years: 1 }
           odds:
             - { when: 'temperament == "impetuous"', mult: 1.3, why: "bạn vốn bốc đồng, dễ nóng nảy khi mặc cả" }
+            - { when: 'gini >= 0.45', mult: 1.2, why: "người thuê nhỏ khó mặc cả với chủ nhà có thế" }
     - id: move_place
       label: "Dọn sang chỗ rẻ mà khuất hơn"
       outcomes:
@@ -135,6 +142,7 @@
             - { when: 'skills.commerce >= 15', mult: 1.5, why: "bạn biết cách siết chi tiêu mà không mất khách" }
             - { when: 'facts.business_hard == "big_store"', mult: 0.7, why: "cửa hàng lớn vẫn còn kéo khách" }
             - { when: 'temperament == "steadfast"', mult: 1.3, why: "bạn vốn kiên định, bền bỉ gắng qua năm khó" }
+            - { when: 'recession', mult: 0.7, why: "kinh tế đang khó, cả năm khó mà gượng dậy" }
         - weight: 2
           bad: true
           text: "Cả năm trời vẫn dậm chân tại chỗ. Bạn kiệt cả vốn lẫn sức, rốt cuộc phải đóng cửa cùng đống hàng tồn."
@@ -143,6 +151,7 @@
           facts: { clear: [business_hard] }
           odds:
             - { when: 'temperament == "steadfast"', mult: 1.2, why: "bạn vốn kiên định, cố giữ quá mức cần thiết" }
+            - { when: 'recession', mult: 1.3, why: "kinh tế đang khó, khách ít và nợ khó đòi" }
     - id: sell_now
       label: "Sang nhượng lúc còn được giá"
       outcomes:

@@ -38,6 +38,8 @@
           effects: { money: -0.04, happiness: -1 }
           odds:
             - { when: 'temperament == "cautious"', mult: 0.75, why: "bạn vốn thận trọng, giấy tờ lúc nào cũng soát kỹ" }
+            - { when: 'recession', mult: 1.3, why: "kinh tế đang khó, nơi nào cũng muốn thu thêm tiền phạt" }
+            - { when: 'state_jobs', mult: 1.4, why: "nhà nước quản chặt chuyện buôn bán riêng, giấy tờ bị soát rất kỹ" }
     - id: grease
       label: Đưa phong bì cho yên chuyện
       outcomes:
@@ -52,6 +54,8 @@
           deeds: [bribery]
           odds:
             - { when: "underworld >= 20", mult: 0.5, why: bạn quen đường dây ở đây }
+            - { when: 'gini >= 0.45', mult: 0.8, why: "nơi giàu nghèo cách xa, chuyện phong bì đã thành quen" }
+            - { when: 'state_jobs', mult: 1.3, why: "buôn bán riêng bị quản chặt, người kiểm tra sợ liên lụy nên ít dám nhận" }
 
 - id: business_regular_customer
   status: reviewed
@@ -88,6 +92,8 @@
         - weight: 3
           text: Người ấy ở lại. Hai bên ngầm hiểu nhau hơn.
           effects: { money: -0.03, relations: 1 }
+          odds:
+            - { when: 'recession', mult: 1.4, why: "kinh tế đang khó, chỗ mới khó kiếm nên người làm muốn ở lại" }
         - weight: 1
           bad: true
           text: Người ấy vẫn nghỉ, trong khi bạn đã lỡ tăng lương cho cả những người còn lại.
@@ -116,12 +122,14 @@
           skills: { commerce: 1 }
           odds:
             - { when: "skills.commerce >= 15", mult: 1.4, why: "bạn tính được lúc nào nên ôm hàng, lúc nào nên giữ chừng" }
+            - { when: 'recession', mult: 0.7, why: "kinh tế đang khó, khách thắt chặt chi tiêu nên hàng bán chậm" }
         - weight: 2
           bad: true
           text: Hàng bán chậm, đến hạn bạn phải vay chỗ khác để trả.
           effects: { money: -0.05, happiness: -2 }
           odds:
             - { when: 'temperament == "cautious"', mult: 0.7, why: "bạn vốn thận trọng, tính kỹ hạn trả trước khi nhận chịu" }
+            - { when: 'recession', mult: 1.4, why: "kinh tế đang khó, khách mua ít đi và hay trả chậm" }
     - id: decline
       label: Chỉ lấy hàng trả tiền ngay
       outcomes:
@@ -146,6 +154,8 @@
         - weight: 1
           text: Người kia chịu không nổi, dọn hàng đi sau vài tháng.
           effects: { money: 0.02, renown: 1 }
+          odds:
+            - { when: 'recession', mult: 1.3, why: "kinh tế đang khó, hàng mới mở dễ đuối vốn" }
     - id: improve
       label: Làm tốt hơn, giữ giá
       outcomes:
@@ -157,6 +167,8 @@
           bad: true
           text: Khách chạy sang bên kia nhiều hơn bạn tính.
           effects: { money: -0.04, happiness: -1 }
+          odds:
+            - { when: 'recession', mult: 1.3, why: "kinh tế đang khó, khách chỉ chọn nơi bán rẻ" }
 
 - id: business_big_order
   status: reviewed

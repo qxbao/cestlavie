@@ -26,6 +26,9 @@
           employment: search
           odds:
             - { when: 'temperament == "outgoing"', mult: 1.3, why: "bạn vốn cởi mở, bạn bè sẵn lòng đứng ra tiến cử" }
+            - { when: 'recession', mult: 0.7, why: "kinh tế đang khó, chỗ nào cũng ngại nhận thêm người" }
+            - { when: 'state_jobs', mult: 0.5, why: "việc làm do nhà nước phân công, lời giới thiệu của bạn ít có tác dụng" }
+            - { when: 'work_years >= 10', mult: 1.2, why: "bạn đã đi làm nhiều năm, bạn bè trong nghề tin lời giới thiệu" }
         - weight: 1
           text: "Người phụ trách nghe xong rồi lắc đầu bảo chỗ đó vừa có người nhận. Bạn thân rối rít xin lỗi, khiến bạn chỉ thấy ngại ngùng hơn là buồn."
           effects: { happiness: -1 }
@@ -52,6 +55,9 @@
           text: "Đồng nghiệp cũ dắt bạn vào gặp thẳng người phụ trách. Nhờ có lời nói đỡ, hồ sơ của bạn được duyệt ngay, sang năm sẽ có vài chỗ để chọn."
           effects: { relations: 1, happiness: 1 }
           employment: search
+          odds:
+            - { when: 'recession', mult: 0.7, why: "kinh tế đang khó, chỗ nào cũng ngại nhận thêm người" }
+            - { when: 'work_years >= 10', mult: 1.25, why: "bạn làm lâu năm, người trong nghề biết rõ tay nghề của bạn" }
         - weight: 1
           text: "Vị trí ấy vừa có người khác nhận mất. Đồng nghiệp cũ dặn có suất mới sẽ báo bạn ngay."
     - id: stay_put
@@ -83,6 +89,8 @@
           text: "Chỗ ấy gật đầu nhận, nhưng biết bạn đi cửa người nhà nên đồng nghiệp xung quanh giữ kẽ, chẳng ai chịu mở lòng."
           effects: { relations: -2, happiness: -1 }
           employment: search
+          odds:
+            - { when: 'gini >= 0.45', mult: 1.2, why: "nơi giàu nghèo cách xa, chuyện đi cửa sau dễ bị dị nghị" }
     - id: find_own
       label: "Tự đi xin, không nhờ người nhà"
       outcomes:
@@ -108,6 +116,9 @@
         - { when: 'knowledge >= 55', mult: 1.5, why: "học vấn của bạn đủ để người tuyển để mắt đến hồ sơ" }
         - { when: 'skills.scholarship >= 30', mult: 1.3, why: "bạn có kiến thức vững cho vị trí này" }
         - { when: 'renown >= 20', mult: 1.3, why: "tên tuổi của bạn đã đến tai người tuyển" }
+        - { when: 'recession', mult: 0.6, why: "kinh tế đang khó, ít chỗ tuyển và đơn đổ về rất đông" }
+        - { when: 'state_jobs', mult: 0.5, why: "việc làm do nhà nước phân công, ít khi tự chọn được chỗ mình thích" }
+        - { when: 'work_years >= 10', mult: 1.2, why: "bạn đã đi làm nhiều năm nên hồ sơ có sức nặng" }
     - weight: 3
       bad: true
       text: "Đơn từ đổ về hàng trăm bản, hồ sơ của bạn lọt thỏm cuối chồng. Bạn nhận lại một tờ thư cảm ơn lịch sự, chấm hết."
@@ -146,6 +157,7 @@
 # --- Civil-service exam ----------------------------------------------------------------------------------------------
           odds:
             - { when: 'temperament == "calm"', mult: 0.75, why: "bạn vốn điềm đạm, trình bày rành mạch, không cáu" }
+            - { when: 'recession', mult: 1.4, why: "kinh tế đang khó, chỗ làm cần cắt thật nên khó xin ở lại" }
 - id: civil_exam
   status: reviewed
   title: "Kỳ thi công chức"
@@ -166,6 +178,7 @@
         - { when: 'knowledge >= 50', mult: 1.3, why: "bạn đã học đủ lâu để đọc đề nhanh" }
         - { when: 'facts.edu == "bachelor" || facts.edu == "master" || facts.edu == "doctorate"', mult: 1.3, why: "bạn có bằng đại học nên được tính điểm ưu tiên" }
         - { when: 'age >= 30', mult: 0.7, why: "những người thi sau tuổi ba mươi thường ít cơ hội hơn khi cạnh tranh" }
+        - { when: 'recession', mult: 0.75, why: "kinh tế đang khó, đông người đổ về thi công chức nên cạnh tranh gắt hơn" }
     - weight: 4
       bad: true
       text: "Bạn thiếu đúng vài điểm nữa mới chạm ngưỡng chuẩn. Bảng danh sách dán ngoài cổng vắng tên bạn; may ra sang năm còn kịp thi lại nếu chưa quá tuổi."
@@ -240,6 +253,7 @@
           employment: search
           odds:
             - { when: 'relations >= 45', mult: 1.5, why: "bạn quen nhiều người có thể nói giúp" }
+            - { when: 'gini >= 0.45', mult: 1.2, why: "nơi giàu nghèo cách xa, chạy chỗ tốt dựa nhiều vào người quen" }
         - weight: 1
           bad: true
           text: "Người quen hứa chắc rồi lại buông tay. Bạn trễ mất hạn nhận việc, đành ngồi đợi đợt sau."

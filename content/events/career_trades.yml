@@ -1115,6 +1115,9 @@
         - weight: 2
           text: Cả tổ cùng lên tiếng nên quản đốc chịu giảm một phần.
           effects: { relations: 3, renown: 2 }
+          odds:
+            - { when: 'recession', mult: 0.6, why: "kinh tế đang khó, ai cũng sợ mất việc nên khó cùng lên tiếng" }
+            - { when: 'work_years >= 10', mult: 1.2, why: "bạn làm lâu năm nên quản đốc nể lời" }
         - weight: 1
           bad: true
           text: Quản đốc ghi tên bạn là người gây rối.
@@ -1345,6 +1348,8 @@
           text: Người ấy ghi vài dòng cho có rồi ra về.
           effects: { money: -0.3, heat: 5 }
           deeds: [bribery]
+          odds:
+            - { when: 'gini >= 0.45', mult: 1.2, why: "nơi giàu nghèo cách xa, chuyện phong bì đã thành quen" }
         - weight: 1
           bad: true
           text: Người thanh tra từ chối và ghi cả chuyện phong bì vào biên bản.
@@ -1386,10 +1391,14 @@
         - weight: 1
           text: Chủ xưởng chịu thuê thêm, ca đêm bớt căng.
           effects: { relations: 3, renown: 2 }
+          odds:
+            - { when: 'recession', mult: 0.6, why: "kinh tế đang khó, chủ xưởng không muốn tốn thêm tiền thuê người" }
         - weight: 2
           bad: true
           text: Chủ xưởng bực và để người khác lên thay chỗ của bạn.
           effects: { power: -3, money: -0.2 }
+          odds:
+            - { when: 'recession', mult: 1.4, why: "kinh tế đang khó, nhiều người sẵn sàng nhận thay" }
 
 - id: work_scrap_fence_stripped_cable
   status: reviewed
@@ -1481,6 +1490,8 @@
           bad: true
           text: Chủ tổ cho người khác nhận việc của bạn lần sau.
           effects: { money: -0.2 }
+          odds:
+            - { when: 'recession', mult: 1.4, why: "kinh tế đang khó, nhiều người sẵn sàng nhận thay" }
 
 - id: work_seamstress_workshop_label
   status: reviewed

@@ -66,10 +66,14 @@
           effects: { money: 0.4, relations: 1 }
           skills: { commerce: 1 }
           deeds: [trade]
+          odds:
+            - { when: 'recession', mult: 0.7, why: "kinh tế đang khó, hàng khó bán và ai cũng túng tiền" }
         - weight: 1
           bad: true
           text: Hàng ế, họ biệt tăm. Món nợ nằm lại trong sổ của bạn.
           effects: { money: -0.5 }
+          odds:
+            - { when: 'recession', mult: 1.4, why: "kinh tế đang khó, hàng khó bán và ai cũng túng tiền" }
     - id: refuse
       label: Đòi trả tiền trước rồi mới giao hàng
       outcomes:
@@ -171,6 +175,8 @@
           text: Việc xong trong ngày, người kia mừng ra mặt. Bạn có thêm một món tiền.
           effects: { money: 0.4, heat: 4 }
           deeds: [bribery]
+          odds:
+            - { when: 'gini >= 0.45', mult: 1.2, why: "nơi giàu nghèo cách xa, chuyện phong bì đã thành quen" }
         - weight: 1
           bad: true
           text: Đồng nghiệp trông thấy, họ chưa nói gì nhưng từ đó cứ ngầm để ý bạn.
@@ -540,6 +546,8 @@
           effects: { renown: 1 }
           skills: { persuasion: 1 }
           deeds: [service]
+          odds:
+            - { when: 'work_years >= 10', mult: 1.2, why: "bạn làm lâu năm, ai cũng nể lời bạn" }
         - weight: 1
           bad: true
           text: Người bị dời cho là bạn thiên vị và nói với người khác như thế.
@@ -912,6 +920,8 @@
           bad: true
           text: Họ bỏ trốn, để lại món nợ trong sổ của bạn.
           effects: { money: -0.5 }
+          odds:
+            - { when: 'recession', mult: 1.4, why: "kinh tế đang khó, nhiều người không còn tiền để trả" }
     - id: press
       label: Cử người đến nhà đòi
       outcomes:
@@ -941,6 +951,8 @@
           bad: true
           text: Tiền biến mất cùng người ấy. Bạn mất cả vốn lẫn lãi.
           effects: { money: -0.8 }
+          odds:
+            - { when: 'recession', mult: 1.3, why: "kinh tế đang khó, người vay túng thiếu dễ quỵt nợ" }
     - id: decline
       label: Từ chối vì không rõ lai lịch
       outcomes:
@@ -1068,6 +1080,8 @@
           effects: { money: 0.6, heat: 6 }
           skills: { persuasion: 1 }
           deeds: [bribery]
+          odds:
+            - { when: 'gini >= 0.45', mult: 1.25, why: "nơi giàu nghèo cách xa, quà cáp dễ mở đường" }
         - weight: 1
           bad: true
           text: Viên chức báo lên cấp trên. Cuộc điều tra bắt đầu lần ngược đến người môi giới.
@@ -1603,10 +1617,14 @@
           text: Dự án chạy tốt, khoản vay được trả đúng hạn. Cấp trên ghi nhận.
           effects: { renown: 1, money: 0.4 }
           skills: { commerce: 1 }
+          odds:
+            - { when: 'recession', mult: 0.7, why: "kinh tế đang khó, dự án khó có lãi" }
         - weight: 1
           bad: true
           text: Dự án đổ bể, khoản vay thành nợ xấu và tên bạn nằm trong tờ trình duyệt.
           effects: { renown: -3, money: -0.4 }
+          odds:
+            - { when: 'recession', mult: 1.5, why: "kinh tế đang khó, dự án dễ đổ bể" }
     - id: cut
       label: Chỉ duyệt một phần
       outcomes:
