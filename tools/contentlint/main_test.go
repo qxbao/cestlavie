@@ -94,6 +94,10 @@ func TestLint(t *testing.T) {
 		{"scenario window starts in the fixed past", "", "scenario-bad-window", "the past up to 2025 is fixed"},
 		{"scenario touches an unknown Territory", "", "scenario-unknown-territory", "unknown Territory \"atlantis\""},
 		{"scenario with an unknown modifier", "", "scenario-bad-modifier", "unknown modifier \"luck\""},
+		{"phone call from far away without an apart or abroad guard", "", "wording-remote-call", "wording remote_call: \"wording_remote_call\""},
+		{"spouse wording without a spouse guard", "", "wording-spouse", "wording spouse_wording: \"wording_spouse\""},
+		{"school wording without a schooling guard", "", "wording-school", "wording school_wording: \"wording_school\""},
+		{"parents rejoicing without a living parent guard", "", "wording-parents", "wording parents_joy: \"wording_parents\""},
 		{"invalid Occupation ladder", "testdata/bad-occupation", "", "must have 3–6 ranks\nwhen expression\nbroken reference credentials=\ninvalid or duplicate card"},
 	}
 	for _, tc := range cases {

@@ -17,8 +17,12 @@ import (
 	"cestlavie/server/content/review"
 )
 
+// listWording prints every wording warning (the -wording flag) instead of one count per rule.
+var listWording bool
+
 func main() {
 	releaseMode := flag.Bool("release", false, "also fail on any card that is still a draft")
+	flag.BoolVar(&listWording, "wording", false, "list every wording warning instead of a count per rule")
 	flag.Parse()
 	dir := "content"
 	if flag.NArg() > 0 {
@@ -49,6 +53,13 @@ func Lint(dir string, w interface{ Write([]byte) (int, error) }) error {
 	}
 	fmt.Fprintf(w, "OK %s: %d events, %d moments, %d afterlife moments, %d Territories %d–%d, version %s\n",
 		dir, len(b.Events), len(b.Moments), len(b.AfterlifeMoments), len(b.World.Territories), b.World.From, b.World.To, b.Version)
+	enforced, err := reportWording(b, w, listWording)
+	if err != nil {
+		return fmt.Errorf("contentlint: %w", err)
+	}
+	if enforced > 0 {
+		return fmt.Errorf("contentlint: %d lines contradict their conditions in %s", enforced, dir)
+	}
 	return nil
 }
 
