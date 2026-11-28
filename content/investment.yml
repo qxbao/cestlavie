@@ -275,7 +275,7 @@ businesses:
   - id: pharmacy
     title: "Hiệu thuốc"
     text: "Một dãy nhà quanh đây chưa có hiệu thuốc nào. Bạn đã quen với các loại thuốc, đủ để tự đứng ra bán."
-    status: draft
+    status: reviewed
     scene: [market, desk]
     price: 1
     profit: [0.2, 1.3]
@@ -287,7 +287,7 @@ businesses:
   - id: art_school
     title: "Lớp dạy diễn xuất"
     text: "Mấy người trẻ trong vùng muốn học nghề của bạn. Chỉ cần một gian nhà rộng và vài buổi học đều đặn."
-    status: draft
+    status: reviewed
     scene: [hearth]
     price: 0.25
     profit: [0, 0.8]
@@ -298,7 +298,7 @@ businesses:
   - id: cafe
     title: "Quán cà phê"
     text: "Có chỗ cho thuê ngay góc phố đông người qua lại. Quán nhỏ thôi, nhưng khách quen sẽ kéo thêm khách mới."
-    status: draft
+    status: reviewed
     scene: [market, market_stall]
     price: 0.3
     profit: [-0.1, 0.9]
@@ -308,7 +308,7 @@ businesses:
   - id: grocery
     title: "Tiệm tạp hóa"
     text: "Một căn nhà mặt đường vừa bỏ trống. Bạn tính nhập hàng thiết yếu để bán cho cả xóm."
-    status: draft
+    status: reviewed
     scene: [market, market_stall]
     price: 0.25
     profit: [-0.05, 0.7]
@@ -318,7 +318,7 @@ businesses:
   - id: farm_supply
     title: "Cửa hàng vật tư nông nghiệp"
     text: "Nhà nông quanh vùng mỗi vụ đều phải đi xa mua giống và phân. Bạn có thể bán ngay gần họ."
-    status: draft
+    status: reviewed
     scene: [village, ledger]
     price: 0.4
     profit: [0, 0.8]
@@ -485,7 +485,7 @@ spends:
     title: "Tìm hiểu việc khởi nghiệp"
     text: "Bạn bắt đầu hỏi thăm chỗ nhập hàng, chỗ thuê và giá cả quanh vùng."
     hint: "Miễn phí. Năm sau sẽ có thẻ gợi ý những nghề làm ăn hợp với bạn."
-    status: draft
+    status: reviewed
     scene: [market, desk]
     when: 'age >= 18'
     price: 0
@@ -494,7 +494,7 @@ spends:
   - id: trip_friends
     title: "Đi chơi xa cùng bạn bè"
     text: "Cả nhóm cùng đi một chuyến, về ai cũng nhẹ người."
-    status: draft
+    status: reviewed
     scene: [day]
     when: 'age >= 16 && alive.friend > 0'
     price: 0.03
@@ -505,7 +505,7 @@ spends:
   - id: trip_alone
     title: "Đi chơi xa một mình"
     text: "Bạn đi một mình cho đầu óc thong thả, ngắm cảnh lạ rồi về."
-    status: draft
+    status: reviewed
     scene: [day]
     when: 'age >= 16'
     price: 0.02
@@ -516,7 +516,7 @@ spends:
   - id: trip_family
     title: "Đi chơi xa cùng gia đình"
     text: "Cả nhà thu xếp được một chuyến đi chung hiếm hoi."
-    status: draft
+    status: reviewed
     scene: [day]
     when: 'age >= 18 && (alive.spouse + alive.child) > 0'
     price: 0.045
@@ -527,7 +527,7 @@ spends:
   - id: trip_parents
     title: "Đưa cha mẹ đi chơi xa"
     text: "Bạn đưa cha mẹ đi một chuyến, đi chậm để người già theo kịp."
-    status: draft
+    status: reviewed
     scene: [day]
     when: 'age >= 18 && (alive.mother + alive.father) > 0'
     price: 0.035
@@ -538,7 +538,7 @@ spends:
   - id: course_evening
     title: "Học lớp buổi tối"
     text: "Bạn ghi tên học vài buổi mỗi tuần sau giờ làm."
-    status: draft
+    status: reviewed
     scene: [desk]
     when: 'age >= 14'
     price: 0.02
@@ -550,7 +550,7 @@ spends:
   - id: course_trade
     title: "Học thêm một nghề"
     text: "Bạn dành cả mùa để học thêm một nghề từ người đi trước."
-    status: draft
+    status: reviewed
     scene: [desk]
     when: 'age >= 16'
     price: 0.06
@@ -561,7 +561,7 @@ spends:
   - id: gift_dinner
     title: "Mời bạn bè một bữa cơm"
     text: "Bạn nấu hoặc đặt một mâm cơm để mời bạn bè đến nhà."
-    status: draft
+    status: reviewed
     scene: [hearth]
     when: 'age >= 18 && alive.friend > 0'
     price: 0.01
@@ -573,7 +573,7 @@ spends:
   - id: gift_relatives
     title: "Biếu quà họ hàng"
     text: "Bạn mang quà đến thăm họ hàng trong dịp lễ."
-    status: draft
+    status: reviewed
     scene: [hearth]
     when: 'age >= 18 && (alive.mother + alive.father + alive.sibling) > 0'
     price: 0.02
@@ -584,7 +584,7 @@ spends:
   - id: parent_allowance_small
     title: "Gửi cha mẹ ít tiền chi tiêu"
     text: "Bạn gửi về một khoản nhỏ để cha mẹ đỡ tằn tiện."
-    status: draft
+    status: reviewed
     scene: [hearth]
     when: 'age >= 18 && (alive.mother + alive.father) > 0'
     price: 0.012
@@ -596,7 +596,7 @@ spends:
   - id: parent_allowance_large
     title: "Gửi cha mẹ nhiều tiền chi tiêu"
     text: "Bạn gửi về một khoản lớn để cha mẹ lo thuốc thang và sửa nhà."
-    status: draft
+    status: reviewed
     scene: [hearth]
     when: 'age >= 18 && (alive.mother + alive.father) > 0'
     price: 0.03
@@ -608,7 +608,7 @@ spends:
   - id: pocket_money_small
     title: "Cho con cháu ít tiền tiêu"
     text: "Bạn gửi cho con cháu một khoản nhỏ mỗi dịp, vừa đủ để chúng nhớ đến bạn."
-    status: draft
+    status: reviewed
     scene: [hearth]
     when: 'age >= 40 && grown_children > 0'
     price: 0.01
@@ -620,7 +620,7 @@ spends:
   - id: pocket_money_large
     title: "Cho con cháu nhiều tiền tiêu"
     text: "Bạn gửi cho con cháu một khoản lớn để chúng lo việc nhà cửa, học hành."
-    status: draft
+    status: reviewed
     scene: [hearth]
     when: 'age >= 40 && grown_children > 0'
     price: 0.04
@@ -632,7 +632,7 @@ spends:
     title: "Lập di chúc"
     text: "Bạn nhờ người làm chứng và ghi lại điều muốn để lại cho ai."
     hint: "Tốn một khoản nhỏ. Năm sau sẽ có thẻ hỏi bạn muốn chia di sản thế nào; làm lại sau cũng được."
-    status: draft
+    status: reviewed
     scene: [desk]
     when: 'age >= 50'
     price: 0.02
@@ -642,7 +642,7 @@ spends:
     title: "Nhờ con giúp đỡ"
     text: "Bạn tìm dịp nói với các con về chuyện chi tiêu những năm cuối đời."
     hint: "Miễn phí. Năm sau sẽ có thẻ: các con có giúp hay không còn tùy bạn gắn bó với con đến đâu."
-    status: draft
+    status: reviewed
     scene: [hearth]
     when: 'age >= 55 && grown_children > 0 && !facts.asked_children'
     price: 0
@@ -651,7 +651,7 @@ spends:
   - id: give_small
     title: "Quyên góp ít"
     text: "Bạn bỏ một khoản nhỏ vào quỹ giúp người khó khăn trong vùng."
-    status: draft
+    status: reviewed
     scene: [market]
     when: 'age >= 18'
     price: 0.004
@@ -664,7 +664,7 @@ spends:
   - id: give_large
     title: "Quyên góp nhiều"
     text: "Bạn góp một khoản đáng kể để sửa trường học và đường làng."
-    status: draft
+    status: reviewed
     scene: [market]
     when: 'age >= 18'
     price: 0.02
@@ -676,7 +676,7 @@ spends:
   - id: home_repair
     title: "Sửa sang nhà cửa"
     text: "Bạn thuê người lợp lại mái và trát lại vách cho nhà khô ráo hơn."
-    status: draft
+    status: reviewed
     scene: [hearth]
     when: 'age >= 20'
     price: 0.06
@@ -685,7 +685,7 @@ spends:
   - id: entertainment
     title: "Đi xem hát"
     text: "Bạn rủ nhau ra rạp xem một buổi diễn, về còn ngân nga mãi."
-    status: draft
+    status: reviewed
     scene: [city]
     when: 'age >= 14'
     price: 0.008
@@ -713,7 +713,7 @@ spends:
   - id: move_to_city_early
     title: "Chuyển lên thành phố"
     text: "Bạn bán bớt đồ đạc, xuống chuyến xe sớm rồi thuê một chỗ ngủ chung trong khu phố thợ."
-    status: draft
+    status: reviewed
     scene: [city]
     when: 'age >= 16 && residence == "rural" && year < 1950'
     price: 0.03
@@ -723,7 +723,7 @@ spends:
   - id: move_to_city_mid
     title: "Chuyển lên thành phố"
     text: "Bạn lo giấy tờ cư trú, thuê một góc phòng ở thành phố và gửi lại ruộng vườn cho người nhà."
-    status: draft
+    status: reviewed
     scene: [city]
     when: 'age >= 16 && residence == "rural" && year >= 1950 && year < 1990 && !(territory == "china" && year < 1984)'
     price: 0.05
@@ -733,7 +733,7 @@ spends:
   - id: move_to_city_late
     title: "Chuyển lên thành phố"
     text: "Bạn đặt cọc một phòng trọ, thuê xe chở đồ và bắt đầu tìm việc ở thành phố."
-    status: draft
+    status: reviewed
     scene: [city]
     when: 'age >= 16 && residence == "rural" && year >= 1990 && year < 2025'
     price: 0.09
@@ -743,7 +743,7 @@ spends:
   - id: move_to_city_future
     title: "Chuyển lên thành phố"
     text: "Bạn đặt cọc một căn phòng nhỏ qua ứng dụng, chuyển đồ đạc lên thành phố và tìm việc ở đó."
-    status: draft
+    status: reviewed
     scene: [city]
     when: 'age >= 16 && residence == "rural" && year >= 2025'
     price: 0.12
@@ -753,7 +753,7 @@ spends:
   - id: move_to_village
     title: "Về quê"
     text: "Bạn gom đồ đạc, thanh toán tiền nhà và đi chuyến xe về quê."
-    status: draft
+    status: reviewed
     scene: [village]
     when: 'age >= 16 && residence == "urban"'
     price: 0.025
@@ -764,7 +764,7 @@ spends:
   - id: explore_abroad
     title: "Tìm hiểu cơ hội ra nước ngoài"
     text: "Bạn hỏi thăm người quen, đọc thông báo và xem nơi nào còn mở cửa cho người như mình."
-    status: draft
+    status: reviewed
     scene: [desk]
     when: 'age >= 16 && year >= 1946 && facts.migrated == "" && facts.abroad_route == ""'
     price: 0
@@ -924,7 +924,7 @@ spends:
   - id: file_divorce
     title: "Nộp đơn ly hôn"
     text: "Bạn nộp đơn và đóng lệ phí. Tòa sẽ hẹn ngày xét vào năm sau."
-    status: draft
+    status: reviewed
     scene: [desk]
     when: 'age >= 18 && alive.spouse > 0 && facts.married && ((territory == "uk" && year >= 1858) || territory == "usa" || (territory == "russia" && year >= 1918) || (territory == "china" && year >= 1931) || (territory == "india" && year >= 1955) || (territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && year >= 1950))'
     price: 0.03

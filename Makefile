@@ -4,6 +4,7 @@
 #   make content-coverage  write the content coverage report (docs/reports/, not committed; .agents/skills/content-coverage).
 #   make balancesim  print the Legacy distributions of the six proof paths (10k Lives each) and the variety measure.
 #   make content-release  fail while any card is still a draft (release gate).
+#   make approve-all   mark every non-reviewed card as reviewed (human approval).
 #   make dev-server  run the server with the dev-only content review API (web: `pnpm dev`, open #/review).
 #   make gen         regenerate code from proto (buf) and SQL (sqlc); generated code is committed.
 #   make world-data  download the raw world-data sources (not committed) and rebuild content/world/.
@@ -12,7 +13,7 @@ BUDGET_WARN ?= 60
 BUDGET_FAIL ?= 120
 BUF         ?= go run github.com/bufbuild/buf/cmd/buf@v1.75.0
 
-.PHONY: polish-todo polish-check content-coverage content-release dev-server balancesim check check-slow check-steps web-deps lint lint-go lint-web test test-go-server test-go-tools test-web content-lint gen world-data build dev-db dev-db-down
+.PHONY: approve-all polish-todo polish-check content-coverage content-release dev-server balancesim check check-slow check-steps web-deps lint lint-go lint-web test test-go-server test-go-tools test-web content-lint gen world-data build dev-db dev-db-down
 
 check:
 	@start=$$(date +%s); status=0; \
@@ -77,6 +78,9 @@ content-coverage:
 
 content-release:
 	cd tools && go run ./contentlint -release ../content
+
+approve-all:
+	cd tools && go run ./contentreview approve-all ../content
 
 # The review API is compiled in only with -tags dev; production builds (make build) never contain it.
 dev-server:

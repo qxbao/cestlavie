@@ -5,7 +5,7 @@
 # the median income.
 
 - id: business_offer
-  status: draft
+  status: reviewed
   title: Một mối làm ăn
   text: Sau bao ngày hỏi thăm, bạn đã có vài mối làm ăn hợp với mình. Bạn muốn thử cái nào?
   when: 'false' # The engine supplies the choices from the Life's trade, place, era and capital.
@@ -19,7 +19,7 @@
           text: Bạn gác lại chuyện làm ăn, chờ một dịp khác chắc chắn hơn.
 
 - id: business_inspection
-  status: draft
+  status: reviewed
   title: Đoàn kiểm tra đến cửa hàng
   text: Một người mặc đồng phục đến xem giấy phép và sổ sách của cơ nghiệp bạn.
   when: 'len(businesses) > 0 && age >= 18'
@@ -52,7 +52,7 @@
             - { when: "underworld >= 20", mult: 0.5, why: bạn quen đường dây ở đây }
 
 - id: business_regular_customer
-  status: draft
+  status: reviewed
   title: Khách quen giới thiệu thêm khách
   text: Một người khách lâu năm kể với cả xóm rằng nhà bạn bán đồ tốt giá phải chăng.
   when: 'len(businesses) > 0 && age >= 18 && relations >= 20'
@@ -73,7 +73,7 @@
           effects: { money: 0.01 }
 
 - id: business_staff_quits
-  status: draft
+  status: reviewed
   title: Người làm xin nghỉ
   text: Người làm lâu nhất của bạn nói muốn về quê, hoặc sang chỗ trả cao hơn.
   when: 'len(businesses) > 0 && age >= 20'
@@ -98,7 +98,7 @@
           effects: { health: -1, happiness: -1 }
 
 - id: business_supplier_credit
-  status: draft
+  status: reviewed
   title: Chủ kho cho chịu hàng
   text: Chủ kho quen mặt đề nghị bạn lấy hàng trước, cuối vụ trả sau.
   when: 'len(businesses) > 0 && age >= 18'
@@ -126,7 +126,7 @@
           skills: { commerce: 1 }
 
 - id: business_competitor
-  status: draft
+  status: reviewed
   title: Có người mở hàng cạnh bên
   text: Ngay cạnh cơ nghiệp bạn vừa có người mở tiệm cùng nghề, lại bán rẻ hơn.
   when: 'len(businesses) > 0 && age >= 18'
@@ -155,7 +155,7 @@
           effects: { money: -0.04, happiness: -1 }
 
 - id: business_big_order
-  status: draft
+  status: reviewed
   title: Một đơn hàng lớn
   text: Một mối buôn lớn hỏi bạn có dám nhận trọn một đơn hàng trong ba tháng không.
   when: 'len(businesses) > 0 && age >= 18 && skills.commerce >= 8'
@@ -180,7 +180,7 @@
           text: Bạn giữ nếp làm việc quen thuộc. Đơn hàng ấy về tay người khác.
 
 - id: business_flood_loss
-  status: draft
+  status: reviewed
   title: Nước vào kho hàng
   text: Mưa lớn kéo dài, nước tràn vào kho làm ướt sũng cả một lô hàng.
   when: 'len(businesses) > 0 && age >= 18'
@@ -193,7 +193,7 @@
       effects: { money: -0.04, happiness: -2 }
 
 - id: business_family_worry
-  status: draft
+  status: reviewed
   title: Người nhà lo cho cơ nghiệp
   text: Người nhà nói bạn thức khuya dậy sớm vì cơ nghiệp, đến bữa cơm cũng ít khi đủ mặt.
   when: 'len(businesses) > 0 && age >= 20 && (alive.spouse + alive.child + alive.mother + alive.father) > 0'

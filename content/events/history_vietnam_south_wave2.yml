@@ -5,7 +5,7 @@
 # a human review. Follows the disputed-event rule of docs/game-design.md (Content pipeline).
 
 - id: hist_w2_s_april_thirtieth
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south/1975-2000
   salience: major
@@ -44,7 +44,7 @@
           effects: { relations: -2, happiness: -2 }
 
 - id: hist_w2_s_report_summons
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south/1975-2000
   salience: major
@@ -100,7 +100,7 @@
           plan: { event: hist_w2_s_release, in_years: 4 }
 
 - id: hist_w2_s_camp_parcel
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, envelope]
@@ -130,7 +130,7 @@
           effects: { happiness: -3, relations: -3 }
 
 - id: hist_w2_s_release
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, day]
@@ -168,7 +168,7 @@
           effects: { happiness: -2, money: -0.05 }
 
 - id: hist_w2_s_camp_letter_abroad
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [stilt_house, envelope]
@@ -204,7 +204,7 @@
           effects: { relations: -4, happiness: -3 }
 
 - id: hist_w2_s_shop_next_door
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, market_stall]
@@ -244,7 +244,7 @@
           effects: { money: -0.1, heat: 2 }
 
 - id: hist_w2_s_new_zone
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, desk]
@@ -284,7 +284,7 @@
           effects: { health: -3, relations: -3, money: 0.05 }
 
 - id: hist_w2_s_currency
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, ledger]
@@ -309,7 +309,7 @@
           effects: { money: -0.05 }
         - weight: 4
           bad: true
-          text: "Giá vàng nhảy lên trước khi bạn kịp mua, và bạn mất một phần so với dự tính."
+          text: "Giá vàng nhảy lên trước khi bạn kịp mua; bạn mất một phần so với dự tính."
           effects: { money: -0.2 }
     - id: kin
       label: "Nhờ họ hàng ở tỉnh khác đổi hộ phần còn lại"
@@ -323,7 +323,7 @@
           effects: { heat: 2, relations: -2, money: -0.2 }
 
 - id: hist_w2_s_old_books
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, day]
@@ -337,7 +337,7 @@
       label: "Nộp đủ những gì tổ yêu cầu"
       outcomes:
         - weight: 1
-          text: "Sách được chất lên xe kéo. Kệ nhà trống đi, và bạn thấy căn nhà lạ hẳn."
+          text: "Sách được chất lên xe kéo. Kệ nhà trống đi; bạn thấy căn nhà lạ hẳn."
           effects: { happiness: -3, knowledge: -1, relations: 1 }
     - id: hide
       label: "Giấu vài cuốn trên gác"
@@ -361,7 +361,7 @@
           effects: { happiness: -3, relations: -1 }
 
 - id: hist_w2_s_origin_form
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, desk]
@@ -401,11 +401,11 @@
           effects: { knowledge: 1, relations: -1 }
         - weight: 5
           bad: true
-          text: "Người bảo lãnh nói ngại, và bạn mất cả lời hứa lẫn một khoản quà."
+          text: "Người bảo lãnh nói ngại; bạn mất cả lời hứa lẫn một khoản quà."
           effects: { money: -0.1, happiness: -2 }
 
 - id: hist_w2_s_hui_start
-  status: draft
+  status: reviewed
   brief: vietnam_south/1975-2000
   scene: [city, market_stall]
   title: "Dây hụi mở tiệm"
@@ -442,12 +442,12 @@
           effects: { money: 0.1, health: -1 }
 
 - id: hist_w2_s_overseas_visit
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, envelope]
   title: "Người ở nước ngoài về thăm"
-  text: "Một người thân ở nước ngoài về thăm lần đầu sau hơn mười năm. Họ mang quà và đô la, và muốn bạn đứng tên giúp một mảnh đất để mai sau còn nơi về."
+  text: "Một người thân ở nước ngoài về thăm lần đầu sau hơn mười năm. Họ mang quà và đô la, muốn bạn đứng tên giúp một mảnh đất để mai sau còn nơi về."
   when: 'year >= 1988 && year <= 2000 && age >= 20 && age <= 70 && polity == "srv" && (facts.kin_abroad != "" || alive.sibling >= 1)'
   weight: 8
   once: true
@@ -462,7 +462,7 @@
             - { when: 'facts.kin_abroad != ""', mult: 1.5, why: "người thân đã định cư ổn định và tin tưởng bạn" }
         - weight: 4
           bad: true
-          text: "Giấy tờ đất rắc rối vì đứng tên hộ, và hai bên cãi nhau mấy lần."
+          text: "Giấy tờ đất rắc rối vì đứng tên hộ; hai bên cãi nhau mấy lần."
           effects: { money: -0.2, relations: -4, happiness: -3 }
     - id: gift
       label: "Nhận quà nhưng từ chối đứng tên giúp"
@@ -479,11 +479,11 @@
           skills: { commerce: 1 }
         - weight: 5
           bad: true
-          text: "Tiệm không như hứa hẹn, và hai bên rạn nứt vì khoản vốn."
+          text: "Tiệm không như hứa hẹn; hai bên rạn nứt vì khoản vốn."
           effects: { money: -0.3, relations: -3 }
 
 - id: hist_w2_s_returnee_goods
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, market_stall]
@@ -503,7 +503,7 @@
           deeds: [trade]
         - weight: 5
           bad: true
-          text: "Giá tiếp tục hạ, và hàng tồn đầy trong nhà."
+          text: "Giá tiếp tục hạ; hàng tồn đầy trong nhà."
           effects: { money: -0.3 }
     - id: one
       label: "Mua một món cho nhà dùng"

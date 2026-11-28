@@ -183,7 +183,7 @@ roles:
         ranks: [damned]
         steps:
           - id: ledger_page
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fire]
             title: Trang sổ còn trống
@@ -192,7 +192,7 @@ roles:
               - { id: "confess", label: "Tự khai những điều mình nhớ", text: "Gã chép nhanh, ngòi bút cào trên giấy. Bạn nói tới đâu lòng nhẹ tới đó, dù biết lời mình đã nằm trong tay kẻ khác.", effects: { sin: -1, spirit: 1 }, next: "wall_whisper" }
               - { id: "withhold", label: "Chỉ khai những gì người ta đã biết", text: "Gã ngẩng lên nhìn bạn một lúc rồi gạch ngang vài dòng. Trang sổ của bạn mỏng hơn, và bạn giữ lại được vài điều cho riêng mình.", effects: { power: 1, sin: 1 }, next: "wall_whisper" }
           - id: wall_whisper
-            status: draft
+            status: reviewed
             scene: [night, fire]
             title: Tiếng thì thầm sau bức tường
             text: Đêm trong hố đá, có tiếng thì thầm lọt qua khe tường. Một linh hồn bên kia hứa sẽ chỉ cho bạn lối tắt tới chỗ gác thấp nhất, đổi lại bạn phải nhận một món nợ nhỏ.
@@ -204,7 +204,7 @@ roles:
         ranks: [demon]
         steps:
           - id: broker
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fire]
             title: Người môi giới
@@ -213,7 +213,7 @@ roles:
               - { id: "fair_terms", label: "Nói rõ cái giá ngay từ đầu", text: "Gã nhún vai, bảo cách ấy tốn công và ít lời, nhưng không ai trách được bạn lừa gạt.", effects: { spirit: 1, power: 1 }, next: "crossroads" }
               - { id: "fine_print", label: "Giấu giá vào dòng chữ nhỏ", text: "Gã bật cười hài lòng. Cách này nhanh và lời, và sổ nợ của bạn cũng dày thêm.", effects: { power: 2, sin: 1 }, next: "crossroads" }
           - id: crossroads
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, rain]
             title: Người dừng chân
@@ -221,7 +221,7 @@ roles:
             crossing: crossroads_pact
             next: debt_due
           - id: debt_due
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fire]
             title: Đến kỳ đòi nợ
@@ -234,7 +234,7 @@ roles:
         ranks: [duke]
         steps:
           - id: levy
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fire]
             title: Quân dịch của lãnh địa
@@ -243,7 +243,7 @@ roles:
               - { id: "squeeze", label: "Dồn thêm quân dịch cho đủ số", text: "Hạn được giữ trọn. Đám tiểu quỷ cúi đầu nhận lệnh không một lời; sự im lặng ấy còn nặng hơn tiếng phản đối.", effects: { power: 2, spirit: -1 }, next: "border_dispute" }
               - { id: "bargain_levy", label: "Xin hoãn và hứa nộp bù vào kỳ sau", text: "Hoàng tử nhận lời nhưng ghi một vết đen bên tên bạn. Đám tiểu quỷ lặng lẽ biết ơn bạn.", effects: { grace: 1, power: 1 }, next: "border_dispute" }
           - id: border_dispute
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fire]
             title: Tranh chấp bờ cõi
@@ -256,7 +256,7 @@ roles:
         ranks: [prince]
         steps:
           - id: old_name
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, throne]
             title: Cái tên cũ
@@ -265,7 +265,7 @@ roles:
               - { id: "recall", label: "Nói ra cái tên cũ của mình", text: "Cái tên rơi xuống giữa hai người như hòn đá chạm đáy giếng sâu. Ông gật đầu, rồi hồi lâu chẳng ai nói thêm lời nào.", effects: { grace: 1, spirit: 1 }, next: "chapel" }
               - { id: "bury_name", label: "Đáp rằng bạn chẳng còn nhớ", text: "Ông nhìn bạn như thể hiểu đây là lời nói dối cần thiết, rồi đổi sang chuyện khác.", effects: { power: 1, sin: 1 }, next: "chapel" }
           - id: chapel
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, hearth]
             title: Ánh nến của nhà nguyện
@@ -276,7 +276,7 @@ roles:
         ranks: [demon]
         steps:
           - id: hell_hierarchy_gaming_errand
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, gambling_table]
             title: Lệnh đi dò sổ cám dỗ
@@ -284,7 +284,7 @@ roles:
             crossing: hell_hierarchy_gambler_table
             next: hell_hierarchy_gaming_report
           - id: hell_hierarchy_gaming_report
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, desk]
             title: Bản trình của đêm ấy
@@ -297,7 +297,7 @@ roles:
         ranks: [duke]
         steps:
           - id: hell_hierarchy_pulpit_summons
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, altar]
             title: Lệnh của công tước
@@ -305,7 +305,7 @@ roles:
             crossing: hell_hierarchy_pulpit
             next: hell_hierarchy_pulpit_verdict
           - id: hell_hierarchy_pulpit_verdict
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, throne]
             title: Lời tâu lên công tước
@@ -318,7 +318,7 @@ roles:
         ranks: [duke, prince]
         steps:
           - id: hell_hierarchy_accomplice_call
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, altar]
             title: Cái tên bị réo
@@ -326,7 +326,7 @@ roles:
             crossing: hell_hierarchy_accomplice_confession
             next: hell_hierarchy_accomplice_after
           - id: hell_hierarchy_accomplice_after
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fog]
             title: Điều còn lại trong bóng tối
@@ -339,7 +339,7 @@ roles:
         ranks: [prince, lucifer]
         steps:
           - id: hell_hierarchy_feud_call
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, hearth]
             title: Lời đồn từ bàn họp
@@ -347,7 +347,7 @@ roles:
             crossing: hell_hierarchy_estate_quarrel
             next: hell_hierarchy_feud_after
           - id: hell_hierarchy_feud_after
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, throne]
             title: Sau cuộc cãi vã
@@ -393,7 +393,7 @@ roles:
           - { id: "enter", label: "Bước vào, mượn thân xác một đêm", text: "Bạn nếm lại mùi rượu nồng và hơi ấm bàn tay người sống. Gần sáng bạn rời đi, để người lạ tỉnh dậy với cái đầu nặng trĩu cùng nỗi buồn không tên.", effects: { power: 2, sin: 1, spirit: -1 } }
           - { id: "decline", label: "Chỉ đứng nhìn rồi bỏ đi", text: "Bạn lướt qua quán rượu chẳng ngoái lại. Người lạ thở phào một hơi dài như vừa thoát khỏi điều gì.", effects: { spirit: 1 } }
       - id: crossroads_pact
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [night, rain]
         title: Ngã ba không dấu hiệu
@@ -406,7 +406,7 @@ roles:
           - { id: "silent", label: "Đứng im, để họ tự chọn lối", text: "Người ấy đứng thêm lát nữa rồi rẽ sang con đường quen. Bạn không rõ mình vừa mất hay vừa giữ được gì.", effects: { spirit: 1 } }
           - { id: "nudge_home", label: "Thổi nhẹ để họ quay về hướng nhà", text: "Người ấy rùng mình, kéo áo che ngực rồi đi ngược về hướng ánh đèn xa. Bạn nhìn theo, lòng bối rối.", effects: { grace: 1, sin: -1 } }
       - id: last_chapel
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [night, hearth]
         title: Người cầu nguyện một mình
@@ -419,7 +419,7 @@ roles:
           - { id: "snuff", label: "Thổi tắt ngọn nến", text: "Người ấy thở ra rồi thắp lại, tay run. Bạn đứng trong bóng tối nhìn bàn tay ấy, và chẳng hả hê như đã tưởng.", effects: { power: 1, spirit: -1, sin: 1 } }
           - { id: "leave_chapel", label: "Quay đi trước khi nến tàn", text: "Bạn bước ra cửa hông, nhưng tiếng cầu nguyện vẫn bám theo một quãng dài.", effects: { spirit: 1 } }
       - id: hell_hierarchy_gambler_table
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [night, gambling_table]
         title: Bàn bạc thâu đêm
@@ -432,7 +432,7 @@ roles:
           - { id: "steady_hand", label: "Làm xúc xắc rơi lệch khỏi bàn", text: "Cả phòng ồ lên, ván bạc bị hủy. Người ấy ngồi thừ ra, rồi bất chợt đứng dậy bỏ về.", effects: { grace: 1, sin: -1 } }
           - { id: "watch", label: "Đứng im, chỉ nhìn", text: "Người ấy thắng một ván, thua ba ván, rồi ra về lúc trời chưa sáng. Bạn không rõ ai đã thắng ai.", effects: { spirit: 1 } }
       - id: hell_hierarchy_pulpit
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, altar]
         title: Người trên bục cao
@@ -444,7 +444,7 @@ roles:
           - { id: "flatter", label: "Thì thầm rằng chỉ có họ mới xứng đáng", text: "Người ấy ưỡn ngực lên, giọng càng vang. Đám đông vỗ tay, nhưng vài người cúi mặt đi chỗ khác.", effects: { power: 2, sin: 1 } }
           - { id: "trip", label: "Làm bậc thang bục cao lung lay một thoáng", text: "Người ấy loạng choạng, bám vào thành bục rồi cười gượng. Giọng nói dịu xuống hẳn.", effects: { grace: 1, spirit: 1 } }
       - id: hell_hierarchy_accomplice_confession
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [night, altar]
         title: Lời xưng tội trong căn phòng nhỏ
@@ -457,7 +457,7 @@ roles:
           - { id: "let_speak", label: "Để người ấy nói tới hết", text: "Người ấy nói chậm, đôi khi nghẹn lại, nhưng không dừng. Khi xong, vai họ hạ xuống một nhịp. Bạn đứng nghe tới cuối.", effects: { grace: 1, sin: -1 } }
           - { id: "leave_room", label: "Rời đi trước khi nghe hết", text: "Bạn xuyên qua bức tường gỗ ra ngoài trời lạnh. Tiếng người ấy kể vẫn bám theo một quãng dài.", effects: { spirit: 1 } }
       - id: hell_hierarchy_estate_quarrel
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, hearth]
         title: Chia gia sản

@@ -4,7 +4,7 @@
 # a human review. Follows the disputed-event rule of docs/game-design.md (Content pipeline).
 
 - id: hist_w2_n_poor_list
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north/1945-1975
   scene: [village, night]
@@ -18,11 +18,11 @@
       label: "Kể đúng từng nhà theo những gì bạn biết"
       outcomes:
         - weight: 6
-          text: "Sổ ghi theo lời bạn. Có nhà được xếp nhẹ, có nhà bị xếp nặng hơn họ mong, và cả xóm nhớ người đã kể."
+          text: "Sổ ghi theo lời bạn. Có nhà được xếp nhẹ, có nhà bị xếp nặng hơn họ mong; cả xóm nhớ người đã kể."
           effects: { relations: -1, renown: 1, happiness: -1 }
         - weight: 4
           bad: true
-          text: "Một nhà bị xếp nặng hơn họ tưởng, và người ta hỏi vì sao lời bạn lại khớp với sổ đến thế."
+          text: "Một nhà bị xếp nặng hơn họ tưởng; người ta hỏi vì sao lời bạn lại khớp với sổ đến thế."
           effects: { relations: -3, happiness: -2 }
     - id: grudge
       label: "Chỉ tên một nhà mà bạn vốn có mâu thuẫn"
@@ -42,7 +42,7 @@
           effects: { happiness: -1, relations: -1 }
 
 - id: hist_w2_n_extra_field
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north/1945-1975
   scene: [village, ledger]
@@ -81,7 +81,7 @@
             - { when: 'relations < 30', mult: 2, why: "trong làng ít người đứng ra nói giúp bạn" }
 
 - id: hist_w2_n_kin_named
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north/1945-1975
   scene: [village, night]
@@ -112,7 +112,7 @@
       label: "Nói thêm vài điều để tách mình ra"
       outcomes:
         - weight: 6
-          text: "Bạn được ghi là người đứng về phía đội. Người thân không nhìn mặt bạn nữa, và xóm giềng nói ít đi mỗi khi bạn đi qua."
+          text: "Bạn được ghi là người đứng về phía đội. Người thân không nhìn mặt bạn nữa; xóm giềng nói ít đi mỗi khi bạn đi qua."
           effects: { relations: -6, power: 2, happiness: -4 }
         - weight: 4
           bad: true
@@ -120,7 +120,7 @@
           effects: { relations: -8, happiness: -4 }
 
 - id: hist_w2_n_allotted_plot
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north/1945-1975
   scene: [village, day]
@@ -159,7 +159,7 @@
           effects: { money: -0.1, happiness: 1, relations: 1 }
 
 - id: hist_w2_n_yard_session
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north/1945-1975
   scene: [village, night]
@@ -192,7 +192,7 @@
           effects: { happiness: -1 }
 
 - id: hist_w2_n_contract_surplus
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [village, day]
@@ -234,7 +234,7 @@
             - { when: 'relations >= 50', mult: 0.5, why: "người quen ở chợ báo trước cho bạn" }
 
 - id: hist_w2_n_bike_voucher
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [city, ledger]
@@ -270,7 +270,7 @@
           deeds: [charity]
 
 - id: hist_w2_n_parcel_east
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [city, envelope]
@@ -296,7 +296,7 @@
           deeds: [trade]
         - weight: 4
           bad: true
-          text: "Giá hàng ngoại hạ ngay hôm bạn bán, và bạn lỗ cả khoản thuế."
+          text: "Giá hàng ngoại hạ ngay hôm bạn bán; bạn lỗ cả khoản thuế."
           effects: { money: -0.15 }
     - id: favour
       label: "Nhờ người quen ở bưu điện bớt thuế"
@@ -306,11 +306,11 @@
           effects: { money: -0.05, relations: 1, heat: 1 }
         - weight: 5
           bad: true
-          text: "Người quen bị nhắc nhở vì chuyện bớt thuế, và từ đó tránh mặt bạn."
+          text: "Người quen bị nhắc nhở vì chuyện bớt thuế; từ đó họ tránh mặt bạn."
           effects: { relations: -3, heat: 2 }
 
 - id: hist_w2_n_labour_deposit
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [city, ledger]
@@ -328,10 +328,10 @@
           effects: { money: -0.4, relations: 1, happiness: -1 }
         - weight: 4
           bad: true
-          text: "Tiền gửi về đến muộn hơn dự tính, và khoản nợ họ hàng kéo sang thêm một mùa."
+          text: "Tiền gửi về đến muộn hơn dự tính; khoản nợ họ hàng kéo sang thêm một mùa."
           effects: { money: -0.2, happiness: -2 }
     - id: decline
-      label: "Nói với người nhà rằng nhà không đủ sức"
+      label: "Nói thẳng với người nhà là nhà không đủ sức"
       outcomes:
         - weight: 1
           text: "Suất đi được nhường cho người khác trong danh sách. Người nhà im lặng nhiều ngày."
@@ -348,7 +348,7 @@
           effects: { money: -0.5, happiness: -3 }
 
 - id: hist_w2_n_license_fee
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [city, desk]
@@ -397,7 +397,7 @@
           effects: { money: -0.3, heat: 3 }
 
 - id: hist_w2_n_downsizing
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [city, desk]
@@ -418,7 +418,7 @@
             - { when: 'skills.commerce >= 20', mult: 2, why: "bạn đã quen chuyện buôn bán" }
         - weight: 5
           bad: true
-          text: "Vốn nhỏ nhanh hết, và bạn phải nhận việc làm thuê theo ngày."
+          text: "Vốn nhỏ nhanh hết; bạn phải nhận việc làm thuê theo ngày."
           effects: { money: -0.2, happiness: -3 }
     - id: stay
       label: "Ở lại với đồng lương thấp"
@@ -434,11 +434,11 @@
           effects: { relations: 1, happiness: 1 }
         - weight: 5
           bad: true
-          text: "Đơn vị mới cũng đang giảm người, và bạn lại phải đi tìm chỗ."
+          text: "Đơn vị mới cũng đang giảm người; bạn lại phải đi tìm chỗ."
           effects: { happiness: -2, relations: -1 }
 
 - id: hist_w2_n_train_goods
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [city, market_stall]
@@ -470,7 +470,7 @@
           deeds: [trade]
         - weight: 5
           bad: true
-          text: "Đội kiểm tra giữ cả hàng lẫn giấy tờ, và bạn phải lên làm việc nhiều lần."
+          text: "Đội kiểm tra giữ cả hàng lẫn giấy tờ; bạn phải lên làm việc nhiều lần."
           effects: { money: -0.4, heat: 4 }
           odds:
             - { when: 'relations >= 50', mult: 0.5, why: "người quen trong ngành đường sắt báo trước cho bạn" }
@@ -482,7 +482,7 @@
           effects: { happiness: 1 }
 
 - id: hist_w2_n_search_letter
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north/1975-2000
   scene: [city, envelope]

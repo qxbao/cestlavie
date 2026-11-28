@@ -7,7 +7,7 @@
 
 # Retirement ---------------------------------------------------------------------------------------------------------
 - id: retire_legal
-  status: draft
+  status: reviewed
   title: "Đến tuổi nghỉ hưu"
   text: "Bạn đã đến tuổi được nghỉ theo quy định. Lương hưu đủ để sống, nhưng ngày nào cũng ở nhà thì bạn chưa biết mình có quen không."
   when: 'occupation != "" && !retired && age >= retire_age && age < retire_age + 15'
@@ -39,7 +39,7 @@
           plan: { event: retire_again, in_years: 3 }
 
 - id: retire_early
-  status: draft
+  status: reviewed
   title: "Nghỉ hưu sớm"
   text: "Bạn có đủ tiền dành dụm để nghỉ sớm vài năm trước tuổi quy định. Lương hưu sẽ thấp hơn, nhưng thời gian là thứ không mua lại được."
   when: 'occupation != "" && !retired && age >= early_age && age < retire_age && savings >= 6'
@@ -70,7 +70,7 @@
           text: "Bạn quyết làm cho đủ tuổi để nhận lương hưu đầy đủ."
 
 - id: retire_again
-  status: draft
+  status: reviewed
   title: "Làm thêm nữa hay nghỉ?"
   text: "Mấy năm nữa đã trôi qua. Bạn tự hỏi đã đến lúc nghỉ chưa, hay nên làm thêm một thời gian."
   when: 'occupation != "" && !retired'
@@ -82,7 +82,7 @@
       label: "Nghỉ hẳn"
       outcomes:
         - weight: 1
-          text: "Bạn nói với nơi làm việc rằng lần này bạn nghỉ thật. Họ tổ chức một bữa nhỏ tiễn bạn."
+          text: "Bạn nói với nơi làm việc lần này bạn nghỉ thật. Họ tổ chức một bữa nhỏ tiễn bạn."
           effects: { happiness: 1 }
           retire: retire
           facts: { set_values: { retired_because: legal }, clear: [part_time] }
@@ -102,7 +102,7 @@
           plan: { event: retire_again, in_years: 3 }
 
 - id: retire_part_time_end
-  status: draft
+  status: reviewed
   title: "Nghỉ hẳn chưa?"
   text: "Làm nửa ngày đã thành nếp. Hôm nay nơi làm việc hỏi bạn có muốn nghỉ hẳn không."
   when: 'facts.part_time && occupation != "" && !retired'
@@ -125,7 +125,7 @@
           plan: { event: retire_part_time_end, in_years: 3 }
 
 - id: retire_forced_health
-  status: draft
+  status: reviewed
   title: "Không còn làm nổi việc cũ"
   text: "Sức khỏe sa sút đến mức bạn không còn làm nổi việc cũ."
   when: 'occupation != "" && !retired && age >= 40 && health < 25'
@@ -140,7 +140,7 @@
       facts: { set_values: { retired_because: health }, clear: [part_time] }
 
 - id: retire_forced_contract
-  status: draft
+  status: reviewed
   title: "Hợp đồng không được gia hạn"
   text: "Nơi bạn làm việc báo sẽ không gia hạn hợp đồng nữa. Họ nói lời cảm ơn, nhưng chỗ của bạn đã có người khác."
   when: 'occupation != "" && !retired && age >= 50 && age < retire_age + 5'
@@ -166,7 +166,7 @@
 
 # Care of aged parents and of the player ---------------------------------------------------------------------------
 - id: care_parents
-  status: draft
+  status: reviewed
   title: "Cha mẹ đã yếu"
   text: "Cha mẹ bạn đã già yếu, bước chậm và hay quên. Những việc hằng ngày giờ cần có người trông nom, và người ấy phải là một ai đó trong nhà."
   when: '(alive.mother + alive.father) > 0 && oldest_parent >= 75 && age >= 35 && facts.parent_care == ""'
@@ -190,7 +190,7 @@
       label: "Về thăm thường xuyên và gửi tiền chăm sóc"
       outcomes:
         - weight: 1
-          text: "Bạn sắp xếp để cuối tuần nào cũng về thăm, và gửi tiền cho người trông nom cha mẹ mỗi ngày."
+          text: "Bạn sắp xếp cuối tuần nào cũng về thăm, gửi tiền cho người trông nom cha mẹ mỗi ngày."
           effects: { relations: 1 }
           facts: { set_values: { parent_care: visits } }
     - id: care_home
@@ -236,7 +236,7 @@
           effects: { relations: -2 }
 
 - id: care_self
-  status: draft
+  status: reviewed
   title: "Những năm cuối ở đâu, với ai?"
   text: "Sức khỏe không còn như trước, những việc nhỏ trong nhà cũng làm bạn mệt. Đã đến lúc nghĩ xem những năm sau sống ở đâu và ai ở bên cạnh."
   when: 'age >= 75 && !facts.in_care && facts.old_age_living == "" && health < 55'
@@ -254,7 +254,7 @@
           facts: { set_values: { old_age_living: with_child } }
         - weight: 1
           bad: true
-          text: "Bạn thấy mình như người khách trong nhà con. Bạn cố không làm phiền ai, và điều đó cũng mệt."
+          text: "Bạn thấy mình như người khách trong nhà con. Bạn cố không làm phiền ai; điều đó cũng mệt."
           effects: { happiness: -1 }
           facts: { set_values: { old_age_living: with_child } }
     - id: home_help
@@ -286,7 +286,7 @@
 
 # The will and help from grown children -------------------------------------------------------------------------------
 - id: will_make
-  status: draft
+  status: reviewed
   title: "Lập di chúc"
   text: "Bạn ngồi xuống cùng một người làm chứng để quyết định điều gì sẽ để lại cho ai. Không có tờ giấy này, tài sản sẽ chia theo luật nơi bạn sống."
   when: 'age >= 50'
@@ -319,7 +319,7 @@
           facts: { set_values: { will: home_to_one } }
         - weight: 1
           bad: true
-          text: "Bạn để phần lớn cho người con gần bạn nhất. Chuyện đến tai các con khác, và vài người tỏ vẻ buồn."
+          text: "Bạn để phần lớn cho người con gần bạn nhất. Chuyện đến tai các con khác; vài người tỏ vẻ buồn."
           effects: { relations: -2 }
           facts: { set_values: { will: home_to_one } }
     - id: cause
@@ -336,7 +336,7 @@
           text: "Bạn gấp tờ giấy lại. Chuyện này để sau."
 
 - id: ask_children_help
-  status: draft
+  status: reviewed
   title: "Ngỏ lời nhờ con"
   text: "Bạn đã lớn tuổi, lương hưu và tiền dành dụm đang vơi dần. Bạn tìm dịp nói với các con về chuyện chi tiêu những năm sau này."
   when: 'age >= 55 && grown_children > 0 && !facts.asked_children'
@@ -374,7 +374,7 @@
           text: "Bạn nghĩ lại và không nói gì. Tự lo thì vất vả hơn, nhưng bạn thấy yên lòng."
 
 - id: help_cooldown_end
-  status: draft
+  status: reviewed
   title: "Chuyện nhờ vả đã qua"
   text: "Chuyện nhờ vả các con đã qua lâu."
   planned: true

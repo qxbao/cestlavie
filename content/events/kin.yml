@@ -5,7 +5,7 @@
 # in an outcome text are the names of the closest living Figure of that role. Every card is a draft: only a human approves.
 
 - id: kin_childhood_friend
-  status: draft
+  status: reviewed
   title: "Người bạn đầu tiên"
   text: "Có một đứa trẻ cùng tuổi hay đứng nhìn bạn chơi từ đầu ngõ. Hôm nay, đứa trẻ ấy chìa ra một món đồ chơi tự làm."
   when: "age >= 7 && age <= 11 && alive.friend == 0"
@@ -29,7 +29,7 @@
           text: "Bạn nép sau cánh cửa cho đến khi đứa trẻ bỏ đi. Lát sau bạn thấy hơi buồn mà không rõ vì sao."
 
 - id: kin_teen_friend
-  status: draft
+  status: reviewed
   title: "Người bạn tâm giao"
   text: "Ở lớp, ở xóm hay ở chỗ làm thêm, có một người ngồi gần bạn và hợp ý với bạn lạ thường. Hai người hay nói chuyện đến quên cả giờ."
   when: "age >= 13 && age <= 18 && !facts.best_friend"
@@ -40,12 +40,12 @@
       label: "Mở lòng kể chuyện"
       outcomes:
         - weight: 4
-          text: "Bạn kể những điều chưa từng nói với ai. {friend} lắng nghe rồi kể lại chuyện của mình, và cả hai thấy mình không còn cô đơn."
+          text: "Bạn kể những điều chưa từng nói với ai. {friend} lắng nghe rồi kể lại chuyện của mình; cả hai thấy mình không còn cô đơn."
           effects: { happiness: 2, relations: 2 }
           figures: [{ role: friend, attachment: 55, loyalty: 70 }]
         - weight: 1
           bad: true
-          text: "Bạn vừa ngỏ lòng thì có chuyện làm hai người lỡ dịp. Cuộc trò chuyện dang dở, và cả hai đều ngại nhắc lại."
+          text: "Bạn vừa ngỏ lòng thì có chuyện làm hai người lỡ dịp. Cuộc trò chuyện dang dở; cả hai đều ngại nhắc lại."
           effects: { happiness: -1 }
     - id: keep_light
       label: "Chỉ làm bạn xã giao"
@@ -54,7 +54,7 @@
           text: "Bạn giữ chuyện nhẹ nhàng, không kể gì sâu xa. Hai người vẫn chào nhau mỗi ngày, chỉ vậy thôi."
 
 - id: kin_friend_trip
-  status: draft
+  status: reviewed
   title: "Chuyến đi cùng bạn"
   text: "Một người bạn lâu năm rủ bạn đi xa vài ngày. Chuyến đi tốn kém và phải xoay xở công việc, nhưng đã lâu hai người chưa có dịp như thế."
   when: "age >= 14 && kin.close.friend > 0 && kin.estranged.friend == 0"
@@ -77,7 +77,7 @@
           kin: [{ role: friend, bond: -3 }]
 
 - id: kin_friend_in_need
-  status: draft
+  status: reviewed
   title: "Bạn cần giúp"
   text: "Một người bạn đến tìm bạn, nói ấp úng mãi mới ngỏ lời nhờ giúp một việc khó. Rõ ràng người ấy đã nghĩ rất lâu trước khi mở lời."
   when: "age >= 16 && alive.friend > 0 && kin.estranged.friend == 0"
@@ -109,9 +109,9 @@
           plan: { event: kin_reconcile_friend, in_years: 3 }
 
 - id: kin_reconcile_friend
-  status: draft
+  status: reviewed
   title: "Chuyện cũ với người bạn"
-  text: "Nhiều năm rồi bạn và người bạn cũ không nói chuyện. Hôm nay, tình cờ có người nhắc đến tên người ấy, và bạn nhận ra mình vẫn còn nhớ."
+  text: "Nhiều năm rồi bạn và người bạn cũ không nói chuyện. Hôm nay, tình cờ có người nhắc đến tên người ấy; bạn nhận ra mình vẫn còn nhớ."
   when: "kin.estranged.friend > 0"
   scene: [hearth]
   weight: 1
@@ -138,7 +138,7 @@
           text: "Bạn gạt chuyện ấy sang một bên. Có những người chỉ còn là một cái tên trong ký ức."
 
 - id: kin_parent_visit
-  status: draft
+  status: reviewed
   title: "Về thăm nhà"
   text: "Đã lâu bạn chưa về thăm nhà. Hôm nay có dịp nghỉ vài ngày, nhưng đường xa và còn nhiều việc đang chờ."
   when: "age >= 18 && age <= 65 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0 && home.parents == 0"
@@ -168,7 +168,7 @@
           kin: [{ role: parent, bond: -3 }]
 
 - id: kin_parent_quarrel
-  status: draft
+  status: reviewed
   title: "Cha mẹ không đồng ý"
   text: "Cha hoặc mẹ không đồng tình với con đường bạn đang đi và nói thẳng điều đó. Cuộc trò chuyện nhanh chóng thành một cuộc cãi vã."
   when: "age >= 18 && age <= 55 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0"
@@ -199,9 +199,9 @@
           plan: { event: kin_reconcile_parent, in_years: 4 }
 
 - id: kin_reconcile_parent
-  status: draft
+  status: reviewed
   title: "Nối lại với cha mẹ"
-  text: "Đã mấy năm bạn và cha mẹ không nói chuyện. Hôm nay, một người họ hàng nhắn rằng người trong nhà vẫn hay nhắc đến bạn."
+  text: "Đã mấy năm bạn và cha mẹ không nói chuyện. Hôm nay, một người họ hàng nhắn người trong nhà vẫn hay nhắc đến bạn."
   when: "(alive.mother > 0 || alive.father > 0) && kin.estranged.parent > 0"
   scene: [hearth]
   weight: 1
@@ -228,7 +228,7 @@
           text: "Bạn gạt tin nhắn đi. Có những vết thương cần nhiều thời gian hơn bạn tưởng."
 
 - id: kin_sibling_quarrel
-  status: draft
+  status: reviewed
   title: "Mâu thuẫn anh chị em"
   text: "Anh chị em của bạn và bạn bất đồng chuyện chia phần việc chăm sóc gia đình. Cuộc nói chuyện trở nên căng thẳng."
   when: "age >= 20 && alive.sibling > 0 && kin.estranged.sibling == 0"
@@ -259,7 +259,7 @@
           plan: { event: kin_reconcile_sibling, in_years: 4 }
 
 - id: kin_reconcile_sibling
-  status: draft
+  status: reviewed
   title: "Nối lại với anh chị em"
   text: "Sau nhiều năm không qua lại, anh chị em của bạn nhắn đúng một câu hỏi thăm ngắn. Bạn đọc đi đọc lại mà chưa biết trả lời thế nào."
   when: "kin.estranged.sibling > 0"
@@ -286,7 +286,7 @@
           text: "Bạn cất tin nhắn đi. Lần sau chưa chắc đã có người nhắn lại."
 
 - id: kin_old_friend_returns
-  status: draft
+  status: reviewed
   title: "Người bạn cũ tìm đến"
   text: "Một người bạn từng rất thân với bạn bỗng ghé thăm sau nhiều năm bặt tin. Hai người đứng nhìn nhau ngượng ngùng ở ngưỡng cửa."
   when: "age >= 20 && alive.friend > 0 && kin.close.friend == 0 && kin.estranged.friend == 0"

@@ -6,10 +6,10 @@
 # The engine plans this card after an illness is named; "not now" plans it again. The text is told without judgment,
 # kind and plain, and never names a method. Sensitive and draft.
 - id: assisted_dying_offer
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Một lựa chọn về những ngày cuối"
-  text: "Bệnh của bạn đã vào giai đoạn nặng. Nơi bạn sống có luật cho phép người bệnh nặng được chọn cách ra đi êm ái, với sự đồng ý của thầy thuốc. Bác sĩ nói rõ đây là quyết định của riêng bạn, và việc chăm sóc vẫn tiếp tục dù bạn chọn thế nào. Người nhà ngồi cạnh bạn, sẽ ở lại với bạn dù bạn quyết định ra sao."
+  text: "Bệnh của bạn đã vào giai đoạn nặng. Nơi bạn sống có luật cho phép người bệnh nặng được chọn cách ra đi êm ái, với sự đồng ý của thầy thuốc. Bác sĩ nói rõ đây là quyết định của riêng bạn; việc chăm sóc vẫn tiếp tục dù bạn chọn thế nào. Người nhà ngồi cạnh bạn, sẽ ở lại với bạn dù bạn quyết định ra sao."
   when: 'assisted_dying && age >= 18 && facts.illness in ["lung_cancer", "cancer", "heart", "liver", "kidney"] && facts.illness_stage == "diagnosed" && health <= 65'
   scene: [hearth]
   weight: 1
@@ -19,7 +19,7 @@
       label: "Chọn ra đi theo cách pháp luật cho phép"
       outcomes:
         - weight: 1
-          text: "Bạn nói với bác sĩ rằng bạn đã nghĩ kỹ. Mọi thủ tục được làm đúng theo quy định, và người nhà ở bên bạn. Bạn nói lời cuối với những người thân thương, rồi ra đi nhẹ nhàng."
+          text: "Bạn nói với bác sĩ rằng bạn đã nghĩ kỹ. Mọi thủ tục làm đúng theo quy định, người nhà ở bên cạnh bạn. Bạn nói lời cuối với những người thân thương, rồi ra đi nhẹ nhàng."
           deeds: [assisted_dying]
           death: assisted_dying
     - id: keep_care

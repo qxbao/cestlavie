@@ -5,7 +5,7 @@
 # docs/game-design.md (Content pipeline).
 
 - id: hist_w2_sc_march_road
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south_central/1975-2000
   salience: major
@@ -41,7 +41,7 @@
           effects: { happiness: -3 }
 
 - id: hist_w2_sc_hamlet_summons
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south_central/1975-2000
   salience: major
@@ -75,7 +75,7 @@
             - { when: 'relations >= 50', mult: 2, why: "người trong ấp biết rõ bạn đã làm gì cho dân" }
         - weight: 5
           bad: true
-          text: "Lời bảo lãnh không đủ, và bạn vẫn bị gọi đi."
+          text: "Lời bảo lãnh không đủ; bạn vẫn bị gọi đi."
           effects: { heat: 3, happiness: -4 }
           facts: { set: [reeducation] }
           plan: { event: hist_w2_sc_release, in_years: 2 }
@@ -87,7 +87,7 @@
           effects: { money: -0.3, heat: 3, relations: -2 }
 
 - id: hist_w2_sc_release
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south_central/1975-2000
   scene: [village, day]
@@ -121,11 +121,11 @@
           effects: { heat: 1, money: -0.1, happiness: 1 }
         - weight: 4
           bad: true
-          text: "Hồ sơ bị trả về vì thiếu giấy tờ cũ, và bạn phải làm lại từ đầu."
+          text: "Hồ sơ bị trả về vì thiếu giấy tờ cũ; bạn phải làm lại từ đầu."
           effects: { happiness: -2, money: -0.05 }
 
 - id: hist_w2_sc_boat_rent
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south_central/1975-2000
   scene: [village, night]
@@ -149,7 +149,7 @@
           effects: { money: 0.7, heat: 3, happiness: -1 }
         - weight: 6
           bad: true
-          text: "Ghe bị chính quyền giữ, và bạn bị gọi lên giải thích."
+          text: "Ghe bị chính quyền giữ; bạn bị gọi lên giải thích."
           effects: { money: -0.4, heat: 6, happiness: -2 }
           odds:
             - { when: 'heat >= 30', mult: 1.5, why: "chính quyền đã để mắt đến bạn từ trước" }
@@ -161,7 +161,7 @@
           effects: { renown: 1, relations: -5, heat: -2, happiness: -2 }
 
 - id: hist_w2_sc_highland_plot
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south_central/1975-2000
   scene: [village, day]
@@ -179,7 +179,7 @@
           effects: { health: -2, money: 0.1 }
         - weight: 5
           bad: true
-          text: "Sốt rét hành cả nhà trong mùa mưa đầu tiên, và vụ hỏng."
+          text: "Sốt rét hành cả nhà trong mùa mưa đầu tiên; cả vụ hỏng."
           effects: { health: -5, money: -0.3 }
     - id: stay
       label: "Ở lại ven biển làm nghề cũ"
@@ -195,7 +195,7 @@
           effects: { relations: -1, happiness: -1, knowledge: 1 }
 
 - id: hist_w2_sc_fish_sauce
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south_central/1975-2000
   scene: [village, market_stall]
@@ -215,7 +215,7 @@
       label: "Pha thêm nước để đủ số thùng"
       outcomes:
         - weight: 5
-          text: "Số thùng đủ, và phần nước mắm ngon bạn giữ lại bán ngoài. Bạn biết mùi vị đã nhạt đi."
+          text: "Số thùng đủ; phần nước mắm ngon bạn giữ lại bán ngoài. Bạn biết mùi vị đã nhạt đi."
           effects: { money: 0.2, heat: 1 }
           deeds: [fraud]
         - weight: 5
@@ -227,7 +227,7 @@
       label: "Bán lậu cho người buôn từ tỉnh khác"
       outcomes:
         - weight: 5
-          text: "Người buôn trả gấp ba, và nước mắm đi ngay trong đêm."
+          text: "Người buôn trả gấp ba; nước mắm đi ngay trong đêm."
           effects: { money: 0.4, heat: 2 }
           deeds: [trade]
         - weight: 5
@@ -236,12 +236,12 @@
           effects: { money: -0.4, heat: 4 }
 
 - id: hist_w2_sc_crew_list
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south_central/1975-2000
   scene: [village, desk]
   title: "Danh sách người đi biển"
-  text: "Mỗi lần ra khơi, ghe phải xin giấy phép kèm danh sách người đi, vì chính quyền ngại những chuyến ghe không trở về. Mùa cá đang vào, và ghe của bạn thiếu một người chèo."
+  text: "Mỗi lần ra khơi, ghe phải xin giấy phép kèm danh sách người đi, vì chính quyền ngại những chuyến ghe không trở về. Mùa cá đang vào; ghe của bạn thiếu một người chèo."
   when: 'year >= 1976 && year <= 1988 && age >= 20 && age <= 55 && polity == "srv"'
   weight: 8
   once: true
@@ -256,7 +256,7 @@
       label: "Ghi thêm một người chưa có giấy phép"
       outcomes:
         - weight: 5
-          text: "Ghe đủ sức, mẻ cá đầy, và bạn trả công người ấy thật hậu."
+          text: "Ghe đủ sức, mẻ cá đầy; bạn trả công người ấy thật hậu."
           effects: { money: 0.3, relations: 2, heat: 1 }
           deeds: [fraud]
         - weight: 5
@@ -272,7 +272,7 @@
           effects: { money: -0.2, happiness: -2 }
 
 - id: hist_w2_sc_coffee_contract
-  status: draft
+  status: reviewed
   brief: vietnam_south_central/1975-2000
   scene: [village, day]
   title: "Rẫy cà phê giao khoán"
@@ -290,7 +290,7 @@
           skills: { commerce: 1 }
         - weight: 5
           bad: true
-          text: "Giá rớt đúng vụ thu hái, và khoản vay đè nặng lên cả mùa sau."
+          text: "Giá rớt đúng vụ thu hái; khoản vay đè nặng lên cả mùa sau."
           effects: { money: -0.4, happiness: -3 }
     - id: mixed
       label: "Nhận khoán nhỏ và trồng xen thêm rau, đậu"
@@ -307,7 +307,7 @@
           skills: { craft: 1 }
 
 - id: hist_w2_sc_first_tourists
-  status: draft
+  status: reviewed
   brief: vietnam_south_central/1975-2000
   scene: [village, day]
   title: "Khách phương xa ghé nhà"

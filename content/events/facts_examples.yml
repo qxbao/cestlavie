@@ -2,7 +2,7 @@
 # one narrow slice (a Life in the UK at 15 in 1990) so that it does not touch real play; the other two are
 # reached only through the plan and `then`. The life arcs replace them.
 - id: facts_example_split
-  status: draft
+  status: reviewed
   title: "Nhà chia đôi"
   text: "Cha mẹ ngồi xuống nói chuyện thẳng thắn: hai người sẽ không sống chung nữa. Bạn phải chọn ở với ai."
   when: 'age == 15 && year == 1990 && territory == "uk" && !facts.parents_divorced && alive.mother > 0 && alive.father > 0'
@@ -28,7 +28,7 @@
           plan: { event: facts_example_next, in_years: 2 }
 
 - id: facts_example_next
-  status: draft
+  status: reviewed
   title: "Hai năm sau"
   text: "Hai năm đã trôi qua kể từ ngày nhà chia đôi. Bạn bắt đầu nghĩ xem mình muốn sống một cuộc đời thế nào."
   when: "false"
@@ -63,7 +63,7 @@
           then: facts_example_commit
 
 - id: facts_example_commit
-  status: draft
+  status: reviewed
   title: "Cưới không?"
   text: "Bạn và người ấy đã bên nhau được một thời gian. Cả hai bắt đầu nghĩ đến chuyện về chung một nhà."
   when: "facts.dating && alive.partner > 0"

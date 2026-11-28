@@ -121,7 +121,7 @@ roles:
         ranks: [resident]
         steps:
           - id: old_friend
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day]
             title: Người quen dưới tán cây
@@ -130,7 +130,7 @@ roles:
               - { id: "greet_first", label: "Chào trước và hỏi thăm", text: "Người ấy cười, đứng dậy nắm tay bạn. Cả hai ngồi nói chuyện cho tới khi bóng cây dài ra.", effects: { iman: 1 }, next: "orchard_task" }
               - { id: "sit_near", label: "Ngồi xuống bên cạnh, chờ người ấy lên tiếng", text: "Một lúc sau người ấy tự nói. Hóa ra họ cũng đang chờ bạn mở lời từ nãy.", effects: { spirit: 1 }, next: "orchard_task" }
           - id: orchard_task
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day]
             title: Chia quả trong vườn
@@ -139,7 +139,7 @@ roles:
               - { id: "pick_for", label: "Hái cho đứa trẻ và đưa tận tay", text: "Đứa trẻ cắn một miếng nhỏ rồi cười toe. Bạn thấy mình như vừa được cho điều gì đó.", effects: { iman: 1, spirit: -1 }, next: "sadaqah_echo" }
               - { id: "show_how", label: "Chỉ cho đứa trẻ cách hái quả tự mình", text: "Đứa trẻ rón rén với tay lên, hái được một quả rồi chạy đi khoe với mọi người.", effects: { spirit: 1 }, next: "sadaqah_echo" }
           - id: sadaqah_echo
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, fog]
             title: Việc thiện còn vọng lại
@@ -150,7 +150,7 @@ roles:
         ranks: [host]
         steps:
           - id: two_newcomers
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, fog]
             title: Hai người mới đến
@@ -159,7 +159,7 @@ roles:
               - { id: "lead_both", label: "Mời cả hai bước vào cùng một lúc", text: "Hai người ngượng ngùng bước qua cổng cùng nhịp. Bạn nghe tiếng ai đó khẽ thở dài nhẹ nhõm.", effects: { iman: 1, spirit: -1 }, next: "janazah_prayer" }
               - { id: "wait_patient", label: "Đợi họ tự quyết, không thúc giục", text: "Họ đứng thêm một lúc lâu, rồi người này nhường lối cho người kia. Bạn chẳng nói gì.", effects: { iman: 1, spirit: 1 }, next: "janazah_prayer" }
           - id: janazah_prayer
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, fog]
             title: Lời nguyện cho người vừa đi xa
@@ -167,7 +167,7 @@ roles:
             crossing: funeral_prayer
             next: late_comer
           - id: late_comer
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night]
             title: Người đến muộn
@@ -180,7 +180,7 @@ roles:
         ranks: [guide]
         steps:
           - id: homesick_soul
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, fog]
             title: Người nhớ dương gian
@@ -189,7 +189,7 @@ roles:
               - { id: "admit_homesick", label: "Thú nhận bạn cũng từng nhớ như thế", text: "Người ấy ngạc nhiên rồi gật đầu. Hai bên ngồi im, và nỗi nhớ bớt nặng.", effects: { iman: 1, spirit: 1 }, next: "teach_recitation" }
               - { id: "walk_with", label: "Rủ người ấy đi dạo một vòng quanh vườn", text: "Người ấy bước chậm, chốc chốc lại quay nhìn. Đến cuối lối, người ấy đã hái một quả.", effects: { iman: 1 }, next: "teach_recitation" }
           - id: teach_recitation
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day]
             title: Buổi tụng niệm dưới bóng cây
@@ -198,7 +198,7 @@ roles:
               - { id: "slow_pace", label: "Đọc thật chậm để ai cũng theo kịp", text: "Cả nhóm dần vào nhịp. Cuối buổi, người từng lạc nhịp nhất lại đọc rõ nhất.", effects: { iman: 2, spirit: -1 }, next: "empty_bench" }
               - { id: "let_each", label: "Để từng người đọc một câu", text: "Giọng nối giọng, mỗi người một sắc thái. Bạn nghe mà thấy lòng ấm lạ.", effects: { iman: 1, spirit: 1 }, next: "empty_bench" }
           - id: empty_bench
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night]
             title: Chiếc ghế trống bên suối
@@ -211,7 +211,7 @@ roles:
         ranks: [host]
         steps:
           - id: jannah_garden_newborn_hear
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, hearth]
             title: Tiếng cười lẫn tiếng khóc
@@ -219,7 +219,7 @@ roles:
             crossing: jannah_garden_newborn_whisper
             next: jannah_garden_newborn_after
           - id: jannah_garden_newborn_after
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day]
             title: Chuyện kể bên cổng
@@ -232,7 +232,7 @@ roles:
         ranks: [guide]
         steps:
           - id: jannah_garden_pilgrim_wait
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day]
             title: Tin từ chuyến đi xa
@@ -240,7 +240,7 @@ roles:
             crossing: jannah_garden_pilgrim_home
             next: jannah_garden_pilgrim_after
           - id: jannah_garden_pilgrim_after
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night]
             title: Đêm yên tĩnh trong vườn
@@ -253,7 +253,7 @@ roles:
         ranks: [host, guide]
         steps:
           - id: jannah_garden_iftar_call
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day]
             title: Tiếng gọi lúc xế chiều
@@ -261,7 +261,7 @@ roles:
             crossing: jannah_garden_fast_breaking
             next: jannah_garden_iftar_after
           - id: jannah_garden_iftar_after
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, hearth]
             title: Chỗ ngồi chừa trống
@@ -293,7 +293,7 @@ roles:
           - { id: "stand", label: "Đứng sau lưng suốt buổi cầu", text: "Bạn chẳng cầu gì, chỉ đứng đó cùng họ. Lúc người ấy gập thảm lại, căn phòng như ấm lên.", effects: { iman: 2, spirit: -1 } }
           - { id: "bless", label: "Gửi lại một lời bình an", text: "Người ấy khựng lại một nhịp rồi mỉm cười, ngỡ vừa nghe ai đáp lời.", effects: { iman: 1, spirit: 1 } }
       - id: charity_in_memory
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day]
         title: Việc thiện nhớ tới bạn
@@ -305,7 +305,7 @@ roles:
           - { id: "witness_quiet", label: "Lặng lẽ đứng nhìn người ấy đi", text: "Cửa nhà bên mở ra, người trong nhà ngơ ngác nhìn bát cơm còn ấm. Bạn mang niềm vui ấy quay về.", effects: { iman: 2 } }
           - { id: "return_peace", label: "Gửi lại một lời bình an cho người ấy", text: "Người ấy khựng lại ở cuối ngõ, quay lại một lần rồi mỉm cười bước tiếp.", effects: { iman: 1, spirit: 1 } }
       - id: funeral_prayer
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, fog]
         title: Lời nguyện cho người vừa khuất
@@ -317,7 +317,7 @@ roles:
           - { id: "stand_row", label: "Đứng cuối hàng cùng mọi người", text: "Hàng người im lặng cúi đầu. Bạn đứng cuối hàng, lòng bình yên như mặt nước phẳng lặng.", effects: { iman: 2, spirit: -1 } }
           - { id: "welcome_soul", label: "Quay về cổng đón người vừa tới", text: "Bạn rời đám đông trước khi lời nguyện kết thúc, kịp ra cổng đón người mới. Họ đang ngoái nhìn lại phía sau.", effects: { iman: 1, spirit: 1 } }
       - id: jannah_garden_newborn_whisper
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, hearth]
         title: Lời thì thầm bên tai em bé
@@ -329,7 +329,7 @@ roles:
           - { id: "stand_near", label: "Đứng cạnh giường cho tới hết lời", text: "Em bé ngủ yên trong vòng tay người mẹ, còn bạn thấy lòng nhẹ nhõm như vừa nghe lại điều đã thuộc từ lâu.", effects: { iman: 2 } }
           - { id: "blessing", label: "Gửi lời cầu bình an cho em bé", text: "Em bé hé mắt nhìn khoảng không bên cạnh bạn, rồi nhắm lại. Căn phòng như ấm thêm một chút.", effects: { iman: 1, spirit: 1 } }
       - id: jannah_garden_pilgrim_home
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day]
         title: Người hành hương trở về
@@ -341,7 +341,7 @@ roles:
           - { id: "welcome_back", label: "Đứng cùng đám đông đón người ấy", text: "Mọi người ôm lấy người vừa về, ai cũng khóc cười lẫn lộn. Bạn đứng giữa họ, thấy lòng đầy lên.", effects: { iman: 2, spirit: -1 } }
           - { id: "carry_prayer", label: "Gửi lại một lời cầu cho cả nhà", text: "Người ấy dừng lại ở ngưỡng cửa, hít một hơi dài rồi mỉm cười, như vừa nghe ai đáp lời.", effects: { iman: 1, spirit: 1 } }
       - id: jannah_garden_fast_breaking
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, hearth]
         title: Bữa mở chay lúc hoàng hôn
@@ -445,7 +445,7 @@ roles:
         ranks: [penitent]
         steps:
           - id: thirst
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, fire]
             title: Người cùng khát
@@ -454,7 +454,7 @@ roles:
               - { id: "sit", label: "Ngồi xuống cạnh họ, chia nhau sự im lặng", text: "Hai người ngồi lặng đến khi cơn khát dịu đi. Bạn hiểu rằng có mặt bên nhau đã là một sự giúp.", effects: { burden: -1, iman: 1, spirit: -1 }, next: "witness" }
               - { id: "remind", label: "Nhắc họ nhớ một lời cầu nguyện thuở nhỏ", text: "Họ đọc theo bạn, ngập ngừng rồi đều dần. Giọng hai người hòa vào nhau giữa bãi đá.", effects: { iman: 2, spirit: -1 }, next: "witness" }
           - id: witness
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, hearth]
             title: Phần bố thí không ai thấy
@@ -462,7 +462,7 @@ roles:
             crossing: charity_for_the_departed
             next: shared_relief
           - id: shared_relief
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fire]
             title: Chia lại phần nhẹ
@@ -475,7 +475,7 @@ roles:
         ranks: [pathfinder]
         steps:
           - id: denial
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, fire]
             title: Người không chịu nhận
@@ -484,7 +484,7 @@ roles:
               - { id: "listen", label: "Để họ nói hết, rồi mới đáp", text: "Họ nói rất lâu, và tới cuối thì giọng nhỏ dần. Một người đã nói hết lời oán thán thường dễ nghe người khác hơn.", effects: { iman: 1, spirit: -1 }, next: "debt" }
               - { id: "mirror", label: "Kể họ nghe chuyện của chính bạn", text: "Bạn kể về ngày đầu của mình giữa bãi đá. Họ không đáp, nhưng chịu ngồi xuống dưới bóng râm.", effects: { burden: -1, iman: 1 }, next: "debt" }
           - id: debt
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, hearth]
             title: Món nợ được trả
@@ -492,7 +492,7 @@ roles:
             crossing: debt_repaid
             next: first_shade
           - id: first_shade
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day]
             title: Bóng râm đầu tiên
@@ -505,7 +505,7 @@ roles:
         ranks: [sinner]
         steps:
           - id: mirage
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, fire]
             title: Ảo ảnh nước
@@ -514,7 +514,7 @@ roles:
               - { id: "chase", label: "Đứng dậy đuổi theo vũng nước", text: "Bạn đi mãi, vũng nước lùi dần rồi tan. Khi quay lại, bạn mệt hơn và hiểu thêm một điều.", effects: { burden: 1, spirit: -1 }, next: "old_neighbor" }
               - { id: "stay_put", label: "Ngồi yên và nhìn nó tan đi", text: "Vũng nước run rẩy rồi biến mất. Bạn thấy lòng mình lặng hơn một chút, dù cổ họng vẫn khô.", effects: { iman: 1, burden: -1 }, next: "old_neighbor" }
           - id: old_neighbor
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, fire]
             title: Người hàng xóm cũ
@@ -527,7 +527,7 @@ roles:
         ranks: [penitent]
         steps:
           - id: forgotten_verse
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fire]
             title: Câu kinh bị quên
@@ -536,7 +536,7 @@ roles:
               - { id: "recite", label: "Lẩm nhẩm từng chữ cho tới khi nhớ", text: "Câu kinh chậm rãi hiện về, từng chữ một. Khi bạn đọc trọn câu, gánh trên vai như nhẹ đi một nhịp.", effects: { iman: 2, spirit: -1 }, next: "forgiveness_door" }
               - { id: "ask_other", label: "Nhờ người ngồi cạnh nhắc giúp", text: "Người ấy ngập ngừng đọc, bạn đọc theo. Hai giọng khác nhau cùng tìm đường đến một câu quen.", effects: { iman: 1, burden: -1 }, next: "forgiveness_door" }
           - id: forgiveness_door
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, hearth]
             title: Cánh cửa tha thứ
@@ -544,7 +544,7 @@ roles:
             crossing: forgiving_neighbor
             next: carrying_on
           - id: carrying_on
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day]
             title: Bước tiếp
@@ -557,7 +557,7 @@ roles:
         ranks: [pathfinder]
         steps:
           - id: unrepentant
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, fire]
             title: Kẻ vẫn còn cứng cổ
@@ -566,7 +566,7 @@ roles:
               - { id: "patient_voice", label: "Hạ giọng và nói chậm lại", text: "Người ấy càng cãi thì bạn càng nhỏ giọng. Chẳng bao lâu họ ngừng hẳn, mệt mỏi nhưng chưa phục.", effects: { iman: 1, spirit: -1 }, next: "well_dug" }
               - { id: "let_be", label: "Để họ tự đi hết đoạn đường của họ", text: "Bạn lùi ra, để người ấy đi một mình. Có những bài học chỉ học được khi không ai kèm bên cạnh.", effects: { burden: -1, spirit: 1 }, next: "well_dug" }
           - id: well_dug
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, hearth]
             title: Giếng nước nhân danh người đã khuất
@@ -574,7 +574,7 @@ roles:
             crossing: well_for_the_dead
             next: edge_of_the_field
           - id: edge_of_the_field
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fire]
             title: Rìa bãi đá
@@ -587,7 +587,7 @@ roles:
         ranks: [penitent]
         steps:
           - id: jahannam_cleansing_sleepless_call
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fire]
             title: Đêm dài trên đá nóng
@@ -595,7 +595,7 @@ roles:
             crossing: jahannam_cleansing_last_third_night
             next: jahannam_cleansing_sleepless_after
           - id: jahannam_cleansing_sleepless_after
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night]
             title: Lời cầu còn đọng lại
@@ -608,7 +608,7 @@ roles:
         ranks: [penitent]
         steps:
           - id: jahannam_cleansing_recite_call
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day]
             title: Giọng đọc ngập ngừng
@@ -616,7 +616,7 @@ roles:
             crossing: jahannam_cleansing_child_recites
             next: jahannam_cleansing_recite_after
           - id: jahannam_cleansing_recite_after
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, fire]
             title: Câu kinh bạn từng thuộc
@@ -629,7 +629,7 @@ roles:
         ranks: [pathfinder]
         steps:
           - id: jahannam_cleansing_sick_call
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, hearth]
             title: Tin về một người ốm
@@ -637,7 +637,7 @@ roles:
             crossing: jahannam_cleansing_sick_neighbor
             next: jahannam_cleansing_sick_after
           - id: jahannam_cleansing_sick_after
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fire]
             title: Lời nhắc trên đường về
@@ -659,7 +659,7 @@ roles:
           - { id: "listen", label: "Ngồi nghe tới hết", text: "Mỗi câu kinh đọc lên làm gánh trên vai bạn nhẹ đi một chút. Bạn ngồi tới khi họ dừng lại.", effects: { burden: -3, iman: 1 } }
           - { id: "thank", label: "Thì thầm cảm ơn", text: "Không ai nghe thấy, nhưng người đọc dừng lại một nhịp rồi tiếp tục, giọng ấm hơn.", effects: { iman: 2 } }
       - id: charity_for_the_departed
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, hearth]
         title: Bố thí nhân danh người đã khuất
@@ -671,7 +671,7 @@ roles:
           - { id: "witness", label: "Đứng lặng nhìn tới khi mọi người ra về", text: "Từng chiếc bánh được trao đi làm gánh trên vai bạn nhẹ bớt một chút. Bạn ở lại tới khi sân vắng.", effects: { burden: -3, iman: 1 } }
           - { id: "bless", label: "Thì thầm cầu mong họ được bình an", text: "Không ai nghe thấy, nhưng một người trong họ ngẩng lên, như vừa cảm thấy điều gì ấm áp lướt qua.", effects: { iman: 2, spirit: -1 } }
       - id: debt_repaid
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, hearth]
         title: Món nợ cũ được trả
@@ -683,7 +683,7 @@ roles:
           - { id: "release", label: "Mong chủ nợ rộng lòng bỏ qua", text: "Chủ nợ im lặng một lúc rồi gật đầu. Bạn thấy món nợ ấy rơi khỏi vai mình như một chiếc áo ướt.", effects: { burden: -3, iman: 1 } }
           - { id: "thank", label: "Thầm cảm ơn người đã trả hộ", text: "Họ không biết bạn ở đó, nhưng bước ra về nhẹ nhõm hơn lúc đến.", effects: { iman: 2, burden: -1 } }
       - id: forgiving_neighbor
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, hearth]
         title: Lời tha thứ ở dương gian
@@ -695,7 +695,7 @@ roles:
           - { id: "hear_pardon", label: "Đứng lại nghe người ấy nói", text: "Người ấy thì thầm rằng mọi chuyện đã qua. Bạn không đáp được, nhưng hơi thở bạn chậm lại.", effects: { burden: -3, iman: 1 } }
           - { id: "ask_pardon", label: "Thì thầm xin được tha thứ", text: "Gió thổi qua cánh cổng như một lời đáp. Người ấy ngẩng đầu, rồi cúi xuống như vừa nghe ai gọi tên.", effects: { iman: 2, spirit: -1 } }
       - id: well_for_the_dead
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, hearth]
         title: Giếng của người đã khuất
@@ -707,7 +707,7 @@ roles:
           - { id: "watch_water", label: "Đứng nhìn mạch nước đầu tiên trào lên", text: "Nước trong chảy ra, mọi người reo lên. Bạn thấy trong ngực như có một dòng nhỏ chạy qua.", effects: { burden: -3, iman: 1 } }
           - { id: "bless_work", label: "Thì thầm cầu cho họ mạnh khỏe", text: "Không ai nghe, nhưng người cầm xẻng ngừng tay rồi mỉm cười, như vừa được an ủi bởi điều chẳng nhìn thấy.", effects: { iman: 2 } }
       - id: jahannam_cleansing_last_third_night
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [night, hearth]
         title: Lời cầu lúc đêm khuya
@@ -719,7 +719,7 @@ roles:
           - { id: "stand_behind", label: "Đứng phía sau cho tới khi người ấy xong", text: "Lời cầu dịu và chậm. Mỗi câu rơi xuống, gánh trên vai bạn nhẹ đi một chút.", effects: { burden: -3, iman: 1 } }
           - { id: "send_peace", label: "Gửi lại một lời bình an", text: "Người ấy dừng lại một nhịp rồi mỉm cười, ngỡ vừa nghe ai đáp lời.", effects: { iman: 2 } }
       - id: jahannam_cleansing_child_recites
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day]
         title: Đứa trẻ đọc thuộc lòng
@@ -731,7 +731,7 @@ roles:
           - { id: "listen_all", label: "Đứng nghe tới hết đoạn kinh", text: "Câu cuối vang lên, cả lớp lặng đi một nhịp. Bạn thấy gánh trên vai nhẹ bớt như vừa được ai nhấc bổng.", effects: { burden: -3, iman: 1 } }
           - { id: "steady", label: "Giúp đứa trẻ đứng vững khi giọng run", text: "Đứa trẻ hít một hơi sâu rồi đọc chậm hơn, rõ hơn. Thầy giáo gật đầu hài lòng.", effects: { iman: 2, spirit: -1 } }
       - id: jahannam_cleansing_sick_neighbor
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, hearth]
         title: Bát cháo cho người ốm
@@ -836,7 +836,7 @@ roles:
         ranks: [einherjar]
         steps:
           - id: shield_wall
-            status: draft
+            status: reviewed
             scene: [day, fire]
             title: Hàng khiên trong sân
             text: Một Einherjar già gọi bạn vào hàng khiên, bảo rằng ngày tận thế sẽ không có chỗ cho kẻ chỉ biết đánh một mình.
@@ -844,7 +844,7 @@ roles:
               - { id: "hold", label: "Giữ vững hàng, che cho người bên cạnh", text: "Cú đánh dồn vào khiên của bạn, nhưng hàng không vỡ. Ông già gật đầu rất khẽ.", effects: { glory: 1, spirit: 1 }, next: "old_tale" }
               - { id: "charge", label: "Phá hàng, lao lên đầu", text: "Bạn xông lên trước và ngã đầu tiên. Cả sân cười, nhưng ông già lắc đầu.", effects: { glory: 2, spirit: -1 }, next: "old_tale" }
           - id: old_tale
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fire]
             title: Chuyện về con sói
@@ -857,7 +857,7 @@ roles:
         ranks: [valkyrie]
         steps:
           - id: freyja_share
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, throne]
             title: Phần của Freyja
@@ -866,7 +866,7 @@ roles:
               - { id: "attend", label: "Nhận lời, ngồi vào bàn của nàng", text: "Bàn tiệc ấy không ồn ào như đại sảnh. Bạn nghe nhiều hơn nói, và ra về hiểu hơn về những người mình sắp chọn.", effects: { spirit: 2 }, next: "last_words_step" }
               - { id: "decline", label: "Khước từ, nói rằng bạn bận việc của Odin", text: "Nàng mỉm cười, không giận. Nhưng bạn thấy có ai đó trong bàn tiệc nhìn theo bạn rất lâu.", effects: { glory: 1, rancor: 1 }, next: "last_words_step" }
           - id: last_words_step
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fog]
             title: Lời trăn trối
@@ -874,7 +874,7 @@ roles:
             crossing: last_words
             next: spear_oath
           - id: spear_oath
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, throne]
             title: Ngọn giáo nặng hơn
@@ -887,7 +887,7 @@ roles:
         ranks: [einherjar]
         steps:
           - id: old_foe
-            status: draft
+            status: reviewed
             scene: [day, fire]
             title: Kẻ thù cũ trong đại sảnh
             text: Giữa tiệc, bạn nhận ra người ngồi đối diện chính là kẻ từng giết bạn ở dương gian. Người ấy cũng ngã xuống trong một trận khác và đã được dẫn tới đây.
@@ -895,7 +895,7 @@ roles:
               - { id: "raise_horn", label: "Nâng sừng uống mừng người ấy", text: "Người ấy ngẩn ra rồi cười lớn. Tiếng cười của hai người hòa vào nhau, và vết thương cũ như bớt nhói.", effects: { glory: 1, spirit: 1 }, next: "skald_verse" }
               - { id: "duel_again", label: "Hẹn giao đấu sáng mai", text: "Sáng ra hai bên đánh nhau tới khi cả hai ngã xuống, rồi tối lại cùng ngồi uống. Đại sảnh quen những chuyện này.", effects: { glory: 2, spirit: -1 }, next: "skald_verse" }
           - id: skald_verse
-            status: draft
+            status: reviewed
             scene: [night, fire]
             title: Bài ca của thi sĩ
             text: Một thi sĩ ngồi gẩy đàn bên bếp lửa, hát về những kẻ đã ngã xuống. Ông ngừng lại giữa chừng và hỏi bạn có muốn thêm một câu về chính mình không.
@@ -903,7 +903,7 @@ roles:
               - { id: "own_verse", label: "Đọc một câu về lần ngã xuống của mình", text: "Giọng bạn run ở chữ cuối, nhưng thi sĩ gật đầu và đưa nó vào bài ca. Từ đó bài ca có phần của bạn.", effects: { glory: 2, spirit: -1 } }
               - { id: "fallen_friend", label: "Xin hát về một người bạn đã mất", text: "Ông hát câu ấy chậm và trầm. Cả sảnh lặng đi, rồi có người gõ sừng lên bàn đúng nhịp.", effects: { spirit: 2, glory: 1 } }
           - id: bifrost_watch
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, throne]
             title: Đêm canh cầu Bifrost
@@ -916,7 +916,7 @@ roles:
         ranks: [valkyrie]
         steps:
           - id: doomed_king
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, throne]
             title: Vị vua đã định phải ngã
@@ -925,7 +925,7 @@ roles:
               - { id: "foretell", label: "Hiện ra báo cho ông biết", text: "Ông nghe, nét mặt không đổi, rồi bảo ông sẽ đánh trọn trận cuối. Bạn thấy lòng nặng trĩu vì lời báo trước.", effects: { spirit: 1, glory: 1 }, next: "eve_of_battle" }
               - { id: "say_nothing", label: "Giữ im lặng và chỉ dõi theo", text: "Bạn đứng ngoài tầm mắt ông suốt mấy ngày. Ông chẳng biết gì, và bạn không rõ mình vừa làm đúng hay sai.", effects: { glory: 1, spirit: -1 }, next: "eve_of_battle" }
           - id: eve_of_battle
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fire]
             title: Đêm trước giao tranh
@@ -933,7 +933,7 @@ roles:
             crossing: oath_before_battle
             next: norns_thread
           - id: norns_thread
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fog]
             title: Sợi chỉ của các Norn
@@ -946,7 +946,7 @@ roles:
         ranks: [valkyrie]
         steps:
           - id: rune_carver
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, hearth]
             title: Người khắc chữ rune
@@ -955,7 +955,7 @@ roles:
               - { id: "guide_hand", label: "Dẫn tay ông khắc cho thẳng nét", text: "Nét đục bỗng ngay ngắn lạ thường. Ông mỉm cười, bảo hôm nay tay ông có phúc.", effects: { glory: 1, spirit: 1 }, next: "stone_raising" }
               - { id: "watch_carver", label: "Chỉ đứng nhìn ông làm xong", text: "Ông khắc chậm, từng nét một. Bạn nhận ra lòng nhẫn nại cũng là một dạng dũng khí.", effects: { spirit: 1, glory: 1 }, next: "stone_raising" }
           - id: stone_raising
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, hearth]
             title: Dựng bia bên đường
@@ -966,7 +966,7 @@ roles:
         ranks: [valkyrie]
         steps:
           - id: valkyrie_path_naming_call
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, hearth]
             title: Tiếng gọi của một cái tên
@@ -974,7 +974,7 @@ roles:
             crossing: valkyrie_path_naming_child
             next: valkyrie_path_naming_after
           - id: valkyrie_path_naming_after
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, hearth]
             title: Chiếc sừng đêm ấy
@@ -987,7 +987,7 @@ roles:
         ranks: [valkyrie]
         steps:
           - id: valkyrie_path_sea_call
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, rain]
             title: Tiếng sóng gọi tên
@@ -995,7 +995,7 @@ roles:
             crossing: valkyrie_path_storm_longship
             next: valkyrie_path_sea_after
           - id: valkyrie_path_sea_after
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day]
             title: Bình minh sau bão
@@ -1008,7 +1008,7 @@ roles:
         ranks: [valkyrie]
         steps:
           - id: valkyrie_path_heir_call
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fire]
             title: Mùi mật ong trong gió
@@ -1016,7 +1016,7 @@ roles:
             crossing: valkyrie_path_funeral_ale
             next: valkyrie_path_heir_after
           - id: valkyrie_path_heir_after
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day]
             title: Lời của người thừa kế
@@ -1049,7 +1049,7 @@ roles:
           - { id: "escort", label: "Đi theo thuyền một đoạn", text: "Bạn theo con thuyền tới khi ngọn lửa nhỏ như vì sao. Quay lại, lòng bạn lặng đi.", effects: { glory: 1, spirit: 1 } }
           - { id: "sing", label: "Hát cùng những người trên bờ", text: "Giọng bạn hòa vào tiếng hát của họ, chẳng ai hay có thêm một giọng. Khi bài hát dứt, ngọn đuốc bùng sáng một lần.", effects: { glory: 2, spirit: -1 } }
       - id: last_words
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [night, fog]
         title: Lời trăn trối
@@ -1061,7 +1061,7 @@ roles:
           - { id: "carry", label: "Hứa mang lời ấy tới nơi", text: "Bạn đặt tay lên trán người ấy. Họ thở ra nhẹ nhõm, dù chẳng biết ai vừa nghe.", effects: { glory: 1, spirit: 1 } }
           - { id: "stay", label: "Ngồi bên họ tới hơi thở cuối", text: "Bạn không nói gì, chỉ ngồi đó. Khi mọi chuyện xong, bạn thấy mình đã quen thêm một điều nặng nề.", effects: { spirit: 2, glory: -1 } }
       - id: oath_before_battle
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [night, fire]
         title: Lời thề trước trận đánh
@@ -1073,7 +1073,7 @@ roles:
           - { id: "favor_oath", label: "Ghi nhớ người giữ lời thề nghiêm nhất", text: "Bạn nhìn từng gương mặt, và dừng lại ở người nói ít nhất. Ngọn lửa bên cạnh người ấy dường như cháy cao hơn.", effects: { glory: 2, spirit: -1 } }
           - { id: "bless_camp", label: "Cầu cho cả doanh trại bình an", text: "Gió lặng đi một nhịp. Có người ngẩng đầu nhìn trời, rồi nhìn bạn, rồi lại cúi xuống.", effects: { spirit: 2 } }
       - id: runestone_raising
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, hearth]
         title: Tấm bia dựng bên đường
@@ -1085,7 +1085,7 @@ roles:
           - { id: "read_name", label: "Đứng lặng đọc tên mình trên đá", text: "Chữ rune khắc sâu và đều. Bạn đặt tay lên bia mà chẳng chạm được gì, chỉ thấy lòng ấm lên.", effects: { glory: 2, spirit: 1 } }
           - { id: "help_lift", label: "Tiếp thêm sức để họ dựng bia cho thẳng", text: "Tấm bia nhích lên khớp với chỗ đã đào. Người cầm đầu dây ngơ ngác rồi bật cười vì điều không giải thích được.", effects: { spirit: 1, glory: 1 } }
       - id: valkyrie_path_naming_child
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, hearth]
         title: Đứa trẻ mang tên người đã khuất
@@ -1097,7 +1097,7 @@ roles:
           - { id: "hear_name", label: "Đứng nghe tên mình được gọi lên", text: "Cái tên vang lên giữa bếp lửa, rõ và trầm. Đứa bé khóc, mọi người cười. Bạn thấy lòng ấm lên.", effects: { glory: 2, spirit: 1 } }
           - { id: "gift_luck", label: "Để lại một điềm may cho đứa bé", text: "Ngọn lửa bếp cháy vọt lên một nhịp rồi dịu lại. Người già bảo đó là điềm tốt.", effects: { glory: 1, spirit: 1 } }
       - id: valkyrie_path_storm_longship
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [night, rain]
         title: Thuyền dài giữa bão
@@ -1109,7 +1109,7 @@ roles:
           - { id: "steer", label: "Đặt tay lên chiếc lái để thuyền giữ hướng", text: "Mũi thuyền chúc xuống rồi ngóc lên. Người cầm lái ngẩng nhìn trời, bật cười không hiểu vì sao.", effects: { glory: 2, spirit: -1 } }
           - { id: "watch_brave", label: "Đứng trên đầu thuyền, ghi nhớ từng gương mặt", text: "Có người run, có người thét, có người cười. Bạn nhớ hết, và biết mình sẽ gặp lại vài người trong số họ.", effects: { glory: 1, spirit: 1 } }
       - id: valkyrie_path_funeral_ale
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [night, fire]
         title: Chén rượu tiễn người đã khuất
@@ -1209,7 +1209,7 @@ roles:
         ranks: [draugr]
         steps:
           - id: grave_goods
-            status: draft
+            status: reviewed
             scene: [night, fog]
             title: Đồ chôn theo
             text: Bạn nhận ra mình đang ngồi giữa những món đồ từng được chôn theo, một chiếc nhẫn, một con dao, một chiếc sừng uống rượu. Chúng vẫn mang hơi ấm của người đã đặt chúng xuống.
@@ -1217,7 +1217,7 @@ roles:
               - { id: "guard", label: "Giữ chặt chúng, không cho ai chạm tới", text: "Bạn ôm chúng như ôm chính mình. Sương quanh gò dày thêm một chút.", effects: { rancor: 2, spirit: -1 }, next: "named_grudge" }
               - { id: "let_go", label: "Đặt chúng lại chỗ cũ, để yên", text: "Bạn đặt từng món về chỗ của nó. Gò mộ có vẻ yên hơn, như vừa thở ra.", effects: { spirit: 1, glory: 1 }, next: "named_grudge" }
           - id: named_grudge
-            status: draft
+            status: reviewed
             scene: [night]
             title: Cái tên của nỗi oán
             text: Một draugr già hỏi thẳng bạn rằng điều gì khiến bạn chưa nằm yên được. Bạn nhận ra mình chưa bao giờ nói điều ấy thành lời.
@@ -1229,7 +1229,7 @@ roles:
         ranks: [barrow_lord]
         steps:
           - id: young_one
-            status: draft
+            status: reviewed
             scene: [night, fog]
             title: Draugr trẻ xin chỗ
             text: Một draugr trẻ tìm tới gò của bạn, xin được ngồi lại. Cậu ta chưa biết cách giữ cho cơn giận khỏi tràn ra thành tiếng gào.
@@ -1237,7 +1237,7 @@ roles:
               - { id: "teach", label: "Nhận cậu ta và dạy cách giữ mình", text: "Cậu ta ngồi sát lửa, nghe bạn nói. Bạn thấy trong cậu một phần của mình thuở trước.", effects: { glory: 1, spirit: 1 }, next: "stray" }
               - { id: "test", label: "Thử sức cậu ta trước khi nhận", text: "Hai bên đánh nhau tới khi sương rối loạn. Cuối cùng cậu ta gục xuống, thở dốc, và bạn cho cậu ngồi lại.", effects: { rancor: 1, glory: 1 }, next: "stray" }
           - id: stray
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fog]
             title: Người lạc trong sương
@@ -1245,7 +1245,7 @@ roles:
             crossing: lost_in_the_mist
             next: oath_of_mist
           - id: oath_of_mist
-            status: draft
+            status: reviewed
             scene: [night, fog]
             title: Lời thề của sương
             text: Các draugr nhỏ hơn đứng quanh bạn, chờ xem một chúa gò mộ quyết định thế nào với người sống rơi vào sương của mình.
@@ -1257,7 +1257,7 @@ roles:
         ranks: [shade]
         steps:
           - id: empty_seat
-            status: draft
+            status: reviewed
             scene: [night, fog]
             title: Chỗ ngồi bỏ trống
             text: Bên bếp lửa lạnh của Hel có một chỗ ngồi bỏ trống, phủ đầy sương. Người ngồi cạnh nói chỗ ấy từng của một người đã đi khỏi từ lâu, và chẳng ai muốn ngồi vào.
@@ -1265,7 +1265,7 @@ roles:
               - { id: "sit_down", label: "Ngồi vào chỗ ấy", text: "Sương lạnh thấm qua người bạn. Những người xung quanh khẽ gật đầu như thể bạn vừa đáp lại một lời mời cũ.", effects: { rancor: 1, spirit: 1 }, next: "forgotten_name" }
               - { id: "leave_empty", label: "Để chỗ ấy yên", text: "Bạn ngồi xuống cạnh bên. Có lẽ chỗ trống ấy cũng là một cách người ta nhớ nhau.", effects: { spirit: 1 }, next: "forgotten_name" }
           - id: forgotten_name
-            status: draft
+            status: reviewed
             scene: [night, fog]
             title: Cái tên bị quên
             text: Một bóng khác ngồi cạnh bạn, hỏi bạn có nhớ tên mình khi còn sống không. Bóng ấy đã quên mất tên của chính mình, và đang hỏi từng người trong sương.
@@ -1277,7 +1277,7 @@ roles:
         ranks: [draugr]
         steps:
           - id: robbers_come
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fog]
             title: Tiếng xẻng trên gò
@@ -1285,7 +1285,7 @@ roles:
             crossing: barrow_robbers
             next: after_robbers
           - id: after_robbers
-            status: draft
+            status: reviewed
             scene: [night, fog]
             title: Sau khi kẻ đào mộ đi khỏi
             text: Gò mộ lại yên, nhưng đất bị xới tung một mảng lớn. Một draugr già bảo bạn phải quyết định có đắp lại hay để nguyên cho người sống thấy bài học.
@@ -1297,14 +1297,14 @@ roles:
         ranks: [draugr]
         steps:
           - id: ale_scent
-            status: draft
+            status: reviewed
             scene: [night, hearth]
             title: Mùi rượu mật ong
             text: Bạn ngửi thấy mùi rượu mật ong quen thuộc từ phía dương gian. Có người nào đó đang nhớ tới bạn và mang rượu tới gò.
             crossing: ale_at_the_mound
             next: weight_of_kin
           - id: weight_of_kin
-            status: draft
+            status: reviewed
             scene: [night, fog]
             title: Sức nặng của người thân
             text: Khi người ấy đi rồi, bạn ngồi lại cùng chiếc sừng uống rượu còn đọng vài giọt. Một draugr bên cạnh hỏi bạn sẽ làm gì với tấm lòng ấy.
@@ -1316,7 +1316,7 @@ roles:
         ranks: [barrow_lord]
         steps:
           - id: rival_barrow
-            status: draft
+            status: reviewed
             scene: [night, fog]
             title: Gò mộ láng giềng
             text: Chúa của gò mộ bên cạnh gửi người tới nói rằng sương của bạn đã tràn sang đất của ông. Ông muốn gặp bạn tại ranh giới giữa hai gò.
@@ -1324,7 +1324,7 @@ roles:
               - { id: "meet_border", label: "Đến gặp ông tại ranh giới", text: "Hai bên ngồi đối diện suốt đêm, cuối cùng đồng ý đặt một hòn đá làm mốc. Không ai cười, nhưng cả hai đều ra về.", effects: { glory: 1, spirit: 1 }, next: "skald_asks" }
               - { id: "thicken_mist", label: "Cho sương dày thêm để ông tự tìm đường về", text: "Người của ông lạc trong sương rồi quay đi. Từ đó hai gò sống trong thế đối đầu kéo dài.", effects: { rancor: 1, glory: 1 }, next: "skald_asks" }
           - id: skald_asks
-            status: draft
+            status: reviewed
             scene: [night, hearth]
             title: Thi sĩ xin kể chuyện
             text: Một thi sĩ lang thang tìm tới gò của bạn, xin ngủ lại một đêm để đổi lấy bài hát về những người nằm đây. Các draugr trẻ nhìn bạn chờ quyết định.
@@ -1336,7 +1336,7 @@ roles:
         ranks: [draugr]
         steps:
           - id: draugr_barrow_shepherd_call
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, fog]
             title: Tiếng chuông cừu trong sương
@@ -1344,7 +1344,7 @@ roles:
             crossing: draugr_barrow_shepherd_child
             next: draugr_barrow_shepherd_after
           - id: draugr_barrow_shepherd_after
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fog]
             title: Bếp lửa nguội đêm ấy
@@ -1357,7 +1357,7 @@ roles:
         ranks: [draugr, barrow_lord]
         steps:
           - id: draugr_barrow_midwinter_call
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, snow]
             title: Đêm dài nhất trong năm
@@ -1365,7 +1365,7 @@ roles:
             crossing: draugr_barrow_midwinter_offering
             next: draugr_barrow_midwinter_after
           - id: draugr_barrow_midwinter_after
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night, fog]
             title: Phần của kẻ đã khuất
@@ -1378,7 +1378,7 @@ roles:
         ranks: [draugr, barrow_lord]
         steps:
           - id: draugr_barrow_boundary_call
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [day, fog]
             title: Tiếng lưỡi cày gần gò
@@ -1386,7 +1386,7 @@ roles:
             crossing: draugr_barrow_neighbor_plow
             next: draugr_barrow_boundary_after
           - id: draugr_barrow_boundary_after
-            status: draft
+            status: reviewed
             sensitive: true
             scene: [night]
             title: Lời kể bên gò
@@ -1409,7 +1409,7 @@ roles:
           - { id: "watch", label: "Đứng im nhìn người ấy đi qua", text: "Người ấy đi mất sau khúc cua. Bạn đứng thêm một lúc rồi quay về gò.", effects: { spirit: 1 } }
           - { id: "light", label: "Soi sáng con đường cho người ấy", text: "Ngọn đèn bỗng sáng hơn, và người ấy thở ra nhẹ nhõm. Bạn biết rằng không ai ngờ ơn ấy đến từ gò mộ.", effects: { rancor: -1, glory: 1 } }
       - id: lost_in_the_mist
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [night, fog]
         title: Lạc trong sương
@@ -1421,7 +1421,7 @@ roles:
           - { id: "guide", label: "Xua sương để chỉ cho người ấy lối ra", text: "Sương rẽ sang hai bên, và người ấy bước nhanh ra đường lớn mà không dám ngoái đầu.", effects: { spirit: 1, glory: 1 } }
           - { id: "keep", label: "Để người ấy quanh quẩn trong sương", text: "Người ấy đi vòng quanh gò mấy lượt, tới khi trời sáng mới thoát. Bạn thấy lòng mình vừa hả vừa nặng.", effects: { rancor: 2, spirit: -1 } }
       - id: barrow_robbers
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [night, fog]
         title: Kẻ đào mộ giữa đêm
@@ -1434,7 +1434,7 @@ roles:
           - { id: "wait_robbers", label: "Đứng im cho tới khi chúng tự bỏ cuộc", text: "Chúng đào được nửa đêm thì thấy sương dày lên, rồi lặng lẽ thu dọn. Gò vẫn nguyên, và bạn chẳng phải làm gì.", effects: { spirit: 1 } }
           - { id: "spare_pity", label: "Để một ít vàng vụn lộ ra rồi chỉ chúng đường về", text: "Chúng nhặt vội và rời đi, không dám nhìn lại. Bạn nhìn theo, tự hỏi mình vừa nhân từ hay vừa dại.", effects: { glory: 1, rancor: -1 } }
       - id: ale_at_the_mound
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [night, hearth]
         title: Rượu đặt bên gò
@@ -1447,7 +1447,7 @@ roles:
           - { id: "stir_wind", label: "Làm gió thổi nghiêng ngọn nến bên cạnh", text: "Người ấy giật mình rồi khẽ cười, bảo chắc bạn vẫn còn hay trêu như xưa. Bạn thấy lòng mình dịu đi và chẳng hiểu vì sao.", effects: { spirit: 1, glory: 1 } }
           - { id: "scorn_late", label: "Quay lưng, nói rằng họ đến quá muộn", text: "Người ấy ngồi thêm một lúc rồi đứng dậy, để lại chiếc sừng. Bạn ngồi nhìn nó cả đêm, chẳng đụng tới.", effects: { rancor: 2, glory: 1 } }
       - id: draugr_barrow_shepherd_child
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, fog]
         title: Đứa chăn cừu bên gò
@@ -1459,7 +1459,7 @@ roles:
           - { id: "boo", label: "Làm sương cuộn lên che đỉnh gò", text: "Đứa trẻ rú lên, dắt đàn cừu chạy xuống chân dốc. Tiếng cười của nó vọng lại pha lẫn tiếng thét.", effects: { rancor: 1, spirit: -1 } }
           - { id: "watch_child", label: "Ngồi trên đỉnh gò, nhìn đứa trẻ chơi", text: "Đứa trẻ ném thêm vài viên sỏi, rồi dần quên chuyện sợ. Bạn nhìn nó cho tới khi trời tối.", effects: { rancor: -2, spirit: 1 } }
       - id: draugr_barrow_midwinter_offering
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [night, snow]
         title: Lễ cúng giữa mùa đông
@@ -1471,7 +1471,7 @@ roles:
           - { id: "accept", label: "Nhận phần lễ vật của họ", text: "Làn hơi ấm từ chiếc sừng thấm vào bạn, nhẹ như hơi thở. Họ đứng thêm một lúc rồi quay đi.", effects: { rancor: -2, spirit: 1 } }
           - { id: "growl", label: "Làm gió quất vào họ để họ phải sợ", text: "Gia đình co rúm lại rồi nhanh chân bỏ đi, bỏ quên cả mẩu bánh. Bạn nhìn họ khuất sau sườn gò và chẳng thấy mình thắng.", effects: { rancor: 2, glory: 1 } }
       - id: draugr_barrow_neighbor_plow
-        status: draft
+        status: reviewed
         sensitive: true
         scene: [day, fog]
         title: Lưỡi cày sát chân gò

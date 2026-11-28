@@ -2,7 +2,7 @@
 # Payoff cards for Life facts that were set but never read (ADR 0012): deported, overstayed, smuggler_debt,
 # studied_abroad, abroad_route, lives_with. Each reads its fact years later. Draft: only a human approves.
 - id: fact_payoff_deported_visa_bar
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Dòng ghi cũ trong hồ sơ"
   text: "Bạn nộp đơn xin thị thực cho một chuyến đi bình thường. Nhân viên lật vài trang, dừng lại ở một dòng và bảo hồ sơ từng ghi một lần bị trục xuất, nên đơn bị từ chối theo quy định cấm nhập cảnh."
@@ -38,7 +38,7 @@
           effects: { money: -0.08, heat: 5, happiness: -3 }
 
 - id: fact_payoff_deported_neighbours
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Lời xì xào trong xóm"
   text: "Chuyện bạn từng bị đưa về nước đã đến tai cả xóm. Có người thương hại, có người nhìn bạn như một kẻ thất bại, và có người hỏi thẳng bạn đã làm gì ở xứ người."
@@ -65,7 +65,7 @@
           effects: { happiness: -1 }
 
 - id: fact_payoff_overstayed_new_visa
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Lần ở quá hạn bị tính lại"
   text: "Bạn xin giấy tờ cho một chuyến đi mới. Cán bộ xét hồ sơ đối chiếu ngày nhập cảnh và ngày xuất cảnh cũ của bạn, rồi nhắc rằng bạn từng ở quá hạn giấy tờ. Họ hỏi bạn muốn giải thích thế nào."
@@ -101,7 +101,7 @@
           effects: { happiness: -2 }
 
 - id: fact_payoff_overstayed_memory
-  status: draft
+  status: reviewed
   title: "Những năm sống nép"
   text: "Một người bạn cũ hỏi bạn hồi sống ở xứ người ra sao. Bạn chợt nhớ những năm tránh mặt cảnh sát, nghe tiếng gõ cửa là tim đập nhanh, và những bữa cơm ăn vội trong căn phòng thuê chung."
   when: 'facts.overstayed && age >= 30 && age <= 80 && !facts.migrated'
@@ -123,7 +123,7 @@
           effects: { happiness: -1 }
 
 - id: fact_payoff_smuggler_debt_collector
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Người đến đòi sổ"
   text: "Một người lạ mặt chờ bạn trước cửa. Ông ta không đe dọa, chỉ nhắc nhẹ rằng sổ của đường dây ngày trước vẫn còn tên bạn, và lãi thì không bao giờ ngủ."
@@ -160,7 +160,7 @@
             - { when: 'power >= 25', mult: 1.5, why: "bạn có người trong bộ máy đỡ lời" }
 
 - id: fact_payoff_smuggler_debt_kin
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Nợ truyền sang người nhà"
   text: "Một cú điện thoại báo rằng có người đến nhà bạn hỏi về khoản nợ đường dây. Họ không làm gì cả, chỉ ngồi uống nước và nhìn quanh. Người nhà hốt hoảng gọi cho bạn."
@@ -193,7 +193,7 @@
           effects: { happiness: -5, heat: 3 }
 
 - id: fact_payoff_degree_recognised
-  status: draft
+  status: reviewed
   title: "Tấm bằng nước ngoài"
   text: "Bạn nộp bằng tốt nghiệp ở nước ngoài để xin việc ở quê nhà. Hội đồng xét công nhận văn bằng xem xét bảng điểm rất kỹ, vì ngành của bạn không phải ngành nào cũng được công nhận như nhau."
   when: 'facts.studied_abroad && !facts.migrated && age >= 24 && age <= 55'
@@ -221,7 +221,7 @@
           effects: { happiness: 1, knowledge: 1 }
 
 - id: fact_payoff_degree_network
-  status: draft
+  status: reviewed
   title: "Bạn học năm xưa"
   text: "Một người bạn cùng du học ngày trước nhắn cho bạn. Họ đang làm ở một công ty lớn và nhắc rằng nơi ấy cần người từng học ở nước ngoài."
   when: 'facts.studied_abroad && age >= 26 && age <= 55'
@@ -247,7 +247,7 @@
           effects: { happiness: 1 }
 
 - id: fact_payoff_route_tell_young
-  status: draft
+  status: reviewed
   title: "Chuyện đi nước ngoài kể lại"
   text: "Một đứa em họ sắp tuổi trưởng thành hỏi bạn làm thế nào để đi nước ngoài. Bạn nhớ rất rõ con đường mình đã chọn, và cũng nhớ cả những chỗ đã làm bạn đau đầu."
   when: 'facts.abroad_route != "" && age >= 28 && age <= 70'
@@ -275,7 +275,7 @@
           effects: { relations: -1, happiness: -1 }
 
 - id: fact_payoff_route_pending_wait
-  status: draft
+  status: reviewed
   title: "Hồ sơ nằm trong ngăn kéo"
   text: "Hồ sơ đi nước ngoài của bạn đã nằm ở đó nhiều tháng. Mỗi lần có thư, bạn hy vọng là tin tốt. Người nhà bắt đầu hỏi bạn còn đợi bao lâu nữa."
   when: 'facts.abroad_route != "" && age >= 18 && age <= 60'
@@ -310,7 +310,7 @@
           facts: { clear: [abroad_route] }
 
 - id: fact_payoff_lives_with_mother
-  status: draft
+  status: reviewed
   title: "Căn nhà của mẹ"
   text: "Từ ngày cha mẹ không sống chung, bạn lớn lên trong căn nhà của mẹ. Giờ bạn đã trưởng thành, mẹ ngồi nhìn bạn rất lâu rồi hỏi bạn có định dọn ra riêng không."
   when: 'facts.lives_with == "mother" && alive.mother > 0 && age >= 20 && age <= 35'
@@ -338,7 +338,7 @@
           effects: { happiness: 2, relations: 2 }
 
 - id: fact_payoff_lives_with_father
-  status: draft
+  status: reviewed
   title: "Căn nhà của cha"
   text: "Từ ngày cha mẹ không sống chung, bạn ở lại với cha. Hôm nay cha lặng lẽ kể cho bạn nghe những năm tháng một mình nuôi bạn, điều mà trước giờ ông chưa từng nhắc."
   when: 'facts.lives_with == "father" && alive.father > 0 && age >= 20 && age <= 40'

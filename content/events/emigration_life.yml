@@ -6,7 +6,7 @@
 
 # --- First year abroad -------------------------------------------------------------------------------------------
 - id: abroad_first_year_uk
-  status: draft
+  status: reviewed
   title: "Những tháng đầu ở Anh"
   text: "Nước Anh không đón bạn bằng vòng tay mở rộng. Việc đầu tiên là tìm một chỗ ở và một việc làm, trong một thành phố mà không ai biết bạn là ai."
   when: "false"
@@ -39,7 +39,7 @@
           effects: { money: -0.04, happiness: -2 }
 
 - id: abroad_first_year_usa
-  status: draft
+  status: reviewed
   title: "Năm đầu ở Mỹ"
   text: "Mọi thứ ở Mỹ đều rộng hơn bạn nghĩ: đường, cửa hàng, cả khoảng cách giữa người với người. Bạn phải vừa kiếm sống vừa học cách sống ở đây."
   when: "false"
@@ -72,7 +72,7 @@
           skills: { scholarship: 2 }
 
 - id: abroad_first_year_russia
-  status: draft
+  status: reviewed
   title: "Mùa đông đầu tiên ở Nga"
   text: "Mùa đông đến sớm hơn bạn tưởng, và lạnh hơn mọi điều người ta kể. Việc đầu tiên là sắm đồ ấm và học đủ tiếng để mua một chiếc bánh mì."
   when: "false"
@@ -105,7 +105,7 @@
             - { when: 'facts.status_abroad == "irregular"', mult: 3, why: "giấy tờ của bạn không còn hợp lệ" }
 
 - id: abroad_first_year_china
-  status: draft
+  status: reviewed
   title: "Những tháng đầu ở Trung Quốc"
   text: "Thành phố mới ồn ào và đổi từng tháng. Chữ trên mọi tấm biển đều là chữ Hán, và bạn mới chỉ nhận ra vài chữ."
   when: "false"
@@ -136,7 +136,7 @@
 
 # --- Route-specific follow-ups ---------------------------------------------------------------------------------
 - id: abroad_ussr_contract_end
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Hết hợp đồng"
   text: "Hợp đồng lao động sắp hết hạn. Xung quanh, đất nước này đang đổi thay rất nhanh, và đơn vị chủ quản bắt đầu hỏi từng người định thế nào."
@@ -172,7 +172,7 @@
             - { when: 'relations < 30', mult: 2, why: "không có ai đỡ lời cho bạn" }
 
 - id: abroad_trader_customs
-  status: draft
+  status: reviewed
   title: "Hàng bị giữ ở hải quan"
   text: "Mấy kiện hàng bạn nhập về nằm trong kho hải quan. Người ta nói muốn lấy ra thì phải có giấy tờ đầy đủ, mà đầy đủ là thế nào thì chẳng ai nói rõ."
   when: "false"
@@ -208,7 +208,7 @@
           plan: { event: abroad_residence, in_years: 3 }
 
 - id: abroad_spouse_interview
-  status: draft
+  status: reviewed
   title: "Buổi phỏng vấn của cơ quan nhập cư"
   text: "Cơ quan nhập cư muốn chắc rằng cuộc hôn nhân của bạn là thật. Người ta hỏi riêng từng người những chuyện rất nhỏ trong nhà."
   when: "false"
@@ -240,7 +240,7 @@
           effects: { happiness: -3, relations: -2 }
 
 - id: abroad_study_end
-  status: draft
+  status: reviewed
   title: "Học xong rồi thì sao?"
   text: "Khóa học đã đến hồi kết. Thị thực du học của bạn sắp hết hạn, và bạn phải chọn."
   when: "false"
@@ -272,7 +272,7 @@
           facts: { set: [returned], clear: [migrated, status_abroad] }
 
 - id: abroad_work_permit
-  status: draft
+  status: reviewed
   title: "Giấy phép làm việc"
   text: "Để ở lại sau khi học xong, bạn cần giấy phép làm việc. Người ta sẽ hỏi ai nhận bạn vào làm, và vì sao nước họ cần một người như bạn."
   when: "false"
@@ -331,7 +331,7 @@
 
 # --- Gates after arrival: residence and naturalisation ---------------------------------------------------------
 - id: abroad_residence
-  status: draft
+  status: reviewed
   title: "Xin cư trú lâu dài"
   text: "Giấy phép của bạn chỉ có hạn. Muốn ở lại đây lâu dài, bạn phải xin quyền cư trú, và nước này sẽ xét xem bạn đã sống ở đây thế nào."
   when: "false"
@@ -391,7 +391,7 @@
           plan: { event: abroad_residence, in_years: 2 }
 
 - id: abroad_residence_appeal
-  status: draft
+  status: reviewed
   title: "Kháng cáo quyết định cư trú"
   text: "Lá thư từ chối cho bạn một thời hạn ngắn để kháng cáo. Quá hạn đó, bạn phải rời đi."
   when: "false"
@@ -425,7 +425,7 @@
           then: abroad_return_home
 
 - id: abroad_naturalisation
-  status: draft
+  status: reviewed
   title: "Nhập quốc tịch"
   text: "Bạn đã sống ở đây đủ lâu để nghĩ đến chuyện đổi quốc tịch. Đổi là thêm một chỗ dựa, cũng là rời bỏ một phần cũ."
   when: "false"
@@ -475,7 +475,7 @@
 
 # --- Irregular crossings ---------------------------------------------------------------------------------------
 - id: abroad_irregular
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Đường đi không chính thức"
   text: "Người dẫn đường nói giá, nói tuyến, nói những điều bạn không nên hỏi. Nhiều người trước bạn đã đến nơi. Cũng có những người không bao giờ gửi tin về."
@@ -528,7 +528,7 @@
           facts: { clear: [abroad_route] }
 
 - id: abroad_smuggler_debt
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Món nợ đường dây"
   text: "Món nợ chưa trả hết. Những người ghi nợ biết bạn ở đâu, và họ muốn có tiền hoặc sức lao động."
@@ -561,7 +561,7 @@
           facts: { set: [deported], clear: [migrated, status_abroad, smuggler_debt] }
 
 - id: abroad_status_irregular
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Sống không giấy tờ"
   text: "Nhiều năm rồi bạn sống ở đây mà không có giấy tờ hợp lệ. Mỗi lần có tiếng gõ cửa, bạn lại giật mình."
@@ -602,7 +602,7 @@
           facts: { set: [deported], clear: [migrated, status_abroad] }
 
 - id: abroad_return_home
-  status: draft
+  status: reviewed
   title: "Về nước hay ở lại?"
   text: "Giấy tờ không còn đường gia hạn. Bạn phải chọn: về nước, hoặc ở lại dù không có giấy tờ."
   when: "false"
@@ -628,7 +628,7 @@
 
 # --- A migrant's life --------------------------------------------------------------------------------------------
 - id: abroad_homesick
-  status: draft
+  status: reviewed
   title: "Nhớ quê"
   text: "Một mùi thức ăn quen, một bài hát vọng ra từ cửa sổ nhà ai, lòng bạn bỗng thấy mình đang ở nơi xa lắm."
   when: 'facts.migrated != "" && years_here >= 1 && years_here <= 12'
@@ -660,7 +660,7 @@
           then: abroad_return_home
 
 - id: abroad_remittance
-  status: draft
+  status: reviewed
   title: "Tiền gửi về nhà"
   text: "Người nhà ở quê nhắn tin: mái nhà dột, em nhỏ cần tiền học, một khoản nợ đến hạn. Họ không đòi, chỉ kể."
   when: 'facts.migrated != "" && years_here >= 2 && age >= 18 && age <= 65'
@@ -688,7 +688,7 @@
           effects: { relations: -3, happiness: -1 }
 
 - id: abroad_discrimination_uk
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Tấm biển ngoài cửa"
   text: "Nhiều nhà cho thuê ở đây dán thông báo rõ ràng: không nhận người nước ngoài. Có nơi viết thẳng, có nơi chỉ lắc đầu khi thấy mặt bạn."
@@ -715,7 +715,7 @@
           effects: { money: -0.03, happiness: -2 }
 
 - id: abroad_discrimination_other
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Ánh mắt nhìn người ngoài"
   text: "Ở đây bạn là người nói giọng lạ, ăn món lạ, mặc áo lạ. Có những ánh mắt chỉ nhìn bạn lâu hơn một chút, có những lời nói thì không còn là nhìn nữa."
@@ -750,7 +750,7 @@
           effects: { happiness: -3 }
 
 - id: abroad_language
-  status: draft
+  status: reviewed
   title: "Học tiếng nơi mới"
   text: "Bạn nghe được nhiều hơn nói được. Mỗi lần mở miệng là một lần đoán xem người đối diện hiểu mình đến đâu."
   when: 'facts.migrated != "" && years_here <= 3 && skills.scholarship < 60'
@@ -774,7 +774,7 @@
           effects: { relations: 1 }
 
 - id: abroad_visit_home
-  status: draft
+  status: reviewed
   title: "Về thăm quê"
   text: "Đã nhiều năm bạn chưa về. Người nhà ở quê nhắn rằng sân trước đã khác, và có những người không còn đợi bạn được nữa."
   when: 'facts.migrated != "" && years_here >= 4 && age <= 70'
@@ -802,7 +802,7 @@
 
 # --- Moving inside the Territory --------------------------------------------------------------------------------
 - id: move_city_arrival
-  status: draft
+  status: reviewed
   title: "Năm đầu ở thành phố"
   text: "Thành phố đông hơn và nhanh hơn quê. Mọi thứ đều phải trả bằng tiền, và chỗ ở cũng không còn rộng như trước."
   when: "false"
@@ -824,7 +824,7 @@
       effects: { money: -0.04, happiness: -2 }
 
 - id: move_village_arrival
-  status: draft
+  status: reviewed
   title: "Năm đầu ở quê"
   text: "Quê vẫn thế, chỉ có bạn là khác. Người ta hỏi chuyện thành phố, rồi trở lại với việc đồng áng như chưa có gì xảy ra."
   when: "false"

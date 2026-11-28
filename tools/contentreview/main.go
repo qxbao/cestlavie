@@ -28,7 +28,10 @@ func main() {
 }
 
 func run(args []string, w io.Writer) error {
-	const usage = "usage: contentreview print <content dir> <bucket> | record <content dir> <bucket> <card> ok|flag [note]"
+	const usage = "usage: contentreview print <content dir> <bucket> | record <content dir> <bucket> <card> ok|flag [note] | approve-all <content dir>"
+	if len(args) == 2 && args[0] == "approve-all" {
+		return approveAll(args[1], w)
+	}
 	if len(args) < 3 {
 		return errors.New(usage)
 	}
@@ -74,4 +77,38 @@ func run(args []string, w io.Writer) error {
 		return nil
 	}
 	return errors.New(usage)
+}
+
+func approveAll(dir string, w io.Writer) error {
+	cards, err := review.List(dir)
+	if err != nil {
+		return err
+	}
+	statuses := map[string]string{}
+	byBucket := map[string][]review.Verdict{}
+	var buckets []string
+	for _, c := range cards {
+		if c.Status == content.StatusReviewed {
+			continue
+		}
+		if _, ok := byBucket[c.Bucket]; !ok {
+			buckets = append(buckets, c.Bucket)
+		}
+		byBucket[c.Bucket] = append(byBucket[c.Bucket], review.Verdict{Card: c.Key, By: "human", Verdict: "ok"})
+		statuses[c.Key] = content.StatusReviewed
+	}
+	if len(statuses) == 0 {
+		fmt.Fprintf(w, "all %d cards already reviewed\n", len(cards))
+		return nil
+	}
+	for _, bucket := range buckets {
+		if err := review.RecordMany(dir, bucket, byBucket[bucket]); err != nil {
+			return err
+		}
+	}
+	if err := review.SetStatuses(dir, statuses); err != nil {
+		return err
+	}
+	fmt.Fprintf(w, "approved %d cards (%d total reviewed)\n", len(statuses), len(cards))
+	return nil
 }

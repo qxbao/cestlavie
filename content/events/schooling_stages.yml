@@ -6,7 +6,7 @@
 # a child fall on the household (ADR 0011).
 
 - id: school_primary_old
-  status: draft
+  status: reviewed
   title: "Những năm học chữ"
   text: "Nhà có điều kiện nên người lớn cho bạn đi học: ngồi trước thầy đồ trong làng, trong lớp của trường dòng hoặc trường làng gần nhà."
   when: "age >= 6 && age <= 9 && facts.edu == \"\" && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && year < 1900 && wealth >= 40"
@@ -42,7 +42,7 @@
           skills: { craft: 1 }
 
 - id: school_primary_early
-  status: draft
+  status: reviewed
   title: "Trường làng mở lớp"
   text: "Trường tiểu học mới mở gần nhà. Thầy giáo dạy chữ và tính toán cho lũ trẻ trong vùng, nhưng không phải nhà nào cũng cho con đi học."
   when: "age >= 6 && age <= 9 && facts.edu == \"\" && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && year >= 1900 && year < 1950 && wealth >= 20"
@@ -78,7 +78,7 @@
           skills: { craft: 1 }
 
 - id: school_primary_mid
-  status: draft
+  status: reviewed
   title: "Lớp một"
   text: "Trường tiểu học của làng hoặc khu phố đã mở lớp cho trẻ em cùng tuổi. Bạn sắp bước vào lớp đầu tiên của đời mình."
   when: "age >= 6 && age <= 9 && facts.edu == \"\" && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && year >= 1950 && year < 1990"
@@ -113,7 +113,7 @@
           skills: { craft: 1 }
 
 - id: school_primary_modern
-  status: draft
+  status: reviewed
   title: "Những năm tiểu học"
   text: "Đi học tiểu học gần như là chuyện đương nhiên với trẻ em cùng tuổi. Điều cần xem là bạn có theo đủ những năm đầu tiên không."
   when: "age >= 6 && age <= 9 && facts.edu == \"\" && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && year >= 1990 && gdp < 15"
@@ -148,7 +148,7 @@
           skills: { craft: 1 }
 
 - id: school_lower_old
-  status: draft
+  status: reviewed
   title: "Lên lớp trên?"
   text: "Bạn đã biết đọc biết viết. Học lên lớp trên nghĩa là thêm vài năm đèn sách, trong khi nhà đang cần thêm người làm."
   when: "age >= 11 && age <= 14 && facts.edu == \"primary\" && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && year < 1950"
@@ -187,7 +187,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_lower_mid
-  status: draft
+  status: reviewed
   title: "Cấp 2"
   text: "Hết tiểu học, bạn sắp vào cấp 2. Lớp học xa nhà hơn và bài vở nhiều hơn."
   when: "age >= 11 && age <= 14 && facts.edu == \"primary\" && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && year >= 1950 && year < 1990"
@@ -225,7 +225,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_lower_modern
-  status: draft
+  status: reviewed
   title: "Lên cấp 2"
   text: "Bạn sắp bước vào cấp 2. Bài vở nhiều hơn và bạn bè cũng bắt đầu rẽ ra nhiều ngả."
   when: "age >= 11 && age <= 14 && facts.edu == \"primary\" && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && year >= 1990 && gdp < 15"
@@ -263,7 +263,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_vn_old
-  status: draft
+  status: reviewed
   title: "Kỳ thi vào trường trung học"
   text: "Bạn đã xong bậc học đầu tiên. Trong vùng chỉ có vài trường trung học, chỗ ít mà người xin học thì đông."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory startsWith \"vietnam\" && year < 1945"
@@ -318,7 +318,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_vn_north
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Thi vào cấp 3"
   text: "Hết cấp 2, bạn phải thi vào cấp 3. Chiến tranh và thiếu thốn khiến trường lớp phải dựng tạm ở các làng, nên chỗ học không nhiều."
@@ -373,7 +373,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_vn_south
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Kỳ thi vào trường trung học công lập"
   text: "Bạn đã học xong bậc đệ nhất cấp. Muốn lên bậc trung học cao hơn phải qua một kỳ thi chọn lọc, mà trường công lập thì ít."
@@ -428,7 +428,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_vn_1976
-  status: draft
+  status: reviewed
   title: "Thi tuyển vào cấp 3"
   text: "Sau chiến tranh, trường lớp còn thiếu và đời sống còn khó khăn. Vào cấp 3 phải qua kỳ thi tuyển, mà nhiều nhà không đủ gạo cho con học tiếp."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory startsWith \"vietnam\" && year >= 1976 && year < 1991"
@@ -482,7 +482,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_vn_doimoi
-  status: draft
+  status: reviewed
   title: "Thi vào lớp 10"
   text: "Kỳ thi vào lớp 10 đang chia đường các bạn cùng lớp: trường chuyên, trường công lập, trường nghề hoặc đi làm sớm."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory startsWith \"vietnam\" && year >= 1991 && year < 2010"
@@ -536,7 +536,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_vn_modern
-  status: draft
+  status: reviewed
   title: "Điểm chuẩn lớp 10"
   text: "Kỳ thi vào lớp 10 lại tới, với điểm chuẩn công bố cho từng trường. Nhiều bạn đã đi học thêm từ năm ngoái."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory startsWith \"vietnam\" && year >= 2010"
@@ -590,7 +590,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_cn_early
-  status: draft
+  status: reviewed
   title: "Học lên trung học"
   text: "Ở thành phố, các trường trung học mới mở theo kiểu phương Tây, nhưng học phí và số chỗ đều hạn chế."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"china\" && year < 1950"
@@ -645,7 +645,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_cn_mid
-  status: draft
+  status: reviewed
   title: "Kỳ thi vào cấp 3"
   text: "Cả lớp phải qua kỳ thi vào cấp 3. Trường trọng điểm chỉ nhận số ít học sinh khá nhất, còn lại học trường thường hoặc trường nghề."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"china\" && year >= 1950 && year < 2000"
@@ -699,7 +699,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_cn_modern
-  status: draft
+  status: reviewed
   title: "Chia luồng sau cấp 2"
   text: "Sau kỳ thi vào lớp 10, chỉ khoảng một nửa số học sinh được vào trường phổ thông, nửa còn lại vào trường nghề hoặc đi làm."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"china\" && year >= 2000"
@@ -753,7 +753,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_in_early
-  status: draft
+  status: reviewed
   title: "Kỳ thi vào trường trung học"
   text: "Trường trung học dạy theo kiểu phương Tây chỉ có ở các thị trấn lớn, mà chỗ cho học sinh thì ít và học phí cao."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"india\" && year < 1947"
@@ -808,7 +808,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_in_modern
-  status: draft
+  status: reviewed
   title: "Điểm cuối lớp 10"
   text: "Điểm kỳ thi cuối lớp 10 quyết định bạn vào ban nào ở lớp 11: khoa học, thương mại hay nhân văn."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"india\" && year >= 1947"
@@ -862,7 +862,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_ru_early
-  status: draft
+  status: reviewed
   title: "Thi vào trường trung học"
   text: "Các trường trung học cổ điển chỉ nhận số ít con em có điều kiện, còn trường thực nghiệp thì dành cho ai muốn học nghề."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"russia\" && year < 1918"
@@ -917,7 +917,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_ru_ussr
-  status: draft
+  status: reviewed
   title: "Sau lớp 8"
   text: "Hết lớp 8, bạn chọn: học tiếp hai năm cuối ở trường phổ thông, vào trường kỹ thuật chuyên nghiệp hoặc đi làm. Muốn lên đại học phải học đủ lớp 10."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"russia\" && year >= 1918"
@@ -971,7 +971,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_uk
-  status: draft
+  status: reviewed
   title: "Rời trường hay học tiếp?"
   text: "Kỳ thi cuối cấp đã qua. Giờ bạn phải chọn: học tiếp hai năm để thi vào đại học, học nghề ở trường cao đẳng kỹ thuật hoặc đi làm học việc. Gia đình khá giả nên chuyện học phí và sách vở không phải nỗi lo của bạn."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"uk\" && year < 2000 && wealth >= 62"
@@ -1028,7 +1028,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_uk_grant
-  status: draft
+  status: reviewed
   title: "Học tiếp nhờ học bổng"
   text: "Kỳ thi cuối cấp đã qua. Nhà không dư dả, nên học tiếp nghĩa là phải xin học bổng hoặc làm thêm. Cũng có thể bạn chọn học nghề hoặc đi làm học việc ngay."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"uk\" && year < 2000 && wealth < 62"
@@ -1085,7 +1085,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_usa
-  status: draft
+  status: reviewed
   title: "Chọn lối đi ở trường trung học"
   text: "Năm đầu của trường trung học đã tới. Trường mở lớp nâng cao cho học sinh khá, lớp thường cho số đông, lớp học nghề cho ai muốn sớm có tay nghề. Gia đình bạn đủ điều kiện cho bạn học thêm bên ngoài."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"usa\" && wealth >= 62"
@@ -1142,7 +1142,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_usa_modest
-  status: draft
+  status: reviewed
   title: "Học thêm sau giờ ở trường"
   text: "Năm đầu của trường trung học đã tới. Nhà không dư dả nên bạn tính đủ đường: lớp nâng cao thì nặng bài mà bạn còn phải đi làm thêm, lớp thường thì nhẹ hơn, còn chương trình nghề cho ra tay nghề sớm."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"usa\" && wealth < 62"
@@ -1199,7 +1199,7 @@
           facts: { set: [dropped_out] }
 
 - id: school_upper_graduation
-  status: draft
+  status: reviewed
   title: "Kỳ thi tốt nghiệp phổ thông"
   text: "Những năm trung học trôi qua, giờ là kỳ thi cuối cùng của bậc học này."
   when: "false"
@@ -1228,7 +1228,7 @@
       facts: { set: [dropped_out] }
 
 - id: school_graduation_engineering
-  status: draft
+  status: reviewed
   title: "Ngày tốt nghiệp đại học"
   text: "Những năm học ngành kỹ thuật sắp khép lại. Còn đồ án và kỳ thi cuối cùng."
   when: "false"
@@ -1257,7 +1257,7 @@
       facts: { set: [dropped_out], clear: [field] }
 
 - id: school_graduation_economics
-  status: draft
+  status: reviewed
   title: "Ngày tốt nghiệp đại học"
   text: "Những năm học ngành kinh tế – tài chính sắp khép lại. Còn đồ án và kỳ thi cuối cùng."
   when: "false"
@@ -1286,7 +1286,7 @@
       facts: { set: [dropped_out], clear: [field] }
 
 - id: school_graduation_medicine
-  status: draft
+  status: reviewed
   title: "Ngày tốt nghiệp đại học"
   text: "Những năm học ngành y – dược sắp khép lại. Còn đồ án và kỳ thi cuối cùng."
   when: "false"
@@ -1315,7 +1315,7 @@
       facts: { set: [dropped_out], clear: [field] }
 
 - id: school_graduation_education
-  status: draft
+  status: reviewed
   title: "Ngày tốt nghiệp đại học"
   text: "Những năm học ngành sư phạm sắp khép lại. Còn đồ án và kỳ thi cuối cùng."
   when: "false"
@@ -1344,7 +1344,7 @@
       facts: { set: [dropped_out], clear: [field] }
 
 - id: school_graduation_law
-  status: draft
+  status: reviewed
   title: "Ngày tốt nghiệp đại học"
   text: "Những năm học ngành luật sắp khép lại. Còn đồ án và kỳ thi cuối cùng."
   when: "false"
@@ -1373,7 +1373,7 @@
       facts: { set: [dropped_out], clear: [field] }
 
 - id: school_graduation_chemistry
-  status: draft
+  status: reviewed
   title: "Ngày tốt nghiệp đại học"
   text: "Những năm học ngành hóa học sắp khép lại. Còn đồ án và kỳ thi cuối cùng."
   when: "false"
@@ -1402,7 +1402,7 @@
       facts: { set: [dropped_out], clear: [field] }
 
 - id: school_graduation_it
-  status: draft
+  status: reviewed
   title: "Ngày tốt nghiệp đại học"
   text: "Những năm học ngành công nghệ thông tin sắp khép lại. Còn đồ án và kỳ thi cuối cùng."
   when: "false"
@@ -1431,7 +1431,7 @@
       facts: { set: [dropped_out], clear: [field] }
 
 - id: school_graduation_arts
-  status: draft
+  status: reviewed
   title: "Ngày tốt nghiệp đại học"
   text: "Những năm học ngành nghệ thuật sắp khép lại. Còn đồ án và kỳ thi cuối cùng."
   when: "false"
@@ -1460,7 +1460,7 @@
       facts: { set: [dropped_out], clear: [field] }
 
 - id: school_graduation_military
-  status: draft
+  status: reviewed
   title: "Ngày tốt nghiệp đại học"
   text: "Những năm học ngành quân sự sắp khép lại. Còn đồ án và kỳ thi cuối cùng."
   when: "false"
@@ -1489,7 +1489,7 @@
       facts: { set: [dropped_out], clear: [field] }
 
 - id: school_master_graduation
-  status: draft
+  status: reviewed
   title: "Bảo vệ luận văn thạc sĩ"
   text: "Luận văn đã viết xong. Chỉ còn buổi bảo vệ trước hội đồng."
   when: "false"
@@ -1518,7 +1518,7 @@
       facts: { set: [dropped_out] }
 
 - id: school_doctorate_graduation
-  status: draft
+  status: reviewed
   title: "Bảo vệ luận án tiến sĩ"
   text: "Luận án đã trải qua nhiều năm nghiên cứu. Giờ là buổi bảo vệ trước hội đồng chuyên gia."
   when: "false"

@@ -4,12 +4,12 @@
 # Draft; sensitive cards go through a human review. Follows the disputed-event rule of docs/game-design.md (Content pipeline).
 
 - id: hist_w2_nc_ancestral_field
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north_central/1945-1975
   scene: [village, altar]
   title: "Ruộng hương hỏa của họ"
-  text: "Cả họ có một mảnh ruộng hương hỏa, hoa lợi dùng cho giỗ chạp. Đội cải cách đưa mảnh ruộng ấy vào diện chia lại, và trưởng họ nhờ bạn lên tiếng."
+  text: "Cả họ có một mảnh ruộng hương hỏa, hoa lợi dùng cho giỗ chạp. Đội cải cách đưa mảnh ruộng ấy vào diện chia lại; trưởng họ nhờ bạn lên tiếng."
   when: 'year >= 1953 && year <= 1956 && age >= 20 && polity == "drv"'
   weight: 8
   once: true
@@ -45,7 +45,7 @@
           deeds: [fraud]
 
 - id: hist_w2_nc_hidden_grain
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north_central/1945-1975
   scene: [village, night]
@@ -84,11 +84,11 @@
           deeds: [charity]
         - weight: 5
           bad: true
-          text: "Người gác đêm trông thấy bạn, và bạn bị gọi lên giải thích."
+          text: "Người gác đêm trông thấy bạn; bạn bị gọi lên giải thích."
           effects: { heat: 5, relations: 1 }
 
 - id: hist_w2_nc_new_zone
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north_central/1975-2000
   scene: [village, desk]
@@ -107,7 +107,7 @@
           move_to: vietnam_south_central
         - weight: 5
           bad: true
-          text: "Đất xấu, nước xa, và lương thực nửa năm hết trước khi vụ đầu chín. Cả nhà trụ lại bằng sắn và rau rừng."
+          text: "Đất xấu, nước xa; lương thực nửa năm đã hết trước khi vụ đầu chín. Cả nhà trụ lại bằng sắn và rau rừng."
           effects: { health: -4, money: -0.4, happiness: -3 }
           move_to: vietnam_south_central
     - id: postpone
@@ -118,7 +118,7 @@
           effects: { relations: 1 }
         - weight: 5
           bad: true
-          text: "Đơn xin hoãn bị từ chối, và tem phiếu của nhà bạn bị xét lại."
+          text: "Đơn xin hoãn bị từ chối; tem phiếu của nhà bạn bị xét lại."
           effects: { heat: 2, money: -0.1, happiness: -2 }
     - id: alone
       label: "Gửi nhà cho họ hàng, đi một mình lên trước"
@@ -128,7 +128,7 @@
           effects: { health: -2, relations: -2, money: 0.05 }
 
 - id: hist_w2_nc_fish_quota
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north_central/1975-2000
   scene: [village, market_stall]
@@ -164,11 +164,11 @@
           skills: { commerce: 1 }
         - weight: 4
           bad: true
-          text: "Bạn bị giữ lại ở trạm kiểm soát, và cá hỏng dọc đường."
+          text: "Bạn bị giữ lại ở trạm kiểm soát; cá hỏng dọc đường."
           effects: { money: -0.25, heat: 2 }
 
 - id: hist_w2_nc_ration_gap
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north_central/1975-2000
   scene: [village, ledger]
@@ -194,20 +194,20 @@
       label: "Nhờ người quen ở cửa hàng cho ghi nợ khẩu phần"
       outcomes:
         - weight: 5
-          text: "Người quen cho ghi nợ, và bạn trả lại bằng ngày công."
+          text: "Người quen cho ghi nợ; bạn trả lại bằng ngày công."
           effects: { relations: 1 }
         - weight: 5
           bad: true
-          text: "Người quen bị nhắc vì chuyện ghi nợ, và sổ gạo nhà bạn bị soát lại."
+          text: "Người quen bị nhắc vì chuyện ghi nợ; sổ gạo nhà bạn bị soát lại."
           effects: { relations: -2, heat: 2 }
 
 - id: hist_w2_nc_call_up
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north_central/1975-2000
   scene: [village, desk]
   title: "Giấy gọi nhập ngũ"
-  text: "Chiến sự kéo dài ở hai đầu biên giới, và xã gửi cho bạn giấy gọi nhập ngũ. Cả nhà biết chuyến đi này có thể kéo dài nhiều năm."
+  text: "Chiến sự kéo dài ở hai đầu biên giới; xã gửi cho bạn giấy gọi nhập ngũ. Cả nhà biết chuyến đi này có thể kéo dài nhiều năm."
   when: 'year >= 1979 && year <= 1985 && age >= 18 && age <= 28 && polity == "srv"'
   weight: 8
   once: true
@@ -220,7 +220,7 @@
           effects: { power: 1, renown: 1, health: -2 }
         - weight: 4
           bad: true
-          text: "Đơn vị về muộn hơn dự tính, và bạn trở lại với nhiều mất mát trong lòng."
+          text: "Đơn vị về muộn hơn dự tính; bạn trở lại với nhiều mất mát trong lòng."
           effects: { health: -4, happiness: -4 }
     - id: defer
       label: "Xin hoãn vì đang học hoặc nhà neo người"
@@ -240,7 +240,7 @@
           effects: { heat: 6, relations: -3, happiness: -3 }
 
 - id: hist_w2_nc_contract_land
-  status: draft
+  status: reviewed
   brief: vietnam_north_central/1975-2000
   scene: [village, day]
   title: "Thêm một thửa khoán"
@@ -257,7 +257,7 @@
           effects: { money: 0.3, happiness: 1 }
         - weight: 4
           bad: true
-          text: "Mưa lũ phá vụ đầu, và thửa thêm kéo theo khoản nợ giống."
+          text: "Mưa lũ phá vụ đầu; thửa thêm kéo theo khoản nợ giống."
           effects: { money: -0.3, happiness: -2 }
           odds:
             - { when: 'health < 40', mult: 2, why: "sức khỏe của bạn không theo kịp phần việc thêm" }
@@ -276,7 +276,7 @@
           deeds: [charity]
 
 - id: hist_w2_nc_remittance
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north_central/1975-2000
   scene: [village, envelope]
@@ -302,7 +302,7 @@
           deeds: [trade]
         - weight: 5
           bad: true
-          text: "Hàng ế vì chọn sai mặt hàng, và vốn gửi về mất một phần."
+          text: "Hàng ế vì chọn sai mặt hàng; vốn gửi về mất một phần."
           effects: { money: -0.3, happiness: -2 }
     - id: save
       label: "Gửi tiết kiệm và vẫn sống như cũ"
@@ -312,7 +312,7 @@
           effects: { money: 0.05, relations: -1 }
 
 - id: hist_w2_nc_returnee_workshop
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north_central/1975-2000
   scene: [village, day]
@@ -333,7 +333,7 @@
             - { when: 'relations >= 50', mult: 1.5, why: "nhiều người trong vùng tin bạn nên đưa việc cho xưởng" }
         - weight: 5
           bad: true
-          text: "Đơn hàng thưa dần, và hai người phải chia nhau khoản nợ vải."
+          text: "Đơn hàng thưa dần; hai người phải chia nhau khoản nợ vải."
           effects: { money: -0.4, relations: -1, happiness: -2 }
     - id: work
       label: "Chỉ nhận làm thuê cho xưởng"
@@ -350,12 +350,12 @@
           effects: { relations: -1 }
 
 - id: hist_w2_nc_neighbour_key
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_north_central/1975-2000
   scene: [village, night]
   title: "Chìa khóa nhà bên"
-  text: "Cả xóm biết một chuyến ghe đã rời bến trong đêm, và nhà bên đóng cửa. Họ gửi lại bạn chìa khóa, dặn bạn trông nom nhà."
+  text: "Cả xóm biết một chuyến ghe đã rời bến trong đêm; nhà bên đóng cửa. Họ gửi lại bạn chìa khóa, dặn bạn trông nom nhà."
   when: 'year >= 1978 && year <= 1989 && age >= 20 && polity == "srv"'
   weight: 8
   once: true
@@ -364,12 +364,12 @@
       label: "Giữ chìa khóa và trông nhà đúng như lời dặn"
       outcomes:
         - weight: 6
-          text: "Bạn quét sân mỗi tuần. Nhiều năm sau có thư báo tin, và họ gửi lại ít quà."
+          text: "Bạn quét sân mỗi tuần. Nhiều năm sau có thư báo tin; họ gửi lại ít quà."
           effects: { relations: 3, happiness: 1 }
           deeds: [service]
         - weight: 4
           bad: true
-          text: "Cán bộ xã đến hỏi chủ nhà đi đâu, và bạn phải trả lời nhiều lần."
+          text: "Cán bộ xã đến hỏi chủ nhà đi đâu; bạn phải trả lời nhiều lần."
           effects: { heat: 3, relations: 1 }
     - id: hand_over
       label: "Giao chìa khóa cho xã và nói rõ mình chỉ giữ hộ"

@@ -303,21 +303,44 @@ func Verdicts(dir, bucket string) ([]Verdict, error) {
 // Record stores a verdict in the review file of a bucket; a later verdict of the same reviewer on the
 // same card replaces the earlier one.
 func Record(dir, bucket string, v Verdict) error {
-	if v.Verdict != "ok" && v.Verdict != "flag" {
-		return fmt.Errorf("verdict must be ok or flag")
+	return RecordMany(dir, bucket, []Verdict{v})
+}
+
+// RecordMany stores many verdicts in the review file of a bucket in one read-modify-write pass.
+func RecordMany(dir, bucket string, verdicts []Verdict) error {
+	if len(verdicts) == 0 {
+		return nil
 	}
-	if v.By != "ai" && v.By != "human" {
-		return fmt.Errorf("by must be ai or human")
-	}
-	if v.Verdict == "flag" && strings.TrimSpace(v.Note) == "" {
-		return fmt.Errorf("a flag needs a note")
+	type key struct{ card, by string }
+	latest := make(map[key]Verdict, len(verdicts))
+	order := make([]key, 0, len(verdicts))
+	for _, v := range verdicts {
+		if v.Verdict != "ok" && v.Verdict != "flag" {
+			return fmt.Errorf("verdict must be ok or flag")
+		}
+		if v.By != "ai" && v.By != "human" {
+			return fmt.Errorf("by must be ai or human")
+		}
+		if v.Verdict == "flag" && strings.TrimSpace(v.Note) == "" {
+			return fmt.Errorf("a flag needs a note")
+		}
+		k := key{v.Card, v.By}
+		if _, ok := latest[k]; !ok {
+			order = append(order, k)
+		}
+		latest[k] = v
 	}
 	vs, err := Verdicts(dir, bucket)
 	if err != nil {
 		return err
 	}
-	vs = slices.DeleteFunc(vs, func(o Verdict) bool { return o.Card == v.Card && o.By == v.By })
-	vs = append(vs, v)
+	vs = slices.DeleteFunc(vs, func(o Verdict) bool {
+		_, replace := latest[key{o.Card, o.By}]
+		return replace
+	})
+	for _, k := range order {
+		vs = append(vs, latest[k])
+	}
 	raw, err := yaml.Marshal(vs)
 	if err != nil {
 		return err
