@@ -16,6 +16,21 @@
         "clear": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
       }
     },
+    "kinHooks": {
+      "type": "array",
+      "description": "Friends and kin (ADR 0013): changes the attachment of the closest living Figure of a role (parent = mother and father). A gain does not reach an estranged Figure; estrange stops closeness events for them until a reconcile.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role"],
+        "properties": {
+          "role": { "type": "string" },
+          "bond": { "type": "integer", "minimum": -100, "maximum": 100 },
+          "estrange": { "const": true },
+          "reconcile": { "const": true }
+        }
+      }
+    },
     "planHook": {
       "type": "object",
       "additionalProperties": false,
@@ -75,6 +90,7 @@
           "description": "Conversion: the Life now holds this Faith"
         },
         "employment": { "enum": ["demote", "dismiss"] },
+        "retire": { "enum": ["retire", "forced", "part_time"], "description": "Ends the working life (retire, or forced by health, caregiving or the end of a contract) at a pension cut by the years before the legal age, or keeps the job part-time at a share of the pay (life.yml late_life)." },
         "move_to": { "type": "string", "minLength": 1, "description": "Destination Territory of a successful move, or \"origin\" for the Territory of birth (a return or a deportation)." },
         "facts": { "$ref": "#/definitions/factHook" },
         "plan": { "$ref": "#/definitions/planHook" },
@@ -89,8 +105,9 @@
           "type": "object",
           "additionalProperties": false,
           "description": "One of add (a new partner or spouse, sex drawn from facts.yml partner.same_sex), promote (partner becomes spouse) or end (the partnership ends: the partner or spouse becomes an ex); or a bond change alone or with an add. bond changes the attachment of the living partner or spouse.",
-          "properties": { "add": { "enum": ["partner", "spouse"] }, "promote": { "const": true }, "end": { "const": true }, "bond": { "type": "integer", "minimum": -100, "maximum": 100 } }
+          "properties": { "add": { "enum": ["partner", "spouse"] }, "promote": { "const": true }, "end": { "const": true }, "friend": { "const": true, "description": "the closest close friend of a fitting age becomes the partner (figures.kin.friend_partner)" }, "bond": { "type": "integer", "minimum": -100, "maximum": 100 } }
         },
+        "kin": { "$ref": "#/definitions/kinHooks" },
         "credential": { "type": "string" },
         "asset_loss": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
         "business_loss": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },

@@ -31,7 +31,7 @@ func futureSandbox(t *testing.T, scenarios, cards string, keepEvents bool) *cont
 			dir, base := path.Split(name)
 			switch {
 			case dir != "events/":
-			case base == "anomalies.yml", base == "debt.yml", base == "emigration.yml", base == "emigration_life.yml", base == "business.yml", base == "love_family.yml", base == "illness.yml": // the spends and illness arcs plan their cards
+			case base == "anomalies.yml", base == "debt.yml", base == "emigration.yml", base == "emigration_life.yml", base == "business.yml", base == "love_family.yml", base == "illness.yml", base == "late_life.yml": // the spends and illness arcs plan their cards
 			default:
 				drop = append(drop, name)
 			}

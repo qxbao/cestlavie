@@ -264,7 +264,7 @@ func (l *Life) chooseInvestment(action string) ([]Entry, error) {
 			}
 			price := def.PriceAt(l.market.medianIncome)
 			l.money.Debt = price
-			l.loan = loan{due: l.money.Year + l.c.Life.Debt.Term, rate: lender.Rate, nextOffer: l.loan.nextOffer}
+			l.loan = l.newLoan(lender, l.money.Year+l.c.Life.Debt.Term)
 			l.investment.assets = append(l.investment.assets, ownedAsset{def, price})
 			if l.investment.ownedAssets == nil {
 				l.investment.ownedAssets = make(map[string]bool)
@@ -321,7 +321,7 @@ func (l *Life) hobbyIndex(id string) int {
 
 func (l *Life) businessLender() *content.Lender {
 	debt := l.c.Life.Debt
-	if debt == nil || l.money.Debt != 0 || l.pendingDebt != "" {
+	if debt == nil || l.money.Debt != 0 || l.pendingDebt != "" || l.locked(l.money.Year) {
 		return nil
 	}
 	for i := range debt.Lenders {
@@ -393,7 +393,7 @@ func (l *Life) answerInvestment(action, kind, answer string) ([]Entry, error) {
 				return nil, fmt.Errorf("the loan for %q is unavailable", target)
 			}
 			l.money.Debt = price
-			l.loan = loan{due: l.money.Year + l.c.Life.Debt.Term, rate: lender.Rate, nextOffer: l.loan.nextOffer}
+			l.loan = l.newLoan(lender, l.money.Year+l.c.Life.Debt.Term)
 		} else if l.money.Savings < price {
 			return nil, fmt.Errorf("savings no longer cover %q", target)
 		}
@@ -548,6 +548,7 @@ func (l *Life) advanceInvestments() []Entry {
 	median := l.market.medianIncome
 	entries := l.advanceAutos()
 	entries = append(entries, l.advanceLifestyle()...)
+	l.applyFactUpkeep()
 	for _, asset := range inv.assets {
 		// RealUpkeep is in real money already; relative upkeep scales with the median income.
 		l.money.YearlyIncome += (asset.def.Yield-asset.def.Upkeep+asset.def.Effects.Money)*median - asset.def.RealUpkeep

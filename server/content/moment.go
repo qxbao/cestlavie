@@ -71,6 +71,7 @@ type Moment struct {
 	Effects  MomentEffects `yaml:"effects"`
 	Tone     string        `yaml:"tone"`  // default plain
 	Facts    *FactHook     `yaml:"facts"` // facts the Moment sets or clears (ADR 0012)
+	Kin      []KinHook     `yaml:"kin"`   // the Moment deepens (or strains) a bond with a kind of Figure (ADR 0013)
 
 	program *vm.Program
 	bucket  *bucket
@@ -264,6 +265,7 @@ func (b *Bundle) checkMoment(m *Moment) []error {
 		errs = append(errs, b.checkFactRefs(fmt.Sprintf("moment %q when", m.ID), m.When)...)
 	}
 	errs = append(errs, b.checkFactHook(fmt.Sprintf("moment %q", m.ID), m.Facts)...)
+	errs = append(errs, b.checkKinHooks(fmt.Sprintf("moment %q", m.ID), m.Kin)...)
 	if terr, period, ok := strings.Cut(m.Brief, "/"); ok {
 		from, to, _ := strings.Cut(period, "-")
 		f, err1 := strconv.Atoi(from)

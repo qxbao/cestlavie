@@ -36,6 +36,8 @@
           "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
           "label": { "type": "string", "description": "Vietnamese line of a flag fact" },
           "apart_from": { "type": "array", "items": { "type": "string" }, "description": "Figure roles that no longer live with the player while a flag fact is set" },
+          "upkeep": { "type": "number", "minimum": 0, "maximum": 5, "description": "yearly cost of a flag fact, in years of the Territory-year median income" },
+          "upkeep_while": { "type": "array", "items": { "type": "string" }, "description": "the cost stops once none of these Figure roles lives" },
           "values": {
             "type": "array",
             "description": "makes the fact carry one of these values instead of being a flag; each value has its own label",
@@ -46,7 +48,9 @@
               "properties": {
                 "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
                 "label": { "type": "string" },
-                "apart_from": { "type": "array", "items": { "type": "string" } }
+                "apart_from": { "type": "array", "items": { "type": "string" } },
+                "upkeep": { "type": "number", "minimum": 0, "maximum": 5 },
+                "upkeep_while": { "type": "array", "items": { "type": "string" } }
               }
             }
           }

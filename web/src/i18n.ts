@@ -291,7 +291,7 @@ export const vi = {
       hobby: "Sở thích",
     },
   },
-  figures: { title: "Nhân vật", dead: "đã mất", loyalty: "Trung thành", attachment: "Gắn bó", age: "tuổi" },
+  figures: { title: "Nhân vật", dead: "đã mất", loyalty: "Trung thành", attachment: "Gắn bó", age: "tuổi", twin: "sinh đôi", bestFriend: "bạn thân", estranged: "xa cách" },
   afterlife: {
     yearInRealm: "Năm thứ",
     imprintsTitle: "Dấu ấn",

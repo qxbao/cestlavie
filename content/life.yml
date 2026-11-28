@@ -63,7 +63,7 @@ debt:
     - { id: rotating_credit, name: hội góp vốn, text: Bạn nhận tiền từ hội góp vốn kèm lịch trả., years: [1850, 2075], rate: 0.05 }
     - { id: bank, name: ngân hàng, text: Ngân hàng giải ngân ngay khi bạn ký giấy., years: [1880, 2075], rate: 0.07 }
     - { id: modern_credit, name: công ty tài chính, text: Công ty tài chính duyệt khoản vay., years: [1970, 2075], rate: 0.15 }
-    - { id: loan_shark, name: người cho vay nặng lãi, text: Người cho vay giao tiền và nhắc kỹ ngày trả., years: [1850, 2075], rate: 0.3 }
+    - { id: loan_shark, name: người cho vay nặng lãi, text: Người cho vay giao tiền và nhắc kỹ ngày trả., years: [1850, 2075], rate: 0.3, cap_factor: 1.5 }
   defaults:
     - id: seizure
       label: Chấp nhận bị kê biên
@@ -93,6 +93,58 @@ debt:
       text: Bạn phải ngồi tù, số tiền đang có bị thu để trừ nợ.
       pay_share: 0.4
       effects: { health: -10, happiness: -15, relations: -12 }
+  # The end of debt (ADR 0013 decision 6; 1in8b v0.10.64, v0.5.64, v0.7.3). The cap on what a Life can owe is
+  # income_years of its yearly income plus asset_share of what it owns, never below floor (years of the median
+  # income); a loan offer is cut to what the cap leaves. A debt that stays past the cap and beyond the Life's cash
+  # climbs one rung a year: cut back (stats fall), assets sold at sale_discount of their value, garnishment of
+  # garnish_share of the income from year garnish_after, and from year bankrupt_after the debt card must be answered,
+  # with bankruptcy among the answers where the law of the Territory and year has one (laws below).
+  credit: { income_years: 1.5, asset_share: 0.5, floor: 0.3, min_offer: 0.1 }
+  distress:
+    cut_back:
+      text: Nợ đã vượt quá sức bạn, nên bạn phải thắt lưng buộc bụng. Bữa ăn đạm bạc hơn, việc gì hoãn được thì hoãn.
+      effects: { health: -3, happiness: -3 }
+    sale_discount: 0.7
+    sale_text: Bạn buộc phải bán {asset} với giá rẻ hơn giá trị thật để trả bớt nợ.
+    garnish_after: 3
+    garnish_share: 0.25
+    garnish_text: Chủ nợ nhờ người có thẩm quyền giữ lại một phần thu nhập của bạn mỗi năm để trừ nợ.
+    garnish_effects: { happiness: -3, relations: -2 }
+    bankrupt_after: 4
+    source_text: Khoản nợ này bạn vay từ {name}.
+    payable_text: Khoản nợ này phát sinh vì bạn đã chi nhiều hơn số tiền đang có.
+  bankruptcy:
+    label: Xin tòa tuyên bố phá sản
+    text: Tòa thu những tài sản có giá trị để trả cho chủ nợ, rồi xóa phần nợ còn lại. Nhiều năm sau đó, chẳng ai muốn cho bạn vay nữa.
+    pay_share: 0.3
+    lockout_years: 7
+    effects: { happiness: -8, relations: -5 }
+    # Personal bankruptcy law by Territory (approximate years; Vietnam had none for individuals in this period).
+    laws:
+      - { territories: [uk], from: 1861, to: 2075, note: "Bankruptcy Act 1861 opened bankruptcy to non-traders" }
+      - { territories: [usa], from: 1898, to: 2075, note: "Bankruptcy Act of 1898, the first lasting federal law" }
+      - { territories: [india], from: 1920, to: 2075, note: "Provincial Insolvency Act 1920 (individual insolvency, approximate)" }
+      - { territories: [russia], from: 2015, to: 2075, note: "Federal law on the insolvency of individuals, in force 1 October 2015" }
+      - { territories: [china], from: 2021, to: 2075, note: "Shenzhen personal insolvency regulations 2021, a pilot (approximate for the whole Territory)" }
+# Late life (ADR 0013 decision 6; content/events/late_life.yml). Retiring before the legal age (opens early_years before
+# it) costs early_cut of the pension per year, up to max_cut, and a forced retirement bears forced_cut_share of that;
+# part-time work pays part_time_share. A will sets aside shares of the whole estate (spouse, the child the Life is
+# closest to, a cause); the rest goes in equal parts, which is also the rule without a will.
+late_life:
+  retirement:
+    early_years: 5
+    early_cut: 0.06
+    max_cut: 0.3
+    forced_cut_share: 0.5
+    part_time_share: 0.5
+    cut_text: "Vì nghỉ sớm, lương hưu của bạn thấp hơn khoảng {cut}%."
+  will:
+    received_text: "Theo di chúc, {name} nhận {pct}% di sản."
+    options:
+      - { id: equal }
+      - { id: spouse_first, spouse: 0.5 }
+      - { id: home_to_one, favoured: 0.4 }
+      - { id: part_to_cause, cause: 0.2, cause_text: "{pct}% di sản được dành cho một việc thiện theo ý bạn." }
 heat_cooling: 3
 # Hedonic adaptation (ADR 0013). Every year Happiness and Relations drift toward a baseline: the part above it fades
 # at gain_fade (about half in a year, most of it in two), the part below it heals at loss_recovery (slower). The
@@ -357,6 +409,81 @@ figures:
   betray_below: 25
   betray_chance: 0.4
   betray_heat: 25
+  # Friends and kin (ADR 0013, decision 7). Attachment drifts every year: up while a Figure shares the roof or the
+  # Focus gives the two of you time, down by `silence` once `silence_after` years pass without contact (a card or
+  # Moment with a `kin` bond counts as contact). A Figure the Life is estranged from gains nothing until a reconciliation.
+  # A friend with attachment >= best_friend.min_attachment becomes the best friend, once in childhood and once in the teens.
+  # Grief at a death = (attachment/attachment_div + years known/years_div) x weight, heavier for a best friend, softer
+  # after a long life (a Figure has no illness of its own), capped at `max`; Relations lose `relations_share` of it.
+  kin:
+    close_at: 60
+    floor: 15
+    silence_after: 3
+    roles:
+      mother: { shared: 1, silence: 1, roof: home }
+      father: { shared: 1, silence: 1, roof: home }
+      sibling: { shared: 1, silence: 1, roof: home }
+      spouse: { shared: 1, silence: 1, roof: always }
+      partner: { shared: 2, silence: 1, roof: always }
+      child: { shared: 1, silence: 1, roof: child }
+      friend: { shared: 0, silence: 1 }
+    focus:
+      friends: { gain: 3, roles: [friend, sibling] }
+      family-friends: { gain: 2, roles: [friend, mother, father, sibling, child, spouse, partner] }
+    best_friend:
+      min_attachment: 50
+      fact: best_friend
+      stages:
+        - id: childhood
+          ages: [7, 12]
+          text: "{name} trở thành người bạn thân nhất của bạn thời nhỏ. Hai đứa đi đâu cũng có nhau."
+        - id: teen
+          ages: [13, 19]
+          text: "{name} trở thành người bạn thân nhất của bạn thời mới lớn, người nghe bạn kể đủ mọi chuyện."
+    friend_partner:
+      min_age: 16
+      age_gap: 8
+      bonus: 10
+    grief:
+      min_attachment: 40
+      attachment_div: 20
+      years_div: 10
+      weights: { spouse: 1.5, partner: 1.2, child: 1.5, mother: 1.2, father: 1.2, sibling: 1.0, friend: 0.8, ex: 0.3, default: 0.5 }
+      best_friend_mult: 1.4
+      long_life_age: 75
+      long_life_mult: 0.6
+      max: 12
+      relations_share: 0.5
+    remembrance:
+      min_attachment: 50
+      years: [1, 2]
+      lines:
+        - roles: [mother, father, sibling, spouse, partner, child]
+          years: [1]
+          territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south]
+          text: "Giỗ đầu của {name}. Cả nhà quây quần bên mâm cơm cúng và nhắc lại những chuyện cũ."
+        - roles: [mother, father, sibling, spouse, partner, child]
+          years: [1]
+          territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south]
+          text: "Giỗ đầu của {name}. Bạn thắp nén hương, đứng lặng bên bàn thờ một lúc lâu."
+        - roles: [mother, father, sibling, spouse, partner, child, friend]
+          years: [1]
+          text: "Một năm đã trôi qua kể từ ngày {name} ra đi. Bạn dừng lại một lúc để nhớ về người ấy."
+        - roles: [mother, father, spouse, child]
+          years: [2]
+          territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south]
+          text: "Hai năm sau ngày {name} mất, bạn vẫn giữ nếp thắp hương vào mỗi dịp giỗ, như người vẫn dặn."
+        - roles: [mother, father, sibling, spouse, partner, child]
+          years: [2]
+          text: "Hai năm rồi mà bạn vẫn thấy thiếu vắng {name}, nhất là vào những ngày quen thuộc của hai người."
+        - roles: [friend]
+          years: [1, 2]
+          text: "Bạn tình cờ đi qua nơi hai người từng hay gặp nhau và nhớ đến {name}."
+    twins:
+      rate: 0.014
+    names:
+      retries: 8
+      near_min_len: 5
   texts:
     death: "{name} qua đời."
     betrayal: "{name} phản bội bạn."

@@ -1,0 +1,386 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Late life (ADR 0013 decision 6; 1in8b v0.8.53, v0.8.40, v0.6.22, v0.5.49, v0.5.70, v0.5.75, v0.5.83, v0.5.90):
+# retiring at the legal age or early or part-time, a forced retirement with its reason, the care of aged parents and
+# of the player, the will, and asking grown children for help. The rates are in life.yml `late_life`; the retire hook,
+# `retire_age`, `early_age`, `savings`, `oldest_parent`, `grown_children` and `child_bond` are in the engine.
+# Cards marked `planned` come only from a plan row or a choice. Every card is a draft: only a human approves.
+
+# Retirement ---------------------------------------------------------------------------------------------------------
+- id: retire_legal
+  status: draft
+  title: "Đến tuổi nghỉ hưu"
+  text: "Bạn đã đến tuổi được nghỉ theo quy định. Lương hưu đủ để sống, nhưng ngày nào cũng ở nhà thì bạn chưa biết mình có quen không."
+  when: 'occupation != "" && !retired && age >= retire_age && age < retire_age + 15'
+  scene: [desk, day]
+  weight: 10000
+  once: true
+  choices:
+    - id: retire
+      label: "Nghỉ hưu"
+      outcomes:
+        - weight: 1
+          text: "Bạn trả lại bàn làm việc, nhận quyết định nghỉ hưu rồi ra về giữa buổi trưa. Lần đầu sau nhiều năm, chẳng ai đợi bạn ở đâu cả."
+          effects: { happiness: 1 }
+          retire: retire
+          facts: { set_values: { retired_because: legal }, clear: [part_time] }
+    - id: part_time
+      label: "Làm nửa ngày với nửa lương"
+      outcomes:
+        - weight: 1
+          text: "Bạn thỏa thuận chỉ làm nửa buổi mỗi ngày, lương cũng còn một nửa. Vừa đủ bận để không thấy trống trải."
+          retire: part_time
+          facts: { set: [part_time] }
+          plan: { event: retire_part_time_end, in_years: 4 }
+    - id: keep
+      label: "Làm thêm vài năm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói mình còn khỏe và muốn làm thêm. Nơi làm việc không phản đối."
+          plan: { event: retire_again, in_years: 3 }
+
+- id: retire_early
+  status: draft
+  title: "Nghỉ hưu sớm"
+  text: "Bạn có đủ tiền dành dụm để nghỉ sớm vài năm trước tuổi quy định. Lương hưu sẽ thấp hơn, nhưng thời gian là thứ không mua lại được."
+  when: 'occupation != "" && !retired && age >= early_age && age < retire_age && savings >= 6'
+  scene: [desk, day]
+  weight: 6
+  once: true
+  choices:
+    - id: retire
+      label: "Nghỉ hưu sớm"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin nghỉ sớm. Mọi người chúc mừng bạn, vài người nhìn bạn với vẻ ghen tị."
+          effects: { happiness: 2 }
+          retire: retire
+          facts: { set_values: { retired_because: early }, clear: [part_time] }
+    - id: part_time
+      label: "Giảm còn nửa ngày"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin giảm còn nửa ngày với nửa lương. Nhà bớt tiền, nhưng bạn có thêm thời gian cho mình."
+          retire: part_time
+          facts: { set: [part_time] }
+          plan: { event: retire_part_time_end, in_years: 5 }
+    - id: keep
+      label: "Làm đến tuổi quy định"
+      outcomes:
+        - weight: 1
+          text: "Bạn quyết làm cho đủ tuổi để nhận lương hưu đầy đủ."
+
+- id: retire_again
+  status: draft
+  title: "Làm thêm nữa hay nghỉ?"
+  text: "Mấy năm nữa đã trôi qua. Bạn tự hỏi đã đến lúc nghỉ chưa, hay nên làm thêm một thời gian."
+  when: 'occupation != "" && !retired'
+  planned: true
+  weight: 1
+  scene: [desk, day]
+  choices:
+    - id: retire
+      label: "Nghỉ hẳn"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói với nơi làm việc rằng lần này bạn nghỉ thật. Họ tổ chức một bữa nhỏ tiễn bạn."
+          effects: { happiness: 1 }
+          retire: retire
+          facts: { set_values: { retired_because: legal }, clear: [part_time] }
+    - id: part_time
+      label: "Làm nửa ngày với nửa lương"
+      outcomes:
+        - weight: 1
+          text: "Bạn chuyển sang làm nửa ngày. Buổi chiều của bạn giờ là của riêng bạn."
+          retire: part_time
+          facts: { set: [part_time] }
+          plan: { event: retire_part_time_end, in_years: 4 }
+    - id: keep
+      label: "Làm thêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn vẫn đi làm mỗi sáng. Công việc đã thành thói quen khó bỏ."
+          plan: { event: retire_again, in_years: 3 }
+
+- id: retire_part_time_end
+  status: draft
+  title: "Nghỉ hẳn chưa?"
+  text: "Làm nửa ngày đã thành nếp. Hôm nay nơi làm việc hỏi bạn có muốn nghỉ hẳn không."
+  when: 'facts.part_time && occupation != "" && !retired'
+  planned: true
+  weight: 1
+  scene: [desk, day]
+  choices:
+    - id: retire
+      label: "Nghỉ hẳn"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghỉ hẳn. Buổi chiều quen thuộc giờ kéo dài thành cả ngày."
+          retire: retire
+          facts: { set_values: { retired_because: legal }, clear: [part_time] }
+    - id: keep
+      label: "Làm thêm một thời gian"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói mình chưa muốn nghỉ hẳn. Nơi làm việc vẫn giữ chỗ cho bạn."
+          plan: { event: retire_part_time_end, in_years: 3 }
+
+- id: retire_forced_health
+  status: draft
+  title: "Không còn làm nổi việc cũ"
+  text: "Sức khỏe sa sút đến mức bạn không còn làm nổi việc cũ."
+  when: 'occupation != "" && !retired && age >= 40 && health < 25'
+  scene: [desk, day]
+  weight: 10000
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Sức khỏe không còn cho bạn đi làm. Nơi làm việc cho bạn nghỉ, lý do ghi trong hồ sơ là sức khỏe."
+      effects: { happiness: -3 }
+      retire: forced
+      facts: { set_values: { retired_because: health }, clear: [part_time] }
+
+- id: retire_forced_contract
+  status: draft
+  title: "Hợp đồng không được gia hạn"
+  text: "Nơi bạn làm việc báo sẽ không gia hạn hợp đồng nữa. Họ nói lời cảm ơn, nhưng chỗ của bạn đã có người khác."
+  when: 'occupation != "" && !retired && age >= 50 && age < retire_age + 5'
+  scene: [desk, day]
+  weight: 3
+  once: true
+  choices:
+    - id: accept
+      label: "Nghỉ hẳn và nhận lương hưu"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận quyết định nghỉ việc, ghi rõ lý do là hết hợp đồng."
+          effects: { happiness: -2 }
+          retire: forced
+          facts: { set_values: { retired_because: contract_end }, clear: [part_time] }
+    - id: look
+      label: "Đi tìm việc khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn chưa muốn nghỉ ở tuổi này, nên bạn đi hỏi việc khắp nơi."
+          effects: { happiness: -1 }
+          employment: dismiss
+
+# Care of aged parents and of the player ---------------------------------------------------------------------------
+- id: care_parents
+  status: draft
+  title: "Cha mẹ đã yếu"
+  text: "Cha mẹ bạn đã già yếu, bước chậm và hay quên. Những việc hằng ngày giờ cần có người trông nom, và người ấy phải là một ai đó trong nhà."
+  when: '(alive.mother + alive.father) > 0 && oldest_parent >= 75 && age >= 35 && facts.parent_care == ""'
+  scene: [hearth]
+  weight: 8
+  once: true
+  choices:
+    - id: together
+      label: "Đón cha mẹ về sống cùng"
+      outcomes:
+        - weight: 3
+          text: "Cha mẹ dọn về ở cùng. Nhà chật hơn, nhưng bữa cơm đông vui và bạn yên tâm khi cha mẹ ở ngay bên cạnh."
+          effects: { relations: 2, happiness: 1 }
+          facts: { set_values: { parent_care: together } }
+        - weight: 1
+          bad: true
+          text: "Cha mẹ dọn về ở cùng. Những khác biệt nhỏ trong nếp sống thành những lần cãi vã nhỏ, có đêm bạn thức đến sáng."
+          effects: { happiness: -2, relations: 1 }
+          facts: { set_values: { parent_care: together } }
+    - id: visits
+      label: "Về thăm thường xuyên và gửi tiền chăm sóc"
+      outcomes:
+        - weight: 1
+          text: "Bạn sắp xếp để cuối tuần nào cũng về thăm, và gửi tiền cho người trông nom cha mẹ mỗi ngày."
+          effects: { relations: 1 }
+          facts: { set_values: { parent_care: visits } }
+    - id: care_home
+      label: "Gửi cha mẹ vào viện dưỡng lão"
+      when: '(territory in ["uk", "usa"] && year >= 1930) || (territory == "russia" && year >= 1960) || (territory == "china" && year >= 1990) || (territory == "india" && year >= 2000) || (territory startsWith "vietnam" && year >= 1995)'
+      outcomes:
+        - weight: 2
+          text: "Viện sạch sẽ, có người chăm sóc suốt ngày. Lúc đầu cha mẹ bạn lặng đi, rồi dần quen."
+          effects: { happiness: -1, relations: -1 }
+          facts: { set_values: { parent_care: care_home } }
+        - weight: 1
+          bad: true
+          text: "Lúc bạn ra về, cha mẹ nhìn theo rất lâu. Cả buổi tối bạn không nuốt nổi cơm."
+          effects: { happiness: -3, relations: -1 }
+          facts: { set_values: { parent_care: care_home } }
+    - id: siblings
+      label: "Nhờ anh chị em cùng lo"
+      when: 'alive.sibling > 0'
+      outcomes:
+        - weight: 3
+          text: "Anh chị em chia nhau việc trông nom. Có người than phiền, nhưng cuối cùng ai cũng góp một phần."
+          facts: { set_values: { parent_care: siblings } }
+        - weight: 1
+          bad: true
+          text: "Anh chị em cãi nhau chuyện ai làm nhiều hơn ai. Việc trông nom vẫn có người lo, chỉ là bữa cơm chung nặng nề hẳn."
+          effects: { relations: -3 }
+          facts: { set_values: { parent_care: siblings } }
+    - id: quit_work
+      label: "Nghỉ việc để chăm cha mẹ"
+      when: 'occupation != "" && !retired'
+      outcomes:
+        - weight: 1
+          text: "Bạn xin nghỉ việc để ở bên cha mẹ. Hồ sơ ghi lý do nghỉ là chăm sóc người thân."
+          effects: { relations: 3, happiness: 1 }
+          retire: forced
+          facts: { set_values: { retired_because: caregiving, parent_care: together }, clear: [part_time] }
+    - id: later
+      label: "Chưa tính đến"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn nghĩ để sang năm. Cha mẹ không nói gì, nhưng bạn thấy rõ họ đã phải tự xoay xở nhiều ngày."
+          effects: { relations: -2 }
+
+- id: care_self
+  status: draft
+  title: "Những năm cuối ở đâu, với ai?"
+  text: "Sức khỏe không còn như trước, những việc nhỏ trong nhà cũng làm bạn mệt. Đã đến lúc nghĩ xem những năm sau sống ở đâu và ai ở bên cạnh."
+  when: 'age >= 75 && !facts.in_care && facts.old_age_living == "" && health < 55'
+  scene: [hearth]
+  weight: 8
+  once: true
+  choices:
+    - id: with_child
+      label: "Về sống cùng con"
+      when: 'alive.child > 0'
+      outcomes:
+        - weight: 3
+          text: "Con dọn căn phòng ấm nhất cho bạn. Tiếng cháu chạy trong nhà làm bạn thấy mình vẫn thuộc về nơi này."
+          effects: { happiness: 2, relations: 2 }
+          facts: { set_values: { old_age_living: with_child } }
+        - weight: 1
+          bad: true
+          text: "Bạn thấy mình như người khách trong nhà con. Bạn cố không làm phiền ai, và điều đó cũng mệt."
+          effects: { happiness: -1 }
+          facts: { set_values: { old_age_living: with_child } }
+    - id: home_help
+      label: "Ở nhà, thuê người giúp việc"
+      when: 'savings >= 1.5'
+      outcomes:
+        - weight: 1
+          text: "Mỗi ngày có người đến nấu ăn và dọn dẹp. Bạn vẫn ngủ trong căn nhà mình quen."
+          effects: { health: 1, happiness: 1 }
+          facts: { set_values: { old_age_living: home_help } }
+    - id: care_home
+      label: "Vào viện dưỡng lão"
+      when: 'savings >= 2 && ((territory in ["uk", "usa"] && year >= 1930) || (territory == "russia" && year >= 1960) || (territory == "china" && year >= 1990) || (territory == "india" && year >= 2000) || (territory startsWith "vietnam" && year >= 1995))'
+      outcomes:
+        - weight: 1
+          text: "Bạn chuyển đến viện dưỡng lão. Phòng nhỏ, nhưng có người trực suốt đêm và có những người cùng tuổi để trò chuyện."
+          effects: { health: 2, happiness: -1 }
+          facts: { set: [in_care], clear: [old_age_living] }
+    - id: alone
+      label: "Cố tự lo"
+      outcomes:
+        - weight: 3
+          text: "Bạn tự lo mọi việc, chậm hơn trước nhưng vẫn là của bạn."
+          effects: { happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt chân trong nhà tắm và nằm đó đến khi hàng xóm nghe tiếng gọi."
+          effects: { health: -4 }
+
+# The will and help from grown children -------------------------------------------------------------------------------
+- id: will_make
+  status: draft
+  title: "Lập di chúc"
+  text: "Bạn ngồi xuống cùng một người làm chứng để quyết định điều gì sẽ để lại cho ai. Không có tờ giấy này, tài sản sẽ chia theo luật nơi bạn sống."
+  when: 'age >= 50'
+  planned: true
+  weight: 1
+  scene: [desk, hearth]
+  choices:
+    - id: equal
+      label: "Chia đều cho người thừa kế"
+      when: '(alive.spouse + alive.child) > 0'
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi chia đều, để không ai thấy mình bị đối xử khác."
+          effects: { happiness: 1 }
+          facts: { set_values: { will: equal } }
+    - id: spouse_first
+      label: "Để phần lớn cho người bạn đời"
+      when: 'alive.spouse > 0'
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi phần lớn cho người bạn đời, để người ấy không lo chuyện nơi ở và cái ăn khi bạn đi rồi."
+          effects: { happiness: 1 }
+          facts: { set_values: { will: spouse_first } }
+    - id: home_to_one
+      label: "Để căn nhà cho một người con"
+      when: 'alive.child > 0'
+      outcomes:
+        - weight: 3
+          text: "Bạn để phần lớn cho người con gần bạn nhất, để căn nhà không bị chia nhỏ. Bạn mong những người còn lại sẽ hiểu."
+          facts: { set_values: { will: home_to_one } }
+        - weight: 1
+          bad: true
+          text: "Bạn để phần lớn cho người con gần bạn nhất. Chuyện đến tai các con khác, và vài người tỏ vẻ buồn."
+          effects: { relations: -2 }
+          facts: { set_values: { will: home_to_one } }
+    - id: cause
+      label: "Dành một phần cho việc thiện"
+      outcomes:
+        - weight: 1
+          text: "Bạn dành một phần cho một quỹ giúp người khó khăn. Viết xong, bạn thấy nhẹ lòng lạ thường."
+          effects: { happiness: 1 }
+          facts: { set_values: { will: part_to_cause } }
+    - id: none
+      label: "Để luật quyết định"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp tờ giấy lại. Chuyện này để sau."
+
+- id: ask_children_help
+  status: draft
+  title: "Ngỏ lời nhờ con"
+  text: "Bạn đã lớn tuổi, lương hưu và tiền dành dụm đang vơi dần. Bạn tìm dịp nói với các con về chuyện chi tiêu những năm sau này."
+  when: 'age >= 55 && grown_children > 0 && !facts.asked_children'
+  planned: true
+  weight: 1
+  scene: [hearth]
+  choices:
+    - id: ask
+      label: "Ngỏ lời nhờ giúp"
+      outcomes:
+        - weight: 2
+          text: "Các con góp nhau một khoản rồi nói bạn đừng ngại gì. Bạn cảm ơn, giọng hơi nghẹn."
+          effects: { relations: 1, happiness: 1, money: 0.3 }
+          facts: { set: [asked_children] }
+          plan: { event: help_cooldown_end, in_years: 5 }
+          odds:
+            - { when: "child_bond >= 60", mult: 3, why: "các con rất gắn bó với bạn" }
+            - { when: "child_bond < 35", mult: 0.3, why: "bạn và các con ít gần gũi" }
+        - weight: 1
+          bad: true
+          text: "Các con ngập ngừng, nói dạo này nhà ai cũng khó. Bạn gật đầu và bảo mình chỉ hỏi vậy thôi."
+          effects: { relations: -2, happiness: -2 }
+          facts: { set: [asked_children] }
+          plan: { event: help_cooldown_end, in_years: 5 }
+    - id: talk
+      label: "Kể chuyện chi tiêu, không xin gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể chuyện tiền nong cho các con nghe, không xin gì. Cuối buổi, đứa nào cũng hỏi bạn cần gì."
+          effects: { relations: 1 }
+    - id: drop
+      label: "Thôi, không phiền các con"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghĩ lại và không nói gì. Tự lo thì vất vả hơn, nhưng bạn thấy yên lòng."
+
+- id: help_cooldown_end
+  status: draft
+  title: "Chuyện nhờ vả đã qua"
+  text: "Chuyện nhờ vả các con đã qua lâu."
+  planned: true
+  weight: 1
+  scene: [hearth]
+  outcomes:
+    - weight: 1
+      text: "Chuyện nhờ vả các con đã qua lâu rồi. Nếu thật sự cần, bạn biết mình có thể ngỏ lời lần nữa."
+      facts: { clear: [asked_children] }

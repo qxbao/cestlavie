@@ -158,6 +158,9 @@ export function FigureList({ roster, year }: { roster: Roster | null; year: numb
               <span className="block text-xs text-fg-2">
                 {label(vi.roles, f.role)} · {f.alive ? f.age + passed : f.age} {vi.figures.age}
                 {f.alive ? "" : ` · ${vi.figures.dead}`}
+                {f.twin ? ` · ${vi.figures.twin}` : ""}
+                {f.bestFriend ? ` · ${vi.figures.bestFriend}` : ""}
+                {f.alive && f.estranged ? ` · ${vi.figures.estranged}` : ""}
               </span>
             </span>
           </li>

@@ -105,6 +105,8 @@ type Env struct {
 	FactAge     map[string]int `expr:"fact_age"`
 	// Bond is the attachment (0–100) of the living partner or spouse, 0 without one (the love and family arc).
 	Bond int `expr:"bond"`
+	// Kin is who the Life is close to or estranged from, by Figure role (friends and kin, ADR 0013).
+	Kin KinEnv `expr:"kin"`
 	// Abroad is true while the Life lives outside its Territory of birth.
 	Abroad bool `expr:"abroad"`
 	// InSchool, InService (military service), InPrison and InCare (a care home) say what the Life is doing this
@@ -123,6 +125,19 @@ type Env struct {
 	Bank         bool            `expr:"bank"`
 	StockMarket  bool            `expr:"stock_market"`
 	StateHousing bool            `expr:"state_housing"`
+	// Late life (ADR 0013 decision 6). Retired: the Life has left work. RetireAge is the legal retirement age in the
+	// Territory-year and EarlyAge the first age of early retirement (RetireAge less late_life.retirement.early_years).
+	// Savings and Debt are the Life's cash and debts in years of the Territory-year's median income. OldestParent is
+	// the age of the oldest living mother or father (0 without one), GrownChildren the living children of 18 and over
+	// and ChildBond the closest of them (attachment 0-100, 0 without one).
+	Retired       bool    `expr:"retired"`
+	RetireAge     int     `expr:"retire_age"`
+	EarlyAge      int     `expr:"early_age"`
+	Savings       float64 `expr:"savings"`
+	Debt          float64 `expr:"debt"`
+	OldestParent  int     `expr:"oldest_parent"`
+	GrownChildren int     `expr:"grown_children"`
+	ChildBond     int     `expr:"child_bond"`
 }
 
 // Home is the derived view of who lives with the Life, read in `when` as home.with, home.parents,
@@ -164,6 +179,8 @@ type Life struct {
 	Repetition *Repetition `yaml:"repetition"`
 	// Illness configures the illness arcs (illness.go); optional.
 	Illness Illness `yaml:"illness"`
+	// LateLife holds the rates of retirement and the will (late_life.go); the debt endgame is part of `debt`.
+	LateLife LateLife `yaml:"late_life"`
 }
 
 // Household configures the family's money, kept apart from the Life's own until it leaves home (ADR 0011).
@@ -189,6 +206,8 @@ type FigureConfig struct {
 	BetrayChance      float64     `yaml:"betray_chance"`
 	BetrayHeat        int         `yaml:"betray_heat"` // Heat a betrayal adds
 	Texts             FigureTexts `yaml:"texts"`
+	// Kin is the closeness model: drift, best friend, grief, remembrance, twins and names (kin.go).
+	Kin KinConfig `yaml:"kin"`
 }
 
 // FigureTexts are player-facing lines; {name} is replaced by the Figure's name.
@@ -248,6 +267,10 @@ type Outcome struct {
 	Plan    *PlanHook    `yaml:"plan"`
 	Pursuit *PursuitHook `yaml:"pursuit"`
 	Partner *PartnerHook `yaml:"partner"`
+	// Kin changes the attachment of the closest living Figure of a role, or estranges or reconciles with them.
+	Kin []KinHook `yaml:"kin"`
+	// Retire ends or changes the working life: "retire", "forced" or "part_time" (late_life.go).
+	Retire string `yaml:"retire"`
 }
 
 // Choice is one option of a decision card.
@@ -472,6 +495,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	b.loadAfterlifeMoments(files, add)
 	b.checkMomentConfig(add)
 	b.checkIllness(add)
+	b.checkLateLife(add)
 	b.checkSocialTies(add)
 	b.linkRankCards(func(err error) { add("occupations.yml", err) })
 	if b.Life.Debt != nil {
@@ -671,13 +695,20 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 func (b *Bundle) checkHooks(e *Event, where string, o *Outcome) []error {
 	at := fmt.Sprintf("event %q %s", e.ID, where)
 	var errs []error
-	if len(e.Realms) != 0 && (o.Facts != nil || o.Plan != nil || o.Partner != nil) {
+	if len(e.Realms) != 0 && (o.Facts != nil || o.Plan != nil || o.Partner != nil || len(o.Kin) > 0) {
 		errs = append(errs, fmt.Errorf("%s: facts, plan and partner hooks require a Life card", at))
 	}
 	errs = append(errs, b.checkFactHook(at, o.Facts)...)
 	errs = append(errs, b.checkPlanHook(at, o.Plan)...)
 	errs = append(errs, b.checkPursuitHook(e, at, o.Pursuit)...)
 	errs = append(errs, b.checkPartnerHook(at, o.Partner)...)
+	errs = append(errs, b.checkKinHooks(at, o.Kin)...)
+	if o.Retire != "" && !slices.Contains([]string{RetireFull, RetireForced, RetirePartTime}, o.Retire) {
+		errs = append(errs, fmt.Errorf("%s: retire %q is not one of retire, forced, part_time", at, o.Retire))
+	}
+	if o.Retire != "" && len(e.Realms) != 0 {
+		errs = append(errs, fmt.Errorf("%s: the retire hook requires a Life card", at))
+	}
 	return errs
 }
 
@@ -708,6 +739,7 @@ func (b *Bundle) checkLife(add func(file string, err error)) {
 		bad("heat_cooling must be >= 0")
 	}
 	b.checkAdaptation(l.Adaptation, bad)
+	b.checkKin(&l.Figures.Kin, bad)
 	for id, units := range l.NominalUnits2010 {
 		if b.World.Territory(id) == nil || !positiveFinite(units) {
 			bad("nominal_units_2010: invalid Territory or rate for %q", id)

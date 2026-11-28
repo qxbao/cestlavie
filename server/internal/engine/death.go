@@ -22,7 +22,7 @@ func (l *Life) recordDeath(y Year, cause string) Year {
 	y.Entries = append(y.Entries, Entry{EventID: "death", Text: l.deathLine})
 	y.Died = true
 	l.status = Dead
-	l.transferEstate()
+	y.Entries = append(y.Entries, l.transferEstate()...)
 	l.seal(&y)
 	return y
 }
