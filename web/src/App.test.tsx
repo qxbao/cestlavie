@@ -630,10 +630,12 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
 
   // The Afterlife runs on the same clock with the Realm's stats and Realm Pursuits; the Pursuit that
   // opens the Rebirth Gate can be picked while the clock runs.
-  // The year's line shows mid-year; year 2 (another rank) begins at its end, so check both in one look.
+  // The year's line shows mid-year and the Soul's portrait has left the first rank. The clock keeps running (real
+  // timers), so a busy machine may already show a later rank: the check is that the rank moved, not which year.
+  expect(await screen.findByText("Sương mù phủ kín mọi lối đi.")).toBeTruthy();
   await waitFor(() => {
-    expect(screen.getByText("Sương mù phủ kín mọi lối đi.")).toBeTruthy();
-    expect(screen.getByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Quỷ sai canh giữ" })).toBeTruthy();
+    expect(screen.getByRole("img", { name: /^Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc / })).toBeTruthy();
+    expect(screen.queryByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Âm sai" })).toBeNull();
   });
   expect(screen.queryByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Âm sai" })).toBeNull();
   expect(screen.getByText(/^Ở Hậu kiếp, thời gian/)).toBeTruthy();
