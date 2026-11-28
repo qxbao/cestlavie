@@ -110,7 +110,7 @@ All three families are free on Google Fonts (OFL) with full Vietnamese support. 
 ## 5. Layout
 
 ### Hard rules
-1. **One page scroll.** No nested scroll boxes, no `h-dvh` shell, and no `overflow-y-auto` on the feed or the panels. The only exceptions are a modal, a bottom sheet and the Spend dialog's body.
+1. **One page scroll**, except for the life record ("Ghi chép cuộc đời"), which has a maximum height and scrolls inside, as in 1in8b (register row 27). No other nested scroll boxes, no `h-dvh` shell, and no `overflow-y-auto` on the feed or the panels. The only exceptions are a modal, a bottom sheet and the Spend dialog's body.
 2. **Tight gutters.** Use 12 px side padding on mobile and 16–24 px on desktop, with a max content width of 1440 px. The game is dense; use the width.
 3. **Mobile first.** Design at 375 px, then widen.
 

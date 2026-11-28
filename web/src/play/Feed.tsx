@@ -173,7 +173,7 @@ export function Feed({ feed, showNotes, revealed }: { feed: FeedItem[]; showNote
         <h2 className="panel-title">{play.feed.title}</h2>
         <span className="text-xs text-fg-2">{play.feed.newestFirst}</span>
       </div>
-      <ol aria-label="Dòng năm" className="wrap-anywhere">
+      <ol aria-label="Dòng năm" tabIndex={0} className="ledger-scroll wrap-anywhere">
         {rows.slice(0, limit).map((row) => <RowLine key={row.key} row={row} />)}
         {rows.length === 0 && <li className="px-4 pb-4 text-fg-2">{play.feed.empty}</li>}
       </ol>

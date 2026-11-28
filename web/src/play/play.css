@@ -165,3 +165,12 @@
   font-size: 0.875rem; line-height: 1.5;
 }
 .ledger-age { padding-top: 0.05rem; font-size: 0.75rem; color: var(--skin-fg-2); font-variant-numeric: tabular-nums; }
+
+/* The life record has a maximum height and scrolls inside, like 1in8b's; newest lines stay at the top. */
+.ledger-scroll {
+  max-height: min(36rem, 70vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--skin-fg) 25%, transparent) transparent;
+}
