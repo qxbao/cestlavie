@@ -5,6 +5,7 @@ import (
 	"math"
 	"slices"
 	"strings"
+	"sync"
 
 	"github.com/expr-lang/expr"
 	"github.com/expr-lang/expr/vm"
@@ -83,9 +84,22 @@ func matches(program *vm.Program, env Env) bool {
 	if program == nil {
 		return true
 	}
-	out, err := expr.Run(program, env)
+	out, err := run(program, env)
 	ok, _ := out.(bool)
 	return err == nil && ok
+}
+
+// vms keeps expr VMs for reuse: a year evaluates thousands of card conditions, and a fresh VM for each was a
+// large share of the allocations.
+var vms = sync.Pool{New: func() any { return new(vm.VM) }}
+
+// run is expr.Run on a pooled VM.
+func run(program *vm.Program, env any) (any, error) {
+	v := vms.Get().(*vm.VM)
+	out, err := v.Run(program, env)
+	clear(v.Stack[:cap(v.Stack)]) // drop the references to env and its values before the VM goes back
+	vms.Put(v)
+	return out, err
 }
 
 func (b *Bundle) loadOccupations(raw []byte, bad func(error)) {

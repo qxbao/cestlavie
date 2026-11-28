@@ -24,21 +24,28 @@ func TestSharedLife(t *testing.T) {
 	}
 	owner, token, stop := startServerWithContent(t, bundle)
 	defer stop()
-	guest, err := owner.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
-	if err != nil {
-		t.Fatal(err)
-	}
-	token(guest.Msg.Token)
-	start, err := owner.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1937, Territory: "uk"}))
-	if err != nil {
-		t.Fatal(err)
-	}
-	source := start.Msg.Life
-	advance, err := owner.ActOnWork(ctx, connect.NewRequest(&pb.ActOnWorkRequest{
-		LifeId: source.LifeId, AtYear: 1937, Action: "focus", Target: "health",
-	}))
-	if err != nil {
-		t.Fatal(err)
+	// Focus sets are age-banded and a newborn has none, so the Focus is taken at school age (the client clock may
+	// run ahead of the server). Random seed: a card before then refuses the action; retry with a new Soul if so.
+	var guest *connect.Response[pb.CreateGuestSoulResponse]
+	var source *pb.LifeView
+	var advance *connect.Response[pb.ActOnWorkResponse]
+	for tries := 0; advance == nil; tries++ {
+		guest, err = owner.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		token(guest.Msg.Token)
+		start, err := owner.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{BirthYear: 1937, Territory: "uk"}))
+		if err != nil {
+			t.Fatal(err)
+		}
+		source = start.Msg.Life
+		advance, err = owner.ActOnWork(ctx, connect.NewRequest(&pb.ActOnWorkRequest{
+			LifeId: source.LifeId, AtYear: 1943, Action: "focus", Target: "sports",
+		}))
+		if err != nil && tries >= 50 {
+			t.Fatal(err)
+		}
 	}
 	played := advance.Msg.Life
 	if played.GetDecisionNo() != 1 || played.GetYear() <= source.Year || len(advance.Msg.Years) == 0 {

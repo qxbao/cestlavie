@@ -97,12 +97,12 @@ func (m *Moment) InBucket(territory string, year int) bool {
 // InAges reports whether age is within the Moment's band.
 func (m *Moment) InAges(age int) bool { return age >= m.Ages[0] && age <= m.Ages[1] }
 
-// Eligible reports whether the Moment's condition holds for env.
-func (m *Moment) Eligible(env Env) (bool, error) {
+// Eligible reports whether the Moment's condition holds for env, an Env (see Event.Eligible on boxing it once).
+func (m *Moment) Eligible(env any) (bool, error) {
 	if m.program == nil {
 		return true, nil
 	}
-	out, err := expr.Run(m.program, env)
+	out, err := run(m.program, env)
 	if err != nil {
 		return false, fmt.Errorf("moment %q: %w", m.ID, err)
 	}

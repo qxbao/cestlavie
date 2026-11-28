@@ -6,7 +6,6 @@ package rpc_test
 
 import (
 	"io/fs"
-	"os"
 	"slices"
 	"testing"
 
@@ -55,7 +54,8 @@ func (f kinFixtureFS) ReadFile(name string) ([]byte, error) {
 }
 
 func TestPhase93ClosedSouls(t *testing.T) {
-	bundle, err := content.Load(kinFixtureFS{os.DirFS("../../../content")})
+	// The arrival milestone card is queued by id, so its file is left out with the rest of the Afterlife cards.
+	bundle, err := content.Load(kinFixtureFS{contentWithout(t, "events/afterlife_milestones.yml")})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -73,7 +73,8 @@ func TestPhase93ClosedSouls(t *testing.T) {
 	bundle.Events = []*content.Event{bundle.Event("phase93_family"), bundle.Event(lifeAnomaly), &afterlifeCard}
 	bundle.Occupations, bundle.Afterlife.Roles = nil, nil
 	bundle.Life.EventChance = 1
-	bundle.Life.Figures.ChildChance, bundle.Life.Figures.MaxChildren = 1, 1
+	// A Life born in 1950 has its children after contraception is common, so the modern chance is the one that counts.
+	bundle.Life.Figures.ChildChance, bundle.Life.Figures.ChildChanceModern, bundle.Life.Figures.MaxChildren = 1, 1, 1
 	bundle.Afterlife.Cycle.Familiar.Chance, bundle.Afterlife.Cycle.Familiar.Age = 1, [2]int{9, 9}
 	bundle.Afterlife.Cycle.Rebirth.Chance = 1
 	bundle.Afterlife.Judgments = []*content.Judgment{{

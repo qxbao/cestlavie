@@ -354,6 +354,11 @@ func (e *Event) InBucket(territory string, year int) bool {
 	return e.bucket == nil || e.bucket.territory == territory && year >= e.bucket.from && year <= e.bucket.to
 }
 
+// InTerritory reports whether the card can be drawn in territory in some year (a card without a brief always can).
+func (e *Event) InTerritory(territory string) bool {
+	return e.bucket == nil || e.bucket.territory == territory
+}
+
 // InOccupation reports whether a rank card is available to the current Occupation.
 func (e *Event) InOccupation(id string, rank int) bool {
 	if len(e.jobRanks) == 0 {
@@ -366,12 +371,13 @@ func (e *Event) InOccupation(id string, rank int) bool {
 // StillHolds reports whether a queued or scheduled card is still meaningful for env (true without a `still`).
 func (e *Event) StillHolds(env Env) bool { return matches(e.still, env) }
 
-// Eligible reports whether the event's condition holds for env.
-func (e *Event) Eligible(env Env) (bool, error) {
+// Eligible reports whether the event's condition holds for env, an Env. A scan over many cards passes one Env
+// boxed once as `any`: boxing the large struct for every card dominated the cost of a year.
+func (e *Event) Eligible(env any) (bool, error) {
 	if e.program == nil {
 		return true, nil
 	}
-	out, err := expr.Run(e.program, env)
+	out, err := run(e.program, env)
 	if err != nil {
 		return false, fmt.Errorf("event %q: %w", e.ID, err)
 	}
@@ -394,9 +400,6 @@ type Bundle struct {
 	Scenarios        []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
 	byID             map[string]*Event
 	majors           []*Event // the Life events with Salience "major", ordered by id
-	drawPools        map[string][]*Event
-	drawBase         []*Event
-	drawFor          int // len(Events) the pools were built for
 	briefs           map[string]*Brief
 	notePeriods      map[string][]notePeriod
 	names            map[string]*nameBook
@@ -419,19 +422,6 @@ func (b *Bundle) Event(id string) *Event { return b.byID[id] }
 
 // SalienceMajor is the Salience of a defining event that must reach every Life it touches.
 const SalienceMajor = "major"
-
-// DrawPool lists, in id order, the Life events the random draw may ever take in the Territory: the events of
-// the Life that are not planned-only, offers or debt cards, and whose brief (if any) is of that Territory. The
-// order is the order of Events, so a draw over the pool is the same as a draw over every event.
-func (b *Bundle) DrawPool(territory string) []*Event {
-	if b.drawFor != len(b.Events) { // events were added after Load (a test fixture): scan them all
-		return b.Events
-	}
-	if p, ok := b.drawPools[territory]; ok {
-		return p
-	}
-	return b.drawBase
-}
 
 // Majors lists the Life events with Salience "major", ordered by id.
 func (b *Bundle) Majors() []*Event { return b.majors }
@@ -539,7 +529,6 @@ func Load(fsys fs.FS) (*Bundle, error) {
 			add(s.file, err)
 		}
 	}
-	b.buildDrawPools()
 	b.checkSpendHooks(add)
 	b.checkAssistedDyingConfig(add)
 	b.loadMoments(files, add)
@@ -561,31 +550,6 @@ func Load(fsys fs.FS) (*Bundle, error) {
 		return nil, errors.Join(errs...)
 	}
 	return b, nil
-}
-
-// buildDrawPools prepares DrawPool: the engine scans the pool of the Life's Territory every year instead of every
-// event of the bundle (most history cards belong to one Territory).
-func (b *Bundle) buildDrawPools() {
-	b.drawPools = map[string][]*Event{}
-	b.drawFor = len(b.Events)
-	for _, e := range b.Events {
-		if e.bucket != nil {
-			b.drawPools[e.bucket.territory] = nil
-		}
-	}
-	for _, e := range b.Events {
-		if e.DebtDecision || e.ID == JobOfferID || e.Planned || len(e.Realms) > 0 {
-			continue
-		}
-		if e.bucket == nil {
-			b.drawBase = append(b.drawBase, e)
-			for t := range b.drawPools {
-				b.drawPools[t] = append(b.drawPools[t], e)
-			}
-		} else {
-			b.drawPools[e.bucket.territory] = append(b.drawPools[e.bucket.territory], e)
-		}
-	}
 }
 
 func (b *Bundle) checkEvent(e *Event) []error {

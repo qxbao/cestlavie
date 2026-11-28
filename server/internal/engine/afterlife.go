@@ -631,11 +631,11 @@ func (a *Afterlife) pickEvent() *content.Event {
 	if a.rng.Float64() >= a.c.Life.EventChance {
 		return nil
 	}
-	env := a.env()
+	var env any = a.env() // boxed once for the whole scan
 	var cands []*content.Event
 	var total float64
 	for _, e := range a.c.Events {
-		if (a.used[e.ID] && e.Once) || !slices.Contains(e.Realms, a.realm.ID) {
+		if !slices.Contains(e.Realms, a.realm.ID) || (e.Once && a.used[e.ID]) {
 			continue
 		}
 		if ok, err := e.Eligible(env); err != nil || !ok {

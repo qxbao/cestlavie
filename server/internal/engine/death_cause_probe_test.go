@@ -11,7 +11,7 @@ import (
 )
 
 // Match cause language on the existing death line. Allow a short label or narration.
-var deathProbeCause = regexp.MustCompile(`(?i)bệnh|dịch|tai nạn|tả|\blao\b|ung thư|đột quỵ|nhồi máu|suy tim|tim mạch|viêm|nhiễm|sốt|già yếu|tuổi già|tuổi cao|sinh non|sơ sinh|sản khoa|sinh nở|nạn đói|chết đói|chết đuối|xung đột|chiến|tử trận|bị giết|sát hại|bạo lực|ngộ độc|thiên tai|cháy|chấn thương`)
+var deathProbeCause = regexp.MustCompile(`(?i)bệnh|dịch|tai nạn|tả|\blao\b|ung thư|đột quỵ|suy thận|sa sút trí tuệ|quá liều|thiếu ăn|biến chứng|nhồi máu|suy tim|tim mạch|viêm|nhiễm|sốt|già yếu|tuổi già|tuổi cao|sinh non|sơ sinh|sản khoa|sinh nở|nạn đói|chết đói|chết đuối|xung đột|chiến|tử trận|bị giết|sát hại|bạo lực|ngộ độc|thiên tai|cháy|chấn thương`)
 
 func TestDeathCauseGolden(t *testing.T) {
 	t.Run("tu_vong_trong_golden_replay", func(t *testing.T) {
