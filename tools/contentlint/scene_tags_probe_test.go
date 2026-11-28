@@ -8,8 +8,6 @@ package main
 
 import (
 	"bytes"
-	"os"
-	"path/filepath"
 	"regexp"
 	"strings"
 	"testing"
@@ -19,17 +17,10 @@ var probeEventStart = regexp.MustCompile(`(?m)^- id: ([a-z0-9_]+)[ \t]*$`)
 
 // probeTagFirstEvent copies the sample content and gives the first event of events/<file> the scene
 // lines `tagLines` (already indented as event keys).
-func probeTagFirstEvent(t *testing.T, file, tagLines string) string {
+func probeTagFirstEvent(t *testing.T, file, tagLines string) *tree {
 	t.Helper()
-	dir := t.TempDir()
-	if err := os.CopyFS(dir, os.DirFS("../../content")); err != nil {
-		t.Fatal(err)
-	}
-	p := filepath.Join(dir, "events", file)
-	raw, err := os.ReadFile(p)
-	if err != nil {
-		t.Fatal(err)
-	}
+	dir := shipped(t)
+	raw := dir.read("events/" + file)
 	s := strings.ReplaceAll(string(raw), "\r\n", "\n")
 	// Drop event-level tags the card may already have, so only the probe's tags count.
 	var keep []string
@@ -51,15 +42,13 @@ func probeTagFirstEvent(t *testing.T, file, tagLines string) string {
 		t.Fatalf("no event in %s", file)
 	}
 	s = s[:loc[1]] + "\n" + tagLines + s[loc[1]:]
-	if err := os.WriteFile(p, []byte(s), 0o644); err != nil {
-		t.Fatal(err)
-	}
+	dir.write("events/"+file, []byte(s))
 	return dir
 }
 
-func probeLint(dir string) (string, error) {
+func probeLint(dir *tree) (string, error) {
 	var out bytes.Buffer
-	err := Lint(dir, &out)
+	err := dir.lint(&out)
 	return out.String(), err
 }
 
@@ -77,7 +66,7 @@ func probeKnownTag(t *testing.T) string {
 func TestSceneTagsProbe(t *testing.T) {
 	const bad = "no_such_scene_tag_zq"
 
-	reject := func(t *testing.T, dir string) {
+	reject := func(t *testing.T, dir *tree) {
 		t.Helper()
 		out, err := probeLint(dir)
 		if err == nil {
@@ -89,7 +78,7 @@ func TestSceneTagsProbe(t *testing.T) {
 	}
 
 	t.Run("untagged sample content", func(t *testing.T) {
-		if out, err := probeLint("../../content"); err != nil {
+		if out, err := probeLint(shipped(t)); err != nil {
 			t.Fatalf("the sample content must be clean: %v\n%s", err, out)
 		}
 	})

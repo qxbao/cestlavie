@@ -748,7 +748,7 @@ func (l *Life) pickEvent() *content.Event {
 	}
 	var cands []*content.Event
 	var total float64
-	for _, e := range l.c.Events {
+	for _, e := range l.c.DrawPool(l.terr.ID) {
 		if !l.drawable(e, env, jobID) {
 			continue
 		}
@@ -780,7 +780,7 @@ func (l *Life) pickEvent() *content.Event {
 // drawable reports whether the random draw may take e now: a Life card of this bucket, occupation, scenario and
 // Pursuit that is not used up and whose `when` holds.
 func (l *Life) drawable(e *content.Event, env content.Env, jobID string) bool {
-	if e.DebtDecision || e.ID == content.JobOfferID || e.Planned || (l.used[e.ID] && e.Once) || len(e.Realms) > 0 || !e.InOccupation(jobID, l.work.rank) {
+	if e.DebtDecision || e.ID == content.JobOfferID || e.Planned || (e.Once && l.used[e.ID]) || len(e.Realms) > 0 || !e.InOccupation(jobID, l.work.rank) {
 		return false
 	}
 	if !e.InBucket(l.terr.ID, l.year) || !l.eligibleScenario(e) || l.skipHeavy(e.Heavy) {

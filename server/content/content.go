@@ -12,11 +12,13 @@ import (
 	"fmt"
 	"io/fs"
 	"path"
+	"reflect"
 	"slices"
 	"sort"
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 
 	"github.com/expr-lang/expr"
 	"github.com/expr-lang/expr/vm"
@@ -392,6 +394,9 @@ type Bundle struct {
 	Scenarios        []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
 	byID             map[string]*Event
 	majors           []*Event // the Life events with Salience "major", ordered by id
+	drawPools        map[string][]*Event
+	drawBase         []*Event
+	drawFor          int // len(Events) the pools were built for
 	briefs           map[string]*Brief
 	notePeriods      map[string][]notePeriod
 	names            map[string]*nameBook
@@ -414,6 +419,19 @@ func (b *Bundle) Event(id string) *Event { return b.byID[id] }
 
 // SalienceMajor is the Salience of a defining event that must reach every Life it touches.
 const SalienceMajor = "major"
+
+// DrawPool lists, in id order, the Life events the random draw may ever take in the Territory: the events of
+// the Life that are not planned-only, offers or debt cards, and whose brief (if any) is of that Territory. The
+// order is the order of Events, so a draw over the pool is the same as a draw over every event.
+func (b *Bundle) DrawPool(territory string) []*Event {
+	if b.drawFor != len(b.Events) { // events were added after Load (a test fixture): scan them all
+		return b.Events
+	}
+	if p, ok := b.drawPools[territory]; ok {
+		return p
+	}
+	return b.drawBase
+}
 
 // Majors lists the Life events with Salience "major", ordered by id.
 func (b *Bundle) Majors() []*Event { return b.majors }
@@ -521,6 +539,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 			add(s.file, err)
 		}
 	}
+	b.buildDrawPools()
 	b.checkSpendHooks(add)
 	b.checkAssistedDyingConfig(add)
 	b.loadMoments(files, add)
@@ -542,6 +561,31 @@ func Load(fsys fs.FS) (*Bundle, error) {
 		return nil, errors.Join(errs...)
 	}
 	return b, nil
+}
+
+// buildDrawPools prepares DrawPool: the engine scans the pool of the Life's Territory every year instead of every
+// event of the bundle (most history cards belong to one Territory).
+func (b *Bundle) buildDrawPools() {
+	b.drawPools = map[string][]*Event{}
+	b.drawFor = len(b.Events)
+	for _, e := range b.Events {
+		if e.bucket != nil {
+			b.drawPools[e.bucket.territory] = nil
+		}
+	}
+	for _, e := range b.Events {
+		if e.DebtDecision || e.ID == JobOfferID || e.Planned || len(e.Realms) > 0 {
+			continue
+		}
+		if e.bucket == nil {
+			b.drawBase = append(b.drawBase, e)
+			for t := range b.drawPools {
+				b.drawPools[t] = append(b.drawPools[t], e)
+			}
+		} else {
+			b.drawPools[e.bucket.territory] = append(b.drawPools[e.bucket.territory], e)
+		}
+	}
 }
 
 func (b *Bundle) checkEvent(e *Event) []error {
@@ -832,12 +876,67 @@ func validStat(s string) bool { return slices.Contains(Stats, s) }
 
 // decode parses YAML strictly: unknown keys are errors.
 func decode(raw []byte, out any) error {
+	if cache := parsedCache.Load(); cache != nil {
+		return decodeCached(cache, raw, out)
+	}
+	return decodeStrict(raw, out)
+}
+
+func decodeStrict(raw []byte, out any) error {
 	dec := yaml.NewDecoder(bytes.NewReader(raw))
 	dec.KnownFields(true)
 	if err := dec.Decode(out); err != nil {
 		return err
 	}
 	return nil
+}
+
+// parsedCache, when set, keeps the parsed YAML of every file that decoded cleanly, by the hash of its bytes
+// and the target type. Parsing is most of the cost of a Load, and a process that loads the same files again and
+// again (the test suites: every test builds its own sandbox of the shipped content) then parses each file once
+// and only converts the parsed tree into fresh values afterwards. Off by default: a server loads once and
+// should not keep the trees.
+var parsedCache atomic.Pointer[sync.Map]
+
+// ShareParsedYAML turns the parsed-YAML cache on for the rest of the process (see parsedCache). The decoded
+// values are fresh on every Load; only the parse is shared, so loaded bundles never share state.
+func ShareParsedYAML() { parsedCache.CompareAndSwap(nil, new(sync.Map)) }
+
+type parsedKey struct {
+	sum [sha256.Size]byte
+	typ reflect.Type
+}
+
+type parsedEntry struct {
+	once sync.Once
+	node yaml.Node
+	ok   bool
+}
+
+// decodeCached decodes like decodeStrict. The first decode of some bytes into some type runs strictly (unknown
+// keys are errors) and, when it succeeds, parses the bytes once more to keep the tree; later decodes convert
+// that tree (the bytes already passed the strict check for this type). A failure is never cached, so its error
+// is the one the strict decode reports.
+func decodeCached(cache *sync.Map, raw []byte, out any) error {
+	key := parsedKey{sha256.Sum256(raw), reflect.TypeOf(out)}
+	v, _ := cache.LoadOrStore(key, &parsedEntry{})
+	e := v.(*parsedEntry)
+	var first error
+	ran := false
+	e.once.Do(func() {
+		ran = true
+		if first = decodeStrict(raw, out); first != nil {
+			return
+		}
+		e.ok = yaml.Unmarshal(raw, &e.node) == nil
+	})
+	if ran {
+		return first
+	}
+	if !e.ok || e.node.Kind == 0 {
+		return decodeStrict(raw, out)
+	}
+	return e.node.Decode(out)
 }
 
 // decodeFiles decodes the named files into one T each, in parallel (YAML decoding is most of the cost of

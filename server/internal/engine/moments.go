@@ -50,7 +50,7 @@ func (l *Life) drawMoments(age int, otherLines int) []Entry {
 	env := l.env()
 	var cands []*content.Moment
 	for _, m := range l.c.Moments {
-		if !m.Ready(l.momentLast[m.ID], l.year) || !m.InAges(age) || !m.InBucket(l.terr.ID, l.year) || l.skipHeavy(m.Heavy) {
+		if !m.InAges(age) || !m.InBucket(l.terr.ID, l.year) || l.skipHeavy(m.Heavy) || !m.Ready(l.momentLast[m.ID], l.year) {
 			continue
 		}
 		if !m.Single() && l.momentLast[m.ID] != 0 && l.repeatOnChange() && l.momentSig[m.ID] == sig {

@@ -403,8 +403,31 @@ func git(t *testing.T, args ...string) []byte {
 	return out
 }
 
+// newCards lists the cards that are not in the base commit. Three subtests need it and finding it costs one
+// git process per content file, so it is computed once per test binary (the result is read-only).
 func newCards(t *testing.T) []card {
 	t.Helper()
+	newCardsOnce.Do(func() { newCardsList, newCardsSkip = computeNewCards(t) })
+	if newCardsSkip != "" {
+		t.Skip(newCardsSkip)
+	}
+	return newCardsList
+}
+
+var (
+	newCardsOnce sync.Once
+	newCardsList []card
+	newCardsSkip string
+)
+
+func computeNewCards(t *testing.T) (cards []card, skip string) {
+	t.Helper()
+	finished := false
+	defer func() { // git() skips the test through runtime.Goexit; remember that for the later callers
+		if !finished {
+			skip = "git is unavailable: the base commit is needed to tell new cards apart"
+		}
+	}()
 	base := map[string]bool{}
 	for _, f := range strings.Split(strings.TrimSpace(string(git(t, "ls-tree", "-r", "--name-only", baseCommit, "content/"))), "\n") {
 		rel := strings.TrimPrefix(f, "content/")
@@ -440,7 +463,8 @@ func newCards(t *testing.T) []card {
 	if err != nil {
 		t.Fatal(err)
 	}
-	return out
+	finished = true
+	return out, ""
 }
 
 var englishTerm = regexp.MustCompile(`(?i)\b(kalpa|world ?line|scenario|chronicle|souls?|legacy|heat|figures?|afterlife|anomal(y|ies)|abiding|buddhahood|imprint|realm|faith|wealth|unrest|mortality)\b`)
@@ -555,6 +579,7 @@ func TestWorldLineContentProbe(t *testing.T) {
 	})
 
 	t.Run("bản sao content ghi lại nguyên trạng vẫn hợp lệ", func(t *testing.T) {
+		t.Parallel()
 		if out, err := lint(t, mutated(t, nil)); err != nil {
 			t.Fatalf("test premise: a re-encoded copy of content/ must pass contentlint:\n%s", out)
 		}
@@ -569,11 +594,13 @@ func TestWorldLineContentProbe(t *testing.T) {
 		{"khung năm hỏng: quá năm cuối", to + 5, to + 20},
 	} {
 		t.Run(c.name, func(t *testing.T) {
+			t.Parallel()
 			mustReject(t, mutated(t, setWindow(c.a, c.b)), fmt.Sprintf("the year window %d–%d", c.a, c.b))
 		})
 	}
 
 	t.Run("kịch bản chạm Lãnh thổ không tồn tại", func(t *testing.T) {
+		t.Parallel()
 		mustReject(t, mutated(t, func(t *testing.T, s scen) {
 			tr := territoriesOf(s.node)
 			if len(tr) == 0 {
@@ -584,6 +611,7 @@ func TestWorldLineContentProbe(t *testing.T) {
 	})
 
 	t.Run("bộ điều chỉnh nhắm vào dữ liệu không tồn tại", func(t *testing.T) {
+		t.Parallel()
 		mustReject(t, mutated(t, func(t *testing.T, s scen) {
 			n := dataTargetNode(s.node)
 			if n == nil {

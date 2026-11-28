@@ -648,6 +648,7 @@ func TestAfterlifeContentProbe(t *testing.T) {
 	// One mutated copy of content/ per new kind of linter error.
 	t.Run("fixture hỏng cho contentlint", func(t *testing.T) {
 		t.Run("tham chiếu Cõi giới hỏng", func(t *testing.T) {
+			t.Parallel()
 			mutate(t, "no_such_realm", func(fs []*yfile) (*yfile, bool) {
 				ids := map[string]bool{}
 				defs := map[*yaml.Node]bool{}
@@ -675,6 +676,7 @@ func TestAfterlifeContentProbe(t *testing.T) {
 			})
 		})
 		t.Run("biểu thức Phán xét sai cú pháp", func(t *testing.T) {
+			t.Parallel()
 			mutate(t, "", func(fs []*yfile) (*yfile, bool) {
 				for _, s := range judgmentScalars(fs) {
 					if s.node.Tag != "!!str" || !regexp.MustCompile(`[<>=!&|]`).MatchString(s.node.Value) {
@@ -689,6 +691,7 @@ func TestAfterlifeContentProbe(t *testing.T) {
 			})
 		})
 		t.Run("thời hạn Dấu ấn ngoài 1–3", func(t *testing.T) {
+			t.Parallel()
 			mutate(t, "", func(fs []*yfile) (*yfile, bool) {
 				for _, im := range imprints(fs) {
 					for _, s := range entityScalars(im) {
@@ -702,6 +705,7 @@ func TestAfterlifeContentProbe(t *testing.T) {
 			})
 		})
 		t.Run("Lãnh thổ không tồn tại trong lựa chọn tái sinh", func(t *testing.T) {
+			t.Parallel()
 			terr := territories(t)
 			mutate(t, "atlantis", func(fs []*yfile) (*yfile, bool) {
 				for _, o := range gateOptions(fs) {
@@ -716,6 +720,7 @@ func TestAfterlifeContentProbe(t *testing.T) {
 			})
 		})
 		t.Run("Hướng đi Cõi giới tăng chỉ số lạ", func(t *testing.T) {
+			t.Parallel()
 			mutate(t, "juggling", func(fs []*yfile) (*yfile, bool) {
 				for _, p := range realmPursuits(fs) {
 					if m := growthMap(p.node); m != nil {

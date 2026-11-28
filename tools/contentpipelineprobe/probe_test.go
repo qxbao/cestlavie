@@ -261,6 +261,7 @@ func cards(t *testing.T, dir string) []card {
 // Control: a copy whose every YAML file is re-encoded must stay clean, so the fixture failures
 // come from their mutation alone.
 func TestReencodedCopyIsClean(t *testing.T) {
+	t.Parallel()
 	dir := copyContent(t)
 	for _, rel := range yamlFiles(t, dir) {
 		p := filepath.Join(dir, filepath.FromSlash(rel))
@@ -312,6 +313,7 @@ func hasKeyContaining(n *yaml.Node, sub string) bool {
 }
 
 func TestBriefs(t *testing.T) {
+	t.Parallel()
 	bs := briefs(t)
 
 	t.Run("brief tệp có thật theo Lãnh thổ × giai đoạn", func(t *testing.T) {
@@ -434,6 +436,7 @@ func TestBriefs(t *testing.T) {
 // ---------- status and sensitive ----------
 
 func TestCardStatus(t *testing.T) {
+	t.Parallel()
 	cs := cards(t, contentDir)
 	kinds := map[string]int{}
 	for _, c := range cs {
@@ -564,7 +567,9 @@ func reviewAll(t *testing.T, dir, keepFile, keepID string) {
 }
 
 func TestContentRelease(t *testing.T) {
+	t.Parallel()
 	t.Run("toàn bộ reviewed kể cả thẻ nhạy cảm", func(t *testing.T) {
+		t.Parallel()
 		dir := copyContent(t)
 		reviewAll(t, dir, "", "")
 		p := filepath.Join(dir, "events", "path_civil.yml")
@@ -592,6 +597,7 @@ func TestContentRelease(t *testing.T) {
 		{"chỉ một bước nhiệm vụ draft", "quest step"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			c := pick(tc.kind)
 			dir := copyContent(t)
 			reviewAll(t, dir, c.file, c.id)
@@ -611,11 +617,12 @@ func TestContentRelease(t *testing.T) {
 var bucketRow = regexp.MustCompile(`(1850|1900|1945|1975|2000|2025)\s*[-–]\s*(1900|1945|1975|2000|2025|2075)`)
 var number = regexp.MustCompile(`\d+(?:\.\d+)?`)
 
-// The variety table samples a fixed number of Lives per bucket whatever -n says, so a tiny -n keeps the
-// proof-path part of the run (the slow part) short without touching what is checked here.
+// The test checks the shape of the table (a value per Territory × period), so a handful of Lives per bucket is
+// enough; the variety-only run skips the proof paths, cycle, World Line and ledger reports.
 func TestVarietyMetric(t *testing.T) {
+	t.Parallel()
 	t.Run("đầu ra balancesim có chỉ số đa dạng theo Lãnh thổ × giai đoạn", func(t *testing.T) {
-		cmd := exec.Command("go", "run", "./balancesim", "-n", "20", "../content")
+		cmd := exec.Command("go", "run", "./balancesim", "-variety-only", "-variety-size", "2", "../content")
 		cmd.Dir = ".."
 		raw, err := cmd.CombinedOutput()
 		if err != nil {

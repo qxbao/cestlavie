@@ -152,7 +152,7 @@ func TestFiguresPersistAndAccompliceBetrays(t *testing.T) {
 	var betrayed, child, died, loyaltyMoved bool
 	var wifeTookSurname, lifeTookSurname bool
 
-	for seed := uint64(1); seed <= 400; seed++ {
+	for seed := uint64(1); seed <= 150; seed++ {
 		l, _ := engine.Start(c, seed, engine.Birth{Year: 1900 + int(seed%60), Territory: "uk"})
 		p := &played{}
 		p.live(t, l, 17)

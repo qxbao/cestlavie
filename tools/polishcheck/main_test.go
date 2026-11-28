@@ -78,7 +78,9 @@ func repo(t *testing.T, editCard, editI18n func(string) string) string {
 func same(s string) string { return s }
 
 func TestPolishGuardrail(t *testing.T) {
+	t.Parallel()
 	t.Run("only note wording is polishable in a brief", func(t *testing.T) {
+		t.Parallel()
 		dir := repo(t, same, same)
 		path := filepath.Join(dir, briefPath)
 		for _, change := range []struct {
@@ -146,6 +148,7 @@ func TestPolishGuardrail(t *testing.T) {
 			[]string{"only the string value may change"}, nil},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
+			t.Parallel()
 			r, err := run(repo(t, tc.card, tc.i18n), "HEAD")
 			if err != nil {
 				t.Fatal(err)
@@ -170,6 +173,7 @@ func TestPolishGuardrail(t *testing.T) {
 }
 
 func TestLedgerSkipsWhatWasPolished(t *testing.T) {
+	t.Parallel()
 	dir := repo(t, same, same)
 	due := func() string {
 		t.Helper()
@@ -228,6 +232,7 @@ func TestLedgerSkipsWhatWasPolished(t *testing.T) {
 }
 
 func TestStatusChangeNeedsAVerdict(t *testing.T) {
+	t.Parallel()
 	toDraft := func(s string) string { return strings.Replace(s, "status: reviewed", "status: draft", 1) }
 	dir := repo(t, toDraft, same)
 	if r, _ := run(dir, "HEAD"); len(r.errors) == 0 {

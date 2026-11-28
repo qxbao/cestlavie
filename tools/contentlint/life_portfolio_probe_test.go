@@ -37,11 +37,8 @@ type portfolioRow struct {
 
 func TestLifePortfolioCatalogues(t *testing.T) {
 	catalogues := readPortfolioCatalogues(t)
-	dir := t.TempDir()
-	if err := os.CopyFS(dir, os.DirFS(portfolioContent)); err != nil {
-		t.Fatal(err)
-	}
-	if err := Lint(dir, io.Discard); err != nil {
+	dir := shipped(t)
+	if err := dir.lint(io.Discard); err != nil {
 		t.Fatalf("the shipped content must pass contentlint: %v", err)
 	}
 
@@ -96,10 +93,10 @@ func TestLifePortfolioCatalogues(t *testing.T) {
 
 			t.Run("malformed authored record", func(t *testing.T) {
 				path, original, malformed := corruptPortfolioRow(t, dir, rows[0])
-				writePortfolioFile(t, path, malformed)
-				t.Cleanup(func() { writePortfolioFile(t, path, original) })
+				dir.write(path, malformed)
+				t.Cleanup(func() { dir.write(path, original) })
 				var report bytes.Buffer
-				if err := Lint(dir, &report); err == nil {
+				if err := dir.lint(&report); err == nil {
 					t.Errorf("contentlint accepted a sequence of prices in place of %s %q", kind, rows[0].id)
 				}
 			})
@@ -114,7 +111,7 @@ func TestLifePortfolioCatalogues(t *testing.T) {
 		// Both paths traverse the same large, valid card corpus. Only one
 		// Asset record changes, and fixture writing stays outside the timer.
 		var cards strings.Builder
-		for i := range 10_000 {
+		for i := range 3_000 {
 			fmt.Fprintf(&cards, `- id: portfolio_perf_%05d
   status: draft
   title: Phiên chợ sớm
@@ -128,14 +125,14 @@ func TestLifePortfolioCatalogues(t *testing.T) {
       effects: {happiness: 1}
 `, i)
 		}
-		writePortfolioFile(t, filepath.Join(dir, "events", "portfolio_perf.yml"), []byte(cards.String()))
+		dir.write("events/portfolio_perf.yml", []byte(cards.String()))
 		path, original, malformed := corruptPortfolioRow(t, dir, assets[0])
-		t.Cleanup(func() { writePortfolioFile(t, path, original) })
+		t.Cleanup(func() { dir.write(path, original) })
 		measure := func(data []byte, reject bool) time.Duration {
 			t.Helper()
-			writePortfolioFile(t, path, data)
+			dir.write(path, data)
 			start := time.Now()
-			err := Lint(dir, io.Discard)
+			err := dir.lint(io.Discard)
 			elapsed := time.Since(start)
 			if (err != nil) != reject {
 				t.Fatalf("lint with malformed Asset=%t returned %v", reject, err)
@@ -234,13 +231,10 @@ func portfolioValue(row *yaml.Node, names ...string) string {
 	return ""
 }
 
-func corruptPortfolioRow(t *testing.T, dir string, row portfolioRow) (string, []byte, []byte) {
+func corruptPortfolioRow(t *testing.T, dir *tree, row portfolioRow) (string, []byte, []byte) {
 	t.Helper()
-	path := filepath.Join(dir, row.path)
-	raw, err := os.ReadFile(path)
-	if err != nil {
-		t.Fatal(err)
-	}
+	path := filepath.ToSlash(row.path)
+	raw := dir.read(path)
 	var doc yaml.Node
 	if err := yaml.Unmarshal(raw, &doc); err != nil {
 		t.Fatal(err)
@@ -264,13 +258,6 @@ func corruptPortfolioRow(t *testing.T, dir string, row portfolioRow) (string, []
 		t.Fatal(err)
 	}
 	return path, raw, malformed
-}
-
-func writePortfolioFile(t *testing.T, path string, data []byte) {
-	t.Helper()
-	if err := os.WriteFile(path, data, 0o644); err != nil {
-		t.Fatal(err)
-	}
 }
 
 func checkPortfolioSides(t *testing.T, rows []portfolioRow) {

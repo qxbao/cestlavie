@@ -67,6 +67,7 @@ func main() {
 	varietyOnly := flag.Bool("variety-only", false, "report only card overlap and brief-card sightings per bucket")
 	varietySize := flag.Int("variety-size", defaultVarietySize, "Number of births per Territory and period in the variety report")
 	ledger := flag.Int("ledger", 0, "print only the ledger density report over this many random Souls")
+	proofOnly := flag.Bool("proof-only", false, "report only the six proof paths (skip the other Pursuits, birth cohorts, cycle, World Line, ledger and variety reports)")
 	future := flag.Bool("future", false, "print only the World Line report: scenario draw rates and Souls reaching the End")
 	flag.Parse()
 	dir := "../content"
@@ -118,6 +119,9 @@ func main() {
 		if *only == "" || *only == p {
 			reportPath(p, balance.BirthCohort{})
 		}
+	}
+	if *proofOnly {
+		return
 	}
 	for _, p := range phase6fCohorts {
 		if *only == "" || *only == p.pursuit {
