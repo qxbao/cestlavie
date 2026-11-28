@@ -622,6 +622,9 @@ message ChoiceTaken {
   string decision_title = 4;
   string choice_label = 5;
   repeated Entry outcome = 6;
+  // "" for a card, a work action or a purchase; "pursuit" for a change of Pursuit, with choice_label
+  // holding "main|secondary" Pursuit ids (the client names them).
+  string kind = 7;
 }
 
 message AdvanceRequest {

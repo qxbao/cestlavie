@@ -189,6 +189,8 @@ export const vi = {
     main: "Chính",
     secondary: "Phụ",
     none: "Không có",
+    changed: "Đổi hướng đi",
+    alongside: (main: string, second: string) => `${main}, kèm ${second.toLocaleLowerCase("vi")}`,
   },
   money: {
     title: "Tiền",

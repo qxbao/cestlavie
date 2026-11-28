@@ -1,3 +1,4 @@
+import { vi } from "./i18n";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Api } from "./api";
@@ -17,6 +18,13 @@ export type FeedItem =
     /** The card answered and the option taken, with the age (or Realm year) it was answered at. */
     decision?: string; choice?: string; age?: number; afterlife?: boolean;
   };
+
+/** The ledger line for a change of Pursuit: "▸ Đổi hướng đi · Quyết định: <main>, kèm <secondary>". */
+function pursuitLine(life: LifeView | null | undefined, main: string, second: string, age?: number, afterlife = false): FeedItem {
+  const name = (id: string) => life?.pursuits.find((p) => p.id === id)?.name ?? id;
+  const choice = second ? vi.pursuit.alongside(name(main), name(second)) : name(main);
+  return { kind: "outcome", entries: [], decision: vi.pursuit.changed, choice, age, afterlife };
+}
 
 /** The roster as of a year; later years add the time that has passed to the ages. */
 export type Roster = { year: number; figures: Figure[] };
@@ -129,6 +137,11 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     };
     for (const c of res.choices ?? []) {
       flush(c.afterYears);
+      if (c.kind === "pursuit") {
+        const [main = "", second = ""] = c.choiceLabel.split("|");
+        rebuilt.push(pursuitLine(res.life, main, second, c.age, c.afterlife));
+        continue;
+      }
       rebuilt.push({
         kind: "outcome", entries: c.outcome, decision: c.decisionTitle || undefined, choice: c.choiceLabel || undefined,
         age: c.age, afterlife: c.afterlife,
@@ -217,7 +230,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         atYear: shownYear.current || (snapshot?.realm ? snapshot.year : snapshot?.money?.year ?? life!.birthYear),
         ...p,
       }),
-    onSuccess: (res) => {
+    onSuccess: (res, p) => {
+      // A change of Pursuit is the player's decision: it goes into the ledger like an answered card.
+      setFeed((f) => [...f, pursuitLine(res.life ?? life, p.main, p.secondary, shown?.age, !!shown?.realmId)]);
       setLife(res.life ?? null);
       // The server re-simulated everything after the displayed year; years shown meanwhile stay.
       setQueue(res.years.filter((y) => y.year > shownYear.current));

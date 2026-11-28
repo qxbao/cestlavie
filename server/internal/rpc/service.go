@@ -212,7 +212,7 @@ func (s *Service) GetLife(ctx context.Context, msg *connect.Request[pb.GetLifeRe
 		out.Years = append(out.Years, yearPB(sl, y))
 	}
 	for _, c := range taken {
-		t := &pb.ChoiceTaken{AfterYears: int32(c.After), Afterlife: c.Afterlife, DecisionTitle: c.Title, ChoiceLabel: c.Label}
+		t := &pb.ChoiceTaken{AfterYears: int32(c.After), Afterlife: c.Afterlife, DecisionTitle: c.Title, ChoiceLabel: c.Label, Kind: c.Kind}
 		if c.HasAge {
 			t.Age = proto.Int32(int32(c.Age))
 		}

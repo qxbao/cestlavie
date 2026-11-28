@@ -94,6 +94,7 @@ type TakenChoice struct {
 	Title     string
 	Label     string
 	Outcome   []Entry
+	Kind      string // "" for a card, a work action or a purchase; "pursuit" for a change of Pursuit
 }
 
 // TakenChoices returns the answers given in the current Life and its Afterlife so far, in order. Only
@@ -107,6 +108,18 @@ func (s *Soul) record(lives int, title, label string, entries []Entry) {
 		return
 	}
 	t := TakenChoice{After: len(s.trace), Title: title, Label: label, Outcome: entries}
+	if n := len(s.trace); n > 0 {
+		t.Age, t.HasAge, t.Afterlife = s.trace[n-1].Age, true, s.trace[n-1].RealmID != ""
+	}
+	s.taken = append(s.taken, t)
+}
+
+// recordPursuit keeps a change of Pursuit as a ledger line ("main|secondary" ids; the client names them).
+func (s *Soul) recordPursuit(main, second string) {
+	if !s.tracing {
+		return
+	}
+	t := TakenChoice{After: len(s.trace), Label: main + "|" + second, Kind: "pursuit"}
 	if n := len(s.trace); n > 0 {
 		t.Age, t.HasAge, t.Afterlife = s.trace[n-1].Age, true, s.trace[n-1].RealmID != ""
 	}
@@ -611,12 +624,18 @@ func (s *Soul) SetPursuit(year int, main, second string) error {
 	switch s.stage {
 	case StageLife:
 		err := s.life.SetPursuit(year, main, second)
+		if err == nil {
+			s.recordPursuit(main, second)
+		}
 		if s.life.Status() == Dead {
 			s.endLife()
 		}
 		return err
 	case StageAfterlife:
 		err := s.after.SetPursuit(year, main, second)
+		if err == nil {
+			s.recordPursuit(main, second)
+		}
 		s.settle()
 		return err
 	}

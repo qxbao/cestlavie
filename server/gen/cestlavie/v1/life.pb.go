@@ -4924,6 +4924,9 @@ type ChoiceTaken struct {
 	DecisionTitle string   `protobuf:"bytes,4,opt,name=decision_title,json=decisionTitle,proto3" json:"decision_title,omitempty"`
 	ChoiceLabel   string   `protobuf:"bytes,5,opt,name=choice_label,json=choiceLabel,proto3" json:"choice_label,omitempty"`
 	Outcome       []*Entry `protobuf:"bytes,6,rep,name=outcome,proto3" json:"outcome,omitempty"`
+	// "" for a card, a work action or a purchase; "pursuit" for a change of Pursuit, with choice_label
+	// holding "main|secondary" Pursuit ids (the client names them).
+	Kind          string `protobuf:"bytes,7,opt,name=kind,proto3" json:"kind,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -4998,6 +5001,13 @@ func (x *ChoiceTaken) GetOutcome() []*Entry {
 		return x.Outcome
 	}
 	return nil
+}
+
+func (x *ChoiceTaken) GetKind() string {
+	if x != nil {
+		return x.Kind
+	}
+	return ""
 }
 
 type AdvanceRequest struct {
@@ -6739,7 +6749,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x0fGetLifeResponse\x12*\n" +
 	"\x04life\x18\x01 \x01(\v2\x16.cestlavie.v1.LifeViewR\x04life\x12(\n" +
 	"\x05years\x18\x02 \x03(\v2\x12.cestlavie.v1.YearR\x05years\x123\n" +
-	"\achoices\x18\x03 \x03(\v2\x19.cestlavie.v1.ChoiceTakenR\achoices\"\xe4\x01\n" +
+	"\achoices\x18\x03 \x03(\v2\x19.cestlavie.v1.ChoiceTakenR\achoices\"\xf8\x01\n" +
 	"\vChoiceTaken\x12\x1f\n" +
 	"\vafter_years\x18\x01 \x01(\x05R\n" +
 	"afterYears\x12\x15\n" +
@@ -6747,7 +6757,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\tafterlife\x18\x03 \x01(\bR\tafterlife\x12%\n" +
 	"\x0edecision_title\x18\x04 \x01(\tR\rdecisionTitle\x12!\n" +
 	"\fchoice_label\x18\x05 \x01(\tR\vchoiceLabel\x12-\n" +
-	"\aoutcome\x18\x06 \x03(\v2\x13.cestlavie.v1.EntryR\aoutcomeB\x06\n" +
+	"\aoutcome\x18\x06 \x03(\v2\x13.cestlavie.v1.EntryR\aoutcome\x12\x12\n" +
+	"\x04kind\x18\a \x01(\tR\x04kindB\x06\n" +
 	"\x04_age\"_\n" +
 	"\x0eAdvanceRequest\x12\x17\n" +
 	"\alife_id\x18\x01 \x01(\tR\x06lifeId\x12$\n" +
