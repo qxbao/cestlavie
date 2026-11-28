@@ -1,0 +1,1373 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events of the Underworld – Six Paths, wave 4: more decisions for the thinner Realms. Draft: only a human approves.
+# Folk Buddhist and ancestor-worship belief: Ten Courts of Yama, Meng Po, offerings from descendants, the seventh-month hungry ghosts.
+
+# ---- Thập Điện Diêm Vương
+- id: al_underworld_w4_court_clerk_slip
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Tờ giấy kẹp sai chỗ"
+  text: "Một viên thư lại luống cuống chạy theo hàng người, tay cầm tờ giấy ghi việc thiện của ai đó nhưng lại kẹp nhầm vào hồ sơ của bạn. Ông ta chưa hay biết gì."
+  realms: [ten_courts]
+  weight: 3
+  once: true
+  choices:
+    - id: return_slip
+      label: "Gọi ông ta lại, trả tờ giấy"
+      outcomes:
+        - weight: 1
+          text: "Viên thư lại đỏ mặt cảm ơn rối rít, rồi lén ghi vào sổ riêng một dòng về bạn."
+          effects: { merit: 2, karma: -1 }
+    - id: keep_slip
+      label: "Im lặng để tờ giấy nằm yên"
+      outcomes:
+        - weight: 1
+          text: "Tờ giấy nằm trong hồ sơ cả buổi, nặng như cục chì. Bạn không dám nhìn thẳng vào ai."
+          effects: { karma: 2, essence: -1 }
+
+- id: al_underworld_w4_court_judge_riddle
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Câu hỏi của phán quan"
+  text: "Phán quan gác bút, hỏi bạn một câu không có trong sổ: nếu được sống lại một ngày, bạn sẽ làm gì với ngày đó?"
+  realms: [ten_courts]
+  weight: 3
+  once: true
+  choices:
+    - id: apologise
+      label: "Đi xin lỗi người mình đã làm tổn thương"
+      outcomes:
+        - weight: 1
+          text: "Phán quan gật đầu rất khẽ, ghi một chữ nhỏ bên lề sổ. Bạn không hỏi đó là chữ gì."
+          effects: { merit: 1, karma: -2 }
+    - id: family_meal
+      label: "Ngồi ăn một bữa cơm với người nhà"
+      outcomes:
+        - weight: 1
+          text: "Phán quan im lặng hồi lâu rồi bảo bạn lui ra. Bàn tay ông hơi run khi cầm lại cây bút."
+          effects: { essence: 1, memory: 1 }
+
+- id: al_underworld_w4_court_gate_guard
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Ngưu Đầu chặn cổng"
+  text: "Ngưu Đầu và Mã Diện đứng chắn lối vào điện, bảo hàng người hôm nay quá đông, ai muốn vào trước phải có lý do chính đáng."
+  realms: [ten_courts]
+  weight: 3
+  once: true
+  choices:
+    - id: wait_turn
+      label: "Lùi về cuối hàng, chờ tới lượt"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng chờ rất lâu. Mã Diện liếc nhìn bạn, lẩm bẩm rằng ít ra còn có người biết giữ phép."
+          effects: { merit: 1, essence: -1 }
+    - id: plead_old
+      label: "Xin nhường chỗ cho người già phía sau"
+      outcomes:
+        - weight: 1
+          text: "Cụ già run run cảm ơn bạn. Ngưu Đầu gãi tai, rồi để cả hai người cùng vào."
+          effects: { merit: 2 }
+
+- id: al_underworld_w4_court_seventh_month
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Cửa ngục mở tháng bảy"
+  text: "Người trong hàng bảo nhau rằng vào tháng bảy, cửa ngục được mở cho các vong hồn về hưởng lễ xá tội vong nhân. Cả điện bỗng ồn ào hẳn lên."
+  realms: [ten_courts]
+  weight: 3
+  once: true
+  choices:
+    - id: share_offering
+      label: "Chia phần cúng của mình cho người chưa ai cúng"
+      outcomes:
+        - weight: 1
+          text: "Những bàn tay gầy gò đón lấy phần bạn chia. Không ai nói gì, nhưng bạn thấy bụng nhẹ đi một chút."
+          effects: { merit: 2, essence: -1 }
+    - id: eat_alone
+      label: "Giữ phần cúng cho riêng mình"
+      outcomes:
+        - weight: 1
+          text: "Phần cúng ấm bụng đủ để bạn có sức đứng cho tới cuối buổi, dù vài ánh mắt nhìn theo hơi lâu."
+          effects: { essence: 2, karma: 1 }
+
+- id: al_underworld_w4_court_scribe_apprentice
+  status: draft
+  scene: [day]
+  title: "Cậu học việc nơi phòng sổ"
+  text: "Một linh hồn trẻ tuổi làm học việc trong phòng sổ, mài mực cho cả dãy bàn. Cậu nhìn bạn rồi hỏi nhỏ liệu bạn có biết chữ, vì thư lại đang cần người chép phụ."
+  realms: [ten_courts]
+  weight: 3
+  once: true
+  choices:
+    - id: copy_ledger
+      label: "Nhận chép sổ phụ một buổi"
+      outcomes:
+        - weight: 1
+          text: "Bạn chép đến mỏi tay. Khi xong, viên thư lại thưởng cho một nén hương nhỏ, thơm dịu."
+          effects: { essence: 1, merit: 1 }
+    - id: refuse_copy
+      label: "Từ chối, bảo mình đang mệt"
+      outcomes:
+        - weight: 1
+          text: "Cậu học việc gật đầu rồi quay đi. Bạn ngồi nhìn mực khô dần trong nghiên."
+          effects: { essence: 1 }
+
+# ---- Vọng Hương Đài
+- id: al_underworld_w4_terrace_hanging_lamps
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Đèn trời trên Vọng Hương Đài"
+  text: "Từ dưới dương gian, những ngọn đèn nhỏ bay lên chầm chậm, treo lơ lửng quanh đài. Mỗi ngọn là một lời nhắn của người còn sống gửi cho người đã khuất."
+  realms: [homeward_terrace]
+  weight: 3
+  once: true
+  choices:
+    - id: read_lamp
+      label: "Đưa tay đón một ngọn đèn, đọc lời nhắn"
+      outcomes:
+        - weight: 1
+          text: "Lời nhắn không viết cho bạn, nhưng nét chữ giống hệt người bạn từng quen. Bạn đứng rất lâu, mắt cay."
+          effects: { memory: 2, essence: -1 }
+    - id: let_pass
+      label: "Để đèn bay đi, chúc người nhận được lời nhắn"
+      outcomes:
+        - weight: 1
+          text: "Ngọn đèn trôi về phía xa. Bạn thầm cầu cho nó tìm được đúng người."
+          effects: { merit: 2 }
+
+- id: al_underworld_w4_terrace_mother_waiting
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Người đàn bà đứng đợi"
+  text: "Cạnh bạn có một người đàn bà đứng trên đài từ rất lâu, mắt không rời một mái nhà xa xa dưới dương gian. Bà bảo con mình sắp sinh con, bà muốn chờ thấy đứa bé."
+  realms: [homeward_terrace]
+  weight: 3
+  once: true
+  choices:
+    - id: keep_company
+      label: "Đứng cùng bà cho tới khi bà muốn đi"
+      outcomes:
+        - weight: 1
+          text: "Hai người cùng đứng lặng. Khi đứa bé khóc lên dưới kia, bà mỉm cười, nước mắt chảy dài trên má."
+          effects: { merit: 2, essence: -1 }
+    - id: go_alone
+      label: "Chúc bà bình an rồi đi chỗ khác"
+      outcomes:
+        - weight: 1
+          text: "Bà gật đầu cảm ơn. Bạn bước đi, nhưng cứ ngoái lại nhìn dáng bà nhỏ dần."
+          effects: { memory: 1 }
+
+- id: al_underworld_w4_terrace_old_house
+  status: draft
+  scene: [day, fog]
+  title: "Mái nhà cũ qua màn sương"
+  text: "Sương trên đài tan ra một lúc, cho bạn thấy mái nhà cũ của mình, sân đã cỏ mọc, hiên có chiếc ghế ai đó vẫn còn đặt."
+  realms: [homeward_terrace]
+  weight: 3
+  once: true
+  choices:
+    - id: stare
+      label: "Nhìn không rời cho tới khi sương khép lại"
+      outcomes:
+        - weight: 1
+          text: "Sương khép lại. Bạn thấy lòng trống đi một khoảng, nhưng cũng nhẹ đi một khoảng."
+          effects: { memory: 2, essence: -1 }
+    - id: turn_away
+      label: "Quay mặt đi, không dám nhìn lâu"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi xuống, tay ôm gối. Mãi sau mới dám ngẩng đầu lên."
+          effects: { essence: 1 }
+
+- id: al_underworld_w4_terrace_letter_request
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Nhờ gửi lời qua khói hương"
+  text: "Một ông lão đi lại trên đài, hỏi từng người liệu có ai biết cách gửi vài lời xuống dương gian. Ông bảo khói hương nhà ông vẫn lên đều, nhưng ông chưa từng nói được gì."
+  realms: [homeward_terrace]
+  weight: 3
+  once: true
+  choices:
+    - id: teach_smoke
+      label: "Chỉ cho ông cách tựa lời vào làn khói"
+      outcomes:
+        - weight: 1
+          text: "Ông lão thử mãi mới được. Khói hương đổi hướng, uốn nhẹ như đang gật đầu."
+          effects: { merit: 2 }
+    - id: say_dont_know
+      label: "Thú thật mình cũng không biết"
+      outcomes:
+        - weight: 1
+          text: "Ông lão thở dài, vỗ vai bạn rồi đi hỏi người khác. Bạn ngồi nghĩ ngợi hồi lâu."
+          effects: { memory: 1 }
+
+- id: al_underworld_w4_terrace_ghost_wedding
+  status: draft
+  scene: [day]
+  title: "Đám rước dưới đài"
+  text: "Bên dưới đài, một đám rước nhỏ đi ngang, cô dâu chú rể đều là vong hồn, được người nhà dương gian làm lễ cưới âm. Họ ngẩng lên, mời những ai ở trên đài xuống chung vui."
+  realms: [homeward_terrace]
+  weight: 3
+  once: true
+  choices:
+    - id: join
+      label: "Xuống dự, chúc phúc cho đôi bạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận được một chén trà nhạt và nụ cười của cô dâu. Rời đi, bạn cảm thấy ấm hơn."
+          effects: { essence: 1, merit: 1 }
+    - id: watch_above
+      label: "Đứng trên đài nhìn theo đám rước"
+      outcomes:
+        - weight: 1
+          text: "Đám rước khuất sau góc đường, tiếng trống còn vọng lại một lúc."
+          effects: { memory: 1 }
+
+- id: al_underworld_w4_terrace_child_asks
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Đứa bé hỏi đường về"
+  text: "Một đứa bé mất sớm kéo áo bạn, hỏi có phải đứng đây thì thấy được nhà. Bé chỉ tay xuống dương gian nhưng không đủ cao để nhìn qua lan can."
+  realms: [homeward_terrace]
+  weight: 3
+  once: true
+  choices:
+    - id: lift_up
+      label: "Bế bé lên cho bé nhìn"
+      outcomes:
+        - weight: 1
+          text: "Đứa bé reo khẽ khi thấy cửa nhà, rồi úp mặt vào vai bạn khóc. Bạn đứng yên cho tới khi bé nín."
+          effects: { merit: 2, essence: -1 }
+    - id: tell_story
+      label: "Kể cho bé nghe một chuyện vui rồi dắt bé đi"
+      outcomes:
+        - weight: 1
+          text: "Bé nín khóc, cười khúc khích. Bạn dắt bé đi dọc lan can, cả hai không nhắc tới nhà nữa."
+          effects: { merit: 1 }
+
+- id: al_underworld_w4_terrace_anniversary
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Ngày giỗ của một người lạ"
+  text: "Hôm nay là ngày giỗ của người đứng cạnh bạn. Dưới kia, con cháu bày mâm cơm cúng, khói hương lan lên tận đài. Người ấy chỉ đứng ngây ra, như chưa tin mình còn được nhớ."
+  realms: [homeward_terrace]
+  weight: 3
+  once: true
+  choices:
+    - id: offer_half
+      label: "Mời người ấy ăn trước, bạn đứng đợi"
+      outcomes:
+        - weight: 1
+          text: "Người ấy vừa ăn vừa khóc, vừa nói lời cảm ơn mà không rõ với ai. Bạn thấy mình cũng có chút ấm lòng."
+          effects: { merit: 2 }
+    - id: say_blessing
+      label: "Chắp tay chúc con cháu của người ấy bình an"
+      outcomes:
+        - weight: 1
+          text: "Khói hương xoay một vòng quanh bạn rồi bay đi. Có lẽ lời chúc đã tới nơi."
+          effects: { merit: 1, memory: 1 }
+
+- id: al_underworld_w4_terrace_dust_cloth
+  status: draft
+  scene: [day]
+  title: "Tấm khăn lau lan can"
+  text: "Một vong hồn già mỗi ngày lau lan can đài bằng tấm khăn cũ, bảo rằng ngày xưa bà từng lau bàn thờ cho cả nhà. Hôm nay bà đau tay, đưa khăn cho bạn."
+  realms: [homeward_terrace]
+  weight: 3
+  once: true
+  choices:
+    - id: wipe
+      label: "Cầm khăn lau thay bà"
+      outcomes:
+        - weight: 1
+          text: "Bạn lau từng đoạn lan can, thấy lòng yên dần. Bà ngồi nhìn, nụ cười hiền như người nhà."
+          effects: { merit: 1, essence: 1 }
+    - id: decline_cloth
+      label: "Bảo bà nghỉ tay, ngồi nói chuyện cùng bạn"
+      outcomes:
+        - weight: 1
+          text: "Hai người ngồi nói về những buổi chiều xưa. Bà kể nhiều, bạn nghe rất kỹ."
+          effects: { memory: 1, merit: 1 }
+
+# ---- Uổng Tử Thành
+- id: al_underworld_w4_city_drowned_boy
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Người chết đuối xin nước"
+  text: "Một người chết đuối trong thành cứ khát mãi, đi từng nhà xin nước nhưng không ai cho vì sợ bị ướt sũng theo. Anh ta tới bên bạn, tay cầm chiếc bát rỗng."
+  realms: [wrongly_dead]
+  weight: 3
+  once: true
+  choices:
+    - id: give_water
+      label: "Múc nước từ giếng của mình cho anh"
+      outcomes:
+        - weight: 1
+          text: "Anh uống từng ngụm, mắt đỏ hoe. Sau cùng anh nói bao năm nay mới có người không nhìn anh với vẻ sợ hãi."
+          effects: { merit: 2, essence: -1 }
+    - id: shut_door
+      label: "Đóng cửa lại, giả như không có nhà"
+      outcomes:
+        - weight: 1
+          text: "Tiếng gõ cửa nhỏ dần rồi tắt hẳn. Bạn tựa lưng vào cánh cửa, tim đập thình thịch."
+          effects: { karma: 1, essence: 1 }
+
+- id: al_underworld_w4_city_petition_scribe
+  status: draft
+  scene: [day]
+  title: "Ông đồ viết đơn kêu oan"
+  text: "Một ông đồ ngồi dưới gốc cây giữa thành, viết hộ đơn kêu oan cho những ai không biết chữ. Ông không lấy tiền, chỉ xin ai có chút gì thì chia cho ông ngụm trà."
+  realms: [wrongly_dead]
+  weight: 3
+  once: true
+  choices:
+    - id: ask_write
+      label: "Nhờ ông viết đơn cho mình"
+      outcomes:
+        - weight: 1
+          text: "Nét chữ ông đều và đẹp, từng câu nói đúng điều bạn muốn nói mà bạn chưa kịp nghĩ ra."
+          effects: { karma: -1, merit: 1 }
+    - id: bring_tea
+      label: "Mang ấm trà tới, ngồi phụ ông mài mực"
+      outcomes:
+        - weight: 1
+          text: "Ông đồ cười, kể cho bạn nghe chuyện của chính ông. Chiều qua rất nhanh."
+          effects: { merit: 2 }
+
+- id: al_underworld_w4_city_false_accuser
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Kẻ đã tố oan người khác"
+  text: "Giữa thành, bạn gặp một người run rẩy, tự nhận mình đã vu oan cho người khác ở dương gian rồi chết vì chính sự dối trá đó. Người ấy hỏi bạn có nên đi nói thật với phán quan không."
+  realms: [wrongly_dead]
+  weight: 3
+  once: true
+  choices:
+    - id: urge_truth
+      label: "Khuyên người ấy đi nói thật, bạn cùng đi"
+      outcomes:
+        - weight: 1
+          text: "Cả hai cùng bước đến cổng điện. Người ấy run bần bật nhưng không dừng lại."
+          effects: { merit: 2, essence: -1 }
+    - id: stay_silent
+      label: "Bảo người ấy nên quên chuyện đó đi"
+      outcomes:
+        - weight: 1
+          text: "Người ấy gật đầu nhưng ánh mắt thất thần. Bạn có cảm giác mình vừa nói điều không phải."
+          effects: { karma: 1 }
+
+- id: al_underworld_w4_city_stray_grave
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Nấm mộ không người thăm"
+  text: "Cuối thành có một dãy nấm mộ không bia, cỏ mọc lút đầu người. Những người chết oan nằm đó, chẳng ai biết tên, chẳng ai cúng giỗ."
+  realms: [wrongly_dead]
+  weight: 3
+  once: true
+  choices:
+    - id: clear_weeds
+      label: "Nhổ cỏ, cắm vài nén hương"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhổ cỏ đến chiều tà. Khi hương cháy, bạn thấy bóng mờ của những người nằm dưới gật đầu với mình."
+          effects: { merit: 2, essence: -1 }
+    - id: only_bow
+      label: "Chỉ chắp tay lạy một lạy rồi đi"
+      outcomes:
+        - weight: 1
+          text: "Một cơn gió nhẹ thổi qua đám cỏ. Bạn bước đi mà lòng chưa yên."
+          effects: { merit: 1 }
+
+- id: al_underworld_w4_city_mother_search
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Người mẹ đi tìm con"
+  text: "Một người mẹ lần từng ngõ trong thành, hỏi từng người liệu có thấy đứa con mình, đứa trẻ đã qua con sông mùa lũ rồi không về. Bà đã hỏi hàng trăm người."
+  realms: [wrongly_dead]
+  weight: 3
+  once: true
+  choices:
+    - id: search_with
+      label: "Đi cùng bà tìm quanh thành"
+      outcomes:
+        - weight: 1
+          text: "Hai người đi qua nhiều ngõ vắng. Dù không thấy đứa bé, bà vẫn cảm ơn vì bạn đã không để bà đi một mình."
+          effects: { merit: 2, essence: -1 }
+    - id: point_court
+      label: "Chỉ bà ra Thập Điện hỏi sổ"
+      outcomes:
+        - weight: 1
+          text: "Bà nắm tay bạn thật chặt rồi vội vã đi về phía điện. Bạn mong bà tìm được tin."
+          effects: { merit: 1 }
+
+- id: al_underworld_w4_city_bridge_dream
+  status: draft
+  scene: [night, fog]
+  title: "Giấc mơ về cầu Nại Hà"
+  text: "Đêm trong thành, bạn nằm mơ thấy mình đứng bên cầu Nại Hà, Mạnh Bà múc canh và hỏi nhỏ sao bạn đến sớm vậy, khi chưa ai gọi tên bạn."
+  realms: [wrongly_dead]
+  weight: 3
+  once: true
+  choices:
+    - id: ask_why
+      label: "Hỏi Mạnh Bà vì sao mình bị giữ lại"
+      outcomes:
+        - weight: 1
+          text: "Mạnh Bà không đáp, chỉ bảo ai cũng có một nút thắt chưa gỡ, gỡ xong thì tự khắc đi được. Bạn tỉnh dậy với câu nói ấy."
+          effects: { memory: 1, karma: -1 }
+    - id: refuse_soup
+      label: "Lắc đầu, bảo chưa muốn uống canh"
+      outcomes:
+        - weight: 1
+          text: "Mạnh Bà mỉm cười, đặt bát xuống. Bạn tỉnh dậy, lòng nhẹ nhõm lạ lùng."
+          effects: { essence: 1 }
+
+- id: al_underworld_w4_city_old_soldier
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Người lính cụt chân"
+  text: "Một người lính ngồi bên cổng thành, kể mình chết trong trận không phải của mình, giờ không dám đối mặt với phán quan vì sợ phải nhận cả những mạng người trên tay."
+  realms: [wrongly_dead]
+  weight: 3
+  once: true
+  choices:
+    - id: listen_soldier
+      label: "Ngồi nghe anh kể hết đầu đuôi"
+      outcomes:
+        - weight: 1
+          text: "Anh kể cả buổi, đôi lúc dừng lại thở. Khi xong, anh bảo giờ mới đủ can đảm tới điện."
+          effects: { merit: 2, essence: -1 }
+    - id: give_water_soldier
+      label: "Rót cho anh chén nước rồi để anh yên tĩnh"
+      outcomes:
+        - weight: 1
+          text: "Anh gật đầu cảm ơn. Bạn rời đi để anh ngồi với những điều anh chưa nói được."
+          effects: { merit: 1 }
+
+- id: al_underworld_w4_city_stolen_name
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Cái tên bị nhầm"
+  text: "Viên quan gác thành bảo có người cùng tên cùng họ với bạn, nên có thể bạn bị bắt nhầm. Muốn đính chính, bạn phải kể lại thật đúng ngày sinh và quê quán, mà trí nhớ bạn đã nhòe đi nhiều."
+  realms: [wrongly_dead]
+  weight: 3
+  once: true
+  choices:
+    - id: try_recall
+      label: "Cố nhớ lại từng chi tiết"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhớ ra vài điều, bỏ sót vài điều. Viên quan ghi chép, rồi bảo sẽ đối chiếu lại."
+          effects: { memory: 1, essence: -1 }
+    - id: accept_fate
+      label: "Bảo mình chịu theo sổ, không muốn rắc rối"
+      outcomes:
+        - weight: 1
+          text: "Viên quan nhìn bạn, nửa ngạc nhiên nửa thương hại, rồi đóng sổ lại."
+          effects: { essence: 1, karma: 1 }
+
+# ---- Cõi tổ tiên
+- id: al_underworld_w4_anc_new_altar
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Bàn thờ mới của hậu duệ"
+  text: "Một người cháu xa dựng bàn thờ mới, khấn mời tổ tiên về chứng giám. Cái tên bạn được xướng lên giữa những tên khác, nghe vừa lạ vừa quen."
+  realms: [ancestors]
+  weight: 3
+  once: true
+  choices:
+    - id: attend_altar
+      label: "Về dự, ngồi lặng bên bàn thờ"
+      outcomes:
+        - weight: 1
+          text: "Khói hương vây quanh bạn, ấm như bàn tay. Người cháu cúi lạy mà không hay có ai đang nhìn mình."
+          effects: { merit: 1, essence: 1 }
+    - id: bless_house
+      label: "Phù hộ cho căn nhà ấy êm ấm"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt lời chúc lên mái nhà mới. Một con chim sẻ đậu lại hiên, kêu khẽ vài tiếng."
+          effects: { merit: 2, essence: -1 }
+
+- id: al_underworld_w4_anc_quarrel_heirs
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Con cháu cãi nhau chuyện đất hương hỏa"
+  text: "Con cháu của dòng họ cãi nhau to tiếng trước bàn thờ vì mảnh đất hương hỏa. Tiếng cãi vọng cả vào cõi tổ tiên, làm các cụ ngồi không yên."
+  realms: [ancestors]
+  weight: 3
+  once: true
+  choices:
+    - id: dream_warn
+      label: "Báo mộng nhắc họ về tình ruột thịt"
+      outcomes:
+        - weight: 1
+          text: "Đêm đó, người con cả nằm mơ thấy cha ông ngồi lặng lẽ cạnh bàn thờ. Sáng ra, anh gọi các em về ăn cơm."
+          effects: { merit: 2, essence: -2 }
+    - id: let_them
+      label: "Để họ tự giải quyết với nhau"
+      outcomes:
+        - weight: 1
+          text: "Tiếng cãi to dần rồi lắng xuống. Có thể họ sẽ tự tìm ra cách, có thể không."
+          effects: { karma: 1 }
+
+- id: al_underworld_w4_anc_lunar_new_year
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Đêm giao thừa"
+  text: "Đêm giao thừa, con cháu đốt hương rước ông bà về ăn Tết. Mâm cỗ bày đủ, bánh chưng thơm mùi lá dong, ai cũng nói khẽ như sợ làm động khách quý."
+  realms: [ancestors]
+  weight: 3
+  once: true
+  choices:
+    - id: sit_feast
+      label: "Ngồi vào mâm, nhìn cả nhà quây quần"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi giữa dòng họ, không ai nhìn thấy nhưng ai cũng nói về bạn bằng giọng thật hiền."
+          effects: { essence: 2, memory: 1 }
+    - id: give_luck
+      label: "Dành sức để ban phúc cho đứa nhỏ nhất"
+      outcomes:
+        - weight: 1
+          text: "Đứa nhỏ nhận bao lì xì, cười toe toét không hiểu vì sao hôm nay mình thấy ấm lạ lùng."
+          effects: { merit: 2, essence: -1 }
+
+- id: al_underworld_w4_anc_forgotten_name
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Tên không còn ai nhắc"
+  text: "Trong cõi tổ tiên có những cụ cũ lắm, đã mấy đời không ai gọi tên. Họ ngồi nơi cuối sân, dáng mờ dần như nét mực nhạt."
+  realms: [ancestors]
+  weight: 3
+  once: true
+  choices:
+    - id: say_names
+      label: "Ngồi nhắc tên từng cụ cho các cụ nghe"
+      outcomes:
+        - weight: 1
+          text: "Bạn gọi từng tên một. Mỗi lần như vậy, bóng người rõ hơn một chút, mắt ánh lên."
+          effects: { merit: 2, essence: -1 }
+    - id: ask_story
+      label: "Hỏi các cụ về chuyện ngày xưa"
+      outcomes:
+        - weight: 1
+          text: "Các cụ kể chuyện bằng giọng đã lâu không dùng tới. Bạn nghe tới khuya, nhớ thêm được nhiều điều."
+          effects: { memory: 2 }
+
+- id: al_underworld_w4_anc_grave_sweeping
+  status: draft
+  sensitive: true
+  scene: [day, clear]
+  title: "Tảo mộ tiết Thanh minh"
+  text: "Con cháu kéo nhau lên đồi tảo mộ dịp Thanh minh. Họ phát cỏ, đắp đất, dâng cơm nắm muối vừng. Có đứa trẻ ngẩng lên hỏi cha liệu ông cố có thấy tụi con không."
+  realms: [ancestors]
+  weight: 3
+  once: true
+  choices:
+    - id: show_sign
+      label: "Cho đứa trẻ một dấu hiệu nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Một chiếc lá rơi đúng vào lòng bàn tay đứa trẻ. Nó reo lên, còn người cha nhìn lá rất lâu."
+          effects: { merit: 2, essence: -1 }
+    - id: just_watch
+      label: "Chỉ đứng nhìn họ làm việc"
+      outcomes:
+        - weight: 1
+          text: "Họ dọn xong khi nắng ngả bóng. Bạn nhìn nấm mộ sạch sẽ, thấy yên lòng."
+          effects: { essence: 1 }
+
+- id: al_underworld_w4_anc_wandering_kin
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Người họ hàng không có bàn thờ"
+  text: "Một người họ hàng xa đứng ngoài cổng cõi tổ tiên, nói rằng nhà mình tuyệt tự, chẳng ai thắp hương. Ông xin được ngồi nhờ ở cuối sân, ăn ké chút hương khói của nhà bạn."
+  realms: [ancestors]
+  weight: 3
+  once: true
+  choices:
+    - id: invite_in
+      label: "Mời ông vào ngồi cùng"
+      outcomes:
+        - weight: 1
+          text: "Ông ngồi ở chỗ bạn nhường, ăn từng chút một như sợ làm mất cả mâm. Bạn thấy nhà đỡ trống hơn."
+          effects: { merit: 2, essence: -1 }
+    - id: say_no_room
+      label: "Bảo chỗ này chật, nên ông tìm nơi khác"
+      outcomes:
+        - weight: 1
+          text: "Ông cúi đầu rồi quay đi. Bạn nhìn theo bóng ông mãi cho tới khi khuất."
+          effects: { karma: 1 }
+
+- id: al_underworld_w4_anc_wedding_news
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Tin cưới hỏi"
+  text: "Một người cháu trong dòng họ đến bàn thờ xin phép ông bà cho cưới vợ. Anh ta thắp hương, khấn rất lâu, giọng nghẹn đi vì xúc động."
+  realms: [ancestors]
+  weight: 3
+  once: true
+  choices:
+    - id: bless_couple
+      label: "Chúc phúc cho đôi lứa"
+      outcomes:
+        - weight: 1
+          text: "Nén hương cháy đều, không gãy cũng không tắt. Người cháu mỉm cười như vừa nhận được lời đồng ý."
+          effects: { merit: 2 }
+    - id: remember_own
+      label: "Nhớ lại ngày cưới của chính mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhớ tiếng pháo, nhớ tà áo dài ướt mưa. Hình ảnh ấy hiện lên rõ lạ thường."
+          effects: { memory: 2, essence: -1 }
+
+- id: al_underworld_w4_anc_ancestor_council
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Cuộc họp của các cụ"
+  text: "Các cụ trong dòng họ ngồi bàn xem nên dành chút phúc đức còn lại để giúp ai trong đám con cháu đang gặp hoạn nạn. Họ nhìn sang bạn, muốn nghe ý kiến."
+  realms: [ancestors]
+  weight: 3
+  once: true
+  choices:
+    - id: pick_sick
+      label: "Đề nghị giúp người đang đau yếu"
+      outcomes:
+        - weight: 1
+          text: "Các cụ gật đầu đồng ý. Một luồng ấm lan xuống dương gian, đến bên giường bệnh."
+          effects: { merit: 2, essence: -1 }
+    - id: pick_young
+      label: "Đề nghị giúp đứa còn nhỏ tuổi đang đi học xa"
+      outcomes:
+        - weight: 1
+          text: "Các cụ bàn thêm một lúc rồi đồng ý. Cậu học trò ở xa nhận được lá thư của mẹ đúng lúc cậu muốn bỏ cuộc."
+          effects: { merit: 1, memory: 1 }
+
+# ---- Thiên Đình
+- id: al_underworld_w4_heaven_lantern_keeper
+  status: draft
+  scene: [night, clear]
+  title: "Người giữ đèn Thiên Đình"
+  text: "Một tiên đồng thắp những chiếc đèn lồng dọc lối lên Thiên Đình, kể rằng mỗi ngọn là một lời cầu nguyện chưa được đáp. Cậu hỏi bạn có muốn thắp giúp một ngọn."
+  realms: [heaven]
+  weight: 3
+  once: true
+  choices:
+    - id: light_one
+      label: "Thắp một ngọn đèn cho người đã cầu nguyện"
+      outcomes:
+        - weight: 1
+          text: "Ngọn đèn cháy sáng, ấm áp. Tiên đồng gật đầu, bảo đây là lời cầu nguyện từ một bà lão nơi dương gian."
+          effects: { merit: 2 }
+    - id: ask_whose
+      label: "Hỏi xem ngọn đèn ấy là của ai"
+      outcomes:
+        - weight: 1
+          text: "Cậu bé mỉm cười, bảo có những điều không nên biết quá rõ. Bạn thấy mình hiểu ra điều gì đó."
+          effects: { memory: 1, essence: 1 }
+
+- id: al_underworld_w4_heaven_envy
+  status: draft
+  scene: [day, clear]
+  title: "Lòng ghen với người lên trước"
+  text: "Một người bạn cũ của bạn lên Thiên Đình trước, được ban chức nhỏ và ngồi ở chỗ cao hơn. Thấy anh ta, trong lòng bạn có chút gì chua chát không thể gọi tên."
+  realms: [heaven]
+  weight: 3
+  once: true
+  choices:
+    - id: congratulate
+      label: "Chúc mừng người bạn một cách thật lòng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói lời chúc, và nhận ra lòng mình nhẹ đi khi nói xong."
+          effects: { merit: 1, karma: -1 }
+    - id: sulk
+      label: "Lảng đi, không muốn gặp"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi một mình dưới gốc đào, nhìn mây trôi, nghĩ mãi một chuyện cũ."
+          effects: { karma: 1, essence: 1 }
+
+- id: al_underworld_w4_heaven_fairy_weaver
+  status: draft
+  scene: [day]
+  title: "Tiên nữ dệt mây"
+  text: "Các tiên nữ ngồi bên khung cửi, dệt nên những tấm mây cho mùa mưa dương gian. Một cô nhờ bạn giữ giúp đầu sợi trong khi cô chỉnh khung."
+  realms: [heaven]
+  weight: 3
+  once: true
+  choices:
+    - id: hold_thread
+      label: "Cầm sợi giúp cô"
+      outcomes:
+        - weight: 1
+          text: "Sợi mây mịn như hơi nước, mát lạnh trong tay. Khi xong, cô tặng bạn một mảnh nhỏ làm kỷ niệm."
+          effects: { merit: 1, essence: 1 }
+    - id: ask_weaving
+      label: "Xin cô chỉ cho cách dệt"
+      outcomes:
+        - weight: 1
+          text: "Cô cười, cầm tay bạn dạy từng nút một. Bạn dệt vụng nhưng thấy rất vui."
+          effects: { memory: 1, essence: 1 }
+
+- id: al_underworld_w4_heaven_old_enemy
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Kẻ thù cũ cũng ở đây"
+  text: "Trên Thiên Đình bạn gặp người từng làm khổ mình ở dương gian. Người ấy đã được tha tội, đang chép kinh, thấy bạn thì cúi gằm mặt."
+  realms: [heaven]
+  weight: 3
+  once: true
+  choices:
+    - id: greet
+      label: "Bước đến chào, bảo chuyện đã qua"
+      outcomes:
+        - weight: 1
+          text: "Người ấy ngẩng lên, mắt rưng rưng. Bạn thấy trong lòng một mối buộc cũ đã tuột ra."
+          effects: { merit: 2, karma: -2 }
+    - id: avoid
+      label: "Đi vòng sang lối khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi nhanh. Nhưng cả buổi hôm ấy bạn không thể thôi nghĩ về ánh mắt cúi gằm kia."
+          effects: { karma: 1 }
+
+- id: al_underworld_w4_heaven_gate_ledger
+  status: draft
+  scene: [night, clear]
+  title: "Sổ khách ở Nam Thiên Môn"
+  text: "Tướng gác Nam Thiên Môn đưa bạn cuốn sổ ghi tên những vị khách đã ghé thăm, mời bạn viết một lời để lại cho những người đến sau."
+  realms: [heaven]
+  weight: 3
+  once: true
+  choices:
+    - id: write_kind
+      label: "Viết một lời khuyên giữ lòng nhân hậu"
+      outcomes:
+        - weight: 1
+          text: "Bạn nắn nót từng chữ. Tướng gác đọc lên khe khẽ, rồi gật đầu hài lòng."
+          effects: { merit: 2 }
+    - id: write_name
+      label: "Chỉ viết tên mình rồi đặt bút xuống"
+      outcomes:
+        - weight: 1
+          text: "Tên bạn nằm giữa nhiều cái tên khác. Bạn nhìn nó thật lâu rồi thấy yên bụng."
+          effects: { essence: 1, memory: 1 }
+
+# ---- Cõi súc sinh
+- id: al_underworld_w4_animal_hen_brood
+  status: draft
+  scene: [day]
+  title: "Con gà mẹ ấp trứng"
+  text: "Bạn là con gà mái, ấp một ổ trứng trong ổ rơm. Trời đang rét, mà một cơn mưa mới ập tới làm ổ rơm ướt đẫm."
+  realms: [animal]
+  weight: 3
+  once: true
+  choices:
+    - id: shelter_eggs
+      label: "Xòe cánh che kín ổ trứng"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi yên dưới mưa cho tới sáng. Khi nắng lên, những quả trứng vẫn ấm và có tiếng gõ nhỏ từ bên trong."
+          effects: { merit: 2, essence: -1 }
+    - id: flee_rain
+      label: "Chạy vào nấp trong chuồng"
+      outcomes:
+        - weight: 1
+          text: "Bạn thoát được cơn mưa nhưng nhìn ổ trứng ướt từ xa, bụng cứ cồn cào khó chịu."
+          effects: { karma: 1, essence: 1 }
+
+- id: al_underworld_w4_animal_temple_cat
+  status: draft
+  scene: [day, altar]
+  title: "Con mèo ở sân chùa"
+  text: "Bạn là con mèo sống ở sân chùa, ngày nào cũng nghe tiếng kinh. Hôm nay có một con chuột nhỏ chạy ngang trước mặt bạn, run rẩy giữa sân."
+  realms: [animal]
+  weight: 3
+  once: true
+  choices:
+    - id: spare_mouse
+      label: "Để con chuột đi, chỉ nhìn theo"
+      outcomes:
+        - weight: 1
+          text: "Con chuột chui vào kẽ gạch mất hút. Tiếng chuông vang lên, bạn thấy lòng thanh thản lạ."
+          effects: { merit: 2, karma: -1 }
+    - id: chase_mouse
+      label: "Vồ lấy con chuột"
+      outcomes:
+        - weight: 1
+          text: "Bạn bắt được nó dễ dàng. Nhưng sau đó, tiếng kinh nghe nặng nề hẳn."
+          effects: { essence: 1, karma: 2 }
+
+- id: al_underworld_w4_animal_river_fish
+  status: draft
+  scene: [day, clear]
+  title: "Con cá ngược sông"
+  text: "Bạn là con cá chép nhỏ, nghe người ta kể ở thượng nguồn có thác, vượt qua thác thì hóa rồng. Dòng nước chảy xiết, đàn cá đã bỏ cuộc gần hết."
+  realms: [animal]
+  weight: 3
+  once: true
+  choices:
+    - id: swim_up
+      label: "Gắng sức bơi ngược dòng"
+      outcomes:
+        - weight: 1
+          text: "Bạn quẫy đến kiệt sức. Chưa tới thác, nhưng bạn đã đi xa hơn mọi lần trước, và thấy tự hào."
+          effects: { merit: 1, essence: -2 }
+    - id: rest_pool
+      label: "Nghỉ lại ở vũng nước êm dưới bờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nằm dưới bóng lá sen, nghe tiếng ếch kêu rả rích. Hóa rồng hay không, hôm nay chưa quan trọng."
+          effects: { essence: 2 }
+
+- id: al_underworld_w4_animal_old_horse
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Con ngựa già bị bỏ lại"
+  text: "Bạn là con ngựa đã kéo xe nhiều năm, giờ chân yếu, chủ bảo sẽ đem bán cho người lò mổ. Sáng nay, đứa con nhỏ của nhà chủ lén mở chuồng cho bạn."
+  realms: [animal]
+  weight: 3
+  once: true
+  choices:
+    - id: run_away
+      label: "Chạy ra đồng, sống nốt những ngày còn lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn phi trên bờ ruộng lần cuối, gió thổi lồng lộng. Phía xa, đứa trẻ vẫy tay mãi."
+          effects: { essence: 1, merit: 1 }
+    - id: stay_with_child
+      label: "Ở lại bên đứa trẻ, chịu số phận của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn cúi đầu cho đứa trẻ ôm cổ. Người lớn bước ra, đứng sững một lúc rồi buông dây."
+          effects: { merit: 2, karma: -1 }
+
+- id: al_underworld_w4_animal_freed_bird
+  status: draft
+  scene: [day]
+  title: "Chim phóng sinh"
+  text: "Bạn là con chim sẻ bị nhốt trong lồng ở sân chùa, chờ ai đó mua để thả ngày rằm. Một đứa bé trả tiền, mở lồng, nhưng cánh bạn bị thương nên chưa bay được."
+  realms: [animal]
+  weight: 3
+  once: true
+  choices:
+    - id: try_fly
+      label: "Thử bay dù cánh còn đau"
+      outcomes:
+        - weight: 1
+          text: "Bạn đập cánh, rơi xuống rồi lại bay lên. Cuối cùng cũng đậu được trên cành mai ở cổng chùa."
+          effects: { essence: -1, merit: 1 }
+    - id: sit_palm
+      label: "Nằm yên trong lòng bàn tay đứa bé"
+      outcomes:
+        - weight: 1
+          text: "Đứa bé đem bạn về cho bà nội băng cánh. Vài ngày sau, bạn mới thật sự được thả bay."
+          effects: { essence: 2, merit: 1 }
+
+# ---- Cõi A-tu-la
+- id: al_underworld_w4_asura_surrender
+  status: draft
+  sensitive: true
+  scene: [day, fire]
+  title: "Kẻ xin hàng"
+  text: "Giữa chiến địa A-tu-la, một chiến binh bị thương quỳ xuống, bỏ giáo, xin bạn tha mạng. Quanh bạn, đồng đội đang reo hò đòi kết thúc nhanh gọn."
+  realms: [asura]
+  weight: 3
+  once: true
+  choices:
+    - id: spare
+      label: "Tha cho người ấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn hạ vũ khí xuống. Có tiếng chửi sau lưng, nhưng người quỳ kia nhìn bạn bằng ánh mắt nhẹ nhõm đến lạ."
+          effects: { merit: 2, karma: -1, essence: -1 }
+    - id: strike
+      label: "Hạ thủ để tránh bị đồng đội chê"
+      outcomes:
+        - weight: 1
+          text: "Tiếng hò reo nổi lên. Bạn đứng giữa đám đông mà thấy lạnh người."
+          effects: { karma: 2, essence: 1 }
+
+- id: al_underworld_w4_asura_old_commander
+  status: draft
+  scene: [night, fire]
+  title: "Vị tướng già kể chuyện"
+  text: "Đêm trước trận lớn, một vị tướng già ngồi bên đống lửa trại, kể chuyện về những trận đánh ông đã thắng và những người bạn không còn ở lại. Ông hỏi bạn có đang sợ không."
+  realms: [asura]
+  weight: 3
+  once: true
+  choices:
+    - id: admit_fear
+      label: "Thú nhận mình đang sợ"
+      outcomes:
+        - weight: 1
+          text: "Ông gật đầu bảo ai cũng sợ, chỉ có người dối mới nói không. Bạn thấy lòng nhẹ hẳn đi."
+          effects: { essence: 1, karma: -1 }
+    - id: boast
+      label: "Làm ra vẻ chẳng sợ gì"
+      outcomes:
+        - weight: 1
+          text: "Ông mỉm cười buồn, không nói thêm gì. Cả đêm bạn không ngủ được."
+          effects: { karma: 1, essence: 1 }
+
+- id: al_underworld_w4_asura_peace_envoy
+  status: draft
+  scene: [day]
+  title: "Sứ giả cầu hòa"
+  text: "Một sứ giả từ phía đối địch mang cờ trắng đến, đề nghị đình chiến để hai bên chôn cất người chết. Đội của bạn chia hai ý, bạn nắm lá phiếu quyết định."
+  realms: [asura]
+  weight: 3
+  once: true
+  choices:
+    - id: accept_truce
+      label: "Bỏ phiếu cho đình chiến"
+      outcomes:
+        - weight: 1
+          text: "Hai phía cùng đào huyệt trong im lặng. Có người nhận ra nhau từ những kiếp trước và ôm nhau khóc."
+          effects: { merit: 2, karma: -1 }
+    - id: reject_truce
+      label: "Bỏ phiếu tiếp tục đánh"
+      outcomes:
+        - weight: 1
+          text: "Cờ trắng bị xé. Trận đánh tiếp tục, và bạn mang theo cảm giác nặng nề không rõ vì sao."
+          effects: { karma: 2, essence: -1 }
+
+- id: al_underworld_w4_asura_borrowed_pride
+  status: draft
+  scene: [day, fire]
+  title: "Cái giáp mượn lòng kiêu hãnh"
+  text: "Một viên tướng trẻ tặng bạn bộ giáp sáng loáng, bảo mặc vào thì không ai dám xem thường. Bạn thấy trong gương, mình đúng là một chiến binh oai vệ."
+  realms: [asura]
+  weight: 3
+  once: true
+  choices:
+    - id: wear_armor
+      label: "Mặc bộ giáp ra trận"
+      outcomes:
+        - weight: 1
+          text: "Giáp nặng nhưng bạn bước thẳng lưng. Kẻ thù e dè, đồng đội tin tưởng, còn bạn cứ tự hỏi mình đang tin vào cái gì."
+          effects: { essence: 1, karma: 1 }
+    - id: decline_armor
+      label: "Từ chối, vẫn mặc áo cũ của mình"
+      outcomes:
+        - weight: 1
+          text: "Viên tướng nhún vai. Bạn thấy nhẹ nhõm, dù ai cũng nhìn bạn bằng cái nhìn khác."
+          effects: { karma: -1, essence: -1 }
+
+- id: al_underworld_w4_asura_rest_camp
+  status: draft
+  scene: [day]
+  title: "Trại thương binh"
+  text: "Sau trận đánh, trại thương binh đông nghẹt. Một người lính trẻ mất cánh tay, ngồi một góc, mắt nhìn trống rỗng, chẳng ai có thời gian ngồi bên."
+  realms: [asura]
+  weight: 3
+  once: true
+  choices:
+    - id: sit_beside
+      label: "Ngồi xuống bên cạnh, chẳng nói gì"
+      outcomes:
+        - weight: 1
+          text: "Một lúc sau, người lính khẽ hỏi bạn có biết cách vá áo không. Hai người cùng vá cái áo rách của anh."
+          effects: { merit: 2, essence: -1 }
+    - id: bring_bowl
+      label: "Mang cho anh một bát cháo nóng"
+      outcomes:
+        - weight: 1
+          text: "Anh húp từng thìa chậm rãi. Hơi nóng làm mắt anh đỏ lên."
+          effects: { merit: 1 }
+
+# ---- Cõi ngạ quỷ
+- id: al_underworld_w4_ghost_neck_thin
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Cổ nhỏ như sợi chỉ"
+  text: "Bụng bạn phình ra mà cổ họng chỉ nhỏ như sợi chỉ, nuốt gì cũng đau. Trước mặt có mâm cúng thơm phức, đầy cơm, thịt và hoa quả."
+  realms: [hungry_ghosts]
+  weight: 3
+  once: true
+  choices:
+    - id: eat_slowly
+      label: "Ăn từng chút một, kiên nhẫn"
+      outcomes:
+        - weight: 1
+          text: "Bạn nuốt từng hạt cơm, cổ họng nóng rát. Dần dần, bụng đỡ cồn cào, lòng cũng bớt tham."
+          effects: { essence: 1, karma: -1 }
+    - id: gorge
+      label: "Vội ăn ngấu nghiến"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghẹn ngay. Thức ăn trào ngược, bốc mùi cháy khét. Cái đói còn dữ hơn trước."
+          effects: { essence: -1, karma: 1 }
+
+- id: al_underworld_w4_ghost_lot_offering
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Cháo loãng bên lề đường"
+  text: "Tháng bảy, người dân bày cháo loãng và gạo muối ở lề đường để cúng cô hồn. Đám ngạ quỷ đổ xô tới, xô đẩy nhau đến mức vài người ngã xuống."
+  realms: [hungry_ghosts]
+  weight: 3
+  once: true
+  choices:
+    - id: help_fallen
+      label: "Đỡ người ngã dậy trước khi lấy phần"
+      outcomes:
+        - weight: 1
+          text: "Khi bạn đến nơi thì bát cháo đã vơi quá nửa. Nhưng người được đỡ chia lại cho bạn một nửa phần của mình."
+          effects: { merit: 2, essence: -1 }
+    - id: grab_first
+      label: "Chen tới trước giành lấy một bát"
+      outcomes:
+        - weight: 1
+          text: "Bạn ăn ngấu nghiến. Vị cháo đỡ đói, nhưng bạn không dám nhìn ai."
+          effects: { essence: 2, karma: 1 }
+
+- id: al_underworld_w4_ghost_monk_chant
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Thầy tụng kinh Mông Sơn"
+  text: "Một thầy tu dựng đàn trước sân chùa, rải gạo muối, tụng kinh cho cô hồn. Giọng thầy đều và trầm, chạm vào tận chỗ bụng đói của bạn."
+  realms: [hungry_ghosts]
+  weight: 3
+  once: true
+  choices:
+    - id: listen_chant
+      label: "Ngồi nghe, mặc cho bụng cồn cào"
+      outcomes:
+        - weight: 1
+          text: "Cơn đói vẫn còn, nhưng bạn thấy nó không còn nắm chặt lấy mình như trước."
+          effects: { merit: 2, essence: -1 }
+    - id: rush_rice
+      label: "Chạy tới vốc gạo muối rải trên đất"
+      outcomes:
+        - weight: 1
+          text: "Bạn vốc được một nắm, ăn ngay. Cơn đói dịu đi chốc lát, nhưng tiếng kinh lướt qua bạn như không nghe thấy."
+          effects: { essence: 1, karma: 1 }
+
+- id: al_underworld_w4_ghost_miser_kin
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Người tham lam năm xưa"
+  text: "Giữa đám ngạ quỷ, bạn gặp một người từng là chủ hiệu giàu có, sống keo kiệt đến cuối đời. Ông giơ bàn tay gầy guộc, xin một miếng bánh bạn đang cầm."
+  realms: [hungry_ghosts]
+  weight: 3
+  once: true
+  choices:
+    - id: share_cake
+      label: "Bẻ đôi miếng bánh chia cho ông"
+      outcomes:
+        - weight: 1
+          text: "Ông nhận bánh bằng cả hai tay, lắp bắp một lời cảm ơn mà cả đời ông chưa từng nói với ai."
+          effects: { merit: 2, essence: -1 }
+    - id: keep_cake
+      label: "Giữ lại miếng bánh cho riêng mình"
+      outcomes:
+        - weight: 1
+          text: "Ông cúi đầu rút tay về, không nói gì. Miếng bánh trong tay bạn bỗng nhạt như sáp."
+          effects: { karma: 1, essence: 1 }
+
+- id: al_underworld_w4_ghost_child_offering
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Bát cơm của đứa trẻ"
+  text: "Một đứa trẻ nhà nghèo đem bát cơm nguội của mình ra đặt trước cổng chùa, thầm thì cầu cho những người đói không có gì ăn. Bạn đứng ngay bên cạnh, bụng đói cồn cào."
+  realms: [hungry_ghosts]
+  weight: 3
+  once: true
+  choices:
+    - id: take_gently
+      label: "Nhận lấy với lòng biết ơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn ăn chầm chậm. Bát cơm nguội mà lại ngon hơn mọi bữa tiệc nào, và bạn hứa với lòng sẽ không quên đứa trẻ."
+          effects: { essence: 2, merit: 1 }
+    - id: bless_child
+      label: "Không ăn, chỉ ban phúc cho đứa trẻ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhịn đói, gửi lời chúc tới em bé. Bụng còn kêu nhưng lòng bạn lại no."
+          effects: { merit: 2, essence: -1 }
+
+- id: al_underworld_w4_ghost_water_vision
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Dòng nước hóa lửa"
+  text: "Bạn thấy một con suối trong vắt chảy dưới chân. Nhưng hễ cúi xuống uống, nước hóa thành lửa cháy cổ họng. Một ngạ quỷ già bảo bạn chỉ có cách nhờ người dương gian rót nước cúng."
+  realms: [hungry_ghosts]
+  weight: 3
+  once: true
+  choices:
+    - id: wait_cup
+      label: "Kiên nhẫn chờ ly nước cúng của con cháu"
+      outcomes:
+        - weight: 1
+          text: "Rồi một ly nước đầy được đặt lên bàn thờ ở dương gian. Bạn uống, mát lạnh tận chân tóc."
+          effects: { essence: 2, karma: -1 }
+    - id: drink_fire
+      label: "Liều uống nước suối bất chấp"
+      outcomes:
+        - weight: 1
+          text: "Cổ họng cháy xém. Bạn nằm quằn quại cả buổi, học được rằng có những cơn khát không thể tự dập."
+          effects: { essence: -2, karma: 1 }
+
+- id: al_underworld_w4_ghost_ancestor_plea
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Lời xin người nhà"
+  text: "Bạn thấy bóng một người nhà trong làn khói hương ở dương gian. Họ không biết bạn đang đói khát ở cõi này, chỉ cúng chung chung cho tổ tiên. Bạn có thể gieo vào đầu họ một ý nghĩ."
+  realms: [hungry_ghosts]
+  weight: 3
+  once: true
+  choices:
+    - id: whisper_name
+      label: "Thì thầm xin họ gọi tên bạn khi cúng"
+      outcomes:
+        - weight: 1
+          text: "Tối hôm đó, người nhà đọc rõ tên bạn khi khấn. Khói hương lên thẳng, rồi chạm vào bạn như bàn tay."
+          effects: { essence: 2, memory: 1 }
+    - id: stay_silent
+      label: "Giữ im lặng, không muốn làm phiền họ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn họ lạy rồi đi. Bụng vẫn đói, nhưng bạn không thấy hối hận."
+          effects: { merit: 1, essence: -1 }
+
+# ---- Tịnh Độ
+- id: al_underworld_w4_pure_lotus_pond
+  status: draft
+  scene: [day, clear]
+  title: "Ao sen chưa nở"
+  text: "Trong ao sen Tịnh Độ, mỗi nụ là một linh hồn đang chờ nở. Có một nụ nhỏ nằm tách riêng, nước quanh nó đục hơn các nụ khác."
+  realms: [pure_land]
+  weight: 3
+  once: true
+  choices:
+    - id: clear_water
+      label: "Khẽ khàng gạt lá, làm trong nước quanh nụ sen"
+      outcomes:
+        - weight: 1
+          text: "Nước dần trong. Nụ sen động đậy, và bạn có cảm giác nó đang cảm ơn."
+          effects: { merit: 2 }
+    - id: sit_bank
+      label: "Ngồi bên bờ, niệm Phật cho nụ sen"
+      outcomes:
+        - weight: 1
+          text: "Tiếng niệm của bạn lan trên mặt nước, êm như hơi thở. Nụ sen khẽ hé một cánh."
+          effects: { merit: 1, essence: 1 }
+
+- id: al_underworld_w4_pure_old_grudge
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Hạt bụi trong lòng"
+  text: "Ở Tịnh Độ mọi thứ đều thanh tịnh, nhưng bạn vẫn thấy trong lòng có một hạt bụi: một chuyện cũ chưa kịp xin lỗi người đã mất. Hạt bụi nhỏ mà cứ lấp lánh dưới ánh sáng."
+  realms: [pure_land]
+  weight: 3
+  once: true
+  choices:
+    - id: confess_buddha
+      label: "Sám hối trước tượng Phật"
+      outcomes:
+        - weight: 1
+          text: "Bạn thổ lộ hết, từng điều một. Hạt bụi tan đi, nhưng bạn ngồi lại rất lâu, thấy lòng nhẹ như không có gì."
+          effects: { karma: -2, merit: 1 }
+    - id: carry_on
+      label: "Mang nó theo, coi như nhắc nhở"
+      outcomes:
+        - weight: 1
+          text: "Bạn để hạt bụi ở lại. Mỗi khi nhìn nó, bạn lại nhớ mình cần dịu dàng hơn."
+          effects: { memory: 1 }
+
+- id: al_underworld_w4_pure_traveller_asks
+  status: draft
+  scene: [day, clear]
+  title: "Vị khách hỏi đường tu"
+  text: "Một linh hồn mới tới Tịnh Độ, còn ngơ ngác với bao nhiêu hoa sen và tiếng nhạc trời. Người ấy hỏi bạn: ở đây rồi thì còn phải tu gì nữa không?"
+  realms: [pure_land]
+  weight: 3
+  once: true
+  choices:
+    - id: say_still
+      label: "Bảo rằng tu là giữ lòng, ở đâu cũng vậy"
+      outcomes:
+        - weight: 1
+          text: "Người ấy gật đầu chậm rãi, như vừa nghe điều mình chưa dám hỏi. Cả hai cùng ngồi niệm một lúc."
+          effects: { merit: 2 }
+    - id: say_rest
+      label: "Bảo người ấy cứ nghỉ ngơi, mọi chuyện sẽ tự rõ"
+      outcomes:
+        - weight: 1
+          text: "Người ấy nằm xuống bãi cỏ mềm, thở dài một hơi thật sâu. Bạn ngồi bên canh cho người ngủ."
+          effects: { essence: 2 }
+
+# ---- Địa ngục: các tầng cụ thể
+- id: al_underworld_w4_hell7_mountain_guide
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Người dẫn đường lên Đao Sơn"
+  text: "Ở Đao Sơn, núi đầy gươm dao sắc lạnh, tội nhân phải leo qua. Một người leo trước bạn, chân đầy máu, ngoái lại bảo rằng ông đã đi qua đoạn này nhiều lần và biết chỗ nào đỡ sắc hơn."
+  realms: [hell_7]
+  weight: 3
+  once: true
+  choices:
+    - id: follow_guide
+      label: "Đặt chân theo dấu ông chỉ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi theo từng bước. Vết thương vẫn có, nhưng ít hơn bạn tưởng. Cuối đoạn, ông chỉ gật đầu rồi tiếp tục đi."
+          effects: { essence: -1, karma: -1 }
+    - id: choose_own
+      label: "Tự chọn đường theo cách riêng"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi sai chỗ, mất nhiều sức hơn. Nhưng khi tới nơi, bạn hiểu mình đã có thêm chút can đảm."
+          effects: { essence: -2, merit: 1 }
+
+- id: al_underworld_w4_hell8_cold_blanket
+  status: draft
+  sensitive: true
+  scene: [night, snow]
+  title: "Tấm chăn rách giữa Băng Sơn"
+  text: "Ở Băng Sơn, gió buốt xuyên qua da thịt. Một tội nhân già run lên từng hồi, trên vai chỉ có tấm chăn rách. Bạn có một mảnh vải nhỏ giữ được từ trước."
+  realms: [hell_8]
+  weight: 3
+  once: true
+  choices:
+    - id: share_cloth
+      label: "Chia mảnh vải cho ông"
+      outcomes:
+        - weight: 1
+          text: "Ông quấn vải lên vai, nước mắt đóng thành băng nơi khóe mắt. Bạn lạnh hơn, nhưng lòng ấm hơn."
+          effects: { merit: 2, essence: -2 }
+    - id: keep_cloth
+      label: "Giữ mảnh vải để tự chống lạnh"
+      outcomes:
+        - weight: 1
+          text: "Bạn quấn kín người. Tiếng run của ông già vọng lại, và bạn bịt tai nhưng vẫn nghe thấy."
+          effects: { essence: 1, karma: 1 }
+
+- id: al_underworld_w4_hell9_oil_pot_guard
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Quỷ sai mỏi tay"
+  text: "Ở Du Oa, một quỷ sai đứng bên vạc dầu sôi, vẻ mặt mệt mỏi. Anh ta thì thào rằng nếu bạn hứa không kể ai, anh sẽ bớt lửa một chút cho bạn."
+  realms: [hell_9]
+  weight: 3
+  once: true
+  choices:
+    - id: accept_mercy
+      label: "Nhận lòng thương của quỷ sai"
+      outcomes:
+        - weight: 1
+          text: "Lửa dịu đi một nấc. Bạn nhẹ người, nhưng biết món nợ này chưa chắc trả được."
+          effects: { essence: 2, karma: 1 }
+    - id: decline_mercy
+      label: "Từ chối, không muốn anh bị phạt vì mình"
+      outcomes:
+        - weight: 1
+          text: "Quỷ sai nhìn bạn ngạc nhiên, rồi bật cười khẽ. Lửa vẫn cháy như cũ, nhưng giữa hai người có thêm chút gì hiểu nhau."
+          effects: { merit: 2, essence: -1 }
+
+- id: al_underworld_w4_hell16_mill_turner
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Cối đá chờ người đẩy"
+  text: "Ở Thạch Ma, cối đá khổng lồ phải có người đẩy mới quay. Một người đẩy lâu năm đã kiệt sức, xin bạn đẩy thế một lúc để ông ngồi thở."
+  realms: [hell_16]
+  weight: 3
+  once: true
+  choices:
+    - id: take_turn
+      label: "Đẩy thế một lúc cho ông nghỉ"
+      outcomes:
+        - weight: 1
+          text: "Cối nặng như núi, tay bạn run bần bật. Nhưng ông ngồi thở được, rồi đứng dậy và hai người cùng đẩy."
+          effects: { merit: 2, essence: -2 }
+    - id: say_no_mill
+      label: "Bảo mình cũng chẳng còn sức"
+      outcomes:
+        - weight: 1
+          text: "Ông gật đầu thông cảm, lại gồng mình đẩy. Tiếng cối nghiến ken két theo bạn đến tận giấc ngủ."
+          effects: { karma: 1, essence: 1 }
+
+- id: al_underworld_w4_hell17_saw_whisper
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Lời thì thầm bên Đao Cứ"
+  text: "Ở Đao Cứ, một giọng nói thì thầm bên tai bạn rằng chỉ cần đổ lỗi cho kẻ khác, bạn sẽ được giảm án. Nó nói rất nhẹ nhàng, nghe như một lời khuyên tốt."
+  realms: [hell_17]
+  weight: 3
+  once: true
+  choices:
+    - id: refuse_blame
+      label: "Bịt tai, không nghe theo"
+      outcomes:
+        - weight: 1
+          text: "Giọng nói biến mất. Bạn chịu hình phạt mà lòng thấy sạch sẽ hơn lúc trước."
+          effects: { merit: 2, essence: -2 }
+    - id: name_other
+      label: "Nói ra tên một người đã cùng làm sai"
+      outcomes:
+        - weight: 1
+          text: "Án nhẹ đi thật. Nhưng khi nhìn thấy bóng người ấy ở xa, bạn quay mặt đi."
+          effects: { essence: 2, karma: 2 }
+
+- id: al_underworld_w4_hell18_ceaseless_dark
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Đêm Vô Gián"
+  text: "Ở Vô Gián, bóng tối không bao giờ dứt, thời gian cũng không có thứ tự. Bạn nhớ tới một câu kinh người ta từng đọc bên giường mình, nhưng chỉ còn lại một vài chữ."
+  realms: [hell_18]
+  weight: 3
+  once: true
+  choices:
+    - id: recite_fragment
+      label: "Niệm lại những chữ ít ỏi còn nhớ"
+      outcomes:
+        - weight: 1
+          text: "Mấy chữ ít ỏi vang lên trong bóng tối. Không có gì thay đổi, nhưng bạn không còn thấy mình hoàn toàn một mình."
+          effects: { merit: 2, memory: 1, essence: -1 }
+    - id: cry_out
+      label: "Gào thật to cho đến khi hết hơi"
+      outcomes:
+        - weight: 1
+          text: "Tiếng gào vang rồi tắt, không ai đáp. Bạn nằm thở, thấy trống rỗng nhưng nhẹ hơn một chút."
+          effects: { essence: -2, karma: -1 }

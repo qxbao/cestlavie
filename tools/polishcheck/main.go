@@ -294,7 +294,7 @@ var (
 	// Proper names written with every syllable capitalised. The ones in lowerOK are also common nouns
 	// when lowercase (một sơn thần, miếu thổ địa), so only a capitalised first letter is checked.
 	// Include the surrounding words when a single syllable also appears as an unrelated common word.
-	properNames = []string{"Uổng Tử Thành", "Thiên Đàng", "Luyện Ngục", "Hỏa Ngục", "Lâm Bô", "Vọng Hương Đài", "Thập Điện", "Diêm Vương", "Tịnh Độ", "Lục Đạo", "Thiên Đình",
+	properNames = []string{"Uổng Tử Thành", "Mông Sơn", "Thiên Đàng", "Luyện Ngục", "Hỏa Ngục", "Lâm Bô", "Vọng Hương Đài", "Thập Điện", "Diêm Vương", "Tịnh Độ", "Lục Đạo", "Thiên Đình",
 		"Nam Thiên Môn", "Táo Quân", "Lăng Tiêu", "Ngọc Hoàng", "Mạnh Bà", "Nại Hà", "Ngân Hàng Địa Phủ", "Phong Đô", "Chuyển Luân Vương", "Long Vương",
 		"Ngưu Đầu", "Mã Diện", "Vô Thường", "Địa Tạng", "Thành Hoàng", "Bàn Đào", "Nghiệt Kính", "Bạt Thiệt", "Tiễn Đao",
 		"Thiết Thụ", "Chưng Lung", "Đồng Trụ", "Đao Sơn", "Băng Sơn", "Du Oa", "Ngưu Khanh", "Thạch Áp", "Thung Cữu",
