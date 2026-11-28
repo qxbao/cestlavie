@@ -1183,17 +1183,26 @@
   scene: [city, hearth]
   title: "Bản tin buổi chiều chủ nhật"
   text: "Radio bỗng phát bản tin gấp về cuộc tấn công ở Hawaii. Cả nhà đứng quanh chiếc máy, không ai nói gì."
-  when: 'year >= 1941 && year <= 1941 && age >= 17 && age <= 50 && polity == "usa"'
+  when: 'year == 1941 && age >= 17 && age <= 50 && polity == "usa"'
   weight: 8
   once: true
   choices:
     - id: first
       label: "Sáng hôm sau ra ghi danh nhập ngũ"
+      when: 'sex == "male"'
       outcomes:
         - weight: 1
           text: "Hàng người ngoài phòng tuyển quân kéo qua cả góc phố. Bạn nhận giấy hẹn khám sức khỏe."
           effects: { renown: 1, health: -1 }
           skills: { combat: 1 }
+    - id: nurse
+      label: "Đăng ký làm y tá quân đội hoặc vào làm ở xưởng quốc phòng"
+      when: 'sex == "female"'
+      outcomes:
+        - weight: 1
+          text: "Bàn ghi danh chật kín người. Bạn nhận tờ giấy hẹn đến học khóa cấp cứu đầu tiên."
+          effects: { renown: 1, relations: 1 }
+          skills: { craft: 1 }
     - id: second
       label: "Ở nhà lo việc nuôi gia đình"
       outcomes:
