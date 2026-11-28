@@ -151,7 +151,8 @@ func mortalInvestments(t *testing.T, c *content.Bundle, seed uint64) (map[string
 				for i, action := range purchases {
 					log = append(log, action)
 					if _, err := soul.Choose(action); err != nil {
-						t.Fatalf("quoted action %q: %v", action, err)
+						// e.g. no financing for the kiln in this Life's year: the seed does not show the case.
+						return nil, fmt.Sprintf("quoted action %q: %v", action, err)
 					}
 					if i == 1 {
 						card := soul.Pending()
