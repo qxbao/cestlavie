@@ -203,11 +203,19 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const start = useMutation({
     mutationFn: (name: string) => api.startLife({ name }),
     onSuccess: (res) => {
+      // A Soul now open makes an earlier failed resume moot: its error must not linger on the play screen.
+      resume.reset();
       if (res.life && handoffStartedLife?.(res.life.lifeId)) return;
       open(res);
     },
   });
-  const resume = useMutation({ mutationFn: (lifeId: string) => api.getLife({ lifeId }), onSuccess: open });
+  const resume = useMutation({
+    mutationFn: (lifeId: string) => api.getLife({ lifeId }),
+    onSuccess: (res) => {
+      start.reset();
+      open(res);
+    },
+  });
   const choose = useMutation({
     mutationFn: ({ choiceId }: { choiceId: string; spend?: boolean }) =>
       api.choose({ lifeId: life!.lifeId, decisionNo: life!.decisionNo, choiceId }),
