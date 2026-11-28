@@ -611,9 +611,11 @@ func TestContentRelease(t *testing.T) {
 var bucketRow = regexp.MustCompile(`(1850|1900|1945|1975|2000|2025)\s*[-–]\s*(1900|1945|1975|2000|2025|2075)`)
 var number = regexp.MustCompile(`\d+(?:\.\d+)?`)
 
+// The variety table samples a fixed number of Lives per bucket whatever -n says, so a tiny -n keeps the
+// proof-path part of the run (the slow part) short without touching what is checked here.
 func TestVarietyMetric(t *testing.T) {
 	t.Run("đầu ra balancesim có chỉ số đa dạng theo Lãnh thổ × giai đoạn", func(t *testing.T) {
-		cmd := exec.Command("go", "run", "./balancesim", "-n", "300", "../content")
+		cmd := exec.Command("go", "run", "./balancesim", "-n", "20", "../content")
 		cmd.Dir = ".."
 		raw, err := cmd.CombinedOutput()
 		if err != nil {

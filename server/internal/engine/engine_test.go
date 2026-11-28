@@ -1,14 +1,16 @@
 package engine_test
 
 import (
-	"errors"
 	"flag"
 	"io/fs"
 	"math"
 	"os"
-	"path/filepath"
+	"path"
 	"reflect"
+	"strings"
+	"sync"
 	"testing"
+	"testing/fstest"
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
@@ -22,40 +24,29 @@ var update = flag.Bool("update", false, "rewrite the golden file")
 // runs on the shipped content.
 func loadSandbox(t *testing.T) *content.Bundle {
 	t.Helper()
-	dir := t.TempDir()
-	if err := os.CopyFS(dir, os.DirFS("../../../content")); err != nil {
-		t.Fatal(err)
-	}
-	cycle, err := os.ReadFile(filepath.Join(dir, "afterlife", "cycle.yml")) // the Cycle content is shared by every Afterlife
-	if err != nil {
-		t.Fatal(err)
-	}
-	if err := os.RemoveAll(filepath.Join(dir, "afterlife")); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.MkdirAll(filepath.Join(dir, "afterlife"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	if err := os.WriteFile(filepath.Join(dir, "afterlife", "cycle.yml"), cycle, 0o644); err != nil {
-		t.Fatal(err)
+	files := shippedContent(t)
+	for name := range files {
+		// the Cycle content is shared by every Afterlife; the rest of the shipped Afterlife is swapped out
+		if strings.HasPrefix(name, "afterlife/") && name != "afterlife/cycle.yml" {
+			delete(files, name)
+		}
 	}
 	// The Life events that only the shipped Cosmologies need (the christening that Limbo reads, the Conversion
 	// into the Norse Faith) would shift the seeded Lives of these scenarios, so they stay out of the sandbox too.
-	shipped, _ := filepath.Glob(filepath.Join(dir, "events", "afterlife_*.yml"))
-	moments, _ := filepath.Glob(filepath.Join(dir, "moments", "afterlife_*.yml")) // Afterlife Moments name the shipped Realms
-	shipped = append(shipped, moments...)
-	shipped = append(shipped, filepath.Join(dir, "events", "christian_rites.yml"), filepath.Join(dir, "events", "faith_norse.yml"))
-	for _, p := range shipped {
-		if err := os.Remove(p); err != nil {
-			t.Fatal(err)
+	for name := range files {
+		// Afterlife Moments name the shipped Realms too
+		if strings.HasPrefix(name, "events/afterlife_") || strings.HasPrefix(name, "moments/afterlife_") {
+			delete(files, name)
 		}
 	}
-	for _, src := range []string{"testdata/sample-afterlife", "testdata/extra-content"} {
-		if err := os.CopyFS(dir, os.DirFS(src)); err != nil && !errors.Is(err, fs.ErrExist) {
-			t.Fatal(err)
+	for _, name := range []string{"events/christian_rites.yml", "events/faith_norse.yml"} {
+		if _, ok := files[name]; !ok {
+			t.Fatalf("%s is missing from the shipped content", name)
 		}
+		delete(files, name)
 	}
-	b, err := content.Load(os.DirFS(dir))
+	overlay(t, files, "testdata/sample-afterlife", "testdata/extra-content")
+	b, err := content.Load(files)
 	if err != nil {
 		t.Fatalf("sandbox content must be valid: %v", err)
 	}
@@ -66,17 +57,67 @@ func loadSandbox(t *testing.T) *content.Bundle {
 // the seeded scenarios of these tests rely on (they are not game content and never ship).
 func loadSample(t *testing.T) *content.Bundle {
 	t.Helper()
-	dir := t.TempDir()
-	for _, src := range []string{"../../../content", "testdata/extra-content"} {
-		if err := os.CopyFS(dir, os.DirFS(src)); err != nil && !errors.Is(err, fs.ErrExist) {
-			t.Fatal(err)
-		}
-	}
-	b, err := content.Load(os.DirFS(dir))
+	files := shippedContent(t)
+	overlay(t, files, "testdata/extra-content")
+	b, err := content.Load(files)
 	if err != nil {
 		t.Fatalf("sample content must be valid: %v", err)
 	}
 	return b
+}
+
+// shippedYAML holds the YAML of the shipped content, read from disk once per test binary: a Load needs
+// nothing else, and copying the tree to a temp dir for every test was a large share of the suite's time.
+var shippedYAML = sync.OnceValues(func() (map[string][]byte, error) {
+	out := map[string][]byte{}
+	root := os.DirFS("../../../content")
+	err := fs.WalkDir(root, ".", func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || (path.Ext(p) != ".yml" && path.Ext(p) != ".yaml") {
+			return err
+		}
+		raw, err := fs.ReadFile(root, p)
+		out[p] = raw
+		return err
+	})
+	return out, err
+})
+
+// shippedContent returns a private in-memory copy of the shipped content tree that a test may add to,
+// remove from or replace files in (the file bytes are shared and must not be modified in place).
+func shippedContent(t *testing.T) fstest.MapFS {
+	t.Helper()
+	yaml, err := shippedYAML()
+	if err != nil {
+		t.Fatal(err)
+	}
+	files := make(fstest.MapFS, len(yaml)+8)
+	for name, raw := range yaml {
+		files[name] = &fstest.MapFile{Data: raw}
+	}
+	return files
+}
+
+// overlay adds the files of the given testdata directories to files; a file already present stays (the
+// first directory wins, like os.CopyFS that skipped existing files).
+func overlay(t *testing.T, files fstest.MapFS, dirs ...string) {
+	t.Helper()
+	for _, dir := range dirs {
+		src := os.DirFS(dir)
+		err := fs.WalkDir(src, ".", func(p string, d fs.DirEntry, err error) error {
+			if err != nil || d.IsDir() {
+				return err
+			}
+			if _, exists := files[p]; exists {
+				return nil
+			}
+			raw, err := fs.ReadFile(src, p)
+			files[p] = &fstest.MapFile{Data: raw}
+			return err
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
 }
 
 // segment is a stretch of simulation between two choices.

@@ -1,12 +1,14 @@
 package content
 
 import (
+	"crypto/sha256"
 	"errors"
 	"fmt"
 	"math"
 	"slices"
 	"sort"
 	"strings"
+	"sync"
 
 	"gopkg.in/yaml.v3"
 )
@@ -253,6 +255,29 @@ func (w *World) HasCountry(id string) bool {
 func (w *World) Territory(id string) *Territory { return w.byID[id] }
 
 // loadWorld parses and validates everything under world/. All problems are reported.
+// dataCache keeps the decoded territory data files by the hash of their bytes. They are by far the largest
+// content files and nothing reads them except buildYears and loadCurrencyChanges, which only read them (the
+// Territory keeps copies of the scalars it needs), so every Load of the same bytes in one process (the engine
+// tests load the shipped content dozens of times) decodes them once. Failed decodes are never cached.
+var dataCache sync.Map // [sha256.Size]byte -> *dataCacheEntry
+
+type dataCacheEntry struct {
+	once sync.Once
+	df   dataFile
+	err  error
+}
+
+func decodeDataFile(raw []byte, out *dataFile) error {
+	v, _ := dataCache.LoadOrStore(sha256.Sum256(raw), &dataCacheEntry{})
+	e := v.(*dataCacheEntry)
+	e.once.Do(func() { e.err = decode(raw, &e.df) })
+	if e.err != nil {
+		return decode(raw, out) // a fresh decode keeps the error text of the failing call
+	}
+	*out = e.df
+	return nil
+}
+
 func loadWorld(files map[string][]byte, add func(file string, err error)) *World {
 	w := &World{byID: map[string]*Territory{}, Sources: map[string]Source{}}
 
@@ -296,10 +321,22 @@ func loadWorld(files map[string][]byte, add func(file string, err error)) *World
 		}
 	}
 	sort.Strings(names)
-	for _, name := range names {
-		var df dataFile
-		if err := decode(files[name], &df); err != nil {
-			add(name, err)
+	// The territory files are large and independent: decode them in parallel, then fold the results in order.
+	decoded := make([]dataFile, len(names))
+	decodeErr := make([]error, len(names))
+	var wg sync.WaitGroup
+	for i, name := range names {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			decodeErr[i] = decodeDataFile(files[name], &decoded[i])
+		}()
+	}
+	wg.Wait()
+	for i, name := range names {
+		df := decoded[i]
+		if decodeErr[i] != nil {
+			add(name, decodeErr[i])
 			continue
 		}
 		if _, dup := data[df.Territory]; dup {

@@ -1,10 +1,9 @@
 package engine_test
 
 import (
-	"os"
-	"path/filepath"
 	"slices"
 	"testing"
+	"testing/fstest"
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
@@ -14,10 +13,7 @@ import (
 // condition is always true: history cards of other buckets never reach a Life.
 func TestBriefCardStaysInItsBucket(t *testing.T) {
 	t.Parallel()
-	dir := t.TempDir()
-	if err := os.CopyFS(dir, os.DirFS("../../../content")); err != nil {
-		t.Fatal(err)
-	}
+	files := shippedContent(t)
 	card := `- id: bucket_probe
   status: draft
   brief: vietnam_north/1945-1975
@@ -51,10 +47,8 @@ func TestBriefCardStaysInItsBucket(t *testing.T) {
     - weight: 1
       text: Thử.
 `
-	if err := os.WriteFile(filepath.Join(dir, "events", "zz_bucket_probe.yml"), []byte(card), 0o644); err != nil {
-		t.Fatal(err)
-	}
-	c, err := content.Load(os.DirFS(dir))
+	files["events/zz_bucket_probe.yml"] = &fstest.MapFile{Data: []byte(card)}
+	c, err := content.Load(files)
 	if err != nil {
 		t.Fatal(err)
 	}

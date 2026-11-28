@@ -2,12 +2,12 @@ package engine_test
 
 import (
 	"math"
-	"os"
-	"path/filepath"
+	"path"
 	"reflect"
 	"slices"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
@@ -17,37 +17,30 @@ import (
 // Without keepEvents, keep the Anomalies and the loan cards required by life.yml.
 func futureSandbox(t *testing.T, scenarios, cards string, keepEvents bool) *content.Bundle {
 	t.Helper()
-	dir := t.TempDir()
-	if err := os.CopyFS(dir, os.DirFS("../../../content")); err != nil {
-		t.Fatal(err)
+	files := shippedContent(t)
+	var drop []string
+	for name := range files {
+		if strings.HasPrefix(name, "events/future_") {
+			drop = append(drop, name)
+		}
 	}
-	drop, _ := filepath.Glob(filepath.Join(dir, "events", "future_*.yml"))
 	if !keepEvents {
 		// The stripped scenario fixture omits the Occupation ladders and their cards.
-		drop = append(drop, filepath.Join(dir, "occupations.yml"))
-		all, _ := filepath.Glob(filepath.Join(dir, "events", "*.yml"))
-		for _, p := range all {
-			switch filepath.Base(p) {
-			case "anomalies.yml", "debt.yml":
-			default:
-				drop = append(drop, p)
+		drop = append(drop, "occupations.yml")
+		for name := range files {
+			if dir, base := path.Split(name); dir == "events/" && (base != "anomalies.yml" && base != "debt.yml") {
+				drop = append(drop, name)
 			}
 		}
 	}
-	for _, p := range drop {
-		if err := os.Remove(p); err != nil && !os.IsNotExist(err) {
-			t.Fatal(err)
-		}
+	for _, name := range drop {
+		delete(files, name)
 	}
-	if err := os.WriteFile(filepath.Join(dir, "future", "scenarios.yml"), []byte(scenarios), 0o644); err != nil {
-		t.Fatal(err)
-	}
+	files["future/scenarios.yml"] = &fstest.MapFile{Data: []byte(scenarios)}
 	if cards != "" {
-		if err := os.WriteFile(filepath.Join(dir, "events", "future_test.yml"), []byte(cards), 0o644); err != nil {
-			t.Fatal(err)
-		}
+		files["events/future_test.yml"] = &fstest.MapFile{Data: []byte(cards)}
 	}
-	b, err := content.Load(os.DirFS(dir))
+	b, err := content.Load(files)
 	if err != nil {
 		t.Fatalf("sandbox content must be valid: %v", err)
 	}

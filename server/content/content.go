@@ -12,11 +12,11 @@ import (
 	"fmt"
 	"io/fs"
 	"path"
-	"regexp"
 	"slices"
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/expr-lang/expr"
 	"github.com/expr-lang/expr/vm"
@@ -363,9 +363,10 @@ func Load(fsys fs.FS) (*Bundle, error) {
 		ev   *Event
 	}
 	var all []src
-	for _, name := range names {
-		var evs []*Event
-		if err := decode(files[name], &evs); err != nil {
+	decodedEvents, decodeErrs := decodeFiles[[]*Event](files, names)
+	for i, name := range names {
+		evs := decodedEvents[i]
+		if err := decodeErrs[i]; err != nil {
 			add(name, err)
 			continue
 		}
@@ -652,6 +653,23 @@ func decode(raw []byte, out any) error {
 	return nil
 }
 
+// decodeFiles decodes the named files into one T each, in parallel (YAML decoding is most of the cost of
+// Load and the files are independent). Results and errors are in the order of names.
+func decodeFiles[T any](files map[string][]byte, names []string) ([]T, []error) {
+	out := make([]T, len(names))
+	errs := make([]error, len(names))
+	var wg sync.WaitGroup
+	for i, name := range names {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			errs[i] = decode(files[name], &out[i])
+		}()
+	}
+	wg.Wait()
+	return out, errs
+}
+
 func collect(fsys fs.FS) (map[string][]byte, error) {
 	files := map[string][]byte{}
 	err := fs.WalkDir(fsys, ".", func(p string, d fs.DirEntry, err error) error {
@@ -671,10 +689,6 @@ func collect(fsys fs.FS) (map[string][]byte, error) {
 	return files, err
 }
 
-// reviewLine matches the review-state lines of a card (status, sensitive). They are left out of the content
-// version: approving a card through the review page must not change which content a Life was played on.
-var reviewLine = regexp.MustCompile(`(?m)^[ \t]*(?:- )?(?:status|sensitive):[^\n]*\n`)
-
 // Hash the diorama comment edits as their original lines so saved Lives can replay.
 // Match only those exact comments. Scene vocabulary data still participates in the hash.
 var legacySceneComments = strings.NewReplacer(
@@ -688,31 +702,45 @@ var legacySceneComments = strings.NewReplacer(
 	"\n# The focal of a stage that is not a card: Judgment is staged on the judge's throne.\n",
 )
 
-// inlineReviewState matches the review state of a card written in a one-line flow mapping (moments/*.yml).
-var inlineReviewState = regexp.MustCompile(`\b(?:status|sensitive):\s*[A-Za-z]+\s*,?[ \t]*`)
-
 func version(files map[string][]byte) string {
 	names := make([]string, 0, len(files))
 	for n := range files {
 		names = append(names, n)
 	}
 	sort.Strings(names)
-	h := sha256.New()
-	for _, n := range names {
+	// Normalising a file is pure and independent of the others, so it runs in parallel; the hash itself is
+	// still fed in sorted-name order.
+	prepared := make([][]byte, len(names))
+	skip := make([]bool, len(names))
+	var wg sync.WaitGroup
+	for i, n := range names {
 		if strings.HasPrefix(n, "reviews/") || strings.HasPrefix(n, "briefs/") {
-			continue // review data does not change what a Life plays
+			skip[i] = true // review data does not change what a Life plays
+			continue
+		}
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			raw := bytes.ReplaceAll(files[n], []byte("\r\n"), []byte("\n"))
+			if n == "scene_vocab.yml" {
+				raw = []byte(legacySceneComments.Replace(string(raw)))
+			}
+			raw = stripReviewLines(raw)
+			if strings.HasPrefix(n, "moments/") {
+				raw = stripInlineReviewState(raw)
+			}
+			prepared[i] = raw
+		}()
+	}
+	wg.Wait()
+	h := sha256.New()
+	for i, n := range names {
+		if skip[i] {
+			continue
 		}
 		h.Write([]byte(n))
 		h.Write([]byte{0})
-		raw := bytes.ReplaceAll(files[n], []byte("\r\n"), []byte("\n"))
-		if n == "scene_vocab.yml" {
-			raw = []byte(legacySceneComments.Replace(string(raw)))
-		}
-		raw = reviewLine.ReplaceAll(raw, nil)
-		if strings.HasPrefix(n, "moments/") {
-			raw = inlineReviewState.ReplaceAll(raw, nil)
-		}
-		h.Write(raw)
+		h.Write(prepared[i])
 		h.Write([]byte{0})
 	}
 	return hex.EncodeToString(h.Sum(nil))[:12]

@@ -188,9 +188,10 @@ func (b *Bundle) loadMoments(files map[string][]byte, add func(file string, err 
 	}
 	sort.Strings(names)
 	seen := map[string]bool{}
-	for _, name := range names {
-		var ms []*Moment
-		if err := decode(files[name], &ms); err != nil {
+	decoded, decodeErrs := decodeFiles[[]*Moment](files, names)
+	for i, name := range names {
+		ms := decoded[i]
+		if err := decodeErrs[i]; err != nil {
 			add(name, err)
 			continue
 		}
