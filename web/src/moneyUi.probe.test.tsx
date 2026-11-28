@@ -183,7 +183,7 @@ test.each([1280, 375])("màn hình %i px: Money panel and Spend dialog pause and
   expect(summary).toMatch(/thu nhập/iu);
   expect(summary).toMatch(/tháng/iu);
   expect(summary).toMatch(/tiết kiệm|để dành/iu);
-  checkAmounts(summary, [876, 372, 31, 83, 47, 294]);
+  checkAmounts(summary, [876, 372, 31, 47, 294]);
 
   const dialog = openSpend();
   expect(visibleText(dialog)).toContain("Đi khám bệnh");
@@ -222,7 +222,7 @@ test("của cải và phương tiện: holdings, transport and budget are shown"
   for (const category of [/ăn uống|thực phẩm/iu, /nhà ở|chỗ ở/iu, /đi lại|di chuyển/iu, /sức khỏe|y tế/iu, /khác/iu]) {
     expect(text).toMatch(category);
   }
-  checkAmounts(text, [132, 72, 48, 24, 60, 36]);
+  checkAmounts(text, [35, 19, 13, 6, 16, 10]);
 });
 
 test("cơ nghiệp đang sở hữu: the Business view shows both enterprises", async () => {

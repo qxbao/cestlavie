@@ -18,6 +18,7 @@ import (
 	"connectrpc.com/connect"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+	"google.golang.org/protobuf/proto"
 
 	"cestlavie/server/content"
 	pb "cestlavie/server/gen/cestlavie/v1"
@@ -186,6 +187,7 @@ func (s *Service) GetLife(ctx context.Context, msg *connect.Request[pb.GetLifeRe
 	if err != nil {
 		return nil, err
 	}
+	taken := sl.TakenChoices()
 	played := sl.PlayedYears() // before the extra Advance below: the client's Advance returns those years
 	if sl.Stage() == engine.StageLife {
 		// A batch that ended in death may have reached Judgment without logging a choice.
@@ -208,6 +210,16 @@ func (s *Service) GetLife(ctx context.Context, msg *connect.Request[pb.GetLifeRe
 	out := &pb.GetLifeResponse{Life: life}
 	for _, y := range played {
 		out.Years = append(out.Years, yearPB(sl, y))
+	}
+	for _, c := range taken {
+		t := &pb.ChoiceTaken{AfterYears: int32(c.After), Afterlife: c.Afterlife, DecisionTitle: c.Title, ChoiceLabel: c.Label}
+		if c.HasAge {
+			t.Age = proto.Int32(int32(c.Age))
+		}
+		for _, e := range c.Outcome {
+			t.Outcome = append(t.Outcome, entryPB(e))
+		}
+		out.Choices = append(out.Choices, t)
 	}
 	return connect.NewResponse(out), nil
 }

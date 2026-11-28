@@ -1,7 +1,7 @@
 import { memo, useMemo, useState } from "react";
 import type { CurrencyConversion, Entry, HistoryNote, Year } from "../gen/cestlavie/v1/life_pb";
 import { vi } from "../i18n";
-import { moneyNumber } from "../MoneyPanel";
+import { moneyNumber } from "../money";
 import type { FeedItem } from "../useLifeRun";
 import { play } from "./strings";
 

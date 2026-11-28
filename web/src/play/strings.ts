@@ -81,6 +81,16 @@ export const play = {
     },
   },
   money: {
+    netWorth: "Tài sản ròng",
+    yearlyIncome: "Thu nhập hằng năm",
+    householdIncome: "Thu nhập hằng năm của cả gia đình",
+    rankLabel: "Vị trí thu nhập",
+    lastYear: (amount: string) => `Tài sản ròng năm qua: ${amount}`,
+    holdings: "Những thứ bạn có",
+    savingsItem: (amount: string) => `tiền để dành ${amount}`,
+    debtItem: (amount: string) => `nợ ${amount}`,
+    howCalculated: "Số tiền được tính thế nào?",
+    howCalculatedBody: "Số tiền ghi bằng đơn vị tiền của lãnh thổ vào thời kỳ bạn sống. Số đô la tính theo giá cả ngày nay, để so sánh được giữa các thời.",
     monthly: (amount: string) => `${amount} mỗi tháng`,
     where: "Thu nhập một năm được chi vào đâu (ước tính)",
     rank: {
@@ -90,7 +100,6 @@ export const play = {
       low: "Eo hẹp hơn đa số trong lãnh thổ",
       bottom: "Nhóm thu nhập thấp nhất lãnh thổ",
     },
-    above: (percent: string) => `Thu nhập cao hơn khoảng ${percent}% số người trong lãnh thổ.`,
   },
   /** Readable names for the source ids of the facts panel. An id missing here is not shown at all. */
   sources: {

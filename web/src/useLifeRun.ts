@@ -1,7 +1,7 @@
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Api } from "./api";
-import type { Decision, Entry, Figure, LifeView, Residence, Year } from "./gen/cestlavie/v1/life_pb";
+import type { ChoiceTaken, Decision, Entry, Figure, LifeView, Residence, Year } from "./gen/cestlavie/v1/life_pb";
 
 export const SPEEDS = [1, 2, 4, 8, 16] as const;
 export type Speed = (typeof SPEEDS)[number];
@@ -117,9 +117,25 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     },
   });
   /** Begins playing a Soul that the server has just made or that the player picks from the list. */
-  const open = (res: { life?: LifeView; years?: Year[] }) => {
-    // A resumed Soul brings the years already played, so the ledger (Sổ đời) is whole after a reload.
-    setFeed((res.years ?? []).map((year) => ({ kind: "year" as const, year, lifeNo: res.life?.livesLived ?? 0 })));
+  const open = (res: { life?: LifeView; years?: Year[]; choices?: ChoiceTaken[] }) => {
+    // A resumed Soul brings the years already played and the answers given in them, so the ledger
+    // (Sổ đời) is whole after a reload: each answer follows the years that came before it.
+    const lifeNo = res.life?.livesLived ?? 0;
+    const years = res.years ?? [];
+    const rebuilt: FeedItem[] = [];
+    let next = 0;
+    const flush = (upTo: number) => {
+      for (; next < upTo && next < years.length; next++) rebuilt.push({ kind: "year", year: years[next]!, lifeNo });
+    };
+    for (const c of res.choices ?? []) {
+      flush(c.afterYears);
+      rebuilt.push({
+        kind: "outcome", entries: c.outcome, decision: c.decisionTitle || undefined, choice: c.choiceLabel || undefined,
+        age: c.age, afterlife: c.afterlife,
+      });
+    }
+    flush(years.length);
+    setFeed(rebuilt);
     setQueue([]);
       setDecision(null);
       setDead(false);

@@ -605,6 +605,23 @@ message GetLifeResponse {
   // The years of the current Life (and its Afterlife so far) already played, in order, so a reopened
   // client can rebuild its ledger. The years Advance still has to return are not included.
   repeated Year years = 2;
+  // The cards the player answered in those years, in order, so a reopened client can rebuild the
+  // outcome lines and "card · decision" rows. Only answers already given: nothing still pending.
+  repeated ChoiceTaken choices = 3;
+}
+
+// ChoiceTaken is one answered card (event, quest step, crossing, scene of a stage) or dated work
+// action, placed in the stream of GetLifeResponse.years.
+message ChoiceTaken {
+  // The answer follows the first after_years entries of GetLifeResponse.years.
+  int32 after_years = 1;
+  // Age (or year in the Realm, when afterlife) of the last year played at that moment; unset before any.
+  optional int32 age = 2;
+  bool afterlife = 3;
+  // Empty for a dated work action and for a purchase.
+  string decision_title = 4;
+  string choice_label = 5;
+  repeated Entry outcome = 6;
 }
 
 message AdvanceRequest {

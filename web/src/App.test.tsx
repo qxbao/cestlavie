@@ -474,7 +474,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   // Each amount is a figure plus the currency name, inside one <dd>, or a small line.
   const amount = (text: string) => within(moneyPanel).getAllByText((_, el) => ["DD", "SMALL"].includes(el?.tagName ?? "") && (el?.textContent ?? "").startsWith(text));
   expect(amount("60 đồng")).toHaveLength(1);
-  expect(amount("10 đồng")).toHaveLength(1);
+  expect(within(moneyPanel).getByText(/· 10 đồng mỗi tháng$/)).toBeTruthy();
   expect(within(moneyPanel).getAllByTitle(/^36 đồng/)).toHaveLength(1);
   expect(within(moneyPanel).getByTitle("36 đồng · 144 đô la theo giá hiện nay")).toBeTruthy();
   expect(screen.getAllByText("Miền Bắc · Nông thôn").length).toBeGreaterThan(0);

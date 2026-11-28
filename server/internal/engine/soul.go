@@ -81,6 +81,36 @@ type Soul struct {
 	seen     Kin                 // the lineage of the last Afterlife, once it is over
 	tracing  bool                // keep the years of the current Life and its Afterlife (replays only)
 	trace    []Year
+	taken    []TakenChoice // the cards answered in the current Life and its Afterlife (replays only)
+}
+
+// TakenChoice is a card the player answered, with where it sits among the PlayedYears: it follows
+// the first After years. Title and Label are empty for a dated work action and for a purchase.
+type TakenChoice struct {
+	After     int // how many PlayedYears came before the answer
+	Age       int // age (or year in the Realm) of the last year played when it was answered
+	HasAge    bool
+	Afterlife bool
+	Title     string
+	Label     string
+	Outcome   []Entry
+}
+
+// TakenChoices returns the answers given in the current Life and its Afterlife so far, in order. Only
+// a Soul rebuilt by a Replay function keeps them. Each one follows the first After of PlayedYears.
+func (s *Soul) TakenChoices() []TakenChoice { return slices.Clone(s.taken) }
+
+// record keeps an answered card when the Soul traces its years. A choice that started a new Life
+// (and so cleared the trace) belongs to the old one and is left out.
+func (s *Soul) record(lives int, title, label string, entries []Entry) {
+	if !s.tracing || s.lives != lives || (title == "" && len(entries) == 0) {
+		return
+	}
+	t := TakenChoice{After: len(s.trace), Title: title, Label: label, Outcome: entries}
+	if n := len(s.trace); n > 0 {
+		t.Age, t.HasAge, t.Afterlife = s.trace[n-1].Age, true, s.trace[n-1].RealmID != ""
+	}
+	s.taken = append(s.taken, t)
 }
 
 // wireTrace points the running Life and Afterlife at the trace.
@@ -496,6 +526,25 @@ func (s *Soul) Pending() *Decision {
 // Choose answers Pending: an event card of the Life or Afterlife, the Judgment scene, a Rebirth Gate
 // option (or ChoiceStay) or the Imprint to drop.
 func (s *Soul) Choose(id string) ([]Entry, error) {
+	var title, label string
+	// A purchase is answered in a dialog, not on the pending card.
+	if p := s.Pending(); s.tracing && p != nil && !isInvestmentAction(id) && !strings.HasPrefix(id, afterlifeSpendPrefix) {
+		title = p.Title
+		for _, c := range p.Choices {
+			if c.ID == id {
+				label = c.Label
+			}
+		}
+	}
+	lives := s.lives
+	entries, err := s.choose(id)
+	if err == nil {
+		s.record(lives, title, label, entries)
+	}
+	return entries, err
+}
+
+func (s *Soul) choose(id string) ([]Entry, error) {
 	if isInvestmentAction(id) && s.stage != StageLife {
 		return nil, fmt.Errorf("investment requires a living Life")
 	}
@@ -532,9 +581,13 @@ func (s *Soul) ApplyWorkAction(action string) ([]Entry, error) {
 	if s.stage != StageLife {
 		return nil, fmt.Errorf("work actions require a living Life")
 	}
+	lives := s.lives
 	entries, err := s.life.ApplyWorkAction(action)
 	if s.life.Status() == Dead {
 		s.endLife()
+	}
+	if err == nil {
+		s.record(lives, "", "", entries)
 	}
 	return entries, err
 }
@@ -824,7 +877,7 @@ func (s *Soul) reborn() {
 	s.lives++
 	s.life, s.after, s.verdict, s.rebirth, s.grng = l, nil, nil, nil, nil
 	s.stage = StageLife
-	s.trace = nil
+	s.trace, s.taken = nil, nil
 	s.wireTrace()
 }
 

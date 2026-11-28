@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { GameApi } from "../api";
 import type { LifeView } from "../gen/cestlavie/v1/life_pb";
 import { label, vi } from "../i18n";
+import { compactMoney, compactNumber, nominalMoney } from "../money";
 import { StatBars } from "../play/bars";
 import { ShareLifeButton } from "../ShareLifeButton";
 import { LifeMap, SurvivalCurve } from "../SidePanels";
@@ -9,7 +10,6 @@ import { LegacyRadar } from "./LegacyRadar";
 import type { Moment } from "./highlights";
 import { strings } from "./strings";
 
-const numbers = new Intl.NumberFormat("vi-VN", { maximumFractionDigits: 2 });
 
 function Fact({ name, children }: { name: string; children: ReactNode }) {
   return (
@@ -62,7 +62,7 @@ export function LifeRecord({ life, moments, features }: { life: LifeView; moment
           <Fact name={strings.record.family}>{strings.record.familyValue(children, living)}</Fact>
           <Fact name={strings.record.wealthLeft}>
             {worth && worth.nominal > 0
-              ? <>{numbers.format(worth.nominal)}{unit && ` ${unit}`}<small className="block font-sans text-xs text-fg-2">{vi.money.realDollars(numbers.format(worth.real))}</small></>
+              ? <><span title={nominalMoney(worth.nominal, unit)}>{compactMoney(worth.nominal, unit)}</span><small className="block font-sans text-xs text-fg-2">{vi.money.realDollars(compactNumber(worth.real))}</small></>
               : strings.record.noWealth}
           </Fact>
           {money && money.incomeRank > 0 && (

@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import type { AfterlifeSpendOption, Entry, SpendOption } from "./gen/cestlavie/v1/life_pb";
 import { vi } from "./i18n";
-import { moneyNumber, nominalMoney } from "./MoneyPanel";
+import { compactMoney, moneyNumber, nominalMoney } from "./money";
 import { ContextHint } from "./ContextHint";
 import { decisionStrings } from "./play/decisionStrings";
 import { effectHint } from "./play/effects";
@@ -62,9 +62,12 @@ export function SpendDialog({ children, unit, options, outcome, busy, error, onS
             const risk = riskId ? vi.risk[riskId as keyof typeof vi.risk] : undefined;
             const hint = "effects" in option ? effectHint(option.effects) : "";
             const dark = "dark" in option && option.dark;
-            const price = typeof option.price === "bigint"
+            const exactPrice = typeof option.price === "bigint"
               ? `${moneyNumber(option.price)} ${unit}`
               : option.price && nominalMoney(option.price.nominal, unit);
+            const price = typeof option.price === "bigint"
+              ? compactMoney(Number(option.price), unit)
+              : option.price && compactMoney(option.price.nominal, unit);
             return (
               <li key={option.choiceId}>
                 <button
@@ -75,7 +78,7 @@ export function SpendDialog({ children, unit, options, outcome, busy, error, onS
                   className="spend-option flex w-full min-w-0 flex-wrap justify-between gap-x-4 gap-y-1"
                 >
                   <span className="min-w-0 font-medium">{option.title}</span>
-                  {price && <span className="min-w-0 font-pixel text-2xl tabular-nums text-accent">{price}</span>}
+                  {price && <span title={exactPrice || undefined} className="min-w-0 font-pixel text-2xl tabular-nums text-accent">{price}</span>}
                   {hint && <span className="w-full text-sm text-fg-2">{hint}</span>}
                   <span className="flex w-full flex-wrap items-center gap-x-3 text-xs text-fg-2">
                     {kind && <span>{kind}</span>}

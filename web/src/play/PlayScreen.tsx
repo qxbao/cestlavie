@@ -110,7 +110,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
   const currentFeed = useMemo(() => firstOfLife < 0 ? [] : run.feed.slice(firstOfLife), [run.feed, firstOfLife]);
   const canSpend = !run.auto && (money || (wallet && (!run.scene || afterlifeScene)));
   const spendButton = canSpend ? (
-    <button type="button" className="btn btn-primary w-full" disabled={run.skipping} onClick={run.openSpending}>
+    <button type="button" className="btn btn-outline w-full" disabled={run.skipping} onClick={run.openSpending}>
       {vi.money.spend}
     </button>
   ) : undefined;
