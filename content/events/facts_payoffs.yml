@@ -1,0 +1,366 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Payoff cards for Life facts that were set but never read (ADR 0012): deported, overstayed, smuggler_debt,
+# studied_abroad, abroad_route, lives_with. Each reads its fact years later. Draft: only a human approves.
+- id: fact_payoff_deported_visa_bar
+  status: draft
+  sensitive: true
+  title: "Dòng ghi cũ trong hồ sơ"
+  text: "Bạn nộp đơn xin thị thực cho một chuyến đi bình thường. Nhân viên lật vài trang, dừng lại ở một dòng và bảo rằng hồ sơ của bạn có ghi một lần bị trục xuất, nên đơn bị cấm nhập cảnh theo quy định."
+  when: 'facts.deported && age >= 22 && age <= 70 && !facts.migrated'
+  scene: [desk, envelope]
+  weight: 2
+  once: true
+  choices:
+    - id: appeal
+      label: "Làm đơn xin xét lại, kèm giấy tờ giải trình"
+      outcomes:
+        - weight: 2
+          text: "Bạn gom giấy tờ, viết thư giải trình và chờ nhiều tháng. Đơn được chấp nhận có điều kiện, và dòng ghi cũ vẫn nằm đó."
+          effects: { happiness: 1, knowledge: 1 }
+          odds:
+            - { when: 'relations >= 45', mult: 1.5, why: "có người quen viết thư bảo lãnh cho bạn" }
+        - weight: 2
+          bad: true
+          text: "Đơn xét lại bị bác. Bạn mất phí hồ sơ và cả một mùa hy vọng."
+          effects: { money: -0.05, happiness: -4 }
+    - id: give_up
+      label: "Thôi, không đi nữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp tờ đơn lại. Có những cánh cửa đã đóng từ ngày bạn bị đưa ra sân bay, và bạn chấp nhận điều đó."
+          effects: { happiness: -2 }
+    - id: other_way
+      label: "Tìm đường khác, không qua cửa chính thức"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn nhờ người quen tìm lối khác. Lần này bạn trả nhiều hơn, và nỗi lo bị phát hiện đi theo bạn từng ngày."
+          effects: { money: -0.08, heat: 5, happiness: -3 }
+
+- id: fact_payoff_deported_neighbours
+  status: draft
+  sensitive: true
+  title: "Lời xì xào trong xóm"
+  text: "Chuyện bạn từng bị đưa về nước đã đến tai cả xóm. Có người thương hại, có người nhìn bạn như một kẻ thất bại, và có người hỏi thẳng bạn đã làm gì ở xứ người."
+  when: 'facts.deported && age >= 20 && age <= 65 && !facts.migrated'
+  scene: [market_stall, day]
+  weight: 2
+  once: true
+  choices:
+    - id: tell_truth
+      label: "Kể thật chuyện đã qua"
+      outcomes:
+        - weight: 2
+          text: "Bạn kể hết, không tô vẽ. Vài người nghe xong lặng đi, và một người bảo rằng nhà họ cũng có người từng như vậy."
+          effects: { happiness: 2, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Bạn kể thật, nhưng câu chuyện biến dạng sau vài lần truyền miệng. Tiếng xấu bám theo bạn lâu hơn bạn nghĩ."
+          effects: { relations: -3, happiness: -2 }
+    - id: stay_silent
+      label: "Im lặng, mặc cho người ta nói"
+      outcomes:
+        - weight: 1
+          text: "Bạn cúi đầu đi qua. Lời đồn rồi cũng nhạt dần khi xóm có chuyện khác để bàn."
+          effects: { happiness: -1 }
+
+- id: fact_payoff_overstayed_new_visa
+  status: draft
+  sensitive: true
+  title: "Lần ở quá hạn bị tính lại"
+  text: "Bạn xin giấy tờ cho một chuyến đi mới. Cán bộ xét hồ sơ đối chiếu ngày nhập cảnh và ngày xuất cảnh cũ của bạn, rồi nhắc rằng bạn từng ở quá hạn giấy tờ. Họ hỏi bạn muốn giải thích thế nào."
+  when: 'facts.overstayed && !facts.deported && age >= 20 && age <= 70 && !facts.migrated'
+  scene: [desk, ledger]
+  weight: 2
+  once: true
+  choices:
+    - id: explain
+      label: "Giải thích hoàn cảnh năm ấy"
+      outcomes:
+        - weight: 2
+          text: "Bạn nói rõ lúc đó mình bị kẹt vì việc làm và giấy tờ. Cán bộ ghi nhận và cho bạn qua, kèm một lời nhắc."
+          effects: { happiness: 1 }
+          odds:
+            - { when: 'skills.persuasion >= 25', mult: 1.5, why: "bạn nói năng rành rọt và khiến người nghe tin" }
+        - weight: 2
+          bad: true
+          text: "Lời giải thích không đủ thuyết phục. Họ đóng dấu từ chối và giữ lại một bản hồ sơ của bạn."
+          effects: { happiness: -3, heat: 2 }
+    - id: pay_fine
+      label: "Nộp khoản phạt còn nợ để xóa lỗi cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp khoản phạt và nhận lại biên lai. Món tiền không nhỏ, nhưng tờ giấy sạch lỗi cũ đáng giá hơn."
+          effects: { money: -0.06, happiness: 2 }
+          facts: { clear: [overstayed] }
+    - id: skip
+      label: "Rút đơn, không muốn bị soi hồ sơ"
+      outcomes:
+        - weight: 1
+          text: "Bạn rút đơn trước khi họ hỏi thêm. Chuyến đi bị bỏ, và lỗi cũ vẫn nằm trong hồ sơ."
+          effects: { happiness: -2 }
+
+- id: fact_payoff_overstayed_memory
+  status: draft
+  title: "Những năm sống nép"
+  text: "Một người bạn cũ hỏi bạn hồi sống ở xứ người ra sao. Bạn chợt nhớ những năm tránh mặt cảnh sát, nghe tiếng gõ cửa là tim đập nhanh, và những bữa cơm ăn vội trong căn phòng thuê chung."
+  when: 'facts.overstayed && age >= 30 && age <= 80 && !facts.migrated'
+  scene: [night, hearth]
+  weight: 2
+  once: true
+  choices:
+    - id: share
+      label: "Kể cho bạn nghe, không giấu"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể suốt buổi tối. Nói ra được rồi, bạn thấy lòng nhẹ đi, như đặt xuống một cái bao đã mang quá lâu."
+          effects: { happiness: 3, relations: 2 }
+    - id: change_subject
+      label: "Đánh trống lảng sang chuyện khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn cười và nói sang chuyện khác. Ký ức ấy vẫn nằm yên ở đáy lòng, và bạn thấy hơi mệt vì phải giữ kín."
+          effects: { happiness: -1 }
+
+- id: fact_payoff_smuggler_debt_collector
+  status: draft
+  sensitive: true
+  title: "Người đến đòi sổ"
+  text: "Một người lạ mặt chờ bạn trước cửa. Ông ta không đe dọa, chỉ nhắc nhẹ rằng sổ của đường dây ngày trước vẫn còn tên bạn, và lãi thì không bao giờ ngủ."
+  when: 'facts.smuggler_debt && age >= 20 && age <= 70'
+  scene: [night, ledger]
+  weight: 3
+  once: true
+  choices:
+    - id: pay
+      label: "Trả hết khoản còn lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn đếm tiền đưa cho người ấy. Ông ta gạch một nét trong sổ và nói bạn sạch nợ. Túi bạn vơi đi, nhưng đêm ngủ yên hơn."
+          effects: { money: -0.12, happiness: 3 }
+          facts: { clear: [smuggler_debt] }
+    - id: stall
+      label: "Xin khất thêm ít lâu"
+      outcomes:
+        - weight: 2
+          text: "Người ấy đồng ý, nhưng hẹn lần sau sẽ đến đông hơn. Bạn thu xếp từng đồng, lòng nặng trĩu."
+          effects: { happiness: -3, heat: 1 }
+        - weight: 1
+          bad: true
+          text: "Họ không chịu khất. Vài ngày sau, bạn bị chặn đường và bị lấy mất khoản tiền để dành."
+          effects: { money: -0.15, health: -6, happiness: -5 }
+    - id: report
+      label: "Báo cho cơ quan chức năng"
+      outcomes:
+        - weight: 1
+          text: "Bạn trình báo và người ta lập biên bản. Đường dây không đến tìm bạn nữa, nhưng bạn thấy mình phải nhìn quanh mỗi khi ra đường."
+          effects: { happiness: 1, heat: 3 }
+          facts: { clear: [smuggler_debt] }
+          odds:
+            - { when: 'power >= 25', mult: 1.5, why: "bạn có người trong bộ máy đỡ lời" }
+
+- id: fact_payoff_smuggler_debt_kin
+  status: draft
+  sensitive: true
+  title: "Nợ truyền sang người nhà"
+  text: "Một cú điện thoại báo rằng có người đến nhà bạn hỏi về khoản nợ đường dây. Họ không làm gì cả, chỉ ngồi uống nước và nhìn quanh. Người nhà hốt hoảng gọi cho bạn."
+  when: 'facts.smuggler_debt && age >= 24 && age <= 65'
+  scene: [hearth, night]
+  weight: 2
+  once: true
+  choices:
+    - id: send_money
+      label: "Gửi tiền về để dẹp chuyện"
+      outcomes:
+        - weight: 1
+          text: "Bạn chuyển tiền ngay trong đêm. Chuyện lắng xuống, nhưng bạn biết đường dây có thể quay lại bất cứ lúc nào."
+          effects: { money: -0.08, relations: 2, happiness: -2 }
+    - id: go_home
+      label: "Về nhà trấn an người thân"
+      outcomes:
+        - weight: 1
+          text: "Bạn về ngồi với người nhà cả tuần. Họ bớt sợ khi có bạn bên cạnh, và bạn hiểu mình mang món nợ này cho cả gia đình."
+          effects: { happiness: -1, relations: 4 }
+    - id: confront
+      label: "Gặp thẳng người của đường dây để nói chuyện"
+      outcomes:
+        - weight: 2
+          text: "Hai bên thỏa thuận lại cách trả, và họ hứa không đến nhà nữa. Bạn không tin hẳn lời hứa ấy."
+          effects: { happiness: 1, heat: 2 }
+        - weight: 1
+          bad: true
+          text: "Cuộc gặp đổ vỡ. Họ nhắc bạn rằng người nhà ở đâu họ cũng biết."
+          effects: { happiness: -5, heat: 3 }
+
+- id: fact_payoff_degree_recognised
+  status: draft
+  title: "Tấm bằng nước ngoài"
+  text: "Bạn nộp bằng tốt nghiệp ở nước ngoài để xin việc ở quê nhà. Hội đồng xét công nhận văn bằng xem xét bảng điểm rất kỹ, vì ngành của bạn không phải ngành nào cũng được công nhận như nhau."
+  when: 'facts.studied_abroad && !facts.migrated && age >= 24 && age <= 55'
+  scene: [desk]
+  weight: 2
+  once: true
+  choices:
+    - id: apply
+      label: "Nộp hồ sơ xin công nhận văn bằng"
+      outcomes:
+        - weight: 2
+          text: "Hội đồng công nhận bằng của bạn, và nhiều nơi mời bạn đến phỏng vấn. Những năm học xa nhà có giá trị thật."
+          effects: { knowledge: 2, money: 0.05, happiness: 3 }
+          odds:
+            - { when: 'knowledge >= 55', mult: 1.6, why: "bảng điểm của bạn rất tốt" }
+        - weight: 1
+          bad: true
+          text: "Hội đồng chỉ công nhận một phần và yêu cầu bạn học bổ sung vài môn. Bạn mất thêm một năm."
+          effects: { money: -0.04, happiness: -3 }
+    - id: skip
+      label: "Không xin công nhận, tự tìm việc bằng năng lực"
+      outcomes:
+        - weight: 1
+          text: "Bạn bỏ tờ bằng vào ngăn kéo, tự đi xin việc ở những nơi cần người thật sự giỏi."
+          effects: { happiness: 1, knowledge: 1 }
+
+- id: fact_payoff_degree_network
+  status: draft
+  title: "Bạn học năm xưa"
+  text: "Một người bạn cùng du học ngày trước nhắn cho bạn. Họ đang làm ở một công ty lớn và nhắc rằng nơi ấy cần người từng học ở nước ngoài."
+  when: 'facts.studied_abroad && age >= 26 && age <= 55'
+  scene: [desk, day]
+  weight: 2
+  once: true
+  choices:
+    - id: take_it
+      label: "Nhận lời giới thiệu và đi phỏng vấn"
+      outcomes:
+        - weight: 2
+          text: "Buổi phỏng vấn suôn sẻ. Người ta thích cách bạn nói chuyện và làm việc, thứ bạn học được từ những năm xa nhà."
+          effects: { money: 0.1, relations: 3, happiness: 3 }
+        - weight: 1
+          bad: true
+          text: "Vị trí bị giữ cho người khác từ trước. Bạn về mà vẫn tiếc, nhưng đã giữ được một mối quen."
+          effects: { relations: 2, happiness: -2 }
+    - id: decline
+      label: "Từ chối, bạn muốn ở lại chỗ đang làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn cảm ơn và từ chối. Người bạn cũ bảo đừng quên mình, và cả hai hẹn gặp khi có dịp."
+          effects: { happiness: 1 }
+
+- id: fact_payoff_route_tell_young
+  status: draft
+  title: "Chuyện đi nước ngoài kể lại"
+  text: "Một đứa em họ sắp tuổi trưởng thành hỏi bạn làm thế nào để đi nước ngoài. Bạn nhớ rất rõ con đường mình đã chọn, và cũng nhớ cả những chỗ đã làm bạn đau đầu."
+  when: 'facts.abroad_route != "" && age >= 28 && age <= 70'
+  scene: [hearth, day]
+  weight: 2
+  once: true
+  choices:
+    - id: honest
+      label: "Kể thật cả những chỗ khó và những chỗ may"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể cả những tháng chờ giấy tờ và những khoản tiền bất ngờ. Đứa em im lặng nghe rồi ghi lại tất cả."
+          effects: { relations: 3, happiness: 2 }
+    - id: encourage
+      label: "Khuyến khích em thử, kể mặt tốt nhiều hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói về nơi ở mới và những cơ hội. Đứa em sáng mắt lên, và bạn hơi áy náy vì đã bỏ bớt phần khó."
+          effects: { relations: 2, happiness: 1 }
+    - id: discourage
+      label: "Khuyên em ở lại, đừng đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói rằng mọi thứ xa nhà đều đắt hơn người ta nghĩ. Đứa em không vui, nhưng nhớ lời bạn."
+          effects: { relations: -1, happiness: -1 }
+
+- id: fact_payoff_route_pending_wait
+  status: draft
+  title: "Hồ sơ nằm trong ngăn kéo"
+  text: "Hồ sơ đi nước ngoài của bạn đã nằm ở đó nhiều tháng. Mỗi lần có thư, bạn hy vọng là tin tốt. Người nhà bắt đầu hỏi bạn còn đợi bao lâu nữa."
+  when: 'facts.abroad_route != "" && age >= 18 && age <= 60'
+  scene: [desk, envelope]
+  weight: 2
+  once: true
+  choices:
+    - id: keep_waiting
+      label: "Kiên nhẫn chờ tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn tiếp tục đi làm bình thường và tự nhủ cứ chờ. Mỗi tháng trôi qua là một tháng bạn không dám lên kế hoạch gì khác."
+          effects: { happiness: -2 }
+    - id: push
+      label: "Nhờ người quen hỏi giúp tiến độ hồ sơ"
+      outcomes:
+        - weight: 2
+          text: "Người quen gọi một cuộc điện thoại, và hồ sơ của bạn được đẩy lên đầu chồng giấy."
+          effects: { relations: -1, happiness: 2 }
+          odds:
+            - { when: 'relations >= 45', mult: 1.5, why: "bạn có nhiều người quen sẵn lòng giúp" }
+        - weight: 1
+          bad: true
+          text: "Cuộc hỏi thăm bị hiểu thành sự sốt ruột và làm hồ sơ chậm hơn."
+          effects: { happiness: -3 }
+    - id: drop
+      label: "Rút hồ sơ, tính chuyện ở lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn rút hồ sơ và thấy nhẹ người. Bạn dồn sức vào cuộc sống ở nơi mình đang đứng."
+          effects: { happiness: 2 }
+          facts: { clear: [abroad_route] }
+
+- id: fact_payoff_lives_with_mother
+  status: draft
+  title: "Căn nhà của mẹ"
+  text: "Từ ngày cha mẹ không sống chung, bạn lớn lên trong căn nhà của mẹ. Giờ bạn đã trưởng thành, mẹ ngồi nhìn bạn rất lâu rồi hỏi bạn có định dọn ra riêng không."
+  when: 'facts.lives_with == "mother" && age >= 20 && age <= 35'
+  scene: [hearth]
+  weight: 3
+  once: true
+  choices:
+    - id: stay
+      label: "Ở lại với mẹ thêm một thời gian"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại, phụ mẹ chuyện nhà cửa. Mẹ không nói gì, nhưng bạn thấy bà vui."
+          effects: { relations: 3, happiness: 2 }
+    - id: move_out
+      label: "Dọn ra ở riêng"
+      outcomes:
+        - weight: 1
+          text: "Bạn xếp đồ ra đi, mẹ đứng ở cửa nhìn theo. Hai mẹ con hẹn mỗi tuần sẽ ăn một bữa cùng nhau."
+          effects: { happiness: 1, relations: -1 }
+    - id: visit_father
+      label: "Nhân dịp này tìm lại cha"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến gặp cha lần đầu sau nhiều năm. Cuộc nói chuyện gượng gạo, nhưng cả hai đều hẹn sẽ còn gặp lại."
+          effects: { happiness: 2, relations: 2 }
+
+- id: fact_payoff_lives_with_father
+  status: draft
+  title: "Căn nhà của cha"
+  text: "Từ ngày cha mẹ không sống chung, bạn ở lại với cha. Hôm nay cha lặng lẽ kể cho bạn nghe những năm tháng một mình nuôi bạn, điều mà trước giờ ông chưa từng nhắc."
+  when: 'facts.lives_with == "father" && age >= 20 && age <= 40'
+  scene: [hearth, night]
+  weight: 3
+  once: true
+  choices:
+    - id: listen
+      label: "Ngồi lại nghe cha kể đến hết"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe đến khuya. Lần đầu bạn hiểu cha đã hy sinh nhiều thế nào, và hai người ngồi im rất lâu."
+          effects: { relations: 4, happiness: 3 }
+    - id: thank
+      label: "Cảm ơn cha và hứa sẽ lo lại cho cha"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói lời cảm ơn vụng về. Cha cười, nhưng bạn thấy mắt ông đỏ lên."
+          effects: { relations: 3, happiness: 2 }
+    - id: visit_mother
+      label: "Nhân dịp này tìm lại mẹ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến thăm mẹ sau nhiều năm xa cách. Hai bên đều lúng túng, nhưng mẹ giữ bạn lại ăn cơm."
+          effects: { happiness: 2, relations: 2 }
