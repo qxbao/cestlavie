@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=schema/facts.schema.json
+# Life facts (ADR 0012): named, persistent truths of a Life. Outcomes and Moments set and clear them
+# (`facts: { set: [..], set_values: {id: value}, clear: [..] }`); any `when` reads them as `facts.<id>`
+# (a flag) or `facts.<id> == "<value>"` (a fact with values).
+#
+# A fact (or one of its values) may list the Figure roles that no longer live with the player (`apart_from`):
+# the household caption and the scene leave them out and their attachment fades every year.
+
+# Attachment a Figure who is apart loses every year, and the level below which it does not fall.
+apart_fade: 3
+apart_floor: 10
+
+# The partner Figure (before the spouse). `same_sex` gives the share of new partners of the player's own sex
+# up to and including each year (the last share holds afterwards); promotion adds attachment, ending a
+# partnership takes it away.
+partner:
+  same_sex:
+    - { to: 1969, share: 0.005 }
+    - { to: 1999, share: 0.015 }
+    - { to: 2075, share: 0.035 }
+  promote_attachment: 10
+  end_attachment_loss: 40
+
+facts:
+  - id: parents_divorced
+    label: "Cha mẹ đã ly hôn"
+  - id: lives_with
+    values:
+      - { id: mother, label: "Sống cùng mẹ", apart_from: [father] }
+      - { id: father, label: "Sống cùng cha", apart_from: [mother] }
+  - id: dating
+    label: "Đang hẹn hò"

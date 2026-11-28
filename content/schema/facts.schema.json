@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "facts.yml",
+  "description": "Life facts (ADR 0012): named, persistent truths of a Life that outcomes set and clear and that any `when` reads as facts.<id> (a flag) or facts.<id> == \"<value>\" (a fact with values).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["facts"],
+  "properties": {
+    "apart_fade": { "type": "integer", "minimum": 0, "maximum": 100, "description": "attachment a Figure who is apart loses every year" },
+    "apart_floor": { "type": "integer", "minimum": 0, "maximum": 100, "description": "the attachment below which it does not fade" },
+    "partner": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "same_sex": {
+          "type": "array",
+          "description": "share of new partners of the player's own sex, up to and including each year `to` (increasing); the last share holds afterwards",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["to", "share"],
+            "properties": { "to": { "type": "integer" }, "share": { "type": "number", "minimum": 0, "maximum": 0.5 } }
+          }
+        },
+        "promote_attachment": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "end_attachment_loss": { "type": "integer", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+          "label": { "type": "string", "description": "Vietnamese line of a flag fact" },
+          "apart_from": { "type": "array", "items": { "type": "string" }, "description": "Figure roles that no longer live with the player while a flag fact is set" },
+          "values": {
+            "type": "array",
+            "description": "makes the fact carry one of these values instead of being a flag; each value has its own label",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "label"],
+              "properties": {
+                "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+                "label": { "type": "string" },
+                "apart_from": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

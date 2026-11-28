@@ -69,7 +69,8 @@ type Moment struct {
 	Once     *bool         `yaml:"once"`     // default true
 	Cooldown int           `yaml:"cooldown"` // with once: false, years before the same Moment can come again (0 = none)
 	Effects  MomentEffects `yaml:"effects"`
-	Tone     string        `yaml:"tone"` // default plain
+	Tone     string        `yaml:"tone"`  // default plain
+	Facts    *FactHook     `yaml:"facts"` // facts the Moment sets or clears (ADR 0012)
 
 	program *vm.Program
 	bucket  *bucket
@@ -259,7 +260,9 @@ func (b *Bundle) checkMoment(m *Moment) []error {
 			bad("when expression %q is invalid: %v", m.When, err)
 		}
 		m.program = p
+		errs = append(errs, b.checkFactRefs(fmt.Sprintf("moment %q when", m.ID), m.When)...)
 	}
+	errs = append(errs, b.checkFactHook(fmt.Sprintf("moment %q", m.ID), m.Facts)...)
 	if terr, period, ok := strings.Cut(m.Brief, "/"); ok {
 		from, to, _ := strings.Cut(period, "-")
 		f, err1 := strconv.Atoi(from)
@@ -329,7 +332,7 @@ func (b *Bundle) checkMomentConfig(add func(file string, err error)) {
 			bad("system_lines.figures[%d] needs roles, ages and a {name} placeholder", i)
 		}
 		for _, r := range f.Roles {
-			if !slices.Contains([]string{RoleMother, RoleFather, RoleSibling, RoleSpouse, RoleChild, RoleFriend, RoleEnemy, RoleAccomplice, RolePatron}, r) {
+			if !slices.Contains(Roles, r) {
 				bad("system_lines.figures[%d]: unknown role %q", i, r)
 			}
 		}

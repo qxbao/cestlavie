@@ -36,6 +36,7 @@ type deathInfo struct {
 	terr      *content.Territory
 	worldLine []*content.Scenario
 	figures   []Figure
+	facts     map[string]string // the dead Life's facts, readable by Afterlife cards
 }
 
 // afterIn is what a Soul brings into an Afterlife.

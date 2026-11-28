@@ -503,7 +503,7 @@ func snapshot(sl *engine.Soul) []byte {
 	l := sl.Life()
 	b, _ := json.Marshal(map[string]any{
 		"stage": sl.Stage(), "life_status": l.Status(), "lives": sl.Lives(), "lineage": sl.Lineage(),
-		"year": l.Year(), "age": l.Age(), "stats": l.Stats(), "skills": l.Skills(),
+		"year": l.Year(), "age": l.Age(), "stats": l.Stats(), "skills": l.Skills(), "facts": l.Facts(),
 	})
 	return b
 }
@@ -535,6 +535,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		Kalpa: int32(sl.Kalpa()), Scenarios: scenarioNames(sl.Content(), l.Scenarios()),
 		Identity: identityPB(l.Identity()),
 		Money:    moneyPB(l.Money()),
+		Facts:    factsPB(l.Facts()),
 	}
 	if sl.Stage() == engine.StageLife {
 		v.Residence = residencePB(sl.Content(), l.Residence(), l.Money().Year)
@@ -660,12 +661,20 @@ func figuresPB(fs []engine.Figure) []*pb.Figure {
 		figure := &pb.Figure{
 			Id: int32(f.ID), Name: f.Name, Role: f.Role, Age: int32(f.Age), Alive: f.Alive,
 			Attachment: int32(f.Attachment), Loyalty: int32(f.Loyalty), Blessing: int32(f.Blessing), Generation: int32(f.Generation),
-			Wealth: int32(f.Wealth), Money: f.Money, InheritedMoney: f.InheritedMoney,
+			Wealth: int32(f.Wealth), Money: f.Money, InheritedMoney: f.InheritedMoney, Apart: f.Apart,
 		}
 		for _, business := range f.InheritedBusinesses {
 			figure.InheritedBusinesses = append(figure.InheritedBusinesses, businessPB(business))
 		}
 		out = append(out, figure)
+	}
+	return out
+}
+
+func factsPB(fs []engine.FactView) []*pb.LifeFact {
+	var out []*pb.LifeFact
+	for _, f := range fs {
+		out = append(out, &pb.LifeFact{Id: f.ID, Label: f.Label, Value: f.Value})
 	}
 	return out
 }
@@ -686,7 +695,7 @@ func entryPB(e engine.Entry) *pb.Entry {
 	out := &pb.Entry{
 		EventId: e.EventID, Title: e.Title, Text: e.Text, Explanation: e.Explanation,
 		MoneyChange: e.MoneyChange, AfterlifeMoneyChange: e.AfterlifeMoneyChange,
-		Kind: e.Kind, Tone: e.Tone, Source: e.Source,
+		Kind: e.Kind, Tone: e.Tone, Source: e.Source, Pursuit: e.Pursuit,
 	}
 	if out.Kind == "" {
 		out.Kind = engine.KindEvent
@@ -725,6 +734,7 @@ func yearPB(sl *engine.Soul, y engine.Year) *pb.Year {
 		RealmStats: skillsPB(y.Realm), RealmId: y.RealmID, Picture: picturePB(y.Picture, sl.Content().Afterlife),
 		Money: moneyPB(y.Money), AfterlifeMoney: y.AfterlifeMoney, AfterlifeSpending: spendingPB(y.AfterlifeSpending),
 		Residence: residencePB(sl.Content(), y.Residence, y.Year),
+		Facts:     factsPB(y.Facts), FactsChanged: y.FactsChanged,
 	}
 	if out.Residence != nil {
 		addHistoryNotes(out.Residence, sl.Life().NewHistoryNotes(y.Residence, y.Year))

@@ -2,7 +2,7 @@ import { vi } from "./i18n";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Api } from "./api";
-import type { ChoiceTaken, Decision, Entry, Figure, LifeView, Residence, Year } from "./gen/cestlavie/v1/life_pb";
+import type { ChoiceTaken, Decision, Entry, Figure, LifeFact, LifeView, Residence, Year } from "./gen/cestlavie/v1/life_pb";
 
 export const SPEEDS = [1, 2, 4, 8, 16] as const;
 export type Speed = (typeof SPEEDS)[number];
@@ -78,6 +78,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const [feed, setFeed] = useState<FeedItem[]>([]);
   const [shown, setShown] = useState<ShownYear | null>(null); // the year the player is looking at
   const [roster, setRoster] = useState<Roster | null>(null);
+  const [facts, setFacts] = useState<LifeFact[]>([]);
   const [living, setLiving] = useState<Figure[]>([]); // the descendants and old enemies the Afterlife watches
   const [decision, setDecision] = useState<Decision | null>(null);
   const [dead, setDead] = useState(false);
@@ -195,6 +196,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       setShown(null);
       shownYear.current = 0;
       setRoster(res.life ? { year: res.life.year, figures: res.life.figures } : null);
+      setFacts(res.life?.facts ?? []);
       setLiving(res.life?.living ?? []);
       setLife(res.life ?? null);
     setSnapshot(res.life ?? null);
@@ -225,12 +227,19 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       const sameStage = next && stageOf(next) === displayedStage && life?.birthYear === next.birthYear;
       const card = scene ?? decision;
       const taken = card?.choices.find((c) => c.id === choiceId);
+      // A card that changes the Pursuit adds the same ledger line as a change the player made.
+      const pursuitLines = res.outcome.flatMap((e) => {
+        if (!e.pursuit) return [];
+        const [main = "", second = ""] = e.pursuit.split("|");
+        return [pursuitLine(res.life, main, second, shown?.age, !!shown?.realmId)];
+      });
       setFeed((f) => res.outcome.length || card ? [...f, {
         kind: "outcome", entries: res.outcome,
         decision: card?.title, choice: taken?.label, age: shown?.age, afterlife: !!shown?.realmId,
-      }] : f);
+      }, ...pursuitLines] : f);
       setSnapshot(next);
       setLife(next);
+      if (next) setFacts(next.facts ?? []);
       setQueue([]);
       setSkipping(false);
       setDead(false);
@@ -358,6 +367,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       setFeed((f) => [...f, { kind: "year", year, lifeNo }]);
       setShown(year);
       if (year.figures?.length) setRoster({ year: year.year, figures: year.figures });
+      if (year.factsChanged) setFacts(year.facts ?? []);
       if (year.living?.length) setLiving(year.living);
       setRevealed(0);
       setYearOpen(true);
@@ -419,10 +429,12 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       if (!last) return;
       let nextRoster: Roster | undefined;
       let nextLiving: Figure[] | undefined;
+      let nextFacts: LifeFact[] | undefined;
       const shownItems: FeedItem[] = [];
       for (const year of all) {
         shownItems.push({ kind: "year", year, lifeNo });
         if (year.figures?.length) nextRoster = { year: year.year, figures: year.figures };
+        if (year.factsChanged) nextFacts = year.facts ?? [];
         if (year.living?.length) nextLiving = year.living;
       }
       clock.elapsed = msPerYear;
@@ -431,6 +443,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       setFeed((f) => [...f, ...shownItems]);
       setShown(last);
       if (nextRoster) setRoster(nextRoster);
+      if (nextFacts) setFacts(nextFacts);
       if (nextLiving) setLiving(nextLiving);
       settle(last, true);
     };
@@ -514,7 +527,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   }, [auto, autoAcknowledge, autoChoices, pickedId, submitChoice]);
 
   return {
-    life, snapshot, living, feed, decision, dead: deathScreen, abided, stage, scene, paused, speed, shown, roster,
+    life, snapshot, living, feed, decision, dead: deathScreen, abided, stage, scene, paused, speed, shown, roster, facts,
     /** The year clock is running; the HUD bar follows `yearClock.progress()`, which never goes back within a year. */
     ticking, yearClock,
     /** Entries of the year in progress that the ledger shows (undefined: the last year is fully shown). */

@@ -91,6 +91,8 @@ type Env struct {
 	Occupation      string          `expr:"occupation"`
 	OccupationYears int             `expr:"occupation_years"`
 	Credentials     map[string]bool `expr:"credentials"`
+	// Facts holds every declared Life fact: a flag as a bool, a fact with values as its value ("" when unset).
+	Facts map[string]any `expr:"facts"`
 }
 
 // Life is the shared configuration of a Life (life.yml).
@@ -185,6 +187,12 @@ type Outcome struct {
 	Employment string `yaml:"employment"` // demote or dismiss the current Occupation
 	Credential string `yaml:"credential"`
 	MoveTo     string `yaml:"move_to"` // destination Territory of a successful move
+	// Facts sets and clears Life facts; Plan schedules a card for a later year; Pursuit sets the Pursuit;
+	// Partner adds, promotes or ends a partnership (ADR 0012).
+	Facts   *FactHook    `yaml:"facts"`
+	Plan    *PlanHook    `yaml:"plan"`
+	Pursuit *PursuitHook `yaml:"pursuit"`
+	Partner *PartnerHook `yaml:"partner"`
 }
 
 // Choice is one option of a decision card.
@@ -275,6 +283,7 @@ type Bundle struct {
 	Retirement       []RetirementRule
 	occupations      map[string]*Occupation
 	Credentials      []*Credential
+	Facts            FactConfig     // the declared Life facts and the household and partner settings (facts.yml)
 	Focuses          []*Focus       // age-banded Focus sets (focuses.yml)
 	FocusStatuses    []*FocusStatus // context lines of a Life without an Occupation
 	credentials      map[string]*Credential
@@ -304,6 +313,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	}
 
 	b.World = loadWorld(files, add)
+	b.loadFacts(files["facts.yml"], func(err error) { add("facts.yml", err) })
 	b.loadNames(files, add)
 	b.loadFuture(files, add)
 	b.loadBriefs(files, add)
@@ -379,6 +389,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 			add(s.file, err)
 		}
 	}
+	b.checkSpendHooks(add)
 	b.loadMoments(files, add)
 	b.loadAfterlifeMoments(files, add)
 	b.checkMomentConfig(add)
@@ -428,6 +439,7 @@ func (b *Bundle) checkEvent(e *Event) []error {
 			bad("when expression %q is invalid: %v", e.When, err)
 		}
 		e.program = p
+		errs = append(errs, b.checkFactRefs(fmt.Sprintf("event %q when", e.ID), e.When)...)
 	}
 	if terr, period, ok := strings.Cut(e.Brief, "/"); ok {
 		from, to, _ := strings.Cut(period, "-")
@@ -550,6 +562,22 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	}
 	errs = append(errs, b.checkOdds(eventID, where, o)...)
 	errs = append(errs, b.checkFigures(eventID, where, o)...)
+	errs = append(errs, b.checkHooks(e, where, o)...)
+	return errs
+}
+
+// checkHooks validates the fact, plan, Pursuit and partner hooks of an outcome. An Afterlife card only sets the
+// Realm Pursuit: facts, plans and partnerships belong to a Life.
+func (b *Bundle) checkHooks(e *Event, where string, o *Outcome) []error {
+	at := fmt.Sprintf("event %q %s", e.ID, where)
+	var errs []error
+	if len(e.Realms) != 0 && (o.Facts != nil || o.Plan != nil || o.Partner != nil) {
+		errs = append(errs, fmt.Errorf("%s: facts, plan and partner hooks require a Life card", at))
+	}
+	errs = append(errs, b.checkFactHook(at, o.Facts)...)
+	errs = append(errs, b.checkPlanHook(at, o.Plan)...)
+	errs = append(errs, b.checkPursuitHook(at, o.Pursuit)...)
+	errs = append(errs, b.checkPartnerHook(at, o.Partner)...)
 	return errs
 }
 

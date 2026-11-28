@@ -16,7 +16,7 @@ const CANDLES: Record<Rite, number[]> = {
 };
 const SMOKY: Rite[] = ["buddhist", "folk", "hindu", "other"];
 
-const MOURNER_ROLES = ["mother", "father", "sibling", "spouse", "child", "friend", "patron"];
+const MOURNER_ROLES = ["mother", "father", "sibling", "partner", "spouse", "child", "friend", "patron"];
 const mourners = (figures: Figure[]) =>
   figures.filter((f) => f.alive && MOURNER_ROLES.includes(f.role)).sort((a, b) => b.attachment - a.attachment);
 

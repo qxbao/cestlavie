@@ -35,7 +35,7 @@ export function LifeRecord({ life, moments, features }: { life: LifeView; moment
   const money = life.money;
   const unit = money?.currencyUnit || money?.currencySymbol || "";
   const children = life.figures.filter((f) => f.role === "child").length;
-  const living = life.figures.filter((f) => f.alive && f.role !== "enemy" && f.role !== "accomplice").length;
+  const living = life.figures.filter((f) => f.alive && f.role !== "enemy" && f.role !== "accomplice" && f.role !== "ex").length;
   const pursuit = life.pursuits.find((p) => p.id === life.pursuitMain)?.name;
   const work = life.work;
   const people = life.figures.filter((f) => f.role !== "enemy" || !f.alive).slice(0, 10);

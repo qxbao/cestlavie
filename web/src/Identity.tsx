@@ -1,5 +1,5 @@
 import { Fragment, useLayoutEffect, useMemo, useRef, type ReactNode } from "react";
-import type { Identity, RealmView, Residence, RoleView, WorkView } from "./gen/cestlavie/v1/life_pb";
+import type { Identity, LifeFact, RealmView, Residence, RoleView, WorkView } from "./gen/cestlavie/v1/life_pb";
 import { label, vi } from "./i18n";
 import { blit } from "./scene/blit";
 import { composePortrait, type LifePortraitAppearance } from "./scene/composePortrait";
@@ -66,9 +66,9 @@ function IncomeDots({ fifth }: { fifth: number }) {
   );
 }
 
-export function LifeIdentity({ identity, portrait, birth, residence, work, faith, incomeFifth }: {
+export function LifeIdentity({ identity, portrait, birth, residence, work, faith, incomeFifth, facts }: {
   identity: Identity; portrait?: LifePortraitAppearance; birth?: { year: number; place: string };
-  residence?: Residence; work?: WorkView; faith?: string; incomeFifth?: number;
+  residence?: Residence; work?: WorkView; faith?: string; incomeFifth?: number; facts?: LifeFact[];
 }) {
   const { age, costume, era, work: look } = portrait ?? {};
   const { occupation, outfit, retired } = look ?? {};
@@ -90,6 +90,7 @@ export function LifeIdentity({ identity, portrait, birth, residence, work, faith
     job ? [f.occupation, job] : undefined,
     [f.temperament, label(vi.identity.temperaments, identity.temperament)],
     [f.gifts, identity.gifts.map((gift) => label(vi.skills, gift)).join(", ") || vi.identity.noGifts],
+    facts?.length ? [f.facts, facts.map((fact) => fact.label).join(" · ")] : undefined,
   ] as ([string, ReactNode] | undefined)[]).filter((row): row is [string, ReactNode] => !!row);
   // The Can Chi seal sits in the page like red ink pressed into the paper: large, faint, behind the text.
   const stamp = seal && (

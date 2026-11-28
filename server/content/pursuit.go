@@ -20,9 +20,11 @@ const (
 	RoleMother     = "mother"
 	RoleFather     = "father"
 	RoleSibling    = "sibling"
+	RolePartner    = "partner" // a Figure the Life is courting or living with before marriage
 	RoleSpouse     = "spouse"
 	RoleChild      = "child"
 	RoleFriend     = "friend"
+	RoleEx         = "ex" // a former partner or spouse (a partnership that ended)
 	RoleEnemy      = "enemy"
 	RoleAccomplice = "accomplice"
 	RolePatron     = "patron"
@@ -30,11 +32,11 @@ const (
 
 // Roles lists every Figure role in a fixed order (also the keys of Env.Alive).
 var Roles = []string{
-	RoleMother, RoleFather, RoleSibling, RoleSpouse, RoleChild, RoleFriend, RoleEnemy, RoleAccomplice, RolePatron,
+	RoleMother, RoleFather, RoleSibling, RolePartner, RoleSpouse, RoleChild, RoleFriend, RoleEx, RoleEnemy, RoleAccomplice, RolePatron,
 }
 
 // addableRoles can be added by content.
-var addableRoles = []string{RoleSpouse, RoleFriend, RoleEnemy, RoleAccomplice, RolePatron}
+var addableRoles = []string{RolePartner, RoleSpouse, RoleFriend, RoleEnemy, RoleAccomplice, RolePatron}
 
 // Growth is what a Pursuit changes every year: stats and Skills.
 type Growth struct {
@@ -156,6 +158,9 @@ func (b *Bundle) loadPursuits(raw []byte, ok bool, add func(error)) {
 			if err != nil {
 				bad("when expression %q is invalid: %v", p.When, err)
 			}
+			for _, err := range b.checkFactRefs("pursuit "+p.ID, p.When) {
+				add(err)
+			}
 			p.program = prog
 		}
 		if p.Default {
@@ -204,6 +209,7 @@ func (b *Bundle) checkOdds(eventID, where string, o *Outcome) []error {
 				errs = append(errs, fmt.Errorf("event %q %s: odds[%d] expression %q is invalid: %v", eventID, where, i, od.When, err))
 			}
 			od.program = p
+			errs = append(errs, b.checkFactRefs(fmt.Sprintf("event %q %s: odds[%d]", eventID, where, i), od.When)...)
 		}
 	}
 	return errs

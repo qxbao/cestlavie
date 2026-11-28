@@ -110,8 +110,9 @@ func (l *Life) picture(tags []string) *Picture {
 	p := &Picture{Kind: PictureLife}
 	p.Setting, p.Era, p.Costume = v.SettingAt(l.terr.ID, l.year)
 	p.draw(v, l.seed^uint64(l.birthYear), uint64(l.year)) // the seed keeps two Lives of one year apart; the draw does not touch the Life RNG
+	apart := l.apartRoles()
 	for _, f := range l.figures {
-		if f.Alive {
+		if f.Alive && !apart[f.Role] {
 			p.Figures = append(p.Figures, PictureFigure{Role: f.Role, Age: f.Age})
 		}
 	}

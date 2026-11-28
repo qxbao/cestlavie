@@ -36,6 +36,16 @@
             "money": { "type": "number", "minimum": -0.1, "maximum": 0.1 }
           }
         },
+        "facts": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Life facts the Moment sets or clears (facts.yml)",
+          "properties": {
+            "set": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+            "set_values": { "type": "object", "additionalProperties": { "type": "string" } },
+            "clear": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+          }
+        },
         "tone": { "enum": ["good", "hard", "plain"], "default": "plain", "description": "how the ledger colours the line" },
         "sensitive": { "type": "boolean" },
         "scene": { "type": "array", "items": { "type": "string", "pattern": "^[a-z_]+$" } }

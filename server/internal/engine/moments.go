@@ -93,6 +93,7 @@ func (l *Life) applyMoment(m *content.Moment) Entry {
 		e.MoneyChange = m.Effects.Money * l.market.medianIncome
 		l.changeMoney(e.MoneyChange)
 	}
+	l.setFacts(m.Facts)
 	return e
 }
 

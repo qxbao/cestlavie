@@ -27,14 +27,24 @@ type Figure struct {
 	InheritedBusinesses []BusinessHolding  `json:"inherited_businesses,omitempty"`
 	// Blessing and Generation matter for the living world an Afterlife watches: a blessing (+) or haunting (-)
 	// the Soul laid on the Figure, and how far a descendant is from the dead Life (0 = not a descendant).
-	Blessing      int `json:"blessing,omitempty"`
-	Generation    int `json:"generation,omitempty"`
+	Blessing   int `json:"blessing,omitempty"`
+	Generation int `json:"generation,omitempty"`
+	// Apart: the Figure no longer lives with the player (a Life fact says so); their attachment fades yearly.
+	Apart         bool `json:"apart,omitempty"`
 	paternal      *BirthParent
 	lineageParent int // the resident parent's Figure ID for a child born during lineage simulation
 }
 
 // Figures returns a copy of the roster (the living and the dead, in the order they appeared).
-func (l *Life) Figures() []Figure { return cloneFigures(l.figures) }
+func (l *Life) Figures() []Figure {
+	out := cloneFigures(l.figures)
+	if apart := l.apartRoles(); apart != nil {
+		for i := range out {
+			out[i].Apart = out[i].Alive && apart[out[i].Role]
+		}
+	}
+	return out
+}
 
 func cloneFigures(figures []Figure) []Figure {
 	out := slices.Clone(figures)
@@ -46,6 +56,7 @@ func cloneFigures(figures []Figure) []Figure {
 
 // defaults of a Figure met through a Pursuit: attachment, loyalty.
 var meetDefaults = map[string][2]int{
+	content.RolePartner:    {55, 65},
 	content.RoleSpouse:     {60, 70},
 	content.RoleFriend:     {40, 60},
 	content.RoleEnemy:      {10, 10},
@@ -99,6 +110,11 @@ func (f *Figure) takeSurname(surname string) {
 }
 
 func (l *Life) newFigure(role string, age, attachment, loyalty int) *Figure {
+	return l.newFigureAs(role, age, attachment, loyalty, "")
+}
+
+// newFigureAs is newFigure with the sex fixed ("" = the role's own rule or the Territory–year's birth ratio).
+func (l *Life) newFigureAs(role string, age, attachment, loyalty int, fixedSex string) *Figure {
 	year := l.year - age
 	seed := l.rng.Uint64()
 	rng := newRand(seed)
@@ -134,6 +150,9 @@ func (l *Life) newFigure(role string, age, attachment, loyalty int) *Figure {
 			}
 		}
 	}
+	if fixedSex != "" {
+		sex = fixedSex
+	}
 	faith, standing = namingBackground(newRand(mix(seed, 0, 16)), ty, faith, standing)
 	name := l.c.DrawName(rng, l.terr.ID, year, sex, faith, standing, father.Name)
 	l.figures = append(l.figures, Figure{
@@ -149,16 +168,8 @@ func (l *Life) newFigure(role string, age, attachment, loyalty int) *Figure {
 	if role == content.RoleChild {
 		f.paternal = &father
 	}
-	if role == content.RoleSpouse && westernMarriage(l.terr.ID, l.year, mix(l.seed, f.ID, 15)) {
-		if sex == "female" {
-			f.takeSurname(l.identity.BirthName.Surname)
-		} else {
-			id := &l.identity
-			id.MarriedSurname = f.BirthName.Surname
-			if id.override == "" {
-				id.Name = id.BirthName.Given + " " + id.MarriedSurname
-			}
-		}
+	if role == content.RoleSpouse {
+		l.marryNames(f)
 	}
 	return f
 }
@@ -237,6 +248,7 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 	text := func(t, name string) string { return strings.ReplaceAll(t, "{name}", name) }
 	m := &l.terr.At(l.year).Mortality
 	var out []Entry
+	l.fadeApart()
 	n := len(l.figures) // Figures added below do not age in the year they appear
 	for i := range n {
 		f := &l.figures[i]

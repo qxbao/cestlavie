@@ -65,6 +65,13 @@
       "properties": {
         "price": {"$ref": "#/$defs/nonnegative"}, "max_per_year": {"type": "integer", "minimum": 1},
         "move_to": {"type": "string", "minLength": 1},
+        "plan": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["event", "in_years"],
+          "description": "Schedules a Life card for in_years years ahead (a row that promises a card next year).",
+          "properties": { "event": { "type": "string" }, "in_years": { "type": "integer", "minimum": 1 } }
+        },
         "when": {"type": "string"}, "dark": {"type": "boolean"}, "risk": {"$ref": "#/$defs/risk"},
         "effects": {"$ref": "#/$defs/effects"}, "deed": {"$ref": "#/$defs/id"}, "hobby": {"$ref": "#/$defs/id"},
         "habit": {"$ref": "#/$defs/id"}

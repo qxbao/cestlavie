@@ -86,6 +86,8 @@ type Entry struct {
 	Kind   string `json:"kind,omitempty"`
 	Tone   string `json:"tone,omitempty"`
 	Source string `json:"source,omitempty"`
+	// Pursuit is "main|secondary" when the card changed the Pursuit (the ledger shows it like a player's change).
+	Pursuit string `json:"pursuit,omitempty"`
 }
 
 // Risk labels of a choice: qualitative, never a percentage.
@@ -144,6 +146,9 @@ type Year struct {
 	RealmID string         `json:"realm_id,omitempty"`
 	Picture *Picture       `json:"scene_picture,omitempty"` // the scene of the year (that of the card when there is one)
 	Work    WorkView       `json:"work,omitzero"`
+	// Facts are the Life facts, only in years where they changed (FactsChanged tells an empty list from an unchanged one).
+	Facts        []FactView `json:"facts,omitempty"`
+	FactsChanged bool       `json:"facts_changed,omitempty"`
 }
 
 // Life is a running Life.
@@ -201,6 +206,10 @@ type Life struct {
 	credentials     map[string]bool
 	credentialYear  int
 	focus           string
+	facts           map[string]string // Life facts: a flag holds "true", a fact with values its value (ADR 0012)
+	factEnvCache    map[string]any
+	factsDirty      bool // the facts changed since the last Year snapshot
+	plans           []plan
 }
 
 // Start begins a new Life. The zero Birth draws the year (uniformly over the World range) and
@@ -590,6 +599,10 @@ func (l *Life) seal(y *Year) {
 		y.Figures = l.Figures()
 		l.figDirty = false
 	}
+	if l.factsDirty {
+		y.Facts, y.FactsChanged = l.Facts(), true
+		l.factsDirty = false
+	}
 	l.happySum += l.stats.Happiness
 	l.lifeHappiness = append(l.lifeHappiness, int32(y.Stats.Happiness))
 	l.yearsSeen++
@@ -623,7 +636,7 @@ func (l *Life) envAt(year int) content.Env {
 		Relations: l.stats.Relations, Knowledge: l.stats.Knowledge,
 		Wealth: wealth, Power: l.stats.Power, Renown: l.stats.Renown,
 		Heat: l.stats.Heat, Underworld: l.stats.Underworld, Devotion: l.stats.Devotion, Faith: l.faith, Branch: l.branch,
-		Skills: l.skills, Alive: alive,
+		Skills: l.skills, Alive: alive, Facts: l.factEnv(),
 		Standing: l.origin.Standing, Territory: l.terr.ID, Polity: l.terr.PolityAt(year).ID,
 		Sex:     l.origin.Sex,
 		Pursuit: l.main, Secondary: l.second, Memory: l.memory, Familiar: l.familiarIf(),
@@ -645,6 +658,9 @@ func (l *Life) pickEvent() *content.Event {
 		if e := l.c.Event(id); e != nil && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) {
 			return e
 		}
+	}
+	if e := l.duePlan(jobID); e != nil {
+		return e
 	}
 	if l.rng.Float64() >= l.c.Life.EventChance {
 		return nil
@@ -746,6 +762,12 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	if pick.Then != "" {
 		l.queue = append(l.queue, pick.Then)
 	}
+	l.setFacts(pick.Facts)
+	if pick.Plan != nil {
+		l.schedule(pick.Plan, l.year)
+	}
+	l.hookPartner(pick.Partner)
+	l.hookPursuit(pick.Pursuit, &e)
 	l.moveTo(pick.MoveTo, l.year, &e)
 	return e
 }

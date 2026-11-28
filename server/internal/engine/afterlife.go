@@ -117,7 +117,7 @@ func (a *Afterlife) Pending() *Decision {
 }
 
 func (a *Afterlife) env() content.Env {
-	env := content.Env{Year: a.year, Age: a.year, Realm: a.realm.ID, Soul: a.stats, Familiar: a.familiar}
+	env := content.Env{Year: a.year, Age: a.year, Realm: a.realm.ID, Soul: a.stats, Familiar: a.familiar, Facts: a.c.FactEnv(a.death.facts)}
 	if a.role != nil {
 		env.Role, env.Rank = a.role.ID, a.role.Ranks[a.rank].ID
 	}
@@ -251,6 +251,25 @@ func (a *Afterlife) SetPursuit(year int, main, second string) error {
 	}
 	a.main, a.second = main, second
 	return nil
+}
+
+// hookPursuit applies a `pursuit` hook to the Realm Pursuit like SetPursuit does; an unavailable one is skipped.
+func (a *Afterlife) hookPursuit(h *content.PursuitHook, e *Entry) {
+	if h == nil {
+		return
+	}
+	if pm := a.pursuit(h.Main); pm == nil || !a.available(pm) {
+		return
+	}
+	second := h.Secondary
+	if ps := a.pursuit(second); second != "" && (ps == nil || !a.available(ps) || second == h.Main || ps.To != "" || ps.Gate || ps.Abide) {
+		second = ""
+	}
+	if a.main == h.Main && a.second == second {
+		return
+	}
+	a.main, a.second = h.Main, second
+	e.Pursuit = h.Main + "|" + second
 }
 
 // over reports whether the Afterlife has ended: the second death, an overthrow, the Rebirth Gate or Abiding.
@@ -544,6 +563,7 @@ func (a *Afterlife) resolve(eventID, title string, outs []content.Outcome, fromC
 	if pick.Then != "" {
 		a.queue = append(a.queue, pick.Then)
 	}
+	a.hookPursuit(pick.Pursuit, &e)
 	return e
 }
 

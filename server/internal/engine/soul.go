@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"maps"
 	"math/rand/v2"
 	"slices"
 	"strconv"
@@ -553,6 +554,11 @@ func (s *Soul) Choose(id string) ([]Entry, error) {
 	entries, err := s.choose(id)
 	if err == nil {
 		s.record(lives, title, label, entries)
+		for _, e := range entries {
+			if main, second, ok := strings.Cut(e.Pursuit, "|"); ok && s.lives == lives {
+				s.recordPursuit(main, second)
+			}
+		}
 	}
 	return entries, err
 }
@@ -678,7 +684,7 @@ func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
 		return []Entry{e}, nil
 	}
 	in := afterIn{
-		death: deathInfo{year: s.life.Year(), terr: s.life.terr, figures: s.life.Figures(),
+		death: deathInfo{year: s.life.Year(), terr: s.life.terr, figures: s.life.Figures(), facts: maps.Clone(s.life.facts),
 			faith: s.life.Faith(), standing: s.life.Origin().Standing, worldLine: s.life.worldLine},
 		endSeen:  s.life.endFired,
 		familiar: len(s.kin),

@@ -133,6 +133,31 @@ The structure is reproduced here; the wording is our own summary.
 - **Data:** a relevance order for "Nên làm lúc này".
 - **Mechanics:** Lifestyle settings (where savings are kept, gift-giving level, child surname, insurance, diet), recurring automatic spends, and plan rows that schedule next year's card.
 
+
+## 4c. Starting and running a business (from 1in8b's update notes and the dialog, 2026-11-28)
+
+Not played through. The structure below is summarised from 1in8b's public update notes and the Spend dialog's plan row.
+
+- **Entry.** A plan row "Tìm hiểu việc khởi nghiệp", free of charge, schedules a card for the next year, and that card offers business types. Businesses are not a long list of purchases.
+- **Which types are offered.** The offer fits the Life's background and setting:
+  - **Past work:** a pharmacist of some years can open a neighbourhood pharmacy; an artist, dancer or writer of three or more years can open a school of their art.
+  - **Place:** franchises (fried chicken, café, bakery, convenience store) in Korea; small bars, izakaya or karaoke where they are common.
+  - **Era:** no private business in the years it was banned (socialist states, Vietnam included); the chance returns in the year the law allows it again.
+- **Setting up.** A card asks whether to hire staff, and shows what the current job pays each year so the player can compare.
+- **Running it.**
+  - Every year brings a "good year" or "hard year" line.
+  - Closure rates per business type follow real data. The user adds that the risk also depends on education.
+  - A first-year failure is told a few months after opening.
+  - After the fifth year, a business in the Life's former trade notes that the experience helped.
+- **Growing it.** A small shop can become a company with staff and then a leading national company, which a recession no longer closes. The scene draws the real workplace: clinic, office, factory.
+- **Money.** The business can be pledged as collateral for loans. It counts in net worth at a fair value. Opening an office or company opens a bank account. The Life holds stakes in at most two businesses.
+- **Ending it.**
+  - Close it from the Spend dialog at any time.
+  - Sell it close to its value.
+  - Hand the clients of an office to another office for a sum.
+  - Hand it to one of the adult children nearby, chosen by the player.
+  - Pausing work for childcare or health leads to a transfer or a closure.
+
 ## 5. End of a life
 
 1. **Last moments**: a full-screen sequence of pixel scenes from the life's highlights, each with the age and a one-line caption. A dotted progress bar runs underneath; it advances on a tap or on its own, and Skip is always shown.

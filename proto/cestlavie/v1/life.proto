@@ -77,6 +77,8 @@ message Entry {
   string kind = 9;
   string tone = 10; // "good" | "hard" | "plain"
   string source = 11; // the data source of a statistic line (empty otherwise), to be shown with it
+  // "main|secondary" Pursuit ids when this card changed the Pursuit: the client adds the ledger line for the change.
+  string pursuit = 12;
 }
 
 message CurrencyConversion {
@@ -322,6 +324,14 @@ message Figure {
   double money = 11; // constant international dollars
   double inherited_money = 12; // part of Money inherited from the dead Life
   repeated BusinessHolding inherited_businesses = 13;
+  bool apart = 14; // no longer lives with the player (a Life fact says so); attachment fades each year
+}
+
+// A Life fact the Life holds (ADR 0012): a flag shows its own label, a fact with a value the label of that value.
+message LifeFact {
+  string id = 1;
+  string label = 2; // Vietnamese
+  string value = 3; // the value id for a fact with values, empty for a flag
 }
 
 message PursuitInfo {
@@ -459,6 +469,9 @@ message Year {
   InvestmentView investments = 19; // use the options of the year on screen
   string death_cause = 20; // cause id, set in the final mortal year
   Residence residence = 21; // Life only, for the year on screen
+  // The Life facts, only in years where they changed; facts_changed tells an emptied list from an unchanged one.
+  repeated LifeFact facts = 22;
+  bool facts_changed = 23;
 }
 
 // The verdict of Judgment, shown as a qualitative scene (no numbers).
@@ -573,6 +586,7 @@ message LifeView {
   double birth_life_expectancy = 49;
   repeated int32 life_happiness = 50; // yearly Happiness, indexed by age
   repeated double cohort_survival = 51; // fraction surviving to each exact age, starting at 0
+  repeated LifeFact facts = 52; // the Life facts held now, in the order content declares them
 }
 
 message CreateGuestSoulRequest {

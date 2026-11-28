@@ -1,0 +1,155 @@
+package engine_test
+
+import (
+	"slices"
+	"strings"
+	"testing"
+
+	"cestlavie/server/content"
+	"cestlavie/server/internal/engine"
+)
+
+// driveTo plays a Soul on, answering every card with its first option, until the pending card is `id`.
+func driveTo(t *testing.T, s *engine.Soul, log []string, id string) ([]string, bool) {
+	t.Helper()
+	for range 200 {
+		s.AdvanceToDecision()
+		p := s.Pending()
+		if p == nil || s.Stage() != engine.StageLife {
+			return log, false
+		}
+		if p.EventID == id {
+			return log, true
+		}
+		log = append(log, p.Choices[0].ID)
+		if _, err := s.Choose(p.Choices[0].ID); err != nil {
+			t.Fatal(err)
+		}
+	}
+	return log, false
+}
+
+func figureOf(l *engine.Life, role string) (engine.Figure, bool) {
+	for _, f := range l.Figures() {
+		if f.Alive && f.Role == role {
+			return f, true
+		}
+	}
+	return engine.Figure{}, false
+}
+
+// A card of the example arc (content/events/facts_examples.yml) sets facts, a plan and a partner; later cards read
+// the facts in their odds, the planned card arrives two years on, also after a reload from the choice log.
+func TestLifeFactsPlanAndPartnerSurviveReload(t *testing.T) {
+	t.Parallel()
+	c := loadSample(t)
+	birth := engine.Birth{Year: 1975, Territory: "uk"}
+	var s *engine.Soul
+	var seed uint64
+	var log []string
+	for seed = 1; ; seed++ {
+		if seed > 200 {
+			t.Fatal("no seed reaches the first example card")
+		}
+		var err error
+		if s, err = engine.StartSoul(c, seed, birth); err != nil {
+			t.Fatal(err)
+		}
+		var ok bool
+		if log, ok = driveTo(t, s, nil, "facts_example_split"); ok {
+			break
+		}
+	}
+	atSplit, startYear := slices.Clone(log), s.Life().Year()
+
+	if _, err := s.Choose("mother"); err != nil {
+		t.Fatal(err)
+	}
+	log = append(log, "mother")
+	var labels []string
+	for _, f := range s.Life().Facts() {
+		labels = append(labels, f.Label)
+	}
+	if want := []string{"Cha mẹ đã ly hôn", "Sống cùng mẹ"}; !slices.Equal(labels, want) {
+		t.Fatalf("facts after the choice = %v, want %v", labels, want)
+	}
+	if father, _ := figureOf(s.Life(), content.RoleFather); !father.Apart {
+		t.Error("the father lives apart once the player lives with the mother")
+	}
+
+	// The plan: the next card arrives exactly two years later, whatever else was drawn in between.
+	log, ok := driveTo(t, s, log, "facts_example_next")
+	if !ok || s.Life().Year() != startYear+2 {
+		t.Fatalf("planned card not pending at %d (year %d)", startYear+2, s.Life().Year())
+	}
+	loved, err := s.Choose("love")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(loved) != 1 || !strings.Contains(loved[0].Text, "nhà mẹ") {
+		t.Errorf("the outcome reads facts.lives_with in its odds: %+v", loved)
+	}
+	log = append(log, "love")
+	if p, ok := figureOf(s.Life(), content.RolePartner); !ok || p.Apart {
+		t.Fatalf("the card adds a partner who is not apart: %+v", p)
+	}
+	log, ok = driveTo(t, s, log, "facts_example_commit") // the `then` of the card above, gated by facts.dating and alive.partner
+	if !ok {
+		t.Fatal("the partner card did not follow")
+	}
+	if _, err := s.Choose("marry"); err != nil {
+		t.Fatal(err)
+	}
+	log = append(log, "marry")
+	if _, ok := figureOf(s.Life(), content.RolePartner); ok {
+		t.Error("the partner became the spouse")
+	}
+	if _, ok := figureOf(s.Life(), content.RoleSpouse); !ok {
+		t.Error("no spouse after promotion")
+	}
+	for _, f := range s.Life().Facts() {
+		if f.ID == "dating" {
+			t.Error("the dating fact was cleared by the wedding")
+		}
+	}
+
+	// Reload from the choice log: same facts and roster; and a plan reloaded mid-way still fires on time.
+	origin := s.Life().Origin()
+	again, err := engine.ReplaySoul(c, seed, engine.Birth{Year: origin.Year, Territory: origin.Territory}, log)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(again.Life().Facts(), s.Life().Facts()) || len(again.Life().Figures()) != len(s.Life().Figures()) {
+		t.Error("replay differs from the live Life")
+	}
+	midLog := append(slices.Clone(atSplit), "father")
+	mid, err := engine.ReplaySoul(c, seed, engine.Birth{Year: origin.Year, Territory: origin.Territory}, midLog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	midLog, ok = driveTo(t, mid, midLog, "facts_example_next")
+	if !ok || mid.Life().Year() != startYear+2 {
+		t.Fatalf("after a reload the planned card is pending at year %d, want %d", mid.Life().Year(), startYear+2)
+	}
+	if _, err := mid.Choose("study"); err != nil {
+		t.Fatal(err)
+	}
+	midLog = append(midLog, "study")
+	if main, _ := mid.Life().Pursuit(); main != "study" {
+		t.Errorf("pursuit hook: main = %q, want study", main)
+	}
+	// The Pursuit change is a ledger line like a player's one, and a reload keeps it.
+	reloaded, err := engine.ReplaySoul(c, seed, engine.Birth{Year: origin.Year, Territory: origin.Territory}, midLog)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var ledger []string
+	for _, tk := range reloaded.TakenChoices() {
+		if tk.Kind == "pursuit" {
+			ledger = append(ledger, tk.Label)
+		}
+	}
+	if !slices.Equal(ledger, []string{"study|"}) {
+		t.Errorf("pursuit ledger lines = %v, want [study|]", ledger)
+	}
+}

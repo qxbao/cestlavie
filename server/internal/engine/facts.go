@@ -1,0 +1,234 @@
+package engine
+
+import (
+	"slices"
+
+	"cestlavie/server/content"
+)
+
+// Life facts (ADR 0012): named, persistent truths of a Life. They are part of the Life's state, so a replay
+// from the choice log rebuilds them like everything else; nothing here draws from the Life's RNG.
+
+// FactView is one fact as the client shows it: a flag reads as its label, a fact with a value as that value's label.
+type FactView struct {
+	ID    string `json:"id"`
+	Label string `json:"label"`
+	Value string `json:"value,omitempty"`
+}
+
+// plan is a card scheduled for a year (from a `plan` hook).
+type plan struct {
+	event string
+	year  int
+}
+
+// Facts returns the facts the Life holds now, in the order facts.yml declares them.
+func (l *Life) Facts() []FactView { return factViews(l.c, l.facts) }
+
+func factViews(c *content.Bundle, state map[string]string) []FactView {
+	var out []FactView
+	for _, def := range c.Facts.Facts {
+		v, set := state[def.ID]
+		if !set {
+			continue
+		}
+		view := FactView{ID: def.ID, Label: def.Label}
+		if len(def.Values) > 0 {
+			fv := def.Value(v)
+			if fv == nil {
+				continue
+			}
+			view.Label, view.Value = fv.Label, v
+		}
+		out = append(out, view)
+	}
+	return out
+}
+
+// factEnv is the `facts` map of the environment, rebuilt only when a fact changes.
+func (l *Life) factEnv() map[string]any {
+	if l.factEnvCache == nil {
+		l.factEnvCache = l.c.FactEnv(l.facts)
+	}
+	return l.factEnvCache
+}
+
+// apartRoles are the Figure roles that do not live with the Life now (nil when none).
+func (l *Life) apartRoles() map[string]bool {
+	if len(l.facts) == 0 {
+		return nil
+	}
+	return l.c.ApartRoles(l.facts)
+}
+
+// setFacts applies a `facts` hook: set flags, then values, then clears. The roster and the facts are re-sent
+// to the client when something changed.
+func (l *Life) setFacts(h *content.FactHook) {
+	if h == nil {
+		return
+	}
+	changed := false
+	put := func(id, v string) {
+		if old, ok := l.facts[id]; !ok || old != v {
+			if l.facts == nil {
+				l.facts = map[string]string{}
+			}
+			l.facts[id] = v
+			changed = true
+		}
+	}
+	for _, id := range h.Set {
+		put(id, "true")
+	}
+	for _, id := range sortedStringKeys(h.SetValues) {
+		put(id, h.SetValues[id])
+	}
+	for _, id := range h.Clear {
+		if _, ok := l.facts[id]; ok {
+			delete(l.facts, id)
+			changed = true
+		}
+	}
+	if changed {
+		l.factEnvCache = nil
+		l.factsDirty, l.figDirty = true, true
+	}
+}
+
+func sortedStringKeys(m map[string]string) []string {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	slices.Sort(keys)
+	return keys
+}
+
+// fadeApart lowers the attachment of every living Figure who does not live with the Life, down to the content floor.
+func (l *Life) fadeApart() {
+	apart := l.apartRoles()
+	if apart == nil {
+		return
+	}
+	cfg := l.c.Facts
+	for i := range l.figures {
+		f := &l.figures[i]
+		if f.Alive && apart[f.Role] && f.Attachment > cfg.ApartFloor && cfg.ApartFade > 0 {
+			f.Attachment = max(cfg.ApartFloor, f.Attachment-cfg.ApartFade)
+			l.figDirty = true
+		}
+	}
+}
+
+// schedule applies a `plan` hook: the card is due InYears after `from`.
+func (l *Life) schedule(h *content.PlanHook, from int) {
+	if h != nil {
+		l.plans = append(l.plans, plan{event: h.Event, year: from + h.InYears})
+	}
+}
+
+// duePlan takes the first scheduled card that is due; one that can no longer be drawn here is dropped.
+func (l *Life) duePlan(jobID string) *content.Event {
+	for i := 0; i < len(l.plans); {
+		p := l.plans[i]
+		if p.year > l.year {
+			i++
+			continue
+		}
+		l.plans = slices.Delete(l.plans, i, i+1)
+		if e := l.c.Event(p.event); e != nil && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) {
+			return e
+		}
+	}
+	return nil
+}
+
+// hookPursuit applies a `pursuit` hook like SetPursuit does, without simulating forward: an unavailable
+// Pursuit is skipped. A change is returned as "main|secondary" in the entry, so the ledger shows it.
+func (l *Life) hookPursuit(h *content.PursuitHook, e *Entry) {
+	if h == nil {
+		return
+	}
+	env := l.env()
+	if pm := l.c.Pursuit(h.Main); pm == nil || !pm.Available(env) {
+		return
+	}
+	second := h.Secondary
+	if ps := l.c.Pursuit(second); second != "" && (ps == nil || !ps.Available(env) || second == h.Main) {
+		second = ""
+	}
+	if l.main == h.Main && l.second == second {
+		return
+	}
+	l.main, l.second = h.Main, second
+	e.Pursuit = h.Main + "|" + second
+}
+
+// hookPartner applies a `partner` hook.
+func (l *Life) hookPartner(h *content.PartnerHook) {
+	switch {
+	case h == nil:
+	case h.Add != "":
+		l.addPartner(h.Add)
+	case h.Promote:
+		if i := l.firstAlive(content.RolePartner); i >= 0 && !l.hasAlive(content.RoleSpouse) {
+			f := &l.figures[i]
+			f.Role = content.RoleSpouse
+			f.Attachment = min(100, f.Attachment+l.c.Facts.Partner.PromoteAttachment)
+			l.marryNames(f)
+			l.figDirty = true
+		}
+	case h.End:
+		i := l.firstAlive(content.RolePartner)
+		if i < 0 {
+			i = l.firstAlive(content.RoleSpouse)
+		}
+		if i >= 0 {
+			f := &l.figures[i]
+			f.Role = content.RoleEx
+			f.Attachment = max(0, f.Attachment-l.c.Facts.Partner.EndAttachmentLoss)
+			l.figDirty = true
+		}
+	}
+}
+
+func (l *Life) firstAlive(role string) int {
+	return slices.IndexFunc(l.figures, func(f Figure) bool { return f.Alive && f.Role == role })
+}
+
+// addPartner adds a new partner or spouse unless the roster is full or the Life already has one. The sex follows
+// the content's historical shares, drawn from a stream of its own.
+func (l *Life) addPartner(role string) {
+	if len(l.figures) >= l.c.Life.Figures.Max || l.hasAlive(content.RoleSpouse) ||
+		(role == content.RolePartner && l.hasAlive(content.RolePartner)) {
+		return
+	}
+	d := meetDefaults[role]
+	age := max(l.Age()+l.rng.IntN(9)-4, 16)
+	l.newFigureAs(role, age, d[0], d[1], l.partnerSex())
+}
+
+// partnerSex draws the sex of a new partner: the player's own sex at the share of that year, else the other.
+func (l *Life) partnerSex() string {
+	same := newRand(mix(l.seed, len(l.figures)+1, 17)).Float64() < l.c.Facts.Partner.SameSexAt(l.year)
+	if (l.origin.Sex == "male") == same {
+		return "male"
+	}
+	return "female"
+}
+
+// marryNames applies the Western custom of taking a surname on marriage, when the partner is of the other sex.
+func (l *Life) marryNames(f *Figure) {
+	if f.Sex == l.origin.Sex || !westernMarriage(l.terr.ID, l.year, mix(l.seed, f.ID, 15)) {
+		return
+	}
+	if f.Sex == "female" {
+		f.takeSurname(l.identity.BirthName.Surname)
+		return
+	}
+	id := &l.identity
+	id.MarriedSurname = f.BirthName.Surname
+	if id.override == "" {
+		id.Name = id.BirthName.Given + " " + id.MarriedSurname
+	}
+}

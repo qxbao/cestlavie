@@ -76,6 +76,23 @@ Refusals, delays and appeals are cards too, and their reason is shown, as with r
 
   The field raises the odds and widens the choices of matching dark cards as much as of bright ones, in line with "dark paths have expected success comparable to bright paths".
 
+**Fourth arc: "Cơ nghiệp", businesses (settled 2026-11-28, 1in8b's mechanic; teardown §4c, register row 35).**
+- **Entry.** Businesses leave the Spend dialog's purchase list. A free plan row "Tìm hiểu việc khởi nghiệp" schedules a card next year offering business types.
+- **Which types are offered** depends on:
+  - past Occupations and years in them;
+  - field of study and Credentials;
+  - Territory and era, including the years private business was banned;
+  - capital.
+- **Setting up.** A follow-up card asks about staff and compares the business with the current job's income.
+- **Running it.**
+  - Yearly good or hard lines.
+  - The closure risk follows the business type (real rates where data exists), adjusted by education, experience in the trade, the commerce Skill and the era's economy. A first-year failure is told months later.
+- **Growing it.** Growth runs from a shop to a company with staff to a leading firm; a leading firm no longer closes in a recession.
+- **The "Cơ nghiệp" card** on the play screen shows the name, size, staff and last year's profit. Its actions are expand, hire, borrow against it, sell, hand to a chosen adult child, and close.
+- **Limits.** A Life holds stakes in at most two businesses.
+- **Dark businesses** use the same mechanic: gambling dens, laundering fronts, smuggling rings. They carry Heat and raid risk, and the field of study weighs on their odds (finance helps laundering, chemistry helps drug labs).
+- **Content.** The first wave is about 40 draft cards. It needs a balance re-run and changes the golden replay.
+
 ## Considered options
 
 - **Longer `then` chains only.** No new state is needed, but they cannot express "for the rest of your childhood" and fire at fixed delays.

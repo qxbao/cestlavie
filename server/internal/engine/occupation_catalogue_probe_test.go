@@ -15,7 +15,21 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-var careerContent = os.DirFS("../../../content")
+// careerContent is the shipped content without the Moments: the career probes reload it once per case, and the
+// ~1000 Moment cards (passive ledger lines, irrelevant to whether an Occupation is open) tripled each reload.
+var careerContent fs.FS = withoutMoments{os.DirFS("../../../content")}
+
+type withoutMoments struct{ fs.FS }
+
+func (w withoutMoments) Open(name string) (fs.File, error) {
+	if name == "moments" { // an empty directory: the loader still finds the folder, with no cards in it
+		return fstest.MapFS{"moments": &fstest.MapFile{Mode: fs.ModeDir}}.Open(name)
+	}
+	if strings.HasPrefix(name, "moments/") {
+		return nil, &fs.PathError{Op: "open", Path: name, Err: fs.ErrNotExist}
+	}
+	return w.FS.Open(name)
+}
 
 type careerRecord struct {
 	file string

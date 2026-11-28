@@ -459,4 +459,4 @@ func compileEnv(src string, bad func(error)) *vm.Program {
 }
 
 // figureRoles are the roles a Life's Figures can have (a crossing may meet any of them).
-var figureRoles = []string{RoleMother, RoleFather, RoleSibling, RoleSpouse, RoleChild, RoleFriend, RoleEnemy, RoleAccomplice, RolePatron}
+var figureRoles = Roles

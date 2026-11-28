@@ -102,7 +102,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
   const place = residence ? `${residence.territoryName} · ${residence.kind === "urban" ? vi.residence.urban : vi.residence.rural}` : undefined;
   // The household: the living family Figures, aged to the shown year.
   const passed = Math.max(0, year - (run.roster?.year ?? year));
-  const household = inLife ? (run.roster?.figures ?? []).filter((f) => f.alive && HOUSEHOLD.has(f.role)) : [];
+  const household = inLife ? (run.roster?.figures ?? []).filter((f) => f.alive && !f.apart && HOUSEHOLD.has(f.role)) : [];
   const where = residence ? `${residence.kind === "urban" ? vi.residence.urban : vi.residence.rural} ${residence.territoryName}` : "";
   const caption = inLife ? play.caption.line(where, household.map((f) => f.role)) : undefined;
   // Sổ đời shows the current Life only: from its first year on (its Afterlife years carry the same number).
@@ -168,7 +168,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
                 ghostly={stagePicture.kind === "crossing" || !!stagePicture.ghostly || run.decision?.scene === "crossing"} />
               : <LifeIdentity identity={life.identity} birth={{ year: life.birthYear, place: life.territoryName }}
                 residence={portraitResidence} work={atJudgment ? now?.work ?? life.work : work} faith={life.faith}
-                incomeFifth={life.incomeFifth} portrait={{
+                incomeFifth={life.incomeFifth} facts={run.facts} portrait={{
                 age: atJudgment ? life.age : now?.age ?? snapshot?.age ?? life.age,
                 work: atJudgment ? now?.work ?? life.work : work,
                 ...portraitCostume(lifePicture, portraitResidence?.territory ?? life.territory,

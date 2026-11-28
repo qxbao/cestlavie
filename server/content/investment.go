@@ -76,7 +76,9 @@ type Spend struct {
 	Habit      string   `yaml:"habit"`
 	MaxPerYear int      `yaml:"max_per_year"`
 	MoveTo     string   `yaml:"move_to"`
-	when       *vm.Program
+	// Plan schedules a card for a later year (a row that promises "next year there will be a card").
+	Plan *PlanHook `yaml:"plan"`
+	when *vm.Program
 }
 
 func (s Spend) Available(env Env) bool { return matches(s.when, env) }
@@ -261,4 +263,16 @@ func (i Investment) hasSpendCoverage(env Env) bool {
 		}
 	}
 	return false
+}
+
+// checkSpendHooks validates what a spending option reads and schedules; it runs once the events are loaded.
+func (b *Bundle) checkSpendHooks(add func(file string, err error)) {
+	for _, spend := range b.Investment.Spends {
+		for _, err := range b.checkFactRefs(fmt.Sprintf("spend %q when", spend.ID), spend.When) {
+			add("investment.yml", err)
+		}
+		for _, err := range b.checkPlanHook(fmt.Sprintf("spend %q", spend.ID), spend.Plan) {
+			add("investment.yml", err)
+		}
+	}
 }
