@@ -1,0 +1,241 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Everyday decisions for the Lo toan gia đình Pursuit: meals, elders, siblings, the house. No love or marriage arcs.
+- id: path_family_short_meal
+  status: draft
+  title: "Bữa cơm thiếu"
+  text: "Cuối tháng nhà hết gạo, nồi cơm trên bếp chỉ còn đủ chia mỏng cho mọi người."
+  pursuits: [family]
+  when: "age >= 16 && skills.craft < 29"
+  scene: [hearth, night]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Nấu thêm khoai để độn"
+      outcomes:
+        - weight: 4
+          text: "Bạn tính khéo, bữa ấy ai cũng được ăn no và còn cười nói với nhau."
+          effects: { relations: 2, happiness: 2 }
+          skills: { craft: 1 }
+          odds:
+            - { when: "skills.craft >= 16", mult: 1.4, why: "bạn quen lo bếp núc cho cả nhà" }
+        - weight: 2
+          bad: true
+          text: "Bạn tính thiếu, đến cuối bữa vẫn có người chưa đủ no."
+          effects: { happiness: -3, health: -1 }
+    - id: step_back
+      label: "Sang nhà bên hỏi mượn"
+      outcomes:
+        - weight: 1
+          text: "Nhà bên cho mượn ít gạo, hẹn bao giờ có thì trả."
+          effects: { money: -0.1, relations: 1 }
+
+- id: path_family_elder_ill
+  status: draft
+  title: "Người lớn tuổi yếu đi"
+  text: "Một người lớn trong nhà dạo này ăn ít, đi lại khó khăn, thường nằm nghỉ cả ngày."
+  pursuits: [family]
+  when: "age >= 18 && skills.craft < 29"
+  scene: [hearth, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Ở nhà chăm sóc"
+      outcomes:
+        - weight: 4
+          text: "Bạn chăm từng bữa, từng thang thuốc, người ấy dần đỡ và nhìn bạn đầy biết ơn."
+          effects: { relations: 3, happiness: 2 }
+          skills: { craft: 1 }
+          odds:
+            - { when: "skills.craft >= 16", mult: 1.4, why: "bạn đã quen việc chăm sóc trong nhà" }
+        - weight: 2
+          bad: true
+          text: "Bạn chăm không xuể, mệt lử mà người ốm vẫn chưa đỡ."
+          effects: { health: -3, happiness: -2 }
+    - id: step_back
+      label: "Thuê người trông giúp"
+      outcomes:
+        - weight: 1
+          text: "Bạn trả công cho người trông nom, bớt lo mà phải tốn thêm tiền."
+          effects: { money: -0.3, happiness: 1 }
+
+- id: path_family_sibling_loan
+  status: draft
+  title: "Em xin vay tiền"
+  text: "Một người em trong nhà ngỏ lời vay một khoản vì việc làm ăn dở dang, hứa sẽ trả sớm."
+  pursuits: [family]
+  when: "age >= 20"
+  scene: [hearth, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Cho vay phần mình có thể"
+      outcomes:
+        - weight: 4
+          text: "Người em nhận tiền cảm kích, mấy tháng sau trả đủ không thiếu đồng nào."
+          effects: { relations: 3, money: -0.1 }
+          skills: { commerce: 1 }
+          odds:
+            - { when: "skills.commerce >= 16", mult: 1.4, why: "bạn đã biết cách tính toán chuyện tiền bạc trong nhà" }
+        - weight: 2
+          bad: true
+          text: "Người em lỡ việc, khoản vay cứ lần lữa mãi không thấy trả."
+          effects: { money: -0.4, relations: -2 }
+    - id: step_back
+      label: "Từ chối nhẹ nhàng"
+      outcomes:
+        - weight: 1
+          text: "Bạn giải thích rõ hoàn cảnh nhà, người em hiểu nhưng vẫn buồn ít lâu."
+          effects: { relations: -1 }
+
+- id: path_family_reunion_meal
+  status: draft
+  title: "Bữa cơm đoàn tụ"
+  text: "Dịp cuối năm, họ hàng hẹn tụ họp ăn chung một bữa. Ai cũng chờ bạn góp phần."
+  pursuits: [family]
+  when: "age >= 16"
+  scene: [hearth, night]
+  weight: 11
+  once: true
+  choices:
+    - id: pursue
+      label: "Đứng ra lo bữa cơm"
+      outcomes:
+        - weight: 4
+          text: "Mâm cơm đủ đầy, người lớn ngồi trên, trẻ con chạy quanh, ai về cũng khen bạn."
+          effects: { relations: 3, happiness: 3, money: -0.1 }
+          skills: { craft: 1 }
+          odds:
+            - { when: "skills.craft >= 16", mult: 1.4, why: "bạn đã quen bày biện và sắp xếp việc nhà" }
+        - weight: 2
+          bad: true
+          text: "Việc lo toan dồn lại, bạn quên mất vài món, bữa cơm thành ra lộn xộn."
+          effects: { happiness: -2, relations: -1 }
+    - id: step_back
+      label: "Mỗi người mang một món"
+      outcomes:
+        - weight: 1
+          text: "Bạn đề nghị mỗi người góp một món, bữa ăn vui vẻ mà không ai phải vất vả."
+          effects: { relations: 2, happiness: 2 }
+
+- id: path_family_home_quarrel
+  status: draft
+  title: "Chuyện lục đục"
+  text: "Hai người trong nhà bất đồng chuyện chi tiêu rồi giận nhau, cả nhà đứng ngồi không yên."
+  pursuits: [family]
+  when: "age >= 18 && skills.persuasion < 29"
+  scene: [hearth, night]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Ngồi lại hòa giải"
+      outcomes:
+        - weight: 4
+          text: "Bạn nghe từng người nói hết lời, rồi cả hai chịu nhường nhau một bước."
+          effects: { relations: 3, happiness: 2 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn biết nói cho người ta nghe lọt" }
+        - weight: 2
+          bad: true
+          text: "Cả hai cùng cho rằng bạn bênh bên kia, giận lại quay sang bạn."
+          effects: { relations: -3, happiness: -2 }
+    - id: step_back
+      label: "Để họ tự nguôi"
+      outcomes:
+        - weight: 1
+          text: "Sau vài hôm họ tự nguôi, nhưng không khí trong nhà còn nặng nề một thời gian."
+          effects: { happiness: -1 }
+
+- id: path_family_child_gift
+  status: draft
+  title: "Món quà nhỏ cho đứa nhỏ"
+  text: "Đứa nhỏ trong nhà đứng ngắm mãi một món đồ chơi ngoài phố, nhưng không dám đòi."
+  pursuits: [family]
+  when: "age >= 20"
+  scene: [market_stall, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Mua tặng đứa nhỏ"
+      outcomes:
+        - weight: 4
+          text: "Đứa nhỏ ôm chặt món đồ không rời, cả nhà cười suốt cả buổi tối."
+          effects: { happiness: 3, relations: 2, money: -0.1 }
+          skills: { commerce: 1 }
+          odds:
+            - { when: "skills.commerce >= 16", mult: 1.4, why: "bạn biết chọn đồ vừa tầm tiền mình" }
+        - weight: 2
+          bad: true
+          text: "Món đồ hỏng chỉ sau một buổi, đứa nhỏ khóc òa còn bạn thấy tiếc tiền."
+          effects: { happiness: -2, money: -0.1 }
+    - id: step_back
+      label: "Hẹn dịp khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn xoa đầu đứa nhỏ rồi hứa sẽ dành tiền, nó hơi buồn nhưng vẫn gật đầu."
+          effects: { relations: 1 }
+
+- id: path_family_house_repair
+  status: draft
+  title: "Sửa lại căn nhà"
+  text: "Gió mưa làm căn nhà xuống cấp, cửa lung lay và vách nứt, phải sửa trước khi mùa lạnh tới."
+  pursuits: [family]
+  when: "age >= 18 && skills.craft < 29"
+  scene: [hearth, rain]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Tự tay sửa sang"
+      outcomes:
+        - weight: 4
+          text: "Bạn chịu khó làm cả mấy cuối tuần, căn nhà lại vững chãi và ấm cúng."
+          effects: { happiness: 2, relations: 1 }
+          skills: { craft: 1 }
+          odds:
+            - { when: "skills.craft >= 16", mult: 1.4, why: "bạn khéo tay trong việc nhà" }
+        - weight: 2
+          bad: true
+          text: "Bạn làm vụng, chỗ vá lại bục ra sau lần mưa kế tiếp."
+          effects: { money: -0.2, happiness: -2 }
+    - id: step_back
+      label: "Thuê thợ giỏi"
+      outcomes:
+        - weight: 1
+          text: "Thợ làm gọn gàng và nhanh, chỉ tốn một khoản không nhỏ."
+          effects: { money: -0.4, happiness: 2 }
+
+- id: path_family_far_kin
+  status: draft
+  title: "Người thân ở xa"
+  text: "Một người thân ở xa gửi tin nhờ bạn cho tá túc ít lâu vì đang gặp khó khăn."
+  pursuits: [family]
+  when: "age >= 20"
+  scene: [hearth, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Đón người thân về ở"
+      outcomes:
+        - weight: 4
+          text: "Người thân phụ giúp việc nhà, trong nhà thêm tiếng cười và bữa cơm đông vui."
+          effects: { relations: 3, happiness: 2, money: -0.1 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn biết cách thu xếp cho nhà ở chung vui vẻ" }
+        - weight: 2
+          bad: true
+          text: "Chỗ ở chật chội sinh ra bất hòa, không ai thoải mái nữa."
+          effects: { happiness: -3, relations: -2 }
+    - id: step_back
+      label: "Gửi ít tiền giúp đỡ"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi chút tiền hỗ trợ, người ấy cảm ơn và tìm chỗ khác tá túc."
+          effects: { money: -0.2, relations: 1 }

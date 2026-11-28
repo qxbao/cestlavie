@@ -1,0 +1,271 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Everyday decisions for the Đời thường Pursuit: neighbours, small money, small kindnesses.
+- id: path_daily_roof_leak
+  status: draft
+  title: "Mái nhà dột"
+  text: "Mưa kéo dài, mái nhà người hàng xóm dột ướt cả góc giường. Họ ngó sang xem bạn có rảnh tay không."
+  pursuits: [daily]
+  when: "age >= 16 && skills.craft < 29"
+  scene: [rain, hearth]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Sang giúp lợp lại"
+      outcomes:
+        - weight: 4
+          text: "Hai người leo lên vá xong trước khi trời tối, chủ nhà kéo bạn ở lại ăn bữa cơm."
+          effects: { relations: 3, happiness: 2 }
+          skills: { craft: 1 }
+          odds:
+            - { when: "skills.craft >= 16", mult: 1.4, why: "bạn quen tay làm những việc sửa sang trong nhà" }
+        - weight: 2
+          bad: true
+          text: "Bạn trượt chân làm vỡ mấy viên ngói, đành đền lại cho người ta."
+          effects: { money: -0.2, happiness: -2 }
+    - id: step_back
+      label: "Mang giúp ít vật liệu"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi sang ít tre nứa dự trữ, mấy hôm sau người ấy tự vá lấy."
+          effects: { relations: 1 }
+
+- id: path_daily_extra_change
+  status: draft
+  title: "Tiền thối thừa"
+  text: "Người bán hàng quen tay thối cho bạn nhiều hơn số phải trả. Ngoài kia người xếp hàng vẫn đứng đông."
+  pursuits: [daily]
+  when: "age >= 14 && skills.persuasion < 29"
+  scene: [market_stall, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Trả lại phần thừa"
+      outcomes:
+        - weight: 4
+          text: "Người bán cảm kích, từ đó lần nào bạn ghé cũng được lấy giá phải chăng."
+          effects: { relations: 2, happiness: 1 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn biết cách nói cho người ta khỏi hiểu lầm" }
+        - weight: 2
+          bad: true
+          text: "Người bán nghi bạn đang thử lòng mình, mặt lạnh hẳn đi."
+          effects: { relations: -2 }
+    - id: step_back
+      label: "Giữ lại cho đỡ chật tay"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất số tiền vào túi, nhưng cả buổi chiều thấy áy náy không yên."
+          effects: { money: 0.1, happiness: -2 }
+
+- id: path_daily_sick_neighbor
+  status: draft
+  title: "Hàng xóm ốm nặng"
+  text: "Cửa nhà bên đóng suốt ba hôm. Có người kể họ đang nằm liệt giường, chẳng ai nấu giúp bữa nào."
+  pursuits: [daily]
+  when: "age >= 16 && skills.craft < 29"
+  scene: [hearth, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Mang cháo sang thăm"
+      outcomes:
+        - weight: 4
+          text: "Họ rưng rưng nhận lấy bát cháo, mấy hôm sau khỏi bệnh còn qua tận nhà cảm ơn."
+          effects: { relations: 3, happiness: 2 }
+          skills: { craft: 1 }
+          odds:
+            - { when: "skills.craft >= 16", mult: 1.4, why: "bạn quen nấu nướng cho cả nhà" }
+        - weight: 2
+          bad: true
+          text: "Bạn mang sang đúng lúc họ vừa ngủ thiếp, bát cháo nguội ngắt khi họ tỉnh dậy."
+          effects: { happiness: -2 }
+    - id: step_back
+      label: "Nhắn người khác sang giúp"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhờ người ở gần hơn ghé thăm, tự mình chỉ gửi lời hỏi han."
+          effects: { relations: 1 }
+
+- id: path_daily_extra_shift
+  status: draft
+  title: "Việc làm thêm"
+  text: "Người thuê việc cho biết cuối tháng đang thiếu người, ai nhận làm thêm sẽ được trả riêng."
+  pursuits: [daily]
+  when: "age >= 16 && age <= 60"
+  scene: [day, clear]
+  weight: 11
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận làm thêm"
+      outcomes:
+        - weight: 4
+          text: "Bạn làm tới tối, cuối tháng cầm thêm một khoản kha khá về nhà."
+          effects: { money: 0.3, health: -1 }
+          skills: { craft: 1 }
+          odds:
+            - { when: "skills.craft >= 16", mult: 1.4, why: "bạn làm việc tay chân đã thạo" }
+        - weight: 2
+          bad: true
+          text: "Bạn làm quá sức, ngã bệnh mất hai hôm nên khoản thêm chẳng còn bao nhiêu."
+          effects: { money: -0.1, health: -3 }
+    - id: step_back
+      label: "Giữ lại buổi tối cho mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn về nhà sớm nghỉ ngơi, đêm ấy ngủ một giấc dài."
+          effects: { happiness: 2, health: 1 }
+
+- id: path_daily_lost_child
+  status: draft
+  title: "Đứa trẻ đi lạc"
+  text: "Một đứa nhỏ đứng khóc giữa đường, chẳng nhớ nổi nhà mình ở đâu."
+  pursuits: [daily]
+  when: "age >= 16"
+  scene: [day, clear]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Dắt đứa nhỏ đi hỏi người nhà"
+      outcomes:
+        - weight: 4
+          text: "Hỏi qua mấy ngõ thì có người nhận ra, cả nhà ôm lấy đứa nhỏ và chắp tay cảm ơn bạn."
+          effects: { relations: 3, renown: 1, happiness: 2 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn biết cách nói chuyện cho trẻ nín khóc" }
+        - weight: 2
+          bad: true
+          text: "Hỏi mãi chẳng ai biết, bạn đành giao đứa nhỏ cho người trông chợ rồi đi về, lòng không yên."
+          effects: { happiness: -2 }
+    - id: step_back
+      label: "Báo cho người trông coi gần đó"
+      outcomes:
+        - weight: 1
+          text: "Người trông coi nhận lo việc ấy, bạn tiếp tục đi và nghĩ mãi về đứa nhỏ."
+          effects: { happiness: 1 }
+
+- id: path_daily_queue_quarrel
+  status: draft
+  title: "Cãi nhau trong hàng"
+  text: "Hai người đứng trước bạn to tiếng vì chuyện chen hàng, nhìn sắp xô đẩy nhau tới nơi."
+  pursuits: [daily]
+  when: "age >= 16 && skills.persuasion < 29"
+  scene: [market_stall, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Đứng ra can ngăn"
+      outcomes:
+        - weight: 4
+          text: "Bạn nói vài câu phải lẽ, cả hai cùng dịu xuống và xếp lại hàng ngay ngắn."
+          effects: { relations: 2, renown: 1 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn ăn nói khéo, người nghe dễ nể" }
+        - weight: 2
+          bad: true
+          text: "Cả hai quay sang gắt với bạn là kẻ xen vào chuyện người khác."
+          effects: { relations: -2, happiness: -2 }
+    - id: step_back
+      label: "Lùi ra xa"
+      outcomes:
+        - weight: 1
+          text: "Bạn lùi ra xa chờ họ xong chuyện, mất thêm nửa buổi nhưng chẳng dây vào đâu."
+          effects: { happiness: -1 }
+
+- id: path_daily_saving_jar
+  status: draft
+  title: "Hũ tiền dành dụm"
+  text: "Cuối năm bạn đếm lại số tiền để dành, đủ cho một khoản chi nhỏ nhưng không dư dả."
+  pursuits: [daily]
+  when: "age >= 18"
+  scene: [hearth, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Cất thêm vào để dành"
+      outcomes:
+        - weight: 4
+          text: "Bạn nhẩm tính rồi cất cả vào, thấy lòng vững hơn trước những ngày khó."
+          effects: { money: 0.2, happiness: 1 }
+          skills: { commerce: 1 }
+          odds:
+            - { when: "skills.commerce >= 16", mult: 1.4, why: "bạn biết tính toán chi tiêu từng ngày" }
+        - weight: 2
+          bad: true
+          text: "Có chuyện bất ngờ trong nhà, khoản để dành phải rút ra một nửa."
+          effects: { money: -0.2, happiness: -2 }
+    - id: step_back
+      label: "Dùng mua đồ cần thiết"
+      outcomes:
+        - weight: 1
+          text: "Bạn sắm đồ dùng đang thiếu trong nhà, không còn cảnh thiếu trước hụt sau."
+          effects: { money: -0.1, happiness: 2 }
+
+- id: path_daily_old_friend
+  status: draft
+  title: "Bạn cũ ghé chơi"
+  text: "Một người bạn lâu ngày không gặp bất ngờ ghé qua, hỏi bạn có rảnh ngồi chuyện trò không."
+  pursuits: [daily]
+  when: "age >= 18 && skills.persuasion < 29"
+  scene: [hearth, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Bỏ việc ngồi trò chuyện"
+      outcomes:
+        - weight: 4
+          text: "Hai người nhắc lại bao chuyện cũ, đến tối bạn bè vẫn chưa muốn về."
+          effects: { relations: 3, happiness: 3 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn biết giữ chuyện cho êm đẹp" }
+        - weight: 2
+          bad: true
+          text: "Câu chuyện chợt quay sang khoản vay cũ, cả hai cùng ngượng."
+          effects: { relations: -2, happiness: -1 }
+    - id: step_back
+      label: "Hẹn dịp khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin lỗi vì đang bận, người bạn hẹn lần sau rồi ra về."
+          effects: { relations: -1 }
+
+- id: path_daily_price_rise
+  status: draft
+  title: "Giá lương thực tăng"
+  text: "Mấy hôm nay thứ gì cũng lên giá. Người trong xóm bàn nhau chuyện thắt lưng buộc bụng."
+  pursuits: [daily]
+  when: "age >= 18"
+  scene: [market_stall, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Tính lại chi tiêu cả nhà"
+      outcomes:
+        - weight: 4
+          text: "Bạn gạch bớt những khoản không cần, cả tháng vẫn đủ ăn, không phải vay ai."
+          effects: { money: 0.1, happiness: 1 }
+          skills: { commerce: 1 }
+          odds:
+            - { when: "skills.commerce >= 16", mult: 1.4, why: "bạn quen tính toán từng đồng" }
+        - weight: 2
+          bad: true
+          text: "Dù tính kỹ, giá vẫn lên thêm, bạn đành bớt phần cơm của chính mình."
+          effects: { money: -0.2, health: -2 }
+    - id: step_back
+      label: "Mua dự trữ khi còn rẻ"
+      outcomes:
+        - weight: 1
+          text: "Bạn gom ít lương thực cất đi, vài tuần sau thấy mình đỡ lo hơn."
+          effects: { money: -0.1, happiness: 1 }
