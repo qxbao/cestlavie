@@ -26,7 +26,7 @@ import (
 // Dark Lives must also offer several continuations of an arrest and a good share must never be
 // caught; the decision cards must come one per 2–3 years on every path, with some in childhood.
 func TestProofPathsAreBalanced(t *testing.T) {
-	const n = 10000
+	const n = 1500 // fits 60 s on 4 cores (GOMAXPROCS=4: 40 s); 2000 takes 63 s
 	const minLow10Gap = 1.0 // composite Legacy points
 	start := time.Now()
 	c, err := content.Load(os.DirFS("../../content"))

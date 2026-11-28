@@ -101,6 +101,7 @@ type soulRun struct {
 	cosmology              string  // the Cosmology that judged the Soul
 	group                  string  // "dark" or "bright" for the proof paths, "" for the other Pursuits
 	standing               float64 // the share of the Role's ladder climbed (natural journeys only)
+	seekIdx                int     // which Realm of its Cosmology a seeking Soul aims for (see playSoul)
 }
 
 // AfterlifeSimulate plays Cfg.Souls whole cycles and summarises them.
@@ -113,10 +114,6 @@ func AfterlifeSimulate(c *content.Bundle, cfg AfterlifeConfig) (AfterlifeReport,
 		for _, p := range c.Pursuits {
 			cfg.Pursuits = append(cfg.Pursuits, p.ID)
 		}
-	}
-	var realms []string
-	for _, r := range c.Afterlife.Realms {
-		realms = append(realms, r.ID)
 	}
 	open := *c // the End of the Three Worlds would cut late-born Souls short: push it out of reach (see Simulate)
 	w := *c.World
@@ -144,7 +141,7 @@ func AfterlifeSimulate(c *content.Bundle, cfg AfterlifeConfig) (AfterlifeReport,
 					run.group = "bright"
 				}
 				if !run.journey {
-					run.target = realms[(i/2)%len(realms)]
+					run.seekIdx = i / 2 // the target Realm is picked once the Judgment has named the Cosmology
 				}
 				res[i] = playSoul(&open, graph, seed, birth, cfg.Pursuits[i%len(cfg.Pursuits)], cfg.Prefer, run)
 			}
@@ -405,6 +402,17 @@ func playSoul(c *content.Bundle, g map[string][]content.RealmPursuit, seed uint6
 		return run
 	}
 	run.judged, run.role, run.cosmology = v.Realm, v.Role, v.Cosmology
+	if !run.journey { // a seeker aims for a Realm of the Cosmology that judged it, so reachability is per Cosmology
+		var own []string
+		for _, r := range c.Afterlife.Realms {
+			if r.Cosmology == v.Cosmology {
+				own = append(own, r.ID)
+			}
+		}
+		if len(own) > 0 {
+			run.target = own[run.seekIdx%len(own)]
+		}
+	}
 	if _, err := s.Choose(engine.ChoiceContinue); err != nil {
 		run.err = err
 		return run
