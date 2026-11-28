@@ -13,7 +13,14 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 **In flight**
 - Phase 9c UI redesign (ADR 0010, `docs/ui-design.md`): run directly with parallel subagents, not through Bint, at the user's request. It covers the landing, birth, play screen (Life and Afterlife), death sequence and Chronicle, plus the effect-hint and income-rank engine additions.
 
-- Six phase 9c arcs on worktrees: Pursuit picker (Life and Afterlife), love & family, schooling, emigration, Cơ nghiệp + Spend mechanics (ADR 0012). Check speed landed: `make check` ~70 s → 33–45 s.
+- The five ADR 0012 arcs are merged on main: Pursuit picker (Life and Afterlife), love & family, schooling, emigration, Cơ nghiệp + Spend mechanics. `make check` passes, in 48 s. The slow balance gate fails on merged main and a content retune is in flight on a worktree:
+  - pacing is 1.88–1.97 years per card on nine Pursuits;
+  - corrupt and con are no longer below their bright pairs in the worst decile, and con's median is 112% of trade's;
+  - 76% of gang Lives are never caught.
+- Browser check (a Soviet Life born in 1921) found two gaps:
+  - A poor Soviet child met no school card. The fix is in the retune.
+  - No 1941–45 war card was drawn, because the arc cards crowd out the history cards. Big historical events must reach every Life they touch; this belongs to ADR 0013 Q12.
+- Check speed landed: `make check` ~70 s → 33–48 s.
 
 **Next**
 - Second wave from 1in8b's update notes (ADR 0013, `docs/reference/1in8b-update-notes.md`): stats fade, repetition control, household context, illness arcs, the material world by era, then arc extensions, late life and debt, friends and kin, UI, safety (assisted dying is a choice where legal) and a Vietnamese history wave.
