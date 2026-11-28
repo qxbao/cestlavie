@@ -14,7 +14,7 @@
   text: Cả vùng đang ngóng một vị khách quý; bạn thừa sức bước vào vai ấy.
   when: year < 1920 && age >= 16
   pursuits: [con]
-  weight: 7
+  weight: 25
   choices: &con_impersonate_choices
     - id: play
       label: Vào vai trọn vẹn, nhận mọi ưu ái
@@ -29,7 +29,7 @@
             - { when: "facts.field == \"it\"", mult: 1.3, why: "bạn thạo việc dựng hồ sơ giả" }
             - { when: "skills.deception >= 30", mult: 1.6, why: bạn nhập vai không chút sơ hở }
             - { when: "skills.persuasion >= 30", mult: 1.3, why: lời bạn nói ra ai nghe cũng xuôi }
-        - weight: 1.4
+        - weight: 2
           bad: true
           text: Một người biết rõ chân tướng nhận ra bạn ngay.
           effects: { money: -2.0, renown: -6, heat: 24, happiness: -20 }
@@ -64,7 +64,7 @@
   text: Chỉ cần bộ giấy tờ giả với chiếc áo đúng kiểu, bạn đã có thể đường hoàng vào vai cán bộ hay sĩ quan.
   when: year >= 1920 && year < 1980 && age >= 16
   pursuits: [con]
-  weight: 7
+  weight: 25
   choices: *con_impersonate_choices
 
 - id: con_impersonate_modern
@@ -73,7 +73,7 @@
   text: Dựng một hồ sơ trên mạng thật bảnh bao, bao người lạ sẽ tự động mở lòng tin bạn.
   when: year >= 1995 && age >= 16
   pursuits: [con]
-  weight: 7
+  weight: 25
   choices: *con_impersonate_choices
 
 - id: con_impersonate_late
@@ -82,7 +82,7 @@
   text: Bạn gọt giũa một thân phận mới, từ giấy tờ, địa chỉ đến giọng điệu đều khớp với thời cuộc.
   when: year >= 1980 && year < 1995 && age >= 16
   pursuits: [con]
-  weight: 7
+  weight: 25
   choices: *con_impersonate_choices
 
 - id: con_stock_scheme
@@ -91,14 +91,14 @@
   text: Bạn mở quỹ đầu tư, hứa hẹn lãi suất vượt trội; tiền bạc và người góp vốn lập tức đổ về.
   when: age >= 20 && ((year >= 1870 && (territory == "uk" || territory == "usa")) || (year >= 1910 && year < 1950 && (territory == "china" || territory == "india" || territory == "russia")) || (year >= 1990 && !(territory startsWith "vietnam")) || (year >= 1995 && territory startsWith "vietnam"))
   pursuits: [con]
-  weight: 7
+  weight: 25
   choices: &con_scheme_choices
     - id: big
       label: Gom mẻ lớn rồi biệt tăm
       outcomes:
         - weight: 1.5
           text: Bạn ôm trọn số tiền rồi lặn mất tăm.
-          effects: { money: 6.5, power: 9, heat: 22, relations: -3 }
+          effects: { money: 6.5, power: 9, heat: 22, relations: -3, renown: -8 }
           skills: { deception: 2 }
           deeds: [fraud]
           odds:
@@ -106,7 +106,7 @@
             - { when: "facts.field == \"it\"", mult: 1.3, why: "bạn dựng được nền tảng trực tuyến cho quỹ" }
             - { when: "facts.field == \"law\"", mult: 1.2, why: "bạn biết cách lách quy định về quỹ" }
             - { when: "skills.deception >= 35", mult: 1.5, why: bạn dựng sẵn vỏ bọc quá kín kẽ }
-        - weight: 1.4
+        - weight: 2
           bad: true
           text: Người mất tiền kéo nhau đi tố cáo trước khi bạn kịp cao chạy xa bay.
           effects: { money: -5.0, renown: -9, heat: 30, relations: -6, health: -30, happiness: -16 }
@@ -124,7 +124,7 @@
           effects: { money: 1.0, heat: 8 }
           skills: { deception: 1, commerce: 1 }
           deeds: [fraud]
-        - weight: 1.4
+        - weight: 2
           bad: true
           text: Dây tiền đứt gánh giữa đường, cả đám người kéo đến đòi nợ.
           effects: { money: -1.8, renown: -6, heat: 24, relations: -4 }
@@ -143,7 +143,7 @@
   text: Bạn đứng ra làm chủ một dây hụi lớn; người ta gom góp tiền trao tay chỉ vì tin vào chữ tín của bạn.
   when: age >= 20 && territory startsWith "vietnam" && year < 1995
   pursuits: [con]
-  weight: 7
+  weight: 25
   choices: *con_scheme_choices
 
 - id: con_land_scheme
@@ -152,7 +152,7 @@
   text: Trong tay bạn là tờ giấy chủ quyền đẹp như mơ cho mảnh đất vô chủ; khách mua đang đứng xếp hàng.
   when: age >= 20 && ((year < 1870 && (territory == "uk" || territory == "usa")) || (year < 1910 && (territory == "china" || territory == "india" || territory == "russia")) || (year >= 1950 && year < 1990 && (territory == "china" || territory == "india" || territory == "russia")))
   pursuits: [con]
-  weight: 7
+  weight: 25
   choices: *con_scheme_choices
 
 - id: con_new_identity
@@ -161,7 +161,7 @@
   text: Quá khứ bắt đầu bám gót; đúng lúc ấy có kẻ gạ bán cho bạn một thân phận mới.
   when: age >= 20 && heat >= 25
   pursuits: [con]
-  weight: 9
+  weight: 18
   choices:
     - id: new
       label: Mua thân phận mới rồi biệt xứ
@@ -205,7 +205,7 @@
   text: Một con mồi bạn từng dụ vào tròng bắt đầu gặng hỏi những câu khó đỡ.
   when: age >= 18 && heat >= 10
   pursuits: [con]
-  weight: 6
+  weight: 18
   choices:
     - id: charm
       label: Khéo miệng dập tan nghi ngờ
@@ -216,7 +216,7 @@
           skills: { persuasion: 2 }
           odds:
             - { when: "skills.persuasion >= 35", mult: 1.8, why: bạn quá sành sỏi cách lấy lòng người }
-        - weight: 1.4
+        - weight: 2
           bad: true
           text: Người kia nhìn thấu tim đen của bạn, lập tức đi trình báo.
           effects: { renown: -5, heat: 20 }
@@ -241,7 +241,7 @@
   text: "Con mồi béo bở nhất đời đang ở ngay trước mắt: một là lên hương, hai là thân bại danh liệt."
   when: age >= 30 && age <= 65
   pursuits: [con]
-  weight: 12
+  weight: 30
   once: true
   choices:
     - id: go
@@ -249,13 +249,13 @@
       outcomes:
         - weight: 2
           text: Ván bài thắng lớn ngoài sức tưởng tượng, bạn một bước đổi đời.
-          effects: { money: 6.0, power: 15, heat: 15 }
+          effects: { money: 6.0, power: 30, heat: 15, renown: -25 }
           skills: { deception: 2 }
           deeds: [fraud]
           odds:
             - { when: "facts.field == \"economics\"", mult: 1.3, why: "bạn tính được dòng tiền đến từng khoản" }
             - { when: "skills.deception >= 40", mult: 1.6, why: bạn đạo diễn màn kịch không một vết xước }
-        - weight: 2
+        - weight: 2.5
           bad: true
           text: Cơ đồ sụp đổ trong chớp mắt; bạn mất trắng, đám nạn nhân kéo đến tận nhà trút giận.
           effects: { money: -7.0, power: -15, renown: -8, heat: 25, health: -40, relations: -8, happiness: -16 }
