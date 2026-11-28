@@ -53,6 +53,15 @@ func (l *Life) homeAt(abroad bool) content.Home {
 	return h
 }
 
+// isHousehold reports whether a role's place in the home follows underRoof (family), not only the Apart facts.
+func isHousehold(role string) bool {
+	switch role {
+	case content.RoleMother, content.RoleFather, content.RoleSibling, content.RoleChild, content.RoleSpouse, content.RolePartner:
+		return true
+	}
+	return false
+}
+
 // underRoof reports whether a living family Figure shares the Life's home this year. Parents and siblings share it
 // only while the Life is a child of the household (an aged parent who moved in, the `parent_care` fact, shares a
 // grown Life's home too); a partner or spouse unless apart; a child until the leave age. Friends never do.

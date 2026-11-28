@@ -41,12 +41,12 @@ func TestSceneDescriptors(t *testing.T) {
 	}
 	var living []engine.PictureFigure
 	for _, f := range l.Figures() {
-		if f.Alive {
+		if f.Alive && !f.Apart { // the household under the Life's roof (a grown child who moved out is apart)
 			living = append(living, engine.PictureFigure{Role: f.Role, Age: f.Age})
 		}
 	}
 	if !slices.Equal(last.Picture.Figures, living) {
-		t.Fatalf("the Figures in the scene must be the living roster: %v vs %v", last.Picture.Figures, living)
+		t.Fatalf("the Figures in the scene must be the living household: %v vs %v", last.Picture.Figures, living)
 	}
 
 	// Afterlife and crossing differ from the Life and from each other.

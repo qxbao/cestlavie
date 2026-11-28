@@ -109,10 +109,15 @@ func (l *Life) picture(tags []string) *Picture {
 	v := l.c.Scene
 	p := &Picture{Kind: PictureLife}
 	p.Setting, p.Era, p.Costume = v.SettingAt(l.terr.ID, l.year)
+	// A rural home in a Territory drawn as a city is drawn as its village instead (the Western street has no village
+	// art of its own, so it stays).
+	if l.residenceKind == "rural" && p.Setting == "city" {
+		p.Setting = "village"
+	}
 	p.draw(v, l.seed^uint64(l.birthYear), uint64(l.year)) // the seed keeps two Lives of one year apart; the draw does not touch the Life RNG
-	apart := l.apartRoles()
+	apart, abroad := l.apartRoles(), l.terr.ID != l.origin.Territory
 	for _, f := range l.figures {
-		if f.Alive && !apart[f.Role] {
+		if l.underRoof(f, apart, abroad) || f.Alive && !apart[f.Role] && !isHousehold(f.Role) {
 			p.Figures = append(p.Figures, PictureFigure{Role: f.Role, Age: f.Age})
 		}
 	}
