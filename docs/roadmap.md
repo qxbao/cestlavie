@@ -25,6 +25,56 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 **Next**
 - Second wave from 1in8b's update notes (ADR 0013, `docs/reference/1in8b-update-notes.md`): stats fade, repetition control, household context, illness arcs, the material world by era, then arc extensions, late life and debt, friends and kin, UI, safety (assisted dying is a choice where legal) and a Vietnamese history wave.
 
+**Final pass after wave 2** (in this order)
+1. Fix the 46 contentlint wording findings (`cd tools && go run ./contentlint -wording ../content`). Also fix the two probes that still expect old card counts (history notes ~300 vs 411, Abrahamic/Norse ~150 vs 464), and the three Norse cards that name a deity without `sensitive`.
+2. Re-pin every seed-pinned test and regenerate the golden replay and the `TestWorkOutfitReplayProbe` fingerprint once.
+3. Tune balance once (pacing, dark vs bright, gang catch rate), starting from the saved retune patch: `event_chance` 0.39, dark-path tails, and the Soviet primary-school fix.
+4. Browser-check every wave-2 feature, then update the `content-coverage` skill (`.agents/skills/content-coverage`) with catalogs for the new systems.
+
+**Known limits (backlog, from wave 2)**
+- **Love and family**
+  - Cohabiting partners cannot have children, because the child hook needs a spouse.
+  - There is no marriage-length condition, so the higher divorce risk in the first ten years is missing.
+  - The extension wave added 22 cards and 14 Moments against a target of 40–50.
+- **Schooling**
+  - `school_exam_giveup` may fire for a Life that passed by another route.
+  - Unaffordable paths do not yet show greyed out with the amount still missing.
+- **Repetition**
+  - A year counts as "busy" before its decision card is drawn.
+  - `seen_weight` covers Life cards only, not Afterlife events and Moments.
+- **Household**
+  - `in_school` is a heuristic with no explicit enrolment fact.
+  - `in_prison` has no cards that set it yet.
+- **Illness**
+  - Intensive care is not gated on wealth and often causes debt.
+  - The `early` lines of stroke and dementia are never used.
+  - Figures have no illness state, so grief is softened by age rather than by illness.
+- **Material world**
+  - Owned appliances are not yet shown in the money panel.
+  - No-electricity gating covers Moments only, not events.
+  - The 0.3 inflation threshold misses India 1941–44.
+- **Friends and kin**
+  - The fade of parents and siblings after the Life leaves home needs its pace checked in the balance pass.
+- **Late life**
+  - `retire_early` is rare, because it needs 6 years of savings.
+  - `retire_forced_health` was not seen in 300 probes.
+- **UI**
+  - The "Nhìn lại" child lines have no occupation or grandchildren, since child Lives are not simulated.
+  - The Spend second tap matches row ids by pattern; replace it with a content flag.
+- **Safety**
+  - Every help-line number is unverified, and mental-health and sexual-violence lines are missing for China, Russia, Vietnam and India.
+  - The US assisted-dying shares are estimates.
+  - The survivor-grief wording has no suicide content to attach to.
+  - The military hazing line is untagged.
+  - The welcome contract dropped the "no sexual content with minors, no real-life instructions" line; decide whether to restore it.
+- **Vietnam history**
+  - These brief figures need a source check: the 1975 currency exchange, the April 1975 evacuation count, the Soviet contract-worker numbers and the HO departures.
+  - The re-education summons cards are rare.
+  - Only one land-reform card is `salience: major`.
+- **Engine and data**
+  - All new content is draft and needs the AI pass plus human review.
+  - Saves strand when content changes (the Phase 10 policy is still open).
+
 **Recently landed**
 - Life facts, third arc (schooling; ADR 0012): the `edu` and `field` facts, 20 university-entrance cards, 17 upper-secondary decisions, 22 master's and 25 doctorate cards (all draft), degree Credentials and 11 degree professions, field-gated dark cards and field `odds` on the existing dark-path cards. Balance re-run: dark/bright medians within ±10% and spreads ≥ 1.25×.
 - Phase 9b-3 art pass (`01M8FBGK5BKPH9TW78CBH1JDP8`): refined the pixel art across all five settings in both eras, three Realm families, Figures, costumes, work outfits, props, overlays, Soul Roles and rank markers. Tuned the colours for rain, snow and fog. Browser captures at desktop and 375 px cover all settings and Realm families and show Life and Soul portrait examples. The median time to compose 10,000 crowded frames was 1.03× the baseline.
