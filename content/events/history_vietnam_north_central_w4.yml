@@ -1,0 +1,1351 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Wave 4 history decisions for Bắc Trung Kỳ (drafts).
+
+- id: hist_vnc_w4_salt_pans
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, summer]
+  title: "Ruộng muối ven biển"
+  text: "Họ hàng bạn ở ven biển làm muối trên những ruộng cát phơi nắng. Nắng gắt mới có muối, và họ cần thêm người phụ gánh nước biển."
+  when: 'year >= 1850 && year <= 1896 && age >= 14 && age <= 45'
+  weight: 8
+  once: true
+  choices:
+    - id: work
+      label: "Ra biển phụ làm muối một mùa"
+      outcomes:
+        - weight: 7
+          text: "Mùa nắng muối đầy sân. Bạn mang về một phần muối và tiền công, da cháy sạm nhưng bồ nhà đầy hơn."
+          effects: { money: 0.2, health: -1 }
+          skills: { craft: 1 }
+        - weight: 3
+          text: "Mưa trái mùa làm tan cả sân muối. Bạn chỉ mang về được ít tiền công."
+          bad: true
+          effects: { money: 0.05, health: -1 }
+    - id: farm
+      label: "Ở lại làm ruộng"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ ruộng nhà đúng vụ. Họ hàng ven biển nhắn sẽ nhờ lại mùa sau."
+          effects: { money: 0.05, relations: 1 }
+
+- id: hist_vnc_w4_fish_barter
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, day]
+  title: "Cá khô đổi gạo"
+  text: "Làng ven biển có nhiều cá khô và nước mắm, còn làng trên núi có gạo. Một người quen rủ bạn gánh cá đi đổi."
+  when: 'year >= 1850 && year <= 1900 && age >= 16 && age <= 50'
+  weight: 8
+  once: true
+  choices:
+    - id: carry
+      label: "Gánh cá lên làng núi đổi gạo"
+      outcomes:
+        - weight: 7
+          text: "Bạn đổi hết cá lấy gạo, về đến nhà trời đã tối. Bồ gạo đầy hơn."
+          effects: { money: 0.2, health: -1 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 3
+          text: "Đường lầy sau mưa, bạn trượt ngã, nửa gánh cá hỏng."
+          bad: true
+          effects: { money: -0.1, health: -2 }
+    - id: sell
+      label: "Bán cá cho thương lái ở chợ gần"
+      outcomes:
+        - weight: 1
+          text: "Giá thấp hơn, nhưng bạn không phải đi xa."
+          effects: { money: 0.1 }
+          deeds: [trade]
+
+- id: hist_vnc_w4_ba_dinh_supply
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, night]
+  title: "Gạo gửi lên Ba Đình"
+  text: "Nghĩa quân Cần Vương giữ thành Ba Đình ở Thanh Hóa đang bị quân Pháp vây. Người ta thì thầm rằng ai có gạo thì chuyển giúp lên đó."
+  when: 'year >= 1886 && year <= 1887 && age >= 18 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: send
+      label: "Gửi một bao gạo lên thành"
+      outcomes:
+        - weight: 1
+          text: "Bao gạo đi theo người dẫn đường trong đêm. Bạn không biết nó có tới nơi không, và nhà bạn ăn bữa nào cũng tính từng nắm."
+          effects: { money: -0.2, heat: 3, relations: 1 }
+    - id: keep
+      label: "Giữ gạo cho nhà, không dính vào"
+      outcomes:
+        - weight: 1
+          text: "Bồ gạo nhà bạn không vơi, nhưng tin về thành nghe mỗi ngày một nặng nề."
+          effects: { happiness: -2 }
+
+- id: hist_vnc_w4_ba_dinh_refugee
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, rain]
+  title: "Người chạy loạn từ Ba Đình"
+  text: "Sau khi thành Ba Đình bị phá, một người đàn ông và đứa con nhỏ lội qua ruộng ngập đến nhà bạn xin ngủ nhờ. Họ không nói từ đâu tới."
+  when: 'year >= 1887 && year <= 1888 && age >= 18 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: shelter
+      label: "Cho họ ngủ nhờ một đêm"
+      outcomes:
+        - weight: 7
+          text: "Sáng ra họ đã đi từ lúc tinh mơ, để lại một cái nón cũ cho bạn."
+          effects: { relations: 1, happiness: 1, heat: 1 }
+          deeds: [charity]
+        - weight: 3
+          text: "Một người trong xóm trông thấy họ và hỏi han. Bạn mất cả buổi sáng trả lời."
+          bad: true
+          effects: { heat: 3, relations: -1 }
+          deeds: [charity]
+    - id: refuse
+      label: "Nói nhà không có chỗ"
+      outcomes:
+        - weight: 1
+          text: "Hai cha con đi tiếp trong mưa. Bạn đóng cửa nhưng nghe mãi tiếng chân lội nước."
+          effects: { happiness: -2 }
+
+- id: hist_vnc_w4_hill_forge
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, fire]
+  title: "Lò rèn trên núi Hương Khê"
+  text: "Ở vùng núi Hương Khê, nghĩa quân mở lò rèn làm súng theo mẫu súng của Pháp và cần người phụ lò. Công trả bằng gạo, người dẫn đường đến tận làng."
+  when: 'year >= 1885 && year <= 1895 && age >= 16 && age <= 40 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: help
+      label: "Lên núi phụ lò rèn"
+      outcomes:
+        - weight: 1
+          text: "Bạn kéo bễ và giữ sắt nóng suốt mấy tuần, học được cách rèn nòng. Ai biết chuyện đều im lặng, và bạn xuống núi gầy rộc."
+          effects: { heat: 4, health: -2, money: 0.1 }
+          skills: { craft: 2 }
+    - id: refuse
+      label: "Từ chối, nói mình không biết nghề"
+      outcomes:
+        - weight: 1
+          text: "Người dẫn đường gật đầu và đi tìm người khác. Bạn ở lại với việc ruộng quen thuộc."
+          effects: { happiness: 1 }
+
+- id: hist_vnc_w4_king_captured
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, altar]
+  title: "Tin vua bị bắt"
+  text: "Năm 1888 tin vua Hàm Nghi bị bắt lan đến chợ. Trong làng có người đề nghị thắp hương ở đình, nhưng có người sợ quan trên biết."
+  when: 'year == 1888 && age >= 14 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: incense
+      label: "Cùng làng thắp hương lặng lẽ ở đình"
+      outcomes:
+        - weight: 1
+          text: "Cả làng đứng im trong khói hương. Không ai nói to điều gì, nhưng ai cũng nhớ ngày hôm ấy."
+          effects: { relations: 2, happiness: -1 }
+          skills: { spirituality: 1 }
+    - id: avoid
+      label: "Không đến, tránh để quan trên chú ý"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở nhà làm việc quen. Người làng nhận ra bạn vắng mặt."
+          effects: { relations: -1, happiness: -1 }
+
+- id: hist_vnc_w4_rebel_families
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, hearth]
+  title: "Nhà người đã đi theo ông Phan"
+  text: "Cuối năm 1895 có tin ông Phan Đình Phùng mất. Vài nhà trong xóm có người đi theo ông giờ không có tin tức, chỉ còn người già và trẻ nhỏ."
+  when: 'year >= 1895 && year <= 1896 && age >= 18 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: give
+      label: "Lặng lẽ để một thúng gạo trước hiên"
+      outcomes:
+        - weight: 1
+          text: "Sáng hôm sau thúng gạo đã biến mất khỏi hiên. Không ai nhắc, nhưng bà cụ nhà ấy gặp bạn thì chắp tay."
+          effects: { money: -0.1, relations: 2, happiness: 1 }
+          deeds: [charity]
+    - id: away
+      label: "Giữ gạo cho nhà, không dính vào"
+      outcomes:
+        - weight: 1
+          text: "Bạn không phải bận tâm thêm, nhưng cứ nghĩ tới mấy nhà ấy mỗi bữa cơm."
+          effects: { happiness: -2 }
+
+- id: hist_vnc_w4_village_class
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, desk]
+  title: "Lớp chữ Hán trong làng"
+  text: "Làng thiếu thầy đồ vì người cũ đã già. Bạn học chữ nhiều năm nhưng chưa đỗ, và các nhà trong xóm muốn gửi con đến học."
+  when: 'year >= 1850 && year <= 1900 && age >= 20 && age <= 50'
+  weight: 8
+  once: true
+  choices:
+    - id: open
+      label: "Mở lớp ở gian nhà ngoài"
+      outcomes:
+        - weight: 1
+          text: "Học trò đến, mỗi nhà góp thóc và gà. Cuối mùa, bạn được mời ngồi chiếu trên ở đám giỗ."
+          effects: { money: 0.1, relations: 3, renown: 1 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+    - id: decline
+      label: "Từ chối, nói mình cần ôn thi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn có thêm thời gian đọc sách. Các nhà trong xóm nhờ người khác."
+          effects: { knowledge: 1, relations: -1 }
+          skills: { scholarship: 1 }
+
+- id: hist_vnc_w4_genealogy
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, altar]
+  title: "Chép gia phả họ"
+  text: "Trước giỗ tổ, các cụ trong họ muốn chép lại gia phả vì tờ cũ đã mục. Bạn biết chữ, nhưng việc này mất nhiều ngày."
+  when: 'year >= 1850 && year <= 1900 && age >= 18 && age <= 55'
+  weight: 8
+  once: true
+  choices:
+    - id: copy
+      label: "Nhận chép lại cả cuốn"
+      outcomes:
+        - weight: 1
+          text: "Bạn chép từng tên và đời, đến những dòng cuối thì tay mỏi nhừ. Các cụ trong họ trao bạn bút mực mới."
+          effects: { relations: 3, renown: 1, happiness: 1 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+    - id: partial
+      label: "Chỉ chép những đời gần"
+      outcomes:
+        - weight: 1
+          text: "Việc xong sớm. Các cụ nhắc mãi những đời xa còn bỏ trống."
+          effects: { relations: 1 }
+
+- id: hist_vnc_w4_tax_guarantor
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, ledger]
+  title: "Đứng bảo lãnh tiền thuế"
+  text: "Một người hàng xóm không đủ tiền nộp thuế đúng hạn, lý trưởng dọa bắt nhà ấy làm phu. Họ nhờ bạn đứng tên bảo lãnh."
+  when: 'year >= 1850 && year <= 1900 && age >= 20'
+  weight: 8
+  once: true
+  choices:
+    - id: vouch
+      label: "Đứng tên bảo lãnh"
+      outcomes:
+        - weight: 6
+          text: "Sau vụ gặt, người ấy trả đủ. Họ nhớ ơn bạn lâu."
+          effects: { relations: 3 }
+          deeds: [charity]
+        - weight: 4
+          text: "Vụ gặt kém, người ấy không trả được. Bạn phải nộp thay một phần."
+          bad: true
+          effects: { money: -0.3, relations: 1 }
+          deeds: [charity]
+    - id: refuse
+      label: "Từ chối"
+      outcomes:
+        - weight: 1
+          text: "Người ấy đi vay chỗ khác. Bạn giữ được tiền, nhưng đôi khi gặp họ trên đường, cả hai đều nhìn đi nơi khác."
+          effects: { relations: -1 }
+
+- id: hist_vnc_w4_storm_boat
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, rain]
+  title: "Thuyền lạ trú bão"
+  text: "Gió mạnh nổi lên và một chiếc thuyền chài lạ vào neo ở bến làng bạn, có bốn người trên đó đang ướt run."
+  when: 'year >= 1850 && year <= 1900 && age >= 16'
+  weight: 8
+  once: true
+  choices:
+    - id: welcome
+      label: "Mời họ lên nhà hong áo và ăn cơm"
+      outcomes:
+        - weight: 1
+          text: "Bão tan, họ để lại một mẻ cá khô trước khi đi. Bạn được thêm bốn người quen ven biển."
+          effects: { relations: 2, happiness: 1, money: 0.05 }
+          deeds: [charity]
+    - id: watch
+      label: "Cho họ neo thuyền, không mời lên nhà"
+      outcomes:
+        - weight: 1
+          text: "Họ neo qua đêm rồi đi sớm. Không ai làm khó nhau, nhưng cũng chẳng ai nhớ ai. Bạn giữ nguyên bữa cơm của nhà mình."
+          effects: { money: 0.05 }
+
+- id: hist_vnc_w4_convert_suitor
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, hearth]
+  title: "Lời hỏi cưới người theo đạo"
+  text: "Một người ở làng đạo bên cạnh để ý bạn và nhờ bà mối sang hỏi. Cha mẹ bạn thờ cúng tổ tiên, e ngại chuyện khác đạo."
+  when: 'year >= 1850 && year <= 1900 && age >= 18 && age <= 30'
+  weight: 8
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận lời tìm hiểu"
+      outcomes:
+        - weight: 6
+          text: "Hai nhà gặp nhau, bàn bạc lâu. Cha mẹ bạn miễn cưỡng đồng ý khi thấy người kia ăn nói thật thà."
+          effects: { happiness: 3, relations: -1 }
+        - weight: 4
+          text: "Hai nhà không thuận tục lệ cưới, chuyện dần nguội. Bạn vẫn nhớ người ấy lâu."
+          bad: true
+          effects: { happiness: -2 }
+    - id: decline
+      label: "Từ chối, nghe lời cha mẹ"
+      outcomes:
+        - weight: 1
+          text: "Cha mẹ bạn yên lòng. Bạn giữ trong lòng một câu hỏi không có lời đáp."
+          effects: { relations: 2, happiness: -1 }
+
+- id: hist_vnc_w4_post_vegetables
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, market]
+  title: "Bán rau cho đồn"
+  text: "Đồn lính mới dựng gần chợ huyện cần rau và gà hằng ngày, trả tiền mặt. Người làng bàn tán ai bán cho đồn thì ai cũng thấy."
+  when: 'year >= 1885 && year <= 1900 && age >= 16 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: sell
+      label: "Mang rau và gà đến bán cho đồn"
+      outcomes:
+        - weight: 1
+          text: "Tiền đến đều mỗi ngày, hơn hẳn ngoài chợ. Có người trong làng nói bóng nói gió khi gặp bạn."
+          effects: { money: 0.25, relations: -2 }
+          deeds: [trade]
+    - id: market
+      label: "Chỉ bán ở chợ như thường"
+      outcomes:
+        - weight: 1
+          text: "Tiền ít hơn nhưng bạn bán tự do và không mang tiếng gì."
+          effects: { money: 0.1, relations: 1 }
+
+- id: hist_vnc_w4_labour_swap
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, summer]
+  title: "Đổi công gặt"
+  text: "Mùa gặt dồn lại sau cơn mưa lớn. Nhà bạn có ít người, trong khi cánh đồng chín cùng lúc. Hàng xóm đề nghị đổi công."
+  when: 'year >= 1850 && year <= 1900 && age >= 14'
+  weight: 8
+  once: true
+  choices:
+    - id: swap
+      label: "Đổi công với hàng xóm"
+      outcomes:
+        - weight: 1
+          text: "Lúa vào bồ đúng lúc trước mưa. Gặt xong, bạn đến gặt cho các nhà kia, cả xóm cười nói trên đồng."
+          effects: { relations: 2, health: -1, money: 0.1 }
+    - id: hire
+      label: "Thuê người gặt trả bằng thóc"
+      outcomes:
+        - weight: 1
+          text: "Lúa vào bồ đủ nhanh, nhưng phải chia thêm thóc cho người làm thuê."
+          effects: { money: -0.15, happiness: 1 }
+
+- id: hist_vnc_w4_burned_orphan
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, fire]
+  title: "Đứa trẻ từ làng bị đốt"
+  text: "Một người đi đường dắt đứa bé khoảng chín tuổi đến nhà bạn. Họ nói làng của đứa bé bị đốt và người thân không còn, hỏi bạn có nhận nuôi không."
+  when: 'year >= 1885 && year <= 1896 && age >= 22 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: adopt
+      label: "Nhận nuôi đứa bé"
+      outcomes:
+        - weight: 1
+          text: "Đứa bé ít nói những ngày đầu. Sau vài tháng nó theo bạn ra đồng, ăn cơm chung mâm. Nhà bạn thêm một miệng ăn nhưng đỡ vắng."
+          effects: { money: -0.2, happiness: 3, relations: 2 }
+          deeds: [charity]
+    - id: pass
+      label: "Chỉ đường sang nhà họ hàng xa trong làng bên"
+      outcomes:
+        - weight: 1
+          text: "Họ cảm ơn rồi đi tiếp. Bạn không biết đứa bé có tìm được chỗ ở không."
+          effects: { happiness: -2 }
+
+- id: hist_vnc_w4_forest_roots
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, famine]
+  title: "Củ rừng mùa giáp hạt"
+  text: "Bão đã làm hỏng vụ, bồ thóc nhà bạn cạn sớm. Người trong xóm rủ nhau vào rừng đào củ và hái rau ăn tạm."
+  when: 'year >= 1850 && year <= 1900 && age >= 14'
+  weight: 8
+  once: true
+  choices:
+    - id: forage
+      label: "Vào rừng cùng xóm đào củ"
+      outcomes:
+        - weight: 7
+          text: "Cả xóm mang về đủ củ ăn qua mấy tuần. Có người dạy bạn phân biệt củ độc."
+          effects: { health: -1, relations: 1 }
+        - weight: 3
+          text: "Bạn đào nhầm củ độc, nôn mửa cả đêm. Sáng ra vẫn còn mệt."
+          bad: true
+          effects: { health: -3 }
+    - id: borrow
+      label: "Đi vay thóc của người giàu trong làng"
+      outcomes:
+        - weight: 1
+          text: "Bạn có thóc ăn đủ, nhưng nợ chồng thêm cho cả mùa sau."
+          effects: { money: -0.3, health: 1 }
+
+- id: hist_vnc_w4_lam_river
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, flood]
+  title: "Nước sông Lam dâng"
+  text: "Nước sông Lam lên nhanh sau những ngày mưa. Nhà bạn ở thấp, còn thóc dưới sàn. Hàng xóm gần đó cũng đang hốt hoảng chuyển thóc."
+  when: 'year >= 1850 && year <= 1900 && age >= 16'
+  weight: 8
+  once: true
+  choices:
+    - id: help
+      label: "Giúp hàng xóm chuyển thóc trước, rồi mới lo nhà"
+      outcomes:
+        - weight: 5
+          text: "Thóc nhà họ cứu được gần hết, nhà bạn ướt một góc bồ. Họ giúp bạn sửa sàn khi nước rút."
+          effects: { relations: 3, money: -0.1 }
+          deeds: [service]
+        - weight: 5
+          text: "Nước lên nhanh hơn dự tính, thóc nhà bạn ướt gần hết trong lúc bạn giúp người."
+          bad: true
+          effects: { money: -0.3, relations: 2 }
+          deeds: [service]
+    - id: own
+      label: "Chuyển thóc nhà mình lên cao trước"
+      outcomes:
+        - weight: 1
+          text: "Thóc nhà bạn khô ráo, còn người hàng xóm mất nhiều. Họ không trách bạn nhưng trầm lặng hơn."
+          effects: { money: 0.05, relations: -2 }
+
+- id: hist_vnc_w4_temple_roof
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, altar]
+  title: "Mái chùa dột"
+  text: "Sư trụ trì đi quyên từng nhà để lợp lại mái chùa trước mùa mưa. Bạn đang cần tiền mua trâu cày."
+  when: 'year >= 1850 && year <= 1900 && age >= 20'
+  weight: 8
+  once: true
+  choices:
+    - id: give
+      label: "Cúng một phần thóc cho chùa"
+      outcomes:
+        - weight: 1
+          text: "Sư thầy chắp tay cảm ơn. Mùa mưa đến, mái chùa không còn dột, và bạn thấy lòng nhẹ hơn dù bồ thóc vơi đi."
+          effects: { money: -0.15, happiness: 2, relations: 1 }
+          skills: { spirituality: 1 }
+          deeds: [devotion]
+    - id: keep
+      label: "Xin lỗi, hẹn mùa sau"
+      outcomes:
+        - weight: 1
+          text: "Bạn dành tiền cho con trâu. Sư thầy vẫn gật đầu hiền, nhưng bạn tránh đi ngang chùa vài tuần."
+          effects: { money: 0.05, happiness: -1 }
+
+- id: hist_vnc_w4_salt_run
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, night]
+  title: "Muối lậu qua đồn"
+  text: "Từ năm 1897 muối bị nhà nước giữ độc quyền, giá lên cao. Người làng muối ven biển rủ bạn đưa vài gánh muối lậu vào làng trên."
+  when: 'year >= 1897 && year <= 1900 && age >= 18 && age <= 50 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: run
+      label: "Gánh muối lậu đi đường rừng"
+      outcomes:
+        - weight: 5
+          text: "Bạn bán hết muối cho các nhà quen với giá thấp hơn muối nhà nước, tiền lãi nhiều hơn ngày công."
+          effects: { money: 0.3, heat: 3 }
+        - weight: 5
+          text: "Lính ở đồn bắt được bạn ở chân đèo. Muối bị tịch thu, bạn nộp phạt và bị ghi tên."
+          bad: true
+          effects: { money: -0.4, heat: 5 }
+    - id: refuse
+      label: "Không dính vào, mua muối theo giá"
+      outcomes:
+        - weight: 1
+          text: "Bạn chịu giá cao. Bữa cơm nhà bạn nhạt hơn một chút."
+          effects: { money: -0.05 }
+
+- id: hist_vnc_w4_alcohol_quota
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, ledger]
+  title: "Phần rượu hãng giao"
+  text: "Làng được giao mua một số rượu của hãng, lý trưởng chia phần cho từng nhà. Nhà bạn bị ghi mua nhiều hơn nhà hàng xóm."
+  when: 'year >= 1897 && year <= 1900 && age >= 18 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận phần, bán lại cho người trong xóm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận phần và bán lại cho các nhà thích uống, hòa vốn. Lý trưởng nhớ bạn là người dễ bảo."
+          effects: { relations: 1 }
+    - id: protest
+      label: "Đến xin lý trưởng chia đều lại"
+      outcomes:
+        - weight: 5
+          text: "Lý trưởng chia lại, các nhà đều nhận phần gần nhau. Bạn thở ra nhẹ nhõm."
+          effects: { money: 0.05, relations: 1 }
+        - weight: 5
+          text: "Lý trưởng cho là bạn làm khó, và lần sau giao việc nặng hơn cho nhà bạn."
+          bad: true
+          effects: { relations: -2, money: -0.1 }
+
+- id: hist_vnc_w4_officer_gift
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, envelope]
+  title: "Lễ cho chức dịch"
+  text: "Làng cắt phu đi làm đường, và nhà bạn đứng đầu danh sách. Một người quen nói chỉ cần biếu chức dịch một gánh gạo và con gà là tên bạn sẽ được dời xuống cuối."
+  when: 'year >= 1850 && year <= 1900 && age >= 18 && age <= 50'
+  weight: 8
+  once: true
+  choices:
+    - id: gift
+      label: "Biếu gạo và gà để dời tên"
+      outcomes:
+        - weight: 6
+          text: "Tên bạn xuống cuối danh sách và phu đợt này không đến lượt bạn. Bồ nhà bạn vơi đi."
+          effects: { money: -0.15, health: 1 }
+          deeds: [bribery]
+        - weight: 4
+          text: "Chức dịch nhận lễ rồi vẫn gọi bạn đi, nói là việc gấp. Bạn mất cả lễ lẫn công."
+          bad: true
+          effects: { money: -0.15, health: -2 }
+          deeds: [bribery]
+    - id: go
+      label: "Đi làm phu như lệ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đào đắp nhiều ngày dưới nắng. Không ai có điều tiếng với bạn."
+          effects: { health: -2, relations: 1 }
+
+- id: hist_vnc_w4_tax_delay
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, ledger]
+  title: "Xin khất thuế sau bão"
+  text: "Bão làm hỏng một nửa vụ. Hạn nộp thuế đã đến, mà thóc còn lại chưa đủ ăn. Người trong xóm bàn nhau cử người đi xin khất."
+  when: 'year >= 1850 && year <= 1900 && age >= 20'
+  weight: 8
+  once: true
+  choices:
+    - id: go
+      label: "Nhận đi xin khất cùng mấy người"
+      outcomes:
+        - weight: 5
+          text: "Quan đồng ý cho khất một tháng. Cả xóm nhớ bạn đã dám đi."
+          effects: { relations: 3, renown: 1 }
+          deeds: [service]
+        - weight: 5
+          text: "Quan quát mắng và bắt cả nhóm quỳ ngoài sân nửa ngày. Hạn nộp vẫn không đổi."
+          bad: true
+          effects: { relations: 1, happiness: -2, health: -1 }
+          deeds: [service]
+    - id: pay
+      label: "Bán bớt đồ trong nhà để nộp đủ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp đủ thuế, nhà trống đi một góc."
+          effects: { money: -0.25 }
+
+- id: hist_vnc_w4_wounded_fighter
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, night]
+  title: "Người bị thương ở bụi tre"
+  text: "Trong bụi tre sau vườn, bạn thấy một người bị thương, quần áo rách và đẫm máu. Người ấy nói khẽ đừng gọi ai."
+  when: 'year >= 1885 && year <= 1896 && age >= 16 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: treat
+      label: "Đem lá thuốc và vải sạch ra băng cho họ"
+      outcomes:
+        - weight: 6
+          text: "Bạn băng vết thương và để lại bát cháo. Sáng ra người ấy đã đi, bụi tre sạch sẽ như chưa có gì."
+          effects: { heat: 2, happiness: 1, relations: 1 }
+          deeds: [charity]
+        - weight: 4
+          text: "Hôm sau có lính đến lục khắp xóm. Họ không tìm thấy gì, nhưng bạn bị hỏi lâu."
+          bad: true
+          effects: { heat: 4, happiness: -1 }
+          deeds: [charity]
+    - id: report
+      label: "Báo cho lý trưởng"
+      outcomes:
+        - weight: 1
+          text: "Lý trưởng cho người ra bụi tre thì đã vắng. Bạn không biết người ấy sống hay mất, và mãi canh cánh việc đã làm."
+          effects: { happiness: -3, relations: -1 }
+
+- id: hist_vnc_w4_buffalo_thief
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, day]
+  title: "Phiên xử trộm trâu ở đình"
+  text: "Con trâu của một nhà trong xóm bị dắt đi đêm qua và người ta bắt được kẻ trộm. Các chức dịch ngồi xử ở đình, và bạn là người đã thấy kẻ ấy ban đêm."
+  when: 'year >= 1850 && year <= 1900 && age >= 18'
+  weight: 8
+  once: true
+  choices:
+    - id: testify
+      label: "Nói đúng điều mình thấy"
+      outcomes:
+        - weight: 1
+          text: "Kẻ trộm phải đền trâu và chịu phạt trước làng. Người mất trâu nhớ bạn, họ hàng kẻ kia nhìn bạn với vẻ khác."
+          effects: { relations: 1, renown: 1 }
+          deeds: [service]
+    - id: soften
+      label: "Nói là thấy không rõ"
+      outcomes:
+        - weight: 1
+          text: "Chức dịch chỉ phạt nhẹ, kẻ trộm được tha vì thiếu người chứng. Người mất trâu thấy bạn khó hiểu."
+          effects: { relations: -1 }
+
+- id: hist_vnc_w4_family_shrine
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, altar]
+  title: "Chia phần hương hỏa"
+  text: "Cha mẹ mất, anh chị em bạn họp để chia ruộng và phần thờ cúng. Ruộng hương hỏa giao cho một người giữ, người ấy phải lo cúng giỗ."
+  when: 'year >= 1850 && year <= 1900 && age >= 25 && age <= 60'
+  weight: 8
+  once: true
+  choices:
+    - id: keep
+      label: "Nhận giữ ruộng hương hỏa và việc cúng giỗ"
+      outcomes:
+        - weight: 1
+          text: "Bạn có thêm ruộng, nhưng cũng nhận về mọi bữa giỗ. Anh chị em biết ơn bạn gánh việc ấy."
+          effects: { money: 0.1, relations: 2, health: -1 }
+          deeds: [devotion]
+    - id: share
+      label: "Xin chia đều, luân phiên lo giỗ"
+      outcomes:
+        - weight: 6
+          text: "Mọi người ưng thuận, mỗi năm một người lo giỗ. Cả nhà hòa thuận hơn bạn nghĩ."
+          effects: { relations: 2 }
+        - weight: 4
+          text: "Mỗi người một ý, cuộc họp kéo dài mấy tuần. Cuối cùng vẫn chia xong, nhưng có người còn giận."
+          bad: true
+          effects: { relations: -2, happiness: -1 }
+
+- id: hist_vnc_w4_railway_works
+  status: draft
+  brief: vietnam_north_central/1900-1945
+  scene: [city, fire]
+  title: "Xưởng sửa tàu ở Vinh"
+  text: "Xưởng sửa đầu máy và toa tàu ở Vinh cần thợ học việc, nhận người biết đọc và có sức. Công nhật thấp lúc đầu, nhưng ổn định."
+  when: 'year >= 1905 && year <= 1944 && age >= 16 && age <= 35 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: apprentice
+      label: "Xin vào học việc ở xưởng"
+      outcomes:
+        - weight: 7
+          text: "Mấy năm đầu bạn chỉ lau chùi và mang đồ nghề, rồi dần được trao tay cầm búa. Nghề này giúp bạn có chỗ đứng."
+          effects: { money: 0.1, health: -1 }
+          skills: { craft: 2 }
+        - weight: 3
+          text: "Bạn bị bỏng tay vì sắt nóng và nghỉ cả tháng. Tiền công mất, nhưng ông thợ cả vẫn giữ chỗ cho bạn."
+          bad: true
+          effects: { health: -2, money: -0.1 }
+          skills: { craft: 1 }
+    - id: farm
+      label: "Ở nhà làm ruộng"
+      outcomes:
+        - weight: 1
+          text: "Bạn gắn bó với ruộng đồng và họ hàng, tiếng tàu hú vang từ xa vẫn làm bạn ngẩng đầu mỗi lần."
+          effects: { relations: 1, happiness: 1 }
+
+- id: hist_vnc_w4_sawmill_shift
+  status: draft
+  brief: vietnam_north_central/1900-1945
+  scene: [city, day]
+  title: "Xưởng cưa Bến Thủy"
+  text: "Xưởng cưa ở Bến Thủy trả công theo ngày cho người xẻ gỗ từ rừng về. Việc nặng, nhưng đều hơn công làm thuê theo mùa."
+  when: 'year >= 1905 && year <= 1944 && age >= 18 && age <= 45 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: work
+      label: "Xin vào làm thợ cưa"
+      outcomes:
+        - weight: 1
+          text: "Bụi gỗ phủ kín người bạn mỗi chiều, nhưng tiền công đều đặn. Bạn quen nhiều người ở cảng."
+          effects: { money: 0.2, health: -2, relations: 1 }
+    - id: season
+      label: "Tiếp tục làm thuê theo mùa ở làng"
+      outcomes:
+        - weight: 1
+          text: "Việc không đều, tiền ít hơn nhưng bạn ở gần nhà và chủ ruộng quen thuộc."
+          effects: { money: 0.1, relations: 1 }
+
+- id: hist_vnc_w4_provincial_school
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [city, desk]
+  title: "Trường Pháp–Việt ở tỉnh lỵ"
+  text: "Từ khi các khoa thi cũ chấm dứt, tỉnh lỵ mở trường Pháp–Việt dạy chữ Quốc ngữ và tiếng Pháp. Nhà bạn nghèo, đi học nghĩa là xa nhà."
+  when: 'year >= 1919 && year <= 1944 && age >= 8 && age <= 16 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: attend
+      label: "Xin đi học ở tỉnh lỵ"
+      outcomes:
+        - weight: 1
+          text: "Bạn học chữ mới và tiếng Pháp, đọc được những cuốn sách mà cha mẹ không thể đọc. Nhà bạn thiếu một đôi tay làm."
+          effects: { knowledge: 3, money: -0.1, relations: -1 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+    - id: village
+      label: "Ở lại học thầy đồ trong làng"
+      outcomes:
+        - weight: 1
+          text: "Bạn học chữ Hán đã lỗi thời, nhưng được ở gần gia đình và giúp việc đồng áng."
+          effects: { relations: 2, knowledge: 1 }
+
+- id: hist_vnc_w4_sent_to_france
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [village, day]
+  title: "Người tuyển dân đi Pháp"
+  text: "Trong chiến tranh ở châu Âu, người tuyển đến các làng ở Trung Kỳ đòi thợ và lính sang Pháp. Họ trả trước tiền, hứa lương hằng tháng."
+  when: 'year >= 1915 && year <= 1918 && age >= 18 && age <= 40 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: go
+      label: "Ghi tên đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn để lại tiền ứng cho nhà rồi xuống tàu. Thư từ về làng ít dần theo năm tháng."
+          effects: { money: 0.3, happiness: -2, health: -1 }
+    - id: hide
+      label: "Trốn sang nhà họ hàng ở làng khác"
+      outcomes:
+        - weight: 6
+          text: "Người tuyển không tìm thấy bạn. Bạn về làng khi họ đã đi, nhưng cha mẹ lo mãi."
+          effects: { relations: -1, happiness: -1 }
+        - weight: 4
+          text: "Lý trưởng báo tên bạn lên trên. Bạn bị bắt về và nộp phạt."
+          bad: true
+          effects: { money: -0.3, heat: 2 }
+
+- id: hist_vnc_w4_tax_petition
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [village, desk]
+  title: "Tờ đơn xin giảm thuế"
+  text: "Năm 1908, người trong vùng rủ nhau viết đơn xin giảm thuế thân và bớt phu dịch rồi đem lên tỉnh đường. Họ cần nhiều người ký tên hoặc điểm chỉ."
+  when: 'year == 1908 && age >= 18 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: sign
+      label: "Ký tên vào đơn"
+      outcomes:
+        - weight: 1
+          text: "Tên bạn nằm trong danh sách ký. Sau đó, người ký được gọi lên hỏi từng người, và bạn lo mấy tuần liền."
+          effects: { relations: 2, heat: 3, happiness: -1 }
+    - id: abstain
+      label: "Không ký, nói mình không rành chữ"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở ngoài chuyện ấy. Hàng xóm không nói gì, nhưng bạn thấy mình đứng xa họ."
+          effects: { relations: -1 }
+
+- id: hist_vnc_w4_leaflet_dinh
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [village, night]
+  title: "Tờ truyền đơn ở đình làng"
+  text: "Sáng ra, bạn thấy một tờ truyền đơn dán ở cột đình, kêu gọi giảm thuế thân và bớt phu dịch. Chưa có ai gỡ, còn người hàng xóm đang đứng đọc."
+  when: 'year >= 1930 && year <= 1931 && age >= 14 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: tear
+      label: "Bóc tờ giấy trước khi lý trưởng thấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn bóc tờ giấy và giấu đi. Lý trưởng không hỏi gì, nhưng người đứng đọc nhìn bạn rất lâu."
+          effects: { heat: -1, relations: -1 }
+    - id: read
+      label: "Đứng đọc cùng, rồi chép lại cho người quen"
+      outcomes:
+        - weight: 6
+          text: "Bạn nhẩm thuộc và kể lại cho vài nhà trong xóm. Không ai tố, nhưng bạn thấy có ánh mắt dõi theo."
+          effects: { relations: 2, heat: 3 }
+        - weight: 4
+          text: "Một chức dịch bắt gặp bạn đang đọc, ghi tên bạn vào sổ báo lên đồn."
+          bad: true
+          effects: { heat: 5, happiness: -2 }
+
+- id: hist_vnc_w4_freed_hand
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [village, hearth]
+  title: "Người vừa ra tù"
+  text: "Một người trong xóm bị giam sau vụ biểu tình, nay được thả về, gầy và không ai muốn thuê. Họ đến hỏi bạn có việc gì cho họ làm."
+  when: 'year >= 1932 && year <= 1936 && age >= 18 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: hire
+      label: "Nhận họ làm công cho nhà"
+      outcomes:
+        - weight: 6
+          text: "Họ làm việc chăm chỉ và ít nói, bạn thấy nhà có thêm một đôi tay. Người trong xóm bàn tán."
+          effects: { relations: 2, heat: 2, money: 0.05 }
+          deeds: [charity]
+        - weight: 4
+          text: "Lính đồn đến hỏi thăm vì sao bạn nhận người ấy. Bạn phải trình giấy tờ."
+          bad: true
+          effects: { heat: 4, relations: 1 }
+          deeds: [charity]
+    - id: decline
+      label: "Từ chối, nói nhà không cần thêm người"
+      outcomes:
+        - weight: 1
+          text: "Họ gật đầu và đi tiếp xuống xóm dưới. Bạn không rõ họ có tìm được việc không."
+          effects: { happiness: -1 }
+
+- id: hist_vnc_w4_sell_land
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [village, ledger]
+  title: "Bán ruộng trả nợ"
+  text: "Thuế và nợ đã vượt sức nhà bạn. Một chủ ruộng giàu hỏi mua một phần ruộng của bạn, giá thấp vì ai cũng đang cần bán."
+  when: 'year >= 1930 && year <= 1935 && age >= 20 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: sell
+      label: "Bán một phần ruộng"
+      outcomes:
+        - weight: 1
+          text: "Nợ trả xong, nhà bạn nhẹ vai. Từ mùa sau, bạn cấy ít ruộng hơn và làm thuê cho người khác."
+          effects: { money: 0.1, happiness: -2 }
+    - id: migrate
+      label: "Đi làm thuê mùa vụ xa làng để giữ ruộng"
+      outcomes:
+        - weight: 6
+          text: "Bạn đi nhiều tháng, về với một món tiền. Ruộng còn nguyên, nhưng bạn gầy sút."
+          effects: { money: 0.2, health: -2 }
+        - weight: 4
+          text: "Công việc mùa vụ khó kiếm, bạn về tay không và nợ thêm tiền ăn đường."
+          bad: true
+          effects: { money: -0.3, health: -1 }
+
+- id: hist_vnc_w4_remittance
+  status: draft
+  brief: vietnam_north_central/1900-1945
+  scene: [village, envelope]
+  title: "Tiền gửi từ miền Nam"
+  text: "Một người họ hàng đi làm ở đồn điền miền Nam gửi về một món tiền nhỏ kèm lá thư. Nhà bạn cần sửa mái, và còn nợ chưa trả."
+  when: 'year >= 1910 && year <= 1944 && age >= 18 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: roof
+      label: "Dùng tiền sửa mái nhà"
+      outcomes:
+        - weight: 1
+          text: "Mái nhà kín mùa mưa. Bạn viết thư báo tin cho người đi xa, kể nhà sửa xong."
+          effects: { happiness: 2, health: 1, relations: 1 }
+    - id: debt
+      label: "Trả bớt nợ"
+      outcomes:
+        - weight: 1
+          text: "Nợ nhẹ đi, chủ nợ thôi nhắc. Nước mưa vẫn lọt qua mái, nhưng bạn thấy bớt nặng trong lòng."
+          effects: { money: 0.1, happiness: 1 }
+
+- id: hist_vnc_w4_visit_exile
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [city, day]
+  title: "Đi thăm cụ Phan ở Huế"
+  text: "Cụ Phan Bội Châu bị giữ tại nhà ở Huế sau khi bị bắt năm 1925. Có người trong làng bạn định đi thăm, mang theo chút quà quê, và rủ bạn cùng đi."
+  when: 'year >= 1926 && year <= 1940 && age >= 18 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: visit
+      label: "Cùng đi Huế thăm cụ"
+      outcomes:
+        - weight: 6
+          text: "Cụ tiếp bạn trong gian nhà nhỏ, hỏi chuyện quê nhà. Bạn về với nhiều điều để nghĩ."
+          effects: { knowledge: 1, happiness: 2, heat: 1 }
+        - weight: 4
+          text: "Mật thám chặn người đến thăm ở cổng và ghi tên từng người. Bạn không được gặp cụ."
+          bad: true
+          effects: { heat: 4, happiness: -1 }
+    - id: stay
+      label: "Gửi quà theo người đi, ở nhà làm việc"
+      outcomes:
+        - weight: 1
+          text: "Người đi mang quà thay bạn. Lúc trở về họ kể chuyện, bạn nghe như mình đã có mặt."
+          effects: { relations: 1 }
+
+- id: hist_vnc_w4_rice_quota
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [village, ledger]
+  title: "Phiên thu thóc theo hạn mức"
+  text: "Chính quyền giao cho làng nộp một số thóc cố định cho Pháp và Nhật. Lý trưởng cần người đi cân thóc từng nhà, và nhà bạn là người có chữ."
+  when: 'year >= 1943 && year <= 1944 && age >= 18 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: weigh
+      label: "Nhận đi cân thóc cùng lý trưởng"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng nhìn từng nhà đổ thóc vào thúng và ghi sổ. Việc xong, người trong xóm nhìn bạn khác đi và không còn nói chuyện thoải mái với bạn."
+          effects: { money: 0.1, relations: -3, happiness: -2 }
+    - id: decline
+      label: "Từ chối, nói mắt kém"
+      outcomes:
+        - weight: 6
+          text: "Lý trưởng cử người khác. Ông không nói gì nhưng ghi nhớ."
+          effects: { relations: 1, heat: 1 }
+        - weight: 4
+          text: "Lý trưởng cho là bạn từ chối, ghi nhà bạn vào danh sách nộp nhiều hơn."
+          bad: true
+          effects: { money: -0.2 }
+
+- id: hist_vnc_w4_leave_village
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [village, famine]
+  title: "Đi tìm ăn"
+  text: "Đầu năm 1945, bồ thóc nhà bạn gần cạn. Có người trong làng bàn nhau đi ra thị trấn, nghe nói ở đó còn chỗ phát cháo."
+  when: 'year >= 1944 && year <= 1945 && age >= 16 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: go
+      label: "Đi ra thị trấn cùng mấy người"
+      outcomes:
+        - weight: 5
+          text: "Bạn đi nhiều ngày bằng chân trần. Ở thị trấn có bát cháo loãng, đủ để bạn đứng dậy."
+          effects: { health: -2, happiness: -1 }
+        - weight: 5
+          text: "Ở thị trấn người đông đến không có chỗ nằm, bạn không nhận được gì. Bạn quay về làng gầy rộc."
+          bad: true
+          effects: { health: -4, happiness: -2 }
+    - id: stay
+      label: "Ở lại giữ nhà, ăn dè từng bữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn ăn khoai, rau và cháo loãng, chờ tới vụ chiêm. Làng vắng dần, nhưng nhà bạn còn nguyên."
+          effects: { health: -1, happiness: -1 }
+
+- id: hist_vnc_w4_last_sweet_potato
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [village, famine]
+  title: "Rổ khoai cuối cùng"
+  text: "Nhà bạn chỉ còn một rổ khoai. Họ hàng ở xóm bên đến hỏi mượn, mắt họ hõm sâu. Nếu chia, nhà bạn chỉ còn đủ cho vài hôm."
+  when: 'year >= 1944 && year <= 1945 && age >= 18'
+  weight: 8
+  once: true
+  choices:
+    - id: share
+      label: "Chia cho họ một nửa"
+      outcomes:
+        - weight: 1
+          text: "Họ ăn vội ngay trước cửa nhà bạn, mắt ràn rụa. Nhà bạn thêm đói nhưng bạn không hối tiếc."
+          effects: { health: -2, relations: 3, happiness: 1 }
+          deeds: [charity]
+    - id: keep
+      label: "Giữ rổ khoai cho nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói mình cũng hết lương. Họ cúi đầu đi, và bạn không ăn nổi bữa tối ấy."
+          effects: { health: 1, happiness: -3, relations: -2 }
+
+- id: hist_vnc_w4_temple_porridge
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [village, altar]
+  title: "Nồi cháo ở sân chùa"
+  text: "Nhà chùa dựng bếp nấu cháo ngoài sân cho người đói qua làng. Sư thầy cần thêm người phụ nhóm lửa và múc cháo từ sáng đến chiều."
+  when: 'year >= 1944 && year <= 1945 && age >= 14 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: help
+      label: "Ở lại phụ múc cháo"
+      outcomes:
+        - weight: 1
+          text: "Bạn múc cháo đến mỏi tay, nhìn từng bát được đưa ra. Tối về, bạn được sư thầy cho một bát cháo đặc."
+          effects: { health: -1, relations: 2, happiness: 1 }
+          skills: { spirituality: 1 }
+          deeds: [charity]
+    - id: elsewhere
+      label: "Lo việc nhà, không ở lại được"
+      outcomes:
+        - weight: 1
+          text: "Việc nhà cần bạn, và bạn nhìn nồi cháo từ xa rồi đi tiếp."
+          effects: { happiness: -1 }
+
+- id: hist_vnc_w4_provincial_crowd
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [city, day]
+  title: "Đám đông trước tỉnh lỵ"
+  text: "Giữa tháng Tám năm 1945, người dân kéo đến tỉnh lỵ cầm cờ, kéo theo tiếng trống. Tin nói rằng các công sở sắp đổi chủ."
+  when: 'year == 1945 && age >= 14 && polity == "drv"'
+  weight: 8
+  once: true
+  choices:
+    - id: join
+      label: "Nhập vào đám đông"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi chung dòng người, nghe tiếng hô và tiếng trống. Cổng tỉnh đường mở ra, tiếng reo như sóng, và bạn khóc lúc nào không biết."
+          effects: { happiness: 3, relations: 2 }
+    - id: home
+      label: "Ở nhà coi nhà, chờ tin"
+      outcomes:
+        - weight: 1
+          text: "Chiều tối hàng xóm kể lại, bạn nghe mà tiếc mình không có mặt."
+          effects: { happiness: -1 }
+
+- id: hist_vnc_w4_abdication_news
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [village, altar]
+  title: "Tin vua thoái vị"
+  text: "Cuối tháng Tám năm 1945 tin lan về làng rằng vua Bảo Đại thoái vị. Cụ đồ già trong làng ngồi lặng ở đình, các cụ khác tụ tập hỏi chuyện."
+  when: 'year == 1945 && age >= 14'
+  weight: 8
+  once: true
+  choices:
+    - id: sit
+      label: "Ngồi nghe các cụ nói chuyện"
+      outcomes:
+        - weight: 1
+          text: "Các cụ bàn đến khuya về những ngày đã qua. Bạn hiểu rằng một thời đã khép lại, dù chưa biết thời sau ra sao."
+          effects: { knowledge: 1, relations: 1, happiness: -1 }
+    - id: work
+      label: "Ở ngoài đồng lo vụ mùa"
+      outcomes:
+        - weight: 1
+          text: "Lúa không chờ ai. Bạn cắt lúa đến tối và nghe tin qua miệng người đi ngang."
+          effects: { money: 0.1 }
+
+- id: hist_vnc_w4_grain_distribution
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [village, famine]
+  title: "Chia thóc kho huyện"
+  text: "Sau ngày đổi chính quyền, kho thóc ở huyện được mở để chia cho dân đói. Ủy ban cần người biết chữ ghi tên từng nhà nhận phần."
+  when: 'year == 1945 && age >= 16 && polity == "drv"'
+  weight: 8
+  once: true
+  choices:
+    - id: write
+      label: "Nhận ghi tên từng nhà nhận thóc"
+      outcomes:
+        - weight: 7
+          text: "Bạn ghi cả ngày, từng cái tên và từng thúng thóc. Không ai phàn nàn, và nhà bạn được phần như mọi người."
+          effects: { relations: 2, renown: 1, health: 1 }
+          deeds: [service]
+        - weight: 3
+          text: "Có người cãi vã vì phần của mình, kéo cả bạn vào chuyện. Việc kéo dài đến tối khuya."
+          bad: true
+          effects: { relations: -1, happiness: -1 }
+          deeds: [service]
+    - id: queue
+      label: "Xếp hàng chờ nhận như mọi người"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng hàng cả buổi và nhận một thúng thóc nhỏ, đủ cho nhà qua mấy tuần."
+          effects: { health: 2 }
+
+- id: hist_vnc_w4_typhoon_shore
+  status: draft
+  brief: vietnam_north_central/1900-1945
+  scene: [village, rain]
+  title: "Bão tháng Chín"
+  text: "Bão kéo vào bờ biển trong đêm, gió làm lung lay mái nhà bạn. Ngoài kia, thuyền của hàng xóm vẫn còn nằm trên bãi chưa kịp kéo lên."
+  when: 'year >= 1900 && year <= 1944 && age >= 16'
+  weight: 8
+  once: true
+  choices:
+    - id: roof
+      label: "Chằng lại mái nhà, ở trong nhà chờ bão qua"
+      outcomes:
+        - weight: 1
+          text: "Mái nhà giữ được qua đêm. Sáng ra bờ biển ngổn ngang, và bạn nghe nhà bên kể thuyền bị cuốn mất."
+          effects: { money: -0.05, health: 1, relations: -1 }
+    - id: boat
+      label: "Chạy ra giúp hàng xóm kéo thuyền lên"
+      outcomes:
+        - weight: 6
+          text: "Thuyền được kéo kịp, mái nhà bạn bay một mảng. Hàng xóm giúp bạn lợp lại ngay hôm sau."
+          effects: { relations: 3, health: -1, money: -0.1 }
+          deeds: [service]
+        - weight: 4
+          text: "Sóng lớn quật bạn ngã, bạn bị thương nhẹ. Thuyền vẫn mất một chiếc."
+          bad: true
+          effects: { health: -3, relations: 1 }
+          deeds: [service]
+
+- id: hist_vnc_w4_hospital_or_healer
+  status: draft
+  brief: vietnam_north_central/1900-1945
+  scene: [village, hearth]
+  title: "Thầy lang hay nhà thương"
+  text: "Đứa con của họ hàng sốt cao nhiều ngày. Thầy lang trong làng đã cho thuốc nam, nhưng người nhà nghe nói tỉnh lỵ có nhà thương."
+  when: 'year >= 1900 && year <= 1944 && age >= 18 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: hospital
+      label: "Giúp đưa đứa trẻ ra nhà thương tỉnh"
+      outcomes:
+        - weight: 6
+          text: "Đứa trẻ qua cơn sốt sau mấy ngày. Chi phí nhà thương lấy mất một khoản bạn dành dụm."
+          effects: { money: -0.2, relations: 3, happiness: 2 }
+          deeds: [charity]
+        - weight: 4
+          text: "Đường xa, đến nơi thì đứa trẻ đã yếu lắm. Dù vậy bạn đã làm hết sức."
+          bad: true
+          effects: { money: -0.2, happiness: -2, relations: 2 }
+          deeds: [charity]
+    - id: healer
+      label: "Tin thầy lang, ở lại chờ thuốc nam"
+      outcomes:
+        - weight: 5
+          text: "Đứa trẻ hạ sốt sau mấy thang thuốc, cả nhà thở phào."
+          effects: { relations: 1, happiness: 1 }
+        - weight: 5
+          text: "Cơn sốt không lui. Người nhà hối tiếc, và bạn nhớ mãi những ngày chờ ấy."
+          bad: true
+          effects: { happiness: -3, relations: -1 }
+
+- id: hist_vnc_w4_clerk_post
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [city, desk]
+  title: "Chân thư ký ở tòa công sứ"
+  text: "Tòa công sứ ở tỉnh cần thêm người ghi chép sổ sách và biết viết chữ Quốc ngữ. Lương tháng khá hơn công làm ruộng nhiều lần."
+  when: 'year >= 1905 && year <= 1944 && age >= 18 && age <= 40 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: apply
+      label: "Nộp đơn xin làm thư ký"
+      outcomes:
+        - weight: 6
+          text: "Bạn được nhận, ngày ngày ngồi chép sổ trong gian phòng mát. Họ hàng vừa nể vừa dè."
+          effects: { money: 0.3, knowledge: 1, relations: -1 }
+          skills: { scholarship: 1 }
+        - weight: 4
+          text: "Đơn của bạn bị trả lại vì có người thân có tên trong danh sách đáng ngờ. Bạn về làng với nỗi thất vọng."
+          bad: true
+          effects: { happiness: -2, heat: 1 }
+    - id: decline
+      label: "Ở lại với ruộng vườn"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ đất và họ hàng. Ban đêm bạn thỉnh thoảng nghĩ mình đã bỏ lỡ điều gì."
+          effects: { relations: 1, happiness: 1 }
+
+- id: hist_vnc_w4_station_peddler
+  status: draft
+  brief: vietnam_north_central/1900-1945
+  scene: [city, market_stall]
+  title: "Gánh hàng ở ga Vinh"
+  text: "Mỗi chuyến tàu vào ga Vinh, hành khách xuống mua nước, bánh và hoa quả. Chỗ bán gần cổng ga ai đến trước giữ được."
+  when: 'year >= 1905 && year <= 1944 && age >= 14 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: sell
+      label: "Đến sớm giữ chỗ bán"
+      outcomes:
+        - weight: 7
+          text: "Mỗi chuyến tàu bạn bán hết gần nửa gánh. Tiền không nhiều nhưng đều."
+          effects: { money: 0.2, health: -1 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 3
+          text: "Tàu đến muộn cả buổi, hàng héo úa và phải bán rẻ."
+          bad: true
+          effects: { money: -0.05 }
+    - id: market
+      label: "Bán ở chợ như thường"
+      outcomes:
+        - weight: 1
+          text: "Chợ quen, khách quen. Tiền ít hơn ở ga nhưng bạn không mất sức đứng đợi."
+          effects: { money: 0.1 }
+
+- id: hist_vnc_w4_after_hung_nguyen
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [village, night]
+  title: "Tin người nhà ở Hưng Nguyên"
+  text: "Sau ngày cuộc biểu tình ở Hưng Nguyên bị đàn áp, một người họ hàng đi biểu tình chưa về nhà. Không ai chắc người ấy bị bắt hay đã mất."
+  when: 'year >= 1930 && year <= 1931 && age >= 16 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: search
+      label: "Đi hỏi tin ở các làng quanh đó"
+      outcomes:
+        - weight: 5
+          text: "Bạn tìm thấy người họ hàng bị thương, nằm nhờ nhà người lạ. Bạn đưa họ về trong đêm."
+          effects: { relations: 3, health: -1, heat: 2 }
+        - weight: 5
+          text: "Bạn đi nhiều ngày mà chỉ nghe tin không rõ. Cả nhà vẫn chờ, và bạn mang về nỗi lo nặng hơn."
+          bad: true
+          effects: { happiness: -3, heat: 2 }
+    - id: wait
+      label: "Ở nhà chờ tin, giữ cửa mở"
+      outcomes:
+        - weight: 1
+          text: "Mấy hôm sau, một người lạ nhắn rằng người họ hàng còn sống nhưng bị giam. Nhà bạn thở ra mà chưa yên."
+          effects: { happiness: -2, relations: 1 }
+
+- id: hist_vnc_w4_rice_market
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [city, famine]
+  title: "Giá gạo ở chợ Vinh"
+  text: "Giữa nạn đói, giá gạo ở chợ Vinh tăng từng ngày. Bạn còn ít gạo dư, có thương lái trả giá rất cao cho bạn."
+  when: 'year >= 1944 && year <= 1945 && age >= 18'
+  weight: 8
+  once: true
+  choices:
+    - id: sell_high
+      label: "Bán cho thương lái, lấy tiền cao"
+      outcomes:
+        - weight: 1
+          text: "Tiền đến nhanh, nhưng gạo mua lại sau này không được giá đó. Hàng xóm đói nhìn bạn lạnh nhạt."
+          effects: { money: 0.35, relations: -3, happiness: -1 }
+          deeds: [trade]
+    - id: neighbors
+      label: "Bán cho hàng xóm với giá phải chăng"
+      outcomes:
+        - weight: 1
+          text: "Bạn bán hết gạo cho xóm với giá vừa đủ vốn. Họ nhớ bạn lâu."
+          effects: { money: 0.05, relations: 3 }
+          deeds: [charity]
+
+- id: hist_vnc_w4_flag_cloth
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [village, hearth]
+  title: "Tấm vải may cờ"
+  text: "Mùa thu năm 1945, người ta nhờ các nhà trong xóm cho vải đỏ và vải vàng để may cờ treo ở đình. Nhà bạn còn một tấm vải đỏ để dành làm áo."
+  when: 'year == 1945 && age >= 12'
+  weight: 8
+  once: true
+  choices:
+    - id: give
+      label: "Đem tấm vải đỏ đến cho xóm may cờ"
+      outcomes:
+        - weight: 1
+          text: "Lá cờ lớn treo trên mái đình, tấm vải của bạn là một phần ở góc. Bạn đứng ngước nhìn khi cờ bay lên."
+          effects: { money: -0.05, happiness: 3, relations: 2 }
+    - id: keep
+      label: "Giữ lại làm áo"
+      outcomes:
+        - weight: 1
+          text: "Xóm may được cờ từ vải của nhà khác. Bạn có tấm áo mới, và mỗi lần mặc nhớ lá cờ trên đình."
+          effects: { happiness: 1, relations: -1 }
+
+- id: hist_vnc_w4_japanese_fish
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1900-1945
+  scene: [village, day]
+  title: "Lính Nhật mua cá"
+  text: "Lính Nhật đóng ở thị trấn gần biển mua cá và rau của dân, trả theo giá do họ đặt. Ngư dân quanh vùng bàn nhau bán hay không."
+  when: 'year >= 1941 && year <= 1944 && age >= 16 && polity == "french_annam"'
+  weight: 8
+  once: true
+  choices:
+    - id: sell
+      label: "Bán cá cho lính Nhật theo giá họ đặt"
+      outcomes:
+        - weight: 1
+          text: "Cá bán hết sớm nhưng giá thấp hơn chợ. Bạn nhận tiền và bớt phải chịu phiền hà từ họ."
+          effects: { money: 0.1, relations: -1 }
+          deeds: [trade]
+    - id: market
+      label: "Chỉ bán ở chợ làng"
+      outcomes:
+        - weight: 6
+          text: "Bạn bán được giá tốt hơn cho người trong làng, và tránh được chuyện với lính."
+          effects: { money: 0.15, relations: 1 }
+        - weight: 4
+          text: "Một tên lính thấy bạn bán ở chợ và quát bạn, tịch thu nửa giỏ cá."
+          bad: true
+          effects: { money: -0.1, health: -1 }
