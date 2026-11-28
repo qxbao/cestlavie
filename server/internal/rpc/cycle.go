@@ -126,7 +126,7 @@ func (s *Service) GetChronicle(ctx context.Context, _ *connect.Request[pb.GetChr
 		if err := json.Unmarshal(r.Chronicle, &recs); err != nil {
 			return nil, connect.NewError(connect.CodeInternal, errors.New("unreadable Chronicle record"))
 		}
-		cs := &pb.ChronicleSoul{LifeId: r.ID.String(), Status: r.Status}
+		cs := &pb.ChronicleSoul{LifeId: r.ID.String(), Status: r.Status, KeptMoments: keptMomentsPB(r.Moments)}
 		if r.ClosedAt.Valid {
 			cs.ClosedAt = r.ClosedAt.Time.Format(time.RFC3339)
 		}

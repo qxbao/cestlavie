@@ -46,6 +46,8 @@ const (
 	LifeServiceChooseProcedure = "/cestlavie.v1.LifeService/Choose"
 	// LifeServiceSetPursuitProcedure is the fully-qualified name of the LifeService's SetPursuit RPC.
 	LifeServiceSetPursuitProcedure = "/cestlavie.v1.LifeService/SetPursuit"
+	// LifeServiceStarMomentProcedure is the fully-qualified name of the LifeService's StarMoment RPC.
+	LifeServiceStarMomentProcedure = "/cestlavie.v1.LifeService/StarMoment"
 	// LifeServiceActOnWorkProcedure is the fully-qualified name of the LifeService's ActOnWork RPC.
 	LifeServiceActOnWorkProcedure = "/cestlavie.v1.LifeService/ActOnWork"
 	// LifeServiceListSoulsProcedure is the fully-qualified name of the LifeService's ListSouls RPC.
@@ -79,6 +81,8 @@ type LifeServiceClient interface {
 	// the next year; the response carries the re-simulated years after at_year, which replace
 	// whatever the client had queued. An unavailable Pursuit is rejected (INVALID_ARGUMENT).
 	SetPursuit(context.Context, *connect.Request[v1.SetPursuitRequest]) (*connect.Response[v1.SetPursuitResponse], error)
+	// Stars or unstars a ledger line (Kỷ niệm), at most 12 per Life. Outside the action log.
+	StarMoment(context.Context, *connect.Request[v1.StarMomentRequest]) (*connect.Response[v1.StarMomentResponse], error)
 	// ActOnWork runs a dated Life action and replaces the stretch after at_year.
 	ActOnWork(context.Context, *connect.Request[v1.ActOnWorkRequest]) (*connect.Response[v1.ActOnWorkResponse], error)
 	// ListSouls lists every Soul of the account (running or closed), to continue one or start another.
@@ -137,6 +141,12 @@ func NewLifeServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(lifeServiceMethods.ByName("SetPursuit")),
 			connect.WithClientOptions(opts...),
 		),
+		starMoment: connect.NewClient[v1.StarMomentRequest, v1.StarMomentResponse](
+			httpClient,
+			baseURL+LifeServiceStarMomentProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("StarMoment")),
+			connect.WithClientOptions(opts...),
+		),
 		actOnWork: connect.NewClient[v1.ActOnWorkRequest, v1.ActOnWorkResponse](
 			httpClient,
 			baseURL+LifeServiceActOnWorkProcedure,
@@ -184,6 +194,7 @@ type lifeServiceClient struct {
 	advance          *connect.Client[v1.AdvanceRequest, v1.AdvanceResponse]
 	choose           *connect.Client[v1.ChooseRequest, v1.ChooseResponse]
 	setPursuit       *connect.Client[v1.SetPursuitRequest, v1.SetPursuitResponse]
+	starMoment       *connect.Client[v1.StarMomentRequest, v1.StarMomentResponse]
 	actOnWork        *connect.Client[v1.ActOnWorkRequest, v1.ActOnWorkResponse]
 	listSouls        *connect.Client[v1.ListSoulsRequest, v1.ListSoulsResponse]
 	getChronicle     *connect.Client[v1.GetChronicleRequest, v1.GetChronicleResponse]
@@ -220,6 +231,11 @@ func (c *lifeServiceClient) Choose(ctx context.Context, req *connect.Request[v1.
 // SetPursuit calls cestlavie.v1.LifeService.SetPursuit.
 func (c *lifeServiceClient) SetPursuit(ctx context.Context, req *connect.Request[v1.SetPursuitRequest]) (*connect.Response[v1.SetPursuitResponse], error) {
 	return c.setPursuit.CallUnary(ctx, req)
+}
+
+// StarMoment calls cestlavie.v1.LifeService.StarMoment.
+func (c *lifeServiceClient) StarMoment(ctx context.Context, req *connect.Request[v1.StarMomentRequest]) (*connect.Response[v1.StarMomentResponse], error) {
+	return c.starMoment.CallUnary(ctx, req)
 }
 
 // ActOnWork calls cestlavie.v1.LifeService.ActOnWork.
@@ -267,6 +283,8 @@ type LifeServiceHandler interface {
 	// the next year; the response carries the re-simulated years after at_year, which replace
 	// whatever the client had queued. An unavailable Pursuit is rejected (INVALID_ARGUMENT).
 	SetPursuit(context.Context, *connect.Request[v1.SetPursuitRequest]) (*connect.Response[v1.SetPursuitResponse], error)
+	// Stars or unstars a ledger line (Kỷ niệm), at most 12 per Life. Outside the action log.
+	StarMoment(context.Context, *connect.Request[v1.StarMomentRequest]) (*connect.Response[v1.StarMomentResponse], error)
 	// ActOnWork runs a dated Life action and replaces the stretch after at_year.
 	ActOnWork(context.Context, *connect.Request[v1.ActOnWorkRequest]) (*connect.Response[v1.ActOnWorkResponse], error)
 	// ListSouls lists every Soul of the account (running or closed), to continue one or start another.
@@ -321,6 +339,12 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(lifeServiceMethods.ByName("SetPursuit")),
 		connect.WithHandlerOptions(opts...),
 	)
+	lifeServiceStarMomentHandler := connect.NewUnaryHandler(
+		LifeServiceStarMomentProcedure,
+		svc.StarMoment,
+		connect.WithSchema(lifeServiceMethods.ByName("StarMoment")),
+		connect.WithHandlerOptions(opts...),
+	)
 	lifeServiceActOnWorkHandler := connect.NewUnaryHandler(
 		LifeServiceActOnWorkProcedure,
 		svc.ActOnWork,
@@ -371,6 +395,8 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 			lifeServiceChooseHandler.ServeHTTP(w, r)
 		case LifeServiceSetPursuitProcedure:
 			lifeServiceSetPursuitHandler.ServeHTTP(w, r)
+		case LifeServiceStarMomentProcedure:
+			lifeServiceStarMomentHandler.ServeHTTP(w, r)
 		case LifeServiceActOnWorkProcedure:
 			lifeServiceActOnWorkHandler.ServeHTTP(w, r)
 		case LifeServiceListSoulsProcedure:
@@ -414,6 +440,10 @@ func (UnimplementedLifeServiceHandler) Choose(context.Context, *connect.Request[
 
 func (UnimplementedLifeServiceHandler) SetPursuit(context.Context, *connect.Request[v1.SetPursuitRequest]) (*connect.Response[v1.SetPursuitResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.SetPursuit is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) StarMoment(context.Context, *connect.Request[v1.StarMomentRequest]) (*connect.Response[v1.StarMomentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.StarMoment is not implemented"))
 }
 
 func (UnimplementedLifeServiceHandler) ActOnWork(context.Context, *connect.Request[v1.ActOnWorkRequest]) (*connect.Response[v1.ActOnWorkResponse], error) {

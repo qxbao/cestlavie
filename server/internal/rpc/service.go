@@ -533,9 +533,10 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		Skills: skillsPB(l.Skills()), PursuitMain: main, PursuitSecondary: second, Figures: figuresPB(l.Figures()),
 		Stage: string(sl.Stage()), LivesLived: int32(sl.Lives()), Memory: int32(sl.Memory()),
 		Kalpa: int32(sl.Kalpa()), Scenarios: scenarioNames(sl.Content(), l.Scenarios()),
-		Identity: identityPB(l.Identity()),
-		Money:    moneyPB(l.Money()),
-		Facts:    factsPB(l.Facts()),
+		Identity:    identityPB(l.Identity()),
+		Money:       moneyPB(l.Money()),
+		Facts:       factsPB(l.Facts()),
+		KeptMoments: keptMomentsPB(row.Moments), FocusYears: focusYearsPB(l.FocusYears()),
 	}
 	if sl.Stage() == engine.StageLife {
 		v.Residence = residencePB(sl.Content(), l.Residence(), l.Money().Year)
@@ -735,7 +736,7 @@ func yearPB(sl *engine.Soul, y engine.Year) *pb.Year {
 		RealmStats: skillsPB(y.Realm), RealmId: y.RealmID, Picture: picturePB(y.Picture, sl.Content().Afterlife),
 		Money: moneyPB(y.Money), AfterlifeMoney: y.AfterlifeMoney, AfterlifeSpending: spendingPB(y.AfterlifeSpending),
 		Residence: residencePB(sl.Content(), y.Residence, y.Year),
-		Facts:     factsPB(y.Facts), FactsChanged: y.FactsChanged,
+		Facts:     factsPB(y.Facts), FactsChanged: y.FactsChanged, Major: y.Major, MajorKind: y.MajorKind,
 	}
 	if out.Residence != nil {
 		addHistoryNotes(out.Residence, sl.Life().NewHistoryNotes(y.Residence, y.Year))

@@ -132,6 +132,12 @@ func (l *Life) advanceFocus() {
 	if f == nil {
 		return
 	}
+	if l.year-l.birthYear >= adultFocusAge {
+		if l.focusYears == nil {
+			l.focusYears = map[string]int{}
+		}
+		l.focusYears[f.ID]++
+	}
 	for _, stat := range slices.Sorted(maps.Keys(f.Stats)) {
 		l.apply(stat, f.Stats[stat])
 	}

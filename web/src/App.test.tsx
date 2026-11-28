@@ -549,6 +549,8 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   fake.moveReady = new Promise<void>((resolve) => { finishMove = resolve; });
   const auto = screen.getByRole<HTMLButtonElement>("button", { name: vi.controls.auto, hidden: true });
   try {
+    // Moving to another Territory asks for a second press.
+    fireEvent.click(within(moveDialog).getByRole("button", { name: /Chuyển vào miền Nam/ }));
     fireEvent.click(within(moveDialog).getByRole("button", { name: /Chuyển vào miền Nam/ }));
     fireEvent.click(within(moveDialog).getAllByRole("button", { name: "Đóng" })[0]!);
     expect(auto.disabled).toBe(true);

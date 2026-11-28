@@ -33,6 +33,7 @@ type Life struct {
 	Chronicle      json.RawMessage
 	ClosedAt       pgtype.Timestamptz
 	FirstLifeName  string
+	Moments        json.RawMessage
 }
 
 type LifeShare struct {

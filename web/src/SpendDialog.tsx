@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { AfterlifeSpendOption, AutoSpend, Entry, LifestyleGroup, SpendOption } from "./gen/cestlavie/v1/life_pb";
 import { vi } from "./i18n";
 import { compactMoney, moneyNumber, nominalMoney } from "./money";
@@ -53,6 +53,13 @@ function priceOf(option: Option, unit: string) {
   };
 }
 
+/** A sale, a closure, a move to another Territory or a divorce filing cannot be taken back: the first press asks,
+ *  the second does it (the same pattern as the Cơ nghiệp card). The ids are the content's rows that leave a place
+ *  or a household. */
+const SECOND_TAP_ROWS = /^(move_vietnam_|.*divorce)/;
+const needsSecondTap = (option: Option) =>
+  option.kind === "sell" || option.kind === "quit" || SECOND_TAP_ROWS.test(option.id);
+
 function isDark(option: Option) {
   return "dark" in option && option.dark;
 }
@@ -84,11 +91,13 @@ function Marks({ option }: { option: Option }) {
   );
 }
 
-function Row({ group, unit, busy, onSpend }: {
+function Row({ group, unit, busy, asking, onSpend }: {
   group: Group;
   unit: string;
   busy: boolean;
-  onSpend: (choiceId: string) => void;
+  /** The choice id waiting for its second press. */
+  asking: string;
+  onSpend: (option: Option) => void;
 }) {
   const [head] = group.options;
   if (!head) return null;
@@ -113,12 +122,13 @@ function Row({ group, unit, busy, onSpend }: {
           disabled={busy || !option.affordable}
           data-dark={isDark(option)}
           data-plan={isPlan(option)}
-          onClick={() => onSpend(option.choiceId)}
+          onClick={() => onSpend(option)}
           className="spend-row spend-option"
         >
           <span className="min-w-0 space-y-1">
             <span className="block font-semibold">{option.title}</span>
             {description}
+            {asking === option.choiceId && <span className="block text-sm font-semibold text-son">{vi.money.spendConfirm}</span>}
             <Marks option={option} />
           </span>
           {(price.text || price.free) && (
@@ -149,10 +159,10 @@ function Row({ group, unit, busy, onSpend }: {
                   disabled={busy || !option.affordable}
                   aria-label={`${group.title}: ${label}${priceText ? ` ${priceText}` : ""}`}
                   title={[price.exact, effects].filter(Boolean).join(" · ") || undefined}
-                  onClick={() => onSpend(option.choiceId)}
+                  onClick={() => onSpend(option)}
                   className="spend-pill"
                 >
-                  {label}{priceText && <> <b className="font-mono tabular-nums">{priceText}</b></>}
+                  {asking === option.choiceId ? vi.money.spendConfirm : <>{label}{priceText && <> <b className="font-mono tabular-nums">{priceText}</b></>}</>}
                 </button>
                 {effects && <span className="text-xs text-fg-2">{effects}</span>}
                 <Marks option={option} />
@@ -262,6 +272,21 @@ export function SpendDialog({
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const [asking, setAsking] = useState("");
+  const tap = (option: Option) => {
+    if (needsSecondTap(option) && asking !== option.choiceId) {
+      setAsking(option.choiceId);
+      return;
+    }
+    setAsking("");
+    onSpend(option.choiceId);
+  };
+  // An unanswered question lapses, so a press much later is a first press again.
+  useEffect(() => {
+    if (!asking) return;
+    const timer = setTimeout(() => setAsking(""), 6_000);
+    return () => clearTimeout(timer);
+  }, [asking]);
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
@@ -284,7 +309,7 @@ export function SpendDialog({
   const more = purchases.filter((group) => !featured.includes(group));
   const rows = (groups: Group[]) => (
     <ul className="space-y-2">
-      {groups.map((group) => <Row key={group.key} group={group} unit={unit} busy={busy} onSpend={onSpend} />)}
+      {groups.map((group) => <Row key={group.key} group={group} unit={unit} busy={busy} asking={asking} onSpend={tap} />)}
     </ul>
   );
   const custom = children !== undefined && children !== null;

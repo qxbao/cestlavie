@@ -22,6 +22,8 @@ service LifeService {
   // the next year; the response carries the re-simulated years after at_year, which replace
   // whatever the client had queued. An unavailable Pursuit is rejected (INVALID_ARGUMENT).
   rpc SetPursuit(SetPursuitRequest) returns (SetPursuitResponse);
+  // Stars or unstars a ledger line (Kỷ niệm), at most 12 per Life. Outside the action log.
+  rpc StarMoment(StarMomentRequest) returns (StarMomentResponse);
   // ActOnWork runs a dated Life action and replaces the stretch after at_year.
   rpc ActOnWork(ActOnWorkRequest) returns (ActOnWorkResponse);
   // ListSouls lists every Soul of the account (running or closed), to continue one or start another.
@@ -544,6 +546,11 @@ message Year {
   // The Life facts, only in years where they changed; facts_changed tells an emptied list from an unchanged one.
   repeated LifeFact facts = 22;
   bool facts_changed = 23;
+  // A big event happened in this year (a death of someone close, a diagnosis, a child, a marriage, a divorce, a move
+  // to another Territory). The client's "next decision" run stops on it. major_kind: death | illness | child |
+  // marriage | divorce | migration.
+  bool major = 24;
+  string major_kind = 25;
 }
 
 // The verdict of Judgment, shown as a qualitative scene (no numbers).
@@ -659,6 +666,31 @@ message LifeView {
   repeated int32 life_happiness = 50; // yearly Happiness, indexed by age
   repeated double cohort_survival = 51; // fraction surviving to each exact age, starting at 0
   repeated LifeFact facts = 52; // the Life facts held now, in the order content declares them
+  repeated KeptMoment kept_moments = 53; // the Moments (Kỷ niệm) the player starred, in the order starred
+  repeated FocusShare focus_years = 54;  // adult years by Focus, longest first (the death sequence looks back on them)
+}
+
+// A ledger line the player starred (Kỷ niệm). Stored with the Soul, outside the action log: it never affects replay.
+message KeptMoment {
+  int32 life_no = 1; // which Life of the Soul (LifeView.lives_lived at the time)
+  int32 year = 2;
+  int32 age = 3;     // age, or year in the Realm when afterlife
+  bool afterlife = 4;
+  string text = 5;
+}
+
+message FocusShare {
+  string id = 1;
+  string name = 2;
+  int32 years = 3;
+}
+
+message StarMomentRequest {
+  string life_id = 1;
+  KeptMoment moment = 2; // the same life_no + year + text again removes the star
+}
+message StarMomentResponse {
+  repeated KeptMoment kept_moments = 1; // the whole list after the change
 }
 
 message CreateGuestSoulRequest {
@@ -801,6 +833,7 @@ message ChronicleSoul {
   string closed_at = 3; // RFC 3339
   repeated ChronicleLife lives = 4;
   int32 kalpa = 5; // the Kalpa the Soul was in when it closed
+  repeated KeptMoment kept_moments = 6; // starred Moments of every Life, leading each Life's record
 }
 message GetChronicleRequest {}
 message GetChronicleResponse {

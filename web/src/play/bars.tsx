@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type { Legacy, LifeView, Stats } from "../gen/cestlavie/v1/life_pb";
 import { vi } from "../i18n";
 import { play } from "./strings";
@@ -69,12 +69,51 @@ export function RealmStatBars({ life, values }: { life: LifeView; values?: Recor
   );
 }
 
+/** The "?" beside "Chỉ số": what each stat means, and that a high one only raises the odds. Escape or a click
+ *  outside closes it. */
+function StatsHelp({ keys }: { keys: StatKey[] }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLSpanElement>(null);
+  const id = useId();
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: Event) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("pointerdown", away);
+    document.addEventListener("keydown", esc);
+    return () => { document.removeEventListener("pointerdown", away); document.removeEventListener("keydown", esc); };
+  }, [open]);
+  return (
+    <span ref={box} className="relative">
+      <button type="button" className="pill" aria-expanded={open} aria-controls={id} aria-label={play.stats.help}
+        title={play.stats.help} onClick={() => setOpen((v) => !v)}>?</button>
+      {open && (
+        <div id={id} role="region" aria-label={play.stats.help} className="help-pop">
+          <p className="mb-2 font-medium">{play.stats.helpIntro}</p>
+          <dl className="space-y-1">
+            {keys.map((key) => (
+              <div key={key}>
+                <dt className="inline font-semibold">{vi.stats[key]}: </dt>
+                <dd className="inline text-fg-2">{play.stats.meaning[key]}</dd>
+              </div>
+            ))}
+          </dl>
+          <button type="button" className="btn btn-ghost mt-2" onClick={() => setOpen(false)}>{play.stats.helpClose}</button>
+        </div>
+      )}
+    </span>
+  );
+}
+
 export function StatBars({ stats }: { stats?: Stats }) {
   if (!stats) return null;
   const keys = [...CORE, ...EXTRA.filter((key) => (stats[key] ?? 0) !== 0)];
   return (
     <section className="panel p-4">
-      <h2 className="panel-title mb-2">{play.stats.label}</h2>
+      <div className="mb-2 flex items-center justify-between gap-2">
+        <h2 className="panel-title">{play.stats.label}</h2>
+        <StatsHelp keys={keys} />
+      </div>
       <dl className="grid gap-y-1" aria-label={play.stats.label}>
         {keys.map((key) => {
           const value = stats[key] ?? 0;

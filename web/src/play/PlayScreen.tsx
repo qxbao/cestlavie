@@ -21,7 +21,9 @@ import { realmLight } from "./realmLight";
 import { Stage } from "./Stage";
 import { play } from "./strings";
 import { TabBar, type Tab } from "./TabBar";
+import { RunNotice } from "./RunNotice";
 import "./play.css";
+import "./extras.css";
 
 const HOUSEHOLD = new Set(["mother", "father", "sibling", "spouse", "child"]);
 const LIFE_TABS: Tab[] = [
@@ -150,6 +152,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
       <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-3 px-4 pb-24 pt-3 lg:grid lg:grid-cols-[340px_minmax(0,1fr)] lg:items-start lg:px-6 lg:pb-10 xl:grid-cols-[340px_minmax(0,1fr)_340px]">
         {/* Centre: the scene with its caption, the focus pills, the ledger. */}
         <div className="contents lg:order-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
+          <RunNotice notice={run.notice} onDismiss={run.dismissNotice} />
           <Stage picture={stagePicture} place={caption} household={household.map((f) => play.caption.member(f.name, f.age + passed))} line={stageLine} turn={now?.year} realmName={stageRealm}
             worldScene={run.scene && (run.stage === "end" || run.stage === "kalpa") ? run.stage : undefined} />
           {inAfterlife && <ContextHint topic="afterlife" />}
@@ -168,7 +171,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
             </div>
           )}
           <div className={active === "feed" ? "" : "hidden lg:block"}>
-            <Feed feed={currentFeed} showNotes={showHistoryNotes} revealed={run.revealed} />
+            <Feed feed={currentFeed} showNotes={showHistoryNotes} revealed={run.revealed} kept={run.kept} onStar={online ? run.toggleMoment : undefined} />
           </div>
         </div>
 

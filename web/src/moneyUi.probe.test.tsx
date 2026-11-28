@@ -244,7 +244,7 @@ test.each([
   if (option.risk) expect(visibleText(dialog)).toMatch(/rủi ro cao/iu);
   clickAction(dialog, title);
   await tick(20);
-  const confirm = screen.queryByRole("button", { name: /^(?:xác nhận|đồng ý)$/iu });
+  const confirm = screen.queryByRole("button", { name: /^(?:xác nhận|đồng ý)$|bấm lần nữa/iu });
   if (!choose.mock.calls.length && confirm) {
     fireEvent.click(confirm);
     await tick(20);

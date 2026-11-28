@@ -155,6 +155,10 @@ type Year struct {
 	// Facts are the Life facts, only in years where they changed (FactsChanged tells an empty list from an unchanged one).
 	Facts        []FactView `json:"facts,omitempty"`
 	FactsChanged bool       `json:"facts_changed,omitempty"`
+	// Major marks a year with a big event (major.go); MajorKind names the first one. The client's
+	// "next decision" run stops on it.
+	Major     bool   `json:"major,omitempty"`
+	MajorKind string `json:"major_kind,omitempty"`
 }
 
 // Life is a running Life.
@@ -170,7 +174,8 @@ type Life struct {
 	identity        Identity
 	terr            *content.Territory
 	residenceKind   string
-	kindChosen      bool // the player moved between town and country: job offers then lean to the new setting
+	focusYears      map[string]int // adult years by the Focus that shaped them (looking back at death)
+	kindChosen      bool           // the player moved between town and country: job offers then lean to the new setting
 	departures      []residenceDeparture
 	faith           string  // the Faith the Life holds now (the birth Faith until a Conversion)
 	branch          string  // the denomination within it (the birth one until a Conversion)
@@ -493,7 +498,7 @@ func (l *Life) step() Year {
 	return y
 }
 
-func (l *Life) stepYear() Year {
+func (l *Life) stepYearRaw() Year {
 	age := l.Age()
 	y := Year{Year: l.year, Age: age, CardTerritory: l.terr.ID}
 	l.openMoneyYear()
