@@ -133,6 +133,8 @@ type Life struct {
 	// builds from data. Both are optional: without them a Life has neither.
 	Moments     *MomentConfig `yaml:"moments"`
 	SystemLines *SystemLines  `yaml:"system_lines"`
+	// Repetition keeps the same lines and cards from coming again and again (ADR 0013); optional.
+	Repetition *Repetition `yaml:"repetition"`
 }
 
 // Household configures the family's money, kept apart from the Life's own until it leaves home (ADR 0011).
@@ -247,6 +249,10 @@ type Event struct {
 	Scenario string  `yaml:"scenario"`
 	Weight   float64 `yaml:"weight"`
 	Once     bool    `yaml:"once"`
+	// Small marks an everyday choice of low stakes: per Life only repetition.small.cap of them are drawn, spaced by its cooldown.
+	Small bool `yaml:"small"`
+	// Remember: when the card comes again it shows the previous answer first, and auto mode takes it.
+	Remember bool `yaml:"remember"`
 	// Planned: the card is never drawn at random, only as a follow-up (`then`) or a planned card (`plan`), and
 	// only when its `when` holds then (a follow-up whose premise went away, such as a partner who died, is dropped).
 	Planned  bool      `yaml:"planned"`
@@ -383,6 +389,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 		}
 	}
 	b.checkLife(add)
+	b.checkRepetition(add)
 	for s := range b.Life.StartStats {
 		if !validStat(s) {
 			add("life.yml", fmt.Errorf("start_stats: unknown stat %q", s))

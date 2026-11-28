@@ -25,8 +25,8 @@ function MortalPlace({ m }: { m: MortalView }) {
 }
 
 /** One numbered option: number badge, label, effect hint, risk chip. The chosen one presses before the modal leaves. */
-function Option({ choice, index, busy, auto, picked, extra, prefix, unit, onChoose }: {
-  choice: ChoiceOption; index: number; busy: boolean; auto: boolean; picked?: boolean; extra?: string; prefix?: string; unit?: string;
+function Option({ choice, index, busy, auto, picked, previous, extra, prefix, unit, onChoose }: {
+  choice: ChoiceOption; index: number; busy: boolean; auto: boolean; picked?: boolean; previous?: boolean; extra?: string; prefix?: string; unit?: string;
   onChoose: (id: string) => void;
 }) {
   const [pressed, setPressed] = useState(false);
@@ -51,6 +51,7 @@ function Option({ choice, index, busy, auto, picked, extra, prefix, unit, onChoo
       {!auto && key && <kbd aria-hidden="true" className="decision-badge">{key}</kbd>}
       <span className="decision-option-body">
         {picked && <span className="decision-auto-pick">{s.autoPick}</span>}
+        {previous && !picked && <span className="decision-auto-pick">{s.lastTime}</span>}
         <span className="decision-option-label">{prefix}{choice.label}{price && <b className="ml-2 font-mono text-sm tabular-nums" title={choice.price ? nominalMoney(choice.price.nominal, unit ?? "") : undefined}>{price}</b>}</span>
         {choice.detail && <span className="decision-effects">{choice.detail}</span>}
         {note && <span className="decision-effects">{note}</span>}
@@ -197,6 +198,10 @@ export function DecisionCard({ decision, busy, onChoose, showText, auto = false,
   const crossing = decision.scene === "crossing";
   const quest = decision.scene === "quest";
   const aria = crossing ? vi.afterlife.crossingScene : quest ? vi.afterlife.questScene : "Thẻ quyết định";
+  // A card that remembers offers the answer given last time first.
+  const choices = decision.previous
+    ? [...decision.choices].sort((a, b) => Number(b.id === decision.previous) - Number(a.id === decision.previous))
+    : decision.choices;
   const kicker = crossing ? s.kicker.crossing : quest ? s.kicker.quest : s.kicker.event;
   const body = (
     <>
@@ -221,14 +226,14 @@ export function DecisionCard({ decision, busy, onChoose, showText, auto = false,
       )}
       {/* The fact box (cham, with source) has no slot yet: Decision carries no brief, fact or source field. */}
       <div className="decision-options">
-        {decision.choices.map((c, i) => (
-          <Option key={c.id} choice={c} index={i} busy={busy} auto={auto} picked={auto && autoPick === c.id} unit={unit} onChoose={onChoose} />
+        {choices.map((c, i) => (
+          <Option key={c.id} choice={c} index={i} busy={busy} auto={auto} picked={auto && autoPick === c.id} previous={c.id === decision.previous} unit={unit} onChoose={onChoose} />
         ))}
       </div>
       <AutoStatus bar={auto && !busy} text={!!autoChoosing} />
     </>
   );
-  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => chooseWithKey(event, decision.choices, busy || auto, onChoose);
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => chooseWithKey(event, choices, busy || auto, onChoose);
   if (embedded) {
     return (
       <section aria-label={aria} className="decision-card decision-inline panel" onKeyDown={onKeyDown}>{body}</section>

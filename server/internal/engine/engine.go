@@ -117,6 +117,9 @@ type Decision struct {
 	Title   string         `json:"title"`
 	Text    string         `json:"text"`
 	Choices []ChoiceOption `json:"choices"`
+	// Previous is the choice id the player gave the last time this `remember` card came (empty = none): the
+	// card shows it as the last answer and auto mode takes it.
+	Previous string `json:"previous,omitempty"`
 	// Scene marks a quest step or a mortal-world crossing (empty for an event card or a stage scene);
 	// Mortal says where and when a crossing happens.
 	Scene   string      `json:"scene,omitempty"`
@@ -202,6 +205,11 @@ type Life struct {
 	status          Status
 	used            map[string]bool
 	momentLast      map[string]int // the Life year each Moment was last drawn (see moments.go)
+	momentSig       map[string]string // the state signature when each Moment was last drawn (repetition control)
+	seenBefore      map[string]bool   // card ids the Soul met in earlier Lives (drawn less often, see repetition.go)
+	smallDrawn      int               // small cards drawn this Life (capped by the repetition settings)
+	smallLast       int               // the year the last small card was drawn
+	answers         map[string]string // the last answer to each `remember` card
 	queue           []string
 	pending         *content.Event
 	started         bool                // whether the birth year (age 0) has been emitted
@@ -245,6 +253,7 @@ type Mods struct {
 	Kalpa     int
 	WorldSeed uint64
 	family    BirthFamily
+	seen      map[string]bool // card ids the Soul met in earlier Lives
 }
 
 // StartWith is Start with Mods applied to the starting stats and Skills.
@@ -283,6 +292,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		status:        Running,
 		used:          map[string]bool{},
 		memory:        max(0, min(100, m.Memory)),
+		seenBefore:    m.seen,
 		familiar:      max(0, m.Familiar),
 		familiarAge:   m.FamiliarAge,
 	}
@@ -430,6 +440,12 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 	if ch == nil {
 		return nil, fmt.Errorf("choice %q does not belong to card %q", choiceID, l.pending.ID)
 	}
+	if l.pending.Remember {
+		if l.answers == nil {
+			l.answers = map[string]string{}
+		}
+		l.answers[l.pending.ID] = ch.ID
+	}
 	e := l.resolve(l.pending.ID, "", ch.Outcomes, true)
 	l.finishChoice()
 	return []Entry{e}, nil
@@ -553,7 +569,7 @@ func (l *Life) stepYear() Year {
 	y.Entries = append(y.Entries, l.advanceWork()...)
 	y.Open = l.openPursuits()
 	y.Entries = append(y.Entries, l.systemLines(age)...)
-	y.Entries = append(y.Entries, l.drawMoments(age)...)
+	y.Entries = append(y.Entries, l.drawMoments(age, len(y.Entries))...)
 
 	if l.money.Debt > 0 {
 		if card := l.debtCard(); card != nil {
@@ -698,20 +714,29 @@ func (l *Life) pickEvent() *content.Event {
 		if ok, err := e.Eligible(env); err != nil || !ok {
 			continue
 		}
+		if e.Small && !l.smallAllowed() {
+			continue
+		}
 		cands = append(cands, e)
-		total += e.Weight
+		total += l.seenWeight(e.ID, e.Weight)
 	}
 	if len(cands) == 0 {
 		return nil
 	}
 	r := l.rng.Float64() * total
+	pick := cands[len(cands)-1]
 	for _, e := range cands {
-		if r < e.Weight {
-			return e
+		w := l.seenWeight(e.ID, e.Weight)
+		if r < w {
+			pick = e
+			break
 		}
-		r -= e.Weight
+		r -= w
 	}
-	return cands[len(cands)-1]
+	if pick.Small {
+		l.smallDrawn, l.smallLast = l.smallDrawn+1, l.year
+	}
+	return pick
 }
 
 // resolve draws an outcome by its odds-adjusted weight and applies its consequences. Choice
@@ -841,6 +866,9 @@ func (l *Life) decisionOf(e *content.Event, picture *Picture) *Decision {
 		c := &e.Choices[i]
 		if c.Available(env) {
 			d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes), Effects: outcomeHints(env, c.Outcomes)})
+			if e.Remember && l.answers[e.ID] == c.ID {
+				d.Previous = c.ID
+			}
 		}
 	}
 	return d

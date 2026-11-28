@@ -947,7 +947,7 @@ func decisionPB(d *engine.Decision, afterlife *content.Afterlife, factor float64
 	if d == nil {
 		return nil
 	}
-	pd := &pb.Decision{EventId: d.EventID, Title: d.Title, Text: d.Text, Scene: d.Scene, Picture: picturePB(d.Picture, afterlife)}
+	pd := &pb.Decision{EventId: d.EventID, Title: d.Title, Text: d.Text, Scene: d.Scene, Previous: d.Previous, Picture: picturePB(d.Picture, afterlife)}
 	if m := d.Mortal; m != nil {
 		pd.Mortal = &pb.MortalView{Year: int32(m.Year), Territory: m.Territory, TerritoryName: m.TerritoryName, PolityName: m.PolityName}
 		if m.Figure != nil {

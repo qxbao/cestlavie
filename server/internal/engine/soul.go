@@ -82,6 +82,7 @@ type Soul struct {
 	seen     Kin                 // the lineage of the last Afterlife, once it is over
 	tracing  bool                // keep the years of the current Life and its Afterlife (replays only)
 	trace    []Year
+	cardsSeen map[string]bool // card ids met in finished Lives: drawn less often in later Lives (repetition control)
 	taken    []TakenChoice // the cards answered in the current Life and its Afterlife (replays only)
 }
 
@@ -658,6 +659,10 @@ func (s *Soul) endLife() {
 	}
 	s.imprints = kept
 	l := s.life
+	if s.cardsSeen == nil {
+		s.cardsSeen = map[string]bool{}
+	}
+	l.markSeen(s.cardsSeen)
 	s.verdict = judgeAs(s.c, l.Origin().Territory, l.Faith(), l.Branch(), l.Atheist(), l.Stats().Devotion, l.Age(), l.Deeds(), l.deathCause)
 	s.stage = StageJudgment
 	faith, _, _ := strings.Cut(s.verdict.Faith, ":")
@@ -889,6 +894,7 @@ func (s *Soul) reborn() {
 	}
 	m.Memory, m.Familiar = s.memory, len(s.kin)
 	m.Kalpa, m.WorldSeed = s.kalpa, s.seed
+	m.seen = maps.Clone(s.cardsSeen)
 	m.FamiliarAge = s.familiarAge(s.lives + 1) // the Life about to start
 
 	l, err := StartWith(s.c, LifeSeed(s.seed, s.lives+1), b, m)
