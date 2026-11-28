@@ -382,26 +382,37 @@ type population struct {
 
 func simulate(t *testing.T, c *content.Bundle, ids []string, seeds int) population {
 	t.Helper()
-	var p population
 	births := []engine.Birth{{Year: 1900, Territory: "uk"}, {Year: 1955, Territory: "usa"}, {Year: 1990, Territory: "vietnam_south"}, {Year: 1880, Territory: "china"}}
-	for s := 1; s <= seeds; s++ {
-		b := births[s%len(births)]
-		for _, id := range append([]string{""}, ids...) {
-			r := &run{}
-			l := reach(t, c, uint64(s), b, 12, r)
-			if l == nil {
-				break // died young: the same for every Pursuit
-			}
-			if id != "" {
-				if err := setPursuit(t, l, id); errors.Is(err, errNoSetter) {
-					break
-				} else if err != nil {
-					continue
+	// Each seed plays on its own goroutine (parallel subtests; the group returns once all are done); the runs are
+	// then joined in seed order, so the population is the same as a serial pass.
+	bySeed := make([][]*run, seeds+1)
+	t.Run("population", func(t *testing.T) {
+		for s := 1; s <= seeds; s++ {
+			t.Run(fmt.Sprintf("seed-%d", s), func(t *testing.T) {
+				t.Parallel()
+				b := births[s%len(births)]
+				for _, id := range append([]string{""}, ids...) {
+					r := &run{}
+					l := reach(t, c, uint64(s), b, 12, r)
+					if l == nil {
+						break // died young: the same for every Pursuit
+					}
+					if id != "" {
+						if err := setPursuit(t, l, id); errors.Is(err, errNoSetter) {
+							break
+						} else if err != nil {
+							continue
+						}
+					}
+					finish(t, l, r)
+					bySeed[s] = append(bySeed[s], r)
 				}
-			}
-			finish(t, l, r)
-			p.runs = append(p.runs, r)
+			})
 		}
+	})
+	var p population
+	for _, runs := range bySeed {
+		p.runs = append(p.runs, runs...)
 	}
 	return p
 }
