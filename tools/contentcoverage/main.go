@@ -35,6 +35,7 @@ func main() {
 	out := flag.String("out", "", "output file (default stdout; without -out-dir)")
 	outDir := flag.String("out-dir", "", "write content-coverage-<date>.json and .html into this directory")
 	tmpl := flag.String("template", "", "HTML template (needed for html output)")
+	targets := flag.String("targets", "", "final content targets (YAML); empty = none")
 	cmp := flag.String("compare", "auto", "earlier report JSON to compare with; auto = latest in -out-dir; none = skip")
 	langFlag := flag.String("lang", "vi", "label language: vi | en")
 	flag.Parse()
@@ -42,13 +43,13 @@ func main() {
 	if flag.NArg() > 0 {
 		dir = flag.Arg(0)
 	}
-	if err := run(dir, *format, *out, *outDir, *tmpl, *cmp, *langFlag, os.Stdout); err != nil {
+	if err := run(dir, *format, *out, *outDir, *tmpl, *targets, *cmp, *langFlag, os.Stdout); err != nil {
 		fmt.Fprintln(os.Stderr, "contentcoverage:", err)
 		os.Exit(1)
 	}
 }
 
-func run(dir, format, out, outDir, tmpl, cmp, lang string, stdout io.Writer) error {
+func run(dir, format, out, outDir, tmpl, targets, cmp, lang string, stdout io.Writer) error {
 	if lang != "vi" && lang != "en" {
 		return fmt.Errorf("unknown -lang %q", lang)
 	}
@@ -57,6 +58,13 @@ func run(dir, format, out, outDir, tmpl, cmp, lang string, stdout io.Writer) err
 		return err
 	}
 	rep := build(c, lang)
+	if targets != "" {
+		t, err := loadTargets(targets)
+		if err != nil {
+			return err
+		}
+		applyTargets(rep, t)
+	}
 	now := time.Now()
 	rep.Generated = now.Format("2006-01-02 15:04")
 	stamp := "content-coverage-" + now.Format("2006-01-02")
@@ -179,8 +187,15 @@ func writeText(w io.Writer, r *Report) {
 	fmt.Fprintf(w, "cards %d%s · reviewed %d · draft %d · sensitive %d · life %d · afterlife %d\n",
 		r.Totals.Cards, delta(r.Totals.Delta), r.Totals.Reviewed, r.Totals.Draft, r.Totals.Sensitive, r.Totals.Life, r.Totals.Afterlife)
 	fmt.Fprintf(w, "%s\n", r.Thresholds)
+	if r.Progress > 0 {
+		fmt.Fprintf(w, "progress to the final targets: %.1f%%\n", r.Progress)
+	}
 	for _, d := range r.Dimensions {
-		fmt.Fprintf(w, "\n== %s [%s] median %.1f · empty %d · thin %d · distinct cards %d\n", d.Title, d.ID, d.Median, d.Empty, d.Thin, d.Distinct)
+		goal := ""
+		if d.Target > 0 {
+			goal = fmt.Sprintf(" · target %d, %.1f%% reached, %d missing", d.Target, d.Progress, d.Missing)
+		}
+		fmt.Fprintf(w, "\n== %s [%s] median %.1f · empty %d · thin %d · distinct cards %d%s\n", d.Title, d.ID, d.Median, d.Empty, d.Thin, d.Distinct, goal)
 		rows := append([]Row(nil), d.Rows...)
 		sort.SliceStable(rows, func(i, j int) bool {
 			if (rows[i].Key == AnyKey) != (rows[j].Key == AnyKey) {
@@ -204,7 +219,11 @@ func writeText(w io.Writer, r *Report) {
 			if row.Key == AnyKey {
 				bar = strings.Repeat(" ", 24)
 			}
-			fmt.Fprintf(w, "  %-34s %s %5d%s%s\n", clip(row.Label+" ("+row.Key+")", 34), bar, row.Cards, delta(row.Delta), mark)
+			goal := ""
+			if row.Target > 0 {
+				goal = fmt.Sprintf("/%d", row.Target)
+			}
+			fmt.Fprintf(w, "  %-34s %s %5d%s%s%s\n", clip(row.Label+" ("+row.Key+")", 34), bar, row.Cards, goal, delta(row.Delta), mark)
 		}
 	}
 	m := r.Matrix

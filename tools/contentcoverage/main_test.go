@@ -17,7 +17,7 @@ func TestReportCoversEveryCatalogItem(t *testing.T) {
 	out := t.TempDir()
 	var stdout bytes.Buffer
 	tmpl := "../../.agents/skills/content-coverage/assets/report.html"
-	if err := run("../../content", "", "", out, tmpl, "auto", "vi", &stdout); err != nil {
+	if err := run("../../content", "", "", out, tmpl, "../../.agents/skills/content-coverage/assets/targets.yml", "auto", "vi", &stdout); err != nil {
 		t.Fatal(err)
 	}
 	jsons, _ := filepath.Glob(filepath.Join(out, "content-coverage-*.json"))

@@ -138,6 +138,95 @@ roles:
             choices:
               - { id: "eat", label: "Ăn quả đào", text: "Vị ngọt thanh tan khắp châu thân, người bạn nhẹ bẫng như mây.", effects: { essence: 4 } }
               - { id: "share", label: "Xẻ đào chia cho các tiên quan", text: "Mỗi vị nếm một miếng nhỏ. Cả bàn lặng đi giây lát rồi cùng mỉm cười.", effects: { merit: 3, essence: 1 } }
+      - id: cloud_watch
+        name: Trực đêm trên mây
+        ranks: [soldier]
+        steps:
+          - id: cloud_drill
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Buổi tập trên mây
+            text: "Sáng sớm, đội trưởng dẫn thiên binh ra bãi mây tập múa giáo. Bạn đứng hàng cuối, giáo nặng hơn mình tưởng, và đồng đội bên cạnh đã lệch nhịp từ nãy."
+            choices:
+              - { id: "fix_step", label: "Khẽ nhắc đồng đội chỉnh lại bước", text: "Người ấy gật đầu cảm kích rồi bước theo nhịp. Cả hàng giáo bỗng đều tăm tắp.", effects: { merit: 1 }, next: "sleepy_sentry" }
+              - { id: "own_form", label: "Lo luyện cho thật chuẩn thế giáo của mình", text: "Bạn tập đi tập lại cho tới khi mũi giáo đứng yên như đóng đinh giữa không trung.", effects: { essence: 1 }, next: "sleepy_sentry" }
+          - id: sleepy_sentry
+            status: draft
+            sensitive: true
+            scene: [night, fog]
+            title: Người lính ngủ gật
+            text: "Đêm canh thứ ba, bạn thấy một thiên binh trẻ tựa giáo ngủ gục bên chòi gác. Nếu đội trưởng đi tuần tới, người ấy sẽ bị phạt nặng."
+            choices:
+              - { id: "cover", label: "Đứng thế chỗ cho đến khi người ấy tỉnh", text: "Bạn gác thêm một canh. Sáng ra người ấy đỏ mặt cảm ơn, hứa lần sau sẽ trả ơn.", effects: { merit: 1, essence: -1 }, next: "falling_star" }
+              - { id: "wake", label: "Lay người ấy dậy rồi cùng đứng gác", text: "Người ấy giật mình tỉnh, hai bên đứng cạnh nhau chờ trời sáng, chẳng ai nói một lời.", effects: { essence: 1 }, next: "falling_star" }
+          - id: falling_star
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Sao băng qua cổng
+            text: "Một vì sao băng vạch ngang trời, rơi xuống phía dương gian. Theo lệ cũ, thiên binh gác đêm được phép xuống xem một lần."
+            crossing: shooting_star_wish
+      - id: war_council
+        name: Quân lệnh và lòng người
+        ranks: [general]
+        steps:
+          - id: tent_council
+            status: draft
+            sensitive: true
+            scene: [day, altar]
+            title: Hội bàn trong trướng
+            text: "Các thiên tướng họp bàn việc điều quân. Một vị tướng già muốn xuất quân ngay, vị khác đòi chờ lệnh của Ngọc Hoàng. Cả trướng quay sang nhìn bạn."
+            choices:
+              - { id: "wait_edict", label: "Xin chờ thêm một ngày", text: "Trướng lặng đi giây lát rồi mọi người thuận theo. Hôm sau lệnh của Ngọc Hoàng xuống, dặn đúng điều bạn lo.", effects: { merit: 1, essence: 1 }, next: "wounded_soldier" }
+              - { id: "move_now", label: "Chọn một đạo quân nhỏ đi trước dò đường", text: "Đạo quân nhỏ lên đường ngay trong đêm. Bạn nhận phần trách nhiệm về mình.", effects: { merit: 2, essence: -1 }, next: "wounded_soldier" }
+          - id: wounded_soldier
+            status: draft
+            sensitive: true
+            scene: [night, fire]
+            title: Thiên binh bị thương
+            text: "Sau trận đánh, một thiên binh nằm bên đống lửa, vết thương rỉ ánh sáng bạc. Người ấy hỏi nhỏ liệu mình còn đủ sức quay về đứng gác không."
+            choices:
+              - { id: "send_rest", label: "Cho về nghỉ dưỡng, bạn lo thay chỗ", text: "Người ấy rưng rưng nhận lệnh. Bạn gác hộ nửa tháng, mệt nhưng lòng nhẹ.", effects: { merit: 2, essence: -1 }, next: "drought_edict" }
+              - { id: "stay_close", label: "Ngồi lại bên đống lửa tới sáng", text: "Bạn kể chuyện cũ cho người ấy nghe. Vết thương thôi rỉ sáng khi trời hửng.", effects: { essence: 1, merit: 1 }, next: "drought_edict" }
+          - id: drought_edict
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Chỉ dụ cầu mưa
+            text: "Ngọc Hoàng sai bạn mang chỉ dụ xuống cho Long Vương, xin ngài ban mưa cho vùng đất đã nứt nẻ suốt mấy mùa."
+            crossing: drought_rain_edict
+      - id: ledger_of_merit
+        name: Sổ công đức
+        ranks: [immortal]
+        steps:
+          - id: petition_pile
+            status: draft
+            sensitive: true
+            scene: [day, desk]
+            title: Chồng tấu trên án
+            text: "Tấu chương từ khắp ba cõi chất cao trên án thư của bạn. Có lá xin việc lớn, có lá chỉ xin một mái nhà cho người nghèo."
+            choices:
+              - { id: "small_first", label: "Đọc những lá tấu nhỏ trước", text: "Nhiều việc nhỏ được giải quyết ngay trong ngày. Chư tiên bàn tán nhưng chẳng ai chê.", effects: { merit: 2 }, next: "dragon_dispute" }
+              - { id: "big_first", label: "Lo những việc lớn trước", text: "Bạn thức thâu đêm soạn phê bản. Sáng ra, mắt cay xè nhưng việc lớn đã có hướng giải quyết.", effects: { merit: 1, essence: 1 }, next: "dragon_dispute" }
+          - id: dragon_dispute
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Tranh chấp bờ sông
+            text: "Hà Bá và một vị thổ địa đến nhờ bạn phân xử. Hà Bá đòi mở rộng bến nước, thổ địa lo ruộng của dân sẽ bị ngập."
+            choices:
+              - { id: "split", label: "Chia lại mốc giới cho hai bên cùng chịu", text: "Cả hai đều chưa hài lòng, nhưng không ai phản đối. Bờ sông yên được vài mùa mưa.", effects: { merit: 1, essence: 1 }, next: "kitchen_report" }
+              - { id: "field_first", label: "Ưu tiên giữ ruộng của dân", text: "Hà Bá hậm hực rút đi, thổ địa cúi đầu cảm tạ. Bạn biết mình vừa để lại một mối hiềm khích.", effects: { merit: 3, essence: -1 }, next: "kitchen_report" }
+          - id: kitchen_report
+            status: draft
+            sensitive: true
+            scene: [day, hearth]
+            title: Táo Quân về chầu
+            text: "Cuối năm, các Táo Quân từ bếp của muôn nhà lên Thiên Đình tâu việc. Có vị kể chuyện nhà này vui, vị khác kể chuyện nhà kia buồn, vị khác chỉ lặng lẽ nhìn bạn."
+            choices:
+              - { id: "hear_all", label: "Nghe từng vị tâu cho hết", text: "Bạn nghe đến tối mịt. Ghi chép đầy ba cuộn giấy, nhưng mỗi cuộn là một mái nhà được nhớ tới.", effects: { merit: 2, essence: -1 } }
+              - { id: "ask_kind", label: "Hỏi mỗi vị về một điều tốt trong nhà họ", text: "Các Táo Quân ngạc nhiên rồi mỉm cười. Bản tâu năm ấy nhẹ nhàng hơn mọi năm.", effects: { merit: 1, essence: 1 } }
     crossings:
       - id: possessed_village
         status: reviewed
@@ -151,3 +240,27 @@ roles:
         choices:
           - { id: "calm", label: "Báo mộng trấn an dân làng", text: "Đêm ấy, cả làng cùng mơ thấy vị tướng giáp bạc đứng gác đầu ngõ, ai nấy đều ngủ yên.", effects: { merit: 2 } }
           - { id: "seal", label: "Phong tỏa làng, chặn đường yêu ma", text: "Bạn dựng vòng hào quang vây kín ngôi làng. Yêu ma hết đường thoát, mà dân làng cũng chẳng thể bước chân ra khỏi cửa.", effects: { essence: 1, merit: 1 } }
+      - id: shooting_star_wish
+        status: draft
+        sensitive: true
+        scene: [night]
+        title: Điều ước dưới sao băng
+        text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Giữa đêm, một người đứng trước sân, ngửa mặt nhìn vệt sao băng và thì thầm một điều ước."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. {name}, {age} tuổi, đứng trước sân ngửa mặt nhìn vệt sao băng, thì thầm một điều ước cho bạn."
+        refused_text: Dương gian đã khép lại sau lưng, chẳng còn lối nào để quay về.
+        choices:
+          - { id: "hear_wish", label: "Đứng lặng nghe điều ước", text: "Điều ước giản dị tới mức bạn chẳng nỡ rời đi ngay. Vệt sao tắt hẳn mà bạn vẫn còn đứng đó.", effects: { essence: 2 } }
+          - { id: "light_path", label: "Rải thêm chút ánh sáng cho người ấy đi lối tối", text: "Con đường quen thuộc bỗng sáng lên, người ấy ngỡ ngàng rồi bước về nhà nhẹ nhõm.", effects: { merit: 1, essence: 1 } }
+      - id: drought_rain_edict
+        status: draft
+        sensitive: true
+        scene: [day]
+        title: Cánh đồng khát nước
+        text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Ruộng nứt nẻ, dân làng khiêng bàn thờ ra đầu bãi, hương khói nghi ngút mà trời vẫn trong vắt."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Ruộng nứt nẻ; {name}, {age} tuổi, quỳ giữa bãi đất khô, khấn xin mưa cho cả làng."
+        refused_text: Dương gian đã khép lại sau lưng, chẳng còn lối nào để quay về.
+        choices:
+          - { id: "carry_edict", label: "Trao chỉ dụ xin mưa cho Long Vương ngay", text: "Mây đen kéo về lúc xế chiều. Dân làng ngửa mặt đón những giọt mưa đầu tiên.", effects: { merit: 2 } }
+          - { id: "teach_well", label: "Báo mộng chỉ chỗ đào giếng cho dân", text: "Sáng hôm sau, vài người đi tìm mạch nước theo lời mơ. Nước mát trào lên khi mới đào được nửa sải.", effects: { merit: 1, essence: 1 } }

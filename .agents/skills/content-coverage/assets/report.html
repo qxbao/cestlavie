@@ -85,6 +85,14 @@ table.heat td small { display: block; font-weight: 400; font-size: 11px; opacity
 table.cat { border-collapse: collapse; width: 100%; }
 table.cat td { padding: 4px 8px; border-top: 1px solid var(--line); }
 table.cat td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.row .track { position: relative; }
+.row .track b.goal { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink); opacity: .55; }
+table.goals { border-collapse: collapse; width: 100%; }
+table.goals th { text-align: left; font-weight: 500; font-size: 12px; color: var(--muted); padding: 4px 8px; }
+table.goals td { padding: 6px 8px; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+table.goals td.n { text-align: right; white-space: nowrap; }
+table.goals .meter { height: 10px; background: var(--h0); border-radius: 5px; overflow: hidden; min-width: 80px; }
+table.goals .meter i { display: block; height: 100%; background: var(--bar); }
 .hidden { display: none !important; }
 </style>
 </head>
@@ -99,6 +107,9 @@ table.cat td:last-child { text-align: right; font-variant-numeric: tabular-nums;
 
   <h2 id="h-insights"></h2>
   <section class="card" id="insights" data-empty=""><!-- INSIGHTS --></section>
+
+  <h2 id="h-goals"></h2>
+  <section class="card scroll"><table class="goals" id="goals"></table></section>
 
   <h2 id="h-matrix"></h2>
   <section class="card">
@@ -133,7 +144,9 @@ const T = {
     dims: "Chi tiết theo từng chiều", filter: "Lọc theo tên hoặc id…", byCount: "Theo số thẻ", byCatalog: "Theo danh mục", onlyGaps: "Chỉ chỗ thiếu",
     median: "trung vị", empty: "trống", thin: "mỏng", set_only: "đặt mà không đọc", read_only: "đọc mà không đặt", unused: "không dùng",
     catalog: "Quy mô danh mục", choices: "lựa chọn", weight: "trọng số", few: "ít", many: "nhiều",
-    review: "đã duyệt / nháp / không giới hạn", distinct: "thẻ khác nhau"
+    review: "đã duyệt / nháp / không giới hạn", distinct: "thẻ khác nhau",
+    progress: "Đạt mục tiêu cuối", goals: "Mục tiêu cuối", goalDim: "Chiều", goalNow: "Hiện có / mục tiêu", goalPct: "Đạt", goalMissing: "Còn thiếu", goalCells: "Ô lãnh thổ × giai đoạn",
+    goalNote: "Mục tiêu lấy từ assets/targets.yml của skill. Số còn thiếu chỉ cộng phần dưới mục tiêu của từng mục.", noGoals: "Chưa có mục tiêu (chạy với -targets).", matrixGoal: "Mỗi ô ghi số thẻ / mục tiêu, tô màu theo phần trăm đạt."
   },
   en: {
     title: "Content coverage", generated: "Generated", version: "content version", compared: "compared with",
@@ -144,7 +157,9 @@ const T = {
     dims: "Detail by dimension", filter: "Filter by name or id…", byCount: "By count", byCatalog: "Catalog order", onlyGaps: "Gaps only",
     median: "median", empty: "empty", thin: "thin", set_only: "set, never read", read_only: "read, never set", unused: "unused",
     catalog: "Catalog sizes", choices: "choices", weight: "weight", few: "few", many: "many",
-    review: "reviewed / draft / not restricted", distinct: "distinct cards"
+    review: "reviewed / draft / not restricted", distinct: "distinct cards",
+    progress: "Final targets reached", goals: "Final targets", goalDim: "Dimension", goalNow: "Now / target", goalPct: "Reached", goalMissing: "Missing", goalCells: "Territory × period cells",
+    goalNote: "Targets come from the skill's assets/targets.yml. Missing adds up only the shortfall of each item below its target.", noGoals: "No targets (run with -targets).", matrixGoal: "Each cell shows cards / target, coloured by the share reached."
   }
 };
 const L = T[(DATA && DATA.lang) || document.documentElement.lang] || T.vi;
@@ -160,31 +175,52 @@ function header() {
   if (DATA.previous) m += ` · ${L.compared} ${esc(DATA.previous)}`;
   $("meta").innerHTML = m;
   const t = DATA.totals;
-  const tiles = [["cards", t.cards, t.delta], ["reviewed", t.reviewed], ["draft", t.draft], ["sensitive", t.sensitive], ["life", t.life], ["afterlife", t.afterlife]];
-  $("kpis").innerHTML = tiles.map(([k, v, d]) => `<div class="card kpi"><div class="v">${fmt(v)}${dl(d)}</div><div class="l">${L[k]}</div></div>`).join("");
-  for (const id of ["insights", "matrix", "gaps", "dims", "catalog"]) $("h-" + id).textContent = L[id];
+  const tiles = [];
+  if (DATA.progress) tiles.push(["progress", DATA.progress.toLocaleString(DATA.lang === "en" ? "en-US" : "vi-VN") + "%"]);
+  tiles.push(["cards", t.cards, t.delta], ["reviewed", t.reviewed], ["draft", t.draft], ["sensitive", t.sensitive], ["life", t.life], ["afterlife", t.afterlife]);
+  $("kpis").innerHTML = tiles.map(([k, v, d]) => `<div class="card kpi"><div class="v">${typeof v === "number" ? fmt(v) : v}${dl(d)}</div><div class="l">${L[k]}</div></div>`).join("");
+  for (const id of ["insights", "goals", "matrix", "gaps", "dims", "catalog"]) $("h-" + id).textContent = L[id];
   $("insights").dataset.empty = L.insightsEmpty;
   if ($("insights").innerHTML.trim() === "<!-- " + "INSIGHTS -->") $("insights").innerHTML = ""; // split so the marker stays unique
+}
+
+function goals() {
+  const rows = DATA.dimensions.filter((d) => d.target).map((d) => [d.title, d.target - d.missing, d.target, d.progress, d.missing]);
+  const m = DATA.matrix;
+  if (m.progress) {
+    const target = m.targets.reduce((a, v) => a + v, 0) * (m.rows.length - 1);
+    rows.unshift([L.goalCells, target - m.missing, target, m.progress, m.missing]);
+  }
+  if (!rows.length) { $("goals").innerHTML = `<tr><td class="meta">${L.noGoals}</td></tr>`; return; }
+  rows.sort((a, b) => a[3] - b[3]);
+  $("goals").innerHTML = `<tr><th>${L.goalDim}</th><th>${L.goalNow}</th><th>${L.goalPct}</th><th></th><th>${L.goalMissing}</th></tr>` +
+    rows.map(([name, now, target, p, miss]) => `<tr><td>${esc(name)}</td><td class="n">${fmt(now)} / ${fmt(target)}</td><td class="n">${p}%</td><td style="width: 30%"><div class="meter"><i style="width: ${Math.min(100, p)}%"></i></div></td><td class="n">${fmt(miss)}</td></tr>`).join("") +
+    `<tr><td colspan="5" class="meta">${esc(L.goalNote)}</td></tr>`;
 }
 
 function heat() {
   const m = DATA.matrix;
   let max = 1;
   m.cells.forEach((r, i) => { if (m.rows[i].key !== "_any") r.forEach((v) => { if (v > max) max = v; }); });
-  const level = (v) => v === 0 ? 0 : Math.min(5, 1 + Math.floor((v / max) * 4.999));
+  const level = (v, j) => {
+    if (v === 0) return 0;
+    const share = m.targets && m.targets[j] ? v / m.targets[j] : v / max;
+    return Math.min(5, 1 + Math.floor(Math.min(share, 1) * 4.999));
+  };
   let h = `<tr><th></th>${m.cols.map((c) => `<th>${esc(c.label)}</th>`).join("")}</tr>`;
   m.rows.forEach((r, i) => {
     h += `<tr><th title="${esc(r.key)}">${esc(r.label)}</th>`;
     m.cells[i].forEach((v, j) => {
-      const lv = r.key === "_any" ? 0 : level(v);
+      const lv = r.key === "_any" ? 0 : level(v, j);
+      const goal = r.key !== "_any" && m.targets && m.targets[j] ? ` / ${m.targets[j]}` : "";
       const ink = lv >= 4 ? "color: var(--h-ink-dark)" : "";
       const d = m.delta ? m.delta[i][j] : null;
-      h += `<td style="background: var(--h${lv}); ${ink}">${fmt(v)}${d ? `<small>${d > 0 ? "+" : ""}${d}</small>` : ""}</td>`;
+      h += `<td style="background: var(--h${lv}); ${ink}">${fmt(v)}${goal}${d ? `<small>${d > 0 ? "+" : ""}${d}</small>` : ""}</td>`;
     });
     h += "</tr>";
   });
   $("heat").innerHTML = h;
-  $("legend").innerHTML = `${L.few} ${[1, 2, 3, 4, 5].map((i) => `<span class="sw" style="background: var(--h${i})"></span>`).join("")} ${L.many} · ${esc(L.matrixNote)}`;
+  $("legend").innerHTML = `${L.few} ${[1, 2, 3, 4, 5].map((i) => `<span class="sw" style="background: var(--h${i})"></span>`).join("")} ${L.many} · ${esc(L.matrixNote)}${m.targets ? " " + esc(L.matrixGoal) : ""}`;
 }
 
 function gaps() {
@@ -205,16 +241,16 @@ function dims() {
     if (q) rows = rows.filter((r) => (r.label + " " + r.key + " " + (r.detail || "")).toLowerCase().includes(q));
     if (state.gapsOnly) rows = rows.filter((r) => r.flag);
     if (!rows.length && (q || state.gapsOnly)) return "";
-    const max = Math.max(1, ...d.rows.filter((r) => r.key !== "_any").map((r) => r.cards));
+    const max = Math.max(1, ...d.rows.filter((r) => r.key !== "_any").map((r) => Math.max(r.cards, r.target || 0)));
     const body = rows.map((r) => {
       const any = r.key === "_any";
       const w = (n) => (Math.min(n, max) / max * 100).toFixed(1);
-      const track = any ? `<i class="a" style="width: 100%"></i>` : `<i class="r" style="width: ${w(r.reviewed)}%"></i><i class="d" style="width: ${w(r.draft)}%"></i>`;
+      const track = any ? `<i class="a" style="width: 100%"></i>` : `<i class="r" style="width: ${w(r.reviewed)}%"></i><i class="d" style="width: ${w(r.draft)}%"></i>${r.target ? `<b class="goal" style="left: calc(${w(r.target)}% - 2px)"></b>` : ""}`;
       const tip = `${r.key} · ${L.reviewed} ${r.reviewed} · ${L.draft} ${r.draft} · ${r.choices} ${L.choices} · ${L.weight} ${r.weight}${r.detail ? " · " + r.detail : ""}`;
       const badge = r.flag ? ` <span class="chip ${r.flag}">${L[r.flag] || r.flag}</span>` : "";
-      return `<div class="row ${r.flag ? "flag-" + r.flag : ""}" title="${esc(tip)}"><div class="lab">${esc(r.label)}${r.detail ? ` <small>${esc(r.detail)}</small>` : ""}</div><div class="track">${track}</div><div class="num">${fmt(r.cards)}${dl(r.delta)}${badge}</div></div>`;
+      return `<div class="row ${r.flag ? "flag-" + r.flag : ""}" title="${esc(tip)}"><div class="lab">${esc(r.label)}${r.detail ? ` <small>${esc(r.detail)}</small>` : ""}</div><div class="track">${track}</div><div class="num">${fmt(r.cards)}${r.target ? ` / ${fmt(r.target)}` : ""}${dl(r.delta)}${badge}</div></div>`;
     }).join("");
-    const stats = `${L.median} ${d.median} · ${L.empty} ${d.empty} · ${L.thin} ${d.thin} · ${L.distinct} ${fmt(d.distinct ?? 0)}`;
+    const stats = (d.target ? `${L.goalPct} ${d.progress}% · ` : "") + `${L.median} ${d.median} · ${L.empty} ${d.empty} · ${L.thin} ${d.thin} · ${L.distinct} ${fmt(d.distinct ?? 0)}`;
     return `<section class="card dim"><header><h3>${esc(d.title)}</h3><span class="stats">${stats}</span></header>${d.note ? `<p class="note">${esc(d.note)}</p>` : ""}<div class="rows">${body}</div></section>`;
   }).join("");
 }
@@ -244,7 +280,7 @@ function catalog() {
   $("catalog").innerHTML = DATA.catalog.map((r) => `<tr><td>${esc(r.label)}</td><td>${fmt(r.cards)}</td></tr>`).join("");
 }
 
-if (DATA) { header(); heat(); gaps(); controls(); dims(); catalog(); }
+if (DATA) { header(); goals(); heat(); gaps(); controls(); dims(); catalog(); }
 </script>
 </body>
 </html>

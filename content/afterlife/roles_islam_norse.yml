@@ -116,6 +116,96 @@ roles:
             title: Tiếng đọc vọng lên
             text: Từ dương gian vọng lên giọng ai đó đánh vần. Bạn lắng tai rồi xin xuống nghe câu kế tiếp.
             crossing: reading_at_the_threshold
+      - id: spring_and_shade
+        name: Suối và bóng cây
+        ranks: [resident]
+        steps:
+          - id: old_friend
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Người quen dưới tán cây
+            text: "Dưới một tán cây lớn, bạn nhận ra một người quen từ kiếp trước đang ngồi nghỉ. Hai bên chỉ nhìn nhau, chưa ai nhớ nổi nên mở lời thế nào."
+            choices:
+              - { id: "greet_first", label: "Chào trước và hỏi thăm", text: "Người ấy cười, đứng dậy nắm tay bạn. Cả hai ngồi nói chuyện cho tới khi bóng cây dài ra.", effects: { iman: 1 }, next: "orchard_task" }
+              - { id: "sit_near", label: "Ngồi xuống bên cạnh, chờ người ấy lên tiếng", text: "Một lúc sau người ấy tự nói. Hóa ra họ cũng đang chờ bạn mở lời từ nãy.", effects: { spirit: 1 }, next: "orchard_task" }
+          - id: orchard_task
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Chia quả trong vườn
+            text: "Cây trong vườn trĩu quả. Một đứa trẻ mới đến đứng dưới gốc cây, nhìn quả chín mà chưa dám hái, chắc vì chưa tin mình được phép."
+            choices:
+              - { id: "pick_for", label: "Hái cho đứa trẻ và đưa tận tay", text: "Đứa trẻ cắn một miếng nhỏ rồi cười toe. Bạn thấy mình như vừa được cho điều gì đó.", effects: { iman: 1, spirit: -1 }, next: "sadaqah_echo" }
+              - { id: "show_how", label: "Chỉ cho đứa trẻ cách hái quả tự mình", text: "Đứa trẻ rón rén với tay lên, hái được một quả rồi chạy đi khoe với mọi người.", effects: { spirit: 1 }, next: "sadaqah_echo" }
+          - id: sadaqah_echo
+            status: draft
+            sensitive: true
+            scene: [day, fog]
+            title: Việc thiện còn vọng lại
+            text: "Bạn cảm thấy một luồng ấm nhẹ chạm vào ngực: ở dương gian, có ai đó vừa làm một việc thiện và nhớ tới bạn khi làm."
+            crossing: charity_in_memory
+      - id: gate_of_quarrel
+        name: Chuyện ở cổng vườn
+        ranks: [host]
+        steps:
+          - id: two_newcomers
+            status: draft
+            sensitive: true
+            scene: [day, fog]
+            title: Hai người mới đến
+            text: "Hai người cùng đến một lúc, nhận ra nhau từng cãi vã nhiều năm ở dương gian. Họ đứng ngoài cổng, mỗi người một bên, chẳng ai chịu bước vào trước."
+            choices:
+              - { id: "lead_both", label: "Mời cả hai bước vào cùng một lúc", text: "Hai người ngượng ngùng bước qua cổng cùng nhịp. Bạn nghe tiếng ai đó khẽ thở dài nhẹ nhõm.", effects: { iman: 1, spirit: -1 }, next: "janazah_prayer" }
+              - { id: "wait_patient", label: "Đợi họ tự quyết, không thúc giục", text: "Họ đứng thêm một lúc lâu, rồi người này nhường lối cho người kia. Bạn chẳng nói gì.", effects: { iman: 1, spirit: 1 }, next: "janazah_prayer" }
+          - id: janazah_prayer
+            status: draft
+            sensitive: true
+            scene: [day, fog]
+            title: Lời nguyện cho người vừa đi xa
+            text: "Từ dương gian vọng lên tiếng nhiều người cùng nguyện cầu cho một người vừa qua đời. Tiếng ấy chạm tới cổng vườn, hòa vào gió."
+            crossing: funeral_prayer
+            next: late_comer
+          - id: late_comer
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Người đến muộn
+            text: "Khi đêm xuống, một người đến sau cùng, tay ôm bọc đồ nhỏ, vẻ mặt mệt nhoài. Cổng vườn chẳng đóng, nhưng người ấy vẫn ngập ngừng."
+            choices:
+              - { id: "carry_bundle", label: "Đỡ lấy bọc đồ giúp người ấy", text: "Người ấy thở phào, bước vào như người vừa buông được gánh dài.", effects: { iman: 2 } }
+              - { id: "show_spring", label: "Chỉ cho người ấy chỗ suối để rửa mặt", text: "Người ấy vốc nước lên mặt, mắt đỏ hoe, rồi mỉm cười lần đầu tiên.", effects: { iman: 1, spirit: 1 } }
+      - id: paths_of_garden
+        name: Lối đi trong vườn
+        ranks: [guide]
+        steps:
+          - id: homesick_soul
+            status: draft
+            sensitive: true
+            scene: [day, fog]
+            title: Người nhớ dương gian
+            text: "Một linh hồn mới ngồi bên suối, mắt dõi về phía xa, bảo mình nhớ căn nhà cũ tới mức chẳng thiết ăn quả vườn. Người ấy hỏi bạn có từng như vậy không."
+            choices:
+              - { id: "admit_homesick", label: "Thú nhận bạn cũng từng nhớ như thế", text: "Người ấy ngạc nhiên rồi gật đầu. Hai bên ngồi im, và nỗi nhớ bớt nặng.", effects: { iman: 1, spirit: 1 }, next: "teach_recitation" }
+              - { id: "walk_with", label: "Rủ người ấy đi dạo một vòng quanh vườn", text: "Người ấy bước chậm, chốc chốc lại quay nhìn. Đến cuối lối, người ấy đã hái một quả.", effects: { iman: 1 }, next: "teach_recitation" }
+          - id: teach_recitation
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Buổi tụng niệm dưới bóng cây
+            text: "Một nhóm linh hồn trẻ nhờ bạn dẫn đầu buổi tụng niệm. Có người chưa thuộc lời, có người thuộc mà đọc chẳng đều."
+            choices:
+              - { id: "slow_pace", label: "Đọc thật chậm để ai cũng theo kịp", text: "Cả nhóm dần vào nhịp. Cuối buổi, người từng lạc nhịp nhất lại đọc rõ nhất.", effects: { iman: 2, spirit: -1 }, next: "empty_bench" }
+              - { id: "let_each", label: "Để từng người đọc một câu", text: "Giọng nối giọng, mỗi người một sắc thái. Bạn nghe mà thấy lòng ấm lạ.", effects: { iman: 1, spirit: 1 }, next: "empty_bench" }
+          - id: empty_bench
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Chiếc ghế trống bên suối
+            text: "Cuối ngày, bạn thấy một chiếc ghế đá bên suối vẫn trống, nơi người bạn tin sẽ ngồi lại chưa tới. Bạn không biết khi nào họ đến, hay có đến không."
+            choices:
+              - { id: "keep_place", label: "Giữ chỗ ấy và chờ thêm", text: "Bạn ngồi cạnh chiếc ghế trống, chẳng buồn bã. Chờ đợi ở đây không giống chờ đợi nơi dương gian.", effects: { iman: 1, spirit: 1 } }
+              - { id: "let_go", label: "Mời một linh hồn mới ngồi vào chỗ ấy", text: "Người mới ngồi xuống, ngạc nhiên vì chiếc ghế vẫn còn ấm. Bạn mỉm cười bước đi.", effects: { iman: 2, spirit: -1 } }
     crossings:
       - id: reading_at_the_threshold
         status: reviewed
@@ -139,6 +229,30 @@ roles:
         choices:
           - { id: "stand", label: "Đứng sau lưng suốt buổi cầu", text: "Bạn chẳng cầu gì, chỉ đứng đó cùng họ. Lúc người ấy gập thảm lại, căn phòng như ấm lên.", effects: { iman: 2, spirit: -1 } }
           - { id: "bless", label: "Gửi lại một lời bình an", text: "Người ấy khựng lại một nhịp rồi mỉm cười, ngỡ vừa nghe ai đáp lời.", effects: { iman: 1, spirit: 1 } }
+      - id: charity_in_memory
+        status: draft
+        sensitive: true
+        scene: [day]
+        title: Việc thiện nhớ tới bạn
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong con ngõ nhỏ, một người đặt bát cơm và ít tiền lên bậu cửa nhà hàng xóm nghèo, rồi lặng lẽ bỏ đi, như muốn chẳng ai biết."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đặt bát cơm và ít tiền lên bậu cửa nhà hàng xóm nghèo, khẽ nói rằng làm vậy là vì bạn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "witness_quiet", label: "Lặng lẽ đứng nhìn người ấy đi", text: "Cửa nhà bên mở ra, người trong nhà ngơ ngác nhìn bát cơm còn ấm. Bạn mang niềm vui ấy quay về.", effects: { iman: 2 } }
+          - { id: "return_peace", label: "Gửi lại một lời bình an cho người ấy", text: "Người ấy khựng lại ở cuối ngõ, quay lại một lần rồi mỉm cười bước tiếp.", effects: { iman: 1, spirit: 1 } }
+      - id: funeral_prayer
+        status: draft
+        sensitive: true
+        scene: [day, fog]
+        title: Lời nguyện cho người vừa khuất
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Nhiều người đứng thành hàng ngay ngắn trước chiếc cáng, cúi đầu cầu nguyện cho một người vừa qua đời. Chẳng ai khóc to, chỉ nghe hơi thở và tiếng gió."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đứng cùng mọi người trước chiếc cáng, cúi đầu cầu nguyện cho một người vừa qua đời và cũng khẽ nhắc tên bạn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "stand_row", label: "Đứng cuối hàng cùng mọi người", text: "Hàng người im lặng cúi đầu. Bạn đứng cuối hàng, lòng bình yên như mặt nước phẳng lặng.", effects: { iman: 2, spirit: -1 } }
+          - { id: "welcome_soul", label: "Quay về cổng đón người vừa tới", text: "Bạn rời đám đông trước khi lời nguyện kết thúc, kịp ra cổng đón người mới. Họ đang ngoái nhìn lại phía sau.", effects: { iman: 1, spirit: 1 } }
   - id: jahannam_cleansing
     cosmology: islam
     name: Hành trình thanh tẩy
