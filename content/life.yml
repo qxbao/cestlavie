@@ -29,6 +29,16 @@ nominal_units_2010:
   russia: 15
   uk: 0.67
   usa: 1
+# Family money (ADR 0011). A child owns no money until work, a gift or an inheritance gives it some; the household's
+# wealth is kept apart and only shapes the child's Wealth. At leave_age the Life leaves home with a gift sized by the
+# income fifth (poorest first), in years of the Territory-year's median income; when a parent dies the Life gets its
+# part (shared with the living siblings) of inherit_share of the household's wealth.
+household:
+  leave_age: 18
+  leave_home_gift: [0.15, 0.4, 1, 2.5, 6]
+  inherit_share: 0.35
+  gift_text: "Bạn ra ở riêng, mang theo một khoản gia đình cho."
+  inherit_text: "{name} qua đời và để lại cho bạn một phần tài sản của gia đình."
 debt:
   term: 4
   principal: 0.5
@@ -40,7 +50,7 @@ debt:
     - { id: family, name: người nhà, text: Người nhà đưa tiền cho bạn., years: [1850, 2075], rate: 0.02 }
     - { id: landlord, name: chủ đất, text: Chủ đất giao tiền và ghi món nợ vào sổ., years: [1850, 1950], rate: 0.12 }
     - { id: moneylender, name: người cho vay, text: Người cho vay đếm tiền trước mặt bạn., years: [1850, 1980], rate: 0.16 }
-    - { id: rotating_credit, name: hội góp vốn, text: Bạn nhận tiền từ hội góp vốn và nhận lịch trả., years: [1850, 2075], rate: 0.05 }
+    - { id: rotating_credit, name: hội góp vốn, text: Bạn nhận tiền từ hội góp vốn kèm lịch trả., years: [1850, 2075], rate: 0.05 }
     - { id: bank, name: ngân hàng, text: Ngân hàng giải ngân ngay khi bạn ký giấy., years: [1880, 2075], rate: 0.07 }
     - { id: modern_credit, name: công ty tài chính, text: Công ty tài chính duyệt khoản vay., years: [1970, 2075], rate: 0.15 }
     - { id: loan_shark, name: người cho vay nặng lãi, text: Người cho vay giao tiền và nhắc kỹ ngày trả., years: [1850, 2075], rate: 0.3 }

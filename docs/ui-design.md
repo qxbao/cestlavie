@@ -281,3 +281,16 @@ Everything else in the teardown's gap list waits until after MVP:
 - memorials and other social features;
 - keepsakes;
 - music.
+
+
+## 10. Choosing a Pursuit (settled 2026-11-28, Life and Afterlife alike)
+
+- **The "Con đường" card** sits right under the family card ("Nhân vật"). It shows the current Pursuit as a chip, a one-line description and a "Đổi hướng đi" button.
+- **"Đổi hướng đi"** opens a modal of described cards, grouped by kind.
+  - Each card says what the Pursuit leads to, which stats or Skills matter, and why it is locked if it is (age, era, place, Realm, Role).
+  - The player chooses a main Pursuit, then an optional secondary one (a Life only).
+- **Decision cards at milestones** ask for a Pursuit at the right moment:
+  - in a Life: around 15, 18, after losing a job, and at retirement;
+  - in the Afterlife: on arriving in a Realm, when the Role or rank changes, and when the Rebirth Gate opens.
+- **The Afterlife** uses the same card, modal and milestone cards for its Realm Pursuits. Examples are waiting for review, serving, atoning, appealing, the Vọng Hương Đài, the Rebirth Gate, and the Pursuits of Heaven, Purgatory and the other Realms. The lacquer skin applies.
+- **Ledger:** every change is a line in the life record, as for Lives ("▸ Đổi hướng đi · Quyết định: …").

@@ -33,7 +33,7 @@ func TestWorkOutfitReplayProbe(t *testing.T) {
 			t.Fatal(err)
 		}
 		// Fingerprint of the golden replay (re-pinned by phase 9c for the Moment stream; re-pin after any intended simulation change):
-		const baseline = "4962be451ed2c7741c1f5416835651f8f795368d29722f9711a0505d022a6431"
+		const baseline = "2e8ee59f2779e6a3414d211e8a468a696d68680e61b9e17e8727515a76955704"
 		if got := fmt.Sprintf("%x", sha256.Sum256(normalized)); got != baseline {
 			t.Errorf("golden replay changed beyond content_version: got fingerprint %s, want %s", got, baseline)
 		}

@@ -253,6 +253,9 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 				e.Effects = []Effect{{Stat: content.StatHappiness, Delta: grief}}
 			}
 			out = append(out, e)
+			if inherited, ok := l.inheritFrom(*f); ok {
+				out = append(out, inherited)
+			}
 			continue
 		}
 		drift := l.rng.IntN(7) - 3 + (f.Attachment-50)/25

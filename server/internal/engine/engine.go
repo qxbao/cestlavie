@@ -170,6 +170,7 @@ type Life struct {
 	year            int
 	stats           Stats
 	money           Money
+	household       household
 	moneyOpening    float64
 	investment      investment
 	market          moneyMarket
@@ -276,7 +277,8 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		*l.stats.ptr(s) = c.Life.StartStats[s]
 	}
 	l.openMoneyYear()
-	l.changeMoney(l.market.wealthAtRank((float64(o.IncomeFifth) - 0.5) / fifths))
+	l.household.wealth = l.market.wealthAtRank((float64(o.IncomeFifth) - 0.5) / fifths)
+	l.syncWealth()
 	l.changeMoney(m.Money * l.market.medianIncome)
 	for _, s := range content.Skills {
 		l.skills[s] = c.Life.StartSkill
@@ -512,6 +514,9 @@ func (l *Life) stepYear() Year {
 		return y
 	}
 
+	if e, gifted := l.leaveHome(); gifted {
+		y.Entries = append(y.Entries, e)
+	}
 	l.accrueInterest()
 	y.Entries = append(y.Entries, l.advanceInvestments()...)
 	if e, short := l.settleBudget(); short {
@@ -600,7 +605,7 @@ func (l *Life) envAt(year int) content.Env {
 	wealth := l.stats.Wealth
 	if l.money.Year != year {
 		e = economyAt(l.terr, year, l.worldLine)
-		wealth = e.market().wealthRank(l.money.NetWorth)
+		wealth = l.wealthRankAt(e.market(), year-l.birthYear)
 	}
 	alive := make(map[string]int, len(content.Roles))
 	for _, r := range content.Roles {

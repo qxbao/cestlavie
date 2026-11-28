@@ -1,6 +1,7 @@
 package engine_test
 
 import (
+	"fmt"
 	"reflect"
 	"slices"
 	"strings"
@@ -27,8 +28,16 @@ func TestLifeInvestmentReplay(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// A child owns no money (ADR 0011): live to the age of leaving home, when the family's gift arrives.
+	var played played
+	played.live(t, life, 18)
+	if life.Status() == engine.Dead || life.Money().Savings <= 0 {
+		t.Fatalf("expected a Life with money of its own at 18, got %+v", life.Money())
+	}
+	year := life.Year() - 1
+	dated := func(rest string) string { return fmt.Sprintf("invest:%d:%s", year, rest) }
 	before := life.Money()
-	action := "invest:1984:asset:test_asset"
+	action := dated("asset:test_asset")
 	if _, err := life.Choose(action); err != nil {
 		t.Fatal(err)
 	}
@@ -37,8 +46,8 @@ func TestLifeInvestmentReplay(t *testing.T) {
 		t.Fatalf("buying an Asset should exchange savings for a holding: before %+v, after %+v, holdings %+v", before, life.Money(), after.Assets)
 	}
 	happiness := life.Stats().Happiness
-	log := []string{action}
-	for _, next := range []string{"invest:1984:business:test_business", "invest:1984:finance:loan", "invest:1984:spend:test_spend"} {
+	log := append(slices.Clone(played.log), action)
+	for _, next := range []string{dated("business:test_business"), dated("finance:loan"), dated("spend:test_spend")} {
 		if _, err := life.Choose(next); err != nil {
 			t.Fatalf("%s: %v", next, err)
 		}
@@ -51,7 +60,7 @@ func TestLifeInvestmentReplay(t *testing.T) {
 	if _, err := life.Choose(log[len(log)-1]); err == nil {
 		t.Fatal("the same spend should be unavailable a second time that year")
 	}
-	move := "invest:1984:spend:test_move"
+	move := dated("spend:test_move")
 	savings := life.Money().Savings
 	if _, err := life.Choose(move); err != nil {
 		t.Fatal(err)
@@ -71,10 +80,10 @@ func TestLifeInvestmentReplay(t *testing.T) {
 	if replay.Residence() != life.Residence() {
 		t.Fatal("the dated move did not replay the Residence")
 	}
-	wantHappiness := []int32{int32(happiness + 5)}
-	if !slices.Equal(life.LifeHappiness(), wantHappiness) || !slices.Equal(replay.LifeHappiness(), wantHappiness) {
-		t.Fatalf("the birth year's Happiness after spending must match live play and replay: want %v, got %v and %v",
-			wantHappiness, life.LifeHappiness(), replay.LifeHappiness())
+	lived := life.LifeHappiness()
+	if !slices.Equal(lived, replay.LifeHappiness()) || lived[len(lived)-1] != int32(happiness+5) {
+		t.Fatalf("the year's Happiness after spending must match live play and replay: want last %d, got %v and %v",
+			happiness+5, lived, replay.LifeHappiness())
 	}
 	soul, err := engine.ReplaySoul(c, seed, birth, log)
 	if err != nil {

@@ -25,6 +25,7 @@
     "heat_cooling",
     "deeds",
     "figures",
+    "household",
     "explain"
   ],
   "properties": {
@@ -89,6 +90,22 @@
           "minimum": -100,
           "maximum": 100
         }
+      }
+    },
+    "household": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["leave_age", "leave_home_gift", "inherit_share", "gift_text", "inherit_text"],
+      "description": "the family's money, kept apart from the Life's own until the Life leaves home (ADR 0011)",
+      "properties": {
+        "leave_age": { "type": "integer", "minimum": 14, "maximum": 25, "description": "age at which the Life leaves the household and receives the gift" },
+        "leave_home_gift": {
+          "type": "array", "minItems": 5, "maxItems": 5, "items": { "type": "number", "minimum": 0 },
+          "description": "gift on leaving home by income fifth (poorest first), in years of the Territory-year's median income"
+        },
+        "inherit_share": { "type": "number", "minimum": 0, "maximum": 1, "description": "share of the household's wealth shared out when a parent dies; the Life gets its part among the living siblings" },
+        "gift_text": { "type": "string", "minLength": 1 },
+        "inherit_text": { "type": "string", "minLength": 1, "description": "{name} is the parent" }
       }
     },
     "moments": {

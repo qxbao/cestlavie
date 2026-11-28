@@ -25,6 +25,11 @@ type Money struct {
 	CurrencyUnit     string  `json:"currency_unit"`
 	CurrencySymbol   string  `json:"currency_symbol"`
 	NominalFactor    float64 `json:"nominal_factor"`
+
+	// LivesWithParents: the Life has no money of its own yet, so its net worth is not shown and the household's
+	// is the family situation (ADR 0011). HouseholdNetWorth is the household's wealth while the Life is at home.
+	LivesWithParents  bool    `json:"lives_with_parents,omitempty"`
+	HouseholdNetWorth float64 `json:"household_net_worth,omitempty"`
 }
 
 // Budget estimates annual spending and the surplus or withdrawal in constant international dollars.
@@ -126,7 +131,7 @@ func (l *Life) openMoneyYear() {
 	l.money.Year = l.year
 	l.moneyOpening = l.money.NetWorth
 	l.setMoneyMarket(l.year)
-	l.money.HouseholdIncome = l.Age() < adultAge
+	l.money.HouseholdIncome = l.atHome()
 	l.money.IncomeRank = 50
 	if l.money.HouseholdIncome {
 		l.money.IncomeRank = birthIncomeRank(l.origin.IncomeFifth)
@@ -147,7 +152,7 @@ func (l *Life) setMoneyMarket(year int) {
 	y := l.terr.At(year)
 	l.economy = economyAt(l.terr, year, l.worldLine)
 	l.market = l.economy.market()
-	l.stats.Wealth = l.market.wealthRank(l.money.NetWorth)
+	l.syncWealth()
 	l.money.CurrencyID, l.money.CurrencyUnit, l.money.CurrencySymbol = y.Currency.ID, y.Currency.Unit, y.Currency.Symbol
 	l.money.NominalFactor = y.NominalIndex
 	if units := l.c.Life.NominalUnits2010[l.terr.ID]; units > 0 {
@@ -161,6 +166,13 @@ func (l *Life) updateIncomeRank() {
 }
 
 func (l *Life) changeMoney(amount float64) {
+	if amount < 0 && l.atHome() {
+		// A child cannot go into debt: what its own cash cannot cover falls on the household.
+		if over := -amount - max(0, l.money.Savings); over > 0 {
+			l.payFromHousehold(over)
+			amount += over
+		}
+	}
 	l.money.NetWorth += amount
 	// Spending beyond the cash on hand creates a payable. A payable joins the
 	// existing loan if there is one, or comes due next year without interest.
@@ -176,7 +188,7 @@ func (l *Life) changeMoney(amount float64) {
 	}
 	l.money.LastYearChange = l.money.NetWorth - l.moneyOpening
 	l.money.Savings = l.money.NetWorth + l.money.Debt - l.investment.value
-	l.stats.Wealth = l.market.wealthRank(l.money.NetWorth)
+	l.syncWealth()
 }
 
 func (l *Life) conversionEntry() (Entry, bool) {
@@ -254,16 +266,26 @@ func holdingQuote(holding content.CurrencyHoldingRate, oldNominal float64) Nomin
 
 func (l *Life) settleBudget() (entry Entry, short bool) {
 	income := l.money.YearlyIncome
-	payment := l.workOffDebt(max(0, income))
+	home, savings, payment := l.atHome(), l.money.Savings, 0.0
+	if home { // the household settles its own year; the child's money is left alone
+		savings = l.household.wealth
+	} else {
+		payment = l.workOffDebt(max(0, income))
+	}
 	floor := 0.55 * l.market.medianIncome
-	spend := max(0, min(income-payment+l.money.Savings, max(floor, 0.94*income)))
+	spend := max(0, min(income-payment+savings, max(floor, 0.94*income)))
 	// Food takes a larger share of smaller budgets. Split the remainder among other needs.
 	foodShare := min(0.75, max(0.12, 0.28*l.market.medianIncome/max(0, income)))
 	food := spend * foodShare
 	other := spend - food
 	l.money.Budget = Budget{Food: food, Housing: 0.45 * other, Transport: 0.15 * other,
 		Health: 0.15 * other, Other: 0.25 * other, Savings: income - spend - payment, DebtPayment: payment}
-	l.changeMoney(income - spend)
+	if home {
+		l.household.wealth = max(0, l.household.wealth+income-spend)
+		l.syncWealth()
+	} else {
+		l.changeMoney(income - spend)
+	}
 	l.money.BelowSubsistence = spend < floor
 	if !l.money.BelowSubsistence {
 		return Entry{}, false

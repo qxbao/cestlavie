@@ -100,6 +100,7 @@ type Life struct {
 	StartSkill       int                `yaml:"start_skill"`
 	NominalUnits2010 map[string]float64 `yaml:"nominal_units_2010"` // estimated local units per international dollar
 	Debt             *Debt              `yaml:"debt"`
+	Household        Household          `yaml:"household"`
 	// HeatCooling is how much Heat disappears every year.
 	HeatCooling int               `yaml:"heat_cooling"`
 	EventChance float64           `yaml:"event_chance"`
@@ -113,6 +114,15 @@ type Life struct {
 	// builds from data. Both are optional: without them a Life has neither.
 	Moments     *MomentConfig `yaml:"moments"`
 	SystemLines *SystemLines  `yaml:"system_lines"`
+}
+
+// Household configures the family's money, kept apart from the Life's own until it leaves home (ADR 0011).
+type Household struct {
+	LeaveAge      int       `yaml:"leave_age"`
+	LeaveHomeGift []float64 `yaml:"leave_home_gift"` // by income fifth, poorest first: years of the median income
+	InheritShare  float64   `yaml:"inherit_share"`   // of the household's wealth, shared out when a parent dies
+	GiftText      string    `yaml:"gift_text"`
+	InheritText   string    `yaml:"inherit_text"` // {name} is the parent
 }
 
 // FigureConfig drives the persistent roster of Figures.
@@ -573,6 +583,15 @@ func (b *Bundle) checkLife(add func(file string, err error)) {
 	}
 	if l.Debt != nil {
 		checkDebt(l.Debt, bad)
+	}
+	if h := l.Household; h.LeaveAge < 14 || h.LeaveAge > 25 || len(h.LeaveHomeGift) != 5 ||
+		h.InheritShare < 0 || h.InheritShare > 1 || h.GiftText == "" || !strings.Contains(h.InheritText, "{name}") {
+		bad("household: leave_age within [14,25], five leave_home_gift values, inherit_share within [0,1], gift_text and inherit_text with {name} are required")
+	}
+	for _, g := range l.Household.LeaveHomeGift {
+		if !(g >= 0 && g < 1000) {
+			bad("household: leave_home_gift values must be finite and >= 0")
+		}
 	}
 	f := l.Figures
 	if f.Max < 4 || f.Max > 40 {

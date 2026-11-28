@@ -51,14 +51,25 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
       <h2 className="panel-title mb-2 tone-money">{v.title}</h2>
       <ContextHint topic="money" />
       <dl className="grid grid-cols-2 gap-3 text-sm">
-        <Figure name={m.netWorth} amount={money.netWorth} unit={unit} />
-        <Figure name={money.householdIncome ? m.householdIncome : m.yearlyIncome} amount={money.yearlyIncome} unit={unit}>
+        {money.livesWithParents ? (
+          <div>
+            <dt className="text-[0.8125rem] text-fg-2">{m.netWorth}</dt>
+            <dd>
+              <span className="money-figure block"><span aria-hidden="true">—</span><span className="sr-only">{m.noOwnMoney}</span></span>
+              <small className="block text-xs text-fg-2">{m.livesWithParents}</small>
+            </dd>
+          </div>
+        ) : <Figure name={m.netWorth} amount={money.netWorth} unit={unit} />}
+        <Figure
+          name={money.livesWithParents ? m.householdGroup(Math.min(5, Math.max(1, Math.ceil(money.incomeRank / 20)))) : money.householdIncome ? m.householdIncome : m.yearlyIncome}
+          amount={money.yearlyIncome} unit={unit}
+        >
           {` · ${m.monthly(compactMoney((money.yearlyIncome?.nominal ?? 0) / 12, unit))}`}
         </Figure>
       </dl>
       <dl className="mt-3 space-y-2 text-sm">
         <div>
-          <dt className="text-[0.8125rem] text-fg-2">{m.rankLabel}</dt>
+          <dt className="text-[0.8125rem] text-fg-2">{money.householdIncome ? m.familyStanding : m.rankLabel}</dt>
           <dd className="font-display font-bold">{incomeRankWords(money.incomeRank)}</dd>
         </div>
         {change !== undefined && (

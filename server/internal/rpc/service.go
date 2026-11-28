@@ -868,6 +868,7 @@ func moneyPB(m engine.Money) *pb.Money {
 		NetWorth: amount(m.NetWorth), YearlyIncome: amount(m.YearlyIncome), IncomeRank: int32(m.IncomeRank),
 		LastYearChange: amount(m.LastYearChange), Savings: amount(m.Savings), Debt: amount(m.Debt),
 		HouseholdIncome: m.HouseholdIncome, BelowSubsistence: m.BelowSubsistence,
+		LivesWithParents: m.LivesWithParents, HouseholdNetWorth: amount(m.HouseholdNetWorth),
 		Budget: &pb.Budget{Food: amount(m.Budget.Food), Housing: amount(m.Budget.Housing),
 			Transport: amount(m.Budget.Transport), Health: amount(m.Budget.Health), Other: amount(m.Budget.Other),
 			Savings: amount(m.Budget.Savings), DebtPayment: amount(m.Budget.DebtPayment)},
