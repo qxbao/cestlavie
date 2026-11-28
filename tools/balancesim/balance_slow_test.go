@@ -142,15 +142,15 @@ func TestPursuitPacing(t *testing.T) {
 		if r.Started == 0 {
 			t.Fatal("no sampled Lives took the Pursuit")
 		}
-		if r.YearsPerCard < 2 || r.YearsPerCard > 3 {
-			t.Errorf("one decision card per %.3f years, want 2-3", r.YearsPerCard)
+		if r.YearsPerRandomCard < 2 || r.YearsPerRandomCard > 3 {
+			t.Errorf("one random decision card per %.3f years, want 2-3", r.YearsPerRandomCard)
 		}
 		if r.MedianLifeYears <= 0 || r.MedianDecisionCards <= 0 {
 			t.Fatalf("invalid median Life: %.1f years, %.1f cards", r.MedianLifeYears, r.MedianDecisionCards)
 		}
 		cardsAt70 := 70 * r.MedianDecisionCards / r.MedianLifeYears
 		minutes := estimatedPlayMinutes(70, cardsAt70)
-		t.Logf("%.3f years per decision card (%d entered), 70-year Life in %.2f min at 1x", r.YearsPerCard, r.Started, minutes)
+		t.Logf("%.3f years per random decision card (%d entered), 70-year Life in %.2f min at 1x", r.YearsPerRandomCard, r.Started, minutes)
 		if minutes < 15 || minutes > 22 {
 			t.Errorf("70-year Life at 1x takes %.2f min, want 15-22", minutes)
 		}
@@ -264,6 +264,23 @@ func TestAfterDeathDoesNotPunishDarkLives(t *testing.T) {
 	var sb strings.Builder
 	PrintAfterlife(&sb, r)
 	t.Log("\n" + sb.String())
+
+	// A Cosmology that random Souls rarely reach (Norse: only a Conversion to Ásatrú gets a Life there, about
+	// a dozen Souls in 20000) is measured on its own cohort of Souls born where the Conversion card exists,
+	// who always answer it with "join". The floor stays the same.
+	if s := r.Standings["norse"]; s == nil || s.DarkN < minRoleHolders || s.BrightN < minRoleHolders {
+		cohort, err := balance.AfterlifeSimulate(c, balance.AfterlifeConfig{
+			Souls: 8000, Seed: 3, Pursuits: Paths,
+			Cohort: balance.BirthCohort{Territory: "uk", From: 1900, To: 1960},
+			Dark:   []string{"gang", "corrupt", "con"}, Bright: []string{"civil", "trade", "military"},
+			Prefer: map[string]string{"conversion_asatru": "join"},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		r.Standings["norse"] = cohort.Standings["norse"]
+		t.Logf("norse: measured on a cohort of %d Souls born in the UK in 1900-1960 who join the Ásatrú Conversion", cohort.Souls)
+	}
 
 	hasParity := false
 	for _, cosmology := range []string{"underworld", "christianity", "islam", "norse"} {
