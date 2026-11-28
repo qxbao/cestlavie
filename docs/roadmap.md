@@ -84,6 +84,15 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   - Lineage is 0 at P90, because the simulator rarely marries.
   - The corrupt Wealth median is about 1.
   - Artist pacing is borderline at 2.01.
+- **Browser check 2026-11-29 (an India Life born 2006, auto mode at 16×)**
+  - These work: the stats explainer, Kỷ niệm (the star toggles, the count shows "Kỷ niệm 1/12", and the line leads the Chronicle), and the job-offer card.
+  - Name clashes: the player "Amit Sharma" has the same name as their father, and a sister "Pooja" has the same name as their mother. The name rule checks siblings and children only; extend it to parents and the player.
+  - The household caption still says "sống cùng cha mẹ" after the ledger line "Bạn ra ở riêng" at 18. The caption must follow the move-out.
+  - The scene description says "thành phố" while the Residence is rural India.
+  - A relative's death line gives no relation ("Amit Sharma qua đời.", "Pooja Sharma qua đời."). Say "Cha bạn, …".
+  - No remembrance (giỗ) line came after either parent's death in this Life. Check that the kin wave's remembrance Moment fires.
+  - Auto mode runs through the death screen, so "Nhìn lại" is never seen. It also picked "An trú", which ended the Soul after one Life. Auto mode should pause on the death screen and never pick an ending that closes the Soul.
+  - The ⋯ menu's "Bớt cảnh nặng" switch gets its hint text as its accessible name, because of `title`.
 - **Engine and data**
   - All new content is draft and needs the AI pass plus human review.
   - Saves strand when content changes (the Phase 10 policy is still open).
