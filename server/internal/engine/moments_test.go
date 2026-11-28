@@ -53,3 +53,53 @@ func TestLedgerSecondStream(t *testing.T) {
 		t.Fatalf("a Life of %d years drew no Moment from %d cards", deathAge, len(c.Moments))
 	}
 }
+
+// A Soul's Afterlife gets its own passive lines every year: Afterlife Moments and system lines (the
+// design asks for 2-4 lines a year; the floor here is deliberately low, the measure is tools/balancesim -ledger).
+func TestAfterlifeLedgerLines(t *testing.T) {
+	c, err := content.Load(os.DirFS("../../../content"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for seed := uint64(1); seed <= 30; seed++ {
+		s, err := engine.StartSoul(c, seed, engine.Birth{Year: 1960, Territory: "uk"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		years, lines := 0, 0
+		for guard := 0; guard < 2000 && years < 30; guard++ {
+			if st := s.Stage(); st != engine.StageLife && st != engine.StageJudgment && st != engine.StageAfterlife {
+				break
+			}
+			if d := s.Pending(); d != nil {
+				if _, err := s.Choose(d.Choices[0].ID); err != nil {
+					t.Fatal(err)
+				}
+				continue
+			}
+			inAfterlife := s.Stage() == engine.StageAfterlife
+			ys := s.Advance()
+			for _, y := range ys {
+				if !inAfterlife {
+					continue
+				}
+				years++
+				for _, e := range y.Entries {
+					if e.Kind == engine.KindMoment || e.Kind == engine.KindSystem {
+						lines++
+					}
+				}
+			}
+			if len(ys) == 0 {
+				break
+			}
+		}
+		if years >= 20 {
+			if lines*2 < years {
+				t.Fatalf("seed %d: %d Afterlife years gave %d moment and system lines, want at least one every two years", seed, years, lines)
+			}
+			return
+		}
+	}
+	t.Fatal("no sample Soul lived an Afterlife of 20 years")
+}

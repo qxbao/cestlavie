@@ -1,0 +1,42 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "moments/afterlife_*.yml",
+  "description": "Afterlife Moments: small passive lines of a Realm year with no choice (GLOSSARY Moment). The engine draws them on the Moments stream during the Afterlife, like Life Moments during a Life.",
+  "type": "array",
+  "items": { "$ref": "#/definitions/moment" },
+  "definitions": {
+    "moment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "status", "text", "realms"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^am_[a-z0-9_]+$" },
+        "status": { "enum": ["draft", "checked", "reviewed"] },
+        "text": { "type": "string", "minLength": 8, "description": "One or two short Vietnamese sentences, second person (bạn), about the Realm year just spent." },
+        "realms": {
+          "type": "array", "minItems": 1,
+          "items": { "type": "string", "pattern": "^[a-z0-9_]+\\*?$" },
+          "description": "Realm ids where it can happen; a trailing * matches a prefix (hell_* = the 18 hells, circle_* = the nine circles)"
+        },
+        "years": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": { "type": "integer", "minimum": 1, "maximum": 1000 },
+          "description": "[min, max] year in the Afterlife (Realm year), both included; default any"
+        },
+        "when": { "type": "string", "description": "expr over the Afterlife env (realm, soul[stat], role, rank, faith, kalpa…)" },
+        "weight": { "type": "number", "exclusiveMinimum": 0, "default": 1 },
+        "once": { "type": "boolean", "default": true },
+        "cooldown": { "type": "integer", "minimum": 1, "maximum": 50, "description": "with once: false, the years before the same Moment can come again" },
+        "effects": {
+          "type": "object",
+          "description": "small nudges to the Realm's own stats (ids from content/afterlife/cosmologies*.yml), each within ±3",
+          "propertyNames": { "pattern": "^[a-z_]+$" },
+          "additionalProperties": { "type": "integer", "minimum": -3, "maximum": 3 }
+        },
+        "tone": { "enum": ["good", "hard", "plain"], "default": "plain" },
+        "sensitive": { "type": "boolean" },
+        "scene": { "type": "array", "items": { "type": "string", "pattern": "^[a-z_]+$" } }
+      }
+    }
+  }
+}

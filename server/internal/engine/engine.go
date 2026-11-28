@@ -187,6 +187,7 @@ type Life struct {
 	yearsSeen       int
 	status          Status
 	used            map[string]bool
+	momentLast      map[string]int // the Life year each Moment was last drawn (see moments.go)
 	queue           []string
 	pending         *content.Event
 	started         bool                // whether the birth year (age 0) has been emitted

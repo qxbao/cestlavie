@@ -17,6 +17,9 @@ import (
 
 // cycleSouls is how many Souls are played for the Cycle & Souls rates.
 const cycleSouls = 1500
+
+// ledgerSouls is how many random Souls are played for the ledger density line.
+const ledgerSouls = 300
 const defaultVarietySize = 20
 
 // The World Line report draws futureWorldLines World Lines and plays futureSouls Souls (at most futureMaxLives Lives each) towards the End.
@@ -63,6 +66,7 @@ func main() {
 	variety := flag.Bool("variety", true, "also print the variety measure per bucket (skip with -variety=false)")
 	varietyOnly := flag.Bool("variety-only", false, "report only card overlap and brief-card sightings per bucket")
 	varietySize := flag.Int("variety-size", defaultVarietySize, "Number of births per Territory and period in the variety report")
+	ledger := flag.Int("ledger", 0, "print only the ledger density report over this many random Souls")
 	future := flag.Bool("future", false, "print only the World Line report: scenario draw rates and Souls reaching the End")
 	flag.Parse()
 	dir := "../content"
@@ -85,6 +89,10 @@ func main() {
 			os.Exit(1)
 		}
 		PrintFuture(os.Stdout, b, fr)
+		return
+	}
+	if *ledger > 0 {
+		printLedger(b, *ledger, *seed)
 		return
 	}
 	if *afterlife > 0 {
@@ -139,6 +147,9 @@ func main() {
 			os.Exit(1)
 		}
 		PrintFuture(os.Stdout, b, fr)
+	}
+	if *only == "" {
+		printLedger(b, ledgerSouls, *seed)
 	}
 	if *variety && *only == "" {
 		runVariety(b, *varietySize, *seed)
@@ -262,4 +273,48 @@ func PrintFuture(w io.Writer, b *content.Bundle, r balance.FutureReport) {
 func printAnomalyRate(w io.Writer, stage string, r balance.AnomalyRate) {
 	fmt.Fprintf(w, "  %s: %.3f Anomalies per %s (%d encounters, %d of %d with at least one)\n",
 		stage, r.PerStage(), stage, r.Encounters, r.WithAnomaly, r.Stages)
+}
+
+func printLedger(b *content.Bundle, souls int, seed uint64) {
+	lr, err := balance.LedgerSimulate(b, souls, seed)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	PrintLedger(os.Stdout, lr)
+}
+
+// PrintLedger writes the ledger density: lines per year of a Life and of the first Afterlife years, by stream
+// (target of the Moments stream: at least 3 lines per Life year).
+func PrintLedger(w io.Writer, r balance.LedgerReport) {
+	fmt.Fprintf(w, "== ledger (%d random Souls): lines per year\n", r.Souls)
+	fmt.Fprintf(w, "Life:      %.2f lines/year over %d years (target >= 3)\n", r.LifePerYear(), r.LifeYears)
+	for _, k := range sortedKeys(r.LifeByKind) {
+		fmt.Fprintf(w, "  %-8s %.2f/year\n", kindName(k), float64(r.LifeByKind[k])/float64(max(1, r.LifeYears)))
+	}
+	fmt.Fprint(w, "  by decade of age:")
+	for d, n := range r.DecadeYears {
+		if n >= 50 {
+			fmt.Fprintf(w, " %d0s %.1f", d, float64(r.DecadeLines[d])/float64(n))
+		}
+	}
+	fmt.Fprintln(w)
+	fmt.Fprintf(w, "Afterlife: %.2f lines/year over %d years\n", r.AfterPerYear(), r.AfterYears)
+	fmt.Fprint(w, "  Moments per year by Realm (years >= 100):")
+	for _, k := range sortedKeys(r.RealmYears) {
+		if n := r.RealmYears[k]; n >= 100 {
+			fmt.Fprintf(w, " %s %.1f", k, float64(r.RealmMoments[k])/float64(n))
+		}
+	}
+	fmt.Fprintln(w)
+	for _, k := range sortedKeys(r.AfterByKind) {
+		fmt.Fprintf(w, "  %-8s %.2f/year\n", kindName(k), float64(r.AfterByKind[k])/float64(max(1, r.AfterYears)))
+	}
+}
+
+func kindName(k string) string {
+	if k == "" {
+		return "card"
+	}
+	return k
 }

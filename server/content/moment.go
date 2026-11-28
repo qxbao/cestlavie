@@ -27,6 +27,8 @@ const (
 	MomentStatLimit   = 3   // largest stat nudge of a Moment
 	MomentMoneyLimit  = 0.1 // largest Money nudge, in years of median income
 	maxMomentsPerYear = 6
+	// MaxMomentCooldown is the longest cooldown of a repeatable Moment, in years.
+	MaxMomentCooldown = 50
 )
 
 // MomentEffects are the tiny nudges of a Moment (schema moments.schema.json).
@@ -63,8 +65,9 @@ type Moment struct {
 	Text     string        `yaml:"text"`
 	Ages     []int         `yaml:"ages"` // [min, max], both included
 	When     string        `yaml:"when"`
-	Weight   float64       `yaml:"weight"` // default 1
-	Once     *bool         `yaml:"once"`   // default true
+	Weight   float64       `yaml:"weight"`   // default 1
+	Once     *bool         `yaml:"once"`     // default true
+	Cooldown int           `yaml:"cooldown"` // with once: false, years before the same Moment can come again (0 = none)
 	Effects  MomentEffects `yaml:"effects"`
 	Tone     string        `yaml:"tone"` // default plain
 
@@ -74,6 +77,15 @@ type Moment struct {
 
 // Single reports whether the Moment is drawn at most once per Life.
 func (m *Moment) Single() bool { return m.Once == nil || *m.Once }
+
+// Ready reports whether a Moment last drawn in year `last` (0 = never) may be drawn in `year`: a single
+// Moment never comes back, a repeatable one waits out its Cooldown.
+func (m *Moment) Ready(last, year int) bool {
+	if last == 0 {
+		return true
+	}
+	return !m.Single() && year-last >= m.Cooldown
+}
 
 // InBucket is Event.InBucket for a Moment: a Moment with a brief is drawn only in that Territory and period.
 func (m *Moment) InBucket(territory string, year int) bool {
@@ -107,6 +119,40 @@ type MomentConfig struct {
 type SystemLines struct {
 	Cohort CohortLine `yaml:"cohort"`
 	Stats  []StatLine `yaml:"stats"`
+	// Occupation is the milestone of years held in the current Occupation; Figures are the age milestones of
+	// the people around the Life; Money are the first-savings, debt-cleared and net-worth milestones.
+	Occupation OccupationLine `yaml:"occupation"`
+	Figures    []FigureLine   `yaml:"figures"`
+	Money      MoneyLines     `yaml:"money"`
+}
+
+// OccupationLine is shown when the Life has held its Occupation for one of Years years.
+// {job} and {years} are replaced.
+type OccupationLine struct {
+	Years []int  `yaml:"years"`
+	Text  string `yaml:"text"`
+}
+
+// FigureLine is shown in the year a living Figure of one of Roles reaches one of Ages. {name} and {age} are replaced.
+type FigureLine struct {
+	Roles []string `yaml:"roles"`
+	Ages  []int    `yaml:"ages"`
+	Text  string   `yaml:"text"`
+}
+
+// MoneyLines are the money milestones, each shown once (the debt one every time a debt is cleared).
+// From is the earliest age; NetWorth.Years are multiples of the Territory-year's median income and {n} is replaced.
+type MoneyLines struct {
+	FromAge      int          `yaml:"from_age"`
+	FirstSavings string       `yaml:"first_savings"`
+	DebtCleared  string       `yaml:"debt_cleared"`
+	NetWorth     NetWorthLine `yaml:"net_worth"`
+}
+
+// NetWorthLine is shown once for each multiple of the median yearly income the Life's net worth first reaches.
+type NetWorthLine struct {
+	Years []int  `yaml:"years"`
+	Text  string `yaml:"text"`
 }
 
 // CohortLine is the birth-cohort survival milestone. {territory} and {pct} are replaced.
@@ -135,7 +181,7 @@ type StatLine struct {
 func (b *Bundle) loadMoments(files map[string][]byte, add func(file string, err error)) {
 	var names []string
 	for name := range files {
-		if strings.HasPrefix(name, "moments/") {
+		if strings.HasPrefix(name, "moments/") && !strings.HasPrefix(name, afterlifeMomentFiles) {
 			names = append(names, name)
 		}
 	}
@@ -195,6 +241,9 @@ func (b *Bundle) checkMoment(m *Moment) []error {
 	}
 	if strings.Contains(m.ID, ":") {
 		bad("id must not contain ':'")
+	}
+	if m.Cooldown < 0 || m.Cooldown > MaxMomentCooldown {
+		bad("cooldown %d is outside 1–%d", m.Cooldown, MaxMomentCooldown)
 	}
 	for _, s := range MomentStats {
 		if d := m.Effects.Stat(s); d < -MomentStatLimit || d > MomentStatLimit {
@@ -264,6 +313,37 @@ func (b *Bundle) checkMomentConfig(add func(file string, err error)) {
 			bad("system_lines.stats[%s] needs ages and a {value} placeholder", st.ID)
 		}
 		ageSets = append(ageSets, st.Ages)
+	}
+	if o := s.Occupation; o.Text != "" || len(o.Years) > 0 {
+		if !strings.Contains(o.Text, "{years}") || len(o.Years) == 0 {
+			bad("system_lines.occupation needs years and a {years} placeholder")
+		}
+		for _, y := range o.Years {
+			if y < 1 || y > MaxAge {
+				bad("system_lines.occupation: %d years is outside [1,%d]", y, MaxAge)
+			}
+		}
+	}
+	for i, f := range s.Figures {
+		if len(f.Roles) == 0 || len(f.Ages) == 0 || !strings.Contains(f.Text, "{name}") {
+			bad("system_lines.figures[%d] needs roles, ages and a {name} placeholder", i)
+		}
+		for _, r := range f.Roles {
+			if !slices.Contains([]string{RoleMother, RoleFather, RoleSibling, RoleSpouse, RoleChild, RoleFriend, RoleEnemy, RoleAccomplice, RolePatron}, r) {
+				bad("system_lines.figures[%d]: unknown role %q", i, r)
+			}
+		}
+		ageSets = append(ageSets, f.Ages)
+	}
+	if m := s.Money; m.FirstSavings != "" || m.DebtCleared != "" || m.NetWorth.Text != "" {
+		if m.FromAge < 0 || m.FromAge >= MaxAge || (m.NetWorth.Text != "" && (len(m.NetWorth.Years) == 0 || !strings.Contains(m.NetWorth.Text, "{n}"))) {
+			bad("system_lines.money needs a from_age within [0,%d) and net_worth years with a {n} placeholder", MaxAge)
+		}
+		for _, n := range m.NetWorth.Years {
+			if n < 1 {
+				bad("system_lines.money.net_worth: %d must be >= 1", n)
+			}
+		}
 	}
 	for _, ages := range ageSets {
 		for _, a := range ages {

@@ -29,6 +29,7 @@ type lineage struct {
 	faith, standing string
 	said            struct{ gone, starving bool }
 	dirty           bool
+	news            []lineageNews // what happened in the year just stepped (told by the ledger)
 }
 
 // newLineage takes the descendants and enemies that were alive when the Life ended.
@@ -59,6 +60,7 @@ func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 	m := &ty.Mortality
 	market := economyAt(terr, year, ly.worldLine).market()
 	n := len(ly.members) // children born this year do not age in it
+	ly.news = ly.news[:0]
 	for i := range n {
 		f := &ly.members[i]
 		if !f.Alive {
@@ -80,6 +82,7 @@ func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 		}
 		if ly.rng.Float64() < min(q, 1) {
 			f.Alive, ly.dirty = false, true
+			ly.news = append(ly.news, lineageNews{kind: "died", name: f.Name, blessing: f.Blessing})
 			if ly.children[f.ID] > 0 && (f.Money > 0 || len(f.InheritedBusinesses) > 0) {
 				ly.transferEstate(f, market)
 			}
@@ -98,6 +101,7 @@ func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 				}
 			}
 			ly.married[f.ID], ly.dirty, married = father, true, true
+			ly.news = append(ly.news, lineageNews{kind: "married", name: f.Name})
 		}
 		if married && f.Age >= r.ChildAge[0] && f.Age <= r.ChildAge[1] && ly.children[f.ID] < r.MaxChildren &&
 			len(ly.members) < r.MaxMembers && ly.rng.Float64() < min(1, r.ChildChance*(1+0.25*float64(f.Blessing))) {
@@ -114,6 +118,7 @@ func (ly *lineage) step(c *content.Bundle, terr *content.Territory, year int) {
 				lineageParent: f.ID,
 			})
 			ly.dirty = true
+			ly.news = append(ly.news, lineageNews{kind: "born", name: name.Display})
 		}
 	}
 }
@@ -286,7 +291,7 @@ func (a *Afterlife) lineageYear(income *AfterlifeIncome) []Entry {
 	if a.ly.dirty {
 		a.livingDirty, a.ly.dirty = true, false
 	}
-	var out []Entry
+	out := a.livingLines(gain)
 	if !remembered && !a.ly.said.gone {
 		a.ly.said.gone = true
 		text := cfg.Extinct

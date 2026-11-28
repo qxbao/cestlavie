@@ -5,6 +5,7 @@ import (
 	"math"
 	"slices"
 	"strings"
+	"unicode"
 
 	"cestlavie/server/content"
 )
@@ -21,7 +22,8 @@ const (
 const momentStream = 0x5e6c1b3f9a47d2c5
 
 // drawMoments draws the year's Moments: how many comes from content/life.yml (moments.per_year), then that many
-// distinct eligible cards by weight, each applied as a tiny nudge.
+// distinct eligible cards by weight, each applied as a tiny nudge. A single Moment never comes back; a repeatable
+// one (once: false) waits out its cooldown. When fewer cards are eligible than drawn, the year gets fewer.
 func (l *Life) drawMoments(age int) []Entry {
 	cfg := l.c.Life.Moments
 	if cfg == nil || len(l.c.Moments) == 0 {
@@ -46,7 +48,7 @@ func (l *Life) drawMoments(age int) []Entry {
 	env := l.env()
 	var cands []*content.Moment
 	for _, m := range l.c.Moments {
-		if (m.Single() && l.used[momentKey(m.ID)]) || !m.InAges(age) || !m.InBucket(l.terr.ID, l.year) {
+		if !m.Ready(l.momentLast[m.ID], l.year) || !m.InAges(age) || !m.InBucket(l.terr.ID, l.year) {
 			continue
 		}
 		if ok, err := m.Eligible(env); err != nil || !ok {
@@ -70,13 +72,14 @@ func (l *Life) drawMoments(age int) []Entry {
 		}
 		m := cands[pick]
 		cands = append(cands[:pick:pick], cands[pick+1:]...)
-		l.used[momentKey(m.ID)] = true
+		if l.momentLast == nil {
+			l.momentLast = map[string]int{}
+		}
+		l.momentLast[m.ID] = l.year
 		out = append(out, l.applyMoment(m))
 	}
 	return out
 }
-
-func momentKey(id string) string { return "moment:" + id }
 
 func (l *Life) applyMoment(m *content.Moment) Entry {
 	e := Entry{EventID: m.ID, Text: m.Text, Kind: KindMoment, Tone: m.Tone}
@@ -128,6 +131,90 @@ func (l *Life) systemLines(age int) []Entry {
 		}
 		text := strings.NewReplacer("{territory}", l.terr.NameAt(l.year), "{year}", fmt.Sprint(l.year), "{value}", value).Replace(s.Text)
 		out = append(out, Entry{EventID: "stat_" + s.ID, Text: text, Kind: KindSystem, Tone: content.TonePlain, Source: source})
+	}
+	out = append(out, l.occupationLine(cfg)...)
+	out = append(out, l.figureLines(cfg)...)
+	return append(out, l.moneyLines(cfg, age)...)
+}
+
+// lowerFirst lowers the first letter of a name used inside a sentence.
+func lowerFirst(s string) string {
+	r := []rune(s)
+	if len(r) > 0 {
+		r[0] = unicode.ToLower(r[0])
+	}
+	return string(r)
+}
+
+// occupationLine marks the years held in the current Occupation ({job}, {rank} and {years}).
+func (l *Life) occupationLine(cfg *content.SystemLines) []Entry {
+	job := l.work.job
+	if job == nil || l.work.retired || cfg.Occupation.Text == "" {
+		return nil
+	}
+	years := l.year - l.work.hired + 1
+	if !slices.Contains(cfg.Occupation.Years, years) {
+		return nil
+	}
+	text := strings.NewReplacer("{job}", lowerFirst(job.Name), "{rank}", lowerFirst(job.Ranks[l.work.rank].Name),
+		"{years}", fmt.Sprint(years)).Replace(cfg.Occupation.Text)
+	return []Entry{{EventID: "occupation_years", Text: text, Kind: KindSystem, Tone: content.TonePlain}}
+}
+
+// figureLines marks the ages the people around the Life reach ({name} and {age}); the roster ages them
+// before the year's lines are built.
+func (l *Life) figureLines(cfg *content.SystemLines) []Entry {
+	var out []Entry
+	for _, f := range l.figures {
+		if !f.Alive {
+			continue
+		}
+		for _, line := range cfg.Figures {
+			if slices.Contains(line.Roles, f.Role) && slices.Contains(line.Ages, f.Age) {
+				text := strings.NewReplacer("{name}", f.Name, "{age}", fmt.Sprint(f.Age)).Replace(line.Text)
+				out = append(out, Entry{EventID: "figure_age", Text: text, Kind: KindSystem, Tone: content.TonePlain})
+			}
+		}
+	}
+	return out
+}
+
+// moneyLines marks the first savings, a cleared debt and the multiples of the median yearly income the net worth
+// reaches. Each is shown once (the debt one at every clearing); the flags live in the Life's used set.
+func (l *Life) moneyLines(cfg *content.SystemLines, age int) []Entry {
+	m := cfg.Money
+	if age < m.FromAge {
+		return nil
+	}
+	var out []Entry
+	line := func(id, text string, tone string) {
+		out = append(out, Entry{EventID: id, Text: text, Kind: KindSystem, Tone: tone})
+	}
+	if m.DebtCleared != "" {
+		switch inDebt := l.used["ms:in_debt"]; {
+		case l.money.Debt > 0 && !inDebt:
+			l.used["ms:in_debt"] = true
+		case l.money.Debt == 0 && inDebt:
+			delete(l.used, "ms:in_debt")
+			line("money_debt_cleared", m.DebtCleared, content.ToneGood)
+		}
+	}
+	if m.FirstSavings != "" && l.money.Savings > 0 && !l.used["ms:first_savings"] {
+		l.used["ms:first_savings"] = true
+		line("money_first_savings", m.FirstSavings, content.ToneGood)
+	}
+	if m.NetWorth.Text != "" && l.market.medianIncome > 0 {
+		reached := 0
+		for _, n := range m.NetWorth.Years { // the highest multiple newly reached is the one told
+			key := "ms:net_worth:" + fmt.Sprint(n)
+			if l.money.NetWorth >= float64(n)*l.market.medianIncome && !l.used[key] {
+				l.used[key] = true
+				reached = max(reached, n)
+			}
+		}
+		if reached > 0 {
+			line("money_net_worth", strings.ReplaceAll(m.NetWorth.Text, "{n}", fmt.Sprint(reached)), content.ToneGood)
+		}
 	}
 	return out
 }

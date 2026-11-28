@@ -21,6 +21,7 @@
         "when": { "type": "string", "description": "expr over the Life env (same names as events: age, year, sex, territory, standing, faith, occupation, alive, skills, health…)" },
         "weight": { "type": "number", "exclusiveMinimum": 0, "default": 1 },
         "once": { "type": "boolean", "default": true, "description": "drawn at most once per Life (default true)" },
+        "cooldown": { "type": "integer", "minimum": 1, "maximum": 50, "description": "with once: false, the years before the same Moment can come again" },
         "brief": { "type": "string", "pattern": "^[a-z_]+/[0-9]{4}-[0-9]{4}$", "description": "fact brief <territory>/<period>: drawn only in that Territory of Residence and period" },
         "effects": {
           "type": "object",

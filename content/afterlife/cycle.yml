@@ -48,6 +48,24 @@ cycle:
       cost_text: Cái giá là gánh nặng kỳ vọng của người thân đè lên vai từ tấm bé.
       years: [1850, 2075]
       start: { relations: 6, happiness: -3 }
+  # The Afterlife ledger (phase 9c): passive lines of every Realm year, as in a Life. per_year weighs drawing 0, 1, 2, 3
+  # Afterlife Moments (content/moments/afterlife_*.yml); the rest are system lines the engine builds from data it holds.
+  ledger:
+    per_year: [0, 0.1, 0.35, 0.55]
+    # A single Moment may come again this many Afterlife years after it was drawn, so a long stay does not run dry.
+    recycle_after: 15
+    # Chance that a drawn Moment's Realm-stat nudges apply (its line is shown either way): keeps the net nudge small,
+    # so the Afterlife keeps its length (the pacing goal bounds the Afterlife/Life decision-card ratio).
+    effect_chance: 0.25
+    offering: "Năm nay con cháu dâng hương, Phụng tự của bạn tăng thêm {n}."
+    born: "Tin từ dương gian: {name} vừa chào đời trong dòng dõi của bạn."
+    married: "Tin từ dương gian: {name} lập gia đình."
+    died: "Tin từ dương gian: {name} đã qua đời."
+    blessed_died: "Tin từ dương gian: {name}, người bạn từng phù hộ, đã qua đời."
+    haunted_died: "Tin từ dương gian: {name}, người bạn từng quở phạt, đã qua đời."
+    realm_years:
+      years: [5, 10, 25, 50, 100, 200, 500]
+      text: "Bạn đã ở {noi} được {years} năm."
   familiar:
     chance: 0.35
     age: [8, 60]

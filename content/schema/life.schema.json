@@ -125,6 +125,39 @@
               "text": { "type": "string", "description": "{territory}, {year} and {value} are replaced" }
             }
           }
+        },
+        "occupation": {
+          "type": "object", "additionalProperties": false, "required": ["years", "text"],
+          "properties": {
+            "years": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 120 }, "description": "years held in the current Occupation" },
+            "text": { "type": "string", "description": "{job}, {rank} and {years} are replaced" }
+          }
+        },
+        "figures": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["roles", "ages", "text"],
+            "properties": {
+              "roles": { "type": "array", "items": { "enum": ["mother", "father", "sibling", "spouse", "child", "friend", "enemy", "accomplice", "patron"] } },
+              "ages": { "type": "array", "items": { "type": "integer", "minimum": 1, "maximum": 119 } },
+              "text": { "type": "string", "description": "{name} and {age} are replaced" }
+            }
+          }
+        },
+        "money": {
+          "type": "object", "additionalProperties": false,
+          "properties": {
+            "from_age": { "type": "integer", "minimum": 0, "maximum": 119 },
+            "first_savings": { "type": "string" },
+            "debt_cleared": { "type": "string" },
+            "net_worth": {
+              "type": "object", "additionalProperties": false, "required": ["years", "text"],
+              "properties": {
+                "years": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "description": "multiples of the Territory-year's median yearly income" },
+                "text": { "type": "string", "description": "{n} is replaced" }
+              }
+            }
+          }
         }
       }
     },

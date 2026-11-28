@@ -28,7 +28,7 @@ const Unbucketed = "unbucketed"
 // Card is one reviewable content item.
 type Card struct {
 	Key       string `json:"key"`  // event id, or "<role>/<quest>/<step>" / "<role>/<crossing>"
-	Kind      string `json:"kind"` // event | moment | step | crossing | history_note
+	Kind      string `json:"kind"` // event | moment | afterlife_moment | step | crossing | history_note
 	File      string `json:"file"` // slash path relative to the content directory
 	Title     string `json:"title"`
 	Status    string `json:"status"`
@@ -149,6 +149,9 @@ func collect(n *yaml.Node, ids []string, section, file string, out *[]Card) {
 }
 
 func kindOf(section, file string) string {
+	if strings.HasPrefix(file, "moments/afterlife_") {
+		return "afterlife_moment"
+	}
 	if strings.HasPrefix(file, "moments/") {
 		return "moment"
 	}

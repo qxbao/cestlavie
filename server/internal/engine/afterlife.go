@@ -58,6 +58,10 @@ type Afterlife struct {
 	starving    bool
 	familiar    int      // the player's other Souls, as recorded input (Anomalies read it)
 	visited     []string // the Realms the Soul has been in, in order
+
+	// The ledger (see afterlife_ledger.go): the Afterlife year the Soul entered its Realm, and the year each Moment was last drawn.
+	realmSince int
+	momentLast map[string]int
 }
 
 func startAfterlife(c *content.Bundle, seed uint64, realmID string, memory int, in afterIn) *Afterlife {
@@ -263,6 +267,7 @@ func (a *Afterlife) closeGate() {
 func (a *Afterlife) enter(realmID string) {
 	a.realm = a.c.Afterlife.Realm(realmID)
 	a.visited = append(a.visited, realmID)
+	a.realmSince = a.year - 1 // the year of arrival is the first in the Realm
 	a.main, a.second = a.realm.DefaultPursuit().ID, ""
 	a.syncDepth()
 }
@@ -360,6 +365,7 @@ func (a *Afterlife) stepYear() Year {
 		y.Open = a.openPursuits()
 		return a.secondDeath(y)
 	}
+	y.Entries = append(y.Entries, a.ledgerLines()...)
 	if overthrow := a.climb(&y); overthrow {
 		a.seal(&y)
 		return y

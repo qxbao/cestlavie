@@ -42,6 +42,8 @@ func loadSandbox(t *testing.T) *content.Bundle {
 	// The Life events that only the shipped Cosmologies need (the christening that Limbo reads, the Conversion
 	// into the Norse Faith) would shift the seeded Lives of these scenarios, so they stay out of the sandbox too.
 	shipped, _ := filepath.Glob(filepath.Join(dir, "events", "afterlife_*.yml"))
+	moments, _ := filepath.Glob(filepath.Join(dir, "moments", "afterlife_*.yml")) // Afterlife Moments name the shipped Realms
+	shipped = append(shipped, moments...)
 	shipped = append(shipped, filepath.Join(dir, "events", "christian_rites.yml"), filepath.Join(dir, "events", "faith_norse.yml"))
 	for _, p := range shipped {
 		if err := os.Remove(p); err != nil {

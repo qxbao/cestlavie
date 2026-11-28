@@ -245,27 +245,29 @@ func (e *Event) Eligible(env Env) (bool, error) {
 
 // Bundle is all content, loaded and validated.
 type Bundle struct {
-	Version       string // content hash, stored with the Life so it can be reproduced
-	Life          Life
-	World         *World
-	Afterlife     *Afterlife
-	Scene         *SceneVocab // the scene vocabulary and what scenes are inferred from
-	Pursuits      []*Pursuit  // in file order; exactly one is the default
-	Events        []*Event    // ordered by id so results are deterministic
-	Moments       []*Moment   // ordered by id (content/moments/*.yml)
-	Scenarios     []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
-	byID          map[string]*Event
-	briefs        map[string]*Brief
-	notePeriods   map[string][]notePeriod
-	names         map[string]*nameBook
-	Occupations   []*Occupation
-	Investment    Investment
-	Retirement    []RetirementRule
-	occupations   map[string]*Occupation
-	Credentials   []*Credential
-	Focuses       []*Focus       // age-banded Focus sets (focuses.yml)
-	FocusStatuses []*FocusStatus // context lines of a Life without an Occupation
-	credentials   map[string]*Credential
+	Version   string // content hash, stored with the Life so it can be reproduced
+	Life      Life
+	World     *World
+	Afterlife *Afterlife
+	Scene     *SceneVocab // the scene vocabulary and what scenes are inferred from
+	Pursuits  []*Pursuit  // in file order; exactly one is the default
+	Events    []*Event    // ordered by id so results are deterministic
+	Moments   []*Moment   // ordered by id (content/moments/*.yml)
+	// AfterlifeMoments are the passive lines of a Realm year, ordered by id (content/moments/afterlife_*.yml).
+	AfterlifeMoments []*AfterlifeMoment
+	Scenarios        []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
+	byID             map[string]*Event
+	briefs           map[string]*Brief
+	notePeriods      map[string][]notePeriod
+	names            map[string]*nameBook
+	Occupations      []*Occupation
+	Investment       Investment
+	Retirement       []RetirementRule
+	occupations      map[string]*Occupation
+	Credentials      []*Credential
+	Focuses          []*Focus       // age-banded Focus sets (focuses.yml)
+	FocusStatuses    []*FocusStatus // context lines of a Life without an Occupation
+	credentials      map[string]*Credential
 }
 
 // Event looks an event up by id.
@@ -368,6 +370,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 		}
 	}
 	b.loadMoments(files, add)
+	b.loadAfterlifeMoments(files, add)
 	b.checkMomentConfig(add)
 	b.linkRankCards(func(err error) { add("occupations.yml", err) })
 	if b.Life.Debt != nil {

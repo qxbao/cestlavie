@@ -117,9 +117,11 @@ explain:
   sep: "; "
   luck: Phần lớn do vận may.
 # Moment stream (phase 9c): the weights of drawing 0, 1, 2, 3 Moment cards (content/moments/) in a year.
-# With the decision cards, the engine's other lines and the system lines below this gives about 2 or more ledger lines a year.
+# With the decision cards, the engine's other lines and the system lines below this aims at 3 or more ledger lines a
+# year (tools/balancesim prints the measure). A repeatable card (once: false, cooldown: N) comes back after N years, so
+# the supply does not run dry late in life; when no card is eligible the year simply gets fewer.
 moments:
-  per_year: [0.05, 0.25, 0.4, 0.3]
+  per_year: [0.02, 0.08, 0.2, 0.3, 0.25, 0.15]
 # Lines the engine builds from data it holds. {territory}, {pct}, {year} and {value} are replaced.
 system_lines:
   # Survival of the birth cohort, from the same mortality model that decides the Life's own death.
@@ -131,3 +133,22 @@ system_lines:
     - { id: life_expectancy, metric: e0, ages: [6, 18, 45], text: "Năm {year}, tuổi thọ trung bình khi sinh ở {territory} là khoảng {value} năm." }
     - { id: urban_share, metric: urban, ages: [12, 35], text: "Năm {year}, khoảng {value}% dân cư ở {territory} sống ở thành thị." }
     - { id: income, metric: gdp, ages: [25, 55], text: "Năm {year}, thu nhập bình quân đầu người ở {territory} khoảng {value} nghìn đô la quốc tế mỗi năm." }
+  # Years held in the current Occupation. {job}, {rank} and {years} are replaced.
+  occupation:
+    years: [1, 2, 3, 5, 7, 10, 15, 20, 25, 30, 40]
+    text: "Đã {years} năm bạn gắn bó với công việc {job}, hiện giữ vị trí {rank}."
+  # Ages the people around the Life reach (from the roster). {name} and {age} are replaced.
+  figures:
+    - { roles: [child], ages: [1, 3, 6, 10, 14, 18, 22, 30, 40], text: "{name}, con của bạn, tròn {age} tuổi." }
+    - { roles: [spouse], ages: [30, 40, 50, 60, 70, 80], text: "{name}, người đồng hành với bạn, bước sang tuổi {age}." }
+    - { roles: [sibling], ages: [10, 15, 20, 30, 40, 50, 60, 70, 80], text: "{name}, anh chị em của bạn, bước sang tuổi {age}." }
+    - { roles: [mother], ages: [40, 50, 60, 70, 80, 90], text: "Mẹ bạn, {name}, bước sang tuổi {age}." }
+    - { roles: [father], ages: [40, 50, 60, 70, 80, 90], text: "Cha bạn, {name}, bước sang tuổi {age}." }
+  # Money milestones, each once (the cleared debt every time). {n} is a multiple of the Territory-year's median yearly income.
+  money:
+    from_age: 15
+    first_savings: "Lần đầu tiên bạn có một khoản dành dụm, dù còn nhỏ."
+    debt_cleared: "Bạn đã trả hết nợ. Sự nhẹ nhõm đến chậm, nhưng là thật."
+    net_worth:
+      years: [1, 3, 10, 30]
+      text: "Tài sản ròng của bạn đã vượt {n} lần thu nhập bình quân của một năm."

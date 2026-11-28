@@ -25,6 +25,8 @@ type Cycle struct {
 	Watch      Watch       `yaml:"watch"`
 	Rebirth    LineageGate `yaml:"rebirth"`
 	Familiar   Familiar    `yaml:"familiar"`
+	// Ledger configures the Afterlife's Moment stream and system lines (all optional).
+	Ledger AfterlifeLedger `yaml:"ledger"`
 }
 
 // Veneration is the resource the living lineage feeds the dead with.
@@ -117,6 +119,7 @@ func (b *Bundle) checkCycle(a *Afterlife, bad func(error)) {
 		l.BlessedMortality <= 0 || l.BlessedMortality > 1 || l.HauntedMortality < 1 {
 		f("lineage chances must be 0–1, blessed_mortality in (0,1] and haunted_mortality >= 1")
 	}
+	b.checkAfterlifeLedger(&c.Ledger, bad)
 	w := c.Watch
 	if w.Name == "" || w.Title == "" || w.Text == "" || w.Away == "" || w.AwayText == "" || w.Interval < 1 {
 		f("watch needs a name, title, text, away answer and an interval of at least 1")
