@@ -166,6 +166,7 @@ func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
 			l.finishChoice()
 		}
 		l.work = employment{retired: true}
+		l.plans = append(l.plans, plan{event: content.MilestoneRetired, year: at + 1})
 		return []Entry{{EventID: "retirement", Text: "Bạn nghỉ hưu."}}, nil
 	default:
 		return nil, fmt.Errorf("unknown work action %q", kind)
@@ -374,6 +375,7 @@ func (l *Life) changeEmployment(effect string, entry *Entry) {
 	}
 	if effect == "dismiss" {
 		l.work = employment{}
+		l.plans = append(l.plans, plan{event: content.MilestoneJobLost, year: l.year + 1})
 		entry.Text += " Bạn mất việc."
 	}
 }

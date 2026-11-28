@@ -15,6 +15,11 @@ type PursuitInfo struct {
 	MinAge    int    `json:"min_age"`
 	MaxAge    int    `json:"max_age"`
 	Available bool   `json:"available"`
+	// Summary, Matters and Group describe the Pursuit in the picker; LockedReason is empty when it is open.
+	Summary      string `json:"summary"`
+	Matters      string `json:"matters"`
+	Group        string `json:"group"`
+	LockedReason string `json:"locked_reason"`
 }
 
 // Pursuits lists every Pursuit with its availability for the Life as it stands (age, Birth
@@ -23,7 +28,10 @@ func (l *Life) Pursuits() []PursuitInfo {
 	env := l.env()
 	out := make([]PursuitInfo, 0, len(l.c.Pursuits))
 	for _, p := range l.c.Pursuits {
-		out = append(out, PursuitInfo{ID: p.ID, Name: p.Name, MinAge: p.MinAge, MaxAge: p.MaxAge, Available: p.Available(env)})
+		out = append(out, PursuitInfo{
+			ID: p.ID, Name: p.Name, MinAge: p.MinAge, MaxAge: p.MaxAge, Available: p.Available(env),
+			Summary: p.Summary, Matters: p.Matters, Group: p.Group, LockedReason: p.LockedReason(env),
+		})
 	}
 	return out
 }

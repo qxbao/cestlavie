@@ -60,6 +60,13 @@ type Pursuit struct {
 	Default bool   `yaml:"default"`
 	Growth  Growth `yaml:"growth"`
 	Meets   []Meet `yaml:"meets"`
+	// Summary is the one line of what the Pursuit leads to, Matters the stats and Skills that count, Group
+	// the kind it is listed under in the picker; Locked is the reason shown while `when` keeps it shut (the
+	// age window gives its own reason). All are player-facing Vietnamese (ui-design §10).
+	Summary string `yaml:"summary"`
+	Matters string `yaml:"matters"`
+	Group   string `yaml:"group"`
+	Locked  string `yaml:"locked"`
 	program *vm.Program
 }
 
@@ -150,6 +157,12 @@ func (b *Bundle) loadPursuits(raw []byte, ok bool, add func(error)) {
 			bad("missing or duplicate id")
 		}
 		seen[p.ID] = true
+		if p.Summary == "" || p.Matters == "" || p.Group == "" {
+			bad("needs a summary, matters and group")
+		}
+		if p.When != "" && p.Locked == "" {
+			bad("a Pursuit with a `when` needs a `locked` reason")
+		}
 		if p.MaxAge < p.MinAge || p.MinAge < 0 || p.MaxAge > MaxAge {
 			bad("age window [%d,%d] is invalid", p.MinAge, p.MaxAge)
 		}

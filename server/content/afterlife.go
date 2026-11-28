@@ -121,6 +121,10 @@ type RealmPursuit struct {
 	Gate    bool           `yaml:"gate"`
 	// Abide leaves the Cycle for good (only a Pursuit of a top rank can: Abiding on the throne).
 	Abide bool `yaml:"abide"`
+	// Summary and Locked are optional player-facing overrides; without them the picker derives the line from
+	// the Pursuit's growth, travel, Gate and `when` (ui-design §10).
+	Summary string `yaml:"summary"`
+	Locked  string `yaml:"locked"`
 
 	program *vm.Program
 }

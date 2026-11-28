@@ -2578,7 +2578,11 @@ type PursuitInfo struct {
 	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
 	MinAge        int32                  `protobuf:"varint,3,opt,name=min_age,json=minAge,proto3" json:"min_age,omitempty"`
 	MaxAge        int32                  `protobuf:"varint,4,opt,name=max_age,json=maxAge,proto3" json:"max_age,omitempty"`
-	Available     bool                   `protobuf:"varint,5,opt,name=available,proto3" json:"available,omitempty"` // for the Life as it stands (age, Birth Standing, era, Territory)
+	Available     bool                   `protobuf:"varint,5,opt,name=available,proto3" json:"available,omitempty"`                          // for the Life as it stands (age, Birth Standing, era, Territory)
+	Summary       string                 `protobuf:"bytes,6,opt,name=summary,proto3" json:"summary,omitempty"`                               // one line: what the Pursuit leads to
+	Matters       string                 `protobuf:"bytes,7,opt,name=matters,proto3" json:"matters,omitempty"`                               // the stats and Skills that count, e.g. "Tri thức, Học vấn"
+	Group         string                 `protobuf:"bytes,8,opt,name=group,proto3" json:"group,omitempty"`                                   // the kind it is listed under in the picker
+	LockedReason  string                 `protobuf:"bytes,9,opt,name=locked_reason,json=lockedReason,proto3" json:"locked_reason,omitempty"` // why it cannot be taken now; empty when open
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2646,6 +2650,34 @@ func (x *PursuitInfo) GetAvailable() bool {
 		return x.Available
 	}
 	return false
+}
+
+func (x *PursuitInfo) GetSummary() string {
+	if x != nil {
+		return x.Summary
+	}
+	return ""
+}
+
+func (x *PursuitInfo) GetMatters() string {
+	if x != nil {
+		return x.Matters
+	}
+	return ""
+}
+
+func (x *PursuitInfo) GetGroup() string {
+	if x != nil {
+		return x.Group
+	}
+	return ""
+}
+
+func (x *PursuitInfo) GetLockedReason() string {
+	if x != nil {
+		return x.LockedReason
+	}
+	return ""
 }
 
 // Something the Life did, recorded neutrally for the Faith to interpret at Judgment.
@@ -6642,13 +6674,17 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\bLifeFact\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x12\x14\n" +
-	"\x05value\x18\x03 \x01(\tR\x05value\"\x81\x01\n" +
+	"\x05value\x18\x03 \x01(\tR\x05value\"\xf0\x01\n" +
 	"\vPursuitInfo\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x17\n" +
 	"\amin_age\x18\x03 \x01(\x05R\x06minAge\x12\x17\n" +
 	"\amax_age\x18\x04 \x01(\x05R\x06maxAge\x12\x1c\n" +
-	"\tavailable\x18\x05 \x01(\bR\tavailable\"[\n" +
+	"\tavailable\x18\x05 \x01(\bR\tavailable\x12\x18\n" +
+	"\asummary\x18\x06 \x01(\tR\asummary\x12\x18\n" +
+	"\amatters\x18\a \x01(\tR\amatters\x12\x14\n" +
+	"\x05group\x18\b \x01(\tR\x05group\x12#\n" +
+	"\rlocked_reason\x18\t \x01(\tR\flockedReason\"[\n" +
 	"\x04Deed\x12\x12\n" +
 	"\x04year\x18\x01 \x01(\x05R\x04year\x12\x10\n" +
 	"\x03age\x18\x02 \x01(\x05R\x03age\x12\x12\n" +

@@ -232,6 +232,7 @@ func (a *Afterlife) climb(y *Year) bool {
 func (a *Afterlife) enterRank(y *Year, event string) {
 	k := &a.role.Ranks[a.rank]
 	y.Entries = append(y.Entries, Entry{EventID: event, Title: k.Name, Text: k.Text})
+	a.queueMilestone(content.MilestoneRankPrefix + a.role.ID + "_" + k.ID)
 	if a.role.Top(a.rank) {
 		y.Entries = append(y.Entries, Entry{EventID: "reign", Title: a.role.Name, Text: a.role.Reign.Text})
 	}

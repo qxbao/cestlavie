@@ -1,6 +1,6 @@
 import type { Figure, ImprintView, LifeView, WorkView } from "../gen/cestlavie/v1/life_pb";
 import { label, vi } from "../i18n";
-import { stageOf, type Roster } from "../useLifeRun";
+import type { Roster } from "../useLifeRun";
 import { play } from "./strings";
 
 export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch }: {
@@ -38,44 +38,6 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
         </button>
       )}
       {error && <p role="alert" className="mt-2 tone-hardship">{v.error}</p>}
-    </section>
-  );
-}
-
-/** Main and secondary Pursuit. Usable while the clock runs: the server re-simulates from here.
- *  `open` holds the Pursuits that can be taken in the displayed year (age, era, Territory). */
-export function PursuitPicker({
-  life, open, busy, onChange,
-}: { life: LifeView; open: string[]; busy: boolean; onChange: (main: string, secondary: string) => void }) {
-  // Realm Pursuits that travel or open the Rebirth Gate only work as the main one.
-  const withSecondary = stageOf(life) === "life";
-  const usable = (id: string) => {
-    return open.includes(id);
-  };
-  const select = (name: string, value: string, withNone: boolean, set: (v: string) => void) => (
-    <label className="flex min-w-0 items-center gap-2 text-sm">
-      <span className="w-12 shrink-0 text-fg-2">{name}</span>
-      <select
-        aria-label={name}
-        className="min-w-0 flex-1 rounded-lg border border-line bg-surface px-2 py-1.5 text-fg"
-        disabled={busy}
-        value={value}
-        onChange={(e) => set(e.target.value)}
-      >
-        {withNone && <option value="">{vi.pursuit.none}</option>}
-        {(life.pursuits ?? []).map((p) => (
-          <option key={p.id} value={p.id} disabled={!usable(p.id) && p.id !== value}>
-            {p.name}
-          </option>
-        ))}
-      </select>
-    </label>
-  );
-  return (
-    <section aria-label={vi.pursuit.title} className="space-y-2">
-      <h3 className="font-semibold">{vi.pursuit.title}</h3>
-      {select(vi.pursuit.main, life.pursuitMain, false, (v) => onChange(v, life.pursuitSecondary === v ? "" : life.pursuitSecondary))}
-      {withSecondary && select(vi.pursuit.secondary, life.pursuitSecondary, true, (v) => onChange(life.pursuitMain, v))}
     </section>
   );
 }

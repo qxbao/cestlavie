@@ -6,8 +6,10 @@ import (
 	"io/fs"
 	"math"
 	"os"
+	"path"
 	"path/filepath"
 	"reflect"
+	"slices"
 	"testing"
 
 	"cestlavie/server/content"
@@ -44,7 +46,9 @@ func loadSandbox(t *testing.T) *content.Bundle {
 	shipped, _ := filepath.Glob(filepath.Join(dir, "events", "afterlife_*.yml"))
 	moments, _ := filepath.Glob(filepath.Join(dir, "moments", "afterlife_*.yml")) // Afterlife Moments name the shipped Realms
 	shipped = append(shipped, moments...)
-	shipped = append(shipped, filepath.Join(dir, "events", "christian_rites.yml"), filepath.Join(dir, "events", "faith_norse.yml"))
+	// The Pursuit milestone cards (ages 15 and 18) also overwrite the Pursuits these scenarios set.
+	shipped = append(shipped, filepath.Join(dir, "events", "christian_rites.yml"), filepath.Join(dir, "events", "faith_norse.yml"),
+		filepath.Join(dir, "events", "milestones.yml"))
 	for _, p := range shipped {
 		if err := os.Remove(p); err != nil {
 			t.Fatal(err)
@@ -69,6 +73,12 @@ func loadSample(t *testing.T) *content.Bundle {
 	dir := t.TempDir()
 	for _, src := range []string{"../../../content", "testdata/extra-content"} {
 		if err := os.CopyFS(dir, os.DirFS(src)); err != nil && !errors.Is(err, fs.ErrExist) {
+			t.Fatal(err)
+		}
+	}
+	// The Pursuit milestone cards would shift the seeded Lives and overwrite the Pursuits these scenarios set.
+	for _, name := range []string{"milestones.yml", "afterlife_milestones.yml"} {
+		if err := os.Remove(filepath.Join(dir, "events", name)); err != nil {
 			t.Fatal(err)
 		}
 	}
@@ -400,4 +410,35 @@ func TestBirthOverrideAndRebuild(t *testing.T) {
 	if b.Origin() != o || !reflect.DeepEqual(a.Advance(), b.Advance()) {
 		t.Fatalf("a Life rebuilt from its resolved origin differs: %+v vs %+v", o, b.Origin())
 	}
+}
+
+// shippedFS is the game content as shipped but without the Pursuit milestone cards, for the scripted replays
+// of the shipped content: those cards add decisions and shift the seeded Lives, so they are covered by one
+// test of their own (TestPursuitMilestoneCards) and kept out of every scripted log.
+func shippedFS() fs.FS { return hideFS{os.DirFS("../../../content")} }
+
+type hideFS struct{ fs.FS }
+
+var milestoneFiles = map[string]bool{"events/milestones.yml": true, "events/afterlife_milestones.yml": true}
+
+func (h hideFS) Open(name string) (fs.File, error) {
+	if milestoneFiles[name] {
+		return nil, fs.ErrNotExist
+	}
+	f, err := h.FS.Open(name)
+	if dir, ok := f.(fs.ReadDirFile); ok && err == nil {
+		return hideDir{dir, name}, nil
+	}
+	return f, err
+}
+
+// hideDir lists a directory without the hidden files.
+type hideDir struct {
+	fs.ReadDirFile
+	name string
+}
+
+func (d hideDir) ReadDir(n int) ([]fs.DirEntry, error) {
+	entries, err := d.ReadDirFile.ReadDir(n)
+	return slices.DeleteFunc(entries, func(e fs.DirEntry) bool { return milestoneFiles[path.Join(d.name, e.Name())] }), err
 }

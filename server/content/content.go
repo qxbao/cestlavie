@@ -576,7 +576,7 @@ func (b *Bundle) checkHooks(e *Event, where string, o *Outcome) []error {
 	}
 	errs = append(errs, b.checkFactHook(at, o.Facts)...)
 	errs = append(errs, b.checkPlanHook(at, o.Plan)...)
-	errs = append(errs, b.checkPursuitHook(at, o.Pursuit)...)
+	errs = append(errs, b.checkPursuitHook(e, at, o.Pursuit)...)
 	errs = append(errs, b.checkPartnerHook(at, o.Partner)...)
 	return errs
 }
