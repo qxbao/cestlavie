@@ -66,7 +66,7 @@ func TestPhase9PacingGoal(t *testing.T) {
 				}
 				// Use the full report sample near either boundary, where a small
 				// shift in cadence could affect the result.
-				if cadence := report.YearsPerCard; math.Abs(cadence-2) < 0.02 || math.Abs(cadence-3) < 0.02 {
+				if cadence := report.YearsPerRandomCard; math.Abs(cadence-2) < 0.02 || math.Abs(cadence-3) < 0.02 {
 					cfg.Lives = 10_000
 					report, err = balance.Simulate(bundle, cfg)
 					if err != nil {
@@ -76,8 +76,8 @@ func TestPhase9PacingGoal(t *testing.T) {
 				if report.Started == 0 {
 					t.Fatal("no sampled Lives entered the Pursuit")
 				}
-				if cadence := report.YearsPerCard; !(cadence >= 2 && cadence <= 3) {
-					t.Errorf("%.4f years per decision card, want 2–3", cadence)
+				if cadence := report.YearsPerRandomCard; !(cadence >= 2 && cadence <= 3) {
+					t.Errorf("%.4f years per random decision card, want 2–3", cadence)
 				}
 				if pause > 0 {
 					minutes := (70*15 + 70/report.YearsPerCard*pause) / 60

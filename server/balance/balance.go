@@ -79,6 +79,10 @@ type Report struct {
 	MedianDecisionCards float64
 	// YearsPerCard is the average number of years (from age 5) lived per decision card.
 	YearsPerCard float64
+	// YearsPerRandomCard is the same average counting only the cards of the ordinary random draw: the ones
+	// that skip the event-chance roll by design (major events, cards of a brief, planned and follow-up
+	// cards) are left out, so it measures the pacing of the draw itself.
+	YearsPerRandomCard float64
 	// ChildhoodCards is the average number of cards per Life at ages 5–13.
 	ChildhoodCards float64
 	// NeverCaught is the share of Lives that never reached an arrest card.
@@ -105,6 +109,7 @@ type life struct {
 	sex          string
 	axes         [7]float64
 	cards, years int
+	randomCards  int // cards, less those that skip the event-chance roll
 	childCards   int
 	arrested     bool
 	onPath       int // years lived with the forced Pursuit as the main one
@@ -139,6 +144,7 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 			break
 		}
 	}
+	direct := drawnDirectly(c)
 	res := make([]life, cfg.Lives)
 	errs := make([]error, cfg.Lives)
 	workers := cfg.Workers
@@ -162,7 +168,7 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 				seed := cfg.Seed + uint64(i)
 				year := from + int(rand.New(rand.NewPCG(seed, 0xbb67ae8584caa73b)).IntN(to-from+1))
 				birth := engine.Birth{Year: year, Territory: cfg.Cohort.Territory}
-				res[i], errs[i] = runLife(&open, cfg.Pursuit, job, seed, birth, cfg.WithInvestments)
+				res[i], errs[i] = runLife(&open, direct, cfg.Pursuit, job, seed, birth, cfg.WithInvestments)
 			}
 		})
 	}
@@ -178,7 +184,7 @@ func Simulate(c *content.Bundle, cfg Config) (Report, error) {
 // endlessWorldYears pushes the simulated world's last year out of reach of any Life.
 const endlessWorldYears = 200
 
-func runLife(c *content.Bundle, target string, job *content.Occupation, seed uint64, birth engine.Birth, investments bool) (life, error) {
+func runLife(c *content.Bundle, direct map[string]bool, target string, job *content.Occupation, seed uint64, birth engine.Birth, investments bool) (life, error) {
 	var out life
 	pick := rand.New(rand.NewPCG(seed, 0x6a09e667f3bcc909))
 	l, err := engine.Start(c, seed, birth)
@@ -200,6 +206,9 @@ func runLife(c *content.Bundle, target string, job *content.Occupation, seed uin
 			d := l.Pending()
 			if age := l.Age(); age >= 5 {
 				out.cards++
+				if !direct[d.EventID] {
+					out.randomCards++
+				}
 				if age <= 13 {
 					out.childCards++
 				}
@@ -242,6 +251,7 @@ func runLife(c *content.Bundle, target string, job *content.Occupation, seed uin
 		if job != nil && main == target && at-birth.Year >= 18 && l.Status() != engine.Dead {
 			if takeProofOccupation(l, job.ID, at) {
 				out.cards++
+				out.randomCards++
 			}
 		}
 		if investments && seed%4 == 0 && at-birth.Year == 23 && l.Status() != engine.Dead {
@@ -270,7 +280,7 @@ func runLife(c *content.Bundle, target string, job *content.Occupation, seed uin
 
 func summarise(cfg Config, res []life) Report {
 	r := Report{Pursuit: cfg.Pursuit, Lives: len(res), Cohort: cfg.Cohort, Axes: map[string]Dist{}, Continuations: map[string]int{}}
-	var cards, years, child, caught int
+	var cards, random, years, child, caught int
 	lifeYears, lifeCards := make([]int, len(res)), make([]int, len(res))
 	for i, l := range res {
 		r.Investments.Assets += l.investments.Assets
@@ -280,6 +290,7 @@ func summarise(cfg Config, res []life) Report {
 		r.Investments.BrightBusinesses += l.investments.BrightBusinesses
 		r.Investments.DarkBusinesses += l.investments.DarkBusinesses
 		cards += l.cards
+		random += l.randomCards
 		years += max(0, l.years-5)
 		lifeYears[i], lifeCards[i] = l.years, l.cards
 		child += l.childCards
@@ -292,6 +303,9 @@ func summarise(cfg Config, res []life) Report {
 	}
 	if cards > 0 {
 		r.YearsPerCard = float64(years) / float64(cards)
+	}
+	if random > 0 {
+		r.YearsPerRandomCard = float64(years) / float64(random)
 	}
 	r.MedianLifeYears, r.MedianDecisionCards = median(lifeYears), median(lifeCards)
 	r.ChildhoodCards = float64(child) / float64(len(res))
@@ -409,4 +423,35 @@ func wantsFamily(eventID string) bool {
 		}
 	}
 	return false
+}
+
+// drawnDirectly lists the cards that skip the event-chance roll by design: defining events (salience major),
+// cards that follow a brief, and planned or follow-up cards (the targets of a `plan`, and `planned: true`).
+func drawnDirectly(c *content.Bundle) map[string]bool {
+	out := map[string]bool{}
+	planTo := func(h *content.PlanHook) {
+		if h != nil {
+			out[h.Event] = true
+		}
+	}
+	outcomes := func(os []content.Outcome) {
+		for _, o := range os {
+			planTo(o.Plan)
+		}
+	}
+	for _, e := range c.Events {
+		outcomes(e.Outcomes)
+		for _, ch := range e.Choices {
+			outcomes(ch.Outcomes)
+		}
+	}
+	for _, s := range c.Investment.Spends {
+		planTo(s.Plan)
+	}
+	for _, e := range c.Events {
+		if e.Salience == content.SalienceMajor || e.Brief != "" || e.Planned {
+			out[e.ID] = true
+		}
+	}
+	return out
 }

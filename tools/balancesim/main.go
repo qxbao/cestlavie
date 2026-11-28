@@ -192,7 +192,7 @@ func PrintVariety(w io.Writer, vs []balance.Variety) {
 func PrintAfterlife(w io.Writer, r balance.AfterlifeReport) {
 	fmt.Fprintf(w, "== afterlife (%d Souls, %d dissolved)\n", r.Souls, r.Dissolved)
 	fmt.Fprintf(w, "Life:      median %.0f years, %.0f decision cards\n", r.LifeYears, r.LifeCards)
-	fmt.Fprintf(w, "Afterlife: median %.0f years, %.0f decision cards (%d natural journeys)\n", r.AfterYears, r.AfterCards, r.Journeys)
+	fmt.Fprintf(w, "Afterlife: median %.0f years, %.0f drawn decision cards (+%.0f quest steps, not counted) (%d natural journeys)\n", r.AfterYears, r.AfterCards, r.AfterQuestSteps, r.Journeys)
 	fmt.Fprintf(w, "-- Judgment sent the Souls to:\n")
 	for _, k := range sortedKeys(r.Judged) {
 		fmt.Fprintf(w, "  %-18s %d\n", k, r.Judged[k])
