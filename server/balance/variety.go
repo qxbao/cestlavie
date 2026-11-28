@@ -3,6 +3,8 @@ package balance
 import (
 	"fmt"
 	"math/rand/v2"
+	"runtime"
+	"sync"
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
@@ -42,15 +44,25 @@ func MeasureVariety(c *content.Bundle, livesPerBucket int, seed uint64) ([]Varie
 			brief := fmt.Sprintf("%s/%d-%d", t.ID, p[0], p[1])
 			v := Variety{Territory: t.ID, From: p[0], To: p[1], Lives: livesPerBucket}
 			seen := make([]map[string]bool, livesPerBucket)
+			sightings := make([]int, livesPerBucket)
+			errs := make([]error, livesPerBucket)
+			var wg sync.WaitGroup // every Life is independent, so the bucket plays them on all cores
+			workers := runtime.NumCPU()
+			for wk := range workers {
+				wg.Go(func() {
+					for i := wk; i < livesPerBucket; i += workers {
+						s := seed + uint64(i)
+						year := from + rand.New(rand.NewPCG(s, 0x3c6ef372fe94f82b)).IntN(to-from+1)
+						seen[i], sightings[i], errs[i] = playCards(c, t.ID, year, s, brief)
+					}
+				})
+			}
+			wg.Wait()
 			for i := range seen {
-				s := seed + uint64(i)
-				year := from + rand.New(rand.NewPCG(s, 0x3c6ef372fe94f82b)).IntN(to-from+1)
-				cards, sightings, err := playCards(c, t.ID, year, s, brief)
-				if err != nil {
-					return nil, err
+				if errs[i] != nil {
+					return nil, errs[i]
 				}
-				seen[i] = cards
-				v.BriefSightings += sightings
+				v.BriefSightings += sightings[i]
 			}
 			sum, pairs := 0.0, 0
 			for i := 0; i+1 < len(seen); i += 2 {

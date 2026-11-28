@@ -352,6 +352,11 @@ func (e *Event) InBucket(territory string, year int) bool {
 	return e.bucket == nil || e.bucket.territory == territory && year >= e.bucket.from && year <= e.bucket.to
 }
 
+// InTerritory reports whether the card can be drawn in territory in some year (a card without a brief always can).
+func (e *Event) InTerritory(territory string) bool {
+	return e.bucket == nil || e.bucket.territory == territory
+}
+
 // InOccupation reports whether a rank card is available to the current Occupation.
 func (e *Event) InOccupation(id string, rank int) bool {
 	if len(e.jobRanks) == 0 {
@@ -364,12 +369,13 @@ func (e *Event) InOccupation(id string, rank int) bool {
 // StillHolds reports whether a queued or scheduled card is still meaningful for env (true without a `still`).
 func (e *Event) StillHolds(env Env) bool { return matches(e.still, env) }
 
-// Eligible reports whether the event's condition holds for env.
-func (e *Event) Eligible(env Env) (bool, error) {
+// Eligible reports whether the event's condition holds for env, an Env. A scan over many cards passes one Env
+// boxed once as `any`: boxing the large struct for every card dominated the cost of a year.
+func (e *Event) Eligible(env any) (bool, error) {
 	if e.program == nil {
 		return true, nil
 	}
-	out, err := expr.Run(e.program, env)
+	out, err := run(e.program, env)
 	if err != nil {
 		return false, fmt.Errorf("event %q: %w", e.ID, err)
 	}

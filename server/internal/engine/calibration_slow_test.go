@@ -49,15 +49,8 @@ func TestSimulatedMortalityMatchesTables(t *testing.T) {
 			for seed := uint64(1); seed <= n; seed++ {
 				// Born at the start of the frozen timeline: the world is stationary, so the birth year does
 				// not change mortality, and every Life dies long before the End of the Three Worlds.
-				l, err := engine.Start(c, seed, engine.Birth{Year: w.From, Territory: s.territory})
-				if err != nil {
-					t.Fatal(err)
-				}
-				years := l.Advance()
-				last := years[len(years)-1]
-				if !last.Died {
-					t.Fatalf("Life %d did not run to death", seed)
-				}
+				// An illness arc stops on its diagnosis card; the driver takes the first choice and plays on.
+				last := terminalCauseYear(t, causeBulkLife(t, c, s.territory, seed))
 				if last.Age <= 4 {
 					under5++
 				}
@@ -142,9 +135,21 @@ func TestSimulatedCauseMix(t *testing.T) {
 	} {
 		t.Run(sample.territory, func(t *testing.T) {
 			c := frozenCauseWorld(t, sample.territory, sample.year)
+			// An illness arc may end in a narrower cause than the data's (a stroke is a cardiovascular death in the
+			// tables); count it under the cause it was drawn as.
+			drawnAs := map[string]string{}
+			for _, d := range c.Life.Illness.Diseases {
+				if d.Cause != d.From {
+					drawnAs[d.Cause] = d.From
+				}
+			}
 			counts := make(map[string]int)
 			for seed := uint64(1); seed <= n; seed++ {
-				counts[terminalCauseYear(t, causeBulkLife(t, c, sample.territory, seed)).DeathCause]++
+				cause := terminalCauseYear(t, causeBulkLife(t, c, sample.territory, seed)).DeathCause
+				if from, ok := drawnAs[cause]; ok {
+					cause = from
+				}
+				counts[cause]++
 			}
 			for cause, want := range sample.want {
 				got := float64(counts[cause]) / n

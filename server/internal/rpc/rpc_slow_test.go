@@ -5,6 +5,7 @@ package rpc_test
 import (
 	"context"
 	"fmt"
+	"io/fs"
 	"math"
 	"net/http"
 	"net/http/httptest"
@@ -12,6 +13,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"connectrpc.com/connect"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -26,6 +28,24 @@ import (
 	"cestlavie/server/internal/rpc"
 	"cestlavie/server/internal/store"
 )
+
+// contentWithout is the shipped content directory without the named files.
+func contentWithout(t testing.TB, skip ...string) fs.FS {
+	t.Helper()
+	root, files := os.DirFS("../../../content"), fstest.MapFS{}
+	err := fs.WalkDir(root, ".", func(p string, d fs.DirEntry, err error) error {
+		if err != nil || d.IsDir() || slices.Contains(skip, p) {
+			return err
+		}
+		raw, err := fs.ReadFile(root, p)
+		files[p] = &fstest.MapFile{Data: raw}
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return files
+}
 
 // One Postgres container for the whole package (ADR 0004).
 var dsn string
@@ -205,8 +225,10 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 		facts.GetPolity().GetName() != "Vương quốc Liên hiệp Anh và Ireland" {
 		t.Fatalf("invalid UK 1900 facts: %v", facts)
 	}
-	if money := start.Msg.Life.GetMoney(); money.GetYear() != 1900 || !money.GetHouseholdIncome() ||
-		money.GetNetWorth().GetReal() <= 0 || money.GetYearlyIncome().GetNominal() <= 0 || money.GetIncomeRank() <= 0 {
+	// ADR 0011: a newborn owns no money; the family's wealth is the household balance.
+	if money := start.Msg.Life.GetMoney(); money.GetYear() != 1900 || !money.GetHouseholdIncome() || !money.GetLivesWithParents() ||
+		money.GetNetWorth().GetReal() != 0 || money.GetHouseholdNetWorth().GetReal() <= 0 ||
+		money.GetYearlyIncome().GetNominal() <= 0 || money.GetIncomeRank() <= 0 {
 		t.Fatalf("StartLife has an incomplete Money snapshot: %v", money)
 	}
 	for _, bad := range []*pb.StartLifeRequest{{Territory: "atlantis"}, {BirthYear: 1700}} {
@@ -528,7 +550,8 @@ func TestReopenMigratedJudgment(t *testing.T) {
 
 func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 	ctx := context.Background()
-	b, err := content.Load(os.DirFS("../../../content"))
+	// No Afterlife cards: the arrival milestone card is queued by id, so its file is left out, not only its card.
+	b, err := content.Load(contentWithout(t, "events/afterlife_milestones.yml"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -611,7 +634,7 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 				}
 				v = batch.Msg.Life
 				if v.GetAfterlifeMoney().GetCurrencyId() != "underworld" || len(batch.Msg.Years) != 30 {
-					t.Fatalf("expected a capped Afterlife batch: %d years, %v", len(batch.Msg.Years), v.GetAfterlifeMoney())
+					t.Fatalf("expected a capped Afterlife batch: %d years, %v ", len(batch.Msg.Years), v.GetAfterlifeMoney())
 				}
 				displayed := batch.Msg.Years[11]
 				var bribe *pb.AfterlifeSpendOption

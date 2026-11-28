@@ -216,6 +216,8 @@ type Life struct {
 	yearsSeen       int
 	status          Status
 	used            map[string]bool
+	drawTerr        string            // the Territory drawEvents was built for
+	drawEvents      []*content.Event  // the Life cards the random draw may take in drawTerr (see drawPool)
 	momentLast      map[string]int    // the Life year each Moment was last drawn (see moments.go)
 	momentSig       map[string]string // the state signature when each Moment was last drawn (repetition control)
 	seenBefore      map[string]bool   // card ids the Soul met in earlier Lives (drawn less often, see repetition.go)
@@ -736,7 +738,7 @@ func (l *Life) pickEvent() *content.Event {
 	if e := l.duePlan(jobID); e != nil {
 		return e
 	}
-	env := l.env()
+	var env any = l.env() // boxed once for the whole scan
 	// A defining event of the year comes before any ordinary card and does not wait for the event-chance roll.
 	if e := l.pickMajor(env, jobID); e != nil {
 		return e
@@ -746,7 +748,7 @@ func (l *Life) pickEvent() *content.Event {
 	}
 	var cands []*content.Event
 	var total float64
-	for _, e := range l.c.Events {
+	for _, e := range l.drawPool() {
 		if !l.drawable(e, env, jobID) {
 			continue
 		}
@@ -775,13 +777,29 @@ func (l *Life) pickEvent() *content.Event {
 	return pick
 }
 
+// drawPool lists, in content order, the cards the random draw could ever take in the Life's current Territory: no
+// planned, debt, job-offer or Afterlife card and no history card of another Territory. drawable still checks
+// them all; the pool only spares each year a scan over thousands of cards that can never qualify.
+func (l *Life) drawPool() []*content.Event {
+	if l.drawEvents == nil || l.drawTerr != l.terr.ID {
+		l.drawTerr, l.drawEvents = l.terr.ID, make([]*content.Event, 0, len(l.c.Events))
+		for _, e := range l.c.Events {
+			if !e.DebtDecision && !e.Planned && len(e.Realms) == 0 && e.ID != content.JobOfferID && e.InTerritory(l.terr.ID) {
+				l.drawEvents = append(l.drawEvents, e)
+			}
+		}
+	}
+	return l.drawEvents
+}
+
 // drawable reports whether the random draw may take e now: a Life card of this bucket, occupation, scenario and
 // Pursuit that is not used up and whose `when` holds.
-func (l *Life) drawable(e *content.Event, env content.Env, jobID string) bool {
-	if e.DebtDecision || e.ID == content.JobOfferID || e.Planned || (l.used[e.ID] && e.Once) || len(e.Realms) > 0 || !e.InOccupation(jobID, l.work.rank) {
+func (l *Life) drawable(e *content.Event, env any, jobID string) bool {
+	// The cheap field checks come first (most cards belong to another bucket), the map lookups after them.
+	if e.DebtDecision || e.Planned || len(e.Realms) > 0 || !e.InBucket(l.terr.ID, l.year) || l.skipHeavy(e.Heavy) {
 		return false
 	}
-	if !e.InBucket(l.terr.ID, l.year) || !l.eligibleScenario(e) || l.skipHeavy(e.Heavy) {
+	if e.ID == content.JobOfferID || (e.Once && l.used[e.ID]) || !e.InOccupation(jobID, l.work.rank) || !l.eligibleScenario(e) {
 		return false
 	}
 	if len(e.Pursuits) > 0 && !slices.Contains(e.Pursuits, l.main) && !slices.Contains(e.Pursuits, l.second) {
@@ -792,7 +810,7 @@ func (l *Life) drawable(e *content.Event, env content.Env, jobID string) bool {
 }
 
 // pickMajor draws among the eligible major cards (Salience "major") by weight, nil when none is eligible this year.
-func (l *Life) pickMajor(env content.Env, jobID string) *content.Event {
+func (l *Life) pickMajor(env any, jobID string) *content.Event {
 	var cands []*content.Event
 	var total float64
 	for _, e := range l.c.Majors() {
