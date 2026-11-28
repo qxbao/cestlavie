@@ -49,6 +49,16 @@ harnesses:
       reviewer:     "gemini-4-argon-high"
       evolver:      "gemini-4-argon-high"
       reflector:    "gemini-4-argon-high"
+  omp:                      # bint run / bint eval với omp (omp -p --mode json; chi phí thật, --max-cost)
+    binary: ""
+    model: null             # null = model mặc định của omp (modelRoles.default); nhận provider/model, ví dụ "anthropic/claude-sonnet-5-5"
+    extra_args: []          # ví dụ ["--thinking", "low"]
+    models:
+      planner:      ""
+      implementer:  ""
+      reviewer:     ""
+      evolver:      ""
+      reflector:    ""
 
 roles:                      # harness chạy mỗi role; model lấy từ harnesses.<harness>.models.<role>
   # role tuỳ biến của flow (.bint/flows): thêm khoá cùng cấp, ví dụ test-writer: codex; role chưa đặt đi theo role gốc theo kind của bước (plan: planner, implement: implementer, review: reviewer)
