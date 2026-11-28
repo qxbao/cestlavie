@@ -110,11 +110,11 @@ func TestCredentialRecognition(t *testing.T) {
 				_ = l.SetPursuit(l.Year(), "daily", "")
 			}
 		}
-		_, err = l.ApplyWorkAction(engine.WorkAction(tt.birth+18, "night_school", "school_certificate"))
+		_, err = l.ApplyWorkAction(engine.WorkAction(tt.birth+18, "night_school", "nursing_certificate"))
 		if (err == nil) != tt.want {
 			t.Fatalf("birth %d: night school error = %v, want success %v", tt.birth, err, tt.want)
 		}
-		if tt.want && (len(l.Work().Credentials) != 1 || l.Work().Credentials[0].ID != "school_certificate") {
+		if tt.want && !slices.ContainsFunc(l.Work().Credentials, func(c engine.CredentialView) bool { return c.ID == "nursing_certificate" && c.Recognised }) {
 			t.Fatalf("night school should grant a recognised Credential: %+v", l.Work())
 		}
 	}
@@ -141,7 +141,7 @@ func TestCredentialRecognition(t *testing.T) {
 			}
 		}
 		board := l.Pending()
-		credential := engine.WorkAction(l.Year(), "night_school", "school_certificate")
+		credential := engine.WorkAction(l.Year(), "night_school", "nursing_certificate")
 		if _, err := l.ApplyWorkAction(credential); err != nil {
 			t.Fatal(err)
 		}

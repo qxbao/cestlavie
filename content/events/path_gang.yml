@@ -89,6 +89,7 @@
           skills: { persuasion: 1, combat: 1 }
           deeds: [violence]
           odds:
+            - { when: "facts.field == \"military\"", mult: 1.4, why: "bạn từng qua huấn luyện quân sự" }
             - { when: "skills.combat >= 30", mult: 1.5, why: ai nhìn bạn cũng biết bạn không nói chơi }
         - weight: 2
           bad: true
@@ -102,6 +103,8 @@
       label: Đánh thẳng tay làm gương
       outcomes:
         - weight: 2
+          odds:
+            - { when: "facts.field == \"military\"", mult: 1.4, why: "bạn từng qua huấn luyện quân sự" }
           text: Tiếng tăm lan khắp khu phố, không ai dám khất tiền nữa.
           effects: { money: 0.7, underworld: 6, heat: 12, renown: -4 }
           skills: { combat: 2 }
@@ -143,6 +146,9 @@
           skills: { commerce: 2 }
           deeds: [trade]
           odds:
+            - { when: "facts.field == \"economics\"", mult: 1.5, why: "bạn biết cách luân chuyển tiền qua nhiều tài khoản" }
+            - { when: "facts.field == \"chemistry\"", mult: 1.2, why: "bạn dựng được xưởng pha chế làm bình phong" }
+            - { when: "facts.field == \"engineering\"", mult: 1.2, why: "bạn lo được khâu xây dựng và vận hành" }
             - { when: "skills.commerce >= 25", mult: 1.4, why: bạn biết cách buôn bán thật }
         - weight: 1
           bad: true
@@ -155,6 +161,8 @@
       label: Giấu kỹ tiền mặt
       outcomes:
         - weight: 2
+          odds:
+            - { when: "facts.field == \"economics\"", mult: 1.4, why: "bạn biết cách luân chuyển tiền qua nhiều tài khoản" }
           text: Tiền nằm yên, an toàn nhưng không sinh lời.
           effects: { money: 0.1 }
         - weight: 1
@@ -228,6 +236,8 @@
           effects: { money: 3.5, power: 23, underworld: 10, heat: 25, renown: -6 }
           deeds: [theft, violence]
           odds:
+            - { when: "facts.field == \"engineering\"", mult: 1.3, why: "bạn hiểu rõ kết cấu của nơi cần đột nhập" }
+            - { when: "facts.field == \"military\"", mult: 1.3, why: "bạn lên kế hoạch như một chiến dịch" }
             - { when: "alive.accomplice >= 2", mult: 1.5, why: bên cạnh bạn toàn những tay đáng tin }
         - weight: 2
           bad: true

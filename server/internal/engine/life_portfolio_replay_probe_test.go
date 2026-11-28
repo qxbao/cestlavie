@@ -47,10 +47,7 @@ func TestLifePortfolioGoldenReplay(t *testing.T) {
 	if len(logs) == 0 {
 		t.Fatal("golden replay has no seed, birth and action log")
 	}
-	c, err := content.Load(os.DirFS("../../../content"))
-	if err != nil {
-		t.Fatal(err)
-	}
+	c := loadPinned(t)
 
 	cases := []struct {
 		name  string

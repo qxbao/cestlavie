@@ -40,7 +40,7 @@ func (l *Life) grantCredential(id string, forged bool) {
 func (l *Life) acquireCredential(year int, method, id string) ([]Entry, error) {
 	c := l.c.Credential(id)
 	env := l.workEnv(year)
-	if c == nil || env.Age < 14 || !c.Recognised(env) {
+	if c == nil || c.Academic || env.Age < 14 || !c.Recognised(env) {
 		return nil, fmt.Errorf("Credential %q is unavailable", id)
 	}
 	forged, held := l.credentials[id]

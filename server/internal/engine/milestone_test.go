@@ -16,37 +16,48 @@ func TestPursuitMilestoneCards(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	l, err := engine.Start(c, 5, engine.Birth{Year: 1990, Territory: "uk"})
-	if err != nil {
-		t.Fatal(err)
-	}
-	answer := func(cardID, choice string) {
-		t.Helper()
-		for l.Status() != engine.Dead {
-			l.Advance()
-			d := l.Pending()
-			if d == nil {
-				break
-			}
-			if d.EventID == cardID {
-				if _, err := l.Choose(choice); err != nil {
+	// A Life can die before 18, so the first seed whose Life reaches both cards is used.
+	met := false
+	for seed := uint64(1); seed <= 20 && !met; seed++ {
+		l, err := engine.Start(c, seed, engine.Birth{Year: 1990, Territory: "uk"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		answer := func(cardID, choice string) bool {
+			for l.Status() != engine.Dead {
+				l.Advance()
+				d := l.Pending()
+				if d == nil {
+					continue
+				}
+				if d.EventID == cardID {
+					if _, err := l.Choose(choice); err != nil {
+						t.Fatal(err)
+					}
+					return true
+				}
+				if _, err := l.Choose(d.Choices[0].ID); err != nil {
 					t.Fatal(err)
 				}
-				return
 			}
-			if _, err := l.Choose(d.Choices[0].ID); err != nil {
-				t.Fatal(err)
-			}
+			return false
 		}
-		t.Fatalf("the Life never met %s", cardID)
+		if !answer("milestone_15", "trade") {
+			continue
+		}
+		if main, _ := l.Pursuit(); main != "trade" {
+			t.Fatalf("seed %d: after the age-15 card the Pursuit is %q, want trade", seed, main)
+		}
+		if !answer("milestone_18", "civil") {
+			continue
+		}
+		if main, _ := l.Pursuit(); main != "civil" {
+			t.Fatalf("seed %d: after the age-18 card the Pursuit is %q, want civil", seed, main)
+		}
+		met = true
 	}
-	answer("milestone_15", "trade")
-	if main, _ := l.Pursuit(); main != "trade" {
-		t.Fatalf("after the age-15 card the Pursuit is %q, want trade", main)
-	}
-	answer("milestone_18", "civil")
-	if main, _ := l.Pursuit(); main != "civil" {
-		t.Fatalf("after the age-18 card the Pursuit is %q, want civil", main)
+	if !met {
+		t.Fatal("no seed's Life met both the age-15 and the age-18 card")
 	}
 
 	// A Soul that reaches a Realm with an arrival card is asked on arrival how it will spend its time there.

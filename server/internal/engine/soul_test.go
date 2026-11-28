@@ -651,7 +651,7 @@ func playChain(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) (*d
 
 func goldenAfterlifeMoney(t *testing.T, c *content.Bundle) map[string]any {
 	t.Helper()
-	const seed = 18 // seed 10 no longer reaches the Ten Courts once Occupations draw from the Life's RNG
+	const seed = 31 // seeds 10 and 18 no longer reach the Ten Courts with a rich descendant once the schooling arc draws from the Life RNG
 	d := afterlifeOf(t, c, seed)
 	if d == nil || d.realm().ID != "ten_courts" {
 		t.Fatal("the seeded Soul must enter the Ten Courts")
@@ -664,7 +664,7 @@ func goldenAfterlifeMoney(t *testing.T, c *content.Bundle) map[string]any {
 	opening := d.s.AfterlifeMoney().Balance
 	d.pursuit(0, "courts_serve", "")
 	years := d.s.Advance()
-	wantIncome := engine.AfterlifeIncome{Offerings: 820_000_000, Role: 100_000_000, Pursuit: 50_000_000}
+	wantIncome := engine.AfterlifeIncome{Offerings: 750_000_000, Role: 100_000_000, Pursuit: 50_000_000}
 	if len(years) == 0 || years[0].AfterlifeIncome != wantIncome {
 		t.Fatalf("the first year must credit the rich descendant, Role and Pursuit: %#v", years)
 	}
@@ -738,6 +738,10 @@ func goldenAfterlifeMoney(t *testing.T, c *content.Bundle) map[string]any {
 }
 
 // The whole cycle is reproduced by replaying seed + first birth + action log, and matches the golden file.
+// goldenSoulSeed is the seed of the golden Life -> Afterlife -> Life chain, which runs on the shipped content (the
+// role tests run on the sandbox and pin roleSeed). It moves when new Life content shifts the random stream.
+const goldenSoulSeed = 31
+
 func TestGoldenSoulReplay(t *testing.T) {
 	c := loadSample(t)
 	t.Run("household below subsistence", func(t *testing.T) {
@@ -834,7 +838,7 @@ func TestGoldenSoulReplay(t *testing.T) {
 		}
 		t.Fatal("no seeded Life reached the reform with savings across all three deposit bands")
 	})
-	const seed, year = roleSeed, 1900
+	const seed, year = goldenSoulSeed, 1900
 	d, origin := playChain(t, c, seed, engine.Birth{Year: year, Territory: "uk"})
 	segs, log, soul := d.segs, d.log, d.s
 	if got, want := segs[0].Years[0].Stats.Wealth, 20*origin.IncomeFifth-10; got != want {
@@ -890,11 +894,8 @@ func TestGoldenSoulReplay(t *testing.T) {
 	}
 
 	moneyChain := goldenAfterlifeMoney(t, c)
-	// The investment log also replays against the shipped catalogue without test-only events.
-	shipped, err := content.Load(shippedFS())
-	if err != nil {
-		t.Fatal(err)
-	}
+	// The investment log also replays against the shipped catalogue (without the schooling arc) without test-only events.
+	shipped := loadPinned(t)
 	investments := goldenMortalInvestments(t, shipped)
 	migration := goldenMigration(t, shipped)
 	got, err := json.MarshalIndent(map[string]any{

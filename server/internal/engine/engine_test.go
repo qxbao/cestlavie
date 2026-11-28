@@ -36,7 +36,8 @@ func loadSandbox(t *testing.T) *content.Bundle {
 	// into the Norse Faith) would shift the seeded Lives of these scenarios, so they stay out of the sandbox too.
 	for name := range files {
 		// Afterlife Moments name the shipped Realms too
-		if strings.HasPrefix(name, "events/afterlife_") || strings.HasPrefix(name, "moments/afterlife_") || milestoneFiles[name] {
+		if strings.HasPrefix(name, "events/afterlife_") || strings.HasPrefix(name, "moments/afterlife_") || milestoneFiles[name] ||
+			strings.HasPrefix(name, "events/schooling_") { // the schooling arc forces a card in every childhood
 			delete(files, name)
 		}
 	}
@@ -50,6 +51,25 @@ func loadSandbox(t *testing.T) *content.Bundle {
 	b, err := content.Load(files)
 	if err != nil {
 		t.Fatalf("sandbox content must be valid: %v", err)
+	}
+	return b
+}
+
+// loadPinned loads the shipped game content without the schooling arc. The pinned fixtures (the migration and
+// investment logs of the golden replay, which replay a hand-built action log on a fixed seed) hold exactly while the
+// Life's early cards stay the same, and the arc forces a card in every childhood; the main golden chain, which
+// runs on loadSample, covers the arc itself.
+func loadPinned(t *testing.T) *content.Bundle {
+	t.Helper()
+	files := shippedContent(t)
+	for name := range files {
+		if milestoneFiles[name] || strings.HasPrefix(name, "events/schooling_") {
+			delete(files, name)
+		}
+	}
+	b, err := content.Load(files)
+	if err != nil {
+		t.Fatalf("pinned content must be valid: %v", err)
 	}
 	return b
 }

@@ -76,6 +76,13 @@ Refusals, delays and appeals are cards too, and their reason is shown, as with r
 
   The field raises the odds and widens the choices of matching dark cards as much as of bright ones, in line with "dark paths have expected success comparable to bright paths".
 
+*Implementation of the third arc (2026-11-28).*
+- The Life's highest stage completed is the fact `edu` (primary, lower, upper, vocational, bachelor, master, doctorate) and its field of study the fact `field` (nine fields); `dropped_out` and `studied_abroad` are flags.
+- Entrance cards (primary, lower secondary, the upper-secondary decision, the university exam) are forced inside an age window; graduation cards are reached through `plan` and grant the Credential. A failed university exam brings the same card back a year later.
+- Degrees are `academic` Credentials with a `level` (content/credentials.yml): a held rung hides the lower ones on the passport but still counts for Occupations. Eleven degree professions (engineer, physician, lawyer, lecturer, researcher…) require them.
+- The Territory–year data holds no schooling or enrolment series, so selectivity is authored per Territory and era in the cards and read against Knowledge, the scholarship Skill and Wealth (a stand-in for family income); a series can replace those `odds` later.
+- Dark paths: matching fields add `odds` to the existing dark-path cards and open ten new draft cards (`schooling_dark.yml`) gated by `facts.field`.
+
 **Fourth arc: "Cơ nghiệp", businesses (settled 2026-11-28, 1in8b's mechanic; teardown §4c, register row 35).**
 - **Entry.** Businesses leave the Spend dialog's purchase list. A free plan row "Tìm hiểu việc khởi nghiệp" schedules a card next year offering business types.
 - **Which types are offered** depends on:

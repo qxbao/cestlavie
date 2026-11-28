@@ -25,6 +25,8 @@
           skills: { deception: 3, persuasion: 1 }
           deeds: [fraud]
           odds:
+            - { when: "facts.field == \"law\"", mult: 1.4, why: "bạn rành giấy tờ và thủ tục pháp lý" }
+            - { when: "facts.field == \"it\"", mult: 1.3, why: "bạn thạo việc dựng hồ sơ giả" }
             - { when: "skills.deception >= 30", mult: 1.6, why: bạn nhập vai không chút sơ hở }
             - { when: "skills.persuasion >= 30", mult: 1.3, why: lời bạn nói ra ai nghe cũng xuôi }
         - weight: 1.4
@@ -39,6 +41,8 @@
       label: Chỉ mượn danh kiếm chút lợi nhỏ
       outcomes:
         - weight: 3
+          odds:
+            - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn rành giấy tờ và thủ tục pháp lý" }
           text: Bạn vớ được món hời nhỏ, chẳng ai buồn để tâm.
           effects: { money: 0.7, power: 1, heat: 2 }
           skills: { deception: 1 }
@@ -98,6 +102,9 @@
           skills: { deception: 2 }
           deeds: [fraud]
           odds:
+            - { when: "facts.field == \"economics\"", mult: 1.5, why: "bạn rành tài chính và sổ sách" }
+            - { when: "facts.field == \"it\"", mult: 1.3, why: "bạn dựng được nền tảng trực tuyến cho quỹ" }
+            - { when: "facts.field == \"law\"", mult: 1.2, why: "bạn biết cách lách quy định về quỹ" }
             - { when: "skills.deception >= 35", mult: 1.5, why: bạn dựng sẵn vỏ bọc quá kín kẽ }
         - weight: 1.4
           bad: true
@@ -111,6 +118,8 @@
       label: Quay vòng tiền, nuôi cuộc chơi lâu dài
       outcomes:
         - weight: 3
+          odds:
+            - { when: "facts.field == \"economics\"", mult: 1.4, why: "bạn rành tài chính và sổ sách" }
           text: Tiền vào ra đều đặn, phần hoa hồng chảy vào túi bạn không ngớt.
           effects: { money: 1.0, heat: 8 }
           skills: { deception: 1, commerce: 1 }
@@ -163,6 +172,8 @@
           skills: { stealth: 1 }
           deeds: [fraud]
           odds:
+            - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn biết cách làm giấy tờ cho trơn tru" }
+            - { when: "facts.field == \"it\"", mult: 1.3, why: "bạn xóa dấu vết trên mạng rất gọn" }
             - { when: "wealth >= 20", mult: 1.4, why: bạn đủ tiền mua một bộ hồ sơ sạch sẽ }
         - weight: 1
           bad: true
@@ -242,6 +253,7 @@
           skills: { deception: 2 }
           deeds: [fraud]
           odds:
+            - { when: "facts.field == \"economics\"", mult: 1.3, why: "bạn tính được dòng tiền đến từng khoản" }
             - { when: "skills.deception >= 40", mult: 1.6, why: bạn đạo diễn màn kịch không một vết xước }
         - weight: 2
           bad: true

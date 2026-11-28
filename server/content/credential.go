@@ -14,6 +14,11 @@ type Credential struct {
 	Recognition string  `yaml:"recognised_when"`
 	Study       string  `yaml:"study_when"`
 	Tuition     float64 `yaml:"tuition"`
+	// Level orders the schooling ladder (0 = off the ladder): a held Credential is not shown while a higher
+	// one of the ladder is held, though it still counts for the Occupations that ask for it.
+	Level int `yaml:"level"`
+	// Academic Credentials are earned only through the schooling cards, never studied for, bought or forged.
+	Academic    bool `yaml:"academic"`
 	recognition *vm.Program
 	study       *vm.Program
 }
@@ -38,7 +43,7 @@ func (b *Bundle) loadCredentials(raw []byte, bad func(error)) {
 			continue
 		}
 		if c.ID == "" || strings.Contains(c.ID, ":") || b.credentials[c.ID] != nil || c.Name == "" ||
-			c.Recognition == "" || c.Study == "" || c.Tuition < 0 || math.IsNaN(c.Tuition) || math.IsInf(c.Tuition, 0) {
+			c.Recognition == "" || c.Study == "" || c.Tuition < 0 || c.Level < 0 || math.IsNaN(c.Tuition) || math.IsInf(c.Tuition, 0) {
 			bad(fmt.Errorf("invalid or duplicate Credential %q", c.ID))
 		}
 		b.credentials[c.ID] = c

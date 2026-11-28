@@ -101,8 +101,8 @@ func (b *Bundle) loadOccupations(raw []byte, bad func(error)) {
 		return
 	}
 	b.Occupations, b.Retirement = file.Occupations, file.Retirement
-	if n := len(b.Occupations); n < 60 || n > 80 {
-		bad(fmt.Errorf("Occupation catalogue has %d entries, want 60–80", n))
+	if n := len(b.Occupations); n < 60 || n > 95 {
+		bad(fmt.Errorf("Occupation catalogue has %d entries, want 60–95", n))
 	}
 	b.occupations = make(map[string]*Occupation, len(file.Occupations))
 	proofPaths := make(map[string]bool)
