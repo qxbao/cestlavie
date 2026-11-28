@@ -22,45 +22,54 @@ func (l *Life) setHomeEnv(env *content.Env) {
 func (l *Life) homeAt(abroad bool) content.Home {
 	h := content.Home{Partner: "none"}
 	apart := l.apartRoles()
-	young := l.atHome()
 	for _, f := range l.figures {
 		if !f.Alive {
 			continue
 		}
-		away := apart[f.Role]
 		switch f.Role {
 		case content.RoleSpouse, content.RolePartner:
 			state := "spouse"
 			if f.Role == content.RolePartner {
 				state = "dating"
 			}
-			if away {
+			if apart[f.Role] {
 				state = "apart"
 			}
 			if h.Partner == "none" || state == "spouse" {
 				h.Partner = state
 			}
-			if !away {
-				h.With = append(h.With, f.Role)
-			}
-		case content.RoleMother, content.RoleFather, content.RoleSibling:
-			// Parents and siblings share the roof only while the Life is a child of the household.
-			// An aged parent moved in (late life, the `parent_care` fact) shares the roof of a grown Life too.
-			moved := f.Role != content.RoleSibling && l.facts[parentCareFact] == "together"
-			if !away && (young && !abroad || moved) {
-				h.With = append(h.With, f.Role)
-				if f.Role != content.RoleSibling {
-					h.Parents++
-				}
-			}
+		}
+		if !l.underRoof(f, apart, abroad) {
+			continue
+		}
+		h.With = append(h.With, f.Role)
+		switch f.Role {
+		case content.RoleMother, content.RoleFather:
+			h.Parents++
 		case content.RoleChild:
-			if !away && f.Age < l.leaveAge() {
-				h.With = append(h.With, f.Role)
-				h.ChildrenHere++
-			}
+			h.ChildrenHere++
 		}
 	}
 	return h
+}
+
+// underRoof reports whether a living family Figure shares the Life's home this year. Parents and siblings share it
+// only while the Life is a child of the household (an aged parent who moved in, the `parent_care` fact, shares a
+// grown Life's home too); a partner or spouse unless apart; a child until the leave age. Friends never do.
+func (l *Life) underRoof(f Figure, apart map[string]bool, abroad bool) bool {
+	if !f.Alive || apart[f.Role] {
+		return false
+	}
+	switch f.Role {
+	case content.RoleSpouse, content.RolePartner:
+		return true
+	case content.RoleMother, content.RoleFather, content.RoleSibling:
+		moved := f.Role != content.RoleSibling && l.facts[parentCareFact] == "together"
+		return l.atHome() && !abroad || moved
+	case content.RoleChild:
+		return f.Age < l.leaveAge()
+	}
+	return false
 }
 
 // inSchool: a school card is planned (college years, graduation), or the Life took the primary or lower

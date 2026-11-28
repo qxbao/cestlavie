@@ -321,14 +321,25 @@ func oneEditApart(a, b []rune) bool {
 }
 
 // nameTaken reports whether a newborn sibling or child would clash with the given name of the Life, a living
-// sibling or a living child.
+// parent, sibling or child.
 func (l *Life) nameTaken(given string) bool {
 	near := l.c.Life.Figures.Kin.Names.NearMinLen
 	if namesClash(l.identity.BirthName.Given, given, near) {
 		return true
 	}
 	return slices.ContainsFunc(l.figures, func(f Figure) bool {
-		return f.Alive && (f.Role == content.RoleSibling || f.Role == content.RoleChild) && namesClash(f.BirthName.Given, given, near)
+		return f.Alive && (f.Role == content.RoleSibling || f.Role == content.RoleChild || isParent(f.Role)) &&
+			namesClash(f.BirthName.Given, given, near)
+	})
+}
+
+func isParent(role string) bool { return role == content.RoleMother || role == content.RoleFather }
+
+// parentNameTaken reports whether the Life's own given name would clash with a living parent's.
+func (l *Life) parentNameTaken(given string) bool {
+	near := l.c.Life.Figures.Kin.Names.NearMinLen
+	return slices.ContainsFunc(l.figures, func(f Figure) bool {
+		return f.Alive && isParent(f.Role) && namesClash(f.BirthName.Given, given, near)
 	})
 }
 

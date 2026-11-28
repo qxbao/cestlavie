@@ -217,10 +217,13 @@ type FigureConfig struct {
 
 // FigureTexts are player-facing lines; {name} is replaced by the Figure's name.
 type FigureTexts struct {
-	Death    string `yaml:"death"`
-	Betrayal string `yaml:"betrayal"`
-	Child    string `yaml:"child"`
-	Meet     string `yaml:"meet"`
+	Death string `yaml:"death"`
+	// DeathAs is the death line per role, so the ledger says who the person was ("Cha bạn, {name}, qua đời.");
+	// a role without one uses Death.
+	DeathAs  map[string]string `yaml:"death_as"`
+	Betrayal string            `yaml:"betrayal"`
+	Child    string            `yaml:"child"`
+	Meet     string            `yaml:"meet"`
 }
 
 // Explain builds the one-line explanation shown after a roll.

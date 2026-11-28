@@ -46,8 +46,13 @@ type Figure struct {
 // Figures returns a copy of the roster (the living and the dead, in the order they appeared).
 func (l *Life) Figures() []Figure {
 	out := cloneFigures(l.figures)
-	if apart := l.apartRoles(); apart != nil {
-		for i := range out {
+	apart, abroad := l.apartRoles(), l.terr.ID != l.origin.Territory
+	for i := range out {
+		switch out[i].Role {
+		case content.RoleMother, content.RoleFather, content.RoleSibling, content.RoleChild, content.RoleSpouse, content.RolePartner:
+			// Apart follows the household context (home.go), so the caption never keeps a Life at home it has left.
+			out[i].Apart = out[i].Alive && !l.underRoof(l.figures[i], apart, abroad)
+		default:
 			out[i].Apart = out[i].Alive && apart[out[i].Role]
 		}
 	}
@@ -83,6 +88,9 @@ func (l *Life) bornInto(family BirthFamily) {
 		l.figures[0].takeSurname(father.Surname)
 	}
 	l.identity.BirthName = l.c.DrawName(newRand(mix(l.seed, 0, 11)), l.terr.ID, l.birthYear, l.origin.Sex, l.origin.Faith, l.origin.Standing, father)
+	for try := 1; try <= l.c.Life.Figures.Kin.Names.Retries && l.parentNameTaken(l.identity.BirthName.Given); try++ { // never a parent's name
+		l.identity.BirthName = l.c.DrawName(newRand(mix(l.seed, 1000+try, kinNameStream)), l.terr.ID, l.birthYear, l.origin.Sex, l.origin.Faith, l.origin.Standing, father)
+	}
 	l.identity.Name = l.identity.BirthName.Display
 	l.identity.Sex = l.origin.Sex
 	for n := l.rng.IntN(4); n > 0; n-- {
@@ -289,7 +297,11 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 		f.Age++
 		if l.rng.Float64() < m.Q(f.Age) {
 			f.Alive, l.figDirty = false, true
-			e := Entry{EventID: "figure_death", Text: text(cfg.Texts.Death, f.Name), Kind: KindSystem, Tone: content.ToneHard}
+			line := cfg.Texts.Death
+			if as := cfg.Texts.DeathAs[f.Role]; as != "" {
+				line = as
+			}
+			e := Entry{EventID: "figure_death", Text: text(line, f.Name), Kind: KindSystem, Tone: content.ToneHard}
 			if h, r := l.grief(*f); h != 0 { // losing someone close hurts, by closeness and years together
 				l.apply(content.StatHappiness, h)
 				e.Effects = []Effect{{Stat: content.StatHappiness, Delta: h}}
