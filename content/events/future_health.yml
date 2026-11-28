@@ -39,6 +39,8 @@
           effects: { relations: 5, health: -4, happiness: 1 }
         - weight: 1
           bad: true
+          odds:
+            - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
           text: "Bạn lây bệnh từ người thân. Nằm liệt giường nhiều ngày, bạn mới hiểu thế nào là yếu ớt."
           effects: { health: -10, relations: 3, happiness: -3 }
     - id: isolate
@@ -90,6 +92,8 @@
       outcomes:
         - weight: 1
           bad: true
+          odds:
+            - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
           text: "Bạn chần chừ quá lâu và nhiễm bệnh trước khi kịp tiêm. Bạn ốm khá nặng nhiều ngày."
           effects: { health: -8, happiness: -3 }
         - weight: 2

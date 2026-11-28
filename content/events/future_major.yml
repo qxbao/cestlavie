@@ -1,0 +1,480 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Defining events of the World Line (content plan, units C2 and F4): one `salience: major` card per scenario, the
+# year the scenario reaches the Life's Territory. It is drawn before ordinary cards and skips the event-chance roll,
+# so every Life that lives through the scenario meets it once. Outcomes read `unrest`, which the scenarios add to the
+# Territory–year (content/future/scenarios.yml): the more unrest, the likelier the hard outcome.
+# Fiction about the future: no real living people, companies or parties are named. All cards are draft.
+
+- id: future_major_regional_war
+  status: draft
+  scenario: regional_war
+  salience: major
+  once: true
+  scene: [night, fire]
+  title: "Tiếng súng ở vùng biên"
+  text: "Đài báo tin giao tranh đã nổ ra dọc biên giới. Đoàn xe chở lính nối nhau chạy qua thị trấn, giá gạo tăng gấp đôi chỉ sau một tuần, nhà nào cũng bàn chuyện ở lại hay đi."
+  when: "year >= 2025 && age >= 10"
+  weight: 1
+  choices:
+    - id: stay
+      label: "Ở lại, tích trữ lương thực"
+      outcomes:
+        - weight: 3
+          text: "Bạn chất gạo và nước đầy góc nhà. Mấy tháng đầu căng thẳng, nhưng chiến sự không lan tới chỗ bạn."
+          effects: { money: -0.1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Chiến sự tràn tới gần hơn ai ngờ. Đêm nào cũng có tiếng nổ, cả nhà ngủ dưới hầm, người gầy rộc đi."
+          effects: { health: -4, happiness: -5, money: -0.2 }
+          odds:
+            - { when: "unrest >= 0.4", mult: 2, why: "vùng của bạn đang rối ren, chiến sự dễ lan tới" }
+    - id: leave
+      label: "Đưa cả nhà về nơi xa biên giới"
+      outcomes:
+        - weight: 2
+          text: "Bạn thuê chỗ trọ ở một thành phố xa, làm lại từ đầu. Thiếu thốn đủ đường, nhưng cả nhà còn nguyên vẹn."
+          effects: { money: -0.3, happiness: -2, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Đường sơ tán kẹt cứng, xe đổ dọc đường. Bạn tới nơi sau nhiều ngày, mang theo được rất ít."
+          effects: { money: -0.5, health: -3, happiness: -3 }
+          odds:
+            - { when: "unrest >= 0.4", mult: 1.5, why: "người sơ tán quá đông, đường sá hỗn loạn" }
+    - id: help
+      label: "Tình nguyện giúp người sơ tán"
+      when: "age >= 16"
+      outcomes:
+        - weight: 2
+          text: "Bạn phát nước và chăn ở trạm đón người sơ tán. Những gương mặt mệt lả ấy, bạn nhớ rất lâu."
+          effects: { relations: 3, renown: 1, happiness: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Trạm đón bị pháo kích gần đó. Bạn thoát được, nhưng nhiều đêm sau vẫn giật mình tỉnh giấc."
+          effects: { health: -3, happiness: -4 }
+          deeds: [service]
+
+- id: future_major_great_power_standoff
+  status: draft
+  scenario: great_power_standoff
+  salience: major
+  once: true
+  scene: [city, day]
+  title: "Hàng rào giữa các cường quốc"
+  text: "Các cường quốc lần lượt cấm vận nhau. Hàng ngoại biến khỏi kệ, giá điện thoại và thuốc men nhảy vọt, nhà máy gần nhà bạn mất đơn hàng lớn nhất."
+  when: "year >= 2025 && age >= 12"
+  weight: 1
+  choices:
+    - id: tighten
+      label: "Thắt lưng buộc bụng chờ qua cơn"
+      outcomes:
+        - weight: 2
+          text: "Cả nhà cắt bớt mọi khoản chi. Cuộc sống chật vật hơn, nhưng vẫn xoay xở được."
+          effects: { money: -0.1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Cơn khó kéo dài hơn mọi dự đoán. Khoản tiết kiệm vơi dần, bạn phải vay để trả tiền nhà."
+          effects: { money: -0.3, happiness: -3 }
+          odds:
+            - { when: "unrest >= 0.4", mult: 1.5, why: "lòng người bất an, kinh tế càng khó gượng dậy" }
+    - id: trade
+      label: "Tìm đường buôn hàng bị cấm vận"
+      when: "age >= 18"
+      outcomes:
+        - weight: 2
+          text: "Hàng khan hiếm nên lãi rất cao. Bạn kiếm được một khoản, nhưng luôn phải nhìn trước ngó sau."
+          effects: { money: 0.4, heat: 4 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: "Lô hàng bị bắt ở cửa khẩu. Bạn mất trắng tiền vốn và bị gọi lên làm việc nhiều lần."
+          effects: { money: -0.4, heat: 8, happiness: -3 }
+          deeds: [trade]
+
+- id: future_major_heat_waves
+  status: draft
+  scenario: heat_waves
+  salience: major
+  once: true
+  scene: [summer, day]
+  title: "Mùa hè không như mọi năm"
+  text: "Đợt nóng đầu tiên kéo dài suốt ba tuần. Đường nhựa chảy mềm, bệnh viện kê thêm giường ngoài hành lang, và người ta bắt đầu nói rằng từ nay mùa hè nào cũng sẽ như thế."
+  when: "year >= 2025 && age >= 6"
+  weight: 1
+  choices:
+    - id: adapt
+      label: "Sửa lại nhà cho mát"
+      outcomes:
+        - weight: 2
+          text: "Bạn che thêm mái, trồng cây quanh nhà, đổi giờ làm sang sáng sớm. Những mùa hè sau dễ thở hơn hẳn."
+          effects: { money: -0.15, health: 1 }
+        - weight: 1
+          text: "Tiền sửa nhà tốn hơn dự tính, nhưng ít ra người già trong nhà qua được mùa nóng."
+          effects: { money: -0.25, relations: 1 }
+    - id: endure
+      label: "Cố chịu như mọi năm"
+      outcomes:
+        - weight: 2
+          text: "Bạn chịu được, chỉ thấy người mệt rã rời suốt mấy tháng."
+          effects: { health: -2 }
+        - weight: 1
+          bad: true
+          text: "Một buổi trưa bạn lả đi giữa đường vì say nắng. Hàng xóm đưa bạn vào viện kịp lúc."
+          effects: { health: -5, money: -0.1 }
+
+- id: future_major_rising_seas
+  status: draft
+  scenario: rising_seas
+  salience: major
+  once: true
+  scene: [village, flood]
+  title: "Nước mặn vào đồng"
+  text: "Triều cường năm nay tràn qua đê, nước mặn ngấm vào ruộng và giếng. Cả vùng bàn nhau chuyện đắp đê cao hơn, đổi giống cây, hay bỏ quê lên thành phố."
+  when: "year >= 2025 && age >= 10"
+  weight: 1
+  choices:
+    - id: dike
+      label: "Góp sức đắp đê giữ làng"
+      outcomes:
+        - weight: 2
+          text: "Cả làng xúm vào đắp đê suốt mùa khô. Đê giữ được vài năm, và người làng gắn bó với nhau hơn."
+          effects: { relations: 3, health: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Đê mới vỡ ngay mùa triều đầu tiên. Công sức cả năm trôi theo nước."
+          effects: { happiness: -4, money: -0.2 }
+          odds:
+            - { when: "unrest >= 0.3", mult: 1.5, why: "tiền làm đê bị thất thoát giữa lúc lòng người rối ren" }
+    - id: switch
+      label: "Chuyển sang nuôi tôm, trồng cây chịu mặn"
+      outcomes:
+        - weight: 2
+          text: "Năm đầu thất bát, năm sau bắt đầu có thu. Bạn học được nghề mới từ chính cái khó."
+          effects: { money: -0.1, knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Dịch bệnh làm chết cả vụ tôm. Bạn còn lại món nợ vay mua giống."
+          effects: { money: -0.4, happiness: -3 }
+    - id: move
+      label: "Bỏ quê lên thành phố"
+      outcomes:
+        - weight: 1
+          text: "Bạn lên thành phố thuê một phòng trọ nhỏ. Mỗi lần nhớ quê, bạn biết cánh đồng ấy giờ đã thành bãi nước."
+          effects: { happiness: -3, money: -0.2 }
+
+- id: future_major_great_drought
+  status: draft
+  scenario: great_drought
+  salience: major
+  once: true
+  scene: [famine, day]
+  title: "Năm không có mưa"
+  text: "Mùa mưa thứ hai liên tiếp không đến. Ruộng nứt nẻ, kho thóc cạn, giá lương thực mỗi tuần một khác. Người ta xếp hàng từ sáng sớm trước cửa hàng gạo."
+  when: "year >= 2025 && age >= 6"
+  weight: 1
+  choices:
+    - id: share
+      label: "Chia phần lương thực với hàng xóm"
+      outcomes:
+        - weight: 2
+          text: "Bữa cơm nhà bạn mỏng đi, nhưng nhà bên cạnh qua được mùa đói. Họ không bao giờ quên."
+          effects: { health: -2, relations: 4 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Gạo cạn trước khi mùa đói qua. Cả nhà phải ăn cháo loãng suốt mấy tháng."
+          effects: { health: -5, relations: 2 }
+          deeds: [charity]
+          odds:
+            - { when: "unrest >= 0.4", mult: 1.5, why: "gạo cứu trợ bị cướp dọc đường" }
+    - id: hoard
+      label: "Giữ kín phần của nhà mình"
+      outcomes:
+        - weight: 2
+          text: "Nhà bạn đủ ăn. Bạn tránh nhìn vào mắt những người xếp hàng ngoài kia."
+          effects: { health: -1, relations: -2 }
+        - weight: 1
+          bad: true
+          text: "Có kẻ biết nhà bạn còn gạo. Một đêm cửa bị phá, kho trống trơn."
+          effects: { health: -3, money: -0.2, happiness: -4 }
+          odds:
+            - { when: "unrest >= 0.4", mult: 2, why: "đói kém đẩy người ta tới chỗ liều lĩnh" }
+    - id: city
+      label: "Lên thành phố tìm việc"
+      when: "age >= 16"
+      outcomes:
+        - weight: 2
+          text: "Bạn làm thuê đủ nghề ở thành phố, gửi được ít tiền về nhà mỗi tháng."
+          effects: { money: 0.1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Thành phố đầy người đói như bạn. Việc không có, bạn ngủ ở bến xe nhiều tuần liền."
+          effects: { health: -4, happiness: -4 }
+
+- id: future_major_machine_upheaval
+  status: draft
+  scenario: machine_upheaval
+  salience: major
+  once: true
+  scene: [city, desk]
+  title: "Ngày máy móc biết nghĩ"
+  text: "Chỉ trong vài năm, máy móc làm thay được phần lớn việc viết, tính toán, dịch thuật và trả lời khách. Văn phòng nơi người quen của bạn làm việc cho thôi việc một nửa số người trong một tháng."
+  when: "year >= 2025 && age >= 14"
+  weight: 1
+  choices:
+    - id: learn
+      label: "Học cách dùng máy cho việc của mình"
+      outcomes:
+        - weight: 2
+          text: "Bạn mày mò từng tối. Vài tháng sau, bạn làm được việc của ba người, và giữ được chỗ đứng."
+          effects: { knowledge: 2, money: 0.1 }
+        - weight: 1
+          bad: true
+          text: "Bạn học nhanh, nhưng máy học còn nhanh hơn. Kỹ năng mới vừa thạo đã lỗi thời."
+          effects: { knowledge: 1, happiness: -3 }
+    - id: hands
+      label: "Chuyển sang nghề làm bằng tay"
+      outcomes:
+        - weight: 2
+          text: "Bạn theo học một nghề sửa chữa. Thu nhập không cao, nhưng máy móc chưa thay được đôi tay bạn."
+          effects: { money: -0.1, happiness: 1 }
+        - weight: 1
+          text: "Nghề tay chân đông người chuyển sang quá, giá công rẻ dần. Bạn vẫn có việc, chỉ là vất vả hơn."
+          effects: { money: -0.2, health: -1 }
+    - id: protest
+      label: "Xuống đường cùng những người mất việc"
+      when: "age >= 18"
+      outcomes:
+        - weight: 2
+          text: "Đoàn người kéo dài nhiều dãy phố. Bạn chẳng đổi được gì ngay, nhưng biết mình không đơn độc."
+          effects: { relations: 2, heat: 3 }
+        - weight: 1
+          bad: true
+          text: "Cuộc tuần hành bị giải tán. Tên bạn nằm trong danh sách những người bị gọi lên làm việc."
+          effects: { heat: 8, happiness: -2 }
+          odds:
+            - { when: "unrest >= 0.3", mult: 2, why: "chính quyền đang dè chừng mọi đám đông" }
+
+- id: future_major_machine_abundance
+  status: draft
+  scenario: machine_abundance
+  salience: major
+  once: true
+  scene: [city, day]
+  title: "Tuần làm việc ba ngày"
+  text: "Máy móc làm ra của cải nhiều tới mức nhà nước chia một phần cho mọi người dân mỗi tháng. Nhiều nơi chuyển sang tuần làm ba ngày. Lần đầu tiên trong đời, bạn có nhiều thời gian hơn mình biết dùng."
+  when: "year >= 2025 && age >= 14"
+  weight: 1
+  choices:
+    - id: family
+      label: "Dành thời gian cho gia đình"
+      outcomes:
+        - weight: 2
+          text: "Bạn nấu cơm tối mỗi ngày, đưa đón người thân, ngồi nghe ông bà kể chuyện. Nhà cửa ấm lên thấy rõ."
+          effects: { relations: 4, happiness: 3 }
+        - weight: 1
+          text: "Ở nhà nhiều, chuyện va chạm cũng nhiều. Mất một thời gian cả nhà mới quen nhịp sống mới."
+          effects: { relations: 1, happiness: 1 }
+    - id: craft
+      label: "Học một môn nghệ thuật hay một nghề cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn theo học gốm, đàn hay mộc, thứ việc mà xưa nay chẳng bao giờ có thời gian. Đôi tay bạn khéo dần."
+          effects: { happiness: 3, knowledge: 1 }
+    - id: drift
+      label: "Không biết làm gì với thời gian rảnh"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Ngày dài lê thê. Bạn ngủ muộn, dậy muộn, thấy mình trôi đi giữa một cuộc sống chẳng thiếu thứ gì."
+          effects: { happiness: -3 }
+
+- id: future_major_new_pandemic
+  status: draft
+  scenario: new_pandemic
+  salience: major
+  once: true
+  scene: [city, night]
+  title: "Đại dịch tới"
+  text: "Trường học đóng cửa, chuyến bay bị hủy, loa phát thanh nhắc mọi người ở trong nhà. Một chủng vi-rút mới đang lan nhanh hơn mọi lần trước."
+  when: "year >= 2025 && age >= 6"
+  weight: 1
+  choices:
+    - id: home
+      label: "Ở yên trong nhà"
+      outcomes:
+        - weight: 2
+          text: "Bạn ở trong nhà suốt mấy tháng, chỉ ra ngoài mua đồ ăn. Bạn không nhiễm bệnh, chỉ thấy lòng bức bối."
+          effects: { happiness: -3, money: -0.1 }
+        - weight: 1
+          bad: true
+          text: "Bệnh vẫn lọt được vào nhà. Bạn sốt cao nhiều ngày, phải mất cả năm mới lại sức."
+          effects: { health: -6, money: -0.1 }
+    - id: frontline
+      label: "Xung phong giúp khu cách ly"
+      when: "age >= 18"
+      outcomes:
+        - weight: 2
+          text: "Bạn chuyển đồ ăn, khử trùng, trực điện thoại suốt mùa dịch. Mệt nhoài, nhưng bạn biết mình đã có ích."
+          effects: { relations: 3, renown: 2, health: -2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn nhiễm bệnh sau vài tuần ở khu cách ly. Bạn qua khỏi, nhưng phổi yếu đi từ đó."
+          effects: { health: -7, renown: 1 }
+          deeds: [service]
+    - id: ignore
+      label: "Vẫn đi lại làm ăn như thường"
+      when: "age >= 16"
+      outcomes:
+        - weight: 1
+          text: "Bạn kiếm được trong lúc người khác đóng cửa, và may mắn không bị lây."
+          effects: { money: 0.2, relations: -2 }
+        - weight: 2
+          bad: true
+          text: "Bạn nhiễm bệnh và lây cho cả nhà. Ai cũng qua khỏi, nhưng không ai quên chuyện đó."
+          effects: { health: -5, relations: -4, money: -0.1 }
+          odds:
+            - { when: "unrest >= 0.3", mult: 1.3, why: "bệnh viện quá tải, người bệnh khó được chữa kịp" }
+
+- id: future_major_antibiotic_crisis
+  status: draft
+  scenario: antibiotic_crisis
+  salience: major
+  once: true
+  scene: [day]
+  title: "Khi thuốc không còn công hiệu"
+  text: "Bác sĩ trên tivi nói thẳng: nhiều loại kháng sinh đã hết tác dụng. Một vết xước nhiễm trùng, một ca mổ ruột thừa bỗng trở thành chuyện sống chết."
+  when: "year >= 2025 && age >= 10"
+  weight: 1
+  choices:
+    - id: careful
+      label: "Giữ gìn cẩn thận từng vết thương nhỏ"
+      outcomes:
+        - weight: 2
+          text: "Bạn rửa tay, băng bó, tránh những chỗ đông người khi có dịch. Thói quen ấy giữ bạn khỏe nhiều năm."
+          effects: { health: 2 }
+        - weight: 1
+          bad: true
+          text: "Dù cẩn thận, một vết thương ở chân vẫn nhiễm trùng. Bạn nằm viện cả tháng mới qua."
+          effects: { health: -5, money: -0.2 }
+    - id: buy
+      label: "Tìm mua thuốc ngoài luồng để dành"
+      outcomes:
+        - weight: 1
+          text: "Bạn mua được vài hộp thuốc với giá cắt cổ, cất kỹ trong tủ."
+          effects: { money: -0.2 }
+        - weight: 1
+          bad: true
+          text: "Thuốc mua ngoài luồng là thuốc giả. Bạn mất tiền mà không biết lúc cần đến sẽ ra sao."
+          effects: { money: -0.2, happiness: -2 }
+
+- id: future_major_financial_crash
+  status: draft
+  scenario: financial_crash
+  salience: major
+  once: true
+  scene: [city, ledger]
+  title: "Ngày ngân hàng đóng cửa"
+  text: "Sáng thứ Hai, người ta xếp hàng dài trước các ngân hàng mà cửa vẫn đóng im ỉm. Giá nhà, giá cổ phiếu rơi tự do, công ty nối nhau phá sản."
+  when: "year >= 2025 && age >= 16"
+  weight: 1
+  choices:
+    - id: hold
+      label: "Giữ nguyên, chờ thị trường hồi lại"
+      outcomes:
+        - weight: 2
+          text: "Bạn nghiến răng chờ. Vài năm sau mọi thứ hồi lại phần nào, dù không còn như cũ."
+          effects: { money: -0.2, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Thị trường không hồi lại kịp. Khoản dành dụm nhiều năm của bạn mất quá nửa."
+          effects: { money: -0.5, happiness: -4 }
+          odds:
+            - { when: "unrest >= 0.4", mult: 1.5, why: "lòng tin cạn kiệt, người ta rút tiền ồ ạt" }
+    - id: cash
+      label: "Rút hết những gì còn rút được"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng xếp hàng từ nửa đêm và rút được một phần. Số tiền mặt ấy giúp cả nhà qua năm khó."
+          effects: { money: -0.1, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Tới lượt bạn thì ngân hàng thông báo ngừng chi trả. Bạn về tay không."
+          effects: { money: -0.3, happiness: -3 }
+    - id: buy_cheap
+      label: "Gom mua tài sản lúc giá rẻ"
+      outcomes:
+        - weight: 1
+          text: "Bạn liều bỏ tiền mua khi ai cũng bán tháo. Mười năm sau, đó là quyết định khôn ngoan nhất đời bạn."
+          effects: { money: 0.5 }
+        - weight: 2
+          bad: true
+          text: "Giá còn rơi tiếp, sâu hơn mọi dự đoán. Bạn mắc kẹt với những thứ chẳng ai muốn mua."
+          effects: { money: -0.5, happiness: -3 }
+
+- id: future_major_clean_energy_boom
+  status: draft
+  scenario: clean_energy_boom
+  salience: major
+  once: true
+  scene: [day, clear]
+  title: "Những mái nhà lợp pin mặt trời"
+  text: "Pin mặt trời rẻ tới mức nhà nào cũng lắp được. Nhà máy pin mới mở gần thị trấn tuyển người ồ ạt, còn mỏ than cũ thông báo đóng cửa."
+  when: "year >= 2025 && age >= 14"
+  weight: 1
+  choices:
+    - id: install
+      label: "Lắp pin cho nhà mình"
+      outcomes:
+        - weight: 2
+          text: "Hóa đơn điện nhà bạn gần như về không. Bạn còn bán lại được điện thừa cho lưới điện."
+          effects: { money: 0.1, happiness: 1 }
+        - weight: 1
+          text: "Thợ lắp làm ẩu, mái dột mấy mùa mưa liền. Nhưng điện thì vẫn rẻ."
+          effects: { money: -0.05 }
+    - id: job
+      label: "Xin vào làm ở nhà máy pin"
+      when: "age >= 18"
+      outcomes:
+        - weight: 2
+          text: "Bạn được nhận, học thêm việc mới, lương khá hơn chỗ cũ."
+          effects: { money: 0.15, knowledge: 1 }
+        - weight: 1
+          text: "Nhà máy chỉ tuyển người trẻ có bằng. Bạn về lại chỗ làm cũ, lòng hơi tiếc."
+          effects: { happiness: -1 }
+    - id: miners
+      label: "Lo cho những người thợ mỏ sắp mất việc"
+      outcomes:
+        - weight: 1
+          text: "Bạn góp sức mở những khóa dạy nghề cho thợ mỏ. Không phải ai cũng chuyển được nghề, nhưng nhiều người đã bắt đầu lại."
+          effects: { relations: 3 }
+          deeds: [service]
+
+- id: future_major_medical_breakthrough
+  status: draft
+  scenario: medical_breakthrough
+  salience: major
+  once: true
+  scene: [day]
+  title: "Phương thuốc mới"
+  text: "Báo chí đưa tin những liệu pháp mới chữa được nhiều bệnh từng vô phương, từ ung thư tới suy tim. Bệnh viện tỉnh cũng bắt đầu nhận chữa."
+  when: "year >= 2025 && age >= 10"
+  weight: 1
+  choices:
+    - id: checkup
+      label: "Đưa người thân đi khám lại"
+      outcomes:
+        - weight: 2
+          text: "Căn bệnh từng bị coi là hết cách của người nhà bạn giờ có thuốc chữa. Cả nhà như được sống thêm một lần."
+          effects: { happiness: 4, relations: 2, money: -0.1 }
+        - weight: 1
+          text: "Thuốc mới còn đắt, chưa đến lượt nhà bạn. Nhưng lần đầu tiên, bạn thấy có chút hy vọng."
+          effects: { happiness: 1 }
+    - id: doubt
+      label: "Chờ xem thêm đã"
+      outcomes:
+        - weight: 1
+          text: "Bạn vốn không tin những lời quảng cáo. Vài năm sau, khi thuốc đã thành bình thường, bạn mới đi khám."
+          effects: { health: 1 }

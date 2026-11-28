@@ -680,7 +680,17 @@ func goldenAfterlifeMoney(t *testing.T, c *content.Bundle, recorded uint64) map[
 			return false
 		}
 		bribe, err := d.s.Choose(d.s.AfterlifeMoneyOptions()[i].ChoiceID)
-		return err == nil && len(bribe) == 1 && len(bribe[0].Effects) == 1
+		if err != nil || len(bribe) != 1 || len(bribe[0].Effects) != 1 {
+			return false
+		}
+		// the paid Rebirth Gate option is a chance roll: the seed must also be one where it takes
+		d.openGate()
+		j := slices.IndexFunc(d.s.AfterlifeMoneyOptions(), func(o engine.AfterlifeSpendOption) bool { return o.ID == "buy_rebirth_gate" && o.Affordable })
+		if j < 0 {
+			return false
+		}
+		paid, err := d.s.Choose(d.s.AfterlifeMoneyOptions()[j].ChoiceID)
+		return err == nil && len(paid) == 2 && d.s.Stage() == engine.StagePotion
 	})
 	d := richTenCourts(t, c, seed)
 	if d == nil {

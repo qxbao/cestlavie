@@ -193,6 +193,8 @@
           text: "Buổi đối chiếu biến thành cuộc kể tội nhau, chẳng ai chịu nhún. Đêm đó, hai người nằm quay lưng ra hai mép giường."
           effects: { happiness: -2 }
           partner: { bond: -4 }
+          odds:
+            - { when: 'temperament == "calm"', mult: 0.75, why: "bạn vốn điềm đạm, giữ giọng nhẹ nên khỏi cãi nhau" }
     - id: side_income
       label: "Cả hai cùng tìm thêm nguồn thu"
       outcomes:
@@ -614,6 +616,8 @@
           effects: { happiness: -1, money: -0.02 }
           partner: { bond: -4 }
           facts: { set: [cohabiting] }
+          odds:
+            - { when: 'temperament == "impetuous"', mult: 1.3, why: "bạn vốn bốc đồng, dọn về ở chung quá vội" }
     - id: apart
       label: "Giữ nhà riêng, gặp nhau như cũ"
       outcomes:

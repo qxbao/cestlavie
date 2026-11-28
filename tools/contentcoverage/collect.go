@@ -167,6 +167,10 @@ func load(dir string) (*corpus, error) {
 				for _, t := range s.Territories {
 					if t != content.AllTerritories {
 						cd.Territories = appendUnique(cd.Territories, t)
+						continue
+					}
+					for _, id := range territoryIDs { // a scenario of every Territory counts in every row
+						cd.Territories = appendUnique(cd.Territories, id)
 					}
 				}
 				if len(cd.Periods) == 0 {

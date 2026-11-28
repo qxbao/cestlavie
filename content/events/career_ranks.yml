@@ -15,6 +15,7 @@
           effects: { power: 9, renown: 3, money: 0.3 }
           odds:
             - { when: "knowledge >= 50", mult: 1.4, why: kiến thức của bạn hơn hẳn đối thủ }
+            - { when: 'temperament == "steadfast"', mult: 1.25, why: "bạn vốn kiên định, công việc bền bỉ nên được ghi nhận" }
         - weight: 2
           bad: true
           text: Kẻ có thế lực hơn nẫng tay trên việc ấy ngay trước mắt bạn.
@@ -497,6 +498,8 @@
           bad: true
           text: Chủ ruộng nhăn mặt, lần sau ít gọi bạn hơn.
           effects: { relations: -2 }
+          odds:
+            - { when: 'temperament == "steadfast"', mult: 1.2, why: "bạn vốn kiên định, đòi đến cùng nên chủ ruộng phật ý" }
 
 - id: work_rice_farmer_water_turn
   status: reviewed
@@ -516,6 +519,9 @@
           bad: true
           text: Hai bên to tiếng giữa bờ ruộng. Nước thì sang, nhưng lời qua tiếng lại còn đọng mãi.
           effects: { relations: -3 }
+          odds:
+            - { when: 'temperament == "calm"', mult: 0.7, why: "bạn vốn điềm đạm, nói chuyện nhẹ nhàng với chủ thửa bên cạnh" }
+            - { when: 'temperament == "impetuous"', mult: 1.3, why: "bạn vốn bốc đồng, dễ to tiếng giữa bờ ruộng" }
     - id: elder
       label: Nhờ người lớn tuổi trong xóm phân xử
       outcomes:
@@ -544,10 +550,14 @@
         - weight: 2
           text: Giống mới cho bông nặng hơn hẳn. Người trong xóm kéo sang xem ruộng bạn.
           effects: { money: 0.3, renown: 1 }
+          odds:
+            - { when: 'temperament == "curious"', mult: 1.3, why: "bạn vốn ham tìm hiểu, hỏi kỹ cách trồng giống mới" }
         - weight: 1
           bad: true
           text: Giống mới không hợp đất, lúa lép nhiều. Bạn mất một phần vụ.
           effects: { money: -0.3 }
+          odds:
+            - { when: 'temperament == "curious"', mult: 1.2, why: "bạn vốn ham tìm hiểu, hay thử thứ mới khi chưa chắc hợp đất" }
 
 - id: work_fisher_net_torn
   status: reviewed
@@ -594,10 +604,15 @@
         - weight: 1
           text: Bạn thả được mẻ lớn rồi kịp quay vào trước khi biển đổi.
           effects: { money: 0.4 }
+          odds:
+            - { when: 'temperament == "impetuous"', mult: 1.2, why: "bạn vốn bốc đồng, quyết nhanh nên kịp thả mẻ lớn" }
         - weight: 2
           bad: true
           text: Gió quật tới khi thuyền còn xa bờ. Bạn vất vả lắm mới đưa được thuyền về, cá đành bỏ lại gần hết.
           effects: { health: -5, money: -0.2 }
+          odds:
+            - { when: 'temperament == "cautious"', mult: 0.7, why: "bạn vốn thận trọng, nhìn trời kỹ trước khi ra khơi" }
+            - { when: 'temperament == "impetuous"', mult: 1.3, why: "bạn vốn bốc đồng, thấy cá nhiều là ra khơi ngay" }
 
 - id: work_carpenter_warped_wood
   status: reviewed
@@ -764,6 +779,8 @@
           bad: true
           text: Một người ngất xỉu giữa đường hầm. Cả ca phải khiêng người ấy ra, bạn cũng ho mấy ngày liền.
           effects: { health: -5 }
+          odds:
+            - { when: 'temperament == "steadfast"', mult: 1.25, why: "bạn vốn kiên định, cố làm nốt dù thấy khó thở" }
 
 - id: work_miner_ore_count
   status: reviewed
@@ -879,10 +896,14 @@
         - weight: 2
           text: Quản lý chịu tăng từng chút một. Mọi người trong xưởng nhớ bạn đã dám lên tiếng.
           effects: { relations: 2, renown: 1 }
+          odds:
+            - { when: 'temperament == "outgoing"', mult: 1.25, why: "bạn vốn cởi mở, rủ được mọi người cùng lên tiếng" }
         - weight: 1
           bad: true
           text: Quản lý gạt phắt đi, ghi tên bạn vào sổ những người hay sinh sự.
           effects: { relations: -2 }
+          odds:
+            - { when: 'temperament == "calm"', mult: 1.25, why: "bạn vốn điềm đạm, ít khi gây sức ép nên quản lý gạt đi" }
     - id: work_harder
       label: Chịu khó làm thêm
       outcomes:
@@ -909,6 +930,8 @@
           bad: true
           text: Món ấy nhạt quá, vài khách trả lại. Bạn đỏ mặt nhìn mâm đồ ăn bị trả lại.
           effects: { happiness: -2 }
+          odds:
+            - { when: 'temperament == "curious"', mult: 1.25, why: "bạn vốn ham tìm hiểu, hay thử món lạ khi chưa chắc tay" }
     - id: run_out
       label: Nhờ người chạy đi mua thêm
       outcomes:
@@ -940,6 +963,8 @@
           bad: true
           text: Vài hôm sau, quán đối diện bán món y hệt. Chủ bếp nhìn bạn rất lâu.
           effects: { relations: -3, renown: -2 }
+          odds:
+            - { when: 'temperament == "outgoing"', mult: 1.3, why: "bạn vốn cởi mở, lỡ kể thừa với người ngoài" }
 
 - id: work_shop_assistant_extra_change
   status: reviewed
@@ -1045,6 +1070,8 @@
           bad: true
           text: Chỉ huy cho rằng bạn nhút nhát, ghi lại trong sổ của đơn vị.
           effects: { renown: -2 }
+          odds:
+            - { when: 'temperament == "cautious"', mult: 1.25, why: "bạn vốn thận trọng, hay nêu điều chưa chắc nên bị cho là nhút nhát" }
 
 - id: work_reporter_anonymous_source
   status: reviewed
@@ -1066,6 +1093,8 @@
           bad: true
           text: Bài đăng xong, nơi bị nhắc tới tìm cách dò ra người kể. Bạn lo lắng suốt mấy tuần.
           effects: { heat: 5, happiness: -2 }
+          odds:
+            - { when: 'temperament == "outgoing"', mult: 1.25, why: "bạn vốn cởi mở, dễ lỡ lời nên người kể bị lộ" }
     - id: name_it
       label: Hỏi xin được ghi rõ tên để bài thêm sức nặng
       outcomes:
@@ -1098,6 +1127,8 @@
           bad: true
           text: Hôm sau có người gửi thư đính chính. Bạn phải đăng cải chính ngay trang báo.
           effects: { renown: -4 }
+          odds:
+            - { when: 'temperament == "cautious"', mult: 0.7, why: "bạn vốn thận trọng, thà trễ giờ còn hơn viết bừa" }
 
 - id: work_school_teacher_slow_pupil
   status: reviewed
@@ -1167,6 +1198,8 @@
         - weight: 1
           text: Đốc công bảo bạn lề mề, cắt bớt một phần công buổi ấy.
           effects: { money: -0.1 }
+          odds:
+            - { when: 'temperament == "calm"', mult: 1.2, why: "bạn vốn điềm đạm, ít khi lên tiếng nên đốc công cho là lề mề" }
     - id: carry
       label: Cứ hai người vác cho nhanh
       outcomes:
@@ -1241,6 +1274,8 @@
         - weight: 2
           text: Bạn giao kịp, người nhận cảm ơn rối rít, còn mời bạn nước nóng.
           effects: { money: 0.1, relations: 1 }
+          odds:
+            - { when: 'temperament == "impetuous"', mult: 1.2, why: "bạn vốn bốc đồng, liều lội qua nên kịp hẹn" }
         - weight: 1
           bad: true
           text: Nước kéo mạnh hơn bạn nghĩ. Bạn ướt từ đầu đến chân, gói hàng sũng nước.
@@ -1401,6 +1436,8 @@
           bad: true
           text: Họ thua tiếp rồi biến mất. Sòng mất khoản tiền và bạn phải gánh nửa phần.
           effects: { money: -0.4, heat: 2 }
+          odds:
+            - { when: 'temperament == "outgoing"', mult: 1.25, why: "bạn vốn cởi mở, dễ tin người nên cho ghi nợ" }
 
 - id: work_mechanic_odd_noise
   status: reviewed
@@ -1418,6 +1455,8 @@
           text: Bạn tìm ra ổ bi mòn và thay kịp. Chủ máy vừa lòng vì lỗi nhỏ đã được sửa trước khi thành lỗi lớn.
           skills: { craft: 1 }
           effects: { renown: 1 }
+          odds:
+            - { when: 'temperament == "curious"', mult: 1.3, why: "bạn vốn ham tìm hiểu, tháo ra là muốn biết cho tới cùng" }
         - weight: 1
           text: Mất cả buổi mà vẫn chưa tìm ra, bạn đành nhắn chủ máy theo dõi thêm.
           effects: { knowledge: 1 }
