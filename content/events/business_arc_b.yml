@@ -8,24 +8,24 @@
 # --- A hard year with a named cause ----------------------------------------------------------------------------------
 - id: biz_hard_big_store
   status: draft
-  title: "Cửa hàng lớn mở gần cơ nghiệp"
-  text: "Một cửa hàng lớn vừa khai trương ở đầu phố, bày đủ thứ giống hàng bạn bán, giá thấp hơn thấy rõ. Khách quen vẫn ghé, nhưng khách mới ít hẳn."
+  title: "Cửa hàng lớn mở đầu phố"
+  text: "Cửa hàng lớn vừa khai trương đầu phố, bày đủ thứ giống hệt hàng nhà bạn mà giá rẻ hơn thấy rõ. Khách quen vẫn ghé, nhưng khách vãng lai thưa hẳn."
   when: 'len(businesses) > 0 && age >= 18'
   scene: [market, market_stall]
   weight: 3
   choices:
     - id: sharpen
-      label: "Giữ chất lượng, đổi cách bán cho hợp khách quen"
+      label: "Giữ chất lượng, chiều theo khách quen"
       outcomes:
         - weight: 2
-          text: "Bạn nhớ tên khách, để dành những món người ta hay hỏi và giao tận nhà. Doanh thu giảm, nhưng khách thân vẫn ở lại."
+          text: "Bạn nhớ tên từng khách, cất riêng món họ hay hỏi rồi giao tận nhà. Tiền thu có sụt đi, nhưng mối thân vẫn giữ được."
           effects: { money: -0.02, relations: 1 }
           skills: { commerce: 1 }
           facts: { set_values: { business_hard: big_store } }
           plan: { event: biz_closing_choice, in_years: 1 }
         - weight: 1
           bad: true
-          text: "Bạn đổi cách bán, nhưng khách thưa dần theo cửa hàng mới. Sổ sách cuối năm làm bạn trắng đêm."
+          text: "Bạn xoay đủ cách bán, khách vẫn đổ dần sang cửa hàng mới. Nhìn sổ sách cuối năm, bạn thức trắng cả đêm."
           effects: { money: -0.05, happiness: -2 }
           facts: { set_values: { business_hard: big_store } }
           plan: { event: biz_closing_choice, in_years: 1 }
@@ -34,84 +34,84 @@
       outcomes:
         - weight: 1
           bad: true
-          text: "Bạn hạ giá cho bằng, nhưng người ta nhập hàng nhiều nên vẫn rẻ hơn. Bạn bán chạy mà không có lãi."
+          text: "Bạn hạ giá theo họ, nhưng bên kia nhập sỉ lớn nên vẫn rẻ hơn. Hàng chạy vèo vèo mà chẳng thấy lãi đâu."
           effects: { money: -0.06, happiness: -2 }
           facts: { set_values: { business_hard: big_store } }
           plan: { event: biz_closing_choice, in_years: 1 }
 
 - id: biz_hard_lost_client
   status: draft
-  title: "Mất một mối khách lớn"
-  text: "Mối khách đặt hàng đều từ mấy năm nay báo sẽ chuyển sang nơi khác. Họ không phàn nàn gì, chỉ nói bên kia có giá tốt hơn."
+  title: "Mất mối hàng lớn"
+  text: "Mối khách lấy hàng đều mấy năm nay báo tin sẽ chuyển sang chỗ khác. Họ chẳng chê trách câu nào, chỉ bảo bên kia bỏ giá mềm hơn."
   when: 'len(businesses) > 0 && age >= 18'
   scene: [ledger, desk]
   weight: 3
   choices:
     - id: seek_new
-      label: "Đi tìm mối khách mới"
+      label: "Đi chào mối khách mới"
       outcomes:
         - weight: 2
-          text: "Bạn đến từng cửa hàng, từng nơi từng hỏi mua. Vài chỗ nhận đặt hàng thử, tuy chưa bù được phần đã mất."
+          text: "Bạn gõ cửa từng tiệm, từng chỗ từng hỏi thăm. Vài nơi nhận lấy thử ít hàng, dù chưa bù lại được phần hụt."
           effects: { money: -0.02, relations: 1 }
           skills: { commerce: 1 }
           facts: { set_values: { business_hard: lost_client } }
           plan: { event: biz_closing_choice, in_years: 1 }
         - weight: 1
           bad: true
-          text: "Bạn gõ cửa nhiều nơi mà ai cũng đã có người cung cấp. Kho vẫn đầy, tiền thì cạn dần."
+          text: "Bạn chạy khắp nơi mà chỗ nào cũng đã có mối ruột. Hàng chất đầy kho, tiền mặt cứ cạn dần."
           effects: { money: -0.05, happiness: -2 }
           facts: { set_values: { business_hard: lost_client } }
           plan: { event: biz_closing_choice, in_years: 1 }
     - id: win_back
-      label: "Đến gặp mối khách cũ, xin giữ lại"
+      label: "Sang gặp mối cũ, xin giữ lại"
       outcomes:
         - weight: 1
-          text: "Bạn đến tận nơi, hứa nhượng bớt giá. Họ giữ lại một phần đơn hàng, đủ để bạn đỡ hụt hơi."
+          text: "Bạn tới tận nơi, chịu bớt chút giá. Họ giữ lại cho một phần đơn hàng, vừa đủ để bạn đỡ hụt hơi."
           effects: { money: -0.03 }
           facts: { set_values: { business_hard: lost_client } }
           plan: { event: biz_closing_choice, in_years: 1 }
         - weight: 1
           bad: true
-          text: "Họ nghe bạn nói xong rồi cảm ơn, nhưng không đổi ý. Bạn về, ngồi nhìn cuốn sổ đơn hàng trống trơn."
+          text: "Họ nghe xong chỉ cảm ơn rồi lắc đầu. Về tới nơi, bạn ngồi thừ nhìn cuốn sổ đơn hàng trống trơn."
           effects: { money: -0.05, happiness: -3 }
           facts: { set_values: { business_hard: lost_client } }
           plan: { event: biz_closing_choice, in_years: 1 }
 
 - id: biz_hard_rent_rise
   status: draft
-  title: "Tiền thuê chỗ buôn bán tăng mạnh"
-  text: "Chủ nhà báo tiền thuê mặt bằng tăng gần gấp rưỡi từ đầu năm. Ông ấy nói có người khác sẵn sàng trả mức đó, bạn không đồng ý thì có thể dọn đi."
+  title: "Chủ nhà đòi tăng tiền thuê"
+  text: "Chủ nhà báo từ đầu năm tiền thuê mặt bằng tăng gần gấp rưỡi. Họ bảo đã có người khác sẵn sàng trả giá ấy, không ưng thì cứ dọn đi."
   when: 'len(businesses) > 0 && age >= 20'
   scene: [market, desk]
   weight: 3
   choices:
     - id: negotiate
-      label: "Mặc cả, xin ký hợp đồng dài hạn"
+      label: "Thương lượng ký hợp đồng dài hạn"
       outcomes:
         - weight: 2
-          text: "Bạn đồng ý ký thêm vài năm để giữ giá. Tiền thuê vẫn cao hơn trước, nhưng ít ra bạn biết mình phải trả bao nhiêu."
+          text: "Bạn chịu ký thêm vài năm để chốt giá. Tiền thuê vẫn đội lên, nhưng ít ra còn biết đường liệu cơm gắp mắm."
           effects: { money: -0.03 }
           facts: { set_values: { business_hard: rent_rise } }
           plan: { event: biz_closing_choice, in_years: 1 }
         - weight: 1
           bad: true
-          text: "Chủ nhà không nhượng bộ. Bạn nhận mức mới và thấy lãi cuối tháng mỏng đi trông thấy."
+          text: "Chủ nhà nhất quyết không bớt. Bạn cắn răng nhận giá mới, thấy tiền lãi cuối tháng mỏng dính."
           effects: { money: -0.05, happiness: -2 }
           facts: { set_values: { business_hard: rent_rise } }
           plan: { event: biz_closing_choice, in_years: 1 }
     - id: move_place
-      label: "Dọn sang chỗ rẻ hơn, xa khách hơn"
+      label: "Dọn sang chỗ rẻ mà khuất hơn"
       outcomes:
         - weight: 1
-          text: "Chỗ mới nhỏ hơn và vắng hơn. Khách quen phải đi xa hơn một đoạn, một số người thôi không đến nữa."
+          text: "Chỗ mới vừa hẹp vừa vắng. Khách quen ngại đi xa thêm một quãng, vài người bỏ hẳn không ghé nữa."
           effects: { money: -0.04, happiness: -1 }
           facts: { set_values: { business_hard: rent_rise } }
           plan: { event: biz_closing_choice, in_years: 1 }
 
 - id: biz_closing_choice
   status: draft
-  title: "Giữ cơ nghiệp hay thôi?"
-  text: "Một năm khó khăn đã trôi qua, sổ sách chưa khá lên. Bạn phải nghĩ nghiêm túc xem còn theo cơ nghiệp này nữa không."
+  title: "Giữ hay buông cơ nghiệp?"
+  text: "Trọn một năm chật vật trôi qua mà sổ sách vẫn chẳng khá hơn. Đã đến lúc bạn phải tính xem có nên theo tiếp cơ nghiệp này nữa không."
   when: 'len(businesses) > 0'
   still: 'len(businesses) > 0 && facts.business_hard != ""'
   planned: true
@@ -122,7 +122,7 @@
       label: "Cố giữ thêm một năm"
       outcomes:
         - weight: 3
-          text: "Bạn cắt bớt chi tiêu, tự làm thêm việc người làm vẫn lo. Cuối năm, sổ sách vẫn mỏng nhưng không còn lỗ."
+          text: "Bạn bóp bụng cắt chi tiêu, gánh thêm cả phần việc của thợ. Cuối năm, sổ sách tuy mỏng nhưng đã hết lỗ."
           effects: { money: -0.02, health: -1 }
           facts: { clear: [business_hard] }
           odds:
@@ -130,23 +130,23 @@
             - { when: 'facts.business_hard == "big_store"', mult: 0.7, why: "cửa hàng lớn vẫn còn kéo khách" }
         - weight: 2
           bad: true
-          text: "Cả năm chưa khá lên. Bạn vừa mất tiền, vừa mất sức, và cuối cùng phải đóng cửa với số hàng còn lại."
+          text: "Cả năm trời vẫn dậm chân tại chỗ. Bạn kiệt cả vốn lẫn sức, rốt cuộc phải đóng cửa cùng đống hàng tồn."
           effects: { happiness: -4, health: -2 }
           business: { close: true }
           facts: { clear: [business_hard] }
     - id: sell_now
-      label: "Bán ngay khi còn bán được giá"
+      label: "Sang nhượng lúc còn được giá"
       outcomes:
         - weight: 1
-          text: "Bạn rao bán và chốt với người đầu tiên trả giá hợp lý. Nhìn người ta thay biển, bạn thấy nhẹ đi mà cũng thấy hụt hẫng."
+          text: "Bạn rao bán rồi chốt ngay với người đầu tiên trả được giá. Nhìn họ gỡ tấm biển cũ xuống, lòng bạn nhẹ bẫng mà cũng trống trải."
           effects: { happiness: -1 }
           business: { sell: true }
           facts: { clear: [business_hard] }
     - id: close_now
-      label: "Đóng cửa, thanh lý những gì còn lại"
+      label: "Đóng cửa, thanh lý hết đồ đạc"
       outcomes:
         - weight: 1
-          text: "Bạn thanh toán với chủ kho, trả mặt bằng và bán nốt đồ đạc. Cái biển cũ được tháo xuống trong một buổi chiều."
+          text: "Bạn tất toán với chủ hàng, trả mặt bằng rồi bán tháo nốt đồ đạc. Tấm biển hiệu cũ được hạ xuống trong một buổi chiều vắng."
           effects: { happiness: -3 }
           business: { close: true }
           facts: { clear: [business_hard] }
@@ -154,18 +154,18 @@
 # --- Taking over a parent's business ---------------------------------------------------------------------------------
 - id: biz_parent_ages
   status: draft
-  title: "Cha mẹ yếu dần, cửa hàng cần người"
-  text: "Cha mẹ bạn đã lớn tuổi, đứng quầy không còn nổi cả ngày. Người thân nói chuyện cửa hàng của nhà phải có người nhận, và ai cũng nhìn về phía bạn."
+  title: "Cha mẹ yếu, cửa hàng cần người"
+  text: "Cha mẹ bạn đã cao tuổi, không còn đứng quầy nổi suốt ngày. Cả nhà bàn chuyện phải có người nối nghiệp, ánh mắt ai cũng đổ dồn về phía bạn."
   when: 'len(businesses) < 2 && age >= 28 && age <= 60 && oldest_parent >= 62 && (alive.mother > 0 || alive.father > 0) && !(territory == "china" && year >= 1956 && year <= 1978) && !(territory == "russia" && year >= 1929 && year <= 1986) && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year <= 1986) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year <= 1986)'
   scene: [market, market_stall]
   weight: 2
   once: true
   choices:
     - id: take_over
-      label: "Nhận cửa hàng của cha mẹ"
+      label: "Đứng ra nhận cửa hàng của cha mẹ"
       outcomes:
         - weight: 1
-          text: "Bạn nhận chìa khóa và sổ nợ khách quen của cha mẹ. Từ sáng mai, bạn đứng ở chỗ họ đã đứng nhiều năm. Họ ngồi gần đó, chưa chịu nghỉ hẳn."
+          text: "Bạn cầm lấy chùm chìa khóa và cuốn sổ nợ khách quen. Sáng mai bạn sẽ đứng vào chỗ cha mẹ đã đứng bao năm, còn hai người vẫn ngồi cạnh dặn dò, chưa chịu nghỉ hẳn."
           effects: { money: 0.0, relations: 2, happiness: 1 }
           business: { open: grocery }
           kin: [{ role: parent, bond: 5 }]
@@ -174,7 +174,7 @@
             - { when: 'alive.sibling >= 2', mult: 0.5, why: "anh chị em khác cũng muốn nhận cửa hàng" }
             - { when: 'alive.sibling == 0', mult: 2, why: "bạn là người duy nhất có thể nhận cửa hàng" }
         - weight: 1
-          text: "Bạn nhận lại xưởng may nhỏ của gia đình. Khách quen mang áo đến, nhắc những kiểu cha mẹ bạn từng cắt, và bạn bắt đầu học lại nghề qua tay họ."
+          text: "Bạn nhận lại tiệm may nhỏ của nhà. Khách quen mang vải tới, nhắc lại mấy kiểu áo cha mẹ bạn từng cắt, còn bạn bắt đầu học nghề từ chính đôi tay họ."
           effects: { relations: 2, happiness: 1 }
           business: { open: tailor_shop }
           kin: [{ role: parent, bond: 5 }]
@@ -183,7 +183,7 @@
             - { when: 'alive.sibling >= 2', mult: 0.5, why: "anh chị em khác cũng muốn nhận xưởng" }
             - { when: 'alive.sibling == 0', mult: 2, why: "bạn là người duy nhất có thể nhận xưởng" }
         - weight: 1
-          text: "Bạn nhận lại sạp rau ngoài chợ. Cha mẹ dặn từng chỗ để hàng, từng người mua chịu, và những ngày phải đi sớm."
+          text: "Bạn nhận lại sạp rau ngoài chợ. Cha mẹ dặn kỹ từng góc bày hàng, từng mối mua chịu, cả những buổi phải dậy từ tinh mơ."
           effects: { relations: 2, happiness: 1 }
           business: { open: vegetable_stall }
           kin: [{ role: parent, bond: 5 }]
@@ -191,7 +191,7 @@
             - { when: 'alive.sibling >= 2', mult: 0.5, why: "anh chị em khác cũng muốn nhận sạp" }
             - { when: 'alive.sibling == 0', mult: 2, why: "bạn là người duy nhất có thể nhận sạp" }
         - weight: 1
-          text: "Bạn nhận lại cơ sở xay xát của gia đình. Tiếng máy quen thuộc làm bạn nhớ những buổi chiều ngồi cạnh bao thóc hồi nhỏ."
+          text: "Bạn nhận lại xưởng xay xát của gia đình. Tiếng máy nổ rì rầm gợi nhớ những buổi chiều thuở nhỏ ngồi vọc thóc bên bao tải."
           effects: { relations: 2, happiness: 1 }
           business: { open: rice_mill }
           kin: [{ role: parent, bond: 5 }]
@@ -201,7 +201,7 @@
             - { when: 'alive.sibling == 0', mult: 2, why: "bạn là người duy nhất có thể nhận cơ sở" }
         - weight: 1.5
           bad: true
-          text: "Họ hàng họp lại, và quyết định giao cửa hàng cho người anh chị em ở gần nhà hơn. Bạn gật đầu, nhưng nhiều ngày sau vẫn thấy khó chịu trong bụng."
+          text: "Họ hàng họp bàn rồi quyết định giao cửa hàng cho người anh chị em ở gần nhà hơn. Bạn gật đầu thuận theo, nhưng mấy ngày liền trong bụng vẫn ấm ức."
           effects: { happiness: -3, relations: -2 }
           kin: [{ role: sibling, bond: -5 }]
           odds:
@@ -209,41 +209,41 @@
             - { when: 'alive.sibling == 1', mult: 1.5, why: "anh chị em của bạn cũng muốn giữ nghề nhà" }
             - { when: 'alive.sibling == 0', mult: 0.05, why: "không có anh chị em nào khác nhận thay" }
     - id: decline
-      label: "Nói thật là mình không theo nghề này"
+      label: "Nói thật mình không theo nghề nhà"
       outcomes:
         - weight: 1
-          text: "Bạn nói điều đó thật nhẹ, nhưng vẫn thấy ánh mắt thoáng buồn của người lớn. Cửa hàng được giao cho người khác trong nhà, hoặc bán lại cho người ngoài."
+          text: "Bạn lựa lời nói thật, nhưng vẫn bắt gặp ánh mắt chùng xuống của cha mẹ. Cửa hàng sau đó được giao cho người khác, hoặc sang tay cho người ngoài."
           effects: { relations: -1, happiness: 1 }
           kin: [{ role: parent, bond: -4 }]
 
 - id: biz_small_shop_buyer
   status: draft
-  title: "Có người hỏi mua cửa tiệm nhỏ"
-  text: "Một người đi ngang hỏi bạn có bán cửa tiệm không. Họ nhìn quầy hàng, rồi nhìn giá thuê, và có vẻ chỉ quan tâm đến cái kệ với số hàng còn trong kho."
+  title: "Có người hỏi mua lại tiệm"
+  text: "Một người khách ghé vào hỏi bạn có sang lại tiệm không. Họ ngó qua quầy kệ rồi hỏi giá thuê, xem chừng chỉ nhắm tới đống đồ đạc với hàng tồn trong kho."
   when: 'len(businesses) > 0 && age >= 25'
   scene: [market, market_stall]
   weight: 1
   once: true
   choices:
     - id: sell_fittings
-      label: "Bán đồ đạc và hàng tồn cho người ta"
+      label: "Bán đứt đồ đạc và hàng tồn"
       outcomes:
         - weight: 1
-          text: "Bạn chốt giá và dọn kho ngay tuần sau."
+          text: "Bạn gật đầu chốt giá, sang tuần sau thì dọn sạch kho."
           effects: { happiness: -1 }
           business: { sell: true }
     - id: keep_shop
       label: "Giữ tiệm, chưa tính chuyện bán"
       outcomes:
         - weight: 1
-          text: "Bạn mời người ấy tách trà rồi tiễn họ ra cửa. Cái tiệm nhỏ vẫn ở đó, như mọi sáng."
+          text: "Bạn rót mời họ chén trà rồi tiễn ra cửa. Căn tiệm nhỏ vẫn mở cửa đón khách như mọi sáng."
           effects: { happiness: 1 }
 
 # --- Employer-tied visa ----------------------------------------------------------------------------------------------
 - id: biz_visa_tied
   status: draft
-  title: "Muốn mở quán nhưng visa gắn với chủ"
-  text: "Bạn đã tích được chút vốn và có một mặt bằng nhỏ để mở quán. Nhưng người làm giấy tờ nói rằng giấy phép làm việc của bạn gắn với chủ hiện tại, bạn không được tự mở cơ nghiệp khi còn dùng giấy phép này."
+  title: "Muốn mở quán nhưng giấy phép theo chủ"
+  text: "Bạn đã gom được chút vốn, lại nhắm sẵn một mặt bằng nhỏ để mở quán. Nhưng người lo giấy tờ bảo giấy phép lao động của bạn đang ràng buộc với chủ cũ, chưa thể tự đứng tên mở cơ nghiệp."
   when: 'abroad && facts.status_abroad == "worker" && age >= 22 && age <= 55 && years_here >= 2 && savings >= 0.5'
   scene: [market, desk]
   weight: 3
@@ -253,23 +253,23 @@
       label: "Nhờ người rành luật nhập cư tư vấn"
       outcomes:
         - weight: 2
-          text: "Người ấy giải thích kỹ: làm ăn riêng sẽ mất giấy phép. Họ chỉ cho bạn lộ trình xin cư trú lâu dài, sau đó mới được mở cơ nghiệp."
+          text: "Họ phân tích cặn kẽ: tự ý làm ăn riêng sẽ mất ngay giấy phép. Họ vạch cho bạn đường xin cư trú dài hạn rồi mới tính chuyện mở cơ nghiệp."
           effects: { money: -0.01, knowledge: 1 }
         - weight: 1
-          text: "Một luật sư giúp bạn tìm ra cách hợp tác với một người đã có quyền cư trú để mở quán. Việc chưa chắc chắn, nhưng bạn thấy có đường đi."
+          text: "Luật sư mách bạn cách hùn hạp với một người đã có quyền cư trú để đứng tên mở quán. Mọi thứ còn bỏ ngỏ, nhưng ít ra đã ló ra lối đi."
           effects: { money: -0.02, relations: 1 }
     - id: drop_idea
       label: "Gác ý định, làm tiếp cho chủ"
       outcomes:
         - weight: 1
-          text: "Bạn cất số vốn vào ngăn kéo và tiếp tục làm. Chuyện mở quán vẫn nằm trong đầu bạn, chỉ là chưa đến lúc."
+          text: "Bạn cất lại món vốn vào tủ, tiếp tục đi làm thuê. Giấc mơ mở quán vẫn nung nấu trong đầu, chỉ là chưa tới lúc."
           effects: { happiness: -2 }
     - id: open_anyway
       label: "Vẫn mở quán, không khai với ai"
       outcomes:
         - weight: 1
           bad: true
-          text: "Quán chưa kịp đông khách thì có người báo với cơ quan chức năng. Bạn mất giấy phép làm việc và phải đóng cửa."
+          text: "Quán mới mở chưa kịp đông khách đã có người tố với nhà chức trách. Bạn bị thu hồi giấy phép lao động, đành ngậm ngùi đóng cửa."
           effects: { money: -0.12, happiness: -6, heat: 6 }
           facts: { set_values: { status_abroad: irregular } }
           odds:
