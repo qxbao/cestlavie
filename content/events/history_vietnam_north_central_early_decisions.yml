@@ -566,6 +566,319 @@
           text: "Bạn cày kịp ngày nhưng tốn một khoản nhỏ."
           effects: { money: -0.1 }
 
+# Additional 1850-1900 decisions
+
+- id: hist_vnc_ba_dinh_route_market
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  salience: major
+  scene: [market, day]
+  title: "Phiên chợ đợi tin từ Ba Đình"
+  text: "Trong lúc quân Pháp vây căn cứ Cần Vương ở Ba Đình, một đoàn chở hàng từ Thanh Hóa tới muộn. Người ở chợ muốn biết hàng sẽ sang bến nào, còn vài nhà đang chờ người đi cùng đoàn."
+  when: 'year >= 1886 && year <= 1887 && age >= 12 && age <= 84'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Ra hỏi tin ở bến gần đường đoàn đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn gặp người đưa tin, biết đoàn đổi bến và báo cho những nhà đang chờ. Một nhà đón được người thân trước khi trời tối."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Giữ chỗ dỡ hàng ở bến đã hẹn"
+      outcomes:
+        - weight: 1
+          text: "Đến chiều, đoàn vẫn chưa ghé. Người coi chợ nhờ bạn báo giờ mới khi nghe tin xe sẽ tới sáng hôm sau."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_vnc_storm_roof_lash
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, rain]
+  title: "Dây buộc mái trước cơn bão"
+  text: "Gió mạnh lên ngoài đồng. Một người đang buộc lại mái nhưng dây còn thừa quá ngắn để quấn tới cọc cuối. Họ hỏi bạn có thể giữ đầu dây chờ họ kiếm thêm không."
+  when: 'year >= 1860 && year <= 1875 && age >= 10 && age <= 22 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Đứng dưới hiên giữ dây để họ nối thêm"
+      outcomes:
+        - weight: 1
+          text: "Họ buộc được chỗ mái lỏng nhất. Mưa tới, nước chỉ tạt vào phần sân chưa kịp dọn."
+          effects: {relations: 2, health: -1}
+    - id: second
+      label: "Giúp dời đồ khỏi chỗ mái chưa buộc"
+      outcomes:
+        - weight: 1
+          text: "Mấy nong thóc và bọc áo đều vào gian sau. Họ vá tiếp phần mái sau khi gió lặng."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_vnc_flood_silt_boundary
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, flood]
+  title: "Bờ ruộng mất dấu sau nước rút"
+  text: "Nước rút để lại bùn che cả phần bờ thấp. Hai nhà muốn dựng lại mốc trước khi dọn ruộng, nhưng mỗi người nhớ một chỗ."
+  when: 'year >= 1870 && year <= 1887 && age >= 20 && age <= 63 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng tìm gốc cây họ từng lấy làm mốc"
+      outcomes:
+        - weight: 1
+          text: "Hai nhà nhận ra gốc dưới bùn rồi đo lại tới bờ cũ. Bạn về trễ nhưng cả hai có thể bắt đầu dọn vào sáng mai."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Xin người từng chia ruộng cùng ra xem"
+      outcomes:
+        - weight: 1
+          text: "Họ chỉ được lối cũ dẫn xuống nước. Cả hai nhà hẹn lại buổi dọn để có thêm người nhớ bờ tới xem."
+          effects: {relations: 2, knowledge: 1}
+
+- id: hist_vnc_salt_fish_uneven_bundle
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [market, market_stall]
+  title: "Bó cá khô đổi gạo"
+  text: "Người ở vùng cao mang gạo xuống đổi cá khô. Hai bó cùng giá, nhưng dây một bó đã đứt và người bán chưa biết có rơi mất con nào không."
+  when: 'year >= 1880 && year <= 1895 && age >= 16 && age <= 67 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Xin đếm cả hai bó trước mặt người đổi"
+      outcomes:
+        - weight: 1
+          text: "Họ chọn được bó vừa với phần gạo. Người bán buộc lại bó kia và sửa giá trước khi treo lên."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Mượn dây buộc bó kia rồi để họ tự chọn"
+      outcomes:
+        - weight: 1
+          text: "Cuộc đổi hàng xong sớm, còn người mua biết cần hỏi lại số cá khi mang về."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_vnc_coast_leaky_jar_sauce
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [market, rain]
+  title: "Vệt nước mắm trên sàn ghe"
+  text: "Một chuyến ghe chở nước mắm lên phía chợ trong. Người khuân hàng thấy một vò rịn ở chân, hỏi có nên dỡ xuống trước lúc ghe rời hay không."
+  when: 'year >= 1872 && year <= 1898 && age >= 20 && age <= 63 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Đổi vò và hẹn người nhận cân lại"
+      outcomes:
+        - weight: 1
+          text: "Chuyến hàng đi chậm một lúc, nhưng người nhận biết vì sao lượng mắm thay đổi. Chủ ghe bớt được một vệt ướt trên sàn."
+          effects: {relations: 2, money: -0.04}
+    - id: second
+      label: "Để vò lại bờ, báo rõ thứ còn thiếu"
+      outcomes:
+        - weight: 1
+          text: "Ghe rời đúng giờ. Bạn có thêm một buổi coi hộ vò, còn chủ hàng hẹn gửi nó ở chuyến sau."
+          effects: {happiness: 1, relations: 1}
+
+- id: hist_vnc_school_borrowed_bench
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, desk]
+  title: "Chỗ kê tấm ghế tập viết"
+  text: "Chỗ học chữ trong làng xin được một tấm ghế. Tấm ghế cao vừa tầm bàn nhưng một chân bị hụt, người ngồi cạnh bạn phải tì tay để nó khỏi lắc."
+  when: 'year >= 1875 && year <= 1899 && age >= 9 && age <= 15 && in_school && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng tìm miếng gỗ kê dưới chân"
+      outcomes:
+        - weight: 1
+          text: "Ghế đứng vững khi cả hai ngồi. Người dạy ngừng nhắc phải đặt tờ giấy sát mép bàn."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Nhường ghế cho người ấy, xin ngồi chiếu"
+      outcomes:
+        - weight: 1
+          text: "Bạn viết được ở chỗ có ánh sáng hơn. Họ giữ ghế khỏi xê dịch, rồi cùng bạn cất khi tan buổi."
+          effects: {happiness: 1, relations: 1}
+
+- id: hist_vnc_exam_lodging_room
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [city, night]
+  title: "Gian trọ cho người tới kỳ thi"
+  text: "Người đi thi Hương tìm chỗ ngủ gần trường thi ở Nghệ An. Một nhóm đến muộn chỉ còn căn phòng chật, có người xin để hòm đồ ngoài cửa."
+  when: 'year >= 1883 && year <= 1895 && age >= 18 && age <= 59 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ chủ trọ chừa góc khô cho hòm"
+      outcomes:
+        - weight: 1
+          text: "Người đi thi có thể ngủ mà khỏi đứng canh. Chủ trọ giữ lại chỗ khô cho nhóm tới hôm sau."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Chỉ thêm một nhà nhận trọ ở đầu phố"
+      outcomes:
+        - weight: 1
+          text: "Họ tìm được phòng rộng hơn. Bạn mất thêm một quãng đưa đường nhưng khỏi phải dời đồ của khách cũ."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_vnc_van_than_closed_lane
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  brief: vietnam_north_central/1850-1900
+  scene: [village, day]
+  title: "Chiếc chum bên lối vào xóm đạo"
+  text: "Sau đợt Văn Thân đánh các làng Công giáo ở Nghệ An và Hà Tĩnh, người đi lánh quay lại tìm đồ. Một người hỏi bạn có thấy chiếc chum họ gửi nhà quen không."
+  when: 'year >= 1874 && year <= 1875 && age >= 12 && age <= 24'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn họ tới gặp người từng nhận hộ đồ"
+      outcomes:
+        - weight: 1
+          text: "Họ tìm được chum lành dưới mái sau. Chum nặng, bạn và một người khác giúp chuyển về lối ngoài."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Nhờ người ở đầu xóm báo khi tìm thấy"
+      outcomes:
+        - weight: 1
+          text: "Tối đó có người chỉ đúng chỗ cất. Người đi lánh quay lại hôm sau và nhận đủ đồ."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_vnc_french_notice_read_aloud
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, ledger]
+  title: "Nghe lại lời dặn ở trụ sở"
+  text: "Sau hòa ước năm 1884, có việc phải hỏi qua cả người của quan địa phương và người của công sứ Pháp. Một người đi xin giấy đem về hai lời dặn khác nhau."
+  when: 'year >= 1884 && year <= 1890 && age >= 17 && age <= 68 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ trở lại hỏi việc nào làm trước"
+      outcomes:
+        - weight: 1
+          text: "Người giữ giấy nói rõ thứ tự từng bàn. Bạn nhớ được chỗ nên hỏi trước khi cầm giấy tới."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Nhờ người vừa làm xong kể lại các lượt"
+      outcomes:
+        - weight: 1
+          text: "Người ấy chỉ ra một bước dễ bỏ sót. Họ phải đợi buổi sau mới nộp, nhưng không đưa nhầm giấy."
+          effects: {knowledge: 1, happiness: 1}
+
+- id: hist_vnc_labour_season_tools_share
+  status: draft
+  brief: vietnam_north_central/1850-1900
+  scene: [village, autumn]
+  title: "Cái liềm để lại qua một vụ"
+  text: "Một người sắp đi làm thuê xa muốn gửi liềm về nhà trước lúc lên đường. Người có chuyến xe chỉ nhận đồ gọn, mà lưỡi liềm chưa có gì bọc."
+  when: 'year >= 1868 && year <= 1890 && age >= 18 && age <= 57 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Tìm ống tre cũ bọc lưỡi rồi gửi đi"
+      outcomes:
+        - weight: 1
+          text: "Cái liềm tới nhà cùng chuyến sáng. Người đi làm thuê không phải đổi giờ đi để quay về."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Nhờ người quen nhận liềm khi xe quay lại"
+      outcomes:
+        - weight: 1
+          text: "Họ đưa được liềm về trước vụ gặt. Người đi xa giữ nó thêm một ngày nhưng không phải trả tiền gửi."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_vnc_ham_nghi_news_two_towns
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [market, day]
+  title: "Hai lời kể về tin vua bị bắt"
+  text: "Tin vua Hàm Nghi bị bắt ở Quảng Bình đến chợ. Hai người từ hai ngả kể khác nhau về nơi tin bắt đầu lan. Một nhóm hỏi bạn nên nghe người nào."
+  when: 'year == 1888 && age >= 14 && age <= 65'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Hỏi mỗi người nghe tin ở đâu rồi kể lại điểm trùng nhau"
+      outcomes:
+        - weight: 1
+          text: "Mọi người biết phần nào đã rõ. Họ thôi nhắc lại một lời đồn về nhà ở gần chợ."
+          effects: {knowledge: 3, relations: 1}
+    - id: second
+      label: "Đợi người vừa qua huyện tới rồi cùng hỏi"
+      outcomes:
+        - weight: 1
+          text: "Tới buổi sau có thêm người xác nhận tin vua bị bắt. Bạn có ít điều để kể hơn, nhưng đều nghe trực tiếp."
+          effects: {knowledge: 2, happiness: 1}
+
+- id: hist_vnc_monopoly_salt_price_board
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [market, ledger]
+  title: "Mấy mẻ muối bị tính cùng giá"
+  text: "Sau khi muối thành mặt hàng độc quyền, một người mang muối ra chợ hỏi vì sao hai mẻ khác nhau bị gộp lại khi tính tiền. Người viết biên nhận vẫn còn ở đầu dãy."
+  when: 'year >= 1897 && year <= 1900 && age >= 20 && age <= 70 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng hỏi và xin tách rõ từng mẻ trên giấy"
+      outcomes:
+        - weight: 1
+          text: "Tờ biên nhận mới cho thấy hai mẻ dùng cùng mức giá nhưng khác số cân. Người bán đỡ phải hỏi lại lúc kiểm tiền."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Chờ mẻ tiếp theo rồi hỏi ngay khi đặt lên cân"
+      outcomes:
+        - weight: 1
+          text: "Người bán biết con số được đọc ra lúc nào. Họ vẫn phải giữ tờ cũ tới phiên sau để đối chiếu."
+          effects: {knowledge: 1, happiness: 1}
+
+- id: hist_vnc_village_custom_punishment_loose_dyke
+  status: draft
+  sensitive: true
+  brief: vietnam_north_central/1850-1900
+  scene: [village, ledger]
+  title: "Ai trực phiên đêm qua"
+  text: "Hai nhà cãi nhau ai phải trực chỗ bờ nước đêm qua. Người giữ hương ước đã đến, nhưng một nhà nói họ có đổi lượt miệng từ trước."
+  when: 'year >= 1878 && year <= 1899 && age >= 22 && age <= 67 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Tìm người nghe hai bên đổi lượt để trình bày"
+      outcomes:
+        - weight: 1
+          text: "Người ấy tới và kể rõ giờ đã đổi. Hai nhà nhận lại phiên trực khác, bớt phải tranh ở giữa sân."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Nhờ người giữ lệ nói rõ cách báo đổi lượt lần sau"
+      outcomes:
+        - weight: 1
+          text: "Từ phiên sau, ai đổi lượt đều báo trước cho người giữ bờ. Hai nhà vẫn phải gặp lại để thống nhất chuyện tối qua."
+          effects: {knowledge: 2, happiness: 1}
+
 - id: hist_vnc_early_vinh_train
   status: reviewed
   brief: vietnam_north_central/1900-1945

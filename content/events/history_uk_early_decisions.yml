@@ -619,6 +619,464 @@
           skills: { commerce: 1 }
           deeds: [trade]
 
+# Additional 1850-1900 decisions
+
+- id: hist_uk_early_crimea_wool_sort
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, hearth]
+  title: "Sợi len buộc quanh gói"
+  text: "Có người gom quần áo để gửi cho binh sĩ ở Crưm. Mấy gói nhỏ giống hệt nhau, người đứng bàn nhờ bạn buộc len khác màu vào từng gói."
+  when: 'year >= 1855 && year <= 1856 && age >= 5 && age <= 6 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Chọn màu theo người mang tới"
+      outcomes:
+        - weight: 1
+          text: "Người đứng bàn lần ra đúng nhà khi một gói bị để quên. Họ giữ lại cuộn len màu bạn chọn cho lần sau."
+          effects: {relations: 2, knowledge: 1}
+    - id: second
+      label: "Đếm gói và xếp theo cỡ"
+      outcomes:
+        - weight: 1
+          text: "Đến giờ đóng kiện, người đứng bàn tìm được ngay chỗ cần gói nhỏ. Bạn được cho mang sợi len thừa về."
+          effects: {happiness: 2, relations: 1}
+
+- id: hist_uk_early_sydenham_sketch
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, day]
+  title: "Nét vòm bằng bút chì"
+  text: "Trong chuyến đi chơi tới Cung điện Pha Lê ở Sydenham, bạn muốn vẽ mái vòm từ chỗ đang đứng. Đoàn đi cùng đã bắt đầu sang gian khác."
+  when: 'year >= 1859 && year <= 1874 && age >= 8 && age <= 17 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Ở lại vẽ nốt mấy nét cuối"
+      outcomes:
+        - weight: 1
+          text: "Khi ngẩng lên bạn không thấy ai, nhưng gặp lại đoàn cạnh cửa ra. Bản vẽ mang về còn rõ cả mấy thanh sắt."
+          effects: {knowledge: 2, happiness: 1}
+    - id: second
+      label: "Đi theo đoàn, vẽ lại theo trí nhớ"
+      outcomes:
+        - weight: 1
+          text: "Bạn quên mất một nhịp vòm. Một người cùng đoàn vẽ thêm bên cạnh, hai bản ghép lại vừa đủ."
+          effects: {relations: 2, knowledge: 1}
+
+- id: hist_uk_early_soho_water_queue
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, rain]
+  title: "Ca nước để bên cửa"
+  text: "Sau đợt dịch tả ở Soho, một người quen phải đi xa hơn để lấy nước. Họ đặt ca ở bậc cửa, nhờ bạn canh để người qua lại khỏi đá đổ."
+  when: 'year == 1855 && age >= 5 && age <= 5 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cất ca vào trong tầm tay"
+      outcomes:
+        - weight: 1
+          text: "Họ quay về thấy ca còn sạch, rồi rót mời bạn uống sau quãng đi bộ."
+          effects: {relations: 2, happiness: 1}
+    - id: second
+      label: "Chờ bên ca rồi chỉ lối cho họ tìm người nhà"
+      outcomes:
+        - weight: 1
+          text: "Họ gặp được người đang đi lấy nước. Lúc quay lại, bạn có thêm người ngồi cùng bên cửa."
+          effects: {relations: 1, health: 1}
+
+- id: hist_uk_early_main_drainage_trades
+  status: draft
+  brief: uk/1850-1900
+  scene: [western_street, rain]
+  title: "Lối ván trước dãy sạp"
+  text: "Một đoạn đường đào để đặt cống làm người đi chợ phải vòng ra ngõ. Mấy chủ sạp góp ván làm lối tạm nhưng chưa biết đặt sao cho xe chở hàng cũng qua được."
+  when: 'year >= 1868 && year <= 1878 && age >= 18 && age <= 54 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ làm lối rộng hơn phía cuối dãy"
+      outcomes:
+        - weight: 1
+          text: "Xe qua được trước phiên chiều. Bạn mất một buổi ở chợ, nhưng mấy người bán ở đầu ngõ mang cho bạn một phần bánh còn nóng."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Giữ lối nhỏ và báo cho người chở hàng biết giờ xe có thể qua"
+      outcomes:
+        - weight: 1
+          text: "Sạp mở được sớm. Hai người chở hàng đổi giờ đến, còn người đi bộ tránh được lúc xe chen."
+          effects: {knowledge: 2, relations: 1}
+
+- id: hist_uk_early_health_act_yard_drain
+  status: draft
+  brief: uk/1850-1900
+  scene: [western_street, rain]
+  title: "Chỗ ứ nước sau dãy nhà"
+  text: "Sau khi địa phương nhận thêm việc giữ vệ sinh theo luật, người phụ trách hỏi đoạn sân nào hay đọng nước. Một nhà trọ muốn chỉ khoảng sân chung, nhà bên sợ mất chỗ đặt thùng."
+  when: 'year >= 1875 && year <= 1890 && age >= 20 && age <= 67 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cho thấy nước dồn từ hai phía sân"
+      outcomes:
+        - weight: 1
+          text: "Người phụ trách ghi cả hai điểm. Mấy nhà dời thùng được một buổi để thợ tìm đường thoát nước."
+          effects: {relations: 3, health: -1}
+          deeds: [service]
+    - id: second
+      label: "Góp lời riêng khi người phụ trách quay lại"
+      outcomes:
+        - weight: 1
+          text: "Họ hiểu nhà bên cần chỗ đặt thùng. Mất thêm một lượt đến, nhưng hai bên thống nhất được lối đi."
+          effects: {relations: 2, happiness: -1}
+
+- id: hist_uk_early_penny_post_route
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [village, envelope]
+  title: "Bưu phẩm đến sau giờ chợ"
+  text: "Đường bưu chính với cước thư một xu đã nối làng với thị trấn. Một người đem thư ra sau giờ lấy thư, nhờ bạn chuyển giúp nếu có dịp sang làng bên."
+  when: 'year >= 1861 && year <= 1886 && age >= 11 && age <= 17 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Mang thư sang chỗ có chuyến muộn"
+      outcomes:
+        - weight: 1
+          text: "Phong thư đi ngay trong ngày, còn bạn về với đôi giày dính bùn. Người gửi giữ lại giờ chuyến muộn."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Chỉ giờ lấy thư sáng mai"
+      outcomes:
+        - weight: 1
+          text: "Họ đến sớm hơn cả người đưa thư. Lá thư đi muộn hơn một ngày nhưng không phải rời khỏi tay người gửi."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_uk_early_school_fee_dropped
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, desk]
+  title: "Đồng xu không phải nộp"
+  text: "Tiền học ở trường công vừa được bỏ. Một bạn cùng lớp vẫn đặt đồng xu lên bàn như mọi tuần rồi ngỡ ngàng khi được trả lại."
+  when: 'year >= 1891 && year <= 1899 && age >= 7 && age <= 12 && residence == "urban" && in_school'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Rủ bạn ấy hỏi xem còn khoản nào phải trả"
+      outcomes:
+        - weight: 1
+          text: "Hai đứa biết ở trường mình khoản phí ấy đã hết hẳn. Bạn ấy cất đồng xu về để dành mua thêm giấy."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Ghi lời dặn để kể lại ở nhà"
+      outcomes:
+        - weight: 1
+          text: "Tới tối, người nhà không phải dành riêng đồng xu cho tuần sau. Bạn có thêm một trang giấy để viết."
+          effects: {happiness: 2, knowledge: 1}
+
+- id: hist_uk_early_library_reading_request
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, desk]
+  title: "Cuốn sách chưa lên kệ"
+  text: "Thư viện do thị trấn mở cho mượn sách miễn phí. Một người để lại tên cuốn sách họ cần, nhưng chỉ nhớ được nửa nhan đề. Người trực hỏi bạn có nhận ra không."
+  when: 'year >= 1871 && year <= 1894 && age >= 13 && age <= 68 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Giúp người trực hỏi thêm về tác giả rồi nhờ họ tra sổ"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm đúng cuốn còn đang đóng lại bìa. Người trực ghi hẹn để khách khỏi phải hỏi lần nữa."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Đi hỏi những người hay dùng tủ sách"
+      outcomes:
+        - weight: 1
+          text: "Một người nhớ đủ nhan đề và giới thiệu một cuốn cùng chủ đề để đọc trong lúc chờ."
+          effects: {knowledge: 1, relations: 2}
+
+- id: hist_uk_early_workhouse_parcel
+  status: draft
+  brief: uk/1850-1900
+  scene: [western_street, envelope]
+  title: "Gói đồ đề hai tên"
+  text: "Một người quen có thân nhân ở hai khu khác nhau trong nhà tế bần. Họ mang một gói đồ chung, mà người giữ cửa chỉ nhận nếu ghi rõ phần của từng người."
+  when: 'year >= 1869 && year <= 1898 && age >= 19 && age <= 68 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Giúp tách đồ thành hai gói có tên"
+      outcomes:
+        - weight: 1
+          text: "Cả hai phần đều được chuyển. Người quen ghé kể một người đã nhờ gửi lời cảm ơn về."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Đi hỏi trước xem thứ nào được gửi vào"
+      outcomes:
+        - weight: 1
+          text: "Buổi giao phải dời lại, nhưng lần sau họ bỏ đúng thứ người giữ cửa cho nhận."
+          effects: {knowledge: 2, relations: 1}
+
+- id: hist_uk_early_cotton_famine_mending
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, hearth]
+  title: "Tấm vải tận dụng trong nhà"
+  text: "Những năm xưởng dệt Lancashire thiếu bông, việc làm quanh xưởng thưa hẳn. Có người mang mấy mảnh vải cũ ra chợ đổi nhau lấy thứ vừa chỗ cần vá."
+  when: 'year >= 1862 && year <= 1865 && age >= 11 && age <= 15 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Mang mẫu tới đổi lấy một mảnh cùng màu"
+      outcomes:
+        - weight: 1
+          text: "Bạn vá được mảng vải dễ thấy nhất. Một người đưa thêm mẩu chỉ vì chiếc áo của họ cũng vừa được sửa."
+          effects: {knowledge: 1, relations: 2}
+    - id: second
+      label: "Để dành vải ở nhà, đổi riêng chút chỉ"
+      outcomes:
+        - weight: 1
+          text: "Màu vá hiện rõ khi đem áo ra nắng. Mũi chỉ giữ chắc, còn bạn có nguyên mảnh vải cho chỗ rách lớn hơn."
+          effects: {happiness: 1, health: 1}
+
+- id: hist_uk_early_cotton_relief_route
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, day]
+  title: "Lối mới qua công trường cứu tế"
+  text: "Thị trấn dọn một đoạn đường bằng công cứu tế cho thợ mất việc khi Lancashire thiếu bông. Một bảng hướng người đi chợ vòng qua hẻm, mà chữ trên bảng còn khó đọc."
+  when: 'year >= 1863 && year <= 1865 && age >= 12 && age <= 15 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ người trông đường viết thêm dấu chỉ"
+      outcomes:
+        - weight: 1
+          text: "Người gánh hàng qua được ngõ đúng lối. Một người nhắc bạn hôm sau mang phấn để ghi lại bảng sau mưa."
+          effects: {knowledge: 1, relations: 2}
+    - id: second
+      label: "Đứng chỉ đường tới lúc chợ vãn"
+      outcomes:
+        - weight: 1
+          text: "Mấy người đẩy xe qua được trước khi thợ nghỉ. Bạn lỡ chuyến đi cùng người quen và phải tự về."
+          effects: {relations: 3, health: -1}
+
+- id: hist_uk_early_dock_strike_return
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, ledger]
+  title: "Tên người gọi vào ca"
+  text: "Sau cuộc đình công ở bến tàu Luân Đôn, bạn nhìn giờ gọi người trên bảng thuê mới. Một bạn thợ có tên trên bảng nhưng không rõ giờ ghi là giờ đến hay giờ tính công."
+  when: 'year == 1889 && age >= 20 && age <= 64 && residence == "urban" && occupation == "dock_worker"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng hỏi người ghi bảng trước khi nhận ca"
+      outcomes:
+        - weight: 1
+          text: "Mấy người cùng ca nghe được câu trả lời. Bạn thợ ghi lại để đối chiếu khi lĩnh tiền."
+          effects: {knowledge: 2, relations: 3}
+    - id: second
+      label: "Nhờ người ghi bảng viết giờ vào một mẩu giấy để so lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận ca đúng lúc. Đến ngày lĩnh tiền, bạn có thể so với giờ đã ghi rồi mới hỏi."
+          effects: {knowledge: 2, money: 0.05}
+
+- id: hist_uk_early_dock_strike_greengrocer
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, market_stall]
+  title: "Giỏ rau gửi ra bến"
+  text: "Trong cuộc đình công ở bến Luân Đôn, một người bán rau muốn gửi hàng cho các nhà thợ bến nhưng chỉ còn xe đủ đi một chuyến. Họ hỏi nên gom hàng vào lúc nào."
+  when: 'year == 1889 && age >= 16 && age <= 53 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Gom rau trước giờ xe xuống bến"
+      outcomes:
+        - weight: 1
+          text: "Mấy giỏ kịp theo xe, còn bạn phải bỏ một buổi ở chợ. Người đánh xe mang về một tờ ghi đủ nơi đã giao."
+          effects: {relations: 3, money: -0.07}
+          deeds: [charity]
+    - id: second
+      label: "Nhờ hội quyên trợ nhận lúc họ gom hàng"
+      outcomes:
+        - weight: 1
+          text: "Rau đi vào hôm sau cùng hàng của nhiều người. Bạn giữ được buổi chợ và giúp người bán ghi rõ số giỏ đã góp."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_uk_early_match_strike_meeting_space
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, day]
+  title: "Gian phòng mượn buổi tối"
+  text: "Khi thợ xưởng diêm ở phía đông Luân Đôn đình công, một nhóm quyên trợ cần chỗ họp. Người giữ một gian phòng đồng ý cho mượn nếu có ai ở lại thu dọn sau buổi."
+  when: 'year == 1888 && age >= 17 && age <= 59 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhận dọn phòng sau khi mọi người về"
+      outcomes:
+        - weight: 1
+          text: "Buổi họp kéo dài. Đến lúc bạn khóa cửa, người giữ phòng đồng ý cho họ mượn thêm buổi nữa."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Hẹn chỗ nhỏ hơn ở gian sau quán"
+      outcomes:
+        - weight: 1
+          text: "Mấy người phải chia thành hai lượt, nhưng chỗ mới gần xưởng hơn và ai cũng tìm được đường tới."
+          effects: {relations: 2, knowledge: 1}
+
+- id: hist_uk_early_farm_workers_journal
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [village, ledger]
+  title: "Mẩu tin gấp trong túi áo"
+  text: "Khi các hội thợ ruộng bắt đầu có thêm người tham gia, một người quen đưa bạn mẩu báo ghi tiền công ở làng khác. Họ muốn biết có đáng đem ra bàn với cả nhóm làm thuê không."
+  when: 'year >= 1872 && year <= 1881 && age >= 18 && age <= 66 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Xin ngày và nơi được ghi rồi đem ra bàn"
+      outcomes:
+        - weight: 1
+          text: "Nhóm nhận ra mỗi nơi có mùa trả công khác nhau. Họ vẫn giữ lại mẩu báo để hỏi thêm trước kỳ thuê tới."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Đưa mẩu báo cho người đọc báo thường xuyên"
+      outcomes:
+        - weight: 1
+          text: "Người ấy lần ra được hai số cũ liên quan. Buổi bàn lùi lại, nhưng thông tin đem ra lần sau rõ hơn."
+          effects: {knowledge: 2, relations: 1}
+
+- id: hist_uk_early_football_line_marks
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [village, autumn]
+  title: "Đường biên bằng cọc gỗ"
+  text: "Hai xóm hẹn đá bóng và đồng ý theo luật chung đang lan ra từ các câu lạc bộ. Mỗi bên tin bờ cỏ là đường biên, nhưng bờ lượn vào trong ở một góc."
+  when: 'year >= 1864 && year <= 1890 && age >= 12 && age <= 25 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng cắm cọc cho đường biên thẳng"
+      outcomes:
+        - weight: 1
+          text: "Trận bắt đầu muộn. Tới lúc bóng ra ngoài, hai bên nhìn cùng một hàng cọc và tự đặt bóng lại."
+          effects: {relations: 3, knowledge: 1}
+          skills: {persuasion: 1}
+    - id: second
+      label: "Dùng bờ cỏ và cử người đứng ngay góc"
+      outcomes:
+        - weight: 1
+          text: "Không ai phải đi tìm cọc. Mỗi lần bóng lăn tới góc, người đứng đó đều nhắc hai bên cùng nhìn."
+          effects: {happiness: 2, relations: 1}
+
+- id: hist_uk_early_public_holiday_travel
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, day]
+  title: "Vé ngày nghỉ hết sớm"
+  text: "Ngày nghỉ theo luật khiến tàu đi chơi đông từ sáng. Người quen giữ được một vé, còn bạn chỉ tìm thấy chỗ ở chuyến chiều."
+  when: 'year >= 1872 && year <= 1896 && age >= 15 && age <= 57 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Hẹn gặp ở nơi đến và mua vé chuyến sau"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ tới vừa đủ đi một vòng trước lúc về. Người quen dành sẵn cho bạn chỗ ngồi trên chuyến cuối."
+          effects: {happiness: 2, money: -0.08}
+    - id: second
+      label: "Đổi kế hoạch sang chỗ đi bộ được"
+      outcomes:
+        - weight: 1
+          text: "Hai người không phải chen ở ga và ăn trưa ngoài bãi cỏ. Vé cũ đổi lại được một phần tiền."
+          effects: {happiness: 1, money: 0.04}
+
+- id: hist_uk_early_married_property_account
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, ledger]
+  title: "Tờ biên nhận đứng riêng tên"
+  text: "Sau khi luật cho người phụ nữ đã kết hôn đứng tên tài sản riêng, một người quen muốn sửa tên trên biên nhận tiền họ kiếm được. Người bán bảo chỉ cần lần này ghi tên rõ hơn."
+  when: 'year >= 1883 && year <= 1896 && age >= 21 && age <= 68 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ xin bản biên nhận đúng tên"
+      outcomes:
+        - weight: 1
+          text: "Tên được sửa trên cả bản họ cầm lẫn bản lưu. Lần nộp tiền sau, người trực tìm ra đúng sổ."
+          effects: {knowledge: 2, relations: 3}
+    - id: second
+      label: "Nhờ người bán ghi cách làm cho lần sau"
+      outcomes:
+        - weight: 1
+          text: "Buổi đó kết thúc sớm hơn. Người quen cất lời dặn cùng giấy cũ và đem cả hai theo khi trở lại."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_uk_early_jubilee_town_seats
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [western_street, day]
+  title: "Tấm ghế trong lễ mừng"
+  text: "Trong lễ mừng năm trị vì của Nữ hoàng Victoria ở thị trấn, một dãy ghế gần đường đoàn đi qua được chừa cho người khó đứng lâu. Hai người đến cùng lúc chỉ thấy một chỗ còn trống."
+  when: 'year == 1887 && age >= 9 && age <= 16 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ người giữ chỗ mang thêm một ghế"
+      outcomes:
+        - weight: 1
+          text: "Hai người ngồi được cạnh nhau. Bạn phải đứng lùi ra sau, nghe tiếng đoàn qua trước khi thấy cờ."
+          effects: {relations: 3, happiness: -1}
+    - id: second
+      label: "Đưa một người sang chỗ có bậc ngồi"
+      outcomes:
+        - weight: 1
+          text: "Họ tìm được chỗ nhìn thấy đoàn từ xa. Khi nhạc tới, bạn đã quay lại chỗ cũ vừa kịp."
+          effects: {relations: 2, happiness: 1}
+
 - id: hist_uk_early_pension_post_office
   status: reviewed
   brief: uk/1900-1945

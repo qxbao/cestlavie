@@ -632,6 +632,465 @@
           text: "Họ cảm ơn, đi theo hướng bạn chỉ, và bạn không biết họ đến nơi chưa."
           effects: { money: 0.1 }
 
+# Additional 1850-1900 decisions
+
+- id: hist_us_early_irish_early_ferry_label
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, envelope]
+  title: "Nút chỉ trên giỏ"
+  text: "Một gia đình vừa tới từ Ireland đợi người quen ở bến. Trên hai giỏ chỉ có tên viết nguệch ngoạc, nên người lớn nhờ bạn buộc chỉ màu vào giỏ của họ."
+  when: 'year >= 1855 && year <= 1856 && age >= 5 && age <= 6 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Buộc cùng màu với mảnh vải họ đang cầm"
+      outcomes:
+        - weight: 1
+          text: "Người quen đến nhận ra cả giỏ lẫn người ngay. Một đứa trẻ đưa bạn nút chỉ còn lại để làm dấu trên áo."
+          effects: {relations: 2, happiness: 1}
+    - id: second
+      label: "Hỏi họ mang giỏ nào rồi ngồi canh"
+      outcomes:
+        - weight: 1
+          text: "Cả hai giỏ vẫn ở đúng chỗ lúc người nhà đến. Bạn nghe được tên phố mà họ sẽ về ở."
+          effects: {relations: 2, knowledge: 1}
+
+- id: hist_us_early_civil_war_incomplete_post
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [village, envelope]
+  title: "Lá thư mất một góc"
+  text: "Một phong thư từ người đi lính nội chiến tới nhà bên. Địa chỉ đã rách mất một góc, người đưa thư hỏi bạn có nhận ra nét chữ trên phần còn lại không."
+  when: 'year >= 1862 && year <= 1864 && age >= 9 && age <= 14 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Mang thư qua hỏi từng người lớn biết chữ"
+      outcomes:
+        - weight: 1
+          text: "Một người nhận ra tên thiếu và lấy thư giao tận tay. Bạn về khi đường đã tối nhưng biết lá thư đến đúng nơi."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Nhờ người đưa thư tra theo tên người gửi"
+      outcomes:
+        - weight: 1
+          text: "Sáng sau họ tìm ra đúng nhà theo tên người gửi. Bạn không phải mất buổi chiều đi gõ từng cửa."
+          effects: {knowledge: 1, happiness: 1}
+
+- id: hist_us_early_emancipation_notice_copy
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, desk]
+  title: "Bản chép để chuyền tay"
+  text: "Một nhà in nhận tin Hoa Kỳ đã phê chuẩn Tu chính án thứ 13, bãi bỏ chế độ nô lệ. Người sắp chữ có bản chép đủ câu, còn ngoài cửa có mấy người đang nghe lời đồn chưa rõ."
+  when: 'year >= 1865 && year <= 1866 && age >= 11 && age <= 16 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Xin chuyển bản đã chép ra cho người đang đợi"
+      outcomes:
+        - weight: 1
+          text: "Mọi người đọc ra điều khoản về hình phạt khi bị kết án. Bản chép được giữ lại để đưa cho người đến muộn."
+          effects: {knowledge: 3, relations: 2}
+    - id: second
+      label: "Nhờ người đọc tin giải thích ngay ở cửa"
+      outcomes:
+        - weight: 1
+          text: "Những người đang chờ nghe được cả câu và hẹn nhau hỏi lại khi tờ báo in xong."
+          effects: {knowledge: 1, relations: 2}
+
+- id: hist_us_early_reconstruction_school_bench
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, desk]
+  title: "Băng ghế lệch trong phòng học"
+  text: "Một cộng đồng người vừa thoát cảnh nô lệ góp đồ mở trường. Băng ghế xin được bị nghiêng. Người giữ chìa khóa hỏi bạn có thể giúp tìm chỗ kê vừa tầm cho người học không."
+  when: 'year >= 1866 && year <= 1876 && age >= 12 && age <= 22 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Thử kê ghế rồi nhờ người vào học ngồi thử"
+      outcomes:
+        - weight: 1
+          text: "Người vào học kéo ghế được mà không phải nhấc chân qua thanh gỗ. Hai chỗ ở cuối bàn dùng được ngay buổi đầu."
+          effects: {relations: 3, knowledge: 1}
+          deeds: [service]
+    - id: second
+      label: "Đưa băng ghế ra đổi lấy hai ghế thấp"
+      outcomes:
+        - weight: 1
+          text: "Hai ghế mới chắc chân, song không đủ chỗ cho cả nhóm tới cùng lúc. Người giữ chìa khóa chia giờ đến cho lượt sau."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_us_early_reconstruction_family_reply
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, envelope]
+  title: "Lá thư đáp sau mẩu tìm người"
+  text: "Một người tìm thân nhân thất lạc thời nô lệ nhận được thư hồi âm. Họ vui mừng nhưng tên người gửi chỉ khớp một nửa, và họ muốn hỏi ý bạn trước khi đáp."
+  when: 'year >= 1867 && year <= 1877 && age >= 15 && age <= 34 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Hỏi thêm một kỷ niệm riêng trong thư đáp"
+      outcomes:
+        - weight: 1
+          text: "Người gửi nhớ rõ tên con đường cũ. Họ giữ thư để hỏi thêm trước khi dành tiền đi gặp."
+          effects: {relations: 3, knowledge: 2}
+    - id: second
+      label: "Nhờ chủ báo chuyển lời hỏi hộ"
+      outcomes:
+        - weight: 1
+          text: "Chủ báo tìm được bài rao ban đầu và xin người gửi xác nhận địa chỉ. Người quen đợi lâu hơn, nhưng biết lá thư đi qua đâu."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_us_early_homestead_boundary_use
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [village, spring]
+  title: "Lối mòn trên bản vẽ đất"
+  text: "Người đến hỏi đất theo luật cấp đất nhìn bản vẽ rồi tưởng khoảnh cạnh suối bỏ trống. Bạn biết có người bản địa thường qua đó lấy nước."
+  when: 'year >= 1870 && year <= 1882 && age >= 20 && age <= 61 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nói cho người đến hỏi biết lối đang được dùng"
+      outcomes:
+        - weight: 1
+          text: "Họ ghi lối nước trên bản vẽ trước khi nộp. Viên chức vẫn hẹn xem xét hồ sơ như cũ."
+          effects: {relations: 2, knowledge: 1}
+    - id: second
+      label: "Hỏi người vừa đi qua muốn nói gì với viên chức"
+      outcomes:
+        - weight: 1
+          text: "Người ấy nhờ bạn nhắc tới cả những nhà dùng lối ấy theo mùa. Họ tự quyết sẽ tới lúc hồ sơ được xem."
+          effects: {relations: 3, health: -1}
+
+- id: hist_us_early_dawes_auction_notice
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [village, ledger]
+  title: "Tờ rao bên bản vẽ phần đất"
+  text: "Sau khi đất của một cộng đồng bản địa bị chia thành từng phần theo luật Dawes, tờ rao gọi phần còn lại là đất dư. Người quen định mua và nhờ bạn cùng tới xem chỗ đó trước."
+  when: 'year >= 1888 && year <= 1898 && age >= 21 && age <= 68 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ cho họ lối đi chung đang được sử dụng"
+      outcomes:
+        - weight: 1
+          text: "Người quen chưa đặt tiền. Họ đem bản vẽ tới hỏi người đang sống bên đường trước khi quyết định."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Khuyên họ xin bản vẽ có ghi người đang sử dụng"
+      outcomes:
+        - weight: 1
+          text: "Viên chức chỉ đưa lại cùng tờ giấy, nên họ giữ tiền thêm một buổi để tìm hiểu."
+          effects: {relations: 1, happiness: 1}
+
+- id: hist_us_early_rail_freight_clock
+  status: draft
+  brief: usa/1850-1900
+  scene: [market, ledger]
+  title: "Giờ nhận hàng sau chuyến nối"
+  text: "Đường sắt nối qua lục địa kéo thêm chuyến hàng tới ga. Một người muốn gửi bơ tới thành phố, nhưng lịch dỡ hàng ở ga sau ghi muộn hơn giờ chợ đông."
+  when: 'year >= 1869 && year <= 1890 && age >= 19 && age <= 58 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng tính chuyến sớm hơn và chia tiền xe"
+      outcomes:
+        - weight: 1
+          text: "Bơ tới chợ khi còn mát. Người gửi chia lại cho bạn phần tiền chênh thêm một chút để lần sau cùng đi."
+          effects: {money: 0.08, knowledge: 2}
+    - id: second
+      label: "Bán bơ ở chợ gần, đợi lịch ga rõ hơn"
+      outcomes:
+        - weight: 1
+          text: "Mối hàng ở xa chưa thành, nhưng số bơ bán hết ở chợ nhà và không phải trả tiền gửi."
+          effects: {money: 0.05, relations: 2}
+
+- id: hist_us_early_panic_rail_payday
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, ledger]
+  title: "Hai ngày công chưa lĩnh"
+  text: "Sau cơn hoảng loạn tài chính năm 1873, một nhóm làm đường sắt chờ số tiền công còn thiếu. Một người đã có việc ở chỗ khác nhưng giấy nhận công chỉ ghi chung tên cả nhóm."
+  when: 'year >= 1873 && year <= 1875 && age >= 20 && age <= 59 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Giúp nhóm xin tách phần của người đi"
+      outcomes:
+        - weight: 1
+          text: "Người giữ sổ ghi lại đủ ngày công còn thiếu. Nhóm vẫn phải đợi tiền, nhưng người sắp đi có bản ghi mang theo."
+          effects: {relations: 3, health: -1}
+    - id: second
+      label: "Khuyên người ấy xin từng người cùng làm làm chứng"
+      outcomes:
+        - weight: 1
+          text: "Họ rời đi theo hẹn và giữ tên hai người có thể xác nhận. Số tiền chưa về nhưng công việc mới còn chỗ."
+          effects: {relations: 1, knowledge: 1}
+
+- id: hist_us_early_chicago_after_fire_sign
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, envelope]
+  title: "Tấm bảng ghi nơi dời quầy"
+  text: "Sau trận cháy ở Chicago, một người bán hàng mở lại quầy ở phố khác. Khách quen tìm tới chỗ cũ. Người bán nhờ bạn nghĩ cách cho họ biết nơi mới."
+  when: 'year >= 1871 && year <= 1872 && age >= 13 && age <= 22 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ người bán viết địa chỉ rồi gửi người đi chợ chuyền tay"
+      outcomes:
+        - weight: 1
+          text: "Ngày sau có thêm khách tìm tới. Một người giao hàng cầm theo cả mẩu địa chỉ để khỏi đi nhầm."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Đem bảng tới chỗ có lối qua phố cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn phải đi xa hơn, nhưng khách không biết hỏi ai cũng có thể nhìn thấy bảng ngay."
+          effects: {relations: 2, health: -1}
+
+- id: hist_us_early_exclusion_letter_doubt
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, envelope]
+  title: "Lịch đi ghi bên lá thư"
+  text: "Sau đạo luật Scott, một lao động người Hoa nghe rằng giấy cũ có thể không còn giúp họ trở lại Hoa Kỳ. Họ muốn về thăm nhà và nhờ bạn tìm tin đã được in rõ."
+  when: 'year >= 1888 && year <= 1891 && age >= 18 && age <= 66 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Đối chiếu bản tin mới với ngày trên giấy"
+      outcomes:
+        - weight: 1
+          text: "Họ hiểu giấy cũ không bảo đảm được trở lại nên hoãn mua vé. Cả hai đánh dấu bản tin để đưa người quen đọc."
+          effects: {knowledge: 3, relations: 2}
+    - id: second
+      label: "Đi cùng họ hỏi người làm ở nơi bán vé"
+      outcomes:
+        - weight: 1
+          text: "Người bán vé không dám hứa. Họ trở về mang theo tên một nơi có thể xin giải đáp trước khi đi."
+          effects: {relations: 2, happiness: -1}
+
+- id: hist_us_early_ellis_ticket_spelling
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, envelope]
+  title: "Một bữa trước chuyến tàu"
+  text: "Một khách vừa qua trạm nhập cư ở đảo Ellis cầm vé tàu đi tiếp. Họ muốn mua đủ đồ ăn cho chuyến đi nhưng ở quầy ga chỉ còn những phần bán gộp, giá vượt số tiền họ dành sẵn."
+  when: 'year >= 1892 && year <= 1900 && age >= 12 && age <= 28 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Tìm một người cũng muốn mua nửa phần"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm được người đang đợi chuyến khác để mua chung. Cả hai có phần vừa đủ và còn tiền mua thêm bánh dọc đường."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Chỉ chỗ bán bánh lẻ cạnh đường vào ga"
+      outcomes:
+        - weight: 1
+          text: "Họ mua được bánh vừa túi tiền, nhưng tới toa đúng lúc còi báo tàu chạy. Bạn phải đứng lại ở cửa ga chờ dòng khách đi hết."
+          effects: {relations: 2, health: -1}
+
+- id: hist_us_early_hawaii_petition_digest
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, desk]
+  title: "Mẩu tin về bản kiến nghị"
+  text: "Một bản tin kể có người Hawaii ký kiến nghị phản đối việc Hoa Kỳ sáp nhập quần đảo. Người đọc trước bạn chỉ nhắc tin sáp nhập, bỏ qua lá đơn."
+  when: 'year >= 1897 && year <= 1898 && age >= 16 && age <= 60 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ người giữ báo đọc lại đoạn nói về người ký"
+      outcomes:
+        - weight: 1
+          text: "Nhóm biết kiến nghị được gửi trước khi sáp nhập. Một người mượn báo vì muốn đọc cả đoạn đã bị lướt qua."
+          effects: {knowledge: 3, relations: 1}
+    - id: second
+      label: "Hỏi có ai giữ tờ báo với bài đầy đủ hơn"
+      outcomes:
+        - weight: 1
+          text: "Tới buổi sau, người giữ quầy đem thêm một bài cho cả nhóm đọc. Bạn mất thêm thời gian nhưng thấy rõ hơn hai mốc."
+          effects: {knowledge: 2, relations: 1}
+
+- id: hist_us_early_fair_light_memory
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, night]
+  title: "Vẽ lại dãy đèn"
+  text: "Bạn vừa xem khu triển lãm Chicago sáng rực lúc trời tối. Một người chưa tới được muốn biết ánh đèn bố trí ra sao, mà bạn chỉ có vài nét vẽ làm dấu."
+  when: 'year == 1893 && age >= 8 && age <= 17 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Vẽ thêm mặt nước và bóng đèn soi xuống"
+      outcomes:
+        - weight: 1
+          text: "Người ấy nhìn bản vẽ một lúc rồi xin giữ lại để chỉ cho người khác. Bạn nhớ rõ dãy đèn hơn cả lúc mới về."
+          effects: {happiness: 2, knowledge: 2}
+    - id: second
+      label: "Kể từ lúc đèn lên rồi vẽ lại lối đi"
+      outcomes:
+        - weight: 1
+          text: "Người ấy nghe xong muốn tới xem tận nơi. Bạn cho họ mượn sơ đồ lối vào để khỏi tìm vòng."
+          effects: {relations: 2, knowledge: 1}
+
+- id: hist_us_early_rural_post_road_box
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [village, envelope]
+  title: "Hộp thư khỏi phải đi chợ"
+  text: "Một tuyến phát thư mở thử ở vùng quê cho phép nhà bạn nhận thư gần đường. Nhà bên ở xa tuyến hỏi có thể đặt nhờ một ô riêng trong cùng hộp hay không."
+  when: 'year >= 1897 && year <= 1900 && age >= 16 && age <= 67 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Dành một ô và đánh dấu tên thật rõ"
+      outcomes:
+        - weight: 1
+          text: "Người phát thư phân được hai phần. Hôm mưa, nhà bên ghé lấy và chuyển giúp bạn gói còn để ở hộp."
+          effects: {relations: 3, health: -1}
+          deeds: [service]
+    - id: second
+      label: "Giúp họ hỏi người đưa thư cách nhận riêng"
+      outcomes:
+        - weight: 1
+          text: "Người đưa thư chỉ cho họ một điểm gần đường hơn. Mất thêm một lượt đi hỏi, nhưng hai nhà khỏi lẫn thư về sau."
+          effects: {relations: 2, knowledge: 1}
+
+- id: hist_us_early_machine_mending_trade
+  status: draft
+  brief: usa/1850-1900
+  scene: [western_street, hearth]
+  title: "Bàn may nhận sửa đồ"
+  text: "Một hiệu may dùng máy nhận cả đồ mới lẫn đồ phải tháo ra sửa. Người trực đưa bạn một chiếc áo còn tốt, chỉ hỏng đường khâu sát túi. Họ hỏi nên sửa ngay hay hẹn khách quay lại."
+  when: 'year >= 1875 && year <= 1897 && age >= 18 && age <= 58 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Sửa mũi hỏng rồi báo lại chỗ có thể rách"
+      outcomes:
+        - weight: 1
+          text: "Khách lấy áo ngay trong buổi. Người trực trả bạn một phần công nhỏ và có thêm một việc sửa đồ hôm sau."
+          effects: {money: 0.08, knowledge: 2}
+          skills: {craft: 1}
+    - id: second
+      label: "Đề nghị tháo cả đoạn để làm kỹ hơn"
+      outcomes:
+        - weight: 1
+          text: "Áo trả chậm một ngày, nhưng đường khâu cũ không kéo lệch phần vừa sửa. Khách đem tới thêm một chiếc áo khác."
+          effects: {relations: 2, money: 0.05}
+
+- id: hist_us_early_child_labor_late_bell
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, day]
+  title: "Hồi chuông đến muộn"
+  text: "Cuối thế kỷ, trẻ trong phố có người đi làm kiếm tiền. Bạn nhận buổi phụ việc ở quầy, mà chủ hỏi ở lại thêm đến lúc chuông ngoài phố điểm lần nữa."
+  when: 'year >= 1894 && year <= 1900 && age >= 11 && age <= 15 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ nhận thêm nếu ghi thời gian được trả"
+      outcomes:
+        - weight: 1
+          text: "Chủ quầy chấp nhận ghi thêm một đoạn ngắn. Bạn về muộn mà tiền công tăng đủ để thấy khác."
+          effects: {money: 0.05, health: -1}
+    - id: second
+      label: "Về theo giờ đã hẹn"
+      outcomes:
+        - weight: 1
+          text: "Bạn có đủ thời gian ăn cơm trước khi trời tối. Chủ quầy nhờ người khác thu dọn mấy món còn lại."
+          effects: {happiness: 2, health: 1}
+
+- id: hist_us_early_segregated_rail_ticket
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, day]
+  title: "Dấu toa trên hai tấm vé"
+  text: "Sau phán quyết giữ nguyên việc tách toa theo chủng tộc, một nhóm khách ở ga miền Nam phát hiện vé của họ ghi hai toa khác nhau. Hai người cùng mang một hòm và lo không gặp lại khi xuống."
+  when: 'year >= 1896 && year <= 1900 && age >= 19 && age <= 66 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ hẹn chỗ đợi ngay đầu sân ga"
+      outcomes:
+        - weight: 1
+          text: "Hai người gặp lại ở đầu sân ga đến. Họ mang hòm đi cùng nhau, dù đã phải ngồi ở hai toa."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Nhờ nhân viên ga báo nơi lấy hành lý trước"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên chỉ đúng cửa dỡ hòm. Mấy người nhớ đường và đỡ mất công tìm nhau qua các toa."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_us_early_baseball_score_corner
+  status: draft
+  sensitive: true
+  brief: usa/1850-1900
+  scene: [western_street, desk]
+  title: "Ô điểm còn bỏ trống"
+  text: "Tin đội bóng chày Cincinnati có cầu thủ được trả công khiến trận cuối tuần ở phố có người đến xem đông hơn. Người ghi điểm ngồi khuất một góc sân, nhờ bạn nhìn giúp lượt ghi điểm ở phía đó."
+  when: 'year >= 1869 && year <= 1878 && age >= 12 && age <= 25 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Đổi chỗ để nhìn rõ người chạy về gôn nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ được một lượt ghi thiếu. Cuối trận, cầu thủ hai bên cùng xem lại được số điểm đã ghi."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Nhờ người đứng góc kia báo lúc có điểm"
+      outcomes:
+        - weight: 1
+          text: "Người ấy quên mất một lượt rồi chạy sang nhắc lại. Bạn ở lại bàn tới cuối, còn họ có chỗ xem bóng đẹp hơn."
+          effects: {relations: 2, happiness: 1}
+
 - id: hist_us_early_camera_at_gate
   status: reviewed
   brief: usa/1900-1945
@@ -1262,3 +1721,76 @@
           text: "Viên chức giải thích một lượt các giấy tờ. Bạn mang về nhà xấp giấy để cả nhà cùng đọc."
           effects: { knowledge: 1, money: -0.1 }
           skills: { commerce: 1 }
+
+# Additional 1900-1945 decisions
+
+- id: hist_us_nickelodeon_late_show_board
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [western_street, night]
+  title: "Tấm ảnh bên cửa rạp"
+  text: "Một rạp phim mở trong cửa tiệm cũ thay chương trình mấy lượt một tuần. Người soát cửa vừa treo ảnh của phim mới, còn mấy người đợi cứ tưởng hôm nay vẫn chiếu phim cũ."
+  when: 'year >= 1905 && year <= 1912 && age >= 10 && age <= 17 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Nhờ người soát cửa nói giờ chiếu phim mới"
+      outcomes:
+        - weight: 1
+          text: "Có người đổi lượt cho kịp việc. Bạn biết buổi nào rạp mở thêm và hẹn lần sau đi cùng một người."
+          effects: {relations: 2, knowledge: 1}
+    - id: second
+      label: "Chỉ cho họ tấm ảnh vừa thay rồi tự vào"
+      outcomes:
+        - weight: 1
+          text: "Mấy người nhận ra phim đã đổi và tách sang lượt khác. Bạn không phải đợi thêm ở cửa."
+          effects: {happiness: 2, relations: 1}
+
+- id: hist_us_rural_electrification_coop_route
+  status: draft
+  brief: usa/1900-1945
+  scene: [village, day]
+  title: "Lối đặt cột điện ra đồng"
+  text: "Hợp tác xã kéo điện ở vùng quê đi xem đường đặt cột mới. Một nhà muốn chừa lối cho xe chở nông cụ, nhưng người đo mới nhìn bản vẽ chứ chưa ra bờ."
+  when: 'year >= 1936 && year <= 1942 && age >= 20 && age <= 67 && residence == "rural"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn người đo qua lối xe vẫn đi"
+      outcomes:
+        - weight: 1
+          text: "Họ đánh dấu lại một vị trí ít vướng hơn. Nhà cạnh đó biết chỗ sẽ đào và dời đồ trước khi thợ tới."
+          effects: {relations: 3, knowledge: 1}
+    - id: second
+      label: "Mời những nhà hay dùng đường tới họp lần sau"
+      outcomes:
+        - weight: 1
+          text: "Buổi đo đầu kết thúc sớm. Tới lần họp sau, hợp tác xã có thêm mấy ý kiến về đoạn dùng chung."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_us_social_security_old_name
+  status: draft
+  sensitive: true
+  brief: usa/1900-1945
+  scene: [western_street, ledger]
+  title: "Tên cũ trong sổ tiền công"
+  text: "Khi nơi làm việc bắt đầu dùng số an sinh, một người lao động thấy tên trong sổ tiền công khác tên họ dùng để đăng ký. Họ lo kỳ công tới lại bị ghi vào hai trang."
+  when: 'year >= 1936 && year <= 1941 && age >= 18 && age <= 61 && residence == "urban"'
+  weight: 4
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ xin người giữ sổ so lại hai tên"
+      outcomes:
+        - weight: 1
+          text: "Người giữ sổ gom lại cùng một dòng rồi đọc cho người ấy nghe. Họ nhận ra còn một lỗi nhỏ và sửa ngay."
+          effects: {knowledge: 2, relations: 2}
+    - id: second
+      label: "Nhờ một người cùng ca chỉ nơi có thể hỏi trước"
+      outcomes:
+        - weight: 1
+          text: "Họ ghi được nơi giải đáp và hẹn ghé sau giờ làm. Bạn giữ được buổi của mình mà họ vẫn biết phải bắt đầu ở đâu."
+          effects: {relations: 1, happiness: 1}

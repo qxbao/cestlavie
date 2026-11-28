@@ -976,34 +976,33 @@
           effects: { money: -0.3, heat: 3 }
 
 - id: hist_vs_w4_levy_rice
-  status: reviewed
+  status: draft
   sensitive: true
   brief: vietnam_south/1900-1945
-  scene: [village, ledger]
-  title: "Phiên nộp lúa cuối vụ"
-  text: "Sau vụ gặt, người thu mua tới các xóm định giá lúa nộp theo lệnh. Giá thấp hơn giá chợ, nhà bạn còn giữ chút lúa để ăn."
-  when: 'year >= 1943 && year <= 1945 && age >= 20 && age <= 60 && polity == "french_cochinchina"'
+  salience: major
+  scene: [market, market_stall]
+  title: "Gạo ở chợ thời chiến"
+  text: "Lúa gạo bị thu mua theo giá ấn định để chở sang Nhật. Ở chợ, người bán bảo chuyến hàng mới chưa tới mà trong thúng chỉ còn một ít gạo."
+  when: 'year >= 1943 && year <= 1945 && age >= 16 && polity == "french_cochinchina"'
   weight: 8
   once: true
   choices:
     - id: first
-      label: "Nộp đủ phần được giao"
+      label: "Mua ít gạo cho bữa tới"
       outcomes:
         - weight: 1
-          text: "Bạn không bị rắc rối. Nhà chỉ còn lúa đủ ăn tằn tiện."
-          effects: { money: -0.1, happiness: -1, heat: -1 }
+          text: "Bạn mua được một ít gạo. Người bán vét đáy thúng rồi báo với người xếp hàng sau bạn rằng gạo đã hết."
+          effects: { money: -0.02 }
     - id: second
-      label: "Nộp một nửa, giấu phần còn lại"
+      label: "Hỏi mua ở hàng khác"
       outcomes:
         - weight: 6
-          text: "Bạn giữ được phần giấu, đủ ăn đến mùa sau."
-          effects: { money: 0.1, heat: 1 }
-          skills: { deception: 1 }
-          deeds: [fraud]
+          text: "Một người chỉ bạn sang sạp còn khoai. Bạn mua đủ cho bữa tới mà vẫn để dành được ít tiền."
+          effects: { money: -0.005 }
         - weight: 4
-          text: "Họ khám đúng chỗ bạn giấu và lấy hết số lúa còn lại."
+          text: "Mấy sạp bên kia cũng hết gạo. Khi bạn quay lại, thúng gạo ban nãy đã cạn."
           bad: true
-          effects: { money: -0.3, heat: 3, happiness: -2 }
+          effects: { health: -1, happiness: -1 }
 
 - id: hist_vs_w4_rickshaw_fare
   status: reviewed
