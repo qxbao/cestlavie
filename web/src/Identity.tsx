@@ -78,7 +78,13 @@ export function LifeIdentity({ identity, portrait, birth, residence, work, faith
   }), [age, identity.sex, costume, era, occupation, outfit, retired]);
   const seal = birth ? canChi(birth.year) : "";
   const f = play.identity.fields;
-  const education = (work?.credentials ?? []).filter((c) => c.recognised).map((c) => c.name).join(", ");
+  // The passport shows the highest stage reached (the server lists only the top rung of the schooling ladder) and its
+  // field of study; the `edu` and `field` facts are folded into this row instead of the facts line.
+  const fieldLabel = facts?.find((fact) => fact.id === "field")?.label;
+  const degrees = (work?.credentials ?? []).filter((c) => c.recognised).map((c) => c.name).join(", ");
+  const stage = degrees || facts?.find((fact) => fact.id === "edu")?.label || "";
+  const education = stage && fieldLabel ? `${stage} · ${fieldLabel}` : stage;
+  const shownFacts = (facts ?? []).filter((fact) => fact.id !== "edu" && fact.id !== "field");
   const job = work?.occupationName || (work?.retired ? vi.work.retired : "");
   const rows: [string, ReactNode][] = ([
     [f.sex, label(vi.identity.sexes, identity.sex)],
@@ -90,7 +96,7 @@ export function LifeIdentity({ identity, portrait, birth, residence, work, faith
     job ? [f.occupation, job] : undefined,
     [f.temperament, label(vi.identity.temperaments, identity.temperament)],
     [f.gifts, identity.gifts.map((gift) => label(vi.skills, gift)).join(", ") || vi.identity.noGifts],
-    facts?.length ? [f.facts, facts.map((fact) => fact.label).join(" · ")] : undefined,
+    shownFacts.length ? [f.facts, shownFacts.map((fact) => fact.label).join(" · ")] : undefined,
   ] as ([string, ReactNode] | undefined)[]).filter((row): row is [string, ReactNode] => !!row);
   // The Can Chi seal sits in the page like red ink pressed into the paper: large, faint, behind the text.
   const stamp = seal && (

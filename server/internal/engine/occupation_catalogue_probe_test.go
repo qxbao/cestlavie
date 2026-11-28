@@ -185,8 +185,8 @@ func TestOccupationCatalogueProbe(t *testing.T) {
 		t.Fatalf("authored catalogue must load: %v", err)
 	}
 	t.Run("OccupationsBySector", func(t *testing.T) {
-		if len(jobs) < 60 || len(jobs) > 80 {
-			t.Errorf("catalogue has %d Occupations, want 60–80", len(jobs))
+		if len(jobs) < 60 || len(jobs) > 95 {
+			t.Errorf("catalogue has %d Occupations, want 60–95", len(jobs))
 		}
 		for _, sector := range []string{"agriculture", "industry", "services"} {
 			t.Run(sector, func(t *testing.T) {

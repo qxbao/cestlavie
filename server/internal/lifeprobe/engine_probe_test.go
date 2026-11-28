@@ -423,7 +423,7 @@ func TestLifeSystemsProbe(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	pop := simulate(t, c, ids, 40)
+	pop := simulate(t, c, ids, 55)
 	if len(pop.runs) < 20 {
 		t.Fatalf("too few Lives reached adulthood to probe: %d", len(pop.runs))
 	}

@@ -70,8 +70,12 @@ func (l *Life) Work() WorkView {
 	}
 	if len(l.credentials) > 0 {
 		env := l.workEnv(l.year)
+		top := 0 // the highest rung of the schooling ladder held: lower rungs are not listed
+		for id := range l.credentials {
+			top = max(top, l.c.Credential(id).Level)
+		}
 		for _, c := range l.c.Credentials {
-			if forged, held := l.credentials[c.ID]; held {
+			if forged, held := l.credentials[c.ID]; held && (c.Level == 0 || c.Level == top) {
 				w.Credentials = append(w.Credentials, CredentialView{ID: c.ID, Name: c.Name, Recognised: env.Credentials[c.ID], Forged: forged})
 			}
 		}
@@ -93,7 +97,7 @@ func (l *Life) WorkOptions() ([]JobOffer, []CredentialView) {
 	var credentials []CredentialView
 	if env.Age >= 14 {
 		for _, c := range l.c.Credentials {
-			if c.Recognised(env) {
+			if !c.Academic && c.Recognised(env) {
 				credentials = append(credentials, CredentialView{ID: c.ID, Name: c.Name, Recognised: true})
 			}
 		}

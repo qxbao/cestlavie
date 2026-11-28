@@ -44,6 +44,8 @@ func loadSandbox(t *testing.T) *content.Bundle {
 	shipped, _ := filepath.Glob(filepath.Join(dir, "events", "afterlife_*.yml"))
 	moments, _ := filepath.Glob(filepath.Join(dir, "moments", "afterlife_*.yml")) // Afterlife Moments name the shipped Realms
 	shipped = append(shipped, moments...)
+	schooling, _ := filepath.Glob(filepath.Join(dir, "events", "schooling_*.yml")) // the schooling arc forces a card in every childhood
+	shipped = append(shipped, schooling...)
 	shipped = append(shipped, filepath.Join(dir, "events", "christian_rites.yml"), filepath.Join(dir, "events", "faith_norse.yml"))
 	for _, p := range shipped {
 		if err := os.Remove(p); err != nil {
@@ -58,6 +60,29 @@ func loadSandbox(t *testing.T) *content.Bundle {
 	b, err := content.Load(os.DirFS(dir))
 	if err != nil {
 		t.Fatalf("sandbox content must be valid: %v", err)
+	}
+	return b
+}
+
+// loadPinned loads the shipped game content without the schooling arc. The pinned fixtures (the migration and
+// investment logs of the golden replay, which replay a hand-built action log on a fixed seed) hold exactly while the
+// Life's early cards stay the same, and the arc forces a card in every childhood; the main golden chain, which
+// runs on loadSample, covers the arc itself.
+func loadPinned(t *testing.T) *content.Bundle {
+	t.Helper()
+	dir := t.TempDir()
+	if err := os.CopyFS(dir, os.DirFS("../../../content")); err != nil {
+		t.Fatal(err)
+	}
+	arc, _ := filepath.Glob(filepath.Join(dir, "events", "schooling_*.yml"))
+	for _, p := range arc {
+		if err := os.Remove(p); err != nil {
+			t.Fatal(err)
+		}
+	}
+	b, err := content.Load(os.DirFS(dir))
+	if err != nil {
+		t.Fatalf("pinned content must be valid: %v", err)
 	}
 	return b
 }

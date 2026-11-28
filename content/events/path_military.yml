@@ -23,6 +23,7 @@
           skills: { combat: 3 }
           deeds: [service]
           odds:
+            - { when: "facts.field == \"military\"", mult: 1.4, why: "bạn đã qua trường quân sự bài bản" }
             - { when: "skills.combat >= 25", mult: 1.4, why: bạn vốn khỏe mạnh và gan lì }
         - weight: 1
           bad: true
@@ -79,6 +80,7 @@
           skills: { combat: 3 }
           deeds: [violence, service]
           odds:
+            - { when: "facts.field == \"military\"", mult: 1.4, why: "bạn đã qua trường quân sự bài bản" }
             - { when: "skills.combat >= 35", mult: 1.8, why: bản lĩnh chiến đấu vượt trội }
             - { when: "health >= 60", mult: 1.3, why: bạn còn sức khỏe dẻo dai }
         - weight: 2
@@ -90,6 +92,8 @@
       label: Lo việc hậu cần phía sau
       outcomes:
         - weight: 3
+          odds:
+            - { when: "facts.field == \"military\"", mult: 1.3, why: "bạn đã qua trường quân sự bài bản" }
           text: Bạn xoay xở giữ đường tiếp tế thông suốt cho cả đơn vị.
           effects: { power: 2, renown: 2, relations: 2 }
           skills: { craft: 1, persuasion: 1 }

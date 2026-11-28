@@ -68,7 +68,9 @@ func TestLifeFactsPlanAndPartnerSurviveReload(t *testing.T) {
 	log = append(log, "mother")
 	var labels []string
 	for _, f := range s.Life().Facts() {
-		labels = append(labels, f.Label)
+		if f.ID != "edu" { // the schooling arc sets its own fact on the way
+			labels = append(labels, f.Label)
+		}
 	}
 	if want := []string{"Cha mẹ đã ly hôn", "Sống cùng mẹ"}; !slices.Equal(labels, want) {
 		t.Fatalf("facts after the choice = %v, want %v", labels, want)

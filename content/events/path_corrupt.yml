@@ -24,6 +24,7 @@
           skills: { deception: 1 }
           deeds: [bribery]
           odds:
+            - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn biết kẽ hở của thủ tục" }
             - { when: "skills.deception >= 25", mult: 1.4, why: bạn khéo xóa dấu vết }
         - weight: 1
           bad: true
@@ -44,6 +45,8 @@
       label: Biếu xén cấp trên cho yên thân
       outcomes:
         - weight: 3
+          odds:
+            - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn biết kẽ hở của thủ tục" }
           text: Cấp trên ưng bụng gật đầu, từ đó bạn có chỗ chống lưng.
           effects: { money: 0.2, power: 2 }
           deeds: [bribery]
@@ -89,6 +92,7 @@
           skills: { deception: 2 }
           deeds: [fraud]
           odds:
+            - { when: "facts.field == \"economics\"", mult: 1.5, why: "bạn nắm sổ sách như lòng bàn tay" }
             - { when: "skills.deception >= 30", mult: 1.5, why: sổ sách bạn làm kín không kẽ hở }
         - weight: 1
           bad: true
@@ -107,6 +111,7 @@
           effects: { money: 5.8, heat: 20, renown: -2 }
           deeds: [fraud]
           odds:
+            - { when: "facts.field == \"economics\"", mult: 1.5, why: "bạn nắm sổ sách như lòng bàn tay" }
             - { when: "alive.accomplice >= 1", mult: 1.4, why: bạn có tay trong tiếp sức che đậy }
         - weight: 2
           bad: true
@@ -146,6 +151,8 @@
           effects: { heat: -18, money: -0.2 }
           skills: { deception: 2 }
           odds:
+            - { when: "facts.field == \"law\"", mult: 1.4, why: "bạn biết rõ cách lách quy định" }
+            - { when: "facts.field == \"economics\"", mult: 1.2, why: "bạn sửa sổ sách rất khéo" }
             - { when: "skills.deception >= 35", mult: 1.8, why: bạn sửa sang sổ sách kín như bưng }
         - weight: 2
           bad: true
@@ -160,6 +167,7 @@
           effects: { money: -0.8, heat: -22 }
           deeds: [bribery]
           odds:
+            - { when: "facts.field == \"law\"", mult: 1.4, why: "bạn biết rõ cách lách quy định" }
             - { when: "wealth >= 30", mult: 1.6, why: bạn đủ rủng rỉnh để chạy chọt }
         - weight: 1
           bad: true
@@ -171,6 +179,8 @@
       label: Đẩy tội cho cấp dưới gánh thay
       outcomes:
         - weight: 3
+          odds:
+            - { when: "facts.field == \"law\"", mult: 1.4, why: "bạn biết rõ cách lách quy định" }
           text: Người dưới quyền lãnh đủ thay bạn, còn bạn phủi tay vô can.
           effects: { heat: -15, relations: -4, renown: -2 }
           figures:
@@ -197,6 +207,9 @@
           effects: { money: 6.0, power: 12, heat: 14 }
           deeds: [bribery]
           odds:
+            - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn nắm quy chế đấu thầu" }
+            - { when: "facts.field == \"economics\"", mult: 1.3, why: "bạn tính rõ giá thầu" }
+            - { when: "facts.field == \"engineering\"", mult: 1.2, why: "bạn đọc hiểu hồ sơ kỹ thuật" }
             - { when: "alive.accomplice >= 1", mult: 1.5, why: bạn có tay trung gian kín tiếng }
         - weight: 2
           bad: true
@@ -264,6 +277,7 @@
           effects: { money: 3.5, power: 25, heat: 15 }
           deeds: [bribery, fraud]
           odds:
+            - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn lường trước các kẽ hở pháp lý" }
             - { when: "alive.patron >= 1", mult: 1.5, why: người đỡ đầu nắm trọn thế cờ trong tay }
         - weight: 2
           bad: true
