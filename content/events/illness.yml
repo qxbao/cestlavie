@@ -1,0 +1,291 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Diagnosis cards of the illness arcs (ADR 0013 decision 4; the arc itself is life.yml `illness`). The engine plans
+# one when an arc starts; the Life chooses the care, which sets facts.illness_care (its effects are life.yml
+# `illness.care`). Standard and intensive care are offered only from the year the disease can be treated. Serious and
+# kind, never graphic; every card is sensitive and draft.
+- id: illness_dx_lung_cancer
+  status: draft
+  sensitive: true
+  title: "Kết quả khám phổi"
+  text: "Thầy thuốc xem kết quả rồi chậm rãi nói rằng bạn bị ung thư phổi. Căn phòng như lặng đi. Người nhà ngồi cạnh nắm tay bạn và hỏi bạn muốn chữa theo hướng nào."
+  when: 'facts.illness == "lung_cancer" && facts.illness_care == ""'
+  scene: [hearth]
+  weight: 1
+  planned: true
+  choices:
+    - id: ignore
+      label: "Chưa muốn chữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói chưa muốn chữa và chỉ muốn sống những ngày còn lại như thường. Người nhà không đồng tình, nhưng họ tôn trọng quyết định của bạn."
+          effects: { happiness: -2 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: none } }
+    - id: traditional
+      label: "Chữa theo cách cổ truyền"
+      outcomes:
+        - weight: 1
+          text: "Bạn chọn thuốc và bài thuốc mà người quen mách. Cả nhà thay nhau nấu thuốc và chăm bạn."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: traditional } }
+    - id: standard
+      label: "Điều trị ở bệnh viện"
+      when: "year >= 1960"
+      outcomes:
+        - weight: 1
+          text: "Bạn bắt đầu điều trị ở bệnh viện theo hướng dẫn của bác sĩ. Những buổi điều trị rất mệt, nhưng bạn không phải đi một mình."
+          effects: { happiness: -2 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: standard } }
+    - id: intensive
+      label: "Tìm nơi điều trị tốt nhất"
+      when: "year >= 1960"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhờ người giới thiệu đến một cơ sở chuyên sâu để thử phương án tốt nhất. Chi phí rất lớn, và cả nhà cùng nhau gom góp."
+          effects: { happiness: -2 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: intensive } }
+
+- id: illness_dx_cancer
+  status: draft
+  sensitive: true
+  title: "Một cái tên khó nói"
+  text: "Kết quả xét nghiệm đã có. Thầy thuốc nói đó là ung thư, rồi nói thêm rằng vẫn còn nhiều hướng để đi tiếp. Bạn nghe được nửa câu đầu và phải nhờ người nhà nhắc lại nửa câu sau."
+  when: 'facts.illness == "cancer" && facts.illness_care == ""'
+  scene: [hearth]
+  weight: 1
+  planned: true
+  choices:
+    - id: ignore
+      label: "Chưa muốn chữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin thêm thời gian và chưa quyết điều gì. Những ngày sau, bạn vẫn dậy sớm, làm những việc quen thuộc như để chứng tỏ mình vẫn ổn."
+          effects: { happiness: -2 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: none } }
+    - id: traditional
+      label: "Chữa theo cách cổ truyền"
+      outcomes:
+        - weight: 1
+          text: "Bạn tin vào thuốc và lời khuyên của người đã từng chữa cho họ hàng mình. Người nhà tin cùng bạn, vì ai cũng muốn tin."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: traditional } }
+    - id: standard
+      label: "Điều trị ở bệnh viện"
+      when: "year >= 1950"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận lịch điều trị từ bệnh viện và bắt đầu từ tuần sau. Bạn ghi từng ngày lên tờ lịch treo cạnh giường."
+          effects: { happiness: -2 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: standard } }
+    - id: intensive
+      label: "Tìm nơi điều trị tốt nhất"
+      when: "year >= 1950"
+      outcomes:
+        - weight: 1
+          text: "Bạn quyết định đi xa hơn để gặp những người giỏi nhất. Chuyến đi và khoản chi rất lớn, nhưng bạn muốn thử mọi cách."
+          effects: { happiness: -2 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: intensive } }
+
+- id: illness_dx_heart
+  status: draft
+  sensitive: true
+  title: "Tim bạn đang mệt"
+  text: "Thầy thuốc nghe tim bạn rất lâu rồi nói đây là bệnh tim, cần nghỉ ngơi và chữa trị lâu dài. Thầy thuốc dặn bạn bớt gắng sức và hỏi bạn định chữa theo cách nào."
+  when: 'facts.illness == "heart" && facts.illness_care == ""'
+  scene: [hearth]
+  weight: 1
+  planned: true
+  choices:
+    - id: ignore
+      label: "Cứ sống như trước"
+      outcomes:
+        - weight: 1
+          text: "Bạn gật đầu cho xong chuyện rồi vẫn làm việc như cũ. Bạn không muốn mình trở thành người bệnh trong mắt người nhà."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: none } }
+    - id: traditional
+      label: "Chữa theo cách cổ truyền"
+      outcomes:
+        - weight: 1
+          text: "Bạn uống thuốc theo lời thầy lang quen và kiêng những món nặng. Cả nhà để ý giờ giấc ăn ngủ của bạn hơn."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: traditional } }
+    - id: standard
+      label: "Điều trị ở bệnh viện"
+      when: "year >= 1960"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận đơn thuốc và lịch tái khám. Bạn học cách đếm nhịp thở mỗi khi leo cầu thang."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: standard } }
+    - id: intensive
+      label: "Tìm nơi điều trị tốt nhất"
+      when: "year >= 1960"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến một trung tâm tim mạch lớn, nơi người ta kiểm tra bạn từng chút một. Chi phí lớn, nhưng bạn thấy mình đang được lo chu đáo."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: intensive } }
+
+- id: illness_dx_stroke
+  status: draft
+  sensitive: true
+  title: "Sau cơn đột quỵ"
+  text: "Cơn đột quỵ qua đi, bạn tỉnh lại giữa tiếng người nhà nói thì thầm. Thầy thuốc nói bạn cần được chăm sóc và tập hồi phục lâu dài, rồi hỏi gia đình định lo cho bạn bằng cách nào."
+  when: 'facts.illness == "stroke" && facts.illness_care == ""'
+  scene: [hearth]
+  weight: 1
+  planned: true
+  choices:
+    - id: ignore
+      label: "Ở nhà, chăm như bình thường"
+      outcomes:
+        - weight: 1
+          text: "Gia đình đưa bạn về nhà và lo chăm như họ vẫn biết. Không ai nói ra, nhưng ai cũng sợ cơn sau."
+          effects: { happiness: -2 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: none } }
+    - id: traditional
+      label: "Chữa theo cách cổ truyền"
+      outcomes:
+        - weight: 1
+          text: "Người nhà mời thầy lang đến xoa bóp, châm cứu và nấu thuốc cho bạn. Mỗi ngày bạn tập cử động ngón tay trong tiếng nhắc nhở nhẹ nhàng."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: traditional } }
+    - id: standard
+      label: "Điều trị ở bệnh viện"
+      when: "year >= 1960"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại bệnh viện để theo dõi và tập hồi phục. Mỗi buổi tập, bạn làm được thêm một chút so với hôm trước."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: standard } }
+    - id: intensive
+      label: "Tìm nơi điều trị tốt nhất"
+      when: "year >= 1960"
+      outcomes:
+        - weight: 1
+          text: "Gia đình đưa bạn đến một trung tâm phục hồi chuyên sâu. Chi phí rất lớn, và có người trong nhà đã nghỉ việc để ở cạnh bạn."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: intensive } }
+
+- id: illness_dx_liver
+  status: draft
+  sensitive: true
+  title: "Bệnh ở gan"
+  text: "Thầy thuốc nói gan bạn đã tổn thương nhiều, rồi hỏi bạn có thể thay đổi cách ăn uống và sinh hoạt không. Bạn hiểu rằng thời gian lúc này quý hơn trước."
+  when: 'facts.illness == "liver" && facts.illness_care == ""'
+  scene: [hearth]
+  weight: 1
+  planned: true
+  choices:
+    - id: ignore
+      label: "Chưa muốn thay đổi gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói sẽ tự lo liệu. Người nhà nhìn bạn một lúc rồi không nói gì thêm."
+          effects: { happiness: -2 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: none } }
+    - id: traditional
+      label: "Chữa theo cách cổ truyền"
+      outcomes:
+        - weight: 1
+          text: "Bạn uống thuốc nam theo lời người quen và bớt hẳn những thứ trước đây bạn vẫn dùng. Bữa cơm trong nhà nhạt đi, mà nhà lại thêm ấm."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: traditional } }
+    - id: standard
+      label: "Điều trị ở bệnh viện"
+      when: "year >= 1970"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận phác đồ điều trị và lịch xét nghiệm đều đặn. Việc đi lại tốn sức, nhưng kết quả mỗi lần đều cho bạn thêm một lý do để cố."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: standard } }
+    - id: intensive
+      label: "Tìm nơi điều trị tốt nhất"
+      when: "year >= 1970"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến một bệnh viện chuyên khoa lớn và xếp hàng dài chờ lượt. Chi phí rất lớn, nhưng bạn có một kế hoạch điều trị rõ ràng."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: intensive } }
+
+- id: illness_dx_kidney
+  status: draft
+  sensitive: true
+  title: "Thận yếu dần"
+  text: "Kết quả cho thấy thận bạn làm việc kém đi. Thầy thuốc giải thích rằng đây là bệnh kéo dài, cần chữa đều đặn, rồi hỏi bạn muốn lo việc này thế nào."
+  when: 'facts.illness == "kidney" && facts.illness_care == ""'
+  scene: [hearth]
+  weight: 1
+  planned: true
+  choices:
+    - id: ignore
+      label: "Để xem sao"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói để xem sao rồi về nhà làm việc như thường. Người nhà để ý bạn mỗi chiều đều ngồi xuống sớm hơn."
+          effects: { happiness: -2 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: none } }
+    - id: traditional
+      label: "Chữa theo cách cổ truyền"
+      outcomes:
+        - weight: 1
+          text: "Bạn uống thuốc và kiêng theo lời người đã quen biết. Bạn giữ lời dặn rất kỹ, vì đó là việc bạn có thể làm được."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: traditional } }
+    - id: standard
+      label: "Điều trị ở bệnh viện"
+      when: "year >= 1965"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến bệnh viện đều đặn để điều trị và theo dõi. Lịch này làm đảo lộn nhiều việc, nhưng người nhà cùng sắp xếp lại với bạn."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: standard } }
+    - id: intensive
+      label: "Tìm nơi điều trị tốt nhất"
+      when: "year >= 1965"
+      outcomes:
+        - weight: 1
+          text: "Bạn chọn một cơ sở chuyên khoa với đủ phương tiện theo dõi. Chi phí hằng năm rất lớn, và cả nhà đã tính lại mọi khoản chi."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: intensive } }
+
+- id: illness_dx_dementia
+  status: draft
+  sensitive: true
+  title: "Trí nhớ không còn như xưa"
+  text: "Thầy thuốc hỏi bạn vài câu rất đơn giản, rồi nói trí nhớ của bạn đang suy giảm dần. Bạn nhìn người nhà và thấy họ đã lo chuyện này từ trước cả bạn."
+  when: 'facts.illness == "dementia" && facts.illness_care == ""'
+  scene: [hearth]
+  weight: 1
+  planned: true
+  choices:
+    - id: ignore
+      label: "Cứ ở nhà như thường"
+      outcomes:
+        - weight: 1
+          text: "Bạn muốn sống ở căn nhà quen thuộc, với những thứ bạn nhớ được. Người nhà dán tên lên đồ đạc và để đèn sáng ở hành lang."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: none } }
+    - id: traditional
+      label: "Chữa theo cách cổ truyền"
+      outcomes:
+        - weight: 1
+          text: "Người nhà tìm cho bạn những bài thuốc bổ và những buổi ngồi thiền yên tĩnh. Bạn không chắc nó giúp được gì, nhưng bạn thấy mình được quan tâm."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: traditional } }
+    - id: standard
+      label: "Khám và theo dõi định kỳ"
+      when: "year >= 1980"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến khám đều đặn và nhận thuốc làm chậm bệnh. Người nhà học cách trò chuyện với bạn thật chậm và thật kiên nhẫn."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: standard } }
+    - id: intensive
+      label: "Nhờ người chăm sóc chuyên môn"
+      when: "year >= 1980"
+      outcomes:
+        - weight: 1
+          text: "Gia đình thuê người chăm sóc có chuyên môn và sắp xếp lại căn nhà cho an toàn hơn. Chi phí lớn, nhưng người nhà đỡ kiệt sức hơn."
+          effects: { happiness: -1 }
+          facts: { set_values: { illness_stage: diagnosed, illness_care: intensive } }
