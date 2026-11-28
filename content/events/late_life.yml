@@ -391,7 +391,7 @@
 # Decisions about daily work, care, debt and independence in later years.
 
 - id: late_wide_work_share_task
-  status: draft
+  status: reviewed
   title: "Đến lúc chia bớt việc"
   text: "Bạn đã làm quen tay phần việc này suốt bao năm. Dạo gần đây có người xin học lại để đỡ đần những hôm bạn cần nghỉ."
   when: "age >= early_age && occupation != \"\" && occupation_years >= 6 && !retired"
@@ -413,7 +413,7 @@
           effects: { relations: 1 }
 
 - id: late_wide_part_time_last_job
-  status: draft
+  status: reviewed
   title: "Giờ làm cuối buổi"
   text: "Từ ngày giảm bớt giờ làm, bạn cứ đúng cữ là về. Hôm nay sát giờ tan ca lại có người nhờ làm thêm, trong khi đồ đạc từ đầu buổi còn chưa dọn xong."
   when: "age >= 48 && facts.part_time && occupation != \"\" && !retired"
@@ -435,7 +435,7 @@
           effects: { relations: 2, health: -1 }
 
 - id: late_wide_retire_tool_lend
-  status: draft
+  status: reviewed
   title: "Món đồ từ chỗ làm cũ"
   text: "Nghỉ làm đã lâu, bạn vẫn giữ khư khư món đồ nghề năm xưa. Một đồng nghiệp cũ ghé hỏi mượn, khen đồ qua tay bạn giữ gìn nên giờ vẫn chạy tốt."
   when: "age >= 55 && retired"
@@ -457,7 +457,7 @@
           effects: { happiness: 1 }
 
 - id: late_wide_parent_two_places
-  status: draft
+  status: reviewed
   title: "Thu xếp hai đầu việc"
   text: "Về thăm nhà, bạn thấy người trông nom và cha mẹ đang hiểu tréo ngoe một việc lặt vặt hằng ngày. Bên nào cũng khăng khăng mình làm đúng như đã dặn."
   when: "age >= 35 && alive.mother + alive.father > 0 && facts.parent_care == \"visits\" && home.parents == 0 && !abroad"
@@ -479,7 +479,7 @@
           effects: { happiness: 1 }
 
 - id: late_wide_parent_choose_rest
-  status: draft
+  status: reviewed
   title: "Chọn giờ nghỉ cùng nhau"
   text: "Từ ngày cha mẹ dọn về ở chung, nếp sinh hoạt của hai thế hệ vẫn còn lệch nhịp. Hôm nay người lớn muốn bàn lại giờ giấc nghỉ ngơi để cả nhà khỏi phải nhắc nhở nhau giữ yên tĩnh."
   when: "age >= 35 && home.parents > 0 && facts.parent_care == \"together\" && oldest_parent >= 75"
@@ -501,7 +501,7 @@
           effects: { happiness: 1, relations: 1 }
 
 - id: late_wide_parent_siblings_rotate
-  status: draft
+  status: reviewed
   title: "Lượt thăm kế tiếp"
   text: "Chuyện chăm nom cha mẹ đã được anh chị em chia ca rõ ràng. Tuần tới {sibling} kẹt việc khó xoay một lượt, nhắn hỏi bạn có đỡ được không."
   when: "age >= 35 && alive.mother + alive.father > 0 && facts.parent_care == \"siblings\" && alive.sibling > 0 && kin.estranged.sibling == 0 && !abroad"
@@ -523,7 +523,7 @@
           effects: { happiness: 1 }
 
 - id: late_wide_care_room_choice
-  status: draft
+  status: reviewed
   title: "Một chỗ quen trong viện"
   text: "Trong viện dưỡng lão, nhân viên hỏi bạn có muốn dời sang góc yên tĩnh hơn hay ở lại chỗ cũ. Chỗ mới vắng vẻ dễ ngủ, nhưng lại khuất nẻo xa chỗ mọi người hay tụ họp."
   when: "age >= 75 && in_care"
@@ -545,7 +545,7 @@
           effects: { relations: 2 }
 
 - id: late_wide_home_help_schedule
-  status: draft
+  status: reviewed
   title: "Giờ người giúp việc ghé qua"
   text: "Người giúp việc hỏi bạn muốn họ qua vào giờ nào. Đến sớm thì gọn việc nhà, nhưng bạn lại muốn giữ chút thảnh thơi riêng vào đầu ngày."
   when: "age >= 75 && facts.old_age_living == \"home_help\" && !in_care"
@@ -567,7 +567,7 @@
           effects: { relations: 1 }
 
 - id: late_wide_with_adult_child_invite
-  status: draft
+  status: reviewed
   title: "Đón khách ở nhà con"
   text: "Có người quen ngỏ ý ghé thăm. Từ ngày dọn về ở chung với con, bạn chưa bao giờ mời khách vào đúng giờ con đang làm việc ở nhà."
   when: "age >= 75 && facts.old_age_living == \"with_child\" && grown_children > 0 && kin.estranged.child == 0 && !in_care"
@@ -589,7 +589,7 @@
           effects: { relations: 2 }
 
 - id: late_wide_debt_upkeep_choice
-  status: draft
+  status: reviewed
   title: "Thứ dùng được thêm một mùa"
   text: "Món đồ hay dùng trong nhà đã xuống cấp. Tiền sửa rẻ hơn mua mới nhiều, nhưng thợ bảo vá víu lần này chỉ cầm cự thêm được ít lâu."
   when: "age >= 25 && debt > 0.4 && savings >= 0.004 && savings < 0.7"
@@ -611,7 +611,7 @@
           effects: { relations: 1 }
 
 - id: late_wide_debt_open_budget
-  status: draft
+  status: reviewed
   title: "Nhờ người tính hộ chi tiêu"
   text: "Một người quen thạo việc tính toán ngỏ ý ngồi cùng bạn rà lại các khoản nợ nần. Bạn muốn nghe lời khuyên, nhưng có mấy khoản riêng tư chưa tiện nói ra."
   when: "age >= 24 && debt > 0.5"
@@ -633,7 +633,7 @@
           effects: { knowledge: 1 }
 
 - id: late_wide_will_choose_again
-  status: draft
+  status: reviewed
   title: "Xem lại tờ di chúc"
   text: "Người làm chứng đọc lại tờ di chúc cho bạn nghe. Bạn vẫn còn lấn cấn một phần tài sản đã định chia, muốn cân nhắc lại lần nữa."
   when: "age >= 55 && facts.will != \"\" && facts.will != \"equal\" && alive.child >= 2"

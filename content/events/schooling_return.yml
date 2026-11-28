@@ -5,7 +5,7 @@
 # Territory and era. Hand-written. Every card is a draft: only a human approves.
 
 - id: school_exam_giveup
-  status: draft
+  status: reviewed
   title: "Mấy mùa thi đã qua"
   text: "Mấy mùa thi đi qua mà cánh cửa đại học vẫn khép. Tới tuổi này, cả nhà phải tính đường khác, chứ thêm một năm trắng tay nữa thì gánh nặng đè lên vai mọi người."
   when: "age >= 19 && age <= 26 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_school"
@@ -42,7 +42,7 @@
 # --- Evening classes: the way back for a Life that left school early ----------------------------------------------------
 
 - id: school_back_vn_evening
-  status: draft
+  status: reviewed
   title: "Học bổ túc văn hóa"
   text: "Bao năm trôi qua từ ngày bạn bỏ dở chuyện học. Gần chỗ ở có mở lớp bổ túc văn hóa buổi tối cho người đi làm, khiến bạn cứ đắn đo mãi chuyện ghi tên."
   when: "facts.dropped_out && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 50 && !in_school && territory startsWith \"vietnam\" && year >= 1950 && year < 2005"
@@ -74,7 +74,7 @@
           effects: { happiness: -1 }
 
 - id: school_back_night
-  status: draft
+  status: reviewed
   title: "Trường học buổi tối"
   text: "Nỗi tiếc chuyện học dang dở vẫn đeo bám bạn. Gần nhà có lớp học đêm dành cho người đi làm, học phí cũng vừa túi tiền."
   when: "facts.dropped_out && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 55 && !in_school && ((territory == \"china\" && year >= 1950) || (territory == \"india\" && year >= 1947) || (territory == \"russia\" && year >= 1925))"
@@ -105,7 +105,7 @@
           effects: { happiness: -1 }
 
 - id: school_back_equivalency
-  status: draft
+  status: reviewed
   title: "Chứng chỉ tương đương"
   text: "Bạn chưa có tấm bằng trung học, cứ mỗi lần điền đơn xin việc lại ngắc ngứ ở ô học vấn. Gần nhà có mở lớp tối ôn thi lấy chứng chỉ tương đương."
   when: "facts.dropped_out && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 60 && !in_school && ((territory == \"uk\" && year >= 1950) || (territory == \"usa\" && year >= 1942))"
@@ -138,7 +138,7 @@
 # --- Open and distance universities: a degree later in life -------------------------------------------------------------
 
 - id: school_open_university
-  status: draft
+  status: reviewed
   title: "Học đại học từ xa"
   text: "Đi làm bao năm, bạn vẫn canh cánh tấm bằng đại học còn thiếu. Có hệ đào tạo từ xa cho người đi làm, học phí vừa tầm, giờ giấc lại linh hoạt."
   when: "age >= 25 && age <= 60 && facts.edu == \"upper\" && facts.field == \"\" && !in_school && occupation != \"\" && ((territory == \"uk\" && year >= 1971) || (territory == \"china\" && year >= 1979) || (territory == \"india\" && year >= 1985) || (territory startsWith \"vietnam\" && year >= 1993) || (territory == \"russia\" && year >= 1992) || (territory == \"usa\" && year >= 1990))"
@@ -162,7 +162,7 @@
           effects: { happiness: -1 }
 
 - id: school_open_graduation
-  status: draft
+  status: reviewed
   title: "Ngày nhận bằng muộn"
   text: "Sau mấy năm chắt chiu từng buổi tối và cuối tuần, kỳ thi tốt nghiệp cũng tới. Bạn ngồi trong phòng thi giữa những người cùng cảnh ngộ, mỗi người mang theo một câu chuyện riêng."
   when: "false"

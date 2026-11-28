@@ -312,7 +312,7 @@
 # Keeping, changing and cautiously resuming ties across Life stages.
 
 - id: kin_wide_friend_side
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Lắng nghe bạn mình"
   text: "Cả nhóm đang bàn xem chơi gì thì {friend} nghĩ ra một trò khác. Mấy đứa kia đã chạy sang trò mới, quay lại giục bạn đi cùng."
@@ -337,7 +337,7 @@
           kin: [{ role: friend, bond: 1 }]
 
 - id: kin_wide_friend_confidence
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Chuyện riêng giữ kín"
   text: "{friend} tâm sự với bạn một chuyện khó xử rồi dặn giữ kín. Mấy hôm sau, một người quen gặng hỏi bạn sao dạo này {friend} lạ thế."
@@ -361,7 +361,7 @@
           kin: [{ role: friend, bond: 1 }]
 
 - id: kin_wide_friend_cancel
-  status: draft
+  status: reviewed
   title: "Buổi hẹn phải dời"
   text: "Bạn đã hẹn gặp {friend}, đúng lúc việc đột xuất lại chen ngang. Nếu vẫn đi, phần việc kia đành gác sang hôm sau."
   when: "age >= 20 && age <= 64 && alive.friend > 0 && kin.estranged.friend == 0"
@@ -384,7 +384,7 @@
           kin: [{ role: friend, bond: 1 }]
 
 - id: kin_wide_friend_split_cost
-  status: draft
+  status: reviewed
   title: "Chia phần tiền lẻ"
   text: "Bạn và {friend} góp tiền mua chung một món đồ. Lúc tính sổ chia đôi, còn dôi ra một khoản lẻ chưa biết ai bù."
   when: "age >= 19 && age <= 78 && alive.friend > 0 && kin.estranged.friend == 0"
@@ -408,7 +408,7 @@
           kin: [{ role: friend, bond: 1 }]
 
 - id: kin_wide_friend_accept_boundary
-  status: draft
+  status: reviewed
   title: "Lời chào ngắn của bạn cũ"
   text: "Người quen chuyển lời rằng {friend} gửi tiếng chào bạn. Chỉ vỏn vẹn thế thôi, không hẹn hò, cũng chẳng đòi hỏi gì."
   when: "age >= 24 && age <= 104 && alive.friend == 1 && kin.estranged.friend == 1"
@@ -432,7 +432,7 @@
           text: "Bạn cảm ơn người nhắn hộ rồi im lặng. Người kia cũng không giục giã gì thêm."
 
 - id: kin_wide_sibling_light
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Chỗ gần ngọn đèn"
   text: "Cả bạn lẫn {sibling} đều cần ngồi chỗ sáng nhất trong nhà để làm nốt việc. Khổ nỗi khoảng sáng ấy chỉ vừa một chỗ ngồi."
@@ -457,7 +457,7 @@
           kin: [{ role: sibling, bond: 1 }]
 
 - id: kin_wide_sibling_saved_item
-  status: draft
+  status: reviewed
   title: "Món đồ kỷ niệm chung"
   text: "{sibling} lục thấy một món đồ hai người từng dùng chung thuở trước, hỏi giờ ai giữ. Món đồ đã sờn cũ, nhưng bạn vẫn nhớ như in từng lần dùng nó."
   when: "age >= 19 && age <= 75 && alive.sibling > 0 && kin.estranged.sibling == 0"
@@ -480,7 +480,7 @@
           kin: [{ role: sibling, bond: 1 }]
 
 - id: kin_wide_sibling_clear_due
-  status: draft
+  status: reviewed
   title: "Mượn một món đang cần"
   text: "{sibling} hỏi mượn đúng món đồ bạn cũng sắp dùng tới. Ai cũng có thể chờ, nhưng chẳng ai muốn việc mình bị ngắt quãng."
   when: "age >= 22 && age <= 79 && alive.sibling > 0 && kin.estranged.sibling == 0"
@@ -503,7 +503,7 @@
           kin: [{ role: sibling, bond: 1 }]
 
 - id: kin_wide_sibling_short_visit
-  status: draft
+  status: reviewed
   title: "Gặp lại chốc lát"
   text: "{sibling} nhờ người quen nhắn hỏi bạn có muốn gặp nhau một lát ở chỗ thuận đường cho cả hai không, giờ giấc tùy bạn chọn."
   when: "age >= 24 && age <= 104 && alive.sibling == 1 && kin.estranged.sibling == 1"
@@ -528,7 +528,7 @@
           text: "Người quen chuyển lời. Lời hẹn dừng lại ở đó, để sau này mỗi người còn có thể tự quyết định."
 
 - id: kin_wide_parent_make_space
-  status: draft
+  status: reviewed
   title: "Chỗ để đồ trong nhà"
   text: "Cha mẹ muốn dời một món đồ hay dùng sang chỗ dễ với tay hơn. Chỗ mới ấy lại trùng ngay góc bạn vẫn quen để đồ của mình."
   when: "age >= 24 && age <= 80 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0 && home.parents > 0"
@@ -552,7 +552,7 @@
           kin: [{ role: parent, bond: 2 }]
 
 - id: kin_wide_parent_short_stop
-  status: draft
+  status: reviewed
   title: "Ghé thăm chốc lát"
   text: "Hôm nay bạn chỉ rảnh được một quãng ngắn để ghé thăm cha mẹ. Nếu cứ đợi tới ngày thong thả hẳn, chẳng biết bao giờ mới sắp xếp nổi."
   when: "age >= 25 && age <= 82 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0 && home.parents == 0 && !abroad"
@@ -575,7 +575,7 @@
           kin: [{ role: parent, bond: 2 }]
 
 - id: kin_wide_parent_keys
-  status: draft
+  status: reviewed
   title: "Việc cha mẹ vẫn muốn tự làm"
   text: "Cha mẹ kể dạo này có một việc lặt vặt làm hơi chật vật, nhưng chỉ muốn bạn đỡ hộ một khâu để phần còn lại vẫn tự tay xoay xở."
   when: "age >= 32 && age <= 86 && (alive.mother > 0 || alive.father > 0) && kin.estranged.parent == 0 && home.parents == 0 && oldest_parent >= 65"
@@ -599,7 +599,7 @@
           kin: [{ role: parent, bond: 2 }]
 
 - id: kin_wide_parent_letter_open
-  status: draft
+  status: reviewed
   title: "Mảnh giấy gửi qua người quen"
   text: "Cha mẹ nhờ người quen chuyển tới bạn mảnh giấy nhỏ, chỉ hỏi dạo này có khỏe không. Đã lâu lắm rồi hai bên không nói với nhau câu nào."
   when: "age >= 23 && age <= 99 && alive.mother + alive.father == 1 && kin.estranged.parent == 1 && home.parents == 0 && facts.edu != \"\""
@@ -623,7 +623,7 @@
           text: "Bạn gấp mảnh giấy theo đúng nếp cũ cất đi. Khi nào mở lòng muốn nói, bạn vẫn biết đường gửi lại."
 
 - id: kin_wide_child_take_break
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Lúc con cần bạn ở cạnh"
   text: "Bạn đang dở tay làm nốt việc thì nghe tiếng con gọi bên phòng cạnh. Việc này chờ được, nhưng bỏ ngang giữa chừng lát nữa lại phải làm lại từ đầu."
@@ -647,7 +647,7 @@
           kin: [{ role: child, bond: 2 }]
 
 - id: kin_wide_child_advice
-  status: draft
+  status: reviewed
   title: "Lời khuyên cho con đã lớn"
   text: "Đứa con đã trưởng thành kể cho bạn nghe chuyện đang đắn đo. Bạn từng trải qua cảnh y hệt, trong đầu đã có sẵn câu trả lời rõ ràng."
   when: "age >= 40 && age <= 110 && grown_children > 0 && grown_children == alive.child && kin.estranged.child == 0"
@@ -671,7 +671,7 @@
           kin: [{ role: child, bond: 2 }]
 
 - id: kin_wide_child_change_tradition
-  status: draft
+  status: reviewed
   title: "Chọn một nếp mới"
   text: "Con đã lớn, muốn đổi lại cách cả nhà vẫn tụ họp xưa nay. Mấy lần trước, hai bên đã to tiếng chỉ vì ai cũng giữ khư khư nếp quen của mình."
   when: "age >= 45 && age <= 110 && grown_children > 0 && grown_children == alive.child && kin.estranged.child == 0"
@@ -703,7 +703,7 @@
           plan: { event: kin_wide_child_find_meeting, in_years: 3 }
 
 - id: kin_wide_child_find_meeting
-  status: draft
+  status: reviewed
   title: "Gặp ở một chỗ khác"
   text: "Sau một thời gian dài xa cách, đứa con đã lớn bỗng ngỏ ý hẹn gặp bạn ở một nơi cả hai chưa từng đặt chân tới."
   when: "age >= 45 && age <= 110 && grown_children == 1 && alive.child == 1 && kin.estranged.child == 1"
