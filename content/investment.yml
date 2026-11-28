@@ -23,7 +23,9 @@ assets:
     upkeep: 0.012
     effects: {happiness: 1}
     credit: true
-    when: 'age >= 18'
+    # Where the state allocates urban housing (waiting lists; see `state_housing` in material.yml) a town household
+    # cannot buy a home.
+    when: 'age >= 18 && !(state_housing && residence == "urban")'
   - id: buffalo
     title: "Con trâu"
     price: 0.18
@@ -74,14 +76,9 @@ assets:
     title: "Cổ phiếu"
     price: 0.09
     yield: 0.013
-    # Stock markets open to private buyers: London and New York throughout; Bombay from 1875; Shanghai
-    # 1891–1949 and again from 1990; Russia before 1918 and from 1992; Vietnam from 2000.
-    when: >-
-      age >= 18 && (territory in ["uk", "usa"]
-      || territory == "india" && year >= 1875
-      || territory == "china" && (year >= 1891 && year < 1950 || year >= 1990)
-      || territory == "russia" && (year < 1918 || year >= 1992)
-      || territory startsWith "vietnam" && year >= 2000)
+    # A stock exchange open to private buyers (the years per Territory are `stock_exchange` in material.yml) and a
+    # bank account to buy through.
+    when: 'age >= 18 && stock_market && bank'
 
 # Businesses (Cơ nghiệp, ADR 0012). They are not bought from Spend & invest: the plan row "Tìm hiểu việc khởi nghiệp"
 # schedules the card business_offer, which lists the types that fit the Life (the trade it knows, the era and place,
@@ -942,46 +939,70 @@ habits:
       status: reviewed
       scene: [day]
 
+# Crisis years (ADR 0013, decision 5): when a Territory's price level (world data, `price_level`) rises by at least
+# `inflation` over a year, cash savings lose the share of their value the rise took away, at most `max_loss`.
+# Gold, dollars, shares and property (`keeps_value` on a savings option) keep theirs.
+crisis:
+  inflation: 0.3
+  max_loss: 0.5
+
 # "Lối sống": settings that apply every year once the Life is out of its parents' house. An option may bring a real
 # yearly return on the savings (`return`, with `spread` as the half-width of a yearly swing), a yearly cost in
 # years of median income (`cost`, negative = a saving), and stat changes every `every` years.
 # Real returns follow the long-run series of Dimson, Marsh and Staunton (Triumph of the Optimists): about 1.5% for
 # government bonds, 4–5% for shares and listed property, 0–1% for bank deposits. They are kept at the conservative
-# end because the engine has no inflation shocks of its own. The first option of each group is the default.
+# end because the engine only erodes cash in crisis years (see `crisis`). The first option of each group is the
+# default; when it is not available (no bank in the village) the first available option takes its place.
 lifestyle:
   - id: savings
     title: "Giữ tiền ở"
-    text: "Nơi bạn gửi tiền dành dụm quyết định lãi hằng năm và mức rủi ro. Tiền gửi ngân hàng gần như không sinh lời nhưng an toàn. Cổ phiếu sinh lời nhiều hơn về lâu dài, nhưng có năm sụt mạnh. Tự chọn cổ phiếu có thể lời hoặc lỗ lớn."
+    text: "Nơi bạn gửi tiền dành dụm quyết định lãi hằng năm và mức rủi ro. Tiền gửi ngân hàng an toàn, lãi nhỏ, nhưng chỉ có khi quanh bạn có ngân hàng. Tiền mặt không sinh lời và mất giá khi giá cả tăng vọt. Vàng hay đô la giữ được giá qua những năm hỗn loạn. Cổ phiếu sinh lời nhiều hơn về lâu dài, nhưng có năm sụt mạnh."
     default: bank
     options:
       - id: bank
         title: "Tiền gửi ngân hàng"
-        text: "An toàn, lãi chỉ vừa đủ giữ giá trị tiền."
+        text: "An toàn, lãi nhỏ. Cần có tài khoản."
+        # Bank deposits: about 0–1% real (Dimson, Marsh and Staunton). Needs an account.
+        when: 'bank'
+        return: 0.005
+        spread: 0.004
+      - id: cash
+        title: "Tiền mặt"
+        text: "Cất trong nhà, không sinh lời. Năm nào giá cả tăng vọt, tiền mặt mất giá."
+      - id: hedge
+        title: "Giữ vàng hoặc đô la"
+        text: "Không sinh lời, giá lên xuống đôi chút, nhưng giữ được giá khi tiền bản xứ mất giá."
+        when: 'age >= 16'
+        spread: 0.03
+        keeps_value: true
       - id: bonds
         title: "Trái phiếu"
-        text: "Lãi nhỉnh hơn tiền gửi, ít biến động."
-        when: 'year >= 1870'
+        text: "Lãi nhỉnh hơn tiền gửi, ít biến động. Cần có tài khoản."
+        when: 'year >= 1870 && bank'
         return: 0.015
         spread: 0.01
       - id: index
         title: "Quỹ cổ phiếu chỉ số"
         text: "Lãi cao hơn về lâu dài, nhưng có năm sụt mạnh."
-        # Index funds (1976) and a stock market open to private buyers.
-        when: 'year >= 1976 && (territory in ["uk", "usa"] || territory == "india" && year >= 1992 || territory == "china" && year >= 1992 || territory == "russia" && year >= 1996 || territory startsWith "vietnam" && year >= 2005)'
+        # Index funds (1976) in a Territory-year with a stock exchange open to private buyers.
+        when: 'year >= 1976 && stock_market && bank && (territory in ["uk", "usa"] || territory == "india" && year >= 1992 || territory == "china" && year >= 1992 || territory == "russia" && year >= 1996 || territory startsWith "vietnam" && year >= 2005)'
         return: 0.045
         spread: 0.14
+        keeps_value: true
       - id: property_fund
         title: "Quỹ bất động sản"
         text: "Thu nhập từ cho thuê, biến động vừa phải."
-        when: 'year >= 1990 && (territory in ["uk", "usa"] || territory == "india" && year >= 2000 || territory == "china" && year >= 2000 || territory == "russia" && year >= 2000 || territory startsWith "vietnam" && year >= 2010)'
+        when: 'year >= 1990 && stock_market && bank && (territory in ["uk", "usa"] || territory == "india" && year >= 2000 || territory == "china" && year >= 2000 || territory == "russia" && year >= 2000 || territory startsWith "vietnam" && year >= 2010)'
         return: 0.035
         spread: 0.08
+        keeps_value: true
       - id: picking
         title: "Tự chọn cổ phiếu"
         text: "Có thể lời lớn, cũng có thể mất nhiều. Phí giao dịch ăn vào lãi."
-        when: 'age >= 18 && (territory in ["uk", "usa"] || territory == "india" && year >= 1875 || territory == "china" && (year >= 1891 && year < 1950 || year >= 1990) || territory == "russia" && (year < 1918 || year >= 1992) || territory startsWith "vietnam" && year >= 2000)'
+        when: 'age >= 18 && stock_market && bank'
         return: 0.035
         spread: 0.3
+        keeps_value: true
   - id: gifts
     title: "Tiền hiếu hỉ"
     text: "Đám cưới, đám giỗ, thăm hỏi người ốm: mỗi nơi có lệ riêng. Hậu hĩ thì tốn kém hơn nhưng giữ được tình nghĩa. Tượng trưng thì tiết kiệm, bù lại các mối quan hệ nhạt dần."

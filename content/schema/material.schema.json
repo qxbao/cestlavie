@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "material.yml (hand-authored anchors of the material world by era)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rules", "territories"],
+  "properties": {
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["formal_pay_bank_factor"],
+      "properties": {"formal_pay_bank_factor": {"type": "number", "minimum": 1}}
+    },
+    "territories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["ids", "source", "estimated", "series", "stock_exchange", "state_housing"],
+        "properties": {
+          "ids": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "source": {"type": "string", "minLength": 1},
+          "estimated": {"type": "boolean"},
+          "series": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["electricity_urban", "electricity_rural", "bank", "tv", "fridge", "computer", "landline", "mobile", "internet"],
+            "patternProperties": {
+              "^(electricity_urban|electricity_rural|bank|tv|fridge|computer|landline|mobile|internet)$": {
+                "type": "array",
+                "minItems": 1,
+                "description": "[year, share of households 0..1] anchors in ascending year order, interpolated linearly and held flat outside.",
+                "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+              }
+            }
+          },
+          "stock_exchange": {"type": "array", "description": "Inclusive [from, to] years.", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}}},
+          "state_housing": {"type": "array", "description": "Inclusive [from, to] years.", "items": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer"}}}
+        }
+      }
+    }
+  }
+}

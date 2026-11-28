@@ -100,6 +100,14 @@ type Env struct {
 	YearsHere int    `expr:"years_here"`
 	// Bond is the attachment (0–100) of the living partner or spouse, 0 without one (the love and family arc).
 	Bond int `expr:"bond"`
+	// The material world by era (ADR 0013 decision 5). HomeHas says what the Life's home has now: electricity, tv,
+	// fridge, computer, landline, mobile, phone (either), internet, video_call (internet on a phone or computer).
+	// Bank is a formal account, StockMarket an exchange open to private buyers in the Territory-year, StateHousing
+	// that the state allocates urban housing.
+	HomeHas      map[string]bool `expr:"home_has"`
+	Bank         bool            `expr:"bank"`
+	StockMarket  bool            `expr:"stock_market"`
+	StateHousing bool            `expr:"state_housing"`
 }
 
 // MoveToOrigin is the `move_to` value that sends a Life back to its Territory of birth (a return or a deportation).

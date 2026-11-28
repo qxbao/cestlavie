@@ -13,6 +13,7 @@
     "spend_groups": {"type": "array", "items": {"type": "object", "required": ["id", "title", "text"], "additionalProperties": false, "properties": {"id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "text": {"$ref": "#/$defs/text"}}}},
     "business_bans": {"type": "array", "items": {"type": "object", "required": ["territories", "from", "to", "note"], "additionalProperties": false, "properties": {"territories": {"type": "array", "minItems": 1, "items": {"type": "string"}}, "from": {"type": "integer"}, "to": {"type": "integer"}, "note": {"$ref": "#/$defs/text"}}}},
     "business_rules": {"type": "object", "description": "Numbers every business type shares; see the comments in investment.yml.", "additionalProperties": true},
+    "crisis": {"type": "object", "description": "Years in which cash loses value: price level rise of at least inflation, loss capped at max_loss.", "additionalProperties": false, "properties": {"inflation": {"type": "number", "exclusiveMinimum": 0}, "max_loss": {"type": "number", "minimum": 0, "maximum": 1}}},
     "lifestyle": {"type": "array", "items": {"$ref": "#/$defs/lifestyleGroup"}}
   },
   "$defs": {
@@ -99,7 +100,7 @@
             "properties": {
               "id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "text": {"$ref": "#/$defs/text"}, "when": {"type": "string"},
               "return": {"type": "number"}, "spread": {"$ref": "#/$defs/nonnegative"}, "cost": {"type": "number"},
-              "effects": {"$ref": "#/$defs/effects"}, "every": {"type": "integer", "minimum": 1}
+              "effects": {"$ref": "#/$defs/effects"}, "every": {"type": "integer", "minimum": 1}, "keeps_value": {"type": "boolean"}
             }
           }
         }

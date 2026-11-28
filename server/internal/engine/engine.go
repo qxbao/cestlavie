@@ -218,6 +218,8 @@ type Life struct {
 	factEnvCache    map[string]any
 	factsDirty      bool // the facts changed since the last Year snapshot
 	plans           []plan
+	homeEpoch       int       // the number of homes the Life has had before this one (see home.go)
+	home            homeCache // the home of the last year asked for
 }
 
 // Start begins a new Life. The zero Birth draws the year (uniformly over the World range) and
@@ -657,6 +659,8 @@ func (l *Life) envAt(year int) content.Env {
 		Pursuit: l.main, Secondary: l.second, Memory: l.memory, Familiar: l.familiarIf(),
 		GDP: e.gdp / 1000, Gini: e.gini, Kalpa: l.kalpa, Unrest: e.unrest,
 	}
+	home := l.homeFor(year)
+	env.HomeHas, env.Bank, env.StockMarket, env.StateHousing = home.has, home.bank, home.stock, home.housing
 	l.setWorkEnv(&env)
 	return env
 }

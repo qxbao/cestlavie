@@ -166,6 +166,7 @@ type Territory struct {
 	CurrencyChanges []CurrencyChange // in year order
 	from            int
 	years           []TerritoryYear
+	material        []MaterialYear           // the material world by year (material.yml)
 	branches        map[string][]branchShare // by Faith, branches in id order
 }
 
@@ -237,6 +238,7 @@ type World struct {
 	Countries   []Country    // in world.yml order
 	Territories []*Territory // in world.yml order
 	Sources     map[string]Source
+	Material    MaterialRules // from material.yml
 	byID        map[string]*Territory
 }
 
@@ -399,6 +401,7 @@ func loadWorld(files map[string][]byte, add func(file string, err error)) *World
 		loadCurrencyChanges(t, df, wf.From, wf.To, w.Sources, func(err error) { add("world/"+tw.ID, err) })
 		t.indexNominalCurrency()
 	}
+	w.loadMaterial(files, add)
 	for id := range data {
 		if !declared[id] {
 			add("world", fmt.Errorf("data for territory %q, which world.yml does not declare", id))
