@@ -120,6 +120,29 @@
         }
       }
     },
+    "repetition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["seen_weight", "moment_repeat", "busy", "small"],
+      "properties": {
+        "seen_weight": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "draw-weight multiplier of a card the Soul met in an earlier Life" },
+        "moment_repeat": { "enum": ["on_change", "always"], "description": "on_change: a repeatable Moment is told again only after the Life's situation changed" },
+        "busy": {
+          "type": "object", "additionalProperties": false, "required": ["other_lines", "max_moments"],
+          "properties": {
+            "other_lines": { "type": "integer", "minimum": 0, "description": "lines a year holds before its Moments for it to count as busy (0 = never busy)" },
+            "max_moments": { "type": "integer", "minimum": 0, "description": "Moments a busy year may draw" }
+          }
+        },
+        "small": {
+          "type": "object", "additionalProperties": false, "required": ["cap", "cooldown"],
+          "properties": {
+            "cap": { "type": "integer", "minimum": 1, "description": "small cards per Life" },
+            "cooldown": { "type": "integer", "minimum": 0, "description": "years between small cards" }
+          }
+        }
+      }
+    },
     "system_lines": {
       "type": "object",
       "additionalProperties": false,

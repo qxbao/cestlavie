@@ -495,8 +495,10 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   // Picked once auto mode is on for this card (so the card can highlight it), uniformly at random as before.
   const pickable = autoDecision?.choices;
   const pickedId = useMemo(
-    () => (auto && pickable?.length ? pickable[randomIndex(pickable.length)]?.id : undefined),
-    [pickable, auto],
+    () => (auto && pickable?.length
+      ? (autoDecision?.previous && pickable.some((c) => c.id === autoDecision.previous) ? autoDecision.previous : pickable[randomIndex(pickable.length)]?.id)
+      : undefined),
+    [pickable, auto, autoDecision?.previous],
   );
   const autoChoices = online && auto && !controlBusy && !spendingOpen ? autoDecision?.choices : undefined;
   const autoAcknowledge = online && auto && !controlBusy && deathScreen;

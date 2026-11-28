@@ -6,6 +6,7 @@ export const decisionStrings = {
   effectsLabel: "Có thể thay đổi",
   dark: "Việc ngầm",
   autoPick: "Tự động sẽ chọn",
+  lastTime: "Lần trước bạn chọn",
   aside: { button: "Để sau", waiting: "Một quyết định đang chờ bạn", reopen: "Mở lại" },
   affordable: "Đủ tiền",
 } as const;

@@ -24,7 +24,7 @@ const momentStream = 0x5e6c1b3f9a47d2c5
 // drawMoments draws the year's Moments: how many comes from content/life.yml (moments.per_year), then that many
 // distinct eligible cards by weight, each applied as a tiny nudge. A single Moment never comes back; a repeatable
 // one (once: false) waits out its cooldown. When fewer cards are eligible than drawn, the year gets fewer.
-func (l *Life) drawMoments(age int) []Entry {
+func (l *Life) drawMoments(age int, otherLines int) []Entry {
 	cfg := l.c.Life.Moments
 	if cfg == nil || len(l.c.Moments) == 0 {
 		return nil
@@ -45,11 +45,16 @@ func (l *Life) drawMoments(age int) []Entry {
 	if k == 0 {
 		return nil
 	}
+	k = min(k, l.busyMomentCap(otherLines))
+	sig := l.stateSignature()
 	env := l.env()
 	var cands []*content.Moment
 	for _, m := range l.c.Moments {
 		if !m.Ready(l.momentLast[m.ID], l.year) || !m.InAges(age) || !m.InBucket(l.terr.ID, l.year) {
 			continue
+		}
+		if !m.Single() && l.momentLast[m.ID] != 0 && l.repeatOnChange() && l.momentSig[m.ID] == sig {
+			continue // told before and nothing has changed since
 		}
 		if ok, err := m.Eligible(env); err != nil || !ok {
 			continue
@@ -60,15 +65,16 @@ func (l *Life) drawMoments(age int) []Entry {
 	for ; k > 0 && len(cands) > 0; k-- {
 		var sum float64
 		for _, m := range cands {
-			sum += m.Weight
+			sum += l.seenWeight(m.ID, m.Weight)
 		}
 		pick, x := len(cands)-1, rng.Float64()*sum
 		for i, m := range cands {
-			if x < m.Weight {
+			w := l.seenWeight(m.ID, m.Weight)
+			if x < w {
 				pick = i
 				break
 			}
-			x -= m.Weight
+			x -= w
 		}
 		m := cands[pick]
 		cands = append(cands[:pick:pick], cands[pick+1:]...)
@@ -76,6 +82,10 @@ func (l *Life) drawMoments(age int) []Entry {
 			l.momentLast = map[string]int{}
 		}
 		l.momentLast[m.ID] = l.year
+		if l.momentSig == nil {
+			l.momentSig = map[string]string{}
+		}
+		l.momentSig[m.ID] = sig
 		out = append(out, l.applyMoment(m))
 	}
 	return out

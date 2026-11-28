@@ -137,6 +137,15 @@ explain:
 # the supply does not run dry late in life; when no card is eligible the year simply gets fewer.
 moments:
   per_year: [0.02, 0.08, 0.2, 0.3, 0.25, 0.15]
+# Repetition control (ADR 0013). seen_weight multiplies the draw weight of an event or Moment the Soul met in an
+# earlier Life. moment_repeat: on_change tells a repeatable Moment again only after the Life's situation changed.
+# A year that already holds other_lines lines before its Moments draws at most max_moments of them (still 3 lines
+# with a card). Cards marked small: true are capped per Life and spaced by a cooldown (years).
+repetition:
+  seen_weight: 0.35
+  moment_repeat: on_change
+  busy: { other_lines: 2, max_moments: 1 }
+  small: { cap: 6, cooldown: 3 }
 # Lines the engine builds from data it holds. {territory}, {pct}, {year} and {value} are replaced.
 system_lines:
   # Survival of the birth cohort, from the same mortality model that decides the Life's own death.

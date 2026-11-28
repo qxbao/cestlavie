@@ -2286,9 +2286,10 @@ type Decision struct {
 	// "quest" for a step of a quest line, "crossing" for a scene of the mortal world; empty for an event
 	// card or a scene between stages. A crossing renders apart from the Realm scenes.
 	Scene         string            `protobuf:"bytes,5,opt,name=scene,proto3" json:"scene,omitempty"`
-	Mortal        *MortalView       `protobuf:"bytes,6,opt,name=mortal,proto3" json:"mortal,omitempty"`   // set in a crossing
-	Picture       *Picture          `protobuf:"bytes,7,opt,name=picture,proto3" json:"picture,omitempty"` // the scene drawn on the card
-	Figures       []*ComparedAmount `protobuf:"bytes,8,rep,name=figures,proto3" json:"figures,omitempty"` // amounts to compare before choosing (the current job, an estimate)
+	Mortal        *MortalView       `protobuf:"bytes,6,opt,name=mortal,proto3" json:"mortal,omitempty"`     // set in a crossing
+	Picture       *Picture          `protobuf:"bytes,7,opt,name=picture,proto3" json:"picture,omitempty"`   // the scene drawn on the card
+	Figures       []*ComparedAmount `protobuf:"bytes,8,rep,name=figures,proto3" json:"figures,omitempty"`   // amounts to compare before choosing (the current job, an estimate)
+	Previous      string            `protobuf:"bytes,9,opt,name=previous,proto3" json:"previous,omitempty"` // the choice id answered the last time this card came ("" = none); auto mode takes it
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2377,6 +2378,13 @@ func (x *Decision) GetFigures() []*ComparedAmount {
 		return x.Figures
 	}
 	return nil
+}
+
+func (x *Decision) GetPrevious() string {
+	if x != nil {
+		return x.Previous
+	}
+	return ""
 }
 
 // Picture is the scene descriptor of a year or card. The web composes a pixel-art diorama from its sprite atlas.
@@ -7219,7 +7227,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\fChoiceEffect\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x1c\n" +
 	"\tdirection\x18\x02 \x01(\x05R\tdirection\x12\x14\n" +
-	"\x05delta\x18\x03 \x01(\x05R\x05delta\"\xb6\x02\n" +
+	"\x05delta\x18\x03 \x01(\x05R\x05delta\"\xd2\x02\n" +
 	"\bDecision\x12\x19\n" +
 	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
@@ -7228,7 +7236,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x05scene\x18\x05 \x01(\tR\x05scene\x120\n" +
 	"\x06mortal\x18\x06 \x01(\v2\x18.cestlavie.v1.MortalViewR\x06mortal\x12/\n" +
 	"\apicture\x18\a \x01(\v2\x15.cestlavie.v1.PictureR\apicture\x126\n" +
-	"\afigures\x18\b \x03(\v2\x1c.cestlavie.v1.ComparedAmountR\afigures\"\x9b\x03\n" +
+	"\afigures\x18\b \x03(\v2\x1c.cestlavie.v1.ComparedAmountR\afigures\x12\x1a\n" +
+	"\bprevious\x18\t \x01(\tR\bprevious\"\x9b\x03\n" +
 	"\aPicture\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x18\n" +
 	"\asetting\x18\x02 \x01(\tR\asetting\x12\x10\n" +
