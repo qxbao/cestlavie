@@ -46,6 +46,8 @@ type employment struct {
 	since         int
 	hired         int
 	retired       bool
+	pensionCut    float64    // the share of the pension lost by retiring before the legal age (late_life.retirement)
+	partTime      bool       // keeps the job at late_life.retirement.part_time_share of the pay
 	offers        []JobOffer // set while the corresponding Decision is pending
 	searching     bool
 	nextOfferYear int

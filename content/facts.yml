@@ -155,3 +155,43 @@ facts:
     label: "Bị cao huyết áp"
   - id: diabetes
     label: "Bị tiểu đường"
+
+  # Late life (ADR 0013 decision 6; life.yml `late_life`, content/events/late_life.yml). retired_because is the reason
+  # the working life ended and part_time a Life that cut its hours; parent_care how the Life looks after its aged
+  # parents (upkeep is a yearly cost in years of median income, paid while a parent lives; "together" puts them under
+  # its roof); in_care a Life in a care home (the `in_care` condition) and old_age_living how it lives before that;
+  # will how it settled its estate (one value per late_life.will option); bankrupt a Life that went through
+  # bankruptcy (the lending lockout is kept by the engine); asked_children a recent request for help that a
+  # cooldown card clears.
+  - id: retired_because
+    values:
+      - { id: legal, label: "Nghỉ hưu đúng tuổi" }
+      - { id: early, label: "Nghỉ hưu sớm" }
+      - { id: health, label: "Nghỉ việc vì sức khỏe" }
+      - { id: caregiving, label: "Nghỉ việc để chăm người thân" }
+      - { id: contract_end, label: "Nghỉ việc vì hết hợp đồng" }
+  - id: part_time
+    label: "Làm bán thời gian những năm cuối"
+  - id: parent_care
+    values:
+      - { id: together, label: "Cha mẹ sống cùng bạn", upkeep: 0.04, upkeep_while: [mother, father] }
+      - { id: visits, label: "Thăm nom và gửi tiền chăm sóc cha mẹ", upkeep: 0.025, upkeep_while: [mother, father] }
+      - { id: care_home, label: "Cha mẹ ở viện dưỡng lão", upkeep: 0.08, upkeep_while: [mother, father] }
+      - { id: siblings, label: "Anh chị em lo việc chăm cha mẹ", upkeep: 0.01, upkeep_while: [mother, father] }
+  - id: old_age_living
+    values:
+      - { id: with_child, label: "Sống cùng con cháu lúc tuổi già" }
+      - { id: home_help, label: "Ở nhà riêng, có người giúp việc", upkeep: 0.06 }
+  - id: in_care
+    label: "Sống trong viện dưỡng lão"
+    upkeep: 0.12
+  - id: will
+    values:
+      - { id: equal, label: "Đã lập di chúc chia đều" }
+      - { id: spouse_first, label: "Đã lập di chúc để phần lớn cho người bạn đời" }
+      - { id: home_to_one, label: "Đã lập di chúc để căn nhà cho một người con" }
+      - { id: part_to_cause, label: "Đã lập di chúc dành một phần cho việc thiện" }
+  - id: bankrupt
+    label: "Từng phá sản"
+  - id: asked_children
+    label: "Vừa ngỏ lời nhờ con giúp"

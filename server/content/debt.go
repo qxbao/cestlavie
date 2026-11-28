@@ -15,6 +15,62 @@ type Debt struct {
 	Term      int        `yaml:"term"`       // years until repayment
 	Principal float64    `yaml:"principal"`  // years of median income
 	WorkShare float64    `yaml:"work_share"` // share of income used to work off defaulted debt
+	// Credit caps what the Life can owe, Distress is what happens beyond the cap, Bankruptcy the way out where the
+	// law of the Territory and year allows it (ADR 0013 decision 6). All three or none.
+	Credit     *Credit     `yaml:"credit"`
+	Distress   *Distress   `yaml:"distress"`
+	Bankruptcy *Bankruptcy `yaml:"bankruptcy"`
+}
+
+// Credit caps the debt of a Life at IncomeYears of its yearly income plus AssetShare of what it owns, but never
+// below Floor (all in years of the Territory-year's median income). A loan offer is cut down to what the cap
+// leaves, and no offer is made below MinOffer.
+type Credit struct {
+	IncomeYears float64 `yaml:"income_years"`
+	AssetShare  float64 `yaml:"asset_share"`
+	Floor       float64 `yaml:"floor"`
+	MinOffer    float64 `yaml:"min_offer"`
+}
+
+// Distress is the ladder a Life climbs while its debt stays past the cap and beyond its cash: a year of cutting
+// back, then the sale of assets, then garnishment of the income from the GarnishAfter-th year, and from the
+// BankruptAfter-th year the debt card forces a way out (bankruptcy where the law allows it).
+type Distress struct {
+	CutBack        DistressLine   `yaml:"cut_back"`
+	SaleDiscount   float64        `yaml:"sale_discount"` // an asset sold under pressure fetches this share of its value
+	SaleText       string         `yaml:"sale_text"`     // {asset}
+	GarnishAfter   int            `yaml:"garnish_after"`
+	GarnishShare   float64        `yaml:"garnish_share"` // of the income, every year while past the cap
+	GarnishText    string         `yaml:"garnish_text"`
+	GarnishEffects map[string]int `yaml:"garnish_effects"`
+	BankruptAfter  int            `yaml:"bankrupt_after"`
+	// SourceText and PayableText say where a debt came from on the card that comes due: {name} is the lender.
+	SourceText  string `yaml:"source_text"`
+	PayableText string `yaml:"payable_text"`
+}
+
+type DistressLine struct {
+	Text    string         `yaml:"text"`
+	Effects map[string]int `yaml:"effects"`
+}
+
+// Bankruptcy is the court route out of an unpayable debt: the Life's assets are taken, PayShare of its cash is
+// kept for the creditors, the rest of the debt is written off and nobody lends to it for LockoutYears.
+type Bankruptcy struct {
+	Label        string          `yaml:"label"`
+	Text         string          `yaml:"text"`
+	PayShare     float64         `yaml:"pay_share"`
+	LockoutYears int             `yaml:"lockout_years"`
+	Effects      map[string]int  `yaml:"effects"`
+	Laws         []BankruptcyLaw `yaml:"laws"`
+}
+
+// BankruptcyLaw is a span of years in which a personal bankruptcy law exists in some Territories (approximate).
+type BankruptcyLaw struct {
+	Territories []string `yaml:"territories"`
+	From        int      `yaml:"from"`
+	To          int      `yaml:"to"`
+	Note        string   `yaml:"note"`
 }
 
 const (
@@ -35,6 +91,8 @@ type Lender struct {
 	Text  string  `yaml:"text"`
 	Years [2]int  `yaml:"years"`
 	Rate  float64 `yaml:"rate"`
+	// CapFactor scales the credit cap for this lender (0 = 1): the lender of last resort asks fewer questions.
+	CapFactor float64 `yaml:"cap_factor"`
 }
 
 type Default struct {

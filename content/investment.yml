@@ -475,6 +475,7 @@ spend_groups:
   - {id: gifts, title: "Mời cơm và quà biếu", text: "Giữ tình nghĩa bằng một bữa cơm hay một phần quà đúng lúc."}
   - {id: parents, title: "Giúp đỡ cha mẹ", text: "Gửi tiền chi tiêu cho cha mẹ, nhiều hay ít tùy sức bạn."}
   - {id: giving, title: "Góp phần làm việc thiện", text: "Quyên góp cho người khó khăn quanh bạn."}
+  - {id: pocket, title: "Cho con cháu tiền tiêu", text: "Một khoản gửi cho con cháu đã lớn, nhiều hay ít tùy sức bạn."}
   - {id: hobbies, title: "Sở thích", text: "Chọn một sở thích để theo đuổi. Mỗi lần tập thêm, sở thích lên một bậc."}
 
 # A spend with `auto_every` can be switched on in "Lối sống > Tự động": it then repeats on its own while the
@@ -603,6 +604,50 @@ spends:
     effects: {relations: 4, happiness: 1}
     group: parents
     variant: "nhiều"
+  # Late life (ADR 0013 decision 6; content/events/late_life.yml).
+  - id: pocket_money_small
+    title: "Cho con cháu ít tiền tiêu"
+    text: "Bạn gửi cho con cháu một khoản nhỏ mỗi dịp, vừa đủ để chúng nhớ đến bạn."
+    status: draft
+    scene: [hearth]
+    when: 'age >= 40 && grown_children > 0'
+    price: 0.01
+    max_per_year: 1
+    effects: {relations: 1}
+    auto_every: 1
+    group: pocket
+    variant: "ít"
+  - id: pocket_money_large
+    title: "Cho con cháu nhiều tiền tiêu"
+    text: "Bạn gửi cho con cháu một khoản lớn để chúng lo việc nhà cửa, học hành."
+    status: draft
+    scene: [hearth]
+    when: 'age >= 40 && grown_children > 0'
+    price: 0.04
+    max_per_year: 1
+    effects: {relations: 2, happiness: 1}
+    group: pocket
+    variant: "nhiều"
+  - id: make_will
+    title: "Lập di chúc"
+    text: "Bạn nhờ người làm chứng và ghi lại điều muốn để lại cho ai."
+    hint: "Tốn một khoản nhỏ. Năm sau sẽ có thẻ hỏi bạn muốn chia di sản thế nào; làm lại sau cũng được."
+    status: draft
+    scene: [desk]
+    when: 'age >= 50'
+    price: 0.02
+    max_per_year: 1
+    plan: {event: will_make, in_years: 1}
+  - id: ask_children
+    title: "Nhờ con giúp đỡ"
+    text: "Bạn tìm dịp nói với các con về chuyện chi tiêu những năm cuối đời."
+    hint: "Miễn phí. Năm sau sẽ có thẻ: các con có giúp hay không còn tùy bạn gắn bó với con đến đâu."
+    status: draft
+    scene: [hearth]
+    when: 'age >= 55 && grown_children > 0 && !facts.asked_children'
+    price: 0
+    max_per_year: 1
+    plan: {event: ask_children_help, in_years: 1}
   - id: give_small
     title: "Quyên góp ít"
     text: "Bạn bỏ một khoản nhỏ vào quỹ giúp người khó khăn trong vùng."

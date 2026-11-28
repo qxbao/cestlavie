@@ -574,6 +574,7 @@ func (l *Life) stepYear() Year {
 	if e, short := l.settleBudget(); short {
 		y.Entries = append(y.Entries, e)
 	}
+	y.Entries = append(y.Entries, l.advanceDistress()...)
 	entries, childBorn := l.yearly()
 	y.Entries = append(y.Entries, entries...)
 	if childBorn && l.origin.Sex == "female" && l.workRand(l.year, maternalStream).Float64() < conditions.MaternalMortality {
@@ -693,6 +694,7 @@ func (l *Life) envAt(year int) content.Env {
 	env.HomeHas, env.Bank, env.StockMarket, env.StateHousing = home.has, home.bank, home.stock, home.housing
 	l.setWorkEnv(&env)
 	l.setHomeEnv(&env)
+	l.setLateEnv(&env)
 	return env
 }
 
@@ -826,6 +828,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 		l.schedule(pick.Plan, l.year)
 	}
 	l.hookPartner(pick.Partner)
+	l.hookRetire(pick.Retire, &e)
 	e.Text = l.fillFamilyNames(e.Text)
 	l.hookPursuit(pick.Pursuit, &e)
 	l.moveTo(pick.MoveTo, l.year, &e)

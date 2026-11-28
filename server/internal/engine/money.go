@@ -139,8 +139,11 @@ func (l *Life) openMoneyYear() {
 	l.money.YearlyIncome = l.market.incomeAtRank(l.money.IncomeRank)
 	if job := l.work.job; job != nil {
 		l.money.YearlyIncome *= job.Ranks[l.work.rank].Income * (0.9 + float64(l.skills[job.Skill])/500)
+		if l.work.partTime {
+			l.money.YearlyIncome *= l.c.Life.LateLife.Retirement.PartTimeShare
+		}
 	} else if l.work.retired {
-		l.money.YearlyIncome *= l.retirement(l.year).Pension
+		l.money.YearlyIncome *= l.retirement(l.year).Pension * (1 - l.work.pensionCut)
 	}
 	if l.work.job != nil || l.work.retired {
 		l.updateIncomeRank()
@@ -182,6 +185,7 @@ func (l *Life) changeMoney(amount float64) {
 		} else {
 			if l.money.Debt == 0 {
 				l.loan.due = l.year + 1
+				l.loan.source, l.loan.capFactor = "", 0 // a payable: spending beyond the cash on hand
 			}
 			l.money.Debt = l.investment.value - l.money.NetWorth
 		}
