@@ -634,7 +634,7 @@ func TestAbrahamicNorseProbeContent(t *testing.T) {
 	})
 
 	t.Run("sensitive_religious_figures", func(t *testing.T) {
-		figure := regexp.MustCompile(`Thiên Chúa|Đức Chúa|Chúa Giê-?su|Chúa Trời|Chúa Ki-?tô|Giê-?su|Jesus|Đức Mẹ|Allah|Muhammad|Mô-?ha-?mét|Lucifer|Lu-?xi-?phe|Lu-?xi-?phơ|Sa-?tan|Odin|Ô-?đin`)
+		figure := regexp.MustCompile(`Thiên Chúa|Đức Chúa|Chúa Giê-?su|Chúa Trời|Chúa Ki-?tô|Giê-?su|Jesus|Đức Mẹ|Allah|Muhammad|Mô-?ha-?mét|Lucifer|Lu-?xi-?phe|Lu-?xi-?phơ|Sa-?tan|Odin|Ô-?đin|Thor|Heimdall|Baldr|Nữ thần Hel`)
 		var bad []string
 		for _, cd := range cards {
 			if !cd.meta.Sensitive && figure.MatchString(strings.Join(cd.text, " ")) {
