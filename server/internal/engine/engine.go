@@ -216,7 +216,8 @@ type Life struct {
 	focus           string
 	facts           map[string]string // Life facts: a flag holds "true", a fact with values its value (ADR 0012)
 	factEnvCache    map[string]any
-	factsDirty      bool // the facts changed since the last Year snapshot
+	factYear        map[string]int // the year each set fact last changed, for `fact_age` in the stat adaptation
+	factsDirty      bool           // the facts changed since the last Year snapshot
 	plans           []plan
 }
 
@@ -537,6 +538,7 @@ func (l *Life) stepYear() Year {
 	if e, gifted := l.leaveHome(); gifted {
 		y.Entries = append(y.Entries, e)
 	}
+	l.adaptStats()
 	l.accrueInterest()
 	y.Entries = append(y.Entries, l.advanceInvestments()...)
 	if e, short := l.settleBudget(); short {

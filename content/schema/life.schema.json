@@ -250,6 +250,39 @@
       "type": "integer",
       "minimum": 0
     },
+    "adaptation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stats"],
+      "properties": {
+        "stats": {
+          "type": "object",
+          "propertyNames": { "enum": ["happiness", "relations"] },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["baseline", "gain_fade", "loss_recovery"],
+            "properties": {
+              "baseline": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "gain_fade": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+              "loss_recovery": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+              "shifts": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["when", "delta"],
+                  "properties": {
+                    "when": { "type": "string", "minLength": 1 },
+                    "delta": { "type": "integer", "minimum": -100, "maximum": 100 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "nominal_units_2010": {
       "type": "object",
       "additionalProperties": { "type": "number", "exclusiveMinimum": 0 }
