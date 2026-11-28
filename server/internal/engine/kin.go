@@ -99,7 +99,7 @@ func (l *Life) grief(f Figure) (happiness, relations int) {
 // scheduleRemembrance plans the line about a close Figure who died: a year or two later, by content.
 func (l *Life) scheduleRemembrance(f Figure) {
 	rm := &l.c.Life.Figures.Kin.Remembrance
-	if len(rm.Years) == 0 || f.Attachment < rm.MinAttachment {
+	if len(rm.Years) == 0 || f.Attachment < rm.MinAttachment && !slices.Contains(rm.AlwaysRoles, f.Role) {
 		return
 	}
 	years := rm.Years[int(mix(l.seed, f.ID, kinRememberAt)%uint64(len(rm.Years)))]

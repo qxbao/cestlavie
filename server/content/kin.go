@@ -72,9 +72,12 @@ type RemembranceLine struct {
 
 // RemembranceConfig schedules a line about the dead one, Years after the death, for a Figure the Life was close to.
 type RemembranceConfig struct {
-	MinAttachment int               `yaml:"min_attachment"`
-	Years         []int             `yaml:"years"` // the offsets one of which is drawn (without the Life's RNG)
-	Lines         []RemembranceLine `yaml:"lines"`
+	MinAttachment int `yaml:"min_attachment"`
+	// AlwaysRoles are remembered whatever the attachment: a parent's, a spouse's or a child's death day is kept even
+	// when the two had drifted apart.
+	AlwaysRoles []string          `yaml:"always_roles"`
+	Years       []int             `yaml:"years"` // the offsets one of which is drawn (without the Life's RNG)
+	Lines       []RemembranceLine `yaml:"lines"`
 }
 
 // KinTwins is the chance of twins.
