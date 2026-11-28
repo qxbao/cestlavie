@@ -651,7 +651,7 @@ func playChain(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) (*d
 
 func goldenAfterlifeMoney(t *testing.T, c *content.Bundle) map[string]any {
 	t.Helper()
-	const seed = 18 // seed 10 no longer reaches the Ten Courts once Occupations draw from the Life's RNG
+	const seed = 23 // moved from 18 when the content-balance wave shifted the random stream (as tenCourtsSeed)
 	d := afterlifeOf(t, c, seed)
 	if d == nil || d.realm().ID != "ten_courts" {
 		t.Fatal("the seeded Soul must enter the Ten Courts")
@@ -664,7 +664,8 @@ func goldenAfterlifeMoney(t *testing.T, c *content.Bundle) map[string]any {
 	opening := d.s.AfterlifeMoney().Balance
 	d.pursuit(0, "courts_serve", "")
 	years := d.s.Advance()
-	wantIncome := engine.AfterlifeIncome{Offerings: 820_000_000, Role: 100_000_000, Pursuit: 50_000_000}
+	// Offerings: the seed-23 Life leaves descendants with 75 Wealth in all, at 10M per point (money.yml).
+	wantIncome := engine.AfterlifeIncome{Offerings: 750_000_000, Role: 100_000_000, Pursuit: 50_000_000}
 	if len(years) == 0 || years[0].AfterlifeIncome != wantIncome {
 		t.Fatalf("the first year must credit the rich descendant, Role and Pursuit: %#v", years)
 	}

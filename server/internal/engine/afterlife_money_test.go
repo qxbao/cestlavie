@@ -11,7 +11,7 @@ import (
 
 // tenCourtsSeed plays a Life that reaches the Ten Courts with an affordable Meng Po payment. It moved
 // from 10 to 18 when Occupation draws shifted the random stream (as for goldenAfterlifeMoney).
-const tenCourtsSeed = 18
+const tenCourtsSeed = 23
 
 func TestAfterlifeSpendingDuringAdvance(t *testing.T) {
 	t.Parallel()
