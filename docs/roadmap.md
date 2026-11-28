@@ -8,7 +8,7 @@ Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not ho
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-28, after phase 9b.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-29, after the job-search rework and the fixture migration.
 
 **In flight**
 - Phase 9c UI redesign (ADR 0010, `docs/ui-design.md`): run directly with parallel subagents, not through Bint, at the user's request. It covers the landing, birth, play screen (Life and Afterlife), death sequence and Chronicle, plus the effect-hint and income-rank engine additions.
@@ -22,7 +22,14 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   - No 1941–45 war card was drawn, because the arc cards crowd out the history cards. Big historical events must reach every Life they touch; this belongs to ADR 0013 Q12.
 - Check speed landed: `make check` ~70 s → 33–48 s.
 
+**Done on 2026-11-29 (after wave 2)**
+- Souls: at most 8 running per account, delete, outdated Souls frozen with "Đầu thai lại"; names instead of numbers.
+- UI: Notice/ConfirmDialog for every error and confirmation, the 1in8b-style Bản đồ Kiếp, Định hướng card first, hover only changes a button's filter, the speed switch, the birthplace always drawn, a start button in Tùy chọn.
+- Job search: one search a year with an immediate ledger line; the next year brings a detailed job board (rank, yearly pay, change against current pay, a reason) or a line saying why nothing was found; odds in `content/occupations.yml` `job_search`.
+- Tests on fixture content (ADR 0014), `make golden`.
+
 **Next**
+- Balance tuning (step 3 of the final pass). Open slow gates: the balance run takes 4 min 44 s against its 60 s limit; pacing 2.1–2.4 years per card; the valkyrie_path ladder is never climbed; Lineage P90 is 0 on four paths (balancesim Lives rarely reach the wedding); `migration_1954` (weight 1) is almost never drawn.
 - Second wave from 1in8b's update notes (ADR 0013, `docs/reference/1in8b-update-notes.md`): stats fade, repetition control, household context, illness arcs, the material world by era, then arc extensions, late life and debt, friends and kin, UI, safety (assisted dying is a choice where legal) and a Vietnamese history wave.
 
 **Final pass after wave 2** (in this order)
