@@ -27,6 +27,8 @@ func TestBriefCardStaysInItsBucket(t *testing.T) {
 - id: bucket_probe_move
   status: draft
   brief: vietnam_north/1945-1975
+  salience: major
+  once: true
   title: Thử
   text: Thử.
   when: "year == 1954 && age == 20"

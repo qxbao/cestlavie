@@ -322,7 +322,8 @@ var (
 		"Altai", "Ấn Độ", "Bắc Ireland", "Belfast", "Bộ Ấn Độ", "Bryansk", "Caribe", "Chernobyl", "Hoàng gia Anh", "Ireland", "Leningrad", "Liên minh châu Âu",
 		"Liverpool", "London", "Moskva", "Petrograd", "Sabantuy", "Siberia", "Soho", "Suez", "Sydenham", "Tatarstan", "Thames", "Trái Đất", "Volga",
 		"Chicago", "Ellis", "Hawaii", "Hoa Kỳ", "Katrina", "Mặt Trăng", "New York", "Trung Quốc",
-		"Bắc Bộ", "Bắc Trung Bộ", "Nam Trung Bộ", "Nam Bộ", "Trung Phần", "Nam Phần"}
+		"Bắc Bộ", "Bắc Trung Bộ", "Nam Trung Bộ", "Nam Bộ", "Trung Phần", "Nam Phần",
+		"Liên Xô", "Tây Nguyên", "Đông Âu"}
 	lowerOK = map[string]bool{"Sơn Thần": true, "Hà Bá": true, "Thổ Địa": true}
 	nameRe  = func() map[string]*regexp.Regexp {
 		m := map[string]*regexp.Regexp{}

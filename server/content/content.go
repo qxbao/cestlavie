@@ -307,6 +307,10 @@ type Event struct {
 	Small bool `yaml:"small"`
 	// Remember: when the card comes again it shows the previous answer first, and auto mode takes it.
 	Remember bool `yaml:"remember"`
+	// Salience "major" marks a defining event of its Territory and period (a war, a land reform, a collapse): in a
+	// year where one is eligible the draw takes it before any ordinary card and skips the event-chance roll, so it
+	// reaches every Life it touches. A major card must be `once`, so a Life meets only a few of them.
+	Salience string `yaml:"salience"`
 	// Planned: the card is never drawn at random, only as a follow-up (`then`) or a planned card (`plan`), and
 	// only when its `when` holds then (a follow-up whose premise went away, such as a partner who died, is dropped).
 	Planned  bool      `yaml:"planned"`
@@ -374,6 +378,7 @@ type Bundle struct {
 	AfterlifeMoments []*AfterlifeMoment
 	Scenarios        []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
 	byID             map[string]*Event
+	majors           []*Event // the Life events with Salience "major", ordered by id
 	briefs           map[string]*Brief
 	notePeriods      map[string][]notePeriod
 	names            map[string]*nameBook
@@ -390,6 +395,12 @@ type Bundle struct {
 
 // Event looks an event up by id.
 func (b *Bundle) Event(id string) *Event { return b.byID[id] }
+
+// SalienceMajor is the Salience of a defining event that must reach every Life it touches.
+const SalienceMajor = "major"
+
+// Majors lists the Life events with Salience "major", ordered by id.
+func (b *Bundle) Majors() []*Event { return b.majors }
 
 // Load reads content from fsys (rooted at the content/ directory). It returns a joined error on any problem.
 func Load(fsys fs.FS) (*Bundle, error) {
@@ -486,6 +497,9 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	sort.Slice(all, func(i, j int) bool { return all[i].ev.ID < all[j].ev.ID })
 	for _, s := range all {
 		b.Events = append(b.Events, s.ev)
+		if s.ev.Salience == SalienceMajor && len(s.ev.Realms) == 0 {
+			b.majors = append(b.majors, s.ev)
+		}
 		for _, err := range b.checkEvent(s.ev) {
 			add(s.file, err)
 		}
@@ -544,6 +558,13 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		}
 		e.program = p
 		errs = append(errs, b.checkFactRefs(fmt.Sprintf("event %q when", e.ID), e.When)...)
+	}
+	switch {
+	case e.Salience == "":
+	case e.Salience != SalienceMajor:
+		bad("salience %q must be %q or empty", e.Salience, SalienceMajor)
+	case !e.Once || e.Planned || e.DebtDecision:
+		bad("a major card must be once, and neither planned nor a debt decision")
 	}
 	if e.Still != "" {
 		e.still = compileEnv(e.Still, func(err error) { bad("still expression %q is invalid: %v", e.Still, err) })

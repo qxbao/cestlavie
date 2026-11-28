@@ -1,0 +1,341 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Vietnamese history reaches the person (ADR 0013, decision 12): the South Central Territory. March-April 1975,
+# re-education for local officials, departures by sea, new economic zones, state purchase quotas, the coffee
+# reforms and the first tourists. Draft; sensitive cards go through a human review. Follows the disputed-event rule of
+# docs/game-design.md (Content pipeline).
+
+- id: hist_w2_sc_march_road
+  status: draft
+  sensitive: true
+  brief: vietnam_south_central/1975-2000
+  salience: major
+  scene: [village, day]
+  title: "Tháng Ba trên quốc lộ"
+  text: "Tháng Ba, dòng người từ cao nguyên đổ xuống đường ven biển, cõng theo con nhỏ và bao gạo. Họ dừng trước nhà bạn xin nước."
+  when: 'year == 1975 && age >= 14'
+  weight: 20
+  once: true
+  choices:
+    - id: open
+      label: "Mở cổng cho họ nghỉ, chia nước và cơm"
+      outcomes:
+        - weight: 1
+          text: "Cả sân nhà đầy người trong một buổi chiều. Họ đi khi trời tối, để lại lời cảm ơn và vài cái tên."
+          effects: { money: -0.1, relations: 3, happiness: 1 }
+          deeds: [charity]
+    - id: join
+      label: "Cùng cả nhà nhập vào dòng người đi về phía nam"
+      outcomes:
+        - weight: 5
+          text: "Bạn đi theo đoàn người trên đường dài, đói và mệt. Nhiều ngày sau, bạn tới nơi và không biết nhà cũ còn hay mất."
+          effects: { health: -3, happiness: -3, money: -0.2 }
+        - weight: 5
+          bad: true
+          text: "Đường tắc vì xe cộ và bạn lạc người đi cùng nhiều ngày."
+          effects: { relations: -3, happiness: -4, health: -2 }
+    - id: stay
+      label: "Đóng cửa ở nhà chờ mọi chuyện"
+      outcomes:
+        - weight: 1
+          text: "Tiếng người qua đường ngoài cổng kéo dài suốt hai ngày. Bạn ngồi trong nhà nghe tin từ chiếc đài nhỏ."
+          effects: { happiness: -3 }
+
+- id: hist_w2_sc_hamlet_summons
+  status: draft
+  sensitive: true
+  brief: vietnam_south_central/1975-2000
+  salience: major
+  scene: [village, desk]
+  title: "Giấy gọi người từng làm ở xã ấp"
+  text: "Ủy ban mới gọi những người từng làm việc ở xã, ấp dưới chính quyền cũ lên khai báo. Nhiều người đi rồi không về sau vài ngày như đã báo."
+  when: 'year >= 1975 && year <= 1976 && age >= 20 && age <= 60 && (power >= 10 || pursuit == "civil" || secondary == "civil")'
+  weight: 12
+  once: true
+  choices:
+    - id: report
+      label: "Lên khai báo đúng hẹn"
+      outcomes:
+        - weight: 5
+          text: "Bạn khai rõ việc đã làm và bị đưa đi học tập. Ngày về lùi dần từng tháng."
+          effects: { health: -3, happiness: -4 }
+          facts: { set: [reeducation] }
+          plan: { event: hist_w2_sc_release, in_years: 2 }
+        - weight: 5
+          text: "Sau mấy tuần, bạn được về với tờ giấy xác nhận và lời dặn không được đi xa."
+          effects: { happiness: -2, heat: 2 }
+          facts: { set: [reeducation] }
+          plan: { event: hist_w2_sc_release, in_years: 1 }
+    - id: vouch
+      label: "Nhờ trưởng ấp mới bảo lãnh là người từng giúp dân"
+      outcomes:
+        - weight: 5
+          text: "Trưởng ấp mới nhận bảo lãnh. Bạn không phải đi xa, nhưng mỗi tuần phải đến họp."
+          effects: { heat: 2, relations: 1 }
+          odds:
+            - { when: 'relations >= 50', mult: 2, why: "người trong ấp biết rõ bạn đã làm gì cho dân" }
+        - weight: 5
+          bad: true
+          text: "Lời bảo lãnh không đủ, và bạn vẫn bị gọi đi."
+          effects: { heat: 3, happiness: -4 }
+          facts: { set: [reeducation] }
+          plan: { event: hist_w2_sc_release, in_years: 2 }
+    - id: coast
+      label: "Rời làng ra sống ven biển với họ hàng"
+      outcomes:
+        - weight: 1
+          text: "Bạn sống nhờ họ hàng ở xóm chài, ít ai hỏi han. Nhà cũ bị chính quyền giao cho người khác."
+          effects: { money: -0.3, heat: 3, relations: -2 }
+
+- id: hist_w2_sc_release
+  status: draft
+  sensitive: true
+  brief: vietnam_south_central/1975-2000
+  scene: [village, day]
+  title: "Giấy tha về"
+  text: "Giấy tha về đến sau những tháng năm dài. Về làng, bạn phải ghi tên vào sổ quản chế, còn ruộng cũ đã thuộc về người khác."
+  when: 'facts.reeducation && year >= 1976 && year <= 1992'
+  planned: true
+  weight: 1
+  choices:
+    - id: field
+      label: "Xin nhận lại một phần ruộng ở ấp cũ"
+      outcomes:
+        - weight: 5
+          text: "Hợp tác xã giao cho bạn một thửa nhỏ ở cuối làng. Đất xấu, nhưng là đất của bạn."
+          effects: { money: 0.05, happiness: 1 }
+        - weight: 5
+          bad: true
+          text: "Hồ sơ lý lịch của bạn bị hỏi lại và đơn xin ruộng bị gác nhiều tháng."
+          effects: { happiness: -3, money: -0.1 }
+    - id: highlands
+      label: "Lên cao nguyên khai rẫy"
+      outcomes:
+        - weight: 1
+          text: "Bạn khai rẫy mới bên rừng. Ba năm sau, những cây đầu tiên ra trái."
+          effects: { health: -2, money: 0.05, happiness: 1 }
+    - id: abroad
+      label: "Làm hồ sơ xin đi nước ngoài khi có cơ hội"
+      outcomes:
+        - weight: 6
+          text: "Bạn gom giấy tờ chứng minh những năm ở trại và chờ tin. Phải mấy năm sau mới có người trả lời."
+          effects: { heat: 1, money: -0.1, happiness: 1 }
+        - weight: 4
+          bad: true
+          text: "Hồ sơ bị trả về vì thiếu giấy tờ cũ, và bạn phải làm lại từ đầu."
+          effects: { happiness: -2, money: -0.05 }
+
+- id: hist_w2_sc_boat_rent
+  status: draft
+  sensitive: true
+  brief: vietnam_south_central/1975-2000
+  scene: [village, night]
+  title: "Thuê ghe một đêm"
+  text: "Một người lạ trả vàng thuê ghe của bạn cho một đêm và không nói sẽ đi đâu. Ai cũng biết có những chuyến ghe rời nước không phép, và chính quyền phạt rất nặng."
+  when: 'year >= 1978 && year <= 1989 && age >= 20 && age <= 55 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: refuse
+      label: "Từ chối"
+      outcomes:
+        - weight: 1
+          text: "Người ấy đi tìm chỗ khác. Bạn không biết chuyến đi sau đó ra sao."
+          effects: { happiness: -1 }
+    - id: rent
+      label: "Cho thuê"
+      outcomes:
+        - weight: 4
+          text: "Sáng ra ghe về, vàng nằm trong túi. Cả tuần bạn không dám nhìn ra biển."
+          effects: { money: 0.7, heat: 3, happiness: -1 }
+        - weight: 6
+          bad: true
+          text: "Ghe bị chính quyền giữ, và bạn bị gọi lên giải thích."
+          effects: { money: -0.4, heat: 6, happiness: -2 }
+          odds:
+            - { when: 'heat >= 30', mult: 1.5, why: "chính quyền đã để mắt đến bạn từ trước" }
+    - id: report
+      label: "Báo với đội tuần tra ven biển"
+      outcomes:
+        - weight: 1
+          text: "Đội tuần tra ghi nhận và khen bạn. Người trong xóm chài tránh mặt bạn một thời gian."
+          effects: { renown: 1, relations: -5, heat: -2, happiness: -2 }
+
+- id: hist_w2_sc_highland_plot
+  status: draft
+  sensitive: true
+  brief: vietnam_south_central/1975-2000
+  scene: [village, day]
+  title: "Đất rẫy trên cao nguyên"
+  text: "Xã kêu gọi các hộ lên cao nguyên khai hoang theo chương trình của nhà nước. Người ta hứa cấp đất, giống và lương thực ban đầu."
+  when: 'year >= 1976 && year <= 1986 && age >= 20 && age <= 50 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: go
+      label: "Lên rẫy cùng cả nhà"
+      outcomes:
+        - weight: 5
+          text: "Đất đỏ màu mỡ. Mấy năm đầu cực nhọc, nhưng bắp và đậu lên đều, cả nhà đủ ăn."
+          effects: { health: -2, money: 0.1 }
+        - weight: 5
+          bad: true
+          text: "Sốt rét hành cả nhà trong mùa mưa đầu tiên, và vụ hỏng."
+          effects: { health: -5, money: -0.3 }
+    - id: stay
+      label: "Ở lại ven biển làm nghề cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn không phải xa quê. Phần tem phiếu mỏng đi một chút."
+          effects: { money: -0.05, relations: 1 }
+    - id: scout
+      label: "Cử một người trong nhà lên trước dò đường"
+      outcomes:
+        - weight: 1
+          text: "Người đi trước gửi tin về: đất tốt nhưng thiếu người, thiếu thuốc. Cả nhà bàn nhiều đêm."
+          effects: { relations: -1, happiness: -1, knowledge: 1 }
+
+- id: hist_w2_sc_fish_sauce
+  status: draft
+  sensitive: true
+  brief: vietnam_south_central/1975-2000
+  scene: [village, market_stall]
+  title: "Thùng nước mắm giao nộp"
+  text: "Nhà bạn làm nước mắm. Mỗi vụ phải giao một số thùng cho bên thu mua của nhà nước theo giá cố định, trong khi người buôn tỉnh khác trả cao hơn nhiều."
+  when: 'year >= 1976 && year <= 1988 && age >= 20 && age <= 65 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: honest
+      label: "Giao đủ thùng, đúng chất lượng"
+      outcomes:
+        - weight: 1
+          text: "Bên thu mua gật đầu và ghi sổ. Tiền thu về ít, nhưng danh tiếng nhà bạn trong nghề không sứt mẻ."
+          effects: { money: 0.05, renown: 1 }
+    - id: dilute
+      label: "Pha thêm nước để đủ số thùng"
+      outcomes:
+        - weight: 5
+          text: "Số thùng đủ, và phần nước mắm ngon bạn giữ lại bán ngoài. Bạn biết mùi vị đã nhạt đi."
+          effects: { money: 0.2, heat: 1 }
+          deeds: [fraud]
+        - weight: 5
+          bad: true
+          text: "Bên thu mua thử và trả lại cả mẻ. Tiếng nhà bạn bị đem ra bàn tán."
+          effects: { money: -0.3, renown: -1, heat: 3 }
+          deeds: [fraud]
+    - id: smuggle
+      label: "Bán lậu cho người buôn từ tỉnh khác"
+      outcomes:
+        - weight: 5
+          text: "Người buôn trả gấp ba, và nước mắm đi ngay trong đêm."
+          effects: { money: 0.4, heat: 2 }
+          deeds: [trade]
+        - weight: 5
+          bad: true
+          text: "Xe chở bị chặn ở trạm kiểm soát. Hàng bị tịch thu và bạn bị gọi lên làm việc."
+          effects: { money: -0.4, heat: 4 }
+
+- id: hist_w2_sc_crew_list
+  status: draft
+  sensitive: true
+  brief: vietnam_south_central/1975-2000
+  scene: [village, desk]
+  title: "Danh sách người đi biển"
+  text: "Mỗi lần ra khơi, ghe phải xin giấy phép kèm danh sách người đi, vì chính quyền ngại những chuyến ghe không trở về. Mùa cá đang vào, và ghe của bạn thiếu một người chèo."
+  when: 'year >= 1976 && year <= 1988 && age >= 20 && age <= 55 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: short
+      label: "Ghi đúng danh sách và đi thiếu một người"
+      outcomes:
+        - weight: 1
+          text: "Ghe đi thiếu sức, mẻ lưới về ít hơn nhưng yên ổn."
+          effects: { money: -0.05, health: -1 }
+    - id: extra
+      label: "Ghi thêm một người chưa có giấy phép"
+      outcomes:
+        - weight: 5
+          text: "Ghe đủ sức, mẻ cá đầy, và bạn trả công người ấy thật hậu."
+          effects: { money: 0.3, relations: 2, heat: 1 }
+          deeds: [fraud]
+        - weight: 5
+          bad: true
+          text: "Đội tuần tra đếm người và thấy thừa một. Ghe của bạn bị giữ mấy ngày."
+          effects: { money: -0.3, heat: 3 }
+          deeds: [fraud]
+    - id: wait
+      label: "Ở bờ chờ giấy phép"
+      outcomes:
+        - weight: 1
+          text: "Cá không đợi người, mùa cá qua đi. Nhà bạn phải ăn bớt."
+          effects: { money: -0.2, happiness: -2 }
+
+- id: hist_w2_sc_coffee_contract
+  status: draft
+  brief: vietnam_south_central/1975-2000
+  scene: [village, day]
+  title: "Rẫy cà phê giao khoán"
+  text: "Nông trường giao khoán rẫy cà phê cho từng hộ. Bạn nhận phần đất, trả một phần sản phẩm, còn giá cà phê thì lên xuống theo từng vụ."
+  when: 'year >= 1988 && year <= 1996 && age >= 22 && age <= 60 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: loan
+      label: "Nhận khoán và vay vốn để chăm thêm"
+      outcomes:
+        - weight: 5
+          text: "Vụ giá cao, bạn trả hết nợ và còn dư mua thêm phân."
+          effects: { money: 0.5, happiness: 2 }
+          skills: { commerce: 1 }
+        - weight: 5
+          bad: true
+          text: "Giá rớt đúng vụ thu hái, và khoản vay đè nặng lên cả mùa sau."
+          effects: { money: -0.4, happiness: -3 }
+    - id: mixed
+      label: "Nhận khoán nhỏ và trồng xen thêm rau, đậu"
+      outcomes:
+        - weight: 1
+          text: "Thu nhập không lớn nhưng đều, giá cà phê xuống cũng không làm nhà bạn chao đảo."
+          effects: { money: 0.15, happiness: 1 }
+    - id: hire
+      label: "Không nhận khoán, đi làm thuê cho nhà khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận công mỗi mùa hái và thấy cách người khác chăm vườn. Tiền ít nhưng nhẹ người."
+          effects: { money: 0.05 }
+          skills: { craft: 1 }
+
+- id: hist_w2_sc_first_tourists
+  status: draft
+  brief: vietnam_south_central/1975-2000
+  scene: [village, day]
+  title: "Khách phương xa ghé nhà"
+  text: "Du khách nước ngoài bắt đầu tìm đến phố cổ. Một người nhờ bạn cho ở nhờ vài đêm và trả bằng đô la. Quy định bắt khách nước ngoài phải ở nơi có phép và được khai báo."
+  when: 'year >= 1993 && year <= 2000 && age >= 20 && age <= 65 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: register
+      label: "Cho ở và khai báo đầy đủ theo quy định"
+      outcomes:
+        - weight: 1
+          text: "Công an khu vực ghi tên khách và bạn nộp một khoản lệ phí nhỏ. Từ đó người ta biết nhà bạn là chỗ có thể hỏi."
+          effects: { money: 0.1, relations: 1 }
+          skills: { commerce: 1 }
+    - id: quiet
+      label: "Cho ở mà không khai báo"
+      outcomes:
+        - weight: 5
+          text: "Khách đi, tiền vào túi và không ai hỏi gì."
+          effects: { money: 0.25, heat: 1 }
+        - weight: 5
+          bad: true
+          text: "Công an kiểm tra giữa đêm và bạn bị phạt."
+          effects: { money: -0.2, heat: 3 }
+    - id: refer
+      label: "Từ chối, chỉ chỗ nhà nghỉ có phép"
+      outcomes:
+        - weight: 1
+          text: "Khách cảm ơn và đi tìm. Bạn tự nhủ lần sau sẽ xin phép mở."
+          effects: { relations: 1, happiness: 1 }
