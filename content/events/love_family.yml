@@ -1204,15 +1204,19 @@
           text: "Hai người quyết định sẽ có con. Ít lâu sau, {child} chào đời. Căn nhà đổi nhịp từ ngày ấy, thức đêm nhiều hơn mà cười cũng nhiều hơn."
           effects: { happiness: 4, relations: 1 }
           figures: [{ role: child }]
+          plan: { event: love_childcare, in_years: 1 }
           odds:
             - { when: "age >= 35", mult: 0.6, why: "tuổi sinh nở đã cao" }
+            - { when: "age >= 40", mult: 0.6, why: "tuổi sinh nở đã khá cao" }
+            - { when: "age <= 29", mult: 1.2, why: "bạn còn trẻ" }
         - weight: 2
           bad: true
           text: "Hai người mong có con, nhưng tin vui mãi chưa đến. Bạn học cách chờ và không để nỗi buồn len vào bữa cơm."
           effects: { happiness: -2 }
-          plan: { event: love_child_again, in_years: 2 }
+          plan: { event: love_try_year2, in_years: 1 }
           odds:
             - { when: "age >= 35", mult: 2.5, why: "tuổi sinh nở đã cao" }
+            - { when: "age >= 40", mult: 1.5, why: "tuổi sinh nở đã khá cao" }
     - id: not_yet
       label: "Chưa muốn có con"
       outcomes:
@@ -1244,15 +1248,19 @@
           text: "Hai người quyết định sẽ có con. Ít lâu sau, {child} chào đời. Căn nhà đổi nhịp từ ngày ấy, thức đêm nhiều hơn mà cười cũng nhiều hơn."
           effects: { happiness: 4, relations: 1 }
           figures: [{ role: child }]
+          plan: { event: love_childcare, in_years: 1 }
           odds:
             - { when: "age >= 35", mult: 0.6, why: "tuổi sinh nở đã cao" }
+            - { when: "age >= 40", mult: 0.6, why: "tuổi sinh nở đã khá cao" }
+            - { when: "age <= 29", mult: 1.2, why: "bạn còn trẻ" }
         - weight: 2
           bad: true
           text: "Hai người mong có con, nhưng tin vui mãi chưa đến. Bạn học cách chờ và không để nỗi buồn len vào bữa cơm."
           effects: { happiness: -2 }
-          plan: { event: love_child_again, in_years: 2 }
+          plan: { event: love_try_year2, in_years: 1 }
           odds:
             - { when: "age >= 35", mult: 2.5, why: "tuổi sinh nở đã cao" }
+            - { when: "age >= 40", mult: 1.5, why: "tuổi sinh nở đã khá cao" }
     - id: not_yet
       label: "Chưa muốn có con"
       outcomes:
@@ -1283,6 +1291,7 @@
           text: "Hai người đồng ý đón thêm một đứa. Rồi {child} chào đời, và cả nhà bận rộn hơn hẳn."
           effects: { happiness: 3, money: -0.04 }
           figures: [{ role: child }]
+          plan: { event: love_childcare, in_years: 1 }
           odds:
             - { when: "age >= 38", mult: 0.5, why: "tuổi sinh nở đã cao" }
         - weight: 2
@@ -1321,6 +1330,7 @@
           text: "Hai người đồng ý đón thêm một đứa. Rồi {child} chào đời, và cả nhà bận rộn hơn hẳn."
           effects: { happiness: 3, money: -0.04 }
           figures: [{ role: child }]
+          plan: { event: love_childcare, in_years: 1 }
           odds:
             - { when: "age >= 38", mult: 0.5, why: "tuổi sinh nở đã cao" }
         - weight: 2
@@ -1600,6 +1610,8 @@
           text: "Chuyện chưa đi đến đâu và không ai hay biết. Chỉ riêng bạn thấy mình có thêm một điều phải giấu."
           effects: { happiness: 0 }
           partner: { bond: -3 }
+          facts: { set: [affair] }
+          plan: { event: love_affair_cost, in_years: 1 }
         - weight: 2
           bad: true
           text: "Người bạn đời biết chuyện. Không có tiếng cãi vã nào, chỉ một câu hỏi rất nhẹ, mà bạn không trả lời được."
@@ -1774,6 +1786,7 @@
           text: "Các con ở lại với bạn. Căn nhà bớt đi một người lớn, nhiều việc phải gánh một mình, nhưng các con vẫn có bạn ở bên mỗi tối."
           effects: { happiness: 0, money: -0.03 }
           facts: { set_values: { children_live_with: me } }
+          plan: { event: love_child_support_asks, in_years: 1 }
     - id: with_ex
       label: "Các con ở với người cũ"
       outcomes:
@@ -1781,6 +1794,7 @@
           text: "Các con theo người cũ. Bạn hứa sẽ thường xuyên đến thăm, và nhiều tối vẫn ngồi nhìn chiếc ghế của con."
           effects: { happiness: -3 }
           facts: { set_values: { children_live_with: ex } }
+          plan: { event: love_child_support, in_years: 1 }
     - id: shared
       label: "Luân phiên ở hai nhà"
       outcomes:
@@ -1788,6 +1802,7 @@
           text: "Hai người thống nhất cho các con ở luân phiên giữa hai nhà. Lịch trình khó, nhưng các con không phải chọn bên nào."
           effects: { happiness: 0, money: -0.02 }
           facts: { set_values: { children_live_with: shared } }
+          plan: { event: love_child_support, in_years: 1 }
 
 - id: love_widowed
   status: reviewed

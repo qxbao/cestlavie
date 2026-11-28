@@ -1,0 +1,7 @@
+# yaml-language-server: $schema=../schema/moments.schema.json
+# Moments of an adult learner (ADR 0013 decision 8, schooling second part): evening classes and distance study. They come
+# only while the Life is in school (`in_school`) at an age past the usual school years. Draft: only a human approves.
+- {id: m_school_adult_night, status: draft, ages: [22, 60], tone: hard, once: false, cooldown: 5, when: "in_school && age >= 22", effects: { health: -1, knowledge: 1 }, text: "Bạn ngủ gục trên giáo trình lúc gần nửa đêm, má còn hằn vết trang sách. Sáng mai vẫn phải dậy đi làm đúng giờ."}
+- {id: m_school_adult_classmate, status: draft, ages: [22, 60], tone: good, once: false, cooldown: 6, when: "in_school && age >= 22", effects: { relations: 1 }, text: "Một người bạn học lớn tuổi hơn bạn chia cho bạn nửa ổ bánh mì và bộ ghi chép tuần trước. Bạn nhận ra mình không đi học một mình."}
+- {id: m_school_adult_fee, status: draft, ages: [22, 60], tone: plain, once: false, cooldown: 7, when: "in_school && age >= 22 && wealth < 50", effects: { money: -0.01 }, text: "Đến kỳ đóng học phí, bạn mở sổ tính lại từng khoản chi trong tháng. Rốt cuộc hóa đơn vẫn được trả đủ, chỉ có bữa cơm là phải bớt đi."}
+- {id: m_school_adult_proud, status: draft, ages: [22, 60], tone: good, once: false, cooldown: 8, when: "in_school && age >= 22", effects: { happiness: 1 }, text: "Bạn nhận bài làm đầu tiên được chấm điểm cao. Nó chỉ là một tờ giấy, nhưng bạn gấp lại cẩn thận như một thứ quý."}

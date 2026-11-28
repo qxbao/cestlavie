@@ -218,3 +218,49 @@ func TestLoveArcChildrenComeByChoice(t *testing.T) {
 		t.Fatalf("no seed married and chose children (%d) or chose to live without them (%d)", withChild, childfree)
 	}
 }
+
+// The fertility timeline (content/events/love_family_ext.yml): a couple that keeps trying for a child and has none after
+// two years is offered treatment, adoption, waiting or a life without children.
+func TestLoveArcFertilityOptionsAfterTwoYearsTrying(t *testing.T) {
+	t.Parallel()
+	c := loadSample(t)
+	for seed := uint64(1); seed <= 200; seed++ {
+		l, err := engine.Start(c, seed, engine.Birth{Year: 1990, Territory: "uk"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var sawYearTwo, sawOptions bool
+		for l.Status() != engine.Dead && !sawOptions {
+			if l.Status() != engine.Deciding {
+				at := l.Year()
+				if err := l.SetPursuit(at, c.DefaultPursuit().ID, ""); err != nil && l.Year() == at && l.Status() == engine.Running {
+					t.Fatal(err)
+				}
+				continue
+			}
+			d := l.Pending()
+			sawYearTwo = sawYearTwo || d.EventID == "love_try_year2"
+			sawOptions = d.EventID == "love_fertility_options"
+			choice := d.Choices[0].ID
+			if d.EventID == content.JobOfferID {
+				choice = content.JobDeclineID
+			}
+			for _, want := range []string{"try", "propose", "modest", "have", "keep", "without"} {
+				if slices.ContainsFunc(d.Choices, func(o engine.ChoiceOption) bool { return o.ID == want }) {
+					choice = want
+					break
+				}
+			}
+			if _, err := l.Choose(choice); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if sawOptions {
+			if !sawYearTwo {
+				t.Fatalf("seed %d reached the fertility options without the second year of trying", seed)
+			}
+			return
+		}
+	}
+	t.Fatal("no seed tried for a child for two years without one")
+}
