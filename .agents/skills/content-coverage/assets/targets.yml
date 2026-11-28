@@ -22,7 +22,11 @@ dimensions:
   faith:
     each: 25
     items: {jewish: 15, other: 10}
-  conversion: {each: 3}
+  # The engine has no conversion into "none" (an outcome may not set faith: none; leaving a faith is the
+  # separate, final atheism choice), so that item aims at 0.
+  conversion:
+    each: 3
+    items: {none: 0}
   scenario: {each: 12}
   cosmology:
     items: {underworld: 500, christianity: 400, islam: 300, norse: 300}
