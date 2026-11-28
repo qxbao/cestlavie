@@ -356,7 +356,7 @@ func (l *Life) openOffered(def *content.Business, loan bool, staff int) (Entry, 
 			return Entry{}, fmt.Errorf("the loan for %q is unavailable", def.ID)
 		}
 		l.money.Debt = price
-		l.loan = loan2(l.money.Year+l.c.Life.Debt.Term, lender.Rate, l.loan.nextOffer)
+		l.loan = l.newLoan(lender, l.money.Year+l.c.Life.Debt.Term)
 	} else if l.money.Savings < price {
 		return Entry{}, fmt.Errorf("savings no longer cover %q", def.ID)
 	}
@@ -366,10 +366,6 @@ func (l *Life) openOffered(def *content.Business, loan bool, staff int) (Entry, 
 		text += " Bạn thuê thêm một người làm."
 	}
 	return Entry{EventID: "business_open_" + def.ID, Title: def.Title, Text: text, Kind: KindSystem, Tone: content.TonePlain}, nil
-}
-
-func loan2(due int, rate float64, nextOffer int) loan {
-	return loan{due: due, rate: rate, nextOffer: nextOffer}
 }
 
 // businessActions lists what the player can do with a business now; each choice id is dated with the year shown.
@@ -445,7 +441,7 @@ func (l *Life) chooseBusiness(action, arg string) ([]Entry, error) {
 		amount := b.Value * r.BorrowRatio
 		b.Pledged = amount
 		l.money.Debt = amount
-		l.loan = loan2(l.money.Year+l.c.Life.Debt.Term, lender.Rate, l.loan.nextOffer)
+		l.loan = l.newLoan(lender, l.money.Year+l.c.Life.Debt.Term)
 		l.changeMoney(0)
 		entry.Text = "Bạn đem " + strings.ToLower(b.Title) + " thế chấp để vay tiền."
 		entry.MoneyChange = amount

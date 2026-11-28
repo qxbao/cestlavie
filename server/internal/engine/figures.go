@@ -196,29 +196,30 @@ func (f Figure) isHeir() bool {
 
 // transferEstate distributes the remaining net estate at death. The Life's final Money
 // and Legacy still describe its position before distribution.
-func (l *Life) transferEstate() {
-	heirs := 0
-	for _, f := range l.figures {
+func (l *Life) transferEstate() []Entry {
+	var heirs []int
+	for i, f := range l.figures {
 		if f.isHeir() {
-			heirs++
+			heirs = append(heirs, i)
 		}
 	}
-	if heirs == 0 {
-		return
+	if len(heirs) == 0 {
+		return nil
 	}
-	share := max(0, l.money.NetWorth) / float64(heirs)
-	for i := range l.figures {
+	estate := max(0, l.money.NetWorth)
+	will := l.willOption() // without a will the estate is shared equally
+	shares, cause := l.estateShares(estate, heirs, will)
+	for _, i := range heirs {
 		f := &l.figures[i]
-		if f.isHeir() {
-			f.InheritedMoney = share
-			f.Money += share
-			for _, business := range l.investment.businesses {
-				f.inheritBusiness(business.BusinessHolding, heirs)
-			}
-			f.Wealth = l.market.wealthRank(f.Money)
+		f.InheritedMoney = shares[i]
+		f.Money += shares[i]
+		for _, business := range l.investment.businesses {
+			f.inheritBusiness(business.BusinessHolding, len(heirs))
 		}
+		f.Wealth = l.market.wealthRank(f.Money)
 	}
 	l.figDirty = true
+	return l.willEntries(will, estate, heirs, shares, cause)
 }
 
 // inheritBusiness records the stake already accounted for in the heir's net estate share.

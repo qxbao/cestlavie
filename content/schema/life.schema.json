@@ -212,6 +212,49 @@
     "death_text": {
       "type": "string"
     },
+    "late_life": {
+      "type": "object",
+      "description": "Retirement terms and the will (ADR 0013 decision 6). The cards are events that use the retire hook and the will fact; these are the rates the engine applies.",
+      "additionalProperties": false,
+      "properties": {
+        "retirement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["early_years", "early_cut", "max_cut", "forced_cut_share", "part_time_share", "cut_text"],
+          "properties": {
+            "early_years": { "type": "integer", "minimum": 0, "maximum": 15, "description": "early retirement opens this many years before the legal age" },
+            "early_cut": { "type": "number", "minimum": 0, "maximum": 1, "description": "share of the pension lost per year before the legal age" },
+            "max_cut": { "type": "number", "minimum": 0, "maximum": 1 },
+            "forced_cut_share": { "type": "number", "minimum": 0, "maximum": 1, "description": "the part of that cut a forced retirement bears" },
+            "part_time_share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "share of the pay while part-time" },
+            "cut_text": { "type": "string", "description": "ledger line when the pension is cut; {cut} is the percent" }
+          }
+        },
+        "will": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["options", "received_text"],
+          "properties": {
+            "received_text": { "type": "string", "description": "ledger line for an heir; {name} and {pct} (percent of the estate)" },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["id"],
+                "properties": {
+                  "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$", "description": "a value of the fact will" },
+                  "spouse": { "type": "number", "minimum": 0, "maximum": 1, "description": "share of the estate set aside for the living spouse" },
+                  "favoured": { "type": "number", "minimum": 0, "maximum": 1, "description": "share set aside for the child the Life is closest to (the family home)" },
+                  "cause": { "type": "number", "minimum": 0, "maximum": 1, "description": "share left to a cause outside the family (records a charity Deed)" },
+                  "cause_text": { "type": "string", "description": "ledger line when a cause receives a share; {pct}" }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "illness": {
       "type": "object",
       "description": "Illness arcs (ADR 0013 decision 4): a long-illness death draw becomes symptoms, a diagnosis card, care, then remission or death with the disease's cause. See docs/game-design.md.",
@@ -464,7 +507,70 @@
               "name": { "type": "string" },
               "text": { "type": "string" },
               "years": { "type": "array", "minItems": 2, "maxItems": 2, "items": { "type": "integer" } },
-              "rate": { "type": "number", "minimum": 0, "maximum": 1 }
+              "rate": { "type": "number", "minimum": 0, "maximum": 1 },
+              "cap_factor": { "type": "number", "minimum": 0, "maximum": 5, "description": "scales the credit cap for this lender (default 1)" }
+            }
+          }
+        },
+        "credit": {
+          "type": "object",
+          "description": "The cap on what a Life can owe: income_years of its yearly income plus asset_share of what it owns, never below floor (all in years of median income). A loan offer is cut down to the room the cap leaves, and none is made below min_offer.",
+          "additionalProperties": false,
+          "required": ["income_years", "asset_share", "floor", "min_offer"],
+          "properties": {
+            "income_years": { "type": "number", "exclusiveMinimum": 0 },
+            "asset_share": { "type": "number", "minimum": 0, "maximum": 1 },
+            "floor": { "type": "number", "exclusiveMinimum": 0 },
+            "min_offer": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "distress": {
+          "type": "object",
+          "description": "The ladder of a debt past the cap and beyond the Life's cash: a cut-back year, then asset sales, garnishment from garnish_after, and from bankrupt_after a debt card that must be answered.",
+          "additionalProperties": false,
+          "required": ["cut_back", "sale_discount", "sale_text", "garnish_after", "garnish_share", "garnish_text", "bankrupt_after", "source_text", "payable_text"],
+          "properties": {
+            "cut_back": {
+              "type": "object", "additionalProperties": false, "required": ["text"],
+              "properties": {
+                "text": { "type": "string" },
+                "effects": { "type": "object", "propertyNames": { "not": { "const": "wealth" } }, "additionalProperties": { "type": "integer" } }
+              }
+            },
+            "sale_discount": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "sale_text": { "type": "string", "description": "{asset} is replaced" },
+            "garnish_after": { "type": "integer", "minimum": 1 },
+            "garnish_share": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "garnish_text": { "type": "string" },
+            "garnish_effects": { "type": "object", "propertyNames": { "not": { "const": "wealth" } }, "additionalProperties": { "type": "integer" } },
+            "bankrupt_after": { "type": "integer", "minimum": 1 },
+            "source_text": { "type": "string", "description": "where a loan came from; {name} is the lender" },
+            "payable_text": { "type": "string", "description": "where a debt that is not a loan came from" }
+          }
+        },
+        "bankruptcy": {
+          "type": "object",
+          "description": "The court route out of an unpayable debt, offered on the debt card only where the law of the Territory and year has one.",
+          "additionalProperties": false,
+          "required": ["label", "text", "pay_share", "lockout_years", "laws"],
+          "properties": {
+            "label": { "type": "string" },
+            "text": { "type": "string" },
+            "pay_share": { "type": "number", "minimum": 0, "maximum": 1 },
+            "lockout_years": { "type": "integer", "minimum": 1 },
+            "effects": { "type": "object", "propertyNames": { "not": { "const": "wealth" } }, "additionalProperties": { "type": "integer" } },
+            "laws": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object", "additionalProperties": false, "required": ["territories", "from", "to", "note"],
+                "properties": {
+                  "territories": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+                  "from": { "type": "integer" },
+                  "to": { "type": "integer" },
+                  "note": { "type": "string", "description": "the law, with its year (approximate)" }
+                }
+              }
             }
           }
         },

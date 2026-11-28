@@ -45,7 +45,9 @@ func (l *Life) homeAt(abroad bool) content.Home {
 			}
 		case content.RoleMother, content.RoleFather, content.RoleSibling:
 			// Parents and siblings share the roof only while the Life is a child of the household.
-			if !away && young && !abroad {
+			// An aged parent moved in (late life, the `parent_care` fact) shares the roof of a grown Life too.
+			moved := f.Role != content.RoleSibling && l.facts[parentCareFact] == "together"
+			if !away && (young && !abroad || moved) {
 				h.With = append(h.With, f.Role)
 				if f.Role != content.RoleSibling {
 					h.Parents++

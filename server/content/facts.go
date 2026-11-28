@@ -18,6 +18,10 @@ type FactValue struct {
 	Label string `yaml:"label"` // shown as the fact's line while this value holds
 	// ApartFrom lists the Figure roles that no longer live with the Life while this value holds.
 	ApartFrom []string `yaml:"apart_from"`
+	// Upkeep is a yearly cost while the value holds, in years of the Territory-year's median income (the care of
+	// an aged parent, a place in a care home). UpkeepWhile, when set, stops it once none of those Figure roles lives.
+	Upkeep      float64  `yaml:"upkeep"`
+	UpkeepWhile []string `yaml:"upkeep_while"`
 }
 
 // FactDef declares a fact: a flag (no values) or a value fact (the values are its only states besides unset).
@@ -28,6 +32,21 @@ type FactDef struct {
 	Values []FactValue `yaml:"values"`
 	// ApartFrom lists the Figure roles that no longer live with the Life while a flag fact is set.
 	ApartFrom []string `yaml:"apart_from"`
+	// Upkeep and UpkeepWhile are the yearly cost of a flag fact (see FactValue).
+	Upkeep      float64  `yaml:"upkeep"`
+	UpkeepWhile []string `yaml:"upkeep_while"`
+}
+
+// UpkeepOf is the yearly cost (years of median income) the fact carries in the given state value, and the
+// Figure roles it depends on.
+func (f *FactDef) UpkeepOf(value string) (cost float64, while []string) {
+	if len(f.Values) == 0 {
+		return f.Upkeep, f.UpkeepWhile
+	}
+	if v := f.Value(value); v != nil {
+		return v.Upkeep, v.UpkeepWhile
+	}
+	return 0, nil
 }
 
 // SameSexShare is the share of partners of the player's own sex up to and including the year To.
@@ -204,6 +223,10 @@ func (b *Bundle) loadFacts(raw []byte, add func(error)) {
 			bad("a fact with values takes its label and apart_from from each value")
 		}
 		checkRoles("fact "+f.ID, f.ApartFrom)
+		checkRoles("fact "+f.ID, f.UpkeepWhile)
+		if f.Upkeep < 0 || f.Upkeep > 5 || len(f.Values) > 0 && (f.Upkeep != 0 || len(f.UpkeepWhile) > 0) {
+			bad("upkeep must be within [0,5] and belongs to a flag fact or to each value")
+		}
 		seen := map[string]bool{}
 		for _, v := range f.Values {
 			if !factID.MatchString(v.ID) || seen[v.ID] {
@@ -214,6 +237,10 @@ func (b *Bundle) loadFacts(raw []byte, add func(error)) {
 				bad("value %q needs a label", v.ID)
 			}
 			checkRoles(fmt.Sprintf("fact %s value %s", f.ID, v.ID), v.ApartFrom)
+			checkRoles(fmt.Sprintf("fact %s value %s", f.ID, v.ID), v.UpkeepWhile)
+			if v.Upkeep < 0 || v.Upkeep > 5 {
+				bad("value %q: upkeep must be within [0,5]", v.ID)
+			}
 		}
 	}
 }
