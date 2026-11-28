@@ -46,7 +46,10 @@ type Dimension struct {
 	Median float64 `json:"median"`
 	Empty  int     `json:"empty"`
 	Thin   int     `json:"thin"`
-	Rows   []Row   `json:"rows"`
+	// Distinct counts each card once across the catalog rows: far below the sum of the rows means
+	// the items share the same cards (71 Occupations drawing on a handful of rank cards).
+	Distinct int   `json:"distinct"`
+	Rows     []Row `json:"rows"`
 }
 
 type Row struct {
@@ -107,6 +110,7 @@ func build(c *corpus, lang string) *Report {
 	add := func(id, scope string, catalog []item, keys func(*card) []string, in func(*card) bool, withAny bool, note string) {
 		d := Dimension{ID: id, Title: L.dim[id], Scope: scope, Note: note}
 		idx := map[string]int{}
+		seen := map[*card]bool{}
 		if withAny {
 			idx[AnyKey] = 0
 			d.Rows = append(d.Rows, Row{Key: AnyKey, Label: L.any})
@@ -134,8 +138,12 @@ func build(c *corpus, lang string) *Report {
 					d.Rows = append(d.Rows, Row{Key: k, Label: k, Detail: L.notInCatalog})
 				}
 				count(&d.Rows[i], cd)
+				if k != AnyKey {
+					seen[cd] = true
+				}
 			}
 		}
+		d.Distinct = len(seen)
 		markGaps(&d)
 		r.Dimensions = append(r.Dimensions, d)
 	}
@@ -363,6 +371,7 @@ func markGaps(d *Dimension) {
 func factsDim(c *corpus, L lang) Dimension {
 	d := Dimension{ID: "fact", Title: L.dim["fact"], Scope: "life", Note: L.noteFact}
 	set, read := map[string]int{}, map[string]int{}
+	seen := map[*card]bool{}
 	for _, cd := range c.cards {
 		for _, f := range cd.FactsSet {
 			set[f]++
@@ -380,6 +389,7 @@ func factsDim(c *corpus, L lang) Dimension {
 		for _, cd := range c.cards {
 			if slices.Contains(cd.FactsSet, f.ID) || slices.Contains(cd.FactsRead, f.ID) {
 				count(&row, cd)
+				seen[cd] = true
 			}
 		}
 		row.Detail = fmt.Sprintf("%s %d · %s %d", L.setBy, set[f.ID], L.readBy, read[f.ID])
@@ -396,6 +406,7 @@ func factsDim(c *corpus, L lang) Dimension {
 		}
 		d.Rows = append(d.Rows, row)
 	}
+	d.Distinct = len(seen)
 	return d
 }
 
