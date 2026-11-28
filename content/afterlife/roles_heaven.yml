@@ -227,6 +227,90 @@ roles:
             choices:
               - { id: "hear_all", label: "Nghe từng vị tâu cho hết", text: "Bạn nghe đến tối mịt. Ghi chép đầy ba cuộn giấy, nhưng mỗi cuộn là một mái nhà được nhớ tới.", effects: { merit: 2, essence: -1 } }
               - { id: "ask_kind", label: "Hỏi mỗi vị về một điều tốt trong nhà họ", text: "Các Táo Quân ngạc nhiên rồi mỉm cười. Bản tâu năm ấy nhẹ nhàng hơn mọi năm.", effects: { merit: 1, essence: 1 } }
+      - id: heavenly_court_fever_night
+        name: Cơn sốt của đứa nhỏ
+        ranks: [general]
+        steps:
+          - id: heavenly_court_fever_call
+            status: draft
+            sensitive: true
+            scene: [night, hearth]
+            title: Tiếng khấn nghẹn ngào
+            text: "Trong lúc nghỉ giữa hai trận, bạn nghe tiếng khấn nghẹn ngào vọng lên từ một căn nhà nhỏ, nơi có đứa trẻ đang sốt cao suốt mấy đêm."
+            crossing: heavenly_court_fever_child
+            next: heavenly_court_fever_after
+          - id: heavenly_court_fever_after
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Báo lại với tướng quân
+            text: "Quay về doanh trại mây, bạn bị tướng quân hỏi vì sao tự ý rời vị trí. Bạn phải trình rõ lý do trước hàng thiên binh."
+            choices:
+              - { id: "honest", label: "Trình thật chuyện nghe tiếng khấn", text: "Tướng quân im lặng một lúc rồi bảo lần sau cứ báo trước. Từ hôm ấy, thiên binh dưới trướng bạn cũng dám xin phép nhiều hơn.", effects: { merit: 2 } }
+              - { id: "duty", label: "Nhận lỗi bỏ vị trí, xin chịu phạt nhẹ", text: "Bạn chịu phạt vài ngày canh gác thêm, không một lời than. Đồng đội nhìn bạn bằng ánh mắt kính nể hơn.", effects: { essence: 1, merit: 1 } }
+      - id: heavenly_court_mountain_traveler
+        name: Lữ khách lạc đường
+        ranks: [general]
+        steps:
+          - id: heavenly_court_traveler_call
+            status: draft
+            sensitive: true
+            scene: [night, fog]
+            title: Tin báo từ vùng núi
+            text: "Một thiên binh dưới trướng báo rằng có người lạc đường trên núi cao, sương dày không thấy lối xuống. Bạn quyết định tự mình xuống xem."
+            crossing: heavenly_court_lost_on_mountain
+            next: heavenly_court_traveler_after
+          - id: heavenly_court_traveler_after
+            status: draft
+            sensitive: true
+            scene: [day, fog]
+            title: Sáng trên đỉnh núi
+            text: "Sương tan khi trời hửng. Bạn đứng trên đỉnh núi nhìn xuống, thấy những con đường mòn nhỏ như sợi chỉ nối các thôn xóm với nhau."
+            choices:
+              - { id: "mark", label: "Đánh dấu lối đi trên các ngã ba hiểm", text: "Mấy tảng đá được xếp lên đúng chỗ rẽ. Về sau, lữ khách qua đây tự nhiên đi đúng đường mà chẳng hay vì sao.", effects: { merit: 2 } }
+              - { id: "rest", label: "Ngồi lại ngắm núi một lúc", text: "Bạn ngồi yên cho tới khi nắng lên cao. Hơi sức trong người hồi lại, chậm mà chắc.", effects: { essence: 2 } }
+      - id: heavenly_court_old_shrine
+        name: Ngôi miếu cũ được dựng lại
+        ranks: [immortal]
+        steps:
+          - id: heavenly_court_shrine_call
+            status: draft
+            sensitive: true
+            scene: [day, altar]
+            title: Lời thỉnh cầu từ một ngôi miếu cũ
+            text: "Trên tầng mây yên tĩnh, bạn nghe tiếng búa gõ đều đều từ dương gian. Ở nơi ấy, một ngôi miếu bỏ hoang đã lâu đang được dân làng dựng lại."
+            crossing: heavenly_court_temple_repair
+            next: heavenly_court_shrine_after
+          - id: heavenly_court_shrine_after
+            status: draft
+            sensitive: true
+            scene: [night, altar]
+            title: Phận của ngôi miếu
+            text: "Đêm ấy, vị thần chủ ngôi miếu cũ tìm tới gặp bạn. Ông đã nhiều năm không ai thờ, nay ngỡ ngàng khi thấy khói hương trở lại."
+            choices:
+              - { id: "recommend", label: "Tâu xin triều đình công nhận lại vị thần ấy", text: "Tấu chương của bạn được duyệt sau ít ngày. Vị thần cúi đầu cảm tạ, mắt đỏ hoe.", effects: { merit: 2, essence: -1 } }
+              - { id: "companion", label: "Ngồi nghe ông kể chuyện cũ", text: "Ông kể về những lễ hội xưa, những người đã mất từ lâu. Bạn nghe tới sáng, thấy mình hiểu hơn về chữ nhớ.", effects: { essence: 2 } }
+      - id: heavenly_court_fishing_boat
+        name: Thuyền chài trong bão
+        ranks: [immortal]
+        steps:
+          - id: heavenly_court_storm_call
+            status: draft
+            sensitive: true
+            scene: [night, rain]
+            title: Tấu chương xin giúp thuyền chài
+            text: "Một tấu chương khẩn từ Hà Bá đưa lên điện: bão lớn ngoài khơi, vài chiếc thuyền chài chưa kịp vào bờ. Bạn nhận lệnh xuống xem."
+            crossing: heavenly_court_boatman_storm
+            next: heavenly_court_storm_after
+          - id: heavenly_court_storm_after
+            status: draft
+            sensitive: true
+            scene: [day, rain]
+            title: Sau cơn bão
+            text: "Bão tan khi trời sáng. Dọc bờ biển, dân chài tụ lại, đếm từng chiếc thuyền và từng gương mặt thân quen đã về bến."
+            choices:
+              - { id: "quiet", label: "Lặng lẽ rời đi, không để ai biết", text: "Dân chài cho rằng may mắn nhờ trời. Bạn nghe tiếng cười của họ vọng theo gió, thấy mình đã làm tròn việc.", effects: { merit: 3 } }
+              - { id: "receive", label: "Nhận lễ tạ ơn của dân chài", text: "Dân chài đặt mâm lễ trên bãi cát. Bạn nhận từng nén hương, thấy thần lực trong người đầy lên.", effects: { essence: 2, merit: 1 } }
     crossings:
       - id: possessed_village
         status: reviewed
@@ -264,3 +348,51 @@ roles:
         choices:
           - { id: "carry_edict", label: "Trao chỉ dụ xin mưa cho Long Vương ngay", text: "Mây đen kéo về lúc xế chiều. Dân làng ngửa mặt đón những giọt mưa đầu tiên.", effects: { merit: 2 } }
           - { id: "teach_well", label: "Báo mộng chỉ chỗ đào giếng cho dân", text: "Sáng hôm sau, vài người đi tìm mạch nước theo lời mơ. Nước mát trào lên khi mới đào được nửa sải.", effects: { merit: 1, essence: 1 } }
+      - id: heavenly_court_fever_child
+        status: draft
+        sensitive: true
+        scene: [night, hearth]
+        title: Cơn sốt đêm khuya
+        text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Trong căn nhà nhỏ, một đứa trẻ nằm sốt cao, người mẹ ngồi bên thay khăn ướt hết lượt này đến lượt khác, miệng khấn khẽ."
+        figure_roles: [child, sibling, spouse]
+        figure_text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Trong căn nhà nhỏ, {name}, {age} tuổi, ngồi bên giường một đứa trẻ đang sốt cao, thay khăn ướt hết lượt này đến lượt khác, miệng khấn khẽ."
+        refused_text: Dương gian đã khép lại sau lưng, chẳng còn lối nào để quay về.
+        choices:
+          - { id: "cool", label: "Đặt bàn tay mát lên trán đứa trẻ", text: "Hơi thở đứa nhỏ đều dần, mồ hôi toát ra ướt cả gối. Người ngồi bên thấy nhẹ nhõm đến phát khóc.", effects: { merit: 2, essence: -1 } }
+          - { id: "dream_herb", label: "Báo mộng chỉ vị thuốc quen trong vườn", text: "Sáng ra người nhà hái nắm lá sau nhà, nấu nước cho đứa nhỏ uống. Cơn sốt hạ dần khi trời hửng.", effects: { merit: 1, essence: 1 } }
+      - id: heavenly_court_lost_on_mountain
+        status: draft
+        sensitive: true
+        scene: [night, fog]
+        title: Người lạc trong sương núi
+        text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Giữa lưng chừng núi, sương dày như sữa, một lữ khách ôm chặt hành lý, quay đi quay lại vẫn chẳng thấy lối xuống."
+        figure_roles: [friend, sibling, child]
+        figure_text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Giữa lưng chừng núi, sương dày như sữa, {name}, {age} tuổi, ôm chặt hành lý, quay đi quay lại vẫn chẳng thấy lối xuống."
+        refused_text: Dương gian đã khép lại sau lưng, chẳng còn lối nào để quay về.
+        choices:
+          - { id: "firefly", label: "Hóa thành đốm sáng nhỏ dẫn đường", text: "Người ấy theo đốm sáng suốt cả canh giờ, tới lúc thấy mái nhà đầu làng thì đốm sáng tắt hẳn.", effects: { merit: 2 } }
+          - { id: "wind", label: "Thổi gió xua sương cho lối xuống hiện ra", text: "Sương rẽ ra như tấm màn. Người ấy khựng lại, bật cười một mình rồi nhanh chân xuống núi.", effects: { merit: 1, essence: 1 } }
+      - id: heavenly_court_temple_repair
+        status: draft
+        sensitive: true
+        scene: [day, altar]
+        title: Dựng lại ngôi miếu cũ
+        text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Dưới tán cây đa, dân làng đang lợp lại mái một ngôi miếu cũ đã đổ nát nhiều năm, người khiêng gỗ, người trát vôi, trẻ con chạy lăng xăng."
+        figure_roles: [child, sibling, friend]
+        figure_text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Dưới tán cây đa, {name}, {age} tuổi, đang cùng dân làng lợp lại mái ngôi miếu cũ đổ nát nhiều năm, tay lấm đầy vôi."
+        refused_text: Dương gian đã khép lại sau lưng, chẳng còn lối nào để quay về.
+        choices:
+          - { id: "hold_beam", label: "Giữ cho thanh xà không rơi xuống", text: "Thanh xà nghiêng rồi bỗng đứng vững. Mấy người thợ nhìn nhau, thở phào, rồi tiếp tục làm.", effects: { merit: 2 } }
+          - { id: "just_watch", label: "Ngồi trên cành đa, nhìn họ làm việc", text: "Bạn nhìn ngôi miếu dần có hình dáng, thấy chữ đức hiện lên nhẹ nhàng như bóng cây trên mái.", effects: { essence: 2 } }
+      - id: heavenly_court_boatman_storm
+        status: draft
+        sensitive: true
+        scene: [night, rain]
+        title: Thuyền chài trong bão
+        text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Sóng cao như núi, một chiếc thuyền chài nhỏ nghiêng ngả giữa biển, người chèo bám chặt mái chèo, cố hướng mũi thuyền về phía ánh đèn xa."
+        figure_roles: [child, spouse, sibling, friend]
+        figure_text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Sóng cao như núi, {name}, {age} tuổi, bám chặt mái chèo trên chiếc thuyền nhỏ nghiêng ngả giữa biển, cố hướng mũi thuyền về phía ánh đèn xa."
+        refused_text: Dương gian đã khép lại sau lưng, chẳng còn lối nào để quay về.
+        choices:
+          - { id: "calm_sea", label: "Làm dịu mặt biển quanh thuyền", text: "Sóng thấp dần, mũi thuyền hướng thẳng về phía ánh đèn. Người chèo thở dốc, nước mắt lẫn nước biển.", effects: { merit: 2, essence: -1 } }
+          - { id: "lamp", label: "Thổi bùng ngọn đèn ở bến cho sáng hơn", text: "Ngọn đèn ngoài bến chợt sáng bừng. Con thuyền ngả về hướng ấy rồi cập bờ khi gần sáng.", effects: { merit: 1, essence: 1 } }

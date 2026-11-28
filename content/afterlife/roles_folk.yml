@@ -221,6 +221,90 @@ roles:
             choices:
               - { id: "mercy", label: "Ban lệnh ân xá tội nhẹ", text: "Khắp ba cõi, bao kẻ lỡ bước phạm lỗi nhẹ đều được ân xá; tiếng tung hô vọng tới tận chốn cùng cõi.", effects: { merit: 3 } }
               - { id: "order", label: "Ban lệnh siết kỷ cương", text: "Phép nước nghiêm minh trở lại, kẻ toan đục nước béo cò đều phải chùn tay.", effects: { essence: 2, merit: 1 } }
+      - id: folk_deities_new_house
+        name: Nhà mới cất nóc
+        ranks: [earth_god]
+        steps:
+          - id: folk_deities_house_invite
+            status: draft
+            sensitive: true
+            scene: [day, village]
+            title: Lời xin phép thổ địa
+            text: "Một gia đình trong xóm sắp cất nóc nhà mới, đang chuẩn bị mâm cúng xin phép vị thần giữ đất. Bạn nghe tiếng gọi mình và lần theo làn hương xuống xem."
+            crossing: folk_deities_house_raising
+            next: folk_deities_house_after
+          - id: folk_deities_house_after
+            status: draft
+            sensitive: true
+            scene: [night, altar]
+            title: Đêm đầu trong nhà mới
+            text: "Đêm ấy, gia đình ngủ lại ngay trong ngôi nhà chưa lợp xong mái. Bạn ngồi trên thềm, nghe tiếng thở của từng người, tiếng gió lùa qua những thanh tre còn trần."
+            choices:
+              - { id: "guard", label: "Canh giữ cho họ ngủ yên", text: "Bạn canh tới khi gà gáy. Sáng ra cả nhà tỉnh dậy, ai cũng nói đêm qua ngủ ngon lạ.", effects: { merit: 2, essence: -1 } }
+              - { id: "share_luck", label: "Rắc điềm lành lên mái nhà sắp lợp", text: "Một cơn gió lành thoảng qua nóc nhà. Chủ nhà trèo lên nhìn quanh rồi bật cười, bảo năm nay chắc làm ăn khấm khá.", effects: { merit: 1, essence: 1 } }
+      - id: folk_deities_exam_season
+        name: Mùa thi của học trò
+        ranks: [tutelary]
+        steps:
+          - id: folk_deities_exam_call
+            status: draft
+            sensitive: true
+            scene: [night, altar]
+            title: Nén hương của học trò
+            text: "Tối trước ngày thi, có một nén hương nhỏ cắm lên bệ thờ của bạn trong đình, khói bay mảnh như một sợi tóc."
+            crossing: folk_deities_exam_prayer
+            next: folk_deities_exam_after
+          - id: folk_deities_exam_after
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Ngày có kết quả
+            text: "Mấy hôm sau, tiếng bàn tán về kết quả thi vọng khắp làng. Có nhà vui, có nhà buồn, và bệ thờ của bạn nhận thêm vài nén hương."
+            choices:
+              - { id: "encourage", label: "Gửi giấc mơ khích lệ tới những nhà chưa đỗ", text: "Mấy học trò thi trượt mơ thấy một cụ già vỗ vai bảo năm sau thi lại. Họ tỉnh dậy, lòng vơi nặng.", effects: { merit: 2 } }
+              - { id: "quiet", label: "Để mỗi người tự đón nhận kết quả", text: "Bạn ngồi yên trên bệ thờ, nghe tiếng cười lẫn tiếng thở dài, và nhận ra làng nào cũng có đủ cả hai.", effects: { essence: 1 } }
+      - id: folk_deities_flood_night
+        name: Đêm nước dâng
+        ranks: [mountain_river]
+        steps:
+          - id: folk_deities_flood_warning
+            status: draft
+            sensitive: true
+            scene: [night, rain]
+            title: Tiếng nước lớn đêm mưa
+            text: "Mưa đổ suốt mấy ngày, dòng sông dưới chân núi đục ngầu và dâng sát mép bờ. Dân làng gấp rút khiêng gạo và dắt trâu lên chỗ cao."
+            crossing: folk_deities_flood_village
+            next: folk_deities_flood_after
+          - id: folk_deities_flood_after
+            status: draft
+            sensitive: true
+            scene: [day, flood]
+            title: Sau cơn nước lớn
+            text: "Nước rút dần, để lại lớp bùn đỏ phủ khắp ruộng. Dân làng bắt đầu dọn dẹp, đào lại từng cây mạ bị cuốn trôi."
+            choices:
+              - { id: "restore", label: "Giúp dòng sông trở lại lòng cũ", text: "Dòng chảy dần thu về giữa lòng sông, để lại bờ ruộng phẳng. Dân làng thấy lạ nhưng chẳng ai nói gì.", effects: { merit: 2, essence: -2 } }
+              - { id: "rest", label: "Nghỉ lại sau một đêm vất vả", text: "Bạn ngồi trên đỉnh núi nhìn nước rút, hơi sức trong người dần hồi lại.", effects: { essence: 3 } }
+      - id: folk_deities_new_year_altar
+        name: Đêm cuối năm trước bàn thờ
+        ranks: [court_official, jade_emperor]
+        steps:
+          - id: folk_deities_year_end_call
+            status: draft
+            sensitive: true
+            scene: [night, altar]
+            title: Đêm chuyển giao
+            text: "Giữa lúc triều đình Thiên Đình tổng kết sổ sách cuối năm, bạn nghe từ dương gian vọng lên tiếng khấn đều đặn của một gia đình đang chờ khoảnh khắc năm mới."
+            crossing: folk_deities_year_end
+            next: folk_deities_year_end_after
+          - id: folk_deities_year_end_after
+            status: draft
+            sensitive: true
+            scene: [day, altar]
+            title: Lời nguyện đầu năm
+            text: "Bạn trở lại điện khi trời đã sáng. Đầu năm mới, các thần ngồi nghe lời cầu của muôn nhà, và mỗi người đều chờ xem bạn ban xuống điều gì."
+            choices:
+              - { id: "fair", label: "Ban đều phúc nhỏ cho mọi nhà", text: "Khắp ba cõi, nhà nào cũng nhận được một chút may mắn vừa đủ. Không ai giàu thêm, nhưng ai cũng đỡ lo.", effects: { merit: 3 } }
+              - { id: "needy", label: "Dồn phúc cho những nhà khó khăn nhất", text: "Những nhà túng thiếu năm ấy bỗng gặp nhiều chuyện thuận lợi. Nhà khá giả không hay biết gì.", effects: { merit: 2, essence: 1 } }
     crossings:
       - id: village_market
         status: reviewed
@@ -258,3 +342,51 @@ roles:
         choices:
           - { id: "stay", label: "Ở lại cho đến khi mưa về", text: "Bạn đứng trông bên giếng suốt mấy ngày ròng, đợi mây đen kéo kín trời mới chịu rời bước.", effects: { merit: 3, essence: -2 } }
           - { id: "hurry", label: "Về núi gấp lo việc xin mưa", text: "Bạn vội vã quay về núi lo bề cầu mưa, tâm trí vẫn vương vấn ánh mắt ngơ ngác của lũ trẻ.", effects: { essence: 1 } }
+      - id: folk_deities_house_raising
+        status: draft
+        sensitive: true
+        scene: [day, village]
+        title: Lễ cất nóc nhà mới
+        text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Giữa khoảnh sân vừa dọn, một gia đình bày mâm cúng trước ngôi nhà mới dựng khung, vừa lạy vừa khấn xin thần đất cho phép cất nóc."
+        figure_roles: [child, spouse, sibling, friend]
+        figure_text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Giữa khoảnh sân vừa dọn, {name}, {age} tuổi, bày mâm cúng trước ngôi nhà mới dựng khung, lạy xin thần đất cho phép cất nóc, rồi mời cả họ hàng lại ăn mừng."
+        refused_text: Lối về dương gian đã khép chặt sau lưng, chẳng còn đường quay lại.
+        choices:
+          - { id: "accept_gift", label: "Nhận lời khấn, ngồi vào chỗ trang trọng", text: "Bạn nghe trọn lời xin phép, thấy lòng ấm lên vì được người ta nhớ tới. Mâm cúng bốc hơi nghi ngút.", effects: { essence: 2 } }
+          - { id: "bless_house", label: "Phù hộ cho cột kèo dựng vững", text: "Cây xà ngang nhích lên khớp mộng ngay lần đầu. Các thợ nhìn nhau ngạc nhiên rồi cười ầm.", effects: { merit: 2 } }
+      - id: folk_deities_exam_prayer
+        status: draft
+        sensitive: true
+        scene: [night, altar]
+        title: Nén hương của sĩ tử
+        text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Đêm trước kỳ thi, một học trò trẻ thắp nén hương trước miếu nhỏ, mắt thâm quầng vì thức khuya ôn bài, miệng lẩm nhẩm điều ước."
+        figure_roles: [child, sibling, friend]
+        figure_text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Đêm trước kỳ thi, {name}, {age} tuổi, thắp nén hương trước miếu nhỏ, mắt thâm quầng vì thức khuya ôn bài, miệng lẩm nhẩm điều ước."
+        refused_text: Lối về dương gian đã khép chặt sau lưng, chẳng còn đường quay lại.
+        choices:
+          - { id: "calm_mind", label: "Làm dịu lòng người ấy trước giờ thi", text: "Người ấy hít một hơi sâu rồi thấy tim bớt đập loạn. Họ cúi đầu lạy thêm một lạy trước khi ra về.", effects: { merit: 2 } }
+          - { id: "refuse_shortcut", label: "Để người ấy tự sức mà làm bài", text: "Bạn chỉ đứng nhìn, không thêm một chữ vào đầu họ. Người ấy bước ra khỏi miếu với vẻ mệt mà tỉnh táo.", effects: { essence: 1, merit: 1 } }
+      - id: folk_deities_flood_village
+        status: draft
+        sensitive: true
+        scene: [night, rain]
+        title: Làng chân núi đêm nước lớn
+        text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Nước sông đục ngầu ngập tới ngưỡng cửa, dân làng thức trắng đêm khiêng gạo lên gác và dắt trâu lên bãi cao."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Nước sông đục ngầu ngập tới ngưỡng cửa; {name}, {age} tuổi, lội qua dòng nước đến đầu gối, bế một đứa nhỏ lên gác cao."
+        refused_text: Lối về dương gian đã khép chặt sau lưng, chẳng còn đường quay lại.
+        choices:
+          - { id: "hold_bank", label: "Giữ mép bờ không cho vỡ thêm", text: "Bạn trải mình dọc theo mép đê, chống lại sức nước. Dân làng khiêng đồ xong rồi mà bờ vẫn đứng vững tới sáng.", effects: { merit: 3, essence: -2 } }
+          - { id: "light_path", label: "Soi sáng lối lên đồi", text: "Những ngọn đèn leo lét bỗng sáng lên thành một hàng dài từ làng lên chỗ cao. Dân làng bám theo mà đi.", effects: { merit: 2 } }
+      - id: folk_deities_year_end
+        status: draft
+        sensitive: true
+        scene: [night, altar]
+        title: Đêm cuối năm
+        text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. Cả nhà quây quần quanh bàn thờ trong đêm cuối năm, thắp nhang chờ khoảnh khắc cũ qua đi, mâm quả bày đầy mà vẫn chừa một chỗ cho người vắng mặt."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đặt chân xuống dương gian năm {year}, tại {territory}, dưới thời {polity}. {name}, {age} tuổi, đứng đầu cả nhà trước bàn thờ trong đêm cuối năm, thắp nhang rồi khẽ gọi tên bạn, chừa cho bạn một chỗ trên mâm quả."
+        refused_text: Lối về dương gian đã khép chặt sau lưng, chẳng còn đường quay lại.
+        choices:
+          - { id: "sit", label: "Ngồi vào chỗ chừa cho bạn", text: "Hương thơm thấm vào hồn, ấm áp lạ lùng. Bạn ngồi lại tới khi tàn nhang, như một người con về nhà.", effects: { essence: 2, merit: 1 } }
+          - { id: "gift", label: "Để lại một điềm lành cho năm mới", text: "Khi tàn nhang rơi xuống, cả nhà cùng nhìn thấy một đốm lửa nhỏ nhấp nháy rồi tắt. Ai cũng tin đó là điềm tốt.", effects: { merit: 2 } }

@@ -228,6 +228,90 @@ roles:
             choices:
               - { id: "bow_head", label: "Cúi đầu, đọc lại lời dặn đầu tiên bạn được nhận", text: "Giọng ấy tắt dần như khói. Lòng bạn nặng đi một chút, nhưng vững hơn.", effects: { grace: 2, spirit: -1 } }
               - { id: "wake_peer", label: "Gọi đồng liêu đứng canh cùng", text: "Người đồng liêu đến đứng bên bạn không hỏi han gì. Giọng kia lặng hẳn.", effects: { grace: 1, spirit: 1 } }
+      - id: heaven_host_bread_and_grace
+        name: Bữa cơm đạm bạc
+        ranks: [saved]
+        steps:
+          - id: heaven_host_table_call
+            status: draft
+            sensitive: true
+            scene: [day, hearth]
+            title: Mùi bánh mì mới nướng
+            text: "Một mùi thơm quen thuộc từ dương gian bay lên tận Thiên Đàng, và bạn lần theo đó xuống xem có ai đang chờ bữa cơm."
+            crossing: heaven_host_table_grace
+            next: heaven_host_table_after
+          - id: heaven_host_table_after
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Trở về sau bữa cơm
+            text: "Bạn trở lại Thiên Đàng với hơi ấm của gian bếp còn vương trên áo. Một linh hồn mới đến đang ngồi một mình, chưa quen chỗ này."
+            choices:
+              - { id: "sit", label: "Ngồi xuống kể cho người ấy nghe bữa cơm vừa thấy", text: "Người mới lặng im nghe rồi bật cười. Có lẽ ai cũng nhớ một bữa cơm như thế.", effects: { grace: 2 } }
+              - { id: "leave", label: "Để người ấy yên tĩnh làm quen", text: "Bạn chỉ đặt cạnh người ấy một mẩu bánh nóng rồi đi. Nhìn lại, thấy họ đã cầm lên.", effects: { spirit: 1, grace: 1 } }
+      - id: heaven_host_crowd_child
+        name: Giữa phố hội chợ
+        ranks: [guardian]
+        steps:
+          - id: heaven_host_crowd_call
+            status: draft
+            sensitive: true
+            scene: [day, market]
+            title: Tiếng khóc giữa đám đông
+            text: "Người bạn trông nom đưa gia đình đi hội chợ. Giữa tiếng nhạc và tiếng rao, bạn nghe một tiếng khóc nhỏ nhói lên."
+            crossing: heaven_host_lost_in_crowd
+            next: heaven_host_crowd_after
+          - id: heaven_host_crowd_after
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Đêm sau hội chợ
+            text: "Đêm xuống, phố vắng dần. Bạn ngồi bên người mình trông nom, nghĩ về những lúc chỉ cần lạc nhau một phút là đủ đau tim."
+            choices:
+              - { id: "thank", label: "Thì thầm biết ơn vì mọi chuyện đã yên", text: "Người ấy ngủ ngon hơn mọi đêm, và bạn nghe nhịp thở đều đều ấy như một lời đáp.", effects: { grace: 1, spirit: 1 } }
+              - { id: "vigil", label: "Canh thêm một lúc cho chắc", text: "Bạn đứng canh tới khi trời hửng sáng. Chẳng có gì xảy ra, và đó chính là điều bạn mong.", effects: { grace: 2, spirit: -1 } }
+      - id: heaven_host_quarrel_letter
+        name: Lá thư sau cơn giận
+        ranks: [guardian]
+        steps:
+          - id: heaven_host_letter_call
+            status: draft
+            sensitive: true
+            scene: [day, desk]
+            title: Bức thư nằm trên bàn
+            text: "Người bạn trông nom ngồi hàng giờ trước tờ giấy trắng, chưa viết nổi một chữ. Bạn biết họ đang nghĩ tới người đã cãi vã với mình từ lâu."
+            crossing: heaven_host_reconciled_letter
+            next: heaven_host_letter_after
+          - id: heaven_host_letter_after
+            status: draft
+            sensitive: true
+            scene: [night, hearth]
+            title: Hồi âm đêm khuya
+            text: "Vài hôm sau, có tiếng gõ cửa muộn. Người bạn trông nom đứng bên ngưỡng cửa, tay vẫn nắm bức thư hồi âm chưa dám mở."
+            choices:
+              - { id: "nudge", label: "Thổi nhẹ để người ấy mở thư", text: "Gió lật mép phong bì. Người ấy thở ra một hơi dài rồi mở ra đọc, dưới ánh đèn.", effects: { grace: 2 } }
+              - { id: "wait", label: "Để người ấy tự quyết lúc nào mở", text: "Người ấy đứng thêm một lúc lâu rồi mới xé thư. Bạn đứng bên cạnh, không nói gì.", effects: { spirit: 1, grace: 1 } }
+      - id: heaven_host_empty_church_organ
+        name: Tiếng đàn cuối ngày
+        ranks: [archangel]
+        steps:
+          - id: heaven_host_organ_call
+            status: draft
+            sensitive: true
+            scene: [night, altar]
+            title: Sứ điệp cho một người chơi đàn
+            text: "Bạn nhận một sứ điệp nhỏ, chỉ gồm vài nốt nhạc, cần chuyển cho một người đang ngồi một mình trong nhà thờ vắng."
+            crossing: heaven_host_organ_alone
+            next: heaven_host_organ_after
+          - id: heaven_host_organ_after
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Trước ngai ánh sáng
+            text: "Bạn trở lại trước ngai ánh sáng, dư âm cây đàn còn vương trong tai. Các thiên thần trẻ hỏi sao bạn bận tâm đến việc nhỏ như thế."
+            choices:
+              - { id: "explain", label: "Nói rằng việc nhỏ cũng là việc đáng làm", text: "Họ im lặng nghe. Từ hôm ấy, nhiều thiên thần trẻ chủ động xin những sứ điệp nhỏ bé nhất.", effects: { grace: 2, power: 1 } }
+              - { id: "smile", label: "Chỉ mỉm cười mà không đáp", text: "Họ nhìn nhau, bối rối rồi hiểu, mỗi người theo cách của mình.", effects: { spirit: 1, grace: 1 } }
     crossings:
       - id: guardian_child
         status: reviewed
@@ -287,6 +371,54 @@ roles:
         choices:
           - { id: "bless_couple", label: "Cầu bình an cho đôi tân hôn", text: "Hai người đeo nhẫn cho nhau, bỗng thấy lòng yên lạ lùng giữa tiếng chuông.", effects: { grace: 2, spirit: -1 } }
           - { id: "stay_back", label: "Đứng ở cuối nhà thờ, chỉ lặng ngắm", text: "Bạn nhìn hết buổi lễ, không làm gì, nhưng tới lúc ra về thấy đôi cánh nhẹ hẳn.", effects: { spirit: 1, grace: 1 } }
+      - id: heaven_host_table_grace
+        status: draft
+        sensitive: true
+        scene: [day, hearth]
+        title: Lời tạ ơn trước bữa cơm
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Một gia đình ngồi quanh bàn với mấy lát bánh và bát canh loãng, cúi đầu tạ ơn trước khi ăn, dù mùa này kham khổ."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, cùng gia đình ngồi quanh bàn ăn đạm bạc, cúi đầu tạ ơn và nhắc tên bạn trong lời đọc."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "share_warm", label: "Đứng cạnh bàn cho tới khi họ ăn xong", text: "Bạn chẳng làm gì, chỉ đứng đó. Bát canh loãng ấy bốc khói ấm hơn mọi bữa tiệc trên Thiên Đàng.", effects: { grace: 2 } }
+          - { id: "bless_bread", label: "Gửi chút bình an vào bữa cơm", text: "Đứa nhỏ nhất ăn xong còn thừa cả nửa lát bánh, ngơ ngác chẳng hiểu vì sao hôm nay no lạ.", effects: { grace: 1, spirit: 1 } }
+      - id: heaven_host_lost_in_crowd
+        status: draft
+        sensitive: true
+        scene: [day, market]
+        title: Đứa trẻ lạc giữa phố
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Giữa phố hội đông nghẹt, một đứa trẻ đứng khóc nức nở, tay còn nắm chặt mẩu bánh, chẳng thấy người nhà đâu."
+        figure_roles: [child, sibling]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Giữa phố hội đông nghẹt, {name}, {age} tuổi, lo lắng đảo mắt tìm một đứa trẻ lạc đang khóc nức nở bên đường."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "lead_eyes", label: "Hướng ánh mắt đứa trẻ về phía người nhà", text: "Đứa trẻ ngoảnh đầu đúng lúc và thấy một bàn tay đang vẫy. Nó chạy ào về phía ấy.", effects: { grace: 2 } }
+          - { id: "stay_close", label: "Ở cạnh đứa trẻ cho tới khi có người tới", text: "Bạn đứng bên nó tới khi một người lạ hiền lành dắt nó đi tìm người nhà. Bạn nhìn theo rất lâu.", effects: { grace: 1, spirit: 1 } }
+      - id: heaven_host_reconciled_letter
+        status: draft
+        sensitive: true
+        scene: [day, desk]
+        title: Lá thư sau cơn giận
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Một người ngồi trước tờ giấy trắng suốt buổi, ngón tay xoay xoay cây bút, chưa viết nổi một chữ cho người đã cãi vã từ lâu."
+        figure_roles: [sibling, friend, ex]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, ngồi trước tờ giấy trắng suốt buổi, ngón tay xoay xoay cây bút, chưa viết nổi một chữ cho người đã cãi vã từ lâu."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "first_word", label: "Gợi cho người ấy chữ đầu tiên", text: "Người ấy khựng lại rồi viết ngay một dòng ngắn, rồi thêm dòng nữa. Bạn thấy bàn tay họ thôi run.", effects: { grace: 2, spirit: -1 } }
+          - { id: "patience", label: "Ngồi cạnh, để người ấy tự tìm lời", text: "Họ ngồi tới khuya, xé ba tờ nháp rồi mới gửi đi một lá thư ngắn. Bạn biết thế là đủ.", effects: { grace: 1, spirit: 1 } }
+      - id: heaven_host_organ_alone
+        status: draft
+        sensitive: true
+        scene: [night, altar]
+        title: Tiếng đàn trong nhà thờ vắng
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong nhà thờ đã khóa cửa, một người già lặng lẽ ngồi trước cây đàn, thử lại một điệu nhạc cũ chỉ để nghe cho đỡ vắng."
+        figure_roles: [mother, father, friend, child]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong nhà thờ đã khóa cửa, {name}, {age} tuổi, ngồi trước cây đàn, thử lại điệu nhạc cũ mà bạn từng yêu."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "hum", label: "Hát khẽ theo từng nốt", text: "Người ấy ngừng tay nghe, mắt đỏ lên, rồi chơi lại từ đầu, chậm hơn và nhẹ hơn.", effects: { grace: 2, spirit: -1 } }
+          - { id: "silent_note", label: "Đứng im, để người ấy chơi cho hết bản", text: "Điệu nhạc dứt, người ấy ngồi lặng thêm một lúc. Bạn rời đi mà chẳng cần nói lời nào.", effects: { spirit: 1, grace: 1 } }
   - id: purgatory_penance
     cosmology: christianity
     name: Hành trình chuộc lỗi
@@ -504,6 +636,90 @@ roles:
             choices:
               - { id: "bid_farewell", label: "Chào từng người và chúc họ bình an", text: "Họ lần lượt bước vào ánh sáng, mỗi người ngoái lại một lần. Bạn đứng đó cho tới khi không còn ai.", effects: { grace: 2 } }
               - { id: "walk_a_bit", label: "Tiễn họ thêm vài bước rồi quay về", text: "Bạn đi cùng họ tới ngưỡng cửa, rồi quay lại với ngọn đèn nhỏ, thấy lòng thanh thản.", effects: { grace: 1, spirit: 1 } }
+      - id: purgatory_penance_wronged_one
+        name: Người từng bị bạn làm tổn thương
+        ranks: [penitent]
+        steps:
+          - id: purgatory_penance_wronged_call
+            status: draft
+            sensitive: true
+            scene: [day, fog]
+            title: Bóng người xưa
+            text: "Giữa bãi tro, bạn bỗng nhớ tới một người đã chịu thiệt vì mình. Nỗi nhớ ấy kéo bạn xuống dương gian như sợi dây buộc quanh cổ chân."
+            crossing: purgatory_penance_wronged_visit
+            next: purgatory_penance_wronged_after
+          - id: purgatory_penance_wronged_after
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Gánh nặng sau chuyến đi
+            text: "Bạn quay về bãi tro, vai nặng hơn lúc đi. Một linh hồn cùng đường hỏi bạn đã gặp ai mà mặt trầm đến vậy."
+            choices:
+              - { id: "confess", label: "Kể thật cho người ấy nghe", text: "Người đi cùng im lặng nghe, rồi đặt tay lên vai bạn. Gánh nặng không nhẹ đi, nhưng bạn bớt cô độc.", effects: { sin: -2, spirit: 1 } }
+              - { id: "carry", label: "Giữ nỗi ấy trong lòng, lặng lẽ bước tiếp", text: "Bạn bước đi chậm hơn, nhưng mỗi bước đều chắc. Bạn biết chuyện này cần thời gian.", effects: { grace: 1, sin: -1 } }
+      - id: purgatory_penance_returned_thing
+        name: Của cũ trả về
+        ranks: [penitent, cleansed]
+        steps:
+          - id: purgatory_penance_restitution_call
+            status: draft
+            sensitive: true
+            scene: [day, hearth]
+            title: Món đồ không thuộc về bạn
+            text: "Giữa lúc làm việc chuộc lỗi, bạn nhớ ra một món đồ mình từng lấy mà chưa kịp trả, rồi lần theo ký ức về nơi nó đang nằm."
+            crossing: purgatory_penance_restitution
+            next: purgatory_penance_restitution_after
+          - id: purgatory_penance_restitution_after
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Chuyện đã được trả
+            text: "Khi quay về, bạn thấy bước chân nhẹ hơn một chút. Người cầm đèn ở đầu bãi tro nhìn bạn rồi hỏi bạn tính sao với những món nợ còn lại."
+            choices:
+              - { id: "list", label: "Kê ra từng món nợ còn lại", text: "Bạn ngồi xuống ghi từng điều một. Danh sách dài hơn bạn tưởng, nhưng nhìn thấy nó rõ ràng, bạn thấy mình có thể làm được.", effects: { sin: -2, spirit: 1 } }
+              - { id: "one_by_one", label: "Chỉ lo món gần nhất trước", text: "Bạn không hứa gì thêm, chỉ nhắm vào một việc. Người cầm đèn gật đầu như vậy là đủ.", effects: { grace: 1, spirit: 1 } }
+      - id: purgatory_penance_small_prayer
+        name: Lời nguyện của đứa nhỏ
+        ranks: [cleansed]
+        steps:
+          - id: purgatory_penance_child_prayer_call
+            status: draft
+            sensitive: true
+            scene: [night, hearth]
+            title: Giọng nói non nớt
+            text: "Có một giọng nói non nớt đang lặp lại một lời nguyện, vụng về mà nghiêm túc. Bạn nghe mà tưởng chính mình được gọi tên."
+            crossing: purgatory_penance_children_prayer
+            next: purgatory_penance_child_prayer_after
+          - id: purgatory_penance_child_prayer_after
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Ánh nến nhỏ
+            text: "Ngọn nến nhỏ bên bãi tro vừa bừng lên một nhịp. Có kẻ chung đường bảo đó là dấu lời cầu đã chạm tới họ."
+            choices:
+              - { id: "thank", label: "Gửi lời cảm ơn theo ánh nến", text: "Bạn thì thầm cảm ơn. Ánh nến nghiêng đi, rồi đứng thẳng lại, ấm hơn.", effects: { grace: 2 } }
+              - { id: "share", label: "Kể cho người đồng hành nghe về giọng nói ấy", text: "Người đi cùng lắng nghe rồi mỉm cười, bảo bạn là kẻ may mắn khi còn có người nhớ đến.", effects: { grace: 1, spirit: 1 } }
+      - id: purgatory_penance_pilgrim_road
+        name: Con đường hành hương
+        ranks: [lamp_bearer]
+        steps:
+          - id: purgatory_penance_pilgrim_call
+            status: draft
+            sensitive: true
+            scene: [day, rain]
+            title: Bước chân trên đường dài
+            text: "Từ ngọn đèn bạn cầm, một tia sáng nhỏ rọi xuống dương gian, dừng lại bên một đoàn người đang lên đường đi xa."
+            crossing: purgatory_penance_pilgrim_path
+            next: purgatory_penance_pilgrim_after
+          - id: purgatory_penance_pilgrim_after
+            status: draft
+            sensitive: true
+            scene: [night, fog]
+            title: Đêm ở bãi tro
+            text: "Đêm ấy có thêm mấy linh hồn mới tới, mặt mũi còn lấm đầy bụi đường. Họ nhìn ngọn đèn của bạn rồi nhìn nhau, chưa dám bước thêm."
+            choices:
+              - { id: "lead", label: "Dẫn họ từng bước qua bãi tro", text: "Bạn đi trước, nâng ngọn đèn lên cho họ thấy lối. Không ai nói gì, nhưng bước chân họ dần vững hơn.", effects: { grace: 2, spirit: -1 } }
+              - { id: "wait", label: "Đứng đợi để họ tự bước tới", text: "Bạn giữ ngọn đèn đứng yên trong gió. Từng người một đi tới, như tìm thấy chỗ mình vẫn chờ.", effects: { grace: 1, spirit: 1 } }
     crossings:
       - id: all_souls_mass
         status: reviewed
@@ -553,3 +769,51 @@ roles:
         choices:
           - { id: "witness", label: "Đứng nhìn người ấy đi xa", text: "Bạn thấy bóng người ấy nhỏ dần cuối ngõ, cùng ơn nghĩa chưa kịp đáp. Lòng bạn nhẹ hẳn.", effects: { sin: -2, grace: 2 } }
           - { id: "pass_on", label: "Gửi lại một chút bình an cho cụ ăn xin", text: "Cụ ngẩng đầu nhìn quanh, rồi cười nhẹ như đã bắt gặp điều gì đó. Bạn rời đi nhẹ bước.", effects: { grace: 1, spirit: 1 } }
+      - id: purgatory_penance_wronged_visit
+        status: draft
+        sensitive: true
+        scene: [day, fog]
+        title: Người bị làm tổn thương, nay đã già
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Một cụ già ngồi lặng bên cửa sổ, nhìn ra con ngõ cũ, trong ánh mắt vẫn còn một chuyện chưa nguôi."
+        figure_roles: [enemy, ex, friend]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, ngồi lặng bên cửa sổ, nhìn ra con ngõ cũ, trong ánh mắt vẫn còn một chuyện về bạn chưa nguôi."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "apologize", label: "Thì thầm xin lỗi", text: "Người ấy không nghe thấy, nhưng bàn tay đặt trên bậu cửa chợt buông lỏng như vừa bớt một gánh.", effects: { sin: -3, grace: 1 } }
+          - { id: "help_small", label: "Giúp một việc nhỏ mà họ không hay biết", text: "Cánh cửa sổ kẹt bấy lâu bỗng trượt êm. Người ấy ngẩn ra rồi mỉm cười, ngỡ gió giúp.", effects: { grace: 2, spirit: -1 } }
+      - id: purgatory_penance_restitution
+        status: draft
+        sensitive: true
+        scene: [day, hearth]
+        title: Món đồ được mang trả
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trước cửa một gia đình, một người trao lại món đồ cũ gói trong khăn, cúi đầu nói rằng nó vốn không thuộc về mình."
+        figure_roles: [child, sibling, friend]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trước cửa một gia đình, {name}, {age} tuổi, trao lại món đồ cũ gói trong khăn, cúi đầu xin lỗi thay cho điều bạn đã làm."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "witness", label: "Đứng nhìn cho tới khi món đồ về đúng chỗ", text: "Chủ nhà mở khăn ra, lặng đi giây lát rồi gật đầu. Bạn thấy một mối buộc cũ lỏng dần.", effects: { sin: -3, grace: 1 } }
+          - { id: "soften", label: "Gửi một chút dịu êm vào lòng người nhận", text: "Chủ nhà đặt món đồ lên bàn, thở ra một hơi dài. Cả hai bên đều nhẹ nhõm hơn lúc đầu.", effects: { grace: 2 } }
+      - id: purgatory_penance_children_prayer
+        status: draft
+        sensitive: true
+        scene: [night, hearth]
+        title: Lời nguyện đầu tiên của đứa trẻ
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Bên giường, một đứa trẻ chắp tay học đọc lời nguyện cho người đã khuất, vấp từng chữ mà vẫn cố đọc cho tới cùng."
+        figure_roles: [child, sibling]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Bên giường, {name}, {age} tuổi, ngồi cạnh một đứa trẻ chắp tay, dạy nó đọc từng chữ lời nguyện cho bạn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "listen", label: "Đứng nghe tới chữ cuối cùng", text: "Đứa trẻ đọc xong, ngáp một cái rồi bò vào chăn. Bạn thấy mình nhẹ đi như vừa buông được một chiếc túi.", effects: { sin: -3, grace: 1 } }
+          - { id: "tuck", label: "Kéo chăn đắp lại cho đứa trẻ", text: "Tấm chăn nhích lên tận cằm, đứa trẻ cựa mình rồi ngủ say, mặt phẳng lặng.", effects: { grace: 2 } }
+      - id: purgatory_penance_pilgrim_path
+        status: draft
+        sensitive: true
+        scene: [day, rain]
+        title: Hòn đá trên đường hành hương
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Một đoàn người đi bộ dưới mưa trên con đường dài, ai cũng mang một hòn đá nhỏ, mỗi hòn khắc tên một người đã khuất."
+        figure_roles: [child, spouse, sibling, friend]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đi trong đoàn người dưới mưa, mang một hòn đá nhỏ có khắc tên bạn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "walk_with", label: "Đi cùng họ một đoạn đường", text: "Bạn bước song song bên người ấy, mưa không ướt vai bạn mà vai họ vẫn thôi run.", effects: { grace: 2, spirit: -1 } }
+          - { id: "light_way", label: "Rọi ánh đèn xuống lối trơn", text: "Bậc đá trơn bỗng sáng lên. Người đi đầu dừng lại một nhịp rồi dẫn cả đoàn qua.", effects: { grace: 1, spirit: 1 } }

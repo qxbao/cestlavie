@@ -271,6 +271,90 @@ roles:
             title: Ánh nến của nhà nguyện
             text: Trong một cuộc đi đêm, bạn thấy ngọn nến nhỏ thắp trong nhà nguyện bỏ hoang ở dương gian. Ánh sáng ấy kéo bạn lại gần dù bạn chẳng muốn thừa nhận.
             crossing: last_chapel
+      - id: hell_hierarchy_gaming_night
+        name: Canh bạc thâu đêm
+        ranks: [demon]
+        steps:
+          - id: hell_hierarchy_gaming_errand
+            status: draft
+            sensitive: true
+            scene: [night, gambling_table]
+            title: Lệnh đi dò sổ cám dỗ
+            text: "Trưởng quan giao bạn đi dò một cái tên trong sổ cám dỗ. Chỗ ở của người ấy là một căn phòng đèn vàng, nơi tiếng xúc xắc vang đến sáng."
+            crossing: hell_hierarchy_gambler_table
+            next: hell_hierarchy_gaming_report
+          - id: hell_hierarchy_gaming_report
+            status: draft
+            sensitive: true
+            scene: [day, desk]
+            title: Bản trình của đêm ấy
+            text: "Về tới vực sâu, bạn phải trình lại những gì thấy. Viên thư lại ghi chép nhanh, chờ nghe bạn kể công hay kể tội."
+            choices:
+              - { id: "boast", label: "Kể rằng chính tay bạn đã đẩy người ấy đi xa", text: "Viên thư lại gật gù ghi thêm một dòng công. Bạn thấy trong người có gì vừa hả vừa lạnh.", effects: { power: 2, sin: 1 } }
+              - { id: "plain", label: "Chỉ kể đúng những gì đã xảy ra", text: "Viên thư lại nhướng mày, chép lại không thêm bớt. Bạn thấy mình nhẹ người, dẫu chẳng ai khen.", effects: { spirit: 1 } }
+      - id: hell_hierarchy_pulpit_pride
+        name: Bục giảng của kẻ kiêu hãnh
+        ranks: [duke]
+        steps:
+          - id: hell_hierarchy_pulpit_summons
+            status: draft
+            sensitive: true
+            scene: [day, altar]
+            title: Lệnh của công tước
+            text: "Công tước của bạn nghe tin một người nổi danh trên dương gian đang ngày càng ngạo mạn, và muốn bạn xem người ấy có đáng để bỏ công không."
+            crossing: hell_hierarchy_pulpit
+            next: hell_hierarchy_pulpit_verdict
+          - id: hell_hierarchy_pulpit_verdict
+            status: draft
+            sensitive: true
+            scene: [night, throne]
+            title: Lời tâu lên công tước
+            text: "Bạn quay về lâu đài đá đen, tâu lại điều đã thấy. Công tước nghiêng người, chờ xem bạn nghĩ gì về kẻ kiêu hãnh ấy."
+            choices:
+              - { id: "feed", label: "Khuyên cứ nuôi lòng tự cao của người ấy", text: "Công tước nhếch mép gật đầu. Bạn vừa mở ra một tai họa chậm rãi, mà chẳng ai chạm tay vào.", effects: { power: 2, sin: 1 } }
+              - { id: "spare", label: "Nói rằng người ấy chưa đáng để bỏ công", text: "Công tước im lặng một lúc, rồi phẩy tay cho qua. Bạn bước ra, lòng chẳng hiểu sao nhẹ hẳn.", effects: { spirit: 1, grace: 1 } }
+      - id: hell_hierarchy_partner_in_crime
+        name: Lời xưng tội của kẻ đồng phạm
+        ranks: [duke, prince]
+        steps:
+          - id: hell_hierarchy_accomplice_call
+            status: draft
+            sensitive: true
+            scene: [night, altar]
+            title: Cái tên bị réo
+            text: "Từ dương gian vọng lên một cái tên bạn biết rất rõ: người từng cùng bạn làm điều sai trái, nay đang bước vào một căn phòng nhỏ để nói ra tất cả."
+            crossing: hell_hierarchy_accomplice_confession
+            next: hell_hierarchy_accomplice_after
+          - id: hell_hierarchy_accomplice_after
+            status: draft
+            sensitive: true
+            scene: [night, fog]
+            title: Điều còn lại trong bóng tối
+            text: "Bạn quay về dưới vực và nhận ra từng việc xưa kia đều đã được ghi đâu đấy trong sổ. Cánh tay phải của bạn đứng đợi để nghe lệnh."
+            choices:
+              - { id: "bury", label: "Ra lệnh chôn lấp mọi dấu vết còn sót", text: "Cánh tay phải gật đầu, rồi mang đi một xấp giấy. Bạn thấy quyền lực của mình sâu thêm một tầng.", effects: { power: 2, sin: 1 } }
+              - { id: "let_go", label: "Để mặc chuyện xưa tự phơi ra", text: "Cánh tay phải ngạc nhiên nhưng không hỏi. Bạn ngồi nghe tiếng lửa tí tách, thấy lòng nhẹ hơn một chút.", effects: { spirit: 1, grace: 1 } }
+      - id: hell_hierarchy_inheritance_feud
+        name: Gia sản sinh hiềm khích
+        ranks: [prince, lucifer]
+        steps:
+          - id: hell_hierarchy_feud_call
+            status: draft
+            sensitive: true
+            scene: [day, hearth]
+            title: Lời đồn từ bàn họp
+            text: "Một lời đồn tới tận ngai bạn: một gia đình trên dương gian đang cãi nhau vì chuyện chia gia sản, và có kẻ bảo bạn chỉ cần thì thầm một câu là đủ."
+            crossing: hell_hierarchy_estate_quarrel
+            next: hell_hierarchy_feud_after
+          - id: hell_hierarchy_feud_after
+            status: draft
+            sensitive: true
+            scene: [night, throne]
+            title: Sau cuộc cãi vã
+            text: "Quay về ngai, bạn nhận thấy các công tước đang nhìn mình, tò mò xem bạn chọn cách nào để dùng quyền lực của một ngai tối cao."
+            choices:
+              - { id: "claim", label: "Thông báo rằng chuyện ấy do bạn dàn dựng", text: "Triều đình rì rầm, vài kẻ nhìn bạn bằng mắt khác. Bạn thấy quyền uy của mình lớn thêm, đi cùng một nỗi trống rỗng.", effects: { power: 2, sin: 1, spirit: -1 } }
+              - { id: "silent", label: "Im lặng, không nhận cũng không phủ", text: "Các công tước đành tự đoán. Bạn ngồi yên, lòng nhẹ như vừa buông một chiếc gánh.", effects: { spirit: 1 } }
     crossings:
       - id: tempter_street
         status: reviewed
@@ -334,3 +418,53 @@ roles:
           - { id: "kneel", label: "Quỳ xuống phía sau, im lặng", text: "Bạn chẳng đọc nổi một lời, nhưng đầu gối bạn chạm đá lạnh, và ngọn nến chao đi rồi sáng lại.", effects: { grace: 2, sin: -1 } }
           - { id: "snuff", label: "Thổi tắt ngọn nến", text: "Người ấy thở ra rồi thắp lại, tay run. Bạn đứng trong bóng tối nhìn bàn tay ấy, và chẳng hả hê như đã tưởng.", effects: { power: 1, spirit: -1, sin: 1 } }
           - { id: "leave_chapel", label: "Quay đi trước khi nến tàn", text: "Bạn bước ra cửa hông, nhưng tiếng cầu nguyện vẫn bám theo một quãng dài.", effects: { spirit: 1 } }
+      - id: hell_hierarchy_gambler_table
+        status: draft
+        sensitive: true
+        scene: [night, gambling_table]
+        title: Bàn bạc thâu đêm
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong căn phòng đèn vàng, một người ngồi bên bàn bạc, tay run run đặt nốt số tiền còn lại, mắt không rời con xúc xắc."
+        figure_roles: [friend, accomplice, enemy]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong căn phòng đèn vàng, {name}, {age} tuổi, ngồi bên bàn bạc, tay run run đặt nốt số tiền còn lại, mắt không rời con xúc xắc."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "tilt", label: "Thì thầm rằng ván này sẽ gỡ lại được", text: "Người ấy hít một hơi sâu, đẩy hết số tiền ra giữa bàn. Bạn thấy tiếng cười của cả phòng bỗng trở nên xa lạ.", effects: { power: 2, sin: 1 } }
+          - { id: "steady_hand", label: "Làm xúc xắc rơi lệch khỏi bàn", text: "Cả phòng ồ lên, ván bạc bị hủy. Người ấy ngồi thừ ra, rồi bất chợt đứng dậy bỏ về.", effects: { grace: 1, sin: -1 } }
+          - { id: "watch", label: "Đứng im, chỉ nhìn", text: "Người ấy thắng một ván, thua ba ván, rồi ra về lúc trời chưa sáng. Bạn không rõ ai đã thắng ai.", effects: { spirit: 1 } }
+      - id: hell_hierarchy_pulpit
+        status: draft
+        sensitive: true
+        scene: [day, altar]
+        title: Người trên bục cao
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trước đám đông, một người đứng trên bục cao, giọng sang sảng khen mình giữ đạo đức hơn thiên hạ, mắt liếc sang kẻ khác."
+        figure_roles: [friend, patron, enemy]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trước đám đông, {name}, {age} tuổi, đứng trên bục cao, giọng sang sảng khen mình giữ đạo đức hơn thiên hạ, mắt liếc sang kẻ khác."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "flatter", label: "Thì thầm rằng ông là người duy nhất xứng đáng", text: "Người ấy ưỡn ngực lên, giọng càng vang. Đám đông vỗ tay, nhưng vài người cúi mặt đi chỗ khác.", effects: { power: 2, sin: 1 } }
+          - { id: "trip", label: "Làm bậc thang bục cao lung lay một thoáng", text: "Người ấy loạng choạng, bám vào thành bục rồi cười gượng. Giọng nói dịu xuống hẳn.", effects: { grace: 1, spirit: 1 } }
+      - id: hell_hierarchy_accomplice_confession
+        status: draft
+        sensitive: true
+        scene: [night, altar]
+        title: Lời xưng tội trong căn phòng nhỏ
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong căn phòng nhỏ có song cửa gỗ, một người ngồi cúi đầu, chuẩn bị kể ra một chuyện mà đã giấu rất nhiều năm."
+        figure_roles: [accomplice, friend]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong căn phòng nhỏ có song cửa gỗ, {name}, {age} tuổi, ngồi cúi đầu, chuẩn bị kể ra việc hai người đã cùng làm, mà người ấy giấu bấy lâu."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "hush", label: "Thì thầm rằng im lặng vẫn an toàn hơn", text: "Người ấy ngừng lại, bàn tay siết chặt chiếc mũ. Căn phòng im lặng dài hơn mức cần thiết.", effects: { power: 2, sin: 1 } }
+          - { id: "let_speak", label: "Để người ấy nói tới hết", text: "Người ấy nói chậm, đôi khi nghẹn lại, nhưng không dừng. Khi xong, vai họ hạ xuống một nhịp. Bạn đứng nghe tới cuối.", effects: { grace: 1, sin: -1 } }
+          - { id: "leave_room", label: "Rời đi trước khi nghe hết", text: "Bạn xuyên qua bức tường gỗ ra ngoài trời lạnh. Tiếng người ấy kể vẫn bám theo một quãng dài.", effects: { spirit: 1 } }
+      - id: hell_hierarchy_estate_quarrel
+        status: draft
+        sensitive: true
+        scene: [day, hearth]
+        title: Chia gia sản
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Quanh chiếc bàn lớn, mấy anh chị em ngồi đối diện nhau, tay đặt trên giấy tờ chia gia sản, ai cũng nhìn phần của người khác."
+        figure_roles: [child, sibling]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Quanh chiếc bàn lớn, {name}, {age} tuổi, ngồi đối diện những người còn lại, tay đặt trên giấy tờ chia gia sản, mắt không rời phần của người khác."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "stoke", label: "Thì thầm vào tai từng người rằng họ bị thiệt", text: "Giọng nói nhỏ dần thành tiếng quát, rồi cả bàn đứng dậy. Bạn thấy mình có quyền, và mệt.", effects: { power: 2, sin: 1, spirit: -1 } }
+          - { id: "calm", label: "Làm ngọn đèn trên bàn chập chờn để họ chùng lại", text: "Cả bàn ngừng nói, nhìn ngọn đèn rồi nhìn nhau. Một người khẽ bảo thôi mai bàn tiếp.", effects: { grace: 1, sin: -1 } }

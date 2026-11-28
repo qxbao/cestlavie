@@ -342,6 +342,90 @@ roles:
             choices:
               - { id: "answer", label: "Giữ lấy câu hỏi để suy ngẫm", text: "Bạn chưa đáp vội. Ngài mỉm cười bảo chỉ cần bạn còn tự vấn thế là đủ.", effects: { merit: 3 } }
               - { id: "deflect", label: "Nhắc ngài về luật lệ của điện", text: "Ngài hiền hòa gật đầu, chẳng nói thêm lời nào rồi thong thả sang điện khác.", effects: { essence: 1 } }
+      - id: underworld_service_grave_sweep
+        name: Nấm mồ phủ cỏ
+        ranks: [wandering]
+        steps:
+          - id: underworld_service_grave_walk
+            status: draft
+            sensitive: true
+            scene: [day, rain]
+            title: Lối mòn ra bãi mộ
+            text: "Giữa đám cô hồn lang thang, bạn bỗng nhớ ra nơi thân xác mình được an nghỉ, rồi men theo lối mòn cũ đi ra ngoài bãi."
+            crossing: underworld_service_grave
+            next: underworld_service_grave_after
+          - id: underworld_service_grave_after
+            status: draft
+            sensitive: true
+            scene: [night, altar]
+            title: Khói hương trên mộ
+            text: "Nén hương cắm trên mộ đã cháy gần tới chân. Làn khói quyện quanh người bạn như một sợi chỉ mỏng, kéo về phía dương gian."
+            choices:
+              - { id: "take", label: "Hít làn khói hương", text: "Làn khói thấm vào hồn, ấm như bát canh nóng của một buổi chiều xa.", effects: { essence: 2 } }
+              - { id: "share", label: "Gọi những hồn lạnh đói quanh bãi lại hưởng chung", text: "Mấy cô hồn đứng xa rụt rè bước lại, hít lấy chút ấm hiếm hoi. Bạn thấy mình nhẹ đi đôi chút.", effects: { merit: 2, essence: -1 } }
+      - id: underworld_service_debt_left
+        name: Món nợ để lại
+        ranks: [collector]
+        steps:
+          - id: underworld_service_debt_errand
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Chuyến đi ngang cổng nhà cũ
+            text: "Trên đường đưa một hồn sang cõi âm, bạn đi ngang một ngôi nhà quen và thấy trước cổng có người đứng đợi, tay cầm một tờ giấy nhàu."
+            crossing: underworld_service_debt
+            next: underworld_service_debt_ledger
+          - id: underworld_service_debt_ledger
+            status: draft
+            sensitive: true
+            scene: [night, desk]
+            title: Dòng nợ chưa gạch
+            text: "Về tới điện, bạn thấy tên mình vẫn còn một dòng nợ lòng chưa gạch. Viên thư lại ngẩng lên hỏi bạn tính sao."
+            choices:
+              - { id: "own", label: "Nhận thêm phần việc khó để gánh bớt", text: "Bạn nhận thêm mấy vụ đưa đón khó nhằn. Viên thư lại gật đầu, gạch bớt một nét mực.", effects: { merit: 2, essence: -1 } }
+              - { id: "wait", label: "Để dòng nợ nguyên đó, chờ người sống lo xong", text: "Bạn kiên nhẫn đợi. Mấy hôm sau, một nét mực được gạch thay bạn, nhẹ như hơi thở.", effects: { essence: 1, karma: -1 } }
+      - id: underworld_service_trade_heir
+        name: Nghề cũ có người nối
+        ranks: [judge]
+        steps:
+          - id: underworld_service_trade_call
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Một buổi nghỉ phiên xử
+            text: "Giữa hai phiên xử, bạn bất chợt nhớ đôi bàn tay mình ngày còn sống, rồi quay về dương gian xem cái nghề cũ giờ ra sao."
+            crossing: underworld_service_trade
+            next: underworld_service_trade_case
+          - id: underworld_service_trade_case
+            status: draft
+            sensitive: true
+            scene: [day, desk]
+            title: Vụ án người thợ
+            text: "Hôm sau, một vụ án nhỏ đưa lên điện: một người thợ bị tố làm dối. Bạn thấy mình đọc từng lời khai bằng con mắt khác trước."
+            choices:
+              - { id: "lenient", label: "Xét kỹ hoàn cảnh rồi phán nhẹ tay", text: "Bạn nhận ra người thợ chỉ lỡ tay vì túng thiếu, nên phán nhẹ. Người ấy cúi đầu tạ ơn, mắt đỏ hoe.", effects: { merit: 2 } }
+              - { id: "strict", label: "Giữ đúng phép tắc, không thêm không bớt", text: "Bạn phán đúng lệ. Ai cũng phục, dẫu chẳng ai vui.", effects: { essence: 1, karma: -1 } }
+      - id: underworld_service_wedding_ancestors
+        name: Lễ gia tiên ngày cưới
+        ranks: [court_king, tenth_king]
+        steps:
+          - id: underworld_service_wedding_invite
+            status: draft
+            sensitive: true
+            scene: [day, altar]
+            title: Lời mời trong làn hương
+            text: "Giữa lúc xét án, một sợi khói hương lạ lượn qua điện, mang theo tiếng người sống khẽ mời về dự một ngày vui."
+            crossing: underworld_service_wedding
+            next: underworld_service_wedding_tell
+          - id: underworld_service_wedding_tell
+            status: draft
+            sensitive: true
+            scene: [night, throne]
+            title: Chuyện kể lại nơi điện vắng
+            text: "Bạn trở lại ngai, vẫn còn nghe văng vẳng tiếng pháo và mùi hương trong ngôi nhà ấy. Các quan hầu đứng chờ, tò mò chuyện bạn vừa đi đâu."
+            choices:
+              - { id: "tell", label: "Kể lại chuyện đám cưới cho quan hầu nghe", text: "Điện đường vốn lạnh lẽo bỗng rộn tiếng cười. Một vị quan già lau mắt, bảo đã lâu lắm mới nghe chuyện vui.", effects: { merit: 1, essence: 2 } }
+              - { id: "keep", label: "Giữ niềm ấm ấy trong lòng, lặng lẽ làm việc", text: "Bạn mang hơi ấm ấy đi suốt buổi xét án, và từng bản án ra tay đều nhân hậu hơn một chút.", effects: { merit: 2 } }
     crossings:
       - id: festival_table
         status: reviewed
@@ -399,6 +483,54 @@ roles:
         choices:
           - { id: "forgive", label: "Lặng lẽ tha thứ", text: "Bạn dõi theo cho tới khi bóng người ấy khuất hẳn sau góc phố, lòng chợt nhẹ tênh.", effects: { karma: -2, merit: 1 } }
           - { id: "scare", label: "Thổi luồng gió lạnh dọa một phen", text: "Bạn thổi khẽ một luồng hơi lạnh. Người ấy rùng mình ớn gáy, vội ngoái nhìn quanh.", effects: { essence: 1, karma: 1 } }
+      - id: underworld_service_grave
+        status: draft
+        sensitive: true
+        scene: [day, rain]
+        title: Nấm mồ phủ cỏ
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trên bãi đất ngoài xóm, một ngôi mộ cũ cỏ mọc cao quá gối, bát hương nghiêng đổ, lâu lắm chẳng ai ghé thăm."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đứng trước nấm mồ của bạn, cúi xuống nhổ từng bụi cỏ dại, miệng lẩm bẩm xin lỗi vì đến muộn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
+        choices:
+          - { id: "tidy", label: "Thổi gió rạp đám cỏ để người ấy dọn cho nhanh", text: "Bạn chẳng nhặt nổi một ngọn cỏ, nhưng gió thổi rạp đám cỏ về một phía. Người ấy ngẩng lên ngơ ngác rồi làm nhanh hơn.", effects: { merit: 2 } }
+          - { id: "rest", label: "Ngồi xuống bên nấm đất", text: "Bạn ngồi cạnh nấm đất và thấy hơi ấm quen thuộc dưới lòng bàn tay vô hình. Người ấy ngồi cùng bạn tới lúc chiều xuống.", effects: { essence: 2 } }
+      - id: underworld_service_debt
+        status: draft
+        sensitive: true
+        scene: [day]
+        title: Chủ nợ trước cổng
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trước cổng một ngôi nhà, một ông chủ nợ già đứng đợi, tay cầm tờ giấy nhàu ghi con số mà gia chủ có vẻ chẳng bao giờ trả nổi."
+        figure_roles: [child, spouse, sibling, friend]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đứng trước ông chủ nợ già, hai tay run run đếm từng đồng để trả món nợ mà bạn để lại lúc ra đi."
+        refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
+        choices:
+          - { id: "soften", label: "Thổi một cơn gió nhẹ, mong ông chủ nợ động lòng", text: "Ông hạ tờ giấy xuống, thở dài rồi bảo cứ trả dần cũng được.", effects: { merit: 2, karma: -1 } }
+          - { id: "note", label: "Ghi tên ông vào sổ riêng để sau này đền đáp", text: "Bạn nắn nót chép tên ông vào sổ riêng và thầm hứa sẽ có ngày bù lại.", effects: { merit: 1, essence: 1 } }
+      - id: underworld_service_trade
+        status: draft
+        sensitive: true
+        scene: [day]
+        title: Đôi tay vụng về
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trong một gian nhà nhỏ, một người trẻ cặm cụi tập một nghề thủ công, tay còn vụng, thỉnh thoảng bị đau nhưng không chịu bỏ."
+        figure_roles: [child, sibling]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, cặm cụi học cái nghề bạn từng làm, tay còn vụng nhưng đang lặp lại những động tác bạn từng quen đến mức chẳng cần nghĩ."
+        refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
+        choices:
+          - { id: "guide", label: "Dẫn tay người ấy qua một động tác khó", text: "Tay người ấy bỗng đúng nhịp. Họ ngẩn ra giây lát rồi mỉm cười như vừa nhớ lại một lời chỉ dạy.", effects: { merit: 2 } }
+          - { id: "leave", label: "Đứng nhìn người ấy tự mày mò", text: "Người ấy vấp rồi sửa, rồi lại vấp. Bạn thấy lòng mình vừa xót vừa tự hào.", effects: { essence: 1, merit: 1 } }
+      - id: underworld_service_wedding
+        status: draft
+        sensitive: true
+        scene: [day, altar]
+        title: Lễ gia tiên ngày cưới
+        text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trong gian nhà treo đèn hoa, một đôi trẻ thắp hương trước bàn thờ, mời người đã khuất về chứng giám ngày vui."
+        figure_roles: [child, sibling, friend]
+        figure_text: "Bạn đứng giữa dương gian vào năm {year}, ở {territory}, dưới thời {polity}. Trong gian nhà treo đèn hoa, {name}, {age} tuổi, đứng cạnh đôi trẻ, đặt thêm một chén nước trước ảnh bạn và khẽ mời bạn về dự lễ."
+        refused_text: Dương gian đã khép lại sau lưng bạn, không còn lối nào để trở về.
+        choices:
+          - { id: "witness", label: "Ngồi vào chỗ dành cho gia tiên", text: "Làn hương lượn quanh người bạn như một chiếc khăn ấm. Đôi trẻ lạy xong, ngọn nến cháy đều hẳn lên.", effects: { merit: 2 } }
+          - { id: "gift", label: "Để lại một điềm lành cho đôi trẻ", text: "Đêm ấy cô dâu mơ thấy một bàn tay hiền đặt lên đầu. Sáng ra, cô thấy lòng vững hẳn.", effects: { merit: 3, essence: -1 } }
 
 # The End of the Three Worlds falls on the last year of the timeline (`to` in world/world.yml): a Life alive then, or an
 # Afterlife whose mortal time reaches it, meets the line below and then the scene where the Soul crosses the Kalpa

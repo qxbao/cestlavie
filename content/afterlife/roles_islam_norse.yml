@@ -206,6 +206,69 @@ roles:
             choices:
               - { id: "keep_place", label: "Giữ chỗ ấy và chờ thêm", text: "Bạn ngồi cạnh chiếc ghế trống, chẳng buồn bã. Chờ đợi ở đây không giống chờ đợi nơi dương gian.", effects: { iman: 1, spirit: 1 } }
               - { id: "let_go", label: "Mời một linh hồn mới ngồi vào chỗ ấy", text: "Người mới ngồi xuống, ngạc nhiên vì chiếc ghế vẫn còn ấm. Bạn mỉm cười bước đi.", effects: { iman: 2, spirit: -1 } }
+      - id: jannah_garden_newborn_call
+        name: Em bé vừa chào đời
+        ranks: [host]
+        steps:
+          - id: jannah_garden_newborn_hear
+            status: draft
+            sensitive: true
+            scene: [day, hearth]
+            title: Tiếng cười lẫn tiếng khóc
+            text: "Từ cổng khu vườn, bạn nghe vọng lên một tiếng khóc mới sinh lẫn tiếng cười bật ra vì mừng. Bạn lần theo đó xuống xem."
+            crossing: jannah_garden_newborn_whisper
+            next: jannah_garden_newborn_after
+          - id: jannah_garden_newborn_after
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Chuyện kể bên cổng
+            text: "Trở lại cổng vườn, bạn thấy mấy linh hồn mới đến đang đứng ngóng, chưa biết nên hỏi gì. Bạn kể họ nghe chuyện vừa thấy."
+            choices:
+              - { id: "tell", label: "Kể chi tiết, cho họ nghe cả tiếng cười", text: "Họ nghe, nhiều người bật khóc, nhiều người mỉm cười. Có người bảo họ nhớ nhà.", effects: { iman: 2 } }
+              - { id: "short", label: "Chỉ nói vắn tắt rồi mời họ vào vườn", text: "Họ theo bạn bước qua cổng, dè dặt rồi dần thả lỏng. Chuyện kể lại có thể để lúc khác.", effects: { iman: 1, spirit: 1 } }
+      - id: jannah_garden_pilgrim_return
+        name: Người hành hương trở về
+        ranks: [guide]
+        steps:
+          - id: jannah_garden_pilgrim_wait
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Tin từ chuyến đi xa
+            text: "Một linh hồn trong vườn bảo rằng người thân của bạn vừa trở về sau chuyến hành hương Mecca, mang theo một lời cầu dành cho bạn."
+            crossing: jannah_garden_pilgrim_home
+            next: jannah_garden_pilgrim_after
+          - id: jannah_garden_pilgrim_after
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Đêm yên tĩnh trong vườn
+            text: "Ban đêm, khu vườn tĩnh lặng, chỉ còn tiếng nước chảy. Bạn ngồi cạnh một linh hồn mới đến, người đang hỏi bạn nên làm gì với sự bình yên chưa quen này."
+            choices:
+              - { id: "share", label: "Chia sẻ điều bạn vừa thấy ở dương gian", text: "Người mới lặng nghe, rồi chậm rãi gật đầu. Có vẻ họ đã tìm thấy một điều để bám lấy.", effects: { iman: 2, spirit: -1 } }
+              - { id: "silence", label: "Ngồi im bên cạnh, để họ làm quen với sự tĩnh lặng", text: "Cả hai ngồi yên tới khi đêm sang canh. Không ai nói, mà cả hai đều thấy dễ chịu hơn.", effects: { iman: 1, spirit: 1 } }
+      - id: jannah_garden_iftar_quiet
+        name: Bữa mở chay lúc hoàng hôn
+        ranks: [host, guide]
+        steps:
+          - id: jannah_garden_iftar_call
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Tiếng gọi lúc xế chiều
+            text: "Hoàng hôn xuống nơi khu vườn, và bạn nhớ tới cảm giác đợi tiếng gọi cho bữa mở chay thuở còn sống. Bạn quay xuống dương gian để xem."
+            crossing: jannah_garden_fast_breaking
+            next: jannah_garden_iftar_after
+          - id: jannah_garden_iftar_after
+            status: draft
+            sensitive: true
+            scene: [night, hearth]
+            title: Chỗ ngồi chừa trống
+            text: "Bạn quay về khu vườn, vẫn còn cảm thấy hương thơm của bữa ăn quanh người. Một chỗ bên suối đang chừa trống, chờ ai đó tới."
+            choices:
+              - { id: "invite", label: "Mời một linh hồn mới tới ngồi vào chỗ ấy", text: "Người ấy ngạc nhiên rồi ngồi xuống. Bạn rót cho họ chén nước mát như bạn từng nhận.", effects: { iman: 2 } }
+              - { id: "wait", label: "Ngồi giữ chỗ cho tới khi có người tới", text: "Bạn ngồi cạnh chiếc ghế trống, lòng yên tĩnh. Chờ đợi ở đây không giống chờ đợi nơi dương gian.", effects: { iman: 1, spirit: 1 } }
     crossings:
       - id: reading_at_the_threshold
         status: reviewed
@@ -253,6 +316,42 @@ roles:
         choices:
           - { id: "stand_row", label: "Đứng cuối hàng cùng mọi người", text: "Hàng người im lặng cúi đầu. Bạn đứng cuối hàng, lòng bình yên như mặt nước phẳng lặng.", effects: { iman: 2, spirit: -1 } }
           - { id: "welcome_soul", label: "Quay về cổng đón người vừa tới", text: "Bạn rời đám đông trước khi lời nguyện kết thúc, kịp ra cổng đón người mới. Họ đang ngoái nhìn lại phía sau.", effects: { iman: 1, spirit: 1 } }
+      - id: jannah_garden_newborn_whisper
+        status: draft
+        sensitive: true
+        scene: [day, hearth]
+        title: Lời thì thầm bên tai em bé
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong căn phòng nhỏ, một người bế em bé mới sinh, cúi xuống thì thầm lời đầu tiên vào tai con, xung quanh ai cũng im lặng."
+        figure_roles: [child, sibling]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong căn phòng nhỏ, {name}, {age} tuổi, bế em bé mới sinh, cúi xuống thì thầm lời đầu tiên vào tai con và nhắc tới tên bạn như một lời nhớ."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "stand_near", label: "Đứng cạnh giường cho tới hết lời", text: "Em bé ngủ yên trong vòng tay người mẹ, còn bạn thấy lòng nhẹ nhõm như vừa nghe lại điều đã thuộc từ lâu.", effects: { iman: 2 } }
+          - { id: "blessing", label: "Gửi lời cầu bình an cho em bé", text: "Em bé hé mắt nhìn khoảng không bên cạnh bạn, rồi nhắm lại. Căn phòng như ấm thêm một chút.", effects: { iman: 1, spirit: 1 } }
+      - id: jannah_garden_pilgrim_home
+        status: draft
+        sensitive: true
+        scene: [day]
+        title: Người hành hương trở về
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trước cổng nhà, hàng xóm tụ tập đón một người vừa trở về sau chuyến đi xa, mặt rám nắng, tay xách bình nước nhỏ mang từ nơi thánh."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, vừa trở về sau chuyến hành hương xa, mặt rám nắng, tay xách bình nước nhỏ mang từ nơi thánh, và khẽ nói rằng đã cầu cho bạn ở đó."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "welcome_back", label: "Đứng cùng đám đông đón người ấy", text: "Mọi người ôm lấy người vừa về, ai cũng khóc cười lẫn lộn. Bạn đứng giữa họ, thấy lòng đầy lên.", effects: { iman: 2, spirit: -1 } }
+          - { id: "carry_prayer", label: "Gửi lại một lời cầu cho cả nhà", text: "Người ấy dừng lại ở ngưỡng cửa, hít một hơi dài rồi mỉm cười, như vừa nghe ai đáp lời.", effects: { iman: 1, spirit: 1 } }
+      - id: jannah_garden_fast_breaking
+        status: draft
+        sensitive: true
+        scene: [day, hearth]
+        title: Bữa mở chay lúc hoàng hôn
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Hoàng hôn xuống, cả nhà ngồi quanh mâm cơm giản dị, chờ tiếng gọi để mở chay, bên cạnh có thêm một phần cho người hàng xóm nghèo."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Hoàng hôn xuống, {name}, {age} tuổi, ngồi quanh mâm cơm giản dị cùng cả nhà, chờ tiếng gọi để mở chay, để thêm một phần cho người hàng xóm nghèo nhân danh bạn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "sit_among", label: "Ngồi lặng giữa mọi người cho tới khi dùng bữa xong", text: "Bạn chẳng ăn uống gì, nhưng làn hơi nóng từ bát canh làm lòng bạn ấm hẳn. Cả nhà nói cười như chẳng có gì thiếu.", effects: { iman: 2 } }
+          - { id: "carry_plate", label: "Theo người mang phần cơm sang nhà hàng xóm", text: "Cánh cửa bên kia mở ra, người hàng xóm ngạc nhiên rồi mời cả hai vào. Bạn thấy lòng nhẹ nhõm.", effects: { iman: 1, spirit: 1 } }
   - id: jahannam_cleansing
     cosmology: islam
     name: Hành trình thanh tẩy
@@ -483,6 +582,69 @@ roles:
             choices:
               - { id: "approach", label: "Bước tới và mời họ vào bóng râm", text: "Người ấy rụt rè đi theo. Bạn nhận ra việc dẫn đường đôi khi chỉ là đứng chờ ở chỗ người khác dám tới.", effects: { iman: 2, spirit: -1 } }
               - { id: "wait_edge", label: "Đứng từ xa, để họ biết bạn ở đây", text: "Người ấy nhìn bạn rất lâu rồi nhích dần từng bước. Hết buổi, họ ngồi dưới bóng râm cạnh bạn, vẫn chưa nói gì.", effects: { burden: -1, iman: 1 } }
+      - id: jahannam_cleansing_sleepless_night
+        name: Đêm không ngủ
+        ranks: [penitent]
+        steps:
+          - id: jahannam_cleansing_sleepless_call
+            status: draft
+            sensitive: true
+            scene: [night, fire]
+            title: Đêm dài trên đá nóng
+            text: "Có những đêm hơi nóng không dịu và bạn không sao chợp mắt. Trong khoảng im lặng ấy, bạn nghe vọng lên một giọng nói đều đều từ dương gian."
+            crossing: jahannam_cleansing_last_third_night
+            next: jahannam_cleansing_sleepless_after
+          - id: jahannam_cleansing_sleepless_after
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Lời cầu còn đọng lại
+            text: "Giọng nói ấy lặng rồi, nhưng dư âm còn ở lại trên phiến đá. Người ngồi bên cạnh bạn hỏi, giọng khản đặc, rằng bạn vừa nghe thấy gì."
+            choices:
+              - { id: "share", label: "Kể lại cho người ấy nghe giọng cầu nguyện", text: "Người ấy ngồi thẳng người, lắng nghe từng chữ như người sắp chết khát nghe tiếng nước.", effects: { burden: -2, iman: 1 } }
+              - { id: "keep", label: "Giữ lời cầu ấy riêng cho mình", text: "Bạn nhắm mắt, để lời cầu ấy chảy qua mình thêm một lần nữa, rồi thiếp đi trong hơi nóng.", effects: { iman: 1, spirit: 1 } }
+      - id: jahannam_cleansing_young_reciter
+        name: Đứa trẻ học thuộc lời kinh
+        ranks: [penitent]
+        steps:
+          - id: jahannam_cleansing_recite_call
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Giọng đọc ngập ngừng
+            text: "Bạn nghe một giọng trẻ con lặp lại một đoạn kinh ngắn, vấp ở cùng một chữ, rồi đọc lại từ đầu. Chẳng hiểu sao bạn thấy mắt cay."
+            crossing: jahannam_cleansing_child_recites
+            next: jahannam_cleansing_recite_after
+          - id: jahannam_cleansing_recite_after
+            status: draft
+            sensitive: true
+            scene: [day, fire]
+            title: Câu kinh bạn từng thuộc
+            text: "Sau khi trở về, bạn thử đọc lại đoạn kinh mình từng thuộc lòng. Có chữ nhớ, có chữ quên, nhưng giọng bạn đã đỡ run hơn trước."
+            choices:
+              - { id: "continue", label: "Đọc tiếp tới khi hơi nóng dịu bớt", text: "Từng câu được nhắc lại, đều và chậm. Hơi nóng không đổi, nhưng bạn thấy mình vững hơn khi đứng giữa nó.", effects: { burden: -2, iman: 1 } }
+              - { id: "teach", label: "Dạy đoạn kinh ấy cho một người cùng chịu phạt", text: "Người ấy lẩm nhẩm theo, vấp rồi đọc lại. Hai giọng đều đặn hòa vào nhau giữa bãi đá.", effects: { iman: 2, spirit: -1 } }
+      - id: jahannam_cleansing_sick_visit
+        name: Thăm người ốm
+        ranks: [pathfinder]
+        steps:
+          - id: jahannam_cleansing_sick_call
+            status: draft
+            sensitive: true
+            scene: [day, hearth]
+            title: Tin về một người ốm
+            text: "Một linh hồn mới đến bảo rằng hàng xóm cũ của bạn đang ốm nặng. Bạn nhớ những lần họ ghé thăm khi bạn còn sống, rồi xin phép xuống xem."
+            crossing: jahannam_cleansing_sick_neighbor
+            next: jahannam_cleansing_sick_after
+          - id: jahannam_cleansing_sick_after
+            status: draft
+            sensitive: true
+            scene: [night, fire]
+            title: Lời nhắc trên đường về
+            text: "Trên đường về, bạn nghĩ mãi tới người ốm kia. Những linh hồn cùng đi hỏi liệu có chuyện gì xảy ra không."
+            choices:
+              - { id: "comfort", label: "Kể rằng người ấy vẫn có người chăm sóc", text: "Họ thở phào, rồi ai cũng yên lặng nghĩ tới người thân của mình ở dương gian.", effects: { iman: 2, spirit: -1 } }
+              - { id: "lesson", label: "Nhắc họ rằng thăm người ốm là một việc đáng làm", text: "Họ lặng lẽ gật đầu. Có người ghi nhớ rồi nhắc lại cho kẻ đến sau.", effects: { iman: 1, spirit: 1 } }
     crossings:
       - id: family_recitation
         status: reviewed
@@ -544,6 +706,42 @@ roles:
         choices:
           - { id: "watch_water", label: "Đứng nhìn mạch nước đầu tiên trào lên", text: "Nước trong chảy ra, mọi người reo lên. Bạn thấy trong ngực như có một dòng nhỏ chạy qua.", effects: { burden: -3, iman: 1 } }
           - { id: "bless_work", label: "Thì thầm cầu cho họ mạnh khỏe", text: "Không ai nghe, nhưng người cầm xẻng ngừng tay rồi mỉm cười, như vừa được an ủi bởi điều chẳng nhìn thấy.", effects: { iman: 2 } }
+      - id: jahannam_cleansing_last_third_night
+        status: draft
+        sensitive: true
+        scene: [night, hearth]
+        title: Lời cầu lúc đêm khuya
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Giữa đêm khuya, một người dậy một mình, rửa mặt rồi trải thảm trong căn phòng tối, cầu nguyện thật khẽ để không đánh thức ai."
+        figure_roles: [mother, father, spouse, sibling, child]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Giữa đêm khuya, {name}, {age} tuổi, dậy một mình, trải thảm trong căn phòng tối và cầu nguyện thật khẽ, nhắc tên bạn giữa những lời cầu."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "stand_behind", label: "Đứng phía sau cho tới khi người ấy xong", text: "Lời cầu dịu và chậm. Mỗi câu rơi xuống, gánh trên vai bạn nhẹ đi một chút.", effects: { burden: -3, iman: 1 } }
+          - { id: "send_peace", label: "Gửi lại một lời bình an", text: "Người ấy dừng lại một nhịp rồi mỉm cười, ngỡ vừa nghe ai đáp lời.", effects: { iman: 2 } }
+      - id: jahannam_cleansing_child_recites
+        status: draft
+        sensitive: true
+        scene: [day]
+        title: Đứa trẻ đọc thuộc lòng
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong lớp học nhỏ, một đứa trẻ đứng trước thầy, đọc một đoạn kinh ngắn mà đã thuộc, giọng run nhưng không nhầm chữ nào."
+        figure_roles: [child, sibling]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong lớp học nhỏ, {name}, {age} tuổi, đứng cạnh một đứa trẻ vừa đọc xong đoạn kinh đã thuộc, rồi cười hãnh diện vì đứa nhỏ không nhầm chữ nào."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "listen_all", label: "Đứng nghe tới hết đoạn kinh", text: "Câu cuối vang lên, cả lớp lặng đi một nhịp. Bạn thấy gánh trên vai nhẹ bớt như vừa được ai nhấc bổng.", effects: { burden: -3, iman: 1 } }
+          - { id: "steady", label: "Giúp đứa trẻ đứng vững khi giọng run", text: "Đứa trẻ hít một hơi sâu rồi đọc chậm hơn, rõ hơn. Thầy giáo gật đầu hài lòng.", effects: { iman: 2, spirit: -1 } }
+      - id: jahannam_cleansing_sick_neighbor
+        status: draft
+        sensitive: true
+        scene: [day, hearth]
+        title: Bát cháo cho người ốm
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Một người gõ cửa nhà hàng xóm ốm nặng, tay bưng bát cháo còn nóng, nhẹ nhàng đỡ người bệnh ngồi dậy."
+        figure_roles: [friend, sibling, child]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, gõ cửa nhà hàng xóm ốm nặng, tay bưng bát cháo còn nóng, nhẹ nhàng đỡ người bệnh ngồi dậy, rồi nhắc rằng bạn từng làm điều tương tự."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "steam", label: "Đứng cạnh giường cho tới khi bát cháo cạn", text: "Người bệnh ăn hết bát cháo, ngả đầu thở đều. Bạn thấy món nợ cũ trên vai mình vơi đi một chút.", effects: { burden: -3, iman: 1 } }
+          - { id: "ease_pain", label: "Làm dịu cơn đau trong lồng ngực người bệnh", text: "Người bệnh thở ra một hơi dài, nét mặt giãn ra. Bạn lùi lại, đôi tay chẳng còn run.", effects: { iman: 2, spirit: -1 } }
   - id: valkyrie_path
     cosmology: norse
     name: Con đường Valkyrie
@@ -763,6 +961,69 @@ roles:
             title: Dựng bia bên đường
             text: Người ta kéo tấm bia dựng lên bên đường, hô nhau cùng dồn sức. Ai cũng biết bia ấy dựng để nhớ một người đã ngã xuống ở xa.
             crossing: runestone_raising
+      - id: valkyrie_path_naming_feast
+        name: Lễ đặt tên theo người đã khuất
+        ranks: [valkyrie]
+        steps:
+          - id: valkyrie_path_naming_call
+            status: draft
+            sensitive: true
+            scene: [day, hearth]
+            title: Tiếng gọi của một cái tên
+            text: "Trên đường cưỡi ngựa trở về, bạn nghe có người gọi một cái tên rất quen. Bạn kéo cương, nghiêng đầu nghe, rồi xuống xem."
+            crossing: valkyrie_path_naming_child
+            next: valkyrie_path_naming_after
+          - id: valkyrie_path_naming_after
+            status: draft
+            sensitive: true
+            scene: [night, hearth]
+            title: Chiếc sừng đêm ấy
+            text: "Về tới đại sảnh, bạn đưa chiếc sừng đầy mật ong lên môi. Mấy Einherjar quen mặt hỏi bạn có chuyện gì vui mà mặt sáng đến vậy."
+            choices:
+              - { id: "tell", label: "Kể lại chuyện đặt tên cho họ nghe", text: "Cả bàn lặng đi một lúc rồi bật cười, nâng sừng chúc cho đứa trẻ. Tiếng chúc vang dài khắp đại sảnh.", effects: { glory: 1, spirit: 1 } }
+              - { id: "keep", label: "Chỉ mỉm cười rồi uống cạn", text: "Họ đoán chắc có chuyện, nhưng không ai hỏi thêm. Bạn uống cạn chiếc sừng, lòng ấm.", effects: { spirit: 1, glory: 1 } }
+      - id: valkyrie_path_sea_storm
+        name: Bão trên mặt biển
+        ranks: [valkyrie]
+        steps:
+          - id: valkyrie_path_sea_call
+            status: draft
+            sensitive: true
+            scene: [night, rain]
+            title: Tiếng sóng gọi tên
+            text: "Giữa cơn mưa, bạn nghe thấy tiếng gió rít qua cánh buồm và tiếng người hô nhau chèo, từ xa dưới trần gian vọng lên."
+            crossing: valkyrie_path_storm_longship
+            next: valkyrie_path_sea_after
+          - id: valkyrie_path_sea_after
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Bình minh sau bão
+            text: "Bình minh lên, ngựa của bạn hí khẽ và rũ nước biển khỏi bờm. Có tiếng thì thầm trong đầu: liệu bạn nên can thiệp, hay chỉ nên nhìn."
+            choices:
+              - { id: "accept", label: "Chấp nhận rằng số mệnh đã được các Norn dệt sẵn", text: "Bạn thúc ngựa quay về, thấy mình lặng hơn mọi ngày. Việc của bạn là chọn, không phải can thiệp vào chỉ của các Norn.", effects: { spirit: 1, glory: 1 } }
+              - { id: "remember", label: "Ghi nhớ gương mặt những người chèo thuyền", text: "Bạn nhớ từng khuôn mặt rám nắng. Nếu một ngày họ ngã xuống, bạn sẽ nhận ra họ ngay.", effects: { glory: 2, spirit: -1 } }
+      - id: valkyrie_path_heir_ale
+        name: Chén rượu tiễn người đã khuất
+        ranks: [valkyrie]
+        steps:
+          - id: valkyrie_path_heir_call
+            status: draft
+            sensitive: true
+            scene: [night, fire]
+            title: Mùi mật ong trong gió
+            text: "Gió mang mùi mật ong lên từ phía nam, kèm tiếng người hát chậm. Một chiếc sảnh lớn đang sáng đèn vì một cái tang."
+            crossing: valkyrie_path_funeral_ale
+            next: valkyrie_path_heir_after
+          - id: valkyrie_path_heir_after
+            status: draft
+            sensitive: true
+            scene: [day]
+            title: Lời của người thừa kế
+            text: "Bạn quay về trong ánh sáng sớm. Trong trí nhớ còn vang lời thề của người thừa kế, nói chậm mà rõ, trước toàn thể họ hàng."
+            choices:
+              - { id: "bless", label: "Ban cho người thừa kế một điềm may khi đi xa", text: "Người ấy ra khơi mùa sau, gặp gió thuận suốt chặng đường. Bạn nhìn theo mà không nói gì.", effects: { glory: 2, spirit: -1 } }
+              - { id: "wait", label: "Chờ xem người ấy giữ lời thề tới đâu", text: "Bạn để người ấy tự đi, không thêm điều gì. Có những lời thề chỉ có thời gian mới thử được.", effects: { spirit: 1, glory: 1 } }
     crossings:
       - id: choosing_field
         status: reviewed
@@ -823,6 +1084,42 @@ roles:
         choices:
           - { id: "read_name", label: "Đứng lặng đọc tên mình trên đá", text: "Chữ rune khắc sâu và đều. Bạn đặt tay lên bia mà chẳng chạm được gì, chỉ thấy lòng ấm lên.", effects: { glory: 2, spirit: 1 } }
           - { id: "help_lift", label: "Tiếp thêm sức để họ dựng bia cho thẳng", text: "Tấm bia nhích lên khớp với chỗ đã đào. Người cầm đầu dây ngơ ngác rồi bật cười vì điều không giải thích được.", effects: { spirit: 1, glory: 1 } }
+      - id: valkyrie_path_naming_child
+        status: draft
+        sensitive: true
+        scene: [day, hearth]
+        title: Đứa trẻ mang tên người đã khuất
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Quanh bếp lửa, người trong họ vây quanh đứa bé mới sinh, rảy nước lên trán và đặt cho nó tên của một người đã ngã xuống từ lâu."
+        figure_roles: [child, sibling, spouse]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Quanh bếp lửa, {name}, {age} tuổi, bế đứa bé mới sinh trong tay, rảy nước lên trán nó và đặt cho nó cái tên của bạn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "hear_name", label: "Đứng nghe tên mình được gọi lên", text: "Cái tên vang lên giữa bếp lửa, rõ và trầm. Đứa bé khóc, mọi người cười. Bạn thấy lòng ấm lên.", effects: { glory: 2, spirit: 1 } }
+          - { id: "gift_luck", label: "Để lại một điềm may cho đứa bé", text: "Ngọn lửa bếp cháy vọt lên một nhịp rồi dịu lại. Người già bảo đó là điềm tốt.", effects: { glory: 1, spirit: 1 } }
+      - id: valkyrie_path_storm_longship
+        status: draft
+        sensitive: true
+        scene: [night, rain]
+        title: Thuyền dài giữa bão
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Sóng đập vào mạn thuyền dài, thủy thủ đoàn chèo trong ánh chớp, người này gọi người kia giữ nhịp, buồm trắng căng như sắp xé."
+        figure_roles: [friend, sibling, child, accomplice]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Sóng đập vào mạn thuyền dài; {name}, {age} tuổi, chèo trong ánh chớp, hô nhịp cho đồng đội, buồm trắng căng như sắp xé."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "steer", label: "Đặt tay lên chiếc lái để thuyền giữ hướng", text: "Mũi thuyền chúc xuống rồi ngóc lên. Người cầm lái ngẩng nhìn trời, bật cười không hiểu vì sao.", effects: { glory: 2, spirit: -1 } }
+          - { id: "watch_brave", label: "Đứng trên đầu thuyền, ghi nhớ từng gương mặt", text: "Có người run, có người thét, có người cười. Bạn nhớ hết, và biết mình sẽ gặp lại vài người trong số họ.", effects: { glory: 1, spirit: 1 } }
+      - id: valkyrie_path_funeral_ale
+        status: draft
+        sensitive: true
+        scene: [night, fire]
+        title: Chén rượu tiễn người đã khuất
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong sảnh đường lớn, họ hàng ngồi hai bên bàn dài, nâng chiếc sừng đầy mật ong cho người vừa nằm xuống, rồi người thừa kế bước lên ghế chủ."
+        figure_roles: [child, sibling, spouse, friend]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Trong sảnh đường lớn, {name}, {age} tuổi, nâng chiếc sừng đầy mật ong tưởng nhớ bạn, rồi đọc lời thề giữ gìn gia sản trước toàn thể họ hàng."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "drink_with", label: "Nâng sừng cùng họ, dù chẳng ai thấy", text: "Mật ong sóng sánh trong sừng bạn dù chẳng ai rót. Người thừa kế ngẩng lên đúng lúc bạn uống cạn.", effects: { glory: 2, spirit: -1 } }
+          - { id: "witness_oath", label: "Đứng sau ghế chủ, làm chứng cho lời thề", text: "Khi lời thề dứt, ngọn đèn trên bàn cháy thẳng và sáng. Họ hàng thở ra, tin rằng điều ấy chẳng phải ngẫu nhiên.", effects: { spirit: 2 } }
   - id: draugr_barrow
     cosmology: norse
     name: Bóng ở gò mộ
@@ -1034,6 +1331,69 @@ roles:
             choices:
               - { id: "let_sing", label: "Cho thi sĩ ở lại, nghe ông hát", text: "Bài hát vang lên trong sương, kể về những người đã mất. Một vài draugr khóc không thành tiếng, chẳng ai nhắc tới.", effects: { spirit: 2, rancor: -1 } }
               - { id: "send_away", label: "Đuổi thi sĩ đi trước khi trời tối", text: "Ông cúi chào rồi đi, không oán trách. Gò của bạn từ đó mang tiếng khó gần.", effects: { rancor: 1, glory: 1 } }
+      - id: draugr_barrow_shepherd_dare
+        name: Đứa chăn cừu bên gò
+        ranks: [draugr]
+        steps:
+          - id: draugr_barrow_shepherd_call
+            status: draft
+            sensitive: true
+            scene: [day, fog]
+            title: Tiếng chuông cừu trong sương
+            text: "Chiều xuống, bạn nghe tiếng chuông cừu lẫn tiếng chân nhỏ lội qua cỏ ướt tới gần gò mộ, kẻ chăn cừu chẳng ngờ mình đang đi vào đâu."
+            crossing: draugr_barrow_shepherd_child
+            next: draugr_barrow_shepherd_after
+          - id: draugr_barrow_shepherd_after
+            status: draft
+            sensitive: true
+            scene: [night, fog]
+            title: Bếp lửa nguội đêm ấy
+            text: "Đêm ấy bạn ngồi bên bếp lửa lạnh, nghĩ về tiếng cười của đứa trẻ. Những draugr khác xì xào hỏi bạn tính làm gì khi người sống tới gần."
+            choices:
+              - { id: "scare", label: "Nói rằng ai tới gần gò đều phải sợ", text: "Họ gật đầu, nhưng bạn nghe thấy trong giọng mình một nỗi bất an lạ lùng.", effects: { rancor: 1, glory: 1 } }
+              - { id: "spare", label: "Nói rằng trẻ con thì nên để yên", text: "Có người nhăn mặt, có người im lặng đồng tình. Bạn thấy lòng nhẹ đi, dù vẫn chưa nói hết điều muốn nói.", effects: { rancor: -1, spirit: 1 } }
+      - id: draugr_barrow_midwinter_gift
+        name: Lễ giữa mùa đông
+        ranks: [draugr, barrow_lord]
+        steps:
+          - id: draugr_barrow_midwinter_call
+            status: draft
+            sensitive: true
+            scene: [night, snow]
+            title: Đêm dài nhất trong năm
+            text: "Đêm dài nhất trong năm, sương Hel đóng thành băng. Dương gian hiện lên qua khe nứt, và ở đó có ánh lửa nhỏ đang đi về phía gò mộ."
+            crossing: draugr_barrow_midwinter_offering
+            next: draugr_barrow_midwinter_after
+          - id: draugr_barrow_midwinter_after
+            status: draft
+            sensitive: true
+            scene: [night, fog]
+            title: Phần của kẻ đã khuất
+            text: "Khi người sống đã đi xa, bạn ngồi lại bên gò. Những draugr trẻ hơn rụt rè tiến lại, nhìn chiếc sừng đặt trên đá, chờ bạn quyết định chia thế nào."
+            choices:
+              - { id: "share", label: "Chia phần cho cả những kẻ chưa có ai nhớ", text: "Họ nhận từng chút một, lặng lẽ. Tới lúc chiếc sừng cạn, ai cũng thấy ấm hơn một chút.", effects: { rancor: -2, spirit: 1 } }
+              - { id: "own", label: "Giữ phần ấy cho riêng mình", text: "Bạn uống cạn trong yên lặng, mặc cho những ánh mắt nhìn. Một số quay đi, một số ghi nhớ.", effects: { rancor: 1, glory: 1 } }
+      - id: draugr_barrow_boundary_dispute
+        name: Cái cày vượt ranh giới
+        ranks: [draugr, barrow_lord]
+        steps:
+          - id: draugr_barrow_boundary_call
+            status: draft
+            sensitive: true
+            scene: [day, fog]
+            title: Tiếng lưỡi cày gần gò
+            text: "Một buổi sáng sương mỏng, bạn nghe tiếng lưỡi cày rít trên đất ngay bên mép gò, rồi nhận ra giọng một người mà bạn rất quen."
+            crossing: draugr_barrow_neighbor_plow
+            next: draugr_barrow_boundary_after
+          - id: draugr_barrow_boundary_after
+            status: draft
+            sensitive: true
+            scene: [night]
+            title: Lời kể bên gò
+            text: "Đêm đó, một draugr láng giềng đến hỏi chuyện. Hắn nghe tin có người đã cày sát gò, và muốn biết bạn có cho phép chuyện ấy không."
+            choices:
+              - { id: "claim", label: "Nói rằng mảnh đất ấy thuộc về bạn từ xưa", text: "Hắn gật gù nhưng ánh mắt thoáng nghi. Từ hôm ấy, ranh giới gò mộ được nhắc tới nhiều hơn.", effects: { rancor: 2, glory: 1 } }
+              - { id: "let", label: "Nói rằng đất của người sống thì để họ giữ", text: "Hắn nhìn bạn khá lâu rồi bật cười khô khốc. Chẳng ai ngờ một draugr lại nói thế.", effects: { rancor: -1, spirit: 1 } }
     crossings:
       - id: barrow_night
         status: reviewed
@@ -1086,3 +1446,39 @@ roles:
           - { id: "drink_with", label: "Ngồi xuống cạnh họ, nghe họ nói", text: "Bạn chẳng uống được, nhưng hơi ấm của mùi rượu quen thuộc làm sương bớt lạnh. Người ấy nói tới khi trời hửng sáng.", effects: { rancor: -2, spirit: 1 } }
           - { id: "stir_wind", label: "Làm gió thổi nghiêng ngọn nến bên cạnh", text: "Người ấy giật mình rồi khẽ cười, bảo chắc bạn vẫn còn hay trêu như xưa. Bạn thấy lòng mình dịu đi và chẳng hiểu vì sao.", effects: { spirit: 1, glory: 1 } }
           - { id: "scorn_late", label: "Quay lưng, nói rằng họ đến quá muộn", text: "Người ấy ngồi thêm một lúc rồi đứng dậy, để lại chiếc sừng. Bạn ngồi nhìn nó cả đêm, chẳng đụng tới.", effects: { rancor: 2, glory: 1 } }
+      - id: draugr_barrow_shepherd_child
+        status: draft
+        sensitive: true
+        scene: [day, fog]
+        title: Đứa chăn cừu bên gò
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Một đứa trẻ dắt đàn cừu lên triền cỏ cạnh gò mộ cũ, ném sỏi lên đỉnh rồi chạy lùi, vừa sợ vừa cười."
+        figure_roles: [child, sibling]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, đứng cạnh đàn cừu bên triền cỏ, vừa ngó lên gò mộ cũ vừa dặn đứa nhỏ đừng lại gần chỗ ấy."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "boo", label: "Làm sương cuộn lên che đỉnh gò", text: "Đứa trẻ rú lên, dắt đàn cừu chạy xuống chân dốc. Tiếng cười của nó vọng lại pha lẫn tiếng thét.", effects: { rancor: 1, spirit: -1 } }
+          - { id: "watch_child", label: "Ngồi trên đỉnh gò, nhìn đứa trẻ chơi", text: "Đứa trẻ ném thêm vài viên sỏi, rồi dần quên chuyện sợ. Bạn nhìn nó cho tới khi trời tối.", effects: { rancor: -2, spirit: 1 } }
+      - id: draugr_barrow_midwinter_offering
+        status: draft
+        sensitive: true
+        scene: [night, snow]
+        title: Lễ cúng giữa mùa đông
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Giữa đêm đông, một gia đình lặng lẽ leo lên gò mộ cũ, đặt chiếc sừng mật ong và mẩu bánh lên tảng đá, rồi cúi đầu đứng đó."
+        figure_roles: [child, spouse, sibling, mother, father]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Giữa đêm đông, {name}, {age} tuổi, cùng gia đình leo lên gò mộ, đặt chiếc sừng mật ong và mẩu bánh lên tảng đá, rồi gọi tên bạn."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "accept", label: "Nhận phần lễ vật của họ", text: "Làn hơi ấm từ chiếc sừng thấm vào bạn, nhẹ như hơi thở. Họ đứng thêm một lúc rồi quay đi.", effects: { rancor: -2, spirit: 1 } }
+          - { id: "growl", label: "Làm gió quất vào họ để họ phải sợ", text: "Gia đình co rúm lại rồi nhanh chân bỏ đi, bỏ quên cả mẩu bánh. Bạn nhìn họ khuất sau sườn gò và chẳng thấy mình thắng.", effects: { rancor: 2, glory: 1 } }
+      - id: draugr_barrow_neighbor_plow
+        status: draft
+        sensitive: true
+        scene: [day, fog]
+        title: Lưỡi cày sát chân gò
+        text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. Một người nông dân dắt trâu cày đất sát chân gò mộ cũ, mỗi đường cày lại nhích gần hơn tới đường ranh mà người xưa đã đặt."
+        figure_roles: [enemy, friend]
+        figure_text: "Bạn đứng giữa dương gian năm {year}, ở {territory}, dưới thời {polity}. {name}, {age} tuổi, dắt trâu cày đất sát chân gò mộ cũ, mỗi đường cày lại nhích gần hơn tới đường ranh mà người xưa đã đặt, như thể chẳng có bạn ở đó."
+        refused_text: Dương gian đã khép lại sau lưng bạn, chẳng còn lối nào quay về.
+        choices:
+          - { id: "stone", label: "Đẩy lưỡi cày vào một tảng đá chôn sâu", text: "Lưỡi cày kêu rít lên và khựng lại. Người ấy nhìn quanh, lẩm bẩm rồi cày vòng sang chỗ khác.", effects: { rancor: 1, glory: 1 } }
+          - { id: "let_plow", label: "Để người ấy cày, đứng im nhìn", text: "Người ấy cày xong đường cuối cùng rồi lên bờ nghỉ. Bạn thấy chẳng còn gì đáng giận ở đây.", effects: { rancor: -2, spirit: 1 } }
