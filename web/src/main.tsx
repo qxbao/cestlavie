@@ -5,7 +5,7 @@ import { App } from "./App";
 import { createApi } from "./api";
 import { vi } from "./i18n";
 import { SharedLife } from "./SharedLife";
-import { WelcomeGate } from "./WelcomeGate";
+import { AccountControls } from "./AccountControls";
 import "./styles.css";
 
 const queryClient = new QueryClient();
@@ -69,12 +69,10 @@ function ThemeToggle() {
     }
   };
   return (
-    <div className="mx-auto flex h-12 w-full max-w-4xl shrink-0 items-center justify-end px-4">
-      <button type="button" aria-pressed={dark} onClick={toggle}
-        className="rounded border border-page-border bg-page-panel px-3 py-1 text-sm">
-        {vi.controls.darkTheme}
-      </button>
-    </div>
+    <button type="button" aria-pressed={dark} onClick={toggle}
+      className="border-2 border-line bg-surface px-3 py-1 text-sm">
+      {vi.controls.darkTheme}
+    </button>
   );
 }
 
@@ -90,7 +88,7 @@ if (!reviewing) {
   });
 }
 
-function Game({ onOpenWelcome, online }: { onOpenWelcome: () => void; online: boolean }) {
+function Game({ online }: { online: boolean }) {
   const version = useSyncExternalStore(subscribe, getAccountVersion);
   const [hash, setHash] = useState(window.location.hash);
   const [initialLife, setInitialLife] = useState<{ id: string; version: number }>();
@@ -109,7 +107,6 @@ function Game({ onOpenWelcome, online }: { onOpenWelcome: () => void; online: bo
   return (
     <App key={version} api={api} features={api}
       online={online}
-      onOpenWelcome={onOpenWelcome}
       initialLifeId={initialLife?.version === version ? initialLife.id : undefined}
       handoffStartedLife={(id) => {
         if (version === accountVersion) return false;
@@ -133,18 +130,19 @@ function subscribeToNetwork(change: () => void) {
 function GameShell() {
   const online = useSyncExternalStore(subscribeToNetwork, () => navigator.onLine);
   return (
-    <div className="game-shell flex min-h-dvh flex-col text-page-ink md:h-dvh">
-      <ThemeToggle />
+    <div className="game-shell flex min-h-dvh flex-col text-fg">
+      <header className="relative z-40 flex h-10 shrink-0 items-center justify-end gap-2 px-3">
+        <AccountControls api={api} />
+        <ThemeToggle />
+      </header>
       {!online && (
         <p role="alert" className="sticky top-0 z-50 border-y border-page-border bg-page-panel px-4 py-2 text-center font-medium">
           {vi.offline}
         </p>
       )}
-      <WelcomeGate>{(onOpenWelcome) => (
-        <div className="contents" inert={!online}>
-          <Game onOpenWelcome={onOpenWelcome} online={online} />
-        </div>
-      )}</WelcomeGate>
+      <div className="contents" inert={!online}>
+        <Game online={online} />
+      </div>
     </div>
   );
 }

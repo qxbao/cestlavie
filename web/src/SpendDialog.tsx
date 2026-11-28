@@ -3,6 +3,9 @@ import type { AfterlifeSpendOption, Entry, SpendOption } from "./gen/cestlavie/v
 import { vi } from "./i18n";
 import { moneyNumber, nominalMoney } from "./MoneyPanel";
 import { ContextHint } from "./ContextHint";
+import { decisionStrings } from "./play/decisionStrings";
+import { effectHint } from "./play/effects";
+import "./play/decision.css";
 
 export function SpendDialog({ children, unit, options, outcome, busy, error, onSpend, onClose }: {
   children?: ReactNode;
@@ -32,30 +35,33 @@ export function SpendDialog({ children, unit, options, outcome, busy, error, onS
       ref={ref}
       aria-labelledby={titleId}
       aria-modal="true"
-      className="money-sheet m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-xl overflow-y-auto rounded border p-4 text-page-ink wrap-anywhere backdrop:bg-black/75"
+      className="spend-dialog m-auto max-h-[calc(100dvh_-_2rem)] w-[calc(100%_-_2rem)] max-w-xl overflow-y-auto p-4 wrap-anywhere"
       onCancel={(event) => {
         event.preventDefault();
         onClose();
       }}
     >
       <header className="mb-4 flex items-center justify-between gap-3">
-        <h2 id={titleId} className="text-lg font-semibold text-page-amber">{vi.money.spend}</h2>
-        <button type="button" autoFocus onClick={onClose} className="rounded border border-page-border px-3 py-1">
+        <h2 id={titleId} className="font-display text-2xl font-bold text-accent">{vi.money.spend}</h2>
+        <button type="button" autoFocus onClick={onClose} className="border-2 border-line px-3 py-1">
           {vi.money.close}
         </button>
       </header>
       <ContextHint topic="spend" />
-      {error && <p role="alert" className="mb-3 text-sm text-page-error">{vi.money.spendError}</p>}
+      {error && <p role="alert" className="mb-3 text-sm text-son">{vi.money.spendError}</p>}
       {outcome.length > 0 && (
-        <div role="status" className="mb-3 space-y-1 rounded border border-page-border p-2 text-sm">
+        <div role="status" className="mb-3 space-y-1 border-l-4 border-la bg-surface-2 p-2 text-sm">
           {outcome.map((entry, i) => <p key={i}>{entry.text}</p>)}
         </div>
       )}
       {children ?? (options.length ? (
-        <ul className="space-y-2">
+        <ul className="space-y-3 p-1">
           {options.map((option) => {
             const kind = vi.money.actions[option.kind as keyof typeof vi.money.actions];
-            const risk = "risk" in option ? vi.risk[option.risk as keyof typeof vi.risk] : undefined;
+            const riskId = "risk" in option ? option.risk : undefined;
+            const risk = riskId ? vi.risk[riskId as keyof typeof vi.risk] : undefined;
+            const hint = "effects" in option ? effectHint(option.effects) : "";
+            const dark = "dark" in option && option.dark;
             const price = typeof option.price === "bigint"
               ? `${moneyNumber(option.price)} ${unit}`
               : option.price && nominalMoney(option.price.nominal, unit);
@@ -64,23 +70,26 @@ export function SpendDialog({ children, unit, options, outcome, busy, error, onS
                 <button
                   type="button"
                   disabled={busy || !option.affordable}
+                  data-dark={dark}
                   onClick={() => onSpend(option.choiceId)}
-                  className="flex w-full min-w-0 flex-wrap justify-between gap-x-4 gap-y-1 rounded border border-page-amber-border bg-page-panel/60 px-3 py-2 text-left enabled:hover:border-amber-600 disabled:opacity-60"
+                  className="spend-option flex w-full min-w-0 flex-wrap justify-between gap-x-4 gap-y-1"
                 >
                   <span className="min-w-0 font-medium">{option.title}</span>
-                  {price && <span className="min-w-0 tabular-nums text-page-amber">{price}</span>}
-                  <span className="flex w-full flex-wrap gap-x-3 text-xs text-page-muted">
+                  {price && <span className="min-w-0 font-pixel text-xl tabular-nums text-accent">{price}</span>}
+                  {hint && <span className="w-full text-sm text-fg-2">{hint}</span>}
+                  <span className="flex w-full flex-wrap items-center gap-x-3 text-xs text-fg-2">
                     {kind && <span>{kind}</span>}
-                    {risk && <span className="text-page-amber">{risk}</span>}
+                    {risk && <span className="risk-chip !ml-0" data-risk={riskId}>{risk}</span>}
+                    {dark && <span className="font-medium text-son">{decisionStrings.dark}</span>}
                     {typeof option.price === "object" && <span>{vi.money.realDollars(moneyNumber(option.price.real))}</span>}
-                    {!option.affordable && <span>{vi.money.unaffordable}</span>}
+                    {!option.affordable && <span className="font-medium text-son">{vi.money.unaffordable}</span>}
                   </span>
                 </button>
               </li>
             );
           })}
         </ul>
-      ) : <p className="text-sm text-page-muted">{vi.money.noOptions}</p>)}
+      ) : <p className="text-sm text-fg-2">{vi.money.noOptions}</p>)}
     </dialog>
   );
 }

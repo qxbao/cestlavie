@@ -1,24 +1,42 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { Api, GameApi } from "./api";
+import { BirthSequence } from "./birth/BirthSequence";
 import { Chronicle } from "./Chronicle";
 import { DeathScreen } from "./death/DeathScreen";
 import { EndScreen } from "./death/EndScreens";
 import { Landing } from "./landing/Landing";
+import { msPerYearFor, savedLifeMinutes, type LifeMinutes, type StartOptions } from "./landing/startOptions";
 import { PlayScreen } from "./play/PlayScreen";
 import { stageOf, useLifeRun } from "./useLifeRun";
 
-/** Picks the screen for where the Soul is: the landing, play, the death sequence, the end of a Soul or the
- *  Chronicle. The screens live in landing/, play/, death/ (docs/ui-design.md §7). */
-export function App({ api, msPerYear, features, initialLifeId, handoffStartedLife, onOpenWelcome, online = true }: {
+/** Picks the screen for where the Soul is: the landing, the birth of a Life, play, the death sequence, the end of a
+ *  Soul or the Chronicle. The screens live in landing/, birth/, play/, death/ (docs/ui-design.md §7). */
+export function App({ api, msPerYear, features, initialLifeId, handoffStartedLife, online = true }: {
   api: Api; msPerYear?: number; features?: GameApi; initialLifeId?: string;
   handoffStartedLife?: (id: string) => boolean;
-  onOpenWelcome?: () => void;
   online?: boolean;
 }) {
-  const run = useLifeRun(api, msPerYear, handoffStartedLife, online);
+  // The landing's options ride on the next StartLife request: birth year and Territory.
+  const startOptions = useRef<StartOptions>({});
+  const startingApi = useMemo<Api>(() => ({
+    ...api,
+    startLife: (request, options) => {
+      const chosen = startOptions.current;
+      startOptions.current = {};
+      return api.startLife({ ...request, ...chosen }, options);
+    },
+  }), [api]);
+  const [lifeMinutes, setLifeMinutes] = useState<LifeMinutes>(savedLifeMinutes);
+  const run = useLifeRun(startingApi, msPerYear ?? msPerYearFor(lifeMinutes), handoffStartedLife, online);
   const { resume } = run;
   const openedLife = useRef<string | undefined>(undefined);
   const [page, setPage] = useState<"play" | "chronicle">("play");
+  // A Life gets its birth sequence once, as it begins (a new Soul or a rebirth); opening a Soul that is already
+  // under way skips it.
+  const [greeted, setGreeted] = useState<ReadonlySet<string>>(new Set()); // Lives whose birth is done or skipped
+  const [resuming, setResuming] = useState(false);
+  const [linkOpened, setLinkOpened] = useState(false);
+  const [tracked, setTracked] = useState("");
   useEffect(() => {
     if (initialLifeId && initialLifeId !== openedLife.current) {
       openedLife.current = initialLifeId;
@@ -26,16 +44,54 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
     }
   }, [initialLifeId, resume]);
 
+  const life = run.life;
+  const birthKey = life ? `${life.lifeId}:${life.livesLived}:${life.birthYear}` : "";
+  if (birthKey !== tracked) {
+    // A new Life came into view: one opened from the list or a link has already begun.
+    setTracked(birthKey);
+    if (life && (resuming || (life.lifeId === initialLifeId && !linkOpened))) {
+      setGreeted(new Set(greeted).add(birthKey));
+      setLinkOpened(true);
+    }
+    if (resuming) setResuming(false);
+  }
+  const birthing = !!life && stageOf(life) === "life" && !run.shown && !run.decision
+    && !greeted.has(birthKey) && !run.dead && !run.abided;
+
+  // The clock must not run while the birth sequence shows: hold it, and let it go on "Bắt đầu Kiếp này".
+  const { paused, togglePause } = run;
+  const held = useRef("");
+  useEffect(() => {
+    if (!birthing || paused || held.current === birthKey) return;
+    held.current = birthKey;
+    togglePause();
+  }, [birthing, paused, togglePause, birthKey]);
+
   if (page === "chronicle") return <Chronicle api={api} features={features} onBack={() => setPage("play")} />;
 
-
-  if (!run.life) {
+  if (!life) {
     return (
-      <Landing api={api} features={features} busy={run.busy} error={run.error}
-        onResume={run.resume} onStart={run.start} onChronicle={() => setPage("chronicle")} onOpenWelcome={onOpenWelcome} />
+      <Landing api={api} busy={run.busy} error={run.error}
+        lifeMinutes={lifeMinutes} onLifeMinutes={setLifeMinutes}
+        onResume={(id) => {
+          setResuming(true);
+          run.resume(id);
+        }}
+        onStart={(name, options) => {
+          setResuming(false);
+          startOptions.current = options ?? {};
+          run.start(name);
+        }}
+        onChronicle={() => setPage("chronicle")} />
     );
   }
-  if (stageOf(run.life) === "dissolved" || run.abided) return <EndScreen run={run} onChronicle={() => setPage("chronicle")} />;
-  if (run.dead) return <DeathScreen run={run} />;
+  if (birthing) {
+    return <BirthSequence key={birthKey} life={life} onBegin={() => {
+      setGreeted(new Set(greeted).add(birthKey));
+      if (paused) togglePause();
+    }} />;
+  }
+  if (stageOf(life) === "dissolved" || run.abided) return <EndScreen run={run} onChronicle={() => setPage("chronicle")} />;
+  if (run.dead) return <DeathScreen run={run} features={features} />;
   return <PlayScreen run={run} features={features} online={online} />;
 }

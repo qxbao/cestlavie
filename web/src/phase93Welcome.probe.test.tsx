@@ -1,10 +1,10 @@
-// Loại đầu vào: xác nhận màn hình lần đầu trên thiết bị chưa từng chơi
+// Loại đầu vào: trang đầu của thiết bị chưa từng chơi, cảnh báo 18+ nằm ngay cạnh nút Đầu thai và không chặn màn hình
 
-import { act, fireEvent, screen } from "@testing-library/react";
+import { act, screen } from "@testing-library/react";
 import { expect, test, vi } from "vitest";
 import { vi as labels } from "./i18n";
 
-test("acknowledging the first-run screen transfers focus to the home page", async () => {
+test("a first visit shows the 18+ note beside the Start button instead of a blocking screen", async () => {
   localStorage.clear();
   const root = document.createElement("div");
   root.id = "root";
@@ -18,16 +18,10 @@ test("acknowledging the first-run screen transfers focus to the home page", asyn
   });
   try {
     await act(async () => { await import("./main"); });
-    const acknowledge = screen.getByRole("button", { name: labels.welcome.acknowledge });
-    acknowledge.focus();
-    fireEvent.click(acknowledge);
-    await screen.findByRole("button", { name: labels.welcome.open });
-    const home = screen.getByRole("main");
-    const heading = screen.getByRole("heading", { level: 1 });
-    const active = document.activeElement;
-    expect(home.contains(active)).toBe(true);
-    expect(active === heading || active?.matches("button:not([disabled]), input:not([disabled]), select:not([disabled]), a[href]"))
-      .toBe(true);
+    expect(screen.getByRole("button", { name: "Đầu thai" })).toBeTruthy();
+    expect(screen.getByText(/Dành cho người từ 18 tuổi/)).toBeTruthy();
+    expect(screen.getByText(labels.welcome.open)).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "C'est la vie" })).toBeTruthy();
   } finally {
     vi.unstubAllGlobals();
     root.remove();

@@ -1,0 +1,154 @@
+/* Play screen (docs/ui-design.md §5–8). Plain CSS on the skin tokens set by styles.css:
+   --skin-surface, --skin-surface-2, --skin-line, --skin-fg, --skin-fg-2, --skin-accent, --skin-accent-fg, --skin-glow. */
+
+/* Pixel frame: a 2 px stepped border (notched corners), glowing in the Realm light in the Afterlife. */
+.pixel-frame {
+  --frame: var(--skin-fg);
+  margin: 2px;
+  background: var(--skin-surface-2);
+  box-shadow:
+    0 -2px 0 0 var(--frame), 0 2px 0 0 var(--frame), -2px 0 0 0 var(--frame), 2px 0 0 0 var(--frame),
+    0 6px 0 -2px color-mix(in srgb, var(--frame) 25%, transparent);
+}
+.game-shell[data-skin="afterlife"] .pixel-frame {
+  --frame: var(--skin-glow, var(--color-gold));
+  box-shadow:
+    0 -2px 0 0 var(--frame), 0 2px 0 0 var(--frame), -2px 0 0 0 var(--frame), 2px 0 0 0 var(--frame),
+    0 0 28px -2px color-mix(in srgb, var(--frame) 55%, transparent);
+}
+
+/* Pixel pressed-shadow buttons: 2 px offset, no blur; pressing collapses the shadow. */
+.pixel-btn {
+  --shadow: var(--skin-fg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 2px solid var(--skin-fg);
+  background: var(--skin-surface);
+  color: var(--skin-fg);
+  font-family: var(--font-pixel);
+  font-size: 1.25rem;
+  line-height: 1;
+  box-shadow: 2px 2px 0 0 var(--shadow);
+  cursor: pointer;
+  transition: transform 60ms steps(2), box-shadow 60ms steps(2);
+}
+.pixel-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--skin-fg) 8%, var(--skin-surface)); }
+.pixel-btn:active:not(:disabled) { transform: translate(2px, 2px); box-shadow: 0 0 0 0 var(--shadow); }
+.pixel-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.pixel-btn[aria-pressed="true"], .pixel-btn[data-primary] {
+  background: var(--skin-accent);
+  border-color: var(--skin-accent);
+  color: var(--skin-accent-fg);
+  --shadow: color-mix(in srgb, var(--skin-accent) 55%, black);
+}
+.pixel-btn[data-text] { font-family: var(--font-sans); font-size: 0.875rem; font-weight: 500; }
+.pixel-btn-group { display: inline-flex; gap: 0.25rem; }
+
+/* Panels: surface-2 blocks with a 1 px line and a small radius. */
+.play-panel {
+  min-width: 0;
+  border: 1px solid var(--skin-line);
+  border-radius: 6px;
+  background: var(--skin-surface-2);
+  padding: 0.75rem;
+  overflow-wrap: anywhere;
+}
+.play-panel > h2, .play-heading { font-weight: 600; margin-bottom: 0.25rem; }
+.money-panel { border-color: color-mix(in srgb, var(--color-hoe) 55%, var(--skin-line)); }
+.game-shell[data-skin="afterlife"] .money-panel { border-color: color-mix(in srgb, var(--color-gold) 55%, var(--skin-line)); }
+
+/* HUD */
+.hud {
+  background: color-mix(in srgb, var(--skin-surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--skin-line);
+}
+.age-number { font-family: var(--font-pixel); line-height: 0.8; font-variant-numeric: tabular-nums; display: inline-block; }
+.age-roll { animation: age-roll 380ms cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+@keyframes age-roll {
+  0% { transform: translateY(55%); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+.progress-track { height: 4px; background: var(--skin-line); }
+.progress-fill { height: 100%; background: var(--skin-accent); transition: width 600ms steps(12); }
+
+/* Stats */
+.stat-track { position: relative; height: 0.625rem; background: color-mix(in srgb, var(--skin-fg) 14%, transparent); }
+.stat-fill { position: absolute; top: 0; bottom: 0; transition: left 500ms ease-out, width 500ms ease-out; }
+.stat-centre { position: absolute; top: -2px; bottom: -2px; left: 50%; width: 2px; margin-left: -1px; background: var(--skin-fg); opacity: 0.7; }
+.stat-hatched { background-image: repeating-linear-gradient(45deg, transparent 0 3px, rgb(0 0 0 / 0.28) 3px 5px); }
+.stat-value { font-family: var(--font-pixel); font-size: 1.375rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat-flash { position: absolute; right: 0; top: -0.25rem; font-family: var(--font-pixel); font-size: 1.25rem; pointer-events: none; animation: stat-flash 1.6s ease-out forwards; }
+@keyframes stat-flash {
+  0% { opacity: 0; transform: translateY(4px); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
+
+/* Sổ đời: ruled paper with a red margin column. */
+.ledger { background: var(--skin-surface-2); border: 1px solid var(--skin-line); border-radius: 6px; }
+.ledger-line { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); border-bottom: 1px solid color-mix(in srgb, var(--skin-line) 70%, transparent); }
+.ledger-margin { border-right: 2px solid color-mix(in srgb, var(--skin-accent) 55%, transparent); padding: 0.375rem 0.5rem 0.375rem 0; text-align: right; line-height: 1.1; }
+.ink-in { animation: ink-in 300ms ease-out both; }
+@keyframes ink-in {
+  0% { opacity: 0.1; filter: blur(3px); }
+  100% { opacity: 1; filter: blur(0); }
+}
+
+/* Skin shift: a wash of the new skin's light across the page. */
+.skin-wash { position: fixed; inset: 0; z-index: 50; pointer-events: none; animation: skin-wash 1400ms ease-out forwards; }
+.skin-wash[data-to="afterlife"] { background: radial-gradient(ellipse at 50% 110%, #ff8a3d 0%, #7a1f10 35%, #130e0b 80%); }
+.skin-wash[data-to="life"] { background: radial-gradient(ellipse at 50% 40%, #f4f0e8 0%, #e9e4da 60%, transparent 100%); }
+@keyframes skin-wash {
+  0% { opacity: 0.95; }
+  100% { opacity: 0; }
+}
+
+/* Scene stage: the narrator's line under the frame. */
+.stage-caption { font-family: var(--font-display); font-style: italic; font-size: 1.0625rem; line-height: 1.5; }
+
+/* Tab bar */
+.tab-bar { padding-bottom: env(safe-area-inset-bottom); background: var(--skin-surface); border-top: 2px solid var(--skin-fg); }
+.tab-btn { position: relative; min-height: 3rem; font-size: 0.8125rem; font-weight: 500; color: var(--skin-fg-2); }
+.tab-btn[aria-selected="true"] { color: var(--skin-accent); font-weight: 600; }
+.tab-btn[aria-selected="true"]::before { content: ""; position: absolute; left: 25%; right: 25%; top: -2px; height: 4px; background: var(--skin-accent); }
+
+/* Identity seal: a round son-red seal printed with the Can Chi birth year. */
+.seal {
+  display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 9999px;
+  border: 2px solid var(--color-son); color: var(--color-son); background: transparent;
+  font-family: var(--font-display); font-weight: 700; font-size: 0.8125rem; line-height: 1; text-align: center;
+  transform: rotate(-8deg); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--color-son) 25%, transparent);
+}
+.game-shell[data-skin="afterlife"] .seal, :root[data-theme="dark"] .seal { border-color: var(--color-son-dark); color: var(--color-son-dark); }
+
+.chip { border: 2px solid var(--skin-line); background: var(--skin-surface); text-align: left; cursor: pointer; padding: 0.375rem 0.625rem; border-radius: 4px; transition: border-color 100ms; }
+.chip:hover:not(:disabled) { border-color: var(--skin-fg); }
+.chip[aria-pressed="true"] { border-color: var(--skin-accent); background: color-mix(in srgb, var(--skin-accent) 14%, var(--skin-surface)); }
+.chip:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.game-shell .play-root :focus-visible, .game-shell .death-root :focus-visible { outline: 2px solid var(--skin-accent); outline-offset: 2px; box-shadow: none; }
+
+/* Stat colours: one variable per stat, lighter on lacquer. */
+.stat-health { --c: light-dark(var(--color-la), #8bbd72); }
+.stat-happiness { --c: light-dark(var(--color-hoe), #e3b94f); }
+.stat-knowledge, .stat-renown { --c: light-dark(var(--color-cham), #7fa3d6); }
+.stat-relations, .stat-heat { --c: light-dark(var(--color-son), #e0634f); }
+.stat-power { --c: var(--color-gold); }
+.stat-underworld { --c: var(--skin-fg-2); }
+.stat-devotion { --c: light-dark(#a87a0e, #f0d27a); }
+.stat-realm { --c: var(--skin-accent); }
+.stat-skill { --c: light-dark(var(--color-cham), #7fa3d6); }
+.stat-legacy { --c: light-dark(var(--color-hoe), var(--color-gold)); }
+.stat-fill { background: var(--c); }
+.stat-flash { color: var(--c); }
+
+/* Feed line tones (light-dark follows the skin's colour scheme). */
+.tone-hardship { color: light-dark(#a02419, #e8705c); }
+.tone-fortune { color: light-dark(var(--color-la), #9bcb82); }
+.tone-money { color: light-dark(#8a6208, var(--color-hoe)); border-color: var(--color-hoe); }
+.tone-note { color: light-dark(var(--color-cham), #7fa3d6); border-color: light-dark(var(--color-cham), #7fa3d6); }

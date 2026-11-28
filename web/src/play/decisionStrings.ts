@@ -1,0 +1,9 @@
+/** Player-facing strings of the decision card and the spend dialog (Vietnamese). */
+export const decisionStrings = {
+  kicker: { event: "Sự kiện", quest: "Nhiệm vụ", crossing: "Dương gian" },
+  ageYear: (age: number, year: number) => `${age} tuổi · năm ${year}`,
+  fact: "Số liệu",
+  effectsLabel: "Có thể thay đổi",
+  dark: "Việc ngầm",
+  affordable: "Đủ tiền",
+} as const;

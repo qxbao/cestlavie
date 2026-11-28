@@ -1,40 +1,178 @@
-import { LifeIdentity } from "../Identity";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import type { GameApi } from "../api";
 import { vi } from "../i18n";
-import { LegacyPanel, StatBars } from "../play/bars";
 import { portraitCostume } from "../portrait";
-import type { LifeRun } from "../useLifeRun";
+import { SceneView, type ScenePicture } from "../scene/SceneView";
+import type { FeedItem, LifeRun } from "../useLifeRun";
+import { Closing } from "./Closing";
+import { CrossFade } from "./CrossFade";
+import { Funeral } from "./Funeral";
+import { pickMoments, type Moment } from "./highlights";
+import { MemorialPortrait } from "./MemorialPortrait";
+import { LifeRecord } from "./LifeRecord";
+import { strings } from "./strings";
+import "./death.css";
 
-/** A Life has ended; before Judgment. Phase 9c turns this into the death sequence (docs/ui-design.md §7). */
-export function DeathScreen({ run }: { run: LifeRun }) {
-  const last = run.life!;
+type Step = { kind: "moment"; index: number } | { kind: "funeral" } | { kind: "epitaph" } | { kind: "record" };
+
+function lastLifePicture(feed: FeedItem[]): ScenePicture | undefined {
+  for (const item of feed.toReversed()) {
+    if (item.kind === "year" && item.year.picture && !item.year.realmId) return item.year.picture;
+  }
+  return undefined;
+}
+
+const days = new Intl.NumberFormat("vi-VN");
+
+function Epitaph({ name, birthYear, deathYear, bornIn, restedIn, age, line }: {
+  name: string; birthYear: number; deathYear: number; bornIn: string; restedIn: string; age: number; line: string;
+}) {
   return (
-      <main className="mx-auto max-w-xl p-8 text-center" aria-label="Màn hình chết">
-        <h1 className="text-3xl font-semibold">Kiếp đã kết thúc</h1>
-        {last.deathLine && <p className="mt-2">{last.deathLine}</p>}
-        <p className="mt-2 text-page-muted">
-          {last.birthYear} – {last.year}, thọ {last.age} tuổi
-        </p>
-        <p className="mt-1 text-sm text-page-muted">
-          {last.territoryName} · {last.polityName}
-        </p>
-        {last.identity && (
-          <div className="mt-4 text-left">
-            <LifeIdentity identity={last.identity} portrait={{
-              age: last.age,
-              work: run.shown?.work ?? last.work,
-              ...portraitCostume(run.shown?.picture,
-                run.shown?.residence?.territory ?? last.residence?.territory ?? run.snapshot?.residence?.territory ?? last.territory,
-                last.year, run.shown?.pictureTerritory),
-            }} />
+    <div className="death-rise relative mx-auto w-full max-w-xl px-4 text-center">
+      <div className="flex items-end justify-center gap-6">
+        <span className="rite-candle !static" aria-hidden="true" />
+        <h2 className="epitaph-name font-display text-4xl leading-tight text-gold md:text-6xl">{name}</h2>
+        <span className="rite-candle !static" aria-hidden="true" />
+      </div>
+      <p className="mt-3 font-pixel text-3xl text-eggshell md:text-4xl">{birthYear} – {deathYear}</p>
+      <div className="epitaph-rule mx-auto my-5 w-3/4" aria-hidden="true" />
+      <dl className="grid gap-x-8 gap-y-2 text-sm sm:grid-cols-2">
+        <div>
+          <dt className="font-pixel text-lg text-fg-2">{strings.bornIn}</dt>
+          <dd className="font-display text-xl">{bornIn}</dd>
+        </div>
+        <div>
+          <dt className="font-pixel text-lg text-fg-2">{strings.restedIn}</dt>
+          <dd className="font-display text-xl">{restedIn}</dd>
+        </div>
+      </dl>
+      <p className="mt-4 text-fg-2">
+        {age > 0 ? strings.daysLived(days.format(Math.round(age * 365.25))) : strings.lessThanYear}
+      </p>
+      {line && <p className="mt-6 font-display text-xl italic leading-snug md:text-2xl">{line}</p>}
+    </div>
+  );
+}
+
+function MomentScene({ moment, position, total }: { moment: Moment; position: number; total: number }) {
+  const progress = total > 1 ? position / (total - 1) : 1;
+  const style = { "--fade": (0.15 + progress * 0.65).toFixed(2), "--vignette": (0.3 + progress * 0.45).toFixed(2) } as CSSProperties;
+  return (
+    <div className="mx-auto w-full max-w-[640px] text-center">
+      <p className="font-pixel text-xl text-fg-2">{strings.momentCount(position + 1, total)}</p>
+      <figure className="death-frame mt-2" style={style}>
+        <div className="death-scene">
+          <SceneView picture={moment.picture} />
+        </div>
+      </figure>
+      <p className="mt-4 font-pixel text-2xl text-gold">
+        {moment.year} · {vi.sidePanels.age(moment.age)} · {moment.kicker}
+      </p>
+      <p className="death-rise mt-2 font-display text-xl italic leading-snug md:text-2xl">{moment.line}</p>
+    </div>
+  );
+}
+
+/**
+ * A Life has ended, before Judgment (docs/ui-design.md §7): its last moments, the funeral, the epitaph, the life
+ * record, then Bắc Đẩu's seal and the vàng-mã burn. The way to Judgment is always one tap away.
+ */
+export function DeathScreen({ run, features }: { run: LifeRun; features?: GameApi }) {
+  const life = run.life!;
+  const { acknowledgeDeath } = run;
+  const territory = run.shown?.residence?.territory ?? life.residence?.territory ?? run.snapshot?.residence?.territory ?? life.territory;
+  const costume = portraitCostume(run.shown?.picture, territory, life.year, run.shown?.pictureTerritory);
+  const deathPicture: ScenePicture = run.shown?.picture ?? lastLifePicture(run.feed) ?? { kind: "life" };
+  const name = life.identity?.name || strings.anonymous;
+
+  const moments = pickMoments(run.feed, life.livesLived, {
+    year: life.year, age: life.age, line: life.deathLine, picture: deathPicture,
+  });
+  const short = life.age < 1;
+  const steps: Step[] = short ? [{ kind: "epitaph" }] : [
+    ...moments.map((_, index): Step => ({ kind: "moment", index })),
+    { kind: "funeral" }, { kind: "epitaph" }, { kind: "record" },
+  ];
+  const [at, setAt] = useState(0);
+  const [closing, setClosing] = useState(false);
+  const step = steps[Math.min(at, steps.length - 1)]!;
+  const last = at >= steps.length - 1;
+  const recordAt = steps.findIndex((s) => s.kind === "record");
+  const nextButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => { nextButton.current?.focus({ preventScroll: true }); }, [at, closing]);
+
+  const advance = () => (last ? setClosing(true) : setAt((i) => i + 1));
+  const skip = () => (recordAt >= 0 ? setAt(recordAt) : setClosing(true));
+  const finish = useCallback(() => acknowledgeDeath(), [acknowledgeDeath]);
+
+  const portrait = life.identity && (
+    <MemorialPortrait sex={life.identity.sex} portrait={{
+      age: life.age,
+      work: run.shown?.work ?? life.work,
+      ...costume,
+    }} />
+  );
+
+  if (closing) {
+    return (
+      <main className="lacquer-ground flex min-h-0 flex-1 flex-col overflow-y-auto" aria-label={strings.ariaLabel}>
+        <h1 className="sr-only">{strings.title}</h1>
+        <Closing name={name} birthYear={life.birthYear} deathYear={life.year} onDone={finish} />
+      </main>
+    );
+  }
+
+  const stepName = step.kind === "moment" ? strings.steps.moments : strings.steps[step.kind];
+  const interactive = step.kind !== "record";
+  return (
+    <main className="lacquer-ground flex min-h-0 flex-1 flex-col overflow-y-auto" aria-label={strings.ariaLabel}>
+      <header className="flex items-center gap-3 px-4 pt-4 md:px-8">
+        {portrait}
+        <div>
+          <h1 className="font-display text-2xl text-gold">{strings.title}</h1>
+          <p className="text-sm text-fg-2">{stepName}</p>
+        </div>
+      </header>
+      {/* A tap anywhere on the scene is the same as the Next button, which holds the focus for the keyboard. */}
+      <section
+        aria-label={stepName}
+        className={`flex flex-1 flex-col items-center justify-center py-4 md:px-8 ${interactive ? "cursor-pointer" : ""}`}
+        onClick={interactive ? advance : undefined}
+      >
+        {step.kind === "moment" && (
+          <CrossFade id={`m${step.index}`}>
+            <MomentScene moment={moments[step.index]!} position={step.index} total={moments.length} />
+          </CrossFade>
+        )}
+        {step.kind === "funeral" && (
+          <Funeral faith={life.faith} picture={deathPicture} figures={life.figures} />
+        )}
+        {step.kind === "epitaph" && (
+          <Epitaph name={name} birthYear={life.birthYear} deathYear={life.year} age={life.age}
+            bornIn={life.territoryName} restedIn={life.residence?.territoryName || life.territoryName} line={life.deathLine} />
+        )}
+        {step.kind === "record" && (
+          <div className="paper-sheet w-full max-w-4xl shadow-2xl">
+            <LifeRecord life={life} moments={moments} features={features} />
           </div>
         )}
-        {last.legacy && <LegacyPanel legacy={last.legacy} />}
-        <div className="mt-6 text-left">
-          <StatBars stats={last.stats} />
+      </section>
+      <footer className="sticky bottom-0 flex flex-wrap items-center justify-between gap-2 border-t border-line bg-surface/90 px-4 py-3 backdrop-blur md:px-8">
+        <div className="flex flex-wrap items-center gap-2">
+          {step.kind !== "record" && (
+            <button type="button" className="border border-line px-3 py-2 text-fg-2 hover:text-fg" onClick={skip}>
+              {strings.skip}
+            </button>
+          )}
+          <button type="button" className="border border-line px-3 py-2 text-fg-2 hover:text-fg" onClick={finish}>
+            {vi.afterlife.toJudgment}
+          </button>
         </div>
-        <button className="mt-8 rounded bg-amber-500 px-6 py-2 font-medium text-stone-900" onClick={run.acknowledgeDeath}>
-          {vi.afterlife.toJudgment}
+        <button ref={nextButton} type="button" className="bg-accent px-6 py-2 font-medium text-accent-fg" onClick={advance}>
+          {step.kind === "record" || (short && last) ? strings.record.close : strings.next}
         </button>
-      </main>
+      </footer>
+    </main>
   );
 }

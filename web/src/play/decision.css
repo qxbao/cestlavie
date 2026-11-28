@@ -1,0 +1,87 @@
+@reference "../styles.css";
+
+/* Decision card: bottom sheet below 1024 px, raised card in its slot from 1024 px. */
+.decision-card {
+  @apply bg-surface text-fg border-line border-2;
+}
+.decision-sheet {
+  @apply fixed inset-x-0 bottom-0 z-30 max-h-[70dvh] overflow-y-auto rounded-t-lg border-b-0 p-4;
+  padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  box-shadow: 0 -4px 0 0 var(--color-line), 0 -12px 32px rgb(0 0 0 / 0.35);
+  animation: decision-rise 220ms steps(6, end) both;
+}
+@media (min-width: 1024px) {
+  .decision-sheet {
+    @apply static z-auto max-h-none overflow-visible rounded-md border-b-2;
+    padding-bottom: 1rem;
+    box-shadow: 4px 4px 0 0 var(--color-line);
+    animation: decision-pop 180ms steps(5, end) both;
+  }
+  .decision-handle { display: none; }
+}
+.decision-inline { @apply rounded-md p-4; box-shadow: 4px 4px 0 0 var(--color-line); }
+.decision-scene {
+  --skin-surface: var(--color-lacquer);
+  --skin-surface-2: var(--color-lacquer-2);
+  --skin-line: var(--color-lacquer-rule);
+  --skin-fg: var(--color-eggshell);
+  --skin-fg-2: var(--color-eggshell-2);
+  --skin-accent: var(--color-gold);
+  --skin-accent-fg: var(--color-lacquer);
+  color-scheme: dark;
+  @apply mx-auto w-full max-w-xl rounded-md p-5 text-center;
+  border-color: var(--color-gold);
+  box-shadow: 4px 4px 0 0 var(--color-lacquer-rule), 0 0 28px color-mix(in srgb, var(--color-gold) 25%, transparent);
+  animation: decision-pop 220ms steps(6, end) both;
+}
+.decision-handle { @apply mx-auto mb-3 h-1.5 w-12 rounded-full bg-line; }
+
+.decision-option {
+  @apply border-line bg-surface-2 text-fg block w-full min-w-0 border-2 px-3 py-2 text-left;
+  box-shadow: 3px 3px 0 0 var(--color-line);
+  transition: transform 80ms, box-shadow 80ms;
+  animation: decision-stagger 200ms ease-out both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+}
+.decision-option:enabled:hover { @apply border-accent; }
+.decision-option:enabled:active,
+.decision-option[data-pressed="true"] {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 0 var(--color-line);
+}
+.decision-option:disabled { opacity: 0.5; }
+
+.decision-fact { @apply border-cham text-cham mt-2 border-l-4 px-3 py-1 text-sm; }
+.decision-effects { @apply text-fg-2 mt-1 block text-sm; }
+
+.decision-auto-bar { @apply bg-hoe mt-3 h-1.5 origin-left; animation: decision-countdown 2s linear both; }
+
+.risk-chip { @apply ml-2 inline-block px-2 py-0.5 text-xs font-medium; }
+.risk-chip[data-risk="low"] { @apply bg-la text-white; }
+.risk-chip[data-risk="medium"] { @apply bg-hoe text-ink; }
+.risk-chip[data-risk="high"] { @apply bg-son text-white; }
+.risk-chip[data-risk="reckless"] { @apply bg-ink text-eggshell border border-son; }
+
+/* Spend dialog. */
+.spend-dialog { @apply bg-surface text-fg border-line border-2 rounded-md; box-shadow: 4px 4px 0 0 var(--color-line); }
+.spend-dialog::backdrop { background: rgb(0 0 0 / 0.7); }
+.spend-option {
+  @apply border-line bg-surface-2 border-2 px-3 py-2 text-left;
+  box-shadow: 3px 3px 0 0 var(--color-line);
+}
+.spend-option:enabled:hover { @apply border-accent; }
+.spend-option:enabled:active { transform: translate(3px, 3px); box-shadow: none; }
+.spend-option:disabled { opacity: 0.55; }
+.spend-option[data-dark="true"] { @apply border-son; }
+
+.context-hint { @apply border-line bg-surface-2 text-fg my-2 border-l-4 p-2 text-sm; border-left-color: var(--color-hoe); }
+
+@keyframes decision-rise { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes decision-pop { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes decision-stagger { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes decision-countdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .decision-sheet, .decision-scene, .decision-option, .decision-auto-bar { animation: none; }
+  .decision-option { transition: none; }
+}

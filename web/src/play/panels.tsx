@@ -1,6 +1,24 @@
 import type { Figure, ImprintView, LifeView, WorkView } from "../gen/cestlavie/v1/life_pb";
 import { label, vi } from "../i18n";
 import { stageOf, type Roster } from "../useLifeRun";
+import { play } from "./strings";
+
+/** "Năm nay dồn sức cho": one chip per Focus with a one-line hint of what it raises (see engine focus.go). */
+export function FocusChips({ value, busy, onFocus }: { value: string; busy: boolean; onFocus: (id: string) => void }) {
+  return (
+    <div role="group" aria-label={vi.work.focus} className="mt-3">
+      <h3 className="mb-1.5 font-display text-lg font-bold">{play.focus.title}</h3>
+      <div className="grid gap-1.5 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+        {Object.entries(vi.work.focuses).map(([id, name]) => (
+          <button key={id} type="button" className="chip" aria-pressed={value === id} disabled={busy} onClick={() => onFocus(id)}>
+            <span className="block font-medium">{name}</span>
+            <span className="block text-xs text-fg-2">{play.focus.hints[id as keyof typeof play.focus.hints]}</span>
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch, onFocus }: {
   work: WorkView; age: number; busy: boolean; error: boolean;
@@ -9,21 +27,21 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
   const v = vi.work;
   const offers = work.offers ?? [];
   return (
-    <section aria-label={v.occupation} className="money-sheet min-w-0 rounded border p-3 text-sm wrap-anywhere">
-      <h2 className="mb-1 font-semibold text-page-amber">{v.occupation}</h2>
+    <section aria-label={v.occupation} className="play-panel money-panel text-sm">
+      <h2 className="mb-1 font-semibold">{v.occupation}</h2>
       <p>{work.occupationName || (work.retired ? v.retired : v.none)}</p>
       {work.rankName && (
         <dl className="flex flex-wrap gap-x-2">
-          <dt className="text-page-muted">{v.rank}</dt><dd>{work.rankName}</dd>
+          <dt className="text-fg-2">{v.rank}</dt><dd>{work.rankName}</dd>
         </dl>
       )}
       {!hasOfferCard && offers.length > 0 && (
         <div className="mt-3">
-          <h3 className="font-medium text-page-amber">{v.offers}</h3>
+          <h3 className="font-medium">{v.offers}</h3>
           <ul className="mt-1 space-y-1">
             {offers.map((offer) => (
               <li key={offer.id}>
-                <button type="button" className="w-full rounded border border-page-amber-border px-3 py-1 text-left text-page-amber disabled:opacity-50" disabled={busy} onClick={() => onAccept(offer.id)}>
+                <button type="button" className="pixel-btn w-full justify-start" data-text disabled={busy} onClick={() => onAccept(offer.id)}>
                   {offer.name}
                 </button>
               </li>
@@ -32,22 +50,12 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
         </div>
       )}
       {age >= 18 && !work.retired && offers.length === 0 && (
-        <button type="button" className="mt-2 rounded border border-page-amber-border px-3 py-1 text-page-amber disabled:opacity-50" disabled={busy} onClick={onSearch}>
+        <button type="button" className="pixel-btn mt-2" data-text disabled={busy} onClick={onSearch}>
           {v.search}
         </button>
       )}
-      <label className="mt-3 grid gap-1">
-        <span className="text-page-muted">{v.focus}</span>
-        <select
-          className="min-w-0 rounded border border-page-border bg-page-panel px-2 py-1 disabled:opacity-50"
-          value={work.focus || "balanced"}
-          disabled={busy}
-          onChange={(event) => onFocus(event.target.value)}
-        >
-          {Object.entries(v.focuses).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-        </select>
-      </label>
-      {error && <p role="alert" className="mt-2 text-page-error">{v.error}</p>}
+      <FocusChips value={work.focus || "balanced"} busy={busy} onFocus={onFocus} />
+      {error && <p role="alert" className="mt-2 tone-hardship">{v.error}</p>}
     </section>
   );
 }
@@ -64,10 +72,10 @@ export function PursuitPicker({
   };
   const select = (name: string, value: string, withNone: boolean, set: (v: string) => void) => (
     <label className="flex items-center justify-between gap-2 text-sm">
-      <span className="text-page-muted">{name}</span>
+      <span className="text-fg-2">{name}</span>
       <select
         aria-label={name}
-        className="rounded border border-page-border bg-page-panel px-2 py-1"
+        className="rounded border border-line bg-surface px-2 py-1 text-fg"
         disabled={busy}
         value={value}
         onChange={(e) => set(e.target.value)}
@@ -82,7 +90,7 @@ export function PursuitPicker({
     </label>
   );
   return (
-    <section aria-label={vi.pursuit.title} className="space-y-2">
+    <section aria-label={vi.pursuit.title} className="play-panel space-y-2">
       <h2 className="font-semibold">{vi.pursuit.title}</h2>
       {select(vi.pursuit.main, life.pursuitMain, false, (v) => onChange(v, life.pursuitSecondary === v ? "" : life.pursuitSecondary))}
       {withSecondary && select(vi.pursuit.secondary, life.pursuitSecondary, true, (v) => onChange(life.pursuitMain, v))}
@@ -99,7 +107,7 @@ export const KIND_STYLE: Record<string, string> = {
 export function ImprintList({ imprints }: { imprints: ImprintView[] }) {
   if (imprints.length === 0) return null;
   return (
-    <section aria-label={vi.afterlife.imprintsTitle} className="space-y-1">
+    <section aria-label={vi.afterlife.imprintsTitle} className="play-panel space-y-1">
       <h2 className="font-semibold">{vi.afterlife.imprintsTitle}</h2>
       <ul className="space-y-1 text-sm">
         {imprints.map((im) => (
@@ -108,7 +116,7 @@ export function ImprintList({ imprints }: { imprints: ImprintView[] }) {
             <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
               {label(vi.afterlife.kinds, im.kind)}
             </span>
-            <span className="block text-xs text-page-muted">
+            <span className="block text-xs text-fg-2">
               {vi.afterlife.imprintLeft} {im.left} {vi.afterlife.imprintLives}
             </span>
           </li>
@@ -123,11 +131,11 @@ export function RolePanel({ life }: { life: LifeView }) {
   const role = life.role;
   if (!role) return null;
   return (
-    <section aria-label={vi.afterlife.roleTitle} className="space-y-1">
+    <section aria-label={vi.afterlife.roleTitle} className="play-panel space-y-1">
       <h2 className="font-semibold">{vi.afterlife.roleTitle}</h2>
       <p className="text-sm">
         <span className="font-medium">{role.name}</span>
-        <span className="block text-page-muted">
+        <span className="block text-fg-2">
           {vi.afterlife.rank} {role.rankName} ({role.rankNo}/{role.ranks})
           {role.reigning && <span className="ml-2 rounded bg-violet-900 px-1.5 py-0.5 text-xs text-violet-200">{vi.afterlife.reigning}</span>}
         </span>
@@ -141,18 +149,18 @@ export function QuestLog({ life }: { life: LifeView }) {
   const quests = life.quests ?? [];
   if (quests.length === 0) return null;
   return (
-    <section aria-label={vi.afterlife.questsTitle} className="space-y-1">
+    <section aria-label={vi.afterlife.questsTitle} className="play-panel space-y-1">
       <h2 className="font-semibold">{vi.afterlife.questsTitle}</h2>
       <ul className="space-y-1 text-sm">
         {quests.map((q) => (
           <li key={q.id}>
             <span className="font-medium">{q.name}</span>{" "}
-            <span className="text-xs text-page-muted">({label(vi.afterlife.questStates, q.state)})</span>
-            <ol className="ml-4 list-decimal text-xs text-page-muted">
+            <span className="text-xs text-fg-2">({label(vi.afterlife.questStates, q.state)})</span>
+            <ol className="ml-4 list-decimal text-xs text-fg-2">
               {q.played.map((p, i) => (
                 <li key={i}>{p}</li>
               ))}
-              {q.current && <li className="text-page-violet">{q.current}</li>}
+              {q.current && <li className="text-accent">{q.current}</li>}
             </ol>
           </li>
         ))}
@@ -165,14 +173,14 @@ export function QuestLog({ life }: { life: LifeView }) {
 export function LivingList({ living, starving }: { living: Figure[]; starving: boolean }) {
   if (living.length === 0 && !starving) return null;
   return (
-    <section aria-label={vi.living.title} className="space-y-1">
+    <section aria-label={vi.living.title} className="play-panel space-y-1">
       <h2 className="font-semibold">{vi.living.title}</h2>
-      {starving && <p className="text-sm text-page-error">{vi.living.starving}</p>}
+      {starving && <p className="text-sm tone-hardship">{vi.living.starving}</p>}
       <ul className="space-y-1 text-sm">
         {living.map((f) => (
-          <li key={f.id} className={f.alive ? "" : "text-page-muted line-through"}>
+          <li key={f.id} className={f.alive ? "" : "text-fg-2 line-through"}>
             <span className="font-medium">{f.name}</span>{" "}
-            <span className="text-page-muted">
+            <span className="text-fg-2">
               {f.generation > 0 ? (vi.living.generations[f.generation] || ` `) : label(vi.roles, f.role)}, {f.age} {vi.figures.age}
               {f.alive ? "" : ` ()`}
             </span>
@@ -191,18 +199,18 @@ export function LivingList({ living, starving }: { living: Figure[]; starving: b
 export function FigureList({ roster, year }: { roster: Roster | null; year: number }) {
   const passed = Math.max(0, year - (roster?.year ?? year));
   return (
-    <section aria-label={vi.figures.title} className="space-y-1">
+    <section aria-label={vi.figures.title} className="play-panel space-y-1">
       <h2 className="font-semibold">{vi.figures.title}</h2>
       <ul className="space-y-1 text-sm">
         {(roster?.figures ?? []).map((f: Figure) => (
-          <li key={f.id} className={f.alive ? "" : "text-page-muted line-through"}>
+          <li key={f.id} className={f.alive ? "" : "text-fg-2 line-through"}>
             <span className="font-medium">{f.name}</span>{" "}
-            <span className="text-page-muted">
+            <span className="text-fg-2">
               {label(vi.roles, f.role)}, {f.alive ? f.age + passed : f.age} {vi.figures.age}
               {f.alive ? "" : ` (${vi.figures.dead})`}
             </span>
             {f.alive && (
-              <span className="block text-xs text-page-muted">
+              <span className="block text-xs text-fg-2">
                 {vi.figures.attachment} {f.attachment} · {vi.figures.loyalty} {f.loyalty}
               </span>
             )}

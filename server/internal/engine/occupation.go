@@ -217,7 +217,7 @@ func (l *Life) jobOfferDecision(ev *content.Event, picture *Picture) *Decision {
 		choices = append(choices, ChoiceOption{ID: jobChoicePrefix + offer.ID, Label: offer.Name, Risk: RiskLow})
 	}
 	decline := ev.Choices[0]
-	choices = append(choices, ChoiceOption{ID: decline.ID, Label: decline.Label, Risk: l.riskOf(decline.Outcomes)})
+	choices = append(choices, ChoiceOption{ID: decline.ID, Label: decline.Label, Risk: l.riskOf(decline.Outcomes), Effects: outcomeHints(l.env(), decline.Outcomes)})
 	return &Decision{EventID: ev.ID, Title: ev.Title, Text: ev.Text, Choices: choices, Picture: picture}
 }
 

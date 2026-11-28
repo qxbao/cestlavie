@@ -1,6 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { playerError, type Api, type GameApi } from "./api";
+import "./death/death.css";
+import { strings } from "./death/strings";
 import type { ChronicleLife, ChronicleSoul, Legacy } from "./gen/cestlavie/v1/life_pb";
 import { LifeIdentity } from "./Identity";
 import { label, vi } from "./i18n";
@@ -16,12 +18,12 @@ function LegacyBars({ legacy }: { legacy: Legacy }) {
     ["historicalMark", legacy.historicalMark],
   ];
   return (
-    <dl className="mt-2 grid grid-cols-1 gap-1 sm:grid-cols-2" aria-label={vi.legacyTitle}>
+    <dl className="mt-3 grid grid-cols-1 gap-x-4 gap-y-1 sm:grid-cols-2" aria-label={vi.legacyTitle}>
       {axes.map(([key, v]) => (
-        <div key={key} className="flex items-center gap-2 text-sm">
-          <dt className="w-28 shrink-0 text-page-muted">{vi.legacy[key]}</dt>
-          <dd className="h-2 flex-1 rounded bg-page-track" title={`${v}`}>
-            <div className="h-2 rounded bg-amber-500" style={{ width: `${v}%` }} />
+        <div key={key} className="flex items-center gap-2 text-xs">
+          <dt className="w-24 shrink-0 text-fg-2">{vi.legacy[key]}</dt>
+          <dd className="h-2 flex-1 bg-surface-2 outline outline-1 outline-line" title={`${v}`}>
+            <div className="h-full bg-hoe" style={{ width: `${v}%` }} />
           </dd>
         </div>
       ))}
@@ -29,81 +31,130 @@ function LegacyBars({ legacy }: { legacy: Legacy }) {
   );
 }
 
+/** One Life as a page of the ledger: portrait, where and when, the Afterlife it went through, the ending and Legacy. */
 export function ChronicleLifeCard({ life, action }: { life: ChronicleLife; action?: ReactNode }) {
-  const row = (name: string, value: string) =>
+  const row = (name: string, value: ReactNode) =>
     value ? (
       <div className="flex flex-wrap gap-x-2 text-sm">
-        <dt className="text-page-muted">{name}:</dt>
+        <dt className="text-fg-2">{name}:</dt>
         <dd>{value}</dd>
       </div>
     ) : null;
+  const endingName = label(vi.chronicle.endings, life.ending);
+  const worldLine = life.scenarios.length > 0
+    ? <span className="inline-flex flex-wrap gap-1">{life.scenarios.map((s) => (
+      <span key={s} className="border border-line px-1.5 text-xs">{s}</span>))}</span>
+    : vi.chronicle.noScenarios;
   return (
-    <li className="rounded border border-page-border bg-page-panel p-3 text-page-ink">
-      <h4 className="font-medium">
+    <li className="paper-sheet relative min-w-0 border border-line p-4 text-fg shadow-lg">
+      {life.ending && (
+        <span className="ledger-stamp absolute right-3 top-3 px-2 py-0.5 text-xl text-son" aria-hidden="true">{endingName}</span>
+      )}
+      <h4 className="pr-24 font-display text-xl leading-tight">
         {vi.chronicle.life} {life.no} · {vi.chronicle.kalpa} {life.kalpa} · {life.birthYear} · {life.territoryName} · {life.age} {vi.figures.age}
       </h4>
-      {life.identity && <LifeIdentity identity={life.identity} />}
-      <dl className="mt-1 space-y-0.5">
+      {life.identity && (
+        <div className="mt-3">
+          <LifeIdentity identity={life.identity} portrait={{ age: life.age }} />
+        </div>
+      )}
+      <dl className="mt-3 space-y-0.5 border-t border-line pt-3">
         {row(vi.chronicle.faith, label(vi.faiths, life.faith))}
         {row(vi.chronicle.judged, life.realmName)}
         {row(vi.chronicle.realms, life.realmNames.join(" → "))}
         {row(vi.chronicle.role, [life.roleName, life.rankName].filter(Boolean).join(" · "))}
-        {row(vi.chronicle.ending, label(vi.chronicle.endings, life.ending))}
-        {row(vi.chronicle.worldLine, life.scenarios.length > 0 ? life.scenarios.join(", ") : vi.chronicle.noScenarios)}
+        {row(vi.chronicle.ending, endingName)}
+        {row(vi.chronicle.worldLine, worldLine)}
       </dl>
       {life.legacy && <LegacyBars legacy={life.legacy} />}
-      {action}
+      {action && <div className="mt-3">{action}</div>}
     </li>
   );
 }
 
-function SoulEntry({ soul, no, features }: { soul: ChronicleSoul; no: number; features?: GameApi }) {
+function SoulBook({ no, soul, open, onOpen }: { no: number; soul: ChronicleSoul; open: boolean; onOpen: () => void }) {
+  const abided = soul.status === "abided";
+  const height = Math.min(11, 7 + soul.lives.length * 0.6);
   return (
-    <li className="space-y-2">
-      <h3 className="font-semibold">
+    <li>
+      <button
+        type="button"
+        aria-pressed={open}
+        aria-label={strings.shelf.open(no)}
+        title={`${vi.cycle.soul} ${no} · ${label(vi.cycle.status, soul.status)}`}
+        onClick={onOpen}
+        className={`soul-book flex w-11 items-center justify-between gap-2 border-x-4 px-1 py-3 font-display text-lg ${abided
+          ? "border-gold/60 bg-gold text-lacquer" : "border-lacquer-rule bg-cham text-eggshell"}`}
+        style={{ height: `${height}rem` }}
+      >
+        <span aria-hidden="true">{strings.shelf.soulNo(no)}</span>
+        <span aria-hidden="true" className="font-pixel text-base opacity-80">{soul.lives.length}</span>
+      </button>
+    </li>
+  );
+}
+
+function SoulPages({ soul, no, features }: { soul: ChronicleSoul; no: number; features?: GameApi }) {
+  return (
+    <section aria-label={strings.shelf.soulNo(no)} className="space-y-3">
+      <h2 className="font-display text-2xl text-gold">
         {vi.cycle.soul} {no} · {label(vi.cycle.status, soul.status)}
-        <span className="ml-2 text-sm font-normal text-page-muted">
-          {vi.chronicle.kalpa} {soul.kalpa}
+        <span className="ml-3 font-sans text-sm font-normal text-fg-2">
+          {vi.chronicle.kalpa} {soul.kalpa} · {strings.shelf.lives(soul.lives.length)}
         </span>
         {soul.closedAt && (
-          <span className="ml-2 text-sm font-normal text-page-muted">
+          <span className="ml-3 font-sans text-sm font-normal text-fg-2">
             {vi.chronicle.closed} {soul.closedAt.slice(0, 10)}
           </span>
         )}
-      </h3>
-      <ol className="space-y-2" aria-label={`${vi.chronicle.title} ${no}`}>
+      </h2>
+      <ol className="grid gap-4 lg:grid-cols-2" aria-label={`${vi.chronicle.title} ${no}`}>
         {soul.lives.map((l) => (
           <ChronicleLifeCard key={l.no} life={l} action={features && (
             <ShareLifeButton api={features} lifeId={soul.lifeId} lifeNo={l.no} displayedYear={l.birthYear + l.age} />
           )} />
         ))}
       </ol>
-    </li>
+    </section>
   );
 }
 
-/** The Chronicle: every Soul of the account that Dissolved or Abided, with each of its Lives. */
+/** The Chronicle: a shelf with a book for every Soul of the account that Dissolved or Abided; opening one lays out its Lives. */
 export function Chronicle({ api, onBack, features }: { api: Api; onBack: () => void; features?: GameApi }) {
   const { data, isPending, error } = useQuery({ queryKey: ["chronicle"], queryFn: () => api.getChronicle({}), retry: false });
   // A Soul keeps the number it has in the account's list (creation order), open or closed.
   const souls = useQuery({ queryKey: ["souls"], queryFn: () => api.listSouls({}), retry: false });
   const numbers = new Map((souls.data?.souls ?? []).map((s, i) => [s.lifeId, i + 1]));
+  const [picked, setPicked] = useState<string>();
+  const list = data?.souls ?? [];
+  const open = list.find((s) => s.lifeId === picked) ?? list[0];
+  const noOf = (s: ChronicleSoul) => numbers.get(s.lifeId) ?? list.indexOf(s) + 1;
   return (
-    <main className="mx-auto max-w-2xl space-y-4 p-4 md:p-8" aria-label={vi.chronicle.title}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-semibold">{vi.chronicle.title}</h1>
-        <button className="rounded border border-page-border px-3 py-1" onClick={onBack}>
-          {vi.chronicle.back}
-        </button>
+    <main className="lacquer-ground flex min-h-0 flex-1 flex-col overflow-y-auto" aria-label={vi.chronicle.title}>
+      <div className="mx-auto w-full max-w-5xl space-y-6 p-4 md:p-8">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h1 className="font-display text-3xl text-gold md:text-4xl">{vi.chronicle.title}</h1>
+          <button className="border border-line px-3 py-1 text-fg-2 hover:text-fg" onClick={onBack}>
+            {vi.chronicle.back}
+          </button>
+        </div>
+        {isPending && <p className="text-fg-2">…</p>}
+        {error && <p role="alert" className="text-page-error">{playerError(error, vi.chronicle.loadFailed)}</p>}
+        {data && list.length === 0 && <p className="font-display text-xl italic text-fg-2">{vi.chronicle.empty}</p>}
+        {list.length > 0 && (
+          <>
+            <section aria-label={strings.shelf.title}>
+              <ul className="flex flex-wrap items-end gap-2 px-2 pt-6">
+                {list.map((s) => (
+                  <SoulBook key={s.lifeId} no={noOf(s)} soul={s} open={s === open} onOpen={() => setPicked(s.lifeId)} />
+                ))}
+              </ul>
+              <div className="shelf-plank" aria-hidden="true" />
+            </section>
+            {open && <SoulPages key={open.lifeId} soul={open} no={noOf(open)} features={features} />}
+          </>
+        )}
       </div>
-      {isPending && <p className="text-page-muted">…</p>}
-      {error && <p role="alert" className="text-page-error">{playerError(error, vi.chronicle.loadFailed)}</p>}
-      {data && data.souls.length === 0 && <p className="text-page-muted">{vi.chronicle.empty}</p>}
-      <ul className="space-y-6">
-        {(data?.souls ?? []).map((s, i) => (
-          <SoulEntry key={s.lifeId} soul={s} no={numbers.get(s.lifeId) ?? i + 1} features={features} />
-        ))}
-      </ul>
     </main>
   );
 }

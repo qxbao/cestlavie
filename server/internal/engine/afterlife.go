@@ -536,7 +536,7 @@ func (a *Afterlife) decisionOf(e *content.Event) *Decision {
 	d := &Decision{EventID: e.ID, Title: e.Title, Text: e.Text, Picture: a.picture(e.Scene)}
 	env := a.env()
 	for _, c := range e.Choices {
-		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes)})
+		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes), Effects: outcomeHints(env, c.Outcomes)})
 	}
 	return d
 }

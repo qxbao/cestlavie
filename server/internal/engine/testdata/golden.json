@@ -331,12 +331,24 @@
       {
        "id": "first",
        "label": "Đợi cạnh gói đồ",
-       "risk": "low"
+       "risk": "low",
+       "effects": [
+        {
+         "key": "relations",
+         "direction": 1
+        }
+       ]
       },
       {
        "id": "second",
        "label": "Bán chỗ ngồi của người gửi gói đồ",
-       "risk": "low"
+       "risk": "low",
+       "effects": [
+        {
+         "key": "money",
+         "direction": 1
+        }
+       ]
       }
      ],
      "scene_picture": {
@@ -1172,12 +1184,32 @@
       {
        "id": "first",
        "label": "Góp cùng nhà bên còn thiếu",
-       "risk": "low"
+       "risk": "low",
+       "effects": [
+        {
+         "key": "money",
+         "direction": -1
+        },
+        {
+         "key": "relations",
+         "direction": 1
+        }
+       ]
       },
       {
        "id": "second",
        "label": "Đưa giấy cũ làm bằng",
-       "risk": "low"
+       "risk": "low",
+       "effects": [
+        {
+         "key": "money",
+         "direction": 2
+        },
+        {
+         "key": "heat",
+         "direction": 1
+        }
+       ]
       }
      ],
      "scene_picture": {
@@ -1357,12 +1389,32 @@
       {
        "id": "rest",
        "label": "Nghỉ ngơi, chữa trị cho đến nơi",
-       "risk": "low"
+       "risk": "low",
+       "effects": [
+        {
+         "key": "money",
+         "direction": -1
+        },
+        {
+         "key": "health",
+         "direction": 1
+        }
+       ]
       },
       {
        "id": "push",
        "label": "Gượng làm việc tiếp",
-       "risk": "medium"
+       "risk": "medium",
+       "effects": [
+        {
+         "key": "money",
+         "direction": 1
+        },
+        {
+         "key": "health",
+         "direction": -1
+        }
+       ]
       }
      ],
      "scene_picture": {
@@ -3443,7 +3495,13 @@
        {
         "id": "carry",
         "label": "Xách đồ phụ một tay",
-        "risk": "low"
+        "risk": "low",
+        "effects": [
+         {
+          "key": "money",
+          "direction": 1
+         }
+        ]
        },
        {
         "id": "wander",
@@ -4738,7 +4796,13 @@
        {
         "id": "accept",
         "label": "Nhận lời giúp đỡ",
-        "risk": "low"
+        "risk": "low",
+        "effects": [
+         {
+          "key": "relations",
+          "direction": 1
+         }
+        ]
        },
        {
         "id": "decline",
@@ -5871,12 +5935,36 @@
        {
         "id": "bribe",
         "label": "Đút lót",
-        "risk": "medium"
+        "risk": "medium",
+        "effects": [
+         {
+          "key": "money",
+          "direction": -2
+         },
+         {
+          "key": "heat",
+          "direction": 1
+         },
+         {
+          "key": "power",
+          "direction": 1
+         }
+        ]
        },
        {
         "id": "queue",
         "label": "Xếp hàng chờ",
-        "risk": "low"
+        "risk": "low",
+        "effects": [
+         {
+          "key": "money",
+          "direction": -1
+         },
+         {
+          "key": "happiness",
+          "direction": -1
+         }
+        ]
        }
       ],
       "scene_picture": {
@@ -6119,12 +6207,32 @@
        {
         "id": "invest",
         "label": "Đem đi đầu tư",
-        "risk": "high"
+        "risk": "high",
+        "effects": [
+         {
+          "key": "money",
+          "direction": 1
+         }
+        ]
        },
        {
         "id": "spend",
         "label": "Sắm sửa cho mình và gia đình",
-        "risk": "low"
+        "risk": "low",
+        "effects": [
+         {
+          "key": "happiness",
+          "direction": 1
+         },
+         {
+          "key": "money",
+          "direction": -1
+         },
+         {
+          "key": "relations",
+          "direction": 1
+         }
+        ]
        }
       ],
       "scene_picture": {
@@ -6661,7 +6769,13 @@
        {
         "id": "face",
         "label": "Nhìn thẳng, không quay đi",
-        "risk": ""
+        "risk": "",
+        "effects": [
+         {
+          "key": "sin",
+          "direction": -1
+         }
+        ]
        },
        {
         "id": "excuse",
@@ -6764,12 +6878,24 @@
        {
         "id": "speak",
         "label": "Ngồi xuống và xin lỗi",
-        "risk": ""
+        "risk": "",
+        "effects": [
+         {
+          "key": "sin",
+          "direction": -1
+         }
+        ]
        },
        {
         "id": "silent",
         "label": "Ngồi im bên người ấy",
-        "risk": ""
+        "risk": "",
+        "effects": [
+         {
+          "key": "sin",
+          "direction": -1
+         }
+        ]
        }
       ],
       "scene": "quest",
@@ -6867,12 +6993,24 @@
        {
         "id": "all",
         "label": "Làm hết từng việc một",
-        "risk": ""
+        "risk": "",
+        "effects": [
+         {
+          "key": "sin",
+          "direction": -1
+         }
+        ]
        },
        {
         "id": "one",
         "label": "Làm một việc thật chu đáo",
-        "risk": ""
+        "risk": "",
+        "effects": [
+         {
+          "key": "sin",
+          "direction": -1
+         }
+        ]
        }
       ],
       "scene": "quest",
@@ -7054,12 +7192,24 @@
        {
         "id": "receive",
         "label": "Đứng im nhận lời cầu",
-        "risk": ""
+        "risk": "",
+        "effects": [
+         {
+          "key": "sin",
+          "direction": -1
+         }
+        ]
        },
        {
         "id": "bless_back",
         "label": "Thì thầm cảm ơn",
-        "risk": ""
+        "risk": "",
+        "effects": [
+         {
+          "key": "grace",
+          "direction": 1
+         }
+        ]
        }
       ],
       "scene": "crossing",
@@ -8045,12 +8195,24 @@
        {
         "id": "help",
         "label": "Phụ giúp việc nhà",
-        "risk": "low"
+        "risk": "low",
+        "effects": [
+         {
+          "key": "relations",
+          "direction": 1
+         }
+        ]
        },
        {
         "id": "play",
         "label": "Chạy ra chơi với lũ trẻ",
-        "risk": "low"
+        "risk": "low",
+        "effects": [
+         {
+          "key": "happiness",
+          "direction": 1
+         }
+        ]
        },
        {
         "id": "sneak",

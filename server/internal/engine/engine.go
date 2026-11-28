@@ -96,6 +96,8 @@ type ChoiceOption struct {
 	ID    string `json:"id"`
 	Label string `json:"label"`
 	Risk  string `json:"risk"` // low | medium | high | reckless
+	// Effects are the expected-change hints (see hints.go), strongest first.
+	Effects []ChoiceEffect `json:"effects,omitempty"`
 }
 
 // Decision is the pending decision card.
@@ -773,7 +775,7 @@ func riskIn(env content.Env, outs []content.Outcome) string {
 func (l *Life) decisionOf(e *content.Event, picture *Picture) *Decision {
 	d := &Decision{EventID: e.ID, Title: e.Title, Text: e.Text, Picture: picture}
 	for _, c := range e.Choices {
-		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: l.riskOf(c.Outcomes)})
+		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: l.riskOf(c.Outcomes), Effects: outcomeHints(l.env(), c.Outcomes)})
 	}
 	return d
 }

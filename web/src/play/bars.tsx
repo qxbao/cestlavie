@@ -1,39 +1,66 @@
+import { useState } from "react";
 import type { Legacy, LifeView, Stats } from "../gen/cestlavie/v1/life_pb";
 import { vi } from "../i18n";
+import { play } from "./strings";
 
 type StatKey = keyof typeof vi.stats;
 export const STAT_KEYS = Object.keys(vi.stats) as StatKey[];
+
+/** Always shown; the others only while non-zero. Wealth is money, never a bar. */
+const CORE: StatKey[] = ["health", "happiness", "knowledge", "relations"];
+const EXTRA: StatKey[] = ["power", "renown", "heat", "underworld", "devotion"];
 
 /** Bar fill in percent; Renown runs from −100 to 100. */
 export function fill(key: StatKey, v: number): number {
   return key === "renown" ? (v + 100) / 2 : v;
 }
 
-export function ValueBar({ value, percent = value, color }: { value: number; percent?: number; color: string }) {
+/** A bar. A centred bar (Renown, −100..100) fills from the middle: 0 reads as the centre, not as half full. */
+export function ValueBar({ percent, centered = false, hatched = false }: {
+  percent: number; centered?: boolean; hatched?: boolean;
+}) {
+  const p = Math.min(100, Math.max(0, percent));
+  const left = centered ? Math.min(50, p) : 0;
+  const width = centered ? Math.abs(p - 50) : p;
   return (
-    <>
-      <span aria-hidden="true" className="h-2 flex-1 rounded bg-page-track">
-        <span className={`block h-full rounded ${color}`} style={{ width: `${percent}%` }} />
-      </span>
-      <span className="min-w-[4ch] text-right text-xs tabular-nums text-page-ink">{value}</span>
-    </>
+    <span aria-hidden="true" className="stat-track block flex-1">
+      <span className={`stat-fill ${hatched ? "stat-hatched" : ""}`} style={{ left: `${left}%`, width: `${width}%` }} />
+      {centered && <span className="stat-centre" />}
+    </span>
+  );
+}
+
+/** One labelled stat: bar slides, value in VT323, and a +n/−n flash when it changes. */
+function StatRow({ id, name, value, percent, centered, hatched, tone }: {
+  id: string; name: string; value: number; percent: number; centered?: boolean; hatched?: boolean; tone: string;
+}) {
+  const [shown, setShown] = useState(value);
+  const [flash, setFlash] = useState<{ delta: number; n: number } | null>(null);
+  if (shown !== value) {
+    setShown(value);
+    setFlash((f) => ({ delta: value - shown, n: (f?.n ?? 0) + 1 }));
+  }
+  return (
+    <div className={`relative grid grid-cols-[minmax(5.5rem,38%)_minmax(0,1fr)] items-center gap-2 ${tone}`} data-stat={id}>
+      <dt className="text-sm text-fg-2">{name}</dt>
+      <dd className="flex items-center gap-2" title={`${value}`}>
+        <ValueBar percent={percent} centered={centered} hatched={hatched} />
+        <span className="stat-value w-[3.5ch] text-right text-fg">{value}</span>
+      </dd>
+      {flash && flash.delta !== 0 && (
+        <span key={flash.n} aria-hidden="true" className="stat-flash">{flash.delta > 0 ? "+" : "−"}{Math.abs(flash.delta)}</span>
+      )}
+    </div>
   );
 }
 
 /** The Cosmology stats of the Afterlife (and the shared past-life memory), with their display names. */
 export function RealmStatBars({ life, values }: { life: LifeView; values?: Record<string, number> }) {
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3" aria-label={life.realm?.name}>
+    <dl className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-1" aria-label={life.realm?.name || play.stats.realmLabel}>
       {(life.realm?.stats ?? []).map((st) => {
         const v = values?.[st.id] ?? st.value;
-        return (
-          <div key={st.id}>
-            <dt className="text-xs text-page-muted">{st.name}</dt>
-            <dd className="flex items-center gap-2">
-              <ValueBar value={v} color="bg-page-violet" />
-            </dd>
-          </div>
-        );
+        return <StatRow key={st.id} id={st.id} name={st.name} value={v} percent={v} tone="stat-realm" />;
       })}
     </dl>
   );
@@ -41,18 +68,14 @@ export function RealmStatBars({ life, values }: { life: LifeView; values?: Recor
 
 export function StatBars({ stats }: { stats?: Stats }) {
   if (!stats) return null;
+  const keys = [...CORE, ...EXTRA.filter((key) => (stats[key] ?? 0) !== 0)];
   return (
-    <dl className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
-      {STAT_KEYS.map((key) => {
+    <dl className="grid gap-x-6 gap-y-1.5 sm:grid-cols-2 lg:grid-cols-1" aria-label={play.stats.label}>
+      {keys.map((key) => {
         const value = stats[key] ?? 0;
         return (
-          <div key={key}>
-            <dt className="text-xs text-page-muted">{vi.stats[key]}</dt>
-            <dd className="flex items-center gap-2" title={`${value}`}>
-              <ValueBar value={value} percent={fill(key, value)}
-                color={key === "heat" ? "bg-page-error" : "bg-page-amber"} />
-            </dd>
-          </div>
+          <StatRow key={key} id={key} name={vi.stats[key]} value={value} percent={fill(key, value)}
+            centered={key === "renown"} hatched={key === "heat"} tone={`stat-${key}`} />
         );
       })}
     </dl>
@@ -61,14 +84,13 @@ export function StatBars({ stats }: { stats?: Stats }) {
 
 export function SkillBars({ skills }: { skills: Record<string, number> }) {
   return (
-    <section aria-label={vi.skillsTitle} className="space-y-1">
-      <h2 className="font-semibold">{vi.skillsTitle}</h2>
-      {Object.entries(vi.skills).map(([id, name]) => (
-        <div key={id} className="flex items-center gap-2 text-sm">
-          <span className="w-24 shrink-0 text-page-muted">{name}</span>
-          <ValueBar value={skills[id] ?? 0} color="bg-page-sky" />
-        </div>
-      ))}
+    <section aria-label={vi.skillsTitle} className="play-panel">
+      <h2>{vi.skillsTitle}</h2>
+      <dl className="space-y-1.5">
+        {Object.entries(vi.skills).map(([id, name]) => (
+          <StatRow key={id} id={id} name={name} value={skills[id] ?? 0} percent={skills[id] ?? 0} tone="stat-skill" />
+        ))}
+      </dl>
     </section>
   );
 }
@@ -83,16 +105,11 @@ export function LegacyPanel({ legacy }: { legacy: Legacy }) {
     ["historicalMark", legacy.historicalMark],
   ];
   return (
-    <section aria-label={vi.legacyTitle} className="mt-6 text-left">
-      <h2 className="font-semibold">{vi.legacyTitle}</h2>
-      <dl className="mt-2 space-y-2">
+    <section aria-label={vi.legacyTitle} className="play-panel text-left">
+      <h2>{vi.legacyTitle}</h2>
+      <dl className="mt-2 space-y-1.5">
         {axes.map(([key, v]) => (
-          <div key={key} className="flex items-center gap-3 text-sm">
-            <dt className="w-32 shrink-0 text-page-muted">{vi.legacy[key]}</dt>
-            <dd className="flex flex-1 items-center gap-2">
-              <ValueBar value={v} color="bg-page-amber" />
-            </dd>
-          </div>
+          <StatRow key={key} id={key} name={vi.legacy[key]} value={v} percent={v} tone="stat-legacy" />
         ))}
       </dl>
     </section>

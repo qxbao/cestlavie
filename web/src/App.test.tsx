@@ -3,7 +3,6 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { afterEach, expect, test, vi as clock } from "vitest";
 import axe from "axe-core";
 import { App } from "./App";
-import { WelcomeGate } from "./WelcomeGate";
 import { vi } from "./i18n";
 import type { Api } from "./api";
 import { MS_PER_YEAR } from "./useLifeRun";
@@ -430,25 +429,19 @@ const fake = {
 test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate → Imprint drop → next Life", async () => {
   expect(MS_PER_YEAR).toBe(15_000);
   window.localStorage.clear();
-  const mountGame = () => render(
+  const { container, unmount } = render(
     <QueryClientProvider client={new QueryClient({ defaultOptions: { mutations: { retry: false } } })}>
-      <WelcomeGate>{(openWelcome) => <App api={fake} msPerYear={150} onOpenWelcome={openWelcome} />}</WelcomeGate>
+      <App api={fake} msPerYear={150} />
     </QueryClientProvider>,
   );
-  const firstVisit = mountGame();
-  expect(screen.getByRole("heading", { name: /18\+/ })).toBeTruthy();
-  await expectAccessible(firstVisit.container);
-  expect(screen.queryByRole("button", { name: "Bắt đầu Kiếp" })).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Tôi đã đọc" }));
-  expect(document.activeElement).toBe(screen.getByRole("heading", { name: "C'est la vie" }));
-  firstVisit.unmount();
-  const { container, unmount } = mountGame();
-  expect(screen.queryByRole("heading", { name: /18\+/ })).toBeNull();
-  fireEvent.click(screen.getByRole("button", { name: "Giới thiệu và cảnh báo nội dung" }));
-  expect(screen.getByRole("heading", { name: /18\+/ })).toBeTruthy();
-  fireEvent.click(screen.getByRole("button", { name: "Về trang đầu" }));
+  // The 18+ note sits next to the Start button and never blocks it; the full text is behind a disclosure.
+  expect(screen.getByText(/Dành cho người từ 18 tuổi/)).toBeTruthy();
+  expect(screen.getByText("Giới thiệu và cảnh báo nội dung")).toBeTruthy();
+  await expectAccessible(container);
   fireEvent.change(screen.getByLabelText("Tên Kiếp đầu (không bắt buộc)"), { target: { value: "An Bình" } });
-  fireEvent.click(screen.getByText("Bắt đầu Kiếp"));
+  fireEvent.click(screen.getByRole("button", { name: "Đầu thai" }));
+  // The birth sequence stands before play and holds the clock until the page is turned.
+  fireEvent.click(await screen.findByRole("button", { name: "Bắt đầu Kiếp này" }));
   expect(await screen.findByText("An Bình")).toBeTruthy();
   expect(screen.getByRole("img", { name: "Chân dung của bạn, 0 tuổi" })).toBeTruthy();
 
@@ -456,12 +449,6 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   // trade is closed in 1900, and the explanation of an automatic outcome shows in the feed.
   expect(await screen.findByText("Bạn chào đời.")).toBeTruthy();
   expect(screen.getByRole("img", { name: "Cảnh trong Kiếp", description: /làng quê.*ban đêm.*trời mưa/ })).toBeTruthy();
-  const drawer = screen.getByRole("button", { name: "Thông tin về Kiếp" });
-  expect(drawer.getAttribute("aria-expanded")).toBe("false");
-  fireEvent.click(drawer);
-  expect(drawer.getAttribute("aria-expanded")).toBe("true");
-  fireEvent.click(screen.getByRole("button", { name: "Đóng thông tin về Kiếp" }));
-  expect(drawer.getAttribute("aria-expanded")).toBe("false");
   const lifeMap = within(screen.getByRole("region", { name: "Bản đồ Kiếp" }));
   expect(lifeMap.getAllByRole("listitem")).toHaveLength(1);
   expect(lifeMap.getByLabelText("1900 · Hạnh phúc 50")).toBeTruthy();
@@ -512,10 +499,10 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(feed.getByText("Phần trên 3.000 đến 10.000 đơn vị tiền cũ được đổi theo tỷ lệ 1,5 đổi 1.")).toBeTruthy();
   expect(feed.getByText("Phần trên 10.000 đơn vị tiền cũ được đổi theo tỷ lệ 2 đổi 1.")).toBeTruthy();
   expect(screen.getByRole("region", { name: "Nghề nghiệp" }).textContent).toContain("Thợ cả");
-  const focus = screen.getByRole<HTMLSelectElement>("combobox", { name: "Trọng tâm" });
-  fireEvent.change(focus, { target: { value: "health" } });
+  const focus = within(screen.getByRole("group", { name: "Trọng tâm" })).getByRole("button", { name: /^Sức khỏe/ });
+  fireEvent.click(focus);
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
-  expect(focus.value).toBe("health");
+  expect(focus.getAttribute("aria-pressed")).toBe("true");
   expect(fake.workCalls).toEqual([expect.objectContaining({ atYear: 1901, action: "focus", target: "health" })]);
   expect((screen.getAllByRole("option", { name: "Buôn bán" })[0] as HTMLOptionElement).disabled).toBe(false);
   fireEvent.change(screen.getByLabelText("Chính"), { target: { value: "trade" } });
@@ -527,7 +514,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   const card = await screen.findByRole("region", { name: "Thẻ quyết định" });
   expect(card.contains(document.activeElement)).toBe(true);
   const yearsIn = (list: HTMLElement) =>
-    within(list).getAllByRole("listitem").map((line) => line.firstChild?.textContent ?? "").filter((text) => /^\d+$/.test(text));
+    within(list).getAllByRole("listitem").map((line) => line.firstChild?.textContent ?? "").filter((text) => /^\d+$/.test(text)).reverse(); // the ledger is newest first
   expect(yearsIn(yearFeed)).toEqual(["1900", "1901", "1902"]);
   expect(lifeMap.getAllByRole("listitem")).toHaveLength(3);
   expect(lifeMap.getByLabelText("1901 · Hạnh phúc 35").style.backgroundColor)
@@ -648,7 +635,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(yearsIn(afterlifeFeed).at(-1)).toBe("1");
   fireEvent.click(skipAfterlife);
   const crossing = await screen.findByRole("region", { name: "Cảnh dương gian" });
-  expect(yearsIn(afterlifeFeed).slice(-3)).toEqual(["1", "2", "3"]);
+  expect(yearsIn(afterlifeFeed).slice(-2)).toEqual(["1", "3"]); // the fake's year 2 is quiet and leaves no ledger line
   expect(fake.afterlifeCursors).toEqual([3, 3, 4]);
   expect(screen.getByRole("region", { name: "Vai trò" }).textContent).toContain("Âm sai (2/3)");
   const rankedPortrait = "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Âm sai";
@@ -680,7 +667,8 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(drop.textContent).toContain("Phúc ấm");
   fireEvent.click(screen.getByText("Buông bỏ Vết hằn khổ đau"));
 
-  // The next Life starts, carrying the Imprints.
+  // The next Life starts with its own birth page, carrying the Imprints.
+  fireEvent.click(await screen.findByRole("button", { name: "Bắt đầu Kiếp này" }));
   expect(await screen.findByText("Bạn chào đời lần nữa.")).toBeTruthy();
   expect(screen.queryByText(/^Bảng này ghi/)).toBeNull();
   const rebornMap = within(screen.getByRole("region", { name: "Bản đồ Kiếp" }));

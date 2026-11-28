@@ -1612,7 +1612,7 @@ func (x *ChoiceOption) GetEffects() []*ChoiceEffect {
 // option's outcome table. Exact numbers are never sent.
 type ChoiceEffect struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// A Stats field name ("health", "happiness", "knowledge", "relationships", "power", "renown",
+	// A Stats field name ("health", "happiness", "knowledge", "relations", "power", "renown",
 	// "heat", "underworld", "devotion", "wealth"), "money", or a Realm stat id in the Afterlife.
 	Key string `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
 	// +1 / -1 for a mild expected change, +2 / -2 for a strong one.

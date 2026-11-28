@@ -1,0 +1,101 @@
+import type { Entry, Year } from "../gen/cestlavie/v1/life_pb";
+import type { ScenePicture } from "../scene/SceneView";
+import type { FeedItem } from "../useLifeRun";
+import { strings } from "./strings";
+
+export type MomentKind = "birth" | "milestone" | "hardship" | "choice" | "death";
+
+/** One highlight of the Life: a diorama, the age and one line. */
+export interface Moment {
+  id: string;
+  year: number;
+  age: number;
+  picture: ScenePicture;
+  kicker: string;
+  line: string;
+  kind: MomentKind;
+}
+
+/** At most this many moments are shown, the birth and the death included. */
+export const MAX_MOMENTS = 8;
+const MAX_PICKS = MAX_MOMENTS - 2;
+
+const magnitude = (entry: Entry) => entry.effects.reduce((sum, effect) => sum + Math.abs(effect.delta), 0);
+const loss = (entry: Entry) => entry.effects.reduce((sum, effect) => sum + Math.min(effect.delta, 0), 0);
+
+/** The entry of a year that matters most: the one that moved the stats furthest. */
+function strongest(year: Year): Entry | undefined {
+  let best: Entry | undefined;
+  for (const entry of year.entries) {
+    if (!entry.text.trim()) continue;
+    if (!best || magnitude(entry) > magnitude(best)) best = entry;
+  }
+  return best;
+}
+
+interface Candidate {
+  year: Year;
+  entry: Entry;
+  score: number;
+  line: string;
+  kicker: string;
+  kind: MomentKind;
+}
+
+function candidateOf(item: FeedItem & { kind: "year" }, outcome?: Entry[]): Candidate | undefined {
+  const { year } = item;
+  const entry = strongest(year);
+  if (!entry) return undefined;
+  const decision = year.decision;
+  // A decision card is followed by the outcome of the choice; that is the line worth remembering.
+  const taken = decision ? outcome?.find((e) => e.text.trim()) : undefined;
+  const shown = taken ?? entry;
+  const hardship = year.entries.reduce((sum, e) => sum + loss(e), 0);
+  const score = year.entries.reduce((sum, e) => sum + magnitude(e), 0) + (decision ? 8 : 0) + (taken ? magnitude(taken) : 0);
+  const kind: MomentKind = decision ? "choice" : hardship <= -12 ? "hardship" : "milestone";
+  return { year, entry, score, line: shown.text.trim(), kicker: decision?.title || shown.title || strings.kinds[kind], kind };
+}
+
+/**
+ * Picks the moments to look back on from the feed of the Life that has just ended: its birth, up to six
+ * highlights spread over its years (the biggest swings, hardships and decisions taken) and its death.
+ */
+export function pickMoments(feed: FeedItem[], lifeNo: number, death: {
+  year: number; age: number; line: string; picture: ScenePicture;
+}): Moment[] {
+  const candidates: Candidate[] = [];
+  let birth: Candidate | undefined;
+  feed.forEach((item, index) => {
+    if (item.kind !== "year" || item.lifeNo !== lifeNo || item.year.realmId || item.year.died) return;
+    const next = feed[index + 1];
+    const found = candidateOf(item, next?.kind === "outcome" ? next.entries : undefined);
+    if (!found) return;
+    if (!birth && found.year.age === 0) birth = found;
+    else if (found.year.age > 0) candidates.push(found);
+  });
+
+  const picks: Candidate[] = [];
+  const count = Math.min(MAX_PICKS - (birth ? 1 : 0), candidates.length);
+  for (let slice = 0; slice < count; slice++) {
+    const from = Math.floor((slice * candidates.length) / count);
+    const to = Math.floor(((slice + 1) * candidates.length) / count);
+    let best: Candidate | undefined;
+    for (const c of candidates.slice(from, to)) if (!best || c.score > best.score) best = c;
+    if (best) picks.push(best);
+  }
+
+  const moments: Moment[] = [...(birth ? [birth] : []), ...picks].map((c) => ({
+    id: `${c.year.year}`,
+    year: c.year.year,
+    age: c.year.age,
+    picture: c.year.picture ?? { kind: "life" },
+    kicker: c === birth ? strings.kinds.birth : c.kicker,
+    line: c.line,
+    kind: c === birth ? "birth" : c.kind,
+  }));
+  moments.push({
+    id: "death", year: death.year, age: death.age, picture: death.picture,
+    kicker: strings.kinds.death, line: death.line, kind: "death",
+  });
+  return moments;
+}

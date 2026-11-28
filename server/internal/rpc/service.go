@@ -774,6 +774,7 @@ func investmentsPB(v engine.InvestmentView, factor float64) *pb.InvestmentView {
 		out.Options = append(out.Options, &pb.SpendOption{
 			Id: s.ID, ChoiceId: s.ChoiceID, Kind: s.Kind, Title: s.Title, Risk: s.Risk, Dark: s.Dark,
 			Affordable: s.Affordable, Price: &pb.MoneyAmount{Real: s.Price, Nominal: s.Price * factor},
+			Effects: effectsPB(s.Effects),
 		})
 	}
 	return out
@@ -860,6 +861,14 @@ func picturePB(p *engine.Picture, afterlife *content.Afterlife) *pb.Picture {
 	return out
 }
 
+func effectsPB(effects []engine.ChoiceEffect) []*pb.ChoiceEffect {
+	var out []*pb.ChoiceEffect
+	for _, e := range effects {
+		out = append(out, &pb.ChoiceEffect{Key: e.Key, Direction: int32(e.Direction)})
+	}
+	return out
+}
+
 func decisionPB(d *engine.Decision, afterlife *content.Afterlife) *pb.Decision {
 	if d == nil {
 		return nil
@@ -872,7 +881,7 @@ func decisionPB(d *engine.Decision, afterlife *content.Afterlife) *pb.Decision {
 		}
 	}
 	for _, c := range d.Choices {
-		pd.Choices = append(pd.Choices, &pb.ChoiceOption{Id: c.ID, Label: c.Label, Risk: c.Risk})
+		pd.Choices = append(pd.Choices, &pb.ChoiceOption{Id: c.ID, Label: c.Label, Risk: c.Risk, Effects: effectsPB(c.Effects)})
 	}
 	return pd
 }

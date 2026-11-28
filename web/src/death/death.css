@@ -1,0 +1,243 @@
+/* The death sequence, the end of a Soul and the Chronicle: lacquer ground, paper pages, gold type
+   (docs/ui-design.md §7). Colour tokens come from styles.css; nothing here edits them. */
+
+.lacquer-ground {
+  color-scheme: dark;
+  --skin-surface: var(--color-lacquer);
+  --skin-surface-2: var(--color-lacquer-2);
+  --skin-line: var(--color-lacquer-rule);
+  --skin-fg: var(--color-eggshell);
+  --skin-fg-2: var(--color-eggshell-2);
+  --skin-accent: var(--color-gold);
+  --skin-accent-fg: var(--color-lacquer);
+  --skin-glow: var(--color-gold);
+  background:
+    radial-gradient(ellipse at 50% 0%, #2a1c12 0%, transparent 65%),
+    var(--color-lacquer);
+  color: var(--color-eggshell);
+}
+.game-shell .lacquer-ground :focus-visible {
+  outline: 2px solid var(--color-gold);
+  box-shadow: 0 0 0 2px var(--color-lacquer);
+}
+
+.paper-sheet {
+  color-scheme: light;
+  --skin-surface: var(--color-paper);
+  --skin-surface-2: var(--color-paper-2);
+  --skin-line: var(--color-rule);
+  --skin-fg: var(--color-ink);
+  --skin-fg-2: var(--color-ink-2);
+  --skin-accent: var(--color-son);
+  --skin-accent-fg: #fff6ec;
+  --skin-glow: transparent;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 27px, color-mix(in srgb, var(--color-rule) 35%, transparent) 27px 28px),
+    radial-gradient(ellipse at 20% 0%, var(--color-paper-sheen), var(--color-paper) 70%);
+  color: var(--color-ink);
+}
+.game-shell .lacquer-ground .paper-sheet :focus-visible {
+  outline: 2px solid var(--color-ink);
+  box-shadow: 0 0 0 2px var(--color-paper);
+}
+
+/* ---- Last moments ---- */
+.death-frame {
+  position: relative;
+  box-shadow: 0 0 0 3px var(--color-lacquer-rule), 0 0 0 5px #000, 0 12px 40px rgb(0 0 0 / 0.6);
+  background: #000;
+}
+.death-frame::after { /* a vignette closes in as the moments pass */
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 45%, rgb(0 0 0 / var(--vignette, 0.4)) 100%);
+}
+.death-scene {
+  transition: filter 1.2s ease;
+  filter: grayscale(var(--fade, 0)) sepia(calc(var(--fade, 0) * 0.35)) brightness(calc(1 - var(--fade, 0) * 0.25));
+}
+
+.death-layer { grid-area: 1 / 1; min-width: 0; }
+.death-in { animation: death-in 700ms ease-out both; }
+.death-out { animation: death-out 700ms ease-in both; pointer-events: none; }
+@keyframes death-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes death-out { from { opacity: 1; } to { opacity: 0; } }
+.death-rise { animation: death-rise 900ms ease-out both; }
+@keyframes death-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+/* ---- Funeral: incense and candles over the diorama ---- */
+.rite-overlay { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.rite-smoke {
+  position: absolute;
+  bottom: 22%;
+  width: 14px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(to top, rgb(236 227 207 / 0.5), transparent);
+  filter: blur(4px);
+  opacity: 0;
+  animation: smoke-rise 6s ease-in infinite;
+}
+@keyframes smoke-rise {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6, 0.8); }
+  20% { opacity: 0.6; }
+  100% { opacity: 0; transform: translate(14px, -110px) scale(2, 1.6); }
+}
+.rite-candle {
+  position: absolute;
+  bottom: 16%;
+  width: 5px;
+  height: 18px;
+  background: var(--color-eggshell);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.5);
+}
+.rite-candle::before { /* the flame */
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  width: 6px;
+  height: 9px;
+  translate: -50% 0;
+  border-radius: 50% 50% 40% 40%;
+  background: radial-gradient(ellipse at 50% 70%, #fff3c0, #f4a93b 60%, transparent 100%);
+  box-shadow: 0 0 14px 6px rgb(244 169 59 / 0.45);
+  transform-origin: 50% 100%;
+  animation: candle-flicker 1.3s ease-in-out infinite;
+}
+@keyframes candle-flicker {
+  0%, 100% { transform: scale(1, 1) rotate(0deg); opacity: 1; }
+  25% { transform: scale(0.92, 1.1) rotate(-3deg); opacity: 0.85; }
+  55% { transform: scale(1.05, 0.94) rotate(2deg); opacity: 1; }
+  80% { transform: scale(0.95, 1.06) rotate(-1deg); opacity: 0.9; }
+}
+
+/* ---- Epitaph ---- */
+.epitaph-name { text-shadow: 0 0 22px rgb(201 162 76 / 0.35); }
+.epitaph-rule { height: 1px; background: linear-gradient(to right, transparent, var(--color-gold), transparent); }
+
+/* ---- Closing: Bắc Đẩu's seal, then the vàng-mã burn ---- */
+@property --burn { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
+.burn-page {
+  --burn: 0%;
+  position: relative;
+  mask-image: radial-gradient(ellipse farthest-corner at 50% 50%,
+    #000 calc(100% - var(--burn)), transparent calc(106% - var(--burn)));
+  animation: burn-away 1500ms 1300ms ease-in forwards;
+}
+@keyframes burn-away { from { --burn: 0%; } to { --burn: 112%; } }
+.burn-glow { /* the glowing edge of the paper */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --burn: 0%;
+  background: radial-gradient(ellipse farthest-corner at 50% 50%,
+    transparent calc(96% - var(--burn)), rgb(255 120 30 / 0.9) calc(102% - var(--burn)), transparent calc(108% - var(--burn)));
+  animation: burn-away 1500ms 1300ms ease-in forwards;
+  mix-blend-mode: screen;
+}
+.ember {
+  position: absolute;
+  bottom: 10%;
+  width: 4px;
+  height: 4px;
+  background: #ffb347;
+  box-shadow: 0 0 6px 2px rgb(255 140 40 / 0.7);
+  opacity: 0;
+  animation: ember-rise 2.4s ease-out infinite;
+}
+@keyframes ember-rise {
+  0% { opacity: 0; transform: translate(0, 0); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--drift, 20px), -260px); }
+}
+
+.seal {
+  display: grid;
+  place-items: center;
+  width: 8rem;
+  aspect-ratio: 1;
+  border: 4px solid var(--color-son);
+  color: var(--color-son);
+  font-family: var(--font-pixel);
+  font-size: 1.9rem;
+  line-height: 1;
+  text-align: center;
+  letter-spacing: 0.05em;
+  background: rgb(174 43 31 / 0.08);
+  box-shadow: inset 0 0 0 3px rgb(174 43 31 / 0.25);
+  rotate: -5deg;
+  animation: seal-stamp 520ms 350ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  position: relative;
+}
+.seal::after { /* the ink spreads */
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 2px solid rgb(174 43 31 / 0.4);
+  filter: blur(2px);
+  animation: seal-ink 700ms 450ms ease-out both;
+}
+@keyframes seal-stamp {
+  from { opacity: 0; scale: 1.4; rotate: -14deg; }
+  to { opacity: 1; scale: 1; rotate: -5deg; }
+}
+@keyframes seal-ink { from { opacity: 0.9; scale: 0.85; } to { opacity: 0; scale: 1.25; } }
+
+/* ---- End of a Soul ---- */
+.mote {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--color-gold);
+  opacity: 0;
+  animation: mote-drift 7s ease-in infinite;
+}
+@keyframes mote-drift {
+  0% { opacity: 0; transform: translate(0, 0); }
+  20% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(var(--drift, 30px), -220px); }
+}
+.halo {
+  background: radial-gradient(circle, rgb(201 162 76 / 0.28), transparent 62%);
+  animation: halo-breathe 5s ease-in-out infinite;
+}
+@keyframes halo-breathe { 0%, 100% { opacity: 0.7; scale: 1; } 50% { opacity: 1; scale: 1.06; } }
+.dissolve-text { animation: dissolve-text 4s ease-out both; }
+@keyframes dissolve-text {
+  from { opacity: 0; letter-spacing: 0.35em; filter: blur(6px); }
+  to { opacity: 1; letter-spacing: 0.02em; filter: none; }
+}
+
+/* ---- Chronicle ---- */
+.shelf-plank {
+  height: 12px;
+  background: linear-gradient(#3a2c1f, #20170f);
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.5), inset 0 1px 0 rgb(201 162 76 / 0.25);
+}
+.soul-book {
+  writing-mode: vertical-rl;
+  transition: translate 160ms ease, box-shadow 160ms ease;
+}
+.soul-book:hover { translate: 0 -4px; }
+.soul-book[aria-pressed="true"] { translate: 0 -10px; box-shadow: 0 0 18px 2px rgb(201 162 76 / 0.45); }
+.ledger-stamp {
+  rotate: -6deg;
+  border: 2px solid currentColor;
+  font-family: var(--font-pixel);
+  letter-spacing: 0.06em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .death-in, .death-out, .death-rise { animation-duration: 120ms; }
+  .rite-smoke, .ember, .mote { animation: none; opacity: 0; }
+  .rite-candle::before, .halo { animation: none; }
+  .death-scene { transition: none; }
+  .seal, .seal::after { animation: none; }
+  .seal::after { opacity: 0; }
+  .dissolve-text { animation: death-in 150ms both; }
+  .burn-page, .burn-glow { animation: none; }
+}

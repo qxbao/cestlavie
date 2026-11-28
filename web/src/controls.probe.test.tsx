@@ -147,7 +147,7 @@ describe("Phase 8-1 playback controls", () => {
     await tick(5);
     const entries = scenario.lines.map((line) => screen.getByText(line));
     for (const [index, entry] of entries.slice(1).entries()) {
-      expect(entries[index]!.compareDocumentPosition(entry) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(entry.compareDocumentPosition(entries[index]!) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     }
     expect(screen.getByRole("heading", { name: scenario.card.title })).toBeTruthy();
     for (const choice of scenario.card.choices) expect(screen.getByRole("button", { name: choice.label })).toBeTruthy();

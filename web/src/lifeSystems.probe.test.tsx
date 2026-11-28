@@ -56,14 +56,17 @@ async function startLife(api: Api) {
       <App api={api} />
     </QueryClientProvider>,
   );
-  fireEvent.click(screen.getByText("Bắt đầu Kiếp"));
+  fireEvent.click(screen.getByRole("button", { name: "Đầu thai" }));
+  await act(() => vi.advanceTimersByTimeAsync(0));
+  fireEvent.click(screen.getByRole("button", { name: "Bắt đầu Kiếp này" }));
   await act(() => vi.advanceTimersByTimeAsync(0));
 }
 
 /** Distinct later years (1901…1959) visible on the page: how far the clock has played. */
 function yearsShown() {
   const text = document.body.textContent ?? "";
-  return years.slice(1).filter((y) => text.includes(String(y.year))).length;
+  // The latest year on screen (the HUD always shows the current one; quiet years leave no ledger line).
+  return years.slice(1).findLastIndex((y) => text.includes(String(y.year))) + 1;
 }
 
 /** Advances the fake clock in small steps so React can schedule each next year's timer. */

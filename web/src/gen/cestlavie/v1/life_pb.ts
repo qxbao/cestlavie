@@ -831,7 +831,7 @@ export const ChoiceOptionSchema: GenMessage<ChoiceOption> = /*@__PURE__*/
  */
 export type ChoiceEffect = Message<"cestlavie.v1.ChoiceEffect"> & {
   /**
-   * A Stats field name ("health", "happiness", "knowledge", "relationships", "power", "renown",
+   * A Stats field name ("health", "happiness", "knowledge", "relations", "power", "renown",
    * "heat", "underworld", "devotion", "wealth"), "money", or a Realm stat id in the Afterlife.
    *
    * @generated from field: string key = 1;

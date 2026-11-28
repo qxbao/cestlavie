@@ -1,0 +1,203 @@
+/* Birth sequence (docs/ui-design.md §7 Birth, §8 motion): lot drawing, Nam Tào's page unrolling, the seal. */
+.birth {
+  --t0: 4.3s; /* when the page starts: after the drum has spun and faded */
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 0.75rem;
+  overflow: hidden;
+  color: var(--color-ink);
+  background:
+    radial-gradient(ellipse at 50% 30%, #2a1d12 0%, transparent 70%),
+    var(--color-lacquer);
+}
+.birth-fast { --t0: 0s; }
+
+/* ---------- Lot drawing ---------- */
+.birth-drum {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  background: var(--color-lacquer);
+  color: var(--color-eggshell);
+  animation: birth-drum-out 0.6s ease-in 3.7s forwards;
+}
+.birth-drum-title { font-family: var(--font-display); font-style: italic; font-size: 1.5rem; animation: birth-blink 0.9s steps(2, end) infinite; }
+.birth-drum-frame {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.75rem;
+  border: 3px solid var(--color-gold);
+  background: var(--color-lacquer-2);
+  box-shadow: 0 0 0 3px var(--color-lacquer), 6px 6px 0 3px #000;
+}
+.birth-window {
+  --row: 3.2rem;
+  position: relative;
+  overflow: hidden;
+  height: var(--row);
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-eggshell);
+  mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 75%, transparent);
+}
+.birth-window-place { width: min(15rem, 52vw); font-size: 2rem; }
+.birth-window-year { width: 6.5rem; font-family: var(--font-pixel); font-weight: 400; font-size: 3rem; color: var(--color-gold); }
+.birth-reel {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: center;
+  white-space: nowrap;
+  /* Slows down like a drum losing speed, then settles on the last item. */
+  animation: birth-spin 3.2s cubic-bezier(0.08, 0.7, 0.12, 1) both;
+}
+.birth-reel li { height: var(--row); line-height: var(--row); }
+.birth-window-year .birth-reel { animation-duration: 3.4s; }
+@keyframes birth-spin {
+  from { transform: translateY(0); }
+  to { transform: translateY(calc(var(--row) * (var(--rows) - 1) * -1)); }
+}
+@keyframes birth-drum-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+@keyframes birth-blink { 50% { opacity: 0.45; } }
+.birth-skip {
+  font-size: 0.85rem;
+  padding: 0.25rem 0.8rem;
+  color: var(--color-eggshell-2);
+  border: 2px solid var(--color-lacquer-rule);
+  cursor: pointer;
+}
+.birth-skip:hover { color: var(--color-gold); border-color: var(--color-gold); }
+
+/* ---------- Nam Tào's page ---------- */
+.birth-book {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 38rem;
+  transform-origin: 0% 50%;
+}
+.birth-rod {
+  height: 1rem;
+  margin: 0 -0.6rem;
+  background: linear-gradient(#7a4a24 0 30%, #4b2c14 30% 70%, #2f1b0d 70%);
+  box-shadow: 0 3px 0 #000;
+  border-radius: 2px;
+}
+.birth-unroll {
+  display: grid;
+  grid-template-rows: 0fr;
+  animation: birth-unroll 1.3s cubic-bezier(0.3, 0.7, 0.2, 1) var(--t0) forwards;
+}
+.birth-unroll > .birth-page { overflow: hidden; min-height: 0; }
+@keyframes birth-unroll { to { grid-template-rows: 1fr; } }
+.birth-page {
+  position: relative;
+  padding: 0 1.25rem;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 1.74rem, rgb(174 43 31 / 0.16) 1.74rem 1.8rem),
+    var(--color-paper-sheen);
+  border-inline: 2px solid var(--color-rule);
+  box-shadow: inset 0 0 40px rgb(120 90 50 / 0.18);
+}
+.birth-page::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 2.4rem;
+  width: 2px;
+  background: rgb(174 43 31 / 0.35);
+}
+.birth-head { display: flex; justify-content: space-between; gap: 1rem; padding-top: 1.5rem; padding-left: 2rem; }
+.birth-kicker { font-size: 0.9rem; color: var(--color-ink-2); }
+.birth-name { font-family: var(--font-display); font-weight: 700; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.1; }
+.birth-year { font-family: var(--font-display); font-style: italic; font-size: 1.5rem; color: var(--color-son); }
+.birth-scribe { padding: 0.75rem 0 0.25rem 2rem; font-family: var(--font-display); font-style: italic; font-size: 1.15rem; color: var(--color-ink-2); }
+.birth-facts { padding: 0.5rem 0 0.5rem 2rem; display: grid; gap: 0.1rem; }
+.birth-facts > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 11rem) 1fr;
+  gap: 0.75rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px dashed var(--color-rule);
+  opacity: 0;
+  animation: birth-ink 0.5s steps(5, end) forwards;
+  animation-delay: calc(var(--t0) + 1.1s + var(--i) * 0.14s);
+}
+.birth-facts dt { font-size: 0.9rem; color: var(--color-ink-2); }
+.birth-facts dd { font-weight: 500; }
+@keyframes birth-ink {
+  from { opacity: 0; filter: blur(5px); transform: translateY(4px); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
+.birth-actions { display: flex; justify-content: center; padding: 1rem 0 1.5rem; }
+.birth-begin {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  padding: 0.75rem 2rem;
+  color: #fff6ec;
+  background: var(--color-son);
+  border: 2px solid var(--color-ink);
+  box-shadow: 0 5px 0 0 #5c130c, 0 5px 0 2px var(--color-ink);
+  cursor: pointer;
+  opacity: 0;
+  animation: birth-ink 0.5s steps(5, end) forwards;
+  animation-delay: calc(var(--t0) + 2.2s);
+}
+.birth-begin:hover { background: #c23326; }
+.birth-begin:active { transform: translateY(4px); box-shadow: 0 1px 0 0 #5c130c, 0 1px 0 2px var(--color-ink); }
+
+/* ---------- The seal ---------- */
+.birth-seal { position: relative; flex: none; width: 6rem; height: 6rem; margin-top: 0.25rem; }
+.birth-seal svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.4) rotate(-18deg);
+  animation: birth-stamp 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+  animation-delay: calc(var(--t0) + 1.5s);
+  mix-blend-mode: multiply;
+}
+.birth-ink {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(174 43 31 / 0.55), rgb(174 43 31 / 0) 70%);
+  opacity: 0;
+  transform: scale(0.8);
+  animation: birth-spread 0.9s ease-out forwards;
+  animation-delay: calc(var(--t0) + 1.75s);
+}
+@keyframes birth-stamp {
+  0% { opacity: 0; transform: scale(1.4) rotate(-18deg); }
+  60% { opacity: 1; transform: scale(0.96) rotate(-9deg); }
+  100% { opacity: 0.94; transform: scale(1) rotate(-8deg); }
+}
+@keyframes birth-spread {
+  0% { opacity: 0.9; transform: scale(0.8); }
+  100% { opacity: 0; transform: scale(1.9); }
+}
+
+/* ---------- The page turns into play ---------- */
+.birth-turning .birth-book { animation: birth-turn 0.42s ease-in forwards; }
+@keyframes birth-turn { to { transform: perspective(1400px) rotateY(-80deg); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .birth { --t0: 0s; }
+  .birth-drum { display: none; }
+  .birth-unroll { animation: none; grid-template-rows: 1fr; }
+  .birth-facts > div, .birth-begin { animation: none; opacity: 1; }
+  .birth-seal svg { animation: none; opacity: 0.94; transform: rotate(-8deg); }
+  .birth-ink { display: none; }
+}

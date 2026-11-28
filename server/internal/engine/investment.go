@@ -48,6 +48,7 @@ type SpendOption struct {
 	ID, ChoiceID, Kind, Title, Risk string
 	Price                           float64
 	Dark, Affordable                bool
+	Effects                         []ChoiceEffect // hints from the card's own effects; see hints.go
 }
 
 type investment struct {
@@ -108,36 +109,36 @@ func (l *Life) investmentOptions() []SpendOption {
 	}
 	env := l.investmentEnv()
 	var options []SpendOption
-	add := func(kind, id, title string, price float64, dark bool, risk string, affordable bool) {
+	add := func(kind, id, title string, price float64, dark bool, risk string, affordable bool, effects content.Effects) {
 		options = append(options, SpendOption{
 			ID: id, ChoiceID: investmentAction(env.Year, kind, id), Kind: kind, Title: title,
-			Price: price, Dark: dark, Risk: risk, Affordable: affordable,
+			Price: price, Dark: dark, Risk: risk, Affordable: affordable, Effects: effectsHints(effects),
 		})
 	}
 	for _, def := range c.Assets {
 		if def.Available(env) && !l.ownsAsset(def.ID) {
 			price := def.PriceAt(l.market.medianIncome)
-			add("asset", def.ID, def.Title, price, false, "", l.money.Savings >= price)
+			add("asset", def.ID, def.Title, price, false, "", l.money.Savings >= price, def.Effects)
 		}
 	}
 	for _, def := range c.Businesses {
 		if def.Available(env) && l.businessIndex(def.ID) == -1 {
 			price := def.Price * l.market.medianIncome
-			add("business", def.ID, def.Title, price, def.Dark, def.Risk, l.money.Savings >= price || l.businessLender() != nil)
+			add("business", def.ID, def.Title, price, def.Dark, def.Risk, l.money.Savings >= price || l.businessLender() != nil, content.Effects{})
 		}
 	}
 	for _, def := range c.Spends {
 		if def.Available(env) && l.canSpend(def) {
 			price := def.Price * l.market.medianIncome
-			add("spend", def.ID, def.Title, price, def.Dark, def.Risk, l.money.Savings >= price)
+			add("spend", def.ID, def.Title, price, def.Dark, def.Risk, l.money.Savings >= price, def.Effects)
 		}
 	}
 	for _, business := range l.investment.businesses {
-		add("sell", business.ID, "Bán "+business.Title, 0, business.Dark, "", true)
+		add("sell", business.ID, "Bán "+business.Title, 0, business.Dark, "", true, content.Effects{})
 	}
 	for _, habit := range c.Habits {
 		if l.habitIndex(habit.ID) >= 0 {
-			add("quit", habit.ID, habit.Quit.Title, 0, false, "", true)
+			add("quit", habit.ID, habit.Quit.Title, 0, false, "", true, content.Effects{})
 		}
 	}
 	return options

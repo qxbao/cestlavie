@@ -295,7 +295,7 @@ func (a *Afterlife) questCard(y *Year) bool {
 			Picture: a.crossingPicture(m, append(slices.Clone(step.Scene), cr.Scene...))}
 	}
 	for _, c := range qp.choices {
-		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label})
+		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Effects: effectsHints(content.Effects{Stats: c.Effects})})
 	}
 	qp.decision = d
 	a.qp, a.status = qp, Deciding
