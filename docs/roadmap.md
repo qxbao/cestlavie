@@ -71,6 +71,11 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   - These brief figures need a source check: the 1975 currency exchange, the April 1975 evacuation count, the Soviet contract-worker numbers and the HO departures.
   - The re-education summons cards are rare.
   - Only one land-reform card is `salience: major`.
+- **Emigration, Cơ nghiệp, work (arc extensions part B)**
+  - A nurse who holds only `nursing_certificate` has no way to re-earn the licence abroad, because the certificate has no field fact.
+  - Parents have no stored trade, so a business taken over from a parent picks its trade from weighted outcomes.
+  - `business: {open}` skips silently when the stakes are full or private trade is banned, so the card text can promise a business that never opens.
+  - Two more seed-moved tests are waiting for the re-pin: `TestAfterlifeMoneyIncomeAndCurrency/norse` and `TestEndOfTheThreeWorldsProbe`.
 - **Engine and data**
   - All new content is draft and needs the AI pass plus human review.
   - Saves strand when content changes (the Phase 10 policy is still open).
