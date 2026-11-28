@@ -5,6 +5,7 @@ import { ShellMenu } from "../ShellMenu";
 import { SPEEDS, type LifeRun } from "../useLifeRun";
 import { canChi } from "./canChi";
 import { play } from "./strings";
+import { SpeedSwitch } from "./SpeedSwitch";
 
 function Icon({ kind }: { kind: "play" | "pause" | "skip" }) {
   const shapes = {
@@ -71,13 +72,7 @@ export function Hud({ run, inAfterlife, age, year, name, realmName, kalpa, place
           <button type="button" className="btn btn-ghost hud-icon" aria-label={run.paused ? play.hud.resume : play.hud.pause} onClick={run.togglePause}>
             <Icon kind={run.paused ? "play" : "pause"} />
           </button>
-          <div className="flex gap-1 rounded-full bg-fg/5 p-0.5" role="group" aria-label={play.hud.speed}>
-            {SPEEDS.map((s) => (
-              <button key={s} type="button" className="pill" aria-pressed={run.speed === s} onClick={() => run.setSpeed(s)}>
-                {s}×
-              </button>
-            ))}
-          </div>
+          <SpeedSwitch options={SPEEDS} value={run.speed} onChange={run.setSpeed} label={play.hud.speed} format={(s) => `${s}×`} />
           <button type="button" className="btn btn-ghost hud-icon" aria-label={vi.controls.nextDecision} title={vi.controls.nextDecision}
             disabled={!run.canSkip} onClick={run.skipToDecision}>
             <Icon kind="skip" />
