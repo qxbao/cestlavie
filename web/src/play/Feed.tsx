@@ -34,14 +34,21 @@ export function ConversionLine({ text, conversion }: { text: string; conversion:
 
 type Tone = "milestone" | "hardship" | "fortune" | "plain";
 
-/** Infers how a line reads from the data it carries: the net of its stat effects (Heat counts against)
- *  decides hardship or good fortune; birth, death and large swings are milestones (bold). */
+/** Stats where a rise is bad for the player: Heat, Underworld ties and the Realm stats of guilt, burden or
+ *  hell depth. Everything else (Health, Happiness, merit, grace, glory…) is good when it rises. */
+const BAD_WHEN_HIGHER = new Set(["heat", "underworld", "karma", "depth", "sin", "burden", "rancor"]);
+
+/** How a line reads from what it does (1in8b's life record): green when it leaves the player better off (stats
+ *  or money up), red when worse, no colour when it changes nothing or the changes cancel out. Birth, death and
+ *  large swings are milestones (bold). */
 function toneOf(entry: Entry, milestone: boolean): Tone[] {
-  const score = (entry.effects ?? []).reduce((sum, e) => sum + (e.stat === "heat" ? -e.delta : e.delta), 0);
+  const stats = (entry.effects ?? []).reduce((sum, e) => sum + (BAD_WHEN_HIGHER.has(e.stat) ? -e.delta : e.delta), 0);
+  const money = Math.sign(entry.moneyChange || 0) + Math.sign(Number(entry.afterlifeMoneyChange || 0));
+  const score = stats + money;
   const tones: Tone[] = [];
-  if (milestone || Math.abs(score) >= 12) tones.push("milestone");
-  if (score <= -3) tones.push("hardship");
-  else if (score >= 3) tones.push("fortune");
+  if (milestone || Math.abs(stats) >= 12) tones.push("milestone");
+  if (score < 0) tones.push("hardship");
+  else if (score > 0) tones.push("fortune");
   return tones.length ? tones : ["plain"];
 }
 
@@ -55,9 +62,12 @@ const TONE_CLASS: Record<Tone, string> = {
 function EntryText({ entry, milestone }: { entry: Entry; milestone: boolean }) {
   if (entry.conversion) return <ConversionLine text={entry.text} conversion={entry.conversion} />;
   const cls = toneOf(entry, milestone).map((t) => TONE_CLASS[t]).join(" ");
+  const tones = toneOf(entry, milestone);
+  const mark = tones.includes("fortune") ? "+" : tones.includes("hardship") ? "−" : "";
   return (
     <span className={`block ${cls}`}>
       {entry.text}
+      {mark && <span aria-hidden="true" className="ml-1 text-xs opacity-70">{mark}</span>}
       {entry.explanation && <span className="block text-sm font-normal text-fg-2">{entry.explanation}</span>}
     </span>
   );
