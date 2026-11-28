@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math"
 	"os"
+	"strings"
 
 	"gopkg.in/yaml.v3"
 )
@@ -43,7 +44,7 @@ func applyTargets(r *Report, t *Targets) {
 		var target, reached int
 		for j := range d.Rows {
 			row := &d.Rows[j]
-			if row.Key == AnyKey {
+			if row.Key == AnyKey || strings.Contains(row.Key, ":") { // branch:<id> rows refine a Faith, they have no target of their own
 				continue
 			}
 			v := spec.Each
