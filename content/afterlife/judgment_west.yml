@@ -22,6 +22,10 @@ judgment:
       - when: "age < 14"
         realm: paradise
         text: Bạn ra đi quá sớm, chưa đủ lớn để mang tội nặng. Thiên thần đón bạn lên Thiên Đàng.
+      # The heaviest sinners first: the ninth circle is the deepest (Inferno XXXII–XXXIV).
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 9 && devotion < 30"
+        realm: circle_9
+        text: Bạn phản bội quá nhiều người mà chưa một lần quay đầu. Bạn bị đày xuống đáy vực, nơi băng phủ trắng mặt hồ lặng lẽ.
       - when: "deeds.violence >= 4 && deeds.violence >= deeds.fraud && devotion < 30"
         realm: circle_7
         text: Bạn chưa từng thật lòng ăn năn vì máu đã đổ. Tội của bạn đã bị gọi tên; bạn bị đưa xuống bờ sông đỏ.
@@ -31,9 +35,6 @@ judgment:
       - when: "deeds.theft + deeds.bribery >= 5 && devotion < 30"
         realm: circle_4
         text: Bạn vơ vét của người không chừa thứ gì. Bạn rơi vào vòng của những kẻ đẩy đá, chung kiếp với đám người tham lam năm xưa.
-      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 9 && devotion < 30"
-        realm: circle_9
-        text: Bạn phản bội quá nhiều người mà chưa một lần quay đầu. Bạn bị đày xuống đáy vực, nơi băng phủ trắng mặt hồ lặng lẽ.
       # The fourth circle holds the hoarders and the squanderers (Dante, Inferno VII): money thrown away at the table.
       - when: "deeds.gambling >= 3 && devotion < 30"
         realm: circle_4
@@ -101,6 +102,9 @@ judgment:
       - when: "devotion >= 50"
         realm: paradise
         text: Đức tin đã cứu chuộc bạn, dù đời vẫn còn vết nhơ. Bạn bước thẳng vào Thiên Đàng, chẳng phải qua chốn nào khác.
+      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 9"
+        realm: circle_9
+        text: Bạn không có đức tin để nương tựa; bạn đã phản bội quá nhiều người. Bạn bị đày xuống đáy vực băng giá.
       - when: "deeds.violence >= 4 && deeds.violence >= deeds.fraud"
         realm: circle_7
         text: Bạn không có đức tin để nương tựa; máu đã đổ nặng hơn mọi lời biện hộ. Bạn bị đưa xuống bờ sông đỏ.
@@ -110,9 +114,6 @@ judgment:
       - when: "deeds.theft + deeds.bribery >= 5"
         realm: circle_4
         text: Bạn không có đức tin để nương tựa; của cải vơ vét được nay chẳng giúp ích gì. Bạn rơi vào vòng của những kẻ đẩy đá.
-      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 9"
-        realm: circle_9
-        text: Bạn không có đức tin để nương tựa; bạn đã phản bội quá nhiều người. Bạn bị đày xuống đáy vực băng giá.
       - when: "deeds.gambling >= 3"
         realm: circle_4
         text: Bạn không có đức tin để nương tựa; của cải đã đổ hết vào chiếu bạc. Bạn rơi vào vòng của những kẻ đẩy đá.

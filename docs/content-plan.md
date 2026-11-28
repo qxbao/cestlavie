@@ -50,7 +50,14 @@ enough to judge (owner of that gate: the balance tuning task).
 - circle 1 (threshold of Hell, no torment): a Protestant Life with no heavy sins and Devotion below 15. Catholics
   keep Purgatory there, since a baptized Catholic is not among Dante's virtuous unbelievers.
 
-Done when: `TestAfterlifeIsReachable` sees circles 1, 2 and 4.
+The heaviest sinners (nine or more dark Deeds) are now judged into circle 9 before circles 7 and 8.
+
+Done when: `TestAfterlifeIsReachable` sees every circle through Judgment, not only through seeking Souls. Status on
+2026-11-29: Judgment sends 24 of 6,000 Souls to circle 1 and 1 to circle 4. Circles 2 and 9 still depend on seeking
+Souls. On main each was reached by 1 seeker of 67 (luck), and the three new Realms reshuffle the seekers' targets
+(`realms[(i/2)%len(realms)]` in `server/balance/afterlife.go`), so both read 0 on this branch. Fix in the simulator:
+give seekers a target in the Cosmology they were judged into. Also record `infidelity` on the first "keep" choice of
+`love_affair` (`content/events/love_family.yml`) so simulated Lives reach circle 2 through Judgment.
 
 **A3 Thin Judaism Cosmology.** Jewish Lives (Russia, the UK, the USA) were judged by the folk rules into the
 Underworld – Six Paths, so they met Meng Po. `content/afterlife/judaism.yml` adds the Cosmology `judaism` with three
