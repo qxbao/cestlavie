@@ -29,6 +29,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Tests on fixture content (ADR 0014), `make golden`.
 
 **Next**
+- Content after MVP is ranked unit by unit in `docs/content-plan.md` (tiers, gates, Territory and Cosmology rankings). Tier 0 is on branch `content/quick-wins`: three more Ásatrú Conversions, Judgment rules that reach circles 1, 2 and 4 (new Deed `infidelity`), and a thin Judaism Cosmology (Gehinnom, Gan Eden, Sheol), all draft.
 - Balance tuning (step 3 of the final pass). Open slow gates: the balance run takes 4 min 44 s against its 60 s limit; pacing 2.1–2.4 years per card; the valkyrie_path ladder is never climbed; Lineage P90 is 0 on four paths (balancesim Lives rarely reach the wedding); `migration_1954` (weight 1) is almost never drawn.
 - Second wave from 1in8b's update notes (ADR 0013, `docs/reference/1in8b-update-notes.md`): stats fade, repetition control, household context, illness arcs, the material world by era, then arc extensions, late life and debt, friends and kin, UI, safety (assisted dying is a choice where legal) and a Vietnamese history wave.
 

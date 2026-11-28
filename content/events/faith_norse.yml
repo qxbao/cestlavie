@@ -33,3 +33,100 @@
         - weight: 1
           text: Bạn khéo léo từ chối, giữ nguyên đức tin cũ.
           effects: { devotion: 1 }
+
+# More ways into Ásatrú (content plan, Norse reachability). The modern revival is real and recent: the Ásatrú
+# Fellowship of Iceland was recognised in 1973, the Odinic Rite was founded in England in 1973, and the Asatru Free
+# Assembly (1972) and The Troth (1987) in the United States; Viking festivals such as York's (from 1985) and the
+# re-enactment groups around them drew many to the old stories. Each card converts only on one outcome of one choice,
+# so most Lives that meet it keep their Faith. Draft: only a human approves.
+
+- id: conversion_asatru_reenactment
+  status: draft
+  sensitive: true
+  scene: [day, fire]
+  title: Hội tái hiện thời Viking
+  text: Một người quen rủ bạn tới hội tái hiện thời Viking. Người ta dựng lều vải, rèn rìu và kể chuyện thần Odin bên đống lửa, có người còn rót rượu mời các vị thần thật.
+  when: "age >= 16 && age <= 55 && year >= 1975 && territory in ['uk', 'usa'] && faith != 'other'"
+  once: true
+  weight: 1.2
+  choices:
+    - id: join_rite
+      label: Ở lại dự buổi tế đêm
+      outcomes:
+        - weight: 1
+          text: Đêm ấy bạn đứng trong vòng người, nâng sừng rượu đọc lời thề với các vị thần cổ. Về nhà rồi, bạn vẫn giữ lời thề ấy.
+          effects: { devotion: -5, relations: 1, happiness: 1 }
+          faith: other
+          branch: asatru
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ của bạn còn sâu }
+        - weight: 2
+          text: Bạn đứng xem hết buổi tế, thấy đẹp mà không thấy mình thuộc về đó. Bạn chỉ mang về một chiếc vòng da làm kỷ niệm.
+          effects: { happiness: 1 }
+    - id: just_watch
+      label: Chỉ xem cho vui rồi về
+      outcomes:
+        - weight: 1
+          text: Bạn ăn một bát súp nấu trên lửa củi, xem người ta đấu kiếm gỗ rồi về trước khi trời tối.
+          effects: { happiness: 1 }
+
+- id: conversion_asatru_sagas
+  status: draft
+  sensitive: true
+  scene: [desk, night]
+  title: Những cuốn sử thi Bắc Âu
+  text: Bạn tìm được một cuốn sử thi Bắc Âu cũ trong thư viện, kể chuyện các vị thần, những người khổng lồ và ngày tận thế của muôn loài. Bạn đọc một mạch đến khuya.
+  when: "age >= 14 && age <= 45 && year >= 1900 && territory in ['uk', 'usa', 'russia'] && faith != 'other'"
+  once: true
+  weight: 1
+  choices:
+    - id: seek_believers
+      label: Tìm những người vẫn còn thờ các vị thần ấy
+      when: "year >= 1972 && territory in ['uk', 'usa']"
+      outcomes:
+        - weight: 1
+          text: Bạn viết thư cho một nhóm nhỏ ở thành phố bên cạnh. Mùa đông năm ấy bạn dự buổi tế đầu tiên, rồi nhận các vị thần cổ làm thần của mình.
+          effects: { devotion: -5, relations: 1 }
+          faith: other
+          branch: asatru
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ của bạn còn sâu }
+        - weight: 2
+          text: Bạn gặp họ vài lần. Họ hiền hòa và hiếu khách, nhưng bạn nhận ra mình chỉ yêu những câu chuyện, không phải các vị thần.
+          effects: { knowledge: 1 }
+    - id: keep_reading
+      label: Đọc như đọc truyện
+      outcomes:
+        - weight: 1
+          text: Bạn đọc hết cuốn sách rồi mượn thêm cuốn khác. Những câu chuyện về cây thế giới theo bạn rất lâu.
+          effects: { knowledge: 1, happiness: 1 }
+
+- id: conversion_asatru_midwinter
+  status: draft
+  sensitive: true
+  scene: [night, winter, snow, fire]
+  title: Lễ tế giữa mùa đông
+  text: Một người bạn mời bạn tới buổi tế giữa mùa đông của nhóm họ. Họ thắp lửa đón ngày dài trở lại, rót rượu mời tổ tiên và các vị thần cổ, rồi chuyền nhau chiếc sừng rượu.
+  when: "age >= 18 && age <= 70 && year >= 1990 && territory in ['uk', 'usa'] && faith != 'other'"
+  once: true
+  weight: 1
+  choices:
+    - id: drink_horn
+      label: Nhận sừng rượu, nói một lời thề
+      outcomes:
+        - weight: 1
+          text: Bạn nói lời thề trước ngọn lửa, giọng run hơn bạn tưởng. Từ hôm ấy bạn tới mọi buổi tế của nhóm.
+          effects: { devotion: -5, relations: 2 }
+          faith: other
+          branch: asatru
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ của bạn còn sâu }
+        - weight: 1
+          text: Bạn nhấp một ngụm rồi chuyền đi, không nói lời thề nào. Mọi người vẫn vui vẻ, chẳng ai nài.
+          effects: { relations: 1 }
+    - id: pass_horn
+      label: Lễ phép chuyền sừng rượu đi
+      outcomes:
+        - weight: 1
+          text: Bạn chuyền sừng rượu cho người bên cạnh và ngồi sưởi đến hết buổi. Đêm ấy ấm hơn bạn nghĩ.
+          effects: { happiness: 1 }

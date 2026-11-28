@@ -30,8 +30,8 @@ const realmFamilies = new Map<string, RealmFamily>([
   ["ten_courts", "shadow"], ["homeward_terrace", "shadow"], ["wrongly_dead", "shadow"], ["animal", "shadow"],
   ["hungry_ghosts", "torment"], ["asura", "torment"], ...hells, ...circles, ["jahannam", "torment"],
   ["heaven", "blessed"], ["ancestors", "blessed"], ["pure_land", "blessed"],
-  ["paradise", "blessed"], ["jannah", "blessed"], ["valhalla", "blessed"],
-  ["purgatory", "shadow"], ["limbo", "shadow"], ["toll_houses", "shadow"], ["barzakh", "shadow"], ["hel", "shadow"],
+  ["paradise", "blessed"], ["jannah", "blessed"], ["valhalla", "blessed"], ["gan_eden", "blessed"],
+  ["purgatory", "shadow"], ["limbo", "shadow"], ["toll_houses", "shadow"], ["barzakh", "shadow"], ["hel", "shadow"], ["gehinnom", "shadow"], ["sheol", "shadow"],
   ["shadow", "shadow"], ["torment", "torment"], ["blessed", "blessed"],
 ]);
 

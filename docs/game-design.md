@@ -171,6 +171,7 @@ Settled on 2026-11-27 after comparing against the reference genre's play screen.
 | Underworld – Six Paths | Buddhism, folk religion/ancestor worship, Hinduism | Full |
 | Abrahamic | Christianity (Catholic Purgatory), Islam | Christianity full, Islam thin |
 | Norse | Ásatrú (via Conversion) or Anomaly | Thin |
+| Judaism | Judaism | Thin (no Role ladder or Afterlife Money yet) |
 | Atheism | — | Dissolution |
 
 ### Realms of the first Cosmologies (phase 4b)
@@ -183,7 +184,8 @@ Settled on 2026-11-27 after comparing against the reference genre's play screen.
   - Animal path: a short Afterlife existence in an animal body (plough buffalo, guard dog, fish…) with its own events, then the Cycle goes on — not a full Life;
   - Heaven / the Jade Emperor's court; Ancestors' realm (rest for venerated Souls, shared with Veneration and the Hindu Pitrloka); Pure Land (the Abiding/Buddhahood exit);
   - Naihe Bridge and Meng Po's soup at the Rebirth Gate: drinking wipes past-life memory (default); refusing keeps it at a cost and feeds Anomalies in the next Life.
-- **Christianity**: Heaven; Purgatory (Catholics only); Hell in nine circles (structure borrowed from Dante, public domain); Limbo for children who died unbaptized; the Orthodox aerial toll-houses as the Orthodox Judgment scene (one sin per toll-house); Protestants go straight to Heaven or Hell.
+- **Judaism** (thin): Gehinnom, a cleansing that holds no one forever (the default for most Souls); Gan Eden for the righteous and for children before the age of the commandments; Sheol, the quiet biblical underworld, for a Soul with little faith. No Afterlife Money: the living help the dead with the Kaddish and charity.
+- **Christianity**: Heaven; Purgatory (Catholics only); Hell in nine circles (structure borrowed from Dante, public domain); Limbo for children who died unbaptized; the Orthodox aerial toll-houses as the Orthodox Judgment scene (one sin per toll-house); Protestants go straight to Heaven or Hell, and a Protestant with no heavy sins and almost no faith stops at the first circle (Dante's threshold, no torment). For Catholics and Protestants alike, the second circle takes a hidden affair kept going (the `infidelity` Deed) and the fourth repeated gambling.
 - **Role ladders**:
   - Underworld: wandering spirit / hungry ghost → demon guard (ox-head, horse-face) → soul-collector (Black and White Impermanence) → Judge → King of a Court → King of the Tenth Court (rules rebirth); Ksitigarbha appears as a character;
   - folk deities (for venerated Lives of merit): earth god → village tutelary god (Thành hoàng) → mountain/river god → official of the Heavenly Court → Jade Emperor;

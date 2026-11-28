@@ -1,0 +1,674 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events of the Judaism Cosmology (Gehinnom, Gan Eden, Sheol). Restrained, sensitive, draft: only a human approves.
+
+# --- Gehinnom ---
+
+- id: al_judaism_geh_apology_list
+  status: draft
+  sensitive: true
+  scene: [fog]
+  title: "Những gương mặt trong khói"
+  text: "Trong làn khói, từng gương mặt hiện lên: người bạn từng nói lời cay nghiệt, người làm công bạn từng trả thiếu, người hàng xóm bạn từng lờ đi."
+  realms: [gehinnom]
+  weight: 3
+  choices:
+    - id: face_each
+      label: "Nhìn thẳng vào từng gương mặt"
+      outcomes:
+        - weight: 1
+          text: "Lửa dưới chân nóng hơn, nhưng sau mỗi gương mặt bạn thấy mình nhẹ đi một chút."
+          effects: { stain: -3, spirit: -1 }
+    - id: look_away
+      label: "Quay đi, chưa đủ can đảm"
+      outcomes:
+        - weight: 1
+          text: "Các gương mặt chờ bạn rất kiên nhẫn. Bạn biết mình sẽ phải quay lại."
+          effects: { stain: 1, spirit: 1 }
+
+- id: al_judaism_geh_kaddish_voice
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Lời Kaddish vọng xuống"
+  text: "Từ rất xa vọng xuống một giọng đọc Kaddish, đều và chậm. Bạn nhận ra nhịp điệu ấy, dù người đọc ở tận dương gian."
+  realms: [gehinnom]
+  weight: 3
+  choices:
+    - id: answer_amen
+      label: "Đáp khẽ một tiếng Amen"
+      outcomes:
+        - weight: 1
+          text: "Tiếng Amen của bạn đi theo lời đọc, và ngọn lửa quanh bạn dịu đi trong chốc lát."
+          effects: { mitzvah: 1, stain: -1 }
+    - id: just_listen
+      label: "Chỉ lặng im nghe"
+      outcomes:
+        - weight: 1
+          text: "Mỗi câu Kaddish như một gáo nước mát rót lên nỗi áy náy cũ."
+          effects: { stain: -2, spirit: 1 }
+
+- id: al_judaism_geh_yahrzeit_candle
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Ngọn nến tưởng niệm"
+  text: "Hôm nay là ngày tưởng niệm của bạn. Dưới trần gian, người nhà thắp một ngọn nến nhỏ đặt trên bệ cửa sổ, và lửa trong thung lũng như bớt gắt."
+  realms: [gehinnom]
+  weight: 3
+  choices:
+    - id: warm_hands
+      label: "Đưa tay hứng chút hơi ấm ấy"
+      outcomes:
+        - weight: 1
+          text: "Ánh nến chỉ bằng đầu ngón tay, nhưng bạn thấy mình được nhớ tới."
+          effects: { spirit: 2, stain: -1 }
+    - id: wish_them_well
+      label: "Nhờ gió gửi lời chúc về nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn không biết lời có tới nơi không. Việc nghĩ tới họ cũng đã là một việc lành."
+          effects: { mitzvah: 2 }
+
+- id: al_judaism_geh_embers_small_theft
+  status: draft
+  sensitive: true
+  scene: [fire, desk]
+  title: "Than hồng của món đồ lấy bớt"
+  text: "Giữa đám than có một vật rất nhỏ: mấy cuộn chỉ bạn từng giữ lại từ chỗ làm, tự nhủ rằng chẳng ai để ý."
+  realms: [gehinnom]
+  weight: 2
+  choices:
+    - id: name_it
+      label: "Gọi tên điều mình đã làm"
+      outcomes:
+        - weight: 1
+          text: "Khi bạn nói ra thành tiếng, cuộn chỉ cháy thành tro, mát như tro bếp đã nguội."
+          effects: { stain: -3 }
+    - id: excuse
+      label: "Tự biện hộ rằng nó quá nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Bạn biện hộ rất trôi chảy, nhưng đám than vẫn đỏ hồng."
+          effects: { stain: 2, mitzvah: -1 }
+    - id: promise_charity
+      label: "Hứa nhờ người nhà bù bằng một khoản giúp người nghèo"
+      outcomes:
+        - weight: 1
+          text: "Lời hứa bay lên theo khói. Bạn thấy món nợ cũ nhẹ đi."
+          effects: { mitzvah: 2, stain: -1, spirit: -1 }
+
+- id: al_judaism_geh_fire_not_forever
+  status: draft
+  sensitive: true
+  scene: [fog]
+  title: "Người bên cạnh hỏi bao giờ hết"
+  text: "Một linh hồn ngồi bên bạn, run run hỏi liệu nơi này có chấm dứt hay không. Giọng người ấy khản đặc."
+  realms: [gehinnom]
+  weight: 2
+  choices:
+    - id: comfort
+      label: "Kể rằng lửa này không giữ ai mãi mãi"
+      outcomes:
+        - weight: 1
+          text: "Người ấy ngước nhìn bạn rất lâu rồi gật đầu. Bạn nhận ra chính mình cũng cần nghe điều đó."
+          effects: { mitzvah: 1, stain: -1 }
+    - id: keep_silent
+      label: "Im lặng, vì bạn cũng không chắc"
+      outcomes:
+        - weight: 1
+          text: "Hai người ngồi yên cạnh nhau. Sự có mặt ấy cũng đủ làm nhẹ bớt."
+          effects: { spirit: -1, mitzvah: 1 }
+
+- id: al_judaism_geh_shema_half
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Lời Shema đọc dở"
+  text: "Bạn nhẩm lại lời Shema như hồi nhỏ ở cạnh giường, nhưng đến giữa chừng thì quên câu tiếp theo."
+  realms: [gehinnom]
+  weight: 3
+  choices:
+    - id: recall_slowly
+      label: "Nhớ lại thật chậm, từng chữ một"
+      outcomes:
+        - weight: 1
+          text: "Câu thiếu bất chợt trở về, kèm giọng của người từng dạy bạn nhẩm theo."
+          effects: { mitzvah: 1, spirit: 1 }
+    - id: stop_here
+      label: "Dừng lại, chấp nhận mình đã quên"
+      outcomes:
+        - weight: 1
+          text: "Chỗ trống trong lời cầu nguyện ấy làm bạn thấy mình nhỏ bé và thật thà."
+          effects: { stain: -1, spirit: -1 }
+
+- id: al_judaism_geh_harsh_words_shop
+  status: draft
+  sensitive: true
+  scene: [day, desk]
+  title: "Câu nói cay nghiệt ở tiệm may"
+  text: "Bạn nhớ lại ngày mình mắng người học việc trước mặt khách, chỉ vì một đường chỉ lệch. Gương mặt người ấy đỏ bừng, tay siết chặt cây kim."
+  realms: [gehinnom]
+  weight: 3
+  choices:
+    - id: feel_their_shame
+      label: "Để mình cảm nhận nỗi xấu hổ của người ấy"
+      outcomes:
+        - weight: 1
+          text: "Nỗi xấu hổ đó nặng hơn bạn tưởng. Bạn chịu đựng cho tới khi nó tự lắng xuống."
+          effects: { stain: -3, spirit: -1 }
+    - id: tell_deserved
+      label: "Tự nhủ người ấy đáng bị như thế"
+      outcomes:
+        - weight: 1
+          text: "Lửa không cãi lại bạn. Nó chỉ cháy chậm hơn."
+          effects: { stain: 2 }
+
+- id: al_judaism_geh_smoke_guide
+  status: draft
+  sensitive: true
+  scene: [fog]
+  title: "Bóng người dẫn đường"
+  text: "Một bóng người lớn tuổi, râu tóc như làn khói, đi dọc bờ thung lũng và ra hiệu cho bạn theo cùng. Người ấy không nói gì."
+  realms: [gehinnom]
+  weight: 2
+  choices:
+    - id: follow
+      label: "Đi theo bóng người"
+      outcomes:
+        - weight: 1
+          text: "Con đường quanh co nhưng ít lửa hơn. Cuối đường, bạn nhớ ra một điều đã quên từ lâu."
+          effects: { mitzvah: 1, stain: -2 }
+    - id: walk_alone
+      label: "Tự đi một mình, theo cách của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn vấp mấy lần, nhưng bước chân của mình luôn có phần của mình."
+          effects: { spirit: 1, stain: -1 }
+
+- id: al_judaism_geh_tzedakah_news
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Tin về khoản giúp người nghèo"
+  text: "Một hơi thở ấm mang tin từ dương gian: người nhà vừa góp tiền giúp một gia đình gặp hoạn nạn, và đọc tên bạn khi trao."
+  realms: [gehinnom]
+  weight: 3
+  choices:
+    - id: accept_humbly
+      label: "Nhận lấy với lòng biết ơn"
+      outcomes:
+        - weight: 1
+          text: "Khoản góp nhỏ ấy bay lên như làn khói thơm, nhẹ nhàng đỡ lấy bước chân bạn."
+          effects: { mitzvah: 2, stain: -1 }
+    - id: feel_unworthy
+      label: "Thấy mình chưa xứng đáng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghẹn lại, nhưng lòng biết ơn vẫn thấm vào như nước vào đất khô."
+          effects: { spirit: -1, stain: -2 }
+
+- id: al_judaism_geh_cooling_morning
+  status: draft
+  sensitive: true
+  scene: [fog, day]
+  title: "Buổi sáng lửa dịu"
+  text: "Một buổi, bạn thức dậy và thấy lửa chỉ còn liếm quanh mắt cá chân. Có lẽ phần việc của nơi này đã gần xong."
+  realms: [gehinnom]
+  weight: 2
+  choices:
+    - id: rest
+      label: "Nghỉ ngơi và đón sự dịu đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn để thân thể rũ ra. Lâu lắm rồi mới có một buổi sáng yên như vậy."
+          effects: { spirit: 2 }
+    - id: ask_more
+      label: "Xin ở lại thêm cho sạch hẳn"
+      outcomes:
+        - weight: 1
+          text: "Lửa bừng lên một lúc ngắn rồi lại lặng. Bạn thấy mình trong hơn."
+          effects: { stain: -3, spirit: -2 }
+
+# --- Gan Eden ---
+
+- id: al_judaism_ged_sage_argument
+  status: draft
+  sensitive: true
+  scene: [day, desk]
+  title: "Bàn cãi một câu trong sách"
+  text: "Dưới bóng cây, hai bậc hiền nhân đang tranh luận về một câu trong sách thánh, mỗi người một cách hiểu. Họ ngước nhìn bạn: bạn nghĩ sao?"
+  realms: [gan_eden]
+  weight: 3
+  choices:
+    - id: argue_view
+      label: "Nêu cách hiểu của riêng bạn"
+      outcomes:
+        - weight: 1
+          text: "Họ nghe, phản bác, rồi cười lớn. Cuộc tranh luận thêm một ngả rẽ mới nhờ bạn."
+          effects: { mitzvah: 1, spirit: 1 }
+    - id: ask_question
+      label: "Hỏi lại một câu nhỏ thay vì trả lời"
+      outcomes:
+        - weight: 1
+          text: "Câu hỏi của bạn làm cả hai người im lặng một lúc lâu, rồi họ khen bạn hỏi hay."
+          effects: { mitzvah: 2 }
+
+- id: al_judaism_ged_sabbath_table
+  status: draft
+  sensitive: true
+  scene: [hearth, night]
+  title: "Bàn ăn ngày Sabbath"
+  text: "Trên bàn có hai ngọn nến, bánh mì bện phủ khăn và chén rượu nho. Người thân đã khuất ngồi quanh, chừa cho bạn một chỗ."
+  realms: [gan_eden]
+  weight: 3
+  choices:
+    - id: say_blessing
+      label: "Đọc lời chúc phúc trên bánh mì bện"
+      outcomes:
+        - weight: 1
+          text: "Lời chúc của bạn vang lên, ai nấy khẽ đáp theo. Bánh chia ra, còn ấm."
+          effects: { mitzvah: 1, spirit: 1 }
+    - id: sit_quietly
+      label: "Ngồi xuống lặng lẽ, ngắm mọi người"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ cần có mặt. Tiếng muỗng chạm bát quen thuộc đến mức khiến bạn muốn khóc."
+          effects: { spirit: 2 }
+
+- id: al_judaism_ged_grandmother_candles
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Đôi tay thắp nến"
+  text: "Bà bạn đứng bên bàn, đưa hai tay vòng qua ngọn nến rồi che mắt, như bà vẫn làm mỗi chiều thứ Sáu thuở bạn còn nhỏ."
+  realms: [gan_eden]
+  weight: 3
+  choices:
+    - id: cover_eyes
+      label: "Che mắt cùng bà"
+      outcomes:
+        - weight: 1
+          text: "Trong bóng tối sau đôi tay, bạn nghe lại lời bà thì thầm. Nó chẳng hề thay đổi."
+          effects: { spirit: 2 }
+    - id: learn_words
+      label: "Xin bà dạy lại lời chúc thắp nến"
+      outcomes:
+        - weight: 1
+          text: "Bà cười, đọc chậm từng chữ. Bạn nhẩm theo cho tới khi thuộc."
+          effects: { mitzvah: 2 }
+
+- id: al_judaism_ged_tailor_shop_memory
+  status: draft
+  sensitive: true
+  scene: [day, desk]
+  title: "Chiếc kim của tiệm may cũ"
+  text: "Một bậc hiền nhân hỏi về nghề của bạn ở kiếp trước. Bạn nhớ tới những đêm khâu áo dưới ngọn đèn dầu, ngón tay đầy chai."
+  realms: [gan_eden]
+  weight: 2
+  choices:
+    - id: tell_story
+      label: "Kể về nghề may và những ngày dài"
+      outcomes:
+        - weight: 1
+          text: "Người nghe gật gù và nói rằng làm cho tử tế cũng là một cách cầu nguyện. Bạn thấy lòng được nâng lên."
+          effects: { mitzvah: 1, spirit: 1 }
+    - id: ask_their_trade
+      label: "Hỏi ngược lại nghề của họ"
+      outcomes:
+        - weight: 1
+          text: "Hóa ra người ấy từng làm thợ đóng giày. Hai người so sánh đôi bàn tay mãi không chán."
+          effects: { mitzvah: 1 }
+
+- id: al_judaism_ged_mezuzah_door
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Chiếc hộp nhỏ bên khung cửa"
+  text: "Căn nhà dành cho bạn có một chiếc hộp nhỏ gắn nghiêng trên khung cửa, giống hệt cái ở nhà cũ. Mỗi người đi qua đều chạm tay vào nó."
+  realms: [gan_eden]
+  weight: 2
+  choices:
+    - id: touch_it
+      label: "Chạm tay vào rồi đưa lên môi"
+      outcomes:
+        - weight: 1
+          text: "Cử chỉ cũ trở lại dễ dàng như hơi thở. Bạn thấy mình đã về nhà."
+          effects: { spirit: 2 }
+    - id: read_scroll
+      label: "Mở ra đọc cuộn giấy nhỏ bên trong"
+      outcomes:
+        - weight: 1
+          text: "Những chữ nhỏ xíu hiện lên rõ lạ lùng, và bạn đọc chúng chậm rãi như lần đầu."
+          effects: { mitzvah: 2, spirit: -1 }
+
+- id: al_judaism_ged_pesach_question
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Câu hỏi của đứa nhỏ"
+  text: "Quanh bàn, một đứa trẻ đứng lên hỏi bốn câu như trong mỗi bữa lễ Vượt Qua. Chẳng ai trả lời, vì cả bàn đang nhìn bạn."
+  realms: [gan_eden]
+  weight: 3
+  choices:
+    - id: answer_child
+      label: "Kể lại câu chuyện cho đứa trẻ nghe"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể giản dị, đứa trẻ gật đầu từng đoạn. Cả bàn im lặng lắng nghe."
+          effects: { mitzvah: 2, spirit: 1 }
+    - id: ask_what_thinks
+      label: "Hỏi lại đứa trẻ nó nghĩ thế nào"
+      outcomes:
+        - weight: 1
+          text: "Nó nghĩ một lúc rồi nói một câu khiến người lớn bật cười và cảm động."
+          effects: { mitzvah: 1, spirit: 1 }
+
+- id: al_judaism_ged_new_learner
+  status: draft
+  sensitive: true
+  scene: [day, desk]
+  title: "Người học trò mới tới"
+  text: "Một linh hồn mới tới vườn, ngơ ngác ôm cuốn sách đã sờn gáy. Người ấy không biết bắt đầu từ đâu."
+  realms: [gan_eden]
+  weight: 2
+  choices:
+    - id: sit_beside
+      label: "Ngồi cạnh và đọc cùng"
+      outcomes:
+        - weight: 1
+          text: "Hai người chia nhau từng dòng. Bạn học được từ người ấy nhiều hơn bạn dạy."
+          effects: { mitzvah: 2 }
+    - id: point_to_sage
+      label: "Chỉ cho người ấy về phía các bậc hiền nhân"
+      outcomes:
+        - weight: 1
+          text: "Người ấy cảm ơn và đi. Bạn mỉm cười, thấy mình đã làm một việc nhỏ đúng lúc."
+          effects: { mitzvah: 1, spirit: 1 }
+
+- id: al_judaism_ged_scroll_unfinished
+  status: draft
+  sensitive: true
+  scene: [day, desk]
+  title: "Trang sách chưa đọc hết"
+  text: "Mỗi khi bạn lật hết một trang, lại có trang mới hiện ra. Khu vườn này không có chỗ nào gọi là cuối cuốn."
+  realms: [gan_eden]
+  weight: 2
+  choices:
+    - id: keep_reading
+      label: "Đọc tiếp, không vội"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc mãi và thấy mỗi lần đọc lại ra thêm một nghĩa."
+          effects: { mitzvah: 2, spirit: -1 }
+    - id: close_and_rest
+      label: "Gấp sách lại, nằm nghỉ trên cỏ"
+      outcomes:
+        - weight: 1
+          text: "Cỏ mềm, gió nhẹ. Bạn ngủ một giấc dài, không mộng mị."
+          effects: { spirit: 2, mitzvah: -1 }
+
+- id: al_judaism_ged_wronged_neighbour
+  status: draft
+  sensitive: true
+  scene: [day]
+  title: "Người hàng xóm cũ"
+  text: "Giữa những người thân thuộc, bạn thấy một gương mặt từng bị bạn đối xử không phải. Người ấy cũng nhận ra bạn."
+  realms: [gan_eden]
+  weight: 3
+  choices:
+    - id: ask_forgiveness
+      label: "Bước tới xin được tha thứ"
+      outcomes:
+        - weight: 1
+          text: "Người ấy im lặng một lúc, rồi đưa tay nắm tay bạn. Gánh nặng cũ rơi xuống như áo ướt được vắt khô."
+          effects: { stain: -2, mitzvah: 1 }
+    - id: wait_for_them
+      label: "Đứng đợi, mong họ lại gần trước"
+      outcomes:
+        - weight: 1
+          text: "Họ không tới, và bạn chợt hiểu việc này không thể để người khác làm thay."
+          effects: { spirit: -1, mitzvah: 1 }
+
+- id: al_judaism_ged_end_of_sabbath
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Bài ca cuối ngày Sabbath"
+  text: "Khi ngày Sabbath khép lại, mọi người đứng quanh ngọn nến bện và hộp hương thơm. Người ta chuyền hộp hương cho nhau."
+  realms: [gan_eden]
+  weight: 3
+  choices:
+    - id: hold_spice
+      label: "Hít lấy mùi hương trước khi chuyền đi"
+      outcomes:
+        - weight: 1
+          text: "Hương thơm cay ấm tràn vào lòng, giữ bạn lại thêm một chút trong ngày vừa qua."
+          effects: { spirit: 2 }
+    - id: join_song
+      label: "Cất giọng hát cùng mọi người"
+      outcomes:
+        - weight: 1
+          text: "Giọng bạn lạc lõng giữa chừng nhưng chẳng ai bận tâm. Bài ca vẫn đi tiếp."
+          effects: { mitzvah: 1, spirit: 1 }
+
+# --- Sheol ---
+
+- id: al_judaism_she_fading_name
+  status: draft
+  sensitive: true
+  scene: [fog]
+  title: "Cái tên phai dần"
+  text: "Bạn cố gọi tên người chị đã cùng bạn lớn lên, nhưng chỉ còn nhớ âm đầu. Phần còn lại trơn như sỏi dưới nước."
+  realms: [sheol]
+  weight: 3
+  choices:
+    - id: hold_on
+      label: "Nhẩm đi nhẩm lại âm còn nhớ"
+      outcomes:
+        - weight: 1
+          text: "Cái tên không trở về, nhưng bạn nhớ ra mái tóc và tiếng cười của chị."
+          effects: { mitzvah: 1, spirit: 1 }
+    - id: let_go
+      label: "Thôi không cố nữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn thở ra. Không cố nữa nhẹ hơn bạn tưởng, và cũng trống hơn bạn tưởng."
+          effects: { stain: -1, spirit: -1 }
+
+- id: al_judaism_she_faint_kaddish
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Tiếng đọc xa xăm"
+  text: "Từ nơi nào đó rất xa, một giọng đọc rì rầm xuyên qua lớp đất xám. Bạn không nghe rõ lời, chỉ biết đó là lời dành cho mình."
+  realms: [sheol]
+  weight: 3
+  choices:
+    - id: reach_toward
+      label: "Hướng về phía tiếng đọc"
+      outcomes:
+        - weight: 1
+          text: "Bạn không tới được, nhưng tiếng đọc rõ lên vài câu, đủ để bạn nhớ mình từng có người thân."
+          effects: { mitzvah: 1, spirit: 1 }
+    - id: stay_still
+      label: "Ngồi yên như những bóng người quanh đó"
+      outcomes:
+        - weight: 1
+          text: "Tiếng đọc nhỏ dần rồi tan hẳn. Quanh bạn ai cũng im lặng như vậy."
+          effects: { spirit: -1 }
+
+- id: al_judaism_she_grey_neighbour
+  status: draft
+  sensitive: true
+  scene: [fog]
+  title: "Bóng người ngồi cạnh"
+  text: "Một bóng xám ngồi cạnh bạn từ lâu, mờ đến mức bạn không nhận ra là nam hay nữ, trẻ hay già."
+  realms: [sheol]
+  weight: 2
+  choices:
+    - id: speak_first
+      label: "Cất tiếng chào trước"
+      outcomes:
+        - weight: 1
+          text: "Bóng xám ngẩng lên, dường như đã quên cách đáp. Một lúc sau, nó khẽ nói một câu rất nhỏ."
+          effects: { mitzvah: 1, stain: -1 }
+    - id: leave_be
+      label: "Để yên, ai ngồi chỗ nấy"
+      outcomes:
+        - weight: 1
+          text: "Cả hai cùng im lặng. Cõi lặng này không bắt ai phải nói."
+          effects: { spirit: -1 }
+
+- id: al_judaism_she_forgotten_prayer
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Câu cầu nguyện thuở nhỏ"
+  text: "Một câu cầu nguyện bạn từng đọc cùng người nhà trước khi ngủ nổi lên trong đầu, chỉ còn vài chữ đầu."
+  realms: [sheol]
+  weight: 3
+  choices:
+    - id: say_aloud
+      label: "Đọc thành tiếng những chữ còn nhớ"
+      outcomes:
+        - weight: 1
+          text: "Mấy chữ vang lên trong im lặng. Các bóng người quanh đó khẽ quay đầu về phía bạn."
+          effects: { mitzvah: 2, spirit: -1 }
+    - id: keep_inside
+      label: "Giữ nó trong lòng, không đọc ra"
+      outcomes:
+        - weight: 1
+          text: "Câu cầu nguyện ở lại như hòn than nhỏ trong túi áo, ấm mà không ai thấy."
+          effects: { spirit: 1 }
+
+- id: al_judaism_she_imagined_candle
+  status: draft
+  sensitive: true
+  scene: [night]
+  title: "Ngọn nến không có thật"
+  text: "Bạn nhớ tới một ngọn nến trên bệ cửa nhà cũ và thử tưởng tượng nó. Trong bóng xám, một đốm sáng nhỏ run rẩy hiện ra."
+  realms: [sheol]
+  weight: 2
+  choices:
+    - id: feed_the_light
+      label: "Nghĩ tới những điều tốt đẹp để nuôi nó"
+      outcomes:
+        - weight: 1
+          text: "Đốm sáng cao lên một chút, rồi vững lại. Cả vùng xám quanh bạn sáng hơn một vòng tay."
+          effects: { mitzvah: 1, spirit: 1 }
+    - id: let_it_flicker
+      label: "Để nó tự cháy hay tắt tùy ý"
+      outcomes:
+        - weight: 1
+          text: "Nó cháy thêm một lúc rồi tắt. Bạn chẳng buồn, chỉ thấy trống."
+          effects: { spirit: -1 }
+
+- id: al_judaism_she_shtetl_road
+  status: draft
+  sensitive: true
+  scene: [village, snow]
+  title: "Con đường làng phủ tuyết"
+  text: "Ký ức đưa bạn về con đường làng ở nước Nga, tuyết dày tới mắt cá, cả làng đang kéo nhau về nhà trước chiều thứ Sáu."
+  realms: [sheol]
+  weight: 2
+  choices:
+    - id: walk_it
+      label: "Đi hết con đường trong ký ức"
+      outcomes:
+        - weight: 1
+          text: "Bạn tới trước cửa nhà, thấy ánh đèn, nghe tiếng người. Ký ức dừng lại ở đó, nhưng bạn đã đi trọn."
+          effects: { mitzvah: 1, spirit: 1 }
+    - id: watch_from_far
+      label: "Chỉ đứng nhìn từ xa"
+      outcomes:
+        - weight: 1
+          text: "Cảnh ấy đẹp mà xa. Bạn nhìn tới khi tuyết phủ mờ mọi thứ."
+          effects: { stain: -1, spirit: -1 }
+
+- id: al_judaism_she_empty_prayer_hall
+  status: draft
+  sensitive: true
+  scene: [day, fog]
+  title: "Gian cầu nguyện vắng"
+  text: "Bạn thấy mình ngồi trong một gian nhà cầu nguyện rộng, hàng ghế gỗ trống trơn. Có mùi sáp và giấy cũ."
+  realms: [sheol]
+  weight: 2
+  choices:
+    - id: sit_on_bench
+      label: "Ngồi xuống hàng ghế quen"
+      outcomes:
+        - weight: 1
+          text: "Gỗ ghế ấm như vừa có người rời đi. Bạn ngồi đó rất lâu."
+          effects: { spirit: 1, stain: -1 }
+    - id: tidy_books
+      label: "Xếp lại những cuốn sách lệch trên giá"
+      outcomes:
+        - weight: 1
+          text: "Việc nhỏ không ai thấy. Bạn làm xong, thấy mình có ích như xưa."
+          effects: { mitzvah: 2 }
+
+- id: al_judaism_she_letter_overseas
+  status: draft
+  sensitive: true
+  scene: [day, desk]
+  title: "Lá thư gửi đi xa"
+  text: "Bạn nhớ lá thư viết cho người thân đã sang bên kia đại dương, trong đó chỉ có tin tốt. Còn những tin xấu, bạn đã giấu."
+  realms: [sheol]
+  weight: 2
+  choices:
+    - id: write_truth
+      label: "Viết lại lá thư, lần này kể đúng sự thật"
+      outcomes:
+        - weight: 1
+          text: "Chữ viết trong tâm trí lần này chậm và chắc. Bạn thấy lòng nhẹ dần."
+          effects: { stain: -1, mitzvah: 1 }
+    - id: leave_it
+      label: "Để lá thư như cũ"
+      outcomes:
+        - weight: 1
+          text: "Lá thư mờ đi cùng những ký ức khác. Bạn không còn nhớ nó dài hay ngắn."
+          effects: { spirit: -1 }
+
+- id: al_judaism_she_whisper_of_garden
+  status: draft
+  sensitive: true
+  scene: [fog]
+  title: "Lời thì thầm về khu vườn"
+  text: "Hai bóng người đang thì thầm về một khu vườn ở trên cao, nơi ngày nào cũng là ngày nghỉ. Họ nói như nói về chuyện đã nghe từ lâu."
+  realms: [sheol]
+  weight: 3
+  choices:
+    - id: ask_how
+      label: "Hỏi xem làm sao tới được đó"
+      outcomes:
+        - weight: 1
+          text: "Họ nhìn nhau rồi nói rằng chẳng ai biết, chỉ biết mỗi việc tử tế nhỏ đều làm con đường ngắn lại."
+          effects: { mitzvah: 2 }
+    - id: doubt_it
+      label: "Cho rằng đó chỉ là chuyện kể"
+      outcomes:
+        - weight: 1
+          text: "Bạn quay đi. Lời thì thầm vẫn đuổi theo, nhẹ như gió."
+          effects: { spirit: -1, stain: 1 }
+
+- id: al_judaism_she_settling_dust
+  status: draft
+  sensitive: true
+  scene: [fog]
+  title: "Bụi lắng"
+  text: "Bụi xám lơ lửng quanh bạn, mỗi hạt như một ngày cũ. Chúng rơi xuống rất chậm."
+  realms: [sheol]
+  weight: 2
+  choices:
+    - id: rest_in_it
+      label: "Nằm xuống giữa lớp bụi"
+      outcomes:
+        - weight: 1
+          text: "Bụi phủ lên bạn mềm như chăn. Bạn nghỉ và không nghĩ gì cả."
+          effects: { spirit: 1, stain: -1 }
+    - id: call_out
+      label: "Gọi to một tiếng xem có ai đáp"
+      outcomes:
+        - weight: 1
+          text: "Tiếng gọi tan đi, nhưng xa xa có một tiếng đáp rất khẽ. Bạn mỉm cười."
+          effects: { mitzvah: 1, spirit: 1 }
