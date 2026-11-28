@@ -302,6 +302,70 @@ func build(c *corpus, lang string) *Report {
 	}
 	add("scene", "all", tg, func(cd *card) []string { return cd.Scenes }, all, false, L.noteScene)
 
+	// Life arcs: cards (and Moments) per arc file group.
+	var arcItems []item
+	for _, a := range arcs {
+		arcItems = append(arcItems, item{a.id, L.arc[a.id], ""})
+	}
+	arcOfCard := func(cd *card) []string { return nonEmpty(cd.Arc) }
+	arcItems = withKindSplit(c, arcItems, arcOfCard, L)
+	add("arc", "life", arcItems, arcOfCard, life, true, L.noteArc)
+
+	// Illness: one row per disease of life.yml.
+	var ill []item
+	for _, d := range b.Life.Illness.Diseases {
+		ill = append(ill, item{d.ID, d.Label, ""})
+	}
+	illOf := func(cd *card) []string { return cd.Illness }
+	ill = withKindSplit(c, ill, illOf, L)
+	add("illness", "life", ill, illOf, life, false, L.noteIllness)
+
+	// Major events per Territory × period (the matrix attribution).
+	var maj []item
+	for _, t := range terr {
+		for _, p := range c.periods {
+			maj = append(maj, item{t.key + "/" + p.id, t.label + " · " + p.id, ""})
+		}
+	}
+	add("major", "life", maj, func(cd *card) []string {
+		var out []string
+		for _, t := range cd.Territories {
+			if cd.AnyPeriod {
+				for _, p := range c.periods {
+					out = append(out, t+"/"+p.id)
+				}
+			}
+			for _, p := range cd.Periods {
+				out = append(out, t+"/"+p)
+			}
+		}
+		return out
+	}, func(cd *card) bool { return life(cd) && cd.Major }, false, L.noteMajor)
+
+	// Heavy tags.
+	var hv []item
+	for _, t := range content.HeavyTags {
+		hv = append(hv, item{t, L.heavy[t], ""})
+	}
+	add("heavy", "all", hv, func(cd *card) []string { return cd.Heavy }, all, false, L.noteHeavy)
+
+	// Small choices per life stage.
+	add("small", "life", st, func(cd *card) []string { return cd.Stages }, func(cd *card) bool { return life(cd) && cd.Small }, true, L.noteSmall)
+
+	// Household and material guards (families as one row, the keys seen in the detail).
+	var envItems []item
+	for _, k := range append(slices.Clone(envFamilies), envFlags...) {
+		envItems = append(envItems, item{k, L.env[k], envDetail(c, k)})
+	}
+	add("env", "life", envItems, func(cd *card) []string {
+		var out []string
+		for _, e := range cd.Env {
+			fam, _, _ := strings.Cut(e, ".")
+			out = appendUnique(out, fam)
+		}
+		return out
+	}, life, false, L.noteEnv)
+
 	// Life facts: who sets and who reads each declared fact.
 	r.Dimensions = append(r.Dimensions, factsDim(c, L))
 
@@ -491,4 +555,56 @@ func compare(cur, prev *Report, prevName string) {
 			cur.Matrix.Delta[i][j] = cur.Matrix.Cells[i][j] - oldCell[row.Key+"/"+col.Key]
 		}
 	}
+}
+
+func nonEmpty(s string) []string {
+	if s == "" {
+		return nil
+	}
+	return []string{s}
+}
+
+// withKindSplit fills each item's detail with how many of its cards are events or decisions and how
+// many are Moments, so an item with cards but no Moments (or the reverse) is visible.
+func withKindSplit(c *corpus, items []item, keys func(*card) []string, L lang) []item {
+	ev, mo := map[string]int{}, map[string]int{}
+	for _, cd := range c.cards {
+		for _, k := range keys(cd) {
+			switch cd.Kind {
+			case kindMoment:
+				mo[k]++
+			case kindEvent, kindDecision:
+				ev[k]++
+			}
+		}
+	}
+	for i := range items {
+		items[i].detail = fmt.Sprintf("%d %s · %d %s", ev[items[i].key], L.events, mo[items[i].key], L.moments)
+	}
+	return items
+}
+
+// envDetail lists the keys of an env family the cards read, with their card counts ("estranged 23 · friend 11").
+func envDetail(c *corpus, family string) string {
+	n := map[string]int{}
+	for _, cd := range c.cards {
+		if !lifeKind(cd.Kind) {
+			continue
+		}
+		for _, e := range cd.Env {
+			if f, k, ok := strings.Cut(e, "."); ok && f == family {
+				n[k]++
+			}
+		}
+	}
+	var keys []string
+	for k := range n {
+		keys = append(keys, k)
+	}
+	sort.Slice(keys, func(i, j int) bool { return n[keys[i]] > n[keys[j]] || n[keys[i]] == n[keys[j]] && keys[i] < keys[j] })
+	var parts []string
+	for _, k := range keys {
+		parts = append(parts, fmt.Sprintf("%s %d", k, n[k]))
+	}
+	return strings.Join(parts, " · ")
 }

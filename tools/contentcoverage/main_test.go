@@ -57,6 +57,13 @@ func TestReportCoversEveryCatalogItem(t *testing.T) {
 	for _, x := range b.Facts.Facts {
 		want["fact"] = append(want["fact"], x.ID)
 	}
+	for _, x := range b.Life.Illness.Diseases {
+		want["illness"] = append(want["illness"], x.ID)
+	}
+	want["heavy"] = content.HeavyTags
+	for _, a := range arcs {
+		want["arc"] = append(want["arc"], a.id)
+	}
 	for _, d := range rep.Dimensions {
 		have := map[string]bool{}
 		for _, r := range d.Rows {

@@ -69,6 +69,44 @@ type card struct {
 	FactsRead      []string
 	FactsSet       []string
 	Scenes         []string
+	Arc            string   // life arc id, from the file the card lives in (arcs)
+	Heavy          []string // heavy tags (content/safety.yml)
+	Small          bool     // everyday choice of low stakes
+	Major          bool     // salience: major
+	Illness        []string // diseases whose `facts.illness == "<id>"` the card reads
+	Env            []string // household and material guards the `when` reads
+}
+
+// arcDef maps card files (base name globs, events/ and moments/) to a life arc.
+type arcDef struct {
+	id    string
+	globs []string
+}
+
+// arcs is the mapping the Arc dimension uses; a card in no listed file belongs to no arc.
+var arcs = []arcDef{
+	{"love_family", []string{"love_family*", "more_family"}},
+	{"schooling", []string{"schooling_*", "school_return"}},
+	{"emigration", []string{"emigration*", "migrants", "migration"}},
+	{"business", []string{"business*"}},
+	{"work", []string{"work_arc_b", "career_*"}},
+	{"illness", []string{"illness"}},
+	{"late_life", []string{"late_life", "debt"}},
+	{"kin", []string{"kin"}},
+	{"assisted_dying", []string{"assisted_dying"}},
+	{"milestones", []string{"milestones"}},
+}
+
+func arcOf(file string) string {
+	base := path.Base(file)
+	for _, a := range arcs {
+		for _, g := range a.globs {
+			if ok, _ := path.Match(g, base); ok {
+				return a.id
+			}
+		}
+	}
+	return ""
 }
 
 // corpus is the loaded content plus every card, flattened.
@@ -146,6 +184,15 @@ func load(dir string) (*corpus, error) {
 			cd.Periods = c.periodsOf(r.years)
 		}
 		cd.AnyPeriod = len(cd.Periods) == 0
+		if strings.HasPrefix(cd.File, "events/") || strings.HasPrefix(cd.File, "moments/") {
+			cd.Arc = arcOf(cd.File)
+		}
+		for _, v := range r.factEq["illness"] { // `== ""` says "no illness", not a disease
+			if v != "" {
+				cd.Illness = appendUnique(cd.Illness, v)
+			}
+		}
+		cd.Env = r.env
 		// Life stage: the Moment's ages, else the condition's age window.
 		w := r.ages
 		if ages != nil {
@@ -211,6 +258,7 @@ func load(dir string) (*corpus, error) {
 		default:
 			cd.Kind = kindEvent
 		}
+		cd.Heavy, cd.Small, cd.Major = e.Heavy, e.Small, e.Salience == content.SalienceMajor
 		cd.Pursuits = slices.Clone(e.Pursuits)
 		cd.Realms = expandRealms(e.Realms, realmIDs)
 		outcomes := slices.Clone(e.Outcomes)
@@ -229,6 +277,7 @@ func load(dir string) (*corpus, error) {
 		cd := &card{ID: m.ID, Kind: kindMoment, Status: m.Status, Sensitive: m.Sensitive, Weight: weight(m.Weight),
 			Tone: tone(m.Tone), Scenes: m.Scene}
 		cd.FactsSet = addHook(cd.FactsSet, m.Facts)
+		cd.Heavy = m.Heavy
 		var ages *window
 		if len(m.Ages) == 2 {
 			ages = &window{lo: m.Ages[0], hi: m.Ages[1], hasLo: true, hasHi: true}
@@ -237,14 +286,14 @@ func load(dir string) (*corpus, error) {
 	}
 	for _, m := range b.AfterlifeMoments {
 		cd := &card{ID: m.ID, Kind: kindAfterlifeMoment, Status: m.Status, Sensitive: m.Sensitive,
-			Weight: weight(m.Weight), Tone: tone(m.Tone), Scenes: m.Scene}
+			Weight: weight(m.Weight), Tone: tone(m.Tone), Scenes: m.Scene, Heavy: m.Heavy}
 		cd.Realms = expandRealms(m.Realms, realmIDs)
 		finish(cd, parseWhen(m.When), m.Brief, nil)
 	}
 	for _, role := range b.Afterlife.Roles {
 		base := func(id, kind string, meta content.CardMeta, choices int) *card {
 			cd := &card{ID: id, Kind: kind, Status: meta.Status, Sensitive: meta.Sensitive, Weight: 1,
-				Choices: choices, Roles: []string{role.ID}, Scenes: meta.Scene}
+				Choices: choices, Roles: []string{role.ID}, Scenes: meta.Scene, Heavy: meta.Heavy}
 			if role.Realm != "" {
 				cd.Realms = []string{role.Realm}
 			}

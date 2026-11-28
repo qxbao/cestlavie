@@ -1,6 +1,8 @@
 package main
 
 import (
+	"slices"
+
 	"github.com/expr-lang/expr/ast"
 	"github.com/expr-lang/expr/parser"
 )
@@ -11,6 +13,8 @@ import (
 type refs struct {
 	eq      map[string][]string // variable -> required values
 	facts   []string
+	factEq  map[string][]string // fact id -> required values (`facts.x == "v"`, `facts.x in [..]`)
+	env     []string            // household and material guards read: "abroad", "home.parents", "bank"…
 	years   window
 	ages    window
 	hasOr   bool
@@ -36,7 +40,7 @@ var tracked = map[string]bool{
 }
 
 func parseWhen(src string) refs {
-	r := refs{eq: map[string][]string{}}
+	r := refs{eq: map[string][]string{}, factEq: map[string][]string{}}
 	if src == "" {
 		return r
 	}
@@ -45,6 +49,7 @@ func parseWhen(src string) refs {
 		return r
 	}
 	r.walk(tree.Node, false)
+	r.collectEnv(tree.Node)
 	r.years = fold(r.boundsY, r.hasOr)
 	r.ages = fold(r.boundsA, r.hasOr)
 	return r
@@ -107,6 +112,16 @@ func (r *refs) compare(x *ast.BinaryNode) {
 		if _, ok := rt.(*ast.IdentifierNode); ok && flip[op] != "" {
 			l, rt, op = rt, l, flip[op]
 		}
+	}
+	if m, ok := l.(*ast.MemberNode); ok && (op == "==" || op == "in") {
+		if id, ok := m.Node.(*ast.IdentifierNode); ok && id.Value == "facts" {
+			if p, ok := m.Property.(*ast.StringNode); ok {
+				for _, v := range stringValues(rt) {
+					r.factEq[p.Value] = append(r.factEq[p.Value], v)
+				}
+			}
+		}
+		return
 	}
 	id, ok := l.(*ast.IdentifierNode)
 	if !ok {
@@ -178,3 +193,46 @@ func (w window) overlaps(lo, hi int) bool {
 }
 
 func (w window) bounded() bool { return w.hasLo || w.hasHi }
+
+// stringValues is the string literal, or the string literals of the array, a node holds.
+func stringValues(n ast.Node) []string {
+	switch x := n.(type) {
+	case *ast.StringNode:
+		return []string{x.Value}
+	case *ast.ArrayNode:
+		var out []string
+		for _, el := range x.Nodes {
+			if s, ok := el.(*ast.StringNode); ok {
+				out = append(out, s.Value)
+			}
+		}
+		return out
+	}
+	return nil
+}
+
+// Household and material guards: single flags, and the maps/structs read as `<family>.<key>`.
+var (
+	envFlags    = []string{"abroad", "in_school", "in_service", "in_prison", "in_care", "bank", "stock_market", "state_housing"}
+	envFamilies = []string{"home", "home_has", "kin"}
+)
+
+// collectEnv records every env guard the expression reads, whatever its polarity.
+func (r *refs) collectEnv(n ast.Node) {
+	ast.Walk(&n, visitor(func(m *ast.Node) {
+		switch x := (*m).(type) {
+		case *ast.IdentifierNode:
+			if slices.Contains(envFlags, x.Value) {
+				r.env = appendUnique(r.env, x.Value)
+			}
+		case *ast.MemberNode:
+			id, ok := x.Node.(*ast.IdentifierNode)
+			if !ok || !slices.Contains(envFamilies, id.Value) {
+				return
+			}
+			if p, ok := x.Property.(*ast.StringNode); ok {
+				r.env = appendUnique(r.env, id.Value+"."+p.Value)
+			}
+		}
+	}))
+}

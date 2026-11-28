@@ -1,6 +1,6 @@
 ---
 name: content-coverage
-description: Measure how widely C'est la vie's content covers the game and say what to write next. Runs `make content-coverage` (tools/contentcoverage), which counts every card (events, decisions, Moments, Afterlife events and Moments, quest steps, crossings) per Territory, period, Territory × period, life stage, Pursuit, Occupation, sector, Faith, conversion, World Line scenario, Cosmology, Realm, Afterlife Role, Life fact, file and scene tag against each catalog, measures each against the final content targets in `assets/targets.yml`, then writes an HTML report the agent completes with insights and ranked next steps. Use it whenever the user asks what content is missing or thin, where content is heavy, for content statistics or coverage by occupation, country, religion, era or everyday life, what to write next, or when planning a new content wave or brief, even if they never say "coverage".
+description: Measure how widely C'est la vie's content covers the game and say what to write next. Runs `make content-coverage` (tools/contentcoverage), which counts every card (events, decisions, Moments, Afterlife events and Moments, quest steps, crossings) per Territory, period, Territory × period, life stage, Pursuit, Occupation, sector, Faith, conversion, World Line scenario, Cosmology, Realm, Afterlife Role, Life fact, file and scene tag, plus the second-wave systems (life arc, illness, major events per Territory × period, heavy tag, small choices per stage, household and material guards), against each catalog, measures each against the final content targets in `assets/targets.yml`, then writes an HTML report the agent completes with insights and ranked next steps. Use it whenever the user asks what content is missing or thin, where content is heavy, for content statistics or coverage by occupation, country, religion, era or everyday life, what to write next, or when planning a new content wave or brief, even if they never say "coverage".
 ---
 
 # Content coverage
@@ -44,6 +44,24 @@ Read the JSON, not the HTML: the HTML holds the same data on one line. What it c
 - Life facts use their own flags: `set_only` (set, never read: a hook with no payoff), `read_only`
   (read, never set: a card that can never fire), `unused`.
 
+Dimensions added for the ADR 0012 and 0013 systems (each is an ordinary entry of `dimensions[]`):
+- `arc`: cards and Moments per life arc: love_family, schooling, emigration, business (Cơ nghiệp), work,
+  illness, late_life (with debt), kin, assisted_dying, milestones. The arc comes from the file the card
+  lives in, through the `arcs` table in `tools/contentcoverage/collect.go` (base-name globs, events and
+  moments alike); a new arc file must be added there. `detail` splits events/decisions from Moments; the
+  `_any` row is every card outside those files.
+- `illness`: one row per disease of `content/life.yml` `illness.diseases`: cards and Moments whose `when`
+  has `facts.illness == "<id>"` (or `in [..]`; `== ""` is ignored). `detail` splits events from Moments.
+- `major`: cards with `salience: major`, one row per Territory × period (`<territory>/<period>`), using the
+  Territory and period attribution below. An empty row is a cell with no defining event.
+- `heavy`: cards and Moments per heavy tag (`HeavyTags` in `server/content/safety.go`); `sensitive` on the
+  row is how many also carry `sensitive: true`. No target.
+- `small`: `small: true` cards per life stage; the `_any` row has no age window.
+- `env`: cards whose `when` reads each household or material guard: `home.*`, `home_has.*`, `kin.*` (one row
+  per family, `detail` lists the keys with counts) and `abroad`, `in_school`, `in_service`, `in_prison`,
+  `in_care`, `bank`, `stock_market`, `state_housing`. Any polarity counts (`!abroad` is a read). No target:
+  it shows which guards have play and which are declared but unread (`empty`).
+
 How the counts are made, so you do not over-read them:
 - Territory comes from the brief, then `territory`/`residence`/`origin` in `when`, then the file name
   of `history_*`/`place_*` files. Period comes from the brief, else the `year` window in `when`. Life
@@ -55,6 +73,19 @@ How the counts are made, so you do not over-read them:
 - A key the catalog does not know shows with the detail "not in the catalog": often a typo in a `when`.
 
 ## 3. Find what matters
+
+Priorities for the second-wave dimensions:
+- `major`: a Territory × period with no major card is high priority for history waves, most of all where
+  neighbouring periods of the same Territory have them or the roadmap names that era.
+- `arc`: compare each arc with its target; an arc with events but no Moments (or the reverse, as `work`
+  and `business` with no Moments) is lopsided. `milestones` and `assisted_dying` are small by design.
+- `illness`: a disease with cards but no Moments in `detail` is a clean next step; read the roadmap's
+  "Known limits" (Illness) before proposing cards.
+- `heavy`: a tag with no card is not a gap by itself (`suicide` and `sexual_violence` are never choices);
+  read it as a safety check, not a quota.
+- `env`: an `empty` guard means the system exists but nothing reads it (`in_prison` and `in_care` are
+  known limits in the roadmap); propose cards only when the roadmap wants that system played.
+- `small`: a stage far below its target means the capped draw repeats the same few everyday choices.
 
 Weigh what you see against where the game is going. Read `docs/roadmap.md` (**Current work** and the
 next phases) and the relevant part of `docs/game-design.md`; use `GLOSSARY.md` terms. A gap matters
