@@ -1,0 +1,355 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Wave 4 Conversion cards: more paths into each Faith, each only where that Faith is present. Every card has a decline
+# choice, and the odds of following fall with high Devotion. All cards are draft.
+
+- id: conv_w4_christian_night_school
+  status: draft
+  sensitive: true
+  title: "Lớp học chữ buổi tối"
+  text: "Nhà thờ trong vùng mở lớp học chữ vào buổi tối, ai đến cũng được. Sau giờ học, người thầy mời bạn ở lại đọc kinh cùng mọi người."
+  when: 'age >= 16 && faith != "christian" && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && year >= 1880 && year <= 1960'
+  scene: [night]
+  once: true
+  weight: 0.5
+  choices:
+    - id: follow
+      label: "Học giáo lý và xin chịu phép rửa"
+      outcomes:
+        - weight: 3
+          text: "Bạn chịu phép rửa sau nhiều tháng học giáo lý. Từ đó, sáng chủ nhật nào bạn cũng nghe tiếng chuông gọi mình."
+          effects: { devotion: -10, relations: -1, happiness: 2 }
+          faith: christian
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
+        - weight: 1
+          bad: true
+          text: "Bạn học chữ rất mau, nhưng chuyện đổi đạo thì bạn chưa dám nghĩ tới. Bạn xin thôi lớp."
+          effects: { happiness: -1 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
+    - id: decline
+      label: "Chỉ học chữ, không theo đạo"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc được thư nhà và sổ sách. Người thầy vẫn niềm nở chào bạn mỗi lần gặp."
+          effects: { devotion: 2, money: 0.1 }
+
+- id: conv_w4_muslim_neighbour_funeral
+  status: draft
+  sensitive: true
+  title: "Đám tang người hàng xóm"
+  text: "Người hàng xóm lâu năm của bạn qua đời. Cộng đồng của ông lặng lẽ lo việc tang, và con cháu ông mời bạn đứng cùng hàng trong buổi cầu nguyện."
+  when: 'age >= 18 && faith != "muslim" && territory in ["india", "uk", "usa"] && year >= 1900'
+  scene: [day]
+  once: true
+  weight: 0.4
+  choices:
+    - id: follow
+      label: "Tìm hiểu đạo của họ và xin theo"
+      outcomes:
+        - weight: 2
+          text: "Sau nhiều tháng đến học và trò chuyện, bạn đọc lời tuyên xưng trước người làm chứng. Con cháu ông hàng xóm là những người đầu tiên chúc mừng bạn."
+          effects: { devotion: -10, happiness: 2, relations: 1 }
+          faith: muslim
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
+        - weight: 1
+          bad: true
+          text: "Bạn xúc động trước sự bình thản của họ, nhưng bạn thấy mình chưa đủ vững để đổi đạo."
+          effects: { happiness: -1 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
+    - id: decline
+      label: "Chia buồn và giữ nguyên đạo của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại giúp dọn dẹp sau buổi tang. Gia đình ông ghi nhớ nghĩa cử ấy."
+          effects: { devotion: 2, relations: 2 }
+
+- id: conv_w4_muslim_trading_partner
+  status: draft
+  sensitive: true
+  title: "Người bạn hàng trọng chữ tín"
+  text: "Người bạn hàng của bạn nổi tiếng giữ lời, lại không bao giờ bỏ giờ cầu nguyện dù bận đến đâu. Một hôm, ông ngỏ ý mời bạn tìm hiểu đạo của ông."
+  when: 'age >= 18 && faith != "muslim" && territory in ["india", "china", "russia"]'
+  scene: [market_stall, day]
+  once: true
+  weight: 0.4
+  choices:
+    - id: follow
+      label: "Nhận lời tìm hiểu và xin theo đạo"
+      outcomes:
+        - weight: 2
+          text: "Bạn đọc lời tuyên xưng trước vài người làm chứng. Nhóm bạn hàng đón bạn như người trong nhà."
+          effects: { devotion: -10, relations: 1, happiness: 2 }
+          faith: muslim
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
+        - weight: 1
+          bad: true
+          text: "Bạn nghe và suy nghĩ rất lâu, nhưng cuối cùng vẫn thấy mình thuộc về đạo cũ. Bạn nói thật với ông, và ông không giận."
+          effects: { happiness: -1 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
+    - id: decline
+      label: "Cảm ơn ông và chỉ giữ chuyện làm ăn"
+      outcomes:
+        - weight: 1
+          text: "Hai bên vẫn làm ăn với nhau, thêm phần quý mến."
+          effects: { devotion: 2, money: 0.2 }
+
+- id: conv_w4_hindu_festival_lamps
+  status: draft
+  sensitive: true
+  title: "Đêm hội đèn"
+  text: "Hàng xóm thắp đèn dầu dọc cửa sổ trong đêm hội mùa thu và mời bạn vào cùng làm lễ. Cả nhà họ chờ bạn bên bàn thờ nhỏ."
+  when: 'age >= 14 && faith != "hindu" && territory in ["india", "uk", "usa"]'
+  scene: [night, altar]
+  once: true
+  weight: 0.5
+  choices:
+    - id: follow
+      label: "Theo học và xin vào đạo"
+      outcomes:
+        - weight: 3
+          text: "Bạn theo một vị thầy học lễ nghi, rồi dự lễ nhập đạo vào dịp hội năm sau. Ánh đèn dầu đêm ấy bạn nhớ rất lâu."
+          effects: { devotion: -10, happiness: 3 }
+          faith: hindu
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
+        - weight: 1
+          bad: true
+          text: "Bạn thích không khí đêm hội, nhưng nghĩ tới chuyện nhập đạo thì vẫn còn ngần ngại."
+          effects: { happiness: 1 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
+    - id: decline
+      label: "Cùng thắp đèn nhưng giữ đạo cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn thắp một ngọn đèn nhỏ bên cửa sổ nhà mình. Hàng xóm mỉm cười khi nhìn thấy."
+          effects: { devotion: 2, relations: 2 }
+
+- id: conv_w4_hindu_quiet_retreat
+  status: draft
+  sensitive: true
+  title: "Tuần tĩnh tâm ngoài ngoại ô"
+  text: "Một người bạn rủ bạn tới nơi tĩnh tu của một nhóm theo Ấn Độ giáo ngoài ngoại ô. Mỗi ngày ở đó có giờ ngồi lặng, giờ tụng và giờ làm vườn."
+  when: 'age >= 18 && faith != "hindu" && territory in ["uk", "usa"] && year >= 1960'
+  scene: [altar, day]
+  once: true
+  weight: 0.4
+  choices:
+    - id: follow
+      label: "Ở lại thêm và xin nhận lễ nhập đạo"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhận lễ nhập đạo vào sáng cuối tuần. Lòng bạn thấy nhẹ đi nhiều so với những tháng vừa qua."
+          effects: { devotion: -10, happiness: 3 }
+          faith: hindu
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
+        - weight: 1
+          bad: true
+          text: "Hết tuần, bạn thấy mình hợp với những buổi ngồi lặng, nhưng chưa muốn đổi đạo."
+          effects: { happiness: 1 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
+    - id: decline
+      label: "Về nhà sau tuần tĩnh tâm"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang theo thói quen dậy sớm và ngồi yên vài phút mỗi ngày."
+          effects: { devotion: 2, happiness: 1 }
+
+- id: conv_w4_buddhist_full_moon_pagoda
+  status: draft
+  sensitive: true
+  title: "Rằm ở chùa làng"
+  text: "Bà của một người bạn dắt bạn đi lễ chùa vào ngày rằm. Vị sư trụ trì mời bạn ở lại nghe giảng, và hỏi bạn có muốn quy y không."
+  when: 'age >= 14 && faith != "buddhist" && territory in ["china", "vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"]'
+  scene: [altar, day]
+  once: true
+  weight: 0.5
+  choices:
+    - id: follow
+      label: "Nghe giảng và xin quy y"
+      outcomes:
+        - weight: 3
+          text: "Bạn quy y trước tượng Phật trong buổi chiều lặng gió. Vị sư trao cho bạn một pháp danh."
+          effects: { devotion: -10, happiness: 3 }
+          faith: buddhist
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
+        - weight: 1
+          bad: true
+          text: "Bạn thích mùi hương trầm và tiếng chuông chùa, nhưng chưa sẵn sàng quy y. Vị sư chỉ cười hiền."
+          effects: { happiness: 1 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
+    - id: decline
+      label: "Đi lễ cùng bà nhưng không quy y"
+      outcomes:
+        - weight: 1
+          text: "Bạn thắp nén hương rồi theo bà ra về, lòng thấy yên."
+          effects: { devotion: 2, relations: 1 }
+
+- id: conv_w4_folk_village_festival
+  status: draft
+  sensitive: true
+  title: "Hội làng đầu xuân"
+  text: "Đầu xuân, các cụ trong làng họp lại lo việc tế thần. Một cụ chỉ vào bạn và hỏi bạn có muốn đứng vào hàng người giữ lệ làng không."
+  when: 'age >= 18 && faith != "folk" && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"]'
+  scene: [altar, day]
+  once: true
+  weight: 0.5
+  choices:
+    - id: follow
+      label: "Nhận phần việc và theo lệ làng"
+      outcomes:
+        - weight: 3
+          text: "Bạn tập cách dâng lễ và giữ phép tắc trong ngày hội. Từ năm ấy, mọi người gọi bạn là người của làng."
+          effects: { devotion: -10, relations: 2, renown: 1 }
+          faith: folk
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
+        - weight: 1
+          bad: true
+          text: "Bạn đứng vào hàng mà lòng vẫn lạc lõng. Cuối ngày hội, bạn xin cụ cho nhường phần việc cho người khác."
+          effects: { happiness: -1, relations: -1 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
+    - id: decline
+      label: "Xin chỉ góp công dọn dẹp, không nhận phần lễ"
+      outcomes:
+        - weight: 1
+          text: "Các cụ gật đầu và giao cho bạn việc dựng rạp. Bạn vẫn có mặt trong ngày hội."
+          effects: { devotion: 2, relations: 1 }
+
+- id: conv_w4_folk_grave_sweeping
+  status: draft
+  sensitive: true
+  title: "Ngày quét mộ"
+  text: "Vào tiết thanh minh, họ nhà người bạn đời kéo nhau ra nghĩa địa quét mộ, đốt hương và dâng cơm cúng. Họ mong bạn đi cùng và chung phần lễ."
+  when: 'age >= 18 && faith != "folk" && territory in ["china", "vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"]'
+  scene: [day]
+  once: true
+  weight: 0.4
+  choices:
+    - id: follow
+      label: "Cùng quét mộ và giữ lễ như người trong họ"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhổ cỏ, thắp hương rồi lạy trước từng ngôi mộ. Các bác trong họ bảo từ nay bạn là người nhà."
+          effects: { devotion: -10, relations: 2 }
+          faith: folk
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
+        - weight: 1
+          bad: true
+          text: "Bạn quét mộ giúp họ nhưng đứng xa lúc thắp hương, và họ không ép bạn."
+          effects: { happiness: -1 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
+    - id: decline
+      label: "Chỉ giúp dọn cỏ, không dự phần lễ"
+      outcomes:
+        - weight: 1
+          text: "Họ hiểu ý bạn, dù có người nhìn bạn hơi lâu."
+          effects: { devotion: 2, relations: -1 }
+
+- id: conv_w4_jewish_sabbath_table
+  status: draft
+  sensitive: true
+  title: "Bữa tối ngày Sa-bát"
+  text: "Một gia đình hàng xóm theo Do Thái giáo mời bạn dự bữa tối ngày Sa-bát. Họ thắp nến, đọc lời chúc và kể cho bạn nghe từng phong tục."
+  when: 'age >= 16 && faith != "jewish" && territory in ["russia", "uk", "usa"]'
+  scene: [hearth, night]
+  once: true
+  weight: 0.4
+  choices:
+    - id: follow
+      label: "Theo học nhiều tháng và xin nhập đạo"
+      outcomes:
+        - weight: 2
+          text: "Một nhóm người hiểu đạo hỏi bạn nhiều điều rồi chấp nhận bạn. Bạn bước vào đạo bằng một nghi lễ ngắn và trang nghiêm."
+          effects: { devotion: -10, happiness: 3, relations: 1 }
+          faith: jewish
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
+        - weight: 2
+          bad: true
+          text: "Họ khuyên bạn đừng vội và học thêm một thời gian nữa trước khi quyết định."
+          effects: { happiness: -1 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
+    - id: decline
+      label: "Cảm ơn họ và chỉ dự bữa tối"
+      outcomes:
+        - weight: 1
+          text: "Bạn được mời lại vào tuần sau, rồi thêm nhiều tuần nữa."
+          effects: { devotion: 2, relations: 2 }
+
+- id: conv_w4_jewish_study_circle
+  status: draft
+  sensitive: true
+  title: "Nhóm đọc sách cổ"
+  text: "Một người đồng nghiệp mời bạn dự nhóm đọc sách cổ của cộng đồng Do Thái. Nhóm cãi nhau rất vui về từng câu chữ, và họ muốn nghe ý kiến của bạn."
+  when: 'age >= 18 && faith != "jewish" && territory in ["uk", "usa"] && year >= 1950'
+  scene: [night, desk]
+  once: true
+  weight: 0.4
+  choices:
+    - id: follow
+      label: "Học đều đặn và xin nhập đạo"
+      outcomes:
+        - weight: 2
+          text: "Sau gần một năm học, bạn được cộng đồng đón nhận. Bạn thấy mình có thêm một chỗ để thuộc về."
+          effects: { devotion: -10, happiness: 3 }
+          faith: jewish
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
+        - weight: 1
+          bad: true
+          text: "Bạn mê những cuộc tranh luận, nhưng nhập đạo là chuyện khác. Bạn xin ngừng học ở đó."
+          effects: { happiness: -1 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
+    - id: decline
+      label: "Chỉ dự nhóm như một người bạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn thêm vài người bạn thích tranh luận mà không đổi điều mình tin."
+          effects: { devotion: 1, relations: 2 }
+
+- id: conv_w4_other_new_southern_faith
+  status: draft
+  sensitive: true
+  title: "Đạo mới ở miền Nam"
+  text: "Một người quen rủ bạn đến buổi lễ của một đạo mới lập vài chục năm trước. Đạo ấy thờ chung nhiều bậc thánh hiền, và người ta ngồi cầu nguyện rất đông."
+  when: 'age >= 16 && faith != "other" && territory in ["vietnam_south", "vietnam_south_central"] && year >= 1930'
+  scene: [altar, night]
+  once: true
+  weight: 0.4
+  choices:
+    - id: follow
+      label: "Nghe giảng và xin nhập đạo"
+      outcomes:
+        - weight: 2
+          text: "Bạn làm lễ nhập đạo giữa tiếng đọc kinh của hàng trăm người. Cảm giác thuộc về một cộng đồng lớn khiến bạn xúc động."
+          effects: { devotion: -10, relations: 1, happiness: 2 }
+          faith: other
+          odds:
+            - { when: devotion >= 60, mult: 0.3, why: đức tin cũ còn sâu đậm }
+        - weight: 1
+          bad: true
+          text: "Bạn nghe giảng nhiều buổi nhưng vẫn chưa dứt khoát. Bạn xin thêm thời gian suy nghĩ."
+          effects: { happiness: -1 }
+          odds:
+            - { when: devotion >= 60, mult: 3, why: đức tin cũ còn sâu đậm }
+    - id: decline
+      label: "Cảm ơn họ và về nhà"
+      outcomes:
+        - weight: 1
+          text: "Người quen không giận, chỉ dặn bạn khi nào muốn thì cứ quay lại."
+          effects: { devotion: 2 }
