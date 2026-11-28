@@ -212,6 +212,12 @@ The fitted 1919 level depends on treating the reported 1917–1922 market index 
 period mean. The 1923 level represents a midpoint between annual and reform-date benchmarks.
 Both are estimates for sparse years and use the same 25% real-income proxy as 1922.
 
+## Businesses and Lifestyle
+
+The closure risk of each business type (`closure` in `content/investment.yml`) is an estimate set near the US Bureau of Labor Statistics, Business Employment Dynamics series on establishment survival: about one new establishment in five closes within a year and about half within five years, lowest in health care and highest in food service, retail and information. No comparable series exists for the other Territories or earlier eras, so the same band is used there and the estimate is conservative; it is adjusted in the engine by education, years in the trade, the commerce Skill and the economy. The years private business was banned (`business_bans`) follow the dates of the collectivisation and abolition laws of each state.
+
+The real returns of the savings options in `lifestyle:` follow the long-run series of Dimson, Marsh and Staunton (Triumph of the Optimists, and the Credit Suisse Global Investment Returns Yearbook): about 1.5% for government bonds and 4–5% for shares and listed property. Bank deposits are kept at a zero real return. Each option is offered only from the year its market existed in the Territory.
+
 ## Names
 
 Name files in `content/names/` contain estimates unless a period names an official count source.

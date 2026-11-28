@@ -12,6 +12,8 @@ import (
 type ChoiceEffect struct {
 	Key       string `json:"key"`
 	Direction int    `json:"direction"`
+	// Delta is the exact change in stat points when the effect is certain (a spend, a setting), else 0.
+	Delta int `json:"delta,omitempty"`
 }
 
 // Hint rule. For each stat the hint is the probability-weighted expected change over the option's

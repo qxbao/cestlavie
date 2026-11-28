@@ -92,6 +92,11 @@ Refusals, delays and appeals are cards too, and their reason is shown, as with r
 - **Limits.** A Life holds stakes in at most two businesses.
 - **Dark businesses** use the same mechanic: gambling dens, laundering fronts, smuggling rings. They carry Heat and raid risk, and the field of study weighs on their odds (finance helps laundering, chemistry helps drug labs).
 - **Content.** The first wave is about 40 draft cards. It needs a balance re-run and changes the golden replay.
+- **As built (2026-11-28).**
+  - The plan row's card is `business_offer`; the engine fills it from `content/investment.yml` (a type's `trade`, `need_years`, `credentials`, `price`, `when` and the `business_bans` years). The answers go through the choice log: the type on the card, then two investment cards (how to pay, whether to hire).
+  - A year's profit is a range per unit of capacity (`profit`), set by the owner's time, staff, the commerce Skill, Knowledge, years in the trade and the economy. Closure risk is `closure` times the shared `business_rules`.
+  - The Cơ nghiệp card's actions are `invest:<year>:biz:<verb>.<id>`. The old direct action `invest:<year>:business:<id>` stays for simulation tools.
+  - Spend & invest also carries the "Lối sống" settings and the "Tự động" spends (`lifestyle:` and `auto_every` in the same file), with exact stat deltas on every spend row.
 
 ## Considered options
 

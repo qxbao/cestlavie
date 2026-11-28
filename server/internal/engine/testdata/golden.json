@@ -108,7 +108,7 @@
   "seed": 18
  },
  "birth_year": 1900,
- "content_version": "c62764379249",
+ "content_version": "bc28488903c2",
  "employment": {
   "seed": 17,
   "birth": {
@@ -2361,6 +2361,234 @@
     "Hobbies": null,
     "Habits": null,
     "Options": null,
+    "Lifestyle": [
+     {
+      "ID": "savings",
+      "Title": "Giữ tiền ở",
+      "Text": "Nơi bạn gửi tiền dành dụm quyết định lãi hằng năm và mức rủi ro. Tiền gửi ngân hàng gần như không sinh lời nhưng an toàn. Cổ phiếu sinh lời nhiều hơn về lâu dài, nhưng có năm sụt mạnh. Tự chọn cổ phiếu có thể lời hoặc lỗ lớn.",
+      "Options": [
+       {
+        "ID": "bank",
+        "ChoiceID": "invest:1950:set:savings.bank",
+        "Title": "Tiền gửi ngân hàng",
+        "Text": "An toàn, lãi chỉ vừa đủ giữ giá trị tiền.",
+        "Selected": true,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 1
+       },
+       {
+        "ID": "bonds",
+        "ChoiceID": "invest:1950:set:savings.bonds",
+        "Title": "Trái phiếu",
+        "Text": "Lãi nhỉnh hơn tiền gửi, ít biến động.",
+        "Selected": false,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0.015,
+        "Spread": 0.01,
+        "Every": 1
+       }
+      ]
+     },
+     {
+      "ID": "gifts",
+      "Title": "Tiền hiếu hỉ",
+      "Text": "Đám cưới, đám giỗ, thăm hỏi người ốm: mỗi nơi có lệ riêng. Hậu hĩ thì tốn kém hơn nhưng giữ được tình nghĩa. Tượng trưng thì tiết kiệm, bù lại các mối quan hệ nhạt dần.",
+      "Options": [
+       {
+        "ID": "generous",
+        "ChoiceID": "invest:1950:set:gifts.generous",
+        "Title": "Hậu hĩ",
+        "Text": "Cho nhiều hơn mọi người, quan hệ thêm gắn bó.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "relations",
+          "direction": 1,
+          "delta": 1
+         }
+        ],
+        "Cost": 0.012,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 2
+       },
+       {
+        "ID": "fair",
+        "ChoiceID": "invest:1950:set:gifts.fair",
+        "Title": "Chu đáo",
+        "Text": "Cho vừa phải, đúng lệ.",
+        "Selected": true,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 1
+       },
+       {
+        "ID": "token",
+        "ChoiceID": "invest:1950:set:gifts.token",
+        "Title": "Tượng trưng",
+        "Text": "Chỉ cho lấy lệ. Tiền để dành được thêm, quan hệ thưa dần.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "relations",
+          "direction": -1,
+          "delta": -1
+         }
+        ],
+        "Cost": -0.004,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 4
+       }
+      ]
+     },
+     {
+      "ID": "insurance",
+      "Title": "Bảo hiểm",
+      "Text": "Bảo hiểm cơ bản chỉ lo những khoản lớn nhất. Bảo hiểm đầy đủ tốn thêm mỗi năm, nhưng bạn bớt lo khi đau ốm.",
+      "Options": [
+       {
+        "ID": "basic",
+        "ChoiceID": "invest:1950:set:insurance.basic",
+        "Title": "Cơ bản",
+        "Text": "Chỉ lo những khoản lớn nhất.",
+        "Selected": true,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 1
+       },
+       {
+        "ID": "full",
+        "ChoiceID": "invest:1950:set:insurance.full",
+        "Title": "Đầy đủ",
+        "Text": "Tốn thêm mỗi năm, nhưng đau ốm có chỗ nương tựa.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "health",
+          "direction": 1,
+          "delta": 1
+         }
+        ],
+        "Cost": 0.02,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 3
+       }
+      ]
+     },
+     {
+      "ID": "diet",
+      "Title": "Ăn uống",
+      "Text": "Ăn như mọi người quanh bạn thì không đổi gì. Ăn nhẹ và lành mạnh tốt cho sức khỏe. Ăn ngoài vui miệng hơn nhưng tốn thêm tiền mỗi năm.",
+      "Options": [
+       {
+        "ID": "usual",
+        "ChoiceID": "invest:1950:set:diet.usual",
+        "Title": "Như mọi người",
+        "Text": "Ăn theo thói quen của nơi bạn sống.",
+        "Selected": true,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 1
+       },
+       {
+        "ID": "light",
+        "ChoiceID": "invest:1950:set:diet.light",
+        "Title": "Nhẹ và lành mạnh",
+        "Text": "Ăn nhiều rau, ít dầu mỡ. Sức khỏe bền hơn.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "health",
+          "direction": 1,
+          "delta": 1
+         }
+        ],
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 3
+       },
+       {
+        "ID": "eating_out",
+        "ChoiceID": "invest:1950:set:diet.eating_out",
+        "Title": "Ăn ngoài",
+        "Text": "Vui miệng, nhưng tốn thêm tiền mỗi năm.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "happiness",
+          "direction": 1,
+          "delta": 1
+         }
+        ],
+        "Cost": 0.01,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 2
+       }
+      ]
+     }
+    ],
+    "Autos": [
+     {
+      "ID": "course_evening",
+      "ChoiceID": "invest:1950:auto:course_evening",
+      "Title": "Học lớp buổi tối",
+      "Variant": "lớp buổi tối",
+      "Price": 15.289234937232527,
+      "Every": 2,
+      "On": false
+     },
+     {
+      "ID": "parent_allowance_small",
+      "ChoiceID": "invest:1950:auto:parent_allowance_small",
+      "Title": "Gửi cha mẹ ít tiền chi tiêu",
+      "Variant": "ít",
+      "Price": 9.173540962339516,
+      "Every": 1,
+      "On": false
+     },
+     {
+      "ID": "give_small",
+      "ChoiceID": "invest:1950:auto:give_small",
+      "Title": "Quyên góp ít",
+      "Variant": "ít",
+      "Price": 3.0578469874465055,
+      "Every": 1,
+      "On": false
+     },
+     {
+      "ID": "doctor",
+      "ChoiceID": "invest:1950:auto:doctor",
+      "Title": "Đi khám bệnh",
+      "Variant": "",
+      "Price": 13.760311443509273,
+      "Every": 2,
+      "On": false
+     },
+     {
+      "ID": "practice_music",
+      "ChoiceID": "invest:1950:auto:practice_music",
+      "Title": "Tập chơi nhạc",
+      "Variant": "chơi nhạc",
+      "Price": 16.81815843095578,
+      "Every": 1,
+      "On": false
+     }
+    ],
+    "MaxStakes": 2,
     "Pending": null
    },
    {
@@ -2378,13 +2606,288 @@
       "Title": "Lò gạch",
       "Dark": false,
       "Size": 1,
-      "Value": 91.73540962339516,
-      "LastProfit": 0
+      "Staff": 0,
+      "Years": 0,
+      "Value": 305.78469874465054,
+      "LastProfit": 0,
+      "Pledged": 0,
+      "Stage": "Cửa tiệm nhỏ",
+      "Tone": "",
+      "Actions": [
+       {
+        "Verb": "expand",
+        "ChoiceID": "invest:1950:biz:expand.brick_kiln",
+        "Title": "Mở rộng",
+        "Amount": 305.78469874465054,
+        "Gain": false,
+        "Enabled": true
+       },
+       {
+        "Verb": "hire",
+        "ChoiceID": "invest:1950:biz:hire.brick_kiln",
+        "Title": "Thuê thêm người",
+        "Amount": 229.3385240584879,
+        "Gain": false,
+        "Enabled": true
+       },
+       {
+        "Verb": "borrow",
+        "ChoiceID": "invest:1950:biz:borrow.brick_kiln",
+        "Title": "Vay thế chấp",
+        "Amount": 152.89234937232527,
+        "Gain": true,
+        "Enabled": false
+       },
+       {
+        "Verb": "sell",
+        "ChoiceID": "invest:1950:biz:sell.brick_kiln",
+        "Title": "Bán",
+        "Amount": 259.91699393295295,
+        "Gain": true,
+        "Enabled": true
+       },
+       {
+        "Verb": "close",
+        "ChoiceID": "invest:1950:biz:close.brick_kiln",
+        "Title": "Đóng cửa",
+        "Amount": 91.73540962339516,
+        "Gain": true,
+        "Enabled": true
+       }
+      ]
      }
     ],
     "Hobbies": null,
     "Habits": null,
     "Options": null,
+    "Lifestyle": [
+     {
+      "ID": "savings",
+      "Title": "Giữ tiền ở",
+      "Text": "Nơi bạn gửi tiền dành dụm quyết định lãi hằng năm và mức rủi ro. Tiền gửi ngân hàng gần như không sinh lời nhưng an toàn. Cổ phiếu sinh lời nhiều hơn về lâu dài, nhưng có năm sụt mạnh. Tự chọn cổ phiếu có thể lời hoặc lỗ lớn.",
+      "Options": [
+       {
+        "ID": "bank",
+        "ChoiceID": "invest:1950:set:savings.bank",
+        "Title": "Tiền gửi ngân hàng",
+        "Text": "An toàn, lãi chỉ vừa đủ giữ giá trị tiền.",
+        "Selected": true,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 1
+       },
+       {
+        "ID": "bonds",
+        "ChoiceID": "invest:1950:set:savings.bonds",
+        "Title": "Trái phiếu",
+        "Text": "Lãi nhỉnh hơn tiền gửi, ít biến động.",
+        "Selected": false,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0.015,
+        "Spread": 0.01,
+        "Every": 1
+       }
+      ]
+     },
+     {
+      "ID": "gifts",
+      "Title": "Tiền hiếu hỉ",
+      "Text": "Đám cưới, đám giỗ, thăm hỏi người ốm: mỗi nơi có lệ riêng. Hậu hĩ thì tốn kém hơn nhưng giữ được tình nghĩa. Tượng trưng thì tiết kiệm, bù lại các mối quan hệ nhạt dần.",
+      "Options": [
+       {
+        "ID": "generous",
+        "ChoiceID": "invest:1950:set:gifts.generous",
+        "Title": "Hậu hĩ",
+        "Text": "Cho nhiều hơn mọi người, quan hệ thêm gắn bó.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "relations",
+          "direction": 1,
+          "delta": 1
+         }
+        ],
+        "Cost": 0.012,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 2
+       },
+       {
+        "ID": "fair",
+        "ChoiceID": "invest:1950:set:gifts.fair",
+        "Title": "Chu đáo",
+        "Text": "Cho vừa phải, đúng lệ.",
+        "Selected": true,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 1
+       },
+       {
+        "ID": "token",
+        "ChoiceID": "invest:1950:set:gifts.token",
+        "Title": "Tượng trưng",
+        "Text": "Chỉ cho lấy lệ. Tiền để dành được thêm, quan hệ thưa dần.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "relations",
+          "direction": -1,
+          "delta": -1
+         }
+        ],
+        "Cost": -0.004,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 4
+       }
+      ]
+     },
+     {
+      "ID": "insurance",
+      "Title": "Bảo hiểm",
+      "Text": "Bảo hiểm cơ bản chỉ lo những khoản lớn nhất. Bảo hiểm đầy đủ tốn thêm mỗi năm, nhưng bạn bớt lo khi đau ốm.",
+      "Options": [
+       {
+        "ID": "basic",
+        "ChoiceID": "invest:1950:set:insurance.basic",
+        "Title": "Cơ bản",
+        "Text": "Chỉ lo những khoản lớn nhất.",
+        "Selected": true,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 1
+       },
+       {
+        "ID": "full",
+        "ChoiceID": "invest:1950:set:insurance.full",
+        "Title": "Đầy đủ",
+        "Text": "Tốn thêm mỗi năm, nhưng đau ốm có chỗ nương tựa.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "health",
+          "direction": 1,
+          "delta": 1
+         }
+        ],
+        "Cost": 0.02,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 3
+       }
+      ]
+     },
+     {
+      "ID": "diet",
+      "Title": "Ăn uống",
+      "Text": "Ăn như mọi người quanh bạn thì không đổi gì. Ăn nhẹ và lành mạnh tốt cho sức khỏe. Ăn ngoài vui miệng hơn nhưng tốn thêm tiền mỗi năm.",
+      "Options": [
+       {
+        "ID": "usual",
+        "ChoiceID": "invest:1950:set:diet.usual",
+        "Title": "Như mọi người",
+        "Text": "Ăn theo thói quen của nơi bạn sống.",
+        "Selected": true,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 1
+       },
+       {
+        "ID": "light",
+        "ChoiceID": "invest:1950:set:diet.light",
+        "Title": "Nhẹ và lành mạnh",
+        "Text": "Ăn nhiều rau, ít dầu mỡ. Sức khỏe bền hơn.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "health",
+          "direction": 1,
+          "delta": 1
+         }
+        ],
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 3
+       },
+       {
+        "ID": "eating_out",
+        "ChoiceID": "invest:1950:set:diet.eating_out",
+        "Title": "Ăn ngoài",
+        "Text": "Vui miệng, nhưng tốn thêm tiền mỗi năm.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "happiness",
+          "direction": 1,
+          "delta": 1
+         }
+        ],
+        "Cost": 0.01,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 2
+       }
+      ]
+     }
+    ],
+    "Autos": [
+     {
+      "ID": "course_evening",
+      "ChoiceID": "invest:1950:auto:course_evening",
+      "Title": "Học lớp buổi tối",
+      "Variant": "lớp buổi tối",
+      "Price": 15.289234937232527,
+      "Every": 2,
+      "On": false
+     },
+     {
+      "ID": "parent_allowance_small",
+      "ChoiceID": "invest:1950:auto:parent_allowance_small",
+      "Title": "Gửi cha mẹ ít tiền chi tiêu",
+      "Variant": "ít",
+      "Price": 9.173540962339516,
+      "Every": 1,
+      "On": false
+     },
+     {
+      "ID": "give_small",
+      "ChoiceID": "invest:1950:auto:give_small",
+      "Title": "Quyên góp ít",
+      "Variant": "ít",
+      "Price": 3.0578469874465055,
+      "Every": 1,
+      "On": false
+     },
+     {
+      "ID": "doctor",
+      "ChoiceID": "invest:1950:auto:doctor",
+      "Title": "Đi khám bệnh",
+      "Variant": "",
+      "Price": 13.760311443509273,
+      "Every": 2,
+      "On": false
+     },
+     {
+      "ID": "practice_music",
+      "ChoiceID": "invest:1950:auto:practice_music",
+      "Title": "Tập chơi nhạc",
+      "Variant": "chơi nhạc",
+      "Price": 16.81815843095578,
+      "Every": 1,
+      "On": false
+     }
+    ],
+    "MaxStakes": 2,
     "Pending": null
    },
    {
@@ -2402,8 +2905,55 @@
       "Title": "Lò gạch",
       "Dark": false,
       "Size": 1,
-      "Value": 91.73540962339516,
-      "LastProfit": 0
+      "Staff": 0,
+      "Years": 0,
+      "Value": 305.78469874465054,
+      "LastProfit": 0,
+      "Pledged": 0,
+      "Stage": "Cửa tiệm nhỏ",
+      "Tone": "",
+      "Actions": [
+       {
+        "Verb": "expand",
+        "ChoiceID": "invest:1950:biz:expand.brick_kiln",
+        "Title": "Mở rộng",
+        "Amount": 305.78469874465054,
+        "Gain": false,
+        "Enabled": true
+       },
+       {
+        "Verb": "hire",
+        "ChoiceID": "invest:1950:biz:hire.brick_kiln",
+        "Title": "Thuê thêm người",
+        "Amount": 229.3385240584879,
+        "Gain": false,
+        "Enabled": true
+       },
+       {
+        "Verb": "borrow",
+        "ChoiceID": "invest:1950:biz:borrow.brick_kiln",
+        "Title": "Vay thế chấp",
+        "Amount": 152.89234937232527,
+        "Gain": true,
+        "Enabled": false
+       },
+       {
+        "Verb": "sell",
+        "ChoiceID": "invest:1950:biz:sell.brick_kiln",
+        "Title": "Bán",
+        "Amount": 259.91699393295295,
+        "Gain": true,
+        "Enabled": true
+       },
+       {
+        "Verb": "close",
+        "ChoiceID": "invest:1950:biz:close.brick_kiln",
+        "Title": "Đóng cửa",
+        "Amount": 91.73540962339516,
+        "Gain": true,
+        "Enabled": true
+       }
+      ]
      }
     ],
     "Hobbies": null,
@@ -2415,6 +2965,234 @@
      }
     ],
     "Options": null,
+    "Lifestyle": [
+     {
+      "ID": "savings",
+      "Title": "Giữ tiền ở",
+      "Text": "Nơi bạn gửi tiền dành dụm quyết định lãi hằng năm và mức rủi ro. Tiền gửi ngân hàng gần như không sinh lời nhưng an toàn. Cổ phiếu sinh lời nhiều hơn về lâu dài, nhưng có năm sụt mạnh. Tự chọn cổ phiếu có thể lời hoặc lỗ lớn.",
+      "Options": [
+       {
+        "ID": "bank",
+        "ChoiceID": "invest:1950:set:savings.bank",
+        "Title": "Tiền gửi ngân hàng",
+        "Text": "An toàn, lãi chỉ vừa đủ giữ giá trị tiền.",
+        "Selected": true,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 1
+       },
+       {
+        "ID": "bonds",
+        "ChoiceID": "invest:1950:set:savings.bonds",
+        "Title": "Trái phiếu",
+        "Text": "Lãi nhỉnh hơn tiền gửi, ít biến động.",
+        "Selected": false,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0.015,
+        "Spread": 0.01,
+        "Every": 1
+       }
+      ]
+     },
+     {
+      "ID": "gifts",
+      "Title": "Tiền hiếu hỉ",
+      "Text": "Đám cưới, đám giỗ, thăm hỏi người ốm: mỗi nơi có lệ riêng. Hậu hĩ thì tốn kém hơn nhưng giữ được tình nghĩa. Tượng trưng thì tiết kiệm, bù lại các mối quan hệ nhạt dần.",
+      "Options": [
+       {
+        "ID": "generous",
+        "ChoiceID": "invest:1950:set:gifts.generous",
+        "Title": "Hậu hĩ",
+        "Text": "Cho nhiều hơn mọi người, quan hệ thêm gắn bó.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "relations",
+          "direction": 1,
+          "delta": 1
+         }
+        ],
+        "Cost": 0.012,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 2
+       },
+       {
+        "ID": "fair",
+        "ChoiceID": "invest:1950:set:gifts.fair",
+        "Title": "Chu đáo",
+        "Text": "Cho vừa phải, đúng lệ.",
+        "Selected": true,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 1
+       },
+       {
+        "ID": "token",
+        "ChoiceID": "invest:1950:set:gifts.token",
+        "Title": "Tượng trưng",
+        "Text": "Chỉ cho lấy lệ. Tiền để dành được thêm, quan hệ thưa dần.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "relations",
+          "direction": -1,
+          "delta": -1
+         }
+        ],
+        "Cost": -0.004,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 4
+       }
+      ]
+     },
+     {
+      "ID": "insurance",
+      "Title": "Bảo hiểm",
+      "Text": "Bảo hiểm cơ bản chỉ lo những khoản lớn nhất. Bảo hiểm đầy đủ tốn thêm mỗi năm, nhưng bạn bớt lo khi đau ốm.",
+      "Options": [
+       {
+        "ID": "basic",
+        "ChoiceID": "invest:1950:set:insurance.basic",
+        "Title": "Cơ bản",
+        "Text": "Chỉ lo những khoản lớn nhất.",
+        "Selected": true,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 1
+       },
+       {
+        "ID": "full",
+        "ChoiceID": "invest:1950:set:insurance.full",
+        "Title": "Đầy đủ",
+        "Text": "Tốn thêm mỗi năm, nhưng đau ốm có chỗ nương tựa.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "health",
+          "direction": 1,
+          "delta": 1
+         }
+        ],
+        "Cost": 0.02,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 3
+       }
+      ]
+     },
+     {
+      "ID": "diet",
+      "Title": "Ăn uống",
+      "Text": "Ăn như mọi người quanh bạn thì không đổi gì. Ăn nhẹ và lành mạnh tốt cho sức khỏe. Ăn ngoài vui miệng hơn nhưng tốn thêm tiền mỗi năm.",
+      "Options": [
+       {
+        "ID": "usual",
+        "ChoiceID": "invest:1950:set:diet.usual",
+        "Title": "Như mọi người",
+        "Text": "Ăn theo thói quen của nơi bạn sống.",
+        "Selected": true,
+        "Effects": null,
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 1
+       },
+       {
+        "ID": "light",
+        "ChoiceID": "invest:1950:set:diet.light",
+        "Title": "Nhẹ và lành mạnh",
+        "Text": "Ăn nhiều rau, ít dầu mỡ. Sức khỏe bền hơn.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "health",
+          "direction": 1,
+          "delta": 1
+         }
+        ],
+        "Cost": 0,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 3
+       },
+       {
+        "ID": "eating_out",
+        "ChoiceID": "invest:1950:set:diet.eating_out",
+        "Title": "Ăn ngoài",
+        "Text": "Vui miệng, nhưng tốn thêm tiền mỗi năm.",
+        "Selected": false,
+        "Effects": [
+         {
+          "key": "happiness",
+          "direction": 1,
+          "delta": 1
+         }
+        ],
+        "Cost": 0.01,
+        "Return": 0,
+        "Spread": 0,
+        "Every": 2
+       }
+      ]
+     }
+    ],
+    "Autos": [
+     {
+      "ID": "course_evening",
+      "ChoiceID": "invest:1950:auto:course_evening",
+      "Title": "Học lớp buổi tối",
+      "Variant": "lớp buổi tối",
+      "Price": 15.289234937232527,
+      "Every": 2,
+      "On": false
+     },
+     {
+      "ID": "parent_allowance_small",
+      "ChoiceID": "invest:1950:auto:parent_allowance_small",
+      "Title": "Gửi cha mẹ ít tiền chi tiêu",
+      "Variant": "ít",
+      "Price": 9.173540962339516,
+      "Every": 1,
+      "On": false
+     },
+     {
+      "ID": "give_small",
+      "ChoiceID": "invest:1950:auto:give_small",
+      "Title": "Quyên góp ít",
+      "Variant": "ít",
+      "Price": 3.0578469874465055,
+      "Every": 1,
+      "On": false
+     },
+     {
+      "ID": "doctor",
+      "ChoiceID": "invest:1950:auto:doctor",
+      "Title": "Đi khám bệnh",
+      "Variant": "",
+      "Price": 13.760311443509273,
+      "Every": 2,
+      "On": false
+     },
+     {
+      "ID": "practice_music",
+      "ChoiceID": "invest:1950:auto:practice_music",
+      "Title": "Tập chơi nhạc",
+      "Variant": "chơi nhạc",
+      "Price": 16.81815843095578,
+      "Every": 1,
+      "On": false
+     }
+    ],
+    "MaxStakes": 2,
     "Pending": null
    }
   ],

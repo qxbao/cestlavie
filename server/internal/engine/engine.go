@@ -105,6 +105,10 @@ type ChoiceOption struct {
 	Risk  string `json:"risk"` // low | medium | high | reckless
 	// Effects are the expected-change hints (see hints.go), strongest first.
 	Effects []ChoiceEffect `json:"effects,omitempty"`
+	// Detail is a line under the label (an engine card such as the business offer); Price, when set, is the real money
+	// the option costs.
+	Detail string  `json:"detail,omitempty"`
+	Price  float64 `json:"price,omitempty"`
 }
 
 // Decision is the pending decision card.
@@ -118,6 +122,8 @@ type Decision struct {
 	Scene   string      `json:"scene,omitempty"`
 	Mortal  *MortalView `json:"mortal,omitempty"`
 	Picture *Picture    `json:"scene_picture,omitempty"` // the scene drawn on the card
+	// Figures are amounts to compare before choosing (the pay of the current job, an estimate), in real money.
+	Figures []DecisionFigure `json:"figures,omitempty"`
 }
 
 // Year is the result of simulating one year.
@@ -183,6 +189,7 @@ type Life struct {
 	economy         yearlyEconomy
 	loan            loan
 	pendingDebt     string
+	pendingOffer    *bizOffer // the business_offer card is on screen
 	skills          map[string]int
 	main            string // main Pursuit id
 	second          string // secondary Pursuit id, "" if none
@@ -402,6 +409,9 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 	if l.cur != nil && l.cur.Decision.EventID == content.JobOfferID {
 		return l.chooseJobOffer(choiceID)
 	}
+	if l.pendingOffer != nil {
+		return l.chooseBusinessOffer(choiceID)
+	}
 	if l.pendingDebt != "" {
 		e, err := l.chooseDebt(choiceID)
 		if err != nil {
@@ -555,6 +565,9 @@ func (l *Life) stepYear() Year {
 
 	if ev := l.pickEvent(); ev != nil {
 		l.used[ev.ID] = true
+		if ev.ID == content.BusinessOfferID {
+			return l.stopForCard(y, l.businessOfferCard(ev))
+		}
 		if len(ev.Choices) > 0 {
 			l.pending = ev
 			return l.stopForCard(y, l.decisionOf(ev, l.picture(ev.Scene)))

@@ -176,6 +176,60 @@ message BusinessHolding {
   int32 size = 4;
   double value = 5;
   double last_profit = 6;
+  int32 staff = 7;
+  int32 years = 8;
+  double pledged = 9; // a loan pledged on the business
+  string stage = 10; // the name of its size
+  string tone = 11; // "good" or "hard" after a year of either
+  repeated BusinessAction actions = 12;
+}
+
+// Something the player can do with a running business; submit choice_id with Choose.
+message BusinessAction {
+  string verb = 1; // expand | hire | borrow | sell | heir.<child id> | close
+  string choice_id = 2;
+  string title = 3;
+  MoneyAmount amount = 4; // what it costs, or what it brings when gain
+  bool gain = 5;
+  bool enabled = 6;
+}
+
+// An amount shown on an engine card to compare against.
+message ComparedAmount {
+  string label = 1;
+  MoneyAmount amount = 2;
+}
+
+// A single-choice setting of "Lối sống"; each option is applied every year while it is chosen.
+message LifestyleGroup {
+  string id = 1;
+  string title = 2;
+  string text = 3; // the explanation under the pills
+  repeated LifestyleOption options = 4;
+}
+
+message LifestyleOption {
+  string id = 1;
+  string choice_id = 2;
+  string title = 3;
+  string text = 4;
+  bool selected = 5;
+  repeated ChoiceEffect effects = 6; // exact stat changes, every `every` years
+  int32 every = 7;
+  double cost = 8; // years of the median income per year
+  double return = 9; // a real yearly return on the savings, with spread as its swing
+  double spread = 10;
+}
+
+// A recurring spend that fires every `every` years while on and savings are several times its price.
+message AutoSpend {
+  string id = 1;
+  string choice_id = 2;
+  string title = 3;
+  string variant = 4;
+  MoneyAmount price = 5;
+  int32 every = 6;
+  bool on = 7;
 }
 
 message HobbyHolding {
@@ -199,7 +253,13 @@ message SpendOption {
   MoneyAmount price = 6;
   bool dark = 7;
   bool affordable = 8;
-  repeated ChoiceEffect effects = 9; // what this spend tends to change
+  repeated ChoiceEffect effects = 9; // the exact stat changes of this spend (delta set)
+  string group = 10; // options with the same group are one row, one pill per variant
+  string group_title = 11;
+  string group_text = 12;
+  string variant = 13; // the pill label inside a group
+  string hint = 14; // the line under a plan row
+  bool plan = 15; // the row schedules a card for next year
 }
 
 message InvestmentView {
@@ -209,6 +269,9 @@ message InvestmentView {
   repeated HabitHolding habits = 4;
   repeated SpendOption options = 5;
   Decision pending = 6; // financing or quitting card
+  repeated LifestyleGroup lifestyle = 7; // the settings of "Lối sống"
+  repeated AutoSpend autos = 8; // recurring spends the player can switch on
+  int32 max_stakes = 9; // businesses a Life can hold at once
 }
 
 message ChoiceOption {
@@ -218,6 +281,8 @@ message ChoiceOption {
   string risk = 3;
   // What this option tends to change, strongest first (at most 3). Empty when nothing stands out.
   repeated ChoiceEffect effects = 4;
+  string detail = 5; // a line under the label (an engine card such as the business offer)
+  MoneyAmount price = 6; // what the option costs, when it has a price
 }
 
 // One effect hint on an option: the expected direction of a stat or of money, weighted over the
@@ -228,6 +293,8 @@ message ChoiceEffect {
   string key = 1;
   // +1 / -1 for a mild expected change, +2 / -2 for a strong one.
   int32 direction = 2;
+  // The exact change in stat points when it is certain (a spend, a Lối sống setting); 0 when only the direction is known.
+  int32 delta = 3;
 }
 
 message Decision {
@@ -240,6 +307,7 @@ message Decision {
   string scene = 5;
   MortalView mortal = 6; // set in a crossing
   Picture picture = 7;   // the scene drawn on the card
+  repeated ComparedAmount figures = 8; // amounts to compare before choosing (the current job, an estimate)
 }
 
 // Picture is the scene descriptor of a year or card. The web composes a pixel-art diorama from its sprite atlas.

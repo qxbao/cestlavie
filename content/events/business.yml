@@ -1,0 +1,214 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Cơ nghiệp (ADR 0012, fourth arc). `business_offer` is the card the plan row "Tìm hiểu việc khởi nghiệp"
+# schedules: the engine fills it with the business types that fit the Life and asks how to pay and whether to hire.
+# The cards after it are drawn only while the Life holds a business (`len(businesses) > 0`). Money is in years of
+# the median income.
+
+- id: business_offer
+  status: draft
+  title: Một mối làm ăn
+  text: Sau bao ngày hỏi thăm, bạn đã có vài mối làm ăn hợp với mình. Bạn muốn thử cái nào?
+  when: 'false' # The engine supplies the choices from the Life's trade, place, era and capital.
+  scene: [market, desk]
+  weight: 1
+  choices:
+    - id: business_decline
+      label: Chưa mở cơ nghiệp
+      outcomes:
+        - weight: 1
+          text: Bạn gác lại chuyện làm ăn, chờ một dịp khác chắc chắn hơn.
+
+- id: business_inspection
+  status: draft
+  title: Đoàn kiểm tra đến cửa hàng
+  text: Một người mặc đồng phục đến xem giấy phép và sổ sách của cơ nghiệp bạn.
+  when: 'len(businesses) > 0 && age >= 18'
+  scene: [ledger, desk]
+  weight: 5
+  choices:
+    - id: comply
+      label: Trình đủ giấy tờ và nộp lệ phí
+      outcomes:
+        - weight: 3
+          text: Mọi thứ đúng quy định. Bạn nộp lệ phí rồi tiễn đoàn ra cửa.
+          effects: { money: -0.01 }
+        - weight: 1
+          bad: true
+          text: Có một mục thiếu giấy tờ, bạn phải nộp phạt trước khi được mở cửa lại.
+          effects: { money: -0.04, happiness: -1 }
+    - id: grease
+      label: Đưa phong bì cho yên chuyện
+      outcomes:
+        - weight: 2
+          text: Người kiểm tra nhận phong bì rồi ghi "đạt". Bạn thở phào, nhưng chuyện này sẽ còn theo bạn.
+          effects: { money: -0.02, heat: 2 }
+          deeds: [bribery]
+        - weight: 1
+          bad: true
+          text: Người kiểm tra từ chối và ghi lại việc bạn đưa tiền.
+          effects: { money: -0.05, heat: 6 }
+          deeds: [bribery]
+          odds:
+            - { when: "underworld >= 20", mult: 0.5, why: bạn quen đường dây ở đây }
+
+- id: business_regular_customer
+  status: draft
+  title: Khách quen giới thiệu thêm khách
+  text: Một người khách lâu năm kể với cả xóm rằng nhà bạn bán đồ tốt giá phải chăng.
+  when: 'len(businesses) > 0 && age >= 18 && relations >= 20'
+  scene: [market, market_stall]
+  weight: 5
+  choices:
+    - id: thank
+      label: Tặng khách một món nhỏ để cảm ơn
+      outcomes:
+        - weight: 1
+          text: Người khách cười toe. Từ đó, bạn có thêm mấy mối quen đều đặn.
+          effects: { money: 0.03, relations: 2, happiness: 1 }
+    - id: ignore
+      label: Cứ làm như mọi ngày
+      outcomes:
+        - weight: 1
+          text: Việc buôn bán vẫn đều như trước. Tiếng lành cứ lan dần.
+          effects: { money: 0.01 }
+
+- id: business_staff_quits
+  status: draft
+  title: Người làm xin nghỉ
+  text: Người làm lâu nhất của bạn nói muốn về quê, hoặc sang chỗ trả cao hơn.
+  when: 'len(businesses) > 0 && age >= 20'
+  scene: [ledger]
+  weight: 4
+  choices:
+    - id: raise
+      label: Tăng lương giữ người lại
+      outcomes:
+        - weight: 3
+          text: Người ấy ở lại. Hai bên ngầm hiểu nhau hơn.
+          effects: { money: -0.03, relations: 1 }
+        - weight: 1
+          bad: true
+          text: Người ấy vẫn nghỉ, trong khi bạn đã lỡ tăng lương cho cả những người còn lại.
+          effects: { money: -0.03, happiness: -1 }
+    - id: let_go
+      label: Chúc người ấy đi bình an
+      outcomes:
+        - weight: 1
+          text: Bạn tự gánh việc vài tuần rồi nhờ người quen giới thiệu thợ mới.
+          effects: { health: -1, happiness: -1 }
+
+- id: business_supplier_credit
+  status: draft
+  title: Chủ kho cho chịu hàng
+  text: Chủ kho quen mặt đề nghị bạn lấy hàng trước, cuối vụ trả sau.
+  when: 'len(businesses) > 0 && age >= 18'
+  scene: [ledger]
+  weight: 4
+  choices:
+    - id: accept
+      label: Nhận hàng chịu
+      outcomes:
+        - weight: 3
+          text: Hàng về đủ, bạn bán hết trước hạn trả. Vụ này lãi hơn thường lệ.
+          effects: { money: 0.05 }
+          skills: { commerce: 1 }
+          odds:
+            - { when: "skills.commerce >= 15", mult: 1.4, why: bạn tính được lúc nào nên lấy nhiều lúc nào nên lấy ít }
+        - weight: 2
+          bad: true
+          text: Hàng bán chậm, đến hạn bạn phải vay chỗ khác để trả.
+          effects: { money: -0.05, happiness: -2 }
+    - id: decline
+      label: Chỉ lấy hàng trả tiền ngay
+      outcomes:
+        - weight: 1
+          text: Bạn lấy ít hơn nhưng yên tâm hơn. Việc buôn bán cứ đều đều.
+          skills: { commerce: 1 }
+
+- id: business_competitor
+  status: draft
+  title: Có người mở hàng cạnh bên
+  text: Ngay cạnh cơ nghiệp bạn vừa có người mở tiệm cùng nghề, lại bán rẻ hơn.
+  when: 'len(businesses) > 0 && age >= 18'
+  scene: [market, market_stall]
+  weight: 4
+  choices:
+    - id: cut_price
+      label: Hạ giá để giữ khách
+      outcomes:
+        - weight: 2
+          text: Khách vẫn đến, nhưng lãi mỏng đi hẳn.
+          effects: { money: -0.03 }
+        - weight: 1
+          text: Người kia chịu không nổi, dọn hàng đi sau vài tháng.
+          effects: { money: 0.02, renown: 1 }
+    - id: improve
+      label: Làm tốt hơn, giữ giá
+      outcomes:
+        - weight: 2
+          text: Khách khó tính ở lại vì chất lượng. Bạn mất một ít khách, nhưng giữ được tiếng.
+          effects: { money: -0.01, knowledge: 1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: Khách chạy sang bên kia nhiều hơn bạn tính.
+          effects: { money: -0.04, happiness: -1 }
+
+- id: business_big_order
+  status: draft
+  title: Một đơn hàng lớn
+  text: Một người mua lớn hỏi xem bạn có nhận trọn một đơn hàng trong ba tháng hay không.
+  when: 'len(businesses) > 0 && age >= 18 && skills.commerce >= 8'
+  scene: [ledger, desk]
+  weight: 4
+  choices:
+    - id: take
+      label: Nhận đơn, làm cả đêm
+      outcomes:
+        - weight: 3
+          text: Bạn giao đúng hẹn. Người mua trả đủ và hẹn đơn sau.
+          effects: { money: 0.08, health: -1, renown: 1 }
+          skills: { commerce: 2 }
+        - weight: 1
+          bad: true
+          text: Bạn giao chậm và phải chịu phạt theo hợp đồng.
+          effects: { money: -0.04, health: -2, happiness: -2 }
+    - id: pass
+      label: Từ chối, vì sợ không kịp
+      outcomes:
+        - weight: 1
+          text: Bạn giữ nếp làm việc quen thuộc. Đơn hàng ấy về tay người khác.
+
+- id: business_flood_loss
+  status: draft
+  title: Nước vào kho hàng
+  text: Mưa lớn kéo dài, nước tràn vào kho và làm ướt cả một lô hàng.
+  when: 'len(businesses) > 0 && age >= 18'
+  scene: [village]
+  weight: 3
+  outcomes:
+    - weight: 1
+      bad: true
+      text: Bạn vớt được một nửa số hàng, phần còn lại hỏng hết.
+      effects: { money: -0.04, happiness: -2 }
+
+- id: business_family_worry
+  status: draft
+  title: Người nhà lo cho cơ nghiệp
+  text: Người nhà nói bạn thức khuya dậy sớm vì cơ nghiệp, đến bữa cơm cũng ít khi đủ mặt.
+  when: 'len(businesses) > 0 && age >= 20 && (alive.spouse + alive.child + alive.mother + alive.father) > 0'
+  scene: [hearth]
+  weight: 4
+  choices:
+    - id: rest
+      label: Thu xếp nghỉ ngơi cùng nhà
+      outcomes:
+        - weight: 1
+          text: Bạn gác việc một buổi để ăn cơm cùng cả nhà. Ai cũng thấy nhẹ lòng.
+          effects: { relations: 2, happiness: 2, health: 1 }
+    - id: work_on
+      label: Hứa sẽ nghỉ khi cơ nghiệp vững hơn
+      outcomes:
+        - weight: 1
+          text: Bạn lại vùi đầu vào sổ sách. Lời hứa ấy vẫn còn nằm đó.
+          effects: { money: 0.02, relations: -2, health: -1 }

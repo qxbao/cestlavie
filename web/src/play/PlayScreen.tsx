@@ -3,7 +3,7 @@ import { playerError, type GameApi } from "../api";
 import { ContextHint } from "../ContextHint";
 import { LifeIdentity, SoulIdentity } from "../Identity";
 import { vi } from "../i18n";
-import { AfterlifeMoneyPanel, BusinessPanel, MoneyPanel } from "../MoneyPanel";
+import { AfterlifeMoneyPanel, BusinessCard, MoneyPanel, nominalFactor } from "../MoneyPanel";
 import { portraitCostume } from "../portrait";
 import type { ScenePicture } from "../scene/SceneView";
 import { ShareLifeButton } from "../ShareLifeButton";
@@ -51,6 +51,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
   const year = now?.year ?? (inAfterlife ? snapshot?.year ?? 0 : snapshot?.money?.year ?? life.birthYear);
   const age = now?.age ?? (inAfterlife ? year : year - life.birthYear);
   const money = inLife ? now ? now.money : snapshot?.money : undefined;
+  const moneyUnit = money?.currencyUnit || money?.currencySymbol || "";
   const investments = inLife ? now ? now.investments : snapshot?.investments : undefined;
   const work = inLife ? now ? now.work : snapshot?.work : undefined;
   const residence = inLife ? now?.residence ?? snapshot?.residence : undefined;
@@ -158,7 +159,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
           )}
           {run.decision && !(investmentCard && run.spendingOpen) && (
             <DecisionCard decision={run.decision} autoPick={run.autoPick} busy={run.busy || !online} auto={run.auto} autoChoosing={run.autoChoosing}
-              age={age} year={year} onChoose={investmentCard ? run.spend : run.choose} />
+              age={age} year={year} unit={moneyUnit} onChoose={investmentCard ? run.spend : run.choose} />
           )}
           {run.scene && run.stage === "judgment" && life.legacy && <LegacyPanel legacy={life.legacy} />}
           {work && (
@@ -198,7 +199,10 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
                 action={spendButton}
               />
             )}
-            {investments && <BusinessPanel businesses={investments.businesses ?? []} />}
+            {investments && ((investments.businesses ?? []).length > 0 || (investments.options ?? []).some((option) => option.plan)) && (
+              <BusinessCard businesses={investments.businesses ?? []} maxStakes={investments.maxStakes} unit={moneyUnit}
+                factor={nominalFactor(money)} busy={run.busy || !!investmentCard} onAction={run.spend} />
+            )}
           </div>
           <div className={pane(inAfterlife ? "soul" : "self")}>
             {inAfterlife && <ImprintList imprints={life.imprints ?? []} />}
@@ -246,6 +250,8 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
           income={inAfterlife ? undefined : money?.yearlyIncome?.nominal}
           saved={inAfterlife ? Number(wallet?.balance ?? 0n) : money?.savings?.nominal ?? 0}
           options={(inAfterlife ? afterlifeOptions : investments?.options) ?? []}
+          lifestyle={inAfterlife ? undefined : investments?.lifestyle}
+          autos={inAfterlife ? undefined : investments?.autos}
           outcome={run.spendOutcome}
           busy={run.busy}
           error={run.spendingError}
@@ -253,7 +259,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
           onClose={run.closeSpending}
         >
           {investmentCard && investments.pending ? (
-            <DecisionCard decision={investments.pending} busy={run.busy} onChoose={run.spend} showText />
+            <DecisionCard decision={investments.pending} busy={run.busy} onChoose={run.spend} showText unit={moneyUnit} />
           ) : null}
         </SpendDialog>
       )}

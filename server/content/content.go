@@ -484,6 +484,11 @@ func (b *Bundle) checkEvent(e *Event) []error {
 			len(e.Outcomes) != 0 || len(e.Realms) != 0 || e.DebtDecision {
 			bad("job_offer requires when: 'false', the job_decline choice, and no outcomes or Realms")
 		}
+	case e.ID == BusinessOfferID:
+		if e.When != "false" || len(e.Choices) != 1 || e.Choices[0].ID != BusinessDeclineID ||
+			len(e.Outcomes) != 0 || len(e.Realms) != 0 || e.DebtDecision {
+			bad("business_offer requires when: 'false', the business_decline choice, and no outcomes or Realms")
+		}
 	case e.DebtDecision:
 		if (e.ID != DebtOfferID && e.ID != DebtDueID) || len(e.Outcomes) != 0 ||
 			len(e.Choices) != 0 || len(e.Realms) != 0 || e.Title == "" || e.Text == "" {
@@ -588,7 +593,7 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 		}
 	}
 	if o.Then != "" {
-		if target := b.byID[o.Then]; target == nil || target.DebtDecision || target.ID == JobOfferID {
+		if target := b.byID[o.Then]; target == nil || target.DebtDecision || target.ID == JobOfferID || target.ID == BusinessOfferID {
 			errs = append(errs, fmt.Errorf("event %q %s: broken reference then=%q", eventID, where, o.Then))
 		}
 	}
