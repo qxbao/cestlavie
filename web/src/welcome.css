@@ -1,0 +1,87 @@
+/* The intro and 18+ warning as a contract on the Sổ Nam Tào paper (WelcomeGate.tsx). Reuses the birth page and rods. */
+.pact-dialog {
+  width: min(100% - 2rem, 32rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: 0 0.6rem;
+  background: transparent;
+  border: 0;
+  animation: modal-pop 360ms cubic-bezier(0.18, 0.9, 0.25, 1.15) both;
+}
+.pact-dialog:focus, .pact-dialog:focus-visible { outline: none; }
+.pact-dialog::backdrop { background: rgb(10 6 4 / 0.72); backdrop-filter: blur(2px); }
+.pact-page { color-scheme: light; padding: 1.75rem 1.5rem 1.75rem 3.4rem; color: var(--color-ink); }
+.pact-page::before { left: 2.4rem; }
+.pact-kicker { margin-bottom: 0.15rem; }
+.pact-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 7vw, 2.4rem);
+  line-height: 1.1;
+}
+.pact-terms {
+  margin: 1.4rem 0 0;
+  padding-left: 1.4rem;
+  list-style: decimal;
+  display: grid;
+  gap: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  line-height: 1.55;
+}
+.pact-terms li::marker { color: var(--color-son); font-weight: 700; }
+.pact-gentle { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; cursor: pointer; }
+.pact-gentle-title { display: block; font-weight: 700; }
+.pact-gentle-note { display: block; margin-top: 0.15rem; font-family: var(--font-sans); font-size: 0.85rem; line-height: 1.45; color: var(--color-ink-2); }
+.pact-gentle input:focus { outline: none; }
+.pact-gentle input:focus-visible { outline: 2px solid var(--color-son); outline-offset: 2px; }
+.pact-gentle input { order: 2; flex: none; margin-top: 0.35rem; width: 1.15rem; height: 1.15rem; accent-color: var(--color-son); }
+.pact-sign {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  text-align: center;
+}
+.pact-signer { width: min(100%, 16rem); display: grid; gap: 0.2rem; justify-items: center; }
+.pact-signer-label { font-size: 0.8rem; color: var(--color-ink-2); }
+.pact-signer input {
+  width: 100%;
+  padding: 0.15rem 0;
+  border: 0;
+  border-bottom: 1.5px dotted var(--color-ink-2);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.6rem;
+  text-align: center;
+  outline: none;
+}
+.pact-signer input:focus-visible { border-bottom-color: var(--color-son); }
+.pact-signer input::placeholder { color: rgb(80 60 40 / 0.35); }
+.pact-button { font-family: var(--font-display); font-size: 1.15rem; }
+.pact-seal {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border: 3px solid var(--color-son);
+  border-radius: 0.6rem;
+  color: var(--color-son);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  transform: rotate(-8deg);
+  animation: pact-stamp 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+@keyframes pact-stamp {
+  from { opacity: 0; transform: rotate(-8deg) scale(1.9); }
+  to { opacity: 0.92; transform: rotate(-8deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pact-dialog, .pact-seal { animation: none; }
+}

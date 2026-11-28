@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { vi } from "./i18n";
-import { GentleToggle } from "./safety";
+import { useGentle } from "./safety";
+import "./birth/birth.css";
+import "./welcome.css";
 
 const SEEN_KEY = "cestlavie.welcomeSeen";
+const SEAL_MS = 900;
 
 function seen(): boolean {
   try {
@@ -16,12 +20,16 @@ function markSeen() {
   try {
     localStorage.setItem(SEEN_KEY, "1");
   } catch {
-    // storage blocked: the dialog simply opens again next visit
+    // storage blocked: the contract simply opens again next visit
   }
 }
 
-/** The intro and 18+ content warning as a modal (docs/ui-design.md §7): it opens by itself on the first visit and
- *  later from the small link under the Start button. */
+function reducedMotion(): boolean {
+  return typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
+/** The intro and 18+ warning as a contract the player signs (docs/ui-design.md §7): it opens by itself on the first
+ *  visit and later from the small link under the Start button. */
 export function WelcomeNote() {
   const [open, setOpen] = useState(() => !seen());
   const close = () => {
@@ -30,16 +38,20 @@ export function WelcomeNote() {
   };
   return (
     <>
-      <button type="button" className="hero-note text-sm text-eggshell/85 underline underline-offset-2" onClick={() => setOpen(true)}>
+      <button type="button" className="hero-note text-sm text-eggshell/80 underline underline-offset-4" onClick={() => setOpen(true)}>
         {vi.welcome.open}
       </button>
-      {open && <WelcomeDialog onClose={close} />}
+      {open && createPortal(<Contract onClose={close} />, document.body)}
     </>
   );
 }
 
-function WelcomeDialog({ onClose }: { onClose: () => void }) {
+function Contract({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDialogElement>(null);
+  const signer = useRef<HTMLInputElement>(null);
+  const [gentle, setGentle] = useGentle();
+  const [name, setName] = useState("");
+  const [signed, setSigned] = useState(false);
   useEffect(() => {
     const dialog = ref.current;
     if (!dialog) return;
@@ -48,30 +60,70 @@ function WelcomeDialog({ onClose }: { onClose: () => void }) {
       return;
     }
     dialog.showModal();
+    signer.current?.focus(); // start on the signature line, not on the optional box
     return () => dialog.close();
   }, []);
+  useEffect(() => {
+    if (!signed) return;
+    const timer = window.setTimeout(onClose, reducedMotion() ? 0 : SEAL_MS);
+    return () => window.clearTimeout(timer);
+  }, [signed, onClose]);
   const w = vi.welcome;
   return (
     <dialog
       ref={ref}
       aria-label={w.title}
       aria-modal="true"
-      className="spend-dialog modal-card panel m-auto max-w-md wrap-anywhere"
+      className="pact-dialog m-auto"
       onCancel={(event) => {
         event.preventDefault();
         onClose();
       }}
     >
-      <div className="spend-body space-y-3 text-left">
-        <h2 className="decision-title spend-title">{w.title}</h2>
-        <p>{w.intro}</p>
-        <p><strong>{w.warning}</strong> {w.themes}</p>
-        <p className="text-sm text-fg-2">{w.boundaries}</p>
-        <div className="pt-1"><GentleToggle variant="plain" /></div>
-        <div className="flex justify-end pt-2">
-          <button type="button" className="btn btn-primary" onClick={onClose}>{w.acknowledge}</button>
+      <div className="birth-rod" aria-hidden="true" />
+      <form
+        className="birth-page pact-page"
+        onSubmit={(event) => {
+          event.preventDefault();
+          event.stopPropagation(); // React bubbles submit through portals; never start a Life from here
+          setSigned(true);
+        }}
+      >
+        <p className="birth-kicker pact-kicker">{w.kicker}</p>
+        <h2 className="pact-title">{w.title}</h2>
+        <ol className="pact-terms">
+          {w.terms.map((term) => <li key={term}>{term}</li>)}
+          <li>
+            <label className="pact-gentle">
+              <input type="checkbox" checked={gentle} onChange={(event) => setGentle(event.target.checked)} />
+              <span>
+                <span className="pact-gentle-title">{w.gentle}</span>
+                <span className="pact-gentle-note">{w.gentleNote}</span>
+              </span>
+            </label>
+          </li>
+        </ol>
+        <div className="pact-sign">
+          <label className="pact-signer">
+            <span className="pact-signer-label">{w.signer}</span>
+            <input
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder={w.signPlaceholder}
+              maxLength={40}
+              autoComplete="off"
+              ref={signer}
+              disabled={signed}
+            />
+          </label>
+          {signed ? (
+            <span className="pact-seal" role="status">{w.sealed}</span>
+          ) : (
+            <button type="submit" className="btn btn-primary pact-button">{w.sign}</button>
+          )}
         </div>
-      </div>
+      </form>
+      <div className="birth-rod" aria-hidden="true" />
     </dialog>
   );
 }

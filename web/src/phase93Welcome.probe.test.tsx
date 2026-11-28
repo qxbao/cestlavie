@@ -19,7 +19,7 @@ test("a first visit opens the intro and 18+ warning as a modal over the landing"
   try {
     await act(async () => { await import("./main"); });
     expect(screen.getByRole("button", { name: "Đầu thai" })).toBeTruthy();
-    expect(screen.getByText(/Dành cho người từ 18 tuổi/)).toBeTruthy();
+    expect(screen.getByText(/Tôi đã đủ 18 tuổi/)).toBeTruthy();
     expect(screen.getByText(labels.welcome.open)).toBeTruthy();
     expect(screen.getByRole("heading", { level: 1, name: "C'est la vie" })).toBeTruthy();
   } finally {

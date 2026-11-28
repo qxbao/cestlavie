@@ -4,13 +4,19 @@
  */
 export const vi = {
   welcome: {
-    open: "Giới thiệu và cảnh báo 18+",
-    title: "Trước khi bắt đầu",
-    intro: "Bạn sống hết Kiếp này đến Kiếp khác: chết đi, qua Phán xét và Hậu kiếp, rồi đầu thai lại. Điều bạn chọn hôm nay có thể theo bạn sang Kiếp sau.",
-    warning: "Dành cho người từ 18 tuổi.",
-    themes: "Trong game có chiến tranh, tội ác, ma túy, nô lệ và nhiều chuyện đau lòng khác.",
-    boundaries: "Không có nội dung tình dục với trẻ vị thành niên, và không hướng dẫn làm điều nguy hiểm hay phạm pháp ngoài đời.",
-    acknowledge: "Đã hiểu",
+    open: "Khế ước đầu thai · 18+",
+    kicker: "Sổ Nam Tào",
+    title: "Khế ước đầu thai",
+    terms: [
+      "Tôi sẽ sống hết Kiếp này đến Kiếp khác. Điều tôi chọn sẽ theo tôi qua nhiều đời.",
+      "Tôi đã đủ 18 tuổi, và biết đời có chiến tranh, tội ác, ma túy cùng nhiều chuyện đau lòng.",
+    ],
+    gentle: "Bớt cảnh nặng",
+    gentleNote: "Không bắt buộc. Đánh dấu nếu bạn muốn ẩn bớt cảnh bạo lực, ma túy, bạo hành. Đổi lại được bất cứ lúc nào trong menu ⋯.",
+    signer: "Người ký",
+    signPlaceholder: "tên của bạn",
+    sign: "Ký khế ước",
+    sealed: "Đã ký",
   },
   dismissHint: "Đã hiểu",
   offline: "Cần kết nối mạng",

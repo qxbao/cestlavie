@@ -213,7 +213,7 @@ columns ≈ 320 / fluid / 340 px; the whole page scrolls
    `StartLifeRequest` already takes `birth_year` and `territory`.
 4. **Luân hồi:** three framed panels (Kiếp → Phán xét → Hậu kiếp) that explain the loop.
 5. **Kệ Kiếp:** the Chronicle shelf, with the portraits of past Lives standing in a row.
-6. **The intro and 18+ content warning** as a short modal ("Trước khi bắt đầu") that opens by itself on the first visit and later from a small link under the Start button. It holds the "Bớt cảnh nặng" switch. (Settled 2026-11-28: the inline note with a disclosure was too wordy.)
+6. **The intro and 18+ content warning** as a contract to sign, "Khế ước đầu thai", on the Sổ Nam Tào paper of the birth page: two short clauses, an optional third with the "Bớt cảnh nặng" box and its note, a signature line and a red seal when signed. It opens by itself on the first visit and later from a small link under the Start button. (Settled 2026-11-28: the inline note with a disclosure was too wordy.)
 7. **Account controls** in a small top-right menu. An account error is shown once, with a retry, and never left as a permanent red line.
 
 ### Birth
