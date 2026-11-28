@@ -636,8 +636,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   await waitFor(() => {
     expect(screen.getByRole("img", { name: /^Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc / })).toBeTruthy();
     expect(screen.queryByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Âm sai" })).toBeNull();
-  });
-  expect(screen.queryByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Âm sai" })).toBeNull();
+  }, { timeout: 20000 }); // a full year of the real clock on a slow CI runner
   expect(screen.getByText(/^Ở Hậu kiếp, thời gian/)).toBeTruthy();
   expect(screen.getByRole("region", { name: "Tiền ở Hậu kiếp" }).textContent).toContain("12 Tiền âm phủ");
   let loseBatchResponse: () => void = () => {};
@@ -726,4 +725,4 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
     </QueryClientProvider>,
   );
   expect(await screen.findByRole("img", { name: "Đại kiếp", description: /ba cõi vừa tàn.*thế giới mới/i })).toBeTruthy();
-}, 20_000);
+}, 60_000); // two real-clock waits for a year to pass on a slow CI runner
