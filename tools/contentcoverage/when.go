@@ -116,9 +116,7 @@ func (r *refs) compare(x *ast.BinaryNode) {
 	if m, ok := l.(*ast.MemberNode); ok && (op == "==" || op == "in") {
 		if id, ok := m.Node.(*ast.IdentifierNode); ok && id.Value == "facts" {
 			if p, ok := m.Property.(*ast.StringNode); ok {
-				for _, v := range stringValues(rt) {
-					r.factEq[p.Value] = append(r.factEq[p.Value], v)
-				}
+				r.factEq[p.Value] = append(r.factEq[p.Value], stringValues(rt)...)
 			}
 		}
 		return
