@@ -1,4 +1,4 @@
-// Loại đầu vào: phím 1, phím 2, phím 3, phím 4, tự động qua màn hình chết và Phán xét, dừng ở màn hình chết bằng phím, dừng ở màn hình chết bằng chạm, Đại kiếp sau khi tam giới sụp đổ trong Kiếp, ghi chú lịch sử gửi thưa
+// Loại đầu vào: phím 1, phím 2, phím 3, phím 4, tự động dừng ở màn hình chết, dừng ở màn hình chết bằng phím, dừng ở màn hình chết bằng chạm, Đại kiếp sau khi tam giới sụp đổ trong Kiếp, ghi chú lịch sử gửi thưa
 
 import { create } from "@bufbuild/protobuf";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -130,21 +130,11 @@ async function dieInAuto() {
   return choose;
 }
 
-test("auto mode pauses at death and Judgment, then enters the Afterlife", async () => {
+test("auto mode stops at the death screen and never acknowledges it", async () => {
   const choose = await dieInAuto();
-  await tick(1_400);
+  await tick(5_000);
   screen.getByRole("button", { name: labels.afterlife.toJudgment });
-  await tick(650);
-  screen.getByRole("heading", { name: judgment.title });
   expect(choose).not.toHaveBeenCalled();
-  await tick(1_400);
-  expect(choose).not.toHaveBeenCalled();
-  await tick(650);
-  await settle();
-  expect(choose).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ lifeId, choiceId: "continue" }));
-  await tick(500);
-  screen.getByText(afterlifeLine);
-  screen.getByRole("button", { name: labels.controls.stopAuto });
 });
 
 test.each([

@@ -113,6 +113,8 @@ type ChoiceOption struct {
 	// the option costs.
 	Detail string  `json:"detail,omitempty"`
 	Price  float64 `json:"price,omitempty"`
+	// EndsSoul marks an option that closes the Soul (Abiding): auto mode never takes it.
+	EndsSoul bool `json:"ends_soul,omitempty"`
 }
 
 // Decision is the pending decision card.

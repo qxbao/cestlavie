@@ -121,7 +121,7 @@ export function GentleToggle({ variant = "menu" }: { variant?: "menu" | "plain" 
     );
   }
   return (
-    <button type="button" aria-pressed={on} onClick={() => set(!on)} className="menu-item" title={vi.safety.gentleHint}>
+    <button type="button" aria-pressed={on} aria-label={vi.safety.gentle} onClick={() => set(!on)} className="menu-item" title={vi.safety.gentleHint}>
       {vi.safety.gentle}
       <span aria-hidden="true" className="menu-switch" />
     </button>

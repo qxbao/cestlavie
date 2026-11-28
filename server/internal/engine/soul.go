@@ -521,7 +521,7 @@ func (s *Soul) Pending() *Decision {
 	case StageEnd:
 		e := &s.c.Afterlife.EndOfWorlds
 		return &Decision{EventID: EndOfWorldsEvent, Title: e.Title, Text: e.SceneText, Picture: s.stagePicture(),
-			Choices: []ChoiceOption{{ID: ChoiceAbide, Label: e.Abide.Label}, {ID: ChoiceCross, Label: e.Cross.Label}}}
+			Choices: []ChoiceOption{{ID: ChoiceAbide, Label: e.Abide.Label, EndsSoul: true}, {ID: ChoiceCross, Label: e.Cross.Label}}}
 	case StageKalpa:
 		e := &s.c.Afterlife.EndOfWorlds
 		return &Decision{EventID: "kalpa", Title: e.Title, Text: e.Cross.Text, Picture: s.stagePicture(),

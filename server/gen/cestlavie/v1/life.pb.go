@@ -2143,8 +2143,9 @@ type ChoiceOption struct {
 	Risk string `protobuf:"bytes,3,opt,name=risk,proto3" json:"risk,omitempty"`
 	// What this option tends to change, strongest first (at most 3). Empty when nothing stands out.
 	Effects       []*ChoiceEffect `protobuf:"bytes,4,rep,name=effects,proto3" json:"effects,omitempty"`
-	Detail        string          `protobuf:"bytes,5,opt,name=detail,proto3" json:"detail,omitempty"` // a line under the label (an engine card such as the business offer)
-	Price         *MoneyAmount    `protobuf:"bytes,6,opt,name=price,proto3" json:"price,omitempty"`   // what the option costs, when it has a price
+	Detail        string          `protobuf:"bytes,5,opt,name=detail,proto3" json:"detail,omitempty"`                      // a line under the label (an engine card such as the business offer)
+	Price         *MoneyAmount    `protobuf:"bytes,6,opt,name=price,proto3" json:"price,omitempty"`                        // what the option costs, when it has a price
+	EndsSoul      bool            `protobuf:"varint,7,opt,name=ends_soul,json=endsSoul,proto3" json:"ends_soul,omitempty"` // the option closes the Soul (Abiding): auto mode never takes it
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2219,6 +2220,13 @@ func (x *ChoiceOption) GetPrice() *MoneyAmount {
 		return x.Price
 	}
 	return nil
+}
+
+func (x *ChoiceOption) GetEndsSoul() bool {
+	if x != nil {
+		return x.EndsSoul
+	}
+	return false
 }
 
 // One effect hint on an option: the expected direction of a stat or of money, weighted over the
@@ -7736,14 +7744,15 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\tlifestyle\x18\a \x03(\v2\x1c.cestlavie.v1.LifestyleGroupR\tlifestyle\x12-\n" +
 	"\x05autos\x18\b \x03(\v2\x17.cestlavie.v1.AutoSpendR\x05autos\x12\x1d\n" +
 	"\n" +
-	"max_stakes\x18\t \x01(\x05R\tmaxStakes\"\xc7\x01\n" +
+	"max_stakes\x18\t \x01(\x05R\tmaxStakes\"\xe4\x01\n" +
 	"\fChoiceOption\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x12\x12\n" +
 	"\x04risk\x18\x03 \x01(\tR\x04risk\x124\n" +
 	"\aeffects\x18\x04 \x03(\v2\x1a.cestlavie.v1.ChoiceEffectR\aeffects\x12\x16\n" +
 	"\x06detail\x18\x05 \x01(\tR\x06detail\x12/\n" +
-	"\x05price\x18\x06 \x01(\v2\x19.cestlavie.v1.MoneyAmountR\x05price\"T\n" +
+	"\x05price\x18\x06 \x01(\v2\x19.cestlavie.v1.MoneyAmountR\x05price\x12\x1b\n" +
+	"\tends_soul\x18\a \x01(\bR\bendsSoul\"T\n" +
 	"\fChoiceEffect\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x1c\n" +
 	"\tdirection\x18\x02 \x01(\x05R\tdirection\x12\x14\n" +

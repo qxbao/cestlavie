@@ -698,7 +698,20 @@ func (a *Afterlife) decisionOf(e *content.Event) *Decision {
 	d := &Decision{EventID: e.ID, Title: e.Title, Text: e.Text, Picture: a.picture(e.Scene)}
 	env := a.env()
 	for _, c := range e.Choices {
-		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes), Effects: outcomeHints(env, c.Outcomes)})
+		d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes),
+			Effects: outcomeHints(env, c.Outcomes), EndsSoul: a.abidesBy(c.Outcomes)})
 	}
 	return d
+}
+
+// abidesBy reports whether any outcome turns the Soul to an Abiding Pursuit (a choice that ends the Soul).
+func (a *Afterlife) abidesBy(outcomes []content.Outcome) bool {
+	for _, o := range outcomes {
+		if o.Pursuit != nil && o.Pursuit.Main != "" {
+			if ps := a.pursuit(o.Pursuit.Main); ps != nil && ps.Abide {
+				return true
+			}
+		}
+	}
+	return false
 }

@@ -966,7 +966,7 @@ func decisionPB(d *engine.Decision, afterlife *content.Afterlife, factor float64
 		}
 	}
 	for _, c := range d.Choices {
-		option := &pb.ChoiceOption{Id: c.ID, Label: c.Label, Risk: c.Risk, Effects: effectsPB(c.Effects), Detail: c.Detail}
+		option := &pb.ChoiceOption{Id: c.ID, Label: c.Label, Risk: c.Risk, Effects: effectsPB(c.Effects), Detail: c.Detail, EndsSoul: c.EndsSoul}
 		if c.Price > 0 {
 			option.Price = amountPB(c.Price, factor)
 		}

@@ -595,9 +595,12 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
     await act(() => clock.advanceTimersByTimeAsync(150));
     expect(screen.getByRole("main", { name: "Màn hình chết" })).toBeTruthy();
     expect(screen.getByRole("img", { name: "Chân dung của bạn, 3 tuổi" })).toBeTruthy();
-    await act(() => clock.advanceTimersByTimeAsync(1_999));
+    // Auto mode stops at the death screen: the player reads it and goes on to Judgment, then turns auto on again.
+    await act(() => clock.advanceTimersByTimeAsync(3_000));
     expect(screen.getByRole("main", { name: "Màn hình chết" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Vào Phán xét" }));
     await act(() => clock.advanceTimersByTimeAsync(1));
+    startAuto();
     const judgment = screen.getByRole("dialog", { name: "Phán xét" });
     expect(screen.getByRole("img", { name: "Chân dung của bạn, 3 tuổi" })).toBeTruthy();
     const judgmentFeed = screen.getByRole("list", { name: "Dòng năm" });

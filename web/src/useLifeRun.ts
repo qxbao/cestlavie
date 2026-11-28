@@ -522,22 +522,21 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     ? life.pending ?? null : null;
   const autoDecision = scene ?? (life?.investments?.pending ? null : decision);
   // Picked once auto mode is on for this card (so the card can highlight it), uniformly at random as before.
-  const pickable = autoDecision?.choices;
+  // Auto mode never takes an option that closes the Soul (Abiding): that is the player's own choice.
+  const pickable = useMemo(() => autoDecision?.choices?.filter((c) => !c.endsSoul), [autoDecision?.choices]);
   const pickedId = useMemo(
     () => (auto && pickable?.length
       ? (autoDecision?.previous && pickable.some((c) => c.id === autoDecision.previous) ? autoDecision.previous : pickable[randomIndex(pickable.length)]?.id)
       : undefined),
     [pickable, auto, autoDecision?.previous],
   );
-  const autoChoices = online && auto && !controlBusy && !spendingOpen ? autoDecision?.choices : undefined;
-  const autoAcknowledge = online && auto && !controlBusy && deathScreen;
+  const autoChoices = online && auto && !controlBusy && !spendingOpen && pickable?.length ? pickable : undefined;
+  // Auto mode stops at the death screen (it never acknowledges it): the looking-back page is for the player to read.
   const submitChoice = choose.mutate;
   useEffect(() => {
     if (!auto) return;
-    const timer = autoAcknowledge || autoChoices?.length ? setTimeout(() => {
-      if (autoAcknowledge) {
-        setDead(false);
-      } else if (autoChoices?.length) {
+    const timer = autoChoices?.length ? setTimeout(() => {
+      if (autoChoices?.length) {
         const option = autoChoices.find((c) => c.id === pickedId) ?? autoChoices[0];
         if (option) submitChoice({ choiceId: option.id });
       }
@@ -555,7 +554,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       window.removeEventListener("click", stop, true);
       clearTimeout(timer);
     };
-  }, [auto, autoAcknowledge, autoChoices, pickedId, submitChoice]);
+  }, [auto, autoChoices, pickedId, submitChoice]);
 
   return {
     life, snapshot, living, feed, decision, dead: deathScreen, abided, stage, scene, paused, speed, shown, roster, facts,
