@@ -98,6 +98,8 @@ type Env struct {
 	Origin    string `expr:"origin"`
 	Residence string `expr:"residence"`
 	YearsHere int    `expr:"years_here"`
+	// Bond is the attachment (0–100) of the living partner or spouse, 0 without one (the love and family arc).
+	Bond int `expr:"bond"`
 }
 
 // MoveToOrigin is the `move_to` value that sends a Life back to its Territory of birth (a return or a deportation).
@@ -137,13 +139,18 @@ type Household struct {
 
 // FigureConfig drives the persistent roster of Figures.
 type FigureConfig struct {
-	Max          int         `yaml:"max"`
-	ChildChance  float64     `yaml:"child_chance"` // yearly, while a spouse of child-bearing age is alive
-	MaxChildren  int         `yaml:"max_children"`
-	BetrayBelow  int         `yaml:"betray_below"` // accomplices with loyalty under this may betray
-	BetrayChance float64     `yaml:"betray_chance"`
-	BetrayHeat   int         `yaml:"betray_heat"` // Heat a betrayal adds
-	Texts        FigureTexts `yaml:"texts"`
+	Max         int     `yaml:"max"`
+	ChildChance float64 `yaml:"child_chance"` // yearly unplanned child, while a spouse of child-bearing age is alive, before ContraceptionFrom
+	// ChildChanceModern is the yearly unplanned child from the year ContraceptionFrom on; ChildfreeFact is the fact
+	// that, once set, stops unplanned children altogether. Children otherwise come by choice (a `figures: [{role: child}]` outcome).
+	ChildChanceModern float64     `yaml:"child_chance_modern"`
+	ContraceptionFrom int         `yaml:"contraception_from"`
+	ChildfreeFact     string      `yaml:"childfree_fact"`
+	MaxChildren       int         `yaml:"max_children"`
+	BetrayBelow       int         `yaml:"betray_below"` // accomplices with loyalty under this may betray
+	BetrayChance      float64     `yaml:"betray_chance"`
+	BetrayHeat        int         `yaml:"betray_heat"` // Heat a betrayal adds
+	Texts             FigureTexts `yaml:"texts"`
 }
 
 // FigureTexts are player-facing lines; {name} is replaced by the Figure's name.
@@ -230,9 +237,12 @@ type Event struct {
 	// Realms: an Afterlife event, drawn only while the Soul is in one of them (empty = a Life event).
 	Realms []string `yaml:"realms"`
 	// Scenario: the card belongs to a World Line scenario and is drawn only while it is active in the Life's Territory.
-	Scenario string    `yaml:"scenario"`
-	Weight   float64   `yaml:"weight"`
-	Once     bool      `yaml:"once"`
+	Scenario string  `yaml:"scenario"`
+	Weight   float64 `yaml:"weight"`
+	Once     bool    `yaml:"once"`
+	// Planned: the card is never drawn at random, only as a follow-up (`then`) or a planned card (`plan`), and
+	// only when its `when` holds then (a follow-up whose premise went away, such as a partner who died, is dropped).
+	Planned  bool      `yaml:"planned"`
 	Outcomes []Outcome `yaml:"outcomes"`
 	Choices  []Choice  `yaml:"choices"`
 	// Still drops a card that was queued (then) or scheduled (plan) for a later year if it no longer holds when the card
@@ -668,8 +678,11 @@ func (b *Bundle) checkLife(add func(file string, err error)) {
 	if f.Max < 4 || f.Max > 40 {
 		bad("figures: max must be within [4,40]")
 	}
-	if f.ChildChance < 0 || f.ChildChance > 1 || f.BetrayChance < 0 || f.BetrayChance > 1 {
+	if f.ChildChance < 0 || f.ChildChance > 1 || f.ChildChanceModern < 0 || f.ChildChanceModern > 1 || f.BetrayChance < 0 || f.BetrayChance > 1 {
 		bad("figures: chances must be within [0,1]")
+	}
+	if f.ChildfreeFact != "" && b.Fact(f.ChildfreeFact) == nil {
+		bad("figures: childfree_fact %q is not a declared fact", f.ChildfreeFact)
 	}
 	if f.Texts.Death == "" || f.Texts.Betrayal == "" || f.Texts.Child == "" || f.Texts.Meet == "" || l.Explain.Luck == "" {
 		bad("figures.texts and explain.luck must not be empty")

@@ -12,7 +12,7 @@ func TestDebtChoicesReplay(t *testing.T) {
 	t.Parallel()
 	c := loadSample(t)
 	birth := engine.Birth{Year: 1900, Territory: "uk"}
-	const seed = 5
+	const seed = 1
 	for _, action := range []string{"repay", "seizure", "flight", "work", "dark_creditors", "prison"} {
 		t.Run(action, func(t *testing.T) {
 			d := newDriver(t, c, seed, birth)

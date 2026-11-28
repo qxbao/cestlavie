@@ -12,9 +12,8 @@ import (
 func checkMigrantJudgment(t *testing.T, c *content.Bundle) {
 	t.Helper()
 	birth := engine.Birth{Year: 1955, Territory: "vietnam_south"}
-	log := []string{"rogue", "sneak", "copy", "second", "job_decline", "money:borrow:loan_shark", "first", "first",
-		"money:repay", "job:river_netting", "invest", "first", "spend", "second", "migration_boat_go"}
-	soul, err := engine.ReplaySoul(c, 293, birth, log)
+	log := []string{"study", "fight", "first", "watch", "help", "first", "job:orchard_worker", "first", "first", "money:decline", "first", "invest", "pursue", "migration_boat_go"}
+	soul, err := engine.ReplaySoul(c, 2676, birth, log)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -22,7 +21,14 @@ func checkMigrantJudgment(t *testing.T, c *content.Bundle) {
 	if life.Residence().Territory != "usa" || life.Origin().Faith != "none" || life.Faith() != "none" || life.Atheist() {
 		t.Fatal("the replay must reach the USA with no religion and no deliberate atheism")
 	}
-	soul.Advance()
+	for soul.Stage() == engine.StageLife { // live on, taking the first option, until Judgment
+		soul.Advance()
+		if p := soul.Pending(); p != nil && soul.Stage() == engine.StageLife {
+			if _, err := soul.Choose(p.Choices[0].ID); err != nil {
+				t.Fatal(err)
+			}
+		}
+	}
 	if v := soul.Verdict(); v == nil || v.Cosmology != "underworld" || v.Dissolution {
 		t.Fatalf("Judgment after migration = %+v, want the Underworld", v)
 	}
@@ -31,10 +37,9 @@ func checkMigrantJudgment(t *testing.T, c *content.Bundle) {
 func checkMigrantOccupation(t *testing.T, c *content.Bundle) {
 	t.Helper()
 	birth := engine.Birth{Year: 1955, Territory: "vietnam_south"}
-	log := []string{"sneak", "wander", "skip", "second", "first", "job:rice_farmer", "first", "queue",
-		"money:borrow:modern_credit", "second", "second", "second", "money:repay", "stay"}
+	log := []string{"watch", "first", "fight", "pursue", "job:rice_farmer", "steady", "money:decline", "pursue", "first", "first"}
 	const move = "migration_boat_go"
-	soul, err := engine.ReplaySoulBeforeChoice(c, 278, birth, log, move)
+	soul, err := engine.ReplaySoulBeforeChoice(c, 3110, birth, log, move)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -64,8 +69,8 @@ func goldenMigration(t *testing.T, c *content.Bundle) map[string]any {
 		seed                      uint64
 		until                     int
 	}{
-		{"migration_1954", "migration_1954_go", "vietnam_south", engine.Birth{Year: 1930, Territory: "vietnam_north"}, 38, 1962},
-		{"migration_boat_departure", "migration_boat_go", "vietnam_south", engine.Birth{Year: 1955, Territory: "vietnam_south"}, 31, 1989},
+		{"migration_1954", "migration_1954_go", "vietnam_south", engine.Birth{Year: 1930, Territory: "vietnam_north"}, 53, 1962},
+		{"migration_boat_departure", "migration_boat_go", "vietnam_south", engine.Birth{Year: 1955, Territory: "vietnam_south"}, 309, 1989},
 	} {
 		soul, err := engine.StartSoul(c, route.seed, route.birth)
 		if err != nil {

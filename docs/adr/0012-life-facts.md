@@ -37,6 +37,13 @@ A Life carries **Life facts** (*Dấu mốc đời*).
 
 The player's sex is never implied, the partner's sex follows historical rates, there is no sexual content, and nobody under 16 enters the arc. The first wave is about 40 draft cards. It needs a balance re-run and changes the golden replay.
 
+*Landed (content/events/love_family.yml, content/moments/love_family.yml).* Pursuits no longer bring a spouse (their `meets` keep the other roles); meeting cards carry their rate through `pursuits` and `relations`. The engine support is small:
+- `planned: true` on a card keeps it out of the random draw: it comes only through `then` or `plan`, and only while its `when` still holds (a proposal whose partner died is dropped).
+- `partner: { bond: ±n }` changes the attachment of the living partner or spouse; `bond` in a `when` reads it (quarrels lower it, a cold marriage and a spouse who asks for divorce read it).
+- An outcome `figures: [{role: child}]` is a newborn child of the living spouse. The yearly random child is now a small unplanned chance (`child_chance` before `contraception_from`, `child_chance_modern` after, none once the fact `childfree_fact` is set).
+- Outcome texts fill `{partner}` and `{child}` with the name just brought in.
+- Divorce is the plan row "Nộp đơn ly hôn" in `investment.yml` (available only where and when the law allows it), followed by a hearing card whose odds follow the stigma and law of the era, and a custody card that sets `children_live_with` (the value `ex` puts the children apart).
+
 **Second arc: emigration, settled 2026-11-28.**
 
 *How a Life emigrates.*

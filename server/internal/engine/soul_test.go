@@ -401,14 +401,14 @@ func TestRebirthGateReplaysKinUpdate(t *testing.T) {
 }
 
 // A Conversion accepted after a confirmed atheism ends the atheism: the Life is judged by its new Faith.
-// A Conversion card still unseen after the atheism card is rare (about one Life in a hundred), so the
-// sample uses a birth whose first seeds hold several such Lives rather than a single one.
+// A Conversion card still unseen after the atheism card is rare (a few Lives in a few hundred), so the
+// sample uses a birth whose seeds hold such Lives and stops at the first two.
 func TestConversionAfterAtheismEndsIt(t *testing.T) {
 	t.Parallel()
 	c := loadSandbox(t)
 	seen := 0
-	for seed := uint64(1); seed <= 90; seed++ {
-		d := newDriver(t, c, seed, engine.Birth{Year: 1990, Territory: "india"})
+	for seed := uint64(1); seed <= 200 && seen < 2; seed++ {
+		d := newDriver(t, c, seed, engine.Birth{Year: 1960, Territory: "india"})
 		d.atheism, d.convert = true, true
 		d.until(engine.StageJudgment)
 		if d.confirms > 0 && d.after > 0 && !d.s.Life().Atheist() { // a Conversion took
@@ -466,7 +466,7 @@ func TestOnlyConfirmedAtheismDissolves(t *testing.T) {
 func TestAfterlifeRunsOnTheSameAPI(t *testing.T) {
 	t.Parallel()
 	c := loadSandbox(t)
-	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
+	d := playToJudgment(t, c, 2, engine.Birth{Year: 1900, Territory: "vietnam_south"})
 	if v := d.s.Verdict(); v.Dissolution || c.Afterlife.Realm(v.Realm) == nil {
 		t.Fatalf("the Judgment must pick a Realm: %+v", v)
 	}
@@ -496,7 +496,7 @@ func TestAfterlifeRunsOnTheSameAPI(t *testing.T) {
 func TestSecondDeathForcesRebirth(t *testing.T) {
 	t.Parallel()
 	c := loadSandbox(t)
-	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
+	d := playToJudgment(t, c, 2, engine.Birth{Year: 1900, Territory: "vietnam_south"})
 	d.choose(engine.ChoiceContinue)
 	d.toTorment()
 	d.dieAgain()
@@ -535,7 +535,7 @@ func TestSecondDeathForcesRebirth(t *testing.T) {
 func TestRebirthGateAndImprints(t *testing.T) {
 	t.Parallel()
 	c := loadSandbox(t)
-	d := playToJudgment(t, c, 5, engine.Birth{Year: 1900, Territory: "vietnam_south"})
+	d := playToJudgment(t, c, 2, engine.Birth{Year: 1900, Territory: "vietnam_south"})
 	d.choose(engine.ChoiceContinue)
 
 	// A chosen Gate without merit: 2 options, each with a cost; it can be left.
@@ -651,7 +651,7 @@ func playChain(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) (*d
 
 func goldenAfterlifeMoney(t *testing.T, c *content.Bundle) map[string]any {
 	t.Helper()
-	const seed = 31 // seeds 10 and 18 no longer reach the Ten Courts with a rich descendant once the schooling arc draws from the Life RNG
+	const seed = 34 // a seed that reaches the Ten Courts with a rich descendant (re-picked after the schooling and love arcs)
 	d := afterlifeOf(t, c, seed)
 	if d == nil || d.realm().ID != "ten_courts" {
 		t.Fatal("the seeded Soul must enter the Ten Courts")

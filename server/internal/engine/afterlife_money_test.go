@@ -11,7 +11,7 @@ import (
 
 // tenCourtsSeed plays a Life that reaches the Ten Courts with an affordable Meng Po payment. It moved
 // from 10 to 18 when Occupation draws shifted the random stream, and to 16 when the schooling arc did (as for goldenAfterlifeMoney).
-const tenCourtsSeed = 31
+const tenCourtsSeed = 34
 
 func TestAfterlifeSpendingDuringAdvance(t *testing.T) {
 	t.Parallel()

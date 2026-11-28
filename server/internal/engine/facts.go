@@ -2,6 +2,7 @@ package engine
 
 import (
 	"slices"
+	"strings"
 
 	"cestlavie/server/content"
 )
@@ -136,11 +137,21 @@ func (l *Life) duePlan(jobID string) *content.Event {
 			continue
 		}
 		l.plans = slices.Delete(l.plans, i, i+1)
-		if e := l.c.Event(p.event); e != nil && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) {
+		if e := l.c.Event(p.event); e != nil && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) && l.plannedHolds(e) {
 			return e
 		}
 	}
 	return nil
+}
+
+// plannedHolds reports whether a follow-up or planned card may still be drawn: a `planned` card needs its `when`
+// to hold now, any other follows regardless.
+func (l *Life) plannedHolds(e *content.Event) bool {
+	if !e.Planned {
+		return true
+	}
+	ok, err := e.Eligible(l.env())
+	return err == nil && ok
 }
 
 // hookPursuit applies a `pursuit` hook like SetPursuit does, without simulating forward: an unavailable
@@ -190,6 +201,57 @@ func (l *Life) hookPartner(h *content.PartnerHook) {
 			l.figDirty = true
 		}
 	}
+	if h != nil && h.Bond != 0 {
+		if i := l.bondIndex(); i >= 0 {
+			f := &l.figures[i]
+			f.Attachment = max(0, min(100, f.Attachment+h.Bond))
+			l.figDirty = true
+		}
+	}
+}
+
+// bondIndex is the living spouse, else the living partner (-1 without either).
+func (l *Life) bondIndex() int {
+	if i := l.firstAlive(content.RoleSpouse); i >= 0 {
+		return i
+	}
+	return l.firstAlive(content.RolePartner)
+}
+
+// bond is the attachment of the living spouse or partner, 0 without one.
+func (l *Life) bond() int {
+	if i := l.bondIndex(); i >= 0 {
+		return l.figures[i].Attachment
+	}
+	return 0
+}
+
+// fillFamilyNames fills {partner} (the living partner or spouse, else the latest ex) and {child} (the newest child)
+// into an outcome's text, so that a card can tell the name of the person it just brought in.
+func (l *Life) fillFamilyNames(text string) string {
+	if !strings.Contains(text, "{") {
+		return text
+	}
+	if strings.Contains(text, "{partner}") {
+		name := ""
+		if i := l.bondIndex(); i >= 0 {
+			name = l.figures[i].Name
+		} else if i := slices.IndexFunc(l.figures, func(f Figure) bool { return f.Role == content.RoleEx }); i >= 0 {
+			name = l.figures[i].Name
+		}
+		text = strings.ReplaceAll(text, "{partner}", name)
+	}
+	if strings.Contains(text, "{child}") {
+		name := ""
+		for i := len(l.figures) - 1; i >= 0; i-- {
+			if l.figures[i].Role == content.RoleChild {
+				name = l.figures[i].Name
+				break
+			}
+		}
+		text = strings.ReplaceAll(text, "{child}", name)
+	}
+	return text
 }
 
 func (l *Life) firstAlive(role string) int {

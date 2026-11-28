@@ -466,7 +466,7 @@ func TestFocusChoiceLogProbe(t *testing.T) {
 		t.Fatal(err)
 	}
 	birth := engine.Birth{Year: 1992, Territory: "vietnam_south"}
-	const seed = 5
+	const seed = 1
 	played := startCareerLife(t, b, seed, birth)
 	var prefix []string
 	for played.Status() != engine.Dead {

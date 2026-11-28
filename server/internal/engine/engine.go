@@ -651,7 +651,7 @@ func (l *Life) envAt(year int) content.Env {
 		Wealth: wealth, Power: l.stats.Power, Renown: l.stats.Renown,
 		Heat: l.stats.Heat, Underworld: l.stats.Underworld, Devotion: l.stats.Devotion, Faith: l.faith, Branch: l.branch,
 		Skills: l.skills, Alive: alive, Facts: l.factEnv(),
-		Origin: l.origin.Territory, Residence: l.residenceKind, YearsHere: l.yearsHere(year),
+		Origin: l.origin.Territory, Residence: l.residenceKind, YearsHere: l.yearsHere(year), Bond: l.bond(),
 		Standing: l.origin.Standing, Territory: l.terr.ID, Polity: l.terr.PolityAt(year).ID,
 		Sex:     l.origin.Sex,
 		Pursuit: l.main, Secondary: l.second, Memory: l.memory, Familiar: l.familiarIf(),
@@ -670,7 +670,7 @@ func (l *Life) pickEvent() *content.Event {
 	if len(l.queue) > 0 {
 		id := l.queue[0]
 		l.queue = l.queue[1:]
-		if e := l.c.Event(id); e != nil && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) {
+		if e := l.c.Event(id); e != nil && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) && l.plannedHolds(e) {
 			return e
 		}
 	}
@@ -684,7 +684,7 @@ func (l *Life) pickEvent() *content.Event {
 	var cands []*content.Event
 	var total float64
 	for _, e := range l.c.Events {
-		if e.DebtDecision || e.ID == content.JobOfferID || (l.used[e.ID] && e.Once) || len(e.Realms) > 0 || !e.InOccupation(jobID, l.work.rank) {
+		if e.DebtDecision || e.ID == content.JobOfferID || e.Planned || (l.used[e.ID] && e.Once) || len(e.Realms) > 0 || !e.InOccupation(jobID, l.work.rank) {
 			continue
 		}
 		if !e.InBucket(l.terr.ID, l.year) || !l.eligibleScenario(e) {
@@ -782,6 +782,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 		l.schedule(pick.Plan, l.year)
 	}
 	l.hookPartner(pick.Partner)
+	e.Text = l.fillFamilyNames(e.Text)
 	l.hookPursuit(pick.Pursuit, &e)
 	l.moveTo(pick.MoveTo, l.year, &e)
 	return e

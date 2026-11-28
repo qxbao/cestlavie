@@ -95,6 +95,8 @@ type PartnerHook struct {
 	Add     string `yaml:"add"` // RolePartner or RoleSpouse: a new Figure whose sex follows PartnerConfig
 	Promote bool   `yaml:"promote"`
 	End     bool   `yaml:"end"`
+	// Bond changes the attachment of the living partner or spouse (after the rest of the hook); alone or with an add.
+	Bond int `yaml:"bond"`
 }
 
 // Fact looks a declared fact up by id (nil if unknown).
@@ -320,8 +322,14 @@ func (b *Bundle) checkPartnerHook(where string, h *PartnerHook) []error {
 		n++
 	}
 	var errs []error
-	if n != 1 {
-		errs = append(errs, fmt.Errorf("%s: partner needs exactly one of add, promote, end", where))
+	if n > 1 || (n == 0 && h.Bond == 0) {
+		errs = append(errs, fmt.Errorf("%s: partner needs one of add, promote, end (or a bond change)", where))
+	}
+	if h.Bond < -100 || h.Bond > 100 {
+		errs = append(errs, fmt.Errorf("%s: partner.bond %d must be within [-100,100]", where, h.Bond))
+	}
+	if h.End && h.Bond != 0 {
+		errs = append(errs, fmt.Errorf("%s: partner.bond cannot go with end", where))
 	}
 	if h.Add != "" && h.Add != RolePartner && h.Add != RoleSpouse {
 		errs = append(errs, fmt.Errorf("%s: partner.add %q must be partner or spouse", where, h.Add))

@@ -98,7 +98,7 @@ func TestLifeInvestmentReplay(t *testing.T) {
 func goldenMortalInvestments(t *testing.T, c *content.Bundle) map[string]any {
 	t.Helper()
 	birth := engine.Birth{Year: 1932, Territory: "vietnam_north"}
-	const seed uint64 = 5
+	const seed uint64 = 18 // re-picked after the love and family arc
 	soul, err := engine.StartSoul(c, seed, birth)
 	if err != nil {
 		t.Fatal(err)

@@ -23,7 +23,9 @@ func TestSceneDescriptors(t *testing.T) {
 	var last engine.Year
 	for l.Status() != engine.Dead {
 		for _, y := range l.Advance() {
-			if p := y.Picture; p == nil || p.Kind != engine.PictureLife || p.Setting != "western_street" {
+			// The UK's inferred setting, unless a card of the year tags another setting (tags override).
+			if p := y.Picture; p == nil || p.Kind != engine.PictureLife ||
+				p.Setting != "western_street" && (y.Year == l.Origin().Year || !slices.Contains(c.Scene.Tags.Setting, p.Setting)) {
 				t.Fatalf("year %d must carry a Life scene in the setting of the UK: %+v", y.Year, p)
 			}
 			last = y
