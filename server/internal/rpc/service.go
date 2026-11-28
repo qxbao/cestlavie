@@ -618,7 +618,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 	}
 	switch sl.Stage() { // the scenes between stages are answered with Choose; event cards come with the years
 	case engine.StageJudgment, engine.StageGate, engine.StagePotion, engine.StageImprint, engine.StageEnd, engine.StageKalpa:
-		v.Pending = decisionPB(sl.Pending(), sl.Content().Afterlife)
+		v.Pending = decisionPB(sl.Pending(), sl.Content().Afterlife, 0)
 	}
 	return v
 }
@@ -664,7 +664,7 @@ func figuresPB(fs []engine.Figure) []*pb.Figure {
 			Wealth: int32(f.Wealth), Money: f.Money, InheritedMoney: f.InheritedMoney, Apart: f.Apart,
 		}
 		for _, business := range f.InheritedBusinesses {
-			figure.InheritedBusinesses = append(figure.InheritedBusinesses, businessPB(business))
+			figure.InheritedBusinesses = append(figure.InheritedBusinesses, businessPB(business, 0))
 		}
 		out = append(out, figure)
 	}
@@ -751,7 +751,7 @@ func yearPB(sl *engine.Soul, y engine.Year) *pb.Year {
 	if y.Investments != nil {
 		out.Investments = investmentsPB(*y.Investments, y.Money.NominalFactor)
 	}
-	out.Decision = decisionPB(y.Decision, sl.Content().Afterlife)
+	out.Decision = decisionPB(y.Decision, sl.Content().Afterlife, y.Money.NominalFactor)
 	return out
 }
 
@@ -787,17 +787,27 @@ func addHistoryNotes(residence *pb.Residence, notes []content.HistoryNote) {
 	}
 }
 
-func businessPB(b engine.BusinessHolding) *pb.BusinessHolding {
-	return &pb.BusinessHolding{Id: b.ID, Title: b.Title, Dark: b.Dark, Size: int32(b.Size), Value: b.Value, LastProfit: b.LastProfit}
+func amountPB(real, factor float64) *pb.MoneyAmount {
+	return &pb.MoneyAmount{Real: real, Nominal: real * factor}
+}
+
+func businessPB(b engine.BusinessHolding, factor float64) *pb.BusinessHolding {
+	out := &pb.BusinessHolding{Id: b.ID, Title: b.Title, Dark: b.Dark, Size: int32(b.Size), Value: b.Value, LastProfit: b.LastProfit,
+		Staff: int32(b.Staff), Years: int32(b.Years), Pledged: b.Pledged, Stage: b.Stage, Tone: b.Tone}
+	for _, a := range b.Actions {
+		out.Actions = append(out.Actions, &pb.BusinessAction{Verb: a.Verb, ChoiceId: a.ChoiceID, Title: a.Title,
+			Amount: amountPB(a.Amount, factor), Gain: a.Gain, Enabled: a.Enabled})
+	}
+	return out
 }
 
 func investmentsPB(v engine.InvestmentView, factor float64) *pb.InvestmentView {
-	out := &pb.InvestmentView{Pending: decisionPB(v.Pending, nil)}
+	out := &pb.InvestmentView{Pending: decisionPB(v.Pending, nil, factor)}
 	for _, a := range v.Assets {
 		out.Assets = append(out.Assets, &pb.AssetHolding{Id: a.ID, Title: a.Title, Transport: a.Transport, Value: a.Value})
 	}
 	for _, b := range v.Businesses {
-		out.Businesses = append(out.Businesses, businessPB(b))
+		out.Businesses = append(out.Businesses, businessPB(b, factor))
 	}
 	for _, h := range v.Hobbies {
 		out.Hobbies = append(out.Hobbies, &pb.HobbyHolding{Id: h.ID, Title: h.Title, Level: int32(h.Level)})
@@ -808,9 +818,23 @@ func investmentsPB(v engine.InvestmentView, factor float64) *pb.InvestmentView {
 	for _, s := range v.Options {
 		out.Options = append(out.Options, &pb.SpendOption{
 			Id: s.ID, ChoiceId: s.ChoiceID, Kind: s.Kind, Title: s.Title, Risk: s.Risk, Dark: s.Dark,
-			Affordable: s.Affordable, Price: &pb.MoneyAmount{Real: s.Price, Nominal: s.Price * factor},
-			Effects: effectsPB(s.Effects),
+			Affordable: s.Affordable, Price: amountPB(s.Price, factor),
+			Effects: effectsPB(s.Effects), Group: s.Group, GroupTitle: s.GroupTitle, GroupText: s.GroupText,
+			Variant: s.Variant, Hint: s.Hint, Plan: s.Plan,
 		})
+	}
+	out.MaxStakes = int32(v.MaxStakes)
+	for _, g := range v.Lifestyle {
+		group := &pb.LifestyleGroup{Id: g.ID, Title: g.Title, Text: g.Text}
+		for _, o := range g.Options {
+			group.Options = append(group.Options, &pb.LifestyleOption{Id: o.ID, ChoiceId: o.ChoiceID, Title: o.Title, Text: o.Text,
+				Selected: o.Selected, Effects: effectsPB(o.Effects), Every: int32(o.Every), Cost: o.Cost, Return: o.Return, Spread: o.Spread})
+		}
+		out.Lifestyle = append(out.Lifestyle, group)
+	}
+	for _, a := range v.Autos {
+		out.Autos = append(out.Autos, &pb.AutoSpend{Id: a.ID, ChoiceId: a.ChoiceID, Title: a.Title, Variant: a.Variant,
+			Price: amountPB(a.Price, factor), Every: int32(a.Every), On: a.On})
 	}
 	return out
 }
@@ -913,12 +937,12 @@ func picturePB(p *engine.Picture, afterlife *content.Afterlife) *pb.Picture {
 func effectsPB(effects []engine.ChoiceEffect) []*pb.ChoiceEffect {
 	var out []*pb.ChoiceEffect
 	for _, e := range effects {
-		out = append(out, &pb.ChoiceEffect{Key: e.Key, Direction: int32(e.Direction)})
+		out = append(out, &pb.ChoiceEffect{Key: e.Key, Direction: int32(e.Direction), Delta: int32(e.Delta)})
 	}
 	return out
 }
 
-func decisionPB(d *engine.Decision, afterlife *content.Afterlife) *pb.Decision {
+func decisionPB(d *engine.Decision, afterlife *content.Afterlife, factor float64) *pb.Decision {
 	if d == nil {
 		return nil
 	}
@@ -930,7 +954,14 @@ func decisionPB(d *engine.Decision, afterlife *content.Afterlife) *pb.Decision {
 		}
 	}
 	for _, c := range d.Choices {
-		pd.Choices = append(pd.Choices, &pb.ChoiceOption{Id: c.ID, Label: c.Label, Risk: c.Risk, Effects: effectsPB(c.Effects)})
+		option := &pb.ChoiceOption{Id: c.ID, Label: c.Label, Risk: c.Risk, Effects: effectsPB(c.Effects), Detail: c.Detail}
+		if c.Price > 0 {
+			option.Price = amountPB(c.Price, factor)
+		}
+		pd.Choices = append(pd.Choices, option)
+	}
+	for _, fig := range d.Figures {
+		pd.Figures = append(pd.Figures, &pb.ComparedAmount{Label: fig.Label, Amount: amountPB(fig.Amount, factor)})
 	}
 	return pd
 }

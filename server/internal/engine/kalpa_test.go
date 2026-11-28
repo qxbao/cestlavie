@@ -28,7 +28,7 @@ func futureSandbox(t *testing.T, scenarios, cards string, keepEvents bool) *cont
 		all, _ := filepath.Glob(filepath.Join(dir, "events", "*.yml"))
 		for _, p := range all {
 			switch filepath.Base(p) {
-			case "anomalies.yml", "debt.yml":
+			case "anomalies.yml", "debt.yml", "business.yml":
 			default:
 				drop = append(drop, p)
 			}

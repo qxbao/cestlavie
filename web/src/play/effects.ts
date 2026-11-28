@@ -11,12 +11,14 @@ function effectName(key: string, realmNames?: Readonly<Record<string, string>>):
   return realmNames?.[key];
 }
 
-/** "Hạnh phúc↑↑ · Tiền↓": the expected direction of each effect, strongest first. Empty when none is known. */
+/** "Quan hệ +4 · Hạnh phúc +2" when the server sent exact deltas, "Hạnh phúc↑↑ · Tiền↓" for the expected direction
+ *  otherwise, strongest first. Empty when none is known. */
 export function effectHint(effects: readonly ChoiceEffect[], realmNames?: Readonly<Record<string, string>>): string {
   return (effects ?? [])
     .flatMap((e) => {
       const name = effectName(e.key, realmNames);
-      if (!name || e.direction === 0) return [];
+      if (!name || (e.direction === 0 && !e.delta)) return [];
+      if (e.delta) return [`${name} ${e.delta > 0 ? "+" : "−"}${Math.abs(e.delta)}`];
       const arrows = (e.direction > 0 ? "↑" : "↓").repeat(Math.min(Math.abs(e.direction), 2));
       return [`${name}${arrows}`];
     })

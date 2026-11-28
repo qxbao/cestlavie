@@ -324,14 +324,24 @@ func takeProofInvestments(l *engine.Life, dark bool) (InvestmentUsage, error) {
 	}
 	var used InvestmentUsage
 	for _, id := range []string{business, spend, habit, "boat"} {
-		options := l.Investments().Options
-		i := slices.IndexFunc(options, func(o engine.SpendOption) bool { return o.ID == id && o.Affordable })
-		if i == -1 {
-			continue
-		}
-		option := options[i]
-		if _, err := l.Choose(option.ChoiceID); err != nil {
-			return used, fmt.Errorf("proof path investment %q: %w", id, err)
+		var option engine.SpendOption
+		if id == business {
+			// A business is no longer a purchase row: the simulation opens it with the direct action, which
+			// refuses when neither savings nor a loan can pay for it.
+			if _, err := l.Choose(engine.BusinessActionID(l.Money().Year, id)); err != nil {
+				continue
+			}
+			option.Dark = dark
+		} else {
+			options := l.Investments().Options
+			i := slices.IndexFunc(options, func(o engine.SpendOption) bool { return o.ID == id && o.Affordable })
+			if i == -1 {
+				continue
+			}
+			option = options[i]
+			if _, err := l.Choose(option.ChoiceID); err != nil {
+				return used, fmt.Errorf("proof path investment %q: %w", id, err)
+			}
 		}
 		switch id {
 		case business:

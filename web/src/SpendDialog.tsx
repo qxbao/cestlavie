@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import type { AfterlifeSpendOption, Entry, SpendOption } from "./gen/cestlavie/v1/life_pb";
+import type { AfterlifeSpendOption, AutoSpend, Entry, LifestyleGroup, SpendOption } from "./gen/cestlavie/v1/life_pb";
 import { vi } from "./i18n";
 import { compactMoney, moneyNumber, nominalMoney } from "./money";
 import { decisionStrings } from "./play/decisionStrings";
@@ -7,16 +7,16 @@ import { effectHint } from "./play/effects";
 import "./play/decision.css";
 
 type Option = SpendOption | AfterlifeSpendOption;
-type Group = { key: string; title: string; options: { option: Option; variant: string }[] };
+type Group = { key: string; title: string; text: string; options: { option: Option; variant: string }[] };
 
 /** Kinds that are not a purchase: they sit in the closed "Lối sống" disclosure. */
 const WAYS_OF_LIVING = new Set(["sell", "quit"]);
 /** How many rows "Nên làm lúc này" shows before the rest go under "Xem thêm". */
 const FEATURED = 6;
 /** Holdings to buy, not a spend or a plan: they never lead the list. */
-const HOLDING_KINDS = new Set(["asset", "business"]);
+const HOLDING_KINDS = new Set(["asset", "assetcredit", "business"]);
 
-/** "Đi biển (cùng bạn bè)" and "Đi biển – một mình" share the stem before " (" or " – "; the rest is the variant. */
+/** Afterlife quotes carry no group key: "Đi biển (cùng bạn bè)" and "Đi biển – một mình" share the stem before " (" or " – ". */
 function stemOf(title: string): { stem: string; variant: string } {
   const cut = title.search(/ \(| – /);
   if (cut < 0) return { stem: title, variant: "" };
@@ -24,13 +24,14 @@ function stemOf(title: string): { stem: string; variant: string } {
   return { stem: title.slice(0, cut), variant };
 }
 
-/** Options that share a kind and a title stem become one row, in order of first appearance. */
+/** Options with the server's group key become one row with a pill per variant, in order of first appearance. */
 function groupOptions(options: readonly Option[]): Group[] {
   const groups = new Map<string, Group>();
   for (const option of options) {
-    const { stem, variant } = stemOf(option.title);
-    const key = `${option.kind}/${stem}`;
-    const group = groups.get(key) ?? { key, title: stem, options: [] };
+    const keyed = "group" in option && option.group ? option : undefined;
+    const { stem, variant } = keyed ? { stem: keyed.groupTitle, variant: keyed.variant } : stemOf(option.title);
+    const key = keyed ? `group/${keyed.group}` : `${option.kind}/${stem}`;
+    const group = groups.get(key) ?? { key, title: stem, text: keyed?.groupText ?? "", options: [] };
     group.options.push({ option, variant });
     groups.set(key, group);
   }
@@ -59,11 +60,17 @@ function isDark(option: Option) {
 /** The expected direction of an option's effects, summed: the more it helps, the earlier it is listed. */
 function usefulness(option: Option) {
   if (!("effects" in option)) return 0;
-  return option.effects.reduce((sum, e) => sum + (e.key === "money" ? 0 : e.direction), 0);
+  return option.effects.reduce((sum, e) => sum + (e.key === "money" ? 0 : e.delta || e.direction), 0);
 }
 
 const groupAffordable = (group: Group) => group.options.some(({ option }) => option.affordable);
 const groupScore = (group: Group) => Math.max(...group.options.map(({ option }) => usefulness(option)));
+const isPlan = (option: Option) => "plan" in option && option.plan;
+
+/** Exact deltas of an option, then its own hint (a plan row's promise). */
+function describe(option: Option): string {
+  return "effects" in option ? effectHint(option.effects) : "";
+}
 
 function Marks({ option }: { option: Option }) {
   const riskId = "risk" in option ? option.risk : undefined;
@@ -87,11 +94,16 @@ function Row({ group, unit, busy, onSpend }: {
   if (!head) return null;
   const first = head.option;
   const affordable = groupAffordable(group);
-  const hint = [("effects" in first ? effectHint(first.effects) : ""), affordable ? "" : `· ${vi.money.unaffordable}`]
-    .filter(Boolean)
-    .join(" ");
-  const description = hint && <span className="block text-xs text-fg-2">{hint}</span>;
-  if (group.options.length === 1) {
+  const single = group.options.length === 1;
+  const hint = "hint" in first && first.hint ? first.hint : "";
+  const lines = [single ? describe(first) : "", affordable ? "" : `· ${vi.money.unaffordable}`].filter(Boolean).join(" ");
+  const description = (
+    <>
+      {(single ? hint : group.text) && <span className="block text-xs text-fg-2">{single ? hint : group.text}</span>}
+      {lines && <span className="block text-xs text-fg-2">{lines}</span>}
+    </>
+  );
+  if (single) {
     const { option } = head;
     const price = priceOf(option, unit);
     return (
@@ -100,6 +112,7 @@ function Row({ group, unit, busy, onSpend }: {
           type="button"
           disabled={busy || !option.affordable}
           data-dark={isDark(option)}
+          data-plan={isPlan(option)}
           onClick={() => onSpend(option.choiceId)}
           className="spend-row spend-option"
         >
@@ -128,18 +141,20 @@ function Row({ group, unit, busy, onSpend }: {
             const price = priceOf(option, unit);
             const label = variant || option.title;
             const priceText = price.free ? vi.money.free : price.text;
+            const effects = describe(option);
             return (
               <span key={option.choiceId} className="flex flex-col items-start gap-1">
                 <button
                   type="button"
                   disabled={busy || !option.affordable}
                   aria-label={`${group.title}: ${label}${priceText ? ` ${priceText}` : ""}`}
-                  title={price.exact || undefined}
+                  title={[price.exact, effects].filter(Boolean).join(" · ") || undefined}
                   onClick={() => onSpend(option.choiceId)}
                   className="spend-pill"
                 >
                   {label}{priceText && <> <b className="font-mono tabular-nums">{priceText}</b></>}
                 </button>
+                {effects && <span className="text-xs text-fg-2">{effects}</span>}
                 <Marks option={option} />
               </span>
             );
@@ -150,7 +165,85 @@ function Row({ group, unit, busy, onSpend }: {
   );
 }
 
-export function SpendDialog({ children, unit, saved, income, options, outcome, busy, error, onSpend, onClose }: {
+/** How often an automatic spend fires. */
+function everyLabel(years: number): string {
+  return years === 1 ? vi.money.everyYear : years === 2 ? vi.money.everyTwoYears : vi.money.everyYears(years);
+}
+
+/** The "Lối sống" settings: one single-choice pill row per group, an explanation under each, then the automatic spends. */
+function Lifestyle({ groups, autos, busy, onSpend }: {
+  groups: readonly LifestyleGroup[];
+  autos: readonly AutoSpend[];
+  busy: boolean;
+  onSpend: (choiceId: string) => void;
+}) {
+  return (
+    <div className="space-y-4">
+      {groups.map((group) => (
+        <section key={group.id} aria-label={group.title} className="space-y-2">
+          <h4 className="text-sm font-semibold">{group.title}</h4>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={group.title}>
+            {group.options.map((option) => (
+              <button
+                key={option.id}
+                type="button"
+                disabled={busy}
+                aria-pressed={option.selected}
+                title={option.text}
+                onClick={() => !option.selected && onSpend(option.choiceId)}
+                className="spend-pill"
+              >
+                {option.title}
+              </button>
+            ))}
+          </div>
+          <p className="text-xs text-fg-2">{group.options.find((option) => option.selected)?.text}</p>
+          <p className="text-xs text-fg-2">{group.text}</p>
+          {group.options.some((option) => option.selected && option.effects.length > 0) && (
+            <p className="text-xs text-fg-2">
+              {vi.money.lifestyleEffects(effectHint(group.options.find((option) => option.selected)?.effects ?? []),
+                group.options.find((option) => option.selected)?.every ?? 1)}
+            </p>
+          )}
+        </section>
+      ))}
+      {autos.length > 0 && (
+        <section aria-label={vi.money.auto} className="space-y-2">
+          <h4 className="text-sm font-semibold">{vi.money.auto}</h4>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={vi.money.auto}>
+            {autos.map((auto) => (
+              <button
+                key={auto.id}
+                type="button"
+                disabled={busy}
+                aria-pressed={auto.on}
+                onClick={() => onSpend(auto.choiceId)}
+                className="spend-pill"
+              >
+                {auto.title}{auto.variant ? ` – ${auto.variant}` : ""} · {everyLabel(auto.every)}
+              </button>
+            ))}
+          </div>
+          <p className="text-xs text-fg-2">{vi.money.autoText}</p>
+        </section>
+      )}
+    </div>
+  );
+}
+
+/** "Giữ tiền ở: Tiền gửi ngân hàng · Tiền hiếu hỉ: Chu đáo": the current settings in one line. */
+function summaryOf(groups: readonly LifestyleGroup[]): string {
+  return groups
+    .flatMap((group) => {
+      const held = group.options.find((option) => option.selected);
+      return held ? [`${group.title}: ${held.title}`] : [];
+    })
+    .join(" · ");
+}
+
+export function SpendDialog({
+  children, unit, saved, income, options, lifestyle = [], autos = [], outcome, busy, error, onSpend, onClose,
+}: {
   /** The embedded financing card; when given it replaces the list. */
   children?: ReactNode;
   unit: string;
@@ -159,6 +252,9 @@ export function SpendDialog({ children, unit, saved, income, options, outcome, b
   /** This year's income in the same currency; unknown in the Afterlife. */
   income?: number;
   options: readonly Option[];
+  /** The Lối sống settings and the automatic spends (a Life only). */
+  lifestyle?: readonly LifestyleGroup[];
+  autos?: readonly AutoSpend[];
   outcome: readonly Entry[];
   busy: boolean;
   error?: boolean;
@@ -192,6 +288,7 @@ export function SpendDialog({ children, unit, saved, income, options, outcome, b
     </ul>
   );
   const custom = children !== undefined && children !== null;
+  const hasLifestyle = lifestyle.length > 0 || autos.length > 0;
 
   return (
     <dialog
@@ -224,7 +321,7 @@ export function SpendDialog({ children, unit, saved, income, options, outcome, b
         )}
         {custom ? children : (
           <>
-            {options.length === 0 && <p className="mt-4 text-sm text-fg-2">{vi.money.noOptions}</p>}
+            {options.length === 0 && !hasLifestyle && <p className="mt-4 text-sm text-fg-2">{vi.money.noOptions}</p>}
             {featured.length > 0 && (
               <>
                 <h3 className="mt-4 mb-2 text-xs font-semibold text-fg-2">{vi.money.worthIt}</h3>
@@ -237,10 +334,16 @@ export function SpendDialog({ children, unit, saved, income, options, outcome, b
                 <div className="mt-2">{rows(more)}</div>
               </details>
             )}
-            {ways.length > 0 && (
+            {(ways.length > 0 || hasLifestyle) && (
               <details className="spend-more mt-3">
-                <summary>{vi.money.waysOfLiving}</summary>
-                <div className="mt-2">{rows(ways)}</div>
+                <summary>
+                  {vi.money.waysOfLiving}
+                  {lifestyle.length > 0 && <span className="ml-2 font-normal">{summaryOf(lifestyle)}</span>}
+                </summary>
+                <div className="mt-2 space-y-4">
+                  {hasLifestyle && <Lifestyle groups={lifestyle} autos={autos} busy={busy} onSpend={onSpend} />}
+                  {ways.length > 0 && rows(ways)}
+                </div>
               </details>
             )}
           </>

@@ -6,6 +6,7 @@ import { label, vi } from "../i18n";
 import { stageOf } from "../useLifeRun";
 import { chooseWithKey, decisionKey } from "../decisionKeys";
 import { decisionStrings as s } from "./decisionStrings";
+import { compactMoney, nominalMoney } from "../money";
 import { effectHint } from "./effects";
 import "./decision.css";
 
@@ -24,13 +25,15 @@ function MortalPlace({ m }: { m: MortalView }) {
 }
 
 /** One numbered option: number badge, label, effect hint, risk chip. The chosen one presses before the modal leaves. */
-function Option({ choice, index, busy, auto, picked, extra, prefix, onChoose }: {
-  choice: ChoiceOption; index: number; busy: boolean; auto: boolean; picked?: boolean; extra?: string; prefix?: string; onChoose: (id: string) => void;
+function Option({ choice, index, busy, auto, picked, extra, prefix, unit, onChoose }: {
+  choice: ChoiceOption; index: number; busy: boolean; auto: boolean; picked?: boolean; extra?: string; prefix?: string; unit?: string;
+  onChoose: (id: string) => void;
 }) {
   const [pressed, setPressed] = useState(false);
   const hint = effectHint(choice.effects);
   const key = decisionKey(index);
   const note = [hint, extra].filter(Boolean).join(" · ");
+  const price = choice.price && choice.price.nominal > 0 ? compactMoney(choice.price.nominal, unit ?? "") : "";
   return (
     <button
       type="button"
@@ -48,7 +51,8 @@ function Option({ choice, index, busy, auto, picked, extra, prefix, onChoose }: 
       {!auto && key && <kbd aria-hidden="true" className="decision-badge">{key}</kbd>}
       <span className="decision-option-body">
         {picked && <span className="decision-auto-pick">{s.autoPick}</span>}
-        <span className="decision-option-label">{prefix}{choice.label}</span>
+        <span className="decision-option-label">{prefix}{choice.label}{price && <b className="ml-2 font-mono text-sm tabular-nums" title={choice.price ? nominalMoney(choice.price.nominal, unit ?? "") : undefined}>{price}</b>}</span>
+        {choice.detail && <span className="decision-effects">{choice.detail}</span>}
         {note && <span className="decision-effects">{note}</span>}
       </span>
       {choice.risk && (
@@ -181,9 +185,9 @@ function ModalBody({ label: name, lacquer, onKeyDown, onAside, children }: {
 
 /** An event card, a quest step or a crossing, as a modal. `inline` (or `showText`) renders it in the page flow
  *  (inside a dialog). `autoChoosing` shows the countdown. */
-export function DecisionCard({ decision, busy, onChoose, showText, auto = false, autoChoosing, autoPick, inline = false, age, year }: {
+export function DecisionCard({ decision, busy, onChoose, showText, auto = false, autoChoosing, autoPick, inline = false, age, year, unit }: {
   decision: Decision; busy: boolean; onChoose: (id: string) => void; showText?: boolean; auto?: boolean;
-  autoChoosing?: boolean; autoPick?: string; inline?: boolean; age?: number; year?: number;
+  autoChoosing?: boolean; autoPick?: string; inline?: boolean; age?: number; year?: number; unit?: string;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const embedded = inline || !!showText;
@@ -203,10 +207,22 @@ export function DecisionCard({ decision, busy, onChoose, showText, auto = false,
       <h2 ref={heading} tabIndex={-1} className="decision-title">{decision.title}</h2>
       {decision.mortal && <MortalPlace m={decision.mortal} />}
       {decision.text && <p className="decision-text">{decision.text}</p>}
+      {(decision.figures ?? []).length > 0 && (
+        <dl className="mt-2 grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 text-sm">
+          {(decision.figures ?? []).map((figure) => (
+            <div key={figure.label} className="contents">
+              <dt className="text-fg-2">{figure.label}</dt>
+              <dd className="text-right font-mono tabular-nums" title={figure.amount ? nominalMoney(figure.amount.nominal, unit ?? "") : undefined}>
+                {figure.amount ? compactMoney(figure.amount.nominal, unit ?? "") : ""}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      )}
       {/* The fact box (cham, with source) has no slot yet: Decision carries no brief, fact or source field. */}
       <div className="decision-options">
         {decision.choices.map((c, i) => (
-          <Option key={c.id} choice={c} index={i} busy={busy} auto={auto} picked={auto && autoPick === c.id} onChoose={onChoose} />
+          <Option key={c.id} choice={c} index={i} busy={busy} auto={auto} picked={auto && autoPick === c.id} unit={unit} onChoose={onChoose} />
         ))}
       </div>
       <AutoStatus bar={auto && !busy} text={!!autoChoosing} />

@@ -119,11 +119,11 @@ func goldenMortalInvestments(t *testing.T, c *content.Bundle) map[string]any {
 					i := slices.IndexFunc(y.Investments.Options, func(option engine.SpendOption) bool {
 						return option.ID == id && option.Affordable
 					})
-					if i >= 0 {
+					if id == "brick_kiln" { // Businesses are no longer listed as purchases; the direct action stays for tools.
+						purchases = append(purchases, fmt.Sprintf("invest:%d:business:brick_kiln", y.Year))
+					} else if i >= 0 {
 						purchases = append(purchases, y.Investments.Options[i].ChoiceID)
-						if id != "brick_kiln" {
-							cashNeeded += y.Investments.Options[i].Price
-						}
+						cashNeeded += y.Investments.Options[i].Price
 					}
 				}
 				if len(purchases) != 3 || y.Money.Savings < cashNeeded {

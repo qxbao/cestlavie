@@ -22,6 +22,7 @@ assets:
     price: 0.8
     upkeep: 0.012
     effects: {happiness: 1}
+    credit: true
     when: 'age >= 18'
   - id: buffalo
     title: "Con trâu"
@@ -41,6 +42,7 @@ assets:
     real_price: 2000
     real_upkeep: 150
     transport: "Đi xe máy"
+    credit: true
     when: 'age >= 16 && year >= 1950'
   - id: car
     title: "Ô tô"
@@ -49,6 +51,7 @@ assets:
     real_price: 15000
     real_upkeep: 1500
     transport: "Đi ô tô"
+    credit: true
     # Private cars: none for sale in the PRC until 1984, the DRV/North after 1955 or the South after 1975
     # until Đổi Mới markets opened (1990); Soviet citizens could buy cars again from 1946.
     when: >-
@@ -80,118 +83,261 @@ assets:
       || territory == "russia" && (year < 1918 || year >= 1992)
       || territory startsWith "vietnam" && year >= 2000)
 
+# Businesses (Cơ nghiệp, ADR 0012). They are not bought from Spend & invest: the plan row "Tìm hiểu việc khởi nghiệp"
+# schedules the card business_offer, which lists the types that fit the Life (the trade it knows, the era and place,
+# its capital), then asks how to pay and whether to hire.
+#
+# price    the capital, in years of the Territory-year's median income.
+# profit   the yearly profit of one unit of capacity (the owner full time = 1, a worker = business_rules.staff_capacity),
+#          in years of median income, in the worst and in the best year. Wages are taken off the total.
+# closure  the chance per year that the business closes, before the adjustments of business_rules (the first year
+#          multiplies it, experience in the trade, the commerce Skill, education and a credential lower it, a
+#          recession raises it). Source: the US Bureau of Labor Statistics, Business Employment Dynamics, finds that
+#          about one new establishment in five closes within a year and about half within five years, with the
+#          rate lowest in health care and highest in food service, retail and information. The values below sit in
+#          that band (0.05 for a clinic or pharmacy, 0.13 for a café) and are conservative estimates for the other
+#          Territories and earlier eras, where no comparable series exists.
+# raid     (dark only) the yearly chance of being searched and seized, before the Heat of the Life is added.
+# trades   Occupations whose years count as experience; need_years of them are required before the type is offered.
+business_bans:
+  # Private trade was abolished in these years; only the black market (a dark type) survived.
+  - {territories: [china], from: 1956, to: 1978, note: "Sau cải tạo công thương nghiệp 1956 đến trước cải cách 1978, kinh doanh tư nhân không còn."}
+  - {territories: [russia], from: 1918, to: 1920, note: "Thời cộng sản thời chiến, thương mại tư nhân bị cấm."}
+  - {territories: [russia], from: 1929, to: 1986, note: "Từ khi kết thúc NEP đến Luật Hoạt động cá thể năm 1987."}
+  - {territories: [vietnam_north, vietnam_north_central], from: 1958, to: 1986, note: "Cải tạo công thương nghiệp tư bản tư doanh từ 1958 đến Đổi Mới 1986."}
+  - {territories: [vietnam_south, vietnam_south_central], from: 1976, to: 1986, note: "Cải tạo tư sản thương nghiệp sau 1975 đến Đổi Mới 1986."}
+
+business_rules:
+  max_stakes: 2
+  leading_size: 5
+  stages: ["Cửa tiệm nhỏ", "Cơ sở có người làm", "Công ty", "Công ty lớn", "Hãng dẫn đầu"]
+  first_year_closure: 1.8
+  recession_closure: 1.7
+  leading_closure: 0.5
+  recession_drop: 0.03
+  experience_years: 5
+  experience_cut: 0.4
+  skill_cut: 0.3
+  education_cut: 0.2
+  staff_wage: 0.3
+  staff_capacity: 0.75
+  staff_per_size: 2
+  part_time: 0.6
+  sell_rate: 0.85
+  close_recovery: 0.3
+  borrow_ratio: 0.5
+  raid_heat: 0.0008
+  offer_size: 4
+  dark_offer_heat: 8
+  good_year:
+    - "Năm nay {title} làm ăn khấm khá, khách quay lại đều."
+    - "Cả mùa {title} đắt hàng, sổ sách năm nay đẹp hơn hẳn năm trước."
+    - "Một năm thuận lợi: {title} có thêm mối quen và lãi dày hơn dự tính."
+    - "Năm nay {title} bán chạy, bạn còn dư tiền để dành."
+  hard_year:
+    - "Năm nay {title} ế ẩm, tiền vào chẳng bõ tiền ra."
+    - "Một năm khó khăn: khách thưa dần, {title} phải cắt bớt chi tiêu."
+    - "Cả năm {title} vất vả, lãi mỏng hơn bạn nghĩ."
+    - "Giá nguyên liệu tăng khiến {title} gần như không còn lãi."
+  first_year_failure:
+    - "Mở cửa được vài tháng, {title} vắng khách đến mức bạn đành đóng cửa."
+    - "Vài tháng sau ngày khai trương, tiền vốn cạn dần và {title} phải ngừng hoạt động."
+    - "Chưa trọn năm đầu, {title} không đứng vững nổi nên bạn đóng cửa."
+
 businesses:
   - id: brick_kiln
     title: "Lò gạch"
     text: "Thợ trong làng đã nhận lời đến nhóm lò, miễn là bạn lo được tiền củi."
     status: reviewed
     scene: [village, hearth]
-    price: 0.12
-    return: 0.045
+    price: 0.4
+    profit: [-0.1, 0.9]
+    closure: 0.08
+    trades: [brickmaker, mason]
     when: 'age >= 18'
   - id: rice_mill
     title: "Xưởng xay xát"
     text: "Mấy nhà quanh vùng muốn mang thóc đến xay. Bạn tính tiền máy và tiền thuê người."
     status: reviewed
     scene: [village, ledger]
-    price: 0.14
-    return: 0.053
+    price: 0.45
+    profit: [0.05, 0.85]
+    closure: 0.07
+    trades: [rice_farmer, mill_worker, field_worker]
     when: 'age >= 18 && (territory startsWith "vietnam" || territory in ["china", "india"])'
   - id: vegetable_stall
     title: "Sạp rau"
     text: "Bạn đã tìm được một chỗ ngồi gần lối vào chợ."
     status: reviewed
     scene: [market, market_stall]
-    price: 0.025
-    return: 0.021
+    price: 0.1
+    profit: [-0.05, 0.55]
+    closure: 0.12
+    trades: [market_gardener, shop_assistant, wholesale_trade]
     when: 'age >= 18'
   - id: tailor_shop
     title: "Tiệm may"
     text: "Có người mang đến mảnh vải đầu tiên và hẹn ngày lấy áo."
     status: reviewed
     scene: [ledger]
-    price: 0.04
-    return: 0.028
+    price: 0.12
+    profit: [-0.05, 0.65]
+    closure: 0.1
+    trades: [tailor, seamstress_workshop]
     when: 'age >= 18'
   - id: carpentry_shop
     title: "Xưởng mộc"
     text: "Bạn có thể nhận đơn đóng bàn ghế nếu sắm thêm dụng cụ."
     status: reviewed
     scene: [ledger]
-    price: 0.055
-    return: 0.042
+    price: 0.18
+    profit: [0, 0.75]
+    closure: 0.08
+    trades: [carpenter]
     when: 'age >= 18'
   - id: ferry
     title: "Bến đò"
     text: "Người qua sông phải đợi lâu vào phiên chợ. Bạn tính sắm thêm một chiếc đò."
     status: reviewed
     scene: [village]
-    price: 0.09
-    return: 0.041
+    price: 0.3
+    profit: [0.05, 0.7]
+    closure: 0.07
+    trades: [boat_operator, fisher]
     when: 'age >= 18'
   - id: bakery
     title: "Lò bánh"
     text: "Chủ quán ngoài phố ngỏ ý lấy bánh đều đặn vào mỗi sáng."
     status: reviewed
     scene: [market, hearth]
-    price: 0.07
-    return: 0.037
+    price: 0.2
+    profit: [-0.05, 0.75]
+    closure: 0.11
+    trades: [cook, innkeeper]
     when: 'age >= 18'
   - id: print_shop
     title: "Nhà in"
     text: "Mấy cửa tiệm quanh phố hỏi bạn có nhận in tờ quảng cáo hay không."
     status: reviewed
     scene: [ledger]
-    price: 0.14
-    return: 0.045
+    price: 0.5
+    profit: [0, 1]
+    closure: 0.08
+    trades: [reporter, postal_clerk]
     when: 'age >= 18'
   - id: textile_mill
     title: "Xưởng dệt"
     text: "Đã có người hỏi đặt vải. Bạn cần tiền mua khung dệt và thuê thợ."
     status: reviewed
     scene: [ledger]
-    price: 0.23
-    return: 0.055
+    price: 0.9
+    profit: [-0.15, 1.2]
+    closure: 0.09
+    trades: [loom_worker, mill_worker]
     when: 'age >= 18'
   - id: bicycle_repair
     title: "Tiệm sửa xe đạp"
     text: "Trước cửa nhà có đủ chỗ kê một giá sửa xe."
     status: reviewed
     scene: [ledger]
-    price: 0.035
-    return: 0.025
+    price: 0.1
+    profit: [0, 0.55]
+    closure: 0.09
+    trades: [mechanic, smith]
     when: 'age >= 18 && year >= 1885'
   - id: auto_repair
     title: "Xưởng sửa ô tô"
     text: "Một người quen có thể sang lại cho bạn bộ đồ nghề và chỗ làm."
     status: reviewed
     scene: [ledger]
-    price: 0.15
-    return: 0.057
+    price: 0.5
+    profit: [0.05, 1]
+    closure: 0.08
+    trades: [mechanic, welder, electrician]
     when: 'age >= 18 && year >= 1910'
   - id: trucking
     title: "Đội xe chở hàng"
     text: "Chủ kho muốn có xe chở hàng đều đặn mỗi tuần."
     status: reviewed
     scene: [ledger]
-    price: 0.22
-    return: 0.062
+    price: 0.8
+    profit: [0, 1.1]
+    closure: 0.09
+    trades: [bus_driver, courier, delivery_dispatch]
     when: 'age >= 18 && year >= 1925'
   - id: software
     title: "Công ty phần mềm"
     text: "Một cửa hàng muốn đặt chương trình quản lý sổ sách. Đơn ấy đủ để bạn thuê người đầu tiên."
     status: reviewed
     scene: [ledger]
-    price: 0.1
-    return: 0.07
+    price: 0.35
+    profit: [-0.2, 1.8]
+    closure: 0.1
+    trades: [software_worker, laboratory_tech]
     when: 'age >= 18 && year >= 1985'
+  - id: pharmacy
+    title: "Hiệu thuốc"
+    text: "Một dãy nhà quanh đây chưa có hiệu thuốc nào. Bạn đã quen với các loại thuốc, đủ để tự đứng ra bán."
+    status: draft
+    scene: [market, desk]
+    price: 1
+    profit: [0.2, 1.3]
+    closure: 0.05
+    trades: [nurse, laboratory_tech]
+    need_years: 3
+    credentials: [nursing_certificate]
+    when: 'age >= 21 && year >= 1900'
+  - id: art_school
+    title: "Lớp dạy diễn xuất"
+    text: "Mấy người trẻ trong vùng muốn học nghề của bạn. Chỉ cần một gian nhà rộng và vài buổi học đều đặn."
+    status: draft
+    scene: [hearth]
+    price: 0.25
+    profit: [0, 0.8]
+    closure: 0.08
+    trades: [actor]
+    need_years: 3
+    when: 'age >= 21'
+  - id: cafe
+    title: "Quán cà phê"
+    text: "Có chỗ cho thuê ngay góc phố đông người qua lại. Quán nhỏ thôi, nhưng khách quen sẽ kéo thêm khách mới."
+    status: draft
+    scene: [market, market_stall]
+    price: 0.3
+    profit: [-0.1, 0.9]
+    closure: 0.13
+    trades: [cook, innkeeper]
+    when: 'age >= 18 && year >= 1890'
+  - id: grocery
+    title: "Tiệm tạp hóa"
+    text: "Một căn nhà mặt đường vừa bỏ trống. Bạn tính nhập hàng thiết yếu để bán cho cả xóm."
+    status: draft
+    scene: [market, market_stall]
+    price: 0.25
+    profit: [-0.05, 0.7]
+    closure: 0.1
+    trades: [shop_assistant, wholesale_trade]
+    when: 'age >= 18'
+  - id: farm_supply
+    title: "Cửa hàng vật tư nông nghiệp"
+    text: "Nhà nông quanh vùng mỗi vụ đều phải đi xa mua giống và phân. Bạn có thể bán ngay gần họ."
+    status: draft
+    scene: [village, ledger]
+    price: 0.4
+    profit: [0, 0.8]
+    closure: 0.08
+    trades: [farmhand, field_worker, rice_farmer, tractor_operator]
+    when: 'age >= 20 && year >= 1900'
   - id: gambling_den
     title: "Sòng bạc ngầm"
     text: "Một chủ nhà chịu cho thuê gian phía sau. Hàng xóm đã để ý chuyện người lạ ra vào ban đêm."
     status: reviewed
     scene: [night, gambling_table]
-    price: 0.065
-    return: 0.08
+    price: 0.15
+    profit: [-0.15, 1.4]
+    closure: 0.06
+    raid: 0.05
+    trades: [illicit_gambler, underground_bookmaker]
     dark: true
     risk: high
     when: 'age >= 18'
@@ -200,8 +346,11 @@ businesses:
     text: "Một mối quen muốn góp vốn. Hàng có thể bị giữ trước khi đến tay người mua."
     status: reviewed
     scene: [ledger]
-    price: 0.12
-    return: 0.083
+    price: 0.25
+    profit: [-0.2, 1.5]
+    closure: 0.06
+    raid: 0.06
+    trades: [smuggling_broker, black_market_dealer]
     dark: true
     risk: high
     when: 'age >= 18'
@@ -210,8 +359,11 @@ businesses:
     text: "Người quen dẫn đến vài người cần vay gấp. Bạn biết có người sẽ khó trả đúng hẹn."
     status: reviewed
     scene: [ledger]
-    price: 0.065
-    return: 0.067
+    price: 0.15
+    profit: [-0.1, 1.2]
+    closure: 0.05
+    raid: 0.04
+    trades: [unlicensed_lender, pawn_agent]
     dark: true
     risk: high
     when: 'age >= 18'
@@ -220,8 +372,11 @@ businesses:
     text: "Có người hỏi mua cả mẻ trước khi bạn nhóm lò. Nhà bên đã ngửi thấy mùi men."
     status: reviewed
     scene: [night, hearth]
-    price: 0.08
-    return: 0.066
+    price: 0.2
+    profit: [-0.1, 1.1]
+    closure: 0.07
+    raid: 0.06
+    trades: [bootleg_distiller]
     dark: true
     risk: high
     when: 'age >= 18'
@@ -230,8 +385,11 @@ businesses:
     text: "Người bán nhờ bạn đừng hỏi món hàng từ đâu ra. Có thể chủ cũ vẫn đang tìm nó."
     status: reviewed
     scene: [ledger]
-    price: 0.09
-    return: 0.078
+    price: 0.2
+    profit: [-0.1, 1.2]
+    closure: 0.06
+    raid: 0.05
+    trades: [pawn_agent]
     dark: true
     risk: high
     when: 'age >= 18'
@@ -240,8 +398,11 @@ businesses:
     text: "Một khách quen trả trước, nhưng muốn bạn giao giấy tờ dưới tên người khác."
     status: reviewed
     scene: [ledger]
-    price: 0.07
-    return: 0.074
+    price: 0.18
+    profit: [-0.1, 1.2]
+    closure: 0.06
+    raid: 0.06
+    trades: [document_fraud]
     dark: true
     risk: high
     when: 'age >= 18'
@@ -250,8 +411,11 @@ businesses:
     text: "Có người mang tới một món đồ còn nguyên dấu của chủ cũ."
     status: reviewed
     scene: [ledger]
-    price: 0.065
-    return: 0.075
+    price: 0.15
+    profit: [-0.1, 1.2]
+    closure: 0.06
+    raid: 0.05
+    trades: [scrap_fence]
     dark: true
     risk: high
     when: 'age >= 18'
@@ -260,8 +424,11 @@ businesses:
     text: "Mối bán hàng hứa lấy hết lô đầu. Người mua có thể sớm nhận ra món đồ giả."
     status: reviewed
     scene: [ledger]
-    price: 0.11
-    return: 0.082
+    price: 0.25
+    profit: [-0.15, 1.3]
+    closure: 0.07
+    raid: 0.06
+    trades: [counterfeit_workshop]
     dark: true
     risk: high
     when: 'age >= 18'
@@ -270,8 +437,11 @@ businesses:
     text: "Mối mua gỗ giục bạn nhận chuyến này. Chuyến trước đã có người bị giữ."
     status: reviewed
     scene: [ledger]
-    price: 0.13
-    return: 0.083
+    price: 0.3
+    profit: [-0.2, 1.4]
+    closure: 0.07
+    raid: 0.07
+    trades: [illegal_logger, forestry_worker]
     dark: true
     risk: high
     when: 'age >= 18'
@@ -280,8 +450,11 @@ businesses:
     text: "Một chủ quán đã nhờ hàng xóm làm chứng về những lần bị đòi tiền."
     status: reviewed
     scene: [ledger]
-    price: 0.045
-    return: 0.072
+    price: 0.1
+    profit: [0, 1.3]
+    closure: 0.05
+    raid: 0.05
+    trades: [gang_network]
     dark: true
     risk: high
     when: 'age >= 18'
@@ -290,13 +463,192 @@ businesses:
     text: "Một người góp vốn bắt đầu hỏi xem việc làm ăn bạn rao có thật không."
     status: reviewed
     scene: [ledger]
-    price: 0.055
-    return: 0.08
+    price: 0.12
+    profit: [-0.2, 1.6]
+    closure: 0.08
+    raid: 0.06
+    trades: [confidence_trickster, bookkeeper]
     dark: true
     risk: high
     when: 'age >= 18'
 
+spend_groups:
+  - {id: trip, title: "Đi chơi xa", text: "Một chuyến đi cho nhẹ người; đi với ai thì vui theo người ấy."}
+  - {id: courses, title: "Học thêm", text: "Học thêm giúp bạn hiểu biết rộng hơn và mở thêm đường làm ăn."}
+  - {id: gifts, title: "Mời cơm và quà biếu", text: "Giữ tình nghĩa bằng một bữa cơm hay một phần quà đúng lúc."}
+  - {id: parents, title: "Giúp đỡ cha mẹ", text: "Gửi tiền chi tiêu cho cha mẹ, nhiều hay ít tùy sức bạn."}
+  - {id: giving, title: "Góp phần làm việc thiện", text: "Quyên góp cho người khó khăn quanh bạn."}
+  - {id: hobbies, title: "Sở thích", text: "Chọn một sở thích để theo đuổi. Mỗi lần tập thêm, sở thích lên một bậc."}
+
+# A spend with `auto_every` can be switched on in "Lối sống > Tự động": it then repeats on its own while the
+# savings stay several times its price. `group` and `variant` fold rows into one row with a pill per variant.
 spends:
+  - id: explore_business
+    title: "Tìm hiểu việc khởi nghiệp"
+    text: "Bạn bắt đầu hỏi thăm chỗ nhập hàng, chỗ thuê và giá cả quanh vùng."
+    hint: "Miễn phí. Năm sau sẽ có thẻ gợi ý những nghề làm ăn hợp với bạn."
+    status: draft
+    scene: [market, desk]
+    when: 'age >= 18'
+    price: 0
+    max_per_year: 1
+    plan: {event: business_offer, in_years: 1}
+  - id: trip_friends
+    title: "Đi chơi xa cùng bạn bè"
+    text: "Cả nhóm cùng đi một chuyến, về ai cũng nhẹ người."
+    status: draft
+    scene: [day]
+    when: 'age >= 16 && alive.friend > 0'
+    price: 0.03
+    max_per_year: 1
+    effects: {relations: 4, happiness: 2}
+    group: trip
+    variant: "cùng bạn bè"
+  - id: trip_alone
+    title: "Đi chơi xa một mình"
+    text: "Bạn đi một mình cho đầu óc thong thả, ngắm cảnh lạ rồi về."
+    status: draft
+    scene: [day]
+    when: 'age >= 16'
+    price: 0.02
+    max_per_year: 1
+    effects: {happiness: 3, health: 1}
+    group: trip
+    variant: "một mình"
+  - id: trip_family
+    title: "Đi chơi xa cùng gia đình"
+    text: "Cả nhà thu xếp được một chuyến đi chung hiếm hoi."
+    status: draft
+    scene: [day]
+    when: 'age >= 18 && (alive.spouse + alive.child) > 0'
+    price: 0.045
+    max_per_year: 1
+    effects: {relations: 4, happiness: 3}
+    group: trip
+    variant: "cùng gia đình"
+  - id: trip_parents
+    title: "Đưa cha mẹ đi chơi xa"
+    text: "Bạn đưa cha mẹ đi một chuyến, đi chậm để người già theo kịp."
+    status: draft
+    scene: [day]
+    when: 'age >= 18 && (alive.mother + alive.father) > 0'
+    price: 0.035
+    max_per_year: 1
+    effects: {relations: 5, happiness: 2}
+    group: trip
+    variant: "cùng cha mẹ"
+  - id: course_evening
+    title: "Học lớp buổi tối"
+    text: "Bạn ghi tên học vài buổi mỗi tuần sau giờ làm."
+    status: draft
+    scene: [desk]
+    when: 'age >= 14'
+    price: 0.02
+    max_per_year: 1
+    effects: {knowledge: 3}
+    auto_every: 2
+    group: courses
+    variant: "lớp buổi tối"
+  - id: course_trade
+    title: "Học thêm một nghề"
+    text: "Bạn dành cả mùa để học thêm một nghề từ người đi trước."
+    status: draft
+    scene: [desk]
+    when: 'age >= 16'
+    price: 0.06
+    max_per_year: 1
+    effects: {knowledge: 4, happiness: 1}
+    group: courses
+    variant: "học nghề"
+  - id: gift_dinner
+    title: "Mời bạn bè một bữa cơm"
+    text: "Bạn nấu hoặc đặt một mâm cơm để mời bạn bè đến nhà."
+    status: draft
+    scene: [hearth]
+    when: 'age >= 18 && alive.friend > 0'
+    price: 0.01
+    max_per_year: 1
+    effects: {relations: 2, happiness: 1}
+    auto_every: 1
+    group: gifts
+    variant: "mời bạn bè"
+  - id: gift_relatives
+    title: "Biếu quà họ hàng"
+    text: "Bạn mang quà đến thăm họ hàng trong dịp lễ."
+    status: draft
+    scene: [hearth]
+    when: 'age >= 18 && (alive.mother + alive.father + alive.sibling) > 0'
+    price: 0.02
+    max_per_year: 1
+    effects: {relations: 3}
+    group: gifts
+    variant: "biếu họ hàng"
+  - id: parent_allowance_small
+    title: "Gửi cha mẹ ít tiền chi tiêu"
+    text: "Bạn gửi về một khoản nhỏ để cha mẹ đỡ tằn tiện."
+    status: draft
+    scene: [hearth]
+    when: 'age >= 18 && (alive.mother + alive.father) > 0'
+    price: 0.012
+    max_per_year: 1
+    effects: {relations: 2, happiness: 1}
+    auto_every: 1
+    group: parents
+    variant: "ít"
+  - id: parent_allowance_large
+    title: "Gửi cha mẹ nhiều tiền chi tiêu"
+    text: "Bạn gửi về một khoản lớn để cha mẹ lo thuốc thang và sửa nhà."
+    status: draft
+    scene: [hearth]
+    when: 'age >= 18 && (alive.mother + alive.father) > 0'
+    price: 0.03
+    max_per_year: 1
+    effects: {relations: 4, happiness: 1}
+    group: parents
+    variant: "nhiều"
+  - id: give_small
+    title: "Quyên góp ít"
+    text: "Bạn bỏ một khoản nhỏ vào quỹ giúp người khó khăn trong vùng."
+    status: draft
+    scene: [market]
+    when: 'age >= 18'
+    price: 0.004
+    max_per_year: 1
+    effects: {happiness: 1, relations: 1}
+    deed: charity
+    auto_every: 1
+    group: giving
+    variant: "ít"
+  - id: give_large
+    title: "Quyên góp nhiều"
+    text: "Bạn góp một khoản đáng kể để sửa trường học và đường làng."
+    status: draft
+    scene: [market]
+    when: 'age >= 18'
+    price: 0.02
+    max_per_year: 1
+    effects: {happiness: 2, relations: 2, renown: 1}
+    deed: charity
+    group: giving
+    variant: "nhiều"
+  - id: home_repair
+    title: "Sửa sang nhà cửa"
+    text: "Bạn thuê người lợp lại mái và trát lại vách cho nhà khô ráo hơn."
+    status: draft
+    scene: [hearth]
+    when: 'age >= 20'
+    price: 0.06
+    max_per_year: 1
+    effects: {health: 2, happiness: 2}
+  - id: entertainment
+    title: "Đi xem hát"
+    text: "Bạn rủ nhau ra rạp xem một buổi diễn, về còn ngân nga mãi."
+    status: draft
+    scene: [city]
+    when: 'age >= 14'
+    price: 0.008
+    max_per_year: 1
+    effects: {happiness: 2}
   - id: move_vietnam_south
     title: "Chuyển vào miền Nam"
     text: "Bạn trả tiền đi đường và thuê chỗ trọ cho những ngày đầu ở miền Nam."
@@ -334,6 +686,7 @@ spends:
     price: 0.018
     max_per_year: 1
     effects: {health: 3}
+    auto_every: 2
   - id: bribe
     title: "Lót tay để hồ sơ được xét"
     text: "Bạn đưa tiền. Hồ sơ được xét, nhưng chuyện này đã đến tai một người khác."
@@ -368,6 +721,8 @@ spends:
     max_per_year: 1
     effects: {knowledge: 2, happiness: 1}
     hobby: reading
+    group: hobbies
+    variant: "đọc sách"
   - id: practice_gardening
     title: "Trồng cây"
     text: "Bạn chừa một khoảnh đất nhỏ để trồng cây."
@@ -378,6 +733,8 @@ spends:
     max_per_year: 1
     effects: {happiness: 2}
     hobby: gardening
+    group: hobbies
+    variant: "làm vườn"
   - id: practice_music
     title: "Tập chơi nhạc"
     text: "Bạn dành một buổi để tập lại đoạn nhạc còn vấp."
@@ -388,6 +745,9 @@ spends:
     max_per_year: 1
     effects: {happiness: 2, relations: 1}
     hobby: music
+    auto_every: 1
+    group: hobbies
+    variant: "chơi nhạc"
   - id: practice_photography
     title: "Tập chụp ảnh"
     text: "Bạn mang máy ảnh ra ngoài và chụp hết buổi chiều."
@@ -398,6 +758,8 @@ spends:
     max_per_year: 1
     effects: {happiness: 2}
     hobby: photography
+    group: hobbies
+    variant: "chụp ảnh"
   - id: practice_walking
     title: "Đi dạo"
     text: "Bạn rủ một người quen cùng đi bộ."
@@ -408,6 +770,8 @@ spends:
     max_per_year: 1
     effects: {health: 1, happiness: 1}
     hobby: walking
+    group: hobbies
+    variant: "đi bộ"
   - id: start_tobacco
     title: "Mua thuốc lá"
     text: "Bạn mua một gói thuốc để dùng dần."
@@ -505,3 +869,97 @@ habits:
       text: "Bạn hẹn gặp bạn bè ở một nơi không có chiếu bạc."
       status: reviewed
       scene: [day]
+
+# "Lối sống": settings that apply every year once the Life is out of its parents' house. An option may bring a real
+# yearly return on the savings (`return`, with `spread` as the half-width of a yearly swing), a yearly cost in
+# years of median income (`cost`, negative = a saving), and stat changes every `every` years.
+# Real returns follow the long-run series of Dimson, Marsh and Staunton (Triumph of the Optimists): about 1.5% for
+# government bonds, 4–5% for shares and listed property, 0–1% for bank deposits. They are kept at the conservative
+# end because the engine has no inflation shocks of its own. The first option of each group is the default.
+lifestyle:
+  - id: savings
+    title: "Giữ tiền ở"
+    text: "Nơi bạn gửi tiền dành dụm quyết định lãi hằng năm và mức rủi ro. Tiền gửi ngân hàng gần như không sinh lời nhưng an toàn. Cổ phiếu sinh lời nhiều hơn về lâu dài, nhưng có năm sụt mạnh. Tự chọn cổ phiếu có thể lời hoặc lỗ lớn."
+    default: bank
+    options:
+      - id: bank
+        title: "Tiền gửi ngân hàng"
+        text: "An toàn, lãi chỉ vừa đủ giữ giá trị tiền."
+      - id: bonds
+        title: "Trái phiếu"
+        text: "Lãi nhỉnh hơn tiền gửi, ít biến động."
+        when: 'year >= 1870'
+        return: 0.015
+        spread: 0.01
+      - id: index
+        title: "Quỹ cổ phiếu chỉ số"
+        text: "Lãi cao hơn về lâu dài, nhưng có năm sụt mạnh."
+        # Index funds (1976) and a stock market open to private buyers.
+        when: 'year >= 1976 && (territory in ["uk", "usa"] || territory == "india" && year >= 1992 || territory == "china" && year >= 1992 || territory == "russia" && year >= 1996 || territory startsWith "vietnam" && year >= 2005)'
+        return: 0.045
+        spread: 0.14
+      - id: property_fund
+        title: "Quỹ bất động sản"
+        text: "Thu nhập từ cho thuê, biến động vừa phải."
+        when: 'year >= 1990 && (territory in ["uk", "usa"] || territory == "india" && year >= 2000 || territory == "china" && year >= 2000 || territory == "russia" && year >= 2000 || territory startsWith "vietnam" && year >= 2010)'
+        return: 0.035
+        spread: 0.08
+      - id: picking
+        title: "Tự chọn cổ phiếu"
+        text: "Có thể lời lớn, cũng có thể mất nhiều. Phí giao dịch ăn vào lãi."
+        when: 'age >= 18 && (territory in ["uk", "usa"] || territory == "india" && year >= 1875 || territory == "china" && (year >= 1891 && year < 1950 || year >= 1990) || territory == "russia" && (year < 1918 || year >= 1992) || territory startsWith "vietnam" && year >= 2000)'
+        return: 0.035
+        spread: 0.3
+  - id: gifts
+    title: "Tiền hiếu hỉ"
+    text: "Đám cưới, đám giỗ, thăm hỏi người ốm: mỗi nơi có lệ riêng. Hậu hĩ thì tốn kém hơn nhưng giữ được tình nghĩa. Tượng trưng thì tiết kiệm, bù lại các mối quan hệ nhạt dần."
+    default: fair
+    options:
+      - id: generous
+        title: "Hậu hĩ"
+        text: "Cho nhiều hơn mọi người, quan hệ thêm gắn bó."
+        cost: 0.012
+        effects: {relations: 1}
+        every: 2
+      - id: fair
+        title: "Chu đáo"
+        text: "Cho vừa phải, đúng lệ."
+      - id: token
+        title: "Tượng trưng"
+        text: "Chỉ cho lấy lệ. Tiền để dành được thêm, quan hệ thưa dần."
+        cost: -0.004
+        effects: {relations: -1}
+        every: 4
+  - id: insurance
+    title: "Bảo hiểm"
+    text: "Bảo hiểm cơ bản chỉ lo những khoản lớn nhất. Bảo hiểm đầy đủ tốn thêm mỗi năm, nhưng bạn bớt lo khi đau ốm."
+    default: basic
+    options:
+      - id: basic
+        title: "Cơ bản"
+        text: "Chỉ lo những khoản lớn nhất."
+      - id: full
+        title: "Đầy đủ"
+        text: "Tốn thêm mỗi năm, nhưng đau ốm có chỗ nương tựa."
+        cost: 0.02
+        effects: {health: 1}
+        every: 3
+  - id: diet
+    title: "Ăn uống"
+    text: "Ăn như mọi người quanh bạn thì không đổi gì. Ăn nhẹ và lành mạnh tốt cho sức khỏe. Ăn ngoài vui miệng hơn nhưng tốn thêm tiền mỗi năm."
+    default: usual
+    options:
+      - id: usual
+        title: "Như mọi người"
+        text: "Ăn theo thói quen của nơi bạn sống."
+      - id: light
+        title: "Nhẹ và lành mạnh"
+        text: "Ăn nhiều rau, ít dầu mỡ. Sức khỏe bền hơn."
+        effects: {health: 1}
+        every: 3
+      - id: eating_out
+        title: "Ăn ngoài"
+        text: "Vui miệng, nhưng tốn thêm tiền mỗi năm."
+        cost: 0.01
+        effects: {happiness: 1}
+        every: 2

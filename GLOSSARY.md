@@ -137,8 +137,12 @@ A diploma, exam degree or certificate that opens some Occupations or ranks; vali
 _Avoid_: degree (as the general term), certificate
 
 **Business** (Cơ nghiệp):
-An enterprise a Life owns rather than works for (a brick kiln, a gambling den, a software firm), with a size that grows or shrinks; it can be sold, lost, seized or inherited.
+An enterprise a Life owns rather than works for (a brick kiln, a gambling den, a software firm). It is found through the plan row "Tìm hiểu việc khởi nghiệp", not bought from a list. It has a size (a small shop up to a leading firm), staff and a yearly profit, and can close, be sold, seized, borrowed against, handed to an adult child or inherited. A Life holds at most two.
 _Avoid_: company, startup, shop (as the general term)
+
+**Lifestyle** (Lối sống):
+The settings of Spend & invest that apply every year once a Life has left home: where savings are kept, gift-giving, insurance and diet, plus the recurring spends the player switches on (Tự động).
+_Avoid_: preferences, options
 
 **Asset** (Của cải):
 A thing a Life owns that has a price and may yield or cost Money each year (rice fields, a house, a buffalo, a bicycle, gold).

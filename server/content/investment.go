@@ -16,6 +16,105 @@ type Investment struct {
 	Spends     []Spend    `yaml:"spends"`
 	Hobbies    []Hobby    `yaml:"hobbies"`
 	Habits     []Habit    `yaml:"habits"`
+	// SpendGroups name the rows of Spend & invest that offer variants (a trip with whom, gear per hobby).
+	SpendGroups []SpendGroup `yaml:"spend_groups"`
+	// Lifestyle are the settings applied every year (where savings are kept, gift-giving, insurance, diet).
+	Lifestyle []LifestyleGroup `yaml:"lifestyle"`
+	// BusinessBans lists the years private business was banned (socialist states); bright types are not offered then.
+	BusinessBans []BusinessBan `yaml:"business_bans"`
+	// BusinessRules tune how a Business runs (Cơ nghiệp, ADR 0012).
+	BusinessRules BusinessRules `yaml:"business_rules"`
+}
+
+// BusinessBan is a span of years in which private business was banned in some Territories; only the black market
+// (a dark business) still runs there.
+type BusinessBan struct {
+	Territories []string `yaml:"territories"`
+	From        int      `yaml:"from"`
+	To          int      `yaml:"to"` // the last year of the ban
+	Note        string   `yaml:"note"`
+}
+
+// PrivateBanned reports whether a bright private business is banned in the Territory in the year.
+func (i Investment) PrivateBanned(territory string, year int) bool {
+	for _, ban := range i.BusinessBans {
+		if year >= ban.From && year <= ban.To && slices.Contains(ban.Territories, territory) {
+			return true
+		}
+	}
+	return false
+}
+
+// SpendGroup is one grouped row: its title and the line under it. Spends join it with `group` and a `variant`.
+type SpendGroup struct {
+	ID    string `yaml:"id"`
+	Title string `yaml:"title"`
+	Text  string `yaml:"text"`
+}
+
+// LifestyleGroup is a single-choice setting. The chosen option applies every year: a real return on the savings
+// (spread is the half-width of a uniform swing around it), a yearly cost in years of median income, and stat
+// changes every `every` years.
+type LifestyleGroup struct {
+	ID      string            `yaml:"id"`
+	Title   string            `yaml:"title"`
+	Text    string            `yaml:"text"`
+	Default string            `yaml:"default"`
+	Options []LifestyleOption `yaml:"options"`
+}
+
+type LifestyleOption struct {
+	ID      string  `yaml:"id"`
+	Title   string  `yaml:"title"`
+	Text    string  `yaml:"text"`
+	When    string  `yaml:"when"`
+	Return  float64 `yaml:"return"`
+	Spread  float64 `yaml:"spread"`
+	Cost    float64 `yaml:"cost"`
+	Effects Effects `yaml:"effects"`
+	Every   int     `yaml:"every"`
+	when    *vm.Program
+}
+
+func (o LifestyleOption) Available(env Env) bool { return matches(o.when, env) }
+
+// Option returns the group's option with the id (nil if none).
+func (g LifestyleGroup) Option(id string) *LifestyleOption {
+	for i := range g.Options {
+		if g.Options[i].ID == id {
+			return &g.Options[i]
+		}
+	}
+	return nil
+}
+
+// BusinessRules are the numbers every Business type shares. Multipliers and cuts apply to a type's own
+// closure risk and profit quality; money is in years of the Territory-year's median income.
+type BusinessRules struct {
+	MaxStakes        int      `yaml:"max_stakes"`         // businesses held at once
+	LeadingSize      int      `yaml:"leading_size"`       // the size of a leading firm, which no recession closes
+	FirstYearClosure float64  `yaml:"first_year_closure"` // closure multiplier in the first year
+	RecessionClosure float64  `yaml:"recession_closure"`  // closure multiplier in a recession, but for a leading firm
+	LeadingClosure   float64  `yaml:"leading_closure"`    // closure multiplier of a leading firm
+	RecessionDrop    float64  `yaml:"recession_drop"`     // a fall of GDP per person (share) that counts as a recession
+	ExperienceYears  int      `yaml:"experience_years"`   // years in the trade that give the full benefit
+	ExperienceCut    float64  `yaml:"experience_cut"`     // the most that experience takes off the closure risk
+	SkillCut         float64  `yaml:"skill_cut"`          // the most the commerce Skill takes off
+	EducationCut     float64  `yaml:"education_cut"`      // the most Knowledge takes off (and the least it adds)
+	StaffWage        float64  `yaml:"staff_wage"`         // yearly pay of one worker
+	StaffCapacity    float64  `yaml:"staff_capacity"`     // the capacity one worker adds, 1 being the owner full time
+	StaffPerSize     int      `yaml:"staff_per_size"`     // workers a size can hold
+	PartTime         float64  `yaml:"part_time"`          // the capacity of an owner who also holds a job
+	SellRate         float64  `yaml:"sell_rate"`          // the share of its value a sale brings
+	CloseRecovery    float64  `yaml:"close_recovery"`     // the share of its value a closure gives back
+	BorrowRatio      float64  `yaml:"borrow_ratio"`       // the share of its value that can be borrowed against it
+	RaidHeat         float64  `yaml:"raid_heat"`          // raid risk added by each Heat point of a dark business
+	OfferSize        int      `yaml:"offer_size"`         // how many types the offer card lists
+	DarkOfferHeat    int      `yaml:"dark_offer_heat"`    // Heat or Underworld ties that bring dark types onto the card
+	Stages           []string `yaml:"stages"`             // the name of each size, smallest first
+	GoodYear         []string `yaml:"good_year"`          // yearly lines; {title} is the business
+	HardYear         []string `yaml:"hard_year"`
+	FirstYearFailure []string `yaml:"first_year_failure"`
 }
 
 // Asset prices and annual cash flows are in years of Territory-year median income, except traded goods
@@ -29,6 +128,7 @@ type Asset struct {
 	Upkeep     float64 `yaml:"upkeep"`
 	RealUpkeep float64 `yaml:"real_upkeep"`
 	Transport  string  `yaml:"transport"`
+	Credit     bool    `yaml:"credit"` // also offered on credit (a loan from the lender of the time)
 	Effects    Effects `yaml:"effects"`
 	When       string  `yaml:"when"`
 	when       *vm.Program
@@ -44,18 +144,29 @@ func (a Asset) PriceAt(medianIncome float64) float64 {
 
 func (a Asset) Available(env Env) bool { return matches(a.when, env) }
 
+// Business is a type of Cơ nghiệp. Price is the capital (years of median income). Profit is the yearly profit of one
+// unit of capacity in the worst and in the best year. Closure is the yearly risk of closing before the
+// adjustments of BusinessRules; Raid is the same for a dark business seized by the authorities.
 type Business struct {
-	Scene  []string `yaml:"scene"`
-	ID     string   `yaml:"id"`
-	Title  string   `yaml:"title"`
-	Text   string   `yaml:"text"`
-	Status string   `yaml:"status"`
-	Price  float64  `yaml:"price"`
-	Return float64  `yaml:"return"`
-	Dark   bool     `yaml:"dark"`
-	Risk   string   `yaml:"risk"`
-	When   string   `yaml:"when"`
-	when   *vm.Program
+	Scene   []string  `yaml:"scene"`
+	ID      string    `yaml:"id"`
+	Title   string    `yaml:"title"`
+	Text    string    `yaml:"text"`
+	Status  string    `yaml:"status"`
+	Price   float64   `yaml:"price"`
+	Profit  []float64 `yaml:"profit"`
+	Closure float64   `yaml:"closure"`
+	Raid    float64   `yaml:"raid"`
+	Dark    bool      `yaml:"dark"`
+	Risk    string    `yaml:"risk"`
+	When    string    `yaml:"when"`
+	// Trade lists the Occupations whose years count as experience here; NeedYears of them are required before the
+	// type is offered (0 = open to anyone). Credentials held lower the risk and, with NeedCredential, open the type.
+	Trade          []string `yaml:"trades"`
+	NeedYears      int      `yaml:"need_years"`
+	Credentials    []string `yaml:"credentials"`
+	NeedCredential bool     `yaml:"need_credential"`
+	when           *vm.Program
 }
 
 func (b Business) Available(env Env) bool { return matches(b.when, env) }
@@ -75,7 +186,13 @@ type Spend struct {
 	Hobby      string   `yaml:"hobby"`
 	Habit      string   `yaml:"habit"`
 	MaxPerYear int      `yaml:"max_per_year"`
-	MoveTo     string   `yaml:"move_to"`
+	// Group and Variant fold rows into one row with a pill per variant; Hint is the line under the row's title.
+	Group   string `yaml:"group"`
+	Variant string `yaml:"variant"`
+	Hint    string `yaml:"hint"`
+	// AutoEvery makes the spend one the player can set to repeat every that many years (0 = never).
+	AutoEvery int    `yaml:"auto_every"`
+	MoveTo    string `yaml:"move_to"`
 	// Plan schedules a card for a later year (a row that promises "next year there will be a card").
 	Plan *PlanHook `yaml:"plan"`
 	when *vm.Program
@@ -155,11 +272,29 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 	for i := range b.Investment.Businesses {
 		business := &b.Investment.Businesses[i]
 		checkCard("business", business.ID, business.Title, business.Text, business.Status, business.Scene)
-		if !positiveFinite(business.Price) || !positiveFinite(business.Return) {
-			bad(fmt.Errorf("business %q needs positive capital and return", business.ID))
+		if !positiveFinite(business.Price) {
+			bad(fmt.Errorf("business %q needs positive capital", business.ID))
+		}
+		if len(business.Profit) != 2 || !(business.Profit[0] < business.Profit[1]) || business.Profit[1] <= 0 ||
+			!(0 < business.Closure && business.Closure < 1) || !(0 <= business.Raid && business.Raid < 1) ||
+			business.Raid > 0 && !business.Dark {
+			bad(fmt.Errorf("business %q needs profit [worst, best] with a positive best, a closure risk in (0,1) and a raid risk only if dark", business.ID))
+		}
+		if business.NeedYears < 0 || business.NeedYears > 0 && len(business.Trade) == 0 || business.NeedCredential && len(business.Credentials) == 0 {
+			bad(fmt.Errorf("business %q: need_years needs a trade and need_credential needs credentials", business.ID))
 		}
 		if !investmentRisk(business.Dark, business.Risk) {
 			bad(fmt.Errorf("business %q needs a valid risk", business.ID))
+		}
+		for _, id := range business.Trade {
+			if len(b.occupations) > 0 && b.Occupation(id) == nil {
+				bad(fmt.Errorf("business %q: broken reference trade=%q", business.ID, id))
+			}
+		}
+		for _, id := range business.Credentials {
+			if b.Credential(id) == nil {
+				bad(fmt.Errorf("business %q: broken reference credentials=%q", business.ID, id))
+			}
 		}
 		if business.Dark {
 			darkBusinesses++
@@ -188,6 +323,13 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 	if len(b.Investment.Assets) == 0 || len(b.Investment.Hobbies) == 0 {
 		bad(fmt.Errorf("investment catalogues need Assets and Hobbies"))
 	}
+	for _, group := range b.Investment.SpendGroups {
+		checkID("group", group.ID, group.Title)
+		ids["group:"+group.ID] = true
+		if group.Text == "" {
+			bad(fmt.Errorf("spend group %q needs text", group.ID))
+		}
+	}
 	for i := range b.Investment.Spends {
 		spend := &b.Investment.Spends[i]
 		checkCard("spend", spend.ID, spend.Title, spend.Text, spend.Status, spend.Scene)
@@ -208,7 +350,14 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 			bad(fmt.Errorf("spend %q: unknown destination Territory %q", spend.ID, spend.MoveTo))
 		}
 		spend.when = investmentCondition("spend", spend.ID, spend.When, bad)
+		if (spend.Group == "") != (spend.Variant == "") || spend.Group != "" && !ids["group:"+spend.Group] {
+			bad(fmt.Errorf("spend %q needs a group of spend_groups together with a variant", spend.ID))
+		}
+		if spend.AutoEvery < 0 || spend.AutoEvery > 0 && (spend.Dark || spend.Plan != nil || spend.MoveTo != "" || spend.Habit != "" || spend.Price <= 0) {
+			bad(fmt.Errorf("spend %q: auto_every needs a priced, bright spend that is no plan, move or Habit", spend.ID))
+		}
 	}
+	b.checkLifestyle(bad, checkID, checkEffects)
 	for _, required := range []string{"tobacco", "alcohol", "opium", "gambling"} {
 		if !ids["habit:"+required] {
 			bad(fmt.Errorf("missing Habit %q", required))

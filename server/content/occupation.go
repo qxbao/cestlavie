@@ -13,6 +13,9 @@ import (
 const (
 	JobOfferID   = "job_offer"
 	JobDeclineID = "job_decline"
+	// BusinessOfferID is the card the engine fills with the business types that fit the Life (a `plan` target).
+	BusinessOfferID   = "business_offer"
+	BusinessDeclineID = "business_decline"
 )
 
 type Occupation struct {

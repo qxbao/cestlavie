@@ -1,5 +1,5 @@
 import type { AfterlifeIncome, AfterlifeMoney, InvestmentView, Money, MoneyAmount } from "./gen/cestlavie/v1/life_pb";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { vi } from "./i18n";
 import { ContextHint } from "./ContextHint";
 import { compactMoney, compactNumber, moneyNumber, nominalMoney } from "./money";
@@ -115,28 +115,90 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
   );
 }
 
-export function BusinessPanel({ businesses }: { businesses: InvestmentView["businesses"] }) {
+/** The factor from real to nominal money, read from any amount the Money snapshot carries. */
+export function nominalFactor(money?: Money): number {
+  for (const amount of [money?.netWorth, money?.yearlyIncome, money?.savings]) {
+    if (amount && amount.real > 0) return amount.nominal / amount.real;
+  }
+  return 1;
+}
+
+/** The "Cơ nghiệp" card: each business with its size, staff and last year's profit, and what can be done with it. */
+export function BusinessCard({ businesses, maxStakes, unit, factor, busy, onAction }: {
+  businesses: InvestmentView["businesses"];
+  maxStakes: number;
+  unit: string;
+  factor: number;
+  busy: boolean;
+  onAction: (choiceId: string) => void;
+}) {
   const v = vi.money;
+  // A sale, a closure or a handover cannot be undone: the first press asks, the second does it.
+  const [confirm, setConfirm] = useState("");
+  const risky = (verb: string) => verb === "sell" || verb === "close" || verb.startsWith("heir");
   return (
     <section aria-label={v.business} className="panel p-4 text-sm">
       <h2 className="panel-title mb-3 tone-money">{v.business}</h2>
       {businesses.length ? (
-        <ul className="divide-y divide-line">
-          {businesses.map((business) => (
-            <li key={business.id} className="py-2 first:pt-0 last:pb-0">
-              <h3 className="font-medium">{business.title}</h3>
-              {business.dark && <p className="text-xs tone-money">{v.darkBusiness}</p>}
-              <dl className="mt-1 grid grid-cols-2 gap-x-2 gap-y-1 text-xs">
-                <dt className="text-fg-2">{v.businessSize}</dt>
-                <dd>{moneyNumber(business.size)}</dd>
-                <dt className="text-fg-2">{v.businessValue}</dt>
-                <dd>{v.realDollars(moneyNumber(business.value))}</dd>
-                <dt className="text-fg-2">{v.businessProfit}</dt>
-                <dd>{v.realDollars(moneyNumber(business.lastProfit))}</dd>
-              </dl>
-            </li>
-          ))}
-        </ul>
+        <>
+          <p className="mb-2 text-xs text-fg-2">{v.businessStakes(businesses.length, maxStakes)}</p>
+          <ul className="divide-y divide-line">
+            {businesses.map((business) => (
+              <li key={business.id} className="py-2 first:pt-0 last:pb-0">
+                <h3 className="font-medium">{business.title}</h3>
+                <p className="text-xs text-fg-2">{business.stage}</p>
+                {business.dark && <p className="text-xs tone-money">{v.darkBusiness}</p>}
+                {business.tone && (
+                  <p className={`text-xs ${business.tone === "good" ? "tone-fortune" : "tone-hardship"}`}>
+                    {business.tone === "good" ? v.businessGood : v.businessHard}
+                  </p>
+                )}
+                <dl className="mt-1 grid grid-cols-2 gap-x-2 gap-y-1 text-xs">
+                  <dt className="text-fg-2">{v.businessStaff}</dt>
+                  <dd>{v.businessStaffCount(business.staff)}</dd>
+                  <dt className="text-fg-2">{v.businessYears}</dt>
+                  <dd>{v.businessYearsCount(business.years)}</dd>
+                  <dt className="text-fg-2">{v.businessValue}</dt>
+                  <dd title={nominalMoney(business.value * factor, unit)}>{compactMoney(business.value * factor, unit)}</dd>
+                  <dt className="text-fg-2">{v.businessProfit}</dt>
+                  <dd title={nominalMoney(business.lastProfit * factor, unit)}>{compactMoney(business.lastProfit * factor, unit)}</dd>
+                </dl>
+                {business.pledged > 0 && <p className="mt-1 text-xs text-fg-2">{v.businessPledged}</p>}
+                {(business.actions ?? []).length > 0 && (
+                  <details className="mt-2">
+                    <summary className="cursor-pointer select-none text-xs text-fg-2">{v.businessActions}</summary>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {(business.actions ?? []).map((action) => {
+                        const amount = action.amount?.nominal ? compactMoney(action.amount.nominal, unit) : "";
+                        const asking = confirm === action.choiceId;
+                        return (
+                          <button
+                            key={action.choiceId}
+                            type="button"
+                            disabled={busy || !action.enabled}
+                            className="spend-pill"
+                            title={asking ? v.businessConfirm : undefined}
+                            onClick={() => {
+                              if (risky(action.verb) && !asking) {
+                                setConfirm(action.choiceId);
+                                return;
+                              }
+                              setConfirm("");
+                              onAction(action.choiceId);
+                            }}
+                          >
+                            {asking ? v.businessConfirm : action.title}
+                            {!asking && amount && <> <b className="font-mono tabular-nums">{action.gain ? "+" : "−"}{amount}</b></>}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </details>
+                )}
+              </li>
+            ))}
+          </ul>
+        </>
       ) : <p className="text-fg-2">{v.noBusiness}</p>}
     </section>
   );
