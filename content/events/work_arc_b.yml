@@ -10,73 +10,73 @@
 - id: work_via_friend
   status: draft
   title: "Bạn thân giới thiệu việc"
-  text: "Một người bạn thân của bạn đang làm ở nơi đang cần người. Họ nói đã gạch tên bạn vào danh sách, chỉ cần bạn gật đầu."
+  text: "Người bạn thân đang làm ở chỗ thiếu người, bảo đã ghi sẵn tên bạn vào danh sách, chỉ chờ bạn gật đầu."
   when: 'age >= 20 && age <= 60 && !retired && kin.close.friend > 0 && !facts.job_search_rest'
   scene: [day, desk]
   weight: 3
   small: true
   choices:
     - id: accept_referral
-      label: "Nhờ bạn dẫn đến gặp người phụ trách"
+      label: "Nhờ bạn dẫn gặp người phụ trách"
       outcomes:
         - weight: 3
-          text: "Nhờ lời tiến cử của bạn thân, mấy nơi đồng ý xem hồ sơ của bạn. Bạn sẽ có vài lời mời để chọn vào năm sau."
+          text: "Nhờ bạn thân đứng ra tiến cử, mấy chỗ chịu mở hồ sơ xem qua. Sang năm bạn sẽ có vài lời mời để lựa."
           effects: { relations: 2, happiness: 1 }
           kin: [{ role: friend, bond: 3 }]
           employment: search
           facts: { set: [job_search_rest] }
           plan: { event: job_search_rest_end, in_years: 2 }
         - weight: 1
-          text: "Người phụ trách nghe bạn nói xong, rồi bảo chỗ đã có người khác. Người bạn thân xin lỗi bạn mấy lần liền, và bạn thấy áy náy hơn là buồn."
+          text: "Người phụ trách nghe xong rồi lắc đầu bảo chỗ đó vừa có người nhận. Bạn thân rối rít xin lỗi, khiến bạn chỉ thấy ngại ngùng hơn là buồn."
           effects: { happiness: -1 }
     - id: decline_referral
-      label: "Cảm ơn, nhưng để bạn giữ tiếng với chỗ làm của mình"
+      label: "Cảm ơn, ngại làm khó bạn mình"
       outcomes:
         - weight: 1
-          text: "Bạn nói thẳng vì không muốn làm khó bạn mình. Người bạn gật đầu, và mối thân tình giữa hai người vẫn nguyên."
+          text: "Bạn từ chối khéo vì không muốn bạn mình khó xử. Người kia gật đầu hiểu ý, tình bạn vẫn vẹn nguyên."
           effects: { relations: 1 }
 
 - id: work_via_colleague
   status: draft
-  title: "Đồng nghiệp cũ nhắn tin"
-  text: "Một người từng làm cùng bạn nhắn rằng chỗ họ mới chuyển đến đang tìm người có kinh nghiệm như bạn. Họ nói đã nhắc đến tên bạn với trưởng bộ phận."
+  title: "Lời nhắn từ đồng nghiệp cũ"
+  text: "Một người từng làm chung nhắn bảo chỗ mới của họ đang cần người thạo việc như bạn, và họ đã tiến cử tên bạn với cấp trên."
   when: 'age >= 22 && age <= 58 && !retired && occupation != "" && occupation_years >= 3 && !facts.job_search_rest'
   scene: [day, desk]
   weight: 3
   small: true
   choices:
     - id: send_cv
-      label: "Gửi hồ sơ, xin gặp người đã nhắc tên bạn"
+      label: "Nộp hồ sơ, xin gặp người phụ trách"
       outcomes:
         - weight: 3
-          text: "Đồng nghiệp cũ dẫn bạn đến gặp trưởng bộ phận. Nhờ lời nói đỡ của người ấy, hồ sơ của bạn được xem ngay. Bạn sẽ có vài lời mời để cân nhắc vào năm sau."
+          text: "Đồng nghiệp cũ dắt bạn vào gặp thẳng người phụ trách. Nhờ có lời nói đỡ, hồ sơ của bạn được duyệt ngay, sang năm sẽ có vài chỗ để chọn."
           effects: { relations: 1, happiness: 1 }
           employment: search
           facts: { set: [job_search_rest] }
           plan: { event: job_search_rest_end, in_years: 2 }
         - weight: 1
-          text: "Chỗ đó vừa có người khác trúng tuyển. Đồng nghiệp cũ hứa sẽ báo bạn khi có vị trí mới."
+          text: "Vị trí ấy vừa có người khác nhận mất. Đồng nghiệp cũ dặn có suất mới sẽ báo bạn ngay."
     - id: stay_put
-      label: "Cảm ơn, nhưng bạn muốn ở lại chỗ làm hiện tại"
+      label: "Cảm ơn, muốn giữ chỗ làm hiện tại"
       outcomes:
         - weight: 1
-          text: "Bạn trả lời ngắn gọn và lịch sự. Người kia nói chúc bạn mọi điều tốt đẹp, và hai người vẫn giữ liên lạc."
+          text: "Bạn hồi âm gọn ghẽ, giữ trọn lễ nghĩa. Người kia chúc bạn thuận buồm xuôi gió, hai bên vẫn giữ liên hệ."
           effects: { relations: 1 }
 
 - id: work_via_relative
   status: draft
-  title: "Người nhà tiến cử bạn"
-  text: "Anh chị em của bạn kể rằng nơi họ quen đang cần người, và đã nói với người phụ trách rằng có người trong nhà làm được việc này."
+  title: "Người nhà tiến cử"
+  text: "Anh chị em trong nhà báo chỗ quen đang thiếu người, đã mở lời giới thiệu bạn với người phụ trách."
   when: 'age >= 18 && age <= 55 && !retired && alive.sibling > 0 && !facts.job_search_rest'
   scene: [day, hearth]
   weight: 3
   small: true
   choices:
     - id: take_referral
-      label: "Nhờ anh chị em dẫn đến gặp người phụ trách"
+      label: "Nhờ người nhà dẫn đến gặp mặt"
       outcomes:
         - weight: 3
-          text: "Anh chị em của bạn đưa bạn đến gặp người phụ trách, nhắc lại những việc bạn từng làm được. Bạn sẽ có vài lời mời để chọn vào năm sau."
+          text: "Người nhà dẫn bạn tới gặp phụ trách, kể rành rọt những việc bạn từng gánh vác. Sang năm bạn sẽ có vài lời mời để chọn."
           effects: { relations: 2 }
           kin: [{ role: sibling, bond: 3 }]
           employment: search
@@ -84,30 +84,30 @@
           plan: { event: job_search_rest_end, in_years: 2 }
         - weight: 1
           bad: true
-          text: "Chỗ ấy nhận bạn, nhưng nhiều người trong đó biết bạn được tiến cử nên ít ai chịu nói chuyện thẳng với bạn."
+          text: "Chỗ ấy gật đầu nhận, nhưng biết bạn đi cửa người nhà nên đồng nghiệp xung quanh giữ kẽ, chẳng ai chịu mở lòng."
           effects: { relations: -2, happiness: -1 }
           employment: search
           facts: { set: [job_search_rest] }
           plan: { event: job_search_rest_end, in_years: 2 }
     - id: find_own
-      label: "Tự tìm lấy, không nhờ người nhà"
+      label: "Tự đi xin, không nhờ người nhà"
       outcomes:
         - weight: 1
-          text: "Bạn nói muốn tự đi xin việc. Anh chị em của bạn hơi tiếc, nhưng hiểu và không nhắc lại chuyện đó nữa."
+          text: "Bạn bảo muốn tự lực cánh sinh. Anh chị em nghe vậy hơi hụt hẫng nhưng cũng tôn trọng, không nhắc lại nữa."
           effects: { happiness: 1 }
 
 # --- The free search rows ---------------------------------------------------------------------------------------------
 - id: job_search_result
   status: draft
-  title: "Tin về việc làm khác"
-  text: "Mấy tuần bạn nhắn tin, hỏi han và gửi hồ sơ đã có hồi âm."
+  title: "Hồi âm tìm việc"
+  text: "Sau mấy tuần chạy đôn chạy đáo hỏi han và gửi hồ sơ, cuối cùng cũng có tin về."
   when: "false"
   still: 'age >= 18 && !retired'
   scene: [desk, day]
   weight: 1
   outcomes:
     - weight: 3
-      text: "Có vài nơi hẹn gặp bạn. Bạn sẽ có vài lời mời để chọn vào năm sau."
+      text: "Vài nơi hẹn ngày gặp mặt. Sang năm bạn sẽ có ít nhiều lời mời để cân nhắc."
       effects: { happiness: 1 }
       employment: search
       facts: { set: [job_search_rest] }
@@ -117,22 +117,22 @@
         - { when: 'skills.persuasion >= 25', mult: 1.3, why: "bạn biết cách trình bày mình với người tuyển" }
     - weight: 2
       bad: true
-      text: "Phần lớn nơi bạn gửi hồ sơ không trả lời, vài nơi từ chối thẳng. Bạn đóng máy lại, nghĩ phải đợi dịp khác."
+      text: "Phần lớn nơi gửi đơn bặt vô âm tín, vài chỗ từ chối thẳng thừng. Bạn xếp chồng giấy tờ lại, đành chờ dịp khác."
       effects: { happiness: -2 }
       facts: { set: [job_search_rest] }
       plan: { event: job_search_rest_end, in_years: 2 }
 
 - id: dream_job_try
   status: draft
-  title: "Hồi âm từ nơi bạn mơ ước"
-  text: "Nơi bạn gửi hồ sơ, chỗ làm mà bạn vẫn nghĩ đến từ lâu, đã trả lời."
+  title: "Tin từ chỗ hằng mong"
+  text: "Chỗ làm bạn vẫn mơ ước bấy lâu nay vừa có hồi âm."
   when: "false"
   still: 'age >= 18 && !retired'
   scene: [desk, day]
   weight: 1
   outcomes:
     - weight: 2
-      text: "Họ mời bạn vào phỏng vấn, rồi hẹn sẽ báo kết quả. Bạn sẽ có vài lời mời để chọn vào năm sau, trong đó có cả chỗ bạn vẫn mơ ước."
+      text: "Họ gọi bạn vào hỏi chuyện, rồi hẹn ngày báo tin. Sang năm bạn sẽ có vài nơi để chọn, trong đó có cả chỗ mình hằng ao ước."
       effects: { happiness: 3, knowledge: 1 }
       employment: search
       facts: { set: [job_search_rest] }
@@ -143,51 +143,51 @@
         - { when: 'renown >= 20', mult: 1.3, why: "tên tuổi của bạn đã đến tai người tuyển" }
     - weight: 3
       bad: true
-      text: "Họ nhận được hàng trăm hồ sơ, và hồ sơ của bạn nằm cuối chồng. Bạn nhận một lá thư cảm ơn lịch sự và không nhiều hơn thế."
+      text: "Đơn từ đổ về hàng trăm bản, hồ sơ của bạn lọt thỏm cuối chồng. Bạn nhận lại một tờ thư cảm ơn lịch sự, chấm hết."
       effects: { happiness: -3 }
       facts: { set: [job_search_rest] }
       plan: { event: job_search_rest_end, in_years: 3 }
 
 - id: job_search_rest_end
   status: draft
-  title: "Có thể tìm việc lại"
-  text: "Vài năm đã trôi qua kể từ lần bạn đi tìm việc trước."
+  title: "Tới lúc tìm việc lại"
+  text: "Đã qua vài năm kể từ đợt bạn đi xin việc lần trước."
   when: "false"
   still: 'facts.job_search_rest'
   scene: [desk]
   weight: 1
   outcomes:
     - weight: 1
-      text: "Bạn thấy đã đủ thời gian để thử lại nếu muốn."
+      text: "Bạn thấy đã đến lúc có thể thử sức tìm chỗ mới."
       facts: { clear: [job_search_rest] }
 
 - id: work_cutback_after_promotion
   status: draft
-  title: "Cắt giảm sau khi bạn nhận thêm việc"
-  text: "Bạn vừa được giao thêm việc và trách nhiệm chưa lâu thì chỗ làm báo đang gặp khó khăn. Người ta thông báo sẽ cắt giảm một số vị trí, trong đó có vị trí của bạn."
+  title: "Cắt giảm sau khi lên việc"
+  text: "Bạn vừa nhận thêm trọng trách chưa được bao lâu thì chỗ làm báo túng thiếu. Danh sách cắt giảm nhân sự vừa dán ra, có tên bạn trong đó."
   when: 'occupation != "" && occupation_years >= 3 && occupation_years <= 14 && age <= 58'
   scene: [desk, day]
   weight: 2
   once: true
   choices:
     - id: accept_cut
-      label: "Nhận khoản trợ cấp rồi thôi việc"
+      label: "Nhận trợ cấp rồi nghỉ việc"
       outcomes:
         - weight: 1
-          text: "Bạn ký giấy thôi việc, trả lại thẻ ra vào. Lần sau xin việc cùng nghề, bạn biết sẽ phải bắt đầu thấp hơn một bậc so với chỗ bạn vừa rời đi."
+          text: "Bạn ký giấy thôi việc, bàn giao lại đồ đạc. Lần sau xin lại đúng nghề cũ, bạn biết mình phải bắt đầu thấp hơn một bậc."
           effects: { money: 0.03, happiness: -4 }
           employment: dismiss
     - id: argue_case
-      label: "Trình bày lý do xin giữ lại"
+      label: "Nói rõ lý do, xin giữ chỗ"
       outcomes:
         - weight: 1
-          text: "Người phụ trách nghe bạn trình bày, rồi đồng ý để bạn ở lại thêm một thời gian. Nhưng bạn biết chỗ làm của mình giờ không còn chắc nữa."
+          text: "Người phụ trách nghe xong, gật đầu giữ bạn ở lại thêm một dạo. Nhưng bạn thừa hiểu ghế mình ngồi chẳng còn vững."
           effects: { happiness: -1, relations: 1 }
           odds:
             - { when: 'skills.persuasion >= 30', mult: 1.5, why: "bạn thuyết phục được người phụ trách" }
         - weight: 1
           bad: true
-          text: "Lý lẽ của bạn không đổi được quyết định. Bạn thôi việc với một khoản trợ cấp nhỏ hơn so với khi tự nguyện rời đi."
+          text: "Lời trình bày không xoay chuyển được quyết định. Bạn rời đi với khoản trợ cấp ít ỏi hơn hẳn lúc tự nguyện xin nghỉ."
           effects: { money: 0.01, happiness: -5 }
           employment: dismiss
 
@@ -195,14 +195,14 @@
 - id: civil_exam
   status: draft
   title: "Kỳ thi công chức"
-  text: "Sau một năm ôn đề, bạn vào phòng thi cùng hàng trăm người. Cả phòng cùng nghe số chỉ tiêu được đọc ra, chỉ bằng một phần rất nhỏ số người dự thi."
+  text: "Sau tròn một năm dùi mài ôn đề, bạn bước vào phòng thi giữa hàng trăm thí sinh. Cả phòng lặng đi khi nghe đọc chỉ tiêu lấy người: ít ỏi đến ngợp."
   when: "false"
   still: 'age <= 35 && !facts.civil_pass'
   scene: [desk, day]
   weight: 1
   outcomes:
     - weight: 2
-      text: "Điểm của bạn đủ để lọt vào danh sách trúng tuyển. Bạn nhận giấy báo, và có quyền chọn trong những vị trí còn thiếu người vào năm sau."
+      text: "Điểm số vừa đủ đưa bạn vào danh sách trúng tuyển. Cầm giấy báo trên tay, sang năm bạn được quyền chọn một trong các vị trí đang khuyết."
       effects: { happiness: 6, knowledge: 2, relations: 1 }
       skills: { scholarship: 1 }
       facts: { set: [civil_pass] }
@@ -214,56 +214,56 @@
         - { when: 'age >= 30', mult: 0.7, why: "những người thi sau tuổi ba mươi thường ít cơ hội hơn khi cạnh tranh" }
     - weight: 4
       bad: true
-      text: "Bạn thiếu vài điểm so với điểm chuẩn. Tờ danh sách dán ở cổng không có tên bạn. Năm sau còn thi được, nếu bạn chưa quá giới hạn tuổi."
+      text: "Bạn thiếu đúng vài điểm nữa mới chạm ngưỡng chuẩn. Bảng danh sách dán ngoài cổng vắng tên bạn; may ra sang năm còn kịp thi lại nếu chưa quá tuổi."
       effects: { happiness: -4, knowledge: 1 }
       skills: { scholarship: 1 }
 
 - id: civil_exam_last_chance
   status: draft
-  title: "Cơ hội cuối của tuổi thi"
-  text: "Sang năm bạn quá tuổi dự thi công chức. Nhìn mấy tờ thông báo dán ở cổng cơ quan, bạn biết đây có thể là lần thi cuối cùng của mình."
+  title: "Lần thi cuối trước ngưỡng tuổi"
+  text: "Sang năm là bạn quá tuổi dự thi công chức. Đứng nhìn tờ thông báo dán ngoài cổng cơ quan, bạn biết đây là cơ hội chót."
   when: 'age >= 32 && age <= 34 && !facts.civil_pass && !retired && ((territory startsWith "vietnam" && year >= 1946) || (territory == "china" && year >= 1994) || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992))'
   scene: [desk]
   weight: 3
   once: true
   choices:
     - id: one_more_year
-      label: "Dành thêm một năm ôn thi lần cuối"
+      label: "Dành một năm ôn thi lần chót"
       outcomes:
         - weight: 1
-          text: "Bạn xin nghỉ bớt giờ làm, cầm lại cuốn đề cũ đã ố vàng. Bạn tự nhủ lần này sẽ là lần cuối."
+          text: "Bạn xin giảm bớt giờ làm, lôi cuốn tài liệu cũ đã sờn gáy ra ôn lại. Bạn tự nhủ được thua cũng chỉ lần này thôi."
           effects: { knowledge: 2, money: -0.02, happiness: -1 }
           plan: { event: civil_exam, in_years: 1 }
     - id: let_go
-      label: "Thôi, chấp nhận không thi nữa"
+      label: "Thôi, buông bút không thi nữa"
       outcomes:
         - weight: 1
-          text: "Bạn gấp cuốn sách đề lại và cất lên giá. Có những cánh cửa mình biết sẽ không đi qua, và bạn học cách bước tiếp."
+          text: "Bạn gấp tập đề lại, xếp gọn lên giá. Có những cánh cửa đành để khép, bạn tự nhủ phải bước tiếp đường khác."
           effects: { happiness: -1 }
 
 # --- State job assignment ---------------------------------------------------------------------------------------------
 - id: state_assignment_vietnam
   status: draft
   title: "Quyết định phân công công tác"
-  text: "Bạn nhận giấy phân công sau khi ra trường: nhà nước chỉ định bạn về một cơ quan, một xí nghiệp ở nơi xa quê. Không có chỗ cho ai tự chọn."
+  text: "Ra trường, bạn cầm tờ giấy phân công trên tay: nhà nước điều về một cơ quan tận miền xa. Thời buổi này, chẳng có chỗ cho ai tự ý chọn lựa."
   when: 'occupation == "" && age >= 20 && age <= 27 && !facts.assigned && facts.edu in ["vocational", "bachelor", "master"] && ((territory in ["vietnam_north", "vietnam_north_central"] && year >= 1955 && year <= 1990) || (territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year <= 1990))'
   scene: [desk, day]
   weight: 8
   once: true
   choices:
     - id: take_post
-      label: "Nhận phân công, lên đường nhận việc"
+      label: "Nhận lệnh, lên đường nhận việc"
       outcomes:
         - weight: 1
-          text: "Bạn mang giấy giới thiệu đến cơ quan mới, nhận chỗ ở trong khu tập thể. Việc tuy xa nhà nhưng ổn định, và bạn sẽ có vài vị trí để chọn vào năm sau."
+          text: "Bạn cầm giấy giới thiệu tới cơ quan mới, nhận một suất ở khu tập thể. Tuy xa quê nhưng công việc ổn định, sang năm còn có mấy vị trí để lựa."
           effects: { happiness: 1, relations: 1 }
           facts: { set: [assigned] }
           employment: search
     - id: ask_nearer
-      label: "Làm đơn xin được về gần quê"
+      label: "Làm đơn xin chuyển về gần quê"
       outcomes:
         - weight: 2
-          text: "Đơn của bạn được xét vì nhà có người già cần chăm. Bạn được chuyển về một cơ quan gần nhà hơn, dù là chỗ ít người muốn đến."
+          text: "Đơn được duyệt nhờ cảnh nhà có người già cần chăm sóc. Bạn được điều về một đơn vị gần quê hơn, dẫu là chỗ ít ai mặn mà."
           effects: { happiness: 2, relations: 2 }
           facts: { set: [assigned] }
           employment: search
@@ -271,15 +271,15 @@
             - { when: 'alive.mother + alive.father > 0', mult: 1.5, why: "nhà bạn còn người già cần có người ở gần" }
         - weight: 1
           bad: true
-          text: "Đơn bị trả lại vì đã hết chỉ tiêu cho nơi bạn muốn. Bạn đành nhận chỗ ban đầu."
+          text: "Đơn bị trả về vì nơi bạn xin đã kín chỉ tiêu. Bạn đành khăn gói tới chỗ ban đầu."
           effects: { happiness: -2 }
           facts: { set: [assigned] }
           employment: search
     - id: pull_strings
-      label: "Nhờ người quen chạy cho một chỗ tốt hơn"
+      label: "Nhờ người quen chạy chỗ tốt hơn"
       outcomes:
         - weight: 2
-          text: "Một người quen trong cơ quan viết cho bạn một giấy giới thiệu. Bạn được nhận vào chỗ mà nhiều bạn cùng khóa mong, nhưng bạn nợ người ấy một món ân tình."
+          text: "Người quen trong ngành viết cho tờ giấy giới thiệu. Bạn vào được chỗ bao bạn cùng khóa mơ ước, đổi lại mang một món nợ ân tình."
           effects: { relations: 1, happiness: 2, heat: 2 }
           deeds: [bribery]
           facts: { set: [assigned] }
@@ -288,24 +288,24 @@
             - { when: 'relations >= 45', mult: 1.5, why: "bạn quen nhiều người có thể nói giúp" }
         - weight: 1
           bad: true
-          text: "Người quen hứa giúp rồi không giúp được. Bạn lỡ cả hạn nhận phân công, và phải chờ đợt sau."
+          text: "Người quen hứa chắc rồi lại buông tay. Bạn trễ mất hạn nhận việc, đành ngồi đợi đợt sau."
           effects: { happiness: -3, heat: 3 }
           deeds: [bribery]
 
 - id: state_assignment_china
   status: draft
-  title: "Đơn vị công tác do nhà nước giao"
-  text: "Sau khi tốt nghiệp, bạn được báo đơn vị công tác. Người ta nói đây là sự sắp xếp của tổ chức, và hiếm khi ai được đổi."
+  title: "Đơn vị công tác được phân"
+  text: "Vừa tốt nghiệp, bạn đã nhận giấy báo đơn vị công tác. Cán bộ bảo đây là phân công của tổ chức, hiếm khi có chuyện xin đổi."
   when: 'occupation == "" && age >= 20 && age <= 27 && !facts.assigned && facts.edu in ["vocational", "bachelor", "master"] && territory == "china" && year >= 1949 && year <= 1995'
   scene: [desk, city]
   weight: 8
   once: true
   choices:
     - id: report_in
-      label: "Đến đơn vị mới theo giấy báo"
+      label: "Tới đơn vị mới trình diện"
       outcomes:
         - weight: 1
-          text: "Bạn đến báo danh, được xếp chỗ ở trong khu tập thể của đơn vị. Việc làm và nơi ở đều đã có, nhưng cuộc sống từ nay gắn chặt với nơi ấy. Bạn sẽ có vài vị trí để chọn vào năm sau."
+          text: "Bạn tới trình diện, được chia chỗ trong khu tập thể đơn vị. Cơm áo lẫn chỗ ở đều đã yên, chỉ là đời bạn từ nay cột chặt vào nơi ấy; sang năm sẽ có vài vị trí để lựa."
           effects: { happiness: 1, relations: 1 }
           facts: { set: [assigned] }
           employment: search
@@ -313,13 +313,13 @@
       label: "Làm đơn xin đổi nơi công tác"
       outcomes:
         - weight: 2
-          text: "Đơn của bạn được nhận vì có lý do chính đáng, và bạn được đổi sang một đơn vị gần quê hơn. Hồ sơ của bạn ghi thêm một dòng về chuyện này."
+          text: "Đơn được chấp thuận nhờ lý do chính đáng, bạn được điều sang đơn vị gần quê hơn. Tuy nhiên, trong hồ sơ cá nhân cũng thêm một dòng ghi chú về chuyện này."
           effects: { happiness: 1, relations: 1 }
           facts: { set: [assigned] }
           employment: search
         - weight: 1
           bad: true
-          text: "Đơn xin đổi chỗ bị phê là chưa chấp hành sự sắp xếp của tổ chức. Bạn đành nhận chỗ cũ và ít ai còn muốn giúp bạn."
+          text: "Đơn bị phê là thiếu ý thức chấp hành phân công của tổ chức. Bạn đành về lại chỗ cũ, từ đó ít ai muốn đứng ra giúp."
           effects: { happiness: -3, relations: -1 }
           facts: { set: [assigned] }
           employment: search
@@ -327,7 +327,7 @@
 - id: state_assignment_ussr
   status: draft
   title: "Phân công sau khi tốt nghiệp"
-  text: "Trường thông báo danh sách những người được phân công sau khi tốt nghiệp, mỗi người một nơi. Bạn phải làm đủ một số năm tại đó rồi mới được xin đi chỗ khác."
+  text: "Nhà trường niêm yết danh sách phân công sau tốt nghiệp, mỗi người một ngả. Bạn buộc phải làm đủ số năm quy định tại nơi nhận mới được phép xin chuyển."
   when: 'occupation == "" && age >= 20 && age <= 27 && !facts.assigned && facts.edu in ["vocational", "bachelor", "master"] && territory == "russia" && year >= 1930 && year <= 1991'
   scene: [desk, city]
   weight: 8
@@ -337,7 +337,7 @@
       label: "Nhận chỗ được phân công"
       outcomes:
         - weight: 1
-          text: "Bạn nhận giấy phân công và lên tàu đến nơi mới, cách nhà nhiều chặng đường. Cơ quan nhận bạn bố trí chỗ ở, và bạn sẽ có vài vị trí để chọn vào năm sau."
+          text: "Bạn cầm lệnh điều động lên tàu đi tới nơi mới, cách quê hương mấy chặng đường dài. Cơ quan sở tại lo sẵn chỗ ở, sang năm bạn sẽ có vài vị trí để chọn."
           effects: { happiness: 1, relations: 1 }
           facts: { set: [assigned] }
           employment: search
@@ -345,7 +345,7 @@
       label: "Xin miễn phân công vì lý do gia đình"
       outcomes:
         - weight: 1
-          text: "Hội đồng xét đơn của bạn rồi cho phép bạn tự tìm việc ở nơi gần nhà, với điều kiện phải có giấy xác nhận từ cơ quan nhận bạn."
+          text: "Hội đồng xét duyệt rồi cho phép bạn tự xoay xở việc làm gần nhà, miễn sao nộp đủ giấy xác nhận của cơ quan tiếp nhận."
           effects: { happiness: 2 }
           facts: { set: [assigned] }
           employment: search
@@ -353,7 +353,7 @@
             - { when: 'alive.mother + alive.father > 0', mult: 1.5, why: "nhà bạn còn người già cần có người ở gần" }
         - weight: 1
           bad: true
-          text: "Hội đồng từ chối miễn phân công. Bạn đi theo danh sách như mọi người, trong lòng không mấy vui."
+          text: "Hội đồng bác đơn xin miễn. Bạn đành khăn gói lên đường theo danh sách như bao người khác, lòng nặng trĩu."
           effects: { happiness: -3 }
           facts: { set: [assigned] }
           employment: search

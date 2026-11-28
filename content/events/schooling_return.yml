@@ -7,7 +7,7 @@
 - id: school_exam_giveup
   status: draft
   title: "Mấy mùa thi đã qua"
-  text: "Mấy mùa thi đã trôi qua mà cánh cửa đại học vẫn chưa mở. Ở tuổi này, cả nhà phải tính đến chuyện khác, vì năm nào không có thu nhập cũng là một năm khó cho gia đình."
+  text: "Mấy mùa thi đi qua mà cánh cửa đại học vẫn khép. Tới tuổi này, cả nhà phải tính đường khác, chứ thêm một năm trắng tay nữa thì gánh nặng đè lên vai mọi người."
   when: "age >= 19 && age <= 26 && facts.edu == \"upper\" && !facts.dropped_out && facts.field == \"\" && !in_school"
   scene: [desk]
   weight: 150
@@ -17,25 +17,25 @@
       label: "Đi làm, tính chuyện học sau"
       outcomes:
         - weight: 1
-          text: "Bạn gấp sách lại và đi xin việc. Có chút tiếc, nhưng đồng lương đầu tiên khiến bạn thấy mình đứng được trên chân mình."
+          text: "Bạn gấp sách lại đi xin việc. Lòng còn chút nuối tiếc, nhưng cầm đồng lương đầu tiên trên tay, bạn thấy mình đã tự đứng vững."
           effects: { happiness: -1, money: 0.04 }
           skills: { craft: 1 }
           facts: { set: [dropped_out] }
     - id: vocational
-      label: "Học một nghề"
+      label: "Đi học nghề"
       outcomes:
         - weight: 1
-          text: "Bạn xin vào học nghề. Bàn tay chai dần, nhưng cuối khóa bạn có trong tay một thứ không ai lấy đi được."
+          text: "Bạn xin vào trường nghề. Đôi tay dần chai sần, nhưng cuối khóa bạn có được cái nghề vững chắc trong tay."
           effects: { money: -0.05, happiness: 0 }
           skills: { craft: 2 }
           facts: { set_values: { edu: vocational } }
           credential: trade_certificate
     - id: relatives
-      label: "Nhờ họ hàng tìm giúp một chỗ làm"
+      label: "Nhờ họ hàng xin giúp chỗ làm"
       when: "relations >= 35"
       outcomes:
         - weight: 1
-          text: "Một người họ hàng giới thiệu bạn vào làm ở chỗ quen. Lương thấp và việc không như mong muốn, nhưng bạn có việc làm."
+          text: "Người họ hàng dắt mối cho bạn vào làm ở chỗ quen. Lương bèo bọt, việc chẳng vừa ý, nhưng ít ra cũng có đồng ra đồng vào."
           effects: { relations: -1, money: 0.03 }
           facts: { set: [dropped_out] }
 
@@ -44,7 +44,7 @@
 - id: school_back_vn_evening
   status: draft
   title: "Học bổ túc văn hóa"
-  text: "Nhiều năm đã qua kể từ lúc bạn bỏ dở việc học. Nơi bạn ở có lớp bổ túc văn hóa vào buổi tối cho người đi làm, và bạn nghĩ mãi về chuyện ghi tên."
+  text: "Bao năm trôi qua từ ngày bạn bỏ dở chuyện học. Gần chỗ ở có mở lớp bổ túc văn hóa buổi tối cho người đi làm, khiến bạn cứ đắn đo mãi chuyện ghi tên."
   when: "facts.dropped_out && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 50 && !in_school && territory startsWith \"vietnam\" && year >= 1950 && year < 2005"
   scene: [desk]
   weight: 4
@@ -54,7 +54,7 @@
       label: "Ghi tên học bổ túc buổi tối"
       outcomes:
         - weight: 3
-          text: "Sau ca làm, bạn đạp xe đến lớp, ngồi cùng những người lớn tuổi như mình dưới ngọn đèn vàng. Hai năm sau bạn cầm tấm bằng trong tay, và thấy mình đã khác."
+          text: "Tan ca, bạn lọc cọc đạp xe tới lớp, ngồi chung với những người trạc tuổi dưới ánh đèn vàng vọt. Hai năm sau, cầm tấm bằng trên tay, bạn thấy mình đã bước sang một trang khác."
           effects: { knowledge: 3, happiness: 2, money: -0.02 }
           skills: { scholarship: 2 }
           facts: { set_values: { edu: upper }, clear: [dropped_out] }
@@ -64,19 +64,19 @@
             - { when: "occupation != \"\"", mult: 1.2, why: "bạn có việc làm ổn định để theo học" }
         - weight: 2
           bad: true
-          text: "Ca làm kéo dài khiến bạn nhiều buổi vắng mặt, rồi bỏ lớp giữa chừng. Bạn tự nhủ sẽ có dịp khác."
+          text: "Hết tăng ca lại kẹt việc, bạn nghỉ hết buổi này đến buổi khác rồi bỏ dở giữa chừng, tự nhủ đành đợi dịp khác."
           effects: { happiness: -1, knowledge: 1 }
     - id: later
       label: "Để dịp khác"
       outcomes:
         - weight: 1
-          text: "Bạn gác lại. Gia đình và công việc còn nhiều thứ cần lo hơn tấm bằng ấy."
+          text: "Bạn đành gác lại. Cơm áo gia đình còn bộn bề hơn tấm bằng ấy nhiều."
           effects: { happiness: -1 }
 
 - id: school_back_night
   status: draft
   title: "Trường học buổi tối"
-  text: "Bạn vẫn mang nỗi tiếc vì bỏ dở việc học. Gần chỗ bạn ở có lớp buổi tối dành cho người đã đi làm, và học phí không đến nỗi quá cao."
+  text: "Nỗi tiếc chuyện học dang dở vẫn đeo bám bạn. Gần nhà có lớp học đêm dành cho người đi làm, học phí cũng vừa túi tiền."
   when: "facts.dropped_out && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 55 && !in_school && ((territory == \"china\" && year >= 1950) || (territory == \"india\" && year >= 1947) || (territory == \"russia\" && year >= 1925))"
   scene: [desk]
   weight: 4
@@ -86,7 +86,7 @@
       label: "Đăng ký học buổi tối"
       outcomes:
         - weight: 3
-          text: "Tối nào bạn cũng ngồi đến muộn trong lớp học đèn tù mù, cạnh những người lớn tuổi hơn. Cuối năm, bạn nhận được chứng nhận hoàn thành chương trình."
+          text: "Tối nào bạn cũng cặm cụi đến khuya trong phòng học đèn vàng tù mù, bên cạnh những người tóc đã hoa râm. Cuối năm, bạn cầm trên tay tờ chứng nhận hoàn thành khóa học."
           effects: { knowledge: 3, happiness: 2, money: -0.02 }
           skills: { scholarship: 2 }
           facts: { set_values: { edu: upper }, clear: [dropped_out] }
@@ -95,29 +95,29 @@
             - { when: "knowledge >= 40", mult: 1.4, why: "bạn có nền kiến thức vững" }
         - weight: 2
           bad: true
-          text: "Ngày làm dài, tối về chỉ muốn nằm. Bạn bỏ dần các buổi học rồi thôi hẳn."
+          text: "Ngày làm việc rã rời, tối về chỉ muốn ngả lưng. Bạn nghỉ thưa dần rồi thôi hẳn."
           effects: { happiness: -1, knowledge: 1 }
     - id: later
       label: "Để dịp khác"
       outcomes:
         - weight: 1
-          text: "Bạn gác lại. Bạn nghĩ nếu phải chọn thì nuôi cả nhà vẫn đáng giá hơn một tấm bằng."
+          text: "Bạn đành gác lại. Nếu phải đặt lên bàn cân, miếng cơm của cả nhà vẫn nặng hơn một tấm bằng."
           effects: { happiness: -1 }
 
 - id: school_back_equivalency
   status: draft
   title: "Chứng chỉ tương đương"
-  text: "Bạn chưa bao giờ nhận được tấm bằng trung học, và mỗi lần điền đơn xin việc, ô ấy lại nhắc bạn. Gần nhà có lớp buổi tối dẫn đến chứng chỉ tương đương."
+  text: "Bạn chưa có tấm bằng trung học, cứ mỗi lần điền đơn xin việc lại ngắc ngứ ở ô học vấn. Gần nhà có mở lớp tối ôn thi lấy chứng chỉ tương đương."
   when: "facts.dropped_out && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 60 && !in_school && ((territory == \"uk\" && year >= 1950) || (territory == \"usa\" && year >= 1942))"
   scene: [desk]
   weight: 4
   once: true
   choices:
     - id: enrol
-      label: "Học lớp buổi tối lấy chứng chỉ"
+      label: "Theo lớp tối ôn lấy chứng chỉ"
       outcomes:
         - weight: 3
-          text: "Bạn học sau giờ làm, ngồi trong phòng học mượn của một trường, và thi qua từng môn một. Ngày nhận chứng chỉ, bạn mỉm cười nhiều hơn mình tưởng."
+          text: "Tan làm bạn lại chạy sang phòng học mượn của một trường gần đó, nhích từng môn một. Ngày cầm chứng chỉ trên tay, nụ cười cứ thế nở trên môi."
           effects: { knowledge: 3, happiness: 3, money: -0.03 }
           skills: { scholarship: 2 }
           facts: { set_values: { edu: upper }, clear: [dropped_out] }
@@ -126,13 +126,13 @@
             - { when: "knowledge >= 40", mult: 1.4, why: "bạn có nền kiến thức vững" }
         - weight: 2
           bad: true
-          text: "Bạn trượt môn thứ hai, rồi môn thứ ba, và ngại thi lại. Chứng chỉ vẫn nằm trong danh sách việc dang dở."
+          text: "Bạn trượt môn thứ hai, rồi rớt tiếp môn thứ ba, đâm ngại thi lại. Tờ chứng chỉ vẫn nằm yên trong danh sách những việc còn dở."
           effects: { happiness: -2, money: -0.02 }
     - id: later
       label: "Để dịp khác"
       outcomes:
         - weight: 1
-          text: "Bạn nói mình chưa đủ sức, cũng chưa đủ thời gian. Ô còn trống trong tờ đơn vẫn còn đó."
+          text: "Bạn tự nhủ mình chưa đủ sức lẫn thời gian. Ô trống trên tờ đơn xin việc vẫn cứ bỏ ngỏ."
           effects: { happiness: -1 }
 
 # --- Open and distance universities: a degree later in life -------------------------------------------------------------
@@ -140,7 +140,7 @@
 - id: school_open_university
   status: draft
   title: "Học đại học từ xa"
-  text: "Bạn đã đi làm nhiều năm mà vẫn nghĩ đến tấm bằng đại học chưa có. Có chương trình học từ xa cho người đi làm, học phí vừa phải, thời gian tự sắp xếp."
+  text: "Đi làm bao năm, bạn vẫn canh cánh tấm bằng đại học còn thiếu. Có hệ đào tạo từ xa cho người đi làm, học phí vừa tầm, giờ giấc lại linh hoạt."
   when: "age >= 25 && age <= 60 && facts.edu == \"upper\" && facts.field == \"\" && !in_school && occupation != \"\" && ((territory == \"uk\" && year >= 1971) || (territory == \"china\" && year >= 1979) || (territory == \"india\" && year >= 1985) || (territory startsWith \"vietnam\" && year >= 1993) || (territory == \"russia\" && year >= 1992) || (territory == \"usa\" && year >= 1990))"
   scene: [desk]
   weight: 3
@@ -151,26 +151,26 @@
       when: "wealth >= 20"
       outcomes:
         - weight: 1
-          text: "Bạn ghi danh. Những buổi tối từ nay thuộc về giáo trình, bài nộp và những đêm ngủ ít."
+          text: "Bạn nộp đơn ghi danh. Từ nay, những buổi tối chỉ còn giáo trình, bài tập và những đêm chong đèn thiếu ngủ."
           effects: { money: -0.15, happiness: 0, knowledge: 1 }
           plan: { event: school_open_graduation, in_years: 5 }
     - id: later
       label: "Để khi khác"
       outcomes:
         - weight: 1
-          text: "Bạn đóng trang giới thiệu chương trình lại. Mơ ước ấy chưa mất, chỉ là lại xếp xuống phía dưới."
+          text: "Bạn gấp tờ giới thiệu chương trình lại. Mơ ước ấy chưa tắt, chỉ là lại lùi xuống sau những lo toan thường ngày."
           effects: { happiness: -1 }
 
 - id: school_open_graduation
   status: draft
   title: "Ngày nhận bằng muộn"
-  text: "Sau những năm học vào buổi tối và cuối tuần, kỳ thi cuối cùng đã tới. Bạn ngồi vào phòng thi giữa những người cùng cảnh, mỗi người một câu chuyện."
+  text: "Sau mấy năm chắt chiu từng buổi tối và cuối tuần, kỳ thi tốt nghiệp cũng tới. Bạn ngồi trong phòng thi giữa những người cùng cảnh ngộ, mỗi người mang theo một câu chuyện riêng."
   when: "false"
   scene: [desk]
   weight: 1
   outcomes:
     - weight: 4
-      text: "Bạn nhận tấm bằng đại học, chậm hơn nhiều người nhưng không kém phần xứng đáng. Gia đình đến dự, và bạn thấy mình đã tự giữ lời hứa với bản thân."
+      text: "Bạn bước lên nhận tấm bằng đại học, muộn hơn thiên hạ nhưng chẳng kém phần vẻ vang. Người nhà đứng dưới vỗ tay, còn bạn biết mình đã giữ trọn lời hứa với chính mình."
       effects: { knowledge: 3, happiness: 4, renown: 1 }
       skills: { scholarship: 3 }
       facts: { set_values: { edu: bachelor } }
@@ -180,5 +180,5 @@
         - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
     - weight: 2
       bad: true
-      text: "Công việc và gia đình đòi hỏi nhiều hơn bạn dự tính, và bạn dừng lại giữa chừng. Bạn mang theo kiến thức đã học, dù không có tấm bằng."
+      text: "Việc nhà lẫn việc sở cứ cuốn lấy bạn, cuối cùng bạn đành bỏ dở giữa đường. Dẫu không có tấm bằng, những gì đã học vẫn theo bạn về sau."
       effects: { happiness: -2, knowledge: 1 }

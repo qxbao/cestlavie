@@ -393,264 +393,264 @@
 - id: late_wide_work_share_task
   status: draft
   title: "Đến lúc chia bớt việc"
-  text: "Bạn đã làm một phần việc quen tay từ nhiều năm. Gần đây có người đề nghị học để có thể thay bạn những hôm bạn cần nghỉ."
+  text: "Bạn đã làm quen tay phần việc này suốt bao năm. Dạo gần đây có người xin học lại để đỡ đần những hôm bạn cần nghỉ."
   when: "age >= early_age && occupation != \"\" && occupation_years >= 6 && !retired"
   scene: [day]
   weight: 4
   once: true
   choices:
     - id: show
-      label: "Làm cùng người ấy một lượt"
+      label: "Làm mẫu cùng họ một lượt"
       outcomes:
         - weight: 1
-          text: "Bạn phải giải thích những chỗ mình thường làm theo thói quen. Cuối buổi, người ấy tự làm được một đoạn mà bạn vẫn phải có mặt trước đây."
+          text: "Bạn tỉ mỉ chỉ lại những mẹo nhỏ mình vẫn làm theo thói quen. Cuối buổi, người kia đã tự xoay xở được đoạn việc trước giờ vẫn phải có tay bạn."
           effects: { relations: 2, knowledge: 1 }
     - id: split
-      label: "Giao một phần nhỏ để họ thử trước"
+      label: "Giao một phần nhỏ làm thử"
       outcomes:
         - weight: 1
-          text: "Người ấy làm xong phần được giao. Bạn giữ lại phần còn lại và lần sau có thể giao thêm khi cả hai đã quen."
+          text: "Người ấy làm trôi chảy phần được giao. Bạn giữ lại khâu chính, hẹn lần sau quen tay hơn sẽ chia tiếp."
           effects: { relations: 1 }
 
 - id: late_wide_part_time_last_job
   status: draft
   title: "Giờ làm cuối buổi"
-  text: "Bạn đã giảm giờ làm. Có người nhờ bạn nhận thêm phần việc ngay trước lúc ra về, trong khi phần chuẩn bị từ đầu buổi chưa dọn xong."
+  text: "Từ ngày giảm bớt giờ làm, bạn cứ đúng cữ là về. Hôm nay sát giờ tan ca lại có người nhờ làm thêm, trong khi đồ đạc từ đầu buổi còn chưa dọn xong."
   when: "age >= 48 && facts.part_time && occupation != \"\" && !retired"
   scene: [day]
   weight: 4
   once: true
   choices:
     - id: handover
-      label: "Giao lại rõ phần còn dở"
+      label: "Bàn giao rõ phần việc còn dở"
       outcomes:
         - weight: 1
-          text: "Bạn nói rõ việc nào cần làm trước rồi ra về đúng giờ. Buổi sau bạn bắt đầu được ngay từ chỗ đã bàn giao."
+          text: "Bạn dặn kỹ việc nào cần làm trước rồi thu xếp về đúng giờ. Buổi sau tới nơi, bạn bắt nhịp lại ngay từ chỗ đã dặn."
           effects: { relations: 1, happiness: 1 }
     - id: stay
       label: "Nán lại làm cho xong"
       outcomes:
         - weight: 1
-          text: "Người nhờ nhận được phần việc trong buổi hôm đó. Bạn thu dọn muộn hơn thường lệ, về đến nhà mới thấy đã quá mệt."
+          text: "Bạn ráng làm cho xong ngay trong buổi. Tới lúc dọn dẹp ra về thì trời đã muộn, bước chân vào tới nhà người mới rã rời."
           effects: { relations: 2, health: -1 }
 
 - id: late_wide_retire_tool_lend
   status: draft
   title: "Món đồ từ chỗ làm cũ"
-  text: "Bạn đã nghỉ việc nhưng vẫn giữ một món đồ dùng hồi đi làm. Một người từng làm cùng hỏi mượn, vì cách bạn giữ gìn khiến món đồ đến nay vẫn dùng tốt."
+  text: "Nghỉ làm đã lâu, bạn vẫn giữ khư khư món đồ nghề năm xưa. Một đồng nghiệp cũ ghé hỏi mượn, khen đồ qua tay bạn giữ gìn nên giờ vẫn chạy tốt."
   when: "age >= 55 && retired"
   scene: [hearth]
   weight: 3
   once: true
   choices:
     - id: lend
-      label: "Cho mượn và chỉ cách cất lại"
+      label: "Cho mượn, dặn cách giữ gìn"
       outcomes:
         - weight: 1
-          text: "Người ấy mang trả đúng hẹn. Lúc nhận lại, bạn thấy món đồ được bọc cẩn thận như cách mình vẫn làm."
+          text: "Người ấy đem trả đúng hẹn. Mở ra xem, món đồ được lau chùi và bọc lại kỹ lưỡng hệt như tay bạn làm."
           effects: { relations: 2 }
     - id: keep
-      label: "Giữ lại và chỉ chỗ tìm món thay"
+      label: "Giữ lại, chỉ chỗ tìm món khác"
       outcomes:
         - weight: 1
-          text: "Bạn chỉ nơi có thể tìm một món tương tự. Khi người ấy đi rồi, bạn lau món đồ của mình và để lại đúng chỗ cũ."
+          text: "Bạn chỉ cho họ chỗ mua món tương tự. Khách vừa về, bạn lấy khăn lau qua món đồ của mình rồi đặt lại đúng góc cũ."
           effects: { happiness: 1 }
 
 - id: late_wide_parent_two_places
   status: draft
   title: "Thu xếp hai đầu việc"
-  text: "Lúc về thăm, bạn nhận ra người trông nom và cha hoặc mẹ đang hiểu khác nhau về một việc vẫn phải làm mỗi ngày. Hai bên đều nói mình làm theo điều đã hẹn."
+  text: "Về thăm nhà, bạn thấy người trông nom và cha mẹ đang hiểu tréo ngoe một việc lặt vặt hằng ngày. Bên nào cũng khăng khăng mình làm đúng như đã dặn."
   when: "age >= 35 && alive.mother + alive.father > 0 && facts.parent_care == \"visits\" && home.parents == 0 && !abroad"
   scene: [hearth]
   weight: 3
   once: true
   choices:
     - id: ask
-      label: "Ngồi lại nghe cả hai nói rõ"
+      label: "Ngồi lại nghe hai bên phân trần"
       outcomes:
         - weight: 1
-          text: "Mỗi người nhắc ra một việc bên kia tưởng đã xong. Ba người thống nhất thứ tự mới để lần tới khỏi phải chờ nhau."
+          text: "Hóa ra mỗi bên đều đinh ninh phần việc kia đã có người làm. Ba người ngồi chốt lại thứ tự mới để từ nay khỏi giẫm chân nhau."
           effects: { relations: 2 }
     - id: adjust
-      label: "Đề nghị thay một việc trước rồi xem lại"
+      label: "Thử đổi một việc trước xem sao"
       outcomes:
         - weight: 1
-          text: "Cả hai đồng ý thử một thay đổi trong vài ngày. Lần sau, bạn sẽ hỏi việc mới có làm người ở nhà đỡ vướng hơn không."
+          text: "Cả hai gật đầu làm thử theo cách mới ít hôm. Lần tới về thăm, bạn sẽ hỏi xem nếp mới có đỡ vướng víu hơn không."
           effects: { happiness: 1 }
 
 - id: late_wide_parent_choose_rest
   status: draft
   title: "Chọn giờ nghỉ cùng nhau"
-  text: "Từ khi cha hoặc mẹ chuyển đến, hai người vẫn theo hai nếp. Hôm nay người ấy muốn bàn lại giờ nghỉ để cả nhà đỡ phải nhắc nhau giữ yên."
+  text: "Từ ngày cha mẹ dọn về ở chung, nếp sinh hoạt của hai thế hệ vẫn còn lệch nhịp. Hôm nay người lớn muốn bàn lại giờ giấc nghỉ ngơi để cả nhà khỏi phải nhắc nhở nhau giữ yên tĩnh."
   when: "age >= 35 && home.parents > 0 && facts.parent_care == \"together\" && oldest_parent >= 75"
   scene: [hearth]
   weight: 4
   once: true
   choices:
     - id: try
-      label: "Thử giữ yên vào một giờ cố định"
+      label: "Giữ yên tĩnh vào giờ cố định"
       outcomes:
         - weight: 1
-          text: "Hai người thống nhất một giờ dễ nhớ. Đến hôm sau, việc nào ồn hơn được làm trước, còn quãng giờ ấy để nghỉ."
+          text: "Cả nhà chọn một khung giờ dễ nhớ. Từ hôm sau, việc gì ồn ào đều làm sớm cho xong, nhường trọn giờ ấy để nghỉ ngơi."
           effects: { relations: 2 }
     - id: share
-      label: "Báo trước vào những hôm cần nghỉ khác giờ"
+      label: "Dặn trước hôm nào cần nghỉ sớm"
       outcomes:
         - weight: 1
-          text: "Cha hoặc mẹ nói rõ hôm nào muốn đổi giờ. Bạn thu xếp được phần việc của mình mà cả hai vẫn có quãng yên tĩnh."
+          text: "Cha mẹ chủ động báo trước mỗi khi muốn đổi giờ nghỉ. Bạn liệu cơm gắp mắm thu xếp việc nhà, ai cũng có được khoảng yên tĩnh."
           effects: { happiness: 1, relations: 1 }
 
 - id: late_wide_parent_siblings_rotate
   status: draft
   title: "Lượt thăm kế tiếp"
-  text: "Việc chăm cha hoặc mẹ đã có anh chị em chia nhau. {sibling} cho biết tuần tới khó thu xếp một lượt và hỏi bạn có cách nào giúp không."
+  text: "Chuyện chăm nom cha mẹ đã được anh chị em chia ca rõ ràng. Tuần tới {sibling} kẹt việc khó xoay một lượt, nhắn hỏi bạn có đỡ được không."
   when: "age >= 35 && alive.mother + alive.father > 0 && facts.parent_care == \"siblings\" && alive.sibling > 0 && kin.estranged.sibling == 0 && !abroad"
   scene: [hearth]
   weight: 3
   once: true
   choices:
     - id: cover
-      label: "Nhận thay lượt ấy"
+      label: "Nhận đi thay lượt ấy"
       outcomes:
         - weight: 1
-          text: "Bạn dời một việc của mình rồi đến đúng buổi. {sibling} biết có thể nhờ bạn thêm lần nữa nếu báo sớm."
+          text: "Bạn thu xếp gác lại việc riêng để đến đúng buổi. {sibling} thở phào, biết sau này có kẹt chỉ cần báo sớm là nhờ được bạn."
           effects: { relations: 2 }
     - id: check
-      label: "Tìm lượt khác để đổi cho nhau"
+      label: "Đổi sang lượt khác cho tiện"
       outcomes:
         - weight: 1
-          text: "Hai người tìm được một cách đổi lượt vẫn có người tới đủ. Bạn giữ được buổi đã hẹn trước đó."
+          text: "Hai người đổi lịch qua lại sao cho không khuyết buổi nào. Bạn vẫn giữ trọn được cái hẹn của mình trước đó."
           effects: { happiness: 1 }
 
 - id: late_wide_care_room_choice
   status: draft
   title: "Một chỗ quen trong viện"
-  text: "Ở viện dưỡng lão, có người hỏi bạn muốn chuyển sang một chỗ yên hơn hay giữ chỗ đã quen. Chỗ mới yên thật, nhưng xa nơi mọi người hay ngồi."
+  text: "Trong viện dưỡng lão, nhân viên hỏi bạn có muốn dời sang góc yên tĩnh hơn hay ở lại chỗ cũ. Chỗ mới vắng vẻ dễ ngủ, nhưng lại khuất nẻo xa chỗ mọi người hay tụ họp."
   when: "age >= 75 && in_care"
   scene: [day]
   weight: 3
   once: true
   choices:
     - id: quiet
-      label: "Xin thử ngồi ở chỗ yên hơn"
+      label: "Thử chuyển sang chỗ yên tĩnh"
       outcomes:
         - weight: 1
-          text: "Bạn nghỉ được một lúc trong yên tĩnh. Khi muốn gặp ai, bạn tự chọn lúc đi tìm họ."
+          text: "Bạn có được những giấc nghỉ yên ả. Lúc nào thèm chuyện trò, bạn lại tự thong thả đi tìm mọi người."
           effects: { happiness: 2 }
     - id: familiar
       label: "Giữ chỗ dễ gặp mọi người"
       outcomes:
         - weight: 1
-          text: "Bạn nghe được vài câu chuyện từ ngoài cửa. Tới lúc cần nghỉ, người ngồi gần cũng nhớ hạ giọng."
+          text: "Ngồi đây bạn nghe được đủ thứ chuyện rôm rả ngoài hành lang. Tới giấc nghỉ, mấy người xung quanh cũng ý tứ hạ giọng."
           effects: { relations: 2 }
 
 - id: late_wide_home_help_schedule
   status: draft
   title: "Giờ người giúp việc ghé qua"
-  text: "Người tới giúp hỏi bạn muốn họ đến khi nào. Giờ sớm thuận cho việc nhà, nhưng bạn muốn giữ một quãng riêng trước khi bắt đầu ngày mới."
+  text: "Người giúp việc hỏi bạn muốn họ qua vào giờ nào. Đến sớm thì gọn việc nhà, nhưng bạn lại muốn giữ chút thảnh thơi riêng vào đầu ngày."
   when: "age >= 75 && facts.old_age_living == \"home_help\" && !in_care"
   scene: [hearth]
   weight: 3
   once: true
   choices:
     - id: early
-      label: "Hẹn giờ sớm để xong việc trước"
+      label: "Hẹn giờ sớm cho gọn việc"
       outcomes:
         - weight: 1
-          text: "Việc cần làm xong ngay đầu buổi. Phần còn lại trong ngày rộng rãi hơn, dù bạn phải dậy theo giờ đã hẹn."
+          text: "Mọi việc xong xuôi ngay từ sáng sớm. Cả ngày còn lại thênh thang, chỉ là bạn phải tập dậy đúng giờ hẹn."
           effects: { happiness: 1 }
     - id: later
-      label: "Xin đến muộn hơn một chút"
+      label: "Dặn họ tới muộn hơn chút"
       outcomes:
         - weight: 1
-          text: "Bạn giữ được quãng yên tĩnh mình muốn. Hai người bỏ một việc ít gấp để buổi giúp đỡ vẫn vừa sức cả hai."
+          text: "Bạn giữ được khoảng sáng yên ả cho riêng mình. Hai người bớt lại một việc chưa gấp để buổi dọn dẹp vẫn nhẹ nhàng."
           effects: { relations: 1 }
 
 - id: late_wide_with_adult_child_invite
   status: draft
   title: "Đón khách ở nhà con"
-  text: "Một người quen muốn tới thăm bạn. Từ khi sống cùng con đã lớn, bạn chưa từng mời khách vào giờ con cũng có việc ở nhà."
+  text: "Có người quen ngỏ ý ghé thăm. Từ ngày dọn về ở chung với con, bạn chưa bao giờ mời khách vào đúng giờ con đang làm việc ở nhà."
   when: "age >= 75 && facts.old_age_living == \"with_child\" && grown_children > 0 && kin.estranged.child == 0 && !in_care"
   scene: [hearth]
   weight: 3
   once: true
   choices:
     - id: set
-      label: "Hỏi con xem giờ nào tiện cả nhà"
+      label: "Hỏi con giờ nào tiện đón khách"
       outcomes:
         - weight: 1
-          text: "Hai người chọn lúc công việc trong nhà đã xong. Khách tới vừa khi bạn có thể ngồi trò chuyện thong thả."
+          text: "Hai bên chọn lúc việc nhà đã vãn. Khách tới đúng lúc bạn đang rảnh rang, ngồi tiếp chuyện thong thả."
           effects: { happiness: 2 }
     - id: ask
-      label: "Hẹn gặp người quen ở ngoài"
+      label: "Hẹn khách ra ngoài gặp mặt"
       outcomes:
         - weight: 1
-          text: "Bạn chọn một chỗ gần nhà và gặp khách ở đó. Khi về, bạn kể lại một chuyện vui vừa nghe cho con."
+          text: "Bạn chọn một quán quen gần nhà để ngồi hàn huyên. Về tới cửa, bạn vui vẻ kể lại cho con nghe vài mẩu chuyện vừa hóng được."
           effects: { relations: 2 }
 
 - id: late_wide_debt_upkeep_choice
   status: draft
   title: "Thứ dùng được thêm một mùa"
-  text: "Một món bạn cần dùng đã cũ. Giá sửa dễ chịu hơn giá thay, nhưng người sửa nói lần này chỉ có thể làm cho nó dùng thêm một thời gian."
+  text: "Món đồ hay dùng trong nhà đã xuống cấp. Tiền sửa rẻ hơn mua mới nhiều, nhưng thợ bảo vá víu lần này chỉ cầm cự thêm được ít lâu."
   when: "age >= 25 && debt > 0.4 && savings >= 0.004 && savings < 0.7"
   scene: [ledger]
   weight: 4
   once: true
   choices:
     - id: repair
-      label: "Trả một khoản nhỏ để sửa"
+      label: "Bỏ ít tiền sửa dùng tạm"
       outcomes:
         - weight: 1
-          text: "Món đồ dùng lại được, dù chỗ đã sửa phải giữ gìn hơn. Khoản chi nhỏ vẫn vừa phần bạn có thể dành cho nó."
+          text: "Món đồ lại chạy êm, dẫu chỗ mới sửa phải dùng giữ gìn hơn. Khoản tiền bỏ ra vừa khít phần bạn chắt bóp được."
           effects: { money: -0.004, happiness: 1 }
     - id: share
-      label: "Thu xếp mượn dùng khi cần"
+      label: "Hỏi mượn tạm những lúc cần"
       outcomes:
         - weight: 1
-          text: "Có người đồng ý cho mượn vào một số buổi. Bạn phải hẹn trước, nhưng đỡ được một khoản đang cần để dành."
+          text: "Có người quen cho mượn vào mấy buổi trong tuần. Tuy phải dặn trước, nhưng bạn giữ lại được khoản tiền đang cần phòng thân."
           effects: { relations: 1 }
 
 - id: late_wide_debt_open_budget
   status: draft
-  title: "Khi ai đó tính hộ phần chi"
-  text: "Một người quen có kinh nghiệm đề nghị ngồi cùng bạn xem lại những khoản phải xoay. Bạn muốn nghe góp ý, nhưng có khoản mình chưa muốn kể."
+  title: "Nhờ người tính hộ chi tiêu"
+  text: "Một người quen thạo việc tính toán ngỏ ý ngồi cùng bạn rà lại các khoản nợ nần. Bạn muốn nghe lời khuyên, nhưng có mấy khoản riêng tư chưa tiện nói ra."
   when: "age >= 24 && debt > 0.5"
   scene: [ledger]
   weight: 3
   once: true
   choices:
     - id: show
-      label: "Nói rõ phần mình cần giúp tính"
+      label: "Chỉ nhờ tính phần cần thiết"
       outcomes:
         - weight: 1
-          text: "Hai người tách được khoản sắp tới hạn khỏi những khoản còn đợi được. Có một việc bạn đã lo quá sớm, và bạn đặt nó sang bên."
+          text: "Hai người lọc ra được món nào sắp tới hạn, món nào còn khất được. Có một khoản hóa ra bạn lo hơi xa, bèn gạt tạm sang một bên."
           effects: { knowledge: 1, relations: 1 }
     - id: method
-      label: "Chỉ hỏi cách sắp thứ tự, rồi tự tính"
+      label: "Hỏi cách sắp xếp rồi tự tính"
       outcomes:
         - weight: 1
-          text: "Người ấy gợi bạn bắt đầu từ những khoản có ngày rõ ràng. Bạn làm phần còn lại một mình, vừa đủ để biết việc gì cần lo trước."
+          text: "Họ bày cho bạn cách xếp theo ngày đáo hạn. Phần còn lại bạn tự ngồi tính lấy, vừa đủ rõ món nào phải lo trước."
           effects: { knowledge: 1 }
 
 - id: late_wide_will_choose_again
   status: draft
-  title: "Xem lại điều đã dặn"
-  text: "Có người đọc lại nội dung di chúc cho bạn nghe. Bạn vẫn còn phân vân về một phần đã định để lại và muốn cân nhắc thêm lần nữa."
+  title: "Xem lại tờ di chúc"
+  text: "Người làm chứng đọc lại tờ di chúc cho bạn nghe. Bạn vẫn còn lấn cấn một phần tài sản đã định chia, muốn cân nhắc lại lần nữa."
   when: "age >= 55 && facts.will != \"\" && facts.will != \"equal\" && alive.child >= 2"
   scene: [desk]
   weight: 3
   once: true
   choices:
     - id: equal
-      label: "Sửa để chia đều phần để lại"
+      label: "Sửa lại để chia đều"
       outcomes:
         - weight: 1
-          text: "Bạn nhờ sửa lại để chia đều. Nghe đọc bản mới, bạn thấy người nhận về sau sẽ dễ hiểu điều mình muốn."
+          text: "Bạn dặn sửa lại cho đều các phần. Nghe đọc bản mới, bạn thấy sau này con cháu nhận sẽ dễ hiểu lòng mình hơn."
           effects: { happiness: 1 }
           facts: { set_values: { will: equal } }
     - id: keep
       label: "Giữ cách chia đã chọn"
       outcomes:
         - weight: 1
-          text: "Bạn yêu cầu đọc lại từng phần rồi giữ cách chia cũ. Những lý do ngày trước, nghe lần này vẫn thấy hợp với mình."
+          text: "Bạn nghe đọc lại từng dòng rồi gật đầu giữ nguyên cách chia cũ. Những cân nhắc năm xưa, giờ ngẫm lại vẫn thấy xuôi lòng."
           effects: { happiness: 1 }

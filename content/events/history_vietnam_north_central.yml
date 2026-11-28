@@ -2484,23 +2484,23 @@
   status: draft
   brief: vietnam_north_central/2025-2075
   scene: [village, day]
-  title: "Ngày khách hỏi hai lối đi"
-  text: "Một nhóm khách ở vùng đá vôi Quảng Bình xin chỉ lối tới chợ rồi tới điểm tham quan. Mấy người bán quanh chỗ bạn muốn góp chung một tờ chỉ đường, nhưng ai cũng chọn quãng dễ đi theo thói quen của mình."
+  title: "Hai lối đi cho khách"
+  text: "Đoàn khách ghé vùng đá vôi Quảng Bình hỏi đường ra chợ rồi sang điểm tham quan. Mấy hàng quán quanh bạn định viết chung tờ chỉ dẫn, nhưng ai cũng khăng khăng chọn lối quen của mình."
   when: 'year >= 2025 && year <= 2075 && age >= 18 && age <= 65 && residence == "rural" && len(businesses) > 0'
   weight: 4
   once: true
   choices:
     - id: first
-      label: "Rủ họ thử từng lối và ghi mốc dễ nhận"
+      label: "Rủ mọi người đi thử, ghi mốc dễ nhớ"
       outcomes:
         - weight: 1
-          text: "Mọi người tìm ra một quãng ngắn hơn, còn một lối vẫn dùng tốt khi trời mưa. Nhóm khách nghe xong biết tự chọn đường."
+          text: "Cả nhóm dò ra một lối tắt ngắn hơn, còn lối kia thì đi êm những hôm trời mưa. Đoàn khách nghe chỉ dẫn xong biết đường tự chọn."
           effects: {relations: 3, knowledge: 2}
     - id: second
-      label: "Nhờ người đã đưa khách đi nhiều lần kể lại hai lối"
+      label: "Nhờ người rành đường kể rõ hai lối"
       outcomes:
         - weight: 1
-          text: "Người ấy chỉ ra đoạn dễ đi nhầm và đề nghị đặt tờ chỉ đường ở cửa. Bạn có thêm người giúp trả lời khi khách hỏi lần sau."
+          text: "Họ chỉ rành mạch mấy khúc dễ lạc, lại dặn treo tờ chỉ dẫn ngay trước cửa. Từ đó khách hỏi đường đã có thêm người phụ đáp."
           effects: {relations: 2, happiness: 1}
 
 - id: hist_nc_vi_giam_split_practice
@@ -2508,21 +2508,21 @@
   sensitive: true
   brief: vietnam_north_central/2025-2075
   scene: [village, desk]
-  title: "Hai lượt tập một câu hát"
-  text: "Nhóm tập hát ví, giặm trong vùng muốn người đi làm về muộn vẫn theo được. Người nhớ câu hát lại chỉ rảnh lúc nhóm đến sớm. Hai lượt tập đều thiếu người nhắc nhịp."
+  title: "Hai ca tập hát ví, giặm"
+  text: "Phường hát ví, giặm trong vùng muốn giữ chân cả người đi làm về muộn. Khổ nỗi người thuộc câu hát chỉ rảnh vào ca sớm, thành ra cả hai buổi tập đều thiếu người bắt nhịp."
   when: 'year >= 2025 && year <= 2075 && age >= 14 && age <= 70'
   weight: 4
   once: true
   choices:
     - id: first
-      label: "Hẹn một buổi để hai nhóm cùng tập chậm"
+      label: "Hẹn một buổi hai nhóm cùng tập chậm"
       outcomes:
         - weight: 1
-          text: "Mọi người nghe rõ chỗ vào câu. Người từng đến muộn học được cả đoạn và nhận nhắc nhịp ở buổi sau."
+          text: "Cả hai nhóm đều nghe rõ chỗ luyến láy vào câu. Người hay đến muộn thuộc làu cả đoạn, buổi sau đứng ra bắt nhịp luôn."
           effects: {relations: 3, knowledge: 2}
     - id: second
-      label: "Nhờ người đi được cả hai lượt truyền lại từng câu"
+      label: "Nhờ người đi đủ hai buổi truyền lại"
       outcomes:
         - weight: 1
-          text: "Hai nhóm vẫn giữ được giờ cũ. Họ hát hơi khác nhau ở cuối câu, rồi cười và tập lại khi có dịp gặp đủ mặt."
+          text: "Hai nhóm vẫn giữ nguyên giờ tập cũ. Chỗ ngân cuối câu hơi lệch nhau một chút, nhưng hễ gặp đủ mặt cả hai lại cười xòa rồi chỉnh cùng nhau."
           effects: {relations: 2, happiness: 2}
