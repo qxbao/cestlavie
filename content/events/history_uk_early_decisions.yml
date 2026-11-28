@@ -1,0 +1,1240 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Early-period decisions (draft).
+
+- id: hist_uk_early_workhouse_neighbor
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, winter]
+  title: "Người hàng xóm trước cửa nhà cứu tế"
+  text: "Người hàng xóm vừa mất việc ở xưởng, đứng trước bậc cửa nhà bạn. Họ phải chọn giữa đi xin ăn và vào nhà cứu tế của giáo xứ, nơi gia đình bị tách ra."
+  when: 'year >= 1850 && year <= 1890 && age >= 10 && age <= 65 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Giúp họ trả tiền thuê một tuần"
+      outcomes:
+        - weight: 1
+          text: "Họ có thêm thời gian tìm việc. Tuần sau họ mang trả bạn nửa số tiền, bằng đồng xu cũ."
+          effects: { money: -0.2, relations: 3 }
+          deeds: [charity]
+    - id: second
+      label: "Chỉ đường đến nhà cứu tế"
+      outcomes:
+        - weight: 1
+          text: "Họ đi vào cổng đá xám. Bạn nghe nói gia đình họ phải ngủ ở những dãy riêng."
+          effects: { relations: -1, happiness: -1 }
+
+- id: hist_uk_early_emigrant_ship_poster
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, envelope]
+  title: "Tờ rao tàu đi Bắc Mỹ và Úc"
+  text: "Trước bến tàu dán tờ rao chuyến đi Bắc Mỹ và Úc. Một hội giúp người di cư chỉ cách vay phần tiền vé."
+  when: 'year >= 1850 && year <= 1890 && age >= 16 && age <= 50 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Đăng ký chuyến đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn bán bớt đồ trong nhà và nhận vé hạng thấp. Bến tàu đầy người vẫy tay."
+          effects: { money: -0.4, happiness: 1, relations: -2 }
+    - id: second
+      label: "Ở lại và gửi thư cho người đã đi"
+      outcomes:
+        - weight: 1
+          text: "Thư từ xa về mỏng nhưng đều đặn. Bạn giữ lại những con tem lạ."
+          effects: { relations: 2 }
+
+- id: hist_uk_early_half_time_school
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, day]
+  title: "Nửa ngày ở trường, nửa ngày ở xưởng"
+  text: "Theo luật về giờ làm của người trẻ, bạn làm nửa ngày ở xưởng dệt và nửa ngày còn lại phải đến lớp."
+  when: 'year >= 1850 && year <= 1890 && age >= 10 && age <= 14 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Giữ lịch học đều đặn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến lớp với bàn tay còn nhớ mùi sợi. Thầy dạy chữ cho bạn chậm nhưng kỹ."
+          effects: { knowledge: 2, money: -0.1 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+    - id: second
+      label: "Xin thêm giờ ở xưởng cho kịp tiền thuê nhà"
+      outcomes:
+        - weight: 1
+          text: "Quản đốc ghi thêm giờ vào sổ. Bạn bỏ lớp nhiều buổi."
+          effects: { money: 0.3, knowledge: -1, health: -1 }
+
+- id: hist_uk_early_pit_surface_job
+  status: draft
+  brief: uk/1850-1900
+  scene: [village, day]
+  title: "Việc ở mỏ than"
+  text: "Mỏ than gần nhà cần thêm người. Việc trên mặt đất nhẹ hơn, việc dưới hầm trả cao hơn. Luật đã cấm trẻ nhỏ và phụ nữ xuống hầm."
+  when: 'year >= 1850 && year <= 1890 && age >= 12 && age <= 45 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Nhận việc trên mặt đất"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhặt đá lẫn than trên băng chuyền. Lưng bạn mỏi nhưng phổi còn sạch."
+          effects: { money: 0.2, health: -1 }
+    - id: second
+      label: "Xuống hầm cùng đội thợ"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm cả ngày trong bóng tối. Tiền cuối tuần nặng hơn nhưng ho cũng nặng hơn."
+          effects: { money: 0.5, health: -2 }
+          skills: { craft: 1 }
+
+- id: hist_uk_early_cotton_famine_relief
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [city, famine]
+  title: "Xưởng dệt thiếu bông"
+  text: "Cuộc chiến bên kia Đại Tây Dương làm bông thô không về kịp. Xưởng dệt nơi bạn làm đóng cửa từng ngày, người ta lập công trình cứu trợ để trả công cho người thất nghiệp."
+  when: 'year >= 1861 && year <= 1865 && age >= 14 && age <= 60 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Nhận việc đào đường cứu trợ"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm cả ngày ngoài trời để lấy khoản tiền công nhỏ. Tối về cả nhà chia nhau bữa ăn."
+          effects: { money: 0.1, health: -1, relations: 1 }
+          deeds: [service]
+    - id: second
+      label: "Đi tìm việc ở thị trấn khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi nhiều ngày qua những xưởng đóng cửa. Đến cuối tuần mới nhận được chỗ làm thử."
+          effects: { money: 0.2, relations: -1, health: -1 }
+
+- id: hist_uk_early_library_card
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, desk]
+  title: "Phòng đọc mới mở"
+  text: "Thị trấn mở phòng đọc công cộng đầu tiên theo luật mới. Ai đăng ký tên cũng được mượn sách miễn phí."
+  when: 'year >= 1850 && year <= 1875 && age >= 8 && age <= 60 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Đăng ký mượn sách"
+      outcomes:
+        - weight: 1
+          text: "Thư ký ghi tên bạn vào sổ. Bạn mang về quyển sách đầu tiên không phải mua."
+          effects: { knowledge: 3 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+    - id: second
+      label: "Ngồi đọc báo ở phòng đọc rồi chép lại những mục việc làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn chép nhanh vào sổ nhỏ. Hai ngày sau có nơi nhận bạn làm thử."
+          effects: { knowledge: 1, money: 0.2 }
+
+- id: hist_uk_early_match_makers_fund
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [city, summer]
+  title: "Quỹ cho thợ xưởng diêm đình công"
+  text: "Thợ xưởng diêm ở phía Đông London ngừng làm để đòi cải thiện công việc. Có người đi quyên từng nhà để giúp họ qua tuần này."
+  when: 'year >= 1888 && year <= 1888 && age >= 14 && age <= 60 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Góp một ít xu vào quỹ"
+      outcomes:
+        - weight: 1
+          text: "Người quyên ghi tên bạn bằng bút chì. Khi thợ trở lại làm, họ ghé qua nói lời cảm ơn."
+          effects: { money: -0.1, relations: 2, heat: 1 }
+          deeds: [charity]
+    - id: second
+      label: "Giữ tiền để lo bữa trong nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn đóng cửa lịch sự. Cả tuần hàng xóm kể chuyện đình công không dứt."
+          effects: { money: 0.1, relations: -1 }
+
+- id: hist_uk_early_field_labourers_meeting
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [village, summer]
+  title: "Buổi họp ngoài đồng"
+  text: "Người làm thuê trong làng họp dưới gốc cây để bàn việc lập hội và đòi tăng công. Chủ trại có người đứng ngoài hàng rào quan sát."
+  when: 'year >= 1872 && year <= 1880 && age >= 18 && age <= 60 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Dự buổi họp và ghi tên"
+      outcomes:
+        - weight: 1
+          text: "Bạn ký bằng nét chữ nguệch ngoạc. Mùa gặt sau chủ ít gọi bạn hơn."
+          effects: { heat: 2, relations: 2 }
+          skills: { persuasion: 1 }
+    - id: second
+      label: "Đứng xa nghe rồi đi làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ được việc, nhưng nhiều người nhìn bạn ngập ngừng khi gặp nhau."
+          effects: { money: 0.2, relations: -1 }
+
+- id: hist_uk_early_football_side
+  status: draft
+  brief: uk/1850-1900
+  scene: [village, day]
+  title: "Đội bóng đá cuối tuần"
+  text: "Các thanh niên trong phố đang lập đội bóng đá theo luật chung mới. Họ thiếu người để đủ hai bên."
+  when: 'year >= 1863 && year <= 1895 && age >= 10 && age <= 40 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Ra sân chơi chiều thứ bảy"
+      outcomes:
+        - weight: 1
+          text: "Bạn chạy suốt chín mươi phút bùn đất. Sau trận cả đội mời nhau cốc bia nhạt."
+          effects: { relations: 3, health: 1 }
+          skills: { combat: 1 }
+    - id: second
+      label: "Đi xem và giữ áo khoác cho đội"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng ở vạch phấn, khản giọng vì cổ vũ. Có người trả bạn vài xu giữ đồ."
+          effects: { relations: 1, money: 0.1 }
+
+- id: hist_uk_early_brass_band_corner
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [city, autumn]
+  title: "Dàn nhạc đồng ở góc phố"
+  text: "Một nhóm mặc áo đồng phục đứng ở góc phố, vừa chơi nhạc vừa phát bát súp nóng. Họ mời người qua đường vào buổi cầu nguyện."
+  when: 'year >= 1878 && year <= 1900 && age >= 5 && age <= 70 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Dừng lại nhận bát súp và nghe"
+      outcomes:
+        - weight: 1
+          text: "Bạn ăn xong thấy ấm bụng. Họ nhớ mặt bạn và hỏi bạn lần sau có đến nữa không."
+          effects: { health: 1, happiness: 1 }
+          deeds: [devotion]
+    - id: second
+      label: "Đi thẳng qua phố"
+      outcomes:
+        - weight: 1
+          text: "Tiếng kèn vang theo bạn qua hai ngã tư."
+          effects: { happiness: 1 }
+
+- id: hist_uk_early_voter_list_check
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [city, desk]
+  title: "Danh sách cử tri mới"
+  text: "Một đạo luật vừa mở rộng quyền bầu cử cho nhiều hộ gia đình ở nông thôn. Người đại diện của hội đồng đi từng nhà ghi tên."
+  when: 'year >= 1884 && year <= 1886 && age >= 21 && age <= 70 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Kiểm tra tên mình trong danh sách"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc tên mình lên trước mặt viên chức, ông ta chỉnh một nét chữ rồi ghi lại."
+          effects: { knowledge: 2 }
+    - id: second
+      label: "Để họ ghi tên giúp"
+      outcomes:
+        - weight: 1
+          text: "Một tháng sau thấy tên mình sai chính tả trong sổ. Phải mất nửa ngày mới chỉnh được."
+          effects: { happiness: -1 }
+
+- id: hist_uk_early_bank_holiday_train
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, summer]
+  title: "Ngày nghỉ theo luật"
+  text: "Lần đầu có những ngày nghỉ ngân hàng theo luật, cả phố đổ ra ga. Nhà bạn hẹn về quê bằng chuyến tàu đông đúc."
+  when: 'year >= 1871 && year <= 1895 && age >= 5 && age <= 70 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Lên chuyến tàu về quê"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà ngồi chen nhau, chia nhau bánh và trà. Người thân đón ở sân ga."
+          effects: { relations: 3, happiness: 2, money: -0.1 }
+    - id: second
+      label: "Ở lại làm thêm cho kịp đơn hàng"
+      outcomes:
+        - weight: 1
+          text: "Phố vắng hẳn. Bạn làm xong việc sớm và có thêm tiền công."
+          effects: { money: 0.3, relations: -1 }
+
+- id: hist_uk_early_sewer_inspector_visit
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, summer]
+  title: "Người thanh tra đi từng sân"
+  text: "Một người thanh tra y tế đi từng khu nhà trọ, kiểm tra cống, giếng và thùng rác. Chủ nhà cuống quít dọn trước khi ông tới."
+  when: 'year >= 1875 && year <= 1895 && age >= 10 && age <= 60 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ cho thanh tra chỗ cống nghẹt"
+      outcomes:
+        - weight: 1
+          text: "Cống được thông sau đó mấy ngày. Mùi trong sân dịu đi thấy rõ."
+          effects: { health: 2, relations: 1 }
+          deeds: [service]
+    - id: second
+      label: "Giúp chủ nhà dọn nhanh trước khi ông tới"
+      outcomes:
+        - weight: 1
+          text: "Chủ nhà trả bạn hai xu và lời cảm ơn. Cống vẫn nghẹt sau đó."
+          effects: { money: 0.1, health: -1 }
+
+- id: hist_uk_early_nursing_school_notice
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, desk]
+  title: "Thông báo tuyển người học điều dưỡng"
+  text: "Một bệnh viện lớn ở London mở trường học điều dưỡng, tuyển người trẻ sẵn lòng học nghề chăm sóc người ốm. Chỗ ở và ăn uống được lo."
+  when: 'year >= 1860 && year <= 1900 && age >= 18 && age <= 30 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Nộp đơn học nghề"
+      outcomes:
+        - weight: 1
+          text: "Bạn qua kỳ thử đầu tiên với một đêm trực ở hành lang. Sáng ra bạn rửa tay đến đỏ cả da."
+          effects: { knowledge: 2, health: -1 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+    - id: second
+      label: "Ở nhà chăm người trong gia đình"
+      outcomes:
+        - weight: 1
+          text: "Bạn học cách pha thuốc và thay băng từ người lớn. Trong nhà ai cũng biết có bạn là yên tâm."
+          effects: { relations: 2 }
+          deeds: [service]
+
+- id: hist_uk_early_orphan_at_gate
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, rain]
+  title: "Đứa trẻ ngồi trước cổng nhà"
+  text: "Một đứa trẻ mất cả cha mẹ ngồi trước cổng nhà bạn dưới mưa. Ở Bristol có nhà nuôi trẻ mồ côi do một hội từ thiện lập, nhưng xa."
+  when: 'year >= 1850 && year <= 1898 && age >= 12 && age <= 60 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn đến nhà nuôi trẻ mồ côi"
+      outcomes:
+        - weight: 1
+          text: "Đoạn đường dài, cả hai đều ướt. Người ở nhà nuôi trẻ đón và ghi tên đứa trẻ vào sổ."
+          effects: { relations: 2, health: -1 }
+          deeds: [charity]
+    - id: second
+      label: "Cho ngủ lại một đêm rồi nhờ hàng xóm hỏi giúp"
+      outcomes:
+        - weight: 1
+          text: "Đứa trẻ ngủ co trên ghế dài. Sáng ra có một nhà đồng ý nhận nuôi tạm."
+          effects: { relations: 2, money: -0.1 }
+          deeds: [charity]
+
+- id: hist_uk_early_attendance_officer
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, day]
+  title: "Người ghi điểm danh"
+  text: "Người của hội đồng trường đến từng nhà để kiểm tra trẻ có đi học không. Từ nay đi học là điều bắt buộc."
+  when: 'year >= 1880 && year <= 1890 && age >= 5 && age <= 12 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Đến lớp đều mỗi ngày"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc được trang đầu tiên trong cuốn đọc mới. Cô giáo khen bạn trước lớp."
+          effects: { knowledge: 2 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+    - id: second
+      label: "Trốn lớp đi giúp việc ở chợ"
+      outcomes:
+        - weight: 1
+          text: "Bạn kiếm được vài xu. Hôm sau người điểm danh đứng sẵn trước cổng chợ."
+          effects: { money: 0.2, relations: -1 }
+
+- id: hist_uk_early_liverpool_quay_carry
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, rain]
+  title: "Hành lý của người mới đến bến"
+  text: "Một chuyến tàu từ Ireland vừa cập bến Liverpool. Người xuống tàu tay xách nách mang, một số đi tiếp tới nơi khác, một số ở lại."
+  when: 'year >= 1850 && year <= 1855 && age >= 12 && age <= 60 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Khiêng giúp hành lý đến nhà trọ"
+      outcomes:
+        - weight: 1
+          text: "Nhà trọ chật nhưng chủ nhận thêm họ trong đêm. Họ nhét vào tay bạn mấy đồng xu."
+          effects: { relations: 2, money: 0.1 }
+          deeds: [service]
+    - id: second
+      label: "Cho thuê chỗ nằm trong nhà bạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn trải thêm chiếu trong gian bếp. Số tiền thuê cuối tuần giúp cả nhà qua tháng này."
+          effects: { money: 0.3, relations: 1 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+
+- id: hist_uk_early_irish_letter_liverpool
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, envelope]
+  title: "Thư nhờ đón người thân"
+  text: "Một lá thư từ Ireland nhờ bạn đón người thân khi tàu cập bến Liverpool. Họ chưa từng đến thành phố này."
+  when: 'year >= 1850 && year <= 1860 && age >= 16 && age <= 60 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Ra bến đón và dẫn họ về nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng ở cuối bến từ sáng sớm. Khi họ xuống tàu, bạn nhận ra họ ngay nhờ chiếc khăn quàng cũ."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Viết thư chỉ đường đến nhà trọ"
+      outcomes:
+        - weight: 1
+          text: "Họ tự đi tìm, lạc mất nửa ngày. Đến nơi họ mệt nhưng vẫn cảm ơn bạn."
+          effects: { relations: -1 }
+
+- id: hist_uk_early_tea_sample_stall
+  status: draft
+  brief: uk/1850-1900
+  scene: [market, market_stall]
+  title: "Gói trà lẻ ở chợ"
+  text: "Hàng nhập từ nhiều vùng xa cập bến London. Người bán buôn có vài gói trà lẻ giá rẻ cho ai muốn bán lại ở chợ."
+  when: 'year >= 1860 && year <= 1895 && age >= 15 && age <= 60 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Lấy vài gói bán lại ở chợ"
+      outcomes:
+        - weight: 1
+          text: "Bạn bán hết trước trưa. Khách quen dặn bạn để dành gói tới."
+          effects: { money: 0.3 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+    - id: second
+      label: "Ở lại làm việc cũ"
+      outcomes:
+        - weight: 1
+          text: "Việc cũ chắc ăn nhưng chậm. Bạn nghe người bán trà nói rằng gói hàng nào cũng bán hết."
+          effects: { relations: 1 }
+
+- id: hist_uk_early_nursery_rhyme_book
+  status: draft
+  brief: uk/1850-1900
+  scene: [village, hearth]
+  title: "Cuốn thơ cho trẻ ở nhà chung"
+  text: "Người cô cho cả xóm mượn cuốn thơ đồng dao mới xuất bản. Trẻ con nhiều nên mỗi đứa chỉ được nghe một bài."
+  when: 'year >= 1872 && year <= 1894 && age >= 5 && age <= 12 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Thuộc lòng và đọc lại cho các em nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Cả xóm đọc theo bạn. Một đứa nhỏ ngủ gục trên đùi bạn giữa chừng."
+          effects: { knowledge: 2, relations: 2 }
+    - id: second
+      label: "Xin mượn về chép một bài"
+      outcomes:
+        - weight: 1
+          text: "Bạn chép cả đêm. Người cô cho bạn giữ tờ chép."
+          effects: { knowledge: 2 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+
+- id: hist_uk_early_jubilee_square
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [village, summer]
+  title: "Lễ mừng nữ hoàng giữa quảng trường"
+  text: "Làng cùng nhau dựng bàn dài ngoài quảng trường để mừng lễ kỷ niệm của nữ hoàng. Mỗi nhà góp một món."
+  when: 'year >= 1887 && year <= 1897 && age >= 5 && age <= 70 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Góp một món và ngồi chung bàn"
+      outcomes:
+        - weight: 1
+          text: "Bạn được chia ly nước và bánh. Trời nắng, cả làng cười nói đến tối."
+          effects: { relations: 3, happiness: 2, money: -0.1 }
+    - id: second
+      label: "Ở lại làm việc đồng áng"
+      outcomes:
+        - weight: 1
+          text: "Cánh đồng vắng người. Bạn xong sớm hơn mọi năm nhưng không có ai để kể."
+          effects: { money: 0.2, relations: -1 }
+
+- id: hist_uk_early_wife_savings_keeping
+  status: draft
+  brief: uk/1850-1900
+  scene: [village, hearth]
+  title: "Khoản tiền riêng của thím"
+  text: "Người thím nhờ bạn giữ hộ khoản tiền bà để dành. Luật mới cho phép vợ có tài sản riêng, nhưng chồng bà chưa quen."
+  when: 'year >= 1870 && year <= 1895 && age >= 18 && age <= 60 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Giữ hộ và không nói với ai"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất tiền vào hộp thiếc dưới sàn. Mỗi tháng bà ghé qua đếm lại."
+          effects: { relations: 2 }
+          deeds: [service]
+    - id: second
+      label: "Khuyên bà gửi vào quỹ tiết kiệm của bưu điện"
+      outcomes:
+        - weight: 1
+          text: "Bà mở một quyển sổ nhỏ ở quầy. Từ đó bạn đỡ phải giữ hộp thiếc."
+          effects: { relations: 1, knowledge: 1 }
+
+- id: hist_uk_early_sydenham_picnic
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, summer]
+  title: "Lối vào khu triển lãm ở Sydenham"
+  text: "Khu mái kính khổng lồ ở Sydenham đón khách đi chơi cuối tuần. Người bán hàng rong dựng quầy trước cổng."
+  when: 'year >= 1854 && year <= 1900 && age >= 10 && age <= 60 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Bày quầy nước chanh và bánh trước cổng"
+      outcomes:
+        - weight: 1
+          text: "Bạn bán hết trước khi mái kính tối đèn. Có người xin bạn làm hợp đồng cung cấp mỗi cuối tuần."
+          effects: { money: 0.4 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+    - id: second
+      label: "Mua vé vào xem như mọi người"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi qua hàng cây và tượng trong mái kính. Chiều về chân đau nhưng đầu đầy chuyện kể."
+          effects: { happiness: 2, money: -0.1 }
+
+- id: hist_uk_early_crimea_wool
+  status: draft
+  sensitive: true
+  brief: uk/1850-1900
+  scene: [village, winter]
+  title: "Gói len gửi sang chiến trường"
+  text: "Cả làng quyên góp len và bít tất gửi cho binh lính ở Crimea sau những bản tin về mùa đông dài. Người nhận gói đứng ngoài cổng nhà thờ."
+  when: 'year >= 1854 && year <= 1856 && age >= 8 && age <= 70 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Đan thêm đôi bít tất và gửi đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi tên mình vào mảnh vải nhỏ nhét vào đầu ngón. Không biết ai sẽ đi đôi bít tất ấy."
+          effects: { relations: 2 }
+          skills: { craft: 1 }
+          deeds: [charity]
+    - id: second
+      label: "Giữ len cho người nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn đan cho người trong nhà qua mùa đông. Ngoài cổng nhà thờ, bao tải đã đầy."
+          effects: { health: 1, relations: -1 }
+
+- id: hist_uk_early_board_school_seat
+  status: draft
+  brief: uk/1850-1900
+  scene: [city, desk]
+  title: "Chỗ ngồi ở trường của hội đồng"
+  text: "Hội đồng trường mở lớp mới ở thị trấn, nhưng số chỗ còn ít. Hiệu trưởng ghi tên những đứa trẻ sẽ vào học trước."
+  when: 'year >= 1871 && year <= 1880 && age >= 5 && age <= 12 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Xếp hàng sớm để ghi tên"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận chỗ ngồi cạnh cửa sổ. Bảng đen mới còn thơm mùi phấn."
+          effects: { knowledge: 2 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+    - id: second
+      label: "Ở nhà giúp bán hàng cùng cha mẹ"
+      outcomes:
+        - weight: 1
+          text: "Hàng bán đắt hơn khi có bạn đứng cạnh. Người nhà hứa sang năm cho bạn đi học."
+          effects: { money: 0.2, knowledge: -1 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+
+- id: hist_uk_early_pension_post_office
+  status: draft
+  brief: uk/1900-1945
+  scene: [city, day]
+  title: "Lần đầu nhận tiền lương hưu"
+  text: "Bà hàng xóm tuổi đã cao nhận khoản lương hưu đầu tiên ở bưu điện theo luật mới. Bà ngại đi một mình qua phố đông người."
+  when: 'year >= 1909 && year <= 1912 && age >= 10 && age <= 70 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Đi cùng người ấy đến bưu điện"
+      outcomes:
+        - weight: 1
+          text: "Bà đếm đi đếm lại từng đồng. Trên đường về bà mua cho bạn thanh kẹo ở góc phố."
+          effects: { relations: 3, happiness: 1 }
+          deeds: [service]
+    - id: second
+      label: "Dặn bà đi sớm trước giờ đông"
+      outcomes:
+        - weight: 1
+          text: "Bà đi một mình và về muộn. Hôm sau bà kể bà bị lạc đường."
+          effects: { relations: -1 }
+
+- id: hist_uk_early_insurance_stamp_card
+  status: draft
+  brief: uk/1900-1945
+  scene: [city, desk]
+  title: "Con tem bảo hiểm trên tấm thẻ"
+  text: "Luật bảo hiểm quốc gia buộc người làm và chủ cùng đóng góp mỗi tuần. Chủ xưởng dán con tem lên thẻ của từng người, nhưng không phải tuần nào cũng đủ."
+  when: 'year >= 1912 && year <= 1914 && age >= 16 && age <= 65 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Kiểm tra thẻ và nhắc chủ dán đủ tem"
+      outcomes:
+        - weight: 1
+          text: "Chủ lầm bầm nhưng dán bù những tuần thiếu. Bạn bình thản cất thẻ."
+          effects: { money: 0.1, knowledge: 1, heat: 1 }
+    - id: second
+      label: "Để mặc và tin chủ"
+      outcomes:
+        - weight: 1
+          text: "Cuối năm bạn mới phát hiện thiếu vài con tem. Ốm một tuần mà không có khoản trợ cấp."
+          effects: { money: -0.2, health: -1 }
+
+- id: hist_uk_early_suffrage_march
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [city, spring]
+  title: "Đoàn người đòi quyền bầu cử"
+  text: "Một đoàn người cầm biểu ngữ diễu hành qua phố chính, đòi quyền bầu cử cho phụ nữ. Cảnh sát đứng hai bên vỉa hè, một số người la ó."
+  when: 'year >= 1908 && year <= 1913 && age >= 14 && age <= 70 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Đứng xem và ký bản kiến nghị"
+      outcomes:
+        - weight: 1
+          text: "Người phát tờ rơi ghi lại tên bạn. Cả tuần sau bạn nghe tiếng tranh luận trong tiệm bánh."
+          effects: { heat: 1, relations: 1 }
+    - id: second
+      label: "Đóng cửa tiệm cho đến khi đoàn đi qua"
+      outcomes:
+        - weight: 1
+          text: "Trước cửa kính còn dính một mảnh giấy rơi. Bạn nhặt lên, đọc mấy dòng rồi cất vào túi."
+          effects: { money: -0.1, knowledge: 1 }
+
+- id: hist_uk_early_pit_relief_fund
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [village, autumn]
+  title: "Quỹ giúp nhà thợ mỏ sau tai nạn"
+  text: "Một vụ nổ lớn ở mỏ than xứ Wales làm hàng trăm thợ thiệt mạng. Cả vùng quyên góp giúp các gia đình còn lại."
+  when: 'year >= 1913 && year <= 1914 && age >= 10 && age <= 70 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Góp một ngày công vào quỹ"
+      outcomes:
+        - weight: 1
+          text: "Người giữ quỹ ghi tên bạn vào sổ. Mấy tháng sau có thư cảm ơn từ một nhà ở thung lũng."
+          effects: { money: -0.2, relations: 2 }
+          deeds: [charity]
+    - id: second
+      label: "Đi cùng đoàn đến dự lễ tang tập thể"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng cuối hàng suốt buổi. Tiếng chuông làng vọng qua mấy ngọn đồi."
+          effects: { relations: 1, happiness: -2 }
+          deeds: [devotion]
+
+- id: hist_uk_early_recruiting_hall_1914
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [city, day]
+  title: "Phòng tuyển quân ngày đông người"
+  text: "Sau những tờ rao trên tường và giọng người đọc báo ngoài chợ, hàng người xếp trước phòng tuyển quân kéo dài hết một con phố."
+  when: 'year >= 1914 && year <= 1915 && age >= 18 && age <= 40 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Ghi tên tình nguyện"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận phiếu khám sức khỏe và hẹn ngày lên tàu. Người nhà đứng ở sân ga vẫy tay."
+          effects: { renown: 1, health: -1 }
+          skills: { combat: 1 }
+    - id: second
+      label: "Ở lại làm công việc quân sự cần ở hậu phương"
+      outcomes:
+        - weight: 1
+          text: "Bạn vẫn làm ở xưởng, nhưng nhiều người trẻ quanh bạn đã đi. Chỗ trống ở bàn ăn tăng dần."
+          effects: { money: 0.2, relations: -1 }
+
+- id: hist_uk_early_air_raid_night
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [city, night]
+  title: "Tiếng còi trong đêm"
+  text: "Tin có khí cầu địch bay tới. Người trong phố gõ cửa từng nhà, chuông báo vang giữa đêm."
+  when: 'year >= 1915 && year <= 1916 && age >= 5 && age <= 70 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Xuống hầm nhà cùng hàng xóm"
+      outcomes:
+        - weight: 1
+          text: "Cả hầm ngồi sát nhau, không ai nói. Đến sáng bạn nghe tiếng người dọn gạch phía ngoài."
+          effects: { health: -1, relations: 2 }
+    - id: second
+      label: "Đứng ở cửa sổ nhìn lên bầu trời"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy một vệt sáng xa rồi một tiếng nổ xa. Sau đó cả tuần người lớn quở bạn."
+          effects: { heat: 1, knowledge: 1 }
+
+- id: hist_uk_early_munitions_shift
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [city, fire]
+  title: "Ca làm ở xưởng đạn"
+  text: "Xưởng đạn tuyển thêm người làm, kể cả những người chưa từng đứng máy. Tiền công cao, nhưng thuốc nổ làm da tay vàng ra."
+  when: 'year >= 1915 && year <= 1918 && age >= 17 && age <= 50 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Nhận việc ở dây chuyền"
+      outcomes:
+        - weight: 1
+          text: "Bạn học cách xếp vỏ đạn thật nhanh. Cuối tuần nhận phong bì dày hơn hẳn bao giờ."
+          effects: { money: 0.5, health: -2 }
+          skills: { craft: 1 }
+    - id: second
+      label: "Giữ việc cũ gần nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn về nhà mỗi tối không mùi thuốc. Phong bì lương mỏng hơn."
+          effects: { money: 0.1, health: 1 }
+
+- id: hist_uk_early_tribunal_notice
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [city, desk]
+  title: "Giấy gọi theo luật nghĩa vụ"
+  text: "Từ năm 1916, người trong độ tuổi quy định bị gọi nhập ngũ theo luật. Luật cho phép nộp đơn miễn vì lý do lương tâm, nhưng phải ra trình bày trước hội đồng."
+  when: 'year >= 1916 && year <= 1918 && age >= 18 && age <= 41 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Trình diện đúng ngày"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận quân phục và hàng ngày tập đội ngũ. Cả xóm ra đón bạn ở sân ga."
+          effects: { health: -1, renown: 1 }
+          skills: { combat: 1 }
+    - id: second
+      label: "Nộp đơn xin miễn vì lương tâm và ra trình bày"
+      outcomes:
+        - weight: 1
+          text: "Hội đồng hỏi nhiều câu. Bạn nhận ra họ không dễ tin bạn."
+          effects: { heat: 2, relations: -2 }
+          skills: { persuasion: 1 }
+
+- id: hist_uk_early_butter_queue
+  status: draft
+  brief: uk/1900-1945
+  scene: [city, winter]
+  title: "Hàng người xếp mua bơ"
+  text: "Cuối chiến tranh, thực phẩm khan hiếm và có nơi bắt đầu chia theo khẩu phần. Hàng người trước cửa tiệm bơ dài từ tinh mơ."
+  when: 'year >= 1917 && year <= 1919 && age >= 8 && age <= 70 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Đứng giữ chỗ giúp người già trong hàng"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng ba tiếng. Bà cụ cảm ơn và nhường bạn phần bơ nhỏ nhất."
+          effects: { relations: 2, health: -1 }
+          deeds: [service]
+    - id: second
+      label: "Về nhà và nhờ người thân đứng thay"
+      outcomes:
+        - weight: 1
+          text: "Người thân đứng hết lượt và về tay không. Bữa tối đó nhà bạn ăn bánh khô."
+          effects: { happiness: -1, relations: -1 }
+
+- id: hist_uk_early_influenza_street
+  status: draft
+  brief: uk/1900-1945
+  scene: [city, autumn]
+  title: "Phố có nhiều nhà đóng cửa"
+  text: "Cúm lan nhanh trong phố. Nhiều nhà đóng chặt, người đưa sữa để chai trước cửa nhưng không ai ra nhận."
+  when: 'year >= 1918 && year <= 1919 && age >= 8 && age <= 70 && polity == "uk_gb_ireland"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Mang sữa và bánh vào cho nhà bên cạnh"
+      outcomes:
+        - weight: 1
+          text: "Bạn để đồ trên bậc cửa và gõ ba tiếng. Cửa mở hé, một bàn tay run run lấy đồ vào."
+          effects: { relations: 2, health: -2 }
+          deeds: [service]
+    - id: second
+      label: "Đóng cửa ở nhà và tránh tiếp xúc"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà bạn khỏe mạnh suốt đợt dịch. Nhưng nhà bên không thấy ai ra hóng nắng."
+          effects: { health: 1, relations: -1 }
+
+- id: hist_uk_early_school_leaving_age
+  status: draft
+  brief: uk/1900-1945
+  scene: [city, desk]
+  title: "Lên lớp đến mười bốn tuổi"
+  text: "Luật giáo dục mới giữ trẻ ở lớp đến mười bốn tuổi. Nhiều nhà cần người đi làm sớm để phụ tiền nhà."
+  when: 'year >= 1918 && year <= 1922 && age >= 11 && age <= 14 && polity in ["uk_gb_ireland","uk_gb_ni"]'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Ở lại lớp đến hết hạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc thêm hai cuốn sách mỗi tháng. Cô giáo viết thư giới thiệu bạn đi học nghề."
+          effects: { knowledge: 3, money: -0.1 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+    - id: second
+      label: "Xin làm bán thời gian sau giờ học"
+      outcomes:
+        - weight: 1
+          text: "Bạn giao hàng cho tiệm tạp hóa lúc chiều. Tiền lương nhỏ nhưng đều."
+          effects: { money: 0.2, knowledge: 1 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+
+- id: hist_uk_early_council_house_application
+  status: draft
+  brief: uk/1900-1945
+  scene: [village, desk]
+  title: "Đơn thuê nhà do hội đồng xây"
+  text: "Hội đồng bắt đầu xây các dãy nhà cho thuê giá thấp, mỗi nhà có vườn nhỏ. Người nộp đơn phải qua một buổi phỏng vấn."
+  when: 'year >= 1919 && year <= 1925 && age >= 20 && age <= 60 && polity in ["uk_gb_ireland","uk_gb_ni"]'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Nộp đơn và đi phỏng vấn"
+      outcomes:
+        - weight: 1
+          text: "Bạn chuẩn bị giấy tờ cả buổi tối. Mấy tháng sau có thư báo bạn được xếp vào danh sách."
+          effects: { knowledge: 1, happiness: 1 }
+    - id: second
+      label: "Ở lại căn phòng thuê hiện tại"
+      outcomes:
+        - weight: 1
+          text: "Phòng thuê cũ rẻ hơn, nhưng chủ vừa báo sẽ tăng tiền thuê vào mùa thu."
+          effects: { money: -0.1 }
+
+- id: hist_uk_early_empire_settlement_poster
+  status: draft
+  brief: uk/1900-1945
+  scene: [city, envelope]
+  title: "Tờ rao đi lập nghiệp xa"
+  text: "Chính phủ hỗ trợ một phần tiền tàu cho người sang Canada hay Úc lập nghiệp. Tờ rao dán đầy ở bưu cục."
+  when: 'year >= 1922 && year <= 1930 && age >= 18 && age <= 40 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Đăng ký chuyến đi được hỗ trợ"
+      outcomes:
+        - weight: 1
+          text: "Bạn thu xếp đồ trong hai hòm gỗ. Ở bến, người nhà đứng thành hàng im lặng."
+          effects: { money: -0.3, relations: -2, happiness: 1 }
+    - id: second
+      label: "Ở lại và tìm việc gần nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi nộp đơn nhiều nơi. Người ta bảo cần người nhưng chỉ nhận sau mùa đông."
+          effects: { relations: 2, money: -0.1 }
+
+- id: hist_uk_early_strike_soup_kitchen
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [village, winter]
+  title: "Bếp súp cho nhà thợ mỏ"
+  text: "Mỏ đóng cửa nhiều tuần vì cuộc tranh chấp về tiền công và giờ làm. Cả vùng lập bếp súp chung cho trẻ em ở các nhà thợ."
+  when: 'year >= 1926 && year <= 1926 && age >= 10 && age <= 70 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Góp rau và khoai vào bếp chung"
+      outcomes:
+        - weight: 1
+          text: "Cả xóm xếp hàng nhận súp. Bạn nghe những đứa trẻ đếm số muỗng."
+          effects: { money: -0.1, relations: 3 }
+          deeds: [charity]
+    - id: second
+      label: "Đi làm việc khác ở thị trấn xa"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang về ít tiền hơn bình thường, nhưng nhà vẫn có bữa. Có người ngoái nhìn khi bạn qua cổng làng."
+          effects: { money: 0.2, relations: -2 }
+
+- id: hist_uk_early_means_test_visit
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [city, desk]
+  title: "Người đến hỏi thu nhập trong nhà"
+  text: "Người của hội đồng đến nhà hỏi từng khoản thu nhập để quyết định mức trợ cấp thất nghiệp. Trong ngăn kéo có khoản tiền công nhỏ của một người trong nhà."
+  when: 'year >= 1931 && year <= 1938 && age >= 20 && age <= 65 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Khai đủ từng khoản"
+      outcomes:
+        - weight: 1
+          text: "Phần trợ cấp bị cắt một nửa. Người viên chức không nhìn vào mắt bạn."
+          effects: { money: -0.3, knowledge: 1 }
+    - id: second
+      label: "Giấu khoản tiền nhỏ trong ngăn kéo"
+      outcomes:
+        - weight: 1
+          text: "Trợ cấp giữ nguyên, nhưng cả tuần bạn đứng ngồi không yên mỗi khi có tiếng gõ cửa."
+          effects: { money: 0.2, heat: 2, happiness: -1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: hist_uk_early_jarrow_marchers
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [village, rain]
+  title: "Đoàn người đi bộ xuống thủ đô"
+  text: "Một đoàn thợ thất nghiệp từ thị trấn đóng tàu đi bộ về London đưa bản kiến nghị. Họ nghỉ qua đêm ở làng bạn."
+  when: 'year >= 1936 && year <= 1936 && age >= 12 && age <= 70 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Đem nước nóng và bánh ra cho họ"
+      outcomes:
+        - weight: 1
+          text: "Bạn rót trà trong sân nhà thờ. Một người đàn ông mang giày thủng đáy cảm ơn bạn."
+          effects: { relations: 2, money: -0.1 }
+          deeds: [charity]
+    - id: second
+      label: "Đứng ở cửa nhìn họ đi qua"
+      outcomes:
+        - weight: 1
+          text: "Đoàn đi thành hàng, giọng hát nhỏ. Sau đó bạn nghĩ mãi về những đôi giày ấy."
+          effects: { happiness: -1, knowledge: 1 }
+
+- id: hist_uk_early_paid_week_seaside
+  status: draft
+  brief: uk/1900-1945
+  scene: [city, summer]
+  title: "Một tuần nghỉ có lương"
+  text: "Luật mới cho phép nhiều người được nghỉ một tuần có lương. Cả nhà bạn đang nghĩ nên đi biển hay dành tiền sửa mái nhà."
+  when: 'year >= 1938 && year <= 1939 && age >= 18 && age <= 65 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Đi biển một tuần"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi trên ghế bố ở bãi cát. Chuyến tàu về chật nhưng ai cũng đỏ ửng vì nắng."
+          effects: { happiness: 3, money: -0.2 }
+    - id: second
+      label: "Dành tiền sửa mái nhà"
+      outcomes:
+        - weight: 1
+          text: "Mưa tháng sau không còn rỉ xuống bếp. Bạn nhìn tấm vé tàu biển trên báo rồi gấp lại."
+          effects: { money: -0.1, health: 1 }
+          skills: { craft: 1 }
+
+- id: hist_uk_early_gas_mask_fitting
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [city, desk]
+  title: "Buổi phát mặt nạ phòng độc"
+  text: "Hội đồng phát mặt nạ phòng độc ở trường học. Mỗi người phải thử đeo và nghe người phụ trách hướng dẫn."
+  when: 'year >= 1938 && year <= 1939 && age >= 3 && age <= 70 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Thử đeo và tập thở cùng người nhà"
+      outcomes:
+        - weight: 1
+          text: "Mặt nạ mùi cao su, kính mờ đi vì hơi thở. Bạn tập đủ ba lần trước khi về."
+          effects: { knowledge: 1, happiness: -1 }
+    - id: second
+      label: "Cất hộp vào tủ và để đó"
+      outcomes:
+        - weight: 1
+          text: "Hộp nằm im dưới gầm cầu thang. Hàng xóm hỏi bạn có biết chỗ cất không."
+          effects: { health: -1 }
+
+- id: hist_uk_early_evacuee_host
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [village, autumn]
+  title: "Nhà bạn được xếp nhận trẻ sơ tán"
+  text: "Hội đồng đến từng nhà trong làng, hỏi có thể nhận trẻ từ thành phố về ở không. Phòng nhà bạn vừa đủ cho một giường."
+  when: 'year >= 1939 && year <= 1940 && age >= 18 && age <= 70 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Nhận một đứa trẻ về ở"
+      outcomes:
+        - weight: 1
+          text: "Đứa trẻ mang theo tấm thẻ buộc ở áo và chiếc túi nhỏ. Mấy tuần sau nó mới chịu cười."
+          effects: { relations: 3, money: -0.1 }
+          deeds: [charity]
+    - id: second
+      label: "Xin từ chối vì chỗ chật"
+      outcomes:
+        - weight: 1
+          text: "Hội đồng ghi tên bạn vào danh sách sau. Cả xóm biết nhà bạn không nhận."
+          effects: { relations: -2 }
+
+- id: hist_uk_early_fire_watch_roof
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [city, night]
+  title: "Phiên trực canh lửa trên mái"
+  text: "Phố lập đội thay phiên canh lửa trên mái nhà trong những đêm có oanh tạc. Họ cần thêm người cầm xô cát và bơm nước."
+  when: 'year >= 1940 && year <= 1941 && age >= 16 && age <= 65 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Ghi tên vào phiên đêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi trên mái giữa tiếng còi. Có đêm bạn dập được ba đốm lửa nhỏ trước khi chúng lan."
+          effects: { renown: 1, health: -1, relations: 2 }
+          deeds: [service]
+    - id: second
+      label: "Ở dưới hầm với người nhà"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà ngồi sát nhau nghe tiếng nổ xa. Sáng ra nhà bên cạnh mất mái."
+          effects: { health: 1, relations: -1 }
+
+- id: hist_uk_early_land_army_form
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [village, spring]
+  title: "Đơn vào đội làm ruộng thời chiến"
+  text: "Chính phủ tuyển người trẻ làm ruộng thay cho những người đã nhập ngũ. Chỗ ở là nhà trọ chung gần trang trại."
+  when: 'year >= 1939 && year <= 1945 && age >= 17 && age <= 40 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Nộp đơn vào đội làm ruộng"
+      outcomes:
+        - weight: 1
+          text: "Bạn học cách cầm liềm, cho bò ăn và dậy từ sáng sớm. Cuối tuần da tay chai cứng."
+          effects: { health: 1, money: 0.2, relations: 1 }
+          skills: { craft: 1 }
+          deeds: [service]
+    - id: second
+      label: "Ở lại việc ở xưởng"
+      outcomes:
+        - weight: 1
+          text: "Việc ở xưởng nhiều giờ nhưng gần nhà. Bạn nghe người ngoài đồng kể về mùa gặt khó khăn."
+          effects: { money: 0.2 }
+
+- id: hist_uk_early_small_boat_dunkirk
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [city, summer]
+  title: "Con thuyền nhỏ ở bến"
+  text: "Tin từ bờ biển bên kia eo biển báo quân đang chờ được đưa về. Những chiếc thuyền nhỏ, kể cả thuyền đánh cá và thuyền chơi, được gọi ra khơi."
+  when: 'year >= 1940 && year <= 1940 && age >= 18 && age <= 65 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Cùng người chủ thuyền ra khơi"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng ở đuôi thuyền và kéo người từ mặt nước lên. Khi trở về đã sáng bạch."
+          effects: { health: -2, renown: 2 }
+          deeds: [service]
+    - id: second
+      label: "Ở bến giữ nước và chăn cho người trở về"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng trên bến cả đêm. Từng chiếc thuyền cập vào, từng khuôn mặt xám tro."
+          effects: { relations: 2, health: -1 }
+          deeds: [service]
+
+- id: hist_uk_early_beveridge_report
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [city, hearth]
+  title: "Bản báo cáo về an sinh"
+  text: "Bản báo cáo đề xuất kế hoạch bảo vệ mọi người khỏi bệnh tật, thất nghiệp và già yếu bán hết nhẵn trong mấy ngày. Cả xóm tranh nhau đọc."
+  when: 'year >= 1942 && year <= 1945 && age >= 18 && age <= 70 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Đọc cùng cả xóm và bàn về từng mục"
+      outcomes:
+        - weight: 1
+          text: "Mọi người tranh luận suốt buổi. Bạn ghi lại những chỗ khiến mọi người hoài nghi nhất."
+          effects: { knowledge: 2, relations: 2 }
+          skills: { persuasion: 1 }
+          deeds: [study]
+    - id: second
+      label: "Mua một bản và giữ cho riêng nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc từng trang vào buổi tối. Cả nhà ngồi nghe bạn đọc vài đoạn."
+          effects: { knowledge: 2 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+
+- id: hist_uk_early_street_party_1945
+  status: draft
+  sensitive: true
+  brief: uk/1900-1945
+  scene: [city, summer]
+  title: "Bàn tiệc dài giữa phố"
+  text: "Hết chiến tranh ở châu Âu, cả phố kê bàn ra giữa đường làm tiệc. Mỗi nhà góp phần bánh và đường dành dụm từ khẩu phần."
+  when: 'year >= 1945 && year <= 1945 && age >= 3 && age <= 75 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Góp phần bánh và ngồi chung bàn"
+      outcomes:
+        - weight: 1
+          text: "Bạn chia nhau từng lát bánh nhỏ. Cả phố hát đến tối, kể cả những người ít khi nói chuyện."
+          effects: { relations: 3, happiness: 3, money: -0.1 }
+    - id: second
+      label: "Đi thăm người nhà chưa về"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi qua những bàn tiệc rộn ràng để đến nhà người đang chờ tin. Hai người ngồi lặng bên cửa sổ."
+          effects: { relations: 2, happiness: -1 }
+
+- id: hist_uk_early_ration_swap_sugar
+  status: draft
+  brief: uk/1900-1945
+  scene: [city, hearth]
+  title: "Đổi phần đường lấy phần bơ"
+  text: "Hàng xóm đề nghị đổi phần đường trong sổ khẩu phần của họ lấy phần bơ của bạn. Cả hai đều thiếu một thứ."
+  when: 'year >= 1940 && year <= 1945 && age >= 14 && age <= 70 && polity == "uk_gb_ni"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Đổi cho vừa cả hai"
+      outcomes:
+        - weight: 1
+          text: "Hai nhà đều có bữa tối đủ vị. Từ đó họ để dành cho bạn nhiều thứ nhỏ nhặt khác."
+          effects: { relations: 2, happiness: 1 }
+          deeds: [trade]
+    - id: second
+      label: "Giữ phần của nhà mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ nguyên phần, nhưng thấy hàng xóm đi ngang với vẻ hơi ngượng."
+          effects: { relations: -1 }

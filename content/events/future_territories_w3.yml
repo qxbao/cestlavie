@@ -1,0 +1,1065 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Wave 3 draft cards for the 2025-2075 Territory sets of the USA, the UK and Russia.
+
+# usa/2025-2075
+
+- id: future_terr_w3_usa_closet_rail
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, hearth]
+  title: "Thanh treo áo ở hành lang"
+  text: "Nhà có bà, bố mẹ và các cháu sống chung. Tủ hành lang chật, mỗi người một nửa thanh treo áo."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 70 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Chia lại thanh treo theo mùa"
+      outcomes:
+        - weight: 1
+          text: "Mùa nào đồ của người ấy ở phía ngoài. Cả nhà bỏ bớt vài món cũ."
+          effects: { relations: 2 }
+    - id: second
+      label: "Giữ chỗ của mình, đề nghị mua thêm giá treo"
+      outcomes:
+        - weight: 1
+          text: "Giá mới ở góc phòng mất mấy tuần mới lắp xong. Cả nhà góp tiền mua chung."
+          effects: { happiness: 1, money: -0.2 }
+
+- id: future_terr_w3_usa_two_shifts
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, hearth]
+  title: "Bữa tối của hai ca làm"
+  text: "Bố mẹ làm hai ca khác nhau, ông bà ăn sớm. Chỉ cuối tuần cả nhà mới có thể ngồi chung một bàn."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 60 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Dọn bàn cho cả nhà ngồi một bữa cuối tuần"
+      outcomes:
+        - weight: 1
+          text: "Món ăn nguội dần vì ai cũng muốn kể chuyện. Cả nhà hẹn bữa sau."
+          effects: { relations: 3 }
+    - id: second
+      label: "Để mỗi người ăn theo giờ của mình"
+      outcomes:
+        - weight: 1
+          text: "Ai cũng ăn đủ bữa. Bàn ăn vắng người hơn."
+          effects: { health: 1, relations: -1 }
+
+- id: future_terr_w3_usa_recording_hour
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, desk]
+  title: "Một giờ ghi âm ở phòng họp"
+  text: "Thư viện cho đặt phòng để ghi lại lời kể của người lớn tuổi. Ông cụ hàng xóm muốn kể về xưởng cũ nhưng ngại micro."
+  when: 'year >= 2025 && year <= 2075 && age >= 15 && age <= 75 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Ngồi cạnh và hỏi từng câu ngắn"
+      outcomes:
+        - weight: 1
+          text: "Ông kể đến cuối buổi, và bạn nhận được bản sao."
+          effects: { knowledge: 2, relations: 2 }
+          deeds: [study]
+    - id: second
+      label: "Để ông tự nói, bạn chỉ chỉnh máy"
+      outcomes:
+        - weight: 1
+          text: "Bản thu rõ nhưng ngắn. Ông hứa kể thêm lần sau."
+          effects: { knowledge: 1 }
+
+- id: future_terr_w3_usa_street_photo
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, desk]
+  title: "Dãy nhà trong tấm ảnh cũ"
+  text: "Thư viện treo ảnh phố cũ để cư dân nhận diện. Bạn nghĩ mình nhận ra cửa hàng ở góc, dù không chắc năm nào."
+  when: 'year >= 2025 && year <= 2075 && age >= 15 && age <= 75 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Ghi phần chắc và đánh dấu chỗ chưa chắc"
+      outcomes:
+        - weight: 1
+          text: "Thủ thư ghi chú theo bạn. Vài tuần sau có người sửa một chi tiết."
+          effects: { knowledge: 2, renown: 1 }
+    - id: second
+      label: "Ghi luôn cả năm bạn đoán"
+      outcomes:
+        - weight: 1
+          text: "Tấm ảnh được dán nhãn nhanh. Sau đó có người phải đính chính."
+          effects: { knowledge: 1, relations: -1 }
+
+- id: future_terr_w3_usa_shared_court
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, day]
+  title: "Hai nhóm một sân"
+  text: "Sân thể thao của khu đặt trước theo giờ, nhưng buổi chiều có cả đội thiếu niên lẫn người đến chơi tự do. Bảng lịch ghi chồng giờ."
+  when: 'year >= 2025 && year <= 2075 && age >= 12 && age <= 60 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Chia nửa giờ cho mỗi bên"
+      outcomes:
+        - weight: 1
+          text: "Cả hai bên chơi ngắn hơn nhưng không ai phải đi."
+          effects: { relations: 3 }
+    - id: second
+      label: "Giữ nguyên lịch đặt của đội bạn"
+      outcomes:
+        - weight: 1
+          text: "Đội bạn chơi trọn buổi. Nhóm kia đứng chờ ngoài vạch."
+          effects: { happiness: 2, relations: -1 }
+
+- id: future_terr_w3_usa_sidewalk_lip
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, day]
+  title: "Mép vỉa hè nhô lên"
+  text: "Một đoạn vỉa hè nứt, mép gạch nhô lên làm xe lăn của người hàng xóm khó qua. Nhiều người đi ngang, ít ai dừng."
+  when: 'year >= 2025 && year <= 2075 && age >= 10 && age <= 80 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Báo cho nơi quản lý, kèm ảnh và địa điểm"
+      outcomes:
+        - weight: 1
+          text: "Vài tuần sau có đội đến vá. Người hàng xóm đi qua đoạn ấy không phải vòng."
+          effects: { relations: 2 }
+          deeds: [service]
+    - id: second
+      label: "Đặt tạm một tấm ván dốc nhẹ"
+      outcomes:
+        - weight: 1
+          text: "Xe lăn qua được ngay, nhưng tấm ván hơi trượt. Bạn phải ra kiểm tra mỗi ngày."
+          effects: { relations: 2, health: -1 }
+          skills: { craft: 1 }
+
+- id: future_terr_w3_usa_garden_heat
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, summer]
+  title: "Lịch tưới những ngày nóng"
+  text: "Vườn cộng đồng có lịch tưới luân phiên. Đến lượt bạn thì nắng gắt kéo dài hơn mọi năm, mà vòi nước ở khá xa."
+  when: 'year >= 2025 && year <= 2075 && age >= 12 && age <= 75 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Tưới từ sáng sớm, cả phần của người đi vắng"
+      outcomes:
+        - weight: 1
+          text: "Luống nhà bên xanh trở lại. Họ để giỏ cà chua trước ô của bạn."
+          effects: { relations: 3, health: -1 }
+          deeds: [service]
+    - id: second
+      label: "Chỉ tưới đúng phần của mình"
+      outcomes:
+        - weight: 1
+          text: "Luống bạn tốt. Vài luống phía cuối héo đi."
+          effects: { happiness: 1 }
+
+- id: future_terr_w3_usa_garden_halfplot
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, spring]
+  title: "Ô vườn chia đôi"
+  text: "Một gia đình mới chuyển đến xin trồng chung ô vườn của bạn vì danh sách chờ ô còn dài. Họ chưa trồng rau bao giờ."
+  when: 'year >= 2025 && year <= 2075 && age >= 15 && age <= 75 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Chia nửa ô và chỉ họ cách làm đất"
+      outcomes:
+        - weight: 1
+          text: "Hai nhà gieo cùng đợt. Cuối mùa họ mang ra một món lạ để cả vườn nếm."
+          effects: { relations: 4, knowledge: 1 }
+          deeds: [service]
+    - id: second
+      label: "Chỉ cho mượn dụng cụ, giữ nguyên ô"
+      outcomes:
+        - weight: 1
+          text: "Họ cảm ơn rồi đứng vào danh sách chờ. Bạn giữ trọn ô của mình."
+          effects: { relations: 1, happiness: 1 }
+
+- id: future_terr_w3_usa_flute_chip
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, desk]
+  title: "Cây sáo mượn của trường"
+  text: "Trường cho mượn nhạc cụ theo học kỳ. Cây sáo bạn đang giữ bị mẻ một lỗ, và sắp đến lúc phải trả."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 17 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Báo thầy ngay và xin chỉ cách giữ"
+      outcomes:
+        - weight: 1
+          text: "Thầy sửa lại trong ngày và dặn lau sau mỗi buổi tập."
+          effects: { knowledge: 1, relations: 1 }
+    - id: second
+      label: "Tự dán lại bằng băng keo"
+      outcomes:
+        - weight: 1
+          text: "Cây sáo kêu được vài hôm rồi hỏng hẳn. Thầy mất mấy buổi để sửa."
+          effects: { happiness: -1 }
+
+- id: future_terr_w3_usa_drum_gap
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, night]
+  title: "Buổi tập thiếu một người"
+  text: "Nhóm nhạc cộng đồng tập ở hội trường thuê theo giờ. Tối nay thiếu người chơi trống, mà buổi biểu diễn chỉ còn một tuần."
+  when: 'year >= 2025 && year <= 2075 && age >= 14 && age <= 75 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Nhận thế chỗ và học nhịp trong một tuần"
+      outcomes:
+        - weight: 1
+          text: "Bạn đánh lệch nhịp vài lần, nhưng cả nhóm cười rồi chơi tiếp."
+          effects: { relations: 3, renown: 1 }
+          skills: { craft: 1 }
+    - id: second
+      label: "Giới thiệu một người bạn"
+      outcomes:
+        - weight: 1
+          text: "Người bạn đến muộn nhưng giữ được nhịp. Nhóm mời bạn ngồi cạnh hàng sau."
+          effects: { relations: 2 }
+
+- id: future_terr_w3_usa_old_radio
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, hearth]
+  title: "Chiếc radio của ông"
+  text: "Buổi sửa đồ cộng đồng có người tình nguyện hướng dẫn. Bạn mang chiếc radio cũ của ông, đã im lặng nhiều năm."
+  when: 'year >= 2025 && year <= 2075 && age >= 12 && age <= 75 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Cùng một tình nguyện viên tháo máy ra"
+      outcomes:
+        - weight: 1
+          text: "Radio kêu lại sau một giờ. Bạn học được cách đo mạch."
+          effects: { knowledge: 2, relations: 2 }
+          skills: { craft: 1 }
+    - id: second
+      label: "Nhờ họ sửa, bạn đứng xem"
+      outcomes:
+        - weight: 1
+          text: "Họ sửa xong nhanh. Bạn không rõ lỗi nằm ở đâu."
+          effects: { happiness: 2 }
+
+- id: future_terr_w3_usa_ladder_loan
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, spring]
+  title: "Chiếc thang ở thư viện dụng cụ"
+  text: "Thư viện dụng cụ cho mượn thang trong ba ngày. Máng xối nhà bạn đầy lá, và nhà bên cũng cần thang."
+  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 75 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Mượn cùng nhà bên, làm hai nhà trong một buổi"
+      outcomes:
+        - weight: 1
+          text: "Hai máng xối sạch trong buổi sáng. Hàng xóm mời bạn ly nước mát."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Mượn một mình và giữ đủ ba ngày"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm kỹ cả mái. Nhà bên phải đợi sang tuần."
+          effects: { happiness: 2, relations: -1 }
+
+- id: future_terr_w3_usa_dawn_count
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, spring]
+  title: "Bảng đếm chim buổi sáng"
+  text: "Nhóm tình nguyện đếm chim trong công viên khu phố. Bạn thấy một con lạ, nhưng trời chưa đủ sáng."
+  when: 'year >= 2025 && year <= 2075 && age >= 10 && age <= 80 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Ghi là chưa rõ, kèm mô tả"
+      outcomes:
+        - weight: 1
+          text: "Người phụ trách xem rồi hỏi thêm. Bạn học được cách mô tả."
+          effects: { knowledge: 2 }
+    - id: second
+      label: "Đoán một cái tên quen thuộc"
+      outcomes:
+        - weight: 1
+          text: "Số liệu có thêm một dòng không chắc. Về sau có người sửa lại."
+          effects: { knowledge: 1, relations: -1 }
+
+- id: future_terr_w3_usa_cool_room
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, summer]
+  title: "Ngày nóng ở phòng họp thư viện"
+  text: "Một ngày nắng gắt, thư viện mở phòng họp có quạt cho người cần chỗ mát. Một cụ già ngồi sát cửa ra vào."
+  when: 'year >= 2025 && year <= 2075 && age >= 12 && age <= 80 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Đổi chỗ để cụ ngồi sát quạt"
+      outcomes:
+        - weight: 1
+          text: "Cụ kể chuyện nhà cho bạn nghe suốt buổi."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Giữ chỗ gần quạt, nhờ nhân viên giúp cụ"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên xếp ghế cho cụ. Bạn đọc nốt chương sách đang dở."
+          effects: { knowledge: 1, relations: 1 }
+
+- id: future_terr_w3_usa_newcomer_homework
+  status: draft
+  brief: usa/2025-2075
+  scene: [western_street, desk]
+  title: "Bài tập của cháu nhà mới"
+  text: "Gia đình vừa chuyển từ nước khác đến ở cùng tầng. Đứa con học lớp bốn nhờ bạn đọc giúp phần hướng dẫn làm bài."
+  when: 'year >= 2025 && year <= 2075 && age >= 14 && age <= 75 && polity == "usa"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Ngồi cùng cháu ở thư viện sau giờ học"
+      outcomes:
+        - weight: 1
+          text: "Sau vài buổi, cháu đọc trôi hơn. Cha mẹ cháu gửi bạn hộp bánh."
+          effects: { relations: 3, knowledge: 1 }
+          deeds: [service]
+    - id: second
+      label: "Chỉ chỗ có lớp học thêm rồi về"
+      outcomes:
+        - weight: 1
+          text: "Họ tìm được lớp vào tuần sau. Bạn gặp họ ở hành lang và chào nhau."
+          effects: { relations: 1 }
+
+# uk/2025-2075
+
+- id: future_terr_w3_uk_towpath_branch
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, day]
+  title: "Cành gãy trên lối ven kênh"
+  text: "Sau trận gió, lối đi ven kênh đầy cành gãy. Tình nguyện viên của quỹ bảo tồn kênh đang dọn, thiếu người cầm cưa nhỏ."
+  when: 'year >= 2025 && year <= 2075 && age >= 12 && age <= 80 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Nhận phần cắt cành nhỏ cùng nhóm"
+      outcomes:
+        - weight: 1
+          text: "Buổi sáng lối đi sạch. Bạn được một cốc trà nóng."
+          effects: { relations: 2, health: -1 }
+          deeds: [service]
+    - id: second
+      label: "Chỉ gom cành vào đống"
+      outcomes:
+        - weight: 1
+          text: "Việc nhẹ hơn, đống cành cao dần. Người cầm cưa cảm ơn qua vai."
+          effects: { relations: 1 }
+
+- id: future_terr_w3_uk_towpath_water
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, rain]
+  title: "Mực nước sau mưa lớn"
+  text: "Sau nhiều ngày mưa, nước dâng gần mép lối ven kênh. Có biển báo tạm, nhưng ai đó đã gỡ ra khỏi cột."
+  when: 'year >= 2025 && year <= 2075 && age >= 10 && age <= 80 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Dựng lại biển và báo nhóm trông kênh"
+      outcomes:
+        - weight: 1
+          text: "Biển đứng lại. Hôm sau nước rút."
+          effects: { relations: 2, knowledge: 1 }
+          deeds: [service]
+    - id: second
+      label: "Đi vòng sang lối khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn tránh được chỗ trơn. Người đi sau suýt trượt chân."
+          effects: { happiness: -1 }
+
+- id: future_terr_w3_uk_seed_swap
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, spring]
+  title: "Hạt đổi hạt ở khu vườn"
+  text: "Hội vườn chia ô tổ chức buổi đổi hạt giống. Bạn có túi hạt đậu thừa, còn người bên cạnh có hạt hoa lạ."
+  when: 'year >= 2025 && year <= 2075 && age >= 12 && age <= 80 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Đổi ngang, kèm lời dặn cách gieo"
+      outcomes:
+        - weight: 1
+          text: "Cả hai về với hạt mới. Mùa sau hoa nở cạnh luống đậu."
+          effects: { relations: 2, knowledge: 1 }
+    - id: second
+      label: "Giữ hạt đậu, mua hạt hoa ở cửa hàng"
+      outcomes:
+        - weight: 1
+          text: "Hoa lên đủ, nhưng bạn không còn gì để đổi với người bạn mới."
+          effects: { happiness: 1, money: -0.1 }
+
+- id: future_terr_w3_uk_elder_bed
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, summer]
+  title: "Luống đất của người đã yếu"
+  text: "Một cụ trong hội vườn đã lâu không đứng được lâu. Luống của cụ cỏ mọc cao, mà hội sắp kiểm tra các ô."
+  when: 'year >= 2025 && year <= 2075 && age >= 14 && age <= 80 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Rủ vài người dọn luống giúp cụ"
+      outcomes:
+        - weight: 1
+          text: "Luống sạch trong buổi chiều. Cụ đứng xem rồi chỉ bạn cách tỉa dâu."
+          effects: { relations: 3, knowledge: 1 }
+          deeds: [service]
+    - id: second
+      label: "Nhắc hội cho cụ thêm thời gian"
+      outcomes:
+        - weight: 1
+          text: "Hội đồng ý và dán lại lịch. Luống vẫn chưa ai dọn."
+          effects: { relations: 1 }
+
+- id: future_terr_w3_uk_kettle_fix
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, hearth]
+  title: "Ấm đun nước chập chờn"
+  text: "Điểm sửa đồ cộng đồng có bàn đồ điện và dụng cụ dùng chung. Chiếc ấm đun nước của nhà bạn lúc nóng lúc không."
+  when: 'year >= 2025 && year <= 2075 && age >= 12 && age <= 80 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Ngồi cùng tình nguyện viên để tìm lỗi"
+      outcomes:
+        - weight: 1
+          text: "Dây điện gãy ở đầu phích. Bạn tự nối lại bằng dụng cụ mượn."
+          effects: { knowledge: 2, relations: 1 }
+          skills: { craft: 1 }
+    - id: second
+      label: "Để lại ấm rồi quay về sau"
+      outcomes:
+        - weight: 1
+          text: "Ấm sửa xong khi bạn quay lại. Bạn mua tặng điểm sửa đồ một gói trà."
+          effects: { relations: 1, money: -0.1 }
+
+- id: future_terr_w3_uk_drill_turn
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, day]
+  title: "Chiếc máy khoan dùng chung"
+  text: "Thư viện đồ dùng cho mượn máy khoan vài ngày. Bạn cần khoan hai lỗ trên tường, người hàng xóm cần khoan nhiều hơn."
+  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 80 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Nhường lượt trước cho hàng xóm"
+      outcomes:
+        - weight: 1
+          text: "Hàng xóm khoan xong trong buổi sáng. Hôm sau bạn nhận máy."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Mượn trước và trả đúng hạn"
+      outcomes:
+        - weight: 1
+          text: "Bạn khoan xong rồi trả sớm. Hàng xóm nhận máy sau một ngày."
+          effects: { happiness: 2, relations: -1 }
+
+- id: future_terr_w3_uk_audio_story
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, hearth]
+  title: "Truyện nói cho ông nghe"
+  text: "Thư viện cho mượn sách nói. Ông của bạn mắt đã yếu, thích nghe truyện cũ nhưng hay quên nút bấm."
+  when: 'year >= 2025 && year <= 2075 && age >= 10 && age <= 70 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Viết các bước bằng chữ to"
+      outcomes:
+        - weight: 1
+          text: "Ông tự mở được sách nói mỗi tối. Ông kể lại tình tiết cho bạn."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Bạn cài sẵn và bấm mỗi tối"
+      outcomes:
+        - weight: 1
+          text: "Mỗi tối bạn ngồi nghe cùng ông, chuyện đọc chậm."
+          effects: { relations: 2, happiness: 1 }
+
+- id: future_terr_w3_uk_market_photo
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, desk]
+  title: "Tấm ảnh phố chợ cũ"
+  text: "Kho lưu trữ địa phương mời cư dân nhận diện ảnh đường phố. Một tấm có người đứng trước cửa hàng, tên ghi cạnh giống tên một người họ hàng của bạn."
+  when: 'year >= 2025 && year <= 2075 && age >= 15 && age <= 80 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Nói rõ phần chắc và phần phỏng đoán"
+      outcomes:
+        - weight: 1
+          text: "Người lưu trữ ghi chú cả hai. Người họ hàng của bạn sau đó tìm thêm được ảnh."
+          effects: { knowledge: 2, relations: 1 }
+    - id: second
+      label: "Xác nhận luôn, vì tên giống"
+      outcomes:
+        - weight: 1
+          text: "Tấm ảnh được gắn tên. Có người đọc nhãn rồi thắc mắc."
+          effects: { renown: 1, relations: -1 }
+
+- id: future_terr_w3_uk_dented_bell
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, night]
+  title: "Cây kèn mượn của ban nhạc"
+  text: "Ban nhạc kèn đồng cộng đồng cho người mới mượn nhạc cụ. Kèn của bạn móp ở phần loa, mà buổi hòa nhạc là cuối tuần."
+  when: 'year >= 2025 && year <= 2075 && age >= 10 && age <= 80 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Báo người giữ kho nhạc cụ ngay"
+      outcomes:
+        - weight: 1
+          text: "Họ nắn lại loa trong một tối. Bạn tập thêm vài giờ."
+          effects: { relations: 2, knowledge: 1 }
+    - id: second
+      label: "Tập với cây kèn cũ"
+      outcomes:
+        - weight: 1
+          text: "Âm hơi rè, nhưng bạn thổi hết bài. Người chỉ huy cười và ghi chú lại."
+          effects: { happiness: 1 }
+
+- id: future_terr_w3_uk_band_chairs
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, night]
+  title: "Phòng tập thiếu ghế"
+  text: "Phòng tập của ban nhạc đông hơn mọi tuần, vì có thêm người mới và vài cụ về chơi lại. Ghế không đủ."
+  when: 'year >= 2025 && year <= 2075 && age >= 10 && age <= 80 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Đứng chơi ở cuối phòng, nhường ghế"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng chơi cả buổi. Một cụ đưa bạn viên kẹo bạc hà."
+          effects: { relations: 3, health: -1 }
+    - id: second
+      label: "Đi mượn ghế ở phòng bên"
+      outcomes:
+        - weight: 1
+          text: "Ghế đến trễ mười phút. Buổi tập vẫn đủ giờ."
+          effects: { relations: 2 }
+
+- id: future_terr_w3_uk_late_tally
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, spring]
+  title: "Con số ghi muộn"
+  text: "Đợt đếm chim trong vườn kéo dài một giờ. Bạn quên ghi con chim đầu tiên nên phải nhớ lại số lượng."
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 80 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Ghi số ít hơn cho chắc"
+      outcomes:
+        - weight: 1
+          text: "Số của bạn thấp nhưng thật. Nhóm khen bạn cẩn thận."
+          effects: { knowledge: 2 }
+    - id: second
+      label: "Ghi số bạn đoán"
+      outcomes:
+        - weight: 1
+          text: "Số liệu cao hơn các nhà bên. Bạn tự thấy khó chịu."
+          effects: { happiness: -1 }
+
+- id: future_terr_w3_uk_field_gate
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, autumn]
+  title: "Chiếc cổng lệch bản lề"
+  text: "Nhóm địa phương chăm sóc lối đi bộ công cộng. Cổng gỗ ở cuối cánh đồng bị lệch bản lề, đóng không khít."
+  when: 'year >= 2025 && year <= 2075 && age >= 14 && age <= 80 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Sửa bản lề ngay bằng đồ nghề mang theo"
+      outcomes:
+        - weight: 1
+          text: "Cổng đóng khít. Chủ trang trại gật đầu khi thấy bạn."
+          effects: { relations: 2 }
+          skills: { craft: 1 }
+    - id: second
+      label: "Chụp ảnh và báo nhóm"
+      outcomes:
+        - weight: 1
+          text: "Nhóm cử người sửa vào cuối tuần."
+          effects: { relations: 1, knowledge: 1 }
+
+- id: future_terr_w3_uk_home_desk
+  status: draft
+  brief: uk/2025-2075
+  scene: [city, desk]
+  title: "Chiếc bàn lớn nhất trong nhà"
+  text: "Bạn làm việc ở nhà ba ngày mỗi tuần. Người cùng nhà cần dùng chiếc bàn lớn nhất đúng vào những buổi ấy."
+  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 70 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Dời giờ làm sang sớm hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn xong việc trước bữa trưa và được nghỉ buổi chiều."
+          effects: { relations: 2, happiness: 1 }
+    - id: second
+      label: "Giữ giờ cũ, nhờ họ dùng bàn khác"
+      outcomes:
+        - weight: 1
+          text: "Người nhà làm ở góc bếp, hơi chật. Bạn hoàn thành đúng hạn."
+          effects: { money: 0.3, relations: -1 }
+
+- id: future_terr_w3_uk_allotment_newcomer
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, summer]
+  title: "Người mới ở ô vườn bên cạnh"
+  text: "Một người mới đến từ nước ngoài nhận ô vườn cạnh bạn. Họ chưa rõ các quy ước của hội vườn."
+  when: 'year >= 2025 && year <= 2075 && age >= 14 && age <= 80 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn họ đi một vòng và giải thích quy ước"
+      outcomes:
+        - weight: 1
+          text: "Hôm sau họ mang đến một mẻ bánh làm theo công thức quê nhà."
+          effects: { relations: 4, knowledge: 1 }
+          deeds: [service]
+    - id: second
+      label: "Gửi họ tờ quy ước của hội"
+      outcomes:
+        - weight: 1
+          text: "Họ đọc kỹ, chỗ nào chưa hiểu thì hỏi lại."
+          effects: { relations: 1 }
+
+- id: future_terr_w3_uk_loose_rail
+  status: draft
+  brief: uk/2025-2075
+  scene: [village, rain]
+  title: "Thanh vịn lỏng ở cầu kênh"
+  text: "Sau mưa, thanh vịn ở chiếc cầu nhỏ bắc qua kênh lỏng ra. Người cao tuổi nhà bên vẫn qua đó mỗi sáng."
+  when: 'year >= 2025 && year <= 2075 && age >= 12 && age <= 80 && polity == "uk_gb_ni"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ báo hỏng với quỹ kênh"
+      outcomes:
+        - weight: 1
+          text: "Quỹ cử người siết lại trong tuần. Người nhà bên đi qua cầu nhẹ nhõm hơn."
+          effects: { relations: 2 }
+          deeds: [service]
+    - id: second
+      label: "Đi cùng họ mỗi sáng cho đến khi có người sửa"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng đợi ở đầu cầu mấy hôm liền. Hai người quen nhau thêm."
+          effects: { relations: 3, health: -1 }
+
+# russia/2025-2075
+
+- id: future_terr_w3_russia_tea_glass
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, night]
+  title: "Ly trà trong khoang tàu"
+  text: "Trên chuyến tàu đường dài, người trong khoang chia nhau nước sôi từ vòi cuối toa. Khoang bạn thiếu một chiếc ly, và một bà cụ đang tìm ly của mình."
+  when: 'year >= 2025 && year <= 2075 && age >= 10 && age <= 80 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Cho bà mượn ly của bạn"
+      outcomes:
+        - weight: 1
+          text: "Bà uống trà rồi kể cho bạn nghe các ga sắp tới. Bạn uống sau bằng chiếc hộp nhỏ."
+          effects: { relations: 3 }
+    - id: second
+      label: "Đi mượn ly ở khoang bên"
+      outcomes:
+        - weight: 1
+          text: "Khoang bên đưa ly sau vài phút. Cả khoang cùng uống trà."
+          effects: { relations: 2 }
+
+- id: future_terr_w3_russia_lower_berth
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, night]
+  title: "Giường trên, giường dưới"
+  text: "Bạn mua vé giường trên, còn người nằm giường dưới là một cụ đau lưng, khó leo. Cụ hỏi bạn có muốn đổi chỗ không."
+  when: 'year >= 2025 && year <= 2075 && age >= 12 && age <= 80 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Đổi giường cho cụ"
+      outcomes:
+        - weight: 1
+          text: "Cụ nằm yên suốt đêm. Bạn leo lên giường trên giữa lúc tàu lắc."
+          effects: { relations: 3, health: -1 }
+    - id: second
+      label: "Giữ giường, xếp giúp hành lý cho cụ"
+      outcomes:
+        - weight: 1
+          text: "Hành lý của cụ gọn gàng. Cụ cảm ơn rồi tự tìm cách nằm xuống."
+          effects: { relations: 1 }
+
+- id: future_terr_w3_russia_mixed_packets
+  status: draft
+  brief: russia/2025-2075
+  scene: [village, spring]
+  title: "Hạt trộn nhầm giống"
+  text: "Người cạnh vườn đổi hạt giống với bạn, nhưng hai gói bị nhầm nhãn. Bạn nhận ra khi đã gieo xong một hàng."
+  when: 'year >= 2025 && year <= 2075 && age >= 12 && age <= 80 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Báo họ ngay và cùng nhổ hàng ấy"
+      outcomes:
+        - weight: 1
+          text: "Hai bên gieo lại. Họ đưa bạn một túi nhỏ làm quà."
+          effects: { relations: 3 }
+    - id: second
+      label: "Chờ mầm lên rồi mới nói"
+      outcomes:
+        - weight: 1
+          text: "Mầm lên đều, bạn nói ra khi đã chắc. Họ cười và đổi lại nhãn."
+          effects: { knowledge: 1, relations: 1 }
+
+- id: future_terr_w3_russia_early_heat
+  status: draft
+  brief: russia/2025-2075
+  scene: [village, summer]
+  title: "Mùa hè nóng sớm ở vườn"
+  text: "Năm nay nóng sớm hơn mọi năm, luống rau cần nước cả buổi chiều. Giếng chung của dãy vườn chỉ còn một nửa."
+  when: 'year >= 2025 && year <= 2075 && age >= 12 && age <= 80 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Chia nước theo lượt với các nhà"
+      outcomes:
+        - weight: 1
+          text: "Mỗi nhà được vài xô. Luống của bạn xanh vừa phải."
+          effects: { relations: 2 }
+    - id: second
+      label: "Dậy sớm múc nước trước khi mọi người ra"
+      outcomes:
+        - weight: 1
+          text: "Luống bạn tốt hơn, nhưng giếng cạn nhanh hơn dự tính."
+          effects: { happiness: 1, relations: -2 }
+
+- id: future_terr_w3_russia_banya_latch
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, day]
+  title: "Cái then cửa nhà tắm hơi"
+  text: "Nhà tắm hơi chung của khu có then cửa lỏng. Người trông chỉ đến vào cuối tuần."
+  when: 'year >= 2025 && year <= 2075 && age >= 14 && age <= 80 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Sửa then bằng dụng cụ nhà bạn"
+      outcomes:
+        - weight: 1
+          text: "Cửa đóng khít. Người trông cảm ơn bằng một chiếc chổi bạch dương."
+          effects: { relations: 2, knowledge: 1 }
+          skills: { craft: 1 }
+    - id: second
+      label: "Ghi vào sổ báo hỏng ở cửa"
+      outcomes:
+        - weight: 1
+          text: "Người trông đọc sổ rồi sửa vào cuối tuần."
+          effects: { relations: 1 }
+
+- id: future_terr_w3_russia_festival_prizes
+  status: draft
+  brief: russia/2025-2075
+  scene: [village, summer]
+  title: "Phần thưởng ngày hội"
+  text: "Cộng đồng người Tatar trong khu chuẩn bị ngày hội Sabantuy ở sân chung. Họ cần người giữ phần thưởng và đọc tên người thắng."
+  when: 'year >= 2025 && year <= 2075 && age >= 12 && age <= 80 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Nhận đọc tên người thắng"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc sai một tên, mọi người cười và sửa lại. Bạn được mời ăn cùng."
+          effects: { relations: 3, renown: 1 }
+    - id: second
+      label: "Phụ giữ chỗ cho người xem"
+      outcomes:
+        - weight: 1
+          text: "Bạn xem trọn cuộc thi và quen thêm vài người."
+          effects: { relations: 2 }
+
+- id: future_terr_w3_russia_chess_lost
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, desk]
+  title: "Ván cờ của cháu bé"
+  text: "Câu lạc bộ cờ vua của khu dạy trẻ nhỏ vào chiều thứ bảy. Một cháu thua liên tiếp và muốn bỏ về."
+  when: 'year >= 2025 && year <= 2075 && age >= 14 && age <= 80 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Ngồi chơi một ván chậm cùng cháu"
+      outcomes:
+        - weight: 1
+          text: "Cháu thắng một quân rồi ở lại hết buổi."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Để người dạy trò chuyện, bạn sắp lại quân"
+      outcomes:
+        - weight: 1
+          text: "Người dạy nói chuyện với cháu, cháu quay lại sau vài phút."
+          effects: { relations: 1 }
+
+- id: future_terr_w3_russia_reading_aloud
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, desk]
+  title: "Buổi đọc to ở nhà văn hóa"
+  text: "Nhà văn hóa của khu tổ chức buổi đọc to cho người lớn tuổi. Bạn được nhờ đọc một đoạn, chữ nhỏ và giọng bạn hơi run."
+  when: 'year >= 2025 && year <= 2075 && age >= 14 && age <= 80 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Đọc chậm và nhìn người nghe"
+      outcomes:
+        - weight: 1
+          text: "Một cụ ngồi hàng đầu gật đầu theo từng câu."
+          effects: { relations: 3, renown: 1 }
+    - id: second
+      label: "Nhường người khác đọc, bạn lật trang"
+      outcomes:
+        - weight: 1
+          text: "Bạn lật trang đúng lúc. Buổi đọc trôi chậm rãi."
+          effects: { relations: 1 }
+
+- id: future_terr_w3_russia_stair_lamp
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, night]
+  title: "Họp cư dân về đèn cầu thang"
+  text: "Cư dân tòa nhà họp để cùng quyết việc quản lý chung. Hôm nay bàn thay đèn cầu thang, mỗi tầng một ý và buổi họp đã quá giờ."
+  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 80 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Đề nghị chia khoản theo diện tích căn hộ"
+      outcomes:
+        - weight: 1
+          text: "Cuộc họp biểu quyết và đa số đồng ý. Có người nhờ bạn ghi biên bản."
+          effects: { relations: 1, knowledge: 1 }
+    - id: second
+      label: "Đề nghị chia đều mỗi hộ"
+      outcomes:
+        - weight: 1
+          text: "Cuộc họp ồn hơn, nhưng cuối cùng cũng qua. Hai hộ nhỏ cảm ơn bạn."
+          effects: { relations: 2 }
+
+- id: future_terr_w3_russia_lone_bicycle
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, day]
+  title: "Chiếc xe đạp ở sân chung"
+  text: "Một chiếc xe đạp để lâu ở sân chung chắn lối xe đẩy. Không ai nhận."
+  when: 'year >= 2025 && year <= 2075 && age >= 12 && age <= 80 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Dán giấy hỏi chủ trong ba ngày"
+      outcomes:
+        - weight: 1
+          text: "Chủ xe hiện ra vào ngày thứ hai và dắt xe đi."
+          effects: { relations: 2 }
+    - id: second
+      label: "Nhờ người trông tòa nhà dời xe"
+      outcomes:
+        - weight: 1
+          text: "Xe được dời vào kho. Một tuần sau có người đến tìm."
+          effects: { happiness: 1 }
+
+- id: future_terr_w3_russia_grandma_dacha
+  status: draft
+  brief: russia/2025-2075
+  scene: [village, autumn]
+  title: "Bà ở lại nhà vườn"
+  text: "Bà muốn ở lại nhà vườn đến cuối thu, nhưng lò sưởi ở đó đã cũ. Cả nhà băn khoăn."
+  when: 'year >= 2025 && year <= 2075 && age >= 14 && age <= 70 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Ở lại cùng bà vài ngày, kiểm tra lò"
+      outcomes:
+        - weight: 1
+          text: "Bạn sửa vài chỗ và cùng bà ăn bữa tối. Bà vui hơn hẳn."
+          effects: { relations: 3, health: -1 }
+    - id: second
+      label: "Gọi điện mỗi tối, hẹn đón bà sớm hơn"
+      outcomes:
+        - weight: 1
+          text: "Bà nghe máy mỗi cuộc gọi và hẹn về đúng ngày."
+          effects: { relations: 2 }
+
+- id: future_terr_w3_russia_midnight_call
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, night]
+  title: "Họp lúc nửa đêm"
+  text: "Bạn làm việc từ xa với một nhóm ở nơi cách xa nhiều múi giờ. Họp vào nửa đêm, mà người nhà ngủ ở phòng bên."
+  when: 'year >= 2025 && year <= 2075 && age >= 20 && age <= 65 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Xin dời họp sang buổi sáng"
+      outcomes:
+        - weight: 1
+          text: "Nhóm đồng ý, nhưng một người phải thức muộn."
+          effects: { relations: 1, happiness: 2 }
+    - id: second
+      label: "Giữ giờ họp, tắt đèn phòng khác"
+      outcomes:
+        - weight: 1
+          text: "Cuộc họp trôi suôn sẻ. Sáng ra bạn ngủ muộn."
+          effects: { money: 0.3, health: -2 }
+
+- id: future_terr_w3_russia_kin_arrival
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, hearth]
+  title: "Người họ hàng đến tìm việc"
+  text: "Một người họ hàng từ vùng khác chuyển đến thành phố tìm việc và ở nhờ nhà bạn vài tuần. Họ ngại chào hỏi hàng xóm."
+  when: 'year >= 2025 && year <= 2075 && age >= 14 && age <= 80 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Dẫn họ làm quen với cả tầng nhà"
+      outcomes:
+        - weight: 1
+          text: "Một người cùng tầng giới thiệu việc tạm thời. Họ chuyển đi sau hai tháng."
+          effects: { relations: 3 }
+    - id: second
+      label: "Để họ tự làm quen dần"
+      outcomes:
+        - weight: 1
+          text: "Họ chào từng người sau một tuần. Nhà bạn đỡ đông khách hơn."
+          effects: { relations: 1 }
+
+- id: future_terr_w3_russia_thaw_yard
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, spring]
+  title: "Tuyết tan sớm trước sân"
+  text: "Tuyết tan sớm, nước chảy qua sân rồi đọng trước cửa tòa nhà. Đã có người trượt chân."
+  when: 'year >= 2025 && year <= 2075 && age >= 10 && age <= 80 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Đào rãnh thoát nước nhỏ bằng xẻng"
+      outcomes:
+        - weight: 1
+          text: "Nước chảy ra rãnh. Người trong tòa nhà nhờ bạn đào thêm một đoạn nữa."
+          effects: { relations: 2, health: -1 }
+          skills: { craft: 1 }
+    - id: second
+      label: "Đặt tấm ván làm lối đi"
+      outcomes:
+        - weight: 1
+          text: "Mọi người đi qua an toàn. Nước vẫn đọng đó."
+          effects: { relations: 1 }
+
+- id: future_terr_w3_russia_ten_minute_stop
+  status: draft
+  brief: russia/2025-2075
+  scene: [city, day]
+  title: "Ga dừng mười phút"
+  text: "Tàu dừng mười phút ở một ga nhỏ, người bán bánh nướng chạy dọc sân ga. Bạn chỉ còn ít tiền lẻ."
+  when: 'year >= 2025 && year <= 2075 && age >= 10 && age <= 80 && polity == "russian_federation"'
+  weight: 2
+  once: true
+  choices:
+    - id: first
+      label: "Mua một cái chia cho cả khoang"
+      outcomes:
+        - weight: 1
+          text: "Cả khoang chia nhau mẩu bánh còn nóng."
+          effects: { relations: 3, money: -0.1 }
+    - id: second
+      label: "Mua một cái cho riêng mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn ăn hết trước khi tàu chạy."
+          effects: { happiness: 2, money: -0.1 }
