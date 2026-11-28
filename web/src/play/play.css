@@ -28,12 +28,9 @@
 .hud-icon { min-height: 2.25rem; min-width: 2.25rem; padding: 0.375rem; }
 .progress-track { height: 2px; background: var(--skin-line); }
 .progress-fill { height: 100%; background: color-mix(in srgb, var(--skin-fg-2) 70%, transparent); transition: width 700ms cubic-bezier(0.2, 0.8, 0.2, 1); }
-/* The year clock: fills from 0 to 100% over one year's real duration, restarted by its key at every new year. */
+/* The year clock: its width is set every frame from the hook's clock (Hud.tsx), so it only ever grows within a year. */
 .year-track { height: 3px; background: color-mix(in srgb, var(--skin-line) 60%, transparent); overflow: hidden; }
-.year-fill { height: 100%; width: 100%; background: var(--skin-accent); transform-origin: left center; transform: scaleX(0);
-  animation: year-run var(--year-ms, 1000ms) linear forwards; }
-@keyframes year-run { to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .year-fill { animation-timing-function: steps(4, end); } }
+.year-fill { height: 100%; width: 100%; background: var(--skin-accent); transform-origin: left center; transform: scaleX(0); will-change: transform; }
 
 /* Money: a flat list. */
 .money-figure { font-family: var(--font-display); font-weight: 700; font-size: 1.4375rem; line-height: 1.1; font-variant-numeric: tabular-nums; }

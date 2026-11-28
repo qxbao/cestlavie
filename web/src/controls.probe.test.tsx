@@ -197,4 +197,22 @@ describe("Phase 8-1 playback controls", () => {
       lifeId: soulId, decisionNo: 0, choiceId: manual.id,
     }));
   });
+
+  test("tạm dừng giữa năm: thanh năm đứng yên rồi chạy tiếp, dòng của năm hiện đúng lúc", async () => {
+    const { api } = fakeServer(life);
+    await open(api, 1_000);
+    const line = life.lines[0]!; // a year with one line reveals it at half of the year
+    const bar = () => Number.parseFloat((document.querySelector(".year-fill") as HTMLElement).style.transform.replace("scaleX(", ""));
+    await tick(300);
+    expect(screen.queryByText(line)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Tạm dừng" }));
+    await tick(5_000);
+    expect(bar()).toBeGreaterThan(0.25);
+    expect(bar()).toBeLessThan(0.35);
+    expect(screen.queryByText(line)).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Tiếp tục" }));
+    await tick(250); // 300 ms before the pause + 250 ms after reaches 500 ms; a reset would need 500 ms more
+    expect(screen.getByText(line)).toBeTruthy();
+    expect(bar()).toBeGreaterThan(0.5);
+  });
 });

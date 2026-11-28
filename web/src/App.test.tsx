@@ -171,7 +171,6 @@ test("skipping to Judgment focuses its choices for the keyboard", async () => {
   );
   const skip = await screen.findByRole<HTMLButtonElement>("button", { name: vi.controls.nextDecision });
   await waitFor(() => expect(skip.disabled).toBe(false));
-  expect(screen.getByRole("img", { name: "Chân dung của bạn, 0 tuổi" })).toBeTruthy();
   await screen.findByText("Bạn nghe tiếng mưa.");
   expect(screen.getByRole("img", { name: "Chân dung của bạn, 1 tuổi" })).toBeTruthy();
   skip.focus();
@@ -610,7 +609,8 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
     expect(fake.chosen).toEqual([...beforeAuto, "job:potter", "continue"]);
     fireEvent.keyDown(document.body, { key: "Escape" });
     await act(() => clock.advanceTimersByTimeAsync(1));
-    await act(() => clock.advanceTimersByTimeAsync(150));
+    // Afterlife year 1 has begun and shown its line (at half of its 150 ms), but has not ended.
+    await act(() => clock.advanceTimersByTimeAsync(100));
   } finally {
     random.mockRestore();
     clock.useRealTimers();
@@ -618,8 +618,11 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
 
   // The Afterlife runs on the same clock with the Realm's stats and Realm Pursuits; the Pursuit that
   // opens the Rebirth Gate can be picked while the clock runs.
-  expect(await screen.findByText("Sương mù phủ kín mọi lối đi.")).toBeTruthy();
-  expect(screen.getByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Quỷ sai canh giữ" })).toBeTruthy();
+  // The year's line shows mid-year; year 2 (another rank) begins at its end, so check both in one look.
+  await waitFor(() => {
+    expect(screen.getByText("Sương mù phủ kín mọi lối đi.")).toBeTruthy();
+    expect(screen.getByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Quỷ sai canh giữ" })).toBeTruthy();
+  });
   expect(screen.queryByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Âm sai" })).toBeNull();
   expect(screen.getByText(/^Ở Hậu kiếp, thời gian/)).toBeTruthy();
   expect(screen.getByRole("region", { name: "Tiền ở Hậu kiếp" }).textContent).toContain("12 Tiền âm phủ");

@@ -26,6 +26,21 @@ function pursuitLine(life: LifeView | null | undefined, main: string, second: st
   return { kind: "outcome", entries: [], decision: vi.pursuit.changed, choice, age, afterlife };
 }
 
+/** The entries of a year that the ledger draws: blank lines are skipped, a conversion counts. */
+const countEntries = (year: Year) => year.entries.filter((entry) => entry.text.trim() || entry.conversion).length;
+
+/**
+ * The year clock in base time (ms at 1×). `elapsed` is what the year has already played; while running,
+ * `resumedAt` is the wall time it last (re)started, so the live position is
+ * `elapsed + (now − resumedAt) × speed`. Pausing, a speed change or any menu only commits `elapsed`
+ * and reschedules, so the position never moves back; it returns to 0 only when the next year begins.
+ */
+type ClockState = { elapsed: number; resumedAt: number | null; speed: number };
+export type YearClock = {
+  /** Position in the current year, 0..1 (stays at 1 between a year's end and the next year's start). */
+  progress: () => number;
+};
+
 /** The roster as of a year; later years add the time that has passed to the ages. */
 export type Roster = { year: number; figures: Figure[] };
 type ShownYear = Year & { pictureTerritory?: string };
@@ -71,6 +86,22 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const [auto, setAuto] = useState(false);
   const [spendingOpen, setSpendingOpen] = useState(false);
   const [speed, setSpeed] = useState<Speed>(1);
+  // The shown year is in progress: begun, its lines being revealed one by one, not yet at its end.
+  const [yearOpen, setYearOpenState] = useState(false);
+  const [revealed, setRevealed] = useState(0); // entries of the open year already in the ledger
+  const openRef = useRef(false);
+  const setYearOpen = (open: boolean) => {
+    openRef.current = open;
+    setYearOpenState(open);
+  };
+  const clockState = useRef<ClockState>({ elapsed: 0, resumedAt: null, speed: 1 });
+  const yearClock = useMemo<YearClock>(() => ({
+    progress: () => {
+      const c = clockState.current;
+      const elapsed = c.resumedAt === null ? c.elapsed : c.elapsed + (Date.now() - c.resumedAt) * c.speed;
+      return Math.min(1, Math.max(0, elapsed / msPerYear));
+    },
+  }), [msPerYear]);
   const shownYear = useRef(0);
   const bufferedYears = useRef<Year[]>([]);
   const reopenedLife = useRef<LifeView | undefined>(undefined);
@@ -97,7 +128,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     const refreshed = current > 0 ? years.find((year) => year.year === current) : undefined;
     if (refreshed) {
       setShown(refreshed);
-      setDecision(refreshed.decision ?? null);
+      // A year still being played shows its card at its end (the clock does that), not before.
+      if (!openRef.current) setDecision(refreshed.decision ?? null);
       updateFeedResidence(current, refreshed.residence);
     }
     const remaining = current > 0 ? years.filter((year) => year.year > current) : years;
@@ -150,6 +182,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     flush(years.length);
     setFeed(rebuilt);
     setQueue([]);
+    setYearOpen(false);
+    clockState.current = { elapsed: 0, resumedAt: null, speed: 1 };
       setDecision(null);
       setDead(false);
       setPaused(false);
@@ -196,6 +230,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       if (investmentCard) setAuto(false);
       setDecision(sameStage ? investmentCard : null);
       if (!sameStage) {
+        setYearOpen(false);
+        clockState.current = { elapsed: 0, resumedAt: null, speed: 1 };
         shownYear.current = 0;
         setShown(null);
         setRoster(next ? { year: next.year, figures: next.figures } : null);
@@ -275,51 +311,158 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const retryAdvance = failedAdvance?.lifeId === lifeId && failedAdvance?.decisionNo === decisionNo ? failedAdvance : undefined;
   // A failed Advance must not reveal a partial skip or discard years already fetched.
   const ticking = online && !(skipping && retryAdvance) && (skipping || !paused) && !spendingOpen && !decision
-    && !deathScreen && !controlBusy && (queue.length > 0 || skipping);
+    && !deathScreen && !controlBusy && (queue.length > 0 || skipping || yearOpen);
   const hasPendingScene = life?.pending !== undefined;
   const askMore = advance.mutate;
+  // The year machine. It chains its own timers (begin → reveal line 1 … n → end) on local copies of the
+  // queue and the open year, so it does not wait for a render between two steps; React state is only
+  // for display. Any dependency change (pause, speed, a menu, a swapped queue) clears the pending timer,
+  // commits the elapsed base time and restarts from the state, so the year's position is never lost.
   useEffect(() => {
     if (!ticking) return;
-    const timer = setTimeout(() => {
-      const stopAt = skipping ? queue.findIndex((year) => year.decision || year.died) : 0;
-      const years = stopAt < 0 ? queue : queue.slice(0, stopAt + 1);
+    const clock = clockState.current;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    let point = msPerYear; // the base-time moment the pending reveal/end timer is set for
+    let q = queue;
+    let cur = shown;
+    let open = yearOpen;
+    let rev = revealed;
+
+    /** A year has been played to its end: its card opens, or the death sequence starts. */
+    const settle = (year: Year, skipped: boolean) => {
+      if (year.decision) setDecision(year.decision);
+      if (year.died && !(skipped && stage === "judgment" && hasPendingScene)) setDead(true);
+    };
+    const canAskMore = stage === "afterlife" && !!lifeId && decisionNo !== undefined;
+
+    /** The year at the head of the queue begins: the HUD shows it and its clock starts from 0. */
+    const begin = () => {
+      const year = q[0];
+      if (!year) return;
+      q = q.slice(1);
+      cur = year;
+      open = true;
+      rev = 0;
+      clock.elapsed = 0;
+      clock.resumedAt = null;
+      shownYear.current = year.year;
+      setQueue(q);
+      setFeed((f) => [...f, { kind: "year", year, lifeNo }]);
+      setShown(year);
+      if (year.figures?.length) setRoster({ year: year.year, figures: year.figures });
+      if (year.living?.length) setLiving(year.living);
+      setRevealed(0);
+      setYearOpen(true);
+      next();
+    };
+
+    /** The open year ends; the next one follows unless a card, a death or a fetch stops the clock. */
+    const endYear = () => {
+      const year = cur;
+      clock.elapsed = msPerYear;
+      open = false;
+      setYearOpen(false);
+      setRevealed(year ? countEntries(year) : 0);
+      if (!year) return;
+      settle(year, false);
+      if (year.decision || year.died) return;
+      // An Afterlife stretch ends at the server's simulation cap: ask for more.
+      if (q.length === 0) {
+        if (canAskMore) askMore({ lifeId: lifeId!, decisionNo: decisionNo! });
+        return;
+      }
+      next();
+    };
+
+    /** "Next decision": finish the open year at once, then reveal the queue up to the next card or death. */
+    const skipStep = () => {
+      if (open) {
+        clock.elapsed = msPerYear;
+        open = false;
+        setYearOpen(false);
+        if (!cur) return;
+        setRevealed(countEntries(cur));
+        if (cur.decision || cur.died) {
+          settle(cur, true);
+          setSkipping(false);
+        } else if (q.length === 0) {
+          if (canAskMore) askMore({ lifeId: lifeId!, decisionNo: decisionNo! });
+          else setSkipping(false);
+        } else {
+          next();
+        }
+        return;
+      }
+      const stopAt = q.findIndex((year) => year.decision || year.died);
+      const years = stopAt < 0 ? q : q.slice(0, stopAt + 1);
       const tail = years.at(-1);
       // An Afterlife response may end at the server's simulation cap. Hold these years until the
       // next decision arrives, so a skip reveals the whole stretch as one feed update.
-      if (tail && years.length === queue.length && stage === "afterlife" && !tail.decision && !tail.died && lifeId && decisionNo !== undefined) {
-        if (skipping) bufferedYears.current.push(...years);
-        askMore({ lifeId, decisionNo });
-        if (skipping) {
-          setQueue([]);
-          return;
-        }
+      if (tail && years.length === q.length && canAskMore && !tail.decision && !tail.died) {
+        bufferedYears.current.push(...years);
+        askMore({ lifeId: lifeId!, decisionNo: decisionNo! });
+        setQueue([]);
+        return;
       }
-      const revealed = skipping ? [...bufferedYears.current, ...years] : years;
-      if (skipping) {
-        bufferedYears.current = [];
-        setSkipping(false);
-      }
-      const last = revealed.at(-1);
+      const all = [...bufferedYears.current, ...years];
+      bufferedYears.current = [];
+      setSkipping(false);
+      const last = all.at(-1);
       if (!last) return;
       let nextRoster: Roster | undefined;
       let nextLiving: Figure[] | undefined;
       const shownItems: FeedItem[] = [];
-      for (const year of revealed) {
+      for (const year of all) {
         shownItems.push({ kind: "year", year, lifeNo });
         if (year.figures?.length) nextRoster = { year: year.year, figures: year.figures };
         if (year.living?.length) nextLiving = year.living;
       }
+      clock.elapsed = msPerYear;
       shownYear.current = last.year;
-      setQueue(queue.slice(years.length));
+      setQueue(q.slice(years.length));
       setFeed((f) => [...f, ...shownItems]);
       setShown(last);
       if (nextRoster) setRoster(nextRoster);
       if (nextLiving) setLiving(nextLiving);
-      if (last.decision) setDecision(last.decision);
-      if (last.died && !(skipping && stage === "judgment" && hasPendingScene)) setDead(true);
-    }, skipping ? 0 : msPerYear / speed);
-    return () => clearTimeout(timer);
-  }, [ticking, skipping, queue, stage, lifeId, lifeNo, decisionNo, hasPendingScene, askMore, speed, msPerYear]);
+      settle(last, true);
+    };
+
+    /** Schedules the next step. */
+    function next() {
+      if (skipping) {
+        timer = setTimeout(skipStep, 0);
+      } else if (!open) {
+        if (q[0]) timer = setTimeout(begin, 0);
+      } else {
+        // The next reveal point (line i of n at (i+1)/(n+1) of the year) or the year's end.
+        const n = cur ? countEntries(cur) : 0;
+        point = rev < n ? ((rev + 1) / (n + 1)) * msPerYear : msPerYear;
+        clock.speed = speed;
+        clock.resumedAt = Date.now();
+        timer = setTimeout(() => {
+          clock.resumedAt = null;
+          clock.elapsed = point;
+          if (rev < n) {
+            rev += 1;
+            setRevealed(rev);
+            next();
+          } else {
+            endYear();
+          }
+        }, Math.max(0, (point - clock.elapsed) / speed));
+      }
+    }
+
+    next();
+    return () => {
+      clearTimeout(timer);
+      // Interrupted (pause, speed change, a menu): keep what has played, never reset.
+      if (clock.resumedAt !== null) {
+        clock.elapsed = Math.min(point, clock.elapsed + (Date.now() - clock.resumedAt) * clock.speed);
+        clock.resumedAt = null;
+      }
+    };
+  }, [ticking, skipping, queue, shown, yearOpen, revealed, stage, lifeId, lifeNo, decisionNo, hasPendingScene, askMore, speed, msPerYear]);
 
   // The scene of the stage the Soul is in, once the years before it have been played.
   // An Abiding Soul has left the Cycle: its last years are played, then the Soul rests.
@@ -364,8 +507,10 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
 
   return {
     life, snapshot, living, feed, decision, dead: deathScreen, abided, stage, scene, paused, speed, shown, roster,
-    /** The year clock is running: the next year shows after `yearMs` (0 while skipping). The HUD bar fills over it. */
-    ticking, yearMs: skipping ? 0 : msPerYear / speed,
+    /** The year clock is running; the HUD bar follows `yearClock.progress()`, which never goes back within a year. */
+    ticking, yearClock,
+    /** Entries of the year in progress that the ledger shows (undefined: the last year is fully shown). */
+    revealed: yearOpen ? revealed : undefined,
     spendingOpen, skipping,
     auto,
     autoChoosing: !!autoChoices?.length,
@@ -378,7 +523,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     },
     stopAuto: () => setAuto(false),
     canSkip: !spendingOpen && !decision && !scene && !deathScreen && !abided
-      && (!!retryAdvance || (!skipping && (advance.isPending || (!controlBusy && queue.length > 0)))),
+      && (!!retryAdvance || (!skipping && (advance.isPending || (!controlBusy && (queue.length > 0 || yearOpen))))),
     skipToDecision: () => {
       if (retryAdvance) askMore(retryAdvance);
       setSkipping(true);
@@ -405,6 +550,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       setSnapshot(null);
       setQueue([]);
       setFeed([]);
+      setYearOpen(false);
       setDecision(null);
       setSkipping(false);
       bufferedYears.current = [];

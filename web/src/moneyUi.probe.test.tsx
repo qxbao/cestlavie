@@ -267,7 +267,7 @@ test.each([
   ["lời mời nông nghiệp", offers[0]], ["lời mời công nghiệp", offers[1]], ["lời mời dịch vụ", offers[2]],
 ] as const)("%s: accepting the offer reaches the public Work action", async (_type, offer) => {
   const { actOnWork } = await openRun();
-  await tick(yearMs);
+  await tick(yearMs / 2); // mid-year: the HUD already shows the year in progress, 1984
   clickAction(screen.getByRole("main"), offer.name);
   await tick(20);
   expect(actOnWork).toHaveBeenCalledWith(expect.objectContaining({ action: "accept", target: offer.id, atYear: year }));
@@ -289,7 +289,7 @@ test.each([
   ["sở thích", "hobby", /sở thích/iu, /^(?:hobby|hobbies)$/u],
 ] as const)("trọng tâm %s: selecting it applies the dated Focus action", async (_label, id, name, target) => {
   const { actOnWork } = await openRun({ ...adult, work: { ...work, focus: id === "balanced" ? "work" : "balanced" } });
-  await tick(yearMs);
+  await tick(yearMs / 2); // mid-year: the HUD already shows the year in progress, 1984
   const picker = screen.queryByRole("combobox", { name: /trọng tâm/iu });
   if (picker instanceof HTMLSelectElement) {
     const option = within(picker).getByRole("option", { name }) as HTMLOptionElement;
@@ -386,7 +386,10 @@ test("Perf: hiệu năng đầu vào lớn trong dòng năm có đổi tiền", 
     snapshot.entries = [...entries, withConversion ? entry : { ...entry, conversion: undefined }];
     await openRun(adult, [snapshot]);
     const start = performance.now();
-    await tick(yearMs);
+    // One line per timer step is not what is measured here: finish the year at once ("next decision").
+    await tick(20);
+    fireEvent.click(screen.getByRole("button", { name: strings.controls.nextDecision }));
+    await tick(20);
     const elapsed = performance.now() - start;
     expect(within(feed()).getByText(last)).toBeTruthy();
     cleanup();

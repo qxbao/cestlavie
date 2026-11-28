@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import type { GameApi } from "../api";
 import { vi } from "../i18n";
 import { ShellMenu } from "../ShellMenu";
@@ -22,6 +22,23 @@ export function Hud({ run, inAfterlife, age, year, name, realmName, kalpa, place
   run: LifeRun; inAfterlife: boolean; age: number; year: number; name?: string; realmName?: string; kalpa: number;
   place?: string; lifeExpectancy: number; features?: GameApi; menu?: ReactNode;
 }) {
+  const fill = useRef<HTMLDivElement>(null);
+  const { ticking, yearClock } = run;
+  // Paint the clock's position after every render (frozen states), and every frame while it runs.
+  useEffect(() => {
+    const reduced = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const paint = () => {
+      const p = yearClock.progress();
+      if (fill.current) fill.current.style.transform = `scaleX(${reduced ? Math.floor(p * 4) / 4 : p})`;
+    };
+    paint();
+    if (!ticking) return;
+    let frame = requestAnimationFrame(function loop() {
+      paint();
+      frame = requestAnimationFrame(loop);
+    });
+    return () => cancelAnimationFrame(frame);
+  });
   const percent = lifeExpectancy > 0 ? Math.min(100, Math.max(0, (age / lifeExpectancy) * 100)) : 0;
   const shownNumber = inAfterlife ? year : age;
   return (
@@ -86,11 +103,10 @@ export function Hud({ run, inAfterlife, age, year, name, realmName, kalpa, place
           <div className="progress-fill" style={{ width: `${percent}%` }} />
         </div>
       )}
-      {/* The year clock: refilled from 0 at each new year, held empty while paused, skipping or a card is open. */}
+      {/* The year clock: grows from 0 to the end of the year, frozen (never reset) by pause, speed changes, menus
+          or an open card, and back to 0 only when the next year begins. */}
       <div className="year-track" aria-hidden="true" title={play.hud.yearClock}>
-        {run.ticking && run.yearMs > 0 && (
-          <div key={`${shownNumber}/${run.speed}`} className="year-fill" style={{ "--year-ms": `${run.yearMs}ms` } as CSSProperties} />
-        )}
+        <div ref={fill} className="year-fill" />
       </div>
     </header>
   );

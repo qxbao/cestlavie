@@ -156,7 +156,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
             </div>
           )}
           <div className={active === "feed" ? "" : "hidden lg:block"}>
-            <Feed feed={currentFeed} showNotes={showHistoryNotes} />
+            <Feed feed={currentFeed} showNotes={showHistoryNotes} revealed={run.revealed} />
           </div>
         </div>
 

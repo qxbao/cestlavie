@@ -83,10 +83,12 @@ function ageLabel(age: number, afterlife: boolean): string {
 
 /** Flattens the stream into rows, newest first everywhere (1in8b's life record): later years first, and within a
  *  year its last line first; a choice shows its outcome above the "▸ card · Quyết định: option" line. */
-function rowsOf(feed: FeedItem[], notes: Map<number, HistoryNote[]>, limit: number): Row[] {
+function rowsOf(feed: FeedItem[], notes: Map<number, HistoryNote[]>, limit: number, revealed?: number): Row[] {
   const rows: Row[] = [];
   let lastAge = "";
   const chronological: Row[][] = [];
+  // The year still being played: only its first `revealed` lines are in the ledger.
+  const playing = revealed === undefined ? -1 : feed.findLastIndex((item) => item.kind === "year");
   feed.forEach((item, i) => {
     const group: Row[] = [];
     if (item.kind === "year") {
@@ -101,7 +103,12 @@ function rowsOf(feed: FeedItem[], notes: Map<number, HistoryNote[]>, limit: numb
           milestone: (year.age === 0 && j === 0 && !year.realmId) || (year.died && j === last),
         });
       });
-      notes.get(i)?.forEach((note) => group.push({ kind: "note", key: `${i}.n.${note.id}`, age, year: year.year, note }));
+      const total = group.length;
+      if (i === playing) group.splice(revealed!);
+      // History notes come with the last line of the year.
+      if (i !== playing || revealed! >= total) {
+        notes.get(i)?.forEach((note) => group.push({ kind: "note", key: `${i}.n.${note.id}`, age, year: year.year, note }));
+      }
     } else {
       const age = item.age === undefined ? lastAge : ageLabel(item.age, !!item.afterlife);
       if (item.decision) group.push({ kind: "decision", key: `${i}.d`, age, title: item.decision, choice: item.choice });
@@ -140,7 +147,7 @@ const PAGE = 200;
 
 /** "Ghi chép cuộc đời" (1in8b's life record): one line per event, newest first. History notes show once per
  *  Territory when asked for. */
-export function Feed({ feed, showNotes }: { feed: FeedItem[]; showNotes: boolean }) {
+export function Feed({ feed, showNotes, revealed }: { feed: FeedItem[]; showNotes: boolean; revealed?: number }) {
   const [limit, setLimit] = useState(PAGE);
   const notes = useMemo(() => {
     const result = new Map<number, HistoryNote[]>();
@@ -158,7 +165,7 @@ export function Feed({ feed, showNotes }: { feed: FeedItem[]; showNotes: boolean
     });
     return result;
   }, [feed, showNotes]);
-  const rows = useMemo(() => rowsOf(feed, notes, limit + 1), [feed, notes, limit]);
+  const rows = useMemo(() => rowsOf(feed, notes, limit + 1, revealed), [feed, notes, limit, revealed]);
   const more = rows.length > limit;
   return (
     <section className="panel min-w-0 overflow-hidden">
