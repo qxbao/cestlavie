@@ -10,18 +10,18 @@ interface Light {
   highlight: number;
 }
 
-const daylight = { sky: 0xbbccc4, horizon: 0xf0d5ae, ridge: 0x829e92, terrain: 0x597a70, ground: 0x40594e, highlight: 0xf2dec1 };
-const moonlight = { sky: 0x263548, horizon: 0x54617a, ridge: 0x485870, terrain: 0x383c51, ground: 0x303149, highlight: 0xdbdfd1 };
-const ghostlight = { sky: 0x435369, horizon: 0x8c9db4, ridge: 0x596b84, terrain: 0x46576d, ground: 0x343d52, highlight: 0xc3dbe3 };
+const daylight = { sky: 0xb2c8c0, horizon: 0xe2d5b4, ridge: 0x7c9b91, terrain: 0x658476, ground: 0x496458, highlight: 0xf2ebcc };
+const moonlight = { sky: 0x2a394f, horizon: 0x64788a, ridge: 0x495c73, terrain: 0x424b62, ground: 0x353d54, highlight: 0xc7e0e1 };
+const ghostlight = { sky: 0x45566c, horizon: 0x869fb1, ridge: 0x60768c, terrain: 0x4b6074, ground: 0x3c485e, highlight: 0xc6e0e1 };
 const realmLight: Record<RealmFamily, Light> = {
-  shadow: { sky: 0x364b6d, horizon: 0x6f88aa, ridge: 0x4d6283, terrain: 0x384969, ground: 0x303c55, highlight: 0xb5d9e6 },
-  torment: { sky: 0x462433, horizon: 0xa24c50, ridge: 0x6f303b, terrain: 0x512c3b, ground: 0x372737, highlight: 0xfa9878 },
-  blessed: { sky: 0xd0a46e, horizon: 0xf7d39b, ridge: 0xad8459, terrain: 0x8d664c, ground: 0x685445, highlight: 0xffedbc },
+  shadow: { sky: 0x354968, horizon: 0x7898b0, ridge: 0x496382, terrain: 0x3d536f, ground: 0x35445d, highlight: 0xc2e1e5 },
+  torment: { sky: 0x542c37, horizon: 0xb65f52, ridge: 0x874450, terrain: 0x643b47, ground: 0x472f3e, highlight: 0xf8ab7a },
+  blessed: { sky: 0xcc9c64, horizon: 0xf4d49c, ridge: 0xbb936b, terrain: 0xa07b5f, ground: 0x765947, highlight: 0xffedc0 },
 };
 
 const terrainBySeason: Readonly<Record<string, readonly [number, number]>> = {
-  spring: [0x597a70, 0x40594e], summer: [0x527255, 0x384f4d],
-  autumn: [0x967459, 0x61494b], winter: [0xa9afb3, 0x697b89],
+  spring: [0x658476, 0x496458], summer: [0x5f7f58, 0x425a4f],
+  autumn: [0x987963, 0x6f5450], winter: [0xa7b4b5, 0x72868e],
 };
 
 const circles = Array.from({ length: 9 }, (_, i) => [`circle_${i + 1}`, "torment"] as const);
@@ -77,31 +77,98 @@ export function scenePalette(realm: string | undefined, ghostly: boolean, time?:
 }
 
 const bridge = sprite(
-  "                cccccccccccc",
-  "           cccccccccccccccccccccc",
-  "        cccccccccccccccccccccccccccc",
-  "     ddccccccccccccccccccccccccccccccdd",
-  "  dddddddd                       dddddddd",
-  " cccdd                             ddcccc",
-  "cdddd                                 ddddc",
+  "                  d   d   d",
+  "            d   dvddvddvddvdd   d",
+  "        d   ddddvdvdvdvdvdvdddd   d",
+  "    d   ddddvcvvcvvcvvcvvcvvcvcvddd   d",
+  "   dddddvcccccccccccccccccccccccccvddddd",
+  "  dvvcccccccccccccccccccccccccccccccccvvd",
+  "  dcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdd",
+  "  ddddcccdcdc                  cdcdccddddd",
+  "  ddcdccdcc                      dccdcccddd",
+  "  dccddc                           dccdccdd",
+  "  ddddd                             ddddddd",
+  "     cccvc                         dccvcc",
+);
+const courtGate = sprite(
+  "                    v",
+  "                   vdv",
+  "                ddvvdvvdd",
+  "        ddddddddvvdddddvvdddddddd",
+  "     ddvvvvcvccdvdcvdcvddcvccvvvvdd",
+  "   ddvccccccdddddddddddddddccccccvvdd",
+  "    ddddddddddcccccccccccdddddddddd",
+  "       #ddv#dvvvvcvcvvvvvd#vdd#",
+  "       #ddv#dddddvvvddddd#vdd#",
+  "       #dvv##   dvcvd   ##vvd#",
+  "       #dvvd#           #dvvd#",
+  "       #dvvd#           #dvvd#",
+  "       #dvvd#           #dvvd#",
+  "       #ddvd#           #dvdd#",
+  "      ddddddd           ddddddd",
+  "     ddvdddddd         ddddddvdd",
 );
 const pavilion = sprite(
-  "                  fff",
-  "                 fffff",
-  "               fffffffff",
-  "            fffffffffffffff",
-  "   ftffffffffffffffffffftfffffff",
-  "    rrrrrrrrrrrrrrrrrrrrrrrrrrr",
-  "       ff    ff   ff    ff",
-  "       ff    ff   ff    ff",
-  "       ff    ff   ff    ff",
-  "      ffffffffffffffffffff",
-  "    ffffffffffffffffffffffff",
+  "                 f",
+  "               ftttf",
+  "             ftffffftf",
+  "          fftffffffffffftff",
+  "  ff  fffttffftffftffftffttfff  ff",
+  "   ftffffftffftffftffftffftfffftf",
+  "    fffffffffffffffffffffffffff",
+  "       frrfrrrfrrrfrrrfrrrfrrf",
+  "          fnw  w  fnf  w  wnf",
+  "          fnf  w  fnf  w  fnf",
+  "          fnfnnnn fnf nnnnfnf",
+  "          fnfnfnn fnf nnfnfnf",
+  "          fnfnnnn fnf nnnnfnf",
+  "         ffffwwwwwfffwwwwwffff",
+  "       fffffffnnnnnnnnnffffffff",
+  "     ffffffnnnnnnnnnnnnnnnfffffff",
 );
-const ember = sprite("        t", "       tt", "   r  tttr   t", "  rtt ttrrr rt", "  rrrrrrrrtttr", "   rrrrrrrrrr");
+const cloudBank = sprite(
+  "                  ww",
+  "          w   wwww3w",
+  "      wwww3www3www3wwww",
+  "  wwww3wwww3wwww3wwwwww     ww",
+  "  33333wwww33333333ww333  ww333w",
+  "    f333333333333333333333333f",
+  "        f33333333333333ffff",
+);
+const basalt = sprite(
+  "           b",
+  "          bjb",
+  "      b  bjb#",
+  "     bjb bjb#  b",
+  "     bjbbbjr# bjb",
+  "     bjjbjjr#bjrb",
+  "    bbjjbjjtbjjr#",
+  "    bjjjjjjrbjjr#  b",
+  "   bjjbjbjrbjjb#  bjb",
+  "   bjbjbjtbjjb## bjrb",
+  "  bjjbjbjrjjb### bjr#",
+  "  bjjbjbjjjjb###bjrb#",
+  " bjbjjbjjrjb###bjrb#",
+  " bjjbjrjb#####bjr###",
+  "bjbjjrjb###  bjb###",
+  "bjjjjjb#############b",
+  "bbbbbbbbbbbrbbrbbrbbb",
+);
+const ember = sprite(
+  "               t",
+  "       r      tr",
+  "      rt  r   rtt     t",
+  "   r rtt  tr rtrt    tr",
+  "   trrttrttrtrrttr  trtr",
+  "  brrrtwtrrttwtrrttrrttr",
+  " bjbrrtttrrttrrrbrrrrrrb",
+  " bjbrrrbbbrrrrbrbrrbrbbb",
+  "  bbbbbbbbrrbbrrbbbbbbbb",
+  "      bbbbbbbbbbb",
+);
 
 export const realmScenery = {
-  shadow: [[83, 103, bridge], [204, 100, bridge]],
-  blessed: [[48, 90, pavilion], [141, 81, pavilion], [250, 98, pavilion]],
-  torment: [[35, 110, ember], [103, 99, ember], [202, 112, ember], [263, 96, ember]],
+  shadow: [[28, 87, courtGate], [138, 82, courtGate], [248, 86, courtGate], [71, 103, bridge], [202, 103, bridge]],
+  blessed: [[24, 74, cloudBank], [258, 76, cloudBank], [48, 90, pavilion], [140, 81, pavilion], [238, 90, pavilion], [95, 102, cloudBank], [190, 104, cloudBank]],
+  torment: [[46, 87, basalt], [111, 94, basalt], [199, 86, basalt], [262, 91, basalt], [27, 114, ember], [98, 108, ember], [215, 111, ember], [270, 108, ember]],
 } as const;

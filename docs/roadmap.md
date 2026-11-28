@@ -2,18 +2,19 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~95% done** (by completed phase weights below).
+**Progress to MVP: ~98% done** (by completed phase weights below).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-28, after phase 9b-2.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-28, after phase 9b.
 
 **In flight**
-- Phase 9b-3 art pass (`01M8FBGK5BKPH9TW78CBH1JDP8`).
+- Nothing.
 
 **Recently landed**
+- Phase 9b-3 art pass (`01M8FBGK5BKPH9TW78CBH1JDP8`): refined the pixel art across all five settings in both eras, three Realm families, Figures, costumes, work outfits, props, overlays, Soul Roles and rank markers. Tuned the colours for rain, snow and fog. Browser captures at desktop and 375 px cover all settings and Realm families and show Life and Soul portrait examples. The median time to compose 10,000 crowded frames was 1.03× the baseline.
 - Phase 9b-2 Occupation outfits (`01M8FBGJZGCK5Q8W454J03JJXN`): all 71 Occupations use an outfit from the validated catalogue. Life portraits use the old or modern cut and the Territory palette, update their tint on a move and return to the Territory costume on retirement. The golden replay changed only in its content version. The 10,000-Life military simulation took 1.10× the baseline time.
 - Phase 9b-1 Pixel renderer and portraits (`01M8FBGJS0NW2VVQEE2GXQ044C`): the 320 × 180 Canvas diorama replaces the SVG stage. Life and Soul portraits appear beside the identity text. Checked in the game on desktop and at 375 px. In a Chrome component fixture at 375 px with 4× CPU throttling, median main-thread scene-change time fell from 9.47 ms to 4.46 ms, with a p95 of 5.28 ms and a maximum of 6.74 ms over 120 Canvas samples. The YAML comment change preserves existing content versions.
 - Phase 9 Playtest & balance pass, three child tickets:
@@ -47,7 +48,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Pending Bint knowledge candidates.
 
 **Next, in order**
-1. Phase 10 Launch per the table below, after the Phase 9b art pass.
+1. Phase 10 Launch per the table below.
 
 **Known gaps**
 - Rebirth into one's own lineage still reuses only its place and year. The new Life draws a fresh family.
@@ -85,11 +86,11 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 7 | Accounts & persistence | Guest → OAuth upgrade (Google/Discord), save sync, share/replay a Life by seed | 3 | ✅ |
 | 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install; life map, birth-cohort survival curve, Territory–year facts panel, history-notes toggle (off by default); controls: to next decision, auto mode, light/dark theme | 4 | ✅ |
 | 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies, pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ✅ |
-| 9b | Pixel-art scenes | Pixel-art diorama on canvas replacing the shadow-puppet SVG stage (ADR 0009); Life and Soul portraits in the identity block; work outfits by Occupation; art pass | 4 | ⏳ |
+| 9b | Pixel-art scenes | Pixel-art diorama on canvas replacing the shadow-puppet SVG stage (ADR 0009); Life and Soul portraits in the identity block; work outfits by Occupation; art pass | 4 | ✅ |
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
 | | **Total** | | **135** | |
 
-Completed phase weight: 128 / 135 ≈ 95%.
+Completed phase weight: 132 / 135 ≈ 98%.
 
 ### Order and dependencies
 
