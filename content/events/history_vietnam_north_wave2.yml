@@ -1,0 +1,516 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Vietnamese history reaches the person (ADR 0013, decision 12): the North. Land reform 1953-56 (denunciation
+# choices), the subsidy era, labour export (life texture, not routes) and Doi Moi. Draft; sensitive cards go through
+# a human review. Follows the disputed-event rule of docs/game-design.md (Content pipeline).
+
+- id: hist_w2_n_poor_list
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1945-1975
+  scene: [village, night]
+  title: "Danh sách nhà nghèo nhất"
+  text: "Đội cải cách về ở trọ trong làng và hỏi bạn: nhà nào trong xóm khổ nhất, nhà nào còn ruộng cho thuê. Câu trả lời của bạn sẽ được ghi vào sổ phân loại."
+  when: 'year >= 1953 && year <= 1956 && age >= 18 && polity == "drv"'
+  weight: 8
+  once: true
+  choices:
+    - id: honest
+      label: "Kể đúng từng nhà theo những gì bạn biết"
+      outcomes:
+        - weight: 6
+          text: "Sổ ghi theo lời bạn. Có nhà được xếp nhẹ, có nhà bị xếp nặng hơn họ mong, và cả xóm nhớ người đã kể."
+          effects: { relations: -1, renown: 1, happiness: -1 }
+        - weight: 4
+          bad: true
+          text: "Một nhà bị xếp nặng hơn họ tưởng, và người ta hỏi vì sao lời bạn lại khớp với sổ đến thế."
+          effects: { relations: -3, happiness: -2 }
+    - id: grudge
+      label: "Chỉ tên một nhà mà bạn vốn có mâu thuẫn"
+      outcomes:
+        - weight: 5
+          text: "Đội ghi tên nhà ấy. Chuyện cũ khép lại theo cách bạn muốn, nhưng cả xóm hiểu vì sao."
+          effects: { relations: -4, power: 2, happiness: -2 }
+        - weight: 5
+          bad: true
+          text: "Sau đợt sửa sai, nhà ấy được xem xét lại và tên bạn được nhắc trong làng."
+          effects: { relations: -5, heat: 2, happiness: -2 }
+    - id: unsure
+      label: "Nói bạn ở xa, không rõ chuyện trong xóm"
+      outcomes:
+        - weight: 1
+          text: "Đội ghi lại câu trả lời rồi hỏi người khác. Bạn được yên, nhưng có người nhìn bạn như kẻ đứng ngoài."
+          effects: { happiness: -1, relations: -1 }
+
+- id: hist_w2_n_extra_field
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1945-1975
+  scene: [village, ledger]
+  title: "Mảnh ruộng ít người biết"
+  text: "Nhà bạn có thêm một mảnh ruộng ở xã bên, ít người trong làng hay. Đội cải cách yêu cầu kê khai hết ruộng đất, vì khai thiếu sẽ bị xếp thành phần cao hơn."
+  when: 'year >= 1953 && year <= 1956 && age >= 20 && polity == "drv" && wealth >= 40'
+  weight: 8
+  once: true
+  choices:
+    - id: declare
+      label: "Kê khai đủ cả mảnh ở xã bên"
+      outcomes:
+        - weight: 5
+          text: "Nhà bạn bị xếp vào thành phần cao hơn nhưng giữ được lòng tin của đội. Một phần ruộng được chia lại cho nhà khác."
+          effects: { money: -0.3, relations: 1 }
+          facts: { set: [class_label] }
+          odds:
+            - { when: 'wealth >= 60', mult: 3, why: "nhà bạn có nhiều ruộng hơn hầu hết trong làng" }
+        - weight: 5
+          text: "Đội xếp nhà bạn vào hàng trung nông. Bạn giữ được phần lớn ruộng và thấy lòng nhẹ đi."
+          effects: { money: -0.1, happiness: 1 }
+    - id: hide
+      label: "Khai thiếu, giấu mảnh ruộng ở xã bên"
+      outcomes:
+        - weight: 6
+          text: "Không ai hỏi thêm và nhà bạn giữ nguyên mảnh ruộng. Bạn sống với nỗi sợ người xã bên nhắc đến tên mình."
+          effects: { money: 0.1, heat: 2, happiness: -2 }
+          deeds: [fraud]
+        - weight: 4
+          bad: true
+          text: "Người xã bên khai ra mảnh ruộng. Nhà bạn bị xếp nặng hơn và bị kiểm điểm trước dân làng."
+          effects: { money: -0.4, heat: 4, relations: -3 }
+          facts: { set: [class_label] }
+          deeds: [fraud]
+          odds:
+            - { when: 'relations < 30', mult: 2, why: "trong làng ít người đứng ra nói giúp bạn" }
+
+- id: hist_w2_n_kin_named
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1945-1975
+  scene: [village, night]
+  title: "Người nhà bị gọi tên"
+  text: "Trong buổi họp, một người thân của bạn bị gọi là địa chủ. Cả làng nhìn về phía bạn, chờ xem bạn sẽ nói gì."
+  when: 'year >= 1953 && year <= 1956 && age >= 18 && polity == "drv" && (alive.sibling >= 1 || alive.father >= 1 || alive.mother >= 1)'
+  weight: 8
+  once: true
+  choices:
+    - id: vouch
+      label: "Đứng lên nói người ấy tự làm ruộng và sống giản dị"
+      outcomes:
+        - weight: 5
+          text: "Có người gật đầu, có người xì xào. Bạn đã nói điều bạn biết là đúng, và cán bộ ghi tên bạn vào sổ."
+          effects: { relations: 2, heat: 3, happiness: 1 }
+        - weight: 5
+          bad: true
+          text: "Đội cho rằng bạn bao che. Bạn phải kiểm điểm trước làng và bị theo dõi vài tháng."
+          effects: { heat: 5, relations: -2, happiness: -3 }
+          facts: { set: [class_label] }
+    - id: silent
+      label: "Ngồi im, không nói gì"
+      outcomes:
+        - weight: 1
+          text: "Buổi họp trôi đi. Người thân nhìn bạn một lần rồi không nhìn nữa."
+          effects: { relations: -4, happiness: -4 }
+    - id: distance
+      label: "Nói thêm vài điều để tách mình ra"
+      outcomes:
+        - weight: 6
+          text: "Bạn được ghi là người đứng về phía đội. Người thân không nhìn mặt bạn nữa, và xóm giềng nói ít đi mỗi khi bạn đi qua."
+          effects: { relations: -6, power: 2, happiness: -4 }
+        - weight: 4
+          bad: true
+          text: "Sau đợt sửa sai, người thân được xem xét lại và biết rõ bạn đã nói gì."
+          effects: { relations: -8, happiness: -4 }
+
+- id: hist_w2_n_allotted_plot
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1945-1975
+  scene: [village, day]
+  title: "Thửa ruộng được chia"
+  text: "Bạn được chia một thửa ruộng vốn thuộc về một nhà bị quy là địa chủ. Chủ cũ vẫn ở trong xóm và đi qua thửa ruộng ấy mỗi sáng."
+  when: 'year >= 1954 && year <= 1956 && age >= 20 && polity == "drv"'
+  weight: 8
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận và cày cấy"
+      outcomes:
+        - weight: 7
+          text: "Vụ đầu đủ ăn và nhà bạn khấm khá hơn. Mỗi lần ra đồng, bạn thấy người chủ cũ đứng nhìn từ xa."
+          effects: { money: 0.3, happiness: 1, relations: -1 }
+        - weight: 3
+          bad: true
+          text: "Sau đợt sửa sai, thửa ruộng bị xem xét lại và bạn phải trả bớt phần thu."
+          effects: { money: -0.1, relations: -2, heat: 1 }
+    - id: share
+      label: "Nhận nhưng lặng lẽ chia lại một phần hoa lợi cho chủ cũ"
+      outcomes:
+        - weight: 6
+          text: "Hai nhà cùng giữ im lặng về việc này. Bữa cơm của bạn bớt đi một chút và đêm ngủ ngon hơn."
+          effects: { money: 0.1, relations: 3, happiness: 2 }
+          deeds: [charity]
+        - weight: 4
+          bad: true
+          text: "Có người thấy và báo với đội. Bạn bị nhắc nhở vì giữ tình riêng với người bị quy là địa chủ."
+          effects: { heat: 3, money: -0.1 }
+    - id: refuse
+      label: "Từ chối, xin đổi lấy thửa khác"
+      outcomes:
+        - weight: 1
+          text: "Đội ghi nhận và chia cho bạn thửa khác xa hơn, đất xấu hơn. Bạn thấy lòng yên."
+          effects: { money: -0.1, happiness: 1, relations: 1 }
+
+- id: hist_w2_n_yard_session
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1945-1975
+  scene: [village, night]
+  title: "Phiên họp trên sân đình"
+  text: "Làng họp ở sân đình để đấu tố một người bị quy là địa chủ. Người ta gõ mõ gọi từng nhà ra dự, nhà nào vắng mặt đều bị ghi tên."
+  when: 'year >= 1953 && year <= 1956 && age >= 16 && polity == "drv"'
+  weight: 8
+  once: true
+  choices:
+    - id: attend
+      label: "Đến dự và đứng ở hàng sau cùng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe hết buổi họp, không nói và không vỗ tay. Về nhà, bạn không nuốt nổi bữa cơm."
+          effects: { happiness: -3 }
+    - id: shout
+      label: "Đến dự và hô theo mọi người"
+      outcomes:
+        - weight: 1
+          text: "Tiếng hô của bạn lẫn vào tiếng cả làng. Bạn được ghi là tích cực, còn trong lòng thì nặng."
+          effects: { power: 1, renown: 1, happiness: -4, relations: -1 }
+    - id: absent
+      label: "Ở nhà, báo ốm"
+      outcomes:
+        - weight: 5
+          text: "Đội ghi tên bạn vắng mặt. Hôm sau tổ trưởng đến hỏi thăm rất kỹ."
+          effects: { heat: 2, happiness: -1 }
+        - weight: 5
+          text: "Tổ trưởng tin bạn ốm thật và không hỏi thêm."
+          effects: { happiness: -1 }
+
+- id: hist_w2_n_contract_surplus
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1975-2000
+  scene: [village, day]
+  title: "Phần thóc vượt khoán"
+  text: "Sau khi nhà bạn nhận khoán sản phẩm trên đất hợp tác xã, vụ này thu vượt mức đã giao. Phần thóc dôi ra nằm trong bồ, còn người thu mua của nhà nước sắp đến."
+  when: 'year >= 1981 && year <= 1988 && age >= 20 && age <= 65 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: sell_state
+      label: "Bán hết phần vượt cho nhà nước theo giá quy định"
+      outcomes:
+        - weight: 1
+          text: "Sổ sách khớp và nhà bạn được khen, nhưng số tiền thu về chỉ đủ mua thêm ít vải."
+          effects: { money: 0.05, renown: 1, happiness: -1, relations: 1 }
+    - id: keep
+      label: "Giữ lại một phần để ăn và nuôi lợn"
+      outcomes:
+        - weight: 8
+          text: "Cả nhà ăn đủ qua giáp hạt, lợn lớn nhanh. Chuyện ấy không ai nhắc đến."
+          effects: { money: 0.15, health: 2, happiness: 2 }
+        - weight: 2
+          bad: true
+          text: "Người thu mua đếm lại bồ thóc và hỏi vì sao thiếu. Bạn phải giải trình."
+          effects: { heat: 2, relations: -1 }
+    - id: market
+      label: "Đem một phần ra chợ bán giá tự do"
+      outcomes:
+        - weight: 6
+          text: "Giá ngoài chợ cao gấp mấy lần giá nhà nước, bạn bán nhanh và tiền vào túi."
+          effects: { money: 0.4, heat: 1 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 4
+          bad: true
+          text: "Đội quản lý thị trường chặn bạn giữa đường và thu cả gánh thóc."
+          effects: { money: -0.2, heat: 3 }
+          odds:
+            - { when: 'relations >= 50', mult: 0.5, why: "người quen ở chợ báo trước cho bạn" }
+
+- id: hist_w2_n_bike_voucher
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1975-2000
+  scene: [city, ledger]
+  title: "Tiêu chuẩn mua xe đạp"
+  text: "Cơ quan phân cho bạn một tiêu chuẩn mua xe đạp, thứ cả xóm mơ ước. Có người trả giá cao để mua lại tờ phiếu, còn nhà bạn cũng đang cần chiếc xe."
+  when: 'year >= 1977 && year <= 1988 && age >= 20 && age <= 60 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: buy
+      label: "Giữ phiếu và mua xe cho gia đình"
+      outcomes:
+        - weight: 1
+          text: "Chiếc xe đạp mới dựng ở góc nhà, ai đi qua cũng nhìn. Đường đi làm bớt mệt hơn nhiều."
+          effects: { money: -0.2, happiness: 3, relations: 1 }
+    - id: resell
+      label: "Bán lại tờ phiếu cho người trả cao"
+      outcomes:
+        - weight: 6
+          text: "Tiền đến tay nhanh và bạn mua được gạo, vải cho cả nhà qua mùa đói."
+          effects: { money: 0.35, happiness: 1 }
+          deeds: [trade]
+        - weight: 4
+          bad: true
+          text: "Cơ quan biết chuyện bán lại phiếu. Bạn bị kiểm điểm trước cuộc họp."
+          effects: { heat: 3, money: -0.1, relations: -1 }
+    - id: give
+      label: "Nhường tiêu chuẩn cho người cần hơn trong cơ quan"
+      outcomes:
+        - weight: 1
+          text: "Người nhận cảm ơn bạn rất lâu. Chiếc xe của nhà bạn đành chờ thêm vài năm."
+          effects: { relations: 4, renown: 1, happiness: 1 }
+          deeds: [charity]
+
+- id: hist_w2_n_parcel_east
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1975-2000
+  scene: [city, envelope]
+  title: "Kiện hàng từ Đông Âu"
+  text: "Người thân đi lao động ở nước ngoài gửi về một kiện hàng: xe đạp tháo rời, vải, vài hộp thuốc. Bưu điện báo bạn phải nộp thuế nhập thì mới được nhận."
+  when: 'year >= 1982 && year <= 1991 && age >= 18 && polity == "srv" && (alive.sibling >= 1 || alive.child >= 1)'
+  weight: 8
+  once: true
+  choices:
+    - id: pay_all
+      label: "Nộp thuế đầy đủ, mang cả kiện về"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang về xe, vải và thuốc. Một phần dùng trong nhà, một phần để dành khi nhà có việc."
+          effects: { money: -0.15, happiness: 2, relations: 1 }
+    - id: resell
+      label: "Nộp thuế rồi bán bớt hàng để lấy lại tiền"
+      outcomes:
+        - weight: 6
+          text: "Chiếc xe đạp tháo rời bán nhanh ngoài chợ, tiền đủ trả thuế mà còn dư."
+          effects: { money: 0.2 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 4
+          bad: true
+          text: "Giá hàng ngoại hạ ngay hôm bạn bán, và bạn lỗ cả khoản thuế."
+          effects: { money: -0.15 }
+    - id: favour
+      label: "Nhờ người quen ở bưu điện bớt thuế"
+      outcomes:
+        - weight: 5
+          text: "Người quen bớt giúp và bạn mang hàng về nhẹ nhõm. Chuyện nhỏ này còn nợ một bữa mời cơm."
+          effects: { money: -0.05, relations: 1, heat: 1 }
+        - weight: 5
+          bad: true
+          text: "Người quen bị nhắc nhở vì chuyện bớt thuế, và từ đó tránh mặt bạn."
+          effects: { relations: -3, heat: 2 }
+
+- id: hist_w2_n_labour_deposit
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1975-2000
+  scene: [city, ledger]
+  title: "Khoản đặt cọc cho suất đi lao động"
+  text: "Một người nhà bạn trúng suất đi lao động ở Đông Âu, nhưng phải nộp khoản đặt cọc và mua đồ mang theo. Nhà bạn chỉ gom được một nửa. Người quen khuyên bạn vay thêm để không lỡ suất."
+  when: 'year >= 1981 && year <= 1991 && age >= 20 && age <= 60 && polity == "srv" && alive.sibling + alive.child >= 1'
+  weight: 8
+  once: true
+  choices:
+    - id: borrow
+      label: "Bán bớt đồ đạc và vay họ hàng cho đủ"
+      outcomes:
+        - weight: 6
+          text: "Người nhà lên đường đúng hẹn. Nhà bạn thiếu trước hụt sau suốt mấy tháng, rồi tiền gửi về bắt đầu đều."
+          effects: { money: -0.4, relations: 1, happiness: -1 }
+        - weight: 4
+          bad: true
+          text: "Tiền gửi về đến muộn hơn dự tính, và khoản nợ họ hàng kéo sang thêm một mùa."
+          effects: { money: -0.2, happiness: -2 }
+    - id: decline
+      label: "Nói với người nhà rằng nhà không đủ sức"
+      outcomes:
+        - weight: 1
+          text: "Suất đi được nhường cho người khác trong danh sách. Người nhà im lặng nhiều ngày."
+          effects: { relations: -3, happiness: -3 }
+    - id: lender
+      label: "Vay lãi nặng của người cho vay ngoài chợ để kịp ngày đi"
+      outcomes:
+        - weight: 5
+          text: "Người nhà đi kịp chuyến tàu. Tiền gửi về chia phần lớn cho khoản lãi."
+          effects: { money: -0.2 }
+        - weight: 5
+          bad: true
+          text: "Khoản lãi ăn gần hết tiền người nhà gửi về trong ba năm đầu."
+          effects: { money: -0.5, happiness: -3 }
+
+- id: hist_w2_n_license_fee
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1975-2000
+  scene: [city, desk]
+  title: "Giấy phép bày hàng"
+  text: "Bạn muốn mở một quán nhỏ trước nhà, nhưng giấy phép kinh doanh phải đi qua nhiều bàn. Một người trong phòng gợi ý bạn bỏ thêm khoản lo thủ tục thì hồ sơ sẽ đi nhanh."
+  when: 'year >= 1987 && year <= 1995 && age >= 20 && age <= 60 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: wait
+      label: "Đi từng bàn, chờ đúng quy trình"
+      outcomes:
+        - weight: 6
+          text: "Hồ sơ đi mất nhiều tháng nhưng giấy phép cuối cùng cũng đến, sạch sẽ."
+          effects: { money: -0.05, happiness: -1 }
+          skills: { persuasion: 1 }
+        - weight: 4
+          bad: true
+          text: "Hồ sơ nằm ở một bàn gần hai mùa, quán mở trễ và bạn mất mùa khách đầu."
+          effects: { money: -0.15, happiness: -2 }
+          odds:
+            - { when: 'facts.class_label', mult: 2, why: "lý lịch gia đình bạn bị hỏi lại" }
+    - id: pay
+      label: "Bỏ thêm khoản lo thủ tục"
+      outcomes:
+        - weight: 7
+          text: "Giấy phép đến nhanh. Từ đó mỗi lần hồ sơ cần ký, người ta biết cửa nhà bạn."
+          effects: { money: -0.2, heat: 1 }
+          deeds: [bribery]
+        - weight: 3
+          bad: true
+          text: "Người nhận khoản ấy bị chuyển công tác và người mới đòi lại từ đầu."
+          effects: { money: -0.3, heat: 2 }
+          deeds: [bribery]
+    - id: unlicensed
+      label: "Mở không giấy phép, bán kín"
+      outcomes:
+        - weight: 5
+          text: "Khách quen kéo đến vì giá rẻ và hàng ngon. Ngày nào mở cửa, bạn cũng ngó ra đầu ngõ."
+          effects: { money: 0.2, heat: 2 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 5
+          bad: true
+          text: "Đội quản lý thị trường đến đúng ngày vắng khách, bạn bị phạt và thu hàng."
+          effects: { money: -0.3, heat: 3 }
+
+- id: hist_w2_n_downsizing
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1975-2000
+  scene: [city, desk]
+  title: "Thông báo tinh giản biên chế"
+  text: "Cơ quan thông báo giảm biên chế. Ai tự nguyện nghỉ sẽ nhận một khoản trợ cấp, ai ở lại thì chịu lương thấp và việc nặng hơn."
+  when: 'year >= 1989 && year <= 1993 && age >= 25 && age <= 55 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: leave
+      label: "Nhận trợ cấp rồi tự lo kiếm sống"
+      outcomes:
+        - weight: 5
+          text: "Bạn cầm khoản tiền, mở một sạp nhỏ và tập quen với việc tự quyết. Tháng đầu rất sợ."
+          effects: { money: 0.15, happiness: -1 }
+          skills: { commerce: 2 }
+          odds:
+            - { when: 'skills.commerce >= 20', mult: 2, why: "bạn đã quen chuyện buôn bán" }
+        - weight: 5
+          bad: true
+          text: "Vốn nhỏ nhanh hết, và bạn phải nhận việc làm thuê theo ngày."
+          effects: { money: -0.2, happiness: -3 }
+    - id: stay
+      label: "Ở lại với đồng lương thấp"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ được tên trong biên chế và quyền lợi bảo hiểm. Lương không đủ, nhưng chỗ làm vẫn còn đó."
+          effects: { money: -0.05, happiness: -1, relations: 1 }
+    - id: transfer
+      label: "Xin chuyển sang đơn vị khác đang cần người"
+      outcomes:
+        - weight: 5
+          text: "Người quen giới thiệu và bạn được nhận ở nơi mới, với công việc ít quen hơn."
+          effects: { relations: 1, happiness: 1 }
+        - weight: 5
+          bad: true
+          text: "Đơn vị mới cũng đang giảm người, và bạn lại phải đi tìm chỗ."
+          effects: { happiness: -2, relations: -1 }
+
+- id: hist_w2_n_train_goods
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1975-2000
+  scene: [city, market_stall]
+  title: "Hàng trong bao tải trên tàu"
+  text: "Bạn có thể đi tàu vào Nam, mua hàng nơi hàng sẵn rồi mang ra bán ở chợ. Dọc đường, đội kiểm tra có thể giữ hàng của người đi buôn nhỏ."
+  when: 'year >= 1976 && year <= 1988 && age >= 20 && age <= 55 && polity == "srv"'
+  weight: 8
+  once: true
+  choices:
+    - id: small
+      label: "Đi một chuyến, chỉ mang vài bao nhỏ"
+      outcomes:
+        - weight: 6
+          text: "Bạn bán hết hàng ngay hôm về và có thêm khoản tiền ngoài lương."
+          effects: { money: 0.25 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 4
+          bad: true
+          text: "Đội kiểm tra giữ lại nửa số bao, bạn về với chuyến đi hao tốn."
+          effects: { money: -0.1, heat: 2 }
+    - id: many
+      label: "Mang nhiều bao, nhờ người quen trên tàu trông giúp"
+      outcomes:
+        - weight: 5
+          text: "Người quen giữ hộ qua trạm kiểm tra và hàng về nguyên vẹn. Lãi lớn."
+          effects: { money: 0.5, heat: 1 }
+          skills: { commerce: 2 }
+          deeds: [trade]
+        - weight: 5
+          bad: true
+          text: "Đội kiểm tra giữ cả hàng lẫn giấy tờ, và bạn phải lên làm việc nhiều lần."
+          effects: { money: -0.4, heat: 4 }
+          odds:
+            - { when: 'relations >= 50', mult: 0.5, why: "người quen trong ngành đường sắt báo trước cho bạn" }
+    - id: stay
+      label: "Không đi buôn, ở lại làm theo lương"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ yên lòng và giữ chỗ làm. Mâm cơm nhà vẫn đạm bạc."
+          effects: { happiness: 1 }
+
+- id: hist_w2_n_search_letter
+  status: draft
+  sensitive: true
+  brief: vietnam_north/1975-2000
+  scene: [city, envelope]
+  title: "Thư tìm người sau năm 1975"
+  text: "Sau ngày đất nước thống nhất, một lá thư tìm họ hàng từ trong Nam gửi đến nhà bạn. Người thân đã mất liên lạc gần hai mươi năm hỏi liệu có thể gặp lại. Đi lại giữa hai miền còn cần giấy tờ."
+  when: 'year >= 1975 && year <= 1980 && age >= 20 && age <= 65'
+  weight: 8
+  once: true
+  choices:
+    - id: go
+      label: "Xin giấy đi đường và vào Nam thăm"
+      outcomes:
+        - weight: 6
+          text: "Chuyến tàu dài, giấy tờ nhiều bước, nhưng hai nhà ngồi với nhau trọn một buổi tối. Bạn mang về tin và một ít quà."
+          effects: { money: -0.15, relations: 4, happiness: 3 }
+        - weight: 4
+          bad: true
+          text: "Giấy đi đường duyệt chậm và bạn chỉ ở được vài ngày, về mà còn nhiều điều chưa nói."
+          effects: { money: -0.2, happiness: -1, relations: 1 }
+    - id: write
+      label: "Viết thư hồi âm và chờ"
+      outcomes:
+        - weight: 1
+          text: "Thư đi thư lại mất nhiều tháng, nhưng hai bên giữ được liên lạc."
+          effects: { relations: 2, happiness: 1 }
+    - id: leave
+      label: "Không trả lời vì ngại bị hỏi lý lịch"
+      outcomes:
+        - weight: 1
+          text: "Lá thư nằm trong ngăn kéo một thời gian. Bạn tự nhủ sẽ viết khi nào yên."
+          effects: { happiness: -2, relations: -2 }

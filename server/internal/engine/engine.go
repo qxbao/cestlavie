@@ -712,23 +712,18 @@ func (l *Life) pickEvent() *content.Event {
 	if e := l.duePlan(jobID); e != nil {
 		return e
 	}
+	env := l.env()
+	// A defining event of the year comes before any ordinary card and does not wait for the event-chance roll.
+	if e := l.pickMajor(env, jobID); e != nil {
+		return e
+	}
 	if l.rng.Float64() >= l.c.Life.EventChance {
 		return nil
 	}
-	env := l.env()
 	var cands []*content.Event
 	var total float64
 	for _, e := range l.c.Events {
-		if e.DebtDecision || e.ID == content.JobOfferID || e.Planned || (l.used[e.ID] && e.Once) || len(e.Realms) > 0 || !e.InOccupation(jobID, l.work.rank) {
-			continue
-		}
-		if !e.InBucket(l.terr.ID, l.year) || !l.eligibleScenario(e) {
-			continue
-		}
-		if len(e.Pursuits) > 0 && !slices.Contains(e.Pursuits, l.main) && !slices.Contains(e.Pursuits, l.second) {
-			continue
-		}
-		if ok, err := e.Eligible(env); err != nil || !ok {
+		if !l.drawable(e, env, jobID) {
 			continue
 		}
 		if e.Small && !l.smallAllowed() {
@@ -754,6 +749,45 @@ func (l *Life) pickEvent() *content.Event {
 		l.smallDrawn, l.smallLast = l.smallDrawn+1, l.year
 	}
 	return pick
+}
+
+// drawable reports whether the random draw may take e now: a Life card of this bucket, occupation, scenario and
+// Pursuit that is not used up and whose `when` holds.
+func (l *Life) drawable(e *content.Event, env content.Env, jobID string) bool {
+	if e.DebtDecision || e.ID == content.JobOfferID || e.Planned || (l.used[e.ID] && e.Once) || len(e.Realms) > 0 || !e.InOccupation(jobID, l.work.rank) {
+		return false
+	}
+	if !e.InBucket(l.terr.ID, l.year) || !l.eligibleScenario(e) {
+		return false
+	}
+	if len(e.Pursuits) > 0 && !slices.Contains(e.Pursuits, l.main) && !slices.Contains(e.Pursuits, l.second) {
+		return false
+	}
+	ok, err := e.Eligible(env)
+	return err == nil && ok
+}
+
+// pickMajor draws among the eligible major cards (Salience "major") by weight, nil when none is eligible this year.
+func (l *Life) pickMajor(env content.Env, jobID string) *content.Event {
+	var cands []*content.Event
+	var total float64
+	for _, e := range l.c.Majors() {
+		if l.drawable(e, env, jobID) {
+			cands = append(cands, e)
+			total += e.Weight
+		}
+	}
+	if len(cands) == 0 {
+		return nil
+	}
+	r := l.rng.Float64() * total
+	for _, e := range cands {
+		if r < e.Weight {
+			return e
+		}
+		r -= e.Weight
+	}
+	return cands[len(cands)-1]
 }
 
 // resolve draws an outcome by its odds-adjusted weight and applies its consequences. Choice

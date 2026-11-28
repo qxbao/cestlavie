@@ -1,0 +1,78 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Vietnamese history reaches the person (ADR 0013, decision 12): life texture for a Vietnamese contract worker in the
+# USSR (the route itself is in emigration.yml). Draft; follows the disputed-event rule of docs/game-design.md (Content pipeline).
+
+- id: hist_w2_ru_parcel_home
+  status: draft
+  sensitive: true
+  brief: russia/1975-2000
+  scene: [city, envelope]
+  title: "Kiện hàng gửi về nước"
+  text: "Hết ca, bạn đi dọc dãy cửa hàng của khu công nhân. Bạn muốn gửi về quê một kiện hàng, mà ai cũng nói phải chọn thứ bán được giá ở nhà."
+  when: 'year >= 1982 && year <= 1991 && age >= 18 && age <= 45 && facts.migrated == "russia" && facts.status_abroad == "worker"'
+  weight: 8
+  once: true
+  choices:
+    - id: resell
+      label: "Mua máy khâu và vải để người nhà bán lại"
+      outcomes:
+        - weight: 5
+          text: "Kiện hàng về đến nơi và người nhà bán được giá cao."
+          effects: { money: 0.3, relations: 2 }
+          skills: { commerce: 1 }
+        - weight: 5
+          bad: true
+          text: "Hải quan chặn kiện hàng vì vượt hạn mức, và bạn mất cả tiền cước."
+          effects: { money: -0.3 }
+    - id: gifts
+      label: "Mua xe đạp và đồ dùng cho gia đình"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà nhận được quà. Chiếc xe đạp thành niềm tự hào của cả xóm."
+          effects: { money: -0.2, relations: 3, happiness: 2 }
+    - id: cash
+      label: "Gửi tiền mặt về qua người quen"
+      outcomes:
+        - weight: 5
+          text: "Người quen mang tiền về đến tay người nhà."
+          effects: { money: -0.05, relations: 2 }
+        - weight: 5
+          bad: true
+          text: "Người quen giữ lại một phần lớn và nói là đã mất."
+          effects: { money: -0.3, relations: -3 }
+
+- id: hist_w2_ru_factory_slows
+  status: draft
+  sensitive: true
+  brief: russia/1975-2000
+  scene: [city, day]
+  title: "Nhà máy giảm ca"
+  text: "Nguyên liệu về thưa, ca làm cắt dần và tiền lương trả muộn. Người trong ký túc xá bàn nhau chuyện ra chợ ngoài buôn bán."
+  when: 'year >= 1990 && year <= 1991 && age >= 18 && age <= 50 && facts.migrated == "russia" && facts.status_abroad == "worker"'
+  weight: 8
+  once: true
+  choices:
+    - id: stay
+      label: "Ở lại làm đến hết hợp đồng"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm những ca còn lại, với tiền lương ít hơn dự tính. Hết hợp đồng, bạn lên tàu về nước."
+          effects: { money: -0.1, happiness: -1 }
+    - id: trade
+      label: "Ra chợ ngoài buôn cùng người cùng phòng"
+      outcomes:
+        - weight: 5
+          text: "Bạn bán hàng may sẵn ngoài chợ. Tiền vào nhanh hơn lương nhà máy."
+          effects: { money: 0.3, heat: 2 }
+          skills: { commerce: 2 }
+          deeds: [trade]
+        - weight: 5
+          bad: true
+          text: "Cảnh sát chợ kiểm giấy tờ và giữ hàng của cả nhóm."
+          effects: { money: -0.3, heat: 4 }
+    - id: home
+      label: "Về nước sớm khi còn vé"
+      outcomes:
+        - weight: 1
+          text: "Bạn xếp hàng đổi vé ở ga suốt mấy ngày. Chuyến tàu về chật người và hàng."
+          effects: { money: -0.1, happiness: 1 }
