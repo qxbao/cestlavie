@@ -3,6 +3,7 @@ package content
 import (
 	"fmt"
 	"math"
+	"slices"
 )
 
 // checkLifestyle validates the Lifestyle settings and the shared Business rules.
@@ -27,9 +28,13 @@ func (b *Bundle) checkLifestyle(bad func(error), checkID func(kind, id, title st
 			}
 			option.when = investmentCondition("lifestyle option", where, option.When, bad)
 		}
-		if def := group.Option(group.Default); def != nil && def.When != "" {
-			bad(fmt.Errorf("the default of lifestyle group %q must always be available", group.ID))
+		// The default may need something a Territory-year lacks (a bank), as long as another option is always there.
+		if def := group.Option(group.Default); def != nil && def.When != "" && !slices.ContainsFunc(group.Options, func(o LifestyleOption) bool { return o.When == "" }) {
+			bad(fmt.Errorf("lifestyle group %q needs an option that is always available when its default is not", group.ID))
 		}
+	}
+	if c := b.Investment.Crisis; c.Inflation < 0 || c.MaxLoss < 0 || c.MaxLoss > 1 || c.Inflation == 0 && c.MaxLoss != 0 {
+		bad(fmt.Errorf("crisis needs a positive inflation threshold and a max_loss within 0..1"))
 	}
 	if len(b.Investment.Businesses) == 0 {
 		return

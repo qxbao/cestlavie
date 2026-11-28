@@ -38,6 +38,10 @@ modified (interpolated, split, recombined); no endorsement by the United Nations
 | `cause_mix` | shares of deaths by cause in the Territory and year of death | source id `death_cause_estimate`. All entries are project estimates. |
 | `urban_share` | share of the Territory population that lives in urban areas | project estimates in `tools/worlddata/anchors.yml`, linearly interpolated. The [World Bank's urban population indicator](https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS) is a reference for recent national magnitudes. Vietnam's four Territories have separate authored estimates. Every row is flagged estimated. |
 
+## Material world (`content/material.yml`)
+
+Source id `material_estimate`, always `estimated: true`, project-authored; no third-party table is copied. The anchors for electricity, bank accounts and appliances are estimates shaped by the national censuses and household surveys of each country (for example the US rural electrification of the 1930s–50s, India's 1981–2011 census households with electricity, Vietnam's 1990s rural electrification, China's 1980s–2000s TV and fridge spread, the Soviet 1960s–70s TV and fridge spread) and by the broad pattern of the World Bank's Global Findex for account ownership; they are meant to be true to the spirit of the era, not census figures. Stock exchange years follow the opening and closing of private trading in each Territory (London and New York throughout; Bombay from 1875; Shanghai 1891–1949 and from 1990; Russia before 1918 and from 1992; Vietnam from 2000). State housing years: China 1950–1998 (work-unit allocation until the 1998 reform), Russia 1918–1991, Vietnam North 1955–1990 and South 1976–1990 (the subsidy era).
+
 ## Known limits ("true to the spirit of the era")
 
 The `male_birth_share` field uses WPP `SRB` from 1950, converted from male births per 100 female

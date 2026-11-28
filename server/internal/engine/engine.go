@@ -204,7 +204,7 @@ type Life struct {
 	yearsSeen       int
 	status          Status
 	used            map[string]bool
-	momentLast      map[string]int // the Life year each Moment was last drawn (see moments.go)
+	momentLast      map[string]int    // the Life year each Moment was last drawn (see moments.go)
 	momentSig       map[string]string // the state signature when each Moment was last drawn (repetition control)
 	seenBefore      map[string]bool   // card ids the Soul met in earlier Lives (drawn less often, see repetition.go)
 	smallDrawn      int               // small cards drawn this Life (capped by the repetition settings)
@@ -229,6 +229,8 @@ type Life struct {
 	plans           []plan
 	illnessSince    int             // the year the active illness arc began
 	chronicHidden   map[string]bool // chronic conditions the Life has but does not know yet
+	homeEpoch       int             // the number of homes the Life has had before this one (see home.go)
+	home            homeCache       // the home of the last year asked for
 }
 
 // Start begins a new Life. The zero Birth draws the year (uniformly over the World range) and
@@ -687,6 +689,8 @@ func (l *Life) envAt(year int) content.Env {
 		Pursuit: l.main, Secondary: l.second, Memory: l.memory, Familiar: l.familiarIf(),
 		GDP: e.gdp / 1000, Gini: e.gini, Kalpa: l.kalpa, Unrest: e.unrest,
 	}
+	home := l.homeFor(year)
+	env.HomeHas, env.Bank, env.StockMarket, env.StateHousing = home.has, home.bank, home.stock, home.housing
 	l.setWorkEnv(&env)
 	l.setHomeEnv(&env)
 	return env

@@ -26,6 +26,15 @@ func (l *Life) lifestyleOption(g *content.LifestyleGroup, env content.Env) *cont
 	if o := g.Option(l.investment.lifestyle[g.ID]); o != nil && o.Available(env) {
 		return o
 	}
+	if o := g.Option(g.Default); o != nil && o.Available(env) {
+		return o
+	}
+	// The default does not exist here and now (no bank in the village): the first option that does.
+	for i := range g.Options {
+		if g.Options[i].Available(env) {
+			return &g.Options[i]
+		}
+	}
 	return g.Option(g.Default)
 }
 
@@ -149,6 +158,13 @@ func (l *Life) advanceLifestyle() []Entry {
 				}
 			}
 		}
+		if g.ID == savingsGroup && !o.KeepsValue {
+			if loss := l.cashLoss(l.year); loss > 0 && l.money.Savings > 0 {
+				lost := l.money.Savings * loss
+				l.changeMoney(-lost)
+				entries = append(entries, Entry{EventID: "lifestyle_inflation", Title: o.Title, Text: "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn.", MoneyChange: -lost, Kind: KindSystem, Tone: content.ToneHard})
+			}
+		}
 		l.money.YearlyIncome -= o.Cost * median
 		if age%o.Every == 0 {
 			for _, stat := range sortedKeys(o.Effects.Stats) {
@@ -157,6 +173,20 @@ func (l *Life) advanceLifestyle() []Entry {
 		}
 	}
 	return entries
+}
+
+// cashLoss is the share of its value cash loses in a year: what the rise of the Territory's price level took
+// away, in a crisis year only (the price rise reaches the threshold of the crisis rules), and at most max_loss.
+func (l *Life) cashLoss(year int) float64 {
+	rules := l.c.Investment.Crisis
+	if rules.Inflation <= 0 {
+		return 0
+	}
+	rise := l.terr.At(year).PriceLevel.V/l.terr.At(year-1).PriceLevel.V - 1
+	if rise < rules.Inflation {
+		return 0
+	}
+	return math.Min(rules.MaxLoss, rise/(1+rise))
 }
 
 // advanceAutos takes the recurring spends that are due and affordable by the margin.

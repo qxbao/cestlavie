@@ -61,29 +61,29 @@ type Gate struct {
 // Soul is the player's whole cycle: Lives and Afterlives chained through one action log. Like a Life
 // it is a function of (seed, first birth, content version, action log): Replay rebuilds it exactly.
 type Soul struct {
-	c        *content.Bundle
-	seed     uint64
-	lives    int // Lives started so far, the current one included
-	kalpa    int // the Kalpa the Soul lives in (1 = the first)
-	life     *Life
-	after    *Afterlife
-	stage    Stage
-	imprints []HeldImprint
-	memory   int // the shared past-life memory, carried between Afterlives
-	verdict  *Verdict
-	gate     *Gate
-	grng     *rand.Rand          // the draws of the open Gate: forced option, then year and Territory
-	rebirth  *content.GateOption // the option taken, until the next Life starts
-	incoming []string            // Imprints waiting to be taken
-	forced   string              // the second-death Imprint waiting: it cannot be refused
-	kin      []Kin               // the player's other Souls, as recorded input (see KinAction)
-	records  []LifeRecord        // the Chronicle entry of each Life
-	heir     *Kin                // the lineage the open Gate may be born into
-	seen     Kin                 // the lineage of the last Afterlife, once it is over
-	tracing  bool                // keep the years of the current Life and its Afterlife (replays only)
-	trace    []Year
+	c         *content.Bundle
+	seed      uint64
+	lives     int // Lives started so far, the current one included
+	kalpa     int // the Kalpa the Soul lives in (1 = the first)
+	life      *Life
+	after     *Afterlife
+	stage     Stage
+	imprints  []HeldImprint
+	memory    int // the shared past-life memory, carried between Afterlives
+	verdict   *Verdict
+	gate      *Gate
+	grng      *rand.Rand          // the draws of the open Gate: forced option, then year and Territory
+	rebirth   *content.GateOption // the option taken, until the next Life starts
+	incoming  []string            // Imprints waiting to be taken
+	forced    string              // the second-death Imprint waiting: it cannot be refused
+	kin       []Kin               // the player's other Souls, as recorded input (see KinAction)
+	records   []LifeRecord        // the Chronicle entry of each Life
+	heir      *Kin                // the lineage the open Gate may be born into
+	seen      Kin                 // the lineage of the last Afterlife, once it is over
+	tracing   bool                // keep the years of the current Life and its Afterlife (replays only)
+	trace     []Year
 	cardsSeen map[string]bool // card ids met in finished Lives: drawn less often in later Lives (repetition control)
-	taken    []TakenChoice // the cards answered in the current Life and its Afterlife (replays only)
+	taken     []TakenChoice   // the cards answered in the current Life and its Afterlife (replays only)
 }
 
 // TakenChoice is a card the player answered, with where it sits among the PlayedYears: it follows

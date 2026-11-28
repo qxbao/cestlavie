@@ -74,6 +74,7 @@ func (l *Life) moveTo(id string, year int, entry *Entry) {
 	l.terr = l.c.World.Territory(id)
 	l.residenceKind = residenceKind(l.seed, year, l.terr.At(year).UrbanShare)
 	l.kindChosen = false
+	l.newHome()
 	l.setMoneyMarket(year)
 	l.updateIncomeRank()
 	l.transferEmployment(year, entry)
@@ -108,6 +109,7 @@ func (l *Life) moveWithin(kind string, entry *Entry) {
 		return
 	}
 	l.residenceKind, l.kindChosen = kind, true
+	l.newHome()
 	if job := l.work.job; job != nil && (kind == "urban") == (job.Sector == "agriculture") {
 		l.work = employment{offers: l.work.offers}
 		if kind == "urban" {

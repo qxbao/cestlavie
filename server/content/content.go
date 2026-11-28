@@ -115,6 +115,14 @@ type Env struct {
 	InCare    bool `expr:"in_care"`
 	// Home is the household context: who lives with the Life this year (ADR 0013).
 	Home Home `expr:"home"`
+	// The material world by era (ADR 0013 decision 5). HomeHas says what the Life's home has now: electricity, tv,
+	// fridge, computer, landline, mobile, phone (either), internet, video_call (internet on a phone or computer).
+	// Bank is a formal account, StockMarket an exchange open to private buyers in the Territory-year, StateHousing
+	// that the state allocates urban housing.
+	HomeHas      map[string]bool `expr:"home_has"`
+	Bank         bool            `expr:"bank"`
+	StockMarket  bool            `expr:"stock_market"`
+	StateHousing bool            `expr:"state_housing"`
 }
 
 // Home is the derived view of who lives with the Life, read in `when` as home.with, home.parents,

@@ -24,6 +24,16 @@ type Investment struct {
 	BusinessBans []BusinessBan `yaml:"business_bans"`
 	// BusinessRules tune how a Business runs (Cơ nghiệp, ADR 0012).
 	BusinessRules BusinessRules `yaml:"business_rules"`
+	// Crisis says when cash loses value (ADR 0013, decision 5); the zero value turns it off.
+	Crisis CrisisRules `yaml:"crisis"`
+}
+
+// CrisisRules define a currency or inflation crisis year: the Territory's price level rose by at least Inflation
+// over the year, and cash savings (not gold, dollars, shares or property) then lose the share of their value the
+// price rise took away, at most MaxLoss of it.
+type CrisisRules struct {
+	Inflation float64 `yaml:"inflation"`
+	MaxLoss   float64 `yaml:"max_loss"`
 }
 
 // BusinessBan is a span of years in which private business was banned in some Territories; only the black market
@@ -64,16 +74,18 @@ type LifestyleGroup struct {
 }
 
 type LifestyleOption struct {
-	ID      string  `yaml:"id"`
-	Title   string  `yaml:"title"`
-	Text    string  `yaml:"text"`
-	When    string  `yaml:"when"`
-	Return  float64 `yaml:"return"`
-	Spread  float64 `yaml:"spread"`
-	Cost    float64 `yaml:"cost"`
-	Effects Effects `yaml:"effects"`
-	Every   int     `yaml:"every"`
-	when    *vm.Program
+	ID     string  `yaml:"id"`
+	Title  string  `yaml:"title"`
+	Text   string  `yaml:"text"`
+	When   string  `yaml:"when"`
+	Return float64 `yaml:"return"`
+	Spread float64 `yaml:"spread"`
+	Cost   float64 `yaml:"cost"`
+	// KeepsValue (savings group): the holding keeps its value in a crisis year (gold, dollars, shares, property).
+	KeepsValue bool    `yaml:"keeps_value"`
+	Effects    Effects `yaml:"effects"`
+	Every      int     `yaml:"every"`
+	when       *vm.Program
 }
 
 func (o LifestyleOption) Available(env Env) bool { return matches(o.when, env) }
