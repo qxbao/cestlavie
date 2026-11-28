@@ -180,7 +180,7 @@ func writeText(w io.Writer, r *Report) {
 		r.Totals.Cards, delta(r.Totals.Delta), r.Totals.Reviewed, r.Totals.Draft, r.Totals.Sensitive, r.Totals.Life, r.Totals.Afterlife)
 	fmt.Fprintf(w, "%s\n", r.Thresholds)
 	for _, d := range r.Dimensions {
-		fmt.Fprintf(w, "\n== %s [%s] median %.1f · empty %d · thin %d\n", d.Title, d.ID, d.Median, d.Empty, d.Thin)
+		fmt.Fprintf(w, "\n== %s [%s] median %.1f · empty %d · thin %d · distinct cards %d\n", d.Title, d.ID, d.Median, d.Empty, d.Thin, d.Distinct)
 		rows := append([]Row(nil), d.Rows...)
 		sort.SliceStable(rows, func(i, j int) bool {
 			if (rows[i].Key == AnyKey) != (rows[j].Key == AnyKey) {

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="__COVERAGE_LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content Coverage</title>
+<style>
+:root {
+  --bg: #f7f6f3; --surface: #ffffff; --ink: #1d1d1b; --muted: #6b6a66; --line: #e4e2dc;
+  --bar: #3b6ea8; --bar-draft: #a9c1dd; --any: #b9b7b0;
+  --empty: #b4372f; --empty-bg: #f7e1de; --thin: #9a6a00; --thin-bg: #f6ecd2;
+  --up: #2f7d4f; --down: #b4372f;
+  --h0: #f1f0ec; --h1: #dbe6f2; --h2: #b3cbe6; --h3: #7fa6d3; --h4: #4a7fbd; --h5: #275a96;
+  --h-ink-dark: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161615; --surface: #1f1f1d; --ink: #ecebe6; --muted: #9c9a94; --line: #34332f;
+    --bar: #6f9fd6; --bar-draft: #35557a; --any: #5a5954;
+    --empty: #ee857b; --empty-bg: #3d2220; --thin: #e3b456; --thin-bg: #3a3020;
+    --up: #6cc690; --down: #ee857b;
+    --h0: #242422; --h1: #1f3149; --h2: #27466b; --h3: #2f5f93; --h4: #4a80bf; --h5: #7aa9de;
+    --h-ink-dark: #0f1722;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161615; --surface: #1f1f1d; --ink: #ecebe6; --muted: #9c9a94; --line: #34332f;
+  --bar: #6f9fd6; --bar-draft: #35557a; --any: #5a5954;
+  --empty: #ee857b; --empty-bg: #3d2220; --thin: #e3b456; --thin-bg: #3a3020;
+  --up: #6cc690; --down: #ee857b;
+  --h0: #242422; --h1: #1f3149; --h2: #27466b; --h3: #2f5f93; --h4: #4a80bf; --h5: #7aa9de;
+    --h-ink-dark: #0f1722;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 14px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1120px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 17px; margin: 32px 0 12px; }
+h3 { font-size: 15px; margin: 0; }
+.meta { color: var(--muted); font-size: 13px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-top: 20px; }
+.kpi .v { font-size: 24px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.kpi .l { color: var(--muted); font-size: 12px; }
+.delta { font-size: 12px; font-variant-numeric: tabular-nums; margin-left: 4px; }
+.delta.up { color: var(--up); } .delta.down { color: var(--down); }
+#insights { margin-top: 20px; }
+#insights:empty::before { content: attr(data-empty); color: var(--muted); font-style: italic; }
+#insights h3 { margin: 12px 0 6px; } #insights h3:first-child { margin-top: 0; }
+#insights ol, #insights ul { margin: 6px 0; padding-left: 20px; }
+#insights li { margin: 4px 0; }
+.scroll { overflow-x: auto; }
+table.heat { border-collapse: separate; border-spacing: 3px; min-width: 560px; width: 100%; }
+table.heat th { font-weight: 500; font-size: 12px; color: var(--muted); text-align: left; padding: 4px 6px; white-space: nowrap; }
+table.heat td { text-align: center; padding: 8px 4px; border-radius: 6px; font-variant-numeric: tabular-nums; font-weight: 600; }
+table.heat td small { display: block; font-weight: 400; font-size: 11px; opacity: .85; }
+.legend { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+.legend span.sw { width: 22px; height: 12px; border-radius: 3px; display: inline-block; }
+.gaps { display: grid; gap: 10px; }
+.gap-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.gap-row b { min-width: 150px; font-weight: 600; }
+.chip { font-size: 12px; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.chip.empty, .chip.unused { background: var(--empty-bg); color: var(--empty); }
+.chip.thin, .chip.set_only, .chip.read_only { background: var(--thin-bg); color: var(--thin); }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.toolbar input { flex: 1 1 220px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; }
+.toolbar button { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.toolbar button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.dims { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 500px), 1fr)); gap: 16px; }
+.dim header { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 4px; }
+.dim .note { color: var(--muted); font-size: 12px; margin: 0 0 8px; }
+.dim .stats { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.rows { max-height: 420px; overflow-y: auto; }
+.row { display: grid; grid-template-columns: minmax(0, 42%) 1fr auto; gap: 8px; align-items: center; padding: 3px 0; border-top: 1px solid var(--line); }
+.row:first-child { border-top: 0; }
+.row .lab { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .lab small { color: var(--muted); }
+.row .track { height: 10px; background: var(--h0); border-radius: 5px; overflow: hidden; display: flex; }
+.row .track i { display: block; height: 100%; }
+.row .track i.r { background: var(--bar); } .row .track i.d { background: var(--bar-draft); } .row .track i.a { background: var(--any); }
+.row .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; font-size: 13px; }
+.row.flag-empty .lab, .row.flag-unused .lab { color: var(--empty); }
+.row.flag-thin .lab, .row.flag-set_only .lab, .row.flag-read_only .lab { color: var(--thin); }
+table.cat { border-collapse: collapse; width: 100%; }
+table.cat td { padding: 4px 8px; border-top: 1px solid var(--line); }
+table.cat td:last-child { text-align: right; font-variant-numeric: tabular-nums; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1 id="title"></h1>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <h2 id="h-insights"></h2>
+  <section class="card" id="insights" data-empty=""><!-- INSIGHTS --></section>
+
+  <h2 id="h-matrix"></h2>
+  <section class="card">
+    <div class="scroll"><table class="heat" id="heat"></table></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <h2 id="h-gaps"></h2>
+  <section class="card gaps" id="gaps"></section>
+
+  <h2 id="h-dims"></h2>
+  <div class="toolbar">
+    <input id="filter" type="search">
+    <button id="sort-count" aria-pressed="true"></button>
+    <button id="sort-catalog" aria-pressed="false"></button>
+    <button id="only-gaps" aria-pressed="false"></button>
+  </div>
+  <div class="dims" id="dims"></div>
+
+  <h2 id="h-catalog"></h2>
+  <section class="card"><table class="cat" id="catalog"></table></section>
+</main>
+<script>
+const DATA = /*__COVERAGE_DATA__*/null;
+const T = {
+  vi: {
+    title: "Độ phủ content", generated: "Tạo lúc", version: "phiên bản content", compared: "so với",
+    cards: "Tổng thẻ", reviewed: "Đã duyệt", draft: "Bản nháp", sensitive: "Nhạy cảm", life: "Thẻ cõi trần", afterlife: "Thẻ cõi sau",
+    insights: "Nhận định & gợi ý", insightsEmpty: "Agent chưa điền phần nhận định.",
+    matrix: "Lãnh thổ × giai đoạn", matrixNote: "Số thẻ một đời sinh ở lãnh thổ đó có thể gặp trong giai đoạn đó.",
+    gaps: "Chỗ trống và chỗ mỏng", noGaps: "Không có mục nào trống hay mỏng.",
+    dims: "Chi tiết theo từng chiều", filter: "Lọc theo tên hoặc id…", byCount: "Theo số thẻ", byCatalog: "Theo danh mục", onlyGaps: "Chỉ chỗ thiếu",
+    median: "trung vị", empty: "trống", thin: "mỏng", set_only: "đặt mà không đọc", read_only: "đọc mà không đặt", unused: "không dùng",
+    catalog: "Quy mô danh mục", choices: "lựa chọn", weight: "trọng số", few: "ít", many: "nhiều",
+    review: "đã duyệt / nháp / không giới hạn", distinct: "thẻ khác nhau"
+  },
+  en: {
+    title: "Content coverage", generated: "Generated", version: "content version", compared: "compared with",
+    cards: "Cards", reviewed: "Reviewed", draft: "Draft", sensitive: "Sensitive", life: "Life cards", afterlife: "Afterlife cards",
+    insights: "Insights & next steps", insightsEmpty: "The agent has not written the insights yet.",
+    matrix: "Territory × period", matrixNote: "Cards a Life born in that Territory can meet in that period.",
+    gaps: "Empty and thin spots", noGaps: "Nothing empty or thin.",
+    dims: "Detail by dimension", filter: "Filter by name or id…", byCount: "By count", byCatalog: "Catalog order", onlyGaps: "Gaps only",
+    median: "median", empty: "empty", thin: "thin", set_only: "set, never read", read_only: "read, never set", unused: "unused",
+    catalog: "Catalog sizes", choices: "choices", weight: "weight", few: "few", many: "many",
+    review: "reviewed / draft / not restricted", distinct: "distinct cards"
+  }
+};
+const L = T[(DATA && DATA.lang) || document.documentElement.lang] || T.vi;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = (n) => Number(n).toLocaleString(DATA.lang === "en" ? "en-US" : "vi-VN");
+const dl = (d) => d == null || d === 0 ? "" : `<span class="delta ${d > 0 ? "up" : "down"}">${d > 0 ? "+" : ""}${fmt(d)}</span>`;
+
+function header() {
+  document.title = L.title;
+  $("title").textContent = L.title;
+  let m = `${L.generated} ${esc(DATA.generated)} · ${L.version} ${esc(DATA.content_version.slice(0, 12))}`;
+  if (DATA.previous) m += ` · ${L.compared} ${esc(DATA.previous)}`;
+  $("meta").innerHTML = m;
+  const t = DATA.totals;
+  const tiles = [["cards", t.cards, t.delta], ["reviewed", t.reviewed], ["draft", t.draft], ["sensitive", t.sensitive], ["life", t.life], ["afterlife", t.afterlife]];
+  $("kpis").innerHTML = tiles.map(([k, v, d]) => `<div class="card kpi"><div class="v">${fmt(v)}${dl(d)}</div><div class="l">${L[k]}</div></div>`).join("");
+  for (const id of ["insights", "matrix", "gaps", "dims", "catalog"]) $("h-" + id).textContent = L[id];
+  $("insights").dataset.empty = L.insightsEmpty;
+  if ($("insights").innerHTML.trim() === "<!-- " + "INSIGHTS -->") $("insights").innerHTML = ""; // split so the marker stays unique
+}
+
+function heat() {
+  const m = DATA.matrix;
+  let max = 1;
+  m.cells.forEach((r, i) => { if (m.rows[i].key !== "_any") r.forEach((v) => { if (v > max) max = v; }); });
+  const level = (v) => v === 0 ? 0 : Math.min(5, 1 + Math.floor((v / max) * 4.999));
+  let h = `<tr><th></th>${m.cols.map((c) => `<th>${esc(c.label)}</th>`).join("")}</tr>`;
+  m.rows.forEach((r, i) => {
+    h += `<tr><th title="${esc(r.key)}">${esc(r.label)}</th>`;
+    m.cells[i].forEach((v, j) => {
+      const lv = r.key === "_any" ? 0 : level(v);
+      const ink = lv >= 4 ? "color: var(--h-ink-dark)" : "";
+      const d = m.delta ? m.delta[i][j] : null;
+      h += `<td style="background: var(--h${lv}); ${ink}">${fmt(v)}${d ? `<small>${d > 0 ? "+" : ""}${d}</small>` : ""}</td>`;
+    });
+    h += "</tr>";
+  });
+  $("heat").innerHTML = h;
+  $("legend").innerHTML = `${L.few} ${[1, 2, 3, 4, 5].map((i) => `<span class="sw" style="background: var(--h${i})"></span>`).join("")} ${L.many} · ${esc(L.matrixNote)}`;
+}
+
+function gaps() {
+  const out = DATA.dimensions.map((d) => {
+    const g = d.rows.filter((r) => r.flag);
+    if (!g.length) return "";
+    return `<div class="gap-row"><b>${esc(d.title)}</b>${g.map((r) => `<span class="chip ${r.flag}" title="${esc(r.key)} · ${L[r.flag] || r.flag}">${esc(r.label)} · ${r.cards}</span>`).join("")}</div>`;
+  }).join("");
+  $("gaps").innerHTML = out || `<span class="meta">${L.noGaps}</span>`;
+}
+
+const state = { sort: "count", q: "", gapsOnly: false };
+function dims() {
+  const q = state.q.toLowerCase();
+  $("dims").innerHTML = DATA.dimensions.map((d) => {
+    let rows = d.rows.slice();
+    if (state.sort === "count") rows.sort((a, b) => (b.key === "_any") - (a.key === "_any") || b.cards - a.cards);
+    if (q) rows = rows.filter((r) => (r.label + " " + r.key + " " + (r.detail || "")).toLowerCase().includes(q));
+    if (state.gapsOnly) rows = rows.filter((r) => r.flag);
+    if (!rows.length && (q || state.gapsOnly)) return "";
+    const max = Math.max(1, ...d.rows.filter((r) => r.key !== "_any").map((r) => r.cards));
+    const body = rows.map((r) => {
+      const any = r.key === "_any";
+      const w = (n) => (Math.min(n, max) / max * 100).toFixed(1);
+      const track = any ? `<i class="a" style="width: 100%"></i>` : `<i class="r" style="width: ${w(r.reviewed)}%"></i><i class="d" style="width: ${w(r.draft)}%"></i>`;
+      const tip = `${r.key} · ${L.reviewed} ${r.reviewed} · ${L.draft} ${r.draft} · ${r.choices} ${L.choices} · ${L.weight} ${r.weight}${r.detail ? " · " + r.detail : ""}`;
+      const badge = r.flag ? ` <span class="chip ${r.flag}">${L[r.flag] || r.flag}</span>` : "";
+      return `<div class="row ${r.flag ? "flag-" + r.flag : ""}" title="${esc(tip)}"><div class="lab">${esc(r.label)}${r.detail ? ` <small>${esc(r.detail)}</small>` : ""}</div><div class="track">${track}</div><div class="num">${fmt(r.cards)}${dl(r.delta)}${badge}</div></div>`;
+    }).join("");
+    const stats = `${L.median} ${d.median} · ${L.empty} ${d.empty} · ${L.thin} ${d.thin} · ${L.distinct} ${fmt(d.distinct ?? 0)}`;
+    return `<section class="card dim"><header><h3>${esc(d.title)}</h3><span class="stats">${stats}</span></header>${d.note ? `<p class="note">${esc(d.note)}</p>` : ""}<div class="rows">${body}</div></section>`;
+  }).join("");
+}
+
+function controls() {
+  $("filter").placeholder = L.filter;
+  $("sort-count").textContent = L.byCount;
+  $("sort-catalog").textContent = L.byCatalog;
+  $("only-gaps").textContent = L.onlyGaps;
+  $("filter").addEventListener("input", (e) => { state.q = e.target.value; dims(); });
+  for (const [id, v] of [["sort-count", "count"], ["sort-catalog", "catalog"]]) {
+    $(id).addEventListener("click", () => {
+      state.sort = v;
+      $("sort-count").setAttribute("aria-pressed", v === "count");
+      $("sort-catalog").setAttribute("aria-pressed", v === "catalog");
+      dims();
+    });
+  }
+  $("only-gaps").addEventListener("click", (e) => {
+    state.gapsOnly = !state.gapsOnly;
+    e.target.setAttribute("aria-pressed", state.gapsOnly);
+    dims();
+  });
+}
+
+function catalog() {
+  $("catalog").innerHTML = DATA.catalog.map((r) => `<tr><td>${esc(r.label)}</td><td>${fmt(r.cards)}</td></tr>`).join("");
+}
+
+if (DATA) { header(); heat(); gaps(); controls(); dims(); catalog(); }
+</script>
+</body>
+</html>
