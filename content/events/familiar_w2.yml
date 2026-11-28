@@ -1,0 +1,223 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Draft, plan unit F7: meeting a familiar Soul (`familiar >= 1`, like content/events/familiar.yml). Each card is a quiet
+# encounter with no explanation; effects stay small. Only a human approves.
+
+- id: familiar_w2_shared_table
+  status: draft
+  scene: [day, hearth]
+  title: "Chỗ ngồi quen"
+  text: "Trong bữa cơm đông người, một người khách lạ tự nhiên ngồi vào đúng chỗ bạn hay ngồi bên cạnh. Hai người cùng với tay lấy một món, rồi cùng rụt lại."
+  when: "familiar >= 1"
+  weight: 1.5
+  once: true
+  choices:
+    - id: share
+      label: "Nhường món ấy cho họ"
+      outcomes:
+        - weight: 1
+          text: "Người kia mỉm cười, gắp chia đôi. Bữa cơm hôm ấy ngon hơn mọi bữa."
+          effects: { relations: 2, happiness: 1 }
+    - id: keep
+      label: "Lặng lẽ ăn tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bữa cơm trôi qua yên ổn, chỉ có chỗ ngồi bên cạnh cứ khiến bạn nghĩ ngợi."
+          effects: { happiness: -1 }
+
+- id: familiar_w2_same_step
+  status: draft
+  scene: [day, village]
+  title: "Cùng một nhịp chân"
+  text: "Bạn đi bộ trên đường làng, và người đi phía trước bỗng chậm lại để chờ bạn. Hai người sánh vai mà bước chân khớp nhau lạ lùng."
+  when: "familiar >= 1"
+  weight: 1.5
+  once: true
+  choices:
+    - id: walk_together
+      label: "Đi cùng một đoạn"
+      outcomes:
+        - weight: 1
+          text: "Đến ngã ba, hai bên chia tay. Bạn không hỏi tên, và hình như họ cũng không hỏi."
+          effects: { relations: 2, happiness: 2 }
+    - id: slow_down
+      label: "Chậm bước để họ đi trước"
+      outcomes:
+        - weight: 1
+          text: "Họ đi khuất dần. Bạn đứng nhìn theo, thấy trong ngực có chỗ trống không rõ vì sao."
+          effects: { happiness: -1 }
+
+- id: familiar_w2_name_slip
+  status: draft
+  scene: [day, market]
+  title: "Tên gọi lạc chỗ"
+  text: "Một người lạ gọi bạn bằng một cái tên bạn chưa từng có, giọng thân thiết như gọi một người thân. Rồi chính họ cũng ngẩn ra, không hiểu mình vừa nói gì."
+  when: "familiar >= 1"
+  weight: 1
+  once: true
+  choices:
+    - id: answer
+      label: "Đáp lại như thể đúng là mình"
+      outcomes:
+        - weight: 1
+          text: "Cả hai bật cười, ngượng mà nhẹ lòng. Về sau mỗi lần gặp họ vẫn chào bạn bằng cái tên ấy."
+          effects: { relations: 3, happiness: 1 }
+    - id: correct
+      label: "Nói họ đã nhầm người"
+      outcomes:
+        - weight: 1
+          text: "Họ xin lỗi rối rít rồi đi. Bạn nghe lại cái tên ấy trong đầu suốt mấy ngày."
+          effects: { happiness: -1 }
+
+- id: familiar_w2_child_stranger
+  status: draft
+  scene: [day, village]
+  title: "Đứa trẻ nhận ra bạn"
+  text: "Một đứa bé chạy lại nắm tay bạn như đã quen từ lâu. Mẹ nó chạy theo, xin lỗi, bảo thường ngày nó nhút nhát lắm."
+  when: "familiar >= 1"
+  weight: 1
+  once: true
+  choices:
+    - id: kneel
+      label: "Ngồi xuống hỏi chuyện với nó"
+      outcomes:
+        - weight: 1
+          text: "Nó kể một câu chuyện lộn xộn, trong đó có cả một con đường bạn tưởng chỉ mình biết. Rồi nó chạy đi chơi."
+          effects: { happiness: 2, relations: 1 }
+    - id: hand_back
+      label: "Nhẹ nhàng trao nó về cho mẹ"
+      outcomes:
+        - weight: 1
+          text: "Đứa bé ngoái lại vẫy tay mãi. Bạn vẫy lại, tay hơi run."
+          effects: { happiness: 1 }
+
+- id: familiar_w2_borrowed_tool
+  status: draft
+  scene: [day, desk]
+  title: "Mượn đồ nghề"
+  text: "Một người thợ lạ xin mượn dụng cụ của bạn, rồi cầm lên là dùng thành thạo, đúng như cách bạn vẫn dùng. Bạn nhìn tay họ mà thấy như nhìn tay mình."
+  when: "familiar >= 1"
+  weight: 1
+  once: true
+  choices:
+    - id: teach
+      label: "Chỉ họ thêm vài mẹo"
+      outcomes:
+        - weight: 1
+          text: "Họ nghe, gật gù, rồi chỉ lại cho bạn một mẹo nhỏ mà bạn chưa biết."
+          effects: { knowledge: 1, relations: 1 }
+    - id: take_back
+      label: "Lấy lại dụng cụ khi họ dùng xong"
+      outcomes:
+        - weight: 1
+          text: "Họ cảm ơn rồi đi. Dụng cụ vẫn nguyên vẹn, chỉ có cán còn ấm hơi tay người lạ."
+          effects: { happiness: 1 }
+
+- id: familiar_w2_night_lantern
+  status: draft
+  scene: [night, village]
+  title: "Ngọn đèn đợi cửa"
+  text: "Đi về muộn, bạn thấy nhà ai đó trên đường còn thắp đèn và người trong nhà đứng ở cửa như đang đợi. Họ nhìn bạn, nói: \"À, bạn đây rồi.\" Rồi họ ngập ngừng, như chờ ai khác."
+  when: "familiar >= 1"
+  weight: 1
+  once: true
+  choices:
+    - id: stop
+      label: "Dừng lại xin chén nước"
+      outcomes:
+        - weight: 1
+          text: "Chén nước ấm, câu chuyện ngắn. Lúc đi, bạn nghe họ thì thầm nói chuyện với ai đó trong bóng tối."
+          effects: { relations: 2, happiness: 1 }
+    - id: go_on
+      label: "Cúi chào rồi đi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi tiếp trong đêm. Ánh đèn sau lưng cứ sáng mãi, đến lúc bạn rẽ vào đường nhà."
+          effects: { happiness: -1 }
+
+- id: familiar_w2_old_debt
+  status: draft
+  scene: [day, market]
+  title: "Món nợ không nhớ"
+  text: "Một người lạ dúi vào tay bạn mấy đồng và nói: \"Trả bạn, tôi chưa quên.\" Bạn chẳng nhớ đã cho ai vay gì, còn người ấy nói chắc như đinh đóng cột."
+  when: "familiar >= 1"
+  weight: 1
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận lấy"
+      outcomes:
+        - weight: 1
+          text: "Họ thở ra nhẹ nhõm như vừa trút gánh. Bạn nhìn mấy đồng tiền, thấy chúng nặng hơn số ấy."
+          effects: { money: 0.05, relations: 1 }
+    - id: refuse
+      label: "Từ chối, bảo họ giữ lại"
+      outcomes:
+        - weight: 1
+          text: "Họ lúng túng, rồi bỏ tiền lại vào túi mình, nhìn bạn một lúc lâu trước khi đi."
+          effects: { happiness: 1 }
+
+- id: familiar_w2_shared_silence
+  status: draft
+  scene: [day, hearth]
+  title: "Ngồi im bên nhau"
+  text: "Bạn ngồi chờ ở một nơi đông người, và người ngồi cạnh cũng im lặng như bạn. Mãi lâu sau, bạn mới nhận ra mình chưa hề thấy ngượng."
+  when: "familiar >= 1"
+  weight: 1.5
+  once: true
+  choices:
+    - id: speak
+      label: "Mở lời trước"
+      outcomes:
+        - weight: 1
+          text: "Câu chuyện bắt đầu từ chuyện thời tiết, rồi trôi đi rất xa. Lúc đứng dậy, cả hai đều tiếc."
+          effects: { relations: 2, happiness: 2 }
+    - id: stay_silent
+      label: "Cứ để yên lặng như thế"
+      outcomes:
+        - weight: 1
+          text: "Khi người kia đứng dậy, họ khẽ gật đầu với bạn. Bạn gật đầu lại, thấy đủ rồi."
+          effects: { happiness: 2 }
+
+- id: familiar_w2_same_dream
+  status: draft
+  scene: [day, village]
+  title: "Giấc mơ giống nhau"
+  text: "Một người hàng xóm kể về giấc mơ đêm qua, và bạn nghe ra từng chi tiết trong đó. Bạn cũng vừa mơ đúng như thế, đến cả màu của chiếc cầu."
+  when: "familiar >= 1"
+  weight: 1
+  once: true
+  choices:
+    - id: confess
+      label: "Nói là mình cũng mơ như vậy"
+      outcomes:
+        - weight: 1
+          text: "Hai người im lặng một lúc, rồi cùng cười gượng. Từ hôm ấy, họ chào bạn thân hơn."
+          effects: { relations: 3 }
+    - id: stay_quiet
+      label: "Chỉ nghe, không nói gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe hết câu chuyện rồi lảng sang việc khác. Cái cầu ấy còn hiện lên trong đầu bạn thêm mấy đêm."
+          effects: { happiness: -1, knowledge: 1 }
+
+- id: familiar_w2_parting_word
+  status: draft
+  scene: [day, village]
+  title: "Lời chia tay lạ"
+  text: "Sau một buổi trò chuyện ngắn với người lạ, họ nắm tay bạn và nói: \"Lần sau gặp, bạn nhớ hỏi tôi nhé.\" Bạn chưa kịp hỏi gì thì họ đã đi."
+  when: "familiar >= 1"
+  weight: 1
+  once: true
+  choices:
+    - id: call_after
+      label: "Gọi với theo một câu"
+      outcomes:
+        - weight: 1
+          text: "Họ quay lại, cười, giơ tay vẫy. Bạn không biết câu mình vừa gọi là gì, chỉ thấy lòng nhẹ hẳn."
+          effects: { happiness: 2, relations: 1 }
+    - id: let_go
+      label: "Để họ đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng yên cho đến khi bóng họ mất hút. Bạn nhớ mãi câu dặn ấy."
+          effects: { happiness: -1, knowledge: 1 }
