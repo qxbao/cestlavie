@@ -71,42 +71,75 @@ function HistoryNoteLine({ note }: { note: HistoryNote }) {
   );
 }
 
-export const FeedLine = memo(function FeedLine({ item, notes }: { item: FeedItem; notes?: HistoryNote[] }) {
-  if (item.kind === "outcome") {
-    return (
-      <li className="ink-in ml-[3.75rem] border-l-2 border-hoe/60 py-2 pl-4 pr-5 leading-relaxed tone-money">
-        {item.entries.map((e, i) => (
-          <span key={i} className="block">
-            {e.text}
-            {e.explanation && <span className="block text-sm text-fg-2">{e.explanation}</span>}
-          </span>
-        ))}
-      </li>
-    );
+/** One row of "Ghi chép cuộc đời": a single entry, note or decision, with the age it happened at. */
+type Row =
+  | { kind: "entry"; key: string; age: string; year?: number; entry: Entry; milestone: boolean }
+  | { kind: "note"; key: string; age: string; year?: number; note: HistoryNote }
+  | { kind: "decision"; key: string; age: string; title: string; choice?: string };
+
+function ageLabel(age: number, afterlife: boolean): string {
+  return afterlife ? `${vi.afterlife.yearInRealm} ${age}` : play.feed.ageAt(age);
+}
+
+/** Flattens the stream into rows, newest first everywhere (1in8b's life record): later years first, and within a
+ *  year its last line first; a choice shows its outcome above the "▸ card · Quyết định: option" line. */
+function rowsOf(feed: FeedItem[], notes: Map<number, HistoryNote[]>, limit: number): Row[] {
+  const rows: Row[] = [];
+  let lastAge = "";
+  const chronological: Row[][] = [];
+  feed.forEach((item, i) => {
+    const group: Row[] = [];
+    if (item.kind === "year") {
+      const { year } = item;
+      const age = ageLabel(year.age, !!year.realmId);
+      lastAge = age;
+      const last = year.entries.length - 1;
+      year.entries.forEach((entry, j) => {
+        if (!entry.text.trim() && !entry.conversion) return;
+        group.push({
+          kind: "entry", key: `${i}.${j}`, age, year: year.year, entry,
+          milestone: (year.age === 0 && j === 0 && !year.realmId) || (year.died && j === last),
+        });
+      });
+      notes.get(i)?.forEach((note) => group.push({ kind: "note", key: `${i}.n.${note.id}`, age, year: year.year, note }));
+    } else {
+      const age = item.age === undefined ? lastAge : ageLabel(item.age, !!item.afterlife);
+      if (item.decision) group.push({ kind: "decision", key: `${i}.d`, age, title: item.decision, choice: item.choice });
+      item.entries.forEach((entry, j) => {
+        if (entry.text.trim()) group.push({ kind: "entry", key: `${i}.${j}`, age, entry, milestone: false });
+      });
+    }
+    chronological.push(group);
+  });
+  for (let g = chronological.length - 1; g >= 0 && rows.length < limit; g--) {
+    const group = chronological[g]!;
+    for (let r = group.length - 1; r >= 0; r--) rows.push(group[r]!);
   }
-  const { year } = item;
-  const last = year.entries.length - 1;
-  // A quiet year writes nothing in the ledger: the life map and the Age counter still mark it.
-  if (year.entries.length === 0 && !notes?.length) return null;
+  return rows.slice(0, limit);
+}
+
+const RowLine = memo(function RowLine({ row }: { row: Row }) {
   return (
-    <li className="ledger-line">
-      <span className="ledger-margin stat-value col-start-1 row-start-1 pb-0 text-fg-2">{year.year}</span>
-      <span className="col-start-1 row-start-2 pr-3 text-right text-xs text-fg-2">
-        {year.realmId ? `${vi.afterlife.yearInRealm} ${year.age}` : play.feed.ageAt(year.age)}
-      </span>
-      <span className="ink-in col-start-2 row-span-2 row-start-1 block min-w-0 py-2 pl-4 pr-4 leading-relaxed">
-        {year.entries.map((e, i) => (
-          <EntryText key={i} entry={e} milestone={(year.age === 0 && i === 0 && !year.realmId) || (year.died && i === last)} />
-        ))}
-        {notes?.map((note) => <HistoryNoteLine key={note.id} note={note} />)}
+    <li className="ledger-row ink-in" data-year={"year" in row && row.year ? row.year : undefined}>
+      <span className="ledger-age" title={"year" in row && row.year ? String(row.year) : undefined}>{row.age}</span>
+      <span className="min-w-0">
+        {row.kind === "entry" && <EntryText entry={row.entry} milestone={row.milestone} />}
+        {row.kind === "note" && <HistoryNoteLine note={row.note} />}
+        {row.kind === "decision" && (
+          <span className="block text-fg-2">
+            <span aria-hidden="true" className="text-accent">▸ </span>{row.title}
+            {row.choice && <> · {play.feed.decided}: {row.choice}</>}
+          </span>
+        )}
       </span>
     </li>
   );
 });
 
-const PAGE = 150;
+const PAGE = 200;
 
-/** The ledger "Sổ đời": newest first on ruled paper. History notes show once per Territory when asked for. */
+/** "Ghi chép cuộc đời" (1in8b's life record): one line per event, newest first. History notes show once per
+ *  Territory when asked for. */
 export function Feed({ feed, showNotes }: { feed: FeedItem[]; showNotes: boolean }) {
   const [limit, setLimit] = useState(PAGE);
   const notes = useMemo(() => {
@@ -125,17 +158,19 @@ export function Feed({ feed, showNotes }: { feed: FeedItem[]; showNotes: boolean
     });
     return result;
   }, [feed, showNotes]);
-  const first = Math.max(0, feed.length - limit);
-  const lines = [];
-  for (let i = feed.length - 1; i >= first; i--) lines.push(<FeedLine key={i} item={feed[i]!} notes={notes.get(i)} />);
+  const rows = useMemo(() => rowsOf(feed, notes, limit + 1), [feed, notes, limit]);
+  const more = rows.length > limit;
   return (
     <section className="panel min-w-0 overflow-hidden">
-      <h2 className="panel-title px-4 py-3">{play.feed.title}</h2>
+      <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 pb-2 pt-3">
+        <h2 className="panel-title">{play.feed.title}</h2>
+        <span className="text-xs text-fg-2">{play.feed.newestFirst}</span>
+      </div>
       <ol aria-label="Dòng năm" className="wrap-anywhere">
-        {lines}
-        {feed.length === 0 && <li className="px-4 pb-4 text-fg-2">{play.feed.empty}</li>}
+        {rows.slice(0, limit).map((row) => <RowLine key={row.key} row={row} />)}
+        {rows.length === 0 && <li className="px-4 pb-4 text-fg-2">{play.feed.empty}</li>}
       </ol>
-      {first > 0 && (
+      {more && (
         <button type="button" className="btn btn-ghost m-4" onClick={() => setLimit((n) => n + PAGE)}>{play.feed.older}</button>
       )}
     </section>

@@ -12,7 +12,11 @@ export const MS_PER_YEAR = 15_000;
 /** One line of the year stream: either a server year or the outcome after a choice. */
 export type FeedItem =
   | { kind: "year"; year: Year; lifeNo: number }
-  | { kind: "outcome"; entries: Entry[] };
+  | {
+    kind: "outcome"; entries: Entry[];
+    /** The card answered and the option taken, with the age (or Realm year) it was answered at. */
+    decision?: string; choice?: string; age?: number; afterlife?: boolean;
+  };
 
 /** The roster as of a year; later years add the time that has passed to the ages. */
 export type Roster = { year: number; figures: Figure[] };
@@ -144,11 +148,16 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const choose = useMutation({
     mutationFn: ({ choiceId }: { choiceId: string; spend?: boolean }) =>
       api.choose({ lifeId: life!.lifeId, decisionNo: life!.decisionNo, choiceId }),
-    onSuccess: (res, { spend }) => {
+    onSuccess: (res, { choiceId, spend }) => {
       const next = res.life ?? null;
       const displayedStage = scene ? stage : shown ? (shown.realmId ? "afterlife" : "life") : stageOf(snapshot);
       const sameStage = next && stageOf(next) === displayedStage && life?.birthYear === next.birthYear;
-      if (res.outcome.length) setFeed((f) => [...f, { kind: "outcome", entries: res.outcome }]);
+      const card = scene ?? decision;
+      const taken = card?.choices.find((c) => c.id === choiceId);
+      setFeed((f) => res.outcome.length || card ? [...f, {
+        kind: "outcome", entries: res.outcome,
+        decision: card?.title, choice: taken?.label, age: shown?.age, afterlife: !!shown?.realmId,
+      }] : f);
       setSnapshot(next);
       setLife(next);
       setQueue([]);
@@ -288,11 +297,11 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const scene = life && SCENES.includes(stage) && queue.length === 0 && !skipping && !deathScreen && !advance.isPending
     ? life.pending ?? null : null;
   const autoDecision = scene ?? (life?.investments?.pending ? null : decision);
-  // Picked when the card appears (so the card can highlight it), uniformly at random as before.
+  // Picked once auto mode is on for this card (so the card can highlight it), uniformly at random as before.
   const pickable = autoDecision?.choices;
   const pickedId = useMemo(
-    () => (pickable?.length ? pickable[randomIndex(pickable.length)]?.id : undefined),
-    [pickable],
+    () => (auto && pickable?.length ? pickable[randomIndex(pickable.length)]?.id : undefined),
+    [pickable, auto],
   );
   const autoChoices = online && auto && !controlBusy && !spendingOpen ? autoDecision?.choices : undefined;
   const autoAcknowledge = online && auto && !controlBusy && deathScreen;

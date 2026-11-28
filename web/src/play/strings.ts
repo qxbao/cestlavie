@@ -1,8 +1,8 @@
 /** Player-facing strings of the play screen (docs/ui-design.md §5–6). Game names come from `vi` in ../i18n. */
 export const play = {
   tabsLabel: "Mục xem",
-  lifeTabs: { feed: "Sổ đời", self: "Bản thân", family: "Gia đình", world: "Thế giới", money: "Tiền" },
-  afterlifeTabs: { feed: "Sổ đời", soul: "Linh hồn", quests: "Nhiệm vụ", living: "Dương gian", money: "Tiền" },
+  lifeTabs: { feed: "Ghi chép", self: "Bản thân", family: "Gia đình", world: "Thế giới", money: "Tiền" },
+  afterlifeTabs: { feed: "Ghi chép", soul: "Linh hồn", quests: "Nhiệm vụ", living: "Dương gian", money: "Tiền" },
   hud: {
     label: "Bảng theo dõi Kiếp",
     age: "tuổi",
@@ -54,8 +54,10 @@ export const play = {
     member: (name: string, age: number) => `${name} ${age}`,
   },
   feed: {
-    title: "Sổ đời",
-    empty: "Trang sổ còn trắng. Năm đầu tiên sắp được ghi.",
+    title: "Ghi chép cuộc đời",
+    newestFirst: "Mới nhất ở trên",
+    decided: "Quyết định",
+    empty: "Chưa có dòng nào. Năm đầu tiên sắp được ghi.",
     older: "Xem các năm trước",
     source: "Nguồn",
     ageAt: (age: number) => `${age} tuổi`,

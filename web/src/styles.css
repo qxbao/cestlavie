@@ -245,3 +245,11 @@
 }
 [aria-pressed="true"] > .menu-switch { background: var(--skin-accent); }
 [aria-pressed="true"] > .menu-switch::after { transform: translateX(0.9rem); background: var(--skin-accent-fg); }
+
+/* No field ever spills out of its box: selects and inputs shrink with their container. */
+.game-shell select,
+.game-shell input:not([type="checkbox"]):not([type="radio"]),
+.game-shell textarea {
+  min-width: 0;
+  max-width: 100%;
+}
