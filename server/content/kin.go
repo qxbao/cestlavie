@@ -1,0 +1,235 @@
+package content
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+)
+
+// Friends and kin (ADR 0013, decision 7): how close the people around a Life are, how that drifts with shared time
+// and silence, who the best friend is, how a death is grieved and remembered, who may become a partner, twins and
+// the names given to newborn siblings and children. Every rate here is content (life.yml `figures.kin`).
+
+// KinRole is the yearly drift of attachment for one role of Figure.
+type KinRole struct {
+	// Shared is the attachment gained every year the Figure shares the roof with the Life.
+	Shared int `yaml:"shared"`
+	// Silence is the attachment lost every year after SilenceAfter years without contact.
+	Silence int `yaml:"silence"`
+	// Roof says when the Figure counts as sharing the roof: "home" (the Life is a child still at home),
+	// "always" (while not apart) or "child" (the Figure is under the leaving age). Empty: never.
+	Roof string `yaml:"roof"`
+}
+
+// KinFocus is the attachment a Focus gives to the listed roles every year it is the active Focus.
+type KinFocus struct {
+	Gain  int      `yaml:"gain"`
+	Roles []string `yaml:"roles"`
+}
+
+// BestStage is a stretch of the Life in which one friend may become the best friend (at most one per stage).
+type BestStage struct {
+	ID   string `yaml:"id"`
+	Ages []int  `yaml:"ages"` // [min, max], both included
+	Text string `yaml:"text"` // {name} is the friend
+}
+
+// BestFriendConfig picks the best friend from the close friends.
+type BestFriendConfig struct {
+	MinAttachment int         `yaml:"min_attachment"`
+	Fact          string      `yaml:"fact"` // the flag fact held while a best friend is alive ("" for none)
+	Stages        []BestStage `yaml:"stages"`
+}
+
+// FriendPartnerConfig says which friend may become a partner and what the step adds.
+type FriendPartnerConfig struct {
+	MinAge int `yaml:"min_age"`
+	AgeGap int `yaml:"age_gap"` // the largest age difference to the Life
+	Bonus  int `yaml:"bonus"`   // attachment added when the friend becomes a partner
+}
+
+// GriefConfig scales the loss when a Figure dies: (attachment/AttachmentDiv + yearsKnown/YearsDiv) × the role's weight,
+// × BestFriendMult for a best friend, × LongLifeMult for a Figure who reached LongLifeAge, rounded and capped at Max.
+type GriefConfig struct {
+	MinAttachment  int                `yaml:"min_attachment"` // below this the death is not felt
+	AttachmentDiv  int                `yaml:"attachment_div"`
+	YearsDiv       int                `yaml:"years_div"`
+	Weights        map[string]float64 `yaml:"weights"`
+	BestFriendMult float64            `yaml:"best_friend_mult"`
+	LongLifeAge    int                `yaml:"long_life_age"`
+	LongLifeMult   float64            `yaml:"long_life_mult"`
+	Max            int                `yaml:"max"`
+	RelationsShare float64            `yaml:"relations_share"` // Relations lost, as a share of the Happiness lost
+}
+
+// RemembranceLine is a line of the remembrance of a dead Figure; {name} is replaced.
+type RemembranceLine struct {
+	Roles       []string `yaml:"roles"`
+	Years       []int    `yaml:"years"`       // years after the death (1 or 2) the line is for
+	Territories []string `yaml:"territories"` // empty: everywhere
+	Text        string   `yaml:"text"`
+}
+
+// RemembranceConfig schedules a line about the dead one, Years after the death, for a Figure the Life was close to.
+type RemembranceConfig struct {
+	MinAttachment int               `yaml:"min_attachment"`
+	Years         []int             `yaml:"years"` // the offsets one of which is drawn (without the Life's RNG)
+	Lines         []RemembranceLine `yaml:"lines"`
+}
+
+// KinTwins is the chance of twins.
+type KinTwins struct {
+	Rate float64 `yaml:"rate"` // of a birth: the player's own (a twin sibling) or a child's
+}
+
+// KinNames keeps newborn siblings and children from sharing a name.
+type KinNames struct {
+	Retries    int `yaml:"retries"`      // draws before the name is accepted anyway
+	NearMinLen int `yaml:"near_min_len"` // names this long or longer also clash at one letter apart
+}
+
+// KinConfig is life.yml `figures.kin`; without it the Figures keep their attachment as set.
+type KinConfig struct {
+	CloseAt       int                 `yaml:"close_at"`      // attachment from which a Figure counts as close
+	Floor         int                 `yaml:"floor"`         // silence does not take attachment below this
+	SilenceAfter  int                 `yaml:"silence_after"` // years without contact before silence costs attachment
+	Roles         map[string]KinRole  `yaml:"roles"`
+	Focus         map[string]KinFocus `yaml:"focus"`
+	BestFriend    BestFriendConfig    `yaml:"best_friend"`
+	FriendPartner FriendPartnerConfig `yaml:"friend_partner"`
+	Grief         GriefConfig         `yaml:"grief"`
+	Remembrance   RemembranceConfig   `yaml:"remembrance"`
+	Twins         KinTwins            `yaml:"twins"`
+	Names         KinNames            `yaml:"names"`
+}
+
+// KinEnv is the `kin` map of Env: who the Life is close to and who it is estranged from, by role (and "parent" for
+// mother and father together).
+type KinEnv struct {
+	Close     map[string]int `expr:"close"`     // living Figures at CloseAt or more
+	Estranged map[string]int `expr:"estranged"` // living Figures the Life has turned away from
+	Friend    int            `expr:"friend"`    // close friends who could become a partner now
+	Best      int            `expr:"best"`      // living best friends
+}
+
+// KinHook is the `kin` hook of an outcome or a Moment: it changes the attachment of the closest living Figure of a role.
+type KinHook struct {
+	Role string `yaml:"role"` // a Figure role, or "parent" for the mother and the father
+	// Bond is added to the attachment; a gain does nothing for a Figure the Life is estranged from.
+	Bond int `yaml:"bond"`
+	// Estrange turns the Figure away: no closeness gain counts until a Reconcile.
+	Estrange  bool `yaml:"estrange"`
+	Reconcile bool `yaml:"reconcile"`
+}
+
+// KinParent is the pseudo role of a KinHook that stands for the mother and the father.
+const KinParent = "parent"
+
+// Roles returns the Figure roles the hook targets.
+func (h KinHook) Roles() []string {
+	if h.Role == KinParent {
+		return []string{RoleMother, RoleFather}
+	}
+	return []string{h.Role}
+}
+
+func (b *Bundle) checkKinHooks(where string, hooks []KinHook) []error {
+	var errs []error
+	for i, h := range hooks {
+		if h.Role != KinParent && !slices.Contains(Roles, h.Role) {
+			errs = append(errs, fmt.Errorf("%s: kin[%d] has unknown role %q", where, i, h.Role))
+		}
+		if h.Bond < -100 || h.Bond > 100 || (h.Bond == 0 && !h.Estrange && !h.Reconcile) {
+			errs = append(errs, fmt.Errorf("%s: kin[%d] needs a bond within [-100,100], estrange or reconcile", where, i))
+		}
+		if h.Estrange && h.Reconcile {
+			errs = append(errs, fmt.Errorf("%s: kin[%d] cannot both estrange and reconcile", where, i))
+		}
+	}
+	return errs
+}
+
+func (b *Bundle) checkKin(k *KinConfig, bad func(string, ...any)) {
+	if k.CloseAt == 0 && len(k.Roles) == 0 {
+		return // not configured
+	}
+	if k.CloseAt < 1 || k.CloseAt > 100 || k.Floor < 0 || k.Floor > 100 || k.SilenceAfter < 0 {
+		bad("figures.kin: close_at, floor and silence_after are out of range")
+	}
+	for role, r := range k.Roles {
+		if !slices.Contains(Roles, role) || r.Shared < 0 || r.Silence < 0 || !slices.Contains([]string{"", "home", "always", "child"}, r.Roof) {
+			bad("figures.kin.roles[%s] is invalid", role)
+		}
+	}
+	for id, f := range k.Focus {
+		if !b.HasFocusID(id) || f.Gain < 0 || len(f.Roles) == 0 {
+			bad("figures.kin.focus[%s] is invalid", id)
+		}
+		for _, r := range f.Roles {
+			if !slices.Contains(Roles, r) {
+				bad("figures.kin.focus[%s] has unknown role %q", id, r)
+			}
+		}
+	}
+	bf := k.BestFriend
+	if bf.MinAttachment < 1 || bf.MinAttachment > 100 || (bf.Fact != "" && b.Fact(bf.Fact) == nil) {
+		bad("figures.kin.best_friend: min_attachment or fact is invalid")
+	}
+	for _, s := range bf.Stages {
+		if s.ID == "" || len(s.Ages) != 2 || s.Ages[0] > s.Ages[1] || !strings.Contains(s.Text, "{name}") {
+			bad("figures.kin.best_friend.stages[%s] needs an id, [min,max] ages and a {name} placeholder", s.ID)
+		}
+	}
+	fp := k.FriendPartner
+	if fp.MinAge < 14 || fp.AgeGap < 0 || fp.Bonus < 0 || fp.Bonus > 100 {
+		bad("figures.kin.friend_partner is invalid")
+	}
+	g := k.Grief
+	if g.AttachmentDiv < 1 || g.YearsDiv < 1 || g.Max < 1 || g.MinAttachment < 0 || g.BestFriendMult < 0 || g.LongLifeMult < 0 ||
+		g.RelationsShare < 0 || g.RelationsShare > 1 || len(g.Weights) == 0 {
+		bad("figures.kin.grief is invalid")
+	}
+	for role, w := range g.Weights {
+		if role != "default" && !slices.Contains(Roles, role) || w < 0 {
+			bad("figures.kin.grief.weights[%s] is invalid", role)
+		}
+	}
+	rm := k.Remembrance
+	for _, y := range rm.Years {
+		if y < 1 || y > 5 {
+			bad("figures.kin.remembrance.years: %d is outside [1,5]", y)
+		}
+	}
+	for i, l := range rm.Lines {
+		if len(l.Roles) == 0 || len(l.Years) == 0 || !strings.Contains(l.Text, "{name}") {
+			bad("figures.kin.remembrance.lines[%d] needs roles, years and a {name} placeholder", i)
+		}
+		for _, r := range l.Roles {
+			if !slices.Contains(Roles, r) {
+				bad("figures.kin.remembrance.lines[%d] has unknown role %q", i, r)
+			}
+		}
+		for _, t := range l.Territories {
+			if b.World.Territory(t) == nil {
+				bad("figures.kin.remembrance.lines[%d] has unknown Territory %q", i, t)
+			}
+		}
+	}
+	if len(rm.Years) > 0 && len(rm.Lines) == 0 {
+		bad("figures.kin.remembrance has years but no lines")
+	}
+	if k.Twins.Rate < 0 || k.Twins.Rate > 0.1 || k.Names.Retries < 0 || k.Names.NearMinLen < 0 {
+		bad("figures.kin: twins.rate or names is out of range")
+	}
+}
+
+// RemembranceFor returns the lines that fit a role, an offset and a Territory.
+func (r RemembranceConfig) RemembranceFor(role string, years int, territory string) []RemembranceLine {
+	var out []RemembranceLine
+	for _, l := range r.Lines {
+		if slices.Contains(l.Roles, role) && slices.Contains(l.Years, years) && (len(l.Territories) == 0 || slices.Contains(l.Territories, territory)) {
+			out = append(out, l)
+		}
+	}
+	return out
+}

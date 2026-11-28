@@ -357,6 +357,81 @@ figures:
   betray_below: 25
   betray_chance: 0.4
   betray_heat: 25
+  # Friends and kin (ADR 0013, decision 7). Attachment drifts every year: up while a Figure shares the roof or the
+  # Focus gives the two of you time, down by `silence` once `silence_after` years pass without contact (a card or
+  # Moment with a `kin` bond counts as contact). A Figure the Life is estranged from gains nothing until a reconciliation.
+  # A friend with attachment >= best_friend.min_attachment becomes the best friend, once in childhood and once in the teens.
+  # Grief at a death = (attachment/attachment_div + years known/years_div) x weight, heavier for a best friend, softer
+  # after a long life (a Figure has no illness of its own), capped at `max`; Relations lose `relations_share` of it.
+  kin:
+    close_at: 60
+    floor: 15
+    silence_after: 3
+    roles:
+      mother: { shared: 1, silence: 1, roof: home }
+      father: { shared: 1, silence: 1, roof: home }
+      sibling: { shared: 1, silence: 1, roof: home }
+      spouse: { shared: 1, silence: 1, roof: always }
+      partner: { shared: 2, silence: 1, roof: always }
+      child: { shared: 1, silence: 1, roof: child }
+      friend: { shared: 0, silence: 1 }
+    focus:
+      friends: { gain: 3, roles: [friend, sibling] }
+      family-friends: { gain: 2, roles: [friend, mother, father, sibling, child, spouse, partner] }
+    best_friend:
+      min_attachment: 50
+      fact: best_friend
+      stages:
+        - id: childhood
+          ages: [7, 12]
+          text: "{name} trở thành người bạn thân nhất của bạn thời nhỏ. Hai đứa đi đâu cũng có nhau."
+        - id: teen
+          ages: [13, 19]
+          text: "{name} trở thành người bạn thân nhất của bạn thời mới lớn, người nghe bạn kể đủ mọi chuyện."
+    friend_partner:
+      min_age: 16
+      age_gap: 8
+      bonus: 10
+    grief:
+      min_attachment: 40
+      attachment_div: 20
+      years_div: 10
+      weights: { spouse: 1.5, partner: 1.2, child: 1.5, mother: 1.2, father: 1.2, sibling: 1.0, friend: 0.8, ex: 0.3, default: 0.5 }
+      best_friend_mult: 1.4
+      long_life_age: 75
+      long_life_mult: 0.6
+      max: 12
+      relations_share: 0.5
+    remembrance:
+      min_attachment: 50
+      years: [1, 2]
+      lines:
+        - roles: [mother, father, sibling, spouse, partner, child]
+          years: [1]
+          territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south]
+          text: "Giỗ đầu của {name}. Cả nhà quây quần bên mâm cơm cúng và nhắc lại những chuyện cũ."
+        - roles: [mother, father, sibling, spouse, partner, child]
+          years: [1]
+          territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south]
+          text: "Giỗ đầu của {name}. Bạn thắp nén hương, đứng lặng bên bàn thờ một lúc lâu."
+        - roles: [mother, father, sibling, spouse, partner, child, friend]
+          years: [1]
+          text: "Một năm đã trôi qua kể từ ngày {name} ra đi. Bạn dừng lại một lúc để nhớ về người ấy."
+        - roles: [mother, father, spouse, child]
+          years: [2]
+          territories: [vietnam_north, vietnam_north_central, vietnam_south_central, vietnam_south]
+          text: "Hai năm sau ngày {name} mất, bạn vẫn giữ nếp thắp hương vào mỗi dịp giỗ, như người vẫn dặn."
+        - roles: [mother, father, sibling, spouse, partner, child]
+          years: [2]
+          text: "Hai năm rồi mà bạn vẫn thấy thiếu vắng {name}, nhất là vào những ngày quen thuộc của hai người."
+        - roles: [friend]
+          years: [1, 2]
+          text: "Bạn tình cờ đi qua nơi hai người từng hay gặp nhau và nhớ đến {name}."
+    twins:
+      rate: 0.014
+    names:
+      retries: 8
+      near_min_len: 5
   texts:
     death: "{name} qua đời."
     betrayal: "{name} phản bội bạn."

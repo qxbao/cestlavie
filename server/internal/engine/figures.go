@@ -30,7 +30,15 @@ type Figure struct {
 	Blessing   int `json:"blessing,omitempty"`
 	Generation int `json:"generation,omitempty"`
 	// Apart: the Figure no longer lives with the player (a Life fact says so); their attachment fades yearly.
-	Apart         bool `json:"apart,omitempty"`
+	Apart bool `json:"apart,omitempty"`
+	// Friends and kin (ADR 0013): the year the Life met the Figure and was last in contact, a turning away that
+	// stops closeness from growing until a reconciliation, the stage of life in which the friend became the best
+	// friend, and whether the Figure was born in a pair.
+	Met           int    `json:"met,omitempty"`
+	Contact       int    `json:"contact,omitempty"`
+	Estranged     bool   `json:"estranged,omitempty"`
+	BestOf        string `json:"best_of,omitempty"`
+	Twin          bool   `json:"twin,omitempty"`
 	paternal      *BirthParent
 	lineageParent int // the resident parent's Figure ID for a child born during lineage simulation
 }
@@ -79,6 +87,9 @@ func (l *Life) bornInto(family BirthFamily) {
 	l.identity.Sex = l.origin.Sex
 	for n := l.rng.IntN(4); n > 0; n-- {
 		l.newFigure(content.RoleSibling, 1+l.rng.IntN(14), 50+l.rng.IntN(20), 60)
+	}
+	if l.twinBorn(0) { // a twin of the Life, born in the same year
+		l.newFigure(content.RoleSibling, 0, 75, 60).Twin = true
 	}
 }
 
@@ -155,9 +166,14 @@ func (l *Life) newFigureAs(role string, age, attachment, loyalty int, fixedSex s
 	}
 	faith, standing = namingBackground(newRand(mix(seed, 0, 16)), ty, faith, standing)
 	name := l.c.DrawName(rng, l.terr.ID, year, sex, faith, standing, father.Name)
+	if role == content.RoleSibling || role == content.RoleChild { // no newborn shares the name of a sibling or child
+		for try := 1; try <= l.c.Life.Figures.Kin.Names.Retries && l.nameTaken(name.Given); try++ {
+			name = l.c.DrawName(newRand(mix(seed, try, kinNameStream)), l.terr.ID, year, sex, faith, standing, father.Name)
+		}
+	}
 	l.figures = append(l.figures, Figure{
 		ID: len(l.figures) + 1, Name: name.Display, BirthName: name, Sex: sex, Faith: faith, Standing: standing,
-		Role: role, Age: age, Alive: true,
+		Role: role, Age: age, Alive: true, Met: l.year, Contact: l.year,
 		Attachment: attachment, Loyalty: loyalty,
 	})
 	l.figDirty = true
@@ -218,7 +234,7 @@ func (l *Life) addFigure(role string, attachment, loyalty int) *Figure {
 		if !l.canHaveChildByChoice() {
 			return nil
 		}
-		return l.newFigure(role, 0, orDefault(attachment, 70), orDefault(loyalty, 80))
+		return l.newChildWith(orDefault(attachment, 70), orDefault(loyalty, 80))
 	}
 	return l.meet(role, attachment, loyalty)
 }
@@ -239,7 +255,11 @@ func (l *Life) meet(role string, attachment, loyalty int) *Figure {
 		loyalty = d[1]
 	}
 	age := l.Age() + l.rng.IntN(9) - 4
-	return l.newFigure(role, max(age, 16), attachment, loyalty)
+	youngest := 16
+	if l.Age() < 16 { // a child's friends are children too
+		youngest = 5
+	}
+	return l.newFigure(role, max(age, youngest), attachment, loyalty)
 }
 
 func (l *Life) hasAlive(role string) bool {
@@ -255,6 +275,10 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 	m := &l.terr.At(l.year).Mortality
 	var out []Entry
 	l.fadeApart()
+	apart, focus := l.apartRoles(), ""
+	if f := l.activeFocus(l.year); f != nil {
+		focus = f.ID
+	}
 	n := len(l.figures) // Figures added below do not age in the year they appear
 	for i := range n {
 		f := &l.figures[i]
@@ -265,10 +289,14 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 		if l.rng.Float64() < m.Q(f.Age) {
 			f.Alive, l.figDirty = false, true
 			e := Entry{EventID: "figure_death", Text: text(cfg.Texts.Death, f.Name), Kind: KindSystem, Tone: content.ToneHard}
-			if f.Attachment >= 40 { // losing someone close hurts
-				grief := -max(1, f.Attachment/20)
-				l.apply(content.StatHappiness, grief)
-				e.Effects = []Effect{{Stat: content.StatHappiness, Delta: grief}}
+			if h, r := l.grief(*f); h != 0 { // losing someone close hurts, by closeness and years together
+				l.apply(content.StatHappiness, h)
+				e.Effects = []Effect{{Stat: content.StatHappiness, Delta: h}}
+				if r != 0 {
+					l.apply(content.StatRelations, r)
+					e.Effects = append(e.Effects, Effect{Stat: content.StatRelations, Delta: r})
+				}
+				l.scheduleRemembrance(*f)
 			}
 			out = append(out, e)
 			if inherited, ok := l.inheritFrom(*f); ok {
@@ -283,6 +311,7 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 		if nl := max(0, min(100, f.Loyalty+drift)); nl != f.Loyalty {
 			f.Loyalty, l.figDirty = nl, true // the client roster must see the drift
 		}
+		l.kinDrift(f, focus, apart)
 		if f.Role == content.RoleAccomplice && f.Loyalty < cfg.BetrayBelow && l.rng.Float64() < cfg.BetrayChance {
 			f.Role, f.Loyalty, f.Attachment, l.figDirty = content.RoleEnemy, 0, f.Attachment/3, true
 			l.apply(content.StatHeat, cfg.BetrayHeat)
@@ -293,6 +322,8 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 		}
 	}
 
+	out = append(out, l.bestFriends()...)
+	out = append(out, l.remembrances()...)
 	if l.canHaveChild() && l.rng.Float64() < l.unplannedChildChance() {
 		if c := l.newChild(); c != nil {
 			return append(out, Entry{EventID: "figure_child", Text: text(cfg.Texts.Child, c.Name), Kind: KindSystem, Tone: content.ToneGood}), true
@@ -358,4 +389,14 @@ func (l *Life) canHaveChild() bool {
 	})
 }
 
-func (l *Life) newChild() *Figure { return l.newFigure(content.RoleChild, 0, 70, 80) }
+// newChild adds a newborn child; at the content's twin rate a second child is born with the first.
+func (l *Life) newChild() *Figure { return l.newChildWith(70, 80) }
+
+func (l *Life) newChildWith(attachment, loyalty int) *Figure {
+	first := l.newFigure(content.RoleChild, 0, attachment, loyalty).ID
+	if l.twinBorn(1) && len(l.figures) < l.c.Life.Figures.Max && l.children() < l.c.Life.Figures.MaxChildren {
+		second := l.newFigure(content.RoleChild, 0, attachment, loyalty)
+		second.Twin, l.figures[first-1].Twin = true, true
+	}
+	return &l.figures[first-1]
+}

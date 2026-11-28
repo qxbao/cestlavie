@@ -46,6 +46,21 @@
             "clear": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
           }
         },
+        "kin": {
+          "type": "array",
+          "description": "Friends and kin (ADR 0013): changes the attachment of the closest living Figure of a role (parent = mother and father); a gain does not reach an estranged Figure",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["role"],
+            "properties": {
+              "role": { "type": "string" },
+              "bond": { "type": "integer", "minimum": -100, "maximum": 100 },
+              "estrange": { "const": true },
+              "reconcile": { "const": true }
+            }
+          }
+        },
         "tone": { "enum": ["good", "hard", "plain"], "default": "plain", "description": "how the ledger colours the line" },
         "sensitive": { "type": "boolean" },
         "scene": { "type": "array", "items": { "type": "string", "pattern": "^[a-z_]+$" } }

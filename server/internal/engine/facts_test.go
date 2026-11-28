@@ -68,7 +68,7 @@ func TestLifeFactsPlanAndPartnerSurviveReload(t *testing.T) {
 	log = append(log, "mother")
 	var labels []string
 	for _, f := range s.Life().Facts() {
-		if f.ID != "edu" { // the schooling arc sets its own fact on the way
+		if f.ID != "edu" && f.ID != "best_friend" { // the schooling arc and the friendships set their own facts on the way
 			labels = append(labels, f.Label)
 		}
 	}

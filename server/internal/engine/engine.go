@@ -202,7 +202,8 @@ type Life struct {
 	main            string // main Pursuit id
 	second          string // secondary Pursuit id, "" if none
 	figures         []Figure
-	figDirty        bool // the roster changed since the last Year snapshot
+	figDirty        bool          // the roster changed since the last Year snapshot
+	remembered      []remembrance // lines about close Figures who died, due in a later year (kin.go)
 	deeds           []Deed
 	happySum        int // sum of yearly Happiness, for the Legacy
 	lifeHappiness   []int32
@@ -688,7 +689,7 @@ func (l *Life) envAt(year int) content.Env {
 		Wealth: wealth, Power: l.stats.Power, Renown: l.stats.Renown,
 		Heat: l.stats.Heat, Underworld: l.stats.Underworld, Devotion: l.stats.Devotion, Faith: l.faith, Branch: l.branch,
 		Skills: l.skills, Alive: alive, Facts: l.factEnv(),
-		Origin: l.origin.Territory, Residence: l.residenceKind, YearsHere: l.yearsHere(year), Bond: l.bond(),
+		Origin: l.origin.Territory, Residence: l.residenceKind, YearsHere: l.yearsHere(year), Bond: l.bond(), Kin: l.kinEnv(),
 		Standing: l.origin.Standing, Territory: l.terr.ID, Polity: l.terr.PolityAt(year).ID,
 		Sex:     l.origin.Sex,
 		Pursuit: l.main, Secondary: l.second, Memory: l.memory, Familiar: l.familiarIf(),
@@ -831,6 +832,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 		l.schedule(pick.Plan, l.year)
 	}
 	l.hookPartner(pick.Partner)
+	l.hookKin(pick.Kin)
 	e.Text = l.fillFamilyNames(e.Text)
 	l.hookPursuit(pick.Pursuit, &e)
 	l.moveTo(pick.MoveTo, l.year, &e)
@@ -882,7 +884,7 @@ func riskIn(env content.Env, outs []content.Outcome) string {
 }
 
 func (l *Life) decisionOf(e *content.Event, picture *Picture) *Decision {
-	d := &Decision{EventID: e.ID, Title: e.Title, Text: e.Text, Picture: picture}
+	d := &Decision{EventID: e.ID, Title: l.fillFamilyNames(e.Title), Text: l.fillFamilyNames(e.Text), Picture: picture}
 	env := l.env()
 	for i := range e.Choices {
 		c := &e.Choices[i]

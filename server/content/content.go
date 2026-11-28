@@ -105,6 +105,8 @@ type Env struct {
 	FactAge     map[string]int `expr:"fact_age"`
 	// Bond is the attachment (0–100) of the living partner or spouse, 0 without one (the love and family arc).
 	Bond int `expr:"bond"`
+	// Kin is who the Life is close to or estranged from, by Figure role (friends and kin, ADR 0013).
+	Kin KinEnv `expr:"kin"`
 	// Abroad is true while the Life lives outside its Territory of birth.
 	Abroad bool `expr:"abroad"`
 	// InSchool, InService (military service), InPrison and InCare (a care home) say what the Life is doing this
@@ -189,6 +191,8 @@ type FigureConfig struct {
 	BetrayChance      float64     `yaml:"betray_chance"`
 	BetrayHeat        int         `yaml:"betray_heat"` // Heat a betrayal adds
 	Texts             FigureTexts `yaml:"texts"`
+	// Kin is the closeness model: drift, best friend, grief, remembrance, twins and names (kin.go).
+	Kin KinConfig `yaml:"kin"`
 }
 
 // FigureTexts are player-facing lines; {name} is replaced by the Figure's name.
@@ -248,6 +252,8 @@ type Outcome struct {
 	Plan    *PlanHook    `yaml:"plan"`
 	Pursuit *PursuitHook `yaml:"pursuit"`
 	Partner *PartnerHook `yaml:"partner"`
+	// Kin changes the attachment of the closest living Figure of a role, or estranges or reconciles with them.
+	Kin []KinHook `yaml:"kin"`
 }
 
 // Choice is one option of a decision card.
@@ -671,13 +677,14 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 func (b *Bundle) checkHooks(e *Event, where string, o *Outcome) []error {
 	at := fmt.Sprintf("event %q %s", e.ID, where)
 	var errs []error
-	if len(e.Realms) != 0 && (o.Facts != nil || o.Plan != nil || o.Partner != nil) {
+	if len(e.Realms) != 0 && (o.Facts != nil || o.Plan != nil || o.Partner != nil || len(o.Kin) > 0) {
 		errs = append(errs, fmt.Errorf("%s: facts, plan and partner hooks require a Life card", at))
 	}
 	errs = append(errs, b.checkFactHook(at, o.Facts)...)
 	errs = append(errs, b.checkPlanHook(at, o.Plan)...)
 	errs = append(errs, b.checkPursuitHook(e, at, o.Pursuit)...)
 	errs = append(errs, b.checkPartnerHook(at, o.Partner)...)
+	errs = append(errs, b.checkKinHooks(at, o.Kin)...)
 	return errs
 }
 
@@ -708,6 +715,7 @@ func (b *Bundle) checkLife(add func(file string, err error)) {
 		bad("heat_cooling must be >= 0")
 	}
 	b.checkAdaptation(l.Adaptation, bad)
+	b.checkKin(&l.Figures.Kin, bad)
 	for id, units := range l.NominalUnits2010 {
 		if b.World.Territory(id) == nil || !positiveFinite(units) {
 			bad("nominal_units_2010: invalid Territory or rate for %q", id)
