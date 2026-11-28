@@ -1,0 +1,1516 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Wave 4, part B: late-ladder and ending decision cards for eleven Pursuits (all draft).
+# Groups: military, trade, corrupt, con, gang, spy, trafficker, artist, revolutionary, healer, monk.
+
+# ===== military =====
+- id: path_military_w4_medal_list
+  status: draft
+  title: "Danh sách khen thưởng"
+  text: "Cấp trên cho bạn đề cử người vào danh sách khen thưởng. Chỉ còn một chỗ, mà có hai người cùng đáng nhận."
+  pursuits: [military]
+  when: "age >= 24 && age <= 55 && power >= 10"
+  scene: [rifle, day]
+  weight: 8
+  once: true
+  choices:
+    - id: own_man
+      label: "Đề cử người từng kề vai với bạn"
+      outcomes:
+        - weight: 4
+          text: "Người ấy được ghi tên, cả tiểu đội nhìn bạn bằng con mắt khác."
+          effects: { relations: 5, renown: 3, happiness: 3 }
+          deeds: [service]
+        - weight: 2
+          bad: true
+          text: "Người kia ấm ức vì bị bỏ qua, lời qua tiếng lại khiến cấp trên mất lòng tin vào bạn."
+          effects: { power: -3, relations: -3, happiness: -3 }
+    - id: fair
+      label: "Chọn người có chiến công rõ nhất trên giấy tờ"
+      outcomes:
+        - weight: 1
+          text: "Danh sách khớp từng dòng báo cáo, không ai có cớ phàn nàn."
+          effects: { power: 2, renown: 2 }
+
+- id: path_military_w4_depot_shortage
+  status: draft
+  title: "Kho thiếu hàng"
+  text: "Kiểm kho cuối tháng hụt mất mấy bao lương khô. Người coi kho là bạn cũ, mặt tái đi khi bạn hỏi tới."
+  pursuits: [military]
+  when: "age >= 20 && age <= 55 && power >= 8"
+  scene: [ledger, day]
+  weight: 8
+  once: true
+  choices:
+    - id: report
+      label: "Báo đúng sự việc lên cấp trên"
+      outcomes:
+        - weight: 3
+          text: "Việc được xử gọn, kho kiểm lại đủ số và bạn giữ được tiếng ngay thẳng."
+          effects: { power: 3, renown: 3, relations: -2 }
+          deeds: [service]
+        - weight: 2
+          bad: true
+          text: "Bạn cũ oán bạn, còn cấp trên lại trách vì để chuyện lọt tới tận trên."
+          effects: { relations: -5, happiness: -4, power: -2 }
+    - id: cover
+      label: "Bù phần thiếu rồi nhắc bạn cũ làm lại cho đúng"
+      outcomes:
+        - weight: 2
+          text: "Chuyện êm xuôi, bạn cũ nợ bạn một ân tình."
+          effects: { money: -0.4, relations: 3 }
+          figures:
+            - { role: friend, attachment: 40, loyalty: 60 }
+        - weight: 1
+          bad: true
+          text: "Chuyện vẫn bị lộ về sau, bạn bị nhắc là đã bao che."
+          effects: { power: -5, renown: -3, happiness: -3 }
+
+- id: path_military_w4_young_officer
+  status: draft
+  title: "Sĩ quan trẻ phạm lỗi"
+  text: "Một sĩ quan trẻ dưới quyền bạn ra lệnh sai, khiến một toán lính lạc đường cả đêm. Không ai bị thương, nhưng chuyện đã lọt ra ngoài."
+  pursuits: [military]
+  when: "age >= 30 && age <= 58 && power >= 15"
+  scene: [rifle, fog]
+  weight: 8
+  once: true
+  choices:
+    - id: shield
+      label: "Nhận phần trách nhiệm về mình"
+      outcomes:
+        - weight: 3
+          text: "Người trẻ nhớ ơn bạn, về sau thành người đáng tin trong đơn vị."
+          effects: { power: -2, relations: 5, happiness: 2 }
+          deeds: [service]
+        - weight: 2
+          bad: true
+          text: "Cấp trên ghi lỗi vào hồ sơ của bạn, đường thăng tiến chậm lại."
+          effects: { power: -6, renown: -2, happiness: -3 }
+    - id: teach
+      label: "Để người ấy tự trình bày và chịu phạt nhẹ"
+      outcomes:
+        - weight: 1
+          text: "Người trẻ chịu phạt, rút được bài học và không phạm lỗi ấy lần nữa."
+          effects: { power: 1, relations: 1 }
+          skills: { persuasion: 1 }
+
+- id: path_military_w4_garrison_command
+  status: draft
+  title: "Quyền chỉ huy đồn"
+  text: "Chỉ huy đồn bị điều đi nơi khác. Cấp trên hỏi bạn có chịu nhận quyền chỉ huy hay không, kèm trách nhiệm cho cả đồn."
+  pursuits: [military]
+  when: "age >= 30 && age <= 58 && power >= 22"
+  scene: [rifle, rain]
+  weight: 9
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận quyền chỉ huy"
+      outcomes:
+        - weight: 4
+          text: "Bạn giữ đồn yên ổn suốt mùa mưa, binh lính tin nghe bạn."
+          effects: { power: 6, renown: 4, money: 0.3 }
+          skills: { persuasion: 2 }
+          deeds: [service]
+          odds:
+            - { when: "skills.combat >= 40", mult: 1.3, why: "binh lính nể tay nghề của bạn" }
+        - weight: 2
+          bad: true
+          text: "Một vụ lộn xộn trong đồn xảy ra khi bạn mới nhận việc, bạn bị khiển trách."
+          effects: { power: -4, happiness: -5, renown: -2 }
+    - id: decline
+      label: "Xin ở lại làm việc cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ chỗ quen thuộc, ít việc nặng đầu."
+          effects: { happiness: 2, health: 1 }
+
+- id: path_military_w4_old_wound
+  status: draft
+  title: "Vết thương cũ trở trời"
+  text: "Vết thương từ những năm còn ra trận nhức buốt mỗi khi đổi mùa. Thầy thuốc khuyên bạn nghỉ hẳn, nhưng đơn vị đang thiếu người."
+  pursuits: [military]
+  when: "age >= 38 && age <= 60 && skills.combat >= 30"
+  scene: [rifle, rain]
+  weight: 8
+  once: true
+  choices:
+    - id: rest
+      label: "Xin nghỉ dưỡng thương"
+      outcomes:
+        - weight: 3
+          text: "Bạn nghỉ đủ mấy tháng, vết thương dịu hẳn và bạn thấy khỏe ra."
+          effects: { health: 8, happiness: 2, power: -1 }
+        - weight: 1
+          bad: true
+          text: "Người thay chỗ bạn làm hỏng việc, bạn nghe tin mà áy náy."
+          effects: { happiness: -3, power: -1 }
+    - id: push
+      label: "Cố gắng làm tiếp"
+      outcomes:
+        - weight: 2
+          text: "Bạn gượng được qua mùa khó, đơn vị ghi nhận công bạn."
+          effects: { renown: 3, power: 2, health: -4 }
+        - weight: 2
+          bad: true
+          text: "Vết thương tái phát giữa buổi tập, bạn phải nằm viện mất mấy tuần."
+          effects: { health: -14, happiness: -4 }
+
+- id: path_military_w4_fallen_family
+  status: draft
+  title: "Nhà của người đã mất"
+  text: "Một đồng đội hy sinh, để lại mẹ già và hai đứa em. Bạn là người cuối cùng nghe anh ấy dặn dò."
+  pursuits: [military]
+  when: "age >= 22 && age <= 60 && skills.combat >= 20"
+  scene: [hearth, day]
+  weight: 8
+  once: true
+  choices:
+    - id: visit
+      label: "Về tận nhà thăm và gửi phần tiền trợ cấp"
+      outcomes:
+        - weight: 4
+          text: "Người mẹ nắm tay bạn thật lâu, cả xóm biết bạn là người giữ lời."
+          effects: { money: -0.4, relations: 4, happiness: 3, renown: 2 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Hai đứa em trách bạn còn sống khi anh mình không còn, bạn đứng lặng không biết đáp ra sao."
+          effects: { happiness: -5 }
+    - id: letter
+      label: "Gửi thư và chút tiền, hẹn ngày khác tới"
+      outcomes:
+        - weight: 1
+          text: "Thư tới nơi, nhưng ngày hẹn cứ lùi mãi."
+          effects: { money: -0.2, relations: 1, happiness: -1 }
+
+- id: path_military_w4_private_guard
+  status: draft
+  title: "Lời mời làm bảo vệ"
+  text: "Một ông chủ giàu biết bạn từng cầm quân, ngỏ ý thuê bạn dạy người của ông ta giữ nhà và chở hàng, lương gấp ba lương quân đội."
+  pursuits: [military]
+  when: "age >= 35 && age <= 58 && power >= 15"
+  scene: [envelope, day]
+  weight: 8
+  once: true
+  choices:
+    - id: take
+      label: "Nhận lời, xin giải ngũ sớm"
+      outcomes:
+        - weight: 3
+          text: "Bạn có công việc êm hơn và đồng lương rộng rãi."
+          effects: { money: 1.4, power: -3, happiness: 3 }
+          skills: { persuasion: 1 }
+        - weight: 2
+          bad: true
+          text: "Ông chủ nhờ bạn làm vài việc không rõ ràng, bạn thấy mình dính vào chuyện khó nói."
+          effects: { money: 0.6, heat: 6, happiness: -4, renown: -2 }
+    - id: stay
+      label: "Từ chối, ở lại với quân ngũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ chỗ cũ, đồng đội thấy bạn trung thành thì quý hơn."
+          effects: { renown: 2, relations: 2 }
+
+- id: path_military_w4_pension_choice
+  status: draft
+  title: "Hồ sơ hưu"
+  text: "Đến tuổi nghỉ, bạn được chọn giữa nhận lương hưu đều đặn hoặc một khoản tiền một lần để làm ăn."
+  pursuits: [military]
+  when: "age >= 45 && age <= 65 && power >= 10"
+  scene: [desk, clear]
+  weight: 9
+  once: true
+  choices:
+    - id: pension
+      label: "Nhận lương hưu hàng tháng"
+      outcomes:
+        - weight: 1
+          text: "Mỗi tháng đều có đồng ra đồng vào, tuổi già bạn không phải lo cơm áo."
+          effects: { money: 0.4, happiness: 3, power: -2 }
+    - id: lump
+      label: "Nhận tiền một lần để mở quán"
+      outcomes:
+        - weight: 3
+          text: "Quán nhỏ của bạn đông khách, toàn là anh em cũ ghé qua."
+          effects: { money: 1.0, relations: 3, happiness: 4, power: -3 }
+          skills: { commerce: 2 }
+        - weight: 2
+          bad: true
+          text: "Quán làm ăn kém, khoản tiền một lần vơi dần."
+          effects: { money: -0.8, happiness: -4, power: -3 }
+
+- id: path_military_w4_tell_the_young
+  status: draft
+  title: "Kể chuyện cho lớp trẻ"
+  text: "Trường làng mời bạn tới nói chuyện với bọn trẻ về những năm ở quân ngũ. Có những chuyện bạn chưa từng kể cho ai."
+  pursuits: [military]
+  when: "age >= 50 && power >= 8"
+  scene: [hearth, day]
+  weight: 7
+  once: true
+  choices:
+    - id: honest
+      label: "Kể cả những chuyện đau lòng"
+      outcomes:
+        - weight: 3
+          text: "Lớp học lặng đi, một cậu bé hỏi bạn có sợ không, và bạn thấy lòng nhẹ hơn."
+          effects: { happiness: 4, renown: 3, relations: 2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Có phụ huynh cho rằng chuyện quá nặng nề với trẻ nhỏ và phàn nàn."
+          effects: { relations: -2, happiness: -2 }
+    - id: proud
+      label: "Chỉ kể chuyện oai hùng"
+      outcomes:
+        - weight: 2
+          text: "Bọn trẻ vỗ tay rộn rã, bạn về nhà vui mà vẫn lấn cấn."
+          effects: { renown: 3, happiness: 1 }
+
+# ===== trade =====
+- id: path_trade_w4_partner_dispute
+  status: draft
+  title: "Hùn vốn đổ vỡ"
+  text: "Người hùn vốn lâu năm muốn rút phần mình, còn hai bên chưa thống nhất được sổ sách tính thế nào."
+  pursuits: [trade]
+  when: "age >= 28 && age <= 70 && wealth >= 10"
+  scene: [ledger, day]
+  weight: 8
+  once: true
+  choices:
+    - id: settle
+      label: "Ngồi lại tính từng khoản, chịu thiệt chút ít"
+      outcomes:
+        - weight: 4
+          text: "Hai bên chia tay trong êm đẹp, người cũ còn giới thiệu khách cho bạn."
+          effects: { money: -0.5, relations: 4, renown: 2 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: "Con số không khớp, hai bên to tiếng giữa chợ."
+          effects: { relations: -4, renown: -2, happiness: -3 }
+    - id: hard
+      label: "Giữ đúng từng dòng trong sổ"
+      outcomes:
+        - weight: 2
+          text: "Bạn giữ được trọn tiệm, nhưng người cũ không còn chào bạn nữa."
+          effects: { money: 0.4, relations: -3 }
+          deeds: [trade]
+        - weight: 2
+          bad: true
+          text: "Người hùn vốn kiện ra quan, tốn kém mà bạn vẫn phải bồi thêm."
+          effects: { money: -1.2, happiness: -4, renown: -2 }
+
+- id: path_trade_w4_debt_book
+  status: draft
+  title: "Sổ nợ của khách quen"
+  text: "Mấy khách quen nợ tiền hàng đã lâu. Cả xóm đều biết họ khó khăn, còn bạn thì cũng đang cần vốn quay vòng."
+  pursuits: [trade]
+  when: "age >= 22 && age <= 70 && skills.commerce >= 20"
+  scene: [ledger, rain]
+  weight: 9
+  once: true
+  choices:
+    - id: forgive
+      label: "Xóa bớt nợ cho những nhà thật sự túng"
+      outcomes:
+        - weight: 4
+          text: "Mấy nhà ấy nhớ ơn, về sau họ mua của bạn trước nhất."
+          effects: { money: -0.5, relations: 4, happiness: 3, renown: 2 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Người nợ khác nghe tin cũng xin xóa, bạn khó xử không biết chia sao."
+          effects: { money: -0.8, relations: -1 }
+    - id: collect
+      label: "Đòi cho đủ theo sổ"
+      outcomes:
+        - weight: 3
+          text: "Bạn thu về được phần lớn số tiền, nhưng tiếng không hay lan trong xóm."
+          effects: { money: 0.9, renown: -2, relations: -3 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: "Có nhà bỏ đi biệt xứ, bạn mất cả tiền lẫn khách."
+          effects: { money: -0.4, relations: -2 }
+
+- id: path_trade_w4_bad_batch
+  status: draft
+  title: "Lô hàng kém phẩm chất"
+  text: "Một lô hàng bạn mới nhập lộ ra khuyết tật nhỏ. Chưa ai phát hiện, và nếu bán hết thì vẫn thu lãi."
+  pursuits: [trade]
+  when: "age >= 20 && age <= 70 && skills.commerce >= 15"
+  scene: [market_stall, day]
+  weight: 9
+  once: true
+  choices:
+    - id: sell
+      label: "Bán cho hết rồi tính"
+      outcomes:
+        - weight: 2
+          text: "Hàng hết nhanh, không ai kêu ca gì."
+          effects: { money: 0.8, renown: -1 }
+          deeds: [trade]
+        - weight: 3
+          bad: true
+          text: "Khách quay lại đòi đổi hàng, tiếng tăm của tiệm sứt mẻ."
+          effects: { money: -0.5, renown: -4, relations: -3, happiness: -3 }
+    - id: recall
+      label: "Báo khách, hạ giá và nhận đổi"
+      outcomes:
+        - weight: 3
+          text: "Khách ghi nhận cách làm ăn thẳng thắn của bạn."
+          effects: { money: -0.6, renown: 3, relations: 3 }
+          deeds: [trade]
+
+- id: path_trade_w4_price_war
+  status: draft
+  title: "Cuộc đua hạ giá"
+  text: "Một tiệm mới mở ngay bên cạnh, bán rẻ hơn bạn một phần ba. Khách hàng bắt đầu ghé sang bên ấy."
+  pursuits: [trade]
+  when: "age >= 25 && age <= 65 && wealth >= 8"
+  scene: [market_stall, clear]
+  weight: 9
+  once: true
+  choices:
+    - id: match
+      label: "Hạ giá theo để giữ khách"
+      outcomes:
+        - weight: 2
+          text: "Bạn giữ được khách, tiệm bên kia nản và đóng cửa sau một mùa."
+          effects: { money: -0.4, renown: 2 }
+          skills: { commerce: 2 }
+          odds:
+            - { when: "wealth >= 25", mult: 1.4, why: "bạn đủ vốn chịu lỗ lâu hơn" }
+        - weight: 3
+          bad: true
+          text: "Lỗ kéo dài, bạn phải bán bớt hàng để trả tiền nhập."
+          effects: { money: -1.5, happiness: -4 }
+    - id: quality
+      label: "Giữ giá, nhấn vào chất lượng"
+      outcomes:
+        - weight: 3
+          text: "Khách sành vẫn chọn bạn, chỉ ít người thôi."
+          effects: { money: 0.3, renown: 3 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Khách bỏ đi nhiều hơn dự tính, mùa này bạn chỉ đủ hòa vốn."
+          effects: { money: -0.5, happiness: -2 }
+
+- id: path_trade_w4_branch_clerk
+  status: draft
+  title: "Người trông chi nhánh"
+  text: "Bạn giao chi nhánh thứ hai cho một người làm lâu năm. Sổ sách tháng này lệch một khoản không nhỏ."
+  pursuits: [trade]
+  when: "age >= 30 && age <= 70 && wealth >= 20"
+  scene: [ledger, night]
+  weight: 8
+  once: true
+  choices:
+    - id: ask
+      label: "Gặp riêng, hỏi cho rõ"
+      outcomes:
+        - weight: 3
+          text: "Người ấy kể cảnh nhà gặp hoạn nạn, bạn thương tình cho trả dần."
+          effects: { money: -0.2, relations: 4, happiness: 1 }
+        - weight: 2
+          bad: true
+          text: "Người ấy chối quanh rồi xin nghỉ việc, bạn đành tự gánh lại chi nhánh."
+          effects: { money: -0.7, happiness: -3 }
+    - id: dismiss
+      label: "Cho nghỉ việc ngay"
+      outcomes:
+        - weight: 2
+          text: "Chi nhánh trở lại nền nếp, nhưng nhân viên khác dè chừng bạn."
+          effects: { money: 0.3, relations: -3 }
+        - weight: 1
+          bad: true
+          text: "Chuyện bị đồn ra ngoài, hóa ra khoản lệch là do bạn tính sai."
+          effects: { renown: -3, relations: -3, happiness: -3 }
+
+- id: path_trade_w4_flooded_store
+  status: draft
+  title: "Kho hàng ngập nước"
+  text: "Mưa lớn suốt mấy ngày, nước tràn vào kho. Bạn chỉ cứu được một nửa số hàng, và hàng nào cũng quý."
+  pursuits: [trade]
+  when: "age >= 20 && age <= 70 && wealth >= 5"
+  scene: [market_stall, rain]
+  weight: 8
+  once: true
+  choices:
+    - id: save_stock
+      label: "Thuê người khiêng hàng quý lên cao"
+      outcomes:
+        - weight: 3
+          text: "Bạn cứu được phần giá trị nhất, thiệt hại nhẹ hơn lo."
+          effects: { money: -0.6, relations: 2 }
+          skills: { commerce: 1 }
+        - weight: 2
+          bad: true
+          text: "Nước lên nhanh hơn dự tính, thợ khiêng bị thương và hàng vẫn hỏng."
+          effects: { money: -1.4, health: -4, happiness: -4 }
+    - id: neighbors
+      label: "Mời hàng xóm cùng khiêng, chia phần hàng cho họ"
+      outcomes:
+        - weight: 3
+          text: "Cả xóm xúm vào giúp, bạn mất ít mà được tình."
+          effects: { money: -0.9, relations: 5, happiness: 3 }
+          deeds: [charity]
+
+- id: path_trade_w4_buyout_offer
+  status: draft
+  title: "Lời hỏi mua cơ nghiệp"
+  text: "Một thương hiệu lớn trong vùng ngỏ ý mua trọn cơ nghiệp của bạn với giá cao hơn bạn từng hình dung."
+  pursuits: [trade]
+  when: "age >= 40 && age <= 72 && wealth >= 30"
+  scene: [desk, day]
+  weight: 9
+  once: true
+  choices:
+    - id: sell
+      label: "Bán rồi nghỉ ngơi"
+      outcomes:
+        - weight: 4
+          text: "Bạn nhận khoản tiền lớn, thảnh thơi về dưỡng già."
+          effects: { money: 3.5, happiness: 5, power: -4 }
+        - weight: 1
+          bad: true
+          text: "Bên mua sa thải hết người làm cũ, bạn nghe tin mà nặng lòng."
+          effects: { money: 3.0, happiness: -4, relations: -4 }
+    - id: refuse
+      label: "Giữ lại, tiếp tục làm"
+      outcomes:
+        - weight: 3
+          text: "Cơ nghiệp vẫn vững, bạn còn cùng người làm lâu năm đứng quầy như xưa."
+          effects: { money: 0.8, relations: 3, renown: 2 }
+        - weight: 1
+          bad: true
+          text: "Bên kia mở tiệm cạnh tranh ngay đối diện, bạn phải gồng mình giữ khách."
+          effects: { money: -1.2, happiness: -3 }
+
+- id: path_trade_w4_apprentice_rival
+  status: draft
+  title: "Người học việc mở tiệm riêng"
+  text: "Người học việc theo bạn nhiều năm báo tin sẽ mở tiệm riêng ngay đầu phố, mua hàng từ cùng nguồn với bạn."
+  pursuits: [trade]
+  when: "age >= 35 && age <= 70 && skills.commerce >= 35"
+  scene: [market_stall, day]
+  weight: 8
+  once: true
+  choices:
+    - id: bless
+      label: "Chúc mừng và giúp buổi khai trương"
+      outcomes:
+        - weight: 4
+          text: "Hai tiệm chia nhau khách theo từng loại hàng, ai cũng yên."
+          effects: { relations: 5, happiness: 3, renown: 3 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: "Người ấy kéo mất mấy khách lớn của bạn, bạn tiếc mà đành nuốt giận."
+          effects: { money: -0.6, happiness: -3 }
+    - id: block
+      label: "Nhắn nhà cung cấp đừng giao hàng cho người ấy"
+      outcomes:
+        - weight: 2
+          text: "Người ấy lùi bước, nhưng đồng nghiệp trong chợ nhìn bạn với vẻ khác."
+          effects: { money: 0.3, renown: -3, relations: -3 }
+        - weight: 2
+          bad: true
+          text: "Người ấy tìm nguồn khác, còn hạ giá để trả đũa."
+          effects: { money: -0.8, relations: -4, renown: -2 }
+
+# ===== corrupt =====
+- id: path_corrupt_w4_new_superior
+  status: draft
+  title: "Cấp trên mới về"
+  text: "Một cấp trên mới về nhậm chức, nổi tiếng nghiêm khắc. Mấy khoản người ta vẫn ngầm chia nhau bỗng trở nên nguy hiểm."
+  pursuits: [corrupt]
+  when: "age >= 25 && power >= 15 && power < 60"
+  scene: [desk, rain]
+  weight: 9
+  once: true
+  choices:
+    - id: lie_low
+      label: "Ngừng hẳn mọi khoản lót tay một thời gian"
+      outcomes:
+        - weight: 3
+          text: "Bạn ngồi yên qua đợt xem xét, cấp trên mới ghi nhận bạn là người nền nếp."
+          effects: { heat: -6, power: 2, money: -0.3 }
+        - weight: 1
+          bad: true
+          text: "Mấy người cùng hùn không chịu ngừng, cả nhóm vẫn bị nghi lây."
+          effects: { heat: 5, relations: -3, happiness: -3 }
+    - id: approach
+      label: "Tìm cách làm quen, dò xem người ấy cần gì"
+      outcomes:
+        - weight: 2
+          text: "Cấp trên mới hóa ra cũng có chỗ yếu, hai bên ngầm hiểu nhau."
+          effects: { money: 0.6, power: 3, heat: 5 }
+          deeds: [bribery]
+          odds:
+            - { when: "skills.deception >= 25", mult: 1.3, why: "bạn khéo dò ý người đối diện" }
+        - weight: 2
+          bad: true
+          text: "Người ấy từ chối thẳng và ghi lại việc bạn tới gặp."
+          effects: { heat: 12, power: -6, renown: -3, happiness: -4 }
+          deeds: [bribery]
+
+- id: path_corrupt_w4_family_gifts
+  status: draft
+  title: "Quà biếu ngày giỗ"
+  text: "Một người làm ăn mang quà quý đến nhà bạn nhân ngày giỗ, kèm lời nhờ khéo về một hồ sơ đang nằm trên bàn bạn."
+  pursuits: [corrupt]
+  when: "age >= 28 && power >= 20"
+  scene: [envelope, day]
+  weight: 9
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận quà và giúp hồ sơ đi nhanh"
+      outcomes:
+        - weight: 3
+          text: "Hồ sơ trôi, quà vào nhà, không ai nói thêm lời nào."
+          effects: { money: 0.9, heat: 5, power: 2 }
+          deeds: [bribery]
+        - weight: 2
+          bad: true
+          text: "Người làm ăn bị điều tra vì chuyện khác, khai ra cả món quà biếu bạn."
+          effects: { money: -1.5, heat: 14, power: -8, renown: -4, happiness: -5 }
+          deeds: [bribery]
+          then: arrest
+    - id: refuse
+      label: "Trả lại quà, hồ sơ xử theo đúng quy định"
+      outcomes:
+        - weight: 2
+          text: "Người ấy ngượng ngùng đưa quà về, còn bạn giữ được yên ổn trong nhà."
+          effects: { renown: 2, heat: -3, happiness: 2 }
+
+- id: path_corrupt_w4_hidden_account
+  status: draft
+  title: "Khoản tiền cất kín"
+  text: "Số tiền bạn tích góp không còn cất vừa trong nhà. Một người bạn biết cách gửi nó ở nơi khó ai lần ra."
+  pursuits: [corrupt]
+  when: "age >= 30 && power >= 25 && wealth >= 10"
+  scene: [ledger, night]
+  weight: 8
+  once: true
+  choices:
+    - id: hide
+      label: "Nhờ người bạn ấy cất giúp"
+      outcomes:
+        - weight: 3
+          text: "Khoản tiền nằm yên ở nơi an toàn, bạn ngủ ngon hơn."
+          effects: { heat: -4, happiness: 2, relations: 1 }
+          skills: { deception: 1 }
+        - weight: 2
+          bad: true
+          text: "Người bạn ấy cuốn gói, bạn mất khoản tiền mà không dám kêu ai."
+          effects: { money: -3.0, happiness: -8, relations: -4 }
+    - id: invest
+      label: "Đem đầu tư vào việc làm ăn công khai"
+      outcomes:
+        - weight: 2
+          text: "Khoản tiền thành cửa hàng đứng tên người nhà, nhìn bề ngoài hoàn toàn bình thường."
+          effects: { money: 0.5, heat: 3, renown: 1 }
+        - weight: 2
+          bad: true
+          text: "Thanh tra hỏi nguồn vốn, bạn trả lời lúng túng."
+          effects: { heat: 12, power: -5, happiness: -4 }
+
+- id: path_corrupt_w4_subordinate_confession
+  status: draft
+  title: "Người dưới quyền muốn khai"
+  text: "Một người dưới quyền bạn lâu năm tìm đến, nói muốn khai hết mọi khoản đã qua tay họ vì mỗi đêm không ngủ được."
+  pursuits: [corrupt]
+  when: "age >= 30 && power >= 25 && heat >= 8"
+  scene: [desk, night]
+  weight: 9
+  once: true
+  choices:
+    - id: persuade
+      label: "Thuyết phục người ấy ngồi yên"
+      outcomes:
+        - weight: 3
+          text: "Người ấy nghe lời bạn, nhưng vẻ mặt vẫn nặng nề từ đó."
+          effects: { heat: -2, relations: -2, happiness: -3 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.3, why: "bạn nói chuyện có sức nặng" }
+        - weight: 2
+          bad: true
+          text: "Người ấy không nghe, đi thẳng tới thanh tra."
+          effects: { heat: 18, power: -12, money: -2.0, renown: -5, happiness: -6 }
+          then: arrest
+    - id: let_go
+      label: "Để người ấy tự quyết"
+      outcomes:
+        - weight: 2
+          text: "Người ấy xin chuyển đi nơi khác, mọi chuyện lặng xuống."
+          effects: { heat: -1, relations: 1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Sau này người ấy vẫn khai, và tên bạn nằm trong lời khai."
+          effects: { heat: 14, power: -8, renown: -3 }
+
+- id: path_corrupt_w4_pardon_request
+  status: draft
+  title: "Đơn xin giảm án cho người nhà"
+  text: "Một người thân của bạn bị bắt vì chuyện không dính tới bạn. Bạn có thể nhờ vả vài mối quen để việc nhẹ tay hơn."
+  pursuits: [corrupt]
+  when: "age >= 30 && power >= 30"
+  scene: [envelope, day]
+  weight: 8
+  once: true
+  choices:
+    - id: pull_strings
+      label: "Nhờ mối quen can thiệp"
+      outcomes:
+        - weight: 3
+          text: "Án được giảm, người thân biết ơn bạn thật lòng."
+          effects: { relations: 5, heat: 6, happiness: 3, power: -2 }
+          deeds: [bribery]
+        - weight: 2
+          bad: true
+          text: "Việc nhờ vả bị ghi nhận, bạn bị gọi lên giải thích."
+          effects: { heat: 14, power: -7, renown: -3 }
+    - id: lawful
+      label: "Chỉ thuê người bào chữa theo đúng thủ tục"
+      outcomes:
+        - weight: 2
+          text: "Kết quả không như mong muốn nhưng bạn giữ được mình."
+          effects: { money: -0.5, relations: 1, happiness: -2 }
+
+- id: path_corrupt_w4_ghost_project
+  status: draft
+  title: "Công trình trên giấy"
+  text: "Một khoản ngân sách xây công trình còn tồn. Có người đề nghị cứ lập hồ sơ nghiệm thu cho xong rồi chia nhau phần dư."
+  pursuits: [corrupt]
+  when: "age >= 32 && power >= 30"
+  scene: [ledger, clear]
+  weight: 9
+  once: true
+  choices:
+    - id: sign
+      label: "Ký nghiệm thu và nhận phần"
+      outcomes:
+        - weight: 3
+          text: "Hồ sơ trơn tru, phần của bạn về tới tay đúng hẹn."
+          effects: { money: 2.0, heat: 9, power: 2 }
+          deeds: [bribery, fraud]
+        - weight: 2
+          bad: true
+          text: "Dân gần đó phản ánh công trình không có thật, đoàn kiểm tra tới nơi."
+          effects: { money: -2.5, heat: 18, power: -12, renown: -6, happiness: -6 }
+          deeds: [bribery, fraud]
+          then: arrest
+    - id: refuse
+      label: "Từ chối ký, đề nghị làm công trình thật"
+      outcomes:
+        - weight: 2
+          text: "Công trình được làm, nhóm kia xa lánh bạn nhưng dân gần đó biết ơn."
+          effects: { renown: 4, relations: -2, heat: -4 }
+          deeds: [service]
+
+- id: path_corrupt_w4_retire_quiet
+  status: draft
+  title: "Xin về hưu sớm"
+  text: "Gió đã đổi chiều, nhiều người cùng thời với bạn lần lượt bị gọi lên làm việc. Bạn nghĩ tới chuyện rút lui khi còn kịp."
+  pursuits: [corrupt]
+  when: "age >= 45 && power >= 25 && heat >= 10"
+  scene: [desk, fog]
+  weight: 9
+  once: true
+  choices:
+    - id: retire
+      label: "Nộp đơn xin nghỉ hưu"
+      outcomes:
+        - weight: 3
+          text: "Đơn được chấp thuận, bạn rời chức trong yên lặng."
+          effects: { heat: -10, power: -15, happiness: 3, money: 0.3 }
+        - weight: 2
+          bad: true
+          text: "Đơn nghỉ lại thành cớ cho người ta rà lại hồ sơ cũ của bạn."
+          effects: { heat: 12, power: -12, happiness: -5 }
+          then: arrest
+    - id: stay
+      label: "Ở lại và củng cố chỗ dựa"
+      outcomes:
+        - weight: 2
+          text: "Bạn cứ giữ chỗ, vẫn chưa ai đụng tới."
+          effects: { power: 3, heat: 4 }
+        - weight: 2
+          bad: true
+          text: "Đợt xem xét mới quét tới tận phòng bạn."
+          effects: { heat: 16, power: -14, money: -2.0, renown: -5 }
+          then: arrest
+
+- id: path_corrupt_w4_testify
+  status: draft
+  title: "Lời mời làm chứng"
+  text: "Cơ quan điều tra tìm đến, đề nghị miễn truy cứu nếu bạn khai ra người đứng trên mình trong chuỗi chia chác."
+  pursuits: [corrupt]
+  when: "age >= 38 && power >= 30 && heat >= 18"
+  scene: [throne, night]
+  weight: 9
+  once: true
+  choices:
+    - id: testify
+      label: "Nhận lời làm chứng"
+      outcomes:
+        - weight: 3
+          text: "Bạn được xử nhẹ, nhưng cả mạng lưới cũ quay lưng với bạn."
+          effects: { heat: -12, power: -20, money: -2.0, relations: -6, happiness: -4 }
+        - weight: 1
+          bad: true
+          text: "Người bị bạn khai còn quyền thế, và việc trả đũa tìm tới bạn rất nhanh."
+          effects: { health: -12, money: -3.0, heat: 8, happiness: -8 }
+    - id: silence
+      label: "Giữ im lặng, chịu hậu quả"
+      outcomes:
+        - weight: 2
+          text: "Bạn không khai, người trên cho là bạn đáng tin, đứng ra lo cho bạn nhẹ tội."
+          effects: { relations: 3, power: -10, heat: 4 }
+        - weight: 3
+          bad: true
+          text: "Không ai đứng ra lo cho bạn, vụ án khép lại với phần nặng thuộc về bạn."
+          effects: { power: -30, money: -4.0, heat: 20, happiness: -10 }
+          then: arrest
+
+# ===== con =====
+- id: path_con_w4_old_victim
+  status: draft
+  title: "Người bị lừa năm xưa"
+  text: "Giữa phố đông, một người nhìn chằm chằm vào mặt bạn. Bạn nhận ra họ là người từng mất tiền vì bạn nhiều năm trước."
+  pursuits: [con]
+  when: "age >= 30 && heat >= 8"
+  scene: [market_stall, day]
+  weight: 9
+  once: true
+  choices:
+    - id: repay
+      label: "Dừng lại, xin lỗi và đưa tiền trả"
+      outcomes:
+        - weight: 3
+          text: "Người ấy im lặng hồi lâu rồi nhận tiền, không báo ai."
+          effects: { money: -1.2, heat: -6, happiness: 4, renown: 1 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Người ấy nhận tiền rồi vẫn gọi người tới, bạn phải chạy mất."
+          effects: { money: -1.2, heat: 8, happiness: -4 }
+    - id: slip_away
+      label: "Quay đi thật nhanh"
+      outcomes:
+        - weight: 2
+          text: "Bạn lẫn vào dòng người, thoát được lần này."
+          effects: { heat: 2, happiness: -2 }
+          skills: { stealth: 1 }
+        - weight: 2
+          bad: true
+          text: "Người ấy hô lớn, vài người vây lấy bạn."
+          effects: { heat: 14, health: -6, renown: -4, happiness: -5 }
+          then: arrest
+
+- id: path_con_w4_apprentice_liar
+  status: draft
+  title: "Người học nghề lừa"
+  text: "Một người trẻ xin theo học bạn nghề nói khéo. Họ nhanh trí, nhưng có vẻ không biết dừng ở đâu."
+  pursuits: [con]
+  when: "age >= 30 && skills.deception >= 30"
+  scene: [desk, night]
+  weight: 8
+  once: true
+  choices:
+    - id: teach
+      label: "Nhận dạy và đặt vài giới hạn"
+      outcomes:
+        - weight: 3
+          text: "Người học trò khéo léo, mang về phần chia đều đặn cho bạn."
+          effects: { money: 0.8, underworld: 3, heat: 4 }
+          deeds: [fraud]
+        - weight: 2
+          bad: true
+          text: "Người học trò làm quá tay, vụ việc quay ngược về phía bạn."
+          effects: { money: -1.0, heat: 13, renown: -3, happiness: -4 }
+          deeds: [fraud]
+    - id: refuse
+      label: "Từ chối, khuyên họ kiếm nghề chính đáng"
+      outcomes:
+        - weight: 2
+          text: "Người trẻ bực mình bỏ đi, nhưng vài năm sau gửi lời cảm ơn."
+          effects: { happiness: 2, heat: -2, relations: 1 }
+
+- id: path_con_w4_charity_front
+  status: draft
+  title: "Quỹ từ thiện làm bình phong"
+  text: "Bạn nghĩ ra một quỹ từ thiện để lấy lòng người, vừa có vẻ tử tế vừa thu thêm tiền vào tay."
+  pursuits: [con]
+  when: "age >= 28 && skills.deception >= 25"
+  scene: [ledger, clear]
+  weight: 8
+  once: true
+  choices:
+    - id: set_up
+      label: "Lập quỹ, giữ lại một phần cho mình"
+      outcomes:
+        - weight: 3
+          text: "Quỹ tạo được tiếng thơm, tiền chảy vào đều đặn."
+          effects: { money: 1.6, renown: 3, heat: 7 }
+          deeds: [fraud]
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.3, why: "bạn nói khéo, người ta tin" }
+        - weight: 2
+          bad: true
+          text: "Một người đóng góp hỏi sổ sách, quỹ bị đưa ra ánh sáng."
+          effects: { money: -2.0, renown: -7, heat: 17, happiness: -6 }
+          deeds: [fraud]
+          then: arrest
+    - id: honest
+      label: "Làm quỹ cho thật, chỉ lấy phần công"
+      outcomes:
+        - weight: 2
+          text: "Bạn thấy lạ khi làm việc tử tế mà lòng nhẹ nhõm."
+          effects: { money: 0.2, renown: 4, heat: -5, happiness: 3 }
+          deeds: [charity]
+
+- id: path_con_w4_new_name
+  status: draft
+  title: "Đổi tên đổi chỗ"
+  text: "Tiếng của bạn đã đến tai nhiều nơi. Có người khuyên đổi tên, chuyển sang vùng khác sống lại từ đầu."
+  pursuits: [con]
+  when: "age >= 30 && heat >= 20"
+  scene: [envelope, fog]
+  weight: 9
+  once: true
+  choices:
+    - id: move
+      label: "Dọn đi nơi khác, lấy tên mới"
+      outcomes:
+        - weight: 3
+          text: "Nơi mới không ai biết bạn, tiếng xấu tạm khuất sau lưng."
+          effects: { heat: -15, relations: -6, happiness: -2 }
+          skills: { stealth: 2 }
+        - weight: 2
+          bad: true
+          text: "Giấy tờ giả bị phát hiện ngay khi bạn làm thủ tục."
+          effects: { money: -1.2, heat: 14, happiness: -5 }
+          then: arrest
+    - id: stay
+      label: "Ở lại, chịu tiếng và làm lại"
+      outcomes:
+        - weight: 2
+          text: "Bạn chịu ánh mắt người ta, từng ngày làm việc ngay thẳng."
+          effects: { heat: -5, renown: 1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Người ta không tha, bạn bị khách quen đuổi khỏi chợ."
+          effects: { relations: -4, renown: -3, happiness: -4 }
+
+- id: path_con_w4_final_mark
+  status: draft
+  title: "Mục tiêu cuối cùng"
+  text: "Một ông chủ giàu có, dễ tin người, sẵn sàng đưa bạn cả khoản tiền lớn. Đây có thể là vụ lừa cuối cùng, để bạn nghỉ ngơi."
+  pursuits: [con]
+  when: "age >= 35 && age <= 65 && skills.deception >= 40"
+  scene: [envelope, night]
+  weight: 9
+  once: true
+  choices:
+    - id: strike
+      label: "Dốc toàn lực cho vụ này"
+      outcomes:
+        - weight: 3
+          text: "Vụ lừa trót lọt, bạn có đủ tiền để lui về."
+          effects: { money: 4.0, heat: 10, renown: -3, happiness: 3 }
+          skills: { deception: 2 }
+          deeds: [fraud]
+          odds:
+            - { when: "skills.deception >= 60", mult: 1.4, why: "bạn đã quen đọc người trước mặt" }
+        - weight: 2
+          bad: true
+          text: "Ông chủ hóa ra không dễ bị lừa như bạn tưởng, ông ta báo quan từ trước."
+          effects: { money: -3.0, heat: 22, power: -4, happiness: -8 }
+          deeds: [fraud]
+          then: arrest
+    - id: walk_away
+      label: "Bỏ qua, giữ lấy những gì đã có"
+      outcomes:
+        - weight: 1
+          text: "Bạn lui về trong yên lặng, ít tiền hơn nhưng nhẹ người."
+          effects: { heat: -8, happiness: 3 }
+
+- id: path_con_w4_confession_letter
+  status: draft
+  title: "Bức thư tự thú"
+  text: "Bạn nhận được lá thư của một người từng bị lừa, nói họ chẳng còn gì và chỉ mong biết bạn có từng hối hận hay không."
+  pursuits: [con]
+  when: "age >= 40 && heat >= 5"
+  scene: [desk, rain]
+  weight: 8
+  once: true
+  choices:
+    - id: reply
+      label: "Viết thư trả lời thật lòng"
+      outcomes:
+        - weight: 3
+          text: "Lá thư gửi đi, bạn thấy mình nhẹ nhõm dù chưa được tha thứ."
+          effects: { happiness: 4, heat: 2, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Lá thư rơi vào tay người khác và trở thành bằng chứng."
+          effects: { heat: 12, renown: -3, happiness: -4 }
+    - id: burn
+      label: "Đốt thư đi, coi như chưa nhận"
+      outcomes:
+        - weight: 1
+          text: "Tro thư bay mất, nhưng nét chữ run run vẫn còn trong đầu bạn."
+          effects: { happiness: -3 }
+
+# ===== gang =====
+- id: path_gang_w4_boss_steps_down
+  status: draft
+  title: "Đại ca rửa tay"
+  text: "Người cầm đầu băng của bạn tuyên bố rửa tay gác kiếm, và cả băng ngầm hỏi ai sẽ kế vị."
+  pursuits: [gang]
+  when: "age >= 28 && underworld >= 40"
+  scene: [gambling_table, night]
+  weight: 9
+  once: true
+  choices:
+    - id: step_up
+      label: "Đứng ra nhận vị trí"
+      outcomes:
+        - weight: 3
+          text: "Anh em đồng lòng, bạn trở thành người đứng đầu."
+          effects: { underworld: 8, power: 6, heat: 8, money: 1.0 }
+          odds:
+            - { when: "alive.accomplice >= 1", mult: 1.3, why: "người cùng băng ủng hộ bạn" }
+        - weight: 2
+          bad: true
+          text: "Một người khác cũng muốn vị trí ấy, trận giằng co lấy đi nhiều máu và tiền."
+          effects: { health: -14, money: -1.2, heat: 12, underworld: -4 }
+    - id: decline
+      label: "Nhường cho người khác, giữ chỗ phía sau"
+      outcomes:
+        - weight: 2
+          text: "Bạn giữ được yên ổn, người mới nể bạn là người biết điều."
+          effects: { relations: 3, heat: -3, happiness: 2 }
+
+- id: path_gang_w4_young_runner
+  status: draft
+  title: "Cậu chạy việc muốn theo"
+  text: "Một cậu thanh niên mới mười sáu mười bảy tuổi nài nỉ bạn nhận vào băng. Cậu có vẻ lanh, nhưng nhà cậu còn mẹ già."
+  pursuits: [gang]
+  when: "age >= 28 && underworld >= 35"
+  scene: [gambling_table, night]
+  weight: 8
+  once: true
+  choices:
+    - id: send_back
+      label: "Khuyên cậu về học nghề đàng hoàng"
+      outcomes:
+        - weight: 3
+          text: "Cậu miễn cưỡng nghe lời, mẹ cậu còn tìm tới cảm ơn bạn."
+          effects: { relations: 3, heat: -3, happiness: 3, underworld: -1 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Cậu bực mình đi theo băng khác, gây chuyện rồi đổ lên đầu bạn."
+          effects: { heat: 7, relations: -2 }
+    - id: take
+      label: "Cho cậu theo làm việc vặt"
+      outcomes:
+        - weight: 2
+          text: "Cậu chạy việc nhanh nhẹn, bạn có thêm tay chân đáng tin."
+          effects: { underworld: 3, money: 0.3, heat: 3 }
+        - weight: 2
+          bad: true
+          text: "Cậu bị bắt ngay lần đầu và khai ra tên bạn."
+          effects: { heat: 12, money: -0.5, happiness: -4 }
+
+- id: path_gang_w4_territory_truce
+  status: draft
+  title: "Bàn hòa với băng bên kia"
+  text: "Hai băng đánh nhau mãi, ai cũng hao người hao của. Băng bên kia nhắn bạn ra bàn chuyện chia địa bàn."
+  pursuits: [gang]
+  when: "age >= 26 && underworld >= 35 && heat >= 12"
+  scene: [gambling_table, rain]
+  weight: 9
+  once: true
+  choices:
+    - id: meet
+      label: "Tới gặp và nhượng một phần"
+      outcomes:
+        - weight: 3
+          text: "Hai bên bắt tay, phố xá yên ắng hơn và cảnh sát bớt để mắt tới."
+          effects: { heat: -8, underworld: 3, money: -0.4, relations: 2 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 25", mult: 1.3, why: "bạn nói chuyện biết phải trái" }
+        - weight: 2
+          bad: true
+          text: "Cuộc gặp thành cái bẫy, bạn bị đánh trọng thương."
+          effects: { health: -20, underworld: -6, heat: 6, happiness: -6 }
+    - id: refuse
+      label: "Từ chối, giữ nguyên địa bàn"
+      outcomes:
+        - weight: 2
+          text: "Băng bên kia lùi một bước, nhưng vẫn rình rập."
+          effects: { underworld: 2, heat: 6 }
+        - weight: 2
+          bad: true
+          text: "Cuộc xô xát lớn nổ ra, cảnh sát kéo tới càn quét."
+          effects: { heat: 16, health: -10, money: -1.0, underworld: -5 }
+          then: arrest
+
+- id: path_gang_w4_leaving_life
+  status: draft
+  title: "Muốn rời giang hồ"
+  text: "Bạn đã đủ mệt với những đêm lo canh chừng. Nhưng đi khỏi băng không phải điều ai cũng dễ dàng được phép."
+  pursuits: [gang]
+  when: "age >= 35 && underworld >= 30"
+  scene: [hearth, night]
+  weight: 9
+  once: true
+  choices:
+    - id: pay_out
+      label: "Trả một khoản lớn để rời băng"
+      outcomes:
+        - weight: 3
+          text: "Cả băng chấp nhận, bạn được yên thân và làm lại cuộc đời."
+          effects: { money: -2.0, underworld: -12, heat: -12, happiness: 5 }
+        - weight: 1
+          bad: true
+          text: "Họ nhận tiền mà vẫn nhắn bạn còn nợ thêm."
+          effects: { money: -3.0, happiness: -5, heat: 4 }
+    - id: run
+      label: "Lặng lẽ bỏ đi trong đêm"
+      outcomes:
+        - weight: 2
+          text: "Bạn thoát được, chuyển tới nơi xa và sống tên khác."
+          effects: { underworld: -15, heat: -8, relations: -5, happiness: 2 }
+          skills: { stealth: 1 }
+        - weight: 2
+          bad: true
+          text: "Người cũ tìm ra bạn, bạn bị đánh cảnh cáo."
+          effects: { health: -16, money: -1.5, happiness: -6, heat: 4 }
+
+# ===== spy =====
+- id: path_spy_w4_retired_cover
+  status: draft
+  sensitive: true
+  title: "Vỏ bọc cuối cùng"
+  text: "Người chỉ huy cũ bảo bạn có thể ngừng làm việc kín, nhưng phải giữ nguyên vỏ bọc suốt những năm còn lại."
+  pursuits: [spy]
+  when: "age >= 38 && skills.stealth >= 45"
+  scene: [envelope, rain]
+  weight: 8
+  once: true
+  choices:
+    - id: accept
+      label: "Chấp nhận sống đời bình thường dưới vỏ bọc"
+      outcomes:
+        - weight: 3
+          text: "Bạn sống lặng lẽ, ít ai biết bạn từng làm gì."
+          effects: { heat: -10, happiness: 3, relations: 2, underworld: -3 }
+        - weight: 1
+          bad: true
+          text: "Một người quen thấy bạn lơ đãng nói hớ, bạn phải im lặng nhiều ngày."
+          effects: { heat: 5, happiness: -3 }
+    - id: break_cover
+      label: "Bỏ vỏ bọc, sống đúng tên mình"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhẹ lòng khi không còn phải giữ hai bộ mặt, dù bị gọi lên hỏi một lần."
+          effects: { happiness: 5, heat: 4, relations: 3 }
+        - weight: 2
+          bad: true
+          text: "Bên cũ coi đó là phản bội, bạn bị theo dõi mất mấy tháng."
+          effects: { heat: 12, health: -5, happiness: -5 }
+          then: arrest
+
+- id: path_spy_w4_old_contact_calls
+  status: draft
+  sensitive: true
+  title: "Mối cũ gọi lại"
+  text: "Người từng cung cấp tin cho bạn hàng chục năm trước tìm tới, xin được giúp một việc vì đang bị truy đuổi."
+  pursuits: [spy]
+  when: "age >= 35 && skills.stealth >= 41"
+  scene: [envelope, night]
+  weight: 8
+  once: true
+  choices:
+    - id: help
+      label: "Giúp người ấy lánh đi nơi khác"
+      outcomes:
+        - weight: 3
+          text: "Người ấy thoát được và gửi lời cảm ơn qua một người lạ."
+          effects: { relations: 4, happiness: 3, heat: 4 }
+          deeds: [charity]
+          skills: { stealth: 1 }
+        - weight: 2
+          bad: true
+          text: "Người truy đuổi lần ra cả hai, bạn bị gọi lên giải trình."
+          effects: { heat: 14, power: -4, happiness: -4 }
+          then: arrest
+    - id: decline
+      label: "Từ chối, nói đã nghỉ việc từ lâu"
+      outcomes:
+        - weight: 2
+          text: "Người ấy hiểu và bỏ đi, bạn giữ được yên ổn nhưng nặng lòng."
+          effects: { heat: -3, happiness: -3 }
+
+- id: path_spy_w4_memoir_offer
+  status: draft
+  sensitive: true
+  title: "Lời mời viết hồi ký"
+  text: "Một nhà xuất bản gạ bạn viết lại những năm làm việc kín. Có những người trong đó còn sống, và có những điều chưa ai biết."
+  pursuits: [spy]
+  when: "age >= 45 && skills.stealth >= 50"
+  scene: [desk, day]
+  weight: 8
+  once: true
+  choices:
+    - id: write
+      label: "Viết, nhưng đổi tên mọi người"
+      outcomes:
+        - weight: 3
+          text: "Cuốn sách ra đời, độc giả đọc say sưa và bạn có thêm thu nhập."
+          effects: { money: 1.2, renown: 5, heat: 5 }
+          skills: { persuasion: 1 }
+        - weight: 2
+          bad: true
+          text: "Cuốn sách làm phật lòng người cũ, bạn nhận được vài lời đe dọa."
+          effects: { renown: 2, heat: 11, happiness: -5, health: -4 }
+    - id: shelve
+      label: "Từ chối, giữ kín mọi chuyện"
+      outcomes:
+        - weight: 1
+          text: "Bạn đem những điều cất kín về già, cho riêng mình."
+          effects: { heat: -4, happiness: 1 }
+
+# ===== trafficker =====
+- id: path_trafficker_w4_clean_front
+  status: draft
+  sensitive: true
+  title: "Cửa hàng làm bình phong"
+  text: "Một cửa hàng đứng tên người khác có thể che mắt các việc của bạn. Người đứng tên chỉ cần ký, nhưng sau đó họ sẽ biết nhiều."
+  pursuits: [trafficker]
+  when: "age >= 30 && skills.deception >= 41"
+  scene: [ledger, night]
+  weight: 8
+  once: true
+  choices:
+    - id: set_up
+      label: "Lập cửa hàng và nhờ người đứng tên"
+      outcomes:
+        - weight: 3
+          text: "Cửa hàng chạy đều, giấy tờ nhìn vào thấy hoàn toàn hợp lệ."
+          effects: { money: 1.4, heat: -4, underworld: 4 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 2
+          bad: true
+          text: "Người đứng tên bị hỏi cung và khai ra tên bạn."
+          effects: { heat: 16, money: -2.0, power: -6, happiness: -6 }
+          deeds: [fraud]
+          then: arrest
+    - id: refuse
+      label: "Không nhờ ai, tự làm kín"
+      outcomes:
+        - weight: 2
+          text: "Bạn chậm hơn nhưng không để lộ thêm người biết chuyện."
+          effects: { money: 0.3, heat: 1 }
+
+- id: path_trafficker_w4_worker_wants_out
+  status: draft
+  sensitive: true
+  title: "Người giúp việc muốn thoát"
+  text: "Một người làm cho đường dây của bạn nhiều năm, nay xin nghỉ vì mệt và sợ. Họ biết khá nhiều chuyện."
+  pursuits: [trafficker]
+  when: "age >= 30 && skills.deception >= 41 && heat >= 8"
+  scene: [hearth, night]
+  weight: 8
+  once: true
+  choices:
+    - id: let_go
+      label: "Cho người ấy đi, kèm một khoản tiền"
+      outcomes:
+        - weight: 3
+          text: "Người ấy rời đi, im lặng giữ lời, còn bạn nhẹ đi một mối lo."
+          effects: { money: -0.8, relations: 3, heat: -2, happiness: 2 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Người ấy nhận tiền rồi vẫn khai với người ngoài vì sợ hãi."
+          effects: { money: -0.8, heat: 12, happiness: -4 }
+    - id: hold
+      label: "Giữ người ấy lại bằng lời đe dọa nhẹ"
+      outcomes:
+        - weight: 2
+          text: "Người ấy ở lại, nhưng sự xa lánh trong đường dây tăng lên."
+          effects: { heat: 4, relations: -4, underworld: 2 }
+          deeds: [violence]
+        - weight: 2
+          bad: true
+          text: "Người ấy trốn đi báo chính quyền."
+          effects: { heat: 18, money: -2.5, power: -8, happiness: -6 }
+          deeds: [violence]
+          then: arrest
+
+- id: path_trafficker_w4_investigator_deal
+  status: draft
+  sensitive: true
+  title: "Điều tra viên gõ cửa"
+  text: "Một điều tra viên tìm tới, ngỏ ý nếu bạn khai tên vài kẻ môi giới lớn thì sẽ có chỗ nhẹ tay cho bạn."
+  pursuits: [trafficker]
+  when: "age >= 35 && skills.deception >= 50 && heat >= 15"
+  scene: [throne, night]
+  weight: 9
+  once: true
+  choices:
+    - id: cooperate
+      label: "Hợp tác và khai một phần"
+      outcomes:
+        - weight: 3
+          text: "Bạn được xử nhẹ, nhưng đường dây cũ không còn chỗ cho bạn."
+          effects: { heat: -14, underworld: -12, money: -2.0, power: -8, happiness: -3 }
+        - weight: 1
+          bad: true
+          text: "Kẻ bị khai biết trước, bạn phải đi trốn mất mấy tháng."
+          effects: { health: -10, money: -2.0, heat: 8, happiness: -6 }
+    - id: refuse
+      label: "Từ chối, nhờ người bào chữa"
+      outcomes:
+        - weight: 2
+          text: "Điều tra viên thiếu bằng chứng nên chưa động được bạn."
+          effects: { money: -0.8, heat: 3, happiness: -2 }
+        - weight: 3
+          bad: true
+          text: "Bằng chứng gom đủ dần, bạn bị bắt giữ."
+          effects: { power: -14, money: -3.0, heat: 20, happiness: -9 }
+          then: arrest
+
+# ===== artist =====
+- id: path_artist_w4_late_commission
+  status: draft
+  title: "Đơn đặt hàng cuối đời"
+  text: "Một người giàu trả giá rất cao để bạn làm một tác phẩm theo ý ông ta, nhưng ý ấy lại không giống điều bạn muốn nói."
+  pursuits: [artist]
+  when: "age >= 40 && skills.craft >= 45"
+  scene: [desk, day]
+  weight: 8
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận làm theo ý khách"
+      outcomes:
+        - weight: 3
+          text: "Khách hài lòng, bạn có khoản tiền lớn và thêm vài đơn mới."
+          effects: { money: 2.0, renown: 2, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Khách đổi ý giữa chừng, bạn mất nhiều tháng công."
+          effects: { money: -0.6, happiness: -4 }
+    - id: own_voice
+      label: "Làm theo ý mình, chấp nhận mất khách"
+      outcomes:
+        - weight: 2
+          text: "Tác phẩm được người sành nghệ thuật nhắc tới nhiều năm sau."
+          effects: { renown: 6, happiness: 4, money: -0.4 }
+          skills: { craft: 2 }
+        - weight: 2
+          bad: true
+          text: "Khách bỏ đi và ít người hiểu bạn làm gì."
+          effects: { money: -0.8, renown: -1, happiness: -3 }
+
+- id: path_artist_w4_last_collection
+  status: draft
+  title: "Bộ sưu tập cả đời"
+  text: "Bạn đã tích lũy hàng chục tác phẩm qua nhiều năm. Một viện lớn muốn mua trọn, nhưng sẽ không cho tách lẻ."
+  pursuits: [artist]
+  when: "age >= 50 && skills.craft >= 55"
+  scene: [desk, clear]
+  weight: 8
+  once: true
+  choices:
+    - id: sell_all
+      label: "Bán cả bộ cho viện"
+      outcomes:
+        - weight: 3
+          text: "Tác phẩm của bạn được trưng bày lâu dài cho mọi người xem."
+          effects: { money: 2.6, renown: 6, happiness: 4 }
+        - weight: 1
+          bad: true
+          text: "Viện cất kho phần lớn tranh, bạn thấy tiếc khi nhớ lại."
+          effects: { money: 2.6, happiness: -2 }
+    - id: keep
+      label: "Giữ lại, chia cho người học trò và người thân"
+      outcomes:
+        - weight: 3
+          text: "Mỗi người nhận một tác phẩm, và câu chuyện lan truyền từ nhà này sang nhà khác."
+          effects: { relations: 5, happiness: 4, renown: 2 }
+          deeds: [charity]
+
+# ===== revolutionary =====
+- id: path_revolutionary_w4_after_victory
+  status: draft
+  sensitive: true
+  title: "Ngày sau chiến thắng"
+  text: "Phong trào đã đạt được điều đã hứa. Giờ có người đề nghị bạn nhận chức trong bộ máy mới, nhưng có kẻ muốn giữ nguyên tinh thần cũ."
+  pursuits: [revolutionary]
+  when: "age >= 35 && skills.persuasion >= 45"
+  scene: [throne, day]
+  weight: 8
+  once: true
+  choices:
+    - id: take_post
+      label: "Nhận chức trong bộ máy mới"
+      outcomes:
+        - weight: 3
+          text: "Bạn có chỗ đứng chính thức và đem được vài điều ước cũ vào đời sống."
+          effects: { power: 8, renown: 4, money: 0.6 }
+          skills: { persuasion: 1 }
+        - weight: 2
+          bad: true
+          text: "Bạn phát hiện bộ máy mới cũng có điều không khác gì trước, và bị quở khi lên tiếng."
+          effects: { happiness: -5, renown: -2, power: -2 }
+    - id: stay_free
+      label: "Từ chối, tiếp tục làm người ngoài cuộc"
+      outcomes:
+        - weight: 2
+          text: "Bạn vẫn được người ta tin vì không gắn với chức vụ nào."
+          effects: { renown: 3, relations: 3, happiness: 2 }
+
+- id: path_revolutionary_w4_young_zealot
+  status: draft
+  sensitive: true
+  title: "Người trẻ nóng nảy"
+  text: "Một người trẻ trong phong trào muốn dùng biện pháp mạnh, bỏ qua lời khuyên của người lớn tuổi. Họ nghe bạn hơn ai hết."
+  pursuits: [revolutionary]
+  when: "age >= 35 && skills.persuasion >= 40"
+  scene: [desk, night]
+  weight: 8
+  once: true
+  choices:
+    - id: restrain
+      label: "Khuyên người ấy chờ thêm"
+      outcomes:
+        - weight: 3
+          text: "Người trẻ nghe và hiểu, phong trào tránh được một cú sa chân."
+          effects: { relations: 4, renown: 2, happiness: 2 }
+          skills: { persuasion: 1 }
+        - weight: 2
+          bad: true
+          text: "Người ấy cho bạn nhút nhát, bỏ đi cùng vài người khác."
+          effects: { relations: -4, renown: -3, happiness: -3 }
+    - id: support
+      label: "Ủng hộ và đứng ra chịu trách nhiệm chung"
+      outcomes:
+        - weight: 2
+          text: "Kế hoạch thành công, người trẻ biết ơn và phong trào có thêm sức."
+          effects: { power: 5, renown: 4, heat: 6 }
+        - weight: 2
+          bad: true
+          text: "Kế hoạch đổ bể, cả bạn lẫn người trẻ bị gọi lên."
+          effects: { heat: 15, power: -6, health: -8, happiness: -5 }
+          then: arrest
+
+# ===== healer =====
+- id: path_healer_w4_fever_night
+  status: draft
+  sensitive: true
+  title: "Đêm dịch sốt"
+  text: "Cả xóm lên cơn sốt cùng lúc. Thuốc không đủ cho tất cả, và người nhà ai cũng quỳ xuống van xin bạn."
+  pursuits: [healer]
+  when: "age >= 30 && skills.craft >= 45"
+  scene: [desk, rain]
+  weight: 9
+  once: true
+  choices:
+    - id: triage
+      label: "Chia thuốc cho người nặng nhất trước"
+      outcomes:
+        - weight: 3
+          text: "Bạn chịu tiếng lạnh lùng nhưng cứu được nhiều người hơn."
+          effects: { renown: 4, health: -6, happiness: -2, relations: 1 }
+          skills: { craft: 2 }
+          deeds: [service]
+        - weight: 2
+          bad: true
+          text: "Một nhà bị bỏ sau cùng giận dữ, sáng ra họ rỉ tai chuyện bạn thiên vị."
+          effects: { relations: -4, renown: -2, happiness: -5, health: -6 }
+    - id: share_equal
+      label: "Chia đều cho từng nhà"
+      outcomes:
+        - weight: 2
+          text: "Cả xóm thấy bạn công bằng, dù có người vẫn không qua khỏi."
+          effects: { relations: 4, happiness: -2, health: -4 }
+          deeds: [charity]
+
+- id: path_healer_w4_pass_the_remedy
+  status: draft
+  title: "Bài thuốc gia truyền"
+  text: "Bạn đã tìm ra một cách chữa hiệu nghiệm cho bệnh quen thuộc. Có người trả giá cao để mua độc quyền, cũng có người xin bạn đem phổ biến."
+  pursuits: [healer]
+  when: "age >= 45 && skills.craft >= 55"
+  scene: [desk, day]
+  weight: 8
+  once: true
+  choices:
+    - id: publish
+      label: "Viết ra và truyền cho mọi người"
+      outcomes:
+        - weight: 4
+          text: "Bài thuốc lan khắp nơi, tên bạn được nhắc nhiều năm sau."
+          effects: { renown: 7, relations: 4, happiness: 4, money: -0.2 }
+          skills: { scholarship: 1 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Người khác cắt xén bài thuốc rồi bán, hiệu quả sai lệch khiến tiếng bạn bị vạ lây."
+          effects: { renown: -3, happiness: -4 }
+    - id: sell
+      label: "Bán độc quyền cho người trả giá cao"
+      outcomes:
+        - weight: 3
+          text: "Bạn có khoản tiền lớn, nhưng người nghèo không còn tiếp cận được thuốc."
+          effects: { money: 2.4, renown: -2, relations: -2 }
+        - weight: 1
+          bad: true
+          text: "Người mua nuốt lời, trả thiếu rất nhiều."
+          effects: { money: 0.4, happiness: -4, relations: -2 }
+
+# ===== monk =====
+- id: path_monk_w4_last_sermon
+  status: draft
+  sensitive: true
+  title: "Buổi giảng cuối"
+  text: "Bạn đã lớn tuổi, sức yếu. Cả chùa mong bạn giảng một buổi cuối, nhưng thầy thuốc dặn không nên gắng sức."
+  pursuits: [monk]
+  when: "age >= 55 && skills.spirituality >= 45"
+  scene: [altar, day]
+  weight: 8
+  once: true
+  choices:
+    - id: speak
+      label: "Lên giảng như thường lệ"
+      outcomes:
+        - weight: 3
+          text: "Cả chùa nghe lặng, nhiều người rơm rớm, và bạn thấy nhẹ lòng."
+          effects: { devotion: 5, renown: 3, happiness: 4, health: -4 }
+          skills: { spirituality: 2 }
+        - weight: 1
+          bad: true
+          text: "Bạn kiệt sức giữa chừng, người trong chùa phải đỡ bạn xuống."
+          effects: { health: -12, happiness: -2 }
+    - id: write
+      label: "Viết lời giảng ra giấy để người khác đọc lại"
+      outcomes:
+        - weight: 2
+          text: "Trang giấy được cả chùa giữ, nhiều người chép lại mang về nhà."
+          effects: { devotion: 3, relations: 3, happiness: 2 }
+          skills: { scholarship: 1 }

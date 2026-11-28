@@ -1,0 +1,1666 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Wave 4 (A): draft cards that bring daily, family, civil, study and faith to 30 each.
+
+# --- Đời thường (daily): mid and late life, neighbours, small money, ageing ---
+
+- id: path_daily_w4_tenant_late_rent
+  status: draft
+  title: "Người ở trọ xin khất"
+  text: "Người thuê gian nhà phụ của bạn đã trễ tiền hai kỳ. Họ đứng ngoài cửa, mắt tránh ánh nhìn của bạn."
+  pursuits: [daily]
+  when: "age >= 30 && age <= 80"
+  scene: [hearth, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Cho khất thêm một tháng"
+      outcomes:
+        - weight: 4
+          text: "Họ gắng làm lụng, tháng sau trả đủ cả hai kỳ và mang sang biếu bạn ít rau quả."
+          effects: { relations: 3, happiness: 2, money: 0.1 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn nói chuyện thẳng thắn mà không làm họ mất mặt" }
+        - weight: 2
+          bad: true
+          text: "Tháng sau họ vẫn không có tiền rồi lặng lẽ dọn đi, để lại món nợ cũ."
+          effects: { money: -0.3, happiness: -2 }
+    - id: step_back
+      label: "Đòi đủ tiền, nếu không thì dọn đi"
+      outcomes:
+        - weight: 1
+          text: "Họ gom đủ tiền trả rồi chuyển đi, bạn nhận lại gian phòng trống và thấy lòng nằng nặng."
+          effects: { money: 0.2, relations: -2 }
+
+- id: path_daily_w4_pooled_stall
+  status: draft
+  title: "Hùn vốn mở quán nhỏ"
+  text: "Một người quen rủ bạn góp tiền mở quán nước đầu ngõ. Họ lo nấu và bán, còn bạn chỉ cần bỏ vốn."
+  pursuits: [daily]
+  when: "age >= 30 && age <= 70"
+  scene: [market_stall, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Góp phần vốn nhỏ"
+      outcomes:
+        - weight: 4
+          text: "Quán đông dần, mỗi tháng bạn nhận phần chia nhỏ nhưng đều đặn."
+          effects: { money: 0.3, relations: 2 }
+          skills: { commerce: 1 }
+          odds:
+            - { when: "skills.commerce >= 16", mult: 1.4, why: "bạn biết tính toán chuyện mua bán nhỏ" }
+        - weight: 2
+          bad: true
+          text: "Quán ế khách vì mở nhầm chỗ, tiền vốn mất hơn nửa."
+          effects: { money: -0.4, happiness: -3 }
+    - id: step_back
+      label: "Từ chối, chỉ ghé uống nước ủng hộ"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ nguyên túi tiền, thỉnh thoảng ghé ngồi nghe họ than việc buôn bán."
+          effects: { relations: 1, happiness: 1 }
+
+- id: path_daily_w4_renew_papers
+  status: draft
+  title: "Làm lại giấy tờ"
+  text: "Giấy tờ của bạn sắp hết hạn, phải tới nơi nộp xếp hàng từ sớm. Người đứng gần cửa nháy mắt, nhận chạy việc nhanh nếu bạn trả thêm."
+  pursuits: [daily]
+  when: "age >= 25 && age <= 85"
+  scene: [desk, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Tự xếp hàng cả buổi"
+      outcomes:
+        - weight: 4
+          text: "Bạn chờ tới chiều thì xong, người giữ cửa còn nhắc bạn bổ sung một tờ chưa đủ."
+          effects: { happiness: 1, relations: 1 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.35, why: "bạn nói rõ việc của mình nên người tiếp nhận làm ngay" }
+        - weight: 2
+          bad: true
+          text: "Tới lượt thì người ta báo thiếu giấy, bạn phải về lấy rồi xếp hàng lại từ đầu."
+          effects: { happiness: -3, health: -1 }
+    - id: step_back
+      label: "Trả thêm cho người chạy việc"
+      outcomes:
+        - weight: 1
+          text: "Việc xong trong nửa buổi, nhưng bạn mất một khoản mà lòng vẫn lấn cấn."
+          effects: { money: -0.2, heat: 1 }
+          deeds: [bribery]
+
+- id: path_daily_w4_neighbor_leaves
+  status: draft
+  title: "Người láng giềng chuyển đi"
+  text: "Người sống cạnh nhà bạn mấy chục năm sắp dọn đi. Họ hỏi bạn có muốn nhận lại mảnh vườn nhỏ và ít đồ cũ không mang theo được."
+  pursuits: [daily]
+  when: "age >= 40 && age <= 90"
+  scene: [hearth, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận vườn và đồ cũ, hứa giữ gìn"
+      outcomes:
+        - weight: 4
+          text: "Bạn trồng lại luống rau họ để lại, mỗi vụ gửi sang họ một ít như lời hứa."
+          effects: { relations: 3, happiness: 3, money: 0.1 }
+          skills: { craft: 1 }
+          odds:
+            - { when: "skills.craft >= 16", mult: 1.4, why: "bạn chăm sóc cây trồng rất đỡ công" }
+        - weight: 2
+          bad: true
+          text: "Mảnh vườn đòi nhiều công hơn bạn tưởng, rau úa nửa vụ và bạn thấy có lỗi với người cũ."
+          effects: { happiness: -2, money: -0.1 }
+    - id: step_back
+      label: "Chỉ nhận vài món kỷ niệm"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ lại chiếc ghế cũ họ hay ngồi, còn vườn thì để người khác nhận."
+          effects: { relations: 1, happiness: 1 }
+
+- id: path_daily_w4_aching_back
+  status: draft
+  title: "Cái lưng đau"
+  text: "Sáng nay bạn không đứng thẳng dậy nổi. Việc còn dở vẫn nằm đó, nhưng mỗi lần cúi xuống là một lần nhói."
+  pursuits: [daily]
+  when: "age >= 50 && age <= 95"
+  scene: [hearth, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Nghỉ mấy ngày cho khỏi hẳn"
+      outcomes:
+        - weight: 4
+          text: "Bạn nghỉ đủ ngày, được người nhà đắp thuốc, lưng đỡ dần và việc cũng chẳng chết ai."
+          effects: { health: 3, happiness: 1 }
+          odds:
+            - { when: "health >= 40", mult: 1.35, why: "thân thể bạn còn hồi phục tốt" }
+        - weight: 2
+          bad: true
+          text: "Nghỉ rồi mà lưng vẫn đau, bạn sốt ruột vì việc chất đống."
+          effects: { health: -1, happiness: -2, money: -0.1 }
+    - id: step_back
+      label: "Cắn răng làm tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm xong việc nhưng tối đến phải nằm sấp, lưng đau hơn trước."
+          effects: { money: 0.1, health: -3 }
+
+- id: path_daily_w4_nephew_stays
+  status: draft
+  title: "Đứa cháu xin ở nhờ"
+  text: "Đứa cháu từ quê lên tìm việc, xin ở nhờ nhà bạn ít lâu. Nhà đã chật, nó đứng ngại ngùng bên cái bọc nhỏ."
+  pursuits: [daily]
+  when: "age >= 40 && age <= 85"
+  scene: [hearth, night]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Cho nó ở và chỉ chỗ xin việc"
+      outcomes:
+        - weight: 4
+          text: "Nó xin được việc trong tháng, từ đó mỗi dịp lễ lại mang quà về thăm bạn."
+          effects: { relations: 4, happiness: 3, money: -0.1 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn giới thiệu nó rất có sức thuyết phục" }
+        - weight: 2
+          bad: true
+          text: "Nó lần lữa không chịu đi làm, cơm áo trong nhà phải san sẻ mãi."
+          effects: { money: -0.3, happiness: -3 }
+    - id: step_back
+      label: "Cho ở vài hôm rồi nhờ họ hàng khác đón"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhờ họ hàng khác nhận nó, nó đi mà không nói gì, còn bạn day dứt mấy hôm."
+          effects: { relations: -1, happiness: -1 }
+
+- id: path_daily_w4_stranger_bundle
+  status: draft
+  title: "Gói đồ của người lạ"
+  text: "Một người lạ nhờ bạn giữ hộ gói đồ buộc kỹ, hẹn mai quay lại lấy. Họ không nói trong gói có gì."
+  pursuits: [daily]
+  when: "age >= 25 && age <= 80"
+  scene: [envelope, night]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận giữ hộ một đêm"
+      outcomes:
+        - weight: 4
+          text: "Hôm sau họ quay lại lấy, đặt vào tay bạn ít tiền cảm ơn rồi đi mất."
+          effects: { money: 0.2 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.3, why: "bạn biết hỏi thêm vài câu mà không làm họ phật ý" }
+        - weight: 2
+          bad: true
+          text: "Họ không bao giờ quay lại, còn bạn mang nỗi lo về gói đồ ấy suốt nhiều ngày."
+          effects: { heat: 2, happiness: -3 }
+    - id: step_back
+      label: "Từ chối cho nhẹ lòng"
+      outcomes:
+        - weight: 1
+          text: "Người lạ nhún vai đi tìm nhà khác, bạn ngủ một đêm yên ổn."
+          effects: { happiness: 1 }
+
+- id: path_daily_w4_rice_on_credit
+  status: draft
+  title: "Xin chịu gạo"
+  text: "Người hàng xóm nghèo đến xin chịu gạo đến hết mùa. Họ nói rất khẽ, như sợ có ai nghe."
+  pursuits: [daily]
+  when: "age >= 30 && age <= 85"
+  scene: [hearth, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Cho chịu, không ghi sổ"
+      outcomes:
+        - weight: 4
+          text: "Hết mùa họ gánh sang trả đủ, kèm nải chuối vườn nhà và lời chúc bạn nhiều sức khỏe."
+          effects: { relations: 4, happiness: 2 }
+          deeds: [charity]
+          odds:
+            - { when: "relations >= 30", mult: 1.35, why: "bạn được xóm giềng tin nên họ giữ chữ tín với bạn" }
+        - weight: 2
+          bad: true
+          text: "Mùa qua rồi họ vẫn chưa trả, hai nhà ngại nhìn mặt nhau."
+          effects: { money: -0.3, relations: -1 }
+    - id: step_back
+      label: "Cho một ít thôi, nói thật nhà mình cũng chật"
+      outcomes:
+        - weight: 1
+          text: "Họ vẫn biết ơn dù ít, còn bạn nhẹ lòng vì đã nói thật."
+          effects: { relations: 1, money: -0.1 }
+
+- id: path_daily_w4_rumor_next_door
+  status: draft
+  title: "Lời đồn về hàng xóm"
+  text: "Có người rỉ tai rằng nhà bên làm điều gì đó khuất tất. Cả ngõ xì xào, mà bạn biết sự thật không như vậy."
+  pursuits: [daily]
+  when: "age >= 25 && age <= 85"
+  scene: [day, clear]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Lên tiếng nói lại cho đúng"
+      outcomes:
+        - weight: 4
+          text: "Bạn kể rõ sự thể, lời đồn nguội dần và nhà bên sang cảm ơn bằng một nồi chè."
+          effects: { relations: 3, renown: 1, happiness: 2 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 20", mult: 1.4, why: "bạn nói điều phải khiến người ta chịu nghe" }
+        - weight: 2
+          bad: true
+          text: "Có người quay sang nghi bạn bênh vực quá nhiều, tiếng xì xào chuyển sang nhắm vào bạn."
+          effects: { relations: -3, happiness: -3 }
+    - id: step_back
+      label: "Im lặng, không góp lời"
+      outcomes:
+        - weight: 1
+          text: "Bạn không nói gì, lời đồn rồi cũng tan nhưng bạn cứ thấy mình thiếu một câu."
+          effects: { happiness: -1 }
+
+- id: path_daily_w4_hand_over_work
+  status: draft
+  title: "Trao bớt việc cho người trẻ"
+  text: "Sức bạn không còn như trước. Một người trẻ trong xóm xin được nhận bớt việc để làm quen tay, mà bạn vẫn giữ rịt cho mình."
+  pursuits: [daily]
+  when: "age >= 60 && age <= 100"
+  scene: [day, clear]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Chỉ cho họ từng bước"
+      outcomes:
+        - weight: 4
+          text: "Họ học nhanh hơn bạn nghĩ, bạn có thêm thời gian nghỉ ngơi và vẫn được họ mang biếu phần công."
+          effects: { relations: 3, happiness: 3, health: 1 }
+          skills: { craft: 1 }
+          odds:
+            - { when: "skills.craft >= 20", mult: 1.4, why: "tay nghề của bạn dễ truyền lại" }
+        - weight: 2
+          bad: true
+          text: "Họ làm hỏng mấy mẻ đầu, bạn sốt ruột chữa lại bằng chính tay mình."
+          effects: { money: -0.1, happiness: -2 }
+    - id: step_back
+      label: "Giữ việc thêm một năm nữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn vẫn làm quen tay như cũ, mệt hơn nhưng thấy mình còn có ích."
+          effects: { money: 0.1, health: -2 }
+
+- id: path_daily_w4_move_near_child
+  status: draft
+  title: "Về ở gần con cháu"
+  text: "Con cháu gọi bạn dọn về ở gần để tiện chăm sóc. Căn nhà quen thuộc có đủ mọi ký ức, còn hàng xóm cũ cũng đang vắng dần."
+  pursuits: [daily]
+  when: "age >= 65 && age <= 105"
+  scene: [hearth, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Dọn về gần con cháu"
+      outcomes:
+        - weight: 4
+          text: "Bạn lạ lẫm những ngày đầu, nhưng tiếng cười của cháu nhỏ khiến nhà nào cũng thành nhà."
+          effects: { relations: 4, happiness: 4, health: 1 }
+          odds:
+            - { when: "relations >= 35", mult: 1.35, why: "con cháu và bạn vốn gắn bó nên chuyển nhà êm ả" }
+        - weight: 2
+          bad: true
+          text: "Nơi ở mới chật, bạn nhớ quê và lặng lẽ ngồi nhìn ra cửa nhiều buổi."
+          effects: { happiness: -4 }
+    - id: step_back
+      label: "Ở lại nhà cũ, nhờ con cháu về thăm"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ căn nhà và nếp sống cũ, con cháu thay phiên về thăm đều."
+          effects: { happiness: 2, relations: 1 }
+
+- id: path_daily_w4_distant_funeral
+  status: draft
+  title: "Tin buồn từ làng cũ"
+  text: "Có tin một người bạn từ thuở trẻ qua đời ở làng cũ. Đường xa, bạn đã cao tuổi, nhưng ai cũng biết hai người từng thân."
+  pursuits: [daily]
+  when: "age >= 55 && age <= 100"
+  scene: [rain, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Lên đường về viếng"
+      outcomes:
+        - weight: 4
+          text: "Bạn về kịp lễ đưa tiễn, gặp lại mấy gương mặt cũ và ngồi kể chuyện xưa suốt đêm."
+          effects: { relations: 4, happiness: 3, health: -1 }
+          odds:
+            - { when: "health >= 35", mult: 1.35, why: "sức khỏe còn cho bạn đi xa" }
+        - weight: 2
+          bad: true
+          text: "Đường mưa trơn khiến bạn mệt lả, tới nơi thì lễ đã xong."
+          effects: { health: -4, happiness: -3 }
+    - id: step_back
+      label: "Gửi phúng viếng qua người đi thay"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi quà và lời chia buồn, tự mình thắp nén hương ở nhà."
+          effects: { relations: 1, happiness: -1 }
+
+# --- Lo toan gia đình (family): children, in-laws, elders, clan duties ---
+
+- id: path_family_w4_siblings_fight
+  status: draft
+  title: "Hai đứa nhỏ tranh nhau"
+  text: "Hai đứa trẻ trong nhà tranh nhau món đồ chơi duy nhất, cả hai đều khóc, đều nhìn bạn chờ phân xử."
+  pursuits: [family]
+  when: "age >= 22 && age <= 65"
+  scene: [hearth, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Ngồi xuống nghe cả hai"
+      outcomes:
+        - weight: 4
+          text: "Bạn cho chúng thay phiên nhau chơi, hai đứa vừa thôi khóc đã thấy hòa lại."
+          effects: { relations: 3, happiness: 3 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn có cách nói khiến trẻ chịu nghe" }
+        - weight: 2
+          bad: true
+          text: "Bạn mất kiên nhẫn quát to, cả hai im bặt và lủi thủi đi mỗi đứa một góc."
+          effects: { happiness: -3, relations: -1 }
+    - id: step_back
+      label: "Cất món đồ đi cho yên chuyện"
+      outcomes:
+        - weight: 1
+          text: "Món đồ biến mất, trận khóc cũng dứt, chỉ còn ánh mắt trách nhẹ của chúng."
+          effects: { relations: -1, happiness: 1 }
+
+- id: path_family_w4_child_wedding
+  status: draft
+  title: "Lễ cưới của con"
+  text: "Con bạn sắp thành gia thất. Bên nhà kia mong làm to, còn tiền trong nhà thì không dư dả."
+  pursuits: [family]
+  when: "age >= 40 && age <= 80"
+  scene: [hearth, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Lo cho con một đám cưới chu đáo"
+      outcomes:
+        - weight: 4
+          text: "Cả họ về dự, ai cũng khen, con bạn rưng rưng cảm ơn trước mọi người."
+          effects: { relations: 5, happiness: 5, money: -0.4 }
+          odds:
+            - { when: "wealth >= 50", mult: 1.35, why: "bạn đã dành dụm trước nên đám cưới đỡ chật vật" }
+        - weight: 2
+          bad: true
+          text: "Chi phí vượt xa tính toán, bạn phải đi vay và lo trả suốt mấy tháng."
+          effects: { money: -0.7, happiness: -2 }
+    - id: step_back
+      label: "Làm giản dị, vừa sức nhà mình"
+      outcomes:
+        - weight: 1
+          text: "Đám cưới nhỏ nhưng ấm cúng, đôi trẻ nói chuyện với cha mẹ hai bên lâu hơn mọi khi."
+          effects: { happiness: 3, relations: 2, money: -0.1 }
+
+- id: path_family_w4_new_in_house
+  status: draft
+  title: "Người mới vào nhà"
+  text: "Con bạn đưa người bạn đời về ở chung. Hai nếp nhà khác nhau, bữa cơm đầu tiên đã có đôi chỗ vấp."
+  pursuits: [family]
+  when: "age >= 45 && age <= 85"
+  scene: [hearth, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhường họ làm theo nếp riêng"
+      outcomes:
+        - weight: 4
+          text: "Họ bớt dè dặt, tuần sau còn tự nấu mời cả nhà một món của quê mình."
+          effects: { relations: 4, happiness: 3 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn biết cách làm người mới thấy mình được tôn trọng" }
+        - weight: 2
+          bad: true
+          text: "Bạn nhường mà vẫn bị hiểu lầm là thờ ơ, hai bên giữ khoảng cách mấy tháng."
+          effects: { relations: -2, happiness: -2 }
+    - id: step_back
+      label: "Giữ nếp cũ của nhà"
+      outcomes:
+        - weight: 1
+          text: "Họ làm theo nếp nhà, ít nói hơn, còn bạn không rõ như thế đã đúng chưa."
+          effects: { relations: -1, happiness: 1 }
+
+- id: path_family_w4_parent_moves_in
+  status: draft
+  title: "Người già xin về ở cùng"
+  text: "Cha hoặc mẹ bạn một mình trong căn nhà vắng, sức đã yếu, ngỏ ý muốn dọn về ở cùng con cháu."
+  pursuits: [family]
+  when: "age >= 35 && age <= 70"
+  scene: [hearth, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Đón về và sắp xếp chỗ ở"
+      outcomes:
+        - weight: 4
+          text: "Người già có chỗ ngồi hằng ngày, bữa cơm vì thế đông vui, cháu nhỏ cũng được nghe chuyện xưa."
+          effects: { relations: 4, happiness: 4, money: -0.1 }
+          deeds: [service]
+          odds:
+            - { when: "skills.craft >= 16", mult: 1.35, why: "bạn sắp xếp chỗ ở gọn gàng, tiện cho người già" }
+        - weight: 2
+          bad: true
+          text: "Nhà chật khiến hai thế hệ dễ va chạm, bạn kẹt giữa lời qua tiếng lại."
+          effects: { happiness: -3, relations: -2 }
+    - id: step_back
+      label: "Thuê chỗ ở gần để tiện chăm sóc"
+      outcomes:
+        - weight: 1
+          text: "Bạn thuê một nơi ở gần, ngày nào cũng ghé thăm và lo cơm nước."
+          effects: { money: -0.2, relations: 2 }
+
+- id: path_family_w4_first_grandchild
+  status: draft
+  title: "Đứa cháu đầu lòng"
+  text: "Con bạn sinh đứa đầu, cả nhà rộn ràng. Họ ngỏ ý nhờ bạn trông cháu ban ngày để hai người đi làm."
+  pursuits: [family]
+  when: "age >= 45 && age <= 85"
+  scene: [hearth, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận trông cháu mỗi ngày"
+      outcomes:
+        - weight: 4
+          text: "Bạn thấy trẻ lên, tiếng bi bô của cháu làm cả căn nhà bừng tỉnh."
+          effects: { happiness: 5, relations: 3, health: -1 }
+          odds:
+            - { when: "health >= 45", mult: 1.35, why: "bạn còn đủ sức theo kịp đứa trẻ" }
+        - weight: 2
+          bad: true
+          text: "Một ngày dài quá sức, bạn ngã bệnh và phải nghỉ mấy hôm, con cái lo lắng."
+          effects: { health: -4, happiness: -2 }
+    - id: step_back
+      label: "Nhận trông vài buổi trong tuần"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ lại những buổi nghỉ riêng cho mình, con cái thu xếp phần còn lại."
+          effects: { happiness: 2, relations: 1 }
+
+- id: path_family_w4_child_house_loan
+  status: draft
+  title: "Con xin vay mua nhà"
+  text: "Đứa con đã lớn xin bạn cho vay khoản tiền lớn để mua nhà riêng. Số tiền ấy gần bằng toàn bộ phần dành dụm cho tuổi già của bạn."
+  pursuits: [family]
+  when: "age >= 45 && age <= 80"
+  scene: [envelope, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Cho vay phần vừa sức"
+      outcomes:
+        - weight: 4
+          text: "Con bạn mua được nhà, hằng tháng đều đặn trả dần và hay ghé thăm bố mẹ."
+          effects: { relations: 4, happiness: 3, money: -0.4 }
+          odds:
+            - { when: "wealth >= 50", mult: 1.35, why: "bạn đã có chút dành dụm nên khoản vay không quá sức" }
+        - weight: 2
+          bad: true
+          text: "Con bạn gặp chuyện làm ăn thua lỗ nên chậm trả, bạn không dám nhắc lời nào."
+          effects: { money: -0.7, happiness: -3 }
+    - id: step_back
+      label: "Từ chối, hứa giúp theo cách khác"
+      outcomes:
+        - weight: 1
+          text: "Con bạn thất vọng, nhưng bạn chỉ cho nó cách vay hợp lý và nhận đứng ra bảo lãnh."
+          effects: { relations: -1, happiness: -1 }
+
+- id: path_family_w4_clan_hall_repair
+  status: draft
+  title: "Việc họ"
+  text: "Nhà thờ họ dột nát, bà con kéo nhau họp bàn góp tiền trùng tu."
+  pursuits: [family]
+  when: "age >= 35 && age <= 85"
+  scene: [altar, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Đứng ra quyên góp trong họ"
+      outcomes:
+        - weight: 4
+          text: "Bạn đi từng nhà, ai cũng góp một phần, mái nhà thờ được lợp lại trước mùa mưa."
+          effects: { relations: 5, renown: 3, happiness: 2, money: -0.2 }
+          skills: { persuasion: 1 }
+          deeds: [service]
+          odds:
+            - { when: "skills.persuasion >= 20", mult: 1.4, why: "bạn nói chuyện khiến người ta sẵn lòng góp" }
+        - weight: 2
+          bad: true
+          text: "Có người cho rằng bạn nhân chuyện chung để lấy tiếng, bạn bị cạnh khóe sau lưng."
+          effects: { relations: -3, renown: -1, happiness: -2 }
+    - id: step_back
+      label: "Chỉ góp phần của nhà mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn góp đủ phần rồi lặng lẽ ra về, để người khác lo việc điều phối."
+          effects: { money: -0.1, relations: 1 }
+
+- id: path_family_w4_child_out_late
+  status: draft
+  title: "Đứa con về trễ"
+  text: "Đứa con tuổi mới lớn đã quá nửa đêm vẫn chưa về. Bạn ngồi ở cửa, tai lắng từng tiếng chân ngoài ngõ."
+  pursuits: [family]
+  when: "age >= 30 && age <= 65"
+  scene: [night, rain]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Đợi con về rồi nhẹ nhàng hỏi chuyện"
+      outcomes:
+        - weight: 4
+          text: "Con về, mệt và có lỗi, bạn nghe nó kể rồi cả hai ngồi lại thật lâu."
+          effects: { relations: 4, happiness: 3 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn biết cách nói để con chịu mở lòng" }
+        - weight: 2
+          bad: true
+          text: "Con về, bạn nóng ruột mắng ngay, nó đóng cửa phòng không nói thêm lời nào."
+          effects: { relations: -3, happiness: -3 }
+    - id: step_back
+      label: "Đi tìm con ngoài phố"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm thấy con ở nhà một người bạn của nó, hai người đi về trong im lặng."
+          effects: { health: -1, relations: 1 }
+
+- id: path_family_w4_elder_words
+  status: draft
+  title: "Lời dặn dò"
+  text: "Người cao tuổi nhất nhà gọi bạn lại gần, nói muốn dặn dò chuyện sau này: nhà cửa, giỗ chạp và nhắc anh em đừng bỏ nhau."
+  pursuits: [family]
+  when: "age >= 50 && age <= 90"
+  scene: [hearth, night]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Ngồi nghe và ghi nhớ từng lời"
+      outcomes:
+        - weight: 4
+          text: "Bạn nhớ từng điều, sau này dặn lại cho con cháu và thấy lòng nhẹ hơn."
+          effects: { happiness: 3, relations: 3, devotion: 1 }
+          odds:
+            - { when: "relations >= 35", mult: 1.35, why: "gia đình bạn vốn gắn bó nên lời dặn được nhận trọn" }
+        - weight: 2
+          bad: true
+          text: "Có đoạn bạn nghe không rõ, sau này anh em mỗi người nhớ một kiểu và sinh bất đồng."
+          effects: { relations: -2, happiness: -3 }
+    - id: step_back
+      label: "Bảo người già nghỉ ngơi, để dịp khác"
+      outcomes:
+        - weight: 1
+          text: "Người già gật đầu và nhìn bạn rất lâu, bạn nhớ mãi cái nhìn ấy."
+          effects: { happiness: -2, relations: 1 }
+
+- id: path_family_w4_family_photo
+  status: draft
+  title: "Tấm ảnh cả nhà"
+  text: "Có dịp cả nhà hiếm hoi sum họp đông đủ. Có người đề nghị chụp một tấm ảnh chung, nhưng một người đang giận nhau chưa chịu đứng vào."
+  pursuits: [family]
+  when: "age >= 40 && age <= 90"
+  scene: [hearth, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhẹ nhàng mời người ấy đứng vào"
+      outcomes:
+        - weight: 4
+          text: "Người ấy ngần ngừ rồi đứng sau lưng bạn, và tấm ảnh ghi lại cả hai người mỉm cười."
+          effects: { relations: 5, happiness: 4 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 20", mult: 1.4, why: "bạn nói đúng điều khiến người ấy mềm lòng" }
+        - weight: 2
+          bad: true
+          text: "Người ấy bỏ ra ngoài, bầu không khí chùng xuống và buổi chụp đành thôi."
+          effects: { happiness: -3, relations: -2 }
+    - id: step_back
+      label: "Chụp mà không có người ấy"
+      outcomes:
+        - weight: 1
+          text: "Tấm ảnh thiếu một người, ai nhìn cũng thấy khoảng trống ấy."
+          effects: { happiness: -1, relations: 1 }
+
+- id: path_family_w4_care_for_parents_turns
+  status: draft
+  title: "Phiên chăm cha mẹ"
+  text: "Cha mẹ đã yếu, anh chị em bàn chuyện chia phiên chăm sóc. Mỗi người đều có lý do để thưa bớt phần mình."
+  pursuits: [family]
+  when: "age >= 40 && age <= 80"
+  scene: [hearth, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận phần chăm nhiều hơn"
+      outcomes:
+        - weight: 4
+          text: "Bạn gắng sắp xếp cho trọn, anh chị em thấy vậy cũng cố góp sức thêm."
+          effects: { relations: 4, happiness: 2, health: -1 }
+          skills: { persuasion: 1 }
+          deeds: [service]
+          odds:
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn biết chia việc sao cho ai cũng thấy hợp lý" }
+        - weight: 2
+          bad: true
+          text: "Gánh nặng dồn lên bạn, có người còn nói bạn làm vậy là để lấy phần hơn."
+          effects: { health: -3, relations: -2, happiness: -3 }
+    - id: step_back
+      label: "Đề nghị mỗi người một phiên đều nhau"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà thống nhất lịch luân phiên, ai cũng nhẹ người dù còn đôi lời phàn nàn."
+          effects: { relations: 1, happiness: 1 }
+
+# --- Đường công danh (civil): mid and late rungs of the career ladder ---
+
+- id: path_civil_w4_friend_file
+  status: draft
+  title: "Hồ sơ của người quen"
+  text: "Một người quen cũ đến nhờ bạn làm gấp hồ sơ của họ, vượt trước nhiều người đã nộp sớm hơn."
+  pursuits: [civil]
+  when: "age >= 22 && age <= 62 && power >= 10 && power < 40"
+  scene: [desk, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Xử lý theo đúng thứ tự, giải thích cho họ"
+      outcomes:
+        - weight: 4
+          text: "Người quen hơi phật ý, nhưng cấp trên biết chuyện lại thêm tin bạn làm việc ngay thẳng."
+          effects: { power: 4, renown: 3, happiness: 1 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "skills.persuasion >= 20", mult: 1.35, why: "bạn giải thích khéo nên người quen không giận" }
+        - weight: 2
+          bad: true
+          text: "Người quen giận ra mặt, đi khắp nơi nói bạn vô tình."
+          effects: { relations: -3, happiness: -3 }
+    - id: step_back
+      label: "Làm trước cho họ, chuyện nhỏ thôi"
+      outcomes:
+        - weight: 1
+          text: "Hồ sơ xong trước hạn, người quen mang lễ tới cảm ơn, còn bạn biết mình đã mở một tiền lệ xấu."
+          effects: { power: 2, money: 0.2, heat: 3, renown: -1 }
+          deeds: [bribery]
+
+- id: path_civil_w4_surprise_inspection
+  status: draft
+  title: "Đoàn kiểm tra bất ngờ"
+  text: "Sáng sớm, đoàn kiểm tra tới cơ quan mà không báo trước. Sổ sách trong phần việc của bạn còn vài chỗ chưa khớp."
+  pursuits: [civil]
+  when: "age >= 22 && age <= 62 && power >= 10 && power < 45"
+  scene: [ledger, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Trình bày thẳng chỗ chưa khớp và cách sửa"
+      outcomes:
+        - weight: 4
+          text: "Đoàn ghi nhận bạn nhận lỗi sớm, biên bản chỉ nhắc nhở nhẹ và khen thái độ làm việc."
+          effects: { power: 4, renown: 3, happiness: 1 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "skills.scholarship >= 25", mult: 1.4, why: "bạn nắm rõ từng khoản nên giải trình mạch lạc" }
+        - weight: 2
+          bad: true
+          text: "Đoàn chê lời giải thích dài dòng, ghi lỗi của bạn vào biên bản."
+          effects: { power: -3, renown: -2, happiness: -3 }
+    - id: step_back
+      label: "Nhờ đồng liêu che giấu chỗ sai"
+      outcomes:
+        - weight: 1
+          text: "Cuộc kiểm tra trôi qua, nhưng bạn nợ đồng liêu một ân huệ mà chưa biết bao giờ trả."
+          effects: { power: 1, heat: 3, happiness: -1 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: path_civil_w4_night_course
+  status: draft
+  title: "Lớp học ban đêm"
+  text: "Cơ quan mở lớp học ban đêm cho người muốn thi lên ngạch cao hơn. Ban ngày đã đầy việc, giờ học lại ngay buổi tối."
+  pursuits: [civil]
+  when: "age >= 20 && age <= 55 && power >= 8 && power < 40"
+  scene: [desk, night]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Đăng ký học đều đặn"
+      outcomes:
+        - weight: 4
+          text: "Sau mấy tháng bạn nắm chắc phần thi, các thầy ghi tên bạn vào danh sách có triển vọng."
+          effects: { knowledge: 3, power: 3, health: -1 }
+          skills: { scholarship: 2 }
+          deeds: [study]
+          odds:
+            - { when: "skills.scholarship >= 25", mult: 1.4, why: "bạn học nhanh nên theo kịp bài" }
+        - weight: 2
+          bad: true
+          text: "Bạn mệt quá sức, hai tuần liền lơ là việc ban ngày và bị nhắc nhở."
+          effects: { health: -3, power: -2, happiness: -3 }
+    - id: step_back
+      label: "Tự đọc sách ở nhà khi rảnh"
+      outcomes:
+        - weight: 1
+          text: "Bạn học chậm hơn nhưng giữ được nếp sinh hoạt, kiến thức cũng vững thêm ít nhiều."
+          effects: { knowledge: 1, happiness: 1 }
+          skills: { scholarship: 1 }
+
+- id: path_civil_w4_remote_post
+  status: draft
+  title: "Vị trí ở nơi xa"
+  text: "Cấp trên ngỏ ý chuyển bạn tới một nơi xa xôi, vất vả hơn nhưng chức vụ cao hơn và dễ được ghi công."
+  pursuits: [civil]
+  when: "age >= 24 && age <= 58 && power >= 15 && power < 55"
+  scene: [day, clear]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận chức vụ ở nơi xa"
+      outcomes:
+        - weight: 4
+          text: "Bạn gây dựng được nề nếp mới ở nơi ấy, tin tốt về bạn lan ngược về tận cấp trên cao hơn."
+          effects: { power: 7, renown: 4, health: -2 }
+          skills: { persuasion: 1 }
+          deeds: [service]
+          odds:
+            - { when: "skills.persuasion >= 25", mult: 1.4, why: "bạn biết lắng nghe dân địa phương nên dễ làm việc" }
+        - weight: 2
+          bad: true
+          text: "Khí hậu và việc nặng khiến bạn ốm, công trạng chưa kịp lập đã phải xin về."
+          effects: { health: -5, happiness: -4, power: -1 }
+    - id: step_back
+      label: "Xin ở lại nơi quen thuộc"
+      outcomes:
+        - weight: 1
+          text: "Cấp trên chấp nhận, chỉ ghi nhận bạn an phận và giao phần việc cũ."
+          effects: { happiness: 2, power: 1 }
+
+- id: path_civil_w4_anonymous_letter
+  status: draft
+  title: "Lá thư không tên"
+  text: "Một lá thư không đề tên tố cáo đồng liêu của bạn nhận lễ. Bạn biết chút ít về chuyện ấy, nhưng chưa có bằng chứng chắc chắn."
+  pursuits: [civil]
+  when: "age >= 26 && age <= 62 && power >= 20 && power < 60"
+  scene: [envelope, night]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Báo cấp trên điều bạn biết"
+      outcomes:
+        - weight: 4
+          text: "Việc được xem xét công bằng, đồng liêu kia chịu kỷ luật, còn bạn được ghi nhận là người ngay thẳng."
+          effects: { power: 4, renown: 4, relations: -2 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+          odds:
+            - { when: "skills.scholarship >= 30", mult: 1.35, why: "bạn trình bày sự việc có căn cứ rõ ràng" }
+        - weight: 2
+          bad: true
+          text: "Không đủ chứng cứ, vụ việc chìm đi còn đồng liêu kia ghi hận bạn."
+          effects: { relations: -4, happiness: -3, heat: 1 }
+    - id: step_back
+      label: "Làm ngơ, không dính vào"
+      outcomes:
+        - weight: 1
+          text: "Chuyện rồi cũng lắng xuống, bạn giữ yên ổn cho mình nhưng lương tâm cứ lấn cấn."
+          effects: { happiness: -2 }
+
+- id: path_civil_w4_subordinate_mistake
+  status: draft
+  title: "Lỗi của người dưới quyền"
+  text: "Một người cấp dưới trẻ làm sai một việc lớn, gây thiệt cho dân. Nếu báo lên, người ấy sẽ mất chỗ làm."
+  pursuits: [civil]
+  when: "age >= 28 && age <= 65 && power >= 20 && power < 65"
+  scene: [desk, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận phần trách nhiệm và cùng sửa sai"
+      outcomes:
+        - weight: 4
+          text: "Bạn cùng người ấy sửa lỗi, báo cáo trung thực nên cấp trên nhẹ tay, người trẻ biết ơn bạn."
+          effects: { power: 3, relations: 4, renown: 2 }
+          skills: { persuasion: 1 }
+          deeds: [service]
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.35, why: "bạn thuyết phục được cấp trên xét nhẹ" }
+        - weight: 2
+          bad: true
+          text: "Cấp trên cho rằng bạn quản lý lỏng lẻo, bạn bị khiển trách trước đồng liêu."
+          effects: { power: -3, renown: -2, happiness: -3 }
+    - id: step_back
+      label: "Báo cáo đầy đủ, để quy định xử lý"
+      outcomes:
+        - weight: 1
+          text: "Người ấy bị cho thôi việc đúng quy định, bạn giữ tiếng làm việc nghiêm nhưng nhiều người xa lánh."
+          effects: { power: 2, relations: -3, happiness: -2 }
+
+- id: path_civil_w4_speech_for_superior
+  status: draft
+  title: "Bài phát biểu thay cấp trên"
+  text: "Cấp trên đột ngột ốm, nhờ bạn đại diện đọc bài phát biểu trước đông đảo người dân và các quan chức."
+  pursuits: [civil]
+  when: "age >= 24 && age <= 60 && power >= 15 && power < 50"
+  scene: [throne, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Soạn lại cho gần gũi, nói bằng lời của mình"
+      outcomes:
+        - weight: 4
+          text: "Người nghe lặng đi rồi vỗ tay, nhiều người nhớ mặt bạn từ hôm ấy."
+          effects: { renown: 5, power: 4, happiness: 3 }
+          skills: { persuasion: 2 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.4, why: "bạn quen nói trước đông người" }
+        - weight: 2
+          bad: true
+          text: "Bạn lúng túng giữa chừng, cả hội trường im phăng phắc và bạn mất mặt."
+          effects: { renown: -3, happiness: -4 }
+    - id: step_back
+      label: "Đọc nguyên văn bài đã soạn sẵn"
+      outcomes:
+        - weight: 1
+          text: "Bài phát biểu trôi chảy nhưng khô khan, không ai chê cũng chẳng ai nhớ."
+          effects: { renown: 1, power: 1 }
+
+- id: path_civil_w4_budget_cut
+  status: draft
+  title: "Ngân sách bị cắt"
+  text: "Khoản kinh phí năm nay bị cắt gần một phần ba. Bạn phải chọn việc giữ, việc bỏ giữa nhiều đề nghị đều có lý."
+  pursuits: [civil]
+  when: "age >= 30 && age <= 65 && power >= 30 && power < 70"
+  scene: [ledger, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Giữ việc thiết thực cho dân, cắt việc phô trương"
+      outcomes:
+        - weight: 4
+          text: "Bạn chịu mấy lời phàn nàn, nhưng dân hưởng lợi thật và cấp trên thấy rõ kết quả."
+          effects: { power: 5, renown: 4, relations: -1 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+          odds:
+            - { when: "skills.scholarship >= 35", mult: 1.4, why: "bạn tính toán rõ cái gì thật sự cần" }
+        - weight: 2
+          bad: true
+          text: "Một nhóm có thế lực phản đối, kéo nhau lên cấp trên kêu ca và bạn phải giải trình nhiều lần."
+          effects: { power: -3, happiness: -4, renown: -1 }
+    - id: step_back
+      label: "Cắt đều cho mọi việc"
+      outcomes:
+        - weight: 1
+          text: "Không ai hài lòng, nhưng cũng chẳng ai nổi giận riêng với bạn."
+          effects: { happiness: -1, power: 1 }
+
+- id: path_civil_w4_disaster_relief
+  status: draft
+  title: "Cứu trợ sau thiên tai"
+  text: "Lũ lụt tràn qua vùng bạn phụ trách. Kho lương dự trữ không đủ, mà đơn xin chia cứu trợ tới tấp từ khắp nơi."
+  pursuits: [civil]
+  when: "age >= 28 && age <= 65 && power >= 25 && power < 70"
+  scene: [rain, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Chia theo sổ ghi từng hộ, công khai danh sách"
+      outcomes:
+        - weight: 4
+          text: "Bà con thấy công bằng nên yên tâm, bạn mệt lả nhưng được dân quý mến."
+          effects: { renown: 6, power: 4, relations: 3, health: -2 }
+          skills: { persuasion: 1 }
+          deeds: [service, charity]
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.4, why: "bạn điều phối người dân ổn thỏa" }
+        - weight: 2
+          bad: true
+          text: "Danh sách có chỗ sai sót, vài hộ không được nhận khiến dân kéo lên than phiền."
+          effects: { renown: -3, power: -2, happiness: -3 }
+    - id: step_back
+      label: "Ưu tiên nơi đông dân nhất"
+      outcomes:
+        - weight: 1
+          text: "Vùng đông được cứu kịp, nhưng nơi xa còn thiếu và có tiếng trách móc."
+          effects: { power: 2, renown: 1, relations: -2 }
+
+- id: path_civil_w4_handover_notes
+  status: draft
+  title: "Bản ghi nhớ bàn giao"
+  text: "Sắp đến lúc bạn bàn giao phần việc cho người kế nhiệm. Bạn có thể viết ra tất cả những khó khăn thật của cơ quan hoặc chỉ ghi những điều tốt."
+  pursuits: [civil]
+  when: "age >= 48 && age <= 65 && power >= 30"
+  scene: [desk, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Viết đầy đủ cả khó khăn lẫn cách đã xử lý"
+      outcomes:
+        - weight: 4
+          text: "Người kế nhiệm vào việc trơn tru, nhiều năm sau còn nhắc bản ghi nhớ của bạn."
+          effects: { renown: 5, power: 3, happiness: 3 }
+          skills: { scholarship: 1 }
+          deeds: [service]
+          odds:
+            - { when: "skills.scholarship >= 40", mult: 1.35, why: "bạn viết rõ ràng, có hệ thống" }
+        - weight: 2
+          bad: true
+          text: "Có người đọc rồi bóp méo lời bạn, phàn nàn rằng bạn bêu xấu cơ quan."
+          effects: { renown: -2, happiness: -3 }
+    - id: step_back
+      label: "Chỉ ghi phần đã làm tốt"
+      outcomes:
+        - weight: 1
+          text: "Bản ghi nhớ đẹp đẽ, nhưng người kế nhiệm phải tự mò những khó khăn cũ."
+          effects: { happiness: -1, renown: 1 }
+
+- id: path_civil_w4_two_sides_dispute
+  status: draft
+  title: "Hai bên tranh chấp"
+  text: "Hai gia đình tranh nhau mảnh đất, đưa đơn lên bạn. Một bên có người quen của cấp trên, bên kia chỉ là dân thường."
+  pursuits: [civil]
+  when: "age >= 26 && age <= 65 && power >= 20 && power < 65"
+  scene: [desk, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Xét theo giấy tờ và lời làng xóm"
+      outcomes:
+        - weight: 4
+          text: "Bạn phân xử rõ ràng, cả hai bên dù không hoàn toàn vừa lòng vẫn chịu nghe theo."
+          effects: { renown: 4, power: 3, happiness: 2 }
+          skills: { persuasion: 1 }
+          deeds: [service]
+          odds:
+            - { when: "skills.scholarship >= 30", mult: 1.4, why: "bạn đọc kỹ giấy tờ nên khó ai bắt bẻ" }
+        - weight: 2
+          bad: true
+          text: "Bên có người quen cấp trên không chịu thua, gửi thư than phiền khiến bạn bị nhắc nhở."
+          effects: { power: -3, happiness: -3 }
+    - id: step_back
+      label: "Chiều theo bên có chỗ dựa"
+      outcomes:
+        - weight: 1
+          text: "Việc yên nhanh, nhưng dân nhìn bạn khác đi và bạn tự biết mình đã nghiêng cán cân."
+          effects: { power: 2, renown: -2, heat: 2 }
+          deeds: [bribery]
+
+# --- Đèn sách (study): the middle and upper rungs of learning ---
+
+- id: path_study_w4_unwanted_topic
+  status: draft
+  title: "Đề tài chẳng ai muốn làm"
+  text: "Người thầy giao cho bạn một đề tài khô khan mà ai cũng né. Làm xong cũng chẳng thấy ai khen."
+  pursuits: [study]
+  when: "age >= 18 && age <= 45 && skills.scholarship >= 25 && skills.scholarship < 70"
+  scene: [desk, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận làm và theo đến cùng"
+      outcomes:
+        - weight: 4
+          text: "Mấy tháng sau bạn phát hiện một điểm chưa ai để ý, người thầy gật đầu rất lâu."
+          effects: { knowledge: 4, renown: 2, happiness: 2 }
+          skills: { scholarship: 3 }
+          deeds: [study]
+          odds:
+            - { when: "skills.scholarship >= 35", mult: 1.4, why: "học lực vững giúp bạn nhìn ra điểm chưa ai thấy" }
+        - weight: 2
+          bad: true
+          text: "Bạn mất nhiều tuần mà chỉ thu về những trang ghi chép rời rạc, nản lòng."
+          effects: { happiness: -3, knowledge: 1 }
+    - id: step_back
+      label: "Xin đổi sang đề tài khác"
+      outcomes:
+        - weight: 1
+          text: "Người thầy chấp nhận, đề tài mới dễ hơn nhưng không giúp bạn tiến bao nhiêu."
+          effects: { happiness: 1, knowledge: 1 }
+          skills: { scholarship: 1 }
+
+- id: path_study_w4_critique_of_work
+  status: draft
+  title: "Lời phản bác"
+  text: "Bài viết đầu tay của bạn bị một người có tiếng phản bác công khai, câu nào cũng nhắm vào chỗ yếu."
+  pursuits: [study]
+  when: "age >= 20 && age <= 45 && skills.scholarship >= 35 && skills.scholarship < 75"
+  scene: [desk, night]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Đọc kỹ rồi viết lời đáp ôn hòa"
+      outcomes:
+        - weight: 4
+          text: "Lời đáp của bạn chặt chẽ, người phản bác rút lại một phần ý và mời bạn trao đổi thêm."
+          effects: { renown: 4, knowledge: 3, happiness: 2 }
+          skills: { scholarship: 2 }
+          deeds: [study]
+          odds:
+            - { when: "skills.persuasion >= 20", mult: 1.4, why: "bạn lập luận rõ ràng mà không mất hòa khí" }
+        - weight: 2
+          bad: true
+          text: "Bạn trả lời nóng vội, cuộc cãi vã kéo dài khiến cả hai bên đều mất uy tín."
+          effects: { renown: -3, happiness: -4 }
+    - id: step_back
+      label: "Lặng lẽ sửa những chỗ họ chỉ ra"
+      outcomes:
+        - weight: 1
+          text: "Bạn sửa bài kỹ hơn, không ai biết nhưng chính bạn thấy mình tiến bộ."
+          effects: { knowledge: 2, happiness: -1 }
+          skills: { scholarship: 1 }
+
+- id: path_study_w4_tuition_short
+  status: draft
+  title: "Học phí thiếu"
+  text: "Kỳ học mới sắp bắt đầu mà khoản tiền học còn thiếu một phần. Bạn đứng trước hai cách xoay xở."
+  pursuits: [study]
+  when: "age >= 14 && age <= 40 && skills.scholarship >= 20 && skills.scholarship < 60"
+  scene: [envelope, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Đi làm thêm buổi tối"
+      outcomes:
+        - weight: 4
+          text: "Bạn xoay đủ tiền và học tiếp, cuối kỳ vẫn giữ được thứ hạng khá."
+          effects: { money: 0.2, health: -1, relations: 1 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "health >= 40", mult: 1.3, why: "sức khỏe cho bạn gánh thêm giờ làm" }
+        - weight: 2
+          bad: true
+          text: "Làm thêm đến kiệt sức, bài vở sút hẳn và bạn phải bỏ lỡ một kỳ kiểm tra."
+          effects: { health: -3, knowledge: -1, happiness: -3 }
+    - id: step_back
+      label: "Xin người quen hoặc nhà trường cho khất"
+      outcomes:
+        - weight: 1
+          text: "Họ đồng ý cho khất đến cuối tháng, bạn nhẹ người nhưng mang ơn ấy trong lòng."
+          effects: { happiness: 1, relations: 1, money: -0.1 }
+
+- id: path_study_w4_burnt_out
+  status: draft
+  title: "Đầu nặng, mắt mỏi"
+  text: "Nhiều tuần liền bạn cắm đầu vào sách vở. Hôm nay đọc mãi mà chữ nhòe đi, chẳng nhớ được dòng nào."
+  pursuits: [study]
+  when: "age >= 14 && age <= 45 && skills.scholarship >= 25"
+  scene: [desk, night]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Nghỉ hẳn một ngày, đi dạo"
+      outcomes:
+        - weight: 4
+          text: "Ngày nghỉ làm đầu óc nhẹ đi, hôm sau bạn học hiệu quả hơn cả tuần trước."
+          effects: { health: 3, happiness: 3 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: "health >= 35", mult: 1.3, why: "thân thể còn dẻo dai nên phục hồi nhanh" }
+        - weight: 2
+          bad: true
+          text: "Bạn nghỉ mà vẫn lo bài vở bỏ dở, cả ngày chẳng yên."
+          effects: { happiness: -2, health: 1 }
+    - id: step_back
+      label: "Cố học thêm cho kịp"
+      outcomes:
+        - weight: 1
+          text: "Bạn học được thêm vài trang nhưng sáng mai đầu càng nặng hơn."
+          effects: { knowledge: 1, health: -3 }
+
+- id: path_study_w4_friend_quits
+  status: draft
+  title: "Bạn học bỏ cuộc"
+  text: "Người bạn cùng học nhiều năm nay nói muốn nghỉ để đi làm kiếm tiền. Họ nói khẽ như sợ bạn khinh."
+  pursuits: [study]
+  when: "age >= 14 && age <= 40 && skills.scholarship >= 25"
+  scene: [day, clear]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Ngồi lại nghe, giúp họ nghĩ cách"
+      outcomes:
+        - weight: 4
+          text: "Hai người bàn kỹ, họ quyết định học bán thời gian và vẫn giữ được liên lạc với bạn."
+          effects: { relations: 4, happiness: 3 }
+          skills: { persuasion: 1 }
+          odds:
+            - { when: "skills.persuasion >= 20", mult: 1.4, why: "bạn biết cách nói cho người ta thấy hướng đi" }
+        - weight: 2
+          bad: true
+          text: "Họ vẫn quyết bỏ, hai người xa nhau dần và bạn thấy trống vắng."
+          effects: { relations: -2, happiness: -3 }
+    - id: step_back
+      label: "Chúc họ may mắn, không can thiệp"
+      outcomes:
+        - weight: 1
+          text: "Họ gật đầu cảm ơn, hai người bắt tay nhau nhẹ nhàng rồi mỗi người một ngả."
+          effects: { relations: 1, happiness: -1 }
+
+- id: path_study_w4_conflicting_sources
+  status: draft
+  title: "Hai nguồn nói trái nhau"
+  text: "Hai cuốn sách bạn tin cậy nhất nói hoàn toàn trái nhau về cùng một việc. Thầy bạn lại chưa bao giờ nhắc tới chuyện này."
+  pursuits: [study]
+  when: "age >= 18 && age <= 45 && skills.scholarship >= 35 && skills.scholarship < 75"
+  scene: [desk, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Tìm thêm tài liệu để đối chiếu"
+      outcomes:
+        - weight: 4
+          text: "Bạn lần ra nguồn gốc của sự khác biệt, ghi lại bằng một bản tóm tắt mà nhiều người truyền tay."
+          effects: { knowledge: 5, renown: 2 }
+          skills: { scholarship: 3 }
+          deeds: [study]
+          odds:
+            - { when: "skills.scholarship >= 45", mult: 1.4, why: "học lực dày dạn giúp bạn nhìn ra chỗ lệch" }
+        - weight: 2
+          bad: true
+          text: "Bạn đào sâu mãi mà không ra lẽ, mất nhiều ngày cho kết quả dở dang."
+          effects: { happiness: -3, knowledge: 1 }
+    - id: step_back
+      label: "Hỏi thẳng người thầy"
+      outcomes:
+        - weight: 1
+          text: "Người thầy chỉ cười và đưa bạn một cuốn khác, bạn tự rút ra bài học."
+          effects: { knowledge: 2, relations: 1 }
+          skills: { scholarship: 1 }
+
+- id: path_study_w4_decisive_exam
+  status: draft
+  title: "Kỳ thi quyết định"
+  text: "Kỳ thi quan trọng nhất đời đèn sách đã gần kề. Kết quả sẽ quyết định bạn đi tiếp con đường nào."
+  pursuits: [study]
+  when: "age >= 14 && age <= 40 && skills.scholarship >= 40 && skills.scholarship < 80"
+  scene: [desk, night]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Ôn đều mỗi ngày, ngủ đủ giấc"
+      outcomes:
+        - weight: 4
+          text: "Bạn bước vào phòng thi tỉnh táo, làm bài trọn vẹn và tên bạn có trong danh sách đỗ."
+          effects: { knowledge: 4, renown: 3, happiness: 4 }
+          skills: { scholarship: 2 }
+          deeds: [study]
+          odds:
+            - { when: "skills.scholarship >= 50", mult: 1.4, why: "nền tảng vững chắc giúp bạn tự tin" }
+        - weight: 2
+          bad: true
+          text: "Bạn bị câu hỏi bất ngờ làm lúng túng, kết quả kém hơn kỳ vọng."
+          effects: { happiness: -4, renown: -1 }
+    - id: step_back
+      label: "Thức khuya ôn dồn những ngày cuối"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhớ được nhiều, nhưng bước vào phòng thi mệt lả và làm bài vội vàng."
+          effects: { knowledge: 2, health: -3 }
+
+- id: path_study_w4_coauthor_offer
+  status: draft
+  title: "Lời mời cùng ghi tên"
+  text: "Một nhóm người học cũ mời bạn ghi tên chung vào công trình của họ. Đổi lại, họ muốn dùng phần ghi chép riêng của bạn."
+  pursuits: [study]
+  when: "age >= 24 && age <= 45 && skills.scholarship >= 45"
+  scene: [desk, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Đồng ý, thỏa thuận rõ phần của mình"
+      outcomes:
+        - weight: 4
+          text: "Công trình hoàn thành, tên bạn đứng đúng chỗ và nhóm còn mời bạn ở lại làm tiếp."
+          effects: { renown: 5, knowledge: 3, relations: 3 }
+          skills: { scholarship: 2 }
+          deeds: [study]
+          odds:
+            - { when: "skills.persuasion >= 25", mult: 1.35, why: "bạn thương lượng rõ ràng quyền lợi" }
+        - weight: 2
+          bad: true
+          text: "Nhóm sửa văn bản mà không báo, phần của bạn chỉ còn là dòng cảm ơn nhỏ."
+          effects: { renown: -2, relations: -3, happiness: -3 }
+    - id: step_back
+      label: "Giữ ghi chép lại cho riêng mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn tiếp tục một mình, chậm hơn nhưng công trình mang trọn tên bạn."
+          effects: { knowledge: 2, happiness: 1 }
+          skills: { scholarship: 1 }
+
+- id: path_study_w4_ghostwrite_offer
+  status: draft
+  title: "Viết thuê cho người giàu"
+  text: "Một người giàu có muốn bạn viết hộ bài văn để ông ta đứng tên dự cuộc thi, bù lại trả rất hậu."
+  pursuits: [study]
+  when: "age >= 20 && age <= 45 && skills.scholarship >= 40"
+  scene: [envelope, night]
+  weight: 8
+  once: true
+  choices:
+    - id: pursue
+      label: "Từ chối, nói rõ lý do"
+      outcomes:
+        - weight: 4
+          text: "Ông ta tiếc nhưng nể bạn, còn bạn giữ được danh dự và đêm ấy ngủ ngon."
+          effects: { renown: 3, happiness: 2 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+          odds:
+            - { when: "skills.persuasion >= 20", mult: 1.35, why: "bạn từ chối khéo mà không làm mích lòng ai" }
+        - weight: 2
+          bad: true
+          text: "Ông ta tức giận, nói xấu bạn trong giới của mình khiến bạn mất một số mối quen."
+          effects: { relations: -3, renown: -1, happiness: -2 }
+    - id: step_back
+      label: "Nhận viết và giữ kín"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận một khoản đáng kể, nhưng cứ nghĩ tới bài viết mang tên người khác là thấy bứt rứt."
+          effects: { money: 0.5, happiness: -2, heat: 2 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+
+- id: path_study_w4_closing_library
+  status: draft
+  title: "Thư viện sắp đóng cửa"
+  text: "Nơi cất giữ sách bạn vẫn đọc sắp đóng cửa vì thiếu kinh phí. Nhiều bộ sách hiếm có nguy cơ bị bán rẻ."
+  pursuits: [study]
+  when: "age >= 20 && age <= 45 && skills.scholarship >= 30 && skills.scholarship < 75"
+  scene: [desk, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Đứng ra kêu gọi giữ lại"
+      outcomes:
+        - weight: 4
+          text: "Bạn gom được chữ ký và lời quyên góp, nơi ấy được giữ thêm vài năm và tên bạn được nhiều người nhớ."
+          effects: { renown: 5, relations: 3, happiness: 3 }
+          skills: { persuasion: 2 }
+          deeds: [service]
+          odds:
+            - { when: "skills.persuasion >= 25", mult: 1.4, why: "bạn biết nói để người ta sẵn lòng đóng góp" }
+        - weight: 2
+          bad: true
+          text: "Ít người đáp lại, nơi ấy vẫn đóng cửa và bạn thấy mình làm chưa đủ."
+          effects: { happiness: -4, relations: -1 }
+    - id: step_back
+      label: "Chép lại những cuốn quan trọng nhất"
+      outcomes:
+        - weight: 1
+          text: "Bạn dành nhiều đêm chép tay mấy bộ sách, mang theo một phần kho báu ấy cho riêng mình."
+          effects: { knowledge: 3, health: -1 }
+          skills: { scholarship: 2 }
+
+# --- Đời tu hành (faith): community, doubt, service and old age ---
+
+- id: path_faith_w4_newcomer_questions
+  status: draft
+  title: "Người mới hỏi han"
+  text: "Một người mới đến nơi thờ phụng, rụt rè hỏi những điều tưởng đơn giản mà bạn phải nghĩ mãi mới trả lời được."
+  pursuits: [faith]
+  when: "age >= 22 && skills.spirituality >= 30 && skills.spirituality < 75"
+  scene: [altar, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Kiên nhẫn giải thích từng điều"
+      outcomes:
+        - weight: 4
+          text: "Người ấy mỗi tuần một đến, ánh mắt dần bình thản và gọi bạn là người dẫn đường."
+          effects: { devotion: 3, relations: 3, happiness: 2 }
+          skills: { spirituality: 2 }
+          deeds: [devotion]
+          odds:
+            - { when: "skills.spirituality >= 40", mult: 1.4, why: "những năm tu học giúp bạn trả lời có chiều sâu" }
+        - weight: 2
+          bad: true
+          text: "Bạn giải thích rối rắm, người ấy ngơ ngác và không quay lại nữa."
+          effects: { happiness: -3, devotion: -1 }
+    - id: step_back
+      label: "Chỉ cho họ người hiểu rõ hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa họ đến gặp người cao tuổi hơn, tự mình đứng nghe và học thêm điều mới."
+          effects: { relations: 1, devotion: 1 }
+          skills: { spirituality: 1 }
+
+- id: path_faith_w4_large_donation
+  status: draft
+  title: "Khoản dâng cúng lớn"
+  text: "Một người giàu có muốn dâng cúng một khoản rất lớn cho nơi thờ phụng, nhưng mong được đặt tên và quyết định nhiều việc chung."
+  pursuits: [faith]
+  when: "age >= 28 && skills.spirituality >= 35 && skills.spirituality < 80"
+  scene: [envelope, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhận lòng thành, nói rõ không ai được quyết thay cộng đồng"
+      outcomes:
+        - weight: 4
+          text: "Họ ngẫm rồi chấp nhận, khoản dâng được dùng đúng việc chung và cộng đồng quý trọng bạn."
+          effects: { devotion: 4, renown: 3, relations: 2 }
+          skills: { spirituality: 1 }
+          deeds: [service]
+          odds:
+            - { when: "skills.persuasion >= 25", mult: 1.35, why: "bạn nói khéo nên người ta thấy mình vẫn được trân trọng" }
+        - weight: 2
+          bad: true
+          text: "Họ phật ý rút lại lời, khoản dâng tan biến và có người trách bạn quá cứng nhắc."
+          effects: { relations: -3, happiness: -2 }
+    - id: step_back
+      label: "Nhận nguyên điều kiện của họ"
+      outcomes:
+        - weight: 1
+          text: "Quỹ đầy lên, nhưng dần dần có người thấy tiếng nói của mình nhỏ lại."
+          effects: { money: 0.3, devotion: -2, relations: -2 }
+
+- id: path_faith_w4_hard_season
+  status: draft
+  title: "Mùa khó khăn của cả vùng"
+  text: "Mất mùa kéo dài, nhiều nhà đói. Người ta kéo đến nơi thờ phụng xin lời cầu nguyện và cả chút lương thực."
+  pursuits: [faith]
+  when: "age >= 25 && skills.spirituality >= 35"
+  scene: [altar, rain]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Chia lương thực và ở lại cầu nguyện cùng mọi người"
+      outcomes:
+        - weight: 4
+          text: "Bà con ăn được bữa no, đêm ấy tiếng kinh cầu vang lên giữa trời mưa và ai cũng thấy lòng vững hơn."
+          effects: { devotion: 5, relations: 4, happiness: 2, money: -0.2 }
+          skills: { spirituality: 2 }
+          deeds: [charity, devotion]
+          odds:
+            - { when: "skills.spirituality >= 45", mult: 1.4, why: "sự tĩnh tâm của bạn làm dịu nỗi lo của mọi người" }
+        - weight: 2
+          bad: true
+          text: "Lương thực chia không đủ, có người oán trách và bạn kiệt sức vì thức nhiều đêm."
+          effects: { health: -3, happiness: -4, devotion: 1 }
+    - id: step_back
+      label: "Cầu nguyện và khuyên người ta chờ thêm"
+      outcomes:
+        - weight: 1
+          text: "Lời cầu an ủi được vài người, nhưng nhiều người ra về với bụng đói."
+          effects: { devotion: 1, relations: -2, happiness: -1 }
+          skills: { spirituality: 1 }
+
+- id: path_faith_w4_worship_hall_repair
+  status: draft
+  title: "Nơi thờ phụng xuống cấp"
+  text: "Mái và nền nơi mọi người vẫn đến lễ đã xuống cấp, mưa to là dột. Cộng đồng ai cũng thấy nhưng chẳng ai đứng ra."
+  pursuits: [faith]
+  when: "age >= 25 && skills.spirituality >= 32"
+  scene: [altar, rain]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Đứng ra kêu gọi và làm cùng mọi người"
+      outcomes:
+        - weight: 4
+          text: "Cả cộng đồng cùng làm, mái mới lợp xong và mọi người quây quần ăn bữa cơm chung."
+          effects: { relations: 5, devotion: 3, happiness: 3, money: -0.1 }
+          skills: { craft: 1 }
+          deeds: [service]
+          odds:
+            - { when: "skills.craft >= 20", mult: 1.35, why: "bạn có tay làm nên việc sửa chữa không quá vất vả" }
+        - weight: 2
+          bad: true
+          text: "Quyên góp được ít, công việc dang dở và có người đồn bạn muốn lấy tiếng."
+          effects: { relations: -2, happiness: -3 }
+    - id: step_back
+      label: "Chỉ góp một phần sức, để người khác điều hành"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm tròn phần nhỏ của mình, việc chung chậm nhưng cũng tiến dần."
+          effects: { devotion: 1, relations: 1 }
+
+- id: path_faith_w4_tempting_feast
+  status: draft
+  title: "Bữa tiệc trái giới luật"
+  text: "Người thân mời bạn tới bữa tiệc lớn, món nào cũng trái với điều bạn vẫn giữ. Từ chối thì sợ mất lòng người mời."
+  pursuits: [faith]
+  when: "age >= 18 && skills.spirituality >= 30"
+  scene: [hearth, night]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Từ chối nhẹ nhàng, ngồi lại cùng mọi người"
+      outcomes:
+        - weight: 4
+          text: "Người mời hiểu ý và dọn riêng cho bạn món hợp, bữa tiệc vẫn vui và bạn được nể trọng hơn."
+          effects: { devotion: 3, relations: 2, happiness: 2 }
+          skills: { spirituality: 1 }
+          deeds: [devotion]
+          odds:
+            - { when: "skills.persuasion >= 20", mult: 1.35, why: "bạn nói khéo nên không ai thấy mình bị chê" }
+        - weight: 2
+          bad: true
+          text: "Có người cho rằng bạn làm bộ, không khí đang vui bỗng chùng xuống."
+          effects: { relations: -3, happiness: -3 }
+    - id: step_back
+      label: "Dùng tạm cho khỏi mất lòng"
+      outcomes:
+        - weight: 1
+          text: "Bữa tiệc yên ổn nhưng trên đường về bạn thấy có điều gì đó như lỏng ra bên trong."
+          effects: { devotion: -3, relations: 1, happiness: -1 }
+
+- id: path_faith_w4_shunned_member
+  status: draft
+  title: "Người bị xa lánh"
+  text: "Một người trong cộng đồng từng lầm lỗi nặng nay muốn quay lại, nhưng ai nấy đều lảng tránh họ."
+  pursuits: [faith]
+  when: "age >= 30 && skills.spirituality >= 40 && skills.spirituality < 85"
+  scene: [altar, day]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Ngồi cạnh, trò chuyện và mời họ dự lễ"
+      outcomes:
+        - weight: 4
+          text: "Một vài người dần cởi lòng theo bạn, người ấy bật khóc khi được gọi tên như mọi người."
+          effects: { devotion: 4, relations: 3, renown: 2, happiness: 3 }
+          skills: { spirituality: 2 }
+          deeds: [charity, devotion]
+          odds:
+            - { when: "skills.spirituality >= 55", mult: 1.4, why: "tấm lòng khoan dung của bạn khiến người khác mềm lại" }
+        - weight: 2
+          bad: true
+          text: "Một số người trách bạn bao che cho kẻ lầm lỗi và rời xa bạn."
+          effects: { relations: -4, renown: -2, happiness: -3 }
+    - id: step_back
+      label: "Khuyên họ chờ thêm một thời gian"
+      outcomes:
+        - weight: 1
+          text: "Họ lặng lẽ gật đầu, mỗi tháng bạn gặp họ một lần ngoài cửa nơi thờ phụng."
+          effects: { relations: 1, devotion: 1, happiness: -1 }
+
+- id: path_faith_w4_long_pilgrimage
+  status: draft
+  title: "Chuyến đi xa đến nơi thiêng"
+  text: "Bạn từng mong một lần đến nơi thiêng liêng xa tận chân trời. Đường dài, tốn kém và không biết ngày về."
+  pursuits: [faith]
+  when: "age >= 30 && age <= 80 && skills.spirituality >= 35"
+  scene: [altar, clear]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Lên đường, đi từng chặng một"
+      outcomes:
+        - weight: 4
+          text: "Qua bao chặng đường, bạn đến nơi ấy và đứng lặng thật lâu, trở về với tấm lòng tĩnh lặng khác xưa."
+          effects: { devotion: 6, happiness: 5, health: -2, money: -0.4 }
+          skills: { spirituality: 3 }
+          deeds: [devotion]
+          odds:
+            - { when: "health >= 45", mult: 1.4, why: "sức khỏe cho bạn đi trọn quãng đường" }
+        - weight: 2
+          bad: true
+          text: "Đường dài khiến bạn đổ bệnh, phải quay về giữa chừng với túi tiền vơi đi."
+          effects: { health: -5, money: -0.4, happiness: -3 }
+    - id: step_back
+      label: "Nhờ người đi thay và gửi lễ vật"
+      outcomes:
+        - weight: 1
+          text: "Người đi thay mang về kể lại, bạn nghe mà lòng vẫn thấy gần như đã tới nơi."
+          effects: { devotion: 2, happiness: 1, money: -0.1 }
+
+- id: path_faith_w4_confession_heard
+  status: draft
+  title: "Điều được thú nhận"
+  text: "Một người trong cộng đồng tìm đến bạn lúc khuya, kể ra việc sai trái nặng họ từng làm, mong được lắng nghe và chỉ đường."
+  pursuits: [faith]
+  when: "age >= 35 && skills.spirituality >= 50"
+  scene: [altar, night]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Lắng nghe, giữ kín và khuyên họ sửa mình"
+      outcomes:
+        - weight: 4
+          text: "Họ đi sửa lỗi từng bước, nhiều năm sau còn quay lại cảm ơn và đã sống khác trước."
+          effects: { devotion: 4, relations: 3, happiness: 3 }
+          skills: { spirituality: 2 }
+          deeds: [devotion]
+          odds:
+            - { when: "skills.spirituality >= 65", mult: 1.4, why: "sự trầm tĩnh của bạn làm họ tin cậy" }
+        - weight: 2
+          bad: true
+          text: "Lời khuyên của bạn không khiến họ thay đổi, họ ra đi và bạn nghĩ mãi mình có nên làm khác."
+          effects: { happiness: -3, devotion: 1 }
+    - id: step_back
+      label: "Khuyên họ tìm người lớn tuổi hơn để thưa chuyện"
+      outcomes:
+        - weight: 1
+          text: "Họ nghe theo, và bạn thấy nhẹ lòng khi không phải gánh điều ấy một mình."
+          effects: { relations: 1, happiness: 1 }
+
+- id: path_faith_w4_failing_voice
+  status: draft
+  title: "Giọng đọc kinh yếu đi"
+  text: "Tuổi cao, giọng bạn run và mắt mờ, những lời kinh quen thuộc đọc dở nhiều lần. Người trẻ trong nhóm nhìn bạn đầy kính trọng nhưng ngập ngừng."
+  pursuits: [faith]
+  when: "age >= 65 && skills.spirituality >= 40"
+  scene: [altar, day]
+  weight: 10
+  once: true
+  choices:
+    - id: pursue
+      label: "Nhờ người trẻ đọc cùng và cầm tay chỉ lại"
+      outcomes:
+        - weight: 4
+          text: "Hai thế hệ cùng ngân lên một câu, buổi lễ hôm ấy có gì đó rất ấm áp."
+          effects: { devotion: 4, relations: 3, happiness: 4 }
+          skills: { spirituality: 1 }
+          deeds: [devotion]
+          odds:
+            - { when: "relations >= 40", mult: 1.35, why: "cộng đồng quý mến bạn nên ai cũng sẵn lòng giúp" }
+        - weight: 2
+          bad: true
+          text: "Bạn cố đọc một mình, vấp mãi trước đông người và ngồi lặng cả buổi sau đó."
+          effects: { happiness: -4, devotion: -1 }
+    - id: step_back
+      label: "Lui ra ngồi nghe, nhường vai cho người trẻ"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy lòng nhẹ như đã trao gánh, nhưng cũng thấy một điều gì đang lùi xa."
+          effects: { happiness: 1, devotion: 1 }
+
+- id: path_faith_w4_write_down_teachings
+  status: draft
+  title: "Ghi lại những điều đã học"
+  text: "Nhiều năm tu học, bạn nhận ra những điều thầy dạy chưa ai chép lại. Người trẻ thì mỗi người nhớ một ít, mỗi người hiểu một kiểu."
+  pursuits: [faith]
+  when: "age >= 55 && skills.spirituality >= 55"
+  scene: [altar, night]
+  weight: 9
+  once: true
+  choices:
+    - id: pursue
+      label: "Bắt tay ghi chép, nhờ người trẻ cùng chép lại"
+      outcomes:
+        - weight: 4
+          text: "Cuốn sổ nhỏ ra đời, người ta truyền tay nhau đọc và nhắc tên bạn với lòng biết ơn."
+          effects: { devotion: 5, renown: 5, happiness: 4 }
+          skills: { spirituality: 2, scholarship: 1 }
+          deeds: [devotion, service]
+          odds:
+            - { when: "skills.scholarship >= 25", mult: 1.4, why: "bạn quen chữ nghĩa nên viết rõ ràng, dễ hiểu" }
+        - weight: 2
+          bad: true
+          text: "Bạn chép thiếu và nhầm một số chỗ, vài người đọc rồi cãi nhau về ý nghĩa."
+          effects: { renown: -2, relations: -2, happiness: -3 }
+    - id: step_back
+      label: "Chỉ dạy truyền miệng cho vài người gần gũi"
+      outcomes:
+        - weight: 1
+          text: "Bạn tin vào lời nói hơn chữ viết, nhưng chỉ vài người nhớ được trọn vẹn."
+          effects: { relations: 2, devotion: 1 }
