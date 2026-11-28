@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014), not game content: a Life that takes the first option marries in its twenties and has
+# children, so the Afterlife tests have descendants who inherit and make offerings.
+- id: fx_family_marry
+  status: draft
+  title: "Cưới"
+  text: "Hai nhà bàn chuyện cưới hỏi."
+  when: "age >= 20 && age <= 40 && alive.spouse == 0 && alive.partner == 0"
+  weight: 50
+  once: true
+  choices:
+    - id: marry
+      label: "Cưới"
+      outcomes:
+        - weight: 1
+          text: "Hai người về chung một nhà."
+          partner: { add: spouse }
+    - id: wait
+      label: "Chưa cưới"
+      outcomes:
+        - weight: 1
+          text: "Bạn chưa muốn lập gia đình."
+
+- id: fx_family_child
+  status: draft
+  title: "Có con"
+  text: "Nhà bạn sắp có thêm một đứa trẻ."
+  when: "alive.spouse > 0 && alive.child < 2 && age <= 40"
+  weight: 50
+  once: false
+  outcomes:
+    - weight: 1
+      text: "Một đứa trẻ chào đời."
+      figures: [{ role: child }]

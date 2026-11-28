@@ -35,7 +35,6 @@ type portfolioReplayStep struct {
 }
 
 func TestLifePortfolioGoldenReplay(t *testing.T) {
-	t.Skip("seed or golden moved with ADR 0013 wave 2; re-pin pending (docs/roadmap.md, final pass step 2)")
 	raw, err := os.ReadFile("testdata/golden.json")
 	if err != nil {
 		t.Fatal(err)

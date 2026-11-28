@@ -7,6 +7,7 @@
 #   make approve-all   mark every non-reviewed card as reviewed (human approval).
 #   make dev-server  run the server with the dev-only content review API (web: `pnpm dev`, open #/review).
 #   make gen         regenerate code from proto (buf) and SQL (sqlc); generated code is committed.
+#   make golden      regenerate the golden replay and its fingerprint after an intended content or engine change (ADR 0014).
 #   make world-data  download the raw world-data sources (not committed) and rebuild content/world/.
 
 BUDGET_WARN ?= 60
@@ -16,7 +17,7 @@ BUDGET_FAIL ?= 120
 export GOGC ?= 400
 BUF         ?= go run github.com/bufbuild/buf/cmd/buf@v1.75.0
 
-.PHONY: approve-all polish-todo polish-check content-coverage content-release dev-server balancesim check check-slow check-steps web-deps lint lint-go lint-web test test-go-server test-go-tools test-web content-lint gen world-data build dev-db dev-db-down
+.PHONY: golden approve-all polish-todo polish-check content-coverage content-release dev-server balancesim check check-slow check-steps web-deps lint lint-go lint-web test test-go-server test-go-tools test-web content-lint gen world-data build dev-db dev-db-down
 
 check:
 	@start=$$(date +%s); status=0; \
@@ -92,6 +93,10 @@ dev-server:
 check-slow:
 	cd server && go test -tags slow,dev -count=1 ./...
 	cd tools && go test -tags slow -count=1 ./...
+
+# Searches each golden section's seed again and rewrites testdata/golden.json and golden.sha256; review the diff.
+golden:
+	cd server && go test -count=1 ./internal/engine -run '^TestGoldenSoulReplay$$' -update
 
 balancesim:
 	cd tools && go run ./balancesim -n 10000 ../content

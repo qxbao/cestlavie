@@ -3,39 +3,24 @@
 package engine_test
 
 import (
-	"crypto/sha256"
-	"encoding/json"
-	"fmt"
 	"os"
+	"strings"
 	"testing"
 )
 
 func TestWorkOutfitReplayProbe(t *testing.T) {
 	t.Run("GoldenReplayPreservesBehavior", func(t *testing.T) {
-		file, err := os.Open("testdata/golden.json")
+		raw, err := os.ReadFile(goldenPath)
 		if err != nil {
 			t.Fatal(err)
 		}
-		defer file.Close()
-
-		var replay map[string]any
-		decoder := json.NewDecoder(file)
-		decoder.UseNumber()
-		if err := decoder.Decode(&replay); err != nil {
-			t.Fatal(err)
-		}
-		if _, ok := replay["content_version"].(string); !ok {
-			t.Fatal("the golden replay must record its content version")
-		}
-		delete(replay, "content_version")
-		normalized, err := json.Marshal(replay)
+		// The fingerprint is written with the golden file by `make golden`; re-pin after any intended simulation change.
+		want, err := os.ReadFile(goldenFingerprintPath)
 		if err != nil {
-			t.Fatal(err)
+			t.Fatalf("golden fingerprint missing (run make golden): %v", err)
 		}
-		// Fingerprint of the golden replay (re-pinned for Cơ nghiệp, Lối sống, the schooling and the love and family arcs; re-pin after any intended simulation change):
-		const baseline = "48a269cbfa238c8638e82e369e7b4701c559fc7c747ce20122b3bd90f8dc65a3"
-		if got := fmt.Sprintf("%x", sha256.Sum256(normalized)); got != baseline {
-			t.Errorf("golden replay changed beyond content_version: got fingerprint %s, want %s", got, baseline)
+		if got, want := goldenFingerprint(t, raw), strings.TrimSpace(string(want)); got != want {
+			t.Errorf("golden replay changed beyond content_version: got fingerprint %s, want %s (run make golden)", got, want)
 		}
 	})
 }

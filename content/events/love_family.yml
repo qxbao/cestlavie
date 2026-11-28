@@ -1042,36 +1042,43 @@
         - weight: 1
           text: "Hai nhà dựng rạp, mời cả làng, mâm cỗ bày từ sáng đến tối. Bạn tốn kém nhiều, nhưng ai cũng khen một đám cưới đàng hoàng."
           effects: { money: -0.45, relations: 3, happiness: 3 }
+          plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\", \"china\"] && year < 1990", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
         - weight: 1
           text: "Hai nhà thuê nhà hàng, đặt hàng chục mâm, mời cả họ hàng lẫn đồng nghiệp. Tiệc rộn ràng và phong bì dày, nhưng khoản chi cũng không nhỏ."
           effects: { money: -0.9, relations: 3, happiness: 3 }
+          plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\", \"china\"] && year >= 1990", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
         - weight: 1
           text: "Lễ cưới kéo dài nhiều ngày với hoa, nhạc và cả họ hàng từ xa kéo về. Khoản chi cho sính lễ và tiệc cưới khiến cả nhà phải dè xẻn hồi lâu."
           effects: { money: -1.1, relations: 3, happiness: 3 }
+          plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory == \"india\"", mult: 1000000, why: "theo tục cưới hỏi nơi bạn sống" }
         - weight: 1
           text: "Lễ cưới ở nhà thờ, tiệc chiêu đãi ở sảnh làng. Bạn lo trọn vẹn cho bữa tiệc và ai cũng vui vẻ ra về."
           effects: { money: -0.35, relations: 2, happiness: 3 }
+          plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory in [\"uk\", \"usa\"] && year < 1960", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
         - weight: 1
           text: "Hai người tổ chức một lễ cưới lớn, có váy cưới, ban nhạc và khách mời đông đủ. Khi tính lại, hóa đơn lớn hơn bạn nghĩ."
           effects: { money: -0.7, relations: 2, happiness: 3 }
+          plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory in [\"uk\", \"usa\"] && year >= 1960", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
         - weight: 1
           text: "Đám cưới theo nếp thời ấy: ký sổ ở nơi đăng ký, rồi cả hai nhà dồn về một bữa tiệc dài, rượu và bài hát nối nhau đến khuya."
           effects: { money: -0.3, relations: 2, happiness: 3 }
+          plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory == \"russia\" && year < 1990", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
         - weight: 1
           text: "Hai người thuê một sảnh tiệc, có người dẫn chương trình và đủ thứ nghi thức. Bàn tiệc đẹp và tiền ra đi cũng nhanh."
           effects: { money: -0.6, relations: 2, happiness: 3 }
+          plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory == \"russia\" && year >= 1990", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
     - id: modest
@@ -1080,6 +1087,7 @@
         - weight: 1
           text: "Hai người chỉ mời người thân và vài người bạn gần gũi, ăn một bữa cơm ấm cúng. Khoản chi nhẹ nhàng, và hai người thấy lòng cũng nhẹ."
           effects: { money: -0.12, happiness: 2, relations: 1 }
+          plan: { event: love_child_ask, in_years: 2 }
 
 - id: love_dating_drift
   status: reviewed
@@ -1193,6 +1201,7 @@
   title: "Có con?"
   text: "Hai người đã sống với nhau đủ lâu để nghĩ đến chuyện con cái. Họ hàng thì đã hỏi nhiều lần."
   when: "alive.spouse > 0 && alive.child == 0 && !facts.childfree && age >= 18 && age <= 42"
+  still: "alive.spouse > 0 && alive.child == 0 && !facts.childfree && age >= 18 && age <= 42"
   scene: [hearth]
   weight: 20
   once: true

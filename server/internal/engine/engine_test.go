@@ -13,6 +13,8 @@ import (
 	"testing"
 	"testing/fstest"
 
+	"gopkg.in/yaml.v3"
+
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
 )
@@ -24,6 +26,19 @@ var update = flag.Bool("update", false, "rewrite the golden file")
 // Soul from Realm to Realm by id use it, so they do not depend on the shipped Cosmology; the golden replay
 // runs on the shipped content.
 func loadSandbox(t *testing.T) *content.Bundle {
+	t.Helper()
+	files := sandboxFiles(t)
+	overlay(t, files, "testdata/sample-afterlife", "testdata/extra-content")
+	b, err := content.Load(files)
+	if err != nil {
+		t.Fatalf("sandbox content must be valid: %v", err)
+	}
+	return b
+}
+
+// sandboxFiles is the shipped content without the shipped Afterlife (and the Life files that only it needs), ready
+// for the sandbox Afterlife of testdata/sample-afterlife.
+func sandboxFiles(t *testing.T) fstest.MapFS {
 	t.Helper()
 	files := shippedContent(t)
 	for name := range files {
@@ -47,11 +62,71 @@ func loadSandbox(t *testing.T) *content.Bundle {
 		}
 		delete(files, name)
 	}
-	overlay(t, files, "testdata/sample-afterlife", "testdata/extra-content")
+	return files
+}
+
+// loadFixture runs on the fixture catalogue of testdata/fixture (ADR 0014): the shipped content with the fixture
+// cards and Moments added, then every random draw (Life, major and Afterlife cards, Moments and Afterlife Moments)
+// narrowed to what the fixture defines. The shipped cards stay loaded only so that the shipped rules that name them
+// (diagnoses, debt, plans of spend rows) still resolve; none is ever drawn, so adding shipped content never moves
+// these tests. The Pursuit milestone cards, which the engine queues rather than draws, stay out as in loadSample.
+func loadFixture(t *testing.T) *content.Bundle {
+	t.Helper()
+	files := shippedContent(t)
+	for name := range milestoneFiles {
+		delete(files, name)
+	}
+	return fixtureBundle(t, files, os.DirFS("testdata/fixture"))
+}
+
+// loadSandboxFixture is loadFixture with the sandbox Afterlife of testdata/sample-afterlife (see loadSandbox).
+func loadSandboxFixture(t *testing.T) *content.Bundle {
+	t.Helper()
+	return fixtureBundle(t, sandboxFiles(t), os.DirFS("testdata/fixture"), os.DirFS("testdata/sample-afterlife"))
+}
+
+// fixtureBundle adds the fixture trees to files (a fixture file never shadows a shipped one) and loads them, keeping
+// only the cards and Moments of the trees in the random draws.
+func fixtureBundle(t *testing.T, files fstest.MapFS, trees ...fs.FS) *content.Bundle {
+	t.Helper()
+	ids := map[string]bool{}
+	for _, src := range trees {
+		err := fs.WalkDir(src, ".", func(p string, d fs.DirEntry, err error) error {
+			if err != nil || d.IsDir() {
+				return err
+			}
+			raw, err := fs.ReadFile(src, p)
+			if err != nil {
+				return err
+			}
+			if _, exists := files[p]; exists {
+				t.Fatalf("fixture file %s shadows a shipped file", p)
+			}
+			files[p] = &fstest.MapFile{Data: raw}
+			if strings.HasPrefix(p, "events/") || strings.HasPrefix(p, "moments/") {
+				var cards []struct {
+					ID string `yaml:"id"`
+				}
+				if err := yaml.Unmarshal(raw, &cards); err != nil {
+					return err
+				}
+				for _, card := range cards {
+					ids[card.ID] = true
+				}
+			}
+			return nil
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
 	b, err := content.Load(files)
 	if err != nil {
-		t.Fatalf("sandbox content must be valid: %v", err)
+		t.Fatalf("fixture content must be valid: %v", err)
 	}
+	b.KeepDraws(func(e *content.Event) bool { return ids[e.ID] })
+	b.Moments = slices.DeleteFunc(b.Moments, func(m *content.Moment) bool { return !ids[m.ID] })
+	b.AfterlifeMoments = slices.DeleteFunc(b.AfterlifeMoments, func(m *content.AfterlifeMoment) bool { return !ids[m.ID] })
 	return b
 }
 

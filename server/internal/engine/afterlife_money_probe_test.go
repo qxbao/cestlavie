@@ -5,7 +5,6 @@ package engine_test
 import (
 	"encoding/json"
 	"fmt"
-	"io/fs"
 	"reflect"
 	"regexp"
 	"slices"
@@ -17,30 +16,25 @@ import (
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/seedsearch"
 )
-
-// arcStub replaces events/love_family.yml in fixtures that marry by their own card: the divorce plan row of
-// investment.yml still needs its hearing card.
-const arcStub = `- id: love_divorce_hearing
-  status: draft
-  title: Phiên xử thử
-  text: Phiên xử ly hôn.
-  when: "false"
-  planned: true
-  weight: 1
-  outcomes:
-    - { weight: 1, text: Tòa hẹn lại. }
-`
 
 const estateCard = "afterlife_money_probe_estate"
 const familyCard = "afterlife_money_probe_family"
 
 func TestAfterlifeMoneyProbe(t *testing.T) {
-	t.Skip("seed or golden moved with ADR 0013 wave 2; re-pin pending (docs/roadmap.md, final pass step 2)")
 	t.Parallel()
 	c := loadAfterlifeMoneyProbe(t, true)
-	const seed = 7331
 	birth := engine.Birth{Territory: "vietnam_north", Year: 1910}
+	// The lowest seed whose Life lives to the estate card at 42, married and single, with a Role and without.
+	single := loadAfterlifeMoneyProbe(t, false)
+	seed, ok := seedsearch.First(1, 200, func(seed uint64) bool {
+		return reachesEstate(t, c, seed, birth, "marry") && reachesEstate(t, c, seed, birth, "alone") &&
+			reachesEstate(t, single, seed, birth, "alone")
+	})
+	if !ok {
+		t.Fatal("no fixture Life lives to the estate card")
+	}
 	start := func(t *testing.T, choice string) *driver {
 		t.Helper()
 		return afterlifeMoneyProbeDeath(t, c, seed, birth, choice)
@@ -157,7 +151,7 @@ func TestAfterlifeMoneyProbe(t *testing.T) {
 
 	t.Run("Role earnings", func(t *testing.T) {
 		withRole := open(t, "childless", "underworld")
-		withoutRole := afterlifeMoneyProbeDeath(t, loadAfterlifeMoneyProbe(t, false), seed, birth, "childless")
+		withoutRole := afterlifeMoneyProbeDeath(t, single, seed, birth, "childless")
 		withoutRole.choose(engine.ChoiceContinue)
 		a, b := withRole.s.Afterlife(), withoutRole.s.Afterlife()
 		if a.Role() == nil || b.Role() != nil || a.Heirs() != 0 || b.Heirs() != 0 || a.Realm().ID != b.Realm().ID {
@@ -401,8 +395,8 @@ func loadAfterlifeMoneyProbe(t *testing.T, allowRole bool) *content.Bundle {
       label: Đồng ý kết hôn
       outcomes:
         - weight: 1
-          text: Hai người làm một lễ cưới nhỏ.
-          figures: [{role: spouse, attachment: 90, loyalty: 90}]
+          text: Hai người làm một lễ cưới nhỏ, rồi có một đứa con.
+          figures: [{role: spouse, attachment: 90, loyalty: 90}, {role: child, attachment: 80}]
     - id: alone
       label: Chọn sống một mình
       outcomes:
@@ -439,22 +433,15 @@ func loadAfterlifeMoneyProbe(t *testing.T, allowRole bool) *content.Bundle {
 			fmt.Fprintf(&card, "          branch: %s\n", tc.branch)
 		}
 	}
-	root := shippedFS()
-	const path = "events/path_trade.yml"
-	raw, err := fs.ReadFile(root, path)
-	if err != nil {
-		t.Fatal(err)
+	// A fixture (ADR 0014): the two cards above are the whole catalogue of draws, on the shipped rules.
+	files := shippedContent(t)
+	for name := range milestoneFiles {
+		delete(files, name)
 	}
-	// The fixture marries and stays single by its own card: the love and family arc is left out of it.
-	overrides := fstest.MapFS{path: {Data: append(raw, card.String()...)}, "events/love_family.yml": {Data: []byte(arcStub)}}
 	if !allowRole {
 		const rolePath = "afterlife/roles.yml"
-		raw, err := fs.ReadFile(root, rolePath)
-		if err != nil {
-			t.Fatal(err)
-		}
 		var doc yaml.Node
-		if err := yaml.Unmarshal(raw, &doc); err != nil {
+		if err := yaml.Unmarshal(files[rolePath].Data, &doc); err != nil {
 			t.Fatal(err)
 		}
 		for _, role := range moneyProbeYAMLValue(t, doc.Content[0], "roles").Content {
@@ -466,13 +453,37 @@ func loadAfterlifeMoneyProbe(t *testing.T, allowRole bool) *content.Bundle {
 		if err != nil {
 			t.Fatal(err)
 		}
-		overrides[rolePath] = &fstest.MapFile{Data: data}
+		files[rolePath] = &fstest.MapFile{Data: data}
 	}
-	c, err := content.Load(moneyProbeFS{root, overrides})
+	return fixtureBundle(t, files, fstest.MapFS{"events/afterlife_money_probe.yml": {Data: []byte(card.String())}})
+}
+
+// reachesEstate reports whether the Life of seed lives to the estate card, answering the family card with family.
+func reachesEstate(t *testing.T, c *content.Bundle, seed uint64, birth engine.Birth, family string) bool {
+	s, err := engine.StartSoul(c, seed, birth)
 	if err != nil {
-		t.Fatal(err)
+		t.Error(err)
+		return false
 	}
-	return c
+	for range 150 {
+		s.AdvanceToDecision()
+		p := s.Pending()
+		if s.Stage() != engine.StageLife || p == nil {
+			return false
+		}
+		if p.EventID == estateCard {
+			return true
+		}
+		choice := p.Choices[0].ID
+		if p.EventID == familyCard {
+			choice = family
+		}
+		if _, err := s.Choose(choice); err != nil {
+			t.Error(err)
+			return false
+		}
+	}
+	return false
 }
 
 func afterlifeMoneyProbeDeath(t *testing.T, c *content.Bundle, seed uint64, birth engine.Birth, choice string) *driver {

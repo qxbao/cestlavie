@@ -14,7 +14,7 @@ func (d *driver) anomalies() int {
 	n := 0
 	for _, s := range d.segs {
 		for _, y := range s.Years {
-			if y.Decision != nil && strings.HasPrefix(y.Decision.EventID, "anomaly_") {
+			if y.Decision != nil && strings.HasPrefix(strings.TrimPrefix(y.Decision.EventID, "fx_"), "anomaly_") {
 				n++
 			}
 		}
@@ -47,10 +47,9 @@ func atPotion(t *testing.T, c *content.Bundle, seed uint64) *driver {
 // Meng Po's soup at the Rebirth Gate: drinking wipes the past-life memory, so the next Life meets no
 // Anomaly; refusing keeps it at the cost of an Imprint, and the next Life can meet memory Anomalies.
 func TestMengPoSoupWipesOrKeepsTheMemory(t *testing.T) {
-	t.Skip("seed or golden moved with ADR 0013 wave 2; re-pin pending (docs/roadmap.md, final pass step 2)")
 	t.Parallel()
-	c := loadSample(t)
-	const seed = 5
+	c := loadFixture(t)
+	const seed = 5 // any fixture Life reaches the chosen Gate of the Underworld: no shipped card can move it (ADR 0014)
 	p := atPotion(t, c, seed).s.Pending()
 	if p.EventID != "potion" || len(p.Choices) != 2 || p.Choices[0].ID != engine.ChoiceDrink || p.Choices[1].ID != engine.ChoiceRefuse {
 		t.Fatalf("the potion scene offers to drink or refuse: %+v", p)

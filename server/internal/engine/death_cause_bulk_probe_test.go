@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
@@ -151,10 +152,9 @@ func deathProbeCohort(t *testing.T, c *content.Bundle, territory string, bornFro
 }
 
 func TestDeathCauseTerritoryEra(t *testing.T) {
-	c, err := content.Load(os.DirFS("../../../content"))
-	if err != nil {
-		t.Fatal(err)
-	}
+	// The cause mix comes from the world data, not from cards: the fixture catalogue (ADR 0014) keeps shipped cards
+	// and Moments out of the cohorts.
+	c := loadFixture(t)
 	oldUK := deathProbeCohort(t, c, "uk", 1850, 1890, 1910, 800)
 	modernUS := deathProbeCohort(t, c, "usa", 1920, 1995, 2020, 2500)
 	for _, disease := range []struct {
@@ -300,11 +300,30 @@ func TestDeathCauseHabitsAndJudgment(t *testing.T) {
 		})
 	}
 	t.Run("quan_nhan_va_dan_thuong", func(t *testing.T) {
+		// A fixture (ADR 0014): one plain decision every year is the whole catalogue, so every Life gets the chance
+		// to apply for army service at 18 and the comparison does not shrink as shipped cards dilute the draws.
+		files := shippedContent(t)
+		for name := range milestoneFiles {
+			delete(files, name)
+		}
+		yearly := fixtureBundle(t, files, fstest.MapFS{"events/fx_year.yml": {Data: []byte(`- id: fx_year
+  status: draft
+  title: Một năm
+  text: Một năm nữa trôi qua.
+  when: age >= 16
+  weight: 1
+  choices:
+    - id: go_on
+      label: Sống tiếp
+      outcomes:
+        - { weight: 1, text: Năm ấy trôi qua. }
+`)}})
+		yearly.Life.EventChance = 1
 		birth := engine.Birth{Year: 1915, Territory: "russia"}
 		var soldiers, civilians deathProbeRate
-		for i := uint64(1); i <= 1500; i++ {
+		for i := uint64(1); i <= 6000; i++ {
 			for _, job := range []string{"army_service", ""} {
-				sample := deathProbePlay(t, c, i, birth, 1945, "", job)
+				sample := deathProbePlay(t, yearly, i, birth, 1945, "", job)
 				if sample.year < 1941 || (sample.job == "army_service") != (job == "army_service") {
 					continue
 				}
@@ -318,7 +337,8 @@ func TestDeathCauseHabitsAndJudgment(t *testing.T) {
 				}
 			}
 		}
-		if soldiers.total < 10 || civilians.total < 10 || soldiers.share() <= civilians.share() {
+		// 6,000 Lives give about 130 soldiers and 200 civilians who died in 1941–45 (47% against 37% in war).
+		if soldiers.total < 50 || civilians.total < 50 || soldiers.share() <= civilians.share() {
 			t.Errorf("Occupation should increase wartime combat deaths for soldiers: %d/%d versus %d/%d", soldiers.hits, soldiers.total, civilians.hits, civilians.total)
 		}
 	})

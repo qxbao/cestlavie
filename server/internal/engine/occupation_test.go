@@ -1,6 +1,7 @@
 package engine_test
 
 import (
+	"fmt"
 	"math"
 	"reflect"
 	"slices"
@@ -9,6 +10,7 @@ import (
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/seedsearch"
 )
 
 // livedTo plays a Life with its first choices until it is at least age, and returns the displayed year.
@@ -163,10 +165,9 @@ func TestCredentialRecognition(t *testing.T) {
 }
 
 func TestOccupationTransitions(t *testing.T) {
-	t.Skip("seed or golden moved with ADR 0013 wave 2; re-pin pending (docs/roadmap.md, final pass step 2)")
 	t.Parallel()
-	c := loadSample(t)
-	p := playEmployment(t, c)
+	c := loadFixture(t)
+	p := playEmployment(t, c, employmentSeed(t, c, 1, 200))
 	var startingPayRank int
 	var raisedPay bool
 	for _, y := range p.Years {
@@ -325,10 +326,38 @@ type employmentReplay struct {
 	Years []engine.Year  `json:"years"`
 }
 
-func playEmployment(t *testing.T, c *content.Bundle) employmentReplay {
+// employmentBirth is the birth of the employment history: a Life of the Russian Empire hired off the land.
+var employmentBirth = engine.Birth{Year: 1862, Territory: "russia"}
+
+// employmentSeed is the lowest seed in [from, to] whose Life shows the whole employment history of playEmployment.
+func employmentSeed(t *testing.T, c *content.Bundle, from, to uint64) uint64 {
 	t.Helper()
-	birth := engine.Birth{Year: 1862, Territory: "russia"}
-	const seed = 17
+	seed, ok := seedsearch.First(from, to, func(seed uint64) bool {
+		_, why := employmentHistory(t, c, seed)
+		return why == ""
+	})
+	if !ok {
+		t.Fatalf("no seed in %d–%d shows a hire, a promotion with a reason and a dismissal", from, to)
+	}
+	return seed
+}
+
+// playEmployment plays the employment history of seed and fails when the seed does not show all of it.
+func playEmployment(t *testing.T, c *content.Bundle, seed uint64) employmentReplay {
+	t.Helper()
+	p, why := employmentHistory(t, c, seed)
+	if why != "" {
+		t.Fatalf("seed %d: %s", seed, why)
+	}
+	return p
+}
+
+// employmentHistory plays a Life that takes a job of the land or a small shop from its first job board, rises a rank
+// and loses the job to a closure card; it checks the job board and the replay on the way. The reason is empty when
+// the Life showed the whole history, else it says what the seed lacked.
+func employmentHistory(t *testing.T, c *content.Bundle, seed uint64) (employmentReplay, string) {
+	t.Helper()
+	birth := employmentBirth
 	l, err := engine.Start(c, seed, birth)
 	if err != nil {
 		t.Fatal(err)
@@ -343,11 +372,11 @@ func playEmployment(t *testing.T, c *content.Bundle) employmentReplay {
 				p.Years = append(p.Years, y)
 				for _, e := range y.Entries {
 					promoted = promoted || e.EventID == "job_promotion" && e.Explanation != ""
-					dismissed = dismissed || e.EventID == "work_reduction" && y.Work.Occupation == ""
+					dismissed = dismissed || strings.HasSuffix(e.EventID, "work_reduction") && y.Work.Occupation == ""
 				}
 				if dismissed && len(y.Work.Offers) >= 2 {
 					if !promoted {
-						t.Fatal("the Life lost its job before experiencing a promotion with a reason")
+						return employmentReplay{}, "the Life lost its job before experiencing a promotion with a reason"
 					}
 					r, err := engine.Replay(c, seed, birth, p.Log)
 					if err != nil {
@@ -356,7 +385,7 @@ func playEmployment(t *testing.T, c *content.Bundle) employmentReplay {
 					if got := r.Advance(); len(got) <= i || !reflect.DeepEqual(got[:i+1], years[:i+1]) {
 						t.Fatal("the replay did not reproduce the employment history")
 					}
-					return p
+					return p, ""
 				}
 				continue
 			}
@@ -385,7 +414,7 @@ func playEmployment(t *testing.T, c *content.Bundle) employmentReplay {
 				}
 			}
 			if job == "" {
-				t.Fatalf("the seed needs a job with a closure card, got %+v", y.Work.Offers)
+				return employmentReplay{}, fmt.Sprintf("the seed needs a job with a closure card, got %+v", y.Work.Offers)
 			}
 			l.Advance()
 			if d := l.Pending(); d == nil || d.EventID != content.JobOfferID {
@@ -427,6 +456,5 @@ func playEmployment(t *testing.T, c *content.Bundle) employmentReplay {
 		}
 		p.Log = append(p.Log, choice)
 	}
-	t.Fatalf("incomplete employment history: hired=%v promoted=%v dismissed=%v", p.Hired, promoted, dismissed)
-	return employmentReplay{}
+	return employmentReplay{}, fmt.Sprintf("incomplete employment history: hired=%v promoted=%v dismissed=%v", p.Hired, promoted, dismissed)
 }

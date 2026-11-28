@@ -31,20 +31,18 @@ func (f moneyProbeFS) Open(path string) (fs.File, error) {
 }
 
 func TestMoneyCurrencyFeedProbe(t *testing.T) {
-	t.Skip("seed or golden moved with ADR 0013 wave 2; re-pin pending (docs/roadmap.md, final pass step 2)")
 	t.Parallel()
-	root := os.DirFS("../../../content")
-	historical, err := content.Load(root)
-	if err != nil {
-		t.Fatal(err)
-	}
+	// Both Lives run on the fixture catalogue, so the feed holds no card or Moment that a currency change could
+	// shift: the only difference between them is the conversion line.
+	historical := loadFixture(t)
 	// Hold the circulating unit fixed in the control. Keep the same real economy,
 	// nominal price inputs, events, and initial conditions.
 	const path = "world/russia.yml"
-	raw, err := fs.ReadFile(root, path)
-	if err != nil {
-		t.Fatal(err)
+	files := shippedContent(t)
+	for name := range milestoneFiles {
+		delete(files, name)
 	}
+	raw := files[path].Data
 	var doc yaml.Node
 	if err := yaml.Unmarshal(raw, &doc); err != nil {
 		t.Fatal(err)
@@ -61,10 +59,8 @@ func TestMoneyCurrencyFeedProbe(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	control, err := content.Load(moneyProbeFS{root, fstest.MapFS{path: {Data: neutral}}})
-	if err != nil {
-		t.Fatalf("fixed-currency control content: %v", err)
-	}
+	files[path] = &fstest.MapFile{Data: neutral}
+	control := fixtureBundle(t, files, os.DirFS("testdata/fixture"))
 
 	// Representative Russian rows cover the currency catalog shapes, including
 	// clustered replacements and exceptions to the cash rate for deposits.

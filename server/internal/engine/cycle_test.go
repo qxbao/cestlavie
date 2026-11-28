@@ -8,6 +8,7 @@ import (
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/seedsearch"
 )
 
 var cycleBirth = engine.Birth{Year: 1900, Territory: "vietnam_south"}
@@ -253,22 +254,22 @@ func TestRebirthIntoLineageUsesRecordedKin(t *testing.T) {
 
 // Dissolution closes a Soul and the Chronicle keeps the Life of it.
 func TestDissolutionClosesTheSoulIntoTheChronicle(t *testing.T) {
-	t.Skip("seed or golden moved with ADR 0013 wave 2; re-pin pending (docs/roadmap.md, final pass step 2)")
 	t.Parallel()
-	c := loadSandbox(t)
-	for seed := uint64(1); seed <= 60; seed++ {
+	c := loadSandboxFixture(t)
+	judged := func(seed uint64) *driver {
 		d := newDriver(t, c, seed, cycleBirth)
 		d.atheism = true
 		d.until(engine.StageJudgment)
-		if !d.s.Verdict().Dissolution {
-			continue
-		}
-		d.choose(engine.ChoiceContinue)
-		rec := d.s.Chronicle()
-		if !d.s.Closed() || len(rec) != 1 || rec[0].Ending != engine.EndingDissolved || rec[0].Faith == "" || rec[0].Age == 0 {
-			t.Fatalf("a dissolved Soul is closed with one finished Life in the Chronicle, got closed=%v %+v", d.s.Closed(), rec)
-		}
-		return
+		return d
 	}
-	t.Fatal("no sample seed dissolved")
+	seed, ok := seedsearch.First(1, 60, func(seed uint64) bool { return judged(seed).s.Verdict().Dissolution })
+	if !ok {
+		t.Fatal("no fixture seed dissolved")
+	}
+	d := judged(seed)
+	d.choose(engine.ChoiceContinue)
+	rec := d.s.Chronicle()
+	if !d.s.Closed() || len(rec) != 1 || rec[0].Ending != engine.EndingDissolved || rec[0].Faith == "" || rec[0].Age == 0 {
+		t.Fatalf("a dissolved Soul is closed with one finished Life in the Chronicle, got closed=%v %+v", d.s.Closed(), rec)
+	}
 }

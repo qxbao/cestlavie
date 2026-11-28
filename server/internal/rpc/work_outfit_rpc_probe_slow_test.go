@@ -6,6 +6,7 @@ package rpc_test
 
 import (
 	"os"
+	"slices"
 	"testing"
 
 	"connectrpc.com/connect"
@@ -15,6 +16,8 @@ import (
 
 	"cestlavie/server/content"
 	pb "cestlavie/server/gen/cestlavie/v1"
+	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/seedsearch"
 	"cestlavie/server/internal/store"
 )
 
@@ -48,17 +51,20 @@ func TestWorkOutfitRPCProbe(t *testing.T) {
 	t.Cleanup(pool.Close)
 	q := store.New(pool)
 
-	// Each fixed-seed choice log ends just after the first hire in shipped content.
-	for _, tc := range []struct {
-		name, occupation string
-		seed             int64
-		choices          []string
-	}{
-		{"Agriculture", "field_worker", 57, []string{"study", "help", "hero", "watch", "job:field_worker"}},
-		{"Industry", "mechanic", 11, []string{"hero", "fight", "help", "stay", "job:mechanic"}},
-		{"Services", "army_service", 50, []string{"hero", "help", "study", "confess", "confess", "job:army_service"}},
+	// Each choice log ends just after the first hire in shipped content: the lowest seed whose first job board offers
+	// the Occupation (ADR 0014: searched, never pinned).
+	for _, tc := range []struct{ name, occupation string }{
+		{"Agriculture", "field_worker"},
+		{"Industry", "mechanic"},
+		{"Services", "army_service"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
+			birth := engine.Birth{Year: 1900, Territory: "uk"}
+			seed, ok := seedsearch.First(1, 2000, func(seed uint64) bool { _, ok := hiredLog(bundle, seed, birth, tc.occupation); return ok })
+			if !ok {
+				t.Fatalf("no Life's first job board offered %s", tc.occupation)
+			}
+			choices, _ := hiredLog(bundle, seed, birth, tc.occupation)
 			guest, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
 			if err != nil {
 				t.Fatal(err)
@@ -69,8 +75,8 @@ func TestWorkOutfitRPCProbe(t *testing.T) {
 				t.Fatal(err)
 			}
 			life, err := q.CreateLife(ctx, store.CreateLifeParams{
-				SoulID: soul, Seed: tc.seed, Territory: "uk", BirthYear: 1900,
-				ContentVersion: bundle.Version, Choices: tc.choices,
+				SoulID: soul, Seed: int64(seed), Territory: birth.Territory, BirthYear: int32(birth.Year),
+				ContentVersion: bundle.Version, Choices: choices,
 			})
 			if err != nil {
 				t.Fatal(err)
@@ -110,4 +116,36 @@ func TestWorkOutfitRPCProbe(t *testing.T) {
 			})
 		})
 	}
+}
+
+// hiredLog plays the Life of seed with its first options up to its first job board and takes the Occupation there;
+// it returns the choice log, or false when the board does not offer it.
+func hiredLog(c *content.Bundle, seed uint64, birth engine.Birth, occupation string) ([]string, bool) {
+	s, err := engine.StartSoul(c, seed, birth)
+	if err != nil {
+		return nil, false
+	}
+	var log []string
+	for range 200 {
+		s.AdvanceToDecision()
+		d := s.Pending()
+		if d == nil || s.Stage() != engine.StageLife {
+			return nil, false
+		}
+		choice := d.Choices[0].ID
+		if d.EventID == content.JobOfferID {
+			if !slices.ContainsFunc(d.Choices, func(o engine.ChoiceOption) bool { return o.ID == "job:"+occupation }) {
+				return nil, false
+			}
+			choice = "job:" + occupation
+		}
+		if _, err := s.Choose(choice); err != nil {
+			return nil, false
+		}
+		log = append(log, choice)
+		if d.EventID == content.JobOfferID {
+			return log, true
+		}
+	}
+	return nil, false
 }

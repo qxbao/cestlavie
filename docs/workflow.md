@@ -24,7 +24,7 @@ How work moves from an idea to a commit. Read this with `docs/roadmap.md` (what 
 2. Run both gates yourself: `make check` (fast, budget 60 s, fails above 120 s; currently ~40 s) and `make check-slow`. Bint only knows what its verify command ran.
 3. Open the game in a real browser for anything visible: a phase once passed every test while the page crashed in Chrome.
 4. Proofread new player text (rules in `AGENTS.md`, "Player-facing Vietnamese text"), at least by a machine scan for the hard rules.
-5. Update the golden replay only for an intended change and say why in the commit.
+5. Update the golden replay only for an intended change and say why in the commit: `make golden` re-searches its seeds and rewrites `golden.json` with the `golden.sha256` fingerprint; review the diff. Engine tests run on the fixture catalogue of `server/internal/engine/testdata/fixture` or search seeds with `seedsearch.First`, never a pinned seed on shipped content (ADR 0014).
 6. Commit one phase per commit, English message ending with the Co-Authored-By line; keep human review batches and tool fixes in their own commits. Never commit `.bint/config.yml` edits you did not make.
 
 ## Content pipeline

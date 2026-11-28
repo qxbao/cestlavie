@@ -10,15 +10,15 @@ import (
 	"cestlavie/server/internal/engine"
 )
 
-// lateLifeSandbox is the shipped content plus one forcing card of the test.
+// lateLifeSandbox runs on the shipped rules with one forcing card of the test as the whole catalogue of draws (a
+// fixture, ADR 0014): no shipped card can change the family or the will the card sets up.
 func lateLifeSandbox(t *testing.T, card string) *content.Bundle {
 	t.Helper()
 	files := shippedContent(t)
-	files["events/test_late_life.yml"] = &fstest.MapFile{Data: []byte(card)}
-	b, err := content.Load(files)
-	if err != nil {
-		t.Fatalf("sandbox content must be valid: %v", err)
+	for name := range milestoneFiles {
+		delete(files, name)
 	}
+	b := fixtureBundle(t, files, fstest.MapFS{"events/test_late_life.yml": &fstest.MapFile{Data: []byte(card)}})
 	b.Life.EventChance = 1
 	return b
 }
@@ -101,6 +101,19 @@ func TestDebtPastTheCapEndsInBankruptcyAndALockout(t *testing.T) {
     - weight: 1
       text: Bạn chi nhiều hơn số tiền đang có.
       effects: { money: -8 }
+- id: test_quiet_year
+  status: draft
+  title: Một năm yên ả
+  text: Một thẻ thử, để xem trước khi phá sản có ai cho vay không.
+  when: age == 21
+  weight: 1000000
+  once: true
+  choices:
+    - id: go_on
+      label: Sống tiếp
+      outcomes:
+        - weight: 1
+          text: Năm ấy trôi qua êm đềm.
 `)
 	creditOffered := func(l *engine.Life) bool {
 		return slices.ContainsFunc(l.Investments().Options, func(o engine.SpendOption) bool { return o.Kind == "assetcredit" })

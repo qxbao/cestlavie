@@ -1,0 +1,66 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014), not game content: deliberate atheism through a confirmed card, then a Conversion that
+# the confirmation plans ten years on. The driver of soul_test.go answers them by the suffix of their ids.
+- id: fx_atheism_doubt
+  status: draft
+  title: Nỗi hoài nghi
+  text: Có lẽ sau cái chết chẳng còn gì cả.
+  when: age >= 18 && age <= 30
+  once: true
+  weight: 50
+  choices:
+    - id: ponder
+      label: Theo đuổi nỗi hoài nghi đến cùng
+      outcomes:
+        - weight: 1
+          text: Câu hỏi ấy cứ bám riết không buông.
+          effects: { devotion: -15 }
+          then: fx_atheism_confirm
+    - id: hold
+      label: Giữ lấy đức tin
+      outcomes:
+        - weight: 1
+          text: Lòng tin dần trở lại.
+          effects: { devotion: 3 }
+
+- id: fx_atheism_confirm
+  status: draft
+  title: Từ bỏ mọi đức tin
+  text: Bạn chắc chứ?
+  when: "false"
+  weight: 1
+  choices:
+    - id: confirm
+      label: Tôi chắc chắn
+      outcomes:
+        - weight: 1
+          text: Bạn buông bỏ mọi đức tin.
+          effects: { devotion: -100 }
+          atheism: true
+          plan: { event: fx_conversion_christian, in_years: 10 }
+    - id: retreat
+      label: Chưa
+      outcomes:
+        - weight: 1
+          text: Bạn giữ lấy đức tin cũ.
+          effects: { devotion: 5 }
+
+- id: fx_conversion_christian
+  status: draft
+  title: Lời mời theo đạo mới
+  text: Một người truyền giáo ngỏ ý mời bạn theo đạo Thiên Chúa.
+  when: "false"
+  once: true
+  weight: 1
+  choices:
+    - id: follow
+      label: Nhận lời
+      outcomes:
+        - weight: 1
+          text: Bạn bước vào một đức tin mới.
+          faith: christian
+    - id: decline
+      label: Từ chối
+      outcomes:
+        - weight: 1
+          text: Bạn từ chối.

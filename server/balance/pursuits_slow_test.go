@@ -7,10 +7,12 @@ import (
 	"os"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/seedsearch"
 )
 
 func TestPhase6fPursuitProgression(t *testing.T) {
@@ -33,17 +35,29 @@ func TestPhase6fPursuitProgression(t *testing.T) {
 			if c.Pursuit(path.id) == nil {
 				t.Fatalf("Pursuit %s is missing", path.id)
 			}
-			for seed := uint64(1); seed <= 64; seed++ {
-				entered, reached, err := playLadder(c, path.id, path.birth, seed)
+			// The ladder cards are draws among the whole shipped catalogue: search the seeds in parallel for the
+			// first Life that climbs it (ADR 0014). Every seed below that one is played, so its errors are reported.
+			var mu sync.Mutex
+			errs := map[uint64]error{}
+			seed, ok := seedsearch.First(1, 2048, func(seed uint64) bool {
+				_, reached, err := playLadder(c, path.id, path.birth, seed)
 				if err != nil {
-					t.Fatal(err)
+					mu.Lock()
+					errs[seed] = err
+					mu.Unlock()
 				}
-				if reached {
-					t.Logf("seed %d entered at age %d and completed the ladder", seed, entered)
-					return
+				return err == nil && reached
+			})
+			for s, err := range errs {
+				if !ok || s < seed {
+					t.Errorf("seed %d: %v", s, err)
 				}
 			}
-			t.Fatal("no seeded Life entered the Pursuit and played from its first tier to a successful peak")
+			if !ok {
+				t.Fatal("no seeded Life entered the Pursuit and played from its first tier to a successful peak")
+			}
+			entered, _, _ := playLadder(c, path.id, path.birth, seed)
+			t.Logf("seed %d entered at age %d and completed the ladder", seed, entered)
 		})
 	}
 }

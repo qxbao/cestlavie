@@ -1,0 +1,21 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014), not game content: a war card of the military Pursuit, tagged with the fire overlay.
+- id: fx_military_war
+  status: draft
+  title: Ra trận
+  text: Đơn vị bạn nhận lệnh hành quân ra mặt trận.
+  when: age >= 17 && age <= 55 && year >= 1914 && year <= 1918
+  pursuits: [military]
+  scene: [fire]
+  weight: 50
+  choices:
+    - id: front
+      label: Lên tuyến đầu
+      outcomes:
+        - weight: 1
+          text: Bạn trở về sau trận đánh.
+    - id: rear
+      label: Ở tuyến sau
+      outcomes:
+        - weight: 1
+          text: Bạn lo việc hậu cần.

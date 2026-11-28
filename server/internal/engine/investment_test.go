@@ -94,11 +94,26 @@ func TestLifeInvestmentReplay(t *testing.T) {
 	}
 }
 
-// goldenMortalInvestments plays the real catalogues and a historical loss card through the Soul API.
-func goldenMortalInvestments(t *testing.T, c *content.Bundle) map[string]any {
+// goldenMortalInvestments plays the real catalogues and a historical loss card through the Soul API, on the seed
+// the golden file recorded (with -update, the lowest seed that shows them).
+func goldenMortalInvestments(t *testing.T, c *content.Bundle, recorded uint64) map[string]any {
+	t.Helper()
+	seed := goldenSeed(t, recorded, 1, 2000, "investments", func(seed uint64) bool {
+		_, why := mortalInvestments(t, c, seed)
+		return why == ""
+	})
+	out, why := mortalInvestments(t, c, seed)
+	if why != "" {
+		t.Fatalf("investments, seed %d: %s", seed, why)
+	}
+	return out
+}
+
+// mortalInvestments buys a plot, a Business on a loan and a dark spend in the early 1950s of northern Vietnam and
+// loses the plot to the 1955 land reform. The reason is empty when the Life showed all of it.
+func mortalInvestments(t *testing.T, c *content.Bundle, seed uint64) (map[string]any, string) {
 	t.Helper()
 	birth := engine.Birth{Year: 1932, Territory: "vietnam_north"}
-	const seed uint64 = 18 // re-picked after the love and family arc
 	soul, err := engine.StartSoul(c, seed, birth)
 	if err != nil {
 		t.Fatal(err)
@@ -144,7 +159,7 @@ func goldenMortalInvestments(t *testing.T, c *content.Bundle) map[string]any {
 							return strings.HasSuffix(choice.ID, ":loan")
 						})
 						if j < 0 {
-							t.Fatal("the Business card should have offered a loan")
+							return nil, "the Business card offered no loan"
 						}
 						log = append(log, card.Choices[j].ID)
 						if _, err := soul.Choose(log[len(log)-1]); err != nil || soul.Life().Money().Debt <= 0 {
@@ -197,8 +212,7 @@ func goldenMortalInvestments(t *testing.T, c *content.Bundle) map[string]any {
 			replayed.Life().Money() != soul.Life().Money() {
 			t.Fatalf("historical land loss did not replay: %v", err)
 		}
-		return map[string]any{"seed": seed, "birth": birth, "actions": log, "checkpoints": checkpoints, "land_loss": entries[0]}
+		return map[string]any{"seed": seed, "birth": birth, "actions": log, "checkpoints": checkpoints, "land_loss": entries[0]}, ""
 	}
-	t.Fatal("the golden Life never lost its land to reform in 1955")
-	return nil
+	return nil, "the Life never lost its land to reform in 1955"
 }

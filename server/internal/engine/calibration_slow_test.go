@@ -33,7 +33,9 @@ func TestSimulatedMortalityMatchesTables(t *testing.T) {
 	}
 	for _, s := range samples {
 		t.Run(s.territory, func(t *testing.T) {
-			c := loadSample(t)
+			t.Parallel()
+			// The fixture catalogue (ADR 0014) draws no shipped card or Moment, so new content never moves the sample.
+			c := loadFixture(t)
 			c.Life.EventChance = 0 // no random event cards
 			c.Life.Debt = nil      // no scheduled loan decisions
 			c.Occupations = nil    // no job boards
@@ -79,7 +81,7 @@ func TestSimulatedMortalityMatchesTables(t *testing.T) {
 
 func frozenCauseWorld(t *testing.T, territory string, year int) *content.Bundle {
 	t.Helper()
-	c := loadSample(t)
+	c := loadFixture(t) // no shipped card or Moment (ADR 0014)
 	c.Life.EventChance = 0
 	c.Life.Debt = nil
 	c.Occupations = nil
@@ -134,6 +136,7 @@ func TestSimulatedCauseMix(t *testing.T) {
 		{"usa", 2000, map[string]float64{"lung_cancer": .05, "cancer": .17, "road_accident": .014, "cardiovascular": .32}},
 	} {
 		t.Run(sample.territory, func(t *testing.T) {
+			t.Parallel()
 			c := frozenCauseWorld(t, sample.territory, sample.year)
 			// An illness arc may end in a narrower cause than the data's (a stroke is a cardiovascular death in the
 			// tables); count it under the cause it was drawn as.

@@ -1,0 +1,86 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014), not game content: the hooks of ADR 0012 (facts, plan, pursuit, partner) on three cards.
+# The first is drawn only for a Life in the UK at 15 in 1990.
+- id: fx_facts_split
+  status: draft
+  title: "Nhà chia đôi"
+  text: "Cha mẹ ngồi xuống nói chuyện thẳng thắn: hai người sẽ không sống chung nữa. Bạn phải chọn ở với ai."
+  when: 'age == 15 && year == 1990 && territory == "uk" && !facts.parents_divorced && alive.mother > 0 && alive.father > 0'
+  weight: 10000
+  once: true
+  choices:
+    - id: mother
+      label: "Ở với mẹ"
+      outcomes:
+        - weight: 1
+          text: "Bạn xếp đồ sang nhà mới cùng mẹ. Cha hứa sẽ gọi điện mỗi tuần."
+          effects: { happiness: -3 }
+          facts: { set: [parents_divorced], set_values: { lives_with: mother } }
+          plan: { event: fx_facts_next, in_years: 2 }
+    - id: father
+      label: "Ở với cha"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại ngôi nhà cũ cùng cha. Mẹ dọn đi, hứa sẽ thường xuyên về thăm."
+          effects: { happiness: -3 }
+          facts: { set: [parents_divorced], set_values: { lives_with: father } }
+          plan: { event: fx_facts_next, in_years: 2 }
+
+- id: fx_facts_next
+  status: draft
+  title: "Hai năm sau"
+  text: "Hai năm đã trôi qua kể từ ngày nhà chia đôi."
+  when: "false"
+  weight: 1
+  choices:
+    - id: study
+      label: "Dồn sức vào việc học"
+      outcomes:
+        - weight: 1
+          text: "Bạn vùi đầu vào sách vở."
+          effects: { knowledge: 2 }
+          pursuit: { main: study }
+    - id: love
+      label: "Mở lòng với một người mới quen"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể với người ấy về những buổi tối ở nhà mẹ."
+          odds:
+            - { when: 'facts.lives_with == "mother"', mult: 1000, why: "bạn đang sống cùng mẹ" }
+          effects: { happiness: 2 }
+          facts: { set: [dating] }
+          partner: { add: partner }
+          then: fx_facts_commit
+        - weight: 1
+          text: "Bạn kể với người ấy về những buổi tối ở nhà cha."
+          odds:
+            - { when: 'facts.lives_with == "father"', mult: 1000, why: "bạn đang sống cùng cha" }
+          effects: { happiness: 2 }
+          facts: { set: [dating] }
+          partner: { add: partner }
+          then: fx_facts_commit
+
+- id: fx_facts_commit
+  status: draft
+  title: "Cưới không?"
+  text: "Cả hai bắt đầu nghĩ đến chuyện về chung một nhà."
+  when: "facts.dating && alive.partner > 0"
+  weight: 1
+  once: true
+  choices:
+    - id: marry
+      label: "Cưới"
+      outcomes:
+        - weight: 1
+          text: "Hai người chính thức về chung một nhà."
+          effects: { happiness: 3 }
+          facts: { clear: [dating] }
+          partner: { promote: true }
+    - id: part
+      label: "Chia tay"
+      outcomes:
+        - weight: 1
+          text: "Hai người quyết định đường ai nấy đi."
+          effects: { happiness: -3 }
+          facts: { clear: [dating] }
+          partner: { end: true }

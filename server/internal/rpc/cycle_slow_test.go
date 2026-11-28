@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"connectrpc.com/connect"
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -214,11 +215,53 @@ func TestKinClosesBetweenBatches(t *testing.T) {
 	}
 }
 
+// atheismCards is the fixture catalogue of TestDissolvedSoulEntersTheChronicle (ADR 0014): a doubt in youth that
+// leads to the atheism card.
+const atheismCards = `- id: fx_atheism_doubt
+  status: draft
+  title: Nỗi hoài nghi
+  text: Có lẽ sau cái chết chẳng còn gì cả.
+  when: age >= 18 && age <= 30
+  once: true
+  weight: 50
+  choices:
+    - id: ponder
+      label: Theo đuổi nỗi hoài nghi
+      outcomes:
+        - { weight: 1, text: Câu hỏi ấy bám riết không buông., then: fx_atheism_confirm }
+- id: fx_atheism_confirm
+  status: draft
+  title: Từ bỏ mọi đức tin
+  text: Bạn chắc chứ?
+  when: "false"
+  weight: 1
+  choices:
+    - id: confirm
+      label: Tôi chắc chắn
+      outcomes:
+        - { weight: 1, text: Bạn buông bỏ mọi đức tin., atheism: true }
+`
+
+// atheismFixture is the shipped rules with atheismCards as the whole catalogue of random draws, so (almost) every
+// Life confirms atheism, however much shipped content dilutes the shipped atheism card.
+func atheismFixture(t *testing.T) *content.Bundle {
+	t.Helper()
+	files := contentWithout(t, "events/milestones.yml", "events/afterlife_milestones.yml").(fstest.MapFS)
+	files["events/fx_atheism.yml"] = &fstest.MapFile{Data: []byte(atheismCards)}
+	b, err := content.Load(files)
+	if err != nil {
+		t.Fatal(err)
+	}
+	b.KeepDraws(func(e *content.Event) bool { return strings.HasPrefix(e.ID, "fx_") })
+	b.Moments, b.AfterlifeMoments = nil, nil
+	return b
+}
+
 // Dissolution closes a Soul; it then enters the Chronicle with the record of its Life and takes no more
 // actions.
 func TestDissolvedSoulEntersTheChronicle(t *testing.T) {
 	ctx := context.Background()
-	client, setToken, stop := startServer(t)
+	client, setToken, stop := startServerWithContent(t, atheismFixture(t))
 	defer stop()
 	acc, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{DeviceToken: strings.Repeat("c", 40)}))
 	if err != nil {
@@ -231,9 +274,9 @@ func TestDissolvedSoulEntersTheChronicle(t *testing.T) {
 
 	pick := func(d *pb.Decision) string { // confirm deliberate atheism whenever it is offered
 		switch d.EventId {
-		case "atheism_doubt":
+		case "fx_atheism_doubt":
 			return "ponder"
-		case "atheism_confirm":
+		case "fx_atheism_confirm":
 			return "confirm"
 		}
 		return d.Choices[0].Id

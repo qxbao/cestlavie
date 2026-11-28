@@ -5,18 +5,19 @@ import (
 	"testing"
 
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/seedsearch"
 )
 
 // A year that brings a child (or another big event) is marked major with its kind, and a replay of the same
 // seed marks the same years: the mark is derived from state, never from the RNG.
 func TestMajorYearsAreMarkedAndReplayIdentically(t *testing.T) {
-	t.Skip("seed or golden moved with ADR 0013 wave 2; re-pin pending (docs/roadmap.md, final pass step 2)")
 	t.Parallel()
-	c := loadSample(t)
-	played := func() map[int]string {
-		l, err := engine.Start(c, 7, engine.Birth{Year: 1950, Territory: "vietnam_north"})
+	c := loadFixture(t)
+	played := func(seed uint64) map[int]string {
+		l, err := engine.Start(c, seed, engine.Birth{Year: 1950, Territory: "vietnam_north"})
 		if err != nil {
-			t.Fatal(err)
+			t.Error(err)
+			return nil
 		}
 		marked := map[int]string{}
 		for range 120 {
@@ -30,15 +31,17 @@ func TestMajorYearsAreMarkedAndReplayIdentically(t *testing.T) {
 				break
 			}
 			if _, err := l.Choose(p.Choices[0].ID); err != nil {
-				t.Fatal(err)
+				t.Error(err)
+				return nil
 			}
 		}
 		return marked
 	}
-	first, second := played(), played()
-	if len(first) == 0 {
-		t.Fatal("a whole Life brought no big event")
+	seed, ok := seedsearch.First(1, 50, func(seed uint64) bool { return len(played(seed)) > 0 })
+	if !ok {
+		t.Fatal("no whole Life brought a big event")
 	}
+	first, second := played(seed), played(seed)
 	kinds := []string{engine.MajorDeath, engine.MajorIllness, engine.MajorChild, engine.MajorMarriage, engine.MajorDivorce, engine.MajorMigration}
 	for year, kind := range first {
 		if !slices.Contains(kinds, kind) || second[year] != kind {
