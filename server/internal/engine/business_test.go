@@ -1,6 +1,7 @@
 package engine_test
 
 import (
+	"math"
 	"os"
 	"reflect"
 	"slices"
@@ -73,6 +74,62 @@ func TestBusinessFromPlanRowReplays(t *testing.T) {
 		return
 	}
 	t.Fatal("no seed opened a business from the plan row")
+}
+
+// A one-person shop of the first size has no buyer for the business itself: its sale brings only the fittings and
+// stock (business_rules.small_sale_rate), and the sell action says so.
+func TestSmallShopSellsOnlyFittingsAndStock(t *testing.T) {
+	t.Parallel()
+	c := shippedBundle(t)
+	rules := c.Investment.BusinessRules
+	birth := engine.Birth{Year: 1985, Territory: "usa"}
+	for seed := uint64(1); seed <= 60; seed++ {
+		life, err := engine.Start(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var p played
+		p.live(t, life, 22)
+		i := slices.IndexFunc(life.Investments().Options, func(o engine.SpendOption) bool { return o.ID == "explore_business" })
+		if life.Status() == engine.Dead || i < 0 {
+			continue
+		}
+		if _, err := life.Choose(life.Investments().Options[i].ChoiceID); err != nil {
+			t.Fatal(err)
+		}
+		for life.Status() != engine.Dead && life.Age() < 27 && len(life.Investments().Businesses) == 0 {
+			life.Advance()
+			if life.Status() == engine.Dead {
+				break
+			}
+			d := life.Pending()
+			pick := d.Choices[0].ID
+			for _, ch := range d.Choices {
+				if ch.Label == "Tự làm một mình" {
+					pick = ch.ID
+				}
+			}
+			if _, err := life.Choose(pick); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if life.Status() == engine.Dead || len(life.Investments().Businesses) == 0 {
+			continue
+		}
+		b := life.Investments().Businesses[0]
+		if b.Size != 1 || b.Staff != 0 {
+			continue
+		}
+		for _, a := range b.Actions {
+			if a.Verb == "sell" {
+				if a.Title != rules.SmallSaleTitle || math.Abs(a.Amount-b.Value*rules.SmallSaleRate) > 1e-6 {
+					t.Fatalf("a small shop's sale = %q %.4f, want %q %.4f", a.Title, a.Amount, rules.SmallSaleTitle, b.Value*rules.SmallSaleRate)
+				}
+				return
+			}
+		}
+	}
+	t.Fatal("no seed opened a one-person shop")
 }
 
 // Spend & invest carries exact deltas, a group key per variant and the "Lối sống" settings, all replayable.

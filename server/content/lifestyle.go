@@ -55,6 +55,7 @@ func (b *Bundle) checkLifestyle(bad func(error), checkID func(kind, id, title st
 		!positiveFinite(r.StaffWage) || !positiveFinite(r.StaffCapacity) || !positiveFinite(r.PartTime) || r.PartTime > 1 ||
 		!(0 < r.SellRate && r.SellRate <= 1) || !(0 < r.CloseRecovery && r.CloseRecovery <= 1) || !(0 < r.BorrowRatio && r.BorrowRatio < 1) ||
 		r.ExperienceYears < 1 || r.RecessionDrop <= 0 || r.ExperienceCut < 0 || r.SkillCut < 0 || r.EducationCut < 0 ||
+		!(0 < r.SmallSaleRate && r.SmallSaleRate <= r.SellRate) || r.SmallSaleTitle == "" || r.SmallSaleText == "" ||
 		len(r.GoodYear) == 0 || len(r.HardYear) == 0 || len(r.FirstYearFailure) == 0 {
 		bad(fmt.Errorf("business_rules is incomplete or out of range (one stage name per size up to leading_size, lines, shares in (0,1])"))
 	}

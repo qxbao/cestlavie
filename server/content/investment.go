@@ -119,6 +119,11 @@ type BusinessRules struct {
 	PartTime         float64  `yaml:"part_time"`          // the capacity of an owner who also holds a job
 	SellRate         float64  `yaml:"sell_rate"`          // the share of its value a sale brings
 	CloseRecovery    float64  `yaml:"close_recovery"`     // the share of its value a closure gives back
+	// A one-person shop of the first size has no buyer for the business itself: a sale brings only its fittings and
+	// stock, SmallSaleRate of the value (at most SellRate), with SmallSaleTitle on the sell action.
+	SmallSaleRate  float64 `yaml:"small_sale_rate"`
+	SmallSaleTitle string  `yaml:"small_sale_title"`
+	SmallSaleText  string  `yaml:"small_sale_text"` // {title} is the business
 	BorrowRatio      float64  `yaml:"borrow_ratio"`       // the share of its value that can be borrowed against it
 	RaidHeat         float64  `yaml:"raid_heat"`          // raid risk added by each Heat point of a dark business
 	OfferSize        int      `yaml:"offer_size"`         // how many types the offer card lists

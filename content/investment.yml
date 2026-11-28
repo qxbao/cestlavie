@@ -122,6 +122,9 @@ business_rules:
   part_time: 0.6
   sell_rate: 0.85
   close_recovery: 0.3
+  small_sale_rate: 0.4
+  small_sale_title: "Bán đồ đạc và hàng tồn"
+  small_sale_text: "Cửa tiệm nhỏ một người làm không có ai muốn mua cả cơ sở, nên {title} chỉ bán được đồ đạc và hàng tồn."
   borrow_ratio: 0.5
   raid_heat: 0.0008
   offer_size: 4
@@ -487,10 +490,40 @@ spends:
     hint: "Miễn phí. Năm sau sẽ có thẻ gợi ý những nghề làm ăn hợp với bạn."
     status: draft
     scene: [market, desk]
-    when: 'age >= 18'
+    when: 'age >= 18 && !(abroad && facts.status_abroad == "worker")' # a visa tied to an employer forbids starting a business
     price: 0
     max_per_year: 1
     plan: {event: business_offer, in_years: 1}
+  - id: look_for_other_job
+    title: "Tìm việc khác"
+    text: "Bạn nhắn người quen, xem tin tuyển người và thử gõ cửa vài chỗ khác."
+    hint: "Miễn phí. Năm sau sẽ có tin về chỗ làm khác. Sau mỗi lần tìm, bạn phải đợi vài năm mới tìm tiếp được."
+    status: draft
+    scene: [desk]
+    when: 'age >= 18 && age <= 62 && !retired && !in_prison && !facts.job_search_rest'
+    price: 0
+    max_per_year: 1
+    plan: {event: job_search_result, in_years: 1}
+  - id: try_dream_job
+    title: "Thử sức với công việc từng mong muốn"
+    text: "Bạn gạt chuyện lương lậu sang một bên và gửi hồ sơ vào chỗ mình vẫn mơ ước từ lâu."
+    hint: "Miễn phí. Năm sau sẽ có tin trả lời. Sau mỗi lần thử, bạn phải đợi vài năm mới thử lại được."
+    status: draft
+    scene: [desk]
+    when: 'age >= 18 && age <= 50 && !retired && !in_prison && !facts.job_search_rest'
+    price: 0
+    max_per_year: 1
+    plan: {event: dream_job_try, in_years: 1}
+  - id: study_civil_service
+    title: "Ôn thi công chức"
+    text: "Bạn dành một năm ôn đề, mượn sách cũ và hỏi người đã đỗ trước."
+    hint: "Miễn phí. Năm sau bạn sẽ ngồi vào phòng thi, và chỉ thi được đến một độ tuổi nhất định."
+    status: draft
+    scene: [desk]
+    when: 'age >= 18 && age <= 34 && !facts.civil_pass && !retired && ((territory startsWith "vietnam" && year >= 1946) || (territory == "china" && year >= 1994) || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992))'
+    price: 0
+    max_per_year: 1
+    plan: {event: civil_exam, in_years: 1}
   - id: trip_friends
     title: "Đi chơi xa cùng bạn bè"
     text: "Cả nhóm cùng đi một chuyến, về ai cũng nhẹ người."
@@ -766,7 +799,7 @@ spends:
     text: "Bạn hỏi thăm người quen, đọc thông báo và xem nơi nào còn mở cửa cho người như mình."
     status: draft
     scene: [desk]
-    when: 'age >= 16 && year >= 1946 && facts.migrated == "" && facts.abroad_route == ""'
+    when: 'age >= 16 && year >= 1946 && facts.migrated == "" && facts.abroad_route == "" && !facts.entry_bar'
     price: 0
     max_per_year: 1
     plan: {event: abroad_scout, in_years: 1}

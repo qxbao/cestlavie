@@ -263,7 +263,7 @@ type Outcome struct {
 	Branch string `yaml:"branch"`
 	// Atheism is the confirmed, deliberate rejection of every Faith: the Life ends in Dissolution.
 	Atheism    bool   `yaml:"atheism"`
-	Employment string `yaml:"employment"` // demote or dismiss the current Occupation
+	Employment string `yaml:"employment"` // demote, dismiss or search (open the job board) for the current Occupation
 	Credential string `yaml:"credential"`
 	MoveTo     string `yaml:"move_to"` // destination Territory of a successful move
 	// Facts sets and clears Life facts; Plan schedules a card for a later year; Pursuit sets the Pursuit;
@@ -274,6 +274,8 @@ type Outcome struct {
 	Partner *PartnerHook `yaml:"partner"`
 	// Kin changes the attachment of the closest living Figure of a role, or estranges or reconciles with them.
 	Kin []KinHook `yaml:"kin"`
+	// Business sells, closes or opens a business (arc extensions, business.go).
+	Business *BusinessHook `yaml:"business"`
 	// Retire ends or changes the working life: "retire", "forced" or "part_time" (late_life.go).
 	Retire string `yaml:"retire"`
 	// Death ends the Life with this cause right after the choice. Only "assisted_dying" is allowed, and only on a
@@ -665,7 +667,7 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	if len(e.Realms) != 0 && len(o.AssetLoss)+len(o.BusinessLoss) != 0 {
 		errs = append(errs, fmt.Errorf("event %q %s: ownership effects require a Life card", eventID, where))
 	}
-	if o.Employment != "" && o.Employment != "demote" && o.Employment != "dismiss" {
+	if o.Employment != "" && o.Employment != "demote" && o.Employment != "dismiss" && o.Employment != "search" {
 		errs = append(errs, fmt.Errorf("event %q %s: unknown employment effect %q", eventID, where, o.Employment))
 	}
 	if o.Credential != "" && b.Credential(o.Credential) == nil {
@@ -739,6 +741,14 @@ func (b *Bundle) checkHooks(e *Event, where string, o *Outcome) []error {
 	errs = append(errs, b.checkPursuitHook(e, at, o.Pursuit)...)
 	errs = append(errs, b.checkPartnerHook(at, o.Partner)...)
 	errs = append(errs, b.checkKinHooks(at, o.Kin)...)
+	if o.Business != nil {
+		if err := o.Business.validate(b); err != nil {
+			errs = append(errs, fmt.Errorf("%s: %w", at, err))
+		}
+		if len(e.Realms) != 0 {
+			errs = append(errs, fmt.Errorf("%s: business effects require a Life card", at))
+		}
+	}
 	if o.Retire != "" && !slices.Contains([]string{RetireFull, RetireForced, RetirePartTime}, o.Retire) {
 		errs = append(errs, fmt.Errorf("%s: retire %q is not one of retire, forced, part_time", at, o.Retire))
 	}

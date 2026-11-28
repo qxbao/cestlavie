@@ -1,0 +1,568 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Emigration arc, extensions (ADR 0013 decision 8, part B): a licence earned at home is not valid abroad and is
+# re-earned by a yearly exam card until it is passed (credentials.yml reads facts.licence_abroad); the family waits at
+# home or comes along, a child may stay with the grandparents; migrant-worker abuse with ways out; a deportation bars
+# the way back for some years; a move on to a third country; a return with grown children who stay abroad.
+# Draft: only a human approves.
+
+# --- Licences re-earned abroad ---------------------------------------------------------------------------------------
+- id: abroad_licence_medicine
+  status: draft
+  title: "Bằng y chưa được công nhận"
+  text: "Tấm bằng y bạn mang theo vẫn nằm nguyên trong cặp, nhưng ở đây người ta không cho bạn đứng ở giường bệnh. Muốn hành nghề lại, bạn phải thi lấy giấy phép của nước này."
+  when: 'abroad && !facts.licence_abroad && facts.field == "medicine" && facts.edu in ["bachelor", "master", "doctorate"] && facts.status_abroad != "student" && age <= 62'
+  scene: [desk, night]
+  weight: 6
+  choices:
+    - id: sit_exam
+      label: "Dành cả năm ôn thi lấy giấy phép hành nghề"
+      outcomes:
+        - weight: 3
+          text: "Bạn học sau mỗi ca làm ở chỗ khác, và tên bạn có trong danh sách đỗ. Từ nay bạn được khoác lại chiếc áo blouse, ở một bệnh viện mà ngôn ngữ vẫn còn lạ tai."
+          effects: { happiness: 4, knowledge: 2, money: -0.03 }
+          skills: { scholarship: 2 }
+          facts: { set: [licence_abroad] }
+          employment: search
+          odds:
+            - { when: 'skills.scholarship >= 30', mult: 1.6, why: "bạn có nền học vấn vững để ôn lại từ đầu" }
+            - { when: 'years_here >= 3', mult: 1.3, why: "bạn đã quen tiếng và cách hỏi bệnh ở đây" }
+            - { when: 'age >= 50', mult: 0.6, why: "học lại từ đầu ở tuổi này nặng hơn nhiều" }
+        - weight: 3
+          bad: true
+          text: "Bạn trượt một phần thi, đúng phần nói chuyện với người bệnh bằng ngoại ngữ. Lệ phí đã mất, và bạn phải đợi một kỳ nữa."
+          effects: { happiness: -3, money: -0.03 }
+    - id: other_work
+      label: "Làm việc khác để có tiền, chưa dám thi"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận việc lau dọn và phụ việc ở một phòng khám. Lương đủ sống, nhưng mỗi lần thấy người ta mặc áo blouse đi ngang, bạn lại nhớ đến tấm bằng trong cặp."
+          effects: { money: 0.02, happiness: -2 }
+        - weight: 1
+          text: "Một người cùng quê cho bạn làm phụ việc ở cửa hàng thuốc của họ. Bạn học thêm tên thuốc bằng tiếng bản xứ qua từng đơn."
+          effects: { money: 0.02 }
+          skills: { scholarship: 1 }
+
+- id: abroad_licence_care
+  status: draft
+  title: "Hồ sơ hành nghề phải làm lại"
+  text: "Bạn từng lo thuốc men và chăm người bệnh ở quê. Ở đây người ta nói muốn đứng quầy thuốc hay vào phòng bệnh, bạn phải nộp hồ sơ, thi và thực tập lại từ đầu."
+  when: 'abroad && !facts.licence_abroad && facts.field == "medicine" && facts.edu in ["bachelor", "master", "doctorate"] && facts.status_abroad != "student" && age <= 58'
+  scene: [desk]
+  weight: 3
+  choices:
+    - id: retrain
+      label: "Nộp hồ sơ, thi và thực tập lại"
+      outcomes:
+        - weight: 3
+          text: "Sau một năm thi và thực tập có người kèm, bạn nhận giấy phép. Việc đầu tiên bạn làm là gửi ảnh tấm giấy phép về cho người nhà."
+          effects: { happiness: 4, money: -0.02 }
+          skills: { scholarship: 1 }
+          facts: { set: [licence_abroad] }
+          employment: search
+          odds:
+            - { when: 'skills.scholarship >= 25', mult: 1.4, why: "bạn nhớ chắc kiến thức chuyên môn" }
+        - weight: 2
+          bad: true
+          text: "Hồ sơ của bạn bị trả lại vì thiếu một giấy xác nhận từ trường cũ ở quê, mà trường ấy đã đổi tên và đổi địa chỉ. Bạn mất cả năm đi xin lại."
+          effects: { happiness: -3, money: -0.02 }
+    - id: give_up_licence
+      label: "Làm việc khác, không thi lại nữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận một công việc ổn định ở ngành khác. Bạn nói với mình rằng đây chỉ là tạm thời, và biết rằng chữ tạm thời ấy đã kéo dài."
+          effects: { money: 0.03, happiness: -2 }
+          facts: { set: [licence_abroad] }
+
+- id: abroad_licence_law
+  status: draft
+  title: "Bằng luật ở đây không có giá trị"
+  text: "Mọi điều bạn học về luật ở quê giờ chỉ còn là một cách nghĩ. Ở đây, muốn đứng ra bào chữa hay ký tên vào hồ sơ, bạn phải thi lại bằng luật của nước này."
+  when: 'abroad && !facts.licence_abroad && facts.field == "law" && facts.edu in ["bachelor", "master", "doctorate"] && facts.status_abroad != "student" && age <= 60'
+  scene: [desk, ledger]
+  weight: 6
+  choices:
+    - id: sit_bar
+      label: "Ôn thi lấy chứng chỉ hành nghề luật"
+      outcomes:
+        - weight: 3
+          text: "Bạn đọc lại từng bộ luật mới, và sau kỳ thi cuối, tên bạn nằm trong danh sách đỗ. Một văn phòng luật nhỏ nhận bạn vào làm."
+          effects: { happiness: 4, knowledge: 2, money: -0.03 }
+          skills: { persuasion: 2 }
+          facts: { set: [licence_abroad] }
+          employment: search
+          odds:
+            - { when: 'skills.scholarship >= 30', mult: 1.5, why: "bạn có nền học vấn vững để đọc lại luật từ đầu" }
+            - { when: 'years_here >= 3', mult: 1.3, why: "bạn đã quen cách người ở đây viết và nói về luật" }
+        - weight: 3
+          bad: true
+          text: "Bạn trượt môn luật tố tụng vì đọc đề chậm. Mất lệ phí, và bạn phải đợi kỳ thi sau."
+          effects: { happiness: -3, money: -0.03 }
+    - id: clerk_meanwhile
+      label: "Làm việc khác để có tiền trong lúc chờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận làm văn thư cho một công ty vận tải, giấy tờ nào cũng qua tay bạn. Lương không cao, nhưng bạn học thêm được nhiều chữ chuyên ngành."
+          effects: { money: 0.02 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          text: "Một văn phòng nhận bạn làm phụ việc giấy tờ cho người cùng quê. Có người nhờ bạn dịch thư pháp lý bằng tiếng mẹ đẻ và trả tiền công."
+          effects: { money: 0.03, relations: 1 }
+
+# --- Family: wait at home or come along ------------------------------------------------------------------------------
+- id: abroad_family_decision
+  status: draft
+  title: "Người nhà đi cùng hay ở lại?"
+  text: "Bạn đã có chỗ ở và việc làm, dù chưa vững. Giờ phải quyết định xem người thân đi cùng bạn, hay ở lại quê chờ đến khi bạn đủ điều kiện."
+  when: 'abroad && years_here <= 2 && (alive.spouse > 0 || alive.child > 0) && !facts.family_left && !facts.child_with_grandparents'
+  scene: [hearth, night]
+  weight: 6
+  once: true
+  choices:
+    - id: bring_all
+      label: "Đưa cả nhà sang cùng"
+      outcomes:
+        - weight: 3
+          text: "Cả nhà dọn sang, chen chúc trong một căn phòng thuê. Chật và thiếu thốn, nhưng mỗi tối bàn ăn vẫn đủ người."
+          effects: { money: -0.12, relations: 3, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Giấy tờ cho người nhà đến chậm hơn dự tính. Bạn phải thuê nhà rộng hơn trước rồi mới thấy họ đến."
+          effects: { money: -0.18, happiness: -2 }
+    - id: wait_home
+      label: "Để người bạn đời và các con ở lại quê chờ"
+      when: 'alive.spouse > 0 || alive.child > 0'
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi tiền về mỗi tháng, người nhà ở lại trông nhà. Hai bên hẹn nhau rồi sẽ đoàn tụ, không ai dám hỏi đến bao giờ."
+          effects: { money: 0.03, relations: -2, happiness: -2 }
+          facts: { set: [family_left] }
+          kin: [{ role: spouse, bond: -3 }]
+          plan: { event: abroad_family_join, in_years: 3 }
+    - id: child_with_grandparents
+      label: "Để con ở quê với ông bà"
+      when: 'alive.child > 0 && (alive.mother > 0 || alive.father > 0)'
+      outcomes:
+        - weight: 1
+          text: "Con ở lại trong căn nhà bạn lớn lên, có ông bà trông. Ngày bạn đi, đứa trẻ chưa hiểu hết chuyện gì đang xảy ra, chỉ biết bám vào vạt áo bạn."
+          effects: { money: 0.03, happiness: -4, relations: -2 }
+          facts: { set: [child_with_grandparents] }
+          kin: [{ role: child, bond: -5 }]
+          plan: { event: abroad_family_join, in_years: 4 }
+
+- id: abroad_family_apart_year
+  status: draft
+  title: "Một năm xa nhà"
+  text: "Bàn ăn một mình, chiếc điện thoại đặt cạnh bát cơm. Bạn đếm thời gian theo những lần được nghe giọng người ở nhà."
+  when: 'abroad && facts.family_left && (alive.spouse > 0 || alive.child > 0)'
+  scene: [night, hearth]
+  weight: 5
+  small: true
+  choices:
+    - id: send_more
+      label: "Làm thêm giờ để gửi nhiều tiền về"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhận thêm ca cuối tuần. Tiền gửi về nhiều hơn, còn bạn ăn uống qua loa, ngủ ít hơn."
+          effects: { money: 0.05, health: -2, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Làm quá sức khiến bạn ngã bệnh vài tuần. Người nhà nhận tin muộn và hoảng hơn bạn nghĩ."
+          effects: { money: -0.03, health: -4, happiness: -2 }
+    - id: save_visit
+      label: "Dành tiền mua vé về thăm cả nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn về được một tuần, đủ để bế con, ngồi ăn cơm mẹ nấu và nghe những chuyện nhỏ nhặt đã xảy ra trong nhà mà bạn chưa kịp biết."
+          effects: { money: -0.1, happiness: 4, relations: 3 }
+          kin: [{ role: spouse, bond: 4 }, { role: child, bond: 4 }]
+    - id: plan_join
+      label: "Lo hồ sơ cho người nhà sang sớm"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi hỏi, gom giấy tờ và nộp hồ sơ. Từ nay mỗi lá thư của cơ quan nhập cư là một lần tim đập nhanh."
+          effects: { money: -0.04 }
+          plan: { event: abroad_family_join, in_years: 2 }
+
+- id: abroad_child_grandparents_year
+  status: draft
+  title: "Con lớn lên ở xa bạn"
+  text: "Qua màn hình điện thoại, con gọi bạn bằng một cái tên lạ, như gọi một người họ hàng xa. Đứa trẻ đã quen với giọng ông bà hơn giọng bạn."
+  when: 'abroad && facts.child_with_grandparents && alive.child > 0 && (alive.mother > 0 || alive.father > 0)'
+  scene: [night, hearth]
+  weight: 5
+  small: true
+  choices:
+    - id: bring_child
+      label: "Đưa con sang ở với mình"
+      outcomes:
+        - weight: 2
+          text: "Con sang trong một chuyến bay dài, ôm chặt con gấu bông. Những tuần đầu con khóc mỗi đêm vì nhớ ông bà, rồi dần quen."
+          effects: { money: -0.08, relations: 2, happiness: 2 }
+          facts: { clear: [child_with_grandparents] }
+          kin: [{ role: child, bond: 6 }]
+        - weight: 1
+          bad: true
+          text: "Con không chịu rời ông bà và cứ khóc đòi về. Bạn đành đưa con về lại quê, lòng nặng trĩu."
+          effects: { money: -0.08, happiness: -4 }
+    - id: keep_there
+      label: "Để con ở thêm một thời gian"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi quà và học phí về, hứa hè sau sẽ về thăm. Con nhận quà rất ngoan, nhưng không còn chạy ra đón bạn như trước."
+          effects: { money: -0.03, happiness: -3 }
+          kin: [{ role: child, bond: -4 }]
+
+- id: abroad_family_join
+  status: draft
+  title: "Ngày đoàn tụ"
+  text: "Những giấy tờ chờ bao lâu giờ đã đủ. Người nhà được phép sang, và bạn đứng ở cổng đến nhìn từng người đi ra."
+  when: "false"
+  still: 'abroad && (facts.family_left || facts.child_with_grandparents)'
+  scene: [city, day]
+  weight: 1
+  outcomes:
+    - weight: 3
+      text: "Người nhà bước ra, gầy hơn bạn nhớ nhưng vẫn cười. Cả nhà ôm nhau giữa dòng người xô đẩy, và không ai nói được nên lời."
+      effects: { happiness: 6, relations: 4, money: -0.06 }
+      facts: { clear: [family_left, child_with_grandparents] }
+      kin: [{ role: spouse, bond: 8 }, { role: child, bond: 8 }]
+    - weight: 1
+      bad: true
+      text: "Hồ sơ của người nhà lại bị hoãn thêm một năm vì thiếu một giấy xác nhận. Bạn nhận tin qua điện thoại, rồi ngồi lặng bên bàn ăn."
+      effects: { happiness: -4, money: -0.02 }
+      plan: { event: abroad_family_join, in_years: 2 }
+      odds:
+        - { when: 'facts.status_abroad == "irregular"', mult: 3, why: "bạn không có giấy tờ hợp lệ để bảo lãnh" }
+
+# --- Migrant-worker abuse, with ways out -----------------------------------------------------------------------------
+- id: abroad_fee_debt
+  status: draft
+  sensitive: true
+  heavy: [abuse]
+  title: "Món nợ phí môi giới"
+  text: "Công ty môi giới đã thu của bạn một khoản lớn để đưa bạn sang đây. Bạn mới nhận ra phần lớn lương mấy tháng đầu sẽ đi vào khoản nợ ấy."
+  when: 'abroad && facts.status_abroad == "worker" && years_here <= 3 && !facts.recruitment_debt && age <= 50'
+  scene: [ledger, night]
+  weight: 5
+  once: true
+  choices:
+    - id: work_it_off
+      label: "Làm thêm giờ để trả cho xong"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhận mọi ca người khác bỏ, ăn mì gói qua ngày. Sổ nợ mỏng dần, nhưng cơ thể bạn mòn đi theo."
+          effects: { money: 0.02, health: -3, happiness: -2 }
+          facts: { set: [recruitment_debt] }
+          plan: { event: abroad_fee_paid_off, in_years: 3 }
+        - weight: 1
+          bad: true
+          text: "Mỗi tháng người môi giới lại cộng thêm một khoản phí mới mà bạn không nhớ đã ký. Nợ không giảm, và bạn không có cách nào chứng minh."
+          effects: { money: -0.04, happiness: -4 }
+          facts: { set: [recruitment_debt] }
+          plan: { event: abroad_fee_paid_off, in_years: 5 }
+    - id: ask_labour_office
+      label: "Nhờ cơ quan lao động và hội đồng hương xem lại hợp đồng"
+      outcomes:
+        - weight: 2
+          text: "Hội đồng hương dẫn bạn đến một tổ chức giúp lao động nhập cư. Họ chỉ ra khoản phí vượt mức cho phép và giúp bạn đòi lại một phần."
+          effects: { money: 0.04, happiness: 3, relations: 2 }
+          odds:
+            - { when: 'relations >= 40', mult: 1.5, why: "bạn có người đồng hương đứng ra giúp" }
+        - weight: 1
+          bad: true
+          text: "Người môi giới biết bạn đi hỏi, nhắn rằng sẽ báo chủ cho bạn nghỉ việc. Bạn rút đơn và im lặng, nợ vẫn còn nguyên."
+          effects: { happiness: -4, money: -0.02 }
+          facts: { set: [recruitment_debt] }
+          plan: { event: abroad_fee_paid_off, in_years: 4 }
+
+- id: abroad_fee_paid_off
+  status: draft
+  title: "Sổ nợ đóng lại"
+  text: "Đến một ngày, người môi giới nói bằng giọng khô khốc rằng khoản nợ của bạn đã hết. Bạn đứng nhìn tờ giấy xác nhận rất lâu, chưa tin đó là thật."
+  when: "false"
+  still: 'facts.recruitment_debt'
+  scene: [ledger, day]
+  weight: 1
+  outcomes:
+    - weight: 1
+      text: "Từ nay tiền lương là của bạn. Bạn dọn ra khỏi phòng chung, mua cho mình một bữa cơm tử tế, rồi gọi về nói với người nhà rằng mọi việc đã qua."
+      effects: { happiness: 5, money: 0.02 }
+      facts: { clear: [recruitment_debt] }
+
+- id: abroad_passport_held
+  status: draft
+  sensitive: true
+  heavy: [abuse]
+  title: "Hộ chiếu bị chủ giữ"
+  text: "Chủ chỗ làm nói giữ hộ chiếu của bạn cho an toàn, cùng với của cả tổ. Có người xin lại một lần và bị cho nghỉ ca. Từ hôm đó, không ai hỏi lại nữa."
+  when: 'abroad && facts.status_abroad == "worker" && years_here <= 4 && !facts.passport_held && age <= 55'
+  scene: [night, desk]
+  weight: 4
+  once: true
+  choices:
+    - id: ask_embassy
+      label: "Âm thầm liên hệ đại sứ quán hoặc tổ chức giúp lao động"
+      outcomes:
+        - weight: 2
+          text: "Một người ở tổ chức giúp lao động nói giữ hộ chiếu của người khác là trái luật. Họ cùng bạn nói chuyện với chủ, và hộ chiếu trở lại tay bạn."
+          effects: { happiness: 5, relations: 2 }
+          odds:
+            - { when: 'relations >= 40', mult: 1.4, why: "bạn có người đồng hương đi cùng làm chứng" }
+        - weight: 1
+          bad: true
+          text: "Chủ biết bạn đi hỏi, quát bạn trước cả tổ rồi giữ lương tháng đó. Bạn phải nhận lỗi để yên chuyện."
+          effects: { money: -0.04, happiness: -4 }
+          facts: { set: [passport_held] }
+          plan: { event: abroad_passport_back, in_years: 2 }
+    - id: ask_group
+      label: "Cùng cả tổ xin lại giấy tờ"
+      outcomes:
+        - weight: 1
+          text: "Cả tổ đứng cạnh nhau. Chủ ngại mất người làm nên đành trả giấy tờ, kèm lời dặn đừng làm ầm lên."
+          effects: { relations: 3, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Cả tổ bị gọi lên từng người một. Vài người bị cho thôi việc, bạn giữ được việc nhưng ai cũng tránh nhìn bạn."
+          effects: { relations: -3, happiness: -3 }
+          facts: { set: [passport_held] }
+          plan: { event: abroad_passport_back, in_years: 3 }
+    - id: stay_silent
+      label: "Im lặng, làm hết hợp đồng"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm hết hợp đồng mà không có giấy tờ trong tay, lúc nào cũng thấy mình không thể đi đâu. Đêm đêm bạn nằm tính ngày."
+          effects: { happiness: -4, health: -1 }
+          facts: { set: [passport_held] }
+          plan: { event: abroad_passport_back, in_years: 3 }
+
+- id: abroad_passport_back
+  status: draft
+  sensitive: true
+  title: "Hộ chiếu về lại tay"
+  text: "Hết hạn hợp đồng, chủ ném chiếc túi nhựa đựng giấy tờ lên bàn như chuyện chẳng có gì. Bạn mở ra, lật từng trang."
+  when: "false"
+  still: 'facts.passport_held'
+  scene: [desk, day]
+  weight: 1
+  outcomes:
+    - weight: 1
+      text: "Đủ cả. Bạn cầm cuốn hộ chiếu thật chặt, ra khỏi cổng, rồi mới hiểu mình đã nín thở suốt từ nãy."
+      effects: { happiness: 4 }
+      facts: { clear: [passport_held] }
+
+- id: abroad_scam_offer
+  status: draft
+  sensitive: true
+  heavy: [abuse]
+  title: "Lời mời việc nhẹ lương cao"
+  text: "Một người quen qua mạng nhắn tin: việc văn phòng ở một thành phố gần biên giới, lương gấp nhiều lần chỗ bạn đang làm, vé máy bay do họ trả. Càng đọc, bạn càng thấy có điều gì đó không khớp."
+  when: 'year >= 2015 && age >= 18 && age <= 45 && (abroad || territory startsWith "vietnam")'
+  scene: [desk, night]
+  weight: 3
+  once: true
+  choices:
+    - id: check_it
+      label: "Tra địa chỉ công ty và hỏi người từng đi"
+      outcomes:
+        - weight: 3
+          text: "Bạn tìm ra những lời cảnh báo về chính cái tên ấy: người đi rồi bị giữ hộ chiếu, bị bắt gọi điện lừa người khác. Bạn chặn tài khoản và báo cho người quen cùng quê."
+          effects: { happiness: 2, relations: 1 }
+          skills: { scholarship: 1 }
+          odds:
+            - { when: 'knowledge >= 50', mult: 1.4, why: "bạn biết cách kiểm tra một lời mời việc" }
+        - weight: 1
+          text: "Bạn không tìm ra điều gì rõ ràng, nhưng linh cảm bảo bạn dừng lại. Bạn không trả lời nữa."
+          effects: { happiness: 1 }
+    - id: decline
+      label: "Từ chối, không trả lời nữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn không trả lời nữa. Vài tuần sau, người ta đăng tin cảnh báo về một đường dây cùng cách mời, và bạn thấy lạnh người."
+          effects: { happiness: 1 }
+    - id: take_the_offer
+      label: "Nhận lời, đi thử một thời gian"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Nơi bạn đến không có văn phòng nào như lời hứa. Người ta thu giữ giấy tờ, bắt bạn làm việc suốt ngày với những khoản nợ đã ghi sẵn. Phải mất rất lâu, bạn mới nhờ một tổ chức cứu trợ đưa được về."
+          effects: { happiness: -10, health: -6, money: -0.1 }
+          odds:
+            - { when: 'skills.deception >= 20', mult: 0.7, why: "bạn nhìn ra một số điều lừa dối ngay từ đầu" }
+
+# --- Deportation bars the way back -----------------------------------------------------------------------------------
+- id: abroad_entry_bar
+  status: draft
+  sensitive: true
+  title: "Lệnh cấm nhập cảnh"
+  text: "Giấy trục xuất kèm một dòng chữ nhỏ: bạn không được xin nhập cảnh lại trong nhiều năm. Bạn đọc đi đọc lại câu đó, như thể đọc nhiều lần thì nó sẽ đổi."
+  when: '!abroad && facts.deported && !facts.entry_bar'
+  scene: [desk, night]
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cất tờ giấy vào ngăn kéo. Người nhà ở bên kia không còn có thể trông vào bạn, và bạn cũng không thể sang với họ."
+      effects: { happiness: -4, relations: -2 }
+      facts: { set: [entry_bar], clear: [family_left, child_with_grandparents, recruitment_debt, passport_held, licence_abroad] }
+      plan: { event: abroad_entry_bar_end, in_years: 5 }
+
+- id: abroad_entry_bar_end
+  status: draft
+  title: "Hết hạn cấm"
+  text: "Đến năm nay, lệnh cấm nhập cảnh trong hồ sơ của bạn đã hết hạn."
+  when: "false"
+  still: 'facts.entry_bar'
+  scene: [desk, day]
+  weight: 1
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc lại tờ thông báo hai lần. Đường đi vẫn còn khó, nhưng giờ nó không còn bị khóa."
+      effects: { happiness: 3 }
+      facts: { clear: [entry_bar] }
+
+- id: abroad_wedding_far
+  status: draft
+  title: "Đám cưới xem từ xa"
+  text: "Nhà có đám cưới, mà bạn không về được. Họ hàng bật điện thoại cho bạn xem, giữa tiếng nhạc và tiếng chén đũa."
+  when: '!abroad && facts.entry_bar && (alive.sibling > 0 || alive.child > 0) && age >= 25'
+  scene: [night, hearth]
+  weight: 6
+  once: true
+  choices:
+    - id: watch
+      label: "Ngồi xem đến hết buổi lễ"
+      outcomes:
+        - weight: 1
+          text: "Bạn xem từng khung hình, nghe mẹ nói câu chúc phúc, nhìn người nhà nâng ly. Lúc màn hình tắt, căn phòng của bạn im đến mức nghe được tiếng quạt."
+          effects: { happiness: -3, relations: 2 }
+    - id: send_gift
+      label: "Gửi phong bì và một lá thư dài"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhờ người quen mang phong bì đến, kèm lá thư viết tay. Hôm sau có người kể lại là cả nhà đọc to lá thư trong bữa tiệc."
+          effects: { money: -0.04, relations: 3, happiness: 1 }
+
+- id: abroad_bar_birth_far
+  status: draft
+  title: "Cháu chào đời ở bên kia"
+  text: "Tin vui đến trong một cuộc gọi lúc nửa đêm: nhà có thêm một đứa trẻ. Bạn nghe tiếng khóc đầu tiên của nó qua điện thoại, ở một đất nước mà bạn chưa được phép đặt chân đến."
+  when: '!abroad && facts.entry_bar && (alive.sibling > 0 || alive.child > 0)'
+  scene: [night, hearth]
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi đến sáng, viết lá thư gửi cho đứa bé, hứa rằng một ngày nào đó mình sẽ gặp. Bạn cất tờ giấy vào cạnh lệnh cấm nhập cảnh."
+      effects: { happiness: 1, relations: 2 }
+
+# --- Moving on, and coming back --------------------------------------------------------------------------------------
+- id: abroad_third_country
+  status: draft
+  title: "Đi tiếp sang một nước khác"
+  text: "Sau nhiều năm, những cơ hội ở đây không còn như ngày đầu. Có người cùng quê nói chỗ khác lương tốt hơn, giấy tờ dễ hơn. Bạn thấy lại cảm giác muốn thu dọn va li."
+  when: 'abroad && facts.migrated != "" && years_here >= 6 && age >= 25 && age <= 55 && !facts.third_move && facts.status_abroad != "irregular" && !facts.passport_held'
+  scene: [city, night]
+  weight: 3
+  once: true
+  choices:
+    - id: to_uk
+      label: "Sang Anh"
+      when: 'facts.migrated != "uk" && origin != "uk"'
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp hồ sơ, đợi vài tháng rồi lên chuyến tàu sang Anh. Bạn lại phải học một lần nữa cách xếp hàng, cách chào và cách hỏi đường."
+          effects: { money: -0.12, happiness: -1 }
+          move_to: uk
+          facts: { set_values: { migrated: uk, status_abroad: worker }, set: [third_move], clear: [licence_abroad] }
+          then: abroad_first_year_uk
+          plan: { event: abroad_residence, in_years: 5 }
+    - id: to_usa
+      label: "Sang Mỹ"
+      when: 'facts.migrated != "usa" && origin != "usa"'
+      outcomes:
+        - weight: 1
+          text: "Bạn gom giấy tờ và tiền vé rồi sang Mỹ. Ở chỗ mới, mọi thứ đều lớn hơn, đắt hơn và nhanh hơn chỗ bạn vừa rời đi."
+          effects: { money: -0.12, happiness: -1 }
+          move_to: usa
+          facts: { set_values: { migrated: usa, status_abroad: worker }, set: [third_move], clear: [licence_abroad] }
+          then: abroad_first_year_usa
+          plan: { event: abroad_residence, in_years: 4 }
+    - id: to_russia
+      label: "Sang Nga"
+      when: 'facts.migrated != "russia" && origin != "russia"'
+      outcomes:
+        - weight: 1
+          text: "Bạn đáp chuyến tàu về phía bắc, mang theo vài vali đồ cũ. Mùa đông đón bạn bằng gió buốt và một bảng chữ cái khác."
+          effects: { money: -0.08, happiness: -1 }
+          move_to: russia
+          facts: { set_values: { migrated: russia, status_abroad: worker }, set: [third_move], clear: [licence_abroad] }
+          then: abroad_first_year_russia
+          plan: { event: abroad_residence, in_years: 3 }
+    - id: to_china
+      label: "Sang Trung Quốc"
+      when: 'facts.migrated != "china" && origin != "china"'
+      outcomes:
+        - weight: 1
+          text: "Bạn chuyển đến một thành phố ồn ào đang đổi từng tháng. Người quen đón bạn ở ga và dẫn đến chỗ ở đã thuê sẵn."
+          effects: { money: -0.08, happiness: -1 }
+          move_to: china
+          facts: { set_values: { migrated: china, status_abroad: worker }, set: [third_move], clear: [licence_abroad] }
+          then: abroad_first_year_china
+          plan: { event: abroad_residence, in_years: 3 }
+    - id: stay_put
+      label: "Ở lại, thôi chuyện đi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghĩ đi nghĩ lại rồi quyết định ở lại. Có những nơi khi đã quen thì khó mà bỏ."
+          effects: { happiness: 1 }
+          facts: { set: [third_move] }
+
+- id: abroad_return_grown_children
+  status: draft
+  title: "Về già nơi quê cũ?"
+  text: "Bạn đã ở nước ngoài đủ lâu để mọi thứ ở quê trở thành ký ức. Người ở quê hỏi bao giờ bạn về, còn con cái bạn lớn lên ở đây và coi đây là nhà."
+  when: 'abroad && facts.migrated != "" && years_here >= 15 && age >= 50 && alive.child > 0 && !facts.children_abroad'
+  scene: [night, hearth]
+  weight: 4
+  once: true
+  choices:
+    - id: go_home_alone
+      label: "Về nước, để các con ở lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn xếp đồ về quê, các con ra sân bay tiễn và hứa mỗi năm sẽ về một lần. Căn nhà cũ nhỏ hơn bạn nhớ, nhưng bà con hàng xóm vẫn nhận ra bạn từ xa."
+          effects: { happiness: 2, relations: 2, money: -0.05 }
+          move_to: origin
+          facts: { set: [returned, children_abroad], clear: [migrated, status_abroad, licence_abroad, family_left, child_with_grandparents] }
+          kin: [{ role: child, bond: -6 }]
+          plan: { event: abroad_children_visit, in_years: 2 }
+    - id: stay_with_children
+      label: "Ở lại gần các con"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở lại, ăn Tết bằng bánh mua ở tiệm người cùng quê và kể cho cháu nghe những chuyện cũ bằng tiếng mẹ đẻ. Quê hương trở thành một nơi bạn chỉ nhìn qua màn hình."
+          effects: { happiness: 2, relations: 3 }
+          kin: [{ role: child, bond: 5 }]
+
+- id: abroad_children_visit
+  status: draft
+  title: "Các con về thăm"
+  text: "Các con về thăm một lần trong năm. Chúng nói tiếng quê bằng giọng hơi lạ, và ăn cơm chậm hơn người trong nhà."
+  when: 'facts.children_abroad && !abroad && alive.child > 0'
+  scene: [hearth, day]
+  weight: 5
+  small: true
+  choices:
+    - id: ask_to_stay
+      label: "Ngỏ lời xin các con về hẳn bên này"
+      outcomes:
+        - weight: 1
+          text: "Các con nhìn nhau, rồi nói là chưa thể. Công việc, trường học của cháu đều ở bên kia. Bạn gật đầu và không nhắc đến chuyện ấy nữa."
+          effects: { happiness: -2, relations: 1 }
+    - id: enjoy_days
+      label: "Tận hưởng mấy ngày sum họp"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà ăn cơm đông đủ, dẫn cháu đi thăm đình làng và mộ ông bà. Ngày chia tay, cháu quay lại vẫy tay đến khi khuất hẳn."
+          effects: { happiness: 4, relations: 3, money: -0.03 }
+          kin: [{ role: child, bond: 3 }]

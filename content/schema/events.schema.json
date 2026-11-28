@@ -89,7 +89,13 @@
           "type": "string",
           "description": "Conversion: the Life now holds this Faith"
         },
-        "employment": { "enum": ["demote", "dismiss"] },
+        "employment": { "enum": ["demote", "dismiss", "search"], "description": "demote or dismiss the current job; search opens the job board next year (a friend, a relative or an exam result puts you forward). A dismissal above the lowest step makes the next job in the same Occupation restart one step lower than the lost one." },
+        "business": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Exactly one of: sell (the weakest business now; a one-person shop of the first size has no buyer and sells only its fittings and stock), close (closes it for the closure recovery) or open (a bright business type taken over without paying the capital, for example from an ageing parent; skipped if the stakes are full, the type is held or private trade is banned).",
+          "properties": { "sell": { "const": true }, "close": { "const": true }, "open": { "type": "string" } }
+        },
         "retire": { "enum": ["retire", "forced", "part_time"], "description": "Ends the working life (retire, or forced by health, caregiving or the end of a contract) at a pension cut by the years before the legal age, or keeps the job part-time at a share of the pay (life.yml late_life)." },
         "move_to": { "type": "string", "minLength": 1, "description": "Destination Territory of a successful move, or \"origin\" for the Territory of birth (a return or a deportation)." },
         "facts": { "$ref": "#/definitions/factHook" },
