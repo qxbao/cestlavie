@@ -52,7 +52,7 @@ func labels(code string) lang {
 				"love_family": "Love and family", "schooling": "Schooling", "emigration": "Emigration",
 				"business": "Business (Cơ nghiệp)", "work": "Work and career", "illness": "Illness",
 				"late_life": "Late life and debt", "kin": "Friends and kin", "assisted_dying": "Assisted dying",
-				"milestones": "Milestones",
+				"milestones": "Milestones", "prison": "Prison", "service": "Military service",
 			},
 			heavy: map[string]string{
 				"suicide": "Suicide", "sexual_violence": "Sexual violence", "violence": "Violence",
@@ -107,7 +107,7 @@ func labels(code string) lang {
 			"love_family": "Tình yêu và gia đình", "schooling": "Học hành", "emigration": "Di cư và xuất ngoại",
 			"business": "Cơ nghiệp", "work": "Công việc và sự nghiệp", "illness": "Bệnh tật",
 			"late_life": "Tuổi già và nợ nần", "kin": "Bạn bè và họ hàng", "assisted_dying": "Lựa chọn cuối đời",
-			"milestones": "Cột mốc đời người",
+			"milestones": "Cột mốc đời người", "prison": "Ở tù", "service": "Đi nghĩa vụ quân sự",
 		},
 		heavy: map[string]string{
 			"suicide": "Tự tử", "sexual_violence": "Bạo lực tình dục", "violence": "Bạo lực",

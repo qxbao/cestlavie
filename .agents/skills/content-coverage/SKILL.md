@@ -46,9 +46,10 @@ Read the JSON, not the HTML: the HTML holds the same data on one line. What it c
 
 Dimensions added for the ADR 0012 and 0013 systems (each is an ordinary entry of `dimensions[]`):
 - `arc`: cards and Moments per life arc: love_family, schooling, emigration, business (Cơ nghiệp), work,
-  illness, late_life (with debt), kin, assisted_dying, milestones. The arc comes from the file the card
-  lives in, through the `arcs` table in `tools/contentcoverage/collect.go` (base-name globs, events and
-  moments alike); a new arc file must be added there. `detail` splits events/decisions from Moments; the
+  illness, late_life (with debt), kin, assisted_dying, milestones, prison and service (the confinement arcs
+  of ADR 0015). The arc comes from the file the card lives in, through the `arcs` table in
+  `tools/contentcoverage/collect.go` (base-name globs, events and moments alike); a new arc file must
+  match a glob there, or the glob must be added (and its target in `assets/targets.yml`). `detail` splits events/decisions from Moments; the
   `_any` row is every card outside those files.
 - `illness`: one row per disease of `content/life.yml` `illness.diseases`: cards and Moments whose `when`
   has `facts.illness == "<id>"` (or `in [..]`; `== ""` is ignored). `detail` splits events from Moments.
@@ -60,11 +61,24 @@ Dimensions added for the ADR 0012 and 0013 systems (each is an ordinary entry of
 - `env`: cards whose `when` reads each household or material guard: `home.*`, `home_has.*`, `kin.*` (one row
   per family, `detail` lists the keys with counts) and `abroad`, `in_school`, `in_service`, `in_prison`,
   `in_care`, `bank`, `stock_market`, `state_housing`. Any polarity counts (`!abroad` is a read). No target:
-  it shows which guards have play and which are declared but unread (`empty`).
+  it shows which guards have play and which are declared but unread (`empty`). `in_prison` and
+  `in_service` are confinement conditions (ADR 0015): a confined Life draws only cards that name them, so a
+  low count there means a thin prison or barracks year, not an unused guard.
+
+What the tool does not count, so check it by hand when the plan needs it:
+- Outcome-level `odds` are not parsed: Temperament (`temperament`), economy (`recession`, `gini`,
+  `state_jobs`, `work_years`) and World Line `unrest` lines show nowhere. Count them with
+  `grep -rc "temperament ==" content/events` (and the same for the other names).
+- The emigration route table (`content/routes.yml`, ADR 0016) is not a card file: routes into or out of
+  a Territory, and flow rows, are counted with `grep -n "to: <territory>" content/routes.yml` and by reading
+  its `flows:`. Each route also needs an arrival outcome in `abroad_arrive` (the loader refuses it otherwise).
+- Haunting and Veneration have no card kind: the watching scene is engine code (`content/afterlife/cycle.yml`
+  `watch:`); their texts are Afterlife Moments, counted under their Realm and Cosmology.
 
 How the counts are made, so you do not over-read them:
 - Territory comes from the brief, then `territory`/`residence`/`origin` in `when`, then the file name
-  of `history_*`/`place_*` files. Period comes from the brief, else the `year` window in `when`. Life
+  of `history_*`/`place_*` files. A World Line card counts in the Territories of its scenario, and a
+  scenario of `all` Territories counts in every Territory row. Period comes from the brief, else the `year` window in `when`. Life
   stage comes from a Moment's `ages`, else the `age` window in `when`.
 - Only positive tests count (`==`, `in`); a value under `not`/`!=` is ignored. With `or`, year and age
   windows are widened. Choice-level `when` is not counted.
@@ -83,12 +97,17 @@ Priorities for the second-wave dimensions:
   "Known limits" (Illness) before proposing cards.
 - `heavy`: a tag with no card is not a gap by itself (`suicide` and `sexual_violence` are never choices);
   read it as a safety check, not a quota.
-- `env`: an `empty` guard means the system exists but nothing reads it (`in_prison` and `in_care` are
-  known limits in the roadmap); propose cards only when the roadmap wants that system played.
+- `env`: an `empty` guard means the system exists but nothing reads it (`in_care` is a known limit in the
+  roadmap); propose cards only when the roadmap wants that system played.
+- `arc` prison and service: a confined year draws only from these, so they need enough repeatable cards and
+  Moments (`once: false` with a cooldown) for a five-year sentence or a three-year service.
 - `small`: a stage far below its target means the capped draw repeats the same few everyday choices.
 
 Weigh what you see against where the game is going. Read `docs/roadmap.md` (**Current work** and the
-next phases) and the relevant part of `docs/game-design.md`; use `GLOSSARY.md` terms. A gap matters
+next phases), `docs/content-plan.md` (the ranked content units, their status and the gates that block
+them) and the relevant part of `docs/game-design.md`; use `GLOSSARY.md` terms. Name a next step by its
+plan unit id when one exists (for example "C4", "F2"), and do not propose a unit the plan marks as blocked
+by a gate (G1 Afterlife card ratio, G2 route table, G3 review backlog) without saying so. A gap matters
 when players actually hit it: a Territory × period cell that is low while its neighbours are high, a
 Pursuit or Role a Life can take that has few cards, a stage of life that repeats itself, a fact set but
 never read. A gap the design does not need yet (a scene tag no art uses, a faith the world data barely
@@ -112,6 +131,9 @@ the generated `.html` with it (Edit the file; the marker appears once). Rules:
   why now (the roadmap item or design goal it serves).
 - New cards are always `status: draft`; content work follows `docs/workflow.md` (briefs, the content
   pipeline, Vietnamese proofreading). Mention that when a step needs a new brief.
+- When a step adds a new unit rather than more cards (a Faith or Cosmology, an Occupation, a Territory, a
+  Pursuit, a World Line scenario, an emigration route, a Life-fact arc, an engine system), point to its
+  `add-*` skill in `.agents/skills/` so nothing the unit needs is missed.
 
 ## 5. Report back
 
