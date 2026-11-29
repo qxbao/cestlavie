@@ -12,6 +12,7 @@ import (
 	"cestlavie/server/content"
 	pb "cestlavie/server/gen/cestlavie/v1"
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/obs"
 	"cestlavie/server/internal/store"
 )
 
@@ -86,6 +87,7 @@ func (s *Service) closeIfEnded(ctx context.Context, row *store.Life, sl *engine.
 		return err
 	}
 	row.Status = status
+	obs.LivesFinished.Inc(status)
 	return nil
 }
 

@@ -8,6 +8,7 @@ import (
 	"context"
 	"io/fs"
 	"log"
+	"log/slog"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -17,6 +18,7 @@ import (
 
 	"cestlavie/server/assets"
 	"cestlavie/server/content"
+	"cestlavie/server/internal/obs"
 	"cestlavie/server/internal/rpc"
 	"cestlavie/server/internal/store"
 )
@@ -98,7 +100,19 @@ func main() {
 			web.ServeHTTP(w, r)
 		})
 	}
+	registerPoolGauges(pool)
+	if maddr := os.Getenv("METRICS_ADDR"); maddr != "" {
+		// Metrics are served on their own listener, never on the public mux; bind it to loopback or a private network.
+		go func() {
+			log.Printf("metrics on %s/metrics", maddr)
+			mm := http.NewServeMux()
+			mm.Handle("GET /metrics", obs.Handler())
+			log.Fatal((&http.Server{Addr: maddr, Handler: mm, ReadHeaderTimeout: 5 * time.Second}).ListenAndServe())
+		}()
+	}
 	addr := env("ADDR", ":8080")
 	log.Printf("listening on %s (content %s)", addr, bundle.Version)
-	log.Fatal(http.ListenAndServe(addr, mux))
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
+	srv := &http.Server{Addr: addr, Handler: obs.Middleware(logger, mux), ReadHeaderTimeout: 10 * time.Second}
+	log.Fatal(srv.ListenAndServe())
 }

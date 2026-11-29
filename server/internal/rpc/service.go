@@ -24,6 +24,7 @@ import (
 	pb "cestlavie/server/gen/cestlavie/v1"
 	"cestlavie/server/gen/cestlavie/v1/cestlaviev1connect"
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/obs"
 	"cestlavie/server/internal/store"
 	"cestlavie/server/internal/store/sqlcgen"
 )
@@ -190,6 +191,7 @@ func (s *Service) startLifeChecked(ctx context.Context, seed int64, birth engine
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
+	obs.SoulsCreated.Inc()
 	return connect.NewResponse(&pb.StartLifeResponse{Life: view(row, sl)}), nil
 }
 
