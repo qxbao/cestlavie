@@ -107,7 +107,12 @@ func officeRun(c *content.Bundle, path OfficePath, seed uint64) officeLife {
 			break
 		}
 		if job != nil && main == path.Pursuit && at-birth.Year >= 18 {
-			takeProofOccupation(l, job.ID, at)
+			if gate := job.Credentials; len(gate) > 0 && !holds(l, gate[0]) {
+				// A Credential-gated job (military_officer): serve in the ranks first; the officer course gives the Credential.
+				takeProofOccupation(l, "army_service", at)
+			} else {
+				takeProofOccupation(l, job.ID, at)
+			}
 		}
 		if job != nil && l.Occupation().ID == job.ID && l.Occupation().Rank == job.Ranks[len(job.Ranks)-1].ID {
 			out.topRank = true
@@ -133,4 +138,14 @@ func officeRun(c *content.Bundle, path OfficePath, seed uint64) officeLife {
 		}
 	}
 	return out
+}
+
+// holds reports whether the Life holds the Credential at its highest listed rung.
+func holds(l *engine.Life, id string) bool {
+	for _, c := range l.Work().Credentials {
+		if c.ID == id {
+			return true
+		}
+	}
+	return false
 }

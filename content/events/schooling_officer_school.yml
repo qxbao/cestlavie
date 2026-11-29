@@ -1,0 +1,39 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Pursuit `military`: the officer school after secondary school. It plans `school_graduation_military`, which gives
+# the Credential `bachelor_military` that the Occupation `military_officer` asks for. Neutral in era and Territory.
+
+- id: military_officer_school_call
+  status: draft
+  title: "Trường sĩ quan mở cửa"
+  text: "Bạn vừa xong bậc trung học thì trường sĩ quan thông báo tuyển học viên. Người đi trước bảo rằng vào trường ấy là con đường thẳng nhất lên quân hàm."
+  when: 'age >= 17 && age <= 23 && facts.edu == "upper" && !facts.dropped_out && facts.field == "" && (sex == "male" || year >= 1940) && !in_prison && !in_service'
+  pursuits: [military]
+  scene: [desk, rifle]
+  weight: 30
+  once: true
+  choices:
+    - id: enrol
+      label: "Nộp hồ sơ vào trường sĩ quan"
+      outcomes:
+        - weight: 3
+          text: "Bạn qua vòng khám sức khỏe và kỳ thi tuyển. Từ nay bạn học và ở trong doanh trại của trường, bốn năm liền."
+          effects: { knowledge: 1, power: 1 }
+          skills: { combat: 2 }
+          odds:
+            - { when: "health >= 60", mult: 1.4, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
+            - { when: "knowledge >= 45", mult: 1.3, why: "bạn có nền kiến thức vững" }
+            - { when: "skills.combat >= 20", mult: 1.3, why: "bạn đã quen với kỷ luật và thể lực" }
+          facts: { set_values: { field: military } }
+          plan: { event: school_graduation_military, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt ở vòng khám sức khỏe, đành trở về chờ dịp khác."
+          effects: { happiness: -2 }
+          odds:
+            - { when: "health <= 40", mult: 2.0, why: "sức khỏe của bạn chưa đạt yêu cầu" }
+    - id: later
+      label: "Chưa vội, để dịp khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn gác chuyện trường sĩ quan lại, tính đường khác."
+          effects: { relations: 1 }
