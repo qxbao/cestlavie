@@ -14,6 +14,10 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-3
 - Nothing at MVP level. The small backlog items below run one commit each.
 - R1 Hindu Cosmology (`docs/content-plan.md` Tier 3, skill `add-faith-cosmology`), branch `content/hindu-cosmology` in a worktree: R1a ✅ `content/afterlife/hindu.yml` (seven Realms: Yamapuri, Pretaloka, Naraka, Patala, Pitrloka, Svarga, Brahmaloka with moksha as its Abide; Hindu Judgment moved out of the Underworld rules); R1b ✅ 206 draft cards; R1c ✅ the `yama_service` Role ladder with 7 quest lines and 5 crossings. Open: `make balance-gates` (gate G1 and the Role ladder climb) once the single balance runner is free; merge to main.
 
+**Done on 2026-11-30 (thin-content wave)**
+- 385 draft cards where the coverage report was thinnest, run directly in-session with writer, fact-check and review agents: 2000–2025 history for every Territory but the UK (Vietnam's four Territories 117, China 25, Russia 16, USA 16, India 20, France 47), France 1945–1975 (36) and 1975–2000 (45), conscription where it was missing (France 1872–2001 with Indochina and Algeria, the Russian Empire 1874–1917, the UK 1916–18, the USA 1863–65 and 1917–18, First World War fronts, barracks cards and Moments; `service_w6.yml`), and Afterlife cards for the Realms under their target (Dante's circles 1–4, the toll houses, Naraka, Patala, Svarga). About 140 new brief facts, each checked against a source found on the web (about a third needed a fix: dates, figures, law numbers); every card's `when` re-read against its text (job, residence, school, household and partner guards).
+- Open: human review of the drafts; `make balance-gates` after the wave.
+
 **Done on 2026-11-30 (code review fixes)**
 - A review of engine, content, RPC and web, fixed in ten commits (878a6794..HEAD of `fix/review-followups`): confined Lives take no spends or work actions, the roster cap counts the living; move spends guarded, partner-search spends match their cards (and contentlint now refuses a spend wider than the card it plans); RestartSoul refuses closed Souls, Soul writes in one transaction, request caps, per-address rate limits, internal errors hidden, share pages cached, handler panics recovered; the web drops answers for a Soul no longer open and reopens a Soul another tab moved on. A Life is now the same bits on amd64 and arm64 (`server/internal/fmath`, no fused multiply-add, nightly `golden-arm64` job), and a Soul is saved on the content version plus the engine's rules fingerprint (ADR 0018 addendum).
 - Kept on purpose: an orphan under 18 stays in the household (the relatives who raise it). Not done: caching replayed Souls between requests (a live Soul has played past its log; needs a checkpoint design and an ADR).
@@ -197,3 +201,29 @@ Not scheduled; ordered roughly by expected value.
 7. **Content packs** as the only monetization (never selling RNG advantages).
 8. **Era before 1850** or a surreal far-future era beyond 2075.
 9. **Music and sound**: gamelan or đàn bầu matching the shadow-puppet stage.
+
+### Proposed features (engine and content review, 2026-11-29)
+
+Not scheduled; each needs a grill round with the user and, where it changes how Souls or Lives play, an ADR and the `add-engine-feature` skill. Size: S small, M medium, L large. The suggested order is the top five first.
+
+**Top five, in order**
+1. **Karma Ledger: vows and debts across Lives (M).** A Soul makes a vow, takes a debt or earns a favour in one Life or Realm, and it comes due in a later Life as a planned card tied to a Figure ("the soul you wronged is reborn as your child", "you owe Mạnh Bà a memory"). The sharpest form of a Soul across Lives. Reuses `familiar` cards, Figures, Imprints, lineage rebirth (ADR 0019) and `plan` hooks; needs a Soul-scoped fact (engine feature, ADR).
+2. **Fate Lots and the epitaph card (S–M).** A "Lot of the day" in the rebirth draw: one shared seed and birth year, the same for every player. With it, a shareable epitaph card for each Life (portrait, years, Legacy radar, one starred Moment, a link to the replay). Reuses `ReplaySharedLife`, `ShareLifeButton`, `LegacyRadar`, `MemorialPortrait`.
+3. **Guided first Life and birth odds (S–M).** A first Life with a slower clock and in-place hints (what a Pursuit does, the first risk chip explained); the birth screen says "1 in N were born in … that year" with a map pin (deviation register row 15).
+4. **"What if" rewind (M).** After death, "Xem lại ngã rẽ": the three decisions that most shifted the outcome, and a replay from one of them with another choice, kept as a branch. **Blocked by** the tech-debt item "the action log does not record the card each answer was given to"; that fix becomes a prerequisite, best done before many saves exist.
+5. **Village and kin duties (M–L).** Death anniversaries (giỗ), clan elders and land, village festivals: money and Relations pressure through a Vietnamese Life, and a neglected rite starves the ancestor (Veneration). Needs a clan-level fact.
+
+**Others**
+- **Soul Ledger of Marks (M).** A "Dấu ấn" list per Soul ("died a conscript twice", "held an Office in two Polities", "crossed a Kalpa"); story artefacts, never a score or an achievement (GLOSSARY), each unlocking only an Imprint flavour or a Rebirth Gate option.
+- **Courts and trials as a system (L).** Trials with a lawyer or a bribe, appeals, amnesty years (1945, 1954), a wrongly-convicted path linked to the City of the Wrongly Dead. Builds on the prison arc (ADR 0015) and a new `case` fact.
+- **Disasters and seasons by Territory (S–M).** Flood and typhoon years, the 1945 famine, harvests and droughts that move income and migration odds; mostly content, on the scenario and `recession`/`unrest` odds model.
+- **Women's life arc depth (M).** Dowry and arranged marriage, widowhood, Office bans made playable instead of only filtered (ADR 0006, `partner` hooks, Office `locked` lines).
+- **Judging your own past Souls; Realm politics (L).** A high-ranked Soul sits in judgment of its earlier Soul; power struggles over the Courts become playable (design doc post-MVP item).
+- **Cycle map (S).** Where a Soul has been across Territories, eras, Faiths and Realms, with the rarest bucket not yet visited; nudges variety without a score.
+- **Cohort Chronicle (M).** "Others born in this Territory and year": anonymous aggregate endings, Realms and Pursuits (deviation register row 14); needs a privacy setting and an aggregate table.
+- **Text size, dyslexia-friendly font and calmer motion (S).**
+
+**Priority notes from the same review**
+- Localization multiplies the cost of every later content wave while most content is still draft; a Vietnamese retention pass (the top five) may come first.
+- Depth (Karma Ledger, kin duties, courts) may be worth more than the next Territory, each of which is a large data and content wave.
+- The review backlog (draft → reviewed, `make content-release`) is a bigger bottleneck than the content backlog.
