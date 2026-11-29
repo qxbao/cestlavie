@@ -47,7 +47,8 @@ type afterIn struct {
 	role     *content.Role
 	death    deathInfo
 	endSeen  bool
-	familiar int // kin Souls on the account (recorded input)
+	familiar int             // kin Souls on the account (recorded input)
+	seen     map[string]bool // card ids the Soul met in earlier Lives and Afterlives (drawn less often)
 }
 
 // questState is the persistent state of one quest. It is rebuilt by replaying the action log.

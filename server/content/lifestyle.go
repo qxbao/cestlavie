@@ -35,6 +35,8 @@ func (b *Bundle) checkLifestyle(bad func(error), checkID func(kind, id, title st
 	}
 	if c := b.Investment.Crisis; c.Inflation < 0 || c.MaxLoss < 0 || c.MaxLoss > 1 || c.Inflation == 0 && c.MaxLoss != 0 {
 		bad(fmt.Errorf("crisis needs a positive inflation threshold and a max_loss within 0..1"))
+	} else if s := c.Sustained; s.Inflation < 0 || s.Years < 0 || (s.Inflation == 0) != (s.Years == 0) || s.Years == 1 || s.Inflation >= c.Inflation && s.Years > 0 {
+		bad(fmt.Errorf("crisis sustained needs an inflation below the crisis threshold and at least 2 years, or neither"))
 	}
 	if len(b.Investment.Businesses) == 0 {
 		return

@@ -42,11 +42,21 @@ func (l *Life) hookBusiness(h *content.BusinessHook, e *Entry) {
 	r := l.bizRules()
 	if h.Open != "" {
 		def := l.businessDef(h.Open)
-		if def == nil || !def.Available(l.envAt(l.money.Year)) || len(l.investment.businesses) >= r.MaxStakes || l.businessIndex(def.ID) >= 0 ||
-			l.c.Investment.PrivateBanned(l.terr.ID, l.money.Year) {
+		why := ""
+		switch {
+		case l.c.Investment.PrivateBanned(l.terr.ID, l.money.Year):
+			why = r.OpenBlocked.Banned
+		case len(l.investment.businesses) >= r.MaxStakes:
+			why = r.OpenBlocked.Full
+		case def == nil || !def.Available(l.envAt(l.money.Year)) || l.businessIndex(def.ID) >= 0:
+			why = r.OpenBlocked.Other
+		default:
+			l.addBusiness(l.openedBusiness(def, 0))
 			return
 		}
-		l.addBusiness(l.openedBusiness(def, 0))
+		if why != "" { // the card promised a business that does not open: the line says why
+			e.Text += " " + why
+		}
 		return
 	}
 	target := -1

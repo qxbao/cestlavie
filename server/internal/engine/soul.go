@@ -713,6 +713,7 @@ func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
 			origin: s.life.Origin().Territory, age: s.life.Age(), cause: s.life.deathCause},
 		endSeen:  s.life.endFired,
 		familiar: len(s.kin),
+		seen:     maps.Clone(s.cardsSeen),
 	}
 	if s.verdict.Role != "" {
 		in.role = s.c.Afterlife.Role(s.verdict.Role)
@@ -914,6 +915,12 @@ func (s *Soul) reborn() {
 	}
 	m.Memory, m.Familiar = s.memory, len(s.kin)
 	m.Kalpa, m.WorldSeed = s.kalpa, s.seed
+	if s.after != nil {
+		if s.cardsSeen == nil {
+			s.cardsSeen = map[string]bool{}
+		}
+		s.after.markSeen(s.cardsSeen)
+	}
 	m.seen = maps.Clone(s.cardsSeen)
 	m.FamiliarAge = s.familiarAge(s.lives + 1) // the Life about to start
 	m.Gentle = s.gentle

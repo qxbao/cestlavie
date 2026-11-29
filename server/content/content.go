@@ -92,7 +92,8 @@ type Env struct {
 	Unrest          float64         `expr:"unrest"`   // unrest the World Line adds to the Territory–year (0 without a scenario)
 	Occupation      string          `expr:"occupation"`
 	OccupationYears int             `expr:"occupation_years"`
-	Credentials     map[string]bool `expr:"credentials"`
+	Credentials     map[string]bool `expr:"credentials"` // held Credentials, true where recognised in the Territory and year
+	Held            map[string]bool `expr:"held"`        // held Credentials, recognised or not (a licence to re-earn abroad)
 	// Facts holds every declared Life fact: a flag as a bool, a fact with values as its value ("" when unset).
 	Facts map[string]any `expr:"facts"`
 	// Origin is the Territory of birth; Residence is "urban" or "rural"; YearsHere counts the years since the Life
@@ -138,14 +139,17 @@ type Env struct {
 	// Savings and Debt are the Life's cash and debts in years of the Territory-year's median income. OldestParent is
 	// the age of the oldest living mother or father (0 without one), GrownChildren the living children of 18 and over
 	// and ChildBond the closest of them (attachment 0-100, 0 without one).
-	Retired       bool    `expr:"retired"`
-	RetireAge     int     `expr:"retire_age"`
-	EarlyAge      int     `expr:"early_age"`
-	Savings       float64 `expr:"savings"`
-	Debt          float64 `expr:"debt"`
-	OldestParent  int     `expr:"oldest_parent"`
-	GrownChildren int     `expr:"grown_children"`
-	ChildBond     int     `expr:"child_bond"`
+	Retired   bool    `expr:"retired"`
+	RetireAge int     `expr:"retire_age"`
+	EarlyAge  int     `expr:"early_age"`
+	Savings   float64 `expr:"savings"`
+	// CareCost is the yearly cost of each illness care (life.yml illness.care) the Life would pay in the Territory
+	// and year, in years of the median income after public health care: cards gate the costly care on savings.
+	CareCost      map[string]float64 `expr:"care_cost"`
+	Debt          float64            `expr:"debt"`
+	OldestParent  int                `expr:"oldest_parent"`
+	GrownChildren int                `expr:"grown_children"`
+	ChildBond     int                `expr:"child_bond"`
 	// AssistedDying is true when assisted dying is lawful where and when this Life lives (life.yml `assisted_dying`).
 	// A Life lives in a lawful place or not by a fixed draw, so the answer never flips between two reads in a year.
 	AssistedDying bool `expr:"assisted_dying"`

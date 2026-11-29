@@ -174,7 +174,7 @@
   status: reviewed
   title: "Cha mẹ yếu, cửa hàng cần người"
   text: "Cha mẹ bạn đã cao tuổi, không còn đứng quầy nổi suốt ngày. Cả nhà bàn chuyện phải có người nối nghiệp, ánh mắt ai cũng đổ dồn về phía bạn."
-  when: 'len(businesses) < 2 && age >= 28 && age <= 60 && oldest_parent >= 62 && (alive.mother > 0 || alive.father > 0) && !(territory == "china" && year >= 1956 && year <= 1978) && !(territory == "russia" && year >= 1929 && year <= 1986) && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year <= 1986) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year <= 1986)'
+  when: 'len(businesses) < 2 && age >= 28 && age <= 60 && oldest_parent >= 62 && (alive.mother > 0 || alive.father > 0) && !(territory == "china" && year >= 1956 && year <= 1978) && !(territory == "russia" && year >= 1929 && year <= 1986) && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year <= 1986) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year <= 1986) && facts.family_trade == "grocery"'
   scene: [market, market_stall]
   weight: 2
   once: true
@@ -184,40 +184,13 @@
       outcomes:
         - weight: 1
           text: "Bạn cầm lấy chùm chìa khóa và cuốn sổ nợ khách quen. Sáng mai bạn sẽ đứng vào chỗ cha mẹ đã đứng bao năm, còn hai người vẫn ngồi cạnh dặn dò, chưa chịu nghỉ hẳn."
-          effects: { money: 0.0, relations: 2, happiness: 1 }
+          effects: { relations: 2, happiness: 1 }
           business: { open: grocery }
           kin: [{ role: parent, bond: 5 }]
           odds:
-            - { when: 'residence == "rural"', mult: 0.1, why: "ở nông thôn, nhà bạn không buôn bán tạp hóa" }
             - { when: 'alive.sibling >= 2', mult: 0.5, why: "anh chị em khác cũng muốn nhận cửa hàng" }
             - { when: 'alive.sibling == 0', mult: 2, why: "bạn là người duy nhất có thể nhận cửa hàng" }
-        - weight: 1
-          text: "Bạn nhận lại tiệm may nhỏ của nhà. Khách quen mang vải tới, nhắc lại mấy kiểu áo cha mẹ bạn từng cắt, còn bạn bắt đầu học nghề từ chính đôi tay họ."
-          effects: { relations: 2, happiness: 1 }
-          business: { open: tailor_shop }
-          kin: [{ role: parent, bond: 5 }]
-          odds:
-            - { when: 'residence == "rural"', mult: 0.3, why: "ở nông thôn, ít nhà có xưởng may" }
-            - { when: 'alive.sibling >= 2', mult: 0.5, why: "anh chị em khác cũng muốn nhận xưởng" }
-            - { when: 'alive.sibling == 0', mult: 2, why: "bạn là người duy nhất có thể nhận xưởng" }
-        - weight: 1
-          text: "Bạn nhận lại sạp rau ngoài chợ. Cha mẹ dặn kỹ từng góc bày hàng, từng mối mua chịu, cả những buổi phải dậy từ tinh mơ."
-          effects: { relations: 2, happiness: 1 }
-          business: { open: vegetable_stall }
-          kin: [{ role: parent, bond: 5 }]
-          odds:
-            - { when: 'alive.sibling >= 2', mult: 0.5, why: "anh chị em khác cũng muốn nhận sạp" }
-            - { when: 'alive.sibling == 0', mult: 2, why: "bạn là người duy nhất có thể nhận sạp" }
-        - weight: 1
-          text: "Bạn nhận lại xưởng xay xát của gia đình. Tiếng máy nổ rì rầm gợi nhớ những buổi chiều thuở nhỏ ngồi vọc thóc bên bao tải."
-          effects: { relations: 2, happiness: 1 }
-          business: { open: rice_mill }
-          kin: [{ role: parent, bond: 5 }]
-          odds:
-            - { when: 'residence == "urban"', mult: 0.05, why: "ở thành phố, nhà bạn không có cơ sở xay xát" }
-            - { when: 'alive.sibling >= 2', mult: 0.5, why: "anh chị em khác cũng muốn nhận cơ sở" }
-            - { when: 'alive.sibling == 0', mult: 2, why: "bạn là người duy nhất có thể nhận cơ sở" }
-        - weight: 1.5
+        - weight: 0.4
           bad: true
           text: "Họ hàng họp bàn rồi quyết định giao cửa hàng cho người anh chị em ở gần nhà hơn. Bạn gật đầu thuận theo, nhưng mấy ngày liền trong bụng vẫn ấm ức."
           effects: { happiness: -3, relations: -2 }
@@ -231,6 +204,117 @@
       outcomes:
         - weight: 1
           text: "Bạn lựa lời nói thật, nhưng vẫn bắt gặp ánh mắt chùng xuống của cha mẹ. Cửa hàng sau đó được giao cho người khác, hoặc sang tay cho người ngoài."
+          effects: { relations: -1, happiness: 1 }
+          kin: [{ role: parent, bond: -4 }]
+
+- id: biz_parent_ages_tailor
+  status: draft
+  title: "Cha mẹ yếu, tiệm may cần người"
+  text: "Cha mẹ bạn đã cao tuổi, mắt kém tay run, không còn ngồi máy may suốt ngày được nữa. Cả nhà bàn chuyện phải có người nối nghiệp, ánh mắt ai cũng đổ dồn về phía bạn."
+  when: 'len(businesses) < 2 && age >= 28 && age <= 60 && oldest_parent >= 62 && (alive.mother > 0 || alive.father > 0) && !(territory == "china" && year >= 1956 && year <= 1978) && !(territory == "russia" && year >= 1929 && year <= 1986) && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year <= 1986) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year <= 1986) && facts.family_trade == "tailor_shop"'
+  scene: [market, market_stall]
+  weight: 2
+  once: true
+  choices:
+    - id: take_over
+      label: "Đứng ra nhận tiệm may của cha mẹ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận lại tiệm may nhỏ của nhà. Khách quen mang vải tới, nhắc lại mấy kiểu áo cha mẹ bạn từng cắt, còn bạn bắt đầu học nghề từ chính đôi tay họ."
+          effects: { relations: 2, happiness: 1 }
+          business: { open: tailor_shop }
+          kin: [{ role: parent, bond: 5 }]
+          odds:
+            - { when: 'alive.sibling >= 2', mult: 0.5, why: "anh chị em khác cũng muốn nhận tiệm may" }
+            - { when: 'alive.sibling == 0', mult: 2, why: "bạn là người duy nhất có thể nhận tiệm may" }
+        - weight: 0.4
+          bad: true
+          text: "Họ hàng họp bàn rồi quyết định giao tiệm may cho người anh chị em ở gần nhà hơn. Bạn gật đầu thuận theo, nhưng mấy ngày liền trong bụng vẫn ấm ức."
+          effects: { happiness: -3, relations: -2 }
+          kin: [{ role: sibling, bond: -5 }]
+          odds:
+            - { when: 'alive.sibling >= 2', mult: 3, why: "có nhiều anh chị em cùng tranh nhận tiệm may" }
+            - { when: 'alive.sibling == 1', mult: 1.5, why: "anh chị em của bạn cũng muốn giữ nghề nhà" }
+            - { when: 'alive.sibling == 0', mult: 0.05, why: "không có anh chị em nào khác nhận thay" }
+    - id: decline
+      label: "Nói thật mình không theo nghề nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn lựa lời nói thật, nhưng vẫn bắt gặp ánh mắt chùng xuống của cha mẹ. Tiệm may sau đó được giao cho người khác, hoặc sang tay cho người ngoài."
+          effects: { relations: -1, happiness: 1 }
+          kin: [{ role: parent, bond: -4 }]
+
+- id: biz_parent_ages_stall
+  status: draft
+  title: "Cha mẹ yếu, sạp rau cần người"
+  text: "Cha mẹ bạn đã cao tuổi, không còn dậy từ tinh mơ ra chợ dọn sạp nổi nữa. Cả nhà bàn chuyện phải có người nối nghiệp, ánh mắt ai cũng đổ dồn về phía bạn."
+  when: 'len(businesses) < 2 && age >= 28 && age <= 60 && oldest_parent >= 62 && (alive.mother > 0 || alive.father > 0) && !(territory == "china" && year >= 1956 && year <= 1978) && !(territory == "russia" && year >= 1929 && year <= 1986) && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year <= 1986) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year <= 1986) && facts.family_trade == "vegetable_stall"'
+  scene: [market, market_stall]
+  weight: 2
+  once: true
+  choices:
+    - id: take_over
+      label: "Đứng ra nhận sạp rau của cha mẹ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận lại sạp rau ngoài chợ. Cha mẹ dặn kỹ từng góc bày hàng, từng mối mua chịu, cả những buổi phải dậy từ tinh mơ."
+          effects: { relations: 2, happiness: 1 }
+          business: { open: vegetable_stall }
+          kin: [{ role: parent, bond: 5 }]
+          odds:
+            - { when: 'alive.sibling >= 2', mult: 0.5, why: "anh chị em khác cũng muốn nhận sạp rau" }
+            - { when: 'alive.sibling == 0', mult: 2, why: "bạn là người duy nhất có thể nhận sạp rau" }
+        - weight: 0.4
+          bad: true
+          text: "Họ hàng họp bàn rồi quyết định giao sạp rau cho người anh chị em ở gần nhà hơn. Bạn gật đầu thuận theo, nhưng mấy ngày liền trong bụng vẫn ấm ức."
+          effects: { happiness: -3, relations: -2 }
+          kin: [{ role: sibling, bond: -5 }]
+          odds:
+            - { when: 'alive.sibling >= 2', mult: 3, why: "có nhiều anh chị em cùng tranh nhận sạp rau" }
+            - { when: 'alive.sibling == 1', mult: 1.5, why: "anh chị em của bạn cũng muốn giữ nghề nhà" }
+            - { when: 'alive.sibling == 0', mult: 0.05, why: "không có anh chị em nào khác nhận thay" }
+    - id: decline
+      label: "Nói thật mình không theo nghề nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn lựa lời nói thật, nhưng vẫn bắt gặp ánh mắt chùng xuống của cha mẹ. Sạp rau sau đó được giao cho người khác, hoặc sang tay cho người ngoài."
+          effects: { relations: -1, happiness: 1 }
+          kin: [{ role: parent, bond: -4 }]
+
+- id: biz_parent_ages_mill
+  status: draft
+  title: "Cha mẹ yếu, xưởng xay cần người"
+  text: "Cha mẹ bạn đã cao tuổi, không còn vác nổi bao thóc hay trông máy suốt ngày. Cả nhà bàn chuyện phải có người nối nghiệp, ánh mắt ai cũng đổ dồn về phía bạn."
+  when: 'len(businesses) < 2 && age >= 28 && age <= 60 && oldest_parent >= 62 && (alive.mother > 0 || alive.father > 0) && !(territory == "china" && year >= 1956 && year <= 1978) && !(territory == "russia" && year >= 1929 && year <= 1986) && !(territory in ["vietnam_north", "vietnam_north_central"] && year >= 1958 && year <= 1986) && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year <= 1986) && facts.family_trade == "rice_mill"'
+  scene: [village, ledger]
+  weight: 2
+  once: true
+  choices:
+    - id: take_over
+      label: "Đứng ra nhận xưởng xay của cha mẹ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận lại xưởng xay xát của gia đình. Tiếng máy nổ rì rầm gợi nhớ những buổi chiều thuở nhỏ ngồi vọc thóc bên bao tải."
+          effects: { relations: 2, happiness: 1 }
+          business: { open: rice_mill }
+          kin: [{ role: parent, bond: 5 }]
+          odds:
+            - { when: 'alive.sibling >= 2', mult: 0.5, why: "anh chị em khác cũng muốn nhận xưởng xay" }
+            - { when: 'alive.sibling == 0', mult: 2, why: "bạn là người duy nhất có thể nhận xưởng xay" }
+        - weight: 0.4
+          bad: true
+          text: "Họ hàng họp bàn rồi quyết định giao xưởng xay cho người anh chị em ở gần nhà hơn. Bạn gật đầu thuận theo, nhưng mấy ngày liền trong bụng vẫn ấm ức."
+          effects: { happiness: -3, relations: -2 }
+          kin: [{ role: sibling, bond: -5 }]
+          odds:
+            - { when: 'alive.sibling >= 2', mult: 3, why: "có nhiều anh chị em cùng tranh nhận xưởng xay" }
+            - { when: 'alive.sibling == 1', mult: 1.5, why: "anh chị em của bạn cũng muốn giữ nghề nhà" }
+            - { when: 'alive.sibling == 0', mult: 0.05, why: "không có anh chị em nào khác nhận thay" }
+    - id: decline
+      label: "Nói thật mình không theo nghề nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn lựa lời nói thật, nhưng vẫn bắt gặp ánh mắt chùng xuống của cha mẹ. Xưởng xay sau đó được giao cho người khác, hoặc sang tay cho người ngoài."
           effects: { relations: -1, happiness: 1 }
           kin: [{ role: parent, bond: -4 }]
 

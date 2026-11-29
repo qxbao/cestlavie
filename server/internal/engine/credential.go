@@ -22,8 +22,10 @@ func (l *Life) setWorkEnv(env *content.Env) {
 	}
 	if len(l.credentials) != 0 {
 		env.Credentials = make(map[string]bool, len(l.credentials))
+		env.Held = make(map[string]bool, len(l.credentials))
 		for id := range l.credentials {
 			env.Credentials[id] = l.c.Credential(id).Recognised(*env)
+			env.Held[id] = true
 		}
 	}
 }

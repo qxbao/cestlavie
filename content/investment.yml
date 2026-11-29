@@ -125,6 +125,11 @@ business_rules:
   small_sale_rate: 0.4
   small_sale_title: "Bán đồ đạc và hàng tồn"
   small_sale_text: "Cửa tiệm nhỏ một người làm không có ai muốn mua cả cơ sở, nên {title} chỉ bán được đồ đạc và hàng tồn."
+  # The line added when a card's `business: {open}` cannot open the business.
+  open_blocked:
+    full: "Nhưng bạn đã gánh quá nhiều việc làm ăn, không đứng ra lo thêm được, nên cơ sở ấy đành giao cho người khác."
+    banned: "Nhưng lúc này buôn bán tư nhân bị cấm, nên chuyện mở cơ sở đành gác lại."
+    other: "Nhưng rốt cuộc việc ấy không thành, cơ sở không mở ra được."
   borrow_ratio: 0.5
   raid_heat: 0.0008
   offer_size: 4
@@ -1023,6 +1028,8 @@ habits:
 crisis:
   inflation: 0.3
   max_loss: 0.5
+  # A run of years each at +20% or more is a crisis too from its third year (India 1943–44, Russia 1996–97).
+  sustained: { inflation: 0.2, years: 3 }
 
 # "Lối sống": settings that apply every year once the Life is out of its parents' house. An option may bring a real
 # yearly return on the savings (`return`, with `spread` as the half-width of a yearly swing), a yearly cost in

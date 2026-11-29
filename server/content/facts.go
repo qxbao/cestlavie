@@ -7,6 +7,8 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+
+	"github.com/expr-lang/expr/vm"
 )
 
 // Life facts (ADR 0012): named, persistent truths of a Life that outcomes set and clear and that later cards read
@@ -35,7 +37,22 @@ type FactDef struct {
 	// Upkeep and UpkeepWhile are the yearly cost of a flag fact (see FactValue).
 	Upkeep      float64  `yaml:"upkeep"`
 	UpkeepWhile []string `yaml:"upkeep_while"`
+	// AtBirth draws the fact when the Life is born: one draw walks the rows whose `when` holds in the birth year,
+	// in order, each taking its share of the chance; the row it lands in sets its value (a flag has none), and past
+	// the last share the fact stays unset.
+	AtBirth []BirthFact `yaml:"at_birth"`
 }
+
+// BirthFact is one row of a fact's birth draw: the value set with chance Share when When holds at birth.
+type BirthFact struct {
+	Value   string  `yaml:"value"`
+	Share   float64 `yaml:"share"`
+	When    string  `yaml:"when"`
+	program *vm.Program
+}
+
+// Holds reports whether the row applies in env.
+func (r *BirthFact) Holds(env Env) bool { return matches(r.program, env) }
 
 // UpkeepOf is the yearly cost (years of median income) the fact carries in the given state value, and the
 // Figure roles it depends on.
@@ -226,6 +243,20 @@ func (b *Bundle) loadFacts(raw []byte, add func(error)) {
 		checkRoles("fact "+f.ID, f.UpkeepWhile)
 		if f.Upkeep < 0 || f.Upkeep > 5 || len(f.Values) > 0 && (f.Upkeep != 0 || len(f.UpkeepWhile) > 0) {
 			bad("upkeep must be within [0,5] and belongs to a flag fact or to each value")
+		}
+		var shares float64
+		for i := range f.AtBirth {
+			r := &f.AtBirth[i]
+			if r.Share <= 0 || r.Share > 1 || len(f.Values) > 0 && f.Value(r.Value) == nil || len(f.Values) == 0 && r.Value != "" {
+				bad("at_birth[%d]: share must be within (0,1] and value one of the fact's values (none for a flag)", i)
+			}
+			if r.When == "" {
+				shares += r.Share
+			}
+			r.program = compileWorkWhen(fmt.Sprintf("fact %s at_birth[%d]", f.ID, i), r.When, add)
+		}
+		if shares > 1 {
+			bad("at_birth: the unconditional shares add up to more than 1")
 		}
 		seen := map[string]bool{}
 		for _, v := range f.Values {

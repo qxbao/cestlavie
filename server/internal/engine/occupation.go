@@ -288,7 +288,7 @@ func (l *Life) workEnv(year int) content.Env {
 	env := l.env()
 	env.Year, env.Age, env.Polity = year, year-l.birthYear, l.terr.PolityAt(year).ID
 	if year != l.year {
-		env.Credentials = nil
+		env.Credentials, env.Held = nil, nil
 		l.setWorkEnv(&env)
 	}
 	return env

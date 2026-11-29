@@ -29,11 +29,29 @@ type Investment struct {
 }
 
 // CrisisRules define a currency or inflation crisis year: the Territory's price level rose by at least Inflation
-// over the year, and cash savings (not gold, dollars, shares or property) then lose the share of their value the
-// price rise took away, at most MaxLoss of it.
+// over the year, or by at least Sustained.Inflation in each of the last Sustained.Years years (this one included),
+// and cash savings (not gold, dollars, shares or property) then lose the share of their value the price rise took
+// away, at most MaxLoss of it.
 type CrisisRules struct {
+	Inflation float64            `yaml:"inflation"`
+	MaxLoss   float64            `yaml:"max_loss"`
+	Sustained SustainedInflation `yaml:"sustained"`
+}
+
+// SustainedInflation is a run of high-inflation years that counts as a crisis although no single year reaches the
+// crisis threshold (India 1941–44); the zero value turns it off.
+type SustainedInflation struct {
 	Inflation float64 `yaml:"inflation"`
-	MaxLoss   float64 `yaml:"max_loss"`
+	Years     int     `yaml:"years"`
+}
+
+// OpenBlockedText says why a `business: {open}` hook opened nothing: the Life already runs as many businesses as
+// it may (Full), private business is banned there and then (Banned), or the business cannot open for another
+// reason (Other: it is already held, or its conditions do not hold). An empty text adds no line.
+type OpenBlockedText struct {
+	Full   string `yaml:"full"`
+	Banned string `yaml:"banned"`
+	Other  string `yaml:"other"`
 }
 
 // BusinessBan is a span of years in which private business was banned in some Territories; only the black market
@@ -121,17 +139,19 @@ type BusinessRules struct {
 	CloseRecovery    float64 `yaml:"close_recovery"`     // the share of its value a closure gives back
 	// A one-person shop of the first size has no buyer for the business itself: a sale brings only its fittings and
 	// stock, SmallSaleRate of the value (at most SellRate), with SmallSaleTitle on the sell action.
-	SmallSaleRate    float64  `yaml:"small_sale_rate"`
-	SmallSaleTitle   string   `yaml:"small_sale_title"`
-	SmallSaleText    string   `yaml:"small_sale_text"` // {title} is the business
-	BorrowRatio      float64  `yaml:"borrow_ratio"`    // the share of its value that can be borrowed against it
-	RaidHeat         float64  `yaml:"raid_heat"`       // raid risk added by each Heat point of a dark business
-	OfferSize        int      `yaml:"offer_size"`      // how many types the offer card lists
-	DarkOfferHeat    int      `yaml:"dark_offer_heat"` // Heat or Underworld ties that bring dark types onto the card
-	Stages           []string `yaml:"stages"`          // the name of each size, smallest first
-	GoodYear         []string `yaml:"good_year"`       // yearly lines; {title} is the business
-	HardYear         []string `yaml:"hard_year"`
-	FirstYearFailure []string `yaml:"first_year_failure"`
+	SmallSaleRate  float64 `yaml:"small_sale_rate"`
+	SmallSaleTitle string  `yaml:"small_sale_title"`
+	SmallSaleText  string  `yaml:"small_sale_text"` // {title} is the business
+	// OpenBlocked is the line added to an outcome whose `business: {open}` hook cannot open the business.
+	OpenBlocked      OpenBlockedText `yaml:"open_blocked"`
+	BorrowRatio      float64         `yaml:"borrow_ratio"`    // the share of its value that can be borrowed against it
+	RaidHeat         float64         `yaml:"raid_heat"`       // raid risk added by each Heat point of a dark business
+	OfferSize        int             `yaml:"offer_size"`      // how many types the offer card lists
+	DarkOfferHeat    int             `yaml:"dark_offer_heat"` // Heat or Underworld ties that bring dark types onto the card
+	Stages           []string        `yaml:"stages"`          // the name of each size, smallest first
+	GoodYear         []string        `yaml:"good_year"`       // yearly lines; {title} is the business
+	HardYear         []string        `yaml:"hard_year"`
+	FirstYearFailure []string        `yaml:"first_year_failure"`
 }
 
 // Asset prices and annual cash flows are in years of Territory-year median income, except traded goods

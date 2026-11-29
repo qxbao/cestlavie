@@ -66,6 +66,22 @@ func (l *Life) stateSignature() string {
 		s.Health/25, s.Happiness/25, s.Relations/25, s.Knowledge/25, s.Power/25, s.Heat/25, s.Devotion/25, s.Renown/25)
 }
 
+// seenWeight is an Afterlife card's draw weight, lowered when the Soul met the card in an earlier Life or Afterlife.
+func (a *Afterlife) seenWeight(id string, w float64) float64 {
+	if r := a.c.Life.Repetition; r != nil && a.seenBefore[id] {
+		return w * r.SeenWeight
+	}
+	return w
+}
+
+// markSeen adds the cards of a finished Afterlife to the Soul's set of met cards.
+func (a *Afterlife) markSeen(into map[string]bool) {
+	maps.Copy(into, a.used)
+	for id := range a.momentLast {
+		into[id] = true
+	}
+}
+
 // markSeen adds the cards of a finished Life to the Soul's set of met cards.
 func (l *Life) markSeen(into map[string]bool) {
 	maps.Copy(into, l.used)

@@ -261,3 +261,40 @@ func TestLoveArcFertilityOptionsAfterTwoYearsTrying(t *testing.T) {
 	}
 	t.Fatal("no seed tried for a child for two years without one")
 }
+
+// A fact with an `at_birth` draw is set when the Life is born, by the row whose `when` holds: with the family trade
+// rows raised to certainty, every urban Life is born into a grocery and every rural one into a rice mill.
+func TestFactsDrawnAtBirthFollowTheirConditions(t *testing.T) {
+	files := shippedContent(t)
+	raw := string(files["facts.yml"].Data)
+	for _, row := range []string{"{ value: grocery, share: 0.1,", "{ value: rice_mill, share: 0.03,"} {
+		if !strings.Contains(raw, row) {
+			t.Fatalf("facts.yml no longer has the row %q", row)
+		}
+		raw = strings.Replace(raw, row, strings.Split(row, "share:")[0]+"share: 1,", 1)
+	}
+	files["facts.yml"].Data = []byte(raw)
+	c := fixtureBundle(t, files)
+	want := map[string]string{"urban": "grocery", "rural": "rice_mill"}
+	seen := map[string]int{}
+	for seed := uint64(1); seed <= 40; seed++ {
+		l, err := engine.Start(c, seed, engine.Birth{Territory: "uk", Year: 1900})
+		if err != nil {
+			t.Fatal(err)
+		}
+		kind := l.Residence().Kind
+		got := ""
+		for _, f := range l.Facts() {
+			if f.ID == "family_trade" {
+				got = f.Value
+			}
+		}
+		if got != want[kind] {
+			t.Fatalf("seed %d: a %s Life was born with family_trade %q, want %q", seed, kind, got, want[kind])
+		}
+		seen[kind]++
+	}
+	if seen["urban"] == 0 || seen["rural"] == 0 {
+		t.Fatalf("the seeds gave only %v Lives; widen the search", seen)
+	}
+}

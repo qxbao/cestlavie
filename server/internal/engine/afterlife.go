@@ -62,6 +62,8 @@ type Afterlife struct {
 	// The ledger (see afterlife_ledger.go): the Afterlife year the Soul entered its Realm, and the year each Moment was last drawn.
 	realmSince int
 	momentLast map[string]int
+
+	seenBefore map[string]bool // card ids the Soul met in earlier Lives and Afterlives (repetition control)
 }
 
 func startAfterlife(c *content.Bundle, seed uint64, realmID string, memory int, in afterIn) *Afterlife {
@@ -71,7 +73,7 @@ func startAfterlife(c *content.Bundle, seed uint64, realmID string, memory int, 
 		c: c, seed: seed, rng: newRand(seed), cosmo: co, realm: r, status: Running,
 		stats: map[string]int{content.StatMemory: clamp100(memory)}, used: map[string]bool{},
 		main: r.DefaultPursuit().ID,
-		role: in.role, death: in.death, endSeen: in.endSeen, familiar: in.familiar, visited: []string{r.ID},
+		role: in.role, death: in.death, endSeen: in.endSeen, familiar: in.familiar, visited: []string{r.ID}, seenBefore: in.seen,
 	}
 	a.stats[content.StatVeneration] = 0
 	if in.death.terr != nil {
@@ -646,17 +648,18 @@ func (a *Afterlife) pickEvent() *content.Event {
 			continue
 		}
 		cands = append(cands, e)
-		total += e.Weight
+		total += a.seenWeight(e.ID, e.Weight)
 	}
 	if len(cands) == 0 {
 		return nil
 	}
 	r := a.rng.Float64() * total
 	for _, e := range cands {
-		if r < e.Weight {
+		w := a.seenWeight(e.ID, e.Weight)
+		if r < w {
 			return e
 		}
-		r -= e.Weight
+		r -= w
 	}
 	return cands[len(cands)-1]
 }

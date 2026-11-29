@@ -24,6 +24,7 @@ func (l *Life) setLateEnv(env *content.Env) {
 	if median := l.market.medianIncome; median > 0 {
 		env.Savings, env.Debt = max(0, l.money.Savings)/median, l.money.Debt/median
 	}
+	env.CareCost = l.careCostAt(env.Year)
 	for _, f := range l.figures {
 		if !f.Alive {
 			continue
@@ -147,4 +148,30 @@ func (l *Life) willEntries(will *content.WillOption, estate float64, heirs []int
 		l.deeds = append(l.deeds, Deed{Year: l.year, Age: l.Age(), Kind: "charity", EventID: "will"})
 	}
 	return entries
+}
+
+// careCostCache holds the care_cost env map of one Territory and year; the map is shared, never written after.
+type careCostCache struct {
+	terr string
+	year int
+	cost map[string]float64
+}
+
+// careCostAt is the yearly cost of each illness care in the Life's Territory and the year, in years of the median
+// income after the discounts of public health care.
+func (l *Life) careCostAt(year int) map[string]float64 {
+	il := &l.c.Life.Illness
+	if len(il.Care) == 0 {
+		return nil
+	}
+	if c := &l.careCost; c.cost != nil && c.terr == l.terr.ID && c.year == year {
+		return c.cost
+	}
+	mult := il.CostMult(l.terr.ID, year)
+	cost := make(map[string]float64, len(il.Care))
+	for _, c := range il.Care {
+		cost[c.ID] = c.Cost * mult
+	}
+	l.careCost = careCostCache{terr: l.terr.ID, year: year, cost: cost}
+	return cost
 }

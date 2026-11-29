@@ -310,3 +310,37 @@ func (l *Life) marryNames(f *Figure) {
 		id.Name = id.BirthName.Given + " " + id.MarriedSurname
 	}
 }
+
+// birthFactStream is the salt of the birth draws of facts (facts.yml `at_birth`), apart from every other stream.
+const birthFactStream = 0x2f8b6e14d97ac035
+
+// drawBirthFacts sets the facts drawn at birth, one draw per fact in declared order.
+func (l *Life) drawBirthFacts() {
+	var env content.Env
+	ready := false
+	rng := l.workRand(l.birthYear, birthFactStream)
+	for _, f := range l.c.Facts.Facts {
+		if len(f.AtBirth) == 0 {
+			continue
+		}
+		if !ready {
+			env, ready = l.env(), true
+		}
+		u := rng.Float64()
+		for i := range f.AtBirth {
+			r := &f.AtBirth[i]
+			if !r.Holds(env) {
+				continue
+			}
+			if u < r.Share {
+				v := r.Value
+				if len(f.Values) == 0 {
+					v = "true"
+				}
+				l.setFacts(&content.FactHook{SetValues: map[string]string{f.ID: v}})
+				break
+			}
+			u -= r.Share
+		}
+	}
+}

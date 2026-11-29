@@ -73,15 +73,16 @@ func (a *Afterlife) drawMoments() []Entry {
 	for ; k > 0 && len(cands) > 0; k-- {
 		var sum float64
 		for _, m := range cands {
-			sum += m.Weight
+			sum += a.seenWeight(m.ID, m.Weight)
 		}
 		pick, x := len(cands)-1, rng.Float64()*sum
 		for i, m := range cands {
-			if x < m.Weight {
+			w := a.seenWeight(m.ID, m.Weight)
+			if x < w {
 				pick = i
 				break
 			}
-			x -= m.Weight
+			x -= w
 		}
 		m := cands[pick]
 		cands = append(cands[:pick:pick], cands[pick+1:]...)

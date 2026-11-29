@@ -245,6 +245,7 @@ type Life struct {
 	focus           string
 	facts           map[string]string // Life facts: a flag holds "true", a fact with values its value (ADR 0012)
 	factEnvCache    map[string]any
+	careCost        careCostCache  // the care_cost env map of one Territory and year (see latelife.go)
 	factYear        map[string]int // the year each set fact last changed, for `fact_age` in the stat adaptation
 	factsDirty      bool           // the facts changed since the last Year snapshot
 	plans           []plan
@@ -350,6 +351,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		l.skills[s] = max(0, min(100, l.skills[s]+m.Skills[s]))
 	}
 	l.bornInto(m.family)
+	l.drawBirthFacts()
 	if name != "" {
 		l.identity.Name, l.identity.override = name, name
 	}
@@ -620,21 +622,39 @@ func (l *Life) stepYearRaw() Year {
 	y.Entries = append(y.Entries, l.resolveJobSearch()...)
 	y.Open = l.openPursuits()
 	y.Entries = append(y.Entries, l.systemLines(age)...)
-	y.Entries = append(y.Entries, l.drawMoments(age, len(y.Entries))...)
 
+	// The year's card is decided before its Moments are drawn, so a year that ends on a decision counts as busy
+	// (repetition control, life.yml `repetition.busy`).
+	var debtStop, jobStop *Decision
 	if l.money.Debt > 0 {
-		if card := l.debtCard(); card != nil {
-			return l.stopForDebt(y, card)
+		debtStop = l.debtCard()
+	}
+	var ev *content.Event
+	if debtStop == nil {
+		var missed []Entry
+		if jobStop, missed = l.jobOfferCard(); jobStop == nil {
+			y.Entries = append(y.Entries, missed...)
+			ev = l.pickEvent()
 		}
 	}
-
-	card, missed := l.jobOfferCard()
-	if card != nil {
-		return l.stopForCard(y, card)
+	busy := len(y.Entries)
+	if debtStop != nil || jobStop != nil || ev != nil {
+		busy++
 	}
-	y.Entries = append(y.Entries, missed...)
+	y.Entries = append(y.Entries, l.drawMoments(age, busy)...)
 
-	if ev := l.pickEvent(); ev != nil {
+	if debtStop != nil {
+		if card := l.debtCard(); card != nil { // rebuilt: a Moment may have moved the savings its repay choice reads
+			return l.stopForDebt(y, card)
+		}
+		l.seal(&y)
+		l.year++
+		return y
+	}
+	if jobStop != nil {
+		return l.stopForCard(y, jobStop)
+	}
+	if ev != nil {
 		l.used[ev.ID] = true
 		if ev.ID == content.BusinessOfferID {
 			return l.stopForCard(y, l.businessOfferCard(ev))

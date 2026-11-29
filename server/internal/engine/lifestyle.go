@@ -176,17 +176,38 @@ func (l *Life) advanceLifestyle() []Entry {
 }
 
 // cashLoss is the share of its value cash loses in a year: what the rise of the Territory's price level took
-// away, in a crisis year only (the price rise reaches the threshold of the crisis rules), and at most max_loss.
+// away, in a crisis year only (the price rise reaches the threshold of the crisis rules, or a sustained run of
+// high-inflation years does), and at most max_loss.
 func (l *Life) cashLoss(year int) float64 {
 	rules := l.c.Investment.Crisis
 	if rules.Inflation <= 0 {
 		return 0
 	}
-	rise := l.terr.At(year).PriceLevel.V/l.terr.At(year-1).PriceLevel.V - 1
-	if rise < rules.Inflation {
+	rise := l.priceRise(year)
+	if rise < rules.Inflation && !l.sustainedInflation(year) {
 		return 0
 	}
 	return math.Min(rules.MaxLoss, rise/(1+rise))
+}
+
+// priceRise is the rise of the Territory's price level over the year.
+func (l *Life) priceRise(year int) float64 {
+	return l.terr.At(year).PriceLevel.V/l.terr.At(year-1).PriceLevel.V - 1
+}
+
+// sustainedInflation reports whether the price level rose by at least the sustained threshold in each of the
+// last sustained.years years, this one included.
+func (l *Life) sustainedInflation(year int) bool {
+	s := l.c.Investment.Crisis.Sustained
+	if s.Years == 0 {
+		return false
+	}
+	for y := year - s.Years + 1; y <= year; y++ {
+		if l.priceRise(y) < s.Inflation {
+			return false
+		}
+	}
+	return true
 }
 
 // advanceAutos takes the recurring spends that are due and affordable by the margin.

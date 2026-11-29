@@ -46,7 +46,7 @@
   status: reviewed
   title: "Hồ sơ hành nghề phải làm lại"
   text: "Ở quê bạn từng lo thuốc men, chăm sóc người bệnh. Sang đây, muốn đứng quầy thuốc hay vào phòng bệnh đều phải nộp hồ sơ, thi cử và thực tập lại từ đầu."
-  when: 'abroad && !facts.licence_abroad && facts.field == "medicine" && facts.edu in ["bachelor", "master", "doctorate"] && facts.status_abroad != "student" && age <= 58'
+  when: 'abroad && !facts.licence_abroad && (facts.field == "medicine" && facts.edu in ["bachelor", "master", "doctorate"] || held.nursing_certificate) && facts.status_abroad != "student" && age <= 58'
   scene: [desk]
   weight: 3
   choices:
