@@ -188,7 +188,7 @@ func (b *Bundle) loadNames(files map[string][]byte, add func(string, error)) {
 func (book *nameBook) compile(from, to int) error {
 	chinese := book.Culture == "chinese"
 	switch book.Culture {
-	case "chinese", "vietnamese", "russian", "indian", "english", "french":
+	case "chinese", "vietnamese", "russian", "indian", "english", "french", "norwegian":
 	default:
 		return fmt.Errorf("unknown culture %q", book.Culture)
 	}

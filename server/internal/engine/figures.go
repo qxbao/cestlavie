@@ -121,6 +121,10 @@ func (f Figure) parentAt(year int) BirthParent {
 }
 
 func westernMarriage(territory string, year int, seed uint64) bool {
+	// The 1923 Names Act standardized the spouse's surname. The 1979 reform made the choice symmetric.
+	if territory == "norway" {
+		return year >= 1923 && (year < 1979 || newRand(seed).IntN(4) != 0)
+	}
 	return (territory == "uk" || territory == "usa" || territory == "france") && (year < 1970 || newRand(seed).IntN(4) != 0)
 }
 

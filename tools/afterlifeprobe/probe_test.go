@@ -365,8 +365,8 @@ func territories(t *testing.T) map[string]bool {
 			ids[string(g[1])] = true
 		}
 	}
-	if len(ids) != 10 {
-		t.Fatalf("expected the 10 real Territories in content/world, found %d", len(ids))
+	if len(ids) != 11 {
+		t.Fatalf("expected the 11 real Territories in content/world, found %d", len(ids))
 	}
 	return ids
 }

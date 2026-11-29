@@ -40,6 +40,7 @@ nominal_units_2010:
   uk: 0.67
   usa: 1
   france: 0.86
+  norway: 9.15
 # Family money (ADR 0011). A child owns no money until work, a gift or an inheritance gives it some; the household's
 # wealth is kept apart and only shapes the child's Wealth. At leave_age the Life leaves home with a gift sized by the
 # income fifth (poorest first), in years of the Territory-year's median income; when a parent dies the Life gets its
@@ -128,6 +129,7 @@ debt:
       - { territories: [russia], from: 2015, to: 2075, note: "Federal law on the insolvency of individuals, in force 1 October 2015" }
       - { territories: [china], from: 2021, to: 2075, note: "Shenzhen personal insolvency regulations 2021, a pilot (approximate for the whole Territory)" }
       - { territories: [france], from: 2004, to: 2075, note: "Rétablissement personnel (law of 1 August 2003, in force 2004): household over-indebtedness ends in a debt write-off" }
+      - { territories: [norway], from: 1993, to: 2075, note: "Debt Settlement Act (Gjeldsordningsloven), in force 1 January 1993 and modeled as personal debt discharge" }
 # Late life (ADR 0013 decision 6; content/events/late_life.yml). Retiring before the legal age (opens early_years before
 # it) costs early_cut of the pension per year, up to max_cut, and a forced retirement bears forced_cut_share of that;
 # part-time work pays part_time_share. A will sets aside shares of the whole estate (spouse, the child the Life is
@@ -377,6 +379,8 @@ illness:
     - { territories: [france], from_year: 1930, to_year: 1944, mult: 0.6 }
     - { territories: [france], from_year: 1945, mult: 0.25 }
     - { territories: [france], from_year: 2000, mult: 0.1 }
+    - { territories: [norway], from_year: 1956, to_year: 1966, mult: 0.5 }
+    - { territories: [norway], from_year: 1967, mult: 0.15 }
     - { territories: [india], from_year: 2018, mult: 0.7 }
   # The "Khám sức khỏe" lifestyle option (content/investment.yml): finds hidden chronic conditions and catches a
   # screenable disease early.

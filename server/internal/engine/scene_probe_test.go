@@ -1,4 +1,4 @@
-// Loại đầu vào: Life year in each of the 10 Territories, Life across eras (1860 vs 2020), years across one Life (clock/season/weather), roster Figures with their age, Life with a changed Pursuit (props), Life year with a war event (overlay), Life decision card, untagged content card, content card with a scene tag, Afterlife year in a Realm, Afterlife year by Role rank, Afterlife year in a second Realm, stage scene decision (Judgment), Afterlife decision card, mortal crossing card, same seed played twice
+// Loại đầu vào: Life year in each of the 11 Territories, Life across eras (1860 vs 2020), years across one Life (clock/season/weather), roster Figures with their age, Life with a changed Pursuit (props), Life year with a war event (overlay), Life decision card, untagged content card, content card with a scene tag, Afterlife year in a Realm, Afterlife year by Role rank, Afterlife year in a second Realm, stage scene decision (Judgment), Afterlife decision card, mortal crossing card, same seed played twice
 
 package engine_test
 
@@ -29,7 +29,7 @@ const spContent = "../../../content"
 
 var spTerritories = []string{
 	"vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south",
-	"china", "india", "russia", "uk", "usa", "france",
+	"china", "india", "russia", "uk", "usa", "france", "norway",
 }
 
 // spScene returns the scene descriptor of a Year or a Decision as decoded JSON (nil if there is none).
@@ -457,9 +457,9 @@ func TestSceneDescriptorProbe(t *testing.T) {
 	t.Parallel()
 	c := loadSandbox(t)
 
-	t.Run("Life year in each of the 10 Territories", func(t *testing.T) {
+	t.Run("Life year in each of the 11 Territories", func(t *testing.T) {
 		if got := len(c.World.Territories); got != len(spTerritories) {
-			t.Fatalf("the probe expects the 10 Territories, content has %d", got)
+			t.Fatalf("the probe expects the 11 Territories, content has %d", got)
 		}
 		for i, terr := range spTerritories {
 			r := spPlayLife(t, c, uint64(11+i), engine.Birth{Year: 1930, Territory: terr}, "")

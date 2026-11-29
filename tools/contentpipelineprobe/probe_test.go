@@ -30,7 +30,7 @@ var contentDir = filepath.Join(root, "content")
 
 var territories = []string{
 	"vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south",
-	"china", "india", "russia", "uk", "usa", "france",
+	"china", "india", "russia", "uk", "usa", "france", "norway",
 }
 
 // The six periods of the design (docs/game-design.md, Content).
