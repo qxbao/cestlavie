@@ -175,7 +175,7 @@ func (l *Life) officeOptions(env content.Env) []SpendOption {
 			GroupTitle: book.Rules.Group.Title, GroupText: book.Rules.Group.Text, Variant: book.Rules.Group.Title}}
 	}
 	if len(targets) == 0 {
-		return nil
+		return l.officeRequirements(env)
 	}
 	taken := l.office.bidYear == env.Year
 	var out []SpendOption
@@ -199,6 +199,72 @@ func (l *Life) officeOptions(env content.Env) []SpendOption {
 			o.Shortfall = price - max(0, l.money.Savings)
 		}
 		out = append(out, o)
+	}
+	if l.office.held() { // the next rung may still be some years away
+		out = append(out, l.officeRequirements(env)...)
+	}
+	return out
+}
+
+// officeRequirements are the rows that say what is still missing before a bid opens: the top rank of a gate
+// Occupation, or the years to hold the current Office before the next one. They are never affordable; they only
+// tell the player the way (2026-11-30 playtest: two would-be leaders never learned what the ladder asked).
+func (l *Life) officeRequirements(env content.Env) []SpendOption {
+	book := l.c.Offices
+	if book == nil || env.Age < adultAge || l.work.retired || l.confinement() != "" {
+		return nil
+	}
+	row := l.officeRow(env.Year)
+	if row == nil || l.officeLocked(row) {
+		return nil
+	}
+	if aspirants := book.Rules.Aspirants; !slices.Contains(aspirants, l.main) && !slices.Contains(aspirants, l.second) && !l.office.held() {
+		return nil
+	}
+	row2 := func(id, hint string) SpendOption {
+		return SpendOption{ID: "require." + id, ChoiceID: investmentAction(env.Year, "office", "require."+id), Kind: "office",
+			Title: book.Rules.Group.Title, Hint: hint, Group: book.Rules.Group.ID, GroupTitle: book.Rules.Group.Title,
+			GroupText: book.Rules.Group.Text, Variant: "điều kiện"}
+	}
+	if o := &l.office; o.held() {
+		ladder := row.Track(o.track)
+		if o.rank+1 >= len(ladder) {
+			return nil
+		}
+		next := ladder[o.rank+1]
+		if left := next.MinYears - (env.Year - o.since + 1); left > 0 {
+			return []SpendOption{row2(o.track, fmt.Sprintf("Muốn lên %s, bạn cần giữ chức hiện nay thêm %d năm.", next.Title, left))}
+		}
+		return nil
+	}
+	var out []SpendOption
+	for _, g := range book.Gates {
+		ladder := row.Track(g.Track)
+		inGate := l.work.job != nil && slices.Contains(g.Occupations, l.work.job.ID)
+		if len(ladder) == 0 || g.Business || g.Dark && !inGate || len(g.Ways) > 0 && !slices.Contains(g.Ways, row.Way) {
+			continue
+		}
+		if slices.ContainsFunc(out, func(o SpendOption) bool { return o.ID == "require."+g.Track }) {
+			continue
+		}
+		var hint string
+		if job := l.work.job; job != nil && slices.Contains(g.Occupations, job.ID) {
+			top := job.Ranks[len(job.Ranks)-1].Name
+			hint = fmt.Sprintf("Muốn chạy chức %s, bạn cần lên tới bậc %s trong nghề %s; hiện bạn là %s.",
+				ladder[0].Title, strings.ToLower(top), strings.ToLower(job.Name), strings.ToLower(job.Ranks[l.work.rank].Name))
+		} else {
+			var names []string
+			for _, id := range g.Occupations {
+				if o := l.c.Occupation(id); o != nil {
+					names = append(names, strings.ToLower(o.Name))
+				}
+			}
+			if len(names) == 0 {
+				continue
+			}
+			hint = fmt.Sprintf("Muốn chạy chức %s, bạn cần đứng đầu một nghề như: %s.", ladder[0].Title, strings.Join(names, ", "))
+		}
+		out = append(out, row2(g.Track, hint))
 	}
 	return out
 }

@@ -45,18 +45,20 @@ type OfficeBook struct {
 
 // OfficeRules are the numbers of the bid, the vote and the years in Office.
 type OfficeRules struct {
-	Group     OfficeGroup  `yaml:"group"`
-	Odds      OfficeOdds   `yaml:"odds"`
-	Reelect   OfficeOdds   `yaml:"reelect"`
-	Labels    []OddsLabel  `yaml:"labels"` // the words for the odds of a bid, by rising upper bound
-	Growth    Growth       `yaml:"growth"` // applied each year in Office
-	Dark      OfficeDark   `yaml:"dark"`
-	Honest    OfficeHonest `yaml:"honest"`
-	Retire    int          `yaml:"retire"`     // the default age at which an Office is left
-	Locked    string       `yaml:"locked"`     // the line shown when a row closes Offices to the Life's sex
-	Lines     OfficeLines  `yaml:"lines"`      // the ledger lines of the system
-	PriceStep float64      `yaml:"price_step"` // added to the price for each rank above the first, in median-income years
-	Coup      OfficeCoup   `yaml:"coup"`
+	Group   OfficeGroup  `yaml:"group"`
+	Odds    OfficeOdds   `yaml:"odds"`
+	Reelect OfficeOdds   `yaml:"reelect"`
+	Labels  []OddsLabel  `yaml:"labels"` // the words for the odds of a bid, by rising upper bound
+	Growth  Growth       `yaml:"growth"` // applied each year in Office
+	Dark    OfficeDark   `yaml:"dark"`
+	Honest  OfficeHonest `yaml:"honest"`
+	Retire  int          `yaml:"retire"` // the default age at which an Office is left
+	// Aspirants are the Pursuits whose Lives see what an Office still asks before a bid opens.
+	Aspirants []string    `yaml:"aspirants"`
+	Locked    string      `yaml:"locked"`     // the line shown when a row closes Offices to the Life's sex
+	Lines     OfficeLines `yaml:"lines"`      // the ledger lines of the system
+	PriceStep float64     `yaml:"price_step"` // added to the price for each rank above the first, in median-income years
+	Coup      OfficeCoup  `yaml:"coup"`
 }
 
 // OfficeCoup says who may attempt a Coup where a row allows one: a holder of the army track at rung ArmyRank or

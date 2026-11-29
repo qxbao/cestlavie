@@ -3,6 +3,8 @@ package engine_test
 import (
 	"fmt"
 	"os"
+	"slices"
+	"strings"
 	"testing"
 
 	"cestlavie/server/internal/engine"
@@ -41,6 +43,17 @@ func TestOfficeBidsClimbAndAHookDemotes(t *testing.T) {
 		log = append(log, "accept")
 		if o := s.Life().Work().Office; o == nil || o.ID != "district_chair" || o.Rank != 1 {
 			t.Fatalf("the hook put the Life in %+v, want the first politics Office", o)
+		}
+		// Before its minimum years the next Office is not on offer, and a note says how long is left.
+		for _, o := range s.Life().Investments().Options {
+			if o.ID == bid {
+				t.Fatal("the next Office was offered before its minimum years")
+			}
+		}
+		if !slices.ContainsFunc(s.Life().Investments().Options, func(o engine.SpendOption) bool {
+			return o.ID == "require.politics" && !o.Affordable && strings.Contains(o.Hint, "thêm")
+		}) {
+			t.Fatal("no note says how long the Office must be held before the next bid")
 		}
 		for range 20 {
 			s.AdvanceToDecision()

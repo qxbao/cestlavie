@@ -130,6 +130,16 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
       {lines && <span className="block text-xs text-fg-2">{lines}</span>}
     </>
   );
+  if (single && isNote(head.option)) {
+    return (
+      <li className="spend-row spend-option" data-dim>
+        <span className="min-w-0 space-y-1">
+          <span className="block font-semibold spend-row-title">{head.option.title}</span>
+          <span className="block text-xs text-fg-2">{noteText(head.option)}</span>
+        </span>
+      </li>
+    );
+  }
   if (single) {
     const { option } = head;
     const price = priceOf(option, unit);
@@ -168,6 +178,9 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
         {description}
         <div className="flex flex-wrap gap-2 pt-1">
           {group.options.map(({ option, variant }) => {
+            if (isNote(option)) {
+              return <span key={option.choiceId} className="basis-full text-xs text-fg-2">{noteText(option)}</span>;
+            }
             const price = priceOf(option, unit);
             const label = variant || option.title;
             const priceText = price.free ? vi.money.free : price.text;
@@ -194,6 +207,15 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
       </div>
     </li>
   );
+}
+
+/** A row that only says what an Office still asks (engine officeRequirements): shown as a line, never pressed. */
+function isNote(option: Option): boolean {
+  return "kind" in option && option.kind === "office" && option.id.startsWith("require.");
+}
+
+function noteText(option: Option): string {
+  return "hint" in option ? option.hint : "";
 }
 
 /** How often an automatic spend fires. */
