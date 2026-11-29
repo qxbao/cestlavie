@@ -51,6 +51,70 @@ Actions log and use the named backup to recover if a migration changed the
 schema. Confirm the older image is compatible with the recovered database
 before restarting it.
 
+## Nightly backups
+
+`deploy/backup.sh` archives the database every night while the app keeps
+running. It restores each archive into a scratch database and checks that
+the tables and the goose migration version match the live database, so an
+archive that cannot be restored fails the run. It keeps `daily-*.dump` for 14
+days and one `weekly-*.dump` per ISO week for 12 weeks, next to the
+`pre-deploy-*.dump` archives. It takes the deployment lock, so it waits for a
+running deployment to finish.
+
+Install it once on the Pi as a systemd user timer. `CHECKOUT` is a checkout of
+the repository on the Pi, updated with `git pull` when `deploy/` changes.
+
+```sh
+CHECKOUT="$HOME/qxbao/cestlavie-src"
+mkdir -p ~/.config/systemd/user
+cat > ~/.config/systemd/user/cestlavie-backup.service <<EOF
+[Unit]
+Description=C'est la vie nightly database backup
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/bash $CHECKOUT/deploy/backup.sh $HOME/qxbao/cestlavie
+EOF
+cat > ~/.config/systemd/user/cestlavie-backup.timer <<EOF
+[Unit]
+Description=Run the C'est la vie backup every night
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+RandomizedDelaySec=10m
+
+[Install]
+WantedBy=timers.target
+EOF
+systemctl --user daemon-reload
+systemctl --user enable --now cestlavie-backup.timer
+loginctl enable-linger "$USER"   # run the timer without a login session
+systemctl --user start cestlavie-backup.service && journalctl --user -u cestlavie-backup -n 5
+```
+
+A failed run shows in `systemctl --user list-timers` and in
+`journalctl --user -u cestlavie-backup`. All archives live on the Pi's own
+disk: copy `backups/` off the Pi as well (another machine, or object storage
+with `rclone`), or a lost SD card loses the database and its archives
+together.
+
+## Restoring
+
+`deploy/restore.sh <deployment directory> <archive> [image digest]` stops the
+app, archives the current database as `backups/pre-restore-*.dump`, restores
+the archive into a fresh database and starts the app on the recorded image. It
+asks for confirmation. The app applies missing migrations at startup, so an
+older archive runs on the current image. To roll the app back as well, pass
+the digest of the older image (the CD run summaries record each one); never
+start an older image on a database migrated past it.
+
+```sh
+bash deploy/restore.sh "$HOME/qxbao/cestlavie" "$HOME/qxbao/cestlavie/backups/daily-20261129T033000Z.dump"
+```
+
+## Inspecting
+
 From a checkout of the deployed commit on the Pi, inspect the services with
 the recorded digest and the deployment environment.
 
