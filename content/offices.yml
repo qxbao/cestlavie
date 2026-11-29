@@ -123,6 +123,7 @@ polities:
       - { from: general, to: president }
 
   - polity: rvn
+    follows: [state_of_vietnam]
     way: election
     coup: true
     politics:
@@ -305,3 +306,257 @@ polities:
     follows: [dominion_of_india]
     politics: *india_politics
     army: *india_army
+
+  # Đại Nam (Nguyễn): the court; Offices only for men with exam degrees (the civil_office top rank needs one).
+  - polity: dai_nam
+    way: court
+    men_only: true
+    retire: 65
+    politics:
+      - { id: district_magistrate, title: Tri huyện, pay: 1.3, min_years: 0, price: 0.6 }
+      - { id: prefect, title: Tri phủ, pay: 1.5, min_years: 3 }
+      - { id: judicial_commissioner, title: Án sát, pay: 1.8, min_years: 3 }
+      - { id: provincial_treasurer, title: Bố chánh, pay: 2.0, min_years: 3 }
+      - { id: governor, title: Tuần phủ, pay: 2.3, min_years: 3 }
+      - { id: governor_general, title: Tổng đốc, pay: 2.6, min_years: 3 }
+      - { id: minister, title: Thượng thư, pay: 3.0, min_years: 4 }
+      - { id: privy_councillor, title: Đại thần Viện Cơ mật, pay: 3.4, min_years: 4 }
+    army:
+      - { id: battalion_chief, title: Chánh quản cơ, pay: 1.3, min_years: 0, price: 0.6 }
+      - { id: provincial_commander, title: Lãnh binh, pay: 1.6, min_years: 3 }
+      - { id: commander, title: Đề đốc, pay: 2.0, min_years: 3 }
+      - { id: marshal, title: Thống chế, pay: 2.4, min_years: 3 }
+      - { id: grand_marshal, title: Đô thống, pay: 2.8, min_years: 4 }
+
+  # The protectorates and the colony: native Lives serve under the French, with a lower ceiling.
+  - polity: french_tonkin
+    way: court
+    men_only: true
+    retire: 65
+    politics:
+      - { id: district_magistrate, title: Tri huyện, pay: 1.3, min_years: 0, price: 0.6 }
+      - { id: prefect, title: Tri phủ, pay: 1.5, min_years: 3 }
+      - { id: judicial_commissioner, title: Án sát, pay: 1.8, min_years: 3 }
+      - { id: provincial_treasurer, title: Bố chánh, pay: 2.0, min_years: 3 }
+      - { id: governor, title: Tuần phủ, pay: 2.3, min_years: 3 }
+      - { id: governor_general, title: Tổng đốc, pay: 2.6, min_years: 4 }
+  - polity: french_annam
+    way: court
+    men_only: true
+    retire: 65
+    politics:
+      - { id: district_magistrate, title: Tri huyện, pay: 1.3, min_years: 0, price: 0.6 }
+      - { id: prefect, title: Tri phủ, pay: 1.5, min_years: 3 }
+      - { id: judicial_commissioner, title: Án sát, pay: 1.8, min_years: 3 }
+      - { id: provincial_treasurer, title: Bố chánh, pay: 2.0, min_years: 3 }
+      - { id: governor, title: Tuần phủ, pay: 2.3, min_years: 3 }
+      - { id: governor_general, title: Tổng đốc, pay: 2.6, min_years: 3 }
+      - { id: minister, title: Thượng thư Nam triều, pay: 2.9, min_years: 4 }
+      - { id: privy_councillor, title: Đại thần Viện Cơ mật, pay: 3.2, min_years: 4 }
+  - polity: french_cochinchina
+    way: appointment
+    men_only: true
+    retire: 65
+    politics:
+      - { id: district_magistrate, title: Tri huyện, pay: 1.3, min_years: 0, price: 0.6 }
+      - { id: prefect, title: Tri phủ, pay: 1.6, min_years: 3 }
+      - { id: chief_prefect, title: Đốc phủ sứ, pay: 2.0, min_years: 4 }
+      - { id: colonial_councillor, title: Ủy viên Hội đồng Quản hạt Nam Kỳ, pay: 2.4, min_years: 3 }
+  - polity: cochinchina_republic
+    way: appointment
+    politics:
+      - { id: province_head, title: Chủ tỉnh, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: minister, title: Bộ trưởng Chính phủ Nam Kỳ, pay: 2.3, min_years: 1 }
+      - { id: premier, title: Thủ tướng Chính phủ Nam Kỳ tự trị, pay: 3.0, min_years: 1 }
+
+  # State of Vietnam (1949–1954): the head of state was the former emperor, never an Office.
+  - polity: state_of_vietnam
+    way: appointment
+    politics:
+      - { id: province_chief, title: Tỉnh trưởng, pay: 1.6, min_years: 0, price: 0.8 }
+      - { id: regional_governor, title: Thủ hiến, pay: 2.2, min_years: 2 }
+      - { id: minister, title: Bộ trưởng, pay: 2.7, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.2, min_years: 2 }
+    army:
+      - { id: colonel, title: Đại tá, pay: 1.6, min_years: 0, price: 0.8 }
+      - { id: major_general, title: Thiếu tướng, pay: 2.1, min_years: 2 }
+      - { id: chief_of_staff, title: Trung tướng · Tổng Tham mưu trưởng, pay: 2.6, min_years: 2 }
+
+  # Qing Empire: the court, by exam degree and recommendation; the army is the Green Standard ladder.
+  - polity: qing
+    way: court
+    men_only: true
+    retire: 70
+    politics:
+      - { id: county_magistrate, title: Tri huyện, pay: 1.3, min_years: 0, price: 0.6 }
+      - { id: prefect, title: Tri phủ, pay: 1.5, min_years: 3 }
+      - { id: circuit_intendant, title: Đạo đài, pay: 1.8, min_years: 3 }
+      - { id: provincial_treasurer, title: Bố chánh sứ, pay: 2.0, min_years: 3 }
+      - { id: governor, title: Tuần phủ, pay: 2.4, min_years: 3 }
+      - { id: viceroy, title: Tổng đốc, pay: 2.8, min_years: 4 }
+      - { id: minister, title: Thượng thư, pay: 3.1, min_years: 4 }
+      - { id: grand_councillor, title: Quân cơ đại thần, pay: 3.5, min_years: 4 }
+    army:
+      - { id: lieutenant_colonel, title: Tham tướng, pay: 1.4, min_years: 0, price: 0.6 }
+      - { id: colonel, title: Phó tướng, pay: 1.8, min_years: 3 }
+      - { id: brigade_general, title: Tổng binh, pay: 2.2, min_years: 3 }
+      - { id: provincial_commander, title: Đề đốc, pay: 2.6, min_years: 4 }
+
+  # Republic of China: the Beiyang years (warlords; a provincial military governor was a Đốc quân), then the
+  # Nationalist government. Coups throughout.
+  - polity: roc
+    to: 1927
+    way: appointment
+    coup: true
+    politics:
+      - { id: county_head, title: Huyện trưởng, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: province_governor, title: Tỉnh trưởng, pay: 1.9, min_years: 2 }
+      - { id: minister, title: Tổng trưởng, pay: 2.5, min_years: 2 }
+      - { id: premier, title: Quốc vụ Tổng lý, pay: 3.0, min_years: 2 }
+      - { id: president, title: Đại Tổng thống, pay: 3.8, min_years: 2 }
+    army:
+      - { id: division_commander, title: Sư đoàn trưởng, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: military_governor, title: Đốc quân, pay: 2.0, min_years: 2 }
+      - { id: inspector_general, title: Tuần duyệt sứ, pay: 2.5, min_years: 2 }
+      - { id: chief_of_staff, title: Tổng Tham mưu trưởng, pay: 2.9, min_years: 2 }
+    crossings:
+      - { from: inspector_general, to: president }
+  - polity: roc
+    from: 1928
+    way: appointment
+    coup: true
+    politics:
+      - { id: county_head, title: Huyện trưởng, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: province_governor, title: Chủ tịch tỉnh, pay: 1.9, min_years: 2 }
+      - { id: minister, title: Bộ trưởng, pay: 2.5, min_years: 2 }
+      - { id: premier, title: Viện trưởng Hành chính viện, pay: 3.0, min_years: 3 }
+      - { id: president, title: Chủ tịch Chính phủ Quốc dân, pay: 3.8, min_years: 3 }
+    army:
+      - { id: division_commander, title: Sư đoàn trưởng, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: military_governor, title: Quân đoàn trưởng, pay: 2.0, min_years: 2 }
+      - { id: inspector_general, title: Tư lệnh chiến khu, pay: 2.5, min_years: 2 }
+      - { id: chief_of_staff, title: Tổng Tham mưu trưởng, pay: 2.9, min_years: 3 }
+    crossings:
+      - { from: inspector_general, to: president }
+
+  # United Kingdom: parliamentary, a general election every five years (seven until 1911, simplified). Women could
+  # sit in the Commons from the end of 1918.
+  - polity: uk_gb_ireland
+    to: 1918
+    way: election
+    men_only: true
+    politics: &uk_politics
+      - { id: councillor, title: Ủy viên hội đồng thành phố, pay: 1.3, min_years: 0, price: 0.8, term: 3 }
+      - { id: mp, title: Nghị sĩ Hạ viện, pay: 1.8, min_years: 2, term: 5 }
+      - { id: junior_minister, title: Thứ trưởng, pay: 2.2, min_years: 3 }
+      - { id: secretary_of_state, title: Bộ trưởng, pay: 2.8, min_years: 3 }
+      - { id: chancellor, title: Bộ trưởng Tài chính, pay: 3.2, min_years: 3 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.8, min_years: 3, term: 5 }
+    army: &uk_army
+      - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 1.0 }
+      - { id: brigadier, title: Chuẩn tướng, pay: 1.9, min_years: 3 }
+      - { id: major_general, title: Thiếu tướng, pay: 2.3, min_years: 3 }
+      - { id: lieutenant_general, title: Trung tướng, pay: 2.7, min_years: 3 }
+      - { id: general, title: Đại tướng, pay: 3.0, min_years: 3 }
+      - { id: chief_of_staff, title: Tổng Tham mưu trưởng, pay: 3.3, min_years: 3 }
+  - polity: uk_gb_ireland
+    from: 1919
+    way: election
+    politics: *uk_politics
+    army: *uk_army
+  - polity: uk_gb_ni
+    way: election
+    follows: [uk_gb_ireland]
+    politics: *uk_politics
+    army: *uk_army
+
+  # Russian Empire: the court. The head of government chaired the Committee of Ministers until 1905 and the Council
+  # of Ministers after.
+  - polity: russian_empire
+    to: 1904
+    way: court
+    men_only: true
+    politics:
+      - { id: district_chief, title: Trưởng huyện, pay: 1.3, min_years: 0, price: 0.8 }
+      - { id: vice_governor, title: Phó Tỉnh trưởng, pay: 1.6, min_years: 3 }
+      - { id: governor, title: Tỉnh trưởng, pay: 2.0, min_years: 3 }
+      - { id: governor_general, title: Toàn quyền, pay: 2.5, min_years: 3 }
+      - { id: minister, title: Bộ trưởng, pay: 2.9, min_years: 3 }
+      - { id: chair, title: Chủ tịch Ủy ban Bộ trưởng, pay: 3.4, min_years: 4 }
+    army: &tsar_army
+      - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3 }
+      - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3 }
+      - { id: full_general, title: Đại tướng, pay: 2.7, min_years: 3 }
+      - { id: war_minister, title: Bộ trưởng Bộ Chiến tranh, pay: 3.1, min_years: 3 }
+  - polity: russian_empire
+    from: 1905
+    way: court
+    men_only: true
+    politics:
+      - { id: district_chief, title: Trưởng huyện, pay: 1.3, min_years: 0, price: 0.8 }
+      - { id: vice_governor, title: Phó Tỉnh trưởng, pay: 1.6, min_years: 3 }
+      - { id: governor, title: Tỉnh trưởng, pay: 2.0, min_years: 3 }
+      - { id: governor_general, title: Toàn quyền, pay: 2.5, min_years: 3 }
+      - { id: minister, title: Bộ trưởng, pay: 2.9, min_years: 3 }
+      - { id: chair, title: Chủ tịch Hội đồng Bộ trưởng, pay: 3.4, min_years: 4 }
+    army: *tsar_army
+
+  # Russian Federation: the President's term was four years until 2012, six after.
+  - polity: russian_federation
+    to: 2011
+    way: election
+    politics:
+      - { id: deputy, title: Đại biểu Duma Quốc gia, pay: 1.6, min_years: 0, price: 1.0, term: 5 }
+      - { id: governor, title: Thống đốc, pay: 2.1, min_years: 2 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 3 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.2, min_years: 3 }
+      - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 4, terms: 2 }
+    army: &rf_army
+      - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 1.0 }
+      - { id: major_general, title: Thiếu tướng, pay: 1.9, min_years: 3 }
+      - { id: lieutenant_general, title: Trung tướng, pay: 2.3, min_years: 3 }
+      - { id: colonel_general, title: Thượng tướng, pay: 2.7, min_years: 3 }
+      - { id: chief_of_staff, title: Đại tướng · Tổng Tham mưu trưởng, pay: 3.1, min_years: 3 }
+  - polity: russian_federation
+    from: 2012
+    way: election
+    politics:
+      - { id: deputy, title: Đại biểu Duma Quốc gia, pay: 1.6, min_years: 0, price: 1.0, term: 5 }
+      - { id: governor, title: Thống đốc, pay: 2.1, min_years: 2 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 3 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.2, min_years: 3 }
+      - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 6, terms: 2 }
+    army: *rf_army
+
+  # Company rule and the Raj: native Lives rise only so far; the highest a native reached was the minister (dewan)
+  # of a princely state, and from 1909 a seat on the Viceroy's Executive Council.
+  - polity: east_india_company
+    way: court
+    men_only: true
+    politics:
+      - { id: tehsildar, title: Trưởng hạt, pay: 1.3, min_years: 0, price: 0.6 }
+      - { id: deputy_collector, title: Phó quan thu thuế, pay: 1.6, min_years: 3 }
+      - { id: dewan, title: Tể tướng một tiểu vương quốc, pay: 2.2, min_years: 4 }
+  - polity: british_raj
+    to: 1908
+    way: appointment
+    men_only: true
+    politics:
+      - { id: tehsildar, title: Trưởng hạt, pay: 1.3, min_years: 0, price: 0.6 }
+      - { id: deputy_collector, title: Phó quan thu thuế, pay: 1.6, min_years: 3 }
+      - { id: civil_servant, title: Quan chức Ngạch Dân sự Ấn Độ, pay: 1.9, min_years: 3 }
+      - { id: dewan, title: Tể tướng một tiểu vương quốc, pay: 2.3, min_years: 4 }
+  - polity: british_raj
+    from: 1909
+    way: appointment
+    men_only: true
+    politics:
+      - { id: tehsildar, title: Trưởng hạt, pay: 1.3, min_years: 0, price: 0.6 }
+      - { id: deputy_collector, title: Phó quan thu thuế, pay: 1.6, min_years: 3 }
+      - { id: civil_servant, title: Quan chức Ngạch Dân sự Ấn Độ, pay: 1.9, min_years: 3 }
+      - { id: dewan, title: Tể tướng một tiểu vương quốc, pay: 2.3, min_years: 4 }
+      - { id: executive_councillor, title: Ủy viên Hội đồng Hành pháp của Phó vương, pay: 2.8, min_years: 4 }
+    army:
+      - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: brigadier, title: Chuẩn tướng, pay: 1.9, min_years: 4 }

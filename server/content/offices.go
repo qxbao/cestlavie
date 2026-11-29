@@ -3,6 +3,7 @@ package content
 import (
 	"fmt"
 	"slices"
+	"strings"
 )
 
 // Offices (ADR 0017): positions of state power on their own ladder above the Occupations, read from offices.yml.
@@ -292,6 +293,30 @@ func (b *Bundle) loadOffices(raw []byte, bad func(error)) {
 	}
 	for _, row := range book.Rows {
 		b.checkOfficeRow(row, bad)
+	}
+	b.checkOfficeCoverage(bad)
+}
+
+// checkOfficeCoverage requires an Office row for every year of every Polity, folded into one error.
+func (b *Bundle) checkOfficeCoverage(bad func(error)) {
+	var missing []string
+	seen := map[string]bool{}
+	for _, t := range b.World.Territories {
+		for _, p := range t.Polities {
+			if seen[p.ID] {
+				continue
+			}
+			for y := p.From; y <= p.To; y++ {
+				if b.OfficeRowAt(p.ID, y) == nil {
+					missing = append(missing, fmt.Sprintf("%s (%d)", p.ID, y))
+					seen[p.ID] = true
+					break
+				}
+			}
+		}
+	}
+	if len(missing) > 0 {
+		bad(fmt.Errorf("no Office row for the Polities: %s", strings.Join(missing, ", ")))
 	}
 }
 
