@@ -461,9 +461,11 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 		return []Entry{e}, nil
 	}
 	var ch *content.Choice
+	env := l.env()
+	offers := l.boardOffers(l.pending, env)
 	for i := range l.pending.Choices {
-		if l.pending.Choices[i].ID == choiceID && l.pending.Choices[i].Available(l.env()) {
-			ch = &l.pending.Choices[i]
+		if c := &l.pending.Choices[i]; c.ID == choiceID && c.Available(env) && l.offered(l.pending, c, offers) {
+			ch = c
 		}
 	}
 	if ch == nil {
@@ -969,9 +971,10 @@ func riskIn(env content.Env, outs []content.Outcome) string {
 func (l *Life) decisionOf(e *content.Event, picture *Picture) *Decision {
 	d := &Decision{EventID: e.ID, Title: l.fillFamilyNames(e.Title), Text: l.fillFamilyNames(e.Text), Picture: picture, Heavy: e.Heavy}
 	env := l.env()
+	offers := l.boardOffers(e, env)
 	for i := range e.Choices {
 		c := &e.Choices[i]
-		if c.Available(env) {
+		if c.Available(env) && l.offered(e, c, offers) {
 			d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes), Effects: outcomeHints(env, c.Outcomes)})
 			if e.Remember && l.answers[e.ID] == c.ID {
 				d.Previous = c.ID

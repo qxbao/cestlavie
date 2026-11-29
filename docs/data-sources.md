@@ -222,6 +222,10 @@ The closure risk of each business type (`closure` in `content/investment.yml`) i
 
 The real returns of the savings options in `lifestyle:` follow the long-run series of Dimson, Marsh and Staunton (Triumph of the Optimists, and the Credit Suisse Global Investment Returns Yearbook): about 1.5% for government bonds and 4–5% for shares and listed property. Bank deposits are kept at a zero real return. Each option is offered only from the year its market existed in the Territory.
 
+## Emigration routes
+
+The `flows` of `content/routes.yml` (ADR 0016) are a rough relative index (0–1) of migrants from an origin to a destination, used only to weigh which routes the board offers. They are not counts. The spans from 1990 follow the origin-by-destination tables of the UN DESA International Migrant Stock 2020 (CC BY 3.0 IGO). Earlier spans are estimates from the history of each flow: the transatlantic migration of 1850–1924 (Hatton and Williamson, The Age of Mass Migration), closed by the US Immigration Act of 1924 and, for China, the 1882 Exclusion Act; Commonwealth migration to Britain after the British Nationality Act 1948 and its narrowing in 1962 and 1971; the US Immigration and Nationality Act of 1965; the Soviet–Vietnamese study (from 1955) and labour (1981–1991) agreements; and Chinese study abroad after 1978. Each span is open to revision when a pair is checked against a source.
+
 ## Names
 
 Name files in `content/names/` contain estimates unless a period names an official count source.

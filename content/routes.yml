@@ -1,0 +1,221 @@
+# yaml-language-server: $schema=schema/routes.schema.json
+# Emigration route table (ADR 0016). Each route is one way abroad: a destination Territory, a kind of file and the
+# origins (a Country or Territory) it was open to, each with the years it was real and an optional condition. The
+# loader turns each route into a choice of the card abroad_scout; the engine offers at most `offers` of the open
+# routes a year, each drawn with its `weight` times the flow index from where the Life lives to the destination.
+# The gates after the board (abroad_exit_check, abroad_visa, abroad_arrive) read the abroad_route fact, whose values
+# (facts.yml) are the route ids. Routes moved here from the card choices of content/events/emigration.yml; their
+# years and ages are the ones those choices had. A new destination needs a route here, an abroad_route value, an
+# arrival outcome in abroad_arrive and, ideally, a first-year card.
+offers: 4
+# Weight of a pair with no flow row: such a route stays possible but rare.
+floor: 0.05
+
+routes:
+  - id: ussr_labour
+    to: russia
+    kind: work
+    ages: [18, 40]
+    weight: 3
+    label: "Đăng ký đi lao động hợp tác ở Liên Xô"
+    text: "Cơ quan lao động địa phương nhận hồ sơ theo chỉ tiêu của hiệp định giữa hai nước. Bạn nộp đơn rồi chờ xét duyệt."
+    from:
+      vietnam: [1981, 1991]
+
+  - id: russia_trade
+    to: russia
+    kind: work
+    ages: [18, 55]
+    label: "Sang Nga buôn bán ở các khu chợ lớn"
+    text: "Người quen đã có sạp ở chợ bên Nga nhận đỡ đầu cho bạn. Bạn bắt đầu gom vốn và lo giấy tờ."
+    from:
+      vietnam: [1992]
+
+  - id: uk_work
+    to: uk
+    kind: work
+    ages: [18, 55]
+    label: "Xin sang Anh làm việc"
+    text: "Bạn gom giấy tờ, thư giới thiệu và tiền tàu xe để xin sang Anh làm việc."
+    from:
+      india: [1948]
+      usa: [1948]
+      china: [1985]
+      russia: [1992]
+      vietnam: [1990]
+
+  - id: usa_work
+    to: usa
+    kind: work
+    ages: [18, 55]
+    label: "Xin visa việc làm sang Mỹ"
+    text: "Bạn chuẩn bị hồ sơ xin sang Mỹ làm việc, kèm bằng cấp và thư giới thiệu."
+    from:
+      india: [1968]
+      uk: [1968]
+      china: [1980]
+      russia: [1989]
+      vietnam: [1995]
+
+  - id: usa_orderly
+    to: usa
+    kind: resettlement
+    ages: [16, 120]
+    weight: 1.5
+    label: "Đăng ký theo Chương trình ra đi có trật tự"
+    text: "Bạn đăng ký để được xét cho sang Mỹ theo thỏa thuận giữa Việt Nam, Liên Hợp Quốc và Mỹ, không phải liều mình vượt biển. Hồ sơ đi qua nhiều khâu, ở khâu nào cũng phải chờ."
+    from:
+      vietnam: [1982, 1999]
+
+  - id: china_work
+    to: china
+    kind: work
+    ages: [18, 60]
+    label: "Sang Trung Quốc làm ăn hoặc dạy ngoại ngữ"
+    text: "Bạn nghe tin ở Trung Quốc các thành phố ven biển đang cần người làm ăn và người dạy ngoại ngữ. Bạn bắt đầu tìm nơi nhận mình."
+    from:
+      india: [1979]
+      uk: [1979]
+      usa: [1979]
+      russia: [1988]
+      vietnam: [1991]
+
+  - id: study_usa
+    to: usa
+    kind: education
+    ages: [16, 40]
+    weight: 0.6
+    label: "Du học ở Mỹ"
+    text: "Bạn nộp hồ sơ vào các trường ở Mỹ, kèm học bạ, thư giới thiệu và kết quả thi."
+    from:
+      india: [1950]
+      uk: [1950]
+      china: [1979]
+      russia: [1989]
+      vietnam: { years: [1950], when: "polity == \"rvn\" || year >= 1995" }
+
+  - id: study_uk
+    to: uk
+    kind: education
+    ages: [16, 40]
+    weight: 0.6
+    label: "Du học ở Anh"
+    text: "Bạn nộp hồ sơ vào các trường ở Anh, kèm học bạ, thư giới thiệu và kết quả thi."
+    from:
+      india: [1948]
+      usa: [1948]
+      china: [1979]
+      russia: [1989]
+      vietnam: { years: [1948], when: "polity == \"rvn\" || year >= 1990" }
+
+  - id: study_russia
+    to: russia
+    kind: education
+    ages: [16, 35]
+    weight: 0.6
+    label: "Du học ở Liên Xô hoặc Nga"
+    text: "Bạn đăng ký thi tuyển đi học ở Liên Xô hoặc Nga, theo học bổng của nhà nước hoặc tự túc."
+    from:
+      vietnam: { years: [1955], when: "polity != \"rvn\" && polity != \"state_of_vietnam\"" }
+      china: [1950, 1960]
+      india: [1960]
+
+  - id: study_china
+    to: china
+    kind: education
+    ages: [16, 40]
+    weight: 0.6
+    label: "Du học ở Trung Quốc"
+    text: "Bạn nộp hồ sơ xin học ở một trường đại học Trung Quốc, học bổng hoặc tự túc."
+    from:
+      india: [1979]
+      uk: [1979]
+      usa: [1979]
+      russia: [1988]
+      vietnam: [1991]
+
+  - id: marriage_usa
+    to: usa
+    kind: marriage
+    ages: [18, 50]
+    weight: 0.4
+    label: "Kết hôn với người ở Mỹ"
+    text: "Một người đang sống ở Mỹ ngỏ ý kết hôn với bạn. Hai bên làm hồ sơ bảo lãnh để bạn sang đó."
+    from:
+      uk: [1946]
+      india: [1970]
+      china: [1980]
+      russia: [1990]
+      vietnam: [1990]
+
+  - id: marriage_uk
+    to: uk
+    kind: marriage
+    ages: [18, 50]
+    weight: 0.4
+    label: "Kết hôn với người ở Anh"
+    text: "Một người đang sống ở Anh ngỏ ý kết hôn với bạn. Hai bên làm hồ sơ bảo lãnh để bạn sang đó."
+    from:
+      india: [1950]
+      usa: [1946]
+      china: [1980]
+      russia: [1990]
+      vietnam: [1990]
+  # Before the 1924 Immigration Act (and, for China, the 1882 Exclusion Act) the United States asked for no visa: a
+  # steamship ticket and the inspection at the port were enough, so the route goes straight to the arrival.
+  - id: usa_early
+    to: usa
+    kind: work
+    ages: [16, 45]
+    then: abroad_arrive
+    label: "Mua vé tàu sang Mỹ tìm đất sống"
+    text: "Bạn dành dụm đủ tiền mua một vé tàu hạng bét. Người làng đã sang trước gửi thư về, kèm một địa chỉ ở thành phố bên kia đại dương."
+    from:
+      uk: [1850, 1924]
+      russia: [1881, 1924]
+      china: [1850, 1882]
+
+  # Missionary societies sent teachers and doctors from Britain and the United States to China until 1949.
+  - id: china_mission
+    to: china
+    kind: work
+    ages: [20, 50]
+    weight: 0.5
+    then: abroad_arrive
+    label: "Theo một hội truyền giáo sang Trung Quốc"
+    text: "Một hội truyền giáo cần người dạy học và chữa bệnh ở Trung Quốc. Họ lo tiền tàu và chỗ ở, còn bạn hứa sẽ ở lại ít nhất vài năm."
+    from:
+      uk: [1850, 1949]
+      usa: [1850, 1949]
+
+# Flow index (0-1, rough) of migrants from an origin to a destination, by the first year of each span; the latest
+# span that has begun holds. A relative weight between pairs, not a count. Sources: UN DESA International Migrant
+# Stock 2020 (origin x destination, 1990-2020) for the recent spans; for earlier ones the national histories of each
+# flow (Commonwealth migration to Britain after 1948, the US Hart-Celler Act of 1965, Soviet-Vietnamese labour and
+# study agreements 1955-1991, Chinese study abroad after 1978, the transatlantic migration of 1850-1924 and the
+# Chinese Exclusion Act of 1882). See docs/data-sources.md.
+flows:
+  vietnam:
+    russia: { 1955: 0.4, 1981: 0.9, 1992: 0.5, 2010: 0.2 }
+    usa: { 1975: 1.0, 2000: 0.9 }
+    uk: { 1990: 0.15, 2010: 0.2 }
+    china: { 1991: 0.15 }
+  china:
+    usa: { 1850: 0.4, 1883: 0.02, 1979: 0.6, 2000: 1.0 }
+    uk: { 1979: 0.3, 2000: 0.5 }
+    russia: { 1950: 0.5, 1961: 0.05, 1990: 0.2 }
+  india:
+    uk: { 1948: 1.0, 1971: 0.6, 2000: 0.7 }
+    usa: { 1965: 0.4, 1990: 1.0 }
+    russia: { 1960: 0.05 }
+    china: { 1979: 0.03 }
+  russia:
+    usa: { 1881: 0.8, 1925: 0.02, 1989: 0.6, 2000: 0.4 }
+    uk: { 1992: 0.2 }
+    china: { 1988: 0.05 }
+  uk:
+    usa: { 1850: 1.0, 1950: 0.6 }
+    china: { 1850: 0.1, 1950: 0.01, 1979: 0.05 }
+  usa:
+    uk: { 1946: 0.3 }
+    china: { 1850: 0.1, 1950: 0.01, 1979: 0.05 }

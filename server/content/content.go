@@ -343,9 +343,10 @@ type Event struct {
 
 	program  *vm.Program
 	still    *vm.Program
-	confine  confinement    // the confinement conditions its `when` reads (ADR 0015)
-	bucket   *bucket        // the Territory and years of its brief, nil without one
-	jobRanks map[string]int // earliest rank that can draw this card, by Occupation
+	confine  confinement     // the confinement conditions its `when` reads (ADR 0015)
+	bucket   *bucket         // the Territory and years of its brief, nil without one
+	jobRanks map[string]int  // earliest rank that can draw this card, by Occupation
+	routes   map[string]bool // the choices the route table added (RouteBoardID only)
 }
 
 // bucket is the Territory and year span (both ends included) of a brief "<territory>/<from>-<to>".
@@ -405,6 +406,7 @@ type Bundle struct {
 	// AfterlifeMoments are the passive lines of a Realm year, ordered by id (content/moments/afterlife_*.yml).
 	AfterlifeMoments []*AfterlifeMoment
 	Scenarios        []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
+	Routes           *RouteBook  // the emigration route table (routes.yml, ADR 0016), nil without one
 	byID             map[string]*Event
 	majors           []*Event // the Life events with Salience "major", ordered by id
 	briefs           map[string]*Brief
@@ -466,6 +468,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	b.World = loadWorld(files, add)
 	b.loadSafety(files["safety.yml"], files["helplines.yml"], add)
 	b.loadFacts(files["facts.yml"], func(err error) { add("facts.yml", err) })
+	b.loadRoutes(files["routes.yml"], func(err error) { add("routes.yml", err) })
 	b.loadNames(files, add)
 	b.loadFuture(files, add)
 	b.loadBriefs(files, add)
@@ -537,6 +540,7 @@ func Load(fsys fs.FS) (*Bundle, error) {
 		}
 	}
 	sort.Slice(all, func(i, j int) bool { return all[i].ev.ID < all[j].ev.ID })
+	b.attachRoutes(func(err error) { add("routes.yml", err) })
 	for _, s := range all {
 		b.Events = append(b.Events, s.ev)
 		if s.ev.Salience == SalienceMajor && len(s.ev.Realms) == 0 {

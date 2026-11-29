@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Emigration route table (content/routes.yml, ADR 0016)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["offers", "floor", "routes"],
+  "properties": {
+    "offers": { "type": "integer", "minimum": 1, "description": "most routes the board card abroad_scout offers a year" },
+    "floor": { "type": "number", "exclusiveMinimum": 0, "description": "flow weight of a pair with no flow row" },
+    "routes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "to", "kind", "ages", "label", "text", "from"],
+        "properties": {
+          "id": { "type": "string", "description": "the abroad_route value the route sets (facts.yml)" },
+          "to": { "type": "string", "description": "destination Territory" },
+          "kind": { "enum": ["work", "education", "marriage", "resettlement"] },
+          "ages": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
+          "weight": { "type": "number", "minimum": 0, "description": "relative weight among routes of the same pair (default 1)" },
+          "label": { "type": "string" },
+          "text": { "type": "string" },
+          "then": { "type": "string", "description": "the first gate (default abroad_exit_check)" },
+          "when": { "type": "string", "description": "an extra expr-lang condition" },
+          "from": {
+            "type": "object",
+            "description": "origin (Country or Territory id) -> [from] | [from, to] | {years, when}",
+            "additionalProperties": {
+              "oneOf": [
+                { "type": "array", "items": { "type": "integer" }, "minItems": 1, "maxItems": 2 },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["years"],
+                  "properties": {
+                    "years": { "type": "array", "items": { "type": "integer" }, "minItems": 1, "maxItems": 2 },
+                    "when": { "type": "string" }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    },
+    "flows": {
+      "type": "object",
+      "description": "origin -> destination -> {first year of a span: flow index}",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": { "type": "object", "additionalProperties": { "type": "number", "minimum": 0 } }
+      }
+    }
+  }
+}
