@@ -1,0 +1,66 @@
+---
+name: playtest
+description: Playtest C'est la vie as a real player through its ConnectRPC JSON API with the bundled CLI (`scripts/play.py`), from birth through Judgment, the Afterlife and rebirth, and turn what you meet into a report of bugs, logic errors, Vietnamese text slips, UI/UX friction and mechanics ideas, each with evidence. Use it whenever the user asks to play the game, test a path or a fantasy (crime boss, tycoon, general, party secretary, monk…), reproduce a run, check that a change feels right in play, hunt bugs by playing, or fan out several agents to play different paths, even if they only say "chơi thử" or "test the game".
+---
+
+# Playtest
+
+A playtest is play with a notebook. You live a Life the way a player chasing a goal would, and every time the game says something that does not fit what you know of the Life, you write it down with the evidence that lets someone else see it too. The engine is the same one the web client calls, so what you find through the API is what players meet.
+
+## 1. Get a server and a session
+
+The Go server must be running (`make dev-db`, then `make dev-server`; it listens on `:8080`). `scripts/play.py` talks to it directly; set `CLV_API` to reach another one, such as a copy of your working tree on a spare port (`docs/workflow.md`, "Local environment notes"). Read the script's docstring once (`python -X utf8 scripts/play.py`); it is the command reference.
+
+```bash
+P="python -X utf8 .agents/skills/playtest/scripts/play.py"
+$P boss new vietnam 1970      # session "boss": a fresh guest account and a new Soul
+$P boss status                # stats, money, work, Office, facts, open Pursuits, Figures, any pending scene
+```
+
+Each `new` makes its own guest account. That keeps the user's own Souls (an account holds at most 8) and sign-in untouched; never delete a Soul you did not create. Session state lives in the system temp dir (`CLV_PLAY_DIR` to move it), one file per session name, so parallel sessions never collide.
+
+## 2. Play like a player
+
+Pick a goal before the first year (become General Secretary, build a business empire, run a gang, reach Nirvana) and let it drive every choice. Advance in small steps (`adv 1`) and, every few years, use the levers a player has:
+
+- **Pursuit**: `pursuit <main> [secondary]` as soon as the age opens it; milestone cards change it too.
+- **Focus**: `work focus <id>`; `status` lists the options for the age.
+- **Work**: `work search`, then the job board card; `work apply <occupation>`; credentials and night school.
+- **Spend & invest**: `spend` lists every row with its choice id; `choose <choiceId>` takes it. Rows include assets, businesses (`Tìm hiểu việc khởi nghiệp` plans an offer card), the Office bids of "Quan lộ" with what an Office still asks, the gang and Heat rows, and "Lối sống" settings.
+- **A business you own**: its actions (expand, hire, borrow, sell, close) are in `raw GetLife` under `investments.businesses[].actions[].choiceId`.
+- **Afterlife**: the Realm's Pursuits include the way to the Rebirth Gate (`pursuit <gate pursuit id>`); Judgment, the Gate, Mạnh Bà's potion and the End of the Three Worlds come as pending scenes you answer with `choose`.
+
+`run` fast-forwards with a simple policy (`--prefer word1,word2` picks the first choice whose id or label holds a word). Use it only to cross stretches that do not matter to your goal, then go back to `adv 1` and real choices; a run on autopilot finds the engine's defaults, not a player's experience.
+
+Read every line `adv` prints. The ledger, the card text and the numbers are your instruments.
+
+## 3. Hunt
+
+A finding is anything a player would notice as wrong. Keep these classes in mind while reading:
+
+- **Bug / blocker**: an RPC error, a stuck state, a goal the levers cannot reach, numbers that cannot be (a mother of 12, savings that vanish, a price above any savings for decades).
+- **Logic**: a card that ignores the Life (era, Territory, age, sex, job, wealth, family, service or prison, faith), an outcome that contradicts its choice, history missing or misplaced, a Judgment that does not match the Life.
+- **Text**: Vietnamese typos and tone marks, English in Vietnamese text, an assumed gender, a system-like line shown to players (rules in `AGENTS.md`, "Player-facing Vietnamese text").
+- **UI/UX** (in the browser, step 4): what a player cannot find, cannot read, or cannot undo.
+- **Mechanics**: whether the fantasy is reachable and fun; pacing, agency, repetition, balance; the verb a player reaches for and does not have.
+
+Record each finding with its **evidence**: session, year and age, the card or line id (`[event/<id>]`), the exact Vietnamese text, and the numbers. Then confirm the cause before you report it: grep `content/` for the card and read its `when`, or `server/internal/engine/` for a system line, and cite `file:line`. Check `docs/game-design.md` and `docs/adr/` before calling something a bug: a surprising rule may be a settled decision (the Afterlife runs on mortal years until 2075, for instance), and then the finding is about how the player is told, not the rule.
+
+## 4. Look at it in the browser
+
+Open the same Soul in the web client when a finding is visual or you need the player's view. Open the client on an origin the user is not signed in on, so the guest token is the one in use:
+
+1. Open `http://[::1]:5173/` (or the spare-port client you started); `localhost` keeps the user's own session.
+2. Set the token in that origin, then reload and sign the contract if asked:
+   `localStorage.setItem("cestlavie.token", "<$P <session> token>")`
+3. Continue the Soul from the list.
+
+Close the tabs and stop any server you started when you are done.
+
+## 5. Report
+
+Write the report to `docs/reports/playtest-<yyyy-mm-dd>.md` (git-ignored) in the user's language: the Lives played (who, where, what goal, how far they got, how they ended, the Judgment and the Afterlife), then the findings grouped by class, most severe first, each with its evidence and the `file:line` you confirmed. Separate what you verified from what you only saw once. Give the user the short version in chat with the path.
+
+## Fanning out
+
+Several paths at once go to subagents, one goal and one session name each (subagents run on the `sonnet` model in this project). Brief each one with: this skill's path (`.agents/skills/playtest/SKILL.md`), the goal and the start (`new <country> <year>`), "play by hand with the levers of step 2, `run` only across stretches that do not matter", read-only on the repository, and the report format of step 5 returned as their final message (at most about 900 words). Merge their reports into yours, and recheck any finding you pass on that you did not see yourself: a subagent's claim can be wrong, and a playtest report is only as good as its evidence.

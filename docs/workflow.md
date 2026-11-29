@@ -58,6 +58,10 @@ Order for every content wave: **Bint writes (draft) → Gemini polishes the voic
 - Human review: the dev review page (`make dev-db`, `make dev-server`, `pnpm --dir web dev`, open `#/review`); the "Mẫu 20%" button per group shows exactly the cards a human must read.
 - Release gate (`make content-release`): sensitive cards reviewed, every other card at least checked, a 20% human sample per group, and a flagged group reviewed in full.
 
+## Playtesting
+
+Play the game through its API like a player (and hand the Soul to the browser when the view matters) with the `playtest` skill (`.agents/skills/playtest/`, CLI `scripts/play.py`); its report goes to the git-ignored `docs/reports/`.
+
 ## Local environment notes
 
 - Postgres for the project runs on port 55432 (`make dev-db`); a native Postgres on 5432 exists on the dev machine and must not be touched.
