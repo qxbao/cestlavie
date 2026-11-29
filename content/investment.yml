@@ -158,13 +158,17 @@ business_rules:
   staff_per_scale: 2
   hire_scale: 1.5
   expand_factor: 1.5
-  expand_cost: 0.5
+  expand_cost: 3 # per unit of Scale added, in the type's opening price (of today's median income)
+  expand_max: 12 # past a leading firm only a Venture's leaps and Funding rounds make it grow
   expand_shortfall: 0.15
   shrink_recovery: 0.5
   shrink_closure: 0.6
   shrink_from: 2
   expand_refund: 0.5
   profit_multiple: 2.5
+  profit_smoothing: 0.25
+  scale_value: 1
+  limited_from: 3
   part_time: 0.6
   sell_rate: 0.85
   close_recovery: 0.3
@@ -223,12 +227,12 @@ business_rules:
   refund_text: "Một phần tiền vừa bỏ ra mở rộng được trả lại."
   locked:
     scaled_this_year: "Năm nay đã mở rộng hoặc thu hẹp rồi."
+    too_large: "Cơ nghiệp đã lớn tới mức bỏ thêm vốn cũng không lớn thêm được nữa."
     no_savings: "Tiền dành dụm chưa đủ."
     smallest: "Cơ sở đã nhỏ nhất rồi."
     pledged: "Cơ sở đang thế chấp để vay tiền."
     no_lender: "Lúc này không có nơi nào cho vay."
     stakes_full: "Bạn đang lo đủ số cơ nghiệp mình gánh nổi, không mở thêm được."
-    no_fund: "Quỹ của cơ nghiệp chưa đủ; có nhà đầu tư rồi thì không bỏ tiền túi vào được."
   # A Venture (growth: venture) can leap in Scale and take Funding rounds; see capital_markets.
   venture:
     leaps:
@@ -236,6 +240,7 @@ business_rules:
       - {odds: 0.03, factor: 5}
       - {odds: 0.12, factor: 2}
     no_market_depth: 0.2
+    recession_leap: 0.3
     recession_multiple: 0.4
     round_odds: 0.5
     recession_round: 0.3
@@ -326,7 +331,8 @@ businesses:
     profit: [0.05, 0.7]
     closure: 0.07
     trades: [boat_operator, fisher]
-    when: 'age >= 18'
+    # A river ferry as a living: not in the rich West after 1950 (a playtest met one in the United States of 1995).
+    when: 'age >= 18 && (year < 1950 || !(territory in ["usa", "uk", "france"]))'
   - id: bakery
     title: "Lò bánh"
     text: "Chủ quán ngoài phố ngỏ ý lấy bánh đều đặn vào mỗi sáng."
@@ -399,6 +405,13 @@ businesses:
     when: 'age >= 18 && year >= 1985'
     growth: venture
     multiple: 12
+    good_year:
+      - "Năm nay {title} ký thêm mấy hợp đồng lớn, ai trong công ty cũng bận rộn."
+      - "Phần mềm của {title} được nhiều nơi dùng, đơn đặt hàng đến đều."
+    hard_year:
+      - "Năm nay {title} mất một hợp đồng lớn vào tay đối thủ."
+      - "Một bản cập nhật lỗi khiến khách hàng của {title} bỏ đi hàng loạt."
+      - "Kỹ sư giỏi của {title} lần lượt sang chỗ khác trả lương cao hơn."
   - id: online_marketplace
     title: "Sàn bán hàng trực tuyến"
     text: "Vài người bán quen nhờ bạn làm một trang web để rao hàng. Nếu đủ người bán và người mua cùng vào, trang ấy có thể thành một cái chợ."
@@ -411,6 +424,12 @@ businesses:
     when: 'age >= 18 && year >= 1998'
     growth: venture
     multiple: 12
+    good_year:
+      - "Năm nay người bán kéo nhau lên {title}, đơn hàng chạy suốt ngày đêm."
+      - "Một đợt giảm giá lớn đưa {title} lên trang nhất các báo."
+    hard_year:
+      - "Một sàn lớn hơn tung khuyến mãi rầm rộ, khách của {title} chuyển sang bên ấy."
+      - "Hàng giả bị phát hiện trên {title}, người mua mất lòng tin."
   - id: pharmacy
     title: "Hiệu thuốc"
     text: "Một dãy nhà quanh đây chưa có hiệu thuốc nào. Bạn đã quen với các loại thuốc, đủ để tự đứng ra bán."

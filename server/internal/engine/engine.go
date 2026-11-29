@@ -209,7 +209,8 @@ type Life struct {
 	loan            loan
 	pendingDebt     string
 	pendingOffer    *bizOffer       // the business_offer card is on screen
-	roundDue        string          // the Venture this year's Funding round is offered to ("" for none)
+	roundDue        string          // the Venture a Funding round waits for ("" for none): shown on the next year without another card
+	roundDueYear    int             // the year it became due; it lapses after two years
 	pendingRound    *roundOffer     // the business_round card is on screen
 	boardOffered    map[string]bool // the routes the route board on screen shows (ADR 0016)
 	skills          map[string]int

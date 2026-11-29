@@ -196,6 +196,16 @@ type BusinessRules struct {
 	// ProfitMultiple values a business at its average profit times this (a type may set its own `multiple`); the
 	// valuation never falls below the money put into it (its book).
 	ProfitMultiple float64 `yaml:"profit_multiple"`
+	// ProfitSmoothing is the weight of a year's profit in the average a valuation reads (the rest is the old average),
+	// so one bad year does not sink a large firm. ScaleValue floors the valuation at Scale x the type's opening price
+	// x ScaleValue. From Scale LimitedFrom a business is a company: its losses come out of its own money (its fund,
+	// then its book), never the owner's pocket.
+	ProfitSmoothing float64 `yaml:"profit_smoothing"`
+	ScaleValue      float64 `yaml:"scale_value"`
+	LimitedFrom     float64 `yaml:"limited_from"`
+	// ExpandMax is the Scale beyond which Mở rộng is closed: past it a business grows only by a Venture's leaps and
+	// Funding rounds (expansion pays back within a few years, so without a ceiling savings would compound for ever).
+	ExpandMax float64 `yaml:"expand_max"`
 	// Lines of the Cơ nghiệp card and ledger: {title} is the business.
 	Expanded      []string      `yaml:"expanded"`       // Mở rộng went through
 	ExpandedShort []string      `yaml:"expanded_short"` // Mở rộng grew only half the step
@@ -234,6 +244,7 @@ type VentureRules struct {
 	// by the capital market's depth, or by NoMarketDepth without one.
 	Leaps         []VentureLeap `yaml:"leaps"`
 	NoMarketDepth float64       `yaml:"no_market_depth"`
+	RecessionLeap float64       `yaml:"recession_leap"` // the leap odds are x this in a recession
 	// RecessionMultiple scales a Venture's valuation multiple in a recession; without a capital market the multiple is
 	// that of any business (profit_multiple), and between the two it follows the market's depth.
 	RecessionMultiple float64 `yaml:"recession_multiple"`
@@ -284,7 +295,7 @@ type ClosedLines struct {
 // BusinessLocks are the one-line reasons shown under a locked action (and under the plan row at the cap).
 type BusinessLocks struct {
 	ScaledThisYear string `yaml:"scaled_this_year"`
-	NoFund         string `yaml:"no_fund"` // a business with investors expands from its own fund
+	TooLarge       string `yaml:"too_large"` // at expand_max
 	NoSavings      string `yaml:"no_savings"`
 	Smallest       string `yaml:"smallest"`
 	Pledged        string `yaml:"pledged"`
@@ -338,9 +349,12 @@ type Business struct {
 	// Multiple is the valuation multiple of the type's average profit (0: business_rules.profit_multiple).
 	Multiple float64 `yaml:"multiple"`
 	Growth   string  `yaml:"growth"` // "venture" for a Venture (ADR 0021); empty or "steady" otherwise
-	Dark     bool    `yaml:"dark"`
-	Risk     string  `yaml:"risk"`
-	When     string  `yaml:"when"`
+	// GoodYear and HardYear replace business_rules' yearly lines for this type (a software firm buys no raw material).
+	GoodYear []string `yaml:"good_year"`
+	HardYear []string `yaml:"hard_year"`
+	Dark     bool     `yaml:"dark"`
+	Risk     string   `yaml:"risk"`
+	When     string   `yaml:"when"`
 	// Trade lists the Occupations whose years count as experience here; NeedYears of them are required before the
 	// type is offered (0 = open to anyone). Credentials held lower the risk and, with NeedCredential, open the type.
 	Trade          []string `yaml:"trades"`

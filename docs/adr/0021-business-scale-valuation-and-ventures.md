@@ -16,25 +16,36 @@ and headcount follow Scale; the stage names (Cửa tiệm nhỏ … Hãng dẫn 
 display bands over it. Staff are derived from Scale, so the separate "Thuê thêm người" action goes; the hire question
 at opening stays and sets the starting Scale.
 
-**Expanding costs a share of the value.** "Mở rộng" costs a content share of the current value, multiplies Scale by a
-content factor, may fall short, and can be done at most once a year. Savings alone cannot carry a shop to a group.
+**Expanding costs by the Scale it adds.** "Mở rộng" multiplies Scale by a content factor, may fall short, can be done
+at most once a year, and costs `expand_cost` × the Scale it adds × the type's opening price. It closes at `expand_max`
+(a leading firm): past it only a Venture's leaps and Funding rounds make a business grow. Savings alone cannot carry a
+shop to a group. *(Amended after the playtest of 2026-11-30: a cost as a share of the valuation, about six years of
+profit, locked Mở rộng for every Venture; a cost by Scale with no ceiling compounded savings without end.)*
 
 **Shrinking.** The player can "Thu hẹp" (lower Scale, recover part of the value, lower the closure risk of a hard
 year), and a bad year now shrinks Scale on its own before it closes the Business. A Venture can shrink sharply.
 
-**Valuation is the highest of three marks:** the liquidation floor, average recent profit times a multiple by Business
-type, and the post-money value of the last Funding round, decaying each year without a new round. Every Business is
+**Valuation is the highest of three marks:** the liquidation floor (the money put in, and at least Scale × the type's
+opening price × `scale_value`), the smoothed profit (each year moves the average by `profit_smoothing`) times a
+multiple by Business type, and the post-money value of the last Funding round, decaying each year without a new round.
+*(Amended after the playtest: a two-year average let one bad year sink a 58-person firm from 21.9 million to its book.)* Every Business is
 valued this way; a small shop has a low multiple, a Venture a high one. A sale brings the owner's share of the
 valuation at the sale rate.
 
 **Ventures.** A Business type declares `growth: steady | venture`. Only a Venture rolls each year for a heavy-tailed
-Scale multiplication and can raise Funding rounds. Dark Businesses may grow in Scale (with Heat and raid risk rising
+Scale multiplication (not in a year it shrank or did badly, and less in a recession) and can raise Funding rounds. Dark Businesses may grow in Scale (with Heat and raid risk rising
 with it) but are never Ventures: no Funding, no listing.
 
+**Companies pay their own losses.** From `limited_from` (the Công ty band) a business's losses come out of its fund,
+then its book, never the owner's pocket; a smaller shop's losses are the owner's. *(Amended after the playtest: an
+owner paid half a million a year out of pocket for a firm investors co-owned.)*
+
 **Owner share and Funding rounds.** Every Business carries the Life's Owner share (100% at opening). When a Venture has
-a good year or has just multiplied, the engine may show a Funding round card at a set price: accepting puts the money
+a good year or has just multiplied, the engine may offer a Funding round at a set price; the card waits for the first
+year without another card, for at most two years: accepting puts the money
 into the Business (Scale, survival) and cuts the Owner share by about 15–25%; declining keeps it. The money never goes
-to the Life; it is realised only by a sale, a listing, or a loan pledged against the new value. The Life's net worth
+to the Life; it is realised only by a sale, a listing, or a loan pledged against the new value. Mở rộng spends the fund
+first; savings the owner adds go in at the valuation and raise the Owner share by that much. The Life's net worth
 counts valuation × Owner share. Transfers (heir, inheritance) carry Scale, Owner share and valuation; investors keep
 their part.
 
