@@ -52,6 +52,7 @@ export function PursuitDialog({ life, open, age, withSecondary, busy, onConfirm,
     const dialog = ref.current;
     if (!dialog) return;
     if (!dialog.showModal) {
+      dialog.dataset.inline = "true"; // no top layer: decision.css pins it to the viewport
       dialog.open = true;
       return;
     }
