@@ -48,10 +48,11 @@ func (l *Life) drawMoments(age int, otherLines int) []Entry {
 	k = min(k, l.busyMomentCap(otherLines))
 	sig := l.stateSignature()
 	var env any = l.env() // boxed once for the whole scan
+	place := l.confinement()
 	cands := make([]*content.Moment, 0, 256)
 	for _, m := range l.c.Moments {
 		// The cheap field checks come before the map lookup of the last draw.
-		if !m.InAges(age) || !m.InBucket(l.terr.ID, l.year) || l.skipHeavy(m.Heavy) || !m.Ready(l.momentLast[m.ID], l.year) {
+		if !m.InAges(age) || !m.InBucket(l.terr.ID, l.year) || !m.DrawableIn(place) || l.skipHeavy(m.Heavy) || !m.Ready(l.momentLast[m.ID], l.year) {
 			continue
 		}
 		if !m.Single() && l.momentLast[m.ID] != 0 && l.repeatOnChange() && l.momentSig[m.ID] == sig {

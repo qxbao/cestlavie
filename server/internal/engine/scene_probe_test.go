@@ -540,9 +540,9 @@ func TestSceneDescriptorProbe(t *testing.T) {
 			return spUnion(sets...)
 		}
 		var trade, study spLifeRun
-		for seed := uint64(51); seed < 80; seed++ { // two Lives that both live past 30
-			trade = spPlayLife(t, c, seed, engine.Birth{Year: 1950, Territory: "usa"}, "trade")
-			study = spPlayLife(t, c, seed, engine.Birth{Year: 1950, Territory: "usa"}, "study")
+		for seed := uint64(51); seed < 80; seed++ { // two Lives that both live past 30, born after the US draft (1940–1973) so service does not set the props
+			trade = spPlayLife(t, c, seed, engine.Birth{Year: 1980, Territory: "usa"}, "trade")
+			study = spPlayLife(t, c, seed, engine.Birth{Year: 1980, Territory: "usa"}, "study")
 			if len(trade.years) > 31 && len(study.years) > 31 {
 				break
 			}

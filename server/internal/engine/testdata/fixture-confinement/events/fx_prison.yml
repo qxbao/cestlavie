@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014), not game content: confinement (ADR 0015). A trial for a UK Life of 25 in 2000 sets
+# in_prison and plans the release six years on; one card is written for the prison, one for the outside.
+- id: fx_prison_trial
+  status: draft
+  title: "Phiên tòa"
+  text: "Phiên tòa kết thúc nhanh hơn bạn tưởng."
+  when: 'age == 25 && year == 2000 && territory == "uk" && !facts.in_prison'
+  weight: 10000
+  once: true
+  choices:
+    - id: plead
+      label: "Nhận tội"
+      outcomes:
+        - weight: 1
+          text: "Bạn bị kết án sáu năm tù."
+          facts: { set: [in_prison], set_values: { sentence: long } }
+          plan: { event: fx_prison_release, in_years: 6 }
+
+- id: fx_prison_inside
+  status: draft
+  title: "Giờ ra sân"
+  text: "Bạn đi vòng quanh sân tù."
+  when: "in_prison"
+  weight: 10000
+  choices:
+    - id: walk
+      label: "Đi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Một vòng nữa."
+
+- id: fx_prison_outside
+  status: draft
+  title: "Buổi chiều tự do"
+  text: "Bạn đi dạo ngoài phố."
+  when: "age >= 25 && year >= 2000"
+  weight: 10000
+  choices:
+    - id: walk
+      label: "Đi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Phố xá đông vui."
+
+- id: fx_prison_release
+  status: draft
+  title: "Ngày ra tù"
+  text: "Cánh cổng mở ra."
+  when: "in_prison"
+  planned: true
+  weight: 1
+  choices:
+    - id: leave
+      label: "Bước ra"
+      outcomes:
+        - weight: 1
+          text: "Bạn bước ra ngoài."
+          facts: { clear: [in_prison], set: [served_time] }

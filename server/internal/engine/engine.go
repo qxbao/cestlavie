@@ -747,8 +747,11 @@ func (l *Life) pickEvent() *content.Event {
 		return e
 	}
 	var env any = l.env() // boxed once for the whole scan
-	// A defining event of the year comes before any ordinary card and does not wait for the event-chance roll.
-	if e := l.pickMajor(env, jobID); e != nil {
+	place := l.confinement()
+	// A defining event of the year comes before any ordinary card and does not wait for the event-chance roll. It
+	// reaches a confined Life too (ADR 0013 decision 12 over ADR 0015): a war or a lockdown touches the cell and the
+	// barracks as well; a major card that cannot happen there guards itself with !in_prison or !in_service.
+	if e := l.pickMajor(env, jobID, ""); e != nil {
 		return e
 	}
 	if l.rng.Float64() >= l.c.Life.EventChance {
@@ -757,7 +760,7 @@ func (l *Life) pickEvent() *content.Event {
 	var cands []*content.Event
 	var total float64
 	for _, e := range l.drawPool() {
-		if !l.drawable(e, env, jobID) {
+		if !l.drawable(e, env, jobID, place) {
 			continue
 		}
 		if e.Small && !l.smallAllowed() {
@@ -802,9 +805,9 @@ func (l *Life) drawPool() []*content.Event {
 
 // drawable reports whether the random draw may take e now: a Life card of this bucket, occupation, scenario and
 // Pursuit that is not used up and whose `when` holds.
-func (l *Life) drawable(e *content.Event, env any, jobID string) bool {
+func (l *Life) drawable(e *content.Event, env any, jobID, place string) bool {
 	// The cheap field checks come first (most cards belong to another bucket), the map lookups after them.
-	if e.DebtDecision || e.Planned || len(e.Realms) > 0 || !e.InBucket(l.terr.ID, l.year) || l.skipHeavy(e.Heavy) {
+	if e.DebtDecision || e.Planned || len(e.Realms) > 0 || !e.InBucket(l.terr.ID, l.year) || !e.DrawableIn(place) || l.skipHeavy(e.Heavy) {
 		return false
 	}
 	if e.ID == content.JobOfferID || (e.Once && l.used[e.ID]) || !e.InOccupation(jobID, l.work.rank) || !l.eligibleScenario(e) {
@@ -818,11 +821,11 @@ func (l *Life) drawable(e *content.Event, env any, jobID string) bool {
 }
 
 // pickMajor draws among the eligible major cards (Salience "major") by weight, nil when none is eligible this year.
-func (l *Life) pickMajor(env any, jobID string) *content.Event {
+func (l *Life) pickMajor(env any, jobID, place string) *content.Event {
 	var cands []*content.Event
 	var total float64
 	for _, e := range l.c.Majors() {
-		if l.drawable(e, env, jobID) {
+		if l.drawable(e, env, jobID, place) {
 			cands = append(cands, e)
 			total += e.Weight
 		}

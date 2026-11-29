@@ -119,7 +119,8 @@ func (b *Bundle) checkLateLife(add func(file string, err error)) {
 			bad("fact %q has no value %q", FactWill, o.ID)
 		}
 	}
-	for _, id := range []string{FactBankrupt, FactInCare} {
+	for _, id := range []string{FactBankrupt, FactInCare, FactInPrison, FactInService} { // the engine reads these
+
 		if b.Fact(id) == nil {
 			bad("facts.yml must declare the fact %q", id)
 		}

@@ -4,7 +4,8 @@
 # four continuations (bribe, flee, inform, stand trial) and even prison is a stretch of life,
 # not the end of it (design: Life; ADR 0002: no choice is punished by design).
 #
-# The `arrest` and `prison_life` events are reached only through `then` (when: "false").
+# The `arrest` and `prison_life` events are reached only through `then` (when: "false"). prison_life confines the
+# Life (ADR 0015): its outcomes set in_prison and plan prison_release (content/events/prison.yml).
 
 # --- Childhood (ages 5–13) -------------------------------------------------------------
 
@@ -431,20 +432,32 @@
     - weight: 3
       text: Bạn gặm nhấm những năm tháng đằng đẵng sau song sắt.
       effects: { health: -40, happiness: -20, money: -4.5, power: -30, heat: -30 }
+      facts: { set: [in_prison], set_values: { sentence: long } }
+      employment: dismiss
+      plan: { event: prison_release, in_years: 5 }
     - weight: 2
       text: Trong trại bạn bắt mối với những tay anh chị cứng cựa, học đủ ngón nghề.
       effects: { underworld: 8, heat: -30, happiness: -10, health: -20, relations: -3, money: -3.0, power: -20 }
       skills: { combat: 2, deception: 1 }
+      facts: { set: [in_prison], set_values: { sentence: medium } }
+      employment: dismiss
+      plan: { event: prison_release, in_years: 3 }
     - weight: 2
       text: Bạn vùi đầu vào sách vở, học lấy một nghề, bước ra khỏi trại như người khác.
       effects: { knowledge: 4, heat: -30, happiness: -6, health: -4, money: -3.5, power: -25 }
       skills: { scholarship: 2, craft: 1 }
       deeds: [study]
+      facts: { set: [in_prison], set_values: { sentence: medium } }
+      employment: dismiss
+      plan: { event: prison_release, in_years: 3 }
     - weight: 1
       text: Cải tạo tốt, bạn được giảm án ra sớm.
       effects: { heat: -20, money: -2.0, power: -12, renown: -2 }
       odds:
         - { when: "relations >= 50", mult: 2.0, why: gia đình chạy giấy xin giảm án }
+      facts: { set: [in_prison], set_values: { sentence: short } }
+      employment: dismiss
+      plan: { event: prison_release, in_years: 1 }
 
 
 # Everyday choices across Pursuits. Exact age windows keep each addition in the intended stage.

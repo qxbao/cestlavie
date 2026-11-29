@@ -74,6 +74,7 @@ type Moment struct {
 	Kin      []KinHook     `yaml:"kin"`   // the Moment deepens (or strains) a bond with a kind of Figure (ADR 0013)
 
 	program *vm.Program
+	confine confinement // the confinement conditions its `when` reads (ADR 0015)
 	bucket  *bucket
 }
 
@@ -271,6 +272,7 @@ func (b *Bundle) checkMoment(m *Moment) []error {
 			bad("when expression %q is invalid: %v", m.When, err)
 		}
 		m.program = p
+		m.confine = confinementOf(m.When)
 		errs = append(errs, b.checkFactRefs(fmt.Sprintf("moment %q when", m.ID), m.When)...)
 	}
 	errs = append(errs, b.checkFactHook(fmt.Sprintf("moment %q", m.ID), m.Facts)...)

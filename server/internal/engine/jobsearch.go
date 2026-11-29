@@ -27,7 +27,7 @@ func (l *Life) searchedIn(year int) bool { return l.jobSearchYear != 0 && l.jobS
 
 // canSearchWork reports whether a job search can start in year at.
 func (l *Life) canSearchWork(at int) bool {
-	return at-l.birthYear >= adultAge && !l.work.retired && !l.searchedIn(at) && len(l.work.offers) == 0
+	return at-l.birthYear >= adultAge && !l.work.retired && l.confinement() == "" && !l.searchedIn(at) && len(l.work.offers) == 0
 }
 
 // startJobSearch starts the search of year at; resolveJobSearch settles it the year after.
