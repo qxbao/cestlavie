@@ -27,7 +27,7 @@ Gates that block whole tiers:
   **Passed 2026-11-29**: the gate now counts drawn cards only (quest-line steps reported apart), 0.67× against the 0.65 floor.
 - **G2 Migration route matrix** (unit M1). It must land before any new Territory (Tier 3). **Passed 2026-11-29** (ADR 0016, `content/routes.yml`).
 - **G3 Review backlog.** 690 draft cards and 232 draft history notes. A wave that adds more than ~300 drafts should
-  wait until the backlog is under ~300. **2026-11-29**: the backlog is 17 draft cards (schooling and careers waves).
+  wait until the backlog is under ~300. **2026-11-30**: every card is reviewed but the nine draft last-illness cards (`kin_illness.yml`).
 
 ## Tier 0: quick wins (branch `content/quick-wins`)
 

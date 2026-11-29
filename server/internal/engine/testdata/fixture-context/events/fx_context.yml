@@ -29,3 +29,19 @@
       outcomes:
         - weight: 1
           text: "Bạn nhìn lại."
+
+# A parent's last illness (life.yml figures.kin.illness): the card reads kin.ill while it lasts. Only before 1975, so
+# it never meets the Temperament card above.
+- id: fx_ctx_kin_ill
+  status: draft
+  title: "Người nhà ốm"
+  text: "Một người trong nhà ốm nặng."
+  when: 'kin.ill.parent > 0 && year < 1975'
+  weight: 10000
+  once: true
+  choices:
+    - id: go
+      label: "Đi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở bên chăm sóc."

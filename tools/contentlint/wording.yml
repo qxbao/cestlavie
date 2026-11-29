@@ -30,12 +30,12 @@ rules:
   - id: parents_joy
     note: "parents rejoicing needs a living parent"
     phrases: ['(^|[^\p{L}])(cha mẹ|bố mẹ|ba mẹ|mẹ|cha|bố|ba)( bạn)? (mừng|vui|tự hào|hãnh diện|cười|rưng rưng|khóc)']
-    guards: ['alive\.(mother|father)', 'alive\[', 'home\.parents']
+    guards: ['alive\.(mother|father)', 'alive\[', 'home\.parents', 'kin\.ill\.(mother|father|parent)']
     enforce: true
   - id: parent_alive
     note: "a line about the player's parent needs a living parent (or an age that makes one likely)"
     phrases: ['(^|[^\p{L}])(cha mẹ|bố mẹ|mẹ|cha|bố)( của)? bạn([^\p{L}]|$)', '(^|[^\p{L}])(cha mẹ|bố mẹ)([^\p{L}]|$)']
-    guards: ['alive\.(mother|father)', 'alive\[', 'home\.parents']
+    guards: ['alive\.(mother|father)', 'alive\[', 'home\.parents', 'kin\.ill\.(mother|father|parent)']
     allow: ['future_terr_w3_usa_closet_rail', 'future_terr_w3_usa_two_shifts', 'future_terr_w3_usa_newcomer_homework', 'hist_uk_early_orphan_at_gate', 'path_family_w4_child_house_loan', 'path_family_w4_child_wedding']
     enforce: true
   # The item in the line is a shop's, a neighbour's, a public booth's or a relative's, or a purchase, not the Life's own home;

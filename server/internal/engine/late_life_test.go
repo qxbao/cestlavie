@@ -114,6 +114,20 @@ func TestDebtPastTheCapEndsInBankruptcyAndALockout(t *testing.T) {
       outcomes:
         - weight: 1
           text: Năm ấy trôi qua êm đềm.
+- id: test_after_court
+  status: draft
+  title: Sau phiên tòa
+  text: Một thẻ thử, để xem sau khi phá sản có ai cho vay không.
+  when: facts.bankrupt
+  salience: passage
+  weight: 1
+  once: true
+  choices:
+    - id: go_on
+      label: Sống tiếp
+      outcomes:
+        - weight: 1
+          text: Năm ấy trôi qua lặng lẽ.
 `)
 	creditOffered := func(l *engine.Life) bool {
 		return slices.ContainsFunc(l.Investments().Options, func(o engine.SpendOption) bool { return o.Kind == "assetcredit" })
@@ -152,12 +166,16 @@ func TestDebtPastTheCapEndsInBankruptcyAndALockout(t *testing.T) {
 			if l.Money().Debt != 0 || !slices.ContainsFunc(l.Facts(), func(f engine.FactView) bool { return f.ID == "bankrupt" }) {
 				t.Fatalf("seed %d: bankruptcy must clear the debt and record the fact: %+v", seed, l.Money())
 			}
-			l.Advance() // the first year after the court: no one lends
-			if l.Status() != engine.Dead && creditOffered(l) {
+			court := l.Year()
+			l.Advance() // the next stop after the court: no one lends while the lockout lasts
+			if l.Status() == engine.Dead || l.Year() >= court+c.Life.Debt.Bankruptcy.LockoutYears {
+				continue // the next card came after the lockout (or never): this Life proves nothing
+			}
+			if creditOffered(l) {
 				t.Fatalf("seed %d: a lender dealt with a Life in its bankruptcy lockout", seed)
 			}
 			return
 		}
 	}
-	t.Fatal("no Life reached the bankruptcy answer")
+	t.Fatal("no Life reached the bankruptcy answer with a card inside its lockout")
 }

@@ -168,6 +168,10 @@ _Avoid_: item, inventory, belonging
 A persistent person in a Life's roster (parent, spouse, child, rival, accomplice, patron) with their own age, fate, attachment and loyalty.
 _Avoid_: NPC, contact
 
+**Last illness** (Bệnh nặng cuối đời):
+The one to three years of illness that come before part of a Figure's deaths; while it lasts, cards read `kin.ill.<role>`, and the grief at the death is softer.
+_Avoid_: Figure illness arc (a Life's own illness is the illness arc)
+
 **Money** (Tiền):
 What a Life owns and owes, counted at real value; shown in the currency circulating in its Territory and year, converted when that currency changes. In the Afterlife each Cosmology has its own Money (spirit money, obols, gold rings), which never converts to or from mortal Money.
 _Avoid_: gold, coins, cash (as the general term)

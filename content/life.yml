@@ -485,6 +485,23 @@ figures:
       long_life_mult: 0.6
       max: 12
       relations_share: 0.5
+    # A last illness (engine figures.go): when the yearly death draw takes a Figure, this share of those deaths (by
+    # the Figure's age) becomes a last illness of `years` instead. The Life is told, cards read `kin.ill.<role>`, and
+    # the grief at the death is multiplied by grief_mult, since the loss was seen coming. Shares are estimates: most
+    # deaths of the old follow a long illness, most deaths of the young (accidents, infections) do not.
+    illness:
+      shares: [{ from_age: 0, share: 0.1 }, { from_age: 15, share: 0.3 }, { from_age: 50, share: 0.5 }, { from_age: 70, share: 0.6 }]
+      years: [1, 1, 2, 3]
+      grief_mult: 0.75
+      onset: "{name} lâm bệnh nặng."
+      onset_as:
+        mother: "Mẹ bạn, {name}, lâm bệnh nặng."
+        father: "Cha bạn, {name}, lâm bệnh nặng."
+        sibling: "{name}, anh chị em của bạn, lâm bệnh nặng."
+        spouse: "{name}, người đồng hành với bạn, lâm bệnh nặng."
+        partner: "{name}, người bạn đang thương, lâm bệnh nặng."
+        child: "Con bạn, {name}, lâm bệnh nặng."
+        friend: "Người bạn của bạn, {name}, lâm bệnh nặng."
     remembrance:
       min_attachment: 50
       always_roles: [mother, father, spouse, child]

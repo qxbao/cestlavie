@@ -60,11 +60,12 @@ func TestIllnessArcEndsInItsCause(t *testing.T) {
 		}
 		return onset, death
 	}
-	// With every long-illness death drawn as a cancer, the first Life that falls ill in the UK shows the arc.
+	// With every long-illness death drawn as a cancer, the first Life that falls ill in the UK and lives to its
+	// diagnosis card shows the arc (a Life may die of the illness before the card comes).
 	seed, ok := seedsearch.First(1, 60, func(seed uint64) bool {
-		_, years, _ := playIllness(t, c, seed)
+		_, years, log := playIllness(t, c, seed)
 		onset, _ := onsetOf(years)
-		return onset.Year != 0
+		return onset.Year != 0 && slices.Contains(log, "standard")
 	})
 	if !ok {
 		t.Fatal("no illness arc began in a fixture Life")

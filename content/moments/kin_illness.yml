@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../schema/moments.schema.json
+# A Figure's last illness (life.yml `figures.kin.illness`): everyday lines while someone close is ill, read from
+# `kin.ill.<role>`. The ill Figure is named by role, not by name. Draft: only a human approves.
+- {id: m_kin_ill_mother_child, status: draft, ages: [6, 17], tone: hard, once: false, cooldown: 2, when: "kin.ill.mother > 0 && home.parents > 0", kin: [{role: mother, bond: 3}], text: "Mẹ ốm nằm một chỗ. Bạn tập nấu cháo, rón rén bưng vào, ngồi chờ mẹ ăn từng thìa."}
+- {id: m_kin_ill_father_child, status: draft, ages: [6, 17], tone: hard, once: false, cooldown: 2, when: "kin.ill.father > 0 && home.parents > 0", kin: [{role: father, bond: 3}], text: "Cha ốm, cả nhà đi lại khẽ khàng. Bạn ngồi bên giường, kể chuyện ngoài ngõ cho cha đỡ buồn."}
+- {id: m_kin_ill_parent_visit, status: draft, ages: [18, 90], tone: hard, once: false, cooldown: 2, when: "kin.ill.parent > 0 && kin.estranged.parent == 0 && home.parents == 0", kin: [{role: parent, bond: 2}], text: "Mỗi lần về thăm, bạn thấy người bệnh trong nhà gầy đi một chút. Bạn ngồi lại lâu hơn, nói chuyện nhỏ nhẹ hơn."}
+- {id: m_kin_ill_spouse_night, status: draft, ages: [20, 95], tone: hard, once: false, cooldown: 2, when: "kin.ill.spouse > 0 && kin.estranged.spouse == 0", kin: [{role: spouse, bond: 2}], text: "Đêm nào bạn cũng thức giấc vài lần, nghe hơi thở của người nằm bên cạnh. Sáng ra, bạn vẫn pha ấm trà như mọi ngày."}
+- {id: m_kin_ill_sibling, status: draft, ages: [12, 90], tone: hard, once: false, cooldown: 3, when: "kin.ill.sibling > 0 && kin.estranged.sibling == 0", kin: [{role: sibling, bond: 3}], text: "Anh chị em của bạn đang bệnh nặng. Bạn đến thăm, mang theo món ăn ngày nhỏ cả hai cùng thích."}

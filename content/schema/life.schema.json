@@ -1657,6 +1657,36 @@
                 }
               }
             },
+            "illness": {
+              "type": "object",
+              "additionalProperties": false,
+              "description": "A last illness: a share of Figure deaths (by age) comes after an illness of `years`; grief x grief_mult",
+              "required": ["shares", "years", "grief_mult", "onset"],
+              "properties": {
+                "shares": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": ["from_age", "share"],
+                    "properties": {
+                      "from_age": { "type": "integer", "minimum": 0 },
+                      "share": { "type": "number", "minimum": 0, "maximum": 1 }
+                    }
+                  }
+                },
+                "years": {
+                  "type": "array",
+                  "items": { "type": "integer", "minimum": 1, "maximum": 5 }
+                },
+                "grief_mult": { "type": "number", "minimum": 0, "maximum": 1 },
+                "onset": { "type": "string" },
+                "onset_as": {
+                  "type": "object",
+                  "additionalProperties": { "type": "string" }
+                }
+              }
+            },
             "remembrance": {
               "type": "object",
               "additionalProperties": false,

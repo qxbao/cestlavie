@@ -8,13 +8,25 @@ Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not ho
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-29, phase 9c and phase 10 marked done (the user finished the server-side launch steps); the credits and licenses page landed.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-30, a Figure's last illness; the tech-debt list below.
 
 **In flight**
 - Nothing at MVP level. The small backlog items below run one commit each.
 
+**Done on 2026-11-30**
+- A Figure's last illness (`figures.kin.illness` in `content/life.yml`, engine `figures.go`): a share of the deaths of the people around a Life (by age, 10–60%) now comes after an illness of one to three years. The Life is told when it begins, `when` reads `kin.ill.<role>` (also `parent`), and the grief at the death is ×0.75. Four draft decision cards (`content/events/kin_illness.yml`: a mother, a father, a spouse, a close friend) and five draft Moments (`content/moments/kin_illness.yml`); the `parent_alive` and `parents_joy` wording rules accept `kin.ill.<parent>` as a guard. Closes the known limit "Figures have no illness state".
+- Retirement cards read `pension` instead of a hard-coded Polity list (bf646c23).
+
+**Tech debt** (noted 2026-11-30; each item is one commit, small ones in-session)
+- The action log does not record the card each answer was given to, so a Soul moved to new content (ADR 0018) can be cut later than the first changed card. Fix: record the card id with each answer (a log-format change, needs an ADR and a migration of saved logs); best done before many players have saves.
+- A Figure's last illness has no badge on the "Quan hệ" card (proto, web and a 1in8b deviation row) and is not followed after the Life's death; `make content-coverage` does not count `kin.ill` cards.
+- Wall-time gates swing with machine load (`make check` 33–65 s, the balance run); see Known gaps.
+- A foreigner living in India or Vietnam draws history cards written for that Territory's own people (ADR 0007; `docs/content-plan.md`).
+- Still the user's (wave 4, Known limits "Safety" and "Vietnam history"): verify every help line and fill the missing mental-health and sexual-violence lines, the US assisted-dying shares, and the four Vietnam brief figures.
+- Office decisions still open: colonial army ladders, women in the US army Offices before 1970, party or record checks on Office bids.
+
 **Done on 2026-11-29 (schooling access, ADR 0020)**
-- A probe of determined players found university nearly unreachable (2–15% held a degree; France 0%): schooling cards waited on the yearly card roll, exam retakes were dropped (`once` + self-plan), France had no upper-secondary or university card, and a child could not pay for any study lever. Fixed: passage cards (`salience: passage`, ranked by weight) for the school stages, the exams and the age milestones; a card that plans itself is a retake; retake windows by age and means; history-based exam odds; France schooling cards; evening classes for a Life never schooled; a spend asked of the parents (`household: true`, "Xin bố mẹ cho học thêm, luyện thi"); French retirement cards; the Pursuit and Spend dialogs keep their footer on screen. Determined players now reach a degree in 15–46% of Lives in Asia and Russia, 26–53% in France and 28–70% in the UK and USA. New cards are draft. Careers audit, fixed the same day: a passed civil-service exam sets `civil_pass` and opens the job board, and tenure ("Viên chức") needs it where the state recruits by exam; the pre-1920 Western exam no longer grants the imperial degree; the revolutionary Pursuit opens in all four Vietnamese Territories, the 1945 card waits to 1948 and a 1976–78 card calls southern revolutionaries; the officer school is a passage card with retakes, the in-service officer course comes back two years after a failure. Open: review the 17 draft cards of this wave (8 files: schooling_*, path_civil, office_revolution, investment, history_india_w5, history_vietnam_north_central_decisions), so `make content-release` passes again; run `make balance-gates` after this wave (the civil proof path changed); colonial army ladders, women in the US army Offices before 1970 and party/record checks on Office bids are still to decide.
+- A probe of determined players found university nearly unreachable (2–15% held a degree; France 0%): schooling cards waited on the yearly card roll, exam retakes were dropped (`once` + self-plan), France had no upper-secondary or university card, and a child could not pay for any study lever. Fixed: passage cards (`salience: passage`, ranked by weight) for the school stages, the exams and the age milestones; a card that plans itself is a retake; retake windows by age and means; history-based exam odds; France schooling cards; evening classes for a Life never schooled; a spend asked of the parents (`household: true`, "Xin bố mẹ cho học thêm, luyện thi"); French retirement cards; the Pursuit and Spend dialogs keep their footer on screen. Determined players now reach a degree in 15–46% of Lives in Asia and Russia, 26–53% in France and 28–70% in the UK and USA. New cards are draft. Careers audit, fixed the same day: a passed civil-service exam sets `civil_pass` and opens the job board, and tenure ("Viên chức") needs it where the state recruits by exam; the pre-1920 Western exam no longer grants the imperial degree; the revolutionary Pursuit opens in all four Vietnamese Territories, the 1945 card waits to 1948 and a 1976–78 card calls southern revolutionaries; the officer school is a passage card with retakes, the in-service officer course comes back two years after a failure. The 17 draft cards of this wave were reviewed (71035a26). Open: run `make balance-gates` after this wave (the civil proof path changed); colonial army ladders, women in the US army Offices before 1970 and party/record checks on Office bids are still to decide.
 
 **Done on 2026-11-29 (MVP)**
 - Phase 10 Launch: one binary embeds the web build and `content/` (`make build`, `server/assets`); a JSON request log and `/metrics` on the container loopback (`docs/monitoring.md`); nightly backups with a restore check and `deploy/restore.sh` (`docs/deployment.md`), installed on the server with an off-server copy; an external uptime check on `/healthz`; the credits and licenses page (`web/public/credits.html`, linked from the landing beside the privacy page). Hosting: the existing VPS/Pi with docker compose Postgres, no managed database.
@@ -42,7 +54,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 
 **Known limits (backlog, from wave 2; re-checked 2026-11-29)**
 - **Illness**
-  - Figures have no illness state, so grief is softened by age rather than by illness.
+  - A Figure's last illness (2026-11-30, `figures.kin.illness`) is not followed after the Life's own death: the lineage and crossings keep the plain yearly draw.
 - **Material world**
   - `material_item` in `tools/contentlint/wording.yml` (enforced) allows 58 unguarded cards (2026-11-29: the six "nhắn tin" cards reworded, ten Moments guarded with `home_has`, the remaining nine Moments read and kept; the 45 non-Moment entries were re-read on 2026-11-29: one guarded with `home_has.electricity`, one reworded, 43 kept because the item is a neighbour's, a shop's, a public booth's, a relative's, a purchase or an event everyone hears of).
 - **Late life**
@@ -91,7 +103,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 
 **Waiting on the user**
 - Pending Bint knowledge candidates.
-- Settled on 2026-11-29: the marriage citations in the 16 briefs are checked; every card then on main was reviewed (8805 cards passed `make content-release`; the schooling and careers waves since added 17 draft cards, see Current work); the era names of the Vietnamese Territories (`era_names`, RVN-era Nam/Trung Việt and Nam/Trung Phần) are confirmed; the Google and Discord OAuth apps are registered. The help-line, assisted-dying and Vietnam-figure checks (wave 4) are skipped for now by user decision: they stay listed under Known limits.
+- Settled on 2026-11-29: the marriage citations in the 16 briefs are checked; every card is reviewed (`make content-release`; the 17 cards of the schooling and careers waves were reviewed in 71035a26, and the nine last-illness cards of 2026-11-30 are draft); the era names of the Vietnamese Territories (`era_names`, RVN-era Nam/Trung Việt and Nam/Trung Phần) are confirmed; the Google and Discord OAuth apps are registered. The help-line, assisted-dying and Vietnam-figure checks (wave 4) are skipped for now by user decision: they stay listed under Known limits.
 
 **Next, in order**
 1. The browser checks still open (a Life that enters an Office, a migration, Afterlife and crossing scenes, the Afterlife Money panel, a Christian, Islamic or Norse Afterlife).

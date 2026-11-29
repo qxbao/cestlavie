@@ -15,6 +15,8 @@ const (
 	kinNameStream = 18 // mix salt of the redraws of a clashing name
 	kinTwinStream = 19 // mix salt of the twin draws
 	kinRememberAt = 20 // mix salt of the choice of a remembrance offset and line
+	// figureIllStream is the mix salt of the draws that turn a Figure's death into a last illness.
+	figureIllStream = 21
 )
 
 // remembrance is a line scheduled for a year after a close Figure died.
@@ -67,8 +69,8 @@ func (l *Life) kinDrift(f *Figure, focus string, apart map[string]bool) {
 }
 
 // grief is the Happiness and Relations lost when the Figure dies: (attachment/AttachmentDiv + years known/YearsDiv)
-// × the weight of the role, softer for a Figure who died after a long life, heavier for a best friend. Zeros when
-// the death is not felt.
+// × the weight of the role, softer for a Figure who died after a long life or a last illness, heavier for a best
+// friend. Zeros when the death is not felt.
 func (l *Life) grief(f Figure) (happiness, relations int) {
 	g := &l.c.Life.Figures.Kin.Grief
 	if g.AttachmentDiv == 0 || f.Attachment < g.MinAttachment {
@@ -88,6 +90,9 @@ func (l *Life) grief(f Figure) (happiness, relations int) {
 	}
 	if g.LongLifeAge > 0 && f.Age >= g.LongLifeAge {
 		points *= g.LongLifeMult
+	}
+	if il := l.c.Life.Figures.Kin.Illness; il != nil && f.IllUntil > 0 { // the loss was seen coming
+		points *= il.GriefMult
 	}
 	lost := max(0, min(g.Max, int(points+0.5)))
 	if lost == 0 {
@@ -232,7 +237,7 @@ func (l *Life) friendBecomesPartner() {
 // kinEnv counts who the Life is close to and estranged from, by role (mother and father also as "parent").
 func (l *Life) kinEnv() content.KinEnv {
 	k := &l.c.Life.Figures.Kin
-	env := content.KinEnv{Close: map[string]int{}, Estranged: map[string]int{}}
+	env := content.KinEnv{Close: map[string]int{}, Estranged: map[string]int{}, Ill: map[string]int{}}
 	for _, f := range l.figures {
 		if !f.Alive {
 			continue
@@ -248,6 +253,9 @@ func (l *Life) kinEnv() content.KinEnv {
 		}
 		if f.Estranged {
 			bump(env.Estranged)
+		}
+		if f.IllUntil > 0 {
+			bump(env.Ill)
 		}
 		if f.BestOf != "" {
 			env.Best++

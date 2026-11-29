@@ -1,6 +1,7 @@
 package engine
 
 import (
+	"math/rand/v2"
 	"slices"
 	"strings"
 
@@ -34,11 +35,13 @@ type Figure struct {
 	// Friends and kin (ADR 0013): the year the Life met the Figure and was last in contact, a turning away that
 	// stops closeness from growing until a reconciliation, the stage of life in which the friend became the best
 	// friend, and whether the Figure was born in a pair.
-	Met           int    `json:"met,omitempty"`
-	Contact       int    `json:"contact,omitempty"`
-	Estranged     bool   `json:"estranged,omitempty"`
-	BestOf        string `json:"best_of,omitempty"`
-	Twin          bool   `json:"twin,omitempty"`
+	Met       int    `json:"met,omitempty"`
+	Contact   int    `json:"contact,omitempty"`
+	Estranged bool   `json:"estranged,omitempty"`
+	BestOf    string `json:"best_of,omitempty"`
+	Twin      bool   `json:"twin,omitempty"`
+	// IllUntil is the year a Figure in its last illness dies (figures.kin.illness), 0 when not ill.
+	IllUntil      int `json:"ill_until,omitempty"`
 	paternal      *BirthParent
 	lineageParent int // the resident parent's Figure ID for a child born during lineage simulation
 }
@@ -295,7 +298,16 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 			continue
 		}
 		f.Age++
-		if l.rng.Float64() < m.Q(f.Age) {
+		dies := l.rng.Float64() < m.Q(f.Age) // drawn every year, ill or not, so the draws after it stay in step
+		if f.IllUntil > 0 {
+			dies = l.year >= f.IllUntil // a last illness fixes the year of death
+		} else if dies {
+			if e, ok := l.figureFallsIll(f); ok {
+				out = append(out, e)
+				dies = false
+			}
+		}
+		if dies {
 			f.Alive, l.figDirty = false, true
 			line := cfg.Texts.Death
 			if as := cfg.Texts.DeathAs[f.Role]; as != "" {
@@ -343,6 +355,26 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 		}
 	}
 	return out, false
+}
+
+// figureFallsIll turns the death the yearly draw gave a Figure into a last illness, for the share of deaths at its
+// age that come after one (figures.kin.illness). The draws come from the Figure's own stream, two a year.
+func (l *Life) figureFallsIll(f *Figure) (Entry, bool) {
+	il := l.c.Life.Figures.Kin.Illness
+	if il == nil {
+		return Entry{}, false
+	}
+	r := rand.New(rand.NewPCG(mix(l.seed, f.ID, figureIllStream), uint64(l.year)))
+	share, years := r.Float64(), il.Years[r.IntN(len(il.Years))]
+	if share >= il.ShareAt(f.Age) {
+		return Entry{}, false
+	}
+	f.IllUntil, l.figDirty = l.year+years, true
+	line := il.Onset
+	if as := il.OnsetAs[f.Role]; as != "" {
+		line = as
+	}
+	return Entry{EventID: "figure_ill", Text: strings.ReplaceAll(line, "{name}", f.Name), Kind: KindSystem, Tone: content.ToneHard}, true
 }
 
 func orDefault(v, d int) int {
