@@ -221,7 +221,7 @@ func (l *Life) advanceAutos() []Entry {
 		price := def.Price * l.market.medianIncome
 		last, taken := l.investment.autoLast[def.ID]
 		if !l.investment.auto[def.ID] || taken && l.year-last < def.AutoEvery || !def.Available(env) || !l.canSpend(def) ||
-			l.money.Savings < autoSafety*price {
+			l.spendCash(def) < autoSafety*price {
 			continue
 		}
 		if l.investment.autoLast == nil {

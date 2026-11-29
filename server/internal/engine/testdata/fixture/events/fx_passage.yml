@@ -24,3 +24,19 @@
       outcomes:
         - weight: 1
           text: "Bạn gác lại chuyện thi cử."
+
+# A stop at age 10 for a Life born in France from 2035, so a test can act on the spend rows of a child.
+- id: fx_passage_childhood
+  status: draft
+  title: "Năm lên mười"
+  text: "Bạn lên mười tuổi."
+  when: 'age == 10 && territory == "france" && year >= 2045'
+  salience: passage
+  weight: 1
+  once: true
+  choices:
+    - id: ok
+      label: "Tiếp tục"
+      outcomes:
+        - weight: 1
+          text: "Một năm nữa trôi qua."

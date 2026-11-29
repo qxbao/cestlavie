@@ -596,6 +596,20 @@ spends:
     effects: {knowledge: 4, happiness: 1}
     group: courses
     variant: "học nghề"
+  - id: course_exam_prep
+    title: "Xin bố mẹ cho học thêm, luyện thi"
+    text: "Bố mẹ dành dụm cho bạn đi học thêm. Tối nào bạn cũng ôn bài và giải đề cho kỳ thi sắp tới."
+    hint: "Bố mẹ trả tiền nếu nhà đủ sức. Tri thức tăng; kỳ thi vào trường trên dễ đỗ hơn khi Tri thức từ 45 trở lên."
+    status: draft
+    scene: [desk]
+    when: 'age >= 12 && age <= 21 && alive.mother + alive.father > 0 && !facts.dropped_out && !in_prison && (in_school || (facts.edu == "upper" && facts.field == ""))'
+    price: 0.06
+    max_per_year: 1
+    household: true
+    effects: {knowledge: 3}
+    auto_every: 1
+    group: courses
+    variant: "luyện thi"
   - id: gift_dinner
     title: "Mời bạn bè một bữa cơm"
     text: "Bạn nấu hoặc đặt một mâm cơm để mời bạn bè đến nhà."

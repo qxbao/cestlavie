@@ -199,7 +199,11 @@ func (l *Life) investmentOptions() []SpendOption {
 		taken := def.JobSearch && l.searchedIn(env.Year)
 		if def.Available(env) && (taken || l.canSpend(def)) {
 			price := def.Price * l.market.medianIncome
-			o := add("spend", def.ID, def.Title, price, def.Dark, def.Risk, l.money.Savings >= price && !taken, def.Effects)
+			cash := l.spendCash(def)
+			o := add("spend", def.ID, def.Title, price, def.Dark, def.Risk, cash >= price && !taken, def.Effects)
+			if !o.Affordable && !taken {
+				o.Shortfall = max(0, price-max(0, cash)) // short of the household's money for a spend asked of the parents
+			}
 			o.Hint, o.Plan, o.JobSearch, o.Taken, o.Confirm = def.Hint, def.Plan != nil, def.JobSearch, taken, def.Confirm
 			if def.Group != "" {
 				for _, g := range c.SpendGroups {
@@ -299,7 +303,7 @@ func (l *Life) chooseInvestment(action string) ([]Entry, error) {
 		return l.toggleAuto(action, id)
 	case "spend":
 		for _, def := range l.c.Investment.Spends {
-			if def.ID == id && def.Available(l.investmentEnv()) && l.canSpend(def) && def.Price*l.market.medianIncome <= l.money.Savings {
+			if def.ID == id && def.Available(l.investmentEnv()) && l.canSpend(def) && def.Price*l.market.medianIncome <= l.spendCash(def) {
 				return []Entry{l.takeSpend(action, def)}, nil
 			}
 		}
@@ -464,6 +468,11 @@ func (l *Life) applySpend(action string, def content.Spend) Entry {
 	}
 	l.investment.spent[def.ID]++
 	entry := Entry{EventID: action, Title: def.Title, Text: def.Text, MoneyChange: (def.Effects.Money - def.Price) * l.market.medianIncome}
+	if def.Household && l.atHome() {
+		// The parents pay: the price leaves the household, not the Life's own money.
+		l.payFromHousehold(def.Price * l.market.medianIncome)
+		entry.MoneyChange = def.Effects.Money * l.market.medianIncome
+	}
 	l.changeMoney(entry.MoneyChange)
 	for _, stat := range sortedKeys(def.Effects.Stats) {
 		delta := def.Effects.Stats[stat]

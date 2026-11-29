@@ -239,6 +239,10 @@ type Spend struct {
 	Plan *PlanHook `yaml:"plan"`
 	// JobSearch makes the row start the job search, the same as the "Tìm việc" button (job_search in occupations.yml).
 	JobSearch bool `yaml:"job_search"`
+	// Household marks a spend asked of the parents (ADR 0011): while the Life lives at home the household pays it, and
+	// the row is affordable only when the household's wealth covers the price, so what a child can have follows the
+	// family's means. After leaving home the Life pays it like any other spend.
+	Household bool `yaml:"household"`
 	when      *vm.Program
 }
 
