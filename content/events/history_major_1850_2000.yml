@@ -1,0 +1,501 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Defining events of 1850-2000 (content plan, unit C1): one `salience: major` card for each Territory x period cell
+# that had none, tied to a fact of its brief `<territory>/<period>`. Each is drawn before ordinary cards and skips the
+# event-chance roll, so every Life that lives through the event meets it once. No contested figure and no named living
+# person. All cards are draft.
+
+# china/1850-1900: brief fact history-china-1850-1900-02 (Taiping civil war, 1850-1864).
+- id: major_1850_china_taiping_war
+  status: draft
+  brief: china/1850-1900
+  salience: major
+  once: true
+  sensitive: true
+  scene: [village, rifle]
+  title: "Binh biến miền hạ lưu sông Dương Tử"
+  text: "Cuộc nội chiến Thái Bình Thiên Quốc kéo dài hơn mười năm, lan khắp miền hạ lưu sông Dương Tử. Đường sá bị cắt, lúa gạo lên giá, người ta đồn đoán mỗi ngày một tin. Cả làng bàn nhau nên ở hay đi."
+  when: "year >= 1853 && year <= 1864 && age >= 8"
+  weight: 1
+  choices:
+    - id: stay_put
+      label: "Ở lại làng, giữ ruộng và nhà cửa"
+      outcomes:
+        - weight: 3
+          text: "Bạn bám lấy mảnh ruộng, chia sẻ lương thực với hàng xóm. Mùa màng thiếu thốn nhưng cả làng cùng chịu."
+          effects: { money: -0.2, relations: 2, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Kho thóc bị lấy mất trong lúc binh lính qua làng. Bạn phải ăn cháo loãng nhiều tháng liền."
+          effects: { money: -0.5, health: -2, happiness: -3 }
+    - id: flee_east
+      label: "Gom đồ đạc, đi về phía Thượng Hải tìm chỗ yên ổn"
+      outcomes:
+        - weight: 3
+          text: "Bạn theo dòng người đổ về phía thành phố cảng. Chỗ ở chật chội nhưng có việc bốc vác, kiếm đủ nuôi thân."
+          effects: { money: -0.1, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Đường đi bị chặn, bạn lạc đoàn người quen. Khi đến nơi, bạn mệt lả và gần như trắng tay."
+          effects: { money: -0.4, health: -3, happiness: -3 }
+    - id: help_neighbours
+      label: "Giúp hàng xóm lo hậu sự, che chở người già yếu"
+      when: "age >= 16"
+      outcomes:
+        - weight: 3
+          text: "Bạn đứng ra lo liệu những việc không ai muốn làm. Nhiều năm sau, người trong vùng vẫn nhắc tên bạn với lòng biết ơn."
+          effects: { relations: 3, renown: 1, happiness: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Lo cho người khác mà quên cả mình. Bạn kiệt sức, lả đi nhiều ngày."
+          effects: { health: -3, happiness: -2 }
+          deeds: [service]
+
+# china/1975-2000: brief fact history-china-1975-2000-01 (household responsibility system after the late 1970s).
+- id: major_1975_china_household_responsibility
+  status: draft
+  brief: china/1975-2000
+  salience: major
+  once: true
+  sensitive: true
+  scene: [village, market_stall]
+  title: "Khoán hộ về làng"
+  text: "Cuối những năm bảy mươi, nhiều nơi bắt đầu giao ruộng cho từng hộ gia đình khoán sản lượng. Đất vẫn là của tập thể, nhưng mỗi nhà được tự quyết cấy gì, bán gì sau khi nộp phần quy định. Người thì mừng, người thì ngờ vực."
+  when: "year >= 1979 && year <= 1984 && age >= 14"
+  weight: 1
+  choices:
+    - id: take_the_plot
+      label: "Nhận khoán ruộng, làm hết sức cho nhà mình"
+      outcomes:
+        - weight: 3
+          text: "Bạn dậy sớm, thức khuya chăm từng luống. Vụ đầu thu về nhiều hơn mọi năm, phần dư mang ra chợ bán."
+          effects: { money: 0.4, health: -1, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Hạn đến đúng lúc, phần ruộng được chia lại là mảnh xấu nhất. Bạn gắng gượng nộp đủ phần quy định rồi ăn dè cả năm."
+          effects: { money: -0.3, happiness: -3 }
+    - id: sell_at_market
+      label: "Đem rau và hàng nhà làm ra chợ họp ở thị trấn"
+      outcomes:
+        - weight: 3
+          text: "Gánh hàng của bạn bán hết từ sớm. Có chút tiền trong túi, bạn biết mình có thể làm lớn hơn nữa."
+          effects: { money: 0.3, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Cán bộ chợ cho rằng bạn bán sai chỗ, giữ cả gánh hàng lại. Bạn về tay không, tức tối nhưng đành im."
+          effects: { money: -0.2, heat: 1, happiness: -2 }
+    - id: wait_and_see
+      label: "Chưa vội, chờ xem hàng xóm làm ăn ra sao"
+      outcomes:
+        - weight: 3
+          text: "Bạn quan sát thêm một mùa rồi mới quyết. Chậm hơn người khác một chút nhưng bạn tránh được những sai lầm đầu tiên."
+          effects: { money: 0.1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Khi bạn quyết thì những mảnh ruộng tốt đã có người nhận. Bạn đành nhận phần còn lại."
+          effects: { money: -0.1, happiness: -2 }
+
+# usa/1850-1900: brief fact history-usa-1850-1900-02 (letters between Civil War soldiers and families, 1861-1865).
+- id: major_1850_usa_civil_war
+  status: draft
+  brief: usa/1850-1900
+  salience: major
+  once: true
+  sensitive: true
+  scene: [western_street, rifle]
+  title: "Những lá thư thời nội chiến"
+  text: "Cuộc Nội chiến Mỹ chia đôi đất nước. Thanh niên trong vùng lần lượt lên đường, thư từ chiến trường về chậm và thường báo tin dữ. Cả phố đứng chờ người đưa thư mỗi ngày."
+  when: "year >= 1861 && year <= 1865 && age >= 10"
+  weight: 1
+  choices:
+    - id: write_letters
+      label: "Viết thư cho người ngoài mặt trận và đọc thư giúp hàng xóm"
+      outcomes:
+        - weight: 3
+          text: "Bạn ngồi cạnh bếp viết hộ nhiều lá thư cho người không biết chữ. Những dòng ngắn ngủi ấy làm cả xóm ấm lòng."
+          effects: { relations: 3, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Lá thư bạn mong chờ không bao giờ đến. Bạn ngồi lặng rất lâu bên cửa sổ."
+          effects: { relations: -1, happiness: -4 }
+    - id: join_up
+      label: "Ghi tên nhập ngũ"
+      when: "age >= 18 && age <= 45 && !in_service"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi qua những chặng hành quân dài, ăn uống thiếu thốn. Khi chiến tranh kết thúc, bạn trở về, gầy gò nhưng còn sống."
+          effects: { health: -2, happiness: -2, renown: 1 }
+        - weight: 2
+          bad: true
+          text: "Bạn nằm bệnh nhiều tuần trong một bệnh xá dã chiến. Khi khỏe lại, bạn mang theo những ký ức không dễ quên."
+          effects: { health: -4, happiness: -4 }
+    - id: keep_working
+      label: "Ở lại làm việc, lo cho gia đình và xưởng thợ"
+      outcomes:
+        - weight: 3
+          text: "Đơn đặt hàng cho quân đội tăng lên, tiền công khá hơn. Bạn dè sẻn dành dụm trong những năm khó khăn."
+          effects: { money: 0.3, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Giá cả leo thang nhanh hơn tiền công. Bạn phải thắt lưng buộc bụng, nợ cửa hàng quen mấy tháng."
+          effects: { money: -0.4, happiness: -2 }
+
+# usa/1975-2000: brief fact history-usa-1975-2000-02 (1981-1982 recession).
+- id: major_1975_usa_recession_1981
+  status: draft
+  brief: usa/1975-2000
+  salience: major
+  once: true
+  sensitive: true
+  scene: [western_street, city]
+  title: "Nhà máy ngừng tuyển"
+  text: "Lãi suất cao chồng lên vật giá khiến kinh tế chững lại. Nhiều nhà máy cắt giảm ca, cho thợ nghỉ việc, trước cổng xưởng người ta xếp hàng xin việc suốt ngày."
+  when: "year >= 1981 && year <= 1982 && age >= 16"
+  weight: 1
+  choices:
+    - id: look_elsewhere
+      label: "Lái xe sang bang khác tìm việc"
+      outcomes:
+        - weight: 3
+          text: "Sau mấy tuần chạy xe, bạn tìm được một chỗ làm mới. Lương thấp hơn trước nhưng có việc còn hơn không."
+          effects: { money: -0.1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Tiền xăng và tiền trọ ngốn hết dành dụm, mà việc vẫn chưa có. Bạn trở về với đôi bàn tay trắng."
+          effects: { money: -0.5, happiness: -3 }
+    - id: retrain
+      label: "Ghi tên học một nghề mới ở trường cộng đồng"
+      outcomes:
+        - weight: 3
+          text: "Bạn đi học buổi tối, ban ngày làm thêm lặt vặt. Tấm chứng chỉ cuối khóa mở cho bạn một cánh cửa mới."
+          effects: { money: -0.1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Khóa học tốn tiền hơn bạn tính, lại gần như không có chỗ tuyển ngay sau đó. Bạn chán nản."
+          effects: { money: -0.3, happiness: -2 }
+    - id: lean_on_community
+      label: "Nhờ họ hàng, nhà thờ và xóm giềng giúp tạm"
+      outcomes:
+        - weight: 3
+          text: "Có người cho mượn tiền thuê nhà, có người mang thức ăn tới. Bạn qua được mùa đông khó khăn."
+          effects: { relations: 2, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Ai cũng đang chật vật như bạn, sự giúp đỡ chỉ được đôi chút. Bạn thấy mình là gánh nặng cho người khác."
+          effects: { relations: -1, happiness: -3 }
+
+# uk/1850-1900: brief fact history-uk-1850-1900-05 (Elementary Education Act 1870).
+- id: major_1850_uk_education_act
+  status: draft
+  brief: uk/1850-1900
+  salience: major
+  once: true
+  scene: [western_street, desk]
+  title: "Trường của hội đồng giáo dục"
+  text: "Đạo luật Giáo dục tiểu học năm 1870 cho phép lập hội đồng giáo dục ở những nơi thiếu trường. Gần chỗ bạn ở mọc lên một ngôi trường mới xây gạch đỏ, cửa sổ cao, sân rộng. Ai cũng bàn chuyện đi học."
+  when: "year >= 1870 && year <= 1880 && age >= 5 && age <= 14"
+  weight: 1
+  choices:
+    - id: go_to_school
+      label: "Đến lớp mỗi ngày"
+      outcomes:
+        - weight: 3
+          text: "Bạn học đọc, học viết và làm tính. Nét chữ của bạn ngày càng ngay ngắn, thầy cô để ý đến bạn."
+          effects: { happiness: 2, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Lớp đông đến nỗi bạn chẳng nghe được gì. Bạn ngồi cuối lớp, chán nản và hay bị phạt vì nói chuyện."
+          effects: { happiness: -2 }
+    - id: help_earn
+      label: "Nghỉ học bớt buổi để đi làm phụ giúp nhà"
+      outcomes:
+        - weight: 3
+          text: "Bạn đi bán báo và nhặt than ở bến. Tiền kiếm được ít ỏi nhưng nhà bớt túng thiếu."
+          effects: { money: 0.2, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Người kiểm tra đến tận nhà hỏi vì sao bạn bỏ lớp. Bạn bị nhắc nhở trước cả xóm, nhà phải nộp tiền phạt."
+          effects: { money: -0.2, happiness: -2, relations: -1 }
+    - id: study_hard
+      label: "Cố gắng học thật giỏi để thi lấy học bổng"
+      outcomes:
+        - weight: 2
+          text: "Bạn miệt mài đến khuya bên ngọn nến. Kết quả cuối năm khiến thầy hiệu trưởng gật đầu khen ngợi."
+          effects: { happiness: 2, renown: 1 }
+        - weight: 2
+          bad: true
+          text: "Bạn học quá sức, mắt mờ đi và hay đau đầu. Dù vậy, điểm số cũng chỉ ở mức trung bình."
+          effects: { health: -2, happiness: -2 }
+
+# uk/1975-2000: brief fact history-uk-1975-2000-01 (1984-85 miners' strike).
+- id: major_1975_uk_miners_strike
+  status: draft
+  brief: uk/1975-2000
+  salience: major
+  once: true
+  sensitive: true
+  scene: [western_street, night]
+  title: "Cuộc đình công của thợ mỏ"
+  text: "Từ mùa xuân năm 1984, nhiều mỏ than ở Anh, xứ Wales và Scotland ngừng việc để phản đối kế hoạch đóng cửa hầm lò. Cuộc đình công kéo dài hơn một năm, cả vùng mỏ sống bằng những đợt quyên góp thức ăn."
+  when: "year >= 1984 && year <= 1985 && age >= 14"
+  weight: 1
+  choices:
+    - id: join_strike
+      label: "Đứng cùng đoàn thợ mỏ, tham gia đình công"
+      outcomes:
+        - weight: 3
+          text: "Bạn đứng ở cổng mỏ, chia nhau cốc trà nóng với đồng đội. Không có lương nhưng tình đoàn kết trong xóm thợ khiến bạn thấy mình không đơn độc."
+          effects: { money: -0.4, relations: 3, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Cuộc đình công kéo dài hơn dự tính. Bạn mắc nợ tiền thuê nhà, và sau khi trở lại làm việc có người trong xóm không còn nhìn mặt bạn nữa."
+          effects: { money: -0.7, relations: -2, happiness: -4 }
+    - id: back_to_work
+      label: "Quay lại hầm lò làm việc"
+      outcomes:
+        - weight: 2
+          text: "Bạn có tiền lương đều đặn, nhưng phải đi qua những ánh mắt lạnh lùng của xóm làng. Bạn tự nhủ mình có lý do của mình."
+          effects: { money: 0.2, relations: -3, happiness: -2 }
+        - weight: 2
+          bad: true
+          text: "Bạn bị hàng xóm quay lưng, bạn bè cũ không còn mời bạn đến chơi. Lương vẫn đều nhưng nhà cửa lặng lẽ hẳn."
+          effects: { relations: -4, happiness: -4 }
+    - id: run_kitchen
+      label: "Lo bếp ăn chung và nhận quyên góp cho các gia đình thợ mỏ"
+      outcomes:
+        - weight: 3
+          text: "Mỗi ngày bạn nấu một nồi lớn cho cả dãy nhà. Người từ xa gửi quần áo và thực phẩm đến, bạn chia từng phần cho công bằng."
+          effects: { relations: 3, renown: 1, health: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Đồ quyên góp không đủ chia, có người nghi bạn thiên vị. Bạn mệt rã rời và buồn bã."
+          effects: { relations: -1, happiness: -3, health: -1 }
+          deeds: [service]
+
+# russia/1850-1900: brief fact history-russia-1850-1900-01 (1861 emancipation of the serfs).
+- id: major_1850_russia_emancipation
+  status: draft
+  brief: russia/1850-1900
+  salience: major
+  once: true
+  sensitive: true
+  scene: [village, hearth]
+  title: "Sắc lệnh năm sáu mươi mốt"
+  text: "Mùa xuân năm 1861, sắc lệnh của Sa hoàng được đọc ở nhà thờ làng: chế độ nông nô bị bãi bỏ. Người ta nghe trong im lặng rồi xì xào. Ruộng đất chia thế nào, phải trả bao nhiêu và trả trong bao lâu vẫn chưa ai rõ."
+  when: "year >= 1861 && year <= 1863 && age >= 10"
+  weight: 1
+  choices:
+    - id: stay_in_commune
+      label: "Ở lại làng, nhận phần đất chia cho công xã"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận mảnh đất được chia, nhỏ hơn mong đợi nhưng là của nhà mình. Cả công xã cùng gánh khoản tiền chuộc."
+          effects: { money: -0.1, relations: 2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Phần đất được chia là mảnh cằn cỗi nhất, còn khoản tiền chuộc nặng hơn nhà bạn có thể trả. Bạn mắc nợ ngay từ năm đầu."
+          effects: { money: -0.5, happiness: -3 }
+    - id: seek_work_in_town
+      label: "Rời làng, đi kiếm việc trong thành phố"
+      outcomes:
+        - weight: 3
+          text: "Bạn đến Mát-xcơ-va và xin được việc ở một xưởng nhỏ. Việc nặng, chỗ ngủ chật, nhưng cuối tháng có tiền gửi về quê."
+          effects: { money: 0.2, health: -1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Giấy tờ của bạn bị người quản lý gây khó dễ, việc làm tuột khỏi tay. Bạn đành quay lại làng với túi rỗng."
+          effects: { money: -0.3, happiness: -3 }
+    - id: ask_the_priest
+      label: "Nhờ cha xứ giải thích sắc lệnh cho cả xóm"
+      outcomes:
+        - weight: 3
+          text: "Vị linh mục trong làng ngồi đọc từng điều khoản cho bà con nghe. Tuy chưa hết băn khoăn nhưng ai cũng đỡ lo sợ vì đã hiểu mình đang đứng ở đâu."
+          effects: { relations: 2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Mỗi người hiểu một cách, cả xóm cãi nhau suốt buổi. Bạn bị cuốn vào tranh chấp chia đất với láng giềng."
+          effects: { relations: -3, happiness: -2 }
+
+# russia/1945-1975: brief fact history-russia-1945-1975-02 (Virgin Lands campaign, from 1954).
+- id: major_1945_russia_virgin_lands
+  status: draft
+  brief: russia/1945-1975
+  salience: major
+  once: true
+  scene: [village, summer]
+  title: "Đi khai hoang"
+  text: "Từ năm 1954, nhà nước kêu gọi thanh niên lên đường khai khẩn đất hoang ở phía đông, đến vùng Altai và những thảo nguyên rộng. Trên sân ga, loa phát nhạc hành khúc, người ra đi đông như hội."
+  when: "year >= 1954 && year <= 1960 && age >= 16 && age <= 35"
+  weight: 1
+  choices:
+    - id: volunteer
+      label: "Xung phong lên đường khai hoang"
+      outcomes:
+        - weight: 3
+          text: "Bạn sống nhiều tháng trong lều, ăn bánh mì đen và cháo kiều mạch. Vụ lúa đầu tiên trên đất mới khiến bạn thấy công sức không uổng."
+          effects: { renown: 1, health: -1, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Kho chứa thiếu chỗ, một phần thóc để ngoài trời bị mưa làm hỏng. Bạn và cả đội làm việc gấp đôi mà vẫn mệt mỏi và nản."
+          effects: { health: -3, happiness: -3 }
+    - id: stay_home
+      label: "Ở lại quê, tiếp tục công việc cũ"
+      outcomes:
+        - weight: 3
+          text: "Bạn tiễn bạn bè ra ga rồi quay về làm việc. Cuộc sống không có gì đổi khác, ổn định và quen thuộc."
+          effects: { happiness: 1, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Người ta nhắc bạn là không xung phong. Bạn thấy mình bị để ý khi cấp trên bàn chuyện thăng tiến."
+          effects: { relations: -1, happiness: -2 }
+    - id: sign_for_machines
+      label: "Đăng ký học lái máy kéo rồi mới đi"
+      outcomes:
+        - weight: 3
+          text: "Bạn học lái máy kéo vài tháng, rồi lên đường với tay nghề trong tay. Ở nơi mới, ai cũng cần người như bạn."
+          effects: { money: 0.2, renown: 1 }
+        - weight: 1
+          bad: true
+          text: "Máy móc thiếu phụ tùng, lái xong lại chờ sửa. Bạn ngồi không nhiều tuần giữa thảo nguyên, buồn chán."
+          effects: { money: -0.1, happiness: -2 }
+
+# india/1850-1900: brief fact history-india-1850-1900-02 (the 1857 uprising and its suppression).
+- id: major_1850_india_uprising_1857
+  status: draft
+  brief: india/1850-1900
+  salience: major
+  once: true
+  sensitive: true
+  scene: [village, rifle]
+  title: "Mùa hè năm năm mươi bảy"
+  text: "Năm 1857, một cuộc nổi dậy bùng lên ở miền bắc Ấn Độ rồi lan đến cả Delhi. Tin đồn chạy nhanh hơn mọi lá thư, chợ búa đóng cửa, quân lính đi lại trên đường. Sau đó, sự trấn áp kéo dài nhiều tháng."
+  when: "year >= 1857 && year <= 1858 && age >= 8"
+  weight: 1
+  choices:
+    - id: shelter_in_place
+      label: "Ở yên trong nhà, đóng cửa chờ cho qua"
+      outcomes:
+        - weight: 3
+          text: "Cả nhà sống dè sẻn bằng lương thực dự trữ. Mấy tháng sau mọi chuyện lắng xuống, bạn vẫn còn mái nhà."
+          effects: { money: -0.2, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Lính tuần kéo vào lục soát nhà bạn, mang đi một phần đồ đạc. Bạn run rẩy suốt nhiều ngày."
+          effects: { money: -0.4, health: -2, happiness: -3 }
+    - id: leave_the_city
+      label: "Rời thành phố, về nương nhờ họ hàng ở miền quê xa"
+      outcomes:
+        - weight: 3
+          text: "Bạn theo những người đi cùng qua các con đường đất. Ở quê, họ hàng chia cho bạn chỗ ngủ và bát cơm đạm bạc."
+          effects: { money: -0.2, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Trên đường, bạn bị chặn lại nhiều lần và phải trả tiền mới được đi tiếp. Khi đến nơi, bạn kiệt sức."
+          effects: { money: -0.5, health: -3, happiness: -3 }
+    - id: shelter_neighbours
+      label: "Mở cửa cho hàng xóm tìm chỗ trú"
+      when: "age >= 16"
+      outcomes:
+        - weight: 3
+          text: "Nhiều người chen chúc trong nhà bạn qua những đêm bất an. Người ở lại về sau nhắc tới bạn với lòng biết ơn."
+          effects: { relations: 3, renown: 1, happiness: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Có người báo rằng nhà bạn chứa người lạ. Bạn bị thẩm vấn nhiều giờ và để lại nỗi lo lâu dài."
+          effects: { heat: 1, happiness: -3 }
+          deeds: [service]
+
+# india/1900-1945: brief fact history-india-1900-1945-07 (Bengal famine of 1943-1944).
+- id: major_1900_india_bengal_famine
+  status: draft
+  brief: india/1900-1945
+  salience: major
+  once: true
+  sensitive: true
+  scene: [famine, city]
+  title: "Năm thiếu gạo"
+  text: "Giữa thời chiến, gạo ở Bengal khan hiếm và lên giá từng tuần. Người từ các làng đổ về Calcutta tìm cơm, đứng xin ngoài cửa các quán và nhà dân. Những đoàn người gầy guộc đi qua phố mỗi ngày."
+  when: "year >= 1943 && year <= 1944 && age >= 8"
+  weight: 1
+  choices:
+    - id: share_food
+      label: "Chia phần cơm của nhà cho người đói"
+      outcomes:
+        - weight: 3
+          text: "Bạn đặt nồi cháo loãng trước cửa mỗi chiều. Mỗi bát không nhiều nhưng khiến người ta đứng vững thêm một ngày."
+          effects: { money: -0.2, relations: 2, happiness: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Nồi cháo vơi đi quá nhanh. Nhà bạn cũng phải thắt lưng buộc bụng, bạn gầy đi và hay chóng mặt."
+          effects: { money: -0.4, health: -3, happiness: -2 }
+          deeds: [service]
+    - id: queue_for_ration
+      label: "Xếp hàng từ sáng sớm để mua gạo"
+      outcomes:
+        - weight: 3
+          text: "Bạn đứng nhiều giờ trong hàng dài nhưng cuối cùng cũng mua được một ít gạo, đủ cho vài ngày."
+          effects: { money: -0.2, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Đến lượt bạn thì cửa hàng báo hết gạo. Bạn phải mua chợ đen với giá gấp mấy lần."
+          effects: { money: -0.6, happiness: -3 }
+    - id: leave_for_village
+      label: "Về làng cũ, hy vọng họ hàng còn chút lương thực"
+      outcomes:
+        - weight: 2
+          text: "Dọc đường bạn gặp nhiều người cùng cảnh. Về đến nơi, họ hàng chia cho bạn nửa phần của mình."
+          effects: { relations: 2, health: -2, happiness: -1 }
+        - weight: 2
+          bad: true
+          text: "Làng cũng chẳng còn gì, bạn phải đi xin thêm mấy tuần. Khi khỏe lại, bạn gầy rộc hẳn đi."
+          effects: { health: -4, happiness: -3 }
+
+# india/1975-2000: brief fact history-india-1975-2000-01 (the Emergency, 1975-1977).
+- id: major_1975_india_emergency
+  status: draft
+  brief: india/1975-2000
+  salience: major
+  once: true
+  sensitive: true
+  scene: [city, night]
+  title: "Những năm Tình trạng khẩn cấp"
+  text: "Giữa năm 1975, chính phủ ban bố Tình trạng khẩn cấp. Báo chí bị kiểm duyệt, nhiều người bị bắt giữ mà không rõ lý do, ngoài phố ai cũng nói nhỏ lại. Đến cuộc bầu cử năm 1977, tình hình mới thay đổi."
+  when: "year >= 1975 && year <= 1977 && age >= 14"
+  weight: 1
+  choices:
+    - id: keep_head_down
+      label: "Giữ im lặng, lo làm ăn và trông nom nhà cửa"
+      outcomes:
+        - weight: 3
+          text: "Bạn tránh chuyện chính trị, đi làm đúng giờ, về nhà đúng giờ. Những năm ấy qua đi lặng lẽ."
+          effects: { money: 0.1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Một câu bạn nói vu vơ ở quán trà bị người khác truyền lại. Bạn phải giải trình và từ đó luôn nơm nớp lo."
+          effects: { heat: 1, happiness: -3 }
+    - id: read_banned_papers
+      label: "Chuyền tay nhau những tờ truyền đơn và bản tin không qua kiểm duyệt"
+      when: "age >= 16"
+      outcomes:
+        - weight: 2
+          text: "Bạn chép lại tin tức rồi nhờ bạn bè lan truyền. Nhiều người nhờ đó biết sự thật về những gì đang diễn ra."
+          effects: { relations: 2, renown: 1, heat: 1 }
+        - weight: 2
+          bad: true
+          text: "Có người báo cho nhà chức trách. Bạn bị gọi lên hỏi chuyện và phải ký vào một bản cam kết."
+          effects: { heat: 2, happiness: -4, relations: -1 }
+    - id: help_a_neighbour
+      label: "Giúp một người hàng xóm đang gặp rắc rối với chính quyền"
+      outcomes:
+        - weight: 3
+          text: "Bạn mang đồ ăn và nhắn tin giúp gia đình họ. Việc nhỏ ấy giữ cho họ không thấy mình bị bỏ rơi."
+          effects: { relations: 3, happiness: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Người ta để ý thấy bạn qua lại nhà ấy. Bạn bị nhắc nhở và gia đình bạn cũng lo lắng theo."
+          effects: { heat: 1, happiness: -3, relations: -1 }
+          deeds: [service]
