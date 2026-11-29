@@ -44,6 +44,13 @@ type BusinessHolding struct {
 	Stage      string  // the name of its Scale band: a small shop, a company, a group
 	Tone       string  // "good" or "hard" after a year of either, else ""
 	Trouble    bool    // a failed closure roll last year: a second one in a row closes the business
+	// OwnerShare is the part the Life owns (1 until a Funding round); Value is that part of the Valuation, the whole
+	// business's worth (ADR 0021). Fund is the investors' money still in the business.
+	OwnerShare float64
+	Valuation  float64
+	Fund       float64
+	Venture    bool // a Venture: it can leap in Scale and take Funding rounds
+	Managed    bool // a hired manager runs it
 	Actions    []BusinessAction
 }
 
@@ -132,6 +139,7 @@ type ownedBusiness struct {
 	scaledYear int     // the year of its last Mở rộng or Thu hẹp (0: never)
 	expandCost float64 // what the last Mở rộng cost, given back in part by a closure the year after
 	braced     bool    // shrunk since the last closure roll: that roll is milder
+	roundMark  float64 // the post-money value of its last Funding round, losing venture.round_decay a year
 	BusinessHolding
 }
 

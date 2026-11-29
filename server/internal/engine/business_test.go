@@ -218,6 +218,71 @@ func TestBusinessScalesUpAndDown(t *testing.T) {
 	t.Fatal("no seed opened, grew and shrank a business")
 }
 
+// A Venture with a sure leap and sure Funding rounds (the odds set to 1 on the loaded rules) grows each year, and the
+// business_round card it brings, once accepted, cuts the Owner share by round_share, values the business at the
+// round's post-money mark, and puts the money into its fund, not into the Life's savings (ADR 0021).
+func TestVentureTakesAFundingRound(t *testing.T) {
+	t.Parallel()
+	c := shippedBundle(t)
+	v := &c.Investment.BusinessRules.Venture
+	v.Leaps = []content.VentureLeap{{Odds: 1, Factor: 2}}
+	v.RoundOdds, v.RecessionRound = 1, 1
+	birth := engine.Birth{Year: 1985, Territory: "usa"}
+	for seed := uint64(1); seed <= 40; seed++ {
+		life, err := engine.Start(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var p played
+		p.live(t, life, 24)
+		if life.Status() == engine.Dead {
+			continue
+		}
+		if _, err := life.Choose(engine.BusinessActionID(life.Money().Year, "software")); err != nil {
+			continue // not affordable for this Life
+		}
+		if d := life.Pending(); d != nil { // how to pay: the first way offered
+			if _, err := life.Choose(d.Choices[0].ID); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if len(life.Investments().Businesses) == 0 || !life.Investments().Businesses[0].Venture {
+			continue
+		}
+		for life.Status() != engine.Dead && life.Age() < 40 && len(life.Investments().Businesses) > 0 {
+			life.Advance()
+			d := life.Pending()
+			if d == nil {
+				break
+			}
+			if d.EventID != "business_round" {
+				if _, err := life.Choose(d.Choices[0].ID); err != nil {
+					t.Fatal(err)
+				}
+				continue
+			}
+			before, savings := life.Investments().Businesses[0], life.Money().Savings
+			if before.Scale < 2 {
+				t.Fatalf("a sure leap left Scale at %.2f", before.Scale)
+			}
+			if _, err := life.Choose("business_round_accept"); err != nil {
+				t.Fatal(err)
+			}
+			after := life.Investments().Businesses[0]
+			pre := before.Valuation * v.RoundPremium
+			post := pre / (1 - v.RoundShare)
+			if math.Abs(after.OwnerShare-before.OwnerShare*(1-v.RoundShare)) > 1e-9 || after.Valuation < post-1e-6 ||
+				math.Abs(after.Fund-before.Fund-(post-pre)) > 1e-6 || math.Abs(after.Value-after.Valuation*after.OwnerShare) > 1e-6 ||
+				life.Money().Savings != savings {
+				t.Fatalf("round: share %.3f -> %.3f, valuation %.0f (post %.0f), fund %.0f -> %.0f, savings %.0f -> %.0f",
+					before.OwnerShare, after.OwnerShare, after.Valuation, post, before.Fund, after.Fund, savings, life.Money().Savings)
+			}
+			return
+		}
+	}
+	t.Fatal("no seed brought a Venture to a Funding round")
+}
+
 // Spend & invest carries exact deltas, a group key per variant and the "Lối sống" settings, all replayable.
 func TestSpendOptionsCarryDeltasGroupsAndLifestyle(t *testing.T) {
 	t.Parallel()

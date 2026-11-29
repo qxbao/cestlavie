@@ -106,6 +106,24 @@ asset_sale:
   title: "Bán {asset}"
   text: "Bạn tìm được người mua {asset}. Trừ phí sang tên và tiền cò, số tiền về tay ít hơn lúc mua một chút."
 
+# Capital markets (ADR 0021): the years a Territory had investors who put money into young firms for a share, and how
+# deep that market was (1 = the United States after the 1979 pension rule opened venture funds). Estimates from the
+# history of each market; a Venture leaps and takes Funding rounds in proportion to the depth.
+capital_markets:
+  - {territories: [usa], from: 1946, to: 1978, depth: 0.4, note: "Các quỹ đầu tư mạo hiểm đầu tiên ra đời sau chiến tranh nhưng còn nhỏ."}
+  - {territories: [usa], from: 1979, depth: 1, note: "Từ 1979, quỹ hưu trí được rót tiền vào quỹ mạo hiểm; Thung lũng Silicon bùng nổ."}
+  - {territories: [uk], from: 1946, to: 1985, depth: 0.3, note: "Thị trường vốn London lớn nhưng ít rót tiền cho công ty non trẻ."}
+  - {territories: [uk], from: 1986, depth: 0.7, note: "Sau cải cách sàn London năm 1986, vốn đầu tư mạo hiểm tăng mạnh."}
+  - {territories: [france], from: 1946, to: 1995, depth: 0.3, note: "Vốn chủ yếu qua ngân hàng; ít quỹ chịu rót tiền cho công ty mới."}
+  - {territories: [france], from: 1996, depth: 0.5, note: "Sàn Nouveau Marché mở năm 1996 cho công ty công nghệ non trẻ."}
+  - {territories: [russia], from: 2000, depth: 0.25, note: "Sau khủng hoảng 1998, vài quỹ bắt đầu rót tiền cho công ty công nghệ."}
+  - {territories: [china], from: 1999, to: 2004, depth: 0.3, note: "Các quỹ nước ngoài bắt đầu rót tiền vào công ty internet Trung Quốc."}
+  - {territories: [china], from: 2005, depth: 0.7, note: "Từ giữa thập niên 2000, vốn mạo hiểm trong và ngoài nước đổ vào rất mạnh."}
+  - {territories: [india], from: 1995, to: 2007, depth: 0.3, note: "Sau mở cửa 1991, vốn mạo hiểm đến dần theo ngành phần mềm."}
+  - {territories: [india], from: 2008, depth: 0.6, note: "Từ cuối thập niên 2000, các quỹ lớn rót tiền cho công ty khởi nghiệp."}
+  - {territories: [vietnam_north, vietnam_north_central, vietnam_south, vietnam_south_central], from: 2007, to: 2014, depth: 0.25, note: "Sau khi vào WTO, vài quỹ ngoại bắt đầu rót tiền cho công ty công nghệ."}
+  - {territories: [vietnam_north, vietnam_north_central, vietnam_south, vietnam_south_central], from: 2015, depth: 0.4, note: "Từ giữa thập niên 2010, làn sóng khởi nghiệp kéo theo vốn ngoại."}
+
 business_bans:
   # Private trade was abolished in these years; only the black market (a dark type) survived.
   - {territories: [china], from: 1956, to: 1978, note: "Sau cải tạo công thương nghiệp 1956 đến trước cải cách 1978, kinh doanh tư nhân không còn."}
@@ -210,6 +228,34 @@ business_rules:
     pledged: "Cơ sở đang thế chấp để vay tiền."
     no_lender: "Lúc này không có nơi nào cho vay."
     stakes_full: "Bạn đang lo đủ số cơ nghiệp mình gánh nổi, không mở thêm được."
+    no_fund: "Quỹ của cơ nghiệp chưa đủ; có nhà đầu tư rồi thì không bỏ tiền túi vào được."
+  # A Venture (growth: venture) can leap in Scale and take Funding rounds; see capital_markets.
+  venture:
+    leaps:
+      - {odds: 0.006, factor: 20}
+      - {odds: 0.03, factor: 5}
+      - {odds: 0.12, factor: 2}
+    no_market_depth: 0.2
+    recession_multiple: 0.4
+    round_odds: 0.5
+    recession_round: 0.3
+    min_share: 0.1
+    round_share: 0.2
+    round_premium: 1.3
+    round_growth: 1.5
+    round_decay: 0.15
+    runway_closure: 0.5
+    leaped:
+      - "Sản phẩm của {title} bỗng được khắp nơi tìm đến: đơn hàng tăng vọt, bạn thuê người không kịp."
+      - "Một hợp đồng lớn đến bất ngờ, {title} lớn vụt lên chỉ trong một năm."
+    accepted:
+      - "Bạn nhận vốn của nhà đầu tư: {title} có thêm tiền để lớn nhanh, đổi lại bạn chia bớt phần sở hữu."
+  # A hired manager runs a business full time for a share of its profit (an old founder keeps an income).
+  manager:
+    fee: 0.3
+    quality_cut: 0.08
+    hired: "Bạn thuê người quản lý trông coi {title}; bạn vẫn là chủ và nhận phần lãi."
+    returned: "Bạn trở lại tự tay trông coi {title}."
   first_year_failure:
     - "Mở cửa được vài tháng, {title} vắng khách đến mức bạn đành đóng cửa."
     - "Vài tháng sau ngày khai trương, tiền vốn cạn dần và {title} phải ngừng hoạt động."
@@ -346,6 +392,20 @@ businesses:
     closure: 0.1
     trades: [software_worker, laboratory_tech]
     when: 'age >= 18 && year >= 1985'
+    growth: venture
+    multiple: 12
+  - id: online_marketplace
+    title: "Sàn bán hàng trực tuyến"
+    text: "Vài người bán quen nhờ bạn làm một trang web để rao hàng. Nếu đủ người bán và người mua cùng vào, trang ấy có thể thành một cái chợ."
+    status: draft
+    scene: [ledger]
+    price: 0.3
+    profit: [-0.4, 2]
+    closure: 0.12
+    trades: [software_worker, shop_assistant]
+    when: 'age >= 18 && year >= 1998'
+    growth: venture
+    multiple: 12
   - id: pharmacy
     title: "Hiệu thuốc"
     text: "Một dãy nhà quanh đây chưa có hiệu thuốc nào. Bạn đã quen với các loại thuốc, đủ để tự đứng ra bán."

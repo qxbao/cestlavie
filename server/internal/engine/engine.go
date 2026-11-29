@@ -209,6 +209,8 @@ type Life struct {
 	loan            loan
 	pendingDebt     string
 	pendingOffer    *bizOffer       // the business_offer card is on screen
+	roundDue        string          // the Venture this year's Funding round is offered to ("" for none)
+	pendingRound    *roundOffer     // the business_round card is on screen
 	boardOffered    map[string]bool // the routes the route board on screen shows (ADR 0016)
 	skills          map[string]int
 	main            string // main Pursuit id
@@ -462,6 +464,9 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 	if l.pendingOffer != nil {
 		return l.chooseBusinessOffer(choiceID)
 	}
+	if l.pendingRound != nil {
+		return l.chooseRound(choiceID)
+	}
 	if l.pendingDebt != "" {
 		e, err := l.chooseDebt(choiceID)
 		if err != nil {
@@ -677,6 +682,9 @@ func (l *Life) stepYearRaw() Year {
 		if card := l.debtCard(); card != nil {
 			return l.stopForDebt(y, card)
 		}
+	}
+	if card := l.roundCard(); card != nil { // a year without another card may end on a Funding round
+		return l.stopForCard(y, card)
 	}
 	l.seal(&y)
 	l.year++

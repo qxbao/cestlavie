@@ -22,6 +22,8 @@ type Investment struct {
 	Lifestyle []LifestyleGroup `yaml:"lifestyle"`
 	// BusinessBans lists the years private business was banned (socialist states); bright types are not offered then.
 	BusinessBans []BusinessBan `yaml:"business_bans"`
+	// CapitalMarkets lists the years a Territory had investors for Ventures, with the depth of that market (0 to 1).
+	CapitalMarkets []CapitalMarket `yaml:"capital_markets"`
 	// BusinessRules tune how a Business runs (Cơ nghiệp, ADR 0012).
 	BusinessRules BusinessRules `yaml:"business_rules"`
 	// Crisis says when cash loses value (ADR 0013, decision 5); the zero value turns it off.
@@ -71,6 +73,25 @@ type BusinessBan struct {
 	From        int      `yaml:"from"`
 	To          int      `yaml:"to"` // the last year of the ban
 	Note        string   `yaml:"note"`
+}
+
+// CapitalMarket is a span of years in which a Territory had a capital market of the given depth (ADR 0021).
+type CapitalMarket struct {
+	Territories []string `yaml:"territories"`
+	From        int      `yaml:"from"`
+	To          int      `yaml:"to"` // 0: still open
+	Depth       float64  `yaml:"depth"`
+	Note        string   `yaml:"note"`
+}
+
+// MarketDepth is the depth of the Territory's capital market in the year, 0 when it has none.
+func (i Investment) MarketDepth(territory string, year int) float64 {
+	for _, m := range i.CapitalMarkets {
+		if year >= m.From && (m.To == 0 || year <= m.To) && slices.Contains(m.Territories, territory) {
+			return m.Depth
+		}
+	}
+	return 0
 }
 
 // PrivateBanned reports whether a bright private business is banned in the Territory in the year.
@@ -183,7 +204,9 @@ type BusinessRules struct {
 	ClosedAfter      ClosedLines   `yaml:"closed_after"`   // a closure past the first year, by last year's result
 	RefundText       string        `yaml:"refund_text"`    // added to a closure that gives back part of an expansion
 	Locked           BusinessLocks `yaml:"locked"`         // why an action of the Cơ nghiệp card cannot be used now
-	GoodYear         []string      `yaml:"good_year"`      // yearly lines; {title} is the business
+	Venture          VentureRules  `yaml:"venture"`
+	Manager          ManagerRules  `yaml:"manager"`
+	GoodYear         []string      `yaml:"good_year"` // yearly lines; {title} is the business
 	HardYear         []string      `yaml:"hard_year"`
 	FirstYearFailure []string      `yaml:"first_year_failure"`
 	// A business past its first year is not closed at once by the yearly closure roll: the first failed roll puts it
@@ -193,6 +216,46 @@ type BusinessRules struct {
 	HardYearClosure float64  `yaml:"hard_year_closure"`
 	Trouble         []string `yaml:"trouble"`   // {title} is the business
 	Recovered       []string `yaml:"recovered"` // the trouble passed
+}
+
+// VentureRules are the numbers of a Venture (growth: venture): its yearly leaps and its Funding rounds.
+type VentureRules struct {
+	// Leaps are tried in order each year that does not fail; the first that hits multiplies Scale. The odds are scaled
+	// by the capital market's depth, or by NoMarketDepth without one.
+	Leaps         []VentureLeap `yaml:"leaps"`
+	NoMarketDepth float64       `yaml:"no_market_depth"`
+	// RecessionMultiple scales a Venture's valuation multiple in a recession; without a capital market the multiple is
+	// that of any business (profit_multiple), and between the two it follows the market's depth.
+	RecessionMultiple float64 `yaml:"recession_multiple"`
+	// A Funding round is offered after a leap or a good year with RoundOdds x depth (x RecessionRound in a recession)
+	// while the Owner share is at least MinShare. Investors take RoundShare at RoundPremium over the valuation; the
+	// money goes into the business (its fund), multiplies Scale by RoundGrowth and sets a mark on the valuation that
+	// loses RoundDecay a year. While the fund lasts it pays the losses and the closure risk is x RunwayClosure.
+	RoundOdds      float64  `yaml:"round_odds"`
+	RecessionRound float64  `yaml:"recession_round"`
+	MinShare       float64  `yaml:"min_share"`
+	RoundShare     float64  `yaml:"round_share"`
+	RoundPremium   float64  `yaml:"round_premium"`
+	RoundGrowth    float64  `yaml:"round_growth"`
+	RoundDecay     float64  `yaml:"round_decay"`
+	RunwayClosure  float64  `yaml:"runway_closure"`
+	Leaped         []string `yaml:"leaped"`   // ledger line of a leap; {title} is the business
+	Accepted       []string `yaml:"accepted"` // ledger line of a round taken
+}
+
+// VentureLeap is one rung of a Venture's yearly leap: the odds and the Scale factor.
+type VentureLeap struct {
+	Odds   float64 `yaml:"odds"`
+	Factor float64 `yaml:"factor"`
+}
+
+// ManagerRules are a hired manager's terms: the manager runs the business full time for Fee of its profit, at a
+// quality lower by QualityCut than the owner's.
+type ManagerRules struct {
+	Fee        float64 `yaml:"fee"`
+	QualityCut float64 `yaml:"quality_cut"`
+	Hired      string  `yaml:"hired"`    // ledger line; {title} is the business
+	Returned   string  `yaml:"returned"` // the owner runs it again
 }
 
 // BusinessStage names the Scale band that starts at From.
@@ -211,6 +274,7 @@ type ClosedLines struct {
 // BusinessLocks are the one-line reasons shown under a locked action (and under the plan row at the cap).
 type BusinessLocks struct {
 	ScaledThisYear string `yaml:"scaled_this_year"`
+	NoFund         string `yaml:"no_fund"` // a business with investors expands from its own fund
 	NoSavings      string `yaml:"no_savings"`
 	Smallest       string `yaml:"smallest"`
 	Pledged        string `yaml:"pledged"`
@@ -263,6 +327,7 @@ type Business struct {
 	Raid    float64   `yaml:"raid"`
 	// Multiple is the valuation multiple of the type's average profit (0: business_rules.profit_multiple).
 	Multiple float64 `yaml:"multiple"`
+	Growth   string  `yaml:"growth"` // "venture" for a Venture (ADR 0021); empty or "steady" otherwise
 	Dark     bool    `yaml:"dark"`
 	Risk     string  `yaml:"risk"`
 	When     string  `yaml:"when"`
@@ -276,6 +341,9 @@ type Business struct {
 }
 
 func (b Business) Available(env Env) bool { return matches(b.when, env) }
+
+// Venture reports whether the type is a Venture: it can leap in Scale and take Funding rounds.
+func (b Business) Venture() bool { return b.Growth == "venture" }
 
 type Spend struct {
 	Scene      []string `yaml:"scene"`
@@ -402,6 +470,9 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 		}
 		if business.Multiple < 0 {
 			bad(fmt.Errorf("business %q: multiple must not be negative", business.ID))
+		}
+		if business.Growth != "" && business.Growth != "steady" && business.Growth != "venture" || business.Venture() && business.Dark {
+			bad(fmt.Errorf("business %q: growth is steady or venture, and a dark business is never a Venture", business.ID))
 		}
 		if len(business.Profit) != 2 || !(business.Profit[0] < business.Profit[1]) || business.Profit[1] <= 0 ||
 			!(0 < business.Closure && business.Closure < 1) || !(0 <= business.Raid && business.Raid < 1) ||

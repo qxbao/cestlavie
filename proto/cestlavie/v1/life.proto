@@ -199,11 +199,16 @@ message BusinessHolding {
   repeated BusinessAction actions = 12;
   bool trouble = 13; // a failed closure roll: one more in a row closes it
   double scale = 14; // 1 is a one-person shop; grows and shrinks by factors (ADR 0021)
+  double owner_share = 15; // the part the Life owns, 1 until a Funding round
+  double valuation = 16; // the whole business's worth; value is the Life's part of it
+  double fund = 17; // investors' money still in the business
+  bool venture = 18; // a Venture: can leap in scale and take Funding rounds
+  bool managed = 19; // a hired manager runs it
 }
 
 // Something the player can do with a running business; submit choice_id with Choose.
 message BusinessAction {
-  string verb = 1; // expand | shrink | borrow | sell | heir.<child id> | close
+  string verb = 1; // expand | shrink | manage | borrow | sell | heir.<child id> | close
   string choice_id = 2;
   string title = 3;
   MoneyAmount amount = 4; // what it costs, or what it brings when gain

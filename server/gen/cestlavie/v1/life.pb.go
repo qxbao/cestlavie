@@ -1224,8 +1224,13 @@ type BusinessHolding struct {
 	Stage         string                 `protobuf:"bytes,10,opt,name=stage,proto3" json:"stage,omitempty"`      // the name of its scale band
 	Tone          string                 `protobuf:"bytes,11,opt,name=tone,proto3" json:"tone,omitempty"`        // "good" or "hard" after a year of either
 	Actions       []*BusinessAction      `protobuf:"bytes,12,rep,name=actions,proto3" json:"actions,omitempty"`
-	Trouble       bool                   `protobuf:"varint,13,opt,name=trouble,proto3" json:"trouble,omitempty"` // a failed closure roll: one more in a row closes it
-	Scale         float64                `protobuf:"fixed64,14,opt,name=scale,proto3" json:"scale,omitempty"`    // 1 is a one-person shop; grows and shrinks by factors (ADR 0021)
+	Trouble       bool                   `protobuf:"varint,13,opt,name=trouble,proto3" json:"trouble,omitempty"`                          // a failed closure roll: one more in a row closes it
+	Scale         float64                `protobuf:"fixed64,14,opt,name=scale,proto3" json:"scale,omitempty"`                             // 1 is a one-person shop; grows and shrinks by factors (ADR 0021)
+	OwnerShare    float64                `protobuf:"fixed64,15,opt,name=owner_share,json=ownerShare,proto3" json:"owner_share,omitempty"` // the part the Life owns, 1 until a Funding round
+	Valuation     float64                `protobuf:"fixed64,16,opt,name=valuation,proto3" json:"valuation,omitempty"`                     // the whole business's worth; value is the Life's part of it
+	Fund          float64                `protobuf:"fixed64,17,opt,name=fund,proto3" json:"fund,omitempty"`                               // investors' money still in the business
+	Venture       bool                   `protobuf:"varint,18,opt,name=venture,proto3" json:"venture,omitempty"`                          // a Venture: can leap in scale and take Funding rounds
+	Managed       bool                   `protobuf:"varint,19,opt,name=managed,proto3" json:"managed,omitempty"`                          // a hired manager runs it
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1351,10 +1356,45 @@ func (x *BusinessHolding) GetScale() float64 {
 	return 0
 }
 
+func (x *BusinessHolding) GetOwnerShare() float64 {
+	if x != nil {
+		return x.OwnerShare
+	}
+	return 0
+}
+
+func (x *BusinessHolding) GetValuation() float64 {
+	if x != nil {
+		return x.Valuation
+	}
+	return 0
+}
+
+func (x *BusinessHolding) GetFund() float64 {
+	if x != nil {
+		return x.Fund
+	}
+	return 0
+}
+
+func (x *BusinessHolding) GetVenture() bool {
+	if x != nil {
+		return x.Venture
+	}
+	return false
+}
+
+func (x *BusinessHolding) GetManaged() bool {
+	if x != nil {
+		return x.Managed
+	}
+	return false
+}
+
 // Something the player can do with a running business; submit choice_id with Choose.
 type BusinessAction struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Verb          string                 `protobuf:"bytes,1,opt,name=verb,proto3" json:"verb,omitempty"` // expand | shrink | borrow | sell | heir.<child id> | close
+	Verb          string                 `protobuf:"bytes,1,opt,name=verb,proto3" json:"verb,omitempty"` // expand | shrink | manage | borrow | sell | heir.<child id> | close
 	ChoiceId      string                 `protobuf:"bytes,2,opt,name=choice_id,json=choiceId,proto3" json:"choice_id,omitempty"`
 	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
 	Amount        *MoneyAmount           `protobuf:"bytes,4,opt,name=amount,proto3" json:"amount,omitempty"` // what it costs, or what it brings when gain
@@ -8043,7 +8083,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x1c\n" +
 	"\ttransport\x18\x03 \x01(\tR\ttransport\x12\x14\n" +
-	"\x05value\x18\x04 \x01(\x01R\x05value\"\xe6\x02\n" +
+	"\x05value\x18\x04 \x01(\x01R\x05value\"\xed\x03\n" +
 	"\x0fBusinessHolding\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
@@ -8059,7 +8099,13 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x04tone\x18\v \x01(\tR\x04tone\x126\n" +
 	"\aactions\x18\f \x03(\v2\x1c.cestlavie.v1.BusinessActionR\aactions\x12\x18\n" +
 	"\atrouble\x18\r \x01(\bR\atrouble\x12\x14\n" +
-	"\x05scale\x18\x0e \x01(\x01R\x05scaleJ\x04\b\x04\x10\x05R\x04size\"\xd0\x01\n" +
+	"\x05scale\x18\x0e \x01(\x01R\x05scale\x12\x1f\n" +
+	"\vowner_share\x18\x0f \x01(\x01R\n" +
+	"ownerShare\x12\x1c\n" +
+	"\tvaluation\x18\x10 \x01(\x01R\tvaluation\x12\x12\n" +
+	"\x04fund\x18\x11 \x01(\x01R\x04fund\x12\x18\n" +
+	"\aventure\x18\x12 \x01(\bR\aventure\x12\x18\n" +
+	"\amanaged\x18\x13 \x01(\bR\amanagedJ\x04\b\x04\x10\x05R\x04size\"\xd0\x01\n" +
 	"\x0eBusinessAction\x12\x12\n" +
 	"\x04verb\x18\x01 \x01(\tR\x04verb\x12\x1b\n" +
 	"\tchoice_id\x18\x02 \x01(\tR\bchoiceId\x12\x14\n" +

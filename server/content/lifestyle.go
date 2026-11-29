@@ -41,6 +41,16 @@ func (b *Bundle) checkLifestyle(bad func(error), checkID func(kind, id, title st
 	if len(b.Investment.Businesses) == 0 {
 		return
 	}
+	for _, m := range b.Investment.CapitalMarkets {
+		if len(m.Territories) == 0 || m.From < 1 || m.To != 0 && m.To < m.From || !(0 < m.Depth && m.Depth <= 1) || m.Note == "" {
+			bad(fmt.Errorf("capital_markets needs Territories, from <= to, a depth in (0,1] and a note"))
+		}
+		for _, id := range m.Territories {
+			if b.World != nil && b.World.Territory(id) == nil {
+				bad(fmt.Errorf("capital_markets: unknown Territory %q", id))
+			}
+		}
+	}
 	for _, ban := range b.Investment.BusinessBans {
 		if len(ban.Territories) == 0 || ban.From > ban.To || ban.Note == "" {
 			bad(fmt.Errorf("business_bans needs Territories, from <= to and a note"))
@@ -59,7 +69,9 @@ func (b *Bundle) checkLifestyle(bad func(error), checkID func(kind, id, title st
 		len(r.Expanded) == 0 || len(r.ExpandedShort) == 0 || len(r.Shrunk) == 0 || len(r.ForcedShrink) == 0 ||
 		len(r.ClosedAfter.Good) == 0 || len(r.ClosedAfter.Hard) == 0 || len(r.ClosedAfter.Plain) == 0 || r.RefundText == "" ||
 		r.Locked.ScaledThisYear == "" || r.Locked.NoSavings == "" || r.Locked.Smallest == "" || r.Locked.Pledged == "" ||
-		r.Locked.NoLender == "" || r.Locked.StakesFull == "" ||
+		r.Locked.NoLender == "" || r.Locked.StakesFull == "" || r.Locked.NoFund == "" || !ventureValid(&r.Venture) ||
+		!(0 <= r.Manager.Fee && r.Manager.Fee < 1) || !(0 <= r.Manager.QualityCut && r.Manager.QualityCut < 1) ||
+		r.Manager.Hired == "" || r.Manager.Returned == "" ||
 		!positiveFinite(r.FirstYearClosure) || !positiveFinite(r.RecessionClosure) || !positiveFinite(r.LeadingClosure) ||
 		!positiveFinite(r.StaffWage) || !positiveFinite(r.StaffCapacity) || !positiveFinite(r.PartTime) || r.PartTime > 1 ||
 		!(0 < r.SellRate && r.SellRate <= 1) || !(0 < r.CloseRecovery && r.CloseRecovery <= 1) || !(0 < r.BorrowRatio && r.BorrowRatio < 1) ||
@@ -81,4 +93,21 @@ func stagesValid(st []BusinessStage) bool {
 		}
 	}
 	return true
+}
+
+// ventureValid reports whether the Venture rules are complete: leaps with odds in (0,1) and factors above 1, shares
+// and odds in range, and the ledger lines.
+func ventureValid(v *VentureRules) bool {
+	if len(v.Leaps) == 0 || len(v.Leaped) == 0 || len(v.Accepted) == 0 {
+		return false
+	}
+	for _, l := range v.Leaps {
+		if !(0 < l.Odds && l.Odds < 1) || !(l.Factor > 1) {
+			return false
+		}
+	}
+	in01 := func(x float64) bool { return 0 <= x && x <= 1 }
+	return in01(v.NoMarketDepth) && positiveFinite(v.RecessionMultiple) && in01(v.RoundOdds) && in01(v.RecessionRound) &&
+		in01(v.MinShare) && 0 < v.RoundShare && v.RoundShare < 1 && positiveFinite(v.RoundPremium) && v.RoundGrowth >= 1 &&
+		in01(v.RoundDecay) && positiveFinite(v.RunwayClosure)
 }

@@ -21,6 +21,9 @@ const (
 	bizTypePrefix  = "biz_type_"
 	bizStreamYear  = 0xe5baa29d // the yearly roll of every business
 	bizStreamGrow  = 0x3e8a51d7 // the roll of a Mở rộng that may fall short
+	bizStreamLeap  = 0x9d2c5680 // a Venture's yearly leap and Funding round
+	bizRoundID     = "business_round"
+	bizRoundAccept = "business_round_accept"
 	bizEnoughAdult = adultAge
 )
 
@@ -137,6 +140,9 @@ func (l *Life) closureRisk(b *ownedBusiness) float64 {
 	if b.braced {
 		risk *= r.ShrinkClosure
 	}
+	if b.Fund > 0 {
+		risk *= r.Venture.RunwayClosure
+	}
 	leading := b.Scale >= r.LeadingScale
 	if leading {
 		risk *= r.LeadingClosure
@@ -155,7 +161,19 @@ func (l *Life) ownerShare() float64 {
 }
 
 func (l *Life) capacity(b *ownedBusiness) float64 {
-	return l.ownerShare() + l.bizRules().StaffCapacity*float64(b.Staff)
+	own := l.ownerShare()
+	if b.Managed {
+		own = 1 // a hired manager works full time
+	}
+	return own + l.bizRules().StaffCapacity*float64(b.Staff)
+}
+
+// marketDepth is the depth of the capital market where the Life lives now (0: none, or private business banned).
+func (l *Life) marketDepth() float64 {
+	if l.c.Investment.PrivateBanned(l.terr.ID, l.year) {
+		return 0
+	}
+	return l.c.Investment.MarketDepth(l.terr.ID, l.year)
 }
 
 func bizProfit(def *content.Business, quality float64) float64 {
@@ -182,14 +200,23 @@ func (l *Life) setScale(b *BusinessHolding, scale float64) {
 	b.Stage = l.stageName(b.Scale)
 }
 
-// revalue sets a business's value to its valuation: its average profit times the type's multiple, never below its
-// book. The change is a gain or loss of net worth, not of savings.
+// revalue sets a business's Valuation, the highest of its book, its average profit times the type's multiple and
+// the mark of its last Funding round, and the Life's value as its Owner share of it. The change is a gain or loss of
+// net worth, not of savings. A Venture's multiple follows the depth of the capital market and falls in a recession.
 func (l *Life) revalue(b *ownedBusiness) {
+	r := l.bizRules()
 	m := b.def.Multiple
 	if m == 0 {
-		m = l.bizRules().ProfitMultiple
+		m = r.ProfitMultiple
 	}
-	l.setValue(b, math.Max(b.book, m*math.Max(0, b.avgProfit)))
+	if b.Venture {
+		m = r.ProfitMultiple + max(0, m-r.ProfitMultiple)*l.marketDepth()
+		if l.recession() {
+			m *= r.Venture.RecessionMultiple
+		}
+	}
+	b.Valuation = math.Max(math.Max(b.book, m*math.Max(0, b.avgProfit)), b.roundMark)
+	l.setValue(b, b.Valuation*b.OwnerShare)
 }
 
 // setValue changes a business's value and the net worth with it, leaving savings as they are.
@@ -212,6 +239,8 @@ func (l *Life) shrinkBy(b *ownedBusiness, recovery float64) (back, lost float64)
 	lost = b.Value * part
 	b.book *= 1 - part
 	b.avgProfit *= 1 - part
+	b.roundMark *= 1 - part
+	b.Valuation *= 1 - part
 	l.setValue(b, b.Value-lost)
 	back = lost * recovery
 	l.changeMoney(back)
@@ -228,7 +257,7 @@ func (l *Life) liquidation(b *ownedBusiness) (float64, bool) {
 	if refund {
 		v += b.expandCost * r.ExpandRefund
 	}
-	return v, refund
+	return v * b.OwnerShare, refund
 }
 
 func (l *Life) bizLine(lines []string, title string, salt int) string {
@@ -245,7 +274,8 @@ func (l *Life) bizLine(lines []string, title string, salt int) string {
 // openedBusiness builds the holding of a business the Life has just opened.
 func (l *Life) openedBusiness(def *content.Business, staff int) ownedBusiness {
 	stake := def.Price * l.market.medianIncome
-	b := ownedBusiness{def: *def, book: stake, BusinessHolding: BusinessHolding{ID: def.ID, Title: def.Title, Dark: def.Dark, Value: stake}}
+	b := ownedBusiness{def: *def, book: stake, BusinessHolding: BusinessHolding{ID: def.ID, Title: def.Title, Dark: def.Dark, Value: stake,
+		OwnerShare: 1, Valuation: stake, Venture: def.Venture()}}
 	scale := 1.0
 	if staff > 0 {
 		scale = l.bizRules().HireScale
@@ -484,14 +514,23 @@ func (l *Life) businessActions(b ownedBusiness) []BusinessAction {
 	}
 	var out []BusinessAction
 	scaled := when(b.scaledYear == year, r.Locked.ScaledThisYear)
-	cost := r.ExpandCost * b.Value
-	out = append(out, locked(act("expand", "Mở rộng", cost, false, true), scaled, when(l.money.Savings < cost, r.Locked.NoSavings)))
+	cost := r.ExpandCost * b.Valuation
+	short := when(l.money.Savings < cost, r.Locked.NoSavings)
+	if b.OwnerShare < 1 {
+		short = when(b.Fund < cost, r.Locked.NoFund) // a business with investors grows from its own fund
+	}
+	out = append(out, locked(act("expand", "Mở rộng", cost, false, true), scaled, short))
 	back := b.Value * (1 - 1/min(r.ExpandFactor, b.Scale)) * r.ShrinkRecovery
 	out = append(out, locked(act("shrink", "Thu hẹp", back, true, true), when(b.Scale <= 1, r.Locked.Smallest), scaled))
 	lender := l.businessLender()
 	apart := l.apartRoles()
 	loanable := b.Value * r.BorrowRatio
 	out = append(out, locked(act("borrow", "Vay thế chấp", loanable, true, true), when(b.Pledged != 0, r.Locked.Pledged), when(lender == nil, r.Locked.NoLender)))
+	if b.Managed {
+		out = append(out, act("manage", "Tự trông coi lại", 0, false, true))
+	} else {
+		out = append(out, act("manage", "Thuê người quản lý", 0, false, true))
+	}
 	sellTitle := "Bán"
 	if l.isSmallSale(&b) {
 		sellTitle = r.SmallSaleTitle
@@ -530,8 +569,9 @@ func (l *Life) chooseBusiness(action, arg string) ([]Entry, error) {
 	switch verb {
 	case "expand":
 		year := l.money.Year
-		cost := r.ExpandCost * b.Value
-		if b.scaledYear == year || l.money.Savings < cost {
+		cost := r.ExpandCost * b.Valuation
+		funded := b.OwnerShare < 1
+		if b.scaledYear == year || !funded && l.money.Savings < cost || funded && b.Fund < cost {
 			return nil, fmt.Errorf("business action %q is unavailable", action)
 		}
 		leading := b.Scale >= r.LeadingScale
@@ -539,14 +579,19 @@ func (l *Life) chooseBusiness(action, arg string) ([]Entry, error) {
 		if l.workRand(year, bizStreamGrow^uint64(i)).Float64() < r.ExpandShortfall {
 			step, lines = 1+(r.ExpandFactor-1)/2, r.ExpandedShort
 		}
-		b.book += cost
-		b.Value += cost
-		l.investment.value += cost
-		l.changeMoney(0)
+		if funded {
+			b.Fund -= cost // the investors' money turns into the business's own: its book does not change
+		} else {
+			b.book += cost
+			b.Valuation += cost
+			b.Value += cost
+			l.investment.value += cost
+			l.changeMoney(0)
+			entry.MoneyChange = -cost
+		}
 		b.scaledYear, b.expandCost = year, cost
 		l.setScale(&b.BusinessHolding, b.Scale*step)
 		entry.Text = l.bizLine(lines, b.Title, 6) + " Giờ là " + strings.ToLower(b.Stage) + "."
-		entry.MoneyChange = -cost
 		if !leading && b.Scale >= r.LeadingScale {
 			entry.Text += " Khi suy thoái, cơ nghiệp lớn đến thế này không dễ bị đóng cửa."
 			entry.Tone = content.ToneGood
@@ -559,6 +604,13 @@ func (l *Life) chooseBusiness(action, arg string) ([]Entry, error) {
 		b.scaledYear, b.expandCost, b.braced = l.money.Year, 0, true
 		entry.Text = l.bizLine(r.Shrunk, b.Title, 7) + " Giờ là " + strings.ToLower(b.Stage) + "."
 		entry.MoneyChange = back
+	case "manage":
+		b.Managed = !b.Managed
+		line := r.Manager.Returned
+		if b.Managed {
+			line = r.Manager.Hired
+		}
+		entry.Text = l.bizLine([]string{line}, b.Title, 9)
 	case "borrow":
 		lender := l.businessLender()
 		if lender == nil || b.Pledged != 0 {
@@ -630,6 +682,7 @@ func (l *Life) advanceBusinesses() []Entry {
 	r := l.bizRules()
 	median := l.market.medianIncome
 	random := l.workRand(l.year, bizStreamYear)
+	l.roundDue = ""
 	var entries []Entry
 	for i := 0; i < len(inv.businesses); {
 		b := &inv.businesses[i]
@@ -685,14 +738,28 @@ func (l *Life) advanceBusinesses() []Entry {
 			continue
 		}
 		q := math.Max(0, math.Min(1, l.baseQuality(&b.def)+0.8*(random.Float64()-0.5)))
-		net := bizProfit(&b.def, q)*l.capacity(b) - r.StaffWage*float64(b.Staff)
-		b.LastProfit = net * median
-		l.money.YearlyIncome += b.LastProfit
-		if b.Years <= 1 {
-			b.avgProfit = b.LastProfit
-		} else {
-			b.avgProfit = (b.avgProfit + b.LastProfit) / 2
+		if b.Managed {
+			q = math.Max(0, q-r.Manager.QualityCut)
 		}
+		net := bizProfit(&b.def, q)*l.capacity(b) - r.StaffWage*float64(b.Staff)
+		whole := net * median
+		if b.Years <= 1 {
+			b.avgProfit = whole
+		} else {
+			b.avgProfit = (b.avgProfit + whole) / 2
+		}
+		if whole < 0 && b.Fund > 0 { // the investors' money pays the losses while it lasts
+			paid := min(b.Fund, -whole)
+			b.Fund -= paid
+			b.book = math.Max(0, b.book-paid)
+			whole += paid
+		}
+		own := whole * b.OwnerShare
+		if b.Managed && own > 0 {
+			own *= 1 - r.Manager.Fee
+		}
+		b.LastProfit = own
+		l.money.YearlyIncome += own
 		b.Tone = ""
 		switch {
 		case net > 0 && q >= 0.62:
@@ -704,7 +771,7 @@ func (l *Life) advanceBusinesses() []Entry {
 			entries = append(entries, Entry{EventID: "business_year", Title: b.Title, Text: l.bizLine(r.HardYear, b.Title, 2),
 				Kind: KindSystem, Tone: content.ToneHard})
 		}
-		if net < 0 {
+		if whole < 0 {
 			b.lossYears++
 			if b.lossYears >= 3 && b.Scale >= r.ShrinkFrom {
 				b.lossYears = 0
@@ -721,8 +788,102 @@ func (l *Life) advanceBusinesses() []Entry {
 		} else {
 			b.lossYears = 0
 		}
+		if b.Venture {
+			entries = append(entries, l.advanceVenture(i)...)
+		}
 		l.revalue(b)
 		i++
 	}
 	return entries
+}
+
+// roundOffer is the Funding round on screen: the business and its terms.
+type roundOffer struct {
+	id                string
+	pre, raise, share float64
+}
+
+// advanceVenture runs a Venture's year after its profit: the round mark decays, the Scale may leap, and a leap or a
+// good year may bring investors (the business_round card at the end of the year).
+func (l *Life) advanceVenture(i int) []Entry {
+	v := &l.bizRules().Venture
+	b := &l.investment.businesses[i]
+	b.roundMark *= 1 - v.RoundDecay
+	depth := l.marketDepth()
+	odds := depth
+	if depth == 0 {
+		odds = v.NoMarketDepth
+	}
+	random := l.workRand(l.year, bizStreamLeap^uint64(i))
+	var out []Entry
+	leaped := false
+	for _, leap := range v.Leaps {
+		if random.Float64() < leap.Odds*odds {
+			l.setScale(&b.BusinessHolding, b.Scale*leap.Factor)
+			leaped = true
+			out = append(out, Entry{EventID: "business_leap", Title: b.Title,
+				Text: l.bizLine(v.Leaped, b.Title, 10) + " Giờ là " + strings.ToLower(b.Stage) + ".", Kind: KindSystem, Tone: content.ToneGood})
+			break
+		}
+	}
+	round := v.RoundOdds * depth
+	if l.recession() {
+		round *= v.RecessionRound
+	}
+	if l.roundDue == "" && depth > 0 && b.OwnerShare >= v.MinShare && (leaped || b.Tone == content.ToneGood) && random.Float64() < round {
+		l.roundDue = b.ID
+	}
+	return out
+}
+
+// roundCard builds the business_round card when a Venture's Funding round is due this year (nil otherwise).
+func (l *Life) roundCard() *Decision {
+	id := l.roundDue
+	l.roundDue = ""
+	if id == "" {
+		return nil
+	}
+	ev := l.c.Event(bizRoundID)
+	i := l.businessIndex(id)
+	if ev == nil || i < 0 {
+		return nil
+	}
+	v := &l.bizRules().Venture
+	b := &l.investment.businesses[i]
+	pre := b.Valuation * v.RoundPremium
+	post := pre / (1 - v.RoundShare)
+	offer := &roundOffer{id: id, pre: pre, raise: post - pre, share: b.OwnerShare * (1 - v.RoundShare)}
+	l.pendingRound = offer
+	d := l.decisionOf(ev, l.picture(ev.Scene))
+	d.Text += fmt.Sprintf(" Họ muốn %d%% của %s; phần của bạn sẽ còn %d%%.", int(math.Round(100*v.RoundShare)),
+		strings.ToLower(b.Title), int(math.Round(100*offer.share)))
+	d.Figures = []DecisionFigure{{Label: "Định giá cơ nghiệp trước vòng gọi vốn", Amount: pre}, {Label: "Tiền nhà đầu tư rót vào cơ nghiệp", Amount: offer.raise}}
+	return d
+}
+
+// chooseRound answers the business_round card. Accepting puts the money into the business, cuts the Owner share and
+// marks the valuation at the round's post-money value; the money never goes to the Life.
+func (l *Life) chooseRound(choiceID string) ([]Entry, error) {
+	ev := l.c.Event(bizRoundID)
+	n := slices.IndexFunc(ev.Choices, func(c content.Choice) bool { return c.ID == choiceID })
+	if n < 0 {
+		return nil, fmt.Errorf("choice %q does not belong to card %q", choiceID, bizRoundID)
+	}
+	offer := l.pendingRound
+	l.pendingRound = nil
+	entries := []Entry{l.resolve(ev.ID, "", ev.Choices[n].Outcomes, true)}
+	if i := l.businessIndex(offer.id); choiceID == bizRoundAccept && i >= 0 {
+		v := &l.bizRules().Venture
+		b := &l.investment.businesses[i]
+		b.OwnerShare = offer.share
+		b.Fund += offer.raise
+		b.book += offer.raise
+		b.roundMark = offer.pre + offer.raise
+		l.setScale(&b.BusinessHolding, b.Scale*v.RoundGrowth)
+		l.revalue(b)
+		entries = append(entries, Entry{EventID: "business_round_taken", Title: b.Title, Text: l.bizLine(v.Accepted, b.Title, 11),
+			Kind: KindSystem, Tone: content.ToneGood})
+	}
+	l.finishChoice()
+	return entries, nil
 }

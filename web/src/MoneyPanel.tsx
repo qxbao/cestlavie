@@ -150,6 +150,8 @@ export function BusinessCard({ businesses, maxStakes, unit, factor, busy, onActi
                 <h3 className="font-medium">{business.title}</h3>
                 <p className="text-xs text-fg-2">{business.stage}</p>
                 {business.dark && <p className="text-xs tone-money">{v.darkBusiness}</p>}
+                {business.venture && <p className="text-xs tone-fortune">{v.businessVenture}</p>}
+                {business.managed && <p className="text-xs text-fg-2">{v.businessManaged}</p>}
                 {business.trouble && <p className="text-xs font-semibold tone-hardship">{v.businessTrouble}</p>}
                 {business.tone && (
                   <p className={`text-xs ${business.tone === "good" ? "tone-fortune" : "tone-hardship"}`}>
@@ -163,6 +165,20 @@ export function BusinessCard({ businesses, maxStakes, unit, factor, busy, onActi
                   <dd>{v.businessYearsCount(business.years)}</dd>
                   <dt className="text-fg-2">{v.businessValue}</dt>
                   <dd title={nominalMoney(business.value * factor, unit)}>{compactMoney(business.value * factor, unit)}</dd>
+                  {business.ownerShare > 0 && business.ownerShare < 1 && (
+                    <>
+                      <dt className="text-fg-2">{v.businessShare}</dt>
+                      <dd>{v.businessSharePercent(business.ownerShare)}</dd>
+                      <dt className="text-fg-2">{v.businessValuation}</dt>
+                      <dd title={nominalMoney(business.valuation * factor, unit)}>{compactMoney(business.valuation * factor, unit)}</dd>
+                    </>
+                  )}
+                  {business.fund > 0 && (
+                    <>
+                      <dt className="text-fg-2">{v.businessFund}</dt>
+                      <dd title={nominalMoney(business.fund * factor, unit)}>{compactMoney(business.fund * factor, unit)}</dd>
+                    </>
+                  )}
                   <dt className="text-fg-2">{v.businessProfit}</dt>
                   <dd title={nominalMoney(business.lastProfit * factor, unit)}>{compactMoney(business.lastProfit * factor, unit)}</dd>
                 </dl>

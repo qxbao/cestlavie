@@ -230,3 +230,24 @@
         - weight: 1
           text: Bạn lại vùi đầu vào sổ sách. Lời hứa ấy vẫn còn nằm đó.
           effects: { money: 0.02, relations: -2, health: -1 }
+
+# The Funding round card (ADR 0021): the engine shows it at the end of a year in which a Venture leaped or did well,
+# where a capital market exists, and puts the terms in its figures. Accepting is `business_round_accept`.
+- id: business_round
+  status: draft
+  title: Nhà đầu tư tìm đến
+  text: Thấy cơ nghiệp của bạn đang lên, một nhóm nhà đầu tư ngỏ ý rót vốn để đổi lấy một phần sở hữu.
+  when: 'false' # The engine offers it and fills the terms.
+  scene: [ledger, desk]
+  weight: 1
+  choices:
+    - id: business_round_accept
+      label: Nhận vốn, chia bớt phần sở hữu
+      outcomes:
+        - weight: 1
+          text: Bạn ký giấy nhận vốn.
+    - id: business_round_decline
+      label: Giữ nguyên phần của mình
+      outcomes:
+        - weight: 1
+          text: Bạn cảm ơn và từ chối; cơ nghiệp vẫn là của riêng bạn.
