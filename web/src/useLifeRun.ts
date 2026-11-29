@@ -163,6 +163,12 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const resumeTo = useRef<ShownMark | undefined>(undefined);
   const bufferedYears = useRef<Year[]>([]);
   const reopenedLife = useRef<LifeView | undefined>(undefined);
+  // The Soul on screen. An answer that comes back after the player has left it (or opened another) is dropped, so a
+  // late Advance cannot overwrite the Soul now shown.
+  const openLifeId = useRef<string | undefined>(undefined);
+  const gone = (id?: string) => id !== undefined && id !== openLifeId.current;
+  // A choice on its way to the server: a second one (a key press racing auto mode) is not sent before it answers.
+  const choosing = useRef(false);
 
   const updateFeedResidence = (year: number, residence?: Residence) => {
     if (!residence) return;
@@ -218,7 +224,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
 
   const advance = useMutation({
     mutationFn: (cursor: Pick<LifeView, "lifeId" | "decisionNo">) => api.advance(cursor),
-    onSuccess: (res) => {
+    onSuccess: (res, cursor) => {
+      if (gone(cursor.lifeId)) return;
       setLife(res.life ?? null);
       const reopened = reopenedLife.current;
       const first = res.years[0];
@@ -260,6 +267,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       });
     }
     flush(years.length);
+    openLifeId.current = res.life?.lifeId;
     setFeed(rebuilt);
     setQueue([]);
     setYearOpen(false);
@@ -306,7 +314,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const choose = useMutation({
     mutationFn: ({ choiceId }: { choiceId: string; spend?: boolean }) =>
       api.choose({ lifeId: life!.lifeId, decisionNo: life!.decisionNo, choiceId, ...gentleField() }),
+    onSettled: () => { choosing.current = false; },
     onSuccess: (res, { choiceId, spend }) => {
+      if (gone(res.life?.lifeId)) return;
       const next = res.life ?? null;
       const displayedStage = scene ? stage : shown ? (shown.realmId ? "afterlife" : "life") : stageOf(snapshot);
       const sameStage = next && stageOf(next) === displayedStage && life?.birthYear === next.birthYear;
@@ -373,6 +383,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         ...p,
       }),
     onSuccess: (res, p) => {
+      if (gone(res.life?.lifeId)) return;
       // A change of Pursuit is the player's decision: it goes into the ledger like an answered card.
       setFeed((f) => [...f, pursuitLine(res.life ?? life, p.main, p.secondary, shown?.age, !!shown?.realmId)]);
       setLife(res.life ?? null);
@@ -394,6 +405,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       if (action === "focus") setWantedFocus((w) => (w?.target === target ? null : w));
     },
     onSuccess: (res, { action, target }) => {
+      if (gone(res.life?.lifeId)) return;
       if (res.outcome.length) setFeed((f) => [...f, { kind: "outcome", entries: res.outcome }]);
       setLife(res.life ?? null);
       if (action === "accept") {
@@ -633,7 +645,12 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   );
   const autoChoices = online && auto && !controlBusy && !spendingOpen && !menuOpen && pickable?.length ? pickable : undefined;
   // Auto mode stops at the death screen (it never acknowledges it): the looking-back page is for the player to read.
-  const submitChoice = choose.mutate;
+  const mutateChoice = choose.mutate; // stable across renders, so auto mode's timer is not restarted by every render
+  const submitChoice = useCallback((v: { choiceId: string; spend?: boolean }) => {
+    if (choosing.current) return;
+    choosing.current = true;
+    mutateChoice(v);
+  }, [mutateChoice]);
   useEffect(() => {
     if (!auto) return;
     const timer = autoChoices?.length ? setTimeout(() => {
@@ -705,6 +722,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     resume: (lifeId: string) => resume.mutate(lifeId),
     /** Back to the list of Souls (the Soul stays where it is on the server). */
     leave: () => {
+      openLifeId.current = undefined;
       setLife(null);
       setSnapshot(null);
       setQueue([]);
@@ -715,8 +733,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       bufferedYears.current = [];
       setAuto(false);
     },
-    choose: (choiceId: string) => choose.mutate({ choiceId }),
-    spend: (choiceId: string) => choose.mutate({ choiceId, spend: true }),
+    choose: (choiceId: string) => submitChoice({ choiceId }),
+    spend: (choiceId: string) => submitChoice({ choiceId, spend: true }),
     acceptJob: (target: string) => actOnWork.mutate({ action: "accept", target }),
     searchForWork: () => actOnWork.mutate({ action: "search" }),
     setFocus: (target: string) => { if (lifeId) setWantedFocus({ lifeId, target }); },

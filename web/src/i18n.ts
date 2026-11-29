@@ -83,6 +83,7 @@ export const vi = {
     restarting: "Máy chủ đang khởi động lại. Bạn chờ vài giây rồi thử lại.",
     server: "Máy chủ gặp lỗi khi xử lý. Bạn thử lại, nếu vẫn lỗi thì tải lại trang.",
     stale: "Linh hồn này vừa đổi ở một nơi khác (một tab khác chẳng hạn). Tải lại trang để chơi tiếp.",
+    closed: "Linh hồn này không đi tiếp theo cách đó được nữa. Bạn quay lại danh sách Linh hồn để xem.",
     notFound: "Không tìm thấy Linh hồn này. Có thể nó đã bị xóa.",
     signedOut: "Phiên đăng nhập đã hết hạn. Tải lại trang để vào lại.",
   },

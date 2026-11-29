@@ -61,9 +61,12 @@ function failureOf(error: Error): Failure | undefined {
       return "restarting";
     case Code.Internal:
       return "server";
-    case Code.FailedPrecondition:
     case Code.Aborted:
       return "stale";
+    case Code.FailedPrecondition:
+      // The server says "stale decision_no" when another tab moved the Soul on; any other refusal (a closed Soul, a
+      // Soul that no longer replays) is not cured by reloading.
+      return ConnectError.from(error).rawMessage.startsWith("stale") ? "stale" : "closed";
     case Code.NotFound:
       return "notFound";
     case Code.Unauthenticated:
