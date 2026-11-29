@@ -28,10 +28,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 **Final pass after wave 2**: done on 2026-11-29. The wording lint is clean, seed-pinned tests run on fixtures or seed search (ADR 0014), the balance retune landed (5b18cbaa, then the dark-path retune merged in 98aac2ad), defining history events reach every Life they touch (`salience: major`, 4258ac11), and the content-coverage skill covers the new systems (1e513b48).
 
 **Known limits (backlog, from wave 2; re-checked 2026-11-29)**
-- **Love and family**
-  - The extension waves added 30 cards and 22 Moments (`love_family_ext`, `love_family_w3`); check them against the arc target in `docs/content-plan.md`.
 - **Schooling**
-  - `school_exam_giveup` (`schooling_return.yml`) is guarded by `edu`, `dropped_out`, `field` and `in_school`; whether a Life that passed by another route can still meet it is unmeasured (needs a seed-search probe).
   - An unaffordable Spend row is dimmed with "Chưa đủ tiền" but does not say how much is missing.
 - **Repetition**
   - A year counts as "busy" before its decision card is drawn (`drawMoments` runs before `pickEvent`).
@@ -46,11 +43,8 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   - Owned appliances are not yet shown in the money panel.
   - No-electricity gating (`home_has`) covers 27 Moments but only one event.
   - The 0.3 inflation threshold misses India 1941–44 (about +28% a year).
-- **Friends and kin**
-  - The fade of parents and siblings after the Life leaves home has no gate; its pace is unmeasured.
 - **Late life**
-  - `retire_early` is rare, because it needs 6 years of savings.
-  - How often `retire_forced_health` fires is unmeasured (it was not seen in 300 probes).
+  - `retire_early` is far too rare: 0.05% of Lives that reach 60 (`balancesim -probe`, 2026-11-29), because it needs 6 years of savings. Wave 2.
 - **UI**
   - The "Nhìn lại" child lines have no occupation or grandchildren, since child Lives are not simulated.
   - The Spend second tap matches row ids by pattern; replace it with a content flag.
@@ -66,9 +60,8 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   - A nurse who holds only `nursing_certificate` has no way to re-earn the licence abroad, because the certificate has no field fact.
   - Parents have no stored trade, so a business taken over from a parent picks its trade from weighted outcomes.
   - `business: {open}` skips silently when the stakes are full or private trade is banned, so the card text can promise a business that never opens.
-  - `migration_1954` is now weight 8; the share of northern Lives that meet it is unmeasured.
+  - `migration_1954` (weight 8) reaches 0.67% of eligible `vietnam_north` Lives and `migration_1954_north_central` 0.32% (`balancesim -probe`, 2026-11-29), against roughly 7% of the North historically. Wave 2.
 - **Balance** (`make balance-gates` passes on main, 2026-11-29)
-  - Christian circle_2 is reached by only a few sampled Souls (2/32 at `event_chance` 0.395); the gate only asks that it is reached once.
   - Legacy Happiness medians sit at 46–53 on every path (stats fade); no gate asks for more.
   - Artist and daily-life pacing sit near the 2.0 floor (1.97–2.02 at n = 300); the 1000-Life gate passes.
 - **Engine and data**
@@ -115,8 +108,9 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 
 **Plan for the known limits** (agreed 2026-11-29). Each wave is one commit; small items are done in-session, not through Bint.
 - **Wave 0, measure first** (no behavior change): a `balancesim -probe` report on whether a Life that passed by another route still meets `school_exam_giveup`, the rate of `retire_forced_health` and `retire_early`, the share of northern Lives that meet `migration_1954`, how fast parents and siblings fade after the Life leaves home, and Christian circle_2 reach at large n; `make content-coverage` checks the love-and-family extensions against the arc target. Limits that measure fine are dropped; the rest move to wave 2.
+  Wave 0 done (2026-11-29, `balancesim -probe N`): love and family has 202 cards against a target of 200; no Life that holds another qualification meets `school_exam_giveup`; `retire_forced_health` reaches 1.75% of Lives that reach 60; kin Attachment falls from 97/82/77 (mother/father/sibling) at leaving home to 82/67/60 twenty years on; 7.2% of Christian-judged seeker Souls reach circle_2. These limits are closed; `retire_early` and `migration_1954` move to wave 2.
 - **Wave 1, small engine fixes, one golden re-pin**: decide whether a year has a decision card before its Moments are drawn; `seen_weight` for Afterlife events and Moments; inflation measured cumulatively over several years instead of a 0.3 single-year threshold (India 1941–44); a field fact for `nursing_certificate`; the parents' trade stored at birth; `business: {open}` that cannot open writes a ledger line with the reason and contentlint warns on cards that promise one; intensive care gated on Money (user decision: a Life that cannot pay is offered a loan or goes without). Then `make balance-gates`.
-- **Wave 2, content** (draft): stroke and dementia `screenable` with a sourced screening year; `home_has` guards on events; re-education summons variants beyond military, civil and power backgrounds; a check of the land-reform majors per northern bucket; one or two interludes to lift Artist and daily-life pacing off the 2.0 floor; whatever wave 0 found off target.
+- **Wave 2, content** (draft): stroke and dementia `screenable` with a sourced screening year; `home_has` guards on events; re-education summons variants beyond military, civil and power backgrounds; a check of the land-reform majors per northern bucket; one or two interludes to lift Artist and daily-life pacing off the 2.0 floor; `retire_early` (needs fewer years of savings) and `migration_1954` (toward its historical share).
 - **Wave 3, UI: folded into phase 9c** (user decision): the amount missing on an unaffordable Spend row, a content flag for the Spend second tap, owned appliances in the money panel, the "Nhìn lại" child lines left without occupation or grandchildren on purpose.
 - **Wave 4, the user only**: verify the help lines and fill the missing ones, the US assisted-dying shares and the four Vietnam history figures. The welcome contract stays without the dropped line (user decision, 2026-11-29).
 - **Wave 5, opens phase 10**: saves strand on content changes. Decision (user, 2026-11-29): the content version changes only when behavior changes (display-only edits keep it), and the binary keeps the last N behavior versions so older saves still replay; written up as an ADR before the work. Rebirth into one's own lineage and the Rebirth Gate heir gap go in the same wave.

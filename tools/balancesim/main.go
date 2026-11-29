@@ -9,7 +9,9 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"slices"
 	"sort"
+	"time"
 
 	"cestlavie/server/balance"
 	"cestlavie/server/content"
@@ -69,6 +71,7 @@ func main() {
 	ledger := flag.Int("ledger", 0, "print only the ledger density report over this many random Souls")
 	proofOnly := flag.Bool("proof-only", false, "report only the six proof paths (skip the other Pursuits, birth cohorts, cycle, World Line, ledger and variety reports)")
 	future := flag.Bool("future", false, "print only the World Line report: scenario draw rates and Souls reaching the End")
+	probe := flag.Int("probe", 0, "print only the probe report (exam give-up, retirement, 1954 migration, fade of kin, Christian circle_2 reach) with this many cases (random births or Souls) per item")
 	flag.Parse()
 	dir := "../content"
 	if flag.NArg() > 0 {
@@ -90,6 +93,10 @@ func main() {
 			os.Exit(1)
 		}
 		PrintFuture(os.Stdout, b, fr)
+		return
+	}
+	if *probe > 0 {
+		printProbe(b, *probe, *seed)
 		return
 	}
 	if *ledger > 0 {
@@ -314,6 +321,68 @@ func PrintLedger(w io.Writer, r balance.LedgerReport) {
 	for _, k := range sortedKeys(r.AfterByKind) {
 		fmt.Fprintf(w, "  %-8s %.2f/year\n", kindName(k), float64(r.AfterByKind[k])/float64(max(1, r.AfterYears)))
 	}
+}
+
+// probe1954Cards are the 1954 migration cards by the northern Territory whose brief draws them.
+var probe1954Cards = map[string]string{
+	"vietnam_north":         "migration_1954",
+	"vietnam_north_central": "migration_1954_north_central",
+}
+
+// printProbe writes the measurement-only probe report (nothing asserts on it; see server/balance/probe.go).
+func printProbe(b *content.Bundle, n int, seed uint64) {
+	start := time.Now()
+	fail := func(err error) {
+		if err != nil {
+			fmt.Fprintln(os.Stderr, err)
+			os.Exit(1)
+		}
+	}
+	lr, err := balance.ProbeLifeSimulate(b, n, seed)
+	fail(err)
+	fmt.Printf("== probe: %d random Lives (births 1850-1975, all Territories, random answers; %.0fs)\n", lr.Lives, time.Since(start).Seconds())
+	pct := func(k, of int) string {
+		return fmt.Sprintf("%d of %d = %.2f%%", k, of, 100*float64(k)/float64(max(1, of)))
+	}
+	fmt.Printf("1. school_exam_giveup: met by %s Lives\n", pct(lr.ExamGiveup, lr.Lives))
+	fmt.Printf("   of those, already held: sat a college exam %d, civil_pass %d, a credential %d, a job %d; any of civil_pass/credential/job %d\n",
+		lr.ExamTriedCollege, lr.ExamCivilPass, lr.ExamCredential, lr.ExamJob, lr.ExamAnyOther)
+	fmt.Printf("2. retire_forced_health: %s Lives, %s of the %d Lives that reached 60; median age %d\n",
+		pct(lr.Forced, lr.Lives), pct(lr.Forced, lr.Reached60), lr.Reached60, medianInt(lr.ForcedAges))
+	fmt.Printf("   retire_early:         %s Lives, %s of the Lives that reached 60; median age %d\n",
+		pct(lr.Early, lr.Lives), pct(lr.Early, lr.Reached60), medianInt(lr.EarlyAges))
+	fmt.Printf("4. closeness (Attachment, median of the living) of kin who were alive when the Life left home at age %d\n", lr.LeaveAt)
+	for _, role := range balance.KinRoles {
+		fmt.Printf("   %-8s %4d Figures at leaving:", role, lr.KinHome[role])
+		for i, years := range balance.KinChecks {
+			v := lr.Kin[role][i]
+			fmt.Printf("  +%dy median %d (%d alive)", years, medianInt(v), len(v))
+		}
+		fmt.Println()
+	}
+	t := time.Now()
+	ms, err := balance.ProbeMigrationSimulate(b, n, seed, probe1954Cards)
+	fail(err)
+	fmt.Printf("3. 1954 migration: births 1900-1940, %d Lives per Territory (%.0fs)\n", n, time.Since(t).Seconds())
+	for _, m := range ms {
+		fmt.Printf("   %-22s %-30s met by %s eligible Lives (%d born)\n", m.Territory, m.Card, pct(m.Met, m.Eligible), m.Lives)
+	}
+	t = time.Now()
+	cr, err := balance.ProbeCircleSimulate(b, n, seed, "christianity", "circle_2")
+	fail(err)
+	fmt.Printf("5. christianity circle_2: %d Souls played, %d dissolved, %d judged by Christianity (%.0fs)\n", cr.Souls, cr.Dissolved, cr.Judged, time.Since(t).Seconds())
+	fmt.Printf("   judged straight into circle_2: %s; Afterlife reached circle_2 (judged into it included): %s; median Afterlife year of those that came from elsewhere %d\n",
+		pct(cr.JudgedIn, cr.Judged), pct(cr.Reached, cr.Judged), medianInt(cr.ReachedYears))
+	fmt.Printf("probe total %.0fs\n", time.Since(start).Seconds())
+}
+
+func medianInt(v []int) int {
+	if len(v) == 0 {
+		return 0
+	}
+	s := slices.Clone(v)
+	slices.Sort(s)
+	return s[len(s)/2]
 }
 
 func kindName(k string) string {
