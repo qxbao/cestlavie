@@ -885,16 +885,18 @@ func (l *Life) pickMajor(env any, jobID, place string) *content.Event {
 	return cands[len(cands)-1]
 }
 
-// pickPassage takes the first eligible passage card (Salience "passage") in content order, nil when none is. It draws
-// nothing from the RNG: passages are certain, so their windows and conditions alone decide when they come.
+// pickPassage takes the eligible passage card (Salience "passage") of the highest weight, the first in content order
+// on a tie, nil when none is. It draws nothing from the RNG: passages are certain, so their windows, conditions and
+// weights alone decide when they come (a school exam of weight 10000 comes before an age milestone of weight 1000).
 func (l *Life) pickPassage(env any, jobID, place string) *content.Event {
 	l.drawPool()
+	var pick *content.Event
 	for _, e := range l.drawPassages {
-		if l.drawable(e, env, jobID, place) {
-			return e
+		if (pick == nil || e.Weight > pick.Weight) && l.drawable(e, env, jobID, place) {
+			pick = e
 		}
 	}
-	return nil
+	return pick
 }
 
 // resolve draws an outcome by its odds-adjusted weight and applies its consequences. Choice

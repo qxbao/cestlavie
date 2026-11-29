@@ -13,7 +13,7 @@ End to end only 5–15% of those determined players held a degree (0% in France,
 
 ## Decision
 
-1. **Passage cards.** A new `salience: passage` (requires `once`, not `planned`, not a debt decision, Life cards only). In `pickEvent`, after the queued follow-up, the due plan and the major card, the first eligible passage card in content order is taken without the event-chance roll and without any RNG draw. The schooling entrance cards and the exam cards become passage cards.
+1. **Passage cards.** A new `salience: passage` (requires `once`, not `planned`, not a debt decision, Life cards only). In `pickEvent`, after the queued follow-up, the due plan and the major card, the eligible passage card of the highest weight (the first in content order on a tie) is taken without the event-chance roll and without any RNG draw. The schooling entrance cards and the exam cards (weight 10000) become passage cards, and so do the age milestones `milestone_15`, `milestone_15_unfree` and `milestone_18` (weight 1000, so a school stage takes a shared year first; the adult window widened to 18–24 so that exam retakes cannot crowd it out), which an audit the same day found missed by about a fifth of Lives.
 2. **Retakes.** A `plan` hook whose target is the card that carries it is a retake (`plan.retry`). `duePlan` lets a retake through although its card is `once` and already played, but only while the card's `when` holds then (as for a `planned` card) and its `still` holds. Leaving the exam (work, a trade) plans nothing, so the card does not come back.
 3. Retake limits stay content: each exam card's `still` (age and family means).
 
@@ -23,7 +23,8 @@ End to end only 5–15% of those determined players held a degree (0% in France,
 - A passage card uses no RNG, so adding one does not shift unrelated draws in a year it is not eligible; in the year it is drawn it replaces the roll, so the golden replay moves (re-pinned with `make golden`).
 - At an era boundary a retake whose `when` no longer holds is dropped, and the next era's exam card (another id, not yet played) comes instead.
 - A year still holds one card: a passage card waits a year behind a major card or a due plan.
-- Only the schooling cards use the key now; other always-meant cards (the age milestones, legal retirement) can adopt it later.
+- The schooling cards and the age milestones use the key; legal retirement keeps the roll (its 15-year window is rarely missed).
+- History cards that promised a retake or a seat "next year" (`hist_fr_1850_certificate_exam`, `hist_cn_w5_exam_notice`, `hist_uk_early_board_school_seat`) now plan themselves and so use the retake rule.
 
 ## Considered options
 
