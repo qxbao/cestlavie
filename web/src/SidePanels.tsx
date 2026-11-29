@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { vi } from "./i18n";
 import { play } from "./play/strings";
 import type { TerritoryFacts } from "./gen/cestlavie/v1/life_pb";
+import { Icon } from "./ui/icons";
 
 /** The world panels (life map, survival curve, facts) in one stack; they sit in the "Thế giới" tab or the right column. */
 export function SidePanelLayout({ children }: { children: ReactNode }) {
@@ -29,7 +30,7 @@ export function LifeMap({ birthYear, lifeExpectancy, happiness, age, marks = {},
   return (
     <section aria-label={t.lifeMap} className="panel space-y-3 p-4">
       <div className="flex items-baseline justify-between gap-2">
-        <h2 className="panel-title">{t.lifeMap}</h2>
+        <h2 className="panel-title"><Icon name="lifeMap" className="panel-icon" />{t.lifeMap}</h2>
         <span className="text-xs text-fg-2">{t.mapScale}</span>
       </div>
       <ol role="list" className="life-map">
@@ -79,7 +80,7 @@ export function SurvivalCurve({ survival, age }: { survival: number[]; age: numb
   const y = (value: number) => 10 + 100 * (1 - value);
   return (
     <section aria-label={vi.sidePanels.cohort} className="panel space-y-3 p-4">
-      <h2 className="panel-title">{vi.sidePanels.cohort}</h2>
+      <h2 className="panel-title"><Icon name="cohort" className="panel-icon" />{vi.sidePanels.cohort}</h2>
       <svg viewBox="0 0 248 130" className="w-full" role="img" aria-label={vi.sidePanels.cohort}>
         {milestones.map((percent) => (
           <g key={percent} className="text-fg-2">

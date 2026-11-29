@@ -1,6 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { vi } from "../i18n";
+import { Icon } from "./icons";
 import "./ui.css";
 
 /** Portals mount inside .game-shell so they keep the skin's colours (the tokens are defined there). */
@@ -21,13 +22,13 @@ export function Notice({ children, onRetry, onClose, floating = false, closeAfte
   }, [floating, onClose, closeAfterMs]);
   const body = (
     <div role="alert" className={floating ? "notice notice-floating" : "notice"}>
-      <span className="notice-mark" aria-hidden="true">!</span>
+      <span className="notice-mark" aria-hidden="true"><Icon name="alert" /></span>
       <p className="notice-text">{children}</p>
       {(onRetry || onClose) && (
         <span className="notice-actions">
-          {onRetry && <button type="button" className="btn btn-ghost notice-button" onClick={onRetry}>{vi.retry}</button>}
+          {onRetry && <button type="button" className="btn btn-ghost notice-button" onClick={onRetry}><Icon name="retry" />{vi.retry}</button>}
           {onClose && (
-            <button type="button" aria-label={vi.dismissHint} className="btn btn-ghost notice-button notice-close" onClick={onClose}>×</button>
+            <button type="button" aria-label={vi.dismissHint} className="btn btn-ghost notice-button notice-close" onClick={onClose}><Icon name="close" /></button>
           )}
         </span>
       )}

@@ -10,6 +10,7 @@ import { landingText } from "./landing/strings";
 import { ConfirmDialog, Notice } from "./ui/Notice";
 import { ShareLifeButton } from "./ShareLifeButton";
 import { ShellMenu } from "./ShellMenu";
+import { Icon } from "./ui/icons";
 
 function LegacyBars({ legacy }: { legacy: Legacy }) {
   const axes: [keyof typeof vi.legacy, number][] = [
@@ -130,7 +131,7 @@ function SoulPages({ soul, no, features, onRemove, removing }: {
           </span>
         )}
       </h2>
-      <button type="button" className="btn btn-ghost" disabled={removing} onClick={() => setAsking(true)}>{t.remove}</button>
+      <button type="button" className="btn btn-ghost" disabled={removing} onClick={() => setAsking(true)}><Icon name="remove" />{t.remove}</button>
       {asking && (
         <ConfirmDialog title={t.removeTitle(soulName(soul, no))} confirm={t.remove} busy={removing}
           onCancel={() => setAsking(false)} onConfirm={() => { setAsking(false); onRemove(); }}>
@@ -174,7 +175,7 @@ export function Chronicle({ api, onBack, features }: { api: Api; onBack: () => v
           <h1 className="font-display text-3xl text-gold md:text-4xl">{vi.chronicle.title}</h1>
           <div className="flex items-center gap-2">
             <button className="btn btn-ghost" onClick={onBack}>
-              {vi.chronicle.back}
+              <Icon name="back" />{vi.chronicle.back}
             </button>
             <ShellMenu api={features} />
           </div>

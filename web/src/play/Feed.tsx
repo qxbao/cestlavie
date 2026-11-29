@@ -5,6 +5,7 @@ import { moneyNumber } from "../money";
 import { HelpBox } from "../safety";
 import { MAX_KEPT_MOMENTS, momentKey, type FeedItem, type MomentTarget } from "../useLifeRun";
 import { play } from "./strings";
+import { Icon } from "../ui/icons";
 
 export function ConversionLine({ text, conversion }: { text: string; conversion: CurrencyConversion }) {
   const bands = conversion.savingsDepositQuote?.bands ?? [];
@@ -147,7 +148,7 @@ function StarButton({ starred, disabled, onClick }: { starred: boolean; disabled
     <button type="button" className="ledger-star" aria-pressed={starred} disabled={disabled && !starred}
       aria-label={starred ? play.feed.unstar : play.feed.star} title={disabled && !starred ? play.feed.starFull(MAX_KEPT_MOMENTS) : starred ? play.feed.unstar : play.feed.star}
       onClick={onClick}>
-      <span aria-hidden="true">{starred ? "★" : "☆"}</span>
+      <Icon name="star" filled={starred} />
     </button>
   );
 }
@@ -209,7 +210,7 @@ export function Feed({ feed, showNotes, revealed, kept = [], onStar }: {
   return (
     <section className="panel min-w-0 overflow-hidden">
       <div className="flex flex-wrap items-baseline justify-between gap-2 px-4 pb-2 pt-3">
-        <h2 className="panel-title">{play.feed.title}</h2>
+        <h2 className="panel-title"><Icon name="feed" className="panel-icon" />{play.feed.title}</h2>
         <span className="text-xs text-fg-2">
           {onStar && keptHere > 0 && <>{play.feed.kept(keptHere, MAX_KEPT_MOMENTS)} · </>}{play.feed.newestFirst}
         </span>
@@ -222,7 +223,7 @@ export function Feed({ feed, showNotes, revealed, kept = [], onStar }: {
         {rows.length === 0 && <li className="px-4 pb-4 text-fg-2">{play.feed.empty}</li>}
       </ol>
       {more && (
-        <button type="button" className="btn btn-ghost m-4" onClick={() => setLimit((n) => n + PAGE)}>{play.feed.older}</button>
+        <button type="button" className="btn btn-ghost m-4" onClick={() => setLimit((n) => n + PAGE)}><Icon name="more" />{play.feed.older}</button>
       )}
     </section>
   );

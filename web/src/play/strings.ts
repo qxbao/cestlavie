@@ -16,6 +16,19 @@ export const play = {
     realmYear: (n: number) => `Năm thứ ${n}`,
   },
   menu: "Tùy chọn khác",
+  // Keyboard shortcuts of the play screen (play/shortcuts.ts); the key names are shown as typed.
+  shortcuts: {
+    title: "Phím tắt",
+    hint: (action: string, key: string) => `${action} (phím ${key})`,
+    list: [
+      ["Space", "Tạm dừng / tiếp tục"],
+      ["N", "Đến quyết định tiếp theo"],
+      ["A", "Bật / tắt tự động"],
+      ["S", "Mở bảng tiêu tiền"],
+      ["− / +", "Chậm hơn / nhanh hơn"],
+      ["1–9", "Chọn phương án trên thẻ quyết định"],
+    ] as [string, string][],
+  },
   path: { title: "Định hướng", hint: "Hướng đi, nghề nghiệp, kỹ năng" },
   pursuit: {
     change: "Đổi hướng đi",

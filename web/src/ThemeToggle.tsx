@@ -1,5 +1,6 @@
 import { useState, useSyncExternalStore } from "react";
 import { vi } from "./i18n";
+import { Icon } from "./ui/icons";
 
 type Theme = "light" | "dark";
 const themeKey = "cestlavie.theme";
@@ -39,7 +40,7 @@ export function ThemeToggle() {
   };
   return (
     <button type="button" aria-pressed={dark} onClick={toggle} className="menu-item">
-      {vi.controls.darkTheme}
+      <span className="menu-label"><Icon name="theme" />{vi.controls.darkTheme}</span>
       <span aria-hidden="true" className="menu-switch" />
     </button>
   );

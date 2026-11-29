@@ -123,9 +123,9 @@ All three families are free on Google Fonts (OFL) with full Vietnamese support. 
 ├─────────────────────────────┤
 │ Scene (full width, 16:9)    │ pixel diorama, narrator caption below
 ├─────────────────────────────┤
-│ [tab content, page flow]    │ Sổ đời = feed (default)
-│                             │ Bản thân = identity, 4 core stats, extra stats,
-│                             │   Pursuit, Occupation + Focus chips, Skills
+│ [tab content, page flow]    │ Sổ đời = "Định hướng" (Pursuit, Occupation,
+│                             │   Skills), Focus chips, feed (default)
+│                             │ Bản thân = identity, 4 core stats, extra stats
 │                             │ Gia đình = Figures roster, household
 │                             │ Thế giới = life map, survival curve, facts
 │                             │ Tiền = Money, Business, Spend & invest
@@ -135,7 +135,7 @@ All three families are free on Google Fonts (OFL) with full Vietnamese support. 
 Decision: a centred modal (see §6).
 ```
 
-In the Afterlife the tabs become Sổ đời · Linh hồn (Realm stats, Role, Imprints) · Nhiệm vụ (quests) · Dương gian (the living, blessings) · Tiền.
+"Định hướng" sits on Sổ đời on a phone (2026-11-29): the Pursuit steers every year, so it must not hide behind a tab. In the Afterlife the tabs become Sổ đời (with "Định hướng" too) · Linh hồn (Realm stats, Role, Imprints) · Nhiệm vụ (quests) · Dương gian (the living, blessings) · Tiền.
 
 ### Desktop (≥ 1024 px)
 
@@ -196,6 +196,15 @@ columns ≈ 320 / fluid / 340 px; the whole page scrolls
 
 ### Buttons (settled 2026-11-29)
 - Hover and press change only the button's `filter` (brightness up on hover, a little down on press). A button keeps its own colour and size: no background swap on hover, no scale on press, so a row of buttons never ends up looking alike. Menu rows keep their quiet row highlight.
+
+### Icons (settled 2026-11-29)
+- One set only: Lucide line icons through `react-icons/lu`, imported nowhere but `web/src/ui/icons.tsx`, which names each glyph by what it means in the game (`feed`, `spend`, `nextDecision`…). Screens use `<Icon name="…" />`; add a name there rather than importing a glyph directly.
+- Icons are decoration: always `aria-hidden`, and the words stay (a button keeps its label, or an `aria-label` when it is icon-only, like play/pause and "⋯").
+- Where they go: HUD controls, the mobile tab bar (icon over label), panel titles (`.panel-icon`, small and muted), "⋯" menu rows (`.menu-label`), the Notice mark, close and retry, and buttons whose action is a verb with a common glyph (back, next, share, copy, delete, search, spend). Not on decision options, ledger lines or body text: those stay words.
+
+### Keyboard (settled 2026-11-29)
+- The play screen: Space pauses or resumes, N runs to the next decision, A starts or stops auto, S opens Spend, − and + change the speed (`web/src/play/shortcuts.ts`). Decision cards keep 1–9 for their options.
+- The keys are off while a card, a scene, the Spend dialog or the death screen holds the screen, and when focus is in a field, a dialog or the "⋯" menu. Each control names its key in its tooltip and `aria-keyshortcuts`; the "⋯" menu lists them under "Phím tắt" (hidden on touch screens).
 
 ### Errors and confirmations (settled 2026-11-29)
 - A problem is reported only through `<Notice>` (`web/src/ui/Notice.tsx`). It is a flat surface with a red mark, a short message and its way out (retry, close). In the flow of a page it sits as a block; for a transient action it floats at the bottom and closes by itself.

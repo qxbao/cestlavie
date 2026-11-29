@@ -26,3 +26,12 @@
   border-radius: 0.75rem; background: var(--skin-surface-2); color: var(--skin-fg); border: 1px solid var(--skin-line);
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.25); font-size: 0.8125rem; line-height: 1.45;
 }
+
+/* Keyboard shortcuts list in the "⋯" menu (ShortcutList.tsx); touch screens have no keyboard, so it hides there. */
+.shortcut-list { display: grid; grid-template-columns: auto 1fr; gap: 0.35rem 0.75rem; margin-top: 0.5rem; font-size: 0.8125rem; color: var(--skin-fg-2); }
+.shortcut-list kbd {
+  display: inline-block; min-width: 1.6rem; padding: 0.05rem 0.4rem; border-radius: 6px; text-align: center;
+  font-family: inherit; font-size: 0.75rem; font-weight: 600; color: var(--skin-fg);
+  background: color-mix(in srgb, var(--skin-fg) 8%, transparent); border: 1px solid color-mix(in srgb, var(--skin-fg) 16%, transparent);
+}
+@media (hover: none) { .shortcut-item { display: none; } }

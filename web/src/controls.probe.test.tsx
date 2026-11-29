@@ -1,4 +1,4 @@
-// Loại đầu vào: bỏ qua phát từng năm trong Kiếp, bỏ qua phát từng năm trong Hậu kiếp qua nhiều lượt tải, tự động chọn thẻ nhiều lựa chọn với khoản chi khả dụng, tự động chọn thẻ một lựa chọn ở Hậu kiếp, thoát tự động bằng phím, thoát tự động bằng chạm
+// Loại đầu vào: bỏ qua phát từng năm trong Kiếp, bỏ qua phát từng năm trong Hậu kiếp qua nhiều lượt tải, tự động chọn thẻ nhiều lựa chọn với khoản chi khả dụng, tự động chọn thẻ một lựa chọn ở Hậu kiếp, thoát tự động bằng phím, thoát tự động bằng chạm, phím tắt khi chơi
 
 import { create } from "@bufbuild/protobuf";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -214,5 +214,24 @@ describe("Phase 8-1 playback controls", () => {
     await tick(250); // 300 ms before the pause + 250 ms after reaches 500 ms; a reset would need 500 ms more
     expect(screen.getByText(line)).toBeTruthy();
     expect(bar()).toBeGreaterThan(0.5);
+  });
+
+  test("phím tắt: Space tạm dừng rồi chạy tiếp, + và − đổi tốc độ, N tới thẻ quyết định", async () => {
+    const { api } = fakeServer(life);
+    await open(api, 1_000);
+    const press = (key: string) => fireEvent.keyDown(document.body, { key });
+    press(" ");
+    expect(screen.getByRole("button", { name: "Tiếp tục" })).toBeTruthy();
+    press(" ");
+    expect(screen.getByRole("button", { name: "Tạm dừng" })).toBeTruthy();
+    press("+");
+    expect(screen.getByRole("button", { name: "2×" }).getAttribute("aria-pressed")).toBe("true");
+    press("-");
+    expect(screen.getByRole("button", { name: "1×" }).getAttribute("aria-pressed")).toBe("true");
+    press("n");
+    await tick(5);
+    await tick(5);
+    await tick(5);
+    expect(screen.getByRole("heading", { name: life.card.title })).toBeTruthy();
   });
 });

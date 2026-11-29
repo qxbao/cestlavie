@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useState, useSyncExternalStore, t
 import type { GameApi } from "./api";
 import type { GetHelpLinesResponse } from "./gen/cestlavie/v1/life_pb";
 import { vi } from "./i18n";
+import { Icon } from "./ui/icons";
 
 /**
  * Safety on the client (ADR 0013 decision 10). "Bớt cảnh nặng" is a device preference: the engine skips heavy-tagged
@@ -122,7 +123,7 @@ export function GentleToggle({ variant = "menu" }: { variant?: "menu" | "plain" 
   }
   return (
     <button type="button" aria-pressed={on} aria-label={vi.safety.gentle} onClick={() => set(!on)} className="menu-item" title={vi.safety.gentleHint}>
-      {vi.safety.gentle}
+      <span className="menu-label"><Icon name="gentle" />{vi.safety.gentle}</span>
       <span aria-hidden="true" className="menu-switch" />
     </button>
   );
@@ -134,7 +135,7 @@ export function HelpMenuItem({ api }: { api?: GameApi }) {
   const { lines } = useHelpLines(api, "", open);
   return (
     <details className="menu-item menu-details" onToggle={(event) => setOpen(event.currentTarget.open)}>
-      <summary className="cursor-pointer">{vi.safety.helpTitle}</summary>
+      <summary className="cursor-pointer"><span className="menu-label"><Icon name="help" />{vi.safety.helpTitle}</span></summary>
       <p className="mt-1 text-sm text-fg-2">{vi.safety.helpIntro}</p>
       <HelpList lines={lines} />
     </details>

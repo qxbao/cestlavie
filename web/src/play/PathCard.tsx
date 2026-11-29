@@ -3,6 +3,7 @@ import type { LifeView } from "../gen/cestlavie/v1/life_pb";
 import { stageOf } from "../useLifeRun";
 import { PursuitDialog } from "./PursuitDialog";
 import { play } from "./strings";
+import { Icon } from "../ui/icons";
 
 /** "Định hướng" (docs/ui-design.md §10): the current Pursuit as a chip with its one-line summary and the button that
  *  opens the picker. Occupation and Skills fold away inside. The same card serves a Life and an Afterlife. */
@@ -17,7 +18,7 @@ export function PathCard({ life, open, age, busy, onChange, children }: {
   const second = pursuits.find((p) => p.id === life.pursuitSecondary);
   return (
     <section aria-label={play.path.title} className="panel space-y-3 p-4">
-      <h2 className="panel-title">{play.path.title}</h2>
+      <h2 className="panel-title"><Icon name="path" className="panel-icon" />{play.path.title}</h2>
       <p className="flex flex-wrap items-center gap-2">
         <span className="rounded-full bg-accent/15 px-3 py-1 text-sm font-semibold text-accent">{main?.name ?? life.pursuitMain}</span>
         {second && <span className="text-sm text-fg-2">{s.alongside(second.name.toLocaleLowerCase("vi"))}</span>}

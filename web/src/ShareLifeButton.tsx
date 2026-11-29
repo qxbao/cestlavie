@@ -2,6 +2,7 @@ import { useMutation } from "@tanstack/react-query";
 import { useState } from "react";
 import type { GameApi } from "./api";
 import { vi } from "./i18n";
+import { Icon } from "./ui/icons";
 import { Notice } from "./ui/Notice";
 
 /** Makes a link to this Life and copies it. Compact so it fits in the play bar as well as on a record page. */
@@ -16,7 +17,7 @@ export function ShareLifeButton({ api, lifeId, lifeNo, displayedYear, menu = fal
     <div className={menu ? "min-w-0 space-y-1" : "min-w-0 space-y-1 text-xs"}>
       {!url && (
         <button type="button" className={menu ? "menu-item" : buttonClass} disabled={share.isPending} onClick={() => share.mutate(displayedYear)}>
-          {vi.share.create}
+          {menu ? <span className="menu-label"><Icon name="share" />{vi.share.create}</span> : <><Icon name="share" />{vi.share.create}</>}
         </button>
       )}
       {url && (
@@ -39,7 +40,7 @@ export function ShareLifeButton({ api, lifeId, lifeNo, displayedYear, menu = fal
               }
             }}
           >
-            {vi.share.copy}
+            <Icon name="copy" />{vi.share.copy}
           </button>
         </div>
       )}

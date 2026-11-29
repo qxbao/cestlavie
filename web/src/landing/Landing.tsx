@@ -11,6 +11,7 @@ import { resolveStartOptions, saveLifeMinutes, type Era, type LifeMinutes, type 
 import { landingText } from "./strings";
 import "./landing.css";
 import { Notice } from "../ui/Notice";
+import { Icon } from "../ui/icons";
 
 export function StartSoulForm({ title, busy, onStart }: {
   title: string; busy: boolean; onStart: (name: string) => void;
@@ -92,7 +93,7 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
             <button type="submit" className="btn btn-primary hero-start" disabled={busy || full}
               aria-describedby={full ? "landing-full" : undefined}>{busy ? landingText.starting : landingText.start}</button>
             <button type="button" className="btn btn-ghost" aria-expanded={optionsOpen} aria-controls="landing-options" onClick={openOptions}>
-              {landingText.options.title}
+              <Icon name="options" />{landingText.options.title}
             </button>
             <WelcomeNote />
             {full && <p id="landing-full" className="hero-note w-full text-sm text-eggshell">{landingText.souls.full(max)}</p>}

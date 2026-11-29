@@ -4,6 +4,7 @@ import type { GameApi } from "./api";
 import { vi } from "./i18n";
 import { GentleToggle } from "./safety";
 import { ThemeToggle } from "./ThemeToggle";
+import { Icon } from "./ui/icons";
 
 /** The "⋯" menu every screen carries (docs/ui-design.md §1b): the screen's own extras (the play HUD adds Share),
  *  then the settings (theme, "Bớt cảnh nặng") and the account, each a group of its own on a solid sheet. */
@@ -42,7 +43,7 @@ export function ShellMenu({ api, label = "Tùy chọn khác", children, onOpenCh
     <div ref={root} className="relative">
       <button ref={trigger} type="button" className="btn btn-ghost menu-trigger h-10 w-10 p-0 text-xl" aria-label={label}
         aria-expanded={open} onClick={() => setOpen((v) => !v)}>
-        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" /></svg>
+        <Icon name="menu" className="size-5" />
       </button>
       {/* Kept mounted so account notices and their timers survive closing the menu. */}
       <div ref={panel} hidden={!open} className="menu-panel">

@@ -2,6 +2,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { playerError, type GameApi } from "./api";
 import { vi } from "./i18n";
+import { Icon } from "./ui/icons";
 import { Notice } from "./ui/Notice";
 
 const toastMs = 8_000;
@@ -42,7 +43,7 @@ export function AccountControls({ api }: { api: GameApi }) {
         <>
           <p className="menu-note">{vi.account.signedIn}</p>
           <button type="button" className="menu-item" disabled={signOut.isPending} onClick={() => signOut.mutate()}>
-            {vi.account.signOut}
+            <span className="menu-label"><Icon name="signOut" />{vi.account.signOut}</span>
           </button>
         </>
       ) : (
@@ -51,7 +52,7 @@ export function AccountControls({ api }: { api: GameApi }) {
           {session?.providers.map((provider) => (
             <button key={provider} type="button" className="menu-item" disabled={signIn.isPending}
               onClick={() => signIn.mutate(provider)}>
-              {vi.account.signInWith(vi.account.providers[provider])}
+              <span className="menu-label"><Icon name="signIn" />{vi.account.signInWith(vi.account.providers[provider])}</span>
             </button>
           ))}
         </>

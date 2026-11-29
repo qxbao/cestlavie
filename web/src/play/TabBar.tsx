@@ -1,6 +1,7 @@
+import { Icon, type IconName } from "../ui/icons";
 import { play } from "./strings";
 
-export type Tab = { id: string; label: string };
+export type Tab = { id: string; label: string; icon?: IconName };
 
 /** The sticky bottom tab bar of the mobile layout (hidden from 1024 px, where the columns show everything). */
 export function TabBar({ tabs, active, onSelect }: { tabs: Tab[]; active: string; onSelect: (id: string) => void }) {
@@ -11,7 +12,8 @@ export function TabBar({ tabs, active, onSelect }: { tabs: Tab[]; active: string
         {tabs.map((tab) => (
           <button key={tab.id} type="button" role="tab" className="tab-btn w-full px-1" aria-selected={tab.id === active}
             onClick={() => onSelect(tab.id)}>
-            {tab.label}
+            {tab.icon && <Icon name={tab.icon} className="tab-icon" />}
+            <span className="block">{tab.label}</span>
           </button>
         ))}
       </div>

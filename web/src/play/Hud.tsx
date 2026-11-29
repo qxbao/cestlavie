@@ -6,15 +6,7 @@ import { SPEEDS, type LifeRun } from "../useLifeRun";
 import { canChi } from "./canChi";
 import { play } from "./strings";
 import { SpeedSwitch } from "./SpeedSwitch";
-
-function Icon({ kind }: { kind: "play" | "pause" | "skip" }) {
-  const shapes = {
-    play: <path d="M4 2.8v8.4a.8.8 0 0 0 1.2.7l6.6-4.2a.8.8 0 0 0 0-1.4L5.2 2.1A.8.8 0 0 0 4 2.8z" />,
-    pause: <><rect x="3" y="2" width="3" height="10" rx="1" /><rect x="8" y="2" width="3" height="10" rx="1" /></>,
-    skip: <><path d="M2 2.8v8.4a.8.8 0 0 0 1.2.7l6-4.2a.8.8 0 0 0 0-1.4l-6-4.2A.8.8 0 0 0 2 2.8z" /><rect x="10" y="2" width="2.2" height="10" rx="1" /></>,
-  };
-  return <svg aria-hidden="true" viewBox="0 0 14 14" width="14" height="14" fill="currentColor">{shapes[kind]}</svg>;
-}
+import { Icon } from "../ui/icons";
 
 /** The sticky HUD, one row on desktop: Age (VT323, rolls on change) | name, year and place | controls | "⋯" menu,
  *  with the progress from birth to the life expectancy at birth underneath. Mobile wraps the controls to a second
@@ -69,22 +61,24 @@ export function Hud({ run, inAfterlife, age, year, name, realmName, kalpa, place
           {kalpa > 1 && <p className="text-xs text-fg-2">{vi.cycle.kalpa} {kalpa}</p>}
         </div>
         <div className="order-4 flex basis-full flex-wrap items-center gap-2 lg:order-3 lg:basis-auto">
-          <button type="button" className="btn btn-ghost hud-icon" aria-label={run.paused ? play.hud.resume : play.hud.pause} onClick={run.togglePause}>
-            <Icon kind={run.paused ? "play" : "pause"} />
+          <button type="button" className="btn btn-ghost hud-icon" aria-label={run.paused ? play.hud.resume : play.hud.pause} aria-keyshortcuts="Space"
+            title={play.shortcuts.hint(run.paused ? play.hud.resume : play.hud.pause, "Space")} onClick={run.togglePause}>
+            <Icon name={run.paused ? "play" : "pause"} filled />
           </button>
           <SpeedSwitch options={SPEEDS} value={run.speed} onChange={run.setSpeed} label={play.hud.speed} format={(s) => `${s}×`} />
-          <button type="button" className="btn btn-ghost hud-icon" aria-label={vi.controls.nextDecision} title={vi.controls.nextDecision}
+          <button type="button" className="btn btn-ghost hud-icon" aria-label={vi.controls.nextDecision} title={play.shortcuts.hint(vi.controls.nextDecision, "N")} aria-keyshortcuts="N"
             disabled={!run.canSkip} onClick={run.skipToDecision}>
-            <Icon kind="skip" />
+            <Icon name="nextDecision" filled />
           </button>
           {/* Releasing the stop button after pointerdown cancels auto without activating its replacement. */}
           {run.auto ? (
-            <button key="stop-auto" type="button" className="btn btn-primary hud-btn" onClick={run.stopAuto}>
-              {vi.controls.stopAuto}
+            <button key="stop-auto" type="button" className="btn btn-primary hud-btn" aria-keyshortcuts="A" title={play.shortcuts.hint(vi.controls.stopAuto, "A")} onClick={run.stopAuto}>
+              <Icon name="stop" filled />{vi.controls.stopAuto}
             </button>
           ) : (
-            <button key="start-auto" type="button" className="btn btn-ghost hud-btn" disabled={!run.canStartAuto} onClick={run.startAuto}>
-              {vi.controls.auto}
+            <button key="start-auto" type="button" className="btn btn-ghost hud-btn" disabled={!run.canStartAuto} aria-keyshortcuts="A"
+              title={play.shortcuts.hint(vi.controls.auto, "A")} onClick={run.startAuto}>
+              <Icon name="auto" />{vi.controls.auto}
             </button>
           )}
         </div>

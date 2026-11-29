@@ -23,20 +23,23 @@ import { Stage } from "./Stage";
 import { play } from "./strings";
 import { TabBar, type Tab } from "./TabBar";
 import { RunNotice } from "./RunNotice";
+import { usePlayShortcuts } from "./shortcuts";
+import { ShortcutList } from "./ShortcutList";
 import "./play.css";
 import "./extras.css";
 import { Notice } from "../ui/Notice";
+import { Icon } from "../ui/icons";
 
 const HOUSEHOLD = new Set(["mother", "father", "sibling", "spouse", "child"]);
 const LIFE_TABS: Tab[] = [
-  { id: "feed", label: play.lifeTabs.feed }, { id: "self", label: play.lifeTabs.self },
-  { id: "family", label: play.lifeTabs.family }, { id: "world", label: play.lifeTabs.world },
-  { id: "money", label: play.lifeTabs.money },
+  { id: "feed", label: play.lifeTabs.feed, icon: "feed" }, { id: "self", label: play.lifeTabs.self, icon: "self" },
+  { id: "family", label: play.lifeTabs.family, icon: "family" }, { id: "world", label: play.lifeTabs.world, icon: "world" },
+  { id: "money", label: play.lifeTabs.money, icon: "money" },
 ];
 const AFTERLIFE_TABS: Tab[] = [
-  { id: "feed", label: play.afterlifeTabs.feed }, { id: "soul", label: play.afterlifeTabs.soul },
-  { id: "quests", label: play.afterlifeTabs.quests }, { id: "living", label: play.afterlifeTabs.living },
-  { id: "money", label: play.afterlifeTabs.money },
+  { id: "feed", label: play.afterlifeTabs.feed, icon: "feed" }, { id: "soul", label: play.afterlifeTabs.soul, icon: "soul" },
+  { id: "quests", label: play.afterlifeTabs.quests, icon: "quests" }, { id: "living", label: play.afterlifeTabs.living, icon: "living" },
+  { id: "money", label: play.afterlifeTabs.money, icon: "money" },
 ];
 
 /** The play screen of a Life or an Afterlife (docs/ui-design.md §5–6): one page scroll, a sticky HUD, tabs below
@@ -127,9 +130,10 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
   const firstOfLife = run.feed.findIndex((item) => item.kind === "year" && item.lifeNo === (life.livesLived ?? 0));
   const currentFeed = useMemo(() => firstOfLife < 0 ? [] : run.feed.slice(firstOfLife), [run.feed, firstOfLife]);
   const canSpend = !run.auto && (money || (wallet && (!run.scene || afterlifeScene)));
+  usePlayShortcuts(run, !!canSpend);
   const spendButton = canSpend ? (
-    <button type="button" className="btn btn-outline w-full" disabled={run.skipping} onClick={run.openSpending}>
-      {vi.money.spend}
+    <button type="button" className="btn btn-outline w-full" disabled={run.skipping} aria-keyshortcuts="S" title={play.shortcuts.hint(vi.money.spend, "S")} onClick={run.openSpending}>
+      <Icon name="spend" />{vi.money.spend}
     </button>
   ) : undefined;
   // "Định hướng" leads the column, above "Quan hệ"; Occupation and Skills fold inside it.
@@ -142,6 +146,11 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
       {!inAfterlife && <SkillBars skills={now?.skills ?? life.skills ?? {}} />}
     </PathCard>
   );
+  // "Định hướng" matters every year, so on a phone it sits on the Sổ đời tab, between the scene and the Focus chips
+  // (the columns are `display: contents` there, so `order` moves it); on a desktop it leads the right column.
+  const pathPane = (
+    <div className={`max-lg:order-1 lg:col-span-2 xl:col-span-1 ${active === "feed" ? "" : "hidden lg:block"}`}>{pathCard}</div>
+  );
   const menu = (
     <>
       {features && (
@@ -149,7 +158,8 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
           displayedYear={inLife ? year : life.money?.year ?? life.year} menu />
       )}
       {/* The way back to the Soul list mid-play (start another Soul, open a different one); a reload keeps this one. */}
-      <button type="button" className="menu-item" onClick={run.leave}>{vi.cycle.toList}</button>
+      <button type="button" className="menu-item" onClick={run.leave}><span className="menu-label"><Icon name="souls" />{vi.cycle.toList}</span></button>
+      <ShortcutList />
     </>
   );
 
@@ -176,11 +186,11 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
           )}
           {run.scene && run.stage === "judgment" && life.legacy && <LegacyPanel legacy={life.legacy} />}
           {work && (
-            <div className={`panel px-4 py-3 ${active === "feed" ? "" : "hidden lg:block"}`}>
+            <div className={`panel px-4 py-3 max-lg:order-2 ${active === "feed" ? "" : "hidden lg:block"}`}>
               <FocusChips work={work} age={age} place={place} auto={run.auto} locked={!!investmentCard} pending={run.pendingFocus} onFocus={run.setFocus} />
             </div>
           )}
-          <div className={active === "feed" ? "" : "hidden lg:block"}>
+          <div className={`max-lg:order-2 ${active === "feed" ? "" : "hidden lg:block"}`}>
             <Feed feed={currentFeed} showNotes={showHistoryNotes} revealed={run.revealed} kept={run.kept} onStar={online ? run.toggleMoment : undefined} />
           </div>
         </div>
@@ -226,17 +236,17 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
         <div className="contents lg:order-3 lg:col-span-2 lg:grid lg:min-w-0 lg:grid-cols-2 lg:items-start lg:gap-3 xl:col-span-1 xl:flex xl:flex-col xl:items-stretch">
           {inAfterlife ? (
             <>
+              {pathPane}
               <div className={pane("quests")}><QuestLog life={life} /></div>
               <div className={pane("living")}>
                 <LivingList living={run.living} starving={life.starving} />
-                {pathCard}
                 <FigureList roster={run.roster} year={year} ageless />
               </div>
             </>
           ) : (
             <>
+              {pathPane}
               <div className={`${pane("family")} lg:col-span-2 xl:col-span-1`}>
-                {pathCard}
                 <FigureList roster={run.roster} year={year} />
                 <ImprintList imprints={life.imprints ?? []} />
               </div>

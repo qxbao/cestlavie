@@ -3,6 +3,7 @@ import { label, vi } from "../i18n";
 import type { Roster } from "../useLifeRun";
 import { play } from "./strings";
 import { Notice } from "../ui/Notice";
+import { Icon } from "../ui/icons";
 
 export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSearch }: {
   work: WorkView; age: number; busy: boolean; error: boolean;
@@ -41,7 +42,7 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
       {age >= 18 && !work.retired && offers.length === 0 && (
         <div className="mt-2 flex flex-wrap items-center gap-x-2">
           <button type="button" className="btn btn-ghost" disabled={busy || work.searched} onClick={onSearch}>
-            {v.search}
+            <Icon name="search" />{v.search}
           </button>
           {work.searched && <span className="text-xs text-fg-2">{v.searched}</span>}
         </div>
@@ -61,7 +62,7 @@ export function ImprintList({ imprints }: { imprints: ImprintView[] }) {
   if (imprints.length === 0) return null;
   return (
     <section aria-label={vi.afterlife.imprintsTitle} className="panel space-y-3 p-4">
-      <h2 className="panel-title">{vi.afterlife.imprintsTitle}</h2>
+      <h2 className="panel-title"><Icon name="imprints" className="panel-icon" />{vi.afterlife.imprintsTitle}</h2>
       <ul className="space-y-1 text-sm">
         {imprints.map((im) => (
           <li key={im.id} title={im.text}>
@@ -85,7 +86,7 @@ export function RolePanel({ life }: { life: LifeView }) {
   if (!role) return null;
   return (
     <section aria-label={vi.afterlife.roleTitle} className="panel space-y-3 p-4">
-      <h2 className="panel-title">{vi.afterlife.roleTitle}</h2>
+      <h2 className="panel-title"><Icon name="role" className="panel-icon" />{vi.afterlife.roleTitle}</h2>
       <p className="text-sm">
         <span className="font-medium">{role.name}</span>
         <span className="block text-fg-2">
@@ -103,7 +104,7 @@ export function QuestLog({ life }: { life: LifeView }) {
   if (quests.length === 0) return null;
   return (
     <section aria-label={vi.afterlife.questsTitle} className="panel space-y-3 p-4">
-      <h2 className="panel-title">{vi.afterlife.questsTitle}</h2>
+      <h2 className="panel-title"><Icon name="quests" className="panel-icon" />{vi.afterlife.questsTitle}</h2>
       <ul className="space-y-1 text-sm">
         {quests.map((q) => (
           <li key={q.id}>
@@ -127,7 +128,7 @@ export function LivingList({ living, starving }: { living: Figure[]; starving: b
   if (living.length === 0 && !starving) return null;
   return (
     <section aria-label={vi.living.title} className="panel space-y-3 p-4">
-      <h2 className="panel-title">{vi.living.title}</h2>
+      <h2 className="panel-title"><Icon name="living" className="panel-icon" />{vi.living.title}</h2>
       {starving && <p className="text-sm tone-hardship">{vi.living.starving}</p>}
       <ul className="space-y-1 text-sm">
         {living.map((f) => (
@@ -155,7 +156,7 @@ export function FigureList({ roster, year, ageless = false }: { roster: Roster |
   const passed = ageless ? 0 : Math.max(0, year - (roster?.year ?? year));
   return (
     <section aria-label={vi.figures.title} className="panel w-full space-y-3 p-4">
-      <h2 className="panel-title">{vi.figures.title}</h2>
+      <h2 className="panel-title"><Icon name="figures" className="panel-icon" />{vi.figures.title}</h2>
       <ul className="space-y-3 text-sm">
         {(roster?.figures ?? []).map((f: Figure) => (
           <li key={f.id} className={`flex items-center gap-3 ${f.alive ? "" : "text-fg-2"}`}

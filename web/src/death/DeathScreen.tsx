@@ -14,6 +14,7 @@ import { LifeRecord } from "./LifeRecord";
 import { ShellMenu } from "../ShellMenu";
 import { strings } from "./strings";
 import "./death.css";
+import { Icon } from "../ui/icons";
 
 type Step = { kind: "moment"; index: number } | { kind: "funeral" } | { kind: "epitaph" } | { kind: "record" };
 
@@ -174,7 +175,7 @@ export function DeathScreen({ run, features }: { run: LifeRun; features?: GameAp
           </button>
         </div>
         <button ref={nextButton} type="button" className="btn btn-primary px-6" onClick={advance}>
-          {step.kind === "record" || (short && last) ? strings.record.close : strings.next}
+          {step.kind === "record" || (short && last) ? strings.record.close : <>{strings.next}<Icon name="next" /></>}
         </button>
       </footer>
     </main>

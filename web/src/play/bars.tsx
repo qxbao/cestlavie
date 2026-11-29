@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Legacy, LifeView, Stats } from "../gen/cestlavie/v1/life_pb";
 import { vi } from "../i18n";
 import { play } from "./strings";
+import { Icon } from "../ui/icons";
 
 type StatKey = keyof typeof vi.stats;
 export const STAT_KEYS = Object.keys(vi.stats) as StatKey[];
@@ -58,7 +59,7 @@ function StatRow({ id, name, value, percent, centered, hatched, tone }: {
 export function RealmStatBars({ life, values }: { life: LifeView; values?: Record<string, number> }) {
   return (
     <section className="panel p-4">
-      <h2 className="panel-title mb-2">{life.realm?.name || play.stats.realmLabel}</h2>
+      <h2 className="panel-title mb-2"><Icon name="soul" className="panel-icon" />{life.realm?.name || play.stats.realmLabel}</h2>
       <dl className="grid gap-y-1" aria-label={life.realm?.name || play.stats.realmLabel}>
         {(life.realm?.stats ?? []).map((st) => {
           const v = values?.[st.id] ?? st.value;
@@ -86,7 +87,7 @@ function StatsHelp({ keys }: { keys: StatKey[] }) {
   return (
     <span ref={box} className="relative">
       <button type="button" className="pill" aria-expanded={open} aria-controls={id} aria-label={play.stats.help}
-        title={play.stats.help} onClick={() => setOpen((v) => !v)}>?</button>
+        title={play.stats.help} onClick={() => setOpen((v) => !v)}><Icon name="question" /></button>
       {open && (
         <div id={id} role="region" aria-label={play.stats.help} className="help-pop">
           <p className="mb-2 font-medium">{play.stats.helpIntro}</p>
@@ -111,7 +112,7 @@ export function StatBars({ stats }: { stats?: Stats }) {
   return (
     <section className="panel p-4">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <h2 className="panel-title">{play.stats.label}</h2>
+        <h2 className="panel-title"><Icon name="stats" className="panel-icon" />{play.stats.label}</h2>
         <StatsHelp keys={keys} />
       </div>
       <dl className="grid gap-y-1" aria-label={play.stats.label}>
@@ -151,7 +152,7 @@ export function LegacyPanel({ legacy }: { legacy: Legacy }) {
   ];
   return (
     <section aria-label={vi.legacyTitle} className="panel p-4 text-left">
-      <h2 className="panel-title">{vi.legacyTitle}</h2>
+      <h2 className="panel-title"><Icon name="legacy" className="panel-icon" />{vi.legacyTitle}</h2>
       <dl className="mt-2 space-y-1">
         {axes.map(([key, v]) => (
           <StatRow key={key} id={key} name={vi.legacy[key]} value={v} percent={v} tone="stat-legacy" />

@@ -4,6 +4,7 @@ import { vi } from "./i18n";
 import { ContextHint } from "./ContextHint";
 import { compactMoney, compactNumber, moneyNumber, nominalMoney } from "./money";
 import { play } from "./play/strings";
+import { Icon } from "./ui/icons";
 
 const BUDGET_COLOURS: Record<string, string> = {
   food: "#c9722b", housing: "#7a8f3a", transport: "#3f7fa6", health: "#b04a4a", other: "#8a7aa8", savings: "#4c9a5a", debtPayment: "#6b6b6b",
@@ -49,7 +50,7 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
   ];
   return (
     <section aria-label={v.title} className="panel p-4">
-      <h2 className="panel-title mb-2 tone-money">{v.title}</h2>
+      <h2 className="panel-title mb-2 tone-money"><Icon name="money" className="panel-icon" />{v.title}</h2>
       <ContextHint topic="money" />
       <dl className="grid grid-cols-2 gap-3 text-sm">
         {money.livesWithParents ? (
@@ -139,7 +140,7 @@ export function BusinessCard({ businesses, maxStakes, unit, factor, busy, onActi
   const risky = (verb: string) => verb === "sell" || verb === "close" || verb.startsWith("heir");
   return (
     <section aria-label={v.business} className="panel p-4 text-sm">
-      <h2 className="panel-title mb-3 tone-money">{v.business}</h2>
+      <h2 className="panel-title mb-3 tone-money"><Icon name="business" className="panel-icon" />{v.business}</h2>
       {businesses.length ? (
         <>
           <p className="mb-2 text-xs text-fg-2">{v.businessStakes(businesses.length, maxStakes)}</p>
@@ -211,7 +212,7 @@ export function AfterlifeMoneyPanel({ wallet, balance, income, action }: {
   const v = vi.money;
   return (
     <section aria-label={v.afterlifeTitle} className="panel p-4">
-      <h2 className="panel-title tone-money">{v.afterlifeTitle}</h2>{" "}
+      <h2 className="panel-title tone-money"><Icon name="money" className="panel-icon" />{v.afterlifeTitle}</h2>{" "}
       <p className="mt-2"><span className="money-figure whitespace-nowrap">{moneyNumber(balance)}</span> <span className="text-sm text-fg-2">{wallet.name}</span></p>
       {income && (
         <dl className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-xs">

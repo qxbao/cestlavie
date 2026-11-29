@@ -2,6 +2,7 @@ import type { ChoiceEffect, FocusOption, WorkView } from "../gen/cestlavie/v1/li
 import { vi } from "../i18n";
 import { effectHint } from "./effects";
 import { focusStrings } from "./focusStrings";
+import { Icon } from "../ui/icons";
 
 const SKILL_PREFIX = "skill:";
 
@@ -43,7 +44,7 @@ export function FocusChips({ work, age, place, auto, locked, pending, onFocus }:
   return (
     <div role="group" aria-label={vi.work.focus} className="space-y-2">
       <div>
-        <p className="font-display text-base font-bold leading-tight">{focusStrings.title}</p>
+        <p className="panel-title text-base leading-tight"><Icon name="focus" className="panel-icon" />{focusStrings.title}</p>
         <p className="text-sm text-fg-2">{contextLine(work, place)}</p>
       </div>
       {options.length === 0 && age < 6 && <p className="text-sm">{focusStrings.babyNote}</p>}

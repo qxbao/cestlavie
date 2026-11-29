@@ -8,6 +8,7 @@ import { composePortrait } from "../scene/composePortrait";
 import type { IndexedFrame } from "../scene/raster";
 import { ConfirmDialog } from "../ui/Notice";
 import { landingText } from "./strings";
+import { Icon } from "../ui/icons";
 
 function PixelPortrait({ frame, alt, className }: { frame: IndexedFrame; alt?: string; className: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
@@ -56,13 +57,13 @@ export function ContinueCards({ souls, busy, max, onResume, onRemove, onRestart 
             <div className="flex shrink-0 flex-wrap gap-2">
                 {soul.outdated ? (
                   <button type="button" className="btn btn-ghost" disabled={busy} title={t.restartNote}
-                    aria-describedby={`soul-${soul.lifeId}`} onClick={() => onRestart(soul.lifeId)}>{t.restart}</button>
+                    aria-describedby={`soul-${soul.lifeId}`} onClick={() => onRestart(soul.lifeId)}><Icon name="restart" />{t.restart}</button>
                 ) : (
                   <button type="button" className="btn btn-ghost" disabled={busy}
-                    aria-describedby={`soul-${soul.lifeId}`} onClick={() => onResume(soul.lifeId)}>{vi.cycle.continue}</button>
+                    aria-describedby={`soul-${soul.lifeId}`} onClick={() => onResume(soul.lifeId)}><Icon name="resume" />{vi.cycle.continue}</button>
                 )}
                 <button type="button" className="btn btn-ghost" disabled={busy}
-                  aria-describedby={`soul-${soul.lifeId}`} onClick={() => setAsking(soul.lifeId)}>{t.remove}</button>
+                  aria-describedby={`soul-${soul.lifeId}`} onClick={() => setAsking(soul.lifeId)}><Icon name="remove" />{t.remove}</button>
             </div>
           </li>
         ))}
@@ -105,7 +106,7 @@ export function LifeShelf({ api, onChronicle }: { api: Api; onChronicle: () => v
           <h2 id="landing-shelf" className="panel-title text-3xl">{landingText.shelf.title}</h2>
           <p className="text-fg-2">{landingText.shelf.hint}</p>
         </div>
-        <button type="button" className="btn btn-ghost" onClick={onChronicle}>{vi.chronicle.title}</button>
+        <button type="button" className="btn btn-ghost" onClick={onChronicle}><Icon name="chronicle" />{vi.chronicle.title}</button>
       </div>
       <div className="panel px-5 pt-5">
         {lives.length === 0 ? (
