@@ -104,7 +104,7 @@ generated file: it holds the 12 routes that were card choices (same years, check
 year by flow. M1c is not needed in the planned form: the route ids stayed the values of `abroad_route`, so no gate
 card changed. M1d is dropped: a destination becomes reachable only once it is a Territory (user decision). Next:
 routes out of Britain and America to the rest of the world before 1945, and reverse routes into Vietnam, India and
-Russia, each with its arrival outcome.
+Russia, each with its arrival outcome. **Done 2026-11-29**: eight more routes (British service in India, the treaty ports, Indian students in Britain and Chinese scholarship students in America before 1950, Chinese and Indian traders in Cochinchina, English teachers in Vietnam from 2000, Chinese traders in the Russian Far East from 1992) and first-year cards for India and southern Vietnam. Known limit: a foreigner living in India or Vietnam draws the history cards of that Territory (ADR 0007), which are written for its own people.
 
 Today each destination is a hand-written value of `abroad_route` (`content/facts.yml`: USSR, Russia, UK, USA, China,
 plus study, marriage and reunion routes). With N Territories, routes grow as N², so a new country cannot be added

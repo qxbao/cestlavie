@@ -207,7 +207,8 @@ type Life struct {
 	economy         yearlyEconomy
 	loan            loan
 	pendingDebt     string
-	pendingOffer    *bizOffer // the business_offer card is on screen
+	pendingOffer    *bizOffer       // the business_offer card is on screen
+	boardOffered    map[string]bool // the routes the route board on screen shows (ADR 0016)
 	skills          map[string]int
 	main            string // main Pursuit id
 	second          string // secondary Pursuit id, "" if none
@@ -462,7 +463,10 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 	}
 	var ch *content.Choice
 	env := l.env()
-	offers := l.boardOffers(l.pending, env)
+	offers := l.boardOffered
+	if l.pending.ID != content.RouteBoardID || offers == nil {
+		offers = l.boardOffers(l.pending, env)
+	}
 	for i := range l.pending.Choices {
 		if c := &l.pending.Choices[i]; c.ID == choiceID && c.Available(env) && l.offered(l.pending, c, offers) {
 			ch = c
@@ -489,6 +493,7 @@ func (l *Life) finishChoice() {
 	l.lifeHappiness[len(l.lifeHappiness)-1] = int32(l.stats.Happiness)
 	l.pending, l.cur = nil, nil
 	l.pendingDebt = ""
+	l.boardOffered = nil
 	l.status = Running
 	l.year++
 }
@@ -972,6 +977,9 @@ func (l *Life) decisionOf(e *content.Event, picture *Picture) *Decision {
 	d := &Decision{EventID: e.ID, Title: l.fillFamilyNames(e.Title), Text: l.fillFamilyNames(e.Text), Picture: picture, Heavy: e.Heavy}
 	env := l.env()
 	offers := l.boardOffers(e, env)
+	if e.ID == content.RouteBoardID {
+		l.boardOffered = offers // a choice is checked against what was shown, even if a spend changes the state meanwhile
+	}
 	for i := range e.Choices {
 		c := &e.Choices[i]
 		if c.Available(env) && l.offered(e, c, offers) {
