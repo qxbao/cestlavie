@@ -21,7 +21,7 @@ function optionHint(option: FocusOption): string {
 
 function contextLine(work: WorkView, place?: string): string {
   const status = work.occupationName
-    ? [work.occupationName, work.rankName].filter(Boolean).join(" · ")
+    ? [work.occupationName, work.office?.title || work.rankName].filter(Boolean).join(" · ")
     : work.retired ? vi.work.retired : work.focusStatus || focusStrings.noStatus;
   return [status, place].filter(Boolean).join(" · ");
 }

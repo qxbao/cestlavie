@@ -161,6 +161,7 @@ func TestLint(t *testing.T) {
 		{"suicide card offering a choice", "", "heavy-suicide-choice", "must not offer choices"},
 		{"sexual violence card naming a method", "", "heavy-method-word", "must not name a method"},
 		{"assisted dying card that is not planned by the illness arc", "", "assisted-dying-ungated", "must be planned"},
+		{"invalid Office table", "", "office-bad-row", "must join two Offices of different tracks"},
 		{"invalid Occupation ladder", "testdata/bad-occupation", "", "must have 3–6 ranks\nwhen expression\nbroken reference credentials=\ninvalid or duplicate card"},
 	}
 	for _, tc := range cases {

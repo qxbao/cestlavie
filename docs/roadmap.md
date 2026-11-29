@@ -13,7 +13,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 **In flight**
 - Phase 9c UI redesign (ADR 0010, `docs/ui-design.md`): run directly with parallel subagents, not through Bint, at the user's request. It covers the landing, birth, play screen (Life and Afterlife), death sequence and Chronicle, plus the effect-hint and income-rank engine additions.
 
-- Offices (ADR 0017): state and military Offices above the Occupations, up to the head of state or party, climbed by spending in a "Quan lộ" group, with coups. Run directly in-session, one commit per phase: 1 ADR and design ✅; 2 engine, loader, lint, proto and web; 3 coups; 4 revolution entry; 5 the Office table for every Polity; 6 about 100 draft cards; 7 balance and the `add-*` and `content-coverage` skills.
+- Offices (ADR 0017): state and military Offices above the Occupations, up to the head of state or party, climbed by spending in a "Quan lộ" group, with coups. Run directly in-session, one commit per phase: 1 ADR and design ✅; 2 engine, loader, lint, proto and web ✅ (table for srv and usa only; browser check waits for content that opens a way in); 3 coups; 4 revolution entry; 5 the Office table for every Polity; 6 about 100 draft cards; 7 balance and the `add-*` and `content-coverage` skills.
 
 **Done on 2026-11-29 (after wave 2)**
 - Souls: at most 8 running per account, delete, outdated Souls frozen with "Đầu thai lại"; names instead of numbers.

@@ -210,6 +210,7 @@ func (l *Life) investmentOptions() []SpendOption {
 			}
 		}
 	}
+	options = append(options, l.officeOptions(env)...)
 	for _, habit := range c.Habits {
 		if l.habitIndex(habit.ID) >= 0 {
 			add("quit", habit.ID, habit.Quit.Title, 0, false, "", true, content.Effects{})
@@ -290,6 +291,8 @@ func (l *Life) chooseInvestment(action string) ([]Entry, error) {
 			l.refreshInvestmentYear()
 			return []Entry{{EventID: action, Title: def.Title, Text: "Bạn mua trả góp, khoản vay sẽ trả dần.", MoneyChange: 0}}, nil
 		}
+	case "office":
+		return l.bidOffice(action, id)
 	case "set":
 		return l.setLifestyle(action, id)
 	case "auto":

@@ -253,6 +253,16 @@ func (w *World) HasCountry(id string) bool {
 	return slices.ContainsFunc(w.Countries, func(c Country) bool { return c.ID == id })
 }
 
+// HasPolity reports whether some Territory has the Polity id.
+func (w *World) HasPolity(id string) bool {
+	for _, t := range w.Territories {
+		if slices.ContainsFunc(t.Polities, func(p Polity) bool { return p.ID == id }) {
+			return true
+		}
+	}
+	return false
+}
+
 // Territory looks a Territory up by id (nil if unknown).
 func (w *World) Territory(id string) *Territory { return w.byID[id] }
 

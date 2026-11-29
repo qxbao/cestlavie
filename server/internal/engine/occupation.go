@@ -44,6 +44,8 @@ type WorkView struct {
 	Focus          string           `json:"focus,omitempty"`
 	// Searched is true once the Life has looked for work in the displayed year (once a year, either way).
 	Searched bool `json:"searched,omitempty"`
+	// Office is the Office held (ADR 0017), nil without one.
+	Office *OfficeView `json:"office,omitempty"`
 	// Presentation of the age-banded Focus set, excluded from replay JSON.
 	ActiveFocus  string        `json:"-"`
 	FocusOptions []FocusOption `json:"-"`
@@ -76,6 +78,7 @@ func (l *Life) Occupation() OccupationView {
 func (l *Life) Work() WorkView {
 	w := WorkView{Offers: slices.Clone(l.work.offers), Retired: l.work.retired, Focus: l.focus, Searched: l.searchedIn(l.money.Year)}
 	w.ActiveFocus, w.FocusOptions, w.FocusStatus = l.focusView()
+	w.Office = l.OfficeHeld()
 	if job := l.work.job; job != nil {
 		held := l.Occupation()
 		w.Occupation, w.OccupationName = held.ID, job.Name

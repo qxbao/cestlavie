@@ -492,6 +492,16 @@ message WorkView {
   repeated FocusOption focus_options = 10; // the Focus on offer at the displayed age (empty before age 6)
   string focus_status = 11; // context line when no Occupation is held (e.g. a child at school); empty otherwise
   bool searched = 12; // the Life already looked for work in this year: the search runs once a year
+  OfficeView office = 13; // the Office held (ADR 0017); unset without one
+}
+
+// An Office of state power above the Occupations (ADR 0017).
+message OfficeView {
+  string id = 1;
+  string title = 2; // Vietnamese title from the Polity's table
+  string track = 3; // "politics" or "army"
+  int32 rank = 4; // 1-based rung on the track
+  bool top = 5; // the highest rung of the track
 }
 
 // One Focus of the age-banded set. `focus` of WorkView names the one in force (the band default unless chosen).

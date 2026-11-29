@@ -1,0 +1,357 @@
+package engine
+
+import (
+	"fmt"
+	"slices"
+	"strings"
+
+	"cestlavie/server/content"
+)
+
+// Offices (ADR 0017): positions of state power on a ladder above the Occupations. A Life climbs by bidding from
+// the Spend & invest group the table names (one attempt a year), holds an Office for its pay and cards, and loses
+// it to a vote, a hook of a card, retirement or a change of Polity.
+
+const (
+	officeBidStream  = 0x6a09e667f3bcc909
+	officeVoteStream = 0xbb67ae8584caa73b
+)
+
+// OfficeView is the Office held, for the Work view.
+type OfficeView struct {
+	ID    string `json:"id"`
+	Title string `json:"title"`
+	Track string `json:"track"`
+	Rank  int    `json:"rank"` // 1-based
+	Top   bool   `json:"top,omitempty"`
+}
+
+type officeState struct {
+	row       *content.OfficeRow // nil without an Office
+	track     string
+	rank      int // 0-based rung on the track
+	since     int // first year in this Office
+	termStart int
+	terms     int // terms begun in a row in this Office
+	way       string
+	dark      bool // came in by a dark gate: every bid costs Heat and a Deed
+	entered   int  // first year in any Office of this run
+	bidYear   int  // the year of the last bid (one a year)
+}
+
+func (o *officeState) held() bool { return o.row != nil }
+
+func (o *officeState) office() *content.Office { return o.row.Track(o.track)[o.rank] }
+
+// officeTarget is an Office the Life may bid for now.
+type officeTarget struct {
+	track string
+	rank  int
+	dark  bool
+}
+
+func (l *Life) officeRow(year int) *content.OfficeRow {
+	return l.c.OfficeRowAt(l.terr.PolityAt(year).ID, year)
+}
+
+func (l *Life) setOfficeEnv(env *content.Env, year int) {
+	o := &l.office
+	if !o.held() {
+		env.Office = content.OfficeEnv{}
+		return
+	}
+	ladder := o.row.Track(o.track)
+	env.Office = content.OfficeEnv{ID: ladder[o.rank].ID, Track: o.track, Rank: o.rank + 1, Top: o.rank == len(ladder)-1,
+		Way: o.way, Years: year - o.since + 1}
+}
+
+// OfficeHeld returns the Office the Life holds, nil without one.
+func (l *Life) OfficeHeld() *OfficeView {
+	o := &l.office
+	if !o.held() {
+		return nil
+	}
+	off := o.office()
+	return &OfficeView{ID: off.ID, Title: off.Title, Track: o.track, Rank: o.rank + 1, Top: o.rank == len(o.row.Track(o.track))-1}
+}
+
+// officeGates returns the tracks whose first Office the Life may bid for (dark when only a dark gate opens it).
+func (l *Life) officeGates(row *content.OfficeRow) []officeTarget {
+	book := l.c.Offices
+	var out []officeTarget
+	for _, g := range book.Gates {
+		if len(row.Track(g.Track)) == 0 || len(g.Ways) > 0 && !slices.Contains(g.Ways, row.Way) {
+			continue
+		}
+		open := g.Business && slices.ContainsFunc(l.investment.businesses, func(b ownedBusiness) bool {
+			return b.Size >= l.c.Investment.BusinessRules.LeadingSize
+		})
+		if job := l.work.job; job != nil && l.work.rank == len(job.Ranks)-1 && slices.Contains(g.Occupations, job.ID) {
+			open = true
+		}
+		if !open {
+			continue
+		}
+		if i := slices.IndexFunc(out, func(t officeTarget) bool { return t.track == g.Track }); i >= 0 {
+			out[i].dark = out[i].dark && g.Dark
+			continue
+		}
+		out = append(out, officeTarget{track: g.Track, dark: g.Dark})
+	}
+	return out
+}
+
+// officeLocked reports whether the row closes Offices to the Life's sex.
+func (l *Life) officeLocked(row *content.OfficeRow) bool {
+	return row.MenOnly && l.origin.Sex == "female"
+}
+
+// officeTargets lists the Offices the Life may bid for in year.
+func (l *Life) officeTargets(year int) []officeTarget {
+	if l.c.Offices == nil || year-l.birthYear < adultAge || l.work.retired || l.confinement() != "" {
+		return nil
+	}
+	row := l.officeRow(year)
+	if row == nil || l.officeLocked(row) {
+		return nil
+	}
+	o := &l.office
+	if !o.held() {
+		return l.officeGates(row)
+	}
+	var out []officeTarget
+	years := year - o.since + 1
+	if ladder := row.Track(o.track); o.rank+1 < len(ladder) && years >= ladder[o.rank+1].MinYears {
+		out = append(out, officeTarget{track: o.track, rank: o.rank + 1, dark: o.dark})
+	}
+	for _, c := range row.Crossings {
+		ft, fi := row.Find(c.From)
+		tt, ti := row.Find(c.To)
+		if ft == o.track && o.rank >= fi && years >= row.Track(tt)[ti].MinYears {
+			out = append(out, officeTarget{track: tt, rank: ti, dark: o.dark})
+		}
+	}
+	return out
+}
+
+// officeOdds is the chance a bid for t succeeds.
+func (l *Life) officeOdds(env content.Env, t officeTarget) float64 {
+	r := l.c.Offices.Rules.Odds
+	years := 0
+	if l.office.held() {
+		years = max(0, env.Year-l.office.since+1-l.officeRow(env.Year).Track(t.track)[t.rank].MinYears)
+	}
+	p := r.Base + float64(env.Power)*r.Power + float64(env.Renown)*r.Renown + float64(env.Relations)*r.Relations +
+		float64(env.Alive[content.RolePatron])*r.Patron + float64(years)*r.Years + float64(env.Heat)*r.Heat + float64(t.rank)*r.Rank
+	return min(r.Max, max(r.Min, p))
+}
+
+func (l *Life) officeVerb(row *content.OfficeRow, dark bool) content.OfficeWay {
+	if dark {
+		return content.OfficeWay{Title: l.c.Offices.Rules.Dark.Title, Text: l.c.Offices.Ways[row.Way].Text}
+	}
+	return l.c.Offices.Ways[row.Way]
+}
+
+// officeOptions are the bid rows of the Spend & invest panel.
+func (l *Life) officeOptions(env content.Env) []SpendOption {
+	targets := l.officeTargets(env.Year)
+	book := l.c.Offices
+	row := l.officeRow(env.Year)
+	if len(targets) == 0 && book != nil && row != nil && l.officeLocked(row) && !l.office.held() && len(l.officeGates(row)) > 0 {
+		// A gate is open but the row closes Offices to women: one row saying so, never affordable.
+		return []SpendOption{{ID: "locked", ChoiceID: investmentAction(env.Year, "office", "locked"), Kind: "office",
+			Title: book.Rules.Group.Title, Hint: book.Rules.Locked, Group: book.Rules.Group.ID,
+			GroupTitle: book.Rules.Group.Title, GroupText: book.Rules.Group.Text, Variant: book.Rules.Group.Title}}
+	}
+	if len(targets) == 0 {
+		return nil
+	}
+	taken := l.office.bidYear == env.Year
+	var out []SpendOption
+	for _, t := range targets {
+		ladder := row.Track(t.track)
+		off := ladder[t.rank]
+		price := book.PriceOf(ladder, t.rank) * l.market.medianIncome
+		verb := l.officeVerb(row, t.dark)
+		risk := RiskMedium
+		if t.dark {
+			risk = RiskHigh
+		}
+		o := SpendOption{
+			ID: t.track + "." + off.ID, ChoiceID: investmentAction(env.Year, "office", t.track+"."+off.ID), Kind: "office",
+			Title: verb.Title + ": " + off.Title, Price: price, Dark: t.dark, Risk: risk,
+			Affordable: !taken && l.money.Savings >= price, Taken: taken,
+			Hint:  fmt.Sprintf(book.Rules.Lines.Chance, book.Label(l.officeOdds(env, t))),
+			Group: book.Rules.Group.ID, GroupTitle: book.Rules.Group.Title, GroupText: book.Rules.Group.Text, Variant: off.Title,
+		}
+		if !taken && price > l.money.Savings {
+			o.Shortfall = price - max(0, l.money.Savings)
+		}
+		out = append(out, o)
+	}
+	return out
+}
+
+// bidOffice takes a bid row: it pays the price, then wins the Office or not.
+func (l *Life) bidOffice(action, id string) ([]Entry, error) {
+	year := l.money.Year
+	track, offID, _ := strings.Cut(id, ".")
+	row := l.officeRow(year)
+	var target *officeTarget
+	for _, t := range l.officeTargets(year) {
+		if t.track == track && row.Track(track)[t.rank].ID == offID {
+			target = &t
+		}
+	}
+	if target == nil || l.office.bidYear == year {
+		return nil, fmt.Errorf("office bid %q is unavailable", id)
+	}
+	book := l.c.Offices
+	ladder := row.Track(track)
+	price := book.PriceOf(ladder, target.rank) * l.market.medianIncome
+	if price > l.money.Savings {
+		return nil, fmt.Errorf("savings do not cover the bid %q", id)
+	}
+	env := l.envAt(year)
+	odds := l.officeOdds(env, *target)
+	l.office.bidYear = year
+	verb := l.officeVerb(row, target.dark)
+	entry := Entry{EventID: action, Title: verb.Title + ": " + ladder[target.rank].Title, MoneyChange: -price}
+	l.changeMoney(-price)
+	if target.dark {
+		dark := book.Rules.Dark
+		l.apply(content.StatHeat, dark.Heat)
+		entry.Effects = append(entry.Effects, Effect{Stat: content.StatHeat, Delta: dark.Heat})
+		l.deeds = append(l.deeds, Deed{Year: year, Age: year - l.birthYear, Kind: dark.Deed, EventID: action})
+	}
+	if l.workRand(year, officeBidStream).Float64() >= odds {
+		entry.Text = joinLines(verb.Text, book.Rules.Lines.Failed)
+		entry.Explanation = book.Rules.Lines.FailedWhy
+	} else {
+		dark := target.dark || l.office.held() && l.office.dark
+		l.takeOffice(row, track, target.rank, row.Way, dark, year+1)
+		entry.Text = joinLines(verb.Text, fmt.Sprintf(book.Rules.Lines.Won, ladder[target.rank].Title))
+	}
+	l.refreshInvestmentYear()
+	return []Entry{entry}, nil
+}
+
+func joinLines(a, b string) string {
+	if a == "" {
+		return b
+	}
+	return a + " " + b
+}
+
+// takeOffice puts the Life in rung rank of track from year on.
+func (l *Life) takeOffice(row *content.OfficeRow, track string, rank int, way string, dark bool, year int) {
+	entered := l.office.entered
+	if !l.office.held() {
+		entered = year
+	}
+	bid := l.office.bidYear
+	l.office = officeState{row: row, track: track, rank: rank, since: year, termStart: year, way: way, dark: dark, entered: entered, bidYear: bid}
+}
+
+// leaveOffice ends the Office with line, recording the Deed of an honest run when it was one.
+func (l *Life) leaveOffice(line string, e *Entry) {
+	o := &l.office
+	if !o.held() {
+		return
+	}
+	h := l.c.Offices.Rules.Honest
+	if h.Deed != "" && !o.dark && l.year-o.entered+1 >= h.Years && l.stats.Heat < h.HeatBelow {
+		l.deeds = append(l.deeds, Deed{Year: l.year, Age: l.Age(), Kind: h.Deed, EventID: "office_left"})
+	}
+	title := o.office().Title
+	*o = officeState{bidYear: o.bidYear}
+	e.Text = joinLines(e.Text, fmt.Sprintf(line, title))
+}
+
+// advanceOffice runs a year in Office: the change of Polity, retirement, growth and the vote at the end of a term.
+func (l *Life) advanceOffice() []Entry {
+	o := &l.office
+	if !o.held() {
+		return nil
+	}
+	lines := l.c.Offices.Rules.Lines
+	e := Entry{EventID: "office", Title: o.office().Title}
+	switch {
+	case l.officeRow(l.year) != o.row:
+		l.leaveOffice(lines.Fallen, &e)
+	case l.work.retired || l.Age() >= l.c.Offices.RetireAge(o.row):
+		l.leaveOffice(lines.Retired, &e)
+	}
+	if !o.held() {
+		return []Entry{e}
+	}
+	growth := l.c.Offices.Rules.Growth
+	for _, stat := range sortedKeys(growth.Stats) {
+		l.apply(stat, growth.Stats[stat])
+	}
+	for _, skill := range sortedKeys(growth.Skills) {
+		l.skills[skill] = min(100, max(0, l.skills[skill]+growth.Skills[skill]))
+	}
+	off := o.office()
+	if off.Term == 0 || o.way == content.WayCoup || l.year-o.termStart+1 < off.Term {
+		return nil
+	}
+	o.terms++
+	if off.Terms > 0 && o.terms >= off.Terms {
+		l.leaveOffice(lines.TermLimit, &e)
+		return []Entry{e}
+	}
+	r := l.c.Offices.Rules.Reelect
+	env := l.env()
+	p := min(r.Max, max(r.Min, r.Base+float64(env.Power)*r.Power+float64(env.Renown)*r.Renown+
+		float64(env.Relations)*r.Relations+float64(env.Heat)*r.Heat))
+	if l.workRand(l.year, officeVoteStream).Float64() >= p {
+		l.leaveOffice(lines.Voted, &e)
+		return []Entry{e}
+	}
+	o.termStart = l.year + 1
+	e.Text = fmt.Sprintf(lines.Reelected, off.Title)
+	return []Entry{e}
+}
+
+// hookOffice applies an outcome's `office:` hook.
+func (l *Life) hookOffice(h *content.OfficeHook, e *Entry) {
+	if h == nil || l.c.Offices == nil {
+		return
+	}
+	lines := l.c.Offices.Rules.Lines
+	o := &l.office
+	switch h.Do {
+	case content.OfficeEnter:
+		row := l.officeRow(l.year)
+		if row == nil || len(row.Track(h.Track)) == 0 {
+			return
+		}
+		rank := min(max(h.Rank, 1), len(row.Track(h.Track))) - 1
+		l.takeOffice(row, h.Track, rank, row.Way, o.held() && o.dark, l.year+1)
+		e.Text = joinLines(e.Text, fmt.Sprintf(lines.Won, o.office().Title))
+	case content.OfficePromote:
+		if o.held() && o.rank+1 < len(o.row.Track(o.track)) {
+			l.takeOffice(o.row, o.track, o.rank+1, o.way, o.dark, l.year+1)
+			e.Text = joinLines(e.Text, fmt.Sprintf(lines.Promoted, o.office().Title))
+		}
+	case content.OfficeDemote:
+		if o.held() && o.rank > 0 {
+			l.takeOffice(o.row, o.track, o.rank-1, o.way, o.dark, l.year+1)
+			e.Text = joinLines(e.Text, fmt.Sprintf(lines.Demoted, o.office().Title))
+		} else {
+			l.leaveOffice(lines.Lost, e)
+		}
+	case content.OfficeLose:
+		l.leaveOffice(lines.Lost, e)
+	}
+}
+
+// officePay is the pay multiplier of the Office held, 0 without one.
+func (l *Life) officePay() float64 {
+	if !l.office.held() {
+		return 0
+	}
+	return l.office.office().Pay
+}

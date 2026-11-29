@@ -19,9 +19,9 @@ held on its own ladder above them. A Life holds at most one Office at a time, al
 Occupation.
 
 **A table per Polity.** A content table lists, for every Polity of every Territory from 1850 to 2075 (optionally split
-into year spans inside a Polity), two tracks, `civil` and `military`, each a ladder of Offices with their Vietnamese
+into year spans inside a Polity), two tracks, `politics` and `army`, each a ladder of Offices with their Vietnamese
 titles, pay multiplier, minimum years, retirement age, term (for elected Offices) and the track allowed into shared
-Offices such as the minister of defence (from the military track in Vietnam, China and the USSR; from the civil track
+Offices such as the minister of defence (from the army track in Vietnam, China and the USSR; from the politics track
 in the USA and Britain, where a general resigns first). A row also declares its **way up**: `election` (USA, Britain,
 India, the Republic of Vietnam), `appointment` (party states: the DRV and SRV, the PRC, the USSR) or `court` (Đại Nam,
 Qing, the Russian Empire: exam degrees and recommendation). Colonial Polities set a lower ceiling for native Lives
@@ -30,11 +30,11 @@ and Qing courts; American elections before 1920), with a plain Vietnamese `locke
 any hereditary rank. contentlint refuses a Polity without a row.
 
 **Ways in.** The first Office opens to a Life at the top rank of `civil_office` (plus `lawyer`, `reporter` and
-`administrator` where the way up is `election`), of `military_officer` (military track), or of `corrupt_office` and
-`bribe_broker` (civil track, carrying its Heat); to the owner of a large Business where the way up is `election`; to a
+`administrator` where the way up is `election`), of `military_officer` (army track), or of `corrupt_office` and
+`bribe_broker` (politics track, carrying its Heat); to the owner of a large Business where the way up is `election`; to a
 Life pulled in by a patron Figure; and to a revolutionary Life when its revolution wins in history (Russia 1917,
-Vietnam 1945, India 1947, China 1949), at a rank set by its seniority and Power. The top of the military track may
-cross to the civil one (a general standing for President).
+Vietnam 1945, India 1947, China 1949), at a rank set by its seniority and Power. The top of the army track may
+cross to the politics one (a general standing for President).
 
 **Climbing is spending, as in 1in8b.** Above the first Office there is no passive roll. The loader writes, from the
 table, one spend row per next Office in a new Spend & invest group "Quan lộ" (shown only to a Life past a way in):

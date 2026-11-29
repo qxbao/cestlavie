@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=schema/offices.schema.json
+# Offices (ADR 0017): positions of state power on a ladder above the Occupations, one row per Polity (or per span of
+# years inside it). A Life at the top rank of a gate Occupation bids for the first Office from the Spend & invest
+# group below, then for each next one; every bid is one attempt a year and may fail. Prices are in years of the
+# Territory–year median income; pay multiplies the median income like an Occupation rank's income.
+
+rules:
+  group:
+    id: quan_lo
+    title: Quan lộ
+    text: Bỏ tiền và công sức để leo lên một chức vụ cao hơn. Mỗi năm chỉ thử được một lần, và có thể mất tiền mà không được gì.
+  odds: { base: 0.16, power: 0.004, renown: 0.003, relations: 0.002, patron: 0.06, years: 0.04, heat: -0.004, rank: -0.025, min: 0.02, max: 0.75 }
+  reelect: { base: 0.45, power: 0.002, renown: 0.004, relations: 0.001, heat: -0.004, min: 0.1, max: 0.85 }
+  labels:
+    - { below: 0.12, text: rất khó }
+    - { below: 0.25, text: khó }
+    - { below: 0.45, text: có cửa }
+    - { text: nhiều cửa }
+  growth: { stats: { power: 1, renown: 1 } }
+  dark: { heat: 6, deed: vote_buying, title: Chạy chức }
+  honest: { years: 4, heat_below: 25, deed: honest_service }
+  retire: 70
+  price_step: 0.6
+  locked: Thời này chưa có chỗ cho phụ nữ ở chốn quan trường.
+  lines:
+    won: "Bạn nhận chức %s."
+    failed: Lần này không thành, tiền đã bỏ ra thì không lấy lại được.
+    failed_why: Quyền lực, Thanh danh, các mối quan hệ và người đỡ đầu làm tăng cơ hội; Hiềm nghi làm giảm.
+    reelected: "Bạn được bầu lại vào chức %s."
+    voted_out: "Bạn thua cuộc bầu cử và rời chức %s."
+    term_limit: "Bạn đã hết số nhiệm kỳ được phép và rời chức %s."
+    retired: "Bạn về hưu, rời chức %s."
+    fallen: "Chính quyền đổi chủ, chức %s của bạn không còn."
+    lost: "Bạn mất chức %s."
+    demoted: "Bạn bị giáng xuống làm %s."
+    promoted: "Bạn được đưa lên làm %s."
+    chance: "Cơ hội: %s."
+
+ways:
+  election: { title: Vận động tranh cử, text: "Bạn bỏ tiền in truyền đơn, đi gặp cử tri và lo bộ máy vận động." }
+  appointment: { title: Vận động hành lang, text: "Bạn đi lại với cấp trên, lo quà cáp và tìm người nói giúp một lời." }
+  court: { title: Xin tiến cử, text: Bạn lo lễ vật và nhờ người có thế đứng ra tiến cử. }
+
+gates:
+  - { track: politics, occupations: [civil_office] }
+  - { track: politics, occupations: [lawyer, reporter, administrator], ways: [election] }
+  - { track: politics, business: true, ways: [election] }
+  - { track: politics, occupations: [corrupt_office, bribe_broker], dark: true }
+  - { track: army, occupations: [military_officer] }
+
+polities:
+  - polity: srv
+    way: appointment
+    retire: 65
+    politics:
+      - { id: district_chair, title: Chủ tịch huyện, pay: 1.5, min_years: 0, price: 1.0 }
+      - { id: department_director, title: Giám đốc sở, pay: 1.8, min_years: 3 }
+      - { id: province_chair, title: Chủ tịch tỉnh, pay: 2.2, min_years: 3 }
+      - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.5, min_years: 3 }
+      - { id: minister, title: Bộ trưởng, pay: 3.0, min_years: 4 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.6, min_years: 4 }
+      - { id: state_president, title: Chủ tịch nước, pay: 3.6, min_years: 3 }
+      - { id: general_secretary, title: Tổng Bí thư, pay: 4.0, min_years: 3 }
+    army:
+      - { id: colonel, title: Đại tá, pay: 1.6, min_years: 0, price: 1.0 }
+      - { id: major_general, title: Thiếu tướng, pay: 2.0, min_years: 4 }
+      - { id: lieutenant_general, title: Trung tướng, pay: 2.4, min_years: 4 }
+      - { id: chief_of_staff, title: Thượng tướng · Tổng Tham mưu trưởng, pay: 2.8, min_years: 4 }
+      - { id: defence_minister, title: Đại tướng · Bộ trưởng Bộ Quốc phòng, pay: 3.2, min_years: 3 }
+    crossings:
+      - { from: defence_minister, to: state_president }
+
+  - polity: usa
+    to: 1919
+    way: election
+    men_only: true
+    politics: &usa_civil_early
+      - { id: mayor, title: Thị trưởng, pay: 1.5, min_years: 0, price: 1.0, term: 4 }
+      - { id: representative, title: Hạ nghị sĩ, pay: 1.8, min_years: 2, term: 2 }
+      - { id: senator, title: Thượng nghị sĩ, pay: 2.2, min_years: 2, term: 6 }
+      - { id: governor, title: Thống đốc bang, pay: 2.5, min_years: 2, term: 4 }
+      - { id: secretary, title: Bộ trưởng nội các, pay: 2.8, min_years: 2 }
+      - { id: vice_president, title: Phó Tổng thống, pay: 3.2, min_years: 2, term: 4 }
+      - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 4 }
+    army: &usa_military
+      - { id: colonel, title: Đại tá, pay: 1.6, min_years: 0, price: 1.0 }
+      - { id: brigadier_general, title: Chuẩn tướng, pay: 2.0, min_years: 3 }
+      - { id: major_general, title: Thiếu tướng, pay: 2.4, min_years: 3 }
+      - { id: lieutenant_general, title: Trung tướng, pay: 2.8, min_years: 3 }
+      - { id: general, title: Đại tướng, pay: 3.2, min_years: 3 }
+    crossings: &usa_crossings
+      - { from: general, to: president }
+  - polity: usa
+    from: 1920
+    to: 1950
+    way: election
+    politics: *usa_civil_early
+    army: *usa_military
+    crossings: *usa_crossings
+  - polity: usa
+    from: 1951
+    way: election
+    politics:
+      - { id: mayor, title: Thị trưởng, pay: 1.5, min_years: 0, price: 1.0, term: 4 }
+      - { id: representative, title: Hạ nghị sĩ, pay: 1.8, min_years: 2, term: 2 }
+      - { id: senator, title: Thượng nghị sĩ, pay: 2.2, min_years: 2, term: 6 }
+      - { id: governor, title: Thống đốc bang, pay: 2.5, min_years: 2, term: 4 }
+      - { id: secretary, title: Bộ trưởng nội các, pay: 2.8, min_years: 2 }
+      - { id: vice_president, title: Phó Tổng thống, pay: 3.2, min_years: 2, term: 4 }
+      - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 4, terms: 2 }
+    army:
+      - { id: colonel, title: Đại tá, pay: 1.6, min_years: 0, price: 1.0 }
+      - { id: brigadier_general, title: Chuẩn tướng, pay: 2.0, min_years: 3 }
+      - { id: major_general, title: Thiếu tướng, pay: 2.4, min_years: 3 }
+      - { id: lieutenant_general, title: Trung tướng, pay: 2.8, min_years: 3 }
+      - { id: general, title: Đại tướng, pay: 3.2, min_years: 3 }
+      - { id: joint_chiefs, title: Chủ tịch Hội đồng Tham mưu trưởng Liên quân, pay: 3.4, min_years: 3 }
+    crossings:
+      - { from: general, to: president }
