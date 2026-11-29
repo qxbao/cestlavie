@@ -25,8 +25,8 @@ Gates that block whole tiers:
 - **G1 Afterlife card ratio.** The slow balance gate fails (the Afterlife holds 1.4–1.5× a Life's cards against the
   1.35 limit, roadmap "Balance"). Fix it (an `afterlife_event_chance` or sparser quest steps) before Tier 3 adds Cosmologies.
 - **G2 Migration route matrix** (unit M1). It must land before any new Territory (Tier 3).
-- **G3 Review backlog.** 690 draft cards and 232 draft history notes. A wave that adds more than ~300 drafts should
-  wait until the backlog is under ~300.
+- **G3 Review backlog.** Norway adds 478 draft cards to the previously reviewed catalogue. A wave that adds more
+  than ~300 drafts should wait until the backlog is under ~300.
 
 ## Tier 0: quick wins (branch `content/quick-wins`)
 
@@ -143,7 +143,7 @@ Vietnamese players (V), each 1–3. Cost is the same for all (one L wave each, b
 |---|---|---|---|---|---|---|---|
 | 1 | France (**done as draft, 2026-11-29**, branch `content/france`: T1–T10; T11 balance gates pending) | 3 | 3 | 3 | 3 | 12 | French Indochina Polities already exist; "Pháp" appears ~116 times in cards; the Christian Cosmology is full (400/400); Vietnamese diaspora; Algeria links to Islam. HMD from 1816. |
 | 2 | Japan | 3 | 3 | 3 | 3 | 12 | Đông Du (1905–09), the 1940–45 occupation of Indochina and the 1945 famine (already in Vietnam cards), war with China, US occupation, today's trainee route. The Underworld fits (Enma, the Sanzu river, Datsue-ba). Ranked below France only because Shinto needs a Faith decision (R5). |
-| 3 | Norway | 3 | 2 | 3 | 1 | 9 | Opens the 300 Norse cards to births, not only to Conversions. Emigration to the USA 1850–1920 links to the USA; Lutheran rules exist; 1905 independence, 1940–45 occupation, oil. HMD from 1846. Picked over Sweden, which was neutral in both wars. |
+| 3 | Norway (**draft**, T1–T10, T11 measured) | 3 | 2 | 3 | 1 | 9 | Four Polities, Lutheran Judgment, Ásatrú births from 1996 and a Bifrost Conversion. Six briefs, 450 history cards with six defining events, and 20 place Moments. Fifteen new migration routes include the 1850–1920 American crossing and the 1975–1995 Vietnamese resettlement. |
 | 4 | Korea (two Territories, split 1945/48 like Vietnam) | 3 | 3 | 1 | 3 | 10 | Japanese rule, the Korean War (USA, China), Korean troops in South Vietnam, EPS labour and marriage migration today. Large Protestant share plus Buddhism and shamanism. Weak data before the 1950s: HMD only from 2003, so the series need reconstructions. Ranked 4th despite its score because of D. |
 | 5 | Indonesia | 2 | 3 | 2 | 1 | 8 | The largest Muslim country fills the Islam gap; Bali is Hindu; the wayang roots of the shadow stage; Dutch rule, 1945 revolution, 1965, 1998. |
 | 6 | Germany (two Territories 1949–90) | 2 | 3 | 3 | 2 | 10 | Vietnamese contract workers in the GDR (pairs with the USSR route), two German states like two Vietnams, Jewish history. Ranked 6th: the most sensitive history of the list (the Holocaust) needs its own safety review before writing starts. |
@@ -167,6 +167,10 @@ Every Territory wave is split into these units, in this order. Sizes are for one
 | T9 Afterlife hooks | S | The Territory added to `gate_options` in every Cosmology its Faiths reach, and to crossings. | A Soul can be reborn there. |
 | T10 Law and safety | S | Retirement and pension rules, the assisted-dying law, help lines (`verified: false`), Occupations tied to the Territory. | contentlint OK. |
 | T11 Balance | S | Re-run balancesim; retune content if a gate fails. | Slow gates pass. |
+
+Norway T11 measured card overlap at 4.6–24.7% across the six birth periods against the 30% limit.
+The full balance run still fails the shared gang ceiling and Power, revolutionary Lineage, and
+corrupt-path spread checks. The same assertions fail on the pre-Norway commit `a0b331a`.
 
 ## Tier 3: Faiths and Cosmologies, ranked
 
@@ -217,4 +221,4 @@ Skill: `add-scenario` (W1); `add-engine-feature` for W2.
 1. Tier 0 (this branch), then Tier 1 units F1, F4, F5, F7 (S/M, no gate).
 2. Gate G1, then C2 and C1, then F2 and F3 (they need a design note).
 3. Gate G2 (M1a–M1d), then France (T1–T11), then R1 the Hindu Cosmology.
-4. Japan, Norway, Korea, in that order. Then R2 and R3, then the rest.
+4. Norway was taken ahead of Japan. Japan, then Korea, follow once the review backlog allows another Territory.
