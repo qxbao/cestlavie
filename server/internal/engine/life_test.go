@@ -239,7 +239,7 @@ func TestFiguresPersistAndAccompliceBetrays(t *testing.T) {
 
 		living := 0
 		for _, f := range l.Figures() {
-			if f.Alive {
+			if f.Alive && f.Role != content.RoleOldFriend { // old friends take no place (ADR 0023)
 				living++
 			}
 		}

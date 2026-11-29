@@ -201,8 +201,20 @@ A thing a Life owns that has a price and may yield or cost Money each year (rice
 _Avoid_: item, inventory, belonging
 
 **Figure** (Nhân vật):
-A persistent person in a Life's roster (parent, spouse, child, rival, accomplice, patron) with their own age, fate, attachment and loyalty.
+A persistent person in a Life's roster (parent, spouse, child, rival, accomplice, patron) with their own age, fate, attachment and loyalty, and from school age their own work: an Occupation and rank, or staying at home, studying, looking for work, retired (ADR 0023).
 _Avoid_: NPC, contact
+
+**Old friend** (Bạn cũ):
+A friend the Life has drifted away from: pushed out when a new friend passes the cap of friends, or left at the floor of attachment without contact for years. Kept on the roster but out of the counts and the "Quan hệ" list (ADR 0023).
+_Avoid_: former friend, lost friend
+
+**Prospect** (Người được giới thiệu):
+The person a dating, matchmaking or wedding option would bring together with the Life, shown on the option with name, age and work before the choice; the outcome adds exactly that person (ADR 0023).
+_Avoid_: candidate, match (as the term)
+
+**Shared purse** (Chung một túi tiền):
+A married Life's yearly income includes its spouse's pay while it lives away from its parents; a divorce gives the ex half of what the net worth grew by since the wedding (ADR 0023).
+_Avoid_: joint account, household income (that is the parents' household)
 
 **Last illness** (Bệnh nặng cuối đời):
 The one to three years of illness that come before part of a Figure's deaths; while it lasts, cards read `kin.ill.<role>`, and the grief at the death is softer.

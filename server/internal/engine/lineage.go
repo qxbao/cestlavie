@@ -196,12 +196,13 @@ func (ly *lineage) birthFamily(c *content.Bundle, terr *content.Territory, year 
 		name := c.DrawName(rng, terr.ID, year-age, "male", ly.faith, ly.standing, f.BirthName)
 		return BirthFamily{Father: BirthParent{Name: name, BirthYear: year - age, Faith: ly.faith, Standing: ly.standing}, IncomeFifth: fifth(f)}
 	}
-	// A lineage of minors can welcome a new sibling through their paternal family.
-	if f.paternal != nil && f.paternal.Name.Surname != "" {
-		return BirthFamily{Father: *f.paternal, IncomeFifth: fifth(f)}
+	// A lineage of minors can welcome a new sibling through their paternal family, while that father is still of
+	// the age of parenthood.
+	if p := f.paternal; p != nil && p.Name.Surname != "" && year-p.BirthYear >= lo && year-p.BirthYear <= hi {
+		return BirthFamily{Father: *p, IncomeFifth: fifth(f)}
 	}
 	rng := newRand(mix(ly.nameSeed, f.ID, 14))
-	age := f.Age + 25
+	age := max(lo, min(hi, f.Age+25))
 	name := c.DrawName(rng, terr.ID, year-age, "male", ly.faith, ly.standing, f.BirthName)
 	return BirthFamily{Father: BirthParent{Name: name, BirthYear: year - age, Faith: ly.faith, Standing: ly.standing}, IncomeFifth: fifth(f)}
 }

@@ -254,6 +254,8 @@ type FigureConfig struct {
 	Texts          FigureTexts `yaml:"texts"`
 	// Kin is the closeness model: drift, best friend, grief, remembrance, twins and names (kin.go).
 	Kin KinConfig `yaml:"kin"`
+	// Work is the work of the people around a Life and the shared purse of a marriage (kinwork.go, ADR 0023).
+	Work *FigureWork `yaml:"work"`
 }
 
 // FigureTexts are player-facing lines; {name} is replaced by the Figure's name.
@@ -903,6 +905,7 @@ func (b *Bundle) checkLife(add func(file string, err error)) {
 	}
 	b.checkAdaptation(l.Adaptation, bad)
 	b.checkKin(&l.Figures.Kin, bad)
+	b.checkFigureWork(l.Figures.Work, bad)
 	for id, units := range l.NominalUnits2010 {
 		if b.World.Territory(id) == nil || !positiveFinite(units) {
 			bad("nominal_units_2010: invalid Territory or rate for %q", id)

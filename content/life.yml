@@ -545,6 +545,52 @@ figures:
     names:
       retries: 8
       near_min_len: 5
+    # Fewer friends (ADR 0023): a new friend past `max` turns the friend with the lowest attachment (never the best
+    # friend) into an old friend, who leaves the "Quan hệ" panel; so does a friend left at the floor of attachment
+    # with no contact for `fade_after` years.
+    friends:
+      max: 5
+      fade_after: 6
+  # The work of the people around a Life (ADR 0023, engine kinwork.go). A Figure is a pupil from school_age and works
+  # from work_age: a share studies until study_until, a share keeps the home (by sex and era, estimates), the rest
+  # holds a bright Occupation drawn by the Territory-year sector shares (one asking for a Credential weighs
+  # credential_weight). The rank follows the years worked (rank_years x each rank's min_years). Every year a working
+  # Figure may change job or lose it; out of work, it finds one at find_chance. It retires at the Polity's retirement
+  # age, else at retire_age. Only a spouse's pay joins the Life's Money, while the Life lives away from its parents;
+  # at a divorce the ex takes divorce_share of what the net worth grew by since the wedding.
+  work:
+    school_age: 6
+    work_age: 18
+    study_until: 22
+    studying:
+      - { from: 1850, female: 0.01, male: 0.02 }
+      - { from: 1950, female: 0.06, male: 0.08 }
+      - { from: 1980, female: 0.15, male: 0.15 }
+      - { from: 2000, female: 0.35, male: 0.3 }
+    homemaker:
+      - { from: 1850, female: 0.3, male: 0.01 }
+      - { from: 1950, female: 0.22, male: 0.01 }
+      - { from: 1980, female: 0.14, male: 0.02 }
+      - { from: 2000, female: 0.1, male: 0.03 }
+    credential_weight: 0.25
+    exclude: [army_service]
+    rank_years: 3
+    change_chance: 0.04
+    lose_chance: 0.025
+    find_chance: 0.55
+    retire_age: 65
+    pay_spread: 0.15
+    divorce_share: 0.5
+    labels:
+      homemaker: "Nội trợ"
+      unemployed: "Đang tìm việc"
+      student: "Đi học"
+      retired: "Đã nghỉ hưu"
+    texts:
+      spouse_new_job: "{name}, người đồng hành với bạn, chuyển sang việc mới: {job}."
+      spouse_lost_job: "{name}, người đồng hành với bạn, bị mất việc. Nhà mình bớt đi một khoản thu."
+      spouse_retired: "{name}, người đồng hành với bạn, nghỉ hưu."
+      divorce: "Ly hôn xong, {name} nhận phần của mình trong số của cải hai người cùng gây dựng."
   texts:
     death: "{name} qua đời."
     death_as:
@@ -556,6 +602,7 @@ figures:
       child: "Con bạn, {name}, qua đời."
       friend: "Người bạn của bạn, {name}, qua đời."
       ex: "{name}, người cũ của bạn, qua đời."
+      old_friend: "{name}, một người bạn cũ của bạn, qua đời."
     betrayal: "{name} phản bội bạn."
     child: "{name} chào đời."
     sibling: "Mẹ bạn sinh thêm em, đặt tên là {name}."

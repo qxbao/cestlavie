@@ -309,9 +309,9 @@ func checkRetirement(t *testing.T, c *content.Bundle, birth engine.Birth, at int
 		if !reach(retired, at+1) || !reach(working, at+1) {
 			continue
 		}
-		if !retired.Work().Retired || working.Money().YearlyIncome <= 0 ||
-			math.Abs(retired.Money().YearlyIncome/working.Money().YearlyIncome-share) > 1e-9 {
-			t.Fatalf("%s %d: pension and ordinary income: %.2f and %.2f", birth.Territory, at+1, retired.Money().YearlyIncome, working.Money().YearlyIncome)
+		own := func(l *engine.Life) float64 { return l.Money().YearlyIncome - l.Money().PartnerIncome } // without a spouse's pay
+		if !retired.Work().Retired || own(working) <= 0 || math.Abs(own(retired)/own(working)-share) > 1e-9 {
+			t.Fatalf("%s %d: pension and ordinary income: %.2f and %.2f", birth.Territory, at+1, own(retired), own(working))
 		}
 		return
 	}

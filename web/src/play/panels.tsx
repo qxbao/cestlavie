@@ -154,11 +154,14 @@ export function LivingList({ living, starving }: { living: Figure[]; starving: b
  *  the age the engine gives them (they do not grow older), so `ageless` adds no years. */
 export function FigureList({ roster, year, ageless = false }: { roster: Roster | null; year: number; ageless?: boolean }) {
   const passed = ageless ? 0 : Math.max(0, year - (roster?.year ?? year));
+  // Old friends leave the list (ADR 0023); one line counts the living ones.
+  const shown = (roster?.figures ?? []).filter((f) => f.role !== "old_friend");
+  const oldFriends = (roster?.figures ?? []).filter((f) => f.role === "old_friend" && f.alive).length;
   return (
     <section aria-label={vi.figures.title} className="panel w-full space-y-3 p-4">
       <h2 className="panel-title"><Icon name="figures" className="panel-icon" />{vi.figures.title}</h2>
       <ul className="space-y-3 text-sm">
-        {(roster?.figures ?? []).map((f: Figure) => (
+        {shown.map((f: Figure) => (
           <li key={f.id} className={`flex items-center gap-3 ${f.alive ? "" : "text-fg-2"}`}
             title={f.alive ? play.family.bond(f.attachment, f.loyalty) : undefined}>
             <span aria-hidden="true" className={`grid size-9 shrink-0 place-items-center rounded-full font-display font-bold ${
@@ -168,7 +171,8 @@ export function FigureList({ roster, year, ageless = false }: { roster: Roster |
             <span className="min-w-0">
               <span className={`block font-medium ${f.alive ? "" : "line-through"}`}>{f.name}</span>
               <span className="block text-xs text-fg-2">
-                {label(vi.roles, f.role)} · {f.alive ? f.age + passed : f.age} {vi.figures.age}
+                {f.kinLabel || label(vi.roles, f.role)} · {f.alive ? f.age + passed : f.age} {vi.figures.age}
+                {f.alive && f.work ? ` · ${f.work}` : ""}
                 {f.alive ? "" : ` · ${vi.figures.dead}`}
                 {f.twin ? ` · ${vi.figures.twin}` : ""}
                 {f.bestFriend ? ` · ${vi.figures.bestFriend}` : ""}
@@ -178,6 +182,7 @@ export function FigureList({ roster, year, ageless = false }: { roster: Roster |
           </li>
         ))}
       </ul>
+      {oldFriends > 0 && <p className="text-xs text-fg-2">{vi.figures.oldFriends(oldFriends)}</p>}
     </section>
   );
 }

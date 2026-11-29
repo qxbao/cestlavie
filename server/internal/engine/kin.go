@@ -222,18 +222,23 @@ func (l *Life) friendBecomesPartner() {
 	if l.hasAlive(content.RolePartner) || l.hasAlive(content.RoleSpouse) {
 		return
 	}
+	if pick := l.friendPartnerPick(); pick >= 0 {
+		f := &l.figures[pick]
+		f.Role = content.RolePartner
+		f.Attachment = min(100, f.Attachment+l.c.Life.Figures.Kin.FriendPartner.Bonus)
+		f.Contact, l.figDirty = l.year, true
+	}
+}
+
+// friendPartnerPick is the index of the closest friend who fits as the partner (-1 if none).
+func (l *Life) friendPartnerPick() int {
 	pick := -1
 	for i, f := range l.figures {
 		if l.fitsAsPartner(f) && (pick < 0 || f.Attachment > l.figures[pick].Attachment) {
 			pick = i
 		}
 	}
-	if pick >= 0 {
-		f := &l.figures[pick]
-		f.Role = content.RolePartner
-		f.Attachment = min(100, f.Attachment+l.c.Life.Figures.Kin.FriendPartner.Bonus)
-		f.Contact, l.figDirty = l.year, true
-	}
+	return pick
 }
 
 // kinEnv counts who the Life is close to and estranged from, by role (mother and father also as "parent").
