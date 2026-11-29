@@ -10,7 +10,7 @@ scope:
     - web/src/i18n.ts
 evidence:
   - path: AGENTS.md
-    lines: 41-51
+    lines: 46-56
     fingerprint: lines:5da6748b856211a4
 origin:
   kind: agent
@@ -18,12 +18,12 @@ origin:
   commit: c9203a4bd9d8738bb242d101363280e8deda6012
 author: orca <dquanbao@gmail.com>
 reviewed_by: orca <dquanbao@gmail.com>
-reviewed_at: "2026-11-26T10:35:54Z"
+reviewed_at: "2026-11-29T14:14:42Z"
 confidence: high
 version: 1
 created_at: "2026-11-25T14:39:30Z"
 updated_at: "2026-11-25T15:16:41Z"
-verified_at: "2026-11-26T10:35:54Z"
+verified_at: "2026-11-29T14:14:42Z"
 status_reason: người duyệt chấp nhận
 ---
 
