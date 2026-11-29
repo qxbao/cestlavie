@@ -254,6 +254,62 @@ func TestRebirthIntoLineageUsesRecordedKin(t *testing.T) {
 	}
 }
 
+// A rebirth into one's own lineage is born to a parent of the age of parenthood, however long the Afterlife
+// has run, and a Gate that waited does not offer a lineage whose Soul has closed (ADR 0019).
+func TestLineageParentFitsTheYearAndTheGateRechecksKin(t *testing.T) {
+	t.Parallel()
+	c := loadSandbox(t)
+	seed, ok := seedsearch.First(1, 60, func(seed uint64) bool {
+		d := afterlifeOf(t, c, seed)
+		if d == nil || d.s.Afterlife().Heirs() == 0 {
+			return false
+		}
+		d.idle(40) // the heirs of the first years are old by now
+		return d.s.Stage() == engine.StageAfterlife && d.s.Afterlife().Heirs() > 0
+	})
+	if !ok {
+		t.Fatal("no sample seed kept a living heir after forty Afterlife years")
+	}
+	d := afterlifeOf(t, c, seed)
+	d.idle(40)
+	k := d.s.Lineage()
+	parent := k.Family.Father
+	if k.Family.Mother.Name.Surname != "" {
+		parent = k.Family.Mother
+	}
+	if age := k.Year - parent.BirthYear; parent.Name.Surname == "" || age < 19 || age > 40 {
+		t.Fatalf("the parent of a rebirth into the lineage must be of the age of parenthood, got %+v at %d", parent, k.Year)
+	}
+
+	// The other Soul's lineage is on offer, then its Soul closes while this one waits at the Gate.
+	other := []engine.Kin{{Soul: "other", Territory: "vietnam_north", Year: 1960, Living: 4,
+		Family: engine.BirthFamily{IncomeFifth: 3, Father: engine.BirthParent{BirthYear: 1930, Name: content.PersonName{Display: "Phùng Văn An", Given: "An", Surname: "Phùng"}}}}}
+	isLineage := func(o engine.GateOption) bool { return o.ID == content.LineageGateID }
+	for seed := uint64(1); seed <= 80; seed++ {
+		d := newDriver(t, c, seed, cycleBirth)
+		d.s.SetKin(other)
+		d.until(engine.StageJudgment)
+		if d.s.Verdict().Dissolution {
+			continue
+		}
+		d.choose(engine.ChoiceContinue)
+		d.toTorment()
+		d.openGate()
+		if d.s.Afterlife().Heirs() != 0 || !slices.ContainsFunc(d.s.Gate().Options, isLineage) {
+			continue
+		}
+		d.s.UpdateKin(nil) // the lineage-holder Soul closed
+		if slices.ContainsFunc(d.s.Gate().Options, isLineage) {
+			t.Fatalf("seed %d: the Gate still offers a lineage nobody holds", seed)
+		}
+		if _, err := d.s.Choose(content.LineageGateID); err == nil {
+			t.Fatalf("seed %d: the lineage of a closed Soul could still be chosen", seed)
+		}
+		return
+	}
+	t.Fatal("no sample seed offered the other Soul's lineage at its Gate")
+}
+
 // Dissolution closes a Soul and the Chronicle keeps the Life of it.
 func TestDissolutionClosesTheSoulIntoTheChronicle(t *testing.T) {
 	t.Parallel()

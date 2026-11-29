@@ -50,7 +50,7 @@ func (s *Service) kinOf(ctx context.Context, self store.Life) ([]engine.Kin, err
 // prepareKinForAdvance keeps the inputs for this batch stable if it is replayed.
 func (s *Service) prepareKinForAdvance(ctx context.Context, row store.Life, sl *engine.Soul) ([]string, error) {
 	kin := sl.Kin()
-	if len(kin) == 0 || (sl.Stage() != engine.StageLife && sl.Stage() != engine.StageAfterlife) {
+	if len(kin) == 0 || (sl.Stage() != engine.StageLife && sl.Stage() != engine.StageAfterlife && sl.Stage() != engine.StageGate) {
 		return nil, nil
 	}
 	open, err := s.kinOf(ctx, row)

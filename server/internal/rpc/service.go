@@ -342,9 +342,24 @@ func (s *Service) Choose(ctx context.Context, msg *connect.Request[pb.ChooseRequ
 		actions = append(actions, engine.GentleAction(req.GetGentle()))
 		sl.ChangeGentle(req.GetGentle())
 	}
+	// A Gate that waited may offer a lineage whose Soul has closed since: the Kin is re-read before the lineage is
+	// taken (ADR 0019).
+	var gateKin []string
+	if sl.Stage() == engine.StageGate && req.ChoiceId == content.LineageGateID {
+		if gateKin, err = s.prepareKinForAdvance(ctx, row, sl); err != nil {
+			return nil, err
+		}
+		actions = append(actions, gateKin...)
+	}
 	residenceBefore := sl.Life().Residence().Territory
 	entries, err := sl.Choose(req.ChoiceId)
 	if err != nil {
+		if len(gateKin) > 0 { // the lineage is gone: keep the refreshed Gate, so the next view no longer offers it
+			if aerr := s.appendChoices(ctx, &row, sl, gateKin); aerr != nil {
+				return nil, aerr
+			}
+			return nil, connect.NewError(connect.CodeFailedPrecondition, err)
+		}
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
 	}
 	if err := s.appendChoices(ctx, &row, sl, append(actions, req.ChoiceId)); err != nil {

@@ -62,6 +62,23 @@ func (s *Soul) SetKin(k []Kin) {
 		s.life.familiar = len(s.kin)
 		s.life.familiarAge = s.familiarAge(s.lives)
 	}
+	if s.stage == StageGate && s.gate != nil && !s.gate.Forced {
+		s.refreshGate()
+	}
+}
+
+// refreshGate draws the offer of the lineage again from the Kin the Soul knows now, so a Gate that has
+// waited does not offer a lineage whose Soul has closed (ADR 0019). The other options stay as they were.
+func (s *Soul) refreshGate() {
+	g := s.gate
+	g.opts = slices.DeleteFunc(slices.Clone(g.opts), func(o content.GateOption) bool { return o.ID == content.LineageGateID })
+	if s.heir = s.lineageHeir(); s.heir != nil {
+		g.opts = append(g.opts, s.lineageOption())
+	}
+	g.Options = nil
+	for _, o := range g.opts {
+		g.Options = append(g.Options, GateOption{ID: o.ID, Label: o.Label, CostText: o.CostText})
+	}
 }
 
 // familiarAge draws the age at which Life number `life` meets a familiar stranger (-1: never). It reads its

@@ -2,7 +2,7 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~93% done** (138 / 148 by completed phase weights below).
+**Progress to MVP: ~95% done** (140 / 148 by completed phase weights below).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
@@ -91,8 +91,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 
 **Next, in order**
 1. Phase 9c UI redesign.
-2. The rest of wave 5 (below): rebirth into one's own lineage and the Rebirth Gate heir gap.
-3. Phase 10 Launch per the table below.
+2. Phase 10 Launch per the table below.
 
 **Plan for the known limits** (agreed 2026-11-29). Each wave is one commit; small items are done in-session, not through Bint.
 - **Wave 0, measure first** (no behavior change): a `balancesim -probe` report on whether a Life that passed by another route still meets `school_exam_giveup`, the rate of `retire_forced_health` and `retire_early`, the share of northern Lives that meet `migration_1954`, how fast parents and siblings fade after the Life leaves home, and Christian circle_2 reach at large n; `make content-coverage` checks the love-and-family extensions against the arc target. Limits that measure fine are dropped; the rest move to wave 2.
@@ -105,11 +104,9 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   Wave 3 done (2026-11-29, ahead of 9c at the user's request): an unaffordable spend row says how much is missing (`shortfall` on Life and Afterlife spend options, deviation 44); the second tap reads the content flag `confirm` (the two Vietnamese moves and the divorce filing) instead of an id pattern; the money panel lists the home's items (`home_items`: electricity, appliances, links, a bank account); the "Nhìn lại" child lines stay without occupation or grandchildren on purpose (deviation 40).
 - **Wave 4, the user only**: verify the help lines and fill the missing ones, the US assisted-dying shares and the four Vietnam history figures. The welcome contract stays without the dropped line (user decision, 2026-11-29).
 - **Wave 5, opens phase 10**: saves strand on content changes. Decision (user, 2026-11-29): the content version changes only when behavior changes (display-only edits keep it), and the binary keeps the last N behavior versions so older saves still replay; written up as an ADR before the work. Rebirth into one's own lineage and the Rebirth Gate heir gap go in the same wave.
-  Saves done: ADR 0018 replaces the N-version plan (a Soul on older content replays on the current one, `server/internal/rpc/migrate.go`). Left: rebirth into one's own lineage and the Rebirth Gate heir gap (see Known gaps).
+  Saves done: ADR 0018 replaces the N-version plan (a Soul on older content replays on the current one, `server/internal/rpc/migrate.go`). Lineage done (ADR 0019): the new Life is born to a living descendant of the age of parenthood (or one generation off when none is), with the father's surname and the parent's Wealth fifth; an open Gate re-reads the Kin before the lineage is taken, and the RPC refuses a lineage that is gone. Wave 5 is done.
 
 **Known gaps**
-- Rebirth into one's own lineage still reuses only its place and year. The new Life draws a fresh family.
-- Familiar Souls (9-3 review, low): a Rebirth Gate already open keeps the heir drawn when it opened, so a Soul whose lineage-holder Soul closes while it waits at the Gate can still choose that lineage; a Gate opened by a spend during Choose uses the Kin of the last batch (`server/internal/engine/soul.go` `lineageHeir`, `afterlife_money.go`).
 - Wall-time checks (`make check` budget, the balance run) swing with machine load; the balance run warns above 60 s and fails above 120 s.
 - `make check` takes about 33–36 s on an idle machine (budget 60 s) after the engine and `contentlint` tests went parallel (`t.Parallel()`; the frozen probes stay serial). The proof-path balance run in `make check-slow` takes ~105 s under parallel load (warns above 60 s, fails above 120 s); with the phase 9 pacing, variety and coverage checks the whole `tools/balancesim` slow package takes ~5 min, and `make check-slow` ~8 min.
 - Saved Lives and content versions: solved by ADR 0018 (a Soul on older content replays on the current one; wording changes move it silently, gameplay changes keep the start of its log that still plays and tell the player). Its log does not record the card of each answer, so the cut can come later than the first changed card.
@@ -146,11 +143,11 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 9b | Pixel-art scenes | Pixel-art diorama on canvas replacing the shadow-puppet SVG stage (ADR 0009); Life and Soul portraits in the identity block; work outfits by Occupation; art pass | 4 | ✅ |
 | 9c | UI redesign | Sổ Sinh Tử design system (ADR 0010, `docs/ui-design.md`): game-like landing, birth sequence, one-scroll play screen with HUD, mobile tab bar and desktop three columns, decision sheet with effect hints, death sequence, Chronicle; engine effect hints and income rank | 5 | ⏳ |
 | 9d | Offices | State and military Offices above the Occupations up to the head of state or party, the "Quan lộ" spend group, coups, revolution entry, an Office row for every Polity, ~100 cards, `balancesim -offices` (ADR 0017) | 6 | ✅ |
-| 9e | Saves and lineage (wave 5) | Souls move to new content (ADR 0018); rebirth into one's own lineage draws a family of that lineage; the Rebirth Gate re-checks its heir | 2 | ⏳ |
+| 9e | Saves and lineage (wave 5) | Souls move to new content (ADR 0018); rebirth into one's own lineage draws a family of that lineage; the Rebirth Gate re-checks its heir (ADR 0019) | 2 | ✅ |
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
 | | **Total** | | **148** | |
 
-Completed phase weight: 138 / 148 ≈ 93%. Phases 9d and 9e were added on 2026-11-29: Offices was in-flight work missing from the table, and wave 5 must land before phase 10. France (the 7th country) is After MVP item 3 and stays out of the table.
+Completed phase weight: 140 / 148 ≈ 95%. Phases 9d and 9e were added on 2026-11-29: Offices was in-flight work missing from the table, and wave 5 must land before phase 10. France (the 7th country) is After MVP item 3 and stays out of the table.
 
 ### Order and dependencies
 

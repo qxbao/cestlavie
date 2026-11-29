@@ -97,7 +97,7 @@ The game builds openly on 1in8b and must beat its UI (ADR 0010): its patterns, l
   - *Social ties.* After 60, no living spouse or partner, no living child, neither, and low Relations each multiply the hazard (capped), about one to one and a half years shorter for a Life with no ties.
   - Moments (`content/moments/illness.yml`) colour treatment, decline, survival, check-ups and loneliness; they read the facts. Assisted dying (ADR 0013 decision 10) will attach to this arc later.
 - Rare Anomalies (past-life memories, meeting familiar Souls, divine intervention), mostly triggered by Imprints.
-- Rebirth into one's own descendants or meeting old Souls is possible, rare and weighted; limited to the player's own Souls, no multiplayer in MVP.
+- Rebirth into one's own descendants or meeting old Souls is possible, rare and weighted; limited to the player's own Souls, no multiplayer in MVP. The new Life is born to a descendant of the age of parenthood (or one generation off when none is), carrying the lineage's surname and its simulated Wealth fifth; a Gate that waited re-reads the Kin before the lineage is taken (ADR 0019).
 
 ## Money, Occupations and spending
 

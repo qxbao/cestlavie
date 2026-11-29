@@ -159,35 +159,51 @@ func (ly *lineage) partner(c *content.Bundle, terr *content.Territory, year int,
 	return BirthParent{Name: name, BirthYear: birthYear, Faith: faith, Standing: standing}
 }
 
-// birthFamily selects a living descendant's household for the Rebirth Gate.
+// birthFamily selects the household a rebirth into the lineage is born into (ADR 0019). The parent is a
+// living descendant at the age of parenthood the simulation itself uses (ChildAge), so a newborn never has
+// a parent of 70 or of 12. When no descendant is of that age the Soul is born one generation off: a new
+// sibling of the youngest heirs (all of them still children), or a grandchild of the youngest heirs (all of
+// them past parenthood). The surname follows the father; the income fifth is the parent's simulated Wealth.
 func (ly *lineage) birthFamily(c *content.Bundle, terr *content.Territory, year int) BirthFamily {
-	for _, f := range ly.members {
-		if !f.Alive || f.Generation < 1 || f.Age < 18 {
+	lo, hi := c.Afterlife.Cycle.Lineage.ChildAge[0], c.Afterlife.Cycle.Lineage.ChildAge[1]
+	fifth := func(f Figure) int { return min(fifths, f.Wealth/20+1) }
+	youngest := -1
+	for i, f := range ly.members {
+		if !f.Alive || f.Generation < 1 {
 			continue
 		}
-		if f.Sex == "male" {
-			return BirthFamily{Father: f.parentAt(year), IncomeFifth: min(fifths, f.Wealth/20+1)}
+		if f.Age >= lo && f.Age <= hi {
+			if f.Sex == "male" {
+				return BirthFamily{Father: f.parentAt(year), IncomeFifth: fifth(f)}
+			}
+			father, married := ly.married[f.ID]
+			if !married {
+				father = ly.partner(c, terr, year, f)
+			}
+			return BirthFamily{Mother: f.parentAt(year), Father: father, IncomeFifth: fifth(f)}
 		}
-		father, married := ly.married[f.ID]
-		if !married {
-			father = ly.partner(c, terr, year, f)
+		if youngest < 0 || f.Age < ly.members[youngest].Age {
+			youngest = i
 		}
-		return BirthFamily{Mother: f.parentAt(year), Father: father, IncomeFifth: min(fifths, f.Wealth/20+1)}
+	}
+	if youngest < 0 {
+		return BirthFamily{}
+	}
+	f := ly.members[youngest]
+	if f.Age > hi { // a grandchild: a father in the middle of the age of parenthood, a child of the heir
+		age := (lo + hi) / 2
+		rng := newRand(mix(ly.nameSeed, f.ID, 17))
+		name := c.DrawName(rng, terr.ID, year-age, "male", ly.faith, ly.standing, f.BirthName)
+		return BirthFamily{Father: BirthParent{Name: name, BirthYear: year - age, Faith: ly.faith, Standing: ly.standing}, IncomeFifth: fifth(f)}
 	}
 	// A lineage of minors can welcome a new sibling through their paternal family.
-	for _, f := range ly.members {
-		if f.Alive && f.Generation > 0 {
-			if f.paternal != nil && f.paternal.Name.Surname != "" {
-				return BirthFamily{Father: *f.paternal, IncomeFifth: min(fifths, f.Wealth/20+1)}
-			}
-			rng := newRand(mix(ly.nameSeed, f.ID, 14))
-			age := f.Age + 25
-			name := c.DrawName(rng, terr.ID, year-age, "male", ly.faith, ly.standing, f.BirthName)
-			return BirthFamily{Father: BirthParent{Name: name, BirthYear: year - age, Faith: ly.faith, Standing: ly.standing},
-				IncomeFifth: min(fifths, f.Wealth/20+1)}
-		}
+	if f.paternal != nil && f.paternal.Name.Surname != "" {
+		return BirthFamily{Father: *f.paternal, IncomeFifth: fifth(f)}
 	}
-	return BirthFamily{}
+	rng := newRand(mix(ly.nameSeed, f.ID, 14))
+	age := f.Age + 25
+	name := c.DrawName(rng, terr.ID, year-age, "male", ly.faith, ly.standing, f.BirthName)
+	return BirthFamily{Father: BirthParent{Name: name, BirthYear: year - age, Faith: ly.faith, Standing: ly.standing}, IncomeFifth: fifth(f)}
 }
 
 // yield is the Veneration the living descendants give this year, and whether anyone alive still remembers
