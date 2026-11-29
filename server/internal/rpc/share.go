@@ -5,6 +5,7 @@ import (
 	"crypto/rand"
 	"encoding/json"
 	"errors"
+	"sync"
 
 	"connectrpc.com/connect"
 	"github.com/jackc/pgx/v5"
@@ -19,6 +20,31 @@ import (
 
 // The share's Chronicle supplies the cutoff year when this replay mode is stored.
 const shareThroughYear = "through_year"
+
+// sharedPages keeps the share pages already built. A page is a function of the share (its action log is cut at
+// ActionCount) and the content version, so it never goes stale; the cache only spares a public link from replaying
+// the whole Soul on every visit. It is cleared when full rather than ordered by use: a cold page costs one replay.
+type sharedPages struct {
+	mu    sync.Mutex
+	pages map[string]*pb.GetSharedLifeResponse
+}
+
+const maxSharedPages = 512
+
+func (c *sharedPages) get(key string) *pb.GetSharedLifeResponse {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	return c.pages[key]
+}
+
+func (c *sharedPages) put(key string, page *pb.GetSharedLifeResponse) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.pages == nil || len(c.pages) >= maxSharedPages {
+		c.pages = make(map[string]*pb.GetSharedLifeResponse)
+	}
+	c.pages[key] = page
+}
 
 func (s *Service) CreateLifeShare(ctx context.Context, req *connect.Request[pb.CreateLifeShareRequest]) (*connect.Response[pb.CreateLifeShareResponse], error) {
 	row, err := s.ownedRow(ctx, req.Msg.LifeId)
@@ -129,6 +155,10 @@ func (s *Service) GetSharedLife(ctx context.Context, req *connect.Request[pb.Get
 	if err != nil {
 		return nil, err
 	}
+	key := share.KeyHash + "/" + s.c.Version
+	if page := s.shared.get(key); page != nil {
+		return sharedResponse(page), nil
+	}
 	msg := &pb.GetSharedLifeResponse{Chronicle: &pb.ChronicleLife{}}
 	if err := protojson.Unmarshal(share.Chronicle, msg.Chronicle); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
@@ -157,9 +187,14 @@ func (s *Service) GetSharedLife(ctx context.Context, req *connect.Request[pb.Get
 			msg.Replay.Deeds = append(msg.Replay.Deeds, deedPB(deed))
 		}
 	}
-	response := connect.NewResponse(msg)
+	s.shared.put(key, msg)
+	return sharedResponse(msg), nil
+}
+
+func sharedResponse(page *pb.GetSharedLifeResponse) *connect.Response[pb.GetSharedLifeResponse] {
+	response := connect.NewResponse(page)
 	response.Header().Set("Cache-Control", "private, no-store")
-	return response, nil
+	return response
 }
 
 func (s *Service) ReplaySharedLife(ctx context.Context, req *connect.Request[pb.ReplaySharedLifeRequest]) (*connect.Response[pb.StartLifeResponse], error) {

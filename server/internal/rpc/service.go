@@ -61,6 +61,7 @@ type Service struct {
 	c        *content.Bundle
 	accounts *Accounts
 	pool     *pgxpool.Pool // runs multi-step writes in one transaction; nil in tests without a database pool
+	shared   sharedPages   // share pages already built (GetSharedLife)
 }
 
 // NewHandler returns the path and http.Handler of LifeService (with guest auth attached).
@@ -70,7 +71,7 @@ func NewHandler(q *store.Queries, c *content.Bundle, accounts ...*Accounts) (str
 		s.accounts, s.pool = accounts[0], accounts[0].pool
 	}
 	return cestlaviev1connect.NewLifeServiceHandler(s, connect.WithInterceptors(hideInternal(), s.auth()),
-		connect.WithReadMaxBytes(maxRequestBytes))
+		connect.WithReadMaxBytes(maxRequestBytes), connect.WithRecover(recoverPanic))
 }
 
 // hideInternal logs the cause of an Internal error and sends the client a fixed message, so database and replay
@@ -86,6 +87,13 @@ func hideInternal() connect.Interceptor {
 			return res, err
 		}
 	})
+}
+
+// recoverPanic turns a panic in a handler (a replay that trips on changed content) into an Internal error for that
+// request, logged with its value.
+func recoverPanic(ctx context.Context, spec connect.Spec, _ http.Header, p any) error {
+	slog.ErrorContext(ctx, "rpc panic", "procedure", spec.Procedure, "panic", p)
+	return connect.NewError(connect.CodeInternal, errors.New("internal error"))
 }
 
 // inTx runs f on queries bound to one transaction (rolled back when f fails), or on the plain queries when the
