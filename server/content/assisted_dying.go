@@ -66,6 +66,12 @@ func (b *Bundle) checkAssistedDying(e *Event) []error {
 		if o.Death == "" {
 			return
 		}
+		if o.Death == ExecutionCause { // the state's doing, not the player's: only with the loss of an Office
+			if !o.Bad || o.Office == nil || o.Office.Do != OfficeLose {
+				bad("death %q needs a bad outcome that also loses the Office (office: {do: lose})", o.Death)
+			}
+			return
+		}
 		dying++
 		if o.Death != AssistedDyingCause {
 			bad("death %q is not allowed: only %q ends a Life by choice", o.Death, AssistedDyingCause)

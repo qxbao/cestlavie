@@ -27,7 +27,12 @@ const (
 	OfficePromote = "promote"
 	OfficeDemote  = "demote"
 	OfficeLose    = "lose"
+	OfficeSeize   = "seize" // a won Coup: the top Office of the politics track, held by way "coup"
 )
+
+// ExecutionCause is the death of a Life put to death by the state: allowed only on a bad outcome that also ends
+// its Office (a failed Coup, a purge), never as a choice the player makes for themselves.
+const ExecutionCause = "execution"
 
 // OfficeBook is offices.yml.
 type OfficeBook struct {
@@ -50,6 +55,15 @@ type OfficeRules struct {
 	Locked    string       `yaml:"locked"`     // the line shown when a row closes Offices to the Life's sex
 	Lines     OfficeLines  `yaml:"lines"`      // the ledger lines of the system
 	PriceStep float64      `yaml:"price_step"` // added to the price for each rank above the first, in median-income years
+	Coup      OfficeCoup   `yaml:"coup"`
+}
+
+// OfficeCoup says who may attempt a Coup where a row allows one: a holder of the army track at rung ArmyRank or
+// above (1-based), or of the politics track at PoliticsRank or above with Power at least Power.
+type OfficeCoup struct {
+	ArmyRank     int `yaml:"army_rank"`
+	PoliticsRank int `yaml:"politics_rank"`
+	Power        int `yaml:"power"`
 }
 
 // OfficeGroup is the Spend & invest group the bids are shown in.
@@ -108,6 +122,7 @@ type OfficeLines struct {
 	Demoted   string `yaml:"demoted"`
 	Promoted  string `yaml:"promoted"`
 	Chance    string `yaml:"chance"` // the hint under a bid row (%s is the odds label)
+	Seized    string `yaml:"seized"`
 }
 
 // OfficeWay is the bid row of a way up: its verb and the line under it.
@@ -173,6 +188,7 @@ type OfficeEnv struct {
 	Top   bool   `expr:"top"`  // the highest rung of the track
 	Way   string `expr:"way"`
 	Years int    `expr:"years"`
+	Coup  bool   `expr:"coup"` // the row allows a Coup and the Life's Office and Power qualify (rules.coup)
 }
 
 // Track returns the ladder of track.
@@ -248,7 +264,7 @@ func (b *Bundle) loadOffices(raw []byte, bad func(error)) {
 	}
 	l := r.Lines
 	for name, line := range map[string]string{"won": l.Won, "failed": l.Failed, "reelected": l.Reelected, "voted_out": l.Voted,
-		"term_limit": l.TermLimit, "retired": l.Retired, "fallen": l.Fallen, "lost": l.Lost, "demoted": l.Demoted, "promoted": l.Promoted, "chance": l.Chance} {
+		"term_limit": l.TermLimit, "retired": l.Retired, "fallen": l.Fallen, "lost": l.Lost, "demoted": l.Demoted, "promoted": l.Promoted, "chance": l.Chance, "seized": l.Seized} {
 		if line == "" {
 			bad(fmt.Errorf("rules.lines.%s is missing", name))
 		}
@@ -260,6 +276,11 @@ func (b *Bundle) loadOffices(raw []byte, bad func(error)) {
 	}
 	if r.Dark.Title == "" || r.Dark.Deed == "" {
 		bad(fmt.Errorf("rules.dark needs a title and a deed"))
+	}
+	for _, d := range []string{r.Dark.Deed, r.Honest.Deed} {
+		if d != "" && !slices.Contains(b.Life.Deeds, d) {
+			bad(fmt.Errorf("unknown deed %q", d))
+		}
 	}
 	for i, g := range book.Gates {
 		if g.Track != TrackPolitics && g.Track != TrackArmy || len(g.Occupations) == 0 && !g.Business {
@@ -329,12 +350,12 @@ func (o *OfficeHook) check(b *Bundle) error {
 		if o.Track != TrackPolitics && o.Track != TrackArmy || o.Rank < 0 {
 			return fmt.Errorf("office enter needs a track (politics or army) and a rank of 1 or more, or none")
 		}
-	case OfficePromote, OfficeDemote, OfficeLose:
+	case OfficePromote, OfficeDemote, OfficeLose, OfficeSeize:
 		if o.Track != "" || o.Rank != 0 {
 			return fmt.Errorf("office %s takes no track or rank", o.Do)
 		}
 	default:
-		return fmt.Errorf("office do %q is not enter, promote, demote or lose", o.Do)
+		return fmt.Errorf("office do %q is not enter, promote, demote, lose or seize", o.Do)
 	}
 	if b.Offices == nil {
 		return fmt.Errorf("office hook without offices.yml")

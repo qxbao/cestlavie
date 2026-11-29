@@ -1,5 +1,5 @@
-# yaml-language-server: $schema=schema/offices.schema.json
 # TEST FIXTURE: an Office table with a crossing inside one track.
+# yaml-language-server: $schema=schema/offices.schema.json
 # Offices (ADR 0017): positions of state power on a ladder above the Occupations, one row per Polity (or per span of
 # years inside it). A Life at the top rank of a gate Occupation bids for the first Office from the Spend & invest
 # group below, then for each next one; every bid is one attempt a year and may fail. Prices are in years of the
@@ -22,6 +22,9 @@ rules:
   honest: { years: 4, heat_below: 25, deed: honest_service }
   retire: 70
   price_step: 0.6
+  # Who may attempt a Coup where a row sets coup: true (content/events/office_coup.yml): a general (army rung 2 or
+  # above) or a holder of politics rung 4 or above with Power 50 or more.
+  coup: { army_rank: 2, politics_rank: 4, power: 50 }
   locked: Thời này chưa có chỗ cho phụ nữ ở chốn quan trường.
   lines:
     won: "Bạn nhận chức %s."
@@ -36,6 +39,7 @@ rules:
     demoted: "Bạn bị giáng xuống làm %s."
     promoted: "Bạn được đưa lên làm %s."
     chance: "Cơ hội: %s."
+    seized: "Bạn nắm lấy chính quyền và lên làm %s."
 
 ways:
   election: { title: Vận động tranh cử, text: "Bạn bỏ tiền in truyền đơn, đi gặp cử tri và lo bộ máy vận động." }

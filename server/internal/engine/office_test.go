@@ -97,3 +97,65 @@ func TestOfficeBidsClimbAndAHookDemotes(t *testing.T) {
 		t.Errorf("replayed Office %s, want %s", got, want)
 	}
 }
+
+// A Coup (ADR 0017, fixture testdata/fixture-office/events/fx_coup.yml plus the shipped chain in
+// content/events/office_coup.yml): only a general of a Polity whose row allows coups draws the plot card; a strike
+// that works puts the Life in the top politics Office by way "coup", and one that fails, followed by surrender,
+// ends in prison or execution and without the Office.
+func TestCoupSeizesTheTopOfficeOrEndsTheOffice(t *testing.T) {
+	t.Parallel()
+	files := shippedContent(t)
+	for name := range milestoneFiles {
+		delete(files, name)
+	}
+	c := fixtureBundle(t, files, os.DirFS("testdata/fixture-office"))
+	birth := engine.Birth{Year: 1920, Territory: "vietnam_south"}
+	// strike drives a seed to the strike card and answers it; ok reports whether the plot got that far.
+	strike := func(seed uint64) (*engine.Soul, bool) {
+		s, err := engine.StartSoul(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, ok := driveTo(t, s, nil, "coup_strike"); !ok {
+			return nil, false
+		}
+		if _, err := s.Choose("strike"); err != nil {
+			t.Fatal(err)
+		}
+		return s, true
+	}
+	seized := func(s *engine.Soul) bool { o := s.Life().Work().Office; return o != nil && o.Top && o.Track == "politics" }
+	won, ok := seedsearch.First(1, 300, func(seed uint64) bool { s, ok := strike(seed); return ok && seized(s) })
+	if !ok {
+		t.Fatal("no seed's coup seizes the top Office")
+	}
+	if s, _ := strike(won); s.Life().Work().Office.Title != "Tổng thống" {
+		t.Errorf("the coup seized %q, want the top of the rvn politics track", s.Life().Work().Office.Title)
+	}
+	lost, ok := seedsearch.First(1, 300, func(seed uint64) bool { s, ok := strike(seed); return ok && !seized(s) })
+	if !ok {
+		t.Fatal("no seed's coup fails")
+	}
+	s, _ := strike(lost)
+	if _, ok := driveTo(t, s, nil, "coup_exposed"); !ok {
+		t.Fatal("a failed strike is not followed by the exposure card")
+	}
+	if _, err := s.Choose("surrender"); err != nil {
+		t.Fatal(err)
+	}
+	if s.Life().Work().Office != nil {
+		t.Error("the Office survived a failed coup")
+	}
+	if s.Stage() == engine.StageLife && !hasFact(s.Life(), "in_prison") {
+		t.Error("a surrendered plotter is neither in prison nor executed")
+	}
+}
+
+func hasFact(l *engine.Life, id string) bool {
+	for _, f := range l.Facts() {
+		if f.ID == id {
+			return true
+		}
+	}
+	return false
+}

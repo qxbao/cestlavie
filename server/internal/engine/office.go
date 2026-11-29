@@ -63,6 +63,10 @@ func (l *Life) setOfficeEnv(env *content.Env, year int) {
 	ladder := o.row.Track(o.track)
 	env.Office = content.OfficeEnv{ID: ladder[o.rank].ID, Track: o.track, Rank: o.rank + 1, Top: o.rank == len(ladder)-1,
 		Way: o.way, Years: year - o.since + 1}
+	if c := l.c.Offices.Rules.Coup; o.row.Coup && o.row == l.officeRow(year) && o.way != content.WayCoup {
+		env.Office.Coup = o.track == content.TrackArmy && c.ArmyRank > 0 && o.rank+1 >= c.ArmyRank ||
+			o.track == content.TrackPolitics && c.PoliticsRank > 0 && o.rank+1 >= c.PoliticsRank && l.stats.Power >= c.Power
+	}
 }
 
 // OfficeHeld returns the Office the Life holds, nil without one.
@@ -345,6 +349,14 @@ func (l *Life) hookOffice(h *content.OfficeHook, e *Entry) {
 		}
 	case content.OfficeLose:
 		l.leaveOffice(lines.Lost, e)
+	case content.OfficeSeize:
+		row := l.officeRow(l.year)
+		if row == nil || !o.held() {
+			return
+		}
+		top := len(row.Politics) - 1
+		l.takeOffice(row, content.TrackPolitics, top, content.WayCoup, o.dark, l.year+1)
+		e.Text = joinLines(e.Text, fmt.Sprintf(lines.Seized, row.Politics[top].Title))
 	}
 }
 

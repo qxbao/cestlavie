@@ -21,6 +21,9 @@ rules:
   honest: { years: 4, heat_below: 25, deed: honest_service }
   retire: 70
   price_step: 0.6
+  # Who may attempt a Coup where a row sets coup: true (content/events/office_coup.yml): a general (army rung 2 or
+  # above) or a holder of politics rung 4 or above with Power 50 or more.
+  coup: { army_rank: 2, politics_rank: 4, power: 50 }
   locked: Thời này chưa có chỗ cho phụ nữ ở chốn quan trường.
   lines:
     won: "Bạn nhận chức %s."
@@ -35,6 +38,7 @@ rules:
     demoted: "Bạn bị giáng xuống làm %s."
     promoted: "Bạn được đưa lên làm %s."
     chance: "Cơ hội: %s."
+    seized: "Bạn nắm lấy chính quyền và lên làm %s."
 
 ways:
   election: { title: Vận động tranh cử, text: "Bạn bỏ tiền in truyền đơn, đi gặp cử tri và lo bộ máy vận động." }
@@ -117,3 +121,24 @@ polities:
       - { id: joint_chiefs, title: Chủ tịch Hội đồng Tham mưu trưởng Liên quân, pay: 3.4, min_years: 3 }
     crossings:
       - { from: general, to: president }
+
+  - polity: rvn
+    way: election
+    coup: true
+    politics:
+      - { id: district_chief, title: Quận trưởng, pay: 1.5, min_years: 0, price: 1.0 }
+      - { id: province_chief, title: Tỉnh trưởng, pay: 1.9, min_years: 2 }
+      - { id: deputy, title: Dân biểu Hạ viện, pay: 2.2, min_years: 2, term: 4 }
+      - { id: minister, title: Tổng trưởng, pay: 2.8, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.2, min_years: 2 }
+      - { id: vice_president, title: Phó Tổng thống, pay: 3.4, min_years: 2, term: 4 }
+      - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 4, terms: 2 }
+    army:
+      - { id: colonel, title: Đại tá, pay: 1.6, min_years: 0, price: 1.0 }
+      - { id: brigadier_general, title: Chuẩn tướng, pay: 2.0, min_years: 2 }
+      - { id: major_general, title: Thiếu tướng, pay: 2.4, min_years: 2 }
+      - { id: lieutenant_general, title: Trung tướng, pay: 2.8, min_years: 2 }
+      - { id: chief_of_staff, title: Đại tướng · Tổng Tham mưu trưởng, pay: 3.2, min_years: 3 }
+    crossings:
+      - { from: lieutenant_general, to: president }
+      - { from: major_general, to: minister }
