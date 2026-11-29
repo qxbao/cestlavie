@@ -25,7 +25,7 @@
   status: reviewed
   scene: [hearth, night]
   title: "Người thân nhiễm bệnh"
-  text: "Người thân sống chung nhà với bạn bắt đầu sốt cao và ho khan. Bệnh viện quá tải, y tá bảo hãy chăm sóc ở nhà."
+  text: "Người thân trong nhà bắt đầu sốt cao, ho khan; bệnh viện quá tải nên nhân viên y tế dặn tự chăm ở nhà."
   when: "age>=14"
   scenario: new_pandemic
   weight: 3
@@ -35,19 +35,19 @@
       label: "Ở nhà chăm sóc người thân"
       outcomes:
         - weight: 2
-          text: "Bạn thức trắng mấy đêm liền lau người, đút từng thìa cháo. Người thân dần hồi phục, còn bạn lả đi vì kiệt sức."
+          text: "Bạn thức trắng mấy đêm liền lau mát, đút từng thìa cháo; người thân dần hồi phục, còn bạn lả đi vì kiệt sức."
           effects: { relations: 5, health: -4, happiness: 1 }
         - weight: 1
           bad: true
           odds:
             - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
-          text: "Bạn lây bệnh từ người thân. Nằm liệt giường nhiều ngày, bạn mới hiểu thế nào là yếu ớt."
+          text: "Bạn bị lây bệnh, nằm liệt giường nhiều ngày liền, người rã rời không nhấc nổi tay."
           effects: { health: -10, relations: 3, happiness: -3 }
     - id: isolate
       label: "Cách ly người thân, nhờ người ngoài chăm giúp"
       outcomes:
         - weight: 1
-          text: "Bạn giữ được khoảng cách an toàn và thường xuyên gọi hỏi thăm. Người thân qua khỏi, nhưng bạn vẫn áy náy vì không ở bên cạnh."
+          text: "Bạn giữ khoảng cách an toàn và gọi hỏi thăm mỗi ngày; người thân qua khỏi, nhưng những ngày cách biệt vẫn khiến bạn nặng lòng."
           effects: { health: 0, happiness: -2, relations: 1 }
 
 - id: future_pandemic_school_closed
@@ -72,7 +72,7 @@
   status: reviewed
   scene: [city, day]
   title: "Đợt tiêm chủng mới"
-  text: "Vắc-xin chống đại dịch bắt đầu được phát cho từng nhóm tuổi. Khu phố dán thông báo ngày bạn đến lượt."
+  text: "Vắc-xin phòng dịch bắt đầu được phân bổ theo độ tuổi; bảng tin khu phố vừa dán lịch đến lượt bạn."
   when: "age>=12"
   scenario: new_pandemic
   weight: 3
@@ -94,10 +94,10 @@
           bad: true
           odds:
             - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
-          text: "Bạn chần chừ quá lâu và nhiễm bệnh trước khi kịp tiêm. Bạn ốm khá nặng nhiều ngày."
+          text: "Chần chừ quá lâu, bạn nhiễm bệnh trước khi kịp tiêm và nằm ốm nặng suốt nhiều ngày."
           effects: { health: -8, happiness: -3 }
         - weight: 2
-          text: "Dịch dần lắng xuống, bạn đỡ phải lo. Nhưng đôi khi bạn vẫn tự hỏi liệu mình đã quyết định đúng."
+          text: "Dịch dần lắng xuống giúp bạn thở phào, dù thỉnh thoảng vẫn gợn lên chút băn khoăn."
           effects: { happiness: -1 }
 
 - id: future_pandemic_aftermath

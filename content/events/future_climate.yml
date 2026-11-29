@@ -119,22 +119,22 @@
       label: "Đổi sang giống chịu mặn hoặc nuôi tôm"
       outcomes:
         - weight: 2
-          text: "Vụ đầu còn vất vả, nhưng đến vụ sau bạn đã quen tay. Thu nhập tuy khác xưa nhưng vẫn đủ sống."
+          text: "Vụ đầu còn chật vật, sang vụ sau bạn đã quen tay; thu nhập tuy đổi khác nhưng vẫn đủ trang trải."
           effects: { money: 0.2, knowledge: 2, health: -1 }
         - weight: 1
           bad: true
           odds:
             - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
-          text: "Giống mới không chịu đất; vốn liếng đổ xuống sông, bạn đành vay mượn thêm."
+          text: "Giống mới không hợp đất, vốn liếng trôi sạch theo con nước, bạn đành đi vay thêm."
           effects: { money: -0.6, happiness: -3 }
     - id: hold
-      label: "Giữ nguyên ruộng, hy vọng mùa sau"
+      label: "Giữ ruộng lúa, trông chờ mùa sau"
       outcomes:
         - weight: 1
           bad: true
           odds:
             - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
-          text: "Mùa sau nước mặn còn vào sâu hơn. Ruộng nhà bạn gần như mất trắng."
+          text: "Mùa sau nước mặn còn lấn sâu hơn, ruộng nhà bạn coi như mất trắng."
           effects: { money: -0.8, happiness: -4 }
 
 - id: future_sea_flooded_street
@@ -158,7 +158,7 @@
   status: reviewed
   scene: [village, flood, day]
   title: "Làng bắt đầu dọn đi"
-  text: "Hết nhà này đến nhà khác trong làng đóng cửa, chuyển lên vùng đất cao hơn. Hôm nay đến lượt nhà bên cạnh bạn."
+  text: "Hết nhà này đến nhà khác trong xóm đóng cửa chuyển lên vùng cao; hôm nay đến lượt nhà hàng xóm sát vách."
   when: "age>=14"
   scenario: rising_seas
   weight: 3
@@ -168,22 +168,22 @@
       label: "Chuyển đi theo mọi người"
       outcomes:
         - weight: 2
-          text: "Bạn bắt đầu lại ở nơi đất cao, xa mồ mả tổ tiên. Chỗ mới lạ lẫm nhưng an toàn hơn."
+          text: "Bạn lên vùng đất cao dựng lại cơ ngơi, xa mồ mả tổ tiên; chỗ mới lạ lẫm nhưng yên thân hơn."
           effects: { money: -0.3, happiness: -3, health: 1, relations: -1 }
         - weight: 1
-          text: "Bà con cùng làng vẫn ở gần nhau, cùng dựng lại xóm mới. Nỗi nhớ quê vơi đi phần nào."
+          text: "Bà con cùng làng dọn đi quây quần một khu, chung tay dựng xóm mới nên nỗi nhớ quê cũng vơi bớt."
           effects: { relations: 3, happiness: -1, money: -0.2 }
     - id: stay
       label: "Ở lại giữ nhà và mồ mả"
       outcomes:
         - weight: 2
-          text: "Bạn nâng nền nhà, đắp bờ bao quanh. Cuộc sống nhọc nhằn hơn nhưng bạn không phải rời quê."
+          text: "Bạn tốn công nâng nền, đắp bờ bao quanh nhà; sống nhọc nhằn hơn nhưng giữ được đất tổ."
           effects: { money: -0.5, happiness: 1, health: -2 }
         - weight: 1
           bad: true
           odds:
             - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
-          text: "Đợt triều cao kỷ lục đánh vỡ bờ bao. Bạn mất quá nửa đồ đạc, phải bồng bế chạy lũ giữa đêm."
+          text: "Đợt triều cường kỷ lục đánh vỡ bờ bao, cuốn mất quá nửa đồ đạc, bạn phải chạy lũ giữa đêm."
           effects: { money: -0.8, health: -6, happiness: -5 }
 
 - id: future_sea_dike_work
@@ -251,7 +251,7 @@
   status: reviewed
   scene: [market, famine, day]
   title: "Giá lương thực tăng vọt"
-  text: "Kho lương cạn đáy. Giá một bát cơm bằng cả bữa ăn của mấy ngày trước, người ta xì xào về chuyện tích trữ."
+  text: "Kho lương cạn đáy, giá một bát cơm đắt bằng cả bữa ăn mấy hôm trước; ngoài chợ người ta bắt đầu xì xào chuyện găm hàng."
   when: "age>=14"
   scenario: great_drought
   weight: 3
@@ -261,19 +261,19 @@
       label: "Chia bớt lương thực cho hàng xóm"
       outcomes:
         - weight: 1
-          text: "Cả xóm cùng nấu chung nồi cháo loãng. Ai cũng đói nhưng không ai bị bỏ lại phía sau."
+          text: "Cả xóm góp gạo nấu chung nồi cháo loãng, bụng vẫn đói nhưng tình nghĩa giữ được qua cơn ngặt."
           effects: { relations: 5, happiness: 2, health: -2, money: -0.2 }
     - id: hoard
-      label: "Tích trữ cho gia đình mình"
+      label: "Găm hàng giữ cho nhà mình"
       outcomes:
         - weight: 2
-          text: "Nhà bạn đủ ăn qua cơn ngặt, nhưng mỗi lần ngang cổng hàng xóm, họ đều ngoảnh mặt tránh ánh nhìn."
+          text: "Nhà bạn đủ ăn qua cơn đói, nhưng mỗi lần chạm mặt ngoài ngõ, hàng xóm đều ngoảnh đi."
           effects: { health: 1, relations: -5, money: -0.1 }
         - weight: 1
           bad: true
           odds:
             - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
-          text: "Chuyện tích trữ bị lộ, đám đông giận dữ kéo đến. Bạn phải nhượng lại phần lớn số lương thực."
+          text: "Chuyện găm hàng bị lộ, đám đông kéo đến vây kín cổng, ép bạn nhượng lại phần lớn số lương thực."
           effects: { relations: -6, money: -0.4, heat: 6 }
 
 - id: future_drought_exodus

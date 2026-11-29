@@ -16,7 +16,7 @@
       label: "Rủ chơi cùng"
       outcomes:
         - weight: 4
-          text: "Hai đứa chơi đến khi trời tối. Từ hôm đó, {friend} thành người bạn mà bạn muốn kể mọi chuyện."
+          text: "Hai đứa chơi đến tận tối mịt. Từ hôm đó, có chuyện gì bạn cũng muốn kể cho {friend} nghe."
           effects: { happiness: 2 }
           figures: [{ role: friend, attachment: 55, loyalty: 70 }]
           odds:
@@ -31,7 +31,7 @@
       label: "Đứng nhìn từ xa"
       outcomes:
         - weight: 1
-          text: "Bạn nép sau cánh cửa cho đến khi đứa trẻ bỏ đi. Lát sau bạn thấy hơi buồn mà không rõ vì sao."
+          text: "Bạn nép sau cánh cửa cho đến khi đứa trẻ bỏ đi. Lát sau trong lòng bỗng hẫng đi một nhịp, chẳng rõ vì sao."
 
 - id: kin_teen_friend
   status: reviewed
@@ -116,7 +116,7 @@
 - id: kin_reconcile_friend
   status: reviewed
   title: "Chuyện cũ với người bạn"
-  text: "Nhiều năm rồi bạn và người bạn cũ không nói chuyện. Hôm nay, tình cờ có người nhắc đến tên người ấy; bạn nhận ra mình vẫn còn nhớ."
+  text: "Nhiều năm rồi bạn và người bạn cũ không nói chuyện. Hôm nay, tình cờ có người nhắc đến tên, bao chuyện cũ bỗng ùa về."
   when: "kin.estranged.friend > 0"
   scene: [hearth]
   weight: 1
@@ -133,7 +133,7 @@
             - { when: "kin.close.friend > 0", mult: 1.5, why: "tình bạn ấy từng rất sâu đậm" }
         - weight: 1
           bad: true
-          text: "Bạn liên lạc, nhưng người bạn chỉ đáp lại lạnh nhạt. Có những vết nứt cần thêm thời gian."
+          text: "Bạn gửi lời hỏi thăm, nhưng người kia chỉ đáp lại nhạt nhẽo. Có những vết nứt còn cần thêm thời gian."
           effects: { happiness: -1 }
           plan: { event: kin_reconcile_friend, in_years: 3 }
           odds:
@@ -234,7 +234,7 @@
       label: "Chưa sẵn sàng"
       outcomes:
         - weight: 1
-          text: "Bạn gạt tin nhắn đi. Có những vết thương cần nhiều thời gian hơn bạn tưởng."
+          text: "Bạn bỏ qua lời nhắn ấy. Có những vết thương cần nhiều thời gian hơn bạn tưởng."
 
 - id: kin_sibling_quarrel
   status: reviewed

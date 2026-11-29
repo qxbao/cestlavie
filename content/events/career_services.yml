@@ -62,7 +62,7 @@
       label: Cho gối nợ
       outcomes:
         - weight: 2
-          text: Hàng bán chạy, họ trả đủ và còn giữ bạn làm mối chính cho những chuyến sau.
+          text: Hàng bán chạy, họ trả đủ vốn lãi, giữ bạn làm mối ruột cho những chuyến sau.
           effects: { money: 0.4, relations: 1 }
           skills: { commerce: 1 }
           deeds: [trade]
@@ -70,15 +70,15 @@
             - { when: 'recession', mult: 0.7, why: "kinh tế đang khó, hàng khó bán và ai cũng túng tiền" }
         - weight: 1
           bad: true
-          text: Hàng ế, họ biệt tăm. Món nợ nằm lại trong sổ của bạn.
+          text: Hàng ế, họ lặn mất tăm. Khoản nợ nằm chết trong cuốn sổ.
           effects: { money: -0.5 }
           odds:
             - { when: 'recession', mult: 1.4, why: "kinh tế đang khó, hàng khó bán và ai cũng túng tiền" }
     - id: refuse
-      label: Đòi trả tiền trước rồi mới giao hàng
+      label: Đòi tiền mặt mới giao hàng
       outcomes:
         - weight: 1
-          text: Họ càu nhàu nhưng vẫn trả. Mối quan hệ nguội đi đôi chút.
+          text: Họ càu nhàu rồi cũng móc tiền trả. Từ đó đôi bên giữ kẽ hơn.
           effects: { money: 0.1, relations: -1 }
 - id: work_wholesale_trade_long_haul
   status: reviewed
@@ -163,29 +163,29 @@
 - id: work_corrupt_office_envelope
   status: reviewed
   title: Phong bì đặt sẵn
-  text: Một người đến xin việc gấp, để lại phong bì dưới xấp giấy tờ rồi đi nhanh ra cửa.
+  text: Một người đến nộp hồ sơ xin việc gấp, lén nhét chiếc phong bì dưới xấp giấy rồi bước vội ra cửa.
   scene: [day, envelope]
   weight: 1
   once: true
   choices:
     - id: pocket
-      label: Nhận và giải quyết sớm
+      label: Cất phong bì, giải quyết sớm
       outcomes:
         - weight: 2
-          text: Việc xong trong ngày, người kia mừng ra mặt. Bạn có thêm một món tiền.
+          text: Hồ sơ xong ngay trong ngày, người kia mừng ra mặt. Túi bạn dày thêm một khoản.
           effects: { money: 0.4, heat: 4 }
           deeds: [bribery]
           odds:
             - { when: 'gini >= 0.45', mult: 1.2, why: "nơi giàu nghèo cách xa, chuyện phong bì đã thành quen" }
         - weight: 1
           bad: true
-          text: Đồng nghiệp trông thấy, họ chưa nói gì nhưng từ đó cứ ngầm để ý bạn.
+          text: Đồng nghiệp trông thấy. Họ không nói ra, nhưng từ đó cứ ngầm dò xét bạn.
           effects: { heat: 12, relations: -2 }
     - id: return
       label: Trả lại, làm đúng thủ tục
       outcomes:
         - weight: 1
-          text: Người kia ngượng ngùng nhận lại phong bì. Công việc đi đúng quy trình, hơi chậm.
+          text: Người kia ngượng nghịu cầm lại phong bì. Hồ sơ đi đúng quy trình, chậm hơn đôi chút.
           effects: { renown: 1, heat: -2 }
 - id: work_corrupt_office_audit
   status: reviewed
@@ -532,7 +532,7 @@
 - id: work_administrator_double_booking
   status: reviewed
   title: Hai cuộc họp một giờ
-  text: Hai trưởng phòng cùng đặt phòng họp vào một giờ và đều bảo việc của mình gấp hơn. Cả hai đang nhìn bạn chờ quyết định.
+  text: Hai trưởng phòng cùng đặt phòng họp một giờ, ai cũng bảo việc mình gấp. Cả hai đang nhìn bạn chờ phân xử.
   when: year >= 1940
   scene: [day, desk]
   weight: 1
@@ -542,7 +542,7 @@
       label: Dời một cuộc sang buổi chiều
       outcomes:
         - weight: 2
-          text: Một bên miễn cưỡng đồng ý. Cả hai cuộc họp đều diễn ra, không ai nổi giận.
+          text: Một bên miễn cưỡng nhường giờ. Hai cuộc họp đều êm xuôi, không ai mất mặt.
           effects: { renown: 1 }
           skills: { persuasion: 1 }
           deeds: [service]
@@ -550,13 +550,13 @@
             - { when: 'work_years >= 10', mult: 1.2, why: "bạn làm lâu năm, ai cũng nể lời bạn" }
         - weight: 1
           bad: true
-          text: Người bị dời cho là bạn thiên vị và nói với người khác như thế.
+          text: Người phải dời giờ cho rằng bạn thiên vị, đi đâu cũng kể lại chuyện đó.
           effects: { relations: -2, renown: -1 }
     - id: ask
       label: Đẩy cho cấp trên quyết
       outcomes:
         - weight: 1
-          text: Cấp trên giải quyết gọn, nhưng nhắc bạn lần sau tự xử lý những việc nhỏ.
+          text: Cấp trên xếp lịch gọn ơ, nhưng nhắc bạn lần sau đừng đẩy việc vặt lên trên.
           effects: { renown: -1 }
 - id: work_administrator_missing_report
   status: reviewed
@@ -905,7 +905,7 @@
 - id: work_unlicensed_lender_late_borrower
   status: reviewed
   title: Người vay trễ hạn
-  text: Một người vay của bạn đã trễ hạn hai tháng. Họ đến xin khất, bảo vợ con đang ốm.
+  text: Con nợ đã trễ hạn hai tháng, nay tìm đến xin khất vì vợ con đang ốm.
   scene: [day]
   weight: 1
   once: true
@@ -914,11 +914,11 @@
       label: Cho khất thêm một kỳ
       outcomes:
         - weight: 2
-          text: Người ấy trả đủ cả gốc lẫn lãi sau đó, và nhắc tên bạn với lòng biết ơn.
+          text: Ít lâu sau họ mang đủ gốc lẫn lãi tới trả, nhắc tên bạn với vẻ biết ơn.
           effects: { money: 0.2, renown: 1 }
         - weight: 1
           bad: true
-          text: Họ bỏ trốn, để lại món nợ trong sổ của bạn.
+          text: Họ cuốn gói bỏ trốn, để lại món nợ khó đòi trong sổ.
           effects: { money: -0.5 }
           odds:
             - { when: 'recession', mult: 1.4, why: "kinh tế đang khó, nhiều người không còn tiền để trả" }
@@ -926,16 +926,16 @@
       label: Cử người đến nhà đòi
       outcomes:
         - weight: 2
-          text: Người ấy chạy vạy mượn của người khác và trả bạn. Cả khu biết bạn không nương tay.
+          text: Họ phải chạy vạy vay chỗ khác đập sang. Cả khu đồn nhau bạn đòi nợ không nương tay.
           effects: { money: 0.4, renown: -2, underworld: 1, heat: 3 }
         - weight: 1
           bad: true
-          text: Chuyện đến tai chính quyền, bạn bị gọi lên hỏi về khoản vay ngoài sổ sách.
+          text: Chuyện lọt đến tai chính quyền, bạn bị gọi lên chất vấn về khoản vay ngoài luồng.
           effects: { heat: 15, renown: -3 }
 - id: work_unlicensed_lender_new_client
   status: reviewed
   title: Khách vay lạ mặt
-  text: Một người lạ xin vay món tiền lớn, hứa trả lãi cao gấp rưỡi mức thường. Họ không muốn nói vay để làm gì.
+  text: Một người lạ mặt hỏi vay món tiền lớn, chịu lãi gấp rưỡi nhưng nhất quyết giấu mục đích.
   scene: [day]
   weight: 1
   once: true
@@ -944,12 +944,12 @@
       label: Cho vay
       outcomes:
         - weight: 2
-          text: Người ấy trả đúng hẹn, lãi dày hơn mọi khoản khác.
+          text: Họ trả sòng phẳng đúng hẹn, tiền lãi dày hơn hẳn mọi mối khác.
           effects: { money: 0.7, heat: 3 }
           skills: { commerce: 1 }
         - weight: 1
           bad: true
-          text: Tiền biến mất cùng người ấy. Bạn mất cả vốn lẫn lãi.
+          text: Người ấy biến mất cùng số tiền, bạn mất trắng cả vốn lẫn lãi.
           effects: { money: -0.8 }
           odds:
             - { when: 'recession', mult: 1.3, why: "kinh tế đang khó, người vay túng thiếu dễ quỵt nợ" }
@@ -957,7 +957,7 @@
       label: Từ chối vì không rõ lai lịch
       outcomes:
         - weight: 1
-          text: Người lạ nhún vai rồi sang tiệm khác. Bạn giữ được vốn.
+          text: Khách lạ nhún vai bỏ sang tiệm khác. Bạn giữ trọn đồng vốn.
 
 - id: work_smuggling_broker_checkpoint
   status: reviewed
@@ -1066,17 +1066,17 @@
 
 - id: work_bribe_broker_refusing_official
   status: reviewed
-  title: Quan chức không chịu nhận
-  text: Một khách hàng trả tiền để bạn thu xếp với một viên chức, nhưng viên chức này lại bảo không nhận phong bì.
+  title: Viên chức từ chối phong bì
+  text: Khách đã ứng tiền nhờ bạn thu xếp cửa sau, nhưng vị viên chức kia lại thẳng thừng từ chối phong bì.
   scene: [day, envelope]
   weight: 1
   once: true
   choices:
     - id: sweeten
-      label: Tăng giá và tìm cách khác để dẫn tới
+      label: Tăng tiền, tìm đường khác
       outcomes:
         - weight: 2
-          text: Một món quà khác được nhận, việc xong xuôi. Khách trả bạn hậu hĩnh.
+          text: Bạn đổi sang món quà khác vừa ý hơn, việc trôi chảy. Khách trả công hậu hĩnh.
           effects: { money: 0.6, heat: 6 }
           skills: { persuasion: 1 }
           deeds: [bribery]
@@ -1084,14 +1084,14 @@
             - { when: 'gini >= 0.45', mult: 1.25, why: "nơi giàu nghèo cách xa, quà cáp dễ mở đường" }
         - weight: 1
           bad: true
-          text: Viên chức báo lên cấp trên. Cuộc điều tra bắt đầu lần ngược đến người môi giới.
+          text: Vị viên chức báo thẳng lên cấp trên. Người điều tra lần ngược dấu vết tới tận chỗ bạn.
           effects: { heat: 22, renown: -3 }
           then: arrest
     - id: drop
       label: Hoàn tiền cho khách
       outcomes:
         - weight: 1
-          text: Khách bực nhưng không có chứng cứ gì. Bạn thoát khỏi chuyện này.
+          text: Khách hậm hực nhận lại tiền nhưng chẳng có cớ gì làm khó. Bạn rút chân kịp lúc.
           effects: { money: -0.2, heat: -2 }
 - id: work_bribe_broker_client_talks
   status: reviewed
@@ -1604,7 +1604,7 @@
 - id: work_finance_officer_risky_loan
   status: reviewed
   title: Khoản vay rủi ro
-  text: Một khách quen xin vay khoản lớn cho dự án chưa rõ hiệu quả. Cấp trên ngầm khuyên bạn nên duyệt vì khách này quan trọng.
+  text: Một khách sộp xin vay khoản lớn cho dự án còn mập mờ. Cấp trên nháy mắt bảo nên duyệt vì khách có thế lực.
   when: year >= 1890
   scene: [day, desk, ledger]
   weight: 1
@@ -1614,14 +1614,14 @@
       label: Duyệt khoản vay
       outcomes:
         - weight: 2
-          text: Dự án chạy tốt, khoản vay được trả đúng hạn. Cấp trên ghi nhận.
+          text: Dự án sinh lời, khách trả nợ đúng hạn. Cấp trên gật gù hài lòng với bạn.
           effects: { renown: 1, money: 0.4 }
           skills: { commerce: 1 }
           odds:
             - { when: 'recession', mult: 0.7, why: "kinh tế đang khó, dự án khó có lãi" }
         - weight: 1
           bad: true
-          text: Dự án đổ bể, khoản vay thành nợ xấu và tên bạn nằm trong tờ trình duyệt.
+          text: Dự án vỡ trận, khoản vay hóa nợ xấu, chữ ký bạn nằm chình ình trên tờ trình duyệt.
           effects: { renown: -3, money: -0.4 }
           odds:
             - { when: 'recession', mult: 1.5, why: "kinh tế đang khó, dự án dễ đổ bể" }
@@ -1629,7 +1629,7 @@
       label: Chỉ duyệt một phần
       outcomes:
         - weight: 1
-          text: Khách phàn nàn nhưng nhận. Bạn giữ được an toàn cho khoản vay.
+          text: Khách cằn nhằn nhưng vẫn ký nhận. Khoản vay nằm trong ngưỡng an toàn.
           effects: { relations: -1 }
 - id: work_finance_officer_insider_tip
   status: reviewed

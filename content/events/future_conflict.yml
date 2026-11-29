@@ -42,7 +42,7 @@
   status: reviewed
   scene: [city, night, fire]
   title: "Đêm còi báo động"
-  text: "Còi báo động rú lên giữa đêm khuya. Những chấm sáng vạch ngang bầu trời, rồi tiếng nổ vọng lại từ phía xa."
+  text: "Còi báo động rú lên giữa đêm. Những vệt sáng xé ngang trời, rồi tiếng nổ dội về từ phía xa."
   when: "age>=5"
   scenario: regional_war
   weight: 3
@@ -55,14 +55,14 @@
       bad: true
       odds:
         - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
-      text: "Một quả rơi trúng khu bên cạnh. Mảnh vỡ văng tới, bạn bị thương, may mắn không nặng."
+      text: "Một quả nổ trúng khu bên cạnh. Mảnh vỡ văng tới làm bạn bị thương, may mà không nặng."
       effects: { health: -10, happiness: -5 }
 
 - id: future_war_conscription
   status: reviewed
   scene: [village, day, rifle]
   title: "Lệnh nhập ngũ khẩn"
-  text: "Lệnh động viên được dán khắp nơi, tên bạn nằm trong danh sách đợt này. Người thân kéo nhau đến, người khuyên đi, người khuyên trốn."
+  text: "Giấy gọi nhập ngũ dán khắp ngõ, tên bạn nằm ngay trong danh sách đợt này. Người thân kéo sang đầy nhà, kẻ khuyên đi, người bàn trốn."
   when: "age>=18 && age<=40"
   scenario: regional_war
   weight: 3
@@ -72,13 +72,13 @@
       label: "Nhập ngũ theo lệnh"
       outcomes:
         - weight: 2
-          text: "Bạn đi theo đơn vị, làm việc hậu cần phía sau. Gian khổ nhưng bạn trở về lành lặn khi chiến sự lắng xuống."
+          text: "Bạn theo đơn vị lo việc hậu cần tuyến sau. Vất vả nhưng rồi bạn cũng trở về lành lặn khi chiến sự lắng xuống."
           effects: { health: -4, power: 2, renown: 2 }
         - weight: 1
           bad: true
           odds:
             - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
-          text: "Đơn vị bạn bị đẩy ra tuyến đầu. Bạn trở về mang theo vết thương và những đêm mất ngủ."
+          text: "Đơn vị bạn bị điều ra tuyến đầu. Ngày trở về, bạn mang theo vết thương cùng những đêm mất ngủ."
           effects: { health: -14, happiness: -8, renown: 2 }
     - id: evade
       label: "Tìm cách tránh đi"
@@ -90,7 +90,7 @@
           bad: true
           odds:
             - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
-          text: "Chuyện bị phát giác. Bạn phải nộp phạt nặng và sống trong sự dè chừng của mọi người."
+          text: "Chuyện vỡ lở. Bạn phải nộp phạt nặng, đi đâu cũng gặp ánh mắt dè chừng."
           effects: { money: -0.8, heat: 10, relations: -5 }
 
 - id: future_war_ceasefire
@@ -141,23 +141,23 @@
   status: reviewed
   scene: [city, desk, day]
   title: "Nhà máy cắt giờ làm"
-  text: "Lệnh cấm vận chặn đường xuất khẩu của nhà máy lớn trong vùng. Ban quản lý thông báo cắt giảm giờ làm và nhân sự."
+  text: "Lệnh cấm vận bít đường xuất khẩu của nhà máy lớn trong vùng. Ban quản lý ra thông báo cắt giờ làm, giảm nhân sự."
   when: "age>=18 && age<=60"
   scenario: great_power_standoff
   weight: 3
   once: true
   choices:
     - id: stay
-      label: "Ở lại với phần lương giảm"
+      label: "Ở lại chịu giảm lương"
       outcomes:
         - weight: 2
-          text: "Bạn cố bám lấy việc làm. Đồng lương mỏng đi nhưng gia đình vẫn có bữa cơm đều đặn."
+          text: "Bạn cố bám trụ lại xưởng. Đồng lương teo đi nhưng nhà vẫn giữ được bữa cơm đều đặn."
           effects: { money: -0.3, happiness: -2 }
         - weight: 1
           bad: true
           odds:
             - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
-          text: "Đợt cắt giảm sau đó lấy luôn chỗ của bạn. Bạn phải tìm việc từ đầu."
+          text: "Đến đợt cắt giảm kế tiếp, tên bạn cũng có trong danh sách. Bạn đành đi tìm việc lại từ đầu."
           effects: { money: -0.6, happiness: -5 }
     - id: switch
       label: "Tìm nghề khác"
@@ -209,7 +209,7 @@
       label: "Từ chối, giữ nghề chính"
       outcomes:
         - weight: 1
-          text: "Bạn lắc đầu. Người kia nhún vai bỏ đi, bạn tiếp tục kiếm sống đủ đầy theo cách của mình."
+          text: "Bạn lắc đầu. Người kia nhún vai bỏ đi, bạn quay lại với công việc thường ngày."
           effects: { happiness: 2 }
 
 - id: future_standoff_thaw
@@ -250,7 +250,7 @@
           bad: true
           odds:
             - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
-          text: "Quầy đóng cửa ngay trước mặt bạn. Phần tiền còn lại bị đóng băng không biết bao giờ mới lấy ra được."
+          text: "Cửa quầy sập xuống ngay trước mặt bạn. Số tiền còn lại bị kẹt cứng, chẳng biết ngày nào mới rút ra nổi."
           effects: { money: -0.8, happiness: -5 }
     - id: wait
       label: "Bình tĩnh chờ xem"
@@ -259,7 +259,7 @@
           bad: true
           odds:
             - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
-          text: "Ngân hàng sụp đổ vài ngày sau. Phần tiết kiệm của bạn bị cắt đi một nửa."
+          text: "Vài ngày sau ngân hàng vỡ nợ. Khoản tiền gửi của bạn bị cắt mất một nửa."
           effects: { money: -1.0, happiness: -4 }
         - weight: 1
           text: "Chính phủ đứng ra bảo lãnh tiền gửi nhỏ. Bạn lấy lại đủ số tiền, chỉ mất mấy đêm thao thức."
@@ -297,13 +297,13 @@
   once: true
   choices:
     - id: sell
-      label: "Bán nhà trả nợ, thuê chỗ ở nhỏ hơn"
+      label: "Bán nhà trả nợ, dọn ra trọ"
       outcomes:
         - weight: 1
           text: "Bạn bán nhà trả sạch nợ rồi dọn sang căn trọ chật hẹp; tuy xót của nhưng dứt được cảnh nơm nớp giấy đòi nợ."
           effects: { money: -0.6, happiness: -3 }
     - id: negotiate
-      label: "Xin gia hạn và thương lượng lại"
+      label: "Xin gia hạn, thương lượng lại"
       outcomes:
         - weight: 1
           text: "Sau nhiều lần lên xuống, ngân hàng chấp nhận gia hạn. Bạn giữ được nhà nhưng gánh nặng vẫn còn đó."
@@ -336,7 +336,7 @@
   status: reviewed
   scene: [market, day]
   title: "Những tiệm đóng cửa mở lại"
-  text: "Sau mấy năm ảm đạm, các cửa tiệm trong khu bắt đầu treo bảng khai trương trở lại. Người ta dám vay tiền làm ăn thêm một lần nữa."
+  text: "Sau mấy năm ảm đạm, hàng quán trong khu bắt đầu mở cửa trở lại. Người ta lại dám vay vốn làm ăn."
   when: "age>=20"
   scenario: financial_crash
   weight: 8
@@ -352,7 +352,7 @@
           bad: true
           odds:
             - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
-          text: "Thị trường chưa kịp hồi phục, vốn bạn bỏ ra thu về chậm hơn dự tính."
+          text: "Sức mua chưa kịp gượng dậy, tiền hàng thu về chẳng đủ bù vốn."
           effects: { money: -0.4, happiness: -2 }
     - id: save
       label: "Giữ tiền, chưa dám mạo hiểm"
@@ -366,7 +366,7 @@
   sensitive: true
   scene: [village, day]
   title: "Mâm cơm vơi dần"
-  text: "Từ ngày nhà máy ngừng máy, mâm cơm trong nhà vơi dần từng bữa. Người lớn nói ít đi, còn bạn đoán ra chuyện gì đang xảy ra."
+  text: "Từ ngày nhà máy đóng cửa, mâm cơm trong nhà cứ vơi dần từng bữa. Người lớn ít nói hẳn đi, bạn cũng lờ mờ hiểu chuyện."
   when: "age>=3 && age<=17"
   scenario: financial_crash
   weight: 8
@@ -379,5 +379,5 @@
       bad: true
       odds:
         - { when: "unrest >= 0.3", mult: 1.4, why: "thời buổi đang rối ren, chuyện xấu dễ xảy đến hơn" }
-      text: "Bạn buồn bã vì thiếu thốn và hay cáu gắt. Mấy tháng liền, không khí trong nhà nặng nề hẳn."
+      text: "Thiếu thốn đủ bề khiến bạn hay cáu gắt. Mấy tháng liền, bữa cơm nhà lúc nào cũng nặng nề."
       effects: { happiness: -4, relations: -1 }

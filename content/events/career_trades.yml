@@ -1094,7 +1094,7 @@
 - id: work_line_worker_speed_up
   status: reviewed
   title: Dây chuyền chạy nhanh hơn
-  text: Quản đốc chỉnh cho băng chuyền chạy nhanh hơn để kịp đơn lớn. Tay bạn bắt đầu không theo kịp.
+  text: Quản đốc vặn tốc độ băng chuyền lên cao để kịp đơn gấp. Hai tay bạn bắt đầu luống cuống.
   scene: [day]
   weight: 1
   once: true
@@ -1103,24 +1103,24 @@
       label: Gắng theo kịp nhịp mới
       outcomes:
         - weight: 2
-          text: Sau vài ngày bạn quen nhịp, tiền thưởng sản lượng về tay.
+          text: Gắng vài hôm rồi cũng quen nhịp, cuối tháng bạn lĩnh thêm tiền thưởng sản lượng.
           effects: { money: 0.25, health: -2 }
         - weight: 1
           bad: true
-          text: Kiệt sức, bạn làm lỗi nhiều sản phẩm và bị trừ công.
+          text: Đuối sức, bạn làm hỏng cả loạt hàng và bị trừ thẳng vào tiền công.
           effects: { money: -0.2, health: -4 }
     - id: speak_up
       label: Cùng mọi người xin giảm nhịp
       outcomes:
         - weight: 2
-          text: Cả tổ cùng lên tiếng nên quản đốc chịu giảm một phần.
+          text: Cả tổ đồng thanh góp ý, quản đốc đành hạ bớt tốc độ băng chuyền.
           effects: { relations: 3, renown: 2 }
           odds:
             - { when: 'recession', mult: 0.6, why: "kinh tế đang khó, ai cũng sợ mất việc nên khó cùng lên tiếng" }
             - { when: 'work_years >= 10', mult: 1.2, why: "bạn làm lâu năm nên quản đốc nể lời" }
         - weight: 1
           bad: true
-          text: Quản đốc ghi tên bạn là người gây rối.
+          text: Quản đốc ghi tên bạn vào danh sách gây rối.
           effects: { money: -0.1, power: -2 }
 
 - id: work_line_worker_defect_batch
@@ -1336,7 +1336,7 @@
 - id: work_unsafe_foreman_inspector
   status: reviewed
   title: Thanh tra đến xưởng
-  text: Một người thanh tra đến đột xuất. Nhiều máy trong xưởng thiếu thiết bị che chắn, và ca đêm còn thiếu người.
+  text: Thanh tra bất ngờ ập xuống xưởng. Máy móc còn nhiều chỗ hở thiếu che chắn, ca đêm lại đang thiếu thợ.
   scene: [day]
   weight: 1
   once: true
@@ -1345,14 +1345,14 @@
       label: Dúi một phong bì cho người thanh tra
       outcomes:
         - weight: 2
-          text: Người ấy ghi vài dòng cho có rồi ra về.
+          text: Thanh tra cất phong bì, ghi qua loa rồi về.
           effects: { money: -0.3, heat: 5 }
           deeds: [bribery]
           odds:
             - { when: 'gini >= 0.45', mult: 1.2, why: "nơi giàu nghèo cách xa, chuyện phong bì đã thành quen" }
         - weight: 1
           bad: true
-          text: Người thanh tra từ chối và ghi cả chuyện phong bì vào biên bản.
+          text: Người thanh tra gạt tay từ chối, ghi thẳng chuyện đút lót vào biên bản.
           effects: { money: -0.5, heat: 20, renown: -6 }
           deeds: [bribery]
           then: arrest
@@ -1360,11 +1360,11 @@
       label: Cho dừng máy, vá che chắn tạm trong ngày
       outcomes:
         - weight: 2
-          text: Người thanh tra chỉ nhắc nhở và cho hạn mười ngày để sửa hẳn.
+          text: Thanh tra chỉ nhắc nhở, cho xưởng hạn mười ngày khắc phục dứt điểm.
           effects: { money: -0.2, renown: 1 }
         - weight: 1
           bad: true
-          text: Việc vá chưa đạt, xưởng bị phạt nặng và bạn phải đứng ra trả lời.
+          text: Chỗ che chắn làm ẩu không qua mắt được thanh tra, xưởng bị phạt nặng còn bạn phải đứng ra chịu trận.
           effects: { money: -0.5, heat: 8 }
 
 - id: work_unsafe_foreman_night_shift
@@ -1379,23 +1379,23 @@
       label: Cho thợ làm thêm, trả công riêng
       outcomes:
         - weight: 2
-          text: Đơn giao đúng hạn, chủ xưởng thưởng cho bạn.
+          text: Đơn hàng giao kịp hẹn, chủ xưởng dúi riêng cho bạn khoản thưởng.
           effects: { money: 0.4, relations: -1 }
         - weight: 1
           bad: true
-          text: Một người thợ kiệt sức bị máy kẹp tay. Chuyện không còn giấu được.
+          text: Một người thợ buồn ngủ bị máy kẹp tay. Chuyện vỡ lở, không tài nào bưng bít được.
           effects: { money: -0.5, heat: 15, renown: -6, relations: -4 }
     - id: refuse
       label: Từ chối, xin chủ xưởng thuê thêm người
       outcomes:
         - weight: 1
-          text: Chủ xưởng chịu thuê thêm, ca đêm bớt căng.
+          text: Chủ xưởng nhượng bộ thuê thêm thợ, ca đêm đỡ cảnh căng như dây đàn.
           effects: { relations: 3, renown: 2 }
           odds:
             - { when: 'recession', mult: 0.6, why: "kinh tế đang khó, chủ xưởng không muốn tốn thêm tiền thuê người" }
         - weight: 2
           bad: true
-          text: Chủ xưởng bực và để người khác lên thay chỗ của bạn.
+          text: Chủ xưởng phật ý, điều người khác lên thay vị trí của bạn.
           effects: { power: -3, money: -0.2 }
           odds:
             - { when: 'recession', mult: 1.4, why: "kinh tế đang khó, nhiều người sẵn sàng nhận thay" }
@@ -1473,22 +1473,22 @@
       label: Ở lại làm cùng cả tổ
       outcomes:
         - weight: 2
-          text: Lô áo xong đúng hạn. Chủ tổ ghi nhớ và cho bạn nhận việc tốt hơn.
+          text: Lô áo xong kịp hạn. Chủ tổ ưng bụng, từ đó hay chia cho bạn những mối hàng dễ ăn hơn.
           effects: { money: 0.15, health: -3, relations: 1 }
           skills: { craft: 1 }
         - weight: 1
           bad: true
-          text: Mệt rã, bạn may lệch một số áo và bị trừ công.
+          text: Mắt hoa vì thức trắng, bạn may lệch cả loạt đường chỉ và bị trừ công.
           effects: { money: -0.2, health: -3 }
     - id: go_home
       label: Xin về, nhận bù vào hôm khác
       outcomes:
         - weight: 2
-          text: Chủ tổ cho về, nhưng tổ làm đêm ấy có chút giận bạn.
+          text: Chủ tổ cho về, nhưng mấy người ở lại tăng ca đêm ấy có ý trách bạn.
           effects: { relations: -1 }
         - weight: 1
           bad: true
-          text: Chủ tổ cho người khác nhận việc của bạn lần sau.
+          text: Lần sau có đơn hàng mới, chủ tổ gạt bạn ra, giao hết cho người khác.
           effects: { money: -0.2 }
           odds:
             - { when: 'recession', mult: 1.4, why: "kinh tế đang khó, nhiều người sẵn sàng nhận thay" }

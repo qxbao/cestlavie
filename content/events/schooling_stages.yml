@@ -321,14 +321,14 @@
   status: reviewed
   sensitive: true
   title: "Thi vào cấp 3"
-  text: "Hết cấp 2, bạn phải thi vào cấp 3. Chiến tranh và thiếu thốn khiến trường lớp phải dựng tạm ở các làng, nên chỗ học không nhiều."
+  text: "Hết cấp 2, bạn phải thi lên cấp 3. Thời buổi chiến tranh thiếu thốn, lớp học dựng tạm trong làng nên chỗ học chẳng có bao nhiêu."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && (territory == \"vietnam_north\" || territory == \"vietnam_north_central\") && year >= 1945 && year < 1976"
   scene: [desk]
   weight: 10000
   once: true
   choices:
     - id: gifted
-      label: "Thi vào trường cấp 3 trọng điểm của tỉnh"
+      label: "Thi vào trường trọng điểm của tỉnh"
       outcomes:
         - weight: 0.9
           text: "Bạn đỗ vào lớp chọn của trường trọng điểm, cả xóm kéo sang chúc mừng."
@@ -336,7 +336,7 @@
           skills: { scholarship: 3 }
           odds:
             - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội hơn hẳn các thí sinh khác" }
             - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
@@ -345,14 +345,14 @@
           plan: { event: school_upper_graduation, in_years: 3 }
         - weight: 1
           bad: true
-          text: "Bạn trượt kỳ thi vào trường trọng điểm, đành học trường cấp 3 của huyện."
+          text: "Thi trượt trường trọng điểm, bạn đành về học trường cấp 3 của huyện."
           effects: { happiness: -2 }
           plan: { event: school_upper_graduation, in_years: 3 }
     - id: normal
-      label: "Học cấp 3 của huyện"
+      label: "Vào học trường cấp 3 huyện"
       outcomes:
         - weight: 1
-          text: "Bạn vào học trường cấp 3 của huyện, lớp học dựng bằng tre nứa lá giữa vườn cây."
+          text: "Bạn vào trường cấp 3 huyện, ngồi học trong lớp dựng bằng tre nứa giữa vườn cây."
           effects: { knowledge: 1 }
           plan: { event: school_upper_graduation, in_years: 3 }
     - id: vocational

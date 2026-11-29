@@ -34,7 +34,7 @@
 - id: path_study_hard_problem
   status: reviewed
   title: "Bài toán khó"
-  text: "Có một bài bạn nghĩ mãi vẫn không ra, đã ba hôm nay nằm đâu cũng thấy nó."
+  text: "Một bài khó khiến bạn nghĩ mãi không ra, suốt ba hôm nay ăn ngủ không yên với nó."
   pursuits: [study]
   when: "age >= 8 && skills.scholarship < 29"
   scene: [desk, night]
@@ -43,30 +43,30 @@
   once: true
   choices:
     - id: pursue
-      label: "Ngồi nghĩ tiếp đến cùng"
+      label: "Ngồi nghĩ đến cùng"
       outcomes:
         - weight: 4
-          text: "Tới đêm thứ tư đáp án bỗng hiện ra, bạn thấy lòng sáng bừng."
+          text: "Tới đêm thứ tư, nút thắt bỗng bật ra trong đầu, mọi thứ thông suốt hẳn."
           effects: { knowledge: 3, happiness: 2 }
           skills: { scholarship: 1 }
           odds:
-            - { when: "skills.scholarship >= 16", mult: 1.4, why: "bạn đã quen cách suy nghĩ từng bước" }
+            - { when: "skills.scholarship >= 16", mult: 1.4, why: "bạn đã quen lần gỡ từng bước" }
             - { when: 'temperament == "curious"', mult: 1.3, why: "bạn vốn ham tìm hiểu, càng khó càng muốn gỡ cho ra" }
         - weight: 2
           bad: true
-          text: "Bạn nghĩ mãi mà không ra, sáng dậy mệt rã người vì thiếu ngủ."
+          text: "Nghĩ mãi vẫn bế tắc, sáng dậy đầu nặng trĩu, người rã rời vì thiếu ngủ."
           effects: { health: -2, happiness: -2 }
     - id: step_back
       label: "Hỏi người giỏi hơn"
       outcomes:
         - weight: 1
-          text: "Người ấy chỉ cho bạn hướng đi, bạn tự giải nốt phần còn lại."
+          text: "Người ấy gợi cho bạn đúng hướng, phần còn lại bạn tự mình giải gọn."
           effects: { knowledge: 2, relations: 1 }
 
 - id: path_study_late_lamp
   status: reviewed
   title: "Đèn khuya"
-  text: "Bài học dồn lại nhiều, đến tối bạn vẫn chưa muốn buông sách dù mắt đã mỏi."
+  text: "Bài vở chất đống, khuya rồi mà bạn vẫn chưa nỡ gấp sách dù mắt đã díp lại."
   pursuits: [study]
   when: "age >= 10 && skills.scholarship < 29"
   scene: [desk, night]
@@ -75,17 +75,17 @@
   once: true
   choices:
     - id: pursue
-      label: "Thức thêm một canh"
+      label: "Thức thêm một lát"
       outcomes:
         - weight: 4
-          text: "Bạn học thuộc phần cần nhớ trước khi đèn cạn dầu, ngủ muộn nhưng lòng nhẹ nhõm."
+          text: "Bạn thuộc làu phần cần nhớ trước khi tắt đèn, tuy ngủ muộn nhưng nhẹ hẳn người."
           effects: { knowledge: 3, health: -1 }
           skills: { scholarship: 1 }
           odds:
             - { when: "skills.scholarship >= 16", mult: 1.4, why: "bạn đã quen học khuya" }
         - weight: 2
           bad: true
-          text: "Mắt cay, đầu nặng, bạn đọc mãi mà chữ nào cũng trôi đi."
+          text: "Mắt cay xè, đầu nặng trĩu, bạn đọc đi đọc lại mà chữ nghĩa cứ trôi tuột."
           effects: { health: -3, happiness: -2 }
           odds:
             - { when: 'temperament == "curious"', mult: 1.25, why: "bạn vốn ham tìm hiểu, mải đọc thêm điều khác nên hụt giờ" }
@@ -93,7 +93,7 @@
       label: "Đi ngủ sớm, mai học tiếp"
       outcomes:
         - weight: 1
-          text: "Sáng hôm sau đầu óc tỉnh táo, bạn học nhanh hơn hẳn đêm qua."
+          text: "Sáng dậy đầu óc tỉnh táo, bạn đọc một lúc đã vào hơn hẳn đêm qua."
           effects: { health: 1, knowledge: 1 }
 
 - id: path_study_teacher_remark
@@ -222,7 +222,7 @@
 - id: path_study_thinking_quit
   status: reviewed
   title: "Muốn bỏ dở"
-  text: "Học mãi vẫn thấy mình chưa tiến bộ bao nhiêu. Bạn bắt đầu tự hỏi có đáng theo nữa không."
+  text: "Học mãi mà chẳng thấy khá lên bao nhiêu, bạn bắt đầu phân vân không biết có nên theo tiếp."
   pursuits: [study]
   when: "age >= 12 && age <= 45"
   scene: [desk, rain]
@@ -233,19 +233,19 @@
       label: "Cố thêm một mùa nữa"
       outcomes:
         - weight: 4
-          text: "Mấy tháng sau bạn bỗng thấy những điều khó hôm nào nay đã dễ hiểu."
+          text: "Mấy tháng sau, những chỗ từng làm bạn tắc tị bỗng trở nên sáng rõ hẳn."
           effects: { knowledge: 3, happiness: 2 }
           skills: { scholarship: 1 }
           odds:
-            - { when: "skills.scholarship >= 16", mult: 1.4, why: "bạn đã học đủ lâu để quen sự chậm rãi" }
+            - { when: "skills.scholarship >= 16", mult: 1.4, why: "bạn đã theo đủ lâu để quen nhịp chậm mà chắc" }
             - { when: 'temperament == "steadfast"', mult: 1.3, why: "bạn vốn kiên định, chịu cố thêm một mùa nữa" }
         - weight: 2
           bad: true
-          text: "Bạn cố mà vẫn bí, cuối mùa mệt mỏi hơn lúc đầu."
+          text: "Càng cố càng thấy bí bách, hết mùa bạn chỉ thấy mệt mỏi rã rời."
           effects: { knowledge: 1, happiness: -3 }
     - id: step_back
       label: "Nghỉ ít ngày cho tỉnh đầu"
       outcomes:
         - weight: 1
-          text: "Nghỉ ngơi xong bạn quay lại học nhẹ nhàng hơn, không còn bị đè nặng như trước."
+          text: "Xả hơi ít hôm, bạn quay lại bàn học với cái đầu nhẹ nhõm hơn hẳn."
           effects: { happiness: 2, health: 1 }

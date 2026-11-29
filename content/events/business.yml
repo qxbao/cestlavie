@@ -20,8 +20,8 @@
 
 - id: business_inspection
   status: reviewed
-  title: Đoàn kiểm tra đến cửa hàng
-  text: Một người mặc đồng phục đến xem giấy phép và sổ sách của cơ nghiệp bạn.
+  title: Đoàn kiểm tra ghé tiệm
+  text: Một người mặc đồng phục bước vào, hỏi xem giấy phép và sổ sách làm ăn.
   when: 'len(businesses) > 0 && age >= 18'
   scene: [ledger, desk]
   weight: 5
@@ -30,11 +30,11 @@
       label: Trình đủ giấy tờ, nộp lệ phí
       outcomes:
         - weight: 3
-          text: Mọi thứ đúng quy định. Bạn nộp lệ phí rồi tiễn đoàn ra cửa.
+          text: Giấy tờ đủ cả. Bạn đóng lệ phí rồi tiễn họ ra cửa.
           effects: { money: -0.01 }
         - weight: 1
           bad: true
-          text: Có một mục thiếu giấy tờ, bạn phải nộp phạt trước khi được mở cửa lại.
+          text: Thiếu một tờ giấy, bạn phải đóng phạt mới được mở hàng lại.
           effects: { money: -0.04, happiness: -1 }
           odds:
             - { when: 'temperament == "cautious"', mult: 0.75, why: "bạn vốn thận trọng, giấy tờ lúc nào cũng soát kỹ" }
@@ -44,12 +44,12 @@
       label: Đưa phong bì cho yên chuyện
       outcomes:
         - weight: 2
-          text: Người kiểm tra nhận phong bì rồi ghi "đạt". Bạn thở phào, nhưng chuyện này sẽ còn theo bạn.
+          text: Người kiểm tra cất phong bì rồi ký "đạt". Mọi chuyện trôi êm, chỉ hơi tốn kém.
           effects: { money: -0.02, heat: 2 }
           deeds: [bribery]
         - weight: 1
           bad: true
-          text: Người kiểm tra gạt tay từ chối, ghi thẳng vào biên bản chuyện bạn đưa tiền.
+          text: Người kiểm tra gạt phắt phong bì, ghi thẳng chuyện đút lót vào biên bản.
           effects: { money: -0.05, heat: 6 }
           deeds: [bribery]
           odds:
@@ -81,7 +81,7 @@
 - id: business_staff_quits
   status: reviewed
   title: Người làm xin nghỉ
-  text: Người làm lâu nhất của bạn nói muốn về quê, hoặc sang chỗ trả cao hơn.
+  text: Người thợ lâu năm nhất xin nghỉ, bảo hoặc về quê hoặc sang chỗ trả công cao hơn.
   when: 'len(businesses) > 0 && age >= 20'
   scene: [ledger]
   weight: 4
@@ -90,16 +90,16 @@
       label: Tăng lương giữ người lại
       outcomes:
         - weight: 3
-          text: Người ấy ở lại. Hai bên ngầm hiểu nhau hơn.
+          text: Người ấy ở lại, làm việc cũng giữ ý với bạn hơn.
           effects: { money: -0.03, relations: 1 }
           odds:
             - { when: 'recession', mult: 1.4, why: "kinh tế đang khó, chỗ mới khó kiếm nên người làm muốn ở lại" }
         - weight: 1
           bad: true
-          text: Người ấy vẫn nghỉ, trong khi bạn đã lỡ tăng lương cho cả những người còn lại.
+          text: Người ấy vẫn dứt áo đi, còn bạn đã trót nâng công cho cả đám thợ còn lại.
           effects: { money: -0.03, happiness: -1 }
     - id: let_go
-      label: Chúc người ấy đi bình an
+      label: Để người ấy đi
       outcomes:
         - weight: 1
           text: Bạn tự gánh việc vài tuần rồi nhờ người quen giới thiệu thợ mới.
@@ -125,7 +125,7 @@
             - { when: 'recession', mult: 0.7, why: "kinh tế đang khó, khách thắt chặt chi tiêu nên hàng bán chậm" }
         - weight: 2
           bad: true
-          text: Hàng bán chậm, đến hạn bạn phải vay chỗ khác để trả.
+          text: Hàng ế ẩm, đến hạn bạn phải chạy vạy vay chỗ khác đập vào.
           effects: { money: -0.05, happiness: -2 }
           odds:
             - { when: 'temperament == "cautious"', mult: 0.7, why: "bạn vốn thận trọng, tính kỹ hạn trả trước khi nhận chịu" }
@@ -134,13 +134,13 @@
       label: Chỉ lấy hàng trả tiền ngay
       outcomes:
         - weight: 1
-          text: Bạn lấy ít hơn nhưng yên tâm hơn. Việc buôn bán cứ đều đều.
+          text: Bạn lấy ít hàng hơn nhưng ngủ yên giấc. Việc buôn bán cứ thế đều đặn.
           skills: { commerce: 1 }
 
 - id: business_competitor
   status: reviewed
-  title: Có người mở hàng cạnh bên
-  text: Ngay cạnh cơ nghiệp bạn vừa có người mở tiệm cùng nghề, lại bán rẻ hơn.
+  title: Tiệm mới mở sát vách
+  text: Ngay sát bên vừa có người mở tiệm cùng nghề, giá lại rẻ hơn hẳn.
   when: 'len(businesses) > 0 && age >= 18'
   scene: [market, market_stall]
   weight: 4
@@ -152,7 +152,7 @@
           text: Khách vẫn đến, nhưng lãi mỏng đi hẳn.
           effects: { money: -0.03 }
         - weight: 1
-          text: Người kia chịu không nổi, dọn hàng đi sau vài tháng.
+          text: Được vài tháng, bên kia đuối vốn phải dọn tiệm đi nơi khác.
           effects: { money: 0.02, renown: 1 }
           odds:
             - { when: 'recession', mult: 1.3, why: "kinh tế đang khó, hàng mới mở dễ đuối vốn" }
@@ -160,12 +160,12 @@
       label: Làm tốt hơn, giữ giá
       outcomes:
         - weight: 2
-          text: Khách khó tính ở lại vì chất lượng. Bạn mất một ít khách, nhưng giữ được tiếng.
+          text: Khách kỹ tính vẫn ở lại vì đồ tốt. Bạn hụt vài mối vãng lai nhưng giữ được tiếng.
           effects: { money: -0.01, knowledge: 1 }
           skills: { commerce: 1 }
         - weight: 1
           bad: true
-          text: Khách chạy sang bên kia nhiều hơn bạn tính.
+          text: Khách kéo sang bên kia nhiều hơn bạn tưởng.
           effects: { money: -0.04, happiness: -1 }
           odds:
             - { when: 'recession', mult: 1.3, why: "kinh tế đang khó, khách chỉ chọn nơi bán rẻ" }
@@ -173,7 +173,7 @@
 - id: business_big_order
   status: reviewed
   title: Một đơn hàng lớn
-  text: Một mối buôn lớn hỏi bạn có dám nhận trọn một đơn hàng trong ba tháng không.
+  text: Một mối buôn lớn hỏi bạn có dám ôm trọn đơn hàng giao trong ba tháng không.
   when: 'len(businesses) > 0 && age >= 18 && skills.commerce >= 8'
   scene: [ledger, desk]
   weight: 4
@@ -182,20 +182,20 @@
       label: Nhận đơn, làm cả đêm
       outcomes:
         - weight: 3
-          text: Bạn giao đúng hẹn. Khách trả đủ tiền, hẹn tiếp đơn sau.
+          text: Bạn giao hàng đúng hẹn. Khách trả sòng phẳng rồi đặt tiếp đơn sau.
           effects: { money: 0.08, health: -1, renown: 1 }
           skills: { commerce: 2 }
         - weight: 1
           bad: true
-          text: Hàng giao chậm hẹn, bạn phải chịu phạt theo giao kèo.
+          text: Giao hàng trễ hẹn, bạn bị phạt nặng theo đúng giao kèo.
           effects: { money: -0.04, health: -2, happiness: -2 }
           odds:
             - { when: 'temperament == "calm"', mult: 1.2, why: "bạn vốn điềm đạm, không thích gấp gáp nên hay trễ hẹn" }
     - id: pass
-      label: Từ chối, vì sợ không kịp
+      label: Từ chối vì sợ không kham nổi
       outcomes:
         - weight: 1
-          text: Bạn giữ nếp làm việc quen thuộc. Đơn hàng ấy về tay người khác.
+          text: Bạn giữ nhịp làm ăn cũ. Đơn hàng béo bở ấy lọt vào tay người khác.
 
 - id: business_flood_loss
   status: reviewed

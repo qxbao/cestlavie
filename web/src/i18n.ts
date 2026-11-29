@@ -74,7 +74,7 @@ export const vi = {
     gentle: "Bớt cảnh nặng",
     gentleHint: "Bỏ bớt cảnh bạo lực, ma túy, bạo hành. Đổi lúc nào cũng được trong menu ⋯.",
     helpTitle: "Nếu bạn đang gặp khó khăn",
-    helpIntro: "Bạn không đơn độc. Nếu bạn hoặc ai đó quanh bạn đang gặp nguy hiểm ngay lúc này, hãy gọi ngay số khẩn cấp ở nơi bạn sống. Những đường dây dưới đây luôn có người sẵn sàng lắng nghe.",
+    helpIntro: "Bạn không hề đơn độc. Nếu bạn hay ai đó quanh bạn đang gặp nguy hiểm, hãy gọi ngay số khẩn cấp tại nơi mình sống. Những đường dây dưới đây luôn có người sẵn sàng lắng nghe.",
   },
   lifeActionFailed: "Thao tác chưa thực hiện được. Bạn thử lại sau.",
   account: {

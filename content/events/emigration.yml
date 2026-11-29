@@ -10,17 +10,17 @@
   status: reviewed
   sensitive: true
   title: "Những con đường ra nước ngoài"
-  text: "Sau nhiều tháng hỏi han, bạn đã biết những cánh cửa nào thật sự còn mở cho người ở hoàn cảnh của mình, và mỗi cánh cửa đòi hỏi những gì."
+  text: "Hỏi han mấy tháng trời, bạn đã rõ cánh cửa nào còn mở với mình, mỗi nơi đòi hỏi những gì."
   when: "false"
   scene: [desk, envelope]
   weight: 1
   choices:
     - id: reunion
-      label: "Đoàn tụ với người thân đã định cư ở nước ngoài"
+      label: "Đoàn tụ với người thân ở nước ngoài"
       when: 'facts.kin_abroad != ""'
       outcomes:
         - weight: 1
-          text: "Người thân đã đứng ra bảo lãnh. Bạn gom giấy tờ chứng minh quan hệ gia đình rồi nộp hồ sơ."
+          text: "Người thân nhận đứng ra bảo lãnh. Bạn gom đủ giấy tờ gia đình rồi nộp hồ sơ."
           facts: { set_values: { abroad_route: reunion } }
           then: abroad_exit_check
     - id: irregular
@@ -28,14 +28,14 @@
       when: 'age >= 18 && age <= 50 && ((territory startsWith "vietnam" && year >= 1978) || (territory == "china" && year >= 1985) || (territory == "india" && year >= 1990) || (territory == "russia" && year >= 1992))'
       outcomes:
         - weight: 1
-          text: "Bạn nghe người ta nói đến những đường dây đưa người đi mà không cần giấy tờ hợp lệ, với giá cao và không bảo đảm điều gì. Bạn tìm cách gặp một người dẫn đường."
+          text: "Bạn dò hỏi được những đường dây đưa người đi không giấy tờ, giá cao mà chẳng bảo đảm gì. Bạn tìm cách gặp một người dẫn đường."
           facts: { set_values: { abroad_route: irregular } }
           then: abroad_irregular
     - id: later
       label: "Để sau, chưa phải lúc"
       outcomes:
         - weight: 1
-          text: "Bạn cất những thông tin đã gom được vào ngăn kéo. Cánh cửa nào còn mở thì sẽ còn mở, hoặc không."
+          text: "Bạn cất xấp ghi chép vào ngăn kéo. Cửa có còn mở đến lúc ấy hay không, đành chờ xem."
 
 - id: abroad_exit_check
   status: reviewed
@@ -232,14 +232,14 @@
   status: reviewed
   sensitive: true
   title: "Lên đường"
-  text: "Giấy tờ đã đủ, vé đã mua. Ngày đi đến, và sau lưng bạn là nơi mình lớn lên."
+  text: "Giấy tờ đã đủ, vé cầm trên tay. Ngày lên đường đến, sau lưng bạn là nơi mình lớn lên."
   when: "false"
   still: 'facts.abroad_route != ""'
   scene: [city, night]
   weight: 1
   outcomes:
     - weight: 1
-      text: "Chuyến tàu chở những người lao động như bạn lăn bánh sang Liên Xô. Nơi ở là một ký túc xá của nhà máy, mùa đông đầu tiên lạnh hơn mọi điều bạn từng tưởng tượng."
+      text: "Chuyến tàu chở đoàn lao động lăn bánh sang Liên Xô. Bạn ở trong khu ký túc xá nhà máy, đón mùa đông đầu tiên rét buốt hơn mọi lời kể."
       effects: { money: -0.02, relations: -2 }
       move_to: russia
       facts: { set_values: { migrated: russia, status_abroad: worker }, clear: [abroad_route] }
@@ -248,7 +248,7 @@
       odds:
         - { when: 'facts.abroad_route == "ussr_labour"', mult: 1000000, why: "bạn đi theo diện lao động hợp tác giữa hai nước" }
     - weight: 1
-      text: "Bạn đáp chuyến bay đến Mát-xcơ-va với vài chục kiện hàng và địa chỉ một sạp ở chợ. Ngày đầu, bạn chưa hiểu nổi một tấm biển."
+      text: "Bạn đáp chuyến bay đến Mát-xcơ-va với vài chục kiện hàng và địa chỉ một sạp ở chợ. Ngày đầu, bạn chưa đọc nổi một tấm biển."
       effects: { money: -0.12, relations: -2 }
       move_to: russia
       facts: { set_values: { migrated: russia, status_abroad: worker }, clear: [abroad_route] }
@@ -266,7 +266,7 @@
       odds:
         - { when: 'facts.abroad_route == "uk_work"', mult: 1000000, why: "bạn đi theo diện làm việc sang Anh" }
     - weight: 1
-      text: "Máy bay hạ cánh xuống một sân bay lớn hơn cả thị trấn bạn lớn lên. Bạn cầm chặt chiếc va li và tờ giấy ghi địa chỉ nơi sẽ ở tạm."
+      text: "Máy bay hạ cánh xuống sân bay rộng hơn cả thị trấn quê bạn. Bạn cầm chặt chiếc va li cùng mẩu giấy ghi địa chỉ chỗ ở tạm."
       effects: { money: -0.2, relations: -3 }
       move_to: usa
       facts: { set_values: { migrated: usa, status_abroad: worker }, clear: [abroad_route] }
@@ -275,7 +275,7 @@
       odds:
         - { when: 'facts.abroad_route == "usa_work"', mult: 1000000, why: "bạn đi theo diện việc làm sang Mỹ" }
     - weight: 1
-      text: "Sau những tháng chờ ở trại và những buổi học định hướng, bạn lên chuyến bay sang Mỹ. Người ta đã chuẩn bị sẵn một chỗ ở và một người dẫn đường cho gia đình mới đến."
+      text: "Sau mấy tháng chờ ở trại và những buổi học định hướng, bạn lên chuyến bay sang Mỹ. Bên kia đã xếp sẵn chỗ ở và người dẫn đường cho người mới đến."
       effects: { money: -0.05, happiness: 2 }
       move_to: usa
       facts: { set_values: { migrated: usa, status_abroad: resident }, clear: [abroad_route] }
@@ -293,7 +293,7 @@
       odds:
         - { when: 'facts.abroad_route == "china_work"', mult: 1000000, why: "bạn đi theo diện làm ăn sang Trung Quốc" }
     - weight: 1
-      text: "Sau hơn mười ngày dưới khoang tàu hạng bét, bạn xếp hàng ở trạm kiểm tra người nhập cư, để người ta khám mắt, khám ngực rồi cho đi. Bạn bước vào thành phố với một mẩu giấy ghi địa chỉ và vài đồng trong túi."
+      text: "Hơn mười ngày dưới khoang tàu hạng bét, bạn xếp hàng qua trạm kiểm tra nhập cư, khám mắt, khám ngực rồi mới được vào bờ. Bạn bước vào thành phố với mẩu giấy ghi địa chỉ và vài đồng lẻ trong túi."
       effects: { money: -0.3, relations: -3, health: -1 }
       move_to: usa
       facts: { set_values: { migrated: usa, status_abroad: worker }, clear: [abroad_route] }
@@ -342,7 +342,7 @@
       odds:
         - { when: 'facts.abroad_route == "study_usa_scholarship"', mult: 1000000, why: "bạn đã đỗ kỳ thi học bổng" }
     - weight: 1
-      text: "Thuyền ngược sông vào Sài Gòn, rồi bạn đi bộ sang Chợ Lớn. Tiếng nói quê nhà vang khắp các dãy phố, và người đồng hương chỉ cho bạn chỗ nằm sau quầy tiệm."
+      text: "Thuyền ngược sông vào Sài Gòn, rồi bạn đi bộ sang Chợ Lớn. Tiếng nói quê nhà vang khắp dãy phố, người đồng hương chỉ cho bạn chỗ ngả lưng sau quầy tiệm."
       effects: { money: -0.05, relations: -1 }
       move_to: vietnam_south
       facts: { set_values: { migrated: vietnam_south, status_abroad: worker }, clear: [abroad_route] }
@@ -392,7 +392,7 @@
       odds:
         - { when: 'facts.abroad_route == "study_uk"', mult: 1000000, why: "bạn đi du học ở Anh" }
     - weight: 1
-      text: "Bạn nhập học ở một trường ở Nga, bắt đầu bằng một năm học tiếng. Ký túc xá đông người, bếp chung lúc nào cũng thơm mùi mấy nước."
+      text: "Bạn vào học một trường ở Nga, bắt đầu bằng năm dự bị tiếng. Ký túc xá đông đúc, bếp chung lúc nào cũng thơm mùi đồ ăn mấy nước."
       effects: { money: -0.05 }
       move_to: russia
       facts: { set_values: { migrated: russia, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }

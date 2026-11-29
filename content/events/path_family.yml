@@ -33,8 +33,8 @@
 
 - id: path_family_elder_ill
   status: reviewed
-  title: "Người lớn tuổi yếu đi"
-  text: "Một người lớn trong nhà dạo này ăn ít, đi lại khó khăn, thường nằm nghỉ cả ngày."
+  title: "Người lớn trong nhà yếu đi"
+  text: "Một người lớn trong nhà dạo này ăn uống kém hẳn, đi lại chậm chạp, cứ nằm suốt ngày."
   pursuits: [family]
   when: "age >= 18 && skills.craft < 29"
   scene: [hearth, day]
@@ -45,14 +45,14 @@
       label: "Ở nhà chăm sóc"
       outcomes:
         - weight: 4
-          text: "Bạn chăm từng bữa, từng thang thuốc, người ấy dần đỡ và nhìn bạn đầy biết ơn."
+          text: "Bạn chăm từng bữa ăn, giấc ngủ; người ấy dần lại sức, ánh mắt dịu hẳn khi nhìn bạn."
           effects: { relations: 3, happiness: 2 }
           skills: { craft: 1 }
           odds:
-            - { when: "skills.craft >= 16", mult: 1.4, why: "bạn đã quen việc chăm sóc trong nhà" }
+            - { when: "skills.craft >= 16", mult: 1.4, why: "bạn đã quen tay chăm người trong nhà" }
         - weight: 2
           bad: true
-          text: "Bạn chăm không xuể, mệt lử mà người ốm vẫn chưa đỡ."
+          text: "Bạn xoay không xuể, thân rã rời mà người bệnh vẫn chưa thuyên giảm."
           effects: { health: -3, happiness: -2 }
           odds:
             - { when: 'temperament == "steadfast"', mult: 0.75, why: "bạn vốn kiên định, chăm sóc đến nơi đến chốn" }
@@ -60,7 +60,7 @@
       label: "Thuê người trông giúp"
       outcomes:
         - weight: 1
-          text: "Bạn trả công cho người trông nom, bớt lo mà phải tốn thêm tiền."
+          text: "Có người đỡ đần trông nom, bạn nhẹ lo hẳn nhưng túi tiền vơi đi một khoản."
           effects: { money: -0.3, happiness: 1 }
 
 - id: path_family_sibling_loan
@@ -126,8 +126,8 @@
 
 - id: path_family_home_quarrel
   status: reviewed
-  title: "Chuyện lục đục"
-  text: "Hai người trong nhà bất đồng chuyện chi tiêu rồi giận nhau, cả nhà đứng ngồi không yên."
+  title: "Trong nhà lục đục"
+  text: "Hai người trong nhà cãi nhau chuyện tiền nong rồi mặt nặng mày nhẹ, khiến cả nhà ngột ngạt."
   pursuits: [family]
   when: "age >= 18 && skills.persuasion < 29"
   scene: [hearth, night]
@@ -139,21 +139,21 @@
       label: "Ngồi lại hòa giải"
       outcomes:
         - weight: 4
-          text: "Bạn nghe từng người nói hết lời, rồi cả hai chịu nhường nhau một bước."
+          text: "Bạn kiên nhẫn nghe từng người giãi bày, rồi cả hai cũng chịu nhường nhau một bước."
           effects: { relations: 3, happiness: 2 }
           skills: { persuasion: 1 }
           odds:
-            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn biết nói cho người ta nghe lọt" }
+            - { when: "skills.persuasion >= 16", mult: 1.4, why: "bạn biết lựa lời cho người ta nghe lọt" }
             - { when: 'temperament == "calm"', mult: 1.3, why: "bạn vốn điềm đạm, nghe hết lời từng người nên dễ hòa giải" }
         - weight: 2
           bad: true
-          text: "Cả hai cùng cho rằng bạn bênh bên kia, giận lại quay sang bạn."
+          text: "Cả hai đều nghĩ bạn bênh bên kia, thành ra quay sang giận lây cả bạn."
           effects: { relations: -3, happiness: -2 }
     - id: step_back
       label: "Để họ tự nguôi"
       outcomes:
         - weight: 1
-          text: "Sau vài hôm họ tự nguôi, nhưng không khí trong nhà còn nặng nề một thời gian."
+          text: "Vài hôm sau họ cũng nguôi, nhưng không khí trong nhà vẫn nặng nề suốt một dạo."
           effects: { happiness: -1 }
 
 - id: path_family_child_gift

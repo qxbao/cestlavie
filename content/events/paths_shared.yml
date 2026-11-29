@@ -22,7 +22,7 @@
       label: Phụ giúp việc nhà
       outcomes:
         - weight: 1
-          text: Người lớn tấm tắc khen bạn ngoan ngoãn, biết điều.
+          text: Người lớn tấm tắc khen bạn tháo vát, biết điều.
           effects: { relations: 2 }
           skills: { craft: 1 }
           deeds: [service]
@@ -66,10 +66,10 @@
           deeds: [violence]
           odds:
             - { when: "skills.combat >= 8", mult: 1.6, why: bạn khỏe và gan hơn nó nghĩ }
-            - { when: 'temperament == "impetuous"', mult: 1.2, why: "bạn vốn bốc đồng, ra đòn nhanh nên đối phương chùn tay" }
+            - { when: 'temperament == "impetuous"', mult: 1.2, why: "bạn vốn bốc đồng, ra tay nhanh nên nó chùn bước" }
         - weight: 2
           bad: true
-          text: Bạn lãnh đủ trận đòn bầm dập mặt mày.
+          text: Bạn bị đánh cho một trận bầm dập mặt mày.
           effects: { health: -3, happiness: -2 }
           deeds: [violence]
           odds:
@@ -81,10 +81,10 @@
           text: Người lớn dàn xếp xong xuôi, nhưng lũ trẻ chê bạn hay mách lẻo.
           effects: { relations: 1, happiness: -1 }
     - id: talk
-      label: Nói khéo để nó thành bạn
+      label: Lựa lời làm thân với nó
       outcomes:
         - weight: 1
-          text: Vài câu nói khéo biến kẻ bắt nạt thành bạn thân bất ngờ.
+          text: Vài câu bắt chuyện khéo léo khiến đứa hay bắt nạt bỗng trở thành bạn thân.
           skills: { persuasion: 2 }
           figures:
             - { role: friend, attachment: 40, loyalty: 60 }
@@ -198,13 +198,13 @@
       label: Giữ nếp cũ, làm chắc từng bước
       outcomes:
         - weight: 1
-          text: Đời sống không đột biến nhưng vững chãi, yên ổn.
+          text: Cuộc sống tuy không phất lên nhanh nhưng vững chãi, yên ổn.
           effects: { money: 0.2, happiness: 1 }
     - id: gamble
-      label: Liều một nước đi lớn
+      label: Đánh liều một phen lớn
       outcomes:
         - weight: 2
-          text: Nước liều ăn cả, tiền bạc lên theo.
+          text: Nước liều trúng đậm, tiền bạc lẫn tiếng nói đều lên theo.
           effects: { money: 0.7, power: 1 }
           odds:
             - { when: "relations >= 60", mult: 1.4, why: có người sẵn sàng đỡ lưng cho bạn }
@@ -212,7 +212,7 @@
             - { when: 'temperament == "calm"', mult: 0.85, why: "bạn vốn điềm đạm, không thích đặt cược lớn" }
         - weight: 2
           bad: true
-          text: Tính sai nước, bạn mất trắng một khoản.
+          text: Tính trật một nước, bạn mất trắng một khoản lớn.
           effects: { money: -0.5, happiness: -3 }
           odds:
             - { when: 'temperament == "impetuous"', mult: 1.2, why: "bạn vốn bốc đồng, dễ tính sai khi đặt cược vội" }
@@ -229,7 +229,7 @@
       label: Nghỉ ngơi, chữa trị cho đến nơi
       outcomes:
         - weight: 1
-          text: Sức khỏe hồi dần, đổi lại mất khối thời gian và tiền thuốc thang.
+          text: Sức khỏe hồi dần, đổi lại tốn không ít thời gian và tiền thuốc thang.
           effects: { health: 4, money: -0.2 }
     - id: push
       label: Gượng làm việc tiếp
@@ -259,7 +259,7 @@
       label: Đứng ra hòa giải
       outcomes:
         - weight: 2
-          text: Hai nhà nguôi giận, bắt tay nhau và nhớ ơn bạn.
+          text: Hai nhà nguôi giận, bắt tay làm hòa rồi ai cũng nể bạn.
           effects: { relations: 3, renown: 2 }
           deeds: [service]
           odds:
@@ -267,7 +267,7 @@
             - { when: 'temperament == "calm"', mult: 1.3, why: "bạn vốn điềm đạm, hai bên dễ nghe lời bạn" }
         - weight: 1
           bad: true
-          text: Cả hai nhà đều quay sang trách bạn.
+          text: Cuối cùng cả hai nhà đều quay sang trách ngược bạn.
           effects: { relations: -3 }
     - id: stay_out
       label: Đứng ngoài cho yên
@@ -291,7 +291,7 @@
           effects: { happiness: -2, money: -0.1 }
         - weight: 1
           bad: true
-          text: Cơn biến động cuốn phăng một phần cơ nghiệp.
+          text: Cơn biến động cuốn phăng một phần của cải tích cóp.
           effects: { money: -0.5, health: -3 }
           odds:
             - { when: "gdp <= 3", mult: 1.5, why: xứ sở còn quá nghèo để che chắn cho dân }

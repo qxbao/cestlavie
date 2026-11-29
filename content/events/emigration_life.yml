@@ -57,7 +57,7 @@
             - { when: 'temperament == "impetuous"', mult: 1.2, why: "bạn vốn bốc đồng, nhận việc nhanh nên vào làm ngay" }
         - weight: 1
           bad: true
-          text: "Công việc không đúng như lời hứa, và bạn phải làm thêm giờ mà không được trả thêm."
+          text: "Công việc chẳng đúng như lời hứa, bạn phải làm thêm giờ mà không được trả thêm đồng nào."
           effects: { money: -0.02, happiness: -2 }
           odds:
             - { when: 'facts.status_abroad == "irregular"', mult: 3, why: "bạn không có giấy tờ nên khó đòi quyền lợi" }
@@ -69,7 +69,7 @@
           effects: { money: -0.02 }
           skills: { scholarship: 3 }
         - weight: 1
-          text: "Lớp học đông người cùng cảnh. Bạn quen thêm vài người bạn, và tiếng của bạn khá lên rõ rệt."
+          text: "Lớp học đông người cùng cảnh. Bạn quen thêm vài người bạn, vốn tiếng cũng khá lên rõ rệt."
           effects: { relations: 2 }
           skills: { scholarship: 2 }
 
@@ -109,7 +109,7 @@
 - id: abroad_first_year_china
   status: reviewed
   title: "Những tháng đầu ở Trung Quốc"
-  text: "Thành phố mới ồn ào và đổi từng tháng. Chữ trên mọi tấm biển đều là chữ Hán, và bạn mới chỉ nhận ra vài chữ."
+  text: "Thành phố mới ồn ào, thay đổi từng tháng. Biển hiệu nào cũng toàn chữ Hán, bạn mới chỉ nhận mặt được vài chữ."
   when: "false"
   still: 'facts.migrated == "china"'
   scene: [city, day]
@@ -135,7 +135,7 @@
           effects: { money: 0.04 }
         - weight: 1
           bad: true
-          text: "Chỗ làm được hứa hóa ra chỉ là lời nói. Bạn mất mấy tháng đầu để tìm việc khác."
+          text: "Chỗ làm được hứa hóa ra chỉ là hứa suông. Bạn mất mấy tháng đầu xoay xở tìm việc khác."
           effects: { money: -0.03, happiness: -2 }
 
 # First months in India and southern Vietnam, the destinations of the second wave of routes (ADR 0016). Draft.
@@ -174,7 +174,7 @@
 - id: abroad_first_year_vietnam
   status: reviewed
   title: "Những tháng đầu ở miền Nam"
-  text: "Mưa chiều ập xuống rồi tạnh ráo như chưa từng có. Phố xá đông nghịt từ sớm, người ta nói nhanh đến mức bạn chỉ bắt kịp vài chữ."
+  text: "Mưa chiều ập xuống rồi tạnh ráo như chưa từng mưa. Phố xá đông nghịt từ sớm, người ta nói nhanh đến mức bạn chỉ bắt kịp vài chữ."
   when: "false"
   still: 'facts.migrated == "vietnam_south"'
   scene: [city, rain]
@@ -643,7 +643,7 @@
       label: "Tìm cách hợp thức hóa"
       outcomes:
         - weight: 2
-          text: "Một đợt xét duyệt cho người ở lâu năm trùng vào lúc hồ sơ của bạn đến. Bạn nhận giấy phép làm việc đầu tiên sau từng ấy năm."
+          text: "Đợt xét duyệt cho người ở lâu năm mở ra đúng lúc hồ sơ bạn tới lượt. Sau từng ấy năm, bạn cầm được tờ giấy phép làm việc đầu tiên."
           effects: { happiness: 4, money: -0.03 }
           facts: { set_values: { status_abroad: worker } }
           plan: { event: abroad_residence, in_years: 3 }
@@ -653,7 +653,7 @@
             - { when: 'heat >= 35', mult: 0.4, why: "hồ sơ của bạn có dấu vết bị chú ý" }
         - weight: 1.5
           bad: true
-          text: "Khi bạn đến nộp hồ sơ, người ta kiểm tra và giữ bạn lại. Vài tuần sau, bạn bị đưa về nước."
+          text: "Lúc bạn đến nộp hồ sơ, người ta kiểm tra rồi giữ lại. Vài tuần sau, bạn bị trục xuất về nước."
           effects: { happiness: -6, money: -0.05 }
           move_to: origin
           facts: { set: [deported], clear: [migrated, status_abroad] }
@@ -661,7 +661,7 @@
       label: "Tiếp tục sống ẩn mình"
       outcomes:
         - weight: 3
-          text: "Bạn lại thêm một năm làm việc sau lưng người khác. Không ai hỏi giấy tờ, và bạn không dám nghỉ phút nào."
+          text: "Bạn lại thêm một năm làm chui lủi. Không ai hỏi giấy tờ, bạn cũng chẳng dám nghỉ ngày nào."
           effects: { happiness: -2, health: -1 }
         - weight: 1
           bad: true
@@ -701,7 +701,7 @@
 - id: abroad_homesick
   status: reviewed
   title: "Nhớ quê"
-  text: "Một mùi thức ăn quen, một bài hát vọng ra từ cửa sổ nhà ai, lòng bạn bỗng thấy mình đang ở nơi xa lắm."
+  text: "Thoảng mùi thức ăn quen, nghe câu hát vọng ra từ cửa sổ nhà ai, bạn bỗng thấm thía mình đang ở xa quê biết chừng nào."
   when: 'facts.migrated != "" && years_here >= 1 && years_here <= 12'
   scene: [night, hearth]
   weight: 3
@@ -717,7 +717,7 @@
       label: "Vùi đầu vào công việc"
       outcomes:
         - weight: 2
-          text: "Bạn làm thêm giờ, tự nhủ nhớ nhà là chuyện của người rảnh. Số tiền trong túi dày thêm, nhưng đêm nào bạn cũng thức."
+          text: "Bạn làm thêm giờ, tự nhủ nhớ nhà là chuyện của người rảnh. Số tiền trong túi dày thêm, nhưng đêm nào bạn cũng thức trắng."
           effects: { money: 0.03, happiness: -2 }
         - weight: 1
           bad: true
@@ -729,7 +729,7 @@
       label: "Tính chuyện về hẳn"
       outcomes:
         - weight: 1
-          text: "Bạn ngồi tính lại những gì đã được, những gì đã mất, và những gì còn chờ ở quê."
+          text: "Bạn ngồi tính lại được mất bao năm qua, nghĩ xem ở quê còn gì đang chờ."
           then: abroad_return_home
 
 - id: abroad_remittance
@@ -771,10 +771,10 @@
   once: true
   choices:
     - id: complain
-      label: "Lên tiếng và tìm hội đồng hương hỗ trợ"
+      label: "Lên tiếng, nhờ hội đồng hương giúp"
       outcomes:
         - weight: 2
-          text: "Hội của người cùng quê nhận bạn vào, giúp bạn thuê được một căn nhà do chính họ góp tiền mua. Bạn không còn một mình."
+          text: "Hội đồng hương nhận bạn vào, giúp bạn thuê một căn nhà do chính họ góp tiền mua. Bạn không còn trơ trọi một mình."
           effects: { relations: 3, happiness: 1 }
           odds:
             - { when: 'temperament == "outgoing"', mult: 1.3, why: "bạn vốn cởi mở, dễ tìm được người cùng quê giúp đỡ" }

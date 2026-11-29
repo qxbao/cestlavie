@@ -20,7 +20,7 @@
       label: "Nhờ bạn dẫn gặp người phụ trách"
       outcomes:
         - weight: 3
-          text: "Nhờ bạn thân đứng ra tiến cử, mấy chỗ chịu mở hồ sơ xem qua. Sang năm bạn sẽ có vài lời mời để lựa."
+          text: "Nhờ bạn thân tiến cử, mấy nơi chịu mở lời mời bạn qua thử. Sang năm bạn sẽ có vài chỗ để lựa."
           effects: { relations: 2, happiness: 1 }
           kin: [{ role: friend, bond: 3 }]
           employment: search
@@ -30,7 +30,7 @@
             - { when: 'state_jobs', mult: 0.5, why: "việc làm do nhà nước phân công, lời giới thiệu của bạn ít có tác dụng" }
             - { when: 'work_years >= 10', mult: 1.2, why: "bạn đã đi làm nhiều năm, bạn bè trong nghề tin lời giới thiệu" }
         - weight: 1
-          text: "Người phụ trách nghe xong rồi lắc đầu bảo chỗ đó vừa có người nhận. Bạn thân rối rít xin lỗi, khiến bạn chỉ thấy ngại ngùng hơn là buồn."
+          text: "Người phụ trách nghe xong rồi lắc đầu, bảo chỗ đó vừa có người nhận. Bạn thân rối rít xin lỗi làm bạn đâm ngại lây."
           effects: { happiness: -1 }
     - id: decline_referral
       label: "Cảm ơn, ngại làm khó bạn mình"
@@ -42,7 +42,7 @@
 - id: work_via_colleague
   status: reviewed
   title: "Lời nhắn từ đồng nghiệp cũ"
-  text: "Một người từng làm chung nhắn bảo chỗ mới của họ đang cần người thạo việc như bạn, và họ đã tiến cử tên bạn với cấp trên."
+  text: "Một người từng làm chung nhắn sang, bảo chỗ mới đang cần người thạo việc. Họ đã tiến cử tên bạn với cấp trên."
   when: 'age >= 22 && age <= 58 && !retired && occupation != "" && occupation_years >= 3'
   scene: [day, desk]
   weight: 3
@@ -80,7 +80,7 @@
       label: "Nhờ người nhà dẫn đến gặp mặt"
       outcomes:
         - weight: 3
-          text: "Người nhà dẫn bạn tới gặp phụ trách, kể rành rọt những việc bạn từng gánh vác. Sang năm bạn sẽ có vài lời mời để chọn."
+          text: "Người nhà dẫn bạn tới gặp người phụ trách, kể rành rọt những việc bạn từng gánh vác. Sang năm bạn sẽ có vài lời mời để chọn."
           effects: { relations: 2 }
           kin: [{ role: sibling, bond: 3 }]
           employment: search
@@ -121,12 +121,12 @@
         - { when: 'work_years >= 10', mult: 1.2, why: "bạn đã đi làm nhiều năm nên hồ sơ có sức nặng" }
     - weight: 3
       bad: true
-      text: "Đơn từ đổ về hàng trăm bản, hồ sơ của bạn lọt thỏm cuối chồng. Bạn nhận lại một tờ thư cảm ơn lịch sự, chấm hết."
+      text: "Đơn từ đổ về hàng trăm bản, hồ sơ của bạn lọt thỏm cuối chồng. Ít hôm sau, bạn chỉ nhận lại một lá thư cảm ơn lịch sự."
       effects: { happiness: -3 }
 
 - id: work_cutback_after_promotion
   status: reviewed
-  title: "Cắt giảm sau khi lên việc"
+  title: "Cắt giảm sau khi lên chức"
   text: "Bạn vừa nhận thêm trọng trách chưa được bao lâu thì chỗ làm báo túng thiếu. Danh sách cắt giảm nhân sự vừa dán ra, có tên bạn trong đó."
   when: 'occupation != "" && occupation_years >= 3 && occupation_years <= 14 && age <= 58'
   scene: [desk, day]
@@ -168,7 +168,7 @@
   weight: 1
   outcomes:
     - weight: 2
-      text: "Điểm số vừa đủ đưa bạn vào danh sách trúng tuyển. Cầm giấy báo trên tay, sang năm bạn được quyền chọn một trong các vị trí đang khuyết."
+      text: "Điểm số vừa đủ đưa bạn vào danh sách trúng tuyển. Cầm giấy báo trên tay, bạn biết sang năm mình sẽ được chọn một trong các vị trí đang khuyết."
       effects: { happiness: 6, knowledge: 2, relations: 1 }
       skills: { scholarship: 1 }
       facts: { set: [civil_pass] }
@@ -177,7 +177,7 @@
         - { when: 'skills.scholarship >= 35', mult: 1.6, why: "kiến thức nền của bạn vững hơn đa số thí sinh" }
         - { when: 'knowledge >= 50', mult: 1.3, why: "bạn đã học đủ lâu để đọc đề nhanh" }
         - { when: 'facts.edu == "bachelor" || facts.edu == "master" || facts.edu == "doctorate"', mult: 1.3, why: "bạn có bằng đại học nên được tính điểm ưu tiên" }
-        - { when: 'age >= 30', mult: 0.7, why: "những người thi sau tuổi ba mươi thường ít cơ hội hơn khi cạnh tranh" }
+        - { when: 'age >= 30', mult: 0.7, why: "tuổi ngoài ba mươi thường bất lợi khi cạnh tranh" }
         - { when: 'recession', mult: 0.75, why: "kinh tế đang khó, đông người đổ về thi công chức nên cạnh tranh gắt hơn" }
     - weight: 4
       bad: true
@@ -262,7 +262,7 @@
 
 - id: state_assignment_china
   status: reviewed
-  title: "Đơn vị công tác được phân"
+  title: "Giấy phân công đơn vị"
   text: "Vừa tốt nghiệp, bạn đã nhận giấy báo đơn vị công tác. Cán bộ bảo đây là phân công của tổ chức, hiếm khi có chuyện xin đổi."
   when: 'occupation == "" && age >= 20 && age <= 27 && !facts.assigned && facts.edu in ["vocational", "bachelor", "master"] && territory == "china" && year >= 1949 && year <= 1995'
   scene: [desk, city]
@@ -281,7 +281,7 @@
       label: "Làm đơn xin đổi nơi công tác"
       outcomes:
         - weight: 2
-          text: "Đơn được chấp thuận nhờ lý do chính đáng, bạn được điều sang đơn vị gần quê hơn. Tuy nhiên, trong hồ sơ cá nhân cũng thêm một dòng ghi chú về chuyện này."
+          text: "Đơn được chấp thuận nhờ lý do chính đáng, bạn được điều sang đơn vị gần quê hơn. Đổi lại, trong hồ sơ cá nhân cũng thêm một dòng ghi chú."
           effects: { happiness: 1, relations: 1 }
           facts: { set: [assigned] }
           employment: search
