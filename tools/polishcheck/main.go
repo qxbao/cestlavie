@@ -326,7 +326,11 @@ var (
 		"Liên Xô", "Tây Nguyên", "Đông Âu",
 		"Công xã Paris", "Đệ Nhị Cộng hòa", "Đệ Tam Cộng hòa", "Đệ Tứ Cộng hòa", "Đệ Ngũ Cộng hòa", "Đệ Nhị Đế chế", "Mặt trận Bình dân",
 		"Vichy", "Marseille", "Lyon", "Bretagne", "Alsace", "Lorraine", "Verdun", "Strasbourg", "Bordeaux", "Corse", "Normandie",
-		"Hội chợ Thế giới", "tháp Eiffel", "Pondichéry"}
+		"Hội chợ Thế giới", "tháp Eiffel", "Pondichéry",
+		"Na Uy", "Thụy Điển", "Bergen", "Eidsvoll", "Ekofisk", "Finnmark", "Finse", "Fosen", "Hovedbanen",
+		"Lågheller", "Oslo", "Sámi", "Troms", "Utøya", "Biển Bắc", "Biển Barents", "Đại Tây Dương",
+		"Alexander L. Kielland", "Kven", "Lillehammer", "Thế vận hội",
+		"Bifrost", "Christiania", "Hardanger", "Lofoten", "Trondheim", "Voss"}
 	lowerOK = map[string]bool{"Sơn Thần": true, "Hà Bá": true, "Thổ Địa": true}
 	nameRe  = func() map[string]*regexp.Regexp {
 		m := map[string]*regexp.Regexp{}
