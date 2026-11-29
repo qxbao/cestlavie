@@ -12,16 +12,17 @@ WORKDIR /src
 COPY server/go.mod server/go.sum ./
 RUN go mod download
 COPY server/ ./
+# The binary embeds the built web app and content/ (server/assets/, see make assets).
+COPY content/ ./assets/content/
+COPY --from=web /src/dist ./assets/web/
 ARG TARGETOS TARGETARCH
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -o /out/server ./cmd/server
 
 FROM alpine:3.23
 WORKDIR /app
-ENV ADDR=:8080 CONTENT_DIR=/app/content WEB_DIR=/app/web
+ENV ADDR=:8080
 COPY --from=server /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
 COPY --from=server /out/server /app/server
-COPY --from=web /src/dist /app/web
-COPY content/ /app/content
 USER 10001:10001
 EXPOSE 8080
 ENTRYPOINT ["/app/server"]

@@ -178,12 +178,12 @@ Requirements: Go 1.26+, Node 22+ with pnpm, Docker (for Postgres), `golangci-lin
 
 ```sh
 make dev-db                          # Postgres via docker compose on port 55432 (override with PG_PORT)
-go run ./server/cmd/server           # ConnectRPC API on :8080 (CONTENT_DIR defaults to "content")
+CONTENT_DIR=content go run ./server/cmd/server   # ConnectRPC API on :8080, content read from disk
 cd web && pnpm install && pnpm dev   # the game at http://localhost:5173 (proxies RPC to :8080)
 ```
 
-Set `DATABASE_URL` if Postgres is not on the default `127.0.0.1:55432`. Production runs as one Docker image (Go server
-plus the built web app) behind a Cloudflare tunnel: [`docs/deployment.md`](docs/deployment.md).
+Set `DATABASE_URL` if Postgres is not on the default `127.0.0.1:55432`. Production is one self-contained binary (`make build` embeds
+the built web app and `content/` into `bin/server`; `CONTENT_DIR` and `WEB_DIR` override the embedded copies for development) shipped as one Docker image behind a Cloudflare tunnel: [`docs/deployment.md`](docs/deployment.md).
 
 ### Verify
 

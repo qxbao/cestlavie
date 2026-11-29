@@ -7,7 +7,7 @@ dispatch on `main` runs `make check`, `make check-slow`, and
 that image by digest to the `production` environment. The workflow uses the
 repository's `GITHUB_TOKEN` for GHCR.
 
-Docker Compose serves the built web app, ConnectRPC and OAuth on one origin.
+The server is a single binary that embeds the built web app and `content/` (`make assets`, `go:embed`; the Dockerfile does the same), so the image holds only the binary and CA certificates. `CONTENT_DIR` and `WEB_DIR` override the embedded copies and are for development only. Docker Compose serves the web app, ConnectRPC and OAuth on one origin.
 The app listens on the Pi's loopback port 3300. Postgres uses a named volume and
 is reachable from the app over the Compose network.
 

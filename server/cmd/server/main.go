@@ -1,10 +1,12 @@
 // Command server runs the C'est la vie ConnectRPC API.
 //
-//	DATABASE_URL=postgres://... CONTENT_DIR=content ADDR=:8080 go run ./cmd/server
+//	DATABASE_URL=postgres://... ADDR=:8080 ./server        # a release binary: content and web app are embedded
+//	CONTENT_DIR=content WEB_DIR=web/dist go run ./cmd/server # development: read both from disk
 package main
 
 import (
 	"context"
+	"io/fs"
 	"log"
 	"net/http"
 	"os"
@@ -13,6 +15,7 @@ import (
 
 	"github.com/jackc/pgx/v5/pgxpool"
 
+	"cestlavie/server/assets"
 	"cestlavie/server/content"
 	"cestlavie/server/internal/rpc"
 	"cestlavie/server/internal/store"
@@ -29,16 +32,28 @@ func main() {
 	ctx := context.Background()
 	dsn := env("DATABASE_URL", "postgres://cestlavie:cestlavie@127.0.0.1:55432/cestlavie?sslmode=disable")
 
-	contentDir := env("CONTENT_DIR", "content")
-	bundle, err := content.Load(os.DirFS(contentDir))
+	// CONTENT_DIR and WEB_DIR override the assets embedded in the binary (make assets), for development.
+	contentDir := os.Getenv("CONTENT_DIR")
+	var contentFS fs.FS
+	if contentDir != "" {
+		contentFS = os.DirFS(contentDir)
+	} else if embedded, ok := assets.Content(); ok {
+		contentFS = embedded
+	} else {
+		log.Fatal("no content: this binary was built without embedded assets (run make build), or set CONTENT_DIR")
+	}
+	bundle, err := content.Load(contentFS)
 	if err != nil {
 		log.Fatalf("invalid content: %v", err)
 	}
-	webDir := os.Getenv("WEB_DIR")
-	if webDir != "" {
+	var webFS fs.FS
+	if webDir := os.Getenv("WEB_DIR"); webDir != "" {
 		if _, err := os.Stat(filepath.Join(webDir, "index.html")); err != nil {
 			log.Fatalf("invalid web build: %v", err)
 		}
+		webFS = os.DirFS(webDir)
+	} else if embedded, ok := assets.Web(); ok {
+		webFS = embedded
 	}
 	pool, err := pgxpool.New(ctx, dsn)
 	if err != nil {
@@ -59,7 +74,9 @@ func main() {
 	mux := http.NewServeMux()
 	accounts.Register(mux)
 	mux.Handle(rpc.NewHandler(store.New(pool), bundle, accounts))
-	registerDev(mux, contentDir)
+	if contentDir != "" {
+		registerDev(mux, contentDir) // the dev review API writes content files, so it needs a directory
+	}
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
 		defer cancel()
@@ -69,8 +86,8 @@ func main() {
 		}
 		w.WriteHeader(http.StatusNoContent)
 	})
-	if webDir != "" {
-		web := http.FileServer(http.Dir(webDir))
+	if webFS != nil {
+		web := http.FileServerFS(webFS)
 		mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 			if r.Method != http.MethodGet && r.Method != http.MethodHead {
 				http.NotFound(w, r)
