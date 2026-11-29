@@ -125,18 +125,24 @@ func (q *Queries) CountRunningSouls(ctx context.Context, soulID uuid.UUID) (int6
 }
 
 const createAccountSession = `-- name: CreateAccountSession :exec
-INSERT INTO account_sessions (token_hash, account_id, csrf, expires_at)
-VALUES ($1, $2, $3, now() + interval '30 days')
+INSERT INTO account_sessions (token_hash, account_id, csrf, email, expires_at)
+VALUES ($1, $2, $3, $4, now() + interval '30 days')
 `
 
 type CreateAccountSessionParams struct {
 	TokenHash string
 	AccountID uuid.UUID
 	Csrf      string
+	Email     string
 }
 
 func (q *Queries) CreateAccountSession(ctx context.Context, arg CreateAccountSessionParams) error {
-	_, err := q.db.Exec(ctx, createAccountSession, arg.TokenHash, arg.AccountID, arg.Csrf)
+	_, err := q.db.Exec(ctx, createAccountSession,
+		arg.TokenHash,
+		arg.AccountID,
+		arg.Csrf,
+		arg.Email,
+	)
 	return err
 }
 
@@ -324,18 +330,19 @@ func (q *Queries) DeleteLifeShares(ctx context.Context, lifeID uuid.UUID) error 
 }
 
 const getAccountSession = `-- name: GetAccountSession :one
-SELECT account_id, csrf FROM account_sessions WHERE token_hash = $1 AND expires_at > now()
+SELECT account_id, csrf, email FROM account_sessions WHERE token_hash = $1 AND expires_at > now()
 `
 
 type GetAccountSessionRow struct {
 	AccountID uuid.UUID
 	Csrf      string
+	Email     string
 }
 
 func (q *Queries) GetAccountSession(ctx context.Context, tokenHash string) (GetAccountSessionRow, error) {
 	row := q.db.QueryRow(ctx, getAccountSession, tokenHash)
 	var i GetAccountSessionRow
-	err := row.Scan(&i.AccountID, &i.Csrf)
+	err := row.Scan(&i.AccountID, &i.Csrf, &i.Email)
 	return i, err
 }
 

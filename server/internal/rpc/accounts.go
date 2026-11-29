@@ -104,7 +104,8 @@ func (a *Accounts) session(w http.ResponseWriter, r *http.Request) {
 		Providers []string `json:"providers"`
 		SignedIn  bool     `json:"signedIn"`
 		CSRF      string   `json:"csrf,omitempty"`
-	}{providers, err == nil, session.Csrf})
+		Email     string   `json:"email,omitempty"`
+	}{providers, err == nil, session.Csrf, session.Email})
 }
 
 func (a *Accounts) signOut(w http.ResponseWriter, r *http.Request) {
@@ -203,19 +204,20 @@ func (a *Accounts) completeSignIn(w http.ResponseWriter, r *http.Request, id str
 		return err
 	}
 	http.SetCookie(w, authCookie(browserCookie, "", -time.Second))
-	subject, err := provider.subject(ctx, a.client, a.origin, id, code, attempt.Verifier)
+	identity, err := provider.identity(ctx, a.client, a.origin, id, code, attempt.Verifier)
 	if err != nil {
 		return err
 	}
 	token := rand.Text()
-	if err := a.upgrade(ctx, attempt.GuestID, id, subject, token); err != nil {
+	if err := a.upgrade(ctx, attempt.GuestID, id, identity, token); err != nil {
 		return err
 	}
 	http.SetCookie(w, authCookie(sessionCookie, token, sessionAge))
 	return nil
 }
 
-func (a *Accounts) upgrade(ctx context.Context, guest uuid.UUID, provider, subject, token string) error {
+func (a *Accounts) upgrade(ctx context.Context, guest uuid.UUID, provider string, identity oauthIdentity, token string) error {
+	subject := identity.subject
 	return pgx.BeginFunc(ctx, a.pool, func(tx pgx.Tx) error {
 		q := a.q.WithTx(tx)
 		if err := q.LockOAuthIdentity(ctx, provider+":"+subject); err != nil {
@@ -245,7 +247,7 @@ func (a *Accounts) upgrade(ctx context.Context, guest uuid.UUID, provider, subje
 			return err
 		}
 		return q.CreateAccountSession(ctx, sqlcgen.CreateAccountSessionParams{
-			TokenHash: hashToken(token), AccountID: account, Csrf: rand.Text(),
+			TokenHash: hashToken(token), AccountID: account, Csrf: rand.Text(), Email: identity.email,
 		})
 	})
 }

@@ -90,11 +90,11 @@ UPDATE souls SET guest_retired = true, merged_into = NULLIF(sqlc.arg(owner_id)::
 WHERE id = sqlc.arg(guest_id);
 
 -- name: CreateAccountSession :exec
-INSERT INTO account_sessions (token_hash, account_id, csrf, expires_at)
-VALUES ($1, $2, $3, now() + interval '30 days');
+INSERT INTO account_sessions (token_hash, account_id, csrf, email, expires_at)
+VALUES ($1, $2, $3, $4, now() + interval '30 days');
 
 -- name: GetAccountSession :one
-SELECT account_id, csrf FROM account_sessions WHERE token_hash = $1 AND expires_at > now();
+SELECT account_id, csrf, email FROM account_sessions WHERE token_hash = $1 AND expires_at > now();
 
 -- name: DeleteAccountSession :exec
 DELETE FROM account_sessions WHERE token_hash = $1;

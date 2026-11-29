@@ -97,6 +97,7 @@ export const vi = {
     signOutFailed: "Chưa đăng xuất được. Bạn thử lại nhé.",
     sessionFailed: "Chưa tải được thông tin tài khoản.",
     signInWith: (provider: string) => `Đăng nhập bằng ${provider}`,
+    chooseProvider: "Chọn cách đăng nhập",
     why: "Đăng nhập để giữ các Linh hồn của bạn trên mọi thiết bị.",
   },
   menu: { settings: "Cài đặt", account: "Tài khoản" },

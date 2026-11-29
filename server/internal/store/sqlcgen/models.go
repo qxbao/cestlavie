@@ -16,6 +16,7 @@ type AccountSession struct {
 	AccountID uuid.UUID
 	Csrf      string
 	ExpiresAt pgtype.Timestamptz
+	Email     string
 }
 
 type Life struct {
