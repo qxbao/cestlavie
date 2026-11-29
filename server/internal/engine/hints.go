@@ -94,7 +94,7 @@ func outcomeHints(env content.Env, outs []content.Outcome) []ChoiceEffect {
 	}
 	acc := hintAcc{}
 	for i := range outs {
-		acc.add(outs[i].Effects, weights[i]/total)
+		acc.add(outs[i].EffectsFor(env.Faith), weights[i]/total)
 	}
 	return acc.hints()
 }

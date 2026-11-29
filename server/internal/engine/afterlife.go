@@ -210,7 +210,7 @@ func (a *Afterlife) describe(p *content.RealmPursuit) PursuitInfo {
 func growthLine(up, down []string) string {
 	switch {
 	case len(up) > 0 && len(down) > 0:
-		return "Tăng " + strings.Join(up, ", ") + ", đổi lại giảm " + strings.Join(down, ", ") + "."
+		return "Tăng " + strings.Join(up, ", ") + "; giảm " + strings.Join(down, ", ") + "."
 	case len(up) > 0:
 		return "Tăng " + strings.Join(up, ", ") + "."
 	case len(down) > 0:

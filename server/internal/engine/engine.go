@@ -933,9 +933,10 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 		e.Explanation = l.explain(hits[pickIdx])
 	}
 
-	for _, s := range sortedKeys(pick.Effects.Stats) {
-		l.apply(s, pick.Effects.Stats[s])
-		e.Effects = append(e.Effects, Effect{Stat: s, Delta: pick.Effects.Stats[s]})
+	effects := pick.EffectsFor(l.faith)
+	for _, s := range sortedKeys(effects.Stats) {
+		l.apply(s, effects.Stats[s])
+		e.Effects = append(e.Effects, Effect{Stat: s, Delta: effects.Stats[s]})
 	}
 	if pick.Effects.Money != 0 {
 		e.MoneyChange = pick.Effects.Money * l.market.medianIncome

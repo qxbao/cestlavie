@@ -6,7 +6,7 @@
 - id: adult_evening_class
   status: reviewed
   title: "Lớp học buổi tối"
-  text: "Lớp học dành cho người đi làm đã khai giảng. Tan ca, bạn ôm cặp sách tới lớp, ngồi cạnh những người cũng lỡ dở chuyện học như mình."
+  text: "Lớp học dành cho người đi làm đã khai giảng. Chiều tối, bạn ôm cặp sách tới lớp, ngồi cạnh những người cũng lỡ dở chuyện học như mình."
   when: '(facts.edu == "" || facts.edu == "primary" || facts.edu == "lower") && !in_school && !in_prison'
   planned: true
   scene: [desk]
@@ -16,7 +16,7 @@
       label: "Theo học đến cùng"
       outcomes:
         - weight: 3
-          text: "Hai năm đèn sách sau giờ làm, bạn cầm trên tay tấm bằng tốt nghiệp trung học. Cánh cửa từng khép giờ đã mở lại."
+          text: "Hai năm đèn sách buổi tối, bạn cầm trên tay tấm bằng tốt nghiệp trung học. Cánh cửa từng khép giờ đã mở lại."
           effects: { knowledge: 3, happiness: 2 }
           skills: { scholarship: 2 }
           facts: { set_values: { edu: upper }, clear: [dropped_out] }
@@ -26,7 +26,7 @@
             - { when: "occupation != \"\"", mult: 1.2, why: "bạn có việc làm ổn định để theo học" }
         - weight: 2
           bad: true
-          text: "Việc làm và việc nhà dồn dập, bạn nghỉ thưa dần rồi bỏ lớp giữa chừng."
+          text: "Cơm áo và việc nhà dồn dập, bạn nghỉ thưa dần rồi bỏ lớp giữa chừng."
           effects: { happiness: -1, knowledge: 1 }
     - id: quit
       label: "Thôi, để dịp khác"

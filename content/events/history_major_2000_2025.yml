@@ -192,7 +192,7 @@
 
 # china: brief fact history-china-2000-2025-01 (WTO accession, December 2001; export manufacturing).
 - id: major_2000_cn_wto_factory
-  status: reviewed
+  status: draft
   brief: china/2000-2025
   salience: major
   once: true
@@ -222,6 +222,18 @@
         - weight: 1
           bad: true
           text: "Khu công nghiệp dời đi nơi khác, khách quen vắng bóng. Bạn đành sang lại sạp với giá rẻ mạt."
+          effects: { money: -0.4, happiness: -2 }
+    - id: export_orders
+      label: "Nhận gia công đơn hàng xuất khẩu cho cơ nghiệp của mình"
+      when: "len(businesses) > 0"
+      outcomes:
+        - weight: 3
+          text: "Bạn ký được hợp đồng gia công với một hãng nước ngoài. Xưởng chạy suốt ngày đêm, tiền về đều mà người cũng rạc đi."
+          effects: { money: 0.8, health: -1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Đối tác ép giá rồi trả chậm, bạn phải vay thêm để kịp giao hàng. Lô hàng cuối cùng bị trả về vì sai quy cách."
           effects: { money: -0.4, happiness: -2 }
     - id: study_trade
       label: "Theo học nghề kỹ thuật"
