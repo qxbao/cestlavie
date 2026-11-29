@@ -5,154 +5,154 @@
 
 # vietnam_north: brief fact history-vietnam_north-2000-2025-07 (Typhoon Yagi, September 2024).
 - id: major_2000_vn_north_yagi
-  status: draft
+  status: reviewed
   brief: vietnam_north/2000-2025
   salience: major
   once: true
   sensitive: true
   scene: [rain, flood]
   title: "Cơn bão tháng Chín"
-  text: "Bão Yagi đổ vào miền Bắc, mưa suốt nhiều ngày. Nước sông dâng lên, đường bị chia cắt, có nơi đất sạt xuống từ triền đồi. Cả xóm ra đê, đứng nghe loa phường báo tin."
+  text: "Bão Yagi đổ bộ miền Bắc, mưa xối xả suốt nhiều ngày. Nước sông dâng cuồn cuộn, đường sá chia cắt, triền đồi nhiều nơi sạt lở. Cả xóm kéo nhau ra mặt đê, nín thở nghe loa phường báo mức nước."
   when: "year == 2024 && age >= 8"
   weight: 1
   choices:
     - id: shore_up
-      label: "Cùng hàng xóm chằng chống nhà cửa, kê đồ lên cao"
+      label: "Cùng xóm chằng nhà, kê đồ cao"
       outcomes:
         - weight: 3
-          text: "Cả xóm thay nhau xếp bao cát, kê giường tủ lên gạch. Nước tràn qua sân nhưng nhà bạn vẫn đứng vững."
+          text: "Cả xóm chung tay xếp bao cát, kê giường tủ lên gạch. Nước tràn lênh láng ngoài sân nhưng căn nhà vẫn trụ vững."
           effects: { money: -0.1, relations: 2 }
         - weight: 1
           bad: true
-          text: "Nước lên nhanh hơn người ta tính. Đồ đạc dưới thấp hỏng gần hết, bạn ngủ nhờ nhà người quen mấy đêm."
+          text: "Nước dâng nhanh quá sức trở tay. Đồ đạc tầng dưới ngập hỏng gần hết, bạn phải sang ngủ nhờ nhà người quen mấy đêm."
           effects: { money: -0.4, health: -2, happiness: -3 }
     - id: evacuate
-      label: "Dắt người già và trẻ nhỏ sang nơi cao hơn"
+      label: "Đưa người già, trẻ nhỏ lên chỗ cao"
       outcomes:
         - weight: 3
-          text: "Bạn đưa cả nhà lên tầng hai của một ngôi trường. Chỗ nằm chật nhưng ai cũng khô ráo, có cháo nóng chia nhau."
+          text: "Bạn dắt cả nhà lên trú ở tầng hai ngôi trường làng. Chỗ nằm chật hẹp nhưng khô ráo, có bát cháo nóng chia nhau."
           effects: { relations: 2, happiness: -1 }
         - weight: 1
           bad: true
-          text: "Đường đi bị ngập giữa chừng, bạn phải lội qua nước đục. Cả nhà tới nơi mệt lả, vài ngày sau còn ho sốt."
+          text: "Đường chạy lũ ngập ngang bụng, bạn phải dìu cả nhà lội qua dòng nước đục. Tới được nơi thì ai cũng bơ phờ, mấy hôm sau lăn ra ho sốt."
           effects: { health: -3, happiness: -2 }
     - id: help_out
-      label: "Chèo thuyền, mang lương khô tới nhà bị cô lập"
+      label: "Chèo thuyền tiếp tế nhà bị cô lập"
       when: "age >= 16"
       outcomes:
         - weight: 3
-          text: "Bạn chở mì gói và nước sạch tới mấy nhà bị nước vây. Họ nhớ bạn rất lâu sau khi nước rút."
+          text: "Bạn chở mì tôm, nước sạch tới tận mấy nóc nhà bị cô lập. Nước rút rồi, bà con vẫn nhắc mãi ơn ấy."
           effects: { relations: 3, renown: 1 }
           deeds: [service]
         - weight: 1
           bad: true
-          text: "Dòng nước xiết đẩy thuyền lệch hướng. Bạn thoát được nhưng mất cả mẻ hàng, người run bần bật đến tận khuya."
+          text: "Dòng lũ xiết đánh dạt mũi thuyền. Bạn thoát nạn nhưng trôi sạch chuyến hàng, người run cầm cập đến tận khuya."
           effects: { money: -0.2, health: -2, happiness: -2 }
           deeds: [service]
 
 # vietnam_north_central: brief fact history-vietnam_north_central-2000-2025-02 (Formosa wastewater, April 2016).
 - id: major_2000_vn_nc_fish_deaths
-  status: draft
+  status: reviewed
   brief: vietnam_north_central/2000-2025
   salience: major
   once: true
   sensitive: true
   scene: [village, market_stall]
   title: "Cá chết dạt vào bờ"
-  text: "Mùa xuân năm 2016, cá chết dạt vào bờ biển nhiều tỉnh miền Trung. Chợ cá vắng khách, người ta ngần ngại mua hải sản. Nhà chức trách và nhiều người dân kể về nguyên nhân theo những cách khác nhau, còn thuyền thì nằm bờ."
+  text: "Mùa xuân năm 2016, cá chết trắng dạt kín bờ biển nhiều tỉnh miền Trung. Chợ cá vắng tanh, người ta e ngại chẳng dám mua đồ biển. Trên dưới bàn tán mỗi nơi một phách, còn thuyền thì cứ nằm bờ."
   when: "year >= 2016 && year <= 2017 && age >= 12"
   weight: 1
   choices:
     - id: wait_ashore
-      label: "Neo thuyền chờ tin, sống tạm bằng tiền dành dụm"
+      label: "Neo thuyền chờ tin, ăn tiền dành dụm"
       outcomes:
         - weight: 3
-          text: "Bạn chờ hết mùa, ăn tiêu dè sẻn. Khi nhà chức trách báo biển đã an toàn trở lại, bạn ra khơi với mẻ lưới thận trọng."
+          text: "Bạn neo thuyền chờ hết mùa, bóp mồm bóp miệng sống qua ngày. Tới lúc biển được báo an toàn, bạn ra khơi lại mà lòng vẫn dè chừng."
           effects: { money: -0.3, happiness: -2 }
         - weight: 1
           bad: true
-          text: "Tiền dành dụm cạn trước khi khách quay lại chợ. Bạn phải vay hàng xóm để qua mấy tháng."
+          text: "Tiền cất tủ cạn sạch trước khi chợ cá đông lại. Bạn phải chạy vạy vay hàng xóm sống qua mấy tháng."
           effects: { money: -0.6, happiness: -3, relations: -1 }
     - id: other_work
       label: "Đi làm thuê xa, chờ biển yên"
       outcomes:
         - weight: 3
-          text: "Bạn vào làm công trình trong một khu công nghiệp. Việc nặng, nhưng cuối tháng có tiền gửi về nhà."
+          text: "Bạn xin làm phụ hồ trong khu công nghiệp. Việc nặng nhọc, nhưng cuối tháng có đồng lương gửi về quê."
           effects: { money: 0.2, health: -1, happiness: -1 }
         - weight: 1
           bad: true
-          text: "Chủ thầu giữ lương mấy tháng rồi biến mất. Bạn về quê tay trắng, người gầy đi thấy rõ."
+          text: "Chủ thầu quỵt mấy tháng lương rồi lặn mất tăm. Bạn khăn gói về quê tay trắng, người sút đi thấy rõ."
           effects: { money: -0.3, health: -2, happiness: -3 }
     - id: speak_up
-      label: "Cùng bà con làm đơn xin được hỗ trợ và nói rõ nguyên nhân"
+      label: "Cùng bà con ký đơn đòi hỗ trợ"
       when: "age >= 18"
       outcomes:
         - weight: 2
-          text: "Bạn góp tên vào lá đơn của cả xóm. Khoản hỗ trợ đến chậm và không bù đủ, nhưng bà con thấy mình không phải đứng một mình."
+          text: "Bạn ký tên vào lá đơn chung của xóm biển. Tiền hỗ trợ tới chậm, chẳng thấm vào đâu, nhưng bà con đỡ thấy đơn độc."
           effects: { money: 0.1, relations: 3 }
         - weight: 2
           bad: true
-          text: "Có người đến hỏi han bạn nhiều lần về lá đơn. Bạn thấy bất an, từ đó nói chuyện cẩn thận hơn trước."
+          text: "Có người tìm tới gặng hỏi về lá đơn hết lần này tới lần khác. Bạn đâm chột dạ, từ đó ăn nói dè chừng hơn hẳn."
           effects: { heat: 1, happiness: -3 }
 
 # vietnam_south_central: brief fact history-vietnam_south_central-2000-2025-04 (Da Nang COVID-19 outbreak, July 2020).
 - id: major_2000_vn_sc_danang_outbreak
-  status: draft
+  status: reviewed
   brief: vietnam_south_central/2000-2025
   salience: major
   once: true
   sensitive: true
   scene: [city, night]
   title: "Phố biển đóng cửa"
-  text: "Cuối tháng Bảy năm 2020, Đà Nẵng có ổ dịch COVID-19 mới sau nhiều tháng yên ắng. Bãi biển đóng cửa, khách du lịch vội vã rời đi, quán xá hạ cánh cửa. Cả thành phố đứng giữa lệnh giãn cách."
+  text: "Cuối tháng Bảy năm 2020, Đà Nẵng bùng ổ dịch COVID-19 sau nhiều tháng yên ả. Bãi biển giăng dây, khách du lịch vội vã trả phòng, hàng quán đồng loạt kéo cửa. Cả thành phố bước vào lệnh giãn cách."
   when: "year == 2020 && age >= 8"
   weight: 1
   choices:
     - id: stay_home
-      label: "Ở yên trong nhà, theo dõi bản tin mỗi tối"
+      label: "Ở yên trong nhà nghe bản tin"
       outcomes:
         - weight: 3
-          text: "Cả nhà ăn cơm đều đặn, giữ gìn từng chút. Đợt giãn cách qua đi, gia đình vẫn bình an."
+          text: "Cả nhà cơm nước quây quần, giữ gìn từng ly từng tí. Hết đợt giãn cách, ai nấy đều bình an."
           effects: { money: -0.2, happiness: -2 }
         - weight: 1
           bad: true
-          text: "Một người trong nhà phải đi cách ly. Bạn lo lắng suốt nhiều ngày cho tới khi có kết quả xét nghiệm."
+          text: "Người nhà phải đi cách ly tập trung. Bạn thấp thỏm mất ăn mất ngủ suốt nhiều ngày chờ giấy xét nghiệm."
           effects: { health: -2, happiness: -4 }
     - id: keep_trade
-      label: "Mở bán nhỏ lẻ, giao tận cửa cho khách quen"
+      label: "Bán nhỏ lẻ, giao tận cửa khách"
       when: "age >= 16"
       outcomes:
         - weight: 3
-          text: "Bạn nhận đơn qua điện thoại rồi để hàng trước cửa từng nhà. Doanh thu còn ít, nhưng quán khỏi đóng hẳn."
+          text: "Bạn nhận đơn qua điện thoại rồi treo hàng trước cổng từng nhà. Lãi chẳng đáng là bao, nhưng quán khỏi phải đóng cửa hẳn."
           effects: { money: 0.1 }
           skills: { commerce: 1 }
         - weight: 1
           bad: true
-          text: "Đơn thưa dần, hàng tồn nhiều. Cuối đợt giãn cách, bạn phải bán rẻ để lấy lại chút vốn."
+          text: "Khách thưa dần, hàng tồn chất đống. Hết giãn cách, bạn đành xả lỗ để vớt vát chút vốn."
           effects: { money: -0.4, happiness: -3 }
     - id: help_neighbours
-      label: "Mang đồ ăn cho người già và nhà đang bị phong tỏa"
+      label: "Tiếp tế đồ ăn cho xóm phong tỏa"
       outcomes:
         - weight: 3
-          text: "Bạn để từng túi gạo, bó rau trước cổng các nhà cần giúp. Mấy người hàng xóm ra cảm ơn qua cửa sổ."
+          text: "Bạn treo từng túi gạo, bó rau lên cổng các nhà đang bị phong tỏa. Hàng xóm đứng sau khung cửa sổ vẫy tay cảm ơn."
           effects: { relations: 3, happiness: 1 }
           deeds: [service]
         - weight: 1
           bad: true
-          text: "Bạn phải đi cách ly sau khi tiếp xúc gián tiếp với một ca bệnh. Mấy ngày trong phòng riêng, bạn nghĩ nhiều về những người ở nhà."
+          text: "Do tiếp xúc gần ca bệnh, bạn phải đi cách ly. Mấy ngày trong phòng riêng, lòng bạn chỉ hướng về người ở nhà."
           effects: { health: -1, happiness: -3 }
           deeds: [service]
 
 # vietnam_south: brief fact history-vietnam_south-2000-2025-03 (Ho Chi Minh City COVID-19 wave, 2021).
 - id: major_2000_vn_south_hcmc_lockdown
-  status: draft
+  status: reviewed
   brief: vietnam_south/2000-2025
   salience: major
   once: true
   sensitive: true
   scene: [city, night]
   title: "Mùa giãn cách"
-  text: "Năm 2021, đợt dịch lớn khiến Thành phố Hồ Chí Minh siết chặt việc đi lại. Hẻm nào cũng giăng dây, chợ đóng, người thuê trọ ngồi đếm gạo. Nhóm tình nguyện đi từng ngõ phát nhu yếu phẩm."
+  text: "Năm 2021, đợt dịch lớn khiến Thành phố Hồ Chí Minh siết chặt phong tỏa. Hẻm nào cũng giăng dây, chợ búa đóng cửa, dân phòng trọ ngồi đếm từng lon gạo. Các nhóm tình nguyện len từng con ngõ phát đồ tiếp tế."
   when: "year == 2021 && age >= 8"
   weight: 1
   choices:
@@ -160,90 +160,90 @@
       label: "Ở lại phòng trọ, ăn dè từng bữa"
       outcomes:
         - weight: 3
-          text: "Bạn nấu ít, chia nhỏ từng bữa, nhận túi nhu yếu phẩm khi tình nguyện viên đến. Hết đợt giãn cách, bạn gầy đi nhưng vẫn khỏe."
+          text: "Bạn dè sẻn từng bữa, trông vào túi quà tiếp tế của tình nguyện viên. Qua đợt phong tỏa, người gầy rộc nhưng vẫn bình an."
           effects: { money: -0.3, happiness: -3 }
         - weight: 1
           bad: true
-          text: "Thu nhập mất sạch, tiền trọ chồng chất. Bạn phải xin chủ trọ khất nợ và nhịn bữa cho qua ngày."
+          text: "Thu nhập đứt hẳn, tiền trọ dồn cục. Bạn phải năn nỉ chủ nhà cho khất nợ, lắm hôm nhịn đói qua ngày."
           effects: { money: -0.6, health: -2, happiness: -4 }
     - id: go_home
-      label: "Cùng gia đình trở về quê khi đường được mở"
+      label: "Theo đoàn người về quê khi mở đường"
       outcomes:
         - weight: 3
-          text: "Bạn theo đoàn người về quê, được kiểm tra sức khỏe dọc đường. Về tới nhà, bạn có chỗ ngủ, có bát cơm của họ hàng."
+          text: "Bạn nhập đoàn xe máy về quê, qua mấy chốt kiểm dịch dọc đường. Tới nhà, có chỗ ngả lưng, có bát cơm nóng của họ hàng."
           effects: { money: -0.2, relations: 2, happiness: -1 }
         - weight: 1
           bad: true
-          text: "Chuyến về quê kéo dài nhiều ngày vì phải chờ qua các chốt. Bạn kiệt sức, tới nơi vẫn phải cách ly."
+          text: "Đường về quê kéo dài mấy ngày trời vì ùn ứ qua chốt. Tới nơi người rã rời, bạn vẫn phải vào khu cách ly."
           effects: { health: -3, money: -0.3, happiness: -3 }
     - id: volunteer
-      label: "Tham gia nhóm tình nguyện phát đồ cho hẻm nghèo"
+      label: "Đi phát đồ tiếp tế cho hẻm nghèo"
       when: "age >= 16"
       outcomes:
         - weight: 3
-          text: "Mỗi sáng bạn đạp xe chở bao gạo tới từng hẻm. Hàng xóm quen mặt hơn, ai cũng nhớ tên bạn."
+          text: "Sáng nào bạn cũng đạp xe thồ gạo vào từng con hẻm sâu. Bà con quen mặt thuộc tên bạn cả."
           effects: { relations: 3, renown: 1, happiness: 1 }
           deeds: [service]
         - weight: 1
           bad: true
-          text: "Bạn kiệt sức sau nhiều ngày chạy khắp hẻm, rồi ốm một trận dài. Chỉ có hàng xóm sang hỏi thăm."
+          text: "Chạy rạc cẳng khắp các hẻm nhiều ngày liền, bạn đổ bệnh một trận dài. May có hàng xóm qua lại hỏi thăm."
           effects: { health: -3, relations: 1 }
           deeds: [service]
 
 # china: brief fact history-china-2000-2025-01 (WTO accession, December 2001; export manufacturing).
 - id: major_2000_cn_wto_factory
-  status: draft
+  status: reviewed
   brief: china/2000-2025
   salience: major
   once: true
   scene: [city, ledger]
   title: "Đơn hàng sau ngày gia nhập"
-  text: "Cuối năm 2001, Trung Quốc gia nhập Tổ chức Thương mại Thế giới. Vài năm sau, xưởng mọc lên khắp vùng ven biển, đơn hàng từ nước ngoài chất đầy bàn quản đốc. Người từ quê lên tìm việc, bến tàu nào cũng chật."
+  text: "Cuối năm 2001, Trung Quốc gia nhập Tổ chức Thương mại Thế giới. Vài năm sau, công xưởng mọc lên san sát vùng duyên hải, đơn hàng ngoại chất cao trên bàn quản đốc. Dân quê đổ ra tìm việc đông nghịt các bến tàu."
   when: "year >= 2002 && year <= 2006 && age >= 16 && age <= 50"
   weight: 1
   choices:
     - id: factory_line
-      label: "Vào làm công nhân ở xưởng xuất khẩu"
+      label: "Xin vào xưởng xuất khẩu làm công nhân"
       outcomes:
         - weight: 3
-          text: "Bạn làm ca dài, ngủ ở ký túc xá chật. Cuối tháng có lương đều đặn, bạn gửi về quê phần lớn."
+          text: "Bạn tăng ca liên miên, tối về chen chúc trong ký túc xá. Cuối tháng lĩnh lương đều đặn, bạn gửi phần lớn về quê."
           effects: { money: 0.4, health: -1, happiness: -1 }
         - weight: 1
           bad: true
-          text: "Đơn hàng ngưng đột ngột, xưởng cắt ca và nợ lương mấy tháng. Bạn phải tìm việc khác giữa lúc đang thiếu tiền."
+          text: "Đơn hàng đột ngột đứt gãy, xưởng cắt ca rồi nợ lương liền mấy tháng. Bạn phải tất tả tìm chỗ mới giữa lúc túi cạn."
           effects: { money: -0.2, happiness: -3 }
     - id: small_shop
-      label: "Mở quầy nhỏ bán đồ ăn và đồ dùng cho công nhân"
+      label: "Mở sạp bán đồ cho công nhân"
       outcomes:
         - weight: 3
-          text: "Quầy của bạn đông khách giờ tan ca. Bạn nhớ mặt từng người, vốn xoay dần ra cái sạp thứ hai."
+          text: "Sạp hàng đông nghịt mỗi giờ tan ca. Bạn thuộc mặt từng khách, xoay vòng vốn mở thêm được sạp thứ hai."
           effects: { money: 0.5, relations: 1 }
           skills: { commerce: 1 }
         - weight: 1
           bad: true
-          text: "Khu xưởng bị di dời, khách đi mất. Bạn bán lại sạp với giá thấp hơn số vốn bỏ ra."
+          text: "Khu công nghiệp dời đi nơi khác, khách quen vắng bóng. Bạn đành sang lại sạp với giá rẻ mạt."
           effects: { money: -0.4, happiness: -2 }
     - id: study_trade
-      label: "Học nghề kỹ thuật ở trường dạy nghề"
+      label: "Theo học nghề kỹ thuật"
       outcomes:
         - weight: 3
-          text: "Sau hai năm học, bạn có tay nghề mà xưởng nào cũng cần. Lương cao hơn người cùng quê."
+          text: "Học xong hai năm, bạn nắm trong tay nghề kỹ thuật xưởng nào cũng săn đón. Lương khá hơn hẳn đám bạn cùng quê."
           effects: { money: 0.2, knowledge: 2 }
           skills: { craft: 1 }
         - weight: 1
           bad: true
-          text: "Học phí và tiền thuê trọ ngốn hết tiền dành dụm. Bạn ra trường nhưng chưa có chỗ làm."
+          text: "Học phí với tiền trọ ăn sạch vốn dành dụm. Cầm tấm bằng ra trường mà vẫn chưa xin được việc."
           effects: { money: -0.4, knowledge: 1, happiness: -2 }
 
 # usa: brief fact history-usa-2000-2025-03 (Great Recession, December 2007 to June 2009).
 - id: major_2000_us_recession
-  status: draft
+  status: reviewed
   brief: usa/2000-2025
   salience: major
   once: true
   scene: [desk, envelope]
   title: "Thư báo của ngân hàng"
-  text: "Năm 2008, khoản vay mua nhà nhiều người từng tin là chắc chắn bỗng trở thành gánh nặng. Công ty cắt người, hóa đơn chồng lên bàn bếp, trên các con phố xuất hiện những tấm biển rao bán nhà."
+  text: "Năm 2008, những khoản vay mua nhà từng tưởng chắc như đinh đóng cột bỗng hóa gánh nặng. Công ty sa thải hàng loạt, hóa đơn chất cao trên bàn bếp, dọc các khu phố mọc đầy biển rao bán nhà."
   when: "year >= 2008 && year <= 2009 && age >= 18 && age <= 70"
   weight: 1
   choices:
@@ -251,168 +251,168 @@
       label: "Cắt giảm chi tiêu, cố giữ nhà"
       outcomes:
         - weight: 3
-          text: "Bạn bỏ bữa ngoài, hoãn mọi việc sửa chữa. Hết giai đoạn khó khăn, bạn vẫn giữ được căn nhà."
+          text: "Bạn cắt sạch chuyện ăn tiệm, hoãn mọi khoản sửa sang. Qua cơn bão giá, căn nhà vẫn giữ được."
           effects: { money: -0.3, happiness: -2 }
         - weight: 1
           bad: true
-          text: "Khoản trả góp vẫn trễ hạn. Bạn nhận thêm thư đòi nợ, phải xin ngân hàng thương lượng lại."
+          text: "Tiền góp hằng tháng vẫn trễ hẹn. Thư đòi nợ gửi tới liên tiếp, bạn đành gõ cửa ngân hàng xin khất."
           effects: { money: -0.6, happiness: -4, heat: 1 }
     - id: talk_to_bank
-      label: "Tìm tổ chức tư vấn nợ, xin điều chỉnh khoản vay"
+      label: "Nhờ tư vấn nợ, xin giãn khoản vay"
       outcomes:
         - weight: 3
-          text: "Một người tư vấn giúp bạn viết lại kế hoạch trả nợ. Khoản trả hằng tháng nhẹ hơn, bạn ngủ ngon hơn."
+          text: "Nhân viên tư vấn giúp bạn sắp lại lịch trả nợ. Tiền góp mỗi tháng nhẹ gánh hẳn, đêm về bạn cũng yên giấc."
           effects: { money: -0.1, knowledge: 1, happiness: 1 }
         - weight: 1
           bad: true
-          text: "Hồ sơ nằm hàng tuần trong hàng chờ, cuối cùng bị từ chối. Bạn phải bán nhà, chuyển sang thuê."
+          text: "Hồ sơ ngâm hàng tuần trời rồi bị bác thẳng thừng. Bạn đành bán tháo nhà, dọn sang ở thuê."
           effects: { money: -0.5, happiness: -3 }
     - id: move_for_work
-      label: "Xếp đồ, chuyển sang bang khác tìm việc"
+      label: "Sang bang khác tìm việc"
       outcomes:
         - weight: 2
-          text: "Bạn lái xe nhiều ngày tới nơi còn tuyển người. Việc mới lương thấp hơn, nhưng đều đặn."
+          text: "Bạn lái xe suốt mấy ngày tới vùng còn tuyển thợ. Việc mới lương ít hơn trước, được cái đều đặn."
           effects: { money: -0.1, relations: -1, happiness: -1 }
         - weight: 2
           bad: true
-          text: "Tới nơi, chỗ tuyển đã đủ người. Bạn ở nhờ bạn cũ, làm tạm đủ việc lặt vặt."
+          text: "Tới nơi thì chỗ tuyển đã khóa sổ. Bạn ăn nhờ ở đậu nhà bạn cũ, làm thuê đủ thứ việc vặt."
           effects: { money: -0.4, happiness: -3, relations: -1 }
 
 # uk: brief fact history-uk-2000-2025-04 (first COVID-19 lockdown, March 2020).
 - id: major_2000_uk_lockdown
-  status: draft
+  status: reviewed
   brief: uk/2000-2025
   salience: major
   once: true
   sensitive: true
   scene: [night, hearth]
   title: "Cánh cửa đóng lại"
-  text: "Tháng Ba năm 2020, nước Anh bước vào đợt phong tỏa đầu tiên. Trường học chuyển sang học trực tuyến, quán rượu đóng cửa, các nhóm hỗ trợ lẫn nhau hình thành trong từng khu phố để giúp người cần ở nhà."
+  text: "Tháng Ba năm 2020, nước Anh bước vào đợt phong tỏa đầu tiên. Trường lớp chuyển sang học trực tuyến, quán rượu đóng cửa im ỉm, các nhóm tự nguyện mọc lên trong từng khu phố giúp người già yếu ở yên trong nhà."
   when: "year >= 2020 && year <= 2021 && age >= 8"
   weight: 1
   choices:
     - id: work_from_home
-      label: "Làm việc hoặc học từ nhà theo giờ giấc mới"
+      label: "Làm việc, học tập từ nhà"
       outcomes:
         - weight: 3
-          text: "Bạn dần quen với màn hình và những cuộc họp trực tuyến. Công việc vẫn trôi, chỉ có ngày dài ra."
+          text: "Bạn quen dần với màn hình và những buổi họp trực tuyến. Việc vẫn chạy đều, chỉ thấy ngày dài ra."
           effects: { knowledge: 1, happiness: -1 }
         - weight: 1
           bad: true
-          text: "Mạng yếu, thiết bị cũ, bạn tụt lại phía sau. Cô đơn trong căn phòng nhỏ khiến tâm trạng bạn tệ đi nhiều tháng."
+          text: "Mạng chập chờn, máy móc cũ kỹ khiến bạn tụt lại phía sau. Quanh quẩn một mình trong phòng nhỏ, tinh thần bạn sa sút suốt nhiều tháng."
           effects: { happiness: -4, knowledge: -1 }
     - id: mutual_aid
-      label: "Tham gia nhóm hỗ trợ, mua đồ cho hàng xóm"
+      label: "Tham gia nhóm đi chợ hộ hàng xóm"
       outcomes:
         - weight: 3
-          text: "Bạn ghi tên vào danh sách của khu phố và xách túi đồ đến cửa từng nhà. Người lạ giờ chào bạn bằng tên."
+          text: "Bạn ghi danh vào đội tình nguyện khu phố, xách túi đồ tới trước cửa từng nhà. Hàng xóm vốn xa lạ nay gọi bạn bằng tên thân mật."
           effects: { relations: 3, happiness: 1 }
           deeds: [service]
         - weight: 1
           bad: true
-          text: "Bạn lo cho người khác quá nhiều mà lơ là bản thân. Sau vài tuần bạn kiệt sức, phải nằm nghỉ."
+          text: "Lo chạy việc cho cả xóm mà quên giữ sức mình. Sau vài tuần bạn kiệt quệ, phải nằm bẹp trên giường."
           effects: { health: -2, relations: 1 }
           deeds: [service]
     - id: keep_shop
-      label: "Cố giữ cửa hàng, bán qua điện thoại"
+      label: "Giữ cửa hàng, nhận đơn qua điện thoại"
       when: "age >= 18"
       outcomes:
         - weight: 2
-          text: "Bạn gói hàng từng đơn nhỏ. Khách cũ ủng hộ, cửa hàng vượt qua được mùa phong tỏa."
+          text: "Bạn tự tay gói từng đơn nhỏ. Nhờ khách quen ủng hộ, tiệm vẫn trụ qua mùa phong tỏa."
           effects: { money: -0.1, relations: 1 }
           skills: { commerce: 1 }
         - weight: 2
           bad: true
-          text: "Doanh thu tụt sâu, tiền thuê mặt bằng vẫn phải trả. Bạn phải đóng cửa tạm thời, không biết bao giờ mở lại."
+          text: "Khách vắng tanh mà tiền thuê mặt bằng vẫn réo đều. Bạn đành kéo cửa đóng tạm, chẳng biết ngày nào mở lại."
           effects: { money: -0.5, happiness: -3 }
 
 # russia: brief fact history-russia-2000-2025-04 (fall of the ruble, 2014 and 2015).
 - id: major_2000_ru_ruble_fall
-  status: draft
+  status: reviewed
   brief: russia/2000-2025
   salience: major
   once: true
   scene: [market, ledger]
   title: "Bảng giá đổi buổi sáng"
-  text: "Cuối năm 2014, đồng rúp mất giá mạnh. Bảng giá trong siêu thị đổi liên tục, hàng nhập khẩu tăng vọt, người ta kéo nhau đi mua đồ gia dụng trước khi giá lên nữa. Cả năm sau, mọi nhà đều tính lại từng khoản chi."
+  text: "Cuối năm 2014, đồng rúp mất giá thê thảm. Bảng giá siêu thị thay mới từng buổi, đồ ngoại tăng vọt, dân tình ùn ùn kéo đi khuân đồ điện máy trước khi tăng tiếp. Cả năm sau, nhà nào cũng phải tính lại từng đồng chi tiêu."
   when: "year >= 2014 && year <= 2015 && age >= 16"
   weight: 1
   choices:
     - id: stock_up
-      label: "Mua trước đồ dùng cần thiết khi còn giá cũ"
+      label: "Mua trữ đồ dùng khi còn giá cũ"
       outcomes:
         - weight: 2
-          text: "Bạn mua sẵn đồ cần thiết trước đợt tăng giá. Mấy tháng sau, bạn thấy mình tính toán đúng."
+          text: "Bạn nhanh tay sắm sửa đồ thiết yếu trước cơn bão giá. Mấy tháng sau nhìn lại, thấy nước đi ấy thật sáng suốt."
           effects: { money: -0.1, happiness: 1 }
         - weight: 2
           bad: true
-          text: "Bạn mua nhiều thứ rồi mới biết giá còn tiếp tục thay đổi. Một phần số đó hóa ra không cần đến."
+          text: "Bạn ôm về một đống đồ giữa lúc giá còn nhảy múa. Sau mới hay quá nửa số đó chẳng dùng tới."
           effects: { money: -0.3, happiness: -2 }
     - id: repair_make_do
-      label: "Sửa đồ cũ, nấu ăn ở nhà, bỏ khoản không thiết yếu"
+      label: "Sửa đồ cũ, thắt chặt chi tiêu"
       outcomes:
         - weight: 3
-          text: "Bạn mang đôi giày và cái máy giặt cũ đi sửa. Bữa cơm giản dị hơn nhưng túi tiền đỡ căng."
+          text: "Đôi giày sờn hay chiếc máy giặt cũ đều được bạn đem sửa lại. Bữa cơm đạm bạc hơn, nhưng ví tiền đỡ căng thẳng."
           effects: { money: 0.1, happiness: -1 }
           skills: { craft: 1 }
         - weight: 1
           bad: true
-          text: "Linh kiện thay thế khó tìm, đồ sửa xong lại hỏng. Bạn chịu thêm nhiều tuần bất tiện."
+          text: "Phụ tùng thay thế khan hiếm, đồ sửa xong mấy hôm lại giở chứng. Bạn chịu cảnh bất tiện thêm nhiều tuần."
           effects: { money: -0.2, happiness: -2 }
     - id: side_work
-      label: "Nhận thêm việc ngoài giờ để bù thu nhập"
+      label: "Làm thêm ngoài giờ kiếm thu nhập"
       outcomes:
         - weight: 3
-          text: "Bạn làm thêm buổi tối ở một cửa hàng gần nhà. Tiền thêm nhỏ nhưng giữ cho nhà khỏi thiếu hụt."
+          text: "Tối tối bạn chạy thêm ca ở tiệm tạp hóa gần nhà. Đồng ra đồng vào chẳng nhiều nhưng giúp nhà khỏi túng thiếu."
           effects: { money: 0.2, health: -1, happiness: -1 }
         - weight: 1
           bad: true
-          text: "Việc làm thêm kéo dài tới khuya, bạn mất ngủ liên tục và dần kiệt sức."
+          text: "Ca tối kéo dài tận khuya, bạn mất ngủ triền miên rồi lả đi vì kiệt sức."
           effects: { health: -3, happiness: -2 }
 
 # india: brief fact history-india-2000-2025-05 (nationwide COVID-19 lockdown, 2020).
 - id: major_2000_in_lockdown
-  status: draft
+  status: reviewed
   brief: india/2000-2025
   salience: major
   once: true
   sensitive: true
   scene: [city, night]
   title: "Đường về quê"
-  text: "Cuối tháng Ba năm 2020, Ấn Độ phong tỏa cả nước chỉ sau vài ngày báo trước. Công trường ngừng việc, xe buýt và tàu dừng chạy. Nhiều người làm thuê xa nhà quyết định tìm đường về quê, có người đi bộ nhiều ngày."
+  text: "Cuối tháng Ba năm 2020, Ấn Độ ban lệnh phong tỏa toàn quốc chỉ sau vài ngày báo trước. Công trường đóng băng, xe buýt lẫn tàu hỏa ngừng chạy. Hàng vạn người làm thuê xa xứ đành cuốc bộ nhiều ngày tìm đường về quê."
   when: "year == 2020 && age >= 8"
   weight: 1
   choices:
     - id: stay_city
-      label: "Ở lại nơi làm việc, xin giúp đỡ từ chủ nhà và hàng xóm"
+      label: "Ở lại phố, nhờ chủ nhà và xóm giềng"
       outcomes:
         - weight: 3
-          text: "Chủ nhà cho khất tiền thuê, hàng xóm chia nhau gạo và dầu ăn. Bạn qua được những tuần đầu."
+          text: "Chủ trọ cho khất tiền phòng, hàng xóm san cho ít gạo với chai dầu ăn. Bạn gượng qua được những tuần đầu."
           effects: { money: -0.3, relations: 2, happiness: -2 }
         - weight: 1
           bad: true
-          text: "Tiền hết trước khi có việc trở lại. Bạn xếp hàng nhận bữa ăn miễn phí và gọi điện về nhà nói không cần lo."
+          text: "Túi cạn sạch trước khi công trường mở lại. Bạn xếp hàng nhận cơm từ thiện, gọi về quê vẫn bảo nhà đừng lo."
           effects: { money: -0.6, health: -2, happiness: -4 }
     - id: walk_home
-      label: "Cùng nhiều người khác lên đường về quê"
+      label: "Cuốc bộ theo dòng người về quê"
       outcomes:
         - weight: 2
-          text: "Bạn đi bộ rồi quá giang xe tải, nhận nước và bánh từ người dân bên đường. Về tới làng sau nhiều ngày, bạn mệt lả nhưng vẫn bình an."
+          text: "Bạn cuốc bộ rồi xin đi nhờ xe tải, nhận chai nước, miếng bánh của dân ven đường. Sau nhiều ngày ròng rã, bạn về tới làng mệt lả nhưng bình an."
           effects: { health: -2, relations: 2, happiness: -1 }
         - weight: 2
           bad: true
-          text: "Đường dài, nắng gắt, nhiều ngày bạn không có chỗ nghỉ ra hồn. Về tới nhà, người sốt nhẹ và kiệt sức."
+          text: "Đường xa nắng cháy, nhiều đêm nằm vạ vật vệ đường. Về tới cửa nhà, người hâm hấp sốt, sức lực cạn kiệt."
           effects: { health: -4, money: -0.2, happiness: -3 }
     - id: help_others
-      label: "Cùng nhóm thiện nguyện nấu cơm, phát cho người đi đường"
+      label: "Nấu cơm thiện nguyện phát người đi đường"
       when: "age >= 16"
       outcomes:
         - weight: 3
-          text: "Bạn nấu cơm, gói bánh trong sân một ngôi đền. Mỗi người nhận hộp cơm đều cúi đầu cảm ơn rồi lặng lẽ đi tiếp."
+          text: "Bạn cùng nhóm thiện nguyện nổi lửa nấu cơm trong sân đền. Khách bộ hành nhận hộp cơm, chắp tay cảm ơn rồi lặng lẽ bước tiếp."
           effects: { relations: 3, renown: 1 }
           deeds: [service]
         - weight: 1
           bad: true
-          text: "Đám đông kéo tới quá đông, bạn bị xô đẩy giữa lúc phát cơm. Sau đó bạn đau lưng và nghĩ mãi về những người chưa được nhận."
+          text: "Dòng người ùn tới quá đông, bạn bị xô ngã giữa lúc phát cơm. Về sau lưng đau ê ẩm, lòng vẫn day dứt cho những người tay trắng ra về."
           effects: { health: -2, happiness: -2 }
           deeds: [service]

@@ -6,23 +6,23 @@
 # the USSR, deposits eroded after 1991; microfinance self-help groups in India from the 1990s (NABARD linkage
 # programme, 1992); gold as the store of value in Vietnam after Doi Moi (1986).
 - id: bank_first_account
-  status: draft
+  status: reviewed
   title: "Quyển sổ đầu tiên"
-  text: "Bạn có chút tiền dư, và một người quen khuyên nên gửi vào ngân hàng thay vì giữ dưới gối."
+  text: "Bạn có chút tiền dư. Một người quen khuyên đem gửi ngân hàng, đừng cất dưới gối mãi."
   when: '!bank && age >= 18 && age <= 65 && year >= 1900'
   scene: [desk, day]
   weight: 1
   once: true
   choices:
     - id: open
-      label: "Mở tài khoản và gửi một ít"
+      label: "Mở tài khoản, gửi một ít"
       outcomes:
         - weight: 3
           text: "Nhân viên ghi tên bạn vào sổ và đóng dấu. Lần đầu tiền của bạn có một chỗ ngủ yên."
           effects: { money: 0.03, happiness: 1 }
         - weight: 1
           bad: true
-          text: "Phí và giấy tờ rườm rà làm bạn bực mình, nhưng cũng xong."
+          text: "Giấy tờ rườm rà, phí thu lắt nhắt làm bạn phát bực, nhưng rồi cũng xong."
           effects: { money: -0.02 }
     - id: pillow
       label: "Vẫn giữ tiền ở nhà"
@@ -32,13 +32,13 @@
           effects: { happiness: 1 }
         - weight: 1
           bad: true
-          text: "Một lần dọn nhà, bạn phát hiện hộp tiền đã bị lục."
+          text: "Một hôm dọn nhà, bạn tá hỏa thấy hộp tiền đã bị lục tung."
           effects: { money: -0.1, happiness: -2 }
 
 - id: bank_run_usa_1933
-  status: draft
+  status: reviewed
   title: "Hàng người trước cửa ngân hàng"
-  text: "Tin đồn lan rằng ngân hàng ở góc phố sắp hết tiền. Trước cửa, người xếp hàng từ sáng sớm, ai cũng muốn rút trước khi quá muộn."
+  text: "Ngân hàng góc phố rộ tin sắp cạn tiền. Từ sáng sớm, người dân đã rồng rắn xếp hàng trước cửa, chỉ sợ chậm chân là mất trắng."
   when: 'territory == "usa" && year >= 1930 && year <= 1933 && bank && age >= 18'
   scene: [day, desk]
   weight: 2
@@ -48,31 +48,31 @@
       label: "Chen vào hàng để rút hết tiền"
       outcomes:
         - weight: 2
-          text: "Bạn kịp rút phần lớn số tiền trước khi quầy đóng cửa."
+          text: "Bạn kịp rút phần lớn tiền mặt ngay trước khi cửa quầy sập xuống."
           effects: { money: -0.05, happiness: -1 }
         - weight: 1
           bad: true
-          text: "Quầy đóng cửa ngay khi đến lượt bạn, phần tiền còn lại bị giữ trong ngân hàng."
+          text: "Vừa đến lượt bạn thì quầy đóng cửa cái rầm. Phần tiền còn lại kẹt cứng bên trong."
           effects: { money: -0.35, happiness: -3 }
           odds:
             - { when: 'recession', mult: 1.3, why: "nền kinh tế đang kiệt quệ, nhiều ngân hàng không trụ nổi" }
     - id: wait
-      label: "Ở nhà, tin rằng ngân hàng sẽ qua được"
+      label: "Ở nhà, tin ngân hàng sẽ trụ vững"
       outcomes:
         - weight: 1
-          text: "Ngân hàng của bạn mở lại sau ít ngày nghỉ, và tiền của bạn vẫn còn đó."
+          text: "Sau vài ngày đóng cửa tạm, ngân hàng mở lại, tiền của bạn vẫn còn nguyên."
           effects: { happiness: 1 }
         - weight: 1
           bad: true
-          text: "Ngân hàng đóng cửa vĩnh viễn, tiền gửi chỉ được trả lại một phần sau nhiều tháng."
+          text: "Ngân hàng sập hẳn. Mấy tháng sau, người ta mới trả lại cho bạn được một phần."
           effects: { money: -0.4, happiness: -3 }
           odds:
             - { when: 'recession', mult: 1.4, why: "cơn khủng hoảng kéo dài làm nhiều ngân hàng sụp đổ" }
 
 - id: bank_run_uk_2007
-  status: draft
-  title: "Tin dữ về ngân hàng cho vay mua nhà"
-  text: "Truyền hình đưa tin một ngân hàng chuyên cho vay mua nhà đang cần Ngân hàng Trung ương cứu giúp. Người ta kéo đến chi nhánh để rút tiền."
+  status: reviewed
+  title: "Ngân hàng xin cứu trợ"
+  text: "Tin thời sự báo một ngân hàng cho vay mua nhà vừa phải cầu cứu Ngân hàng Trung ương. Dân tình lập tức kéo nhau ra chi nhánh rút tiền."
   when: 'territory == "uk" && year >= 2007 && year <= 2008 && bank && age >= 18'
   scene: [day, desk]
   weight: 2
@@ -82,59 +82,59 @@
       label: "Đến chi nhánh rút tiền ngay"
       outcomes:
         - weight: 2
-          text: "Bạn đứng hàng nhiều giờ liền rồi cũng rút được phần lớn số tiền. Nhẹ lòng, nhưng mệt."
+          text: "Đứng xếp hàng ròng rã mấy tiếng, bạn cũng rút được phần lớn tiền về. Nhẹ người, nhưng mệt rã rời."
           effects: { happiness: -1, money: -0.03 }
         - weight: 1
           bad: true
-          text: "Mạng ngân hàng nghẽn, bạn phải về tay trắng và lo suốt đêm."
+          text: "Hệ thống nghẽn cứng, bạn đành về tay không, trằn trọc suốt đêm."
           effects: { happiness: -2 }
     - id: stay
-      label: "Giữ nguyên tiền, tin vào lời trấn an của chính phủ"
+      label: "Giữ nguyên tiền, tin lời chính phủ"
       outcomes:
         - weight: 3
-          text: "Chính phủ đứng ra bảo đảm tiền gửi, và mọi thứ dần lắng xuống."
+          text: "Chính phủ tuyên bố bảo đảm toàn bộ tiền gửi, đám đông dần lắng xuống."
           effects: { happiness: 1 }
         - weight: 1
           bad: true
-          text: "Mấy tuần sau, việc làm ở nơi bạn làm cũng bấp bênh vì khủng hoảng tín dụng."
+          text: "Vài tuần sau, chỗ làm của bạn cũng lao đao vì cơn khủng hoảng tín dụng."
           effects: { money: -0.1, happiness: -1 }
           odds:
             - { when: 'recession', mult: 1.4, why: "suy thoái đang lan khắp nền kinh tế" }
 
 - id: bank_run_usa_2008
-  status: draft
+  status: reviewed
   title: "Ngân hàng nhỏ ngừng chi trả"
-  text: "Các ngân hàng địa phương lần lượt bị cơ quan bảo hiểm tiền gửi tiếp quản. Ngân hàng của bạn có mặt trong danh sách bị đồn đại."
+  text: "Hết ngân hàng địa phương này đến ngân hàng khác bị cơ quan bảo hiểm tiếp quản. Ngân hàng của bạn cũng đang nằm trong lời đồn."
   when: 'territory == "usa" && year >= 2008 && year <= 2009 && bank && age >= 18'
   scene: [day, envelope]
   weight: 2
   once: true
   choices:
     - id: check
-      label: "Kiểm tra xem tiền gửi có được bảo hiểm không"
+      label: "Kiểm tra hạn mức bảo hiểm tiền gửi"
       outcomes:
         - weight: 3
-          text: "Khoản tiền của bạn nằm trong hạn mức được bảo hiểm, nên bạn yên tâm."
+          text: "Số tiền gửi vẫn nằm gọn trong hạn mức bảo hiểm, bạn thở phào nhẹ nhõm."
           effects: { happiness: 1 }
         - weight: 1
           bad: true
-          text: "Một phần tiền vượt hạn mức và phải chờ thủ tục dài mới nhận lại được."
+          text: "Một phần tiền vượt hạn mức, bạn phải làm thủ tục chờ lấy lại dài cổ."
           effects: { money: -0.15, happiness: -2 }
     - id: move
       label: "Chuyển tiền sang ngân hàng lớn hơn"
       outcomes:
         - weight: 2
-          text: "Chuyển xong, bạn ngủ ngon hơn dù tốn phí và vài ngày chờ."
+          text: "Chuyển được tiền sang nơi lớn hơn, bạn ngủ ngon hẳn dù mất ít phí và mấy ngày chờ."
           effects: { money: -0.02, happiness: 1 }
         - weight: 1
           bad: true
-          text: "Giao dịch chậm, và trong lúc chờ bạn không rút được đồng nào."
+          text: "Lệnh chuyển bị kẹt, mấy ngày liền bạn không rút ra được đồng nào."
           effects: { happiness: -1 }
 
 - id: bank_run_russia_1998
-  status: draft
+  status: reviewed
   title: "Sổ tài khoản đóng băng"
-  text: "Tháng Tám năm 1998, đồng rúp mất giá chỉ trong vài ngày. Nhiều ngân hàng ngừng cho rút tiền, và trong thành phố ai cũng bàn chuyện đô la."
+  text: "Tháng Tám năm 1998, đồng rúp lao dốc chỉ trong vài ngày. Hàng loạt ngân hàng khóa cửa không cho rút, cả thành phố nháo nhác tìm mua đô la."
   when: 'territory == "russia" && year == 1998 && bank && age >= 18'
   scene: [day, desk]
   weight: 2
@@ -144,11 +144,11 @@
       label: "Cố đổi số tiền còn lại sang đô la"
       outcomes:
         - weight: 2
-          text: "Bạn đổi được một phần với giá cao, giữ lại phần nào giá trị."
+          text: "Bạn cắn răng đổi được một phần với giá cắt cổ, giữ lại chút vốn liếng."
           effects: { money: -0.1, happiness: -1 }
         - weight: 1
           bad: true
-          text: "Chỗ đổi tiền hết đô la, và bạn mất trắng vì giá rúp trượt thêm."
+          text: "Quầy đổi tiền sạch bóng đô la. Đồng rúp tiếp tục trượt dốc, tiền của bạn bốc hơi thêm khúc nữa."
           effects: { money: -0.25, happiness: -2 }
           odds:
             - { when: 'recession', mult: 1.3, why: "cả nền kinh tế đang sụp, tiền mất giá từng ngày" }
@@ -156,13 +156,13 @@
       label: "Chờ ngân hàng mở lại"
       outcomes:
         - weight: 1
-          text: "Nhiều tháng sau bạn nhận lại một phần tiền gửi, giá trị đã giảm nhiều."
+          text: "Mấy tháng sau, bạn mới rút lại được một phần tiền gửi, nhưng sức mua chẳng còn bao nhiêu."
           effects: { money: -0.2, happiness: -2 }
 
 - id: market_shares_tip
-  status: draft
+  status: reviewed
   title: "Lời mách mua cổ phiếu"
-  text: "Một người quen thì thầm rằng cổ phiếu của một công ty sắp tăng giá. Ông ấy nói chắc như đinh đóng cột, nhưng bạn không biết gì về công ty này."
+  text: "Một người quen rỉ tai bạn mã cổ phiếu sắp tăng vọt. Họ nói chắc như đinh đóng cột, dù bạn chẳng biết gì về công ty ấy."
   when: 'stock_market && bank && age >= 20 && age <= 70'
   scene: [desk, ledger]
   weight: 1
@@ -172,13 +172,13 @@
       label: "Bỏ một khoản vừa phải để mua"
       outcomes:
         - weight: 2
-          text: "Giá nhích lên nhẹ, bạn bán đi và có một chút lời."
+          text: "Giá nhích lên thật, bạn bán vội và bỏ túi một món lời nhỏ."
           effects: { money: 0.15, happiness: 1 }
           odds:
             - { when: 'knowledge >= 50', mult: 1.3, why: "bạn biết đọc báo cáo và chọn đúng lúc bán" }
         - weight: 2
           bad: true
-          text: "Giá tụt thay vì tăng, và bạn đành chịu lỗ."
+          text: "Giá không tăng mà cắm đầu xuống, bạn đành cắt lỗ."
           effects: { money: -0.25, happiness: -2 }
           odds:
             - { when: 'recession', mult: 1.4, why: "thị trường đang đi xuống, cổ phiếu khó tăng" }
@@ -187,13 +187,13 @@
       label: "Bỏ ngoài tai, chỉ nghe cho vui"
       outcomes:
         - weight: 1
-          text: "Bạn giữ nguyên số tiền. Vài tuần sau, giá cổ phiếu ấy chẳng khác bao nhiêu."
+          text: "Bạn giữ nguyên tiền trong túi. Vài tuần sau, mã cổ phiếu ấy vẫn giậm chân tại chỗ."
           effects: { happiness: 1 }
 
 - id: market_broker_call
-  status: draft
+  status: reviewed
   title: "Cuộc gọi của người môi giới"
-  text: "Một người môi giới gọi bạn, giọng nhiệt tình. Anh ta nói thị trường đang nóng và bạn nên nhân dịp này mua thêm."
+  text: "Người môi giới gọi điện, giọng đầy phấn khích. Họ giục bạn tranh thủ lúc thị trường đang nóng mà mua thêm."
   when: 'stock_market && bank && age >= 25 && age <= 70 && year >= 1950'
   scene: [desk, day]
   weight: 1
@@ -203,7 +203,7 @@
       label: "Nghe lời, mua thêm"
       outcomes:
         - weight: 2
-          text: "Danh mục của bạn tăng đôi chút, và người môi giới nhận phí hoa hồng."
+          text: "Khoản đầu tư nhích lên đôi chút, người môi giới cũng bỏ túi phần hoa hồng."
           effects: { money: 0.1 }
         - weight: 2
           bad: true
@@ -213,16 +213,16 @@
             - { when: 'recession', mult: 1.4, why: "thị trường đang suy yếu" }
             - { when: 'knowledge >= 55', mult: 0.7, why: "bạn biết hỏi lại những điều người môi giới không nói" }
     - id: question
-      label: "Hỏi kỹ phí và rủi ro rồi mới quyết định"
+      label: "Hỏi kỹ phí và rủi ro trước"
       outcomes:
         - weight: 1
-          text: "Người môi giới ấp úng trả lời, và bạn quyết định không mua gì cả."
+          text: "Nghe bạn gặng hỏi, người môi giới ấp úng; bạn dập máy, không mua gì."
           effects: { happiness: 1 }
 
 - id: market_pension_fund
-  status: draft
+  status: reviewed
   title: "Quỹ hưu trí của chỗ làm"
-  text: "Nơi bạn làm việc cho chọn giữa quỹ hưu trí lãi cố định và quỹ đầu tư vào cổ phiếu. Ai cũng có ý kiến khác nhau."
+  text: "Chỗ làm cho bạn chọn giữa quỹ hưu trí lãi cố định và quỹ đầu tư cổ phiếu. Đồng nghiệp mỗi người góp một ý."
   when: 'stock_market && bank && age >= 30 && age <= 60 && year >= 1950'
   scene: [desk, day]
   weight: 1
@@ -235,24 +235,24 @@
           text: "Lãi không cao, nhưng đều đặn và dễ tính trước cho tuổi già."
           effects: { money: 0.06, happiness: 1 }
     - id: shares
-      label: "Chọn quỹ cổ phiếu để có lãi dài hạn"
+      label: "Chọn quỹ cổ phiếu, tính đường dài"
       outcomes:
         - weight: 2
-          text: "Qua nhiều năm, quỹ lớn dần nhanh hơn bạn dự tính."
+          text: "Qua nhiều năm, khoản quỹ sinh sôi nhanh hơn bạn tưởng."
           effects: { money: 0.2 }
           odds:
             - { when: 'knowledge >= 50', mult: 1.2, why: "bạn hiểu vì sao nên kiên nhẫn với thị trường" }
         - weight: 1
           bad: true
-          text: "Đúng lúc thị trường sụt giảm, giá trị quỹ giảm khiến bạn lo lắng."
+          text: "Thị trường bất ngờ sụt mạnh, số tiền trong quỹ hụt đi khiến bạn đứng ngồi không yên."
           effects: { money: -0.15, happiness: -2 }
           odds:
             - { when: 'recession', mult: 1.5, why: "nền kinh tế đang suy thoái" }
 
 - id: market_wall_street_1929
-  status: draft
+  status: reviewed
   title: "Cổ phiếu mua chịu"
-  text: "Mọi người quanh bạn đều đang nói chuyện cổ phiếu. Môi giới cho mua chịu, chỉ cần đặt cọc một phần nhỏ, và giá gần như ngày nào cũng lên."
+  text: "Khắp nơi người ta chỉ bàn chuyện cổ phiếu. Môi giới cho mua chịu với tiền cọc nhỏ xíu, mà giá thì gần như ngày nào cũng tăng vọt."
   when: 'territory == "usa" && year >= 1928 && year <= 1929 && stock_market && age >= 20 && age <= 65'
   scene: [desk, day]
   weight: 2
@@ -262,32 +262,32 @@
       label: "Vay thêm để mua nhiều cổ phiếu hơn"
       outcomes:
         - weight: 1
-          text: "Bạn bán đúng lúc giá cao nhất và có một khoản lãi đáng kể."
+          text: "Bạn chốt bán đúng đỉnh, ôm về một món lời lớn."
           effects: { money: 0.35 }
         - weight: 3
           bad: true
-          text: "Cuối tháng Mười năm 1929, giá cổ phiếu sụp xuống, bạn mất cả khoản đặt cọc lẫn phần vay."
+          text: "Cuối tháng Mười năm 1929, sàn chứng khoán sụp đổ, bạn mất sạch tiền cọc lại ôm thêm nợ vay."
           effects: { money: -0.4, happiness: -3 }
     - id: cash
       label: "Chỉ mua bằng tiền mình có"
       outcomes:
         - weight: 2
-          text: "Bạn lỗ nhưng giữ được số cổ phiếu, và khoản vay không treo lên đầu bạn."
+          text: "Giá tụt khiến bạn lỗ, nhưng cổ phiếu vẫn còn đó và không có món nợ nào treo trên đầu."
           effects: { money: -0.12, happiness: -1 }
         - weight: 1
-          text: "Bạn thấy thị trường quá nóng và bán sớm, còn giữ được chút lời."
+          text: "Thấy thị trường nóng quá mức, bạn bán sớm nên vẫn giữ được chút lời."
           effects: { money: 0.08 }
     - id: abstain
-      label: "Đứng ngoài, thấy chuyện này quá nóng"
+      label: "Đứng ngoài, không góp tiền vào"
       outcomes:
         - weight: 1
-          text: "Bạn nhìn mọi người bàn tán mà không dính vào, và về sau thấy mình may mắn."
+          text: "Bạn đứng ngoài nhìn thiên hạ sốt sắng, rồi sau này mới thầm cảm ơn sự dè chừng của mình."
           effects: { happiness: 1 }
 
 - id: bank_sberkassa_book
-  status: draft
+  status: reviewed
   title: "Sổ tiết kiệm của quỹ nhà nước"
-  text: "Chỗ làm của bạn phát tiền lương, và bạn chọn gửi dành dụm vào quỹ tiết kiệm nhà nước gần nhà. Nhân viên đóng dấu lên quyển sổ nhỏ."
+  text: "Lĩnh lương xong, bạn mang một phần ra gửi quỹ tiết kiệm nhà nước gần nhà. Nhân viên ghi số rồi đóng dấu lên quyển sổ nhỏ."
   when: 'polity == "ussr" && year >= 1930 && year <= 1991 && age >= 18 && age <= 70'
   scene: [desk, day]
   weight: 1
@@ -297,27 +297,27 @@
       label: "Gửi dành dụm mua đồ đạc lớn sau này"
       outcomes:
         - weight: 3
-          text: "Mỗi tháng thêm một dòng trong sổ. Với đời sống ổn định, tiền ấy sẽ an toàn, nhưng chưa chắc mua được thứ bạn cần khi hàng khan hiếm."
+          text: "Mỗi tháng sổ lại thêm một dòng. Tiền nằm đó thì yên, nhưng hàng hóa khan hiếm, có tiền cũng chưa chắc mua nổi."
           effects: { money: 0.05, happiness: 1 }
         - weight: 1
           bad: true
-          text: "Mua gì cũng phải xếp hàng, và khoản tiền để lâu chỉ làm bạn thêm sốt ruột."
+          text: "Mua gì cũng phải xếp hàng dài dằng dặc, nhìn số tiền nằm im trong sổ mà bạn chỉ thêm sốt ruột."
           effects: { happiness: -1 }
     - id: spend
-      label: "Dùng ngay tiền ấy mua đồ hiếm khi có hàng"
+      label: "Rút tiền mua ngay món hàng hiếm"
       outcomes:
         - weight: 2
           text: "Bạn mua được món đồ cả nhà thèm từ lâu, dù phải xếp hàng cả buổi."
           effects: { money: -0.08, happiness: 2 }
         - weight: 1
           bad: true
-          text: "Đến nơi thì hàng vừa hết, và bạn về tay không."
+          text: "Xếp hàng gần tới lượt thì hàng vừa hết sạch, bạn lủi thủi ra về."
           effects: { happiness: -1 }
 
 - id: bank_microloan_group
-  status: draft
+  status: reviewed
   title: "Nhóm vay vốn nhỏ"
-  text: "Mấy người phụ nữ và đàn ông trong xóm lập nhóm tiết kiệm chung. Mỗi người góp ít tiền mỗi tuần, và nhóm cho nhau vay luân phiên. Họ mời bạn tham gia."
+  text: "Mấy nhà trong xóm rủ nhau lập nhóm tiết kiệm chung, mỗi tuần góp ít tiền rồi cho vay xoay vòng. Họ ngỏ lời mời bạn vào hội."
   when: 'territory == "india" && year >= 1990 && age >= 20 && age <= 65'
   scene: [day, hearth]
   weight: 1
@@ -327,11 +327,11 @@
       label: "Tham gia, góp tiền hằng tuần"
       outcomes:
         - weight: 3
-          text: "Nhóm cho bạn vay lãi thấp để sửa lại gian hàng. Bạn trả đều đặn, và cả nhóm tin bạn hơn."
+          text: "Nhóm cho bạn vay lãi nhẹ để sửa lại gian hàng. Bạn trả đúng hẹn, ai trong hội cũng quý và tin."
           effects: { money: 0.12, relations: 1 }
         - weight: 1
           bad: true
-          text: "Một thành viên không trả được nợ, và cả nhóm cùng chịu phần thiếu."
+          text: "Một người trong nhóm vỡ nợ, cả hội phải gánh chung phần tiền hụt."
           effects: { money: -0.1, relations: -1 }
           odds:
             - { when: 'recession', mult: 1.3, why: "thời buổi khó khăn, nhiều người không trả nổi nợ" }
@@ -339,16 +339,16 @@
       label: "Vẫn vay người cho vay lãi trong chợ"
       outcomes:
         - weight: 2
-          text: "Vay nhanh, không giấy tờ, nhưng lãi nặng làm bạn tiếc về sau."
+          text: "Tiền trao tay nhanh gọn không cần giấy tờ, nhưng lãi mẹ đẻ lãi con khiến bạn méo mặt."
           effects: { money: -0.12, happiness: -1 }
         - weight: 1
           text: "Bạn trả sớm nên chỉ mất ít lãi."
           effects: { money: -0.04 }
 
 - id: bank_gold_or_savings
-  status: draft
+  status: reviewed
   title: "Vàng hay gửi tiết kiệm"
-  text: "Giá cả tăng đều qua từng năm. Người quen bàn nhau nên cất vàng hay gửi tiền vào ngân hàng, và mỗi người có một cách tính."
+  text: "Giá cả ngoài chợ cứ nhích lên từng năm. Quanh bạn, người khuyên mua vàng cất tủ, kẻ bảo gửi ngân hàng lấy lãi, ai cũng có cái lý riêng."
   when: 'territory startsWith "vietnam" && year >= 1986 && year <= 2010 && age >= 22 && age <= 70'
   scene: [day, ledger]
   weight: 1
@@ -358,11 +358,11 @@
       label: "Mua vàng cất giữ"
       outcomes:
         - weight: 2
-          text: "Giá vàng nhích lên theo năm tháng, và bạn giữ được giá trị của đồng tiền dành dụm."
+          text: "Vàng lên giá theo năm tháng, số tiền bạn dành dụm vẫn giữ nguyên được sức mua."
           effects: { money: 0.15 }
         - weight: 1
           bad: true
-          text: "Giá vàng đi xuống đúng lúc bạn cần tiền, và bạn phải bán lỗ."
+          text: "Đúng lúc cần tiền gấp thì giá vàng tụt xuống, bạn đành ngậm ngùi bán lỗ."
           effects: { money: -0.12, happiness: -1 }
           odds:
             - { when: 'recession', mult: 1.2, why: "thời kỳ kinh tế khó khăn làm giá cả biến động mạnh" }
@@ -370,9 +370,9 @@
       label: "Gửi tiết kiệm lấy lãi"
       outcomes:
         - weight: 2
-          text: "Lãi suất tương đối cao bù được phần nào cho giá cả tăng."
+          text: "Lãi suất ngân hàng khá cao, phần nào bù lại được cảnh vật giá leo thang."
           effects: { money: 0.08 }
         - weight: 1
           bad: true
-          text: "Giá cả tăng nhanh hơn lãi suất, và số tiền gửi mua được ít hơn trước."
+          text: "Vật giá phi mã nhanh hơn lãi ngân hàng, tiền lãi cộng vào vẫn không giữ nổi sức mua."
           effects: { money: -0.06, happiness: -1 }

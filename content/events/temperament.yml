@@ -7,7 +7,7 @@
 # --- Calm (Điềm đạm) ---------------------------------------------------------------------------
 
 - id: temper_calm_street_dispute
-  status: draft
+  status: reviewed
   title: "Tiếng cãi vã ngoài ngõ"
   text: "Hai nhà hàng xóm đang to tiếng vì một cái cọc cắm lấn ranh. Người đứng xem mỗi lúc một đông."
   when: "age >= 18 && age <= 65"
@@ -25,63 +25,63 @@
       outcomes:
         - weight: 1
           bad: true
-          text: "Bên kia quay sang gắt với bạn. Chuyện chưa xong thì bạn đã dính vào."
+          text: "Bên kia quay phắt sang gắt lên với bạn. Chuyện hàng xóm chưa xong, bạn đã tự rước bực vào mình."
           effects: { relations: -2, happiness: -1 }
     - id: sit_down
       label: "Mời hai bên ngồi xuống uống nước"
       when: 'temperament == "calm"'
       outcomes:
         - weight: 3
-          text: "Giọng bạn đều đều, chén nước nóng làm hai bên nguôi dần. Họ cùng nhích cái cọc lại cho vừa."
+          text: "Giọng bạn từ tốn, thêm chén nước nóng làm đôi bên nguôi dần. Cả hai nhà cùng nhích cái cọc lại cho vừa."
           effects: { relations: 2, happiness: 1 }
         - weight: 1
           text: "Hai nhà vẫn còn hậm hực, nhưng chịu hẹn nhau bàn tiếp vào hôm khác."
           effects: { relations: 1 }
 
 - id: temper_calm_long_wait
-  status: draft
+  status: reviewed
   title: "Cuộc chờ dài"
-  text: "Người hẹn gặp bạn để chốt một việc lại đến trễ cả buổi. Ngồi một chỗ, bạn thấy thời gian trôi rất chậm."
+  text: "Người hẹn gặp bàn việc đến trễ cả buổi. Ngồi chờ suông, từng khắc cứ kéo dài lê thê."
   when: "age >= 16 && age <= 70"
   scene: [day]
   weight: 1
   once: true
   choices:
     - id: press
-      label: "Sai người đi giục"
+      label: "Nhắn người sang giục"
       outcomes:
         - weight: 1
           bad: true
-          text: "Người kia đến, nhưng mặt nhăn nhó vì bị thúc. Buổi nói chuyện hơi căng."
+          text: "Người kia đến nơi, mặt mày khó chịu vì bị thúc. Câu chuyện bàn bạc đâm ra gượng gạo."
           effects: { relations: -1 }
     - id: leave
       label: "Bỏ về, hẹn lúc khác"
       outcomes:
         - weight: 1
-          text: "Bạn về nhà. Việc ấy lại phải kéo sang một dịp khác."
+          text: "Bạn đứng dậy về thẳng. Việc ấy đành gác sang dịp khác."
     - id: wait_calmly
-      label: "Ngồi chờ, tranh thủ nghĩ chuyện của mình"
+      label: "Ngồi chờ, ngẫm nghĩ chuyện riêng"
       when: 'temperament == "calm"'
       outcomes:
         - weight: 1
-          text: "Bạn ngồi đó thong thả, nghĩ lại mấy việc dang dở. Khi người kia đến, bạn đã có sẵn cách nói gọn hơn."
+          text: "Bạn thong thả ngồi nhẩm lại mấy việc dang dở. Lúc người kia tới, bạn đã nghĩ sẵn cách nói gãy gọn."
           effects: { happiness: 1, knowledge: 1 }
 
 - id: temper_calm_deal_falls_through
-  status: draft
+  status: reviewed
   title: "Mối làm ăn đổ vỡ"
-  text: "Một mối làm ăn bạn trông đợi bỗng bị hủy vào phút chót. Người trung gian xin lỗi, nhưng khoản tiền dự tính đã không còn."
+  text: "Một mối làm ăn bạn đặt nhiều kỳ vọng bỗng đổ bể vào phút chót. Người trung gian chỉ biết xin lỗi, khoản tiền tính sẵn coi như mất hút."
   when: "age >= 20 && age <= 65 && occupation_years >= 1"
   scene: [desk]
   weight: 1
   once: true
   choices:
     - id: blame
-      label: "Trách người trung gian một trận"
+      label: "Trách người trung gian"
       outcomes:
         - weight: 1
           bad: true
-          text: "Người trung gian cúi đầu nhận lỗi, nhưng từ đó tránh mặt bạn. Tiền thì vẫn mất."
+          text: "Người trung gian cúi đầu chịu trận rồi từ đó tránh mặt bạn. Tiền cũng chẳng lấy lại được."
           effects: { relations: -2, happiness: -1 }
     - id: shrug
       label: "Gác lại, tính chuyện khác"
@@ -94,17 +94,17 @@
       when: 'temperament == "calm"'
       outcomes:
         - weight: 3
-          text: "Bạn gạch ra từng khoản chi, tìm được một mối nhỏ hơn mà vẫn bù được phần nào."
+          text: "Bạn rà lại từng khoản thu chi, xoay được một mối nhỏ hơn để bù vào chỗ hụt."
           effects: { money: 0.1 }
         - weight: 1
-          text: "Tính đi tính lại, bạn vẫn chẳng bù được bao nhiêu. Nhưng ít ra đầu óc bạn không rối thêm."
+          text: "Tính đi tính lại vẫn chẳng bù được bao nhiêu, nhưng ít ra lòng bạn không rối thêm."
 
 # --- Curious (Ham tìm hiểu) --------------------------------------------------------------------
 
 - id: temper_curious_strange_craft
-  status: draft
+  status: reviewed
   title: "Món nghề lạ ngoài chợ"
-  text: "Giữa chợ, một người lạ bày ra thứ đồ làm theo kiểu bạn chưa từng thấy. Vài người ghé nhìn rồi bỏ đi."
+  text: "Giữa chợ, một người lạ bày bán thứ đồ làm theo lối bạn chưa từng thấy. Khách qua lại chỉ ngó nghiêng rồi bỏ đi."
   when: "age >= 14 && age <= 70"
   scene: [market, day]
   weight: 2
@@ -114,59 +114,59 @@
       label: "Ngó qua rồi đi tiếp"
       outcomes:
         - weight: 1
-          text: "Bạn đi ngang qua, bụng cứ tiếc mãi một chút."
+          text: "Bạn bước qua, trong bụng vẫn vương chút tò mò."
     - id: buy
       label: "Mua một món về dùng"
       outcomes:
         - weight: 1
-          text: "Món đồ dùng cũng tốt, nhưng bạn chẳng hiểu vì sao nó được làm như vậy."
+          text: "Món đồ dùng khá bền, chỉ tiếc bạn chẳng đoán nổi người ta làm ra nó bằng cách nào."
           effects: { money: -0.05 }
     - id: ask
       label: "Đứng lại hỏi cho ra cách làm"
       when: 'temperament == "curious"'
       outcomes:
         - weight: 3
-          text: "Người lạ mừng vì có người hỏi, vừa làm vừa giảng. Bạn về nhà với đầy ý mới trong đầu."
+          text: "Thấy có người hỏi han, người thợ mừng rỡ vừa làm vừa chỉ. Bạn ra về, trong đầu nảy ra khối ý mới."
           effects: { knowledge: 2, happiness: 1 }
         - weight: 1
-          text: "Người ấy nói lòng vòng, giữ lại phần bí quyết. Dù vậy bạn vẫn học được đôi điều."
+          text: "Người ấy nói quanh co, giấu phần bí quyết. Dù vậy, bạn vẫn lỏm được đôi điều."
           effects: { knowledge: 1 }
 
 - id: temper_curious_old_papers
-  status: draft
+  status: reviewed
   title: "Xấp giấy cũ"
-  text: "Một nhà trong xóm dọn kho, bày ra sân cả xấp giấy cũ ố vàng và bảo ai muốn lấy thì lấy."
+  text: "Có nhà trong xóm dọn kho, chất ra sân cả xấp giấy cũ ố vàng, bảo ai cần cứ nhặt."
   when: "age >= 14 && age <= 75"
   scene: [day]
   weight: 1
   once: true
   choices:
     - id: ignore
-      label: "Không để ý"
+      label: "Làm ngơ đi qua"
       outcomes:
         - weight: 1
-          text: "Bạn đi qua. Chiều đó, xấp giấy ấy được đem đốt."
+          text: "Bạn bước thẳng. Chiều hôm ấy, cả xấp giấy bị đem ra đốt sạch."
     - id: scrap
       label: "Xin vài tờ làm giấy gói"
       outcomes:
         - weight: 1
-          text: "Giấy khá dày, gói hàng rất tiện. Bạn cũng đỡ một ít tiền mua giấy."
+          text: "Giấy dày dặn, gói ghém rất tiện, đỡ cho bạn được một khoản mua giấy."
           effects: { money: 0.03 }
     - id: read
       label: "Ngồi xuống đọc từng tờ"
       when: 'temperament == "curious"'
       outcomes:
         - weight: 2
-          text: "Trong đó có những ghi chép của một người đã khuất: giá cả, mùa màng, vài chuyện lạ trong vùng. Bạn đọc đến quên cả giờ."
+          text: "Giữa đống giấy lộn là sổ tay của một người đã khuất, chép đủ chuyện giá cả, mùa màng lẫn chuyện lạ trong vùng. Bạn ngồi đọc quên cả giờ giấc."
           effects: { knowledge: 2, happiness: 1 }
         - weight: 1
-          text: "Phần lớn chỉ là sổ nợ, chữ nhòe không đọc nổi. Bạn nhặt được một hai trang đáng giữ."
+          text: "Phần lớn là sổ nợ cũ, mực nhòe khó đọc, nhưng bạn cũng nhặt được một hai trang đáng giữ."
           effects: { knowledge: 1 }
 
 - id: temper_curious_detour
-  status: draft
+  status: reviewed
   title: "Con đường vòng"
-  text: "Giữa chuyến đi xa, một người dọc đường mách rằng có lối rẽ qua vùng đất bạn chưa biết, vòng hơn nhưng nghe nói cảnh đẹp."
+  text: "Giữa đường đi xa, có người chỉ cho bạn một lối rẽ qua vùng đất lạ, đường vòng hơn nhưng nghe nói cảnh rất đẹp."
   when: "age >= 16 && age <= 65"
   scene: [day, clear]
   weight: 1
@@ -178,27 +178,27 @@
         - weight: 1
           text: "Bạn đến nơi đúng dự tính, chẳng có gì để kể."
     - id: ask_more
-      label: "Hỏi thêm rồi ghi nhớ để lần sau"
+      label: "Hỏi kỹ đường đi để dành lần sau"
       outcomes:
         - weight: 1
-          text: "Bạn nghe kỹ lời chỉ đường. Biết đâu một ngày bạn sẽ dùng đến."
+          text: "Bạn nhẩm kỹ từng ngã rẽ người kia chỉ. Biết đâu mai này có dịp dùng đến."
           effects: { knowledge: 1 }
     - id: take_detour
       label: "Rẽ vào xem thử"
       when: 'temperament == "curious"'
       outcomes:
         - weight: 3
-          text: "Con đường vòng đưa bạn qua những xóm nhỏ và một chợ phiên lạ. Bạn đến nơi muộn, nhưng đầu óc đầy điều mới."
+          text: "Lối rẽ đưa bạn qua mấy xóm nhỏ rồi gặp một phiên chợ lạ. Tuy tới nơi muộn, lòng bạn phơi phới bao điều mới mẻ."
           effects: { happiness: 2, knowledge: 1 }
         - weight: 1
           bad: true
-          text: "Đường dài hơn lời kể, bạn đến nơi khi trời đã tối, người rã rời."
+          text: "Đường xa hơn lời đồn, bạn lết tới nơi khi trời đã sập tối, cả người rã rời."
           effects: { happiness: -1, health: -1 }
 
 # --- Outgoing (Cởi mở) -------------------------------------------------------------------------
 
 - id: temper_outgoing_fair_day
-  status: draft
+  status: reviewed
   title: "Ngày hội đông người"
   text: "Cả vùng kéo nhau đến dự hội. Người đông như nêm, tiếng cười nói át cả tiếng nhạc."
   when: "age >= 14 && age <= 70"
@@ -210,28 +210,28 @@
       label: "Ghé xem một lát rồi về"
       outcomes:
         - weight: 1
-          text: "Bạn đi một vòng, xem vài trò rồi về, hơi mệt vì đông người."
+          text: "Bạn lượn một vòng xem vài trò rồi về, đầu hơi váng vì cảnh chen chúc."
     - id: help_stall
       label: "Phụ giúp một gian hàng quen"
       outcomes:
         - weight: 1
-          text: "Chủ gian hàng cảm ơn bạn bằng vài món ăn vặt và một lời hứa nhớ ơn."
+          text: "Chủ hàng dúi cho bạn ít quà vặt cảm ơn, miệng rối rít hẹn dịp trả nghĩa."
           effects: { relations: 1, happiness: 1 }
     - id: talk_strangers
-      label: "Bắt chuyện với những người ngồi cạnh"
+      label: "Bắt chuyện với người ngồi cạnh"
       when: 'temperament == "outgoing"'
       outcomes:
         - weight: 3
-          text: "Chỉ một câu hỏi vu vơ, bạn đã ngồi giữa một nhóm người cười nói rôm rả. Cuối buổi, bạn có thêm mấy người quen mới."
+          text: "Chỉ từ một câu hỏi bâng quơ, bạn đã hòa vào đám đông cười nói rôm rả. Tan hội, bạn có thêm mấy người quen mới."
           effects: { relations: 3, happiness: 2 }
         - weight: 1
           text: "Người bên cạnh chỉ cười xã giao rồi quay đi. Bạn vẫn kịp trò chuyện với vài người khác."
           effects: { relations: 1, happiness: 1 }
 
 - id: temper_outgoing_new_neighbour
-  status: draft
+  status: reviewed
   title: "Người mới dọn đến"
-  text: "Một nhà lạ vừa dọn đến cuối ngõ. Họ còn đang khuân đồ, chưa quen ai."
+  text: "Nhà hàng xóm mới vừa dọn đến cuối ngõ. Họ còn lúi húi khuân đồ, chưa quen biết ai."
   when: "age >= 18 && age <= 70"
   scene: [day]
   weight: 1
@@ -241,27 +241,27 @@
       label: "Gật đầu chào khi gặp ngoài ngõ"
       outcomes:
         - weight: 1
-          text: "Hai bên chào nhau vài lần, nhạt nhẽo mà lịch sự."
+          text: "Hai bên gật đầu chào nhau dăm bận, giữ đúng phép lịch sự mà nhạt."
     - id: wait
       label: "Để họ tự làm quen"
       outcomes:
         - weight: 1
-          text: "Cả xóm giữ ý. Phải mấy tháng sau, người mới đến mới biết mặt các nhà xung quanh."
+          text: "Cả xóm đều giữ ý. Mấy tháng trời sau, nhà mới đến mới biết mặt các nhà quanh đó."
     - id: welcome
       label: "Mang ít quà sang chào"
       when: 'temperament == "outgoing"'
       outcomes:
         - weight: 3
-          text: "Bạn xách sang nải chuối cùng lời chào thân mật. Họ mời bạn ngồi lại, chẳng mấy chốc hai bên đã như quen biết từ lâu."
+          text: "Bạn mang sang món quà nhỏ cùng lời hỏi thăm niềm nở. Họ mời bạn ngồi chơi, chẳng mấy chốc đã chuyện trò như quen từ lâu."
           effects: { relations: 3, happiness: 1 }
         - weight: 1
-          text: "Họ bận khuân đồ nên chỉ nhận quà rồi cảm ơn qua loa. Nhưng lần sau gặp, họ nhớ ngay bạn."
+          text: "Họ đang bận tay nên chỉ nhận quà rồi cảm ơn vội. Nhưng lần sau chạm mặt, họ nhận ra bạn ngay."
           effects: { relations: 1 }
 
 - id: temper_outgoing_host_gathering
-  status: draft
+  status: reviewed
   title: "Buổi họp mặt"
-  text: "Mấy người quen cùng làm việc muốn có một buổi ăn chung cuối mùa, nhưng chưa ai chịu đứng ra lo liệu."
+  text: "Mấy người cùng làm muốn tụ họp ăn bữa cơm cuối mùa, nhưng chưa ai chịu đứng ra thu xếp."
   when: "age >= 18 && age <= 65 && occupation_years >= 1"
   scene: [hearth]
   weight: 1
@@ -271,7 +271,7 @@
       label: "Góp phần rồi về sớm"
       outcomes:
         - weight: 1
-          text: "Bạn góp phần mình, ngồi một lúc rồi về. Buổi ấy vui, nhưng bạn không nhớ gì nhiều."
+          text: "Bạn góp phần rồi ngồi chung vui một lát trước khi về. Mọi người rôm rả lắm, chỉ có bạn không ở lại đến tàn cuộc."
           effects: { money: -0.03 }
     - id: decline
       label: "Xin kiếu vì bận"
@@ -284,19 +284,19 @@
       when: 'temperament == "outgoing"'
       outcomes:
         - weight: 3
-          text: "Bạn báo người này, hỏi người kia, chọn chỗ, chia việc. Buổi họp mặt đông vui, ai cũng khen bạn khéo lo."
+          text: "Bạn nhắn người này, gọi người kia, chọn chỗ rồi chia việc. Bữa tiệc đông vui, ai cũng khen bạn khéo thu vén."
           effects: { relations: 3, happiness: 2, money: -0.05 }
         - weight: 1
           bad: true
-          text: "Khách đông hơn dự tính, đồ ăn phải mua thêm giữa chừng. Buổi ấy vẫn vui, nhưng túi bạn hụt đi một khoản."
+          text: "Khách kéo đến đông hơn dự tính, đồ ăn phải mua thêm giữa chừng. Cuộc vui trọn vẹn, chỉ có túi bạn hụt đi một khoản kha khá."
           effects: { relations: 2, money: -0.1 }
 
 # --- Steadfast (Kiên định) ---------------------------------------------------------------------
 
 - id: temper_steadfast_dull_task
-  status: draft
+  status: reviewed
   title: "Việc nhàm dài hơi"
-  text: "Bạn nhận một việc đều tay và nhàm chán, phải làm hết ngày này sang ngày khác mới xong."
+  text: "Bạn nhận một phần việc lặp đi lặp lại, phải cặm cụi hết ngày này qua ngày khác mới xong."
   when: "age >= 16 && age <= 65 && occupation_years >= 1"
   scene: [desk]
   weight: 2
@@ -307,26 +307,26 @@
       outcomes:
         - weight: 1
           bad: true
-          text: "Xong sớm, nhưng người nhận soát lại thấy nhiều chỗ cẩu thả. Bạn phải sửa lại một phần."
+          text: "Xong sớm thật, nhưng người giao việc soát lại thấy đầy chỗ ẩu. Bạn đành ngậm ngùi ngồi sửa."
           effects: { happiness: -1 }
     - id: hand_over
       label: "Nhờ người khác làm thay một phần"
       outcomes:
         - weight: 1
-          text: "Người kia nhận lời, bạn trả công. Việc xong, nhưng phần công của bạn ít đi."
+          text: "Người kia nhận làm đỡ, bạn chia lại tiền công. Việc xong xuôi, nhưng phần của bạn vơi đi một khúc."
           effects: { money: -0.05 }
     - id: keep_at_it
       label: "Làm đều từng ngày đến khi xong"
       when: 'temperament == "steadfast"'
       outcomes:
         - weight: 1
-          text: "Mỗi ngày một chút, bạn không nản. Việc xong gọn gàng, người giao việc nhớ bạn là người chịu làm đến nơi đến chốn."
+          text: "Mỗi ngày nhích một chút, bạn không hề nản. Việc xong gọn ghẽ, tiền công đủ đầy, người giao việc cũng nể bạn làm ăn đến nơi đến chốn."
           effects: { happiness: 1, money: 0.1, knowledge: 1 }
 
 - id: temper_steadfast_old_promise
-  status: draft
+  status: reviewed
   title: "Lời hứa cũ"
-  text: "Một người bạn nhắc bạn đã hứa giúp họ dọn một kho hàng từ mùa trước. Đúng hôm ấy bạn lại có việc riêng."
+  text: "Một người bạn nhắc lại lời hứa từ mùa trước, nhờ bạn sang phụ dọn kho hàng. Trớ trêu là đúng hôm ấy bạn lại vướng việc riêng."
   when: "age >= 18 && age <= 65"
   scene: [day]
   weight: 1
@@ -339,22 +339,22 @@
           text: "Bạn xin lỗi và hẹn lại. Người bạn gật đầu, giọng hơi chùng xuống."
           effects: { relations: -1 }
     - id: speak_truth
-      label: "Nói thật là mình không kham nổi"
+      label: "Nói thẳng mình không xoay kịp"
       outcomes:
         - weight: 1
-          text: "Bạn nói rõ lý do. Người bạn thông cảm và nhờ người khác thay."
+          text: "Bạn trình bày rõ đầu đuôi. Người bạn thông cảm, tự đi nhờ người khác giúp."
     - id: keep_word
       label: "Giữ đúng lời, bỏ việc riêng"
       when: 'temperament == "steadfast"'
       outcomes:
         - weight: 1
-          text: "Bạn xếp việc riêng sang một bên và bỏ cả ngày khuân vác. Người bạn không nói nhiều, nhưng từ đó coi bạn là người đáng tin nhất."
+          text: "Bạn gác việc riêng lại, bỏ cả ngày sang khuân vác giúp bạn. Người kia không nói lời hoa mỹ, nhưng từ đó xem bạn là chỗ tin cậy nhất."
           effects: { relations: 3, happiness: 1, money: -0.03 }
 
 - id: temper_steadfast_second_try
-  status: draft
+  status: reviewed
   title: "Lần thất bại thứ hai"
-  text: "Mảnh vườn nhỏ bạn thử trồng một loại cây mới lại hỏng ngay vụ thứ hai. Hàng xóm bắt đầu bàn tán."
+  text: "Mảnh vườn nhỏ bạn thử trồng giống cây mới lại hỏng tiếp vụ thứ hai. Hàng xóm xung quanh bắt đầu xì xào."
   when: "age >= 16 && age <= 70"
   scene: [day]
   weight: 1
@@ -364,30 +364,30 @@
       label: "Đổi sang trồng thứ khác"
       outcomes:
         - weight: 1
-          text: "Bạn nhổ hết, gieo loại cây quen thuộc. Vụ sau không thất bại nhưng cũng chẳng có gì mới."
+          text: "Bạn nhổ bỏ hết, quay lại trồng thứ cây quen thuộc. Vụ sau yên ổn, nhưng chẳng có gì mới mẻ."
     - id: rest
       label: "Để đất nghỉ một thời gian"
       outcomes:
         - weight: 1
-          text: "Bạn để mảnh vườn trống, mong sang năm đầu óc nhẹ nhõm hơn."
+          text: "Bạn bỏ không mảnh vườn một dạo, chờ sang năm tinh thần khuây khỏa hơn."
     - id: replant
       label: "Làm lại từ đầu, chưa đổi ý"
       when: 'temperament == "steadfast"'
       outcomes:
         - weight: 2
-          text: "Bạn xới đất, sửa lại cách tưới và bón. Vụ ba, cây lên xanh mướt khiến cả xóm phải nhìn lại."
+          text: "Bạn lật đất làm lại, đổi cách tưới bón. Đến vụ ba, cây lên xanh mướt, cả xóm nhìn vào phải nể."
           effects: { happiness: 2, money: 0.08, renown: 1 }
         - weight: 1
           bad: true
-          text: "Vụ ba vẫn không khá hơn. Bạn mệt nhưng không hối, bởi đã thử đến cùng."
+          text: "Vụ ba vẫn chẳng khá hơn. Bạn mệt rã rời nhưng không ân hận vì đã làm hết sức."
           effects: { happiness: -1, health: -1 }
 
 # --- Cautious (Thận trọng) ---------------------------------------------------------------------
 
 - id: temper_cautious_cheap_offer
-  status: draft
+  status: reviewed
   title: "Món hời quá rẻ"
-  text: "Một người lạ chào bạn một món hàng tốt với giá rẻ đến khó tin, và nói chỉ còn hôm nay."
+  text: "Một người lạ chào bán cho bạn món hàng tốt với giá rẻ bất ngờ, giục chỉ bán nốt hôm nay."
   when: "age >= 18 && age <= 70"
   scene: [market, day]
   weight: 2
@@ -397,11 +397,11 @@
       label: "Mua luôn kẻo mất"
       outcomes:
         - weight: 1
-          text: "Món hàng dùng được, giá lại hời. Bạn thầm mừng."
+          text: "Món hàng dùng khá tốt mà giá lại hời, bạn mừng thầm."
           effects: { money: 0.05 }
         - weight: 2
           bad: true
-          text: "Về nhà bạn mới thấy hàng kém hẳn, lại không thể trả lại. Người bán đã đi mất."
+          text: "Mang về nhà xem kỹ mới hay hàng kém chất lượng, muốn trả lại thì người bán đã cao chạy xa bay."
           effects: { money: -0.1, happiness: -1 }
     - id: refuse
       label: "Từ chối thẳng"
@@ -413,16 +413,16 @@
       when: 'temperament == "cautious"'
       outcomes:
         - weight: 2
-          text: "Người bán ấp úng, trả lời trước sau không khớp. Bạn rút lui, nghe sau đó nhiều người bị lừa mà tiếc cho họ."
+          text: "Người bán ấp úng, câu trước đá câu sau. Bạn lặng lẽ rút lui; mấy hôm sau nghe tin nhiều người dính bẫy."
           effects: { happiness: 1 }
         - weight: 1
-          text: "Người bán trả lời trôi chảy, bạn kiểm tra thấy hàng thật và mua với giá tốt."
+          text: "Người bán đáp rành mạch, bạn kiểm kỹ thấy đúng hàng thật nên mua được với giá hời."
           effects: { money: 0.05, happiness: 1 }
 
 - id: temper_cautious_swollen_ford
-  status: draft
-  title: "Nước dâng ở chỗ qua"
-  text: "Mưa đầu nguồn làm nước dâng lên ở chỗ bạn thường qua. Bên kia, việc của bạn đang chờ."
+  status: reviewed
+  title: "Lối qua ngập nước"
+  text: "Mưa đầu nguồn đổ xuống làm nước dâng ngập lối bạn vẫn đi. Bên kia bờ, công việc đang chờ."
   when: "age >= 14 && age <= 70"
   scene: [rain]
   weight: 1
@@ -432,29 +432,29 @@
       label: "Lội qua cho kịp"
       outcomes:
         - weight: 2
-          text: "Nước chảy xiết nhưng bạn qua được, ướt từ đầu đến chân."
+          text: "Nước chảy xiết nhưng bạn vẫn sang được bờ bên kia, người ướt sũng từ đầu đến chân."
           effects: { health: -1 }
         - weight: 1
           bad: true
-          text: "Nước cuốn chân bạn, bạn suýt ngã và phải bám vào bờ mới thoát. Cả người bạn run bần bật."
+          text: "Dòng nước xiết hất bạn chới với, phải bám chặt vào rễ cây bên bờ mới thoát nạn. Bạn lên bờ, người run bần bật."
           effects: { health: -3, happiness: -1 }
     - id: turn_back
       label: "Quay về, tính lại hôm khác"
       outcomes:
         - weight: 1
-          text: "Việc bên kia bị trễ, nhưng bạn về nhà an toàn."
+          text: "Việc bên kia đành lỡ hẹn, bù lại bạn về nhà bình yên vô sự."
     - id: test_slowly
       label: "Dò từng bước, chờ nước rút rồi qua"
       when: 'temperament == "cautious"'
       outcomes:
         - weight: 1
-          text: "Bạn ngồi bên bờ nhìn vạch nước. Quá trưa nước rút, bạn qua dễ dàng, chỉ trễ hơn dự tính một chút."
+          text: "Bạn ngồi bên bờ canh con nước. Quá trưa nước rút dần, bạn lội qua nhẹ nhàng, chỉ muộn hơn dự tính đôi chút."
           effects: { happiness: 1 }
 
 - id: temper_cautious_unread_paper
-  status: draft
-  title: "Tờ giấy chưa rõ"
-  text: "Một người quen đưa bạn tờ giấy cam kết và nhờ bạn ký đứng tên chung cho nhanh việc. Họ bảo đó chỉ là thủ tục."
+  status: reviewed
+  title: "Tờ giấy mập mờ"
+  text: "Một người quen đưa bạn tờ giấy cam kết, nhờ bạn ký đứng tên chung cho chóng việc, bảo chỉ là thủ tục cho có lệ."
   when: "age >= 20 && age <= 70"
   scene: [desk]
   weight: 1
@@ -468,10 +468,10 @@
           effects: { relations: 1 }
         - weight: 1
           bad: true
-          text: "Mấy tháng sau bạn mới biết mình đã đứng ra bảo lãnh một khoản nợ. Bạn phải gánh một phần."
+          text: "Mấy tháng sau bạn mới ngã ngửa khi hay mình đã ký bảo lãnh một khoản nợ, đành bấm bụng gánh thay một phần."
           effects: { money: -0.2, happiness: -2 }
     - id: refuse
-      label: "Từ chối, nói mình không dám ký"
+      label: "Từ chối, không dám ký"
       outcomes:
         - weight: 1
           text: "Người quen hơi phật ý nhưng không nài thêm."
@@ -481,13 +481,13 @@
       when: 'temperament == "cautious"'
       outcomes:
         - weight: 1
-          text: "Người am hiểu chỉ ra một điều khoản bạn sẽ phải trả nếu người kia vỡ nợ. Bạn xin sửa lại, hoặc từ chối, mà không mích lòng ai."
+          text: "Người thạo việc chỉ ngay ra điều khoản gài bẫy nếu bên kia vỡ nợ. Bạn khéo léo xin sửa lại giấy tờ mà chẳng mích lòng ai."
           effects: { knowledge: 1, happiness: 1 }
 
 - id: temper_cautious_spare_coins
-  status: draft
+  status: reviewed
   title: "Tiền dư cuối mùa"
-  text: "Cuối mùa, bạn còn dư một khoản tiền nhỏ sau khi trả hết các khoản. Có người rủ bạn tiêu cho thoải mái."
+  text: "Cuối mùa, trang trải hết nợ nần vẫn còn dư một khoản nhỏ. Có người rủ bạn xả hơi một bữa."
   when: "age >= 18 && age <= 70 && occupation_years >= 1"
   scene: [hearth]
   weight: 2
@@ -500,29 +500,29 @@
           text: "Bạn sắm món đồ mình thích và mời vài người thân quen ăn uống. Vui thật, nhưng túi lại vơi."
           effects: { happiness: 2, money: -0.1, relations: 1 }
     - id: lend
-      label: "Cho người quen vay giúp họ"
+      label: "Cho người quen vay đỡ"
       outcomes:
         - weight: 2
           text: "Người quen trả đủ khi đến hẹn, kèm lời cảm ơn."
           effects: { relations: 1 }
         - weight: 1
           bad: true
-          text: "Đến hẹn người ấy xin khất, rồi khất mãi. Bạn không đòi nổi."
+          text: "Đến hẹn người ấy khất lần khất lữa rồi lặn mất, bạn chẳng đòi nổi."
           effects: { money: -0.08, relations: -1 }
     - id: set_aside
       label: "Cất kỹ một phần phòng khi hoạn nạn"
       when: 'temperament == "cautious"'
       outcomes:
         - weight: 1
-          text: "Bạn gói riêng một phần, giấu ở chỗ chỉ mình biết. Trong lòng bạn yên ổn hơn hẳn."
+          text: "Bạn trích riêng một phần cất kỹ vào chỗ kín. Có chút lưng vốn phòng thân, lòng dạ cũng vững hẳn."
           effects: { money: 0.05, happiness: 1 }
 
 # --- Impetuous (Bốc đồng) ----------------------------------------------------------------------
 
 - id: temper_impetuous_public_jeer
-  status: draft
-  title: "Lời chê giữa chợ"
-  text: "Giữa chợ, một người chê nghề của bạn bằng giọng cố ý để mọi người nghe. Vài người bật cười."
+  status: reviewed
+  title: "Lời giễu giữa chợ"
+  text: "Giữa chợ đông, một kẻ cố tình nói lớn tiếng chê bai tay nghề của bạn. Vài người xung quanh bật cười theo."
   when: "age >= 16 && age <= 60"
   scene: [market, day]
   weight: 2
@@ -538,26 +538,26 @@
       label: "Đáp lại vài câu thật gọn"
       outcomes:
         - weight: 2
-          text: "Bạn đáp một câu nhẹ mà sắc. Đám đông lại bật cười, lần này về phía bạn."
+          text: "Bạn đáp lại một câu nhẹ tênh mà thâm thúy. Đám đông lại cười ồ, lần này hùa về phía bạn."
           effects: { relations: 1 }
         - weight: 1
-          text: "Người kia im lặng, nhưng ánh mắt vẫn còn hằn học."
+          text: "Kẻ kia cứng họng im bặt, nhưng ánh mắt vẫn lườm nguýt hằn học."
     - id: charge
       label: "Xông tới ăn thua đủ"
       when: 'temperament == "impetuous"'
       outcomes:
         - weight: 1
-          text: "Bạn túm lấy cổ áo người kia. Người kia chùn bước, xin lỗi lí nhí, nhưng đám đông nhìn bạn đầy dè chừng."
+          text: "Bạn xấn tới túm cổ áo kẻ kia. Hắn chùn bước xin lỗi lí nhí, nhưng người xung quanh bắt đầu nhìn bạn dè chừng."
           effects: { relations: -1, happiness: 1 }
         - weight: 2
           bad: true
-          text: "Hai bên xô đẩy giữa chợ, bạn bị thương nhẹ và bị người trong chợ nhắc mãi."
+          text: "Hai bên xô xát ngay giữa chợ. Bạn xây xát mình mẩy, lại mang tiếng nóng nảy khắp vùng."
           effects: { health: -2, relations: -2, happiness: -1 }
 
 - id: temper_impetuous_today_only
-  status: draft
+  status: reviewed
   title: "Cơ hội chỉ có hôm nay"
-  text: "Một người quen rỉ tai bạn một mối làm ăn nghe rất hời, nhưng phải trả lời ngay trong ngày."
+  text: "Một người quen ghé tai rỉ nhỏ về mối làm ăn béo bở, nhưng giục phải quyết ngay trong ngày."
   when: "age >= 20 && age <= 65"
   scene: [day]
   weight: 1
@@ -567,28 +567,28 @@
       label: "Hỏi thêm vài người đáng tin"
       outcomes:
         - weight: 1
-          text: "Hỏi xong thì mối ấy đã có người nhận. Bạn không mất gì, cũng không được gì."
+          text: "Dò hỏi xong thì mối ấy đã về tay người khác. Bạn không mất gì, cũng chẳng được gì."
     - id: let_go
       label: "Để dịp khác"
       outcomes:
         - weight: 1
           text: "Bạn xua tay từ chối. Lát sau, người quen nhìn bạn rồi tặc lưỡi."
     - id: seize
-      label: "Chốt ngay, không đắn đo"
+      label: "Nhận lời ngay, không đắn đo"
       when: 'temperament == "impetuous"'
       outcomes:
         - weight: 1
-          text: "Bạn gật đầu ngay. Mối làm ăn quả hời, vài tuần sau tiền về nhanh hơn bạn tưởng."
+          text: "Bạn gật đầu cái rụp. Mối hàng quả thực béo bở, mới vài tuần tiền đã chảy về túi."
           effects: { money: 0.2, happiness: 2 }
         - weight: 1
           bad: true
-          text: "Bạn gật đầu quá vội nên bỏ sót những điều khoản bất lợi. Cuối cùng bạn lỗ một khoản."
+          text: "Bạn gật đầu quá vội nên không kịp xem kỹ những chỗ bất lợi. Rốt cuộc lỗ mất một khoản."
           effects: { money: -0.2, happiness: -2 }
 
 - id: temper_impetuous_harsh_word
-  status: draft
+  status: reviewed
   title: "Lời nặng ở chỗ làm"
-  text: "Người phụ trách công việc của bạn mắng bạn một trận trước mặt mọi người, dù lỗi không hoàn toàn ở bạn."
+  text: "Người đứng đầu chỗ làm quở mắng bạn một trận trước mặt bao người, dù lỗi chẳng hoàn toàn do bạn."
   when: "age >= 18 && age <= 60 && occupation_years >= 1"
   scene: [desk]
   weight: 1
@@ -598,34 +598,34 @@
       label: "Nuốt giận, làm tiếp"
       outcomes:
         - weight: 1
-          text: "Bạn cúi đầu làm cho hết buổi. Tối về, bạn thấy nghèn nghẹn trong lòng."
+          text: "Bạn cúi đầu làm cho hết buổi. Tối về đến nhà, cục nghẹn vẫn còn nằm ngang cổ."
           effects: { happiness: -2 }
     - id: talk_privately
       label: "Xin gặp riêng để nói rõ"
       outcomes:
         - weight: 2
-          text: "Người phụ trách nghe bạn trình bày rồi nhận mình hơi nặng lời. Từ đó họ cân nhắc hơn khi mắng bạn."
+          text: "Người đứng đầu nghe bạn giãi bày rồi nhận mình có phần nặng lời. Từ dạo ấy họ cũng biết kiềm chế hơn."
           effects: { relations: 1 }
         - weight: 1
           bad: true
-          text: "Người phụ trách gạt đi, bảo bạn đừng viện cớ. Bạn quay về bàn làm việc mà nặng trĩu."
+          text: "Người ấy gạt phắt đi, bảo bạn đừng kiếm cớ. Bạn quay lại chỗ làm, lòng nặng trĩu."
           effects: { happiness: -1 }
     - id: walk_out
       label: "Bỏ việc ngay hôm đó"
       when: 'temperament == "impetuous"'
       outcomes:
         - weight: 1
-          text: "Bạn xếp đồ ra về giữa ánh mắt ngỡ ngàng của mọi người. Mấy hôm sau bạn nhẹ nhõm, và sớm tìm được chỗ khác."
+          text: "Bạn thu dọn đồ ra về giữa bao ánh mắt ngỡ ngàng. Mấy hôm sau lòng nhẹ tênh; dù hụt mất ít tiền công, bạn cũng sớm tìm được chỗ làm mới."
           effects: { happiness: 2, money: -0.1 }
         - weight: 1
           bad: true
-          text: "Cơn giận qua đi, bạn mới thấy tiếc. Quay lại thì người ta đã giao chỗ ngồi cho người khác."
+          text: "Cơn nóng qua đi, bạn mới thấy hối. Lúc quay lại xin làm tiếp thì chỗ cũ đã có người thế chân."
           effects: { happiness: -2, money: -0.15 }
 
 - id: temper_impetuous_sudden_trip
-  status: draft
+  status: reviewed
   title: "Chuyến đi bất chợt"
-  text: "Một người bạn tạt qua, rủ bạn đi ngay tối nay đến một nơi xa để dự một buổi vui, không kịp chuẩn bị gì."
+  text: "Một người bạn ghé ngang, rủ bạn lên đường ngay trong đêm tới vùng xa dự cuộc vui, chẳng kịp sắm sửa gì."
   when: "age >= 16 && age <= 55"
   scene: [night]
   weight: 1
@@ -635,21 +635,21 @@
       label: "Hẹn chuyến sau"
       outcomes:
         - weight: 1
-          text: "Bạn hẹn bạn mình lần sau. Họ đi một mình, về kể bạn nghe mà bạn tiếc rẻ."
+          text: "Bạn hẹn lần khác. Người bạn đi một mình, đến lúc về kể lại khiến bạn tiếc hùi hụi."
     - id: say_no
       label: "Từ chối vì còn việc sáng mai"
       outcomes:
         - weight: 1
-          text: "Sáng mai bạn làm việc đầy đủ, nhưng cả ngày cứ nghĩ đến chuyện bỏ lỡ."
+          text: "Sáng hôm sau bạn làm việc chu toàn, nhưng cả ngày đầu óc cứ vương vấn cuộc vui bỏ lỡ."
           effects: { happiness: -1 }
     - id: go_now
       label: "Thu vội đồ rồi đi ngay"
       when: 'temperament == "impetuous"'
       outcomes:
         - weight: 2
-          text: "Bạn vơ vội mấy thứ đồ, đi suốt đêm. Buổi vui tuy giản dị mà rộn ràng, bạn và bạn mình thêm gắn bó."
+          text: "Bạn vơ vội mấy món đồ rồi đi suốt đêm. Cuộc vui tuy đơn sơ mà rộn rã, tình bạn càng thêm gắn bó."
           effects: { happiness: 2, relations: 2 }
         - weight: 1
           bad: true
-          text: "Đi rồi bạn mới nhớ bỏ quên thứ cần thiết, phải mua lại với giá đắt ở nơi lạ."
+          text: "Đi nửa đường mới nhớ bỏ quên thứ cần dùng, bạn đành mua lại với giá đắt ở nơi đất lạ."
           effects: { happiness: 1, money: -0.05 }

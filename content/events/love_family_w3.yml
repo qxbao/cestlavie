@@ -8,9 +8,9 @@
 # --- Cohabiting couples and children ----------------------------------------------------------------------------------
 
 - id: love_w3_cohabit_child_ask
-  status: draft
+  status: reviewed
   title: "Có con khi chưa cưới?"
-  text: "Hai người đã ở chung một nhà được một thời gian, chưa có giấy tờ nào, mà chuyện con cái bắt đầu len vào các buổi tối. Người ấy hỏi bạn nghĩ sao."
+  text: "Chung một mái nhà đã lâu nhưng chưa tờ giấy hôn thú nào, chuyện con cái bắt đầu len vào những buổi tối của hai người. Người ấy quay sang hỏi ý bạn."
   when: "alive.partner > 0 && facts.cohabiting && !facts.married && !facts.childfree && alive.child == 0 && age >= 20 && age <= 45 && territory in [\"uk\", \"usa\", \"russia\"] && year >= 1972"
   scene: [hearth]
   weight: 14
@@ -20,7 +20,7 @@
       label: "Có con, chuyện giấy tờ tính sau"
       outcomes:
         - weight: 10
-          text: "Hai người quyết định đón một đứa con. Ít lâu sau, {child} chào đời trong căn nhà thuê chật chội, và cả hai bỗng thấy mình đã là gia đình từ lâu."
+          text: "Hai người gật đầu đón con. Ít lâu sau, {child} cất tiếng khóc chào đời giữa căn nhà thuê chật chội; chẳng cần tờ giấy nào, cả hai đã thành một gia đình."
           effects: { happiness: 4, relations: 1, money: -0.03 }
           partner: { bond: 5 }
           figures: [{ role: child }]
@@ -30,7 +30,7 @@
             - { when: "age <= 29", mult: 1.2, why: "bạn còn trẻ" }
         - weight: 2
           bad: true
-          text: "Hai người mong có con nhưng tin vui mãi chưa đến. Căn nhà chung vẫn ấm, chỉ có những buổi tối lặng đi một chút."
+          text: "Mong ngóng mãi mà tin vui vẫn chưa đến. Căn nhà vẫn ấm, chỉ những buổi tối cứ lặng đi một nhịp."
           effects: { happiness: -2 }
           odds:
             - { when: "age >= 35", mult: 2.5, why: "tuổi sinh nở đã cao" }
@@ -38,19 +38,19 @@
       label: "Chờ thêm, chưa vội"
       outcomes:
         - weight: 1
-          text: "Hai người thống nhất chờ thêm cho công việc và nhà cửa ổn định. Câu chuyện ấy được cất vào ngăn kéo, chưa ai dám bảo khi nào mở lại."
+          text: "Hai người hẹn nhau đợi công việc, nhà cửa vững vàng hơn. Câu chuyện ấy tạm gác lại, chưa ai biết bao giờ mới nhắc tiếp."
     - id: never
       label: "Không muốn có con"
       outcomes:
         - weight: 1
-          text: "Hai người nói với nhau thật thẳng và cùng đồng ý: sẽ sống chung mà không có con. Quyết định ấy sẽ không phải hỏi lại."
+          text: "Hai người nói thẳng với nhau một lần cho xong: chỉ sống cùng nhau, không sinh con. Lòng nhẹ hẳn khi chẳng còn gì phải đắn đo."
           effects: { happiness: 1 }
           facts: { set: [childfree] }
 
 - id: love_w3_cohabit_surprise
-  status: draft
+  status: reviewed
   title: "Tin bất ngờ"
-  text: "Một buổi sáng, người ấy đặt trước mặt bạn một tờ kết quả xét nghiệm, mắt vừa lo vừa mừng. Hai người chưa hề tính đến chuyện này."
+  text: "Sáng sớm, người ấy đặt tờ kết quả xét nghiệm lên bàn, ánh mắt vừa mừng vừa lo. Chuyện này nằm ngoài mọi dự tính của cả hai."
   when: "alive.partner > 0 && facts.cohabiting && !facts.married && !facts.childfree && alive.child <= 1 && age >= 20 && age <= 42 && territory in [\"uk\", \"usa\", \"russia\"] && year >= 1972"
   scene: [hearth, day]
   weight: 5
@@ -60,22 +60,22 @@
       label: "Đón đứa con này"
       outcomes:
         - weight: 1
-          text: "Sau một đêm ngồi lặng, hai người cùng gật đầu. Ít lâu sau, {child} chào đời, nhỏ xíu giữa căn nhà còn ngổn ngang những thùng đồ chưa dọn."
+          text: "Sau một đêm thức trắng, hai người cùng gật đầu. Ít lâu sau, {child} chào đời, bé xíu giữa căn nhà còn ngổn ngang thùng đồ chưa kịp dọn."
           effects: { happiness: 3, money: -0.04, relations: 1 }
           partner: { bond: 6 }
           figures: [{ role: child }]
     - id: not_now
-      label: "Nói thật nỗi lo rằng mình chưa sẵn sàng"
+      label: "Nói thật nỗi lo chưa sẵn sàng"
       outcomes:
         - weight: 1
-          text: "Hai người ngồi lại nói rõ những nỗi sợ của nhau, không ai trách ai, rồi cùng quyết định đón con dù mọi thứ chưa đủ đầy. Ít lâu sau, {child} chào đời giữa những tháng ngày còn chật vật."
+          text: "Hai người trải lòng hết những nỗi lo, không ai trách ai, rồi vẫn nắm tay nhau đón con. Ít lâu sau, {child} chào đời giữa những tháng ngày còn chật vật."
           effects: { happiness: 1, money: -0.05 }
           partner: { bond: 4 }
           figures: [{ role: child }]
 
 - id: love_w3_cohabit_birth_papers
-  status: draft
-  title: "Tên người ấy trên giấy khai sinh"
+  status: reviewed
+  title: "Tên trên giấy khai sinh"
   text: "Đến lúc đăng ký khai sinh cho con, cô nhân viên hỏi hai người có giấy tờ gì chứng nhận quan hệ không. Hai người nhìn nhau, rồi cùng nhìn con."
   when: "alive.partner > 0 && facts.cohabiting && !facts.married && alive.child >= 1 && age >= 20 && age <= 50 && territory in [\"uk\", \"usa\", \"russia\"] && year >= 1972"
   scene: [desk, day]
@@ -86,30 +86,30 @@
       label: "Ghi tên cả hai, làm đủ thủ tục"
       outcomes:
         - weight: 3
-          text: "Hai người điền từng mục, ký tên cạnh nhau. Tờ giấy nhỏ ấy làm bạn thấy nhẹ lòng hơn mình tưởng."
+          text: "Hai người nắn nót điền từng dòng, ký tên cạnh nhau. Cầm tờ giấy nhỏ trên tay, lòng bạn nhẹ bẫng hơn hẳn."
           effects: { money: -0.01, happiness: 1 }
           partner: { bond: 4 }
         - weight: 1
           bad: true
-          text: "Thủ tục rắc rối hơn dự tính, phải đi lại mấy lần. Bạn về nhà mệt rã, chỉ muốn ôm con ngủ."
+          text: "Thủ tục rắc rối hơn tưởng, chạy đi chạy lại mấy bận mới xong. Về đến nhà, bạn mệt rã rời, chỉ muốn ôm con ngủ vùi."
           effects: { happiness: -1, money: -0.02 }
     - id: marry_first
       label: "Nói sẽ tính chuyện cưới cho tử tế"
       outcomes:
         - weight: 1
-          text: "Bạn nói thẳng rằng mình muốn con có một gia đình đủ tờ giấy. Người ấy im lặng một chút rồi gật đầu, và hai người hẹn bàn kỹ."
+          text: "Bạn nói thẳng muốn con có một gia đình trọn vẹn giấy tờ. Người ấy lặng đi giây lát rồi gật đầu, hẹn tối về bàn kỹ."
           partner: { bond: 3 }
           plan: { event: love_w3_marry_after_child, in_years: 1 }
     - id: later
       label: "Ghi tạm, để đó tính sau"
       outcomes:
         - weight: 1
-          text: "Hai người làm phần thủ tục tối thiểu rồi ra về. Chuyện giấy tờ lại nằm trong ngăn kéo cùng bao việc khác chưa tính."
+          text: "Hai người làm qua loa phần thủ tục tối thiểu rồi ra về. Chuyện giấy tờ lại bị cất vào ngăn kéo, lẫn giữa bao việc dở dang."
 
 - id: love_w3_marry_after_child
-  status: draft
+  status: reviewed
   title: "Cưới sau khi có con"
-  text: "Con đã biết gọi tên hai người. Họ hàng nhắc đi nhắc lại chuyện chính thức, và chính hai người cũng bắt đầu nghĩ đến một ngày cưới giản dị."
+  text: "Con đã bi bô gọi tên hai người. Họ hàng giục giã chuyện danh chính ngôn thuận, chính hai người cũng bắt đầu nghĩ đến một đám cưới giản dị."
   when: "alive.partner > 0 && facts.cohabiting && !facts.married && alive.child >= 1 && age >= 20 && age <= 55"
   scene: [hearth]
   weight: 8
@@ -119,7 +119,7 @@
       label: "Làm đám cưới nhỏ cho đàng hoàng"
       outcomes:
         - weight: 3
-          text: "Hai người làm một buổi cưới nhỏ, con cầm hoa đi giữa. Cả họ cười và có người lau mắt, còn bạn thấy mình vừa hoàn tất một việc dang dở."
+          text: "Đám cưới nhỏ ấm cúng, đứa con cầm hoa đi giữa hai người. Họ hàng cười nói rôm rả, có người lén lau nước mắt; lòng bạn nhẹ tênh như vừa trả xong một món nợ ân tình."
           effects: { happiness: 4, money: -0.05, relations: 2 }
           facts: { set: [married], clear: [cohabiting, dating] }
           partner: { promote: true }
@@ -127,7 +127,7 @@
             - { when: "bond >= 65", mult: 1.5, why: "tình cảm hai người đang rất đằm thắm" }
         - weight: 1
           bad: true
-          text: "Chuyện cưới bị cả hai bên gia đình xen vào, từ mâm cỗ đến danh sách khách. Cuối cùng hôn lễ vẫn diễn ra, nhưng bạn thấy mình mệt hơn vui."
+          text: "Hai bên gia đình thi nhau góp ý, từ mâm cỗ đến danh sách khách mời. Hôn lễ rồi cũng xong xuôi, nhưng bạn mệt nhoài hơn là vui."
           effects: { happiness: 1, money: -0.08 }
           facts: { set: [married], clear: [cohabiting, dating] }
           partner: { promote: true }
@@ -135,10 +135,10 @@
       label: "Giữ nếp sống như bây giờ"
       outcomes:
         - weight: 1
-          text: "Hai người nhận ra mình đã là gia đình mà không cần buổi lễ nào. Họ hàng thở dài, còn trong nhà mọi thứ vẫn êm."
+          text: "Hai người hiểu mình đã thành gia đình từ lâu, chẳng cần mâm cao cỗ đầy. Họ hàng tặc lưỡi thở dài, còn trong nhà vẫn êm ấm."
 
 - id: love_w3_cohabit_second_child
-  status: draft
+  status: reviewed
   title: "Thêm một đứa nữa?"
   text: "Đứa đầu đã đi chập chững khắp nhà. Người ấy ngắm con, rồi hỏi nhỏ bạn nghĩ sao về chuyện thêm một đứa nữa."
   when: "alive.partner > 0 && facts.cohabiting && !facts.married && !facts.childfree && !facts.family_complete && alive.child == 1 && age >= 22 && age <= 42 && territory in [\"uk\", \"usa\", \"russia\"] && year >= 1972"
@@ -150,7 +150,7 @@
       label: "Có thêm một đứa"
       outcomes:
         - weight: 4
-          text: "Hai người quyết định đón thêm một đứa. Ít lâu sau, {child} chào đời, và căn nhà nhỏ càng thêm chật mà cũng thêm ấm."
+          text: "Hai người đồng lòng đón thêm con. Ít lâu sau, {child} chào đời; căn nhà nhỏ thêm chật chội nhưng tiếng cười cũng dày thêm."
           effects: { happiness: 3, money: -0.04 }
           partner: { bond: 3 }
           figures: [{ role: child }]
@@ -158,7 +158,7 @@
             - { when: "age >= 37", mult: 0.5, why: "tuổi sinh nở đã cao" }
         - weight: 1
           bad: true
-          text: "Hai người mong thêm một đứa mà tin vui chưa tới. Đứa lớn vẫn líu lo bên cạnh, nhắc rằng nhà mình đã đầy đặn lắm rồi."
+          text: "Mong thêm mụn con nữa mà tin vui mãi chẳng tới. Đứa lớn vẫn chạy nhảy líu lo, như nhắc nhà mình thế này cũng đủ đầy lắm rồi."
           effects: { happiness: -1 }
     - id: enough
       label: "Một đứa là đủ"
@@ -171,9 +171,9 @@
 # --- The early years of marriage --------------------------------------------------------------------------------------
 
 - id: love_w3_early_money
-  status: draft
-  title: "Cuộc cãi đầu tiên về tiền"
-  text: "Những tháng đầu chung nhà, hai người mới thấy thói quen tiêu tiền của nhau khác xa đến thế. Một hóa đơn bất ngờ khiến cả hai im bặt."
+  status: reviewed
+  title: "Lần đầu cãi chuyện tiền nong"
+  text: "Những tháng đầu chung sống, hai người mới vỡ lẽ thói quen chi tiêu của nhau khác một trời một vực. Một khoản chi bất ngờ khiến cả hai sững lại."
   when: "alive.spouse > 0 && facts.married && fact_age.married <= 3 && facts.marriage_trouble == \"\" && age >= 18 && age <= 45"
   scene: [hearth]
   weight: 6
@@ -183,33 +183,33 @@
       label: "Gộp tiền chung, lập sổ chi tiêu"
       outcomes:
         - weight: 3
-          text: "Hai người dồn hết vào một quỹ chung và ghi chép từng khoản. Ban đầu nhiều chuyện ngượng nghịu, sau thấy lòng tin dày lên."
+          text: "Hai người gộp chung tiền bạc, ghi chép rõ ràng từng khoản. Ban đầu còn chút ngượng ngập, lâu dần lòng tin cứ thế dày thêm."
           effects: { happiness: 1, money: 0.02 }
           partner: { bond: 6 }
         - weight: 1
           bad: true
-          text: "Cuốn sổ nhanh chóng thành chỗ soi mói nhau từng món lặt vặt. Bạn thấy mình sống như đang bị kiểm tra."
+          text: "Cuốn sổ chi tiêu nhanh chóng biến thành chỗ soi mói từng đồng cắc. Bạn ngột ngạt như sống dưới con mắt giám sát."
           effects: { happiness: -2 }
           partner: { bond: -4 }
     - id: separate
       label: "Mỗi người giữ một phần riêng"
       outcomes:
         - weight: 1
-          text: "Hai người chia rõ phần mình phần người. Đỡ cãi nhau, nhưng đôi khi bạn thấy trong nhà có hai cái ví nằm cạnh nhau mà không nằm chung."
+          text: "Tiền ai nấy giữ, rạch ròi từng khoản. Cửa nhà êm ả hơn, chỉ đôi lúc bạn chạnh lòng vì hai túi tiền nằm cạnh nhau mà chẳng thuộc về nhau."
           partner: { bond: -1 }
     - id: leave
       label: "Nuốt vào lòng, để rồi tính"
       outcomes:
         - weight: 1
-          text: "Bạn chọn nín nhịn cho êm cửa nhà. Chuyện không nói ra vẫn nằm đó, nặng dần theo từng tháng."
+          text: "Bạn nén lại cho êm cửa êm nhà. Nỗi ấm ức không nói thành lời cứ âm ỉ lớn dần theo từng tháng."
           effects: { happiness: -1 }
           facts: { set_values: { marriage_trouble: money } }
           plan: { event: love_trouble_return, in_years: 2 }
 
 - id: love_w3_early_in_laws
-  status: draft
+  status: reviewed
   title: "Hai bên gia đình, một mái nhà"
-  text: "Mới cưới chưa lâu mà ngày lễ nào hai người cũng phải chia nhau về hai bên. Bên nào cũng mong, bên nào cũng giận khi không thấy mặt."
+  text: "Mới cưới chưa bao lâu, lễ tết nào hai người cũng tất bật chia đôi đường về hai họ. Bên nào cũng ngóng, vắng mặt một chút là giận dỗi."
   when: "alive.spouse > 0 && facts.married && fact_age.married <= 4 && facts.marriage_trouble == \"\" && age >= 18 && age <= 45 && (alive.mother > 0 || alive.father > 0)"
   scene: [hearth, day]
   weight: 5
@@ -224,55 +224,55 @@
           partner: { bond: 3 }
         - weight: 1
           bad: true
-          text: "Lịch luân phiên vẫn bị một bên cho là thiên vị. Những lời bóng gió đến tai bạn qua mấy lần điện thoại."
+          text: "Chuyện đi lại luân phiên vẫn bị một bên cho là thiên vị. Những lời bóng gió cứ theo câu chuyện người nhà dội đến tai bạn."
           effects: { happiness: -1, relations: -1 }
     - id: own_nest
-      label: "Nói rõ hai người cần có không gian riêng"
+      label: "Nói rõ hai người cần tự thu xếp riêng"
       outcomes:
         - weight: 2
-          text: "Hai người nhẹ nhàng nói với cả hai bên rằng mình muốn tự lo cho tổ ấm nhỏ. Có người hiểu, có người giận, nhưng căn nhà bắt đầu có nhịp riêng của nó."
+          text: "Hai người khéo léo thưa với hai họ muốn tự lo cho tổ ấm nhỏ. Có người thông cảm, có người phật ý, nhưng mái nhà riêng bắt đầu vào nhịp."
           effects: { happiness: 1, relations: -1 }
           partner: { bond: 4 }
         - weight: 1
           bad: true
-          text: "Lời nói ấy bị hiểu thành chê trách. Một bên lạnh nhạt mất mấy tháng, còn người bạn đời thì lặng lẽ khó xử."
+          text: "Lời thưa gửi bị hiểu nhầm thành trách móc. Một bên nhà lạnh nhạt suốt mấy tháng trời, người bạn đời cũng đâm ra khó xử."
           effects: { happiness: -2, relations: -2 }
           partner: { bond: -3 }
     - id: yield
       label: "Chiều theo mong muốn của các cụ"
       outcomes:
         - weight: 1
-          text: "Bạn nhượng bộ để yên lòng người lớn. Người bạn đời biết ơn, nhưng bạn tự hỏi mình sẽ nhượng đến bao giờ."
+          text: "Bạn nhún nhường cho đẹp lòng người lớn. Người bạn đời cảm kích, nhưng lòng bạn lại tự hỏi sẽ phải nhịn đến bao giờ."
           effects: { happiness: -1 }
           facts: { set_values: { marriage_trouble: in_laws } }
           plan: { event: love_trouble_return, in_years: 2 }
 
 - id: love_w3_early_chores
-  status: draft
+  status: reviewed
   title: "Ai rửa bát tối nay?"
-  text: "Hai người đều đi làm về mệt, bát đĩa chất trong chậu từ sáng. Chuyện nhỏ như hạt cát, nhưng ngày nào cũng có một hạt."
+  text: "Cả hai đều đi làm về mệt nhoài, chậu bát đĩa chất đầy từ sáng. Chuyện nhỏ như hạt cát thôi, nhưng ngày nào cũng cộm lên một chút."
   when: "alive.spouse > 0 && facts.married && fact_age.married <= 3 && facts.marriage_trouble == \"\" && occupation != \"\" && age >= 18 && age <= 45"
   scene: [hearth, night]
   weight: 5
   once: true
   choices:
     - id: roster
-      label: "Lập bảng phân công cho rõ ràng"
+      label: "Chia việc nhà cho rành mạch"
       outcomes:
         - weight: 3
-          text: "Hai người kẻ một cái bảng và dán lên cửa tủ. Ban đầu thấy buồn cười, sau thấy bớt hẳn những tiếng thở dài."
+          text: "Hai người chia phiên làm việc nhà rành mạch. Ban đầu còn thấy buồn cười, sau lại bớt hẳn những tiếng thở dài mỗi tối."
           effects: { happiness: 1 }
           partner: { bond: 5 }
         - weight: 1
           bad: true
-          text: "Cái bảng thành chứng cứ mỗi lần ai quên việc của mình. Nhà có thêm một thứ để cãi nhau."
+          text: "Việc phân công hóa thành cái cớ để bắt bẻ nhau mỗi khi có người quên phần. Căn nhà lại thêm chuyện để lời qua tiếng lại."
           effects: { happiness: -1 }
           partner: { bond: -3 }
     - id: just_do
-      label: "Thôi, bạn tự làm cho xong"
+      label: "Tự tay dọn dẹp cho xong chuyện"
       outcomes:
         - weight: 1
-          text: "Bạn xắn tay áo làm hết. Căn bếp sạch, nhưng trong lòng bạn có một góc lặng lẽ thấy không công bằng."
+          text: "Bạn lẳng lặng xắn tay áo dọn sạch. Gian bếp gọn gàng rồi, chỉ có nỗi ấm ức âm thầm gợn lên trong ngực."
           effects: { health: -1, happiness: -1 }
           facts: { set_values: { marriage_trouble: housework } }
           plan: { event: love_trouble_return, in_years: 2 }
@@ -280,19 +280,19 @@
       label: "Nói thẳng điều mình thấy bất công"
       outcomes:
         - weight: 2
-          text: "Bạn nói thẳng, không to tiếng. Người bạn đời ngẩn ra, rồi nhận phần của mình, và tối đó hai người rửa bát cùng nhau."
+          text: "Bạn nói thẳng, giọng điềm tĩnh. Người bạn đời ngẩn ra một nhịp rồi xắn tay vào phụ, tối ấy gian bếp rộn tiếng cười."
           effects: { happiness: 1 }
           partner: { bond: 4 }
         - weight: 1
           bad: true
-          text: "Lời nói ấy bật ra không đúng lúc. Hai người cãi nhau to, rồi mỗi người ôm một tâm trạng ra hai phía nhà."
+          text: "Lời thật bật ra đúng lúc cả hai đang đuối sức. Trận cãi vã nổ ra, rồi mỗi người ôm một cục tức ngồi lặng ở hai góc nhà."
           effects: { happiness: -2 }
           partner: { bond: -5 }
 
 - id: love_w3_early_cooling
-  status: draft
+  status: reviewed
   title: "Hết trăng mật"
-  text: "Mấy năm đầu của cuộc hôn nhân qua nhanh. Một buổi tối bạn giật mình nhận ra hai người nói với nhau toàn chuyện lịch hẹn và hóa đơn."
+  text: "Mấy năm đầu hôn nhân trôi vèo qua. Một buổi tối, bạn chợt nhận ra hai người chỉ còn nói với nhau toàn chuyện cơm áo, tiền nong."
   when: "alive.spouse > 0 && facts.married && fact_age.married >= 2 && fact_age.married <= 6 && bond < 60 && age >= 18 && age <= 50"
   scene: [hearth, night]
   weight: 6
@@ -302,24 +302,24 @@
       label: "Hẹn người ấy ra ngoài như ngày đầu"
       outcomes:
         - weight: 3
-          text: "Hai người ra quán quen, gọi lại đúng món ngày xưa. Câu chuyện lúc đầu gượng gạo, về sau thì cười nhiều đến bất ngờ."
+          text: "Hai người ghé lại hàng quán quen, gọi đúng món ngày xưa. Lúc đầu còn ngượng ngùng, lát sau đã cười nói rôm rả như thuở mới quen."
           effects: { happiness: 2, money: -0.01 }
           partner: { bond: 8 }
         - weight: 1
           bad: true
-          text: "Buổi hẹn bị gián đoạn bởi cuộc gọi công việc rồi một câu nói vụng. Hai người về nhà mà lòng chùng xuống."
+          text: "Buổi hẹn bị ngắt quãng bởi chuyện đột xuất, lại thêm một câu nói vụng. Đường về nhà của hai người bỗng nặng trĩu."
           effects: { happiness: -1 }
           partner: { bond: -2 }
     - id: talk
-      label: "Ngồi xuống nói thẳng về khoảng cách giữa hai người"
+      label: "Nói thẳng về khoảng cách giữa hai người"
       outcomes:
         - weight: 2
-          text: "Hai người thử nói điều chưa từng nói. Có những câu đau, nhưng sau cùng cả hai thấy mình lại gần nhau thêm một chút."
+          text: "Hai người mở lòng nói những điều bấy lâu giấu kín. Có những lời nghe nhói lòng, nhưng sau cùng cả hai lại xích gần nhau hơn."
           effects: { happiness: 1 }
           partner: { bond: 6 }
         - weight: 1
           bad: true
-          text: "Cuộc nói chuyện làm lộ ra nhiều điều bị giấu kín. Đêm đó hai người nằm thức, mỗi người nhìn một góc trần."
+          text: "Cuộc trò chuyện lật mở ra quá nhiều rạn nứt âm thầm. Đêm ấy hai người nằm thao thức, mỗi người nhìn về một góc trần."
           effects: { happiness: -2 }
           partner: { bond: -6 }
           plan: { event: love_divorce_hearing, in_years: 1 }
@@ -335,7 +335,7 @@
           partner: { bond: -2 }
         - weight: 1
           bad: true
-          text: "Hai người dần thành hai người cùng thuê một căn nhà. Rồi một hôm, một trong hai nhắc đến chuyện đường ai nấy đi."
+          text: "Hai người dần sống cạnh nhau như hai người dưng chung mái nhà. Rồi một hôm, chuyện đường ai nấy đi được nhắc tới."
           effects: { happiness: -3 }
           plan: { event: love_divorce_hearing, in_years: 1 }
           odds:
@@ -343,9 +343,9 @@
             - { when: "bond >= 55", mult: 0.3, why: "hai người vẫn còn gắn bó" }
 
 - id: love_w3_first_home
-  status: draft
+  status: reviewed
   title: "Ra ở riêng"
-  text: "Sống chung với các cụ đã mấy năm, đến lúc hai người muốn có một cánh cửa của riêng mình. Căn phòng trọ nhỏ xíu, nhưng chìa khóa là của hai người."
+  text: "Sống chung với các cụ đã mấy năm, hai người mong có một cánh cửa của riêng mình. Gian nhà thuê chật hẹp thôi, nhưng chìa khóa nằm trong tay hai người."
   when: "alive.spouse > 0 && facts.married && fact_age.married >= 1 && fact_age.married <= 6 && home.parents > 0 && age >= 20 && age <= 45"
   scene: [hearth, day]
   weight: 5
@@ -355,12 +355,12 @@
       label: "Dọn ra ở riêng"
       outcomes:
         - weight: 3
-          text: "Hai người gom nồi niêu ra căn phòng mới. Lúc đầu thiếu đủ thứ, nhưng tối nào cả hai cũng thấy nhà mình thoải mái hơn."
+          text: "Hai người gói ghém nồi niêu sang chỗ ở mới. Ban đầu thiếu trước hụt sau, nhưng tối nào cửa đóng lại cũng thấy nhẹ nhõm tự do."
           effects: { happiness: 2, money: -0.06 }
           partner: { bond: 5 }
         - weight: 1
           bad: true
-          text: "Tiền thuê nhà ngốn gần hết lương, các cụ lại buồn ra mặt. Bạn đi làm về, thấy mình vừa tự do vừa chông chênh."
+          text: "Tiền thuê nhà ngốn gần hết thu nhập, các cụ lại buồn ra mặt. Tan làm về căn nhà mới, bạn thấy vừa tự do vừa chông chênh."
           effects: { happiness: -1, money: -0.08, relations: -1 }
     - id: stay
       label: "Ở lại thêm cho đỡ tốn"
@@ -370,9 +370,9 @@
           effects: { money: 0.03, happiness: -1 }
 
 - id: love_w3_ten_years
-  status: draft
+  status: reviewed
   title: "Mười năm chung nhà"
-  text: "Sáng nay bạn chợt nhớ ra: hai người đã về chung một nhà được mười năm. Những thói quen của nhau giờ đã thuộc như lòng bàn tay, cả cái đáng yêu lẫn cái đáng bực."
+  text: "Sáng nay bạn chợt sực nhớ: hai người đã về chung một mái nhà tròn mười năm. Từng thói quen của nhau giờ thuộc như lòng bàn tay, từ nét đáng yêu đến tật khó chịu."
   when: "alive.spouse > 0 && facts.married && fact_age.married >= 10 && fact_age.married <= 12 && age >= 25 && age <= 70"
   scene: [hearth]
   weight: 8
@@ -387,14 +387,14 @@
           partner: { bond: 7 }
         - weight: 1
           bad: true
-          text: "Buổi tối bị xen ngang bởi chuyện nhà và công việc. Hai người ngồi đối diện mà đầu mỗi người ở một nơi."
+          text: "Bữa tối cứ bị cắt ngang bởi chuyện nhà cửa, công việc. Hai người ngồi đối diện mà tâm trí mỗi người trôi một ngả."
           effects: { happiness: -1 }
           partner: { bond: -2 }
     - id: take_stock
-      label: "Ngồi lại xem hai người còn muốn gì ở nhau"
+      label: "Ngồi lại nói chuyện chặng đường tới"
       outcomes:
         - weight: 3
-          text: "Hai người nói về những điều đã đổi và những điều chưa kịp nói. Cuộc nói chuyện không dễ, nhưng đem lại cảm giác sạch sẽ như vừa dọn nhà."
+          text: "Hai người nhắc những điều đã đổi thay, cả những điều lâu nay chưa kịp nói. Chuyện chẳng dễ nghe, nhưng xong rồi lòng nhẹ tênh như vừa dọn sạch căn nhà."
           effects: { happiness: 1 }
           partner: { bond: 5 }
         - weight: 1
@@ -410,14 +410,14 @@
       label: "Để ngày ấy trôi qua như mọi ngày"
       outcomes:
         - weight: 1
-          text: "Không ai nhắc đến, và bạn cũng không nhắc. Đến tối, người ấy chỉ đặt thêm một món vào bữa cơm, như một lời ngầm hiểu."
+          text: "Chẳng ai mở lời nhắc kỷ niệm. Đến tối, người ấy lặng lẽ dọn thêm một món bạn thích vào mâm cơm, thay cho lời chúc."
           partner: { bond: 1 }
 
 # --- Quarrels that read temperament -----------------------------------------------------------------------------------
 
 - id: love_w3_quarrel_night
-  status: draft
-  title: "Cuộc cãi giữa đêm"
+  status: reviewed
+  title: "Cãi vã nửa đêm"
   text: "Một lời nói buột ra lúc cả hai đều mệt, rồi lời đáp lại còn nặng hơn. Giọng hai người cứ cao dần giữa căn nhà tối."
   when: "alive.partner > 0 && (facts.married || facts.cohabiting) && bond < 70 && age >= 18 && age <= 65"
   scene: [hearth, night]
@@ -429,7 +429,7 @@
       when: 'temperament in ["calm", "steadfast", "cautious"]'
       outcomes:
         - weight: 4
-          text: "Bạn hít một hơi sâu, nói nhỏ rằng mình muốn nghỉ một chút rồi sẽ nói tiếp. Người ấy lặng đi, rồi cả hai ngồi xuống pha ấm trà."
+          text: "Bạn hít sâu, hạ giọng xin tạm dừng để lấy lại bình tĩnh. Người ấy sững lại một nhịp, rồi lẳng lặng đi pha ấm trà nóng."
           effects: { happiness: 1 }
           partner: { bond: 6 }
           odds:
@@ -441,12 +441,12 @@
       label: "Cãi cho ra nhẽ"
       outcomes:
         - weight: 2
-          text: "Hai người nói hết những điều tích tụ. Có câu đúng, có câu chỉ là giận, và sáng hôm sau chẳng ai nhớ nổi đâu là đâu."
+          text: "Cả hai trút hết những bực dọc dồn nén bấy lâu. Có câu trúng, có câu chỉ vì giận mất khôn; sáng hôm sau chẳng ai còn nhớ nổi đầu đuôi."
           effects: { happiness: -1 }
           partner: { bond: -2 }
         - weight: 2
           bad: true
-          text: "Một câu nói quá lời làm cả hai khựng lại. Người ấy đóng cửa phòng, còn bạn ngồi một mình với tiếng tim đập nặng."
+          text: "Một câu nói quá trớn khiến cả hai chết lặng. Người ấy sập cửa vào phòng, để lại bạn ngồi một mình nghe tiếng tim đập thình thịch."
           effects: { happiness: -3, relations: -1 }
           partner: { bond: -9 }
           odds:
@@ -456,12 +456,12 @@
       label: "Mặc áo ra ngoài đi bộ một vòng"
       outcomes:
         - weight: 1
-          text: "Bạn đi bộ dọc con phố vắng cho đến khi đầu óc nguội lại. Lúc về, đèn nhà vẫn sáng, như người ấy đang đợi."
+          text: "Bạn đi bộ dọc con đường vắng cho đến khi đầu óc nguội lại. Lúc về, đèn nhà vẫn sáng, như người ấy đang đợi."
           effects: { happiness: -1 }
           partner: { bond: 1 }
 
 - id: love_w3_big_purchase
-  status: draft
+  status: reviewed
   title: "Món đồ lớn đầu tiên"
   text: "Hai người đã dành dụm được một khoản và cùng nhắm tới một món đồ lớn cho nhà. Một người muốn mua ngay, một người muốn tính thêm."
   when: "alive.partner > 0 && (facts.married || facts.cohabiting) && age >= 20 && age <= 60"
@@ -473,11 +473,11 @@
       label: "Mua ngay kẻo hết dịp"
       outcomes:
         - weight: 3
-          text: "Món đồ về nhà trong tiếng reo của cả hai. Ví mỏng đi trông thấy, bù lại căn nhà thêm tiện nghi và thêm tiếng cười."
+          text: "Món đồ mới về nhà trong tiếng reo vui của cả hai. Tiền vơi đi một khúc, bù lại căn nhà thêm tiện nghi, rộn tiếng cười."
           effects: { happiness: 2, money: -0.1 }
         - weight: 1
           bad: true
-          text: "Vừa mua xong, một khoản chi bất ngờ ập đến. Hai người nhìn món đồ mới và thấy lòng hơi chột dạ."
+          text: "Vừa sắm xong thì một khoản chi bất ngờ ập tới. Hai người nhìn món đồ mới mà lòng không khỏi chột dạ."
           effects: { happiness: -1, money: -0.14 }
           partner: { bond: -3 }
           odds:
@@ -486,7 +486,7 @@
       label: "Tính kỹ thêm, so sánh vài nơi"
       outcomes:
         - weight: 3
-          text: "Hai người dành mấy buổi tối xem giá và hỏi han. Cuối cùng món đồ mua được rẻ hơn dự tính, và cả hai thấy mình khôn ra."
+          text: "Hai người bỏ mấy buổi tối dò giá, hỏi han khắp nơi. Cuối cùng mua được món đồ rẻ hơn hẳn dự tính, cả hai đều hả hê."
           effects: { money: -0.06, happiness: 1 }
           partner: { bond: 3 }
           odds:
@@ -503,9 +503,9 @@
           partner: { bond: 2 }
 
 - id: love_w3_social_gap
-  status: draft
+  status: reviewed
   title: "Người thích đi, người thích ở nhà"
-  text: "Người ấy rủ bạn đi dự một buổi tụ họp đông người, còn bạn chỉ muốn nằm nhà cả cuối tuần. Chuyện này đã lặp lại nhiều lần."
+  text: "Người ấy rủ đi dự buổi tụ họp đông vui, còn bạn chỉ muốn nằm nhà nghỉ ngơi. Chuyện lệch nhịp này đã lặp lại nhiều lần."
   when: "alive.partner > 0 && (facts.married || facts.cohabiting) && age >= 20 && age <= 60"
   scene: [hearth, day]
   weight: 4
@@ -515,7 +515,7 @@
       label: "Đi cùng cho người ấy vui"
       outcomes:
         - weight: 3
-          text: "Bạn đi cùng và hóa ra cũng không tệ như đã nghĩ. Người ấy nắm tay bạn suốt buổi, cười nhiều hơn mọi khi."
+          text: "Bạn gật đầu đi cùng, hóa ra buổi tụ họp lại vui hơn tưởng tượng. Người ấy nắm chặt tay bạn suốt buổi, cười rạng rỡ hơn hẳn mọi khi."
           effects: { happiness: 1, relations: 1 }
           partner: { bond: 4 }
           odds:
@@ -528,15 +528,15 @@
           odds:
             - { when: 'temperament in ["calm", "cautious", "steadfast"]', mult: 1.3, why: "bạn vốn ít thích chỗ đông người" }
     - id: stay
-      label: "Ở nhà, hẹn người ấy đi một mình"
+      label: "Ở nhà, để người ấy đi một mình"
       outcomes:
         - weight: 1
-          text: "Người ấy đi một mình và về muộn, mắt vẫn sáng. Hai người đều có một buổi tối theo ý mình, và bạn không chắc đó là tốt hay xấu."
+          text: "Người ấy đi một mình, về khuya mà mắt vẫn ánh lên niềm vui. Ai cũng có một buổi tối theo ý mình, chỉ là bạn chẳng rõ thế là hay hay dở."
           partner: { bond: -1 }
     - id: compromise
       label: "Chia đôi: nửa buổi ở đó, nửa buổi ở nhà"
       outcomes:
         - weight: 1
-          text: "Hai người thống nhất đến sớm, về sớm, rồi pha trà ở nhà. Không ai thật sự thắng, nhưng cả hai đều thấy được lắng nghe."
+          text: "Hai người giao kèo đến sớm, về sớm để kịp pha trà ở nhà. Không ai được trọn vẹn ý mình, nhưng cả hai đều thấy mình được lắng nghe."
           effects: { happiness: 1 }
           partner: { bond: 3 }

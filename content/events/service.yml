@@ -24,11 +24,11 @@
 # --- Call-up cards (one per regime, drawn once) ------------------------------------------------------------------------
 
 - id: service_callup_ussr
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Giấy gọi nhập ngũ"
-  text: "Giấy gọi của ủy ban quân sự đến tay bạn. Theo luật, nam thanh niên đến tuổi phải đi nghĩa vụ, hai hay ba năm tùy binh chủng."
+  text: "Tờ giấy gọi của ủy ban quân sự vừa đến tay. Đến tuổi, thanh niên đều phải nhập ngũ hai hay ba năm tùy binh chủng."
   when: 'polity == "ussr" && year >= 1939 && sex == "male" && age >= 18 && age <= 20 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
   scene: [rifle]
   weight: 10
@@ -38,7 +38,7 @@
       label: "Trình diện đúng hẹn"
       outcomes:
         - weight: 1
-          text: "Bạn lên tàu cùng cả đoàn tân binh, mái tóc bị cắt trọc ngay buổi đầu. Hai năm quân ngũ bắt đầu từ sân ga hôm ấy."
+          text: "Bạn lên tàu cùng đoàn tân binh, đầu cạo trọc ngay buổi đầu. Quãng đời quân ngũ bắt đầu từ sân ga hôm ấy."
           effects: { happiness: -2, health: 1 }
           skills: { combat: 1 }
           employment: dismiss
@@ -49,35 +49,35 @@
       when: "in_school"
       outcomes:
         - weight: 3
-          text: "Giấy xác nhận của nhà trường được chấp nhận. Bạn được hoãn gọi đến hết khóa học, và tên bạn nằm yên trong sổ."
+          text: "Nhà trường cấp giấy xác nhận, ủy ban quân sự gật đầu cho hoãn đến hết khóa. Tên bạn tạm nằm yên trong sổ."
           effects: { knowledge: 1, happiness: 1 }
         - weight: 1
           bad: true
-          text: "Ủy ban quân sự bác đơn xin hoãn. Bạn thu xếp ba lô và nhập ngũ giữa chừng việc học."
+          text: "Ủy ban quân sự bác đơn. Bạn đành bỏ dở việc học, khoác ba lô nhập ngũ."
           effects: { happiness: -3 }
           employment: dismiss
           facts: { set: [in_service] }
           plan: { event: service_discharge, in_years: 2 }
     - id: evade
-      label: "Tìm cách tránh gọi nhập ngũ"
+      label: "Tìm cách né giấy gọi"
       outcomes:
         - weight: 2
-          text: "Nhờ người quen xin được tờ giấy khám bệnh khống, bạn được miễn gọi. Từ đó bạn luôn nơm nớp sợ bị lật lại."
+          text: "Tốn ít tiền nhờ người quen lo tờ giấy khám bệnh khống, bạn thoát đợt gọi. Nhưng từ đó lúc nào cũng nơm nớp sợ bị lật lại."
           effects: { heat: 8, money: -0.1, happiness: -1 }
           deeds: [fraud]
         - weight: 1
           bad: true
-          text: "Tờ giấy khám khống bị phát hiện. Bạn bị gọi lên làm việc với cơ quan điều tra, vụ việc chuyển sang tòa án."
+          text: "Tờ giấy khám khống bị lật tẩy. Cơ quan điều tra gọi bạn lên làm việc rồi chuyển thẳng hồ sơ sang tòa án."
           effects: { heat: 20, renown: -3, happiness: -3 }
           deeds: [fraud]
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_callup_ru_early
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Giấy gọi nhập ngũ"
-  text: "Giấy gọi của ủy ban quân sự khu vực gửi đến bạn. Nam giới từ mười tám đến hai mươi bảy tuổi phải đi nghĩa vụ, hai năm trong quân đội."
+  text: "Giấy gọi của ủy ban quân sự khu vực gửi tới nhà. Trai từ mười tám đến hai mươi bảy phải đi nghĩa vụ hai năm."
   when: 'polity == "russian_federation" && year <= 2007 && sex == "male" && age >= 18 && age <= 27 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
   scene: [rifle]
   weight: 10
@@ -87,61 +87,61 @@
       label: "Trình diện đúng hẹn"
       outcomes:
         - weight: 1
-          text: "Bạn đến điểm tập trung cùng một đám tân binh còn ngái ngủ. Chiếc ba lô lính phát xuống nặng hơn bạn nghĩ."
+          text: "Bạn đến điểm tập trung cùng đám tân binh còn ngái ngủ. Chiếc ba lô lính vừa khoác lên vai đã thấy nặng trĩu."
           effects: { happiness: -2, health: 1 }
           skills: { combat: 1 }
           employment: dismiss
           facts: { set: [in_service] }
           plan: { event: service_discharge, in_years: 2 }
     - id: defer
-      label: "Xin hoãn vì đang học hệ chính quy"
+      label: "Xin hoãn vì đang học chính quy"
       when: "in_school"
       outcomes:
         - weight: 3
-          text: "Nhà trường xác nhận bạn đang học chính quy, nên bạn được hoãn gọi. Bạn thở phào, biết cái hẹn ấy chỉ lùi lại."
+          text: "Có giấy xác nhận học chính quy của trường, bạn được tạm hoãn. Bạn thở phào, dù biết cái hẹn ấy chỉ lùi lại chứ chẳng mất đi."
           effects: { knowledge: 1, happiness: 1 }
         - weight: 1
           bad: true
-          text: "Hồ sơ hoãn của bạn thiếu giấy tờ và bị trả lại. Bạn phải đi nhập ngũ trước khi kịp bổ sung."
+          text: "Hồ sơ xin hoãn thiếu giấy tờ nên bị trả về. Chưa kịp bổ sung, bạn đã phải lên đường nhập ngũ."
           effects: { happiness: -3 }
           employment: dismiss
           facts: { set: [in_service] }
           plan: { event: service_discharge, in_years: 2 }
     - id: alternative
-      label: "Xin làm công việc dân sự thay nghĩa vụ"
+      label: "Xin làm việc dân sự thay nghĩa vụ"
       when: "year >= 2004"
       outcomes:
         - weight: 2
-          text: "Đơn xin làm công việc dân sự thay cho nghĩa vụ quân sự được chấp nhận. Bạn đi làm ở một cơ sở công, thời gian dài hơn lính nhưng không phải cầm súng."
+          text: "Đơn xin phục vụ dân sự được chấp thuận. Bạn vào làm ở một cơ sở công, thời hạn dài hơn đi lính nhưng không phải cầm súng."
           effects: { happiness: -1, money: -0.05, relations: 1 }
           deeds: [service]
         - weight: 1
           bad: true
-          text: "Hội đồng không tin lý do của bạn và bác đơn. Bạn đành nhập ngũ như mọi người."
+          text: "Hội đồng không tin lý do của bạn, thẳng tay bác đơn. Bạn đành khoác ba lô nhập ngũ."
           effects: { happiness: -3 }
           employment: dismiss
           facts: { set: [in_service] }
           plan: { event: service_discharge, in_years: 2 }
     - id: evade
-      label: "Tìm cách tránh gọi nhập ngũ"
+      label: "Tìm cách né giấy gọi"
       outcomes:
         - weight: 2
-          text: "Bạn bỏ tiền để có tờ giấy chứng nhận bệnh và được miễn gọi. Khoản chi không nhỏ, và nỗi lo bị lật lại ở lại cùng bạn."
+          text: "Bạn chi một khoản không nhỏ mua tờ giấy chứng nhận bệnh để được miễn. Thoát đợt gọi, nhưng nỗi lo bị lật lại vẫn bám riết."
           effects: { heat: 8, money: -0.15, happiness: -1 }
           deeds: [fraud]
         - weight: 1
           bad: true
-          text: "Giấy chứng nhận bệnh bị kiểm tra và hóa ra là giả. Vụ việc được chuyển sang tòa án."
+          text: "Giấy khám bệnh bị kiểm tra lại và lộ là đồ giả. Hồ sơ lập tức chuyển sang tòa án."
           effects: { heat: 20, renown: -3, happiness: -3 }
           deeds: [fraud]
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_callup_ru_late
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Giấy gọi nhập ngũ"
-  text: "Giấy gọi của ủy ban quân sự khu vực gửi đến bạn. Nam giới từ mười tám đến hai mươi bảy tuổi phải đi nghĩa vụ, nay rút còn một năm."
+  text: "Giấy gọi của ủy ban quân sự khu vực gửi tới nhà. Trai từ mười tám đến hai mươi bảy vẫn phải đi nghĩa vụ, nhưng thời hạn nay rút còn một năm."
   when: 'polity == "russian_federation" && year >= 2008 && sex == "male" && age >= 18 && age <= 27 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
   scene: [rifle]
   weight: 10
@@ -151,60 +151,60 @@
       label: "Trình diện đúng hẹn"
       outcomes:
         - weight: 1
-          text: "Bạn lên xe cùng nhóm tân binh được gọi đợt này. Một năm không dài, nhưng ngày đầu nào cũng dài lê thê."
+          text: "Bạn lên xe cùng nhóm tân binh đợt này. Một năm nghe ngắn, nhưng những ngày đầu ở trại dài lê thê."
           effects: { happiness: -2, health: 1 }
           skills: { combat: 1 }
           employment: dismiss
           facts: { set: [in_service] }
           plan: { event: service_discharge, in_years: 1 }
     - id: defer
-      label: "Xin hoãn vì đang học hệ chính quy"
+      label: "Xin hoãn vì đang học chính quy"
       when: "in_school"
       outcomes:
         - weight: 3
-          text: "Nhà trường xác nhận bạn đang học chính quy, nên bạn được hoãn gọi cho đến khi tốt nghiệp."
+          text: "Có giấy xác nhận học chính quy, bạn được hoãn nghĩa vụ cho tới khi tốt nghiệp."
           effects: { knowledge: 1, happiness: 1 }
         - weight: 1
           bad: true
-          text: "Hồ sơ hoãn của bạn thiếu giấy tờ và bị trả lại. Bạn phải đi nhập ngũ trước khi kịp bổ sung."
+          text: "Hồ sơ xin hoãn thiếu giấy tờ nên bị trả về. Chưa kịp bổ sung, bạn đã phải lên đường nhập ngũ."
           effects: { happiness: -3 }
           employment: dismiss
           facts: { set: [in_service] }
           plan: { event: service_discharge, in_years: 1 }
     - id: alternative
-      label: "Xin làm công việc dân sự thay nghĩa vụ"
+      label: "Xin làm việc dân sự thay nghĩa vụ"
       outcomes:
         - weight: 2
-          text: "Đơn xin làm công việc dân sự thay cho nghĩa vụ quân sự được chấp nhận. Bạn đi làm ở một cơ sở công, thời gian dài hơn lính nhưng không phải cầm súng."
+          text: "Đơn xin phục vụ dân sự được chấp thuận. Bạn vào làm ở một cơ sở công, thời hạn dài hơn đi lính nhưng không phải cầm súng."
           effects: { happiness: -1, money: -0.05, relations: 1 }
           deeds: [service]
         - weight: 1
           bad: true
-          text: "Hội đồng không tin lý do của bạn và bác đơn. Bạn đành nhập ngũ như mọi người."
+          text: "Hội đồng không tin lý do của bạn, thẳng tay bác đơn. Bạn đành khoác ba lô nhập ngũ."
           effects: { happiness: -3 }
           employment: dismiss
           facts: { set: [in_service] }
           plan: { event: service_discharge, in_years: 1 }
     - id: evade
-      label: "Tìm cách tránh gọi nhập ngũ"
+      label: "Tìm cách né giấy gọi"
       outcomes:
         - weight: 2
-          text: "Bạn bỏ tiền để có tờ giấy chứng nhận bệnh và được miễn gọi. Khoản chi không nhỏ, và nỗi lo bị lật lại ở lại cùng bạn."
+          text: "Bạn chi một khoản không nhỏ mua tờ giấy chứng nhận bệnh để được miễn. Thoát đợt gọi, nhưng nỗi lo bị lật lại vẫn bám riết."
           effects: { heat: 8, money: -0.15, happiness: -1 }
           deeds: [fraud]
         - weight: 1
           bad: true
-          text: "Giấy chứng nhận bệnh bị kiểm tra và hóa ra là giả. Vụ việc được chuyển sang tòa án."
+          text: "Giấy khám bệnh bị kiểm tra lại và lộ là đồ giả. Hồ sơ lập tức chuyển sang tòa án."
           effects: { heat: 20, renown: -3, happiness: -3 }
           deeds: [fraud]
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_callup_drv
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Lệnh nhập ngũ"
-  text: "Giấy gọi nhập ngũ về đến xã. Chiến sự ngày càng căng, thanh niên trong làng lần lượt lên đường, và không ai nói trước được bao giờ mới được về."
+  text: "Giấy gọi nhập ngũ về đến xã. Chiến sự ngày càng gắt, trai tráng trong làng lần lượt lên đường, chẳng ai hẹn trước ngày về."
   when: 'polity == "drv" && year >= 1960 && year <= 1975 && sex == "male" && age >= 18 && age <= 25 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
   scene: [rifle]
   weight: 10
@@ -214,7 +214,7 @@
       label: "Lên đường theo giấy gọi"
       outcomes:
         - weight: 1
-          text: "Cả làng tiễn bạn ra đầu đường. Bạn nhận quân trang cùng đoàn tân binh, trong lòng nửa háo hức nửa lo."
+          text: "Cả làng tiễn bạn ra tận đầu ngõ. Nhận bộ quân trang cùng đoàn tân binh, lòng bạn vừa háo hức vừa lo."
           effects: { happiness: -2, renown: 1 }
           skills: { combat: 1 }
           employment: dismiss
@@ -225,11 +225,11 @@
       when: "in_school"
       outcomes:
         - weight: 2
-          text: "Nhà trường được giữ lại một số học sinh học các ngành đang cần, và bạn có tên trong danh sách ấy. Bạn học tiếp mà lòng không yên."
+          text: "Nhà trường được giữ lại một số người theo các ngành đang cần, trong đó có tên bạn. Bạn ở lại học tiếp mà lòng không yên."
           effects: { knowledge: 2, happiness: -1 }
         - weight: 2
           bad: true
-          text: "Đơn xin hoãn không được xét. Bạn bỏ dở việc học lên đường cùng đoàn tân binh."
+          text: "Đơn xin hoãn không được duyệt. Bạn gác lại sách vở, lên đường cùng đoàn tân binh."
           effects: { happiness: -3 }
           employment: dismiss
           facts: { set: [in_service] }
@@ -243,17 +243,17 @@
           deeds: [fraud]
         - weight: 2
           bad: true
-          text: "Chính quyền địa phương tìm ra bạn và đưa ra xét xử vì trốn nghĩa vụ."
+          text: "Chính quyền địa phương lần ra chỗ bạn trốn, đưa ra xét xử tội trốn nghĩa vụ."
           effects: { heat: 20, renown: -5, happiness: -3 }
           deeds: [fraud]
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_callup_srv
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Lệnh gọi nhập ngũ"
-  text: "Lệnh gọi nhập ngũ của ban chỉ huy quân sự huyện gửi đến bạn. Theo luật nghĩa vụ quân sự, nam thanh niên đến tuổi phải đi lính hai năm."
+  text: "Lệnh gọi nhập ngũ từ ban chỉ huy quân sự huyện gửi về tận nhà. Đến tuổi, thanh niên phải đi nghĩa vụ hai năm."
   when: 'polity == "srv" && sex == "male" && age >= 18 && age <= 25 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
   scene: [rifle]
   weight: 10
@@ -263,7 +263,7 @@
       label: "Lên đường theo lệnh gọi"
       outcomes:
         - weight: 1
-          text: "Bạn ôm ba lô lên xe cùng đoàn tân binh, nghe tiếng người thân vẫy theo cho đến khi khuất dạng. Hai năm quân ngũ bắt đầu."
+          text: "Bạn ôm ba lô lên xe cùng đoàn tân binh, tiếng người thân gọi với theo xa dần sau làn bụi. Hai năm quân ngũ bắt đầu."
           effects: { happiness: -2, health: 1 }
           skills: { combat: 1 }
           employment: dismiss
@@ -274,11 +274,11 @@
       when: "in_school"
       outcomes:
         - weight: 3
-          text: "Giấy xác nhận học tập của bạn được chấp nhận. Bạn được hoãn gọi cho đến khi học xong."
+          text: "Có giấy xác nhận đang theo học, bạn được tạm hoãn cho đến khi ra trường."
           effects: { knowledge: 1, happiness: 1 }
         - weight: 1
           bad: true
-          text: "Hồ sơ xin hoãn của bạn không đủ điều kiện. Bạn phải nhập ngũ giữa chừng việc học."
+          text: "Hồ sơ xin hoãn không đủ điều kiện. Bạn phải gác việc học, lên đường nhập ngũ."
           effects: { happiness: -3 }
           employment: dismiss
           facts: { set: [in_service] }
@@ -287,22 +287,22 @@
       label: "Tìm cách tránh nghĩa vụ"
       outcomes:
         - weight: 2
-          text: "Bạn nhờ người quen lo giúp một lý do sức khỏe, và được tạm gác nghĩa vụ. Từ đó bạn luôn lo bị kiểm tra lại."
+          text: "Bạn tốn ít tiền nhờ người quen chạy cho cái bệnh án để tạm hoãn. Thoát đợt gọi, nhưng lúc nào cũng nơm nớp sợ kiểm tra lại."
           effects: { heat: 8, money: -0.15, happiness: -1 }
           deeds: [fraud]
         - weight: 1
           bad: true
-          text: "Việc làm giả lý do sức khỏe bị phát hiện. Bạn bị đưa ra xét xử."
+          text: "Cái bệnh án giả bị phanh phui. Bạn bị đưa ra tòa xét xử."
           effects: { heat: 20, renown: -3, happiness: -3 }
           deeds: [fraud]
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_callup_rvn
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Lệnh động viên"
-  text: "Giấy gọi nhập ngũ gửi đến bạn trong lúc chiến tranh lan rộng. Quân đội cần thêm người, và tuổi gọi mỗi năm một mở rộng."
+  text: "Giấy gọi nhập ngũ gửi tới nhà giữa lúc chiến sự lan rộng. Quân đội thiếu người, tuổi động viên mỗi năm một nới ra."
   when: 'polity == "rvn" && year >= 1964 && year <= 1975 && sex == "male" && age >= 18 && age <= 33 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
   scene: [rifle]
   weight: 10
@@ -312,7 +312,7 @@
       label: "Trình diện nhập ngũ"
       outcomes:
         - weight: 1
-          text: "Bạn đến trung tâm nhập ngũ, cạo trọc đầu và nhận bộ quân phục. Thời hạn ghi trong giấy là ba năm, nhưng ai cũng hiểu chuyện ấy tùy chiến sự."
+          text: "Bạn vào trung tâm nhập ngũ, cạo trọc đầu, lĩnh bộ quân phục. Giấy ghi thời hạn ba năm, nhưng ai cũng hiểu còn tùy tình hình chiến sự."
           effects: { happiness: -2, health: 1 }
           skills: { combat: 1 }
           employment: dismiss
@@ -323,11 +323,11 @@
       when: "in_school"
       outcomes:
         - weight: 2
-          text: "Giấy chứng nhận đang học giúp bạn được hoãn dịch thêm một thời gian. Bạn học tiếp, và biết thời gian hoãn không kéo dài mãi."
+          text: "Giấy chứng nhận đang theo học giúp bạn được hoãn dịch thêm một dạo. Bạn tiếp tục đến lớp, hiểu rằng tờ giấy hoãn chẳng che chở được mãi."
           effects: { knowledge: 1, happiness: 1 }
         - weight: 2
           bad: true
-          text: "Đơn hoãn dịch bị bác vì hết hạn. Bạn bỏ học để nhập ngũ."
+          text: "Đơn xin hoãn bị bác vì quá hạn. Bạn đành bỏ dở việc học để vào lính."
           effects: { happiness: -3 }
           employment: dismiss
           facts: { set: [in_service] }
@@ -336,22 +336,22 @@
       label: "Chạy chọt hoặc trốn quân dịch"
       outcomes:
         - weight: 2
-          text: "Bạn bỏ một món tiền để có giấy tờ hoãn dịch giả. Nhiều người cùng cách ấy, nhưng bạn vẫn lo có ngày bị tra lại."
+          text: "Bạn chi một món tiền lo giấy hoãn dịch giả. Quanh bạn nhiều người cũng làm vậy, nhưng nỗi lo bị xét lại vẫn chẳng nguôi."
           effects: { heat: 8, money: -0.2, happiness: -1 }
           deeds: [bribery, fraud]
         - weight: 1
           bad: true
-          text: "Một đợt kiểm soát giấy tờ bất ngờ bắt được bạn không có giấy hợp lệ. Bạn bị giữ lại và chuyển sang tòa án quân sự."
+          text: "Gặp đợt kiểm soát bất ngờ, bạn không xuất trình được giấy hợp lệ. Cảnh sát quân sự giữ bạn lại rồi giải thẳng ra tòa án binh."
           effects: { heat: 20, renown: -3, happiness: -3 }
           deeds: [fraud]
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_callup_usa
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Thư gọi nhập ngũ"
-  text: "Thư gọi nhập ngũ của Cục Quân dịch nằm trong hộp thư nhà bạn. Nam thanh niên phải ghi tên đăng ký, và khi cần thì bị gọi đi hai năm. Từ cuối năm 1969, thứ tự gọi được rút thăm theo ngày sinh."
+  text: "Thư của Cục Quân dịch nằm gọn trong hộp thư trước nhà. Thanh niên đến tuổi phải đăng ký để khi cần sẽ gọi đi hai năm; từ cuối 1969, thứ tự gọi còn rút thăm theo ngày sinh."
   when: 'territory == "usa" && year >= 1940 && year <= 1973 && sex == "male" && age >= 18 && age <= 26 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
   scene: [rifle]
   weight: 10
@@ -361,7 +361,7 @@
       label: "Trình diện nhập ngũ"
       outcomes:
         - weight: 1
-          text: "Bạn lên xe buýt cùng nhóm thanh niên được gọi, qua trung tâm tiếp nhận để khám sức khỏe và lĩnh quân phục. Hai năm tới đã được định sẵn."
+          text: "Bạn lên xe buýt cùng nhóm thanh niên trúng tuyển, qua trạm tiếp nhận khám sức khỏe rồi lĩnh quân phục. Hai năm tới đã an bài."
           effects: { happiness: -2, health: 1 }
           skills: { combat: 1 }
           employment: dismiss
@@ -372,11 +372,11 @@
       when: "year >= 1970"
       outcomes:
         - weight: 3
-          text: "Số thăm gắn với ngày sinh của bạn nằm ở cuối dãy. Cả năm ấy, tên bạn không được gọi đến."
+          text: "Số thăm ngày sinh của bạn rơi vào cuối dãy. Suốt năm ấy, lệnh gọi chẳng réo tên bạn."
           effects: { happiness: 2 }
         - weight: 2
           bad: true
-          text: "Số thăm của bạn thấp. Vài tuần sau, thư gọi nhập ngũ đến tay bạn."
+          text: "Số thăm của bạn rơi đúng nhóm gọi đầu. Vài tuần sau, lệnh gọi nhập ngũ gửi tới tận nhà."
           effects: { happiness: -3 }
           employment: dismiss
           facts: { set: [in_service] }
@@ -386,49 +386,49 @@
       when: "in_school"
       outcomes:
         - weight: 3
-          text: "Giấy xác nhận của trường giúp bạn được hoãn gọi cho đến khi học xong. Bạn học tiếp, biết rằng hạn hoãn không kéo dài mãi."
+          text: "Giấy xác nhận của trường giúp bạn được hoãn cho tới lúc tốt nghiệp. Bạn ngồi lại giảng đường, biết rõ tấm lá chắn ấy chẳng bền lâu."
           effects: { knowledge: 1, happiness: 1 }
         - weight: 1
           bad: true
-          text: "Đơn hoãn bị hội đồng quân dịch bác. Bạn thu xếp việc học dở dang để nhập ngũ."
+          text: "Hội đồng quân dịch bác đơn xin hoãn. Bạn đành gác lại việc học dở dang để lên đường."
           effects: { happiness: -3 }
           employment: dismiss
           facts: { set: [in_service] }
           plan: { event: service_discharge, in_years: 2 }
     - id: objector
-      label: "Khai là người phản đối chiến tranh vì lương tâm"
+      label: "Khai phản đối chiến tranh vì lương tâm"
       outcomes:
         - weight: 2
-          text: "Hội đồng nghe bạn trình bày và chấp nhận. Bạn được phân vào làm công việc dân sự có ích thay cho đi lính, ở một bệnh viện xa nhà."
+          text: "Hội đồng nghe bạn trình bày rồi chấp thuận. Thay vì cầm súng, bạn được điều tới làm công việc dân sự ở một bệnh viện xa nhà."
           effects: { relations: 1, renown: -1, money: -0.05 }
           deeds: [service]
         - weight: 1
           bad: true
-          text: "Hội đồng không tin lý do của bạn và bác đơn. Bạn không còn lối thoát nào khác ngoài nhập ngũ."
+          text: "Hội đồng không tin lý do của bạn, thẳng tay bác đơn. Bạn hết đường lui, đành phải nhập ngũ."
           effects: { happiness: -3 }
           employment: dismiss
           facts: { set: [in_service] }
           plan: { event: service_discharge, in_years: 2 }
     - id: evade
-      label: "Tìm cách trốn gọi nhập ngũ"
+      label: "Tìm cách trốn lệnh gọi"
       outcomes:
         - weight: 2
-          text: "Bạn lánh sang nơi khác, không để lại địa chỉ. Chẳng ai tìm đến ngay, nhưng bạn biết lệnh gọi vẫn còn đó."
+          text: "Bạn dọn đi nơi khác, không để lại địa chỉ. Trước mắt chưa ai tìm tới, nhưng trát gọi vẫn treo lơ lửng trên đầu."
           effects: { heat: 8, relations: -2, happiness: -2 }
           deeds: [fraud]
         - weight: 1
           bad: true
-          text: "Bạn bị cảnh sát liên bang tìm ra và đưa ra tòa vì không chấp hành lệnh gọi nhập ngũ."
+          text: "Cảnh sát liên bang lần ra chỗ ở của bạn, bắt giải ra tòa vì tội trốn quân dịch."
           effects: { heat: 20, renown: -3, happiness: -3 }
           deeds: [fraud]
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_callup_uk
-  status: draft
+  status: reviewed
   sensitive: true
   salience: major
   title: "Giấy gọi nghĩa vụ quốc gia"
-  text: "Giấy gọi nghĩa vụ quốc gia gửi đến nhà bạn. Nam thanh niên đến tuổi phải đi phục vụ trong lực lượng vũ trang, hai năm sau khi luật được sửa."
+  text: "Giấy gọi nghĩa vụ quốc gia vừa gửi tới nhà. Trai trẻ đến tuổi phải vào lực lượng vũ trang phục vụ, thời hạn hai năm theo luật mới."
   when: 'territory == "uk" && year >= 1939 && year <= 1960 && sex == "male" && age >= 18 && age <= 26 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
   scene: [rifle]
   weight: 10
@@ -438,7 +438,7 @@
       label: "Trình diện theo giấy gọi"
       outcomes:
         - weight: 1
-          text: "Bạn đến trại huấn luyện cùng nhóm thanh niên được gọi, nhận quân phục còn thơm mùi vải mới. Hai năm phục vụ bắt đầu."
+          text: "Bạn tới trại huấn luyện cùng đám thanh niên đồng trang lứa, lĩnh bộ quân phục còn thơm mùi vải mới. Hai năm quân ngũ bắt đầu."
           effects: { happiness: -2, health: 1 }
           skills: { combat: 1 }
           employment: dismiss
@@ -449,11 +449,11 @@
       when: "in_school"
       outcomes:
         - weight: 3
-          text: "Hội đồng chấp nhận cho bạn hoãn để học xong chương trình. Bạn học tiếp, biết hạn hoãn không kéo dài mãi."
+          text: "Hội đồng chấp thuận cho hoãn đến hết khóa. Bạn tiếp tục theo học, hiểu rằng hạn hoãn rồi cũng cạn."
           effects: { knowledge: 1, happiness: 1 }
         - weight: 1
           bad: true
-          text: "Đơn xin hoãn bị bác. Bạn bỏ dở việc học để đi phục vụ."
+          text: "Đơn xin hoãn bị bác. Bạn đành bỏ dở việc học, khoác ba lô nhập ngũ."
           effects: { happiness: -3 }
           employment: dismiss
           facts: { set: [in_service] }
@@ -462,31 +462,31 @@
       label: "Tìm cách tránh nghĩa vụ"
       outcomes:
         - weight: 2
-          text: "Bạn xin được một tờ giấy chứng nhận sức khỏe không đúng sự thật. Bạn được miễn, nhưng từ đó cứ thấy nhột mỗi khi có người lạ hỏi giấy tờ."
+          text: "Bạn tốn ít tiền xoay tờ giấy khám sức khỏe khống để miễn nghĩa vụ. Thoát rồi, nhưng hễ ai hỏi giấy tờ là tim lại thót một nhịp."
           effects: { heat: 8, money: -0.1, happiness: -1 }
           deeds: [fraud]
         - weight: 1
           bad: true
-          text: "Việc giả mạo giấy tờ bị phát hiện. Bạn bị đưa ra tòa vì không chấp hành nghĩa vụ."
+          text: "Tờ giấy giả bị phanh phui. Bạn bị giải ra tòa vì tội trốn nghĩa vụ."
           effects: { heat: 20, renown: -3, happiness: -3 }
           deeds: [fraud]
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_volunteer_drv_women
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Lên đường theo tiếng gọi"
-  text: "Phong trào kêu gọi thanh niên ra tiền tuyến và giữ vững hậu phương lan về tận làng. Các đội thanh niên xung phong đang tuyển người đi mở đường và tải lương thực."
+  text: "Phong trào ra tiền tuyến, giữ hậu phương lan về tận ngõ xóm. Các đội thanh niên xung phong đang tuyển người đi mở đường, tải lương."
   when: 'polity == "drv" && year >= 1965 && year <= 1975 && sex == "female" && age >= 17 && age <= 30 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service"'
   scene: [rifle]
   weight: 6
   once: true
   choices:
     - id: volunteer
-      label: "Xung phong vào đội thanh niên xung phong"
+      label: "Gia nhập đội thanh niên xung phong"
       outcomes:
         - weight: 1
-          text: "Bạn viết đơn xin đi, rồi nhận ba lô, cuốc xẻng và một tấm mũ rơm. Đội của bạn được giao mở đường, san lấp hố bom và tải lương thực ra tiền tuyến."
+          text: "Viết xong lá đơn tình nguyện, bạn lĩnh ba lô, cuốc xẻng cùng chiếc mũ rơm. Cả đội nhận lệnh đi mở đường, lấp hố bom, tải lương ra mặt trận."
           effects: { happiness: -2, health: -1, renown: 2 }
           skills: { craft: 1 }
           deeds: [service]
@@ -494,10 +494,10 @@
           facts: { set: [in_service] }
           plan: { event: service_discharge, in_years: 3 }
     - id: militia
-      label: "Vào đội dân quân ở địa phương"
+      label: "Vào đội dân quân xã"
       outcomes:
         - weight: 1
-          text: "Bạn nhận súng và vào đội dân quân trực chiến ngay tại làng, ban ngày vẫn ra đồng. Những buổi tập bắn và đào hầm trở thành chuyện quen."
+          text: "Bạn nhận súng vào đội dân quân trực chiến ngay tại làng, ngày vẫn ra đồng cấy hái. Tập bắn rồi đào hầm dần thành nếp quen."
           effects: { renown: 2, relations: 1, health: 1 }
           skills: { combat: 1 }
           deeds: [service]
@@ -505,16 +505,16 @@
       label: "Ở lại hậu phương, gánh việc đồng áng"
       outcomes:
         - weight: 1
-          text: "Bạn ở lại làng, gánh thêm phần việc của những người đã ra đi. Mùa gặt ấy bạn vất vả hơn mọi năm, nhưng thóc vẫn vào đủ kho."
+          text: "Bạn bám làng, gánh thay phần việc của những người ra mặt trận. Mùa gặt năm ấy vắt kiệt sức, nhưng thóc lúa vẫn về đầy kho."
           effects: { renown: 1, relations: 1, health: -1 }
           deeds: [service]
 
 # --- Discharge ---------------------------------------------------------------------------------------------------------
 
 - id: service_discharge
-  status: draft
+  status: reviewed
   title: "Hết hạn nghĩa vụ"
-  text: "Ngày cuối trong doanh trại đã đến. Bạn trả lại quân trang, nhận giấy chứng nhận hoàn thành nghĩa vụ rồi bước ra cổng, nhẹ nhõm xen lẫn bồi hồi."
+  text: "Ngày cuối trong doanh trại cũng tới. Bạn bàn giao quân trang, nhận tờ giấy hoàn thành nghĩa vụ rồi bước qua cổng trại, lòng nhẹ bẫng mà vẫn bồi hồi."
   when: "facts.in_service"
   scene: [rifle]
   weight: 1
@@ -524,14 +524,14 @@
       label: "Giải ngũ, trở về đời thường"
       outcomes:
         - weight: 1
-          text: "Bạn đeo ba lô ra ga. Những tháng ngày quân ngũ đã để lại cho bạn một thân hình rắn rỏi và nhiều chuyện để kể."
+          text: "Bạn khoác ba lô ra ga. Quãng đời quân ngũ để lại cho bạn dáng người rắn rỏi cùng bao chuyện khó quên."
           effects: { happiness: 3, health: 1 }
           facts: { clear: [in_service], set: [served] }
     - id: stay
       label: "Nộp đơn ở lại quân ngũ"
       outcomes:
         - weight: 1
-          text: "Bạn nộp đơn xin ở lại làm quân nhân chuyên nghiệp. Trong khi chờ trả lời, bạn nhận giấy giải ngũ và rời doanh trại, mắt vẫn ngoái nhìn lá cờ trên sân."
+          text: "Bạn nộp đơn xin ở lại phục vụ lâu dài. Chưa có hồi âm, bạn vẫn nhận giấy ra quân, bước khỏi cổng trại mà mắt còn ngoái nhìn lá cờ trên sân."
           effects: { happiness: 1, renown: 1 }
           employment: search
           facts: { clear: [in_service], set: [served] }
@@ -539,9 +539,9 @@
 # --- Service life (repeatable while in_service) ------------------------------------------------------------------------
 
 - id: service_drill
-  status: draft
+  status: reviewed
   title: "Thao trường"
-  text: "Cả đại đội ra bãi tập từ lúc trời còn tờ mờ, bò, chạy và ngắm bắn đến khi nắng gắt."
+  text: "Trời còn mờ sương, cả đại đội đã ra bãi tập, hết bò trườn lại chạy nhảy, ngắm bắn mãi tới lúc nắng đứng bóng."
   when: "facts.in_service"
   scene: [rifle]
   weight: 3
@@ -550,25 +550,25 @@
       label: "Dốc sức luyện cho nhuần"
       outcomes:
         - weight: 3
-          text: "Bạn bắn trúng đích, chạy không bị tụt lại. Trung đội trưởng khen một câu hiếm hoi."
+          text: "Đạn vào hồng tâm, đường chạy chẳng tụt lại bước nào. Trung đội trưởng buông một câu khen hiếm hoi."
           effects: { health: 1, power: 1, renown: 1 }
           skills: { combat: 2 }
         - weight: 1
           bad: true
-          text: "Bạn gắng quá sức, hai mắt cá chân sưng lên. Mấy hôm sau bạn phải đi khập khiễng."
+          text: "Gắng quá sức, hai cổ chân bạn sưng vù. Mấy hôm sau phải tập tễnh lê bước trên sân."
           effects: { health: -2 }
     - id: pace
       label: "Giữ sức, làm vừa đủ"
       outcomes:
         - weight: 1
-          text: "Bạn làm đủ yêu cầu, không hơn không kém. Đỡ mệt, nhưng cũng chẳng ai để mắt đến bạn."
+          text: "Bạn tập vừa đủ chỉ tiêu, không hơn không kém. Đỡ hao sức, nhưng cũng chẳng ai buồn để mắt tới."
           effects: { happiness: 1 }
           skills: { combat: 1 }
 
 - id: service_sergeant
-  status: draft
+  status: reviewed
   title: "Người chỉ huy khắc nghiệt"
-  text: "Viên trung sĩ phụ trách tiểu đội nổi tiếng khó tính. Hôm nay vì một chiếc cúc áo lệch, cả tiểu đội bị bắt dọn lại doanh trại từ đầu."
+  text: "Viên trung sĩ phụ trách tiểu đội nổi tiếng khó chịu. Hôm nay chỉ vì một chiếc cúc áo cài lệch, cả tiểu đội bị bắt dọn lại doanh trại từ đầu."
   when: "facts.in_service"
   scene: [rifle]
   weight: 2
@@ -577,34 +577,34 @@
       label: "Cắn răng làm lại"
       outcomes:
         - weight: 1
-          text: "Bạn lặng lẽ làm lại từ đầu. Sáng hôm sau doanh trại sạch đến nỗi viên trung sĩ chẳng tìm ra lỗi nào."
+          text: "Bạn lặng lẽ bắt tay làm lại. Sáng hôm sau doanh trại sạch bóng, viên trung sĩ soi mãi chẳng bới ra được hạt bụi nào."
           effects: { happiness: -1, renown: 1 }
           skills: { combat: 1 }
     - id: answer
-      label: "Nói thẳng rằng việc bắt phạt này không công bằng"
+      label: "Nói thẳng hình phạt quá vô lý"
       outcomes:
         - weight: 1
-          text: "Viên trung sĩ im lặng một lúc rồi gật đầu. Lệnh vẫn phải làm, nhưng từ hôm ấy lời lẽ của ông nhẹ đi đôi phần."
+          text: "Viên trung sĩ sững lại một nhịp rồi gật đầu. Việc vẫn phải làm, nhưng từ hôm ấy giọng ông dịu xuống hẳn."
           effects: { renown: 1, relations: 1 }
           odds:
             - { when: "renown >= 20", mult: 1.5, why: "tiếng tăm của bạn khiến người ta nể" }
         - weight: 1
           bad: true
-          text: "Viên trung sĩ coi lời bạn là cãi lệnh. Bạn bị phạt gác thêm ba đêm liền."
+          text: "Viên trung sĩ quy ngay tội cãi lệnh. Bạn bị phạt đứng gác thông ba đêm liền."
           effects: { happiness: -2, health: -1 }
     - id: ask
-      label: "Nhờ người lính cũ chỉ cách làm vừa lòng ông ấy"
+      label: "Hỏi lính cũ cách chiều ý ông"
       outcomes:
         - weight: 1
-          text: "Một người lính cũ chỉ cho bạn mấy mẹo nhỏ để qua mắt viên trung sĩ. Từ đó bạn bớt bị soi mói, và có thêm người đỡ đầu."
+          text: "Một người lính cũ mách cho bạn vài mẹo nhỏ để vừa mắt viên trung sĩ. Từ đó bạn đỡ bị soi mói, lại kết thêm được chỗ thân tình."
           effects: { relations: 2, happiness: 1 }
           figures:
             - { role: friend, attachment: 45, loyalty: 60 }
 
 - id: service_friend_region
-  status: draft
+  status: reviewed
   title: "Người bạn từ vùng khác"
-  text: "Người nằm giường bên đến từ một vùng xa. Giọng nói, món ăn và cả những câu đùa của họ đều lạ lẫm với bạn."
+  text: "Người nằm giường bên đến từ một miền đất xa. Giọng nói, khẩu vị cho tới câu đùa của họ đều lạ tai với bạn."
   when: "facts.in_service"
   scene: [rifle]
   weight: 2
@@ -613,25 +613,25 @@
       label: "Chia nhau đồ ăn, kể chuyện quê"
       outcomes:
         - weight: 3
-          text: "Hai người ngồi đến khuya, đổi nhau từng món ăn quê và từng câu chuyện. Sau vài tuần, bạn thấy mình có thêm một người anh em."
+          text: "Hai người thức tới khuya, chia nhau từng món quà quê, kể đủ chuyện làng xóm. Vài tuần sau, cả hai đã thân như anh em một nhà."
           effects: { relations: 3, happiness: 2 }
           figures:
             - { role: friend, attachment: 60, loyalty: 70 }
         - weight: 1
           bad: true
-          text: "Bạn chưa kịp quen thì người ấy được điều sang đơn vị khác. Hai người chỉ kịp bắt tay vội."
+          text: "Chưa kịp thân thì người ấy đã có lệnh điều sang đơn vị khác. Cả hai chỉ kịp bắt tay vội lúc chia tay."
           effects: { happiness: -1 }
     - id: distance
       label: "Giữ khoảng cách, chưa quen được"
       outcomes:
         - weight: 1
-          text: "Bạn thấy khác biệt giữa hai người quá lớn nên chỉ chào hỏi cho phải phép. Giường bên vẫn là giường bên."
+          text: "Khác biệt quá lớn khiến bạn chỉ chào hỏi cho phải phép. Giường bên vẫn mãi là người dưng."
           effects: { relations: -1 }
 
 - id: service_letters
-  status: draft
+  status: reviewed
   title: "Thư nhà"
-  text: "Sau giờ tập, người phát thư gọi tên bạn. Một phong thư mỏng, nét chữ quen thuộc."
+  text: "Tan giờ tập, người phát thư réo tên bạn. Trên tay là một phong bì mỏng tang với nét chữ thân quen."
   when: "facts.in_service && year < 2000"
   scene: [rifle]
   weight: 2
@@ -640,25 +640,25 @@
       label: "Viết thư dài kể chuyện quân ngũ"
       outcomes:
         - weight: 1
-          text: "Bạn viết kín hai mặt giấy, kể cả những chuyện vặt vãnh. Viết xong, bạn thấy nhà gần hơn một chút."
+          text: "Bạn viết kín hai mặt giấy, kể từ bữa cơm tập thể tới chuyện lặt vặt trong trại. Gấp lá thư lại, quê nhà như xích lại gần hơn."
           effects: { relations: 2, happiness: 1 }
     - id: short_reply
       label: "Viết vài dòng báo bình an"
       outcomes:
         - weight: 1
-          text: "Bạn chỉ viết mấy dòng báo mình vẫn khỏe, rồi dán phong bì. Thư ngắn, nhưng chuyện cần nói đã nói đủ."
+          text: "Bạn chỉ ghi vội mấy dòng báo tin bình an rồi dán tem. Thư ngắn ngủi, nhưng điều cần nhắn đã trọn vẹn."
           effects: { relations: 1 }
     - id: no_reply
       label: "Cất thư đi, chưa muốn nghĩ đến nhà"
       outcomes:
         - weight: 1
-          text: "Bạn gấp thư bỏ vào túi, để đó nhiều ngày. Càng để lâu, bạn càng ngại cầm bút."
+          text: "Bạn gấp lá thư nhét vào túi áo, bỏ bẵng nhiều ngày. Càng để lâu, tay càng ngại cầm bút."
           effects: { relations: -1, happiness: -1 }
 
 - id: service_guard
-  status: draft
+  status: reviewed
   title: "Phiên gác đêm"
-  text: "Đến lượt bạn đứng gác giữa đêm. Quanh chỉ có tiếng côn trùng và vệt sáng của chiếc đèn bão trên trạm gác."
+  text: "Đến phiên bạn đứng gác lúc nửa đêm. Xung quanh chỉ có tiếng côn trùng rả rích và quầng sáng leo lét của chiếc đèn bão nơi chòi gác."
   when: "facts.in_service"
   scene: [rifle]
   weight: 3
@@ -667,24 +667,24 @@
       label: "Giữ tỉnh táo đến sáng"
       outcomes:
         - weight: 1
-          text: "Đêm trôi qua yên ổn. Bạn bàn giao ca gác trong ánh bình minh nhợt nhạt, mắt cay xè nhưng thấy mình đáng tin hơn."
+          text: "Đêm trôi qua bình yên. Bạn bàn giao ca gác dưới ánh bình minh nhợt nhạt, hai mắt cay xè nhưng lòng vững vàng hơn hẳn."
           effects: { renown: 1, happiness: -1 }
     - id: doze
-      label: "Ngồi nhắm mắt một chốc cho đỡ mỏi"
+      label: "Chợp mắt một lát cho đỡ mỏi"
       outcomes:
         - weight: 3
-          text: "Không ai biết bạn đã gật gù mấy phút. Bạn đứng thẳng lại, tim còn đập thình thịch."
+          text: "May sao không ai hay bạn vừa gục đầu mấy phút. Bạn bật dậy đứng thẳng, tim vẫn đập thình thịch."
           effects: { happiness: 1 }
         - weight: 1
           bad: true
-          text: "Sĩ quan trực đi kiểm tra bắt gặp bạn đang ngủ gật. Bạn bị phạt trước cả đơn vị."
+          text: "Sĩ quan trực đi tuần bắt quả tang bạn đang gà gật. Sáng ra, bạn bị phạt đứng nghiêm trước toàn đơn vị."
           effects: { renown: -2, happiness: -2 }
 
 - id: service_front_ww2
-  status: draft
+  status: reviewed
   heavy: [violence]
   title: "Ra mặt trận"
-  text: "Đơn vị bạn nhận lệnh lên đường ra mặt trận. Ba lô và hộp đạn thay cho những buổi thao trường."
+  text: "Đơn vị nhận lệnh hành quân ra mặt trận. Ba lô nặng trĩu và hộp đạn thật thay thế hẳn những buổi thao trường."
   when: 'facts.in_service && ((polity == "ussr" && year >= 1941 && year <= 1945) || (territory == "uk" && year >= 1939 && year <= 1945) || (territory == "usa" && year >= 1941 && year <= 1945))'
   scene: [rifle, fire]
   weight: 6
@@ -693,7 +693,7 @@
       label: "Cùng đơn vị tiến lên"
       outcomes:
         - weight: 3
-          text: "Bạn đi qua trận đánh đầu tiên mà chân tay còn run. Khi tiếng súng thưa dần, bạn mới nhận ra mình vẫn còn đứng đó."
+          text: "Qua trận đầu mà tay chân bạn vẫn run bần bật. Tới lúc tiếng súng thưa dần, bạn mới sực nhận ra mình vẫn còn sống."
           effects: { health: -2, renown: 2, happiness: -2 }
           skills: { combat: 2 }
           deeds: [service]
@@ -701,27 +701,27 @@
             - { when: "skills.combat >= 25", mult: 1.4, why: "bạn đã quen với kỷ luật chiến đấu" }
         - weight: 2
           bad: true
-          text: "Bạn bị thương trong một đợt đột kích và được khiêng về tuyến sau. Vết thương lành chậm, và ký ức lành còn chậm hơn."
+          text: "Bạn trúng đạn trong một đợt đột kích, được đồng đội khiêng về tuyến sau. Vết thương ngoài da khép miệng chậm, vết hằn trong đầu còn lâu hơn."
           effects: { health: -10, happiness: -4 }
     - id: support
       label: "Nhận việc tải đạn, khiêng thương binh"
       outcomes:
         - weight: 3
-          text: "Bạn chạy suốt ngày giữa tuyến đầu và trạm cứu thương. Nhiều người nhớ ơn bạn dù chẳng biết tên."
+          text: "Bạn chạy như con thoi giữa tuyến đầu và trạm quân y suốt ngày trời. Nhiều thương binh nhớ mãi ơn bạn dù chẳng kịp hỏi tên."
           effects: { health: -2, renown: 2, relations: 2 }
           skills: { craft: 1 }
           deeds: [service]
         - weight: 1
           bad: true
-          text: "Đoàn tải thương bị pháo bắn chặn giữa đường. Bạn thoát được, nhưng không phải ai cũng thoát."
+          text: "Đoàn tải thương dính pháo kích giữa đường. Bạn thoát chết trong gang tấc, nhưng nhiều người đã nằm lại."
           effects: { health: -6, happiness: -4 }
 
 - id: service_front_vietnam
-  status: draft
+  status: reviewed
   sensitive: true
   heavy: [violence]
   title: "Ra chiến trường"
-  text: "Đơn vị bạn nhận lệnh lên đường vào vùng giao tranh. Đường dài, đêm hành quân, ngày ẩn nấp, và ai cũng hiểu mình có thể không trở về."
+  text: "Đơn vị nhận lệnh tiến vào vùng giao tranh. Đường hành quân dằng dặc, đêm đi ngày ẩn, ai cũng ngầm hiểu chuyến này có đi khó có về."
   when: 'facts.in_service && polity in ["drv","rvn"] && year >= 1965 && year <= 1975'
   scene: [rifle, fire]
   weight: 6
@@ -730,47 +730,47 @@
       label: "Cùng đơn vị tiến lên"
       outcomes:
         - weight: 3
-          text: "Bạn vượt qua trận đầu mà tai còn ù. Người đứng bên bạn cũng qua được, và hai người nhìn nhau mà không nói nên lời."
+          text: "Trận đầu đi qua mà hai tai bạn vẫn ù đặc. Người đồng đội bên cạnh cũng còn nguyên vẹn, cả hai nhìn nhau lặng thinh không nói nên lời."
           effects: { health: -3, renown: 2, happiness: -2 }
           skills: { combat: 2 }
           deeds: [service]
         - weight: 2
           bad: true
-          text: "Bạn bị thương trong một trận phục kích và được đưa về tuyến sau. Bạn nằm trạm xá nhiều tuần, nhìn trần mái tranh mà nghĩ về nhà."
+          text: "Bạn trúng thương trong một trận phục kích, được chuyển về tuyến sau. Nằm trạm xá nhiều tuần liền, bạn chỉ biết ngước nhìn mái tranh mà nhớ nhà."
           effects: { health: -10, happiness: -4 }
     - id: support
       label: "Nhận việc cứu thương, tải đạn"
       outcomes:
         - weight: 3
-          text: "Bạn gánh đạn, khiêng thương binh qua suối, qua đèo. Nhiều người nhớ ơn bạn dù chẳng biết tên."
+          text: "Bạn gánh đạn, cáng thương binh lội suối băng đèo. Bao người mang ơn bạn mà chẳng biết mặt đặt tên."
           effects: { health: -2, renown: 2, relations: 2 }
           skills: { craft: 1 }
           deeds: [service]
         - weight: 1
           bad: true
-          text: "Đoàn tải thương bị máy bay phát hiện giữa đường. Bạn thoát được, nhưng không phải ai cũng thoát."
+          text: "Đoàn tải thương bị máy bay trinh sát phát hiện giữa đường. Bạn thoát được vào rừng, nhưng không phải ai cũng kịp chạy."
           effects: { health: -6, happiness: -4 }
     - id: desert
       label: "Bỏ ngũ"
       outcomes:
         - weight: 1
-          text: "Một đêm bạn rời đội hình, lần theo đường mòn về quê. Về đến nơi, bạn sống trong nỗi lo bị truy tìm."
+          text: "Một đêm tối trời, bạn tách khỏi đội hình, men theo đường mòn trốn về quê. Đặt chân tới nhà, nhưng ngày nào cũng thấp thỏm sợ bị truy lùng."
           effects: { renown: -6, happiness: -3, heat: 12 }
           skills: { stealth: 2 }
           facts: { clear: [in_service] }
         - weight: 1
           bad: true
-          text: "Bạn bị tuần tra bắt giữ khi chưa kịp về đến nhà và bị giải ra tòa án quân sự."
+          text: "Chưa kịp về tới làng, bạn đã đụng đội tuần tra, bị bắt giải thẳng ra tòa án quân sự."
           effects: { renown: -8, health: -3, heat: 18 }
           facts: { clear: [in_service] }
           plan: { event: prison_trial, in_years: 1 }
 
 - id: service_front_usa_asia
-  status: draft
+  status: reviewed
   sensitive: true
   heavy: [violence]
   title: "Lệnh sang châu Á"
-  text: "Đơn vị bạn nhận lệnh sang bên kia Thái Bình Dương. Cả doanh trại im lặng khi tờ lệnh được đọc."
+  text: "Đơn vị nhận lệnh vượt Thái Bình Dương sang châu Á. Cả doanh trại lặng phắc khi tờ lệnh được xướng lên."
   when: 'facts.in_service && territory == "usa" && ((year >= 1950 && year <= 1953) || (year >= 1965 && year <= 1973))'
   scene: [rifle, fire]
   weight: 6
@@ -779,33 +779,33 @@
       label: "Cùng đơn vị lên đường"
       outcomes:
         - weight: 3
-          text: "Bạn qua những tháng đầu nơi xứ lạ với cái nóng, cái lạnh và những cuộc tuần tra không tên. Bạn học được cách im lặng, và cách tin vào người bên cạnh."
+          text: "Những tháng đầu nơi xứ lạ trôi qua giữa cái nóng hầm hập, đêm lạnh buốt và những chuyến tuần tra vô định. Bạn học được cách giữ im lặng và đặt trọn niềm tin vào người bên cạnh."
           effects: { health: -2, renown: 1, happiness: -3 }
           skills: { combat: 2 }
           deeds: [service]
         - weight: 2
           bad: true
-          text: "Bạn bị thương trong một đợt giao tranh và được chuyển về bệnh viện dã chiến. Vết thương lành, nhưng cảm giác bất an thì chưa."
+          text: "Bạn bị thương giữa một đợt giao tranh, được trực thăng đưa về bệnh viện dã chiến. Vết thương rồi cũng liền da, nhưng nỗi bất an vẫn ở lại."
           effects: { health: -10, happiness: -4 }
     - id: support
       label: "Nhận việc hậu cần, vận chuyển"
       outcomes:
         - weight: 3
-          text: "Bạn lái xe và chuyển hàng cho đơn vị nhiều tháng liền. Công việc chẳng vẻ vang, nhưng không có nó thì chẳng ai chiến đấu nổi."
+          text: "Bạn cầm lái chở hàng tiếp tế cho đơn vị suốt nhiều tháng. Việc thầm lặng chẳng mấy vẻ vang, nhưng thiếu nó thì tuyến đầu khó lòng cầm cự."
           effects: { health: -1, renown: 1, relations: 1 }
           skills: { craft: 1 }
           deeds: [service]
         - weight: 1
           bad: true
-          text: "Đoàn xe của bạn lọt vào ổ phục kích trên đường tiếp tế. Bạn thoát được, nhưng thấy mọi thứ khác đi từ hôm ấy."
+          text: "Đoàn xe lọt vào ổ phục kích trên cung đường tiếp tế. Bạn thoát chết, nhưng từ hôm ấy nhìn mọi thứ xung quanh chẳng còn như trước."
           effects: { health: -6, happiness: -4 }
 
 - id: service_front_late
-  status: draft
+  status: reviewed
   sensitive: true
   heavy: [violence]
   title: "Sang miền biên giới"
-  text: "Đơn vị bạn nhận lệnh sang một vùng biên giới xa, nơi chiến sự đã kéo dài nhiều năm. Trong đoàn, người nào cũng lặng lẽ kiểm lại ba lô."
+  text: "Đơn vị nhận lệnh tiến sang vùng biên giới xa xôi, nơi tiếng súng đã rền suốt nhiều năm. Cả đoàn lặng lẽ kiểm tra lại ba lô trước giờ xuất phát."
   when: 'facts.in_service && ((polity == "ussr" && year >= 1979 && year <= 1989) || (polity == "srv" && year >= 1978 && year <= 1989))'
   scene: [rifle, fire]
   weight: 6
@@ -814,31 +814,31 @@
       label: "Cùng đơn vị lên đường"
       outcomes:
         - weight: 3
-          text: "Bạn qua những tháng đầu nơi vùng đất ấy, quen dần với tiếng nổ xa và những đêm không ngủ. Bạn trở nên ít nói hơn."
+          text: "Những tháng đầu nơi đất khách, bạn quen dần với tiếng pháo vọng từ xa và những đêm trắng mắt. Bạn dần trở nên ít nói."
           effects: { health: -2, renown: 1, happiness: -3 }
           skills: { combat: 2 }
           deeds: [service]
         - weight: 2
           bad: true
-          text: "Bạn bị thương trong một đợt giao tranh và được đưa về tuyến sau. Vết thương lành chậm."
+          text: "Bạn trúng thương trong một đợt đụng độ, được chuyển về tuyến sau điều trị. Vết thương mãi chẳng chịu lành."
           effects: { health: -10, happiness: -4 }
     - id: support
       label: "Nhận việc vận chuyển, hậu cần"
       outcomes:
         - weight: 3
-          text: "Bạn đi lại giữa kho và các chốt tiền tiêu, mang theo lương thực và đạn. Công việc nặng nhọc nhưng người ở chốt nào cũng mong thấy xe bạn tới."
+          text: "Bạn chạy xe con thoi giữa kho và các chốt tiền tiêu, chở đầy lương thực lẫn đạn dược. Nhọc nhằn nhưng chốt nào cũng ngóng bóng xe bạn."
           effects: { health: -1, renown: 1, relations: 1 }
           skills: { craft: 1 }
           deeds: [service]
         - weight: 1
           bad: true
-          text: "Đoàn xe của bạn bị phục kích trên đường núi. Bạn thoát được, nhưng thấy mọi thứ khác đi từ hôm ấy."
+          text: "Đoàn xe dính phục kích giữa đèo núi hiểm trở. Bạn thoát thân được, nhưng tâm trí từ hôm ấy mang thêm một vết xước."
           effects: { health: -6, happiness: -4 }
 
 - id: service_trade
-  status: draft
+  status: reviewed
   title: "Lớp lái xe, lớp nghề"
-  text: "Đơn vị mở lớp lái xe và sửa máy cho những tân binh có sức học. Bạn có tên trong danh sách được chọn."
+  text: "Đơn vị mở lớp đào tạo lái xe và sửa chữa cơ khí cho tân binh. Tên bạn nằm trong danh sách được chọn."
   when: "facts.in_service"
   scene: [rifle]
   weight: 2
@@ -848,28 +848,28 @@
       label: "Học hết mình"
       outcomes:
         - weight: 3
-          text: "Bạn nắm cách tháo, lắp động cơ và lái chiếc xe tải nặng đi qua con dốc đầu tiên. Có tay nghề trong tay, bạn thấy đường về sau này rộng ra."
+          text: "Bạn thuộc nằm lòng cách tháo lắp động cơ, tự tin cầm lái chiếc xe tải nặng vượt con dốc đầu tiên. Có cái nghề trong tay, đường về đời thường bỗng rộng mở."
           effects: { knowledge: 2, happiness: 2 }
           skills: { craft: 3 }
         - weight: 1
           bad: true
-          text: "Khóa đào tạo dừng giữa chừng vì đơn vị đổi kế hoạch. Bạn mới biết sơ qua, và thấy tiếc."
+          text: "Khóa học đứt gánh giữa đường vì đơn vị thay đổi kế hoạch. Bạn mới kịp nắm chút kiến thức sơ đẳng, lòng đầy tiếc nuối."
           effects: { happiness: -1, knowledge: 1 }
           skills: { craft: 1 }
     - id: decline
-      label: "Từ chối, để người khác học"
+      label: "Nhường suất cho đồng đội"
       outcomes:
         - weight: 1
-          text: "Bạn nhường suất cho người bạn cùng tổ đang rất cần. Người ấy nhớ ơn bạn lâu."
+          text: "Bạn nhường suất học cho người bạn cùng tổ đang rất cần một cái nghề. Người ấy ghi lòng tạc dạ mãi về sau."
           effects: { relations: 2 }
           figures:
             - { role: friend, attachment: 50, loyalty: 65 }
 
 - id: service_hazing
-  status: draft
+  status: reviewed
   heavy: [abuse]
   title: "Thói bắt nạt lính mới"
-  text: "Trong đơn vị còn thói cũ: lính cũ sai bảo lính mới làm việc nặng, thỉnh thoảng bày trò làm khó cho vui. Hôm nay đến lượt bạn."
+  text: "Đơn vị vẫn giữ cái nếp cũ: ma cũ bắt nạt ma mới, sai làm việc nặng rồi bày trò hành hạ cho vui. Hôm nay tới lượt bạn."
   when: "facts.in_service"
   scene: [rifle]
   weight: 2
@@ -878,35 +878,35 @@
       label: "Nhẫn nhịn, chờ cho qua"
       outcomes:
         - weight: 1
-          text: "Bạn nén giận làm hết việc được giao. Khi có đợt tân binh mới đến, thói ấy dịu dần, và bạn tự hứa sẽ không làm thế với ai."
+          text: "Bạn cắn răng làm hết phần việc bị đùn đẩy. Tới lứa tân binh sau vào trại, cảnh ấy dịu dần, còn bạn tự nhủ sẽ không bao giờ lặp lại trò đó."
           effects: { happiness: -2, health: -1 }
     - id: report
       label: "Báo lên chỉ huy"
       outcomes:
         - weight: 2
-          text: "Chỉ huy lập biên bản và răn đe cả nhóm. Chuyện bắt nạt dịu hẳn, và những người cùng khóa với bạn thầm nể."
+          text: "Chỉ huy lập biên bản, chỉnh đốn cả nhóm lính cũ. Nạn bắt nạt lắng xuống hẳn, anh em cùng khóa nhìn bạn đầy nể trọng."
           effects: { renown: 1, relations: 1, happiness: 1 }
         - weight: 2
           bad: true
-          text: "Chuyện lọt đến tai nhóm lính cũ. Họ chẳng làm gì thêm, nhưng bạn bị lạnh nhạt suốt mấy tháng."
+          text: "Tin lọt tới tai đám lính cũ. Chúng không dám đụng tay chân nữa, nhưng cả mấy tháng trời bạn bị cô lập hoàn toàn."
           effects: { relations: -2, happiness: -3 }
     - id: together
-      label: "Cùng những người cùng khóa đề nghị chấm dứt"
+      label: "Cùng anh em đồng khóa lên tiếng"
       outcomes:
         - weight: 2
-          text: "Cả nhóm lính mới cùng nói thẳng với tổ trưởng. Ông ấy nhún vai rồi gật đầu, và mọi việc dịu đi thấy rõ."
+          text: "Cả nhóm tân binh kéo nhau lên nói thẳng với tổ trưởng. Ông ấy nhún vai gật đầu, mọi chuyện sau đó yên ổn hẳn."
           effects: { relations: 2, happiness: 1, renown: 1 }
           figures:
             - { role: friend, attachment: 50, loyalty: 65 }
         - weight: 1
           bad: true
-          text: "Cả nhóm bị phạt chạy vòng quanh sân tập trong cái nắng gắt vì tội làm ầm ĩ. Chuyện chẳng thay đổi gì."
+          text: "Cả nhóm bị phạt chạy quanh sân giữa trưa nắng gắt vì tội gây mất trật tự. Mọi thứ đâu vẫn hoàn đấy."
           effects: { health: -1, happiness: -2 }
 
 - id: service_leave
-  status: draft
+  status: reviewed
   title: "Giấy phép về thăm nhà"
-  text: "Sau nhiều tháng, đơn vị cho bạn mấy ngày phép. Tờ giấy phép nhỏ trong túi áo mà nặng như thể mang cả nhà theo."
+  text: "Sau nhiều tháng xa nhà, đơn vị cấp cho bạn mấy ngày nghỉ phép. Tờ giấy nhỏ xíu trong túi áo mà ngỡ nặng trĩu cả quê nhà."
   when: "facts.in_service"
   scene: [rifle]
   weight: 2
@@ -915,45 +915,45 @@
       label: "Về thăm nhà"
       outcomes:
         - weight: 3
-          text: "Bạn về đến nhà vào lúc chiều muộn, và mọi người ùa ra đón. Mấy ngày ngắn ngủi, bạn ăn no, ngủ say, và không muốn đếm ngày."
+          text: "Bạn về tới ngõ lúc chiều muộn, cả nhà ùa ra đón. Mấy ngày ngắn ngủi, bạn ăn cho thỏa, ngủ cho say, chẳng buồn đếm lịch."
           effects: { happiness: 3, relations: 2, health: 1 }
         - weight: 1
           bad: true
-          text: "Tàu xe trục trặc, bạn mất hết nửa số ngày phép trên đường. Về được đến nhà thì đã phải quay lại."
+          text: "Xe cộ trục trặc giữa đường, ngốn mất nửa kỳ phép. Vừa kịp đặt chân về nhà đã phải tất tả quay lại đơn vị."
           effects: { happiness: -1, relations: 1 }
     - id: stay
       label: "Nhường suất phép cho người khác"
       outcomes:
         - weight: 1
-          text: "Một người bạn trong đơn vị có chuyện gấp ở nhà, bạn nhường suất cho họ. Người ấy cầm tay bạn mà không nói nên lời."
+          text: "Đồng đội có việc gấp ở nhà, bạn nhường luôn suất phép cho họ. Người ấy nắm chặt tay bạn, nghẹn ngào chẳng nói nên lời."
           effects: { renown: 1, relations: 2, happiness: -1 }
 
 - id: service_commend
-  status: draft
+  status: reviewed
   title: "Khen thưởng và kỷ luật"
-  text: "Cuối quý, đơn vị họp bình xét. Ai làm tốt thì được biểu dương, ai vi phạm thì bị phê bình."
+  text: "Cuối quý, toàn đơn vị họp bình xét thi đua. Người làm tốt được nêu gương, kẻ sai phạm bị gọi tên."
   when: "facts.in_service"
   scene: [rifle]
   weight: 2
   outcomes:
     - weight: 3
-      text: "Tên bạn được đọc trong danh sách khen thưởng. Một tấm huy hiệu nhỏ gắn lên ngực áo, và bạn đỏ mặt đứng thẳng người."
+      text: "Tên bạn vang lên trong danh sách khen thưởng. Tấm huy hiệu nhỏ cài lên ngực áo, bạn đỏ mặt ưỡn thẳng lưng."
       effects: { renown: 3, happiness: 2, power: 1 }
       deeds: [service]
       odds:
         - { when: "skills.combat >= 25", mult: 1.4, why: "bạn nổi bật trong huấn luyện" }
     - weight: 2
       bad: true
-      text: "Bạn bị phê bình trước toàn đơn vị vì một lỗi nhỏ mà bạn tưởng không ai để ý."
+      text: "Bạn bị nêu tên phê bình trước hàng quân chỉ vì một lỗi vặt mà bạn đinh ninh chẳng ai hay."
       effects: { renown: -2, happiness: -2 }
 
 # --- After discharge ---------------------------------------------------------------------------------------------------
 
 - id: service_after_home
-  status: draft
+  status: reviewed
   scene: [village, day]
   title: "Trở về từ quân ngũ"
-  text: "Chiếc ba lô quân ngũ đặt xuống ngưỡng cửa. Chuyện nhà, chuyện xóm đã đổi nhiều so với ngày bạn đi, và chính bạn cũng không còn như xưa."
+  text: "Chiếc ba lô lính đặt phịch xuống ngưỡng cửa. Cảnh nhà, chuyện xóm đã đổi khác nhiều so với ngày bạn đi, và bản thân bạn cũng chẳng còn như trước."
   when: "facts.served && !facts.in_service && age >= 19 && age <= 40"
   weight: 4
   once: true
@@ -962,21 +962,21 @@
       label: "Đi tìm việc làm"
       outcomes:
         - weight: 1
-          text: "Bạn hỏi thăm khắp nơi quen biết. Giấy chứng nhận hoàn thành nghĩa vụ trong túi giúp bạn đỡ phải giải thích nhiều."
+          text: "Bạn chạy vạy hỏi thăm khắp các mối quen. Tờ giấy xuất ngũ trong túi giúp bạn đỡ phải giải thích dông dài."
           effects: { happiness: 1, renown: 1 }
           employment: search
     - id: rest
-      label: "Nghỉ ngơi ít lâu cho quen lại nhịp sống"
+      label: "Nghỉ ngơi ít lâu cho quen nhịp cũ"
       outcomes:
         - weight: 1
-          text: "Bạn ngủ dậy muộn, ăn bữa cơm nhà, đi bộ khắp những con đường cũ. Phải mấy tuần sau bạn mới thôi theo thói quen thức dậy lúc tờ mờ sáng."
+          text: "Bạn cho phép mình ngủ nướng, ăn cơm nhà, lang thang qua những con đường cũ. Phải mất mấy tuần sau bạn mới bỏ được nếp giật mình dậy lúc tờ mờ sáng."
           effects: { happiness: 2, health: 1 }
 
 - id: service_after_gi_bill
-  status: draft
+  status: reviewed
   scene: [desk, day]
   title: "Luật hỗ trợ quân nhân giải ngũ"
-  text: "Sau chiến tranh, luật hỗ trợ quân nhân giải ngũ cho bạn nhiều lối đi: học phí, tiền vay mua nhà, và khoản trợ cấp trong lúc tìm việc."
+  text: "Sau chiến tranh, đạo luật hỗ trợ cựu binh mở ra cho bạn nhiều ngả rẽ: tiền học phí, vốn vay mua nhà cùng khoản trợ cấp lúc chờ việc."
   when: 'facts.served && !facts.in_service && territory == "usa" && year >= 1944 && year <= 1956 && age >= 19 && age <= 40'
   weight: 5
   once: true
@@ -986,61 +986,61 @@
       when: "age <= 35"
       outcomes:
         - weight: 3
-          text: "Bạn nhập học bằng tiền hỗ trợ, ngồi chung giảng đường với nhiều người cũng vừa giải ngũ. Ai cũng học như thể sợ không kịp."
+          text: "Bạn dùng tiền trợ cấp ghi danh đi học, ngồi chung giảng đường với bao cựu binh khác. Ai nấy đều cắm đầu học như sợ không kịp."
           effects: { knowledge: 4, happiness: 1, money: -0.05 }
           skills: { scholarship: 1 }
           deeds: [study]
         - weight: 1
           bad: true
-          text: "Bạn chật vật theo kịp chương trình sau những năm xa sách vở. Bạn vẫn học tiếp, nhưng tiến chậm."
+          text: "Sau nhiều năm xa sách vở, bạn trầy trật mãi mới theo kịp bài giảng. Dù vẫn cố bám lớp, bước tiến chậm chạp vô cùng."
           effects: { knowledge: 2, happiness: -1, money: -0.05 }
     - id: home
-      label: "Vay ưu đãi để mua một căn nhà nhỏ"
+      label: "Vay ưu đãi mua căn nhà nhỏ"
       outcomes:
         - weight: 1
-          text: "Khoản vay ưu đãi giúp bạn có được một căn nhà nhỏ ở ngoại ô. Mỗi tháng bạn trả nợ, nhưng nhà ấy là của bạn."
+          text: "Nhờ gói vay ưu đãi, bạn tậu được một căn nhà nhỏ vùng ngoại ô. Hàng tháng vẫn phải góp tiền trả nợ, nhưng mái ấm ấy là của riêng bạn."
           effects: { happiness: 3, money: -0.1 }
     - id: benefit
-      label: "Nhận trợ cấp trong lúc tìm việc"
+      label: "Lĩnh trợ cấp trong lúc tìm việc"
       outcomes:
         - weight: 1
-          text: "Bạn nhận khoản trợ cấp mấy tuần và đi hỏi việc khắp nơi. Số tiền không nhiều, nhưng giúp bạn qua những ngày đầu."
+          text: "Bạn lĩnh mấy tuần trợ cấp rồi chạy đôn chạy đáo khắp nơi xin việc. Tiền chẳng nhiều nhặn gì, nhưng đủ giúp bạn xoay xở những ngày đầu."
           effects: { happiness: 1, money: 0.03 }
           employment: search
 
 - id: service_after_reunion
-  status: draft
+  status: reviewed
   scene: [hearth, night]
   title: "Gặp lại đồng đội"
-  text: "Một người đồng đội cũ gửi thư rủ bạn gặp lại. Mấy năm trước, hai người từng ăn chung một bát cơm và chia nhau từng điếu thuốc."
+  text: "Một người đồng đội cũ nhắn lời rủ gặp mặt. Năm xưa, hai người từng sẻ chung bát cơm, chia đôi từng điếu thuốc."
   when: "facts.served && !facts.in_service && age >= 22 && age <= 75"
   weight: 3
   once: true
   choices:
     - id: go
-      label: "Đến gặp lại đồng đội cũ"
+      label: "Đến họp mặt cùng đồng đội"
       outcomes:
         - weight: 3
-          text: "Cả nhóm ngồi quanh một bàn nhậu giản dị, kể lại những chuyện trong doanh trại mà lúc đó tưởng là khổ. Bây giờ ai nghe cũng cười."
+          text: "Cả nhóm quây quần bên bàn ăn giản dị, ôn lại những chuyện trong trại ngày trước vốn tưởng khổ tận cam lai. Giờ nhắc lại, ai nấy đều cười rộ."
           effects: { relations: 3, happiness: 3 }
           figures:
             - { role: friend, attachment: 55, loyalty: 70 }
         - weight: 1
           bad: true
-          text: "Cuộc gặp có một chỗ trống. Người ngồi cạnh bạn năm xưa không đến được, và cả bàn im lặng một lúc lâu."
+          text: "Bàn tiệc vẫn để trống một ghế. Người năm xưa nằm giường bên không tới được, cả mâm lặng đi hồi lâu."
           effects: { happiness: -2, relations: 1 }
     - id: stay
       label: "Ở nhà, không đi"
       outcomes:
         - weight: 1
-          text: "Bạn gửi lời hỏi thăm rồi ở nhà. Có những ký ức bạn muốn để yên, và đồng đội cũ hiểu điều đó."
+          text: "Bạn gửi lời hỏi thăm rồi chọn ở nhà. Có những mảnh ký ức cần được ngủ yên, và anh em cũ đều hiểu điều đó."
           effects: { happiness: -1 }
 
 - id: service_after_nightmares
-  status: draft
+  status: reviewed
   scene: [night]
   title: "Những đêm không yên"
-  text: "Đã lâu sau ngày giải ngũ, bạn vẫn giật mình mỗi khi nghe tiếng động mạnh về đêm. Ban ngày chẳng ai thấy bạn khác lạ."
+  text: "Giải ngũ đã lâu, đêm xuống hễ nghe tiếng động mạnh là bạn vẫn giật thót. Ban ngày nhìn vào, chẳng ai hay bạn khác thường."
   when: "facts.served && !facts.in_service && age >= 20 && age <= 55"
   weight: 2
   once: true
@@ -1049,22 +1049,22 @@
       label: "Kể với một người tin cậy"
       outcomes:
         - weight: 3
-          text: "Lần đầu bạn nói ra thành lời. Người nghe không khuyên gì, chỉ ngồi yên lắng nghe, và đêm đó bạn ngủ ngon hơn."
+          text: "Lần đầu tiên bạn mở lòng nói thành lời. Người đối diện không khuyên răn, chỉ lặng lẽ ngồi nghe; đêm ấy giấc ngủ đến êm hơn."
           effects: { happiness: 2, relations: 1 }
         - weight: 1
           bad: true
-          text: "Người bạn kể gạt đi và bảo chuyện đã qua rồi. Bạn im lặng, và thôi không kể nữa."
+          text: "Người nghe phẩy tay gạt đi, bảo chuyện qua rồi nhắc lại làm gì. Bạn nuốt lời vào trong, từ đó không nhắc tới nữa."
           effects: { happiness: -2 }
     - id: busy
       label: "Vùi đầu vào công việc"
       outcomes:
         - weight: 1
-          text: "Công việc lấp đầy ban ngày, nhưng ban đêm vẫn như cũ. Bạn chỉ nói với mình rằng rồi cũng sẽ qua."
+          text: "Công việc choán hết ban ngày, nhưng màn đêm vẫn y nguyên nỗi ám ảnh. Bạn chỉ biết tự nhủ rồi thời gian sẽ xóa nhòa."
           effects: { happiness: -1, money: 0.03 }
     - id: help
-      label: "Tìm người có chuyên môn để nhờ giúp"
+      label: "Nhờ chuyên gia tâm lý hỗ trợ"
       when: "year >= 1980"
       outcomes:
         - weight: 1
-          text: "Bạn học được cách thở và cách ngủ lại sau những lần giật mình. Đêm của bạn dịu dần, dù không phải trong một ngày."
+          text: "Bạn tập cách hít thở và dỗ mình ngủ lại sau mỗi cơn giật mình. Những đêm dài dịu xuống dần, dù chẳng thể hết ngay một sớm một chiều."
           effects: { happiness: 3, health: 1, money: -0.03 }

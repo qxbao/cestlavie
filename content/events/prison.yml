@@ -7,9 +7,9 @@
 # --- Trial, parole and release ----------------------------------------------------------------------------------------
 
 - id: prison_trial
-  status: draft
+  status: reviewed
   title: "Ra trước người xét xử"
-  text: "Vụ việc của bạn đã đến hồi xét xử. Người ta đọc bản cáo trạng trước một căn phòng chật người, và bạn phải chọn cách đứng trước nó."
+  text: "Vụ việc của bạn đã đưa ra xét xử. Giữa phòng xử chật kín người, bản cáo trạng vừa đọc dứt, đến lượt bạn lên tiếng."
   when: "!in_prison && age >= 16"
   scene: [day]
   weight: 1
@@ -20,14 +20,14 @@
       outcomes:
         - weight: 3
           bad: true
-          text: "Bạn nhận tội và được xét đến thái độ thành khẩn. Án tuyên không quá nặng, nhưng cánh cửa vẫn đóng lại sau lưng bạn."
+          text: "Bạn cúi đầu nhận tội. Án tuyên có phần nhẹ hơn, nhưng cánh cửa sắt vẫn khép lại sau lưng bạn."
           effects: { heat: -20, happiness: -8, relations: -3, power: -8, renown: -3, money: -0.2 }
           facts: { set: [in_prison], set_values: { sentence: short } }
           employment: dismiss
           plan: { event: prison_release, in_years: 1 }
         - weight: 2
           bad: true
-          text: "Dù bạn nhận tội, người xét xử vẫn tuyên một mức án đáng kể. Bạn nghe xong, đứng im như người vừa bị rút hết hơi."
+          text: "Dù bạn nhận tội, mức án tuyên xuống vẫn nặng nề. Nghe xong, người bạn như rút hết sức lực."
           effects: { heat: -20, happiness: -12, relations: -4, power: -12, renown: -4, money: -0.4 }
           facts: { set: [in_prison], set_values: { sentence: medium } }
           employment: dismiss
@@ -38,14 +38,14 @@
       label: "Chối tội, đòi chứng minh"
       outcomes:
         - weight: 2
-          text: "Chứng cứ không đủ chặt để buộc tội. Bạn bước ra khỏi phòng xử, lưng áo ướt đẫm mồ hôi lạnh."
+          text: "Chứng cứ không đủ chặt để kết tội. Bạn bước ra khỏi phòng xử, lưng áo ướt đẫm mồ hôi lạnh."
           effects: { heat: -15, happiness: 2, renown: -1 }
           odds:
             - { when: "skills.persuasion >= 30", mult: 2.0, why: "bạn trả lời trước người xét xử rất mạch lạc" }
             - { when: "wealth >= 40", mult: 1.5, why: "bạn thuê được người biện hộ giỏi" }
         - weight: 2
           bad: true
-          text: "Lời chối của bạn không đứng vững. Án tuyên vài năm tù, và bạn bị dẫn đi ngay trước khi kịp nói lời nào với người thân."
+          text: "Lời chối tội không đứng vững. Án tuyên vài năm tù, bạn bị dẫn đi ngay, chưa kịp nói với người thân câu nào."
           effects: { heat: -20, happiness: -12, relations: -4, power: -12, renown: -5, money: -0.4 }
           facts: { set: [in_prison], set_values: { sentence: medium } }
           employment: dismiss
@@ -54,7 +54,7 @@
             - { when: "wealth >= 40", mult: 0.6, why: "người biện hộ của bạn gỡ được vài điểm" }
         - weight: 1.5
           bad: true
-          text: "Vì không chịu nhận tội, bạn bị xét nặng hơn hẳn. Án dài ngần ấy năm, bạn nghe mà tưởng mình nghe nhầm."
+          text: "Vì không chịu nhận tội, bản án giáng xuống nặng hơn hẳn. Nghe số năm tù, bạn cứ ngỡ mình nghe nhầm."
           effects: { heat: -20, happiness: -16, relations: -6, power: -16, renown: -6, money: -0.6 }
           facts: { set: [in_prison], set_values: { sentence: long } }
           employment: dismiss
@@ -67,7 +67,7 @@
       when: "gini >= 0.4"
       outcomes:
         - weight: 2
-          text: "Phong bì đến đúng tay người cần đến. Vụ việc của bạn bị rút khỏi hồ sơ, như chưa từng có lệnh bắt nào."
+          text: "Tiền đến đúng tay người cần nhận. Hồ sơ vụ việc bị rút êm, như chưa từng có lệnh bắt nào."
           effects: { heat: -20, money: -1.2, renown: -2 }
           deeds: [bribery]
           odds:
@@ -75,7 +75,7 @@
             - { when: "underworld >= 30", mult: 1.4, why: "bạn có người quen trong giới ấy" }
         - weight: 2
           bad: true
-          text: "Món tiền bị nhận rồi chìm nghỉm, còn vụ việc thì ra trước tòa với thêm một tội đưa hối lộ. Án tuyên dài, và bạn không còn ai để hỏi lại."
+          text: "Tiền vào túi họ rồi mất hút, còn bạn ra trước vành móng ngựa với thêm tội đưa hối lộ. Án tuyên dài dằng dặc, chẳng còn ai để đòi lại."
           effects: { heat: -20, happiness: -16, relations: -6, power: -16, renown: -7, money: -1.0 }
           deeds: [bribery]
           facts: { set: [in_prison], set_values: { sentence: long } }
@@ -83,9 +83,9 @@
           plan: { event: prison_release, in_years: 5 }
 
 - id: prison_release
-  status: draft
+  status: reviewed
   title: "Ngày ra khỏi cổng"
-  text: "Cánh cổng mở ra theo đúng ngày ghi trong giấy. Bạn cầm gói đồ nhỏ của mình, bước ra ngoài giữa ánh sáng chói đến chảy nước mắt."
+  text: "Đúng ngày mãn hạn, cánh cổng nặng nề mở ra. Bạn ôm bọc đồ nhỏ bước ra ngoài, nắng gắt chói đến cay mắt."
   when: "in_prison"
   scene: [day]
   weight: 1
@@ -107,7 +107,7 @@
           facts: { clear: [in_prison], set: [served_time] }
 
 - id: prison_parole
-  status: draft
+  status: reviewed
   title: "Buổi xét giảm án"
   text: "Người phụ trách gọi bạn lên xét hồ sơ. Những năm qua của bạn được đem ra cân nhắc từng trang một."
   when: 'in_prison && facts.sentence in ["medium", "long"]'
@@ -116,7 +116,7 @@
   once: true
   outcomes:
     - weight: 1
-      text: "Hồ sơ chăm chỉ và ít vi phạm của bạn được ghi nhận. Bạn được ra sớm hơn ngày ghi trong án, và nhận giấy ra cổng với đôi tay còn run."
+      text: "Những năm cải tạo tốt giúp bạn được xét giảm án. Bạn nhận giấy ra cổng sớm, hai tay vẫn còn run."
       effects: { happiness: 8, health: 2, relations: 1 }
       facts: { clear: [in_prison], set: [served_time] }
       odds:
@@ -130,7 +130,7 @@
 # --- Life behind bars -------------------------------------------------------------------------------------------------
 
 - id: prison_yard
-  status: draft
+  status: reviewed
   title: "Giờ ra sân"
   text: "Mỗi ngày có một lúc được ra khoảng sân hẹp. Người ta chia nhau từng góc, người ngồi, người đi vòng, người đứng nhìn bầu trời."
   when: "in_prison"
@@ -147,7 +147,7 @@
       label: "Ngồi một góc, lặng lẽ nhìn"
       outcomes:
         - weight: 1
-          text: "Bạn nhìn mảnh trời vuông trên đầu cho đến khi hết giờ. Chẳng nghĩ được gì, mà thấy lòng yên hơn một chút."
+          text: "Bạn ngước nhìn mảnh trời vuông trên đầu cho đến khi hết giờ. Đầu óc trống rỗng, nhưng ngực nhẹ đi đôi chút."
           effects: { happiness: 1 }
     - id: mix
       label: "Làm quen với những người quanh sân"
@@ -161,7 +161,7 @@
           effects: { relations: -2, happiness: -2 }
 
 - id: prison_cellmate
-  status: draft
+  status: reviewed
   title: "Người cùng buồng"
   text: "Một người mới được xếp vào chỗ nằm cạnh bạn. Họ im lặng mấy hôm đầu, rồi bắt đầu kể về mình."
   when: "in_prison"
@@ -178,7 +178,7 @@
           figures: [{ role: friend }]
         - weight: 1
           bad: true
-          text: "Họ lợi dụng lòng tốt của bạn, vay mượn mãi rồi lặng lẽ xa dần. Bạn thấy mình ngây thơ."
+          text: "Họ lợi dụng lòng tốt, vay mượn hết lần này đến lần khác rồi lờ đi. Bạn tự trách mình quá nhẹ dạ."
           effects: { happiness: -2, relations: -1, money: -0.02 }
     - id: distance
       label: "Giữ khoảng cách, ít nói"
@@ -188,7 +188,7 @@
           effects: { happiness: -1 }
 
 - id: prison_work_detail
-  status: draft
+  status: reviewed
   title: "Việc trong trại"
   text: "Người phụ trách giao cho bạn một suất việc trong trại. Công việc nặng nhọc và lặp đi lặp lại, đổi lại là chút tiền công và một lý do để dậy mỗi sáng."
   when: "in_prison"
@@ -199,7 +199,7 @@
       label: "Làm cẩn thận, đều tay"
       outcomes:
         - weight: 3
-          text: "Bạn làm xong phần việc mỗi ngày đều đặn. Tay nghề lên dần, người phụ trách cũng ghi nhận trong sổ."
+          text: "Ngày nào bạn cũng làm xong phần việc đều đặn. Tay nghề cứng lên, người phụ trách cũng đánh dấu tốt vào sổ."
           effects: { health: -1, happiness: 1, money: 0.02 }
           skills: { craft: 1 }
         - weight: 1
@@ -218,7 +218,7 @@
           effects: { happiness: -2, renown: -1 }
 
 - id: prison_family_news
-  status: draft
+  status: reviewed
   title: "Thư và người thăm"
   text: "Có người nhắn tới thăm hoặc gửi cho bạn một bức thư. Chữ trong thư ngắn, nhưng bạn đọc đi đọc lại đến thuộc lòng."
   when: "in_prison && relations >= 15"
@@ -229,7 +229,7 @@
       label: "Viết thư trả lời, dặn dò từng điều"
       outcomes:
         - weight: 3
-          text: "Bạn viết cho họ cẩn thận, hứa sẽ giữ mình. Những dòng hồi âm sau đó làm bạn thấy mình chưa bị bỏ rơi."
+          text: "Bạn nắn nót viết thư hồi âm, dặn dò từng chuyện và hứa sẽ giữ mình. Nhận được thư trả lời, bạn thấy mình chưa bị bỏ lại phía sau."
           effects: { happiness: 3, relations: 2 }
         - weight: 1
           bad: true
@@ -239,13 +239,13 @@
       label: "Từ chối gặp, không muốn họ thấy mình thế này"
       outcomes:
         - weight: 1
-          text: "Bạn nhờ người nhắn lại rằng mình ổn. Quay vào buồng, bạn ngồi rất lâu không nói gì."
+          text: "Bạn nhờ người nhắn lại mình vẫn ổn. Quay vào buồng, bạn ngồi lặng rất lâu."
           effects: { happiness: -3, relations: -2 }
 
 - id: prison_learn
-  status: draft
+  status: reviewed
   title: "Học lấy một điều"
-  text: "Trong trại có một chỗ để sách cũ và vài người chịu chỉ nhau nghề. Thời gian ở đây nhiều đến mức chẳng ai còn lý do để nói mình không có lúc học."
+  text: "Trong trại có góc sách cũ và vài người chịu truyền nghề. Thời gian ở đây thừa mứa, chẳng thiếu lúc để học."
   when: "in_prison"
   scene: [day]
   weight: 3
@@ -259,7 +259,7 @@
           skills: { scholarship: 2 }
           deeds: [study]
         - weight: 1
-          text: "Sách ít, bạn đọc đi đọc lại cùng mấy cuốn. Nhưng lần nào cũng thấy thêm một ý mới."
+          text: "Sách ít, bạn đọc đi đọc lại mấy cuốn cũ, lần nào cũng vỡ ra thêm một ý mới."
           effects: { knowledge: 1, happiness: 1 }
           skills: { scholarship: 1 }
     - id: trade
@@ -282,9 +282,9 @@
           effects: { happiness: -2, health: -1 }
 
 - id: prison_recruit
-  status: draft
+  status: reviewed
   title: "Lời rủ rê trong trại"
-  text: "Một nhóm người có tiếng trong trại để mắt tới bạn. Họ không ép buộc gì, chỉ bảo rằng ở đây có người che chắn thì sống dễ hơn."
+  text: "Một nhóm có máu mặt trong trại để mắt tới bạn. Họ không ép, chỉ bảo ở chốn này có người chống lưng vẫn dễ thở hơn."
   when: "in_prison && underworld >= 10"
   scene: [night]
   heavy: [violence]
@@ -314,7 +314,7 @@
           effects: { happiness: -3, health: -2 }
 
 - id: prison_fight
-  status: draft
+  status: reviewed
   title: "Cuộc ẩu đả trong buồng"
   text: "Một câu cãi vặt về chỗ nằm và phần ăn trong buồng bỗng biến thành xô đẩy. Người ta dạt ra thành vòng quanh bạn."
   when: "in_prison"
@@ -326,7 +326,7 @@
       label: "Lùi lại, xin lỗi cho yên chuyện"
       outcomes:
         - weight: 3
-          text: "Bạn nuốt giận cúi đầu. Chuyện êm đi, dù mấy ngày sau bạn vẫn thấy hổ thẹn."
+          text: "Bạn nuốt giận xuống nước. Cuộc cãi vã lắng xuống, nhưng mấy hôm liền bạn không dám ngẩng mặt nhìn ai."
           effects: { happiness: -2, renown: -1 }
         - weight: 1
           bad: true
@@ -353,9 +353,9 @@
           effects: { happiness: -1, relations: -2 }
 
 - id: prison_illness
-  status: draft
+  status: reviewed
   title: "Cơn sốt trong buồng"
-  text: "Trong buồng chật chội, một cơn sốt lan từ người này sang người khác. Đến lượt bạn thấy người nóng rực, đầu óc quay cuồng."
+  text: "Trong buồng giam chật chội, cơn sốt lan từ người này sang người khác. Chẳng mấy chốc, trán bạn nóng hầm hập, đầu óc quay cuồng."
   when: "in_prison"
   scene: [night]
   weight: 2
@@ -382,7 +382,7 @@
           effects: { health: -8, happiness: -3 }
 
 - id: prison_guard_bribe
-  status: draft
+  status: reviewed
   title: "Người canh ngỏ ý"
   text: "Một người canh lân la hỏi bạn có cần gì không. Ai cũng hiểu thứ đó không miễn phí."
   when: "in_prison"
@@ -409,7 +409,7 @@
           effects: { happiness: -1, renown: 1 }
 
 - id: prison_school_session
-  status: draft
+  status: reviewed
   title: "Buổi học trong trại"
   text: "Trong trại có người tổ chức một buổi học cho những ai muốn. Không bắt buộc, nhưng ai đi sẽ được ghi nhận."
   when: "in_prison && year >= 1900"
@@ -435,7 +435,7 @@
           effects: { happiness: -1 }
 
 - id: prison_news_outside
-  status: draft
+  status: reviewed
   title: "Tin từ bên ngoài"
   text: "Một mẩu tin từ bên ngoài lọt vào trại, qua người đến thăm, tờ giấy cũ hay lời kể của người mới vào. Cả buồng bu lại nghe."
   when: "in_prison"
@@ -446,11 +446,11 @@
       label: "Hỏi cho ra lẽ, muốn biết thêm"
       outcomes:
         - weight: 2
-          text: "Bạn nghe kỹ từng chi tiết. Thế giới bên ngoài vẫn quay, và lần đầu sau bao ngày bạn thấy mình muốn trở lại với nó."
+          text: "Bạn hỏi dò từng chi tiết. Ngoài kia cuộc sống vẫn trôi, lòng bạn bỗng dấy lên nỗi khao khát được trở về."
           effects: { knowledge: 1, happiness: 1 }
         - weight: 1
           bad: true
-          text: "Tin xấu chen vào giữa chuyện. Có điều gì đó ở nhà đã đổi mà bạn không thể làm gì được, và đêm ấy bạn thức trắng."
+          text: "Tin dữ bất ngờ xen vào câu chuyện. Ở nhà đã xảy ra biến cố mà bạn bó tay không làm gì được; đêm ấy bạn thức trắng."
           effects: { happiness: -4, relations: -1 }
     - id: shut_out
       label: "Quay đi, không muốn nghe"
@@ -460,7 +460,7 @@
           effects: { happiness: -1 }
 
 - id: prison_festival
-  status: draft
+  status: reviewed
   title: "Ngày lễ sau song sắt"
   text: "Hôm nay bên ngoài có ngày lễ. Trong trại, bữa ăn được thêm một món và người canh nới lỏng giờ giấc."
   when: "in_prison"
@@ -483,9 +483,9 @@
 # --- After release ----------------------------------------------------------------------------------------------------
 
 - id: prison_after_job
-  status: draft
+  status: reviewed
   title: "Câu hỏi về quá khứ"
-  text: "Nơi tuyển người hỏi bạn đã từng làm gì suốt những năm qua. Giữa hai bên là một khoảng trống mà ai cũng thấy rõ."
+  text: "Chủ chỗ làm hỏi bạn đã làm gì suốt mấy năm qua. Khoảng trống trong lời kể rõ mồn một giữa hai người."
   when: "facts.served_time && !in_prison && age >= 18"
   scene: [day]
   weight: 3
@@ -519,7 +519,7 @@
           deeds: [fraud]
 
 - id: prison_after_family
-  status: draft
+  status: reviewed
   title: "Người nhà đón về"
   text: "Bạn đứng trước cửa nhà mình, không biết có nên gõ không. Những năm xa cách đã để lại ở cả hai phía nhiều điều chưa nói."
   when: "facts.served_time && !in_prison && age >= 18"
@@ -547,9 +547,9 @@
           effects: { happiness: -2, relations: -1 }
 
 - id: prison_after_old_ties
-  status: draft
+  status: reviewed
   title: "Người cũ tìm đến"
-  text: "Có người trong nhóm cũ nhắn lời, rằng bạn vừa ra ngoài là họ biết ngay. Họ hẹn gặp và nói vẫn còn một chỗ cho bạn."
+  text: "Người trong nhóm cũ đánh tiếng, bảo bạn vừa ra trại là họ hay ngay. Họ hẹn gặp, nói vẫn chừa sẵn một chỗ cho bạn."
   when: "facts.served_time && !in_prison && age >= 18 && underworld >= 10"
   scene: [night]
   weight: 3
@@ -571,7 +571,7 @@
       label: "Từ chối, cắt đứt liên lạc"
       outcomes:
         - weight: 2
-          text: "Bạn lắc đầu, nói rõ rằng mình không quay lại. Họ nhìn bạn một lúc rồi để bạn đi."
+          text: "Bạn lắc đầu, nói thẳng mình không quay lại nữa. Họ nhìn bạn một lúc rồi để bạn đi."
           effects: { underworld: -4, heat: -6, happiness: 2 }
         - weight: 1
           bad: true
@@ -579,7 +579,7 @@
           effects: { underworld: -4, happiness: -3, relations: -1 }
 
 - id: prison_after_fresh_start
-  status: draft
+  status: reviewed
   title: "Bắt đầu lại"
   text: "Bạn ngồi nghĩ về những ngày sắp tới. Quá khứ không xóa được, nhưng phần còn lại của đời mình thì vẫn chưa viết xong."
   when: "facts.served_time && !in_prison && age >= 18"

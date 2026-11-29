@@ -41,11 +41,11 @@
 # so most Lives that meet it keep their Faith. Draft: only a human approves.
 
 - id: conversion_asatru_reenactment
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [day, fire]
   title: Hội tái hiện thời Viking
-  text: Một người quen rủ bạn tới hội tái hiện thời Viking. Người ta dựng lều vải, rèn rìu và kể chuyện thần Odin bên đống lửa, có người còn rót rượu mời các vị thần thật.
+  text: Một người quen rủ bạn đi hội tái hiện thời Viking. Người ta dựng lều vải, rèn rìu, kể chuyện thần Odin bên đống lửa; có người còn rót rượu khấn thần thật.
   when: "age >= 16 && age <= 55 && year >= 1975 && territory in ['uk', 'usa'] && faith != 'other'"
   once: true
   weight: 1.2
@@ -61,7 +61,7 @@
           odds:
             - { when: devotion >= 60, mult: 0.3, why: đức tin cũ của bạn còn sâu }
         - weight: 2
-          text: Bạn đứng xem hết buổi tế, thấy đẹp mà không thấy mình thuộc về đó. Bạn chỉ mang về một chiếc vòng da làm kỷ niệm.
+          text: Bạn đứng xem hết buổi tế, thấy lạ mà lòng vẫn dửng dưng. Cuối buổi, bạn chỉ mang về chiếc vòng da làm kỷ niệm.
           effects: { happiness: 1 }
     - id: just_watch
       label: Chỉ xem cho vui rồi về
@@ -71,7 +71,7 @@
           effects: { happiness: 1 }
 
 - id: conversion_asatru_sagas
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [desk, night]
   title: Những cuốn sử thi Bắc Âu
@@ -81,7 +81,7 @@
   weight: 1
   choices:
     - id: seek_believers
-      label: Tìm những người vẫn còn thờ các vị thần ấy
+      label: Tìm những người còn thờ thần cổ
       when: "year >= 1972 && territory in ['uk', 'usa']"
       outcomes:
         - weight: 1
@@ -102,11 +102,11 @@
           effects: { knowledge: 1, happiness: 1 }
 
 - id: conversion_asatru_midwinter
-  status: draft
+  status: reviewed
   sensitive: true
   scene: [night, winter, snow, fire]
   title: Lễ tế giữa mùa đông
-  text: Một người bạn mời bạn tới buổi tế giữa mùa đông của nhóm họ. Họ thắp lửa đón ngày dài trở lại, rót rượu mời tổ tiên và các vị thần cổ, rồi chuyền nhau chiếc sừng rượu.
+  text: Một người bạn mời bạn dự lễ tế giữa mùa đông của nhóm. Họ thắp lửa đón ngày dài trở lại, khấn tổ tiên và các vị thần cổ rồi chuyền tay nhau chiếc sừng rượu.
   when: "age >= 18 && age <= 70 && year >= 1990 && territory in ['uk', 'usa'] && faith != 'other'"
   once: true
   weight: 1

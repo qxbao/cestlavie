@@ -7,10 +7,10 @@
 # ---------------------------------------------------------------- christian
 
 - id: faith_life_christian_sunday_shift
-  status: draft
+  status: reviewed
   sensitive: true
   title: "Ca làm ngày Chủ nhật"
-  text: "Chủ xưởng xếp bạn vào ca sáng Chủ nhật, đúng giờ lễ ở nhà thờ. Người làm cùng ca ai cũng cần tiền công."
+  text: "Chủ xưởng xếp bạn làm ca sáng Chủ nhật, trùng đúng giờ lễ nhà thờ. Người làm cùng ca ai cũng cần tiền công."
   when: 'faith == "christian" && age >= 18 && age <= 60'
   scene: [day]
   weight: 6
@@ -20,17 +20,17 @@
       label: "Xin đổi ca cho kịp giờ lễ"
       outcomes:
         - weight: 2
-          text: "Một đồng nghiệp nhận đổi ca, hẹn bạn trả lại vào tuần sau. Bạn đi lễ, lòng nhẹ nhõm hẳn."
+          text: "Một người cùng ca nhận đổi, hẹn tuần sau bạn làm bù. Bạn kịp giờ lễ nhà thờ, bước ra nhẹ nhõm."
           effects: { devotion: 3, relations: 1 }
         - weight: 1
           bad: true
-          text: "Chủ xưởng gạt đi và trừ của bạn nửa ngày công vì làm phiền việc xếp ca."
+          text: "Chủ xưởng gạt phắt, còn trừ nửa ngày công vì tội làm rối lịch ca."
           effects: { devotion: 1, money: -0.2, relations: -1 }
     - id: take_shift
-      label: "Nhận ca, đọc kinh tại nhà vào buổi tối"
+      label: "Nhận ca, tối đọc kinh ở nhà"
       outcomes:
         - weight: 1
-          text: "Tối về bạn đọc kinh một mình. Bù lại, cuối tuần bạn lĩnh thêm một khoản tiền công."
+          text: "Tối về, bạn tự đọc kinh một mình. Đổi lại, cuối tuần lĩnh thêm một khoản tiền công."
           effects: { devotion: -2, money: 0.2 }
 
 - id: faith_life_christian_mixed_wedding
