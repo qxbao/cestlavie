@@ -16,7 +16,7 @@ is reachable from the app over the Compose network.
 1. Confirm that `.github/workflows/cd.yml` is present and enabled. The
    repository's Bint hook protects workflow files.
 2. In GitHub's runner settings, check that `RPiCestLaVie` is online with the
-   `cestlavie` label. The service runs as `admin` on the Pi.
+   `cestlavie` label.
 3. On the Pi, check `~/qxbao/cestlavie/.env` against
    `deploy/.env.example`. The file contains a generated hex password. Keep it
    with the database volume because Postgres uses it when initializing the
