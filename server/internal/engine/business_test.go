@@ -53,7 +53,7 @@ func TestBusinessFromPlanRowReplays(t *testing.T) {
 			continue // this Life died or found nothing it could pay for: another seed
 		}
 		for _, a := range life.Investments().Businesses[0].Actions {
-			if a.Verb == "hire" && a.Enabled {
+			if a.Verb == "expand" && a.Enabled {
 				if _, err := life.Choose(a.ChoiceID); err != nil {
 					t.Fatal(err)
 				}
@@ -117,7 +117,7 @@ func TestSmallShopSellsOnlyFittingsAndStock(t *testing.T) {
 			continue
 		}
 		b := life.Investments().Businesses[0]
-		if b.Size != 1 || b.Staff != 0 {
+		if b.Scale != 1 || b.Staff != 0 {
 			continue
 		}
 		for _, a := range b.Actions {
@@ -130,6 +130,92 @@ func TestSmallShopSellsOnlyFittingsAndStock(t *testing.T) {
 		}
 	}
 	t.Fatal("no seed opened a one-person shop")
+}
+
+// Mở rộng multiplies Scale by business_rules.expand_factor (half the step when it falls short) and locks both scale
+// actions for the rest of the year with a reason; the next year Thu hẹp divides Scale back and pays money out
+// (ADR 0021).
+func TestBusinessScalesUpAndDown(t *testing.T) {
+	t.Parallel()
+	c := shippedBundle(t)
+	rules := c.Investment.BusinessRules
+	birth := engine.Birth{Year: 1985, Territory: "usa"}
+	action := func(b engine.BusinessHolding, verb string) engine.BusinessAction {
+		for _, a := range b.Actions {
+			if a.Verb == verb {
+				return a
+			}
+		}
+		t.Fatalf("no %s action", verb)
+		return engine.BusinessAction{}
+	}
+	for seed := uint64(1); seed <= 60; seed++ {
+		life, err := engine.Start(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var p played
+		p.live(t, life, 22)
+		i := slices.IndexFunc(life.Investments().Options, func(o engine.SpendOption) bool { return o.ID == "explore_business" })
+		if life.Status() == engine.Dead || i < 0 {
+			continue
+		}
+		if _, err := life.Choose(life.Investments().Options[i].ChoiceID); err != nil {
+			t.Fatal(err)
+		}
+		p = played{}
+		p.live(t, life, 24)
+		if life.Status() == engine.Dead || len(life.Investments().Businesses) == 0 {
+			continue
+		}
+		b := life.Investments().Businesses[0]
+		if b.Scale <= 1 {
+			if a := action(b, "shrink"); a.Enabled || a.Reason != rules.Locked.Smallest {
+				t.Fatalf("Thu hẹp of a one-person shop = %v %q, want locked with %q", a.Enabled, a.Reason, rules.Locked.Smallest)
+			}
+		}
+		grow := action(b, "expand")
+		if !grow.Enabled {
+			continue
+		}
+		before := b.Scale
+		if _, err := life.Choose(grow.ChoiceID); err != nil {
+			t.Fatal(err)
+		}
+		b = life.Investments().Businesses[0]
+		full, half := before*rules.ExpandFactor, before*(1+(rules.ExpandFactor-1)/2)
+		if math.Abs(b.Scale-full) > 1e-9 && math.Abs(b.Scale-half) > 1e-9 {
+			t.Fatalf("Mở rộng took Scale %.3f to %.3f, want %.3f or %.3f", before, b.Scale, full, half)
+		}
+		for _, verb := range []string{"expand", "shrink"} {
+			if a := action(b, verb); a.Enabled || a.Reason != rules.Locked.ScaledThisYear {
+				t.Fatalf("%s after Mở rộng = %v %q, want locked with %q", verb, a.Enabled, a.Reason, rules.Locked.ScaledThisYear)
+			}
+		}
+		life.Advance()
+		for life.Status() != engine.Dead && life.Pending() != nil {
+			if _, err := life.Choose(life.Pending().Choices[0].ID); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if life.Status() == engine.Dead || len(life.Investments().Businesses) == 0 {
+			continue
+		}
+		b = life.Investments().Businesses[0]
+		shrink, scale, savings := action(b, "shrink"), b.Scale, life.Money().Savings
+		if !shrink.Enabled {
+			continue
+		}
+		if _, err := life.Choose(shrink.ChoiceID); err != nil {
+			t.Fatal(err)
+		}
+		b = life.Investments().Businesses[0]
+		if want := max(1, scale/rules.ExpandFactor); math.Abs(b.Scale-want) > 1e-9 || life.Money().Savings <= savings {
+			t.Fatalf("Thu hẹp: Scale %.3f -> %.3f (want %.3f), savings %.0f -> %.0f (want more)", scale, b.Scale, want, savings, life.Money().Savings)
+		}
+		return
+	}
+	t.Fatal("no seed opened, grew and shrank a business")
 }
 
 // Spend & invest carries exact deltas, a group key per variant and the "Lối sống" settings, all replayable.

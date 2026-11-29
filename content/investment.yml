@@ -116,8 +116,17 @@ business_bans:
 
 business_rules:
   max_stakes: 2
-  leading_size: 5
-  stages: ["Cửa tiệm nhỏ", "Cơ sở có người làm", "Công ty", "Công ty lớn", "Hãng dẫn đầu"]
+  # Scale (ADR 0021): a number that grows and shrinks by factors; a one-person shop is 1. The stages are its display
+  # bands. A leading firm (from leading_scale) halves its closure risk and no recession closes it.
+  leading_scale: 12
+  stages:
+    - {from: 1, name: "Cửa tiệm nhỏ"}
+    - {from: 1.5, name: "Cơ sở có người làm"}
+    - {from: 3, name: "Công ty"}
+    - {from: 6, name: "Công ty lớn"}
+    - {from: 12, name: "Hãng dẫn đầu"}
+    - {from: 40, name: "Tập đoàn"}
+    - {from: 200, name: "Tập đoàn đa quốc gia"}
   first_year_closure: 1.8
   recession_closure: 1.7
   leading_closure: 0.5
@@ -128,7 +137,16 @@ business_rules:
   education_cut: 0.2
   staff_wage: 0.3
   staff_capacity: 0.75
-  staff_per_size: 2
+  staff_per_scale: 2
+  hire_scale: 1.5
+  expand_factor: 1.5
+  expand_cost: 0.5
+  expand_shortfall: 0.15
+  shrink_recovery: 0.5
+  shrink_closure: 0.6
+  shrink_from: 2
+  expand_refund: 0.5
+  profit_multiple: 2.5
   part_time: 0.6
   sell_rate: 0.85
   close_recovery: 0.3
@@ -155,7 +173,7 @@ business_rules:
     - "Cả năm {title} vất vả, lãi mỏng hơn bạn nghĩ."
     - "Giá nguyên liệu tăng khiến {title} gần như không còn lãi."
   # The yearly closure roll reads last year's result, and a business past its first year gets a year of warning
-  # (trouble) before a second failed roll in a row closes it: the player can still sell, borrow or hire.
+  # (trouble) before a second failed roll in a row closes it: the player can still sell, borrow or shrink.
   good_year_closure: 0.4
   hard_year_closure: 1.5
   trouble:
@@ -164,6 +182,34 @@ business_rules:
   recovered:
     - "{title} đã qua cơn khó, khách dần quay lại."
     - "Sau một năm chật vật, {title} đứng vững trở lại."
+  expanded:
+    - "Bạn mở rộng {title}: thêm chỗ, thêm người, thêm mối hàng."
+    - "Bạn cho {title} lớn thêm một bậc: thuê thêm người, nhận thêm đơn hàng."
+  expanded_short:
+    - "Bạn bỏ tiền mở rộng {title}, nhưng khách không tăng như mong đợi: cơ sở chỉ lớn thêm được một chút."
+  shrunk:
+    - "Bạn thu hẹp {title}: cho bớt người nghỉ, trả bớt mặt bằng và thu về một phần tiền vốn."
+  forced_shrink:
+    - "Năm nay {title} hụt hơi: bạn phải cho bớt người nghỉ và đóng bớt một phần để giữ lấy phần còn lại."
+    - "Một mối hàng lớn bỏ đi, {title} phải co lại cho vừa với số khách còn lại."
+  closed_after:
+    good:
+      - "Dù năm qua đắt hàng, {title} vẫn sập: tiền hàng chưa thu về mà nợ nhà cung cấp đã đến hạn."
+      - "Năm qua {title} bán chạy, nhưng bạn nhập hàng quá tay; một khoản nợ lớn bị đòi gấp và cơ sở phải đóng cửa."
+    hard:
+      - "Sau một năm ế ẩm, {title} cạn vốn và phải đóng cửa."
+      - "Khách thưa dần từ năm trước, đến năm nay {title} không trụ nổi nữa nên phải đóng cửa."
+    plain:
+      - "Một đối thủ lớn mở ngay trong vùng, {title} mất dần khách và phải đóng cửa."
+      - "Chủ nhà đòi lại mặt bằng, {title} không tìm được chỗ mới nên phải đóng cửa."
+  refund_text: "Một phần tiền vừa bỏ ra mở rộng được trả lại."
+  locked:
+    scaled_this_year: "Năm nay đã mở rộng hoặc thu hẹp rồi."
+    no_savings: "Tiền dành dụm chưa đủ."
+    smallest: "Cơ sở đã nhỏ nhất rồi."
+    pledged: "Cơ sở đang thế chấp để vay tiền."
+    no_lender: "Lúc này không có nơi nào cho vay."
+    stakes_full: "Bạn đang lo đủ số cơ nghiệp mình gánh nổi, không mở thêm được."
   first_year_failure:
     - "Mở cửa được vài tháng, {title} vắng khách đến mức bạn đành đóng cửa."
     - "Vài tháng sau ngày khai trương, tiền vốn cạn dần và {title} phải ngừng hoạt động."

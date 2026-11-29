@@ -90,7 +90,7 @@ func (l *Life) officeGates(row *content.OfficeRow) []officeTarget {
 			continue
 		}
 		open := g.Business && slices.ContainsFunc(l.investment.businesses, func(b ownedBusiness) bool {
-			return b.Size >= l.c.Investment.BusinessRules.LeadingSize
+			return b.Scale >= l.c.Investment.BusinessRules.LeadingScale
 		})
 		if job := l.work.job; job != nil && l.work.rank == len(job.Ranks)-1 && slices.Contains(g.Occupations, job.ID) {
 			open = true

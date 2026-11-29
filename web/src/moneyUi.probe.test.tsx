@@ -35,8 +35,8 @@ const holdings = create(InvestmentViewSchema, {
     { id: "bicycle", title: "Xe đạp", transport: "Đi xe đạp", value: 24 },
   ],
   businesses: [
-    { id: "brick_kiln", title: "Lò gạch", size: 2, value: 100, lastProfit: 19 },
-    { id: "gambling_den", title: "Sòng bạc ngầm", dark: true, size: 3, value: 160, lastProfit: -23 },
+    { id: "brick_kiln", title: "Lò gạch", scale: 2, value: 100, lastProfit: 19 },
+    { id: "gambling_den", title: "Sòng bạc ngầm", dark: true, scale: 3, value: 160, lastProfit: -23 },
   ],
   habits: [{ id: "tobacco", title: "Hút thuốc", addicted: true }],
   options: [
