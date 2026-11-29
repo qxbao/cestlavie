@@ -38,6 +38,8 @@
 .decision-option:enabled:active,
 .decision-option[data-pressed="true"] { transform: scale(0.96); }
 .decision-option:disabled { opacity: 0.55; }
+/* While the answer is on its way the pressed option stays lit, so the player sees what was taken. */
+.decision-option[data-pressed="true"]:disabled { opacity: 1; box-shadow: inset 0 0 0 2px var(--skin-accent); }
 .decision-badge {
   flex: none; display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 999px;
   font-family: var(--font-pixel); font-size: 1.15rem; line-height: 1;

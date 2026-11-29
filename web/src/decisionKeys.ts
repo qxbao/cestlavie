@@ -1,6 +1,7 @@
 import type { KeyboardEvent } from "react";
 
-const choiceKeys = ["1", "2", "3", "4"];
+// Every option of a card gets a number key (a card can offer up to six or more).
+const choiceKeys = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
 
 export function decisionKey(index: number): string | undefined {
   return choiceKeys[index];
