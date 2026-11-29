@@ -570,7 +570,9 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
 
   const beforeAuto = [...fake.chosen];
   const startAuto = () => fireEvent.click(screen.getByRole("button", { name: "Tự động" }));
-  clock.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] });
+  // Date too: the year clock measures an interrupted stretch with Date.now(), so on a slow runner real time would leak
+  // into the fake one and end a year early.
+  clock.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] });
   const random = clock.spyOn(Math, "random").mockReturnValue(0.75);
   try {
     startAuto();
