@@ -22,8 +22,11 @@ not confined.
 - every household Figure is apart (`apart_from`, ADR 0012), so the household caption, the scene and the attachment
   fade follow without new code;
 - the job board is closed (no offers, no applications);
-- the random draw, the defining (major) events and the Moments take only the cards whose `when` names the
-  confinement condition (`in_prison` / `in_service`, or the fact of the same name);
+- the random draw and the Moments take only the cards whose `when` names the confinement condition (`in_prison` /
+  `in_service`, or the fact of the same name);
+- defining (major) events still reach a confined Life, because a defining event must reach every Life it touches
+  (ADR 0013 decision 12): a war or a lockdown reaches the cell and the barracks too. A major card that cannot happen
+  there guards itself with `!in_prison` or `!facts.in_service`;
 - a plan that comes due for a card written for the outside waits until the Life is free.
 
 The engine finds the condition in a card's `when` once, at load, so a confined year costs no more than a free one.
