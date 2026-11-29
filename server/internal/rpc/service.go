@@ -15,6 +15,7 @@ import (
 	"net/http"
 	"sort"
 	"strings"
+	"time"
 
 	"connectrpc.com/connect"
 	"github.com/google/uuid"
@@ -62,15 +63,16 @@ type Service struct {
 	accounts *Accounts
 	pool     *pgxpool.Pool // runs multi-step writes in one transaction; nil in tests without a database pool
 	shared   sharedPages   // share pages already built (GetSharedLife)
+	limiter  windowLimiter // per-address limits on the public and row-creating procedures
 }
 
 // NewHandler returns the path and http.Handler of LifeService (with guest auth attached).
 func NewHandler(q *store.Queries, c *content.Bundle, accounts ...*Accounts) (string, http.Handler) {
-	s := &Service{q: q, c: c}
+	s := &Service{q: q, c: c, limiter: windowLimiter{now: time.Now}}
 	if len(accounts) > 0 && accounts[0] != nil {
 		s.accounts, s.pool = accounts[0], accounts[0].pool
 	}
-	return cestlaviev1connect.NewLifeServiceHandler(s, connect.WithInterceptors(hideInternal(), s.auth()),
+	return cestlaviev1connect.NewLifeServiceHandler(s, connect.WithInterceptors(hideInternal(), rateLimit(&s.limiter), s.auth()),
 		connect.WithReadMaxBytes(maxRequestBytes), connect.WithRecover(recoverPanic))
 }
 
@@ -547,8 +549,7 @@ func (s *Service) loadRow(ctx context.Context, id string) (store.Life, error) {
 			return store.Life{}, err
 		}
 		if row.ContentVersion != s.c.Version {
-			return store.Life{}, connect.NewError(connect.CodeFailedPrecondition,
-				errors.New("the Life was created with a different content version and cannot be reproduced"))
+			return store.Life{}, connect.NewError(connect.CodeFailedPrecondition, errUnreproducible)
 		}
 	}
 	return row, nil

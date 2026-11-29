@@ -2,7 +2,7 @@ import { vi } from "./i18n";
 import { play } from "./play/strings";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { Api } from "./api";
+import { isStale, type Api } from "./api";
 import { gentleField } from "./safety";
 import type { ChoiceTaken, Decision, Entry, Figure, InvestmentView, KeptMoment, LifeFact, LifeView, Residence, WorkView, Year } from "./gen/cestlavie/v1/life_pb";
 
@@ -117,6 +117,9 @@ function withEarlierHistoryNotes(residence: Residence, earlier: Residence | unde
  * Pursuit only holds it for the round trip: the server re-simulates the years after the displayed
  * one and the queue is swapped.
  */
+/** The shortest gap between two automatic reopenings of a Soul another tab moved on. */
+const reloadGapMs = 10_000;
+
 export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife?: (id: string) => boolean, online = true) {
   const [life, setLife] = useState<LifeView | null>(null);
   const [snapshot, setSnapshot] = useState<LifeView | null>(null);
@@ -169,6 +172,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const gone = (id?: string) => id !== undefined && id !== openLifeId.current;
   // A choice on its way to the server: a second one (a key press racing auto mode) is not sent before it answers.
   const choosing = useRef(false);
+  // When the last stale answer reopened the Soul: a second one within reloadGapMs shows the error instead of looping.
+  const reloadedAt = useRef(0);
 
   const updateFeedResidence = (year: number, residence?: Residence) => {
     if (!residence) return;
@@ -224,6 +229,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
 
   const advance = useMutation({
     mutationFn: (cursor: Pick<LifeView, "lifeId" | "decisionNo">) => api.advance(cursor),
+    onError: (error, cursor) => {
+      if (!gone(cursor.lifeId)) reopenIfStale(error, () => advance.reset());
+    },
     onSuccess: (res, cursor) => {
       if (gone(cursor.lifeId)) return;
       setLife(res.life ?? null);
@@ -311,6 +319,16 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       open(res);
     },
   });
+  /** Another tab moved the Soul on: read it again from the server instead of asking for a reload. True when it did. */
+  const reopenIfStale = (error: Error, reset: () => void): boolean => {
+    const id = openLifeId.current;
+    if (!id || !isStale(error) || Date.now() - reloadedAt.current < reloadGapMs) return false;
+    reloadedAt.current = Date.now();
+    reset();
+    setAuto(false);
+    resume.mutate(id);
+    return true;
+  };
   const choose = useMutation({
     mutationFn: ({ choiceId }: { choiceId: string; spend?: boolean }) =>
       api.choose({ lifeId: life!.lifeId, decisionNo: life!.decisionNo, choiceId, ...gentleField() }),
@@ -368,7 +386,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         advance.mutate({ lifeId: next.lifeId, decisionNo: next.decisionNo });
       }
     },
-    onError: () => setAuto(false),
+    onError: (error) => {
+      if (!reopenIfStale(error, () => choose.reset())) setAuto(false);
+    },
   });
   const starMoment = useMutation({
     mutationFn: (moment: MomentTarget) => api.starMoment({ lifeId: life!.lifeId, moment }),
@@ -382,6 +402,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         atYear: shownYear.current || (snapshot?.realm ? snapshot.year : snapshot?.money?.year ?? life!.birthYear),
         ...p,
       }),
+    onError: (error) => { reopenIfStale(error, () => setPursuit.reset()); },
     onSuccess: (res, p) => {
       if (gone(res.life?.lifeId)) return;
       // A change of Pursuit is the player's decision: it goes into the ledger like an answered card.
@@ -404,6 +425,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     onSettled: (_res, _err, { action, target }) => {
       if (action === "focus") setWantedFocus((w) => (w?.target === target ? null : w));
     },
+    onError: (error) => { reopenIfStale(error, () => actOnWork.reset()); },
     onSuccess: (res, { action, target }) => {
       if (gone(res.life?.lifeId)) return;
       if (res.outcome.length) setFeed((f) => [...f, { kind: "outcome", entries: res.outcome }]);

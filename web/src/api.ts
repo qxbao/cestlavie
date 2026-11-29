@@ -77,10 +77,17 @@ function failureOf(error: Error): Failure | undefined {
   }
 }
 
+/** The Soul moved on elsewhere (another tab answered first): reading it again is the cure, not an error to show. */
+export function isStale(error: Error): boolean {
+  return failureOf(error) === "stale";
+}
+
 /** The text a failed request shows: its cause when the cause is known, else the action's own `fallback`. */
 export function playerError(error: Error, fallback: string): string {
-  // The server refuses a new Soul once the account holds the most running Souls (rpc.MaxRunningSouls).
-  if (ConnectError.from(error).code === Code.ResourceExhausted) return vi.soulLimit;
+  // The server refuses a new Soul once the account holds the most running Souls (rpc.MaxRunningSouls), and any
+  // public or row-creating call made too often from one address (rpc.perMinute).
+  const exhausted = ConnectError.from(error);
+  if (exhausted.code === Code.ResourceExhausted) return exhausted.rawMessage.startsWith("rate_limited") ? vi.rateLimited : vi.soulLimit;
   const failure = failureOf(error);
   if (failure === "session") return vi.account.sessionFailed;
   return failure ? vi.failure[failure] : fallback;

@@ -21,6 +21,7 @@ export const vi = {
   dismissHint: "Đóng",
   retry: "Thử lại",
   soulLimit: "Bạn đã có đủ 8 Linh hồn đang dở. Xóa bớt một Linh hồn để bắt đầu Linh hồn mới.",
+  rateLimited: "Bạn thao tác hơi nhanh. Chờ một phút rồi thử lại nhé.",
   cancel: "Hủy",
   offline: "Cần kết nối mạng",
   scene: {
