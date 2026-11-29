@@ -132,8 +132,9 @@ function openView(name: RegExp) {
 }
 
 function openSpend() {
-  if (!screen.queryByRole("button", { name: spendLabel })) openView(/^(?:tiền|tài chính|túi tiền)$/iu);
-  fireEvent.click(screen.getByRole("button", { name: spendLabel }));
+  // The Spend & invest button sits both under the Focus pills and in the Money panel: either opens the dialog.
+  if (screen.queryAllByRole("button", { name: spendLabel }).length === 0) openView(/^(?:tiền|tài chính|túi tiền)$/iu);
+  fireEvent.click(screen.getAllByRole("button", { name: spendLabel })[0]!);
   return screen.getByRole("dialog");
 }
 
@@ -385,7 +386,7 @@ test("nhãn chi tiêu tiếng Việt: the opening control uses copy from i18n", 
   await openRun();
   await tick(yearMs);
   const labels = dictionaryStrings(strings).filter((label) => spendLabel.test(label));
-  expect(screen.getByRole("button", { name: (name) => labels.includes(name) })).toBeTruthy();
+  expect(screen.getAllByRole("button", { name: (name) => labels.includes(name) }).length).toBeGreaterThan(0);
 });
 
 test("Perf: hiệu năng đầu vào lớn trong dòng năm có đổi tiền", async () => {

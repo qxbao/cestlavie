@@ -188,6 +188,12 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
           {work && (
             <div className={`panel px-4 py-3 max-lg:order-2 ${active === "feed" ? "" : "hidden lg:block"}`}>
               <FocusChips work={work} age={age} place={place} auto={run.auto} locked={!!investmentCard} pending={run.pendingFocus} onFocus={run.setFocus} />
+              {/* 1in8b keeps "Spend & invest" under the Focus pills: the year's two choices sit together. */}
+              {canSpend && (
+                <button type="button" className="btn btn-outline mt-3" disabled={run.skipping} onClick={run.openSpending}>
+                  <Icon name="spend" />{vi.money.spend}
+                </button>
+              )}
             </div>
           )}
           <div className={`max-lg:order-2 ${active === "feed" ? "" : "hidden lg:block"}`}>

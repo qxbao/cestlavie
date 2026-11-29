@@ -312,6 +312,7 @@ export const vi = {
       business: "Mở cơ nghiệp",
       spend: "Chi tiêu",
       sell: "Bán cơ nghiệp",
+      sellasset: "Bán của cải",
       quit: "Bỏ thói quen",
     },
   },

@@ -195,6 +195,11 @@ func (l *Life) investmentOptions() []SpendOption {
 			}
 		}
 	}
+	// Each asset held can be sold back at the content's rate (the row asks twice, like a business sale).
+	for _, holding := range l.investment.assets {
+		title := strings.ReplaceAll(c.AssetSale.Title, "{asset}", strings.ToLower(holding.def.Title))
+		add("sellasset", holding.def.ID, title, holding.value*c.AssetSale.Rate, false, "", true, content.Effects{})
+	}
 	for _, def := range c.Spends {
 		taken := def.JobSearch && l.searchedIn(env.Year)
 		if def.Available(env) && (taken || l.canSpend(def)) {
@@ -275,6 +280,10 @@ func (l *Life) chooseInvestment(action string) ([]Entry, error) {
 	case "sell":
 		if l.businessIndex(id) >= 0 {
 			return l.chooseBusiness(action, "sell."+id)
+		}
+	case "sellasset":
+		if i := slices.IndexFunc(l.investment.assets, func(a ownedAsset) bool { return a.def.ID == id }); i >= 0 {
+			return []Entry{l.sellAsset(action, i)}, nil
 		}
 	case "assetcredit":
 		for _, def := range l.c.Investment.Assets {
@@ -618,4 +627,20 @@ func (l *Life) advanceInvestments() []Entry {
 		l.updateIncomeRank()
 	}
 	return entries
+}
+
+// sellAsset sells the held asset at index i at the content's rate: it leaves the books at its value and comes back as
+// cash at the sale price, so the Money change is the loss on the sale.
+func (l *Life) sellAsset(action string, i int) Entry {
+	asset := l.investment.assets[i]
+	sale := l.c.Investment.AssetSale
+	l.investment.assets = slices.Delete(l.investment.assets, i, i+1)
+	delete(l.investment.ownedAssets, asset.def.ID)
+	l.investment.value -= asset.value
+	price := asset.value * sale.Rate
+	l.changeMoney(price - asset.value)
+	l.refreshInvestmentYear()
+	name := strings.ToLower(asset.def.Title)
+	return Entry{EventID: action, Title: strings.ReplaceAll(sale.Title, "{asset}", name),
+		Text: strings.ReplaceAll(sale.Text, "{asset}", name), MoneyChange: price - asset.value}
 }

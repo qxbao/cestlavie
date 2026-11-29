@@ -11,7 +11,7 @@ type Option = SpendOption | AfterlifeSpendOption;
 type Group = { key: string; title: string; text: string; options: { option: Option; variant: string }[] };
 
 /** Kinds that are not a purchase: they sit in the closed "Lối sống" disclosure. */
-const WAYS_OF_LIVING = new Set(["sell", "quit"]);
+const WAYS_OF_LIVING = new Set(["sell", "sellasset", "quit"]);
 /** How many rows "Nên làm lúc này" shows before the rest go under "Xem thêm". */
 const FEATURED = 6;
 /** Holdings to buy, not a spend or a plan: they never lead the list. */
@@ -54,10 +54,10 @@ function priceOf(option: Option, unit: string) {
   };
 }
 
-/** A sale, a closure, a move to another Territory or a divorce filing cannot be taken back: the first press asks,
+/** A sale (a business or an asset), a closure, a move to another Territory or a divorce filing cannot be taken back: the first press asks,
  *  the second does it (the same pattern as the Cơ nghiệp card). Content marks such spend rows with `confirm`. */
 const needsSecondTap = (option: Option) =>
-  option.kind === "sell" || option.kind === "quit" || ("confirm" in option && option.confirm);
+  option.kind === "sell" || option.kind === "sellasset" || option.kind === "quit" || ("confirm" in option && option.confirm);
 
 /** What the money lacks for an unaffordable option, in the currency of its price (0 when nothing is missing). */
 function shortfallOf(option: Option): number {

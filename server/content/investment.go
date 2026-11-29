@@ -26,6 +26,16 @@ type Investment struct {
 	BusinessRules BusinessRules `yaml:"business_rules"`
 	// Crisis says when cash loses value (ADR 0013, decision 5); the zero value turns it off.
 	Crisis CrisisRules `yaml:"crisis"`
+	// AssetSale is the player's own sale of an asset it holds (a distress sale under debt is debt.yml's).
+	AssetSale AssetSale `yaml:"asset_sale"`
+}
+
+// AssetSale prices a voluntary asset sale: Rate of the asset's value comes back as cash. Title names the row
+// ("{asset}" is the asset's title in lower case) and Text the ledger line.
+type AssetSale struct {
+	Rate  float64 `yaml:"rate"`
+	Title string  `yaml:"title"`
+	Text  string  `yaml:"text"`
 }
 
 // CrisisRules define a currency or inflation crisis year: the Territory's price level rose by at least Inflation
@@ -278,6 +288,9 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 	if err := decode(raw, &b.Investment); err != nil {
 		bad(err)
 		return
+	}
+	if a := b.Investment.AssetSale; len(b.Investment.Assets) > 0 && (!(a.Rate > 0 && a.Rate <= 1) || a.Title == "" || a.Text == "") {
+		bad(fmt.Errorf("asset_sale needs a rate in (0, 1], a title and a text"))
 	}
 	ids := map[string]bool{}
 	checkID := func(kind, id, title string) {
