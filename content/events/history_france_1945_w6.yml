@@ -1,0 +1,889 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# France, 1945-1975, wave 6: everyday life and the corners the first pass left thin (rationing's end, electricity, the
+# minimum wage, cars and shops, holidays, housing, schools, women's rights, the Algerian war's echoes, 1968). All drafts.
+
+# brief fact history-france-1945-1975-02 (rationing ended in 1949).
+- id: hist_fr_1945_w6_bread_end
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, market_stall, day]
+  title: "Những tờ phiếu cuối cùng"
+  text: "Tiệm bánh dán tờ thông báo ngoài cửa: từ nay mua bánh mì không cần phiếu nữa. Chị chủ tiệm lôi xấp phiếu cũ trong ngăn kéo ra đếm lại rồi bật cười, cả hàng người cười theo."
+  when: 'year == 1949 && age >= 8 && age <= 80 && polity == "french_fourth_republic"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mua hẳn hai ổ chỉ vì được phép mua. Tối ấy cả nhà ăn bánh cho đến no, không ai phải chia từng lát mỏng."
+      effects: { happiness: 2, health: 1 }
+
+# brief fact history-france-1945-1975-17 (the nationalisation of electricity, 1946).
+- id: hist_fr_1945_w6_village_pylon
+  status: draft
+  brief: france/1945-1975
+  scene: [village, day]
+  title: "Cột điện đầu làng"
+  text: "Công ty điện lực quốc gia vừa dựng hàng cột gỗ dọc con đường vào làng. Ai muốn kéo dây về nhà thì phải góp tiền nối, hoặc góp công đào hố, dựng cột."
+  when: 'year >= 1947 && year <= 1956 && age >= 18 && age <= 70 && residence == "rural" && polity == "french_fourth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: pay_line
+      label: "Góp tiền kéo dây về nhà ngay"
+      outcomes:
+        - weight: 1
+          text: "Tối đầu tiên căn bếp sáng suốt từ chiều đến đêm, cả nhà ngồi nhìn nhau mà chưa quen. Hàng xóm kéo sang xem."
+          effects: { money: -0.25, happiness: 3, knowledge: 1 }
+    - id: dig_poles
+      label: "Góp công đào hố, dựng cột cùng xóm"
+      outcomes:
+        - weight: 1
+          text: "Cả xóm làm lụng hết ba ngày liền, tối nào cũng có bữa canh chung. Ngày dây nối xong, người ta vỗ vai bạn khen khỏe."
+          effects: { relations: 3, health: -1, happiness: 1 }
+          deeds: [service]
+    - id: wait
+      label: "Chờ thêm vài mùa nữa"
+      outcomes:
+        - weight: 1
+          text: "Bạn để dành tiền cho việc khác. Mùa đông năm ấy cả nhà vẫn lần mò bằng ngọn đèn dầu, còn nhà bên cạnh sáng cả đêm."
+          effects: { money: 0.05, happiness: -1 }
+
+# brief fact history-france-1945-1975-18 (the minimum wage, 1950).
+- id: hist_fr_1945_w6_smig_1950
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, desk]
+  title: "Mức lương tối thiểu đầu tiên"
+  text: "Từ năm nay nhà nước đặt ra mức lương tối thiểu theo giờ. Trên bảng tin ở chỗ làm có dán con số mới, nhưng phong bì lương của bạn vẫn ghi số cũ, thấp hơn."
+  when: 'year >= 1950 && year <= 1953 && age >= 18 && age <= 60 && occupation != "" && occupation != "army_service" && polity == "french_fourth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: ask_raise
+      label: "Cầm tờ bảng tin lên hỏi ông chủ"
+      outcomes:
+        - weight: 2
+          text: "Ông chủ càu nhàu nhưng cũng tính lại sổ. Tháng sau phong bì dày hơn, đồng nghiệp rủ nhau mời bạn ly rượu vang."
+          effects: { money: 0.15, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Ông chủ nhìn bạn lạnh nhạt cả mấy tuần. Rồi bạn bị chuyển sang ca đêm, ca không ai muốn nhận."
+          effects: { money: 0.05, happiness: -2, relations: -1 }
+    - id: keep_quiet
+      label: "Im lặng nhận phong bì như cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp tờ bảng tin trong ngăn kéo, tự nhủ mai mốt sẽ có người lên tiếng thay. Tối ấy ăn cơm chẳng thấy ngon."
+          effects: { happiness: -1 }
+
+# brief fact history-france-1945-1975-19 (the 4CV, 1946).
+- id: hist_fr_1945_w6_car_credit
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, day]
+  title: "Chiếc xe mua trả góp"
+  text: "Người bán xe cũ ở góc phố bày chiếc 4CV màu xanh nhạt, bảo bạn chỉ cần đặt trước một khoản nhỏ rồi trả dần mỗi tháng. Tiền lương thì bạn biết rõ từng đồng."
+  when: 'year >= 1950 && year <= 1962 && age >= 25 && age <= 55 && occupation != "" && occupation != "army_service" && polity in ["french_fourth_republic", "french_fifth_republic"]'
+  weight: 9
+  once: true
+  choices:
+    - id: buy_car
+      label: "Ký giấy mua xe trả góp"
+      outcomes:
+        - weight: 2
+          text: "Chủ nhật đầu tiên bạn chở người thân ra bờ sông. Chiếc xe nhỏ ồn ào, rung lắc, nhưng ai cũng cười suốt dọc đường."
+          effects: { money: -0.3, happiness: 3, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Chưa đầy nửa năm hộp số hỏng, tiền sửa cộng với khoản trả góp làm túi bạn cạn hẳn."
+          effects: { money: -0.5, happiness: -2 }
+    - id: buy_moped
+      label: "Mua chiếc xe đạp máy rẻ hơn"
+      outcomes:
+        - weight: 1
+          text: "Chiếc xe đạp máy kêu phành phạch đưa bạn đến chỗ làm nhanh gấp đôi. Mưa thì ướt, nhưng không ai đòi tiền trả góp."
+          effects: { money: -0.1, happiness: 1 }
+    - id: save_on
+      label: "Giữ tiền, chưa mua gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn quay lưng với chiếc xe xanh nhạt. Về nhà, bạn gửi thêm vào sổ tiết kiệm rồi lại đạp xe đi làm."
+          effects: { money: 0.05 }
+
+- id: hist_fr_1945_w6_cinema_night
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, night]
+  title: "Rạp chiếu bóng chật kín"
+  text: "Tối thứ Bảy rạp chiếu bóng đầu phố chật ních, người đứng xếp hàng ngoài cửa dài đến tận quán cà phê. Hầu như nhà nào cũng có người đi xem phim mỗi tuần."
+  when: 'year >= 1947 && year <= 1958 && age >= 10 && age <= 60 && polity in ["french_fourth_republic", "french_fifth_republic"]'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn kiếm được chiếc ghế gần giữa phòng. Đèn tắt, cả rạp im phăng phắc, rồi cùng bật cười một lượt."
+      effects: { happiness: 2, money: -0.02 }
+    - weight: 1
+      text: "Bạn ngồi sau lưng một người cao to chắn mất nửa màn ảnh, vậy mà vẫn thích. Ra về cứ nhắc mãi đoạn cuối."
+      effects: { happiness: 1, money: -0.02 }
+
+# brief fact history-france-1945-1975-20 (the Tour de France, 1947).
+- id: hist_fr_1945_w6_tour_passes
+  status: draft
+  brief: france/1945-1975
+  scene: [village, summer, day]
+  title: "Cuộc đua đi ngang làng"
+  text: "Từ sáng sớm người trong làng đã kéo ra bờ rào dọc quốc lộ, mang theo ghế và bánh mì kẹp. Tin lan ra: cuộc đua xe đạp vòng quanh nước Pháp sắp đi ngang qua."
+  when: 'year >= 1947 && year <= 1972 && age >= 6 && age <= 75 && residence == "rural" && polity in ["french_fourth_republic", "french_fifth_republic"]'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Đoàn người phóng vụt qua chỉ trong một phút, chuông xe, tiếng hò reo, bụi mù. Bạn đứng ngẩn ra mãi, rồi cả làng bàn tán đến tận tối."
+      effects: { happiness: 3, relations: 1 }
+    - weight: 1
+      text: "Một tay đua tuột chai nước, bạn nhanh tay chụp lấy. Chai nước ấy được cất trên kệ bếp suốt cả năm."
+      effects: { happiness: 3, renown: 1 }
+
+# brief fact history-france-1945-1975-21 (Poujadism, 1953-1956).
+- id: hist_fr_1945_w6_poujade_petition
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, day, envelope]
+  title: "Tờ kiến nghị chống thuế"
+  text: "Chủ tiệm tạp hóa đầu phố ghé qua, đưa bạn tờ kiến nghị của hội tiểu thương: ngừng nộp thuế, đuổi thanh tra thuế ra khỏi cửa hàng. Ông nói các tiểu thương trong khu đã ký gần hết."
+  when: 'year >= 1953 && year <= 1956 && age >= 25 && age <= 65 && len(businesses) > 0 && polity == "french_fourth_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: sign_refuse
+      label: "Ký tên và ngừng nộp thuế"
+      outcomes:
+        - weight: 2
+          text: "Các tiểu thương kéo nhau đến buổi họp, bạn được vỗ vai. Mấy tháng liền túi tiền đầy hơn, nhưng thư của sở thuế vẫn lặng lẽ chất trong ngăn kéo."
+          effects: { money: 0.15, relations: 2, heat: 2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Thanh tra đến tận nơi, tính cả phạt chậm nộp. Bạn mất gần hết số tiền đã giữ lại, và nhiều người ký cùng bạn quay mặt đi."
+          effects: { money: -0.3, heat: 3, happiness: -2 }
+          deeds: [fraud]
+    - id: pay_taxes
+      label: "Từ chối ký, nộp thuế như thường lệ"
+      outcomes:
+        - weight: 1
+          text: "Chủ tiệm tạp hóa gấp tờ kiến nghị, nhìn bạn lâu rồi bỏ đi. Mấy tuần sau ông chào bạn nhát hơn trước."
+          effects: { relations: -1, money: -0.02 }
+    - id: listen_meeting
+      label: "Chỉ đến nghe diễn thuyết cho biết"
+      outcomes:
+        - weight: 1
+          text: "Phòng họp đông nghẹt, nói nhiều hơn nghe, nhưng bạn hiểu vì sao người ta bực. Bạn ra về chưa ký gì."
+          effects: { knowledge: 1, happiness: -1 }
+
+# brief fact history-france-1945-1975-22 (the cold wave of February 1956).
+- id: hist_fr_1945_w6_frost_1956
+  status: draft
+  brief: france/1945-1975
+  scene: [village, winter, snow]
+  title: "Tháng Hai giá buốt"
+  text: "Đợt rét tháng Hai kéo dài hàng tuần, giếng đóng băng, cây ăn quả nứt toác từ ngọn đến gốc. Người trong làng chỉ còn biết đốt rơm quanh vườn và cầu cho trời ấm lên."
+  when: 'year == 1956 && age >= 12 && age <= 80 && residence == "rural" && polity == "french_fourth_republic"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Cây trái quanh nhà chết gần hết, mùa sau chỉ còn gốc trơ. Bạn chặt củi, đào lại đất, nén lòng làm lại từ đầu."
+      effects: { money: -0.2, happiness: -2, health: -1 }
+    - weight: 1
+      text: "Bạn ủ rơm cả đêm quanh mấy gốc cây, tay tê dại. Cây mất nửa nhưng nửa còn lại vẫn nảy chồi, và hàng xóm đến mượn giống."
+      effects: { money: -0.05, health: -1, relations: 1 }
+
+# brief fact history-france-1945-1975-22 (the Malpasset dam, 1959).
+- id: hist_fr_1945_w6_malpasset_dam
+  status: draft
+  sensitive: true
+  brief: france/1945-1975
+  scene: [western_street, night, flood]
+  title: "Đập vỡ ở Fréjus"
+  text: "Đêm đầu tháng Mười Hai, cả nước nghe tin đập Malpasset ở miền Var vỡ, dòng nước đổ xuống thị trấn Fréjus cuốn theo nhà cửa. Hàng trăm người chết hoặc mất tích, tin tức cứ thế dồn về."
+  when: 'year == 1959 && age >= 14 && age <= 85 && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: donate
+      label: "Gửi tiền vào quỹ cứu trợ nạn nhân"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt vài tờ tiền vào quỹ ở tòa thị chính. Không ai nói nhiều, nhưng người đứng cạnh đều lặng lẽ làm theo."
+          effects: { money: -0.1, relations: 2, happiness: -1 }
+          deeds: [charity]
+    - id: follow_news
+      label: "Ngồi nghe đài, không làm gì thêm"
+      outcomes:
+        - weight: 1
+          text: "Cả đêm bạn theo dõi từng bản tin, nghe tên các khu phố bị cuốn trôi. Sáng ra bạn thấy lòng nặng trĩu mà tay không biết làm gì."
+          effects: { happiness: -2 }
+
+# brief fact history-france-1945-1975-19 (Mission Racine, the Languedoc coast, 1963).
+- id: hist_fr_1945_w6_new_seaside
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, summer, day]
+  title: "Bãi biển mới của miền Nam"
+  text: "Trên dải cát vốn chỉ có muỗi và đầm lầy ở miền Languedoc, nhà nước dựng nên những khu nghỉ mát mới, tòa nhà bê tông hình kim tự tháp mọc giữa nắng. Nhà nào cũng đang xôn xao chuyện đi thử một kỳ nghỉ."
+  when: 'year >= 1966 && year <= 1975 && age >= 6 && age <= 60 && polity == "french_fifth_republic"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Tuần nghỉ trôi qua trong tiếng sóng và mùi kem chống nắng. Da bạn cháy sạm, bụng đầy bánh ngọt, và bạn đã tính chuyện quay lại năm sau."
+      effects: { happiness: 3, health: 1, money: -0.1 }
+    - weight: 1
+      text: "Bê tông còn mới, đường còn lầy, hàng quán chưa mở đủ. Bạn nghỉ mà vẫn thấy mình như người đến công trường."
+      effects: { happiness: 1, money: -0.1 }
+
+# brief fact history-france-1945-1975-19 (the route of the holidays, 1955).
+- id: hist_fr_1945_w6_holiday_road
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, summer, day]
+  title: "Con đường của kỳ nghỉ"
+  text: "Đầu tháng Tám cả nhà chen lên một chiếc xe, bắt đầu cuộc hành trình xuống miền Nam theo con quốc lộ mà ai cũng gọi là con đường của kỳ nghỉ. Xe nối đuôi nhau dài bất tận."
+  when: 'year >= 1955 && year <= 1970 && age >= 6 && age <= 60 && polity in ["french_fourth_republic", "french_fifth_republic"]'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Đến chiều tối bạn mới tới nơi, lưng đau, nhưng cả nhà vừa đi vừa hát. Mùi biển lùa vào cửa sổ khi xe qua dãy núi cuối cùng."
+      effects: { happiness: 2, health: -1 }
+    - weight: 1
+      text: "Xe nóng máy giữa cánh đồng trưa nắng, cả nhà ngồi bên vệ đường chờ nguội. Một cụ già ở làng gần đó cho bạn xin nước, rồi chỉ đường tắt."
+      effects: { happiness: 1, money: -0.05, relations: 1 }
+
+# brief fact history-france-1945-1975-19 (Gîtes de France, 1955).
+- id: hist_fr_1945_w6_rooms_to_let
+  status: draft
+  brief: france/1945-1975
+  scene: [village, summer, hearth]
+  title: "Phòng trên gác cho khách"
+  text: "Mùa hè đến, khách thành phố hỏi nhờ thuê phòng nghỉ ở nông trại. Trên gác nhà bạn có hai phòng bỏ trống, mà vụ mùa năm nay thì chẳng khấm khá gì."
+  when: 'year >= 1955 && year <= 1975 && age >= 28 && age <= 65 && residence == "rural" && occupation in ["field_worker", "farmhand", "herder", "orchard_worker", "dairy_worker", "beekeeper", "market_gardener"] && polity in ["french_fourth_republic", "french_fifth_republic"]'
+  weight: 9
+  once: true
+  choices:
+    - id: let_rooms
+      label: "Dọn hai phòng, cho khách thuê"
+      outcomes:
+        - weight: 2
+          text: "Khách ăn trứng, uống sữa tươi ngay tại nhà, tối nào cũng ra hiên nói chuyện. Cuối mùa họ để lại tiền và hẹn năm sau trở lại."
+          effects: { money: 0.25, relations: 1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Khách chê giường cứng, chê muỗi, bỏ đi giữa tuần mà không trả đủ. Bạn mất công dọn dẹp suốt mấy ngày."
+          effects: { money: -0.02, happiness: -2 }
+    - id: keep_house
+      label: "Giữ nhà cho riêng gia đình"
+      outcomes:
+        - weight: 1
+          text: "Mùa hè trôi qua yên ả, bạn vẫn bận với vụ mùa. Đến cuối năm, tiền trong hũ vẫn mỏng như năm ngoái."
+          effects: { happiness: 1 }
+
+# brief fact history-france-1945-1975-23 (the Salon des arts ménagers).
+- id: hist_fr_1945_w6_washing_machine
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, hearth, day]
+  title: "Chiếc máy giặt ở hội chợ"
+  text: "Hội chợ đồ gia dụng ở Paris bày những chiếc máy giặt trắng bóng, người bán hứa với bạn sẽ không còn cảnh giặt tay cả ngày bên chậu. Giá không rẻ, nhưng có thể trả dần."
+  when: 'year >= 1951 && year <= 1968 && age >= 22 && age <= 60 && residence == "urban" && polity in ["french_fourth_republic", "french_fifth_republic"]'
+  weight: 9
+  once: true
+  choices:
+    - id: buy_machine
+      label: "Mua máy giặt trả dần"
+      outcomes:
+        - weight: 1
+          text: "Ngày thứ Hai đầu tiên bạn chỉ bấm nút rồi ngồi uống cà phê. Tay hết nứt nẻ, cả nhà nhìn bạn như thấy một người khác."
+          effects: { money: -0.25, happiness: 3, health: 1 }
+    - id: keep_tub
+      label: "Vẫn giặt ở nhà giặt chung"
+      outcomes:
+        - weight: 1
+          text: "Bạn giặt cùng mấy người hàng xóm ở nhà giặt chung, vừa vò vừa nghe chuyện đầu ngõ. Tiền vẫn còn nguyên trong ví, vai thì mỏi."
+          effects: { relations: 1, health: -1, money: 0.02 }
+
+# brief fact history-france-1945-1975-24 (the dwelling census of 1954).
+- id: hist_fr_1945_w6_tap_in_kitchen
+  status: draft
+  brief: france/1945-1975
+  scene: [village, hearth, day]
+  title: "Vòi nước trong bếp"
+  text: "Nhiều năm nay nhà bạn vẫn xách nước từ giếng đầu làng về dùng. Năm nay làng được kéo ống nước, thợ đến đào rãnh dọc con đường nhỏ và đặt vòi ngay trong bếp."
+  when: 'year >= 1955 && year <= 1968 && age >= 8 && age <= 80 && residence == "rural" && polity in ["french_fourth_republic", "french_fifth_republic"]'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn vặn thử vòi, nước chảy ra trong veo. Cả nhà đứng nhìn dòng nước mãi, bà hàng xóm sang xem còn xuýt xoa."
+      effects: { happiness: 3, health: 1 }
+
+# brief fact history-france-1945-1975-25 ("sarcellite" and the new housing estates).
+- id: hist_fr_1945_w6_estate_loneliness
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, hearth, day]
+  title: "Tầng chín, chợ chưa mở"
+  text: "Cả khu chung cư mới mọc lên chỉ sau một năm, nhưng chợ chưa mở, trường chưa xong, xe buýt chỉ có hai chuyến mỗi ngày. Ban ngày bạn ở nhà trong dãy nhà bê tông vắng ngắt, thang máy thỉnh thoảng cũng hỏng."
+  when: 'year >= 1958 && year <= 1973 && sex == "female" && age >= 24 && age <= 55 && occupation == "" && home.children_here > 0 && residence == "urban" && polity in ["french_fourth_republic", "french_fifth_republic"]'
+  weight: 9
+  once: true
+  choices:
+    - id: form_group
+      label: "Rủ các bà trong dãy lập nhóm đi chợ chung, trông con luân phiên"
+      outcomes:
+        - weight: 1
+          text: "Sau vài tuần cả dãy biết mặt nhau. Người đi chợ, người trông trẻ, chiều nào cũng có tiếng cười vọng lên cầu thang."
+          effects: { relations: 3, happiness: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: stay_in
+      label: "Ở yên trong nhà, chờ khu phố ổn định"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Ngày nào cũng như ngày nào, bốn bức tường bê tông nhìn nhau. Bạn bắt đầu thấy nặng đầu và chán ăn."
+          effects: { happiness: -3, health: -1 }
+
+- id: hist_fr_1945_w6_shanty_school
+  status: draft
+  sensitive: true
+  brief: france/1945-1975
+  scene: [western_street, day]
+  title: "Cặp sách lấm bùn"
+  text: "Trong lớp có một bạn ở xóm lán ven Nanterre, sáng nào cũng đến muộn, giày lấm bùn, cặp sách ướt sau đêm mưa. Có đứa đã bắt đầu chọc."
+  when: 'year >= 1960 && year <= 1970 && age >= 6 && age <= 14 && in_school && residence == "urban" && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: sit_together
+      label: "Rủ bạn ngồi chung bàn, cho mượn vở"
+      outcomes:
+        - weight: 1
+          text: "Bạn chép bài cho bạn mới, chia nhau từng miếng bánh. Tuần sau bạn ấy mang đến cho bạn một viên bi thủy tinh xanh."
+          effects: { relations: 2, happiness: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: join_teasing
+      label: "Cùng đám bạn chọc cho vui"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Cả nhóm cười ầm. Nhưng sáng hôm sau chỗ ngồi của bạn kia bỏ trống, và bạn thấy không còn vui như mình tưởng."
+          effects: { relations: -1, happiness: -2 }
+
+# brief fact history-france-1945-1975-26 (the Henri Martin affair, 1950-1953).
+- id: hist_fr_1945_w6_sailor_petition
+  status: draft
+  sensitive: true
+  brief: france/1945-1975
+  scene: [western_street, day, envelope]
+  title: "Kiến nghị trước cổng chỗ làm"
+  text: "Một người lính thủy bị kết án năm năm tù vì tuyên truyền chống cuộc chiến ở Đông Dương. Trước cổng chỗ làm của bạn có người đứng thu chữ ký đòi thả anh, còn bạn bè bạn thì chia làm hai phe."
+  when: 'year >= 1950 && year <= 1953 && age >= 18 && age <= 70 && occupation != "" && occupation != "army_service" && residence == "urban" && polity == "french_fourth_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: sign
+      label: "Ký tên vào kiến nghị"
+      outcomes:
+        - weight: 2
+          text: "Bạn ký tên rồi lặng lẽ đi tiếp. Nhiều đồng nghiệp bắt tay bạn, có người lại tránh xa."
+          effects: { relations: 1, renown: 1 }
+        - weight: 1
+          bad: true
+          text: "Tên bạn nằm trong danh sách chuyển lên đồn. Ít lâu sau ông chủ gọi bạn lên nhắc khéo."
+          effects: { heat: 2, happiness: -2, money: -0.05 }
+    - id: walk_by
+      label: "Đi qua, không dừng lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn kéo mũ che mặt rồi đi thẳng vào chỗ làm. Cả ngày bạn vẫn nghĩ mãi về người lính ấy."
+          effects: { happiness: -1 }
+
+- id: hist_fr_1945_w6_pied_noir_schoolmate
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, day]
+  title: "Bạn mới từ bên kia biển"
+  text: "Mùa thu năm ấy lớp có thêm bạn mới, nước da sạm nắng và giọng nói khác hẳn. Bạn ấy kể gia đình vừa rời Oran sang, hành lý chỉ còn mấy chiếc va li."
+  when: 'year >= 1962 && year <= 1965 && age >= 6 && age <= 14 && in_school && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Giờ nghỉ bạn ấy dạy bạn trò chơi ở biển bên kia. Từ đó hai đứa thường đi học cùng nhau, và bạn nghe nhiều chuyện về một nơi bạn chưa từng thấy."
+      effects: { relations: 2, happiness: 1, knowledge: 1 }
+      figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - weight: 1
+      text: "Bạn ấy ít nói, lớp có đứa giễu giọng. Bạn không dám lên tiếng, chỉ nhìn bạn ấy ngồi cuối bàn một mình."
+      effects: { happiness: -1 }
+
+# brief fact history-france-1945-1975-27 (the generals' putsch, April 1961).
+- id: hist_fr_1945_w6_putsch_radio
+  status: draft
+  sensitive: true
+  brief: france/1945-1975
+  scene: [western_street, night]
+  title: "Đêm nghe đài tháng Tư"
+  text: "Sáng ngày hai mươi mốt, đài báo tin các tướng lĩnh ở Alger nổi dậy chống chính phủ. Tối ngày hai mươi ba cả khu phố chụm quanh chiếc đài, chờ giọng nói của vị Tổng thống."
+  when: 'year == 1961 && age >= 16 && age <= 80 && polity == "french_fifth_republic"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Giọng nói trầm vang lên từ chiếc đài, kêu gọi người dân đứng về phía chính quyền. Không ai trong phòng nói gì, đến khuya mới có người tắt đài."
+      effects: { happiness: -2, relations: 1, knowledge: 1 }
+
+# brief fact history-france-1945-1975-28 (the harkis' camps).
+- id: hist_fr_1945_w6_harki_camp_blankets
+  status: draft
+  sensitive: true
+  brief: france/1945-1975
+  scene: [village, winter, day]
+  title: "Trại ở cuối đường"
+  text: "Cuối con đường quê dựng lên một trại lều và nhà gỗ cho các gia đình người Algérie từng làm lính phụ trợ cho quân đội Pháp. Mùa đông tới, ai đi ngang qua cũng thấy trẻ con co ro, ống khói chẳng có khói."
+  when: 'year >= 1962 && year <= 1967 && age >= 18 && age <= 70 && residence == "rural" && polity == "french_fifth_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: bring_blankets
+      label: "Gom chăn áo cũ trong xóm mang đến"
+      outcomes:
+        - weight: 1
+          text: "Người trong trại nhận chăn mà không nói được nhiều tiếng Pháp, chỉ cúi đầu cảm ơn. Một đứa trẻ khoác luôn chiếc chăn lên vai như chiếc áo choàng."
+          effects: { relations: 2, money: -0.05, happiness: 1 }
+          deeds: [charity]
+    - id: ask_school
+      label: "Cùng vài người trong làng viết thư xin cho trẻ em trại được đi học"
+      outcomes:
+        - weight: 1
+          text: "Lá thư bị đẩy qua mấy cơ quan mới có hồi âm. Nhưng sang mùa thu, một chiếc xe buýt nhỏ đưa trẻ trong trại đến trường làng."
+          effects: { relations: 1, renown: 1, knowledge: 1 }
+          deeds: [service]
+    - id: look_away
+      label: "Không can dự vào chuyện của nhà nước"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi qua trại như đi qua bờ rào cũ. Có điều mỗi lần nhìn thấy khói không bốc lên, bạn lại bước nhanh hơn."
+          effects: { happiness: -1 }
+
+# brief fact history-france-1945-1975-29 (the Breton farmers' revolt at Morlaix, 1961).
+- id: hist_fr_1945_w6_morlaix_farmers
+  status: draft
+  brief: france/1945-1975
+  scene: [village, summer, day]
+  title: "Xe tải rau chặn đường"
+  text: "Nông dân vùng Bretagne bực vì giá rau củ rớt thảm hại. Họ chất rau lên xe tải chặn đường, kéo nhau vào chiếm nhà quận ở Morlaix. Tin lan về làng bạn, người muốn đi theo, người can."
+  when: 'year == 1961 && age >= 20 && age <= 65 && residence == "rural" && occupation in ["field_worker", "farmhand", "orchard_worker", "dairy_worker", "market_gardener"] && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: join_farmers
+      label: "Lên xe đi cùng đoàn nông dân"
+      outcomes:
+        - weight: 2
+          text: "Bạn ngồi cạnh đống rau, nghe tiếng hò vang dọc đường. Vài tuần sau chính phủ hứa lập thêm các hợp tác xã tiêu thụ, và bạn thấy chuyến đi không uổng."
+          effects: { relations: 2, heat: 1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Cảnh sát chặn đoàn ở ngã ba, bạn bị giữ lại một đêm. Bạn về làng trễ, ruộng rau cũng chưa ai cắt hộ."
+          effects: { heat: 2, money: -0.1, happiness: -1 }
+    - id: stay_harvest
+      label: "Ở lại cắt rau cho kịp phiên chợ"
+      outcomes:
+        - weight: 1
+          text: "Bạn làm việc đến tối, chợ vắng khách nhưng rau vẫn bán hết. Có người trong làng nói bạn không biết đồng lòng."
+          effects: { money: 0.1, relations: -1 }
+
+# brief fact history-france-1945-1975-30 (Sud-Aviation, May 1968).
+- id: hist_fr_1945_w6_plant_occupation
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, day, fire]
+  title: "Xưởng bị chiếm"
+  text: "Công nhân một nhà máy máy bay ở Nantes khóa giám đốc trong phòng làm việc, rồi chiếm cả xưởng. Tin lan đi nhanh, hôm sau chỗ làm của bạn cũng râm ran chuyện làm theo."
+  when: 'year == 1968 && age >= 18 && age <= 60 && occupation in ["line_worker", "welder", "mechanic", "mill_worker", "loom_worker", "electrician", "smith"] && residence == "urban" && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: night_watch
+      label: "Ở lại trực đêm trong xưởng bị chiếm"
+      outcomes:
+        - weight: 1
+          text: "Cả đêm bạn nằm cạnh máy tiện nguội lạnh, nghe người bên cạnh kể chuyện đời thợ. Sáng ra lưng đau mà lòng thấy gắn bó."
+          effects: { relations: 3, health: -1, heat: 1 }
+    - id: bring_meals
+      label: "Mang cơm ra cổng cho người ở trong"
+      outcomes:
+        - weight: 1
+          text: "Bạn xách thêm nồi canh còn nóng ra cổng. Người trong xưởng đón lấy, nói cảm ơn rồi chia cho cả tổ."
+          effects: { relations: 2, money: -0.03 }
+          deeds: [service]
+    - id: go_to_work
+      label: "Đi làm như thường lệ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi thẳng qua cổng, không ngoái lại. Buổi trưa không ai rủ bạn ăn chung, tiền lương thì vẫn chờ ở cuối tháng."
+          effects: { money: 0.05, relations: -2 }
+
+# brief fact history-france-1945-1975-30 (the elections of June 1968).
+- id: hist_fr_1945_w6_june_ballot
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, day, desk]
+  title: "Lá phiếu sau mùa đình công"
+  text: "Mùa xuân đã qua trong khói và biểu ngữ. Tháng Sáu người dân được gọi đi bỏ phiếu bầu quốc hội mới, và bàn ăn nhà nào cũng có chuyện cãi nhau về chuyện nên ủng hộ ai."
+  when: 'year == 1968 && age >= 21 && age <= 90 && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: vote_order
+      label: "Bỏ phiếu cho phe muốn trở lại trật tự"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhét lá phiếu vào hòm rồi về ăn trưa. Chiều ấy phố quen thuộc vắng tanh, và bạn thấy nhẹ nhõm."
+          effects: { happiness: 1, relations: -1 }
+    - id: vote_change
+      label: "Bỏ phiếu cho phe đòi thay đổi"
+      outcomes:
+        - weight: 1
+          text: "Bạn bỏ lá phiếu trong tiếng thì thầm của hàng người. Tối đến kết quả báo ngược hẳn với bạn, nhưng bạn vẫn không hối tiếc."
+          effects: { relations: 1, happiness: -1 }
+    - id: abstain
+      label: "Bỏ phiếu trắng, mệt mỏi với tất cả"
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp phiếu trống rồi đi thẳng ra quán cà phê. Không ai hỏi bạn đã chọn ai."
+          effects: { happiness: -1 }
+
+# brief fact history-france-1945-1975-31 (the baccalauréat, its share of a generation).
+- id: hist_fr_1945_w6_bac_summer
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, summer, desk]
+  title: "Mùa thi tú tài"
+  text: "Chỉ một phần nhỏ người trẻ ở tuổi bạn thi đỗ tú tài. Có nhà lấy làm tự hào, có nhà lại muốn con kiếm tiền sớm."
+  when: 'year >= 1946 && year <= 1967 && age >= 17 && age <= 19 && in_school && polity in ["french_provisional_govt", "french_fourth_republic", "french_fifth_republic"]'
+  weight: 9
+  once: true
+  choices:
+    - id: study_all_summer
+      label: "Ôn thi suốt mùa hè"
+      outcomes:
+        - weight: 2
+          text: "Danh sách đỗ dán trước cổng trường, tên bạn nằm ở dòng giữa. Bạn đọc đi đọc lại để chắc mình không nhìn nhầm."
+          effects: { knowledge: 3, happiness: 2 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+        - weight: 1
+          bad: true
+          text: "Một môn rớt sát nút. Bạn ngồi ngoài bậc cửa cả buổi chiều trước khi dám về nhà báo tin."
+          effects: { knowledge: 1, happiness: -3 }
+    - id: skip_exam
+      label: "Bỏ thi, vào xưởng làm việc"
+      outcomes:
+        - weight: 1
+          text: "Tuần sau bạn đã có việc, tiền lương đầu tiên mang về cho cả nhà. Chuyện học hành chỉ còn trong ngăn kéo."
+          effects: { money: 0.2, knowledge: -1, happiness: 1 }
+
+- id: hist_fr_1945_w6_bac_oral_1968
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, summer, desk]
+  title: "Tú tài mùa hè năm sáu mươi tám"
+  text: "Mùa hè năm ấy các bài thi viết tú tài bị hủy vì đình công, thí sinh chỉ phải thi vấn đáp trong một ngày. Bạn bước vào phòng thi, giám khảo nhìn bạn rất lâu."
+  when: 'year == 1968 && age >= 17 && age <= 19 && in_school && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn trả lời gọn, giám khảo gật đầu. Ra khỏi phòng thi, bạn mới thấy tay mình đang run."
+      effects: { knowledge: 2, happiness: 2 }
+      deeds: [study]
+    - weight: 1
+      bad: true
+      text: "Câu hỏi rơi vào đúng phần bạn chưa ôn. Giám khảo bảo bạn thi lại, và mùa hè của bạn vì thế kéo dài thêm."
+      effects: { knowledge: 1, happiness: -2 }
+
+# brief fact history-france-1945-1975-12 (the 1965 reform of matrimonial property).
+- id: hist_fr_1945_w6_wife_bank_book
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, day, desk]
+  title: "Sổ tiết kiệm đứng tên mình"
+  text: "Từ năm 1966, luật mới cho phụ nữ có gia đình đi làm và mở tài khoản mà không cần chữ ký của chồng. Trước đây bạn phải xin phép mới được xin việc, nay nhân viên ngân hàng nhìn bạn và hỏi thẳng bạn muốn làm gì."
+  when: 'year >= 1966 && year <= 1969 && sex == "female" && age >= 22 && age <= 55 && occupation == "" && home.partner == "spouse" && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: take_job
+      label: "Xin việc ở cửa hàng đầu phố"
+      outcomes:
+        - weight: 2
+          text: "Cuối tháng bạn nhận lương rồi tự cầm lấy. Con số không lớn, nhưng nó là của bạn, và bạn thấy lưng mình thẳng hơn."
+          effects: { money: 0.2, happiness: 2, relations: 1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Làm được ít lâu, trong nhà bắt đầu cãi nhau chuyện cơm nước chiều. Bạn vẫn đi làm, nhưng phải gánh cả hai việc."
+          effects: { money: 0.15, happiness: -2, health: -1 }
+    - id: open_account
+      label: "Chỉ mở sổ tiết kiệm riêng"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi vào sổ khoản tiền nhỏ để dành. Nhiều đêm bạn lấy sổ ra ngắm, thấy lòng yên hơn."
+          effects: { money: 0.05, happiness: 1 }
+    - id: stay_home
+      label: "Vẫn ở nhà như cũ"
+      outcomes:
+        - weight: 1
+          text: "Không ai ép bạn thay đổi, và bạn cũng không đổi gì. Chỉ là lâu lâu bạn nhìn những người đi làm đầu phố rồi tự hỏi."
+          effects: { happiness: -1 }
+
+# brief fact history-france-1945-1975-32 (the 1972 law on equal pay).
+- id: hist_fr_1945_w6_equal_pay
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, desk, day]
+  title: "Phong bì lương khác nhau"
+  text: "Luật mới cấm trả lương khác nhau cho cùng một việc. Bạn so phong bì lương của mình với người đồng nghiệp nam cùng tổ, thấy hai con số cách nhau cả một đoạn."
+  when: 'year >= 1973 && year <= 1975 && sex == "female" && age >= 20 && age <= 58 && occupation != "" && occupation != "army_service" && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: ask_equal
+      label: "Mang hai phong bì lên hỏi phòng nhân sự"
+      outcomes:
+        - weight: 2
+          text: "Người phụ trách xem sổ lương, lúng túng rồi hứa điều chỉnh. Tháng sau phong bì của bạn dày thêm, đồng nghiệp nữ khẽ cười với bạn."
+          effects: { money: 0.15, relations: 1, renown: 1 }
+        - weight: 1
+          bad: true
+          text: "Phòng nhân sự nói đây là chuyện chức danh khác nhau. Bạn bị xếp xuống việc nhẹ hơn, và đồng nghiệp lặng lẽ tránh chuyện này."
+          effects: { happiness: -2, relations: -1 }
+    - id: wait_and_see
+      label: "Chờ xem công ty tự điều chỉnh"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất hai tờ phiếu lương vào ngăn kéo. Mấy tháng sau con số vẫn thế, và bạn thấy mình đã chờ hơi lâu."
+          effects: { happiness: -1 }
+
+# brief fact history-france-1945-1975-32 (the age of majority lowered to 18, 1974).
+- id: hist_fr_1945_w6_majority_18
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, day]
+  title: "Mười tám tuổi đã là người lớn"
+  text: "Luật mới hạ tuổi trưởng thành từ hai mươi mốt xuống mười tám. Từ tháng Bảy năm 1974 bạn có quyền ký giấy tờ, bầu cử, thuê nhà mà không cần ai đứng tên thay."
+  when: 'year >= 1974 && year <= 1975 && age >= 18 && age <= 20 && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn cầm tờ giấy đầu tiên tự ký tên, tay run vì mừng. Cả bàn ăn nhà bạn nâng cốc chúc mừng người lớn mới."
+      effects: { happiness: 2, knowledge: 1 }
+    - weight: 1
+      text: "Giấy tờ thuê phòng nhiều chữ nhỏ, bạn đọc hoài chẳng hiểu. May có người bạn lớn tuổi giải thích giúp từng dòng."
+      effects: { knowledge: 2, relations: 1 }
+
+# brief fact history-france-1945-1975-33 (a new nuclear plant, Fessenheim, from 1971).
+- id: hist_fr_1945_w6_plant_meeting
+  status: draft
+  brief: france/1945-1975
+  scene: [village, desk, day]
+  title: "Buổi họp về nhà máy điện"
+  text: "Cả vùng bàn chuyện nhà máy điện nguyên tử sẽ dựng bên bờ sông. Người ta hứa hàng trăm việc làm, người khác lo cho đất ruộng và dòng nước. Nhà văn hóa làng tổ chức buổi họp."
+  when: 'year >= 1971 && year <= 1975 && age >= 20 && age <= 65 && residence == "rural" && polity == "french_fifth_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: apply_site
+      label: "Nộp đơn xin việc ở công trường"
+      outcomes:
+        - weight: 1
+          text: "Đội xây dựng nhận bạn làm phụ hồ rồi cho học thêm nghề. Lương cao hơn hẳn việc cũ, nhưng bạn đi sớm về trễ."
+          effects: { money: 0.25, health: -1, relations: -1 }
+          skills: { craft: 1 }
+    - id: sign_protest
+      label: "Ký vào đơn phản đối"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng cùng đám nông dân trước nhà văn hóa, chữ ký đầy hai trang. Không ai chắc điều gì sẽ thay đổi, nhưng bạn thấy mình không im lặng."
+          effects: { relations: 2, heat: 1, knowledge: 1 }
+    - id: listen_only
+      label: "Chỉ nghe rồi về"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe cả hai bên cãi nhau đến khuya rồi đi bộ về. Trên đường, bạn không biết nghĩ gì cho phải."
+          effects: { knowledge: 1 }
+
+# brief fact history-france-1945-1975-19 (the first hypermarket, 1963).
+- id: hist_fr_1945_w6_big_shed_shop
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, market_stall, day]
+  title: "Cửa hàng lớn như nhà kho"
+  text: "Ngoại ô vừa mở một cửa hàng khổng lồ: hàng chất lên kệ cao, giỏ xe đẩy tự lấy, bãi đậu xe rộng mênh mông. Người ta nói giá ở đó rẻ hơn tiệm quen hơn một phần ba."
+  when: 'year >= 1963 && year <= 1973 && age >= 22 && age <= 60 && residence == "urban" && polity == "french_fifth_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: weekend_shop
+      label: "Đi mua sắm lớn vào cuối tuần"
+      outcomes:
+        - weight: 1
+          text: "Bạn đẩy xe qua từng dãy hàng, mua nhiều hơn dự tính. Về nhà bạn tính lại, vẫn thấy rẻ hơn mọi tuần."
+          effects: { money: 0.05, happiness: 1 }
+    - id: keep_local
+      label: "Vẫn mua ở tiệm quen đầu phố"
+      outcomes:
+        - weight: 1
+          text: "Bà chủ tiệm nhìn bạn cười, nói chỉ còn vài người quen như bạn. Bạn mua thêm gói hạt, hơi đắt nhưng bạn không tiếc."
+          effects: { relations: 2, money: -0.02 }
+
+# brief fact history-france-1945-1975-34 (the 1965 presidential election).
+- id: hist_fr_1945_w6_two_rounds_1965
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, desk, day]
+  title: "Hai vòng bầu cử"
+  text: "Lần đầu tiên dưới nền Đệ Ngũ Cộng hòa, người dân tự bầu Tổng thống bằng lá phiếu trực tiếp. Chiến dịch tranh cử lên cả đài, cả bàn ăn nhà bạn, và vòng một không ngã ngũ."
+  when: 'year == 1965 && age >= 21 && age <= 90 && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hai vòng bầu cử kéo dài hai tuần, cả nhà bạn cãi nhau không dứt. Đến tối vòng hai ai cũng mệt nhưng ai cũng biết đã được tự mình chọn."
+      effects: { knowledge: 1, relations: -1, happiness: 1 }
+    - weight: 1
+      text: "Ông chủ quán cà phê dán hai tờ truyền đơn đối nghịch lên cửa kính, khách hai phe cứ ngồi cạnh nhau vẫn gọi cà phê."
+      effects: { knowledge: 1, relations: 1 }
+
+# brief fact history-france-1945-1975-34 (the 1958 World Cup).
+- id: hist_fr_1945_w6_world_cup_1958
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, summer, day]
+  title: "Bàn thắng thứ mười ba"
+  text: "Mùa hè năm ấy cả nước chúi vào chiếc đài nghe giải bóng đá thế giới ở Thụy Điển. Tiền đạo của đội nhà ghi bàn trận nào cũng được, cả quán cà phê nín thở theo từng bình luận viên."
+  when: 'year == 1958 && age >= 8 && age <= 80 && polity in ["french_fourth_republic", "french_fifth_republic"]'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Khi đội nhà đoạt hạng ba, cả quán vỗ tay, người lạ ôm vai nhau. Bạn về nhà muộn mà vẫn còn hát nho nhỏ."
+      effects: { happiness: 3, relations: 1 }
+    - weight: 1
+      text: "Bạn nghe trận bán kết thua mà thấy lòng chùng xuống. Ông chủ quán mời mọi người một ly, nói còn trận tranh hạng ba."
+      effects: { happiness: 1, relations: 1 }
+
+# brief fact history-france-1945-1975-35 (compulsory polio vaccination, 1964).
+- id: hist_fr_1945_w6_polio_jab
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, day]
+  title: "Mũi tiêm ở phòng y tế"
+  text: "Cả lớp xếp hàng trước phòng y tế. Cô y tá cầm kim tiêm chống bại liệt, bảo ai cũng phải chích, nhưng chỉ đau một chút thôi."
+  when: 'year >= 1964 && year <= 1966 && age >= 4 && age <= 12 && in_school && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn nhắm mắt, nghe tiếng kim chạm vào tay. Cô y tá khen bạn dũng cảm và thưởng cho viên kẹo bạc hà."
+      effects: { health: 2, happiness: 1 }
+    - weight: 1
+      text: "Bạn khóc ầm lên khi đến lượt, cả hàng ngoảnh lại nhìn. Ngày hôm sau cánh tay còn đau, nhưng bạn không còn sợ nữa."
+      effects: { health: 2, happiness: -1 }
+
+- id: hist_fr_1945_w6_old_flat_room
+  status: draft
+  brief: france/1945-1975
+  scene: [village, western_street, day]
+  title: "Phòng nhỏ trong căn hộ của con"
+  text: "Con cái bạn dọn lên căn hộ mới ở thành phố, mời bạn lên ở cùng. Phòng nhỏ có cửa sổ nhìn ra những tòa nhà giống hệt nhau, còn ở làng cũ bạn có mảnh vườn, có hàng xóm quen từ nhỏ."
+  when: 'year >= 1960 && year <= 1974 && age >= 62 && age <= 88 && alive.child > 0 && residence == "rural" && polity == "french_fifth_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: move_up
+      label: "Lên ở cùng gia đình"
+      outcomes:
+        - weight: 1
+          text: "Những buổi chiều bạn ngồi bên cửa sổ nghe tiếng xe cộ ồn ào. Bạn nhớ vườn cũ, nhưng cả nhà quây quần mỗi bữa tối."
+          effects: { relations: 2, happiness: 1, health: 1 }
+    - id: stay_village
+      label: "Ở lại làng cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn tiếp tục tưới luống rau, trò chuyện với hàng xóm cũ. Con cái về thăm mỗi mùa hè, mỗi lần chia tay lại có người ngoảnh nhìn mãi."
+          effects: { happiness: 1, relations: -1, health: -1 }
+
+- id: hist_fr_1945_w6_moped_summer
+  status: draft
+  brief: france/1945-1975
+  scene: [village, summer, day]
+  title: "Chiếc xe máy nhỏ"
+  text: "Nhờ làm thêm một mùa gặt, bạn mua được chiếc xe máy nhỏ cũ. Chiều thứ Bảy cả đám bạn kéo đến, ai cũng muốn ngồi thử."
+  when: 'year >= 1955 && year <= 1972 && age >= 14 && age <= 22 && residence == "rural" && polity in ["french_fourth_republic", "french_fifth_republic"]'
+  weight: 9
+  once: true
+  choices:
+    - id: ride_fair
+      label: "Chở bạn sang hội chợ làng bên"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm chen nhau trên con xe nhỏ, cười như điên suốt dọc đường. Đến hội chợ, bạn mời mọi người ly nước chanh."
+          effects: { happiness: 3, relations: 2, money: -0.03 }
+    - id: race_road
+      label: "Thi chạy nhanh dọc đường quốc lộ"
+      outcomes:
+        - weight: 2
+          text: "Gió thổi tung mái tóc, kim đồng hồ chạm vạch cao nhất. Bạn thắng cuộc, và tối ấy cả nhóm đứng ngoài quán hò reo tên bạn."
+          effects: { happiness: 3, renown: 1 }
+        - weight: 1
+          bad: true
+          text: "Xe trượt bánh ở khúc cua đầy sỏi, bạn ngã lăn xuống rãnh. Cánh tay bó bột suốt cả mùa hè."
+          effects: { health: -3, happiness: -2, money: -0.05 }
+
+- id: hist_fr_1945_w6_assembly_line
+  status: draft
+  brief: france/1945-1975
+  scene: [western_street, day]
+  title: "Dây chuyền ở xưởng ô tô"
+  text: "Bạn đứng ở dây chuyền lắp ráp xe ở ngoại ô thành phố, tay làm đúng một thao tác lặp lại hàng ngàn lần mỗi ngày. Còi vang, băng chuyền chạy, không ai kịp nói chuyện."
+  when: 'year >= 1952 && year <= 1973 && age >= 18 && age <= 55 && occupation in ["line_worker", "welder", "mechanic"] && residence == "urban" && polity in ["french_fourth_republic", "french_fifth_republic"]'
+  weight: 9
+  once: true
+  choices:
+    - id: learn_more
+      label: "Xin học thêm để lên tổ trưởng"
+      outcomes:
+        - weight: 1
+          text: "Buổi tối bạn học đọc bản vẽ ở lớp nghề của xưởng. Nửa năm sau bạn được giao quản một tổ nhỏ, lương nhỉnh hơn, vai bớt mỏi."
+          effects: { money: 0.15, knowledge: 1, health: -1 }
+          skills: { craft: 2 }
+    - id: steady_shift
+      label: "Làm đủ giờ, lĩnh lương rồi về"
+      outcomes:
+        - weight: 1
+          text: "Cuối tháng bạn nhận phong bì lương đều đặn, đủ trả tiền nhà. Chân tay bạn dần quen nhịp máy chạy."
+          effects: { money: 0.2, happiness: -1, health: -1 }
+    - id: quit_job
+      label: "Nghỉ việc, tìm chỗ làm yên tĩnh hơn"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Nghỉ rồi bạn mới thấy việc làm không phải muốn là có. Mấy tuần liền bạn xách giỏ đi tìm việc, tiền trong ngăn kéo vơi dần."
+          effects: { money: -0.2, happiness: -2 }

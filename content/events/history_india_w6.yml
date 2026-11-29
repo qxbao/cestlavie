@@ -1,0 +1,493 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# History cards for India, 2000-2025 (wave 6). Facts: content/briefs/india/2000-2025.yml.
+
+- id: hist_in_w6_night_cab
+  status: draft
+  brief: india/2000-2025
+  scene: [city, night]
+  title: "Chiếc xe đón ca đêm"
+  text: "Hai giờ sáng, xe của công ty đón nhân viên tan ca đi qua những con phố vắng. Người ngồi cạnh bạn ngủ gục, tay vẫn nắm thẻ ra vào."
+  when: 'year >= 2004 && year <= 2015 && age >= 20 && age <= 35 && occupation in ["call_centre", "software_worker", "software_engineer"] && polity == "republic_of_india" && residence == "urban"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Xe thả từng người trước cổng khu nhà. Ở quán trà đầu ngõ, ông chủ vừa mở hàng và rót cho bạn ly đầu tiên trong ngày."
+      effects: { money: 0.1, health: -1, happiness: 1 }
+
+- id: hist_in_w6_engineering_seat
+  status: draft
+  brief: india/2000-2025
+  scene: [city, desk]
+  title: "Ghế ở trường kỹ thuật tư"
+  text: "Điểm thi của bạn thiếu một chút để vào trường kỹ thuật công. Một trường tư nhận bạn nếu nhà đóng một khoản lớn ngoài học phí."
+  when: 'year >= 2003 && year <= 2015 && age >= 17 && age <= 20 && (in_school || facts.edu == "upper") && polity == "republic_of_india"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Ôn thêm một năm để thi lại"
+      outcomes:
+        - weight: 3
+          text: "Bạn học từ sáng tới tối, lần sau đỗ vào trường công. Năm ấy bạn không nhận được lời chúc nào trước khi có kết quả."
+          effects: { knowledge: 3, happiness: -1 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+        - weight: 1
+          bad: true
+          text: "Lần thi sau điểm cũng chỉ nhích lên chút ít. Bạn mất cả năm mà vẫn đứng chỗ cũ."
+          effects: { knowledge: 1, happiness: -3 }
+    - id: second
+      label: "Chấp nhận khoản tiền, vào học trường tư"
+      outcomes:
+        - weight: 3
+          text: "Nhà vay thêm để đóng cho bạn. Bạn học bốn năm với trách nhiệm phải trả lại khoản ấy."
+          effects: { knowledge: 3, money: -0.4 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+        - weight: 1
+          bad: true
+          text: "Trường ít phòng thí nghiệm và giáo viên hay đổi. Bạn ra trường với tấm bằng mà nhà tuyển dụng không biết đến."
+          effects: { knowledge: 1, money: -0.5, happiness: -2 }
+    - id: third
+      label: "Học nghề kỹ thuật ngắn hạn rồi đi làm"
+      outcomes:
+        - weight: 1
+          text: "Sau một năm học nghề, bạn vào xưởng làm thợ kỹ thuật. Lương không cao nhưng bạn không còn nợ."
+          effects: { money: 0.2, knowledge: 1 }
+          skills: { craft: 1 }
+
+- id: hist_in_w6_tsunami_blankets
+  status: draft
+  sensitive: true
+  brief: india/2000-2025
+  scene: [village, flood]
+  title: "Đống chăn ở điểm phát"
+  text: "Bạn đi cùng đoàn tình nguyện tới một làng ven biển sau sóng thần. Điểm cứu trợ ở đó nhận về nhiều chăn và bạt. Người phụ trách nhờ bạn trông kho khi họ ra ngoài một lát. Cạnh kho, một người mua đang đợi sẵn."
+  when: '(year == 2004 || year == 2005) && age >= 18 && age <= 65 && polity == "republic_of_india"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Trông kho cho tới khi người phụ trách về"
+      outcomes:
+        - weight: 1
+          text: "Khi họ về, bạn giúp phát chăn cho từng gia đình theo danh sách. Có người trẻ con ôm chăn vào lòng ngay trước điểm phát."
+          effects: { relations: 3 }
+          deeds: [service]
+    - id: second
+      label: "Bán vài tấm bạt cho người mua rồi nói thất thoát"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận tiền và đóng kho lại. Chiều đó có nhà ở khu tạm dùng bạt rách để che mưa."
+          effects: { money: 0.3, heat: 3 }
+          deeds: [theft]
+        - weight: 1
+          bad: true
+          text: "Người phụ trách đối chiếu kho rồi tìm ra khoản thiếu. Cả khu nhìn bạn khi bạn bị gọi lên giải trình."
+          effects: { money: -0.2, heat: 5, relations: -4 }
+          deeds: [theft]
+
+- id: hist_in_w6_muster_ghost
+  status: draft
+  brief: india/2000-2025
+  scene: [village, ledger]
+  title: "Tên trên bảng công không có người"
+  text: "Bảng chấm công của đợt đào mương ghi cả những người không có mặt. Người phụ trách đề nghị bạn ký nhận phần lương của một cái tên như thế và chia lại cho ông ta."
+  when: 'year >= 2006 && year <= 2020 && age >= 20 && age <= 60 && polity == "republic_of_india" && residence == "rural"'
+  weight: 9
+  once: true
+  choices:
+    - id: first
+      label: "Từ chối và hỏi lại người phụ trách về bảng công"
+      outcomes:
+        - weight: 3
+          text: "Ông ta cười gượng và nói chỉ là một lỗi ghi chép. Những ngày sau, bảng công được dán lên tường cho cả làng đọc."
+          effects: { relations: 2, knowledge: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Ông ta không giao việc cho bạn trong mấy tuần sau. Bạn mất những ngày công đáng lẽ có."
+          effects: { money: -0.1, relations: -1 }
+    - id: second
+      label: "Ký nhận và chia phần cho ông ta"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận phần của mình mà không ai hỏi gì. Tiền ấy ít, nhưng cầm trong tay vẫn khiến bạn nặng lòng."
+          effects: { money: 0.2, heat: 2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Đợt kiểm tra tới làng và đối chiếu từng chữ ký. Bạn phải trả lại tiền và đứng giải trình trước cả làng."
+          effects: { money: -0.3, heat: 5, relations: -3 }
+          deeds: [fraud]
+
+- id: hist_in_w6_pond_dig
+  status: draft
+  brief: india/2000-2025
+  scene: [village, summer]
+  title: "Ao đào dưới nắng"
+  text: "Cả làng cùng đào cái ao mới trong đợt công của làng. Dưới bóng cây bên ruộng, mấy đứa nhỏ ngồi canh nhau trong lúc người lớn xúc đất."
+  when: 'year >= 2008 && year <= 2020 && age >= 18 && age <= 60 && polity == "republic_of_india" && residence == "rural"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Đến chiều, đáy ao đã sâu quá đầu người. Bạn nhận tiền công và ngồi xuống nghỉ bên bờ, tay đầy chai sạn."
+      effects: { money: 0.1, health: -1, relations: 2 }
+      skills: { craft: 1 }
+
+- id: hist_in_w6_screen_in_teashop
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  brief: india/2000-2025
+  scene: [city, night]
+  title: "Màn hình trong tiệm trà"
+  text: "Tối cuối tháng Mười một, khách ở tiệm trà ngừng nói chuyện. Ai cũng nhìn lên màn hình treo trên tường, nơi tin về Mumbai cứ cập nhật từng giờ."
+  when: 'year == 2008 && age >= 12 && age <= 75 && polity == "republic_of_india"'
+  weight: 18
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Ông chủ quán tắt bếp, không ai gọi thêm trà. Khi bạn đứng dậy ra về, mấy người lạ vẫn ngồi lại với nhau."
+      effects: { happiness: -3, relations: 1 }
+
+- id: hist_in_w6_ration_scanner
+  status: draft
+  brief: india/2000-2025
+  scene: [village, desk]
+  title: "Máy quét ở cửa hàng khẩu phần"
+  text: "Cửa hàng khẩu phần có máy quét vân tay mới. Người lớn tuổi đứng trước bạn đặt ngón tay mấy lần mà máy vẫn báo không khớp, người bán nói hôm nay không phát cho họ."
+  when: 'year >= 2017 && year <= 2020 && age >= 25 && age <= 75 && polity == "republic_of_india" && residence == "rural"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Đứng ra xin người bán ghi tên và để họ nhận bằng giấy"
+      outcomes:
+        - weight: 3
+          text: "Người bán ghi vào sổ phụ sau một hồi cân nhắc. Người lớn tuổi nhận túi gạo và bước ra cùng bạn."
+          effects: { relations: 3 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Người bán không chịu và đóng quầy giờ nghỉ trưa. Bạn đi cùng họ về tay không."
+          effects: { relations: 1, happiness: -1 }
+    - id: second
+      label: "Mua phần gạo của họ rẻ hơn giá thị trường"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Họ cần tiền gấp nên đồng ý. Bạn bán lại ngày hôm sau, còn họ về nhà với số gạo ít hơn lẽ ra được nhận."
+          effects: { money: 0.2, relations: -2 }
+          deeds: [fraud]
+
+- id: hist_in_w6_sim_counter
+  status: draft
+  brief: india/2000-2025
+  scene: [city, day]
+  title: "Hàng chờ lấy thẻ SIM"
+  text: "Trước cửa hàng nhà mạng mới, hàng người xếp cả buổi sáng để nhận thẻ SIM. Người đứng sau nhờ bạn dùng giấy tờ của mình lấy thêm vài thẻ, họ sẽ trả công."
+  when: '(year == 2016 || year == 2017) && age >= 15 && age <= 50 && polity == "republic_of_india"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Chỉ lấy một thẻ cho mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận thẻ rồi để người ấy xếp lại hàng. Tối đó bạn dùng thử, thấy hình ảnh hiện ra nhanh hơn trước."
+          effects: { happiness: 2, knowledge: 1 }
+    - id: second
+      label: "Dùng giấy tờ của mình lấy thêm thẻ cho họ"
+      outcomes:
+        - weight: 3
+          text: "Họ trả bạn đúng số tiền đã hứa. Bạn thôi nghĩ tới chuyện số thẻ ấy sẽ dùng vào đâu."
+          effects: { money: 0.2, heat: 2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Một số thẻ sau đó dùng vào việc lừa người khác, cảnh sát tìm tới hỏi tên bạn trên giấy đăng ký."
+          effects: { money: -0.2, heat: 5, relations: -2 }
+          deeds: [fraud]
+
+- id: hist_in_w6_qr_cart
+  status: draft
+  brief: india/2000-2025
+  scene: [market, market_stall]
+  title: "Tấm bìa vuông trên xe nước mía"
+  text: "Người bán nước mía dán một tấm bìa có mã vuông lên xe. Khách đưa máy ra quét rồi cười vì không phải tìm tiền lẻ."
+  when: 'year >= 2017 && year <= 2023 && age >= 14 && age <= 65 && polity == "republic_of_india" && residence == "urban"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn uống cốc nước mía lạnh giữa trưa, nghe người bán khoe cả ngày chưa phải trả lại đồng lẻ nào."
+      effects: { happiness: 1, knowledge: 1 }
+
+- id: hist_in_w6_wedding_cash
+  status: draft
+  sensitive: true
+  brief: india/2000-2025
+  scene: [city, envelope]
+  title: "Đám cưới thiếu tiền mặt"
+  text: "Nhà bên có đám cưới vào đúng tuần ngừng lưu hành các tờ tiền lớn. Người lo tiệc nhờ bạn mang giúp một xấp tiền cũ đi trả cho người nấu cỗ và thuê rạp."
+  when: 'year == 2016 && age >= 22 && age <= 65 && polity == "republic_of_india"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ xếp hàng đổi tiền rồi trả đủ"
+      outcomes:
+        - weight: 1
+          text: "Hai người thay nhau đứng hàng ba buổi sáng. Cỗ cưới vẫn dọn đúng ngày, tuy bớt vài món."
+          effects: { relations: 3, health: -1 }
+          deeds: [service]
+    - id: second
+      label: "Mang xấp tiền cũ đổi lấy tiền mới với người quen ở chợ, lấy phần chênh"
+      outcomes:
+        - weight: 3
+          text: "Người quen đổi cho bạn với mức hao hụt lớn hơn thường lệ. Nhà bên nhận đủ tiền và bạn giữ lại phần chênh."
+          effects: { money: 0.3, heat: 2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Nhà bên phát hiện số tiền thiếu so với lời bạn hứa. Cả đám cưới nghe thấy cuộc nói chuyện."
+          effects: { money: -0.1, relations: -4, heat: 3 }
+          deeds: [fraud]
+
+- id: hist_in_w6_toilet_pit
+  status: draft
+  brief: india/2000-2025
+  scene: [village, day]
+  title: "Hố đào sau nhà"
+  text: "Làng có đợt hỗ trợ xây nhà vệ sinh cho từng hộ. Hàng xóm đào được nửa hố rồi bỏ dở, nói họ quen ra đồng hơn."
+  when: 'year >= 2014 && year <= 2020 && age >= 18 && age <= 60 && polity == "republic_of_india" && residence == "rural"'
+  weight: 8
+  once: true
+  choices:
+    - id: first
+      label: "Cùng họ đào nốt và dựng mái"
+      outcomes:
+        - weight: 3
+          text: "Hai người làm hết hai cuối tuần. Nhà vệ sinh xong, cả nhà hàng xóm tập quen dần với cánh cửa mới."
+          effects: { relations: 3, health: 1 }
+          skills: { craft: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Mưa sớm làm sập thành hố. Cả hai phải đào lại từ đầu, và hàng xóm bắt đầu nói chuyện này vô ích."
+          effects: { relations: 1, happiness: -2 }
+    - id: second
+      label: "Nhờ người trong xóm báo xong để lấy tiền hỗ trợ, rồi chia lại"
+      outcomes:
+        - weight: 3
+          text: "Cán bộ đi qua, chụp ảnh cái hố rồi ghi tên. Tiền về tay hai người, còn hố vẫn chưa có mái."
+          effects: { money: 0.2, heat: 2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Đợt kiểm tra sau đó đối chiếu ảnh và công trình. Bạn bị gọi tên giữa buổi họp làng và phải hoàn trả tiền."
+          effects: { money: -0.3, heat: 4, relations: -3 }
+          deeds: [fraud]
+
+- id: hist_in_w6_plate_clapping
+  status: draft
+  brief: india/2000-2025
+  scene: [city, day]
+  title: "Năm giờ chiều gõ vào đĩa"
+  text: "Đúng năm giờ chiều ngày giãn cách đầu tiên, mọi người ra cửa sổ và ban công. Người gõ thìa vào đĩa, người vỗ tay, người đánh chuông nhỏ."
+  when: 'year == 2020 && age >= 6 && age <= 70 && polity == "republic_of_india" && residence == "urban"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Tiếng gõ vang cả dãy phố một lúc rồi tắt. Bạn đứng thêm một lát nhìn những cửa sổ đã sáng đèn."
+      effects: { happiness: 1, relations: 2 }
+
+- id: hist_in_w6_quarantine_gate
+  status: draft
+  sensitive: true
+  brief: india/2000-2025
+  scene: [village, day]
+  title: "Người về làng ở lại trường"
+  text: "Những người làm thuê ở thành phố về tới làng giữa đợt phong tỏa. Trưởng thôn xếp họ ở lại nhà trường để theo dõi, còn một số hộ đòi đóng cổng không cho vào."
+  when: 'year == 2020 && age >= 20 && age <= 65 && polity == "republic_of_india" && residence == "rural"'
+  weight: 12
+  once: true
+  choices:
+    - id: first
+      label: "Mang cơm và nước tới đặt trước cổng trường"
+      outcomes:
+        - weight: 3
+          text: "Bạn đặt phần ăn xuống rồi lùi ra xa. Những người ấy gật đầu cảm ơn từ sân trường."
+          effects: { relations: 3 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Một vài hộ trong làng trách bạn đi quá gần họ. Mấy ngày sau, họ tránh mặt bạn."
+          effects: { relations: -1, happiness: -1 }
+          deeds: [service]
+    - id: second
+      label: "Cùng đóng cổng làng để giữ cho yên"
+      outcomes:
+        - weight: 1
+          text: "Cả làng ngủ yên mấy đêm. Khi những người ở trường được về, không ai chào nhau như trước."
+          effects: { relations: -2, happiness: -1 }
+    - id: third
+      label: "Bán thức ăn cho họ với giá gấp đôi"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Họ trả vì không có nơi nào khác để mua. Chuyện lan khắp làng, và bạn nghe được ở chợ."
+          effects: { money: 0.3, relations: -4 }
+          deeds: [fraud]
+
+- id: hist_in_w6_hostel_seat
+  status: draft
+  sensitive: true
+  brief: india/2000-2025
+  scene: [city, desk]
+  title: "Phòng trọ ở thành phố luyện thi"
+  text: "Bạn muốn thi vào trường kỹ thuật hoặc y. Người ta nói muốn đỗ thì phải đến thành phố luyện thi, thuê chỗ ở và học từ sáng tới tối. Nhà phải gom tiền cho cả khóa."
+  when: 'year >= 2010 && year <= 2025 && age >= 15 && age <= 18 && polity == "republic_of_india"'
+  weight: 10
+  once: true
+  choices:
+    - id: first
+      label: "Đi luyện thi và ở trọ xa nhà"
+      outcomes:
+        - weight: 3
+          text: "Mỗi tuần có bài kiểm tra xếp hạng. Bạn học rất nhiều, cuối năm đỗ vào trường mình muốn."
+          effects: { knowledge: 4, money: -0.4, happiness: -2 }
+          skills: { scholarship: 2 }
+          deeds: [study]
+        - weight: 1
+          bad: true
+          text: "Xếp hạng tụt dần, bạn thấy mình nhỏ đi trong lớp luyện thi. Cuối năm điểm không đủ, nhà vẫn phải trả những tháng cuối."
+          effects: { knowledge: 2, money: -0.5, happiness: -4 }
+    - id: second
+      label: "Ở nhà tự học với sách cũ và người thầy trong xóm"
+      outcomes:
+        - weight: 1
+          text: "Bạn học chậm hơn nhưng yên tâm hơn. Điểm cuối cùng không cao, song bạn vào được một trường gần nhà."
+          effects: { knowledge: 2, happiness: 1, money: -0.05 }
+          skills: { scholarship: 1 }
+          deeds: [study]
+    - id: third
+      label: "Bỏ kỳ thi, đi làm giúp nhà"
+      outcomes:
+        - weight: 1
+          text: "Tháng đầu bạn nhận lương, nhà mua thêm gạo. Cuốn sách ôn thi bạn gói lại, cất lên nóc tủ."
+          effects: { money: 0.3, knowledge: -1, happiness: -1 }
+
+- id: hist_in_w6_gulf_returnee_house
+  status: draft
+  brief: india/2000-2025
+  scene: [village, day]
+  title: "Ngôi nhà mới lợp ngói"
+  text: "Người cùng xóm đi làm ở vùng Vịnh về cất nhà mới. Ngói đỏ, cổng sắt, cửa sổ rộng hơn mọi nhà xung quanh. Họ mời bạn ghé xem."
+  when: 'year >= 2005 && year <= 2019 && age >= 18 && age <= 70 && polity == "republic_of_india" && residence == "rural"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Họ chỉ cho bạn từng phòng, rồi kể về những năm ngủ chung phòng với mười người xa lạ. Lúc ra cổng, bạn nhận một túi quà nhỏ họ mang về từ vùng Vịnh."
+      effects: { relations: 2, knowledge: 1 }
+
+- id: hist_in_w6_shared_flat
+  status: draft
+  brief: india/2000-2025
+  scene: [city, hearth]
+  title: "Căn hộ chung bốn người"
+  text: "Bạn thuê chung một căn hộ nhỏ với ba người cùng công ty. Bếp chỉ có một cái, mỗi người một ngày nấu cho cả nhà, đến lượt bạn thì nồi cơm bị khê."
+  when: 'year >= 2005 && year <= 2019 && age >= 21 && age <= 30 && occupation != "" && polity == "republic_of_india" && residence == "urban"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Ba người kia ăn hết nồi cơm và không ai chê. Cuối tuần cả bốn thay nhau đi mua một cái nồi mới."
+      effects: { happiness: 2, relations: 3 }
+      skills: { craft: 1 }
+
+- id: hist_in_w6_final_over
+  status: draft
+  brief: india/2000-2025
+  scene: [city, night]
+  title: "Hiệp cuối trận chung kết"
+  text: "Tối ngày chung kết giải thế giới môn crikê, cả khu phố tụ lại trước một màn hình lớn dựng ngoài sân. Đến hiệp cuối, không ai buồn đứng dậy lấy nước."
+  when: 'year == 2011 && age >= 6 && age <= 80 && polity == "republic_of_india"'
+  weight: 15
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Khi quả bóng cuối cùng bay qua hàng rào, cả sân ôm nhau hét lên. Bạn đi bộ về giữa tiếng pháo, giọng khản đặc."
+      effects: { happiness: 4, relations: 2 }
+
+- id: hist_in_w6_result_list
+  status: draft
+  brief: india/2000-2025
+  scene: [village, day]
+  title: "Kết quả thi cuối cấp"
+  text: "Ngày công bố kết quả thi cuối cấp, cả bọn kéo nhau ra chỗ dán bảng ở ngoài trường. Bạn tìm số báo danh của mình giữa hàng trăm số khác."
+  when: 'year >= 2005 && year <= 2025 && age >= 15 && age <= 17 && in_school && polity == "republic_of_india"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Số của bạn nằm ở nhóm đỗ. Bạn chạy một mạch về nhà, miệng vẫn đang đọc con số ấy."
+      effects: { happiness: 3, knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Số của bạn không có trong danh sách. Bạn đứng nhìn bảng thật lâu rồi mới đi về, người bạn thân đi cạnh không nói câu nào."
+      effects: { happiness: -3, relations: 1 }
+
+- id: hist_in_w6_group_savings
+  status: draft
+  brief: india/2000-2025
+  scene: [village, ledger]
+  title: "Hũ góp của nhóm phụ nữ"
+  text: "Nhóm phụ nữ trong làng mỗi tháng góp một ít tiền vào quỹ chung và vay lẫn nhau. Hôm nay có người xin vay để mua dê, còn nhóm cần ai đó giữ sổ."
+  when: 'year >= 2005 && year <= 2025 && age >= 22 && age <= 60 && polity == "republic_of_india" && residence == "rural" && sex == "female"'
+  weight: 7
+  once: true
+  choices:
+    - id: first
+      label: "Nhận giữ sổ và ghi từng khoản cho rõ"
+      outcomes:
+        - weight: 3
+          text: "Bạn ghi từng dòng, đọc to cho cả nhóm nghe. Nhờ thế người vay trả dần được theo đúng hẹn."
+          effects: { relations: 3, knowledge: 1 }
+          skills: { commerce: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Một khoản vay bị trễ, nhóm chia nhau gánh phần thiếu. Bạn thấy mình có lỗi vì đã không nhắc sớm hơn."
+          effects: { relations: -1, money: -0.1 }
+    - id: second
+      label: "Xin vay quỹ để mở sạp bán rau trước"
+      outcomes:
+        - weight: 3
+          text: "Nhóm đồng ý cho vay. Sạp của bạn có thu nhập đều, bạn trả đúng hạn từng tháng."
+          effects: { money: 0.3, relations: 1 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: "Hàng rau hư vì trời nóng, bạn không đủ tiền trả kỳ đầu. Cả nhóm phải cho bạn khất."
+          effects: { money: -0.3, relations: -2 }
+
+- id: hist_in_w6_first_scan
+  status: draft
+  brief: india/2000-2025
+  scene: [village, hearth]
+  title: "Bài học quét mã"
+  text: "Người trẻ trong xóm ngồi cạnh bạn và chỉ cách đưa điện thoại lên quét mã để trả tiền. Bạn bấm nhầm một lần, màn hình báo lỗi."
+  when: 'year >= 2018 && year <= 2025 && age >= 60 && age <= 85 && polity == "republic_of_india" && residence == "rural" && home_has.mobile'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn thử lại lần nữa, lần này chữ xanh hiện lên. Người trẻ vỗ tay, còn bạn cười và nhẩm lại các bước để không quên."
+      effects: { knowledge: 2, happiness: 2 }

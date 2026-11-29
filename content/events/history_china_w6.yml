@@ -1,0 +1,793 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# China history wave 6: the thin period 2000-2025. Draft; every fact comes from content/briefs/china/2000-2025.yml;
+# disputed matters (the family-planning rules, the 2020-2022 closures) are told by what ordinary people did, with no figures.
+
+- id: hist_cn_w6_gaokao_eve
+  status: draft
+  brief: china/2000-2025
+  scene: [city, desk, night]
+  title: "Đêm trước kỳ thi"
+  text: "Đêm trước kỳ thi đại học toàn quốc, cả nhà bạn đi nhẹ nói khẽ. Trên bàn vẫn còn một xấp đề ôn chưa làm hết."
+  when: 'year >= 2000 && year <= 2025 && age >= 17 && age <= 19 && in_school && polity == "prc"'
+  weight: 7
+  once: true
+  choices:
+    - id: cram
+      label: "Làm thêm một đề nữa đến khuya"
+      outcomes:
+        - weight: 5
+          text: "Bạn gặp đúng dạng bài ấy vào sáng hôm sau, tay viết không run."
+          effects: { knowledge: 2, happiness: 1 }
+          deeds: [study]
+        - weight: 5
+          bad: true
+          text: "Sáng ra mắt bạn díp lại, phải uống nước lạnh để tỉnh trước giờ vào phòng thi."
+          effects: { knowledge: 1, health: -1, happiness: -2 }
+          deeds: [study]
+    - id: rest
+      label: "Gấp sách lại, đi ngủ sớm"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngủ ngon hơn mình tưởng. Buổi sáng, đầu óc nhẹ và bài làm gọn gàng."
+          effects: { happiness: 2, health: 1 }
+    - id: walk
+      label: "Ra ngoài đi bộ một vòng cho đầu óc dịu lại"
+      outcomes:
+        - weight: 1
+          text: "Phố khuya yên tĩnh. Bạn thấy nhiều ô cửa vẫn sáng đèn và biết mình không đơn độc."
+          effects: { happiness: 2, relations: 1 }
+
+- id: hist_cn_w6_admission_letter
+  status: draft
+  brief: china/2000-2025
+  scene: [village, envelope]
+  title: "Giấy báo nhập học về làng"
+  text: "Giấy báo trúng tuyển đại học về đến làng. Cả xóm sang xem, nhưng học phí và tiền trọ năm đầu lớn hơn cả vụ mùa của nhà bạn."
+  when: 'year >= 2000 && year <= 2020 && age >= 18 && age <= 20 && residence == "rural" && polity == "prc"'
+  weight: 7
+  once: true
+  choices:
+    - id: borrow
+      label: "Đi vay họ hàng và người trong làng"
+      outcomes:
+        - weight: 5
+          text: "Mỗi nhà góp một ít, có người gói thêm mấy quả trứng cho bạn đem theo. Bạn hứa sẽ trả."
+          effects: { money: -0.2, relations: 3, knowledge: 2 }
+          deeds: [study]
+        - weight: 5
+          bad: true
+          text: "Vài nhà từ chối khéo. Bạn đi đủ cả xóm mới gom được nửa số tiền."
+          effects: { money: -0.3, happiness: -2, knowledge: 1 }
+    - id: loan
+      label: "Làm hồ sơ vay tiền dành cho sinh viên"
+      outcomes:
+        - weight: 1
+          text: "Giấy tờ nhiều và phải lên huyện ba lần, nhưng khoản vay được duyệt trước ngày khai giảng."
+          effects: { money: -0.1, knowledge: 2, health: -1 }
+          deeds: [study]
+    - id: wait
+      label: "Đi làm ở xưởng một năm rồi mới học"
+      outcomes:
+        - weight: 1
+          text: "Bạn đóng thùng hàng ở xưởng và để dành từng đồng. Giấy báo vẫn nằm trong ngăn kéo, góc đã cong."
+          effects: { money: 0.3, knowledge: -1, happiness: -1 }
+
+- id: hist_cn_w6_left_behind
+  status: draft
+  brief: china/2000-2025
+  scene: [village, hearth]
+  title: "Người đi xa, người ở lại"
+  text: "Cha hoặc mẹ bạn đi làm ở thành phố ven biển, cuối năm mới về. Sáng nào người nhà cũng dậy sớm nấu cháo và dắt bạn ra đầu làng đợi xe đi học."
+  when: 'year >= 2003 && year <= 2020 && age >= 5 && age <= 13 && residence == "rural" && polity == "prc" && (alive.mother > 0 || alive.father > 0)'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 5
+      text: "Tối đến người nhà ngồi cạnh bạn chép bài, dù không biết chữ. Bạn hiểu rằng ở đây vẫn có người đợi mình."
+      effects: { happiness: 1, relations: 2 }
+    - weight: 5
+      bad: true
+      text: "Đêm mưa to, bạn nằm nghe nước tạt vào mái và nhớ người ở xa. Người nhà vỗ lưng bạn đến khi bạn ngủ."
+      effects: { happiness: -2, relations: 1 }
+
+- id: hist_cn_w6_new_year_overtime
+  status: draft
+  brief: china/2000-2025
+  scene: [city, day]
+  title: "Công gấp ba ngày Tết"
+  text: "Cuối năm, quản đốc báo xưởng trả gấp ba tiền công cho ai ở lại trực qua Tết. Con bạn ở quê đang đếm từng ngày."
+  when: 'year >= 2003 && year <= 2019 && age >= 24 && age <= 48 && occupation in ["line_worker", "mill_worker", "loom_worker", "seamstress_workshop", "welder"] && alive.child > 0 && home.children_here == 0 && polity == "prc"'
+  weight: 6
+  once: true
+  choices:
+    - id: home
+      label: "Mua vé về quê như đã hẹn"
+      outcomes:
+        - weight: 1
+          text: "Bạn về kịp bữa cơm đêm giao thừa. Con bạn không chịu rời tay bạn suốt buổi tối."
+          effects: { relations: 4, happiness: 3, money: -0.1 }
+    - id: stay
+      label: "Ở lại trực để lấy tiền công gấp ba"
+      outcomes:
+        - weight: 1
+          text: "Tiền công đủ trả nợ cuối năm, nhưng giao thừa bạn ăn bát mì trong xưởng vắng, nghe pháo nổ xa."
+          effects: { money: 0.4, relations: -3, happiness: -2 }
+    - id: late
+      label: "Trực hết mùng một rồi mới về"
+      outcomes:
+        - weight: 5
+          text: "Bạn đến muộn mấy ngày, vẫn kịp ngày cuối ở nhà. Con bạn giữ cho bạn một bao lì xì chưa mở."
+          effects: { money: 0.2, relations: 2, happiness: 1 }
+        - weight: 5
+          bad: true
+          text: "Vé tàu những ngày sau Tết đắt gấp đôi. Bạn về đến nơi thì đã phải quay đi."
+          effects: { money: -0.1, relations: 1, happiness: -2 }
+
+- id: hist_cn_w6_sars_masks
+  status: draft
+  brief: china/2000-2025
+  scene: [market, day]
+  title: "Thùng khẩu trang ở chợ"
+  text: "Giữa mùa dịch, khẩu trang trong chợ khan hiếm. Một người quen cho bạn lấy một thùng với giá cũ, bạn mang ra chợ và người qua đường hỏi giá liên tục."
+  when: 'year == 2003 && age >= 20 && age <= 60 && polity == "prc"'
+  weight: 7
+  once: true
+  choices:
+    - id: fair
+      label: "Bán đúng giá cũ"
+      outcomes:
+        - weight: 1
+          text: "Thùng hàng hết sau một buổi sáng. Người mua nhớ gương mặt bạn và quay lại hỏi han cả khi dịch qua."
+          effects: { money: 0.1, relations: 2 }
+          deeds: [trade]
+    - id: gouge
+      label: "Nâng giá lên gấp nhiều lần"
+      outcomes:
+        - weight: 5
+          text: "Có người than nhưng vẫn mua. Tiền vào nhanh, còn bạn tránh ánh mắt người bán hàng bên cạnh."
+          effects: { money: 0.5, relations: -2 }
+          deeds: [fraud]
+        - weight: 5
+          bad: true
+          text: "Cán bộ quản lý thị trường đến kiểm tra và phạt bạn, thu luôn số khẩu trang còn lại."
+          effects: { money: -0.3, heat: 3, renown: -2 }
+          deeds: [fraud]
+    - id: give
+      label: "Chia cho người già và hàng xóm trong ngõ"
+      outcomes:
+        - weight: 1
+          text: "Cả ngõ truyền tay nhau những chiếc khẩu trang. Có người mang sang bát cháo để cảm ơn."
+          effects: { relations: 4, money: -0.1 }
+          deeds: [charity]
+
+- id: hist_cn_w6_mourning_day
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [city, day]
+  title: "Hai giờ hai mươi tám phút"
+  text: "Ngày 19 tháng 5 năm 2008, cờ rủ xuống và còi vang lên lúc hai giờ hai mươi tám chiều. Người đi đường và người bán hàng đứng im giữa phố."
+  when: 'year == 2008 && age >= 12 && age <= 80 && polity == "prc"'
+  weight: 8
+  once: true
+  choices:
+    - id: donate
+      label: "Bỏ tiền vào thùng quyên góp ở đầu phố"
+      outcomes:
+        - weight: 1
+          text: "Bạn bỏ vào thùng số tiền dành cho bữa trưa cả tuần. Người đứng cạnh gật đầu với bạn, không nói gì."
+          effects: { money: -0.1, happiness: 1, relations: 1 }
+          deeds: [charity]
+    - id: blood
+      label: "Xếp hàng ở xe hiến máu"
+      outcomes:
+        - weight: 5
+          text: "Hàng người dài tới tận góc phố. Bạn hiến được máu, đầu hơi choáng nhưng nhẹ lòng."
+          effects: { health: -1, happiness: 2, relations: 2 }
+          deeds: [charity]
+        - weight: 5
+          text: "Xe nhận đủ máu trước khi đến lượt bạn. Cô y tá viết tên bạn vào danh sách chờ đợt sau."
+          effects: { happiness: 1, relations: 1 }
+    - id: quiet
+      label: "Đứng lặng cho hết phút mặc niệm rồi về nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn về nhà, tắt hết tiếng ồn và ngồi im suốt buổi chiều."
+          effects: { happiness: -1, relations: 2 }
+
+- id: hist_cn_w6_olympic_greetings
+  status: draft
+  brief: china/2000-2025
+  scene: [city, day]
+  title: "Vài câu chào bằng tiếng nước ngoài"
+  text: "Ban quản lý khu phố phát tờ ghi vài câu chào bằng tiếng nước ngoài cho cư dân trước ngày khai mạc thế vận hội. Bạn đứng trước gương tập nói mỗi tối."
+  when: 'year >= 2007 && year <= 2008 && age >= 14 && age <= 60 && residence == "urban" && polity == "prc"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 5
+      text: "Một du khách hỏi đường và bạn trả lời được. Cả hai cùng bật cười khi người ấy nói cảm ơn bằng tiếng của bạn."
+      effects: { happiness: 2, knowledge: 1 }
+    - weight: 5
+      text: "Đến lúc có người hỏi, bạn quên sạch, đành chỉ tay. Họ vẫn gật đầu cảm ơn."
+      effects: { happiness: 1, knowledge: 1 }
+
+- id: hist_cn_w6_mortgage
+  status: draft
+  brief: china/2000-2025
+  scene: [city, desk]
+  title: "Khoản vay mua nhà"
+  text: "Giá nhà trong thành phố tăng thêm mỗi năm. Bạn đã dành dụm được một khoản đặt cọc, nhưng số tiền vay ngân hàng làm bạn mất ngủ."
+  when: 'year >= 2005 && year <= 2019 && age >= 27 && age <= 45 && occupation != "" && residence == "urban" && polity == "prc"'
+  weight: 6
+  once: true
+  choices:
+    - id: suburb
+      label: "Vay dài hạn mua căn hộ nhỏ ở ngoại ô"
+      outcomes:
+        - weight: 5
+          text: "Ngày nhận chìa khóa, bạn đứng giữa phòng trống cười một mình. Mỗi tháng phần trả góp ăn gần nửa lương."
+          effects: { money: -0.4, happiness: 3 }
+        - weight: 5
+          bad: true
+          text: "Đường vào ngoại ô còn chưa xong, mỗi ngày bạn mất hai tiếng đi làm. Trả góp vẫn phải đóng đủ."
+          effects: { money: -0.4, happiness: -1, health: -1 }
+    - id: rent
+      label: "Tiếp tục thuê nhà và để dành"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ được khoản tiết kiệm, nhưng mỗi lần giá nhà trong tin tức lại nhích lên, bạn thấy mình lùi thêm một bước."
+          effects: { money: 0.1, happiness: -1 }
+    - id: old
+      label: "Mua căn cũ gần trường học, gom thêm tiền từ họ hàng"
+      outcomes:
+        - weight: 1
+          text: "Căn hộ cũ, thang máy hay kẹt, nhưng chợ và trường đều ở dưới chân tòa nhà. Bạn nợ họ hàng và nhớ từng khoản."
+          effects: { money: -0.3, relations: 1, happiness: 2 }
+
+- id: hist_cn_w6_shared_room
+  status: draft
+  brief: china/2000-2025
+  scene: [city, night]
+  title: "Giường trong căn hộ chia năm"
+  text: "Bạn thuê một giường trong căn hộ bị chia thành năm phòng nhỏ, ở khu làng nằm giữa phố. Mỗi sáng, năm người xếp hàng chờ nhà vệ sinh."
+  when: 'year >= 2004 && year <= 2018 && age >= 18 && age <= 29 && residence == "urban" && polity == "prc"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 5
+      text: "Cuối tuần cả năm người góp tiền nấu nồi lẩu. Bạn nhận ra bạn cùng nhà là người đầu tiên biết bạn trúng tuyển việc mới."
+      effects: { happiness: 2, relations: 2 }
+    - weight: 5
+      bad: true
+      text: "Người ở phòng bên đi làm ca đêm, về là đóng sầm cửa. Bạn ngủ chập chờn mấy tuần liền."
+      effects: { health: -1, happiness: -2 }
+
+- id: hist_cn_w6_family_group
+  status: draft
+  brief: china/2000-2025
+  scene: [city, night]
+  title: "Bài viết chuyển tiếp trong nhóm gia đình"
+  text: "Trong nhóm trò chuyện của đại gia đình, một người họ hàng lớn tuổi chuyển tiếp bài nói về loại nước uống chữa bách bệnh. Cả nhóm im lặng chờ xem ai trả lời."
+  when: 'year >= 2012 && year <= 2025 && age >= 25 && age <= 65 && polity == "prc" && home_has.mobile'
+  weight: 6
+  once: true
+  choices:
+    - id: correct
+      label: "Nhẹ nhàng gửi bài của một bác sĩ nói khác đi"
+      outcomes:
+        - weight: 5
+          text: "Người họ hàng gửi lại một biểu tượng mỉm cười, rồi từ đó hỏi ý bạn trước khi chia sẻ gì."
+          effects: { relations: 2, knowledge: 1 }
+        - weight: 5
+          bad: true
+          text: "Người họ hàng im lặng suốt tuần, rồi nhắn riêng rằng bạn không nên dạy người lớn."
+          effects: { relations: -2, happiness: -1 }
+    - id: visit
+      label: "Chờ dịp gặp mặt rồi nói chuyện trực tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn cười khi nói, họ cười khi nghe. Nước uống đó vẫn nằm trên bàn, nhưng họ hứa sẽ đi khám."
+          effects: { relations: 3, health: 1 }
+    - id: silent
+      label: "Tắt thông báo nhóm đi"
+      outcomes:
+        - weight: 1
+          text: "Cả buổi chiều bạn yên tĩnh. Đến tối bạn thấy lẻ loi vì không biết mọi người còn bàn gì."
+          effects: { happiness: 1, relations: -1 }
+
+- id: hist_cn_w6_red_packet
+  status: draft
+  brief: china/2000-2025
+  scene: [city, night]
+  title: "Bao lì xì chạy trong nhóm"
+  text: "Đêm giao thừa, người nhà gửi bao lì xì vào nhóm chung. Cả nhà ngồi quanh mâm, ai cũng cầm máy chờ bấm."
+  when: 'year >= 2014 && year <= 2025 && age >= 10 && age <= 75 && polity == "prc" && home_has.mobile'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 5
+      text: "Bạn chỉ nhận được vài hào. Cả nhà cười bạn rất lâu, còn bạn cười theo."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 5
+      text: "Bạn nhận được bao lì xì lớn nhất đêm đó. Người nhà bắt bạn chia lại cho mọi người một ít."
+      effects: { money: 0.1, happiness: 2, relations: 2 }
+
+- id: hist_cn_w6_residence_points
+  status: draft
+  brief: china/2000-2025
+  scene: [city, desk]
+  title: "Điểm để xin hộ khẩu"
+  text: "Thành phố nơi bạn làm việc cho xét điểm để cấp hộ khẩu. Điểm cộng cho số năm đóng bảo hiểm, bằng cấp và nơi ở ổn định."
+  when: 'year >= 2014 && year <= 2022 && age >= 24 && age <= 42 && occupation != "" && residence == "urban" && polity == "prc"'
+  weight: 6
+  once: true
+  choices:
+    - id: study
+      label: "Đóng đủ bảo hiểm và học thêm chứng chỉ nghề"
+      outcomes:
+        - weight: 1
+          text: "Mỗi tối bạn học đến khuya và mỗi tháng bạn nộp đủ tiền bảo hiểm. Điểm của bạn nhích lên từng năm."
+          effects: { knowledge: 2, money: -0.2, health: -1 }
+          deeds: [study]
+    - id: ask
+      label: "Xin chủ đóng bảo hiểm đầy đủ cho bạn"
+      outcomes:
+        - weight: 5
+          text: "Chủ miễn cưỡng đồng ý, giữ lại một phần tiền thưởng. Từ nay bạn có tên trong sổ bảo hiểm."
+          effects: { money: -0.1, happiness: 1 }
+          skills: { persuasion: 1 }
+        - weight: 5
+          bad: true
+          text: "Chủ nói thẳng có thể thay người khác. Bạn rút lời đề nghị và lặng lẽ tiếp tục làm."
+          effects: { happiness: -2, relations: -1 }
+    - id: agent
+      label: "Trả người môi giới để họ lo hồ sơ cho nhanh"
+      outcomes:
+        - weight: 5
+          text: "Hồ sơ lên đủ số điểm. Bạn không hỏi người môi giới làm bằng cách nào."
+          effects: { money: -0.3, heat: 2 }
+          deeds: [fraud]
+        - weight: 5
+          bad: true
+          text: "Một chứng từ bạn nộp bị xác nhận là giả. Bạn mất tiền công và bị gạch tên khỏi danh sách xét."
+          effects: { money: -0.4, heat: 4, happiness: -3 }
+          deeds: [fraud]
+
+- id: hist_cn_w6_second_child
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [city, hearth]
+  title: "Bữa cơm bàn chuyện đứa thứ hai"
+  text: "Từ đầu năm 2016, luật cho phép mỗi cặp có hai con. Trong bữa cơm, bạn và người bạn đời ngồi bàn chuyện có nên sinh thêm."
+  when: 'year == 2016 && age >= 24 && age <= 44 && home.partner == "spouse" && alive.child == 1 && polity == "prc"'
+  weight: 7
+  once: true
+  choices:
+    - id: second
+      label: "Quyết định sinh đứa thứ hai"
+      outcomes:
+        - weight: 1
+          text: "Nhà thêm tiếng khóc đêm, thêm nồi sữa và tiền nằm viện. Đứa lớn nắm tay em, không chịu buông."
+          effects: { money: -0.4, happiness: 2, relations: 3, health: -1 }
+    - id: one
+      label: "Giữ một con, dồn sức chăm cho con"
+      outcomes:
+        - weight: 1
+          text: "Hai người dồn tiền cho con đi học và học thêm. Tối nào bạn cũng thấy nhà yên tĩnh và hơi quá rộng."
+          effects: { money: 0.1, happiness: -1, relations: 1 }
+    - id: wait
+      label: "Chờ vài năm xem giá nhà và việc làm thế nào"
+      outcomes:
+        - weight: 5
+          text: "Hai người hẹn nhau chờ thêm, rồi chờ thêm nữa. Chuyện đứa thứ hai chìm dần trong nhịp sống bận rộn."
+          effects: { money: 0.1, happiness: -1 }
+        - weight: 5
+          bad: true
+          text: "Khi hai người đã sẵn sàng thì sức khỏe không còn cho phép nữa. Bạn nhìn ảnh em bé của người khác lâu hơn bình thường."
+          effects: { happiness: -3, relations: -1 }
+
+- id: hist_cn_w6_third_child
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [city, hearth]
+  title: "Tờ thông báo về đứa thứ ba"
+  text: "Khu phố dán thông báo về chính sách cho phép ba con, kèm chỗ gửi trẻ và trợ cấp. Nhưng tiền học thêm, tiền nhà và sức khỏe của bạn đều đang căng."
+  when: 'year >= 2021 && year <= 2024 && age >= 28 && age <= 44 && home.partner == "spouse" && alive.child == 2 && polity == "prc"'
+  weight: 6
+  once: true
+  choices:
+    - id: stay
+      label: "Giữ hai con như đã định"
+      outcomes:
+        - weight: 1
+          text: "Hai người thở phào khi chốt chuyện. Tối đó bạn thấy mình nhẹ nhõm hơn cả tuần qua."
+          effects: { happiness: 2, money: 0.1 }
+    - id: try
+      label: "Cân nhắc sinh thêm đứa thứ ba"
+      outcomes:
+        - weight: 5
+          text: "Có thêm một đứa bé trong nhà, cả khu cùng góp quần áo cũ. Bạn tính lại từng khoản chi cuối tháng."
+          effects: { money: -0.4, happiness: 2, relations: 3 }
+        - weight: 5
+          bad: true
+          text: "Tiền nhà và học phí của hai đứa lớn khiến bạn phải xin làm thêm. Bạn về muộn, bữa cơm nguội."
+          effects: { money: -0.3, health: -2, happiness: -2 }
+    - id: sport
+      label: "Dồn tiền cho hai con học môn thể thao và nghệ thuật"
+      outcomes:
+        - weight: 1
+          text: "Chiều nào hai con cũng về mệt, nhưng chúng cười nhiều hơn trước."
+          effects: { money: -0.2, happiness: 2, relations: 1 }
+
+- id: hist_cn_w6_long_hours
+  status: draft
+  brief: china/2000-2025
+  scene: [city, desk, night]
+  title: "Chín giờ sáng đến chín giờ tối"
+  text: "Công ty bạn làm việc từ chín giờ sáng đến chín giờ tối, sáu ngày một tuần. Sếp gọi đó là tinh thần cố gắng của người trẻ."
+  when: 'year >= 2016 && year <= 2023 && age >= 22 && age <= 40 && occupation != "" && residence == "urban" && polity == "prc"'
+  weight: 6
+  once: true
+  choices:
+    - id: stay
+      label: "Ở lại làm để lấy tiền thưởng cuối năm"
+      outcomes:
+        - weight: 5
+          text: "Tiền thưởng đủ cho một khoản đặt cọc nhỏ. Bạn được lên một chức, nhưng đã nhiều tháng chưa thấy mặt trời ngoài giờ nghỉ trưa."
+          effects: { money: 0.4, health: -2, happiness: -1 }
+        - weight: 5
+          bad: true
+          text: "Bạn gục xuống bàn sau đợt dự án gấp. Bác sĩ dặn nghỉ mấy tuần, còn công ty gửi lời hỏi thăm qua nhóm."
+          effects: { health: -4, money: -0.1, happiness: -2 }
+    - id: ask
+      label: "Xin được nghỉ cuối tuần cố định"
+      outcomes:
+        - weight: 5
+          text: "Quản lý đồng ý với điều kiện bạn gánh thêm một dự án nhỏ. Bạn có hai ngày nghỉ liền, thấy ngày rất dài."
+          effects: { happiness: 2, health: 1, money: -0.1 }
+          skills: { persuasion: 1 }
+        - weight: 5
+          bad: true
+          text: "Quản lý cười và nói đã có người khác nhận làm giúp. Từ đó bạn không được giao việc quan trọng."
+          effects: { happiness: -2, relations: -1 }
+    - id: leave
+      label: "Nộp đơn nghỉ việc, tìm chỗ làm giờ giấc rõ ràng hơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận lương thấp hơn ở chỗ mới, nhưng tối nào cũng kịp ăn cơm nhà và đi bộ một vòng quanh khu."
+          effects: { money: -0.2, happiness: 3, health: 2 }
+
+- id: hist_cn_w6_unpaid_site
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [city, day]
+  title: "Công trường ngừng đổ bê tông"
+  text: "Khu nhà đang xây dở ngừng đổ bê tông. Chủ thầu nói tiền công tháng này phải chờ chủ đầu tư thanh toán."
+  when: 'year >= 2021 && year <= 2023 && age >= 22 && age <= 58 && occupation in ["mason", "carpenter", "welder", "electrician"] && polity == "prc"'
+  weight: 6
+  once: true
+  choices:
+    - id: wait
+      label: "Ở lại cùng anh em trên công trường chờ trả lương"
+      outcomes:
+        - weight: 5
+          text: "Hai tháng sau chủ thầu trả được một nửa. Cả tổ ăn chung nồi cơm để cầm cự."
+          effects: { money: -0.1, relations: 2, happiness: -1 }
+        - weight: 5
+          bad: true
+          text: "Đợi mãi vẫn chưa có tiền. Bạn vay người cùng tổ để gửi về quê, mắt không dám nhìn họ."
+          effects: { money: -0.3, happiness: -3 }
+    - id: office
+      label: "Đến cơ quan lao động nộp đơn đòi tiền công"
+      outcomes:
+        - weight: 5
+          text: "Cán bộ ghi đơn, hẹn gặp chủ thầu. Sau vài tuần bạn nhận được một phần tiền công."
+          effects: { money: 0.2, happiness: 1 }
+        - weight: 5
+          text: "Hồ sơ bị chuyển từ bàn này sang bàn khác. Bạn đi đi về về nhiều lần và mất thêm hai ngày làm."
+          effects: { money: -0.1, happiness: -1 }
+    - id: move
+      label: "Xin việc ở một công trường khác"
+      outcomes:
+        - weight: 1
+          text: "Chỗ mới trả lương đúng hạn, nhưng khoản tiền cũ bạn đành xem như mất."
+          effects: { money: 0.2, happiness: -1 }
+
+- id: hist_cn_w6_health_code
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [city, day]
+  title: "Mã đổi màu trước cổng"
+  text: "Sáng đi làm, mã sức khỏe của bạn chuyển sang màu vàng vì tuần trước bạn đi qua một khu có ca bệnh. Bảo vệ cổng khu nhà đưa tay chặn lại."
+  when: 'year >= 2021 && year <= 2022 && age >= 16 && age <= 70 && occupation != "" && polity == "prc" && home_has.mobile'
+  weight: 6
+  once: true
+  choices:
+    - id: test
+      label: "Xếp hàng ở điểm xét nghiệm gần nhất"
+      outcomes:
+        - weight: 5
+          text: "Kết quả đến sau vài tiếng, mã trở lại màu xanh. Bạn đi làm muộn nửa buổi."
+          effects: { happiness: -1, health: -1 }
+        - weight: 5
+          bad: true
+          text: "Điểm xét nghiệm đóng cửa giữa chừng. Bạn đứng chờ ngoài trời cả buổi sáng."
+          effects: { health: -2, happiness: -2 }
+    - id: committee
+      label: "Gọi cho tổ dân phố nhờ giải thích"
+      outcomes:
+        - weight: 1
+          text: "Chị tổ trưởng đã quen việc này, hướng dẫn bạn từng bước. Một lúc sau bạn được vào, mệt nhưng nhẹ nhõm."
+          effects: { relations: 2, happiness: 1 }
+    - id: home
+      label: "Quay về nhà, xin làm việc từ xa"
+      outcomes:
+        - weight: 1
+          text: "Cả ngày bạn làm việc cạnh cửa sổ, thấy ngày dài hơn bình thường. Tiền lương vẫn đến đủ."
+          effects: { money: -0.1, happiness: -1 }
+
+- id: hist_cn_w6_fever_wave
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [city, night]
+  title: "Cả khu nhà cùng ốm"
+  text: "Sau khi các hạn chế được nới lỏng, từng nhà trong khu lần lượt ốm sốt. Hiệu thuốc cuối phố hết thuốc hạ sốt, bạn phải đi xếp hàng ở ba tiệm."
+  when: 'year >= 2022 && year <= 2023 && age >= 16 && age <= 80 && polity == "prc"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 5
+      text: "Bạn mua được hai vỉ thuốc ở tiệm thứ ba và chia cho người hàng xóm già. Vài ngày sau cả nhà đều dậy được."
+      effects: { health: -1, relations: 2 }
+    - weight: 5
+      bad: true
+      text: "Bạn sốt cao suốt nhiều ngày, nằm co trên giường nghe tiếng ho vọng qua tường từ nhà bên."
+      effects: { health: -3, happiness: -2 }
+
+- id: hist_cn_w6_lying_flat
+  status: draft
+  brief: china/2000-2025
+  scene: [city, desk]
+  title: "Bài viết về lối sống nằm yên"
+  text: "Cả buổi tối bạn đọc bài về lối sống nằm yên: đi làm vừa đủ và không chạy đua nữa. Sáng mai là buổi họp chỉ tiêu quý."
+  when: 'year >= 2021 && year <= 2024 && age >= 20 && age <= 34 && occupation != "" && residence == "urban" && polity == "prc"'
+  weight: 6
+  once: true
+  choices:
+    - id: slow
+      label: "Từ chối nhận thêm việc, làm đủ phần mình"
+      outcomes:
+        - weight: 5
+          text: "Tối nào bạn cũng về sớm nấu ăn và đọc sách. Đồng nghiệp nhìn bạn bằng ánh mắt vừa ghen vừa lo."
+          effects: { happiness: 3, money: -0.1 }
+        - weight: 5
+          bad: true
+          text: "Sếp ghi tên bạn vào danh sách không có cơ hội thăng chức. Bạn đọc nó và im lặng."
+          effects: { happiness: -1, money: -0.2, renown: -1 }
+    - id: race
+      label: "Vẫn chạy đua, nhận thêm dự án"
+      outcomes:
+        - weight: 1
+          text: "Tháng sau bạn được tăng lương, và đêm nào cũng ngủ muộn. Bạn tự nhủ chỉ cần chịu thêm một năm."
+          effects: { money: 0.3, health: -2, happiness: -1 }
+    - id: side
+      label: "Giữ việc hiện tại và dành buổi tối cho một nghề tay"
+      outcomes:
+        - weight: 1
+          text: "Cuối tuần bạn bán vài món đồ gốm tự làm ở hội chợ nhỏ. Tiền không nhiều nhưng bạn thấy mình có một nơi để nghĩ."
+          effects: { money: 0.1, happiness: 2 }
+          skills: { craft: 1 }
+
+- id: hist_cn_w6_flat_before_wedding
+  status: draft
+  brief: china/2000-2025
+  scene: [city, hearth]
+  title: "Căn nhà trước ngày cưới"
+  text: "Hai nhà gặp nhau bàn chuyện cưới. Nhà người ấy muốn có một căn nhà đứng tên trước khi đặt ngày, và số tiền đó lớn hơn tiết kiệm của cả hai bên."
+  when: 'year >= 2008 && year <= 2020 && age >= 24 && age <= 34 && home.partner == "dating" && polity == "prc"'
+  weight: 6
+  once: true
+  choices:
+    - id: pool
+      label: "Gom tiền từ cả hai nhà để đặt cọc"
+      outcomes:
+        - weight: 1
+          text: "Cả hai bên đều góp phần, người nào cũng kể chuyện vay mượn cho bạn nghe. Ngày nhận nhà, cả hai nhà cùng đến."
+          effects: { money: -0.4, relations: 3, happiness: 2 }
+    - id: rent
+      label: "Đề nghị thuê nhà ở trước, mua sau"
+      outcomes:
+        - weight: 5
+          text: "Hai nhà đồng ý sau vài ngày im lặng. Bạn và người ấy chọn một căn nhỏ, dọn vào cuối tháng."
+          effects: { relations: 1, happiness: 2 }
+        - weight: 5
+          bad: true
+          text: "Nhà người ấy không chịu. Hai bên lạnh nhạt nhiều tuần và buổi hẹn bị hoãn."
+          effects: { relations: -3, happiness: -3 }
+    - id: postpone
+      label: "Hoãn đám cưới thêm vài năm để dành tiền"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận thêm việc ngoài giờ. Ngày cưới được dời đi, nhưng hai người vẫn ngồi cạnh nhau mỗi tối."
+          effects: { money: 0.2, happiness: -1, relations: 1 }
+
+- id: hist_cn_w6_closed_orders
+  status: draft
+  brief: china/2000-2025
+  scene: [city, day]
+  title: "Ký túc xá vắng dần"
+  text: "Đơn hàng xuất khẩu tụt mạnh cuối năm 2008, xưởng cho nghỉ nhiều công nhân. Ký túc xá vắng dần từng phòng."
+  when: 'year >= 2008 && year <= 2009 && age >= 18 && age <= 50 && occupation in ["line_worker", "mill_worker", "loom_worker", "seamstress_workshop", "welder"] && polity == "prc"'
+  weight: 7
+  once: true
+  choices:
+    - id: home
+      label: "Về quê làm ruộng chờ xưởng gọi lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn cuốc đất với người nhà, ăn cơm nhà mỗi ngày. Tiền thì chẳng thấy đâu, nhưng bạn ngủ ngon hơn."
+          effects: { money: -0.1, relations: 2, health: 1 }
+    - id: stay
+      label: "Ở lại thành phố tìm bất cứ việc gì"
+      outcomes:
+        - weight: 5
+          text: "Bạn nhận việc bốc hàng theo ngày. Lương ít nhưng đủ trả phòng trọ."
+          effects: { money: 0.1, health: -1 }
+        - weight: 5
+          bad: true
+          text: "Cả tuần bạn đi gõ cửa các xưởng, nơi nào cũng chỉ lắc đầu. Tiền trọ trễ đến tuần thứ hai."
+          effects: { money: -0.3, happiness: -3 }
+    - id: course
+      label: "Dùng thời gian nghỉ để học một lớp nghề"
+      outcomes:
+        - weight: 1
+          text: "Lớp học nghề ở trung tâm huyện tuy ngắn, nhưng bạn học được cách sửa máy và đọc bản vẽ."
+          effects: { money: -0.1, knowledge: 2 }
+          skills: { craft: 1 }
+          deeds: [study]
+
+- id: hist_cn_w6_square_dance
+  status: draft
+  brief: china/2000-2025
+  scene: [city, day]
+  title: "Quảng trường lúc năm giờ chiều"
+  text: "Chiều nào bà con trong khu cũng nhảy ở quảng trường trước chợ. Hàng xóm phàn nàn tiếng loa, nhưng ai cũng quen chân bước theo nhạc."
+  when: 'year >= 2010 && year <= 2025 && age >= 50 && age <= 80 && residence == "urban" && polity == "prc"'
+  weight: 6
+  once: true
+  choices:
+    - id: join
+      label: "Bước vào hàng nhảy"
+      outcomes:
+        - weight: 1
+          text: "Mấy người lạ chỉ bạn từng bước. Sau vài buổi, bạn có bạn nhảy quen và một nhóm trò chuyện mới."
+          effects: { health: 2, relations: 3, happiness: 2 }
+    - id: ask
+      label: "Nhờ họ giảm tiếng loa cho khu nhà đỡ ồn"
+      outcomes:
+        - weight: 5
+          text: "Người đứng đầu nhóm vặn nhỏ loa và còn mời bạn nhảy cùng. Bạn cười, từ chối khéo."
+          effects: { relations: 1 }
+        - weight: 5
+          bad: true
+          text: "Họ coi bạn là người khó tính, vài ngày sau còn mở loa to hơn. Bạn đành đóng cửa sổ."
+          effects: { relations: -2, happiness: -1 }
+    - id: watch
+      label: "Ngồi ghế đá xem họ nhảy"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi xem đến khi trời tối, nhịp nhạc cứ vang trong đầu cả đường về nhà."
+          effects: { happiness: 1 }
+
+- id: hist_cn_w6_livestream_peaches
+  status: draft
+  brief: china/2000-2025
+  scene: [village, market]
+  title: "Bán đào bằng phát trực tiếp"
+  text: "Cả làng trồng đào, năm nay giá bán buôn ở chợ rất thấp. Một người trẻ trong làng định phát trực tiếp để bán đào, và rủ bạn đứng cùng."
+  when: 'year >= 2018 && year <= 2025 && age >= 18 && age <= 50 && residence == "rural" && polity == "prc" && home_has.mobile'
+  weight: 6
+  once: true
+  choices:
+    - id: live
+      label: "Cùng đứng trước máy giới thiệu đào"
+      outcomes:
+        - weight: 5
+          text: "Đơn đến liên tục trong buổi tối. Cả xóm ngồi đóng thùng đến gần sáng."
+          effects: { money: 0.4, happiness: 2, relations: 1 }
+          skills: { commerce: 1 }
+        - weight: 5
+          bad: true
+          text: "Số người xem chỉ lèo tèo, đào chín nẫu trong thùng. Bạn bán rẻ hết trong ngày cho người đi qua."
+          effects: { money: -0.1, happiness: -2 }
+    - id: wholesale
+      label: "Vẫn bán cho người thu mua như mọi năm"
+      outcomes:
+        - weight: 1
+          text: "Giá thấp nhưng chắc chắn. Xe tải đến đúng hẹn và chở đi không phải thương lượng gì."
+          effects: { money: 0.1 }
+    - id: group
+      label: "Rủ vài nhà chung tay lập tổ bán hàng"
+      outcomes:
+        - weight: 5
+          text: "Mỗi nhà một việc: người hái, người đóng, người trả lời khách. Cuối vụ mọi người chia tiền công bằng."
+          effects: { money: 0.3, relations: 3 }
+          deeds: [trade]
+        - weight: 5
+          bad: true
+          text: "Chia tiền xong, hai nhà cãi nhau vì tính công không đều. Tổ tan trước vụ sau."
+          effects: { money: 0.1, relations: -3 }
+
+- id: hist_cn_w6_cram_class
+  status: draft
+  brief: china/2000-2025
+  scene: [city, desk]
+  title: "Tối thứ bảy ở lớp học thêm"
+  text: "Tối thứ bảy, bạn ngồi trong lớp học thêm đến tám giờ. Cô giáo chiếu bài giải lên bảng, còn bạn nhìn ra cửa sổ."
+  when: 'year >= 2005 && year <= 2020 && age >= 8 && age <= 15 && residence == "urban" && polity == "prc"'
+  weight: 6
+  once: true
+  choices:
+    - id: focus
+      label: "Cố nghe hết buổi học"
+      outcomes:
+        - weight: 1
+          text: "Bạn chép đủ bài, nhưng về nhà đầu óc nặng trĩu. Tuần sau điểm bạn nhích lên vài điểm."
+          effects: { knowledge: 2, happiness: -1 }
+          deeds: [study]
+    - id: skip
+      label: "Giả vờ đau bụng để xin về sớm"
+      outcomes:
+        - weight: 5
+          text: "Cô cho bạn về. Bạn đi lang thang qua hàng kem trước khi về nhà, thấy mình tự do lạ."
+          effects: { happiness: 3, knowledge: -1 }
+        - weight: 5
+          bad: true
+          text: "Cô gọi về nhà hỏi thăm, và chuyện bại lộ. Cả tuần sau bạn bị theo dõi sát hơn."
+          effects: { happiness: -3, relations: -2 }
+    - id: draw
+      label: "Lặng lẽ vẽ vào cuối vở"
+      outcomes:
+        - weight: 1
+          text: "Cả trang vở cuối kín hình những con vật lạ. Cô giáo bắt gặp, nhìn lâu rồi trả vở mà không nói gì."
+          effects: { happiness: 2, knowledge: 1 }
+
+- id: hist_cn_w6_double_reduction
+  status: draft
+  sensitive: true
+  brief: china/2000-2025
+  scene: [city, desk]
+  title: "Trung tâm học thêm đóng cửa"
+  text: "Các lớp học thêm cho trẻ bị siết chặt từ mùa hè năm 2021. Trung tâm quen thuộc đóng cửa, và có người rao dạy kèm tại nhà."
+  when: 'year >= 2021 && year <= 2023 && age >= 28 && age <= 50 && alive.child > 0 && home.children_here > 0 && polity == "prc"'
+  weight: 6
+  once: true
+  choices:
+    - id: rest
+      label: "Để con nghỉ ngơi cuối tuần"
+      outcomes:
+        - weight: 1
+          text: "Cuối tuần con bạn ngủ nướng, đạp xe và xem chuyện cổ tích. Bạn thấy lo, nhưng cũng thấy nhà vui hơn."
+          effects: { happiness: 2, relations: 2, money: 0.1 }
+    - id: tutor
+      label: "Tìm người dạy kèm kín đáo tại nhà"
+      outcomes:
+        - weight: 5
+          text: "Người dạy đến vào buổi tối, rèm cửa kéo kín. Con bạn tiến bộ, còn bạn mất ngủ vì chi phí."
+          effects: { money: -0.3, knowledge: 1, happiness: -1 }
+        - weight: 5
+          bad: true
+          text: "Hàng xóm báo chuyện lớp dạy kèm, bạn phải dừng ngay giữa chừng và không được hoàn lại tiền."
+          effects: { money: -0.4, heat: 2, happiness: -2 }
+    - id: sport
+      label: "Cho con học môn thể thao hoặc nghệ thuật thay thế"
+      outcomes:
+        - weight: 1
+          text: "Con bạn chọn bơi lội. Chiều nào con cũng về tóc ướt, ăn hai bát cơm."
+          effects: { money: -0.2, happiness: 2, health: 1 }

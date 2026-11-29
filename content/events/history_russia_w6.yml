@@ -1,0 +1,518 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Russia history wave 6: the thin period 2000-2025. Draft; every fact comes from content/briefs/russia/2000-2025.yml;
+# disputed matters (the 2004 siege, the 2022 mobilization) are told by what ordinary people did, with no figures.
+
+- id: hist_ru_w6_dacha_child
+  status: draft
+  brief: russia/2000-2025
+  scene: [village, day, summer]
+  title: "Mùa hè ở dacha"
+  text: "Cả mùa hè bạn ở căn nhà gỗ nhỏ trong mảnh vườn ngoại ô, người Nga gọi là dacha. Nơi ấy chỉ có giếng, luống dâu và chiếc xích đu cũ, nhưng người lớn bắt bạn nhổ cỏ trước, rồi mới cho ra chơi."
+  when: 'year >= 2000 && year <= 2025 && age >= 5 && age <= 12 && polity == "russian_federation"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 5
+      text: "Bạn ăn dâu ngay trên luống cho đến khi miệng đỏ lòm. Tối đến, cả nhà ngồi ngoài hiên nghe ve kêu."
+      effects: { happiness: 3, health: 1 }
+    - weight: 5
+      bad: true
+      text: "Bạn bị ong đốt sưng cả tay. Một người lớn bôi lá và hát khe khẽ cho đến khi bạn nín."
+      effects: { happiness: -1, health: -1, relations: 1 }
+
+- id: hist_ru_w6_dacha_potatoes
+  status: draft
+  brief: russia/2000-2025
+  scene: [village, day]
+  title: "Luống khoai năm khó khăn"
+  text: "Giá hàng lên và việc làm bấp bênh, ai quen biết cũng nói chuyện vườn. Họ hàng bạn có mảnh đất dacha và bảo bạn cứ trồng thêm vài luống."
+  when: 'year >= 2009 && year <= 2016 && age >= 30 && age <= 70 && polity == "russian_federation"'
+  weight: 6
+  once: true
+  choices:
+    - id: grow
+      label: "Vỡ thêm đất, trồng khoai và củ cải để muối dùng qua đông"
+      outcomes:
+        - weight: 5
+          text: "Hầm nhà đầy chum lọ vào tháng mười. Bạn mệt rã người sau mỗi cuối tuần, nhưng mùa đông không lo thiếu."
+          effects: { money: 0.2, health: -1, happiness: 1 }
+        - weight: 5
+          bad: true
+          text: "Mưa dầm cả tháng, khoai thối trong đất. Bạn đào lên được nửa số dự tính."
+          effects: { money: -0.1, happiness: -2 }
+    - id: sell
+      label: "Mang phần dư ra bán ở cạnh đường"
+      outcomes:
+        - weight: 1
+          text: "Người đi xe ghé mua từng túi một. Cuối ngày tiền nhỏ trong túi áo, còn bạn nói chuyện với nhiều người lạ."
+          effects: { money: 0.2, relations: 1 }
+          deeds: [trade]
+    - id: shop
+      label: "Cứ mua ở cửa hàng, để mảnh đất ấy cho cỏ mọc"
+      outcomes:
+        - weight: 1
+          text: "Bạn dành cuối tuần cho việc khác. Giá rau củ mỗi tuần một khác, bạn cố không nhìn vào hóa đơn."
+          effects: { money: -0.2, happiness: 1 }
+
+- id: hist_ru_w6_family_capital
+  status: draft
+  brief: russia/2000-2025
+  scene: [city, envelope]
+  title: "Giấy chứng nhận vốn gia đình"
+  text: "Sau khi có đứa con thứ hai, bạn nhận giấy chứng nhận vốn gia đình do nhà nước cấp. Số tiền này chỉ dành cho nhà ở, việc học của con hoặc lương hưu, không được rút thành tiền mặt."
+  when: 'year >= 2007 && year <= 2015 && age >= 20 && age <= 40 && sex == "female" && alive.child >= 2 && polity == "russian_federation"'
+  weight: 7
+  once: true
+  choices:
+    - id: housing
+      label: "Dành cho khoản trả góp mua căn hộ"
+      outcomes:
+        - weight: 1
+          text: "Ngân hàng trừ vào khoản nợ chính. Mỗi tháng bạn bớt đi được một nỗi lo."
+          effects: { money: 0.3, happiness: 2 }
+    - id: school
+      label: "Để dành cho việc học của con"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất giấy vào ngăn kéo cùng sổ khám bệnh của con. Mười mấy năm sau, tờ giấy ấy còn nằm đó."
+          effects: { money: 0.1, happiness: 1, relations: 1 }
+    - id: cash
+      label: "Nghe một người quen mách cách rút ra tiền mặt"
+      outcomes:
+        - weight: 5
+          text: "Bạn nhận được một phần nhỏ tiền mặt, phần lớn bị người trung gian giữ lại. Bạn ký giấy mà không đọc kỹ."
+          effects: { money: 0.2, heat: 3 }
+          deeds: [fraud]
+        - weight: 5
+          bad: true
+          text: "Người quen biến mất cùng giấy tờ. Bạn đến quỹ hưu trí xin cấp lại và bị hỏi rất lâu."
+          effects: { money: -0.2, heat: 4, happiness: -3 }
+          deeds: [fraud]
+
+- id: hist_ru_w6_school_siege
+  status: draft
+  sensitive: true
+  heavy: [violence, death_of_child]
+  brief: russia/2000-2025
+  scene: [city, night]
+  title: "Tin từ một ngôi trường ở Beslan"
+  text: "Đầu tháng chín năm 2004, tin về một ngôi trường ở Beslan lan khắp nước Nga. Cả khu nhà bạn tụ lại trước màn hình ở nhà người hàng xóm, không ai nói câu nào."
+  when: 'year == 2004 && age >= 12 && age <= 75 && polity == "russian_federation"'
+  weight: 8
+  once: true
+  choices:
+    - id: donate
+      label: "Chuyển tiền cho quỹ giúp đỡ các gia đình"
+      outcomes:
+        - weight: 1
+          text: "Bạn gửi một khoản nhỏ qua ngân hàng gần nhà. Nhân viên quầy nhìn bạn, không nói gì, và cúi đầu."
+          effects: { money: -0.1, happiness: -1, relations: 1 }
+          deeds: [charity]
+    - id: candle
+      label: "Thắp nến ở nơi tưởng niệm gần nhà"
+      outcomes:
+        - weight: 1
+          text: "Nhiều người đặt hoa và đồ chơi nhỏ cạnh bậc thềm. Bạn đứng lặng, không nhớ mình đã đứng bao lâu."
+          effects: { happiness: -2, relations: 2 }
+    - id: home
+      label: "Về nhà, ở bên người thân và không mở tin tức nữa"
+      outcomes:
+        - weight: 1
+          text: "Cả tối bạn pha trà, nhắc nhau những chuyện nhỏ. Có những ngày chỉ cần không rời mắt khỏi nhau."
+          effects: { happiness: -1, relations: 3 }
+
+- id: hist_ru_w6_ruble_queue
+  status: draft
+  brief: russia/2000-2025
+  scene: [city, day, winter]
+  title: "Đổ xô đi đổi tiền"
+  text: "Cuối năm 2008, đồng rúp mất giá từng đợt. Quầy đổi tiền đông khách, ai cũng muốn đổi rúp tiết kiệm sang ngoại tệ."
+  when: 'year >= 2008 && year <= 2009 && age >= 22 && age <= 65 && savings > 0 && polity == "russian_federation"'
+  weight: 7
+  once: true
+  choices:
+    - id: exchange
+      label: "Đổi phần lớn tiền tiết kiệm sang ngoại tệ"
+      outcomes:
+        - weight: 5
+          text: "Bạn đổi trước đợt giảm giá kế tiếp. Số tiền của bạn giữ được giá trị hơn so với nhiều người xung quanh."
+          effects: { money: 0.2, happiness: 1 }
+        - weight: 5
+          bad: true
+          text: "Bạn đổi đúng lúc giá ngoại tệ lên cao nhất. Vài tuần sau đồng rúp ổn định lại, bạn đã lỗ một khoản."
+          effects: { money: -0.2, happiness: -2 }
+    - id: hold
+      label: "Giữ nguyên tiền rúp trong tài khoản"
+      outcomes:
+        - weight: 5
+          text: "Giá cả lên từ từ, nhưng bạn giữ được mức sống cũ. Bạn thở phào khi thấy đồng rúp đi ngang."
+          effects: { money: 0, happiness: 1 }
+        - weight: 5
+          bad: true
+          text: "Tiền trong tài khoản mua được ít hơn mỗi tuần. Bạn đếm lại những khoản định mua."
+          effects: { money: -0.2, happiness: -2 }
+    - id: buy
+      label: "Mua đồ dùng lâu bền ngay khi còn giá cũ"
+      outcomes:
+        - weight: 1
+          text: "Chiếc máy giặt mới được giao về trước khi giá tăng. Cả nhà đứng xem nó quay vòng đầu tiên."
+          effects: { money: -0.3, happiness: 2 }
+
+- id: hist_ru_w6_new_flat_repairs
+  status: draft
+  brief: russia/2000-2025
+  scene: [city, day]
+  title: "Căn hộ mới chưa trát tường"
+  text: "Căn hộ trong khu nhà mới được bàn giao với tường trần và sàn xi măng. Bạn cần người hoàn thiện nội thất trước mùa đông."
+  when: 'year >= 2006 && year <= 2015 && age >= 26 && age <= 55 && assets.house && polity == "russian_federation"'
+  weight: 6
+  once: true
+  choices:
+    - id: brigade
+      label: "Thuê một tổ thợ người Trung Á với giá thỏa thuận"
+      outcomes:
+        - weight: 5
+          text: "Tổ thợ làm sớm hơn hẹn, tường phẳng và sơn đều. Trưa nào họ cũng mời bạn một chén trà."
+          effects: { money: -0.2, happiness: 2, relations: 1 }
+        - weight: 5
+          bad: true
+          text: "Làm được nửa chừng thì chủ tổ chuyển thợ sang công trình khác. Bạn phải tìm người làm nốt phần còn lại."
+          effects: { money: -0.3, happiness: -2 }
+    - id: firm
+      label: "Thuê một công ty có hợp đồng và hóa đơn"
+      outcomes:
+        - weight: 1
+          text: "Giá cao gần gấp đôi, nhưng mọi thứ đều có giấy tờ, đúng hạn. Bạn dọn vào đúng ngày hẹn."
+          effects: { money: -0.5, happiness: 2 }
+    - id: self
+      label: "Tự làm cùng người thân vào cuối tuần"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà dán giấy dán tường, dính keo đầy tay. Đường nối hơi lệch, nhưng bạn thuộc từng góc phòng."
+          effects: { money: -0.1, health: -1, relations: 3 }
+          skills: { craft: 1 }
+
+- id: hist_ru_w6_off_books_hire
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [market, day]
+  title: "Người bốc hàng ở quầy chợ"
+  text: "Quầy hàng của bạn ở chợ cần thêm người bốc hàng. Có mấy người lao động từ Trung Á đến hỏi việc, và họ đều sẵn sàng làm ngay hôm nay."
+  when: 'year >= 2010 && year <= 2022 && age >= 25 && age <= 60 && len(businesses) > 0 && polity == "russian_federation"'
+  weight: 6
+  once: true
+  choices:
+    - id: contract
+      label: "Làm hợp đồng và đóng thuế đầy đủ cho họ"
+      outcomes:
+        - weight: 1
+          text: "Chi phí cao hơn bạn dự tính, nhưng không ai phải lo thanh tra. Họ làm quen việc nhanh và ở lại nhiều tháng."
+          effects: { money: -0.1, relations: 2 }
+          deeds: [honest_service]
+    - id: cash
+      label: "Trả tiền mặt hằng ngày, không ghi giấy tờ"
+      outcomes:
+        - weight: 5
+          text: "Quầy hàng chạy suôn sẻ và chi phí thấp. Bạn tự nhủ rồi sẽ làm giấy tờ sau."
+          effects: { money: 0.3, heat: 3 }
+          deeds: [fraud]
+        - weight: 5
+          bad: true
+          text: "Đoàn kiểm tra đến chợ, phạt quầy của bạn. Mấy người bốc hàng biến mất ngay hôm sau."
+          effects: { money: -0.3, heat: 5, renown: -2 }
+          deeds: [fraud]
+    - id: refuse
+      label: "Không thuê ai, tự bốc hàng lấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn tự bốc hàng từ sáng đến chiều, lưng mỏi nhừ nhưng không dính đến giấy tờ. Mấy người đến hỏi việc lắc đầu bỏ đi."
+          effects: { money: 0, relations: -1 }
+
+- id: hist_ru_w6_pension_age
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, desk]
+  title: "Tuổi nghỉ hưu lùi lại"
+  text: "Luật mới nâng dần tuổi nghỉ hưu. Bạn tính lại ngày được nhận lương hưu và thấy nó lùi sang vài năm sau."
+  when: 'year >= 2018 && year <= 2020 && age >= 48 && age <= 62 && occupation != "" && polity == "russian_federation"'
+  weight: 7
+  once: true
+  choices:
+    - id: work
+      label: "Giữ việc hiện tại thêm nhiều năm"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ lương ổn định, nhưng mỗi sáng thức dậy đều tính từng năm còn lại. Đầu gối bắt đầu kêu."
+          effects: { money: 0.2, health: -1, happiness: -1 }
+    - id: side
+      label: "Làm thêm việc phụ để có nguồn thu thứ hai"
+      outcomes:
+        - weight: 5
+          text: "Một người quen nhận bạn trông kho theo giờ. Tiền không nhiều nhưng bạn thấy yên tâm."
+          effects: { money: 0.2, health: -1 }
+        - weight: 5
+          bad: true
+          text: "Việc phụ chiếm hết cuối tuần của bạn. Người nhà phàn nàn là hiếm khi thấy bạn ở nhà."
+          effects: { money: 0.1, relations: -2, health: -1 }
+    - id: retrain
+      label: "Đăng ký học nghề mới ở trung tâm việc làm"
+      outcomes:
+        - weight: 1
+          text: "Lớp học toàn người tuổi bạn. Cả nhóm cùng cười khi cô giáo hỏi ai đã dùng máy tính."
+          effects: { knowledge: 2, happiness: 1 }
+          deeds: [study]
+
+- id: hist_ru_w6_brand_gone
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, day]
+  title: "Biển hiệu được gỡ xuống"
+  text: "Cửa hàng nơi bạn làm là của một chuỗi nước ngoài vừa tuyên bố rút khỏi nước Nga. Sáng nay người ta gỡ biển hiệu, và quản lý gọi cả nhóm vào phòng nhỏ."
+  when: 'year >= 2022 && year <= 2023 && age >= 18 && age <= 55 && occupation in ["shop_assistant", "cook"] && polity == "russian_federation"'
+  weight: 7
+  once: true
+  choices:
+    - id: severance
+      label: "Nhận tiền thôi việc và tìm chỗ khác"
+      outcomes:
+        - weight: 5
+          text: "Khoản tiền đủ trụ ba tháng. Bạn nộp hồ sơ khắp nơi và nhận được lời mời đầu tiên vào tuần thứ sáu."
+          effects: { money: 0.1, happiness: -1 }
+        - weight: 5
+          bad: true
+          text: "Tiền thôi việc đến chậm mấy tuần. Bạn thu hẹp chi tiêu, bữa cơm tối chỉ còn món đơn giản."
+          effects: { money: -0.2, happiness: -2 }
+    - id: new
+      label: "Ở lại làm cho chủ mới dưới tên gọi khác"
+      outcomes:
+        - weight: 1
+          text: "Cửa hàng mở lại sau hai tuần với bảng hiệu khác. Hàng hóa đổi nhiều, khách quen vẫn đến hỏi đúng chỗ cũ."
+          effects: { money: 0, relations: 1 }
+    - id: own
+      label: "Cùng đồng nghiệp mở một quầy nhỏ của riêng mình"
+      outcomes:
+        - weight: 5
+          text: "Quầy nhỏ ở cuối dãy hàng bán đủ để chia lương. Bạn học cách tự tính tiền thuê chỗ."
+          effects: { money: 0.1, happiness: 2 }
+          skills: { commerce: 1 }
+        - weight: 5
+          bad: true
+          text: "Tiền thuê chỗ tăng sau hai tháng. Quầy đóng cửa, còn các bạn cùng nhau trả nợ cho nhà cung cấp."
+          effects: { money: -0.4, happiness: -2 }
+
+- id: hist_ru_w6_call_up_notice
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, night]
+  title: "Tin từ buổi sáng cuối tháng chín"
+  text: "Cuối tháng chín năm 2022, lệnh động viên một phần được công bố. Bạn nghe tin giữa ngày, và cả buổi chiều chẳng ai quanh bạn nói chuyện với nhau."
+  when: 'year == 2022 && age >= 18 && age <= 60 && sex == "male" && !in_prison && !in_service && polity == "russian_federation"'
+  weight: 8
+  once: true
+  choices:
+    - id: stay
+      label: "Ở nhà, chờ xem có giấy gọi nào không"
+      outcomes:
+        - weight: 5
+          text: "Nhiều tuần trôi qua mà không có giấy gọi nào. Bạn vẫn kiểm tra hộp thư mỗi sáng trước khi đi làm."
+          effects: { happiness: -2, health: -1 }
+        - weight: 5
+          bad: true
+          text: "Mỗi lần có người gõ cửa là bạn nín thở. Nửa tháng sau bạn ngủ không yên."
+          effects: { happiness: -3, health: -2, relations: -1 }
+    - id: leave
+      label: "Rời nước đến một nước láng giềng ít nhất vài tuần"
+      outcomes:
+        - weight: 5
+          text: "Bạn đứng trong hàng dài ở biên giới và ngủ một đêm trong xe. Sang bên kia, bạn thuê một phòng nhỏ và gửi lời về nhà mỗi tối."
+          effects: { money: -0.4, relations: -2, happiness: -2 }
+        - weight: 5
+          bad: true
+          text: "Giá thuê phòng và chi phí đi lại ngốn sạch tiền dành dụm. Bạn không biết mình sẽ đi hay về."
+          effects: { money: -0.5, happiness: -3 }
+    - id: lawyer
+      label: "Đến hỏi luật sư về tình trạng giấy tờ của mình"
+      outcomes:
+        - weight: 1
+          text: "Luật sư giải thích rất lâu và tính phí theo giờ. Bạn ra về với một tờ giấy ghi các điều cần nhớ."
+          effects: { money: -0.1, knowledge: 1, happiness: 1 }
+
+- id: hist_ru_w6_waiting_home
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, night]
+  title: "Đèn hành lang không tắt"
+  text: "Một người trong nhà bạn vừa nhận giấy gọi theo lệnh động viên một phần. Bạn ngồi cạnh cửa sổ, nghe tiếng bước chân trên cầu thang và không dám tắt đèn."
+  when: 'year == 2022 && age >= 25 && age <= 70 && len(home.with) > 0 && polity == "russian_federation"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 5
+      text: "Bạn và người ấy nói chuyện suốt đêm, cả những điều ít khi nói với nhau. Trời sáng, hai người vẫn chưa biết ngày mai sẽ ra sao."
+      effects: { relations: 3, happiness: -2 }
+    - weight: 5
+      bad: true
+      text: "Cả hai ngồi im, không ai biết nói gì. Bạn pha trà, nhưng chén trà nguội đến cuối đêm."
+      effects: { relations: -1, happiness: -3, health: -1 }
+
+- id: hist_ru_w6_sea_holiday
+  status: draft
+  brief: russia/2000-2025
+  scene: [city, day, summer]
+  title: "Kỳ nghỉ đầu tiên ở biển nước ngoài"
+  text: "Lương tăng đều vài năm nay. Công ty du lịch trong khu phố treo biển giảm giá chuyến đi biển ấm cho cả nhà."
+  when: 'year >= 2004 && year <= 2013 && age >= 25 && age <= 55 && occupation != "" && residence == "urban" && polity == "russian_federation"'
+  weight: 6
+  once: true
+  choices:
+    - id: trip
+      label: "Đặt cả gói đi nghỉ một tuần"
+      outcomes:
+        - weight: 5
+          text: "Lần đầu bạn thấy nước biển xanh như thế. Cả nhà chụp ảnh rất nhiều và khoe với hàng xóm suốt mùa đông."
+          effects: { money: -0.3, happiness: 4, relations: 2 }
+        - weight: 5
+          bad: true
+          text: "Khách sạn không giống ảnh quảng cáo, thức ăn lạ làm cả nhà đau bụng. Bạn vẫn nhớ mùi biển."
+          effects: { money: -0.3, happiness: 1, health: -1 }
+    - id: repair
+      label: "Dành tiền sửa lại nhà"
+      outcomes:
+        - weight: 1
+          text: "Phòng khách sáng sủa hơn, nhưng bạn nghe hàng xóm kể về bãi biển và hơi thấy tiếc."
+          effects: { money: -0.2, happiness: 1 }
+    - id: dacha
+      label: "Về dacha của họ hàng như mọi năm và dành tiền cho việc khác"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà làm vườn, nướng thịt xiên trên bếp than. Chẳng có gì mới, nhưng chẳng ai thấy thiếu."
+          effects: { money: 0.1, happiness: 1, relations: 2 }
+
+- id: hist_ru_w6_state_exam
+  status: draft
+  brief: russia/2000-2025
+  scene: [city, desk]
+  title: "Kỳ thi quốc gia cuối cấp"
+  text: "Cuối mùa xuân, bạn ngồi thi kỳ thi quốc gia với tờ phiếu có mã vạch và chiếc đồng hồ treo trên tường. Điểm kỳ thi này quyết định bạn vào trường nào."
+  when: 'year >= 2009 && year <= 2025 && age >= 16 && age <= 18 && in_school && polity == "russian_federation"'
+  weight: 7
+  once: true
+  choices:
+    - id: tutor
+      label: "Học nhóm với một gia sư mỗi tuần"
+      outcomes:
+        - weight: 1
+          text: "Gia sư chỉ bạn cách phân bố thời gian từng câu. Bạn làm xong bài với mười phút còn lại."
+          effects: { knowledge: 3, money: -0.2 }
+          deeds: [study]
+    - id: alone
+      label: "Tự ôn bằng các đề năm trước"
+      outcomes:
+        - weight: 5
+          text: "Bạn làm hết cả chồng đề cũ và nhớ được cách ra đề. Điểm tốt hơn bạn tưởng."
+          effects: { knowledge: 3, happiness: 1 }
+          deeds: [study]
+        - weight: 5
+          bad: true
+          text: "Câu cuối khó hơn mọi đề cũ. Bạn nộp bài khi còn nhiều ô trống."
+          effects: { knowledge: 1, happiness: -2 }
+    - id: answers
+      label: "Mua đáp án do người lạ rao ở cổng trường"
+      outcomes:
+        - weight: 5
+          text: "Bạn chép được vài câu, nhưng tim đập suốt buổi thi. Điểm không đẹp, bạn không dám kể với ai."
+          effects: { knowledge: 0, happiness: -1, heat: 2 }
+          deeds: [fraud]
+        - weight: 5
+          bad: true
+          text: "Giám thị phát hiện tờ giấy nhỏ trong tay áo. Bài của bạn bị hủy và tên bạn ghi vào biên bản."
+          effects: { knowledge: -1, heat: 5, happiness: -4, money: -0.1 }
+          deeds: [fraud]
+
+- id: hist_ru_w6_vaccine_choice
+  status: draft
+  sensitive: true
+  brief: russia/2000-2025
+  scene: [city, day]
+  title: "Giấy hẹn tiêm vắc-xin"
+  text: "Phòng khám khu phố mở đăng ký tiêm vắc-xin phòng COVID-19. Có người quen khuyên bạn đi tiêm sớm, có người bảo nên chờ xem thêm."
+  when: 'year == 2021 && age >= 45 && age <= 85 && polity == "russian_federation"'
+  weight: 7
+  once: true
+  choices:
+    - id: now
+      label: "Đăng ký tiêm ngay đợt đầu"
+      outcomes:
+        - weight: 5
+          text: "Bạn xếp hàng một buổi sáng và về nhà với cánh tay hơi đau. Hôm sau bạn vẫn đi chợ bình thường."
+          effects: { health: 1, happiness: 1 }
+        - weight: 5
+          text: "Bạn sốt nhẹ hai ngày sau mũi tiêm. Người nhà mang cháo đến tận giường."
+          effects: { health: -1, relations: 2 }
+    - id: wait
+      label: "Chờ thêm vài tháng rồi mới quyết định"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc nhiều bài và hỏi nhiều người. Mùa thu đến, bạn vẫn còn đang cân nhắc, và hàng xóm bắt đầu hỏi."
+          effects: { happiness: -1, relations: -1 }
+    - id: skip
+      label: "Từ chối, ở nhà và tránh chỗ đông người"
+      outcomes:
+        - weight: 1
+          text: "Bạn ít ra ngoài, tự nấu ăn và gọi hỏi thăm người nhà từng ngày. Mùa đông năm ấy dài hơn mọi năm."
+          effects: { happiness: -1, relations: -1, health: -1 }
+
+- id: hist_ru_w6_new_year_night
+  status: draft
+  brief: russia/2000-2025
+  scene: [city, night, winter]
+  title: "Đêm cuối năm chờ đồng hồ điểm"
+  text: "Đêm cuối năm, bạn được thức muộn để chờ đồng hồ điểm mười hai giờ. Người lớn bày món rau trộn trong chiếc chậu lớn, và cây thông nhỏ lấp lánh bên cửa sổ."
+  when: 'year >= 2000 && year <= 2025 && age >= 4 && age <= 11 && polity == "russian_federation"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 5
+      text: "Bạn đếm từng tiếng chuông cùng cả nhà, rồi chạy ra cây thông tìm món quà nhỏ. Bạn cười đến khi mắt díp lại."
+      effects: { happiness: 4, relations: 2 }
+    - weight: 5
+      text: "Bạn ngủ gục trên ghế trước mười hai giờ. Sáng ra bạn thấy món quà nằm cạnh gối và tiếc đến mức bật khóc."
+      effects: { happiness: 2, relations: 1 }
+
+- id: hist_ru_w6_pension_pharmacy
+  status: draft
+  brief: russia/2000-2025
+  scene: [city, day]
+  title: "Quầy thuốc ngày nhận lương hưu"
+  text: "Lương hưu về tài khoản vào ngày hai mươi. Bạn đứng trước quầy thuốc, cộng lại đơn thuốc rồi nhìn số tiền còn lại."
+  when: 'year >= 2005 && year <= 2025 && age >= 62 && age <= 88 && pension && polity == "russian_federation"'
+  weight: 6
+  once: true
+  choices:
+    - id: all
+      label: "Mua đủ thuốc theo đơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn về nhà với túi thuốc đầy. Nửa cuối tháng bạn ăn cháo và bánh mì, nhưng huyết áp ổn định."
+          effects: { health: 2, money: -0.2 }
+    - id: half
+      label: "Mua một nửa, hỏi phòng khám xem có thuốc miễn phí không"
+      outcomes:
+        - weight: 5
+          text: "Bác sĩ kê thêm đơn miễn phí cho vài loại. Bạn tiết kiệm được đủ tiền mua phần còn lại."
+          effects: { health: 1, money: -0.1 }
+        - weight: 5
+          bad: true
+          text: "Phòng khám hết thuốc miễn phí đến tận tuần sau. Bạn phải bỏ liều hai ngày."
+          effects: { health: -2, happiness: -1 }
+    - id: gift
+      label: "Bớt tiền thuốc để mua quà sinh nhật cho đứa cháu trong họ"
+      outcomes:
+        - weight: 1
+          text: "Đứa cháu mở hộp quà và ôm bạn rất chặt. Đêm đó bạn ho nhiều hơn, nhưng vẫn mỉm cười."
+          effects: { relations: 4, health: -1, happiness: 2 }

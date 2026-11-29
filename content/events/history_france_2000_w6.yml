@@ -1,0 +1,1215 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# France history wave 6: the thin 2000-2025 bucket. Draft; every fact comes from content/briefs/france/2000-2025.yml
+# (facts history-france-2000-2025-17 to -34 were added with this wave). Disputed events are told by what people saw
+# and did, with no figures. Military-service cards belong to another writer.
+
+# brief fact 17 (the CPE protests, 2006).
+- id: hist_fr_2000_w6_cpe_street
+  status: draft
+  sensitive: true
+  brief: france/2000-2025
+  scene: [city, day]
+  title: "Cổng trường bị chặn"
+  text: "Mùa xuân năm 2006, tin về hợp đồng việc làm đầu tiên cho người dưới 26 tuổi khiến học sinh, sinh viên kéo nhau xuống đường. Sáng nay, cổng trường bạn bị chặn bằng bàn ghế và thùng rác."
+  when: 'year >= 2006 && year <= 2006 && age >= 15 && age <= 26 && in_school && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: march
+      label: "Đi diễu hành cùng đám đông"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi giữa hàng nghìn người trẻ, tiếng loa vang cả đại lộ. Chiều về, giọng bạn khàn đặc mà lòng nhẹ hẳn."
+          effects: { relations: 2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn lỡ mất cả buổi học quan trọng, vài hôm sau mới biết mình nợ bài khá nhiều."
+          effects: { knowledge: -1, relations: 1 }
+    - id: go_in
+      label: "Vòng qua cửa phụ để vào học"
+      outcomes:
+        - weight: 2
+          text: "Bạn kịp nghe hết buổi giảng, tay ghi chép đều đều. Mấy người đứng chặn cổng nhìn bạn không mấy thiện cảm."
+          effects: { knowledge: 1, relations: -1 }
+        - weight: 1
+          bad: true
+          text: "Bạn bị hô tên giữa sân, vài người trong nhóm lớp quay mặt đi mấy ngày liền."
+          effects: { relations: -3, happiness: -1 }
+    - id: blockade
+      label: "Cùng nhóm dựng chốt, không cho ai vào"
+      outcomes:
+        - weight: 2
+          text: "Cả nhóm thức đêm trông cổng, chia nhau bánh mì và cà phê. Sáng ra, bạn thấy mình thuộc về một điều gì đó."
+          effects: { relations: 2, heat: 2 }
+        - weight: 1
+          bad: true
+          text: "Cảnh sát tới giải tán chốt, ghi tên từng người. Tên bạn nằm trong tờ giấy ấy."
+          effects: { heat: 3, happiness: -2 }
+
+- id: hist_fr_2000_w6_cpe_first_job
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, desk]
+  title: "Tờ hợp đồng ngắn hạn"
+  text: "Sau mấy tháng rải hồ sơ, bạn nhận được lời mời làm việc theo hợp đồng ngắn hạn. Người quản lý nói thẳng rằng bây giờ người trẻ vào nghề đều bắt đầu như thế."
+  when: 'year >= 2006 && year <= 2008 && age >= 19 && age <= 27 && occupation == "" && !in_school && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn ký. Mỗi tháng bạn đếm xem hợp đồng còn bao lâu, rồi cuối kỳ được gia hạn thêm vài tháng."
+      effects: { money: 0.1, happiness: -1 }
+    - weight: 1
+      text: "Bạn ký và làm việc chăm chỉ. Hết hạn, họ giữ bạn lại với một hợp đồng dài hơn."
+      effects: { money: 0.2, relations: 1 }
+
+# brief fact 20 (Vélib', smoking ban).
+- id: hist_fr_2000_w6_velib
+  status: draft
+  brief: france/2000-2025
+  scene: [city, day]
+  title: "Chiếc xe đạp chung"
+  text: "Từ mùa hè năm 2007, Paris có hàng nghìn chiếc xe đạp tự phục vụ, rồi nhiều thành phố khác làm theo. Xe xếp thành dãy ở góc phố. Chỉ cần quẹt thẻ là lấy được một chiếc, còn trả lại thì phải tìm đúng trạm còn chỗ trống."
+  when: 'year >= 2007 && year <= 2009 && age >= 14 && age <= 60 && residence == "urban" && polity == "french_fifth_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: ride_work
+      label: "Đạp xe đi làm mỗi sáng"
+      when: 'occupation != "" && occupation != "army_service"'
+      outcomes:
+        - weight: 2
+          text: "Qua cây cầu lúc sáng sớm, bạn thấy thành phố lạ hẳn so với trong xe buýt hay tàu điện. Chân bạn khỏe lên thấy rõ."
+          effects: { health: 1, happiness: 1, money: 0.05 }
+        - weight: 1
+          bad: true
+          text: "Bạn đi vòng mấy lượt mà các trạm đều kín chỗ, tới nơi trễ giờ hẹn."
+          effects: { happiness: -1, relations: -1 }
+    - id: weekend
+      label: "Mượn xe đạp đi chơi cuối tuần cùng bạn bè"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm đạp dọc các đại lộ tới tận chiều, dừng lại ăn kem ở mỗi quảng trường."
+          effects: { happiness: 2, relations: 2 }
+    - id: keep_bike
+      label: "Giữ xe luôn, không trả về trạm"
+      outcomes:
+        - weight: 2
+          text: "Bạn khóa xe trong sân nhà, đi lại khi nào cũng có. Chưa ai hỏi tới."
+          effects: { money: 0.05, heat: 2 }
+          deeds: [theft]
+        - weight: 1
+          bad: true
+          text: "Nhân viên thu hồi xe tìm ra chiếc xe trong sân nhà bạn và lập biên bản."
+          effects: { money: -0.15, heat: 3 }
+          deeds: [theft]
+
+- id: hist_fr_2000_w6_smoking_ban
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, winter]
+  title: "Điếu thuốc ngoài hiên"
+  text: "Từ đầu năm 2008, quán cà phê, nhà hàng, hộp đêm đều cấm hút thuốc bên trong. Ngoài hiên, người hút kéo nhau ra, hai tay co trong áo khoác."
+  when: 'year >= 2008 && year <= 2008 && age >= 18 && age <= 65 && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  choices:
+    - id: quit
+      label: "Rủ một người thân hay hút thuốc nhân dịp này bỏ hẳn"
+      outcomes:
+        - weight: 2
+          text: "Ba tuần đầu hai người cáu kỉnh vô cùng, nhưng sang tháng thứ hai ai cũng thở dễ hơn, đi cầu thang không còn hụt hơi."
+          effects: { health: 2, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Người ấy nhịn được ba tuần rồi lại châm điếu thuốc. Bạn thấy mình cũng thua cuộc theo."
+          effects: { happiness: -2 }
+    - id: terrace
+      label: "Ra hiên ngồi cùng đám bạn hút thuốc giữa trời lạnh"
+      outcomes:
+        - weight: 1
+          text: "Những người đứng hút ngoài hiên bỗng thành nhóm quen nhau. Bạn có thêm vài người trò chuyện, cùng chiếc mũi đỏ vì lạnh."
+          effects: { relations: 1, health: -1 }
+    - id: sneak
+      label: "Đứng canh cửa cho đám bạn lén hút trong nhà vệ sinh của quán"
+      outcomes:
+        - weight: 1
+          text: "Chủ quán làm lơ vài lần rồi nhắc khéo. Cả nhóm ngượng, từ đó ra hiên như mọi người."
+          effects: { happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Thanh tra kiểm tra bất ngờ, quán bị lập biên bản. Chủ quán nhìn bạn rất lâu rồi cấm cửa bạn một tuần."
+          effects: { heat: 1, relations: -2 }
+
+# brief fact 21 (Pôle emploi, RSA) and the 2008 crisis.
+- id: hist_fr_2000_w6_pole_emploi
+  status: draft
+  brief: france/2000-2025
+  scene: [city, desk]
+  title: "Hàng ghế nhựa ở cơ quan việc làm"
+  text: "Cơ quan việc làm và quỹ thất nghiệp mới nhập làm một, tờ hẹn cũng nhập theo. Bạn ngồi chờ trên hàng ghế nhựa, tay cầm xấp giấy tờ đã nhàu."
+  when: 'year >= 2009 && year <= 2013 && age >= 22 && age <= 60 && occupation == "" && !in_school && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Chuyên viên tìm cho bạn hai lời mời học nghề. Bạn ra về với tờ hẹn mới và cái đầu bớt nặng đi."
+      effects: { knowledge: 1, happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Chờ ba tiếng mới tới lượt, rồi người ta bảo hồ sơ của bạn thiếu một tờ giấy. Bạn lại phải quay về từ đầu."
+      effects: { happiness: -2 }
+
+- id: hist_fr_2000_w6_rsa_form
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, desk]
+  title: "Tờ khai trợ cấp"
+  text: "Việc làm thất thường, tiền thuê nhà tới hạn. Một người quen bảo bạn có thể xin trợ cấp mới, loại bù thêm cho người đi làm lương thấp."
+  when: 'year >= 2009 && year <= 2013 && age >= 25 && age <= 60 && !in_school && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  choices:
+    - id: apply
+      label: "Làm hồ sơ xin trợ cấp"
+      outcomes:
+        - weight: 2
+          text: "Hồ sơ đủ giấy tờ, mấy tuần sau tiền vào tài khoản. Không nhiều, nhưng tháng nào cũng đều."
+          effects: { money: 0.15, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Hồ sơ thiếu một tờ, bạn phải chờ hai tháng mới có đồng đầu tiên."
+          effects: { happiness: -2, knowledge: 1 }
+    - id: pride
+      label: "Từ chối, nhờ họ hàng cho vay tạm"
+      outcomes:
+        - weight: 1
+          text: "Người họ hàng cho vay không nói gì, nhưng bạn nhớ từng đồng, và cũng nhớ ánh mắt khi họ đưa tiền."
+          effects: { money: 0.1, relations: -1 }
+    - id: both
+      label: "Vừa nhận trợ cấp, vừa nhận việc làm chui"
+      outcomes:
+        - weight: 2
+          text: "Tiền mặt về đều, chẳng ai hỏi han. Bạn tránh mọi giấy tờ có thể lộ chuyện."
+          effects: { money: 0.35, heat: 2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Cuộc kiểm tra đối chiếu phát hiện khoản thu nhập chưa khai. Bạn bị truy thu và phạt."
+          effects: { money: -0.3, heat: 3, happiness: -2 }
+          deeds: [fraud]
+
+- id: hist_fr_2000_w6_crisis_shop
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, day]
+  title: "Tiệm góc phố kéo rèm"
+  text: "Mấy năm sau khủng hoảng, cửa hàng quen ở góc phố treo bảng 'sang nhượng', rồi đến tiệm bên cạnh. Phố bạn ở vắng đi từng chút một."
+  when: 'year >= 2009 && year <= 2012 && age >= 18 && age <= 85 && residence == "urban" && polity == "french_fifth_republic"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng nhìn tấm bảng một lúc. Người chủ già, từng gói cho bạn bao nhiêu bó rau, nay đang khóa cửa lần cuối."
+      effects: { happiness: -1, relations: 1 }
+
+# brief fact 19 (auto-entrepreneur).
+- id: hist_fr_2000_w6_auto_entrepreneur
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, desk]
+  title: "Tờ khai một trang"
+  text: "Từ đầu năm 2009, ai cũng có thể tự kinh doanh nhỏ chỉ bằng một tờ khai. Nhiều chủ cũ đề nghị trả công theo kiểu mới, vì khỏi phải ký hợp đồng lao động."
+  when: 'year >= 2009 && year <= 2012 && age >= 22 && age <= 60 && occupation != "" && occupation != "army_service" && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: register
+      label: "Đăng ký, nhận việc của nhiều khách và xuất hóa đơn đàng hoàng"
+      outcomes:
+        - weight: 2
+          text: "Tháng đầu chỉ có hai khách, tháng sau thêm ba. Bạn học cách báo giá, đòi tiền và kiên nhẫn chờ."
+          effects: { money: 0.2, knowledge: 1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Một khách trả chậm hai tháng, bạn phải dựa vào số tiền tiết kiệm ít ỏi."
+          effects: { money: -0.1, happiness: -2 }
+    - id: single_client
+      label: "Nhận làm cho chủ cũ nhưng ghi là tự kinh doanh"
+      outcomes:
+        - weight: 2
+          text: "Lương mới cao hơn chút ít nhờ khỏi phần đóng góp của chủ. Bạn vẫn đến đúng giờ, ngồi đúng chỗ cũ."
+          effects: { money: 0.25, relations: -1 }
+        - weight: 1
+          bad: true
+          text: "Chủ cũ bỗng không còn việc để giao, hợp đồng chấm dứt chỉ bằng một dòng thư. Bạn chẳng có quyền lợi nào để đòi."
+          effects: { money: -0.15, happiness: -3 }
+    - id: undeclared
+      label: "Không đăng ký, nhận tiền mặt từ khách quen"
+      outcomes:
+        - weight: 2
+          text: "Tiền về nhanh và không phải khai gì. Bạn học cách để ý mỗi khi có người lạ hỏi chuyện."
+          effects: { money: 0.3, heat: 2 }
+          skills: { stealth: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Một người khách quen báo tin. Cơ quan thuế gửi thư và phạt bạn nặng."
+          effects: { money: -0.25, heat: 3 }
+          deeds: [fraud]
+
+- id: hist_fr_2000_w6_auto_quarter
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, ledger]
+  title: "Tờ khai cuối quý"
+  text: "Mỗi quý bạn phải khai doanh thu và tính phần đóng góp theo tỷ lệ. Bạn mở sổ, cộng từng hóa đơn một."
+  when: 'year >= 2010 && year <= 2013 && age >= 22 && age <= 60 && len(businesses) > 0 && polity == "french_fifth_republic"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Quý này vắng khách. Bạn khai số không, chẳng phải đóng xu nào, nhưng cũng chẳng có gì mà vui."
+      effects: { happiness: -1, knowledge: 1 }
+    - weight: 1
+      text: "Quý này đông khách. Bạn đóng một khoản khá lớn mà vẫn thấy mình còn lời."
+      effects: { money: 0.15, happiness: 1 }
+      skills: { commerce: 1 }
+
+# brief fact 18 (the pension law of 2010).
+- id: hist_fr_2000_w6_refinery
+  status: draft
+  sensitive: true
+  brief: france/2000-2025
+  scene: [western_street, day]
+  title: "Hàng xe trước cây xăng"
+  text: "Giữa tháng Mười năm 2010, các điểm chặn nhà máy lọc dầu khiến nhiều cây xăng cạn bồn. Trước trạm gần nhà bạn, xe xếp thành hàng dài từ sáng sớm."
+  when: 'year >= 2010 && year <= 2010 && age >= 18 && age <= 62 && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: queue
+      label: "Xếp hàng đợi từ sáng"
+      outcomes:
+        - weight: 2
+          text: "Hai tiếng sau, bạn đổ được nửa bình xăng. Những người xếp hàng quanh bạn cùng nhau chuyền chai nước và than phiền."
+          effects: { relations: 1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Đến sát lượt thì trạm báo hết xăng. Bạn đứng ngẩn giữa hàng xe, bụng đói lả."
+          effects: { happiness: -2 }
+    - id: bike
+      label: "Đạp xe đi làm cả tuần"
+      when: 'occupation != "" && occupation != "army_service"'
+      outcomes:
+        - weight: 1
+          text: "Chân đau mấy ngày đầu, rồi quen. Đường vắng xe, buổi sáng yên lạ thường."
+          effects: { health: 1, happiness: -1 }
+    - id: hoard
+      label: "Gom xăng đổ vào can, tích trữ"
+      outcomes:
+        - weight: 2
+          text: "Bạn có xăng dùng đủ hai tuần khi người khác bó tay. Mấy hàng xóm biết chuyện nhìn bạn lạnh nhạt."
+          effects: { money: -0.1, relations: -2 }
+        - weight: 1
+          bad: true
+          text: "Những can xăng để trong ga ra bốc mùi nồng nặc. Người trong khu phàn nàn và cảnh sát tới nhắc nhở."
+          effects: { heat: 2, relations: -2 }
+
+- id: hist_fr_2000_w6_pension2010
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, desk]
+  title: "Thêm hai năm"
+  text: "Tuổi nghỉ hưu tối thiểu được đẩy dần từ 60 lên 62. Thư của quỹ hưu trí cho bạn biết ngày mình có thể nghỉ đã lùi lại vài tháng."
+  when: 'year >= 2010 && year <= 2012 && age >= 50 && age <= 59 && occupation != "" && occupation != "army_service" && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn thở dài rồi gấp tờ thư lại. Mấy tháng không dài, nhưng nó nằm đúng chỗ bạn đã quen đếm ngược."
+      effects: { happiness: -1 }
+    - weight: 1
+      text: "Bạn đọc thư cho người đồng nghiệp lớn tuổi nghe. Hai người cười khẩy rồi rủ nhau uống một chầu rượu vang."
+      effects: { relations: 1 }
+
+# brief fact 22 (the end of Minitel).
+- id: hist_fr_2000_w6_minitel
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, hearth]
+  title: "Chiếc máy Minitel màu be"
+  text: "Cuối tháng Sáu năm 2012, người ta báo dịch vụ Minitel sẽ ngừng hẳn. Ở nhiều nhà, chiếc máy màu be vẫn nằm trên góc tủ, bám đầy bụi."
+  when: 'year >= 2012 && year <= 2012 && age >= 45 && age <= 90 && polity == "french_fifth_republic"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhớ những năm tra giờ tàu và số tổng đài bằng màn hình xanh ấy, rồi thấy một thời đã khép lại."
+      effects: { happiness: 1 }
+
+# brief fact 7 (same-sex marriage, 2013).
+- id: hist_fr_2000_w6_wedding
+  status: draft
+  sensitive: true
+  brief: france/2000-2025
+  scene: [western_street, day]
+  title: "Đám cưới ở tòa thị chính"
+  text: "Mùa hè năm 2013, hai người quen của bạn làm lễ cưới ở tòa thị chính, một trong những đám cưới đầu tiên sau khi luật mới có hiệu lực. Ngoài cổng, vài người dừng lại xem; trong sảnh, mọi người rắc gạo."
+  when: 'year >= 2013 && year <= 2013 && age >= 18 && age <= 75 && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đứng lẫn trong đám khách, vỗ tay khi viên chức đọc xong điều luật. Tiệc nhỏ, rượu sủi bọt, cả sảnh cười ồn ào."
+      effects: { relations: 2, happiness: 2 }
+    - weight: 1
+      text: "Bạn nghe có người lầm bầm sau lưng khi đi ngang cổng. Bên trong, tiếng cười át hết, bạn bước vào mà không ngoái lại."
+      effects: { relations: 1, happiness: 1 }
+
+- id: hist_fr_2000_w6_school_debate
+  status: draft
+  sensitive: true
+  brief: france/2000-2025
+  scene: [western_street, day]
+  title: "Cuộc cãi nhau ở sân trường"
+  text: "Xuân năm 2013, chuyện luật hôn nhân mới kéo cả vào sân trường. Giờ ra chơi, hai tốp bạn cãi nhau to tiếng, có đứa nhỏ giọng hơn, đứng xa xa nghe."
+  when: 'year >= 2013 && year <= 2013 && age >= 11 && age <= 17 && in_school && polity == "french_fifth_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: calm
+      label: "Rủ cả hai tốp ngồi nói cho ra lẽ"
+      outcomes:
+        - weight: 2
+          text: "Không ai thay đổi ý kiến, nhưng cả hai bên nghe hết lời nhau. Hết giờ, cuộc cãi đã dịu."
+          effects: { relations: 1, knowledge: 1 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: "Cả hai bên đều gắt với bạn vì bạn không đứng về phía nào."
+          effects: { relations: -2, happiness: -1 }
+    - id: silent
+      label: "Đứng ngoài, không nói gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe cho hết rồi quay vào lớp. Tối ấy bạn vẫn nghĩ mãi về những điều mình đã nghe."
+          effects: { knowledge: 1, happiness: -1 }
+    - id: mock
+      label: "Bắt chước giễu cợt một bạn cho vui"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Cả đám cười, trừ người bị giễu. Bạn đó bỏ đi, suốt buổi chiều không ai chịu ngồi cạnh bạn."
+          effects: { relations: -3, happiness: -1 }
+
+- id: hist_fr_2000_w6_school_week
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, day]
+  title: "Sáng thứ Tư cũng đi học"
+  text: "Từ năm học mới, trường tiểu học có thêm buổi sáng thứ Tư. Bạn dậy sớm hơn mọi tuần, ngồi vào lớp trong một buổi sáng mà trước đây vốn được nghỉ."
+  when: 'year >= 2013 && year <= 2017 && age >= 6 && age <= 11 && in_school && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Thứ Tư không còn là ngày ngủ nướng nữa, mắt bạn díp lại suốt buổi sáng, nhưng chiều đến vẫn được nghỉ."
+      effects: { knowledge: 1, happiness: -1 }
+    - weight: 1
+      text: "Bạn thích buổi học ngắn hơn mọi hôm: học xong là được về, nhà thơm mùi nồi cơm trưa."
+      effects: { knowledge: 1, happiness: 1 }
+
+# brief fact 23 (UberPop, delivery riders).
+- id: hist_fr_2000_w6_uberpop
+  status: draft
+  brief: france/2000-2025
+  scene: [city, night]
+  title: "Cuốc xe không giấy phép"
+  text: "Năm 2014, người quen khoe kiếm thêm tiền bằng cách chở khách trong xe riêng, giá rẻ hơn taxi. Luật mới đã cấm kiểu chạy ấy, còn tài xế taxi thì đang rất giận."
+  when: 'year >= 2014 && year <= 2015 && age >= 22 && age <= 55 && residence == "urban" && polity == "french_fifth_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: drive
+      label: "Chạy thêm buổi tối"
+      outcomes:
+        - weight: 2
+          text: "Mỗi tối bạn chở vài khách, tiền túi dày lên thấy rõ. Chỉ có điều bạn luôn liếc gương xem có chiếc taxi nào bám theo."
+          effects: { money: 0.3, heat: 2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Mấy tài xế taxi chặn xe bạn giữa phố, dọa đập kính. Cảnh sát tới lập biên bản, xe bị giữ vài ngày."
+          effects: { money: -0.3, heat: 3, happiness: -2 }
+          deeds: [fraud]
+    - id: licence
+      label: "Học lấy giấy phép làm tài xế có đăng ký"
+      outcomes:
+        - weight: 1
+          text: "Vài tháng học luật và bản đồ, rồi bạn có giấy phép trong tay. Việc đến chậm hơn nhưng không còn phải nhìn gương."
+          effects: { knowledge: 1, money: -0.1 }
+          skills: { commerce: 1 }
+    - id: stay
+      label: "Không chạy, sống như cũ"
+      outcomes:
+        - weight: 1
+          text: "Bạn thấy chuyện này chẳng chắc ăn. Tối ấy bạn ở nhà, đọc tin tức về cuộc biểu tình của các tài xế taxi."
+          effects: { happiness: 1 }
+
+- id: hist_fr_2000_w6_rider_account
+  status: draft
+  brief: france/2000-2025
+  scene: [city, night]
+  title: "Tài khoản giao đồ ăn"
+  text: "Bạn có tài khoản giao đồ ăn nhưng nhiều tối chẳng buồn chạy. Có người tìm bạn, nói sẵn sàng trả một phần tiền công để dùng nhờ tài khoản, vì họ chưa có giấy tờ."
+  when: 'year >= 2017 && year <= 2022 && age >= 18 && age <= 45 && occupation in ["courier", "delivery_dispatch"] && residence == "urban" && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  choices:
+    - id: rent
+      label: "Cho thuê tài khoản, lấy một phần tiền công"
+      outcomes:
+        - weight: 2
+          text: "Tiền về mỗi tuần mà bạn chẳng phải đạp xe. Bạn thỉnh thoảng thấy người đi thuê chở đồ ngoài mưa và thấy khó chịu."
+          effects: { money: 0.2, heat: 2, happiness: -1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Nền tảng phát hiện nhiều người cùng dùng một tài khoản và khóa luôn tài khoản của bạn."
+          effects: { money: -0.1, heat: 2 }
+          deeds: [fraud]
+    - id: ride
+      label: "Tự chạy mỗi tối"
+      outcomes:
+        - weight: 2
+          text: "Bạn đạp từ quán này sang quán khác, kiếm đủ trả tiền thuê nhà. Chân bạn rắn lại, nhưng lưng đau."
+          effects: { money: 0.2, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Một lần bạn ngã xe trên đường ướt, bình hoa quả của khách đổ nát. Đơn bị hủy, bạn chẳng được đồng nào."
+          effects: { health: -2, money: -0.05 }
+    - id: refuse
+      label: "Từ chối, giữ nguyên như cũ"
+      outcomes:
+        - weight: 1
+          text: "Người kia gật đầu, không nói gì thêm. Bạn mở cửa sổ nhìn xuống phố, thấy một chiếc xe đạp giao hàng vụt qua."
+          effects: { happiness: 1 }
+
+- id: hist_fr_2000_w6_rider_rain
+  status: draft
+  brief: france/2000-2025
+  scene: [city, rain]
+  title: "Đơn hàng lên tầng sáu"
+  text: "Tối mưa, một đơn giao tới tầng sáu không có thang máy. Bạn leo từng bậc, túi đồ ăn nặng trên vai và nước mưa chảy dọc lưng."
+  when: 'year >= 2016 && year <= 2023 && age >= 18 && age <= 40 && occupation in ["courier", "delivery_dispatch"] && residence == "urban" && polity == "french_fifth_republic"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Khách mở cửa, đưa bạn ly nước và chút tiền thưởng. Bạn xuống cầu thang ướt sũng nhưng thấy mình được ghi nhận."
+      effects: { money: 0.05, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Không ai mở cửa, đơn bị hủy, bạn đứng ướt cả người giữa hành lang tối."
+      effects: { money: -0.05, happiness: -2 }
+
+# brief fact 24 (TGV Est, Ouigo, Bordeaux).
+- id: hist_fr_2000_w6_tgv_east
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, summer]
+  title: "Chuyến tàu về nhà ăn trưa"
+  text: "Tàu TGV mới nối Paris với Strasbourg chỉ trong chưa đầy hai tiếng rưỡi. Người ta bắt đầu về quê ăn trưa Chủ nhật rồi quay lại thủ đô ngay chiều hôm đó."
+  when: 'year >= 2007 && year <= 2012 && age >= 18 && age <= 65 && polity == "french_fifth_republic"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Cửa sổ lướt qua đồng ruộng và những ngôi làng mái đỏ, nhanh đến mức bạn chưa kịp đếm hết đã tới nơi. Bữa trưa vẫn còn nóng."
+      effects: { happiness: 1, relations: 1 }
+
+- id: hist_fr_2000_w6_ouigo
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, day]
+  title: "Tàu cao tốc giá rẻ"
+  text: "Từ năm 2013 có loại TGV vé rẻ, ga đi nằm ngoài trung tâm, hành lý tính tiền riêng. Người trẻ nào cũng bàn tán chuyện đó."
+  when: 'year >= 2013 && year <= 2019 && age >= 18 && age <= 30 && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  choices:
+    - id: cheap
+      label: "Đặt vé rẻ, chỉ mang một túi nhỏ"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi và về trong ngày với túi đeo vai, vé chỉ bằng nửa giá thường. Ga xa nhưng chuyến đi êm."
+          effects: { money: 0.05, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Túi của bạn nặng quá cỡ, bạn phải trả thêm tiền ngay tại sân ga."
+          effects: { money: -0.05 }
+    - id: regular
+      label: "Mua vé thường cho yên tâm"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi tàu từ ga trung tâm, vali để thoải mái trên giá. Hết chuyến, ví mỏng hơn."
+          effects: { money: -0.1, happiness: 1 }
+    - id: dodge
+      label: "Lên tàu mà không mua vé"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi sát cửa toa, giả vờ ngủ. Kiểm soát viên đi qua mà chẳng hỏi."
+          effects: { money: 0.1, heat: 1 }
+          deeds: [fraud]
+        - weight: 2
+          bad: true
+          text: "Kiểm soát viên gõ vai bạn. Bạn bị phạt gấp nhiều lần giá vé."
+          effects: { money: -0.15, heat: 2, happiness: -2 }
+          deeds: [fraud]
+
+- id: hist_fr_2000_w6_tgv_bordeaux
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, day]
+  title: "Hai tiếng tới Bordeaux"
+  text: "Từ mùa hè năm 2017, Paris tới Bordeaux chỉ còn hơn hai tiếng tàu. Giá nhà ở Bordeaux nhích lên, còn người Paris bắt đầu bàn chuyện bán căn hộ nhỏ để mua nhà có vườn."
+  when: 'year >= 2017 && year <= 2019 && age >= 25 && age <= 55 && occupation != "" && occupation != "army_service" && polity == "french_fifth_republic"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Giờ nghỉ trưa, cả bàn cãi nhau chuyện đi hay ở, bàn tính cả chi phí đi làm bằng tàu. Chưa ai quyết, nhưng ai cũng đã tính."
+      effects: { knowledge: 1 }
+
+# brief fact 25 (Parcoursup, the new baccalauréat).
+- id: hist_fr_2000_w6_parcoursup
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, desk]
+  title: "Mười nguyện vọng"
+  text: "Từ năm 2018, nền tảng Parcoursup thay hệ thống cũ. Bạn phải điền nguyện vọng, viết thư xin vào học, rồi chờ từng câu trả lời."
+  when: 'year >= 2018 && year <= 2022 && age >= 16 && age <= 19 && in_school && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: wide
+      label: "Điền nhiều nguyện vọng, từ chắc ăn đến liều"
+      outcomes:
+        - weight: 2
+          text: "Tới cuối tháng Sáu, bạn có ba nơi nhận. Bạn chọn nơi hợp với mình nhất, lòng nhẹ như vừa trút xong một gánh."
+          effects: { knowledge: 1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Những câu trả lời đến chậm và rời rạc. Cả mùa hè bạn mở màn hình mỗi buổi sáng, thấp thỏm."
+          effects: { happiness: -2 }
+    - id: dream
+      label: "Chỉ nộp vào ngành bạn mơ ước"
+      outcomes:
+        - weight: 1
+          text: "Bạn được nhận ngay vòng đầu, chẳng phải chờ lâu. Cả nhà ăn mừng bằng một chai nước ngọt có ga."
+          effects: { happiness: 3, knowledge: 1 }
+        - weight: 2
+          bad: true
+          text: "Các câu trả lời đều là từ chối hoặc dự bị. Bạn phải xin thêm nguyện vọng vào phút chót, tinh thần xuống thấp."
+          effects: { happiness: -3, knowledge: -1 }
+    - id: work
+      label: "Bỏ qua, đi làm một năm trước đã"
+      outcomes:
+        - weight: 1
+          text: "Một năm đi làm giúp bạn có tiền và biết mình thực sự muốn gì. Bạn học thêm nhiều điều ngoài sách vở."
+          effects: { money: 0.2, knowledge: -1, relations: 1 }
+
+- id: hist_fr_2000_w6_parcoursup_wait
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, day]
+  title: "Số thứ tự trong danh sách chờ"
+  text: "Cuối tháng Năm, trên màn hình của bạn có dòng 'đang trong danh sách chờ' và một con số hàng nghìn. Mỗi sáng bạn mở xem con số tụt được bao nhiêu."
+  when: 'year >= 2018 && year <= 2022 && age >= 17 && age <= 19 && in_school && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Giữa tháng Bảy, con số xuống đủ thấp, bạn được nhận vào một nơi mình thích. Bạn nhảy cẫng lên giữa nhà bếp."
+      effects: { happiness: 2, knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Con số nhích rất chậm. Tới tháng Tám bạn chọn tạm một chỗ khác, tự nhủ năm sau sẽ thử lại."
+      effects: { happiness: -2 }
+
+- id: hist_fr_2000_w6_bac_specialties
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, desk]
+  title: "Chọn môn chuyên"
+  text: "Từ năm học 2019, học sinh chọn ba môn chuyên khi vào lớp mười một, sang năm cuối chỉ giữ lại hai môn. Bạn ngồi cả tối với tờ danh sách các môn."
+  when: 'year >= 2019 && year <= 2021 && age >= 15 && age <= 17 && in_school && polity == "french_fifth_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: science
+      label: "Toán, Vật lý và Hóa học"
+      outcomes:
+        - weight: 2
+          text: "Bài vở chồng chất nhưng bạn thấy mình có đường đi rõ ràng. Tới học kỳ hai, bạn giải được những bài lúc đầu tưởng bất khả."
+          effects: { knowledge: 2, happiness: -1 }
+          skills: { scholarship: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn thức khuya triền miên chỉ để theo kịp, sáng nào cũng uể oải."
+          effects: { knowledge: 1, health: -1 }
+    - id: humanities
+      label: "Lịch sử, địa chính trị và khoa học chính trị"
+      outcomes:
+        - weight: 1
+          text: "Các buổi tranh luận trong lớp làm bạn thích thú. Bạn bắt đầu đọc báo mỗi sáng để theo kịp bài."
+          effects: { knowledge: 1, relations: 1 }
+          skills: { persuasion: 1 }
+    - id: economics
+      label: "Kinh tế xã hội và ngoại ngữ"
+      outcomes:
+        - weight: 1
+          text: "Bạn học cách đọc biểu đồ và đối đáp bằng một thứ tiếng khác. Điều đó có ích hơn bạn tưởng."
+          effects: { knowledge: 1, money: 0.05 }
+          skills: { commerce: 1 }
+
+- id: hist_fr_2000_w6_grand_oral
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, desk]
+  title: "Hai mươi phút trước giám khảo"
+  text: "Mùa hè, kỳ thi tú tài có thêm một phần nói trước hai giám khảo, hai mươi phút về đề tài bạn tự chọn. Bạn nắm tờ ghi chú ướt mồ hôi trong tay."
+  when: 'year >= 2021 && year <= 2025 && age >= 17 && age <= 19 && in_school && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng thẳng, trình bày trong năm phút, rồi trả lời từng câu hỏi. Giám khảo gật đầu, bạn bước ra mà chân vẫn còn run."
+      effects: { knowledge: 1, happiness: 1 }
+    - weight: 1
+      text: "Bạn nói quá nhanh và quên mất một ý, nhưng tới cuối vẫn qua được."
+      effects: { knowledge: 1, happiness: -1 }
+
+# brief fact 30 (COVID-19: the second lockdown, vaccination, terraces).
+- id: hist_fr_2000_w6_second_lockdown
+  status: draft
+  sensitive: true
+  brief: france/2000-2025
+  scene: [western_street, night]
+  title: "Lần phong tỏa thứ hai"
+  text: "Cuối tháng Mười năm 2020, nước Pháp lại đóng cửa, nhưng lần này trường học vẫn mở. Giấy ra đường vẫn phải viết, quán xá vẫn đóng."
+  when: 'year >= 2020 && year <= 2020 && age >= 12 && age <= 85 && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đi dạo trong phạm vi một cây số quanh nhà, thuộc lòng từng cánh cửa hàng đóng. Mùa đông đến sớm hơn mọi năm."
+      effects: { happiness: -2, relations: -1 }
+
+- id: hist_fr_2000_w6_student_screen
+  status: draft
+  sensitive: true
+  brief: france/2000-2025
+  scene: [western_street, desk]
+  title: "Giảng đường vắng"
+  text: "Cả học kỳ bạn học qua màn hình, chưa gặp mặt ai trong khóa. Phòng trọ nhỏ, cửa sổ nhìn ra bức tường xám."
+  when: 'year >= 2020 && year <= 2021 && age >= 18 && age <= 24 && in_school && polity == "french_fifth_republic"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn lập nhóm học với vài người cùng khóa, gặp nhau ngoài công viên khi trời cho phép. Cuối kỳ, bạn có thêm vài người bạn thân."
+      effects: { knowledge: 1, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn lỡ hết buổi này đến buổi khác, tinh thần uể oải. Cuối kỳ, bạn nợ bài một chồng."
+      effects: { knowledge: -1, happiness: -2 }
+
+- id: hist_fr_2000_w6_vaccine
+  status: draft
+  sensitive: true
+  brief: france/2000-2025
+  scene: [western_street, day]
+  title: "Lịch hẹn tiêm"
+  text: "Đầu năm 2021, ai gặp nhau cũng hỏi đã có lịch hẹn tiêm chưa. Trung tâm tiêm chủng xếp hàng dài, nhà thuốc cũng bắt đầu nhận tiêm."
+  when: 'year >= 2021 && year <= 2021 && age >= 18 && age <= 85 && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: early
+      label: "Săn lịch sớm, tiêm ngay khi tới lượt"
+      outcomes:
+        - weight: 2
+          text: "Mũi tiêm nhanh gọn, bạn nghỉ mười lăm phút ở phòng chờ rồi về. Hôm sau tay hơi đau, nhưng bạn nhẹ lòng."
+          effects: { health: 1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Cả hai ngày sau bạn sốt nhẹ, người rã rời, chỉ muốn nằm."
+          effects: { health: -1, happiness: -1 }
+    - id: neighbour
+      label: "Chở một cụ hàng xóm tới trung tâm tiêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi cạnh cụ ở phòng chờ, nghe cụ kể chuyện ngày xưa tới tận khi gọi tên. Cụ nắm tay bạn trước khi vào."
+          effects: { relations: 3, happiness: 1 }
+          deeds: [service]
+    - id: wait
+      label: "Chưa muốn tiêm lúc này, chờ xem thêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn muốn hiểu thêm trước khi quyết. Rồi đến giữa năm, nhiều nơi bắt đầu đòi giấy chứng nhận, nên mọi việc thành khó khăn hơn."
+          effects: { happiness: -1, relations: -1 }
+
+- id: hist_fr_2000_w6_terrace
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, spring]
+  title: "Ngày hiên quán mở lại"
+  text: "Giữa tháng Năm năm 2021, sau nhiều tháng đóng cửa, hiên quán cà phê và nhà hàng mở lại. Mưa lất phất, nhưng bàn ghế ngoài hiên đã kín người từ sáng."
+  when: 'year >= 2021 && year <= 2021 && age >= 14 && age <= 85 && polity == "french_fifth_republic"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi dưới mái bạt, cà phê nóng trong tay, mưa nhỏ lên mặt bàn. Bàn xếp cách xa nhau nhưng ai cũng cười."
+      effects: { happiness: 2, relations: 1 }
+
+- id: hist_fr_2000_w6_care_home_glass
+  status: draft
+  sensitive: true
+  brief: france/2000-2025
+  scene: [western_street, day]
+  title: "Tấm kính ở viện dưỡng lão"
+  text: "Từ mùa xuân năm 2020, viện dưỡng lão không cho khách vào phòng. Bạn có một người bạn già ở trong đó, và chỉ còn gặp được qua tấm kính ngoài sân."
+  when: 'year >= 2020 && year <= 2020 && age >= 60 && age <= 90 && polity == "french_fifth_republic"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Qua tấm kính, người bạn già giơ tay vẫy. Bạn áp bàn tay lên mặt kính, đứng đó rất lâu."
+      effects: { happiness: -2, relations: 1 }
+
+# brief fact 26 (energy prices, 2022).
+- id: hist_fr_2000_w6_energy_bill
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, winter]
+  title: "Hóa đơn mùa đông"
+  text: "Mùa đông năm 2022, tờ hóa đơn điện và khí đốt dày hơn mọi năm, dù nhà nước đã chặn bớt mức tăng. Bạn cầm tờ giấy đứng bên lò sưởi nguội."
+  when: 'year >= 2022 && year <= 2023 && age >= 25 && age <= 70 && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: lower
+      label: "Hạ nhiệt độ xuống 19 độ, mặc thêm áo ấm"
+      outcomes:
+        - weight: 2
+          text: "Nhà lạnh hơn một chút, nhưng cuối tháng hóa đơn nhẹ đi trông thấy. Cả nhà quen dần với những chiếc áo len dày."
+          effects: { money: 0.1, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Trong nhà lạnh quá, bạn ho dai dẳng cả tháng mà vẫn phải đi làm."
+          effects: { health: -2, money: 0.05 }
+    - id: wood
+      label: "Mua bếp củi, tự gom củi"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhóm lửa mỗi tối, mùi nhựa thông phảng phất khắp nhà. Tiền sưởi giảm, củi lại tốn công."
+          effects: { money: 0.05, happiness: 1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Củi mua phải loại còn ẩm, cháy lụp bụp và khói mù cả phòng. Bạn tốn tiền lại thêm bực mình."
+          effects: { money: -0.1, happiness: -1 }
+    - id: cheque
+      label: "Làm hồ sơ xin phiếu hỗ trợ năng lượng"
+      outcomes:
+        - weight: 1
+          text: "Tờ phiếu gửi tới sau mấy tuần, đủ trả một phần hóa đơn. Bạn học được cách kê khai thu nhập cho đúng."
+          effects: { money: 0.1, knowledge: 1 }
+
+- id: hist_fr_2000_w6_dark_streets
+  status: draft
+  brief: france/2000-2025
+  scene: [city, night]
+  title: "Đèn phố tắt sớm"
+  text: "Mùa thu năm 2022, nhiều thị trấn tắt đèn đường lúc nửa đêm, cửa hàng cũng phải tắt biển sáng sau giờ đóng cửa. Các tòa nhà công cộng chỉ sưởi vừa đủ 19 độ."
+  when: 'year >= 2022 && year <= 2022 && age >= 14 && age <= 85 && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đi về qua một đoạn phố tối và ngước lên: có mấy vì sao mà lâu lắm bạn chưa thấy. Bạn đứng lại một lúc."
+      effects: { happiness: 1 }
+    - weight: 1
+      text: "Đoạn phố tối khiến bạn rảo bước, tay nắm chặt chùm chìa khóa. Về tới cửa, bạn thở ra nhẹ nhõm."
+      effects: { happiness: -1 }
+
+- id: hist_fr_2000_w6_basket
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, market_stall]
+  title: "Giỏ hàng mỏng đi"
+  text: "Giá dầu ăn, mì ống, bột mì tăng thấy rõ. Ra siêu thị, bạn bỏ bớt món khỏi giỏ và nhìn kỹ từng nhãn giá."
+  when: 'year >= 2022 && year <= 2023 && age >= 22 && age <= 75 && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn so giá từng gói, bỏ lại món đắt rồi về nhà nấu nồi súp rau. Cuối tuần, tiền chợ vẫn vơi hơn mọi lần."
+      effects: { money: -0.05, happiness: -1 }
+      skills: { commerce: 1 }
+
+# brief fact 27 (medical deserts).
+- id: hist_fr_2000_w6_medical_desert
+  status: draft
+  brief: france/2000-2025
+  scene: [village, day]
+  title: "Bác sĩ nghỉ hưu, không ai kế nhiệm"
+  text: "Bác sĩ của cả vùng nghỉ hưu mà chưa có người nhận phòng khám. Muốn khám bệnh, bạn phải đi xa hơn nhiều so với trước."
+  when: 'year >= 2018 && year <= 2025 && age >= 25 && age <= 85 && residence == "rural" && polity == "french_fifth_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: drive
+      label: "Lái xe bốn mươi cây số tới thị trấn khác"
+      outcomes:
+        - weight: 2
+          text: "Chờ khám cả buổi sáng nhưng bác sĩ khám kỹ và kê đơn đầy đủ. Chiều về, bạn ghé chợ mua thêm rau."
+          effects: { health: 1, money: -0.05 }
+        - weight: 1
+          bad: true
+          text: "Lên tới nơi thì phòng khám báo không nhận bệnh nhân mới. Bạn quay về, vừa mất tiền xăng vừa mất cả ngày."
+          effects: { money: -0.05, happiness: -2 }
+    - id: remote
+      label: "Khám từ xa ở nhà thuốc"
+      outcomes:
+        - weight: 2
+          text: "Dược sĩ chỉ bạn ngồi trước màn hình, bác sĩ ở xa hỏi han rồi gửi đơn thuốc. Nhanh, tuy lạ lẫm."
+          effects: { health: 1, knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Đường truyền chập chờn, bác sĩ nghe chẳng rõ. Bạn nhận một đơn thuốc cho có, bụng vẫn lo."
+          effects: { happiness: -1 }
+    - id: emergency
+      label: "Đến phòng cấp cứu bệnh viện, chờ tới lượt"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Phòng cấp cứu chật kín, bạn ngồi trên ghế nhựa suốt đêm giữa tiếng máy báo. Sáng ra có người khám, mệt lả."
+          effects: { health: -1, happiness: -2 }
+
+- id: hist_fr_2000_w6_medical_child
+  status: draft
+  brief: france/2000-2025
+  scene: [village, day]
+  title: "Đường xa tới phòng khám"
+  text: "Người lớn trong nhà đưa bạn đi khám, phải lái xe rất xa vì phòng khám gần nhất không còn bác sĩ nhận thêm bệnh nhân. Bạn ngủ gà ngủ gật suốt dọc đường."
+  when: 'year >= 2018 && year <= 2025 && age >= 4 && age <= 12 && residence == "rural" && polity == "french_fifth_republic"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bác sĩ cười, khám xong còn cho bạn một viên kẹo. Trên đường về, trời đã tối, bạn nhìn đèn xe quét qua những cánh đồng."
+      effects: { health: 1, happiness: 1 }
+
+# brief fact 28 (housing in Paris).
+- id: hist_fr_2000_w6_housing
+  status: draft
+  brief: france/2000-2025
+  scene: [city, desk]
+  title: "Căn gác mái trong thành phố"
+  text: "Bạn tìm chỗ ở mà giá thuê trong thành phố cứ nhích mãi. Chủ nhà nào cũng đòi người bảo lãnh và ba bảng lương gần nhất, trong khi mấy chục người xếp hàng xem nhà."
+  when: 'year >= 2015 && year <= 2025 && age >= 20 && age <= 40 && residence == "urban" && polity == "french_fifth_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: attic
+      label: "Thuê căn gác mái nhỏ xíu trong thành phố"
+      outcomes:
+        - weight: 2
+          text: "Phòng chỉ đủ kê giường và cái bàn, nhưng đi bộ tới đâu cũng được. Bạn quen dần với cảnh ăn đứng bên bếp."
+          effects: { money: -0.2, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Mùa hè gác mái nóng như lò, mùa đông gió lùa. Bạn ngủ chẳng ngon giấc."
+          effects: { money: -0.2, health: -1, happiness: -1 }
+    - id: suburb
+      label: "Thuê xa hơn ở ngoại ô, đi tàu mỗi ngày"
+      outcomes:
+        - weight: 2
+          text: "Căn hộ rộng gấp đôi nhưng mỗi ngày mất hai tiếng ngồi tàu. Bạn học được cách đọc sách trong toa đông người."
+          effects: { money: -0.1, knowledge: 1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Tuần nào tàu cũng trễ hay bị hủy. Bạn đến muộn mấy lần và bị nhắc nhở."
+          effects: { money: -0.1, health: -1, relations: -1 }
+    - id: fake
+      label: "Nộp bảng lương làm giả để được chọn"
+      outcomes:
+        - weight: 2
+          text: "Chủ nhà nhìn bảng lương rồi gật đầu. Bạn nhận chìa khóa, tim còn đập thình thịch cả buổi."
+          effects: { money: -0.15, heat: 2 }
+          skills: { deception: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Chủ nhà gọi cho nơi làm việc để hỏi lại. Hồ sơ của bạn bị gạt đi, tiếng đồn lan khắp khu."
+          effects: { heat: 3, happiness: -2 }
+          deeds: [fraud]
+
+- id: hist_fr_2000_w6_viewing
+  status: draft
+  brief: france/2000-2025
+  scene: [city, day]
+  title: "Buổi xem nhà đông nghẹt"
+  text: "Bốn mươi người xếp hàng trên cầu thang cho một buổi xem nhà. Ai cũng cầm sẵn xấp hồ sơ, người nào cũng có người bảo lãnh đứng sau lưng."
+  when: 'year >= 2012 && year <= 2025 && age >= 20 && age <= 40 && residence == "urban" && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhìn quanh một vòng căn phòng chỉ mươi phút, nộp hồ sơ rồi xuống cầu thang. Một tuần sau, thư từ chối đến, ngắn gọn và lịch sự."
+      effects: { happiness: -2, knowledge: 1 }
+    - weight: 1
+      text: "Bạn nhìn quanh một vòng căn phòng chỉ mươi phút, nộp hồ sơ rồi xuống cầu thang. Một tuần sau, thư báo bạn được chọn."
+      effects: { happiness: 3, money: -0.05 }
+
+# brief fact 29 (football).
+- id: hist_fr_2000_w6_world_cup
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, night]
+  title: "Đêm chung kết"
+  text: "Chiều Chủ nhật giữa tháng Bảy năm 2018, đội tuyển Pháp vào chung kết World Cup. Phố xá vắng ngắt trước giờ bóng lăn, rồi cả thành phố vỡ òa khi trận đấu kết thúc."
+  when: 'year >= 2018 && year <= 2018 && age >= 6 && age <= 80 && polity == "french_fifth_republic"'
+  weight: 11
+  once: true
+  choices:
+    - id: square
+      label: "Xuống quảng trường lớn cùng đám đông"
+      outcomes:
+        - weight: 2
+          text: "Bạn ôm hôn người lạ, hát cùng cả quảng trường tới khuya. Cờ ba màu phất khắp nơi, còi xe vang không dứt."
+          effects: { relations: 2, happiness: 3 }
+        - weight: 1
+          bad: true
+          text: "Đám đông chen đến nghẹt thở, bạn mất cái ví lúc nào chẳng hay."
+          effects: { money: -0.1, happiness: 1 }
+    - id: home
+      label: "Xem ở nhà cùng bạn bè"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm hét lên mỗi lần bóng vào lưới, mấy hộp bánh pizza chẳng ai kịp đụng. Cuối trận, bạn ngoài ban công vẫy cờ."
+          effects: { happiness: 2, relations: 2 }
+    - id: smash
+      label: "Theo nhóm đập phá cửa hàng ven đại lộ"
+      when: "age >= 16"
+      outcomes:
+        - weight: 2
+          text: "Bạn chạy theo nhóm, tay cầm món đồ vớ được từ một cửa hàng bị vỡ kính. Tiếng hò hét át cả tiếng còi cảnh sát."
+          effects: { money: 0.05, heat: 3 }
+          deeds: [theft, violence]
+        - weight: 1
+          bad: true
+          text: "Cảnh sát chặn cả nhóm ở đầu phố, đưa bạn về đồn cho tới sáng. Đêm vui đổi thành đêm dài."
+          effects: { heat: 4, happiness: -3 }
+          deeds: [theft, violence]
+
+# brief fact 34 (the trial of 2015, Christmas markets, the torch relay) and the attacks.
+- id: hist_fr_2000_w6_trial
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  brief: france/2000-2025
+  scene: [western_street, day]
+  title: "Phiên tòa chín tháng"
+  text: "Từ mùa thu năm 2021, phiên tòa xét xử các vụ tấn công tháng Mười Một năm 2015 kéo dài nhiều tháng. Báo đưa lời khai của những người sống sót, và cả nước lại đọc."
+  when: 'year >= 2021 && year <= 2022 && age >= 18 && age <= 85 && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc một đoạn lời khai rồi gấp tờ báo lại, ngồi im một lúc lâu. Ngoài cửa sổ, tiếng xe chạy như chẳng có chuyện gì."
+      effects: { happiness: -1, knowledge: 1 }
+
+- id: hist_fr_2000_w6_xmas_market
+  status: draft
+  sensitive: true
+  brief: france/2000-2025
+  scene: [western_street, winter]
+  title: "Lối vào chợ Giáng Sinh"
+  text: "Tháng Mười Hai năm 2016, an ninh ở chợ Giáng Sinh nhiều thị trấn được tăng cường, lối vào có người canh gác. Mùi rượu vang nóng vẫn bay ngoài phố."
+  when: 'year >= 2016 && year <= 2016 && age >= 8 && age <= 80 && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đi qua lối vào rồi mua một cốc đồ uống nóng. Giữa tiếng nhạc, nỗi lo vẫn còn nhưng mùi quế bớt nó đi."
+      effects: { happiness: 1 }
+    - weight: 1
+      text: "Bạn nhìn người canh gác ở lối vào thật lâu rồi mới bước vào, tay nắm chặt tay người đi cùng. Cả buổi bạn cứ ngoái nhìn lối ra."
+      effects: { happiness: -1 }
+
+# brief fact 33 (the 2017 election, #BalanceTonPorc).
+- id: hist_fr_2000_w6_vote_2017
+  status: draft
+  sensitive: true
+  brief: france/2000-2025
+  scene: [western_street, day]
+  title: "Hai vòng bầu cử"
+  text: "Mùa xuân năm 2017, bầu tổng thống có hai vòng cách nhau hai tuần. Bàn ăn nhà nào cũng bàn tán, và lá phiếu trắng từ mấy năm nay đã được đếm riêng."
+  when: 'year >= 2017 && year <= 2017 && age >= 18 && age <= 85 && polity == "french_fifth_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: vote
+      label: "Đi bỏ phiếu cả hai vòng"
+      outcomes:
+        - weight: 1
+          text: "Bạn xếp hàng ở phòng bỏ phiếu trong trường học gần nhà, tờ phiếu gấp tư trong phong bì. Ra về, bạn thấy mình đã làm xong bổn phận."
+          effects: { knowledge: 1, relations: 1 }
+    - id: blank
+      label: "Bỏ phiếu trắng, vì không ai vừa ý"
+      outcomes:
+        - weight: 1
+          text: "Bạn bỏ phong bì trống vào thùng. Có người trách bạn lãng phí, bạn chỉ nhún vai."
+          effects: { happiness: 0, relations: -1 }
+    - id: stay
+      label: "Ở nhà, ăn bữa trưa Chủ nhật"
+      outcomes:
+        - weight: 1
+          text: "Bạn nấu nồi hầm, ăn thong thả rồi đi dạo ven sông. Chiều tối, kết quả được đọc trên bản tin."
+          effects: { happiness: 1 }
+
+- id: hist_fr_2000_w6_balance
+  status: draft
+  sensitive: true
+  brief: france/2000-2025
+  scene: [city, desk]
+  title: "Câu chuyện ở gian bếp nghỉ"
+  text: "Mùa thu năm 2017, cả nước kể lại những lời lẽ và cử chỉ khó chịu nơi làm việc. Ở cơ quan bạn, một đồng nghiệp nói nhỏ chuyện mình từng chịu mà chưa dám kể."
+  when: 'year >= 2017 && year <= 2018 && age >= 20 && age <= 55 && occupation != "" && occupation != "army_service" && polity == "french_fifth_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: support
+      label: "Cùng đồng nghiệp đến gặp bộ phận nhân sự"
+      outcomes:
+        - weight: 2
+          text: "Người ở phòng nhân sự ghi lại từng lời, hẹn họp trong tuần. Đồng nghiệp bạn nhìn bạn biết ơn."
+          effects: { relations: 3, happiness: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Cấp trên lạnh nhạt với bạn từ hôm đó. Bạn bị giao những việc nặng nhọc hơn."
+          effects: { relations: 1, happiness: -2 }
+          deeds: [service]
+    - id: listen
+      label: "Chỉ lắng nghe, giữ kín chuyện đó"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi cạnh nghe hết câu chuyện, không nói gì thêm. Đồng nghiệp gật đầu rồi nhờ bạn đừng nói với ai."
+          effects: { relations: 1 }
+    - id: joke
+      label: "Gạt đi, cho là chuyện đùa"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn cười để cho qua. Nụ cười tắt trên mặt đồng nghiệp, và từ đó họ tránh ngồi gần bạn."
+          effects: { relations: -3, happiness: -1 }
+
+# brief fact 31 (the heatwave of 2019).
+- id: hist_fr_2000_w6_brevet_heat
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, summer]
+  title: "Kỳ thi dời vì nắng"
+  text: "Cuối tháng Sáu năm 2019, miền Nam nóng tới bốn mươi lăm độ và bản tin báo kỳ thi cuối cấp dời sang tuần sau. Sân trường nóng như chảo, bạn ôm sách vào phòng có quạt."
+  when: 'year >= 2019 && year <= 2019 && age >= 14 && age <= 16 && in_school && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn học thêm mấy hôm, quạt chạy vù vù, ly nước đá để cạnh tay. Tới ngày thi, sân trường vẫn nóng nhưng bạn đã quen."
+      effects: { knowledge: 1 }
+
+- id: hist_fr_2000_w6_heat_register
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, summer]
+  title: "Nhân viên tòa thị chính gõ cửa"
+  text: "Mùa hè năm 2019, tên bạn nằm trong sổ những người lớn tuổi mà tòa thị chính theo dõi khi trời nóng. Có người ghé gõ cửa."
+  when: 'year >= 2019 && year <= 2019 && age >= 70 && age <= 95 && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn uống ly nước họ đưa và hứa để cửa sổ mở ban đêm. Được người ta hỏi thăm giữa cơn nóng, bạn thấy lòng ấm hơn."
+      effects: { health: 1, relations: 1 }
+
+# brief fact 11 and 34 (Notre-Dame, the Olympic torch).
+- id: hist_fr_2000_w6_notredame_gift
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, day]
+  title: "Hộp quyên góp"
+  text: "Sau đêm cháy nhà thờ Đức Bà, hộp quyên góp mọc khắp nơi. Người bảo việc trùng tu là của cả nước, người hỏi sao không dành cho những ai đang ngủ ngoài đường."
+  when: 'year >= 2019 && year <= 2019 && age >= 16 && age <= 80 && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  choices:
+    - id: give
+      label: "Gửi một khoản nhỏ cho việc trùng tu"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận về một tờ biên nhận nhỏ. Tới mấy năm sau, mỗi lần đi qua những giàn giáo quanh nhà thờ, bạn nhớ tới đóng góp của mình."
+          effects: { money: -0.03, happiness: 1 }
+          deeds: [charity]
+    - id: other
+      label: "Dành khoản ấy cho bếp ăn từ thiện gần nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn mang một túi gạo và vài hộp đồ hộp tới bếp ăn. Người phát cơm cảm ơn và bắt tay bạn."
+          effects: { money: -0.03, relations: 2 }
+          deeds: [charity]
+    - id: keep
+      label: "Giữ tiền, chẳng quyên gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn xem hết tin tức mà không rút ví. Nhưng bạn vẫn nghĩ mãi về bức ảnh ngọn tháp đổ."
+          effects: { happiness: -1 }
+
+- id: hist_fr_2000_w6_torch
+  status: draft
+  brief: france/2000-2025
+  scene: [western_street, summer]
+  title: "Ngọn đuốc đi qua phố"
+  text: "Mùa hè năm 2024, ngọn đuốc Thế vận hội đi qua một thị trấn gần nơi bạn ở. Cả phố đứng hai bên đường, trẻ con ngồi trên vai người lớn."
+  when: 'year >= 2024 && year <= 2024 && age >= 6 && age <= 85 && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Ngọn đuốc chạy qua chỉ trong ít phút, nhưng bạn nhớ mãi tiếng reo vang suốt cả con đường."
+      effects: { happiness: 2, relations: 1 }
+
+# everyday life.
+- id: hist_fr_2000_w6_saturday_market
+  status: draft
+  brief: france/2000-2025
+  scene: [village, market_stall]
+  title: "Chợ sáng thứ Bảy"
+  text: "Quảng trường sáng thứ Bảy đầy sạp rau, phô mai và hoa. Người bán hàng rao tên từng loại táo, khách quen dừng lại hỏi thăm nhau."
+  when: 'year >= 2000 && year <= 2025 && age >= 8 && age <= 85 && polity == "french_fifth_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn mua ổ bánh mì còn nóng và hai quả táo. Bà bán hàng khen mùa này rau đẹp, bạn chọn thêm một bó."
+      effects: { happiness: 1, relations: 1 }
+    - weight: 1
+      text: "Bạn đi hết một vòng chợ mà chỉ ngắm, không mua gì. Sáng thứ Bảy vẫn đáng đi như thế."
+      effects: { happiness: 1 }
