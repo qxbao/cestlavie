@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014, ADR 0020), not game content: a passage card (an entrance exam that comes in the first year
+# its window opens, without the event-chance roll) whose failure plans the card itself again (a retake), until the
+# card's `still` ends the retakes. Drawn only for a Life in France from 2040.
+- id: fx_passage_exam
+  status: draft
+  title: "Kỳ thi vào trường"
+  text: "Kỳ thi tuyển đã tới, cả nhà chờ kết quả của bạn."
+  when: 'age >= 12 && age <= 20 && territory == "france" && year >= 2040'
+  still: "age <= 14"
+  salience: passage
+  weight: 1
+  once: true
+  choices:
+    - id: sit
+      label: "Dự thi"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn chưa đỗ, hẹn sang năm thi lại."
+          plan: { event: fx_passage_exam, in_years: 1 }
+    - id: quit
+      label: "Thôi không thi"
+      outcomes:
+        - weight: 1
+          text: "Bạn gác lại chuyện thi cử."

@@ -83,6 +83,10 @@ _Avoid_: karma, morality points, sin
 A small passive line of everyday life with no choice (a card from `content/moments/` or a system line built from data); one to three a year fill the ledger between decision cards.
 _Avoid_: flavour text, filler, random event
 
+**Passage card** (Chặng đời):
+A card for a rite of passage that every Life in its window meets (a school entrance, an entrance exam), marked `salience: passage` and `once`: it comes in the first year its `when` holds, without the yearly event-chance roll; a failure may plan the same card again (a **retake**, *thi lại*), which comes back while the card's `when` and `still` hold (ADR 0020).
+_Avoid_: forced card, weight-10000 card, milestone (a Pursuit milestone is something else)
+
 **Heavy tag** (cảnh nặng):
 A label on a card or Moment (`heavy: [suicide, sexual_violence, violence, drugs, abuse, death_of_child]`) naming a hard subject it touches. The "Bớt cảnh nặng" setting of a Soul skips every heavy-tagged card; help lines show beside some tags and shares leave out others (`content/safety.yml`).
 _Avoid_: trigger warning, NSFW flag

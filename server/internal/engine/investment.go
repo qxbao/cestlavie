@@ -481,7 +481,7 @@ func (l *Life) applySpend(action string, def content.Spend) Entry {
 	}
 	l.moveTo(def.MoveTo, l.money.Year, &entry)
 	l.moveWithin(def.Residence, &entry)
-	l.schedule(def.Plan, l.money.Year)
+	l.schedule(def.Plan, l.money.Year, "")
 	if def.JobSearch {
 		l.jobSearchYear = l.money.Year
 	}

@@ -217,7 +217,7 @@
         "sensitive": { "type": "boolean", "description": "Vietnamese politics, religion, sex, children or genocide: reviewed 100% by a human" },
         "heavy": { "type": "array", "uniqueItems": true, "items": { "enum": ["suicide", "sexual_violence", "violence", "drugs", "abuse", "death_of_child"] }, "description": "heavy subjects the card touches: Bớt cảnh nặng skips it, help lines may show beside it, shares may leave it out (content/safety.yml). A card tagged suicide or sexual_violence is never a choice and never names a method" },
         "brief": { "type": "string", "pattern": "^[a-z_]+/[0-9]{4}-[0-9]{4}$", "description": "id of the fact brief the card follows: <territory>/<period>" },
-        "salience": { "const": "major", "description": "a defining event of its Territory and period (needs once): in a year where one is eligible the draw takes it before ordinary cards and skips the event-chance roll, so it reaches every Life it touches" },
+        "salience": { "enum": ["major", "passage"], "description": "major: a defining event of its Territory and period (needs once): in a year where one is eligible the draw takes it before ordinary cards and skips the event-chance roll, so it reaches every Life it touches. passage: a rite of passage (a school entrance, an entrance exam; needs once): it comes in the first year its when holds, after a due plan and a major card, without the event-chance roll; a retake comes from the card's own plan (ADR 0020)" },
         "scene": { "type": "array", "items": { "type": "string", "pattern": "^[a-z_]+$" }, "description": "scene tags from the vocabulary of scene_vocab.yml (checked by contentlint)" },
         "id": {
           "type": "string"

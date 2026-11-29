@@ -788,6 +788,10 @@ func (l *Life) pickEvent() *content.Event {
 	if e := l.pickMajor(env, jobID, ""); e != nil {
 		return e
 	}
+	// A rite of passage (a school entrance, an exam) comes in the first year its window opens, without the roll either.
+	if e := l.pickPassage(env, jobID, place); e != nil {
+		return e
+	}
 	if l.rng.Float64() >= l.c.Life.EventChance {
 		return nil
 	}
@@ -877,6 +881,17 @@ func (l *Life) pickMajor(env any, jobID, place string) *content.Event {
 	return cands[len(cands)-1]
 }
 
+// pickPassage takes the first eligible passage card (Salience "passage") in content order, nil when none is. It draws
+// nothing from the RNG: passages are certain, so their windows and conditions alone decide when they come.
+func (l *Life) pickPassage(env any, jobID, place string) *content.Event {
+	for _, e := range l.c.Passages() {
+		if l.drawable(e, env, jobID, place) {
+			return e
+		}
+	}
+	return nil
+}
+
 // resolve draws an outcome by its odds-adjusted weight and applies its consequences. Choice
 // outcomes carry an explanation when luck or an odds modifier decided them; automatic ones only for a modifier.
 func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice bool) Entry {
@@ -944,7 +959,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	}
 	l.setFacts(pick.Facts)
 	if pick.Plan != nil {
-		l.schedule(pick.Plan, l.year)
+		l.schedule(pick.Plan, l.year, eventID)
 	}
 	l.hookPartner(pick.Partner)
 	l.hookKin(pick.Kin)

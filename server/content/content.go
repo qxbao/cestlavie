@@ -354,6 +354,9 @@ type Event struct {
 	// Salience "major" marks a defining event of its Territory and period (a war, a land reform, a collapse): in a
 	// year where one is eligible the draw takes it before any ordinary card and skips the event-chance roll, so it
 	// reaches every Life it touches. A major card must be `once`, so a Life meets only a few of them.
+	// Salience "passage" marks a rite of passage of an ordinary Life (a school entrance, an entrance exam): it skips
+	// the event-chance roll too and comes in the first year its `when` holds (after a due plan and a major card), so
+	// its window alone decides when it comes. A passage card must be `once`; a retake comes from its own `plan`.
 	Salience string `yaml:"salience"`
 	// Planned: the card is never drawn at random, only as a follow-up (`then`) or a planned card (`plan`), and
 	// only when its `when` holds then (a follow-up whose premise went away, such as a partner who died, is dropped).
@@ -433,6 +436,7 @@ type Bundle struct {
 	Offices          *OfficeBook // the Office ladders by Polity (offices.yml, ADR 0017), nil without one
 	byID             map[string]*Event
 	majors           []*Event // the Life events with Salience "major", ordered by id
+	passages         []*Event // the Life events with Salience "passage", ordered by id
 	briefs           map[string]*Brief
 	notePeriods      map[string][]notePeriod
 	names            map[string]*nameBook
@@ -460,6 +464,12 @@ const SalienceMajor = "major"
 // Majors lists the Life events with Salience "major", ordered by id.
 func (b *Bundle) Majors() []*Event { return b.majors }
 
+// SaliencePassage is the Salience of a rite of passage that comes in the first year its window opens.
+const SaliencePassage = "passage"
+
+// Passages lists the Life events with Salience "passage", ordered by id.
+func (b *Bundle) Passages() []*Event { return b.passages }
+
 // KeepDraws narrows every random card draw (Life, major and Afterlife cards) to the events keep accepts. The other
 // events still resolve by id, so plans, follow-ups, diagnoses and debt cards keep working. Engine tests use it to
 // run on a fixture catalogue that adding shipped content never changes (ADR 0014).
@@ -467,6 +477,7 @@ func (b *Bundle) KeepDraws(keep func(*Event) bool) {
 	drop := func(e *Event) bool { return !keep(e) }
 	b.Events = slices.DeleteFunc(slices.Clone(b.Events), drop)
 	b.majors = slices.DeleteFunc(slices.Clone(b.majors), drop)
+	b.passages = slices.DeleteFunc(slices.Clone(b.passages), drop)
 }
 
 // Load reads content from fsys (rooted at the content/ directory). It returns a joined error on any problem.
@@ -575,6 +586,9 @@ func Load(fsys fs.FS) (*Bundle, error) {
 		if s.ev.Salience == SalienceMajor && len(s.ev.Realms) == 0 {
 			b.majors = append(b.majors, s.ev)
 		}
+		if s.ev.Salience == SaliencePassage && len(s.ev.Realms) == 0 {
+			b.passages = append(b.passages, s.ev)
+		}
 		for _, err := range b.checkEvent(s.ev) {
 			add(s.file, err)
 		}
@@ -643,10 +657,12 @@ func (b *Bundle) checkEvent(e *Event) []error {
 	}
 	switch {
 	case e.Salience == "":
-	case e.Salience != SalienceMajor:
-		bad("salience %q must be %q or empty", e.Salience, SalienceMajor)
+	case e.Salience != SalienceMajor && e.Salience != SaliencePassage:
+		bad("salience %q must be %q, %q or empty", e.Salience, SalienceMajor, SaliencePassage)
 	case !e.Once || e.Planned || e.DebtDecision:
-		bad("a major card must be once, and neither planned nor a debt decision")
+		bad("a %s card must be once, and neither planned nor a debt decision", e.Salience)
+	case e.Salience == SaliencePassage && len(e.Realms) > 0:
+		bad("a passage card belongs to a Life, not to the Afterlife")
 	}
 	if e.Still != "" {
 		e.still = compileEnv(e.Still, func(err error) { bad("still expression %q is invalid: %v", e.Still, err) })
