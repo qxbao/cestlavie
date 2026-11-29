@@ -68,9 +68,10 @@
 - id: faith_w3_christian_after_loss
   status: reviewed
   sensitive: true
-  title: "Giận sau cái tang"
-  text: "Người thân của bạn mất quá sớm sau một trận bệnh. Mỗi lần nghe người ta nói 'đó là ý Chúa', bạn thấy nghẹn ở cổ."
-  when: 'faith == "christian" && age >= 20 && age <= 75'
+  title: "Giận giữa cơn bạo bệnh"
+  text: "Người thân của bạn lâm bệnh nặng, thuốc thang mãi không đỡ. Mỗi lần nghe người ta nói 'đó là ý Chúa', bạn thấy nghẹn ở cổ."
+  # The card speaks of a loss underway: a close Figure in its last illness (figures.kin.illness), not one long past.
+  when: 'faith == "christian" && age >= 20 && age <= 75 && (kin.ill.parent > 0 || kin.ill.spouse > 0 || kin.ill.child > 0 || kin.ill.sibling > 0)'
   scene: [rain, night]
   weight: 5
   once: true

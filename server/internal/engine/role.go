@@ -235,7 +235,11 @@ func (a *Afterlife) climb(y *Year) bool {
 
 func (a *Afterlife) enterRank(y *Year, event string) {
 	k := &a.role.Ranks[a.rank]
-	y.Entries = append(y.Entries, Entry{EventID: event, Title: k.Name, Text: k.Text})
+	text := k.Text
+	if t := a.c.Afterlife.Texts.RankDown; event == "rank_down" && t != "" { // a demotion says so before the rank's description
+		text = fmt.Sprintf(t, k.Name) + " " + k.Text
+	}
+	y.Entries = append(y.Entries, Entry{EventID: event, Title: k.Name, Text: text})
 	a.queueMilestone(content.MilestoneRankPrefix + a.role.ID + "_" + k.ID)
 	if a.role.Top(a.rank) {
 		y.Entries = append(y.Entries, Entry{EventID: "reign", Title: a.role.Name, Text: a.role.Reign.Text})

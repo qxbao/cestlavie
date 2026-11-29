@@ -187,6 +187,8 @@ type MemoryStat struct {
 type Texts struct {
 	JudgmentTitle    string `yaml:"judgment_title"`
 	JudgmentContinue string `yaml:"judgment_continue"` // label of the button that leaves the scene
+	// RankDown opens the line of a demotion ("%s" is the lower rank's name), before that rank's own description.
+	RankDown         string `yaml:"rank_down"`
 	DissolutionTitle string `yaml:"dissolution_title"`
 	Dissolution      string `yaml:"dissolution"`
 	GateTitle        string `yaml:"gate_title"`
