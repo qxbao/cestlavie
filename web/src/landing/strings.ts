@@ -43,7 +43,7 @@ export const landingText = {
     title: "Tùy chọn",
     hint: "Với lựa chọn mặc định, bạn đầu thai ngay.",
     era: "Thời đại",
-    eras: { random: "Ngẫu nhiên", past: "Xưa (1850–1949)", present: "Hiện đại (1950–2025)", future: "Tương lai (2026–2075)" },
+    eras: { random: "Ngẫu nhiên", past: "Xưa (1850–1949)", present: "Hiện đại (1950–2025)", future: "Tương lai (2026–2045)" },
     territory: "Nơi sinh",
     territoryDrawn: "Ngẫu nhiên (theo số người sinh thật)",
     countries: {
