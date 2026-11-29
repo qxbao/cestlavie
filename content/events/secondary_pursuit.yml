@@ -1,0 +1,420 @@
+# draft, plan unit F8: the side interest a Life keeps (its secondary Pursuit) pulls on time and money next to its
+# main Pursuit. One card per Pursuit id; each reads `secondary`. Small effects, once.
+- id: secondary_daily
+  status: draft
+  title: "Nếp sống giản dị"
+  text: "Bên cạnh công việc chính, bạn vẫn giữ nếp sống bình dân quen thuộc: sáng dậy sớm, chiều về dọn dẹp, cuối tuần ghé thăm hàng xóm."
+  when: 'secondary == "daily" && pursuit != "daily" && age >= 18 && age <= 75'
+  scene: [hearth, day]
+  weight: 1
+  once: true
+  choices:
+    - id: keep
+      label: "Giữ đúng nếp cũ, không đổi gì"
+      outcomes:
+        - weight: 1
+          text: "Những buổi chiều bình thường ấy giữ cho bạn một chỗ đứng yên ổn giữa bao việc bận rộn."
+          effects: { happiness: 1 }
+    - id: extra
+      label: "Nhận thêm việc để có thêm đồng ra đồng vào"
+      outcomes:
+        - weight: 2
+          text: "Bạn kiếm thêm được chút ít, nhưng cuối tuần thưa dần những buổi ngồi chơi."
+          effects: { money: 0.05, relations: -1 }
+        - weight: 1
+          bad: true
+          text: "Làm nhiều quá, bạn mệt và chẳng còn hứng thú với việc nào."
+          effects: { happiness: -1 }
+
+- id: secondary_study
+  status: draft
+  title: "Sách mượn buổi tối"
+  text: "Ngoài công việc chính, bạn vẫn theo đuổi việc học. Sách mượn chất đầu giường, và mỗi lần tìm được giờ rảnh thì lại có thêm một việc chen vào."
+  when: 'secondary == "study" && pursuit != "study" && age >= 18 && age <= 60'
+  scene: [desk, night]
+  weight: 1
+  once: true
+  choices:
+    - id: read
+      label: "Dành các buổi tối cho sách vở"
+      outcomes:
+        - weight: 2
+          text: "Vài tháng chăm chỉ, bạn hiểu thêm nhiều điều mà ban ngày chẳng ai dạy."
+          effects: { happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Thức khuya quá nhiều, ban ngày bạn lơ mơ và bị nhắc nhở ở chỗ làm."
+          effects: { renown: -1 }
+    - id: course
+      label: "Đóng học phí cho một lớp bổ túc"
+      outcomes:
+        - weight: 1
+          text: "Lớp học tốn kém nhưng bạn quen được vài người cùng chí hướng."
+          effects: { money: -0.1, relations: 1 }
+
+- id: secondary_trade
+  status: draft
+  title: "Buôn thêm cuối tuần"
+  text: "Bạn vẫn giữ nghề buôn bán nhỏ bên cạnh công việc chính. Có người đặt hàng, có chuyến hàng cần ra chợ sớm, trong khi việc chính cũng đòi bạn có mặt."
+  when: 'secondary == "trade" && pursuit != "trade" && age >= 18 && age <= 65'
+  scene: [market_stall, day]
+  weight: 1
+  once: true
+  choices:
+    - id: stall
+      label: "Ra chợ bán vào ngày nghỉ"
+      outcomes:
+        - weight: 2
+          text: "Hàng bán hết trước trưa, tiền lãi nhỏ nhưng chắc tay."
+          effects: { money: 0.1 }
+        - weight: 1
+          bad: true
+          text: "Trời mưa, hàng ế, bạn về với đôi giày ướt và ví vẫn mỏng."
+          effects: { money: -0.05, happiness: -1 }
+    - id: skip
+      label: "Nghỉ ngơi, để mối hàng cho người khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn có một ngày nghỉ trọn vẹn, nhưng mối hàng quen đã tìm đến người khác."
+          effects: { happiness: 1, money: -0.03 }
+
+- id: secondary_gang
+  status: draft
+  title: "Lời nhắn từ băng cũ"
+  text: "Bạn vẫn giữ quan hệ với một nhóm anh em trong giới ngầm bên cạnh cuộc sống chính. Một người trong nhóm nhắn rằng họ cần bạn có mặt tối nay."
+  when: 'secondary == "gang" && pursuit != "gang" && age >= 18 && age <= 55'
+  scene: [night, gambling_table]
+  weight: 1
+  once: true
+  choices:
+    - id: go
+      label: "Đến, để giữ tình nghĩa"
+      outcomes:
+        - weight: 2
+          text: "Bạn ngồi cùng họ đến khuya. Họ nhớ bạn đã đến, và lần sau sẽ nể bạn hơn."
+          effects: { relations: 1, heat: 3 }
+        - weight: 1
+          bad: true
+          text: "Có người trong nhóm gây chuyện, và tên bạn bị nhắc tới trong lời khai của người khác."
+          effects: { heat: 8, renown: -1 }
+    - id: decline
+      label: "Viện cớ bận, không đến"
+      outcomes:
+        - weight: 1
+          text: "Bạn ở nhà, nhưng đầu dây bên kia im lặng khá lâu."
+          effects: { heat: -1, relations: -1 }
+
+- id: secondary_faith
+  status: draft
+  title: "Ngày lễ trùng ngày làm"
+  text: "Đức tin vẫn là một phần đời bạn bên cạnh công việc chính. Năm nay ngày lễ lớn của cộng đồng lại trùng với ngày bạn bận nhất."
+  when: 'secondary == "faith" && pursuit != "faith" && age >= 16 && age <= 80'
+  scene: [altar, day]
+  weight: 1
+  once: true
+  choices:
+    - id: attend
+      label: "Xin nghỉ để dự lễ trọn vẹn"
+      outcomes:
+        - weight: 2
+          text: "Bạn đi lễ, gặp lại nhiều gương mặt quen, và lòng nhẹ đi trông thấy."
+          effects: { happiness: 2, money: -0.03 }
+        - weight: 1
+          bad: true
+          text: "Chỗ làm không vui vì bạn vắng mặt, và việc dồn lại chờ bạn."
+          effects: { renown: -1 }
+    - id: offering
+      label: "Nhờ người nhà đi thay, bạn chỉ góp ít tiền"
+      outcomes:
+        - weight: 1
+          text: "Bạn góp tiền cúng, ở lại làm việc. Lòng vẫn tin, chỉ thấy thiếu một điều gì đó."
+          effects: { money: -0.05 }
+
+- id: secondary_family
+  status: draft
+  title: "Bữa giỗ phải về"
+  text: "Việc nhà họ hàng vẫn là mối bận tâm lớn bên cạnh việc chính của bạn. Họ báo có đám giỗ cần có mặt, trong khi lịch làm việc đã kín."
+  when: 'secondary == "family" && pursuit != "family" && age >= 18 && age <= 80'
+  scene: [hearth, day]
+  weight: 1
+  once: true
+  choices:
+    - id: return
+      label: "Gác việc, về dự giỗ"
+      outcomes:
+        - weight: 2
+          text: "Cả họ quây quần quanh mâm cơm. Người nhà khen bạn còn nhớ đường về."
+          effects: { relations: 2, money: -0.05 }
+        - weight: 1
+          bad: true
+          text: "Việc ở chỗ làm bị lỡ, và có người ở đó ghi nhớ chuyện ấy."
+          effects: { renown: -1, relations: 1 }
+    - id: send
+      label: "Gửi tiền về, hẹn dịp khác"
+      outcomes:
+        - weight: 1
+          text: "Tiền đến nơi, lời hẹn cũng đến, nhưng ai cũng hiểu rằng thiếu bạn."
+          effects: { money: -0.08, relations: -1 }
+
+- id: secondary_civil
+  status: draft
+  title: "Việc sổ sách của xóm"
+  text: "Bạn vẫn nhận chút việc công bên cạnh việc chính, như giữ sổ cho tổ dân phố hay làm đại diện cho xóm. Lần này giấy tờ chồng lên đúng lúc bạn đang gấp rút."
+  when: 'secondary == "civil" && pursuit != "civil" && age >= 22 && age <= 65'
+  scene: [desk, day]
+  weight: 1
+  once: true
+  choices:
+    - id: do_it
+      label: "Dành buổi tối làm cho xong"
+      outcomes:
+        - weight: 2
+          text: "Sổ sách xong xuôi, bà con trong xóm cảm kích."
+          effects: { renown: 1, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Bạn nhầm một con số và phải ngồi sửa lại cùng người khác trong buổi họp."
+          effects: { renown: -1 }
+    - id: handover
+      label: "Nhờ người khác làm thay, bạn trả công"
+      outcomes:
+        - weight: 1
+          text: "Việc trôi chảy, nhưng bạn mất một ít tiền công."
+          effects: { money: -0.06 }
+
+- id: secondary_military
+  status: draft
+  title: "Buổi tập của hội cựu binh"
+  text: "Bạn vẫn giữ nếp quân ngũ bên cạnh việc chính, như đi tập cùng đơn vị dự bị hay hội cựu chiến binh. Một đợt tập trung mới lại trùng với kế hoạch của bạn."
+  when: 'secondary == "military" && pursuit != "military" && age >= 20 && age <= 60'
+  scene: [rifle, day]
+  weight: 1
+  once: true
+  choices:
+    - id: report
+      label: "Có mặt đúng giờ"
+      outcomes:
+        - weight: 2
+          text: "Bạn gặp lại đồng đội cũ, ôn lại những kỷ luật quen thuộc."
+          effects: { relations: 1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Buổi tập kéo dài và bạn trễ việc ở chỗ làm chính."
+          effects: { money: -0.05 }
+    - id: excuse
+      label: "Xin phép vắng, hẹn kỳ sau"
+      outcomes:
+        - weight: 1
+          text: "Đơn vị ghi nhận lời xin phép, nhưng người chỉ huy nhìn bạn lâu hơn bình thường."
+          effects: { renown: -1 }
+
+- id: secondary_corrupt
+  status: draft
+  title: "Khoản thêm sau giờ làm"
+  text: "Bạn vẫn quen nhận những khoản lót tay ngoài việc chính. Một người quen gửi lời nhờ vả kèm theo một phong bì mỏng."
+  when: 'secondary == "corrupt" && pursuit != "corrupt" && age >= 22 && age <= 65'
+  scene: [envelope, desk]
+  weight: 1
+  once: true
+  choices:
+    - id: take
+      label: "Nhận phong bì và giúp"
+      outcomes:
+        - weight: 2
+          text: "Chuyện xong êm. Phong bì ấy bù được món chi tiêu lẻ tẻ trong nhà."
+          effects: { money: 0.15, heat: 4 }
+          deeds: [bribery]
+        - weight: 1
+          bad: true
+          text: "Có người để ý, và lời đồn lan nhanh hơn bạn nghĩ."
+          effects: { heat: 10, renown: -2 }
+          deeds: [bribery]
+    - id: refuse
+      label: "Trả lại phong bì"
+      outcomes:
+        - weight: 1
+          text: "Người quen ngượng ngùng nhận lại. Bạn tự nhủ rằng như vậy là đủ."
+          effects: { renown: 1, relations: -1 }
+
+- id: secondary_con
+  status: draft
+  title: "Vụ làm ăn chớp nhoáng"
+  text: "Bạn vẫn giữ tật tính toán khôn khéo như một nghề tay trái bên cạnh việc chính. Một cơ hội nhỏ xuất hiện, hứa hẹn kiếm nhanh, nhưng phải nói vài lời không hoàn toàn thật."
+  when: 'secondary == "con" && pursuit != "con" && age >= 20 && age <= 60'
+  scene: [gambling_table, night]
+  weight: 1
+  once: true
+  choices:
+    - id: play
+      label: "Thử một vố nhỏ"
+      outcomes:
+        - weight: 2
+          text: "Người ta tin lời bạn và bạn bỏ túi một khoản kha khá."
+          effects: { money: 0.2, heat: 3 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Có người hỏi lại một chi tiết bạn chưa nghĩ tới, và cuộc nói chuyện đổ vỡ."
+          effects: { money: -0.05, heat: 8, renown: -1 }
+    - id: pass
+      label: "Bỏ qua, chuyện này không đáng"
+      outcomes:
+        - weight: 1
+          text: "Bạn quay lại công việc chính, thấy trong lòng yên hơn một chút."
+          effects: { happiness: 1 }
+
+- id: secondary_monk
+  status: draft
+  title: "Mấy buổi thiền sau giờ làm"
+  text: "Bạn vẫn giữ nếp tu tập bên cạnh việc chính: giờ ngồi tĩnh, vài trang kinh trước khi ngủ. Công việc dồn lại làm bạn muốn bỏ buổi tối nay."
+  when: 'secondary == "monk" && pursuit != "monk" && age >= 20 && age <= 80'
+  scene: [altar, night]
+  weight: 1
+  once: true
+  choices:
+    - id: sit
+      label: "Vẫn ngồi đủ giờ"
+      outcomes:
+        - weight: 2
+          text: "Đầu óc nhẹ đi, và ngày mai bạn làm việc bình tĩnh hơn."
+          effects: { happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Bạn ngồi mà lòng vẫn chạy theo mớ việc dở dang."
+          effects: { happiness: -1 }
+    - id: retreat
+      label: "Đăng ký một kỳ tĩnh tu cuối tuần"
+      outcomes:
+        - weight: 1
+          text: "Bạn nộp một khoản đóng góp nhỏ và có hai ngày yên tĩnh hiếm hoi."
+          effects: { money: -0.06, happiness: 2 }
+
+- id: secondary_spy
+  status: draft
+  title: "Lá thư không đề tên"
+  text: "Bạn vẫn giữ mối liên lạc kín đáo bên cạnh công việc ngày thường. Một bức thư không đề tên được đặt đúng chỗ quen thuộc, dặn bạn để mắt tới một việc."
+  when: 'secondary == "spy" && pursuit != "spy" && age >= 22 && age <= 65'
+  scene: [envelope, night]
+  weight: 1
+  once: true
+  choices:
+    - id: act
+      label: "Làm đúng như lời dặn"
+      outcomes:
+        - weight: 2
+          text: "Bạn đưa tin đúng hẹn. Một khoản tiền nhỏ được gửi lại qua kênh quen thuộc."
+          effects: { money: 0.15, heat: 4 }
+        - weight: 1
+          bad: true
+          text: "Có người ở chỗ làm bắt đầu thắc mắc những lần bạn về muộn."
+          effects: { heat: 9 }
+    - id: lie_low
+      label: "Giả như không thấy thư"
+      outcomes:
+        - weight: 1
+          text: "Bạn bỏ thư vào bếp. Mấy hôm sau chẳng có ai hỏi, nhưng bạn cứ ngoái nhìn."
+          effects: { heat: -1, happiness: -1 }
+
+- id: secondary_trafficker
+  status: draft
+  title: "Chuyến hàng nhỏ"
+  text: "Bạn vẫn giữ mối buôn lậu nhỏ bên cạnh việc chính. Người quen nhờ bạn mang giúp một kiện hàng không giấy tờ qua vài chặng đường."
+  when: 'secondary == "trafficker" && pursuit != "trafficker" && age >= 20 && age <= 60'
+  scene: [ledger, night]
+  weight: 1
+  once: true
+  choices:
+    - id: carry
+      label: "Nhận chuyến này"
+      outcomes:
+        - weight: 2
+          text: "Hàng tới nơi trót lọt, tiền công vào túi gọn ghẽ."
+          effects: { money: 0.2, heat: 4 }
+        - weight: 1
+          bad: true
+          text: "Trạm kiểm tra giữ kiện hàng của bạn lại, và bạn phải chạy chọt để khỏi mang tiếng."
+          effects: { money: -0.15, heat: 10 }
+    - id: refuse
+      label: "Từ chối, nói đang bận việc chính"
+      outcomes:
+        - weight: 1
+          text: "Người quen không hỏi thêm, nhưng sẽ tìm người khác lần sau."
+          effects: { heat: -1 }
+
+- id: secondary_artist
+  status: draft
+  title: "Một buổi vẽ cuối tuần"
+  text: "Bên cạnh công việc chính, bạn vẫn dành thời gian cho nghề nghệ thuật yêu thích: bức tranh dở, vài khúc nhạc chưa thành. Cuối tuần này có một người quen mời bạn góp mặt ở buổi triển lãm nhỏ."
+  when: 'secondary == "artist" && pursuit != "artist" && age >= 16 && age <= 80'
+  scene: [desk, day]
+  weight: 1
+  once: true
+  choices:
+    - id: show
+      label: "Nhận lời, mang tác phẩm ra trưng bày"
+      outcomes:
+        - weight: 2
+          text: "Có vài người dừng lại xem lâu và một người hỏi mua. Bạn thấy lòng ấm lên."
+          effects: { renown: 1, happiness: 2, money: 0.04 }
+        - weight: 1
+          bad: true
+          text: "Bạn bỏ công đóng khung và vận chuyển mà gian trưng bày vắng khách."
+          effects: { money: -0.06 }
+    - id: private
+      label: "Giữ cho riêng mình, vẽ cho vui"
+      outcomes:
+        - weight: 1
+          text: "Bạn vẽ tới chiều tối, chẳng ai nhìn, nhưng bạn hài lòng."
+          effects: { happiness: 1 }
+
+- id: secondary_revolutionary
+  status: draft
+  title: "Cuộc họp kín cuối ngày"
+  text: "Bạn vẫn giữ liên hệ với một nhóm hoạt động chính trị bên cạnh việc chính. Họ cần thêm người cho một đợt phát truyền đơn hay quyên góp nhỏ."
+  when: 'secondary == "revolutionary" && pursuit != "revolutionary" && age >= 16 && age <= 60'
+  scene: [desk, night]
+  weight: 1
+  once: true
+  choices:
+    - id: join
+      label: "Đến họp và nhận phần việc"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhận phần việc nhỏ, và thấy mình vẫn thuộc về một điều lớn hơn."
+          effects: { relations: 1, happiness: 1, heat: 3 }
+        - weight: 1
+          bad: true
+          text: "Có người lạ đứng ngoài đầu ngõ theo dõi buổi họp, và tên bạn bị ghi lại."
+          effects: { heat: 10 }
+    - id: donate
+      label: "Chỉ đóng góp tiền, không đến họp"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa khoản đóng góp qua tay người đưa tin. Nhóm cảm ơn, nhưng thiếu bạn."
+          effects: { money: -0.08, heat: 1 }
+
+- id: secondary_healer
+  status: draft
+  title: "Người đến xin thuốc"
+  text: "Bạn vẫn giữ nghề chữa bệnh tay trái bên cạnh việc chính. Tối nay có người từ xóm bên đến gõ cửa, nhờ bạn xem giúp một người ốm."
+  when: 'secondary == "healer" && pursuit != "healer" && age >= 20 && age <= 80'
+  scene: [night, hearth]
+  weight: 1
+  once: true
+  choices:
+    - id: treat
+      label: "Đi xem bệnh cho họ"
+      outcomes:
+        - weight: 2
+          text: "Người bệnh dịu bớt, gia đình cảm ơn bạn bằng ít gạo và vài quả trứng."
+          effects: { renown: 1, happiness: 1, money: 0.02 }
+        - weight: 1
+          bad: true
+          text: "Bệnh nặng hơn bạn tưởng. Bạn khuyên họ đi tìm thầy thuốc giỏi hơn và mang theo nỗi áy náy."
+          effects: { happiness: -1 }
+    - id: refer
+      label: "Chỉ họ đến chỗ khám chính thức"
+      outcomes:
+        - weight: 1
+          text: "Bạn dặn kỹ đường đi, rồi ở nhà nghỉ cho lại sức."
+          effects: { happiness: 1 }
