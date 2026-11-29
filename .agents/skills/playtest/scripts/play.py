@@ -21,7 +21,9 @@ Commands:
                                         advance and answer cards by a simple policy (first choice whose id or label
                                         holds a preferred word, else the first choice); for fast-forwarding only
   token                                 print the guest token (to open this Soul in the browser, see SKILL.md)
-  raw <Method> ['<json>']               any RPC; lifeId is filled in
+  raw <Method> ['<json>'] [--path a.b.c]
+                                        any RPC, printed in full (lifeId is filled in); --path picks one field,
+                                        e.g. `raw GetLife --path life.investments.businesses`
 """
 import json
 import os
@@ -149,9 +151,10 @@ def cmd_new(session, args):
         body["birthYear"] = int(args[1])
     life = call("StartLife", body, g["token"])["life"]
     save(session, {"token": g["token"], "lifeId": life["lifeId"]})
-    keys = ("lifeId", "birthYear", "territoryName", "polityName", "standing", "faith", "incomeFifth",
+    keys = ("lifeId", "contentVersion", "birthYear", "territoryName", "polityName", "standing", "faith", "incomeFifth",
             "identity", "stats", "skills", "birthLifeExpectancy", "figures")
     print(json.dumps({k: life.get(k) for k in keys}, ensure_ascii=False, indent=1))
+    print("(a second `new` with the same session name rolls a fresh Soul; the old one is left as it is)")
 
 
 def cmd_status(st):
@@ -167,6 +170,12 @@ def cmd_status(st):
     out["work"] = w
     print(json.dumps(out, ensure_ascii=False, indent=1))
     print("pursuits open:", [p["id"] for p in life.get("pursuits", []) if p.get("available")])
+    locked = [f"{p['id']} ({p.get('lockedReason', '')})" for p in life.get("pursuits", []) if not p.get("available")]
+    if locked:
+        print("pursuits locked:", ", ".join(locked))
+    focus = (life.get("work") or {}).get("focusOptions") or []
+    if focus:
+        print("focus options:", ", ".join(f"{f.get('id')} ({f.get('name')})" for f in focus))
     print("figures:", [(f.get("name"), f.get("role"), f.get("age"), "alive" if f.get("alive") else "dead")
                        for f in life.get("figures", [])])
     if life.get("pending"):
@@ -208,6 +217,11 @@ def cmd_pursuit(st, args):
 
 def cmd_work(st, args):
     life = call("GetLife", {"lifeId": st["lifeId"]}, st["token"])["life"]
+    if not args or args[0] == "focus" and len(args) < 2:
+        focus = (life.get("work") or {}).get("focusOptions") or []
+        print("usage: work <action> [target]; focus options now:",
+              ", ".join(f"{f.get('id')} ({f.get('name')})" for f in focus) or "none at this age")
+        return
     r = call("ActOnWork", {"lifeId": st["lifeId"], "decisionNo": decision_no(life), "atYear": life.get("year"),
                            "action": args[0], "target": args[1] if len(args) > 1 else ""}, st["token"])
     for e in r.get("outcome") or []:
@@ -316,9 +330,16 @@ def main():
     elif cmd == "token":
         print(st["token"])
     elif cmd == "raw":
+        path = None
+        if "--path" in args:
+            i = args.index("--path")
+            path, args = args[i + 1], args[:i] + args[i + 2:]
         body = json.loads(args[1]) if len(args) > 1 else {}
         body.setdefault("lifeId", st["lifeId"])
-        print(json.dumps(call(args[0], body, st["token"]), ensure_ascii=False, indent=1)[:12000])
+        out = call(args[0], body, st["token"])
+        for key in (path.split(".") if path else []):
+            out = out[int(key)] if isinstance(out, list) else (out or {}).get(key)
+        print(json.dumps(out, ensure_ascii=False, indent=1))
     else:
         print(__doc__)
 

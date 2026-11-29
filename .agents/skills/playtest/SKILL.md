@@ -17,7 +17,9 @@ $P boss new vietnam 1970      # session "boss": a fresh guest account and a new 
 $P boss status                # stats, money, work, Office, facts, open Pursuits, Figures, any pending scene
 ```
 
-Each `new` makes its own guest account. That keeps the user's own Souls (an account holds at most 8) and sign-in untouched; never delete a Soul you did not create. Session state lives in the system temp dir (`CLV_PLAY_DIR` to move it), one file per session name, so parallel sessions never collide.
+`new` prints the server's `contentVersion`. A server started before the latest commits plays old content and old rules: compare with the version `cd tools && go run ./contentlint ../content` prints for the tree, and when they differ, start your own server on a spare port from the tree (`cd server && ADDR=127.0.0.1:18090 CONTENT_DIR=../content go run -tags dev ./cmd/server`, then `CLV_API=http://127.0.0.1:18090`) rather than restart the user's.
+
+Each `new` makes its own guest account; `new` again under the same session name rolls a fresh Soul (useful when a birth dies in its first years). That keeps the user's own Souls (an account holds at most 8) and sign-in untouched; never delete a Soul you did not create. Session state lives in the system temp dir (`CLV_PLAY_DIR` to move it), one file per session name, so parallel sessions never collide.
 
 ## 2. Play like a player
 
@@ -27,12 +29,16 @@ Pick a goal before the first year (become General Secretary, build a business em
 - **Focus**: `work focus <id>`; `status` lists the options for the age.
 - **Work**: `work search`, then the job board card; `work apply <occupation>`; credentials and night school.
 - **Spend & invest**: `spend` lists every row with its choice id; `choose <choiceId>` takes it. Rows include assets, businesses (`Tìm hiểu việc khởi nghiệp` plans an offer card), the Office bids of "Quan lộ" with what an Office still asks, the gang and Heat rows, and "Lối sống" settings.
-- **A business you own**: its actions (expand, hire, borrow, sell, close) are in `raw GetLife` under `investments.businesses[].actions[].choiceId`.
+- **A business you own**: its actions (expand, hire, borrow, sell, close) are in `raw GetLife --path life.investments.businesses` under `actions[].choiceId`.
 - **Afterlife**: the Realm's Pursuits include the way to the Rebirth Gate (`pursuit <gate pursuit id>`); Judgment, the Gate, Mạnh Bà's potion and the End of the Three Worlds come as pending scenes you answer with `choose`.
 
 `run` fast-forwards with a simple policy (`--prefer word1,word2` picks the first choice whose id or label holds a word). Use it only to cross stretches that do not matter to your goal, then go back to `adv 1` and real choices; a run on autopilot finds the engine's defaults, not a player's experience.
 
+When an illness, a debt or an arrest line appears, step with `adv 1`: what follows comes as cards in the next years, and `adv 5` would answer nothing but also show nothing in between.
+
 Read every line `adv` prints. The ledger, the card text and the numbers are your instruments.
+
+The server keeps only the action log: `status` (`GetLife`) shows the Soul at the last logged action, and a card or scene that `adv` reached (the End of the Three Worlds included) appears again on the next `adv`, which re-simulates the same years. The web client does the same on reopening, so a pending card missing from `status` is not a finding.
 
 ## 3. Hunt
 
@@ -43,6 +49,8 @@ A finding is anything a player would notice as wrong. Keep these classes in mind
 - **Text**: Vietnamese typos and tone marks, English in Vietnamese text, an assumed gender, a system-like line shown to players (rules in `AGENTS.md`, "Player-facing Vietnamese text").
 - **UI/UX** (in the browser, step 4): what a player cannot find, cannot read, or cannot undo.
 - **Mechanics**: whether the fantasy is reachable and fun; pacing, agency, repetition, balance; the verb a player reaches for and does not have.
+
+Tell **unreachable** from **unlucky** before you call a goal broken: grep the cards that serve it (`pursuits: [monk]`, an Occupation's rank `cards`, a spend's `plan`) and read their `when` and weight against what the Life has. A goal whose cards all need something no lever gives (a Faith, a fact, a Credential) is a finding about the missing lever; a goal whose cards are open but light is about pacing (`event_chance` in `content/life.yml`).
 
 Record each finding with its **evidence**: session, year and age, the card or line id (`[event/<id>]`), the exact Vietnamese text, and the numbers. Then confirm the cause before you report it: grep `content/` for the card and read its `when`, or `server/internal/engine/` for a system line, and cite `file:line`. Check `docs/game-design.md` and `docs/adr/` before calling something a bug: a surprising rule may be a settled decision (the Afterlife runs on mortal years until 2075, for instance), and then the finding is about how the player is told, not the rule.
 
