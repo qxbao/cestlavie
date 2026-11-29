@@ -197,18 +197,21 @@ type BusinessRules struct {
 	// valuation never falls below the money put into it (its book).
 	ProfitMultiple float64 `yaml:"profit_multiple"`
 	// Lines of the Cơ nghiệp card and ledger: {title} is the business.
-	Expanded         []string      `yaml:"expanded"`       // Mở rộng went through
-	ExpandedShort    []string      `yaml:"expanded_short"` // Mở rộng grew only half the step
-	Shrunk           []string      `yaml:"shrunk"`         // the player's Thu hẹp
-	ForcedShrink     []string      `yaml:"forced_shrink"`  // a failed roll shrank a large business
-	ClosedAfter      ClosedLines   `yaml:"closed_after"`   // a closure past the first year, by last year's result
-	RefundText       string        `yaml:"refund_text"`    // added to a closure that gives back part of an expansion
-	Locked           BusinessLocks `yaml:"locked"`         // why an action of the Cơ nghiệp card cannot be used now
-	Venture          VentureRules  `yaml:"venture"`
-	Manager          ManagerRules  `yaml:"manager"`
-	GoodYear         []string      `yaml:"good_year"` // yearly lines; {title} is the business
-	HardYear         []string      `yaml:"hard_year"`
-	FirstYearFailure []string      `yaml:"first_year_failure"`
+	Expanded      []string      `yaml:"expanded"`       // Mở rộng went through
+	ExpandedShort []string      `yaml:"expanded_short"` // Mở rộng grew only half the step
+	Shrunk        []string      `yaml:"shrunk"`         // the player's Thu hẹp
+	ForcedShrink  []string      `yaml:"forced_shrink"`  // a failed roll shrank a large business
+	ClosedAfter   ClosedLines   `yaml:"closed_after"`   // a closure past the first year, by last year's result
+	RefundText    string        `yaml:"refund_text"`    // added to a closure that gives back part of an expansion
+	Locked        BusinessLocks `yaml:"locked"`         // why an action of the Cơ nghiệp card cannot be used now
+	Venture       VentureRules  `yaml:"venture"`
+	Manager       ManagerRules  `yaml:"manager"`
+	// Founder is the Renown a Life gains, once per business, when the business it founded first reaches Scale (the
+	// Tập đoàn band): its name enters the history of its trade (the Legacy historical mark reads Renown).
+	Founder          FounderRules `yaml:"founder"`
+	GoodYear         []string     `yaml:"good_year"` // yearly lines; {title} is the business
+	HardYear         []string     `yaml:"hard_year"`
+	FirstYearFailure []string     `yaml:"first_year_failure"`
 	// A business past its first year is not closed at once by the yearly closure roll: the first failed roll puts it
 	// in trouble (Trouble, a warning line) and only a second one in a row closes it. Last year's result scales the
 	// roll: GoodYearClosure after a good year, HardYearClosure after a hard one.
@@ -216,6 +219,13 @@ type BusinessRules struct {
 	HardYearClosure float64  `yaml:"hard_year_closure"`
 	Trouble         []string `yaml:"trouble"`   // {title} is the business
 	Recovered       []string `yaml:"recovered"` // the trouble passed
+}
+
+// FounderRules: the Renown of a founder whose business reaches Scale, with its ledger line ({title}).
+type FounderRules struct {
+	Scale  float64 `yaml:"scale"`
+	Renown int     `yaml:"renown"`
+	Line   string  `yaml:"line"`
 }
 
 // VentureRules are the numbers of a Venture (growth: venture): its yearly leaps and its Funding rounds.

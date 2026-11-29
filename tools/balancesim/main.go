@@ -72,6 +72,7 @@ func main() {
 	proofOnly := flag.Bool("proof-only", false, "report only the six proof paths (skip the other Pursuits, birth cohorts, cycle, World Line, ledger and variety reports)")
 	future := flag.Bool("future", false, "print only the World Line report: scenario draw rates and Souls reaching the End")
 	probe := flag.Int("probe", 0, "print only the probe report (exam give-up, retirement, 1954 migration, fade of kin, Christian circle_2 reach) with this many cases (random births or Souls) per item")
+	ventures := flag.Int("ventures", 0, "print only the Venture report (ADR 0021): how many of this many sampled founders build a billion-dollar Venture")
 	offices := flag.Int("offices", 0, "print only the Office report (ADR 0017): how far this many sampled people on the civil, military and corrupt paths climb")
 	flag.Parse()
 	dir := "../content"
@@ -94,6 +95,10 @@ func main() {
 			os.Exit(1)
 		}
 		PrintFuture(os.Stdout, b, fr)
+		return
+	}
+	if *ventures > 0 {
+		printVentures(b, *ventures, *seed)
 		return
 	}
 	if *offices > 0 {
@@ -353,6 +358,23 @@ func printOffices(b *content.Bundle, n int, seed uint64) {
 		for k, v := range r.Rungs {
 			fmt.Printf("  highest rung %d: %s\n", k+1, pct(v, r.TopRank))
 		}
+	}
+}
+
+// printVentures writes the Venture report: founders, billion-dollar Ventures and the spread of peak valuations.
+func printVentures(b *content.Bundle, n int, seed uint64) {
+	start := time.Now()
+	r, err := balance.VentureSimulate(b, n, seed)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	fmt.Printf("== ventures: %d Lives (births 1950-2000, random Territories; %.0fs)\n", n, time.Since(start).Seconds())
+	fmt.Printf("opened a Venture: %d; valued at a billion: %d (1 in %.0f, target 1 in 100-400); Funding rounds taken: %d\n",
+		r.Opened, r.Billion, 1/max(r.BillionRate(), 1e-9), r.Rounds)
+	if len(r.Peaks) > 0 {
+		at := func(q float64) float64 { return r.Peaks[min(len(r.Peaks)-1, int(q*float64(len(r.Peaks))))] }
+		fmt.Printf("peak valuation (constant $): P50 %.0f, P90 %.0f, P99 %.0f, max %.0f\n", at(0.5), at(0.9), at(0.99), r.Peaks[len(r.Peaks)-1])
 	}
 }
 

@@ -596,6 +596,10 @@ func (l *Life) chooseBusiness(action, arg string) ([]Entry, error) {
 			entry.Text += " Khi suy thoái, cơ nghiệp lớn đến thế này không dễ bị đóng cửa."
 			entry.Tone = content.ToneGood
 		}
+		if fame := l.founderFame(b); len(fame) > 0 {
+			entry.Text += " " + fame[0].Text
+			entry.Tone = content.ToneGood
+		}
 	case "shrink":
 		if b.scaledYear == l.money.Year || b.Scale <= 1 {
 			return nil, fmt.Errorf("business action %q is unavailable", action)
@@ -792,9 +796,23 @@ func (l *Life) advanceBusinesses() []Entry {
 			entries = append(entries, l.advanceVenture(i)...)
 		}
 		l.revalue(b)
+		entries = append(entries, l.founderFame(b)...)
 		i++
 	}
 	return entries
+}
+
+// founderFame gives the founder of a business that has first reached business_rules.founder.scale its Renown, once,
+// with the ledger line (nil otherwise).
+func (l *Life) founderFame(b *ownedBusiness) []Entry {
+	f := &l.bizRules().Founder
+	if b.famed || b.Scale < f.Scale {
+		return nil
+	}
+	b.famed = true
+	l.apply(content.StatRenown, f.Renown)
+	return []Entry{{EventID: "business_founder", Title: b.Title, Text: l.bizLine([]string{f.Line}, b.Title, 12),
+		Kind: KindSystem, Tone: content.ToneGood}}
 }
 
 // roundOffer is the Funding round on screen: the business and its terms.
@@ -881,6 +899,7 @@ func (l *Life) chooseRound(choiceID string) ([]Entry, error) {
 		b.roundMark = offer.pre + offer.raise
 		l.setScale(&b.BusinessHolding, b.Scale*v.RoundGrowth)
 		l.revalue(b)
+		entries = append(entries, l.founderFame(b)...)
 		entries = append(entries, Entry{EventID: "business_round_taken", Title: b.Title, Text: l.bizLine(v.Accepted, b.Title, 11),
 			Kind: KindSystem, Tone: content.ToneGood})
 	}

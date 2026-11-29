@@ -140,6 +140,7 @@ type ownedBusiness struct {
 	expandCost float64 // what the last Mở rộng cost, given back in part by a closure the year after
 	braced     bool    // shrunk since the last closure roll: that roll is milder
 	roundMark  float64 // the post-money value of its last Funding round, losing venture.round_decay a year
+	famed      bool    // its founder has had the Renown of business_rules.founder
 	BusinessHolding
 }
 

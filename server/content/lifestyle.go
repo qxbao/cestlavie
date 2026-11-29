@@ -71,7 +71,7 @@ func (b *Bundle) checkLifestyle(bad func(error), checkID func(kind, id, title st
 		r.Locked.ScaledThisYear == "" || r.Locked.NoSavings == "" || r.Locked.Smallest == "" || r.Locked.Pledged == "" ||
 		r.Locked.NoLender == "" || r.Locked.StakesFull == "" || r.Locked.NoFund == "" || !ventureValid(&r.Venture) ||
 		!(0 <= r.Manager.Fee && r.Manager.Fee < 1) || !(0 <= r.Manager.QualityCut && r.Manager.QualityCut < 1) ||
-		r.Manager.Hired == "" || r.Manager.Returned == "" ||
+		r.Manager.Hired == "" || r.Manager.Returned == "" || !(r.Founder.Scale > 1) || r.Founder.Renown < 1 || r.Founder.Line == "" ||
 		!positiveFinite(r.FirstYearClosure) || !positiveFinite(r.RecessionClosure) || !positiveFinite(r.LeadingClosure) ||
 		!positiveFinite(r.StaffWage) || !positiveFinite(r.StaffCapacity) || !positiveFinite(r.PartTime) || r.PartTime > 1 ||
 		!(0 < r.SellRate && r.SellRate <= 1) || !(0 < r.CloseRecovery && r.CloseRecovery <= 1) || !(0 < r.BorrowRatio && r.BorrowRatio < 1) ||
