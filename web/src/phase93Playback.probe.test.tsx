@@ -1,4 +1,4 @@
-// Loại đầu vào: phím 1, phím 2, phím 3, phím 4, tự động dừng ở màn hình chết, dừng ở màn hình chết bằng phím, dừng ở màn hình chết bằng chạm, Đại kiếp sau khi tam giới sụp đổ trong Kiếp, ghi chú lịch sử gửi thưa
+// Loại đầu vào: phím 1, phím 2, phím 3, phím 4, tự động dừng ở màn hình chết, dừng ở màn hình chết bằng phím, dừng ở màn hình chết bằng chạm, Đại kiếp sau khi tam giới sụp đổ trong Kiếp, ghi chú lịch sử gửi thưa, mở lại giữa quãng năm đã xem
 
 import { create } from "@bufbuild/protobuf";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -203,4 +203,31 @@ test("sparse History Notes remain visible after later years are revealed", async
   fireEvent.click(screen.getByRole("button", { name: labels.sidePanels.historyNotes }));
   expect(screen.getAllByText(note)).toHaveLength(1);
   expect(screen.getAllByText((text) => text.includes(source))).toHaveLength(1);
+});
+
+test("a reopened Soul resumes at the year this tab last showed, not at its last answer", async () => {
+  // The server replays only to the last answer; this tab had watched on to 1956.
+  localStorage.setItem(`cestlavie.shown.${lifeId}`, JSON.stringify({ lifeNo: 1, decisionNo: 0, afterlife: false, year: 1956 }));
+  try {
+    await play({
+      getLife,
+      advance: async () => create(AdvanceResponseSchema, {
+        life: { ...life, year: 1957 },
+        years: [
+          create(YearSchema, { year: 1954, entries: [{ text: "Bạn chào đời." }] }),
+          create(YearSchema, { year: 1955, age: 1, entries: [{ text: "Bạn tập đi." }] }),
+          create(YearSchema, { year: 1956, age: 2, entries: [{ text: "Bạn tập nói." }] }),
+          create(YearSchema, { year: 1957, age: 3, entries: [{ text: "Bạn đi nhà trẻ." }] }),
+        ],
+      }),
+    });
+    // The watched years are in the ledger at once; 1956 plays again from its start, 1957 is still ahead.
+    screen.getByText("Bạn chào đời.");
+    screen.getByText("Bạn tập đi.");
+    expect(screen.queryByText("Bạn đi nhà trẻ.")).toBeNull();
+    await tick(500);
+    screen.getByText("Bạn tập nói.");
+  } finally {
+    localStorage.clear();
+  }
 });

@@ -56,6 +56,26 @@ export type YearClock = {
 export type Roster = { year: number; figures: Figure[] };
 type ShownYear = Year & { pictureTerritory?: string };
 
+/** The year a tab last began playing for a Soul, kept per Soul in this browser (a convenience: without it a reopened
+ *  Soul only replays from its last answer). */
+type ShownMark = { lifeNo: number; decisionNo: number; afterlife: boolean; year: number };
+const shownKey = (lifeId: string) => `cestlavie.shown.${lifeId}`;
+function rememberShown(lifeId: string, mark: ShownMark) {
+  try {
+    localStorage.setItem(shownKey(lifeId), JSON.stringify(mark));
+  } catch {
+    // Blocked storage only loses the convenience.
+  }
+}
+function recallShown(lifeId: string): ShownMark | undefined {
+  try {
+    const mark = JSON.parse(localStorage.getItem(shownKey(lifeId)) ?? "null") as ShownMark | null;
+    return mark && typeof mark.year === "number" && typeof mark.lifeNo === "number" && typeof mark.decisionNo === "number" ? mark : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 /** Where the Soul is in its cycle (LifeView.stage); an older server leaves it empty, which is a Life. */
 export type Stage = "life" | "judgment" | "afterlife" | "gate" | "potion" | "imprint" | "end" | "kalpa" | "dissolved" | "abiding";
 export const stageOf = (life: LifeView | null | undefined): Stage => (life?.stage || "life") as Stage;
@@ -138,6 +158,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     },
   }), [msPerYear]);
   const shownYear = useRef(0);
+  // The year this tab last showed of a reopened Soul: the server replays only to the last answer, so the years the
+  // player already watched after it are put in the ledger at once instead of being played again from that answer.
+  const resumeTo = useRef<ShownMark | undefined>(undefined);
   const bufferedYears = useRef<Year[]>([]);
   const reopenedLife = useRef<LifeView | undefined>(undefined);
 
@@ -168,7 +191,29 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       updateFeedResidence(current, refreshed.residence);
     }
     const remaining = current > 0 ? years.filter((year) => year.year > current) : years;
-    setQueue(remaining);
+    const mark = resumeTo.current;
+    resumeTo.current = undefined;
+    // Only the years before the one the player was watching, and never past a card or a death.
+    const watched = mark ? remaining.findIndex((year) => year.year >= mark.year || !!year.realmId !== mark.afterlife ||
+      !!year.decision || year.died) : 0;
+    const seen = mark ? remaining.slice(0, watched < 0 ? remaining.length : watched) : [];
+    if (mark && seen.length) revealAtOnce(seen, mark.lifeNo);
+    setQueue(remaining.slice(seen.length));
+  };
+
+  /** Years put in the ledger without playing them (a reopened Soul's years the player has already watched). */
+  const revealAtOnce = (years: Year[], lifeNo: number) => {
+    const last = years.at(-1);
+    if (!last) return;
+    setFeed((f) => withYears(f, years.map((year) => ({ kind: "year" as const, year, lifeNo }))));
+    for (const year of years) {
+      if (year.figures?.length) setRoster({ year: year.year, figures: year.figures });
+      if (year.factsChanged) setFacts(year.facts ?? []);
+      if (year.living?.length) setLiving(year.living);
+    }
+    shownYear.current = last.year;
+    clockState.current.elapsed = msPerYear;
+    setShown(last);
   };
 
   const advance = useMutation({
@@ -225,6 +270,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       setSkipping(false);
       bufferedYears.current = [];
       reopenedLife.current = res.life?.residence?.historyNotes?.length ? res.life : undefined;
+      const mark = res.life ? recallShown(res.life.lifeId) : undefined;
+      resumeTo.current = mark && mark.lifeNo === lifeNo && mark.decisionNo === res.life?.decisionNo ? mark : undefined;
       setAuto(false);
     setKept(res.life?.keptMoments ?? []);
     // A Soul moved to new content whose world changed says so once (ADR 0018).
@@ -430,6 +477,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       clock.elapsed = 0;
       clock.resumedAt = null;
       shownYear.current = year.year;
+      if (lifeId && decisionNo !== undefined) rememberShown(lifeId, { lifeNo, decisionNo, afterlife: !!year.realmId, year: year.year });
       setQueue(q);
       setFeed((f) => withYears(f, [{ kind: "year", year, lifeNo }]));
       setNotice(passing);
