@@ -257,6 +257,9 @@ func (l *Life) fillFamilyNames(text string) string {
 		}
 		text = strings.ReplaceAll(text, "{partner}", name)
 	}
+	if strings.Contains(text, "{office}") { // the Office held, or the one an outcome just ended (ADR 0017)
+		text = strings.ReplaceAll(text, "{office}", l.officeTitle())
+	}
 	if strings.Contains(text, "{child}") {
 		name := ""
 		for i := len(l.figures) - 1; i >= 0; i-- {

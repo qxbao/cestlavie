@@ -24,6 +24,7 @@ type OfficeView struct {
 	Track string `json:"track"`
 	Rank  int    `json:"rank"` // 1-based
 	Top   bool   `json:"top,omitempty"`
+	Way   string `json:"way,omitempty"`
 }
 
 type officeState struct {
@@ -34,9 +35,10 @@ type officeState struct {
 	termStart int
 	terms     int // terms begun in a row in this Office
 	way       string
-	dark      bool // came in by a dark gate: every bid costs Heat and a Deed
-	entered   int  // first year in any Office of this run
-	bidYear   int  // the year of the last bid (one a year)
+	dark      bool   // came in by a dark gate: every bid costs Heat and a Deed
+	entered   int    // first year in any Office of this run
+	bidYear   int    // the year of the last bid (one a year)
+	last      string // the title of the Office last left, for {office} in the outcome that ended it
 }
 
 func (o *officeState) held() bool { return o.row != nil }
@@ -76,7 +78,7 @@ func (l *Life) OfficeHeld() *OfficeView {
 		return nil
 	}
 	off := o.office()
-	return &OfficeView{ID: off.ID, Title: off.Title, Track: o.track, Rank: o.rank + 1, Top: o.rank == len(o.row.Track(o.track))-1}
+	return &OfficeView{ID: off.ID, Title: off.Title, Track: o.track, Rank: o.rank + 1, Top: o.rank == len(o.row.Track(o.track))-1, Way: o.way}
 }
 
 // officeGates returns the tracks whose first Office the Life may bid for (dark when only a dark gate opens it).
@@ -269,7 +271,7 @@ func (l *Life) leaveOffice(line string, e *Entry) {
 		l.deeds = append(l.deeds, Deed{Year: l.year, Age: l.Age(), Kind: h.Deed, EventID: "office_left"})
 	}
 	title := o.office().Title
-	*o = officeState{bidYear: o.bidYear}
+	*o = officeState{bidYear: o.bidYear, last: title}
 	e.Text = joinLines(e.Text, fmt.Sprintf(line, title))
 }
 
@@ -376,6 +378,14 @@ func (l *Life) hookOffice(h *content.OfficeHook, e *Entry) {
 		l.takeOffice(row, content.TrackPolitics, top, content.WayCoup, o.dark, l.year+1)
 		e.Text = joinLines(e.Text, fmt.Sprintf(lines.Seized, row.Politics[top].Title))
 	}
+}
+
+// officeTitle is the title {office} stands for: the Office held, else the one last left.
+func (l *Life) officeTitle() string {
+	if l.office.held() {
+		return l.office.office().Title
+	}
+	return l.office.last
 }
 
 // officePay is the pay multiplier of the Office held, 0 without one.

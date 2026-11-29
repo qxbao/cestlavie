@@ -566,6 +566,9 @@ func Load(fsys fs.FS) (*Bundle, error) {
 		for _, err := range b.checkEvent(s.ev) {
 			add(s.file, err)
 		}
+		if err := checkOfficePlaceholder(s.ev); err != nil {
+			add(s.file, err)
+		}
 	}
 	b.checkSpendHooks(add)
 	b.checkAssistedDyingConfig(add)

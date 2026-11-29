@@ -395,3 +395,24 @@ func (o *OfficeHook) check(b *Bundle) error {
 	}
 	return nil
 }
+
+// checkOfficePlaceholder requires a card that writes {office} (the title of the Office held) to need an Office in its
+// `when`, so the placeholder is never left unfilled.
+func checkOfficePlaceholder(e *Event) error {
+	texts := []string{e.Title, e.Text}
+	for _, o := range e.Outcomes {
+		texts = append(texts, o.Text)
+	}
+	for _, c := range e.Choices {
+		texts = append(texts, c.Label)
+		for _, o := range c.Outcomes {
+			texts = append(texts, o.Text)
+		}
+	}
+	for _, t := range texts {
+		if strings.Contains(t, "{office}") && !strings.Contains(e.When, "office.rank >= 1") && !strings.Contains(e.When, "office.top") {
+			return fmt.Errorf("event %q writes {office} but its when does not need an Office (office.rank >= 1)", e.ID)
+		}
+	}
+	return nil
+}

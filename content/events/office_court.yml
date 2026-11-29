@@ -1,0 +1,685 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Offices held at a court (ADR 0017, office.way == "court"): the imperial, royal and protectorate courts of 1850-1944.
+# Low rungs judge, tax and receive gifts; middle rungs govern provinces and answer to censors; high rungs stand before
+# the ruler, sign treaties and survive factions. The ruler is never a character: the text says "nhà vua", "triều đình",
+# "bề trên". Every card is a draft. No phones; envoys and missionaries only from 1860.
+
+# --- Low rungs: the district --------------------------------------------------------------------------------------------
+
+- id: office_court_land_case
+  status: draft
+  title: "Vụ kiện ruộng"
+  text: "Hai nhà tranh nhau một thửa ruộng, đều đem đơn lên công đường. Một bên là nhà giàu đã sai người đem bạc đến trước cửa, bên kia chỉ có tờ giấy cũ và vài người làng đứng làm chứng."
+  when: 'office.way == "court" && office.rank >= 1 && office.rank <= 2 && !in_prison'
+  scene: [day, village]
+  weight: 3
+  choices:
+    - id: fair
+      label: "Xét theo giấy tờ và lời làng"
+      outcomes:
+        - weight: 3
+          text: "Bạn xử theo đúng sổ sách và lời các cụ trong làng. Nhà nghèo giữ được ruộng, tiếng bạn truyền đi khắp huyện."
+          effects: { renown: 4, power: 2, relations: 2 }
+          deeds: [honest_service]
+        - weight: 1
+          bad: true
+          text: "Nhà giàu không phục, đem đơn kiện lên cấp trên. Bạn phải trình bày từng chữ trong bản án."
+          effects: { heat: 6, power: -2, happiness: -2 }
+          figures: [{ role: enemy }]
+    - id: bend
+      label: "Nhận bạc, xử cho nhà giàu"
+      outcomes:
+        - weight: 3
+          text: "Bạc vào túi áo, bản án nghiêng về bên có của. Chẳng ai dám kêu to."
+          effects: { money: 1, heat: 8, renown: -3 }
+          deeds: [bribery]
+          plan: { event: office_court_inspection, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Nhà nghèo gõ trống kêu oan, chuyện đến tai bề trên. Bạn phải trả lại bạc và chịu một lời quở trách."
+          effects: { money: -0.5, heat: 14, power: -4, renown: -5 }
+          office: { do: demote }
+          odds:
+            - { when: "heat >= 40", mult: 1.8, why: "đã có tiếng nhận của đút từ trước" }
+    - id: delay
+      label: "Hoãn xử, chờ hai bên hòa giải"
+      outcomes:
+        - weight: 1
+          text: "Hai nhà ngồi lại với nhau qua lời khuyên của các bậc chức việc, vụ kiện nguôi dần."
+          effects: { relations: 2, happiness: 1 }
+        - weight: 1
+          text: "Vụ việc kéo dài thêm một mùa, chẳng bên nào hài lòng, bạn mất thêm nhiều ngày giấy tờ."
+          effects: { happiness: -2, renown: -1 }
+
+- id: office_court_flood_tax
+  status: draft
+  title: "Thuế năm nước lớn"
+  text: "Nước lớn tràn qua đồng, lúa chưa kịp gặt đã chìm. Triều đình vẫn gửi xuống mức thuế như mọi năm, còn dân thì chẳng còn gì để nộp."
+  when: 'office.way == "court" && office.rank >= 1 && office.rank <= 2 && !in_prison'
+  scene: [flood, village]
+  weight: 2
+  choices:
+    - id: report
+      label: "Trình thật cảnh mất mùa, xin giảm thuế"
+      outcomes:
+        - weight: 2
+          text: "Tờ trình của bạn được chuẩn một phần. Thuế được hoãn, dân trong huyện nhớ ơn bạn."
+          effects: { renown: 4, relations: 3, power: 1 }
+          deeds: [honest_service, service]
+          plan: { event: office_court_gratitude, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Cấp trên cho rằng bạn bênh dân, bắt nộp đủ số và ghi lời chê vào sổ."
+          effects: { heat: 5, power: -3, happiness: -3 }
+    - id: squeeze
+      label: "Thu đủ, ai thiếu thì phạt"
+      outcomes:
+        - weight: 3
+          text: "Bạn thu đủ số, thêm cả phần dư giữ lại cho mình. Dân oán, nhưng sổ sách thì đẹp."
+          effects: { money: 1, power: 3, renown: -4, relations: -4, heat: 6 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Một người bị đòi đến cùng đường đã đi kêu lên cấp trên. Bạn bị gọi lên giải trình."
+          effects: { heat: 12, power: -4, renown: -4 }
+    - id: advance
+      label: "Bỏ tiền nhà nộp thay những hộ nghèo nhất"
+      outcomes:
+        - weight: 1
+          text: "Bạn gánh phần thuế của những nhà đói nhất. Túi bạn nhẹ đi, nhưng người ta nhớ."
+          effects: { money: -0.8, renown: 5, relations: 4 }
+          deeds: [charity]
+          plan: { event: office_court_gratitude, in_years: 2 }
+
+- id: office_court_gentry_gift
+  status: draft
+  title: "Quà của nhà có thế"
+  text: "Một dòng họ có thế trong vùng sai người mang lễ vật đến nhân dịp bạn nhậm chức. Quà không nhỏ, và người đem lễ không nói xin gì, chỉ nói mong được bạn nhớ đến."
+  when: 'office.way == "court" && office.rank >= 1 && office.rank <= 2 && !in_prison'
+  scene: [day, desk]
+  weight: 2
+  choices:
+    - id: take
+      label: "Nhận quà, hẹn sẽ giúp khi có dịp"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận lễ vật. Từ đó, nhà ấy trở thành chỗ dựa của bạn trong vùng."
+          effects: { money: 0.8, power: 3, heat: 6 }
+          deeds: [bribery]
+          figures: [{ role: patron }]
+        - weight: 1
+          bad: true
+          text: "Chuyện lễ vật đến tai người ghét bạn, họ đem ra nói khắp nơi."
+          effects: { heat: 12, renown: -4 }
+          figures: [{ role: enemy }]
+    - id: refuse
+      label: "Trả lại, nói rõ bạn không nhận"
+      outcomes:
+        - weight: 2
+          text: "Bạn trả lại lễ vật với lời lẽ phải chăng. Người trong vùng bắt đầu nể bạn."
+          effects: { renown: 3, heat: -3 }
+          deeds: [honest_service]
+        - weight: 1
+          text: "Nhà ấy lặng lẽ chuyển sang làm khó bạn ở những việc nhỏ."
+          effects: { power: -2, happiness: -1 }
+
+# --- Middle rungs: the province -----------------------------------------------------------------------------------------
+
+- id: office_court_hill_bandits
+  status: draft
+  title: "Giặc cướp trên núi"
+  text: "Một toán cướp chiếm đường núi, chặn thuyền buôn và đốt vài làng ven rừng. Dân trong hạt trông đợi bạn ra tay, còn lính dưới quyền thì không đủ."
+  when: 'office.way == "court" && office.rank >= 3 && office.rank <= 5 && !in_prison'
+  scene: [day, village]
+  weight: 2
+  choices:
+    - id: campaign
+      label: "Dẫn quân lên núi dẹp"
+      outcomes:
+        - weight: 2
+          text: "Toán cướp bị đánh tan sau mấy tháng. Đường núi thông trở lại và triều đình ghi công cho bạn."
+          effects: { power: 5, renown: 5, health: -2 }
+          deeds: [service]
+          odds:
+            - { when: "skills.combat >= 30", mult: 1.5, why: "bạn quen việc binh đao" }
+        - weight: 1
+          bad: true
+          text: "Quân lạc đường trong rừng, bị đánh úp. Bạn rút về với tổn thất nặng nề."
+          effects: { power: -4, renown: -4, health: -4, happiness: -3 }
+    - id: parley
+      label: "Cho người vào thương lượng, chiêu hàng"
+      outcomes:
+        - weight: 2
+          text: "Thủ lĩnh toán cướp chịu về hàng với điều kiện được ân xá. Núi yên, việc bạn xử khéo được khen."
+          effects: { renown: 3, power: 3, relations: 2 }
+          deeds: [service]
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.5, why: "bạn nói chuyện biết lẽ" }
+        - weight: 1
+          bad: true
+          text: "Chúng nhận lương thực rồi lại đi cướp. Bạn bị chê là yếu tay."
+          effects: { power: -3, renown: -3, money: -0.3 }
+    - id: pocket
+      label: "Báo thắng trận, giữ lại phần bạc quân phí"
+      outcomes:
+        - weight: 2
+          text: "Bạn ghi vào tờ báo một trận thắng chưa từng có và giữ phần bạc chưa phát. Núi vẫn không yên, nhưng giấy tờ thì đẹp."
+          effects: { money: 1.2, heat: 10, power: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Một viên quản lính bị bỏ rơi lương đem chuyện kể với người đi kiểm xét."
+          effects: { heat: 16, power: -4, renown: -4 }
+
+- id: office_court_censor_memorial
+  status: draft
+  title: "Bản tâu của quan ngự sử"
+  text: "Một quan ngự sử dâng lên triều đình bản tâu kể ra những lỗi của bạn trong hạt: thu quá, xử oan, nuôi người thân tín. Giấy tờ chưa đến tay bạn thì tin đã đến."
+  when: 'office.way == "court" && office.rank >= 3 && office.rank <= 5 && heat >= 20 && !in_prison'
+  scene: [day, desk]
+  weight: 2
+  choices:
+    - id: defend
+      label: "Dâng tờ biện giải từng điều"
+      outcomes:
+        - weight: 2
+          text: "Bạn đưa từng sổ sách ra đối chiếu. Triều đình xét thấy lời tâu quá lời, và việc rồi cũng yên."
+          effects: { renown: 2, heat: -6, power: 1 }
+          odds:
+            - { when: "heat < 40", mult: 1.5, why: "sổ sách của bạn ít điều để bắt bẻ" }
+        - weight: 2
+          bad: true
+          text: "Triều đình thấy những điều tâu có phần đúng. Bạn bị giáng xuống một bậc."
+          effects: { power: -6, renown: -5, heat: -4 }
+          office: { do: demote }
+          odds:
+            - { when: "heat >= 50", mult: 1.8, why: "tiếng xấu của bạn đã nhiều" }
+        - weight: 1
+          bad: true
+          text: "Bản tâu được chuẩn y đầy đủ. Bạn bị cách chức, phải về quê."
+          effects: { power: -12, renown: -8, heat: -10, happiness: -6 }
+          office: { do: lose }
+          odds:
+            - { when: "heat >= 70", mult: 2.5, why: "tội của bạn chất đã quá nhiều" }
+    - id: patron
+      label: "Nhờ người có thế trong triều nói giúp"
+      outcomes:
+        - weight: 2
+          text: "Người đỡ đầu dùng lời nói nhẹ nhàng chặn bản tâu lại. Chuyện được giấu đi, nhưng bạn nợ một món ơn."
+          effects: { heat: -8, power: -1, money: -0.5 }
+          odds:
+            - { when: "alive.patron >= 1", mult: 2.5, why: "bạn có người đỡ đầu trong triều" }
+            - { when: "alive.patron < 1", mult: 0.3, why: "bạn không có ai đứng sau" }
+        - weight: 1
+          bad: true
+          text: "Lời nhờ vả bị đem ra làm bằng chứng cho tội kết bè kéo cánh."
+          effects: { heat: 14, power: -5, renown: -4 }
+          office: { do: demote }
+    - id: frame
+      label: "Vu ngược cho quan ngự sử tội nhận hối lộ"
+      outcomes:
+        - weight: 1
+          text: "Bạn dựng cho người ấy một tội danh. Bản tâu bị gác lại, người kia bị điều đi nơi khác."
+          effects: { heat: 12, power: 2, renown: -5 }
+          deeds: [fraud, purge_rival]
+          plan: { event: office_court_rival_revenge, in_years: 3 }
+        - weight: 2
+          bad: true
+          text: "Chứng cớ bạn bày ra bị vạch trần. Triều đình nặng lời quở, bạn bị cách chức."
+          effects: { heat: 18, power: -10, renown: -8 }
+          office: { do: lose }
+
+- id: office_court_famine_granary
+  status: draft
+  title: "Kho thóc cứu đói"
+  text: "Mùa màng thất bát, người đói kéo nhau về thị trấn. Kho thóc công của hạt còn đầy, nhưng chưa có lệnh của triều đình để mở."
+  when: 'office.way == "court" && office.rank >= 3 && office.rank <= 5 && !in_prison'
+  scene: [day, famine]
+  weight: 2
+  choices:
+    - id: open
+      label: "Mở kho phát thóc, tâu sau"
+      outcomes:
+        - weight: 2
+          text: "Bạn mở kho trước khi có lệnh. Nhiều người sống qua mùa đói, và bạn được dân gọi là phúc tinh của hạt."
+          effects: { renown: 7, relations: 4, power: 1, heat: 3 }
+          deeds: [charity, honest_service]
+          plan: { event: office_court_gratitude, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Triều đình trách bạn tự tiện động đến thóc công, dù cuối cùng không bắt tội."
+          effects: { renown: 3, power: -3, heat: 6 }
+    - id: wait
+      label: "Chờ chỉ dụ rồi mới phát"
+      outcomes:
+        - weight: 2
+          text: "Chỉ dụ đến chậm. Thóc được phát khi nhiều người đã bỏ làng ra đi."
+          effects: { happiness: -3, renown: -2 }
+        - weight: 1
+          bad: true
+          text: "Người đói kéo nhau phá kho. Vụ việc ghi vào sổ như một tội của bạn."
+          effects: { power: -4, renown: -4, heat: 6 }
+    - id: sell
+      label: "Bán lén thóc cho lái buôn khi giá lên"
+      outcomes:
+        - weight: 2
+          text: "Thóc công đi theo thuyền buôn, bạc về tay bạn. Người đói thì vẫn đói."
+          effects: { money: 1.5, heat: 12, renown: -6 }
+          deeds: [theft]
+        - weight: 1
+          bad: true
+          text: "Kho vơi thóc bị người đi kiểm xét phát hiện. Bạn bị bắt giải trình."
+          effects: { heat: 18, power: -6, renown: -6 }
+          office: { do: demote }
+
+- id: office_court_envoy_dispute
+  status: draft
+  title: "Vụ giáo sĩ và sứ thần"
+  text: "Một giáo sĩ ngoại quốc bị dân làng đuổi khỏi chỗ ở, sứ thần nước họ gửi thư đòi bồi thường. Lời lẽ trong thư ngày càng gắt, còn triều đình thì chưa cho chỉ thị."
+  when: 'office.way == "court" && office.rank >= 3 && office.rank <= 5 && year >= 1860 && !in_prison'
+  scene: [day, desk]
+  weight: 2
+  choices:
+    - id: protect
+      label: "Xử đúng lẽ cả hai bên, không để dân làng bị vu"
+      outcomes:
+        - weight: 2
+          text: "Bạn điều tra rõ đầu đuôi, buộc đôi bên nhận phần lỗi của mình. Cả làng lẫn giáo sĩ đều chịu."
+          effects: { renown: 4, power: 2, relations: 2 }
+          deeds: [honest_service]
+        - weight: 1
+          bad: true
+          text: "Sứ thần cho phán quyết là thiên vị, gửi thêm thư lên triều đình. Bạn bị quở vì để chuyện đi xa."
+          effects: { heat: 8, power: -4 }
+    - id: yield
+      label: "Bồi thường nhanh bằng tiền của hạt để yên chuyện"
+      outcomes:
+        - weight: 2
+          text: "Chuyện lắng xuống nhanh, nhưng dân làng thấy bạn nhượng quá dễ."
+          effects: { power: 1, renown: -3, relations: -3 }
+        - weight: 1
+          bad: true
+          text: "Khoản bồi thường mở đường cho những đòi hỏi mới. Triều đình trách bạn làm hỏng lệ cũ."
+          effects: { power: -4, renown: -4, heat: 6 }
+    - id: scapegoat
+      label: "Bắt vài người làng chịu tội cho xong"
+      outcomes:
+        - weight: 2
+          text: "Vài người bị bắt giam làm chứng cho lòng thành của bạn. Sứ thần hài lòng, dân làng thì căm."
+          effects: { power: 3, heat: 10, renown: -6, relations: -4 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Một người bị bắt chết trong giam. Chuyện lan đi và bạn bị cả hai phía lên án."
+          effects: { heat: 16, renown: -8, happiness: -5 }
+          figures: [{ role: enemy }]
+
+- id: office_court_tax_registers
+  status: draft
+  title: "Sổ đinh sổ điền"
+  text: "Đến kỳ tra sổ, bạn nhận ra nhiều điền chủ lớn trong hạt đã khai thiếu ruộng suốt bao năm. Sổ thật làm tăng thuế triều đình thu được, nhưng chọc vào những nhà không dễ đụng."
+  when: 'office.way == "court" && office.rank >= 3 && office.rank <= 5 && !in_prison'
+  scene: [day, ledger]
+  weight: 2
+  choices:
+    - id: audit
+      label: "Đo đạc lại ruộng, ghi sổ cho đúng"
+      outcomes:
+        - weight: 2
+          text: "Sổ mới ghi đúng hơn, nguồn thu tăng. Bề trên hài lòng, còn các nhà có thế thì ghi hận."
+          effects: { power: 4, renown: 3, heat: 4 }
+          figures: [{ role: enemy }]
+          deeds: [honest_service]
+        - weight: 1
+          bad: true
+          text: "Các nhà có thế đồng loạt gửi đơn kêu lên triều đình. Bạn bị gọi lên trình bày."
+          effects: { power: -4, heat: 8 }
+    - id: sell
+      label: "Nhận bạc, để nguyên sổ cũ"
+      outcomes:
+        - weight: 3
+          text: "Các nhà có thế gửi bạc để bạn bỏ qua. Sổ vẫn như cũ, và bạn có thêm vài người quen quý."
+          effects: { money: 1.2, heat: 8, power: 2 }
+          deeds: [bribery]
+          plan: { event: office_court_inspection, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Một thư lại cũ trong huyện đem sổ thật ra tố giác bạn."
+          effects: { heat: 15, power: -5, renown: -5 }
+
+# --- High rungs: the capital --------------------------------------------------------------------------------------------
+
+- id: office_court_audience
+  status: draft
+  title: "Buổi chầu trước nhà vua"
+  text: "Bạn được triệu vào chầu. Trước ngai vua và các quan đứng chật hai hàng, bạn được hỏi về tình hình trong việc mình giữ."
+  when: 'office.way == "court" && (office.rank >= 6 || office.top) && !in_prison'
+  scene: [day, throne]
+  weight: 2
+  choices:
+    - id: candid
+      label: "Tâu thật, kể cả điều khó nghe"
+      outcomes:
+        - weight: 2
+          text: "Nhà vua nghe hết, gật đầu. Lời thẳng của bạn được nhớ, dù nhiều người trong triều không vui."
+          effects: { renown: 5, power: 3, heat: 3 }
+          deeds: [honest_service]
+        - weight: 1
+          bad: true
+          text: "Lời thẳng chạm vào một người có thế bên cạnh nhà vua. Từ buổi chầu ấy bạn bị để ý."
+          effects: { heat: 10, power: -3 }
+          figures: [{ role: enemy }]
+    - id: flatter
+      label: "Tâu những điều bề trên muốn nghe"
+      outcomes:
+        - weight: 2
+          text: "Bề trên hài lòng với lời lẽ êm tai. Bạn được ban thưởng và lui ra trong tiếng khen."
+          effects: { power: 3, money: 0.5, renown: 1 }
+          odds:
+            - { when: "skills.persuasion >= 40", mult: 1.4, why: "bạn nói năng khéo léo" }
+        - weight: 1
+          text: "Lời tâu bị thấy là sáo rỗng. Không ai quở, nhưng cũng chẳng ai tin."
+          effects: { renown: -2 }
+    - id: favour
+      label: "Dâng một lễ trọng, xin được thăng"
+      outcomes:
+        - weight: 1
+          text: "Lễ vật đến đúng tay người lo việc phong chức. Ít hôm sau, chỉ dụ ban xuống."
+          effects: { money: -1, heat: 8, power: 4 }
+          deeds: [bribery]
+          office: { do: promote }
+        - weight: 2
+          bad: true
+          text: "Lễ vật bị cho là coi thường chốn triều nghi. Bạn bị nhắc nhở trước mặt các quan."
+          effects: { money: -1, heat: 12, renown: -4 }
+
+- id: office_court_deadly_memorial
+  status: draft
+  title: "Bản tâu có thể mất đầu"
+  text: "Một việc lớn đang làm hại dân, nhưng người đứng sau nó lại được nhà vua tin dùng. Dâng tâu thì có thể mất chức, thậm chí mất mạng; im lặng thì việc vẫn tiếp diễn."
+  when: 'office.way == "court" && (office.rank >= 6 || office.top) && !in_prison'
+  scene: [night, desk]
+  weight: 2
+  choices:
+    - id: submit
+      label: "Dâng tâu, chấp nhận mọi hậu quả"
+      outcomes:
+        - weight: 1
+          text: "Nhà vua đọc và cho lùi việc ấy lại. Cả triều đình thầm nể lòng gan của bạn."
+          effects: { renown: 8, power: 5, heat: 4 }
+          deeds: [honest_service]
+        - weight: 2
+          bad: true
+          text: "Bản tâu bị gạt đi, người đứng sau việc ấy quay sang tính sổ với bạn. Bạn bị giáng chức."
+          effects: { power: -8, renown: 4, heat: 10, happiness: -4 }
+          office: { do: demote }
+        - weight: 1
+          bad: true
+          text: "Bản tâu bị coi là phạm thượng. Bạn bị cách hết chức tước và đuổi về quê."
+          effects: { power: -14, renown: 6, heat: -8, happiness: -8 }
+          office: { do: lose }
+    - id: silent
+      label: "Im lặng, giữ mình"
+      outcomes:
+        - weight: 3
+          text: "Bạn nuốt lời vào trong. Chức vị vẫn còn, nhưng đêm đêm bạn khó ngủ."
+          effects: { happiness: -3, renown: -2 }
+    - id: other
+      label: "Nhờ người khác dâng tâu thay"
+      outcomes:
+        - weight: 2
+          text: "Người khác chịu đứng ra, còn bạn chỉ cung cấp giấy tờ. Việc có chuyển biến mà bạn không mất gì."
+          effects: { renown: 2, power: 1, relations: -1 }
+        - weight: 1
+          bad: true
+          text: "Người ấy khai ra bạn khi bị tra hỏi. Bạn bị gọi lên giải trình."
+          effects: { heat: 12, power: -4, relations: -3 }
+
+- id: office_court_factions
+  status: draft
+  title: "Hai phe trong triều"
+  text: "Triều đình chia làm hai phe tranh nhau quyền chỉ dụ. Cả hai đều cho người đến gặp bạn và hỏi bạn đứng về bên nào."
+  when: 'office.way == "court" && (office.rank >= 6 || office.top) && !in_prison'
+  scene: [night, desk]
+  weight: 2
+  choices:
+    - id: join
+      label: "Theo phe đang mạnh hơn"
+      outcomes:
+        - weight: 2
+          text: "Bạn chọn đúng phe. Phe ấy đắc thế, và bạn được chia phần quyền lực."
+          effects: { power: 6, heat: 6, renown: -1 }
+          figures: [{ role: patron }]
+        - weight: 1
+          bad: true
+          text: "Gió đổi chiều quá nhanh. Phe bạn theo thất thế, bạn bị liệt vào hàng đồng đảng."
+          effects: { power: -8, heat: 12 }
+          office: { do: demote }
+    - id: neutral
+      label: "Giữ mình, chỉ làm việc của mình"
+      outcomes:
+        - weight: 2
+          text: "Bạn không động đến ai. Cả hai phe đều chẳng ưa, nhưng cũng chẳng có cớ động đến bạn."
+          effects: { power: -1, heat: -4, happiness: 1 }
+          deeds: [honest_service]
+        - weight: 1
+          bad: true
+          text: "Cả hai phe cùng cho rằng bạn là người của bên kia. Bạn bị cô lập dần."
+          effects: { power: -4, relations: -3, happiness: -2 }
+    - id: purge
+      label: "Giúp một phe tố cáo thủ lĩnh phe kia"
+      outcomes:
+        - weight: 2
+          text: "Hồ sơ bạn trao giúp hạ được người đứng đầu phe kia. Phe thắng nhớ công bạn."
+          effects: { power: 7, heat: 14, renown: -4 }
+          deeds: [purge_rival]
+          figures: [{ role: accomplice }]
+          plan: { event: office_court_rival_revenge, in_years: 3 }
+        - weight: 1
+          bad: true
+          text: "Vụ tố cáo bị lật lại. Bạn mất cả người đỡ đầu lẫn uy tín."
+          effects: { power: -9, heat: 18, renown: -6 }
+          office: { do: lose }
+
+- id: office_court_treaty
+  status: draft
+  title: "Điều ước phải ký"
+  text: "Triều đình giao cho bạn việc ký một điều ước với thế lực nước ngoài. Điều khoản đau xót: nhượng một vùng bến cảng và chịu quyền xét xử riêng cho người nước ấy."
+  when: 'office.way == "court" && (office.rank >= 6 || office.top) && year >= 1860 && !in_prison'
+  scene: [day, throne]
+  weight: 1
+  once: true
+  choices:
+    - id: sign
+      label: "Ký, vì triều đình không còn đường nào khác"
+      outcomes:
+        - weight: 2
+          text: "Bạn ký. Triều đình tạm yên, nhưng dân gian gọi bạn bằng những tên khó nghe."
+          effects: { power: 3, renown: -6, happiness: -4 }
+        - weight: 1
+          bad: true
+          text: "Điều ước vừa ký, sĩ phu dâng thư đòi trị tội người ký. Bạn bị đẩy ra làm bia đỡ đạn."
+          effects: { power: -6, renown: -8, heat: 8 }
+          office: { do: demote }
+    - id: bargain
+      label: "Mặc cả từng điều khoản đến cùng"
+      outcomes:
+        - weight: 1
+          text: "Sau nhiều tháng giằng co, bạn giữ lại được vài điều quan trọng. Điều ước vẫn nặng, nhưng bớt nặng đi."
+          effects: { renown: 4, power: 3, heat: 3 }
+          deeds: [service]
+          odds:
+            - { when: "skills.persuasion >= 40", mult: 2.0, why: "bạn thạo thương nghị" }
+            - { when: "skills.scholarship >= 40", mult: 1.4, why: "bạn thông hiểu luật lệ các nước" }
+        - weight: 2
+          bad: true
+          text: "Bên kia mất kiên nhẫn, ép bằng lời đe dọa. Bạn phải ký bản cũ, lại thêm tiếng vô năng."
+          effects: { power: -4, renown: -5, happiness: -3 }
+    - id: decline
+      label: "Từ chối ký, xin triều đình cử người khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn được cho lui, người khác ký thay. Tay bạn sạch, nhưng bạn mất một cơ hội tiến thân."
+          effects: { renown: 2, power: -3 }
+        - weight: 1
+          bad: true
+          text: "Triều đình coi lời từ chối là làm trái ý bề trên. Bạn bị cách chức."
+          effects: { power: -10, renown: 2, heat: 8 }
+          office: { do: lose }
+
+- id: office_court_succession
+  status: draft
+  title: "Chuyện nối ngôi"
+  text: "Nhà vua yếu đi, và chuyện ai sẽ nối ngôi đang chia triều đình thành nhiều phe. Có người nhờ bạn đứng về một vị hoàng tử, kẻ khác khuyên chờ xem."
+  when: 'office.way == "court" && (office.rank >= 6 || office.top) && age >= 35 && !in_prison'
+  scene: [night, throne]
+  weight: 0.3
+  once: true
+  choices:
+    - id: back
+      label: "Công khai ủng hộ một người"
+      outcomes:
+        - weight: 1
+          text: "Người bạn ủng hộ lên ngôi. Bạn được tin cậy và nhận thêm trọng trách."
+          effects: { power: 10, renown: 4, heat: 6 }
+          office: { do: promote }
+        - weight: 2
+          bad: true
+          text: "Người bạn chọn thất thế. Người kế vị mới nhớ rõ bạn đã đứng ở đâu."
+          effects: { power: -12, heat: 12, renown: -3 }
+          office: { do: lose }
+    - id: wait
+      label: "Làm tròn việc mình, không lộ ý"
+      outcomes:
+        - weight: 2
+          text: "Bạn đứng ngoài cuộc tranh giành. Dù ai lên ngôi, bạn vẫn giữ được chỗ đứng."
+          effects: { power: 1, heat: -3 }
+          deeds: [honest_service]
+        - weight: 1
+          bad: true
+          text: "Người mới lên ngôi cho rằng bạn đã không chịu thể hiện lòng trung. Bạn bị lãng quên dần."
+          effects: { power: -5, renown: -2 }
+          office: { do: demote }
+
+- id: office_court_rare_favour
+  status: draft
+  title: "Ân điển bất ngờ"
+  text: "Một việc bạn làm lặng lẽ từ nhiều năm trước, nay được một vị đại thần nhắc lại trước mặt nhà vua. Chỉ dụ khen thưởng được soạn ngay trong ngày."
+  when: 'office.way == "court" && office.rank >= 2 && office.years >= 4 && renown >= 40 && !in_prison'
+  scene: [day, throne]
+  weight: 0.3
+  choices:
+    - id: accept
+      label: "Quỳ nhận ân điển"
+      outcomes:
+        - weight: 1
+          text: "Chỉ dụ thăng chức đến tay bạn. Người trong hạt kéo đến chúc mừng suốt mấy ngày."
+          effects: { power: 6, renown: 5, happiness: 5, money: 0.5 }
+          office: { do: promote }
+    - id: share
+      label: "Xin chia công cho những người cùng làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn tâu rõ công của những người dưới quyền. Triều đình thưởng chung, người ta quý bạn hơn nữa."
+          effects: { power: 3, renown: 6, relations: 4 }
+          deeds: [honest_service]
+
+# --- Planned follow-ups -------------------------------------------------------------------------------------------------
+
+- id: office_court_inspection
+  status: draft
+  title: "Người đi kiểm xét đến"
+  text: "Triều đình cử một quan đi kiểm xét hạt của bạn. Người ấy ngồi ở công đường nhiều ngày, hỏi từng viên thư lại và mở từng bó sổ."
+  when: 'office.way == "court" && office.rank >= 1 && !in_prison'
+  scene: [day, ledger]
+  weight: 1
+  planned: true
+  choices:
+    - id: open
+      label: "Mở hết sổ sách, trả lời thẳng"
+      outcomes:
+        - weight: 2
+          text: "Sổ sách ổn thỏa, người kiểm xét ghi lời khen vào tờ trình."
+          effects: { renown: 4, power: 3, heat: -6 }
+          deeds: [honest_service]
+          odds:
+            - { when: "heat >= 40", mult: 0.3, why: "sổ sách của bạn có nhiều chỗ khó giải thích" }
+        - weight: 1
+          bad: true
+          text: "Người kiểm xét tìm ra những khoản không khớp và ghi vào tờ trình."
+          effects: { heat: 12, power: -5, renown: -4 }
+          office: { do: demote }
+          odds:
+            - { when: "heat >= 40", mult: 2.5, why: "bạn có nhiều khoản khó giải thích" }
+    - id: gift
+      label: "Mời tiệc, đưa quà cho người kiểm xét"
+      outcomes:
+        - weight: 2
+          text: "Người kiểm xét ăn tiệc, nhận quà và viết trong tờ trình toàn những lời êm tai."
+          effects: { money: -0.8, heat: 8, power: 1 }
+          deeds: [bribery]
+        - weight: 1
+          bad: true
+          text: "Người kiểm xét từ chối quà, rồi ghi luôn chuyện này vào tờ trình."
+          effects: { heat: 16, power: -6, renown: -5 }
+          office: { do: lose }
+
+- id: office_court_rival_revenge
+  status: draft
+  title: "Kẻ thù cũ dâng tâu"
+  text: "Người từng bị bạn đẩy ngã nay đã có chỗ đứng trong triều. Một bản tâu mới nhắc lại chuyện cũ, kèm vài chứng cớ khó chối."
+  when: 'office.way == "court" && office.rank >= 2 && !in_prison'
+  scene: [night, desk]
+  weight: 1
+  planned: true
+  choices:
+    - id: confess
+      label: "Nhận phần lỗi, xin triều đình xét lượng"
+      outcomes:
+        - weight: 2
+          text: "Triều đình thấy bạn thẳng thắn nên chỉ nhắc nhở. Việc cũ khép lại."
+          effects: { renown: 1, heat: -8, power: -2 }
+        - weight: 1
+          bad: true
+          text: "Dù nhận lỗi, triều đình vẫn giáng bạn xuống một bậc cho đúng phép."
+          effects: { power: -5, heat: -6, renown: -2 }
+          office: { do: demote }
+    - id: counter
+      label: "Dâng tâu ngược, tố cáo kẻ thù"
+      outcomes:
+        - weight: 2
+          text: "Hai bản tâu đối nhau, cuối cùng triều đình bỏ qua cả hai. Hai bên đều tổn thanh danh."
+          effects: { heat: 8, renown: -3, power: -1 }
+          deeds: [purge_rival]
+        - weight: 1
+          bad: true
+          text: "Lời tố cáo bị chê là vu khống. Bạn bị cách chức."
+          effects: { heat: 15, power: -9, renown: -6 }
+          deeds: [fraud]
+          office: { do: lose }
+
+- id: office_court_gratitude
+  status: draft
+  title: "Người dân nhớ ơn"
+  text: "Một số người dân từng được bạn giúp trong năm khó nay kéo nhau đến công đường để cảm tạ. Có người mang theo cả một tấm bia khắc tên bạn để dựng ở đình làng."
+  when: 'office.way == "court" && office.rank >= 1 && !in_prison'
+  scene: [day, village]
+  weight: 1
+  planned: true
+  choices:
+    - id: accept
+      label: "Nhận lòng người, khiêm tốn từ chối bia"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận lời cảm tạ nhưng không cho khắc bia. Tiếng tốt lan xa hơn bất cứ tấm bia nào."
+          effects: { renown: 5, relations: 3, happiness: 3 }
+    - id: raise
+      label: "Cho dựng bia để người sau noi theo"
+      outcomes:
+        - weight: 2
+          text: "Tấm bia được dựng giữa tiếng pháo nổ. Người trong vùng tự hào, bề trên cũng thêm tin dùng."
+          effects: { renown: 6, power: 2, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Có người trong triều chê bạn khoe công, đem chuyện bia ra bàn tán."
+          effects: { renown: 3, heat: 6, power: -2 }

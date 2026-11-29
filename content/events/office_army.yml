@@ -1,0 +1,816 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Army Offices (ADR 0017): the everyday cards of an officer from colonel up to chief of staff or minister of defence.
+# Low rungs deal with units, soldiers and supplies; middle rungs with contracts, boards and borders; the top with
+# orders, war plans, budgets and purges. The coup plot lives in office_coup.yml. Every card is a draft; wording is
+# neutral in era and Territory.
+
+- id: office_army_inspection
+  status: draft
+  title: "Duyệt một đơn vị"
+  text: "Bạn đến kiểm tra một đơn vị ở xa. Sổ sách ghi đủ, nhưng doanh trại thì xuống cấp và quân lính trông gầy gò."
+  when: "office.track == \"army\" && office.rank >= 1 && office.rank <= 2 && !in_prison"
+  scene: [day]
+  weight: 2
+  choices:
+    - id: strict
+      label: "Kiểm từng khoản, lập biên bản"
+      outcomes:
+        - weight: 3
+          text: "Bạn tìm ra chỗ hụt và buộc chỉ huy đơn vị làm lại. Quân lính nhìn bạn bằng con mắt khác."
+          effects: { renown: 3, power: 2, relations: -2 }
+          deeds: [honest_service]
+        - weight: 1
+          bad: true
+          text: "Chỉ huy đơn vị có người chống lưng ở bộ tham mưu. Biên bản của bạn bị gạt đi, còn bạn bị ghi tên."
+          effects: { power: -2, heat: 4 }
+    - id: fix
+      label: "Bỏ tiền túi sửa doanh trại"
+      outcomes:
+        - weight: 1
+          text: "Mái dột được lợp lại, bếp ăn đủ gạo. Quân lính nhớ ơn bạn lâu."
+          effects: { money: -0.5, renown: 3, relations: 3 }
+          deeds: [charity]
+    - id: overlook
+      label: "Ký nhận cho xong việc"
+      outcomes:
+        - weight: 3
+          text: "Bạn ký, uống chén trà rồi về. Chẳng ai phiền, chỉ có quân lính là vẫn thiếu thốn."
+          effects: { happiness: 1, renown: -1 }
+        - weight: 1
+          bad: true
+          text: "Ít lâu sau, đơn vị ấy xảy ra chuyện lớn vì thiếu chăm lo. Người ta nhắc lại chữ ký của bạn."
+          effects: { renown: -4, power: -2, heat: 5 }
+
+- id: office_army_leave
+  status: draft
+  title: "Xin phép về thăm nhà"
+  text: "Mẹ của một người lính trong đơn vị bạn ốm nặng. Anh ta đứng ngoài cửa, mũ cầm trên tay, chờ bạn cho phép về."
+  when: "office.track == \"army\" && office.rank >= 1 && office.rank <= 2 && !in_prison"
+  scene: [day]
+  weight: 2
+  choices:
+    - id: allow
+      label: "Cho nghỉ phép ngay"
+      outcomes:
+        - weight: 3
+          text: "Anh ta về kịp để chăm mẹ. Cả đơn vị biết chuyện và nể bạn hơn."
+          effects: { relations: 3, renown: 2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Đúng lúc ấy đơn vị bị gọi đi gấp, thiếu người. Cấp trên khiển trách bạn tự ý cho phép."
+          effects: { power: -2, heat: 3 }
+    - id: refuse
+      label: "Từ chối, vì kỷ luật"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ đúng quy định. Người lính lặng lẽ quay đi, và không khí trong đơn vị lạnh hẳn."
+          effects: { relations: -3, happiness: -2 }
+    - id: price
+      label: "Ngầm đòi chút lễ mới cho đi"
+      outcomes:
+        - weight: 3
+          text: "Gia đình gom góp đưa bạn một món tiền. Bạn nhận, rồi ký giấy phép."
+          effects: { money: 0.3, heat: 4, renown: -2 }
+          deeds: [bribery]
+        - weight: 1
+          bad: true
+          text: "Chuyện bị tố lên cấp trên. Bạn phải trả lại tiền và chịu một lời cảnh cáo."
+          effects: { money: -0.3, power: -3, heat: 8 }
+
+- id: office_army_missing_supplies
+  status: draft
+  title: "Kho quân nhu hao hụt"
+  text: "Số gạo, vải và đạn trong kho thiếu mất một phần đáng kể. Người giữ kho cúi đầu, không dám nhìn bạn."
+  when: "office.track == \"army\" && office.rank >= 1 && office.rank <= 2 && !in_prison"
+  scene: [day, ledger]
+  weight: 2
+  choices:
+    - id: investigate
+      label: "Điều tra đến cùng"
+      outcomes:
+        - weight: 2
+          text: "Bạn lần ra một đường dây bán trộm quân nhu. Mấy kẻ dính vào bị đưa ra xử lý."
+          effects: { renown: 3, power: 3, relations: -3 }
+          deeds: [honest_service]
+        - weight: 1
+          bad: true
+          text: "Đường dây ấy dính đến người có thế lực. Bạn bị điều đi một vị trí vắng vẻ để khỏi nhìn thêm."
+          effects: { power: -4, heat: 4 }
+          office: { do: demote }
+    - id: hide
+      label: "Bù cho đủ sổ, giấu chuyện đi"
+      outcomes:
+        - weight: 3
+          text: "Bạn xoay xở cho số liệu khớp trên giấy. Kho vẫn thiếu, nhưng không ai hỏi."
+          effects: { heat: 6, money: -0.3 }
+          deeds: [fraud]
+          plan: { event: office_army_audit, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Một người lính biết chuyện đem đi kể. Bạn bị nghi đồng lõa."
+          effects: { heat: 12, renown: -4, power: -3 }
+    - id: share
+      label: "Chia phần với người giữ kho"
+      outcomes:
+        - weight: 3
+          text: "Hai người cùng lặng lẽ bán nốt phần còn lại. Tiền về túi bạn, êm xuôi."
+          effects: { money: 0.8, heat: 7 }
+          deeds: [theft]
+          plan: { event: office_army_audit, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Người giữ kho bị bắt và khai ra bạn. Chức vụ của bạn không còn giữ được."
+          effects: { money: -0.5, heat: 15, renown: -6 }
+          office: { do: lose }
+          odds:
+            - { when: "heat >= 40", mult: 1.8, why: "bạn vốn đã bị để ý" }
+
+- id: office_army_insubordination
+  status: draft
+  title: "Cấp dưới cãi lệnh"
+  text: "Một sĩ quan trẻ trong đơn vị công khai từ chối thi hành lệnh của bạn trước mặt mọi người. Ai cũng đang chờ xem bạn xử trí ra sao."
+  when: "office.track == \"army\" && office.rank >= 1 && office.rank <= 2 && !in_prison"
+  scene: [day]
+  weight: 2
+  choices:
+    - id: punish
+      label: "Kỷ luật nghiêm khắc"
+      outcomes:
+        - weight: 3
+          text: "Bạn xử phạt đúng quy định. Đơn vị im phăng phắc, và lệnh của bạn từ đó được nghe."
+          effects: { power: 3, relations: -3 }
+        - weight: 1
+          bad: true
+          text: "Người sĩ quan ấy là con em một gia đình có thế. Họ vận động, và bạn bị khiển trách vì quá tay."
+          effects: { power: -3, heat: 4 }
+          figures: [{ role: enemy }]
+    - id: talk
+      label: "Gọi riêng ra nghe lý do"
+      outcomes:
+        - weight: 2
+          text: "Hóa ra anh ta phản đối vì lệnh bạn đưa ra thiếu thực tế. Bạn sửa lại, và anh ta thành người tin cậy."
+          effects: { relations: 3, renown: 2 }
+          figures: [{ role: accomplice }]
+        - weight: 1
+          bad: true
+          text: "Anh ta coi sự nhún nhường của bạn là yếu đuối, và cấp dưới khác bắt đầu học theo."
+          effects: { power: -2, renown: -2 }
+
+- id: office_army_procurement
+  status: draft
+  title: "Hợp đồng mua sắm"
+  text: "Một nhà thầu đến gặp bạn riêng, mang theo bản chào hàng cho lô quân trang lớn. Kèm theo là một phong bì dày."
+  when: "office.track == \"army\" && office.rank >= 3 && !in_prison"
+  scene: [day, envelope]
+  weight: 2
+  choices:
+    - id: take
+      label: "Nhận phong bì, chọn nhà thầu này"
+      outcomes:
+        - weight: 3
+          text: "Bạn ký hợp đồng. Hàng về kém hơn mẫu, nhưng tiền đã nằm yên trong két."
+          effects: { money: 1.5, heat: 9, renown: -2 }
+          deeds: [bribery]
+          plan: { event: office_army_audit, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Một nhà thầu thua cuộc gửi đơn tố cáo kèm bằng chứng. Bạn mất chức ngay trong năm."
+          effects: { money: -1, heat: 18, renown: -7 }
+          office: { do: lose }
+          odds:
+            - { when: "heat >= 35", mult: 1.7, why: "đã có người theo dõi bạn" }
+    - id: open
+      label: "Mở đấu thầu công khai"
+      outcomes:
+        - weight: 3
+          text: "Giá tốt hơn, hàng đúng chuẩn. Bộ tham mưu ghi nhận bạn là người sạch sẽ."
+          effects: { renown: 4, power: 2, relations: -2 }
+          deeds: [honest_service]
+        - weight: 1
+          bad: true
+          text: "Nhà thầu bị loại có người chống lưng trong bộ, và họ ghi hận bạn."
+          effects: { power: -3, heat: 3 }
+          figures: [{ role: enemy }]
+    - id: pocket
+      label: "Khai tăng giá, giữ phần chênh lệch"
+      outcomes:
+        - weight: 3
+          text: "Hóa đơn được đẩy lên cao, phần chênh nằm gọn trong tay bạn."
+          effects: { money: 2, heat: 10 }
+          deeds: [theft]
+          plan: { event: office_army_audit, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Kiểm toán so sánh giá thị trường và thấy chỗ lệch. Bạn bị giáng chức và phải bồi hoàn."
+          effects: { money: -1.5, heat: 14, renown: -5 }
+          office: { do: demote }
+
+- id: office_army_promotion_board
+  status: draft
+  title: "Hội đồng xét thăng cấp"
+  text: "Bạn ngồi trong hội đồng xét thăng cấp sĩ quan. Hồ sơ đặt trên bàn, và có người nhắn trước tên một ứng viên cần được chiếu cố."
+  when: "office.track == \"army\" && office.rank >= 3 && office.rank <= 4 && !in_prison"
+  scene: [day, desk]
+  weight: 2
+  choices:
+    - id: merit
+      label: "Chọn theo công trạng"
+      outcomes:
+        - weight: 3
+          text: "Những người có công thật được thăng cấp. Trong quân ngũ, tiếng tốt về bạn lan đi."
+          effects: { renown: 4, power: 2, relations: -2 }
+          deeds: [honest_service]
+        - weight: 1
+          bad: true
+          text: "Người đứng sau lời nhắn kia nổi giận vì bị gạt. Bạn có thêm một kẻ thù trong bộ tham mưu."
+          effects: { power: -3, heat: 3 }
+          figures: [{ role: enemy }]
+    - id: favour
+      label: "Chiếu cố người được nhắn tên"
+      outcomes:
+        - weight: 3
+          text: "Người đó được thăng cấp, và người nhắn nợ bạn một ơn lớn."
+          effects: { power: 3, relations: 2, renown: -2 }
+          figures: [{ role: patron }]
+        - weight: 1
+          bad: true
+          text: "Những người bị bỏ qua dù xứng đáng hơn đồng loạt kêu ca. Chuyện lên đến cấp trên."
+          effects: { renown: -4, heat: 6, power: -2 }
+    - id: sell
+      label: "Bán chỗ cho ai trả giá cao nhất"
+      outcomes:
+        - weight: 3
+          text: "Vài chiếc ghế được trao đi, đổi lấy những khoản tiền kín đáo."
+          effects: { money: 1.2, heat: 9, renown: -3 }
+          deeds: [bribery]
+        - weight: 1
+          bad: true
+          text: "Một người mua hụt đem chuyện đi tố. Bạn bị tước chức."
+          effects: { money: -0.8, heat: 16, renown: -6 }
+          office: { do: lose }
+
+- id: office_army_border
+  status: draft
+  title: "Đụng độ ở biên giới"
+  text: "Một toán lính của bạn và một toán bên kia biên giới giáp mặt nhau, súng chưa nổ nhưng ai cũng đã nín thở. Tin từ tiền tuyến đang chờ lệnh."
+  when: "office.track == \"army\" && office.rank >= 3 && office.rank <= 4 && !in_prison"
+  scene: [day]
+  weight: 1
+  choices:
+    - id: hold
+      label: "Giữ vị trí nhưng ra lệnh không nổ súng"
+      outcomes:
+        - weight: 3
+          text: "Hai bên đứng giằng co rồi từ từ rút. Bạn tránh được một cuộc chiến vì chuyện nhỏ."
+          effects: { renown: 4, power: 2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Một phát súng lạc làm mọi chuyện rối tung. Có người chết, và trách nhiệm đổ lên đầu bạn."
+          effects: { renown: -4, power: -4, heat: 6, happiness: -3 }
+          office: { do: demote }
+    - id: advance
+      label: "Cho tiến lên chiếm thế"
+      outcomes:
+        - weight: 2
+          text: "Phía bên kia lùi trước. Bạn được ca ngợi là quyết đoán."
+          effects: { power: 5, renown: 3, heat: 3 }
+          office: { do: promote }
+          odds:
+            - { when: "power >= 50", mult: 1.4, why: "lệnh của bạn được các đơn vị tuân theo" }
+        - weight: 2
+          bad: true
+          text: "Cuộc tiến lên biến thành đấu súng. Tổn thất nặng, và bạn bị gọi về giải trình."
+          effects: { power: -5, renown: -5, happiness: -4, heat: 6 }
+          office: { do: demote }
+    - id: ask
+      label: "Xin lệnh cấp trên rồi mới tính"
+      outcomes:
+        - weight: 1
+          text: "Cấp trên chậm trả lời, nhưng tình hình tự lắng xuống. Bạn không mất gì, cũng chẳng được gì."
+          effects: { power: -1 }
+
+- id: office_army_flood_relief
+  status: draft
+  title: "Đưa quân đi cứu lũ"
+  text: "Nước dâng cao, nhiều làng bị cô lập. Chính quyền địa phương cầu cứu, nhưng điều quân đi là việc ngoài kế hoạch của bộ tham mưu."
+  when: "office.track == \"army\" && office.rank >= 3 && office.rank <= 4 && !in_prison"
+  scene: [day, flood]
+  weight: 1
+  choices:
+    - id: send
+      label: "Điều quân đi cứu ngay"
+      outcomes:
+        - weight: 3
+          text: "Quân lính lội nước đưa dân ra, dựng lại đê tạm. Nhiều người biết ơn bạn."
+          effects: { renown: 6, relations: 3, power: 2, health: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn điều quân khi chưa có lệnh. Cấp trên khiển trách, dù dân vẫn mang ơn."
+          effects: { renown: 4, power: -3, heat: 3 }
+    - id: fund
+      label: "Điều quân và bỏ tiền mua lương thực"
+      outcomes:
+        - weight: 1
+          text: "Bạn mở kho riêng để phát gạo cho người dân vùng lũ. Tiếng tốt vang xa."
+          effects: { money: -1, renown: 7, relations: 4 }
+          deeds: [charity]
+    - id: decline
+      label: "Từ chối, viện cớ nhiệm vụ"
+      outcomes:
+        - weight: 3
+          text: "Bạn giữ quân ở yên doanh trại. Thiệt hại nặng nề, và người dân không quên."
+          effects: { renown: -5, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Quan chức địa phương cùng lên tiếng chê trách. Bạn mất một phần uy tín."
+          effects: { renown: -6, power: -3, heat: 4 }
+
+- id: office_army_loyalty_ask
+  status: draft
+  title: "Người của chính quyền cần bạn"
+  text: "Một nhân vật quyền thế bên dân sự mời bạn dùng bữa. Ông ta nói rất ân cần, và ý chính chỉ có một: cần quân đội đứng về phía mình."
+  when: "office.track == \"army\" && office.rank >= 3 && office.rank <= 4 && !in_prison"
+  scene: [day]
+  weight: 2
+  choices:
+    - id: pledge
+      label: "Hứa trung thành với ông ta"
+      outcomes:
+        - weight: 3
+          text: "Ông ta mừng ra mặt, và bạn có thêm một chỗ dựa vững trong chính quyền."
+          effects: { power: 4, relations: 2, renown: -1 }
+          office: { do: promote }
+          figures: [{ role: patron }]
+          odds:
+            - { when: "relations >= 50", mult: 1.3, why: "bạn có nhiều mối quen biết" }
+        - weight: 2
+          bad: true
+          text: "Chẳng bao lâu ông ta thất thế, và bạn bị coi là người của phe thua."
+          effects: { power: -5, heat: 8, renown: -3 }
+          office: { do: demote }
+    - id: neutral
+      label: "Nói quân đội chỉ phục vụ đất nước"
+      outcomes:
+        - weight: 3
+          text: "Ông ta nhăn mặt nhưng không làm khó. Trong quân, người ta nể bạn là người giữ phép."
+          effects: { renown: 3, power: 1 }
+          deeds: [honest_service]
+        - weight: 1
+          bad: true
+          text: "Lời từ chối làm ông ta phật ý. Sau này việc gì của bạn cũng bị trì hoãn."
+          effects: { power: -3, heat: 3 }
+          figures: [{ role: enemy }]
+
+- id: office_army_wounded
+  status: draft
+  title: "Những người lính bị thương"
+  text: "Nhiều cựu binh bị thương nặng sống lay lắt, tiền trợ cấp bị cắt xén qua nhiều tầng. Một người trong số họ viết thư gửi thẳng đến bạn."
+  when: "office.track == \"army\" && office.rank >= 3 && !in_prison"
+  scene: [day]
+  weight: 2
+  choices:
+    - id: care
+      label: "Lập quỹ chăm lo cho họ"
+      outcomes:
+        - weight: 3
+          text: "Quỹ được lập, một phần từ tiền của bạn. Những người lính cũ khóc khi nhận được khoản đầu tiên."
+          effects: { money: -0.8, renown: 6, relations: 4, happiness: 2 }
+          deeds: [charity]
+          plan: { event: office_army_veterans_return, in_years: 3 }
+        - weight: 1
+          bad: true
+          text: "Người quản lý quỹ biển thủ một phần. Bạn chịu tiếng dù chẳng hưởng đồng nào."
+          effects: { money: -0.8, renown: -2, heat: 4 }
+    - id: press
+      label: "Đòi cấp trên khôi phục trợ cấp đúng mức"
+      outcomes:
+        - weight: 2
+          text: "Bạn kiên trì kiến nghị, và trợ cấp được tính lại đầy đủ."
+          effects: { renown: 4, power: 2, relations: -2 }
+          deeds: [honest_service]
+        - weight: 2
+          bad: true
+          text: "Kiến nghị của bạn bị coi là gây khó cho nơi giữ ngân quỹ. Bạn mất thiện cảm của nhiều người."
+          effects: { power: -3, heat: 3 }
+    - id: ignore
+      label: "Để đó, việc này không phải của bạn"
+      outcomes:
+        - weight: 1
+          text: "Thư được xếp vào hồ sơ. Bạn nhẹ người, nhưng trong lòng vẫn thấy áy náy."
+          effects: { happiness: -2, renown: -1 }
+
+- id: office_army_illegal_order
+  status: draft
+  title: "Một mệnh lệnh sai trái"
+  text: "Lệnh từ trên đưa xuống yêu cầu đơn vị của bạn dùng vũ lực với dân thường đang biểu tình. Bạn biết lệnh này trái với phép tắc và lương tâm."
+  when: "office.track == \"army\" && (office.rank >= 5 || office.top) && !in_prison"
+  scene: [day]
+  weight: 2
+  choices:
+    - id: refuse
+      label: "Công khai từ chối thi hành"
+      outcomes:
+        - weight: 2
+          text: "Bạn đứng trước cấp dưới và nói không. Người dân được yên, và tiếng của bạn vang xa."
+          effects: { renown: 8, relations: 3, power: -2, heat: 6 }
+          deeds: [honest_service]
+        - weight: 2
+          bad: true
+          text: "Cấp trên nổi giận vì bị chống lệnh. Bạn bị cách chức ngay hôm sau."
+          effects: { power: -8, heat: 12, renown: 4 }
+          office: { do: lose }
+    - id: comply
+      label: "Thi hành, giữ chức vị"
+      outcomes:
+        - weight: 3
+          text: "Mọi việc xong trong một ngày. Bạn giữ được chỗ ngồi, nhưng nhiều đêm sau đó bạn không ngủ được."
+          effects: { power: 3, renown: -6, happiness: -5, heat: 5 }
+        - weight: 1
+          bad: true
+          text: "Chuyện vỡ lở, và khi cần người chịu trách nhiệm thì họ chỉ vào bạn."
+          effects: { renown: -8, power: -5, heat: 12 }
+          office: { do: demote }
+    - id: delay
+      label: "Kéo dài thời gian, viện cớ chưa sẵn sàng"
+      outcomes:
+        - weight: 2
+          text: "Bạn trì hoãn cho đến khi tình hình tự nguội. Không ai bị hại, và bạn cũng không bị trách."
+          effects: { renown: 2, power: -1 }
+        - weight: 1
+          bad: true
+          text: "Cấp trên nhìn ra sự lần lữa và ghi sổ chờ ngày tính toán."
+          effects: { power: -3, heat: 5 }
+
+- id: office_army_war_plan
+  status: draft
+  title: "Kế hoạch tác chiến"
+  text: "Bộ tham mưu trình bạn một kế hoạch tác chiến lớn. Nó có thể đem lại chiến công, nhưng cũng có thể đẩy cả nước vào cuộc chiến dài."
+  when: "office.track == \"army\" && (office.rank >= 5 || office.top) && !in_prison"
+  scene: [day, desk]
+  weight: 1
+  choices:
+    - id: approve
+      label: "Duyệt kế hoạch"
+      outcomes:
+        - weight: 2
+          text: "Chiến dịch thắng lợi nhanh gọn. Tên bạn được nhắc đến khắp nơi."
+          effects: { renown: 6, power: 5, heat: 3 }
+          office: { do: promote }
+        - weight: 2
+          bad: true
+          text: "Chiến dịch sa lầy, tổn thất lớn. Bạn bị quy trách nhiệm trước hội đồng."
+          effects: { renown: -6, power: -6, happiness: -4, heat: 6 }
+          office: { do: demote }
+          odds:
+            - { when: "power >= 60", mult: 0.7, why: "bạn có đủ uy để điều hành chiến dịch" }
+    - id: revise
+      label: "Đòi bộ tham mưu tính lại, giảm quy mô"
+      outcomes:
+        - weight: 3
+          text: "Kế hoạch mới ít rủi ro hơn. Có người chê bạn dè dặt, nhưng kết quả cho thấy bạn đúng."
+          effects: { renown: 3, power: 2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn chần chừ quá lâu, cơ hội trôi qua. Bên cạnh có người nói bạn nhút nhát."
+          effects: { power: -3, renown: -2 }
+    - id: reject
+      label: "Bác kế hoạch, giữ nguyên thế phòng thủ"
+      outcomes:
+        - weight: 1
+          text: "Bạn bác kế hoạch và giữ yên mọi việc. Vài người bất bình, nhưng chẳng ai mất mạng."
+          effects: { renown: 1, relations: -2 }
+
+- id: office_army_budget_fight
+  status: draft
+  title: "Cuộc cãi vã về ngân sách"
+  text: "Nơi giữ ngân quỹ đòi cắt mạnh khoản chi cho quân đội. Cấp dưới của bạn nóng lòng chờ xem bạn sẽ bảo vệ họ đến đâu."
+  when: "office.track == \"army\" && (office.rank >= 5 || office.top) && !in_prison"
+  scene: [day, ledger]
+  weight: 2
+  choices:
+    - id: fight
+      label: "Đối đầu trực tiếp tại cuộc họp"
+      outcomes:
+        - weight: 2
+          text: "Bạn đưa số liệu thuyết phục từng người. Khoản chi chỉ bị cắt nhẹ."
+          effects: { power: 4, renown: 2, relations: -2 }
+          odds:
+            - { when: "skills.persuasion >= 30", mult: 1.5, why: "bạn nói có sức thuyết phục" }
+        - weight: 2
+          bad: true
+          text: "Bạn nóng giận nói lời nặng nề. Họ ghi nhớ, và quan hệ giữa hai bên đổ vỡ."
+          effects: { power: -4, heat: 4, relations: -3 }
+    - id: compromise
+      label: "Nhượng bộ, đổi lấy việc giữ lương cho lính"
+      outcomes:
+        - weight: 3
+          text: "Bạn chịu cắt phần mua sắm để giữ lương. Quân lính yên tâm, và bên giữ ngân quỹ cũng hài lòng."
+          effects: { relations: 3, renown: 2 }
+          deeds: [service]
+    - id: skim
+      label: "Giấu một phần chi tiêu vào khoản khác"
+      outcomes:
+        - weight: 3
+          text: "Bạn chuyển khoản qua mục khác, giữ lại một phần cho riêng mình."
+          effects: { money: 1, heat: 8 }
+          deeds: [fraud]
+          plan: { event: office_army_audit, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Họ phát hiện lỗ hổng trong sổ sách. Bạn bị phạt nặng."
+          effects: { money: -1, heat: 14, renown: -5, power: -4 }
+          office: { do: demote }
+
+- id: office_army_purge
+  status: draft
+  title: "Thanh lọc hàng ngũ sĩ quan"
+  text: "Cấp trên muốn dọn bớt những sĩ quan bị cho là không đáng tin. Danh sách đã có sẵn, chỉ chờ chữ ký của bạn."
+  when: "office.track == \"army\" && (office.rank >= 5 || office.top) && !in_prison"
+  scene: [night, desk]
+  weight: 1
+  choices:
+    - id: sign
+      label: "Ký danh sách, không hỏi thêm"
+      outcomes:
+        - weight: 3
+          text: "Nhiều sĩ quan bị gạt đi trong im lặng. Quyền hành của bạn vững hơn, nhưng quân đội thì lạnh đi."
+          effects: { power: 5, heat: 7, relations: -5, renown: -3 }
+          deeds: [purge_rival]
+          figures: [{ role: enemy }]
+        - weight: 1
+          bad: true
+          text: "Đến lượt thanh lọc kế tiếp, tên bạn xuất hiện trên danh sách."
+          effects: { power: -7, heat: 14, renown: -4 }
+          office: { do: lose }
+    - id: review
+      label: "Đòi xem lại từng hồ sơ"
+      outcomes:
+        - weight: 2
+          text: "Bạn gạch bỏ những cái tên bị vu oan. Cấp trên bất mãn, nhưng quân đội nhớ ơn bạn."
+          effects: { renown: 5, relations: 3, power: -2, heat: 3 }
+          deeds: [honest_service]
+        - weight: 1
+          bad: true
+          text: "Cấp trên cho rằng bạn bao che kẻ bất trung và thu bớt quyền của bạn."
+          effects: { power: -6, heat: 8 }
+          office: { do: demote }
+    - id: refuse
+      label: "Từ chối ký"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Danh sách vẫn được thi hành qua người khác, còn bạn bị gạt khỏi vòng tin cậy."
+          effects: { power: -5, heat: 6, renown: 3 }
+
+- id: office_army_retire_comrades
+  status: draft
+  title: "Cho đồng đội cũ về hưu"
+  text: "Nhiều bạn cũ cùng chiến đấu với bạn nay đã già, chậm chạp, nhưng vẫn giữ những vị trí quan trọng. Lớp trẻ đang chờ ghế của họ."
+  when: "office.track == \"army\" && (office.rank >= 5 || office.top) && age >= 45 && !in_prison"
+  scene: [day]
+  weight: 1
+  choices:
+    - id: honour
+      label: "Cho nghỉ với lễ tiễn và lương hưu hậu hĩnh"
+      outcomes:
+        - weight: 3
+          text: "Buổi lễ tiễn diễn ra trang trọng. Những người già rơi nước mắt, còn lớp trẻ có chỗ tiến lên."
+          effects: { relations: 4, renown: 4, money: -0.3 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Một số người cũ không chịu nghỉ và quay sang nói xấu bạn sau lưng."
+          effects: { relations: -3, heat: 3 }
+    - id: keep
+      label: "Giữ họ lại, tình nghĩa đặt trên hết"
+      outcomes:
+        - weight: 2
+          text: "Bạn có một vòng thân tín trung thành. Chỉ là lớp sĩ quan trẻ càng thêm sốt ruột."
+          effects: { relations: 3, power: 1, renown: -1 }
+        - weight: 1
+          bad: true
+          text: "Việc chậm trễ trong quân đội khiến cấp trên chê bạn thiên vị người quen."
+          effects: { power: -3, renown: -2 }
+    - id: push
+      label: "Ép nghỉ sớm để thay người của mình"
+      outcomes:
+        - weight: 3
+          text: "Chỗ trống được lấp bằng những người bạn tin cậy. Quyền hành của bạn tập trung hơn."
+          effects: { power: 5, relations: -4, heat: 5 }
+          deeds: [purge_rival]
+        - weight: 1
+          bad: true
+          text: "Những người bị ép nghỉ liên kết tố bạn lên cấp cao hơn."
+          effects: { power: -4, renown: -3, heat: 8 }
+          figures: [{ role: enemy }]
+
+- id: office_army_parade
+  status: draft
+  title: "Lễ duyệt binh"
+  text: "Chính quyền muốn tổ chức một cuộc duyệt binh lớn để nâng uy thế. Kinh phí không nhỏ, và bạn là người đứng ra lo."
+  when: "office.track == \"army\" && office.rank >= 3 && !in_prison"
+  scene: [day]
+  weight: 1
+  choices:
+    - id: grand
+      label: "Tổ chức thật hoành tráng"
+      outcomes:
+        - weight: 3
+          text: "Buổi lễ diễn ra rực rỡ. Đám đông reo hò, và tên bạn được nhắc đến khắp nơi."
+          effects: { renown: 5, power: 3, money: -0.5 }
+        - weight: 1
+          bad: true
+          text: "Một chiếc xe hỏng giữa đường, mọi ánh mắt đổ dồn. Cấp trên nổi giận."
+          effects: { renown: -3, power: -2 }
+    - id: modest
+      label: "Làm vừa phải, tiết kiệm cho đơn vị"
+      outcomes:
+        - weight: 1
+          text: "Phần tiền dư được chuyển về cho các đơn vị. Quân lính hài lòng, dù ít người ngoài để ý."
+          effects: { relations: 3, renown: 1 }
+          deeds: [service]
+    - id: skim
+      label: "Thổi giá các khoản, giữ phần chênh"
+      outcomes:
+        - weight: 3
+          text: "Mọi khoản đều được kê cao. Sau lễ, bạn có thêm một khoản kín."
+          effects: { money: 1.2, heat: 8 }
+          deeds: [theft]
+        - weight: 1
+          bad: true
+          text: "Nhà cung cấp lỡ miệng nói về khoản hoa hồng. Chuyện đến tai cấp trên."
+          effects: { money: -0.8, heat: 12, renown: -5, power: -3 }
+
+- id: office_army_abuse_cover
+  status: draft
+  title: "Đơn vị lạm quyền"
+  text: "Quân lính trong một đơn vị của bạn bị tố đã đánh đập và cướp của dân ở vùng đóng quân. Vụ việc sắp đến tai quan chức địa phương."
+  when: "office.track == \"army\" && office.rank >= 2 && !in_prison"
+  scene: [day]
+  weight: 2
+  choices:
+    - id: punish
+      label: "Xử lý nghiêm, bồi thường cho dân"
+      outcomes:
+        - weight: 3
+          text: "Những kẻ phạm lỗi bị đem ra xử, dân được bồi thường. Danh tiếng quân đội không bị bôi đen thêm."
+          effects: { renown: 5, relations: 2, power: -1, money: -0.3 }
+          deeds: [honest_service]
+        - weight: 1
+          bad: true
+          text: "Chỉ huy đơn vị là người có thế lực và không phục. Ông ta quay sang phá bạn."
+          effects: { power: -4, heat: 4 }
+          figures: [{ role: enemy }]
+    - id: cover
+      label: "Bưng bít, dàn xếp cho êm"
+      outcomes:
+        - weight: 3
+          text: "Bạn xóa dấu vết và dặn mọi người im lặng. Vụ việc chìm xuống, nhưng một vết đen đã nằm trong sổ."
+          effects: { heat: 9, renown: -3, power: 2 }
+          deeds: [fraud]
+          plan: { event: office_army_inquiry, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Một nhân chứng bị dọa vẫn đứng ra nói. Bạn bị kéo vào cuộc điều tra ngay."
+          effects: { heat: 16, renown: -6, power: -4 }
+          office: { do: demote }
+    - id: blame
+      label: "Đổ lỗi cho một lính cấp thấp"
+      outcomes:
+        - weight: 2
+          text: "Một người lính nhỏ bị đẩy ra gánh tội thay. Việc xong xuôi, nhưng không ít người trong quân thấy bất bình."
+          effects: { power: 2, relations: -4, heat: 6 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Người lính ấy cầu cứu người ngoài, và sự thật phơi bày. Bạn mất chức."
+          effects: { renown: -7, heat: 14, power: -5 }
+          office: { do: lose }
+
+- id: office_army_defector_offer
+  status: draft
+  title: "Người xin quy thuận"
+  text: "Một sĩ quan của phe đối địch mang theo cả đơn vị đến xin đầu hàng. Có người nói đó là cái bẫy, người khác nói đó là cơ hội."
+  when: "office.track == \"army\" && office.rank >= 3 && !in_prison"
+  scene: [day]
+  weight: 0.3
+  once: true
+  choices:
+    - id: accept
+      label: "Chấp nhận và bảo đảm an toàn"
+      outcomes:
+        - weight: 2
+          text: "Cả đơn vị quy thuận mà không tốn một viên đạn. Bạn được khen là sáng suốt."
+          effects: { renown: 5, power: 4 }
+          office: { do: promote }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Đúng là một cái bẫy. Hơn chục người của bạn bị thiệt, và bạn bị gọi về giải trình."
+          effects: { renown: -5, power: -5, happiness: -3, heat: 5 }
+          office: { do: demote }
+    - id: refuse
+      label: "Từ chối, báo lên cấp trên xử trí"
+      outcomes:
+        - weight: 1
+          text: "Cấp trên ghi nhận sự thận trọng của bạn, dù cơ hội có thể đã mất."
+          effects: { power: 1, renown: 1 }
+
+- id: office_army_audit
+  status: draft
+  planned: true
+  title: "Đoàn kiểm tra đến"
+  text: "Một đoàn kiểm tra từ cấp trên về đối chiếu sổ sách của bạn từ mấy năm trước. Họ hỏi nhiều, ghi nhiều và ít cười."
+  when: "office.track == \"army\" && !in_prison"
+  scene: [day, ledger]
+  weight: 1
+  choices:
+    - id: clean
+      label: "Khai thật, nộp lại phần sai"
+      outcomes:
+        - weight: 3
+          text: "Bạn nộp lại số tiền sai phạm và nhận khiển trách. Việc khép lại, bạn vẫn giữ được chức."
+          effects: { money: -1, renown: -2, heat: -6 }
+        - weight: 1
+          bad: true
+          text: "Dù đã khai thật, đoàn kiểm tra vẫn đề nghị giáng chức bạn để làm gương."
+          effects: { money: -1, renown: -4, power: -5 }
+          office: { do: demote }
+    - id: fight
+      label: "Chối, tìm người nói giúp"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhờ cậy được vài lời nói tốt. Đoàn kiểm tra rút đi mà chưa kết luận."
+          effects: { money: -0.5, heat: -3, power: -1 }
+          odds:
+            - { when: "power >= 55", mult: 1.5, why: "bạn có thế lực che chắn" }
+        - weight: 2
+          bad: true
+          text: "Bằng chứng quá rõ. Bạn bị tước chức và phải bồi thường."
+          effects: { money: -2, heat: 16, renown: -7 }
+          office: { do: lose }
+
+- id: office_army_inquiry
+  status: draft
+  planned: true
+  title: "Vụ việc bị khơi lại"
+  text: "Một người từng chứng kiến vụ lạm quyền ngày trước nay lên tiếng. Lần này có thêm người có thế đứng sau."
+  when: "office.track == \"army\" && !in_prison"
+  scene: [day]
+  weight: 1
+  choices:
+    - id: admit
+      label: "Thừa nhận và đề nghị xử lý"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận phần trách nhiệm của mình trước hội đồng. Hình phạt nhẹ hơn bạn lo, và sự thật thà của bạn được ghi nhận."
+          effects: { renown: -2, heat: -8, power: -3 }
+        - weight: 1
+          bad: true
+          text: "Lời nhận lỗi bị dùng làm cớ để cách chức bạn."
+          effects: { renown: -5, power: -6, heat: 4 }
+          office: { do: lose }
+    - id: deny
+      label: "Chối sạch, hạ uy tín người tố"
+      outcomes:
+        - weight: 2
+          text: "Bạn dựng lên những lời bêu xấu người tố cáo. Lần này bạn thoát, nhưng ai cũng thấy cách làm không đẹp."
+          effects: { heat: 6, renown: -4, power: 2 }
+          deeds: [fraud]
+        - weight: 2
+          bad: true
+          text: "Cuộc điều tra tìm ra nhiều chứng cứ hơn dự kiến. Bạn bị giáng chức."
+          effects: { heat: 14, renown: -6, power: -5 }
+          office: { do: demote }
+
+- id: office_army_veterans_return
+  status: draft
+  planned: true
+  title: "Quỹ cựu binh nhớ ơn"
+  text: "Những người lính cũ được quỹ của bạn nâng đỡ năm nào nay tụ họp lại. Họ không đòi gì, chỉ muốn nói lời cảm ơn."
+  when: "office.track == \"army\" && !in_prison"
+  scene: [day]
+  weight: 1
+  choices:
+    - id: modest
+      label: "Nhận lời cảm ơn, nhường công cho người khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói công lao thuộc về những người đã góp quỹ cùng bạn. Lòng người càng thêm tin."
+          effects: { renown: 4, relations: 3, happiness: 3 }
+          deeds: [honest_service]
+    - id: use
+      label: "Nhờ họ ủng hộ việc thăng chức của bạn"
+      outcomes:
+        - weight: 2
+          text: "Hàng trăm cựu binh cùng ký thư đề nghị. Cấp trên khó làm ngơ."
+          effects: { power: 5, renown: 2 }
+          office: { do: promote }
+        - weight: 1
+          bad: true
+          text: "Chuyện lợi dụng lòng biết ơn bị bàn tán. Người ta nói bạn làm từ thiện chỉ để lấy tiếng."
+          effects: { renown: -4, power: -2 }
