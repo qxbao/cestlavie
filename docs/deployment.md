@@ -22,13 +22,17 @@ is reachable from the app over the Compose network.
    with the database volume because Postgres uses it when initializing the
    volume.
 4. In Cloudflare Zero Trust, add the published application route
-   `cestlavie.qxbao.dev` to the Pi's existing tunnel. Choose type `HTTP` and
+   `clv.qxbao.dev` to the Pi's existing tunnel. Choose type `HTTP` and
    service `127.0.0.1:3300`. If using a different hostname, update
    `PUBLIC_ORIGIN` in the Pi's `.env` before deploying.
 5. Push the workflow to `main` and check the CD run. After the first
    successful deployment, open the public URL and check `/healthz` for 204.
 6. To enable sign-in, register `/auth/google/callback` and
-   `/auth/discord/callback` on `PUBLIC_ORIGIN` with the providers, add the
+   `/auth/discord/callback` on `PUBLIC_ORIGIN` with the providers (Google: the
+   `cestlavie` Cloud project, Google Auth Platform, a Web application client
+   with origin `https://clv.qxbao.dev`, published to production; scope
+   `openid` only; Discord: an application with that redirect, scope
+   `identify`), add the
    corresponding ID and secret pairs to the Pi's `.env`, and rerun CD.
 
 ## During a deployment
