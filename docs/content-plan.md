@@ -98,6 +98,14 @@ The engine already reads these values in `when`, but almost no card uses them.
 
 ### M1 Migration route matrix (gate G2) — L
 
+**Status 2026-11-29: M1a and M1b done (ADR 0016).** The table is authored content, `content/routes.yml`, not a
+generated file: it holds the 12 routes that were card choices (same years, checked by script) plus two new ones
+(America before 1924, missionaries in China), and a sourced `flows` index. The engine draws at most four routes a
+year by flow. M1c is not needed in the planned form: the route ids stayed the values of `abroad_route`, so no gate
+card changed. M1d is dropped: a destination becomes reachable only once it is a Territory (user decision). Next:
+routes out of Britain and America to the rest of the world before 1945, and reverse routes into Vietnam, India and
+Russia, each with its arrival outcome.
+
 Today each destination is a hand-written value of `abroad_route` (`content/facts.yml`: USSR, Russia, UK, USA, China,
 plus study, marriage and reunion routes). With N Territories, routes grow as N², so a new country cannot be added
 card by card. The rule for every new Territory:

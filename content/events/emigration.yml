@@ -15,102 +15,6 @@
   scene: [desk, envelope]
   weight: 1
   choices:
-    - id: ussr_labour
-      label: "Đăng ký đi lao động hợp tác ở Liên Xô"
-      when: 'territory startsWith "vietnam" && year >= 1981 && year <= 1991 && age >= 18 && age <= 40'
-      outcomes:
-        - weight: 1
-          text: "Cơ quan lao động địa phương nhận hồ sơ theo chỉ tiêu của hiệp định giữa hai nước. Bạn nộp đơn rồi chờ xét duyệt."
-          facts: { set_values: { abroad_route: ussr_labour } }
-          then: abroad_exit_check
-    - id: russia_trade
-      label: "Sang Nga buôn bán ở các khu chợ lớn"
-      when: 'territory startsWith "vietnam" && year >= 1992 && age >= 18 && age <= 55'
-      outcomes:
-        - weight: 1
-          text: "Người quen đã có sạp ở chợ bên Nga nhận đỡ đầu cho bạn. Bạn bắt đầu gom vốn và lo giấy tờ."
-          facts: { set_values: { abroad_route: russia_trade } }
-          then: abroad_exit_check
-    - id: uk_work
-      label: "Xin sang Anh làm việc"
-      when: 'territory != "uk" && age >= 18 && age <= 55 && ((territory == "india" && year >= 1948) || (territory == "usa" && year >= 1948) || (territory == "china" && year >= 1985) || (territory == "russia" && year >= 1992) || (territory startsWith "vietnam" && year >= 1990))'
-      outcomes:
-        - weight: 1
-          text: "Bạn gom giấy tờ, thư giới thiệu và tiền tàu xe để xin sang Anh làm việc."
-          facts: { set_values: { abroad_route: uk_work } }
-          then: abroad_exit_check
-    - id: usa_work
-      label: "Xin visa việc làm sang Mỹ"
-      when: 'territory != "usa" && year >= 1968 && age >= 18 && age <= 55 && (territory == "india" || territory == "uk" || (territory == "china" && year >= 1980) || (territory == "russia" && year >= 1989) || (territory startsWith "vietnam" && year >= 1995))'
-      outcomes:
-        - weight: 1
-          text: "Bạn chuẩn bị hồ sơ xin sang Mỹ làm việc, kèm bằng cấp và thư giới thiệu."
-          facts: { set_values: { abroad_route: usa_work } }
-          then: abroad_exit_check
-    - id: usa_orderly
-      label: "Đăng ký theo Chương trình ra đi có trật tự"
-      when: 'territory startsWith "vietnam" && year >= 1982 && year <= 1999 && age >= 16'
-      outcomes:
-        - weight: 1
-          text: "Bạn đăng ký để được xét cho sang Mỹ theo thỏa thuận giữa Việt Nam, Liên Hợp Quốc và Mỹ, không phải liều mình vượt biển. Hồ sơ đi qua nhiều khâu, ở khâu nào cũng phải chờ."
-          facts: { set_values: { abroad_route: usa_orderly } }
-          then: abroad_exit_check
-    - id: china_work
-      label: "Sang Trung Quốc làm ăn hoặc dạy ngoại ngữ"
-      when: 'territory != "china" && year >= 1979 && age >= 18 && age <= 60 && (territory != "russia" || year >= 1988) && (!(territory startsWith "vietnam") || year >= 1991)'
-      outcomes:
-        - weight: 1
-          text: "Bạn nghe tin ở Trung Quốc các thành phố ven biển đang cần người làm ăn và người dạy ngoại ngữ. Bạn bắt đầu tìm nơi nhận mình."
-          facts: { set_values: { abroad_route: china_work } }
-          then: abroad_exit_check
-    - id: study_usa
-      label: "Du học ở Mỹ"
-      when: 'territory != "usa" && year >= 1950 && age >= 16 && age <= 40 && (territory != "china" || year >= 1979) && (territory != "russia" || year >= 1989) && (!(territory startsWith "vietnam") || polity == "rvn" || year >= 1995)'
-      outcomes:
-        - weight: 1
-          text: "Bạn nộp hồ sơ vào các trường ở Mỹ, kèm học bạ, thư giới thiệu và kết quả thi."
-          facts: { set_values: { abroad_route: study_usa } }
-          then: abroad_exit_check
-    - id: study_uk
-      label: "Du học ở Anh"
-      when: 'territory != "uk" && year >= 1948 && age >= 16 && age <= 40 && (territory != "china" || year >= 1979) && (territory != "russia" || year >= 1989) && (!(territory startsWith "vietnam") || polity == "rvn" || year >= 1990)'
-      outcomes:
-        - weight: 1
-          text: "Bạn nộp hồ sơ vào các trường ở Anh, kèm học bạ, thư giới thiệu và kết quả thi."
-          facts: { set_values: { abroad_route: study_uk } }
-          then: abroad_exit_check
-    - id: study_russia
-      label: "Du học ở Liên Xô hoặc Nga"
-      when: 'territory != "russia" && age >= 16 && age <= 35 && ((territory startsWith "vietnam" && polity != "rvn" && polity != "state_of_vietnam" && year >= 1955) || (territory == "china" && year >= 1950 && year <= 1960) || (territory == "india" && year >= 1960))'
-      outcomes:
-        - weight: 1
-          text: "Bạn đăng ký thi tuyển đi học ở Liên Xô hoặc Nga, theo học bổng của nhà nước hoặc tự túc."
-          facts: { set_values: { abroad_route: study_russia } }
-          then: abroad_exit_check
-    - id: study_china
-      label: "Du học ở Trung Quốc"
-      when: 'territory != "china" && year >= 1979 && age >= 16 && age <= 40 && (territory != "russia" || year >= 1988) && (!(territory startsWith "vietnam") || year >= 1991)'
-      outcomes:
-        - weight: 1
-          text: "Bạn nộp hồ sơ xin học ở một trường đại học Trung Quốc, học bổng hoặc tự túc."
-          facts: { set_values: { abroad_route: study_china } }
-          then: abroad_exit_check
-    - id: marriage_usa
-      label: "Kết hôn với người ở Mỹ"
-      when: 'territory != "usa" && age >= 18 && age <= 50 && ((territory == "uk" && year >= 1946) || year >= 1970) && (territory != "china" || year >= 1980) && (territory != "russia" || year >= 1990) && (!(territory startsWith "vietnam") || year >= 1990)'
-      outcomes:
-        - weight: 1
-          text: "Một người đang sống ở Mỹ ngỏ ý kết hôn với bạn. Hai bên làm hồ sơ bảo lãnh để bạn sang đó."
-          facts: { set_values: { abroad_route: marriage_usa } }
-          then: abroad_exit_check
-    - id: marriage_uk
-      label: "Kết hôn với người ở Anh"
-      when: 'territory != "uk" && age >= 18 && age <= 50 && ((territory == "india" && year >= 1950) || (territory == "usa" && year >= 1946) || (year >= 1970 && (territory != "china" || year >= 1980) && (territory != "russia" || year >= 1990) && (!(territory startsWith "vietnam") || year >= 1990)))'
-      outcomes:
-        - weight: 1
-          text: "Một người đang sống ở Anh ngỏ ý kết hôn với bạn. Hai bên làm hồ sơ bảo lãnh để bạn sang đó."
-          facts: { set_values: { abroad_route: marriage_uk } }
-          then: abroad_exit_check
     - id: reunion
       label: "Đoàn tụ với người thân đã định cư ở nước ngoài"
       when: 'facts.kin_abroad != ""'
@@ -388,6 +292,23 @@
       plan: { event: abroad_residence, in_years: 5 }
       odds:
         - { when: 'facts.abroad_route == "china_work"', mult: 1000000, why: "bạn đi theo diện làm ăn sang Trung Quốc" }
+    - weight: 1
+      text: "Sau hơn mười ngày dưới khoang tàu hạng bét, bạn xếp hàng ở trạm kiểm tra người nhập cư, để người ta khám mắt, khám ngực rồi cho đi. Bạn bước vào thành phố với một mẩu giấy ghi địa chỉ và vài đồng trong túi."
+      effects: { money: -0.3, relations: -3, health: -1 }
+      move_to: usa
+      facts: { set_values: { migrated: usa, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_usa
+      plan: { event: abroad_naturalisation, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "usa_early"', mult: 1000000, why: "bạn vượt biển sang Mỹ như hàng triệu người cùng thời" }
+    - weight: 1
+      text: "Con tàu cập một bến cảng đông nghịt thuyền buồm. Hội đã thuê sẵn cho bạn một căn nhà nhỏ và một người thầy dạy tiếng, còn lớp học đầu tiên sẽ mở sau Tết."
+      effects: { money: -0.05, relations: -2 }
+      move_to: china
+      facts: { set_values: { migrated: china, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_china
+      odds:
+        - { when: 'facts.abroad_route == "china_mission"', mult: 1000000, why: "hội truyền giáo đã lo mọi thủ tục cho bạn" }
     - weight: 1
       text: "Bạn nhập học ở Mỹ với một chiếc va li và tấm thư mời. Phòng ký túc nhỏ hơn bạn nghĩ, nhưng thư viện thì lớn hơn bạn từng mơ."
       effects: { money: -0.3 }
