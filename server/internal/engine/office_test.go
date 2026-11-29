@@ -159,3 +159,44 @@ func hasFact(l *engine.Life, id string) bool {
 	}
 	return false
 }
+
+// An Office survives a change of Polity only into one that follows it (ADR 0017, `follows`): a state minister of the
+// Dominion of India is still one in the Republic of India.
+func TestOfficeCarriesIntoAFollowingPolity(t *testing.T) {
+	t.Parallel()
+	files := shippedContent(t)
+	for name := range milestoneFiles {
+		delete(files, name)
+	}
+	c := fixtureBundle(t, files, os.DirFS("testdata/fixture-office"))
+	birth := engine.Birth{Year: 1908, Territory: "india"}
+	reaches := func(seed uint64) (*engine.Soul, bool) {
+		s, err := engine.StartSoul(c, seed, birth)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, ok := driveTo(t, s, nil, "fx_office_india"); !ok {
+			return nil, false
+		}
+		if _, err := s.Choose("accept"); err != nil {
+			t.Fatal(err)
+		}
+		for s.Life().Year() < 1952 && s.Stage() == engine.StageLife {
+			s.AdvanceToDecision()
+			if p := s.Pending(); p != nil && s.Stage() == engine.StageLife {
+				if _, err := s.Choose(p.Choices[0].ID); err != nil {
+					t.Fatal(err)
+				}
+			}
+		}
+		return s, s.Stage() == engine.StageLife
+	}
+	seed, ok := seedsearch.First(1, 300, func(seed uint64) bool { _, ok := reaches(seed); return ok })
+	if !ok {
+		t.Fatal("no seed lives from the appointment of 1948 to 1952")
+	}
+	s, _ := reaches(seed)
+	if o := s.Life().Work().Office; o == nil || o.ID != "state_minister" {
+		t.Errorf("in %d the Life holds %+v, want the state minister's Office carried into the Republic", s.Life().Year(), o)
+	}
+}

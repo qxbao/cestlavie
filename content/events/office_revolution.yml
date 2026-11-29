@@ -1,0 +1,195 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# The revolutionary way into an Office (ADR 0017): when a revolution wins in history (Russia 1917, Vietnam 1945,
+# India 1947, China 1949), a Life on the revolutionary path is called into the new government at a rung set by its
+# Power and Renown. Each card is a defining card for that Life (salience major, once), drawn only in the first two
+# years of the new Polity. Every card is a draft.
+
+- id: office_revolution_vietnam_1945
+  status: draft
+  title: "Chính quyền về tay những người cùng chí hướng"
+  text: "Tháng Tám năm 1945, chính quyền về tay những người bạn từng cùng hoạt động. Bộ máy mới cần người gánh việc, và tên bạn có trong danh sách được gọi ra."
+  when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory in ["vietnam_north", "vietnam_north_central"] && year >= 1945 && year <= 1946 && office.rank == 0 && !in_prison && age >= 18'
+  scene: [day, city]
+  salience: major
+  once: true
+  weight: 1
+  choices:
+    - id: govern
+      label: "Nhận việc ở chính quyền mới"
+      outcomes:
+        - weight: 3
+          text: "Bạn được giao trông coi việc hành chính của một huyện, giữa lúc dân còn đói và giặc còn rình rập."
+          effects: { power: 4, renown: 3 }
+          office: { do: enter, track: politics, rank: 1 }
+        - weight: 1
+          text: "Bạn được giao gánh việc cả một tỉnh. Nhiều người ngạc nhiên, nhưng những ai từng làm cùng bạn thì không."
+          effects: { power: 6, renown: 4 }
+          office: { do: enter, track: politics, rank: 2 }
+          odds:
+            - { when: "power >= 30", mult: 2.0, why: "bạn có uy tín trong phong trào" }
+            - { when: "renown >= 30", mult: 1.5, why: "nhiều người biết tiếng bạn" }
+        - weight: 0.2
+          text: "Bạn được mời về giữ một ghế trong chính phủ mới. Ngày nhậm chức, bạn vẫn mặc bộ quần áo cũ từ những năm hoạt động."
+          effects: { power: 10, renown: 6 }
+          office: { do: enter, track: politics, rank: 5 }
+          odds:
+            - { when: "power >= 50", mult: 4.0, why: "bạn là một trong những người đứng đầu phong trào" }
+            - { when: "renown >= 50", mult: 2.0, why: "tên bạn được nhiều người biết đến" }
+    - id: army
+      label: "Vào quân đội của chính quyền mới"
+      when: "skills.combat >= 20"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận chỉ huy một đơn vị còn thiếu súng, thiếu đạn, nhưng không thiếu người tình nguyện."
+          effects: { power: 4, renown: 2 }
+          office: { do: enter, track: army, rank: 1 }
+        - weight: 1
+          text: "Bạn được giao một chức chỉ huy cao, vì những người hiểu việc binh lúc này chẳng có mấy ai."
+          effects: { power: 6, renown: 3 }
+          office: { do: enter, track: army, rank: 2 }
+          odds:
+            - { when: "skills.combat >= 40", mult: 2.0, why: "bạn thạo việc binh" }
+    - id: step_back
+      label: "Lui về, để việc nước cho người khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn chúc mừng những người bạn cũ rồi trở về nhà. Chí hướng năm xưa đã thành, phần còn lại bạn để người khác lo."
+          effects: { happiness: 4, renown: 2 }
+
+- id: office_revolution_china_1949
+  status: draft
+  title: "Một nước Trung Hoa mới"
+  text: "Năm 1949, nước Cộng hòa Nhân dân Trung Hoa ra đời. Những người từng theo cách mạng như bạn được gọi ra gánh vác việc nước."
+  when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory == "china" && year >= 1949 && year <= 1950 && office.rank == 0 && !in_prison && age >= 18'
+  scene: [day, city]
+  salience: major
+  once: true
+  weight: 1
+  choices:
+    - id: govern
+      label: "Nhận việc ở chính quyền mới"
+      outcomes:
+        - weight: 3
+          text: "Bạn được cử về coi một huyện vừa trải qua chiến tranh, nơi mọi thứ phải làm lại từ đầu."
+          effects: { power: 4, renown: 3 }
+          office: { do: enter, track: politics, rank: 1 }
+        - weight: 1
+          text: "Bạn được giao trông coi một tỉnh. Những năm theo cách mạng giờ thành vốn liếng của bạn."
+          effects: { power: 6, renown: 4 }
+          office: { do: enter, track: politics, rank: 2 }
+          odds:
+            - { when: "power >= 30", mult: 2.0, why: "bạn có uy tín trong phong trào" }
+            - { when: "renown >= 30", mult: 1.5, why: "nhiều người biết tiếng bạn" }
+        - weight: 0.2
+          text: "Bạn được đưa về Bắc Kinh, giữ một ghế bộ trưởng trong chính phủ mới."
+          effects: { power: 10, renown: 6 }
+          office: { do: enter, track: politics, rank: 4 }
+          odds:
+            - { when: "power >= 50", mult: 4.0, why: "bạn là một trong những người đứng đầu phong trào" }
+    - id: army
+      label: "Ở lại trong quân đội"
+      when: "skills.combat >= 20"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận chỉ huy một sư đoàn. Chiến tranh đã qua, nhưng việc giữ yên đất nước vẫn còn dài."
+          effects: { power: 4, renown: 2 }
+          office: { do: enter, track: army, rank: 1 }
+        - weight: 1
+          text: "Bạn được giao chỉ huy cả một quân đoàn, nhờ những trận đánh mà người ta còn kể lại."
+          effects: { power: 6, renown: 3 }
+          office: { do: enter, track: army, rank: 2 }
+          odds:
+            - { when: "skills.combat >= 40", mult: 2.0, why: "bạn thạo việc binh" }
+    - id: step_back
+      label: "Lui về, để việc nước cho người khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn từ chối mọi chức vụ và trở về quê. Người ta bảo bạn dại, còn bạn thấy lòng nhẹ nhõm."
+          effects: { happiness: 4, renown: 2 }
+
+- id: office_revolution_russia_1917
+  status: draft
+  title: "Những người Xô viết nắm quyền"
+  text: "Năm 1917, chính quyền Sa hoàng sụp đổ, rồi những người Xô viết nắm lấy chính quyền. Bộ máy mới cần những người từng theo phong trào như bạn."
+  when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory == "russia" && year >= 1917 && year <= 1918 && office.rank == 0 && !in_prison && age >= 18'
+  scene: [day, city]
+  salience: major
+  once: true
+  weight: 1
+  choices:
+    - id: govern
+      label: "Nhận việc ở chính quyền mới"
+      outcomes:
+        - weight: 3
+          text: "Bạn được bầu đứng đầu Xô viết của một huyện, giữa lúc lương thực cạn và nội chiến đã bắt đầu."
+          effects: { power: 4, renown: 3 }
+          office: { do: enter, track: politics, rank: 1 }
+        - weight: 1
+          text: "Bạn được giao đứng đầu Xô viết của cả một tỉnh."
+          effects: { power: 6, renown: 4 }
+          office: { do: enter, track: politics, rank: 2 }
+          odds:
+            - { when: "power >= 30", mult: 2.0, why: "bạn có uy tín trong phong trào" }
+        - weight: 0.2
+          text: "Bạn được mời giữ một ghế dân ủy trong chính phủ mới."
+          effects: { power: 10, renown: 6 }
+          office: { do: enter, track: politics, rank: 3 }
+          odds:
+            - { when: "power >= 50", mult: 4.0, why: "bạn là một trong những người đứng đầu phong trào" }
+    - id: army
+      label: "Vào Hồng quân"
+      when: "skills.combat >= 20"
+      outcomes:
+        - weight: 3
+          text: "Bạn nhận chỉ huy một trung đoàn, phần đông là công nhân và nông dân mới cầm súng."
+          effects: { power: 4, renown: 2 }
+          office: { do: enter, track: army, rank: 1 }
+        - weight: 1
+          text: "Bạn được giao chỉ huy cả một sư đoàn, vì những người hiểu việc binh lúc này rất hiếm."
+          effects: { power: 6, renown: 3 }
+          office: { do: enter, track: army, rank: 2 }
+          odds:
+            - { when: "skills.combat >= 40", mult: 2.0, why: "bạn thạo việc binh" }
+    - id: step_back
+      label: "Lui về, để việc nước cho người khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng ngoài bộ máy mới và trở về với đời thường, dù chẳng biết đời thường còn yên được bao lâu."
+          effects: { happiness: 2, renown: 1 }
+
+- id: office_revolution_india_1947
+  status: draft
+  title: "Ngày độc lập"
+  text: "Tháng Tám năm 1947, Ấn Độ giành độc lập. Những người từng xuống đường, từng bị bắt vì phong trào như bạn được mời ra gánh việc nước."
+  when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory == "india" && year >= 1947 && year <= 1948 && office.rank == 0 && !in_prison && age >= 18'
+  scene: [day, city]
+  salience: major
+  once: true
+  weight: 1
+  choices:
+    - id: govern
+      label: "Ra ứng cử, gánh việc nước"
+      outcomes:
+        - weight: 3
+          text: "Bạn vào hội đồng lập pháp của bang mình, giữa những ngày chia cắt đẫm máu."
+          effects: { power: 4, renown: 3 }
+          office: { do: enter, track: politics, rank: 1 }
+        - weight: 1
+          text: "Bạn được mời giữ một ghế bộ trưởng của bang."
+          effects: { power: 6, renown: 4 }
+          office: { do: enter, track: politics, rank: 2 }
+          odds:
+            - { when: "power >= 30", mult: 2.0, why: "bạn có uy tín trong phong trào" }
+            - { when: "renown >= 30", mult: 1.5, why: "nhiều người biết tiếng bạn" }
+        - weight: 0.2
+          text: "Bạn được mời về Delhi, giữ một ghế trong nội các đầu tiên của nước độc lập."
+          effects: { power: 10, renown: 6 }
+          office: { do: enter, track: politics, rank: 4 }
+          odds:
+            - { when: "power >= 50", mult: 4.0, why: "bạn là một trong những người đứng đầu phong trào" }
+    - id: step_back
+      label: "Lui về, để việc nước cho người khác"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng nhìn lá cờ mới kéo lên rồi trở về nhà. Phần việc của bạn đã xong."
+          effects: { happiness: 4, renown: 2 }

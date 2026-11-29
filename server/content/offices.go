@@ -143,13 +143,16 @@ type OfficeGate struct {
 
 // OfficeRow is the ladder of a Polity, or of a span of years inside it.
 type OfficeRow struct {
-	Polity   string    `yaml:"polity"`
-	From     int       `yaml:"from"` // 0: the Polity's own first year
-	To       int       `yaml:"to"`   // 0: its last
-	Way      string    `yaml:"way"`
-	Coup     bool      `yaml:"coup"`
-	MenOnly  bool      `yaml:"men_only"`
-	Retire   int       `yaml:"retire"` // 0: rules.retire
+	Polity  string `yaml:"polity"`
+	From    int    `yaml:"from"` // 0: the Polity's own first year
+	To      int    `yaml:"to"`   // 0: its last
+	Way     string `yaml:"way"`
+	Coup    bool   `yaml:"coup"`
+	MenOnly bool   `yaml:"men_only"`
+	Retire  int    `yaml:"retire"` // 0: rules.retire
+	// Follows lists the Polities this row carries Offices over from (a dominion becoming a republic): an Office
+	// held there is kept by id, as across the year spans of one Polity; any other change of Polity ends it.
+	Follows  []string  `yaml:"follows"`
 	Politics []*Office `yaml:"politics"`
 	Army     []*Office `yaml:"army"`
 	// Crossings let the holder of From (or a higher Office on its track) bid for To on the other track.
@@ -301,6 +304,11 @@ func (b *Bundle) checkOfficeRow(row *OfficeRow, bad func(error)) {
 	case WayElection, WayAppointment, WayCourt:
 	default:
 		bad(fmt.Errorf("%s: way %q is not election, appointment or court", name, row.Way))
+	}
+	for _, p := range row.Follows {
+		if !b.World.HasPolity(p) || p == row.Polity {
+			bad(fmt.Errorf("%s: follows %q, which is not another Polity", name, p))
+		}
 	}
 	if len(row.Politics) == 0 {
 		bad(fmt.Errorf("%s: needs a politics track", name))

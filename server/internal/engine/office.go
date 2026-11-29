@@ -281,9 +281,11 @@ func (l *Life) advanceOffice() []Entry {
 	}
 	lines := l.c.Offices.Rules.Lines
 	e := Entry{EventID: "office", Title: o.office().Title}
+	if row := l.officeRow(l.year); row != o.row {
+		l.carryOffice(row, &e)
+	}
 	switch {
-	case l.officeRow(l.year) != o.row:
-		l.leaveOffice(lines.Fallen, &e)
+	case !o.held():
 	case l.work.retired || l.Age() >= l.c.Offices.RetireAge(o.row):
 		l.leaveOffice(lines.Retired, &e)
 	}
@@ -317,6 +319,22 @@ func (l *Life) advanceOffice() []Entry {
 	o.termStart = l.year + 1
 	e.Text = fmt.Sprintf(lines.Reelected, off.Title)
 	return []Entry{e}
+}
+
+// carryOffice moves the Office into row, the year's new row: across the year spans of one Polity, or into a Polity
+// that follows the old one, the Office of the same id is kept; otherwise it falls with the old Polity.
+func (l *Life) carryOffice(row *content.OfficeRow, e *Entry) {
+	o := &l.office
+	if row != nil && (row.Polity == o.row.Polity || slices.Contains(row.Follows, o.row.Polity)) {
+		if track, rank := row.Find(o.office().ID); track != "" {
+			o.row, o.track, o.rank = row, track, rank
+			if o.way != content.WayCoup {
+				o.way = row.Way
+			}
+			return
+		}
+	}
+	l.leaveOffice(l.c.Offices.Rules.Lines.Fallen, e)
 }
 
 // hookOffice applies an outcome's `office:` hook.

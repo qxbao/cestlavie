@@ -45,3 +45,20 @@
         - weight: 1
           text: "Bạn bị kỷ luật."
           office: { do: demote }
+
+# An Indian Life of 40 in 1948 (Dominion of India) takes a state minister's Office; the Republic of India of 1950
+# follows the Dominion, so the Office is kept by id.
+- id: fx_office_india
+  status: draft
+  title: "Vào nội các bang"
+  text: "Bạn được mời vào nội các bang."
+  when: 'age == 40 && territory == "india" && year == 1948 && office.rank == 0'
+  weight: 10000
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận lời."
+          office: { do: enter, track: politics, rank: 2 }
