@@ -37,7 +37,7 @@ A bloated test suite is a defect, not diligence. Fewer tests than you expect is 
 
 ## Conventions
 
-- The engine is deterministic: no `time.Now`, no global `math/rand`, no map iteration that influences the RNG. A Life's state is a function of (seed, birth year, content version, choice log).
+- The engine is deterministic: no `time.Now`, no global `math/rand`, no map iteration that influences the RNG. A Life's state is a function of (seed, birth year, content version, choice log), to the bit on every platform: the server runs on arm64 and the tests on amd64, so the engine and the loader call `server/internal/fmath`, never `math.Exp`/`Log`/`Pow`/`Erf…` (`make lint-go` checks), and every build sets `GOCOMPILEDEBUG=fmahash=qn` (no fused multiply-add; Makefile, Dockerfile, nightly `golden-arm64` job).
 - Content is declarative data (ADR 0003): do not write events in code and do not generate content with an LLM at runtime. Conditions are written in expr-lang.
 - C'est la vie builds openly on 1in8b.life (ADR 0010): reuse and better its patterns, layout and features, but never copy its text, names, art, logo, palette or civil-registry voice. The UI design system is `docs/ui-design.md`. Every deviation from 1in8b's pattern goes into `docs/reference/1in8b-deviations.md`, saying whether it is an improvement, why, and whether to keep it; a deviation that is neither an improvement nor forced reverts to the 1in8b pattern.
 - goose migrations live in `server/internal/store/schema/`; to change the schema add a new file, never edit an old one.

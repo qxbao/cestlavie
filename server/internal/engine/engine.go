@@ -15,6 +15,7 @@ import (
 	"strings"
 
 	"cestlavie/server/content"
+	"cestlavie/server/internal/fmath"
 )
 
 // Status is the state of a Life.
@@ -587,7 +588,7 @@ func (l *Life) stepYearRaw() Year {
 		q = 1
 	} else {
 		healthMod := 1 + float64(l.c.Life.StartStats[content.StatHealth]-l.stats.Health)/100
-		q = 1 - math.Pow(1-q, l.hazard*l.riskMult(age)*math.Max(healthMod, 0.2))
+		q = 1 - fmath.Pow(1-q, l.hazard*l.riskMult(age)*math.Max(healthMod, 0.2))
 	}
 	q = l.withArc(q)
 	if l.rng.Float64() < q {
@@ -1012,7 +1013,7 @@ func explainHits(c *content.Bundle, hits []*content.Odds) string {
 	}
 	sorted := slices.Clone(hits)
 	sort.SliceStable(sorted, func(i, j int) bool {
-		return math.Abs(math.Log(sorted[i].Mult)) > math.Abs(math.Log(sorted[j].Mult))
+		return math.Abs(fmath.Log(sorted[i].Mult)) > math.Abs(fmath.Log(sorted[j].Mult))
 	})
 	var whys []string
 	for _, h := range sorted[:min(2, len(sorted))] {

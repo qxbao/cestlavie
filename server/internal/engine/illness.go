@@ -1,9 +1,8 @@
 package engine
 
 import (
-	"math"
-
 	"cestlavie/server/content"
+	"cestlavie/server/internal/fmath"
 )
 
 // Illness arcs, chronic conditions, check-ups and social ties in mortality (ADR 0013 decision 4). All rates are
@@ -64,7 +63,7 @@ func (l *Life) arcDeathChance() float64 {
 		return 0
 	}
 	il := &l.c.Life.Illness
-	p := d.DeathChance * math.Pow(il.Escalate, float64(max(0, l.year-l.illnessSince)))
+	p := d.DeathChance * fmath.Pow(il.Escalate, float64(max(0, l.year-l.illnessSince)))
 	if l.facts[content.FactIllnessStage] == "diagnosed" {
 		p *= l.careEffect(d).DeathMult
 	}

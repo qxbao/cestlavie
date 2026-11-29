@@ -2,11 +2,11 @@ package engine
 
 import (
 	"fmt"
-	"math"
 	"math/rand/v2"
 	"slices"
 
 	"cestlavie/server/content"
+	"cestlavie/server/internal/fmath"
 )
 
 // Birth selects where and when a Life is born. A zero field means "draw it".
@@ -158,8 +158,8 @@ func hazardModifier(m content.MortalityModifiers, ty *content.TerritoryYear, o O
 	w := make([]float64, fifths)
 	var wMean float64
 	for k := range w {
-		share := math.Pow(float64(k+1)/fifths, a) - math.Pow(float64(k)/fifths, a)
-		w[k] = math.Pow(share*fifths, -m.IncomeExponent)
+		share := fmath.Pow(float64(k+1)/fifths, a) - fmath.Pow(float64(k)/fifths, a)
+		w[k] = fmath.Pow(share*fifths, -m.IncomeExponent)
 		wMean += w[k] / fifths
 	}
 	return standing * w[o.IncomeFifth-1] / wMean

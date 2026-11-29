@@ -16,6 +16,10 @@ BUDGET_FAIL ?= 120
 # The simulation tests allocate a lot against a large loaded bundle; a lazier GC cut the CPU time of the suite by
 # about a third. Tests and the tools they start inherit it.
 export GOGC ?= 400
+# A Life must be the same bits on every platform (the server runs on arm64, tests run on amd64): the compiler may not
+# fuse x*y+z into one FMA instruction, which arm64 would otherwise do. The Dockerfile builds with the same setting;
+# the transcendental functions come from server/internal/fmath for the same reason.
+export GOCOMPILEDEBUG = fmahash=qn
 BUF         ?= go run github.com/bufbuild/buf/cmd/buf@v1.75.0
 
 .PHONY: golden balance-gates approve-all polish-todo polish-check content-coverage content-release dev-server balancesim check check-slow check-steps web-deps lint lint-go lint-web test test-go-server test-go-tools test-web content-lint gen world-data assets build dev-db dev-db-down
@@ -46,6 +50,10 @@ lint: lint-go lint-web
 # golangci-lint holds a lock, so its two runs stay one after the other.
 lint-go:
 	cd server && golangci-lint run ./...
+	@# math.Exp, Log, Pow… differ in the last bit between amd64 and arm64: the engine and the loader use internal/fmath.
+	@if grep -rnE '(^|[^a-z])math\.(Exp|Exp2|Expm1|Log|Log1p|Log2|Log10|Pow|Erf|Erfc|Erfinv|Erfcinv|Sin|Cos|Tan|Atan|Atan2|Sinh|Cosh|Tanh|Cbrt|Hypot|Gamma|Lgamma)\(' \
+		server/internal/engine server/content --include='*.go' --exclude='*_test.go'; then \
+		echo "use cestlavie/server/internal/fmath instead (the same bits on every platform)"; exit 1; fi
 	cd tools && golangci-lint run ./...
 lint-web:
 	pnpm --dir web lint
