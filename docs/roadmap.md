@@ -23,6 +23,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - UI: Notice/ConfirmDialog for every error and confirmation, the 1in8b-style Bản đồ Kiếp, Định hướng card first, hover only changes a button's filter, the speed switch, the birthplace always drawn, a start button in Tùy chọn.
 - Job search: one search a year with an immediate ledger line; the next year brings a detailed job board (rank, yearly pay, change against current pay, a reason) or a line saying why nothing was found; odds in `content/occupations.yml` `job_search`.
 - Tests on fixture content (ADR 0014), `make golden`.
+- Pursuit draw weight: in the year's ordinary draw, cards of the main Pursuit weigh 2.5× and of the secondary 1.5× (`content/life.yml` `pursuit_weight`). Left: `make balance-gates`.
 
 **Next**
 - New units go through their `add-*` skill (`docs/workflow.md`, "Adding a new unit"): Faith/Cosmology, Territory, emigration route, Occupation, Pursuit, World Line scenario, Life-fact arc, engine feature. Tier 0–2 of `docs/content-plan.md` are done as draft except C1 and C3; the balance gates are run once at the end of the content waves (user decision).

@@ -3,6 +3,9 @@ package engine
 import (
 	"fmt"
 	"maps"
+	"slices"
+
+	"cestlavie/server/content"
 )
 
 // Repetition control (ADR 0013, decision 2). The settings are content (life.yml `repetition`); nothing here
@@ -12,6 +15,21 @@ import (
 func (l *Life) seenWeight(id string, w float64) float64 {
 	if r := l.c.Life.Repetition; r != nil && l.seenBefore[id] {
 		return w * r.SeenWeight
+	}
+	return w
+}
+
+// drawWeight is a card's weight in the year's ordinary random draw: lowered when the Soul met it before, raised
+// when the card belongs to the Life's main Pursuit or, less, to its secondary one (life.yml pursuit_weight).
+func (l *Life) drawWeight(e *content.Event) float64 {
+	w := l.seenWeight(e.ID, e.Weight)
+	if pw := l.c.Life.PursuitWeight; pw != nil && len(e.Pursuits) > 0 {
+		switch {
+		case slices.Contains(e.Pursuits, l.main):
+			w *= pw.Main
+		case l.second != "" && slices.Contains(e.Pursuits, l.second):
+			w *= pw.Secondary
+		}
 	}
 	return w
 }

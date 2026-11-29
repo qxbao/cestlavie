@@ -797,7 +797,7 @@ func (l *Life) pickEvent() *content.Event {
 			continue
 		}
 		cands = append(cands, e)
-		total += l.seenWeight(e.ID, e.Weight)
+		total += l.drawWeight(e)
 	}
 	if len(cands) == 0 {
 		return nil
@@ -805,7 +805,7 @@ func (l *Life) pickEvent() *content.Event {
 	r := l.rng.Float64() * total
 	pick := cands[len(cands)-1]
 	for _, e := range cands {
-		w := l.seenWeight(e.ID, e.Weight)
+		w := l.drawWeight(e)
 		if r < w {
 			pick = e
 			break

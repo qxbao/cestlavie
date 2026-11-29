@@ -186,14 +186,16 @@ type Life struct {
 	// HeatCooling is how much Heat disappears every year.
 	HeatCooling int `yaml:"heat_cooling"`
 	// Adaptation fades Happiness and Relations back toward a baseline shaped by lasting state (ADR 0013). Optional.
-	Adaptation  *Adaptation       `yaml:"adaptation"`
-	EventChance float64           `yaml:"event_chance"`
-	BirthText   string            `yaml:"birth_text"`
-	DeathText   string            `yaml:"death_text"`
-	DeathCauses map[string]string `yaml:"death_causes"`
-	Deeds       []string          `yaml:"deeds"` // ids of the neutral Deeds events may record
-	Figures     FigureConfig      `yaml:"figures"`
-	Explain     Explain           `yaml:"explain"`
+	Adaptation  *Adaptation `yaml:"adaptation"`
+	EventChance float64     `yaml:"event_chance"`
+	// PursuitWeight raises the draw weight of the cards of the Life's Pursuits; optional (no boost without it).
+	PursuitWeight *PursuitWeight    `yaml:"pursuit_weight"`
+	BirthText     string            `yaml:"birth_text"`
+	DeathText     string            `yaml:"death_text"`
+	DeathCauses   map[string]string `yaml:"death_causes"`
+	Deeds         []string          `yaml:"deeds"` // ids of the neutral Deeds events may record
+	Figures       FigureConfig      `yaml:"figures"`
+	Explain       Explain           `yaml:"explain"`
 	// Moments configures the per-year Moment stream; SystemLines holds the templates of the lines the engine
 	// builds from data. Both are optional: without them a Life has neither.
 	Moments     *MomentConfig `yaml:"moments"`
@@ -206,6 +208,13 @@ type Life struct {
 	LateLife LateLife `yaml:"late_life"`
 	// AssistedDying is the law and the offer of assisted dying (safety.go); optional.
 	AssistedDying AssistedDying `yaml:"assisted_dying"`
+}
+
+// PursuitWeight multiplies the weight, in the year's ordinary random draw, of a card whose `pursuits` names the
+// main Pursuit (Main) or only the secondary one (Secondary). Major cards and Moments are not touched.
+type PursuitWeight struct {
+	Main      float64 `yaml:"main"`
+	Secondary float64 `yaml:"secondary"`
 }
 
 // Household configures the family's money, kept apart from the Life's own until it leaves home (ADR 0011).
@@ -508,6 +517,9 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	}
 	if b.Life.EventChance < 0 || b.Life.EventChance > 1 {
 		add("life.yml", fmt.Errorf("event_chance %v is outside [0,1]", b.Life.EventChance))
+	}
+	if pw := b.Life.PursuitWeight; pw != nil && (!(pw.Main >= 1 && pw.Main <= 20) || !(pw.Secondary >= 1 && pw.Secondary <= pw.Main)) {
+		add("life.yml", fmt.Errorf("pursuit_weight must hold 1 <= secondary <= main <= 20, got main %v secondary %v", pw.Main, pw.Secondary))
 	}
 	for _, s := range Stats {
 		lo, hi := StatRange(s)

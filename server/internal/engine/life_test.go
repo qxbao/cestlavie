@@ -2,9 +2,11 @@ package engine_test
 
 import (
 	"reflect"
+	"regexp"
 	"slices"
 	"strings"
 	"testing"
+	"testing/fstest"
 
 	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
@@ -103,6 +105,52 @@ func TestPursuitShapesTheLife(t *testing.T) {
 	}
 	if !gangSeen {
 		t.Fatal("no gang Life met a gang card")
+	}
+}
+
+// The cards of the Life's main Pursuit weigh more in the year's draw (life.yml pursuit_weight): the same gang
+// Lives meet more gang cards with the boost than without it.
+func TestPursuitCardsWeighMore(t *testing.T) {
+	t.Parallel()
+	withWeight := func(line string) *content.Bundle {
+		files := shippedContent(t)
+		for name := range milestoneFiles {
+			delete(files, name)
+		}
+		overlay(t, files, "testdata/extra-content")
+		life := regexp.MustCompile(`(?m)^pursuit_weight:.*$`).ReplaceAllString(string(files["life.yml"].Data), line)
+		files["life.yml"] = &fstest.MapFile{Data: []byte(life)}
+		c, err := content.Load(files)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return c
+	}
+	gangCards := func(c *content.Bundle) (gang, all int) {
+		b := engine.Birth{Year: 2000, Territory: "uk"}
+		for seed := uint64(1); seed <= 40; seed++ {
+			p := &played{}
+			l, _ := engine.Start(c, seed, b)
+			p.live(t, l, 15)
+			if l.Status() == engine.Dead || p.pursue(t, l, "gang") != nil {
+				continue
+			}
+			before := len(p.cards)
+			p.live(t, l, 45)
+			for _, id := range eventIDs(p)[before:] {
+				all++
+				if strings.HasPrefix(id, "gang_") {
+					gang++
+				}
+			}
+		}
+		return gang, all
+	}
+	offGang, offAll := gangCards(withWeight(""))
+	onGang, onAll := gangCards(withWeight("pursuit_weight: { main: 6, secondary: 2 }"))
+	if offAll == 0 || onAll == 0 || float64(onGang)/float64(onAll) <= 1.5*float64(offGang)/float64(offAll) {
+		t.Fatalf("gang cards with the boost %d/%d, without %d/%d: the boost must raise their share clearly",
+			onGang, onAll, offGang, offAll)
 	}
 }
 
