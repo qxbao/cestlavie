@@ -2,7 +2,8 @@
 # Bright path 1: exams and civil service (Pursuit `civil`). The entrance exam is the signature
 # card and has one variant per era and Territory group, each with its own flavor:
 #   - before 1920, East Asian Territories (China, Vietnam): the imperial exam (khoa cử);
-#   - before 1920, elsewhere: examination for the ranks of the state (Civil Service, Table of Ranks…);
+#   - before 1920, elsewhere: examination for the ranks of the state (Civil Service, Table of Ranks…), which shares
+#     the state-exam choices: no imperial degree, a pass sets `civil_pass`;
 #   - 1920–1979: the state recruitment exam of the nation-state and the party-state;
 #   - from 1980: the competitive public-service exam.
 
@@ -50,17 +51,8 @@
           odds:
             - { when: "gdp >= 10", mult: 1.5, why: kỳ thi được giám sát nghiêm ngặt }
 
-- id: civil_exam_ranks
-  status: reviewed
-  title: Kỳ sát hạch vào ngạch
-  text: Muốn chen chân vào ngạch viên chức, bạn phải vượt qua kỳ sát hạch khắt khe.
-  when: 'year < 1920 && age >= 14 && age <= 50 && !(territory startsWith "vietnam") && (territory != "china" || year >= 1906)'
-  pursuits: [civil]
-  weight: 6
-  choices: *civil_exam_choices
-
 - id: civil_exam_state
-  status: reviewed
+  status: draft
   title: Kỳ thi tuyển công chức
   text: Nhà nước mở kỳ thi tuyển dụng. Nhiều người trông vào đó để đổi đời.
   when: year >= 1920 && year < 1980 && age >= 14 && age <= 50
@@ -71,10 +63,12 @@
       label: Thi bằng thực lực
       outcomes:
         - weight: 2
-          text: Tên bạn có trong danh sách trúng tuyển.
+          text: Tên bạn có trong danh sách trúng tuyển. Sang năm sẽ có vài chỗ trống trong bộ máy để bạn chọn.
           effects: { knowledge: 5, renown: 4, power: 9 }
           skills: { scholarship: 3 }
           deeds: [study]
+          facts: { set: [civil_pass] }
+          employment: search
           odds:
             - { when: "skills.scholarship >= 30", mult: 2.0, why: học lực vững vàng }
             - { when: "knowledge >= 40", mult: 1.4, why: bạn đọc nhiều hiểu rộng }
@@ -91,6 +85,8 @@
           effects: { power: 8, renown: 2 }
           skills: { deception: 2 }
           deeds: [fraud, bribery]
+          facts: { set: [civil_pass] }
+          employment: search
           odds:
             - { when: "skills.deception >= 30", mult: 2.0, why: mánh khóe tinh vi }
         - weight: 2
@@ -101,8 +97,17 @@
           odds:
             - { when: "gdp >= 10", mult: 1.5, why: kỳ thi được giám sát nghiêm ngặt }
 
+- id: civil_exam_ranks
+  status: draft
+  title: Kỳ sát hạch vào ngạch
+  text: Muốn chen chân vào ngạch viên chức, bạn phải vượt qua kỳ sát hạch khắt khe.
+  when: 'year < 1920 && age >= 14 && age <= 50 && !(territory startsWith "vietnam") && (territory != "china" || year >= 1906)'
+  pursuits: [civil]
+  weight: 6
+  choices: *civil_exam_modern_choices
+
 - id: civil_exam_modern
-  status: reviewed
+  status: draft
   title: Thi tuyển công chức
   text: Cả ngàn bộ hồ sơ chen vào vài chỉ tiêu ít ỏi. Bạn nắm một suất dự thi.
   when: year >= 1980 && age >= 16 && age <= 55

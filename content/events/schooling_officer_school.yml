@@ -1,6 +1,8 @@
 # yaml-language-server: $schema=../schema/events.schema.json
 # Pursuit `military`: the officer school after secondary school. It plans `school_graduation_military`, which gives
 # the Credential `bachelor_military` that the Occupation `military_officer` asks for. Neutral in era and Territory.
+# A passage card (ADR 0020) for a Life on the military path: a failed medical or a "later" brings it back next year
+# while its window (to 23) holds.
 
 - id: military_officer_school_call
   status: reviewed
@@ -11,6 +13,7 @@
   scene: [desk, rifle]
   weight: 30
   once: true
+  salience: passage
   choices:
     - id: enrol
       label: "Nộp hồ sơ vào trường sĩ quan"
@@ -28,6 +31,7 @@
         - weight: 1
           bad: true
           text: "Bạn trượt ở vòng khám sức khỏe, đành trở về chờ dịp khác."
+          plan: { event: military_officer_school_call, in_years: 1 }
           effects: { happiness: -2 }
           odds:
             - { when: "health <= 40", mult: 2.0, why: "sức khỏe của bạn chưa đạt yêu cầu" }
@@ -36,4 +40,5 @@
       outcomes:
         - weight: 1
           text: "Bạn gác chuyện trường sĩ quan lại, tính đường khác."
+          plan: { event: military_officer_school_call, in_years: 1 }
           effects: { relations: 1 }

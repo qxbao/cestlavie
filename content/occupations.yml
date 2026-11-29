@@ -430,7 +430,8 @@ occupations:
     skill: scholarship
     ranks:
       - {id: entry, name: Người làm văn thư, income: 0.98, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_civil_office_lost_file]}
-      - {id: established, name: Viên chức, income: 1.04, min_years: 2, growth: {stats: {power: 1}, skills: {scholarship: 1}}, cards: [civil_promotion, work_service_taking_over, work_civil_office_stamp_queue, work_civil_office_w4_rival_for_post]}
+      # Tenure needs the civil-service exam where the state recruits by exam (or a state assignment).
+      - {id: established, name: Viên chức, income: 1.04, min_years: 2, when: 'facts.civil_pass || facts.assigned || !(territory == "france" || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || (territory == "china" && year >= 1994) || (territory startsWith "vietnam" && year >= 1991))', growth: {stats: {power: 1}, skills: {scholarship: 1}}, cards: [civil_promotion, work_service_taking_over, work_civil_office_stamp_queue, work_civil_office_w4_rival_for_post]}
       - {id: lead, name: Người đứng đầu công sở, income: 1.11, min_years: 4, when: '!(territory == "china" && year < 1906) && !(territory startsWith "vietnam" && year <= 1919 && !(territory == "vietnam_south" && year > 1867)) || credentials.imperial_degree', growth: {skills: {persuasion: 1}}, cards: [work_service_handover, work_civil_office_w4_inspection_visit]}
   - id: wholesale_trade
     outfit: trader
