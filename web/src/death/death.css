@@ -66,6 +66,11 @@
 .death-out { animation: death-out 700ms ease-in both; pointer-events: none; }
 @keyframes death-in { from { opacity: 0; } to { opacity: 1; } }
 @keyframes death-out { from { opacity: 1; } to { opacity: 0; } }
+/* The scenes dissolve into each other, but two captions on top of each other are unreadable: the old words leave
+   first, the new ones arrive once they are gone. */
+.death-out p { animation: death-out 250ms ease-in both; }
+.death-in p { animation: death-text-in 700ms ease-out both; }
+@keyframes death-text-in { 0%, 40% { opacity: 0; transform: translateY(6px); } 100% { opacity: 1; transform: none; } }
 .death-rise { animation: death-rise 900ms ease-out both; }
 @keyframes death-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
@@ -240,7 +245,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .death-in, .death-out, .death-rise { animation-duration: 120ms; }
+  .death-in, .death-out, .death-rise, .death-in p, .death-out p { animation-duration: 120ms; }
   .rite-smoke, .ember, .mote { animation: none; opacity: 0; }
   .rite-candle::before, .halo { animation: none; }
   .death-scene { transition: none; }
