@@ -16,38 +16,37 @@ roles:
       - id: damned
         name: Linh hồn bị đày
         text: Bạn bị ghi tên vào cuốn sổ dài; con quỷ gác cổng đóng dấu lên mu bàn tay bạn. Chưa có chức tước gì, nhưng bạn đang lặng lẽ quan sát.
-        travel: [own, cosmology]
         growth: { power: 1 }
         promote: year >= 6 && soul.power >= 12 && soul.spirit >= 30
       - id: demon
         name: Quỷ
         text: Bạn được trao đôi sừng nhỏ cùng một nhiệm vụ. Từ nay bạn thuộc về hàng ngũ đi lại giữa dương gian và vực sâu.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         growth: { power: 1 }
         promote: year >= 18 && soul.power >= 30 && soul.spirit >= 30
         demote: soul.spirit < 20
       - id: duke
         name: Công tước Địa ngục
         text: Bạn được phong một vùng đất dưới vực, có quân hầu và tòa lâu đài đá đen. Đám tiểu quỷ cúi rạp đầu mỗi khi bạn đi qua.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         growth: { power: 1 }
         promote: year >= 32 && soul.power >= 50 && soul.spirit >= 30
         demote: soul.spirit < 22
       - id: prince
         name: Hoàng tử Địa ngục
         text: Bạn ngồi trong hội đồng của những kẻ đứng sát dưới ngai. Từng lời thốt ra đều có kẻ nghe lén, từng cái gật đầu đều mang giá riêng.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         growth: { power: 1 }
         promote: year >= 50 && soul.power >= 70 && soul.spirit >= 30
         demote: soul.spirit < 25
       - id: lucifer
         name: Lucifer
         text: Ngai đáy vực thuộc về bạn. Từ đây bạn ngước nhìn bầu trời xa xăm như nhìn vết thương cũ, nghe cả triều đình thì thầm tên mình.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         pursuits:
           - { id: "reign_command", name: "Điều binh khiển tướng", growth: { power: 1, spirit: -1 } }
           - { id: "reign_remember", name: "Ngồi nhớ về ánh sáng cũ", growth: { grace: 1, spirit: 1, power: -1 } }
-          - { id: "reign_abide", name: "Ngồi lại trên ngai đáy vực", abide: true }
+        abide: { label: "Ngồi lại trên ngai đáy vực" }
     reign:
       text: Bạn ngồi lên ngai đáy vực. Cả triều đình quỳ rạp trước mặt, còn trong bóng tối đã có những kẻ âm thầm mài dao.
       abide_text: Bạn ngồi lại trên ngai đen, chẳng đứng dậy nữa. Ngọn lửa dưới chân thôi gào thét, chỉ còn âm ỉ cháy. Bạn đã dứt khỏi vòng tái sinh.

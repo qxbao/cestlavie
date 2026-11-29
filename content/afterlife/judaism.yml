@@ -30,8 +30,8 @@ realms:
       - { id: "geh_amends", name: "Nhớ lại người mình từng làm tổn thương", growth: { stain: -3, mitzvah: 1, spirit: -1 }, meets: [{ role: friend, chance: 0.08 }] }
       - { id: "geh_kaddish", name: "Lắng nghe lời Kaddish của người còn sống", growth: { stain: -1, spirit: 1 }, meets: [{ role: patron, chance: 0.08 }] }
       - { id: "geh_bitter", name: "Than trách số phận", growth: { stain: 2, spirit: -1 }, meets: [{ role: enemy, chance: 0.08 }] }
-      - { id: "geh_up", name: "Được rửa sạch, bước vào Vườn Địa Đàng", when: "soul.stain <= 12", to: "gan_eden" }
-      - { id: "geh_gate", name: "Đến Cửa tái sinh", gate: true }
+    moves:
+      - { to: gan_eden, kind: sentence, when: "soul.stain <= 12", text: "Hạn phạt đã mãn, bạn được đưa về Gan Eden – Vườn Địa Đàng." }
     gate_options:
       - id: fr_gehinnom_marais
         label: Một gia đình thợ may Do Thái ở khu Marais, Paris
@@ -70,8 +70,6 @@ realms:
       - { id: "ged_study", name: "Học sách thánh cùng các bậc hiền nhân", default: true, growth: { mitzvah: 1, spirit: 1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "ged_gather", name: "Quây quần bên người thân đã khuất", growth: { spirit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "ged_rest", name: "Nghỉ ngơi trong ngày Sabbath không dứt", growth: { spirit: 2, mitzvah: -1 } }
-      - { id: "ged_to_sheol", name: "Xuống cõi lặng tìm một người thân", to: "sheol" }
-      - { id: "ged_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
       - id: fr_gan_eden_strasbourg
         label: Một gia đình Do Thái gắn bó với giáo đường ở Strasbourg
@@ -99,9 +97,9 @@ realms:
       - { id: "she_rest", name: "Ngồi yên giữa những bóng người", default: true, growth: { stain: -1 }, meets: [{ role: friend, chance: 0.08 }] }
       - { id: "she_prayers", name: "Nhớ lại những lời cầu nguyện thuở nhỏ", growth: { mitzvah: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
       - { id: "she_wander", name: "Lang thang tìm lối ra", growth: { stain: 1, spirit: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
-      - { id: "she_to_gan_eden", name: "Được gọi lên Vườn Địa Đàng", when: "soul.mitzvah >= 55 && soul.stain <= 25", to: "gan_eden" }
-      - { id: "she_to_gehinnom", name: "Tự xin vào lửa thanh tẩy", when: "soul.stain >= 30", to: "gehinnom" }
-      - { id: "she_gate", name: "Đến Cửa tái sinh", gate: true }
+    moves:
+      - { to: gan_eden, kind: offer, when: "soul.mitzvah >= 55 && soul.stain <= 25", label: "Được gọi lên Vườn Địa Đàng", text: "Có lời mời bạn đến Gan Eden – Vườn Địa Đàng. Bạn có muốn đi không?" }
+      - { to: gehinnom, kind: sentence, when: "soul.stain >= 30", text: "Bản án đã định: bạn bị giải xuống Gehinnom – Nơi thanh tẩy." }
     gate_options:
       - id: fr_sheol_paris
         label: Một gia đình Do Thái bình thường ở Paris

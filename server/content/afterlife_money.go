@@ -92,8 +92,9 @@ func (b *Bundle) checkMoney(a *Afterlife, m *AfterlifeCurrency, bad func(error))
 		}
 		switch o.Kind {
 		case SpendGuide:
-			if to := a.Realm(o.Target); to == nil || to.Cosmology != m.ID || to.ID == o.Realm {
-				f("target must be another Realm of the same Cosmology")
+			// A guide hastens the Realm's Offer to its target (ADR 0022): it never opens a route of its own.
+			if !slices.ContainsFunc(r.Moves, func(mv Move) bool { return mv.To == o.Target && mv.Kind == MoveOffer }) {
+				f("target must be a Realm this Realm makes an Offer to")
 			}
 		case SpendGate:
 			if !slices.ContainsFunc(r.Gate, func(g GateOption) bool { return g.ID == o.Target && g.When != "" }) {

@@ -36,11 +36,17 @@
   "join",
   "embrace",
   "sit_still",
+  "decline",
   "stand_by",
   "say_name",
-  "share_warm",
-  "sit",
-  "pursuit:8:par_gate:",
+  "accept",
+  "keep_watch",
+  "whisper_warn",
+  "rest",
+  "warm_back",
+  "whisper_no",
+  "bless_couple",
+  "accept",
   "parish_north"
  ],
  "afterlife_money": {
@@ -66,9 +72,13 @@
    "continue",
    "pursuit:0:courts_serve:",
    "afterlife_spend:1:bribe_guard",
-   "pursuit:1:courts_gate:",
+   "decline",
    "go",
-   "afterlife_spend:2:buy_rebirth_gate",
+   "eat",
+   "remember",
+   "decline",
+   "accept",
+   "afterlife_spend:6:buy_rebirth_gate",
    "drink"
   ],
   "afterlife_deeds": [
@@ -127,11 +137,11 @@
    "faith": "other",
    "income_fifth": 5
   },
-  "remainder": 9894661823,
+  "remainder": 17124661823,
   "seed": 230
  },
  "birth_year": 1900,
- "content_version": "57afdbb7d6af",
+ "content_version": "51f90627ddf9",
  "employment": {
   "seed": 66,
   "birth": {
@@ -33265,9 +33275,7 @@
       "par_contemplate",
       "par_sing",
       "par_intercede",
-      "par_forgive",
-      "par_visit_purgatory",
-      "par_gate"
+      "par_forgive"
      ],
      "realm": {
       "depth": 0,
@@ -33444,8 +33452,6 @@
       "par_sing",
       "par_intercede",
       "par_forgive",
-      "par_visit_purgatory",
-      "par_gate",
       "watch_living"
      ],
      "realm": {
@@ -33645,8 +33651,6 @@
       "par_sing",
       "par_intercede",
       "par_forgive",
-      "par_visit_purgatory",
-      "par_gate",
       "watch_living"
      ],
      "realm": {
@@ -33825,8 +33829,6 @@
       "par_sing",
       "par_intercede",
       "par_forgive",
-      "par_visit_purgatory",
-      "par_gate",
       "watch_living"
      ],
      "realm": {
@@ -33912,82 +33914,30 @@
       }
      ],
      "decision": {
-      "event_id": "crossing:baptism_font",
-      "title": "Bên bồn rửa tội",
-      "text": "Bạn đứng giữa dương gian năm 1983, ở Vương quốc Anh, dưới thời Vương quốc Liên hiệp Anh và Bắc Ireland. Kathleen Wilson, 57 tuổi, đứng trong nhà thờ nhỏ bên bồn nước, dõi theo một em bé khóc oe oe lúc được làm phép rửa.",
+      "event_id": "offer:rebirth",
+      "title": "Lời mời luân hồi",
+      "text": "Một sứ giả cầm sổ tìm đến, báo rằng Cửa luân hồi đã sẵn sàng mở cho bạn. Bạn có muốn đi đầu thai không?",
       "choices": [
        {
-        "id": "stand_by",
-        "label": "Đứng cạnh em bé lúc nước chạm trán",
-        "risk": "",
-        "effects": [
-         {
-          "key": "grace",
-          "direction": 1
-         }
-        ]
+        "id": "accept",
+        "label": "Đi đầu thai",
+        "risk": ""
        },
        {
-        "id": "sing_low",
-        "label": "Hát khe khẽ cùng ca đoàn của giáo đường",
+        "id": "decline",
+        "label": "Ở lại",
         "risk": ""
        }
       ],
-      "scene": "crossing",
-      "mortal": {
-       "year": 1983,
-       "territory": "uk",
-       "territory_name": "Vương quốc Anh",
-       "polity_name": "Vương quốc Liên hiệp Anh và Bắc Ireland",
-       "figure": {
-        "id": 9,
-        "name": "Kathleen Wilson",
-        "birth_name": {
-         "display": "Kathleen Wilson",
-         "given": "Kathleen",
-         "surname": "Wilson"
-        },
-        "sex": "female",
-        "faith": "christian",
-        "standing": "free",
-        "role": "child",
-        "age": 57,
-        "alive": true,
-        "attachment": 55,
-        "loyalty": 82,
-        "money": 13095.371125785077,
-        "wealth": 6,
-        "inherited_money": 643.4906127073759,
-        "apart": true,
-        "met": 1925,
-        "contact": 1942
-       }
-      },
       "scene_picture": {
-       "kind": "crossing",
-       "setting": "western_street",
-       "era": "modern",
-       "costume": "western_modern",
-       "time": "day",
-       "season": "spring",
-       "weather": "rain",
-       "figures": [
-        {
-         "role": "child",
-         "age": 57,
-         "sex": "female"
-        }
-       ],
-       "props": [
-        "altar"
-       ],
+       "kind": "afterlife",
+       "realm": "paradise",
        "soul": {
         "role": "heaven_host",
         "rank": "saved",
         "rank_no": 1,
         "ranks": 3
-       },
-       "ghostly": true
+       }
       }
      },
      "stats": {
@@ -34063,8 +34013,6 @@
       "par_sing",
       "par_intercede",
       "par_forgive",
-      "par_visit_purgatory",
-      "par_gate",
       "watch_living"
      ],
      "realm": {
@@ -34089,18 +34037,12 @@
      }
     }
    ],
-   "choice": "stand_by",
+   "choice": "decline",
    "result": [
     {
-     "event_id": "crossing:baptism_font",
-     "title": "Bên bồn rửa tội",
-     "text": "Em bé nín khóc, mở to mắt nhìn khoảng không cạnh bạn, rồi bật cười.",
-     "effects": [
-      {
-       "stat": "grace",
-       "delta": 2
-      }
-     ]
+     "event_id": "offer:rebirth",
+     "title": "Lời mời luân hồi",
+     "text": "Bạn khước từ và ở lại thêm một thời gian."
     }
    ]
   },
@@ -34131,13 +34073,13 @@
       }
      ],
      "decision": {
-      "event_id": "quest:first_lessons:names_in_light",
-      "title": "Những cái tên trong ánh sáng",
-      "text": "Trở về, bạn thấy các linh hồn đã được cứu ngồi thành vòng, mỗi người kể lại tên của người đã dẫn mình tới đây: một bà hàng xóm, một người bạn, một kẻ chẳng quen.",
+      "event_id": "crossing:baptism_font",
+      "title": "Bên bồn rửa tội",
+      "text": "Bạn đứng giữa dương gian năm 1984, ở Vương quốc Anh, dưới thời Vương quốc Liên hiệp Anh và Bắc Ireland. Kathleen Wilson, 58 tuổi, đứng trong nhà thờ nhỏ bên bồn nước, dõi theo một em bé khóc oe oe lúc được làm phép rửa.",
       "choices": [
        {
-        "id": "say_name",
-        "label": "Nói tên người đã giúp bạn",
+        "id": "stand_by",
+        "label": "Đứng cạnh em bé lúc nước chạm trán",
         "risk": "",
         "effects": [
          {
@@ -34147,25 +34089,66 @@
         ]
        },
        {
-        "id": "keep_name",
-        "label": "Giữ cái tên ấy trong lòng",
+        "id": "sing_low",
+        "label": "Hát khe khẽ cùng ca đoàn của giáo đường",
         "risk": ""
        }
       ],
-      "scene": "quest",
+      "scene": "crossing",
+      "mortal": {
+       "year": 1984,
+       "territory": "uk",
+       "territory_name": "Vương quốc Anh",
+       "polity_name": "Vương quốc Liên hiệp Anh và Bắc Ireland",
+       "figure": {
+        "id": 9,
+        "name": "Kathleen Wilson",
+        "birth_name": {
+         "display": "Kathleen Wilson",
+         "given": "Kathleen",
+         "surname": "Wilson"
+        },
+        "sex": "female",
+        "faith": "christian",
+        "standing": "free",
+        "role": "child",
+        "age": 58,
+        "alive": true,
+        "attachment": 55,
+        "loyalty": 82,
+        "money": 13095.371125785077,
+        "wealth": 6,
+        "inherited_money": 643.4906127073759,
+        "apart": true,
+        "met": 1925,
+        "contact": 1942
+       }
+      },
       "scene_picture": {
-       "kind": "afterlife",
+       "kind": "crossing",
+       "setting": "western_street",
+       "era": "modern",
+       "costume": "western_modern",
        "time": "day",
+       "season": "autumn",
+       "weather": "rain",
+       "figures": [
+        {
+         "role": "child",
+         "age": 58,
+         "sex": "female"
+        }
+       ],
        "props": [
         "altar"
        ],
-       "realm": "paradise",
        "soul": {
         "role": "heaven_host",
         "rank": "saved",
         "rank_no": 1,
         "ranks": 3
-       }
+       },
+       "ghostly": true
       }
      },
      "stats": {
@@ -34241,13 +34224,11 @@
       "par_sing",
       "par_intercede",
       "par_forgive",
-      "par_visit_purgatory",
-      "par_gate",
       "watch_living"
      ],
      "realm": {
       "depth": 0,
-      "grace": 48,
+      "grace": 46,
       "memory": 0,
       "power": 10,
       "sin": 40,
@@ -34257,10 +34238,6 @@
      "realm_id": "paradise",
      "scene_picture": {
       "kind": "afterlife",
-      "time": "day",
-      "props": [
-       "altar"
-      ],
       "realm": "paradise",
       "soul": {
        "role": "heaven_host",
@@ -34271,12 +34248,12 @@
      }
     }
    ],
-   "choice": "say_name",
+   "choice": "stand_by",
    "result": [
     {
-     "event_id": "quest:first_lessons:names_in_light",
-     "title": "Những cái tên trong ánh sáng",
-     "text": "Cái tên cất lên, vòng ngồi lặng đi. Có người gật đầu như thể cũng biết người ấy.",
+     "event_id": "crossing:baptism_font",
+     "title": "Bên bồn rửa tội",
+     "text": "Em bé nín khóc, mở to mắt nhìn khoảng không cạnh bạn, rồi bật cười.",
      "effects": [
       {
        "stat": "grace",
@@ -34313,13 +34290,13 @@
       }
      ],
      "decision": {
-      "event_id": "crossing:heaven_host_table_grace",
-      "title": "Lời tạ ơn trước bữa cơm",
-      "text": "Bạn đứng giữa dương gian năm 1985, ở Vương quốc Anh, dưới thời Vương quốc Liên hiệp Anh và Bắc Ireland. Một gia đình ngồi quanh bàn với mấy lát bánh và bát canh loãng, cúi đầu tạ ơn trước khi ăn, dù mùa này kham khổ.",
+      "event_id": "quest:first_lessons:names_in_light",
+      "title": "Những cái tên trong ánh sáng",
+      "text": "Trở về, bạn thấy các linh hồn đã được cứu ngồi thành vòng, mỗi người kể lại tên của người đã dẫn mình tới đây: một bà hàng xóm, một người bạn, một kẻ chẳng quen.",
       "choices": [
        {
-        "id": "share_warm",
-        "label": "Đứng cạnh bàn cho tới khi họ ăn xong",
+        "id": "say_name",
+        "label": "Nói tên người đã giúp bạn",
         "risk": "",
         "effects": [
          {
@@ -34329,36 +34306,25 @@
         ]
        },
        {
-        "id": "bless_bread",
-        "label": "Gửi chút bình an vào bữa cơm",
+        "id": "keep_name",
+        "label": "Giữ cái tên ấy trong lòng",
         "risk": ""
        }
       ],
-      "scene": "crossing",
-      "mortal": {
-       "year": 1985,
-       "territory": "uk",
-       "territory_name": "Vương quốc Anh",
-       "polity_name": "Vương quốc Liên hiệp Anh và Bắc Ireland"
-      },
+      "scene": "quest",
       "scene_picture": {
-       "kind": "crossing",
-       "setting": "western_street",
-       "era": "modern",
-       "costume": "western_modern",
+       "kind": "afterlife",
        "time": "day",
-       "season": "spring",
-       "weather": "clear",
        "props": [
-        "hearth"
+        "altar"
        ],
+       "realm": "paradise",
        "soul": {
         "role": "heaven_host",
         "rank": "saved",
         "rank_no": 1,
         "ranks": 3
-       },
-       "ghostly": true
+       }
       }
      },
      "stats": {
@@ -34434,13 +34400,11 @@
       "par_sing",
       "par_intercede",
       "par_forgive",
-      "par_visit_purgatory",
-      "par_gate",
       "watch_living"
      ],
      "realm": {
       "depth": 0,
-      "grace": 52,
+      "grace": 50,
       "memory": 0,
       "power": 10,
       "sin": 40,
@@ -34450,6 +34414,10 @@
      "realm_id": "paradise",
      "scene_picture": {
       "kind": "afterlife",
+      "time": "day",
+      "props": [
+       "altar"
+      ],
       "realm": "paradise",
       "soul": {
        "role": "heaven_host",
@@ -34460,12 +34428,12 @@
      }
     }
    ],
-   "choice": "share_warm",
+   "choice": "say_name",
    "result": [
     {
-     "event_id": "crossing:heaven_host_table_grace",
-     "title": "Lời tạ ơn trước bữa cơm",
-     "text": "Bạn chẳng làm gì, chỉ đứng đó. Bát canh loãng ấy bốc khói ấm hơn mọi bữa tiệc trên Thiên Đàng.",
+     "event_id": "quest:first_lessons:names_in_light",
+     "title": "Những cái tên trong ánh sáng",
+     "text": "Cái tên cất lên, vòng ngồi lặng đi. Có người gật đầu như thể cũng biết người ấy.",
      "effects": [
       {
        "stat": "grace",
@@ -34507,24 +34475,18 @@
       }
      ],
      "decision": {
-      "event_id": "quest:heaven_host_bread_and_grace:heaven_host_table_after",
-      "title": "Trở về sau bữa cơm",
-      "text": "Bạn trở lại Thiên Đàng với hơi ấm của gian bếp còn vương trên áo. Một linh hồn mới đến đang ngồi một mình, chưa quen chỗ này.",
+      "event_id": "quest:guardian_watch:assignment",
+      "title": "Lời giao việc",
+      "text": "Một tổng lãnh thiên thần trao cho bạn tên một đứa trẻ vừa chào đời. Ngài dặn nhiệm vụ này kéo dài lắm, mà phần lớn thời gian chẳng có chuyện gì xảy ra đâu.",
       "choices": [
        {
-        "id": "sit",
-        "label": "Ngồi xuống kể cho người ấy nghe bữa cơm vừa thấy",
-        "risk": "",
-        "effects": [
-         {
-          "key": "grace",
-          "direction": 1
-         }
-        ]
+        "id": "accept",
+        "label": "Nhận lời trân trọng",
+        "risk": ""
        },
        {
-        "id": "leave",
-        "label": "Để người ấy yên tĩnh làm quen",
+        "id": "ask_more",
+        "label": "Hỏi xem được phép làm gì",
         "risk": ""
        }
       ],
@@ -34532,6 +34494,9 @@
       "scene_picture": {
        "kind": "afterlife",
        "time": "day",
+       "props": [
+        "altar"
+       ],
        "realm": "paradise",
        "soul": {
         "role": "heaven_host",
@@ -34614,13 +34579,11 @@
       "par_sing",
       "par_intercede",
       "par_forgive",
-      "par_visit_purgatory",
-      "par_gate",
       "watch_living"
      ],
      "realm": {
       "depth": 0,
-      "grace": 56,
+      "grace": 54,
       "memory": 0,
       "power": 10,
       "sin": 40,
@@ -34631,6 +34594,9 @@
      "scene_picture": {
       "kind": "afterlife",
       "time": "day",
+      "props": [
+       "altar"
+      ],
       "realm": "paradise",
       "soul": {
        "role": "heaven_host",
@@ -34641,16 +34607,16 @@
      }
     }
    ],
-   "choice": "sit",
+   "choice": "accept",
    "result": [
     {
-     "event_id": "quest:heaven_host_bread_and_grace:heaven_host_table_after",
-     "title": "Trở về sau bữa cơm",
-     "text": "Người mới lặng im nghe rồi bật cười. Có lẽ ai cũng nhớ một bữa cơm như thế.",
+     "event_id": "quest:guardian_watch:assignment",
+     "title": "Lời giao việc",
+     "text": "Ngài gật đầu để bạn đi. Bạn nhẩm kỹ cái tên ấy trước khi bước xuống.",
      "effects": [
       {
        "stat": "grace",
-       "delta": 2
+       "delta": 1
       }
      ]
     }
@@ -34670,10 +34636,67 @@
        "tone": "good"
       },
       {
-       "event_id": "gate",
-       "text": "Một cánh cửa mở ra giữa muôn vệt sáng; tiếng chuông từ xa vọng lại, gọi bạn trở về cõi sống."
+       "event_id": "am_paradise_far_bell",
+       "text": "Một tiếng chuông xa ngân lên, lâu hơn mọi tiếng chuông bạn từng nghe dưới trần gian.",
+       "kind": "moment",
+       "tone": "plain"
+      },
+      {
+       "event_id": "am_paradise_cloud_field",
+       "text": "Bạn ngồi giữa cánh đồng mây, đếm mãi những đàn chim bay qua không dứt.",
+       "kind": "moment",
+       "tone": "plain"
       }
      ],
+     "decision": {
+      "event_id": "crossing:guardian_child",
+      "title": "Bên chiếc nôi",
+      "text": "Bạn đứng giữa dương gian năm 1987, ở Vương quốc Anh, dưới thời Vương quốc Liên hiệp Anh và Bắc Ireland. Đứa trẻ nằm ngủ trong nôi, người mẹ ngồi canh bên cạnh đã gục đầu thiếp đi vì mệt.",
+      "choices": [
+       {
+        "id": "keep_watch",
+        "label": "Đứng canh suốt đêm",
+        "risk": ""
+       },
+       {
+        "id": "soothe",
+        "label": "Đặt tay lên trán đứa trẻ",
+        "risk": "",
+        "effects": [
+         {
+          "key": "grace",
+          "direction": 1
+         }
+        ]
+       }
+      ],
+      "scene": "crossing",
+      "mortal": {
+       "year": 1987,
+       "territory": "uk",
+       "territory_name": "Vương quốc Anh",
+       "polity_name": "Vương quốc Liên hiệp Anh và Bắc Ireland"
+      },
+      "scene_picture": {
+       "kind": "crossing",
+       "setting": "western_street",
+       "era": "modern",
+       "costume": "western_modern",
+       "time": "night",
+       "season": "autumn",
+       "weather": "clear",
+       "props": [
+        "hearth"
+       ],
+       "soul": {
+        "role": "heaven_host",
+        "rank": "guardian",
+        "rank_no": 2,
+        "ranks": 3
+       },
+       "ghostly": true
+      }
+     },
      "stats": {
       "health": 0,
       "happiness": 0,
@@ -34686,9 +34709,10 @@
       "underworld": 0,
       "devotion": 0
      },
-     "afterlife_money": 148,
+     "afterlife_money": 152,
      "afterlife_income": {
-      "offerings": 16
+      "offerings": 16,
+      "role": 4
      },
      "skills": null,
      "living": [
@@ -34741,9 +34765,16 @@
        "contact": 1971
       }
      ],
+     "open_pursuits": [
+      "par_contemplate",
+      "par_sing",
+      "par_intercede",
+      "par_forgive",
+      "watch_living"
+     ],
      "realm": {
       "depth": 0,
-      "grace": 58,
+      "grace": 57,
       "memory": 0,
       "power": 10,
       "sin": 40,
@@ -34763,7 +34794,1005 @@
      }
     }
    ],
-   "action": "pursuit:8:par_gate:"
+   "choice": "keep_watch",
+   "result": [
+    {
+     "event_id": "crossing:guardian_child",
+     "title": "Bên chiếc nôi",
+     "text": "Bạn chẳng làm gì cả, chỉ đứng đó tới lúc trời sáng. Đứa trẻ trở mình rồi ngủ yên.",
+     "effects": [
+      {
+       "stat": "grace",
+       "delta": 1
+      },
+      {
+       "stat": "spirit",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "stage": "afterlife",
+   "years": [
+    {
+     "year": 10,
+     "age": 10,
+     "entries": [
+      {
+       "event_id": "offering",
+       "text": "Năm nay con cháu dâng hương, Phụng tự của bạn tăng thêm 6.",
+       "kind": "system",
+       "tone": "good"
+      },
+      {
+       "event_id": "realm_years",
+       "text": "Bạn đã ở Thiên Đàng được 10 năm.",
+       "kind": "system",
+       "tone": "plain"
+      },
+      {
+       "event_id": "am_paradise_prayer_below",
+       "text": "Từ rất thấp, một lời cầu nguyện nhỏ như hơi thở vọng lên. Bạn không biết của ai, nhưng bạn đáp lại.",
+       "kind": "moment",
+       "tone": "good"
+      },
+      {
+       "event_id": "am_christian_w3_par_morning_psalm",
+       "text": "Sáng nay có người cất tiếng hát một bài thánh vịnh cũ. Bạn nhận ra mình thuộc từng chữ mà chưa hề học.",
+       "effects": [
+        {
+         "stat": "spirit",
+         "delta": 1
+        }
+       ],
+       "kind": "moment",
+       "tone": "good"
+      }
+     ],
+     "decision": {
+      "event_id": "quest:guardian_watch:dilemma",
+      "title": "Con đường bên bờ vực",
+      "text": "Nhiều năm sau, người bạn trông nom sắp đưa ra quyết định mà bạn biết chắc sẽ làm họ đau khổ. Bạn không được phép ngăn cản, chỉ có thể thì thầm.",
+      "choices": [
+       {
+        "id": "whisper_warn",
+        "label": "Thì thầm cảnh báo",
+        "risk": ""
+       },
+       {
+        "id": "stay_silent",
+        "label": "Im lặng đứng cạnh",
+        "risk": ""
+       }
+      ],
+      "scene": "quest",
+      "scene_picture": {
+       "kind": "afterlife",
+       "time": "night",
+       "weather": "rain",
+       "realm": "paradise",
+       "soul": {
+        "role": "heaven_host",
+        "rank": "guardian",
+        "rank_no": 2,
+        "ranks": 3
+       }
+      }
+     },
+     "stats": {
+      "health": 0,
+      "happiness": 0,
+      "relations": 0,
+      "knowledge": 0,
+      "wealth": 0,
+      "power": 0,
+      "renown": 0,
+      "heat": 0,
+      "underworld": 0,
+      "devotion": 0
+     },
+     "afterlife_money": 171,
+     "afterlife_income": {
+      "offerings": 15,
+      "role": 4
+     },
+     "skills": null,
+     "living": [
+      {
+       "id": 1,
+       "name": "Kathleen Wilson",
+       "birth_name": {
+        "display": "Kathleen Wilson",
+        "given": "Kathleen",
+        "surname": "Wilson"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "role": "child",
+       "age": 62,
+       "alive": true,
+       "attachment": 55,
+       "loyalty": 82,
+       "money": 13095.371125785077,
+       "wealth": 8,
+       "inherited_money": 643.4906127073759,
+       "generation": 1,
+       "apart": true,
+       "met": 1925,
+       "contact": 1942
+      },
+      {
+       "id": 2,
+       "name": "Joan Wilson",
+       "birth_name": {
+        "display": "Joan Wilson",
+        "given": "Joan",
+        "surname": "Wilson"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "role": "child",
+       "age": 61,
+       "alive": true,
+       "attachment": 64,
+       "loyalty": 88,
+       "money": 12683.859273362319,
+       "wealth": 7,
+       "inherited_money": 643.4906127073759,
+       "generation": 1,
+       "apart": true,
+       "met": 1926,
+       "contact": 1971
+      }
+     ],
+     "open_pursuits": [
+      "par_contemplate",
+      "par_sing",
+      "par_intercede",
+      "par_forgive",
+      "watch_living"
+     ],
+     "realm": {
+      "depth": 0,
+      "grace": 60,
+      "memory": 0,
+      "power": 10,
+      "sin": 40,
+      "spirit": 73,
+      "veneration": 60
+     },
+     "realm_id": "paradise",
+     "scene_picture": {
+      "kind": "afterlife",
+      "time": "night",
+      "weather": "rain",
+      "realm": "paradise",
+      "soul": {
+       "role": "heaven_host",
+       "rank": "guardian",
+       "rank_no": 2,
+       "ranks": 3
+      }
+     }
+    }
+   ],
+   "choice": "whisper_warn",
+   "result": [
+    {
+     "event_id": "quest:guardian_watch:dilemma",
+     "title": "Con đường bên bờ vực",
+     "text": "Người ấy khựng lại một nhịp, ngơ ngác như vừa nghe tiếng ai gọi. Rồi họ vẫn bước tiếp.",
+     "effects": [
+      {
+       "stat": "grace",
+       "delta": 1
+      },
+      {
+       "stat": "spirit",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "stage": "afterlife",
+   "years": [
+    {
+     "year": 11,
+     "age": 11,
+     "entries": [
+      {
+       "event_id": "offering",
+       "text": "Năm nay con cháu dâng hương, Phụng tự của bạn tăng thêm 6.",
+       "kind": "system",
+       "tone": "good"
+      },
+      {
+       "event_id": "am_paradise_envy_song",
+       "text": "Bạn bắt gặp mình đang so đo với một linh hồn hát hay hơn. Bạn lặng lẽ thấy xấu hổ, rồi lại thấy nhẹ.",
+       "kind": "moment",
+       "tone": "hard"
+      }
+     ],
+     "decision": {
+      "event_id": "quest:guardian_watch:outcome",
+      "title": "Mùa gặt muộn",
+      "text": "Nhiều năm sau, người bạn trông nom ngồi bên cửa sổ, tóc đã điểm bạc, mỉm cười với nỗi buồn đã ngả màu ấm áp. Bạn biết mình đã làm tròn phận sự người giữ cửa.",
+      "choices": [
+       {
+        "id": "rest",
+        "label": "Ngồi xuống bên người ấy",
+        "risk": "",
+        "effects": [
+         {
+          "key": "grace",
+          "direction": 1
+         }
+        ]
+       }
+      ],
+      "scene": "quest",
+      "scene_picture": {
+       "kind": "afterlife",
+       "time": "day",
+       "realm": "paradise",
+       "soul": {
+        "role": "heaven_host",
+        "rank": "guardian",
+        "rank_no": 2,
+        "ranks": 3
+       }
+      }
+     },
+     "stats": {
+      "health": 0,
+      "happiness": 0,
+      "relations": 0,
+      "knowledge": 0,
+      "wealth": 0,
+      "power": 0,
+      "renown": 0,
+      "heat": 0,
+      "underworld": 0,
+      "devotion": 0
+     },
+     "afterlife_money": 188,
+     "afterlife_income": {
+      "offerings": 13,
+      "role": 4
+     },
+     "skills": null,
+     "living": [
+      {
+       "id": 1,
+       "name": "Kathleen Wilson",
+       "birth_name": {
+        "display": "Kathleen Wilson",
+        "given": "Kathleen",
+        "surname": "Wilson"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "role": "child",
+       "age": 63,
+       "alive": true,
+       "attachment": 55,
+       "loyalty": 82,
+       "money": 13095.371125785077,
+       "wealth": 7,
+       "inherited_money": 643.4906127073759,
+       "generation": 1,
+       "apart": true,
+       "met": 1925,
+       "contact": 1942
+      },
+      {
+       "id": 2,
+       "name": "Joan Wilson",
+       "birth_name": {
+        "display": "Joan Wilson",
+        "given": "Joan",
+        "surname": "Wilson"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "role": "child",
+       "age": 62,
+       "alive": true,
+       "attachment": 64,
+       "loyalty": 88,
+       "money": 12683.859273362319,
+       "wealth": 6,
+       "inherited_money": 643.4906127073759,
+       "generation": 1,
+       "apart": true,
+       "met": 1926,
+       "contact": 1971
+      }
+     ],
+     "open_pursuits": [
+      "par_contemplate",
+      "par_sing",
+      "par_intercede",
+      "par_forgive",
+      "watch_living"
+     ],
+     "realm": {
+      "depth": 0,
+      "grace": 63,
+      "memory": 0,
+      "power": 10,
+      "sin": 40,
+      "spirit": 72,
+      "veneration": 66
+     },
+     "realm_id": "paradise",
+     "scene_picture": {
+      "kind": "afterlife",
+      "time": "day",
+      "realm": "paradise",
+      "soul": {
+       "role": "heaven_host",
+       "rank": "guardian",
+       "rank_no": 2,
+       "ranks": 3
+      }
+     }
+    }
+   ],
+   "choice": "rest",
+   "result": [
+    {
+     "event_id": "quest:guardian_watch:outcome",
+     "title": "Mùa gặt muộn",
+     "text": "Người ấy chẳng thấy bạn đâu, nhưng khẽ đưa tay lên má như vừa chạm phải làn gió ấm.",
+     "effects": [
+      {
+       "stat": "grace",
+       "delta": 2
+      },
+      {
+       "stat": "spirit",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "stage": "afterlife",
+   "years": [
+    {
+     "year": 12,
+     "age": 12,
+     "entries": [
+      {
+       "event_id": "offering",
+       "text": "Năm nay con cháu dâng hương, Phụng tự của bạn tăng thêm 6.",
+       "kind": "system",
+       "tone": "good"
+      },
+      {
+       "event_id": "am_paradise_children_laugh",
+       "text": "Tiếng trẻ con cười vọng qua một cánh cửa khép. Bạn mỉm cười mà không cần biết chúng là ai.",
+       "kind": "moment",
+       "tone": "good"
+      }
+     ],
+     "decision": {
+      "event_id": "quest:two_walking:school_gate",
+      "title": "Trước cổng trường",
+      "text": "Người bạn trông nom đã lớn, đứng trước cổng trường, ngần ngại không dám vào vì sợ bị chê cười. Bạn chỉ có thể đứng kề bên.",
+      "choices": [
+       {
+        "id": "warm_back",
+        "label": "Đặt chút hơi ấm lên lưng người ấy",
+        "risk": ""
+       },
+       {
+        "id": "let_be",
+        "label": "Đứng nhìn người ấy tự quyết",
+        "risk": ""
+       }
+      ],
+      "scene": "quest",
+      "scene_picture": {
+       "kind": "afterlife",
+       "time": "day",
+       "realm": "paradise",
+       "soul": {
+        "role": "heaven_host",
+        "rank": "guardian",
+        "rank_no": 2,
+        "ranks": 3
+       }
+      }
+     },
+     "stats": {
+      "health": 0,
+      "happiness": 0,
+      "relations": 0,
+      "knowledge": 0,
+      "wealth": 0,
+      "power": 0,
+      "renown": 0,
+      "heat": 0,
+      "underworld": 0,
+      "devotion": 0
+     },
+     "afterlife_money": 209,
+     "afterlife_income": {
+      "offerings": 17,
+      "role": 4
+     },
+     "skills": null,
+     "living": [
+      {
+       "id": 1,
+       "name": "Kathleen Wilson",
+       "birth_name": {
+        "display": "Kathleen Wilson",
+        "given": "Kathleen",
+        "surname": "Wilson"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "role": "child",
+       "age": 64,
+       "alive": true,
+       "attachment": 55,
+       "loyalty": 82,
+       "money": 13095.371125785077,
+       "wealth": 9,
+       "inherited_money": 643.4906127073759,
+       "generation": 1,
+       "apart": true,
+       "met": 1925,
+       "contact": 1942
+      },
+      {
+       "id": 2,
+       "name": "Joan Wilson",
+       "birth_name": {
+        "display": "Joan Wilson",
+        "given": "Joan",
+        "surname": "Wilson"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "role": "child",
+       "age": 63,
+       "alive": true,
+       "attachment": 64,
+       "loyalty": 88,
+       "money": 12683.859273362319,
+       "wealth": 8,
+       "inherited_money": 643.4906127073759,
+       "generation": 1,
+       "apart": true,
+       "met": 1926,
+       "contact": 1971
+      }
+     ],
+     "open_pursuits": [
+      "par_contemplate",
+      "par_sing",
+      "par_intercede",
+      "par_forgive",
+      "watch_living"
+     ],
+     "realm": {
+      "depth": 0,
+      "grace": 67,
+      "memory": 0,
+      "power": 10,
+      "sin": 40,
+      "spirit": 73,
+      "veneration": 72
+     },
+     "realm_id": "paradise",
+     "scene_picture": {
+      "kind": "afterlife",
+      "time": "day",
+      "realm": "paradise",
+      "soul": {
+       "role": "heaven_host",
+       "rank": "guardian",
+       "rank_no": 2,
+       "ranks": 3
+      }
+     }
+    }
+   ],
+   "choice": "warm_back",
+   "result": [
+    {
+     "event_id": "quest:two_walking:school_gate",
+     "title": "Trước cổng trường",
+     "text": "Người ấy hít một hơi sâu rồi bước qua cổng, vai bớt run.",
+     "effects": [
+      {
+       "stat": "grace",
+       "delta": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "stage": "afterlife",
+   "years": [
+    {
+     "year": 13,
+     "age": 13,
+     "entries": [
+      {
+       "event_id": "offering",
+       "text": "Năm nay con cháu dâng hương, Phụng tự của bạn tăng thêm 6.",
+       "kind": "system",
+       "tone": "good"
+      },
+      {
+       "event_id": "am_paradise_cloud_field",
+       "text": "Bạn ngồi giữa cánh đồng mây, đếm mãi những đàn chim bay qua không dứt.",
+       "kind": "moment",
+       "tone": "plain"
+      },
+      {
+       "event_id": "am_paradise_old_voice",
+       "text": "Có người gọi tên bạn từ cuối hành lang mây, bằng một giọng bạn tưởng đã quên. Bạn đứng nghe cho đến khi tiếng gọi tắt hẳn.",
+       "kind": "moment",
+       "tone": "good"
+      }
+     ],
+     "decision": {
+      "event_id": "quest:two_walking:temptation",
+      "title": "Ngã rẽ của sự dễ dãi",
+      "text": "Một người bạn xấu rủ người bạn trông nom làm một việc nhỏ nhưng chẳng sạch sẽ. Bạn đứng ngay bên, nghe rõ từng lời rủ rê.",
+      "choices": [
+       {
+        "id": "whisper_no",
+        "label": "Thì thầm một lời can",
+        "risk": ""
+       },
+       {
+        "id": "pray_only",
+        "label": "Chỉ lặng lẽ cầu nguyện cho họ",
+        "risk": ""
+       }
+      ],
+      "scene": "quest",
+      "scene_picture": {
+       "kind": "afterlife",
+       "time": "night",
+       "weather": "rain",
+       "realm": "paradise",
+       "soul": {
+        "role": "heaven_host",
+        "rank": "guardian",
+        "rank_no": 2,
+        "ranks": 3
+       }
+      }
+     },
+     "stats": {
+      "health": 0,
+      "happiness": 0,
+      "relations": 0,
+      "knowledge": 0,
+      "wealth": 0,
+      "power": 0,
+      "renown": 0,
+      "heat": 0,
+      "underworld": 0,
+      "devotion": 0
+     },
+     "afterlife_money": 229,
+     "afterlife_income": {
+      "offerings": 16,
+      "role": 4
+     },
+     "skills": null,
+     "living": [
+      {
+       "id": 1,
+       "name": "Kathleen Wilson",
+       "birth_name": {
+        "display": "Kathleen Wilson",
+        "given": "Kathleen",
+        "surname": "Wilson"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "role": "child",
+       "age": 65,
+       "alive": true,
+       "attachment": 55,
+       "loyalty": 82,
+       "money": 13095.371125785077,
+       "wealth": 8,
+       "inherited_money": 643.4906127073759,
+       "generation": 1,
+       "apart": true,
+       "met": 1925,
+       "contact": 1942
+      },
+      {
+       "id": 2,
+       "name": "Joan Wilson",
+       "birth_name": {
+        "display": "Joan Wilson",
+        "given": "Joan",
+        "surname": "Wilson"
+       },
+       "sex": "female",
+       "faith": "christian",
+       "standing": "free",
+       "role": "child",
+       "age": 64,
+       "alive": true,
+       "attachment": 64,
+       "loyalty": 88,
+       "money": 12683.859273362319,
+       "wealth": 8,
+       "inherited_money": 643.4906127073759,
+       "generation": 1,
+       "apart": true,
+       "met": 1926,
+       "contact": 1971
+      }
+     ],
+     "open_pursuits": [
+      "par_contemplate",
+      "par_sing",
+      "par_intercede",
+      "par_forgive",
+      "watch_living"
+     ],
+     "realm": {
+      "depth": 0,
+      "grace": 70,
+      "memory": 0,
+      "power": 10,
+      "sin": 40,
+      "spirit": 73,
+      "veneration": 78
+     },
+     "realm_id": "paradise",
+     "scene_picture": {
+      "kind": "afterlife",
+      "time": "night",
+      "weather": "rain",
+      "realm": "paradise",
+      "soul": {
+       "role": "heaven_host",
+       "rank": "guardian",
+       "rank_no": 2,
+       "ranks": 3
+      }
+     }
+    }
+   ],
+   "choice": "whisper_no",
+   "result": [
+    {
+     "event_id": "quest:two_walking:temptation",
+     "title": "Ngã rẽ của sự dễ dãi",
+     "text": "Người ấy ngập ngừng rồi từ chối, mặt hơi tái. Bạn thấy lòng mình cũng đập thình thịch.",
+     "effects": [
+      {
+       "stat": "grace",
+       "delta": 1
+      },
+      {
+       "stat": "spirit",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "stage": "afterlife",
+   "years": [
+    {
+     "year": 14,
+     "age": 14,
+     "entries": [
+      {
+       "event_id": "offering",
+       "text": "Năm nay con cháu dâng hương, Phụng tự của bạn tăng thêm 6.",
+       "kind": "system",
+       "tone": "good"
+      }
+     ],
+     "decision": {
+      "event_id": "crossing:wedding_morning",
+      "title": "Ngày lễ cưới",
+      "text": "Bạn đứng giữa dương gian năm 1992, ở Vương quốc Anh, dưới thời Vương quốc Liên hiệp Anh và Bắc Ireland. Dorothy Williams, 97 tuổi, đứng trước bàn thờ trong ngày vui, mắt ngoảnh nhìn cửa như đang mong có ai đó tới.",
+      "choices": [
+       {
+        "id": "bless_couple",
+        "label": "Cầu bình an cho đôi tân hôn",
+        "risk": "",
+        "effects": [
+         {
+          "key": "grace",
+          "direction": 1
+         }
+        ]
+       },
+       {
+        "id": "stay_back",
+        "label": "Đứng ở cuối nhà thờ, chỉ lặng ngắm",
+        "risk": ""
+       }
+      ],
+      "scene": "crossing",
+      "mortal": {
+       "year": 1992,
+       "territory": "uk",
+       "territory_name": "Vương quốc Anh",
+       "polity_name": "Vương quốc Liên hiệp Anh và Bắc Ireland",
+       "figure": {
+        "id": 5,
+        "name": "Dorothy Williams",
+        "birth_name": {
+         "display": "Dorothy Williams",
+         "given": "Dorothy",
+         "surname": "Williams"
+        },
+        "sex": "female",
+        "faith": "christian",
+        "standing": "free",
+        "role": "sibling",
+        "age": 97,
+        "alive": true,
+        "attachment": 39,
+        "loyalty": 81,
+        "apart": true,
+        "met": 1900,
+        "contact": 1968
+       }
+      },
+      "scene_picture": {
+       "kind": "crossing",
+       "setting": "western_street",
+       "era": "modern",
+       "costume": "western_modern",
+       "time": "day",
+       "season": "winter",
+       "weather": "rain",
+       "figures": [
+        {
+         "role": "sibling",
+         "age": 97,
+         "sex": "female"
+        }
+       ],
+       "props": [
+        "altar"
+       ],
+       "soul": {
+        "role": "heaven_host",
+        "rank": "guardian",
+        "rank_no": 2,
+        "ranks": 3
+       },
+       "ghostly": true
+      }
+     },
+     "stats": {
+      "health": 0,
+      "happiness": 0,
+      "relations": 0,
+      "knowledge": 0,
+      "wealth": 0,
+      "power": 0,
+      "renown": 0,
+      "heat": 0,
+      "underworld": 0,
+      "devotion": 0
+     },
+     "afterlife_money": 249,
+     "afterlife_income": {
+      "offerings": 16,
+      "role": 4
+     },
+     "skills": null,
+     "open_pursuits": [
+      "par_contemplate",
+      "par_sing",
+      "par_intercede",
+      "par_forgive",
+      "watch_living"
+     ],
+     "realm": {
+      "depth": 0,
+      "grace": 73,
+      "memory": 0,
+      "power": 10,
+      "sin": 40,
+      "spirit": 72,
+      "veneration": 84
+     },
+     "realm_id": "paradise",
+     "scene_picture": {
+      "kind": "afterlife",
+      "realm": "paradise",
+      "soul": {
+       "role": "heaven_host",
+       "rank": "guardian",
+       "rank_no": 2,
+       "ranks": 3
+      }
+     }
+    }
+   ],
+   "choice": "bless_couple",
+   "result": [
+    {
+     "event_id": "crossing:wedding_morning",
+     "title": "Ngày lễ cưới",
+     "text": "Hai người đeo nhẫn cho nhau, bỗng thấy lòng yên lạ lùng giữa tiếng chuông.",
+     "effects": [
+      {
+       "stat": "grace",
+       "delta": 2
+      },
+      {
+       "stat": "spirit",
+       "delta": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "stage": "afterlife",
+   "years": [
+    {
+     "year": 15,
+     "age": 15,
+     "entries": [
+      {
+       "event_id": "offering",
+       "text": "Năm nay con cháu dâng hương, Phụng tự của bạn tăng thêm 6.",
+       "kind": "system",
+       "tone": "good"
+      },
+      {
+       "event_id": "figure_meet",
+       "text": "Bạn gặp Jeremy Wilson."
+      },
+      {
+       "event_id": "am_christian_w3_par_morning_psalm",
+       "text": "Sáng nay có người cất tiếng hát một bài thánh vịnh cũ. Bạn nhận ra mình thuộc từng chữ mà chưa hề học.",
+       "kind": "moment",
+       "tone": "good"
+      },
+      {
+       "event_id": "am_paradise_far_bell",
+       "text": "Một tiếng chuông xa ngân lên, lâu hơn mọi tiếng chuông bạn từng nghe dưới trần gian.",
+       "kind": "moment",
+       "tone": "plain"
+      }
+     ],
+     "decision": {
+      "event_id": "offer:rebirth",
+      "title": "Lời mời luân hồi",
+      "text": "Một sứ giả cầm sổ tìm đến, báo rằng Cửa luân hồi đã sẵn sàng mở cho bạn. Bạn có muốn đi đầu thai không? Bạn đã từ chối 1 lần; từ chối đủ 5 lần thì Cửa luân hồi sẽ không chờ bạn nữa.",
+      "choices": [
+       {
+        "id": "accept",
+        "label": "Đi đầu thai",
+        "risk": ""
+       },
+       {
+        "id": "decline",
+        "label": "Ở lại",
+        "risk": ""
+       }
+      ],
+      "scene_picture": {
+       "kind": "afterlife",
+       "realm": "paradise",
+       "soul": {
+        "role": "heaven_host",
+        "rank": "guardian",
+        "rank_no": 2,
+        "ranks": 3
+       }
+      }
+     },
+     "stats": {
+      "health": 0,
+      "happiness": 0,
+      "relations": 0,
+      "knowledge": 0,
+      "wealth": 0,
+      "power": 0,
+      "renown": 0,
+      "heat": 0,
+      "underworld": 0,
+      "devotion": 0
+     },
+     "afterlife_money": 269,
+     "afterlife_income": {
+      "offerings": 16,
+      "role": 4
+     },
+     "skills": null,
+     "figures": [
+      {
+       "id": 1,
+       "name": "Jeremy Wilson",
+       "birth_name": {
+        "display": "Jeremy Wilson",
+        "given": "Jeremy",
+        "surname": "Wilson"
+       },
+       "sex": "male",
+       "faith": "christian",
+       "standing": "free",
+       "role": "friend",
+       "age": 32,
+       "alive": true,
+       "attachment": 40,
+       "loyalty": 60
+      }
+     ],
+     "open_pursuits": [
+      "par_contemplate",
+      "par_sing",
+      "par_intercede",
+      "par_forgive",
+      "watch_living"
+     ],
+     "realm": {
+      "depth": 0,
+      "grace": 77,
+      "memory": 0,
+      "power": 10,
+      "sin": 40,
+      "spirit": 71,
+      "veneration": 90
+     },
+     "realm_id": "paradise",
+     "scene_picture": {
+      "kind": "afterlife",
+      "realm": "paradise",
+      "soul": {
+       "role": "heaven_host",
+       "rank": "guardian",
+       "rank_no": 2,
+       "ranks": 3
+      }
+     }
+    }
+   ],
+   "choice": "accept",
+   "result": [
+    {
+     "event_id": "offer:rebirth",
+     "title": "Lời mời luân hồi",
+     "text": "Đi đầu thai"
+    },
+    {
+     "event_id": "gate",
+     "text": "Một cánh cửa mở ra giữa muôn vệt sáng; tiếng chuông từ xa vọng lại, gọi bạn trở về cõi sống."
+    }
+   ]
   },
   {
    "stage": "gate",

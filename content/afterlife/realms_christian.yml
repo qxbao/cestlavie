@@ -1,10 +1,10 @@
 # yaml-language-server: $schema=../schema/afterlife.schema.json
 # Realms of Christianity (phase 4b-2), except the nine circles of Hell (hells_christian.yml): Paradise, Purgatory
 # (Catholics only), Limbo (children who died unbaptized) and the aerial toll-houses (the Orthodox Judgment
-# scene). `growth` changes Cosmology stats every year; `to` moves the Soul to another Realm of the same
-# Cosmology; `gate` opens the Rebirth Gate. Source note: docs/game-design.md (Realms of the first Cosmologies);
+# scene). `growth` changes Cosmology stats every year; `moves` are the Sentences and Offers to other Realms of the
+# Cosmology, `rebirth` the Offer of rebirth (ADR 0022). Source note: docs/game-design.md (Realms of the first Cosmologies);
 # common Christian tradition: Heaven, Purgatory, Limbo of the children and the toll-houses of Orthodox
-# teaching (one sin per toll-house). No Realm is final: the Gate is open from every one.
+# teaching (one sin per toll-house). No Realm is final: rebirth is offered from every one.
 realms:
   - id: paradise
     cosmology: christianity
@@ -16,8 +16,6 @@ realms:
       - { id: "par_sing", name: "Hát trong ca đoàn thiên thần", growth: { grace: 1, spirit: 1 }, meets: [{ role: friend, chance: 0.1 }] }
       - { id: "par_intercede", name: "Cầu bầu cho người còn sống", growth: { grace: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
       - { id: "par_forgive", name: "Tha thứ cho người đã làm khổ bạn", growth: { sin: -2, grace: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
-      - { id: "par_visit_purgatory", name: "Xuống thăm các linh hồn đang thanh luyện", to: "purgatory" }
-      - { id: "par_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
       - id: fr_paradise_vineyard
         label: Một gia đình trồng nho êm ấm ở xứ Bourgogne
@@ -67,8 +65,8 @@ realms:
       - { id: "pur_pray", name: "Cầu nguyện và hối cải", paid: true, growth: { sin: -3, spirit: -1, grace: 1 }, meets: [{ role: friend, chance: 0.1 }] }
       - { id: "pur_wait", name: "Nghỉ giữa tro và ánh sáng", growth: { grace: 1, spirit: 1 }, meets: [{ role: patron, chance: 0.08 }] }
       - { id: "pur_complain", name: "Than vãn và đòi công lý", growth: { sin: 2, spirit: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
-      - { id: "pur_to_paradise", name: "Được dẫn vào Thiên Đàng", when: "soul.sin <= 15", to: "paradise" }
-      - { id: "pur_gate", name: "Đến Cửa tái sinh", gate: true }
+    moves:
+      - { to: paradise, kind: offer, when: "soul.sin <= 15", label: "Được dẫn vào Thiên Đàng", text: "Có lời mời bạn đến Thiên Đàng. Bạn có muốn đi không?" }
     gate_options:
       - id: fr_purgatory_parish
         label: Một gia đình ngoan đạo ở một làng nhỏ xứ Bretagne
@@ -109,8 +107,8 @@ realms:
       - { id: "limbo_play", name: "Chơi giữa ánh sáng dịu", default: true, growth: { grace: 1, spirit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "limbo_listen", name: "Nghe người lớn tuổi kể chuyện", growth: { grace: 1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "limbo_wander", name: "Đi tìm lối ra khỏi đồng cỏ", growth: { spirit: -1 }, meets: [{ role: friend, chance: 0.1 }] }
-      - { id: "limbo_to_paradise", name: "Được ánh sáng nhận vào", when: "soul.grace >= 40", to: "paradise" }
-      - { id: "limbo_gate", name: "Đến Cửa tái sinh", gate: true }
+    moves:
+      - { to: paradise, kind: offer, when: "soul.grace >= 40", label: "Được ánh sáng nhận vào", text: "Có lời mời bạn đến Thiên Đàng. Bạn có muốn đi không?" }
     gate_options:
       - id: fr_limbo_village
         label: Một gia đình nông dân hiền lành ở miền Trung nước Pháp
@@ -131,10 +129,10 @@ realms:
       - { id: "toll_repent", name: "Xưng tội trước mỗi trạm", growth: { sin: -3, spirit: -1 }, meets: [{ role: friend, chance: 0.08 }] }
       - { id: "toll_plead", name: "Biện bạch và cãi lại", growth: { sin: 2, spirit: 1 }, meets: [{ role: enemy, chance: 0.1 }] }
       - { id: "toll_prayers", name: "Nhờ lời cầu của người còn sống", growth: { grace: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
-      - { id: "toll_to_paradise", name: "Qua trạm cuối, vào Thiên Đàng", when: "soul.sin <= 25", to: "paradise" }
-      - { id: "toll_fall", name: "Bị quỷ kéo xuống vực", when: "soul.sin >= 62 && soul.sin < 75", to: "circle_3" }
-      - { id: "toll_fall_deep", name: "Bị quỷ lôi xuống tận đáy", when: "soul.sin >= 75", to: "circle_7" }
-      - { id: "toll_gate", name: "Đến Cửa tái sinh", gate: true }
+    moves:
+      - { to: paradise, kind: offer, when: "soul.sin <= 25", label: "Qua trạm cuối, vào Thiên Đàng", text: "Có lời mời bạn đến Thiên Đàng. Bạn có muốn đi không?" }
+      - { to: circle_3, kind: sentence, when: "soul.sin >= 62 && soul.sin < 75", text: "Bản án đã định: bạn bị giải xuống Vòng thứ ba – Mưa lạnh." }
+      - { to: circle_7, kind: sentence, when: "soul.sin >= 75", text: "Bản án đã định: bạn bị giải xuống Vòng thứ bảy – Sông đỏ." }
     gate_options:
       - *g_volga_village
       - *g_parish_north

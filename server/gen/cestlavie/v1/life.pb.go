@@ -3340,7 +3340,6 @@ type PursuitInfo struct {
 	Matters       string                 `protobuf:"bytes,7,opt,name=matters,proto3" json:"matters,omitempty"`                               // the stats and Skills that count, e.g. "Tri thức, Học vấn"
 	Group         string                 `protobuf:"bytes,8,opt,name=group,proto3" json:"group,omitempty"`                                   // the kind it is listed under in the picker
 	LockedReason  string                 `protobuf:"bytes,9,opt,name=locked_reason,json=lockedReason,proto3" json:"locked_reason,omitempty"` // why it cannot be taken now; empty when open
-	Gate          bool                   `protobuf:"varint,10,opt,name=gate,proto3" json:"gate,omitempty"`                                   // an Afterlife Pursuit that leads to the Rebirth Gate
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -3436,13 +3435,6 @@ func (x *PursuitInfo) GetLockedReason() string {
 		return x.LockedReason
 	}
 	return ""
-}
-
-func (x *PursuitInfo) GetGate() bool {
-	if x != nil {
-		return x.Gate
-	}
-	return false
 }
 
 // Something the Life did, recorded neutrally for the Faith to interpret at Judgment.
@@ -8295,7 +8287,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\bLifeFact\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x12\x14\n" +
-	"\x05value\x18\x03 \x01(\tR\x05value\"\x84\x02\n" +
+	"\x05value\x18\x03 \x01(\tR\x05value\"\xfc\x01\n" +
 	"\vPursuitInfo\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x17\n" +
@@ -8305,9 +8297,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\asummary\x18\x06 \x01(\tR\asummary\x12\x18\n" +
 	"\amatters\x18\a \x01(\tR\amatters\x12\x14\n" +
 	"\x05group\x18\b \x01(\tR\x05group\x12#\n" +
-	"\rlocked_reason\x18\t \x01(\tR\flockedReason\x12\x12\n" +
-	"\x04gate\x18\n" +
-	" \x01(\bR\x04gate\"[\n" +
+	"\rlocked_reason\x18\t \x01(\tR\flockedReasonJ\x04\b\n" +
+	"\x10\vR\x04gate\"[\n" +
 	"\x04Deed\x12\x12\n" +
 	"\x04year\x18\x01 \x01(\x05R\x04year\x12\x10\n" +
 	"\x03age\x18\x02 \x01(\x05R\x03age\x12\x12\n" +

@@ -4,9 +4,9 @@
 #
 # A Soul takes up a Role at Judgment when `entry` holds (it sees the Faith, Devotion, Deeds, age and the
 # Realm chosen). Every year the rank's `promote` / `demote` conditions are checked; the top rank has no
-# `promote` and is a reign. `travel` lists the rights of a rank: own (the Role's Realm), cosmology (the other
-# Realms of the Cosmology) and mortal (crossings into the mortal world). A reign ends by the Rebirth Gate,
-# by an Abide Pursuit of the top rank, or by overthrow (a forced Rebirth Gate).
+# `promote` and is a reign. `travel: [mortal]` is the right to cross into the mortal world; between Realms a
+# rank moves only by its own `offers` (an errand, keeping the Role; ADR 0022). A reign ends by accepting a
+# rebirth Offer, by the top rank's Offer to Abide (`abide`), or by overthrow (a forced Rebirth Gate).
 roles:
   - id: underworld_service
     cosmology: underworld
@@ -18,24 +18,25 @@ roles:
       - id: ghost
         name: Cô hồn
         text: Bạn là một hồn ma vô chủ, đi lại trong sương mù mà chưa ai gọi tên.
-        travel: [own, cosmology]
         growth: { merit: 1 }
         promote: soul.merit >= 40
       - id: clerk
         name: Âm sai
         text: Bạn nhận một tấm thẻ đen và trở thành âm sai, chạy việc cho cõi âm.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         growth: { merit: 1 }
         promote: soul.merit >= 75 && soul.essence >= 50
         demote: soul.essence < 30
+        offers:
+          - { to: blessed, kind: offer, when: soul.merit >= 60, label: Lên đường, text: "Cõi phúc cần một âm sai mang sổ lên đối chiếu." }
       - id: yama
         name: Diêm Vương
         text: Cõi âm cúi đầu trước bạn, và ngai vàng đã có chủ.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         pursuits:
           - { id: reign_judge, name: Xử án cho người chết oan, growth: { merit: 2, essence: -1 } }
           - { id: reign_feast, name: Mở tiệc cho quần thần, growth: { merit: -2, essence: 2 } }
-          - { id: reign_abide, name: An trú trên ngai, abide: true }
+        abide: { label: "An trú trên ngai" }
     reign:
       text: Bạn ngồi lên ngai Diêm Vương. Mọi bản án đều qua tay bạn, và những kẻ dòm ngó ngai vàng cũng bắt đầu rình rập.
       abide_text: Bạn ở lại trên ngai, và cõi âm chưa từng đổi chủ. Bạn đã rời khỏi vòng luân hồi.

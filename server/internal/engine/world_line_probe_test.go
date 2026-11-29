@@ -633,8 +633,12 @@ func TestKalpaProbe(t *testing.T) {
 		for range 30 {
 			r.step(t, wlPolicy{})
 		}
+		// Both sides play on to the next decision: an unlogged Advance after the last answer is not part of the log.
+		wlSettle(r.s)
 		want := wlSnapOf(r.s)
-		if got := wlSnapOf(wlReplay(t, r, r.log)); got != want {
+		replayed := wlReplay(t, r, r.log)
+		wlSettle(replayed)
+		if got := wlSnapOf(replayed); got != want {
 			t.Fatalf("seed %d: ReplaySoul is not exact across the Kalpa turn:\n got %s\nwant %s", r.seed, got, want)
 		}
 	})

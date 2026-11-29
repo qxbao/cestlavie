@@ -14,22 +14,21 @@ roles:
       - id: soldier
         name: Thiên binh
         text: Bạn khoác giáp bạc, tay cầm giáo, đứng gác ở Nam Thiên Môn giữa biển mây.
-        travel: [own, cosmology]
         promote: year >= 16 && soul.merit >= 48 && soul.essence >= 35
       - id: general
         name: Thiên tướng
         text: Bạn cầm lệnh kỳ thống lĩnh một đạo thiên binh, đi dẹp yêu ma khắp ba cõi.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         promote: year >= 40 && soul.merit >= 72 && soul.essence >= 35
         demote: soul.essence < 25
       - id: immortal
         name: Tiên quan
         text: Bạn gác giáo khoác áo thụng, giữ một chức quan chẳng cần đến đao kiếm.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         pursuits:
           - { id: "reign_study", name: "Tu luyện trong tĩnh lặng", growth: { merit: 2, essence: 1 } }
           - { id: "reign_arbitrate", name: "Phân xử tranh chấp của chư tiên", growth: { merit: 1, essence: -1 } }
-          - { id: "reign_abide", name: "Ngồi lại giữa mây xanh", abide: true }
+        abide: { label: "Ngồi lại giữa mây xanh" }
     reign:
       text: Bạn lên làm tiên quan, ngồi vững chức vị giữa mây xanh. Sau lưng đã râm ran lời ganh ghét, có kẻ đang thảo tấu chương hòng hạ bệ bạn.
       abide_text: Bạn ngồi xuống giữa tầng mây, chẳng đứng dậy nữa, tựa ngọn núi biết thở. Bạn đã rời khỏi vòng luân hồi.

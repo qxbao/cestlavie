@@ -107,8 +107,8 @@ type JudgmentEnv struct {
 	Realm string `expr:"realm"`
 }
 
-// RealmPursuit is a Realm-specific Pursuit. It grows Cosmology stats every year; To moves the Soul to
-// another Realm of the same Cosmology, Gate opens the Rebirth Gate.
+// RealmPursuit is a Realm-specific Pursuit. It grows Cosmology stats every year, earns and meets Figures; it never
+// moves the Soul, opens the Rebirth Gate or Abides (ADR 0022: the Afterlife does that by Sentences and Offers).
 type RealmPursuit struct {
 	ID      string         `yaml:"id"`
 	Name    string         `yaml:"name"`
@@ -117,16 +117,114 @@ type RealmPursuit struct {
 	Paid    bool           `yaml:"paid"`   // earns the Cosmology's Pursuit pay when practiced
 	Growth  map[string]int `yaml:"growth"` // Cosmology stat deltas per year
 	Meets   []Meet         `yaml:"meets"`  // inhabitants and factions met, as Figures
-	To      string         `yaml:"to"`
-	Gate    bool           `yaml:"gate"`
-	// Abide leaves the Cycle for good (only a Pursuit of a top rank can: Abiding on the throne).
-	Abide bool `yaml:"abide"`
 	// Summary and Locked are optional player-facing overrides; without them the picker derives the line from
-	// the Pursuit's growth, travel, Gate and `when` (ui-design §10).
+	// the Pursuit's growth and `when` (ui-design §10).
 	Summary string `yaml:"summary"`
 	Locked  string `yaml:"locked"`
 
 	program *vm.Program
+}
+
+// Kinds of a Realm move (ADR 0022).
+const (
+	MoveSentence = "sentence" // the Soul is moved at once when the condition holds
+	MoveOffer    = "offer"    // the Soul is asked and may decline; the Offer comes again `every` years
+)
+
+// Offer defaults (ADR 0022).
+const (
+	DefaultOfferEvery      = 10 // years between two asks of a declined Offer
+	DefaultRebirthAfter    = 5  // the first rebirth Offer comes no earlier than this Afterlife year
+	DefaultRebirthRefusals = 5  // declined rebirth Offers before the Gate is forced
+)
+
+// Move is a way the Afterlife moves a Soul from a Realm to another of the same Cosmology: a Sentence or an Offer.
+// A rank's Offers (Rank.Offers) have the same shape and are always Offers.
+type Move struct {
+	To    string `yaml:"to"`
+	Kind  string `yaml:"kind"`
+	When  string `yaml:"when"`  // expr over Env; a Sentence needs one, an Offer without one is always made
+	Every int    `yaml:"every"` // Offers: years between two asks (0 = DefaultOfferEvery)
+	After int    `yaml:"after"` // Offers: years the Soul spends in the Realm before the first ask (0 = at once)
+	// Text is the line of a Sentence, or the text of an Offer's card; Label the accept button of an Offer.
+	Text  string `yaml:"text"`
+	Label string `yaml:"label"`
+
+	program *vm.Program
+}
+
+// Holds reports whether the move's condition holds in env (always, without one).
+func (m *Move) Holds(env Env) bool { return whenHolds(m.program, env) }
+
+// Interval is the years between two asks of the Offer.
+func (m *Move) Interval() int { return cmpOr(m.Every, DefaultOfferEvery) }
+
+// RebirthOffer says when a Realm offers the Soul rebirth: once When holds, no earlier than After Afterlife years,
+// then every Every years; after Refusals declines the Gate is forced.
+type RebirthOffer struct {
+	When     string `yaml:"when"`
+	After    int    `yaml:"after"`
+	Every    int    `yaml:"every"`
+	Refusals int    `yaml:"refusals"`
+
+	program *vm.Program
+}
+
+// Holds reports whether the Realm offers rebirth in env (its `when`; the year rules are the engine's).
+func (r *RebirthOffer) Holds(env Env) bool { return whenHolds(r.program, env) }
+
+// Start is the first Afterlife year the Offer may come.
+func (r *RebirthOffer) Start() int { return cmpOr(r.After, DefaultRebirthAfter) }
+
+// Interval is the years between two asks.
+func (r *RebirthOffer) Interval() int { return cmpOr(r.Every, DefaultOfferEvery) }
+
+// Limit is the declines before the Gate is forced.
+func (r *RebirthOffer) Limit() int { return cmpOr(r.Refusals, DefaultRebirthRefusals) }
+
+// AbideOffer is the Offer to leave the Cycle for good from a Realm (the Pure Land) or a reigning throne.
+type AbideOffer struct {
+	When  string `yaml:"when"`
+	Every int    `yaml:"every"`
+	After int    `yaml:"after"` // years the Soul spends in its current Realm before the first ask (0 = at once)
+	Label string `yaml:"label"` // the accept button
+
+	program *vm.Program
+}
+
+// Holds reports whether the Offer to Abide is made in env.
+func (o *AbideOffer) Holds(env Env) bool { return whenHolds(o.program, env) }
+
+// Interval is the years between two asks.
+func (o *AbideOffer) Interval() int { return cmpOr(o.Every, DefaultOfferEvery) }
+
+// whenHolds runs a compiled `when`; a missing one always holds.
+func whenHolds(p *vm.Program, env Env) bool {
+	if p == nil {
+		return true
+	}
+	out, err := expr.Run(p, env)
+	ok, _ := out.(bool)
+	return err == nil && ok
+}
+
+func cmpOr(v, def int) int {
+	if v > 0 {
+		return v
+	}
+	return def
+}
+
+// compileWhen compiles a `when` over Env; an empty one is nil (always holds).
+func compileWhen(when string, bad func(string, ...any)) *vm.Program {
+	if when == "" {
+		return nil
+	}
+	prog, err := expr.Compile(when, expr.Env(Env{}), expr.AsBool())
+	if err != nil {
+		bad("when expression %q is invalid: %v", when, err)
+	}
+	return prog
 }
 
 // GateOption is one concrete rebirth option of a Rebirth Gate.
@@ -159,9 +257,13 @@ type Realm struct {
 	Imprint string `yaml:"imprint"`
 	// Depth (optional) is the level of the Realm in its Cosmology, e.g. 1–18 of the hell levels; 0 = not layered.
 	Depth int `yaml:"depth"`
-	// AbideText (optional) is shown when a Soul leaves the Cycle from this Realm: a Realm Pursuit may
-	// Abide (e.g. the Pure Land) only with it and a `when` condition.
-	AbideText string `yaml:"abide_text"`
+	// Moves are the Sentences and Offers that take the Soul to other Realms of the Cosmology, checked every year.
+	Moves []Move `yaml:"moves"`
+	// Rebirth says when the Realm offers rebirth.
+	Rebirth RebirthOffer `yaml:"rebirth"`
+	// Abide (optional) is the Offer to leave the Cycle from this Realm; AbideText is shown when it is accepted.
+	Abide     *AbideOffer `yaml:"abide"`
+	AbideText string      `yaml:"abide_text"`
 }
 
 // Imprint is what an Afterlife leaves on a Soul: it lasts Lives Lives, then fades.
@@ -193,9 +295,22 @@ type Texts struct {
 	Dissolution      string `yaml:"dissolution"`
 	GateTitle        string `yaml:"gate_title"`
 	GateText         string `yaml:"gate_text"`
-	GateStay         string `yaml:"gate_stay"` // label of the choice to stay in the Realm
-	ImprintTitle     string `yaml:"imprint_title"`
-	ImprintText      string `yaml:"imprint_text"` // the drop-one choice when a fourth Imprint arrives
+	GateStay         string `yaml:"gate_stay"` // label of the choice to stay in the Realm (a declined rebirth Offer)
+	// The Offers (ADR 0022): the rebirth Offer's card, its accept button, the decline button of every Offer, the
+	// line of a Gate forced after too many declines, the title of an Offer to Abide, and the card of the way back
+	// from a Role's errand ("%s" is the Role's Realm).
+	RebirthTitle  string `yaml:"rebirth_title"`
+	RebirthText   string `yaml:"rebirth_text"`
+	RebirthAccept string `yaml:"rebirth_accept"`
+	OfferDecline  string `yaml:"offer_decline"`
+	OfferDeclined string `yaml:"offer_declined"` // the line of a declined Offer
+	RebirthForced string `yaml:"rebirth_forced"`
+	RebirthCount  string `yaml:"rebirth_count"` // added to the rebirth Offer once declined: "%d" declines so far, "%d" the limit
+	AbideTitle    string `yaml:"abide_title"`
+	ReturnText    string `yaml:"return_text"`
+	ReturnLabel   string `yaml:"return_label"`
+	ImprintTitle  string `yaml:"imprint_title"`
+	ImprintText   string `yaml:"imprint_text"` // the drop-one choice when a fourth Imprint arrives
 }
 
 // Afterlife is all Afterlife content.
@@ -400,7 +515,8 @@ func (b *Bundle) loadAfterlife(files map[string][]byte, add func(file string, er
 		add("afterlife/", errors.New("memory.name is required (the shared past-life memory stat)"))
 	}
 	if t := a.Texts; !hasTexts || slices.Contains([]string{t.JudgmentTitle, t.JudgmentContinue, t.DissolutionTitle,
-		t.Dissolution, t.GateTitle, t.GateText, t.GateStay, t.ImprintTitle, t.ImprintText}, "") {
+		t.Dissolution, t.GateTitle, t.GateText, t.GateStay, t.ImprintTitle, t.ImprintText, t.RebirthTitle, t.RebirthText,
+		t.RebirthAccept, t.OfferDecline, t.OfferDeclined, t.RebirthForced, t.RebirthCount, t.AbideTitle, t.ReturnText, t.ReturnLabel}, "") {
 		add("afterlife/", errors.New("texts: every scene text must be given"))
 	}
 	for _, i := range a.Imprints {
@@ -518,16 +634,9 @@ func (b *Bundle) checkCosmology(a *Afterlife, c *Cosmology, bad func(error)) {
 	f("has no Realm")
 }
 
-// checkPursuit validates what every Realm Pursuit has in common (those of a Realm and those of a rank);
-// from is the Realm a travel Pursuit starts in ("" for a rank Pursuit, which can start anywhere).
-func checkPursuit(a *Afterlife, p *RealmPursuit, cosmo *Cosmology, from string, pf func(string, ...any)) {
-	if p.When != "" {
-		prog, err := expr.Compile(p.When, expr.Env(Env{}), expr.AsBool())
-		if err != nil {
-			pf("when expression %q is invalid: %v", p.When, err)
-		}
-		p.program = prog
-	}
+// checkPursuit validates what every Realm Pursuit has in common (those of a Realm and those of a rank).
+func checkPursuit(p *RealmPursuit, cosmo *Cosmology, pf func(string, ...any)) {
+	p.program = compileWhen(p.When, pf)
 	if cosmo != nil {
 		for s := range p.Growth {
 			if !slices.Contains(cosmo.StatIDs(), s) {
@@ -535,22 +644,36 @@ func checkPursuit(a *Afterlife, p *RealmPursuit, cosmo *Cosmology, from string, 
 			}
 		}
 	}
-	if p.To != "" {
-		if p.Gate || p.Abide {
-			pf("cannot both travel and open the Gate or Abide")
-		}
-		if to := a.Realm(p.To); to == nil || (cosmo != nil && to.Cosmology != cosmo.ID) || to.ID == from {
-			pf("travel to %q must lead to another Realm of the same Cosmology", p.To)
-		}
-	}
-	if p.Gate && p.Abide {
-		pf("cannot both open the Gate and Abide")
-	}
 	for _, m := range p.Meets {
 		if !slices.Contains(addableRoles, m.Role) || m.Chance < 0 || m.Chance > 1 {
 			pf("meets: role %q or chance %v is invalid", m.Role, m.Chance)
 		}
 	}
+}
+
+// checkMove validates a Realm move or a rank's Offer; from is the Realm it starts in ("" for a rank's Offer).
+func checkMove(a *Afterlife, m *Move, cosmo *Cosmology, from string, offerOnly bool, mf func(string, ...any)) {
+	if to := a.Realm(m.To); to == nil || (cosmo != nil && to.Cosmology != cosmo.ID) || to.ID == from {
+		mf("must lead to another Realm of the same Cosmology")
+	}
+	switch {
+	case m.Kind == MoveOffer:
+		if m.Text == "" || m.Label == "" {
+			mf("an Offer needs a text and a label")
+		}
+	case m.Kind == MoveSentence && !offerOnly:
+		if m.When == "" || m.Text == "" {
+			mf("a Sentence needs a `when` and a text")
+		}
+	case offerOnly:
+		mf("kind %q must be %q", m.Kind, MoveOffer)
+	default:
+		mf("kind %q must be %q or %q", m.Kind, MoveOffer, MoveSentence)
+	}
+	if m.Every < 0 || m.After < 0 {
+		mf("every and after must not be negative")
+	}
+	m.program = compileWhen(m.When, mf)
 }
 
 func (b *Bundle) checkRealm(a *Afterlife, r *Realm, bad func(error)) {
@@ -583,20 +706,34 @@ func (b *Bundle) checkRealm(a *Afterlife, r *Realm, bad func(error)) {
 		seen[p.ID] = true
 		if p.Default {
 			defaults++
-			if p.When != "" || p.To != "" || p.Gate {
-				pf("the default Pursuit must be always available and neither travel nor open the Gate")
+			if p.When != "" {
+				pf("the default Pursuit must be always available")
 			}
 		}
-		if p.Abide && (p.When == "" || r.AbideText == "") {
-			pf("a Realm Pursuit can Abide only with a `when` condition and the Realm's abide_text")
-		}
-		checkPursuit(a, p, cosmo, r.ID, pf)
+		checkPursuit(p, cosmo, pf)
 	}
 	if defaults != 1 {
 		f("exactly one Pursuit must be the default, found %d", defaults)
 	}
-	if !slices.ContainsFunc(r.Pursuits, func(p RealmPursuit) bool { return p.Gate }) {
-		f("needs a Pursuit that opens the Rebirth Gate")
+	targets := map[string]bool{}
+	for i := range r.Moves {
+		m := &r.Moves[i]
+		checkMove(a, m, cosmo, r.ID, false, func(format string, args ...any) { f("move to %q: "+format, append([]any{m.To}, args...)...) })
+		if m.Kind == MoveOffer && targets[m.To] {
+			f("move to %q: one Offer per target Realm", m.To)
+		}
+		targets[m.To] = targets[m.To] || m.Kind == MoveOffer
+	}
+	rb := &r.Rebirth
+	if rb.After < 0 || rb.Every < 0 || rb.Refusals < 0 {
+		f("rebirth: after, every and refusals must not be negative")
+	}
+	rb.program = compileWhen(rb.When, func(format string, args ...any) { f("rebirth: "+format, args...) })
+	if o := r.Abide; o != nil {
+		if r.AbideText == "" || o.Label == "" || o.Every < 0 || o.After < 0 {
+			f("abide: an Offer to Abide needs a label and the Realm's abide_text")
+		}
+		o.program = compileWhen(o.When, func(format string, args ...any) { f("abide: "+format, args...) })
 	}
 
 	free := 0

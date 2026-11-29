@@ -16,8 +16,6 @@ export function PathCard({ life, open, age, busy, onChange, children }: {
   const pursuits = life.pursuits ?? [];
   const main = pursuits.find((p) => p.id === life.pursuitMain);
   const second = pursuits.find((p) => p.id === life.pursuitSecondary);
-  // In the Afterlife the way to the Rebirth Gate is a button of its own, not a row deep in the picker.
-  const gate = stageOf(life) === "life" ? undefined : pursuits.find((p) => p.gate && p.available && p.id !== life.pursuitMain);
   return (
     <section aria-label={play.path.title} className="panel space-y-3 p-4">
       <h2 className="panel-title"><Icon name="path" className="panel-icon" />{play.path.title}</h2>
@@ -26,12 +24,6 @@ export function PathCard({ life, open, age, busy, onChange, children }: {
         {second && <span className="text-sm text-fg-2">{s.alongside(second.name.toLocaleLowerCase("vi"))}</span>}
       </p>
       {main?.summary && <p className="text-sm">{main.summary}</p>}
-      {gate && (
-        <button type="button" className="btn btn-primary w-full" disabled={busy} onClick={() => onChange(gate.id, "")}
-          title={gate.summary}>
-          {gate.name}
-        </button>
-      )}
       <button type="button" className="btn btn-outline w-full" disabled={busy} onClick={() => setChoosing(true)}>
         {s.change}
       </button>

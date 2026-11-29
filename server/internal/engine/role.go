@@ -177,19 +177,12 @@ func (a *Afterlife) pursuit(id string) *content.RealmPursuit {
 	return nil
 }
 
-// available reports whether the Soul can take the Pursuit now: its condition holds and, for a trip to
-// another Realm, the rank has the right to travel there.
+// available reports whether the Soul can take the Pursuit now: its condition holds.
 func (a *Afterlife) available(p *content.RealmPursuit) bool {
 	if p.ID == content.WatchPursuit {
 		return a.canWatch()
 	}
-	if !p.Available(a.env()) {
-		return false
-	}
-	if p.To == "" || a.role == nil {
-		return true
-	}
-	return p.To == a.role.Realm || a.role.Ranks[a.rank].Can(content.TravelCosmology)
+	return p.Available(a.env())
 }
 
 // rankYear applies the growth of the rank for one year.
@@ -247,8 +240,11 @@ func (a *Afterlife) enterRank(y *Year, event string) {
 }
 
 // forcedImprint is the mark of the forced Rebirth Gate the Afterlife ended in: the second death's, or the
-// fall of an overthrown ruler's (content-defined, possibly none).
+// fall of an overthrown ruler's (content-defined, possibly none); a Gate forced after declined Offers leaves none.
 func (a *Afterlife) forcedImprint() string {
+	if a.expelled {
+		return ""
+	}
 	if a.overthrown {
 		return a.role.Reign.Overthrow.Imprint
 	}
@@ -258,7 +254,7 @@ func (a *Afterlife) forcedImprint() string {
 // questCard plays the quest line for the year: it starts the first quest that opens (one at a time) and
 // raises the card of the step waiting. It reports whether a card is now pending (the year is sealed).
 func (a *Afterlife) questCard(y *Year) bool {
-	if a.role == nil {
+	if a.role == nil || a.errand { // away on an errand: the Role's quests wait until the Soul is home
 		return false
 	}
 	var st *questState

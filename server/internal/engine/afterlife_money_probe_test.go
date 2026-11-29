@@ -135,7 +135,7 @@ func TestAfterlifeMoneyProbe(t *testing.T) {
 		main, _ := idle.s.Afterlife().Pursuit()
 		idleGain := firstAfterlifeMoneyGain(t, idle)
 		for _, p := range idle.s.Afterlife().Realm().Pursuits {
-			if p.ID == main || p.To != "" || p.Gate || p.Abide {
+			if p.ID == main {
 				continue
 			}
 			work := open(t, "rich", "underworld")
@@ -295,9 +295,7 @@ func payAfterlifeOption(t *testing.T, d *driver, payment afterlifePayment) {
 		if s.Stage() != engine.StageAfterlife {
 			break
 		}
-		if payment.gate && i >= 2 {
-			d.pursuit(s.Afterlife().Year(), d.gatePursuit(), "")
-		}
+		d.reborn = payment.gate && i >= 2 // accept the rebirth Offer when it comes
 		s.Advance()
 		d.log = append(d.log, engine.AdvanceAction)
 	}

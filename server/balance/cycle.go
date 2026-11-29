@@ -109,40 +109,36 @@ func cycleSoul(c *content.Bundle, seed uint64, kin []engine.Kin) (CycleReport, e
 	if _, err := s.Choose(engine.ChoiceContinue); err != nil {
 		return r, err
 	}
+	// The bot accepts the first rebirth Offer (ADR 0022) and declines every other one.
+	heirs := 0
 	for rounds := 0; s.Stage() == engine.StageAfterlife && rounds < 400; rounds++ {
+		a := s.Afterlife()
+		if a.Year() >= MaxAfterlifeYears {
+			return r, fmt.Errorf("seed %d: no rebirth Offer within %d Afterlife years", seed, MaxAfterlifeYears)
+		}
 		if d := s.Pending(); d != nil {
-			if _, err := s.Choose(d.Choices[pick.IntN(len(d.Choices))].ID); err != nil {
+			ch := d.Choices[pick.IntN(len(d.Choices))].ID
+			if strings.HasPrefix(d.EventID, "offer:") {
+				ch = engine.OfferDecline
+				if d.EventID == "offer:rebirth" {
+					ch, heirs = engine.OfferAccept, a.Heirs()
+				}
+			}
+			if _, err := s.Choose(ch); err != nil {
 				return r, err
 			}
 			continue
 		}
-		a := s.Afterlife()
-		gate := ""
-		for _, p := range a.Pursuits() {
-			if def := a.Realm().Pursuit(p.ID); p.Available && def != nil && def.Gate {
-				gate = p.ID
-			}
+		s.Advance()
+	}
+	if g := s.Gate(); g != nil && !g.Forced {
+		r.Gates++
+		if heirs > 0 {
+			r.Heirs++
 		}
-		if gate == "" { // a Realm the bot cannot leave by itself: this Soul is not measured
-			return r, nil
-		}
-		if a.Year() >= MaxAfterlifeYears {
-			return r, fmt.Errorf("seed %d: no Rebirth Gate within %d Afterlife years", seed, MaxAfterlifeYears)
-		}
-		heirs := a.Heirs()
-		at, stage := a.Year()+1, s.Stage()
-		if err := s.SetPursuit(at, gate, ""); err != nil && s.Stage() == stage && s.Afterlife().Year() < at {
-			return r, err
-		}
-		if g := s.Gate(); g != nil && !g.Forced {
-			r.Gates++
-			if heirs > 0 {
-				r.Heirs++
-			}
-			for _, o := range g.Options {
-				if o.ID == content.LineageGateID {
-					r.LineageOffered++
-				}
+		for _, o := range g.Options {
+			if o.ID == content.LineageGateID {
+				r.LineageOffered++
 			}
 		}
 	}

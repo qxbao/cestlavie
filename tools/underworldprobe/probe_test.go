@@ -408,19 +408,15 @@ func TestUnderworldContent(t *testing.T) {
 			}
 		}
 		edges := map[string][]string{}
-		for _, r := range realms {
-			for _, p := range r.Pursuits {
-				if p.To != "" {
-					edges[r.ID] = append(edges[r.ID], p.To)
-				}
+		for _, r := range realms { // the Sentences and Offers of a Realm (ADR 0022)
+			for _, m := range r.Moves {
+				edges[r.ID] = append(edges[r.ID], m.To)
 			}
 		}
-		for _, ro := range roles {
+		for _, ro := range roles { // a rank's errand Offers
 			for _, rk := range ro.Ranks {
-				for _, p := range rk.Pursuits {
-					if p.To != "" {
-						edges[ro.Realm] = append(edges[ro.Realm], p.To)
-					}
+				for _, m := range rk.Offers {
+					edges[ro.Realm] = append(edges[ro.Realm], m.To)
 				}
 			}
 		}

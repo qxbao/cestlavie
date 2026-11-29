@@ -161,8 +161,13 @@ func (a *Afterlife) canSpend(o content.AfterlifeSpend, stage Stage, gate *Gate) 
 			!slices.ContainsFunc(gate.opts, func(g content.GateOption) bool { return g.ID == o.Target })
 	case content.SpendPotion:
 		return stage == StagePotion
-	case content.SpendBridge, content.SpendGuide:
-		return stage == StageAfterlife && a.status == Running
+	case content.SpendBridge: // hastens the rebirth Offer, which the Realm must be making (ADR 0022)
+		return stage == StageAfterlife && a.status == Running && a.hasten == "" && a.realm.Rebirth.Holds(a.env())
+	case content.SpendGuide: // hastens the Realm's Offer to the target, whose condition must hold
+		return stage == StageAfterlife && a.status == Running && a.hasten == "" &&
+			slices.ContainsFunc(a.realm.Moves, func(m content.Move) bool {
+				return m.To == o.Target && m.Kind == content.MoveOffer && m.Holds(a.env())
+			})
 	case content.SpendRank:
 		return stage == StageAfterlife && a.status == Running && a.role != nil && !a.role.Top(a.rank)
 	default:
@@ -205,8 +210,7 @@ func (s *Soul) spendAfterlifeMoney(action string) ([]Entry, error) {
 		a.apply(o.Stat, o.Delta)
 		e.Effects = []Effect{{Stat: o.Stat, Delta: a.stats[o.Stat] - before}}
 	case content.SpendBridge:
-		a.status = AtGate
-		s.openGate(false)
+		a.hasten = offerRebirth
 	case content.SpendGate:
 		for _, g := range a.realm.Gate {
 			if g.ID == o.Target { // content validation guarantees the target exists
@@ -216,8 +220,7 @@ func (s *Soul) spendAfterlifeMoney(action string) ([]Entry, error) {
 	case content.SpendPotion:
 		s.takeImprints()
 	case content.SpendGuide:
-		a.enter(o.Target)
-		return []Entry{e, {EventID: "arrival", Title: a.realm.Name, Text: a.realm.Text}}, nil
+		a.hasten = offerMove + o.Target
 	case content.SpendRank:
 		a.rank++
 		y := Year{Entries: []Entry{e}}

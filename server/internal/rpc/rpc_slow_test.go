@@ -625,7 +625,10 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 	b.Events = slices.DeleteFunc(b.Events, func(e *content.Event) bool { return len(e.Realms) > 0 })
 	underworld := b.Afterlife.Cosmology("underworld").Money
 	underworld.FuneralEndowment, underworld.OfferingPerWealth, underworld.PursuitPay = 1, 1, 100_000_000
-	b.Afterlife.Realm("ten_courts").DefaultPursuit().Paid = true
+	courts := b.Afterlife.Realm("ten_courts")
+	courts.DefaultPursuit().Paid = true
+	// No Offer breaks the first capped batch of 30 years: rebirth is first offered in year 31 (ADR 0022).
+	courts.Moves, courts.Rebirth = nil, content.RebirthOffer{After: 31}
 	client, setToken, stop := startServerWithContent(t, b)
 	soul, err := client.CreateGuestSoul(ctx, connect.NewRequest(&pb.CreateGuestSoulRequest{}))
 	if err != nil {
@@ -740,20 +743,22 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 					t.Fatalf("the rejected purchase changed the replayed Life: %v, %v", reloaded, err)
 				}
 			}
-			var gate string
-			for _, p := range v.Pursuits {
-				if strings.HasSuffix(p.Id, "_gate") {
-					gate = p.Id
-				}
-			}
-			if gate == "" {
-				t.Fatalf("no Pursuit opens the Rebirth Gate: %+v", v.Pursuits)
-			}
-			res, err := client.SetPursuit(ctx, connect.NewRequest(&pb.SetPursuitRequest{LifeId: id, DecisionNo: v.DecisionNo, AtYear: v.Year, Main: gate}))
+			// Play on to the rebirth Offer (ADR 0022) and accept it; every other Offer is declined.
+			a, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: id}))
 			if err != nil {
 				t.Fatal(err)
 			}
-			v = res.Msg.Life
+			v = a.Msg.Life
+			if d := lastDecision(a.Msg); d != nil && v.Stage == "afterlife" {
+				switch {
+				case d.EventId == "offer:rebirth":
+					choose("accept")
+				case strings.HasPrefix(d.EventId, "offer:"):
+					choose("decline")
+				default:
+					choose(pick(d))
+				}
+			}
 		default: // life: play to the next card or the end of the Life
 			a, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: id}))
 			if err != nil {

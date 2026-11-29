@@ -594,7 +594,11 @@ func (s *Soul) choose(id string) ([]Entry, error) {
 		}
 		return entries, err
 	case StageAfterlife:
-		return s.after.Choose(id)
+		entries, err := s.after.Choose(id)
+		if err == nil {
+			s.settle() // an accepted Offer may end the Afterlife (rebirth, Abiding)
+		}
+		return entries, err
 	case StageJudgment:
 		return s.leaveJudgment(id)
 	case StageGate:

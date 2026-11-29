@@ -451,7 +451,8 @@ message PursuitInfo {
   string matters = 7;       // the stats and Skills that count, e.g. "Tri thức, Học vấn"
   string group = 8;         // the kind it is listed under in the picker
   string locked_reason = 9; // why it cannot be taken now; empty when open
-  bool gate = 10;           // an Afterlife Pursuit that leads to the Rebirth Gate
+  reserved 10;              // was gate: Afterlife Pursuits no longer lead to the Rebirth Gate (ADR 0022)
+  reserved "gate";
 }
 
 // Something the Life did, recorded neutrally for the Faith to interpret at Judgment.

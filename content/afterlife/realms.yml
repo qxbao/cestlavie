@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=../schema/afterlife.schema.json
 # Realms of the Underworld – Six Paths (phase 4b), except the eighteen hells (hells.yml). `growth` changes
-# Cosmology stats every year; `to` moves the Soul to another Realm of the same Cosmology; `gate` opens the
-# Rebirth Gate. A Gate always offers the options without `when`, plus the ones whose `when` holds (the
+# Cosmology stats every year; `moves` are the Sentences (the Soul is moved at once) and Offers (it may decline) to
+# other Realms of the Cosmology, `rebirth` and `abide` the Offers to leave (ADR 0022). A Gate always offers the options without `when`, plus the ones whose `when` holds (the
 # "better" ones, listed first), at most three. Source note: docs/game-design.md (Realms of the first
 # Cosmologies); the Ten Courts, the Homeward Terrace, the City of the Wrongly Dead, the six paths and the
 # Pure Land follow the common East Asian tradition.
@@ -16,14 +16,14 @@ realms:
       - { id: "courts_serve", name: "Làm việc vặt cho các điện", paid: true, growth: { merit: 2, essence: -1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "courts_atone", name: "Làm việc thiện để chuộc lỗi", growth: { merit: 1, karma: -2, essence: -1 }, meets: [{ role: friend, chance: 0.1 }] }
       - { id: "courts_argue", name: "Cãi lý với phán quan", growth: { merit: -1, karma: 1, essence: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
-      - { id: "courts_to_terrace", name: "Lên Vọng Hương Đài", to: "homeward_terrace" }
-      - { id: "courts_to_heaven", name: "Xin lên Thiên Đình", when: "soul.merit >= 70 && soul.karma <= 35", to: "heaven" }
-      - { id: "courts_to_ancestors", name: "Về với tổ tiên", when: "soul.merit >= 40 && soul.karma <= 45", to: "ancestors" }
-      - { id: "courts_to_hell", name: "Nhận án xuống địa ngục", when: "soul.karma >= 60", to: "hell_1" }
-      - { id: "courts_to_hungry", name: "Rơi vào cõi ngạ quỷ", when: "soul.karma >= 50 && soul.merit < 30", to: "hungry_ghosts" }
-      - { id: "courts_to_asura", name: "Theo tiếng trống chiến", when: "soul.karma >= 50 && soul.essence >= 50", to: "asura" }
-      - { id: "courts_to_animal", name: "Chịu kiếp súc sinh", when: "soul.karma >= 55 && soul.merit < 40", to: "animal" }
-      - { id: "courts_gate", name: "Đến Cửa luân hồi", gate: true }
+    moves:
+      - { to: homeward_terrace, kind: offer, label: "Lên Vọng Hương Đài", text: "Có lời mời bạn đến Vọng Hương Đài. Bạn có muốn đi không?" }
+      - { to: heaven, kind: offer, when: "soul.merit >= 70 && soul.karma <= 35", label: "Lên Thiên Đình", text: "Có lời mời bạn đến Thiên Đình. Bạn có muốn đi không?" }
+      - { to: ancestors, kind: offer, when: "soul.merit >= 40 && soul.karma <= 45", label: "Về với tổ tiên", text: "Có lời mời bạn đến Cõi tổ tiên. Bạn có muốn đi không?" }
+      - { to: hell_1, kind: sentence, when: "soul.karma >= 60", text: "Bản án đã định: bạn bị giải xuống Địa ngục tầng 1 – Nghiệt Kính." }
+      - { to: hungry_ghosts, kind: sentence, when: "soul.karma >= 50 && soul.merit < 30", text: "Bản án đã định: bạn bị giải xuống Cõi ngạ quỷ." }
+      - { to: asura, kind: sentence, when: "soul.karma >= 50 && soul.essence >= 50", text: "Bản án đã định: bạn bị giải xuống Cõi A-tu-la." }
+      - { to: animal, kind: sentence, when: "soul.karma >= 55 && soul.merit < 40", text: "Bản án đã định: bạn bị giải xuống Cõi súc sinh." }
     gate_options:
       - &g_home_china
         id: wd_home_china
@@ -119,8 +119,6 @@ realms:
       - { id: "terrace_gaze", name: "Nhìn về quê nhà", default: true, growth: { memory: 2, essence: -1 }, meets: [{ role: friend, chance: 0.1 }] }
       - { id: "terrace_pray", name: "Cầu nguyện cho người ở lại", growth: { merit: 2 } }
       - { id: "terrace_rest", name: "Ngồi lặng lẽ cạnh những linh hồn khác", growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
-      - { id: "terrace_down", name: "Xuống lại Thập Điện", to: "ten_courts" }
-      - { id: "terrace_gate", name: "Đến Cửa luân hồi", gate: true }
     gate_options:
       - id: homeland
         label: Một mái nhà quen thuộc ở quê cũ
@@ -142,9 +140,9 @@ realms:
       - { id: "city_wait", name: "Chờ được xét lại", default: true, growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.12 }] }
       - { id: "city_comfort", name: "An ủi những người cùng cảnh", growth: { merit: 2, essence: -1 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "city_petition", name: "Nộp đơn kêu oan", growth: { karma: -1, merit: 1 }, meets: [{ role: patron, chance: 0.1 }] }
-      - { id: "city_to_courts", name: "Ra trình diện Thập Điện", to: "ten_courts" }
-      - { id: "city_to_heaven", name: "Xin lên Thiên Đình", when: "soul.merit >= 55 && soul.karma <= 40", to: "heaven" }
-      - { id: "city_gate", name: "Đến Cửa luân hồi", gate: true }
+    moves:
+      - { to: ten_courts, kind: offer, label: "Ra trình diện Thập Điện", text: "Có lời mời bạn đến Thập Điện Diêm Vương. Bạn có muốn đi không?" }
+      - { to: heaven, kind: offer, when: "soul.merit >= 55 && soul.karma <= 40", label: "Lên Thiên Đình", text: "Có lời mời bạn đến Thiên Đình. Bạn có muốn đi không?" }
     # A Soul from outside Vietnam is first offered a home like the one it lost (`origin`: the Territory its last
     # Life was born in), so the Gate never shows it only Vietnamese villages.
     gate_options:
@@ -186,9 +184,9 @@ realms:
       - { id: "ghost_wander", name: "Lang thang tìm cúng phẩm", default: true, growth: { essence: -2, karma: -1 }, meets: [{ role: enemy, chance: 0.08 }] }
       - { id: "ghost_beg", name: "Đứng xin nơi cổng chùa", growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.12 }] }
       - { id: "ghost_raid", name: "Giành giật đồ cúng của kẻ khác", growth: { essence: 2, karma: 2 }, meets: [{ role: enemy, chance: 0.15 }] }
-      - { id: "ghost_to_courts", name: "Nghe kinh siêu độ rồi về Thập Điện", when: "soul.merit >= 35", to: "ten_courts" }
-      - { id: "ghost_to_hell", name: "Rơi xuống địa ngục", when: "soul.karma >= 70", to: "hell_1" }
-      - { id: "ghost_gate", name: "Đến Cửa luân hồi", gate: true }
+    moves:
+      - { to: ten_courts, kind: sentence, when: "soul.merit >= 35", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
+      - { to: hell_1, kind: sentence, when: "soul.karma >= 70", text: "Bản án đã định: bạn bị giải xuống Địa ngục tầng 1 – Nghiệt Kính." }
     gate_options:
       - id: fr_ghosts_estate
         label: Một gia đình nghèo ở một khu nhà tập thể vùng ven
@@ -222,9 +220,9 @@ realms:
       - { id: "asura_fight", name: "Tham gia chiến trận", default: true, growth: { essence: -1, karma: 1 }, meets: [{ role: enemy, chance: 0.15 }, { role: friend, chance: 0.1 }] }
       - { id: "asura_rest", name: "Dưỡng sức sau trận đánh", growth: { essence: 2, karma: -1 }, meets: [{ role: friend, chance: 0.1 }] }
       - { id: "asura_conquer", name: "Đánh chiếm thêm đất", growth: { essence: -2, karma: 2 }, meets: [{ role: accomplice, chance: 0.12 }] }
-      - { id: "asura_to_courts", name: "Rời chiến trường để về Thập Điện", when: "soul.karma <= 40", to: "ten_courts" }
-      - { id: "asura_to_heaven", name: "Nhận lời chiêu hàng của Thiên Đình", when: "soul.merit >= 65", to: "heaven" }
-      - { id: "asura_gate", name: "Đến Cửa luân hồi", gate: true }
+    moves:
+      - { to: ten_courts, kind: offer, when: "soul.karma <= 40", label: "Rời chiến trường để về Thập Điện", text: "Có lời mời bạn đến Thập Điện Diêm Vương. Bạn có muốn đi không?" }
+      - { to: heaven, kind: offer, when: "soul.merit >= 65", label: "Nhận lời chiêu hàng của Thiên Đình", text: "Có lời mời bạn đến Thiên Đình. Bạn có muốn đi không?" }
     gate_options:
       - id: fr_asura_garrison
         label: Một gia đình nhà binh ở một thành phố có đồn lính của Pháp
@@ -259,8 +257,8 @@ realms:
       - { id: "animal_live", name: "Sống đời loài vật", default: true, growth: { essence: -2, karma: -2, memory: -1 } }
       - { id: "animal_serve", name: "Tận tụy với chủ", growth: { essence: -1, merit: 1, karma: -2 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "animal_roam", name: "Bỏ chuồng đi lang thang", growth: { essence: -1, karma: -1 }, meets: [{ role: friend, chance: 0.1 }] }
-      - { id: "animal_to_courts", name: "Mãn kiếp vật rồi trở về Thập Điện", when: "soul.karma <= 20", to: "ten_courts" }
-      - { id: "animal_gate", name: "Đến Cửa luân hồi", gate: true }
+    moves:
+      - { to: ten_courts, kind: sentence, when: "soul.karma <= 20", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
     gate_options:
       - *g_farm
       - *g_coast
@@ -275,10 +273,8 @@ realms:
       - { id: "heaven_serve", name: "Giúp việc cho Thiên Đình", default: true, growth: { merit: 1, essence: 1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "heaven_feast", name: "Dự yến tiệc trên mây", growth: { essence: 2, merit: -2 }, meets: [{ role: friend, chance: 0.12 }] }
       - { id: "heaven_study", name: "Nghe giảng đạo", growth: { merit: 2, karma: -1, essence: -1 } }
-      - { id: "heaven_to_courts", name: "Xuống Thập Điện", to: "ten_courts" }
-      - { id: "heaven_to_pure", name: "Hướng về Tịnh Độ", when: "soul.merit >= 85 && soul.karma <= 20", to: "pure_land" }
-      - { id: "heaven_to_ancestors", name: "Thăm cõi tổ tiên", to: "ancestors" }
-      - { id: "heaven_gate", name: "Đến Cửa luân hồi", gate: true }
+    moves:
+      - { to: pure_land, kind: offer, when: "soul.merit >= 85 && soul.karma <= 20", label: "Hướng về Tịnh Độ", text: "Có lời mời bạn đến Tịnh Độ. Bạn có muốn đi không?" }
     gate_options:
       - id: fr_heaven_lyon
         label: Một gia đình khá giả ở Lyon
@@ -308,9 +304,8 @@ realms:
     pursuits:
       - { id: "ancestors_rest", name: "Nghỉ ngơi bên người thân", default: true, growth: { essence: 2 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "ancestors_watch", name: "Dõi theo con cháu", growth: { merit: 1, essence: -1, memory: 1 }, meets: [{ role: friend, chance: 0.1 }] }
-      - { id: "ancestors_to_courts", name: "Xuống Thập Điện", to: "ten_courts" }
-      - { id: "ancestors_to_heaven", name: "Xin lên Thiên Đình", when: "soul.merit >= 60 && soul.karma <= 40", to: "heaven" }
-      - { id: "ancestors_gate", name: "Đến Cửa luân hồi", gate: true }
+    moves:
+      - { to: heaven, kind: offer, when: "soul.merit >= 60 && soul.karma <= 40", label: "Lên Thiên Đình", text: "Có lời mời bạn đến Thiên Đình. Bạn có muốn đi không?" }
     gate_options:
       - *g_home_china
       - *g_home_india
@@ -338,9 +333,7 @@ realms:
     pursuits:
       - { id: "pure_listen", name: "Nghe pháp bên hồ sen", default: true, growth: { merit: 2, karma: -1, essence: 1 } }
       - { id: "pure_serve", name: "Giúp những linh hồn mới tới", growth: { merit: 1, karma: -1 }, meets: [{ role: friend, chance: 0.15 }] }
-      - { id: "pure_abide", name: "Nhập Niết bàn", when: "soul.merit >= 90 && soul.karma <= 10", abide: true }
-      - { id: "pure_to_courts", name: "Trở lại Thập Điện vì thương chúng sinh", to: "ten_courts" }
-      - { id: "pure_gate", name: "Đến Cửa luân hồi", gate: true }
+    abide: { when: "soul.merit >= 90 && soul.karma <= 10", label: "Nhập Niết bàn" }
     gate_options:
       - *g_home_china
       - *g_home_india

@@ -8,6 +8,7 @@ import (
 	"slices"
 	"sort"
 	"strconv"
+	"strings"
 	"sync"
 
 	"cestlavie/server/content"
@@ -231,24 +232,20 @@ func median(v []int) float64 {
 	return float64(s[len(s)/2])
 }
 
-// realmGraph lists, for every Realm, the Pursuits that lead to another Realm.
-func realmGraph(c *content.Bundle) map[string][]content.RealmPursuit {
-	g := map[string][]content.RealmPursuit{}
+// realmGraph lists, for every Realm, the moves (Sentences and Offers) that lead to another Realm (ADR 0022).
+func realmGraph(c *content.Bundle) map[string][]content.Move {
+	g := map[string][]content.Move{}
 	for _, r := range c.Afterlife.Realms {
-		for _, p := range r.Pursuits {
-			if p.To != "" {
-				g[r.ID] = append(g[r.ID], p)
-			}
-		}
+		g[r.ID] = append(g[r.ID], r.Moves...)
 	}
 	return g
 }
 
-// firstHop returns the Pursuit of Realm `from` that starts a shortest path to `to` (nil if there is none).
-func firstHop(g map[string][]content.RealmPursuit, from, to string) *content.RealmPursuit {
+// firstHop returns the move of Realm `from` that starts a shortest path to `to` (nil if there is none).
+func firstHop(g map[string][]content.Move, from, to string) *content.Move {
 	type node struct {
 		realm string
-		first *content.RealmPursuit
+		first *content.Move
 	}
 	seen := map[string]bool{from: true}
 	queue := []node{{realm: from}}
@@ -256,19 +253,19 @@ func firstHop(g map[string][]content.RealmPursuit, from, to string) *content.Rea
 		n := queue[0]
 		queue = queue[1:]
 		for i := range g[n.realm] {
-			p := &g[n.realm][i]
-			if seen[p.To] {
+			m := &g[n.realm][i]
+			if seen[m.To] {
 				continue
 			}
-			seen[p.To] = true
+			seen[m.To] = true
 			first := n.first
 			if first == nil {
-				first = p
+				first = m
 			}
-			if p.To == to {
+			if m.To == to {
 				return first
 			}
-			queue = append(queue, node{p.To, first})
+			queue = append(queue, node{m.To, first})
 		}
 	}
 	return nil
@@ -276,7 +273,7 @@ func firstHop(g map[string][]content.RealmPursuit, from, to string) *content.Rea
 
 var clause = regexp.MustCompile(`soul\.(\w+)\s*(>=|<=|>|<)\s*(\d+)`)
 
-// wanted turns the condition of a Pursuit into the direction each Cosmology stat must move (+1 up, −1 down).
+// wanted turns a condition into the direction each Cosmology stat must move (+1 up, −1 down).
 func wanted(when string) map[string]int {
 	out := map[string]int{}
 	for _, m := range clause.FindAllStringSubmatch(when, -1) {
@@ -292,25 +289,21 @@ func wanted(when string) map[string]int {
 	return out
 }
 
-// seeker picks the Pursuit of a Soul that seeks a target Realm: the next hop of the shortest path when it
-// is open, otherwise the Realm Pursuit whose growth moves the stats the hop needs.
-func seeker(c *content.Bundle, g map[string][]content.RealmPursuit, a *engine.Afterlife, target string, pick *rand.Rand) string {
+// seeker picks the Pursuit of a Soul that seeks a target Realm: the Realm Pursuit whose growth moves the stats the
+// next hop of the shortest path needs, until its Sentence takes the Soul or its Offer comes (see answer).
+func seeker(c *content.Bundle, g map[string][]content.Move, a *engine.Afterlife, target string, pick *rand.Rand) string {
 	realm := a.Realm()
 	open := map[string]bool{}
 	for _, p := range a.Pursuits() {
 		open[p.ID] = p.Available
 	}
-	hop := firstHop(g, realm.ID, target)
-	if hop != nil && open[hop.ID] {
-		return hop.ID
-	}
 	need := map[string]int{}
-	if hop != nil {
+	if hop := firstHop(g, realm.ID, target); hop != nil {
 		need = wanted(hop.When)
 	}
 	best, bestScore := []string{realm.DefaultPursuit().ID}, -1<<30
 	for _, p := range realm.Pursuits {
-		if !open[p.ID] || p.To != "" || p.Gate || p.Abide {
+		if !open[p.ID] {
 			continue
 		}
 		score := 0
@@ -328,7 +321,7 @@ func seeker(c *content.Bundle, g map[string][]content.RealmPursuit, a *engine.Af
 }
 
 // climber picks the Realm Pursuit of a Role holder that moves the stats the next promotion asks for.
-func climber(c *content.Bundle, g map[string][]content.RealmPursuit, a *engine.Afterlife, pick *rand.Rand) string {
+func climber(c *content.Bundle, g map[string][]content.Move, a *engine.Afterlife, pick *rand.Rand) string {
 	realm, r := a.Realm(), a.Role()
 	role := c.Afterlife.Role(r.ID)
 	if realm.ID != role.Realm { // judged elsewhere (e.g. as a hungry ghost): first go to the Role's own Realm
@@ -341,7 +334,7 @@ func climber(c *content.Bundle, g map[string][]content.RealmPursuit, a *engine.A
 	}
 	best, bestScore := []string{realm.DefaultPursuit().ID}, -1<<30
 	for _, p := range realm.Pursuits {
-		if !open[p.ID] || p.To != "" || p.Gate || p.Abide {
+		if !open[p.ID] {
 			continue
 		}
 		score := 0
@@ -358,7 +351,30 @@ func climber(c *content.Bundle, g map[string][]content.RealmPursuit, a *engine.A
 	return best[pick.IntN(len(best))]
 }
 
-func playSoul(c *content.Bundle, g map[string][]content.RealmPursuit, seed uint64, birth engine.Birth, lifePursuit string, prefer map[string]string, run soulRun) soulRun {
+// answerOffer answers an Offer card (ADR 0022) for the bot: rebirth and Abiding are always declined (the bot never
+// leaves the Afterlife by choice: its length is what is measured); a seeker accepts the Offer that leads along the
+// shortest path to its target, a Role holder away from its Realm the way home, and a wanderer answers at random.
+func answerOffer(g map[string][]content.Move, a *engine.Afterlife, d *engine.Decision, run soulRun, home string, pick *rand.Rand) string {
+	key := strings.TrimPrefix(d.EventID, "offer:")
+	_, to, _ := strings.Cut(key, ":")
+	switch {
+	case key == "rebirth" || key == "abide":
+		return engine.OfferDecline
+	case run.target != "":
+		if hop := firstHop(g, a.Realm().ID, run.target); hop != nil && hop.To == to {
+			return engine.OfferAccept
+		}
+		return engine.OfferDecline
+	case home != "":
+		if key == "return" || to == home {
+			return engine.OfferAccept
+		}
+		return engine.OfferDecline
+	}
+	return d.Choices[pick.IntN(len(d.Choices))].ID
+}
+
+func playSoul(c *content.Bundle, g map[string][]content.Move, seed uint64, birth engine.Birth, lifePursuit string, prefer map[string]string, run soulRun) soulRun {
 	pick := rand.New(rand.NewPCG(seed, 0x6a09e667f3bcc909))
 	s, err := engine.StartSoul(c, seed, birth)
 	if err != nil {
@@ -424,7 +440,7 @@ func playSoul(c *content.Bundle, g map[string][]content.RealmPursuit, seed uint6
 	return playAfterlife(c, g, s, pick, run)
 }
 
-func playAfterlife(c *content.Bundle, g map[string][]content.RealmPursuit, s *engine.Soul, pick *rand.Rand, run soulRun) soulRun {
+func playAfterlife(c *content.Bundle, g map[string][]content.Move, s *engine.Soul, pick *rand.Rand, run soulRun) soulRun {
 	visited := map[string]bool{}
 	for s.Stage() == engine.StageAfterlife {
 		a := s.Afterlife()
@@ -461,7 +477,15 @@ func playAfterlife(c *content.Bundle, g map[string][]content.RealmPursuit, s *en
 			} else {
 				run.afterCards++
 			}
-			if _, err := s.Choose(d.Choices[pick.IntN(len(d.Choices))].ID); err != nil {
+			ch := d.Choices[pick.IntN(len(d.Choices))].ID
+			if strings.HasPrefix(d.EventID, "offer:") {
+				home := ""
+				if r := a.Role(); r != nil && run.target == "" {
+					home = c.Afterlife.Role(r.ID).Realm
+				}
+				ch = answerOffer(g, a, d, run, home, pick)
+			}
+			if _, err := s.Choose(ch); err != nil {
 				run.err = err
 				return run
 			}
@@ -472,10 +496,10 @@ func playAfterlife(c *content.Bundle, g map[string][]content.RealmPursuit, s *en
 			main = seeker(c, g, a, run.target, pick)
 		} else if run.roleRanks > 0 {
 			main = climber(c, g, a, pick) // a Role holder stays and climbs
-		} else { // wanders: any open Pursuit that is neither the Gate nor Abiding
+		} else { // wanders: any open Pursuit of the Realm
 			var open []string
 			for _, p := range a.Pursuits() {
-				if def := a.Realm().Pursuit(p.ID); p.Available && def != nil && !def.Gate && !def.Abide {
+				if def := a.Realm().Pursuit(p.ID); p.Available && def != nil {
 					open = append(open, p.ID)
 				}
 			}
@@ -495,8 +519,8 @@ func playAfterlife(c *content.Bundle, g map[string][]content.RealmPursuit, s *en
 		visited[a.Realm().ID] = true
 		run.reached = run.reached || run.target != "" && visited[run.target]
 	}
-	// A second death (a forced Gate) is a real end of the Afterlife, and the usual one out of the hells and
-	// the Animal path: count the journey, or the length median would only see the long, bot-ended ones.
+	// A forced Gate (a second death, or the rebirth Offers declined too often) is a real end of the Afterlife: count
+	// the journey, or the length median would only see the long, bot-ended ones.
 	if g := s.Gate(); g != nil && g.Forced && run.journey {
 		run.finishedJourney = true
 	}

@@ -766,7 +766,7 @@ func TestAbrahamicNorseProbePlayedSouls(t *testing.T) {
 		judged++
 		faiths[v.Faith] = true
 		visited[v.Realm] = true
-		p.afterlife(40, true, func(y engine.Year) {
+		p.afterlife(40, func(y engine.Year) {
 			visited[y.RealmID] = true
 			if y.Decision != nil && cardRealm[y.Decision.EventID] {
 				cards++

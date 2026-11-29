@@ -17,37 +17,36 @@ roles:
       - id: preta
         name: Vong hồn chờ thân
         text: Bạn chưa có thân để đi tiếp, chỉ quanh quẩn gần dương gian, chờ những nắm cơm pinda của người thân. Mỗi mùa Pitru Paksha, lối về nhà lại mở.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         promote: year >= 8 && soul.punya >= 40 && soul.prana >= 30
       - id: gate_guard
         name: Sứ giả gác cổng phương nam
         text: Bạn nhận cây gậy của người gác cổng, đứng ở cổng phương nam của kinh thành, nơi mọi linh hồn mới tới đều phải qua.
-        travel: [own, cosmology]
         growth: { prana: 1 }
         promote: year >= 20 && soul.punya >= 50 && soul.prana >= 35
         demote: soul.prana < 20
       - id: messenger
         name: Sứ giả đi đón người
         text: Bạn được giao sợi dây của Yamaduta và tên những người sắp lìa đời. Từ nay bạn đi đón họ, dẫn họ qua sông Vaitarani.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         growth: { prana: 1 }
         promote: year >= 34 && soul.punya >= 62 && soul.prana >= 35
         demote: soul.prana < 25
       - id: scribe
         name: Người chép sổ dưới trướng Chitragupta
         text: Bạn ngồi cạnh Chitragupta, chép lại từng việc người đời đã làm. Một nét bút của bạn quyết định tên ai được đọc trước.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         promote: year >= 50 && soul.punya >= 74 && soul.prana >= 30
         demote: soul.prana < 25
       - id: chief_messenger
         name: Trưởng các sứ giả của Yama
         text: Bạn đứng đầu hàng sứ giả, nhận lệnh thẳng từ Yama. Mọi linh hồn được đón về kinh thành đều qua tay những người bạn sai đi.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         pursuits:
           - { id: "reign_dispatch", name: "Sai sứ giả đi đón người đúng hạn", growth: { punya: 2, prana: -1 } }
           - { id: "reign_review", name: "Xét lại những lần đón nhầm người", growth: { punya: 3, prana: -2, papa: -1 } }
           - { id: "reign_rest", name: "Nghỉ ngơi bên bờ Vaitarani", growth: { punya: -2, prana: 2 } }
-          - { id: "reign_abide", name: "Ở lại phục dịch Yama mãi mãi", abide: true }
+        abide: { label: "Ở lại phục dịch Yama mãi mãi" }
     reign:
       text: Bạn đứng đầu hàng sứ giả của Yama. Không linh hồn nào tới kinh thành mà không qua tay người của bạn; có kẻ dưới trướng đã bắt đầu dòm ngó chỗ bạn đứng.
       abide_text: Bạn ở lại bên ngai Yama, chẳng xin đi đâu nữa. Bánh xe luân hồi vẫn quay, nhưng không còn cuốn bạn theo. Bạn đã rời khỏi vòng luân hồi.

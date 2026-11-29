@@ -9,15 +9,12 @@ import (
 	"github.com/expr-lang/expr/vm"
 )
 
-// Travel rights of a rank: the places its holder may go (Afterlife Roles).
-const (
-	TravelOwn       = "own"       // the Role's own Realm
-	TravelCosmology = "cosmology" // the other Realms of the same Cosmology
-	TravelMortal    = "mortal"    // the mortal world (crossings)
-)
+// TravelMortal is the one travel right of a rank: crossings into the mortal world. Between Realms a Role holder moves
+// only by its rank's Offers (ADR 0022).
+const TravelMortal = "mortal"
 
 // TravelRights lists the valid travel rights.
-var TravelRights = []string{TravelOwn, TravelCosmology, TravelMortal}
+var TravelRights = []string{TravelMortal}
 
 // Rank is one rung of a Role's ladder. A Soul climbs when Promote holds and falls back when Demote holds
 // (one rung a year). The top rank is a reign: it has no Promote, and the Role's Reign rules apply.
@@ -32,6 +29,10 @@ type Rank struct {
 	Demote  string         `yaml:"demote"`  // expr over Env; empty = never falls back
 	// Pursuits are extra Realm Pursuits only this rank can take (the reign's way of life).
 	Pursuits []RealmPursuit `yaml:"pursuits"`
+	// Offers are the rank's own Offers to go to another Realm, keeping the Role (an errand: a Judge summoned to the
+	// Heavenly Court). Abide is the top rank's Offer to Abide on the throne (the reign's abide_text is its scene).
+	Offers []Move      `yaml:"offers"`
+	Abide  *AbideOffer `yaml:"abide"`
 
 	promote, demote *vm.Program
 }
@@ -311,24 +312,31 @@ func (b *Bundle) checkLadder(a *Afterlife, r *Role, cosmo *Cosmology, f func(str
 		}
 		k.promote = compileEnv(k.Promote, func(err error) { kf("promote expression %q is invalid: %v", k.Promote, err) })
 		k.demote = compileEnv(k.Demote, func(err error) { kf("demote expression %q is invalid: %v", k.Demote, err) })
-		hasAbide := false
 		for j := range k.Pursuits {
 			p := &k.Pursuits[j]
 			pf := func(format string, args ...any) { kf("pursuit %q: "+format, append([]any{p.ID}, args...)...) }
 			if p.Default {
 				pf("a rank Pursuit cannot be the default")
 			}
-			if p.Abide && !r.Top(i) {
-				pf("only the top rank can Abide")
-			}
-			hasAbide = hasAbide || p.Abide
 			if slices.ContainsFunc(a.Realms, func(x *Realm) bool { return x.Pursuit(p.ID) != nil }) {
 				pf("duplicate id (a Realm has it)")
 			}
-			checkPursuit(a, p, cosmo, "", pf)
+			checkPursuit(p, cosmo, pf)
 		}
-		if r.Top(i) && !hasAbide {
-			kf("the top rank needs a Pursuit that lets the Soul Abide on the throne")
+		for j := range k.Offers {
+			m := &k.Offers[j]
+			checkMove(a, m, cosmo, r.Realm, true, func(format string, args ...any) { kf("offer to %q: "+format, append([]any{m.To}, args...)...) })
+		}
+		switch o := k.Abide; {
+		case o != nil && !r.Top(i):
+			kf("only the top rank can Abide")
+		case o == nil && r.Top(i):
+			kf("the top rank needs the Offer to Abide on the throne (abide)")
+		case o != nil:
+			if o.Label == "" || o.Every < 0 || o.After < 0 {
+				kf("abide needs a label")
+			}
+			o.program = compileWhen(o.When, func(format string, args ...any) { kf("abide: "+format, args...) })
 		}
 	}
 	if !mortal && len(r.Crossings) > 0 {

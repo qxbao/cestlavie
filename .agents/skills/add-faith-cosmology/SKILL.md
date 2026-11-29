@@ -17,13 +17,15 @@ Read first: `docs/content-plan.md` (the Faith rankings, gate G1: the Afterlife c
 In a new file `content/afterlife/<name>.yml` (`server/content/afterlife.go` `checkCosmology`/`checkRealm`):
 - `cosmologies:` id, `name`, `stats` (unique ids, start 0–100), `vital` (one of its own stats), `second_death_text`, `gate_text`, `second_death_imprint` (an existing negative Imprint such as `shattered`); optional `depth_stat`, `potion`.
 - `realms:` at least one; each with id (no `:`), `name`, `text`, optional `imprint`, and:
-  - `pursuits`: exactly one `default: true` (no `when`/`to`/`gate`), at least one `gate: true`, growth only on the Cosmology's stats, `to:` only to Realms of the same Cosmology, `meets` with addable roles. Link the Realms with `to:` so every Realm can be reached.
+  - `pursuits`: exactly one `default: true` (no `when`), growth only on the Cosmology's stats, `meets` with addable roles. A Pursuit never moves the Soul (ADR 0022): it only grows stats, earns and meets Figures.
+  - `moves`: the ways out, to Realms of the same Cosmology: `kind: sentence` (moved at once when its `when` holds; a `when` and a narrated `text` are required: the hell levels, a fall) or `kind: offer` (a card the Soul may decline, asked again every `every` years, first after `after` years in the Realm; `label` and `text`: a better Realm). Link the Realms with moves so every Realm can be reached.
+  - `rebirth`: when the Realm offers rebirth (`when`, `after` 5, `every` 10, `refusals` 5 before the Gate is forced); `abide` (with `abide_text`) where a Soul may leave the Cycle.
   - `gate_options`: 2–3 options with no `when` (plus conditional better ones), each with a unique id, `label`, `cost_text`, `years` inside 1850–2075, `territories`, `start`; YAML anchors may share them across Realms. Cover every Territory where the Faith lives.
 - Realm names are proper names: capitalise every syllable and add them to `tools/polishcheck/main.go` `properNames`.
 
 ## 2. Judgment (required)
 
-A `judgment:` block (put it in the new file, not in `judgment.yml`): one rule set per (Faith, branch), the first rule that holds wins, the last rule has no `when`, every rule has `text` and a Realm of the same Cosmology. Rules read Deeds neutrally and Devotion (ADR 0002); no Realm is final. Decide the assisted-dying weight (ADR 0013 decision 10) and say why in a comment. Every Realm must be reached by a rule or a `to:` link, or `TestAfterlifeIsReachable` fails.
+A `judgment:` block (put it in the new file, not in `judgment.yml`): one rule set per (Faith, branch), the first rule that holds wins, the last rule has no `when`, every rule has `text` and a Realm of the same Cosmology. Rules read Deeds neutrally and Devotion (ADR 0002); no Realm is final. Decide the assisted-dying weight (ADR 0013 decision 10) and say why in a comment. Every Realm must be reached by a rule or a move, or `TestAfterlifeIsReachable` fails.
 
 When the Faith moves out of a shared rule set (as `jewish` left the folk rules in `judgment.yml`), also remove it from the lint fixtures that copy that rule set (`tools/contentlint/testdata/judgment-no-fallback`, `judgment-unknown-realm`, `judgment-faith-twice`: each must produce exactly one error) and check `server/internal/engine/testdata/sample-afterlife/afterlife/judgment.yml`.
 
@@ -37,7 +39,7 @@ When the Faith moves out of a shared rule set (as `jewish` left the folk rules i
 
 ## 4. Optional depth (a full Cosmology)
 
-- **Roles** (`content/afterlife/roles_<name>.yml`, `server/content/roles.go`): entry expression, ≥ 2 ranks with `promote`, a top rank with an `abide: true` Pursuit, `reign.text`, `abide_text`, `overthrow`; crossings need `travel: mortal`; quest steps. Every ladder must be climbable to the top (balance gate). Web: role sprites in `web/src/scene/atlas/people.ts` `roleSprites` (else the wandering-spirit fallback).
+- **Roles** (`content/afterlife/roles_<name>.yml`, `server/content/roles.go`): entry expression, ≥ 2 ranks with `promote`, a top rank with an `abide: { label }` Offer, `reign.text`, `abide_text`, `overthrow`; crossings need `travel: [mortal]` (the only travel right); a rank may send the Soul on an errand with `offers` (kind offer, keeping the Role); quest steps. Every ladder must be climbable to the top (balance gate). Web: role sprites in `web/src/scene/atlas/people.ts` `roleSprites` (else the wandering-spirit fallback).
 - **Afterlife Money** (`content/afterlife/money.yml`): denominations, positive income rates, spending options with their kind rules. Islam is excluded by a hard-coded check in `server/content/afterlife_money.go`; do not copy that pattern.
 - **Imprints** of its own (`content/afterlife/imprints*.yml`), Afterlife milestone cards (`content/events/afterlife_milestones.yml`), `veneration.faith_percent` in `content/afterlife/cycle.yml`.
 

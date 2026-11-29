@@ -29,9 +29,11 @@ type driver struct {
 	action   string         // a Pursuit change made before the next Advance
 	seen     map[engine.Stage]bool
 	atheism  bool
-	confirms int  // how many times the atheism card was confirmed
-	convert  bool // accept a Conversion card even after atheism was confirmed
-	after    int  // Conversion cards accepted after atheism was confirmed
+	confirms int    // how many times the atheism card was confirmed
+	convert  bool   // accept a Conversion card even after atheism was confirmed
+	after    int    // Conversion cards accepted after atheism was confirmed
+	reborn   bool   // accept the rebirth Offer (otherwise every Offer is declined)
+	goal     string // accept an Offer that leads to this Realm (or "abide": the Offer to Abide)
 }
 
 func newDriver(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) *driver {
@@ -54,6 +56,12 @@ func (d *driver) pick(p *engine.Decision) string {
 	case strings.HasSuffix(p.EventID, "atheism_confirm"):
 		d.confirms++
 		return "confirm"
+	case strings.HasPrefix(p.EventID, "offer:"):
+		key := strings.TrimPrefix(p.EventID, "offer:")
+		if key == "rebirth" && d.reborn || d.goal != "" && (key == d.goal || strings.HasSuffix(key, ":"+d.goal)) {
+			return engine.OfferAccept
+		}
+		return engine.OfferDecline
 	case strings.HasPrefix(strings.TrimPrefix(p.EventID, "fx_"), "conversion_") && d.confirms > 0:
 		if d.convert {
 			d.after++
@@ -79,8 +87,13 @@ func (d *driver) choose(id string) []engine.Entry {
 func (d *driver) pursuit(year int, main, second string) {
 	d.t.Helper()
 	stage := d.s.Stage()
+	var realm string
+	if stage == engine.StageAfterlife {
+		realm = d.realm().ID
+	}
 	if err := d.s.SetPursuit(year, main, second); err != nil {
-		if d.s.Stage() == stage {
+		// A Sentence or an accepted Offer may have moved the Soul while the years up to `year` ran.
+		if d.s.Stage() == stage && (stage != engine.StageAfterlife || d.realm().ID == realm) {
 			d.t.Fatalf("SetPursuit(%d, %s): %v", year, main, err)
 		}
 		return
@@ -141,35 +154,36 @@ func (d *driver) tick(main string, n int) {
 
 func (d *driver) realm() *content.Realm { return d.s.Afterlife().Realm() }
 
-// hop moves the Soul along the travel Pursuit that leads from its Realm to `to`.
+// steer is the sandbox Pursuit that moves the Soul from one Realm toward another (by a Sentence or an Offer).
+var steer = map[string]string{
+	"blessed>shadow": "blessed_stray", "shadow>torment": "shadow_sink",
+	"shadow>blessed": "shadow_wander", "torment>shadow": "torment_endure",
+}
+
+// hop plays the Soul in the sandbox Pursuit that leads from its Realm to `to` until a Sentence takes it there or it
+// accepts the Offer that does, declining every other Offer on the way.
 func (d *driver) hop(to string) {
 	d.t.Helper()
-	r := d.realm()
-	i := slices.IndexFunc(r.Pursuits, func(p content.RealmPursuit) bool { return p.To == to })
-	if i < 0 {
-		d.t.Fatalf("no Pursuit leads from %s to %s", r.ID, to)
+	from := d.realm().ID
+	main, ok := steer[from+">"+to]
+	if !ok {
+		d.t.Fatalf("no way leads from %s to %s", from, to)
 	}
-	d.pursuit(d.s.Afterlife().Year(), r.Pursuits[i].ID, "")
-	d.s.Advance()
-	// A card met on the way stops the clock before the Soul arrives: answer it and travel on.
-	for n := 0; n < 5 && d.s.Stage() == engine.StageAfterlife && d.realm().ID != to && d.s.Pending() != nil; n++ {
-		d.choose(d.pick(d.s.Pending()))
-		d.s.Advance()
+	d.goal = to
+	defer func() { d.goal = "" }()
+	for n := 0; n < 200 && d.s.Stage() == engine.StageAfterlife && d.realm().ID == from; n++ {
+		d.tick(main, 1)
 	}
 	if d.s.Stage() == engine.StageAfterlife && d.realm().ID != to {
 		d.t.Fatalf("still in %s after travelling to %s", d.realm().ID, to)
 	}
 }
 
-func (d *driver) gatePursuit() string {
-	r := d.realm()
-	return r.Pursuits[slices.IndexFunc(r.Pursuits, func(p content.RealmPursuit) bool { return p.Gate })].ID
-}
-
-// openGate takes the Pursuit that leads to the Rebirth Gate and plays on to it, answering cards on the way.
+// openGate accepts the next rebirth Offer and plays on to the Rebirth Gate, answering cards on the way.
 func (d *driver) openGate() {
 	d.t.Helper()
-	d.pursuit(d.s.Afterlife().Year(), d.gatePursuit(), "")
+	d.reborn = true
+	defer func() { d.reborn = false }()
 	d.until(engine.StageGate)
 }
 
@@ -393,9 +407,8 @@ func TestRebirthGateReplaysKinUpdate(t *testing.T) {
 		if d.s.Afterlife().Heirs() != 0 {
 			continue
 		}
-		d.pursuit(d.s.Afterlife().Year(), d.gatePursuit(), "")
 		d.log = append(d.log, engine.KinUpdateAction(nil))
-		d.until(engine.StageGate)
+		d.openGate()
 		if !slices.ContainsFunc(d.s.Gate().Options, isLineage) {
 			continue
 		}
@@ -648,11 +661,8 @@ func playChain(t *testing.T, c *content.Bundle, seed uint64, b engine.Birth) (*d
 	for d.s.Stage() == engine.StageAfterlife && d.s.Afterlife().Year() < 80 && !(d.crossed() && d.promoted()) {
 		d.step(engine.StageGate)
 	}
-	if d.s.Stage() == engine.StageAfterlife { // open the Rebirth Gate through its Pursuit
-		g, year := d.gatePursuit(), d.s.Afterlife().Year()
-		d.pursuit(year, g, "")
-		d.action = engine.PursuitAction(year, g, "")
-		d.until(engine.StageGate)
+	if d.s.Stage() == engine.StageAfterlife { // accept the next rebirth Offer
+		d.openGate()
 	}
 	d.step(engine.StageLife) // the first option of the Gate
 	if d.s.Stage() == engine.StagePotion {

@@ -16,9 +16,9 @@ realms:
       - &c_repent { id: "hell_repent", name: "Sám hối", growth: { grace: 1, sin: -2, spirit: -1 }, meets: [{ role: friend, chance: 0.1 }] }
       - &c_defy { id: "hell_defy", name: "Phản kháng", growth: { sin: 3, power: 1, spirit: -1 }, meets: [{ role: enemy, chance: 0.1 }] }
       - &c_serve { id: "hell_serve", name: "Phục dịch quỷ sai lấy lòng", growth: { power: 2, sin: 1 }, meets: [{ role: patron, chance: 0.08 }] }
-      - { id: "hell_up", name: "Được kéo lên Luyện Ngục", when: "soul.sin <= 9 && soul.grace >= 35", to: "purgatory" }
-      - { id: "hell_down", name: "Sa xuống vòng sâu hơn", when: "soul.sin >= 17", to: "circle_2" }
-      - &c_gate { id: "hell_gate", name: "Đến Cửa tái sinh", gate: true }
+    moves:
+      - { to: purgatory, kind: sentence, when: "soul.sin <= 9 && soul.grace >= 35", text: "Hạn phạt đã mãn, bạn được đưa về Luyện Ngục." }
+      - { to: circle_2, kind: sentence, when: "soul.sin >= 17", text: "Tội vẫn còn nặng, bạn bị giải xuống Vòng thứ hai – Cơn lốc." }
     gate_options: &hell_gate
       - id: fr_circle_slum
         label: Một xóm nghèo ở vùng ven Paris
@@ -63,9 +63,9 @@ realms:
       - *c_repent
       - *c_defy
       - *c_serve
-      - { id: "hell_up", name: "Được giảm án, lên vòng trên", when: "soul.sin <= 10", to: "circle_1" }
-      - { id: "hell_down", name: "Sa xuống vòng sâu hơn", when: "soul.sin >= 18", to: "circle_3" }
-      - *c_gate
+    moves:
+      - { to: circle_1, kind: sentence, when: "soul.sin <= 10", text: "Hạn phạt ở vòng này đã mãn, bạn được đưa lên Vòng thứ nhất – Thềm ngục." }
+      - { to: circle_3, kind: sentence, when: "soul.sin >= 18", text: "Tội vẫn còn nặng, bạn bị giải xuống Vòng thứ ba – Mưa lạnh." }
     gate_options: *hell_gate
   - id: circle_3
     cosmology: christianity
@@ -78,9 +78,9 @@ realms:
       - *c_repent
       - *c_defy
       - *c_serve
-      - { id: "hell_up", name: "Được giảm án, lên vòng trên", when: "soul.sin <= 11", to: "circle_2" }
-      - { id: "hell_down", name: "Sa xuống vòng sâu hơn", when: "soul.sin >= 19", to: "circle_4" }
-      - *c_gate
+    moves:
+      - { to: circle_2, kind: sentence, when: "soul.sin <= 11", text: "Hạn phạt ở vòng này đã mãn, bạn được đưa lên Vòng thứ hai – Cơn lốc." }
+      - { to: circle_4, kind: sentence, when: "soul.sin >= 19", text: "Tội vẫn còn nặng, bạn bị giải xuống Vòng thứ tư – Bàn cân." }
     gate_options: *hell_gate
   - id: circle_4
     cosmology: christianity
@@ -93,9 +93,9 @@ realms:
       - *c_repent
       - *c_defy
       - *c_serve
-      - { id: "hell_up", name: "Được giảm án, lên vòng trên", when: "soul.sin <= 12", to: "circle_3" }
-      - { id: "hell_down", name: "Sa xuống vòng sâu hơn", when: "soul.sin >= 20", to: "circle_5" }
-      - *c_gate
+    moves:
+      - { to: circle_3, kind: sentence, when: "soul.sin <= 12", text: "Hạn phạt ở vòng này đã mãn, bạn được đưa lên Vòng thứ ba – Mưa lạnh." }
+      - { to: circle_5, kind: sentence, when: "soul.sin >= 20", text: "Tội vẫn còn nặng, bạn bị giải xuống Vòng thứ năm – Đầm Styx." }
     gate_options: *hell_gate
   - id: circle_5
     cosmology: christianity
@@ -108,9 +108,9 @@ realms:
       - *c_repent
       - *c_defy
       - *c_serve
-      - { id: "hell_up", name: "Được giảm án, lên vòng trên", when: "soul.sin <= 13", to: "circle_4" }
-      - { id: "hell_down", name: "Sa xuống vòng sâu hơn", when: "soul.sin >= 21", to: "circle_6" }
-      - *c_gate
+    moves:
+      - { to: circle_4, kind: sentence, when: "soul.sin <= 13", text: "Hạn phạt ở vòng này đã mãn, bạn được đưa lên Vòng thứ tư – Bàn cân." }
+      - { to: circle_6, kind: sentence, when: "soul.sin >= 21", text: "Tội vẫn còn nặng, bạn bị giải xuống Vòng thứ sáu – Thành mộ lửa." }
     gate_options: *hell_gate
   - id: circle_6
     cosmology: christianity
@@ -123,9 +123,9 @@ realms:
       - *c_repent
       - *c_defy
       - *c_serve
-      - { id: "hell_up", name: "Được giảm án, lên vòng trên", when: "soul.sin <= 14", to: "circle_5" }
-      - { id: "hell_down", name: "Sa xuống vòng sâu hơn", when: "soul.sin >= 22", to: "circle_7" }
-      - *c_gate
+    moves:
+      - { to: circle_5, kind: sentence, when: "soul.sin <= 14", text: "Hạn phạt ở vòng này đã mãn, bạn được đưa lên Vòng thứ năm – Đầm Styx." }
+      - { to: circle_7, kind: sentence, when: "soul.sin >= 22", text: "Tội vẫn còn nặng, bạn bị giải xuống Vòng thứ bảy – Sông đỏ." }
     gate_options: *hell_gate
   - id: circle_7
     cosmology: christianity
@@ -138,9 +138,9 @@ realms:
       - *c_repent
       - *c_defy
       - *c_serve
-      - { id: "hell_up", name: "Được giảm án, lên vòng trên", when: "soul.sin <= 15", to: "circle_6" }
-      - { id: "hell_down", name: "Sa xuống vòng sâu hơn", when: "soul.sin >= 23", to: "circle_8" }
-      - *c_gate
+    moves:
+      - { to: circle_6, kind: sentence, when: "soul.sin <= 15", text: "Hạn phạt ở vòng này đã mãn, bạn được đưa lên Vòng thứ sáu – Thành mộ lửa." }
+      - { to: circle_8, kind: sentence, when: "soul.sin >= 23", text: "Tội vẫn còn nặng, bạn bị giải xuống Vòng thứ tám – Mười hố tối." }
     gate_options: *hell_gate
   - id: circle_8
     cosmology: christianity
@@ -153,9 +153,9 @@ realms:
       - *c_repent
       - *c_defy
       - *c_serve
-      - { id: "hell_up", name: "Được giảm án, lên vòng trên", when: "soul.sin <= 16", to: "circle_7" }
-      - { id: "hell_down", name: "Sa xuống vòng sâu hơn", when: "soul.sin >= 24", to: "circle_9" }
-      - *c_gate
+    moves:
+      - { to: circle_7, kind: sentence, when: "soul.sin <= 16", text: "Hạn phạt ở vòng này đã mãn, bạn được đưa lên Vòng thứ bảy – Sông đỏ." }
+      - { to: circle_9, kind: sentence, when: "soul.sin >= 24", text: "Tội vẫn còn nặng, bạn bị giải xuống Vòng thứ chín – Hồ băng." }
     gate_options: *hell_gate
   - id: circle_9
     cosmology: christianity
@@ -168,6 +168,6 @@ realms:
       - *c_repent
       - *c_defy
       - *c_serve
-      - { id: "hell_up", name: "Được giảm án, lên vòng trên", when: "soul.sin <= 17", to: "circle_8" }
-      - *c_gate
+    moves:
+      - { to: circle_8, kind: sentence, when: "soul.sin <= 17", text: "Hạn phạt ở vòng này đã mãn, bạn được đưa lên Vòng thứ tám – Mười hố tối." }
     gate_options: *hell_gate

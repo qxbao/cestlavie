@@ -32,6 +32,8 @@ func TestAfterlifeSpendingDuringAdvance(t *testing.T) {
 	t.Parallel()
 	c := loadFixture(t)
 	c.Afterlife.Roles = nil
+	courts := c.Afterlife.Realm("ten_courts") // no Offer interrupts the stretch this test measures
+	courts.Moves, courts.Rebirth.After = nil, 1000
 	d, seed := tenCourts(t, c)
 	years := d.s.AdvanceWithSpending()
 	if len(years) != 30 || d.s.Pending() != nil {

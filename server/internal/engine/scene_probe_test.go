@@ -337,6 +337,9 @@ func spPick(p *engine.Decision) string {
 	case "atheism_confirm":
 		return "retreat"
 	}
+	if strings.HasPrefix(p.EventID, "offer:") { // stay: the Soul is led on by Sentences only
+		return engine.OfferDecline
+	}
 	return p.Choices[0].ID
 }
 
@@ -420,12 +423,10 @@ func spPlaySoul(t *testing.T) spSoulRun {
 	for p := s.Pending(); p != nil; p = s.Pending() {
 		answer(p)
 	}
-	realm := s.Afterlife().Realm()
-	i := slices.IndexFunc(realm.Pursuits, func(p content.RealmPursuit) bool { return p.To == "torment" })
-	if i < 0 {
-		t.Fatalf("no Pursuit leads from %s to torment", realm.ID)
+	if realm := s.Afterlife().Realm(); realm.ID != "shadow" {
+		t.Fatalf("the Soul should still be in the shadow after its crossing, got %s", realm.ID)
 	}
-	setPursuit(realm.Pursuits[i].ID)
+	setPursuit("shadow_sink") // merit drains until the Sentence takes the Soul down to torment
 	for range 20 {
 		if s.Stage() != engine.StageAfterlife || len(r.torment) >= 6 {
 			break

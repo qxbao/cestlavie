@@ -15,24 +15,24 @@ roles:
       - id: saved
         name: Linh hồn được cứu
         text: Bạn khoác tấm áo trắng, bước đi nhẹ bẫng như không trọng lượng. Mọi thứ nơi đây vừa lạ lẫm vừa thân quen.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         growth: { grace: 1 }
         promote: year >= 8 && soul.grace >= 45 && soul.spirit >= 35
       - id: guardian
         name: Thiên thần hộ thủ
         text: Bạn được giao trông nom một con người suốt kiếp sống của họ. Không được can thiệp, bạn chỉ được đứng kề bên và đôi khi khẽ thì thầm.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         growth: { grace: 1 }
         promote: year >= 30 && soul.grace >= 70 && soul.spirit >= 35
         demote: soul.spirit < 25
       - id: archangel
         name: Tổng lãnh thiên thần
         text: Bạn đứng trước ngai ánh sáng với đôi cánh sải rộng như cả tòa thành. Từng lời bạn thốt ra đều được cả Thiên Đàng lắng nghe.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         pursuits:
           - { id: "reign_vigil", name: "Canh giữ cổng ánh sáng", growth: { grace: 1, spirit: 1 } }
           - { id: "reign_message", name: "Mang sứ điệp xuống cho người sống", growth: { grace: 2, spirit: -1 } }
-          - { id: "reign_abide", name: "Đứng lại trước ngai ánh sáng", abide: true }
+        abide: { label: "Đứng lại trước ngai ánh sáng" }
     reign:
       text: Bạn đứng trước ngai ánh sáng, tay cầm gươm hoặc tù và, lặng lẽ chờ lệnh. Chẳng ai ganh tị với bạn bằng lời, nhưng nơi nào có ánh sáng, nơi ấy cũng có bóng tối.
       abide_text: Bạn đứng yên trước ngai ánh sáng, chẳng đi đâu nữa. Đôi cánh khép lại như mặt trời lúc xế chiều. Bạn đã dứt khỏi vòng tái sinh.
@@ -429,24 +429,24 @@ roles:
       - id: penitent
         name: Linh hồn thống hối
         text: Bạn mang gánh vô hình trên vai, bước đi giữa bãi tro nguội. Biết mình đáng phải đi con đường này, tự dưng lòng cũng nhẹ bớt.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         growth: { sin: -1 }
         promote: year >= 5 && soul.sin <= 30 && soul.spirit >= 25
       - id: cleansed
         name: Linh hồn đã nhẹ gánh
         text: Gánh nặng trên vai đã vơi đi quá nửa. Bạn bước nhanh hơn, bắt đầu nhận ra những người cùng đi bên cạnh.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         growth: { sin: -1 }
         promote: year >= 15 && soul.sin <= 15 && soul.grace >= 40
         demote: soul.spirit < 20
       - id: lamp_bearer
         name: Người cầm đèn
         text: Bạn cầm ngọn đèn nhỏ dẫn những linh hồn mới đến băng qua bãi tro. Ánh đèn chẳng sáng hơn ánh sao, nhưng ai trông thấy cũng biết mình không đơn độc.
-        travel: [own, cosmology, mortal]
+        travel: [mortal]
         pursuits:
           - { id: "reign_guide", name: "Dẫn các linh hồn mới đến", growth: { grace: 2, spirit: -1 } }
           - { id: "reign_keep", name: "Giữ ngọn đèn trong gió", growth: { grace: 1, spirit: 1 } }
-          - { id: "reign_abide", name: "Ở lại giữa bãi tro cùng ngọn đèn", abide: true }
+        abide: { label: "Ở lại giữa bãi tro cùng ngọn đèn" }
     reign:
       text: Bạn cầm đèn giữa bãi tro. Các linh hồn tìm đến bạn mỗi lúc mệt nhoài, nhưng cũng có kẻ ganh tị với vẻ điềm tĩnh của bạn.
       abide_text: Bạn đặt ngọn đèn xuống, ngồi lại giữa bãi tro. Ngọn đèn vẫn cháy sáng ngay cả khi bạn chẳng cần bước tiếp nữa. Bạn đã dứt khỏi vòng tái sinh.
