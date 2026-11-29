@@ -15,6 +15,8 @@ const (
 	FactWill     = "will"     // value fact: how the Life settled its estate (a value per LateLife.Will option)
 	FactBankrupt = "bankrupt" // flag: the Life went through bankruptcy
 	FactInCare   = "in_care"  // flag: the Life lives in a care home (the `in_care` condition)
+	// FactCohabiting is an unmarried partner under the same roof, who can be the other parent of a child.
+	FactCohabiting = "cohabiting"
 )
 
 // The values of the `retire` outcome hook.
@@ -119,7 +121,7 @@ func (b *Bundle) checkLateLife(add func(file string, err error)) {
 			bad("fact %q has no value %q", FactWill, o.ID)
 		}
 	}
-	for _, id := range []string{FactBankrupt, FactInCare, FactInPrison, FactInService} { // the engine reads these
+	for _, id := range []string{FactBankrupt, FactInCare, FactInPrison, FactInService, FactCohabiting} { // the engine reads these
 
 		if b.Fact(id) == nil {
 			bad("facts.yml must declare the fact %q", id)

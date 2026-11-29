@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014), not game content: card conditions read the context values (Temperament, fact_age).
+# A UK Life of 20 in 1995 meets the Temperament card; it sets a fact, and the card reading its age comes two years on.
+- id: fx_ctx_temperament
+  status: draft
+  title: "Tính khí"
+  text: "Một ngày như mọi ngày."
+  when: 'age == 20 && year == 1995 && territory == "uk" && temperament != ""'
+  weight: 10000
+  once: true
+  choices:
+    - id: go
+      label: "Đi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn bắt đầu làm bán thời gian."
+          facts: { set: [part_time] }
+
+- id: fx_ctx_fact_age
+  status: draft
+  title: "Hai năm sau"
+  text: "Đã hai năm từ ngày ấy."
+  when: 'facts.part_time && fact_age.part_time >= 2'
+  weight: 10000
+  once: true
+  choices:
+    - id: go
+      label: "Đi tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn lại."

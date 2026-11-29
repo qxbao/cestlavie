@@ -734,6 +734,7 @@ func (l *Life) envAt(year int) content.Env {
 	l.setWorkEnv(&env)
 	l.setHomeEnv(&env)
 	l.setLateEnv(&env)
+	l.setContextEnv(&env, year)
 	return env
 }
 

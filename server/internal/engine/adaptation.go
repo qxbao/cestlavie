@@ -14,20 +14,33 @@ import "cestlavie/server/content"
 // the player puts their Focus moves the level the stats return to. The drift runs before the year's events and
 // writes no ledger line: the stat bars just move, and ledger tone still follows the events' own effects.
 // Deterministic, no RNG. The numbers are all content (life.yml `adaptation`).
+// setContextEnv fills the values every condition may read that are not plain state: the Temperament, the Focus
+// in force, the years since each fact was set (`fact_age`), and this year's economy for the Life (`recession`,
+// `state_jobs`, `work_years`). Cards, choices, odds, Moments, the stat adaptation and the job search all read the
+// same values.
+func (l *Life) setContextEnv(env *content.Env, year int) {
+	env.Temperament = l.identity.Temperament
+	if f := l.activeFocus(year); f != nil {
+		env.Focus = f.ID
+	}
+	env.FactAge = make(map[string]int, len(l.factYear))
+	for id, set := range l.factYear {
+		env.FactAge[id] = year - set
+	}
+	env.Recession = l.recession()
+	env.StateJobs = l.c.Investment.PrivateBanned(l.terr.ID, year)
+	env.WorkYears = 0
+	for _, o := range l.c.Occupations {
+		env.WorkYears += l.investment.tradeYears[o.ID]
+	}
+}
+
 func (l *Life) adaptStats() {
 	a := l.c.Life.Adaptation
 	if a == nil || len(a.Stats) == 0 {
 		return
 	}
 	env := l.env()
-	env.Temperament = l.identity.Temperament
-	if f := l.activeFocus(l.year); f != nil {
-		env.Focus = f.ID
-	}
-	env.FactAge = make(map[string]int, len(l.factYear))
-	for id, year := range l.factYear {
-		env.FactAge[id] = l.year - year
-	}
 	for _, stat := range content.AdaptedStats { // fixed order, though the stats do not read each other
 		s := a.Stats[stat]
 		if s == nil {

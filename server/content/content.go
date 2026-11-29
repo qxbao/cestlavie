@@ -100,12 +100,12 @@ type Env struct {
 	Origin    string `expr:"origin"`
 	Residence string `expr:"residence"`
 	YearsHere int    `expr:"years_here"`
-	// Focus, Temperament and FactAge are filled only for the yearly stat adaptation (`adaptation.shifts`): the Focus in
-	// force, the Temperament, and the years since each set fact was set.
+	// Focus, Temperament and FactAge: the Focus in force, the Temperament, and the years since each set fact was set
+	// (`fact_age.married` is how long the Life has been married). Every condition reads them.
 	Focus       string         `expr:"focus"`
 	Temperament string         `expr:"temperament"`
 	FactAge     map[string]int `expr:"fact_age"`
-	// Recession, StateJobs and WorkYears are filled only for the job-search odds (`job_search.odds`): a fall of
+	// Recession, StateJobs and WorkYears (every condition reads them, the job-search odds among them): a fall of
 	// GDP per person or heavy unrest this year, a year in which private trade is banned in the Territory
 	// (`business_bans`, so the state assigns the jobs), and the years the Life has held any Occupation.
 	Recession bool `expr:"recession"`

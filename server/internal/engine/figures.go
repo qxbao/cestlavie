@@ -365,9 +365,16 @@ func (l *Life) unplannedChildChance() float64 {
 	return cfg.ChildChance
 }
 
-// canHaveChildByChoice: a living spouse, an adult Life of child-bearing age and room for another child.
+// coParent reports whether f can be the other parent of the Life's child: the spouse, or a partner the Life lives
+// with (the cohabiting fact).
+func (l *Life) coParent(f Figure) bool {
+	return f.Alive && (f.Role == content.RoleSpouse || f.Role == content.RolePartner && l.facts[content.FactCohabiting] != "")
+}
+
+// canHaveChildByChoice: a living spouse or cohabiting partner, an adult Life of child-bearing age and room for
+// another child.
 func (l *Life) canHaveChildByChoice() bool {
-	if l.Age() < 16 || l.Age() > 55 || len(l.figures) >= l.c.Life.Figures.Max || !l.hasAlive(content.RoleSpouse) {
+	if l.Age() < 16 || l.Age() > 55 || len(l.figures) >= l.c.Life.Figures.Max || !slices.ContainsFunc(l.figures, l.coParent) {
 		return false
 	}
 	return l.children() < l.c.Life.Figures.MaxChildren
@@ -383,7 +390,7 @@ func (l *Life) children() int {
 	return n
 }
 
-// canHaveChild: a living spouse of child-bearing age, an adult Life and room for another child.
+// canHaveChild: a living spouse or cohabiting partner of child-bearing age, an adult Life and room for another child.
 func (l *Life) canHaveChild() bool {
 	if l.Age() < 18 || l.Age() > 55 || len(l.figures) >= l.c.Life.Figures.Max {
 		return false
@@ -398,7 +405,7 @@ func (l *Life) canHaveChild() bool {
 		return false
 	}
 	return slices.ContainsFunc(l.figures, func(f Figure) bool {
-		return f.Alive && f.Role == content.RoleSpouse && f.Age >= 18 && f.Age <= 42
+		return l.coParent(f) && f.Age >= 18 && f.Age <= 42
 	})
 }
 

@@ -46,11 +46,6 @@ func (l *Life) resolveJobSearch() []Entry {
 		return nil
 	}
 	env := l.workEnv(l.year)
-	env.Recession = l.recession()
-	env.StateJobs = l.c.Investment.PrivateBanned(l.terr.ID, l.year)
-	for _, o := range l.c.Occupations {
-		env.WorkYears += l.investment.tradeYears[o.ID]
-	}
 	chance, why := l.c.JobSearch.Chance(env)
 	if l.workRand(l.year, jobSearchStream).Float64() < chance {
 		l.work.searching = true
