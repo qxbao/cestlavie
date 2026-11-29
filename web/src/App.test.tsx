@@ -623,6 +623,10 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
     await act(() => clock.advanceTimersByTimeAsync(1));
     // Afterlife year 1 has begun and shown its line (at half of its 150 ms), but has not ended.
     await act(() => clock.advanceTimersByTimeAsync(100));
+    expect(screen.getByText("Sương mù phủ kín mọi lối đi.")).toBeTruthy();
+    // Year 1's rank, checked on the fake clock so a busy machine cannot run past it; year 2 (Âm sai) has not begun.
+    expect(screen.getByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Quỷ sai canh giữ" })).toBeTruthy();
+    expect(screen.queryByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Âm sai" })).toBeNull();
   } finally {
     random.mockRestore();
     clock.useRealTimers();
@@ -630,13 +634,6 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
 
   // The Afterlife runs on the same clock with the Realm's stats and Realm Pursuits; the Pursuit that
   // opens the Rebirth Gate can be picked while the clock runs.
-  // The year's line shows mid-year and the Soul's portrait has left the first rank. The clock keeps running (real
-  // timers), so a busy machine may already show a later rank: the check is that the rank moved, not which year.
-  expect(await screen.findByText("Sương mù phủ kín mọi lối đi.")).toBeTruthy();
-  await waitFor(() => {
-    expect(screen.getByRole("img", { name: /^Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc / })).toBeTruthy();
-    expect(screen.queryByRole("img", { name: "Chân dung Linh hồn của bạn: Quan trường cõi âm, bậc Âm sai" })).toBeNull();
-  }, { timeout: 20000 }); // a full year of the real clock on a slow CI runner
   expect(screen.getByText(/^Ở Hậu kiếp, thời gian/)).toBeTruthy();
   expect(screen.getByRole("region", { name: "Tiền ở Hậu kiếp" }).textContent).toContain("12 Tiền âm phủ");
   let loseBatchResponse: () => void = () => {};
