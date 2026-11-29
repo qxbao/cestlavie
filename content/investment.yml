@@ -596,6 +596,42 @@ spends:
     effects: {knowledge: 4, happiness: 1}
     group: courses
     variant: "học nghề"
+  - id: enrol_back_vn
+    title: "Đăng ký học bổ túc văn hóa"
+    text: "Bạn ghi tên vào lớp học dành cho người đi làm. Năm sau lớp khai giảng."
+    hint: "Năm sau bạn bắt đầu theo học; học xong được cấp bằng tốt nghiệp trung học."
+    status: draft
+    scene: [desk]
+    when: '(facts.dropped_out || facts.edu == "") && facts.edu in ["", "primary", "lower"] && age >= 18 && !in_school && !in_prison && age <= 50 && territory startsWith "vietnam" && year >= 1950'
+    price: 0.02
+    max_per_year: 1
+    plan: {event: school_back_vn_evening, in_years: 1}
+    group: courses
+    variant: "bổ túc văn hóa"
+  - id: enrol_back_night
+    title: "Đăng ký lớp học buổi tối"
+    text: "Bạn ghi tên vào lớp học dành cho người đi làm. Năm sau lớp khai giảng."
+    hint: "Năm sau bạn bắt đầu theo học; học xong được cấp bằng tốt nghiệp trung học."
+    status: draft
+    scene: [desk]
+    when: '(facts.dropped_out || facts.edu == "") && facts.edu in ["", "primary", "lower"] && age >= 18 && !in_school && !in_prison && age <= 55 && ((territory == "china" && year >= 1950) || (territory == "india" && year >= 1947) || (territory == "russia" && year >= 1925))'
+    price: 0.02
+    max_per_year: 1
+    plan: {event: school_back_night, in_years: 1}
+    group: courses
+    variant: "lớp buổi tối"
+  - id: enrol_back_equivalency
+    title: "Đăng ký lớp ôn chứng chỉ tương đương"
+    text: "Bạn ghi tên vào lớp học dành cho người đi làm. Năm sau lớp khai giảng."
+    hint: "Năm sau bạn bắt đầu theo học; học xong được cấp bằng tốt nghiệp trung học."
+    status: draft
+    scene: [desk]
+    when: '(facts.dropped_out || facts.edu == "") && facts.edu in ["", "primary", "lower"] && age >= 18 && !in_school && !in_prison && age <= 60 && ((territory == "uk" && year >= 1950) || (territory == "usa" && year >= 1942) || (territory == "france" && year >= 1956))'
+    price: 0.03
+    max_per_year: 1
+    plan: {event: school_back_equivalency, in_years: 1}
+    group: courses
+    variant: "lớp tương đương"
   - id: course_exam_prep
     title: "Xin bố mẹ cho học thêm, luyện thi"
     text: "Bố mẹ dành dụm cho bạn đi học thêm. Tối nào bạn cũng ôn bài và giải đề cho kỳ thi sắp tới."
