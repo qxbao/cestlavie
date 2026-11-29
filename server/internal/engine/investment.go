@@ -125,6 +125,7 @@ type ownedBusiness struct {
 	def       content.Business
 	stake     float64
 	lossYears int
+	trouble   bool // a failed closure roll last year: a second one in a row closes the business
 	BusinessHolding
 }
 

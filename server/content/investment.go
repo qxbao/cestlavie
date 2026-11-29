@@ -162,6 +162,13 @@ type BusinessRules struct {
 	GoodYear         []string        `yaml:"good_year"`       // yearly lines; {title} is the business
 	HardYear         []string        `yaml:"hard_year"`
 	FirstYearFailure []string        `yaml:"first_year_failure"`
+	// A business past its first year is not closed at once by the yearly closure roll: the first failed roll puts it
+	// in trouble (Trouble, a warning line) and only a second one in a row closes it. Last year's result scales the
+	// roll: GoodYearClosure after a good year, HardYearClosure after a hard one.
+	GoodYearClosure float64  `yaml:"good_year_closure"`
+	HardYearClosure float64  `yaml:"hard_year_closure"`
+	Trouble         []string `yaml:"trouble"`   // {title} is the business
+	Recovered       []string `yaml:"recovered"` // the trouble passed
 }
 
 // Asset prices and annual cash flows are in years of Territory-year median income, except traded goods

@@ -101,6 +101,14 @@ func (l *Life) recession() bool {
 	return prev > 0 && l.economy.gdp < prev*(1-l.bizRules().RecessionDrop) || l.economy.unrest >= 0.2
 }
 
+// orOne is v, or 1 when the multiplier is not set.
+func orOne(v float64) float64 {
+	if v == 0 {
+		return 1
+	}
+	return v
+}
+
 // closureRisk is the chance that the business closes this year.
 func (l *Life) closureRisk(b *ownedBusiness) float64 {
 	r := l.bizRules()
@@ -114,6 +122,12 @@ func (l *Life) closureRisk(b *ownedBusiness) float64 {
 	}
 	if b.Years <= 1 {
 		risk *= r.FirstYearClosure
+	}
+	switch b.Tone { // last year's result, before this year's line resets it
+	case content.ToneGood:
+		risk *= orOne(r.GoodYearClosure)
+	case content.ToneHard:
+		risk *= orOne(r.HardYearClosure)
 	}
 	leading := b.Size >= r.LeadingSize
 	if leading {
@@ -521,7 +535,20 @@ func (l *Life) advanceBusinesses() []Entry {
 				continue
 			}
 		}
-		if random.Float64() < l.closureRisk(b) {
+		failed := random.Float64() < l.closureRisk(b)
+		if failed && b.Years > 1 && !b.trouble && len(r.Trouble) > 0 {
+			// A first failed roll is a warning: one more year to turn things round or to sell.
+			b.trouble, failed = true, false
+			entries = append(entries, Entry{EventID: "business_trouble", Title: b.Title, Text: l.bizLine(r.Trouble, b.Title, 4),
+				Kind: KindSystem, Tone: content.ToneHard})
+		} else if !failed && b.trouble {
+			b.trouble = false
+			if len(r.Recovered) > 0 {
+				entries = append(entries, Entry{EventID: "business_recovered", Title: b.Title, Text: l.bizLine(r.Recovered, b.Title, 5),
+					Kind: KindSystem, Tone: content.ToneGood})
+			}
+		}
+		if failed {
 			text := l.bizLine(r.FirstYearFailure, b.Title, 3)
 			recovered := b.Value * r.CloseRecovery
 			if b.Years > 1 {

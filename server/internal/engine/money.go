@@ -270,6 +270,12 @@ func holdingQuote(holding content.CurrencyHoldingRate, oldNominal float64) Nomin
 	return quote
 }
 
+const (
+	ownHomeAsset         = "house" // the asset that is the Life's own home
+	ownedHousingKept     = 0.25    // the share of the housing budget an owner still pays (repairs, utilities)
+	retiredTransportKept = 0.5     // the share of the transport budget a retiree still spends
+)
+
 func (l *Life) settleBudget() (entry Entry, short bool) {
 	income := l.money.YearlyIncome
 	home, savings, payment := l.atHome(), l.money.Savings, 0.0
@@ -278,13 +284,35 @@ func (l *Life) settleBudget() (entry Entry, short bool) {
 	} else {
 		payment = l.workOffDebt(max(0, income))
 	}
-	floor := 0.55 * l.market.medianIncome
-	spend := max(0, min(income-payment+savings, max(floor, 0.94*income)))
-	// Food takes a larger share of smaller budgets. Split the remainder among other needs.
-	foodShare := min(0.75, max(0.12, 0.28*l.market.medianIncome/max(0, income)))
-	food := spend * foodShare
-	other := spend - food
-	l.money.Budget = Budget{Food: food, Housing: 0.45 * other, Transport: 0.15 * other,
+	// A Life that owns its home (away from the parents) pays only the upkeep of the housing share, and a retiree
+	// no longer commutes: both lower what the year costs, and the subsistence floor with it.
+	housingKept, transportKept := 1.0, 1.0
+	if !home && l.ownsAsset(ownHomeAsset) {
+		housingKept = ownedHousingKept
+	}
+	if l.work.retired {
+		transportKept = retiredTransportKept
+	}
+	needs := func(spend float64) (food, other, housing, transport float64) {
+		// Food takes a larger share of smaller budgets. Split the remainder among other needs.
+		foodShare := min(0.75, max(0.12, 0.28*l.market.medianIncome/max(0, income)))
+		food = spend * foodShare
+		other = spend - food
+		return food, other, 0.45 * other * housingKept, 0.15 * other * transportKept
+	}
+	net := func(spend float64) float64 {
+		_, other, housing, transport := needs(spend)
+		return spend - (0.45*other - housing) - (0.15*other - transport)
+	}
+	floor := net(0.55 * l.market.medianIncome)
+	gross := max(0.55*l.market.medianIncome, 0.94*income)
+	spend := max(0, min(income-payment+savings, net(gross)))
+	food, other, housing, transport := needs(gross)
+	if gross > 0 && spend < net(gross) { // short of money: every line shrinks alike
+		k := spend / net(gross)
+		food, other, housing, transport = food*k, other*k, housing*k, transport*k
+	}
+	l.money.Budget = Budget{Food: food, Housing: housing, Transport: transport,
 		Health: 0.15 * other, Other: 0.25 * other, Savings: income - spend - payment, DebtPayment: payment}
 	if home {
 		l.household.wealth = max(0, l.household.wealth+income-spend)
