@@ -660,7 +660,7 @@
 # need `pension`): soldiers and NCOs at 50, officers at 55, civil servants at 65 ("về trí sĩ"). Automatic passage
 # cards (ADR 0020), so an old soldier no longer keeps the rank and the Office bids for ever.
 - id: retire_army_age
-  status: draft
+  status: reviewed
   title: "Ra quân theo tuổi"
   text: "Đến tuổi ra quân theo quy định, bạn nhận quyết định nghỉ, bàn giao đơn vị cho lớp sau rồi xếp quân phục vào đáy tủ."
   when: '!retired && ((occupation == "army_service" && age >= 50) || (occupation == "military_officer" && age >= 55))'
@@ -676,9 +676,9 @@
       facts: { set_values: { retired_because: legal }, clear: [part_time] }
 
 - id: retire_civil_age
-  status: draft
+  status: reviewed
   title: "Về trí sĩ"
-  text: "Tuổi đã cao, theo lệ bạn phải rời công sở, nhường chỗ cho người trẻ hơn."
+  text: "Tuổi đã cao, theo lệ bạn phải rời công sở, nhường chỗ cho lớp trẻ."
   when: '!retired && occupation == "civil_office" && age >= 65 && !pension'
   scene: [desk, day]
   salience: passage
@@ -686,7 +686,7 @@
   once: true
   outcomes:
     - weight: 1
-      text: "Bạn bàn giao sổ sách, chào đồng liêu lần cuối rồi về nhà. Từ nay ngày dài hơn, việc công thì không còn là việc của bạn."
+      text: "Bạn bàn giao sổ sách, chào mọi người trong sở lần cuối rồi về nhà. Từ nay ngày dài hơn, việc công không còn là phần của bạn nữa."
       effects: { happiness: 1 }
       retire: retire
       facts: { set_values: { retired_because: legal }, clear: [part_time] }
