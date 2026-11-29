@@ -1,0 +1,2310 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# France, 1900-1945 (brief france/1900-1945). History cards and two defining cards (the general mobilisation of
+# August 1914, the defeat and exodus of 1940). All drafts.
+
+- id: hist_fr_1900_expo_1900
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, day]
+  title: "Hội chợ Thế giới ở Paris"
+  text: "Năm 1900, Paris mở Hội chợ Thế giới. Người ta kéo nhau đến xem tháp Eiffel, lối đi bộ tự chạy bằng băng chuyền và những gian hàng xứ thuộc địa, trong đó có gian Đông Dương mái cong."
+  when: 'year >= 1900 && year <= 1900 && age >= 8 && age <= 60 && polity == "french_third_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đi hết các gian hàng đến chiều tối, chân mỏi nhừ mà đầu óc đầy những thứ chưa từng thấy."
+      effects: { knowledge: 2, happiness: 2, money: -0.03 }
+
+- id: hist_fr_1900_conscription_exam
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, rifle]
+  title: "Ngày khám tuyển"
+  text: "Đến tuổi hai mươi, bạn bị gọi ra trụ sở xã để khám sức khỏe trước hội đồng khám tuyển. Ai cũng biết nghĩa vụ quân sự kéo dài nhiều năm, và nhà nào có con trai cũng nín thở chờ kết quả."
+  when: 'year >= 1900 && year <= 1913 && age >= 19 && age <= 21 && polity == "french_third_republic" && sex == "male"'
+  weight: 9
+  once: true
+  choices:
+    - id: serve
+      label: "Nhập ngũ đúng kỳ hạn"
+      outcomes:
+        - weight: 3
+          text: "Bạn trải qua mấy năm trong trại lính: dậy sớm, tập bắn, ăn bánh mì đen. Về làng, bạn cứng cáp hơn."
+          effects: { health: 1, relations: 1, happiness: -1 }
+          skills: { combat: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Mùa đông ở trại quá khắc nghiệt, bạn ốm nặng nhiều tuần liền."
+          effects: { health: -3, happiness: -2 }
+          deeds: [service]
+    - id: exempt
+      label: "Nhờ người quen xin miễn nghĩa vụ"
+      outcomes:
+        - weight: 2
+          text: "Một viên chức quen biết viết giấy xác nhận bạn là trụ cột gia đình, và bạn được miễn trừ."
+          effects: { money: -0.2, heat: 2, relations: 1 }
+          deeds: [bribery]
+        - weight: 1
+          bad: true
+          text: "Việc xin xỏ bị phát giác. Bạn bị phạt tiền và mang tiếng cả vùng."
+          effects: { money: -0.3, heat: 5, renown: -2 }
+          deeds: [bribery]
+    - id: colonial
+      label: "Xin vào quân thuộc địa"
+      outcomes:
+        - weight: 3
+          text: "Bạn xuống tàu ở Marseille đi xa. Lương cao hơn ở quê, nhưng sốt rét và nắng nóng khiến bạn gầy rộc."
+          effects: { money: 0.2, health: -1, renown: 1 }
+          skills: { combat: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn mắc sốt rét nặng ở nơi đóng quân, khỏi bệnh thì gầy yếu hẳn."
+          effects: { health: -4, happiness: -2 }
+          deeds: [service]
+
+- id: hist_fr_1900_separation_school
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [western_street, desk]
+  title: "Hai lối vào trường"
+  text: "Sau luật tách nhà thờ khỏi nhà nước và việc đóng cửa nhiều trường dòng, trẻ em trong phố đổ về trường công. Cô giáo không đọc kinh nữa mà dạy bảng chữ cái và bài học đạo đức."
+  when: 'year >= 1905 && year <= 1910 && age >= 6 && age <= 13 && polity == "french_third_republic"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn học thuộc lòng bài đạo đức đầu tiên, rồi chạy ra sân tìm bạn cùng xóm."
+      effects: { knowledge: 2, relations: 1 }
+
+- id: hist_fr_1900_inventories_1906
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [western_street, altar]
+  title: "Đợt kiểm kê nhà thờ"
+  text: "Đầu năm 1906, viên chức thuế đến từng nhà thờ để kiểm kê đồ đạc theo luật mới. Ở nhiều nơi giáo dân kéo ra chặn cửa, chuông rung inh ỏi, có chỗ xô đẩy với hiến binh."
+  when: 'year >= 1906 && year <= 1906 && age >= 16 && age <= 70 && polity == "french_third_republic" && faith == "christian"'
+  weight: 9
+  once: true
+  choices:
+    - id: block_door
+      label: "Ra đứng chắn cửa cùng giáo dân"
+      outcomes:
+        - weight: 3
+          text: "Cả xóm đứng chen nhau trước bậc thềm, hát thánh ca đến khi viên chức bỏ đi. Bà con nhớ mặt bạn."
+          effects: { relations: 2, devotion: 2 }
+        - weight: 1
+          bad: true
+          text: "Hiến binh đến giải tán, bạn bị đẩy ngã và phải nộp phạt."
+          effects: { health: -1, money: -0.1, heat: 3 }
+    - id: stand_aside
+      label: "Đứng ngoài xem, không can dự"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng bên kia đường nhìn người ta bước vào kiểm kê. Chuyện này khiến bạn nghĩ nhiều về niềm tin của mình."
+          effects: { knowledge: 1, happiness: -1 }
+    - id: help_list
+      label: "Giúp viên chức ghi sổ cho nhanh"
+      outcomes:
+        - weight: 1
+          text: "Bạn được trả công nhỏ, nhưng nhiều người trong xóm quay mặt đi khi gặp bạn."
+          effects: { money: 0.08, relations: -2 }
+
+- id: hist_fr_1900_priest_wage
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [village, altar]
+  title: "Quỹ nuôi cha xứ"
+  text: "Nhà nước thôi trả lương linh mục, và nhiều nhà thờ nhỏ ở nông thôn phải tự lo liệu. Bà con trong làng họp nhau bàn chuyện góp tiền, người ủng hộ, kẻ lắc đầu."
+  when: 'year >= 1906 && year <= 1912 && age >= 14 && age <= 70 && polity == "french_third_republic" && faith == "christian" && residence == "rural"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn bỏ vài đồng vào hộp quyên. Chủ nhật sau, nhà thờ vẫn mở cửa và tiếng chuông vẫn vang như mọi khi."
+      effects: { money: -0.04, devotion: 2, relations: 1 }
+
+- id: hist_fr_1900_cevennes_temple
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [village, altar]
+  title: "Quỹ của ngôi nhà nguyện"
+  text: "Ở vùng núi Cévennes, một cộng đoàn Tin Lành nhỏ vẫn họp trong ngôi nhà nguyện giản dị. Sau luật năm 1905, họ phải tự lo từ tiền củi sưởi, tiền sửa mái cho đến lương mục sư, quyên góp từng đồng."
+  when: 'year >= 1906 && year <= 1930 && age >= 14 && age <= 70 && polity == "french_third_republic" && faith == "christian" && residence == "rural"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn góp đều đặn mỗi tháng. Mái nhà nguyện được vá xong trước mùa đông, và cả xóm đứng nhìn nhau mỉm cười."
+      effects: { money: -0.05, devotion: 2, relations: 2 }
+
+- id: hist_fr_1900_courrieres
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [western_street, fog]
+  title: "Tiếng còi ở mỏ than"
+  text: "Tháng Ba năm 1906, một vụ nổ dưới hầm mỏ ở Courrières, vùng than phía Bắc, khiến hàng nghìn gia đình đứng chờ tin ngoài cổng mỏ suốt nhiều ngày. Phố nào cũng treo vải đen."
+  when: 'year >= 1906 && year <= 1906 && age >= 12 && age <= 60 && polity == "french_third_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: rescue
+      label: "Đến phụ đội cứu hộ ở cổng mỏ"
+      outcomes:
+        - weight: 3
+          text: "Bạn khiêng cáng, đưa nước, chạy việc cho đội cứu hộ suốt đêm. Những người đứng chờ nhìn bạn bằng ánh mắt biết ơn."
+          effects: { relations: 3, renown: 1, health: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn hít phải khí độc ở miệng hầm, ho suốt mấy tuần."
+          effects: { health: -4, relations: 2 }
+          deeds: [service]
+    - id: food
+      label: "Mang bánh và chăn đến cho những gia đình chờ tin"
+      outcomes:
+        - weight: 1
+          text: "Bạn chia bánh mì và chăn cho từng nhóm người. Họ không nói gì nhiều, chỉ nắm tay bạn thật chặt."
+          effects: { relations: 3, money: -0.05 }
+          deeds: [charity]
+
+- id: hist_fr_1900_midi_1907
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [village, market]
+  title: "Mùa xuân nho ế"
+  text: "Mùa xuân năm 1907, nông dân trồng nho vùng Languedoc đổ ra thành phố biểu tình vì rượu vang rớt giá và rượu pha đường tràn thị trường. Ở Narbonne và Béziers, cả quảng trường đông nghịt."
+  when: 'year >= 1907 && year <= 1907 && age >= 18 && age <= 65 && polity == "french_third_republic" && residence == "rural"'
+  weight: 9
+  once: true
+  choices:
+    - id: march
+      label: "Đi biểu tình cùng bà con"
+      outcomes:
+        - weight: 3
+          text: "Cả xóm đi bộ lên thị xã, hát và giơ cao ngọn cờ. Sau đó chính phủ siết chặt luật chống rượu pha, giá nho nhích lên."
+          effects: { relations: 3, renown: 1, power: 1 }
+        - weight: 1
+          bad: true
+          text: "Cuộc biểu tình đổ vỡ thành xô xát, bạn phải trốn trong một quán rượu và nộp phạt."
+          effects: { health: -1, money: -0.15, heat: 3 }
+    - id: petition
+      label: "Ở lại chăm vườn nho, ký tên vào đơn kiến nghị"
+      outcomes:
+        - weight: 1
+          text: "Bạn ký tên rồi quay về cắt tỉa nho. Mùa sau thu hoạch ít nhưng tiền vào đều."
+          effects: { money: 0.05, knowledge: 1 }
+    - id: sell_young
+      label: "Bán nho non cho lái buôn để lấy tiền ngay"
+      outcomes:
+        - weight: 1
+          text: "Lái buôn trả giá thấp. Bạn có tiền ngay nhưng cả xóm nhìn bạn như người bỏ cuộc."
+          effects: { money: 0.15, relations: -2 }
+
+- id: hist_fr_1900_breton_school
+  status: draft
+  brief: france/1900-1945
+  scene: [village, day]
+  title: "Chiếc vòng cấm tiếng Breton"
+  text: "Ở vùng Bretagne, thầy giáo cấm nói tiếng Breton ngoài sân. Đứa nào lỡ miệng bị đeo một vật nhỏ làm dấu và phải đứng riêng đến chiều."
+  when: 'year >= 1900 && year <= 1930 && age >= 6 && age <= 13 && polity == "french_third_republic"'
+  weight: 8
+  once: true
+  choices:
+    - id: obey
+      label: "Giữ miệng, nói tiếng Pháp cả ngày"
+      outcomes:
+        - weight: 1
+          text: "Bạn quen dần tiếng Pháp, đọc sách trôi chảy, nhưng về nhà vẫn thấy tiếng mẹ đẻ xa dần."
+          effects: { knowledge: 2, happiness: -1 }
+    - id: whisper
+      label: "Vẫn thì thầm tiếng Breton với bạn"
+      outcomes:
+        - weight: 3
+          text: "Bạn và vài đứa bạn giữ tiếng mẹ đẻ như một bí mật nhỏ. Ai cũng cười khúc khích khi giấu được dấu hiệu."
+          effects: { relations: 2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Thầy bắt gặp, bạn bị phạt đứng riêng trước cả lớp."
+          effects: { happiness: -2, relations: -1 }
+
+- id: hist_fr_1900_metro
+  status: draft
+  brief: france/1900-1945
+  scene: [city, day]
+  title: "Bậc thang xuống lòng đất"
+  text: "Tuyến tàu điện ngầm đầu tiên của Paris khai trương năm 1900 và dài thêm mỗi năm. Bạn xuống bậc thang hẹp, ngửi mùi dầu mỡ và nghe tiếng bánh sắt nghiến ray lần đầu."
+  when: 'year >= 1900 && year <= 1912 && age >= 10 && age <= 70 && polity == "french_third_republic" && residence == "urban"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Toa tàu xóc nhẹ, ngoài cửa kính chỉ có bóng tối. Bạn bước lên mặt đất, thấy phố xá quen thuộc bỗng thật nhỏ."
+      effects: { happiness: 1, knowledge: 1 }
+
+- id: hist_fr_1900_dreyfus
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [western_street, day]
+  title: "Bản án được xóa"
+  text: "Tháng Bảy năm 1906, tòa tối cao xóa bản án oan cho sĩ quan Dreyfus, người Do Thái, sau hơn mười năm tranh cãi chia rẽ cả nước. Trong khu phố có người Do Thái, quán nào cũng bàn tán chuyện này."
+  when: 'year >= 1906 && year <= 1906 && age >= 14 && age <= 70 && polity == "french_third_republic" && faith == "jewish"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cùng cộng đồng đọc tin trên báo, im lặng một lát rồi mới nói chuyện. Có nhẹ nhõm, và cả nỗi nghi ngại chưa tan hẳn."
+      effects: { happiness: 2, relations: 1, devotion: 1 }
+
+- id: hist_fr_1900_tour
+  status: draft
+  brief: france/1900-1945
+  scene: [village, summer]
+  title: "Đoàn đua xe đi qua làng"
+  text: "Mùa hè, đoàn đua xe đạp Tour de France chạy qua con đường làng. Cả xóm đứng hai bên, bọn trẻ chạy theo bụi mù đến tận cuối ngõ."
+  when: 'year >= 1903 && year <= 1914 && age >= 6 && age <= 45 && polity == "french_third_republic"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng nhón chân chờ từng người đi qua, vẫy tay đến mỏi. Tối đó, cả xóm bàn tán về những người cưỡi gió."
+      effects: { happiness: 3, relations: 1 }
+
+- id: hist_fr_1900_department_store
+  status: draft
+  brief: france/1900-1945
+  scene: [city, market_stall]
+  title: "Quầy hàng ở cửa hàng lớn"
+  text: "Cửa hàng bách hóa lớn ở Paris tuyển nữ nhân viên bán hàng. Giờ làm dài, đứng cả ngày, nhưng có lương đều và quầy hàng đầy vải lụa bóng loáng."
+  when: 'year >= 1900 && year <= 1914 && age >= 16 && age <= 30 && polity == "french_third_republic" && sex == "female" && residence == "urban"'
+  weight: 8
+  once: true
+  choices:
+    - id: take
+      label: "Nhận làm quầy vải"
+      outcomes:
+        - weight: 3
+          text: "Bạn học cách gấp vải, đo từng mét, cười với khách. Lương không nhiều nhưng ổn định."
+          effects: { money: 0.15, relations: 1 }
+          skills: { commerce: 1 }
+        - weight: 1
+          bad: true
+          text: "Đứng cả ngày khiến chân bạn sưng phồng, bạn phải nghỉ việc mấy tuần."
+          effects: { health: -2, money: -0.05 }
+    - id: sew_home
+      label: "Ở nhà nhận may thuê"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi bên cửa sổ khâu cổ áo cho cửa hàng, trả công theo từng cái. Việc vất vả nhưng bạn được tự quyết thời gian."
+          effects: { money: 0.1, knowledge: 1 }
+          skills: { craft: 1 }
+    - id: pocket_lace
+      label: "Giấu mảnh ren đem bán lại cho người quen"
+      outcomes:
+        - weight: 2
+          text: "Mảnh ren bán được giá, và không ai để ý."
+          effects: { money: 0.2, heat: 2 }
+          deeds: [theft]
+        - weight: 1
+          bad: true
+          text: "Người giữ kho phát hiện thiếu hàng. Bạn bị đuổi việc ngay hôm sau."
+          effects: { heat: 5, renown: -2, money: -0.1 }
+          employment: dismiss
+          deeds: [theft]
+
+- id: hist_fr_1900_corsica_letter
+  status: draft
+  brief: france/1900-1945
+  scene: [village, envelope]
+  title: "Lá thư từ Sài Gòn"
+  text: "Ở Corse, đường làng chỉ có đá và dê. Một người bà con làm công chức ở Sài Gòn gửi thư nhắn rằng Đông Dương đang thiếu người, lương cao gấp mấy lần ở quê."
+  when: 'year >= 1900 && year <= 1930 && age >= 16 && age <= 35 && polity == "french_third_republic"'
+  weight: 7
+  once: true
+  choices:
+    - id: go
+      label: "Xuống tàu ở Marseille đi Đông Dương"
+      outcomes:
+        - weight: 3
+          text: "Bạn sống mấy năm giữa xứ lạ, ăn cơm với nước mắm lần đầu và dành dụm được một món tiền khá."
+          effects: { money: 0.4, knowledge: 1, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Sốt rét quật bạn ngã ngay năm đầu, bạn phải về nước với túi gần rỗng."
+          effects: { health: -4, money: 0.05 }
+    - id: stay
+      label: "Ở lại làng giúp việc đồng áng"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ mảnh đất của gia đình, uống rượu với xóm giềng vào mỗi tối thứ bảy."
+          effects: { relations: 2, happiness: 1 }
+    - id: marseille
+      label: "Sang Marseille làm ở bến cảng"
+      outcomes:
+        - weight: 1
+          text: "Cảng Marseille nhộn nhịp, việc nặng nhưng công xá khá. Bạn thuê chung phòng với người cùng quê."
+          effects: { money: 0.2, relations: 1, health: -1 }
+
+- id: hist_fr_1900_seine_flood
+  status: draft
+  brief: france/1900-1945
+  scene: [city, flood]
+  title: "Nước sông Seine dâng"
+  text: "Tháng Giêng năm 1910, sông Seine dâng cao nhiều tuần, nước tràn vào đường hầm và các con phố ven sông. Thuyền chèo qua cả những phố đã ngập, cầu ván bắc chạy dọc vỉa hè."
+  when: 'year >= 1910 && year <= 1910 && age >= 5 && age <= 75 && polity == "french_third_republic" && residence == "urban"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn bước trên tấm ván qua phố ngập, mang đồ lên gác cùng hàng xóm. Khi nước rút, bùn dính đầy mọi thứ nhưng cả phố đã nhớ nhau hơn."
+      effects: { health: -1, relations: 2, money: -0.1 }
+
+- id: hist_fr_1900_pension_1910
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, ledger]
+  title: "Quyển sổ hưu trí"
+  text: "Luật hưu trí cho thợ thuyền và nông dân năm 1910 buộc mỗi người đóng một khoản nhỏ mỗi tháng để lúc già có lương hưu. Nhiều người than rằng đó là tiền ném qua cửa sổ."
+  when: 'year >= 1910 && year <= 1912 && age >= 22 && age <= 60 && polity == "french_third_republic"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn dán đều từng con tem vào quyển sổ nhỏ. Nhiều năm sau, quyển sổ ấy trở thành chỗ dựa lúc về già."
+      effects: { money: -0.03, happiness: 1, knowledge: 1 }
+
+- id: hist_fr_1900_harvest_1914
+  status: draft
+  brief: france/1900-1945
+  scene: [village, summer]
+  title: "Mùa gặt thiếu người"
+  text: "Mùa hè năm 1914, lúa chín vàng nhưng đàn ông và ngựa cày đã bị gọi đi lính. Phụ nữ, người già và trẻ lớn cắm cúi gặt cho kịp trước khi mưa."
+  when: 'year >= 1914 && year <= 1914 && age >= 12 && age <= 70 && polity == "french_third_republic" && residence == "rural"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn gặt từ sáng đến tối mịt, tay phồng rộp. Đêm đó cả xóm ăn chung một nồi soup và không ai nói tiếng nào về chiến tranh."
+      effects: { health: -1, relations: 2, happiness: -1 }
+      deeds: [service]
+
+- id: hist_fr_1900_refugees_north
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, rain]
+  title: "Đoàn người từ miền Bắc"
+  text: "Từ mùa thu năm 1914, những đoàn người từ miền Bắc và nước Bỉ kéo về phía Nam, bồng bế con nhỏ, đẩy xe chất đệm và nồi. Nhà ga chật cứng, trường học thành chỗ ngủ tạm."
+  when: 'year >= 1914 && year <= 1915 && age >= 12 && age <= 70 && polity == "french_third_republic"'
+  weight: 8
+  once: true
+  choices:
+    - id: shelter
+      label: "Cho một gia đình tị nạn ở nhờ"
+      outcomes:
+        - weight: 3
+          text: "Hai gia đình nhóm chung một bếp. Sau vài tuần bạn thân với họ như ruột thịt."
+          effects: { relations: 3, money: -0.1 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+        - weight: 1
+          bad: true
+          text: "Chung nhà đông đúc sinh ra cãi vã, chuyện ăn chuyện ở làm bạn mệt mỏi."
+          effects: { relations: 1, happiness: -2, money: -0.2 }
+          deeds: [charity]
+    - id: feed
+      label: "Mang bánh mì ra ga phát"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa bánh và sữa cho từng đứa trẻ, nhìn đoàn tàu chầm chậm rời bến."
+          effects: { relations: 1, money: -0.05 }
+          deeds: [charity]
+    - id: close_door
+      label: "Đóng cửa, lo cho nhà mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn khóa kỹ cửa, nghe tiếng bước chân lê qua phố. Lòng bạn không yên."
+          effects: { happiness: -2, relations: -1 }
+
+- id: hist_fr_1900_gold_1915
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, ledger]
+  title: "Vàng cho nước Pháp"
+  text: "Áp phích kêu gọi người dân đem vàng và mua trái phiếu quốc phòng để giúp ngân khố. Người ta xếp hàng ở nhà băng, có người tháo cả nhẫn cưới đem nộp."
+  when: 'year >= 1915 && year <= 1916 && age >= 20 && age <= 75 && polity == "french_third_republic"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nộp phần vàng dành dụm và nhận một tờ biên nhận có dấu đỏ. Về nhà bạn cất tờ giấy cẩn thận, tin rằng việc làm của mình có ích."
+      effects: { money: -0.25, renown: 1, relations: 1 }
+      deeds: [service]
+
+- id: hist_fr_1900_letter_front
+  status: draft
+  brief: france/1900-1945
+  scene: [village, envelope]
+  title: "Lá thư từ mặt trận"
+  text: "Bưu tá hôm nay đi chậm hơn thường lệ, ai nấy đều nín thở nhìn túi thư. Lá thư từ mặt trận nhàu nát, chữ nghiêng, hỏi han chuyện mùa màng, không một chữ nào về cái chết."
+  when: 'year >= 1915 && year <= 1917 && age >= 8 && age <= 75 && polity == "french_third_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đọc đi đọc lại lá thư rồi cất vào ngăn kéo có khóa. Đêm đó bạn viết thư trả lời, cũng không viết gì về nỗi sợ."
+      effects: { relations: 1, happiness: -2 }
+
+- id: hist_fr_1900_knitting_class
+  status: draft
+  brief: france/1900-1945
+  scene: [village, desk]
+  title: "Chiếc khăn len cho lính"
+  text: "Cô giáo dạy cả lớp đan khăn len gửi ra mặt trận. Tay bạn vụng, mũi len lúc to lúc nhỏ, nhưng ai cũng cố đan cho xong."
+  when: 'year >= 1914 && year <= 1918 && age >= 6 && age <= 13 && polity == "french_third_republic"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Chiếc khăn của bạn nhăn nhúm nhưng đủ dài. Bạn gói nó cùng một tờ giấy ghi tên mình và chúc chiến sĩ nào nhận được thì giữ ấm."
+      effects: { knowledge: 1, relations: 1, happiness: 1 }
+      deeds: [service]
+
+- id: hist_fr_1900_school_empty_1914
+  status: draft
+  brief: france/1900-1945
+  scene: [village, desk]
+  title: "Người thầy mới của lớp"
+  text: "Ngày khai giảng tháng Mười năm 1914, người thầy cũ đã đi lính. Người dạy thay là một bà giáo già đã nghỉ hưu. Ngoài cửa sổ lớp, ngựa trong làng bị trưng dụng dắt đi từng đàn."
+  when: 'year >= 1914 && year <= 1914 && age >= 6 && age <= 13 && polity == "french_third_republic"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe bà giáo đọc từng dòng chậm rãi và nhận ra bài học hôm đó khó tập trung hơn bình thường."
+      effects: { knowledge: 1, happiness: -1 }
+
+- id: hist_fr_1900_verdun
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  brief: france/1900-1945
+  scene: [fog, rifle]
+  title: "Lượt lên Verdun"
+  text: "Mùa xuân năm 1916, đơn vị của bạn được điều lên Verdun theo lệ luân phiên: tiểu đoàn nào cũng lên chiến tuyến một thời gian rồi rút về nghỉ. Con đường chở đạn đi lên không ngớt xe, bùn đặc quánh."
+  when: 'year >= 1916 && year <= 1916 && age >= 19 && age <= 45 && polity == "french_third_republic" && sex == "male"'
+  weight: 10
+  once: true
+  choices:
+    - id: hold
+      label: "Giữ vị trí cùng đồng đội"
+      outcomes:
+        - weight: 3
+          text: "Bạn qua hết lượt, người gầy rộc, tai ù, nhưng ôm vai những người còn sống khi được rút về."
+          effects: { health: -3, happiness: -3, relations: 2 }
+          skills: { combat: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn bị thương nặng trong một đợt pháo kích và phải nằm bệnh xá rất lâu."
+          effects: { health: -7, happiness: -5 }
+          deeds: [service]
+    - id: stretcher
+      label: "Xin vào đội khiêng thương binh"
+      outcomes:
+        - weight: 3
+          text: "Bạn cùng bạn đồng đội khiêng cáng đêm này qua đêm khác. Những người được cứu nhớ mãi gương mặt bạn."
+          effects: { health: -2, relations: 3, renown: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Một lần đang khiêng cáng bạn bị sập hào, trẹo chân và hít đầy bụi khói."
+          effects: { health: -5, happiness: -3 }
+          deeds: [service]
+    - id: kitchen
+      label: "Nhờ người quen xin về làm bếp hậu cứ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận chân bếp phía sau. Được nghỉ khỏi tuyến lửa, nhưng nhiều người trong đơn vị không còn nói chuyện với bạn."
+          effects: { health: 1, relations: -2, money: -0.1 }
+          deeds: [bribery]
+
+- id: hist_fr_1900_munitions
+  status: draft
+  brief: france/1900-1945
+  scene: [city, fire]
+  title: "Xưởng đạn pháo"
+  text: "Khắp nơi các xưởng đạn tuyển phụ nữ thay thợ nam đã ra mặt trận. Da tay và tóc nhiều chị em ngả vàng vì thuốc nổ, người ta gọi đùa họ là những con chim hoàng yến."
+  when: 'year >= 1915 && year <= 1918 && age >= 16 && age <= 45 && polity == "french_third_republic" && sex == "female"'
+  weight: 10
+  once: true
+  choices:
+    - id: day_shift
+      label: "Vào làm ca ngày"
+      outcomes:
+        - weight: 3
+          text: "Bạn quen nhịp máy, lĩnh lương đều và có tiền gửi cho người ở quê."
+          effects: { money: 0.25, relations: 1 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Thuốc nổ làm da bạn vàng sạm, bụng đau liên miên. Bác sĩ khuyên bạn nghỉ vài tuần."
+          effects: { health: -3, money: 0.1 }
+          skills: { craft: 1 }
+    - id: night_shift
+      label: "Nhận ca đêm trả cao hơn"
+      outcomes:
+        - weight: 2
+          text: "Tiền lương nhiều hơn rõ rệt, bạn dành dụm được chút ít dù giấc ngủ vỡ vụn."
+          effects: { money: 0.4, health: -2 }
+        - weight: 1
+          bad: true
+          text: "Mệt mỏi và thiếu ngủ khiến tay bạn trượt, bạn bị bỏng nhẹ ở xưởng."
+          effects: { health: -5, money: 0.1 }
+    - id: organise
+      label: "Cùng đồng nghiệp xin tăng lương và nghỉ trưa dài hơn"
+      outcomes:
+        - weight: 2
+          text: "Sau vài tuần ngồi thương lượng với đốc công, chị em được thêm giờ nghỉ và chút ít tiền."
+          effects: { relations: 2, power: 1, money: 0.05 }
+          skills: { persuasion: 1 }
+        - weight: 1
+          bad: true
+          text: "Đốc công nổi giận, ghi tên những người cầm đầu vào sổ đen."
+          effects: { relations: 1, heat: 3, money: -0.1 }
+
+- id: hist_fr_1900_mutinies_1917
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  brief: france/1900-1945
+  scene: [fog, rifle]
+  title: "Mùa xuân bất mãn"
+  text: "Sau đợt tấn công thất bại mùa xuân năm 1917, nhiều đơn vị ngoài mặt trận từ chối lên tuyến đầu. Phía quân đội gọi đó là sự vô kỷ luật, còn nhiều người lính nói rằng họ chỉ đòi được nghỉ phép và ăn no."
+  when: 'year >= 1917 && year <= 1917 && age >= 19 && age <= 45 && polity == "french_third_republic" && sex == "male"'
+  weight: 8
+  once: true
+  choices:
+    - id: refuse
+      label: "Cùng đồng đội ngồi lại, không nhận lệnh lên tuyến"
+      outcomes:
+        - weight: 2
+          text: "Sau nhiều ngày thương lượng, bạn được nghỉ phép và nhận khẩu phần khá hơn."
+          effects: { relations: 2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn bị đưa ra tòa án quân sự, nhận án nhẹ và bị chuyển sang đơn vị khác."
+          effects: { heat: 4, happiness: -4, relations: -1 }
+    - id: obey
+      label: "Nhận lệnh và quay lại chiến hào"
+      outcomes:
+        - weight: 3
+          text: "Bạn nuốt nỗi bất bình và trở lại tuyến. Đêm đến, bạn nằm nghe tiếng pháo xa mà không nói được với ai."
+          effects: { health: -2, happiness: -2 }
+          skills: { combat: 1 }
+        - weight: 1
+          bad: true
+          text: "Một đợt pháo kích quét qua đoạn hào của bạn. Bạn bị thương và được chuyển về bệnh xá."
+          effects: { health: -5, happiness: -3 }
+    - id: petition
+      label: "Cùng vài người viết thư xin cải thiện khẩu phần"
+      outcomes:
+        - weight: 1
+          text: "Bức thư được chuyển lên cấp trên. Ít lâu sau, phần ăn nóng xuất hiện đều hơn."
+          effects: { relations: 2, knowledge: 1 }
+          skills: { persuasion: 1 }
+
+- id: hist_fr_1900_wounded_witness
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, desk]
+  title: "Chứng nhận thương tật"
+  text: "Một người bạn cũ cùng đơn vị nhờ bạn làm chứng trước hội đồng y khoa để nhận trợ cấp thương tật. Vết sẹo thì có thật, nhưng chuyện bị thương xảy ra lúc nào thì không còn ai nhớ rõ."
+  when: 'year >= 1917 && year <= 1925 && age >= 20 && age <= 60 && polity == "french_third_republic" && sex == "male"'
+  weight: 7
+  once: true
+  choices:
+    - id: honest
+      label: "Khai đúng những gì mình thấy"
+      outcomes:
+        - weight: 1
+          text: "Hội đồng ghi đúng lời bạn. Người bạn nhận được khoản trợ cấp vừa phải và siết tay bạn thật chặt."
+          effects: { relations: 2, happiness: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: exaggerate
+      label: "Khai thêm để bạn được trợ cấp cao hơn"
+      outcomes:
+        - weight: 2
+          text: "Hội đồng tin lời bạn. Người bạn chia cho bạn một chút để cảm ơn."
+          effects: { money: 0.15, heat: 2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Một bác sĩ nghi ngờ và đối chiếu hồ sơ. Cả hai bị phạt tiền và mang tiếng."
+          effects: { money: -0.2, heat: 5, renown: -2 }
+          deeds: [fraud]
+    - id: refuse
+      label: "Từ chối, nói không muốn dính vào"
+      outcomes:
+        - weight: 1
+          text: "Người bạn thất vọng, nhưng bạn giữ được sự yên ổn cho mình."
+          effects: { relations: -1, happiness: -1 }
+
+- id: hist_fr_1900_indochinese_workers
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [city, fire]
+  title: "Người thợ từ Đông Dương"
+  text: "Từ năm 1915, các chuyến tàu từ Đông Dương cập cảng Marseille chở hàng nghìn người Việt sang làm công và đi lính thợ. Ở xưởng bạn làm, một nhóm người tóc đen nói tiếng lạ được xếp cạnh dãy máy, lương thấp hơn thợ Pháp."
+  when: 'year >= 1915 && year <= 1919 && age >= 16 && age <= 60 && polity == "french_third_republic"'
+  weight: 8
+  once: true
+  choices:
+    - id: show
+      label: "Chỉ cách dùng máy, chia bánh mì trong giờ nghỉ"
+      outcomes:
+        - weight: 1
+          text: "Mấy ngày sau, người thợ mới đã vận hành được máy. Họ cúi chào bạn mỗi sáng, dù phong bì lương cuối tuần của họ mỏng hơn của bạn nhiều."
+          effects: { relations: 2, knowledge: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: mock
+      label: "Cùng đám thợ trẻ chế giễu những người mới đến"
+      outcomes:
+        - weight: 1
+          text: "Bạn cười theo cho khỏi lạc bầy, rồi nhận ra ánh mắt của người bị chế giễu. Lòng bạn nặng trĩu cả buổi chiều."
+          effects: { relations: -1, happiness: -2 }
+    - id: shift_work
+      label: "Để họ làm thay phần việc của mình rồi vẫn nhận lương"
+      outcomes:
+        - weight: 2
+          text: "Đốc công không để ý, và bạn bỏ túi thêm một khoản."
+          effects: { money: 0.2, heat: 2, relations: -1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Đốc công phát hiện, bạn bị phạt nặng và mất uy tín trước đồng nghiệp."
+          effects: { money: -0.2, heat: 4, relations: -3 }
+          deeds: [fraud]
+
+- id: hist_fr_1900_occupied_north
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [western_street, snow]
+  title: "Mùa đông dưới quân chiếm đóng"
+  text: "Ở Lille và nhiều làng phía Bắc bị quân Đức chiếm từ năm 1914, người dân phải trình giấy mỗi lần ra khỏi thị trấn, nộp len, đồng, ngựa cho các đợt trưng thu. Lương thực do ủy ban cứu trợ quốc tế chia từng phần."
+  when: 'year >= 1914 && year <= 1918 && age >= 12 && age <= 70 && polity == "french_third_republic"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn xếp hàng nhận phần soup loãng, nhìn tờ lệnh dán trên tường và tự nhủ phải sống đến ngày quân Đức rút đi."
+      effects: { happiness: -3, health: -1, relations: 1 }
+
+- id: hist_fr_1900_pupille
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [western_street, envelope]
+  title: "Hồ sơ con nuôi của quốc gia"
+  text: "Từ năm 1917, những đứa trẻ mồ côi vì chiến tranh được luật pháp gọi là con nuôi của quốc gia. Bạn nhận phiếu học bổng và vài bộ quần áo mới, kèm tờ giấy đóng dấu phải giữ gìn."
+  when: 'year >= 1917 && year <= 1925 && age >= 3 && age <= 17 && polity == "french_third_republic" && alive.father == 0'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cất tờ giấy cẩn thận trong hộp thiếc. Có tiền học, có áo mới, nhưng bạn thấy thiếu một người ngồi bên bàn ăn."
+      effects: { knowledge: 2, money: 0.04, happiness: -1 }
+
+- id: hist_fr_1900_war_widow
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [western_street, hearth]
+  title: "Người phụ nữ mặc đồ đen"
+  text: "Cạnh nhà bạn là một góa phụ trẻ nuôi ba đứa con nhỏ, mặc đồ đen từ ngày nhận tin báo từ mặt trận. Chị làm giặt thuê, tối đến vẫn nhận may vá."
+  when: 'year >= 1915 && year <= 1925 && age >= 18 && age <= 70 && polity == "french_third_republic"'
+  weight: 8
+  once: true
+  choices:
+    - id: forms
+      label: "Giúp chị điền giấy xin trợ cấp"
+      outcomes:
+        - weight: 1
+          text: "Chị cầm tờ giấy bằng hai bàn tay run run. Ít lâu sau khoản trợ cấp đầu tiên đến, và chị mang bánh nướng sang cảm ơn."
+          effects: { relations: 3, knowledge: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: work
+      label: "Nhờ chị giặt thuê và trả công hậu hĩnh"
+      outcomes:
+        - weight: 1
+          text: "Chị nhận tiền công bằng nụ cười mệt mỏi. Tình láng giềng giữa hai nhà thêm ấm."
+          effects: { relations: 2, money: -0.05 }
+          deeds: [charity]
+
+- id: hist_fr_1900_flu_1918
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [fog, hearth]
+  title: "Mùa cúm"
+  text: "Mùa thu năm 1918, một thứ cúm lạ lan nhanh khắp nước Pháp, hạ gục cả những người trẻ khỏe. Trường học đóng cửa, tiếng chuông đưa tang vang suốt tuần."
+  when: 'year >= 1918 && year <= 1919 && age >= 5 && age <= 80 && polity == "french_third_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: nurse
+      label: "Thay phiên chăm sóc hàng xóm bị bệnh"
+      outcomes:
+        - weight: 2
+          text: "Bạn đắp khăn ấm, đút từng thìa soup cho những người nằm liệt. Họ khỏi bệnh và không bao giờ quên ơn bạn."
+          effects: { relations: 3, renown: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn cũng ngã bệnh, sốt cao mấy ngày và gầy rộc đi."
+          effects: { health: -5, relations: 2 }
+          deeds: [service]
+    - id: stay_in
+      label: "Đóng cửa ở nhà, hạn chế ra ngoài"
+      outcomes:
+        - weight: 3
+          text: "Bạn tránh được dịch nhưng những ngày dài trong nhà vắng khiến bạn nặng nề trong lòng."
+          effects: { happiness: -2, relations: -1 }
+        - weight: 1
+          bad: true
+          text: "Dù đóng cửa, người nhà vẫn mang bệnh vào. Bạn ốm nhiều ngày."
+          effects: { health: -4 }
+    - id: work_on
+      label: "Vẫn ra xưởng làm cho kịp đơn hàng"
+      outcomes:
+        - weight: 2
+          text: "Bạn lĩnh được lương tuần đủ, và người ở xưởng đã bớt đông."
+          effects: { money: 0.1, health: -1 }
+        - weight: 1
+          bad: true
+          text: "Bạn ngã bệnh giữa ca làm. Nhiều tuần sau mới ngồi dậy được."
+          effects: { health: -6, money: -0.1 }
+
+- id: hist_fr_1900_armistice
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, day]
+  title: "Chuông ngày đình chiến"
+  text: "Sáng ngày 11 tháng Mười Một năm 1918, tin đình chiến lan khắp phố. Chuông nhà thờ vang cả ngày, người ta ôm nhau khóc rồi cười ngay trên vỉa hè, trong đó có cả những người vừa mất người thân."
+  when: 'year >= 1918 && year <= 1918 && age >= 5 && age <= 80 && polity == "french_third_republic"'
+  weight: 12
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng giữa đám đông, nghe chuông mà không phân biệt nổi mình đang mừng hay đang khóc."
+      effects: { happiness: 2, relations: 1 }
+
+- id: hist_fr_1900_zone_rouge
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [village, fog]
+  title: "Mảnh đất đã bị hủy hoại"
+  text: "Ở miền Đông Bắc, từng thôn làng chỉ còn đống gạch. Những mảnh đất đầy hố đạn được cắm biển vùng đỏ, đất vẫn lẫn đạn chưa nổ. Nhà nước hứa bồi thường thiệt hại chiến tranh, nhưng giấy tờ đi rất chậm."
+  when: 'year >= 1919 && year <= 1925 && age >= 18 && age <= 65 && polity == "french_third_republic"'
+  weight: 9
+  once: true
+  choices:
+    - id: rebuild
+      label: "Về dựng lại nhà cũ bằng gạch nhặt"
+      outcomes:
+        - weight: 3
+          text: "Từng viên gạch được bạn xếp lại bằng tay. Mùa đông năm sau, bếp nhà đã lại bốc khói."
+          effects: { money: -0.2, health: -1, relations: 2 }
+          skills: { craft: 1 }
+        - weight: 1
+          bad: true
+          text: "Lưỡi cuốc của bạn chạm phải một quả đạn cũ, vỡ nổ nhỏ làm bạn bị thương."
+          effects: { health: -5, money: -0.1 }
+    - id: worksite
+      label: "Xin làm phu dọn đất và dựng nhà cho người khác"
+      outcomes:
+        - weight: 1
+          text: "Tiền công đều đặn, bạn học thêm cách xây tường và đổ vữa."
+          effects: { money: 0.2, health: -1 }
+          skills: { craft: 1 }
+          deeds: [service]
+    - id: inflate_claim
+      label: "Khai khống tài sản để được bồi thường nhiều hơn"
+      outcomes:
+        - weight: 2
+          text: "Hồ sơ trót lọt, khoản bồi thường làm bạn dễ thở hơn nhiều."
+          effects: { money: 0.4, heat: 2 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Thanh tra phát hiện chỗ khai khống. Bạn bị phạt và tên bạn nằm trong danh sách đen."
+          effects: { money: -0.3, heat: 6, renown: -2 }
+          deeds: [fraud]
+
+- id: hist_fr_1900_trench_play
+  status: draft
+  brief: france/1900-1945
+  scene: [village, day]
+  title: "Bãi hào đã lấp"
+  text: "Bọn trẻ trong xóm kéo nhau ra chơi ở những dải hào cũ đã lấp đất, bới được mảnh sắt rỉ và cúc áo quân phục. Người lớn quát bắt thôi vì dưới đất còn có thể vương đạn chưa nổ."
+  when: 'year >= 1919 && year <= 1926 && age >= 6 && age <= 13 && polity == "french_third_republic"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cất chiếc cúc áo vào túi như báu vật, rồi bị bắt rửa chân và nghe một bài giảng dài về chuyện không được lại gần chỗ đó."
+      effects: { knowledge: 1, happiness: 1, health: -1 }
+
+- id: hist_fr_1900_alsace_return
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [western_street, day]
+  title: "Alsace về với nước Pháp"
+  text: "Cuối năm 1918, quân Pháp tiến vào Strasbourg và Mulhouse trong tiếng chuông. Alsace trở lại nước Pháp sau gần năm chục năm, nhưng người trong vùng vẫn nói giọng Alsace ở nhà, và nhiều người hỏi trường học sẽ dạy bằng tiếng gì."
+  when: 'year >= 1918 && year <= 1925 && age >= 6 && age <= 60 && polity == "french_third_republic"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe cùng lúc tiếng Pháp ngoài phố và tiếng Alsace trong bếp, rồi quen với việc dùng cả hai tùy chỗ."
+      effects: { knowledge: 2, relations: 1 }
+
+- id: hist_fr_1900_alsace_1924
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [western_street, altar]
+  title: "Luật cũ của vùng Alsace"
+  text: "Năm 1924, chính phủ ở Paris muốn đưa luật tách nhà thờ khỏi nhà nước sang cả Alsace và Moselle, nơi linh mục vẫn nhận lương nhà nước và giờ giáo lý vẫn dạy trong trường công. Cả vùng nổi sóng phản đối."
+  when: 'year >= 1924 && year <= 1925 && age >= 18 && age <= 70 && polity == "french_third_republic"'
+  weight: 8
+  once: true
+  choices:
+    - id: march
+      label: "Đi biểu tình, ký tên bảo vệ luật địa phương"
+      outcomes:
+        - weight: 3
+          text: "Bạn đi giữa dòng người dọc đại lộ Strasbourg, cầm tấm biển viết bằng tiếng Pháp và tiếng Đức. Chính phủ cuối cùng lùi bước."
+          effects: { relations: 2, devotion: 2, renown: 1 }
+        - weight: 1
+          bad: true
+          text: "Đám đông chen lấn, bạn bị xô ngã và mất chiếc mũ cùng ít tiền."
+          effects: { health: -1, money: -0.05, relations: 1 }
+    - id: wait
+      label: "Đứng ngoài, nghe ngóng"
+      outcomes:
+        - weight: 1
+          text: "Bạn theo dõi tin tức mỗi tối, thấy mình lạc lõng giữa hai phe."
+          effects: { happiness: -1, knowledge: 1 }
+    - id: support_paris
+      label: "Ký ủng hộ chủ trương của chính phủ"
+      outcomes:
+        - weight: 1
+          text: "Bạn bị hàng xóm cho là người ngoài, nhưng vài người cùng chí hướng đến cảm ơn."
+          effects: { relations: -2, power: 1, renown: 1 }
+
+- id: hist_fr_1900_dancehall
+  status: draft
+  brief: france/1900-1945
+  scene: [city, night]
+  title: "Quán nhảy đêm thứ bảy"
+  text: "Sau chiến tranh, giới trẻ tìm đến những quán nhảy ở Paris. Nhạc jazz từ Mỹ vọng ra phố, váy ngắn hơn, tóc cắt ngắn hơn, và các bà lớn tuổi lắc đầu."
+  when: 'year >= 1920 && year <= 1929 && age >= 16 && age <= 45 && polity == "french_third_republic" && residence == "urban"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhảy đến lúc đôi giày rách mép, bước ra phố lúc trời đã gần sáng mà vẫn còn lâng lâng."
+      effects: { happiness: 3, relations: 1, money: -0.03 }
+
+- id: hist_fr_1900_polish_miners
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, fog]
+  title: "Người thợ mỏ từ phương xa"
+  text: "Từ sau chiến tranh, các mỏ than phía Bắc nhận hàng chục nghìn thợ từ Ba Lan, Ý và Bỉ theo hợp đồng. Họ ở khu nhà tập thể, ăn tối với dưa bắp cải, và có người bảo họ giành mất việc của dân địa phương."
+  when: 'year >= 1921 && year <= 1930 && age >= 18 && age <= 60 && polity == "french_third_republic" && residence == "urban"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một người thợ mới ngồi ăn cùng tổ bạn, chia cho bạn nửa củ hành. Bạn học được vài chữ tiếng Ba Lan, anh học được vài chữ tiếng Pháp."
+      effects: { relations: 2, knowledge: 1 }
+      deeds: [service]
+      figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+
+- id: hist_fr_1900_mosque_1926
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [city, altar]
+  title: "Ngày mở cửa đền thờ"
+  text: "Tháng Bảy năm 1926, đền thờ Hồi giáo lớn ở Paris mở cửa, một phần để ghi ơn những người lính Hồi giáo đã hy sinh cho nước Pháp trong chiến tranh. Hàng trăm người đến dự, trong đó có thợ Bắc Phi và đại diện chính quyền."
+  when: 'year >= 1926 && year <= 1926 && age >= 12 && age <= 70 && polity == "french_third_republic" && faith == "muslim"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng giữa dòng người, cúi đầu khi tiếng đọc kinh đầu tiên vang lên trong sân vườn lát gạch men."
+      effects: { devotion: 3, relations: 2, happiness: 1 }
+
+- id: hist_fr_1900_poincare_franc
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, ledger]
+  title: "Đồng franc tuột giá"
+  text: "Đồng franc mất giá mấy năm liền, tiền tiết kiệm cuối tháng mua được ít bánh mì hơn đầu tháng. Đến năm 1926 chính phủ mới ổn định lại đồng tiền, nhưng ai giữ tiền giấy lâu đã thiệt."
+  when: 'year >= 1925 && year <= 1928 && age >= 25 && age <= 70 && polity == "french_third_republic"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lấy sổ tiết kiệm ra tính đi tính lại, hiểu rằng tiền để dành không bao giờ yên tâm tuyệt đối."
+      effects: { money: -0.1, knowledge: 1, happiness: -1 }
+
+- id: hist_fr_1900_sardine_strike
+  status: draft
+  brief: france/1900-1945
+  scene: [village, market_stall]
+  title: "Chiếc khăn đội đầu trắng"
+  text: "Cuối năm 1924, hàng nghìn phụ nữ ở các xưởng đóng hộp cá mòi vùng Bretagne bỏ việc đòi tăng lương, đội khăn trắng đi qua phố và hát bằng tiếng Breton."
+  when: 'year >= 1924 && year <= 1925 && age >= 16 && age <= 60 && polity == "french_third_republic" && sex == "female"'
+  weight: 8
+  once: true
+  choices:
+    - id: strike
+      label: "Cùng đi trong hàng ngũ đình công"
+      outcomes:
+        - weight: 2
+          text: "Mấy tuần sau chủ xưởng nhượng bộ. Bạn nhận mức lương mới, và các chị em gọi bạn bằng cái tên thân thiết."
+          effects: { relations: 3, power: 1, money: 0.05 }
+        - weight: 1
+          bad: true
+          text: "Cuộc đình công kéo dài, bạn kiệt quệ trước khi có kết quả."
+          effects: { money: -0.25, happiness: -2, relations: 2 }
+    - id: keep_working
+      label: "Tiếp tục làm việc để kiếm tiền nuôi nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn lĩnh lương đều, nhưng chị em trong xóm lặng lẽ quay mặt đi khi gặp bạn."
+          effects: { money: 0.1, relations: -2 }
+    - id: soup
+      label: "Nấu soup cho các chị đình công"
+      outcomes:
+        - weight: 1
+          text: "Bạn nấu từng nồi lớn mỗi trưa, nhận lại những cái siết tay thật chặt."
+          effects: { relations: 3, money: -0.05 }
+          deeds: [charity]
+
+- id: hist_fr_1900_typist
+  status: draft
+  brief: france/1900-1945
+  scene: [city, desk]
+  title: "Phòng đánh máy"
+  text: "Văn phòng một công ty tuyển nữ đánh máy. Lương thấp hơn nam nhưng chỗ làm sạch sẽ, không phải đứng bên máy dệt cả ngày."
+  when: 'year >= 1920 && year <= 1938 && age >= 17 && age <= 30 && polity == "french_third_republic" && sex == "female" && residence == "urban"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn gõ phím lách cách suốt ngày, học được tốc ký vào buổi tối. Cuối tháng bạn tự lĩnh lương và tự quyết cách tiêu."
+      effects: { money: 0.12, knowledge: 2 }
+
+- id: hist_fr_1900_marais_workshop
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [city, day]
+  title: "Xưởng may trong khu Marais"
+  text: "Khu Marais ở Paris đầy xưởng may nhỏ do người Do Thái gốc Đông Âu mở. Tiếng Yiddish vang cùng tiếng Pháp trong từng quán nhỏ, mùi bánh mì đen và cá muối lan ra phố."
+  when: 'year >= 1920 && year <= 1935 && age >= 15 && age <= 60 && polity == "french_third_republic" && faith == "jewish" && residence == "urban"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn may suốt ngày, nghe tiếng người trong xưởng ca hát thì thầm, và học thêm đường kim mũi chỉ tinh hơn."
+      effects: { money: 0.1, relations: 2, knowledge: 1 }
+      skills: { craft: 1 }
+
+- id: hist_fr_1900_maginot
+  status: draft
+  brief: france/1900-1945
+  scene: [village, day]
+  title: "Công trường phòng tuyến"
+  text: "Từ năm 1930, nhiều tỉnh phía Đông có công trường xây hệ thống pháo đài bê tông dọc biên giới, gọi là phòng tuyến Maginot. Dân làng quanh vùng ra làm phu khuân vác và thợ xây."
+  when: 'year >= 1930 && year <= 1936 && age >= 18 && age <= 55 && polity == "french_third_republic" && sex == "male"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đổ bê tông từ sáng đến chiều, tay chai đi và túi dày lên. Có người bảo tường bê tông này sẽ giữ yên đất nước, bạn chỉ mong tiền lương đủ."
+      effects: { money: 0.2, health: -1 }
+      skills: { craft: 1 }
+
+- id: hist_fr_1900_colonial_expo
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [city, day]
+  title: "Hội chợ thuộc địa ở Vincennes"
+  text: "Năm 1931, Hội chợ thuộc địa quốc tế mở ở Vincennes, ngoại ô Paris, dựng lại đền Angkor và những gian nhà mái cong của Đông Dương. Người Pháp đi xem như đi xem sách địa lý, còn những người làm công từ các xứ thuộc địa ăn lương thấp. Một nhóm khác mở triển lãm riêng nói về mặt trái của chế độ thuộc địa."
+  when: 'year >= 1931 && year <= 1931 && age >= 8 && age <= 65 && polity == "french_third_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đi qua gian đền Angkor rồi nghe người ta tranh luận bên ngoài. Bạn ra về với nhiều câu hỏi hơn lúc vào."
+      effects: { knowledge: 2, happiness: 1 }
+
+- id: hist_fr_1900_depression
+  status: draft
+  brief: france/1900-1945
+  scene: [city, fog]
+  title: "Hàng người chờ bánh mì"
+  text: "Từ năm 1931, đơn đặt hàng của xưởng sụt dần, rồi nhiều xưởng cho thợ nghỉ luân phiên. Ngoài cổng, hàng người chờ phát bánh mì dài ra mỗi tuần."
+  when: 'year >= 1931 && year <= 1936 && age >= 20 && age <= 60 && polity == "french_third_republic" && residence == "urban"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng xếp hàng cùng những gương mặt quen thuộc, giữ chặt phần bánh mì mà không ai nói nhiều với nhau."
+      effects: { money: -0.15, happiness: -3, relations: 1 }
+
+- id: hist_fr_1900_feb_1934
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [city, night]
+  title: "Đêm sáu tháng Hai"
+  text: "Tối ngày 6 tháng Hai năm 1934, các nhóm cực hữu và nhiều cựu chiến binh kéo về quảng trường Concorde ở Paris, xô xát với cảnh sát gần Quốc hội. Mấy ngày sau, công đoàn và các đảng cánh tả kêu gọi tổng đình công."
+  when: 'year >= 1934 && year <= 1934 && age >= 18 && age <= 60 && polity == "french_third_republic" && residence == "urban"'
+  weight: 8
+  once: true
+  choices:
+    - id: watch
+      label: "Đứng xa nhìn từ cửa sổ quán cà phê"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn khói mù và đám đông chạy ngang cửa, rồi về nhà thật nhanh."
+          effects: { knowledge: 1, happiness: -1 }
+    - id: strike
+      label: "Tham gia tổng đình công và cuộc diễu hành sau đó"
+      outcomes:
+        - weight: 3
+          text: "Bạn đi cùng hàng nghìn người, tay trong tay, hát vang. Bạn thấy một sức mạnh mà trước đó chưa biết."
+          effects: { relations: 2, power: 1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Cuộc diễu hành bị chặn, bạn bị giữ qua đêm ở đồn cảnh sát."
+          effects: { heat: 3, happiness: -2, relations: 1 }
+    - id: join_leagues
+      label: "Đi cùng các hội cực hữu ở cuối hàng"
+      outcomes:
+        - weight: 1
+          text: "Bạn la hét giữa đám đông rồi đi về, mất tiếng. Ngày hôm sau cảm thấy vừa hăng hái vừa chênh vênh."
+          effects: { heat: 3, power: 1, relations: -1 }
+        - weight: 1
+          bad: true
+          text: "Cảnh sát nhớ mặt bạn, một người hàng xóm kinh hãi tránh mặt."
+          effects: { heat: 6, relations: -2, renown: -1 }
+
+- id: hist_fr_1900_factory_occupation
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [city, day]
+  title: "Cổng xưởng khép từ bên trong"
+  text: "Tháng Sáu năm 1936, sau cuộc bầu cử đưa Mặt trận Bình dân lên cầm quyền, làn sóng đình công lan khắp nước Pháp. Công nhân ở lại chiếm xưởng, ăn ngủ cạnh máy, hát và đánh bài trong khi chờ thương lượng."
+  when: 'year >= 1936 && year <= 1936 && age >= 18 && age <= 60 && polity == "french_third_republic"'
+  weight: 10
+  once: true
+  choices:
+    - id: occupy
+      label: "Ở lại trong xưởng cùng đồng nghiệp"
+      outcomes:
+        - weight: 3
+          text: "Bạn ngủ trên bao tải cạnh máy dệt, nghe người này hát và người kia kể chuyện. Chủ xưởng cuối cùng chịu ký thỏa thuận."
+          effects: { relations: 3, power: 1, happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Đình công kéo dài, bạn mất mấy tuần lương và đồng nghiệp bắt đầu cãi nhau."
+          effects: { money: -0.15, relations: 1, happiness: -2 }
+    - id: bring_food
+      label: "Đứng ngoài cổng, đưa đồ ăn vào cho họ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa bánh mì và rượu vang qua rào. Công nhân vẫy tay cảm ơn, đám trẻ cười rộn ràng."
+          effects: { relations: 3, money: -0.05 }
+          deeds: [charity]
+    - id: keep_keys
+      label: "Nhận giữ chìa khóa kho cho chủ xưởng"
+      outcomes:
+        - weight: 1
+          text: "Chủ xưởng ghi nhớ sự trung thành của bạn, nhưng đồng nghiệp lạnh nhạt hẳn."
+          effects: { money: 0.1, relations: -3, power: 1 }
+
+- id: hist_fr_1900_paid_holiday
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, summer]
+  title: "Hai tuần nghỉ có lương"
+  text: "Mùa hè năm 1936, luật mới cho mọi người làm công được nghỉ hai tuần mà vẫn nhận lương, và tuần làm việc chỉ còn bốn mươi giờ. Có người chưa biết nghỉ để làm gì trong hai tuần ấy."
+  when: 'year >= 1936 && year <= 1938 && age >= 18 && age <= 60 && polity == "french_third_republic"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cùng bạn bè mua vé tàu giá rẻ ra biển, ngủ nhà trọ nhỏ, nướng da dưới nắng. Lần đầu bạn hiểu nghỉ ngơi là thứ có thể sở hữu."
+      effects: { happiness: 4, health: 1, money: -0.06 }
+
+- id: hist_fr_1900_first_sea
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, summer]
+  title: "Lần đầu thấy biển"
+  text: "Mùa hè, nhiều gia đình lần đầu được nghỉ có lương và đưa trẻ con ra biển bằng tàu hỏa giá rẻ. Bạn đứng ở mép nước, ngón chân chạm sóng, không dám tin biển rộng đến vậy."
+  when: 'year >= 1936 && year <= 1939 && age >= 5 && age <= 14 && polity == "french_third_republic"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhặt đầy túi vỏ sò, ngủ thiếp trên tàu về nhà với mái tóc còn mặn muối."
+      effects: { happiness: 4, health: 1 }
+
+- id: hist_fr_1900_german_refugees
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [western_street, rain]
+  title: "Gia đình lạ từ bên kia sông Rhin"
+  text: "Sau những cuộc bắt bớ người Do Thái ở Đức cuối năm 1938, nhiều gia đình chạy sang Pháp, thuê tạm phòng gác mái trong phố bạn. Cảnh sát hỏi giấy tờ từng người, còn báo chí chia thành hai phe."
+  when: 'year >= 1938 && year <= 1939 && age >= 18 && age <= 70 && polity == "french_third_republic"'
+  weight: 8
+  once: true
+  choices:
+    - id: help_papers
+      label: "Giúp họ viết đơn xin cư trú"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi cạnh họ cả buổi tối, giúp điền từng dòng. Vài tuần sau họ có giấy tạm, và người cha mang sang cho bạn một ổ bánh nhỏ."
+          effects: { relations: 3, knowledge: 1 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: rent_room
+      label: "Cho thuê phòng thừa với giá cao"
+      outcomes:
+        - weight: 1
+          text: "Bạn thu tiền thuê đều đặn, nhưng gia đình trọ phải cắt đồ ăn của mình để trả."
+          effects: { money: 0.12, relations: -1 }
+          deeds: [trade]
+    - id: report
+      label: "Báo cảnh sát về những người chưa đủ giấy tờ"
+      outcomes:
+        - weight: 1
+          text: "Cảnh sát đến ghi tên rồi đưa họ đi. Bạn đứng ở cửa nghe tiếng bước chân xa dần, lòng bứt rứt."
+          effects: { relations: -3, happiness: -3 }
+
+- id: hist_fr_1900_spanish_refugees
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [fog, famine]
+  title: "Đoàn người qua dãy Pyrénées"
+  text: "Đầu năm 1939, hàng trăm nghìn người Tây Ban Nha đi bộ qua dãy Pyrénées sang Pháp sau khi nội chiến sụp đổ. Họ bị đưa vào những bãi cát ven biển có hàng rào dây thép ở Argelès và vài nơi khác, ngủ trong hố cát giữa mùa đông."
+  when: 'year >= 1939 && year <= 1939 && age >= 14 && age <= 70 && polity == "french_third_republic"'
+  weight: 8
+  once: true
+  choices:
+    - id: bring_blankets
+      label: "Mang chăn và bánh mì đến hàng rào"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt chăn và ổ bánh qua hàng rào. Một cụ già nắm tay bạn thật lâu, không nói được tiếng Pháp mà vẫn cảm ơn."
+          effects: { relations: 2, money: -0.06, happiness: 1 }
+          deeds: [charity]
+    - id: hire_cheap
+      label: "Thuê vài người tị nạn làm công với giá rẻ"
+      outcomes:
+        - weight: 2
+          text: "Họ làm việc chăm chỉ và lặng lẽ. Bạn trả ít nhưng họ vẫn cảm ơn."
+          effects: { money: 0.15, relations: -1 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: "Chuyện thuê người với giá rẻ bị thanh tra phát hiện, bạn bị phạt và tiếng xấu truyền khắp vùng."
+          effects: { money: -0.1, heat: 3, relations: -2 }
+          deeds: [trade]
+    - id: sell_dear
+      label: "Bán nước và đồ ăn giá cao ngoài hàng rào"
+      outcomes:
+        - weight: 1
+          text: "Nhiều người mua vì không còn lựa chọn khác. Bạn bỏ túi một khoản đáng kể, và hàng xóm nhìn bạn khác đi."
+          effects: { money: 0.2, relations: -2, heat: 1 }
+          deeds: [trade]
+
+- id: hist_fr_1900_vn_student
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [city, night]
+  title: "Người thuê phòng bên cạnh"
+  text: "Trong căn nhà trọ ở khu Latin, một sinh viên từ Sài Gòn thuê phòng cạnh bạn. Anh ít nói, ăn bánh mì với nước lọc và đọc báo thâu đêm. Chủ nhà đòi tăng tiền trọ vì nói là có khách ngoại."
+  when: 'year >= 1925 && year <= 1939 && age >= 18 && age <= 50 && polity == "french_third_republic" && residence == "urban"'
+  weight: 7
+  once: true
+  choices:
+    - id: befriend
+      label: "Mời anh ăn tối, hỏi chuyện quê hương"
+      outcomes:
+        - weight: 1
+          text: "Anh kể về ruộng lúa và dòng sông mà bạn chưa từng thấy. Hai người ngồi đến khuya, và bạn đọc thêm sách về đất nước ấy."
+          effects: { relations: 3, knowledge: 2 }
+          deeds: [service]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+    - id: inform
+      label: "Báo mật thám vì thấy anh họp bàn chính trị với người cùng quê"
+      outcomes:
+        - weight: 1
+          text: "Viên mật thám ghi tên rồi đưa bạn một ít tiền. Bạn nhìn bàn trống bên cạnh và thấy mình chẳng còn muốn ăn tối nữa."
+          effects: { money: 0.05, relations: -3, happiness: -2 }
+
+- id: hist_fr_1900_declaration_1939
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, day]
+  title: "Tháng Chín năm 1939"
+  text: "Sáng đầu tháng Chín, loa và áp phích báo lệnh động viên lần thứ hai. Người trong xóm lại đứng ở sân ga, nhìn đoàn tàu chở thanh niên chạy về phía Đông, như một vở kịch cũ diễn lại lần nữa."
+  when: 'year >= 1939 && year <= 1939 && age >= 8 && age <= 75 && polity in ["french_third_republic","vichy_france"]'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng lặng nhìn tàu chạy khuất, nghe người già lẩm bẩm rằng họ đã thấy cảnh này một lần trong đời."
+      effects: { happiness: -3, relations: 1 }
+
+- id: hist_fr_1900_phoney_war
+  status: draft
+  brief: france/1900-1945
+  scene: [fog, rifle]
+  title: "Mùa đông chờ đợi"
+  text: "Mùa đông 1939–1940, quân đội đóng dọc biên giới Đông Bắc, không có trận lớn nào xảy ra. Người ta gọi đó là cuộc chiến giả. Lính chơi bài, đá bóng, viết thư, còn sương mù phủ kín các hầm bê tông."
+  when: 'year >= 1939 && year <= 1940 && age >= 20 && age <= 45 && polity in ["french_third_republic","vichy_france"] && sex == "male"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chia thuốc, chia bài, chia nỗi lo với đồng đội. Có hôm tưởng chiến tranh sẽ không bao giờ đến."
+      effects: { happiness: -1, relations: 2 }
+      skills: { combat: 1 }
+
+- id: hist_fr_1900_appeal_june
+  status: draft
+  brief: france/1900-1945
+  scene: [night, hearth]
+  title: "Giọng nói trên đài"
+  text: "Tối ngày 18 tháng Sáu năm 1940, một vị tướng ít người biết gửi lời kêu gọi qua đài từ Luân Đôn, nói rằng nước Pháp thua một trận nhưng chưa thua cả cuộc chiến. Rất ít người nghe được, nhiều người biết qua lời kể lại."
+  when: 'year >= 1940 && year <= 1940 && age >= 10 && age <= 80 && polity in ["french_third_republic","vichy_france"]'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe loáng thoáng qua tiếng rè, hoặc qua lời người hàng xóm kể lại. Đêm đó bạn không ngủ được và tự hỏi điều ấy có nghĩa gì."
+      effects: { knowledge: 1, happiness: -1 }
+
+- id: hist_fr_1900_demarcation
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [fog, envelope]
+  title: "Đường ranh giới chia đôi nước Pháp"
+  text: "Từ mùa hè năm 1940, một đường ranh giới chia nước Pháp thành khu chiếm đóng ở phía Bắc và khu tự do ở phía Nam. Muốn sang bên kia phải có giấy phép, và lính tuần tra đứng gác ở mỗi cây cầu, mỗi cánh đồng."
+  when: 'year >= 1940 && year <= 1942 && age >= 16 && age <= 65 && polity == "vichy_france"'
+  weight: 9
+  once: true
+  choices:
+    - id: permit
+      label: "Xếp hàng xin giấy phép qua ranh giới"
+      outcomes:
+        - weight: 3
+          text: "Bạn xếp hàng cả buổi sáng, nhận con dấu nhỏ rồi qua cầu trong sự im lặng của lính gác."
+          effects: { money: -0.03, happiness: -1 }
+        - weight: 1
+          bad: true
+          text: "Giấy phép bị từ chối vì thiếu một dòng. Bạn phải quay về và nộp lại từ đầu."
+          effects: { happiness: -3, money: -0.05 }
+    - id: smuggler
+      label: "Nhờ người dắt lẻn qua cánh đồng ban đêm"
+      outcomes:
+        - weight: 2
+          text: "Người dắt đường dẫn bạn qua bãi lau lúc trời tối, cả hai không nói một lời. Qua bên kia bạn thở phào."
+          effects: { money: -0.1, heat: 3, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Lính tuần tra bắt gặp, bạn bị giữ vài ngày rồi bị phạt tiền."
+          effects: { money: -0.2, heat: 6, health: -2 }
+    - id: guide
+      label: "Làm người dắt đường cho người khác lấy tiền"
+      outcomes:
+        - weight: 2
+          text: "Mỗi chuyến đi đêm đem lại một khoản nhỏ. Bạn quen từng bụi cây, từng bờ mương."
+          effects: { money: 0.25, heat: 4, relations: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Một đêm bạn đụng toán tuần tra. Bạn chạy thoát nhưng người đi cùng bị bắt."
+          effects: { heat: 7, relations: -2, happiness: -3 }
+
+- id: hist_fr_1900_vichy_school
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [village, desk]
+  title: "Bài hát buổi sáng"
+  text: "Trong sân trường, cả lớp xếp hàng hát bài ca ngợi vị Thống chế đứng đầu nhà nước, ảnh ông ta treo trên bảng. Khẩu hiệu mới Lao động, Gia đình, Tổ quốc viết bằng phấn ở góc tường."
+  when: 'year >= 1940 && year <= 1943 && age >= 6 && age <= 13 && polity == "vichy_france"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn hát theo cùng cả lớp mà chưa hiểu hết lời. Về nhà bạn nghe người lớn thở dài khi nhắc đến bài hát ấy."
+      effects: { knowledge: 1, happiness: -1 }
+
+- id: hist_fr_1900_statut_juifs
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [western_street, envelope]
+  title: "Tờ khai ở sở cảnh sát"
+  text: "Tháng Mười năm 1940, chính quyền Vichy ban hành đạo luật cấm người Do Thái làm nhiều nghề và buộc họ khai danh tính ở sở cảnh sát. Từ năm 1941 luật còn chặt hơn. Nhiều người sống ở đây từ nhiều đời, vẫn tin mình là người Pháp như mọi người."
+  when: 'year >= 1940 && year <= 1942 && age >= 14 && age <= 70 && polity == "vichy_france" && faith == "jewish"'
+  weight: 10
+  once: true
+  choices:
+    - id: register
+      label: "Đến khai theo đúng yêu cầu"
+      outcomes:
+        - weight: 1
+          text: "Bạn khai tên, ngày sinh và nghề nghiệp trước viên chức lạnh lùng. Về nhà bạn lặng lẽ cất tờ biên nhận, không muốn nhìn lại nó."
+          effects: { happiness: -3, relations: -1 }
+    - id: hide
+      label: "Không khai, nhờ người quen che giúp"
+      outcomes:
+        - weight: 2
+          text: "Một người hàng xóm giữ kín chuyện của bạn. Bạn sống thấp thỏm nhưng chưa ai hỏi gì."
+          effects: { heat: 4, relations: 1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Có người tố giác, bạn bị cảnh sát gọi lên hỏi và nộp phạt."
+          effects: { heat: 8, happiness: -4, money: -0.2 }
+    - id: leave
+      label: "Bán đồ đạc, đưa người nhà về vùng quê xa"
+      outcomes:
+        - weight: 2
+          text: "Bạn bán nhà với giá rẻ rồi tìm một làng nhỏ ở phía Nam để ở nhờ họ hàng. Ở đó yên hơn, nhưng bạn nhớ nhà cũ."
+          effects: { money: -0.4, relations: 1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Chuyến đi gặp nhiều rắc rối giấy tờ, bạn mất gần hết tiền bán nhà."
+          effects: { money: -0.6, happiness: -4 }
+
+- id: hist_fr_1900_road_child
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, rain]
+  title: "Chiếc nệm trên nóc xe"
+  text: "Bạn ngồi sau xe bò, ôm con mèo, nhìn máy bay bay thấp trên đường. Chiếc nệm buộc trên nóc xe cứ trượt xuống mỗi khi xe xóc."
+  when: 'year >= 1940 && year <= 1940 && age >= 3 && age <= 12 && polity in ["french_third_republic","vichy_france"]'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ngủ gật trên đống chăn, tỉnh dậy ở một nơi lạ, nghe người lớn thì thầm. Chiếc nệm vẫn còn nguyên, và con mèo cũng thế."
+      effects: { happiness: -2, health: -1 }
+
+- id: hist_fr_1900_old_exodus
+  status: draft
+  brief: france/1900-1945
+  scene: [village, rain]
+  title: "Người già trên đường chạy nạn"
+  text: "Bạn đã già, đường dài mệt, nhưng cả xóm đã gom đồ đạc lên xe. Con cháu giục bạn đi theo, còn bạn nhìn mái nhà quen thuộc không nỡ rời."
+  when: 'year >= 1940 && year <= 1940 && age >= 60 && age <= 90 && polity in ["french_third_republic","vichy_france"]'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi trên xe đẩy, đắp chăn, nhìn đường bụi bay mà nhớ lần chạy loạn cũ. Cả nhà về lại được, mái nhà vẫn còn."
+      effects: { health: -2, happiness: -2, relations: 2 }
+
+- id: hist_fr_1900_ration_queue
+  status: draft
+  brief: france/1900-1945
+  scene: [market, fog]
+  title: "Tem phiếu và hàng dài"
+  text: "Từ mùa thu năm 1940, bánh mì, đường, thịt và dầu ăn đều bán theo tem phiếu. Hàng người xếp trước cửa tiệm bánh từ khi trời chưa sáng, và ai cũng biết bữa tối nay có thể chỉ là soup củ cải."
+  when: 'year >= 1940 && year <= 1945 && age >= 10 && age <= 80 && polity in ["vichy_france","french_provisional_govt"] && residence == "urban"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng xếp hàng cả buổi sáng, đổi tem lấy nửa ổ bánh. Về nhà, cả nhà ăn chậm từng miếng như thể sợ nó biến mất."
+      effects: { health: -1, happiness: -1, relations: 1 }
+
+- id: hist_fr_1900_black_market
+  status: draft
+  brief: france/1900-1945
+  scene: [market, night]
+  title: "Chợ đen sau nhà ga"
+  text: "Ở nhà ga và sau chợ, người ta thì thầm bán bơ, trứng, thịt với giá gấp nhiều lần. Ai có họ hàng ở quê cũng được nhờ mang gì đó lên thành phố."
+  when: 'year >= 1941 && year <= 1945 && age >= 18 && age <= 65 && polity in ["vichy_france","french_provisional_govt"] && residence == "urban"'
+  weight: 9
+  once: true
+  choices:
+    - id: buy
+      label: "Mua bơ và thịt giá cao cho cả nhà"
+      outcomes:
+        - weight: 2
+          text: "Bữa tối hôm đó có mùi thịt nướng, cả nhà ăn trong im lặng mà thấy vui thầm."
+          effects: { money: -0.2, health: 1, happiness: 2 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: "Cảnh sát chặn xe hàng, tịch thu gần hết đồ và ghi tên bạn."
+          effects: { money: -0.3, heat: 3, happiness: -2 }
+          deeds: [trade]
+    - id: sell
+      label: "Mang hàng từ quê lên bán lại"
+      outcomes:
+        - weight: 2
+          text: "Chuyến này lãi gấp mấy lần. Bạn nhét tiền vào ống giày và chia ít bơ cho hàng xóm."
+          effects: { money: 0.3, heat: 2, relations: 1 }
+          skills: { commerce: 1 }
+          deeds: [trade]
+        - weight: 1
+          bad: true
+          text: "Bạn bị bắt giữ tang vật ở cổng ga. Hàng mất sạch và hồ sơ bị ghi lại."
+          effects: { money: -0.2, heat: 6, happiness: -3 }
+          deeds: [trade]
+    - id: refuse
+      label: "Không mua, chỉ dùng phần tem phiếu"
+      outcomes:
+        - weight: 1
+          text: "Bữa ăn của bạn vẫn đạm bạc, nhưng bạn ngủ yên và không sợ ai gõ cửa."
+          effects: { health: -1, relations: 1 }
+
+- id: hist_fr_1900_farm_requisition
+  status: draft
+  brief: france/1900-1945
+  scene: [village, ledger]
+  title: "Đợt thu mua lúa và sữa"
+  text: "Quân chiếm đóng và chính quyền thu một phần lúa mì, sữa, gia súc của mỗi nông trại theo định mức. Mỗi mùa gặt, thanh tra mang sổ ghi đến đếm bao."
+  when: 'year >= 1941 && year <= 1944 && age >= 18 && age <= 70 && polity == "vichy_france" && residence == "rural"'
+  weight: 8
+  once: true
+  choices:
+    - id: declare_all
+      label: "Khai đủ, nộp đúng định mức"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn xe chở đi phần lớn mùa màng nhưng đêm ngủ yên, không sợ bị phạt."
+          effects: { money: -0.1, happiness: -2 }
+    - id: hide_part
+      label: "Giấu một phần trong nhà kho phụ"
+      outcomes:
+        - weight: 2
+          text: "Bạn giấu được mấy bao lúa dưới ổ rơm. Mùa đông năm đó cả nhà không đói."
+          effects: { money: 0.1, heat: 2, health: 1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Thanh tra lục đến nhà kho phụ. Bạn bị phạt nặng và mất cả phần giấu."
+          effects: { money: -0.3, heat: 5 }
+          deeds: [fraud]
+    - id: share
+      label: "Chia lén phần giấu cho nhà hàng xóm có trẻ nhỏ"
+      outcomes:
+        - weight: 2
+          text: "Những đứa trẻ nhà bên có thêm bát cháo, và cả xóm nhớ ơn bạn nhiều năm."
+          effects: { relations: 3, heat: 2 }
+          deeds: [charity]
+        - weight: 1
+          bad: true
+          text: "Chuyện bị lộ ra, bạn bị gọi lên làm việc và phải nộp phạt."
+          effects: { money: -0.2, heat: 5, relations: 2 }
+          deeds: [charity]
+
+- id: hist_fr_1900_pow_parcel
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, envelope]
+  title: "Bưu kiện cho tù binh"
+  text: "Nhiều lính Pháp bị bắt sau trận thua năm 1940 và vẫn còn trong các trại ở Đức. Cả phố lập hội gửi bưu kiện, gói bánh quy, thuốc lá, quần áo ấm đến từng cái tên."
+  when: 'year >= 1940 && year <= 1945 && age >= 12 && age <= 80 && polity in ["vichy_france","french_provisional_govt"]'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cuộn từng đôi tất, gói bánh quy thật chặt, viết tên người nhận bằng chữ nắn nót. Hội chuyển đi và bạn tự hỏi liệu có đến nơi không."
+      effects: { relations: 2, money: -0.05, happiness: 1 }
+      deeds: [service]
+
+- id: hist_fr_1900_pow_camp
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [fog, night]
+  title: "Hàng rào trại"
+  text: "Bạn nằm trong số lính Pháp bị bắt năm 1940 và đưa sang trại ở Đức. Ban ngày làm ở nông trại gần đó, tối về trại, chuyện đào hầm là đề tài thì thầm trong chăn."
+  when: 'year >= 1940 && year <= 1944 && age >= 20 && age <= 45 && polity in ["vichy_france","french_provisional_govt"] && sex == "male"'
+  weight: 5
+  once: true
+  choices:
+    - id: escape
+      label: "Cùng ba người khác đào hầm"
+      outcomes:
+        - weight: 1
+          text: "Bạn băng qua cánh đồng đêm tối với bước chân nhẹ như mèo và về được tới nhà sau nhiều ngày lang thang."
+          effects: { happiness: 3, relations: 1 }
+          skills: { stealth: 1 }
+        - weight: 1
+          bad: true
+          text: "Cả nhóm bị bắt gần hàng rào. Bạn bị phạt biệt giam và gầy rộc đi."
+          effects: { health: -3, happiness: -4, heat: 3 }
+    - id: wait
+      label: "Ở yên làm việc ở nông trại, chờ ngày về"
+      outcomes:
+        - weight: 2
+          text: "Bà chủ nông trại tử tế, cho bạn thêm bát soup. Bạn đếm ngày qua từng lá thư về nhà."
+          effects: { health: -1, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Mùa đông ở trại khắc nghiệt, bạn sốt cao và mất nhiều cân."
+          effects: { health: -4, happiness: -2 }
+
+- id: hist_fr_1900_cold_winter
+  status: draft
+  brief: france/1900-1945
+  scene: [snow, hearth]
+  title: "Mùa đông thiếu than"
+  text: "Mùa đông 1940–1941 và những năm sau, than củi khan hiếm, bếp lò nhà nào cũng cháy lơ mơ. Người già ngồi quấn chăn bên bếp, trẻ con ho suốt đêm."
+  when: 'year >= 1940 && year <= 1944 && age >= 50 && age <= 90 && polity == "vichy_france"'
+  weight: 7
+  once: true
+  choices:
+    - id: burn_old
+      label: "Đốt bớt đồ cũ trong nhà để giữ ấm"
+      outcomes:
+        - weight: 1
+          text: "Chiếc ghế gãy chân cháy nhanh nhưng đủ ấm đến sáng. Bạn thấy tiếc nhưng người khỏe lại."
+          effects: { health: 1, money: -0.03 }
+    - id: share_warmth
+      label: "Sang ngồi chung bếp nhà hàng xóm"
+      outcomes:
+        - weight: 1
+          text: "Hai nhà ngồi quanh một bếp lửa, kể chuyện cũ, đan len. Mùa đông năm ấy bớt dài hơn."
+          effects: { relations: 2, happiness: 1 }
+    - id: buy_black
+      label: "Mua than ở chợ đen"
+      outcomes:
+        - weight: 1
+          text: "Than đắt gấp mấy lần nhưng cháy đượm. Bạn mang nửa sọt sang cho nhà bên."
+          effects: { money: -0.15, health: 1, heat: 2 }
+          deeds: [trade]
+
+- id: hist_fr_1900_leaflet
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [night, envelope]
+  title: "Truyền đơn dưới đáy rổ"
+  text: "Ban đêm, có người đưa bạn một xấp truyền đơn in vội, bảo bỏ vào thùng thư và dán lên tường. Ai bị bắt gặp sẽ bị phạt nặng, mà cũng chẳng ai biết ai đứng sau đống giấy ấy."
+  when: 'year >= 1941 && year <= 1944 && age >= 14 && age <= 60 && polity in ["vichy_france","french_provisional_govt"]'
+  weight: 8
+  once: true
+  choices:
+    - id: distribute
+      label: "Nhận xấp truyền đơn đem rải vào sáng sớm"
+      outcomes:
+        - weight: 3
+          text: "Bạn đi qua các con hẻm lúc trời còn tối, dán, nhét, rồi về nhà như chưa có gì. Tim bạn đập thình thịch cả ngày."
+          effects: { heat: 4, relations: 2, renown: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Một người lính tuần chặn bạn lại, lục giỏ và bắt bạn lên đồn."
+          effects: { heat: 8, health: -3, happiness: -4 }
+          deeds: [service]
+    - id: hide_press
+      label: "Cho giấu máy in cũ trong hầm nhà"
+      outcomes:
+        - weight: 2
+          text: "Những đêm máy in lạch cạch dưới sàn nhà trở thành bí mật chung. Không ai trong nhà nói ra."
+          effects: { heat: 4, relations: 2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Máy in bị phát hiện sau một lần có người tố giác."
+          effects: { heat: 9, health: -2, happiness: -4, money: -0.2 }
+          deeds: [service]
+    - id: decline
+      label: "Từ chối, nói không muốn liên lụy gia đình"
+      outcomes:
+        - weight: 1
+          text: "Người kia gật đầu rồi rời đi. Bạn cảm thấy nhẹ nhõm, và cũng nặng lòng."
+          effects: { happiness: -1 }
+
+- id: hist_fr_1900_milice
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [western_street, rifle]
+  title: "Lời mời của đội dân vệ"
+  text: "Đầu năm 1943, chính quyền Vichy lập đội Milice, một lực lượng vũ trang chuyên truy tìm người chống đối và người trốn đi lao động ở Đức. Phía Vichy gọi đó là bảo vệ trật tự, nhiều người Pháp thời ấy coi đó là tay sai của quân chiếm đóng. Một người quen đến nhà mời bạn gia nhập, hứa lương và khẩu phần."
+  when: 'year >= 1943 && year <= 1944 && age >= 17 && age <= 40 && polity in ["vichy_france","french_provisional_govt"] && sex == "male"'
+  weight: 6
+  once: true
+  choices:
+    - id: join
+      label: "Nhận lời gia nhập"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhận súng, khẩu phần đầy đủ và những ánh nhìn xa lạ từ hàng xóm."
+          effects: { money: 0.2, heat: 5, relations: -3 }
+        - weight: 1
+          bad: true
+          text: "Bạn được giao đi lục soát nhà của những người từng quen. Hàng xóm cũ gặp bạn ngoài phố thì quay mặt đi."
+          effects: { heat: 9, renown: -3, happiness: -4, relations: -3 }
+    - id: refuse
+      label: "Từ chối khéo, nói còn việc gia đình"
+      outcomes:
+        - weight: 2
+          text: "Người kia nhún vai và đi tiếp sang nhà khác. Bạn đóng cửa, thở ra."
+          effects: { happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Lời từ chối của bạn bị ghi vào sổ, vài tuần sau có người đến hỏi giấy tờ."
+          effects: { heat: 2, happiness: -2 }
+    - id: warn
+      label: "Tìm cách nhắn cho người đang trốn biết trước"
+      outcomes:
+        - weight: 2
+          text: "Bạn gửi một tờ giấy nhỏ qua một đứa trẻ. Người kia kịp đổi chỗ ngủ."
+          effects: { heat: 2, relations: 2, renown: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Lời nhắn bị chặn giữa đường, bạn phải trả giá."
+          effects: { heat: 6, happiness: -3 }
+          deeds: [service]
+
+- id: hist_fr_1900_velhiv_neighbour
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  brief: france/1900-1945
+  scene: [western_street, night]
+  title: "Rạng sáng ngày mười sáu tháng Bảy"
+  text: "Rạng sáng ngày 16 tháng Bảy năm 1942, cảnh sát Pháp gõ cửa từng nhà trong những khu phố có người Do Thái ở Paris theo danh sách lập sẵn. Hàng nghìn người, trong đó có nhiều trẻ em, bị đưa về sân đua xe đạp Vel d'Hiv rồi sang các trại ngoại ô và lên những chuyến tàu về phía Đông. Hàng xóm đứng sau cánh cửa khép hờ."
+  when: 'year >= 1942 && year <= 1942 && age >= 14 && age <= 70 && polity == "vichy_france"'
+  weight: 10
+  once: true
+  choices:
+    - id: hide_child
+      label: "Giấu một đứa trẻ trong nhà mình"
+      outcomes:
+        - weight: 2
+          text: "Đứa trẻ nằm im dưới gầm giường cả ngày, bạn giữ nó thêm mấy tuần. Chiến tranh qua đi, gia đình nó cảm ơn bạn bằng cả nước mắt."
+          effects: { relations: 3, heat: 4, renown: 1 }
+          deeds: [charity]
+          figures: [{ role: friend, attachment: 30, loyalty: 35 }]
+        - weight: 1
+          bad: true
+          text: "Có người trong xóm tố giác. Bạn bị gọi lên đồn, giữ lại cả đêm."
+          effects: { heat: 8, happiness: -5, health: -2 }
+          deeds: [charity]
+    - id: warn_neighbour
+      label: "Chạy sang gõ cửa báo tin cho gia đình quen"
+      outcomes:
+        - weight: 2
+          text: "Cả nhà kịp trốn qua cửa sau. Bạn đứng nhìn bóng họ biến mất sau góc phố."
+          effects: { heat: 3, relations: 2, happiness: -2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bạn đến muộn một bước. Cảnh sát đã đứng ngoài cửa nhà bên."
+          effects: { happiness: -5, heat: 2 }
+    - id: close_shutters
+      label: "Đóng cửa sổ, giả như không nghe thấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn nằm im trong nhà nghe tiếng bước chân đi ngang. Nhiều năm sau bạn vẫn còn nhớ tiếng ấy."
+          effects: { happiness: -4, relations: -1 }
+
+- id: hist_fr_1900_velhiv_jewish
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  brief: france/1900-1945
+  scene: [night, fog]
+  title: "Cánh cửa gõ lúc rạng sáng"
+  text: "Rạng sáng ngày 16 tháng Bảy năm 1942, cảnh sát Pháp gõ cửa nhà bạn theo danh sách đã có từ trước. Hàng xóm đứng sau cánh cửa khép hờ, và tiếng bước chân vang lên cầu thang."
+  when: 'year >= 1942 && year <= 1942 && age >= 14 && age <= 70 && polity == "vichy_france" && faith == "jewish"'
+  weight: 9
+  once: true
+  choices:
+    - id: back_door
+      label: "Thoát cửa sau và nhờ hàng xóm cho nấp"
+      outcomes:
+        - weight: 2
+          text: "Bạn chạy qua mái hiên rồi nhờ người quen mở cửa. Họ giấu bạn trong tầng hầm mấy tuần liền."
+          effects: { heat: 3, happiness: -4, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Cửa hầm bị phát hiện, bạn bị đưa đi cùng nhiều người khác."
+          effects: { health: -5, happiness: -8, heat: 6 }
+    - id: go_along
+      label: "Nghe lời, mang theo một túi đồ nhỏ"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn lên xe cùng nhiều người khác, không biết sẽ đi đâu. Chuyến đi ấy đổi đời bạn mãi mãi."
+          effects: { health: -6, happiness: -9 }
+
+- id: hist_fr_1900_return_camps
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [city, day]
+  title: "Sảnh khách sạn Lutetia"
+  text: "Mùa xuân năm 1945, những chuyến tàu đưa tù nhân từ các trại ở Đức trở về Paris. Sảnh khách sạn Lutetia biến thành nơi đón. Người ta cầm ảnh đi hỏi từng người về những ai còn vắng mặt."
+  when: 'year >= 1945 && year <= 1945 && age >= 14 && age <= 80 && polity == "french_provisional_govt"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng suốt mấy ngày trong hành lang chật người, đưa tấm ảnh ra hỏi từng người một. Có người lắc đầu, có người im lặng, và bạn học cách chờ."
+      effects: { happiness: -4, relations: 1 }
+
+- id: hist_fr_1900_sto
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [western_street, envelope]
+  title: "Giấy gọi đi Đức"
+  text: "Tháng Hai năm 1943, một đạo luật buộc các lớp thanh niên sinh từ 1920 đến 1922 đi làm việc ở nhà máy Đức. Tờ giấy gọi nằm trên bàn bếp, ghi ngày, giờ và ga tàu."
+  when: 'year >= 1943 && year <= 1944 && age >= 19 && age <= 26 && polity in ["vichy_france","french_provisional_govt"] && sex == "male"'
+  weight: 10
+  once: true
+  choices:
+    - id: go
+      label: "Lên tàu theo lệnh"
+      outcomes:
+        - weight: 2
+          text: "Bạn làm ở xưởng ngoại quốc, ngủ trong trại thợ, nhận lương và nhớ nhà. Mùa xuân sau bạn mới về được."
+          effects: { money: 0.15, health: -2, happiness: -4 }
+        - weight: 1
+          bad: true
+          text: "Xưởng của bạn bị bom. Bạn thoát chết nhưng bị thương và mất hết đồ đạc."
+          effects: { health: -5, happiness: -5, relations: -1 }
+    - id: hide
+      label: "Trốn về nhà người quen ở quê"
+      outcomes:
+        - weight: 2
+          text: "Bạn ở nhờ họ hàng trong mấy tháng, giúp việc đồng áng. Người trong xóm giữ kín, và bạn tránh được lệnh."
+          effects: { heat: 4, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Hiến binh lục soát nhà và đưa bạn đi cùng toán người bị gọi."
+          effects: { heat: 8, happiness: -4 }
+    - id: maquis
+      label: "Vào rừng với nhóm trốn lao động"
+      outcomes:
+        - weight: 2
+          text: "Bạn ngủ trong lán, ăn khoai và học nhớ từng tín hiệu. Nhóm của bạn trở thành anh em."
+          effects: { heat: 5, relations: 2, health: -1 }
+          skills: { combat: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Nhóm bị bao vây trong một cuộc càn quét. Bạn thoát được nhưng mang thương tích."
+          effects: { heat: 9, health: -5, happiness: -3 }
+          deeds: [service]
+
+- id: hist_fr_1900_malgre_nous
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  brief: france/1900-1945
+  scene: [western_street, rifle]
+  title: "Quân phục không muốn mặc"
+  text: "Từ năm 1940, Đức coi Alsace và Moselle như đất của mình, và từ mùa hè năm 1942 bắt thanh niên ở đây nhập ngũ vào quân đội Đức. Những người ấy sau này gọi là malgré-nous, nghĩa là dù không muốn. Cả làng thì thầm về lệnh gọi."
+  when: 'year >= 1942 && year <= 1944 && age >= 17 && age <= 40 && polity == "vichy_france" && sex == "male"'
+  weight: 7
+  once: true
+  choices:
+    - id: obey
+      label: "Lên đường theo lệnh, lòng nặng trĩu"
+      outcomes:
+        - weight: 2
+          text: "Bạn mặc bộ quân phục lạ, ngồi trên toa tàu về phía Đông. Bạn học cách im lặng và tin rằng một ngày sẽ về."
+          effects: { happiness: -5, health: -3 }
+        - weight: 1
+          bad: true
+          text: "Bạn bị thương nặng ở mặt trận phía Đông và nằm trong bệnh viện dã chiến nhiều tháng."
+          effects: { health: -7, happiness: -6 }
+    - id: flee_swiss
+      label: "Trốn sang biên giới Thụy Sĩ"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi bộ qua núi trong đêm, tay bám đá lạnh, và được lính biên giới Thụy Sĩ cho vào."
+          effects: { heat: 5, money: -0.2, happiness: -2 }
+          skills: { stealth: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn bị chặn lại, và gia đình bạn bị phạt vì chuyện ấy."
+          effects: { heat: 8, relations: -3, happiness: -4 }
+    - id: hide_farm
+      label: "Ở ẩn ở trang trại xa"
+      outcomes:
+        - weight: 2
+          text: "Bạn ẩn trong chuồng bò nhà họ hàng nhiều tháng, ngày đêm dỏng tai nghe tiếng xe."
+          effects: { heat: 3, relations: 1, happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Có người trong làng báo tin, bạn bị bắt ở trang trại."
+          effects: { heat: 7, money: -0.3 }
+
+- id: hist_fr_1900_maquis_farm
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [village, night]
+  title: "Hai người lạ gõ cửa nông trại"
+  text: "Từ khi lệnh đi lao động ở Đức được ban ra, nhiều thanh niên trốn vào đồi núi và lập thành các nhóm gọi là maquis. Đêm nọ, hai người lạ gõ cửa nông trại bạn xin bánh mì và chỗ ngủ."
+  when: 'year >= 1943 && year <= 1944 && age >= 16 && age <= 65 && polity in ["vichy_france","french_provisional_govt"] && residence == "rural"'
+  weight: 8
+  once: true
+  choices:
+    - id: feed
+      label: "Đưa bánh, phô mai và chăn ra cho họ"
+      outcomes:
+        - weight: 2
+          text: "Hai người ăn xong rồi biến mất trước lúc trời sáng. Từ đó, bạn ngầm giúp họ nhiều lần."
+          effects: { relations: 3, heat: 3, renown: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Lính tuần lục soát nhà sau khi có người báo tin. Bạn bị phạt và mất một ít gia súc."
+          effects: { money: -0.2, heat: 7 }
+          deeds: [service]
+    - id: refuse
+      label: "Từ chối, sợ liên lụy"
+      outcomes:
+        - weight: 1
+          text: "Bạn đóng cửa, nghe tiếng bước chân đi xa dần. Đêm đó bạn trằn trọc đến sáng."
+          effects: { happiness: -2, relations: -1 }
+    - id: sell_info
+      label: "Báo cho lính tuần để được thưởng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận thưởng nhưng hàng xóm biết chuyện, không ai chào bạn nữa."
+          effects: { money: 0.2, relations: -4, happiness: -3 }
+
+- id: hist_fr_1900_indochinese_camargue
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [village, day]
+  title: "Những người thợ Việt ở đồng lúa"
+  text: "Từ năm 1939, hàng chục nghìn thợ và lính Việt bị đưa sang Pháp làm công. Khi nước Pháp thất bại họ bị kẹt lại, và có nhóm được đưa đi trồng lúa ở vùng Camargue. Ở xóm bạn, vài người Việt sống trong lán sau nông trại, lương rất ít, nhớ nhà."
+  when: 'year >= 1941 && year <= 1945 && age >= 16 && age <= 65 && polity in ["vichy_france","french_provisional_govt"] && residence == "rural"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chia họ ít bánh mì và dạy họ cách dùng máy bơm. Có người ngồi viết thư về quê rồi xin bạn đọc lại cho đúng chính tả."
+      effects: { relations: 2, knowledge: 1 }
+      deeds: [service]
+
+- id: hist_fr_1900_child_ration
+  status: draft
+  brief: france/1900-1945
+  scene: [hearth, fog]
+  title: "Củ cải và bánh mì đen"
+  text: "Bữa tối của bạn nhiều tuần liền chỉ có soup củ cải và vài lát bánh mì đen. Một hôm có ai trong xóm mang đến một quả trứng, cả nhà ngồi nhìn nó như nhìn viên ngọc."
+  when: 'year >= 1941 && year <= 1944 && age >= 4 && age <= 12 && polity in ["vichy_france","french_provisional_govt"]'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Quả trứng được chia làm nhiều phần nhỏ. Bạn ăn phần của mình thật chậm và thấy đó là bữa ngon nhất trong năm."
+      effects: { health: -1, happiness: 1, relations: 1 }
+
+- id: hist_fr_1900_bombing
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  brief: france/1900-1945
+  scene: [night, fire]
+  title: "Còi báo động và hầm trú"
+  text: "Mùa xuân và mùa hè năm 1944, máy bay Đồng minh dội bom xuống nhà ga, cầu và xưởng ở nhiều thành phố Pháp để mở đường cho cuộc đổ bộ. Mỗi lần còi hú, cả phố chạy xuống hầm, ôm chăn, ôm trẻ nhỏ."
+  when: 'year >= 1943 && year <= 1944 && age >= 6 && age <= 75 && polity in ["vichy_france","french_provisional_govt"] && residence == "urban"'
+  weight: 9
+  once: true
+  choices:
+    - id: shelter
+      label: "Xuống hầm ngay, đỡ người già đi cùng"
+      outcomes:
+        - weight: 3
+          text: "Bạn ngồi sát nhau trong hầm tối, nghe tiếng ầm ầm trên đầu. Khi lên mặt đất, phố bên cạnh đã sập, nhưng phố của bạn còn."
+          effects: { relations: 2, happiness: -3 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Bụi và khói tràn vào hầm, bạn ho sặc sụa cả đêm."
+          effects: { health: -3, happiness: -3 }
+    - id: stay_home
+      label: "Ở lại trông nhà, không xuống hầm"
+      outcomes:
+        - weight: 1
+          text: "Bom rơi xa. Sáng ra bạn thấy kính vỡ đầy nhà nhưng không ai bị thương."
+          effects: { happiness: -2 }
+        - weight: 1
+          bad: true
+          text: "Một quả bom rơi gần, bạn bị mảnh kính cứa vào tay và vai."
+          effects: { health: -6, happiness: -4 }
+    - id: dig_out
+      label: "Chạy ra bới đống đổ nát tìm người"
+      outcomes:
+        - weight: 2
+          text: "Bạn cùng hàng xóm bới gạch bằng tay không, tìm thấy một người còn sống. Cả phố ôm nhau khóc."
+          effects: { relations: 3, renown: 1, health: -2 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Tường đổ thêm một mảng, bạn bị gạch đè xuống chân."
+          effects: { health: -5, relations: 2 }
+          deeds: [service]
+
+- id: hist_fr_1900_normandy
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  brief: france/1900-1945
+  scene: [fire, village]
+  title: "Mùa hè ở Normandie"
+  text: "Tháng Sáu năm 1944, quân Đồng minh đổ bộ lên các bãi biển Normandie. Nhiều thị trấn và làng ở đây cháy ngùn ngụt trong mấy tuần chiến sự, dân cư chạy vào hầm đá và đồng cỏ."
+  when: 'year >= 1944 && year <= 1944 && age >= 8 && age <= 75 && polity == "french_provisional_govt"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn trú trong hầm rượu cùng nhiều hàng xóm suốt nhiều ngày, ăn bánh khô và nghe tiếng pháo xa. Khi ra ngoài, nhà cũ đã đổ nhưng người còn đủ."
+      effects: { happiness: -3, health: -2, relations: 2 }
+
+- id: hist_fr_1900_liberation_paris
+  status: draft
+  brief: france/1900-1945
+  scene: [city, day]
+  title: "Chuông ngày giải phóng"
+  text: "Cuối tháng Tám năm 1944, quân đội và người dân nổi dậy giải phóng Paris. Những lá cờ ba màu giấu suốt bốn năm được treo ngoài cửa sổ, và trên đại lộ người ta khóc, cười, chen chúc đón xe tăng vào thành phố."
+  when: 'year >= 1944 && year <= 1944 && age >= 6 && age <= 80 && polity == "french_provisional_govt" && residence == "urban"'
+  weight: 10
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng giữa đám đông, nắm tay những người xa lạ như người thân, và hát đến khàn cả tiếng."
+      effects: { happiness: 5, relations: 2 }
+
+- id: hist_fr_1900_liberation_village
+  status: draft
+  brief: france/1900-1945
+  scene: [village, day]
+  title: "Ngày quân Đức rút khỏi làng"
+  text: "Một buổi sáng cuối mùa hè năm 1944, đoàn xe cuối cùng của quân Đức rời làng. Người ta chờ thêm một lúc rồi mới dám mở cửa ra phố, sau đó mọi người cùng kéo cờ lên cột cũ ở quảng trường."
+  when: 'year >= 1944 && year <= 1944 && age >= 6 && age <= 80 && polity == "french_provisional_govt" && residence == "rural"'
+  weight: 9
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng ở đầu ngõ nhìn lá cờ lên cao, và nghe tiếng chuông nhà thờ vang sau gần bốn năm im lặng."
+      effects: { happiness: 4, relations: 2 }
+
+- id: hist_fr_1900_gi_candy
+  status: draft
+  brief: france/1900-1945
+  scene: [village, day]
+  title: "Kẹo của lính Mỹ"
+  text: "Một chiếc xe quân sự dừng giữa làng. Người lính cao lớn thả cho bọn trẻ vài thanh kẹo và kẹo cao su. Bạn cầm thanh sô-cô-la trong tay, không nỡ ăn."
+  when: 'year >= 1944 && year <= 1945 && age >= 4 && age <= 12 && polity == "french_provisional_govt"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giấu thanh sô-cô-la dưới gối, đêm nào cũng lấy ra ngửi. Một tuần sau bạn mới dám bẻ miếng đầu tiên."
+      effects: { happiness: 4, health: 1 }
+
+- id: hist_fr_1900_purge_square
+  status: draft
+  sensitive: true
+  heavy: [violence]
+  brief: france/1900-1945
+  scene: [western_street, day]
+  title: "Quảng trường sau ngày giải phóng"
+  text: "Ngay sau khi quân Đức rút đi, nhiều thị trấn xảy ra những vụ trừng phạt công khai: có người bị dẫn qua quảng trường, có phụ nữ bị cạo trọc đầu vì bị tố là đã giao du với quân Đức. Có người gọi đó là công lý của dân, người khác coi đó là trả thù, trong đó có những lời tố cáo chưa được kiểm chứng."
+  when: 'year >= 1944 && year <= 1945 && age >= 15 && age <= 65 && polity == "french_provisional_govt"'
+  weight: 8
+  once: true
+  choices:
+    - id: join_crowd
+      label: "Đứng trong đám đông, hô cùng mọi người"
+      outcomes:
+        - weight: 2
+          text: "Bạn la hét theo đám đông rồi về nhà, thấy lòng bứt rứt không rõ vì đâu."
+          effects: { happiness: -2, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Bạn nhận ra mình đã hô theo một lời tố sai. Điều đó đeo bạn nhiều năm."
+          effects: { happiness: -4, renown: -1, relations: -1 }
+    - id: intervene
+      label: "Bước ra xin dừng lại, nói để tòa án quyết"
+      outcomes:
+        - weight: 1
+          text: "Vài người lắng nghe và đám đông lùi lại. Bạn thấy chân mình run bần bật."
+          effects: { renown: 1, relations: 1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Có người nghi bạn bênh vực kẻ cộng tác. Bạn bị chửi và xô đẩy."
+          effects: { health: -1, heat: 3, relations: -3 }
+    - id: stay_inside
+      label: "Ở trong nhà, đóng cửa"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi bên trong nghe tiếng ồn ngoài phố và tự hỏi mình có hèn không."
+          effects: { happiness: -2 }
+
+- id: hist_fr_1900_purge_witness
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  scene: [western_street, desk]
+  title: "Giấy triệu tập làm chứng"
+  text: "Tòa án mới mở ở thành phố để xét những người bị cho là đã cộng tác với quân Đức. Bạn được gọi làm chứng về một người hàng xóm mà bạn biết khá rõ, người từng buôn bán với quân chiếm đóng nhưng cũng từng giấu giúp vài người."
+  when: 'year >= 1944 && year <= 1946 && age >= 20 && age <= 75 && polity == "french_provisional_govt"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn kể đủ cả việc xấu lẫn việc tốt mà bạn từng thấy, rồi bước ra ngoài thở thật sâu. Chuyện đó bạn không bao giờ biết đã đúng hay chưa."
+      effects: { knowledge: 1, happiness: -1, renown: 1 }
+
+- id: hist_fr_1900_women_vote
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, desk]
+  title: "Lần đầu bỏ phiếu"
+  text: "Mùa xuân năm 1945, lần đầu tiên phụ nữ Pháp được đi bỏ phiếu trong cuộc bầu cử hội đồng thành phố. Bạn mặc bộ đồ đẹp nhất, xếp hàng trước phòng phiếu giữa nhiều người quen."
+  when: 'year >= 1945 && year <= 1945 && age >= 21 && age <= 90 && polity == "french_provisional_govt" && sex == "female"'
+  weight: 10
+  once: true
+  choices:
+    - id: own_choice
+      label: "Tự chọn người theo ý mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn bỏ lá phiếu vào hòm, nghe tiếng giấy rơi khẽ và thấy mình lớn hơn một chút."
+          effects: { happiness: 3, knowledge: 1, power: 1 }
+    - id: ask_kin
+      label: "Hỏi ý kiến người nhà trước khi chọn"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà ngồi bàn bạc quanh bàn bếp. Bạn chọn theo lời bàn nhưng cũng thấy tiếc."
+          effects: { relations: 2, happiness: 1 }
+    - id: stay_home
+      label: "Ở nhà, lo việc nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe hàng xóm kể lại không khí ở phòng phiếu, vừa tò mò vừa tiếc."
+          effects: { happiness: -1 }
+
+- id: hist_fr_1900_victory_may
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, day]
+  title: "Chuông ngày chiến thắng"
+  text: "Ngày 8 tháng Năm năm 1945, tin chiến tranh ở châu Âu kết thúc lan khắp nước Pháp. Chuông vang, cờ treo, người ta nhảy múa trên quảng trường, và nhiều ghế trong từng gia đình vẫn còn trống."
+  when: 'year >= 1945 && year <= 1945 && age >= 5 && age <= 90 && polity == "french_provisional_govt"'
+  weight: 11
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng giữa quảng trường, nghe mọi người cùng hát, và vừa cười vừa lau nước mắt."
+      effects: { happiness: 4, relations: 2 }
+
+- id: hist_fr_1900_memorial_day
+  status: draft
+  brief: france/1900-1945
+  scene: [village, day]
+  title: "Lễ trước bia làng"
+  text: "Mỗi ngày 11 tháng Mười Một, cả làng tụ về trước bia khắc tên những người chết trong chiến tranh. Cụ già cầm mũ, trẻ con cầm hoa, và ai cũng biết vài cái tên khắc trên đá."
+  when: 'year >= 1920 && year <= 1938 && age >= 40 && age <= 85 && polity == "french_third_republic"'
+  weight: 7
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đặt đóa hoa xuống chân bia, nghe tên từng người được đọc lên và thấy gió thổi qua quảng trường lạnh hơn thường lệ."
+      effects: { happiness: -1, relations: 2 }
+
+- id: hist_fr_1900_old_pension
+  status: draft
+  brief: france/1900-1945
+  scene: [western_street, ledger]
+  title: "Khoản tiền hưu mỗi kỳ"
+  text: "Sau luật bảo hiểm xã hội năm 1930, người già từng đóng tiền lúc trẻ bắt đầu nhận một khoản nhỏ mỗi kỳ. Bạn cẩn thận đếm từng đồng ở quầy."
+  when: 'year >= 1930 && year <= 1939 && age >= 60 && age <= 90 && polity == "french_third_republic"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn bỏ khoản tiền vào túi áo trong, thấy lần đầu có thứ gì đó thật sự dành cho tuổi già của mình."
+      effects: { money: 0.04, happiness: 1 }
+
+- id: hist_fr_1900_old_stories
+  status: draft
+  brief: france/1900-1945
+  scene: [hearth, night]
+  title: "Chuyện năm 1870 bên lò sưởi"
+  text: "Bạn đã già, và trẻ con trong nhà hay xin bạn kể chuyện cũ bên lò sưởi. Có những chuyện về cuộc chiến năm 1870 mà đến giờ bạn vẫn nhớ, và có những chuyện bạn chưa từng muốn kể lại."
+  when: 'year >= 1905 && year <= 1925 && age >= 60 && age <= 90 && polity == "french_third_republic"'
+  weight: 6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn kể ngắn gọn, rồi nhìn những khuôn mặt nhỏ đang ngước lên. Tối đó cả nhà đi ngủ yên hơn thường lệ."
+      effects: { relations: 2, happiness: 2 }
+
+- id: hist_fr_1900_certificat
+  status: draft
+  brief: france/1900-1945
+  scene: [village, desk]
+  title: "Kỳ thi cuối bậc tiểu học"
+  text: "Cuối năm học, học sinh ở cuối bậc tiểu học thi lấy bằng chứng nhận. Ai đậu được xem là người có học trong làng. Có đứa học thuộc lòng đến khuya, có đứa thì đã phải nghỉ để ra đồng."
+  when: 'year >= 1900 && year <= 1939 && age >= 11 && age <= 13 && polity == "french_third_republic"'
+  weight: 8
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi suốt buổi trong phòng thi, tay nắm chặt cây bút. Hôm có kết quả, cả nhà đứng đợi trước cổng trường."
+      effects: { knowledge: 3, health: -1 }
+
+- id: major_fr_1900_mobilisation_1914
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  salience: major
+  scene: [western_street, day]
+  title: "Tiếng chuông báo động viên"
+  text: "Ngày 1 tháng Tám năm 1914, chuông nhà thờ đổ liên hồi báo lệnh tổng động viên. Thanh niên gom đồ ra ga, phố làng bỗng thiếu đàn ông. Ai cũng tin cuộc chiến sẽ ngắn, nhưng nó kéo dài bốn năm."
+  when: 'year >= 1914 && year <= 1918 && age >= 8 && age <= 90 && polity == "french_third_republic"'
+  weight: 1
+  once: true
+  choices:
+    - id: go_front
+      label: "Lên đường nhập ngũ cùng đơn vị"
+      when: 'sex == "male" && age >= 18 && age <= 48'
+      outcomes:
+        - weight: 3
+          text: "Bạn trải qua mấy năm bùn lầy, pháo kích và thư từ về nhà. Khi trở về, bạn trầm lặng hơn nhưng còn nguyên vẹn."
+          effects: { health: -2, happiness: -3, relations: 1 }
+          skills: { combat: 1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Một đợt pháo kích quật bạn xuống rãnh. Bạn sống sót với vết thương dài hạn và những đêm không ngủ."
+          effects: { health: -6, happiness: -5 }
+          deeds: [service]
+    - id: take_over
+      label: "Giúp việc đồng áng và xưởng thay người đi lính"
+      outcomes:
+        - weight: 3
+          text: "Bạn cắm cúi làm ngày làm đêm, lo cho cả xóm. Chiến tranh qua đi, bạn thấy mình trưởng thành hơn nhiều."
+          effects: { money: 0.1, relations: 2, health: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Việc nặng và thiếu ngủ kéo dài khiến bạn kiệt sức, nhiều lần đổ bệnh."
+          effects: { health: -3, happiness: -2, money: -0.05 }
+          deeds: [service]
+    - id: tend_wounded
+      label: "Xin làm tình nguyện ở bệnh xá chữ thập đỏ"
+      when: "age >= 16"
+      outcomes:
+        - weight: 3
+          text: "Bạn thay băng, đút cháo, viết thư giúp thương binh. Có người ra đi trong tay bạn, có người đỡ dậy được và quay lại nói lời cảm ơn."
+          effects: { relations: 3, renown: 1, happiness: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Nhiều đêm ở bệnh xá khiến bạn nhiễm bệnh, phải nằm nhiều tuần."
+          effects: { health: -4, relations: 2 }
+          deeds: [service]
+
+- id: major_fr_1900_exode_1940
+  status: draft
+  sensitive: true
+  brief: france/1900-1945
+  salience: major
+  scene: [western_street, rain]
+  title: "Con đường tháng Sáu"
+  text: "Tháng Năm năm 1940, quân Đức tràn qua biên giới phía Bắc và chọc thủng phòng tuyến chỉ trong vài tuần. Hàng triệu người bỏ nhà chạy về phương Nam, trên những con đường chen chúc xe, xe đạp, nệm buộc trên nóc ô tô. Cuối tháng Sáu nước Pháp ký đình chiến, nước bị cắt đôi, quân Đức chiếm miền Bắc và bờ Đại Tây Dương."
+  when: 'year >= 1940 && year <= 1940 && age >= 8 && age <= 90 && polity in ["french_third_republic","vichy_france"]'
+  weight: 1
+  once: true
+  choices:
+    - id: flee
+      label: "Gom đồ lên đường cùng đoàn người"
+      outcomes:
+        - weight: 3
+          text: "Bạn đi bộ, ngủ trong chuồng bò và nhà ga, chia từng miếng bánh với người lạ. Khi đình chiến, bạn quay về một thành phố đã đổi."
+          effects: { health: -2, happiness: -3, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Giữa đám đông chen chúc, bạn lạc mất người nhà mấy tuần. Tới khi tìm được nhau, ai nấy đều tả tơi."
+          effects: { relations: -3, happiness: -5, health: -3 }
+    - id: stay
+      label: "Ở lại giữ nhà, chờ xem"
+      outcomes:
+        - weight: 3
+          text: "Quân Đức đi qua con phố vắng và nhà bạn vẫn còn nguyên. Bạn sống qua những ngày đầu trong im lặng nặng nề."
+          effects: { happiness: -3 }
+        - weight: 1
+          bad: true
+          text: "Nhà bạn bị trưng dụng và vơ vét trong lúc loạn. Bạn mất nhiều đồ đạc."
+          effects: { money: -0.4, happiness: -4 }
+    - id: feed_road
+      label: "Dựng bếp bên đường phát nước và cháo cho người chạy nạn"
+      when: "age >= 14"
+      outcomes:
+        - weight: 3
+          text: "Bạn đứng bên bếp lửa suốt mấy ngày, múc từng bát cháo cho dòng người dài vô tận. Nhiều người nhớ ơn bạn rất lâu."
+          effects: { relations: 3, renown: 1, health: -1 }
+          deeds: [service]
+        - weight: 1
+          bad: true
+          text: "Máy bay bắn phá đoạn đường, bạn phải nằm rạp xuống mương. Bạn thoát nhưng run mấy ngày liền."
+          effects: { health: -3, happiness: -3, relations: 2 }
+          deeds: [service]
