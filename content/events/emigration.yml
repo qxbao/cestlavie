@@ -310,6 +310,70 @@
       odds:
         - { when: 'facts.abroad_route == "china_mission"', mult: 1000000, why: "hội truyền giáo đã lo mọi thủ tục cho bạn" }
     - weight: 1
+      text: "Sau nhiều tuần lênh đênh trên biển, bạn đặt chân lên một bến cảng nóng như lò. Người của hãng đón bạn và đưa về một căn nhà có hiên rộng, chiếc quạt vải trên trần do người làm kéo dây."
+      effects: { money: -0.05, relations: -2, health: -1 }
+      move_to: india
+      facts: { set_values: { migrated: india, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_india
+      odds:
+        - { when: 'facts.abroad_route == "uk_india_service"', mult: 1000000, why: "hãng buôn đã lo giao kèo và tiền tàu cho bạn" }
+    - weight: 1
+      text: "Tàu cập bến Thượng Hải giữa rừng cột buồm và ống khói. Hãng cho bạn một phòng trong khu tô giới, nơi bảng hiệu viết bằng mấy thứ chữ khác nhau."
+      effects: { money: -0.05, relations: -2 }
+      move_to: china
+      facts: { set_values: { migrated: china, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_china
+      odds:
+        - { when: 'facts.abroad_route == "treaty_port_trade"', mult: 1000000, why: "hãng buôn đã thuê bạn từ trước khi lên tàu" }
+    - weight: 1
+      text: "Bạn đến London giữa một ngày sương mù, chiếc áo khoác mỏng hơn người ta khuyên. Ngôi trường cổ kính nhận bạn vào cùng vài người đồng hương khác."
+      effects: { money: -0.3 }
+      move_to: uk
+      facts: { set_values: { migrated: uk, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_uk
+      odds:
+        - { when: 'facts.abroad_route == "study_uk_empire"', mult: 1000000, why: "gia đình đã lo đủ tiền học cho bạn" }
+    - weight: 1
+      text: "Con tàu cập bến San Francisco sau gần một tháng trên biển. Bạn cùng nhóm bạn được học bổng lên tàu hỏa đi tiếp về phía đông, mắt không rời cửa sổ."
+      effects: { money: -0.05 }
+      move_to: usa
+      facts: { set_values: { migrated: usa, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_usa
+      odds:
+        - { when: 'facts.abroad_route == "study_usa_scholarship"', mult: 1000000, why: "bạn đã đỗ kỳ thi học bổng" }
+    - weight: 1
+      text: "Thuyền ngược sông vào Sài Gòn, rồi bạn đi bộ sang Chợ Lớn. Tiếng nói quê nhà vang khắp các dãy phố, và người đồng hương chỉ cho bạn chỗ nằm sau quầy tiệm."
+      effects: { money: -0.05, relations: -1 }
+      move_to: vietnam_south
+      facts: { set_values: { migrated: vietnam_south, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_vietnam
+      odds:
+        - { when: 'facts.abroad_route == "cholon_trade"', mult: 1000000, why: "người đồng hương đã nhận đỡ đầu cho bạn" }
+    - weight: 1
+      text: "Bạn đến Sài Gòn sau mấy tuần trên tàu. Người bà con đón bạn ở bến rồi đưa về căn phòng phía sau cửa hàng, nơi mùi hương trầm lẫn với mùi sông."
+      effects: { money: -0.05, relations: -1 }
+      move_to: vietnam_south
+      facts: { set_values: { migrated: vietnam_south, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_vietnam
+      odds:
+        - { when: 'facts.abroad_route == "saigon_indian_trade"', mult: 1000000, why: "người bà con đã nhận bạn vào làm" }
+    - weight: 1
+      text: "Bạn bước ra khỏi sân bay giữa hơi nóng ẩm và tiếng còi xe máy không ngớt. Trung tâm đã thuê cho bạn một căn hộ nhỏ trong một con hẻm yên tĩnh."
+      effects: { money: -0.1, relations: -2 }
+      move_to: vietnam_south
+      facts: { set_values: { migrated: vietnam_south, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_vietnam
+      odds:
+        - { when: 'facts.abroad_route == "teach_vietnam"', mult: 1000000, why: "trung tâm ngoại ngữ đã bảo lãnh cho bạn" }
+    - weight: 1
+      text: "Bạn qua cửa khẩu với mấy bao hàng, đến một thành phố của Nga có mùa đông dài nửa năm. Sạp đầu tiên của bạn chỉ là một tấm bạt trải giữa chợ."
+      effects: { money: -0.1, relations: -2 }
+      move_to: russia
+      facts: { set_values: { migrated: russia, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_russia
+      odds:
+        - { when: 'facts.abroad_route == "far_east_trade"', mult: 1000000, why: "bạn sang Nga theo đường buôn bán qua biên giới" }
+    - weight: 1
       text: "Bạn nhập học ở Mỹ với một chiếc va li và tấm thư mời. Phòng ký túc nhỏ hơn bạn nghĩ, nhưng thư viện thì lớn hơn bạn từng mơ."
       effects: { money: -0.3 }
       move_to: usa

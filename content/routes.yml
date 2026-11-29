@@ -188,6 +188,103 @@ routes:
       uk: [1850, 1949]
       usa: [1850, 1949]
 
+  # Routes of the second wave (content plan M1, follow-up). Before 1945 most of them needed no visa: a contract, a
+  # family or a society paid the passage, so they go straight to the arrival.
+  # British Lives in the service of the Raj or of a trading house, until independence.
+  - id: uk_india_service
+    to: india
+    kind: work
+    ages: [18, 40]
+    then: abroad_arrive
+    label: "Sang Ấn Độ làm việc cho bộ máy thuộc địa"
+    text: "Một hãng buôn lớn cần người sang Ấn Độ làm việc. Họ lo tiền tàu, đổi lại bạn ký giao kèo ở lại nhiều năm."
+    from:
+      uk: [1850, 1947]
+
+  # The treaty ports (Shanghai above all) until the Japanese occupation of the International Settlement in 1941.
+  - id: treaty_port_trade
+    to: china
+    kind: work
+    ages: [20, 50]
+    weight: 0.6
+    then: abroad_arrive
+    label: "Sang các thương cảng Trung Quốc buôn bán"
+    text: "Một hãng buôn ở Thượng Hải cần người giữ sổ sách và đi giao hàng. Lương cao gấp mấy lần ở nhà, nếu bạn chịu được cảnh xa xứ."
+    from:
+      uk: [1850, 1941]
+      usa: [1850, 1941]
+
+  # Indian students at the Inns of Court and the medical schools of Britain before independence.
+  - id: study_uk_empire
+    to: uk
+    kind: education
+    ages: [16, 35]
+    weight: 0.6
+    then: abroad_arrive
+    when: "wealth >= 35"
+    label: "Sang Anh học luật hoặc học y"
+    text: "Gia đình dồn tiền cho bạn sang Anh học, như nhiều nhà khá giả khắp xứ vẫn làm. Ai cũng mong bạn trở về với tấm bằng trong tay."
+    from:
+      india: [1870, 1947]
+
+  # The Boxer Indemnity scholarships sent Chinese students to American universities from 1909.
+  - id: study_usa_scholarship
+    to: usa
+    kind: education
+    ages: [16, 30]
+    weight: 0.6
+    then: abroad_arrive
+    when: "knowledge >= 45"
+    label: "Thi lấy học bổng sang Mỹ du học"
+    text: "Bạn đăng ký kỳ thi tuyển học bổng đi Mỹ. Chỉ những người đứng đầu danh sách mới được chọn lên tàu."
+    from:
+      china: [1909, 1949]
+
+  # Chinese migration to Cochinchina (Chợ Lớn and the rice trade), large until 1949.
+  - id: cholon_trade
+    to: vietnam_south
+    kind: work
+    ages: [16, 50]
+    then: abroad_arrive
+    label: "Theo người đồng hương sang Nam Kỳ buôn bán"
+    text: "Người cùng làng đã lập nghiệp ở Chợ Lớn gửi thư về rủ bạn sang. Họ hứa cho bạn chỗ ngủ trong tiệm và dạy bạn nghề buôn gạo."
+    from:
+      china: [1850, 1949]
+
+  # Indian traders and moneylenders in Saigon, from the 1870s to the end of French rule.
+  - id: saigon_indian_trade
+    to: vietnam_south
+    kind: work
+    ages: [18, 50]
+    weight: 0.5
+    then: abroad_arrive
+    label: "Sang Sài Gòn theo nghề buôn của họ hàng"
+    text: "Một người bà con buôn vải và cho vay ở Sài Gòn cần người phụ việc. Bạn sẽ ở cùng họ trong dãy nhà phố gần bến tàu."
+    from:
+      india: [1870, 1954]
+
+  # Teachers of English in Vietnam from the 2000s.
+  - id: teach_vietnam
+    to: vietnam_south
+    kind: work
+    ages: [21, 55]
+    weight: 0.5
+    label: "Sang Việt Nam dạy tiếng Anh"
+    text: "Một trung tâm ngoại ngữ ở Thành phố Hồ Chí Minh đăng tin tuyển giáo viên bản ngữ. Bạn gửi hồ sơ, bằng cấp và thư giới thiệu."
+    from:
+      uk: [2000]
+      usa: [2000]
+
+  # Chinese traders in the Russian Far East after the border markets reopened in the 1990s.
+  - id: far_east_trade
+    to: russia
+    kind: work
+    ages: [20, 55]
+    label: "Sang vùng Viễn Đông nước Nga buôn bán"
+    text: "Chợ biên giới bên kia sông đang thiếu hàng tiêu dùng. Người quen rủ bạn gom vốn sang đó mở sạp."
+    from:
+      china: [1992]
+
 # Flow index (0-1, rough) of migrants from an origin to a destination, by the first year of each span; the latest
 # span that has begun holds. A relative weight between pairs, not a count. Sources: UN DESA International Migrant
 # Stock 2020 (origin x destination, 1990-2020) for the recent spans; for earlier ones the national histories of each
@@ -201,11 +298,13 @@ flows:
     uk: { 1990: 0.15, 2010: 0.2 }
     china: { 1991: 0.15 }
   china:
-    usa: { 1850: 0.4, 1883: 0.02, 1979: 0.6, 2000: 1.0 }
+    usa: { 1850: 0.4, 1883: 0.02, 1909: 0.1, 1950: 0.02, 1979: 0.6, 2000: 1.0 }
     uk: { 1979: 0.3, 2000: 0.5 }
-    russia: { 1950: 0.5, 1961: 0.05, 1990: 0.2 }
+    russia: { 1950: 0.5, 1961: 0.05, 1990: 0.3 }
+    vietnam_south: { 1850: 0.8, 1950: 0.05 }
   india:
-    uk: { 1948: 1.0, 1971: 0.6, 2000: 0.7 }
+    uk: { 1870: 0.2, 1948: 1.0, 1971: 0.6, 2000: 0.7 }
+    vietnam_south: { 1870: 0.2, 1955: 0.01 }
     usa: { 1965: 0.4, 1990: 1.0 }
     russia: { 1960: 0.05 }
     china: { 1979: 0.03 }
@@ -216,6 +315,9 @@ flows:
   uk:
     usa: { 1850: 1.0, 1950: 0.6 }
     china: { 1850: 0.1, 1950: 0.01, 1979: 0.05 }
+    india: { 1850: 0.6, 1948: 0.05 }
+    vietnam_south: { 2000: 0.05 }
   usa:
     uk: { 1946: 0.3 }
     china: { 1850: 0.1, 1950: 0.01, 1979: 0.05 }
+    vietnam_south: { 2000: 0.08 }

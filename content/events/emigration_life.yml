@@ -138,6 +138,71 @@
           text: "Chỗ làm được hứa hóa ra chỉ là lời nói. Bạn mất mấy tháng đầu để tìm việc khác."
           effects: { money: -0.03, happiness: -2 }
 
+# First months in India and southern Vietnam, the destinations of the second wave of routes (ADR 0016). Draft.
+- id: abroad_first_year_india
+  status: draft
+  title: "Những tháng đầu ở Ấn Độ"
+  text: "Cái nóng đến trước mọi thứ khác. Tiếng rao, tiếng chuông đền và tiếng xe ngựa chồng lên nhau, còn bạn chưa phân biệt nổi tiếng nào với tiếng nào."
+  when: "false"
+  still: 'facts.migrated == "india"'
+  scene: [market, day]
+  weight: 1
+  choices:
+    - id: learn
+      label: "Học tiếng địa phương với một thầy giáo"
+      outcomes:
+        - weight: 2
+          text: "Mỗi sáng thầy giáo đến dạy bạn vài câu. Đến cuối năm bạn đã tự mặc cả được ngoài chợ."
+          skills: { scholarship: 2 }
+          effects: { relations: 1 }
+          odds:
+            - { when: 'temperament == "curious"', mult: 1.3, why: "bạn vốn ham tìm hiểu, học tiếng mới rất nhanh" }
+        - weight: 1
+          bad: true
+          text: "Một trận sốt rét quật bạn nằm liệt mấy tuần. Thầy thuốc dặn bạn ngày nào cũng phải uống thuốc đắng."
+          effects: { health: -5 }
+    - id: keep_close
+      label: "Sống khép mình giữa những người đồng hương"
+      outcomes:
+        - weight: 2
+          text: "Những bữa tối và buổi đi chơi cuối tuần với người đồng hương cuốn bạn đi. Bạn thấy dễ chịu, nhưng ngoài kia vẫn là một xứ sở bạn chưa hiểu."
+          effects: { happiness: 1 }
+        - weight: 1
+          text: "Bạn quen thân một người làm cùng sở, và qua họ dần hiểu những điều mà sách vở không dạy."
+          effects: { relations: 2 }
+
+- id: abroad_first_year_vietnam
+  status: draft
+  title: "Những tháng đầu ở miền Nam"
+  text: "Mưa ập xuống mỗi chiều rồi tạnh như chưa từng có. Phố xá đông từ sáng sớm, và người ta nói nhanh đến mức bạn chỉ bắt được vài chữ."
+  when: "false"
+  still: 'facts.migrated == "vietnam_south"'
+  scene: [city, rain]
+  weight: 1
+  choices:
+    - id: learn
+      label: "Học tiếng Việt từ những người quanh mình"
+      outcomes:
+        - weight: 2
+          text: "Bà bán hàng đầu ngõ sửa cho bạn từng thanh dấu. Đến cuối năm, bạn đã gọi được món mà không phải chỉ tay."
+          skills: { scholarship: 2 }
+          effects: { relations: 1 }
+          odds:
+            - { when: 'temperament == "outgoing"', mult: 1.3, why: "bạn vốn cởi mở, dễ làm quen người quanh mình" }
+        - weight: 1
+          text: "Sáu thanh điệu làm bạn lúng túng mãi. Bạn đành học những câu cần nhất, rồi cười trừ cho qua."
+          effects: { happiness: -1 }
+    - id: rely
+      label: "Dựa vào người đồng hương lo mọi việc"
+      outcomes:
+        - weight: 2
+          text: "Người đồng hương lo cho bạn từ chỗ ở đến mối làm ăn. Mọi việc suôn sẻ, nhưng bạn vẫn như người khách ở chính nơi mình sống."
+          effects: { money: 0.03 }
+        - weight: 1
+          bad: true
+          text: "Người nhận lo giúp lấy của bạn một khoản phí cao hơn đã hứa. Bạn hiểu ra rằng đồng hương chưa chắc đã là người tốt."
+          effects: { money: -0.04, happiness: -2 }
+
 # --- Route-specific follow-ups ---------------------------------------------------------------------------------
 - id: abroad_ussr_contract_end
   status: reviewed
