@@ -17,7 +17,7 @@ is reachable from the app over the Compose network.
    repository's Bint hook protects workflow files.
 2. In GitHub's runner settings, check that `RPiCestLaVie` is online with the
    `cestlavie` label. The service runs as `admin` on the Pi.
-3. On the Pi, check `/home/admin/qxbao/cestlavie/.env` against
+3. On the Pi, check `~/qxbao/cestlavie/.env` against
    `deploy/.env.example`. The file contains a generated hex password. Keep it
    with the database volume because Postgres uses it when initializing the
    volume.
@@ -38,7 +38,7 @@ a verified PostgreSQL archive before starting the new app. The app applies
 the embedded goose migrations at startup. The deploy waits for the database
 health endpoint and requests the web index before recording the digest.
 
-On the Pi, archives live under `/home/admin/qxbao/cestlavie/backups` for 30 days.
+On the Pi, archives live under `~/qxbao/cestlavie/backups` for 30 days.
 The `image` file in the deployment directory records the last healthy image.
 A failed upgrade after the backup leaves the new app stopped. Inspect the
 Actions log and use the named backup to recover if a migration changed the

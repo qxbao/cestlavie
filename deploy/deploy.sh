@@ -34,9 +34,12 @@ echo "Database backup: $backup"
 
 if ! "${compose[@]}" up -d --no-deps --wait --wait-timeout 120 app ||
    ! "${compose[@]}" exec -T app wget -q -O /dev/null http://127.0.0.1:8080/; then
-  "${compose[@]}" logs --tail 80 app >&2 || true
+  # The Actions log is public once the repository is: the app's own log (player data, errors) stays on the server.
+  failure_log="$deploy_dir/logs/deploy-failed-$(date -u +%Y%m%dT%H%M%SZ).log"
+  mkdir -p "$deploy_dir/logs"
+  "${compose[@]}" logs --tail 200 app > "$failure_log" 2>&1 || true
   "${compose[@]}" stop app || true
-  echo "Deployment failed. The database backup is $backup." >&2
+  echo "Deployment failed. The app log is in $failure_log on the server; the database backup is $backup." >&2
   exit 1
 fi
 

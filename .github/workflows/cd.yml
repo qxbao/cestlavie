@@ -96,6 +96,8 @@ jobs:
 
   deploy:
     needs: publish
+    # The self-hosted runner on the Pi takes only this repository's own pushes to main, never a fork's run.
+    if: github.repository == 'qxbao/cestlavie' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: [self-hosted, Linux, ARM64, cestlavie]
     timeout-minutes: 15
     environment:
