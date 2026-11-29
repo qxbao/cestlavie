@@ -39,10 +39,10 @@ function ChildLines({ kids }: { kids: Figure[] }) {
   );
 }
 
-/** "Gia đình & bạn bè 45%, Nghề nghiệp 30% và Học hỏi 15%": the three Focuses that took the most adult years. */
+/** "Gia đình & bạn bè (45%), Nghề nghiệp (30%) và Học hỏi (15%)": the three Focuses that took the most adult years. */
 function adultYearsLine(shares: readonly FocusShare[]): string {
   const total = shares.reduce((sum, f) => sum + f.years, 0);
-  const top = shares.slice(0, 3).map((f) => `${f.name} ${Math.round((f.years / total) * 100)}%`);
+  const top = shares.slice(0, 3).map((f) => `${f.name} (${Math.round((f.years / total) * 100)}%)`);
   const list = top.length > 1 ? `${top.slice(0, -1).join(", ")} và ${top.at(-1)}` : top[0] ?? "";
   return strings.record.adultYears(list);
 }
