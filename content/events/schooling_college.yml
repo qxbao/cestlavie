@@ -31,6 +31,7 @@
           text: "Bạn không có tên trong bảng, đành cắm cúi ôn thi cho kỳ sau."
           effects: { happiness: -3 }
           plan: { event: school_college_vn_imperial, in_years: 3 }
+          facts: { set: [enrolled] }
     - id: modern
       label: "Vào trường sư phạm hoặc trường thông ngôn của chính quyền"
       outcomes:
@@ -38,7 +39,7 @@
           text: "Bạn vào trường của chính quyền, học thêm chữ quốc ngữ và chữ Pháp."
           effects: { knowledge: 1 }
           skills: { scholarship: 2 }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 3 }
     - id: farm
       label: "Ở nhà làm ruộng"
@@ -77,6 +78,7 @@
           text: "Bạn không có tên trong bảng, đành cắm cúi ôn thi cho kỳ sau."
           effects: { happiness: -3 }
           plan: { event: school_college_cn_imperial, in_years: 3 }
+          facts: { set: [enrolled] }
     - id: modern
       label: "Vào trường học theo lối mới"
       outcomes:
@@ -84,7 +86,7 @@
           text: "Bạn vào trường học mới mở theo lối phương Tây, học thêm khoa học và ngoại ngữ."
           effects: { knowledge: 1 }
           skills: { scholarship: 2 }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 3 }
     - id: farm
       label: "Ở nhà giúp gia đình"
@@ -120,13 +122,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn không trúng tuyển, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_colonial, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: law
       label: "Thi vào ngành luật"
       outcomes:
@@ -142,13 +145,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không trúng tuyển, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_colonial, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: engineering
       label: "Thi vào ngành kỹ thuật"
       outcomes:
@@ -164,13 +168,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không trúng tuyển, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_colonial, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -186,13 +191,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không trúng tuyển, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_colonial, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -209,13 +215,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không trúng tuyển, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_colonial, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -231,13 +238,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không trúng tuyển, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_colonial, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_medicine
       label: "Xin sang Pháp học (y – dược)"
       outcomes:
@@ -253,13 +261,14 @@
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set: [studied_abroad], set_values: { field: medicine } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Hồ sơ du học của bạn bị từ chối, đành chờ thêm một năm."
           effects: { happiness: -3 }
           plan: { event: school_college_vn_colonial, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_law
       label: "Xin sang Pháp học (luật)"
       outcomes:
@@ -274,13 +283,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set: [studied_abroad], set_values: { field: law } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Hồ sơ du học của bạn bị từ chối, đành chờ thêm một năm."
           effects: { happiness: -3 }
           plan: { event: school_college_vn_colonial, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -323,13 +333,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn trượt kỳ thi tuyển, đành ôn lại cho năm sau."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_vn_north, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -345,13 +356,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn trượt kỳ thi tuyển, đành ôn lại cho năm sau."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_vn_north, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -366,13 +378,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn trượt kỳ thi tuyển, đành ôn lại cho năm sau."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_vn_north, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -387,13 +400,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn trượt kỳ thi tuyển, đành ôn lại cho năm sau."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_vn_north, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -408,13 +422,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn trượt kỳ thi tuyển, đành ôn lại cho năm sau."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_vn_north, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -430,13 +445,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn trượt kỳ thi tuyển, đành ôn lại cho năm sau."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_vn_north, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_engineering
       label: "Thi tuyển đi học ở Liên Xô hoặc Đông Âu (kỹ thuật)"
       outcomes:
@@ -450,13 +466,14 @@
             - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-          facts: { set: [studied_abroad], set_values: { field: engineering } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không qua vòng tuyển chọn đi nước ngoài, đành chờ đợt sau."
           effects: { happiness: -3 }
           plan: { event: school_college_vn_north, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -500,13 +517,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.01 }
           plan: { event: school_college_vn_south, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: law
       label: "Thi vào ngành luật"
       outcomes:
@@ -521,13 +539,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.01 }
           plan: { event: school_college_vn_south, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: engineering
       label: "Thi vào ngành kỹ thuật"
       outcomes:
@@ -542,13 +561,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.01 }
           plan: { event: school_college_vn_south, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -563,13 +583,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.01 }
           plan: { event: school_college_vn_south, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -585,13 +606,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.01 }
           plan: { event: school_college_vn_south, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -606,13 +628,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.01 }
           plan: { event: school_college_vn_south, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -628,13 +651,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.01 }
           plan: { event: school_college_vn_south, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_medicine
       label: "Xin học bổng đi học ở nước ngoài (y – dược)"
       outcomes:
@@ -649,13 +673,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
-          facts: { set: [studied_abroad], set_values: { field: medicine } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Hồ sơ học bổng của bạn không được chọn, bạn đành chờ năm sau."
           effects: { happiness: -3 }
           plan: { event: school_college_vn_south, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_engineering
       label: "Xin học bổng đi học ở nước ngoài (kỹ thuật)"
       outcomes:
@@ -669,13 +694,14 @@
             - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-          facts: { set: [studied_abroad], set_values: { field: engineering } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Hồ sơ học bổng của bạn không được chọn, bạn đành chờ năm sau."
           effects: { happiness: -3 }
           plan: { event: school_college_vn_south, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -718,13 +744,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn trượt đại học, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_1976, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -739,13 +766,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn trượt đại học, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_1976, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -761,13 +789,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn trượt đại học, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_1976, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -782,13 +811,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn trượt đại học, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_1976, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: law
       label: "Thi vào ngành luật"
       outcomes:
@@ -803,13 +833,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn trượt đại học, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_1976, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -824,13 +855,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn trượt đại học, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_1976, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: it
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
@@ -846,13 +878,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year < 1990", mult: 0.2, why: "ngành còn rất mới, hầu như chưa trường nào mở lớp" }
-          facts: { set_values: { field: it } }
+          facts: { set: [enrolled], set_values: { field: it } }
           plan: { event: school_graduation_it, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn trượt đại học, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_1976, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -868,13 +901,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn trượt đại học, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_1976, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -890,13 +924,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn trượt đại học, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_vn_1976, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_engineering
       label: "Thi học bổng đi học ở nước ngoài (kỹ thuật)"
       outcomes:
@@ -910,13 +945,14 @@
             - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-          facts: { set: [studied_abroad], set_values: { field: engineering } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không được chọn đi học nước ngoài, đành chờ đợt sau."
           effects: { happiness: -3 }
           plan: { event: school_college_vn_1976, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -958,13 +994,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn thiếu vài điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.04 }
           plan: { event: school_college_vn_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -979,13 +1016,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn thiếu vài điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.04 }
           plan: { event: school_college_vn_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -1001,13 +1039,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn thiếu vài điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.04 }
           plan: { event: school_college_vn_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -1022,13 +1061,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn thiếu vài điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.04 }
           plan: { event: school_college_vn_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: law
       label: "Thi vào ngành luật"
       outcomes:
@@ -1043,13 +1083,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn thiếu vài điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.04 }
           plan: { event: school_college_vn_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -1064,13 +1105,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn thiếu vài điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.04 }
           plan: { event: school_college_vn_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: it
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
@@ -1085,13 +1127,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: it } }
+          facts: { set: [enrolled], set_values: { field: it } }
           plan: { event: school_graduation_it, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn thiếu vài điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.04 }
           plan: { event: school_college_vn_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -1107,13 +1150,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn thiếu vài điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.04 }
           plan: { event: school_college_vn_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -1129,13 +1173,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn thiếu vài điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.04 }
           plan: { event: school_college_vn_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_engineering
       label: "Săn học bổng đi học ở nước ngoài (kỹ thuật)"
       outcomes:
@@ -1149,13 +1194,14 @@
             - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-          facts: { set: [studied_abroad], set_values: { field: engineering } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Hồ sơ học bổng của bạn không được chọn, đành chờ đợt sau."
           effects: { happiness: -3 }
           plan: { event: school_college_vn_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_it
       label: "Săn học bổng đi học ở nước ngoài (công nghệ thông tin)"
       outcomes:
@@ -1169,13 +1215,14 @@
             - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-          facts: { set: [studied_abroad], set_values: { field: it } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: it } }
           plan: { event: school_graduation_it, in_years: 4 }
         - weight: 1
           bad: true
           text: "Hồ sơ học bổng của bạn không được chọn, đành chờ đợt sau."
           effects: { happiness: -3 }
           plan: { event: school_college_vn_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -1218,13 +1265,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không trúng tuyển, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_cn_republic, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -1241,13 +1289,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn không trúng tuyển, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_cn_republic, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: law
       label: "Thi vào ngành luật"
       outcomes:
@@ -1263,13 +1312,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không trúng tuyển, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_cn_republic, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -1285,13 +1335,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không trúng tuyển, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_cn_republic, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -1307,13 +1358,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không trúng tuyển, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_cn_republic, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -1330,13 +1382,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không trúng tuyển, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_cn_republic, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_engineering
       label: "Thi học bổng du học (kỹ thuật)"
       outcomes:
@@ -1351,13 +1404,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set: [studied_abroad], set_values: { field: engineering } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không đỗ kỳ thi học bổng du học, đành chờ năm sau."
           effects: { happiness: -3 }
           plan: { event: school_college_cn_republic, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -1402,13 +1456,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year >= 1966", mult: 0.4, why: "kỳ thi tuyển bị đình chỉ nên chỗ học rất ít" }
             - { when: "year >= 1966 && relations >= 50", mult: 2.0, why: "đơn vị tiến cử bạn" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành chờ kỳ thi sau."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_cn_prc, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -1426,13 +1481,14 @@
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
             - { when: "year >= 1966", mult: 0.4, why: "kỳ thi tuyển bị đình chỉ nên chỗ học rất ít" }
             - { when: "year >= 1966 && relations >= 50", mult: 2.0, why: "đơn vị tiến cử bạn" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành chờ kỳ thi sau."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_cn_prc, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -1449,13 +1505,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year >= 1966", mult: 0.4, why: "kỳ thi tuyển bị đình chỉ nên chỗ học rất ít" }
             - { when: "year >= 1966 && relations >= 50", mult: 2.0, why: "đơn vị tiến cử bạn" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành chờ kỳ thi sau."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_cn_prc, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -1472,13 +1529,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year >= 1966", mult: 0.4, why: "kỳ thi tuyển bị đình chỉ nên chỗ học rất ít" }
             - { when: "year >= 1966 && relations >= 50", mult: 2.0, why: "đơn vị tiến cử bạn" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành chờ kỳ thi sau."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_cn_prc, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -1495,13 +1553,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year >= 1966", mult: 0.4, why: "kỳ thi tuyển bị đình chỉ nên chỗ học rất ít" }
             - { when: "year >= 1966 && relations >= 50", mult: 2.0, why: "đơn vị tiến cử bạn" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành chờ kỳ thi sau."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_cn_prc, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -1519,13 +1578,14 @@
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
             - { when: "year >= 1966", mult: 0.4, why: "kỳ thi tuyển bị đình chỉ nên chỗ học rất ít" }
             - { when: "year >= 1966 && relations >= 50", mult: 2.0, why: "đơn vị tiến cử bạn" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành chờ kỳ thi sau."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_cn_prc, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_engineering
       label: "Xin đi học ở nước bạn (kỹ thuật)"
       outcomes:
@@ -1541,13 +1601,14 @@
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
             - { when: "year >= 1966", mult: 0.4, why: "kỳ thi tuyển bị đình chỉ nên chỗ học rất ít" }
             - { when: "year >= 1966 && relations >= 50", mult: 2.0, why: "đơn vị tiến cử bạn" }
-          facts: { set: [studied_abroad], set_values: { field: engineering } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không được chọn đi học ở nước bạn, đành chờ đợt sau."
           effects: { happiness: -3 }
           plan: { event: school_college_cn_prc, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -1591,13 +1652,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year < 2000", mult: 0.6, why: "kỳ thi còn rất cạnh tranh, chỉ một phần nhỏ thí sinh được nhận" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_cn_gaokao, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -1613,13 +1675,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year < 2000", mult: 0.6, why: "kỳ thi còn rất cạnh tranh, chỉ một phần nhỏ thí sinh được nhận" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_cn_gaokao, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -1636,13 +1699,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
             - { when: "year < 2000", mult: 0.6, why: "kỳ thi còn rất cạnh tranh, chỉ một phần nhỏ thí sinh được nhận" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_cn_gaokao, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -1658,13 +1722,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year < 2000", mult: 0.6, why: "kỳ thi còn rất cạnh tranh, chỉ một phần nhỏ thí sinh được nhận" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_cn_gaokao, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: law
       label: "Thi vào ngành luật"
       outcomes:
@@ -1680,13 +1745,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year < 2000", mult: 0.6, why: "kỳ thi còn rất cạnh tranh, chỉ một phần nhỏ thí sinh được nhận" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_cn_gaokao, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -1702,13 +1768,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year < 2000", mult: 0.6, why: "kỳ thi còn rất cạnh tranh, chỉ một phần nhỏ thí sinh được nhận" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_cn_gaokao, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: it
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
@@ -1725,13 +1792,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year < 2000", mult: 0.6, why: "kỳ thi còn rất cạnh tranh, chỉ một phần nhỏ thí sinh được nhận" }
             - { when: "year < 1985", mult: 0.2, why: "ngành còn rất mới, hầu như chưa trường nào mở lớp" }
-          facts: { set_values: { field: it } }
+          facts: { set: [enrolled], set_values: { field: it } }
           plan: { event: school_graduation_it, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_cn_gaokao, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -1748,13 +1816,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
             - { when: "year < 2000", mult: 0.6, why: "kỳ thi còn rất cạnh tranh, chỉ một phần nhỏ thí sinh được nhận" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_cn_gaokao, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -1771,13 +1840,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
             - { when: "year < 2000", mult: 0.6, why: "kỳ thi còn rất cạnh tranh, chỉ một phần nhỏ thí sinh được nhận" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn lại thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_cn_gaokao, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_engineering
       label: "Xin học ở nước ngoài (kỹ thuật)"
       outcomes:
@@ -1792,13 +1862,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
             - { when: "year < 2000", mult: 0.6, why: "kỳ thi còn rất cạnh tranh, chỉ một phần nhỏ thí sinh được nhận" }
-          facts: { set: [studied_abroad], set_values: { field: engineering } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Hồ sơ du học của bạn bị từ chối, đành chờ thêm một năm."
           effects: { happiness: -3 }
           plan: { event: school_college_cn_gaokao, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_economics
       label: "Xin học ở nước ngoài (kinh tế – tài chính)"
       outcomes:
@@ -1813,13 +1884,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
             - { when: "year < 2000", mult: 0.6, why: "kỳ thi còn rất cạnh tranh, chỉ một phần nhỏ thí sinh được nhận" }
-          facts: { set: [studied_abroad], set_values: { field: economics } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Hồ sơ du học của bạn bị từ chối, đành chờ thêm một năm."
           effects: { happiness: -3 }
           plan: { event: school_college_cn_gaokao, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -1862,13 +1934,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đỗ kỳ thi đầu vào, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_in_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -1885,13 +1958,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn không đỗ kỳ thi đầu vào, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_in_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: engineering
       label: "Thi vào ngành kỹ thuật"
       outcomes:
@@ -1907,13 +1981,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không đỗ kỳ thi đầu vào, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_in_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -1929,13 +2004,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đỗ kỳ thi đầu vào, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_in_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -1952,13 +2028,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đỗ kỳ thi đầu vào, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_in_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -1974,13 +2051,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đỗ kỳ thi đầu vào, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_in_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_law
       label: "Xin sang Anh học (luật)"
       outcomes:
@@ -1995,13 +2073,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set: [studied_abroad], set_values: { field: law } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận vào trường ở Anh, đành chờ thêm một năm."
           effects: { happiness: -3 }
           plan: { event: school_college_in_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_medicine
       label: "Xin sang Anh học (y – dược)"
       outcomes:
@@ -2017,13 +2096,14 @@
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set: [studied_abroad], set_values: { field: medicine } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận vào trường ở Anh, đành chờ thêm một năm."
           effects: { happiness: -3 }
           plan: { event: school_college_in_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -2065,13 +2145,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Thứ hạng của bạn không đủ, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_in_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -2086,13 +2167,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Thứ hạng của bạn không đủ, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_in_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -2108,13 +2190,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Thứ hạng của bạn không đủ, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_in_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -2129,13 +2212,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Thứ hạng của bạn không đủ, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_in_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: law
       label: "Thi vào ngành luật"
       outcomes:
@@ -2150,13 +2234,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Thứ hạng của bạn không đủ, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_in_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -2171,13 +2256,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Thứ hạng của bạn không đủ, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_in_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: it
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
@@ -2193,13 +2279,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year < 1985", mult: 0.2, why: "ngành còn rất mới, hầu như chưa trường nào mở lớp" }
-          facts: { set_values: { field: it } }
+          facts: { set: [enrolled], set_values: { field: it } }
           plan: { event: school_graduation_it, in_years: 4 }
         - weight: 1
           bad: true
           text: "Thứ hạng của bạn không đủ, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_in_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -2215,13 +2302,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Thứ hạng của bạn không đủ, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_in_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -2237,13 +2325,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Thứ hạng của bạn không đủ, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_in_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_engineering
       label: "Xin học ở nước ngoài (kỹ thuật)"
       outcomes:
@@ -2257,13 +2346,14 @@
             - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
-          facts: { set: [studied_abroad], set_values: { field: engineering } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Hồ sơ du học của bạn bị từ chối, đành chờ thêm một năm."
           effects: { happiness: -3 }
           plan: { event: school_college_in_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: abroad_medicine
       label: "Xin học ở nước ngoài (y – dược)"
       outcomes:
@@ -2278,13 +2368,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
-          facts: { set: [studied_abroad], set_values: { field: medicine } }
+          facts: { set: [enrolled, studied_abroad], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Hồ sơ du học của bạn bị từ chối, đành chờ thêm một năm."
           effects: { happiness: -3 }
           plan: { event: school_college_in_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -2327,13 +2418,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành chờ thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_ru_empire, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -2350,13 +2442,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành chờ thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_ru_empire, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: engineering
       label: "Thi vào ngành kỹ thuật"
       outcomes:
@@ -2372,13 +2465,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành chờ thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_ru_empire, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -2394,13 +2488,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành chờ thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_ru_empire, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -2417,13 +2512,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành chờ thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_ru_empire, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -2440,13 +2536,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành chờ thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_ru_empire, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -2462,13 +2559,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành chờ thêm một năm."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_ru_empire, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -2511,13 +2609,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year >= 1992", mult: 0.8, why: "học phí khiến nhiều thí sinh chùn bước" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_ru_ussr, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -2533,13 +2632,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year >= 1992", mult: 0.8, why: "học phí khiến nhiều thí sinh chùn bước" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_ru_ussr, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -2556,13 +2656,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
             - { when: "year >= 1992", mult: 0.8, why: "học phí khiến nhiều thí sinh chùn bước" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_ru_ussr, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -2578,13 +2679,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year >= 1992", mult: 0.8, why: "học phí khiến nhiều thí sinh chùn bước" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_ru_ussr, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: law
       label: "Thi vào ngành luật"
       outcomes:
@@ -2600,13 +2702,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year >= 1992", mult: 0.8, why: "học phí khiến nhiều thí sinh chùn bước" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_ru_ussr, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -2622,13 +2725,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year >= 1992", mult: 0.8, why: "học phí khiến nhiều thí sinh chùn bước" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_ru_ussr, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: it
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
@@ -2645,13 +2749,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year >= 1992", mult: 0.8, why: "học phí khiến nhiều thí sinh chùn bước" }
             - { when: "year < 1975", mult: 0.2, why: "ngành còn rất mới, hầu như chưa trường nào mở lớp" }
-          facts: { set_values: { field: it } }
+          facts: { set: [enrolled], set_values: { field: it } }
           plan: { event: school_graduation_it, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_ru_ussr, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -2668,13 +2773,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
             - { when: "year >= 1992", mult: 0.8, why: "học phí khiến nhiều thí sinh chùn bước" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_ru_ussr, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -2691,13 +2797,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
             - { when: "year >= 1992", mult: 0.8, why: "học phí khiến nhiều thí sinh chùn bước" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không đủ điểm, đành ôn thi thêm một năm."
           effects: { happiness: -3, money: -0.0 }
           plan: { event: school_college_ru_ussr, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -2740,13 +2847,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào học việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -2763,13 +2871,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào học việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: engineering
       label: "Thi vào ngành kỹ thuật"
       outcomes:
@@ -2785,13 +2894,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào học việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -2807,13 +2917,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào học việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -2829,13 +2940,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào học việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -2852,13 +2964,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào học việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -2874,13 +2987,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào học việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -2897,13 +3011,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào học việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -2945,13 +3060,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn tìm lại một chỗ qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -2966,13 +3082,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn tìm lại một chỗ qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -2988,13 +3105,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn tìm lại một chỗ qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -3009,13 +3127,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn tìm lại một chỗ qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: law
       label: "Thi vào ngành luật"
       outcomes:
@@ -3030,13 +3149,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn tìm lại một chỗ qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -3051,13 +3171,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn tìm lại một chỗ qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: it
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
@@ -3072,13 +3193,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: it } }
+          facts: { set: [enrolled], set_values: { field: it } }
           plan: { event: school_graduation_it, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn tìm lại một chỗ qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -3094,13 +3216,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn tìm lại một chỗ qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -3116,13 +3239,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn tìm lại một chỗ qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -3164,13 +3288,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_mid, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -3185,13 +3310,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_mid, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -3207,13 +3333,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_mid, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -3228,13 +3355,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_mid, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: law
       label: "Thi vào ngành luật"
       outcomes:
@@ -3249,13 +3377,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_mid, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -3270,13 +3399,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_mid, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: it
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
@@ -3291,13 +3421,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: it } }
+          facts: { set: [enrolled], set_values: { field: it } }
           plan: { event: school_graduation_it, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_mid, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -3313,13 +3444,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_mid, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -3335,13 +3467,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_mid, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -3383,13 +3516,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -3404,13 +3538,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -3426,13 +3561,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -3447,13 +3583,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: law
       label: "Thi vào ngành luật"
       outcomes:
@@ -3468,13 +3605,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -3489,13 +3627,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: it
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
@@ -3510,13 +3649,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: it } }
+          facts: { set: [enrolled], set_values: { field: it } }
           plan: { event: school_graduation_it, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -3532,13 +3672,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -3554,13 +3695,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Điểm của bạn không đủ, bạn thử lại qua đợt xét bổ sung."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_uk_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -3603,13 +3745,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào làm việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_usa_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -3626,13 +3769,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào làm việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_usa_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: engineering
       label: "Thi vào ngành kỹ thuật"
       outcomes:
@@ -3648,13 +3792,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào làm việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_usa_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -3670,13 +3815,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào làm việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_usa_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -3692,13 +3838,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào làm việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_usa_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -3715,13 +3862,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào làm việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_usa_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -3737,13 +3885,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào làm việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_usa_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -3760,13 +3909,14 @@
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
             - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được nhận, đành xin vào làm việc ở nơi khác."
           effects: { happiness: -3, money: -0.02 }
           plan: { event: school_college_usa_early, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -3808,13 +3958,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -3829,13 +3980,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -3851,13 +4003,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -3872,13 +4025,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: law
       label: "Thi vào ngành luật"
       outcomes:
@@ -3893,13 +4047,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -3914,13 +4069,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: it
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
@@ -3936,13 +4092,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year < 1985", mult: 0.2, why: "ngành còn rất mới, hầu như chưa trường nào mở lớp" }
-          facts: { set_values: { field: it } }
+          facts: { set: [enrolled], set_values: { field: it } }
           plan: { event: school_graduation_it, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -3958,13 +4115,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -3980,13 +4138,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:
@@ -4028,13 +4187,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: engineering } }
+          facts: { set: [enrolled], set_values: { field: engineering } }
           plan: { event: school_graduation_engineering, in_years: 5 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: economics
       label: "Thi vào ngành kinh tế – tài chính"
       outcomes:
@@ -4049,13 +4209,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: economics } }
+          facts: { set: [enrolled], set_values: { field: economics } }
           plan: { event: school_graduation_economics, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: medicine
       label: "Thi vào ngành y – dược"
       outcomes:
@@ -4071,13 +4232,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
-          facts: { set_values: { field: medicine } }
+          facts: { set: [enrolled], set_values: { field: medicine } }
           plan: { event: school_graduation_medicine, in_years: 6 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: education
       label: "Thi vào ngành sư phạm"
       outcomes:
@@ -4092,13 +4254,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: education } }
+          facts: { set: [enrolled], set_values: { field: education } }
           plan: { event: school_graduation_education, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: law
       label: "Thi vào ngành luật"
       outcomes:
@@ -4113,13 +4276,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: law } }
+          facts: { set: [enrolled], set_values: { field: law } }
           plan: { event: school_graduation_law, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: chemistry
       label: "Thi vào ngành hóa học"
       outcomes:
@@ -4134,13 +4298,14 @@
             - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
-          facts: { set_values: { field: chemistry } }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
           plan: { event: school_graduation_chemistry, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: it
       label: "Thi vào ngành công nghệ thông tin"
       outcomes:
@@ -4156,13 +4321,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "year < 1985", mult: 0.2, why: "ngành còn rất mới, hầu như chưa trường nào mở lớp" }
-          facts: { set_values: { field: it } }
+          facts: { set: [enrolled], set_values: { field: it } }
           plan: { event: school_graduation_it, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: arts
       label: "Thi vào ngành nghệ thuật"
       outcomes:
@@ -4178,13 +4344,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "skills.craft >= 15", mult: 1.4, why: "bạn có năng khiếu và tay nghề sẵn" }
-          facts: { set_values: { field: arts } }
+          facts: { set: [enrolled], set_values: { field: arts } }
           plan: { event: school_graduation_arts, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: military
       label: "Thi vào trường quân sự"
       outcomes:
@@ -4200,13 +4367,14 @@
             - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
             - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
             - { when: "health >= 60", mult: 1.3, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
-          facts: { set_values: { field: military } }
+          facts: { set: [enrolled], set_values: { field: military } }
           plan: { event: school_graduation_military, in_years: 4 }
         - weight: 1
           bad: true
           text: "Bạn không được trường nào bạn chọn nhận, phải nộp lại vào đợt sau."
           effects: { happiness: -3, money: -0.03 }
           plan: { event: school_college_usa_modern_loan, in_years: 1 }
+          facts: { set: [enrolled] }
     - id: vocational
       label: "Học nghề thay vì thi đại học"
       outcomes:

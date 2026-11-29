@@ -604,6 +604,7 @@ func (l *Life) stepYearRaw() Year {
 		l.year++
 		return y
 	}
+	l.lapseSchooling(age)
 	y.Entries = append(y.Entries, l.advanceIllness(age)...)
 
 	if e, gifted := l.leaveHome(); gifted {

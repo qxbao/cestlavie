@@ -20,7 +20,7 @@
           text: "Bạn gấp sách lại đi xin việc. Lòng còn chút nuối tiếc, nhưng cầm đồng lương đầu tiên trên tay, bạn thấy mình đã tự đứng vững."
           effects: { happiness: -1, money: 0.04 }
           skills: { craft: 1 }
-          facts: { set: [dropped_out] }
+          facts: { set: [dropped_out], clear: [enrolled] }
     - id: vocational
       label: "Đi học nghề"
       outcomes:
@@ -37,7 +37,7 @@
         - weight: 1
           text: "Người họ hàng dắt mối cho bạn vào làm ở chỗ quen. Lương bèo bọt, việc chẳng vừa ý, nhưng ít ra cũng có đồng ra đồng vào."
           effects: { relations: -1, money: 0.03 }
-          facts: { set: [dropped_out] }
+          facts: { set: [dropped_out], clear: [enrolled] }
 
 # --- Evening classes: the way back for a Life that left school early ----------------------------------------------------
 
@@ -154,6 +154,7 @@
           text: "Bạn nộp đơn ghi danh. Từ nay, những buổi tối chỉ còn giáo trình, bài tập và những đêm chong đèn thiếu ngủ."
           effects: { money: -0.15, happiness: 0, knowledge: 1 }
           plan: { event: school_open_graduation, in_years: 5 }
+          facts: { set: [enrolled] }
     - id: later
       label: "Để khi khác"
       outcomes:
@@ -173,7 +174,7 @@
       text: "Bạn bước lên nhận tấm bằng đại học, muộn hơn thiên hạ nhưng chẳng kém phần vẻ vang. Người nhà đứng dưới vỗ tay, còn bạn biết mình đã giữ trọn lời hứa với chính mình."
       effects: { knowledge: 3, happiness: 4, renown: 1 }
       skills: { scholarship: 3 }
-      facts: { set_values: { edu: bachelor } }
+      facts: { set_values: { edu: bachelor }, clear: [enrolled] }
       credential: bachelor_economics
       odds:
         - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
@@ -182,3 +183,4 @@
       bad: true
       text: "Việc nhà lẫn việc sở cứ cuốn lấy bạn, cuối cùng bạn đành bỏ dở giữa đường. Dẫu không có tấm bằng, những gì đã học vẫn theo bạn về sau."
       effects: { happiness: -2, knowledge: 1 }
+      facts: { clear: [enrolled] }

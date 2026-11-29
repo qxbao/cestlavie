@@ -27,6 +27,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Job search: one search a year with an immediate ledger line; the next year brings a detailed job board (rank, yearly pay, change against current pay, a reason) or a line saying why nothing was found; odds in `content/occupations.yml` `job_search`.
 - Tests on fixture content (ADR 0014), `make golden`.
 - Pursuit draw weight: in the year's ordinary draw, cards of the main Pursuit weigh 1.5× and of the secondary 1.2× (`content/life.yml` `pursuit_weight`); 2.5×/1.5× broke three proof-path gates (revolutionary Lineage P90 0, gang no longer beats military on Wealth or Power, corrupt spread 1.219).
+- `in_school` reads an explicit enrolment fact: the flag `enrolled` (`content/facts.yml`) is set by the schooling cards where a stage or course begins (primary and lower in `schooling_stages.yml`, college, master, doctorate, open university, officer school) and cleared at graduation and on dropping out; it lapses by age for the stages with no graduation card, and when the Life is confined (`lapseSchooling`, `home.go`). Golden re-pinned.
 
 **Next**
 - New units go through their `add-*` skill (`docs/workflow.md`, "Adding a new unit"): Faith/Cosmology, Territory, emigration route, Occupation, Pursuit, World Line scenario, Life-fact arc, engine feature. Tier 0–2 of `docs/content-plan.md` are done as draft except C1 and C3; the balance gates are run once at the end of the content waves (user decision).
@@ -37,8 +38,6 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 **Final pass after wave 2**: done on 2026-11-29. The wording lint is clean, seed-pinned tests run on fixtures or seed search (ADR 0014), the balance retune landed (5b18cbaa, then the dark-path retune merged in 98aac2ad), defining history events reach every Life they touch (`salience: major`, 4258ac11), and the content-coverage skill covers the new systems (1e513b48).
 
 **Known limits (backlog, from wave 2; re-checked 2026-11-29)**
-- **Household**
-  - `in_school` is a heuristic with no explicit enrolment fact.
 - **Illness**
   - Figures have no illness state, so grief is softened by age rather than by illness.
 - **Material world**
