@@ -77,6 +77,15 @@ export const vi = {
     helpIntro: "Bạn không hề đơn độc. Nếu bạn hay ai đó quanh bạn đang gặp nguy hiểm, hãy gọi ngay số khẩn cấp tại nơi mình sống. Những đường dây dưới đây luôn có người sẵn sàng lắng nghe.",
   },
   lifeActionFailed: "Thao tác chưa thực hiện được. Bạn thử lại sau.",
+  /** Why a request failed, by cause (api.ts playerError); an action's own text covers the rest. */
+  failure: {
+    network: "Không kết nối được tới máy chủ. Bạn kiểm tra mạng rồi thử lại.",
+    restarting: "Máy chủ đang khởi động lại. Bạn chờ vài giây rồi thử lại.",
+    server: "Máy chủ gặp lỗi khi xử lý. Bạn thử lại, nếu vẫn lỗi thì tải lại trang.",
+    stale: "Linh hồn này vừa đổi ở một nơi khác (một tab khác chẳng hạn). Tải lại trang để chơi tiếp.",
+    notFound: "Không tìm thấy Linh hồn này. Có thể nó đã bị xóa.",
+    signedOut: "Phiên đăng nhập đã hết hạn. Tải lại trang để vào lại.",
+  },
   account: {
     signIn: "Đăng nhập",
     signOut: "Đăng xuất",
@@ -85,7 +94,10 @@ export const vi = {
     signInFailed: "Chưa đăng nhập được. Bạn thử lại nhé.",
     signOutFailed: "Chưa đăng xuất được. Bạn thử lại nhé.",
     sessionFailed: "Chưa tải được thông tin tài khoản.",
+    signInWith: (provider: string) => `Đăng nhập bằng ${provider}`,
+    why: "Đăng nhập để giữ các Linh hồn của bạn trên mọi thiết bị.",
   },
+  menu: { settings: "Cài đặt", account: "Tài khoản" },
   share: {
     title: "Kiếp được chia sẻ",
     create: "Chia sẻ Kiếp này",

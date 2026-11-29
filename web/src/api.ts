@@ -22,18 +22,75 @@ function accountIdentity(session: AccountSession, guestToken: string | null): st
   return session.signedIn ? `cookie:${session.csrf ?? ""}` : guestToken;
 }
 
+/** Why a request failed, as the player is told it. */
+type Failure = keyof typeof vi.failure | "session";
+
+/** The account lookup (/auth/session) failed; `failure` says why, so the player is not told "account" for a lost
+ *  connection or a restarting server. */
 class SessionError extends ConnectError {
-  constructor() {
-    super(vi.account.sessionFailed, Code.Unavailable);
+  constructor(readonly failure: Failure) {
+    super(failure === "session" ? vi.account.sessionFailed : vi.failure[failure], Code.Unavailable);
   }
 }
 
+/** ConnectError's own `Symbol.hasInstance` makes every ConnectError pass `instanceof SessionError`: check the field. */
+function sessionFailure(error: unknown): Failure | undefined {
+  return error instanceof SessionError && typeof error.failure === "string" ? error.failure : undefined;
+}
+
+/** A fetch that never reached the server rejects with a TypeError ("Failed to fetch", "Load failed", …). */
+function unreachable(error: unknown): boolean {
+  if (error instanceof TypeError) return true;
+  if (error instanceof ConnectError) return error.cause instanceof TypeError;
+  return false;
+}
+
+function httpFailure(status: number): Failure {
+  // Cloudflare answers 502–504 (and 520–524) while the server restarts during a deploy.
+  if (status === 502 || status === 503 || status === 504 || (status >= 520 && status <= 524)) return "restarting";
+  return status >= 500 ? "server" : "session";
+}
+
+function failureOf(error: Error): Failure | undefined {
+  const session = sessionFailure(error);
+  if (session) return session;
+  if (!navigator.onLine || unreachable(error)) return "network";
+  switch (ConnectError.from(error).code) {
+    case Code.Unavailable:
+    case Code.DeadlineExceeded:
+      return "restarting";
+    case Code.Internal:
+      return "server";
+    case Code.FailedPrecondition:
+    case Code.Aborted:
+      return "stale";
+    case Code.NotFound:
+      return "notFound";
+    case Code.Unauthenticated:
+    case Code.PermissionDenied:
+      return "signedOut";
+    default:
+      return undefined;
+  }
+}
+
+/** The text a failed request shows: its cause when the cause is known, else the action's own `fallback`. */
 export function playerError(error: Error, fallback: string): string {
-  if (error instanceof SessionError) return vi.account.sessionFailed;
   // The server refuses a new Soul once the account holds the most running Souls (rpc.MaxRunningSouls).
   if (ConnectError.from(error).code === Code.ResourceExhausted) return vi.soulLimit;
-  return fallback;
+  const failure = failureOf(error);
+  if (failure === "session") return vi.account.sessionFailed;
+  return failure ? vi.failure[failure] : fallback;
 }
+
+const sessionRetryMs = [400, 1_500];
+const pause = (ms: number, signal: AbortSignal) => new Promise<void>((resolve, reject) => {
+  const timer = setTimeout(resolve, ms);
+  signal.addEventListener("abort", () => {
+    clearTimeout(timer);
+    reject(signal.reason);
+  }, { once: true });
+});
 
 /** A fresh device token: 64 hex characters from the browser's random source. */
 function newDeviceToken(): string {
@@ -64,10 +121,21 @@ export function createApi(baseUrl = "/", onSession?: (session: AccountSession, i
     identity = nextIdentity;
     onSession?.(current, changed);
   };
+  // A lost connection or a restarting server is retried a couple of times before the lookup fails.
   const fetchSession = async (signal: AbortSignal): Promise<AccountSession> => {
-    const response = await fetch(endpoint("/auth/session"), { credentials: "same-origin", signal });
-    if (!response.ok) throw new SessionError();
-    return await response.json() as AccountSession;
+    for (let attempt = 0; ; attempt++) {
+      let failure: Failure;
+      try {
+        const response = await fetch(endpoint("/auth/session"), { credentials: "same-origin", signal });
+        if (response.ok) return await response.json() as AccountSession;
+        failure = httpFailure(response.status);
+      } catch (error) {
+        if (signal.aborted) throw error;
+        failure = unreachable(error) ? "network" : "session";
+      }
+      if (failure === "session" || attempt >= sessionRetryMs.length) throw new SessionError(failure);
+      await pause(sessionRetryMs[attempt]!, signal);
+    }
   };
   const refreshSession = (): Promise<AccountSession> => {
     const tokenAtLookup = storedToken();
@@ -84,10 +152,10 @@ export function createApi(baseUrl = "/", onSession?: (session: AccountSession, i
         account = current;
         publishSession(current);
         return current;
-      }, () => {
+      }, (error: unknown) => {
         if (latestLookup && latestLookup !== request) return latestLookup.result;
         account = undefined;
-        throw new SessionError();
+        throw sessionFailure(error) ? error : new SessionError(unreachable(error) ? "network" : "session");
       }).finally(() => {
         request.pending = false;
       }),

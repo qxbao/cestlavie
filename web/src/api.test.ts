@@ -1,6 +1,7 @@
 import { Code } from "@connectrpc/connect";
 import { afterEach, expect, test, vi } from "vitest";
-import { createApi } from "./api";
+import { createApi, playerError } from "./api";
+import { vi as text } from "./i18n";
 
 const origin = "http://localhost:5197";
 const tokenKey = "cestlavie.token";
@@ -159,4 +160,27 @@ test("a write that is rejected again refreshes the session before reporting fail
   expect(writes).toBe(2);
   expect(onSession).toHaveBeenLastCalledWith(signedOut, true);
   await expect(api.session()).resolves.toEqual(signedOut);
+});
+
+test("a failed request names its cause instead of the account", async () => {
+  let sessionCalls = 0;
+  let serverUp = true;
+  vi.stubGlobal("fetch", async (input: URL | string) => {
+    const path = new URL(input).pathname.split("/").at(-1);
+    if (path === "session") {
+      sessionCalls++;
+      // The server restarts during a deploy: the first lookup meets Cloudflare's 502 and is retried.
+      return sessionCalls === 1 ? new Response("<html>Bad gateway</html>", { status: 502 }) : Response.json({ signedIn: false, providers: [] });
+    }
+    if (path === "CreateGuestSoul") return Response.json({ token: "guest" });
+    if (!serverUp) throw new TypeError("Failed to fetch");
+    return Response.json({ code: "internal", message: "boom" }, { status: 500 });
+  });
+  const api = createApi(origin);
+  const failure = await api.startLife({}).catch((error: Error) => error);
+  expect(sessionCalls).toBe(2);
+  expect(playerError(failure as Error, "fallback")).toBe(text.failure.server);
+  serverUp = false;
+  const lost = await api.startLife({}).catch((error: Error) => error);
+  expect(playerError(lost as Error, "fallback")).toBe(text.failure.network);
 });

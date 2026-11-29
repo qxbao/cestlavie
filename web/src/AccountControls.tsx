@@ -1,6 +1,6 @@
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import type { GameApi } from "./api";
+import { playerError, type GameApi } from "./api";
 import { vi } from "./i18n";
 import { Notice } from "./ui/Notice";
 
@@ -17,7 +17,7 @@ export function AccountControls({ api }: { api: GameApi }) {
 
   // Each failure raises its notice once; closing it, retrying or waiting clears it.
   const failure = signIn.isError ? vi.account.signInFailed : signOut.isError ? vi.account.signOutFailed
-    : error ? vi.account.sessionFailed : hashFailed ? vi.account.signInFailed : null;
+    : error ? playerError(error, vi.account.sessionFailed) : hashFailed ? vi.account.signInFailed : null;
   const failureKey = failure && `${failure}:${errorUpdatedAt}:${signIn.submittedAt}:${signOut.submittedAt}`;
   const notice = failure && failureKey !== dismissed ? failure : null;
   useEffect(() => {
@@ -36,18 +36,26 @@ export function AccountControls({ api }: { api: GameApi }) {
 
   if (!error && !hashFailed && !session?.signedIn && !session?.providers.length) return null;
   return (
-    <div className="grid gap-2">
+    <div className="menu-section" role="group" aria-label={vi.menu.account}>
+      <p className="menu-heading" aria-hidden="true">{vi.menu.account}</p>
       {session?.signedIn ? (
-        <button type="button" className="menu-item" disabled={signOut.isPending} onClick={() => signOut.mutate()}>
-          {vi.account.signOut}
-        </button>
-      ) : session?.providers.map((provider) => (
-        <button key={provider} type="button" className="menu-item" disabled={signIn.isPending}
-          onClick={() => signIn.mutate(provider)}>
-          <span>{vi.account.signIn}</span>
-          <span className="text-sm text-fg-2">{vi.account.providers[provider]}</span>
-        </button>
-      ))}
+        <>
+          <p className="menu-note">{vi.account.signedIn}</p>
+          <button type="button" className="menu-item" disabled={signOut.isPending} onClick={() => signOut.mutate()}>
+            {vi.account.signOut}
+          </button>
+        </>
+      ) : (
+        <>
+          {!!session?.providers.length && <p className="menu-note">{vi.account.why}</p>}
+          {session?.providers.map((provider) => (
+            <button key={provider} type="button" className="menu-item" disabled={signIn.isPending}
+              onClick={() => signIn.mutate(provider)}>
+              {vi.account.signInWith(vi.account.providers[provider])}
+            </button>
+          ))}
+        </>
+      )}
       {notice && (
         <Notice onRetry={retry} onClose={() => setDismissed(failureKey)}>{notice}</Notice>
       )}
