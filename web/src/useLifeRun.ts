@@ -397,7 +397,15 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       if (res.outcome.length) setFeed((f) => [...f, { kind: "outcome", entries: res.outcome }]);
       setLife(res.life ?? null);
       if (action === "accept") {
-        setShown((year) => year?.work ? { ...year, work: { ...year.work, offers: [] } } : year);
+        // Taking a job from the board answers the year's job board card on the server, so the year still playing
+        // must not open that card at its end (choosing it again would hit a decision the server has closed).
+        const answered = (year: Year): Year => ({
+          ...year,
+          decision: year.decision?.eventId === "job_offer" ? undefined : year.decision,
+          work: year.work && { ...year.work, offers: [] },
+        });
+        setShown((year) => (year ? answered(year) : year));
+        setDecision((d) => (d?.eventId === "job_offer" ? null : d));
         setSnapshot((view) => view?.work ? { ...view, work: { ...view.work, offers: [] } } : view);
       }
       if (action === "search") {
