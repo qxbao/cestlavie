@@ -11,7 +11,8 @@ Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not ho
 Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-30, playtest fixes (seven commits, 8b72191b..e1d64555); the tech-debt list below.
 
 **In flight**
-- Nothing at MVP level. The small backlog items below run one commit each.
+- Afterlife reform (ADR 0022, decided with the user 2026-11-30), run directly in-session, one commit per phase: 0 ADR, glossary, design ✅; 1 engine and schema: Pursuits only grow, Sentences and Offers (moves, rebirth, Abide, Role Offers), money spends that hasten Offers, the old travel/Gate/Abide Pursuits converted; 2 content and balance of every Cosmology under the new rules, new spends (`stay`, `cleanse`, `imprint`, `remit`, `ease`), `make balance-gates`; 3 Afterlife Record, Gate grades, richer Gate options (Birth Standing, Gifts, Temperament, Skills); 4 Imprints: lasting effects, `imprint.<id>` in `when`, detail panel, Imprint Book (`account_imprints`), a starting Imprint for a new Soul.
+- Nothing else at MVP level. The small backlog items below run one commit each.
 - R1 Hindu Cosmology (`docs/content-plan.md` Tier 3, skill `add-faith-cosmology`), branch `content/hindu-cosmology` in a worktree: R1a ✅ `content/afterlife/hindu.yml` (seven Realms: Yamapuri, Pretaloka, Naraka, Patala, Pitrloka, Svarga, Brahmaloka with moksha as its Abide; Hindu Judgment moved out of the Underworld rules); R1b ✅ 206 draft cards; R1c ✅ the `yama_service` Role ladder with 7 quest lines and 5 crossings. Open: `make balance-gates` (gate G1 and the Role ladder climb) once the single balance runner is free; merge to main.
 
 **Done on 2026-11-30 (thin-content wave)**

@@ -31,12 +31,28 @@ The permanent end of a Soul, which happens only when the player deliberately cho
 _Avoid_: game over, true death
 
 **Abiding** (An trú):
-The permanent end of a Soul chosen by the player by staying in a Realm forever; together with Dissolution, one of the two ways a Cycle closes.
+The permanent end of a Soul that accepts the offer to stay in a Realm forever (or on a throne); together with Dissolution, one of the two ways a Cycle closes.
 _Avoid_: win, good ending
 
 **Rebirth Gate** (Cửa luân hồi):
-A way out of a Realm into the next Life; some are chosen by the Soul, some are forced on it.
+A way out of a Realm into the next Life. The Soul never opens it at will: it opens when the Soul accepts an offer of rebirth, or is forced on it. Its options set where the next Life starts.
 _Avoid_: respawn
+
+**Offer** (Lời mời):
+The Afterlife proposing a step to a Soul (rebirth, a better Realm, Abiding) that the Soul may accept or decline; a declined Offer comes again later.
+_Avoid_: invite event, quest
+
+**Sentence** (Lệnh đày):
+A forced move of a Soul from one Realm to another, which it cannot refuse.
+_Avoid_: teleport, punishment event
+
+**Afterlife Record** (Hành trạng):
+What a Soul's Afterlife amounted to (where it ended, how it stood, how high it rose, whether it left willingly), which decides the options of its Rebirth Gate.
+_Avoid_: afterlife score, grade
+
+**Imprint Book** (Sổ dấu ấn):
+The list of every Imprint, showing those an account has met in full and the others only by a hint of how they are gained.
+_Avoid_: codex, collection
 
 **Afterlife Role** (Vai trò):
 A position a Soul holds in the Afterlife (hungry ghost, demon, soul-collector, Judge, Yama, Valkyrie…) with a rank ladder, travel rights between Realms and the mortal world, and its own quest lines.
@@ -100,7 +116,7 @@ A multi-axis summary of a Life (wealth, power, longevity, happiness, lineage, hi
 _Avoid_: score, points, achievement
 
 **Imprint** (Dấu ấn):
-A Soul trait received in the Afterlife and carried into the next Life (talent, obsession, memory, karmic debt, divine favor).
+A Soul trait received in the Afterlife and carried into the next Life (talent, obsession, memory, karmic debt, divine favor); it shapes the start of a Life and keeps acting on it, and some events happen only to a Soul that bears it.
 _Avoid_: buff, perk, trait
 
 ## Life stats
