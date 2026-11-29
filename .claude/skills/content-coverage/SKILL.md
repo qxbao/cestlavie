@@ -1,0 +1,6 @@
+---
+name: content-coverage
+description: Measure how widely C'est la vie's content covers the game and say what to write next. Runs `make content-coverage` (tools/contentcoverage), which counts every card (events, decisions, Moments, Afterlife events and Moments, quest steps, crossings) per Territory, period, Territory × period, life stage, Pursuit, Occupation, sector, Faith, conversion, World Line scenario, Cosmology, Realm, Afterlife Role, Life fact, file and scene tag, plus the second-wave systems (life arc, illness, major events per Territory × period, heavy tag, small choices per stage, household and material guards), against each catalog, measures each against the final content targets in `assets/targets.yml`, then writes an HTML report the agent completes with insights and ranked next steps. Use it whenever the user asks what content is missing or thin, where content is heavy, for content statistics or coverage by occupation, country, religion, era or everyday life, what to write next, or when planning a new content wave or brief, even if they never say "coverage".
+---
+
+The full skill lives in the repository at `.agents/skills/content-coverage/SKILL.md` (shared with the other agents). Read that file now and follow it; it may point at files next to it in `.agents/skills/content-coverage/`.

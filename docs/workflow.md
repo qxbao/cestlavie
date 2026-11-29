@@ -27,6 +27,25 @@ How work moves from an idea to a commit. Read this with `docs/roadmap.md` (what 
 5. Update the golden replay only for an intended change and say why in the commit: `make golden` re-searches its seeds and rewrites `golden.json` with the `golden.sha256` fingerprint; review the diff. Engine tests run on the fixture catalogue of `server/internal/engine/testdata/fixture` or search seeds with `seedsearch.First`, never a pinned seed on shipped content (ADR 0014).
 6. Commit one phase per commit, English message ending with the Co-Authored-By line; keep human review batches and tool fixes in their own commits. Never commit `.bint/config.yml` edits you did not make.
 
+## Adding a new unit
+
+Each kind of unit has a skill with its full checklist (every file, lint fixture, test list and doc it touches), in
+`.agents/skills/<name>/SKILL.md` (a short pointer of the same name sits in `.claude/skills/`). Load it before starting:
+
+| Unit | Skill |
+|---|---|
+| a Faith, a branch or an Afterlife Cosmology | `add-faith-cosmology` |
+| a country or Territory | `add-territory` |
+| an emigration route (also part of every new Territory) | `add-emigration-route` |
+| an Occupation | `add-occupation` |
+| a Pursuit | `add-pursuit` |
+| a World Line scenario (2025–2075) | `add-scenario` |
+| a life arc built on Life facts | `add-fact-arc` |
+| an engine feature or system | `add-engine-feature` |
+
+More cards for an existing unit need no skill of their own: measure with `content-coverage`, write by the content
+pipeline below, polish with `vi-voice-polish`.
+
 ## Content pipeline
 
 Adding content (ADR 0014): `make check` runs engine tests on the fixture catalogue, so new cards do not break it. The golden replay runs on shipped content: after a content change run `make golden` (it searches the seeds again) and commit the diff. The balance gates (`make balance-gates`) measure the shipped catalogue on purpose: pacing, dark vs bright, every Realm reachable, Afterlife vs Life density. Run them after a content wave; a red gate means retune the content (weights, `when`, odds), not the gate.

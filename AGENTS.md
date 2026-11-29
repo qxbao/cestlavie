@@ -2,6 +2,8 @@
 
 A life-simulation game (Life → Afterlife → Life…). Design: `docs/game-design.md`. Terminology: `GLOSSARY.md` (use the exact terms, avoid the _Avoid_ words). Hard-to-reverse decisions: `docs/adr/`.
 
+Adding a new unit (Faith or Cosmology, Territory, emigration route, Occupation, Pursuit, World Line scenario, Life-fact arc, engine feature): load its `add-*` skill in `.agents/skills/` first (table in `docs/workflow.md`, "Adding a new unit").
+
 Start here in a new session: `docs/roadmap.md` (phases, progress and **Current work**: what is in flight, waiting on the user, next) and `docs/workflow.md` (how phases run through Bint, the content pipeline, the checks before a commit, commands only the user may run, known traps).
 
 All repo documents, code comments and commit messages are written in English. Only player-facing game content (events, UI strings) is Vietnamese.

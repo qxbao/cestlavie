@@ -4,6 +4,9 @@ What to build next in `content/`, ranked down to units of work. A unit is one re
 afternoon, one commit), M (one Bint ticket) or L (several tickets, to be split when it starts). Every unit lands as
 `status: draft` content and goes through the review pipeline (`docs/workflow.md`).
 
+Skills: each kind of unit below has a checklist skill (`docs/workflow.md`, "Adding a new unit"); the section headers
+name it. Measure progress with `content-coverage` and polish with `vi-voice-polish`.
+
 Sources: the coverage report `docs/reports/content-coverage-2026-11-28.html` (6,720 cards, 92.5% of the final target),
 counts taken on main `d38aab7d` (2026-11-29), `docs/roadmap.md` (known limits) and the `when` environment of the engine
 (`server/content/*.go`, `expr:` tags). Update this file whenever a unit lands or the ranking changes.
@@ -68,6 +71,8 @@ later: a Role ladder (unit R3), mortal-world crossings and a coverage target abo
 
 ## Tier 1: underused engine features (no new data, high reuse)
 
+Skills: `add-fact-arc` for arcs (F2, F3), `add-engine-feature` when the engine must change.
+
 The engine already reads these values in `when`, but almost no card uses them.
 
 | Rank | Unit | Score | Size | What |
@@ -77,11 +82,11 @@ The engine already reads these values in `when`, but almost no card uses them.
 | 1.3 | F3 Service arc | 2/3/2/2 = 9 | M | **Done (draft, 2026-11-29; ADR 0015)**: `content/events/service.yml` (call-ups as major cards for the USSR, Russia before and after 2008, the DRV, the SRV, the RVN, the USA 1940–73 and the UK 1939–60, a DRV women volunteers card, discharge, 13 service cards with war fronts, 4 after discharge) and 20 Moments. A US call-up reaches every eligible man although the draft took only part of them: check at review. Was: `in_service` is read by 0 cards. Conscription per Polity and era (USSR, PRC, DRV, RVN, USA draft 1940–73, UK National Service 1949–60), barracks Moments, the return home. Reuses the military Pursuit. |
 | 1.4 | F4 World Line unrest | 2/3/3/3 = 11 | S | **Done (draft, 2026-11-29)**: 51 bad outcomes of scenario cards and the 12 major cards read `unrest` in `odds`. Was: scenarios set `unrest`, which 0 cards read. Add `odds` and `when` on the 144 scenario cards and one `salience: major` card per scenario (see C2). |
 | 1.5 | F5 Economic context | 2/2/3/3 = 10 | S | **Done (draft, 2026-11-29)**: 43 `odds` lines on 35 outcomes in business, business_arc_b, work_arc_b, career_services and career_trades (recession 27, gini 7, work_years 5, state_jobs 4). `debt.yml` has no outcomes (the Money engine offers loans) and `career_moves.yml` single-outcome cards need an event-level change. Was: `recession`, `gini`, `state_jobs` and `work_years` are read only by job search. Add `odds` on business, debt and work cards (layoffs, a loan refused in a recession). |
-| 1.6 | F6 Haunting and Veneration | 2/2/2/3 = 9 | M | `haunt` has 5 cards against 35 for `bless`, and Veneration has 1. Add 20 haunt and 10 Veneration cards per Cosmology family (Underworld, Christianity). |
+| 1.6 | F6 Haunting and Veneration | 2/2/2/3 = 9 | M | **Done (draft, 2026-11-29)**: 20 haunting and 10 Veneration Afterlife Moments (`content/moments/afterlife_haunt_w2.yml`, `afterlife_veneration_w2.yml`); the watching scene itself is engine code, so per-haunt choices would need `add-engine-feature`. Was: `haunt` has 5 cards against 35 for `bless`, and Veneration has 1. Add 20 haunt and 10 Veneration cards per Cosmology family (Underworld, Christianity). |
 | 1.7 | F7 Kalpa and familiar Souls | 1/3/3/3 = 10 | S | **Done (draft, 2026-11-29)**: 15 Moments in `content/moments/kalpa.yml` (`kalpa > 1`: the counter is 1 in the first Kalpa) and 10 cards in `content/events/familiar_w2.yml`. Was: `kalpa` is read by 6 cards and `familiar` by 9. Add 15 Moments for a Kalpa-crosser and 10 cards for meeting a familiar Soul. |
-| 1.8 | F8 Secondary Pursuit | 1/2/3/3 = 9 | S | `secondary` is read by 2 cards. Add 16 interlude cards, one per Pursuit, that read the secondary Pursuit. |
-| 1.9 | F9 Banks and markets | 1/2/3/3 = 9 | S | `stock_market` is read by 1 card and `bank` by 2. Add 12 cards: a bank run (1929, 1997, 2008), the first account, shares bought on a tip. |
-| 1.10 | F10 Scene tags | 1/1/3/3 = 8 | S | Autumn is on 18 cards and winter on 12, rifle on 13 and gambling table on 10. The `old`/`modern` tags are used by 0 cards (the era is derived). Tag pass on existing cards only, no new text. |
+| 1.8 | F8 Secondary Pursuit | 1/2/3/3 = 9 | S | **Done (draft, 2026-11-29)**: `content/events/secondary_pursuit.yml`, one card per Pursuit. Was: `secondary` is read by 2 cards. Add 16 interlude cards, one per Pursuit, that read the secondary Pursuit. |
+| 1.9 | F9 Banks and markets | 1/2/3/3 = 9 | S | **Done (draft, 2026-11-29)**: `content/events/banks_markets.yml`, 12 cards (1929, 1930–33 runs, Sberkassa, 1998, 2007–09, shares, pensions, microloans, gold). Was: `stock_market` is read by 1 card and `bank` by 2. Add 12 cards: a bank run (1929, 1997, 2008), the first account, shares bought on a tip. |
+| 1.10 | F10 Scene tags | 1/1/3/3 = 8 | S | **Done (2026-11-29)**: 66 cards tagged (winter 21, rifle 30, gambling_table 8, autumn 6, snow 1) where their text shows it; autumn and gambling stay short because few texts show them. Was: Autumn is on 18 cards and winter on 12, rifle on 13 and gambling table on 10. The `old`/`modern` tags are used by 0 cards (the era is derived). Tag pass on existing cards only, no new text. |
 
 ## Tier 2: gaps in the coverage matrix
 
@@ -90,13 +95,15 @@ The engine already reads these values in `when`, but almost no card uses them.
 | 2.1 | C1 Defining events 1850–2000 | 3/2/2/3 = 10 | M | 19 empty cells before 2000. One `salience: major` card per cell, chosen by impact and by who lived through it: China 1850 (Taiping), 1975 (Reform and Opening); USA 1850 (Civil War), 1945 (Civil Rights or Vietnam draft), 1975 (1980s farm crisis or the AIDS crisis); UK 1850 (the Irish famine exodus), 1945 (NHS and demobilisation), 1975 (the miners' strike); Russia 1850 (Emancipation 1861), 1945 (Khrushchev Thaw or deportation returns); India 1850 (1857 rebellion), 1900 (1943 Bengal famine), 1975 (the Emergency). |
 | 2.2 | C2 Defining events 2000–2075 | 2/3/3/3 = 11 | S | **2025–2075 done (draft, 2026-11-29)**: `content/events/future_major.yml`, one major card per scenario; all nine 2025–2075 cells filled, empty major cells 31 → 22 (the coverage tool now counts `all`-Territory scenarios in every row). 2000–2025 done too: `content/events/history_major_2000_2025.yml`, one card per Territory from its brief (Typhoon Yagi 2024, the 2016 fish deaths, Đà Nẵng July 2020, the 2021 Hồ Chí Minh City lockdown, China WTO 2002–06, the 2008 recession, the UK 2020 lockdown, the 2014–15 ruble fall, India's 2020 lockdown). Was: 18 empty cells. For 2025–2075, write the major cards per World Line scenario rather than per Territory: one card per scenario, written for each Territory it touches, fills nine cells at once. For 2000–2025: 2008 crash (USA, UK), COVID-19 (all), WTO entry in 2007 (Vietnam), 2014 (Russia). |
 | 2.3 | C3 Love and family | 2/1/3/3 = 9 | S | 175/200. Children for cohabiting partners (needs the child hook to accept a partner), a marriage-length fact for early divorce risk. |
-| 2.4 | C4 Islam Afterlife fill | 2/2/2/3 = 9 | M | 250/300, and Realm presence is short by 76 cards. Life between Realm moves and rank changes. |
-| 2.5 | C5 Milestones and late choices | 1/1/3/3 = 8 | S | Milestones 5/30, assisted dying 1/12. |
-| 2.6 | C6 Work Moments | 1/1/3/3 = 8 | S | 14 Moments at the workplace, gated on Occupation and `occupation_years`. |
+| 2.4 | C4 Islam Afterlife fill | 2/2/2/3 = 9 | M | **Done (draft, 2026-11-29)**: `afterlife_islam_w4` — 22 events and 30 Moments. Was: 250/300, and Realm presence is short by 76 cards. Life between Realm moves and rank changes. |
+| 2.5 | C5 Milestones and late choices | 1/1/3/3 = 8 | S | **Done (draft, 2026-11-29)**: 20 milestone Moments and 6 Moments around assisted dying (`content/moments/milestones.yml`, `assisted_dying.yml`). Was: Milestones 5/30, assisted dying 1/12. |
+| 2.6 | C6 Work Moments | 1/1/3/3 = 8 | S | **Done (draft, 2026-11-29)**: `content/moments/career_everyday.yml`, 14 Moments. Was: 14 Moments at the workplace, gated on Occupation and `occupation_years`. |
 
 ## Tier 3: migration and new Territories
 
 ### M1 Migration route matrix (gate G2) — L
+
+Skill for each new route: `add-emigration-route`.
 
 **Status 2026-11-29: M1a and M1b done (ADR 0016).** The table is authored content, `content/routes.yml`, not a
 generated file: it holds the 12 routes that were card choices (same years, checked by script) plus two new ones
@@ -126,6 +133,8 @@ Units:
 | M1d | S | Missing destinations for Vietnamese Lives that already exist in data: Japan, Korea, Taiwan, Germany, France, Australia, Czechia. Until those Territories exist, each is an "abroad, no Territory" destination: the Life stays on its home Territory's tables and draws arrival cards for that destination. |
 
 ### Territories, ranked
+
+Skill: `add-territory` (it runs the T1–T11 template below and calls `add-emigration-route`).
 
 Score: link to existing content (L), richness of 1850–2075 history (H), demographic data quality (D), interest for
 Vietnamese players (V), each 1–3. Cost is the same for all (one L wave each, below), so it is not scored.
@@ -161,6 +170,8 @@ Every Territory wave is split into these units, in this order. Sizes are for one
 
 ## Tier 3: Faiths and Cosmologies, ranked
 
+Skill: `add-faith-cosmology`.
+
 | Rank | Unit | L | H | V | Total | Size | What |
 |---|---|---|---|---|---|---|---|
 | 1 | R1 Hindu Cosmology | 3 | 3 | 2 | 8 | L | Nearly every Life born in India is Hindu, and is judged into the Underworld under Chinese names (Thập Điện, Mạnh Bà). The Garuda Purana gives the full detail: Yama and Chitragupta's ledger, the Vaitarani river, the Narakas, Svarga, Pitrloka. Moksha can be an exit next to Abiding/Buddhahood. Split: R1a Cosmology, Realms and Judgment (M); R1b 150 Afterlife cards (M); R1c a Role ladder (Yama's messengers) and crossings (M). Gate G1. |
@@ -193,6 +204,8 @@ Anomaly (a dream, a past-life memory, a crossing between Cosmologies) and gets n
 | 7 | P7 Taoism as its own Faith | 2 | 2 | 1 | 5 | M | Today it is folded into folk religion. A separate Faith only pays off with Taoist Pursuits (immortality practice) and the Heavenly Court ladder, which already exists. |
 
 ## Tier 4: the World Line
+
+Skill: `add-scenario` (W1); `add-engine-feature` for W2.
 
 | Rank | Unit | Size | What |
 |---|---|---|---|
