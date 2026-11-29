@@ -199,17 +199,18 @@ func (l *Life) hookPursuit(h *content.PursuitHook, e *Entry) {
 }
 
 // hookPartner applies a `partner` hook.
-func (l *Life) hookPartner(h *content.PartnerHook) {
+func (l *Life) hookPartner(h *content.PartnerHook, eventID string, e *Entry) {
 	switch {
 	case h == nil:
 	case h.Add != "":
-		l.addPartner(h.Add)
+		l.addPartner(h.Add, eventID)
 	case h.Promote:
 		if i := l.firstAlive(content.RolePartner); i >= 0 && !l.hasAlive(content.RoleSpouse) {
 			f := &l.figures[i]
 			f.Role = content.RoleSpouse
 			f.Attachment = min(100, f.Attachment+l.c.Facts.Partner.PromoteAttachment)
 			l.marryNames(f)
+			l.weddingWorth = l.money.NetWorth
 			l.figDirty = true
 		}
 	case h.Friend:
@@ -221,6 +222,9 @@ func (l *Life) hookPartner(h *content.PartnerHook) {
 		}
 		if i >= 0 {
 			f := &l.figures[i]
+			if f.Role == content.RoleSpouse {
+				l.divorce(f, e)
+			}
 			f.Role = content.RoleEx
 			f.Attachment = max(0, f.Attachment-l.c.Facts.Partner.EndAttachmentLoss)
 			l.figDirty = true
@@ -289,14 +293,16 @@ func (l *Life) firstAlive(role string) int {
 
 // addPartner adds a new partner or spouse unless the roster is full or the Life already has one. The sex follows
 // the content's historical shares, drawn from a stream of its own.
-func (l *Life) addPartner(role string) {
-	if l.rosterFull() || l.hasAlive(content.RoleSpouse) ||
-		(role == content.RolePartner && l.hasAlive(content.RolePartner)) {
-		return
+// addPartner adds the prospect of the choice being resolved (ADR 0023): the person the card showed.
+func (l *Life) addPartner(role, eventID string) {
+	if l.canAddPartner(role) {
+		l.addBuilt(l.prospect(role, eventID, l.choosing))
 	}
-	d := meetDefaults[role]
-	age := max(l.Age()+l.rng.IntN(9)-4, 16)
-	l.newFigureAs(role, age, d[0], d[1], l.partnerSex())
+}
+
+// canAddPartner: room on the roster, no living spouse, and no living partner when the role is partner.
+func (l *Life) canAddPartner(role string) bool {
+	return !l.rosterFull() && !l.hasAlive(content.RoleSpouse) && (role != content.RolePartner || !l.hasAlive(content.RolePartner))
 }
 
 // partnerSex draws the sex of a new partner: the player's own sex at the share of that year, else the other.

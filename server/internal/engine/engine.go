@@ -116,6 +116,8 @@ type ChoiceOption struct {
 	Price  float64 `json:"price,omitempty"`
 	// EndsSoul marks an option that closes the Soul (Abiding): auto mode never takes it.
 	EndsSoul bool `json:"ends_soul,omitempty"`
+	// Prospect is the person a dating, matchmaking or wedding option brings together with the Life (ADR 0023).
+	Prospect *Figure `json:"prospect,omitempty"`
 	// Offer is the job behind an option of the job board: rank, pay and the reason it is offered.
 	Offer *JobOffer `json:"offer,omitempty"`
 }
@@ -220,6 +222,8 @@ type Life struct {
 	figures         []Figure
 	figDirty        bool          // the roster changed since the last Year snapshot
 	lastBetrayal    int           // the year an accomplice last turned (figures.betray_cooldown)
+	weddingWorth    float64       // the net worth at the last wedding; a divorce shares what it grew by (ADR 0023)
+	choosing        string        // the id of the choice being resolved, the key of its prospect (ADR 0023)
 	remembered      []remembrance // lines about close Figures who died, due in a later year (kin.go)
 	deeds           []Deed
 	happySum        int // sum of yearly Happiness, for the Legacy
@@ -511,7 +515,9 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 		}
 		l.answers[l.pending.ID] = ch.ID
 	}
+	l.choosing = ch.ID
 	e := l.resolve(l.pending.ID, "", ch.Outcomes, true)
+	l.choosing = ""
 	if e.death != "" {
 		return l.dieByChoice(e), nil
 	}
@@ -1005,7 +1011,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	if pick.Plan != nil {
 		l.schedule(pick.Plan, l.year, eventID)
 	}
-	l.hookPartner(pick.Partner)
+	l.hookPartner(pick.Partner, eventID, &e)
 	l.hookKin(pick.Kin)
 	l.hookRetire(pick.Retire, &e)
 	l.hookOffice(pick.Office, &e)
@@ -1082,7 +1088,8 @@ func (l *Life) decisionOf(e *content.Event, picture *Picture) *Decision {
 	for i := range e.Choices {
 		c := &e.Choices[i]
 		if c.Available(env) && l.offered(e, c, offers) {
-			d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes), Effects: outcomeHints(env, c.Outcomes)})
+			d.Choices = append(d.Choices, ChoiceOption{ID: c.ID, Label: c.Label, Risk: riskIn(env, c.Outcomes), Effects: outcomeHints(env, c.Outcomes),
+				Prospect: l.prospectOf(e.ID, c)})
 			if e.Remember && l.answers[e.ID] == c.ID {
 				d.Previous = c.ID
 			}

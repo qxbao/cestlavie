@@ -210,6 +210,7 @@ export const vi = {
     enemy: "Kẻ thù",
     accomplice: "Đồng bọn",
     patron: "Người đỡ đầu",
+    old_friend: "Bạn cũ",
   },
   risk: {
     low: "Rủi ro thấp",
@@ -348,7 +349,7 @@ export const vi = {
       hobby: "Sở thích",
     },
   },
-  figures: { title: "Quan hệ", dead: "đã mất", loyalty: "Trung thành", attachment: "Gắn bó", age: "tuổi", twin: "sinh đôi", bestFriend: "bạn thân", estranged: "xa cách" },
+  figures: { title: "Quan hệ", dead: "đã mất", loyalty: "Trung thành", attachment: "Gắn bó", age: "tuổi", twin: "sinh đôi", bestFriend: "bạn thân", estranged: "xa cách", oldFriends: (n: number) => `và ${n} người bạn cũ đã ít gặp` },
   afterlife: {
     yearInRealm: "Năm thứ",
     imprintsTitle: "Dấu ấn",

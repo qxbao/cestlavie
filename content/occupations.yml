@@ -1,4 +1,7 @@
 # yaml-language-server: $schema=schema/occupations.schema.json
+# An Occupation's `when` also keeps it to the places and years it existed (estimates: dairy farms in Vietnam from 1990,
+# tractors in Vietnam from 1958, call centres and software jobs in Asia and Russia from the 1990s, degree professions in
+# Vietnam from 1910, no river ferrymen in the post-1950 West). The job board and the people around a Life read it.
 occupations:
   - id: field_worker
     outfit: farmer
@@ -73,6 +76,7 @@ occupations:
     sector: agriculture
     kind: bright
     skill: craft
+    when: '!(territory startsWith "vietnam" && year < 1990) && !(territory == "china" && year < 1950)'
     ranks:
       - {id: entry, name: Người phụ vắt sữa, income: 0.97, growth: {skills: {craft: 1}}, cards: [work_land_first_shift, work_dairy_worker_milking_dawn]}
       - {id: established, name: Thợ chăm bò sữa, income: 1.04, min_years: 2, growth: {skills: {craft: 1}}, cards: [work_land_read_the_weather, work_dairy_worker_spoiled_milk]}
@@ -208,7 +212,7 @@ occupations:
     sector: agriculture
     kind: bright
     skill: craft
-    when: 'year >= 1925'
+    when: 'year >= 1925 && !(territory startsWith "vietnam" && year < 1958) && !(territory in ["china", "india"] && year < 1950)'
     ranks:
       - {id: entry, name: Người phụ máy, income: 0.97, growth: {skills: {craft: 1}}, cards: [work_land_first_shift, work_tractor_operator_stuck]}
       - {id: established, name: Thợ lái máy cày, income: 1.04, min_years: 2, growth: {skills: {craft: 1}}, cards: [work_land_read_the_weather, work_tractor_operator_fuel]}
@@ -570,6 +574,7 @@ occupations:
     sector: services
     kind: bright
     skill: craft
+    when: '!(territory in ["uk", "usa", "france"] && year >= 1950)'
     ranks:
       - {id: entry, name: Người phụ đò, income: 0.98, growth: {skills: {craft: 1}}, cards: [work_service_first_day, work_boat_operator_flooded_river]}
       - {id: established, name: Người lái đò, income: 1.04, min_years: 2, growth: {skills: {craft: 1}}, cards: [work_service_taking_over, work_boat_operator_fare_dispute, work_boat_operator_w4_storm_crossing]}
@@ -678,7 +683,7 @@ occupations:
     sector: services
     kind: bright
     skill: scholarship
-    when: 'year >= 1980'
+    when: 'year >= 1980 && !(territory startsWith "vietnam" && year < 1995) && !(territory == "china" && year < 1985)'
     ranks:
       - {id: entry, name: Lập trình viên tập sự, income: 0.98, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_software_worker_failed_build]}
       - {id: established, name: Lập trình viên, income: 1.04, min_years: 2, growth: {skills: {scholarship: 1}}, cards: [work_service_taking_over, work_software_worker_overtime_release, work_software_worker_w4_late_night_bug]}
@@ -690,7 +695,7 @@ occupations:
     sector: services
     kind: bright
     skill: persuasion
-    when: 'year >= 1970'
+    when: 'year >= 1970 && !((territory startsWith "vietnam" || territory in ["china", "india", "russia"]) && year < 2000)'
     ranks:
       - {id: entry, name: Nhân viên tập sự, income: 0.98, growth: {skills: {persuasion: 1}}, cards: [work_service_first_day, work_call_centre_angry_caller]}
       - {id: established, name: Nhân viên tư vấn, income: 1.04, min_years: 2, growth: {skills: {persuasion: 1}}, cards: [work_service_taking_over, work_call_centre_script_dilemma, work_call_centre_w4_angry_caller]}
@@ -702,7 +707,7 @@ occupations:
     sector: services
     kind: bright
     skill: commerce
-    when: 'year >= 1970'
+    when: 'year >= 1970 && !((territory startsWith "vietnam" || territory in ["china", "india", "russia"]) && year < 1990)'
     ranks:
       - {id: entry, name: Người ghi đơn, income: 0.98, growth: {skills: {commerce: 1}}, cards: [work_service_first_day, work_delivery_dispatch_missed_order]}
       - {id: established, name: Nhân viên điều phối, income: 1.04, min_years: 2, growth: {skills: {commerce: 1}}, cards: [work_service_taking_over, work_delivery_dispatch_bad_weather, work_delivery_dispatch_w4_double_booked]}
@@ -828,7 +833,7 @@ occupations:
     sector: industry
     kind: bright
     skill: craft
-    when: 'year >= 1880'
+    when: 'year >= 1880 && !(territory startsWith "vietnam" && year < 1910)'
     credentials: [bachelor_engineering]
     ranks:
       - {id: entry, name: Kỹ sư tập sự, income: 1.15, growth: {skills: {craft: 1}}, cards: [work_shop_first_task, work_engineer_design_flaw]}
@@ -841,7 +846,7 @@ occupations:
     sector: services
     kind: bright
     skill: scholarship
-    when: 'year >= 1880'
+    when: 'year >= 1880 && !(territory startsWith "vietnam" && year < 1910)'
     credentials: [bachelor_medicine]
     ranks:
       - {id: entry, name: Bác sĩ tập sự, income: 1.2, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_physician_hard_diagnosis]}
@@ -854,7 +859,7 @@ occupations:
     sector: services
     kind: bright
     skill: scholarship
-    when: 'year >= 1880'
+    when: 'year >= 1880 && !(territory startsWith "vietnam" && year < 1910)'
     credentials: [bachelor_education]
     ranks:
       - {id: entry, name: Giáo viên tập sự, income: 1.0, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_graduate_teacher_struggling_pupil]}
@@ -867,7 +872,7 @@ occupations:
     sector: services
     kind: bright
     skill: scholarship
-    when: 'year >= 1880'
+    when: 'year >= 1880 && !(territory startsWith "vietnam" && year < 1910)'
     credentials: [master_degree]
     ranks:
       - {id: entry, name: Trợ giảng, income: 1.2, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_lecturer_plagiarism_case]}
@@ -880,7 +885,7 @@ occupations:
     sector: services
     kind: bright
     skill: scholarship
-    when: 'year >= 1880'
+    when: 'year >= 1880 && !(territory startsWith "vietnam" && year < 1910)'
     credentials: [doctorate_degree]
     ranks:
       - {id: entry, name: Cộng tác viên nghiên cứu, income: 1.3, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_researcher_surprising_result]}
@@ -893,7 +898,7 @@ occupations:
     sector: services
     kind: bright
     skill: persuasion
-    when: 'year >= 1880'
+    when: 'year >= 1880 && !(territory startsWith "vietnam" && year < 1910)'
     credentials: [bachelor_law]
     ranks:
       - {id: entry, name: Luật sư tập sự, income: 1.15, growth: {skills: {persuasion: 1}}, cards: [work_service_first_day, work_lawyer_guilty_client]}
@@ -919,7 +924,7 @@ occupations:
     sector: industry
     kind: bright
     skill: scholarship
-    when: 'year >= 1890'
+    when: 'year >= 1890 && !(territory startsWith "vietnam" && year < 1910)'
     credentials: [bachelor_chemistry]
     ranks:
       - {id: entry, name: Phụ tá phòng thí nghiệm, income: 1.1, growth: {skills: {scholarship: 1}}, cards: [work_shop_first_task, work_chemist_unlabeled_sample]}
@@ -932,7 +937,7 @@ occupations:
     sector: services
     kind: bright
     skill: scholarship
-    when: 'year >= 1975'
+    when: 'year >= 1975 && !(territory startsWith "vietnam" && year < 1995) && !(territory == "china" && year < 1985) && !(territory == "india" && year < 1980)'
     credentials: [bachelor_it]
     ranks:
       - {id: entry, name: Kỹ sư phần mềm tập sự, income: 1.2, growth: {skills: {scholarship: 1}}, cards: [work_service_first_day, work_software_engineer_legacy_code]}

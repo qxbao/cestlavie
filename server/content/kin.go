@@ -106,6 +106,15 @@ type KinConfig struct {
 	Names         KinNames            `yaml:"names"`
 	// Illness lets a Figure's death come after a last illness instead of without warning (optional).
 	Illness *FigureIllness `yaml:"illness"`
+	// Friends caps the friends a Life keeps (ADR 0023); zero Max keeps every friend.
+	Friends KinFriends `yaml:"friends"`
+}
+
+// KinFriends is life.yml `figures.kin.friends`: a new friend past Max turns the faintest friend into an old friend,
+// and so does FadeAfter years without contact at the floor of attachment.
+type KinFriends struct {
+	Max       int `yaml:"max"`
+	FadeAfter int `yaml:"fade_after"`
 }
 
 // FigureIllness is life.yml `figures.kin.illness`: when the yearly death draw takes a Figure, a share of those

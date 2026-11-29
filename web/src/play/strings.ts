@@ -174,6 +174,7 @@ export const play = {
     howCalculated: "Số tiền được tính thế nào?",
     howCalculatedBody: "Số tiền ghi bằng đơn vị tiền của lãnh thổ vào thời kỳ bạn sống. Số đô la tính theo giá cả ngày nay, để so sánh được giữa các thời.",
     monthly: (amount: string) => `${amount} mỗi tháng`,
+    partnerShare: (amount: string) => `trong đó vợ/chồng góp ${amount}`,
     where: "Thu nhập một năm được chi vào đâu (ước tính)",
     rank: {
       top: "Nhóm thu nhập cao nhất lãnh thổ",

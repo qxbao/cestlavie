@@ -812,6 +812,7 @@ func figuresPB(fs []engine.Figure) []*pb.Figure {
 			Attachment: int32(f.Attachment), Loyalty: int32(f.Loyalty), Blessing: int32(f.Blessing), Generation: int32(f.Generation),
 			Wealth: int32(f.Wealth), Money: f.Money, InheritedMoney: f.InheritedMoney, Apart: f.Apart,
 			Twin: f.Twin, Estranged: f.Estranged, BestFriend: f.BestOf != "",
+			Sex: f.Sex, KinLabel: f.KinLabel, Work: f.WorkLabel,
 		}
 		for _, business := range f.InheritedBusinesses {
 			figure.InheritedBusinesses = append(figure.InheritedBusinesses, businessPB(business, 0))
@@ -1064,6 +1065,7 @@ func moneyPB(m engine.Money) *pb.Money {
 		LastYearChange: amount(m.LastYearChange), Savings: amount(m.Savings), Debt: amount(m.Debt),
 		HouseholdIncome: m.HouseholdIncome, BelowSubsistence: m.BelowSubsistence,
 		LivesWithParents: m.LivesWithParents, HouseholdNetWorth: amount(m.HouseholdNetWorth),
+		PartnerIncome: amount(m.PartnerIncome),
 		Budget: &pb.Budget{Food: amount(m.Budget.Food), Housing: amount(m.Budget.Housing),
 			Transport: amount(m.Budget.Transport), Health: amount(m.Budget.Health), Other: amount(m.Budget.Other),
 			Savings: amount(m.Budget.Savings), DebtPayment: amount(m.Budget.DebtPayment)},
@@ -1122,6 +1124,9 @@ func decisionPB(d *engine.Decision, afterlife *content.Afterlife, factor float64
 		if o := c.Offer; o != nil {
 			option.Offer = &pb.JobOffer{Id: o.ID, Name: o.Name, Pursuit: o.Pursuit, Sector: o.Sector, RankName: o.RankName,
 				Pay: amountPB(o.Pay, factor), Compared: o.Compared, PayChange: int32(o.PayChange), Reason: o.Reason}
+		}
+		if c.Prospect != nil {
+			option.Prospect = figuresPB([]engine.Figure{*c.Prospect})[0]
 		}
 		pd.Choices = append(pd.Choices, option)
 	}

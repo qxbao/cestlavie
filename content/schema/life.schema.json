@@ -1777,6 +1777,54 @@
                   "minimum": 0
                 }
               }
+            },
+            "friends": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "max": { "type": "integer", "minimum": 0 },
+                "fade_after": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        },
+        "work": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "school_age": { "type": "integer", "minimum": 0 },
+            "work_age": { "type": "integer", "minimum": 1 },
+            "study_until": { "type": "integer", "minimum": 1 },
+            "studying": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["from"], "properties": { "from": { "type": "integer" }, "female": { "type": "number", "minimum": 0, "maximum": 1 }, "male": { "type": "number", "minimum": 0, "maximum": 1 } } } },
+            "homemaker": { "type": "array", "items": { "type": "object", "additionalProperties": false, "required": ["from"], "properties": { "from": { "type": "integer" }, "female": { "type": "number", "minimum": 0, "maximum": 1 }, "male": { "type": "number", "minimum": 0, "maximum": 1 } } } },
+            "credential_weight": { "type": "number", "minimum": 0, "maximum": 1 },
+            "exclude": { "type": "array", "items": { "type": "string" } },
+            "rank_years": { "type": "number", "exclusiveMinimum": 0 },
+            "change_chance": { "type": "number", "minimum": 0, "maximum": 1 },
+            "lose_chance": { "type": "number", "minimum": 0, "maximum": 1 },
+            "find_chance": { "type": "number", "minimum": 0, "maximum": 1 },
+            "retire_age": { "type": "integer", "minimum": 1 },
+            "pay_spread": { "type": "number", "minimum": 0, "maximum": 1 },
+            "divorce_share": { "type": "number", "minimum": 0, "maximum": 1 },
+            "labels": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "homemaker": { "type": "string" },
+                "unemployed": { "type": "string" },
+                "student": { "type": "string" },
+                "retired": { "type": "string" }
+              }
+            },
+            "texts": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "spouse_new_job": { "type": "string" },
+                "spouse_lost_job": { "type": "string" },
+                "spouse_retired": { "type": "string" },
+                "divorce": { "type": "string" }
+              }
             }
           }
         },

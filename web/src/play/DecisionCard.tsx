@@ -71,6 +71,11 @@ function Option({ choice, index, busy, auto, picked, previous, extra, prefix, un
         <span className="decision-option-label">{prefix}{choice.label}{price && <b className="ml-2 font-mono text-sm tabular-nums" title={choice.price ? nominalMoney(choice.price.nominal, unit ?? "") : undefined}>{price}</b>}</span>
         {choice.detail && <span className="decision-effects">{choice.detail}</span>}
         {choice.offer && <OfferLines offer={choice.offer} unit={unit ?? ""} />}
+        {choice.prospect && (
+          <span className="decision-effects">
+            {[choice.prospect.name, `${choice.prospect.age} ${vi.figures.age}`, choice.prospect.work].filter(Boolean).join(" · ")}
+          </span>
+        )}
         {note && <span className="decision-effects">{note}</span>}
       </span>
       {choice.risk && (

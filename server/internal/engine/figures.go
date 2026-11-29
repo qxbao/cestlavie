@@ -41,7 +41,18 @@ type Figure struct {
 	BestOf    string `json:"best_of,omitempty"`
 	Twin      bool   `json:"twin,omitempty"`
 	// IllUntil is the year a Figure in its last illness dies (figures.kin.illness), 0 when not ill.
-	IllUntil      int `json:"ill_until,omitempty"`
+	IllUntil int `json:"ill_until,omitempty"`
+	// Work (ADR 0023, kinwork.go): an Occupation id or a content.Work* state ("" for a small child), the rank held,
+	// the years worked, the pay factor of the current job and the last year the work was drawn.
+	Work      string  `json:"work,omitempty"`
+	WorkRank  int     `json:"work_rank,omitempty"`
+	WorkYears int     `json:"work_years,omitempty"`
+	PayMult   float64 `json:"pay_mult,omitempty"`
+	workYear  int
+	// KinLabel is the birth-order name of a sibling ("Anh cả", "Em gái út"), set by Figures() (ADR 0023).
+	KinLabel string `json:"kin_label,omitempty"`
+	// WorkLabel names the work for the player ("Nhân viên bán hàng", "Nội trợ"), set by Figures() and on prospects.
+	WorkLabel     string `json:"work_label,omitempty"`
 	paternal      *BirthParent
 	lineageParent int // the resident parent's Figure ID for a child born during lineage simulation
 }
@@ -50,7 +61,9 @@ type Figure struct {
 func (l *Life) Figures() []Figure {
 	out := cloneFigures(l.figures)
 	apart, abroad := l.apartRoles(), l.terr.ID != l.origin.Territory
+	order := l.siblingLabels()
 	for i := range out {
+		out[i].KinLabel, out[i].WorkLabel = order[i], l.workLabel(out[i])
 		switch out[i].Role {
 		case content.RoleMother, content.RoleFather, content.RoleSibling, content.RoleChild, content.RoleSpouse, content.RolePartner:
 			// Apart follows the household context (home.go), so the caption never keeps a Life at home it has left.
@@ -96,8 +109,8 @@ func (l *Life) bornInto(family BirthFamily) {
 	}
 	l.identity.Name = l.identity.BirthName.Display
 	l.identity.Sex = l.origin.Sex
-	// An elder sibling was born when the mother was at least 16: the eldest is at most her age less 16.
-	eldest := min(14, l.figures[0].Age-16)
+	// An elder sibling was born when the mother was at least 16 and the father at least 18.
+	eldest := min(14, l.figures[0].Age-16, l.figures[1].Age-18)
 	for n := l.rng.IntN(4); n > 0; n-- {
 		age := 1 + l.rng.IntN(14)
 		if eldest < 1 {
@@ -143,8 +156,13 @@ func (l *Life) newFigure(role string, age, attachment, loyalty int) *Figure {
 
 // newFigureAs is newFigure with the sex fixed ("" = the role's own rule or the Territory–year's birth ratio).
 func (l *Life) newFigureAs(role string, age, attachment, loyalty int, fixedSex string) *Figure {
+	return l.addBuilt(l.buildFigure(role, age, attachment, loyalty, fixedSex, l.rng.Uint64()))
+}
+
+// buildFigure draws a Figure from seed without putting it on the roster (a prospect is shown before it is added):
+// sex, background, a name no one in the Life shares and its work (ADR 0023). It changes nothing on the Life.
+func (l *Life) buildFigure(role string, age, attachment, loyalty int, fixedSex string, seed uint64) Figure {
 	year := l.year - age
-	seed := l.rng.Uint64()
 	rng := newRand(seed)
 	ty := l.terr.At(year)
 	sex := drawSex(rng, ty.MaleBirthShare)
@@ -192,21 +210,35 @@ func (l *Life) newFigureAs(role string, age, attachment, loyalty int, fixedSex s
 	for try := 1; try <= l.c.Life.Figures.Kin.Names.Retries && l.displayTaken(name.Display); try++ {
 		name = l.c.DrawName(newRand(mix(seed, 100+try, kinNameStream)), l.terr.ID, year, sex, faith, standing, father.Name)
 	}
-	l.figures = append(l.figures, Figure{
+	f := Figure{
 		ID: len(l.figures) + 1, Name: name.Display, BirthName: name, Sex: sex, Faith: faith, Standing: standing,
 		Role: role, Age: age, Alive: true, Met: l.year, Contact: l.year,
 		Attachment: attachment, Loyalty: loyalty,
-	})
+	}
+	if role == content.RoleChild {
+		f.paternal = &father
+	}
+	l.updateWork(&f, l.kinWorkRand(f.ID))
+	return f
+}
+
+// addBuilt puts a built Figure on the roster: an heir's starting Money, a spouse's married name and the wedding,
+// the cap on friends.
+func (l *Life) addBuilt(built Figure) *Figure {
+	l.figures = append(l.figures, built)
 	l.figDirty = true
 	f := &l.figures[len(l.figures)-1]
 	if f.isHeir() {
 		f.Money, f.Wealth = l.market.wealthAtRank(0.5), 50
 	}
-	if role == content.RoleChild {
-		f.paternal = &father
-	}
-	if role == content.RoleSpouse {
+	switch f.Role {
+	case content.RoleSpouse:
 		l.marryNames(f)
+		l.weddingWorth = l.money.NetWorth
+	case content.RoleFriend:
+		id := f.ID
+		l.trimFriends(id)
+		f = &l.figures[id-1]
 	}
 	return f
 }
@@ -266,7 +298,7 @@ func (l *Life) addFigure(role string, attachment, loyalty int) *Figure {
 func (l *Life) rosterFull() bool {
 	alive := 0
 	for _, f := range l.figures {
-		if f.Alive {
+		if f.Alive && f.Role != content.RoleOldFriend {
 			alive++
 		}
 	}
@@ -362,6 +394,14 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 			f.Loyalty, l.figDirty = nl, true // the client roster must see the drift
 		}
 		l.kinDrift(f, focus, apart)
+		l.fadeFriend(f)
+		work, rank := f.Work, f.WorkRank
+		if line := l.updateWork(f, l.kinWorkRand(f.ID)); line != "" {
+			out = append(out, Entry{EventID: "figure_work", Text: line, Kind: KindSystem, Tone: content.TonePlain})
+		}
+		if f.Work != work || f.WorkRank != rank {
+			l.figDirty = true
+		}
 		if f.Role == content.RoleAccomplice && f.Loyalty < cfg.BetrayBelow && l.rng.Float64() < cfg.BetrayChance &&
 			(l.lastBetrayal == 0 || l.year >= l.lastBetrayal+cfg.BetrayCooldown) {
 			f.Role, f.Loyalty, f.Attachment, l.figDirty = content.RoleEnemy, 0, f.Attachment/3, true

@@ -28,11 +28,13 @@ const (
 	RoleEnemy      = "enemy"
 	RoleAccomplice = "accomplice"
 	RolePatron     = "patron"
+	// RoleOldFriend is a friend the Life has drifted away from (ADR 0023): kept on the roster, out of the counts.
+	RoleOldFriend = "old_friend"
 )
 
 // Roles lists every Figure role in a fixed order (also the keys of Env.Alive).
 var Roles = []string{
-	RoleMother, RoleFather, RoleSibling, RolePartner, RoleSpouse, RoleChild, RoleFriend, RoleEx, RoleEnemy, RoleAccomplice, RolePatron,
+	RoleMother, RoleFather, RoleSibling, RolePartner, RoleSpouse, RoleChild, RoleFriend, RoleEx, RoleEnemy, RoleAccomplice, RolePatron, RoleOldFriend,
 }
 
 // addableRoles can be added by content.

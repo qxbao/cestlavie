@@ -12,15 +12,17 @@ import (
 
 // Money is the economic snapshot of a Life. Amounts are in constant international dollars.
 type Money struct {
-	Year             int     `json:"year"`
-	NetWorth         float64 `json:"net_worth"`
-	YearlyIncome     float64 `json:"yearly_income"`
-	IncomeRank       int     `json:"income_rank"`
-	LastYearChange   float64 `json:"last_year_change"`
-	Savings          float64 `json:"savings"`
-	Debt             float64 `json:"debt,omitempty"`
-	Budget           Budget  `json:"budget"`
-	HouseholdIncome  bool    `json:"household_income,omitempty"`
+	Year            int     `json:"year"`
+	NetWorth        float64 `json:"net_worth"`
+	YearlyIncome    float64 `json:"yearly_income"`
+	IncomeRank      int     `json:"income_rank"`
+	LastYearChange  float64 `json:"last_year_change"`
+	Savings         float64 `json:"savings"`
+	Debt            float64 `json:"debt,omitempty"`
+	Budget          Budget  `json:"budget"`
+	HouseholdIncome bool    `json:"household_income,omitempty"`
+	// PartnerIncome is the part of YearlyIncome the spouse earns (ADR 0023); the income rank stays the Life's own.
+	PartnerIncome    float64 `json:"partner_income,omitempty"`
 	BelowSubsistence bool    `json:"below_subsistence,omitempty"`
 	CurrencyID       string  `json:"currency_id"`
 	CurrencyUnit     string  `json:"currency_unit"`
@@ -151,6 +153,11 @@ func (l *Life) openMoneyYear() {
 	if l.work.job != nil || l.work.retired || l.office.held() {
 		l.updateIncomeRank()
 	}
+	l.money.PartnerIncome = 0
+	if !l.money.HouseholdIncome { // the shared purse of a marriage (ADR 0023)
+		l.money.PartnerIncome = l.spousePay()
+		l.money.YearlyIncome += l.money.PartnerIncome
+	}
 	l.money.LastYearChange, l.money.Budget, l.money.BelowSubsistence = 0, Budget{}, false
 }
 
@@ -167,7 +174,7 @@ func (l *Life) setMoneyMarket(year int) {
 }
 
 func (l *Life) updateIncomeRank() {
-	z := fmath.Log(max(0, l.money.YearlyIncome)/l.market.medianIncome) / (l.market.incomeSpread * math.Sqrt2)
+	z := fmath.Log(max(0, l.money.YearlyIncome-l.money.PartnerIncome)/l.market.medianIncome) / (l.market.incomeSpread * math.Sqrt2)
 	l.money.IncomeRank = int(math.Round(50 * (1 + fmath.Erf(z))))
 }
 

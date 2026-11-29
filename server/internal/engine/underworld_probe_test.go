@@ -482,7 +482,7 @@ func TestUnderworldProbeAfterlifeLengthAndRealms(t *testing.T) {
 		// A Soul that keeps arguing with the Judges builds karma until a Sentence sends it to the first hell level;
 		// defying there sinks it to the second. Other Sentences (the hungry ghosts, the Asura realm) may take a
 		// given Soul first, so the fixed seeds are tried in turn.
-		for seed := uint64(4100); seed < 4300; seed++ {
+		for seed := uint64(4100); seed < 4700; seed++ {
 			p := uwStart(t, c, seed)
 			p.life()
 			if !p.judgment() || p.s.Afterlife().Realm().ID != "ten_courts" && p.s.Afterlife().Realm().ID != "hell_1" {

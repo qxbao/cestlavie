@@ -176,6 +176,7 @@ message Money {
   MoneyAmount debt = 13;
   bool lives_with_parents = 14; // no money of its own yet: net_worth is not shown, household_net_worth is the family situation
   MoneyAmount household_net_worth = 15; // the family's wealth while the Life is at home
+  MoneyAmount partner_income = 16; // the spouse's part of yearly_income (ADR 0023); income_rank stays the Life's own
 }
 
 message AssetHolding {
@@ -317,6 +318,8 @@ message ChoiceOption {
   MoneyAmount price = 6; // what the option costs, when it has a price
   bool ends_soul = 7; // the option closes the Soul (Abiding): auto mode never takes it
   JobOffer offer = 8; // an option of the job board: the job's rank, pay and the reason it is offered
+  // The person a dating, matchmaking or wedding option brings together with the Life: name, age, sex, work (ADR 0023).
+  Figure prospect = 9;
 }
 
 // One effect hint on an option: the expected direction of a stat or of money, weighted over the
@@ -434,6 +437,9 @@ message Figure {
   bool twin = 15; // born in a pair with a sibling or a child (the family panel says "sinh đôi")
   bool estranged = 16; // the player has turned away from this Figure until a reconciliation
   bool best_friend = 17; // the best friend of childhood or the teens
+  string sex = 18; // "male" | "female"
+  string kin_label = 19; // a sibling's birth-order name, Northern style: "Anh cả", "Chị hai", "Em gái út" (ADR 0023)
+  string work = 20; // the work the Figure holds now (Vietnamese): a rank name, "Nội trợ", "Đi học"…; empty for a small child
 }
 
 // A Life fact the Life holds (ADR 0012): a flag shows its own label, a fact with a value the label of that value.

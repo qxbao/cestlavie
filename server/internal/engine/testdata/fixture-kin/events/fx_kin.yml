@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014, ADR 0023), not game content: friends keep coming, a wedding shows the spouse before the
+# choice, and a later card can end the marriage.
+- id: fx_kin_friend
+  status: draft
+  title: "Bạn mới"
+  text: "Bạn quen thêm một người."
+  when: "age >= 6"
+  weight: 30
+  outcomes:
+    - weight: 1
+      text: "Hai người hợp chuyện."
+      figures: [{ role: friend }]
+
+- id: fx_kin_marry
+  status: draft
+  title: "Cưới"
+  text: "Hai nhà bàn chuyện cưới hỏi."
+  when: "age >= 24 && age <= 40 && alive.spouse == 0 && alive.partner == 0"
+  weight: 60
+  choices:
+    - id: marry
+      label: "Cưới"
+      outcomes:
+        - weight: 1
+          text: "Hai người về chung một nhà."
+          partner: { add: spouse }
+    - id: wait
+      label: "Chưa cưới"
+      outcomes:
+        - weight: 1
+          text: "Bạn chưa muốn lập gia đình."
+
+- id: fx_kin_divorce
+  status: draft
+  title: "Ly hôn"
+  text: "Hai người không còn hợp nhau."
+  when: "alive.spouse > 0 && age >= 45"
+  weight: 60
+  choices:
+    - id: stay
+      label: "Ở lại"
+      outcomes:
+        - weight: 1
+          text: "Hai người cố gắng thêm."
+    - id: divorce
+      label: "Ly hôn"
+      outcomes:
+        - weight: 1
+          text: "Hai người chia tay."
+          partner: { end: true }

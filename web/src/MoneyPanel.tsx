@@ -67,6 +67,7 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
           amount={money.yearlyIncome} unit={unit}
         >
           {` · ${m.monthly(compactMoney((money.yearlyIncome?.nominal ?? 0) / 12, unit))}`}
+          {(money.partnerIncome?.nominal ?? 0) > 0 && ` · ${m.partnerShare(compactMoney(money.partnerIncome?.nominal ?? 0, unit))}`}
         </Figure>
       </dl>
       <dl className="mt-3 space-y-2 text-sm">
