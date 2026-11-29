@@ -480,6 +480,7 @@ businesses:
 spend_groups:
   - {id: trip, title: "Đi chơi xa", text: "Một chuyến đi cho nhẹ người; đi với ai thì vui theo người ấy."}
   - {id: courses, title: "Học thêm", text: "Học thêm giúp bạn hiểu biết rộng hơn và mở thêm đường làm ăn."}
+  - {id: love, title: "Tìm người thương", text: "Chọn cách tìm: năm sau dễ gặp được một người hợp ý hơn."}
   - {id: gifts, title: "Mời cơm và quà biếu", text: "Giữ tình nghĩa bằng một bữa cơm hay một phần quà đúng lúc."}
   - {id: parents, title: "Giúp đỡ cha mẹ", text: "Gửi tiền chi tiêu cho cha mẹ, nhiều hay ít tùy sức bạn."}
   - {id: giving, title: "Góp phần làm việc thiện", text: "Quyên góp cho người khó khăn quanh bạn."}
@@ -529,6 +530,30 @@ spends:
     price: 0
     max_per_year: 1
     plan: {event: civil_exam, in_years: 1}
+  - id: seek_partner_friends
+    title: "Nhờ bạn bè giới thiệu"
+    text: "Bạn năng ra ngoài hơn và ngỏ ý với vài người bạn: có ai hợp thì giới thiệu giúp."
+    hint: "Năm sau dễ gặp được một người hợp ý hơn."
+    status: draft
+    scene: [hearth]
+    when: 'age >= 18 && age <= 45 && alive.partner == 0 && alive.spouse == 0 && pursuit != "monk" && !in_prison && !in_service && alive.friend > 0'
+    price: 0.02
+    max_per_year: 1
+    plan: {event: love_meet_friends, in_years: 1}
+    group: love
+    variant: "nhờ bạn bè"
+  - id: seek_partner_matchmaker
+    title: "Nhờ người mai mối"
+    text: "Bạn nhờ một người chuyên mai mối có tiếng trong vùng tìm giúp một mối phù hợp."
+    hint: "Tốn kém hơn, nhưng năm sau gần như chắc chắn có người được giới thiệu."
+    status: draft
+    scene: [hearth]
+    when: 'age >= 18 && age <= 45 && alive.partner == 0 && alive.spouse == 0 && pursuit != "monk" && !in_prison && !in_service && !facts.refused_match && !facts.matchmade'
+    price: 0.08
+    max_per_year: 1
+    plan: {event: love_arranged_matchmaker, in_years: 1}
+    group: love
+    variant: "nhờ mai mối"
   - id: trip_friends
     title: "Đi chơi xa cùng bạn bè"
     text: "Cả nhóm cùng đi một chuyến, về ai cũng nhẹ người."
@@ -600,7 +625,7 @@ spends:
     title: "Đăng ký học bổ túc văn hóa"
     text: "Bạn ghi tên vào lớp học dành cho người đi làm. Năm sau lớp khai giảng."
     hint: "Năm sau bạn bắt đầu theo học; học xong được cấp bằng tốt nghiệp trung học."
-    status: draft
+    status: reviewed
     scene: [desk]
     when: '(facts.dropped_out || facts.edu == "") && facts.edu in ["", "primary", "lower"] && age >= 18 && !in_school && !in_prison && age <= 50 && territory startsWith "vietnam" && year >= 1950'
     price: 0.02
@@ -612,7 +637,7 @@ spends:
     title: "Đăng ký lớp học buổi tối"
     text: "Bạn ghi tên vào lớp học dành cho người đi làm. Năm sau lớp khai giảng."
     hint: "Năm sau bạn bắt đầu theo học; học xong được cấp bằng tốt nghiệp trung học."
-    status: draft
+    status: reviewed
     scene: [desk]
     when: '(facts.dropped_out || facts.edu == "") && facts.edu in ["", "primary", "lower"] && age >= 18 && !in_school && !in_prison && age <= 55 && ((territory == "china" && year >= 1950) || (territory == "india" && year >= 1947) || (territory == "russia" && year >= 1925))'
     price: 0.02
@@ -624,7 +649,7 @@ spends:
     title: "Đăng ký lớp ôn chứng chỉ tương đương"
     text: "Bạn ghi tên vào lớp học dành cho người đi làm. Năm sau lớp khai giảng."
     hint: "Năm sau bạn bắt đầu theo học; học xong được cấp bằng tốt nghiệp trung học."
-    status: draft
+    status: reviewed
     scene: [desk]
     when: '(facts.dropped_out || facts.edu == "") && facts.edu in ["", "primary", "lower"] && age >= 18 && !in_school && !in_prison && age <= 60 && ((territory == "uk" && year >= 1950) || (territory == "usa" && year >= 1942) || (territory == "france" && year >= 1956))'
     price: 0.03
