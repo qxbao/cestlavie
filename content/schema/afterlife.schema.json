@@ -135,6 +135,12 @@
           "second_death_text": { "type": "string" },
           "gate_text": { "type": "string" },
           "second_death_imprint": { "type": "string", "description": "id of a negative Imprint" },
+          "grades": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "the Afterlife Record's grades (ADR 0022): conditions over soul.*, realm, year, role and peak (the highest rank reached); neither = low; absent = middle",
+            "properties": { "high": { "type": "string" }, "middle": { "type": "string" } }
+          },
           "potion": {
             "type": "object",
             "additionalProperties": false,
@@ -270,7 +276,7 @@
           },
           "gate_options": {
             "type": "array",
-            "description": "at least two options without `when`; the ones whose `when` holds are the better ones; at most three are offered",
+            "description": "at least two low options without `when`; a Gate offers those of the Afterlife Record's grade and below whose `when` holds, best grade first: 3 at high, 2 at middle, 1 at low (ADR 0022)",
             "items": {
               "type": "object",
               "additionalProperties": false,
@@ -283,7 +289,12 @@
                 "years": { "type": "array", "items": { "type": "integer" }, "minItems": 2, "maxItems": 2 },
                 "territories": { "type": "array", "items": { "type": "string" } },
                 "start": { "$ref": "#/definitions/lifeEffects" },
-                "imprint": { "type": "string" }
+                "imprint": { "type": "string" },
+                "grade": { "enum": ["low", "middle", "high"], "description": "the lowest Record grade offered it (low)" },
+                "standing": { "enum": ["free", "slave", "serf", "caste", "persecuted"], "description": "the next Life's Birth Standing, where the Territory-year has it" },
+                "temperament": { "enum": ["calm", "curious", "outgoing", "steadfast", "cautious", "impetuous"] },
+                "gifts": { "type": "array", "items": { "type": "string" }, "description": "Skills added to the drawn Gifts" },
+                "skills": { "type": "object", "additionalProperties": { "type": "integer" } }
               }
             }
           }

@@ -292,8 +292,13 @@ type Mods struct {
 	// Kalpa and WorldSeed fix the World Line: the Soul's Kalpa and seed. Zero Kalpa = a Life on its own (Kalpa 1, its own seed).
 	Kalpa     int
 	WorldSeed uint64
-	family    BirthFamily
-	seen      map[string]bool // card ids the Soul met in earlier Lives
+	// Standing, Temperament and Gifts are the start a Rebirth Gate option sets (ADR 0022): the Birth Standing where the
+	// Territory-year has it, the Temperament instead of the drawn one, Gifts added to the drawn ones.
+	Standing    string
+	Temperament string
+	Gifts       []string
+	family      BirthFamily
+	seen        map[string]bool // card ids the Soul met in earlier Lives
 }
 
 // StartWith is Start with Mods applied to the starting stats and Skills.
@@ -311,7 +316,11 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 	if income := m.family.IncomeFifth; income >= 1 && income <= fifths {
 		o.IncomeFifth = income
 	}
-	if f := m.family.Father; f.Faith != "" || f.Standing != "" || m.family.IncomeFifth != 0 {
+	setStanding := false
+	if i := slices.Index(content.StandingIDs, m.Standing); i >= 0 && t.At(o.Year).Standing[i] > 0 && m.Standing != o.Standing {
+		o.Standing, setStanding = m.Standing, true
+	}
+	if f := m.family.Father; f.Faith != "" || f.Standing != "" || m.family.IncomeFifth != 0 || setStanding {
 		hazard = hazardModifier(c.Life.Modifiers, t.At(o.Year), o)
 	}
 	o.Sex = drawSex(newRand(mix(seed, 0, 10)), t.At(o.Year).MaleBirthShare)
@@ -353,6 +362,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		l.skills[s] = c.Life.StartSkill
 	}
 	l.applyBirthTraits()
+	l.applyGateTraits(m.Temperament, m.Gifts)
 	for _, s := range sortedKeys(m.Stats) {
 		l.apply(s, m.Stats[s])
 	}

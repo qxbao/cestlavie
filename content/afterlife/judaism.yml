@@ -15,6 +15,8 @@ cosmologies:
       - { id: mitzvah, name: Việc lành, start: 30 }
       - { id: stain, name: Vết nhơ, start: 40 }
     vital: spirit
+    # The Afterlife Record (ADR 0022): a high grade opens 3 Gate options, a middle 2, a low 1.
+    grades: { high: "soul.mitzvah >= 60 && soul.stain <= 25 || peak >= 4", middle: "soul.mitzvah >= 35 && soul.stain <= 45 || peak >= 2" }
     second_death_text: Linh hồn bạn mờ dần như ngọn nến cháy tới chân. Cửa tái sinh cuốn bạn đi trước khi kịp đọc xong lời cầu nguyện.
     gate_text: Một cánh cửa hé mở, ánh nến lung linh phía bên kia; tiếng ai đó gọi bạn về một kiếp người mới.
     second_death_imprint: shattered
@@ -83,6 +85,8 @@ realms:
       - *g_east_end
       - &g_scholar
         id: brooklyn_teachers
+        grade: high
+        skills: { scholarship: 5 }
         label: Một gia đình thầy giáo ở Brooklyn, New York
         cost_text: Cái giá là sự kỳ vọng khắt khe của cả nhà vào việc học của bạn.
         when: soul.mitzvah >= 60

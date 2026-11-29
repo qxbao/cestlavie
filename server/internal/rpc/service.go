@@ -732,7 +732,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 		}
 	}
 	if g := sl.Gate(); g != nil {
-		v.Gate = &pb.GateView{Forced: g.Forced}
+		v.Gate = &pb.GateView{Forced: g.Forced, Grade: g.Grade}
 		for _, op := range g.Options {
 			v.Gate.Options = append(v.Gate.Options, &pb.GateOption{Id: op.ID, Label: op.Label, CostText: op.CostText})
 		}

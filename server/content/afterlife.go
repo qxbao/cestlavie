@@ -45,6 +45,10 @@ type Cosmology struct {
 	// GateText is the line of the year the Rebirth Gate opens.
 	GateText           string `yaml:"gate_text"`
 	SecondDeathImprint string `yaml:"second_death_imprint"`
+	// Grades (optional) sum an Afterlife up as an Afterlife Record when its Gate opens (ADR 0022): `high` and `middle`
+	// are conditions over the Soul at that moment (soul.*, realm, year, role, peak); a Soul that meets neither is low.
+	// Without them a chosen Gate is middle. A forced Gate is always low.
+	Grades GateGrades `yaml:"grades"`
 	// Potion (optional) is the scene at a chosen Rebirth Gate where the Soul decides whether to keep its
 	// past-life memory (Meng Po's soup in the Underworld – Six Paths).
 	Potion *Potion            `yaml:"potion"`
@@ -227,6 +231,36 @@ func compileWhen(when string, bad func(string, ...any)) *vm.Program {
 	return prog
 }
 
+// Grades of an Afterlife Record, lowest first, and how many options a Gate of each grade offers.
+var (
+	Grades       = []string{"low", "middle", "high"}
+	GradeOptions = map[string]int{"low": 1, "middle": 2, "high": 3}
+)
+
+// GateGrades are the conditions of a Cosmology's two upper grades.
+type GateGrades struct {
+	High   string `yaml:"high"`
+	Middle string `yaml:"middle"`
+
+	high, middle *vm.Program
+}
+
+// Of grades the Soul in env: high, middle or low; middle without conditions.
+func (g *GateGrades) Of(env Env) string {
+	switch {
+	case g.High == "" && g.Middle == "":
+		return "middle"
+	case g.high != nil && whenHolds(g.high, env):
+		return "high"
+	case g.middle != nil && whenHolds(g.middle, env):
+		return "middle"
+	}
+	return "low"
+}
+
+// GradeRank orders the grades (low 0, middle 1, high 2; an empty grade is low).
+func GradeRank(g string) int { return max(0, slices.Index(Grades, g)) }
+
 // GateOption is one concrete rebirth option of a Rebirth Gate.
 type GateOption struct {
 	ID       string `yaml:"id"`
@@ -241,6 +275,14 @@ type GateOption struct {
 	// Start (Life stat deltas) and Imprint are the cost the next Life carries.
 	Start   Effects `yaml:"start"`
 	Imprint string  `yaml:"imprint"`
+	// Grade is the lowest Afterlife Record grade the option is offered to (low when empty).
+	Grade string `yaml:"grade"`
+	// The start of the next Life (ADR 0022): its Birth Standing (where the Territory-year has it), Temperament, Gifts
+	// added to the drawn ones, and Skill changes.
+	Standing    string         `yaml:"standing"`
+	Temperament string         `yaml:"temperament"`
+	Gifts       []string       `yaml:"gifts"`
+	Skills      map[string]int `yaml:"skills"`
 
 	program *vm.Program
 }
@@ -615,6 +657,8 @@ func (b *Bundle) checkCosmology(a *Afterlife, c *Cosmology, bad func(error)) {
 	} else if im.Kind != "negative" {
 		f("second_death_imprint %q must be a negative Imprint", im.ID)
 	}
+	gf := func(format string, args ...any) { f("grades: "+format, args...) }
+	c.Grades.high, c.Grades.middle = compileWhen(c.Grades.High, gf), compileWhen(c.Grades.Middle, gf)
 	if p := c.Potion; p != nil {
 		if p.Title == "" || p.Text == "" || p.Drink.Label == "" || p.Drink.Text == "" || p.Refuse.Label == "" || p.Refuse.Text == "" {
 			f("potion needs a title, a text and a label and a text for both answers")
@@ -762,7 +806,26 @@ func (b *Bundle) checkRealm(a *Afterlife, r *Realm, bad func(error)) {
 		if o.Imprint != "" && a.Imprint(o.Imprint) == nil {
 			of("broken reference imprint=%q", o.Imprint)
 		}
-		if o.When == "" {
+		if o.Grade != "" && !slices.Contains(Grades, o.Grade) {
+			of("grade %q must be one of %v", o.Grade, Grades)
+		}
+		if o.Standing != "" && !slices.Contains(StandingIDs, o.Standing) {
+			of("standing %q must be one of %v", o.Standing, StandingIDs)
+		}
+		if o.Temperament != "" && !slices.Contains(Temperaments, o.Temperament) {
+			of("temperament %q must be one of %v", o.Temperament, Temperaments)
+		}
+		for _, g := range o.Gifts {
+			if !slices.Contains(Skills, g) {
+				of("gifts: unknown skill %q", g)
+			}
+		}
+		for s := range o.Skills {
+			if !slices.Contains(Skills, s) {
+				of("skills: unknown skill %q", s)
+			}
+		}
+		if o.When == "" && GradeRank(o.Grade) == 0 {
 			free++
 		} else {
 			prog, err := expr.Compile(o.When, expr.Env(Env{}), expr.AsBool())
@@ -773,10 +836,7 @@ func (b *Bundle) checkRealm(a *Afterlife, r *Realm, bad func(error)) {
 		}
 	}
 	if free < MinGateOptions {
-		f("the Rebirth Gate needs at least %d options that are always offered (found %d)", MinGateOptions, free)
-	}
-	if free > MaxGateOptions {
-		f("the Rebirth Gate offers at most %d options (found %d always offered)", MaxGateOptions, free)
+		f("the Rebirth Gate needs at least %d low options that are always offered (found %d)", MinGateOptions, free)
 	}
 }
 

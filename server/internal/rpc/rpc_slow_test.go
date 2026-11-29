@@ -674,8 +674,8 @@ func TestSoulChainsLifeAfterlifeLife(t *testing.T) {
 						count++
 					}
 				}
-				if count < 2 || count > 3 {
-					t.Fatalf("a chosen Gate offers 2–3 options before the lineage offer, got %d", count)
+				if want := map[string]int{"low": 1, "middle": 2, "high": 3}[v.Gate.Grade]; count != want {
+					t.Fatalf("a chosen Gate of grade %q offers %d options before the lineage offer, got %d", v.Gate.Grade, want, count)
 				}
 			}
 			choose(choice)

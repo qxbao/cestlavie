@@ -15,12 +15,12 @@ Read first: `docs/content-plan.md` (the Faith rankings, gate G1: the Afterlife c
 ## 1. The Cosmology and its Realms (required)
 
 In a new file `content/afterlife/<name>.yml` (`server/content/afterlife.go` `checkCosmology`/`checkRealm`):
-- `cosmologies:` id, `name`, `stats` (unique ids, start 0–100), `vital` (one of its own stats), `second_death_text`, `gate_text`, `second_death_imprint` (an existing negative Imprint such as `shattered`); optional `depth_stat`, `potion`.
+- `cosmologies:` id, `name`, `stats` (unique ids, start 0–100), `vital` (one of its own stats), `second_death_text`, `gate_text`, `second_death_imprint` (an existing negative Imprint such as `shattered`); optional `depth_stat`, `potion`, and `grades: { high, middle }` (conditions over soul.*, realm, year, role and `peak`, the highest rank reached; ADR 0022).
 - `realms:` at least one; each with id (no `:`), `name`, `text`, optional `imprint`, and:
   - `pursuits`: exactly one `default: true` (no `when`), growth only on the Cosmology's stats, `meets` with addable roles. A Pursuit never moves the Soul (ADR 0022): it only grows stats, earns and meets Figures.
   - `moves`: the ways out, to Realms of the same Cosmology: `kind: sentence` (moved at once when its `when` holds; a `when` and a narrated `text` are required: the hell levels, a fall) or `kind: offer` (a card the Soul may decline, asked again every `every` years, first after `after` years in the Realm; `label` and `text`: a better Realm). Link the Realms with moves so every Realm can be reached.
   - `rebirth`: when the Realm offers rebirth (`when`, `after` 5, `every` 10, `refusals` 5 before the Gate is forced); `abide` (with `abide_text`) where a Soul may leave the Cycle.
-  - `gate_options`: 2–3 options with no `when` (plus conditional better ones), each with a unique id, `label`, `cost_text`, `years` inside 1850–2075, `territories`, `start`; YAML anchors may share them across Realms. Cover every Territory where the Faith lives.
+  - `gate_options`: at least 2 low options with no `when` (plus conditional and better-graded ones: `grade: middle|high`, offered only to an Afterlife Record of that grade or above; a high Record gets 3 options, a middle 2, a low or forced one 1), each may set the next Life's `standing`, `temperament`, `gifts` and `skills`, each with a unique id, `label`, `cost_text`, `years` inside 1850–2075, `territories`, `start`; YAML anchors may share them across Realms. Cover every Territory where the Faith lives.
 - Realm names are proper names: capitalise every syllable and add them to `tools/polishcheck/main.go` `properNames`.
 
 ## 2. Judgment (required)

@@ -57,3 +57,30 @@ func TestErrandOfferKeepsTheRole(t *testing.T) {
 		t.Fatalf("the Soul comes home with its Role: %+v", r)
 	}
 }
+
+// The Afterlife Record grades a chosen Gate, and the option taken sets the start of the next Life: its Temperament
+// and Gifts (ADR 0022).
+func TestGateOptionSetsTheNextLifesStart(t *testing.T) {
+	t.Parallel()
+	c := loadSandbox(t)
+	torment := c.Afterlife.Realm("torment")
+	for i := range torment.Gate {
+		torment.Gate[i].Temperament, torment.Gate[i].Gifts = "cautious", []string{"stealth"}
+	}
+	d := playToJudgment(t, c, 2, engine.Birth{Year: 1900, Territory: "vietnam_south"})
+	d.choose(engine.ChoiceContinue)
+	d.toTorment()
+	d.openGate()
+	g := d.s.Gate()
+	if g == nil || g.Forced || g.Grade != "middle" || len(g.Options) != 2 {
+		t.Fatalf("a chosen Gate below merit 60 is middle and offers two options: %+v", g)
+	}
+	d.choose(g.Options[0].ID)
+	for d.s.Stage() == engine.StageImprint || d.s.Stage() == engine.StagePotion {
+		d.choose(d.s.Pending().Choices[0].ID)
+	}
+	id := d.s.Life().Identity()
+	if id.Temperament != "cautious" || !slices.Contains(id.Gifts, "stealth") {
+		t.Fatalf("the option sets the Temperament and adds the Gift: %+v", id)
+	}
+}

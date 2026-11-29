@@ -616,7 +616,7 @@ func TestRebirthGateAndImprints(t *testing.T) {
 	d.openGate()
 	g = d.s.Gate()
 	if g == nil || len(g.Options) != 3 || g.Options[0].ID != "scholar_house" {
-		t.Fatalf("a better Afterlife must earn a third, better option first: %+v", g)
+		t.Fatalf("a high Afterlife Record must earn a third, better option first: %+v", g)
 	}
 	held := len(d.s.Imprints()) // scar and shattered, minus what faded
 	d.choose("scholar_house")   // the Realm's blessing and the option's oath arrive

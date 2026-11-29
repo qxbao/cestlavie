@@ -305,6 +305,11 @@ export function Scene({ scene, life, busy, auto, onChoose, autoChoosing, autoPic
       )}
       {scene.text && <p className="decision-text">{scene.text}</p>}
       {stage === "gate" && life.gate?.forced && <p className="mt-2 text-sm text-fg-2">{vi.afterlife.forcedGate}</p>}
+      {stage === "gate" && !life.gate?.forced && life.gate?.grade && (
+        <p className="mt-2 text-sm text-gold">
+          {vi.afterlife.record}: {vi.afterlife.recordGrades[life.gate.grade] ?? life.gate.grade}
+        </p>
+      )}
       {stage === "imprint" && arriving && (
         <p className="mt-2 text-sm text-fg-2">
           {vi.afterlife.imprintNew}: <span className="font-medium text-fg">{arriving.name}</span>. {arriving.text}

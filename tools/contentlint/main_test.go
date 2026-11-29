@@ -131,7 +131,7 @@ func TestLint(t *testing.T) {
 		{"Realm Offer leads to an unknown Realm", "", "realm-travel-unknown", "move to \"nowhere\": must lead to another Realm of the same Cosmology"},
 		{"Sentence without a condition", "", "realm-sentence-no-when", "a Sentence needs a `when` and a text"},
 		{"Realm Pursuit grows an unknown stat", "", "realm-pursuit-bad-stat", "growth: unknown stat \"luck\""},
-		{"Rebirth Gate with fewer than two options", "", "gate-too-few-options", "needs at least 2 options"},
+		{"Rebirth Gate with fewer than two options", "", "gate-too-few-options", "needs at least 2 low options"},
 		{"Faith judged twice", "", "judgment-faith-twice", "Faith \"hindu\" already has judgment rules"},
 		{"Judgment sends to an unknown Realm", "", "judgment-unknown-realm", "\"nowhere\" is not a Realm of the Cosmology"},
 		{"Judgment rules without a fallback", "", "judgment-no-fallback", "the last rule must have no condition"},

@@ -22,6 +22,8 @@ cosmologies:
       - { id: punya, name: Phước báu, start: 30 }
       - { id: papa, name: Nghiệp chướng, start: 40 }
     vital: prana
+    # The Afterlife Record (ADR 0022): a high grade opens 3 Gate options, a middle 2, a low 1.
+    grades: { high: "soul.punya >= 60 && soul.papa <= 25 || peak >= 4", middle: "soul.punya >= 35 && soul.papa <= 45 || peak >= 2" }
     second_death_text: Sinh khí cạn kiệt như ngọn đèn dầu hết bấc. Bánh xe luân hồi quay một vòng, cuốn bạn đi trước khi kịp gọi tên ai.
     gate_text: Bánh xe luân hồi quay chậm trước mặt bạn. Một cánh cửa hé mở, bên kia vẳng tiếng tù và báo tin một đứa trẻ vừa chào đời.
     second_death_imprint: shattered
@@ -82,6 +84,8 @@ realms:
         start: { money: -0.3 }
       - &h_varanasi
         id: varanasi_priests
+        grade: middle
+        skills: { spirituality: 6 }
         label: Một gia đình thầy tế bên các bậc ghat ở Varanasi
         cost_text: Cái giá là cả nhà trông vào bạn để giữ nghề tế lễ của dòng họ.
         when: soul.punya >= 50
@@ -179,6 +183,8 @@ realms:
       - *h_leicester
       - *h_cham
       - id: kerala_teachers
+        grade: middle
+        skills: { scholarship: 5 }
         label: Một gia đình nhà giáo ở một làng Kerala
         cost_text: Cái giá là cả họ đặt kỳ vọng vào việc học của bạn.
         when: soul.punya >= 45
@@ -204,6 +210,8 @@ realms:
       - *h_leicester
       - *h_varanasi
       - id: bangalore_engineers
+        grade: high
+        gifts: [craft]
         label: Một gia đình kỹ sư ở Bangalore
         cost_text: Cái giá là những kỳ thi nối nhau từ khi bạn còn rất nhỏ.
         when: soul.punya >= 60

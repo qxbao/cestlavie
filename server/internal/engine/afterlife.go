@@ -75,6 +75,7 @@ type Afterlife struct {
 	deferUntil int            // a bribe holds the Sentences off until this Afterlife year
 	held       []string       // the Imprints the Soul holds (a cleanse spend drops one)
 	bought     []string       // Imprints bought at the Rebirth Gate, taken with the option
+	peak       int            // the highest rank number reached in the Role (0 without one)
 }
 
 func startAfterlife(c *content.Bundle, seed uint64, realmID string, memory int, in afterIn) *Afterlife {
@@ -142,7 +143,9 @@ func (a *Afterlife) env() content.Env {
 	}
 	if a.role != nil {
 		env.Role, env.Rank = a.role.ID, a.role.Ranks[a.rank].ID
+		a.peak = max(a.peak, a.rank+1)
 	}
+	env.Peak = a.peak
 	return env
 }
 
@@ -242,19 +245,26 @@ func (a *Afterlife) openPursuits() []string {
 	return out
 }
 
-// GateOptions returns the options a chosen Rebirth Gate offers now: the ones always offered plus the
-// "better" ones this Afterlife qualifies for, in content order, at most content.MaxGateOptions.
-func (a *Afterlife) GateOptions() []content.GateOption {
-	out := a.gateEligible()
-	return out[:min(len(out), content.MaxGateOptions)]
+// Grade sums the Afterlife up as its Record's grade (ADR 0022): the Cosmology's conditions over the Soul now.
+func (a *Afterlife) Grade() string { return a.cosmo.Grades.Of(a.env()) }
+
+// GateOptions returns the options a chosen Rebirth Gate of that grade offers: those the Soul qualifies for whose
+// grade is at most the Record's, the highest grades first (content order within a grade), as many as the grade
+// allows.
+func (a *Afterlife) GateOptions(grade string) []content.GateOption {
+	out := a.gateEligible(grade)
+	slices.SortStableFunc(out, func(x, y content.GateOption) int {
+		return content.GradeRank(y.Grade) - content.GradeRank(x.Grade)
+	})
+	return out[:min(len(out), content.GradeOptions[grade])]
 }
 
-// gateEligible lists every option the Soul qualifies for, in content order.
-func (a *Afterlife) gateEligible() []content.GateOption {
+// gateEligible lists, in content order, every option the Soul qualifies for at that grade.
+func (a *Afterlife) gateEligible(grade string) []content.GateOption {
 	env := a.env()
 	var out []content.GateOption
 	for _, o := range a.realm.Gate {
-		if o.Eligible(env) {
+		if content.GradeRank(o.Grade) <= content.GradeRank(grade) && o.Eligible(env) {
 			out = append(out, o)
 		}
 	}

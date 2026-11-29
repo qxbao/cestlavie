@@ -4981,6 +4981,7 @@ type GateView struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Forced        bool                   `protobuf:"varint,1,opt,name=forced,proto3" json:"forced,omitempty"`
 	Options       []*GateOption          `protobuf:"bytes,2,rep,name=options,proto3" json:"options,omitempty"`
+	Grade         string                 `protobuf:"bytes,3,opt,name=grade,proto3" json:"grade,omitempty"` // the Afterlife Record's grade: low, middle or high (ADR 0022)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -5027,6 +5028,13 @@ func (x *GateView) GetOptions() []*GateOption {
 		return x.Options
 	}
 	return nil
+}
+
+func (x *GateView) GetGrade() string {
+	if x != nil {
+		return x.Grade
+	}
+	return ""
 }
 
 type ImprintView struct {
@@ -8449,10 +8457,11 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"GateOption\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x12\x1b\n" +
-	"\tcost_text\x18\x03 \x01(\tR\bcostText\"V\n" +
+	"\tcost_text\x18\x03 \x01(\tR\bcostText\"l\n" +
 	"\bGateView\x12\x16\n" +
 	"\x06forced\x18\x01 \x01(\bR\x06forced\x122\n" +
-	"\aoptions\x18\x02 \x03(\v2\x18.cestlavie.v1.GateOptionR\aoptions\"m\n" +
+	"\aoptions\x18\x02 \x03(\v2\x18.cestlavie.v1.GateOptionR\aoptions\x12\x14\n" +
+	"\x05grade\x18\x03 \x01(\tR\x05grade\"m\n" +
 	"\vImprintView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12\x12\n" +

@@ -359,6 +359,9 @@ export const vi = {
     toJudgment: "Vào Phán xét",
     judgmentRealm: "Cõi giới",
     forcedGate: "Không thể chọn nữa: vòng luân hồi cuốn bạn đi.",
+    // The Afterlife Record (Hành trạng) grades a chosen Gate: a better Afterlife gives more and better options.
+    record: "Hành trạng",
+    recordGrades: { low: "kém", middle: "bình thường", high: "tốt" } as Record<string, string>,
     dissolvedTitle: "Linh hồn đã tan biến",
     newSoul: "Bắt đầu Linh hồn mới",
     abidedTitle: "Linh hồn đã an trú",

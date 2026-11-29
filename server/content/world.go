@@ -18,6 +18,8 @@ import (
 var (
 	FaithIDs    = []string{"christian", "muslim", "hindu", "buddhist", "folk", "jewish", "none", "other"}
 	StandingIDs = []string{"free", "slave", "serf", "caste", "persecuted"}
+	// Temperaments are the inborn dispositions of a Life (drawn at birth, or set by a Rebirth Gate option).
+	Temperaments = []string{"calm", "curious", "outgoing", "steadfast", "cautious", "impetuous"}
 )
 
 const sharesTolerance = 1e-6

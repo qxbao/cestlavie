@@ -88,6 +88,7 @@ type Env struct {
 	Soul            map[string]int  `expr:"soul"`     // Cosmology stats by id, in the Afterlife
 	Role            string          `expr:"role"`     // the Afterlife Role held ("" if none)
 	Rank            string          `expr:"rank"`     // the rank id in that Role
+	Peak            int             `expr:"peak"`     // the highest rank number (1 = bottom) reached this Afterlife, 0 without a Role
 	Kalpa           int             `expr:"kalpa"`    // the Soul's Kalpa (1 = the first; an Anomaly of a former Kalpa needs more)
 	Unrest          float64         `expr:"unrest"`   // unrest the World Line adds to the Territory–year (0 without a scenario)
 	Occupation      string          `expr:"occupation"`

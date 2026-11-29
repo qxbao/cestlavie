@@ -54,6 +54,7 @@ type GateOption struct {
 // death) holds exactly one random option.
 type Gate struct {
 	Forced  bool         `json:"forced"`
+	Grade   string       `json:"grade"` // the Afterlife Record's grade: low, middle or high (a forced Gate is low)
 	Options []GateOption `json:"options"`
 	opts    []content.GateOption
 }
@@ -787,9 +788,13 @@ func gateOptionView(c *content.Bundle, o content.GateOption) GateOption {
 func (s *Soul) openGate(forced bool) {
 	s.stage = StageGate
 	s.grng = newRand(mix(s.seed, s.lives-1, 3))
-	opts := s.after.GateOptions()
+	grade := "low"
+	if !forced {
+		grade = s.after.Grade()
+	}
+	opts := s.after.GateOptions(grade)
 	if forced {
-		all := s.after.gateEligible()
+		all := s.after.gateEligible(grade)
 		opts = []content.GateOption{all[s.grng.IntN(len(all))]}
 	}
 	s.heir = nil
@@ -798,7 +803,7 @@ func (s *Soul) openGate(forced bool) {
 			opts = append(slices.Clone(opts), s.lineageOption())
 		}
 	}
-	g := &Gate{Forced: forced, opts: opts}
+	g := &Gate{Forced: forced, Grade: grade, opts: opts}
 	for _, o := range opts {
 		g.Options = append(g.Options, gateOptionView(s.c, o))
 	}
@@ -954,6 +959,10 @@ func (s *Soul) reborn() {
 	for k, v := range opt.Start.Stats {
 		m.Stats[k] += v
 	}
+	for k, v := range opt.Skills {
+		m.Skills[k] += v
+	}
+	m.Standing, m.Temperament, m.Gifts = opt.Standing, opt.Temperament, opt.Gifts
 	m.Memory, m.Familiar = s.memory, len(s.kin)
 	m.Kalpa, m.WorldSeed = s.kalpa, s.seed
 	if s.after != nil {

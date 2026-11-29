@@ -228,6 +228,7 @@ func (a *Afterlife) climb(y *Year) bool {
 
 func (a *Afterlife) enterRank(y *Year, event string) {
 	k := &a.role.Ranks[a.rank]
+	a.peak = max(a.peak, a.rank+1)
 	text := k.Text
 	if t := a.c.Afterlife.Texts.RankDown; event == "rank_down" && t != "" { // a demotion says so before the rank's description
 		text = fmt.Sprintf(t, k.Name) + " " + k.Text

@@ -74,6 +74,8 @@ realms:
         start: { money: -0.3 }
       - &g_scholar
         id: scholar_house
+        grade: high
+        gifts: [scholarship]
         label: Một gia đình khoa bảng ở Bắc Kỳ cuối thế kỷ XIX
         cost_text: Cái giá là một lời thề phải giữ, nặng như xiềng xích.
         when: soul.merit >= 60
@@ -82,6 +84,9 @@ realms:
         imprint: oath
       - &g_temple
         id: temple_village
+        grade: middle
+        temperament: calm
+        skills: { spirituality: 6 }
         label: Một ngôi làng có chùa cổ ở miền Bắc
         cost_text: Cái giá là một nếp sống nhiều ràng buộc lễ nghi.
         when: soul.merit >= 45
@@ -121,6 +126,7 @@ realms:
       - { id: "terrace_rest", name: "Ngồi lặng lẽ cạnh những linh hồn khác", growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
     gate_options:
       - id: homeland
+        grade: middle
         label: Một mái nhà quen thuộc ở quê cũ
         cost_text: Cái giá là nỗi nhớ những người đã khuất theo bạn suốt đời.
         when: soul.merit >= 40
@@ -160,6 +166,7 @@ realms:
       - *g_home_usa
       - &g_warm
         id: warm_home
+        grade: middle
         label: Một gia đình êm ấm ở miền Trung
         cost_text: Cái giá là nỗi sợ mất mát không bao giờ nguôi.
         when: soul.merit >= 35
@@ -232,6 +239,9 @@ realms:
         territories: [france]
         start: { happiness: -2 }
       - id: power_family
+        grade: middle
+        gifts: [persuasion]
+        temperament: impetuous
         label: Một gia đình quyền thế ở Sài Gòn
         cost_text: Cái giá là bao cặp mắt dòm ngó và những kẻ thù chưa từng gặp.
         when: soul.karma >= 50
@@ -277,6 +287,7 @@ realms:
       - { to: pure_land, kind: offer, when: "soul.merit >= 85 && soul.karma <= 20", label: "Hướng về Tịnh Độ", text: "Tiếng chuông từ phương Tây vọng đến: Tịnh Độ mở cửa đón những linh hồn đã sạch nghiệp." }
     gate_options:
       - id: fr_heaven_lyon
+        grade: middle
         label: Một gia đình khá giả ở Lyon
         cost_text: Cái giá là những kỳ vọng lớn của người lớn trong nhà.
         when: soul.merit >= 50
@@ -286,6 +297,8 @@ realms:
       - *g_scholar
       - &g_rich
         id: rich_house
+        grade: high
+        gifts: [commerce]
         label: Một gia đình giàu có ở đất Nam Kỳ
         cost_text: Cái giá là phải sống đúng với kỳ vọng của người khác.
         when: soul.merit >= 60
