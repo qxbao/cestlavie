@@ -764,6 +764,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     acknowledgeDeath: () => setDead(false),
     setPursuit: (main: string, secondary: string) => setPursuit.mutate({ main, secondary }),
     togglePause: () => setPaused((p) => !p),
+    /** Stops the clock (idempotent): the birth page holds it for as long as it shows. */
+    hold: () => setPaused(true),
     setSpeed,
   };
 }
