@@ -27,6 +27,15 @@ function pursuitLine(life: LifeView | null | undefined, main: string, second: st
   return { kind: "outcome", entries: [], decision: vi.pursuit.changed, choice, age, afterlife };
 }
 
+/** Adds years to the ledger, once each: a year a late server response delivers again is not written a second time
+ *  (seen on a slow CI runner after a purchase, where 1901's line appeared twice). */
+function withYears(feed: FeedItem[], items: Extract<FeedItem, { kind: "year" }>[]): FeedItem[] {
+  const key = (i: Extract<FeedItem, { kind: "year" }>) => `${i.lifeNo}|${i.year.realmId ?? ""}|${i.year.year}`;
+  const seen = new Set(feed.flatMap((i) => (i.kind === "year" ? [key(i)] : [])));
+  const fresh = items.filter((i) => !seen.has(key(i)) && seen.add(key(i)));
+  return fresh.length ? [...feed, ...fresh] : feed;
+}
+
 /** The entries of a year that the ledger draws: blank lines are skipped, a conversion counts. */
 const countEntries = (year: Year) => year.entries.filter((entry) => entry.text.trim() || entry.conversion).length;
 
@@ -401,7 +410,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       clock.resumedAt = null;
       shownYear.current = year.year;
       setQueue(q);
-      setFeed((f) => [...f, { kind: "year", year, lifeNo }]);
+      setFeed((f) => withYears(f, [{ kind: "year", year, lifeNo }]));
       setNotice(null);
       setShown(year);
       if (year.figures?.length) setRoster({ year: year.year, figures: year.figures });
@@ -474,7 +483,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       let nextRoster: Roster | undefined;
       let nextLiving: Figure[] | undefined;
       let nextFacts: LifeFact[] | undefined;
-      const shownItems: FeedItem[] = [];
+      const shownItems: Extract<FeedItem, { kind: "year" }>[] = [];
       for (const year of all) {
         shownItems.push({ kind: "year", year, lifeNo });
         if (year.figures?.length) nextRoster = { year: year.year, figures: year.figures };
@@ -484,7 +493,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       clock.elapsed = msPerYear;
       shownYear.current = last.year;
       setQueue(q.slice(years.length));
-      setFeed((f) => [...f, ...shownItems]);
+      setFeed((f) => withYears(f, shownItems));
       setShown(last);
       if (nextRoster) setRoster(nextRoster);
       if (nextFacts) setFacts(nextFacts);

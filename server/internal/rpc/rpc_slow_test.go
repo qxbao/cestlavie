@@ -236,9 +236,12 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 			t.Fatalf("StartLife(%v) must be rejected, got: %v", bad, err)
 		}
 	}
-	if drawn, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{})); err != nil || drawn.Msg.Life.Territory == "" || drawn.Msg.Life.BirthYear < 1850 || drawn.Msg.Life.BirthYear > 2075 {
+	drawn, err := client.StartLife(ctx, connect.NewRequest(&pb.StartLifeRequest{}))
+	if err != nil || drawn.Msg.Life.Territory == "" || drawn.Msg.Life.BirthYear < 1850 || drawn.Msg.Life.BirthYear > 2075 {
 		t.Fatalf("a default start must draw year and Territory: %v %v", drawn, err)
 	}
+	// Every Soul left behind counts against MaxRunningSouls, which workCheckpoint needs room under.
+	dropSoul(t, ctx, client, drawn.Msg.Life.LifeId)
 
 	adv, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID}))
 	if err != nil {
@@ -247,9 +250,14 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 	// Random seed: the Life may die before a decision card; retry with a new Life if so.
 	// The first card must come at age 7 or later: the Pursuit change below needs a Pursuit open at that age.
 	for tries := 0; (lastDecision(adv.Msg) == nil || adv.Msg.Years[len(adv.Msg.Years)-1].Age < 7) && tries < 200; tries++ {
-		start, _ = client.StartLife(ctx, connect.NewRequest(startReq))
+		dropSoul(t, ctx, client, lifeID)
+		if start, err = client.StartLife(ctx, connect.NewRequest(startReq)); err != nil {
+			t.Fatal(err)
+		}
 		lifeID = start.Msg.Life.LifeId
-		adv, _ = client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID}))
+		if adv, err = client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID})); err != nil {
+			t.Fatal(err)
+		}
 	}
 	dec := lastDecision(adv.Msg)
 	if dec == nil || adv.Msg.Years[len(adv.Msg.Years)-1].Age < 7 {

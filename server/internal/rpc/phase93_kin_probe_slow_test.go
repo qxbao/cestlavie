@@ -70,7 +70,11 @@ func TestPhase93ClosedSouls(t *testing.T) {
 	place.At(reborn + (died - born)).Mortality = content.NewMortality(1, 1, 1)
 	afterlifeCard := *bundle.Event(afterlifeAnomaly)
 	afterlifeCard.Realms = []string{realm}
-	bundle.Events = []*content.Event{bundle.Event("phase93_family"), bundle.Event(lifeAnomaly), &afterlifeCard}
+	family, stranger := bundle.Event("phase93_family"), bundle.Event(lifeAnomaly)
+	// KeepDraws also empties the defining (major) cards, which Events alone does not hold: a male Life born in 1950
+	// was drafted in 1969, and the service confinement held the family card back until after the fixed death year.
+	bundle.KeepDraws(func(*content.Event) bool { return false })
+	bundle.Events = []*content.Event{family, stranger, &afterlifeCard}
 	bundle.Occupations, bundle.Afterlife.Roles = nil, nil
 	bundle.Life.EventChance = 1
 	// A Life born in 1950 has its children after contraception is common, so the modern chance is the one that counts.
