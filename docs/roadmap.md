@@ -58,7 +58,6 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   - Every help-line number is unverified. Mental-health lines are missing for China, Russia and Vietnam, and sexual-violence lines for China, Russia, Vietnam and India.
   - The US assisted-dying shares are estimates.
   - The survivor-grief wording has no suicide content to attach to.
-  - The welcome contract dropped the "no sexual content with minors, no real-life instructions" line; decide whether to restore it.
 - **Vietnam history**
   - These brief figures need a human source check: the 1975 currency exchange, the April 1975 evacuation count, the Soviet contract-worker numbers and the HO departures.
   - The re-education summons cards are major but reach only Lives aged 20–55 with a military, civil or power background.
@@ -113,6 +112,14 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 **Next, in order**
 1. Phase 9c UI redesign.
 2. Phase 10 Launch per the table below.
+
+**Plan for the known limits** (agreed 2026-11-29). Each wave is one commit; small items are done in-session, not through Bint.
+- **Wave 0, measure first** (no behavior change): a `balancesim -probe` report on whether a Life that passed by another route still meets `school_exam_giveup`, the rate of `retire_forced_health` and `retire_early`, the share of northern Lives that meet `migration_1954`, how fast parents and siblings fade after the Life leaves home, and Christian circle_2 reach at large n; `make content-coverage` checks the love-and-family extensions against the arc target. Limits that measure fine are dropped; the rest move to wave 2.
+- **Wave 1, small engine fixes, one golden re-pin**: decide whether a year has a decision card before its Moments are drawn; `seen_weight` for Afterlife events and Moments; inflation measured cumulatively over several years instead of a 0.3 single-year threshold (India 1941–44); a field fact for `nursing_certificate`; the parents' trade stored at birth; `business: {open}` that cannot open writes a ledger line with the reason and contentlint warns on cards that promise one; intensive care gated on Money (user decision: a Life that cannot pay is offered a loan or goes without). Then `make balance-gates`.
+- **Wave 2, content** (draft): stroke and dementia `screenable` with a sourced screening year; `home_has` guards on events; re-education summons variants beyond military, civil and power backgrounds; a check of the land-reform majors per northern bucket; one or two interludes to lift Artist and daily-life pacing off the 2.0 floor; whatever wave 0 found off target.
+- **Wave 3, UI: folded into phase 9c** (user decision): the amount missing on an unaffordable Spend row, a content flag for the Spend second tap, owned appliances in the money panel, the "Nhìn lại" child lines left without occupation or grandchildren on purpose.
+- **Wave 4, the user only**: verify the help lines and fill the missing ones, the US assisted-dying shares and the four Vietnam history figures. The welcome contract stays without the dropped line (user decision, 2026-11-29).
+- **Wave 5, opens phase 10**: saves strand on content changes. Decision (user, 2026-11-29): the content version changes only when behavior changes (display-only edits keep it), and the binary keeps the last N behavior versions so older saves still replay; written up as an ADR before the work. Rebirth into one's own lineage and the Rebirth Gate heir gap go in the same wave.
 
 **Known gaps**
 - Rebirth into one's own lineage still reuses only its place and year. The new Life draws a fresh family.
