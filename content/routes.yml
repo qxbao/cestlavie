@@ -52,6 +52,7 @@ routes:
     label: "Xin visa việc làm sang Mỹ"
     text: "Bạn chuẩn bị hồ sơ xin sang Mỹ làm việc, kèm bằng cấp và thư giới thiệu."
     from:
+      norway: [1968]
       france: [1968]
       india: [1968]
       uk: [1968]
@@ -76,6 +77,7 @@ routes:
     label: "Sang Trung Quốc làm ăn hoặc dạy ngoại ngữ"
     text: "Bạn nghe tin ở Trung Quốc các thành phố ven biển đang cần người làm ăn và người dạy ngoại ngữ. Bạn bắt đầu tìm nơi nhận mình."
     from:
+      norway: [1992]
       france: [1979]
       india: [1979]
       uk: [1979]
@@ -91,6 +93,7 @@ routes:
     label: "Du học ở Mỹ"
     text: "Bạn nộp hồ sơ vào các trường ở Mỹ, kèm học bạ, thư giới thiệu và kết quả thi."
     from:
+      norway: [1950]
       france: [1950]
       india: [1950]
       uk: [1950]
@@ -106,6 +109,7 @@ routes:
     label: "Du học ở Anh"
     text: "Bạn nộp hồ sơ vào các trường ở Anh, kèm học bạ, thư giới thiệu và kết quả thi."
     from:
+      norway: [1994]
       france: [1973]
       india: [1948]
       usa: [1948]
@@ -358,6 +362,7 @@ routes:
     label: "Sang Pháp du học"
     text: "Bạn gom học bạ, giấy khai sinh và tiền ăn học để xin vào một trường ở Pháp. Ai cũng dặn mang theo áo ấm."
     from:
+      norway: [1994]
       vietnam: { years: [1900], when: "year <= 1954 || polity == \"rvn\" || polity == \"state_of_vietnam\" || year >= 1990" }
       china: [1979]
       india: [1990]
@@ -429,6 +434,192 @@ routes:
       india: [1980]
       vietnam: [1990]
 
+  # Norway–US mass emigration: Norwegian Historical Population Register and the US census research in NBER 32035.
+  - id: norway_american_crossing
+    to: usa
+    kind: resettlement
+    ages: [16, 65]
+    then: abroad_arrive
+    label: "Xuống tàu sang Mỹ lập nghiệp"
+    text: "Trong thư gửi về, người đi trước chỉ cho bạn cách tìm đường tới vùng Trung Tây nước Mỹ. Bạn mua vé hạng rẻ nhất rồi khâu địa chỉ vào lớp lót áo."
+    from:
+      norway: [1850, 1920]
+
+  # Roddvik, Leick and Roddvik document fishing settlers and entrepreneurs on the Kola coast before World War I.
+  - id: norway_kola_settlement
+    to: russia
+    kind: resettlement
+    ages: [18, 60]
+    then: abroad_arrive
+    label: "Sang bờ biển Kola theo nghề cá"
+    text: "Một người quen đã dựng nhà bên bờ biển Kola rủ bạn sang. Bạn gói lưới và đồ nghề, chừa chỗ để mang theo ít lương thực."
+    from:
+      norway: [1880, 1914]
+
+  # Tevlina's archival study identifies the February 1920 evacuation from Arkhangelsk to Tromsø.
+  - id: white_sea_refugee_norway
+    to: norway
+    kind: resettlement
+    ages: [16, 120]
+    then: abroad_arrive
+    label: "Rời vùng Biển Trắng sang Na Uy lánh nạn"
+    text: "Ngoài bến cảng, người ta chuyền tay nhau tin có tàu sắp rời đi. Bạn mang theo một túi đồ nhỏ, đủ để tự xách lúc chen lên cầu tàu."
+    from:
+      russia: [1920, 1920]
+
+  # Statistics Norway report 2023/45 documents the 1975–1995 Vietnamese refugee cohort resettled in Norway.
+  - id: vietnam_refugee_norway
+    to: norway
+    kind: resettlement
+    ages: [16, 120]
+    then: abroad_arrive
+    label: "Nhận chỗ định cư ở Na Uy"
+    text: "Sau những ngày chờ xét hồ sơ, bạn được báo có chỗ định cư ở Na Uy. Bạn hỏi lại tên nơi sẽ đến để viết một lá thư báo tin về."
+    from:
+      vietnam_south: [1975, 1995]
+      vietnam_south_central: [1975, 1995]
+
+  # The EEA Agreement took effect in 1994. Existing UK free movement ended in 2020.
+  - id: norway_eea_work
+    to: norway
+    kind: work
+    ages: [18, 65]
+    then: abroad_arrive
+    label: "Sang Na Uy làm việc theo diện đi lại tự do"
+    text: "Một nơi ở Na Uy nhận bạn vào làm. Bạn lo chỗ ở cho mấy tuần đầu và hỏi xem phải đăng ký cư trú ở đâu."
+    from:
+      france: [1994]
+      uk: [1994, 2020]
+
+  # UK Immigration (European Economic Area) Order 1994 and the end of the Brexit transition in 2020.
+  - id: norway_uk_eea_work
+    to: uk
+    kind: work
+    ages: [18, 65]
+    then: abroad_arrive
+    label: "Sang Anh làm việc theo diện đi lại tự do"
+    text: "Bạn nhận một lời mời làm việc ở Anh rồi dành buổi tối tìm phòng trọ gần chỗ làm."
+    from:
+      norway: [1994, 2020]
+
+  # France applies EEA free movement to Norwegian workers from 1994.
+  - id: norway_france_eea_work
+    to: france
+    kind: work
+    ages: [18, 65]
+    then: abroad_arrive
+    label: "Sang Pháp làm việc theo diện đi lại tự do"
+    text: "Nơi tuyển dụng gửi cho bạn bản hợp đồng bằng tiếng Pháp. Bạn nhờ người đọc kỹ giùm, nhất là những dòng về lương và giờ làm."
+    from:
+      norway: [1994]
+
+  # UDI skilled-worker permits require relevant training and a job offer. SSB 09201 records all six origin flows.
+  - id: norway_skilled_work
+    to: norway
+    kind: work
+    ages: [18, 65]
+    then: abroad_visa
+    when: 'held.trade_certificate || held.nursing_certificate || facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Xin giấy phép sang Na Uy làm việc"
+    text: "Một nơi ở Na Uy gửi thư nhận bạn vào làm. Bạn nộp thư cùng bằng cấp và giấy tờ chứng minh mình đã làm nghề này."
+    from:
+      usa: [2005]
+      russia: [2005]
+      india: [2005]
+      china: [2005]
+      vietnam: [2005]
+      uk: [2021]
+
+  # UDI study permits require admission and means of support. SSB's migration history records these student flows.
+  - id: study_norway
+    to: norway
+    kind: education
+    ages: [18, 40]
+    weight: 0.6
+    then: abroad_visa
+    when: 'held.school_certificate || facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Nộp hồ sơ du học ở Na Uy"
+    text: "Trường báo đã nhận bạn. Trong danh sách giấy tờ xin cư trú còn thiếu phần chứng minh bạn có thể tự trang trải trong thời gian đi học."
+    from:
+      usa: [1950]
+      russia: [1992]
+      china: [1990]
+      india: [2005]
+      vietnam: [2005]
+      uk: [2021]
+
+  # The UK Skilled Worker system has applied to newly arriving Norwegian workers since 2021.
+  - id: norway_uk_skilled_work
+    to: uk
+    kind: work
+    ages: [18, 65]
+    then: abroad_visa
+    when: 'held.trade_certificate || held.nursing_certificate || facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Xin thị thực sang Anh làm việc"
+    text: "Nơi nhận bạn ở Anh gửi thông tin bảo lãnh. Bạn đối chiếu từng dòng với hợp đồng trước khi gửi hồ sơ xin thị thực."
+    from:
+      norway: [2021]
+
+  # SSB 09201 records this small modern flow. The host employer needs work authorisation in Russia.
+  - id: norway_russia_work
+    to: russia
+    kind: work
+    ages: [21, 60]
+    then: abroad_visa
+    when: 'held.trade_certificate || facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Xin sang Nga làm việc theo hợp đồng"
+    text: "Một đơn vị ở Nga gửi thư mời làm việc có thời hạn. Bạn nhờ họ xác nhận ai sẽ lo giấy phép và chỗ ở trong những tuần đầu."
+    from:
+      norway: [2005]
+
+  # SSB 09201 records moves to India. Its employment visa requires an appointment letter and terms of employment.
+  - id: norway_india_work
+    to: india
+    kind: work
+    ages: [21, 60]
+    then: abroad_visa
+    when: 'held.trade_certificate || facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Xin sang Ấn Độ làm việc theo hợp đồng"
+    text: "Nơi nhận bạn ở Ấn Độ gửi thư bổ nhiệm. Bạn nộp kèm hợp đồng ghi rõ sẽ làm ở đâu và trong bao lâu."
+    from:
+      norway: [2005]
+
+  # SSB 09201 records moves to Vietnam. Vietnam's work permit covers foreign experts and company transfers.
+  - id: norway_vietnam_work
+    to: vietnam_south
+    kind: work
+    ages: [21, 60]
+    then: abroad_visa
+    when: 'held.trade_certificate || facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Xin sang Việt Nam làm việc theo hợp đồng"
+    text: "Nơi nhận bạn ở miền Nam Việt Nam nhờ gửi bản dịch bằng cấp và giấy xác nhận kinh nghiệm để làm hồ sơ xin giấy phép."
+    from:
+      norway: [2005]
+
+  # The Norwegian Embassy and Innovation Norway document longstanding Norwegian offices and work in Hanoi.
+  - id: norway_hanoi_work
+    to: vietnam_north
+    kind: work
+    ages: [21, 60]
+    then: abroad_visa
+    when: 'held.trade_certificate || facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Xin sang Hà Nội làm việc theo hợp đồng"
+    text: "Văn phòng ở Hà Nội cần người sang làm cùng nhóm tại chỗ. Bạn hỏi họ phải gửi những gì để xin giấy phép."
+    from:
+      norway: [2005]
+
+  # Nha Trang University documents sustained Norwegian fisheries research and training partnerships since 1996.
+  - id: norway_nha_trang_work
+    to: vietnam_south_central
+    kind: work
+    ages: [24, 65]
+    then: abroad_visa
+    when: 'facts.edu in ["bachelor", "master", "doctorate"]'
+    label: "Sang Nha Trang làm việc với nhóm nghiên cứu thủy sản"
+    text: "Một nhóm nghiên cứu ở Nha Trang mời bạn sang làm cùng. Bạn gửi hồ sơ chuyên môn để trường lo thủ tục cho thời gian làm việc ở đó."
+    from:
+      norway: [2005]
+
 # Flow index (0-1, rough) of migrants from an origin to a destination, by the first year of each span; the latest
 # span that has begun holds. A relative weight between pairs, not a count. Sources: UN DESA International Migrant
 # Stock 2020 (origin x destination, 1990-2020) for the recent spans; for earlier ones the national histories of each
@@ -437,18 +628,21 @@ routes:
 # Chinese Exclusion Act of 1882). See docs/data-sources.md.
 flows:
   vietnam:
+    norway: { 1975: 0.4, 1978: 0.6, 1983: 0.35, 1996: 0.15, 2005: 0.15, 2015: 0.10, 2025: 0.10 }
     france: { 1900: 0.15, 1915: 0.9, 1920: 0.2, 1946: 0.3, 1955: 0.15, 1975: 0.9, 1991: 0.3, 2010: 0.25 }
     russia: { 1955: 0.4, 1981: 0.9, 1992: 0.5, 2010: 0.2 }
     usa: { 1975: 1.0, 2000: 0.9 }
     uk: { 1990: 0.15, 2010: 0.2 }
     china: { 1991: 0.15 }
   china:
+    norway: { 1990: 0.05, 2005: 0.25, 2015: 0.25, 2025: 0.15 }
     france: { 1919: 0.5, 1922: 0.05, 1950: 0.01, 1979: 0.1, 2000: 0.25 }
     usa: { 1850: 0.4, 1883: 0.02, 1909: 0.1, 1950: 0.02, 1979: 0.6, 2000: 1.0 }
     uk: { 1979: 0.3, 2000: 0.5 }
     russia: { 1950: 0.5, 1961: 0.05, 1990: 0.3 }
     vietnam_south: { 1850: 0.8, 1950: 0.05 }
   india:
+    norway: { 2005: 0.15, 2015: 0.35, 2025: 0.30 }
     france: { 1990: 0.03, 2000: 0.05 }
     uk: { 1870: 0.2, 1948: 1.0, 1971: 0.6, 2000: 0.7 }
     vietnam_south: { 1870: 0.2, 1955: 0.01 }
@@ -456,25 +650,39 @@ flows:
     russia: { 1960: 0.05 }
     china: { 1979: 0.03 }
   russia:
+    norway: { 1920: 0.10, 1921: 0.05, 1992: 0.15, 2005: 0.30, 2015: 0.20, 2025: 0.10 }
     france: { 1850: 0.05, 1919: 0.8, 1931: 0.1, 1945: 0.01, 1992: 0.15 }
     usa: { 1881: 0.8, 1925: 0.02, 1989: 0.6, 2000: 0.4 }
     uk: { 1992: 0.2 }
     china: { 1988: 0.05 }
   uk:
+    norway: { 1994: 0.25, 2005: 0.35, 2015: 0.35, 2025: 0.35 }
     france: { 1850: 0.1, 1973: 0.3, 2000: 0.4, 2021: 0.2 }
     usa: { 1850: 1.0, 1950: 0.6 }
     china: { 1850: 0.1, 1950: 0.01, 1979: 0.05 }
     india: { 1850: 0.6, 1948: 0.05 }
     vietnam_south: { 2000: 0.05 }
   usa:
+    norway: { 1950: 0.10, 1990: 0.20, 2005: 0.35, 2015: 0.35, 2025: 0.35 }
     france: { 1850: 0.05, 1919: 0.15, 1946: 0.1 }
     uk: { 1946: 0.3 }
     china: { 1850: 0.1, 1950: 0.01, 1979: 0.05 }
     vietnam_south: { 2000: 0.08 }
   france:
+    norway: { 1994: 0.15, 2005: 0.20, 2015: 0.25, 2025: 0.30 }
     vietnam_south: { 1862: 0.4, 1955: 0.01 }
     usa: { 1850: 0.15, 1925: 0.05, 1946: 0.2, 1990: 0.3 }
     uk: { 1946: 0.05, 1973: 0.3, 2000: 0.6, 2021: 0.3 }
     russia: { 1850: 0.08, 1915: 0.005, 1992: 0.02 }
     india: { 1850: 0.04, 1955: 0.002 }
     china: { 1850: 0.06, 1950: 0.005, 1979: 0.03 }
+  norway:
+    usa: { 1850: 0.65, 1866: 0.90, 1874: 0.40, 1880: 1.0, 1894: 0.45, 1903: 0.85, 1915: 0.35, 1921: 0.15, 1950: 0.20, 2005: 0.30, 2015: 0.30, 2025: 0.30 }
+    russia: { 1880: 0.10, 1915: 0.05, 2005: 0.10, 2015: 0.10, 2025: 0.05 }
+    uk: { 1994: 0.30, 2005: 0.35, 2015: 0.35, 2025: 0.30 }
+    france: { 1994: 0.10, 2005: 0.15, 2015: 0.15, 2025: 0.15 }
+    china: { 1992: 0.10, 2005: 0.10, 2015: 0.10, 2025: 0.05 }
+    india: { 2005: 0.05, 2015: 0.20, 2025: 0.15 }
+    vietnam_south: { 2005: 0.05, 2015: 0.05, 2025: 0.05 }
+    vietnam_north: { 2005: 0.03 }
+    vietnam_south_central: { 2005: 0.02 }
