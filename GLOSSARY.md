@@ -136,6 +136,14 @@ _Avoid_: location, home
 A concrete job a Life holds within a Pursuit, with a rank ladder; sets income and which cards can appear at each rank.
 _Avoid_: career, class, profession (as the system name)
 
+**Office** (Chức vụ):
+A position of state power above any Occupation (a provincial governor, a minister, a general, a head of state or party), held on a ladder that only opens once a Life tops a civil, military or corrupt Occupation, or comes in with a successful revolution. Its titles and the way up (election, party appointment or imperial court) depend on Territory and period.
+_Avoid_: post, political rank, career rank
+
+**Coup** (Đảo chính):
+An attempt by an Office holder to seize the top Office by force; success puts the Life in power, failure usually costs its freedom or its life.
+_Avoid_: putsch, takeover
+
 **Credential** (Văn bằng):
 A diploma, exam degree or certificate that opens some Occupations or ranks; valid only in the eras and Territories that recognise it.
 _Avoid_: degree (as the general term), certificate
