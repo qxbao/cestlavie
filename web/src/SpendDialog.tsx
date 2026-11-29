@@ -73,6 +73,9 @@ function usefulness(option: Option) {
 
 const groupAffordable = (group: Group) => group.options.some(({ option }) => option.affordable);
 const groupScore = (group: Group) => Math.max(...group.options.map(({ option }) => usefulness(option)));
+/** A free row (look for another job, try the dream job, look for a business): no stat effects to rank it by, so it
+ *  always leads the list instead of sinking under "Xem thêm". */
+const groupFree = (group: Group) => group.options.every(({ option }) => priceOf(option, "").free);
 const isPlan = (option: Option) => "plan" in option && option.plan;
 
 /** Exact deltas of an option, then its own hint (a plan row's promise). */
@@ -305,10 +308,11 @@ export function SpendDialog({
   // overflow past FEATURED go under "Xem thêm".
   const purchases = groupOptions(options.filter((option) => !WAYS_OF_LIVING.has(option.kind)));
   const ways = groupOptions(options.filter((option) => WAYS_OF_LIVING.has(option.kind)));
-  const featured = purchases
-    .filter((group) => groupAffordable(group) && !HOLDING_KINDS.has(group.options[0]?.option.kind ?? ""))
-    .sort((a, b) => groupScore(b) - groupScore(a))
-    .slice(0, FEATURED);
+  const leading = purchases.filter((group) => groupAffordable(group) && !HOLDING_KINDS.has(group.options[0]?.option.kind ?? ""));
+  const featured = [
+    ...leading.filter(groupFree),
+    ...leading.filter((group) => !groupFree(group)).sort((a, b) => groupScore(b) - groupScore(a)).slice(0, FEATURED),
+  ];
   const more = purchases.filter((group) => !featured.includes(group));
   const rows = (groups: Group[]) => (
     <ul className="space-y-2">
