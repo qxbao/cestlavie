@@ -175,7 +175,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
           {run.scene && run.stage === "judgment" && life.legacy && <LegacyPanel legacy={life.legacy} />}
           {work && (
             <div className={`panel px-4 py-3 ${active === "feed" ? "" : "hidden lg:block"}`}>
-              <FocusChips work={work} age={age} place={place} auto={run.auto} busy={run.busy || !!investmentCard} onFocus={run.setFocus} />
+              <FocusChips work={work} age={age} place={place} auto={run.auto} locked={!!investmentCard} pending={run.pendingFocus} onFocus={run.setFocus} />
             </div>
           )}
           <div className={active === "feed" ? "" : "hidden lg:block"}>

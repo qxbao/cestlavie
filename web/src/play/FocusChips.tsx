@@ -30,11 +30,16 @@ function contextLine(work: WorkView, place?: string): string {
  * "Năm nay dồn sức cho": the context line, then one compact chip per Focus on offer at this age, each with its
  * effect hints (see content/focuses.yml). Babies get a sentence instead of chips.
  */
-export function FocusChips({ work, age, place, auto, busy, onFocus }: {
-  work: WorkView; age: number; place?: string; auto?: boolean; busy: boolean; onFocus: (id: string) => void;
+export function FocusChips({ work, age, place, auto, locked, pending, onFocus }: {
+  work: WorkView; age: number; place?: string; auto?: boolean;
+  /** Only an open investment card locks the chips; a request in flight does not (the pick waits for it). */
+  locked: boolean;
+  /** The Focus on its way to the server, shown as chosen at once. */
+  pending?: string;
+  onFocus: (id: string) => void;
 }) {
   const options = work.focusOptions ?? [];
-  const value = work.focus || "balanced";
+  const value = pending || work.focus || "balanced";
   return (
     <div role="group" aria-label={vi.work.focus} className="space-y-2">
       <div>
@@ -48,7 +53,7 @@ export function FocusChips({ work, age, place, auto, busy, onFocus }: {
             const hint = optionHint(option)
               || (option.default ? focusStrings.neutralHint : option.id === "work" ? focusStrings.needsJob : "");
             return (
-              <button key={option.id} type="button" className="focus-chip" aria-pressed={value === option.id} disabled={busy}
+              <button key={option.id} type="button" className="focus-chip" aria-pressed={value === option.id} disabled={locked}
                 onClick={() => onFocus(option.id)}>
                 <span className="text-sm font-semibold leading-tight">{option.name}</span>
                 {hint && <small>{hint}</small>}

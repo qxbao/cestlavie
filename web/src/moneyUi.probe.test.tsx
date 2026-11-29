@@ -305,6 +305,29 @@ test.each([
   expect(actOnWork).toHaveBeenCalledWith(expect.objectContaining({ action: "focus", target: expect.stringMatching(target), atYear: year }));
 });
 
+// On a real network a request takes a few hundred milliseconds. A Focus picked while another one is still on its way is
+// shown as chosen at once, the chips stay usable, and the pick is sent once the first answer is in.
+test("trọng tâm khi mạng chậm: a second pick during a pending request is kept and sent after it", async () => {
+  const { actOnWork } = await openRun();
+  let release = () => {};
+  const firstAnswer = actOnWork.getMockImplementation()!;
+  actOnWork.mockImplementationOnce((request) => new Promise((resolve) => { release = () => resolve(firstAnswer(request)); }));
+  await tick(yearMs / 2);
+  const chip = (name: string) => screen.getByRole("button", { name: new RegExp(`^${name}`, "u") });
+  fireEvent.click(chip("Sức khỏe"));
+  await tick(20);
+  fireEvent.click(chip("Sở thích"));
+  await tick(20);
+  expect((chip("Sở thích") as HTMLButtonElement).disabled).toBe(false);
+  expect(chip("Sở thích").getAttribute("aria-pressed")).toBe("true");
+  expect(actOnWork).toHaveBeenCalledTimes(1);
+  release();
+  await tick(20);
+  await tick(20);
+  expect(actOnWork).toHaveBeenCalledTimes(2);
+  expect(actOnWork).toHaveBeenLastCalledWith(expect.objectContaining({ action: "focus", target: "hobby" }));
+});
+
 test.each([
   ["tiền âm phủ", "underworld", "ten_courts", "Thập Điện Diêm Vương", "Tiền âm phủ", 3_200_000_000n, /3[.,]2\s*t[ỉỷ]|3\D?200\D?000\D?000/iu],
   ["đồng obol", "christianity", "purgatory", "Luyện Ngục", "Đồng obol", 17n, /\b17\b/u],

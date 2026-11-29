@@ -112,6 +112,10 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const [spendingOpen, setSpendingOpen] = useState(false);
   // The menu holds the year clock and auto mode while it is open, so no card opens over it mid-click.
   const [menuOpen, setMenuOpen] = useState(false);
+  // A Focus the player picked while a request was in flight: sent as soon as nothing else is (an Advance still in
+  // flight would bring years simulated with the old Focus), and shown as chosen meanwhile.
+  const [wantedFocus, setWantedFocus] = useState<{ lifeId: string; target: string } | null>(null);
+  const sentFocus = useRef<{ lifeId: string; target: string } | null>(null);
   const [speed, setSpeed] = useState<Speed>(1);
   // The shown year is in progress: begun, its lines being revealed one by one, not yet at its end.
   const [yearOpen, setYearOpenState] = useState(false);
@@ -332,6 +336,10 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         action,
         target,
       }),
+    // Once the server has answered a Focus, the chips show its view again (the pick, or the old Focus on an error).
+    onSettled: (_res, _err, { action, target }) => {
+      if (action === "focus") setWantedFocus((w) => (w?.target === target ? null : w));
+    },
     onSuccess: (res, { action, target }) => {
       if (res.outcome.length) setFeed((f) => [...f, { kind: "outcome", entries: res.outcome }]);
       setLife(res.life ?? null);
@@ -367,6 +375,13 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   // could be shown after at_year and then silently replaced.
   const controlBusy = choose.isPending || setPursuit.isPending || actOnWork.isPending || advance.isPending;
   const lifeId = life?.lifeId;
+  const sendFocus = actOnWork.mutate;
+  const wanted = wantedFocus?.lifeId === lifeId ? wantedFocus : null;
+  useEffect(() => {
+    if (!wanted || controlBusy || sentFocus.current === wanted) return;
+    sentFocus.current = wanted;
+    sendFocus({ action: "focus", target: wanted.target });
+  }, [wanted, controlBusy, sendFocus]);
   const lifeNo = life?.livesLived ?? 0;
   const decisionNo = life?.decisionNo;
   const failedAdvance = advance.isError ? advance.variables : undefined;
@@ -618,6 +633,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     /** What the last purchase did, shown in the dialog until it is reopened. */
     spendOutcome: (choose.variables?.spend && choose.data?.outcome) || [],
     workError: actOnWork.isError,
+    /** The Focus on its way to the server (picked, or sent and not yet answered): the chips show it as chosen. */
+    pendingFocus: wanted?.target ?? (actOnWork.isPending && actOnWork.variables?.action === "focus" ? actOnWork.variables.target : undefined),
     busy: start.isPending || resume.isPending || controlBusy,
     pursuitBusy: controlBusy || skipping,
     error: start.error ?? resume.error ?? advance.error ?? (choose.variables?.spend ? null : choose.error) ?? setPursuit.error,
@@ -640,7 +657,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     spend: (choiceId: string) => choose.mutate({ choiceId, spend: true }),
     acceptJob: (target: string) => actOnWork.mutate({ action: "accept", target }),
     searchForWork: () => actOnWork.mutate({ action: "search" }),
-    setFocus: (target: string) => actOnWork.mutate({ action: "focus", target }),
+    setFocus: (target: string) => { if (lifeId) setWantedFocus({ lifeId, target }); },
     /** Leave the death screen for the Judgment scene. */
     acknowledgeDeath: () => setDead(false),
     setPursuit: (main: string, secondary: string) => setPursuit.mutate({ main, secondary }),
