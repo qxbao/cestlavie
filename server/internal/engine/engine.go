@@ -223,6 +223,7 @@ type Life struct {
 	used            map[string]bool
 	drawTerr        string            // the Territory drawEvents was built for
 	drawEvents      []*content.Event  // the Life cards the random draw may take in drawTerr (see drawPool)
+	drawPassages    []*content.Event  // the passage cards among drawEvents, in content order
 	momentLast      map[string]int    // the Life year each Moment was last drawn (see moments.go)
 	momentSig       map[string]string // the state signature when each Moment was last drawn (repetition control)
 	seenBefore      map[string]bool   // card ids the Soul met in earlier Lives (drawn less often, see repetition.go)
@@ -831,10 +832,13 @@ func (l *Life) pickEvent() *content.Event {
 // them all; the pool only spares each year a scan over thousands of cards that can never qualify.
 func (l *Life) drawPool() []*content.Event {
 	if l.drawEvents == nil || l.drawTerr != l.terr.ID {
-		l.drawTerr, l.drawEvents = l.terr.ID, make([]*content.Event, 0, len(l.c.Events))
+		l.drawTerr, l.drawEvents, l.drawPassages = l.terr.ID, make([]*content.Event, 0, len(l.c.Events)), nil
 		for _, e := range l.c.Events {
 			if !e.DebtDecision && !e.Planned && len(e.Realms) == 0 && e.ID != content.JobOfferID && e.InTerritory(l.terr.ID) {
 				l.drawEvents = append(l.drawEvents, e)
+				if e.Salience == content.SaliencePassage {
+					l.drawPassages = append(l.drawPassages, e)
+				}
 			}
 		}
 	}
@@ -884,7 +888,8 @@ func (l *Life) pickMajor(env any, jobID, place string) *content.Event {
 // pickPassage takes the first eligible passage card (Salience "passage") in content order, nil when none is. It draws
 // nothing from the RNG: passages are certain, so their windows and conditions alone decide when they come.
 func (l *Life) pickPassage(env any, jobID, place string) *content.Event {
-	for _, e := range l.c.Passages() {
+	l.drawPool()
+	for _, e := range l.drawPassages {
 		if l.drawable(e, env, jobID, place) {
 			return e
 		}
