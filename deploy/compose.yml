@@ -6,6 +6,8 @@ services:
     environment:
       DATABASE_URL: postgres://cestlavie:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}@postgres:5432/cestlavie?sslmode=disable
       PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Set PUBLIC_ORIGIN}
+      # /metrics on the container loopback only (docs/monitoring.md); never published.
+      METRICS_ADDR: 127.0.0.1:9090
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
       DISCORD_CLIENT_ID: ${DISCORD_CLIENT_ID:-}
