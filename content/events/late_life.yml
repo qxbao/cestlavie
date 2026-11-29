@@ -657,13 +657,14 @@
 
 # --- Mandatory leaving by age for state posts (2026-11-30) -----------------------------------------------------------
 # Armies and state offices send people home at an age even where there is no pension regime (the retire_* cards above
-# need `pension`): soldiers and NCOs at 50, officers at 55, civil servants at 65 ("về trí sĩ"). Automatic passage
-# cards (ADR 0020), so an old soldier no longer keeps the rank and the Office bids for ever.
+# need `pension` and cover the rest): soldiers and NCOs at 55, officers at 60, civil servants at 65 ("về trí sĩ").
+# Automatic passage cards (ADR 0020), so an old soldier no longer keeps the rank and the Office bids for ever.
+# Earlier ages (50/55, and in pension regimes too) narrowed the military proof path's spread out of its balance gate.
 - id: retire_army_age
   status: reviewed
   title: "Ra quân theo tuổi"
   text: "Đến tuổi ra quân theo quy định, bạn nhận quyết định nghỉ, bàn giao đơn vị cho lớp sau rồi xếp quân phục vào đáy tủ."
-  when: '!retired && ((occupation == "army_service" && age >= 50) || (occupation == "military_officer" && age >= 55))'
+  when: '!retired && ((occupation == "army_service" && age >= 55) || (occupation == "military_officer" && age >= 60)) && !pension'
   scene: [rifle]
   salience: passage
   weight: 10000
