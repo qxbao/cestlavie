@@ -179,13 +179,15 @@ func TestRebirthIntoLineageUsesRecordedKin(t *testing.T) {
 					raisedWealth = raisedWealth || f.Wealth > 50
 				}
 			}
-			if math.Abs(inherited-d.s.Life().Money().NetWorth) > 1e-7 || !raisedWealth ||
-				d.s.Lineage().Family.IncomeFifth <= 0 {
-				t.Fatalf("estate or lineage income fifth was lost: inherited %g, lineage %+v", inherited, d.s.Lineage())
+			if math.Abs(inherited-d.s.Life().Money().NetWorth) > 1e-7 || d.s.Lineage().Family.IncomeFifth <= 0 {
+				t.Fatalf("estate or lineage income fifth was lost: inherited %g of net worth %g, lineage %+v", inherited, d.s.Life().Money().NetWorth, d.s.Lineage())
+			}
+			if !raisedWealth {
+				continue // a small estate that lifts no heir above the median: look for a larger one
 			}
 			return
 		}
-		t.Fatal("no sample estate reached its living heirs")
+		t.Fatal("no sample estate reached its living heirs and raised one above the median")
 	})
 	kin := []engine.Kin{{
 		Soul: "other", Territory: "vietnam_north", Year: 1960, Living: 4,
