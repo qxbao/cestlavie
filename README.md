@@ -45,3 +45,7 @@ The review page (dev builds only) approves a card (`status: reviewed`) or flags 
 ## Layout
 
 `server/` (engine, content, rpc, store) · `web/` · `proto/` · `content/` (YAML + schema; `content/world/` holds the generated Territory–year tables) · `tools/` (contentlint, contentreview, balancesim, worlddata). Data sources and licenses: [`docs/data-sources.md`](docs/data-sources.md).
+
+## License
+
+Code: [GNU AGPL v3.0 or later](LICENSE). Game content (`content/`), art (`web/src/scene/atlas/`, `web/public/`) and player-facing text: [CC BY-NC-SA 4.0](LICENSE-CONTENT.md). Third-party data and fonts: [`NOTICE`](NOTICE).
