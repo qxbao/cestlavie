@@ -2,13 +2,13 @@
 # Historical anchors are sourced in the briefs. The 2042 flood planning scene is speculative.
 
 - id: major_norway_1850_rail
-  status: draft
+  status: reviewed
   brief: norway/1850-1900
   salience: major
   once: true
   scene: [western_street, day]
   title: "Chuyến tàu qua Eidsvoll"
-  text: "Năm 1854, tuyến Hovedbanen mở cửa. Báo in hình đầu máy đen sì, còn người từng quen đi xe ngựa đã bắt đầu tính quãng đường theo giờ tàu."
+  text: "Năm 1854, tuyến Hovedbanen khai trương. Báo in hình đầu máy đen sì, còn người từng quen xe ngựa đã bắt đầu tính quãng đường theo giờ tàu."
   when: "year == 1854 && age >= 7"
   weight: 1
   choices:
@@ -16,7 +16,7 @@
       label: "Đến xem chuyến tàu đầu"
       outcomes:
         - weight: 1
-          text: "Tiếng còi làm đám đông giật mình. Khi đoàn toa khuất sau khúc ngoặt, bạn vẫn còn nghe ray rung dưới đất."
+          text: "Tiếng còi làm đám đông giật mình. Khi đoàn tàu khuất sau khúc ngoặt, bạn vẫn còn nghe ray rung dưới đất."
           effects: { happiness: 2 }
     - id: b
       label: "Hỏi giá gửi một kiện hàng"
@@ -26,13 +26,13 @@
           skills: { scholarship: 2 }
 
 - id: major_norway_1900_occupation
-  status: draft
+  status: reviewed
   brief: norway/1900-1945
   salience: major
   once: true
   sensitive: true
   scene: [western_street, night]
-  title: "Ngày nghe tin quân Đức tiến vào"
+  title: "Tin quân Đức tiến vào"
   text: "Tháng Tư năm 1940, tin Đức Quốc xã tấn công Na Uy truyền từ đài đến từng cửa hiệu. Buổi sáng người ta còn xếp hàng mua bánh, buổi chiều đã có người tìm chỗ lánh."
   when: "year == 1940 && age >= 8 && polity == \"norway_occupation\""
   weight: 1
@@ -41,7 +41,7 @@
       label: "Gõ cửa báo cho hàng xóm"
       outcomes:
         - weight: 1
-          text: "Bạn gặp một người vẫn đang sửa giày bên cửa sổ, chưa hay tin. Hai bên hẹn lát nữa sang kiểm tra xem nhau có cần gì không."
+          text: "Bạn gặp người hàng xóm vẫn ngồi sửa giày bên cửa sổ, chưa hay tin. Hai bên dặn nhau lát nữa sang xem có cần giúp gì không."
           effects: { relations: 2, happiness: -2 }
     - id: b
       label: "Về thu xếp giấy tờ và đồ ấm"
@@ -51,14 +51,14 @@
           effects: { happiness: -1 }
 
 - id: major_norway_1945_liberation
-  status: draft
+  status: reviewed
   brief: norway/1945-1975
   salience: major
   once: true
   sensitive: true
   scene: [western_street, day]
   title: "Cờ trở lại bên cửa sổ"
-  text: "Tháng Năm năm 1945, tin quân Đức đầu hàng lan khắp Na Uy. Những lá cờ được mở ra bên cửa sổ, còn nhiều gia đình vẫn chưa biết khi nào người đi xa mới về."
+  text: "Tháng Năm năm 1945, tin quân Đức đầu hàng lan khắp Na Uy. Cờ treo rợp bên các khung cửa sổ, nhưng nhiều gia đình vẫn chưa biết khi nào người đi xa mới về."
   when: "year == 1945 && age >= 6"
   weight: 1
   choices:
@@ -66,7 +66,7 @@
       label: "Ra phố cùng đoàn người"
       outcomes:
         - weight: 1
-          text: "Bạn nghe cả phố hát, có người chỉ đứng yên mà khóc. Trên đường về, lần đầu sau lâu ngày bạn thấy cửa sổ các nhà mở hết."
+          text: "Cả phố cùng hát, có người chỉ đứng lặng mà khóc. Trên đường về, lâu lắm rồi bạn mới lại thấy cửa sổ nhà nào cũng mở toang."
           effects: { happiness: 3, relations: 1 }
     - id: b
       label: "Giúp hàng xóm gửi thư báo tin"
@@ -76,13 +76,13 @@
           effects: { relations: 3 }
 
 - id: major_norway_1975_referendum
-  status: draft
+  status: reviewed
   brief: norway/1975-2000
   salience: major
   once: true
   scene: [western_street, desk]
   title: "Đêm đếm phiếu"
-  text: "Na Uy bỏ phiếu về việc gia nhập Liên minh châu Âu. Người mong vào nói chuyện tiếng nói ở châu Âu, người muốn đứng ngoài lo quyền quyết định việc đánh cá và làm ruộng."
+  text: "Na Uy bỏ phiếu về việc gia nhập Liên minh châu Âu. Người ủng hộ muốn có tiếng nói chung ở châu Âu, người muốn đứng ngoài lại lo giữ quyền tự quyết chuyện đánh cá và làm nông."
   when: "year == 1994 && age >= 12"
   weight: 1
   choices:
@@ -97,18 +97,18 @@
       label: "Ở lại nghe đài công bố kết quả"
       outcomes:
         - weight: 1
-          text: "Đài báo phe phản đối gia nhập thắng. Bạn tắt máy khi người dẫn bắt đầu đọc lại các con số, ngồi thêm một lát trong yên lặng."
+          text: "Đài báo phe phản đối đã thắng. Bạn tắt máy khi người dẫn bắt đầu đọc lại từng con số, ngồi thêm một lát trong yên lặng."
           effects: { happiness: 1 }
 
 - id: major_norway_2000_july
-  status: draft
+  status: reviewed
   brief: norway/2000-2025
   salience: major
   once: true
   sensitive: true
   scene: [western_street, rain]
   title: "Những bông hồng tháng Bảy"
-  text: "Sau các vụ tấn công ngày 22 tháng 7 ở Oslo và trên đảo Utøya, hoa và thiệp tưởng niệm được đặt ngoài quảng trường. Một người dừng trước hàng chữ viết tay, đọc đi đọc lại mà không nói gì."
+  text: "Sau các vụ tấn công ngày 22 tháng 7 ở Oslo và trên đảo Utøya, người dân đặt đầy hoa và thiệp tưởng niệm ngoài quảng trường. Một người dừng trước những dòng chữ viết tay, đọc đi đọc lại không nói một lời."
   when: "year == 2011 && age >= 10"
   weight: 1
   choices:
@@ -126,18 +126,18 @@
           effects: { relations: 3, happiness: -1 }
 
 - id: major_norway_2025_adapt
-  status: draft
+  status: reviewed
   brief: norway/2025-2075
   salience: major
   once: true
   scene: [rain, flood]
   title: "Những vạch nước trên tường"
-  text: "Sau vài trận mưa lớn, thị trấn mở nhà văn hóa để người dân xem bản đồ ngập mới. Nét xanh trên giấy chạy qua bến phà, chân cầu và cả dãy nhà từng được coi là ở đủ cao."
+  text: "Sau vài trận mưa lớn, thị trấn mở cửa nhà văn hóa cho người dân xem bản đồ ngập mới. Nét mực xanh trên giấy chạy qua bến phà, chân cầu và cả dãy nhà vốn nằm ở chỗ cao ráo."
   when: "year == 2042 && age >= 8"
   weight: 1
   choices:
     - id: a
-      label: "Đánh dấu những lối người đi bộ còn qua được"
+      label: "Đánh dấu lối đi bộ còn qua được"
       outcomes:
         - weight: 1
           text: "Bạn khoanh chỗ bậc thềm cao và cây cầu nhỏ sau trường. Nhóm lập bản đồ bổ sung cả hai vào tờ hướng dẫn phát cho khu phố."
@@ -147,6 +147,6 @@
       label: "Nghe bàn cách giữ lối xuống bến"
       outcomes:
         - weight: 1
-          text: "Bạn nghe hai phương án: làm đường vòng đi xa hơn hoặc nâng dốc ngay tại bến. Khi ra về, bạn thử đi bộ hết đoạn đường vòng người ta vừa đề nghị."
+          text: "Bạn nghe hai phương án: làm đường vòng đi xa hơn hoặc nâng dốc ngay tại bến. Khi ra về, bạn thử đi bộ hết đoạn đường vòng họ vừa nêu."
           effects: { happiness: -1 }
           skills: { scholarship: 2 }
