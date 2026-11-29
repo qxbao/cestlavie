@@ -106,7 +106,7 @@
   status: reviewed
   title: "Chứng chỉ tương đương"
   text: "Bạn chưa có tấm bằng trung học, cứ mỗi lần điền đơn xin việc lại ngắc ngứ ở ô học vấn. Gần nhà có mở lớp tối ôn thi lấy chứng chỉ tương đương."
-  when: "(facts.dropped_out || facts.edu == \"\") && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 60 && !in_school && ((territory == \"uk\" && year >= 1950) || (territory == \"usa\" && year >= 1942))"
+  when: "(facts.dropped_out || facts.edu == \"\") && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 60 && !in_school && ((territory == \"uk\" && year >= 1950) || (territory == \"usa\" && year >= 1942) || (territory == \"france\" && year >= 1956))"
   scene: [desk]
   weight: 4
   choices:
@@ -138,7 +138,7 @@
   status: reviewed
   title: "Học đại học từ xa"
   text: "Đi làm bao năm, bạn vẫn canh cánh tấm bằng đại học còn thiếu. Có hệ đào tạo từ xa cho người đi làm, học phí vừa tầm, giờ giấc lại linh hoạt."
-  when: "age >= 25 && age <= 60 && facts.edu == \"upper\" && facts.field == \"\" && !in_school && occupation != \"\" && ((territory == \"uk\" && year >= 1971) || (territory == \"china\" && year >= 1979) || (territory == \"india\" && year >= 1985) || (territory startsWith \"vietnam\" && year >= 1993) || (territory == \"russia\" && year >= 1992) || (territory == \"usa\" && year >= 1990))"
+  when: "age >= 25 && age <= 60 && facts.edu == \"upper\" && facts.field == \"\" && !in_school && occupation != \"\" && ((territory == \"uk\" && year >= 1971) || (territory == \"china\" && year >= 1979) || (territory == \"india\" && year >= 1985) || (territory startsWith \"vietnam\" && year >= 1993) || (territory == \"russia\" && year >= 1992) || (territory == \"usa\" && year >= 1990) || (territory == \"france\" && year >= 1970))"
   scene: [desk]
   weight: 3
   once: true
