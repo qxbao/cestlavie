@@ -774,7 +774,10 @@ func (l *Life) pickEvent() *content.Event {
 	if len(l.queue) > 0 {
 		id := l.queue[0]
 		l.queue = l.queue[1:]
-		if e := l.c.Event(id); e != nil && !l.skipHeavy(e.Heavy) && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) && e.StillHolds(l.env()) && l.plannedHolds(e) {
+		// A follow-up keeps the confinement rule of the draw (ADR 0015): a card not written for the cell or the
+		// barracks does not reach a Life held there.
+		if e := l.c.Event(id); e != nil && !l.skipHeavy(e.Heavy) && e.InBucket(l.terr.ID, l.year) && e.InOccupation(jobID, l.work.rank) &&
+			e.DrawableIn(l.confinement()) && e.StillHolds(l.env()) && l.plannedHolds(e) {
 			return e
 		}
 	}

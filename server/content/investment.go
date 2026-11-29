@@ -254,9 +254,14 @@ type Spend struct {
 	// family's means. After leaving home the Life pays it like any other spend.
 	Household bool `yaml:"household"`
 	when      *vm.Program
+	confine   confinement // the confinement conditions its `when` reads (ADR 0015)
 }
 
 func (s Spend) Available(env Env) bool { return matches(s.when, env) }
+
+// OpenIn reports whether a Life confined to place ("" when free) may take the spend: like the draw, a confined Life
+// gets only the rows whose `when` names its place (ADR 0015).
+func (s Spend) OpenIn(place string) bool { return s.confine.reads(place) }
 
 type Hobby struct {
 	ID       string `yaml:"id"`
@@ -420,6 +425,7 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 			bad(fmt.Errorf("spend %q: residence must be urban or rural", spend.ID))
 		}
 		spend.when = investmentCondition("spend", spend.ID, spend.When, bad)
+		spend.confine = confinementOf(spend.When)
 		if (spend.Group == "") != (spend.Variant == "") || spend.Group != "" && !ids["group:"+spend.Group] {
 			bad(fmt.Errorf("spend %q needs a group of spend_groups together with a variant", spend.ID))
 		}

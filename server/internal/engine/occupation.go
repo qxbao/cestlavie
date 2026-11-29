@@ -156,6 +156,9 @@ func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
 	if at-l.birthYear < adultAge || l.work.retired {
 		return nil, fmt.Errorf("work actions require a working-age Life")
 	}
+	if l.confinement() != "" {
+		return nil, fmt.Errorf("a confined Life holds no job board (ADR 0015)")
+	}
 	switch kind {
 	case "accept":
 		if len(l.work.offers) == 0 {

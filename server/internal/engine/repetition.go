@@ -81,7 +81,7 @@ func (l *Life) stateSignature() string {
 	}
 	s := l.stats
 	return fmt.Sprintf("%s/%d/%s/%s/%s/%t/%d/%d.%d.%d.%d.%d.%d.%d.%d", job, rank, l.main, l.second, l.residenceKind, l.money.Debt > 0, alive,
-		s.Health/25, s.Happiness/25, s.Relations/25, s.Knowledge/25, s.Power/25, s.Heat/25, s.Devotion/25, s.Renown/25)
+		s.Health/25, s.Happiness/25, s.Relations/25, s.Knowledge/25, s.Power/25, s.Heat/25, s.Devotion/25, (s.Renown+100)/25) // Renown runs -100..100: shifted so infamy and fame fall in different bands
 }
 
 // seenWeight is an Afterlife card's draw weight, lowered when the Soul met the card in an earlier Life or Afterlife.

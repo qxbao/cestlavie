@@ -437,6 +437,9 @@ func (l *Life) answerInvestment(action, kind, answer string) ([]Entry, error) {
 }
 
 func (l *Life) canSpend(def content.Spend) bool {
+	if !def.OpenIn(l.confinement()) {
+		return false
+	}
 	if def.JobSearch && !l.canSearchWork(l.money.Year) {
 		return false
 	}

@@ -251,9 +251,21 @@ func (l *Life) addFigure(role string, attachment, loyalty int) *Figure {
 	return l.meet(role, attachment, loyalty)
 }
 
+// rosterFull reports whether the roster holds figures.max living Figures. The dead stay on the roster (memory,
+// Veneration, IDs that are indexes) but no longer take a place, so a long Life can still meet people and have children.
+func (l *Life) rosterFull() bool {
+	alive := 0
+	for _, f := range l.figures {
+		if f.Alive {
+			alive++
+		}
+	}
+	return alive >= l.c.Life.Figures.Max
+}
+
 // meet adds a new Figure unless the roster is full or the Life already has a living spouse.
 func (l *Life) meet(role string, attachment, loyalty int) *Figure {
-	if len(l.figures) >= l.c.Life.Figures.Max {
+	if l.rosterFull() {
 		return nil
 	}
 	if role == content.RoleSpouse && l.hasAlive(content.RoleSpouse) {
@@ -406,7 +418,7 @@ func (l *Life) coParent(f Figure) bool {
 // canHaveChildByChoice: a living spouse or cohabiting partner, an adult Life of child-bearing age and room for
 // another child.
 func (l *Life) canHaveChildByChoice() bool {
-	if l.Age() < 16 || l.Age() > 55 || len(l.figures) >= l.c.Life.Figures.Max || !slices.ContainsFunc(l.figures, l.coParent) {
+	if l.Age() < 16 || l.Age() > 55 || l.rosterFull() || !slices.ContainsFunc(l.figures, l.coParent) {
 		return false
 	}
 	return l.children() < l.c.Life.Figures.MaxChildren
@@ -424,7 +436,7 @@ func (l *Life) children() int {
 
 // canHaveChild: a living spouse or cohabiting partner of child-bearing age, an adult Life and room for another child.
 func (l *Life) canHaveChild() bool {
-	if l.Age() < 18 || l.Age() > 55 || len(l.figures) >= l.c.Life.Figures.Max {
+	if l.Age() < 18 || l.Age() > 55 || l.rosterFull() {
 		return false
 	}
 	children := 0
@@ -446,7 +458,7 @@ func (l *Life) newChild() *Figure { return l.newChildWith(70, 80) }
 
 func (l *Life) newChildWith(attachment, loyalty int) *Figure {
 	first := l.newFigure(content.RoleChild, 0, attachment, loyalty).ID
-	if l.twinBorn(1) && len(l.figures) < l.c.Life.Figures.Max && l.children() < l.c.Life.Figures.MaxChildren {
+	if l.twinBorn(1) && !l.rosterFull() && l.children() < l.c.Life.Figures.MaxChildren {
 		second := l.newFigure(content.RoleChild, 0, attachment, loyalty)
 		second.Twin, l.figures[first-1].Twin = true, true
 	}

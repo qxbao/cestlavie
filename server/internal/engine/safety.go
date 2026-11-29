@@ -91,7 +91,12 @@ func (l *Life) planAssistedOffer(namedIn int) {
 // dieByChoice ends the Life with the cause the chosen outcome names. The death line is held back as the Life's
 // final year: Soul.advance hands it to the client like any death, so the death screen plays as usual.
 func (l *Life) dieByChoice(e Entry) []Entry {
-	l.lifeHappiness[len(l.lifeHappiness)-1] = int32(l.stats.Happiness)
+	// The year was sealed when its card stopped it; recordDeath seals it again as the death year, so the first seal
+	// is taken back and the year counts once in the Legacy happiness average.
+	last := len(l.lifeHappiness) - 1
+	l.happySum -= int(l.lifeHappiness[last])
+	l.yearsSeen--
+	l.lifeHappiness = l.lifeHappiness[:last]
 	l.pending, l.cur = nil, nil
 	y := Year{Year: l.year, Age: l.Age(), CardTerritory: l.terr.ID}
 	y = l.recordDeath(y, e.death)

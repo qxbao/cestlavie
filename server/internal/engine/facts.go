@@ -285,7 +285,7 @@ func (l *Life) firstAlive(role string) int {
 // addPartner adds a new partner or spouse unless the roster is full or the Life already has one. The sex follows
 // the content's historical shares, drawn from a stream of its own.
 func (l *Life) addPartner(role string) {
-	if len(l.figures) >= l.c.Life.Figures.Max || l.hasAlive(content.RoleSpouse) ||
+	if l.rosterFull() || l.hasAlive(content.RoleSpouse) ||
 		(role == content.RolePartner && l.hasAlive(content.RolePartner)) {
 		return
 	}
