@@ -922,6 +922,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	pick := outs[pickIdx]
 	e := Entry{EventID: eventID, Title: title, Text: pick.Text, Heavy: l.c.HeavyOf(eventID), death: pick.Death}
 	l.changeEmployment(pick.Employment, &e)
+	l.hookJoin(pick.Join, &e)
 	if credential := l.c.Credential(pick.Credential); credential != nil && credential.Recognised(env) {
 		l.grantCredential(pick.Credential, false)
 	}

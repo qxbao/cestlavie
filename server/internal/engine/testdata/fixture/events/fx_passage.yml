@@ -40,3 +40,17 @@
       outcomes:
         - weight: 1
           text: "Một năm nữa trôi qua."
+
+# A Life in the USA at 20 from 2050 is kept on in the army: the `join` hook makes it an NCO (ADR 0020 era fixture).
+- id: fx_passage_join
+  status: draft
+  title: "Ở lại quân ngũ"
+  text: "Đơn xin ở lại của bạn được duyệt."
+  when: 'age == 20 && territory == "usa" && year >= 2050'
+  salience: passage
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ký tiếp hợp đồng."
+      join: { occupation: army_service, rank: established }

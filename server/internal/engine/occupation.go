@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"cestlavie/server/content"
 )
@@ -384,6 +385,35 @@ func (l *Life) changeEmployment(effect string, entry *Entry) {
 		l.plans = append(l.plans, plan{event: content.MilestoneJobLost, year: l.year + 1})
 		entry.Text += " Bạn mất việc."
 	}
+}
+
+// hookJoin applies a `join` hook: the Life takes the Occupation at the named rank, or the highest rank below it
+// that is open to it now, as an accepted offer would. Nothing happens when the Occupation is closed to the Life.
+func (l *Life) hookJoin(h *content.JoinHook, entry *Entry) {
+	if h == nil {
+		return
+	}
+	job := l.c.Occupation(h.Occupation)
+	env := l.env()
+	if job == nil || !job.CanApply(env) {
+		return
+	}
+	rank := 0
+	for i, r := range job.Ranks {
+		if r.ID == h.Rank {
+			rank = i
+		}
+	}
+	for rank > 0 && !job.Ranks[rank].Available(env) {
+		rank--
+	}
+	if !job.Ranks[rank].Available(env) {
+		return
+	}
+	l.takeJob(job, rank, l.year)
+	name := []rune(job.Ranks[rank].Name)
+	name[0] = unicode.ToLower(name[0])
+	entry.Text += " Bạn trở thành " + string(name) + "."
 }
 
 func (l *Life) transferEmployment(year int, entry *Entry) {

@@ -512,7 +512,7 @@
 # --- Discharge ---------------------------------------------------------------------------------------------------------
 
 - id: service_discharge
-  status: reviewed
+  status: draft
   title: "Hết hạn nghĩa vụ"
   text: "Ngày cuối trong doanh trại cũng tới. Bạn bàn giao quân trang, nhận tờ giấy hoàn thành nghĩa vụ rồi bước qua cổng trại, lòng nhẹ bẫng mà vẫn bồi hồi."
   when: "facts.in_service"
@@ -530,9 +530,15 @@
     - id: stay
       label: "Nộp đơn ở lại quân ngũ"
       outcomes:
+        - weight: 3
+          text: "Đơn xin ở lại phục vụ lâu dài của bạn được duyệt. Bạn ký tiếp hợp đồng, đeo lên vai cấp hiệu mới."
+          effects: { happiness: 2, renown: 1 }
+          join: { occupation: army_service, rank: established }
+          facts: { clear: [in_service], set: [served] }
         - weight: 1
-          text: "Bạn nộp đơn xin ở lại phục vụ lâu dài. Chưa có hồi âm, bạn vẫn nhận giấy ra quân, bước khỏi cổng trại mà mắt còn ngoái nhìn lá cờ trên sân."
-          effects: { happiness: 1, renown: 1 }
+          bad: true
+          text: "Đơn xin ở lại của bạn không được duyệt vì đơn vị đã đủ quân số. Bạn nhận giấy ra quân, bước khỏi cổng trại mà mắt còn ngoái nhìn lá cờ trên sân."
+          effects: { happiness: -1, renown: 1 }
           employment: search
           facts: { clear: [in_service], set: [served] }
 

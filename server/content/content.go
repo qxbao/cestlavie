@@ -298,8 +298,11 @@ type Outcome struct {
 	// Atheism is the confirmed, deliberate rejection of every Faith: the Life ends in Dissolution.
 	Atheism    bool   `yaml:"atheism"`
 	Employment string `yaml:"employment"` // demote, dismiss or search (open the job board) for the current Occupation
-	Credential string `yaml:"credential"`
-	MoveTo     string `yaml:"move_to"` // destination Territory of a successful move
+	// Join puts the Life into an Occupation at a rank (or the highest rank below it that is open), as an accepted
+	// job offer would: a card that promises a post (a conscript kept on in the army) keeps its word.
+	Join       *JoinHook `yaml:"join"`
+	Credential string    `yaml:"credential"`
+	MoveTo     string    `yaml:"move_to"` // destination Territory of a successful move
 	// Facts sets and clears Life facts; Plan schedules a card for a later year; Pursuit sets the Pursuit;
 	// Partner adds, promotes or ends a partnership (ADR 0012).
 	Facts   *FactHook    `yaml:"facts"`
@@ -458,6 +461,12 @@ type Bundle struct {
 
 // Event looks an event up by id.
 func (b *Bundle) Event(id string) *Event { return b.byID[id] }
+
+// JoinHook is the `join` outcome hook: the Occupation and (optionally) the rank id the Life starts at.
+type JoinHook struct {
+	Occupation string `yaml:"occupation"`
+	Rank       string `yaml:"rank"`
+}
 
 // SalienceMajor is the Salience of a defining event that must reach every Life it touches.
 const SalienceMajor = "major"
@@ -744,6 +753,16 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	}
 	if o.Employment != "" && o.Employment != "demote" && o.Employment != "dismiss" && o.Employment != "search" {
 		errs = append(errs, fmt.Errorf("event %q %s: unknown employment effect %q", eventID, where, o.Employment))
+	}
+	if o.Join != nil {
+		if job := b.Occupation(o.Join.Occupation); job == nil {
+			errs = append(errs, fmt.Errorf("event %q %s: broken reference join.occupation=%q", eventID, where, o.Join.Occupation))
+		} else if o.Join.Rank != "" && !slices.ContainsFunc(job.Ranks, func(r OccupationRank) bool { return r.ID == o.Join.Rank }) {
+			errs = append(errs, fmt.Errorf("event %q %s: join.rank %q is not a rank of %q", eventID, where, o.Join.Rank, o.Join.Occupation))
+		}
+		if len(e.Realms) != 0 {
+			errs = append(errs, fmt.Errorf("event %q %s: join requires a Life card", eventID, where))
+		}
 	}
 	if o.Credential != "" && b.Credential(o.Credential) == nil {
 		errs = append(errs, fmt.Errorf("event %q %s: broken reference credential=%q", eventID, where, o.Credential))
