@@ -274,6 +274,7 @@ const (
 	ownHomeAsset         = "house" // the asset that is the Life's own home
 	ownedHousingKept     = 0.25    // the share of the housing budget an owner still pays (repairs, utilities)
 	retiredTransportKept = 0.5     // the share of the transport budget a retiree still spends
+	spendAboveFloor      = 0.75    // the share of each unit of income above the subsistence floor that is spent
 )
 
 func (l *Life) settleBudget() (entry Entry, short bool) {
@@ -305,7 +306,10 @@ func (l *Life) settleBudget() (entry Entry, short bool) {
 		return spend - (0.45*other - housing) - (0.15*other - transport)
 	}
 	floor := net(0.55 * l.market.medianIncome)
-	gross := max(0.55*l.market.medianIncome, 0.94*income)
+	// Spending grows slower than income above the floor (spendAboveFloor of each extra unit, at most 94% of income), so
+	// a better-paid Life saves a larger share: a colonel can put money aside for a bid, a founder for a business.
+	base := 0.55 * l.market.medianIncome
+	gross := max(base, min(0.94*income, base+spendAboveFloor*(income-base)))
 	spend := max(0, min(income-payment+savings, net(gross)))
 	food, other, housing, transport := needs(gross)
 	if gross > 0 && spend < net(gross) { // short of money: every line shrinks alike

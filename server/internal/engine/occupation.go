@@ -233,8 +233,8 @@ const (
 // search or referral that finds no offer the Life would take writes the line saying so instead.
 func (l *Life) jobOfferCard() (*Decision, []Entry) {
 	if l.Age() < adultAge || l.work.retired || l.confinement() != "" ||
-		!l.work.searching && (l.work.job != nil || l.year < l.work.nextOfferYear) {
-		return nil, nil
+		!l.work.searching && (l.work.job != nil || l.year < l.work.nextOfferYear || l.Age() >= l.retirement(l.year).Age) {
+		return nil, nil // nobody comes offering work past the retirement age: only a search of the Life's own does
 	}
 	ev := l.c.Event(content.JobOfferID)
 	if ev == nil {
@@ -388,6 +388,18 @@ func (l *Life) changeEmployment(effect string, entry *Entry) {
 		l.plans = append(l.plans, plan{event: content.MilestoneJobLost, year: l.year + 1})
 		entry.Text += " Bạn mất việc."
 	}
+}
+
+// leaveJobForSchool: an adult who starts full-time study (a card set the enrolment fact) leaves the job held, and
+// may come back to it later at the same rank. Evening classes and open universities are taken beside a job.
+func (l *Life) leaveJobForSchool(eventID string, entry *Entry) {
+	if l.work.job == nil || l.Age() < adultAge-1 ||
+		strings.HasPrefix(eventID, "school_open") || strings.HasPrefix(eventID, "school_back") || strings.HasPrefix(eventID, "adult_") {
+		return
+	}
+	l.resume = resumeRank{job: l.work.job.ID, rank: l.work.rank}
+	l.work = employment{}
+	entry.Text += " Bạn nghỉ việc để đi học."
 }
 
 // hookJoin applies a `join` hook: the Life takes the Occupation at the named rank, or the highest rank below it

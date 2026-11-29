@@ -969,7 +969,11 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	if pick.Then != "" {
 		l.queue = append(l.queue, pick.Then)
 	}
+	enrolled := l.facts[factEnrolled] != ""
 	l.setFacts(pick.Facts)
+	if !enrolled && l.facts[factEnrolled] != "" {
+		l.leaveJobForSchool(eventID, &e)
+	}
 	if pick.Plan != nil {
 		l.schedule(pick.Plan, l.year, eventID)
 	}

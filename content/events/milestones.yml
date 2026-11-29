@@ -12,7 +12,7 @@
 #
 
 - id: milestone_15
-  status: reviewed
+  status: draft
   title: "Ngã rẽ tuổi mới lớn"
   text: "Bạn đã lớn đến mức người nhà thôi hỏi bạn thích gì, mà bắt đầu hỏi bạn định làm gì. Con đường sắp tới còn rộng, nhưng bạn nên chọn một hướng để dồn sức."
   when: 'age >= 14 && age <= 17 && standing != "slave" && standing != "serf"'
@@ -38,6 +38,13 @@
         - weight: 1
           text: "Bạn lui tới nơi thờ tự ngày càng nhiều, lòng nhẹ bẫng lạ thường."
           pursuit: { main: faith }
+    - id: gang
+      label: "Theo đám anh chị ngoài phố"
+      outcomes:
+        - weight: 1
+          text: "Bạn bắt đầu đi theo mấy đàn anh có tiếng ngoài phố, chạy việc vặt và học luật ngầm của họ."
+          effects: { underworld: 3, heat: 1 }
+          pursuit: { main: gang }
     - id: daily
       label: "Cứ sống bình thường đã"
       outcomes:
@@ -82,7 +89,7 @@
           pursuit: { main: daily }
 
 - id: milestone_18
-  status: reviewed
+  status: draft
   title: "Tuổi trưởng thành"
   text: "Bạn bước vào tuổi trưởng thành. Cả nhà, hàng xóm và chính bạn đều đang đợi xem bạn sẽ chọn đời mình ra sao."
   when: "age >= 18 && age <= 21"
@@ -117,8 +124,9 @@
       label: "Theo con đường giang hồ"
       outcomes:
         - weight: 1
-          text: "Bạn chọn lối đi ngoài vòng pháp luật, nơi tiền đến nhanh và nợ cũng đến nhanh."
+          text: "Bạn chọn lối đi ngoài vòng pháp luật, nơi tiền đến nhanh và nợ cũng đến nhanh. Một đàn anh nhận bạn vào băng, giao cho chạy việc vặt."
           pursuit: { main: gang }
+          join: { occupation: gang_network, rank: entry }
     - id: family
       label: "Lo cho gia đình trước"
       outcomes:

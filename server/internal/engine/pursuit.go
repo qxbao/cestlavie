@@ -105,6 +105,10 @@ func (l *Life) yearly() (entries []Entry, childBorn bool) {
 	env := l.env()
 	if p := l.c.Pursuit(l.main); p == nil || !p.Available(env) {
 		l.main = l.c.DefaultPursuit().ID
+		if p != nil { // say so: the player chose that way and should know it has closed
+			out = append(out, Entry{EventID: "pursuit_lapsed", Kind: KindSystem, Tone: content.TonePlain,
+				Text: "Hướng đi " + p.Name + " đã khép lại với bạn. Từ nay bạn sống " + strings.ToLower(l.c.DefaultPursuit().Name) + "."})
+		}
 	}
 	if p := l.c.Pursuit(l.second); l.second != "" && (p == nil || !p.Available(env) || l.second == l.main) {
 		l.second = ""
