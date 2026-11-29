@@ -108,10 +108,13 @@ button.spend-option:enabled:hover { filter: brightness(1.12); }
 .spend-row[data-locked="true"], .spend-row[data-dim="true"] { opacity: 0.55; }
 .spend-dialog[data-busy="true"] button:disabled { cursor: progress; }
 .spend-row[data-dark="true"] .spend-row-title::after { content: " ·"; color: var(--color-son); font-weight: 700; }
+/* A pill names the option, then its price in a quieter tone of the same face, a clear gap apart (never run together). */
 .spend-pill {
-  font-size: 0.8125rem; padding: 0.25rem 0.75rem; border-radius: 999px;
-  border: 1px solid color-mix(in srgb, var(--skin-fg) 35%, transparent);
+  display: inline-flex; align-items: baseline; gap: 0.5rem;
+  font-size: 0.875rem; padding: 0.375rem 0.875rem; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--skin-fg) 28%, transparent);
 }
+.spend-pill-price { color: var(--skin-fg-2); font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .spend-pill:enabled:hover { filter: brightness(1.12); }
 .spend-pill[data-locked="true"] { opacity: 0.5; }
 .spend-pill[aria-pressed="true"] { background: color-mix(in srgb, var(--skin-fg) 14%, transparent); border-color: var(--skin-fg); font-weight: 600; }

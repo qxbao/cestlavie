@@ -153,7 +153,7 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
           </span>
           {(price.text || price.free) && (
             <span className="shrink-0 text-right" title={price.exact || undefined}>
-              <span className="block font-mono text-sm font-semibold tabular-nums">{price.free ? vi.money.free : price.text}</span>
+              <span className="block font-semibold tabular-nums">{price.free ? vi.money.free : price.text}</span>
               {price.real && <span className="block text-xs text-fg-2">{price.real}</span>}
             </span>
           )}
@@ -183,7 +183,7 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
                   onClick={() => onSpend(option)}
                   className="spend-pill"
                 >
-                  {working === option.choiceId ? vi.money.spendWorking : asking === option.choiceId ? vi.money.spendConfirm : <>{label}{priceText && <> <b className="font-mono tabular-nums">{priceText}</b></>}</>}
+                  {working === option.choiceId ? vi.money.spendWorking : asking === option.choiceId ? vi.money.spendConfirm : <><span>{label}</span>{priceText && <span className="spend-pill-price">{priceText}</span>}</>}
                 </button>
                 {effects && <span className="text-xs text-fg-2">{effects}</span>}
                 <Marks option={option} />
