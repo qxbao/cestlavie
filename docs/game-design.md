@@ -188,7 +188,7 @@ Settled on 2026-11-27 after comparing against the reference genre's play screen.
 | Abrahamic | Christianity (Catholic Purgatory), Islam | Christianity full, Islam thin |
 | Norse | Ásatrú (via Conversion) or Anomaly | Thin |
 | Judaism | Judaism | Thin (no Role ladder or Afterlife Money yet) |
-| Hinduism – Yamaloka and Svarga | Hinduism | Realms and Judgment (R1a); cards, a Role ladder and crossings to come (R1b, R1c) |
+| Hinduism – Yamaloka and Svarga | Hinduism | Mid (seven Realms, one Role ladder with crossings; no Afterlife Money) |
 | Atheism | — | Dissolution |
 
 ### Realms of the first Cosmologies (phase 4b)
@@ -209,6 +209,7 @@ Settled on 2026-11-27 after comparing against the reference genre's play screen.
   - folk deities (for venerated Lives of merit): earth god → village tutelary god (Thành hoàng) → mountain/river god → official of the Heavenly Court → Jade Emperor;
   - Heavenly Court (for practitioners): heavenly soldier → heavenly general → immortal official;
   - Christianity, Hell: damned soul → demon → duke of Hell → prince of Hell → Lucifer; Heaven: saved soul → guardian angel → archangel; Purgatory: penitent soul with an atonement quest line that rises;
+  - Hinduism: preta → gate guard of the southern gate → Yama's messenger (fetches the dying, crossings) → scribe under Chitragupta → chief of Yama's messengers (never Yama himself);
   - Islam (thin): Barzakh → one short ladder in Jannah and one in Jahannam; Norse (thin): Einherjar → Valkyrie; draugr in Hel.
 
 ## Cycle & meta

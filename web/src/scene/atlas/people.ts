@@ -228,6 +228,7 @@ export const roleSprites: Readonly<Record<string, RoleArt>> = {
   jahannam_cleansing: { body: mantle, badge: sprite("   t", "  trr", " rrtr", " rwrb", "  rr") },
   valkyrie_path: { body: armouredMantle, badge: sprite(" v   f", " uv f", "  vf", "  fr", " f") },
   draugr_barrow: { body: armouredMantle, badge: sprite("2    2", " 2662", " 6d26", " 62d6", "  22") },
+  yama_service: { body: mantle, badge: sprite("  rrr", " r   r", " r   r", "  rrr", "   d") },
 };
 export const rankMarkers = {
   middle: sprite("    xzzx", "   xzyyzx", "  xyzyyzyx", "   xxyyxx"),
