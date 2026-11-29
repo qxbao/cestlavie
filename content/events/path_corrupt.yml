@@ -20,16 +20,16 @@
       outcomes:
         - weight: 3
           text: Việc xong gọn lẹ, túi bạn cũng nặng thêm chút đỉnh.
-          effects: { money: 0.4, power: 1, heat: 3 }
+          effects: { money: 0.5, power: 1, heat: 3 }
           skills: { deception: 1 }
           deeds: [bribery]
           odds:
             - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn biết kẽ hở của thủ tục" }
             - { when: "skills.deception >= 25", mult: 1.4, why: bạn khéo xóa dấu vết }
-        - weight: 2
+        - weight: 2.6
           bad: true
           text: Có kẻ trong cuộc trở mặt, mật báo thẳng lên cấp trên.
-          effects: { power: -20, happiness: -30, health: -40, heat: 18, money: -3.0 }
+          effects: { power: -28, happiness: -30, health: -40, heat: 18, money: -4.3 }
           deeds: [bribery]
           odds:
             - { when: "gdp >= 12", mult: 1.8, why: cấp trên đang soi rất kỹ người dưới quyền }
@@ -52,10 +52,10 @@
           deeds: [bribery]
           figures:
             - { role: patron, attachment: 35, loyalty: 55 }
-        - weight: 1
+        - weight: 1.3
           bad: true
           text: Cấp trên nuốt gọn tiền nhưng vẫn chèn ép bạn dưới trướng.
-          effects: { money: -2.0, power: -15, happiness: -25, relations: -6 }
+          effects: { money: -2.9, power: -21, happiness: -25, relations: -6 }
 
 - id: corrupt_petty_mid
   status: reviewed
@@ -88,16 +88,16 @@
       outcomes:
         - weight: 3
           text: Chẳng ai mảy may nghi ngờ, của nả của bạn cứ thế dày lên.
-          effects: { money: 0.9, heat: 6 }
+          effects: { money: 1.1, heat: 6 }
           skills: { deception: 2 }
           deeds: [fraud]
           odds:
             - { when: "facts.field == \"economics\"", mult: 1.5, why: "bạn nắm sổ sách như lòng bàn tay" }
             - { when: "skills.deception >= 30", mult: 1.5, why: sổ sách bạn làm kín không kẽ hở }
-        - weight: 2
+        - weight: 2.6
           bad: true
           text: Thanh tra phát hiện ngay chỗ vênh trong sổ sách.
-          effects: { money: -2.5, power: -25, happiness: -25, health: -25, heat: 22 }
+          effects: { money: -3.5, power: -35, happiness: -25, health: -25, heat: 22 }
           deeds: [fraud]
           odds:
             - { when: "heat >= 40", mult: 2.0, why: bạn đã lọt vào tầm ngắm từ lâu }
@@ -108,15 +108,15 @@
       outcomes:
         - weight: 1.2
           text: Bạn đút túi một khoản tiền kếch xù.
-          effects: { money: 5.8, heat: 20, renown: -2 }
+          effects: { money: 7, heat: 20, renown: -2 }
           deeds: [fraud]
           odds:
             - { when: "facts.field == \"economics\"", mult: 1.5, why: "bạn nắm sổ sách như lòng bàn tay" }
             - { when: "alive.accomplice >= 1", mult: 1.4, why: bạn có tay trong tiếp sức che đậy }
-        - weight: 2.5
+        - weight: 3.25
           bad: true
           text: Vụ việc bại lộ tức thì, cái giá phải trả không hề nhẹ.
-          effects: { money: -5.0, power: -32, happiness: -30, health: -40, heat: 30 }
+          effects: { money: -7.2, power: -45, happiness: -30, health: -40, heat: 30 }
           deeds: [fraud]
           then: arrest
     - id: return
@@ -154,10 +154,10 @@
             - { when: "facts.field == \"law\"", mult: 1.4, why: "bạn biết rõ cách lách quy định" }
             - { when: "facts.field == \"economics\"", mult: 1.2, why: "bạn sửa sổ sách rất khéo" }
             - { when: "skills.deception >= 35", mult: 1.8, why: bạn sửa sang sổ sách kín như bưng }
-        - weight: 2.5
+        - weight: 3.25
           bad: true
           text: Họ lần ra ngay dấu vết chắp vá trong sổ sách.
-          effects: { power: -6, heat: 18 }
+          effects: { power: -8, heat: 18 }
           then: arrest
     - id: bribe
       label: Mua chuộc trưởng đoàn
@@ -169,7 +169,7 @@
           odds:
             - { when: "facts.field == \"law\"", mult: 1.4, why: "bạn biết rõ cách lách quy định" }
             - { when: "wealth >= 30", mult: 1.6, why: bạn đủ rủng rỉnh để chạy chọt }
-        - weight: 1.5
+        - weight: 1.95
           bad: true
           text: Trưởng đoàn gạt phắt đi, lập biên bản luôn cả tội đưa hối lộ.
           effects: { heat: 25 }
@@ -185,7 +185,7 @@
           effects: { heat: -15, relations: -4, renown: -2 }
           figures:
             - { role: enemy, attachment: 10, loyalty: 0 }
-        - weight: 1.5
+        - weight: 1.95
           bad: true
           text: Cấp dưới khai tuột tên bạn ra.
           effects: { heat: 22 }
@@ -204,17 +204,17 @@
       outcomes:
         - weight: 2
           text: Hợp đồng vừa ký xong, khoản tiền lại quả khổng lồ đã chảy về túi bạn.
-          effects: { money: 6.0, power: 25, heat: 14 }
+          effects: { money: 7.2, power: 30, heat: 14 }
           deeds: [bribery]
           odds:
             - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn nắm quy chế đấu thầu" }
             - { when: "facts.field == \"economics\"", mult: 1.3, why: "bạn tính rõ giá thầu" }
             - { when: "facts.field == \"engineering\"", mult: 1.2, why: "bạn đọc hiểu hồ sơ kỹ thuật" }
             - { when: "alive.accomplice >= 1", mult: 1.5, why: bạn có tay trung gian kín tiếng }
-        - weight: 2.5
+        - weight: 3.25
           bad: true
           text: Kẻ trượt thầu cay cú gửi đơn tố cáo chuyện mua bán gói thầu.
-          effects: { money: -3.0, power: -20, heat: 28 }
+          effects: { money: -4.3, power: -28, heat: 28 }
           deeds: [bribery]
           then: arrest
     - id: fair
@@ -222,9 +222,9 @@
       outcomes:
         - weight: 2
           text: Công trình trôi chảy, tiếng thơm của bạn vang khắp nơi.
-          effects: { power: 5, renown: 6, money: 0.2 }
+          effects: { power: 6, renown: 6, money: 0.2 }
           deeds: [service]
-        - weight: 1
+        - weight: 1.3
           bad: true
           text: Mấy bên trượt thầu đem lòng thù hằn bạn ra mặt.
           effects: { power: -2, relations: -2 }
@@ -244,17 +244,17 @@
           text: Bạn giữ nguyên được ghế, nhưng đánh mất sạch lòng tin của người cũ.
           effects: { power: 2, relations: -3, renown: -2 }
           skills: { persuasion: 1 }
-        - weight: 1.5
+        - weight: 1.95
           bad: true
           text: Phe mới dè chừng kẻ trở cờ, thẳng tay gạt bạn ra rìa.
-          effects: { power: -20, renown: -4 }
+          effects: { power: -28, renown: -4 }
     - id: retire
       label: Xin nghỉ sớm, ôm tài sản rút lui
       outcomes:
         - weight: 2
           text: Bạn rút chân kịp lúc, giữ được cái tên còn nguyên vẹn.
           effects: { heat: -20, power: -10, happiness: 3 }
-        - weight: 1.5
+        - weight: 1.95
           bad: true
           text: Lá đơn xin nghỉ bị xem như lời tự thú.
           effects: { heat: 20 }
@@ -274,15 +274,15 @@
       outcomes:
         - weight: 2
           text: Nước cờ thành công mỹ mãn, cả bộ máy quyền lực nằm gọn trong tay bạn.
-          effects: { money: 5.0, power: 40, heat: 15 }
+          effects: { money: 6, power: 48, heat: 15 }
           deeds: [bribery, fraud]
           odds:
             - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn lường trước các kẽ hở pháp lý" }
             - { when: "alive.patron >= 1", mult: 1.5, why: người đỡ đầu nắm trọn thế cờ trong tay }
-        - weight: 2.5
+        - weight: 3.25
           bad: true
           text: Mưu đồ đổ bể, bạn bị tước sạch mọi chức quyền.
-          effects: { money: -6.0, power: -45, happiness: -25, heat: 25 }
+          effects: { money: -8.6, power: -64, happiness: -25, heat: 25 }
           deeds: [bribery, fraud]
           then: arrest
     - id: safe
@@ -290,4 +290,4 @@
       outcomes:
         - weight: 1
           text: Bạn cứ thế đi tiếp con đường cũ, chậm mà chắc.
-          effects: { money: 0.3, power: 2 }
+          effects: { money: 0.4, power: 2 }

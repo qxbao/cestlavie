@@ -29,11 +29,15 @@ func (e *Effects) UnmarshalYAML(n *yaml.Node) error {
 			}
 			continue
 		}
-		var delta int
+		// Stats move in whole points: yaml would silently truncate -28.6 to -28, so a fraction is an error.
+		var delta float64
 		if err := value.Decode(&delta); err != nil {
 			return err
 		}
-		e.Stats[key] = delta
+		if delta != math.Trunc(delta) {
+			return fmt.Errorf("effect %s: %v is not a whole number (stats move in whole points; only money takes fractions)", key, delta)
+		}
+		e.Stats[key] = int(delta)
 	}
 	return nil
 }
