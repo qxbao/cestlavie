@@ -519,46 +519,46 @@
           effects: { happiness: 1 }
 
 - id: hist_w2_s_kin_summoned
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, envelope]
   title: "Tên người nhà trong danh sách"
-  text: "Loa phường đọc danh sách những người phải trình diện học tập. Có một người thân của bạn trong số đó, và giấy báo chỉ dặn mang lương thực cho mười ngày."
+  text: "Loa phường đọc danh sách người phải trình diện học tập, trong đó có người thân của bạn. Giấy báo chỉ dặn mang lương thực đủ mười ngày."
   when: 'year >= 1975 && year <= 1976 && age >= 18 && age <= 70 && !facts.reeducation && alive.father + alive.sibling + alive.spouse + alive.child >= 1'
   weight: 10
   once: true
   choices:
     - id: pack
-      label: "Gói gạo và quần áo cho người ấy lên đường"
+      label: "Gói gạo, quần áo tiễn người thân"
       outcomes:
         - weight: 1
-          text: "Bạn gói gạo, muối rang và vài bộ quần áo vào một chiếc túi vải. Người ấy lên xe từ sáng sớm, chỉ vẫy tay một lần."
+          text: "Bạn gói gạo, muối rang và vài bộ quần áo vào túi vải. Người ấy lên xe từ sáng sớm, chỉ kịp vẫy tay một lần."
           effects: { money: -0.1, relations: 2, happiness: -3 }
     - id: ask
-      label: "Lên phường hỏi người ấy phải đi bao lâu"
+      label: "Lên phường hỏi hạn ngày về"
       outcomes:
         - weight: 5
           text: "Cán bộ ghi tên bạn rồi bảo cứ chờ thông báo. Bạn về tay không."
           effects: { happiness: -2 }
         - weight: 5
           bad: true
-          text: "Câu hỏi của bạn được ghi cùng hồ sơ gia đình. Ít tháng sau, công an khu vực ghé nhà hỏi thăm."
+          text: "Cán bộ ghi câu hỏi của bạn vào hồ sơ gia đình. Ít tháng sau, công an khu vực ghé nhà."
           effects: { heat: 2, happiness: -3 }
     - id: hide
-      label: "Cất giấy tờ và ảnh cũ của người ấy vào chỗ kín"
+      label: "Giấu giấy tờ, ảnh cũ của người thân"
       outcomes:
         - weight: 1
-          text: "Bạn gói giấy tờ, ảnh và thư cũ vào tấm vải rồi nhét sau tủ. Nhiều năm sau cả nhà vẫn ngại mở ra xem."
+          text: "Bạn bọc giấy tờ, ảnh và thư cũ trong tấm vải, nhét ra sau tủ. Nhiều năm sau, cả nhà vẫn ngại mở ra xem."
           effects: { happiness: -1, heat: -1, relations: 1 }
 
 - id: hist_w2_s_press_called
-  status: draft
+  status: reviewed
   sensitive: true
   brief: vietnam_south/1975-2000
   scene: [city, desk]
   title: "Giấy mời khai về nghề cũ"
-  text: "Phường gọi những người từng viết báo, làm sách, dạy học hoặc trông coi chùa, nhà thờ dưới chế độ cũ lên khai báo công việc cũ. Giấy mời không nói rõ gọi để làm gì."
+  text: "Phường gọi những người từng viết báo, làm sách, dạy học hay coi sóc chùa chiền, nhà thờ dưới chế độ cũ lên khai báo. Giấy mời không nói rõ lý do."
   when: 'year >= 1975 && year <= 1977 && age >= 20 && age <= 65 && !facts.reeducation && (occupation in ["reporter", "school_teacher", "graduate_teacher", "lecturer"] || pursuit in ["artist", "monk", "faith"] || secondary in ["artist", "monk", "faith"])'
   weight: 10
   once: true
@@ -579,11 +579,11 @@
       label: "Nộp thêm sách báo cũ cùng bản khai"
       outcomes:
         - weight: 1
-          text: "Bạn mang một chồng sách báo cũ đến nộp cùng bản khai. Người nhận ghi số lượng, không hỏi thêm."
+          text: "Bạn ôm chồng sách báo cũ đến nộp cùng bản khai. Người nhận chỉ ghi số lượng, không hỏi thêm."
           effects: { knowledge: -1, happiness: -2, heat: -1 }
     - id: trade
       label: "Bỏ nghề cũ, xin việc tay chân"
       outcomes:
         - weight: 1
-          text: "Bạn cất bút, giáo án hay áo lễ vào đáy hòm rồi nhận việc tay chân. Tiền ít, nhưng ít người để ý đến bạn."
+          text: "Bạn cất bút, giáo án hay áo lễ xuống đáy hòm, xin làm việc tay chân. Tiền công bèo bọt, bù lại ít ai để ý."
           effects: { money: -0.1, knowledge: -1, happiness: -2, heat: -1 }
