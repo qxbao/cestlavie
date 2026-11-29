@@ -19,7 +19,17 @@ jobs:
   verify:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
+    # The gates' numbers are set on a 32-core developer machine; a hosted runner has 4 slower vCPUs and 16 GB.
+    # - GOGC: the Makefile's lazier GC (400) trades memory for speed; here the default keeps the runner's RAM
+    #   (a runner that ran out of it was shut down mid-run), and GOMEMLIMIT caps each Go process.
+    # - BUDGET_*: make check's 60/120 s budget (ADR 0004) is measured on the developer machine; here it only
+    #   guards against a runaway suite.
+    env:
+      GOGC: "100"
+      GOMEMLIMIT: 3GiB
+      BUDGET_WARN: "600"
+      BUDGET_FAIL: "1500"
     strategy:
       fail-fast: false
       matrix:

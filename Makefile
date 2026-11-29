@@ -90,9 +90,11 @@ approve-all:
 dev-server:
 	cd server && CONTENT_DIR=../content go run -tags dev ./cmd/server
 
+# -timeout 30m: the slow engine probes take about 4 minutes on 4 cores of a fast machine and more than go test's
+# default 10 minutes on a CI runner.
 check-slow:
-	cd server && go test -tags slow,dev -count=1 ./...
-	cd tools && go test -tags slow -count=1 ./...
+	cd server && go test -tags slow,dev -count=1 -timeout 30m ./...
+	cd tools && go test -tags slow -count=1 -timeout 30m ./...
 
 # Balance gates (build tag balance): bulk simulations of the shipped content, with samples big enough to trust.
 # Not part of check-slow or CD (they take tens of minutes on a small runner): run after a content wave, and the
