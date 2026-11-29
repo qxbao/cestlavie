@@ -63,13 +63,13 @@ func (b *Bundle) checkLifestyle(bad func(error), checkID func(kind, id, title st
 	}
 	r := &b.Investment.BusinessRules
 	if r.MaxStakes < 1 || r.LeadingScale <= 1 || !stagesValid(r.Stages) || r.OfferSize < 2 || !positiveFinite(r.StaffPerScale) ||
-		!(r.HireScale > 1) || !(r.ExpandFactor > 1) || !(0 < r.ExpandCost && r.ExpandCost <= 1) || !(0 <= r.ExpandShortfall && r.ExpandShortfall < 1) ||
+		!(r.HireScale > 1) || !(r.ExpandFactor > 1) || !positiveFinite(r.ExpandCost) || !(0 < r.ProfitSmoothing && r.ProfitSmoothing <= 1) || r.ScaleValue < 0 || !(r.LimitedFrom >= 1) || !(r.ExpandMax > 1) || r.Locked.TooLarge == "" || !(0 <= r.ExpandShortfall && r.ExpandShortfall < 1) ||
 		!(0 < r.ShrinkRecovery && r.ShrinkRecovery <= 1) || !positiveFinite(r.ShrinkClosure) || !(r.ShrinkFrom > 1) ||
 		!(0 <= r.ExpandRefund && r.ExpandRefund <= 1) || !positiveFinite(r.ProfitMultiple) ||
 		len(r.Expanded) == 0 || len(r.ExpandedShort) == 0 || len(r.Shrunk) == 0 || len(r.ForcedShrink) == 0 ||
 		len(r.ClosedAfter.Good) == 0 || len(r.ClosedAfter.Hard) == 0 || len(r.ClosedAfter.Plain) == 0 || r.RefundText == "" ||
 		r.Locked.ScaledThisYear == "" || r.Locked.NoSavings == "" || r.Locked.Smallest == "" || r.Locked.Pledged == "" ||
-		r.Locked.NoLender == "" || r.Locked.StakesFull == "" || r.Locked.NoFund == "" || !ventureValid(&r.Venture) ||
+		r.Locked.NoLender == "" || r.Locked.StakesFull == "" || !ventureValid(&r.Venture) ||
 		!(0 <= r.Manager.Fee && r.Manager.Fee < 1) || !(0 <= r.Manager.QualityCut && r.Manager.QualityCut < 1) ||
 		r.Manager.Hired == "" || r.Manager.Returned == "" || !(r.Founder.Scale > 1) || r.Founder.Renown < 1 || r.Founder.Line == "" ||
 		!positiveFinite(r.FirstYearClosure) || !positiveFinite(r.RecessionClosure) || !positiveFinite(r.LeadingClosure) ||
@@ -107,7 +107,7 @@ func ventureValid(v *VentureRules) bool {
 		}
 	}
 	in01 := func(x float64) bool { return 0 <= x && x <= 1 }
-	return in01(v.NoMarketDepth) && positiveFinite(v.RecessionMultiple) && in01(v.RoundOdds) && in01(v.RecessionRound) &&
+	return in01(v.NoMarketDepth) && in01(v.RecessionLeap) && positiveFinite(v.RecessionMultiple) && in01(v.RoundOdds) && in01(v.RecessionRound) &&
 		in01(v.MinShare) && 0 < v.RoundShare && v.RoundShare < 1 && positiveFinite(v.RoundPremium) && v.RoundGrowth >= 1 &&
 		in01(v.RoundDecay) && positiveFinite(v.RunwayClosure)
 }

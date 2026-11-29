@@ -62,6 +62,8 @@
       "unevaluatedProperties": false,
       "properties": {
         "price": {"$ref": "#/$defs/positive"}, "profit": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}, "closure": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}, "raid": {"type": "number", "minimum": 0, "exclusiveMaximum": 1},
+        "good_year": {"type": "array", "items": {"$ref": "#/$defs/text"}, "description": "Yearly lines for this type in place of business_rules.good_year; {title} is the business."},
+        "hard_year": {"type": "array", "items": {"$ref": "#/$defs/text"}},
         "growth": {"enum": ["steady", "venture"], "description": "venture: can leap in Scale and take Funding rounds (ADR 0021); never dark."},
         "multiple": {"$ref": "#/$defs/positive", "description": "Valuation multiple of the type's average profit; default business_rules.profit_multiple."},
         "trades": {"type": "array", "items": {"type": "string"}}, "need_years": {"type": "integer", "minimum": 0}, "credentials": {"type": "array", "items": {"type": "string"}}, "need_credential": {"type": "boolean"},

@@ -249,7 +249,7 @@
 
 # usa: brief fact history-usa-2000-2025-03 (Great Recession, December 2007 to June 2009).
 - id: major_2000_us_recession
-  status: reviewed
+  status: draft
   brief: usa/2000-2025
   salience: major
   once: true
@@ -279,8 +279,21 @@
           bad: true
           text: "Hồ sơ ngâm hàng tuần trời rồi bị bác thẳng thừng. Bạn đành bán tháo nhà, dọn sang ở thuê."
           effects: { money: -0.5, happiness: -3 }
+    - id: hold_business
+      label: "Gồng cơ nghiệp qua cơn bão"
+      when: "len(businesses) > 0"
+      outcomes:
+        - weight: 2
+          text: "Bạn cắt bớt chi phí, giữ lại những người làm giỏi nhất và chờ thời. Cơ nghiệp gầy đi nhưng vẫn đứng vững."
+          effects: { money: -0.5, happiness: -2 }
+          skills: { commerce: 2 }
+        - weight: 1
+          bad: true
+          text: "Khách nợ không trả, ngân hàng đòi tiền gấp. Bạn phải đem tiền nhà ra đắp vào cơ nghiệp."
+          effects: { money: -1.5, happiness: -4 }
     - id: move_for_work
       label: "Sang bang khác tìm việc"
+      when: "len(businesses) == 0"
       outcomes:
         - weight: 2
           text: "Bạn lái xe suốt mấy ngày tới vùng còn tuyển thợ. Việc mới lương ít hơn trước, được cái đều đặn."
