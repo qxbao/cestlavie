@@ -35,13 +35,13 @@ type InvestmentView struct {
 type BusinessHolding struct {
 	ID, Title  string
 	Dark       bool
-	Size       int
-	Staff      int
+	Scale      float64 // 1 is a one-person shop; it grows and shrinks by factors (ADR 0021)
+	Staff      int     // derived from Scale
 	Years      int
 	Value      float64
 	LastProfit float64
 	Pledged    float64 // a loan pledged on the business
-	Stage      string  // the name of its size: a small shop, a company, a leading firm
+	Stage      string  // the name of its Scale band: a small shop, a company, a group
 	Tone       string  // "good" or "hard" after a year of either, else ""
 	Trouble    bool    // a failed closure roll last year: a second one in a row closes the business
 	Actions    []BusinessAction
@@ -96,6 +96,7 @@ type SpendOption struct {
 	// the player for a second press (content `confirm`).
 	Shortfall float64
 	Confirm   bool
+	Locked    string // why a row that cannot be used now is shown locked (the plan row at the business cap)
 }
 
 type investment struct {
@@ -124,9 +125,13 @@ type ownedAsset struct {
 }
 
 type ownedBusiness struct {
-	def       content.Business
-	stake     float64
-	lossYears int
+	def        content.Business
+	book       float64 // the money put into it and not taken out: the floor of its valuation
+	avgProfit  float64 // the smoothed yearly profit (real money) its valuation reads
+	lossYears  int
+	scaledYear int     // the year of its last Mở rộng or Thu hẹp (0: never)
+	expandCost float64 // what the last Mở rộng cost, given back in part by a closure the year after
+	braced     bool    // shrunk since the last closure roll: that roll is milder
 	BusinessHolding
 }
 
@@ -204,11 +209,15 @@ func (l *Life) investmentOptions() []SpendOption {
 	}
 	for _, def := range c.Spends {
 		taken := def.JobSearch && l.searchedIn(env.Year)
-		if def.Available(env) && (taken || l.canSpend(def)) {
+		// The plan row of a new business stays, locked with its reason, while the Life holds all it can.
+		full := def.Plan != nil && def.Plan.Event == content.BusinessOfferID && len(l.investment.businesses) >= c.BusinessRules.MaxStakes
+		if def.Available(env) && (taken || full || l.canSpend(def)) {
 			price := def.Price * l.market.medianIncome
 			cash := l.spendCash(def)
-			o := add("spend", def.ID, def.Title, price, def.Dark, def.Risk, cash >= price && !taken, def.Effects)
-			if !o.Affordable && !taken {
+			o := add("spend", def.ID, def.Title, price, def.Dark, def.Risk, cash >= price && !taken && !full, def.Effects)
+			if full {
+				o.Locked = c.BusinessRules.Locked.StakesFull
+			} else if !o.Affordable && !taken {
 				o.Shortfall = max(0, price-max(0, cash)) // short of the household's money for a spend asked of the parents
 			}
 			o.Hint, o.Plan, o.JobSearch, o.Taken, o.Confirm = def.Hint, def.Plan != nil, def.JobSearch, taken, def.Confirm

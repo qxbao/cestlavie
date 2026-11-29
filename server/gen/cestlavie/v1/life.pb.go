@@ -1216,16 +1216,16 @@ type BusinessHolding struct {
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Title         string                 `protobuf:"bytes,2,opt,name=title,proto3" json:"title,omitempty"`
 	Dark          bool                   `protobuf:"varint,3,opt,name=dark,proto3" json:"dark,omitempty"`
-	Size          int32                  `protobuf:"varint,4,opt,name=size,proto3" json:"size,omitempty"`
 	Value         float64                `protobuf:"fixed64,5,opt,name=value,proto3" json:"value,omitempty"`
 	LastProfit    float64                `protobuf:"fixed64,6,opt,name=last_profit,json=lastProfit,proto3" json:"last_profit,omitempty"`
 	Staff         int32                  `protobuf:"varint,7,opt,name=staff,proto3" json:"staff,omitempty"`
 	Years         int32                  `protobuf:"varint,8,opt,name=years,proto3" json:"years,omitempty"`
 	Pledged       float64                `protobuf:"fixed64,9,opt,name=pledged,proto3" json:"pledged,omitempty"` // a loan pledged on the business
-	Stage         string                 `protobuf:"bytes,10,opt,name=stage,proto3" json:"stage,omitempty"`      // the name of its size
+	Stage         string                 `protobuf:"bytes,10,opt,name=stage,proto3" json:"stage,omitempty"`      // the name of its scale band
 	Tone          string                 `protobuf:"bytes,11,opt,name=tone,proto3" json:"tone,omitempty"`        // "good" or "hard" after a year of either
 	Actions       []*BusinessAction      `protobuf:"bytes,12,rep,name=actions,proto3" json:"actions,omitempty"`
 	Trouble       bool                   `protobuf:"varint,13,opt,name=trouble,proto3" json:"trouble,omitempty"` // a failed closure roll: one more in a row closes it
+	Scale         float64                `protobuf:"fixed64,14,opt,name=scale,proto3" json:"scale,omitempty"`    // 1 is a one-person shop; grows and shrinks by factors (ADR 0021)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1279,13 +1279,6 @@ func (x *BusinessHolding) GetDark() bool {
 		return x.Dark
 	}
 	return false
-}
-
-func (x *BusinessHolding) GetSize() int32 {
-	if x != nil {
-		return x.Size
-	}
-	return 0
 }
 
 func (x *BusinessHolding) GetValue() float64 {
@@ -1351,15 +1344,23 @@ func (x *BusinessHolding) GetTrouble() bool {
 	return false
 }
 
+func (x *BusinessHolding) GetScale() float64 {
+	if x != nil {
+		return x.Scale
+	}
+	return 0
+}
+
 // Something the player can do with a running business; submit choice_id with Choose.
 type BusinessAction struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Verb          string                 `protobuf:"bytes,1,opt,name=verb,proto3" json:"verb,omitempty"` // expand | hire | borrow | sell | heir.<child id> | close
+	Verb          string                 `protobuf:"bytes,1,opt,name=verb,proto3" json:"verb,omitempty"` // expand | shrink | borrow | sell | heir.<child id> | close
 	ChoiceId      string                 `protobuf:"bytes,2,opt,name=choice_id,json=choiceId,proto3" json:"choice_id,omitempty"`
 	Title         string                 `protobuf:"bytes,3,opt,name=title,proto3" json:"title,omitempty"`
 	Amount        *MoneyAmount           `protobuf:"bytes,4,opt,name=amount,proto3" json:"amount,omitempty"` // what it costs, or what it brings when gain
 	Gain          bool                   `protobuf:"varint,5,opt,name=gain,proto3" json:"gain,omitempty"`
 	Enabled       bool                   `protobuf:"varint,6,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Reason        string                 `protobuf:"bytes,7,opt,name=reason,proto3" json:"reason,omitempty"` // why it cannot be used now; empty when enabled
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1434,6 +1435,13 @@ func (x *BusinessAction) GetEnabled() bool {
 		return x.Enabled
 	}
 	return false
+}
+
+func (x *BusinessAction) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
 }
 
 // An amount shown on an engine card to compare against.
@@ -1908,6 +1916,7 @@ type SpendOption struct {
 	Taken         bool                   `protobuf:"varint,17,opt,name=taken,proto3" json:"taken,omitempty"`                          // the row was already used this year (the job search runs once a year); show it disabled
 	Shortfall     *MoneyAmount           `protobuf:"bytes,18,opt,name=shortfall,proto3" json:"shortfall,omitempty"`                   // what the savings lack for the price of an unaffordable row (unset when affordable)
 	Confirm       bool                   `protobuf:"varint,19,opt,name=confirm,proto3" json:"confirm,omitempty"`                      // ask for a second press before the spend goes through (a move, a divorce filing)
+	Locked        string                 `protobuf:"bytes,20,opt,name=locked,proto3" json:"locked,omitempty"`                         // why the row is shown but cannot be used now (the business plan row at the cap)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2073,6 +2082,13 @@ func (x *SpendOption) GetConfirm() bool {
 		return x.Confirm
 	}
 	return false
+}
+
+func (x *SpendOption) GetLocked() string {
+	if x != nil {
+		return x.Locked
+	}
+	return ""
 }
 
 type InvestmentView struct {
@@ -8027,12 +8043,11 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x1c\n" +
 	"\ttransport\x18\x03 \x01(\tR\ttransport\x12\x14\n" +
-	"\x05value\x18\x04 \x01(\x01R\x05value\"\xd8\x02\n" +
+	"\x05value\x18\x04 \x01(\x01R\x05value\"\xe6\x02\n" +
 	"\x0fBusinessHolding\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
-	"\x04dark\x18\x03 \x01(\bR\x04dark\x12\x12\n" +
-	"\x04size\x18\x04 \x01(\x05R\x04size\x12\x14\n" +
+	"\x04dark\x18\x03 \x01(\bR\x04dark\x12\x14\n" +
 	"\x05value\x18\x05 \x01(\x01R\x05value\x12\x1f\n" +
 	"\vlast_profit\x18\x06 \x01(\x01R\n" +
 	"lastProfit\x12\x14\n" +
@@ -8043,14 +8058,16 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	" \x01(\tR\x05stage\x12\x12\n" +
 	"\x04tone\x18\v \x01(\tR\x04tone\x126\n" +
 	"\aactions\x18\f \x03(\v2\x1c.cestlavie.v1.BusinessActionR\aactions\x12\x18\n" +
-	"\atrouble\x18\r \x01(\bR\atrouble\"\xb8\x01\n" +
+	"\atrouble\x18\r \x01(\bR\atrouble\x12\x14\n" +
+	"\x05scale\x18\x0e \x01(\x01R\x05scaleJ\x04\b\x04\x10\x05R\x04size\"\xd0\x01\n" +
 	"\x0eBusinessAction\x12\x12\n" +
 	"\x04verb\x18\x01 \x01(\tR\x04verb\x12\x1b\n" +
 	"\tchoice_id\x18\x02 \x01(\tR\bchoiceId\x12\x14\n" +
 	"\x05title\x18\x03 \x01(\tR\x05title\x121\n" +
 	"\x06amount\x18\x04 \x01(\v2\x19.cestlavie.v1.MoneyAmountR\x06amount\x12\x12\n" +
 	"\x04gain\x18\x05 \x01(\bR\x04gain\x12\x18\n" +
-	"\aenabled\x18\x06 \x01(\bR\aenabled\"Y\n" +
+	"\aenabled\x18\x06 \x01(\bR\aenabled\x12\x16\n" +
+	"\x06reason\x18\a \x01(\tR\x06reason\"Y\n" +
 	"\x0eComparedAmount\x12\x14\n" +
 	"\x05label\x18\x01 \x01(\tR\x05label\x121\n" +
 	"\x06amount\x18\x02 \x01(\v2\x19.cestlavie.v1.MoneyAmountR\x06amount\"\x83\x01\n" +
@@ -8086,7 +8103,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\fHabitHolding\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x1a\n" +
-	"\baddicted\x18\x03 \x01(\bR\baddicted\"\xb3\x04\n" +
+	"\baddicted\x18\x03 \x01(\bR\baddicted\"\xcb\x04\n" +
 	"\vSpendOption\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\tchoice_id\x18\x02 \x01(\tR\bchoiceId\x12\x12\n" +
@@ -8112,7 +8129,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"job_search\x18\x10 \x01(\bR\tjobSearch\x12\x14\n" +
 	"\x05taken\x18\x11 \x01(\bR\x05taken\x127\n" +
 	"\tshortfall\x18\x12 \x01(\v2\x19.cestlavie.v1.MoneyAmountR\tshortfall\x12\x18\n" +
-	"\aconfirm\x18\x13 \x01(\bR\aconfirm\"\xfd\x03\n" +
+	"\aconfirm\x18\x13 \x01(\bR\aconfirm\x12\x16\n" +
+	"\x06locked\x18\x14 \x01(\tR\x06locked\"\xfd\x03\n" +
 	"\x0eInvestmentView\x122\n" +
 	"\x06assets\x18\x01 \x03(\v2\x1a.cestlavie.v1.AssetHoldingR\x06assets\x12=\n" +
 	"\n" +

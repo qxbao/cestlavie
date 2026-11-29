@@ -187,26 +187,29 @@ message BusinessHolding {
   string id = 1;
   string title = 2;
   bool dark = 3;
-  int32 size = 4;
+  reserved 4; // was the integer size, replaced by scale (ADR 0021)
+  reserved "size";
   double value = 5;
   double last_profit = 6;
   int32 staff = 7;
   int32 years = 8;
   double pledged = 9; // a loan pledged on the business
-  string stage = 10; // the name of its size
+  string stage = 10; // the name of its scale band
   string tone = 11; // "good" or "hard" after a year of either
   repeated BusinessAction actions = 12;
   bool trouble = 13; // a failed closure roll: one more in a row closes it
+  double scale = 14; // 1 is a one-person shop; grows and shrinks by factors (ADR 0021)
 }
 
 // Something the player can do with a running business; submit choice_id with Choose.
 message BusinessAction {
-  string verb = 1; // expand | hire | borrow | sell | heir.<child id> | close
+  string verb = 1; // expand | shrink | borrow | sell | heir.<child id> | close
   string choice_id = 2;
   string title = 3;
   MoneyAmount amount = 4; // what it costs, or what it brings when gain
   bool gain = 5;
   bool enabled = 6;
+  string reason = 7; // why it cannot be used now; empty when enabled
 }
 
 // An amount shown on an engine card to compare against.
@@ -279,6 +282,7 @@ message SpendOption {
   bool taken = 17; // the row was already used this year (the job search runs once a year); show it disabled
   MoneyAmount shortfall = 18; // what the savings lack for the price of an unaffordable row (unset when affordable)
   bool confirm = 19; // ask for a second press before the spend goes through (a move, a divorce filing)
+  string locked = 20; // why the row is shown but cannot be used now (the business plan row at the cap)
 }
 
 message InvestmentView {

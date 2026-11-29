@@ -120,9 +120,11 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
   const first = head.option;
   // A row already used this year (the job search, once a year from here or from "Tìm việc") stays in place, disabled.
   const taken = "taken" in first && first.taken;
-  const affordable = taken || groupAffordable(group);
+  // A row that cannot be used now (the business plan row while every business slot is held) stays, locked, with why.
+  const locked = "locked" in first ? first.locked : "";
+  const affordable = taken || Boolean(locked) || groupAffordable(group);
   const single = group.options.length === 1;
-  const hint = taken ? vi.work.searched : "hint" in first && first.hint ? first.hint : "";
+  const hint = taken ? vi.work.searched : locked || ("hint" in first && first.hint ? first.hint : "");
   const lines = [single ? describe(first) : "", affordable ? "" : `· ${unaffordableLine(group, unit)}`].filter(Boolean).join(" ");
   const description = (
     <>
@@ -147,8 +149,8 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
       <li>
         <button
           type="button"
-          disabled={busy || !option.affordable || taken}
-          data-locked={!option.affordable || taken}
+          disabled={busy || !option.affordable || taken || Boolean(locked)}
+          data-locked={!option.affordable || taken || Boolean(locked)}
           data-dark={isDark(option)}
           data-plan={isPlan(option)}
           onClick={() => onSpend(option)}

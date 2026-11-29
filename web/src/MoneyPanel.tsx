@@ -180,7 +180,7 @@ export function BusinessCard({ businesses, maxStakes, unit, factor, busy, onActi
                             type="button"
                             disabled={busy || !action.enabled}
                             className="spend-pill"
-                            title={asking ? v.businessConfirm : undefined}
+                            title={asking ? v.businessConfirm : action.reason || undefined}
                             onClick={() => {
                               if (risky(action.verb) && !asking) {
                                 setConfirm(action.choiceId);
@@ -196,6 +196,9 @@ export function BusinessCard({ businesses, maxStakes, unit, factor, busy, onActi
                         );
                       })}
                     </div>
+                    {(business.actions ?? []).filter((action) => !action.enabled && action.reason).map((action) => (
+                      <p key={action.choiceId} className="mt-1 text-xs text-fg-2">{action.title}: {action.reason}</p>
+                    ))}
                   </details>
                 )}
               </li>

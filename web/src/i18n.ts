@@ -262,7 +262,7 @@ export const vi = {
     businessValue: "Giá trị",
     businessSize: "Quy mô",
     businessStaff: "Người làm",
-    businessStaffCount: (count: number) => (count === 0 ? "Tự làm một mình" : `${count} người`),
+    businessStaffCount: (count: number) => (count === 0 ? "Tự làm một mình" : `${count.toLocaleString("vi-VN")} người`),
     businessYears: "Hoạt động",
     businessYearsCount: (years: number) => `${years} năm`,
     businessProfit: "Lãi hoặc lỗ năm qua",

@@ -5,18 +5,22 @@ import (
 	"math"
 	"slices"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 
 	"cestlavie/server/content"
 )
 
 // Cơ nghiệp (ADR 0012, fourth arc): a business is found through the plan row "Tìm hiểu việc khởi nghiệp", which
 // schedules the business_offer card; the card lists the types that fit the Life, then asks how to pay and whether to
-// hire. A running business is changed through the actions of the Cơ nghiệp card (expand, hire, borrow, sell, hand
-// over, close). Every number is content (BusinessRules and the type's own fields).
+// hire. A running business is changed through the actions of the Cơ nghiệp card (expand, shrink, borrow, sell, hand
+// over, close). Its Scale grows and shrinks by factors and its valuation reads its profit (ADR 0021). Every number is
+// content (BusinessRules and the type's own fields).
 
 const (
 	bizTypePrefix  = "biz_type_"
 	bizStreamYear  = 0xe5baa29d // the yearly roll of every business
+	bizStreamGrow  = 0x3e8a51d7 // the roll of a Mở rộng that may fall short
 	bizEnoughAdult = adultAge
 )
 
@@ -30,6 +34,7 @@ type BusinessAction struct {
 	Amount                float64 // real money: the cost, or the proceeds when Gain
 	Gain                  bool
 	Enabled               bool
+	Reason                string // why it cannot be used now (empty when Enabled)
 }
 
 // DecisionFigure is one amount shown on an engine card to compare against (the current job's pay, an estimate).
@@ -129,7 +134,10 @@ func (l *Life) closureRisk(b *ownedBusiness) float64 {
 	case content.ToneHard:
 		risk *= orOne(r.HardYearClosure)
 	}
-	leading := b.Size >= r.LeadingSize
+	if b.braced {
+		risk *= r.ShrinkClosure
+	}
+	leading := b.Scale >= r.LeadingScale
 	if leading {
 		risk *= r.LeadingClosure
 	} else if l.recession() {
@@ -157,27 +165,93 @@ func bizProfit(def *content.Business, quality float64) float64 {
 	return def.Profit[0] + (def.Profit[1]-def.Profit[0])*quality
 }
 
-func (l *Life) stageName(size int) string {
-	st := l.bizRules().Stages
-	if len(st) == 0 {
-		return ""
+func (l *Life) stageName(scale float64) string {
+	name := ""
+	for _, st := range l.bizRules().Stages {
+		if scale+1e-9 >= st.From {
+			name = st.Name
+		}
 	}
-	return st[max(0, min(len(st)-1, size-1))]
+	return name
+}
+
+// setScale sets a business's Scale with the staff and stage name that follow from it.
+func (l *Life) setScale(b *BusinessHolding, scale float64) {
+	b.Scale = max(1, scale)
+	b.Staff = int(math.Round(l.bizRules().StaffPerScale * (b.Scale - 1)))
+	b.Stage = l.stageName(b.Scale)
+}
+
+// revalue sets a business's value to its valuation: its average profit times the type's multiple, never below its
+// book. The change is a gain or loss of net worth, not of savings.
+func (l *Life) revalue(b *ownedBusiness) {
+	m := b.def.Multiple
+	if m == 0 {
+		m = l.bizRules().ProfitMultiple
+	}
+	l.setValue(b, math.Max(b.book, m*math.Max(0, b.avgProfit)))
+}
+
+// setValue changes a business's value and the net worth with it, leaving savings as they are.
+func (l *Life) setValue(b *ownedBusiness, v float64) {
+	d := v - b.Value
+	if d == 0 {
+		return
+	}
+	b.Value = v
+	l.investment.value += d
+	l.money.NetWorth += d
+	l.changeMoney(0)
+}
+
+// shrinkBy divides a business's Scale by the expansion factor (never below 1): the part let go leaves its value and
+// book, and recovery of it comes back as money. It returns the money that came back and the value lost.
+func (l *Life) shrinkBy(b *ownedBusiness, recovery float64) (back, lost float64) {
+	scale := max(1, b.Scale/l.bizRules().ExpandFactor)
+	part := 1 - scale/b.Scale
+	lost = b.Value * part
+	b.book *= 1 - part
+	b.avgProfit *= 1 - part
+	l.setValue(b, b.Value-lost)
+	back = lost * recovery
+	l.changeMoney(back)
+	l.setScale(&b.BusinessHolding, scale)
+	return back, lost
+}
+
+// liquidation is what closing a business brings: its book at the closure rate, and part of an expansion paid the
+// year before.
+func (l *Life) liquidation(b *ownedBusiness) (float64, bool) {
+	r := l.bizRules()
+	v := b.book * r.CloseRecovery
+	refund := b.expandCost > 0 && l.year-b.scaledYear <= 1
+	if refund {
+		v += b.expandCost * r.ExpandRefund
+	}
+	return v, refund
 }
 
 func (l *Life) bizLine(lines []string, title string, salt int) string {
 	if len(lines) == 0 {
 		return title
 	}
-	return strings.ReplaceAll(lines[int(mix(l.seed, l.year, uint64(salt))%uint64(len(lines)))], "{title}", strings.ToLower(title))
+	line := strings.ReplaceAll(lines[int(mix(l.seed, l.year, uint64(salt))%uint64(len(lines)))], "{title}", strings.ToLower(title))
+	if r, n := utf8.DecodeRuneInString(line); r != utf8.RuneError { // a line that opens with {title} still opens a sentence
+		line = string(unicode.ToUpper(r)) + line[n:]
+	}
+	return line
 }
 
 // openedBusiness builds the holding of a business the Life has just opened.
 func (l *Life) openedBusiness(def *content.Business, staff int) ownedBusiness {
 	stake := def.Price * l.market.medianIncome
-	return ownedBusiness{def: *def, stake: stake,
-		BusinessHolding: BusinessHolding{ID: def.ID, Title: def.Title, Dark: def.Dark, Size: 1, Staff: staff, Value: stake,
-			Stage: l.stageName(1)}}
+	b := ownedBusiness{def: *def, book: stake, BusinessHolding: BusinessHolding{ID: def.ID, Title: def.Title, Dark: def.Dark, Value: stake}}
+	scale := 1.0
+	if staff > 0 {
+		scale = l.bizRules().HireScale
+	}
+	l.setScale(&b.BusinessHolding, scale)
+	return b
 }
 
 func (l *Life) addBusiness(b ownedBusiness) {
@@ -392,13 +466,32 @@ func (l *Life) businessActions(b ownedBusiness) []BusinessAction {
 	act := func(verb, title string, amount float64, gain, enabled bool) BusinessAction {
 		return BusinessAction{Verb: verb, ChoiceID: investmentAction(year, "biz", verb+"."+b.ID), Title: title, Amount: amount, Gain: gain, Enabled: enabled}
 	}
+	// locked turns an action off with the first reason that applies.
+	locked := func(a BusinessAction, reasons ...string) BusinessAction {
+		for _, why := range reasons {
+			if why != "" {
+				a.Enabled, a.Reason = false, why
+				return a
+			}
+		}
+		return a
+	}
+	when := func(cond bool, why string) string {
+		if cond {
+			return why
+		}
+		return ""
+	}
 	var out []BusinessAction
-	out = append(out, act("expand", "Mở rộng", b.stake, false, b.Size < r.LeadingSize && l.money.Savings >= b.stake))
-	out = append(out, act("hire", "Thuê thêm người", r.StaffWage*l.market.medianIncome, false, b.Staff < r.StaffPerSize*b.Size))
+	scaled := when(b.scaledYear == year, r.Locked.ScaledThisYear)
+	cost := r.ExpandCost * b.Value
+	out = append(out, locked(act("expand", "Mở rộng", cost, false, true), scaled, when(l.money.Savings < cost, r.Locked.NoSavings)))
+	back := b.Value * (1 - 1/min(r.ExpandFactor, b.Scale)) * r.ShrinkRecovery
+	out = append(out, locked(act("shrink", "Thu hẹp", back, true, true), when(b.Scale <= 1, r.Locked.Smallest), scaled))
 	lender := l.businessLender()
 	apart := l.apartRoles()
 	loanable := b.Value * r.BorrowRatio
-	out = append(out, act("borrow", "Vay thế chấp", loanable, true, lender != nil && b.Pledged == 0))
+	out = append(out, locked(act("borrow", "Vay thế chấp", loanable, true, true), when(b.Pledged != 0, r.Locked.Pledged), when(lender == nil, r.Locked.NoLender)))
 	sellTitle := "Bán"
 	if l.isSmallSale(&b) {
 		sellTitle = r.SmallSaleTitle
@@ -406,10 +499,11 @@ func (l *Life) businessActions(b ownedBusiness) []BusinessAction {
 	out = append(out, act("sell", sellTitle, b.Value*l.saleRate(&b), true, true))
 	for _, f := range l.figures {
 		if f.Alive && f.Role == content.RoleChild && f.Age >= bizEnoughAdult && !apart[f.Role] {
-			out = append(out, act("heir."+fmt.Sprint(f.ID), "Giao cho "+f.Name, 0, false, b.Pledged == 0))
+			out = append(out, locked(act("heir."+fmt.Sprint(f.ID), "Giao cho "+f.Name, 0, false, true), when(b.Pledged != 0, r.Locked.Pledged)))
 		}
 	}
-	out = append(out, act("close", "Đóng cửa", b.Value*r.CloseRecovery, true, true))
+	closing, _ := l.liquidation(&b)
+	out = append(out, act("close", "Đóng cửa", closing, true, true))
 	return out
 }
 
@@ -435,25 +529,36 @@ func (l *Life) chooseBusiness(action, arg string) ([]Entry, error) {
 	entry := Entry{EventID: action, Title: b.Title, Kind: KindSystem, Tone: content.TonePlain}
 	switch verb {
 	case "expand":
-		if b.Size >= r.LeadingSize || l.money.Savings < b.stake {
+		year := l.money.Year
+		cost := r.ExpandCost * b.Value
+		if b.scaledYear == year || l.money.Savings < cost {
 			return nil, fmt.Errorf("business action %q is unavailable", action)
 		}
-		b.Size++
-		b.Value += b.stake
-		b.Stage = l.stageName(b.Size)
-		l.investment.value += b.stake
+		leading := b.Scale >= r.LeadingScale
+		step, lines := r.ExpandFactor, r.Expanded
+		if l.workRand(year, bizStreamGrow^uint64(i)).Float64() < r.ExpandShortfall {
+			step, lines = 1+(r.ExpandFactor-1)/2, r.ExpandedShort
+		}
+		b.book += cost
+		b.Value += cost
+		l.investment.value += cost
 		l.changeMoney(0)
-		entry.Text = "Bạn mở rộng " + strings.ToLower(b.Title) + ": giờ là " + strings.ToLower(b.Stage) + "."
-		if b.Size >= r.LeadingSize {
+		b.scaledYear, b.expandCost = year, cost
+		l.setScale(&b.BusinessHolding, b.Scale*step)
+		entry.Text = l.bizLine(lines, b.Title, 6) + " Giờ là " + strings.ToLower(b.Stage) + "."
+		entry.MoneyChange = -cost
+		if !leading && b.Scale >= r.LeadingScale {
 			entry.Text += " Khi suy thoái, cơ nghiệp lớn đến thế này không dễ bị đóng cửa."
 			entry.Tone = content.ToneGood
 		}
-	case "hire":
-		if b.Staff >= r.StaffPerSize*b.Size {
+	case "shrink":
+		if b.scaledYear == l.money.Year || b.Scale <= 1 {
 			return nil, fmt.Errorf("business action %q is unavailable", action)
 		}
-		b.Staff++
-		entry.Text = "Bạn thuê thêm một người làm cho " + strings.ToLower(b.Title) + "."
+		back, _ := l.shrinkBy(b, r.ShrinkRecovery)
+		b.scaledYear, b.expandCost, b.braced = l.money.Year, 0, true
+		entry.Text = l.bizLine(r.Shrunk, b.Title, 7) + " Giờ là " + strings.ToLower(b.Stage) + "."
+		entry.MoneyChange = back
 	case "borrow":
 		lender := l.businessLender()
 		if lender == nil || b.Pledged != 0 {
@@ -473,9 +578,12 @@ func (l *Life) chooseBusiness(action, arg string) ([]Entry, error) {
 			text += " " + strings.ReplaceAll(r.SmallSaleText, "{title}", strings.ToLower(b.Title))
 		}
 		if verb == "close" {
-			rate, text = r.CloseRecovery, "Bạn đóng cửa "+strings.ToLower(b.Title)+" và thanh lý những gì còn lại."
+			text = "Bạn đóng cửa " + strings.ToLower(b.Title) + " và thanh lý những gì còn lại."
 		}
 		proceeds := b.Value * rate
+		if verb == "close" {
+			proceeds, _ = l.liquidation(b)
+		}
 		entry.Text, entry.MoneyChange = text, proceeds
 		l.closeBusiness(i, proceeds)
 	case "heir":
@@ -536,7 +644,14 @@ func (l *Life) advanceBusinesses() []Entry {
 			}
 		}
 		failed := random.Float64() < l.closureRisk(b)
-		if failed && b.Years > 1 && !b.Trouble && len(r.Trouble) > 0 {
+		b.braced = false
+		if failed && b.Scale >= r.ShrinkFrom {
+			// A large business does not close on one bad roll: it shrinks to fit the custom it still has.
+			failed = false
+			back, lost := l.shrinkBy(b, r.CloseRecovery)
+			entries = append(entries, Entry{EventID: "business_shrunk", Title: b.Title, Text: l.bizLine(r.ForcedShrink, b.Title, 8),
+				MoneyChange: back - lost, Kind: KindSystem, Tone: content.ToneHard})
+		} else if failed && b.Years > 1 && !b.Trouble && len(r.Trouble) > 0 {
 			// A first failed roll is a warning: one more year to turn things round or to sell.
 			b.Trouble, failed = true, false
 			entries = append(entries, Entry{EventID: "business_trouble", Title: b.Title, Text: l.bizLine(r.Trouble, b.Title, 4),
@@ -550,9 +665,19 @@ func (l *Life) advanceBusinesses() []Entry {
 		}
 		if failed {
 			text := l.bizLine(r.FirstYearFailure, b.Title, 3)
-			recovered := b.Value * r.CloseRecovery
 			if b.Years > 1 {
-				text = b.Title + " không trụ nổi nữa nên phải đóng cửa."
+				lines := r.ClosedAfter.Plain
+				switch b.Tone { // last year's result: a closure after a good year names what broke it
+				case content.ToneGood:
+					lines = r.ClosedAfter.Good
+				case content.ToneHard:
+					lines = r.ClosedAfter.Hard
+				}
+				text = l.bizLine(lines, b.Title, 3)
+			}
+			recovered, refund := l.liquidation(b)
+			if refund {
+				text += " " + r.RefundText
 			}
 			entries = append(entries, Entry{EventID: "business_closed", Title: b.Title, Text: text, MoneyChange: recovered - b.Value,
 				Kind: KindSystem, Tone: content.ToneHard})
@@ -563,6 +688,11 @@ func (l *Life) advanceBusinesses() []Entry {
 		net := bizProfit(&b.def, q)*l.capacity(b) - r.StaffWage*float64(b.Staff)
 		b.LastProfit = net * median
 		l.money.YearlyIncome += b.LastProfit
+		if b.Years <= 1 {
+			b.avgProfit = b.LastProfit
+		} else {
+			b.avgProfit = (b.avgProfit + b.LastProfit) / 2
+		}
 		b.Tone = ""
 		switch {
 		case net > 0 && q >= 0.62:
@@ -576,15 +706,22 @@ func (l *Life) advanceBusinesses() []Entry {
 		}
 		if net < 0 {
 			b.lossYears++
-			if b.lossYears >= 3 {
+			if b.lossYears >= 3 && b.Scale >= r.ShrinkFrom {
+				b.lossYears = 0
+				back, lost := l.shrinkBy(b, r.CloseRecovery)
+				entries = append(entries, Entry{EventID: "business_shrunk", Title: b.Title, Text: b.Title + " thua lỗ ba năm liền nên bạn phải thu hẹp lại.",
+					MoneyChange: back - lost, Kind: KindSystem, Tone: content.ToneHard})
+			} else if b.lossYears >= 3 {
+				recovered, _ := l.liquidation(b)
 				entries = append(entries, Entry{EventID: "business_closed", Title: b.Title, Text: b.Title + " thua lỗ ba năm liền nên bạn đành đóng cửa.",
-					MoneyChange: b.Value*r.CloseRecovery - b.Value, Kind: KindSystem, Tone: content.ToneHard})
-				l.closeBusiness(i, b.Value*r.CloseRecovery)
+					MoneyChange: recovered - b.Value, Kind: KindSystem, Tone: content.ToneHard})
+				l.closeBusiness(i, recovered)
 				continue
 			}
 		} else {
 			b.lossYears = 0
 		}
+		l.revalue(b)
 		i++
 	}
 	return entries

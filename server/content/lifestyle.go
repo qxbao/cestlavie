@@ -52,13 +52,33 @@ func (b *Bundle) checkLifestyle(bad func(error), checkID func(kind, id, title st
 		}
 	}
 	r := &b.Investment.BusinessRules
-	if r.MaxStakes < 1 || r.LeadingSize < 2 || len(r.Stages) != r.LeadingSize || r.OfferSize < 2 || r.StaffPerSize < 1 ||
+	if r.MaxStakes < 1 || r.LeadingScale <= 1 || !stagesValid(r.Stages) || r.OfferSize < 2 || !positiveFinite(r.StaffPerScale) ||
+		!(r.HireScale > 1) || !(r.ExpandFactor > 1) || !(0 < r.ExpandCost && r.ExpandCost <= 1) || !(0 <= r.ExpandShortfall && r.ExpandShortfall < 1) ||
+		!(0 < r.ShrinkRecovery && r.ShrinkRecovery <= 1) || !positiveFinite(r.ShrinkClosure) || !(r.ShrinkFrom > 1) ||
+		!(0 <= r.ExpandRefund && r.ExpandRefund <= 1) || !positiveFinite(r.ProfitMultiple) ||
+		len(r.Expanded) == 0 || len(r.ExpandedShort) == 0 || len(r.Shrunk) == 0 || len(r.ForcedShrink) == 0 ||
+		len(r.ClosedAfter.Good) == 0 || len(r.ClosedAfter.Hard) == 0 || len(r.ClosedAfter.Plain) == 0 || r.RefundText == "" ||
+		r.Locked.ScaledThisYear == "" || r.Locked.NoSavings == "" || r.Locked.Smallest == "" || r.Locked.Pledged == "" ||
+		r.Locked.NoLender == "" || r.Locked.StakesFull == "" ||
 		!positiveFinite(r.FirstYearClosure) || !positiveFinite(r.RecessionClosure) || !positiveFinite(r.LeadingClosure) ||
 		!positiveFinite(r.StaffWage) || !positiveFinite(r.StaffCapacity) || !positiveFinite(r.PartTime) || r.PartTime > 1 ||
 		!(0 < r.SellRate && r.SellRate <= 1) || !(0 < r.CloseRecovery && r.CloseRecovery <= 1) || !(0 < r.BorrowRatio && r.BorrowRatio < 1) ||
 		r.ExperienceYears < 1 || r.RecessionDrop <= 0 || r.ExperienceCut < 0 || r.SkillCut < 0 || r.EducationCut < 0 ||
 		!(0 < r.SmallSaleRate && r.SmallSaleRate <= r.SellRate) || r.SmallSaleTitle == "" || r.SmallSaleText == "" ||
 		len(r.GoodYear) == 0 || len(r.HardYear) == 0 || len(r.FirstYearFailure) == 0 {
-		bad(fmt.Errorf("business_rules is incomplete or out of range (one stage name per size up to leading_size, lines, shares in (0,1])"))
+		bad(fmt.Errorf("business_rules is incomplete or out of range (stages from Scale 1 upward, every line and lock reason, shares in (0,1])"))
 	}
+}
+
+// stagesValid reports whether the Scale bands start at 1 and rise strictly, each with a name.
+func stagesValid(st []BusinessStage) bool {
+	if len(st) == 0 || st[0].From != 1 {
+		return false
+	}
+	for i, s := range st {
+		if s.Name == "" || i > 0 && !(s.From > st[i-1].From) {
+			return false
+		}
+	}
+	return true
 }

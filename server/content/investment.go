@@ -132,7 +132,7 @@ func (g LifestyleGroup) Option(id string) *LifestyleOption {
 // closure risk and profit quality; money is in years of the Territory-year's median income.
 type BusinessRules struct {
 	MaxStakes        int     `yaml:"max_stakes"`         // businesses held at once
-	LeadingSize      int     `yaml:"leading_size"`       // the size of a leading firm, which no recession closes
+	LeadingScale     float64 `yaml:"leading_scale"`      // the Scale of a leading firm, which no recession closes
 	FirstYearClosure float64 `yaml:"first_year_closure"` // closure multiplier in the first year
 	RecessionClosure float64 `yaml:"recession_closure"`  // closure multiplier in a recession, but for a leading firm
 	LeadingClosure   float64 `yaml:"leading_closure"`    // closure multiplier of a leading firm
@@ -143,7 +143,8 @@ type BusinessRules struct {
 	EducationCut     float64 `yaml:"education_cut"`      // the most Knowledge takes off (and the least it adds)
 	StaffWage        float64 `yaml:"staff_wage"`         // yearly pay of one worker
 	StaffCapacity    float64 `yaml:"staff_capacity"`     // the capacity one worker adds, 1 being the owner full time
-	StaffPerSize     int     `yaml:"staff_per_size"`     // workers a size can hold
+	StaffPerScale    float64 `yaml:"staff_per_scale"`    // workers per unit of Scale above 1 (a one-person shop is 1)
+	HireScale        float64 `yaml:"hire_scale"`         // the opening Scale of a business that hires at once
 	PartTime         float64 `yaml:"part_time"`          // the capacity of an owner who also holds a job
 	SellRate         float64 `yaml:"sell_rate"`          // the share of its value a sale brings
 	CloseRecovery    float64 `yaml:"close_recovery"`     // the share of its value a closure gives back
@@ -153,15 +154,38 @@ type BusinessRules struct {
 	SmallSaleTitle string  `yaml:"small_sale_title"`
 	SmallSaleText  string  `yaml:"small_sale_text"` // {title} is the business
 	// OpenBlocked is the line added to an outcome whose `business: {open}` hook cannot open the business.
-	OpenBlocked      OpenBlockedText `yaml:"open_blocked"`
-	BorrowRatio      float64         `yaml:"borrow_ratio"`    // the share of its value that can be borrowed against it
-	RaidHeat         float64         `yaml:"raid_heat"`       // raid risk added by each Heat point of a dark business
-	OfferSize        int             `yaml:"offer_size"`      // how many types the offer card lists
-	DarkOfferHeat    int             `yaml:"dark_offer_heat"` // Heat or Underworld ties that bring dark types onto the card
-	Stages           []string        `yaml:"stages"`          // the name of each size, smallest first
-	GoodYear         []string        `yaml:"good_year"`       // yearly lines; {title} is the business
-	HardYear         []string        `yaml:"hard_year"`
-	FirstYearFailure []string        `yaml:"first_year_failure"`
+	OpenBlocked   OpenBlockedText `yaml:"open_blocked"`
+	BorrowRatio   float64         `yaml:"borrow_ratio"`    // the share of its value that can be borrowed against it
+	RaidHeat      float64         `yaml:"raid_heat"`       // raid risk added by each Heat point of a dark business
+	OfferSize     int             `yaml:"offer_size"`      // how many types the offer card lists
+	DarkOfferHeat int             `yaml:"dark_offer_heat"` // Heat or Underworld ties that bring dark types onto the card
+	Stages        []BusinessStage `yaml:"stages"`          // the display bands of Scale, smallest first
+	// Mở rộng costs ExpandCost of the valuation and multiplies Scale by ExpandFactor, once a year; with
+	// ExpandShortfall it grows only half the step. Thu hẹp divides Scale by ExpandFactor (never below 1) and brings
+	// back ShrinkRecovery of the value let go; the next closure roll is multiplied by ShrinkClosure. A failed closure
+	// roll of a business of at least ShrinkFrom shrinks it (losing that part at CloseRecovery) instead of closing it.
+	ExpandFactor    float64 `yaml:"expand_factor"`
+	ExpandCost      float64 `yaml:"expand_cost"`
+	ExpandShortfall float64 `yaml:"expand_shortfall"`
+	ShrinkRecovery  float64 `yaml:"shrink_recovery"`
+	ShrinkClosure   float64 `yaml:"shrink_closure"`
+	ShrinkFrom      float64 `yaml:"shrink_from"`
+	// ExpandRefund is the share of an expansion paid the year before that a closure gives back.
+	ExpandRefund float64 `yaml:"expand_refund"`
+	// ProfitMultiple values a business at its average profit times this (a type may set its own `multiple`); the
+	// valuation never falls below the money put into it (its book).
+	ProfitMultiple float64 `yaml:"profit_multiple"`
+	// Lines of the Cơ nghiệp card and ledger: {title} is the business.
+	Expanded         []string      `yaml:"expanded"`       // Mở rộng went through
+	ExpandedShort    []string      `yaml:"expanded_short"` // Mở rộng grew only half the step
+	Shrunk           []string      `yaml:"shrunk"`         // the player's Thu hẹp
+	ForcedShrink     []string      `yaml:"forced_shrink"`  // a failed roll shrank a large business
+	ClosedAfter      ClosedLines   `yaml:"closed_after"`   // a closure past the first year, by last year's result
+	RefundText       string        `yaml:"refund_text"`    // added to a closure that gives back part of an expansion
+	Locked           BusinessLocks `yaml:"locked"`         // why an action of the Cơ nghiệp card cannot be used now
+	GoodYear         []string      `yaml:"good_year"`      // yearly lines; {title} is the business
+	HardYear         []string      `yaml:"hard_year"`
+	FirstYearFailure []string      `yaml:"first_year_failure"`
 	// A business past its first year is not closed at once by the yearly closure roll: the first failed roll puts it
 	// in trouble (Trouble, a warning line) and only a second one in a row closes it. Last year's result scales the
 	// roll: GoodYearClosure after a good year, HardYearClosure after a hard one.
@@ -169,6 +193,29 @@ type BusinessRules struct {
 	HardYearClosure float64  `yaml:"hard_year_closure"`
 	Trouble         []string `yaml:"trouble"`   // {title} is the business
 	Recovered       []string `yaml:"recovered"` // the trouble passed
+}
+
+// BusinessStage names the Scale band that starts at From.
+type BusinessStage struct {
+	From float64 `yaml:"from"`
+	Name string  `yaml:"name"`
+}
+
+// ClosedLines are the closing lines of a business past its first year, by last year's result; each names a cause.
+type ClosedLines struct {
+	Good  []string `yaml:"good"`
+	Hard  []string `yaml:"hard"`
+	Plain []string `yaml:"plain"`
+}
+
+// BusinessLocks are the one-line reasons shown under a locked action (and under the plan row at the cap).
+type BusinessLocks struct {
+	ScaledThisYear string `yaml:"scaled_this_year"`
+	NoSavings      string `yaml:"no_savings"`
+	Smallest       string `yaml:"smallest"`
+	Pledged        string `yaml:"pledged"`
+	NoLender       string `yaml:"no_lender"`
+	StakesFull     string `yaml:"stakes_full"`
 }
 
 // Asset prices and annual cash flows are in years of Territory-year median income, except traded goods
@@ -214,9 +261,11 @@ type Business struct {
 	Profit  []float64 `yaml:"profit"`
 	Closure float64   `yaml:"closure"`
 	Raid    float64   `yaml:"raid"`
-	Dark    bool      `yaml:"dark"`
-	Risk    string    `yaml:"risk"`
-	When    string    `yaml:"when"`
+	// Multiple is the valuation multiple of the type's average profit (0: business_rules.profit_multiple).
+	Multiple float64 `yaml:"multiple"`
+	Dark     bool    `yaml:"dark"`
+	Risk     string  `yaml:"risk"`
+	When     string  `yaml:"when"`
 	// Trade lists the Occupations whose years count as experience here; NeedYears of them are required before the
 	// type is offered (0 = open to anyone). Credentials held lower the risk and, with NeedCredential, open the type.
 	Trade          []string `yaml:"trades"`
@@ -350,6 +399,9 @@ func (b *Bundle) loadInvestment(raw []byte, bad func(error)) {
 		checkCard("business", business.ID, business.Title, business.Text, business.Status, business.Scene)
 		if !positiveFinite(business.Price) {
 			bad(fmt.Errorf("business %q needs positive capital", business.ID))
+		}
+		if business.Multiple < 0 {
+			bad(fmt.Errorf("business %q: multiple must not be negative", business.ID))
 		}
 		if len(business.Profit) != 2 || !(business.Profit[0] < business.Profit[1]) || business.Profit[1] <= 0 ||
 			!(0 < business.Closure && business.Closure < 1) || !(0 <= business.Raid && business.Raid < 1) ||
