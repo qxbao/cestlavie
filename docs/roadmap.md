@@ -37,7 +37,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - **Illness**
   - Figures have no illness state, so grief is softened by age rather than by illness.
 - **Material world**
-  - `material_item` in `tools/contentlint/wording.yml` (enforced) allows 76 unguarded cards: 19 of them are Moments nobody read one by one (e.g. `m_love_affair_secret`), and five cards text "nhắn tin" with no era guard (`abroad_remittance`, `secondary_gang`, `path_corrupt_w2_patron_return_favor`, `kin_reconcile_sibling`, the `love_affair` choice); reword them or guard them.
+  - `material_item` in `tools/contentlint/wording.yml` (enforced) allows 60 unguarded cards (2026-11-29: the six "nhắn tin" cards reworded, ten Moments guarded with `home_has`, the remaining nine Moments read and kept). The 51 non-Moment entries were reviewed in wave 2 but not re-read since.
 - **Late life**
   - `retire_early` is still rare: 1.4% of Lives that reach 60 after wave 2 (savings bar 6 → 2 years, weight 6 → 12); its polity list and the savings most Lives hold keep it there.
 - **Safety**
@@ -46,7 +46,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   - The survivor-grief wording has no suicide content to attach to.
 - **Vietnam history**
   - These brief figures need a human source check: the 1975 currency exchange, the April 1975 evacuation count, the Soviet contract-worker numbers and the HO departures.
-  - The new `hist_w2_s_press_called` and `hist_w2_sc_press_called` (writers, teachers, clergy called to declare their old work) have no brief fact behind them yet: add a sourced fact or soften the text before review.
+  - `hist_w2_s_press_called` and `hist_w2_sc_press_called` (writers, teachers, clergy called to declare their old work) were softened to "some wards" (2026-11-29) for want of a source; both were already reviewed, so a human should glance at them again. Add a brief fact if a source turns up.
 - **Offices**
   - `military_officer` is almost never topped in the simulation (its Credential), so the army ladder is reached only through `army_service`.
   - No browser check yet of a Life that enters an Office.
