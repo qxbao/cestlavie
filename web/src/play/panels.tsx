@@ -144,8 +144,10 @@ export function LivingList({ living, starving }: { living: Figure[]; starving: b
   );
 }
 
-export function FigureList({ roster, year }: { roster: Roster | null; year: number }) {
-  const passed = Math.max(0, year - (roster?.year ?? year));
+/** The people panel. In a Life the living Figures are aged to the shown year; the shades met in an Afterlife keep
+ *  the age the engine gives them (they do not grow older), so `ageless` adds no years. */
+export function FigureList({ roster, year, ageless = false }: { roster: Roster | null; year: number; ageless?: boolean }) {
+  const passed = ageless ? 0 : Math.max(0, year - (roster?.year ?? year));
   return (
     <section aria-label={vi.figures.title} className="panel w-full space-y-3 p-4">
       <h2 className="panel-title">{vi.figures.title}</h2>

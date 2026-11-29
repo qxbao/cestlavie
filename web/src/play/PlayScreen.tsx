@@ -228,7 +228,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
               <div className={pane("living")}>
                 <LivingList living={run.living} starving={life.starving} />
                 {pathCard}
-                <FigureList roster={run.roster} year={year} />
+                <FigureList roster={run.roster} year={year} ageless />
               </div>
             </>
           ) : (
