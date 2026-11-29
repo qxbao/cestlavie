@@ -21,6 +21,8 @@ export default defineConfig({
         id: "/",
         name: "C'est la vie",
         short_name: "C'est la vie",
+        description: "Trò chơi mô phỏng cuộc đời trên nền lịch sử có thật: sống một Kiếp, qua Phán xét và Hậu kiếp, rồi đầu thai sang Kiếp mới.",
+        categories: ["games", "entertainment"],
         lang: "vi",
         start_url: "/",
         scope: "/",

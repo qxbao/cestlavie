@@ -24,7 +24,9 @@ is reachable from the app over the Compose network.
 4. In Cloudflare Zero Trust, add the published application route
    `clv.qxbao.dev` to the Pi's existing tunnel. Choose type `HTTP` and
    service `127.0.0.1:3300`. If using a different hostname, update
-   `PUBLIC_ORIGIN` in the Pi's `.env` before deploying.
+   `PUBLIC_ORIGIN` in the Pi's `.env` before deploying, and the absolute
+   URLs (canonical, Open Graph, sitemap) in `web/index.html`,
+   `web/public/robots.txt` and `web/public/sitemap.xml`.
 5. Push the workflow to `main` and check the CD run. After the first
    successful deployment, open the public URL and check `/healthz` for 204.
 6. To enable sign-in, register `/auth/google/callback` and
