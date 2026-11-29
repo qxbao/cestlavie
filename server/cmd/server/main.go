@@ -113,6 +113,9 @@ func main() {
 	addr := env("ADDR", ":8080")
 	log.Printf("listening on %s (content %s)", addr, bundle.Version)
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, nil))
-	srv := &http.Server{Addr: addr, Handler: obs.Middleware(logger, mux), ReadHeaderTimeout: 10 * time.Second}
+	slog.SetDefault(logger) // the RPC layer logs the causes of Internal errors through the default logger
+	// Timeouts bound a slow or stalled client; a replay of a long Soul fits well inside the write timeout.
+	srv := &http.Server{Addr: addr, Handler: obs.Middleware(logger, mux), ReadHeaderTimeout: 10 * time.Second,
+		ReadTimeout: 30 * time.Second, WriteTimeout: 2 * time.Minute, IdleTimeout: 2 * time.Minute}
 	log.Fatal(srv.ListenAndServe())
 }

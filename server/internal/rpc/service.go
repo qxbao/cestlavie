@@ -11,6 +11,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"log/slog"
 	"net/http"
 	"sort"
 	"strings"
@@ -18,6 +19,7 @@ import (
 	"connectrpc.com/connect"
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgxpool"
 	"google.golang.org/protobuf/proto"
 
 	"cestlavie/server/content"
@@ -38,8 +40,15 @@ type principal struct {
 
 // A Life row is a whole Soul: its action log runs through every Life and Afterlife. Its status stays
 // running until a deliberate atheism dissolves the Soul.
-// minDeviceToken is the shortest device token accepted (a guessable one would let anyone in).
-const minDeviceToken = 32
+// minDeviceToken is the shortest device token accepted (a guessable one would let anyone in); maxDeviceToken the
+// longest (it is hashed as sent).
+const (
+	minDeviceToken = 32
+	maxDeviceToken = 256
+)
+
+// maxRequestBytes caps every request body: the largest real request (a choice, a name) is a few hundred bytes.
+const maxRequestBytes = 64 << 10
 
 const (
 	statusRunning   = "running"
@@ -51,15 +60,41 @@ type Service struct {
 	q        *store.Queries
 	c        *content.Bundle
 	accounts *Accounts
+	pool     *pgxpool.Pool // runs multi-step writes in one transaction; nil in tests without a database pool
 }
 
 // NewHandler returns the path and http.Handler of LifeService (with guest auth attached).
 func NewHandler(q *store.Queries, c *content.Bundle, accounts ...*Accounts) (string, http.Handler) {
 	s := &Service{q: q, c: c}
-	if len(accounts) > 0 {
-		s.accounts = accounts[0]
+	if len(accounts) > 0 && accounts[0] != nil {
+		s.accounts, s.pool = accounts[0], accounts[0].pool
 	}
-	return cestlaviev1connect.NewLifeServiceHandler(s, connect.WithInterceptors(s.auth()))
+	return cestlaviev1connect.NewLifeServiceHandler(s, connect.WithInterceptors(hideInternal(), s.auth()),
+		connect.WithReadMaxBytes(maxRequestBytes))
+}
+
+// hideInternal logs the cause of an Internal error and sends the client a fixed message, so database and replay
+// errors do not reach the wire.
+func hideInternal() connect.Interceptor {
+	return connect.UnaryInterceptorFunc(func(next connect.UnaryFunc) connect.UnaryFunc {
+		return func(ctx context.Context, req connect.AnyRequest) (connect.AnyResponse, error) {
+			res, err := next(ctx, req)
+			if connect.CodeOf(err) == connect.CodeInternal {
+				slog.ErrorContext(ctx, "rpc internal error", "procedure", req.Spec().Procedure, "err", err)
+				return nil, connect.NewError(connect.CodeInternal, errors.New("internal error"))
+			}
+			return res, err
+		}
+	})
+}
+
+// inTx runs f on queries bound to one transaction (rolled back when f fails), or on the plain queries when the
+// service has no pool.
+func (s *Service) inTx(ctx context.Context, f func(q *store.Queries) error) error {
+	if s.pool == nil {
+		return f(s.q)
+	}
+	return pgx.BeginFunc(ctx, s.pool, func(tx pgx.Tx) error { return f(s.q.WithTx(tx)) })
 }
 
 func hashToken(t string) string {
@@ -123,8 +158,8 @@ func soulID(ctx context.Context) uuid.UUID    { return accountOf(ctx).id }
 
 func (s *Service) CreateGuestSoul(ctx context.Context, msg *connect.Request[pb.CreateGuestSoulRequest]) (*connect.Response[pb.CreateGuestSoulResponse], error) {
 	tok := msg.Msg.DeviceToken // the device's own token: the same one always reaches the same account
-	if tok != "" && len(tok) < minDeviceToken {
-		return nil, connect.NewError(connect.CodeInvalidArgument, errors.New("device_token is too short"))
+	if tok != "" && (len(tok) < minDeviceToken || len(tok) > maxDeviceToken) {
+		return nil, connect.NewError(connect.CodeInvalidArgument, errors.New("device_token must hold 32 to 256 bytes"))
 	}
 	if tok == "" {
 		var raw [32]byte
@@ -158,14 +193,39 @@ func (s *Service) StartLife(ctx context.Context, msg *connect.Request[pb.StartLi
 }
 
 func (s *Service) startLife(ctx context.Context, seed int64, birth engine.Birth, gentle bool, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
-	if err := s.roomForSoul(ctx); err != nil { // at most MaxRunningSouls playable Souls per account
-		return nil, err
+	var res *connect.Response[pb.StartLifeResponse]
+	err := s.inTx(ctx, func(q *store.Queries) error {
+		if err := s.lockAccount(ctx, q); err != nil {
+			return err
+		}
+		if err := roomForSoul(ctx, q); err != nil { // at most MaxRunningSouls playable Souls per account
+			return err
+		}
+		var err error
+		res, err = s.startLifeChecked(ctx, q, seed, birth, gentle, kin...)
+		return err
+	})
+	return res, err
+}
+
+// lockAccount locks the account row for the rest of the transaction, so the running-Soul count read after it cannot
+// change under it.
+func (s *Service) lockAccount(ctx context.Context, q *store.Queries) error {
+	if s.pool == nil {
+		return nil // no transaction to hold the lock
 	}
-	return s.startLifeChecked(ctx, seed, birth, gentle, kin...)
+	_, err := q.LockAccount(ctx, soulID(ctx))
+	if errors.Is(err, pgx.ErrNoRows) {
+		return connect.NewError(connect.CodeUnauthenticated, errors.New("inactive account"))
+	}
+	if err != nil {
+		return connect.NewError(connect.CodeInternal, err)
+	}
+	return nil
 }
 
 // startLifeChecked starts a Soul once the caller has made room for it.
-func (s *Service) startLifeChecked(ctx context.Context, seed int64, birth engine.Birth, gentle bool, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
+func (s *Service) startLifeChecked(ctx context.Context, q *store.Queries, seed int64, birth engine.Birth, gentle bool, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
 	sl, err := engine.StartSoul(s.c, uint64(seed), birth)
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
@@ -181,7 +241,7 @@ func (s *Service) startLifeChecked(ctx context.Context, seed int64, birth engine
 		sl.SetKin(kin)
 		choices = append(choices, engine.BirthKinAction(kin))
 	}
-	row, err := s.q.CreateLife(ctx, store.CreateLifeParams{
+	row, err := q.CreateLife(ctx, store.CreateLifeParams{
 		SoulID: account.id, Oauth: account.oauth, Seed: seed, BirthYear: int32(o.Year), Territory: o.Territory, ContentVersion: s.c.Version, FirstLifeName: birth.Name,
 		Choices: choices,
 	})

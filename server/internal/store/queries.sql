@@ -111,6 +111,10 @@ SELECT lives.* FROM life_shares JOIN lives ON lives.id = life_shares.life_id WHE
 UPDATE lives SET moments = $3 WHERE id = $1 AND soul_id = $2;
 
 -- The Souls of an account that can still be played (the limit counts these; closed Souls live in the Chronicle).
+-- Starting or replacing a Soul locks the account row first, so two requests cannot both pass the running-Soul limit.
+-- name: LockAccount :one
+SELECT id FROM souls WHERE id = $1 FOR UPDATE;
+
 -- name: CountRunningSouls :one
 SELECT count(*) FROM lives WHERE soul_id = $1 AND status = 'running';
 

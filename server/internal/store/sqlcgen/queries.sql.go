@@ -117,7 +117,6 @@ const countRunningSouls = `-- name: CountRunningSouls :one
 SELECT count(*) FROM lives WHERE soul_id = $1 AND status = 'running'
 `
 
-// The Souls of an account that can still be played (the limit counts these; closed Souls live in the Chronicle).
 func (q *Queries) CountRunningSouls(ctx context.Context, soulID uuid.UUID) (int64, error) {
 	row := q.db.QueryRow(ctx, countRunningSouls, soulID)
 	var count int64
@@ -514,6 +513,19 @@ func (q *Queries) ListSouls(ctx context.Context, soulID uuid.UUID) ([]Life, erro
 		return nil, err
 	}
 	return items, nil
+}
+
+const lockAccount = `-- name: LockAccount :one
+SELECT id FROM souls WHERE id = $1 FOR UPDATE
+`
+
+// The Souls of an account that can still be played (the limit counts these; closed Souls live in the Chronicle).
+// Starting or replacing a Soul locks the account row first, so two requests cannot both pass the running-Soul limit.
+func (q *Queries) LockAccount(ctx context.Context, id uuid.UUID) (uuid.UUID, error) {
+	row := q.db.QueryRow(ctx, lockAccount, id)
+	var id_2 uuid.UUID
+	err := row.Scan(&id_2)
+	return id_2, err
 }
 
 const lockGuest = `-- name: LockGuest :one
