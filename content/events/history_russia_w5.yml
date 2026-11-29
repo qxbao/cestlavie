@@ -296,6 +296,7 @@
           text: "Một thùng hàng từ quê đến nơi. Bạn chia bớt cho hàng xóm và nhận về mấy lời cảm ơn."
           effects: { relations: 3, money: 0.1 }
     - id: hoard
+      when: "home_has.fridge"
       label: "Gom hàng còn lại về tích trữ"
       outcomes:
         - weight: 5
@@ -312,7 +313,7 @@
   scene: [market, market_stall]
   title: "Nhãn giá đổi hai lần"
   text: "Đồng rúp mất giá, nhãn giá hàng nhập đổi liên tục. Chiếc điện thoại của bạn nứt màn hình đúng tuần này."
-  when: 'year >= 2014 && year <= 2016 && age >= 16 && age <= 70 && polity == "russian_federation"'
+  when: 'year >= 2014 && year <= 2016 && age >= 16 && age <= 70 && polity == "russian_federation" && home_has.mobile'
   weight: 7
   once: true
   choices:
@@ -358,6 +359,7 @@
           effects: { relations: 4, happiness: 1 }
           deeds: [service]
     - id: call
+      when: "home_has.mobile"
       label: "Ở nhà, nhắn tin hỏi thăm từng người thân"
       outcomes:
         - weight: 1
@@ -386,6 +388,7 @@
   once: true
   choices:
     - id: learn
+      when: "home_has.internet"
       label: "Học thêm điều bạn vẫn hoãn từ lâu"
       outcomes:
         - weight: 1

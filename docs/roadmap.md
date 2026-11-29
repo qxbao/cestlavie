@@ -36,9 +36,9 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   - Figures have no illness state, so grief is softened by age rather than by illness.
 - **Material world**
   - Owned appliances are not yet shown in the money panel.
-  - No-electricity gating (`home_has`) covers 27 Moments but only one event.
+  - `material_item` in `tools/contentlint/wording.yml` (enforced) allows 76 unguarded cards: 19 of them are Moments nobody read one by one (e.g. `m_love_affair_secret`), and five cards text "nhắn tin" with no era guard (`abroad_remittance`, `secondary_gang`, `path_corrupt_w2_patron_return_favor`, `kin_reconcile_sibling`, the `love_affair` choice); reword them or guard them.
 - **Late life**
-  - `retire_early` is far too rare: 0.05% of Lives that reach 60 (`balancesim -probe`, 2026-11-29), because it needs 6 years of savings. Wave 2.
+  - `retire_early` is still rare: 1.4% of Lives that reach 60 after wave 2 (savings bar 6 → 2 years, weight 6 → 12); its polity list and the savings most Lives hold keep it there.
 - **UI**
   - The "Nhìn lại" child lines have no occupation or grandchildren, since child Lives are not simulated.
   - The Spend second tap matches row ids by pattern; replace it with a content flag.
@@ -48,13 +48,10 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   - The survivor-grief wording has no suicide content to attach to.
 - **Vietnam history**
   - These brief figures need a human source check: the 1975 currency exchange, the April 1975 evacuation count, the Soviet contract-worker numbers and the HO departures.
-  - The re-education summons cards are major but reach only Lives aged 20–55 with a military, civil or power background.
-  - Each northern bucket has one major land-reform card; the others are ordinary.
+  - The new `hist_w2_s_press_called` and `hist_w2_sc_press_called` (writers, teachers, clergy called to declare their old work) have no brief fact behind them yet: add a sourced fact or soften the text before review.
 - **Emigration, Cơ nghiệp, work (arc extensions part B)**
-  - `migration_1954` (weight 8) reaches 0.67% of eligible `vietnam_north` Lives and `migration_1954_north_central` 0.32% (`balancesim -probe`, 2026-11-29), against roughly 7% of the North historically. Wave 2.
 - **Balance** (`make balance-gates` passes on main, 2026-11-29)
   - Legacy Happiness medians sit at 46–53 on every path (stats fade); no gate asks for more.
-  - Artist and daily-life pacing sit near the 2.0 floor (1.97–2.02 at n = 300); the 1000-Life gate passes.
 - **Engine and data**
   - Saves strand when content changes (the Phase 10 policy is still open).
 
@@ -103,6 +100,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - **Wave 1, small engine fixes, one golden re-pin**: decide whether a year has a decision card before its Moments are drawn; `seen_weight` for Afterlife events and Moments; inflation measured cumulatively over several years instead of a 0.3 single-year threshold (India 1941–44); a field fact for `nursing_certificate`; the parents' trade stored at birth; `business: {open}` that cannot open writes a ledger line with the reason and contentlint warns on cards that promise one; intensive care gated on Money (user decision: a Life that cannot pay is offered a loan or goes without). Then `make balance-gates`.
   Wave 1 done (2026-11-29): Moments are drawn after the year's card is decided; `seen_weight` covers Afterlife events and Moments (the Soul's met-card set now includes Afterlife cards); a crisis year is also a third year in a row at +20% (`crisis.sustained`); `held.<id>` reads a held Credential whether or not it is recognised, and a nursing certificate is re-earned abroad through `abroad_licence_care`; `family_trade` is drawn at birth (`at_birth` in facts.yml) and the parent-takeover card is split per trade; a `business: {open}` that cannot open adds a line saying why (no contentlint warning: the line covers it); intensive care needs savings for two years of its cost (`care_cost`) or a loan from wealth 40 up; stroke and dementia are `screenable`. The seven illness diagnosis cards and three new takeover cards are draft.
 - **Wave 2, content** (draft): `home_has` guards on events; re-education summons variants beyond military, civil and power backgrounds; a check of the land-reform majors per northern bucket; one or two interludes to lift Artist and daily-life pacing off the 2.0 floor; `retire_early` (needs fewer years of savings) and `migration_1954` (toward its historical share).
+  Wave 2 done (2026-11-29): `home_has` guards on 26 events and 10 choices, and `material_item` in `wording.yml` now enforces them on events and Moments; `migration_1954_parish` (major, Catholic Lives of the North, draft) and `migration_1954_north_central` made major for Catholic Lives, so 5.9% / 7.5% of eligible northern Lives meet a 1954 card; `retire_early` from 0.05% to 1.4% of Lives that reach 60; five draft re-education cards (a relative summoned, writers/teachers/clergy called to declare, the South Central camp parcel); the land-reform majors stay one per bucket (the Rectification of Errors is the second half of the same arc, and a second major would compete with the porter-team major in 1953–54); two draft interludes for artist and daily. The guards tied gang and military at P90 (54.7), so `gang_grand_heist` wins a little more often and gives more Power (weight 2 → 2.15, power 45 → 48); `make balance-gates` passes.
 - **Wave 3, UI: folded into phase 9c** (user decision): the amount missing on an unaffordable Spend row, a content flag for the Spend second tap, owned appliances in the money panel, the "Nhìn lại" child lines left without occupation or grandchildren on purpose.
 - **Wave 4, the user only**: verify the help lines and fill the missing ones, the US assisted-dying shares and the four Vietnam history figures. The welcome contract stays without the dropped line (user decision, 2026-11-29).
 - **Wave 5, opens phase 10**: saves strand on content changes. Decision (user, 2026-11-29): the content version changes only when behavior changes (display-only edits keep it), and the binary keeps the last N behavior versions so older saves still replay; written up as an ADR before the work. Rebirth into one's own lineage and the Rebirth Gate heir gap go in the same wave.

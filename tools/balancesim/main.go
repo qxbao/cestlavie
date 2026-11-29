@@ -323,7 +323,7 @@ func PrintLedger(w io.Writer, r balance.LedgerReport) {
 	}
 }
 
-// probe1954Cards are the 1954 migration cards by the northern Territory whose brief draws them.
+// probe1954Cards are the id prefixes of the 1954 migration cards by the northern Territory whose brief draws them.
 var probe1954Cards = map[string]string{
 	"vietnam_north":         "migration_1954",
 	"vietnam_north_central": "migration_1954_north_central",

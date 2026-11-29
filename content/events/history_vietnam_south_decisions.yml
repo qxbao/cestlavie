@@ -542,7 +542,7 @@
   scene: [city, desk]
   title: "Một chiếc điện thoại cho hai nhà"
   text: "Trong mùa dịch năm 2021, lớp học chuyển sang học trực tuyến. Nhà hàng xóm chỉ có một chiếc điện thoại cho hai chị em, còn nhà bạn có thừa một chiếc cũ."
-  when: 'year >= 2021 && year <= 2022 && age >= 9 && age <= 17 && polity == "srv"'
+  when: 'year >= 2021 && year <= 2022 && age >= 9 && age <= 17 && polity == "srv" && home_has.mobile'
   weight: 8
   once: true
   choices:
@@ -1691,6 +1691,7 @@
           effects: { relations: 3, money: -0.1 }
           deeds: [service]
     - id: second
+      when: "home_has.mobile"
       label: "Chỉ cho họ chuyến xe buýt đêm rồi về"
       outcomes:
         - weight: 1

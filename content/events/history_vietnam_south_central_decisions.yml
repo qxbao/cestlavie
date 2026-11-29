@@ -922,6 +922,7 @@
           effects: { relations: 3, money: -0.1 }
           deeds: [charity]
     - id: second
+      when: "home_has.mobile"
       label: "Nhắn bán qua điện thoại cho người quen"
       outcomes:
         - weight: 1
@@ -947,7 +948,7 @@
   scene: [village, desk]
   title: "Bài học qua màn hình"
   text: "Trong đợt giãn cách ở Đà Nẵng, lớp bạn học qua điện thoại của người lớn. Chiếc máy chỉ rảnh vào buổi tối."
-  when: 'year == 2020 && age >= 7 && age <= 17 && polity == "srv"'
+  when: 'year == 2020 && age >= 7 && age <= 17 && polity == "srv" && home_has.mobile'
   weight: 8
   once: true
   choices:
@@ -1249,7 +1250,7 @@
   scene: [village, desk]
   title: "Điện thoại của người lớn"
   text: "Người nhà cho bạn mượn điện thoại để xem bài. Trên máy có trò chơi mới nằm ngay cạnh bài tập."
-  when: 'year >= 2012 && year <= 2025 && age >= 7 && age <= 15 && polity == "srv"'
+  when: 'year >= 2012 && year <= 2025 && age >= 7 && age <= 15 && polity == "srv" && home_has.mobile'
   weight: 8
   once: true
   choices:
@@ -1451,7 +1452,7 @@
   scene: [village, desk]
   title: "Bài học dùng điện thoại"
   text: "Ông bà nhờ bạn chỉ cách gọi video cho người thân ở xa. Bạn đang muốn đi chơi với bạn bè."
-  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 16 && polity == "srv"'
+  when: 'year >= 2025 && year <= 2075 && age >= 8 && age <= 16 && polity == "srv" && home_has.video_call'
   weight: 8
   once: true
   choices:
@@ -1661,6 +1662,7 @@
           text: "Bạn xong nhanh và về sớm."
           effects: { money: 0.1 }
     - id: third
+      when: "home_has.mobile"
       label: "Hỏi giá bến khác bằng điện thoại trước"
       outcomes:
         - weight: 6
@@ -2119,6 +2121,7 @@
           bad: true
           effects: { relations: -3, money: 0.1 }
     - id: third
+      when: "home_has.fridge"
       label: "Giữ máy cho riêng nhà để bảo quản thuốc và thức ăn"
       outcomes:
         - weight: 1
@@ -2165,7 +2168,7 @@
   scene: [village, desk]
   title: "Bảng giá trên điện thoại"
   text: "Giá cà phê hiện trên điện thoại thay đổi mỗi giờ. Người thu mua trong vùng báo giá khác với trên màn hình."
-  when: 'year >= 2025 && year <= 2075 && age >= 24 && age <= 65 && polity == "srv"'
+  when: 'year >= 2025 && year <= 2075 && age >= 24 && age <= 65 && polity == "srv" && home_has.mobile'
   weight: 8
   once: true
   choices:
@@ -2462,6 +2465,7 @@
           skills: { scholarship: 1 }
           deeds: [study]
     - id: second
+      when: "home_has.mobile"
       label: "Chụp ảnh bằng điện thoại cho nhanh"
       outcomes:
         - weight: 1
@@ -2696,7 +2700,7 @@
   scene: [market, ledger]
   title: "Sổ bán hàng trên điện thoại"
   text: "Một người trong chợ chỉ bạn cách ghi sổ bán hàng trên điện thoại thay cho quyển sổ giấy. Có lợi, nhưng bạn phải học và dữ liệu nằm trên máy."
-  when: 'year >= 2025 && year <= 2075 && age >= 24 && age <= 65 && polity == "srv"'
+  when: 'year >= 2025 && year <= 2075 && age >= 24 && age <= 65 && polity == "srv" && home_has.mobile'
   weight: 8
   once: true
   choices:

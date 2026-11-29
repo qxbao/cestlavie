@@ -209,7 +209,7 @@ type Probe1954 struct {
 }
 
 // ProbeMigrationSimulate plays `lives` Lives per Territory, born in 1900–1940, up to 1955. cards maps a Territory
-// to the 1954 card that brief draws there.
+// to the id prefix of the 1954 cards that brief draws there (migration_1954 also counts migration_1954_parish).
 func ProbeMigrationSimulate(c *content.Bundle, lives int, seed uint64, cards map[string]string) ([]Probe1954, error) {
 	var out []Probe1954
 	for _, terr := range slices.Sorted(func(yield func(string) bool) {
@@ -233,7 +233,7 @@ func ProbeMigrationSimulate(c *content.Bundle, lives int, seed uint64, cards map
 				return
 			}
 			res[i].err = playLifeWith(s, pick,
-				func(id string) { res[i].met = res[i].met || id == cards[terr] },
+				func(id string) { res[i].met = res[i].met || strings.HasPrefix(id, cards[terr]) },
 				func() {
 					l := s.Life()
 					if (l.Year() == 1954 || l.Year() == 1955) && l.Age() >= 12 && l.Territory().ID == terr {

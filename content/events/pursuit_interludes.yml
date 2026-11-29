@@ -46,3 +46,28 @@
   outcomes:
     - weight: 1
       text: "Bạn thu dọn chỗ làm, để phần việc còn lại sang sáng mai."
+
+# Two more for the Pursuits whose pacing sat at the 2.0-year floor (artist, daily; balance pass after wave 2).
+- id: pursuit_interlude_market_morning
+  status: draft
+  title: "Buổi chợ sớm"
+  text: "Sáng ra chợ, người bán quen đã để sẵn cho bạn mớ rau tươi nhất."
+  when: 'pursuit in ["daily", "artist"] && age >= 20 && age <= 60'
+  scene: [market, day]
+  weight: 20
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn trả tiền, hỏi han dăm câu rồi xách giỏ về."
+
+- id: pursuit_interlude_quiet_evening
+  status: draft
+  title: "Một tối yên ả"
+  text: "Tối nay không có việc gì gấp. Ngoài hiên gió thổi mát, xa xa có tiếng ai gọi con về ăn cơm."
+  when: 'pursuit in ["daily", "artist"] && age >= 30'
+  scene: [hearth, night]
+  weight: 20
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi lâu hơn thường lệ, rồi tắt đèn đi ngủ sớm."

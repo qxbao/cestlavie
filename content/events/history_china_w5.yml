@@ -714,7 +714,7 @@
   scene: [market, market_stall]
   title: "Mã quét trên sạp hàng"
   text: "Khách ở chợ ngày càng ít cầm tiền mặt. Họ chìa điện thoại ra và hỏi: sạp có mã thanh toán không?"
-  when: 'year >= 2014 && year <= 2022 && age >= 20 && age <= 70 && polity == "prc"'
+  when: 'year >= 2014 && year <= 2022 && age >= 20 && age <= 70 && polity == "prc" && home_has.mobile'
   weight: 7
   once: true
   choices:
@@ -798,6 +798,7 @@
           text: "Mưa và kẹt xe làm bạn trễ nhiều đơn. Tiền công cuối tuần ít đi."
           effects: { money: 0.1, health: -2, happiness: -1 }
     - id: shop
+      when: "home_has.internet"
       label: "Mở cửa hàng nhỏ trên mạng bán đặc sản của quê"
       outcomes:
         - weight: 5

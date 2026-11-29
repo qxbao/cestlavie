@@ -153,7 +153,7 @@
   status: reviewed
   title: "Một năm xa nhà"
   text: "Bàn ăn một mình, chiếc điện thoại đặt cạnh bát cơm. Bạn đếm thời gian theo những lần được nghe giọng người ở nhà."
-  when: 'abroad && facts.family_left && (alive.spouse > 0 || alive.child > 0)'
+  when: 'abroad && facts.family_left && (alive.spouse > 0 || alive.child > 0) && home_has.phone'
   scene: [night, hearth]
   weight: 5
   small: true
@@ -187,7 +187,7 @@
   status: reviewed
   title: "Con lớn lên ở xa"
   text: "Qua màn hình điện thoại, con gọi bạn sượng sùng như gọi người họ hàng xa. Đứa trẻ đã quen hơi ông bà hơn hơi bạn."
-  when: 'abroad && facts.child_with_grandparents && alive.child > 0 && (alive.mother > 0 || alive.father > 0)'
+  when: 'abroad && facts.child_with_grandparents && alive.child > 0 && (alive.mother > 0 || alive.father > 0) && home_has.video_call'
   scene: [night, hearth]
   weight: 5
   small: true
@@ -356,7 +356,7 @@
   heavy: [abuse]
   title: "Lời mời việc nhẹ lương cao"
   text: "Người quen trên mạng nhắn rủ đi làm văn phòng ở thành phố gần biên giới, lương cao ngất ngưởng, vé máy bay họ bao trọn. Càng đọc, bạn càng thấy có mùi bất thường."
-  when: 'year >= 2015 && age >= 18 && age <= 45 && (abroad || territory startsWith "vietnam")'
+  when: 'year >= 2015 && age >= 18 && age <= 45 && (abroad || territory startsWith "vietnam") && home_has.internet'
   scene: [desk, night]
   weight: 3
   once: true
@@ -424,7 +424,7 @@
   status: reviewed
   title: "Đám cưới xem từ xa"
   text: "Nhà có đám hỷ mà bạn kẹt không về được. Họ hàng mở điện thoại quay cho bạn xem ké, lẫn trong tiếng nhạc xập xình và tiếng cụng ly."
-  when: '!abroad && facts.entry_bar && (alive.sibling > 0 || alive.child > 0) && age >= 25'
+  when: '!abroad && facts.entry_bar && (alive.sibling > 0 || alive.child > 0) && age >= 25 && home_has.video_call'
   scene: [night, hearth]
   weight: 6
   once: true
@@ -446,7 +446,7 @@
   status: reviewed
   title: "Cháu chào đời ở bên kia"
   text: "Cuộc gọi nửa đêm báo tin vui: nhà vừa đón thêm một đứa nhỏ. Bạn nghe tiếng khóc chào đời của nó qua loa điện thoại, từ một nơi bạn chưa được phép quay lại."
-  when: '!abroad && facts.entry_bar && (alive.sibling > 0 || alive.child > 0)'
+  when: '!abroad && facts.entry_bar && (alive.sibling > 0 || alive.child > 0) && home_has.phone'
   scene: [night, hearth]
   weight: 4
   once: true
