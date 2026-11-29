@@ -11,6 +11,7 @@
   title: "Người quen của bạn bè"
   text: "Một người bạn rủ bạn đi chơi cùng nhóm. Giữa đám đông có một người cứ nhìn về phía bạn và bắt chuyện rất tự nhiên."
   when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match) && (pursuit not in [\"gang\", \"corrupt\", \"con\"])"
+  still: 'alive.partner == 0 && alive.spouse == 0' # a meeting planned by a spend row comes only to a Life still single
   scene: [hearth]
   weight: 22
   choices:
@@ -833,6 +834,7 @@
   title: "Bà mối đến nhà"
   text: "Có người mai mối bước qua cửa nhà bạn với tin vui và một lời đề nghị. Gia đình đã bàn bạc và có vẻ đã nhắm người cho bạn."
   when: "age >= 16 && age <= 32 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && !facts.refused_match && !facts.matchmade && (((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || territory == \"india\") "
+  still: 'alive.partner == 0 && alive.spouse == 0 && !facts.matchmade' # a meeting planned by a spend row comes only to a Life still single
   scene: [hearth]
   weight: 12
   choices:

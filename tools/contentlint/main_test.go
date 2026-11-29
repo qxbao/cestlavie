@@ -149,6 +149,7 @@ func TestLint(t *testing.T) {
 		{"brief fact without a source", "", "brief-no-source", "fact 0 has no source"},
 		{"card follows an unknown brief", "", "card-unknown-brief", "broken reference brief=\"atlantis/1900-1945\""},
 		{"card with an invalid status", "", "card-bad-status", "status \"done\" must be \"draft\", \"checked\" or \"reviewed\""},
+		{"choice id reserved by the action log", "", "choice-reserved-id", "is reserved for the action log"},
 		{"card without a status", "", "card-missing-status", "status \"\" must be \"draft\", \"checked\" or \"reviewed\""},
 		{"sensitive that is not a boolean", "", "card-bad-sensitive", "cannot unmarshal"},
 		{"scenario window starts in the fixed past", "", "scenario-bad-window", "the past up to 2025 is fixed"},

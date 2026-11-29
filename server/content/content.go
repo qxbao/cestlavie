@@ -468,6 +468,10 @@ type JoinHook struct {
 	Rank       string `yaml:"rank"`
 }
 
+// AdvanceAction is the action-log entry of an Afterlife stretch played to its cap without a decision. A replay reads
+// it as that entry wherever it stands, so no choice may use it as its id.
+const AdvanceAction = "advance"
+
 // SalienceMajor is the Salience of a defining event that must reach every Life it touches.
 const SalienceMajor = "major"
 
@@ -711,6 +715,9 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		c := &e.Choices[i]
 		if c.ID == "" || seen[c.ID] || strings.Contains(c.ID, ":") {
 			bad("choice has a missing or duplicate id %q", c.ID)
+		}
+		if c.ID == AdvanceAction {
+			bad("choice id %q is reserved for the action log (a replay would skip the choice)", c.ID)
 		}
 		seen[c.ID] = true
 		if c.When == "" {

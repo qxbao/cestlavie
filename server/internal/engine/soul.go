@@ -380,7 +380,7 @@ func (s *Soul) UpdateKin(kin []Kin) {
 
 // AdvanceAction is the action-log entry of an Afterlife stretch the client has played to its cap
 // without a decision, so a replay resumes after it instead of repeating it.
-const AdvanceAction = "advance"
+const AdvanceAction = content.AdvanceAction // content refuses it as a choice id
 
 // Content returns the content the Soul is played with.
 func (s *Soul) Content() *content.Bundle { return s.c }

@@ -167,7 +167,7 @@ func (l *Life) occupationLine(cfg *content.SystemLines) []Entry {
 	if job == nil || l.work.retired || cfg.Occupation.Text == "" {
 		return nil
 	}
-	years := l.year - l.work.hired + 1
+	years := l.year - l.work.hired // full years: a job taken last year reads "1 năm" now, not 2
 	if !slices.Contains(cfg.Occupation.Years, years) {
 		return nil
 	}
