@@ -43,7 +43,7 @@ export function ContinueCards({ souls, busy, max, onResume, onRemove, onRestart 
               <p id={`soul-${soul.lifeId}`} className="panel-title">
                 {soul.name || landingText.soulOrigin(soul.territoryName, soul.birthYear)}{soul.outdated && <span className="ml-2 text-sm text-son">{t.outdated}</span>}
               </p>
-              <p className="text-sm">{landingText.lifeNo(soul.livesLived + 1)} · {stageText(soul.stage)}</p>
+              <p className="text-sm">{landingText.lifeNo(soul.livesLived)} · {stageText(soul.stage)}</p>
               <p className="truncate text-sm text-fg-2">{landingText.bornAt(soul.birthYear, soul.territoryName)}</p>
             </div>
             {soul.outdated && <p className="w-full text-sm text-fg-2">{t.outdatedNote}</p>}

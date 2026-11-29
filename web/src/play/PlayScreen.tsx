@@ -146,6 +146,8 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
         <ShareLifeButton key={`${life.lifeId}/${life.livesLived}`} api={features} lifeId={life.lifeId} lifeNo={life.livesLived}
           displayedYear={inLife ? year : life.money?.year ?? life.year} menu />
       )}
+      {/* The way back to the Soul list mid-play (start another Soul, open a different one); a reload keeps this one. */}
+      <button type="button" className="menu-item" onClick={run.leave}>{vi.cycle.toList}</button>
     </>
   );
 
