@@ -831,9 +831,10 @@ spends:
     effects: {health: 3}
     auto_every: 2
   - id: bribe
-    title: "Lót tay để hồ sơ được xét"
-    text: "Bạn đưa tiền. Hồ sơ được xét, nhưng chuyện này đã đến tai một người khác."
-    status: reviewed
+    title: "Lót tay cho xong giấy tờ"
+    hint: "Giấy tờ của bạn nằm chờ mãi chưa ai ký. Một phong bì sẽ khiến nó được xét sớm."
+    text: "Bạn kẹp tiền vào tập giấy tờ. Ít hôm sau đã có chữ ký, nhưng chuyện này đến tai một người khác."
+    status: draft
     scene: [desk, envelope]
     when: 'age >= 18'
     price: 0.014
@@ -843,11 +844,13 @@ spends:
     dark: true
     risk: medium
   - id: buy_silence
-    title: "Mua sự im lặng"
+    title: "Đút tiền bịt miệng người biết chuyện"
+    hint: "Có người biết những việc mờ ám bạn từng làm. Tiền có thể khiến họ không nói ra."
     text: "Người biết chuyện đã nhận tiền. Bạn vẫn thấy họ tránh mặt mình."
-    status: reviewed
+    status: draft
     scene: [night, envelope]
-    when: 'age >= 18'
+    # Offered only once the Life's dealings are known to someone (Hiềm nghi), so there is a secret to keep.
+    when: 'age >= 18 && heat >= 20'
     price: 0.022
     max_per_year: 1
     effects: {heat: -2, relations: -1}
