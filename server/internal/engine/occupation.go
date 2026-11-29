@@ -250,10 +250,23 @@ func (l *Life) jobOfferCard() (*Decision, []Entry) {
 	return l.jobOfferDecision(ev, l.picture(ev.Scene)), nil
 }
 
+// jobRisk is the risk label of a job on the board: an illegal (dark) trade is high, a grey one medium, the rest low.
+func jobRisk(o *content.Occupation) string {
+	switch {
+	case o == nil:
+		return RiskLow
+	case o.Kind == "dark":
+		return RiskHigh
+	case o.Kind == "grey":
+		return RiskMedium
+	}
+	return RiskLow
+}
+
 func (l *Life) jobOfferDecision(ev *content.Event, picture *Picture) *Decision {
 	choices := make([]ChoiceOption, 0, len(l.work.offers)+1)
 	for _, offer := range l.work.offers {
-		choices = append(choices, ChoiceOption{ID: jobChoicePrefix + offer.ID, Label: offer.Name, Risk: RiskLow, Offer: &offer})
+		choices = append(choices, ChoiceOption{ID: jobChoicePrefix + offer.ID, Label: offer.Name, Risk: jobRisk(l.c.Occupation(offer.ID)), Offer: &offer})
 	}
 	decline := ev.Choices[0]
 	choices = append(choices, ChoiceOption{ID: decline.ID, Label: decline.Label, Risk: l.riskOf(decline.Outcomes), Effects: outcomeHints(l.env(), decline.Outcomes)})
