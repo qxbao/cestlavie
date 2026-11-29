@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Office ladders by Polity (content/offices.yml, ADR 0017)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rules", "ways", "gates", "polities"],
+  "$defs": {
+    "odds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "base": { "type": "number" }, "power": { "type": "number" }, "renown": { "type": "number" },
+        "relations": { "type": "number" }, "patron": { "type": "number", "description": "per living patron Figure" },
+        "years": { "type": "number", "description": "per year in the current Office beyond the target's min_years" },
+        "heat": { "type": "number" }, "rank": { "type": "number", "description": "per rung of the target above the first" },
+        "min": { "type": "number" }, "max": { "type": "number" }
+      }
+    },
+    "office": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "title", "pay"],
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string", "description": "Vietnamese title" },
+        "pay": { "type": "number", "exclusiveMinimum": 0, "description": "multiplier of the median income" },
+        "min_years": { "type": "integer", "minimum": 0, "description": "years in the Office below before a bid" },
+        "price": { "type": "number", "description": "median-income years; 0: first rung's price + rules.price_step per rung" },
+        "term": { "type": "integer", "minimum": 0, "description": "an elected Office faces a vote every term years" },
+        "terms": { "type": "integer", "minimum": 0, "description": "most terms in a row (0: no limit)" }
+      }
+    },
+    "ladder": { "type": "array", "items": { "$ref": "#/$defs/office" } }
+  },
+  "properties": {
+    "rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "group": {
+          "type": "object", "additionalProperties": false,
+          "properties": { "id": { "type": "string" }, "title": { "type": "string" }, "text": { "type": "string" } }
+        },
+        "odds": { "$ref": "#/$defs/odds" },
+        "reelect": { "$ref": "#/$defs/odds" },
+        "labels": {
+          "type": "array",
+          "items": { "type": "object", "additionalProperties": false, "properties": { "below": { "type": "number" }, "text": { "type": "string" } } }
+        },
+        "growth": { "type": "object", "description": "stats and skills added each year in Office" },
+        "dark": {
+          "type": "object", "additionalProperties": false,
+          "properties": { "heat": { "type": "integer" }, "deed": { "type": "string" }, "title": { "type": "string" } }
+        },
+        "honest": {
+          "type": "object", "additionalProperties": false,
+          "properties": { "years": { "type": "integer" }, "heat_below": { "type": "integer" }, "deed": { "type": "string" } }
+        },
+        "retire": { "type": "integer" },
+        "price_step": { "type": "number" },
+        "locked": { "type": "string" },
+        "lines": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "ways": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "election": { "type": "object", "properties": { "title": { "type": "string" }, "text": { "type": "string" } } },
+        "appointment": { "type": "object", "properties": { "title": { "type": "string" }, "text": { "type": "string" } } },
+        "court": { "type": "object", "properties": { "title": { "type": "string" }, "text": { "type": "string" } } }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["track"],
+        "properties": {
+          "track": { "enum": ["politics", "army"] },
+          "occupations": { "type": "array", "items": { "type": "string" }, "description": "the top rank of any of these opens the track" },
+          "business": { "type": "boolean", "description": "a Business at its leading size opens the track" },
+          "ways": { "type": "array", "items": { "enum": ["election", "appointment", "court"] } },
+          "dark": { "type": "boolean", "description": "bids cost Heat and a Deed" }
+        }
+      }
+    },
+    "polities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["polity", "way", "politics"],
+        "properties": {
+          "polity": { "type": "string" },
+          "from": { "type": "integer" },
+          "to": { "type": "integer" },
+          "way": { "enum": ["election", "appointment", "court"] },
+          "coup": { "type": "boolean" },
+          "men_only": { "type": "boolean" },
+          "retire": { "type": "integer" },
+          "follows": { "type": "array", "items": { "type": "string" }, "description": "Polities whose Offices carry over by id" },
+          "politics": { "$ref": "#/$defs/ladder" },
+          "army": { "$ref": "#/$defs/ladder" },
+          "crossings": {
+            "type": "array",
+            "items": { "type": "object", "additionalProperties": false, "properties": { "from": { "type": "string" }, "to": { "type": "string" } } }
+          }
+        }
+      }
+    }
+  }
+}

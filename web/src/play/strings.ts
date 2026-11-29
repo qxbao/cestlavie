@@ -49,7 +49,7 @@ export const play = {
     bornYear: (year: number) => `Sinh ${year}`,
     fields: {
       sex: "Giới tính", born: "Sinh", residence: "Nơi ở", faith: "Tôn giáo", income: "Gia cảnh", education: "Học vấn",
-      occupation: "Nghề nghiệp", temperament: "Tính khí", gifts: "Năng khiếu", facts: "Dấu mốc",
+      occupation: "Nghề nghiệp", office: "Chức vụ", temperament: "Tính khí", gifts: "Năng khiếu", facts: "Dấu mốc",
       realm: "Cõi giới", role: "Vai trò", rank: "Bậc",
     },
     bornAt: (place: string, year: number) => place ? `${place} · ${year}` : `${year}`,

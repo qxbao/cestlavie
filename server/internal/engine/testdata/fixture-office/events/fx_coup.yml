@@ -1,0 +1,33 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014), not game content: Coups (ADR 0017). A southern Life of 40 in 1960 (Polity rvn, coup: true)
+# is made a major general; a card that only a coup-eligible Office draws starts the shipped plot at its strike.
+- id: fx_coup_general
+  status: draft
+  title: "Lên tướng"
+  text: "Bạn được phong tướng."
+  when: 'age == 40 && territory == "vietnam_south" && office.rank == 0'
+  weight: 10000
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận quân hàm mới."
+          office: { do: enter, track: army, rank: 3 }
+
+- id: fx_coup_start
+  status: draft
+  title: "Một kế hoạch"
+  text: "Người ta tìm đến bạn."
+  when: "office.coup && !facts.coup_plot && !facts.coup_failed"
+  weight: 10000
+  once: true
+  choices:
+    - id: plot
+      label: "Nhận lời"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận lời."
+          facts: { set: [coup_plot] }
+          plan: { event: coup_strike, in_years: 1 }

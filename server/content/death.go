@@ -8,4 +8,4 @@ var DeathCauseIDs = [...]string{
 }
 
 // specialDeathCauses are assigned outside the all-age Territory-year mix.
-var specialDeathCauses = []string{"end_of_worlds", "perinatal", "maternal", AssistedDyingCause}
+var specialDeathCauses = []string{"end_of_worlds", "perinatal", "maternal", AssistedDyingCause, ExecutionCause}

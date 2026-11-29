@@ -1,0 +1,64 @@
+# yaml-language-server: $schema=../../../../../../content/schema/events.schema.json
+# TEST FIXTURE (ADR 0014), not game content: Offices (ADR 0017). A northern Life of 30 in 2000 (Polity srv) is put in
+# the first politics Office with money for bids; a yearly card keeps the clock stopping; a review two years into the
+# second Office demotes it.
+- id: fx_office_appoint
+  status: draft
+  title: "Quyết định bổ nhiệm"
+  text: "Cấp trên gọi bạn lên."
+  when: 'age == 30 && territory == "vietnam_north" && office.rank == 0'
+  weight: 10000
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận chức"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận quyết định."
+          effects: { money: 30 }
+          office: { do: enter, track: politics }
+
+- id: fx_office_year
+  status: draft
+  title: "Một năm làm việc"
+  text: "Công việc vẫn đều đều."
+  when: 'age > 30 && office.rank >= 1 && office.id != "department_director"'
+  weight: 10000
+  choices:
+    - id: go_on
+      label: "Làm tiếp"
+      outcomes:
+        - weight: 1
+          text: "Thêm một năm."
+
+- id: fx_office_review
+  status: draft
+  title: "Đợt kiểm điểm"
+  text: "Bạn bị đưa ra kiểm điểm."
+  when: 'office.id == "department_director" && office.years >= 2'
+  weight: 10000
+  once: true
+  choices:
+    - id: accept
+      label: "Chấp nhận"
+      outcomes:
+        - weight: 1
+          text: "Bạn bị kỷ luật."
+          office: { do: demote }
+
+# An Indian Life of 40 in 1948 (Dominion of India) takes a state minister's Office; the Republic of India of 1950
+# follows the Dominion, so the Office is kept by id.
+- id: fx_office_india
+  status: draft
+  title: "Vào nội các bang"
+  text: "Bạn được mời vào nội các bang."
+  when: 'age == 40 && territory == "india" && year == 1948 && office.rank == 0'
+  weight: 10000
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận lời."
+          office: { do: enter, track: politics, rank: 2 }

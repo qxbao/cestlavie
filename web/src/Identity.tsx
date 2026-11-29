@@ -94,6 +94,7 @@ export function LifeIdentity({ identity, portrait, birth, residence, work, faith
     incomeFifth && incomeFifth >= 1 && incomeFifth <= 5 ? [f.income, <IncomeDots fifth={incomeFifth} />] : undefined,
     education ? [f.education, education] : undefined,
     job ? [f.occupation, job] : undefined,
+    work?.office ? [f.office, work.office.title] : undefined,
     [f.temperament, label(vi.identity.temperaments, identity.temperament)],
     [f.gifts, identity.gifts.map((gift) => label(vi.skills, gift)).join(", ") || vi.identity.noGifts],
     shownFacts.length ? [f.facts, shownFacts.map((fact) => fact.label).join(" · ")] : undefined,

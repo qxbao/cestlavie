@@ -116,6 +116,9 @@ type Env struct {
 	Bond int `expr:"bond"`
 	// Kin is who the Life is close to or estranged from, by Figure role (friends and kin, ADR 0013).
 	Kin KinEnv `expr:"kin"`
+	// Office is the Office the Life holds (ADR 0017): office.id, office.track, office.rank (1-based, 0 without one),
+	// office.top, office.way and office.years.
+	Office OfficeEnv `expr:"office"`
 	// Abroad is true while the Life lives outside its Territory of birth.
 	Abroad bool `expr:"abroad"`
 	// InSchool, InService (military service: an army_service job or the in_service fact), InPrison (the in_prison
@@ -298,6 +301,8 @@ type Outcome struct {
 	Business *BusinessHook `yaml:"business"`
 	// Retire ends or changes the working life: "retire", "forced" or "part_time" (late_life.go).
 	Retire string `yaml:"retire"`
+	// Office enters, promotes, demotes or ends the Life's Office (ADR 0017, offices.go).
+	Office *OfficeHook `yaml:"office"`
 	// Death ends the Life with this cause right after the choice. Only "assisted_dying" is allowed, and only on a
 	// card whose `when` makes it lawful and age-gated (checkAssistedDying).
 	Death string `yaml:"death"`
@@ -416,6 +421,7 @@ type Bundle struct {
 	AfterlifeMoments []*AfterlifeMoment
 	Scenarios        []*Scenario // the authored futures of 2025–2075, in file order (the World Line draw reads it)
 	Routes           *RouteBook  // the emigration route table (routes.yml, ADR 0016), nil without one
+	Offices          *OfficeBook // the Office ladders by Polity (offices.yml, ADR 0017), nil without one
 	byID             map[string]*Event
 	majors           []*Event // the Life events with Salience "major", ordered by id
 	briefs           map[string]*Brief
@@ -489,6 +495,8 @@ func Load(fsys fs.FS) (*Bundle, error) {
 	b.loadFocuses(files["focuses.yml"], func(err error) { add("focuses.yml", err) })
 	b.loadOccupations(files["occupations.yml"], func(err error) { add("occupations.yml", err) })
 	b.loadInvestment(files["investment.yml"], func(err error) { add("investment.yml", err) })
+	b.loadOffices(files["offices.yml"], func(err error) { add("offices.yml", err) })
+	b.checkOfficeGates(func(err error) { add("offices.yml", err) })
 	b.checkScene(add)
 	for _, id := range StandingIDs {
 		if m, ok := b.Life.Modifiers.Standing[id]; !ok || m <= 0 {
@@ -715,7 +723,12 @@ func (b *Bundle) checkOutcome(e *Event, where string, o *Outcome) []error {
 	if o.Credential != "" && b.Credential(o.Credential) == nil {
 		errs = append(errs, fmt.Errorf("event %q %s: broken reference credential=%q", eventID, where, o.Credential))
 	}
-	if len(e.Realms) != 0 && (o.Employment != "" || o.Credential != "") {
+	if o.Office != nil {
+		if err := o.Office.check(b); err != nil {
+			errs = append(errs, fmt.Errorf("event %q %s: %w", eventID, where, err))
+		}
+	}
+	if len(e.Realms) != 0 && (o.Employment != "" || o.Credential != "" || o.Office != nil) {
 		errs = append(errs, fmt.Errorf("event %q %s: employment effects require a Life card", eventID, where))
 	}
 	if o.Weight <= 0 {

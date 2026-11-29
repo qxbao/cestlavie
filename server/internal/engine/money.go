@@ -137,7 +137,9 @@ func (l *Life) openMoneyYear() {
 		l.money.IncomeRank = birthIncomeRank(l.origin.IncomeFifth)
 	}
 	l.money.YearlyIncome = l.market.incomeAtRank(l.money.IncomeRank)
-	if job := l.work.job; job != nil {
+	if pay := l.officePay(); pay > 0 { // an Office's pay replaces the Occupation's (ADR 0017)
+		l.money.YearlyIncome *= pay
+	} else if job := l.work.job; job != nil {
 		l.money.YearlyIncome *= job.Ranks[l.work.rank].Income * (0.9 + float64(l.skills[job.Skill])/500)
 		if l.work.partTime {
 			l.money.YearlyIncome *= l.c.Life.LateLife.Retirement.PartTimeShare
@@ -145,7 +147,7 @@ func (l *Life) openMoneyYear() {
 	} else if l.work.retired {
 		l.money.YearlyIncome *= l.retirement(l.year).Pension * (1 - l.work.pensionCut)
 	}
-	if l.work.job != nil || l.work.retired {
+	if l.work.job != nil || l.work.retired || l.office.held() {
 		l.updateIncomeRank()
 	}
 	l.money.LastYearChange, l.money.Budget, l.money.BelowSubsistence = 0, Budget{}, false

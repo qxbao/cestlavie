@@ -237,7 +237,8 @@ type Life struct {
 	worldLine       []*content.Scenario // the Soul's World Line in that Kalpa
 	cur             *Year
 	work            employment
-	resume          resumeRank // the step a Life fell back to after losing a job above the lowest step (arc_hooks.go)
+	office          officeState // the Office held (ADR 0017, office.go)
+	resume          resumeRank  // the step a Life fell back to after losing a job above the lowest step (arc_hooks.go)
 	applicationYear int
 	jobSearchYear   int // the year of the last job search; its result comes the year after (jobsearch.go)
 	credentials     map[string]bool
@@ -619,6 +620,7 @@ func (l *Life) stepYearRaw() Year {
 	}
 	l.advanceFocus()
 	y.Entries = append(y.Entries, l.advanceWork()...)
+	y.Entries = append(y.Entries, l.advanceOffice()...)
 	y.Entries = append(y.Entries, l.resolveJobSearch()...)
 	y.Open = l.openPursuits()
 	y.Entries = append(y.Entries, l.systemLines(age)...)
@@ -943,6 +945,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	l.hookPartner(pick.Partner)
 	l.hookKin(pick.Kin)
 	l.hookRetire(pick.Retire, &e)
+	l.hookOffice(pick.Office, &e)
 	l.hookBusiness(pick.Business, &e)
 	e.Text = l.fillFamilyNames(e.Text)
 	l.hookPursuit(pick.Pursuit, &e)

@@ -305,6 +305,7 @@ export const vi = {
   work: {
     occupation: "Nghề nghiệp",
     rank: "Cấp bậc",
+    office: "Chức vụ",
     none: "Chưa có nghề",
     retired: "Đã nghỉ hưu",
     offers: "Lời mời làm việc",

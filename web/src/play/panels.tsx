@@ -19,6 +19,11 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
           <dt className="text-fg-2">{v.rank}</dt><dd>{work.rankName}</dd>
         </dl>
       )}
+      {work.office && (
+        <dl className="flex flex-wrap gap-x-2">
+          <dt className="text-fg-2">{v.office}</dt><dd>{work.office.title}</dd>
+        </dl>
+      )}
       {!hasOfferCard && offers.length > 0 && (
         <div className="mt-3">
           <h4 className="font-medium">{v.offers}</h4>

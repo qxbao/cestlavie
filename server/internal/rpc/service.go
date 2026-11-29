@@ -901,7 +901,12 @@ func workPB(w engine.WorkView) *pb.WorkView {
 	if focus == "" {
 		focus = "balanced"
 	}
+	var office *pb.OfficeView
+	if o := w.Office; o != nil {
+		office = &pb.OfficeView{Id: o.ID, Title: o.Title, Track: o.Track, Rank: int32(o.Rank), Top: o.Top}
+	}
 	return &pb.WorkView{
+		Office:     office,
 		Occupation: w.Occupation, OccupationName: w.OccupationName, Rank: w.Rank,
 		RankName: w.RankName, Offers: jobOffersPB(w.Offers), Retired: w.Retired,
 		Credentials: credentialsPB(w.Credentials), Focus: focus, Outfit: w.Outfit,
