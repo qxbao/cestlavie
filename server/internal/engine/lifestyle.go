@@ -129,6 +129,42 @@ func (l *Life) toggleAuto(action, id string) ([]Entry, error) {
 
 // advanceLifestyle applies the year of every setting: the return on the savings, the yearly cost, and the stat
 // changes every few years. A child at home keeps no savings and pays nothing of its own.
+// idleSavingsNudge tells a Life whose savings lie in cash or a plain deposit, at more than idleSavingsYears of the
+// median income, that bonds or an index fund are on offer in "Lối sống" (2026-11-30 playtest: a founder kept 82,000
+// idle for decades without knowing). At most once every idleNudgeEvery years, and only where a better option exists.
+func (l *Life) idleSavingsNudge() (Entry, bool) {
+	median := l.market.medianIncome
+	if l.atHome() || median <= 0 || l.money.Savings < idleSavingsYears*median || l.year < l.investment.idleNudged+idleNudgeEvery {
+		return Entry{}, false
+	}
+	env := l.envAt(l.year)
+	for gi := range l.c.Investment.Lifestyle {
+		g := &l.c.Investment.Lifestyle[gi]
+		if g.ID != savingsGroup {
+			continue
+		}
+		cur := l.lifestyleOption(g, env)
+		if cur == nil || cur.Return > idleReturn {
+			return Entry{}, false
+		}
+		for _, o := range g.Options {
+			if o.Return > idleReturn && o.Available(env) {
+				l.investment.idleNudged = l.year
+				return Entry{EventID: "idle_savings", Kind: KindSystem, Tone: content.TonePlain,
+					Text: "Tiền để dành của bạn đã nhiều mà gần như không sinh lời. Trong Lối sống, mục Giữ tiền ở, bạn có thể chuyển sang " +
+						strings.ToLower(o.Title) + " để tiền tự lớn lên."}, true
+			}
+		}
+	}
+	return Entry{}, false
+}
+
+const (
+	idleSavingsYears = 2.0   // savings above this many years of the median income count as idle
+	idleNudgeEvery   = 10    // years between two nudges
+	idleReturn       = 0.008 // a yearly real return at or below this is "almost nothing"
+)
+
 func (l *Life) advanceLifestyle() []Entry {
 	groups := l.c.Investment.Lifestyle
 	if len(groups) == 0 || l.atHome() {

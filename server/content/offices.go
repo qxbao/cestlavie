@@ -59,6 +59,15 @@ type OfficeRules struct {
 	Lines     OfficeLines `yaml:"lines"`      // the ledger lines of the system
 	PriceStep float64     `yaml:"price_step"` // added to the price for each rank above the first, in median-income years
 	Coup      OfficeCoup  `yaml:"coup"`
+	// Party is the ruling party of one-party Polities: there, a bid needs the Life to hold Fact (membership).
+	Party OfficeParty `yaml:"party"`
+}
+
+// OfficeParty: in Polities, no Office is bid for without the Fact; Text is the note that says so.
+type OfficeParty struct {
+	Fact     string   `yaml:"fact"`
+	Polities []string `yaml:"polities"`
+	Text     string   `yaml:"text"`
 }
 
 // OfficeCoup says who may attempt a Coup where a row allows one: a holder of the army track at rung ArmyRank or

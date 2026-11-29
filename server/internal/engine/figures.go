@@ -359,12 +359,15 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 			f.Loyalty, l.figDirty = nl, true // the client roster must see the drift
 		}
 		l.kinDrift(f, focus, apart)
-		if f.Role == content.RoleAccomplice && f.Loyalty < cfg.BetrayBelow && l.rng.Float64() < cfg.BetrayChance {
+		if f.Role == content.RoleAccomplice && f.Loyalty < cfg.BetrayBelow && l.rng.Float64() < cfg.BetrayChance &&
+			(l.lastBetrayal == 0 || l.year >= l.lastBetrayal+cfg.BetrayCooldown) {
 			f.Role, f.Loyalty, f.Attachment, l.figDirty = content.RoleEnemy, 0, f.Attachment/3, true
-			l.apply(content.StatHeat, cfg.BetrayHeat)
+			l.lastBetrayal = l.year
+			heat := (cfg.BetrayHeat*(100-l.stats.Heat) + 99) / 100 // what is already known adds less
+			l.apply(content.StatHeat, heat)
 			out = append(out, Entry{
 				EventID: "figure_betrayal", Text: text(cfg.Texts.Betrayal, f.Name), Kind: KindSystem, Tone: content.ToneHard,
-				Effects: []Effect{{Stat: content.StatHeat, Delta: cfg.BetrayHeat}},
+				Effects: []Effect{{Stat: content.StatHeat, Delta: heat}},
 			})
 		}
 	}

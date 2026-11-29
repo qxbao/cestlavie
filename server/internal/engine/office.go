@@ -121,6 +121,9 @@ func (l *Life) officeTargets(year int) []officeTarget {
 	if row == nil || l.officeLocked(row) {
 		return nil
 	}
+	if l.partyBarred(year) {
+		return nil
+	}
 	o := &l.office
 	if !o.held() {
 		return l.officeGates(row)
@@ -206,6 +209,12 @@ func (l *Life) officeOptions(env content.Env) []SpendOption {
 	return out
 }
 
+// partyBarred reports whether the Polity of the year lets only Party members bid and the Life is not one.
+func (l *Life) partyBarred(year int) bool {
+	p := l.c.Offices.Rules.Party
+	return p.Fact != "" && slices.Contains(p.Polities, l.terr.PolityAt(year).ID) && l.facts[p.Fact] == ""
+}
+
 // officeRequirements are the rows that say what is still missing before a bid opens: the top rank of a gate
 // Occupation, or the years to hold the current Office before the next one. They are never affordable; they only
 // tell the player the way (2026-11-30 playtest: two would-be leaders never learned what the ladder asked).
@@ -226,18 +235,21 @@ func (l *Life) officeRequirements(env content.Env) []SpendOption {
 			Title: book.Rules.Group.Title, Hint: hint, Group: book.Rules.Group.ID, GroupTitle: book.Rules.Group.Title,
 			GroupText: book.Rules.Group.Text, Variant: "điều kiện"}
 	}
+	var out []SpendOption
+	if l.partyBarred(env.Year) {
+		out = append(out, row2("party", book.Rules.Party.Text))
+	}
 	if o := &l.office; o.held() {
 		ladder := row.Track(o.track)
 		if o.rank+1 >= len(ladder) {
-			return nil
+			return out
 		}
 		next := ladder[o.rank+1]
 		if left := next.MinYears - (env.Year - o.since + 1); left > 0 {
-			return []SpendOption{row2(o.track, fmt.Sprintf("Muốn lên %s, bạn cần giữ chức hiện nay thêm %d năm.", next.Title, left))}
+			out = append(out, row2(o.track, fmt.Sprintf("Muốn lên %s, bạn cần giữ chức hiện nay thêm %d năm.", next.Title, left)))
 		}
-		return nil
+		return out
 	}
-	var out []SpendOption
 	for _, g := range book.Gates {
 		ladder := row.Track(g.Track)
 		inGate := l.work.job != nil && slices.Contains(g.Occupations, l.work.job.ID)

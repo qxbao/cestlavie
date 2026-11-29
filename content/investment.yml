@@ -8,6 +8,7 @@ assets:
     when: 'age >= 12 && year >= 1885'
   - id: rice_field
     title: "Mảnh ruộng"
+    appreciates: true
     price: 0.16
     yield: 0.022
     # No private land market under collectivisation: China 1956 on; the North from 1958 and the South
@@ -19,6 +20,7 @@ assets:
       || territory in ["vietnam_south", "vietnam_south_central"] && (year < 1976 || year >= 1993))
   - id: house
     title: "Căn nhà"
+    appreciates: true
     price: 0.8
     upkeep: 0.012
     effects: {happiness: 1}
@@ -64,6 +66,7 @@ assets:
       && !(territory in ["vietnam_south", "vietnam_south_central"] && year >= 1976 && year < 1990)
   - id: shop
     title: "Gian hàng"
+    appreciates: true
     price: 0.31
     yield: 0.026
     upkeep: 0.006
@@ -570,6 +573,17 @@ spends:
     risk: high
     group: gang_ops
     variant: "giành địa bàn"
+  # One-party Polities (content/offices.yml rules.party): no Office without Party membership; the card comes next year.
+  - id: party_apply
+    title: "Viết đơn xin vào Đảng"
+    text: "Bạn xin gặp bí thư chi bộ, nói rõ nguyện vọng và hỏi xem cần chuẩn bị những gì."
+    hint: "Năm sau chi bộ sẽ xét. Ở đây, muốn chạy chức thì trước hết phải là đảng viên."
+    status: draft
+    scene: [desk]
+    when: 'polity in ["drv", "srv", "prc", "ussr"] && age >= 18 && age <= 45 && !facts.party_member && !in_prison && !in_service'
+    price: 0
+    max_per_year: 1
+    plan: {event: party_admission, in_years: 1}
   # Cooling Heat before a raid or an arrest, for every dark path (raids on a dark business grow with Heat).
   - id: cool_heat_police
     title: "Lót tay người có chức trách trong vùng"

@@ -100,6 +100,7 @@ type SpendOption struct {
 
 type investment struct {
 	lifestyle       map[string]string // group id -> chosen option id
+	idleNudged      int               // the year the idle-savings line was last given
 	auto            map[string]bool   // spend id -> switched on
 	autoLast        map[string]int    // spend id -> the year it last fired
 	tradeYears      map[string]int    // Occupation id -> years held
@@ -595,6 +596,18 @@ func (l *Life) advanceInvestments() []Entry {
 	entries := l.advanceAutos()
 	entries = append(entries, l.advanceLifestyle()...)
 	l.applyFactUpkeep()
+	for i := range inv.assets {
+		if a := &inv.assets[i]; a.def.Appreciates && a.def.RealPrice == 0 && median > 0 {
+			if delta := a.def.Price*median - a.value; delta != 0 { // the asset's worth follows incomes; the cash stays
+				a.value += delta
+				inv.value += delta
+				l.changeMoney(delta)
+			}
+		}
+	}
+	if e, ok := l.idleSavingsNudge(); ok {
+		entries = append(entries, e)
+	}
 	for _, asset := range inv.assets {
 		// RealUpkeep is in real money already; relative upkeep scales with the median income.
 		l.money.YearlyIncome += (asset.def.Yield-asset.def.Upkeep+asset.def.Effects.Money)*median - asset.def.RealUpkeep

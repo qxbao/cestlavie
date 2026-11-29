@@ -214,6 +214,7 @@ type Life struct {
 	second          string // secondary Pursuit id, "" if none
 	figures         []Figure
 	figDirty        bool          // the roster changed since the last Year snapshot
+	lastBetrayal    int           // the year an accomplice last turned (figures.betray_cooldown)
 	remembered      []remembrance // lines about close Figures who died, due in a later year (kin.go)
 	deeds           []Deed
 	happySum        int // sum of yearly Happiness, for the Legacy

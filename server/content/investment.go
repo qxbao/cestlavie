@@ -183,9 +183,12 @@ type Asset struct {
 	RealUpkeep float64 `yaml:"real_upkeep"`
 	Transport  string  `yaml:"transport"`
 	Credit     bool    `yaml:"credit"` // also offered on credit (a loan from the lender of the time)
-	Effects    Effects `yaml:"effects"`
-	When       string  `yaml:"when"`
-	when       *vm.Program
+	// Appreciates keeps a held asset at its price of the year (Price × the median income): land and houses follow
+	// incomes, instead of staying at the price paid for decades.
+	Appreciates bool    `yaml:"appreciates"`
+	Effects     Effects `yaml:"effects"`
+	When        string  `yaml:"when"`
+	when        *vm.Program
 }
 
 // PriceAt returns the asset's price in real money for a Territory-year median income.

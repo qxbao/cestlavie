@@ -240,13 +240,16 @@ type FigureConfig struct {
 	MaxChildren       int     `yaml:"max_children"`
 	// YoungerSibling is the yearly chance that the mother has another child while the Life is a child (before and
 	// from ContraceptionFrom), so the roster gains younger brothers and sisters; none past MotherMaxAge.
-	YoungerSibling       float64     `yaml:"younger_sibling_chance"`
-	YoungerSiblingModern float64     `yaml:"younger_sibling_chance_modern"`
-	MotherMaxAge         int         `yaml:"mother_max_age"`
-	BetrayBelow          int         `yaml:"betray_below"` // accomplices with loyalty under this may betray
-	BetrayChance         float64     `yaml:"betray_chance"`
-	BetrayHeat           int         `yaml:"betray_heat"` // Heat a betrayal adds
-	Texts                FigureTexts `yaml:"texts"`
+	YoungerSibling       float64 `yaml:"younger_sibling_chance"`
+	YoungerSiblingModern float64 `yaml:"younger_sibling_chance_modern"`
+	MotherMaxAge         int     `yaml:"mother_max_age"`
+	BetrayBelow          int     `yaml:"betray_below"` // accomplices with loyalty under this may betray
+	BetrayChance         float64 `yaml:"betray_chance"`
+	BetrayHeat           int     `yaml:"betray_heat"` // Heat a betrayal adds, less as Heat nears 100 (scaled by 100−Heat)
+	// BetrayCooldown is the years after a betrayal before another accomplice may turn: high Heat erodes loyalty, so
+	// without it one betrayal fed the next and pinned Heat at 100 for decades (2026-11-30 playtest).
+	BetrayCooldown int         `yaml:"betray_cooldown"`
+	Texts          FigureTexts `yaml:"texts"`
 	// Kin is the closeness model: drift, best friend, grief, remembrance, twins and names (kin.go).
 	Kin KinConfig `yaml:"kin"`
 }
