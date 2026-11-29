@@ -96,6 +96,11 @@ func (s *Service) ListSouls(ctx context.Context, _ *connect.Request[pb.ListSouls
 	}
 	out := &pb.ListSoulsResponse{MaxRunning: MaxRunningSouls}
 	for _, r := range rows {
+		// A Soul saved on older content moves to the current one when it still plays (ADR 0018); one that cannot
+		// stays outdated and is offered a restart.
+		if moved, err := s.migrate(ctx, r); err == nil {
+			r = moved
+		}
 		var snap struct {
 			Stage string `json:"stage"`
 			Lives int32  `json:"lives"`

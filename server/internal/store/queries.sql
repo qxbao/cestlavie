@@ -29,6 +29,14 @@ UPDATE lives
 SET choices = choices || sqlc.arg(actions)::text[], snapshot = sqlc.arg(snapshot), updated_at = now()
 WHERE id = sqlc.arg(id) AND cardinality(choices) = sqlc.arg(action_count)::int AND status = 'running';
 
+-- Moves a running Soul to the current content version (ADR 0018): its choice log, possibly cut back to the part the
+-- new content can still play, and the replayed snapshot. Succeeds only from the version it was read at.
+-- name: MigrateLife :execrows
+UPDATE lives
+SET choices = sqlc.arg(choices)::text[], content_version = sqlc.arg(content_version), snapshot = sqlc.arg(snapshot),
+    updated_at = now()
+WHERE id = sqlc.arg(id) AND content_version = sqlc.arg(old_version) AND status = 'running';
+
 -- name: ListSouls :many
 SELECT * FROM lives WHERE soul_id = $1 ORDER BY created_at, id;
 

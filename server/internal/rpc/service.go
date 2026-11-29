@@ -211,6 +211,7 @@ func (s *Service) GetLife(ctx context.Context, msg *connect.Request[pb.GetLifeRe
 		}
 	}
 	life := view(row, sl)
+	life.WorldChangedYear = worldChangedYear(row.Snapshot)
 	if r := life.Residence; r != nil && sl.Stage() == engine.StageLife {
 		// A reopened feed starts at the replay position and needs that year's context.
 		year := life.Year
@@ -457,8 +458,13 @@ func (s *Service) loadRow(ctx context.Context, id string) (store.Life, error) {
 		return store.Life{}, err
 	}
 	if row.ContentVersion != s.c.Version {
-		return store.Life{}, connect.NewError(connect.CodeFailedPrecondition,
-			errors.New("the Life was created with a different content version and cannot be reproduced"))
+		if row, err = s.migrate(ctx, row); err != nil {
+			return store.Life{}, err
+		}
+		if row.ContentVersion != s.c.Version {
+			return store.Life{}, connect.NewError(connect.CodeFailedPrecondition,
+				errors.New("the Life was created with a different content version and cannot be reproduced"))
+		}
 	}
 	return row, nil
 }

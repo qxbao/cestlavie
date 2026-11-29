@@ -91,6 +91,7 @@ export const play = {
     stopped: (what: string) => `Đã dừng lại: ${what}`,
     resume: "Bấm nút “Đến quyết định tiếp theo” để đi tiếp.",
     dismiss: "Đóng thông báo",
+    worldChanged: (year: number) => `Thế giới đã đổi khác kể từ lần bạn chơi trước. Linh hồn này đi tiếp từ năm ${year}.`,
     kinds: {
       death: "một người thân của bạn vừa qua đời.",
       illness: "bạn vừa được chẩn đoán một căn bệnh.",

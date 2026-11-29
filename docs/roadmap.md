@@ -50,7 +50,6 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - **Balance** (`make balance-gates` passes on main, 2026-11-29)
   - Legacy Happiness medians sit at 46–53 on every path (stats fade); no gate asks for more.
 - **Engine and data**
-  - Saves strand when content changes (the Phase 10 policy is still open).
 
 **Recently landed**
 - Life facts, third arc (schooling; ADR 0012): the `edu` and `field` facts, 20 university-entrance cards, 17 upper-secondary decisions, 22 master's and 25 doctorate cards (all draft), degree Credentials and 11 degree professions, field-gated dark cards and field `odds` on the existing dark-path cards. Balance re-run: dark/bright medians within ±10% and spreads ≥ 1.25×.
@@ -109,7 +108,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Familiar Souls (9-3 review, low): a Rebirth Gate already open keeps the heir drawn when it opened, so a Soul whose lineage-holder Soul closes while it waits at the Gate can still choose that lineage; a Gate opened by a spend during Choose uses the Kin of the last batch (`server/internal/engine/soul.go` `lineageHeir`, `afterlife_money.go`).
 - Wall-time checks (`make check` budget, the balance run) swing with machine load; the balance run warns above 60 s and fails above 120 s.
 - `make check` takes about 33–36 s on an idle machine (budget 60 s) after the engine and `contentlint` tests went parallel (`t.Parallel()`; the frozen probes stay serial). The proof-path balance run in `make check-slow` takes ~105 s under parallel load (warns above 60 s, fails above 120 s); with the phase 9 pacing, variety and coverage checks the whole `tools/balancesim` slow package takes ~5 min, and `make check-slow` ~8 min.
-- Saved Lives and content versions (found in review `01M8EAJMTDWSGGPCBZHVAK8DM4.1`): `GetLife`/`Advance` refuse a stored Life whose content version differs from the running content, so every content change (even a display-only one) strands saved Lives. Phase 10 needs a policy before launch (keep old bundles, migrate, or replay only behavior-changing versions).
+- Saved Lives and content versions: solved by ADR 0018 (a Soul on older content replays on the current one; wording changes move it silently, gameplay changes keep the start of its log that still plays and tell the player). Its log does not record the card of each answer, so the cut can come later than the first changed card.
 - The team overview `cestlavie-tong-quan.html` (outside the repo) predates Afterlife Roles, the Kalpa, the review pipeline and the shadow-puppet style.
 
 ## MVP

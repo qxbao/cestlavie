@@ -536,6 +536,37 @@ func (q *Queries) LockOAuthIdentity(ctx context.Context, identityKey string) err
 	return err
 }
 
+const migrateLife = `-- name: MigrateLife :execrows
+UPDATE lives
+SET choices = $1::text[], content_version = $2, snapshot = $3,
+    updated_at = now()
+WHERE id = $4 AND content_version = $5 AND status = 'running'
+`
+
+type MigrateLifeParams struct {
+	Choices        []string
+	ContentVersion string
+	Snapshot       json.RawMessage
+	ID             uuid.UUID
+	OldVersion     string
+}
+
+// Moves a running Soul to the current content version (ADR 0018): its choice log, possibly cut back to the part the
+// new content can still play, and the replayed snapshot. Succeeds only from the version it was read at.
+func (q *Queries) MigrateLife(ctx context.Context, arg MigrateLifeParams) (int64, error) {
+	result, err := q.db.Exec(ctx, migrateLife,
+		arg.Choices,
+		arg.ContentVersion,
+		arg.Snapshot,
+		arg.ID,
+		arg.OldVersion,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const retireGuest = `-- name: RetireGuest :exec
 UPDATE souls SET guest_retired = true, merged_into = NULLIF($1::uuid, id)
 WHERE id = $2

@@ -5,6 +5,14 @@ import { play } from "./strings";
  *  (a run at 4× or faster). A polite status, so a screen reader hears it without losing the focus. */
 export function RunNotice({ notice, onDismiss }: { notice: Notice | null; onDismiss: () => void }) {
   if (!notice) return null;
+  if (notice.text) {
+    return (
+      <p role="status" className="run-notice">
+        <span className="min-w-0 flex-1">{notice.text}</span>
+        <button type="button" className="btn btn-ghost" onClick={onDismiss}>{play.notice.dismiss}</button>
+      </p>
+    );
+  }
   const what = play.notice.kinds[notice.kind] ?? play.notice.fallback;
   return (
     <p role="status" className="run-notice">

@@ -1,4 +1,5 @@
 import { vi } from "./i18n";
+import { play } from "./play/strings";
 import { useMutation } from "@tanstack/react-query";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { Api } from "./api";
@@ -64,8 +65,11 @@ export type MomentTarget = { lifeNo: number; year: number; age: number; afterlif
 export const MAX_KEPT_MOMENTS = 12;
 export const momentKey = (m: Pick<MomentTarget, "lifeNo" | "year" | "afterlife" | "text">) => `${m.lifeNo}|${m.year}|${m.afterlife ? 1 : 0}|${m.text.trim()}`;
 
-/** A short notice over the play screen: the run stopped on (sticky) or paused at (a toast) a big event of the Life. */
-export type RunNotice = { kind: string; sticky: boolean };
+/** A short notice over the play screen: the run stopped on (sticky) or paused at (a toast) a big event of the Life;
+ *  or, with `text`, a message that stays until the player closes it. */
+export type RunNotice = { kind: string; sticky: boolean; text?: string };
+/** Clears a passing notice but keeps one that waits to be closed. */
+const passing = (notice: RunNotice | null) => (notice?.text ? notice : null);
 
 /** How long a run at 4× or faster rests on a big event, in real milliseconds. */
 const MAJOR_PAUSE_MS = 1_400;
@@ -223,7 +227,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       reopenedLife.current = res.life?.residence?.historyNotes?.length ? res.life : undefined;
       setAuto(false);
     setKept(res.life?.keptMoments ?? []);
-    setNotice(null);
+    // A Soul moved to new content whose world changed says so once (ADR 0018).
+    const changedYear = res.life?.worldChangedYear ?? 0;
+    setNotice(changedYear ? { kind: "world", sticky: true, text: play.notice.worldChanged(changedYear) } : null);
     setSpendingOpen(false);
       setShown(null);
       shownYear.current = 0;
@@ -426,7 +432,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       shownYear.current = year.year;
       setQueue(q);
       setFeed((f) => withYears(f, [{ kind: "year", year, lifeNo }]));
-      setNotice(null);
+      setNotice(passing);
       setShown(year);
       if (year.figures?.length) setRoster({ year: year.year, figures: year.figures });
       if (year.factsChanged) setFacts(year.facts ?? []);
@@ -618,7 +624,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     canSkip: !spendingOpen && !decision && !scene && !deathScreen && !abided
       && (!!retryAdvance || (!skipping && (advance.isPending || (!controlBusy && (queue.length > 0 || yearOpen))))),
     skipToDecision: () => {
-      setNotice(null);
+      setNotice(passing);
       if (retryAdvance) askMore(retryAdvance);
       setSkipping(true);
     },

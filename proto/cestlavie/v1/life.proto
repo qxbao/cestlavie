@@ -702,6 +702,9 @@ message LifeView {
   bool gentle = 60;
   repeated KeptMoment kept_moments = 53; // the Moments (Kỷ niệm) the player starred, in the order starred
   repeated FocusShare focus_years = 54;  // adult years by Focus, longest first (the death sequence looks back on them)
+  // Set once after the Soul was moved to new content and its world changed (ADR 0018): the year its Life goes on
+  // from. 0 when nothing changed. Cleared by the next save.
+  int32 world_changed_year = 61;
 }
 
 // A ledger line the player starred (Kỷ niệm). Stored with the Soul, outside the action log: it never affects replay.

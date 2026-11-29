@@ -5095,11 +5095,14 @@ type LifeView struct {
 	CohortSurvival      []float64               `protobuf:"fixed64,51,rep,packed,name=cohort_survival,json=cohortSurvival,proto3" json:"cohort_survival,omitempty"` // fraction surviving to each exact age, starting at 0
 	Facts               []*LifeFact             `protobuf:"bytes,52,rep,name=facts,proto3" json:"facts,omitempty"`                                                  // the Life facts held now, in the order content declares them
 	// The Soul's "Bớt cảnh nặng" setting as the engine has it (heavy-tagged cards and Moments are skipped).
-	Gentle        bool          `protobuf:"varint,60,opt,name=gentle,proto3" json:"gentle,omitempty"`
-	KeptMoments   []*KeptMoment `protobuf:"bytes,53,rep,name=kept_moments,json=keptMoments,proto3" json:"kept_moments,omitempty"` // the Moments (Kỷ niệm) the player starred, in the order starred
-	FocusYears    []*FocusShare `protobuf:"bytes,54,rep,name=focus_years,json=focusYears,proto3" json:"focus_years,omitempty"`    // adult years by Focus, longest first (the death sequence looks back on them)
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Gentle      bool          `protobuf:"varint,60,opt,name=gentle,proto3" json:"gentle,omitempty"`
+	KeptMoments []*KeptMoment `protobuf:"bytes,53,rep,name=kept_moments,json=keptMoments,proto3" json:"kept_moments,omitempty"` // the Moments (Kỷ niệm) the player starred, in the order starred
+	FocusYears  []*FocusShare `protobuf:"bytes,54,rep,name=focus_years,json=focusYears,proto3" json:"focus_years,omitempty"`    // adult years by Focus, longest first (the death sequence looks back on them)
+	// Set once after the Soul was moved to new content and its world changed (ADR 0018): the year its Life goes on
+	// from. 0 when nothing changed. Cleared by the next save.
+	WorldChangedYear int32 `protobuf:"varint,61,opt,name=world_changed_year,json=worldChangedYear,proto3" json:"world_changed_year,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *LifeView) Reset() {
@@ -5515,6 +5518,13 @@ func (x *LifeView) GetFocusYears() []*FocusShare {
 		return x.FocusYears
 	}
 	return nil
+}
+
+func (x *LifeView) GetWorldChangedYear() int32 {
+	if x != nil {
+		return x.WorldChangedYear
+	}
+	return 0
 }
 
 // A ledger line the player starred (Kỷ niệm). Stored with the Soul, outside the action log: it never affects replay.
@@ -8280,7 +8290,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x05gifts\x18\x04 \x03(\tR\x05gifts\x12\x1f\n" +
 	"\vnative_name\x18\x05 \x01(\tR\n" +
 	"nativeName\x12\x16\n" +
-	"\x06pinyin\x18\x06 \x01(\tR\x06pinyin\"\x97\x13\n" +
+	"\x06pinyin\x18\x06 \x01(\tR\x06pinyin\"\xc5\x13\n" +
 	"\bLifeView\x12\x17\n" +
 	"\alife_id\x18\x01 \x01(\tR\x06lifeId\x12\x1d\n" +
 	"\n" +
@@ -8343,7 +8353,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x06gentle\x18< \x01(\bR\x06gentle\x12;\n" +
 	"\fkept_moments\x185 \x03(\v2\x18.cestlavie.v1.KeptMomentR\vkeptMoments\x129\n" +
 	"\vfocus_years\x186 \x03(\v2\x18.cestlavie.v1.FocusShareR\n" +
-	"focusYears\x1a9\n" +
+	"focusYears\x12,\n" +
+	"\x12world_changed_year\x18= \x01(\x05R\x10worldChangedYear\x1a9\n" +
 	"\vSkillsEntry\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x05R\x05value:\x028\x01\"}\n" +
