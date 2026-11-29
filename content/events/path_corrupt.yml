@@ -20,7 +20,7 @@
       outcomes:
         - weight: 3
           text: Việc xong gọn lẹ, túi bạn cũng nặng thêm chút đỉnh.
-          effects: { money: 0.5, power: 1.2, heat: 3 }
+          effects: { money: 0.5, power: 1, heat: 3 }
           skills: { deception: 1 }
           deeds: [bribery]
           odds:
@@ -29,7 +29,7 @@
         - weight: 2.6
           bad: true
           text: Có kẻ trong cuộc trở mặt, mật báo thẳng lên cấp trên.
-          effects: { power: -28.6, happiness: -30, health: -40, heat: 18, money: -4.3 }
+          effects: { power: -28, happiness: -30, health: -40, heat: 18, money: -4.3 }
           deeds: [bribery]
           odds:
             - { when: "gdp >= 12", mult: 1.8, why: cấp trên đang soi rất kỹ người dưới quyền }
@@ -48,14 +48,14 @@
           odds:
             - { when: "facts.field == \"law\"", mult: 1.3, why: "bạn biết kẽ hở của thủ tục" }
           text: Cấp trên ưng bụng gật đầu, từ đó bạn có chỗ chống lưng.
-          effects: { money: 0.2, power: 2.4 }
+          effects: { money: 0.2, power: 2 }
           deeds: [bribery]
           figures:
             - { role: patron, attachment: 35, loyalty: 55 }
         - weight: 1.3
           bad: true
           text: Cấp trên nuốt gọn tiền nhưng vẫn chèn ép bạn dưới trướng.
-          effects: { money: -2.9, power: -21.5, happiness: -25, relations: -6 }
+          effects: { money: -2.9, power: -21, happiness: -25, relations: -6 }
 
 - id: corrupt_petty_mid
   status: reviewed
@@ -97,7 +97,7 @@
         - weight: 2.6
           bad: true
           text: Thanh tra phát hiện ngay chỗ vênh trong sổ sách.
-          effects: { money: -3.5, power: -35.8, happiness: -25, health: -25, heat: 22 }
+          effects: { money: -3.5, power: -35, happiness: -25, health: -25, heat: 22 }
           deeds: [fraud]
           odds:
             - { when: "heat >= 40", mult: 2.0, why: bạn đã lọt vào tầm ngắm từ lâu }
@@ -116,7 +116,7 @@
         - weight: 3.25
           bad: true
           text: Vụ việc bại lộ tức thì, cái giá phải trả không hề nhẹ.
-          effects: { money: -7.2, power: -45.8, happiness: -30, health: -40, heat: 30 }
+          effects: { money: -7.2, power: -45, happiness: -30, health: -40, heat: 30 }
           deeds: [fraud]
           then: arrest
     - id: return
@@ -124,7 +124,7 @@
       outcomes:
         - weight: 1
           text: Bạn giữ mình sạch sẽ, khiến cấp trên càng thêm tin cậy.
-          effects: { power: 2.4, renown: 2 }
+          effects: { power: 2, renown: 2 }
 
 - id: corrupt_embezzle_modern
   status: reviewed
@@ -157,7 +157,7 @@
         - weight: 3.25
           bad: true
           text: Họ lần ra ngay dấu vết chắp vá trong sổ sách.
-          effects: { power: -8.6, heat: 18 }
+          effects: { power: -8, heat: 18 }
           then: arrest
     - id: bribe
       label: Mua chuộc trưởng đoàn
@@ -214,7 +214,7 @@
         - weight: 3.25
           bad: true
           text: Kẻ trượt thầu cay cú gửi đơn tố cáo chuyện mua bán gói thầu.
-          effects: { money: -4.3, power: -28.6, heat: 28 }
+          effects: { money: -4.3, power: -28, heat: 28 }
           deeds: [bribery]
           then: arrest
     - id: fair
@@ -227,7 +227,7 @@
         - weight: 1.3
           bad: true
           text: Mấy bên trượt thầu đem lòng thù hằn bạn ra mặt.
-          effects: { power: -2.9, relations: -2 }
+          effects: { power: -2, relations: -2 }
 
 - id: corrupt_fall
   status: reviewed
@@ -242,12 +242,12 @@
       outcomes:
         - weight: 2
           text: Bạn giữ nguyên được ghế, nhưng đánh mất sạch lòng tin của người cũ.
-          effects: { power: 2.4, relations: -3, renown: -2 }
+          effects: { power: 2, relations: -3, renown: -2 }
           skills: { persuasion: 1 }
         - weight: 1.95
           bad: true
           text: Phe mới dè chừng kẻ trở cờ, thẳng tay gạt bạn ra rìa.
-          effects: { power: -28.6, renown: -4 }
+          effects: { power: -28, renown: -4 }
     - id: retire
       label: Xin nghỉ sớm, ôm tài sản rút lui
       outcomes:
@@ -282,7 +282,7 @@
         - weight: 3.25
           bad: true
           text: Mưu đồ đổ bể, bạn bị tước sạch mọi chức quyền.
-          effects: { money: -8.6, power: -64.4, happiness: -25, heat: 25 }
+          effects: { money: -8.6, power: -64, happiness: -25, heat: 25 }
           deeds: [bribery, fraud]
           then: arrest
     - id: safe
@@ -290,4 +290,4 @@
       outcomes:
         - weight: 1
           text: Bạn cứ thế đi tiếp con đường cũ, chậm mà chắc.
-          effects: { money: 0.4, power: 2.4 }
+          effects: { money: 0.4, power: 2 }
