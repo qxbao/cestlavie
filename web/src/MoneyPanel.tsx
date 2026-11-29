@@ -214,12 +214,12 @@ export function AfterlifeMoneyPanel({ wallet, balance, income, action }: {
   return (
     <section aria-label={v.afterlifeTitle} className="panel p-4">
       <h2 className="panel-title tone-money"><Icon name="money" className="panel-icon" />{v.afterlifeTitle}</h2>{" "}
-      <p className="mt-2"><span className="money-figure whitespace-nowrap">{moneyNumber(balance)}</span> <span className="text-sm text-fg-2">{wallet.name}</span></p>
+      <p className="mt-2"><span className="money-figure whitespace-nowrap" title={moneyNumber(balance)}>{compactNumber(Number(balance))}</span> <span className="text-sm text-fg-2">{wallet.name}</span></p>
       {income && (
         <dl className="mt-2 grid grid-cols-2 gap-x-2 gap-y-1 text-xs">
-          <dt className="text-fg-2">{v.offerings}</dt><dd>{moneyNumber(income.offerings)}</dd>
-          <dt className="text-fg-2">{v.rolePay}</dt><dd>{moneyNumber(income.role)}</dd>
-          <dt className="text-fg-2">{v.pursuitPay}</dt><dd>{moneyNumber(income.pursuit)}</dd>
+          <dt className="text-fg-2">{v.offerings}</dt><dd title={moneyNumber(income.offerings)}>{compactNumber(Number(income.offerings))}</dd>
+          <dt className="text-fg-2">{v.rolePay}</dt><dd title={moneyNumber(income.role)}>{compactNumber(Number(income.role))}</dd>
+          <dt className="text-fg-2">{v.pursuitPay}</dt><dd title={moneyNumber(income.pursuit)}>{compactNumber(Number(income.pursuit))}</dd>
         </dl>
       )}
       {action && <div className="mt-4 flex">{action}</div>}

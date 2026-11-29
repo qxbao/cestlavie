@@ -224,8 +224,10 @@ type Household struct {
 	LeaveAge      int       `yaml:"leave_age"`
 	LeaveHomeGift []float64 `yaml:"leave_home_gift"` // by income fifth, poorest first: years of the median income
 	InheritShare  float64   `yaml:"inherit_share"`   // of the household's wealth, shared out when a parent dies
-	GiftText      string    `yaml:"gift_text"`
-	InheritText   string    `yaml:"inherit_text"` // {name} is the parent
+	// LeaveHomeShare caps the gift at this share of the household's wealth (the gift leaves the household).
+	LeaveHomeShare float64 `yaml:"leave_home_share"`
+	GiftText       string  `yaml:"gift_text"`
+	InheritText    string  `yaml:"inherit_text"` // {name} is the parent
 }
 
 // FigureConfig drives the persistent roster of Figures.

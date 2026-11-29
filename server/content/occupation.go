@@ -49,11 +49,13 @@ type OccupationRank struct {
 }
 
 type RetirementRule struct {
-	Polity  string  `yaml:"polity"`
-	From    int     `yaml:"from"`
-	To      int     `yaml:"to"`
-	Age     int     `yaml:"age"`
-	Pension float64 `yaml:"pension"` // fraction of the Territory-year median income
+	Polity string `yaml:"polity"`
+	From   int    `yaml:"from"`
+	To     int    `yaml:"to"`
+	Age    int    `yaml:"age"`
+	// FemaleAge is the age for women where the law set a different one (0 = Age for everyone).
+	FemaleAge int     `yaml:"female_age"`
+	Pension   float64 `yaml:"pension"` // fraction of the Territory-year median income
 }
 
 func (b *Bundle) Occupation(id string) *Occupation { return b.occupations[id] }

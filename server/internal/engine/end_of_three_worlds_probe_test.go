@@ -144,6 +144,9 @@ func probeDrive(t *testing.T, l *engine.Life, r *probeRun) {
 			}
 		}
 		if l.Status() == engine.Dead {
+			if r.diedIn == 0 { // a death by choice (assisted dying) ends the Life without a year marked Died
+				r.diedIn = l.Year()
+			}
 			return
 		}
 		d := l.Pending()

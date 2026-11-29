@@ -64,9 +64,13 @@ func (l *Life) leaveHome() (Entry, bool) {
 		return Entry{}, false
 	}
 	amount := h.LeaveHomeGift[l.origin.IncomeFifth-1] * l.market.medianIncome
+	if h.LeaveHomeShare > 0 { // a family gives what it has, not what its income fifth suggests
+		amount = min(amount, h.LeaveHomeShare*max(0, l.household.wealth))
+	}
 	if amount <= 0 {
 		return Entry{}, false
 	}
+	l.household.wealth -= amount
 	l.changeMoney(amount)
 	return Entry{EventID: "leave_home_gift", Text: h.GiftText, MoneyChange: amount, Kind: KindSystem, Tone: content.ToneGood}, true
 }

@@ -23,6 +23,7 @@ type plan struct {
 	event string
 	year  int
 	retry bool
+	until int // the last year the card still makes sense (0 = no limit): a plan held over past it is dropped
 }
 
 // Facts returns the facts the Life holds now, in the order facts.yml declares them.
@@ -142,6 +143,10 @@ func (l *Life) duePlan(jobID string) *content.Event {
 		p := l.plans[i]
 		if p.year > l.year {
 			i++
+			continue
+		}
+		if p.until > 0 && l.year > p.until { // too late to say it: news of a job lost years ago
+			l.plans = slices.Delete(l.plans, i, i+1)
 			continue
 		}
 		// A confined Life (ADR 0015) keeps a plan written for the outside until it is free again.

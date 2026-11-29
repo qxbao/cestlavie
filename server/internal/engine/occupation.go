@@ -322,6 +322,9 @@ func (l *Life) retirement(year int) content.RetirementRule {
 	polity := l.terr.PolityAt(year).ID
 	for _, r := range l.c.Retirement {
 		if r.Polity == polity && year >= r.From && year <= r.To {
+			if r.FemaleAge > 0 && l.origin.Sex == "female" {
+				r.Age = r.FemaleAge
+			}
 			return r
 		}
 	}
@@ -385,7 +388,7 @@ func (l *Life) changeEmployment(effect string, entry *Entry) {
 			l.resume = resumeRank{job: l.work.job.ID, rank: l.work.rank - 1}
 		}
 		l.work = employment{}
-		l.plans = append(l.plans, plan{event: content.MilestoneJobLost, year: l.year + 1})
+		l.plans = append(l.plans, plan{event: content.MilestoneJobLost, year: l.year + 1, until: l.year + 2})
 		entry.Text += " Bạn mất việc."
 	}
 }

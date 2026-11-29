@@ -293,6 +293,9 @@ func (l *Life) meet(role string, attachment, loyalty int) *Figure {
 	if l.Age() < 16 { // a child's friends are children too
 		youngest = 5
 	}
+	if role == content.RolePatron { // a patron is a grown-up a generation ahead, never a teenager
+		age = max(l.Age()+15, 30) + (age - l.Age())
+	}
 	return l.newFigure(role, max(age, youngest), attachment, loyalty)
 }
 
