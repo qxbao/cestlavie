@@ -5183,7 +5183,8 @@ type ImprintEffect struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	// start_stat (key: stat, value: delta at birth), start_skill (key: Skill), money (value: tenths of a median income
 	// year), skill_growth (key: Skill, value: percent), heat (percent), mortality (percent), temperament (key),
-	// gift (key: Skill), wipe_memory.
+	// gift (key: Skill), wipe_memory, card_weight_anomaly (value: percent), card_weight_pursuit (key: the Pursuit's name),
+	// card_weight_scene (key: scene tag), gate_option (key: the option's label).
 	Kind          string `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`
 	Key           string `protobuf:"bytes,2,opt,name=key,proto3" json:"key,omitempty"`
 	Value         int32  `protobuf:"varint,3,opt,name=value,proto3" json:"value,omitempty"`

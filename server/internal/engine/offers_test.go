@@ -5,6 +5,7 @@ import (
 	"slices"
 	"testing"
 
+	"cestlavie/server/content"
 	"cestlavie/server/internal/engine"
 )
 
@@ -121,5 +122,28 @@ func TestBirthImprintShapesTheFirstLife(t *testing.T) {
 	}
 	if err := s.SetBirthImprint("shattered"); err == nil {
 		t.Fatal("a second starting Imprint, or one that cannot be picked, is refused")
+	}
+}
+
+// An Imprint the Soul holds opens its own Rebirth Gate option, offered before the Realm's (ADR 0022).
+func TestHeldImprintOpensAGateOption(t *testing.T) {
+	t.Parallel()
+	c := loadSandbox(t)
+	torment := c.Afterlife.Realm("torment")
+	door := torment.Gate[0]
+	door.ID, door.Label = "oath_door", "Một lối riêng của lời thề cũ"
+	c.Afterlife.Imprint("oath").GateOptions = []content.GateOption{door}
+	birth := engine.Birth{Year: 1900, Territory: "vietnam_south"}
+	d := newDriver(t, c, 2, birth)
+	if err := d.s.SetBirthImprint("oath"); err != nil {
+		t.Fatal(err)
+	}
+	d.log = append(d.log, engine.BirthImprintAction("oath"))
+	d.until(engine.StageJudgment)
+	d.choose(engine.ChoiceContinue)
+	d.toTorment()
+	d.openGate()
+	if g := d.s.Gate(); g == nil || len(g.Options) == 0 || g.Options[0].ID != "oath_door" {
+		t.Fatalf("the held Imprint's option comes first at the Gate: %+v", g)
 	}
 }

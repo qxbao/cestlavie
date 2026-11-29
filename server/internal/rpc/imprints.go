@@ -3,6 +3,7 @@ package rpc
 import (
 	"context"
 	"slices"
+	"strings"
 
 	"connectrpc.com/connect"
 
@@ -11,7 +12,7 @@ import (
 )
 
 // imprintEffects lists what an Imprint does, for the client to word with its own names (ADR 0022).
-func imprintEffects(im *content.Imprint) []*pb.ImprintEffect {
+func imprintEffects(c *content.Bundle, im *content.Imprint) []*pb.ImprintEffect {
 	var out []*pb.ImprintEffect
 	add := func(kind, key string, value int) {
 		out = append(out, &pb.ImprintEffect{Kind: kind, Key: key, Value: int32(value)})
@@ -49,6 +50,28 @@ func imprintEffects(im *content.Imprint) []*pb.ImprintEffect {
 	if im.WipeMemory {
 		add("wipe_memory", "", 0)
 	}
+	keys := make([]string, 0, len(im.CardWeights))
+	for k := range im.CardWeights {
+		keys = append(keys, k)
+	}
+	slices.Sort(keys)
+	for _, k := range keys {
+		kind, v, _ := strings.Cut(k, ":")
+		switch kind {
+		case "pursuit": // the client reads the Pursuit's own name
+			if p := c.Pursuit(v); p != nil {
+				v = p.Name
+			}
+			add("card_weight_pursuit", v, im.CardWeights[k])
+		case "scene":
+			add("card_weight_scene", v, im.CardWeights[k])
+		default:
+			add("card_weight_anomaly", "", im.CardWeights[k])
+		}
+	}
+	for _, o := range im.GateOptions {
+		add("gate_option", o.Label, 0)
+	}
 	return out
 }
 
@@ -64,7 +87,7 @@ func (s *Service) GetImprintBook(ctx context.Context, _ *connect.Request[pb.GetI
 		e := &pb.ImprintBookEntry{Id: im.ID, Name: im.Name, Kind: im.Kind, Lives: int32(im.Lives), Hint: im.Hint,
 			Met: slices.Contains(met, im.ID), Pickable: im.CanPick()}
 		if e.Met {
-			e.Text, e.Effects = im.Text, imprintEffects(im)
+			e.Text, e.Effects = im.Text, imprintEffects(s.c, im)
 		}
 		out.Imprints = append(out.Imprints, e)
 	}

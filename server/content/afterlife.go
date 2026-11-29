@@ -331,6 +331,34 @@ type Imprint struct {
 	Mortality   int            `yaml:"mortality"`
 	Temperament string         `yaml:"temperament"`
 	Gifts       []string       `yaml:"gifts"`
+	// CardWeights scales the draw weight of cards in percent while the Life carries the Imprint: `anomaly` (the
+	// Anomaly cards), `pursuit:<id>` (the cards of a Pursuit) or `scene:<tag>` (cards with a scene tag).
+	CardWeights map[string]int `yaml:"card_weights"`
+	// GateOptions are Rebirth Gate options the Imprint opens at any Gate while the Soul holds it.
+	GateOptions []GateOption `yaml:"gate_options"`
+}
+
+// CardWeight is the factor the Imprint applies to the draw weight of a card (1 when none of its keys match).
+func (i *Imprint) CardWeight(eventID string, pursuits, scene []string) float64 {
+	w := 1.0
+	for _, k := range sortedPercentKeys(i.CardWeights) {
+		kind, v, _ := strings.Cut(k, ":")
+		match := kind == "anomaly" && strings.HasPrefix(eventID, "anomaly_") ||
+			kind == "pursuit" && slices.Contains(pursuits, v) || kind == "scene" && slices.Contains(scene, v)
+		if match {
+			w *= max(0, 1+float64(i.CardWeights[k])/100)
+		}
+	}
+	return w
+}
+
+func sortedPercentKeys(m map[string]int) []string {
+	keys := make([]string, 0, len(m))
+	for k := range m {
+		keys = append(keys, k)
+	}
+	slices.Sort(keys)
+	return keys
 }
 
 // CanPick reports whether a new Soul may start with the Imprint.
@@ -660,6 +688,17 @@ func (b *Bundle) checkImprint(a *Afterlife, i *Imprint, bad func(error)) {
 			f("gifts: unknown skill %q", g)
 		}
 	}
+	for k, v := range i.CardWeights {
+		kind, _, _ := strings.Cut(k, ":")
+		if !(k == "anomaly" || kind == "pursuit" || kind == "scene") || v < -100 || v > 500 {
+			f("card_weights: %q %d must be anomaly, pursuit:<id> or scene:<tag>, within [-100,500]", k, v)
+		}
+	}
+	seen := map[string]bool{}
+	for j := range i.GateOptions {
+		o := &i.GateOptions[j]
+		b.checkGateOption(a, o, seen, func(format string, args ...any) { f("gate option %q: "+format, append([]any{o.ID}, args...)...) })
+	}
 }
 
 func (b *Bundle) checkCosmology(a *Afterlife, c *Cosmology, bad func(error)) {
@@ -817,60 +856,60 @@ func (b *Bundle) checkRealm(a *Afterlife, r *Realm, bad func(error)) {
 	seenOpt := map[string]bool{}
 	for i := range r.Gate {
 		o := &r.Gate[i]
-		of := func(format string, args ...any) { f("gate option %q: "+format, append([]any{o.ID}, args...)...) }
-		if o.ID == "" || o.Label == "" || o.CostText == "" || seenOpt[o.ID] || strings.Contains(o.ID, ":") {
-			of("needs a unique id (without ':'), a label and a stated cost")
-		}
-		seenOpt[o.ID] = true
-		w := b.World
-		if o.Years[0] > o.Years[1] || o.Years[0] < w.From || o.Years[1] > w.To {
-			of("years %v must be an ascending range within %d–%d", o.Years, w.From, w.To)
-		}
-		for _, t := range o.Territories {
-			if w.Territory(t) == nil {
-				of("broken reference territories=%q", t)
-			}
-		}
-		for s := range o.Start.Stats {
-			if !validStat(s) {
-				of("start: unknown stat %q", s)
-			}
-		}
-		if o.Imprint != "" && a.Imprint(o.Imprint) == nil {
-			of("broken reference imprint=%q", o.Imprint)
-		}
-		if o.Grade != "" && !slices.Contains(Grades, o.Grade) {
-			of("grade %q must be one of %v", o.Grade, Grades)
-		}
-		if o.Standing != "" && !slices.Contains(StandingIDs, o.Standing) {
-			of("standing %q must be one of %v", o.Standing, StandingIDs)
-		}
-		if o.Temperament != "" && !slices.Contains(Temperaments, o.Temperament) {
-			of("temperament %q must be one of %v", o.Temperament, Temperaments)
-		}
-		for _, g := range o.Gifts {
-			if !slices.Contains(Skills, g) {
-				of("gifts: unknown skill %q", g)
-			}
-		}
-		for s := range o.Skills {
-			if !slices.Contains(Skills, s) {
-				of("skills: unknown skill %q", s)
-			}
-		}
-		if o.When == "" && GradeRank(o.Grade) == 0 {
+		if b.checkGateOption(a, o, seenOpt, func(format string, args ...any) { f("gate option %q: "+format, append([]any{o.ID}, args...)...) }) {
 			free++
-		} else {
-			prog, err := expr.Compile(o.When, expr.Env(Env{}), expr.AsBool())
-			if err != nil {
-				of("when expression %q is invalid: %v", o.When, err)
-			}
-			o.program = prog
 		}
 	}
 	if free < MinGateOptions {
 		f("the Rebirth Gate needs at least %d low options that are always offered (found %d)", MinGateOptions, free)
 	}
+}
+
+// checkGateOption validates a Rebirth Gate option (of a Realm or an Imprint) and reports whether it is always
+// offered at the low grade.
+func (b *Bundle) checkGateOption(a *Afterlife, o *GateOption, seen map[string]bool, of func(string, ...any)) bool {
+	if o.ID == "" || o.Label == "" || o.CostText == "" || seen[o.ID] || strings.Contains(o.ID, ":") {
+		of("needs a unique id (without ':'), a label and a stated cost")
+	}
+	seen[o.ID] = true
+	w := b.World
+	if o.Years[0] > o.Years[1] || o.Years[0] < w.From || o.Years[1] > w.To {
+		of("years %v must be an ascending range within %d–%d", o.Years, w.From, w.To)
+	}
+	for _, t := range o.Territories {
+		if w.Territory(t) == nil {
+			of("broken reference territories=%q", t)
+		}
+	}
+	for s := range o.Start.Stats {
+		if !validStat(s) {
+			of("start: unknown stat %q", s)
+		}
+	}
+	if o.Imprint != "" && a.Imprint(o.Imprint) == nil {
+		of("broken reference imprint=%q", o.Imprint)
+	}
+	if o.Grade != "" && !slices.Contains(Grades, o.Grade) {
+		of("grade %q must be one of %v", o.Grade, Grades)
+	}
+	if o.Standing != "" && !slices.Contains(StandingIDs, o.Standing) {
+		of("standing %q must be one of %v", o.Standing, StandingIDs)
+	}
+	if o.Temperament != "" && !slices.Contains(Temperaments, o.Temperament) {
+		of("temperament %q must be one of %v", o.Temperament, Temperaments)
+	}
+	for _, g := range o.Gifts {
+		if !slices.Contains(Skills, g) {
+			of("gifts: unknown skill %q", g)
+		}
+	}
+	for s := range o.Skills {
+		if !slices.Contains(Skills, s) {
+			of("skills: unknown skill %q", s)
+		}
+	}
+	o.program = compileWhen(o.When, of)
+	return o.When == "" && GradeRank(o.Grade) == 0
 }
 
 func (b *Bundle) checkJudgment(a *Afterlife, j *Judgment, covered map[string]bool, bad func(error)) {

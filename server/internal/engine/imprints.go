@@ -17,8 +17,9 @@ func errImprint(id string) error {
 // with the fractions carried from year to year so a small yearly gain still feels the boost.
 type imprintFx struct {
 	held       map[string]bool
-	growth     map[string]int // percent by Skill
-	heat       int            // percent
+	order      []*content.Imprint // the held Imprints in the order the Soul holds them (card weights apply in it)
+	growth     map[string]int     // percent by Skill
+	heat       int                // percent
 	skillCarry map[string]float64
 	heatCarry  float64
 }
@@ -34,6 +35,7 @@ func (l *Life) carryImprints(ids []string) {
 			continue
 		}
 		fx.held[id] = true
+		fx.order = append(fx.order, im)
 		for _, s := range sortedKeys(im.SkillGrowth) {
 			fx.growth[s] += im.SkillGrowth[s]
 		}

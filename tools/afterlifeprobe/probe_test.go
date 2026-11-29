@@ -351,6 +351,9 @@ func imprints(files []*yfile) []entity {
 
 var durationKey = regexp.MustCompile(`lives|duration|last|span|fade|length`)
 
+// harmKey names the lasting effects whose positive value hurts the Life.
+var harmKey = regexp.MustCompile(`^(mortality|heat)$`)
+
 func territories(t *testing.T) map[string]bool {
 	t.Helper()
 	ids := map[string]bool{}
@@ -594,6 +597,9 @@ func TestAfterlifeContentProbe(t *testing.T) {
 						t.Errorf("Imprint %q lasts %d Lives; must be 1–3", im.id, v)
 					}
 					continue
+				}
+				if harmKey.MatchString(s.key) { // a higher mortality or Heat gain is a burden (ADR 0022)
+					v = -v
 				}
 				if v > 0 {
 					pos = true

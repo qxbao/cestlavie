@@ -1,0 +1,213 @@
+import type { Rgba } from "./atlas/pixels";
+import { bayer, H, hash, Layer, layerCount, materialIndex, materials, NO_EDGE, W, type Material, type Paint } from "./paint";
+import type { IndexedFrame } from "./raster";
+
+/** The sơn mài finish: it turns a Paint of materials into a coloured, palette-indexed frame. The ground is a lacquer
+ *  gradient polished with streaks and gold flakes; the top edge of every shape catches gold (silver in the shadow
+ *  Realms); eggshell is inlaid with cracks; mother-of-pearl shifts its sheen; lamps and fire glow. */
+
+type Hex = string;
+type Shades = readonly [shade: Hex, mid: Hex, light: Hex];
+
+const colours: Readonly<Record<Material, Shades>> = {
+  far: ["#2a120a", "#3e1c0e", "#5a2c14"], leaf: ["#0e120a", "#1a2210", "#34401a"], leaf2: ["#14200e", "#26381a", "#4a6026"],
+  field: ["#3a220e", "#523414", "#7a5220"], ground: ["#1c100a", "#2a180e", "#3e2612"], path: ["#3a2414", "#56361a", "#7a4e22"],
+  water: ["#0e0c0a", "#1c1a16", "#3a3226"], wall: ["#3a2414", "#5a3a1e", "#7e5426"], roof: ["#5a140e", "#8a2216", "#c0412f"],
+  thatch: ["#4a3014", "#6e4a1e", "#a07030"], wood: ["#1e120a", "#2e1c10", "#4a2e16"], trunk: ["#1a100a", "#2a1a0e", "#432a14"],
+  skin: ["#8a5a3a", "#b07a52", "#d6a070"], hair: ["#0c0806", "#140c08", "#2a1a10"], cloth1: ["#2a1a10", "#3e2616", "#5a3a1e"],
+  cloth2: ["#141418", "#22202a", "#3a3444"], cloth3: ["#a99a82", "#ece3cf", "#fff8e8"], hat: ["#8a6a30", "#c9a24c", "#e8c872"],
+  stone: ["#1c1612", "#2c241c", "#443a2c"], red: ["#6a160e", "#a02a1c", "#c0412f"], gold: ["#8a6420", "#c9a24c", "#f0d27a"],
+  silver: ["#5e625c", "#a0a49a", "#dcdcd0"], pink: ["#9a4450", "#cc7478", "#f0b0a8"], blue: ["#141c30", "#22304e", "#3a4c74"],
+  green: ["#16241a", "#24382a", "#3c5640"], ink: ["#141312", "#1c1b1a", "#2a2826"],
+  lamp: ["#c0412f", "#e8a040", "#ffe0a0"], window: ["#a06020", "#e0a040", "#ffe2a0"], fire: ["#a02a1c", "#e06a28", "#ffd070"],
+  soul: ["#a99a82", "#ece3cf", "#fffaf0"], cloud: ["#a99a82", "#ece3cf", "#fff8e8"], sun: ["#a99a82", "#ece3cf", "#fff8e8"],
+  pearl: ["#b0dcd4", "#d8c8e0", "#f0e4c0"],
+};
+/** Materials that make their own light: no scene light darkens them. */
+const glowing = new Set<Material>(["lamp", "window", "fire", "soul", "sun", "pearl"]);
+/** Lacquer black: the far silhouettes keep it under every light and fog. */
+const unlit = new Set<Material>(["ink"]);
+/** Eggshell inlay, cracked. */
+const eggshell = new Set<Material>(["cloth3", "cloud", "sun", "soul"]);
+const pearlSheen = ["#cfe8e0", "#e6d4ea", "#f2e8c8", "#c8d8f0", "#f2d4d0", "#b8e0d8"].map(hex);
+const crackInk: Rgb = [40, 26, 16];
+
+type Rgb = readonly [number, number, number];
+function hex(h: Hex): Rgb {
+  return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+}
+const mix = (a: Rgb, b: Rgb, f: number): Rgb => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
+
+/** How a scene is lit: the lacquer ground, the rim metal, the flakes, the light on the materials and the fog. */
+export interface Look {
+  sky: readonly Hex[];
+  rim: Hex;
+  flake: Hex;
+  light: readonly [number, number, number];
+  /** Fog per layer (sky, far, mid, back, actors, weather). */
+  fog: readonly number[];
+  /** Darkening of cast shadows and of the corners. */
+  shadow: number;
+  vignette: number;
+}
+
+const baseFog = [0, 0.42, 0.22, 0.05, 0, 0] as const;
+
+export const looks = {
+  day: { sky: ["#300c06", "#5a160c", "#8a2814", "#b8501e", "#dc9a48"], rim: "#f0cf6e", flake: "#f0c86e", light: [1.18, 1.02, 0.9] },
+  night: { sky: ["#07060a", "#0e0c10", "#1a1418", "#2a1e1c", "#3e2a1e"], rim: "#d9b45a", flake: "#b8923c", light: [0.72, 0.68, 0.74] },
+  shadow: { sky: ["#05070c", "#0a1220", "#122036", "#1c304a", "#2c4660"], rim: "#c8ccc0", flake: "#c8ccc4", light: [0.62, 0.8, 1.02] },
+  torment: { sky: ["#0c0303", "#220806", "#4a120a", "#801e10", "#b8401a"], rim: "#eaa044", flake: "#e67832", light: [1.15, 0.72, 0.6] },
+  blessed: { sky: ["#3a2208", "#6a4210", "#a8721c", "#d8a640", "#f0d080"], rim: "#fff0b0", flake: "#fff4c8", light: [1.2, 1.08, 0.86] },
+  ghost: { sky: ["#080a10", "#121824", "#1e2838", "#2e3a4c", "#46566a"], rim: "#c8d4dc", flake: "#c8d4dc", light: [0.6, 0.72, 0.9] },
+} as const;
+
+export function look(name: keyof typeof looks, options: { fog?: number; light?: readonly [number, number, number] } = {}): Look {
+  const base = looks[name];
+  const extra = options.fog ?? 0;
+  return {
+    sky: base.sky, rim: base.rim, flake: base.flake, light: options.light ?? base.light,
+    fog: baseFog.map((f, i) => (i > 0 && i < 4 ? Math.min(0.8, f + extra * (4 - i) / 3) : f)),
+    shadow: 0.5, vignette: 0.42,
+  };
+}
+
+/** Lay the paint layers on the lacquer ground under `look` and index the colours. `t` (seconds) moves the sheen
+ *  of the pearl and the glints of the flakes; t = 0 is the still frame. */
+export function finish(paint: Paint, scene: Look, t = 0): IndexedFrame {
+  const sky = scene.sky.map(hex);
+  const fogColour = sky[sky.length - 1]!;
+  const rim = hex(scene.rim);
+  const flake = hex(scene.flake);
+  const [lr, lg, lb] = scene.light;
+  const lit: Rgb[] = [[0, 0, 0]];
+  for (const name of materials) {
+    const [shade, mid, light] = colours[name].map(hex) as [Rgb, Rgb, Rgb];
+    for (const c of [shade, mid, light, mix(shade, [0, 0, 0], 0.45)]) {
+      lit.push(glowing.has(name) || unlit.has(name) ? c : [c[0] * lr, c[1] * lg, c[2] * lb]);
+    }
+  }
+  const rgb = new Float32Array(W * H * 3);
+  const put = (i: number, c: Rgb, fog: number) => {
+    const o = i * 3;
+    rgb[o] = c[0] + (fogColour[0] - c[0]) * fog;
+    rgb[o + 1] = c[1] + (fogColour[1] - c[1]) * fog;
+    rgb[o + 2] = c[2] + (fogColour[2] - c[2]) * fog;
+  };
+
+  // The lacquer ground: a dithered gradient down to the horizon, polishing streaks and glinting gold flakes.
+  for (let y = 0; y < H; y++) {
+    const streak = hash(Math.floor(y / 3) * 7 + 11) > 0.82;
+    const p = (Math.min(1, y / 112)) * (sky.length - 1);
+    const band = Math.min(sky.length - 2, Math.floor(p));
+    for (let x = 0; x < W; x++) {
+      let c = bayer(x, y) < p - band ? sky[band + 1]! : sky[band]!;
+      if (streak && bayer(x, y) < 0.18) c = mix(c, [255, 240, 210], 0.06);
+      if (y < 106 && hash(x * 313 + y * 71) < 0.005) c = mix(flake, c, (Math.sin(t * 1.5 + x) + 1) * 0.25);
+      put(y * W + x, c, 0);
+    }
+  }
+
+  const pearl = materialIndex("pearl");
+  for (let l = 0; l < layerCount; l++) {
+    if (l === Layer.actors) darken(rgb, paint.shadows, scene.shadow);
+    if (l === Layer.weather) glow(rgb, paint, lit);
+    const layer = paint.layers[l]!;
+    const fog = scene.fog[l] ?? 0;
+    const rimmed = l >= Layer.far && l <= Layer.actors;
+    for (let i = 0; i < W * H; i++) {
+      const v = layer[i]!;
+      if (!v) continue;
+      const code = v & (NO_EDGE - 1);
+      const m = (code - 1) >> 2;
+      const tone = (code - 1) & 3;
+      const name = materials[m]!;
+      const x = i % W;
+      const y = (i / W) | 0;
+      let c: Rgb;
+      if (m === pearl) {
+        const k = Math.floor((x * 0.7 + y * 1.3) / 3 + t * 1.2 + tone * 2 + hash(x * 3 + y * 5) * 1.5);
+        c = hash(x * 17 + y * 29 + Math.floor(t * 3)) < 0.02 ? [255, 255, 250] : pearlSheen[((k % 6) + 6) % 6]!;
+      } else {
+        c = lit[code]!;
+        if (rimmed && !(v & NO_EDGE) && !glowing.has(name)) {
+          if (y > 0 && !(layer[i - W]! & (NO_EDGE - 1))) c = rim;
+          else if (l >= Layer.back && y > 1 && !(layer[i - 2 * W]! & (NO_EDGE - 1)) && !(layer[i - W]! & NO_EDGE)) c = mix(c, rim, 0.35);
+        }
+        if (eggshell.has(name) && tone < 3 && crack(x, y)) c = mix(c, crackInk, 0.5);
+      }
+      put(i, c, unlit.has(name) ? 0 : fog);
+    }
+  }
+
+  for (let y = 0; y < H; y++) {
+    for (let x = 0; x < W; x++) {
+      const dx = (x - 160) / 160;
+      const dy = (y - 90) / 90;
+      const k = Math.floor(scene.vignette * (dx * dx * 0.7 + dy * dy * 0.5) * 8 + bayer(x, y)) / 8;
+      if (k <= 0) continue;
+      const o = (y * W + x) * 3;
+      rgb[o]! *= 1 - k;
+      rgb[o + 1]! *= 1 - k;
+      rgb[o + 2]! *= 1 - k;
+    }
+  }
+  return indexed(rgb);
+}
+
+function crack(x: number, y: number): boolean {
+  const row = Math.floor(y / 4);
+  const shift = Math.floor(hash(row * 7) * 6);
+  const cell = Math.floor((x + shift) / 5);
+  return ((x + shift) % 5 === 0 && hash(cell * 3 + row * 11) < 0.75)
+    || ((y + (hash(cell * 13 + row * 29) < 0.5 ? 0 : 1)) % 4 === 0 && hash(cell * 17 + row * 5) < 0.6);
+}
+
+function darken(rgb: Float32Array, shadows: Uint8Array, k: number) {
+  for (let i = 0; i < W * H; i++) {
+    if (!shadows[i]) continue;
+    const q = bayer(i % W, (i / W) | 0) < 0.5 ? k : k + 0.06;
+    rgb[i * 3]! *= q;
+    rgb[i * 3 + 1]! *= q;
+    rgb[i * 3 + 2]! *= q;
+  }
+}
+
+/** Each light adds its colour in stepped, dithered rings, so the glow stays on the pixel grid. */
+function glow(rgb: Float32Array, paint: Paint, lit: readonly Rgb[]) {
+  for (const { x: lx, y: ly, r, material, k } of paint.lights) {
+    const c = lit[materialIndex(material) * 4 + 3]!;
+    for (let y = Math.max(0, Math.floor(ly - r)); y < Math.min(H, ly + r); y++) {
+      for (let x = Math.max(0, Math.floor(lx - r)); x < Math.min(W, lx + r); x++) {
+        const d = 1 - Math.hypot(x - lx, y - ly) / r;
+        if (d <= 0) continue;
+        const a = Math.floor((d * d * k * 0.75 + bayer(x, y) * 0.12) * 8) / 8;
+        if (a <= 0) continue;
+        const o = (y * W + x) * 3;
+        rgb[o]! += c[0] * a * 0.55;
+        rgb[o + 1]! += c[1] * a * 0.55;
+        rgb[o + 2]! += c[2] * a * 0.55;
+      }
+    }
+  }
+}
+
+function indexed(rgb: Float32Array): IndexedFrame {
+  const palette: Rgba[] = [[0, 0, 0, 0]];
+  const seen = new Map<number, number>();
+  const pixels = new Uint16Array(W * H);
+  for (let i = 0; i < W * H; i++) {
+    const r = Math.max(0, Math.min(255, Math.round(rgb[i * 3]!)));
+    const g = Math.max(0, Math.min(255, Math.round(rgb[i * 3 + 1]!)));
+    const b = Math.max(0, Math.min(255, Math.round(rgb[i * 3 + 2]!)));
+    const key = (r << 16) | (g << 8) | b;
+    let at = seen.get(key);
+    if (at === undefined) {
+      at = palette.length;
+      seen.set(key, at);
+      palette.push([r, g, b, 255]);
+    }
+    pixels[i] = at;
+  }
+  return { width: W, height: H, pixels, palette };
+}

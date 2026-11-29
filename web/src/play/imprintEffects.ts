@@ -27,6 +27,14 @@ export function imprintEffectLines(effects: readonly ImprintEffect[]): string[] 
         return `${vi.identity.gifts}: ${named(vi.skills, e.key)}`;
       case "wipe_memory":
         return t.wipeMemory;
+      case "card_weight_anomaly":
+        return t.cards(t.anomalies, e.value);
+      case "card_weight_pursuit":
+        return t.cards(t.pursuitCards(e.key.toLocaleLowerCase("vi")), e.value);
+      case "card_weight_scene":
+        return t.cards(t.sceneCards[e.key] ?? e.key, e.value);
+      case "gate_option":
+        return t.gateOption(e.key);
     }
     return e.kind;
   });

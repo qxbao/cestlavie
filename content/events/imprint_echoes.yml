@@ -1,0 +1,299 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Imprint echoes (ADR 0022): cards drawn only by a Life whose Soul carries a given Imprint (`imprint.<id>`), so what an
+# Afterlife left on the Soul shows up in the next Life as a boon or a burden. Rare and once each. All cards are draft.
+
+- id: imprint_oath_lamp
+  status: draft
+  scene: [night, desk]
+  title: "Ngọn đèn không chịu tắt"
+  text: "Đêm đã khuya mà bạn vẫn ngồi bên trang sách, như có một lời hứa cũ thúc giục. Mắt đã mỏi, nhưng trong lòng vẫn còn một câu chưa hiểu."
+  when: "imprint.oath && age >= 12 && age <= 40"
+  weight: 0.6
+  once: true
+  choices:
+    - id: read_on
+      label: "Đọc tiếp cho tới khi hiểu"
+      outcomes:
+        - weight: 1
+          text: "Gần sáng thì câu ấy sáng ra. Bạn gục xuống bàn, mệt rã rời mà lòng nhẹ nhõm."
+          effects: { knowledge: 4, health: -2 }
+          skills: { scholarship: 3 }
+    - id: rest
+      label: "Gấp sách, đi ngủ"
+      outcomes:
+        - weight: 1
+          text: "Bạn tắt đèn, nhưng câu hỏi ấy cứ lởn vởn trong đầu cho tới khi thiếp đi."
+          effects: { happiness: -2, health: 1 }
+
+- id: imprint_blessing_close_call
+  status: draft
+  scene: [day, rain]
+  title: "Thoát nạn trong gang tấc"
+  text: "Bạn vừa bước khỏi chỗ đứng thì một mảng tường đổ sập ngay sau lưng. Người qua đường xúm lại, ai cũng bảo bạn có phúc lớn."
+  when: "imprint.blessing && age >= 8"
+  weight: 0.5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đứng lặng hồi lâu, tim còn đập thình thịch, rồi lặng lẽ thắp một nén hương cảm tạ."
+      effects: { happiness: 3, devotion: 2 }
+
+- id: imprint_memory_old_road
+  status: draft
+  scene: [day, village]
+  title: "Con đường như đã từng đi"
+  text: "Bạn rẽ vào một con đường lạ mà chân cứ tự biết lối, biết cả chỗ nào có gốc cây, chỗ nào có khúc quanh."
+  when: "imprint.unquenched_memory && age >= 10"
+  weight: 0.6
+  once: true
+  choices:
+    - id: follow
+      label: "Đi theo trí nhớ ấy"
+      outcomes:
+        - weight: 1
+          text: "Cuối đường là một ngôi nhà đã đổ nát. Bạn đứng nhìn rất lâu, lòng vừa buồn vừa nhẹ."
+          effects: { happiness: -2, knowledge: 3 }
+    - id: turn_back
+      label: "Quay về, không muốn biết thêm"
+      outcomes:
+        - weight: 1
+          text: "Bạn quay lưng đi. Cảm giác quen thuộc kia nhạt dần theo từng bước chân."
+          effects: { happiness: 1 }
+
+- id: imprint_hunger_full_table
+  status: draft
+  scene: [day, hearth]
+  title: "Mâm cơm đầy mà vẫn đói"
+  text: "Bữa cơm hôm nay thịnh soạn hơn mọi ngày, vậy mà bạn ăn mãi vẫn chẳng thấy no, cứ muốn giấu thêm một phần."
+  when: "imprint.hungry_gnaw && age >= 6"
+  weight: 0.6
+  once: true
+  choices:
+    - id: share
+      label: "Gắp bớt phần mình cho người bên cạnh"
+      outcomes:
+        - weight: 1
+          text: "Lạ thay, khi bát của bạn vơi đi thì cơn đói cũng lặng hẳn."
+          effects: { relations: 3, happiness: 2 }
+    - id: hoard
+      label: "Lặng lẽ cất thêm một phần"
+      outcomes:
+        - weight: 1
+          text: "Phần cơm giấu đi rồi để nguội. Cơn đói vẫn còn đó, chẳng vơi chút nào."
+          effects: { happiness: -2, health: 1 }
+
+- id: imprint_asura_insult
+  status: draft
+  scene: [day, market]
+  title: "Máu nóng dồn lên"
+  text: "Một câu nói cạnh khóe giữa chợ làm máu trong người bạn sôi lên, nắm tay siết lại lúc nào không hay."
+  when: "imprint.asura_fury && age >= 14"
+  weight: 0.6
+  once: true
+  choices:
+    - id: strike
+      label: "Đáp trả bằng nắm đấm"
+      outcomes:
+        - weight: 1
+          text: "Kẻ kia ngã sóng soài. Người ta dạt ra, nhìn bạn vừa sợ vừa nể."
+          effects: { power: 2, heat: 4, relations: -3 }
+          skills: { combat: 2 }
+    - id: breathe
+      label: "Hít một hơi thật sâu rồi bỏ đi"
+      outcomes:
+        - weight: 1
+          text: "Bạn quay đi, tay vẫn còn run. Phải một lúc lâu tiếng trống trong đầu mới tắt."
+          effects: { happiness: -1, relations: 1 }
+
+- id: imprint_animal_storm_sense
+  status: draft
+  scene: [day, village]
+  title: "Linh cảm trước cơn giông"
+  text: "Trời vẫn còn trong mà bạn đã thấy bồn chồn, mũi ngửi thấy mùi gió lạ như loài vật đánh hơi được giông bão."
+  when: "imprint.animal_instinct && age >= 6"
+  weight: 0.6
+  once: true
+  choices:
+    - id: warn
+      label: "Giục mọi người dọn đồ vào nhà"
+      outcomes:
+        - weight: 1
+          text: "Chỉ ít lâu sau giông kéo tới. Hàng xóm nhìn bạn bằng ánh mắt khác hẳn."
+          effects: { relations: 3, renown: 1 }
+    - id: ignore
+      label: "Gạt đi, chắc chỉ là tưởng tượng"
+      outcomes:
+        - weight: 1
+          text: "Cơn giông ập xuống bất ngờ, cuốn đi mấy thứ bạn chưa kịp cất."
+          effects: { happiness: -2 }
+
+- id: imprint_grace_stranger_trust
+  status: draft
+  scene: [day, city]
+  title: "Người lạ tin mình"
+  text: "Một người lạ gửi bạn trông giúp món đồ quý rồi đi mất cả buổi, như thể đã quen bạn từ lâu."
+  when: "imprint.heavenly_grace && age >= 12"
+  weight: 0.5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người ấy quay lại, cảm ơn rối rít và để lại tên nơi làm việc, dặn khi nào cần cứ tìm."
+      effects: { relations: 4 }
+
+- id: imprint_grievance_injustice
+  status: draft
+  scene: [day, city]
+  title: "Không đành làm ngơ"
+  text: "Bạn thấy một người bị đổ oan ngay trước mắt. Nỗi ấm ức không rõ từ đâu bỗng dâng lên trong lòng."
+  when: "imprint.grievance && age >= 14"
+  weight: 0.6
+  once: true
+  choices:
+    - id: speak_up
+      label: "Lên tiếng bênh vực"
+      outcomes:
+        - weight: 3
+          text: "Lời bạn nói khiến kẻ vu oan phải im. Người bị oan nắm tay bạn hồi lâu không nói nên lời."
+          effects: { renown: 2, relations: 3, happiness: 3 }
+        - weight: 1
+          text: "Bạn bị đám đông xô ra, còn mang tiếng lắm chuyện, nhưng lòng thì không hối hận."
+          effects: { relations: -2, heat: 2 }
+    - id: walk_away
+      label: "Bỏ đi, không phải chuyện của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn quay đi, nhưng cảnh ấy cứ trở lại trong giấc ngủ suốt mấy đêm liền."
+          effects: { happiness: -3 }
+
+- id: imprint_homesick_window
+  status: draft
+  scene: [night, city]
+  title: "Nhớ một nơi chưa từng sống"
+  text: "Đêm nay bạn ngồi bên cửa sổ, nhớ da diết một mái nhà mà kiếp này bạn chưa từng đặt chân tới."
+  when: "imprint.homesick && age >= 15"
+  weight: 0.6
+  once: true
+  choices:
+    - id: write
+      label: "Viết những điều ấy ra giấy"
+      outcomes:
+        - weight: 1
+          text: "Những trang giấy kín chữ. Viết xong, bạn thấy lòng nhẹ hẳn và thương hơn những người đang ở bên mình."
+          effects: { happiness: 3, relations: 2 }
+    - id: go_out
+      label: "Ra ngoài đi bộ cho khuây khỏa"
+      outcomes:
+        - weight: 1
+          text: "Phố đêm vắng tanh. Nỗi nhớ đi theo bạn suốt quãng đường rồi lặng lẽ tan."
+          effects: { health: 1 }
+
+- id: imprint_kalpa_dream
+  status: draft
+  scene: [night, fog]
+  title: "Giấc mơ về ngày tận thế"
+  text: "Bạn mơ thấy trời đất sụp đổ, ba cõi cùng tắt lịm, rồi tỉnh dậy với cảm giác đã từng sống qua tất cả những điều ấy."
+  when: "imprint.kalpa_crosser && age >= 10"
+  weight: 0.5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Cả ngày hôm ấy bạn nhìn mọi thứ chậm lại, trân trọng từng chút như thể sắp mất đi."
+      effects: { happiness: 2, knowledge: 2 }
+
+- id: imprint_penance_bell
+  status: draft
+  scene: [day, altar]
+  title: "Tiếng chuông gọi về"
+  text: "Nghe tiếng chuông từ nơi thờ phụng vọng tới, bạn bỗng thấy cần phải quỳ xuống sám hối, dù chẳng nhớ mình đã làm điều gì."
+  when: "imprint.penance_mark && age >= 10"
+  weight: 0.6
+  once: true
+  choices:
+    - id: kneel
+      label: "Bước vào, cúi đầu cầu nguyện"
+      outcomes:
+        - weight: 1
+          text: "Lúc đứng dậy, bạn thấy trong lòng thanh thản lạ thường."
+          effects: { devotion: 4, happiness: 2 }
+          skills: { spirituality: 2 }
+    - id: pass_by
+      label: "Bước nhanh qua"
+      outcomes:
+        - weight: 1
+          text: "Tiếng chuông đuổi theo bạn suốt mấy con phố."
+          effects: { happiness: -1 }
+
+- id: imprint_valor_first_blood
+  status: draft
+  scene: [day, rifle]
+  title: "Đôi tay quen cầm vũ khí"
+  text: "Lần đầu cầm tới vũ khí, bạn thấy đôi tay tự biết cách giữ, cách nhắm như đã tập từ bao giờ."
+  when: "imprint.valor_mark && age >= 16"
+  weight: 0.6
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người chỉ dạy nhìn bạn ngạc nhiên rồi gật đầu. Từ hôm ấy, ai cũng muốn đứng cùng hàng với bạn."
+      effects: { renown: 2, power: 1 }
+      skills: { combat: 3 }
+
+- id: imprint_innocent_child_eyes
+  status: draft
+  scene: [day, village]
+  title: "Đôi mắt trẻ thơ"
+  text: "Lũ trẻ trong xóm cứ bám lấy bạn, như thể nhận ra trong bạn một người bạn cùng tuổi từ lâu lắm rồi."
+  when: "imprint.innocent_light && age >= 16"
+  weight: 0.5
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn bày cho chúng một trò chơi cũ. Tiếng cười vang cả buổi chiều."
+      effects: { happiness: 4, relations: 2 }
+
+- id: imprint_pride_bargain
+  status: draft
+  scene: [night, envelope]
+  title: "Lời mời từ bóng tối"
+  text: "Một kẻ lạ tìm đến, đề nghị bạn một phi vụ béo bở mà mờ ám. Trong lòng bạn có gì đó khẽ trỗi dậy, kiêu hãnh và lạnh lùng."
+  when: "imprint.infernal_pride && age >= 18"
+  weight: 0.6
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận lời"
+      outcomes:
+        - weight: 2
+          text: "Phi vụ trót lọt. Tiền vào túi nhanh, nhưng cũng có người bắt đầu để mắt tới bạn."
+          effects: { money: 0.5, heat: 6, underworld: 3 }
+          deeds: [fraud]
+        - weight: 1
+          text: "Phi vụ đổ bể giữa chừng. Bạn thoát thân được, nhưng mất trắng phần đã bỏ ra."
+          effects: { money: -0.3, heat: 4 }
+    - id: refuse
+      label: "Từ chối thẳng"
+      outcomes:
+        - weight: 1
+          text: "Kẻ lạ nhún vai bỏ đi. Đêm ấy bạn ngủ ngon hơn mình tưởng."
+          effects: { happiness: 2 }
+
+- id: imprint_scar_nightmare
+  status: draft
+  scene: [night, fog]
+  title: "Cơn ác mộng cũ"
+  text: "Lại là giấc mơ ấy: lửa, xiềng xích và những tiếng kêu không dứt. Bạn choàng tỉnh, mồ hôi ướt đẫm."
+  when: "imprint.scar && age >= 8"
+  weight: 0.6
+  once: true
+  choices:
+    - id: tell
+      label: "Kể giấc mơ cho một người thân tín"
+      outcomes:
+        - weight: 1
+          text: "Người ấy lặng nghe rồi nắm tay bạn. Từ đêm đó, giấc mơ thưa dần."
+          effects: { happiness: 2, relations: 2 }
+    - id: keep
+      label: "Giữ kín trong lòng"
+      outcomes:
+        - weight: 1
+          text: "Bạn nằm thức tới sáng. Vết hằn cũ trong lòng như sâu thêm một chút."
+          effects: { happiness: -3, health: -1 }

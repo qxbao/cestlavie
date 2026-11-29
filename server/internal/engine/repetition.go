@@ -31,6 +31,9 @@ func (l *Life) drawWeight(e *content.Event) float64 {
 			w *= pw.Secondary
 		}
 	}
+	for _, im := range l.imprintFx.order { // an Imprint may draw some cards more or less often (ADR 0022)
+		w *= im.CardWeight(e.ID, e.Pursuits, e.Scene)
+	}
 	return w
 }
 

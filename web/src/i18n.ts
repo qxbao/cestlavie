@@ -370,6 +370,11 @@ export const vi = {
       mortalityUp: (pct: number) => `Nguy cơ tử vong cao hơn ${pct}%`,
       mortalityDown: (pct: number) => `Nguy cơ tử vong thấp hơn ${pct}%`,
       wipeMemory: "Xóa sạch ký ức tiền kiếp",
+      cards: (what: string, pct: number) => pct > 0 ? `${what} đến thường hơn ${pct}%` : `${what} đến thưa hơn ${-pct}%`,
+      anomalies: "Những chuyện kỳ lạ",
+      pursuitCards: (name: string) => `Chuyện của hướng đi ${name}`,
+      sceneCards: { rifle: "Chuyện binh đao", village: "Chuyện làng quê", desk: "Chuyện sách vở", famine: "Chuyện đói kém" } as Record<string, string>,
+      gateOption: (label: string) => `Mở lựa chọn ở Cửa luân hồi: ${label}`,
     },
     book: {
       title: "Sổ dấu ấn",

@@ -263,7 +263,11 @@ func (a *Afterlife) GateOptions(grade string) []content.GateOption {
 func (a *Afterlife) gateEligible(grade string) []content.GateOption {
 	env := a.env()
 	var out []content.GateOption
-	for _, o := range a.realm.Gate {
+	var opts []content.GateOption
+	for _, id := range a.held { // the options a held Imprint opens come before the Realm's own (ADR 0022)
+		opts = append(opts, a.c.Afterlife.Imprint(id).GateOptions...)
+	}
+	for _, o := range append(opts, a.realm.Gate...) {
 		if content.GradeRank(o.Grade) <= content.GradeRank(grade) && o.Eligible(env) {
 			out = append(out, o)
 		}
