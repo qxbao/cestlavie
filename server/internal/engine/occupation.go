@@ -56,6 +56,8 @@ type employment struct {
 	since         int
 	hired         int
 	retired       bool
+	lastJob       *content.Occupation // the Occupation held before retiring, named on the Work view and the Life record
+	lastRank      int
 	pensionCut    float64    // the share of the pension lost by retiring before the legal age (late_life.retirement)
 	partTime      bool       // keeps the job at late_life.retirement.part_time_share of the pay
 	offers        []JobOffer // set while the corresponding Decision is pending
@@ -79,6 +81,8 @@ func (l *Life) Work() WorkView {
 		w.Occupation, w.OccupationName = held.ID, job.Name
 		w.Outfit = job.Outfit
 		w.Rank, w.RankName = held.Rank, job.Ranks[l.work.rank].Name
+	} else if last := l.work.lastJob; l.work.retired && last != nil {
+		w.OccupationName, w.RankName = last.Name, last.Ranks[l.work.lastRank].Name // shown as retired from it
 	}
 	if len(l.credentials) > 0 {
 		env := l.workEnv(l.year)
@@ -181,7 +185,7 @@ func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
 		if len(l.work.offers) != 0 {
 			l.finishChoice()
 		}
-		l.work = employment{retired: true}
+		l.work = employment{retired: true, lastJob: l.work.job, lastRank: l.work.rank}
 		l.plans = append(l.plans, plan{event: content.MilestoneRetired, year: at + 1})
 		return []Entry{{EventID: "retirement", Text: "Bạn nghỉ hưu."}}, nil
 	default:
