@@ -2,7 +2,7 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~94% done** (132 / 140 by completed phase weights below).
+**Progress to MVP: ~93% done** (138 / 148 by completed phase weights below).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
@@ -145,10 +145,12 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies, pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ✅ |
 | 9b | Pixel-art scenes | Pixel-art diorama on canvas replacing the shadow-puppet SVG stage (ADR 0009); Life and Soul portraits in the identity block; work outfits by Occupation; art pass | 4 | ✅ |
 | 9c | UI redesign | Sổ Sinh Tử design system (ADR 0010, `docs/ui-design.md`): game-like landing, birth sequence, one-scroll play screen with HUD, mobile tab bar and desktop three columns, decision sheet with effect hints, death sequence, Chronicle; engine effect hints and income rank | 5 | ⏳ |
+| 9d | Offices | State and military Offices above the Occupations up to the head of state or party, the "Quan lộ" spend group, coups, revolution entry, an Office row for every Polity, ~100 cards, `balancesim -offices` (ADR 0017) | 6 | ✅ |
+| 9e | Saves and lineage (wave 5) | Souls move to new content (ADR 0018); rebirth into one's own lineage draws a family of that lineage; the Rebirth Gate re-checks its heir | 2 | ⏳ |
 | 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
-| | **Total** | | **140** | |
+| | **Total** | | **148** | |
 
-Completed phase weight: 132 / 140 ≈ 94%.
+Completed phase weight: 138 / 148 ≈ 93%. Phases 9d and 9e were added on 2026-11-29: Offices was in-flight work missing from the table, and wave 5 must land before phase 10. France (the 7th country) is After MVP item 3 and stays out of the table.
 
 ### Order and dependencies
 
@@ -157,7 +159,7 @@ Completed phase weight: 132 / 140 ≈ 94%.
 - 5b can run in parallel with 4b (world data only).
 - 6 can start after 3b for Life content; Afterlife content waves start after 4b.
 - 3d runs after phase 6 (its `wealth:` → `money:` migration touches every content file) and before 9; design in `docs/game-design.md` (Money, Occupations and spending; Identity, daily life and the gaps against the genre). 3e runs after 3d; 3f after 3d-4 (it needs Habits).
-- 8 can start any time after 4a; 9, 9c and 10 come last, in that order.
+- 8 can start any time after 4a; 9, 9c and 10 come last, in that order. 9d (Offices) needs 3d (Occupations); 9e (wave 5) comes before 10.
 
 ## After MVP
 
