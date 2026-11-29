@@ -62,12 +62,18 @@ func (o *Origin) inherit(t *content.Territory, father BirthParent) {
 	}
 }
 
+// randomBirthRoom is how many years a randomly drawn birth leaves before the end of the timeline.
+const randomBirthRoom = 50
+
 // draw resolves the birth of a Life. The random draws are always consumed in the same order,
 // so a Life born with an override replays identically when it is later rebuilt from the
 // resolved (year, Territory) alone.
 func draw(c *content.Bundle, rng *rand.Rand, b Birth) (Origin, *content.Territory, float64, error) {
 	w := c.World
-	yearDraw := w.From + rng.IntN(w.To-w.From+1)
+	// An undrawn year leaves room for a Life before the timeline ends: a random birth in 2060 lived 15 years and
+	// died at the End of the Three Worlds. A later year is still open to a chosen birth (the "future" era).
+	last := max(w.From, w.To-randomBirthRoom)
+	yearDraw := w.From + rng.IntN(last-w.From+1)
 	terrDraw, standingDraw, faithDraw, fifthDraw := rng.Float64(), rng.Float64(), rng.Float64(), rng.Float64()
 
 	year := yearDraw

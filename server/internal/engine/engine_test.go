@@ -325,13 +325,14 @@ func TestBirthDrawFollowsTheData(t *testing.T) {
 			t.Fatal(err)
 		}
 		y := l.Origin().Year
-		if y < w.From || y > w.To {
-			t.Fatalf("birth year %d outside %d–%d", y, w.From, w.To)
+		// A random birth leaves 50 years before the timeline ends (docs/game-design.md, Birth).
+		if y < w.From || y > w.To-50 {
+			t.Fatalf("birth year %d outside %d–%d", y, w.From, w.To-50)
 		}
 		sumYear += float64(y)
 	}
 	// Mean of a uniform year; the standard error is about 1, so 8 years is a wide margin.
-	if mean, want := sumYear/n, float64(w.From+w.To)/2; math.Abs(mean-want) > 8 {
+	if mean, want := sumYear/n, float64(w.From+w.To-50)/2; math.Abs(mean-want) > 8 {
 		t.Fatalf("mean birth year %.1f, want about %.1f (uniform)", mean, want)
 	}
 

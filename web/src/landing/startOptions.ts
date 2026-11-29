@@ -6,7 +6,7 @@ export interface StartOptions { birthYear?: number; country?: string }
 export type Era = "random" | "past" | "present" | "future";
 export const eras: readonly Era[] = ["random", "past", "present", "future"];
 const eraYears: Record<Exclude<Era, "random">, readonly [number, number]> = {
-  past: [1850, 1949], present: [1950, 2025], future: [2026, 2075],
+  past: [1850, 1949], present: [1950, 2025], future: [2026, 2045], // a future birth keeps 30 years before 2075
 };
 
 /** The country ids of content/world/world.yml, in the order the options list them. */
