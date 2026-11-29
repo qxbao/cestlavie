@@ -153,8 +153,28 @@ A diploma, exam degree or certificate that opens some Occupations or ranks; vali
 _Avoid_: degree (as the general term), certificate
 
 **Business** (Cơ nghiệp):
-An enterprise a Life owns rather than works for (a brick kiln, a gambling den, a software firm). It is found through the plan row "Tìm hiểu việc khởi nghiệp", not bought from a list. It has a size (a small shop up to a leading firm), staff and a yearly profit, and can close, be sold, seized, borrowed against, handed to an adult child or inherited. A Life holds at most two.
+An enterprise a Life owns rather than works for (a brick kiln, a gambling den, a software firm). It is found through the plan row "Tìm hiểu việc khởi nghiệp", not bought from a list. It has a Scale (from a one-person shop to a multinational group), a Valuation, the Life's Owner share and a yearly profit; it can grow, shrink, close, be sold, seized, borrowed against, handed to an adult child or inherited. A Life holds at most two.
 _Avoid_: company, startup, shop (as the general term)
+
+**Venture** (Cơ nghiệp tăng trưởng):
+A kind of Business that can grow by leaps and raise Funding rounds (a software firm, an online marketplace). Never a dark Business.
+_Avoid_: startup, unicorn (as the term)
+
+**Scale** (Quy mô):
+How large a Business is, a number that grows and shrinks by factors; its stage name (Cửa tiệm nhỏ … Tập đoàn) is a band of it.
+_Avoid_: size, level, tier
+
+**Valuation** (Định giá):
+What a whole Business is worth: the highest of its liquidation floor, its profit times a multiple, and its last Funding round.
+_Avoid_: value (alone), price
+
+**Owner share** (Phần sở hữu):
+The part of a Business the Life owns; investors hold the rest.
+_Avoid_: equity, stake
+
+**Funding round** (Vòng gọi vốn):
+Money investors put into a Venture in exchange for part of the Owner share; it goes into the Business, never to the Life.
+_Avoid_: investment (for this), raise
 
 **Lifestyle** (Lối sống):
 The settings of Spend & invest that apply every year once a Life has left home: where savings are kept, gift-giving, insurance and diet, plus the recurring spends the player switches on (Tự động).
