@@ -3,3 +3,6 @@
 import { configure } from "@testing-library/react";
 
 configure({ asyncUtilTimeout: 5_000 });
+
+// jsdom has no scrolling; App scrolls each new screen to its top.
+window.scrollTo = () => {};

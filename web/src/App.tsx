@@ -83,6 +83,13 @@ export function App({ api, msPerYear, features, initialLifeId, handoffStartedLif
     togglePause();
   }, [birthing, paused, togglePause, birthKey]);
 
+  // Each screen opens at its top: the landing's scroll (the Soul list) must not carry into play or a death sequence.
+  const screen = page === "chronicle" ? "chronicle" : !life ? "landing" : birthing ? "birth"
+    : stageOf(life) === "dissolved" || run.abided ? "end" : run.dead ? "death" : "play";
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [screen]);
+
   if (page === "chronicle") return <Chronicle api={api} features={features} onBack={() => setPage("play")} />;
 
   if (!life) {
