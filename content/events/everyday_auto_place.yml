@@ -1,0 +1,1096 @@
+# yaml-language-server: $schema=schema/events.schema.json
+# draft, automatic place and season events (coverage: kind event).
+# Cards without choices, tied to a Territory, Residence (rural/urban) and a season or weather; no brief.
+# Small effects only; seven per Territory plus two shared by every Vietnamese Territory.
+
+# ---------------------------------------------------------------- vietnam_north
+- id: auto_place_vietnam_north_cold_snap
+  status: draft
+  scene: [village, day, winter, fog]
+  title: "Đợt rét đậm"
+  text: "Gió mùa đông bắc tràn về, sương muối phủ trắng bờ ruộng. Sáng ra, ai cũng co ro bên bếp rơm."
+  when: 'territory == "vietnam_north" && residence == "rural" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Cả nhà ngồi sát bên nhau, chia nhau nồi khoai nóng. Cái rét hóa ra cũng có chỗ ấm."
+      effects: { happiness: 1, relations: 1 }
+    - weight: 2
+      bad: true
+      text: "Bạn ra đồng quá sớm, thấm lạnh. Mấy ngày sau người cứ rã rời."
+      effects: { health: -2 }
+
+- id: auto_place_vietnam_north_flood_dike
+  status: draft
+  scene: [village, day, summer, rain, flood]
+  title: "Nước sông lên cao"
+  text: "Mưa nguồn đổ về, nước sông Hồng dâng sát chân đê. Cả làng thay phiên nhau canh đê suốt đêm."
+  when: 'territory == "vietnam_north" && residence == "rural" && age >= 14'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Đê giữ vững đến sáng. Bạn mệt lả nhưng thấy cả làng đứng cùng một phía."
+      effects: { relations: 2, health: -1 }
+    - weight: 1
+      bad: true
+      text: "Nước tràn vào mấy thửa ruộng sát bờ. Vụ mùa năm ấy mất một phần."
+      effects: { happiness: -2 }
+
+- id: auto_place_vietnam_north_flower_market
+  status: draft
+  scene: [city, day, winter, market]
+  title: "Chợ hoa ngày Tết"
+  text: "Cuối năm, chợ hoa ở Hà Nội đông nghẹt người. Đào, quất, thủy tiên bày kín mấy dãy phố."
+  when: 'territory == "vietnam_north" && residence == "urban" && year >= 1900 && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn chọn được một cành đào ưng ý, mang về đặt giữa nhà. Căn phòng như sáng hẳn lên."
+      effects: { happiness: 2 }
+    - weight: 1
+      text: "Bạn chỉ đi ngắm rồi về tay không, nhưng mùi hoa theo bạn suốt cả quãng đường."
+      effects: { happiness: 1 }
+
+- id: auto_place_vietnam_north_nom_drizzle
+  status: draft
+  scene: [city, day, spring, fog]
+  title: "Nồm ẩm tháng Ba"
+  text: "Mưa phùn kéo dài, tường nhà rịn nước, quần áo phơi mãi không khô. Cả phố ngập trong cái ẩm nồm."
+  when: 'territory == "vietnam_north" && residence == "urban" && age >= 10'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn kiên nhẫn lau nhà, hong áo bên bếp than. Rồi nắng cũng lên."
+      effects: { happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Sách vở và giấy tờ trong tủ bị mốc. Bạn mất cả buổi để cứu những gì còn dùng được."
+      effects: { knowledge: -1 }
+
+- id: auto_place_vietnam_north_hoasua_autumn
+  status: draft
+  scene: [city, night, autumn, clear]
+  title: "Mùi hoa sữa"
+  text: "Đầu thu, hoa sữa nở rộ dọc con phố. Buổi tối đi qua, hương thơm nồng đến mức khó mà làm ngơ."
+  when: 'territory == "vietnam_north" && residence == "urban" && year >= 1930 && age >= 12'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đi chậm lại, hít một hơi dài. Một buổi tối nhẹ nhõm hiếm có."
+      effects: { happiness: 1 }
+    - weight: 1
+      text: "Hương hoa quá nồng làm bạn nhức đầu, nhưng bạn vẫn mỉm cười khi nhớ lại mùa thu trước."
+      effects: { health: -1, happiness: 1 }
+
+- id: auto_place_vietnam_north_spring_planting
+  status: draft
+  scene: [village, day, spring, rain]
+  title: "Cấy lúa chiêm xuân"
+  text: "Mưa xuân vừa dứt, nước đã đổ đầy ruộng. Cả xóm xuống đồng cấy lúa, tiếng gọi nhau vang cả bờ mương."
+  when: 'territory == "vietnam_north" && residence == "rural" && age >= 12'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Hết buổi, lưng bạn mỏi nhừ nhưng hàng mạ thẳng tắp. Bạn ăn bữa cơm trưa ngoài bờ ngon lạ."
+      effects: { health: -1, happiness: 1, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bước hụt xuống bùn sâu, trẹo chân. Mấy ngày sau đi lại còn khập khiễng."
+      effects: { health: -2 }
+
+- id: auto_place_vietnam_north_village_fair
+  status: draft
+  scene: [village, day, spring, clear, market_stall]
+  title: "Hội làng đầu xuân"
+  text: "Sau Tết, làng mở hội. Sân đình có trống, cờ và những gánh hàng rong bày bánh kẹo cho trẻ con."
+  when: 'territory == "vietnam_north" && residence == "rural" && age >= 6'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn gặp lại họ hàng và người cùng làng, ăn miếng bánh, nghe câu hát. Một ngày vui trọn vẹn."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Hội đông quá, bạn chỉ đứng xem từ xa. Nhưng tiếng trống vẫn còn vọng trong đầu."
+      effects: { happiness: 1 }
+
+# ------------------------------------------------------- vietnam_north_central
+- id: auto_place_vietnam_north_central_laos_wind
+  status: draft
+  scene: [village, day, summer, clear]
+  title: "Gió Lào"
+  text: "Gió Lào thổi qua dãy núi, khô và nóng như hơi lò. Lá cây quăn lại, đất nứt nẻ bên đường."
+  when: 'territory == "vietnam_north_central" && residence == "rural" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn tránh nắng ở hiên nhà, uống bát nước chè xanh. Chiều xuống, cái nóng mới chịu lùi."
+      effects: { health: -1 }
+    - weight: 1
+      bad: true
+      text: "Bạn làm đồng giữa trưa nên say nắng, phải nằm nghỉ cả ngày."
+      effects: { health: -3 }
+
+- id: auto_place_vietnam_north_central_autumn_storm
+  status: draft
+  scene: [village, night, autumn, rain, flood]
+  title: "Bão tháng Chín"
+  text: "Bão đổ bộ giữa đêm, gió giật làm mái nhà rung lên. Nước từ đồng tràn dần vào sân."
+  when: 'territory == "vietnam_north_central" && residence == "rural" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Cả nhà kê đồ lên cao, thức trắng đêm. Sáng ra nhà còn nguyên, chỉ lấm bùn."
+      effects: { relations: 1, health: -1 }
+    - weight: 2
+      bad: true
+      text: "Gió lật mất mấy tấm mái. Bạn mất nhiều ngày dọn dẹp, sửa sang."
+      effects: { happiness: -2, health: -1 }
+
+- id: auto_place_vietnam_north_central_hue_rain
+  status: draft
+  scene: [city, day, winter, rain]
+  title: "Mưa dầm xứ Huế"
+  text: "Mưa rả rích suốt mấy tuần, mái ngói rêu xanh, sông nước đục ngầu. Phố xá vắng người, chỉ còn tiếng mưa trên lá."
+  when: 'territory == "vietnam_north_central" && residence == "urban" && age >= 10'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ngồi bên hiên uống trà nóng, nghe mưa. Thời gian như chậm hẳn lại."
+      effects: { happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Ẩm lạnh kéo dài làm bạn ho mãi không khỏi."
+      effects: { health: -2 }
+
+- id: auto_place_vietnam_north_central_sand_field
+  status: draft
+  scene: [village, day, summer, clear]
+  title: "Gánh nước tưới ruộng cát"
+  text: "Đất ven biển nhiều cát, ruộng hoa màu khát nước từng ngày. Cả xóm thay nhau gánh nước từ giếng ra tưới."
+  when: 'territory == "vietnam_north_central" && residence == "rural" && age >= 10'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Gánh nặng làm vai bạn rát đỏ, nhưng luống rau xanh lại. Bạn thấy công sức không uổng."
+      effects: { health: -1, happiness: 1 }
+    - weight: 1
+      text: "Có người trong xóm chỉ bạn cách phủ rơm giữ ẩm. Bạn học được một mẹo hay."
+      effects: { knowledge: 1 }
+
+- id: auto_place_vietnam_north_central_flood_boat
+  status: draft
+  scene: [village, day, autumn, rain, flood]
+  title: "Lũ về, đi thuyền trong xóm"
+  text: "Nước lũ lên đến thềm nhà, đường làng thành sông. Muốn sang nhà hàng xóm, phải chèo thuyền hoặc bơi."
+  when: 'territory == "vietnam_north_central" && residence == "rural" && age >= 10'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Hàng xóm chèo thuyền sang mang cho bạn nắm gạo và ít củi khô. Lũ lớn, nhưng tình xóm cũng lớn."
+      effects: { relations: 2 }
+    - weight: 1
+      bad: true
+      text: "Nước lấy đi bao lúa để dưới gầm giường. Cả nhà phải thắt lưng buộc bụng mấy tuần."
+      effects: { happiness: -2 }
+
+- id: auto_place_vietnam_north_central_market_day
+  status: draft
+  scene: [village, day, spring, clear, market_stall]
+  title: "Phiên chợ quê"
+  text: "Chợ họp mỗi tháng sáu phiên. Từ sáng sớm, người gánh cá, người bán rau, người đổi vải đã chen chúc dưới gốc đa."
+  when: 'territory == "vietnam_north_central" && residence == "rural" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn mua được món đồ mình cần với giá vừa phải, lại nghe nhiều chuyện đây đó."
+      effects: { knowledge: 1, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Giữa đám đông, bạn bị móc mất ít tiền. Bạn tiếc rẻ suốt đường về."
+      effects: { happiness: -1 }
+
+- id: auto_place_vietnam_north_central_salt_wind
+  status: draft
+  scene: [village, day, winter, fog]
+  title: "Gió bấc ven biển"
+  text: "Gió bấc mang hơi muối thốc vào làng chài. Thuyền nằm bờ, lưới phơi trên cát, ai cũng chờ biển lặng lại."
+  when: 'territory == "vietnam_north_central" && residence == "rural" && age >= 12'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ngồi vá lưới cùng mọi người, nghe những chuyện đi biển ngày xưa."
+      effects: { relations: 1, knowledge: 1 }
+    - weight: 1
+      text: "Biển động quá lâu, trong nhà gần hết cá khô. Bạn ăn uống dè sẻn cho đến khi biển yên."
+      effects: { happiness: -1 }
+
+# ------------------------------------------------------- vietnam_south_central
+- id: auto_place_vietnam_south_central_typhoon
+  status: draft
+  scene: [village, night, autumn, rain, flood]
+  title: "Bão đổ bộ"
+  text: "Bão từ biển Đông áp vào duyên hải. Sóng đánh dữ dội vào bờ, gió giật làm cây cối ngã rạp."
+  when: 'territory == "vietnam_south_central" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn và hàng xóm tìm chỗ trú kiên cố, cùng nhau chờ bão tan. Sáng ra, người nào cũng còn nguyên."
+      effects: { relations: 2, health: -1 }
+    - weight: 2
+      bad: true
+      text: "Bão cuốn đi một phần mái nhà và nhiều đồ đạc. Bạn phải sửa chữa mất nhiều tuần."
+      effects: { happiness: -2, health: -1 }
+
+- id: auto_place_vietnam_south_central_salt_pans
+  status: draft
+  scene: [village, day, summer, clear]
+  title: "Mùa làm muối"
+  text: "Nắng gắt đổ xuống ruộng muối ven biển. Từng hạt muối trắng kết lại dưới bàn chân người làm."
+  when: 'territory == "vietnam_south_central" && residence == "rural" && age >= 12'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn cùng cả xóm cào muối thành đống, mồ hôi nhỏ xuống từng giọt. Mệt, nhưng đáng công."
+      effects: { health: -1, happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Nắng và muối làm mắt bạn xót suốt mấy ngày liền."
+      effects: { health: -2 }
+
+- id: auto_place_vietnam_south_central_anchovy
+  status: draft
+  scene: [village, day, spring, clear]
+  title: "Mùa cá cơm"
+  text: "Cá cơm vào gần bờ từng đàn bạc loáng. Thuyền ra khơi từ tờ mờ sáng, bờ cát đầy người kéo lưới."
+  when: 'territory == "vietnam_south_central" && residence == "rural" && age >= 10'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn giúp kéo lưới và được chia một phần cá tươi. Bữa cơm tối hôm ấy thơm mùi nước mắm mới."
+      effects: { happiness: 1, relations: 1 }
+    - weight: 1
+      text: "Lưới lên thưa thớt. Bạn xách về một rổ nhỏ, tự an ủi rằng mai sẽ khá hơn."
+      effects: { happiness: -1 }
+
+- id: auto_place_vietnam_south_central_dry_spell
+  status: draft
+  scene: [village, day, summer, clear]
+  title: "Nắng hạn kéo dài"
+  text: "Mấy tháng liền không có mưa. Giếng cạn dần, đồng khô nứt, cả xóm xếp hàng chờ gánh nước."
+  when: 'territory == "vietnam_south_central" && residence == "rural" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Cả xóm chia nhau từng gàu nước. Bạn học được cách dùng nước dè sẻn."
+      effects: { relations: 1, health: -1 }
+    - weight: 2
+      bad: true
+      text: "Vụ mùa khô héo, nhà bạn thiếu ăn. Bạn phải đi làm thuê khắp nơi kiếm thêm."
+      effects: { happiness: -2, health: -1 }
+
+- id: auto_place_vietnam_south_central_fishing_rite
+  status: draft
+  scene: [village, day, spring, clear, altar]
+  title: "Lễ cầu ngư"
+  text: "Làng chài mở lễ cầu ngư vào đầu năm. Có hương khói, có trống chiêng, có mâm cúng dâng lên biển cầu một mùa bình an."
+  when: 'territory == "vietnam_south_central" && residence == "rural" && age >= 6'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đứng giữa dân làng, nhìn thuyền ra khơi trong tiếng trống. Lòng thấy vững hơn."
+      effects: { happiness: 1, relations: 1 }
+    - weight: 1
+      text: "Bạn nghe các cụ kể chuyện biển, chuyện thuyền. Có những điều sách vở không chép."
+      effects: { knowledge: 1 }
+
+- id: auto_place_vietnam_south_central_city_rain
+  status: draft
+  scene: [city, day, autumn, rain]
+  title: "Mưa cuối năm trên phố biển"
+  text: "Mưa dài ngày làm nước tràn các con phố thấp. Xe cộ và người đi bộ lội qua những vũng nước đục."
+  when: 'territory == "vietnam_south_central" && residence == "urban" && year >= 1955 && age >= 10'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đợi mưa ngớt ở một quán nhỏ, uống ly cà phê nóng cùng người lạ."
+      effects: { happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Nước tràn vào nhà, bạn phải dọn dẹp cả buổi tối."
+      effects: { happiness: -1, health: -1 }
+
+- id: auto_place_vietnam_south_central_moon_beach
+  status: draft
+  scene: [village, night, summer, clear]
+  title: "Đêm trăng trên bãi biển"
+  text: "Trăng rằm lên, mặt biển như một tấm lụa bạc. Người trong xóm mang chiếu ra bãi cát ngồi hóng mát."
+  when: 'territory == "vietnam_south_central" && residence == "rural" && age >= 8'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn nằm nghe sóng, nghe người lớn kể chuyện cũ. Một đêm bình yên ít có."
+      effects: { happiness: 2 }
+    - weight: 1
+      text: "Bạn ngủ quên trên cát đến khuya, sáng dậy người đẫm sương nhưng nhẹ nhõm."
+      effects: { happiness: 1, health: -1 }
+
+# ---------------------------------------------------------------- vietnam_south
+- id: auto_place_vietnam_south_flood_season
+  status: draft
+  scene: [stilt_house, day, autumn, rain, flood]
+  title: "Mùa nước nổi"
+  text: "Nước từ thượng nguồn sông Mê Kông dâng đầy đồng. Xuồng thay xe, lối đi thành kênh, cá linh theo nước vào tận sân."
+  when: 'territory == "vietnam_south" && residence == "rural" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn chèo xuồng đi giăng lưới bắt cá linh, mang về nấu canh chua. Mùa nước đem đến cả của ăn."
+      effects: { happiness: 1, health: 1 }
+    - weight: 1
+      bad: true
+      text: "Nước lên nhanh hơn dự tính, ngập sàn nhà. Bạn phải chuyển đồ lên gác cả đêm."
+      effects: { happiness: -2 }
+
+- id: auto_place_vietnam_south_floating_market
+  status: draft
+  scene: [stilt_house, day, summer, clear, market_stall]
+  title: "Chợ nổi buổi sớm"
+  text: "Từ tờ mờ sáng, ghe xuồng đã chen nhau trên sông. Trái cây treo trên cây bẹo, tiếng rao nối nhau ngân dài."
+  when: 'territory == "vietnam_south" && residence == "rural" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ăn tô hủ tiếu ngay trên ghe, mua nải chuối rồi chèo về. Một buổi sáng đáng nhớ."
+      effects: { happiness: 2 }
+    - weight: 1
+      text: "Bạn nghe chủ ghe mách giá trái cây các miệt. Chuyện buôn bán hóa ra cũng có nhiều điều hay."
+      effects: { knowledge: 1 }
+
+- id: auto_place_vietnam_south_tet_flower_street
+  status: draft
+  scene: [city, day, winter, clear, market]
+  title: "Chợ hoa Tết Sài Gòn"
+  text: "Giáp Tết, cả con đường rực màu mai, cúc, vạn thọ. Người ta chen nhau chọn chậu hoa mang về nhà."
+  when: 'territory == "vietnam_south" && residence == "urban" && year >= 1900 && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn chọn một chậu mai nhỏ, mang về đặt trước hiên. Cái Tết nhờ vậy có thêm sắc xuân."
+      effects: { happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Giữa đám đông, bạn bị xô ngã, rơi mất chậu hoa vừa mua. Tiếc mãi nhưng cũng chỉ cười trừ."
+      effects: { happiness: -1 }
+
+- id: auto_place_vietnam_south_afternoon_downpour
+  status: draft
+  scene: [city, day, summer, rain]
+  title: "Cơn mưa chiều"
+  text: "Chiều nào cũng vậy, mây đen kéo về rồi mưa trút xuống như đổ nước. Phố xá ngập loáng chỉ trong chốc lát."
+  when: 'territory == "vietnam_south" && residence == "urban" && year >= 1900 && age >= 10'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn trú dưới mái hiên cùng người xa lạ, nói chuyện vu vơ cho đến khi tạnh."
+      effects: { relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị mắc mưa trên đường, ướt từ đầu đến chân và cảm lạnh sau đó."
+      effects: { health: -2 }
+
+- id: auto_place_vietnam_south_rice_harvest
+  status: draft
+  scene: [stilt_house, day, winter, clear]
+  title: "Gặt lúa đông xuân"
+  text: "Lúa chín vàng đến tận chân trời. Cả xóm xuống ruộng gặt, tuốt lúa, tiếng cười lẫn trong tiếng máy và tiếng liềm."
+  when: 'territory == "vietnam_south" && residence == "rural" && age >= 12'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn gặt đến chiều, đón phần lúa của mình mang về phơi. Mệt nhưng lòng nở hoa."
+      effects: { health: -1, happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Bụi lúa và nắng gắt làm bạn ngứa ngáy, nhức mắt suốt mấy ngày."
+      effects: { health: -2 }
+
+- id: auto_place_vietnam_south_saline_dry
+  status: draft
+  scene: [stilt_house, day, winter, clear]
+  title: "Mùa nước mặn"
+  text: "Mùa khô kéo dài, nước biển ngược theo sông vào sâu trong đồng. Vườn cây úa dần, nước ngọt đắt như vàng."
+  when: 'territory == "vietnam_south" && residence == "rural" && year >= 1990 && age >= 12'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn và hàng xóm hứng từng chum nước mưa dự trữ, chia nhau khi cần. Cái khó thêm gắn bó."
+      effects: { relations: 1, health: -1 }
+    - weight: 2
+      bad: true
+      text: "Ruộng vườn nhà bạn bị mặn ăn mất một phần. Cả nhà lo nghĩ nhiều ngày."
+      effects: { happiness: -2 }
+
+- id: auto_place_vietnam_south_boat_race
+  status: draft
+  scene: [stilt_house, day, autumn, clear]
+  title: "Hội đua ghe ngo"
+  text: "Mùa lễ, ghe ngo trang hoàng sặc sỡ thi nhau lướt trên sông. Hai bờ đông nghẹt người cổ vũ."
+  when: 'territory == "vietnam_south" && residence == "rural" && age >= 8'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn reo hò khản cả giọng khi ghe của xóm mình về nhất. Cả bờ sông như vỡ òa."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Ghe xóm bạn về chót, nhưng ai cũng vừa cười vừa hẹn năm sau."
+      effects: { happiness: 1 }
+
+# ---------------------------------------------------- shared by every Vietnamese Territory
+- id: auto_place_vietnam_tet_market
+  status: draft
+  scene: [village, day, winter, clear, market_stall]
+  title: "Chợ Tết cuối năm"
+  text: "Những ngày cuối năm, chợ đông hơn thường lệ. Người ta mua gà, bánh chưng, giấy đỏ và cả nhành lá để xông nhà."
+  when: 'territory startsWith "vietnam" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn xách về đủ thứ cho mâm cỗ, lòng rộn ràng. Cái Tết như đã gõ cửa."
+      effects: { happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Giá cả cuối năm đắt đỏ hơn bạn nghĩ. Bạn cân nhắc mãi rồi bớt đi nhiều thứ."
+      effects: { happiness: -1 }
+
+- id: auto_place_vietnam_mid_autumn_night
+  status: draft
+  scene: [village, night, autumn, clear]
+  title: "Đêm Trung thu"
+  text: "Trăng rằm tháng Tám sáng vằng vặc. Bọn trẻ rước đèn, người lớn bày bánh và hoa quả cúng trăng."
+  when: 'territory startsWith "vietnam" && age >= 6'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ngồi ngắm trăng, chia nhau miếng bánh nướng cùng mọi người. Một đêm đầm ấm."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Bạn đi rước đèn đến khuya, mỏi chân nhưng đáng nhớ."
+      effects: { happiness: 1, health: -1 }
+
+# ----------------------------------------------------------------------- china
+- id: auto_place_china_spring_festival
+  status: draft
+  scene: [city, night, winter, clear, market]
+  title: "Đêm giao thừa"
+  text: "Pháo nổ liên hồi suốt đêm giao thừa, phố xá treo đèn lồng đỏ. Mọi nhà đều bày bữa cơm sum họp."
+  when: 'territory == "china" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ngồi ăn bữa cơm đoàn viên, nhận phong bì đỏ nhỏ và những lời chúc. Một đêm trọn vẹn."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Cả đêm tiếng pháo làm bạn khó ngủ, nhưng không khí rộn ràng cuốn bạn đi."
+      effects: { happiness: 1, health: -1 }
+
+- id: auto_place_china_sandstorm
+  status: draft
+  scene: [village, day, spring, fog]
+  title: "Bão cát mùa xuân"
+  text: "Gió từ phương Bắc kéo theo bụi vàng phủ kín trời. Giữa trưa mà trời tối như chạng vạng, cát lọt qua cả khe cửa."
+  when: 'territory == "china" && residence == "rural" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn che mặt bằng khăn, chờ bão cát đi qua trong nhà. Khi tạnh, mọi thứ phủ một lớp bụi vàng mỏng."
+      effects: { happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị cát bay vào phổi, ho dai dẳng suốt mấy tuần."
+      effects: { health: -2 }
+
+- id: auto_place_china_plum_rain
+  status: draft
+  scene: [village, day, summer, rain]
+  title: "Mưa mơ ở Giang Nam"
+  text: "Đầu hè, những cơn mưa ẩm kéo dài suốt cả tháng. Tường nhà ẩm mốc, lúa non ngập một lớp nước nông."
+  when: 'territory == "china" && residence == "rural" && age >= 10'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đội nón ra ruộng thăm nước, chuyện trò cùng người trong xóm. Mưa dầm cũng có cái duyên của nó."
+      effects: { relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Mưa quá nhiều làm ruộng ngập úng. Bạn phải tát nước mệt rã rời."
+      effects: { health: -2, happiness: -1 }
+
+- id: auto_place_china_mid_autumn
+  status: draft
+  scene: [city, night, autumn, clear]
+  title: "Đêm Trung Thu bánh trăng"
+  text: "Rằm tháng Tám, cả nhà quây quần ngoài sân ngắm trăng. Trên bàn có bánh trung thu và đĩa bưởi vàng."
+  when: 'territory == "china" && age >= 6'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn cắt bánh chia cho mọi người, ngước nhìn vầng trăng tròn. Lòng bạn dịu lại."
+      effects: { happiness: 2 }
+    - weight: 1
+      text: "Trăng bị mây che mất một lúc, nhưng cả nhà vẫn ngồi đợi cho đến khi trăng lộ ra."
+      effects: { happiness: 1, relations: 1 }
+
+- id: auto_place_china_north_winter
+  status: draft
+  scene: [city, day, winter, snow]
+  title: "Đợt rét ở phương Bắc"
+  text: "Tuyết rơi dày, nước đóng băng trong chum. Người ta mặc áo bông dày, quây quanh lò than."
+  when: 'territory == "china" && residence == "urban" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn cùng hàng xóm nướng khoai bên bếp lò, nghe chuyện đến khuya. Cái lạnh hóa thành kỷ niệm."
+      effects: { relations: 1, happiness: 1 }
+    - weight: 2
+      bad: true
+      text: "Lò than nhà bạn yếu, đêm lạnh buốt. Bạn bị cảm kéo dài sau đó."
+      effects: { health: -2 }
+
+- id: auto_place_china_wheat_harvest
+  status: draft
+  scene: [village, day, summer, clear]
+  title: "Gặt lúa mì"
+  text: "Cuối xuân, lúa mì vàng rộm cả cánh đồng. Nhà nào cũng ra đồng, cắt, bó, đập lúa trước khi mưa đến."
+  when: 'territory == "china" && residence == "rural" && age >= 12'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn làm đến xế chiều thì xong thửa ruộng. Bữa mì vừa nấu từ lúa mới ăn ngon hơn mọi bữa."
+      effects: { health: -1, happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Mưa dông ập đến sớm, một phần lúa bị ướt và mốc."
+      effects: { happiness: -2 }
+
+- id: auto_place_china_coast_typhoon
+  status: draft
+  scene: [city, night, autumn, rain, flood]
+  title: "Bão đổ bộ bờ biển phía Nam"
+  text: "Bão kéo theo gió lớn và mưa xối xả. Biển động, cửa tiệm đóng chặt, người dân gia cố cửa nẻo."
+  when: 'territory == "china" && age >= 10'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ở trong nhà cùng mọi người, chờ bão tan. Sáng ra phố đầy cành gãy nhưng ai cũng bình an."
+      effects: { relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Mái hiên nhà bạn bị gió giật tung, mưa tạt vào ướt hết đồ đạc."
+      effects: { happiness: -2, health: -1 }
+
+# ----------------------------------------------------------------------- india
+- id: auto_place_india_monsoon_arrival
+  status: draft
+  scene: [village, day, summer, rain]
+  title: "Gió mùa đổ về"
+  text: "Sau nhiều tháng nóng bỏng, mây đen kéo đến và cơn mưa đầu mùa đổ xuống. Trẻ con chạy ra sân, người lớn nhìn trời không giấu nổi niềm vui."
+  when: 'territory == "india" && residence == "rural" && age >= 6'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đứng giữa sân đón những giọt mưa đầu tiên. Đất khô thở ra hơi ẩm thơm ngát."
+      effects: { happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Mưa lớn quá làm mái nhà dột. Bạn mất cả đêm hứng nước."
+      effects: { happiness: -1, health: -1 }
+
+- id: auto_place_india_diwali
+  status: draft
+  scene: [city, night, autumn, clear, hearth]
+  title: "Đêm lễ Diwali"
+  text: "Đêm lễ hội ánh sáng, nhà nào cũng thắp đèn dầu trước cửa. Pháo hoa nổ khắp phố, bánh ngọt được trao qua trao lại."
+  when: 'territory == "india" && age >= 6'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn thắp đèn cùng mọi người, nhận phần bánh ngọt từ hàng xóm. Cả phố như bừng sáng."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Một quả pháo nổ gần làm bạn giật mình, bỏng nhẹ ở tay."
+      effects: { health: -1 }
+
+- id: auto_place_india_holi
+  status: draft
+  scene: [village, day, spring, clear]
+  title: "Lễ hội Holi"
+  text: "Đầu xuân, người ta ném bột màu và té nước vào nhau giữa phố. Ai cũng lấm lem đủ sắc, cười rộ cả con đường."
+  when: 'territory == "india" && age >= 6'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn bị bôi đỏ, xanh, vàng đầy mặt mà vẫn cười không dứt. Hôm ấy chẳng còn ai xa lạ."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Bột màu vào mắt làm bạn xót, nhưng người bên cạnh vội rửa giúp. Bạn nhớ chuyện ấy khá lâu."
+      effects: { health: -1, relations: 1 }
+
+- id: auto_place_india_heat_wave
+  status: draft
+  scene: [village, day, summer, clear]
+  title: "Đợt nóng tháng Năm"
+  text: "Nhiệt độ vượt xa mức chịu đựng, đường mềm ra dưới nắng. Cả làng nằm im trong bóng râm, chờ đến chiều."
+  when: 'territory == "india" && residence == "rural" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn nghỉ trong nhà, uống nhiều nước chanh muối. Cái nóng qua đi, người chỉ mệt rã."
+      effects: { health: -1 }
+    - weight: 2
+      bad: true
+      text: "Bạn đi ra ngoài giữa trưa, say nắng ngã quỵ. Hàng xóm phải khiêng bạn vào nhà."
+      effects: { health: -3 }
+
+- id: auto_place_india_flooded_street
+  status: draft
+  scene: [city, day, summer, rain, flood]
+  title: "Phố ngập mùa mưa ở Mumbai"
+  text: "Mưa đổ liên tục mấy ngày, nước dâng quá gối. Tàu điện chậm dần rồi ngừng hẳn, người đi làm kẹt lại khắp nơi."
+  when: 'territory == "india" && residence == "urban" && year >= 1900 && age >= 12'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn lội nước về cùng một đám người lạ, chia nhau gói bánh quy. Đêm ấy bạn về đến nhà muộn mà không đơn độc."
+      effects: { relations: 1, health: -1 }
+    - weight: 1
+      bad: true
+      text: "Nước tràn vào nơi bạn ở, cuốn đi một số đồ đạc."
+      effects: { happiness: -2 }
+
+- id: auto_place_india_winter_fog
+  status: draft
+  scene: [city, day, winter, fog]
+  title: "Sương mù mùa đông ở Delhi"
+  text: "Buổi sáng mùa đông, sương dày đặc đến mức không thấy nổi người đối diện. Tàu xe chậm trễ, ai nấy quấn khăn kín cổ."
+  when: 'territory == "india" && residence == "urban" && age >= 10'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn nhấp ly trà gừng nóng bên quán ven đường, đợi sương tan. Một buổi sáng chậm rãi."
+      effects: { happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Khói và sương làm cổ họng bạn rát suốt nhiều ngày."
+      effects: { health: -2 }
+
+- id: auto_place_india_harvest_festival
+  status: draft
+  scene: [village, day, winter, clear, hearth]
+  title: "Lễ mừng mùa gặt"
+  text: "Vụ gặt xong, cả làng mở hội mừng. Có nhạc, có điệu múa, nồi cơm ngọt nấu từ gạo mới."
+  when: 'territory == "india" && residence == "rural" && age >= 6'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn nhảy múa cùng mọi người quanh đống lửa, quên hết mệt nhọc cả mùa vụ."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Bạn ngồi nghe các cụ kể chuyện làng, chuyện mùa màng ngày xưa."
+      effects: { knowledge: 1, happiness: 1 }
+
+# ---------------------------------------------------------------------- russia
+- id: auto_place_russia_spring_mud
+  status: draft
+  scene: [village, day, spring, rain]
+  title: "Mùa đường lầy"
+  text: "Tuyết tan, đường làng biến thành vũng bùn sâu đến mắt cá. Xe cộ sa lầy, người đi bộ phải lội từng bước."
+  when: 'territory == "russia" && residence == "rural" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn xỏ đôi ủng cao và lần từng bước qua đoạn đường lầy. Đến nơi, người lấm bùn nhưng vẫn cười được."
+      effects: { health: -1 }
+    - weight: 1
+      bad: true
+      text: "Bạn trượt chân ngã sấp xuống bùn, cả ngày hôm ấy ướt lạnh."
+      effects: { health: -2, happiness: -1 }
+
+- id: auto_place_russia_deep_frost
+  status: draft
+  scene: [village, day, winter, snow]
+  title: "Rét giữa mùa đông"
+  text: "Nhiệt độ rơi xuống rất sâu, hơi thở đóng thành sương trắng ngay khi bước ra cửa. Bếp lò phải đỏ lửa suốt ngày đêm."
+  when: 'territory == "russia" && residence == "rural" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ngồi bên lò sưởi cùng mọi người, ăn bát canh củ cải đỏ nóng hổi. Cái rét lùi ra ngoài cửa."
+      effects: { relations: 1, happiness: 1 }
+    - weight: 2
+      bad: true
+      text: "Củi trong nhà gần hết trước khi hết đông. Bạn phải đi nhặt củi giữa trời giá."
+      effects: { health: -2 }
+
+- id: auto_place_russia_maslenitsa
+  status: draft
+  scene: [village, day, winter, snow, market_stall]
+  title: "Tuần lễ Maslenitsa"
+  text: "Cuối đông, người ta tiễn mùa lạnh bằng bánh kếp nóng, bơ và mật ong. Trẻ con trượt tuyết, người lớn đốt hình nộm rơm."
+  when: 'territory == "russia" && age >= 6'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ăn hết đĩa bánh kếp đầu tiên rồi xin thêm đĩa nữa. Mùa đông như bớt dài."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Bạn ngã mấy lần khi trượt tuyết nhưng cười đến đau cả bụng."
+      effects: { happiness: 1, health: -1 }
+
+- id: auto_place_russia_white_nights
+  status: draft
+  scene: [city, night, summer, clear]
+  title: "Đêm trắng"
+  text: "Giữa hè, trời gần như không tối. Người ta ra bờ sông đi dạo suốt đêm dưới ánh sáng nhàn nhạt."
+  when: 'territory == "russia" && residence == "urban" && age >= 12'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đi bộ dọc bờ sông đến lúc trời hừng lên. Một đêm mà thời gian như ngừng trôi."
+      effects: { happiness: 2 }
+    - weight: 1
+      text: "Trời sáng hoài làm bạn khó ngủ, hôm sau uể oải, nhưng vẫn thấy không hối tiếc."
+      effects: { health: -1, happiness: 1 }
+
+- id: auto_place_russia_mushrooms
+  status: draft
+  scene: [village, day, autumn, fog]
+  title: "Đi hái nấm trong rừng"
+  text: "Sau trận mưa thu, nấm mọc đầy dưới những gốc bạch dương và thông. Cả nhà đeo giỏ vào rừng từ tờ mờ sáng."
+  when: 'territory == "russia" && residence == "rural" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Giỏ của bạn đầy nấm tươi, đủ muối và phơi dùng cả mùa đông. Bạn đi bộ mệt nhưng vui."
+      effects: { happiness: 1, health: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn lạc đường trong rừng sương mù, đến chiều tối mới tìm được lối về."
+      effects: { health: -1, happiness: -1 }
+
+- id: auto_place_russia_blizzard
+  status: draft
+  scene: [city, night, winter, snow]
+  title: "Bão tuyết"
+  text: "Tuyết rơi như trút suốt đêm, gió cuốn thành những cột trắng giữa phố. Sáng ra, cửa nhà bị tuyết lấp đến nửa."
+  when: 'territory == "russia" && residence == "urban" && age >= 10'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn cùng hàng xóm xúc tuyết mở lối đi, nói chuyện rôm rả. Công việc nặng lại thành vui."
+      effects: { relations: 1, health: -1 }
+    - weight: 1
+      bad: true
+      text: "Đường bị tuyết chặn, bạn không thể đi làm mấy ngày liền."
+      effects: { happiness: -1 }
+
+- id: auto_place_russia_dacha_summer
+  status: draft
+  scene: [village, day, summer, clear]
+  title: "Mùa hè ở nhà vườn ngoại ô"
+  text: "Mùa nóng, người thành phố kéo nhau ra ngoại ô, chăm vườn cà chua và dưa chuột nhỏ. Chiều xuống, cả nhà uống trà bên hiên."
+  when: 'territory == "russia" && residence == "urban" && year >= 1950 && age >= 10'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn xới đất, tưới rau, rồi nghỉ chân bên hiên. Mấy ngày yên tĩnh trôi qua dễ chịu."
+      effects: { happiness: 2, health: 1 }
+    - weight: 1
+      text: "Muỗi nhiều đến nỗi bạn không ngủ nổi, nhưng mẻ rau đầu mùa làm bạn vui lại."
+      effects: { happiness: 1, health: -1 }
+
+# -------------------------------------------------------------------------- uk
+- id: auto_place_uk_london_fog
+  status: draft
+  scene: [western_street, day, winter, fog]
+  title: "Sương mù London"
+  text: "Sương vàng đặc quánh phủ kín thành phố, đèn đường chỉ còn là những quầng nhạt. Người đi bộ lần theo tường để khỏi lạc."
+  when: 'territory == "uk" && residence == "urban" && year >= 1850 && year <= 1965 && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đi chậm, dò từng bước và về đến nhà an toàn. Cả phố chẳng ai nói to."
+      effects: { happiness: -1 }
+    - weight: 2
+      bad: true
+      text: "Khói sương làm ngực bạn nặng và ho nhiều ngày liền."
+      effects: { health: -2 }
+
+- id: auto_place_uk_bank_holiday_rain
+  status: draft
+  scene: [western_street, day, summer, rain]
+  title: "Ngày nghỉ lễ đầy mưa"
+  text: "Cả nhà đã hẹn đi chơi ngoài trời, nhưng sáng ra mưa xối xả. Người ta đành ngồi trong nhà pha trà và đoán thời tiết."
+  when: 'territory == "uk" && age >= 8 && year >= 1875'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ngồi bên cửa sổ cùng ấm trà, chơi bài cùng mọi người. Hóa ra ngày mưa cũng ấm áp."
+      effects: { happiness: 1, relations: 1 }
+    - weight: 1
+      text: "Bạn không chịu thua mưa, cứ đi dạo vậy. Về nhà ướt sũng nhưng thấy sảng khoái."
+      effects: { health: -1, happiness: 1 }
+
+- id: auto_place_uk_bonfire_night
+  status: draft
+  scene: [western_street, night, autumn, clear]
+  title: "Đêm đốt lửa Guy Fawkes"
+  text: "Đầu tháng Mười Một, cả phố đốt lửa trại và bắn pháo hoa nhỏ. Trẻ con đi quanh xin xu, đốt hình nộm rơm."
+  when: 'territory == "uk" && age >= 6'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đứng sưởi bên đống lửa, ăn khoai nướng nóng hổi cùng hàng xóm. Một đêm vui."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Tàn lửa bắn vào tay áo làm bạn bỏng nhẹ. May mà có người dập kịp."
+      effects: { health: -1 }
+
+- id: auto_place_uk_harvest_fair
+  status: draft
+  scene: [village, day, autumn, clear, market_stall]
+  title: "Hội mùa gặt ở làng quê"
+  text: "Cuối thu, làng mở hội mùa gặt. Người ta thi bánh nướng, thi rau củ khổng lồ, rồi cùng ăn tối trong sảnh nhà thờ."
+  when: 'territory == "uk" && residence == "rural" && age >= 6'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ăn no rồi ngồi nghe hát đến muộn. Cả làng như một nhà lớn."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Bạn thua cuộc thi bánh nhưng được người ta mách cho một công thức hay."
+      effects: { knowledge: 1 }
+
+- id: auto_place_uk_snow_week
+  status: draft
+  scene: [western_street, day, winter, snow]
+  title: "Tuần tuyết rơi"
+  text: "Tuyết hiếm khi dày như thế ở đảo quốc này. Tàu xe ngừng chạy, trẻ con ném tuyết khắp ngõ."
+  when: 'territory == "uk" && age >= 6'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn cùng đám trẻ trong xóm dựng một người tuyết bên đường. Cả ngày cười vang."
+      effects: { happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị trượt chân trên lớp băng và đau mấy ngày."
+      effects: { health: -2 }
+
+- id: auto_place_uk_seaside_day
+  status: draft
+  scene: [western_street, day, summer, clear]
+  title: "Một ngày ra biển"
+  text: "Một ngày hiếm hoi nắng đẹp, cả nhà ngồi tàu ra bờ biển. Bãi cuội lạnh buốt, nhưng ai cũng ăn kem và đi chân trần."
+  when: 'territory == "uk" && age >= 6 && year >= 1860'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ngâm chân dưới nước lạnh, cười đến rúm cả vai. Cả ngày sảng khoái."
+      effects: { happiness: 2, health: 1 }
+    - weight: 1
+      bad: true
+      text: "Nắng không nhiều như bạn nghĩ, mây kéo đến nhanh và gió đẩy cả nhà vào quán trú tạm."
+      effects: { happiness: -1 }
+
+- id: auto_place_uk_christmas_market
+  status: draft
+  scene: [western_street, night, winter, clear, market]
+  title: "Phiên chợ Giáng sinh"
+  text: "Cuối năm, quảng trường dựng đầy quầy nhỏ treo đèn. Mùi rượu vang nóng và hạt dẻ nướng lan khắp lối đi."
+  when: 'territory == "uk" && residence == "urban" && age >= 10 && year >= 1990'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn mua mấy món quà nhỏ, nhâm nhi cốc đồ uống nóng giữa trời giá. Cuối năm thật dễ chịu."
+      effects: { happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Chợ quá đông, bạn bị chen lấn và tiêu hơi nhiều hơn dự định."
+      effects: { happiness: -1 }
+
+# ------------------------------------------------------------------------- usa
+- id: auto_place_usa_county_fair
+  status: draft
+  scene: [village, day, summer, clear, market_stall]
+  title: "Hội chợ quận"
+  text: "Cuối hè, hội chợ quận mở cửa: thi bò, thi bánh, vòng đu quay nhỏ và mùi bắp rang bơ lan khắp bãi."
+  when: 'territory == "usa" && residence == "rural" && age >= 6'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đi hết các quầy, ăn bắp nướng và ngồi vòng đu quay. Về nhà mệt lử nhưng vui."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn tiêu quá tay vào mấy trò may rủi mà chẳng được gì."
+      effects: { happiness: -1 }
+
+- id: auto_place_usa_thanksgiving
+  status: draft
+  scene: [western_street, day, autumn, clear, hearth]
+  title: "Bữa tối lễ Tạ ơn"
+  text: "Cuối tháng Mười Một, bàn ăn nhà nào cũng bày gà tây, khoai và bánh bí đỏ. Họ hàng từ xa tìm về đông đủ."
+  when: 'territory == "usa" && age >= 6'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ngồi giữa người thân, nghe chuyện cũ chuyện mới. Bữa cơm kéo dài hơn dự định."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Câu chuyện về chính trị làm bàn ăn hơi căng thẳng, nhưng bánh bí đỏ cứu cả bữa."
+      effects: { happiness: 1, relations: -1 }
+
+- id: auto_place_usa_prairie_blizzard
+  status: draft
+  scene: [village, day, winter, snow]
+  title: "Bão tuyết trên đồng cỏ"
+  text: "Gió lạnh từ phương Bắc cuốn tuyết trắng xóa suốt ba ngày. Đường bị chặn, trang trại nằm lọt giữa biển trắng."
+  when: 'territory == "usa" && residence == "rural" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Cả nhà ở trong bếp, nhóm lửa, đọc sách và kể chuyện. Khi bão tan, ai cũng khỏe mạnh."
+      effects: { relations: 1, happiness: 1 }
+    - weight: 2
+      bad: true
+      text: "Bạn phải ra chuồng cho gia súc ăn giữa gió lạnh, bị tê cóng ngón tay mấy ngày."
+      effects: { health: -2 }
+
+- id: auto_place_usa_tornado_warning
+  status: draft
+  scene: [village, day, spring, rain]
+  title: "Còi báo lốc xoáy"
+  text: "Bầu trời chuyển sang màu xanh xám, còi báo động rú lên từ xa. Cả nhà vội chạy xuống hầm trú ẩn."
+  when: 'territory == "usa" && residence == "rural" && age >= 8'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Lốc xoáy đi qua cách vài dặm. Bạn bước lên khỏi hầm, thấy nhà vẫn nguyên và thở phào."
+      effects: { happiness: -1, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Lốc cuốn tung mái kho sau nhà và làm gãy mấy cây lớn. Bạn mất nhiều ngày dọn dẹp."
+      effects: { happiness: -2, health: -1 }
+
+- id: auto_place_usa_gulf_hurricane
+  status: draft
+  scene: [western_street, night, autumn, rain, flood]
+  title: "Bão lớn ở vùng vịnh"
+  text: "Đài báo bão cấp cao đang tiến vào đất liền. Người ta chất ván lên cửa sổ, đổ đầy bình nhiên liệu, rồi chờ."
+  when: 'territory == "usa" && age >= 10'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn và hàng xóm trú trong một tòa nhà chắc chắn, chia nhau đồ ăn. Bão tan, mọi người đều bình an."
+      effects: { relations: 1, health: -1 }
+    - weight: 1
+      bad: true
+      text: "Nước ngập tầng trệt, cuốn đi nhiều đồ đạc. Bạn mất nhiều tuần mới ổn định lại."
+      effects: { happiness: -2, health: -1 }
+
+- id: auto_place_usa_fourth_of_july
+  status: draft
+  scene: [western_street, night, summer, clear]
+  title: "Ngày Quốc khánh mùng Bốn tháng Bảy"
+  text: "Cả thị trấn kéo ra bãi cỏ trải chăn, nướng thịt, chờ pháo hoa. Ban nhạc phố thổi những bản diễu hành quen thuộc."
+  when: 'territory == "usa" && age >= 6'
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ngả lưng trên cỏ, ngước nhìn những chùm pháo hoa nở rộ. Đêm hè trọn vẹn."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Pháo hoa kéo dài đến khuya khiến bạn mệt, nhưng vẫn kịp ăn nốt miếng bánh."
+      effects: { happiness: 1, health: -1 }
+
+- id: auto_place_usa_fall_foliage
+  status: draft
+  scene: [village, day, autumn, clear]
+  title: "Mùa lá đỏ"
+  text: "Thu về, cả triền đồi phủ màu đỏ cam rực rỡ. Người ta ra ngoại ô chỉ để ngắm lá."
+  when: 'territory == "usa" && age >= 10'
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn dừng lại bên đường, nhìn màu lá cho đến lúc nắng tắt. Bạn thấy lòng nhẹ đi."
+      effects: { happiness: 2 }
+    - weight: 1
+      text: "Đường trơn vì lá rụng nên bạn đi chậm lại, và tình cờ gặp một quán cà phê nhỏ rất dễ thương."
+      effects: { happiness: 1, relations: 1 }

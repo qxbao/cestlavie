@@ -549,20 +549,23 @@ func TestSceneDescriptorProbe(t *testing.T) {
 		}
 		spRequireScenes(t, "trade", trade)
 		spRequireScenes(t, "study", study)
-		tt, st := after(trade), after(study)
-		onlyTrade, onlyStudy := 0, 0
-		for k := range tt {
-			if !st[k] {
-				onlyTrade++
+		// Each Pursuit's prop (content/scene_vocab.yml pursuit_props: trade → market_stall, study → desk) shows in more
+		// of that Life's years than in the other's. Cards may carry either prop too, so a token that appears in both
+		// Lives is normal; the Pursuit shows in how often it appears.
+		years := func(r spLifeRun, prop string) int {
+			n := 0
+			for _, y := range r.years {
+				if y.y.Age >= 18 && y.y.Age <= 30 && spTokens(y.scene)["="+prop] {
+					n++
+				}
 			}
+			return n
 		}
-		for k := range st {
-			if !tt[k] {
-				onlyStudy++
-			}
-		}
-		if onlyTrade == 0 || onlyStudy == 0 {
-			t.Fatalf("trade and study years must show different props:\ntrade %v\nstudy %v", spSorted(tt), spSorted(st))
+		tm, sm := years(trade, "market_stall"), years(study, "market_stall")
+		td, sd := years(trade, "desk"), years(study, "desk")
+		if tm <= sm || sd <= td {
+			t.Fatalf("each Pursuit's prop must show more in its own Life: market_stall trade %d / study %d, desk study %d / trade %d\ntrade %v\nstudy %v",
+				tm, sm, sd, td, spSorted(after(trade)), spSorted(after(study)))
 		}
 	})
 

@@ -1,0 +1,242 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Life-fact payoffs, second wave: draft. Coverage gap (content-coverage, `fact` dimension): each Life fact should be set
+# by at least one card and read by two or three.
+# - class_label (set by the 1953-56 land-reform history cards, read by none): three readers across the decades after.
+# - best_friend (read by two cards): the ENGINE sets and clears it (life.yml figures.kin.best_friend.fact), so no
+#   content card sets it here; one more reader only.
+# - in_care (set by care_self, read by in_care Moments): two more readers.
+# - asked_children (set by ask_children_help, cleared by help_cooldown_end): two more readers.
+# Every card is a draft: only a human approves.
+
+# class_label: the household was classed by status in the land reform -------------------------------------------------
+- id: fp2_class_label_school_form
+  status: draft
+  sensitive: true
+  title: "Mục thành phần gia đình"
+  text: "Đến mùa nhập học, nhà trường phát tờ khai cho con bạn. Trong tờ ấy có một ô ghi thành phần gia đình, và bạn biết ô đó vẫn mang dấu của những năm cải cách."
+  when: 'territory startsWith "vietnam" && facts.class_label && year >= 1957 && year <= 1990 && age >= 24 && age <= 55 && alive.child > 0 && home.children_here > 0'
+  scene: [desk, day]
+  weight: 6
+  once: true
+  choices:
+    - id: write_truth
+      label: "Điền đúng như giấy tờ cũ"
+      outcomes:
+        - weight: 3
+          text: "Bạn điền đúng từng chữ rồi nộp. Cô thu hồ sơ chỉ gật đầu và nhận cho con bạn vào lớp."
+          effects: { happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Người thu hồ sơ ngừng bút lâu hơn bình thường rồi mới nhận. Con bạn về nhà hỏi vì sao hôm ấy bạn im lặng suốt đường."
+          effects: { happiness: -2, relations: -1 }
+    - id: ask_clerk
+      label: "Hỏi cán bộ cách ghi cho đúng"
+      outcomes:
+        - weight: 2
+          text: "Cán bộ chỉ cho bạn từng dòng, giọng không nặng nhẹ. Tờ khai nộp xong mà bạn thấy bớt lo hơn dự tính."
+          effects: { knowledge: 1 }
+        - weight: 1
+          bad: true
+          text: "Cán bộ hỏi lại chuyện cũ của gia đình, và bạn phải đứng giải thích trước hàng người xếp sau."
+          effects: { happiness: -2, heat: 2 }
+    - id: tell_child
+      label: "Điền xong rồi kể cho con nghe chuyện gia đình"
+      outcomes:
+        - weight: 1
+          text: "Bạn kể ngắn gọn, không oán trách ai. Đứa con nghe xong, nắm tay bạn đi vào sân trường."
+          effects: { relations: 2, happiness: 1 }
+
+- id: fp2_class_label_job_form
+  status: draft
+  sensitive: true
+  title: "Bản lý lịch xin việc"
+  text: "Có chỗ nhận người làm, và bạn đủ sức cho việc ấy. Bản lý lịch đòi khai rõ gia đình thuộc thành phần nào, mà nhà bạn đã mang nhãn ấy từ thời cải cách."
+  when: 'territory startsWith "vietnam" && facts.class_label && year >= 1980 && year <= 1989 && age >= 18 && age <= 50'
+  scene: [desk]
+  weight: 6
+  once: true
+  choices:
+    - id: honest
+      label: "Khai đúng lý lịch"
+      outcomes:
+        - weight: 2
+          text: "Người xét hồ sơ đọc tới dòng ấy rồi lật sang tờ khác. Họ nhận bạn vì tay nghề, và không nhắc thêm gì."
+          effects: { money: 0.1, happiness: 1 }
+        - weight: 2
+          bad: true
+          text: "Hồ sơ của bạn bị xếp xuống cuối xấp giấy. Vị trí ấy được trao cho người có lý lịch sạch hơn."
+          effects: { happiness: -2, money: -0.05 }
+    - id: ask_helper
+      label: "Nhờ người quen có chữ giúp viết cho khéo"
+      outcomes:
+        - weight: 3
+          text: "Người quen viết lại bản khai gọn gàng, mỗi câu đều đúng sự thật và không thừa lời. Bạn đọc xong thấy mình như được nhìn bằng con mắt khác."
+          effects: { relations: 1, knowledge: 1 }
+    - id: go_own_way
+      label: "Bỏ chỗ ấy, tự làm ăn nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Bạn xếp tờ khai vào ngăn kéo và nhận làm lặt vặt quanh xóm. Tiền ít và thất thường, nhưng không ai hỏi bạn về giấy tờ."
+          effects: { happiness: 1, money: 0.05 }
+
+- id: fp2_class_label_reconcile
+  status: draft
+  sensitive: true
+  title: "Chuyện cũ được nhắc lại"
+  text: "Một người cùng làng, từng đứng trong đội cải cách năm nào, nhắn nhờ người đến thăm bạn. Họ đã già, và muốn nói điều mà bao năm nay không ai dám nhắc."
+  when: 'territory startsWith "vietnam" && facts.class_label && year >= 1990 && age >= 60'
+  scene: [hearth]
+  weight: 6
+  once: true
+  choices:
+    - id: receive
+      label: "Mời vào nhà, ngồi nghe hết"
+      outcomes:
+        - weight: 3
+          text: "Họ nói lời xin lỗi vụng về, tay run khi cầm tách trà. Bạn không tha thứ ngay, nhưng bạn thấy một gánh nặng lâu năm khẽ nhẹ đi."
+          effects: { happiness: 2, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Họ nhắc chuyện cũ, rồi quay sang tìm cách biện hộ. Bạn nghe đến hết, lòng nặng hơn lúc họ chưa đến."
+          effects: { happiness: -2 }
+    - id: short_talk
+      label: "Chỉ chào hỏi ngoài cổng"
+      outcomes:
+        - weight: 1
+          text: "Hai người đứng chuyện vài câu về thời tiết và mùa màng. Chuyện cũ không ai nhắc, nhưng cả hai đều hiểu."
+          effects: { relations: 1 }
+    - id: decline
+      label: "Nhắn lại rằng bạn chưa muốn gặp"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhờ người báo lại là mình chưa muốn gặp. Họ không trách, chỉ gửi tới một giỏ trái cây rồi đi."
+          effects: { happiness: -1 }
+
+# best_friend: set by the engine (kin.best_friend), read here ----------------------------------------------------------
+- id: fp2_best_friend_letter
+  status: draft
+  title: "Tin từ người bạn thân"
+  text: "Người bạn thân từ hồi trẻ báo cho bạn một tin: có việc trọng đại sắp đến với nhà họ, và họ muốn bạn có mặt. Hai người vẫn là chỗ dựa của nhau, dù đường đời đã tách hai ngả."
+  when: 'age >= 22 && age <= 70 && facts.best_friend && alive.friend > 0 && kin.estranged.friend == 0'
+  scene: [hearth]
+  weight: 4
+  once: true
+  choices:
+    - id: go
+      label: "Thu xếp để đến cùng họ"
+      outcomes:
+        - weight: 3
+          text: "Bạn gác việc đến sớm một ngày, giúp bày biện và ngồi nói chuyện đến khuya. Hôm ấy hai người nhắc lại nhiều chuyện cũ mà cười quên cả mệt."
+          effects: { happiness: 2, relations: 2 }
+        - weight: 1
+          bad: true
+          text: "Đường xa và việc nhà dồn dập, bạn đến muộn gần hết buổi. Họ vẫn mừng ra mặt, còn bạn tự thấy mình có lỗi."
+          effects: { relations: 1, happiness: -1 }
+    - id: send_gift
+      label: "Gửi quà và lời chúc"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhờ người đem quà đến cùng một bức thư ngắn. Họ nhắn lại rằng đã đọc đi đọc lại nhiều lần."
+          effects: { relations: 1, money: -0.02 }
+
+# in_care: a Life in a care home ---------------------------------------------------------------------------------------
+- id: fp2_care_new_neighbour
+  status: draft
+  title: "Người ở phòng bên"
+  text: "Một người mới dọn vào phòng bên, ít nói và hay ngồi một mình ngoài hành lang. Nhìn dáng ngồi ấy, bạn nhớ lại những ngày mình mới đến viện."
+  when: 'age >= 65 && facts.in_care'
+  scene: [hearth]
+  weight: 6
+  once: true
+  choices:
+    - id: sit_with
+      label: "Mang ghế ra ngồi cùng"
+      outcomes:
+        - weight: 3
+          text: "Bạn ngồi cạnh mà không hỏi gì nhiều. Đến chiều người ấy bắt đầu kể về quê cũ, còn bạn lắng nghe."
+          effects: { happiness: 1, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Người ấy chỉ gật đầu rồi đứng dậy vào phòng. Bạn ngồi thêm một lúc, rồi cũng thôi."
+          effects: { happiness: -1 }
+    - id: leave_be
+      label: "Để người ấy yên, chào từ xa"
+      outcomes:
+        - weight: 1
+          text: "Bạn cười chào rồi đi qua. Vài hôm sau người ấy tự bước sang gõ cửa phòng bạn."
+          effects: { relations: 1 }
+
+- id: fp2_care_family_visit_day
+  status: draft
+  title: "Ngày thăm ở viện"
+  text: "Hôm nay viện cho người nhà vào thăm cả buổi. Hành lang náo nhiệt hơn thường lệ, và bạn ngồi ở chỗ quen chờ xem có ai đến tìm mình."
+  when: 'age >= 65 && facts.in_care && (alive.child > 0 || alive.sibling > 0 || alive.friend > 0)'
+  scene: [hearth]
+  weight: 6
+  once: true
+  choices:
+    - id: wait_room
+      label: "Ngồi chờ ở phòng khách chung"
+      outcomes:
+        - weight: 3
+          text: "Có người đến thật. Họ mang theo món bạn thích và ở lại đến khi trời xế chiều."
+          effects: { happiness: 2, relations: 1 }
+        - weight: 1
+          bad: true
+          text: "Đến cuối buổi vẫn chưa có ai bước vào. Bạn tự nhủ ai cũng có việc riêng rồi quay về phòng."
+          effects: { happiness: -2 }
+    - id: write_note
+      label: "Viết lời nhắn nhờ người khác chuyển"
+      outcomes:
+        - weight: 1
+          text: "Bạn viết vài dòng bằng nét chữ đã run, nhờ nhân viên gửi đi. Vài ngày sau có hồi âm ngắn gọn, đủ làm bạn vui cả tuần."
+          effects: { relations: 1, happiness: 1 }
+
+# asked_children: a recent request for help ----------------------------------------------------------------------------
+- id: fp2_asked_children_visit
+  status: draft
+  title: "Các con ghé thăm"
+  text: "Từ hôm bạn ngỏ lời nhờ các con, nhà ai cũng ghé qua nhiều hơn. Bữa cơm hôm nay có đủ mặt, nhưng chuyện tiền bạc vẫn nằm đâu đó giữa bàn."
+  when: 'age >= 55 && facts.asked_children && grown_children > 0 && kin.estranged.child == 0'
+  scene: [hearth]
+  weight: 6
+  once: true
+  choices:
+    - id: speak_plain
+      label: "Nói thẳng bạn biết ơn và còn cần gì"
+      outcomes:
+        - weight: 3
+          text: "Bạn nói gọn, không vòng vo. Các con nhìn nhau rồi bàn luôn cách chia việc, và bữa cơm kết thúc nhẹ nhàng."
+          effects: { relations: 2, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Một người con nói thẳng rằng mình đang cố hết sức. Cả bàn im bặt, và bạn thấy mình đã lỡ lời."
+          effects: { relations: -1, happiness: -1 }
+    - id: keep_quiet
+      label: "Không nhắc gì, chỉ gắp thêm món cho các con"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ cho bữa cơm êm ả. Ai cũng hiểu điều bạn không nói, và không ai làm bạn khó xử."
+          effects: { relations: 1 }
+
+- id: fp2_asked_children_return
+  status: draft
+  title: "Lời hứa của con"
+  text: "Một người con tìm đến riêng bạn, đặt trước mặt bạn một phong bì và nói đó là phần mình góp cho những năm tới. Họ không để bạn kịp từ chối."
+  when: 'age >= 55 && facts.asked_children && grown_children > 0 && kin.estranged.child == 0 && child_bond >= 40'
+  scene: [hearth, envelope]
+  weight: 5
+  once: true
+  choices:
+    - id: accept
+      label: "Nhận và cảm ơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận lấy, nói lời cảm ơn mà giọng nghẹn lại. Từ nay bạn bớt lo mỗi lần nghĩ đến mùa đông sắp tới."
+          effects: { money: 0.15, relations: 1, happiness: 1 }
+    - id: take_half
+      label: "Nhận một nửa, bảo con giữ phần còn lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn chia đôi phong bì, trả lại một nửa và dặn đứa con lo cho gia đình trước. Nó cười, nhưng mắt đỏ hoe."
+          effects: { money: 0.08, relations: 2 }

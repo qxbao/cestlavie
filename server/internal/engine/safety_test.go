@@ -133,7 +133,9 @@ func TestGentleSettingRemovesHeavyScenes(t *testing.T) {
 	heavy := func(lines []engine.Entry) int {
 		n := 0
 		for _, e := range lines {
-			if len(e.Heavy) > 0 {
+			// The death line carries the tags of its cause (safety.yml death_heavy) so the help-line box shows
+			// beside it; a death is not a scene the setting can leave out, so it is not counted.
+			if len(e.Heavy) > 0 && e.EventID != "death" {
 				n++
 			}
 		}
