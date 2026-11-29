@@ -26,6 +26,9 @@ type InvestmentView struct {
 	Autos      []AutoView      // the recurring spends the player can switch on
 	MaxStakes  int             // businesses a Life can hold at once
 	Pending    *Decision
+	// HomeItems are what the Life's home has now, in a fixed order: electricity, a bank account and the appliances
+	// and links of the material world (shown under "Những thứ bạn có").
+	HomeItems []string
 }
 
 // BusinessHolding is a business the Life holds. Actions (view only) are what can be done with it now.
@@ -88,6 +91,10 @@ type SpendOption struct {
 	// JobSearch marks the row that starts the job search; Taken shows it as already done this year (it is then
 	// not available: the search runs once a year, from this row or the "Tìm việc" button).
 	JobSearch, Taken bool
+	// Shortfall is what the Life's savings lack for the price of an unaffordable row (0 otherwise); Confirm asks
+	// the player for a second press (content `confirm`).
+	Shortfall float64
+	Confirm   bool
 }
 
 type investment struct {
@@ -135,7 +142,7 @@ func investmentAction(year int, kind, id string) string {
 
 func (l *Life) Investments() InvestmentView {
 	view := InvestmentView{Hobbies: slices.Clone(l.investment.hobbies), Habits: slices.Clone(l.investment.habits),
-		Pending: l.investment.decision, MaxStakes: l.c.Investment.BusinessRules.MaxStakes}
+		Pending: l.investment.decision, MaxStakes: l.c.Investment.BusinessRules.MaxStakes, HomeItems: l.HomeItems()}
 	for _, holding := range l.investment.assets {
 		view.Assets = append(view.Assets, AssetHolding{
 			ID: holding.def.ID, Title: holding.def.Title, Transport: holding.def.Transport, Value: holding.value,
@@ -165,10 +172,14 @@ func (l *Life) investmentOptions() []SpendOption {
 	env := l.investmentEnv()
 	var options []SpendOption
 	add := func(kind, id, title string, price float64, dark bool, risk string, affordable bool, effects content.Effects) *SpendOption {
-		options = append(options, SpendOption{
+		o := SpendOption{
 			ID: id, ChoiceID: investmentAction(env.Year, kind, id), Kind: kind, Title: title,
 			Price: price, Dark: dark, Risk: risk, Affordable: affordable, Effects: exactEffects(effects),
-		})
+		}
+		if !affordable && price > l.money.Savings {
+			o.Shortfall = price - max(0, l.money.Savings)
+		}
+		options = append(options, o)
 		return &options[len(options)-1]
 	}
 	lender := l.businessLender()
@@ -189,7 +200,7 @@ func (l *Life) investmentOptions() []SpendOption {
 		if def.Available(env) && (taken || l.canSpend(def)) {
 			price := def.Price * l.market.medianIncome
 			o := add("spend", def.ID, def.Title, price, def.Dark, def.Risk, l.money.Savings >= price && !taken, def.Effects)
-			o.Hint, o.Plan, o.JobSearch, o.Taken = def.Hint, def.Plan != nil, def.JobSearch, taken
+			o.Hint, o.Plan, o.JobSearch, o.Taken, o.Confirm = def.Hint, def.Plan != nil, def.JobSearch, taken, def.Confirm
 			if def.Group != "" {
 				for _, g := range c.SpendGroups {
 					if g.ID == def.Group {

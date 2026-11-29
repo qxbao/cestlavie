@@ -74,7 +74,7 @@ const movedResidence = {
 };
 const moveSpend = {
   id: "move_vietnam_south", choiceId: "invest:1902:spend:move_vietnam_south", kind: "spend",
-  title: "Chuyển vào miền Nam", price: { nominal: 10, real: 40 }, affordable: true,
+  title: "Chuyển vào miền Nam", price: { nominal: 10, real: 40 }, affordable: true, confirm: true,
 };
 const investments = {
   assets: [], businesses: [], hobbies: [], habits: [],
@@ -514,6 +514,9 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(feed.getByText("Phần trên 3.000 đến 10.000 đơn vị tiền cũ được đổi theo tỷ lệ 1,5 đổi 1.")).toBeTruthy();
   expect(feed.getByText("Phần trên 10.000 đơn vị tiền cũ được đổi theo tỷ lệ 2 đổi 1.")).toBeTruthy();
   expect(screen.getByRole("region", { name: "Nghề nghiệp" }).textContent).toContain("Thợ cả");
+  // The year is 150 ms of real time: pause while setting the Focus and the Pursuit, as a player would, so a slow runner
+  // cannot start 1902 between the two and date them a year late.
+  fireEvent.click(screen.getByRole("button", { name: "Tạm dừng" }));
   const focus = within(screen.getByRole("group", { name: "Trọng tâm" })).getByRole("button", { name: /^Sức khỏe/ });
   fireEvent.click(focus);
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 0)); });
@@ -525,6 +528,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   fireEvent.click(within(picker).getByRole("radio", { name: /Buôn bán/ }));
   fireEvent.click(within(picker).getByRole("button", { name: "Tiếp tục" }));
   fireEvent.click(within(picker).getByRole("button", { name: "Xác nhận" }));
+  fireEvent.click(within(screen.getByRole("banner")).getByRole("button", { name: "Tiếp tục" }));
 
   const skip = screen.getByRole<HTMLButtonElement>("button", { name: "Đến quyết định tiếp theo" });
   await waitFor(() => expect(skip.disabled).toBe(false));

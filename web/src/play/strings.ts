@@ -144,6 +144,17 @@ export const play = {
     livesWithParents: "Vẫn sống cùng bố mẹ",
     lastYear: (amount: string) => `Tài sản ròng năm qua: ${amount}`,
     holdings: "Những thứ bạn có",
+    /** What the home has (InvestmentView.home_items), listed after the holdings. */
+    homeItems: {
+      electricity: "nhà có điện",
+      tv: "ti vi",
+      fridge: "tủ lạnh",
+      computer: "máy tính",
+      landline: "điện thoại bàn",
+      mobile: "điện thoại di động",
+      internet: "mạng internet",
+      bank: "tài khoản ngân hàng",
+    } as Record<string, string>,
     savingsItem: (amount: string) => `tiền để dành ${amount}`,
     debtItem: (amount: string) => `nợ ${amount}`,
     howCalculated: "Số tiền được tính thế nào?",

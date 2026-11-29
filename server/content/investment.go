@@ -230,6 +230,9 @@ type Spend struct {
 	// AutoEvery makes the spend one the player can set to repeat every that many years (0 = never).
 	AutoEvery int    `yaml:"auto_every"`
 	MoveTo    string `yaml:"move_to"`
+	// Confirm asks for a second press before the spend goes through: a row that cannot be taken back (a move, a
+	// divorce filing).
+	Confirm bool `yaml:"confirm"`
 	// Residence moves the Life within its Territory: "urban" or "rural" (the spend is hidden while it already lives so).
 	Residence string `yaml:"residence"`
 	// Plan schedules a card for a later year (a row that promises "next year there will be a card").

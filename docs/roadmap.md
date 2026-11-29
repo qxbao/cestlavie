@@ -29,19 +29,14 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 
 **Known limits (backlog, from wave 2; re-checked 2026-11-29)**
 - **Schooling**
-  - An unaffordable Spend row is dimmed with "Chưa đủ tiền" but does not say how much is missing.
 - **Household**
   - `in_school` is a heuristic with no explicit enrolment fact.
 - **Illness**
   - Figures have no illness state, so grief is softened by age rather than by illness.
 - **Material world**
-  - Owned appliances are not yet shown in the money panel.
   - `material_item` in `tools/contentlint/wording.yml` (enforced) allows 76 unguarded cards: 19 of them are Moments nobody read one by one (e.g. `m_love_affair_secret`), and five cards text "nhắn tin" with no era guard (`abroad_remittance`, `secondary_gang`, `path_corrupt_w2_patron_return_favor`, `kin_reconcile_sibling`, the `love_affair` choice); reword them or guard them.
 - **Late life**
   - `retire_early` is still rare: 1.4% of Lives that reach 60 after wave 2 (savings bar 6 → 2 years, weight 6 → 12); its polity list and the savings most Lives hold keep it there.
-- **UI**
-  - The "Nhìn lại" child lines have no occupation or grandchildren, since child Lives are not simulated.
-  - The Spend second tap matches row ids by pattern; replace it with a content flag.
 - **Safety**
   - Every help-line number is unverified. Mental-health lines are missing for China, Russia and Vietnam, and sexual-violence lines for China, Russia, Vietnam and India.
   - The US assisted-dying shares are estimates.
@@ -102,6 +97,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - **Wave 2, content** (draft): `home_has` guards on events; re-education summons variants beyond military, civil and power backgrounds; a check of the land-reform majors per northern bucket; one or two interludes to lift Artist and daily-life pacing off the 2.0 floor; `retire_early` (needs fewer years of savings) and `migration_1954` (toward its historical share).
   Wave 2 done (2026-11-29): `home_has` guards on 26 events and 10 choices, and `material_item` in `wording.yml` now enforces them on events and Moments; `migration_1954_parish` (major, Catholic Lives of the North, draft) and `migration_1954_north_central` made major for Catholic Lives, so 5.9% / 7.5% of eligible northern Lives meet a 1954 card; `retire_early` from 0.05% to 1.4% of Lives that reach 60; five draft re-education cards (a relative summoned, writers/teachers/clergy called to declare, the South Central camp parcel); the land-reform majors stay one per bucket (the Rectification of Errors is the second half of the same arc, and a second major would compete with the porter-team major in 1953–54); two draft interludes for artist and daily. The guards tied gang and military at P90 (54.7), so `gang_grand_heist` wins a little more often and gives more Power (weight 2 → 2.15, power 45 → 48); `make balance-gates` passes.
 - **Wave 3, UI: folded into phase 9c** (user decision): the amount missing on an unaffordable Spend row, a content flag for the Spend second tap, owned appliances in the money panel, the "Nhìn lại" child lines left without occupation or grandchildren on purpose.
+  Wave 3 done (2026-11-29, ahead of 9c at the user's request): an unaffordable spend row says how much is missing (`shortfall` on Life and Afterlife spend options, deviation 44); the second tap reads the content flag `confirm` (the two Vietnamese moves and the divorce filing) instead of an id pattern; the money panel lists the home's items (`home_items`: electricity, appliances, links, a bank account); the "Nhìn lại" child lines stay without occupation or grandchildren on purpose (deviation 40).
 - **Wave 4, the user only**: verify the help lines and fill the missing ones, the US assisted-dying shares and the four Vietnam history figures. The welcome contract stays without the dropped line (user decision, 2026-11-29).
 - **Wave 5, opens phase 10**: saves strand on content changes. Decision (user, 2026-11-29): the content version changes only when behavior changes (display-only edits keep it), and the binary keeps the last N behavior versions so older saves still replay; written up as an ADR before the work. Rebirth into one's own lineage and the Rebirth Gate heir gap go in the same wave.
 

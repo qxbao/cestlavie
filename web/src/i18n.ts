@@ -292,6 +292,7 @@ export const vi = {
     waysOfLiving: "Lối sống",
     noOptions: "Hiện chưa có khoản nào để chi.",
     unaffordable: "Chưa đủ tiền",
+    shortBy: (amount: string) => `Chưa đủ tiền, còn thiếu ${amount}`,
     spendError: "Giao dịch chưa thực hiện được. Bạn thử lại sau.",
     actions: {
       asset: "Mua của cải",

@@ -45,6 +45,7 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
     ...(money.savings && money.savings.nominal > 0 ? [m.savingsItem(compactMoney(money.savings.nominal, unit))] : []),
     ...(money.debt && money.debt.nominal > 0 ? [m.debtItem(compactMoney(money.debt.nominal, unit))] : []),
     ...assets.map((asset) => asset.title),
+    ...(investments?.homeItems ?? []).flatMap((id) => (m.homeItems[id] ? [m.homeItems[id]] : [])),
   ];
   return (
     <section aria-label={v.title} className="panel p-4">

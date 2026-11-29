@@ -759,6 +759,7 @@ type AfterlifeSpendOption struct {
 	Kind          string                 `protobuf:"bytes,4,opt,name=kind,proto3" json:"kind,omitempty"`
 	Price         int64                  `protobuf:"varint,5,opt,name=price,proto3" json:"price,omitempty"`
 	Affordable    bool                   `protobuf:"varint,6,opt,name=affordable,proto3" json:"affordable,omitempty"`
+	Shortfall     int64                  `protobuf:"varint,7,opt,name=shortfall,proto3" json:"shortfall,omitempty"` // what the Afterlife Money lacks for the price (0 when affordable)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -833,6 +834,13 @@ func (x *AfterlifeSpendOption) GetAffordable() bool {
 		return x.Affordable
 	}
 	return false
+}
+
+func (x *AfterlifeSpendOption) GetShortfall() int64 {
+	if x != nil {
+		return x.Shortfall
+	}
+	return 0
 }
 
 type MoneyAmount struct {
@@ -1890,6 +1898,8 @@ type SpendOption struct {
 	Plan          bool                   `protobuf:"varint,15,opt,name=plan,proto3" json:"plan,omitempty"`                            // the row schedules a card for next year
 	JobSearch     bool                   `protobuf:"varint,16,opt,name=job_search,json=jobSearch,proto3" json:"job_search,omitempty"` // the row starts the job search, like the "Tìm việc" button of WorkView
 	Taken         bool                   `protobuf:"varint,17,opt,name=taken,proto3" json:"taken,omitempty"`                          // the row was already used this year (the job search runs once a year); show it disabled
+	Shortfall     *MoneyAmount           `protobuf:"bytes,18,opt,name=shortfall,proto3" json:"shortfall,omitempty"`                   // what the savings lack for the price of an unaffordable row (unset when affordable)
+	Confirm       bool                   `protobuf:"varint,19,opt,name=confirm,proto3" json:"confirm,omitempty"`                      // ask for a second press before the spend goes through (a move, a divorce filing)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2043,17 +2053,33 @@ func (x *SpendOption) GetTaken() bool {
 	return false
 }
 
+func (x *SpendOption) GetShortfall() *MoneyAmount {
+	if x != nil {
+		return x.Shortfall
+	}
+	return nil
+}
+
+func (x *SpendOption) GetConfirm() bool {
+	if x != nil {
+		return x.Confirm
+	}
+	return false
+}
+
 type InvestmentView struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Assets        []*AssetHolding        `protobuf:"bytes,1,rep,name=assets,proto3" json:"assets,omitempty"`
-	Businesses    []*BusinessHolding     `protobuf:"bytes,2,rep,name=businesses,proto3" json:"businesses,omitempty"`
-	Hobbies       []*HobbyHolding        `protobuf:"bytes,3,rep,name=hobbies,proto3" json:"hobbies,omitempty"`
-	Habits        []*HabitHolding        `protobuf:"bytes,4,rep,name=habits,proto3" json:"habits,omitempty"`
-	Options       []*SpendOption         `protobuf:"bytes,5,rep,name=options,proto3" json:"options,omitempty"`
-	Pending       *Decision              `protobuf:"bytes,6,opt,name=pending,proto3" json:"pending,omitempty"`                       // financing or quitting card
-	Lifestyle     []*LifestyleGroup      `protobuf:"bytes,7,rep,name=lifestyle,proto3" json:"lifestyle,omitempty"`                   // the settings of "Lối sống"
-	Autos         []*AutoSpend           `protobuf:"bytes,8,rep,name=autos,proto3" json:"autos,omitempty"`                           // recurring spends the player can switch on
-	MaxStakes     int32                  `protobuf:"varint,9,opt,name=max_stakes,json=maxStakes,proto3" json:"max_stakes,omitempty"` // businesses a Life can hold at once
+	state      protoimpl.MessageState `protogen:"open.v1"`
+	Assets     []*AssetHolding        `protobuf:"bytes,1,rep,name=assets,proto3" json:"assets,omitempty"`
+	Businesses []*BusinessHolding     `protobuf:"bytes,2,rep,name=businesses,proto3" json:"businesses,omitempty"`
+	Hobbies    []*HobbyHolding        `protobuf:"bytes,3,rep,name=hobbies,proto3" json:"hobbies,omitempty"`
+	Habits     []*HabitHolding        `protobuf:"bytes,4,rep,name=habits,proto3" json:"habits,omitempty"`
+	Options    []*SpendOption         `protobuf:"bytes,5,rep,name=options,proto3" json:"options,omitempty"`
+	Pending    *Decision              `protobuf:"bytes,6,opt,name=pending,proto3" json:"pending,omitempty"`                       // financing or quitting card
+	Lifestyle  []*LifestyleGroup      `protobuf:"bytes,7,rep,name=lifestyle,proto3" json:"lifestyle,omitempty"`                   // the settings of "Lối sống"
+	Autos      []*AutoSpend           `protobuf:"bytes,8,rep,name=autos,proto3" json:"autos,omitempty"`                           // recurring spends the player can switch on
+	MaxStakes  int32                  `protobuf:"varint,9,opt,name=max_stakes,json=maxStakes,proto3" json:"max_stakes,omitempty"` // businesses a Life can hold at once
+	// What the home has now, in a fixed order: electricity | tv | fridge | computer | landline | mobile | internet | bank.
+	HomeItems     []string `protobuf:"bytes,10,rep,name=home_items,json=homeItems,proto3" json:"home_items,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2149,6 +2175,13 @@ func (x *InvestmentView) GetMaxStakes() int32 {
 		return x.MaxStakes
 	}
 	return 0
+}
+
+func (x *InvestmentView) GetHomeItems() []string {
+	if x != nil {
+		return x.HomeItems
+	}
+	return nil
 }
 
 type ChoiceOption struct {
@@ -7830,7 +7863,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x0fAfterlifeIncome\x12\x1c\n" +
 	"\tofferings\x18\x01 \x01(\x03R\tofferings\x12\x12\n" +
 	"\x04role\x18\x02 \x01(\x03R\x04role\x12\x18\n" +
-	"\apursuit\x18\x03 \x01(\x03R\apursuit\"\xa3\x01\n" +
+	"\apursuit\x18\x03 \x01(\x03R\apursuit\"\xc1\x01\n" +
 	"\x14AfterlifeSpendOption\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\tchoice_id\x18\x02 \x01(\tR\bchoiceId\x12\x14\n" +
@@ -7839,7 +7872,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x05price\x18\x05 \x01(\x03R\x05price\x12\x1e\n" +
 	"\n" +
 	"affordable\x18\x06 \x01(\bR\n" +
-	"affordable\";\n" +
+	"affordable\x12\x1c\n" +
+	"\tshortfall\x18\a \x01(\x03R\tshortfall\";\n" +
 	"\vMoneyAmount\x12\x12\n" +
 	"\x04real\x18\x01 \x01(\x01R\x04real\x12\x18\n" +
 	"\anominal\x18\x02 \x01(\x01R\anominal\"\xfc\x02\n" +
@@ -7932,7 +7966,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\fHabitHolding\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x1a\n" +
-	"\baddicted\x18\x03 \x01(\bR\baddicted\"\xe0\x03\n" +
+	"\baddicted\x18\x03 \x01(\bR\baddicted\"\xb3\x04\n" +
 	"\vSpendOption\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\tchoice_id\x18\x02 \x01(\tR\bchoiceId\x12\x12\n" +
@@ -7956,7 +7990,9 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x04plan\x18\x0f \x01(\bR\x04plan\x12\x1d\n" +
 	"\n" +
 	"job_search\x18\x10 \x01(\bR\tjobSearch\x12\x14\n" +
-	"\x05taken\x18\x11 \x01(\bR\x05taken\"\xde\x03\n" +
+	"\x05taken\x18\x11 \x01(\bR\x05taken\x127\n" +
+	"\tshortfall\x18\x12 \x01(\v2\x19.cestlavie.v1.MoneyAmountR\tshortfall\x12\x18\n" +
+	"\aconfirm\x18\x13 \x01(\bR\aconfirm\"\xfd\x03\n" +
 	"\x0eInvestmentView\x122\n" +
 	"\x06assets\x18\x01 \x03(\v2\x1a.cestlavie.v1.AssetHoldingR\x06assets\x12=\n" +
 	"\n" +
@@ -7969,7 +8005,10 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\tlifestyle\x18\a \x03(\v2\x1c.cestlavie.v1.LifestyleGroupR\tlifestyle\x12-\n" +
 	"\x05autos\x18\b \x03(\v2\x17.cestlavie.v1.AutoSpendR\x05autos\x12\x1d\n" +
 	"\n" +
-	"max_stakes\x18\t \x01(\x05R\tmaxStakes\"\x92\x02\n" +
+	"max_stakes\x18\t \x01(\x05R\tmaxStakes\x12\x1d\n" +
+	"\n" +
+	"home_items\x18\n" +
+	" \x03(\tR\thomeItems\"\x92\x02\n" +
 	"\fChoiceOption\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x12\x12\n" +
@@ -8647,151 +8686,152 @@ var file_cestlavie_v1_life_proto_depIdxs = []int32{
 	10,  // 24: cestlavie.v1.AutoSpend.price:type_name -> cestlavie.v1.MoneyAmount
 	10,  // 25: cestlavie.v1.SpendOption.price:type_name -> cestlavie.v1.MoneyAmount
 	25,  // 26: cestlavie.v1.SpendOption.effects:type_name -> cestlavie.v1.ChoiceEffect
-	13,  // 27: cestlavie.v1.InvestmentView.assets:type_name -> cestlavie.v1.AssetHolding
-	14,  // 28: cestlavie.v1.InvestmentView.businesses:type_name -> cestlavie.v1.BusinessHolding
-	20,  // 29: cestlavie.v1.InvestmentView.hobbies:type_name -> cestlavie.v1.HobbyHolding
-	21,  // 30: cestlavie.v1.InvestmentView.habits:type_name -> cestlavie.v1.HabitHolding
-	22,  // 31: cestlavie.v1.InvestmentView.options:type_name -> cestlavie.v1.SpendOption
-	26,  // 32: cestlavie.v1.InvestmentView.pending:type_name -> cestlavie.v1.Decision
-	17,  // 33: cestlavie.v1.InvestmentView.lifestyle:type_name -> cestlavie.v1.LifestyleGroup
-	19,  // 34: cestlavie.v1.InvestmentView.autos:type_name -> cestlavie.v1.AutoSpend
-	25,  // 35: cestlavie.v1.ChoiceOption.effects:type_name -> cestlavie.v1.ChoiceEffect
-	10,  // 36: cestlavie.v1.ChoiceOption.price:type_name -> cestlavie.v1.MoneyAmount
-	38,  // 37: cestlavie.v1.ChoiceOption.offer:type_name -> cestlavie.v1.JobOffer
-	24,  // 38: cestlavie.v1.Decision.choices:type_name -> cestlavie.v1.ChoiceOption
-	30,  // 39: cestlavie.v1.Decision.mortal:type_name -> cestlavie.v1.MortalView
-	27,  // 40: cestlavie.v1.Decision.picture:type_name -> cestlavie.v1.Picture
-	16,  // 41: cestlavie.v1.Decision.figures:type_name -> cestlavie.v1.ComparedAmount
-	28,  // 42: cestlavie.v1.Picture.figures:type_name -> cestlavie.v1.ScenePerson
-	29,  // 43: cestlavie.v1.Picture.soul:type_name -> cestlavie.v1.PictureSoul
-	33,  // 44: cestlavie.v1.MortalView.figure:type_name -> cestlavie.v1.Figure
-	14,  // 45: cestlavie.v1.Figure.inherited_businesses:type_name -> cestlavie.v1.BusinessHolding
-	10,  // 46: cestlavie.v1.JobOffer.pay:type_name -> cestlavie.v1.MoneyAmount
-	38,  // 47: cestlavie.v1.WorkView.offers:type_name -> cestlavie.v1.JobOffer
-	39,  // 48: cestlavie.v1.WorkView.credentials:type_name -> cestlavie.v1.CredentialView
-	41,  // 49: cestlavie.v1.WorkView.focus_options:type_name -> cestlavie.v1.FocusOption
-	25,  // 50: cestlavie.v1.FocusOption.effects:type_name -> cestlavie.v1.ChoiceEffect
-	47,  // 51: cestlavie.v1.Residence.facts:type_name -> cestlavie.v1.TerritoryFacts
-	43,  // 52: cestlavie.v1.Residence.history_notes:type_name -> cestlavie.v1.HistoryNote
-	44,  // 53: cestlavie.v1.TerritoryFacts.population:type_name -> cestlavie.v1.SourcedNumber
-	44,  // 54: cestlavie.v1.TerritoryFacts.life_expectancy:type_name -> cestlavie.v1.SourcedNumber
-	44,  // 55: cestlavie.v1.TerritoryFacts.gdp_per_capita:type_name -> cestlavie.v1.SourcedNumber
-	44,  // 56: cestlavie.v1.TerritoryFacts.urban_share:type_name -> cestlavie.v1.SourcedNumber
-	44,  // 57: cestlavie.v1.TerritoryFacts.gini:type_name -> cestlavie.v1.SourcedNumber
-	46,  // 58: cestlavie.v1.TerritoryFacts.faith_shares:type_name -> cestlavie.v1.FaithShare
-	45,  // 59: cestlavie.v1.TerritoryFacts.currency:type_name -> cestlavie.v1.SourcedName
-	45,  // 60: cestlavie.v1.TerritoryFacts.polity:type_name -> cestlavie.v1.SourcedName
-	3,   // 61: cestlavie.v1.Year.entries:type_name -> cestlavie.v1.Entry
-	26,  // 62: cestlavie.v1.Year.decision:type_name -> cestlavie.v1.Decision
-	1,   // 63: cestlavie.v1.Year.stats:type_name -> cestlavie.v1.Stats
-	95,  // 64: cestlavie.v1.Year.skills:type_name -> cestlavie.v1.Year.SkillsEntry
-	33,  // 65: cestlavie.v1.Year.figures:type_name -> cestlavie.v1.Figure
-	96,  // 66: cestlavie.v1.Year.realm_stats:type_name -> cestlavie.v1.Year.RealmStatsEntry
-	27,  // 67: cestlavie.v1.Year.picture:type_name -> cestlavie.v1.Picture
-	33,  // 68: cestlavie.v1.Year.living:type_name -> cestlavie.v1.Figure
-	12,  // 69: cestlavie.v1.Year.money:type_name -> cestlavie.v1.Money
-	8,   // 70: cestlavie.v1.Year.afterlife_income:type_name -> cestlavie.v1.AfterlifeIncome
-	9,   // 71: cestlavie.v1.Year.afterlife_spending:type_name -> cestlavie.v1.AfterlifeSpendOption
-	40,  // 72: cestlavie.v1.Year.work:type_name -> cestlavie.v1.WorkView
-	23,  // 73: cestlavie.v1.Year.investments:type_name -> cestlavie.v1.InvestmentView
-	42,  // 74: cestlavie.v1.Year.residence:type_name -> cestlavie.v1.Residence
-	34,  // 75: cestlavie.v1.Year.facts:type_name -> cestlavie.v1.LifeFact
-	50,  // 76: cestlavie.v1.RealmView.stats:type_name -> cestlavie.v1.RealmStat
-	52,  // 77: cestlavie.v1.GateView.options:type_name -> cestlavie.v1.GateOption
-	1,   // 78: cestlavie.v1.LifeView.stats:type_name -> cestlavie.v1.Stats
-	0,   // 79: cestlavie.v1.LifeView.status:type_name -> cestlavie.v1.LifeStatus
-	97,  // 80: cestlavie.v1.LifeView.skills:type_name -> cestlavie.v1.LifeView.SkillsEntry
-	35,  // 81: cestlavie.v1.LifeView.pursuits:type_name -> cestlavie.v1.PursuitInfo
-	33,  // 82: cestlavie.v1.LifeView.figures:type_name -> cestlavie.v1.Figure
-	36,  // 83: cestlavie.v1.LifeView.deeds:type_name -> cestlavie.v1.Deed
-	37,  // 84: cestlavie.v1.LifeView.legacy:type_name -> cestlavie.v1.Legacy
-	26,  // 85: cestlavie.v1.LifeView.pending:type_name -> cestlavie.v1.Decision
-	49,  // 86: cestlavie.v1.LifeView.judgment:type_name -> cestlavie.v1.Judgment
-	51,  // 87: cestlavie.v1.LifeView.realm:type_name -> cestlavie.v1.RealmView
-	53,  // 88: cestlavie.v1.LifeView.gate:type_name -> cestlavie.v1.GateView
-	54,  // 89: cestlavie.v1.LifeView.imprints:type_name -> cestlavie.v1.ImprintView
-	54,  // 90: cestlavie.v1.LifeView.arriving_imprint:type_name -> cestlavie.v1.ImprintView
-	31,  // 91: cestlavie.v1.LifeView.role:type_name -> cestlavie.v1.RoleView
-	32,  // 92: cestlavie.v1.LifeView.quests:type_name -> cestlavie.v1.QuestLogEntry
-	33,  // 93: cestlavie.v1.LifeView.living:type_name -> cestlavie.v1.Figure
-	55,  // 94: cestlavie.v1.LifeView.identity:type_name -> cestlavie.v1.Identity
-	12,  // 95: cestlavie.v1.LifeView.money:type_name -> cestlavie.v1.Money
-	7,   // 96: cestlavie.v1.LifeView.afterlife_money:type_name -> cestlavie.v1.AfterlifeMoney
-	9,   // 97: cestlavie.v1.LifeView.afterlife_spending:type_name -> cestlavie.v1.AfterlifeSpendOption
-	36,  // 98: cestlavie.v1.LifeView.afterlife_deeds:type_name -> cestlavie.v1.Deed
-	40,  // 99: cestlavie.v1.LifeView.work:type_name -> cestlavie.v1.WorkView
-	38,  // 100: cestlavie.v1.LifeView.occupations:type_name -> cestlavie.v1.JobOffer
-	39,  // 101: cestlavie.v1.LifeView.credential_catalogue:type_name -> cestlavie.v1.CredentialView
-	23,  // 102: cestlavie.v1.LifeView.investments:type_name -> cestlavie.v1.InvestmentView
-	42,  // 103: cestlavie.v1.LifeView.residence:type_name -> cestlavie.v1.Residence
-	34,  // 104: cestlavie.v1.LifeView.facts:type_name -> cestlavie.v1.LifeFact
-	57,  // 105: cestlavie.v1.LifeView.kept_moments:type_name -> cestlavie.v1.KeptMoment
-	58,  // 106: cestlavie.v1.LifeView.focus_years:type_name -> cestlavie.v1.FocusShare
-	57,  // 107: cestlavie.v1.StarMomentRequest.moment:type_name -> cestlavie.v1.KeptMoment
-	57,  // 108: cestlavie.v1.StarMomentResponse.kept_moments:type_name -> cestlavie.v1.KeptMoment
-	56,  // 109: cestlavie.v1.StartLifeResponse.life:type_name -> cestlavie.v1.LifeView
-	56,  // 110: cestlavie.v1.GetLifeResponse.life:type_name -> cestlavie.v1.LifeView
-	48,  // 111: cestlavie.v1.GetLifeResponse.years:type_name -> cestlavie.v1.Year
-	67,  // 112: cestlavie.v1.GetLifeResponse.choices:type_name -> cestlavie.v1.ChoiceTaken
-	3,   // 113: cestlavie.v1.ChoiceTaken.outcome:type_name -> cestlavie.v1.Entry
-	48,  // 114: cestlavie.v1.AdvanceResponse.years:type_name -> cestlavie.v1.Year
-	56,  // 115: cestlavie.v1.AdvanceResponse.life:type_name -> cestlavie.v1.LifeView
-	3,   // 116: cestlavie.v1.ChooseResponse.outcome:type_name -> cestlavie.v1.Entry
-	56,  // 117: cestlavie.v1.ChooseResponse.life:type_name -> cestlavie.v1.LifeView
-	48,  // 118: cestlavie.v1.SetPursuitResponse.years:type_name -> cestlavie.v1.Year
-	56,  // 119: cestlavie.v1.SetPursuitResponse.life:type_name -> cestlavie.v1.LifeView
-	56,  // 120: cestlavie.v1.ActOnWorkResponse.life:type_name -> cestlavie.v1.LifeView
-	48,  // 121: cestlavie.v1.ActOnWorkResponse.years:type_name -> cestlavie.v1.Year
-	3,   // 122: cestlavie.v1.ActOnWorkResponse.outcome:type_name -> cestlavie.v1.Entry
-	76,  // 123: cestlavie.v1.ListSoulsResponse.souls:type_name -> cestlavie.v1.SoulSummary
-	37,  // 124: cestlavie.v1.ChronicleLife.legacy:type_name -> cestlavie.v1.Legacy
-	55,  // 125: cestlavie.v1.ChronicleLife.identity:type_name -> cestlavie.v1.Identity
-	36,  // 126: cestlavie.v1.ChronicleLife.afterlife_deeds:type_name -> cestlavie.v1.Deed
-	82,  // 127: cestlavie.v1.ChronicleSoul.lives:type_name -> cestlavie.v1.ChronicleLife
-	57,  // 128: cestlavie.v1.ChronicleSoul.kept_moments:type_name -> cestlavie.v1.KeptMoment
-	83,  // 129: cestlavie.v1.GetChronicleResponse.souls:type_name -> cestlavie.v1.ChronicleSoul
-	82,  // 130: cestlavie.v1.GetSharedLifeResponse.chronicle:type_name -> cestlavie.v1.ChronicleLife
-	90,  // 131: cestlavie.v1.GetSharedLifeResponse.replay:type_name -> cestlavie.v1.SharedLifeReplay
-	1,   // 132: cestlavie.v1.SharedLifeReplay.stats:type_name -> cestlavie.v1.Stats
-	36,  // 133: cestlavie.v1.SharedLifeReplay.deeds:type_name -> cestlavie.v1.Deed
-	92,  // 134: cestlavie.v1.GetHelpLinesResponse.lines:type_name -> cestlavie.v1.HelpLine
-	61,  // 135: cestlavie.v1.LifeService.CreateGuestSoul:input_type -> cestlavie.v1.CreateGuestSoulRequest
-	63,  // 136: cestlavie.v1.LifeService.StartLife:input_type -> cestlavie.v1.StartLifeRequest
-	65,  // 137: cestlavie.v1.LifeService.GetLife:input_type -> cestlavie.v1.GetLifeRequest
-	68,  // 138: cestlavie.v1.LifeService.Advance:input_type -> cestlavie.v1.AdvanceRequest
-	70,  // 139: cestlavie.v1.LifeService.Choose:input_type -> cestlavie.v1.ChooseRequest
-	72,  // 140: cestlavie.v1.LifeService.SetPursuit:input_type -> cestlavie.v1.SetPursuitRequest
-	59,  // 141: cestlavie.v1.LifeService.StarMoment:input_type -> cestlavie.v1.StarMomentRequest
-	74,  // 142: cestlavie.v1.LifeService.ActOnWork:input_type -> cestlavie.v1.ActOnWorkRequest
-	77,  // 143: cestlavie.v1.LifeService.ListSouls:input_type -> cestlavie.v1.ListSoulsRequest
-	79,  // 144: cestlavie.v1.LifeService.DeleteSoul:input_type -> cestlavie.v1.DeleteSoulRequest
-	81,  // 145: cestlavie.v1.LifeService.RestartSoul:input_type -> cestlavie.v1.RestartSoulRequest
-	84,  // 146: cestlavie.v1.LifeService.GetChronicle:input_type -> cestlavie.v1.GetChronicleRequest
-	86,  // 147: cestlavie.v1.LifeService.CreateLifeShare:input_type -> cestlavie.v1.CreateLifeShareRequest
-	88,  // 148: cestlavie.v1.LifeService.GetSharedLife:input_type -> cestlavie.v1.GetSharedLifeRequest
-	91,  // 149: cestlavie.v1.LifeService.ReplaySharedLife:input_type -> cestlavie.v1.ReplaySharedLifeRequest
-	93,  // 150: cestlavie.v1.LifeService.GetHelpLines:input_type -> cestlavie.v1.GetHelpLinesRequest
-	62,  // 151: cestlavie.v1.LifeService.CreateGuestSoul:output_type -> cestlavie.v1.CreateGuestSoulResponse
-	64,  // 152: cestlavie.v1.LifeService.StartLife:output_type -> cestlavie.v1.StartLifeResponse
-	66,  // 153: cestlavie.v1.LifeService.GetLife:output_type -> cestlavie.v1.GetLifeResponse
-	69,  // 154: cestlavie.v1.LifeService.Advance:output_type -> cestlavie.v1.AdvanceResponse
-	71,  // 155: cestlavie.v1.LifeService.Choose:output_type -> cestlavie.v1.ChooseResponse
-	73,  // 156: cestlavie.v1.LifeService.SetPursuit:output_type -> cestlavie.v1.SetPursuitResponse
-	60,  // 157: cestlavie.v1.LifeService.StarMoment:output_type -> cestlavie.v1.StarMomentResponse
-	75,  // 158: cestlavie.v1.LifeService.ActOnWork:output_type -> cestlavie.v1.ActOnWorkResponse
-	78,  // 159: cestlavie.v1.LifeService.ListSouls:output_type -> cestlavie.v1.ListSoulsResponse
-	80,  // 160: cestlavie.v1.LifeService.DeleteSoul:output_type -> cestlavie.v1.DeleteSoulResponse
-	64,  // 161: cestlavie.v1.LifeService.RestartSoul:output_type -> cestlavie.v1.StartLifeResponse
-	85,  // 162: cestlavie.v1.LifeService.GetChronicle:output_type -> cestlavie.v1.GetChronicleResponse
-	87,  // 163: cestlavie.v1.LifeService.CreateLifeShare:output_type -> cestlavie.v1.CreateLifeShareResponse
-	89,  // 164: cestlavie.v1.LifeService.GetSharedLife:output_type -> cestlavie.v1.GetSharedLifeResponse
-	64,  // 165: cestlavie.v1.LifeService.ReplaySharedLife:output_type -> cestlavie.v1.StartLifeResponse
-	94,  // 166: cestlavie.v1.LifeService.GetHelpLines:output_type -> cestlavie.v1.GetHelpLinesResponse
-	151, // [151:167] is the sub-list for method output_type
-	135, // [135:151] is the sub-list for method input_type
-	135, // [135:135] is the sub-list for extension type_name
-	135, // [135:135] is the sub-list for extension extendee
-	0,   // [0:135] is the sub-list for field type_name
+	10,  // 27: cestlavie.v1.SpendOption.shortfall:type_name -> cestlavie.v1.MoneyAmount
+	13,  // 28: cestlavie.v1.InvestmentView.assets:type_name -> cestlavie.v1.AssetHolding
+	14,  // 29: cestlavie.v1.InvestmentView.businesses:type_name -> cestlavie.v1.BusinessHolding
+	20,  // 30: cestlavie.v1.InvestmentView.hobbies:type_name -> cestlavie.v1.HobbyHolding
+	21,  // 31: cestlavie.v1.InvestmentView.habits:type_name -> cestlavie.v1.HabitHolding
+	22,  // 32: cestlavie.v1.InvestmentView.options:type_name -> cestlavie.v1.SpendOption
+	26,  // 33: cestlavie.v1.InvestmentView.pending:type_name -> cestlavie.v1.Decision
+	17,  // 34: cestlavie.v1.InvestmentView.lifestyle:type_name -> cestlavie.v1.LifestyleGroup
+	19,  // 35: cestlavie.v1.InvestmentView.autos:type_name -> cestlavie.v1.AutoSpend
+	25,  // 36: cestlavie.v1.ChoiceOption.effects:type_name -> cestlavie.v1.ChoiceEffect
+	10,  // 37: cestlavie.v1.ChoiceOption.price:type_name -> cestlavie.v1.MoneyAmount
+	38,  // 38: cestlavie.v1.ChoiceOption.offer:type_name -> cestlavie.v1.JobOffer
+	24,  // 39: cestlavie.v1.Decision.choices:type_name -> cestlavie.v1.ChoiceOption
+	30,  // 40: cestlavie.v1.Decision.mortal:type_name -> cestlavie.v1.MortalView
+	27,  // 41: cestlavie.v1.Decision.picture:type_name -> cestlavie.v1.Picture
+	16,  // 42: cestlavie.v1.Decision.figures:type_name -> cestlavie.v1.ComparedAmount
+	28,  // 43: cestlavie.v1.Picture.figures:type_name -> cestlavie.v1.ScenePerson
+	29,  // 44: cestlavie.v1.Picture.soul:type_name -> cestlavie.v1.PictureSoul
+	33,  // 45: cestlavie.v1.MortalView.figure:type_name -> cestlavie.v1.Figure
+	14,  // 46: cestlavie.v1.Figure.inherited_businesses:type_name -> cestlavie.v1.BusinessHolding
+	10,  // 47: cestlavie.v1.JobOffer.pay:type_name -> cestlavie.v1.MoneyAmount
+	38,  // 48: cestlavie.v1.WorkView.offers:type_name -> cestlavie.v1.JobOffer
+	39,  // 49: cestlavie.v1.WorkView.credentials:type_name -> cestlavie.v1.CredentialView
+	41,  // 50: cestlavie.v1.WorkView.focus_options:type_name -> cestlavie.v1.FocusOption
+	25,  // 51: cestlavie.v1.FocusOption.effects:type_name -> cestlavie.v1.ChoiceEffect
+	47,  // 52: cestlavie.v1.Residence.facts:type_name -> cestlavie.v1.TerritoryFacts
+	43,  // 53: cestlavie.v1.Residence.history_notes:type_name -> cestlavie.v1.HistoryNote
+	44,  // 54: cestlavie.v1.TerritoryFacts.population:type_name -> cestlavie.v1.SourcedNumber
+	44,  // 55: cestlavie.v1.TerritoryFacts.life_expectancy:type_name -> cestlavie.v1.SourcedNumber
+	44,  // 56: cestlavie.v1.TerritoryFacts.gdp_per_capita:type_name -> cestlavie.v1.SourcedNumber
+	44,  // 57: cestlavie.v1.TerritoryFacts.urban_share:type_name -> cestlavie.v1.SourcedNumber
+	44,  // 58: cestlavie.v1.TerritoryFacts.gini:type_name -> cestlavie.v1.SourcedNumber
+	46,  // 59: cestlavie.v1.TerritoryFacts.faith_shares:type_name -> cestlavie.v1.FaithShare
+	45,  // 60: cestlavie.v1.TerritoryFacts.currency:type_name -> cestlavie.v1.SourcedName
+	45,  // 61: cestlavie.v1.TerritoryFacts.polity:type_name -> cestlavie.v1.SourcedName
+	3,   // 62: cestlavie.v1.Year.entries:type_name -> cestlavie.v1.Entry
+	26,  // 63: cestlavie.v1.Year.decision:type_name -> cestlavie.v1.Decision
+	1,   // 64: cestlavie.v1.Year.stats:type_name -> cestlavie.v1.Stats
+	95,  // 65: cestlavie.v1.Year.skills:type_name -> cestlavie.v1.Year.SkillsEntry
+	33,  // 66: cestlavie.v1.Year.figures:type_name -> cestlavie.v1.Figure
+	96,  // 67: cestlavie.v1.Year.realm_stats:type_name -> cestlavie.v1.Year.RealmStatsEntry
+	27,  // 68: cestlavie.v1.Year.picture:type_name -> cestlavie.v1.Picture
+	33,  // 69: cestlavie.v1.Year.living:type_name -> cestlavie.v1.Figure
+	12,  // 70: cestlavie.v1.Year.money:type_name -> cestlavie.v1.Money
+	8,   // 71: cestlavie.v1.Year.afterlife_income:type_name -> cestlavie.v1.AfterlifeIncome
+	9,   // 72: cestlavie.v1.Year.afterlife_spending:type_name -> cestlavie.v1.AfterlifeSpendOption
+	40,  // 73: cestlavie.v1.Year.work:type_name -> cestlavie.v1.WorkView
+	23,  // 74: cestlavie.v1.Year.investments:type_name -> cestlavie.v1.InvestmentView
+	42,  // 75: cestlavie.v1.Year.residence:type_name -> cestlavie.v1.Residence
+	34,  // 76: cestlavie.v1.Year.facts:type_name -> cestlavie.v1.LifeFact
+	50,  // 77: cestlavie.v1.RealmView.stats:type_name -> cestlavie.v1.RealmStat
+	52,  // 78: cestlavie.v1.GateView.options:type_name -> cestlavie.v1.GateOption
+	1,   // 79: cestlavie.v1.LifeView.stats:type_name -> cestlavie.v1.Stats
+	0,   // 80: cestlavie.v1.LifeView.status:type_name -> cestlavie.v1.LifeStatus
+	97,  // 81: cestlavie.v1.LifeView.skills:type_name -> cestlavie.v1.LifeView.SkillsEntry
+	35,  // 82: cestlavie.v1.LifeView.pursuits:type_name -> cestlavie.v1.PursuitInfo
+	33,  // 83: cestlavie.v1.LifeView.figures:type_name -> cestlavie.v1.Figure
+	36,  // 84: cestlavie.v1.LifeView.deeds:type_name -> cestlavie.v1.Deed
+	37,  // 85: cestlavie.v1.LifeView.legacy:type_name -> cestlavie.v1.Legacy
+	26,  // 86: cestlavie.v1.LifeView.pending:type_name -> cestlavie.v1.Decision
+	49,  // 87: cestlavie.v1.LifeView.judgment:type_name -> cestlavie.v1.Judgment
+	51,  // 88: cestlavie.v1.LifeView.realm:type_name -> cestlavie.v1.RealmView
+	53,  // 89: cestlavie.v1.LifeView.gate:type_name -> cestlavie.v1.GateView
+	54,  // 90: cestlavie.v1.LifeView.imprints:type_name -> cestlavie.v1.ImprintView
+	54,  // 91: cestlavie.v1.LifeView.arriving_imprint:type_name -> cestlavie.v1.ImprintView
+	31,  // 92: cestlavie.v1.LifeView.role:type_name -> cestlavie.v1.RoleView
+	32,  // 93: cestlavie.v1.LifeView.quests:type_name -> cestlavie.v1.QuestLogEntry
+	33,  // 94: cestlavie.v1.LifeView.living:type_name -> cestlavie.v1.Figure
+	55,  // 95: cestlavie.v1.LifeView.identity:type_name -> cestlavie.v1.Identity
+	12,  // 96: cestlavie.v1.LifeView.money:type_name -> cestlavie.v1.Money
+	7,   // 97: cestlavie.v1.LifeView.afterlife_money:type_name -> cestlavie.v1.AfterlifeMoney
+	9,   // 98: cestlavie.v1.LifeView.afterlife_spending:type_name -> cestlavie.v1.AfterlifeSpendOption
+	36,  // 99: cestlavie.v1.LifeView.afterlife_deeds:type_name -> cestlavie.v1.Deed
+	40,  // 100: cestlavie.v1.LifeView.work:type_name -> cestlavie.v1.WorkView
+	38,  // 101: cestlavie.v1.LifeView.occupations:type_name -> cestlavie.v1.JobOffer
+	39,  // 102: cestlavie.v1.LifeView.credential_catalogue:type_name -> cestlavie.v1.CredentialView
+	23,  // 103: cestlavie.v1.LifeView.investments:type_name -> cestlavie.v1.InvestmentView
+	42,  // 104: cestlavie.v1.LifeView.residence:type_name -> cestlavie.v1.Residence
+	34,  // 105: cestlavie.v1.LifeView.facts:type_name -> cestlavie.v1.LifeFact
+	57,  // 106: cestlavie.v1.LifeView.kept_moments:type_name -> cestlavie.v1.KeptMoment
+	58,  // 107: cestlavie.v1.LifeView.focus_years:type_name -> cestlavie.v1.FocusShare
+	57,  // 108: cestlavie.v1.StarMomentRequest.moment:type_name -> cestlavie.v1.KeptMoment
+	57,  // 109: cestlavie.v1.StarMomentResponse.kept_moments:type_name -> cestlavie.v1.KeptMoment
+	56,  // 110: cestlavie.v1.StartLifeResponse.life:type_name -> cestlavie.v1.LifeView
+	56,  // 111: cestlavie.v1.GetLifeResponse.life:type_name -> cestlavie.v1.LifeView
+	48,  // 112: cestlavie.v1.GetLifeResponse.years:type_name -> cestlavie.v1.Year
+	67,  // 113: cestlavie.v1.GetLifeResponse.choices:type_name -> cestlavie.v1.ChoiceTaken
+	3,   // 114: cestlavie.v1.ChoiceTaken.outcome:type_name -> cestlavie.v1.Entry
+	48,  // 115: cestlavie.v1.AdvanceResponse.years:type_name -> cestlavie.v1.Year
+	56,  // 116: cestlavie.v1.AdvanceResponse.life:type_name -> cestlavie.v1.LifeView
+	3,   // 117: cestlavie.v1.ChooseResponse.outcome:type_name -> cestlavie.v1.Entry
+	56,  // 118: cestlavie.v1.ChooseResponse.life:type_name -> cestlavie.v1.LifeView
+	48,  // 119: cestlavie.v1.SetPursuitResponse.years:type_name -> cestlavie.v1.Year
+	56,  // 120: cestlavie.v1.SetPursuitResponse.life:type_name -> cestlavie.v1.LifeView
+	56,  // 121: cestlavie.v1.ActOnWorkResponse.life:type_name -> cestlavie.v1.LifeView
+	48,  // 122: cestlavie.v1.ActOnWorkResponse.years:type_name -> cestlavie.v1.Year
+	3,   // 123: cestlavie.v1.ActOnWorkResponse.outcome:type_name -> cestlavie.v1.Entry
+	76,  // 124: cestlavie.v1.ListSoulsResponse.souls:type_name -> cestlavie.v1.SoulSummary
+	37,  // 125: cestlavie.v1.ChronicleLife.legacy:type_name -> cestlavie.v1.Legacy
+	55,  // 126: cestlavie.v1.ChronicleLife.identity:type_name -> cestlavie.v1.Identity
+	36,  // 127: cestlavie.v1.ChronicleLife.afterlife_deeds:type_name -> cestlavie.v1.Deed
+	82,  // 128: cestlavie.v1.ChronicleSoul.lives:type_name -> cestlavie.v1.ChronicleLife
+	57,  // 129: cestlavie.v1.ChronicleSoul.kept_moments:type_name -> cestlavie.v1.KeptMoment
+	83,  // 130: cestlavie.v1.GetChronicleResponse.souls:type_name -> cestlavie.v1.ChronicleSoul
+	82,  // 131: cestlavie.v1.GetSharedLifeResponse.chronicle:type_name -> cestlavie.v1.ChronicleLife
+	90,  // 132: cestlavie.v1.GetSharedLifeResponse.replay:type_name -> cestlavie.v1.SharedLifeReplay
+	1,   // 133: cestlavie.v1.SharedLifeReplay.stats:type_name -> cestlavie.v1.Stats
+	36,  // 134: cestlavie.v1.SharedLifeReplay.deeds:type_name -> cestlavie.v1.Deed
+	92,  // 135: cestlavie.v1.GetHelpLinesResponse.lines:type_name -> cestlavie.v1.HelpLine
+	61,  // 136: cestlavie.v1.LifeService.CreateGuestSoul:input_type -> cestlavie.v1.CreateGuestSoulRequest
+	63,  // 137: cestlavie.v1.LifeService.StartLife:input_type -> cestlavie.v1.StartLifeRequest
+	65,  // 138: cestlavie.v1.LifeService.GetLife:input_type -> cestlavie.v1.GetLifeRequest
+	68,  // 139: cestlavie.v1.LifeService.Advance:input_type -> cestlavie.v1.AdvanceRequest
+	70,  // 140: cestlavie.v1.LifeService.Choose:input_type -> cestlavie.v1.ChooseRequest
+	72,  // 141: cestlavie.v1.LifeService.SetPursuit:input_type -> cestlavie.v1.SetPursuitRequest
+	59,  // 142: cestlavie.v1.LifeService.StarMoment:input_type -> cestlavie.v1.StarMomentRequest
+	74,  // 143: cestlavie.v1.LifeService.ActOnWork:input_type -> cestlavie.v1.ActOnWorkRequest
+	77,  // 144: cestlavie.v1.LifeService.ListSouls:input_type -> cestlavie.v1.ListSoulsRequest
+	79,  // 145: cestlavie.v1.LifeService.DeleteSoul:input_type -> cestlavie.v1.DeleteSoulRequest
+	81,  // 146: cestlavie.v1.LifeService.RestartSoul:input_type -> cestlavie.v1.RestartSoulRequest
+	84,  // 147: cestlavie.v1.LifeService.GetChronicle:input_type -> cestlavie.v1.GetChronicleRequest
+	86,  // 148: cestlavie.v1.LifeService.CreateLifeShare:input_type -> cestlavie.v1.CreateLifeShareRequest
+	88,  // 149: cestlavie.v1.LifeService.GetSharedLife:input_type -> cestlavie.v1.GetSharedLifeRequest
+	91,  // 150: cestlavie.v1.LifeService.ReplaySharedLife:input_type -> cestlavie.v1.ReplaySharedLifeRequest
+	93,  // 151: cestlavie.v1.LifeService.GetHelpLines:input_type -> cestlavie.v1.GetHelpLinesRequest
+	62,  // 152: cestlavie.v1.LifeService.CreateGuestSoul:output_type -> cestlavie.v1.CreateGuestSoulResponse
+	64,  // 153: cestlavie.v1.LifeService.StartLife:output_type -> cestlavie.v1.StartLifeResponse
+	66,  // 154: cestlavie.v1.LifeService.GetLife:output_type -> cestlavie.v1.GetLifeResponse
+	69,  // 155: cestlavie.v1.LifeService.Advance:output_type -> cestlavie.v1.AdvanceResponse
+	71,  // 156: cestlavie.v1.LifeService.Choose:output_type -> cestlavie.v1.ChooseResponse
+	73,  // 157: cestlavie.v1.LifeService.SetPursuit:output_type -> cestlavie.v1.SetPursuitResponse
+	60,  // 158: cestlavie.v1.LifeService.StarMoment:output_type -> cestlavie.v1.StarMomentResponse
+	75,  // 159: cestlavie.v1.LifeService.ActOnWork:output_type -> cestlavie.v1.ActOnWorkResponse
+	78,  // 160: cestlavie.v1.LifeService.ListSouls:output_type -> cestlavie.v1.ListSoulsResponse
+	80,  // 161: cestlavie.v1.LifeService.DeleteSoul:output_type -> cestlavie.v1.DeleteSoulResponse
+	64,  // 162: cestlavie.v1.LifeService.RestartSoul:output_type -> cestlavie.v1.StartLifeResponse
+	85,  // 163: cestlavie.v1.LifeService.GetChronicle:output_type -> cestlavie.v1.GetChronicleResponse
+	87,  // 164: cestlavie.v1.LifeService.CreateLifeShare:output_type -> cestlavie.v1.CreateLifeShareResponse
+	89,  // 165: cestlavie.v1.LifeService.GetSharedLife:output_type -> cestlavie.v1.GetSharedLifeResponse
+	64,  // 166: cestlavie.v1.LifeService.ReplaySharedLife:output_type -> cestlavie.v1.StartLifeResponse
+	94,  // 167: cestlavie.v1.LifeService.GetHelpLines:output_type -> cestlavie.v1.GetHelpLinesResponse
+	152, // [152:168] is the sub-list for method output_type
+	136, // [136:152] is the sub-list for method input_type
+	136, // [136:136] is the sub-list for extension type_name
+	136, // [136:136] is the sub-list for extension extendee
+	0,   // [0:136] is the sub-list for field type_name
 }
 
 func init() { file_cestlavie_v1_life_proto_init() }

@@ -844,9 +844,13 @@ func investmentsPB(v engine.InvestmentView, factor float64) *pb.InvestmentView {
 			Id: s.ID, ChoiceId: s.ChoiceID, Kind: s.Kind, Title: s.Title, Risk: s.Risk, Dark: s.Dark,
 			Affordable: s.Affordable, Price: amountPB(s.Price, factor),
 			Effects: effectsPB(s.Effects), Group: s.Group, GroupTitle: s.GroupTitle, GroupText: s.GroupText,
-			Variant: s.Variant, Hint: s.Hint, Plan: s.Plan, JobSearch: s.JobSearch, Taken: s.Taken,
+			Variant: s.Variant, Hint: s.Hint, Plan: s.Plan, JobSearch: s.JobSearch, Taken: s.Taken, Confirm: s.Confirm,
 		})
+		if s.Shortfall > 0 {
+			out.Options[len(out.Options)-1].Shortfall = amountPB(s.Shortfall, factor)
+		}
 	}
+	out.HomeItems = v.HomeItems
 	out.MaxStakes = int32(v.MaxStakes)
 	for _, g := range v.Lifestyle {
 		group := &pb.LifestyleGroup{Id: g.ID, Title: g.Title, Text: g.Text}
@@ -868,6 +872,7 @@ func spendingPB(options []engine.AfterlifeSpendOption) []*pb.AfterlifeSpendOptio
 	for _, o := range options {
 		out = append(out, &pb.AfterlifeSpendOption{
 			Id: o.ID, ChoiceId: o.ChoiceID, Title: o.Title, Kind: o.Kind, Price: o.Price, Affordable: o.Affordable,
+			Shortfall: o.Shortfall,
 		})
 	}
 	return out

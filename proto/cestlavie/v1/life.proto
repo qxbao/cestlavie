@@ -140,6 +140,7 @@ message AfterlifeSpendOption {
   string kind = 4;
   int64 price = 5;
   bool affordable = 6;
+  int64 shortfall = 7; // what the Afterlife Money lacks for the price (0 when affordable)
 }
 
 message MoneyAmount {
@@ -275,6 +276,8 @@ message SpendOption {
   bool plan = 15; // the row schedules a card for next year
   bool job_search = 16; // the row starts the job search, like the "Tìm việc" button of WorkView
   bool taken = 17; // the row was already used this year (the job search runs once a year); show it disabled
+  MoneyAmount shortfall = 18; // what the savings lack for the price of an unaffordable row (unset when affordable)
+  bool confirm = 19; // ask for a second press before the spend goes through (a move, a divorce filing)
 }
 
 message InvestmentView {
@@ -287,6 +290,8 @@ message InvestmentView {
   repeated LifestyleGroup lifestyle = 7; // the settings of "Lối sống"
   repeated AutoSpend autos = 8; // recurring spends the player can switch on
   int32 max_stakes = 9; // businesses a Life can hold at once
+  // What the home has now, in a fixed order: electricity | tv | fridge | computer | landline | mobile | internet | bank.
+  repeated string home_items = 10;
 }
 
 message ChoiceOption {

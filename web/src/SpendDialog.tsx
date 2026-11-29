@@ -55,11 +55,21 @@ function priceOf(option: Option, unit: string) {
 }
 
 /** A sale, a closure, a move to another Territory or a divorce filing cannot be taken back: the first press asks,
- *  the second does it (the same pattern as the Cơ nghiệp card). The ids are the content's rows that leave a place
- *  or a household. */
-const SECOND_TAP_ROWS = /^(move_vietnam_|.*divorce)/;
+ *  the second does it (the same pattern as the Cơ nghiệp card). Content marks such spend rows with `confirm`. */
 const needsSecondTap = (option: Option) =>
-  option.kind === "sell" || option.kind === "quit" || SECOND_TAP_ROWS.test(option.id);
+  option.kind === "sell" || option.kind === "quit" || ("confirm" in option && option.confirm);
+
+/** What the money lacks for an unaffordable option, in the currency of its price (0 when nothing is missing). */
+function shortfallOf(option: Option): number {
+  if (typeof option.shortfall === "bigint") return Number(option.shortfall);
+  return option.shortfall?.nominal ?? 0;
+}
+
+/** The "not enough money" line of a row: the smallest amount missing across its variants. */
+function unaffordableLine(group: Group, unit: string): string {
+  const missing = group.options.map(({ option }) => shortfallOf(option)).filter((n) => n > 0);
+  return missing.length ? vi.money.shortBy(compactMoney(Math.min(...missing), unit)) : vi.money.unaffordable;
+}
 
 function isDark(option: Option) {
   return "dark" in option && option.dark;
@@ -113,7 +123,7 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
   const affordable = taken || groupAffordable(group);
   const single = group.options.length === 1;
   const hint = taken ? vi.work.searched : "hint" in first && first.hint ? first.hint : "";
-  const lines = [single ? describe(first) : "", affordable ? "" : `· ${vi.money.unaffordable}`].filter(Boolean).join(" ");
+  const lines = [single ? describe(first) : "", affordable ? "" : `· ${unaffordableLine(group, unit)}`].filter(Boolean).join(" ");
   const description = (
     <>
       {(single ? hint : group.text) && <span className="block text-xs text-fg-2">{single ? hint : group.text}</span>}

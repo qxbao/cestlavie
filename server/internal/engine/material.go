@@ -94,3 +94,21 @@ func (l *Life) homeFor(year int) *homeCache {
 
 // HomeHas reports what the Life's home has now (the keys of the `home_has` condition variable).
 func (l *Life) HomeHas() map[string]bool { return l.homeFor(l.year).has }
+
+// homeItemOrder is the order HomeItems lists a home's items in (the derived phone and video_call are left out).
+var homeItemOrder = []string{"electricity", "tv", "fridge", "computer", "landline", "mobile", "internet"}
+
+// HomeItems lists what the Life's home has now: the items of homeItemOrder it has, then "bank" for an account.
+func (l *Life) HomeItems() []string {
+	h := l.homeFor(l.year)
+	var out []string
+	for _, id := range homeItemOrder {
+		if h.has[id] {
+			out = append(out, id)
+		}
+	}
+	if h.bank {
+		out = append(out, "bank")
+	}
+	return out
+}
