@@ -79,6 +79,7 @@ export const landingText = {
     ],
   },
   privacy: "Quyền riêng tư",
+  credits: "Ghi công và giấy phép",
   shelf: {
     title: "Bộ sưu tập",
     hint: "Những chuỗi đời đã khép lại.",

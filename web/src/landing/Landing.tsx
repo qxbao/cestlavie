@@ -117,7 +117,7 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
       <div className="mx-auto max-w-[96rem] space-y-12 px-4 pb-16 sm:px-8">
         <LoopPanels />
         <LifeShelf api={api} onChronicle={onChronicle} />
-        <p className="text-center text-sm text-fg-2"><a className="underline" href="/privacy.html">{landingText.privacy}</a></p>
+        <p className="text-center text-sm text-fg-2"><a className="underline" href="/privacy.html">{landingText.privacy}</a> · <a className="underline" href="/credits.html">{landingText.credits}</a></p>
       </div>
     </main>
   );

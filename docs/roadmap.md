@@ -2,17 +2,20 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~95% done** (140 / 148 by completed phase weights below).
+**Progress to MVP: 100% done** (148 / 148 by completed phase weights below).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-29, after the balance gates passed on main and the known limits were re-checked; roadmap consistency pass (progress line, wave 5, next steps, empty backlog headings).
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-29, phase 9c and phase 10 marked done (the user finished the server-side launch steps); the credits and licenses page landed.
 
 **In flight**
-- Phase 10 Launch (hosting decided 2026-11-29: the existing VPS/Pi with docker compose Postgres, no managed database). Done: one binary embeds the web build and `content/` (`make build`, `server/assets`); a JSON request log and `/metrics` on the container loopback (`docs/monitoring.md`); nightly backups with a restore check and `deploy/restore.sh` (`docs/deployment.md`). Left: the credits/licenses page (after 9c, it is UI), installing the backup timer on the server and an off-server copy of `backups/` (the user), an external uptime check on `/healthz`.
-- Phase 9c UI redesign (ADR 0010, `docs/ui-design.md`): run directly with parallel subagents, not through Bint, at the user's request. It covers the landing, birth, play screen (Life and Afterlife), death sequence and Chronicle, plus the effect-hint and income-rank engine additions.
+- Nothing at MVP level. The small backlog items below run one commit each.
+
+**Done on 2026-11-29 (MVP)**
+- Phase 10 Launch: one binary embeds the web build and `content/` (`make build`, `server/assets`); a JSON request log and `/metrics` on the container loopback (`docs/monitoring.md`); nightly backups with a restore check and `deploy/restore.sh` (`docs/deployment.md`), installed on the server with an off-server copy; an external uptime check on `/healthz`; the credits and licenses page (`web/public/credits.html`, linked from the landing beside the privacy page). Hosting: the existing VPS/Pi with docker compose Postgres, no managed database.
+- Phase 9c UI redesign (ADR 0010, `docs/ui-design.md`): landing, birth, play screen (Life and Afterlife), death sequence and Chronicle, effect hints and the income rank, run directly with parallel subagents.
 
 - Offices (ADR 0017): state and military Offices above the Occupations, up to the head of state or party, climbed by spending in a "Quan lộ" group, with coups. Run directly in-session, one commit per phase: 1 ADR and design ✅; 2 engine, loader, lint, proto and web ✅ (table for srv and usa only; browser check waits for content that opens a way in); 3 coups ✅ (rvn row, six draft cards in `content/events/office_coup.yml`); 4 revolution entry ✅ (four major draft cards, rows for drv, prc, revolution, ussr and India); 5 the Office table for every Polity ✅ (contentlint refuses a Polity without a row); 6 about 100 draft cards ✅ (102 in `content/events/office_{election,appointment,court,army,life}.yml`, `{office}` in card text); 7 balance and the `add-*` and `content-coverage` skills ✅ (`balancesim -offices N`; civil 4.0 % reach rung 4+, 0.6 % the top; army 5.6 % become a general; skills and `docs/workflow.md` updated). `make balance-gates` passes (2026-11-29, after a settle-down card for revolutionaries brought back Lineage P90 on the China cohort); `military_officer` was almost never topped (1 of 3,000 sampled Lives: its Credential `bachelor_military` came only from picking the military field at a college card, and the simulation answers at random); two draft routes now open it (`work_army_service_officer_course` for soldiers of `army_service`, `military_officer_school_call` after secondary school), so about 4% of military Lives hold the Credential and about 1.5% top the ladder.
 
@@ -89,8 +92,8 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - Settled on 2026-11-29: the marriage citations in the 16 briefs are checked; every card is reviewed (`make content-release`: 8805 cards pass the gate); the era names of the Vietnamese Territories (`era_names`, RVN-era Nam/Trung Việt and Nam/Trung Phần) are confirmed; the Google and Discord OAuth apps are registered. The help-line, assisted-dying and Vietnam-figure checks (wave 4) are skipped for now by user decision: they stay listed under Known limits.
 
 **Next, in order**
-1. Phase 9c UI redesign.
-2. Phase 10 Launch per the table below.
+1. The browser checks still open (a Life that enters an Office, a migration, Afterlife and crossing scenes, the Afterlife Money panel, a Christian, Islamic or Norse Afterlife).
+2. After MVP, in the order of the list at the end of this file.
 
 **Plan for the known limits** (agreed 2026-11-29). Each wave is one commit; small items are done in-session, not through Bint.
 - **Wave 0, measure first** (no behavior change): a `balancesim -probe` report on whether a Life that passed by another route still meets `school_exam_giveup`, the rate of `retire_forced_health` and `retire_early`, the share of northern Lives that meet `migration_1954`, how fast parents and siblings fade after the Life leaves home, and Christian circle_2 reach at large n; `make content-coverage` checks the love-and-family extensions against the arc target. Limits that measure fine are dropped; the rest move to wave 2.
@@ -140,13 +143,13 @@ The MVP is reached when a player can play an endless Cycle (Life → Afterlife �
 | 8 | UX & visual design | Visual polish on top of the scene renderer, onboarding, content warning, accessibility, mobile layout, PWA install; life map, birth-cohort survival curve, Territory–year facts panel, history-notes toggle (off by default); controls: to next decision, auto mode, light/dark theme | 4 | ✅ |
 | 9 | Playtest & balance pass | Bulk-simulation tuning across all paths and Cosmologies, pacing check (≈18 min Life, comparable Afterlife), bug bash | 5 | ✅ |
 | 9b | Pixel-art scenes | Pixel-art diorama on canvas replacing the shadow-puppet SVG stage (ADR 0009); Life and Soul portraits in the identity block; work outfits by Occupation; art pass | 4 | ✅ |
-| 9c | UI redesign | Sổ Sinh Tử design system (ADR 0010, `docs/ui-design.md`): game-like landing, birth sequence, one-scroll play screen with HUD, mobile tab bar and desktop three columns, decision sheet with effect hints, death sequence, Chronicle; engine effect hints and income rank | 5 | ⏳ |
+| 9c | UI redesign | Sổ Sinh Tử design system (ADR 0010, `docs/ui-design.md`): game-like landing, birth sequence, one-scroll play screen with HUD, mobile tab bar and desktop three columns, decision sheet with effect hints, death sequence, Chronicle; engine effect hints and income rank | 5 | ✅ |
 | 9d | Offices | State and military Offices above the Occupations up to the head of state or party, the "Quan lộ" spend group, coups, revolution entry, an Office row for every Polity, ~100 cards, `balancesim -offices` (ADR 0017) | 6 | ✅ |
 | 9e | Saves and lineage (wave 5) | Souls move to new content (ADR 0018); rebirth into one's own lineage draws a family of that lineage; the Rebirth Gate re-checks its heir (ADR 0019) | 2 | ✅ |
-| 10 | Launch | Single Go binary with embedded web, managed Postgres, Docker, Fly.io/VPS, monitoring, credits/licenses page | 3 | ⏳ |
+| 10 | Launch | Single Go binary with embedded web, Postgres in docker compose on the VPS, Docker, monitoring, backups, uptime check, credits/licenses page | 3 | ✅ |
 | | **Total** | | **148** | |
 
-Completed phase weight: 140 / 148 ≈ 95%. Phases 9d and 9e were added on 2026-11-29: Offices was in-flight work missing from the table, and wave 5 must land before phase 10. France (the 7th country) is After MVP item 3 and stays out of the table.
+Completed phase weight: 148 / 148 = 100% (MVP reached 2026-11-29). Phases 9d and 9e were added on 2026-11-29: Offices was in-flight work missing from the table, and wave 5 must land before phase 10. France (the 7th country) is After MVP item 3 and stays out of the table.
 
 ### Order and dependencies
 
