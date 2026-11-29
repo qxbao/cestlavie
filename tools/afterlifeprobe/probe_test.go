@@ -365,8 +365,8 @@ func territories(t *testing.T) map[string]bool {
 			ids[string(g[1])] = true
 		}
 	}
-	if len(ids) != 9 {
-		t.Fatalf("expected the 9 real Territories in content/world, found %d", len(ids))
+	if len(ids) != 10 {
+		t.Fatalf("expected the 10 real Territories in content/world, found %d", len(ids))
 	}
 	return ids
 }
@@ -635,7 +635,7 @@ func TestAfterlifeContentProbe(t *testing.T) {
 				t.Errorf("%s: English word %q inside Vietnamese text %q", where, m, v)
 			}
 			for _, w := range strings.FieldsFunc(strings.ToLower(v), func(r rune) bool { return !unicode.IsLetter(r) }) {
-				if oldToneMark(w) {
+				if oldToneMark(w) && !isPersonName { // French names such as Chloé and Zoé keep their own accents
 					t.Errorf("%s: old-style tone mark in %q (use the modern style: hòa, khỏe, thủy)", where, w)
 				}
 				if w == "hiếp" {

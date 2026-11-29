@@ -58,6 +58,7 @@ type country struct{ iso3, geo string }
 var countries = map[string]country{
 	"vietnam": {"VNM", "vnm"}, "china": {"CHN", "chn"}, "usa": {"USA", "usa"},
 	"uk": {"GBR", "gbr"}, "russia": {"RUS", "rus"}, "india": {"IND", "ind"},
+	"france": {"FRA", "fra"},
 }
 
 // val is one sourced number.

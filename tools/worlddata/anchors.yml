@@ -2,7 +2,7 @@
 # ESTIMATE ("true to the spirit of the era"), informed by published demographic and historical
 # literature but not copied from any dataset; every value derived from it is flagged estimated.
 #
-# National series are keyed by country (vietnam, china, usa, uk, russia, india). Vietnam is split
+# National series are keyed by country (vietnam, china, usa, uk, russia, india, france). Vietnam is split
 # into North/Central/South Territories by the population shares at the bottom.
 # Pre-1950 life expectancy and under-5 mortality are interpolated between these anchors and the
 # UN WPP 2024 value of 1950; later years come straight from WPP.
@@ -10,6 +10,7 @@
 # Life expectancy at birth, years, before 1950. Dips mark famines, epidemics, wars.
 e0:
   uk: {1850: 40, 1865: 41, 1880: 43, 1900: 47, 1915: 50, 1918: 47, 1921: 56, 1935: 62, 1941: 64, 1946: 67}
+  france: {1850: 39, 1854: 36, 1860: 41, 1870: 35, 1871: 33, 1872: 42, 1900: 47, 1913: 50, 1914: 43, 1915: 39, 1918: 35, 1919: 47, 1921: 54, 1935: 60, 1939: 61, 1940: 53, 1941: 56, 1944: 52, 1946: 63, 1949: 66}
   usa: {1850: 39, 1862: 38, 1865: 35, 1870: 41, 1900: 47, 1918: 39, 1920: 55, 1935: 62, 1946: 67}
   russia: {1850: 28, 1870: 30, 1892: 26, 1900: 32, 1914: 35, 1918: 27, 1921: 26, 1925: 41, 1932: 38, 1933: 30, 1937: 40, 1941: 33, 1942: 28, 1944: 35, 1946: 48, 1948: 55}
   china: {1850: 32, 1860: 25, 1864: 24, 1870: 30, 1877: 24, 1880: 29, 1900: 31, 1920: 30, 1928: 29, 1931: 27, 1937: 27, 1943: 27, 1946: 33, 1949: 41}
@@ -19,6 +20,7 @@ e0:
 # Probability of dying before age 5, before 1950.
 u5:
   uk: {1850: 0.26, 1880: 0.24, 1900: 0.19, 1918: 0.12, 1925: 0.08, 1935: 0.055, 1946: 0.045}
+  france: {1850: 0.28, 1880: 0.25, 1900: 0.21, 1918: 0.16, 1925: 0.11, 1935: 0.085, 1944: 0.09, 1946: 0.075}
   usa: {1850: 0.30, 1880: 0.27, 1900: 0.20, 1918: 0.16, 1925: 0.09, 1946: 0.045}
   russia: {1850: 0.46, 1900: 0.40, 1917: 0.34, 1921: 0.45, 1925: 0.32, 1933: 0.40, 1940: 0.22, 1943: 0.30, 1946: 0.20}
   china: {1850: 0.40, 1900: 0.40, 1930: 0.38, 1946: 0.28, 1949: 0.23}
@@ -28,6 +30,7 @@ u5:
 # Income inequality (Gini, 0-1) before the first published point; published points take over.
 gini:
   uk: {1850: 0.52, 1900: 0.52, 1938: 0.46, 1960: 0.33}
+  france: {1850: 0.50, 1900: 0.52, 1914: 0.53, 1945: 0.40, 1960: 0.36}
   usa: {1850: 0.48, 1913: 0.50, 1929: 0.52, 1945: 0.40, 1960: 0.37}
   russia: {1850: 0.56, 1900: 0.55, 1917: 0.50, 1930: 0.30, 1960: 0.28}
   china: {1850: 0.45, 1900: 0.46, 1950: 0.38, 1960: 0.30}
@@ -41,6 +44,7 @@ gdp_growth:
   china: [0.04, 0.01]
   usa: [0.015, 0.01]
   uk: [0.012, 0.01]
+  france: [0.011, 0.01]
   russia: [0.02, 0.01]
   india: [0.05, 0.02]
 
@@ -53,6 +57,13 @@ faith:
     2000: {christian: 0.74, muslim: 0.027, hindu: 0.01, buddhist: 0.003, jewish: 0.004, none: 0.2, other: 0.016}
     2025: {christian: 0.5, muslim: 0.07, hindu: 0.025, buddhist: 0.005, jewish: 0.004, none: 0.38, other: 0.016}
     2075: {christian: 0.33, muslim: 0.13, hindu: 0.035, buddhist: 0.007, jewish: 0.003, none: 0.47, other: 0.025}
+  france:
+    1850: {christian: 0.975, jewish: 0.002, none: 0.015, other: 0.008}
+    1900: {christian: 0.95, jewish: 0.003, none: 0.04, other: 0.007}
+    1950: {christian: 0.88, muslim: 0.01, jewish: 0.006, none: 0.1, other: 0.004}
+    2000: {christian: 0.66, muslim: 0.06, jewish: 0.009, buddhist: 0.006, none: 0.255, other: 0.01}
+    2025: {christian: 0.48, muslim: 0.09, jewish: 0.007, buddhist: 0.008, none: 0.4, other: 0.015}
+    2075: {christian: 0.36, muslim: 0.13, jewish: 0.006, buddhist: 0.01, none: 0.47, other: 0.024}
   usa:
     1850: {christian: 0.96, jewish: 0.002, folk: 0.006, none: 0.03, other: 0.002}
     1900: {christian: 0.955, jewish: 0.02, folk: 0.003, none: 0.02, other: 0.002}
@@ -117,6 +128,8 @@ standing:
   usa:
     slave: {1850: 0.145, 1864: 0.13, 1865: 0, 2075: 0}
     persecuted: {1850: 0.003, 1865: 0.003, 1866: 0.12, 1964: 0.12, 1965: 0.03, 1980: 0.005, 2000: 0.002, 2075: 0.002}
+  france:
+    persecuted: {1850: 0, 1939: 0, 1940: 0.008, 1944: 0.008, 1945: 0, 2075: 0}
   russia:
     serf: {1850: 0.37, 1860: 0.37, 1861: 0.3, 1863: 0, 2075: 0}
     persecuted: {1850: 0.012, 1916: 0.012, 1917: 0.004, 1929: 0.004, 1930: 0.03, 1940: 0.04, 1953: 0.03, 1956: 0.005, 1990: 0.002, 2075: 0.002}
@@ -151,6 +164,7 @@ urban_share:
   russia: {1850: 0.08, 1900: 0.15, 1950: 0.45, 1960: 0.54, 1980: 0.70, 2000: 0.73, 2020: 0.75, 2075: 0.82}
   uk: {1850: 0.50, 1900: 0.72, 1950: 0.79, 1960: 0.78, 1980: 0.79, 2000: 0.79, 2020: 0.84, 2075: 0.90}
   usa: {1850: 0.15, 1900: 0.40, 1950: 0.64, 1960: 0.70, 1980: 0.74, 2000: 0.79, 2020: 0.83, 2075: 0.92}
+  france: {1850: 0.25, 1900: 0.41, 1950: 0.55, 1960: 0.62, 1980: 0.73, 2000: 0.76, 2020: 0.81, 2075: 0.89}
   vietnam_north: {1850: 0.05, 1900: 0.06, 1950: 0.10, 1975: 0.19, 2000: 0.26, 2020: 0.39, 2075: 0.65}
   vietnam_north_central: {1850: 0.03, 1900: 0.04, 1950: 0.06, 1975: 0.11, 2000: 0.18, 2020: 0.28, 2075: 0.53}
   vietnam_south_central: {1850: 0.04, 1900: 0.05, 1950: 0.08, 1975: 0.15, 2000: 0.23, 2020: 0.34, 2075: 0.59}
