@@ -184,22 +184,24 @@ Settled on 2026-11-27 after comparing against the reference genre's play screen.
 
 | Cosmology | Faiths | MVP depth |
 |---|---|---|
-| Underworld – Six Paths | Buddhism, folk religion/ancestor worship, Hinduism | Full |
+| Underworld – Six Paths | Buddhism, folk religion/ancestor worship | Full |
 | Abrahamic | Christianity (Catholic Purgatory), Islam | Christianity full, Islam thin |
 | Norse | Ásatrú (via Conversion) or Anomaly | Thin |
 | Judaism | Judaism | Thin (no Role ladder or Afterlife Money yet) |
+| Hinduism – Yamaloka and Svarga | Hinduism | Realms and Judgment (R1a); cards, a Role ladder and crossings to come (R1b, R1c) |
 | Atheism | — | Dissolution |
 
 ### Realms of the first Cosmologies (phase 4b)
 
-- **Underworld – Six Paths** (Buddhism, Vietnamese/Chinese folk religion, Hinduism):
-  - each Faith has its own Judgment rules: the Pure Land is Buddhism's alone; devout Hindus rise to the heavens (svarga) and the rites of the living open the ancestors' realm (pitrloka);
+- **Underworld – Six Paths** (Buddhism, Vietnamese/Chinese folk religion):
+  - each Faith has its own Judgment rules: the Pure Land is Buddhism's alone;
   - the Underworld of the Ten Courts of Yama, where every Soul arrives and is tried, with the Homeward Terrace (looking back at home; the gate to mortal crossings) and the City of the Wrongly Dead (for unjust and early deaths, incl. children);
   - Hell of 18 levels (depth is a stat; climb or sink level by level);
   - Hungry-ghost realm; Asura realm (endless battle, where violent and dark Lives fare equal or better);
   - Animal path: a short Afterlife existence in an animal body (plough buffalo, guard dog, fish…) with its own events, then the Cycle goes on — not a full Life;
-  - Heaven / the Jade Emperor's court; Ancestors' realm (rest for venerated Souls, shared with Veneration and the Hindu Pitrloka); Pure Land (the Abiding/Buddhahood exit);
+  - Heaven / the Jade Emperor's court; Ancestors' realm (rest for venerated Souls, shared with Veneration); Pure Land (the Abiding/Buddhahood exit);
   - Naihe Bridge and Meng Po's soup at the Rebirth Gate: drinking wipes past-life memory (default); refusing keeps it at a cost and feeds Anomalies in the next Life.
+- **Hinduism** (Garuda and Bhagavata Purana; no Afterlife Money, no potion): Yamapuri, Yama's city across the Vaitarani, where Chitragupta reads the ledger (the default); Pretaloka for souls whose rites are not done, untimely deaths and craving; Naraka, cleansing and never forever; Patala, the jewelled halls of the asuras and nagas under the earth, where a violent Life fares well; Pitrloka, the forefathers fed by the shraddha (children go there); Svarga, Indra's heaven, which spends the merit that brought the Soul there (a warrior fallen in battle goes straight to it, Bhagavad Gita 2.37); Brahmaloka, whose Abide is moksha (leaving the Cycle). Stats: Sinh khí (prana, vital), Phước báu (punya), Nghiệp chướng (papa).
 - **Judaism** (thin): Gehinnom, a cleansing that holds no one forever (the default for most Souls); Gan Eden for the righteous and for children before the age of the commandments; Sheol, the quiet biblical underworld, for a Soul with little faith. No Afterlife Money: the living help the dead with the Kaddish and charity.
 - **Christianity**: Heaven; Purgatory (Catholics only); Hell in nine circles (structure borrowed from Dante, public domain); Limbo for children who died unbaptized; the Orthodox aerial toll-houses as the Orthodox Judgment scene (one sin per toll-house); Protestants go straight to Heaven or Hell, and a Protestant with no heavy sins and almost no faith stops at the first circle (Dante's threshold, no torment). For Catholics and Protestants alike, the second circle takes a hidden affair kept going (the `infidelity` Deed) and the fourth repeated gambling.
 - **Role ladders**:

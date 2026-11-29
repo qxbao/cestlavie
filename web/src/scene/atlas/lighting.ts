@@ -32,6 +32,8 @@ const realmFamilies = new Map<string, RealmFamily>([
   ["heaven", "blessed"], ["ancestors", "blessed"], ["pure_land", "blessed"],
   ["paradise", "blessed"], ["jannah", "blessed"], ["valhalla", "blessed"], ["gan_eden", "blessed"],
   ["purgatory", "shadow"], ["limbo", "shadow"], ["toll_houses", "shadow"], ["barzakh", "shadow"], ["hel", "shadow"], ["gehinnom", "shadow"], ["sheol", "shadow"],
+  ["yamapuri", "shadow"], ["pretaloka", "shadow"], ["patala", "shadow"], ["naraka", "torment"],
+  ["pitrloka", "blessed"], ["svarga", "blessed"], ["brahmaloka", "blessed"],
   ["shadow", "shadow"], ["torment", "torment"], ["blessed", "blessed"],
 ]);
 

@@ -30,7 +30,7 @@ const root = "../.."
 
 var contentDir = filepath.Join(root, "content")
 
-var uwFaiths = []string{"buddhist", "folk", "hindu"}
+var uwFaiths = []string{"buddhist", "folk"}
 
 func load(t *testing.T) *content.Bundle {
 	t.Helper()

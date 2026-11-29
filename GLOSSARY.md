@@ -51,7 +51,7 @@ One turn of the whole world from 1850 to the End of the Three Worlds; when it en
 _Avoid_: season, reset, new game
 
 **Cosmology** (Vũ trụ quan):
-The set of Realms and shared rules that one or more Faiths share (Underworld – Six Paths, Abrahamic, Norse).
+The set of Realms and shared rules that one or more Faiths share (Underworld – Six Paths, Abrahamic, Norse, Judaism, Hinduism).
 _Avoid_: world, pantheon
 
 **Veneration** (Phụng tự):

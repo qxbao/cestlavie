@@ -38,7 +38,7 @@ type Tone = "milestone" | "hardship" | "fortune" | "plain";
 
 /** Stats where a rise is bad for the player: Heat, Underworld ties and the Realm stats of guilt, burden or
  *  hell depth. Everything else (Health, Happiness, merit, grace, glory…) is good when it rises. */
-const BAD_WHEN_HIGHER = new Set(["heat", "underworld", "karma", "depth", "sin", "burden", "rancor"]);
+const BAD_WHEN_HIGHER = new Set(["heat", "underworld", "karma", "depth", "sin", "burden", "rancor", "stain", "papa"]);
 
 /** How a line reads from what it does (1in8b's life record): green when it leaves the player better off (stats
  *  or money up), red when worse, no colour when it changes nothing or the changes cancel out. Birth, death and

@@ -161,6 +161,7 @@ export const vi = {
       islam: "Hồi giáo",
       norse: "Bắc Âu",
       judaism: "Do Thái giáo",
+      hindu: "Ấn Độ giáo",
     },
     sexes: { male: "Nam", female: "Nữ" },
     temperaments: {

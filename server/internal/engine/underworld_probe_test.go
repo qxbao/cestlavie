@@ -24,10 +24,10 @@ import (
 const uwContentDir = "../../../content"
 
 // The Faiths of the Underworld – Six Paths Cosmology (docs/game-design.md, Cosmologies).
-var uwFaiths = []string{"buddhist", "folk", "hindu"}
+var uwFaiths = []string{"buddhist", "folk"}
 
 // Territories whose "no religion" Lives are judged by a Faith of this Cosmology (world.yml default_faith).
-var uwTerritories = []string{"vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "india"}
+var uwTerritories = []string{"vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china"}
 
 // Realm kinds listed in docs/game-design.md (Realms of the first Cosmologies), matched on id + name.
 var uwRealmKinds = []struct {

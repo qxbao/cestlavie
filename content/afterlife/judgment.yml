@@ -3,7 +3,7 @@
 # (ADR 0002); the first rule that holds decides the Realm and the last one has no condition. A Life recorded
 # as "no religion" is judged as folk religion. Only a confirmed deliberate atheism leads to Dissolution.
 # Source note: docs/game-design.md (Realms of the first Cosmologies). The Faiths of other Cosmologies are
-# judged here until their own Cosmology is written (Christianity, Islam and the Norse are in judgment_west.yml, Judaism in judaism.yml).
+# judged here until their own Cosmology is written (Christianity, Islam and the Norse are in judgment_west.yml, Judaism in judaism.yml, Hinduism in hindu.yml).
 #
 # Dark Lives are not punished by design: the violent go to the Asura realm, where they fare as well as anyone,
 # and a hell is never final (every level can be climbed back out of).
@@ -39,42 +39,6 @@ judgment:
       - when: "devotion >= 60 && deeds.charity + deeds.devotion + deeds.service >= 3"
         realm: heaven
         text: Công đức và lòng tin của bạn đủ đầy. Mười điện tiễn bạn lên Thiên Đình.
-      - when: 'age < 30 && death_cause in ["homicide", "war"]'
-        realm: wrongly_dead
-        text: Bạn mất mạng vì bạo lực khi tuổi đời còn trẻ. Thập Điện xét nỗi oan và đưa bạn vào Uổng Tử Thành.
-      - when: "age < 30 && deeds.theft + deeds.bribery + deeds.violence + deeds.fraud == 0"
-        realm: wrongly_dead
-        text: Bạn ra đi sớm khi chưa mắc tội nào. Mười điện xét thấy oan ức, đưa bạn vào Uổng Tử Thành.
-      - realm: ten_courts
-        text: Cán cân nghiệp dừng ngay chính giữa. Bạn đứng trước Mười điện Diêm Vương, chờ tới phiên xử.
-  # Hinduism reads the Deeds as karma too, but has no Pure Land: the devout rise to the heavens (svarga),
-  # and the rites of the living open the way to the ancestors (pitrloka). Assisted dying has no rule here (ADR 0013
-  # decision 10): Hindu traditions are not of one mind about a death chosen at the end of a long illness (some honour a
-  # chosen end for the very old), so the Deed is recorded and Judgment reads it as neutral.
-  - cosmology: underworld
-    faiths: [hindu]
-    rules:
-      - when: "age < 16"
-        realm: wrongly_dead
-        text: Bạn ra đi khi còn quá trẻ. Mười điện không xét tội mà xét nỗi oan, đưa thẳng bạn vào Uổng Tử Thành.
-      - when: "deeds.violence >= 3 && deeds.violence >= deeds.charity + deeds.service"
-        realm: asura
-        text: Cán cân nghiệp nghiêng về phía gươm giáo. Chưa kịp xét xử, tiếng trống chiến đã cuốn bạn về cõi A-tu-la.
-      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 9 && devotion < 60"
-        realm: hell_7
-        text: Nghiệp nặng như núi kéo bạn xuống thật sâu. Bạn tỉnh dậy trước một dãy núi dao trong địa ngục.
-      - when: "deeds.theft + deeds.bribery + deeds.violence + deeds.fraud >= 5 && devotion < 60"
-        realm: hell_1
-        text: Gương nghiệp soi rõ từng việc bạn đã làm. Án vừa tuyên, bạn bị áp giải xuống tầng địa ngục đầu tiên.
-      - when: "deeds.theft + deeds.bribery >= 3 && devotion < 50"
-        realm: hungry_ghosts
-        text: Lòng tham chưa nguôi theo bạn qua cửa tử. Bạn rơi vào cõi ngạ quỷ, bụng trương to mà cổ họng nhỏ như sợi chỉ.
-      - when: "devotion >= 60 && deeds.charity + deeds.devotion + deeds.service >= 3"
-        realm: heaven
-        text: Công đức và lòng sùng kính của bạn đủ đầy. Mười điện tiễn bạn lên cõi trời.
-      - when: "devotion >= 40"
-        realm: ancestors
-        text: Nghi lễ của người sống đã mở lối. Bạn bước vào cõi tổ tiên, nơi bao linh hồn thân thuộc đang quây quần.
       - when: 'age < 30 && death_cause in ["homicide", "war"]'
         realm: wrongly_dead
         text: Bạn mất mạng vì bạo lực khi tuổi đời còn trẻ. Thập Điện xét nỗi oan và đưa bạn vào Uổng Tử Thành.

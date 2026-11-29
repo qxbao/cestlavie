@@ -12,6 +12,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-3
 
 **In flight**
 - Nothing at MVP level. The small backlog items below run one commit each.
+- R1 Hindu Cosmology (`docs/content-plan.md` Tier 3, skill `add-faith-cosmology`), branch `content/hindu-cosmology` in a worktree: R1a ✅ `content/afterlife/hindu.yml` (seven Realms: Yamapuri, Pretaloka, Naraka, Patala, Pitrloka, Svarga, Brahmaloka with moksha as its Abide; Hindu Judgment moved out of the Underworld rules); R1b the Afterlife cards and R1c the Yamaduta Role ladder with crossings to follow.
 
 **Done on 2026-11-30**
 - A Figure's last illness (`figures.kin.illness` in `content/life.yml`, engine `figures.go`): a share of the deaths of the people around a Life (by age, 10–60%) now comes after an illness of one to three years. The Life is told when it begins, `when` reads `kin.ill.<role>` (also `parent`), and the grief at the death is ×0.75. Four draft decision cards (`content/events/kin_illness.yml`: a mother, a father, a spouse, a close friend) and five draft Moments (`content/moments/kin_illness.yml`); the `parent_alive` and `parents_joy` wording rules accept `kin.ill.<parent>` as a guard. Closes the known limit "Figures have no illness state".
