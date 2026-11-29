@@ -543,7 +543,9 @@ spends:
     hint: "Năm sau dễ gặp được một người hợp ý hơn."
     status: draft
     scene: [hearth]
-    when: 'age >= 18 && age <= 45 && alive.partner == 0 && alive.spouse == 0 && pursuit != "monk" && !in_prison && !in_service && alive.friend > 0'
+    # Mirrors love_meet_friends one year on (the card it plans): up to 40, outside an arranged-marriage setting unless the
+    # Life refused a match, and not on the gang, corrupt or con paths.
+    when: 'age >= 18 && age <= 39 && alive.partner == 0 && alive.spouse == 0 && pursuit != "monk" && pursuit not in ["gang", "corrupt", "con"] && !in_prison && !in_service && alive.friend > 0 && (!((territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && (year < 1959 || (residence == "rural" && year < 1974))) || (territory == "china" && (year < 1949 || (residence == "rural" && year < 1954))) || (territory == "india" && year < 1974) || (territory == "russia" && year < 1916)) || facts.refused_match)'
     price: 0.02
     max_per_year: 1
     plan: {event: love_meet_friends, in_years: 1}
@@ -555,7 +557,9 @@ spends:
     hint: "Tốn kém hơn, nhưng năm sau gần như chắc chắn có người được giới thiệu."
     status: draft
     scene: [hearth]
-    when: 'age >= 18 && age <= 45 && alive.partner == 0 && alive.spouse == 0 && pursuit != "monk" && !in_prison && !in_service && !facts.refused_match && !facts.matchmade'
+    # Mirrors love_arranged_matchmaker one year on (the card it plans): up to 32 and only where matches were still
+    # arranged, so the fee never buys nothing.
+    when: 'age >= 18 && age <= 31 && alive.partner == 0 && alive.spouse == 0 && pursuit != "monk" && !in_prison && !in_service && !facts.refused_match && !facts.matchmade && ((territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && (year < 1959 || (residence == "rural" && year < 1974))) || (territory == "china" && (year < 1949 || (residence == "rural" && year < 1954))) || territory == "india" || (territory == "russia" && year < 1916))'
     price: 0.08
     max_per_year: 1
     plan: {event: love_arranged_matchmaker, in_years: 1}
@@ -816,7 +820,7 @@ spends:
     text: "Bạn trả tiền đi đường và thuê chỗ trọ cho những ngày đầu ở miền Nam."
     status: reviewed
     scene: [market]
-    when: 'age >= 18 && year >= 1986 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central"]'
+    when: 'age >= 18 && year >= 1986 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central"] && !in_prison && !in_service'
     price: 0.04
     max_per_year: 1
     move_to: vietnam_south
@@ -826,7 +830,7 @@ spends:
     text: "Bạn trả tiền đi đường và thuê chỗ trọ cho những ngày đầu ở miền Bắc."
     status: reviewed
     scene: [market]
-    when: 'age >= 18 && year >= 1986 && territory in ["vietnam_north_central", "vietnam_south_central", "vietnam_south"]'
+    when: 'age >= 18 && year >= 1986 && territory in ["vietnam_north_central", "vietnam_south_central", "vietnam_south"] && !in_prison && !in_service'
     price: 0.04
     max_per_year: 1
     move_to: vietnam_north
@@ -837,7 +841,7 @@ spends:
     text: "Bạn bán bớt đồ đạc, xuống chuyến xe sớm rồi thuê một chỗ ngủ chung trong khu phố thợ."
     status: reviewed
     scene: [city]
-    when: 'age >= 16 && residence == "rural" && year < 1950'
+    when: 'age >= 16 && residence == "rural" && year < 1950 && !in_prison && !in_service'
     price: 0.03
     max_per_year: 1
     residence: urban
@@ -847,7 +851,7 @@ spends:
     text: "Bạn lo giấy tờ cư trú, thuê một góc phòng ở thành phố và gửi lại ruộng vườn cho người nhà."
     status: reviewed
     scene: [city]
-    when: 'age >= 16 && residence == "rural" && year >= 1950 && year < 1990 && !(territory == "china" && year < 1984)'
+    when: 'age >= 16 && residence == "rural" && year >= 1950 && year < 1990 && !(territory == "china" && year < 1984) && !in_prison && !in_service'
     price: 0.05
     max_per_year: 1
     residence: urban
@@ -857,7 +861,7 @@ spends:
     text: "Bạn đặt cọc một phòng trọ, thuê xe chở đồ và bắt đầu tìm việc ở thành phố."
     status: reviewed
     scene: [city]
-    when: 'age >= 16 && residence == "rural" && year >= 1990 && year < 2025'
+    when: 'age >= 16 && residence == "rural" && year >= 1990 && year < 2025 && !in_prison && !in_service'
     price: 0.09
     max_per_year: 1
     residence: urban
@@ -867,7 +871,7 @@ spends:
     text: "Bạn đặt cọc một căn phòng nhỏ qua ứng dụng, chuyển đồ đạc lên thành phố và tìm việc ở đó."
     status: reviewed
     scene: [city]
-    when: 'age >= 16 && residence == "rural" && year >= 2025'
+    when: 'age >= 16 && residence == "rural" && year >= 2025 && !in_prison && !in_service'
     price: 0.12
     max_per_year: 1
     residence: urban
@@ -877,7 +881,7 @@ spends:
     text: "Bạn gom đồ đạc, thanh toán tiền nhà và đi chuyến xe về quê."
     status: reviewed
     scene: [village]
-    when: 'age >= 16 && residence == "urban"'
+    when: 'age >= 16 && residence == "urban" && !in_prison && !in_service'
     price: 0.025
     max_per_year: 1
     residence: rural
