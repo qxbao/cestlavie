@@ -691,7 +691,7 @@
   heavy: [violence]
   title: "Ra mặt trận"
   text: "Đơn vị nhận lệnh hành quân ra mặt trận. Ba lô nặng trĩu và hộp đạn thật thay thế hẳn những buổi thao trường."
-  when: 'facts.in_service && ((polity == "ussr" && year >= 1941 && year <= 1945) || (territory == "uk" && year >= 1939 && year <= 1945) || (territory == "usa" && year >= 1941 && year <= 1945))'
+  when: '(facts.in_service || occupation in ["army_service", "military_officer"]) && ((polity == "ussr" && year >= 1941 && year <= 1945) || (territory == "uk" && year >= 1939 && year <= 1945) || (territory == "usa" && year >= 1941 && year <= 1945))'
   scene: [rifle, fire]
   weight: 6
   choices:
@@ -728,7 +728,7 @@
   heavy: [violence]
   title: "Ra chiến trường"
   text: "Đơn vị nhận lệnh tiến vào vùng giao tranh. Đường hành quân dằng dặc, đêm đi ngày ẩn, ai cũng ngầm hiểu chuyến này có đi khó có về."
-  when: 'facts.in_service && polity in ["drv","rvn"] && year >= 1965 && year <= 1975'
+  when: '(facts.in_service || occupation in ["army_service", "military_officer"]) && polity in ["drv","rvn"] && year >= 1965 && year <= 1975'
   scene: [rifle, fire]
   weight: 6
   choices:
@@ -777,7 +777,7 @@
   heavy: [violence]
   title: "Lệnh sang châu Á"
   text: "Đơn vị nhận lệnh vượt Thái Bình Dương sang châu Á. Cả doanh trại lặng phắc khi tờ lệnh được xướng lên."
-  when: 'facts.in_service && territory == "usa" && ((year >= 1950 && year <= 1953) || (year >= 1965 && year <= 1973))'
+  when: '(facts.in_service || occupation in ["army_service", "military_officer"]) && territory == "usa" && ((year >= 1950 && year <= 1953) || (year >= 1965 && year <= 1973))'
   scene: [rifle, fire]
   weight: 6
   choices:
@@ -812,7 +812,7 @@
   heavy: [violence]
   title: "Sang miền biên giới"
   text: "Đơn vị nhận lệnh tiến sang vùng biên giới xa xôi, nơi tiếng súng đã rền suốt nhiều năm. Cả đoàn lặng lẽ kiểm tra lại ba lô trước giờ xuất phát."
-  when: 'facts.in_service && ((polity == "ussr" && year >= 1979 && year <= 1989) || (polity == "srv" && year >= 1978 && year <= 1989))'
+  when: '(facts.in_service || occupation in ["army_service", "military_officer"]) && ((polity == "ussr" && year >= 1979 && year <= 1989) || (polity == "srv" && year >= 1978 && year <= 1989))'
   scene: [rifle, fire]
   weight: 6
   choices:

@@ -410,7 +410,7 @@ export const vi = {
     generation: "đời thứ",
     blessed: "được ban phúc",
     haunted: "bị quấy nhiễu",
-    starving: "Chẳng còn ai thắp hương cho bạn. Linh hồn đang đói khát.",
+    starving: "Không còn con cháu nào cúng giỗ, tưởng nhớ bạn. Linh hồn đang đói khát.",
   },
   skillsTitle: "Kỹ năng",
   legacyTitle: "Di sản",
