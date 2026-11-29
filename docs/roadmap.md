@@ -2,13 +2,13 @@
 
 Every phase from the first commit to MVP and beyond. Design: `docs/game-design.md`. Each phase is one or more Bint child tickets under the parent plan ticket `01M89BPP6R8H4NW8AGPKJ1Q14K` and lands as its own commit (`… (phase N)`).
 
-**Progress to MVP: ~98% done** (by completed phase weights below).
+**Progress to MVP: ~94% done** (132 / 140 by completed phase weights below).
 
 Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not hours. Update the status column and the progress line whenever a phase lands.
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-29, after the balance gates passed on main and the known limits were re-checked.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-29, after the balance gates passed on main and the known limits were re-checked; roadmap consistency pass (progress line, wave 5, next steps, empty backlog headings).
 
 **In flight**
 - Phase 9c UI redesign (ADR 0010, `docs/ui-design.md`): run directly with parallel subagents, not through Bint, at the user's request. It covers the landing, birth, play screen (Life and Afterlife), death sequence and Chronicle, plus the effect-hint and income-rank engine additions.
@@ -32,7 +32,6 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 **Final pass after wave 2**: done on 2026-11-29. The wording lint is clean, seed-pinned tests run on fixtures or seed search (ADR 0014), the balance retune landed (5b18cbaa, then the dark-path retune merged in 98aac2ad), defining history events reach every Life they touch (`salience: major`, 4258ac11), and the content-coverage skill covers the new systems (1e513b48).
 
 **Known limits (backlog, from wave 2; re-checked 2026-11-29)**
-- **Schooling**
 - **Household**
   - `in_school` is a heuristic with no explicit enrolment fact.
 - **Illness**
@@ -48,10 +47,11 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - **Vietnam history**
   - These brief figures need a human source check: the 1975 currency exchange, the April 1975 evacuation count, the Soviet contract-worker numbers and the HO departures.
   - The new `hist_w2_s_press_called` and `hist_w2_sc_press_called` (writers, teachers, clergy called to declare their old work) have no brief fact behind them yet: add a sourced fact or soften the text before review.
-- **Emigration, Cơ nghiệp, work (arc extensions part B)**
+- **Offices**
+  - `military_officer` is almost never topped in the simulation (its Credential), so the army ladder is reached only through `army_service`.
+  - No browser check yet of a Life that enters an Office.
 - **Balance** (`make balance-gates` passes on main, 2026-11-29)
   - Legacy Happiness medians sit at 46–53 on every path (stats fade); no gate asks for more.
-- **Engine and data**
 
 **Recently landed**
 - Life facts, third arc (schooling; ADR 0012): the `edu` and `field` facts, 20 university-entrance cards, 17 upper-secondary decisions, 22 master's and 25 doctorate cards (all draft), degree Credentials and 11 degree professions, field-gated dark cards and field `odds` on the existing dark-path cards. Balance re-run: dark/bright medians within ±10% and spreads ≥ 1.25×.
@@ -91,7 +91,8 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 
 **Next, in order**
 1. Phase 9c UI redesign.
-2. Phase 10 Launch per the table below.
+2. The rest of wave 5 (below): rebirth into one's own lineage and the Rebirth Gate heir gap.
+3. Phase 10 Launch per the table below.
 
 **Plan for the known limits** (agreed 2026-11-29). Each wave is one commit; small items are done in-session, not through Bint.
 - **Wave 0, measure first** (no behavior change): a `balancesim -probe` report on whether a Life that passed by another route still meets `school_exam_giveup`, the rate of `retire_forced_health` and `retire_early`, the share of northern Lives that meet `migration_1954`, how fast parents and siblings fade after the Life leaves home, and Christian circle_2 reach at large n; `make content-coverage` checks the love-and-family extensions against the arc target. Limits that measure fine are dropped; the rest move to wave 2.
@@ -104,6 +105,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   Wave 3 done (2026-11-29, ahead of 9c at the user's request): an unaffordable spend row says how much is missing (`shortfall` on Life and Afterlife spend options, deviation 44); the second tap reads the content flag `confirm` (the two Vietnamese moves and the divorce filing) instead of an id pattern; the money panel lists the home's items (`home_items`: electricity, appliances, links, a bank account); the "Nhìn lại" child lines stay without occupation or grandchildren on purpose (deviation 40).
 - **Wave 4, the user only**: verify the help lines and fill the missing ones, the US assisted-dying shares and the four Vietnam history figures. The welcome contract stays without the dropped line (user decision, 2026-11-29).
 - **Wave 5, opens phase 10**: saves strand on content changes. Decision (user, 2026-11-29): the content version changes only when behavior changes (display-only edits keep it), and the binary keeps the last N behavior versions so older saves still replay; written up as an ADR before the work. Rebirth into one's own lineage and the Rebirth Gate heir gap go in the same wave.
+  Saves done: ADR 0018 replaces the N-version plan (a Soul on older content replays on the current one, `server/internal/rpc/migrate.go`). Left: rebirth into one's own lineage and the Rebirth Gate heir gap (see Known gaps).
 
 **Known gaps**
 - Rebirth into one's own lineage still reuses only its place and year. The new Life draws a fresh family.
@@ -163,7 +165,7 @@ Not scheduled; ordered roughly by expected value.
 
 1. **English localization** (content is Vietnamese-first; i18n keys exist from day one).
 2. **Full Islam and Norse Cosmologies**, plus cross-Cosmology Anomalies. Goal: Islam as rich in content as the other Faiths, including its own Afterlife Money (left out of phase 3d).
-3. **More countries/Territories** (e.g. Japan, Korea, France, Germany, Indonesia, Nigeria, Brazil), each a data + content wave.
+3. **More countries/Territories** (e.g. Japan, Korea, Germany, Indonesia, Nigeria, Brazil), each a data + content wave (France landed 2026-11-29).
 4. **Player influence on the World Line** (a powerful enough Life shifts the 2025–2075 scenarios for its Soul).
 5. **Steam (Tauri) and mobile (Capacitor) packaging.**
 6. **Social layer**: shared Chronicles, comparing Cycles, possibly meeting other players' Souls.
