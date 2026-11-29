@@ -42,13 +42,12 @@
 # --- Evening classes: the way back for a Life that left school early ----------------------------------------------------
 
 - id: school_back_vn_evening
-  status: reviewed
+  status: draft
   title: "Học bổ túc văn hóa"
-  text: "Bao năm trôi qua từ ngày bạn bỏ dở chuyện học. Gần chỗ ở có mở lớp bổ túc văn hóa buổi tối cho người đi làm, khiến bạn cứ đắn đo mãi chuyện ghi tên."
-  when: "facts.dropped_out && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 50 && !in_school && territory startsWith \"vietnam\" && year >= 1950 && year < 2005"
+  text: "Bao năm nay, chuyện học hành của bạn vẫn còn dang dở. Gần chỗ ở có mở lớp bổ túc văn hóa buổi tối cho người đi làm, khiến bạn cứ đắn đo mãi chuyện ghi tên."
+  when: "(facts.dropped_out || facts.edu == \"\") && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 50 && !in_school && territory startsWith \"vietnam\" && year >= 1950 && year < 2005"
   scene: [desk]
   weight: 4
-  once: true
   choices:
     - id: enrol
       label: "Ghi tên học bổ túc buổi tối"
@@ -77,10 +76,9 @@
   status: reviewed
   title: "Trường học buổi tối"
   text: "Nỗi tiếc chuyện học dang dở vẫn đeo bám bạn. Gần nhà có lớp học đêm dành cho người đi làm, học phí cũng vừa túi tiền."
-  when: "facts.dropped_out && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 55 && !in_school && ((territory == \"china\" && year >= 1950) || (territory == \"india\" && year >= 1947) || (territory == \"russia\" && year >= 1925))"
+  when: "(facts.dropped_out || facts.edu == \"\") && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 55 && !in_school && ((territory == \"china\" && year >= 1950) || (territory == \"india\" && year >= 1947) || (territory == \"russia\" && year >= 1925))"
   scene: [desk]
   weight: 4
-  once: true
   choices:
     - id: enrol
       label: "Đăng ký học buổi tối"
@@ -108,10 +106,9 @@
   status: reviewed
   title: "Chứng chỉ tương đương"
   text: "Bạn chưa có tấm bằng trung học, cứ mỗi lần điền đơn xin việc lại ngắc ngứ ở ô học vấn. Gần nhà có mở lớp tối ôn thi lấy chứng chỉ tương đương."
-  when: "facts.dropped_out && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 60 && !in_school && ((territory == \"uk\" && year >= 1950) || (territory == \"usa\" && year >= 1942))"
+  when: "(facts.dropped_out || facts.edu == \"\") && (facts.edu == \"\" || facts.edu == \"primary\" || facts.edu == \"lower\") && age >= 18 && age <= 60 && !in_school && ((territory == \"uk\" && year >= 1950) || (territory == \"usa\" && year >= 1942))"
   scene: [desk]
   weight: 4
-  once: true
   choices:
     - id: enrol
       label: "Theo lớp tối ôn lấy chứng chỉ"
