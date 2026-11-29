@@ -1,0 +1,200 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events of the Hindu Cosmology, realm Patala. Restrained, sensitive, draft: only a human approves.
+
+- id: al_hindu_pat_gem_feast
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Yến tiệc dưới ánh ngọc"
+  text: "Cung điện sáng rực mà không có mặt trời: ánh sáng đến từ những viên ngọc nạm trên tường và trên mũ miện. Người asura mời bạn ngồi vào dãy bàn dài, thức ăn bày tới tận cuối sảnh."
+  realms: [patala]
+  weight: 3
+  choices:
+    - id: take_seat
+      label: "Ngồi vào bàn, ăn uống thỏa thuê"
+      outcomes:
+        - weight: 1
+          text: "Rượu thơm, thịt nóng, tiếng cười vang lên tận mái vòm. Lâu lắm bạn mới thấy cơ thể mình đầy sức như vậy."
+          effects: { prana: 3, punya: -1 }
+    - id: listen_songs
+      label: "Chỉ ngồi nghe nhạc và quan sát khách"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhấp một ngụm nhỏ, lắng nghe từng tiếng đàn. Giữa rộn ràng, bạn thấy mình lặng hơn mọi người."
+          effects: { prana: 1, papa: -1 }
+
+- id: al_hindu_pat_contest_hall
+  status: draft
+  sensitive: true
+  scene: [night, throne]
+  title: "Đấu trường của các asura"
+  text: "Giữa sân rộng lát đá xanh, hai chiến binh asura đang so tài. Khán giả reo hò, và một người trong họ ngoắc bạn bước xuống sân."
+  realms: [patala]
+  weight: 3
+  choices:
+    - id: step_in
+      label: "Bước xuống sân, nhận lời thách đấu"
+      outcomes:
+        - weight: 1
+          text: "Trận đấu kéo dài tới khi cả hai thở dốc. Khán giả vỗ tay, kẻ thua nâng bạn dậy và nhường chén rượu."
+          effects: { prana: 2, papa: 1 }
+    - id: watch_close
+      label: "Ở lại bên lan can, xem họ đấu"
+      outcomes:
+        - weight: 1
+          text: "Bạn học được nhiều điều chỉ từ việc nhìn cách họ đặt chân và giữ hơi thở. Nhìn cũng là một cách để lớn lên."
+          effects: { prana: 1, punya: 1 }
+
+- id: al_hindu_pat_bali_court
+  status: draft
+  sensitive: true
+  scene: [day, throne]
+  title: "Triều đình của vua Bali"
+  text: "Ở Sutala, vua Bali ngồi giữa sảnh, nổi tiếng là người rộng rãi và giữ lời. Ai tới cũng được mời ngồi, được rót nước, được nghe hỏi thăm trước khi nói điều mình muốn."
+  realms: [patala]
+  weight: 2
+  choices:
+    - id: ask_favour
+      label: "Xin được ở lại phục vụ trong cung"
+      outcomes:
+        - weight: 1
+          text: "Nhà vua gật đầu, và bạn được giao việc trông coi một dãy phòng khách. Công việc nhàn, nhưng mọi người nhìn bạn bằng sự kính trọng."
+          effects: { punya: 2, prana: 1 }
+    - id: just_greet
+      label: "Chỉ chào rồi rời đi, không xin gì"
+      outcomes:
+        - weight: 1
+          text: "Nhà vua mỉm cười, chẳng giữ bạn lại. Khi bạn bước ra cửa, một người hầu đặt vào tay bạn chiếc bánh còn ấm."
+          effects: { prana: 2, papa: -1 }
+
+- id: al_hindu_pat_naga_gem
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Viên ngọc trên mũ rắn"
+  text: "Một vị vua naga trườn ngang qua sảnh, trên đầu có một viên ngọc sáng như trăng. Ngài dừng lại trước bạn, mắt không rời, như đang cân nhắc."
+  realms: [patala]
+  weight: 3
+  choices:
+    - id: bow_deep
+      label: "Cúi chào thật sâu"
+      outcomes:
+        - weight: 1
+          text: "Ngài đáp lại bằng một cái nghiêng đầu khẽ. Ánh ngọc quét ngang qua bạn, ấm như nắng sớm."
+          effects: { punya: 2, prana: 1 }
+    - id: meet_gaze
+      label: "Giữ ánh mắt nhìn thẳng"
+      outcomes:
+        - weight: 1
+          text: "Hai bên nhìn nhau rất lâu. Rồi ngài khẽ thè lưỡi, như một lời ghi nhận, và trườn đi tiếp."
+          effects: { prana: 2, papa: 1 }
+
+- id: al_hindu_pat_rival_toast
+  status: draft
+  sensitive: true
+  scene: [night, gambling_table]
+  title: "Chén rượu của đối thủ"
+  text: "Một chiến binh asura từng thua bạn ở đấu trường đến bàn bạn, tay cầm hai chén rượu. Anh ta không cười, nhưng cũng không có vẻ giận."
+  realms: [patala]
+  weight: 3
+  choices:
+    - id: accept_cup
+      label: "Nhận chén rượu và uống cùng"
+      outcomes:
+        - weight: 1
+          text: "Hai người uống trong im lặng. Khi chén đã cạn, anh ta nói sẽ gặp lại bạn ở sân đấu mùa sau."
+          effects: { prana: 2 }
+    - id: challenge_again
+      label: "Đề nghị đấu thêm một lượt ngay đêm nay"
+      outcomes:
+        - weight: 1
+          text: "Anh ta bật cười lần đầu. Trận thứ hai không ai chịu nhường ai, và cả sân reo vang đến sáng."
+          effects: { prana: 3, papa: 1 }
+
+- id: al_hindu_pat_vasuki_hall
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Sảnh của Vasuki"
+  text: "Bạn được dẫn vào sảnh của Vasuki, nơi các vị vua naga ngồi trên những vòng thân khổng lồ cuộn thành ghế. Không ai nói to, nhưng cả gian sảnh như đang thở theo một nhịp."
+  realms: [patala]
+  weight: 2
+  choices:
+    - id: sit_silent
+      label: "Ngồi lặng lẽ ở rìa sảnh"
+      outcomes:
+        - weight: 1
+          text: "Nhịp thở chung dần ngấm vào người bạn. Bạn rời sảnh với đầu óc nhẹ và rõ ràng như sau một đêm ngủ sâu."
+          effects: { papa: -2, prana: 1 }
+    - id: speak_up
+      label: "Xin được thưa vài lời với các vị vua"
+      outcomes:
+        - weight: 1
+          text: "Các vị vua nghe hết, không ai ngắt lời. Lời bạn nói xong, một vị gật đầu và cho người rót thêm rượu."
+          effects: { prana: 1, punya: 1 }
+
+- id: al_hindu_pat_old_banner
+  status: draft
+  sensitive: true
+  scene: [day, desk]
+  title: "Lá cờ của kiếp trước"
+  text: "Một người lính asura mang tới cho bạn một lá cờ cũ, bảo rằng nhặt được ở rìa Patala. Dải vải nhắc bạn về một thời bạn từng đứng dưới cờ và tin vào nó."
+  realms: [patala]
+  weight: 2
+  choices:
+    - id: keep_banner
+      label: "Giữ lá cờ, treo lên phòng của mình"
+      outcomes:
+        - weight: 1
+          text: "Lá cờ làm căn phòng lạ trở nên quen hơn. Bạn thấy mình có một chỗ để trở về trong cõi này."
+          effects: { prana: 2, papa: 1 }
+    - id: fold_banner
+      label: "Gấp lại, trả cho người lính"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp từng nếp cho thật ngay ngắn. Người lính nhận lấy, gật đầu như hiểu điều bạn không nói."
+          effects: { papa: -2, prana: -1 }
+
+- id: al_hindu_pat_gem_tunnel
+  status: draft
+  sensitive: true
+  scene: [night, fog]
+  title: "Hành lang không có đáy"
+  text: "Bạn đi lạc vào một hành lang dài dưới lòng đất. Hai bên tường nạm đầy ngọc xanh, ngọc đỏ, và xa tít có tiếng chuông đền ngân từ một tầng sâu hơn."
+  realms: [patala]
+  weight: 2
+  choices:
+    - id: go_deeper
+      label: "Đi tiếp, theo tiếng chuông"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi rất lâu mà tiếng chuông vẫn xa như cũ. Nhưng đường đi dưới ánh ngọc đẹp đến mức bạn quên mệt."
+          effects: { prana: 2, punya: -1 }
+    - id: sit_light
+      label: "Ngồi xuống dưới ánh ngọc, nghĩ về kiếp trước"
+      outcomes:
+        - weight: 1
+          text: "Ánh sáng không chói, không nóng, soi từng việc cũ lên như trên mặt nước. Bạn nhìn mà không vội đánh giá."
+          effects: { papa: -2, prana: -1 }
+
+- id: al_hindu_pat_gift_sutala
+  status: draft
+  sensitive: true
+  scene: [day, market_stall]
+  title: "Món quà ở Sutala"
+  text: "Trong khu chợ Sutala, một người thợ asura chìa ra chiếc vòng tay bằng bạc nạm ngọc nhỏ. Ông bảo đó là quà của nhà vua dành cho bất kỳ ai ghé thăm lần đầu."
+  realms: [patala]
+  weight: 2
+  choices:
+    - id: wear_it
+      label: "Đeo vào tay, nhận làm kỷ niệm"
+      outcomes:
+        - weight: 1
+          text: "Chiếc vòng vừa vặn như được đo trước. Bạn thấy mình thuộc về nơi này nhiều hơn một chút."
+          effects: { prana: 2, punya: 1 }
+    - id: give_away
+      label: "Cảm ơn rồi nhờ ông trao lại cho người nghèo hơn"
+      outcomes:
+        - weight: 1
+          text: "Ông thợ bật cười rồi cất vòng đi, hứa sẽ làm đúng lời. Bạn đi tiếp với đôi tay trống nhưng nhẹ."
+          effects: { punya: 2, papa: -1 }

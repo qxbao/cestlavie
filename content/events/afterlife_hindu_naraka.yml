@@ -1,0 +1,200 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events of the Hindu Cosmology, realm Naraka. Restrained, sensitive, draft: only a human approves.
+
+- id: al_hindu_nar_faces_in_heat
+  status: draft
+  sensitive: true
+  scene: [night, fire]
+  title: "Những gương mặt trong hơi nóng"
+  text: "Trong làn hơi nóng, từng gương mặt hiện lên rồi lặng lẽ đứng chờ: người bạn từng nói nặng lời, người làm thuê bạn trả thiếu công, người láng giềng bạn làm ngơ."
+  realms: [naraka]
+  weight: 3
+  choices:
+    - id: face_each
+      label: "Nhìn từng người cho tới hết"
+      outcomes:
+        - weight: 1
+          text: "Hơi nóng rát hơn và sức bạn rút đi, nhưng sau mỗi gương mặt, gánh trên vai lại nhẹ đi một chút."
+          effects: { papa: -3, prana: -1 }
+    - id: rest_first
+      label: "Xin nghỉ một lát rồi mới nhìn tiếp"
+      outcomes:
+        - weight: 1
+          text: "Các gương mặt vẫn đứng đó, kiên nhẫn như người đợi xe. Bạn lấy lại hơi thở, và thấy mình sẽ quay lại được."
+          effects: { prana: 2, papa: 1 }
+
+- id: al_hindu_nar_yamaduta_walk
+  status: draft
+  sensitive: true
+  scene: [night, ledger]
+  title: "Bước chân của sứ giả"
+  text: "Một Yamaduta đi ngang qua, dừng lại đếm số bước bạn đã đi trong thung lũng. Ông ta nghiêm nghị, nhưng giọng nói không có chút gay gắt nào."
+  realms: [naraka]
+  weight: 3
+  choices:
+    - id: ask_how_long
+      label: "Hỏi còn bao lâu nữa"
+      outcomes:
+        - weight: 1
+          text: "Ông ta trả lời rằng nợ nào rồi cũng có ngày hết, chỉ không ai biết trước ngày ấy. Bạn thấy lời đó nặng, nhưng cũng thấy có chỗ để tựa."
+          effects: { prana: 1, papa: -1 }
+    - id: walk_beside
+      label: "Lặng lẽ đi cùng một đoạn"
+      outcomes:
+        - weight: 1
+          text: "Hai người đi song song, không ai nói thêm. Hết đoạn đường, ông ta khẽ gật đầu rồi rẽ sang lối khác."
+          effects: { papa: -2 }
+
+- id: al_hindu_nar_ajamila_name
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Một danh hiệu từ thuở nhỏ"
+  text: "Bạn nhớ câu chuyện Ajamila, người gọi tên Narayana trong phút cuối chỉ vì đó là tên đứa con út. Giữa thung lũng nóng, chính cái tên ấy bất chợt dâng lên đầu môi."
+  realms: [naraka]
+  weight: 3
+  choices:
+    - id: chant_aloud
+      label: "Niệm thành tiếng"
+      outcomes:
+        - weight: 1
+          text: "Tiếng niệm vang lên lạc lõng giữa thung lũng, rồi hơi nóng quanh bạn dịu xuống thấy rõ. Các sứ giả đi ngang cũng chậm bước."
+          effects: { papa: -1, prana: 2 }
+    - id: chant_inside
+      label: "Niệm thầm, chỉ mình bạn nghe"
+      outcomes:
+        - weight: 1
+          text: "Cái tên lặp đi lặp lại trong ngực như nhịp tim. Chẳng ai hay, nhưng bạn thấy mình không còn đứng một mình."
+          effects: { punya: 1, papa: -1 }
+
+- id: al_hindu_nar_borrowed_load
+  status: draft
+  sensitive: true
+  scene: [night, ledger]
+  title: "Gánh nặng của người khác"
+  text: "Một linh hồn ngồi bệt bên lối đi, hai tay ôm vai như đang gánh thứ gì rất nặng. Bạn nhận ra họ cũng đang trả một món nợ chưa gần hết."
+  realms: [naraka]
+  weight: 3
+  choices:
+    - id: share_load
+      label: "Ngồi xuống cạnh, chia bớt hơi sức"
+      outcomes:
+        - weight: 1
+          text: "Bạn không gánh thay được gì, chỉ ngồi cạnh thôi. Vậy mà sau một lúc, người ấy thở đều hơn."
+          effects: { punya: 2, prana: -1 }
+    - id: keep_walking
+      label: "Đi tiếp, giữ sức cho phần của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi qua với bước đều. Đường còn dài, và sức của bạn cũng chỉ có chừng ấy."
+          effects: { prana: 1 }
+
+- id: al_hindu_nar_old_house
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Căn nhà cũ trong khói"
+  text: "Hơi nóng uốn cong, và trong đó hiện ra căn bếp nhà cũ: bình nước, nồi cơm, chiếc ghế của người bạn từng cãi nhau rồi không kịp làm lành."
+  realms: [naraka]
+  weight: 3
+  choices:
+    - id: sit_in_kitchen
+      label: "Bước vào ngồi trên chiếc ghế ấy"
+      outcomes:
+        - weight: 1
+          text: "Chiếc ghế ấm như vừa có người rời đi. Bạn ngồi đủ lâu để nghe lại những câu đã nói, và những câu lẽ ra nên nói."
+          effects: { papa: -3, prana: -1 }
+    - id: stand_at_door
+      label: "Đứng ngoài ngưỡng cửa nhìn vào"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhìn cho tới khi hình ảnh nhạt dần. Chưa vào được, nhưng bạn biết cánh cửa ấy vẫn còn."
+          effects: { papa: -1, prana: 1 }
+
+- id: al_hindu_nar_thirst
+  status: draft
+  sensitive: true
+  scene: [night, famine]
+  title: "Cơn khát bên sông"
+  text: "Xa xa có tiếng nước chảy, nhưng đường tới đó phải đi qua một vùng đất nóng bỏng. Cổ họng bạn khô như giấy."
+  realms: [naraka]
+  weight: 2
+  choices:
+    - id: cross_ground
+      label: "Băng qua vùng đất nóng để tới bờ nước"
+      outcomes:
+        - weight: 1
+          text: "Chân bạn bỏng rát suốt đoạn đường, nhưng tới bờ, ngụm nước đầu tiên mát như nước giếng nhà cũ."
+          effects: { papa: -2, prana: -1 }
+    - id: wait_thirsty
+      label: "Ở lại chịu khát, chờ nóng bớt"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi nhìn bóng nước xa xa và đếm hơi thở. Cơn khát không đi, nhưng bạn học được cách ngồi cạnh nó."
+          effects: { papa: -1, punya: 1 }
+
+- id: al_hindu_nar_ledger_line
+  status: draft
+  sensitive: true
+  scene: [ledger, night]
+  title: "Một dòng chưa trả hết"
+  text: "Chitragupta cho gọi bạn trở lại bàn sổ. Ông chỉ vào một dòng bạn tưởng đã xong từ lâu: một lời hứa với người bạn không thực hiện."
+  realms: [naraka]
+  weight: 2
+  choices:
+    - id: accept_line
+      label: "Nhận dòng ấy là của mình"
+      outcomes:
+        - weight: 1
+          text: "Ông gật đầu, khoanh nhẹ một nét bên lề. Bạn quay về lối cũ, thấy nhẹ đi nhưng cũng mệt hơn."
+          effects: { papa: -3, prana: -2 }
+    - id: ask_context
+      label: "Xin kể lại hoàn cảnh của lời hứa ấy"
+      outcomes:
+        - weight: 1
+          text: "Ông nghe hết, không ngắt lời. Dòng sổ vẫn còn đó, nhưng bên cạnh có thêm một dòng chú nhỏ."
+          effects: { papa: -1, punya: 1 }
+
+- id: al_hindu_nar_cool_wind
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Luồng gió mát"
+  text: "Một luồng gió mát bất ngờ thổi qua thung lũng, mang theo mùi đèn dầu và hoa cúc vạn thọ. Ở dương gian, ai đó đang làm lễ cho bạn."
+  realms: [naraka]
+  weight: 2
+  choices:
+    - id: drink_breeze
+      label: "Đứng yên hít thở cho thật sâu"
+      outcomes:
+        - weight: 1
+          text: "Bạn hít đầy lồng ngực mùi hoa và khói đèn dầu. Hơi nóng nơi ngực dịu đi, sức quay về từng chút."
+          effects: { prana: 3 }
+    - id: send_back
+      label: "Gửi lại lời cảm ơn theo chiều gió"
+      outcomes:
+        - weight: 1
+          text: "Chẳng biết lời ấy có tới nơi không. Nhưng khi nói xong, bạn thấy mình nhẹ hơn một chút."
+          effects: { punya: 2, papa: -1 }
+
+- id: al_hindu_nar_last_day
+  status: draft
+  sensitive: true
+  scene: [night, throne]
+  title: "Cánh cửa chưa mở"
+  text: "Bạn nhận ra một cánh cửa nhỏ ở cuối thung lũng, chưa mở. Một Yamaduta đứng bên cạnh, nói rằng cửa sẽ tự mở khi nợ hết, không sớm hơn một ngày."
+  realms: [naraka]
+  weight: 2
+  choices:
+    - id: sit_by_door
+      label: "Ngồi chờ ngay trước cửa"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi đó rất lâu. Thời gian chậm lại, nhưng mỗi hơi thở trôi qua đều là một phần nợ vơi đi."
+          effects: { papa: -2, prana: -1 }
+    - id: turn_back
+      label: "Quay lại, làm tiếp phần việc của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe tiếng cười khẽ của sứ giả sau lưng, không phải chế nhạo mà như ông đồng tình. Bạn quay về thung lũng với bước chân vững hơn."
+          effects: { papa: -1, punya: 1 }

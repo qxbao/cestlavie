@@ -1,0 +1,200 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Afterlife events of the Hindu Cosmology, Realm Svarga (Indra's heaven). Restrained, sensitive, draft: only a human approves.
+
+- id: al_hindu_sva_nandana_garden
+  status: draft
+  sensitive: true
+  scene: [day, spring]
+  title: "Vườn Nandana"
+  text: "Cổng vườn Nandana mở ra, hoa nở quanh năm và hương thơm đậm tới mức bạn có thể nếm được. Dưới tán cây, nước chảy qua những phiến đá trắng."
+  realms: [svarga]
+  weight: 3
+  choices:
+    - id: wander_garden
+      label: "Dạo hết khu vườn, không vội"
+      outcomes:
+        - weight: 1
+          text: "Mỗi lối đi lại mở ra một vườn hoa khác. Bạn quên cả thời gian, và quên cả việc mình đang quên."
+          effects: { prana: 2, punya: -1 }
+    - id: sit_by_water
+      label: "Ngồi bên dòng nước, chỉ nhìn"
+      outcomes:
+        - weight: 1
+          text: "Nước chảy mãi một nhịp. Bạn nhận ra niềm vui lớn nhất ở đây là không cần làm gì."
+          effects: { prana: 1 }
+
+- id: al_hindu_sva_gandharva_music
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Tiếng đàn gandharva"
+  text: "Các gandharva đàn hát giữa sân đá, và tiếng nhạc không có đoạn nào lặp lại. Mỗi người nghe thấy trong đó một ký ức riêng."
+  realms: [svarga]
+  weight: 3
+  choices:
+    - id: listen_closely
+      label: "Nhắm mắt nghe cho trọn"
+      outcomes:
+        - weight: 1
+          text: "Trong tiếng đàn bạn nghe lại giọng ru của mẹ, rõ từng hơi. Khi nhạc dừng, bạn thấy mình vừa khóc mà không biết."
+          effects: { prana: 3, punya: -1 }
+    - id: learn_tune
+      label: "Xin một nhạc công chỉ cách gảy một khúc"
+      outcomes:
+        - weight: 1
+          text: "Người nhạc công cười hiền và chỉ cho bạn một khúc ngắn. Bạn gảy chưa đúng, nhưng khúc ấy là của riêng bạn."
+          effects: { punya: 1 }
+
+- id: al_hindu_sva_apsara_dance
+  status: draft
+  sensitive: true
+  scene: [day, altar]
+  title: "Điệu múa của các apsara"
+  text: "Các apsara múa trên thềm đá, tà áo bay như khói. Điệu múa kể một câu chuyện cổ, từng bàn tay, từng ánh mắt đều là một lời."
+  realms: [svarga]
+  weight: 3
+  choices:
+    - id: watch_dance
+      label: "Ngồi xem tới hết điệu"
+      outcomes:
+        - weight: 1
+          text: "Khi điệu múa kết thúc, bạn chợt hiểu câu chuyện cũng là chuyện của mình. Bạn vỗ tay rất khẽ."
+          effects: { prana: 2, punya: -1 }
+    - id: ask_meaning
+      label: "Hỏi một vũ công về ý nghĩa từng động tác"
+      outcomes:
+        - weight: 1
+          text: "Cô giảng cho bạn từng thế tay như giảng một bài kinh. Bạn nhớ được ba thế, và cả ba đều mang theo một ý hay."
+          effects: { punya: 1, papa: -1 }
+
+- id: al_hindu_sva_kalpavriksha
+  status: draft
+  sensitive: true
+  scene: [day, spring]
+  title: "Cây như ý"
+  text: "Giữa quảng trường có cây như ý, cành lá xòe rộng như mái nhà. Ai đứng dưới tán và nghĩ tới điều mong ước, điều ấy sẽ hiện ra."
+  realms: [svarga]
+  weight: 2
+  choices:
+    - id: wish_for_self
+      label: "Ước cho riêng mình một bữa ăn như thuở nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Bát cơm nóng hiện ra, có cả mùi khói bếp. Bạn ăn hết, và thấy phước báu trong người vơi đi một chút."
+          effects: { prana: 3, punya: -2 }
+    - id: wish_for_other
+      label: "Ước cho một người còn sống được bình an"
+      outcomes:
+        - weight: 1
+          text: "Chẳng có gì hiện ra trước mặt bạn. Nhưng lá trên cây khẽ rung, như tiếng ai đáp lại."
+          effects: { punya: 1, prana: -1 }
+
+- id: al_hindu_sva_airavata
+  status: draft
+  sensitive: true
+  scene: [day, throne]
+  title: "Voi trắng Airavata"
+  text: "Con voi trắng Airavata đi ngang qua đường lát đá, từng bước chậm và nặng như nhịp trống. Nó dừng lại trước bạn, ngà vươn dài trong nắng."
+  realms: [svarga]
+  weight: 2
+  choices:
+    - id: touch_trunk
+      label: "Đưa tay chạm vào vòi voi"
+      outcomes:
+        - weight: 1
+          text: "Da voi ấm và hơi ráp như vỏ cây già. Nó thở ra một hơi dài, rồi bước tiếp, để bạn đứng lại với bàn tay còn nóng."
+          effects: { prana: 2, punya: -1 }
+    - id: step_aside
+      label: "Lùi sang bên nhường đường"
+      outcomes:
+        - weight: 1
+          text: "Con voi đi qua, đoàn tùy tùng theo sau. Một người trong đó cúi đầu chào bạn như chào khách quý."
+          effects: { punya: 1 }
+
+- id: al_hindu_sva_fallen_warrior
+  status: draft
+  sensitive: true
+  scene: [night, hearth]
+  title: "Người lính ngã xuống nơi chiến trận"
+  text: "Một người lính trẻ ngồi lặng bên bậc thềm, áo giáp còn vết nứt. Người ấy đến đây trong một ngày giao tranh, và chẳng ai dám hỏi nhớ gì."
+  realms: [svarga]
+  weight: 2
+  choices:
+    - id: sit_with_him
+      label: "Ngồi xuống bên cạnh, không hỏi gì"
+      outcomes:
+        - weight: 1
+          text: "Một lúc sau người ấy nói tên làng mình, rồi tên người mẹ. Bạn nghe hết, và nhắc lại từng tên cho người ấy yên lòng."
+          effects: { punya: 1, prana: 1 }
+    - id: share_merit
+      label: "Chia cho người ấy một phần phước báu của mình"
+      outcomes:
+        - weight: 1
+          text: "Người lính ngẩng lên, nét mặt dịu lại. Bạn thấy trong người trống hơn một chút, và không tiếc."
+          effects: { punya: -1, prana: 2 }
+
+- id: al_hindu_sva_sages_debate
+  status: draft
+  sensitive: true
+  scene: [day, desk]
+  title: "Các bậc hiền triết luận đạo"
+  text: "Dưới một mái hiên cao, các bậc hiền triết ngồi thành vòng và bàn về một câu hỏi: vì sao niềm vui lại không giữ được lâu. Họ mời bạn ngồi nghe."
+  realms: [svarga]
+  weight: 3
+  choices:
+    - id: listen_quietly
+      label: "Ngồi nghe tới tận cuối buổi"
+      outcomes:
+        - weight: 1
+          text: "Không ai đưa ra câu trả lời chung, chỉ những câu hỏi hay hơn. Bạn ra về mà lòng nhẹ và rộng hơn."
+          effects: { punya: 2, papa: -1 }
+    - id: join_debate
+      label: "Nói điều mình hiểu sau một đời sống"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói chậm, vấp mấy lần. Một hiền triết gật đầu: lời của người từng sống cũng nặng như lời kinh."
+          effects: { punya: 1, prana: 1 }
+
+- id: al_hindu_sva_indra_court
+  status: draft
+  sensitive: true
+  scene: [day, throne]
+  title: "Triều đình của Indra"
+  text: "Indra ngự trên ngai ở Amaravati, tay cầm chày kim cương, nét mặt bình thản như người đã tiếp khách từ rất lâu. Ông mời mọi linh hồn mới lên tới ngồi gần."
+  realms: [svarga]
+  weight: 2
+  choices:
+    - id: ask_how_long
+      label: "Hỏi vua trời rằng chỗ này sẽ ở được bao lâu"
+      outcomes:
+        - weight: 1
+          text: "Indra chỉ mỉm cười và nói: đến khi phước báu còn. Câu trả lời giản dị, và bạn thấy mình hiểu rõ hơn."
+          effects: { punya: 1, papa: -1 }
+    - id: accept_feast
+      label: "Nhận chén nước soma và dự tiệc"
+      outcomes:
+        - weight: 1
+          text: "Tiệc kéo dài tới khi sao lặn. Bạn rời bàn với bước chân nhẹ, và một khoảng trống nhỏ sau ngực."
+          effects: { prana: 3, punya: -2 }
+
+- id: al_hindu_sva_fading_garland
+  status: draft
+  sensitive: true
+  scene: [night, altar]
+  title: "Vòng hoa héo"
+  text: "Vòng hoa quanh cổ bạn vẫn thơm, nhưng một cánh hoa đã khẽ rũ. Ở Svarga, người ta biết rằng khi hoa bắt đầu héo thì phước báu đã vơi."
+  realms: [svarga]
+  weight: 2
+  choices:
+    - id: keep_garland
+      label: "Giữ vòng hoa trên cổ tới khi nó tàn"
+      outcomes:
+        - weight: 1
+          text: "Bạn không giấu nó, cũng không tháo ra. Cánh hoa rụng chậm, và mùi thơm ở lại lâu hơn bạn nghĩ."
+          effects: { prana: 1, punya: -1 }
+    - id: give_it_away
+      label: "Tháo vòng hoa tặng một linh hồn mới lên"
+      outcomes:
+        - weight: 1
+          text: "Người ấy đeo vào, ngạc nhiên vì nó còn tươi. Trong tay bạn chỉ còn mùi thơm, nhưng đủ cho một buổi chiều."
+          effects: { punya: 2, prana: -1 }
