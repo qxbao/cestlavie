@@ -1,0 +1,1150 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Speculative local scenes. The adaptation context and limits are in norway/2025-2075.
+
+- id: hist_norway_future_basement_slope
+  status: draft
+  brief: norway/2025-2075
+  scene: [rain, desk]
+  title: "Dốc xuống tầng hầm"
+  text: "Ở buổi họp nhà chung cư, bản vẽ sửa dốc ngầm cho thấy nước mưa sẽ dồn đúng vào ô để xe đẩy."
+  when: 'year >= 2025 && year <= 2040 && age >= 17 && age <= 80'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Xin làm một rãnh cạn trước cửa"
+      outcomes:
+        - weight: 1
+          text: "Người thợ lấy phấn kẻ thêm một đường. Mấy nhà đồng ý san nhau tiền sửa."
+          effects: {relations: 2, money: -0.02}
+    - id: b
+      label: "Dời xe đẩy lên sảnh"
+      outcomes:
+        - weight: 1
+          text: "Từ hôm ấy xe khô ráo, nhưng lối qua hẹp đi. Bạn phải xếp lại từng chiếc sau mỗi buổi chiều."
+          effects: {happiness: -1, relations: 1}
+
+- id: hist_norway_future_rent_deposit
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, desk]
+  title: "Tiền cọc căn phòng đầu tiên"
+  text: "Có một phòng vừa túi tiền ở gần một ga ngoại ô Oslo. Người cho thuê lấy thước đo chiều rộng ô cửa để xem giường cũ của bạn có lọt qua không."
+  when: 'year >= 2025 && year <= 2050 && age >= 18 && age <= 35'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Xin xem từng khoản trước khi ký"
+      outcomes:
+        - weight: 1
+          text: "Hai bên gạch mục thu tiền chìa khóa. Khoản cọc vẫn lớn, nhưng bạn biết chính xác mình phải dành bao nhiêu."
+          effects: {money: -0.08}
+          skills: {scholarship: 2}
+    - id: b
+      label: "Chia phòng với người quen"
+      outcomes:
+        - weight: 1
+          text: "Hai người dùng chung bếp và thay nhau kê giường, mỗi chiếc quay về một phía để cửa còn mở được."
+          effects: {relations: 3, happiness: -1}
+
+- id: hist_norway_future_shared_hall
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, day]
+  title: "Chiếc ghế kê ở sảnh"
+  text: "Khu nhà vừa thay chuông cửa. Một người hàng xóm thấp bé phải kiễng chân mới bấm được, còn ghế nhựa kê bên dưới cứ trượt trên sàn."
+  when: 'year >= 2028 && year <= 2058 && age >= 9 && age <= 16'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Vẽ vị trí hạ chuông"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngồi chờ người quản lý đi ngang để đưa hình vẽ. Tuần sau, hàng xóm bấm chuông bằng cả bàn chân đứng vững trên nền."
+          effects: {relations: 2}
+          skills: {craft: 1}
+    - id: b
+      label: "Đỡ ghế cho hàng xóm"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ ghế khỏi xê dịch cho đến khi cửa mở. Hôm sau, người đó mang sang một miếng lót cao su."
+          effects: {relations: 2}
+
+- id: hist_norway_future_house_parts
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, day]
+  title: "Cửa tháo từ nhà cũ"
+  text: "Một dãy căn hộ sắp được sửa. Thay vì chở mọi thứ đi nghiền, đội thợ bày bản lề và tay nắm còn tốt dọc hành lang."
+  when: 'year >= 2032 && year <= 2070 && age >= 18 && age <= 79'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Nhận một bộ về sửa cửa"
+      outcomes:
+        - weight: 1
+          text: "Bạn đánh sạch lớp sơn bám quanh ốc vít. Tay nắm lắp lại hơi sẫm màu nhưng cánh cửa thôi bị kẹt."
+          effects: {money: 0.02}
+          skills: {craft: 2}
+    - id: b
+      label: "Ghi cỡ từng bộ vào thùng"
+      outcomes:
+        - weight: 1
+          text: "Đội thợ dùng bảng bạn ghi để gửi các bộ cùng cỡ đến một dãy nhà khác."
+          effects: {relations: 2}
+          skills: {scholarship: 1}
+
+- id: hist_norway_future_move_notice
+  status: draft
+  brief: norway/2025-2075
+  scene: [desk, rain]
+  title: "Tấm biển ở cửa cuối phố"
+  text: "Chủ một nhà dưới chân dốc chuẩn bị chuyển đi sau lần đường vào nhà bị sạt. Họ đặt ngoài cửa một bàn ăn, ai cần có thể mang về."
+  when: 'year >= 2035 && year <= 2063 && age >= 25 && age <= 88'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Giúp tháo chân bàn"
+      outcomes:
+        - weight: 1
+          text: "Bạn lật bàn lên và thấy dưới mặt gỗ có vạch đo chiều cao trẻ con. Chủ nhà chụp lại trước khi bạn tháo hết ốc."
+          effects: {relations: 3}
+          skills: {craft: 1}
+    - id: b
+      label: "Hỏi chủ nhà muốn mang gì theo"
+      outcomes:
+        - weight: 1
+          text: "Người ấy xin giữ lại mảnh gỗ ở một góc. Bạn bọc mảnh đó trong giấy và để cạnh các thùng đã đóng."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_norway_future_spare_key
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, hearth]
+  title: "Chìa khóa để lại"
+  text: "Một người sống cùng khu đặt vấn đề gửi chìa khóa dự phòng. Mùa trơn trượt vừa rồi, người ấy đã đánh rơi chìa dưới bậc thềm và đứng ngoài lâu đến tê tay."
+  when: 'year >= 2025 && year <= 2049 && age >= 65 && age <= 100'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Đổi số liên lạc rồi nhận chìa"
+      outcomes:
+        - weight: 1
+          text: "Hai người hẹn khi nào cần thì gõ trước. Người hàng xóm yên lòng đến mức thôi giấu chìa dưới chậu đất."
+          effects: {relations: 3}
+    - id: b
+      label: "Hỏi ban quản lý về hộp chìa khóa"
+      outcomes:
+        - weight: 1
+          text: "Hộp đặt ở chỗ có mái che, mở bằng mã riêng của người gửi. Bạn chép hướng dẫn bằng chữ lớn để họ giữ lại."
+          effects: {relations: 2}
+          skills: {scholarship: 1}
+
+- id: hist_norway_future_front_step
+  status: draft
+  brief: norway/2025-2075
+  scene: [rain, hearth]
+  title: "Một bậc trước cửa"
+  text: "Thợ sửa nhà dụi tay vào áo rồi đặt tấm ván lên bậc cửa. Dốc dựng thử đi được, nhưng hai người tránh nhau thì một người phải lùi."
+  when: 'year >= 2041 && year <= 2075 && age >= 54 && age <= 100'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Thử lại bằng xe có bánh"
+      outcomes:
+        - weight: 1
+          text: "Bạn đưa xe qua lúc mặt ván còn ướt. Người thợ nhìn vệt bánh rồi nới dốc thêm một gang tay."
+          effects: {health: 1}
+          skills: {craft: 2}
+    - id: b
+      label: "Dời tay vịn sang bên kia"
+      outcomes:
+        - weight: 1
+          text: "Tay vịn mới giúp bạn đứng vững khi mở cửa. Người thợ tháo luôn chiếc móc áo đang chắn lối."
+          effects: {health: 2, relations: 1}
+
+- id: hist_norway_future_district_heating_room
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, hearth]
+  title: "Sảnh vẫn còn ấm"
+  text: "Giữa đợt rét, hội cư dân chừa phòng sinh hoạt làm chỗ sưởi ban ngày. Đến trưa, một người kéo chiếc ghế duy nhất lại sát cửa để đón người tới sau."
+  when: 'year >= 2032 && year <= 2065 && age >= 40 && age <= 90'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Sang mượn thêm ghế"
+      outcomes:
+        - weight: 1
+          text: "Khi trở về, bạn thấy đã có người dọn một góc cho các nhà mang theo trẻ nhỏ."
+          effects: {relations: 3}
+    - id: b
+      label: "Đem bình nước nóng sang"
+      outcomes:
+        - weight: 1
+          text: "Bình cạn rất nhanh. Một người trước giờ chỉ gật đầu chào ở cầu thang ngồi lại kể hết đường đi làm cũ của mình."
+          effects: {relations: 2, happiness: 2}
+
+- id: hist_norway_future_street_names
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, day]
+  title: "Hai tiếng đọc một tên"
+  text: "Tổ dân phố ở Voss ghi lại những cách phát âm tên các làng quanh vùng. Ông bán bánh và người đưa thư đọc tên cùng một xóm mà người ngoài tưởng là hai nơi khác nhau."
+  when: 'year >= 2025 && year <= 2057 && age >= 7 && age <= 14'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi cả hai kể lại đường đến xóm"
+      outcomes:
+        - weight: 1
+          text: "Hóa ra hai người chỉ vào cùng một khúc quanh. Bạn nhớ tên xóm nhờ câu chuyện về cái cầu gỗ ở đó."
+          effects: {relations: 1}
+          skills: {scholarship: 2}
+    - id: b
+      label: "Thử đọc theo người đưa thư"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhầm đúng âm khó nhất. Ông bán bánh nhắc lại chậm rãi rồi cho bạn đánh dấu chỗ phải đổi giọng."
+          effects: {happiness: 1}
+          skills: {scholarship: 1}
+
+- id: hist_norway_future_school_yard
+  status: draft
+  brief: norway/2025-2075
+  scene: [rain, day]
+  title: "Sân chơi còn vũng nước"
+  text: "Sau mưa, một nửa chỗ sân trẻ con vẫn chơi chìm dưới vũng. Một nhóm đem viên phấn lớn ra vẽ xem phần nào còn đủ rộng để chạy."
+  when: 'year >= 2028 && year <= 2054 && age >= 8 && age <= 15'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Chừa lối khô cho mọi người qua"
+      outcomes:
+        - weight: 1
+          text: "Đường phấn quanh mép vũng bị nhòe. Bạn kiếm mấy viên sỏi xếp lại để người đến sau nhìn ra lối."
+          effects: {relations: 2}
+          skills: {craft: 1}
+    - id: b
+      label: "Đổi sang trò ném vòng"
+      outcomes:
+        - weight: 1
+          text: "Các bạn đứng thành hàng cạnh mái che. Người ném hụt đầu tiên bật cười khi vòng nổi lềnh bềnh trong vũng."
+          effects: {happiness: 2, relations: 1}
+
+- id: hist_norway_future_winter_swap
+  status: draft
+  brief: norway/2025-2075
+  scene: [market, winter]
+  title: "Đôi ủng mới mà cũ"
+  text: "Hội đổi đồ mùa đông xếp ủng từ nhỏ đến lớn. Đôi vừa chân bạn có một vết xước dài, còn đôi đẹp hơn lại hở gót."
+  when: 'year >= 2025 && year <= 2051 && age >= 6 && age <= 16'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Chọn đôi vừa chân"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhờ người giữ quầy chỉ cách chà khô lớp da. Trên đường về, vết xước làm bạn nhận ra ngay đôi nào là của mình."
+          effects: {health: 1}
+          skills: {craft: 1}
+    - id: b
+      label: "Để lại đôi mình đã chật"
+      outcomes:
+        - weight: 1
+          text: "Người đến sau xỏ vừa cả hai chân. Bạn đứng đợi họ buộc dây xong mới chịu đi."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_norway_future_childcare_shift
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, day]
+  title: "Năm phút trước giờ đóng cửa"
+  text: "Nhà trẻ đổi giờ đón cuối ngày. Có người làm ca chiều đứng lại ngoài cửa để hỏi liệu con mình có thể đợi thêm đúng năm phút."
+  when: 'year >= 2027 && year <= 2062 && age >= 22 && age <= 56'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Cùng viết giờ đón thực tế"
+      outcomes:
+        - weight: 1
+          text: "Mấy người ghép lại lịch của cả tuần. Nhà trẻ xin thêm một lượt mở cửa vào hai chiều đông người cần nhất."
+          effects: {relations: 3}
+          skills: {scholarship: 1}
+    - id: b
+      label: "Đề nghị đổi lượt đón trong xóm"
+      outcomes:
+        - weight: 1
+          text: "Bạn và hai người ở cùng đường ghi một lịch luân phiên và hỏi từng gia đình có đồng ý hay không."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_norway_future_sleepover_quiet
+  status: draft
+  brief: norway/2025-2075
+  scene: [hearth, night]
+  title: "Đi ngủ ở nhà bạn"
+  text: "Cả nhóm xin được ngủ lại sau buổi chơi tối. Có người muốn thức đến sáng, còn đầu bên kia vách là một người vừa chuyển sang làm ca ngày."
+  when: 'year >= 2030 && year <= 2065 && age >= 11 && age <= 17'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Chuyển trò chơi xuống tấm thảm"
+      outcomes:
+        - weight: 1
+          text: "Tiếng quân gỗ rơi nghe nhỏ hẳn. Người cười to nhất cũng tự đưa tay lên miệng khi nhớ ra bên kia vách có người đang ngủ."
+          effects: {relations: 2}
+    - id: b
+      label: "Tắt đèn và kể chuyện thầm"
+      outcomes:
+        - weight: 1
+          text: "Chẳng ai gọi đúng tên người đang kể khi cả phòng tối om. Bạn cười đến mức phải úp mặt vào gối."
+          effects: {happiness: 3}
+
+- id: hist_norway_future_repair_stroller
+  status: draft
+  brief: norway/2025-2075
+  scene: [market, day]
+  title: "Cái bánh xe lắc"
+  text: "Ở buổi sửa đồ dùng chung, một chiếc xe đẩy bị lắc mỗi lần qua mép vỉa hè. Chủ xe chỉ có thể quay lại vào cuối buổi để lấy."
+  when: 'year >= 2035 && year <= 2068 && age >= 19 && age <= 68'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Tìm vòng đệm vừa trục"
+      outcomes:
+        - weight: 1
+          text: "Bạn thử ba cỡ rồi mới ấn được vòng đệm vào đúng chỗ. Khi kéo xe ra cửa, bánh lăn thẳng."
+          skills: {craft: 3}
+    - id: b
+      label: "Ghi rõ phải thay cả bánh"
+      outcomes:
+        - weight: 1
+          text: "Chủ xe nhận lời đợi thêm một tuần và mang chiếc bánh hỏng về cho thợ biết đúng cỡ."
+          effects: {relations: 2, money: -0.01}
+
+- id: hist_norway_future_estate_voice
+  status: draft
+  brief: norway/2025-2075
+  scene: [hearth, desk]
+  title: "Mặt sau tấm ảnh"
+  text: "Một gia đình trong khu nhờ bạn giúp ghi tên những người trong ảnh. Hai người lớn tuổi cùng nhớ địa điểm chụp, nhưng mỗi người kể một mùa khác nhau."
+  when: 'year >= 2047 && year <= 2075 && age >= 45 && age <= 100'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Giữ lại cả hai lời kể"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi rõ từng giọng ở dưới thay vì tự chọn một mùa. Người mang ảnh tới tìm thấy thêm một dấu ngày trên bì thư cũ."
+          effects: {relations: 3}
+          skills: {scholarship: 1}
+    - id: b
+      label: "Hỏi lại từ chi tiết chiếc áo"
+      outcomes:
+        - weight: 1
+          text: "Một người nhớ đã mượn chiếc áo vì hôm đó trở gió. Hai người cười vì mất nửa buổi mới nhớ ra đúng năm."
+          effects: {happiness: 2, relations: 1}
+
+- id: hist_norway_future_clinic_van
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, day]
+  title: "Buổi khám trong xe"
+  text: "Chiếc xe khám lưu động đỗ sát nhà văn hóa. Tờ chỉ đường dán ở cửa đặt ngược chiều con dốc nên mấy người đến trước đi vòng một lượt."
+  when: 'year >= 2026 && year <= 2056 && age >= 14 && age <= 100'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Xoay bảng về phía đầu dốc"
+      outcomes:
+        - weight: 1
+          text: "Người tới sau trông thấy lối vào ngay. Nhân viên nhờ bạn tránh sang bên để mở dốc lên xe."
+          effects: {relations: 2}
+    - id: b
+      label: "Góp ý thêm chỗ ngồi đợi"
+      outcomes:
+        - weight: 1
+          text: "Họ đưa ghế ra dưới mái hiên. Người đi cùng một bệnh nhân lớn tuổi đặt túi xuống và thở phào."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_norway_future_clinic_choice
+  status: draft
+  brief: norway/2025-2075
+  scene: [desk, day]
+  title: "Một buổi khám ở xa"
+  text: "Nơi khám đưa hai lịch, một lịch đến tận nơi và một lịch trò chuyện từ phòng kín ở trạm gần nhà. Cả hai đều có người giải thích cách chuẩn bị."
+  when: 'year >= 2033 && year <= 2068 && age >= 55 && age <= 100'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Chọn buổi ở trạm gần nhà"
+      outcomes:
+        - weight: 1
+          text: "Người hỗ trợ đợi bạn hỏi hết rồi mới tắt màn hình. Bạn còn kịp về trước khi đường về nhà lên băng."
+          effects: {health: 2, happiness: 1}
+    - id: b
+      label: "Đến gặp trực tiếp"
+      outcomes:
+        - weight: 1
+          text: "Chuyến đi mất cả buổi. Bù lại bạn chỉ được chỗ đau mà lần trước vẫn lúng túng khi mô tả."
+          effects: {health: 3, money: -0.02}
+
+- id: hist_norway_future_care_list
+  status: draft
+  brief: norway/2025-2075
+  scene: [hearth, desk]
+  title: "Những việc nhỏ trong tuần"
+  text: "Người đến giúp một cụ trong xóm xin cả nhóm ghi mọi việc cụ muốn tự làm. Đầu danh sách là pha trà, cuối danh sách là ra nhặt thư."
+  when: 'year >= 2039 && year <= 2075 && age >= 20 && age <= 75'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Đặt ấm nhẹ hơn trên kệ thấp"
+      outcomes:
+        - weight: 1
+          text: "Cụ tự châm nước rồi rót mời mọi người. Buổi sau, cụ dặn giữ nguyên chỗ chiếc ấm."
+          effects: {relations: 3}
+    - id: b
+      label: "Hỏi cụ muốn sửa lối lấy thư ra sao"
+      outcomes:
+        - weight: 1
+          text: "Cụ chỉ tay vào bậc trơn nhất. Bạn mượn một miếng thảm nhám để thử trước khi cả nhóm mua mới."
+          effects: {relations: 2}
+          skills: {craft: 1}
+
+- id: hist_norway_future_prescription_name
+  status: draft
+  brief: norway/2025-2075
+  scene: [desk, day]
+  title: "Hai hộp thuốc khác tên"
+  text: "Ở quầy thuốc, hộp đưa cho bạn khác màu hộp cũ. Nhân viên xoay cả hai hộp lại và chỉ những dòng chữ nhỏ có thể đối chiếu."
+  when: 'year >= 2025 && year <= 2050 && age >= 31 && age <= 100'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Xin họ ghi cách phân biệt lên giấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn về nhà kẹp tờ giấy cạnh các chỉ dẫn cũ. Lần sau nhìn màu hộp, bạn nhớ phải đọc kỹ tên trước."
+          effects: {health: 2}
+          skills: {scholarship: 1}
+    - id: b
+      label: "Hỏi nên mang hộp cũ đi đâu"
+      outcomes:
+        - weight: 1
+          text: "Quầy nhận lại hộp còn thừa theo hướng dẫn của họ. Tủ đồ nhà bạn bớt một thứ có thể lấy nhầm."
+          effects: {health: 1}
+
+- id: hist_norway_future_clinic_name
+  status: draft
+  brief: norway/2025-2075
+  scene: [desk, day]
+  title: "Tên gọi trong phòng chờ"
+  text: "Một người ngay cạnh bạn không đáp khi bảng mời họ vào. Tên trên màn hình dùng kiểu viết khác với cách họ từng ghi trên giấy."
+  when: 'year >= 2031 && year <= 2071 && age >= 19 && age <= 85'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi người ấy muốn được gọi thế nào"
+      outcomes:
+        - weight: 1
+          text: "Bạn chờ họ tự nói tên với nhân viên. Sau đó bảng mời hiện lại với dấu và cách viết họ chọn."
+          effects: {relations: 3}
+    - id: b
+      label: "Chỉ vào quầy để họ tự đối chiếu"
+      outcomes:
+        - weight: 1
+          text: "Nhân viên viết tên họ lên một tờ giấy riêng, đọc lại rồi mới cập nhật giấy hẹn."
+          effects: {relations: 2}
+
+- id: hist_norway_future_ice_walk
+  status: draft
+  brief: norway/2025-2075
+  scene: [winter, day]
+  title: "Vệt băng giữa hai bậc"
+  text: "Chỗ rẽ ra đường lớn sáng nay có một vệt băng trong suốt. Người đi trước chậm chân đúng lúc nên kịp nhắc những ai đang bước tới."
+  when: 'year >= 2040 && year <= 2075 && age >= 64 && age <= 100'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Rải đá vụn rồi đợi thêm người qua"
+      outcomes:
+        - weight: 1
+          text: "Lối đi trông xấu đi một chút nhưng đế giày bám chắc. Người thấy bạn đứng lại đem theo một xẻng đá nữa."
+          effects: {health: 2, relations: 1}
+    - id: b
+      label: "Đi lối vòng có tay vịn"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến muộn hơn thường ngày. Đổi lại có người đi cùng cả đoạn để chỉ chỗ nào còn khô."
+          effects: {health: 1, happiness: 1}
+
+- id: hist_norway_future_bus_stop_move
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, rain]
+  title: "Mái che dời sang đầu dốc"
+  text: "Điểm đón xe buýt tạm chuyển để sửa mép đường. Chỗ mới thoáng nhưng người đứng dưới mưa phải né ra xa mỗi khi xe chạy qua vũng."
+  when: 'year >= 2025 && year <= 2053 && age >= 10 && age <= 88'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi lái xe dừng sát vỉa hè hơn"
+      outcomes:
+        - weight: 1
+          text: "Ở chuyến sau, bánh xe không còn tạt nước lên hàng người. Tài xế nhờ bạn báo lại nếu còn chỗ khó lên xe."
+          effects: {relations: 2}
+    - id: b
+      label: "Xin một tấm biển chỉ mái che gần nhất"
+      outcomes:
+        - weight: 1
+          text: "Mấy người thu dọn tấm biển ngay lúc mưa tạnh. Họ để đó đến hết đợt sửa đường."
+          effects: {relations: 2}
+          skills: {craft: 1}
+
+- id: hist_norway_future_rail_bridge
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, day]
+  title: "Bậc lên cầu vượt"
+  text: "Cầu vượt ở ga vừa mở lại. Người đi cùng với bạn kéo va li lên ba bậc rồi dừng, nhìn đường dốc dài phía bên kia cầu."
+  when: 'year >= 2036 && year <= 2070 && age >= 15 && age <= 88'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Đo thời gian đi cả hai lối"
+      outcomes:
+        - weight: 1
+          text: "Lối dài chỉ chậm thêm vài phút nếu không phải chờ nhường ở bậc. Bạn ghi kết quả gửi tổ phục vụ ga."
+          effects: {relations: 1}
+          skills: {scholarship: 2}
+    - id: b
+      label: "Nhờ một người giữ hộ cửa"
+      outcomes:
+        - weight: 1
+          text: "Cửa vẫn nặng, nhưng ít nhất người phía trước không phải buông tay khỏi va li để mở."
+          effects: {relations: 2}
+
+- id: hist_norway_future_last_bus
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, night]
+  title: "Chuyến cuối đợi tổ tan ca"
+  text: "Bến xe thử giữ chuyến cuối thêm ít phút. Công nhân ở ca muộn chạy xuống, vừa thở vừa hỏi xem từ mai xe còn đợi không."
+  when: 'year >= 2043 && year <= 2075 && age >= 16 && age <= 78'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Ghi số người lên mỗi tối"
+      outcomes:
+        - weight: 1
+          text: "Sau một tuần, danh sách cho thấy ngày nào người đi ca muộn cần nhất. Nhà xe thử đổi đúng hai buổi đó."
+          effects: {relations: 2}
+          skills: {scholarship: 2}
+    - id: b
+      label: "Xin treo giờ đợi lên cột bến"
+      outcomes:
+        - weight: 1
+          text: "Giờ được in ngay dưới lịch chính. Người tan ca thôi phải chạy khi còn đủ thời gian đi bộ."
+          effects: {relations: 3}
+
+- id: hist_norway_future_bike_plan
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, day]
+  title: "Chỗ đường xe đạp cụt lại"
+  text: "Dải dành cho xe đạp dừng ngay trước ngã rẽ. Người mới tập xe xuống dắt bộ, còn người đi quen lách tiếp qua đoạn đường hẹp."
+  when: 'year >= 2025 && year <= 2055 && age >= 12 && age <= 75'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Đi chậm cùng người mới tập"
+      outcomes:
+        - weight: 1
+          text: "Hai người tìm được một lối vòng qua sân để sang đường. Bạn vẽ lại, kèm dấu những chỗ phải xuống xe."
+          effects: {relations: 2}
+          skills: {scholarship: 1}
+    - id: b
+      label: "Giơ tay xin xe phía sau đợi"
+      outcomes:
+        - weight: 1
+          text: "Người lái chậm lại đủ để cả nhóm qua hết. Bạn nghe tiếng chuông cảm ơn từ một xe phía sau."
+          effects: {relations: 2}
+
+- id: hist_norway_future_delivery_cabinet
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, day]
+  title: "Ngăn tủ ở quá cao"
+  text: "Tủ nhận hàng mới đặt sát tường siêu thị. Một người đứng với tay mấy lần vẫn không lấy được gói nhỏ trong ngăn trên cùng."
+  when: 'year >= 2030 && year <= 2060 && age >= 19 && age <= 80'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Giúp người ấy lấy gói hàng"
+      outcomes:
+        - weight: 1
+          text: "Bạn đợi người ấy mở khóa rồi mới với tay. Họ chỉ cho bạn nút góp ý ngay trên màn hình tủ."
+          effects: {relations: 2}
+    - id: b
+      label: "Xin thêm tùy chọn ngăn thấp"
+      outcomes:
+        - weight: 1
+          text: "Cửa hàng dán biển hướng dẫn chọn ngăn thấp khi gửi hàng. Một người đứng sau chụp lại để dùng lần tới."
+          effects: {relations: 2}
+          skills: {scholarship: 1}
+
+- id: hist_norway_future_service_card
+  status: draft
+  brief: norway/2025-2075
+  scene: [desk, day]
+  title: "Tờ hẹn cần in lại"
+  text: "Điểm tiếp nhận hồ sơ chuyển sang đặt lịch từ xa. Một người đến theo giờ quen thuộc chỉ kịp giữ tờ giấy hẹn đã nhàu ở mép."
+  when: 'year >= 2025 && year <= 2061 && age >= 21 && age <= 100'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Nhân viên nghe ngày, đối chiếu sổ và chỉ còn một khung giờ trống. Người ấy chọn giờ có xe về."
+      effects: {relations: 2}
+
+- id: hist_norway_future_trusted_counter
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, desk]
+  title: "Một buổi mở quầy mỗi tuần"
+  text: "Thị trấn định gom việc tiếp dân về một đầu mối. Họ để mọi người dán giấy lên bản đồ đánh dấu nơi cần giữ quầy gặp trực tiếp."
+  when: 'year >= 2028 && year <= 2075 && age >= 23 && age <= 100'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Ghi khu có nhiều người khó đi xa"
+      outcomes:
+        - weight: 1
+          text: "Hai người đợi đến lượt để bổ sung tên đường. Tổ phụ trách đưa khu đó vào lịch thử một buổi mỗi tuần."
+          effects: {relations: 3}
+          skills: {scholarship: 1}
+    - id: b
+      label: "Dán thêm giờ xe buýt"
+      outcomes:
+        - weight: 1
+          text: "Chi tiết ấy khiến mọi người nhận ra lúc định mở quầy lại không có chuyến xe nào đến kịp."
+          skills: {scholarship: 2}
+
+- id: hist_norway_future_hall_translation
+  status: draft
+  brief: norway/2025-2075
+  scene: [desk, day]
+  title: "Chữ nhỏ cuối giấy hẹn"
+  text: "Trong phòng tiếp dân, một người xin bản hướng dẫn tiếng khác. Họ nhìn đến tận cuối tờ giấy mới tìm thấy địa chỉ có thể nhờ giải thích."
+  when: 'year >= 2034 && year <= 2064 && age >= 16 && age <= 85'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi quầy in địa chỉ lên đầu trang"
+      outcomes:
+        - weight: 1
+          text: "Người bên quầy gạch dòng cuối và chuyển lên dưới tiêu đề. Từ lượt sau, họ thôi phải chỉ vào chữ nhỏ sát mép."
+          effects: {relations: 2}
+          skills: {scholarship: 1}
+    - id: b
+      label: "Chỉ chỗ có người giải thích trực tiếp"
+      outcomes:
+        - weight: 1
+          text: "Bạn đợi người ấy gặp đúng người rồi mới đi. Họ không phải đứng xếp hàng lại từ đầu."
+          effects: {relations: 3}
+
+- id: hist_norway_future_paper_backup
+  status: draft
+  brief: norway/2025-2075
+  scene: [desk, rain]
+  title: "Sổ giấy dưới quầy"
+  text: "Màn hình ở quầy thủ tục đứng im giữa buổi. Nhân viên tìm thấy bộ phiếu giấy cuối cùng và nhờ những người đang đợi đừng rời hàng."
+  when: 'year >= 2033 && year <= 2068 && age >= 18 && age <= 94'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Giúp giữ thứ tự đến trước"
+      outcomes:
+        - weight: 1
+          text: "Mấy người quay lại sau khi ra mua nước vẫn còn chỗ. Người cuối hàng cảm ơn vì không phải nhớ tên từng người."
+          effects: {relations: 2}
+    - id: b
+      label: "Chép mẫu lên bảng ngoài cửa"
+      outcomes:
+        - weight: 1
+          text: "Người mới đến có thể chuẩn bị họ tên và giấy cần mang theo ngay từ hàng chờ."
+          effects: {relations: 1}
+          skills: {scholarship: 2}
+
+- id: hist_norway_future_wrong_attachment
+  status: draft
+  brief: norway/2025-2075
+  scene: [desk, day]
+  title: "Tệp gửi nhầm"
+  text: "Một người cùng làm dự án sắp nộp có bản nháp với tên tệp giống hệt bản cuối. Họ nhìn qua danh sách mà không chắc cái nào vừa gửi."
+  when: 'year >= 2037 && year <= 2075 && age >= 16 && age <= 80'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "So lại theo ngày sửa"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm được bản có dòng sửa cuối cùng, rồi giúp đổi tên các tệp để cả nhóm nhận ra ngay."
+          effects: {relations: 1}
+          skills: {scholarship: 2}
+    - id: b
+      label: "Gọi cho người nhận tệp"
+      outcomes:
+        - weight: 1
+          text: "Hai bên xác nhận bản cũ chưa được mở. Người cùng làm thở ra và tự gửi lại bản đúng."
+          effects: {relations: 2}
+
+- id: hist_norway_future_audio_diary
+  status: draft
+  brief: norway/2025-2075
+  scene: [desk, night]
+  title: "Lời đọc nghe giống mình"
+  text: "Một nhóm ở thư viện thử làm bản đọc cho cuốn sổ tay địa phương. Bản đọc tổng hợp tròn giọng đến mức người ta không nhận ra cách nhấn tên phố."
+  when: 'year >= 2040 && year <= 2075 && age >= 13 && age <= 35'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Thu lại các tên phố bằng giọng thật"
+      outcomes:
+        - weight: 1
+          text: "Bạn ngập ngừng vài lần rồi đọc trôi cả đoạn. Người làm sách giữ nguyên một chỗ ngắt tự nhiên giữa hai tên làng."
+          effects: {relations: 1}
+          skills: {scholarship: 2}
+    - id: b
+      label: "Mời cư dân đọc từng địa danh"
+      outcomes:
+        - weight: 1
+          text: "Bản thử có nhiều giọng, mỗi người giữ cách đọc quen của mình. Người nghe nhận ra giọng của nhà bên ngay câu đầu."
+          effects: {relations: 3}
+
+- id: hist_norway_future_pocket_map
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, day]
+  title: "Bản đồ trong túi áo"
+  text: "Ở lễ hội, ai đó bỏ quên một bản đồ lấy từ bảng chỉ dẫn đem in ra. Bạn thấy nó chỉ mỗi lối xe hơi, trong khi người đi bộ vẫn phải lượn sau hàng rào."
+  when: 'year >= 2041 && year <= 2075 && age >= 13 && age <= 80'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Vẽ lối đi bộ bằng bút chì"
+      outcomes:
+        - weight: 1
+          text: "Người giữ cổng bảo bạn chừa rộng đường rẽ để ai dùng xe lăn cũng đi được. Hai người sửa đến khi tờ giấy rõ hẳn."
+          effects: {relations: 1}
+          skills: {scholarship: 2}
+    - id: b
+      label: "Đi bộ cùng một nhóm khách"
+      outcomes:
+        - weight: 1
+          text: "Họ hỏi nhiều đường hơn bạn biết. Đến ngã rẽ, bạn hẹn một người giữ cổng ra chỉ nốt phần còn lại."
+          effects: {relations: 2}
+
+- id: hist_norway_future_ledger_room
+  status: draft
+  brief: norway/2025-2075
+  scene: [desk, day]
+  title: "Hai ngăn để sổ"
+  text: "Thư viện xin lại tài liệu gia đình giữ từ thời dùng sổ giấy. Một người ngại giao sổ chính vì vẫn phải tra tên những nơi đã sống."
+  when: 'year >= 2025 && year <= 2060 && age >= 12 && age <= 80'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Xin quét những trang họ chọn"
+      outcomes:
+        - weight: 1
+          text: "Bản sao được đưa cho thư viện, còn cuốn sổ về lại trong túi người đem tới. Họ đánh dấu trang vừa được sao chép."
+          effects: {relations: 2}
+          skills: {scholarship: 2}
+    - id: b
+      label: "Chép lại tên các đường cũ"
+      outcomes:
+        - weight: 1
+          text: "Chữ có chỗ đã nhòe. Chủ sổ ở lại đến cuối buổi để đọc lại từng tên cho bạn."
+          skills: {scholarship: 2}
+
+- id: hist_norway_future_neighborhood_vote
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, desk]
+  title: "Hai cách dùng một khoảnh sân"
+  text: "Hội cư dân phải chọn giữ chỗ để xe hay chừa một mảnh trồng cây. Người cần xe để đi làm và người muốn trẻ có bóng râm cùng tới họp."
+  when: 'year >= 2037 && year <= 2075 && age >= 18 && age <= 90'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Phác một phương án chia sân"
+      outcomes:
+        - weight: 1
+          text: "Mọi người đem thước dây ra đo. Chỗ đỗ ít đi một hàng, nhưng ai cũng biết rõ phần còn lại rộng bao nhiêu."
+          effects: {relations: 2}
+          skills: {scholarship: 2}
+    - id: b
+      label: "Xin thử cả hai theo mùa"
+      outcomes:
+        - weight: 1
+          text: "Hội đồng ý chừa một phần sân vào mùa ấm. Người vẽ vạch đỗ xe dùng sơn có thể xóa khi trời sang xuân."
+          effects: {relations: 3}
+
+- id: hist_norway_future_town_letter
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, desk]
+  title: "Thư gửi người giữ chìa"
+  text: "Nhóm trẻ muốn xin mở phòng tập buổi tối. Ai cũng ký tên, nhưng tới chỗ ghi người chịu trách nhiệm trả chìa thì cả nhóm im hẳn."
+  when: 'year >= 2029 && year <= 2063 && age >= 12 && age <= 20'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Nhận trực một buổi mỗi tuần"
+      outcomes:
+        - weight: 1
+          text: "Bạn hỏi trước giờ làm việc của người trông nhà. Lúc giao chìa lần đầu, họ còn chỉ cho bạn cách xếp ghế gọn để khỏi khóa lối thoát."
+          effects: {relations: 3}
+          skills: {craft: 1}
+    - id: b
+      label: "Chia lịch trực ra cả nhóm"
+      outcomes:
+        - weight: 1
+          text: "Mỗi người ghi một ngày chắc chắn đi được. Tới lượt bạn bị trùng giờ, có người chủ động đổi cho."
+          effects: {relations: 3}
+
+- id: hist_norway_future_snowmelt_ditch
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, rain]
+  title: "Rãnh nhỏ dưới chân đồi"
+  text: "Một ngày ấm làm tuyết tan nhanh. Nước qua mép đường cuốn theo lá mục, tích thành một đống ngay trước miệng rãnh."
+  when: 'year >= 2027 && year <= 2059 && age >= 13 && age <= 74'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Vớt lá bằng cào"
+      outcomes:
+        - weight: 1
+          text: "Nước chảy xuống rãnh sau khi bạn kéo được lớp lá cuối cùng. Một người kéo hộ cành mắc ở đầu dốc."
+          effects: {relations: 1}
+          skills: {craft: 2}
+    - id: b
+      label: "Báo người phụ trách đường"
+      outcomes:
+        - weight: 1
+          text: "Họ tới với xẻng và ghi lại chỗ tắc để lần sau dọn trước ngày ấm."
+          effects: {relations: 2}
+
+- id: hist_norway_future_apple_labels
+  status: draft
+  brief: norway/2025-2075
+  scene: [market, day]
+  title: "Túi táo không ghi giống"
+  text: "Quầy táo từ Hardanger bày mấy quả xanh và đỏ để khách nếm. Hai quả nhìn gần giống nhau, nhưng một quả giòn, một quả thơm như mật."
+  when: 'year >= 2035 && year <= 2065 && age >= 8 && age <= 17'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người trông quầy giữ tờ giấy của bạn ở bên cân. Một khách nhỏ tuổi chỉ vào hình và chọn đúng quả muốn ăn."
+      effects: {happiness: 2}
+      skills: {craft: 1}
+
+- id: hist_norway_future_gravel_path
+  status: draft
+  brief: norway/2025-2075
+  scene: [rain, village]
+  title: "Đường sỏi loanh quanh bãi cỏ"
+  text: "Mấy vạch dây báo lối tạm chạy ngoằn ngoèo qua công viên. Sau khi mưa ngấm, một khúc sỏi lún xuống và người qua đó phải dừng tìm đường."
+  when: 'year >= 2048 && year <= 2075 && age >= 18 && age <= 93'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Khiêng thêm sỏi tới chỗ trũng"
+      outcomes:
+        - weight: 1
+          text: "Bạn và một người đi dạo thay nhau xúc. Lối mới chỉ rộng vừa một bánh xe, nhưng hai người hẹn hôm sau làm tiếp."
+          effects: {relations: 1}
+          skills: {craft: 2}
+    - id: b
+      label: "Chỉ đường vòng qua phía khô"
+      outcomes:
+        - weight: 1
+          text: "Mọi người đi chậm bên hàng rào, chừa lối cho xe đẩy quay đầu."
+          effects: {relations: 2}
+
+- id: hist_norway_future_stove_lesson
+  status: draft
+  brief: norway/2025-2075
+  scene: [hearth, day]
+  title: "Mẻ bánh tập cho cả nhóm"
+  text: "Nhà văn hóa mở bếp dùng chung. Người chỉ cách làm bánh cố giữ tay khô để ghi giờ ra lò, nhưng cả bàn đã phủ kín bột."
+  when: 'year >= 2030 && year <= 2068 && age >= 13 && age <= 72'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Ghi giờ lên tấm bảng cạnh cửa"
+      outcomes:
+        - weight: 1
+          text: "Bánh ra đúng lúc, còn bảng giờ được giữ lại cho nhóm đến buổi sau."
+          effects: {relations: 1}
+          skills: {craft: 2}
+    - id: b
+      label: "Lo khiêng mẻ đầu ra bàn"
+      outcomes:
+        - weight: 1
+          text: "Bạn để riêng mấy chiếc hơi cháy cạnh mẻ còn ngon. Một người bóc chỗ giòn ăn trước khi bánh kịp nguội."
+          effects: {happiness: 2}
+          skills: {craft: 1}
+
+- id: hist_norway_future_after_shift
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, night]
+  title: "Phòng nghỉ sau ca muộn"
+  text: "Chỗ chờ cuối ca vừa được quét sơn, nhưng mặt ghế vẫn lạnh. Người làm ở tòa nhà bên cạnh hỏi có thể ngồi đợi chung đến khi xe tới không."
+  when: 'year >= 2034 && year <= 2075 && age >= 19 && age <= 65'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một người kể chỗ có gió lùa, rồi cả nhóm xê ghế vào sâu hơn. Từ hôm đó lúc tan ca đã có người đứng chờ sẵn."
+      effects: {relations: 2, happiness: 1}
+
+- id: hist_norway_future_care_canopy
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, day]
+  title: "Bóng râm lúc giữa trưa"
+  text: "Một khoảng sân trước điểm sinh hoạt được căng tấm bạt trong đợt nắng. Bóng râm chạy khỏi hàng ghế rất nhanh khi mặt trời lên cao."
+  when: 'year >= 2045 && year <= 2075 && age >= 60 && age <= 100'
+  weight: 3
+  once: true
+  choices:
+    - id: a
+      label: "Lấy phấn đánh dấu bóng vào từng giờ"
+      outcomes:
+        - weight: 1
+          text: "Người phụ trách nhìn dấu phấn rồi xoay bạt. Lần sau bạn tới, hàng ghế vẫn nằm trong bóng râm lúc giữa trưa."
+          effects: {health: 1}
+          skills: {craft: 2}
+    - id: b
+      label: "Kéo ghế gần bức tường mát"
+      outcomes:
+        - weight: 1
+          text: "Có thêm người ngồi xuống, và buổi trò chuyện vừa bị ngắt lại tiếp tục."
+          effects: {relations: 2, happiness: 1}
+
+- id: hist_norway_future_on_foot_at_dawn
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, day]
+  title: "Vỉa hè lúc chưa sáng"
+  text: "Một nhóm đi bộ thử đếm những chỗ trời tối không nhìn ra mép bậc. Người dẫn đầu nhờ bạn chú ý xem mình thường nhìn ở tầm nào."
+  when: 'year >= 2051 && year <= 2075 && age >= 18 && age <= 75'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhận ra một vệt sơn tối màu lẫn vào đường ướt. Nhóm đổi cách ghi để đội sửa đường tìm được đúng chỗ."
+      skills: {scholarship: 2}
+
+- id: hist_norway_future_school_tools
+  status: draft
+  brief: norway/2025-2075
+  scene: [desk, day]
+  title: "Kìm mượn dùng chung"
+  text: "Nhóm bạn mượn đồ nghề để sửa những món đồ chơi cũ. Chiếc kìm vừa tay nhất của cả hộp cũng là chiếc hay bị để quên dưới chồng vải."
+  when: 'year >= 2029 && year <= 2062 && age >= 12 && age <= 17'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Từ xa ai cũng thấy chỗ trống có hình chiếc kìm. Các bạn bắt đầu trả đồ về đúng ô trước khi ra cửa."
+      effects: {relations: 1}
+      skills: {craft: 2}
+
+- id: hist_norway_future_crowded_locker
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, rain]
+  title: "Hai áo mưa trên một móc"
+  text: "Khóa cánh tủ để áo mưa bung ra. Áo ở đầu móc rơi xuống vũng nước mà ai cũng đang tránh."
+  when: 'year >= 2038 && year <= 2072 && age >= 13 && age <= 17'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người trực bật thêm một hàng móc gấp sát tường. Đến chiều, bạn lấy áo khô về vừa kịp lúc mưa trở lại."
+      effects: {relations: 1, happiness: 1}
+
+- id: hist_norway_future_retired_clock
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, day]
+  title: "Chiếc đồng hồ chạy chậm"
+  text: "Đồng hồ lớn trên tường phòng sinh hoạt cứ chạy chậm vài phút. Một người hẹn giờ về theo đồng hồ ấy rồi lỡ mất chuyến xe."
+  when: 'year >= 2036 && year <= 2075 && age >= 69 && age <= 100'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Chữ chỉ giờ lại khớp với bảng lịch ở cửa. Bạn để người hay xem đồng hồ thử vặn nắp xem có đóng chắc chưa."
+      effects: {relations: 1}
+      skills: {craft: 2}
+
+- id: hist_norway_future_walking_story
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, day]
+  title: "Đường đi qua căn nhà đã dời"
+  text: "Trong buổi nghe kể chuyện làng, một bà cụ chỉ vào khoảng đất trống và nói hồi nhỏ bà thường nghe tiếng dương cầm ở đó."
+  when: 'year >= 2050 && year <= 2075 && age >= 7 && age <= 14'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bà dẫn ngón tay dọc một con đường trên bản đồ. Bạn tìm được tên phố và ghi vào mặt sau tờ giấy đem theo."
+      effects: {happiness: 1}
+      skills: {scholarship: 2}
+
+- id: hist_norway_future_route_pronunciation
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, day]
+  title: "Tên bến phát âm lạ"
+  text: "Trên chuyến xe buýt ở Bergen, loa đọc tên bến khiến mấy hành khách ngẩng lên. Một người đến thăm nghe xong lại tưởng đã đi quá chỗ cần xuống."
+  when: 'year >= 2038 && year <= 2075 && age >= 12 && age <= 60'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chỉ tên in bên cạnh bản đồ. Người khách đợi tới đúng ga rồi quay lại vẫy tay."
+      effects: {relations: 2}
+
+- id: hist_norway_future_frost_book_return
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, winter]
+  title: "Khe trả sách bị đóng băng"
+  text: "Cửa nhận sách của thư viện có giọt nước đóng cứng ngay chỗ bản lề. Một hàng người ôm sách đứng đợi thư viện mở."
+  when: 'year >= 2029 && year <= 2063 && age >= 19 && age <= 83'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người đứng cuối hàng nhận ra mình vẫn kịp chuyến xe. Bạn nghe mọi người chuyền nhau lời chỉ đường vào sảnh."
+      effects: {relations: 2}
+
+- id: hist_norway_future_noisy_vacuum
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, day]
+  title: "Chiếc máy hút bụi cho mượn"
+  text: "Máy hút bụi ở kho đồ chung hú rất to. Người đến mượn sau đặt tay lên miệng ống rồi lấy ra một nắm giấy vụn."
+  when: 'year >= 2043 && year <= 2075 && age >= 17 && age <= 85'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ghi hai việc phải làm sau mỗi lần dùng và dán vào trong nắp. Người trông kho đọc thử từ đầu đến cuối trước khi cất máy."
+      effects: {relations: 1}
+      skills: {craft: 2}
+
+- id: hist_norway_future_mail_bench
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, day]
+  title: "Ghế dài cạnh chỗ lấy thư"
+  text: "Người đưa thư thường thấy vài người đứng đợi nhau ở đầu lối đi. Hôm nay có một chiếc ghế gỗ ở đó, nhưng lưng ghế quay về phía nắng."
+  when: 'year >= 2025 && year <= 2059 && age >= 35 && age <= 100'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Hai người kê một chân ghế bằng đá cho khỏi cập kênh. Người tới lấy thư đầu tiên ngồi xuống đặt túi bên cạnh."
+      effects: {relations: 2}
+      skills: {craft: 1}
+
+- id: hist_norway_future_new_room_echo
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, day]
+  title: "Tiếng vỗ tay dội lại"
+  text: "Phòng sinh hoạt mới vang đến mức lúc cả nhóm tập đọc, bạn chỉ nghe rõ người đứng sát mình. Người coi phòng lấy một tấm vải dày trong kho."
+  when: 'year >= 2044 && year <= 2075 && age >= 9 && age <= 16'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Tiếng vỗ tay bớt dội. Đến lượt bạn đọc, người ngồi cuối phòng nhấc tay ra hiệu đã nghe rõ."
+      effects: {happiness: 1}
+      skills: {craft: 2}
+
+- id: hist_norway_future_tool_class
+  status: draft
+  brief: norway/2025-2075
+  scene: [market, day]
+  title: "Mái che tập kê gỗ"
+  text: "Một buổi học sửa đồ miễn phí đặt bàn ngay dưới mái chợ. Chân bàn lệch làm món đồ đang sửa trượt dần về một góc."
+  when: 'year >= 2033 && year <= 2064 && age >= 22 && age <= 63'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bàn đứng yên. Người giữ lớp cất miếng nêm cùng các dụng cụ để buổi sau dùng lại."
+      skills: {craft: 2}
+
+- id: hist_norway_future_window_food
+  status: draft
+  brief: norway/2025-2075
+  scene: [city, day]
+  title: "Tờ giấy ở ô cửa bếp"
+  text: "Bếp khu phố có đồ ăn dư sau buổi trưa. Người phụ bếp muốn báo cho mọi người biết nhưng sợ tờ giấy treo trong cửa sổ khó đọc từ đường."
+  when: 'year >= 2048 && year <= 2075 && age >= 14 && age <= 90'
+  weight: 3
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Đến chiều có người ghé qua đúng giờ. Người phụ bếp đưa cả hộp nhỏ để họ mang về mà không đổ nước."
+      effects: {relations: 2}

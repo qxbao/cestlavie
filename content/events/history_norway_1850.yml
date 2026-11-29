@@ -1,0 +1,1981 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Historical fiction set in the period covered by the Norway brief.
+
+- id: hist_norway_1850_arrival_cart
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Xe ngựa đợi đoàn tàu"
+  text: "Xe chở khách vẫn cần đưa người từ ga về những làng xa. Chủ xe mời bạn đứng đầu bậc đá gọi khách."
+  when: "year >= 1854 && year <= 1865 && age >= 13"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Gọi theo tên làng"
+      outcomes:
+        - weight: 1
+          text: "Nghe đúng tên làng, một người quay lại và kéo theo cả nhóm đi cùng."
+          effects: { relations: 2, money: 0.1 }
+    - id: b
+      label: "Giúp khách buộc hòm"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghì được nút dây trước khi người đánh xe cho ngựa chạy."
+          effects: { relations: 1 }
+          skills: { craft: 1 }
+
+- id: hist_norway_1850_milk_train
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Can sữa ở sân ga"
+  text: "Chủ hàng chịu mua sữa của các nhà xa hơn nếu can tới ga trước chuyến sáng. Ai cũng phải tính lại giờ vắt."
+  when: "year >= 1855 && year <= 1885 && age >= 14"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Nhận chở chung"
+      outcomes:
+        - weight: 1
+          text: "Một chuyến xe đủ sữa của mấy nhà. Họ thay nhau phụ phí cỏ cho ngựa."
+          effects: { money: 0.1, relations: 2 }
+    - id: b
+      label: "Thử với một can nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Can đầu tiên về sạch, người mua đề nghị tuần sau gửi thêm."
+          skills: { craft: 1, scholarship: 2 }
+
+- id: hist_norway_1850_rail_line
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Cột mốc dọc ray"
+  text: "Người giữ đường chỉ cho bạn mấy cột có số, dùng để biết mình đã đi xa bao nhiêu."
+  when: "year >= 1854 && year <= 1864 && age >= 8 && age <= 14"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đi một quãng rồi đoán khoảng cách trước khi thấy số ở cột tiếp theo."
+      skills: { scholarship: 1 }
+
+- id: hist_norway_1850_rail_fare
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, desk]
+  title: "Tiền vé và tiền trọ"
+  text: "Qua ga mới mất một ngày, nhưng ở làng bên có thể ngủ nhờ rồi đi bộ tiếp. Bạn còn một đồng để quyết định."
+  when: "year >= 1854 && year <= 1875 && age >= 17"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Mua vé"
+      outcomes:
+        - weight: 1
+          text: "Bạn đến nơi trước tối, đủ giờ tìm người cần gặp."
+          effects: { money: -0.1, happiness: 1 }
+    - id: b
+      label: "Đi đường bộ"
+      outcomes:
+        - weight: 1
+          text: "Giày ướt ở khúc đồng lầy, đến sáng mới hong khô được."
+          effects: { health: -1, happiness: -1 }
+
+- id: hist_norway_1850_timber_mark
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, day]
+  title: "Dấu đục trên gỗ"
+  text: "Gỗ của mấy chủ bè cùng mắc ở một khúc nước cạn. Người thu gỗ nhờ bạn đọc dấu đục trên từng đầu thân."
+  when: "year >= 1850 && year <= 1900 && age >= 14"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "So với sổ trước khi dỡ"
+      outcomes:
+        - weight: 1
+          text: "Một dấu đã mòn, đối chiếu mới nhận ra của nhà ở thượng nguồn."
+          skills: { craft: 1, scholarship: 1 }
+    - id: b
+      label: "Gọi chủ tới nhận"
+      outcomes:
+        - weight: 1
+          text: "Tốn hết một buổi, nhưng cuối cùng không ai phải nhận nhầm."
+          effects: { relations: 3 }
+
+- id: hist_norway_1850_birch_bark
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Vỏ bạch dương dưới cỏ"
+  text: "Thợ lợp mở một mảng mái, nhấc lớp cỏ để lộ những tấm vỏ cây đan lên nhau."
+  when: "year >= 1850 && year <= 1888 && age >= 9"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đếm số lớp từ dưới lên và giữ mép tấm mới để người thợ chèn cho khít."
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_coast_gut
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, day]
+  title: "Đầu buổi làm cá"
+  text: "Một mẻ cá tuyết lên bờ đúng hôm gió khô. Người mua bảo nếu làm kịp trước trưa thì mai có thể đem treo."
+  when: "year >= 1850 && year <= 1900 && age >= 11 && age <= 69"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Phân cá theo cỡ"
+      outcomes:
+        - weight: 1
+          text: "Cá cùng cỡ được treo chung, người coi giàn nhấc tay khen bạn."
+          effects: { money: 0.1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Mang thùng cho người làm trước"
+      outcomes:
+        - weight: 1
+          text: "Dưới sàn bớt trơn vì không còn phải kéo thùng qua chỗ đông."
+          effects: { relations: 3 }
+
+- id: hist_norway_1850_salt_store
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, day]
+  title: "Bao muối sát nước"
+  text: "Nước vừa tới mép cửa kho, bên trong còn hai dãy bao muối để sát nền."
+  when: "year >= 1850 && year <= 1900 && age >= 16"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chuyển dãy dưới lên trước"
+      outcomes:
+        - weight: 1
+          text: "Mấy bao ngoài cùng ướt nhưng dãy phía trong còn khô."
+          effects: { money: 0.1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Đi gọi người giữ kho"
+      outcomes:
+        - weight: 1
+          text: "Khi quay lại đã có thêm tay để chuyền bao từ cửa ra xe."
+          effects: { relations: 3 }
+
+- id: hist_norway_1850_carding
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Hai bàn chải len"
+  text: "Bạn được giao chải mẻ len lẫn vụn cỏ. Kéo mạnh quá thì phần len tốt cũng vón thành cục."
+  when: "year >= 1850 && year <= 1900 && age >= 9 && age <= 70"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chải từng nắm nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Tối ấy bạn được thử cuộn len thành một sợi dài, ít chỗ đứt."
+          skills: { craft: 1 }
+    - id: b
+      label: "Nhặt vụn bằng tay trước"
+      outcomes:
+        - weight: 1
+          text: "Mất lâu hơn, nhưng mẻ len lên tay sạch và mềm."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }
+
+- id: hist_norway_1850_butter_stamp
+  status: draft
+  brief: norway/1850-1900
+  scene: [market, market_stall]
+  title: "Dấu hoa trên miếng bơ"
+  text: "Quầy bên khắc dấu riêng cho từng miếng bơ. Có khách nhìn hoa là biết mua từ nhà nào."
+  when: "year >= 1850 && year <= 1900 && age >= 12"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Khắc dấu cho nhà mình"
+      outcomes:
+        - weight: 1
+          text: "Nhát dao cuối làm sứt một cánh. Bạn sửa cả bông thành mẫu mới."
+          skills: { craft: 1 }
+    - id: b
+      label: "Hỏi khách quan tâm điều gì"
+      outcomes:
+        - weight: 1
+          text: "Khách bảo họ nhớ vị bơ hơn, nhưng cái dấu giúp tìm đúng quầy."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_1850_hay_slope
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, spring]
+  title: "Cỏ trên sườn đá"
+  text: "Mây tụ trên sườn bên kia. Cỏ vừa cắt cần đưa vào chỗ khô trước khi trời đổi."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 65"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Gom từ mép dốc xuống"
+      outcomes:
+        - weight: 1
+          text: "Được nửa dốc thì mưa đến. Phần đã gom đủ chất kín một xe."
+          effects: { health: -1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Kéo giàn hong ra gần hiên"
+      outcomes:
+        - weight: 1
+          text: "Cỏ gần nhà được hong thêm. Chỗ cắt xa đành đợi nắng lại."
+          effects: { relations: 1, happiness: 1 }
+
+- id: hist_norway_1850_root_cellar
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Khoai ở góc hầm"
+  text: "Mở cửa hầm, bạn ngửi thấy mùi củ hỏng. Cả mẻ khoai giống nằm chung một đống."
+  when: "year >= 1850 && year <= 1900 && age >= 12"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Lọc từng giỏ"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm ra củ thối ở góc lạnh trước khi mùi lan sang phần giống."
+          effects: { health: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Hỏi nhà bên cách xếp kho"
+      outcomes:
+        - weight: 1
+          text: "Người ta mang sang mấy tấm gỗ kê lên nền để tháng sau thử."
+          effects: { relations: 3 }
+
+- id: hist_norway_1850_church_boat
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, fog]
+  title: "Thuyền đi lễ trong sương"
+  text: "Sương che gần hết đầu bến. Một chiếc thuyền chờ mọi người đi cùng sang nơi có nhà thờ."
+  when: "year >= 1850 && year <= 1900 && age >= 7 && age <= 82"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi nghe người chèo gọi sang thuyền bên. Tiếng đáp vọng lại trước lúc nhìn thấy mũi thuyền."
+      effects: { happiness: 1 }
+
+- id: hist_norway_1850_songbook
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Dòng nhỏ dưới bài hát"
+  text: "Một quyển sách chuyền quanh bàn, ở lề có ai chép thêm lời một bài hát quen bằng thứ tiếng nói hằng ngày."
+  when: "year >= 1850 && year <= 1880 && age >= 9 && age <= 16"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhẩm đoạn thêm đến khi cả bàn hát đúng cùng một câu."
+      effects: { happiness: 1, relations: 1 }
+
+- id: hist_norway_1850_midsummer_watch
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, day]
+  title: "Lửa trên bờ đá"
+  text: "Đến đêm giữa hè, một nhóm xin góp thêm củi cho đống lửa đã nhóm bên bờ. Gió cứ thổi tia lửa về phía cỏ."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 75"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Dẹp rơm khỏi mép lửa"
+      outcomes:
+        - weight: 1
+          text: "Người lớn mang xô nước tới, thấy chỗ quanh lửa đã dọn trống."
+          effects: { relations: 2, health: 1 }
+    - id: b
+      label: "Nhặt cành khô ở bãi"
+      outcomes:
+        - weight: 1
+          text: "Bạn đem được một bó, đủ giữ lửa đến lúc mặt nước sáng lại."
+          effects: { happiness: 3 }
+
+- id: hist_norway_1850_wool_barter
+  status: draft
+  brief: norway/1850-1900
+  scene: [market, market_stall]
+  title: "Đổi len lấy bột"
+  text: "Người bán bột muốn đổi hai cuộn len lấy một bao. Mẻ len tốt đã hứa giữ cho khách đến ngày mai."
+  when: "year >= 1850 && year <= 1884 && age >= 18"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đề nghị đổi len thường"
+      outcomes:
+        - weight: 1
+          text: "Người bán lấy ba cuộn len thường. Bạn vẫn giữ được phần đã hẹn."
+          effects: { money: 0.1, relations: 1 }
+    - id: b
+      label: "Xin trả dần bằng len"
+      outcomes:
+        - weight: 1
+          text: "Hai bên ghi số cuộn cần trả vào bìa sổ và ký tên cạnh nhau."
+          effects: { relations: 1, money: -0.1 }
+
+- id: hist_norway_1850_lamp_glass
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Ống kính đèn đen kịt"
+  text: "Chữ trên tờ báo biến mất khỏi mép bàn dưới ngọn đèn ám khói. Có người chỉ bạn cách tháo ống kính ra lau khi đã nguội."
+  when: "year >= 1855 && year <= 1900 && age >= 10"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Lau đèn rồi đọc tiếp"
+      outcomes:
+        - weight: 1
+          text: "Tờ báo hiện rõ đến hàng dưới cùng. Bạn mới nhận ra còn một mẩu tin nhỏ ở đó."
+          effects: { happiness: 1 }
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Mang việc lại gần cửa"
+      outcomes:
+        - weight: 1
+          text: "Bạn đọc hết trước lúc trời tối hẳn, giữ phần còn lại cho hôm sau."
+          effects: { happiness: 1 }
+          skills: { scholarship: 1 }
+
+- id: hist_norway_1850_ice_ridge
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, snow]
+  title: "Vệt sẫm trên hồ"
+  text: "Đường tắt qua hồ đóng băng có một vệt sẫm màu chạy ngang. Những người lớn tuổi chỉ dấu cành đặt bên bờ để báo chỗ không nên qua."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 71"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đi vòng theo bờ"
+      outcomes:
+        - weight: 1
+          text: "Đến muộn một chút, bạn gặp người cũng đổi đường vì thấy vết nứt."
+          effects: { health: 1, relations: 1 }
+    - id: b
+      label: "Báo người đang tới"
+      outcomes:
+        - weight: 1
+          text: "Một người đã bước xuống, nghe gọi thì quay lại và đi cùng bạn."
+          effects: { relations: 3 }
+
+- id: hist_norway_1850_poor_roll
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, desk]
+  title: "Tên trong sổ cứu tế"
+  text: "Người ghi sổ muốn hỏi vài nhà cụ thể ai đang cần củi. Hai người trong phố không muốn nêu tên trước mặt đám đông."
+  when: "year >= 1850 && year <= 1900 && age >= 21"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Xin ghi riêng từng nhà"
+      outcomes:
+        - weight: 1
+          text: "Chiều tối người phụ trách đến hỏi riêng, mang theo đúng cỡ củi nhà cần."
+          effects: { relations: 2, renown: 1 }
+    - id: b
+      label: "Mang phần củi của mình sang"
+      outcomes:
+        - weight: 1
+          text: "Nhà ấy nhận số củi vừa đủ một hôm. Qua ngày sau, bạn phải xin lại lượt củi cho mình."
+          effects: { relations: 2, money: -0.1 }
+
+- id: hist_norway_1850_mill_race
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Mùn gỗ mắc cửa nước"
+  text: "Bánh xe cối xay quay chậm hẳn sau một đêm nước lớn. Đống mùn dồn kín một phần cửa dẫn nước."
+  when: "year >= 1850 && year <= 1890 && age >= 10 && age <= 65"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Xin nghỉ xay để dọn"
+      outcomes:
+        - weight: 1
+          text: "Làng chờ thêm một buổi, bột hôm sau xay đều hơn trước."
+          effects: { relations: 2 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Giữ lượt và san bột"
+      outcomes:
+        - weight: 1
+          text: "Bạn chia phần bột đã xay cho người đi xa, giữ túi hạt cho ngày sau."
+          effects: { relations: 1, money: -0.1 }
+
+- id: hist_norway_1850_ship_letter
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, day]
+  title: "Lá thư từ bên kia biển"
+  text: "Lá thư của một người ra đi nói đất nhận canh tác rộng nhưng hàng xóm ở cách nhau rất xa. Có người muốn đọc to cho mọi nhà cùng nghe."
+  when: "year >= 1866 && year <= 1889 && age >= 9"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đọc nguyên văn lá thư"
+      outcomes:
+        - weight: 1
+          text: "Đến đoạn kể về mùa đông, những người đang cân nhắc đi cũng thôi nói chen vào."
+          effects: { relations: 2 }
+          skills: { scholarship: 3 }
+    - id: b
+      label: "Chép lại cho một nhà vắng mặt"
+      outcomes:
+        - weight: 1
+          text: "Bản chép chậm hơn vì bạn tra từng tên. Người nhận cất cả phong bì cùng thư."
+          effects: { relations: 1 }
+          skills: { craft: 1 }
+
+- id: hist_norway_1850_passage_rumor
+  status: draft
+  brief: norway/1850-1900
+  scene: [market, market_stall]
+  title: "Giá chỗ nằm dưới boong"
+  text: "Hai người kiếm khách cho tàu sang Mỹ nói hai giá khác nhau. Một người bảo phải đặt trước trong hôm nay."
+  when: "year >= 1866 && year <= 1886 && age >= 17"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Xin xem giá viết tay"
+      outcomes:
+        - weight: 1
+          text: "Đến lúc tính cả thức ăn, giá rẻ hóa đắt. Bạn nhắc mấy người đang đứng đợi."
+          effects: { relations: 2 }
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Giữ tiền về hỏi lại"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe thêm được một người mới đi về kể những gì họ đã phải trả."
+          effects: { happiness: 1 }
+          skills: { scholarship: 1 }
+
+- id: hist_norway_1850_lost_address
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, desk]
+  title: "Địa chỉ ở mặt sau"
+  text: "Một phong thư gửi đi bị trả lại. Tên thị trấn bên kia biển có nét mực bị nhòe."
+  when: "year >= 1867 && year <= 1900 && age >= 9 && age <= 78"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Mang đến bưu cục hỏi"
+      outcomes:
+        - weight: 1
+          text: "Người giữ bưu cục mở tập bản đồ ra tìm đúng cái tên."
+          effects: { relations: 3 }
+    - id: b
+      label: "Chép chữ theo mẫu mới"
+      outcomes:
+        - weight: 1
+          text: "Bạn viết lại địa chỉ rõ từng chữ rồi đưa người gửi đối chiếu."
+          skills: { craft: 1, scholarship: 1 }
+
+- id: hist_norway_1850_sold_chest
+  status: draft
+  brief: norway/1850-1900
+  scene: [market, market_stall]
+  title: "Chiếc rương bày trước cửa"
+  text: "Một nhà sắp đi xa phải bán chiếc rương họ không mang theo được. Người mua muốn trả ít vì một bản lề gãy."
+  when: "year >= 1880 && year <= 1888 && age >= 15"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Sửa bản lề trước buổi bán"
+      outcomes:
+        - weight: 1
+          text: "Chiếc nắp mở nhẹ hẳn, người mua chịu trả bằng giá đã rao."
+          effects: { relations: 2 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Giữ rương cho hàng xóm mượn"
+      outcomes:
+        - weight: 1
+          text: "Nhà bên giữ hộ rương rồi bán được sau khi người chủ đã lên đường."
+          effects: { relations: 1, happiness: 1 }
+
+- id: hist_norway_1850_bargain_jersey
+  status: draft
+  brief: norway/1850-1900
+  scene: [market, market_stall]
+  title: "Áo len ở phiên chợ"
+  text: "Một áo len móc lên sạp có hai ống tay dài ngắn lệch nhau. Người bán chưa phát hiện vì gấp tay áo vào trong."
+  when: "year >= 1850 && year <= 1900 && age >= 12"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chỉ cho họ chỗ lệch"
+      outcomes:
+        - weight: 1
+          text: "Người bán hạ giá và nhờ bạn giúp đo lại mấy chiếc còn treo."
+          effects: { relations: 3 }
+    - id: b
+      label: "Mua về tháo một tay"
+      outcomes:
+        - weight: 1
+          text: "Bạn đan lại đủ cả hai tay, mất thêm len nhưng vừa vặn."
+          effects: { money: -0.1 }
+          skills: { craft: 1 }
+
+- id: hist_norway_1850_school_far
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, snow]
+  title: "Buổi học qua đường tuyết"
+  text: "Đến lượt thầy dạy ở điểm học bên kia đồi. Sau trận tuyết tối qua, lối tắt đã lấp."
+  when: "year >= 1860 && year <= 1900 && age >= 7 && age <= 14"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đi cùng nhóm đường dưới"
+      outcomes:
+        - weight: 1
+          text: "Mỗi người đi đầu một đoạn. Tới nơi, thầy dành ít phút cho cả nhóm ủ ấm tay."
+          effects: { relations: 2, health: 1 }
+    - id: b
+      label: "Đợi ngày học ở điểm gần"
+      outcomes:
+        - weight: 1
+          text: "Bạn mượn tấm bảng nhỏ rồi chép bài từ bạn vừa đi về."
+          effects: { happiness: -1 }
+          skills: { scholarship: 1 }
+
+- id: hist_norway_1850_winter_book
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Quyển sách mượn một tuần"
+  text: "Bạn được mượn một tập truyện giấy mỏng. Người cho mượn đã đánh dấu trang sắp tuột bằng sợi len."
+  when: "year >= 1850 && year <= 1900 && age >= 9 && age <= 16"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Khâu lại trước khi đọc"
+      outcomes:
+        - weight: 1
+          text: "Mũi khâu giữ tờ giấy đúng chỗ mà không che mất chữ."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Đọc thành tiếng cho người khác nghe"
+      outcomes:
+        - weight: 1
+          text: "Tới đoạn buồn cười, bạn phải dừng vì người ngồi cạnh cười át hết lời."
+          effects: { happiness: 2, relations: 2 }
+
+- id: hist_norway_1850_chalk_shard
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, desk]
+  title: "Mẩu phấn cuối hộp"
+  text: "Người dạy chia mẩu phấn thành mấy phần. Miếng bạn nhận chỉ còn vừa đủ viết một hàng."
+  when: "year >= 1850 && year <= 1900 && age >= 6 && age <= 13"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chép hàng khó nhất"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhớ được chữ cuối vì phải ép miếng phấn vào tận giữa đầu ngón."
+          skills: { scholarship: 1 }
+    - id: b
+      label: "Chia cho người ngồi cạnh"
+      outcomes:
+        - weight: 1
+          text: "Hai bạn thay nhau đọc, mỗi người chép được một nửa bài."
+          effects: { relations: 3 }
+
+- id: hist_norway_1850_sled_post
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, snow]
+  title: "Xe thư kẹt tuyết"
+  text: "Một xe thư sa xuống rãnh, bánh lún tới trục. Người đánh xe đứng thở, hai má đỏ bừng."
+  when: "year >= 1850 && year <= 1900 && age >= 12 && age <= 64"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đưa ván chèn dưới bánh"
+      outcomes:
+        - weight: 1
+          text: "Con ngựa kéo được xe lên sau hai lần thử. Tới làng, người đánh xe mang ván trả."
+          effects: { relations: 2 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Chuyển túi thư sang xe trượt"
+      outcomes:
+        - weight: 1
+          text: "Bạn đẩy hai chuyến mới đưa hết túi đến chỗ khô."
+          effects: { relations: 2, health: -1 }
+
+- id: hist_norway_1850_bell_crack
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Chuông kêu lạc tiếng"
+  text: "Kéo dây lần đầu, chuông bật ra một tiếng đục. Người trông coi hỏi bạn có nghe giống mọi ngày không."
+  when: "year >= 1850 && year <= 1900 && age >= 10"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Báo tiếng khác thường"
+      outcomes:
+        - weight: 1
+          text: "Trên vành chuông có một vết rạn. Cả làng chuyển sang gõ cửa báo giờ."
+          effects: { relations: 3 }
+    - id: b
+      label: "Giúp đi gọi người xem hộ"
+      outcomes:
+        - weight: 1
+          text: "Người thợ đến với một túi đồ và chỉ bạn xem chỗ kim loại đã tách."
+          skills: { craft: 1, scholarship: 1 }
+
+- id: hist_norway_1850_vote_name
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, desk]
+  title: "Một cái tên trong danh sách mới"
+  text: "Sau khi Na Uy mở rộng quyền bầu cử cho nam giới, người ta đọc danh sách ở phòng họp. Hai người trong làng trùng cả họ lẫn tên."
+  when: "year >= 1898 && year <= 1900 && age >= 12"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhìn người giữ sổ thêm địa chỉ vào từng hàng. Đến lượt gọi lại, cả hai đáp đúng một lần."
+      skills: { scholarship: 1 }
+
+- id: hist_norway_1850_civic_read
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, desk]
+  title: "Báo chiều chuyền tay"
+  text: "Một tờ báo in hai cột về quyền của quốc hội và quyền của nhà vua. Đến tay bạn thì góc dưới đã gập che gần hết câu kết."
+  when: "year >= 1884 && year <= 1900 && age >= 15"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Mở ra đọc cả hai cột"
+      outcomes:
+        - weight: 1
+          text: "Khi có người hỏi báo đứng về phía nào, bạn đọc lại câu họ chưa nghe."
+          effects: { relations: 1 }
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Chép đoạn nói về quốc hội"
+      outcomes:
+        - weight: 1
+          text: "Bản chép được chuyền tiếp, mặt sau còn đủ chỗ cho ý kiến người đọc."
+          effects: { relations: 2 }
+          skills: { scholarship: 1 }
+
+- id: hist_norway_1850_meeting_bench
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, desk]
+  title: "Ghế dài trong phòng họp"
+  text: "Một nhóm vận động quyền bầu cử cho phụ nữ giữ lại ghế trống cho người đến muộn. Cuộc họp sắp hết mới có người từ làng xa tới."
+  when: "year >= 1890 && year <= 1900 && age >= 14"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Nhường chỗ nghe phần cuối"
+      outcomes:
+        - weight: 1
+          text: "Người mới đến kịp kể chuyện ở làng mình. Cuộc họp kéo dài thêm một lượt ý kiến."
+          effects: { relations: 3 }
+    - id: b
+      label: "Xin người ghi biên bản đọc lại"
+      outcomes:
+        - weight: 1
+          text: "Ý kiến vừa bị bỏ sót được bổ sung. Bạn thấy tên người phát biểu cạnh đoạn sửa."
+          effects: { renown: 1 }
+          skills: { scholarship: 1 }
+
+- id: hist_norway_1850_window_ship
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, day]
+  title: "Đếm cửa tròn trên mạn"
+  text: "Chiếc tàu cập bến có hàng cửa tròn thấp sát mặt nước. Bạn đoán có bao nhiêu người ngủ sau các ô cửa."
+  when: "year >= 1850 && year <= 1900 && age >= 7 && age <= 16"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Khi một ô sáng đèn, có người bên trong giơ tay. Bạn vẫy mà vẫn đếm nhầm mất một ô."
+      effects: { happiness: 3 }
+
+- id: hist_norway_1850_footbridge
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, spring]
+  title: "Tấm ván cong trên cầu"
+  text: "Nước suối kéo mất một tấm ván. Ván thay nằm sẵn bên bờ, chỉ có một đầu đủ dày để kê chắc."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 72"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Nhờ thêm người khiêng"
+      outcomes:
+        - weight: 1
+          text: "Hai người ép được tấm ván vào đúng khe. Trẻ con qua cầu thử từng bước."
+          effects: { relations: 2 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Cắm cành chặn hai đầu"
+      outcomes:
+        - weight: 1
+          text: "Người tới sau quay lại kịp. Đến chiều thợ mang được ván vừa hơn."
+          effects: { health: 1, relations: 2 }
+
+- id: hist_norway_1850_bone_button
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Chiếc cúc bằng xương"
+  text: "Chiếc áo tốt bị mất một cúc. Trong hộp có mẩu xương vừa cỡ, người biết làm cúc đưa bạn giũa."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 68"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Mài theo cúc còn lại"
+      outcomes:
+        - weight: 1
+          text: "Mặt ngoài hơi lệch nhưng lỗ vừa đủ để đường chỉ nằm gọn."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Dùng cúc gỗ có sẵn"
+      outcomes:
+        - weight: 1
+          text: "Màu cúc khác nhau. Người mặc bảo cứ để, dễ nhận ra áo nhà mình."
+          effects: { happiness: 1, relations: 1 }
+
+- id: hist_norway_1850_grindstone
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Hòn đá mài trước sân"
+  text: "Người hàng xóm nhờ quay đá mài. Họ đặt lưỡi liềm lên rồi ra hiệu bạn giữ đều tay."
+  when: "year >= 1850 && year <= 1900 && age >= 12 && age <= 69"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe tiếng rít đổi giọng mỗi khi quay nhanh. Đến cuối, hai người giữ được nhịp mà chẳng cần ra hiệu."
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_skate_nail
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, snow]
+  title: "Đinh ở gót giày trượt"
+  text: "Bạn vừa đứng lên thì thấy một lưỡi trượt lung lay. Cả nhóm đã đi ra gần giữa sân băng."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 17"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Sửa lại ở mép sân"
+      outcomes:
+        - weight: 1
+          text: "Mất lượt đầu nhưng bạn chạy thêm mấy vòng mà đinh vẫn chặt."
+          effects: { health: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Hẹn chạy đua hôm sau"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng quan sát và thấy một người phanh giỏi chỉ bằng cách đổi chân."
+          effects: { happiness: 1 }
+          skills: { scholarship: 1 }
+
+- id: hist_norway_1850_birch_spring
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, spring]
+  title: "Mầm non sau chuồng"
+  text: "Cành bạch dương nhú lá lúc mảng tuyết cuối còn nằm sát vách chuồng."
+  when: "year >= 1850 && year <= 1900 && age >= 7 && age <= 16"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn hái một cành rụng cắm vào bình. Mấy hôm sau mùi lá mới lan ra gần hết góc bếp."
+      effects: { happiness: 1 }
+
+- id: hist_norway_1850_newspaper_ink
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, day]
+  title: "Mực dính lên tay"
+  text: "Tờ báo vừa ra còn dính mực vào đầu ngón. Chủ tiệm bảo đừng gập chồng báo quá sớm."
+  when: "year >= 1850 && year <= 1900 && age >= 11 && age <= 67"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Xếp từng tờ trên dây"
+      outcomes:
+        - weight: 1
+          text: "Mực kịp se, khách nhận báo còn nguyên phần chữ ở giữa."
+          effects: { money: 0.1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Giữ một tờ bị lem"
+      outcomes:
+        - weight: 1
+          text: "Bạn thử đọc ngược mặt giấy rồi điền được gần hết dòng mất chữ."
+          skills: { scholarship: 1 }
+
+- id: hist_norway_1850_plum_pit
+  status: draft
+  brief: norway/1850-1900
+  scene: [market, market_stall]
+  title: "Hạt mận trong túi"
+  text: "Một người bán trái cây bảo mận giập hôm nay chỉ đổi lấy cái giỏ cũ, không lấy tiền."
+  when: "year >= 1850 && year <= 1900 && age >= 7 && age <= 15"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đem giỏ còn dùng tốt"
+      outcomes:
+        - weight: 1
+          text: "Họ đổ thêm mấy quả lành vì quai giỏ vẫn chắc."
+          effects: { relations: 1, happiness: 1 }
+    - id: b
+      label: "Xin lấy hạt về trồng thử"
+      outcomes:
+        - weight: 1
+          text: "Qua mùa đông chỉ một hạt nhú. Bạn lấy cọc che để khỏi bị giẫm."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }
+
+- id: hist_norway_1850_bark_basket
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Quai giỏ oằn dưới quả mọng"
+  text: "Giỏ đan bằng vỏ bạch dương đầy tới miệng, một đầu quai đã tuột."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 60"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chọn một dải vỏ mới, luồn sâu thêm hai mắt rồi xách thử qua sân."
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_goat_bell
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Tiếng chuông dê đi lạc"
+  text: "Một tiếng leng keng vọng lên từ bên dưới lối dốc, nơi cành cây che gần hết đường nhìn."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 67"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn vòng xuống, dẫn con dê qua khoảng trống rồi đưa lại cho người chăn."
+      effects: { relations: 3 }
+
+- id: hist_norway_1850_reef_tide
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, day]
+  title: "Mỏm đá mất dưới nước"
+  text: "Người chở khách rẽ sớm trước một mỏm đá chỉ nhìn rõ khi nước thấp."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 72"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ghi nhớ góc nhìn qua hai nóc nhà, để lần sau biết bãi đá nằm ở đâu."
+      skills: { scholarship: 1 }
+
+- id: hist_norway_1850_workbench_shim
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Mảnh gỗ ghìm chân bàn"
+  text: "Bàn bào kê trên nền gồ. Mỗi lần kéo bào, chiếc chân gần cửa lại xê dịch."
+  when: "year >= 1850 && year <= 1900 && age >= 12 && age <= 65"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn vót một mảnh chêm, đẩy vào tới lúc tấm ván nằm yên dưới tay."
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_smokehouse_hook
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, day]
+  title: "Móc sắt bị mở miệng"
+  text: "Cá treo hong sắp rơi khỏi móc. Lò phía dưới đã âm ỉ, chưa thể luồn tay vào."
+  when: "year >= 1850 && year <= 1900 && age >= 12 && age <= 65"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn dùng thanh gỗ đỡ cả giá, đợi người coi lò nhấc móc hỏng ra thay."
+      effects: { relations: 2 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_potato_rows
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, spring]
+  title: "Luống khoai qua đám đá"
+  text: "Cuốc chạm đá ngay chỗ định đặt củ giống. Đi vòng thì hàng sẽ lệch."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 67"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Theo đường đất mềm"
+      outcomes:
+        - weight: 1
+          text: "Luống cong nhưng đủ chỗ lên, đến mùa bạn cũng dễ lách qua nhổ cỏ."
+          effects: { money: 0.1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Dùng đá làm mốc"
+      outcomes:
+        - weight: 1
+          text: "Mỗi luống kết ở một hòn khác nhau, người tới phụ biết luôn chỗ dừng."
+          skills: { craft: 1, scholarship: 1 }
+
+- id: hist_norway_1850_sheep_dye
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Sợi len màu nước nhuộm"
+  text: "Một mẻ len vừa vớt ra có màu nhạt ở giữa, đậm ở hai đầu."
+  when: "year >= 1850 && year <= 1900 && age >= 9 && age <= 74"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đan thành dải chuyển màu"
+      outcomes:
+        - weight: 1
+          text: "Người nhìn tưởng bạn đã pha riêng ba màu khác nhau."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Nhuộm thêm phần giữa"
+      outcomes:
+        - weight: 1
+          text: "Lần này màu đều đủ để ghép với mẻ làm trước."
+          skills: { craft: 1 }
+
+- id: hist_norway_1850_spinning_foot
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Bánh xe quay bằng chân"
+  text: "Bạn thử guồng quay. Mỗi khi mắt nhìn sợi, chân quên mất phải đạp đều."
+  when: "year >= 1850 && year <= 1900 && age >= 9 && age <= 71"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Người ngồi cạnh gõ một nhịp lên tay ghế cho bạn theo tới hết đoạn len."
+      effects: { relations: 2 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_smaller_loaf
+  status: draft
+  brief: norway/1850-1900
+  scene: [market, market_stall]
+  title: "Hai ổ bánh một cân"
+  text: "Một bánh nhỏ để cạnh chiếc lớn hơn, cả đôi có miếng bột cháy cùng màu nên người bán dễ lấy nhầm."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 73"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chỉ phần cân chênh nhau"
+      outcomes:
+        - weight: 1
+          text: "Họ đổi lại bánh và cân thêm trước mặt những người đang chờ."
+          effects: { relations: 3 }
+    - id: b
+      label: "Đề nghị cắt đôi ổ lớn"
+      outcomes:
+        - weight: 1
+          text: "Hai người đợi cuối hàng đồng ý chia, không ai phải đợi mẻ sau."
+          effects: { relations: 2 }
+
+- id: hist_norway_1850_wood_sled_bolt
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, snow]
+  title: "Xe gỗ lệch một bên"
+  text: "Xe kéo gỗ nghiêng khi qua lối có vết bánh sâu. Bạn nhìn thấy một thanh ngang thiếu chốt."
+  when: "year >= 1850 && year <= 1900 && age >= 12 && age <= 68"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Gọi dừng trước khúc cua"
+      outcomes:
+        - weight: 1
+          text: "Nhóm cân lại xe trên đoạn phẳng, xe đi tiếp qua dốc mà không lắc."
+          effects: { health: 1, relations: 2 }
+    - id: b
+      label: "Tìm chốt từ thanh gỗ thừa"
+      outcomes:
+        - weight: 1
+          text: "Chốt vừa khít sau vài nhát sửa, chiếc xe nhẹ hẳn tay kéo."
+          skills: { craft: 1 }
+
+- id: hist_norway_1850_roof_weight
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Viên đá giữ mái nhà"
+  text: "Một tấm ván sát mép mái bị gió nhấc. Chỗ bắt lại đinh nằm ngay dưới lớp cỏ ướt."
+  when: "year >= 1850 && year <= 1900 && age >= 11 && age <= 69"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ tấm ván từ chân thang để người trên mái rút đinh cũ rồi đóng lại."
+      effects: { relations: 2 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_dock_fee
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, day]
+  title: "Hai dấu thu tiền bến"
+  text: "Người chở hàng đưa ra hai tờ có dấu giống nhau, vì sáng nay một lô hàng đã bị tính phí hai lượt."
+  when: "year >= 1850 && year <= 1900 && age >= 16"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đối chiếu tên người nhận"
+      outcomes:
+        - weight: 1
+          text: "Hai dấu nằm trên cùng một lô. Người thu trả phần đã lấy thừa."
+          effects: { money: 0.1 }
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Dẫn họ đến người bốc hàng"
+      outcomes:
+        - weight: 1
+          text: "Người bốc nói chính mình đã chuyển lô đó từ sạp này sang sạp kia."
+          effects: { relations: 3 }
+
+- id: hist_norway_1850_night_oar
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, fog]
+  title: "Mái chèo khua vào dây neo"
+  text: "Bạn nghe hai tiếng cộc sát bến, rồi thấy một người mới lái đang loay hoay trong sương."
+  when: "year >= 1850 && year <= 1900 && age >= 11 && age <= 75"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Gọi họ đợi theo tiếng bạn"
+      outcomes:
+        - weight: 1
+          text: "Thuyền tới đúng bậc xuống, hàng không bị xô khỏi mũi."
+          effects: { relations: 2, health: 1 }
+    - id: b
+      label: "Mang đèn ra mép bến"
+      outcomes:
+        - weight: 1
+          text: "Ánh đèn rọi trúng sợi dây chùng, người chèo lách qua được."
+          effects: { relations: 2 }
+
+- id: hist_norway_1850_traveling_fiddle
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Dây đàn rung hơi khàn"
+  text: "Người kéo đàn đổi dây giữa buổi. Một đứa nhỏ hỏi vì sao nghe dây cũ lại giống giọng người lúc mới ngủ dậy."
+  when: "year >= 1850 && year <= 1900 && age >= 7 && age <= 77"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lắng nghe họ thử từng nốt rồi nhận ra nốt vừa thay trước cả khi họ chỉ."
+      effects: { happiness: 1 }
+      skills: { scholarship: 1 }
+
+- id: hist_norway_1850_current_grain
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Cối xay phải chờ nước lên"
+  text: "Suối cạn, bánh xe xay không quay hết vòng. Một số bao hạt đã đợi từ sớm."
+  when: "year >= 1850 && year <= 1900 && age >= 11 && age <= 69"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chia phần bột còn lại"
+      outcomes:
+        - weight: 1
+          text: "Các nhà có đủ làm bữa trước, để bao lớn lại khi nước trở lên."
+          effects: { relations: 2, money: -0.1 }
+    - id: b
+      label: "Hỏi đi nhờ chuyến sang cối khác"
+      outcomes:
+        - weight: 1
+          text: "Hai bao đi chung xe, trở về trước lúc phải đốt đèn."
+          effects: { relations: 2, money: 0.1 }
+
+- id: hist_norway_1850_sausage_rope
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Một sợi dây sát xà"
+  text: "Giàn hong trong nhà bị lệch sang một đầu. Người đang sắp đồ nhờ bạn nhìn từ dưới lên để chỉnh cho ngang."
+  when: "year >= 1850 && year <= 1900 && age >= 9 && age <= 69"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đếm khoảng trống tới xà ở hai đầu và giữ dây cho họ buộc lại."
+      effects: { relations: 1 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_fallen_milk
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Vệt sữa qua kẽ ván"
+  text: "Một cái xô nghiêng ngay lúc sang tay. Sữa theo kẽ ván chảy xuống nền."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 66"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đỡ xô rồi kê chỗ bằng"
+      outcomes:
+        - weight: 1
+          text: "Phần còn lại đủ cho chuyến về. Người cạnh bạn đặt thêm miếng gỗ giữ xô."
+          effects: { relations: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Mang giẻ lau trước lúc ai bước qua"
+      outcomes:
+        - weight: 1
+          text: "Ván bớt trơn, công việc lại tiếp tục mà không có thêm người trượt."
+          effects: { health: 1, relations: 2 }
+
+- id: hist_norway_1850_sand_scoop
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, snow]
+  title: "Xẻng cát để ngoài kho"
+  text: "Cả nhóm phải mang hàng qua chiếc dốc đóng băng. Trong kho còn cát nhưng xẻng đóng cứng ngoài nền."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 65"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Nhấc xẻng qua đoạn đất mềm"
+      outcomes:
+        - weight: 1
+          text: "Bạn gỡ xẻng ra được, cả dãy hàng được đưa lên trước khi tuyết lại rơi."
+          effects: { health: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Dùng rá múc cát"
+      outcomes:
+        - weight: 1
+          text: "Rá rơi cát đều vừa đủ để mọi người dìu nhau qua dốc."
+          effects: { health: 1, relations: 2 }
+
+- id: hist_norway_1850_ticket_bench
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, desk]
+  title: "Ghế chờ dài bằng cả gian"
+  text: "Ở ga, một hàng ghế dài quay lưng vào cửa tàu. Bạn muốn biết người ngồi làm sao đoán lúc tàu sắp đến."
+  when: "year >= 1854 && year <= 1900 && age >= 7 && age <= 15"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Một người chỉ cái cốc khẽ rung trên thành ghế trước mỗi lượt đầu máy vào."
+      skills: { scholarship: 1 }
+
+- id: hist_norway_1850_map_letters
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, desk]
+  title: "Tên quê trên bản đồ học"
+  text: "Tấm bản đồ treo cạnh bảng không ghi tên làng bạn. Người dạy hỏi dựa vào đâu để biết làng vẫn nằm trong bản đồ."
+  when: "year >= 1850 && year <= 1900 && age >= 9 && age <= 16"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chỉ đoạn sông gấp khúc đi qua làng, rồi tìm được cây cầu đã vẽ bé bằng dấu chấm."
+      skills: { scholarship: 3 }
+
+- id: hist_norway_1850_post_counter
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, desk]
+  title: "Bức thư gửi trước phiên chợ"
+  text: "Một lá thư cần theo chuyến xe đi sớm. Mực trên địa chỉ vẫn còn chưa khô."
+  when: "year >= 1850 && year <= 1900 && age >= 9 && age <= 73"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn hong phong bì cạnh khung cửa rồi tự đưa tới người chở thư trước khi họ cài cửa."
+      effects: { relations: 1 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_trail_carving
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Dấu đục theo lối núi"
+  text: "Người dẫn đường chỉ hai vết đục trên một tảng đá, nhắc rằng dấu ở khúc rẽ trước là của người khác."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 67"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đề nghị thử nhìn ngược từ lối về, nhận ra vách đá cũng có thể làm mốc."
+      skills: { scholarship: 1 }
+
+- id: hist_norway_1850_clothesline_ice
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, snow]
+  title: "Chiếc khăn đông trên dây"
+  text: "Khăn phơi đông thành một tấm thẳng đơ, hơi chạm vào đã kêu răng rắc."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 71"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Gỡ từng mép"
+      outcomes:
+        - weight: 1
+          text: "Khăn vào cạnh lò rồi mềm lại, chỗ đóng băng không bị rách."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Để nguyên chờ nắng"
+      outcomes:
+        - weight: 1
+          text: "Đến chiều, bạn gấp khăn còn thơm gió lạnh, mép đã bớt cứng."
+          effects: { happiness: 1 }
+
+- id: hist_norway_1850_fleece_ticks
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Nhúm len dính hạt cỏ"
+  text: "Người xén lông cừu bảo bó len dính hạt cỏ sẽ bán được ít hơn. Một mảng vẫn còn sạch."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 64"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Tách mảng sạch bán riêng"
+      outcomes:
+        - weight: 1
+          text: "Người mua trả đúng giá cho phần ấy, chừa phần kia để bạn chải lại."
+          effects: { money: 0.1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Lọc cả bó bên cửa sáng"
+      outcomes:
+        - weight: 1
+          text: "Cuối buổi bạn nhận ra chỉ cần đổ len thành lớp mỏng để thấy hạt."
+          skills: { craft: 1 }
+
+- id: hist_norway_1850_small_ski
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, snow]
+  title: "Một đôi ván trượt quá ngắn"
+  text: "Hai trẻ nhỏ muốn thử đôi ván vừa lấy từ dưới xà. Một chiếc có vết nứt gần dây buộc."
+  when: "year >= 1850 && year <= 1900 && age >= 9 && age <= 17"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn thử dồn lực lên phần sau ván, rồi đem vào nhờ người thợ xem trước khi cho mượn."
+      effects: { relations: 2 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_rowing_rest
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, day]
+  title: "Hòn đảo nghỉ giữa đường"
+  text: "Chuyến thuyền ghé một hòn đảo thấp cho người chèo nghỉ, chỉ vừa đủ chỗ đặt chân trên đá."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 79"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn xếp mấy thứ mang theo khỏi khoảng nghỉ. Người chèo ngồi thẳng chân lần đầu từ lúc rời bến."
+      effects: { relations: 1, happiness: 1 }
+
+- id: hist_norway_1850_shingle_shape
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Miếng ván mái đầu nhọn"
+  text: "Người sửa mái đặt hai miếng ván cạnh nhau, một miếng có đầu nhọn để nước xuống đúng rãnh."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 67"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn thử đặt máng dưới ván rồi rót một ca nước, thấy vì sao đầu ván không thể xẻ bằng."
+      skills: { craft: 1, scholarship: 2 }
+
+- id: hist_norway_1850_grape_juice
+  status: draft
+  brief: norway/1850-1900
+  scene: [market, market_stall]
+  title: "Giọt nước quả trên tạp dề"
+  text: "Chủ sạp để chung rổ quả mọng với chiếc cân, mỗi lần chuyển cân tạp dề lại quệt vào."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 64"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chừa một góc cho cân"
+      outcomes:
+        - weight: 1
+          text: "Hai bên không còn phải lau mặt cân giữa mỗi lượt khách."
+          effects: { money: 0.1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Dùng miếng gỗ kê rổ"
+      outcomes:
+        - weight: 1
+          text: "Giọt rơi theo một mép, bạn xếp được hàng mà tay áo vẫn sạch."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }
+
+- id: hist_norway_1850_oat_fair
+  status: draft
+  brief: norway/1850-1900
+  scene: [market, market_stall]
+  title: "Yến mạch nặng hơn một nắm"
+  text: "Hai cân ở phiên chợ chỉ hai mức khác nhau cho cùng một túi hạt."
+  when: "year >= 1850 && year <= 1900 && age >= 14"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "So cân bằng quả cân chuẩn"
+      outcomes:
+        - weight: 1
+          text: "Quả chuẩn cho thấy một chiếc cân bị kẹt. Người bán gỡ chỗ vướng và cân lại."
+          effects: { renown: 1 }
+          skills: { scholarship: 2 }
+    - id: b
+      label: "Đề nghị cân lại ở quầy khác"
+      outcomes:
+        - weight: 1
+          text: "Mọi người bớt cãi, hai túi còn lại được tính đúng phần."
+          effects: { relations: 3 }
+
+- id: hist_norway_1850_sack_seam
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Đường khâu dưới bao bột"
+  text: "Bột rỉ thành một đường nhỏ từ mép bao. Người giữ kho chỉ còn sợi chỉ tốt đủ khâu một lượt."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 70"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn khâu từ chỗ đã chắc đến qua miệng rách, để đường chỉ mới không tuột nốt."
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_garden_wall
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Đá phẳng trên tường vườn"
+  text: "Một hòn lớn lăn ra lối khi nước xuống chân tường. Có người định kê ngay lên chỗ đất mềm mới lộ."
+  when: "year >= 1850 && year <= 1900 && age >= 11 && age <= 71"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tìm được hai hòn nhỏ làm chân đá, đặt tảng lớn trở lại mà lối không còn vướng."
+      effects: { relations: 2 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_bread_oven
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Một lượt bánh bên cửa lò"
+  text: "Lò nóng không đều, bánh phía trong lên màu trước. Người nướng hỏi có nên đảo cả mẻ."
+  when: "year >= 1850 && year <= 1900 && age >= 9 && age <= 68"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đổi riêng hai khay"
+      outcomes:
+        - weight: 1
+          text: "Hai mẻ ra gần cùng lúc. Bánh sau đủ giòn mà không cháy thêm."
+          effects: { money: 0.1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Lấy bánh đã chín ra trước"
+      outcomes:
+        - weight: 1
+          text: "Ngoài cửa lò, có người xé thử một miếng và đưa bạn phần vỏ nóng."
+          effects: { happiness: 3 }
+
+- id: hist_norway_1850_tidal_stall
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, day]
+  title: "Giàn hàng sát mặt triều"
+  text: "Nước lớn bò dưới các chân sạp. Một người còn mải gấp vải, chưa thấy chiếc hòm đặt thấp nhất."
+  when: "year >= 1850 && year <= 1900 && age >= 12 && age <= 69"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn mang hòm lên chỗ cao rồi thấy mặt dưới đã ngấm mất một góc."
+      effects: { relations: 3 }
+
+- id: hist_norway_1850_sock_trade
+  status: draft
+  brief: norway/1850-1900
+  scene: [market, market_stall]
+  title: "Đôi tất dày đổi lấy gỗ"
+  text: "Người chở gỗ tìm một đôi tất dài vì ống ủng cọ gót. Người bán chỉ còn một đôi không cùng màu."
+  when: "year >= 1850 && year <= 1900 && age >= 12 && age <= 68"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Cho họ thử cả hai chiếc"
+      outcomes:
+        - weight: 1
+          text: "Hai chiếc cùng cỡ, họ mang về dùng và để lại thêm một khúc củi."
+          effects: { money: 0.1, relations: 1 }
+    - id: b
+      label: "Đề nghị ghép từ hai đôi khác"
+      outcomes:
+        - weight: 1
+          text: "Người bán tìm được tất cùng màu, bạn giúp cuộn phần còn lại để bán hôm sau."
+          effects: { relations: 2 }
+          skills: { craft: 1 }
+
+- id: hist_norway_1850_shore_lantern
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, fog]
+  title: "Đèn lồng hết dầu"
+  text: "Người trực bến cần một ngọn đèn thêm trước khi tàu cập. Bấc cháy ngắn đến mức chỉ lên một chấm nhỏ."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 75"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Mang đèn còn dầu ra"
+      outcomes:
+        - weight: 1
+          text: "Con tàu thấy đúng mũi bến, người trực hẹn mang dầu lại ngày sau."
+          effects: { relations: 3 }
+    - id: b
+      label: "Đợi đèn nguội rồi thay bấc"
+      outcomes:
+        - weight: 1
+          text: "Đèn lên sáng hơn. Người đứng đợi nhận ra thuyền đã vào gần."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }
+
+- id: hist_norway_1850_boatscraper
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, day]
+  title: "Vệt sơn bong trên mạn"
+  text: "Chiếc thuyền kéo lên cạn để sửa. Đoạn sơn phồng che một vết nứt mảnh."
+  when: "year >= 1850 && year <= 1900 && age >= 11 && age <= 68"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chỉ người thợ xem vết nứt"
+      outcomes:
+        - weight: 1
+          text: "Họ sửa khe trước khi sơn lại, mạn thuyền không còn rịn nước."
+          effects: { relations: 2 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Đánh dấu hai đầu vết nứt"
+      outcomes:
+        - weight: 1
+          text: "Sau lúc cạo sơn, người thợ vẫn tìm đúng chỗ phải làm."
+          skills: { craft: 1, scholarship: 1 }
+
+- id: hist_norway_1850_bean_stock
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Hạt đậu cuối mùa"
+  text: "Có người để dành hạt từ một giàn đậu tốt. Một quả bị sâu sát đường nứt, còn những quả kia đã khô."
+  when: "year >= 1850 && year <= 1900 && age >= 9 && age <= 67"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tách hạt hỏng trước khi rang phần sẽ ăn, buộc một túi riêng cho giống."
+      effects: { health: 1 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_wax_spill
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Sáp chảy lên trang sách"
+  text: "Sách mở ngay dưới ngọn nến. Một giọt sáp đông lại giữa hai chữ ở lề."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 71"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đợi nguội rồi nhấc mép sáp"
+      outcomes:
+        - weight: 1
+          text: "Nét mực còn nguyên. Bạn kê lại chân nến cách xa trang giấy."
+          skills: { craft: 1, scholarship: 1 }
+    - id: b
+      label: "Hỏi người cho mượn có bản khác"
+      outcomes:
+        - weight: 1
+          text: "Họ nhìn và đọc đúng hai chữ rồi mang một chân nến chắc hơn sang."
+          effects: { relations: 1 }
+
+- id: hist_norway_1850_stone_warm
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Hòn đá ấm trong lớp khăn"
+  text: "Người đi đường về với các ngón chân đã tê. Có ai mang ra hòn đá đã được hong rồi bọc khăn."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 80"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn dịch ghế vào cạnh lò, để họ đặt chân lên đá đến khi ấm lại."
+      effects: { relations: 2, health: 1 }
+
+- id: hist_norway_1850_sticky_ink
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, desk]
+  title: "Mực đặc như mật"
+  text: "Lọ mực để gần cửa lạnh, nét bút cứ đứt rồi lại dồn thành đốm."
+  when: "year >= 1850 && year <= 1900 && age >= 9 && age <= 69"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đưa lọ tới chỗ ấm hơn"
+      outcomes:
+        - weight: 1
+          text: "Mực chảy vừa tay. Bạn viết lại mấy từ từng phải nhấc bút giữa chừng."
+          skills: { craft: 1, scholarship: 1 }
+    - id: b
+      label: "Viết bằng bút chì trước"
+      outcomes:
+        - weight: 1
+          text: "Tờ nháp được giữ lại, người cần bản sạch đem đi chép lúc sáng hơn."
+          effects: { relations: 1 }
+
+- id: hist_norway_1850_loom_pin
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Chốt gỗ trên khung dệt"
+  text: "Một thanh ngang trên khung kêu rắc giữa lượt đưa thoi. Người dệt muốn nhìn mặt sau trước khi nâng tiếp."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 66"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ sợi chùng trong lúc người dệt chèn chốt vào, mẻ vải chỉ lệch một hàng."
+      effects: { relations: 2 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_barn_swallow
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, spring]
+  title: "Tổ chim trên xà nhà"
+  text: "Cửa kho khép khiến chim về vướng trước lối vào tổ. Người giữ kho định mở hẳn cửa qua đêm."
+  when: "year >= 1850 && year <= 1900 && age >= 7 && age <= 78"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn tìm chỗ chèn cửa vừa hở một gang. Chim chui vào được, gió không quật tung tấm cửa."
+      effects: { happiness: 1 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_early_plow
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, spring]
+  title: "Lưỡi cày mắc ở gò đất"
+  text: "Lưỡi cày vấp một mảnh đá tưởng là nhỏ. Dưới đất nó kéo dài gần hết một bước chân."
+  when: "year >= 1850 && year <= 1900 && age >= 12 && age <= 68"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đào thử quanh một đầu"
+      outcomes:
+        - weight: 1
+          text: "Cả nhóm lăn được đá khỏi luống, mặt đá phẳng được đem kê bên cổng."
+          effects: { money: 0.1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Đổi đường cày quanh gò"
+      outcomes:
+        - weight: 1
+          text: "Đường cày vòng rộng. Cuối buổi còn đủ giờ xới tay chỗ bỏ sót."
+          effects: { health: 1 }
+          skills: { craft: 1 }
+
+- id: hist_norway_1850_wagon_umbrella
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, rain]
+  title: "Tấm bạt vá góc xe"
+  text: "Mưa tạt đúng chỗ xe chở bao giấy. Vết vá cũ trên bạt cong lên, hứng nước thành dòng."
+  when: "year >= 1850 && year <= 1900 && age >= 9 && age <= 74"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Kéo lớp bạt ngược lại"
+      outcomes:
+        - weight: 1
+          text: "Dòng nước chảy ra phía ngoài xe. Bao dưới góc chỉ ướt một ít."
+          skills: { craft: 1 }
+    - id: b
+      label: "Dời bao lên cao hơn"
+      outcomes:
+        - weight: 1
+          text: "Người chở cho bạn một chỗ khô dưới tấm phủ đến hết đoạn dốc."
+          effects: { relations: 1, happiness: 1 }
+
+- id: hist_norway_1850_barn_keys
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Hai chìa khóa cùng độ dài"
+  text: "Người tới lấy bao hạt mở mãi không được. Hai chìa mới đúc giống nhau, chỉ khác một rãnh nhỏ."
+  when: "year >= 1850 && year <= 1900 && age >= 9 && age <= 74"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn buộc sợi chỉ lên cái mở đúng cửa. Sáng sau người giữ kho nhận ra bằng tay trong bóng tối."
+      effects: { relations: 2 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_parish_quilt
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Miếng vải còn vết gấp"
+  text: "Nhiều nhà góp vải may một tấm chăn. Miếng lớn nhất sờn dọc theo nếp gấp."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 75"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Cắt đôi theo đường cũ"
+      outcomes:
+        - weight: 1
+          text: "Hai phần lành đủ bọc hai góc, phần giữa thêm được hàng vải đỡ."
+          effects: { relations: 2 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Dùng cả tấm làm lớp trong"
+      outcomes:
+        - weight: 1
+          text: "Màu không lộ, nhưng người nằm vẫn được thêm một lớp dày."
+          effects: { health: 1, relations: 2 }
+
+- id: hist_norway_1850_sea_drift
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, day]
+  title: "Thanh gỗ trôi còn khắc chữ"
+  text: "Bãi biển có một thanh gỗ trôi từ nơi khác. Vết khắc ở đầu đã mòn, chỉ đọc được nửa tên."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 68"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Tìm người ở bến nhận dấu"
+      outcomes:
+        - weight: 1
+          text: "Họ nhận ra dấu từng dùng cho gỗ chở qua vịnh."
+          skills: { scholarship: 3 }
+    - id: b
+      label: "Phơi riêng chờ chủ hỏi"
+      outcomes:
+        - weight: 1
+          text: "Qua vài tuần, một người nhận ra đúng đoạn ván từ chiếc sàn đã bung."
+          effects: { relations: 2 }
+
+- id: hist_norway_1850_sweet_whey
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Mùi sữa sôi còn lại"
+  text: "Nồi nước sữa sau khi tách đông vẫn còn ngọt. Người nấu bảo phải để lửa thấp nếu muốn cô lại."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 75"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ngồi canh đến khi thìa kéo thành vệt trên đáy nồi."
+      effects: { happiness: 1 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_fjord_echo
+  status: draft
+  brief: norway/1850-1900
+  scene: [nordic_harbor, day]
+  title: "Hai tiếng vọng từ vách đá"
+  text: "Người chèo thử gọi vào vịnh. Có hai tiếng dội lại cách nhau một nhịp."
+  when: "year >= 1850 && year <= 1900 && age >= 7 && age <= 16"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đợi nghe tiếng thứ hai rồi thử gọi theo một hướng khác, lần này chỉ nghe một tiếng."
+      skills: { scholarship: 1 }
+
+- id: hist_norway_1850_scarf_lost
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, snow]
+  title: "Khăn len nằm trong vết chân"
+  text: "Có người đánh rơi khăn giữa lối tuyết, màu sẫm lộ ở một vết giày sâu."
+  when: "year >= 1850 && year <= 1900 && age >= 7 && age <= 74"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhặt lên treo trên cọc ngay chỗ rẽ. Người quay lại nhận ra mình đã đi quá chỗ rơi một quãng."
+      effects: { relations: 1, happiness: 1 }
+
+- id: hist_norway_1850_town_sketch
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, day]
+  title: "Mái nhà trên trang nháp"
+  text: "Một người vẽ dãy phố, bỏ qua cái mái thấp cuối hàng vì bị xe đậu che. Bạn biết chỗ đứng khác nhìn rõ hơn."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 77"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Dẫn họ tới góc cửa tiệm"
+      outcomes:
+        - weight: 1
+          text: "Mái cuối hiện đủ hai phía, họ thêm được nét phần hàng hiên."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Vẽ riêng mái cho họ nhìn"
+      outcomes:
+        - weight: 1
+          text: "Hai bản vẽ dùng hai góc nhìn. Họ xin mang bản của bạn về cùng."
+          effects: { relations: 2, renown: 1 }
+
+- id: hist_norway_1850_whistle_shepherd
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, spring]
+  title: "Tiếng huýt qua đám cây"
+  text: "Người gọi đàn tập cho bạn hai tiếng, một để dừng và một để quay. Bạn thổi thử mà nghe hệt nhau."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 67"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đổi nhịp ở tiếng cuối, con vật đứng gần nhất ngẩng lên rồi đổi hướng theo đàn."
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_drain_gate
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Cánh cửa nước mắc cành"
+  text: "Nước dâng tới chân ruộng dù người coi mương đã nhấc cửa. Một nhánh cây kẹt chéo dưới khe."
+  when: "year >= 1850 && year <= 1900 && age >= 11 && age <= 66"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đợi nước rút rồi kéo cành lên"
+      outcomes:
+        - weight: 1
+          text: "Đoạn mương thoát dần. Cả nhóm còn đặt được thanh chắn rác phía trước."
+          effects: { renown: 1 }
+          skills: { craft: 1 }
+    - id: b
+      label: "Dùng dụng cụ đưa người coi mương"
+      outcomes:
+        - weight: 1
+          text: "Họ gỡ chỗ mắc từ bờ, chiếc cửa cũ còn dùng tiếp được."
+          effects: { relations: 2 }
+          skills: { craft: 1 }
+
+- id: hist_norway_1850_copy_copybook
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, desk]
+  title: "Chữ cái trên giấy kẻ"
+  text: "Giấy tập viết đã hết dòng. Bạn muốn chép nốt một chữ rất khó mà dòng lề lại hẹp."
+  when: "year >= 1850 && year <= 1900 && age >= 7 && age <= 15"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn dùng mặt sau và kẻ bằng cạnh tấm bảng, chữ cuối đứng thẳng hơn chữ đầu."
+      skills: { scholarship: 1 }
+
+- id: hist_norway_1850_midwife_bridge
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, day]
+  title: "Đèn qua cầu lúc trời tối"
+  text: "Một bà đỡ nhờ người giữ đèn để qua đoạn cầu ván lún. Túi đồ của bà lắc mạnh theo mỗi bước."
+  when: "year >= 1850 && year <= 1900 && age >= 12 && age <= 69"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đi trước rọi đúng mép ván. Bà qua tới bờ bên kia rồi mới đổi tay cầm túi."
+      effects: { relations: 3 }
+
+- id: hist_norway_1850_crank_butter
+  status: draft
+  brief: norway/1850-1900
+  scene: [hearth, night]
+  title: "Tay quay thùng bơ đổi tiếng"
+  text: "Người đứng quay lâu đến mỏi cánh tay. Tiếng trong thùng từ róc rách thành tiếng đập cộc ngắn."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 68"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn thay họ quay đoạn cuối. Mở nắp, mảng bơ đã tách khỏi phần nước."
+      effects: { happiness: 1 }
+      skills: { craft: 1 }
+
+- id: hist_norway_1850_cobble_snow
+  status: draft
+  brief: norway/1850-1900
+  scene: [western_street, snow]
+  title: "Viên đá lát trồi mép"
+  text: "Dưới lớp tuyết mỏng, một viên đá lát nhô lên đúng lối xe. Người đẩy xe đầu tiên suýt đổ cả thùng."
+  when: "year >= 1850 && year <= 1900 && age >= 10 && age <= 68"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chèn đánh dấu bằng cành khô"
+      outcomes:
+        - weight: 1
+          text: "Người đến sau vòng qua được, thợ tìm đúng chỗ kê lại đá."
+          effects: { relations: 2, health: 1 }
+    - id: b
+      label: "Giúp đưa xe qua bên bằng"
+      outcomes:
+        - weight: 1
+          text: "Người đẩy tới chợ mà không đổ hàng, hứa quay lại báo người coi đường."
+          effects: { relations: 3 }
+
+- id: hist_norway_1850_melt_hole
+  status: draft
+  brief: norway/1850-1900
+  scene: [village, snow]
+  title: "Chỗ tuyết tan quanh giếng"
+  text: "Đất quanh giếng mềm ra trước sân. Một chiếc ván cũ bập bênh dưới chân người xách nước."
+  when: "year >= 1850 && year <= 1900 && age >= 8 && age <= 71"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn xếp hai tấm đá phẳng dọc lối vào. Đến chiều nước văng xuống cũng không nhão đất thêm."
+      effects: { health: 1 }
+      skills: { craft: 1 }

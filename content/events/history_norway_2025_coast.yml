@@ -1,0 +1,821 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Fiction grounded in the Norway 2025–2075 adaptation brief.
+
+- id: hist_norway_future_quay_charge
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, day]
+  title: "Cầu cảng có ổ cắm mới"
+  text: "Đèn báo trên trụ điện sáng xanh. Chiếc tàu buộc trước mặt bạn tắt máy mà trong khoang vẫn có điện làm lạnh cá."
+  when: "year >= 2025 && year <= 2039 && age >= 16"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Nghe tiếng dây neo đập vào mạn tàu, bạn mới nhận ra bến hôm nay yên đến thế."
+      effects: {happiness: 1}
+
+- id: hist_norway_future_kelp_weights
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, rain]
+  title: "Cân rong ở bến"
+  text: "Những dải rong ướt sũng được móc lên cân. Người mua và người trồng cãi nhau vì một mẻ vừa vớt lên nặng hơn mẻ đã để ráo."
+  when: "year >= 2026 && year <= 2044 && age >= 18 && age <= 67"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đặt giờ cân chung"
+      outcomes:
+        - weight: 1
+          text: "Hai bên đồng ý để ráo mỗi mẻ đúng một khoảng thời gian. Bạn đứng lại xem lần cân đầu."
+          effects: {relations: 2}
+    - id: b
+      label: "Ghi hai cột cân"
+      outcomes:
+        - weight: 1
+          text: "Cột cân ướt dành cho người vận chuyển, cột cân ráo dành cho người mua."
+          skills: {scholarship: 1}
+
+- id: hist_norway_future_cod_calendar
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, winter]
+  title: "Lịch cá về"
+  text: "Cá tuyết vào luồng muộn hơn mọi năm. Người điều xe lạnh lật mặt sau tờ lịch mùa cá cũ để ghi lại ngày nhận hàng."
+  when: "year >= 2027 && year <= 2048 && age >= 35"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn gạch tên tháng trên mặt sau và ghi ngày lần đầu thấy cá vào luồng năm nay."
+      skills: {scholarship: 1}
+
+- id: hist_norway_future_net_shop
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, day]
+  title: "Tấm lưới mang về"
+  text: "Tiệm sửa lưới treo một đoạn lưới có mắt rách ở cửa. Thợ chỉ cho bạn chỗ một nút thắt quá to làm thoi vá cứ mắc lại."
+  when: "year >= 2025 && year <= 2042 && age >= 11 && age <= 19"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Thử một mắt lưới"
+      outcomes:
+        - weight: 1
+          text: "Bạn luồn nhầm hướng, rút ra, rồi thắt được nút vừa tay."
+          skills: {craft: 1}
+    - id: b
+      label: "Vẽ đường đi của thoi"
+      outcomes:
+        - weight: 1
+          text: "Người thợ dùng đầu bút chỉ ra chỗ cần chừa thêm một vòng."
+          skills: {scholarship: 1}
+
+- id: hist_norway_future_fish_boxes
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, ledger]
+  title: "Thùng cá quay vòng"
+  text: "Một dãy thùng cá rỗng chờ được rửa ở bến. Cái sạch nhất lại bị giữ riêng vì vết nứt ở đáy làm nước nhỏ xuống sàn xe."
+  when: "year >= 2028 && year <= 2047 && age >= 14 && age <= 68"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn úp riêng mấy thùng nứt và ghi số còn dùng được lên bảng."
+      skills: {craft: 1}
+
+- id: hist_norway_future_fjord_sensors
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, fog]
+  title: "Phao ở cửa vịnh"
+  text: "Trên chuyến tàu qua vịnh hẹp, bạn thấy một phao đo nước nằm nghiêng. Người phụ trách vừa thay pin tuần trước, giờ cần biết nó dạt tới đâu."
+  when: "year >= 2032 && year <= 2051 && age >= 14"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Ghim vị trí trên bản đồ"
+      outcomes:
+        - weight: 1
+          text: "Thuyền trưởng chuyển tọa độ cho người đi bảo trì và chỉ bạn thấy luồng nước xoáy ngang phao."
+          skills: {scholarship: 2}
+    - id: b
+      label: "Ghi dấu bằng ảnh"
+      outcomes:
+        - weight: 1
+          text: "Góc ảnh có cả phao lẫn mỏm đá, đủ để người đi tìm nhận đúng chỗ."
+          effects: {relations: 1}
+
+- id: hist_norway_future_mussel_lines
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, spring]
+  title: "Dây nuôi trai"
+  text: "Trên cầu tàu, một người kéo dây nuôi trai lên để xem đoạn nào phát triển tốt. Bạn nhìn thấy một khoanh dây trống, vừa tầm với của sao biển."
+  when: "year >= 2034 && year <= 2056 && age >= 8 && age <= 17"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Vừa nghe giải thích xong, bạn đã nhận ra một con sao biển khác trên dây bên cạnh."
+      skills: {scholarship: 1}
+
+- id: hist_norway_future_safe_harbor_slots
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, rain]
+  title: "Chỗ neo tránh gió"
+  text: "Một ngày gió lớn, cả bến chỉ còn hai chỗ khuất sóng. Mấy người lái tàu đang đứng dưới mái che, tranh nhau xem ai nên đưa tàu vào trước."
+  when: "year >= 2035 && year <= 2058 && age >= 18"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Nhường tàu chở khách vào trước"
+      outcomes:
+        - weight: 1
+          text: "Những hành khách xuống từng người, chuyền tay nhau túi xách qua đoạn cầu ướt."
+          effects: {relations: 2}
+    - id: b
+      label: "Đi tìm dây neo dự phòng"
+      outcomes:
+        - weight: 1
+          text: "Người trông bến dùng cuộn dây bạn tìm được để buộc thêm một tàu ở mé ngoài."
+          skills: {craft: 1}
+
+- id: hist_norway_future_dune_fence
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, summer]
+  title: "Hàng rào giữ cát"
+  text: "Lối quen ra biển bị chặn để cỏ mọc lại trên đụn cát. Một nhóm đi dạo đang loay hoay tìm đoạn đường vòng ngắn hơn."
+  when: "year >= 2033 && year <= 2055 && age >= 7"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chỉ họ theo hàng cọc trắng qua khe cỏ, nơi lối đi vẫn còn mở."
+      effects: {relations: 1}
+
+- id: hist_norway_future_whitefish_auction
+  status: draft
+  brief: norway/2025-2075
+  scene: [market, market_stall]
+  title: "Mẻ cá ở cuối phiên"
+  text: "Chợ đã gần đóng, một mẻ cá trắng vẫn chưa có người mua vì xe lạnh đến muộn. Người bán treo lại tấm biển giá rồi nhìn đồng hồ."
+  when: "year >= 2036 && year <= 2060 && age >= 17"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Rủ hàng bên chia mẻ"
+      outcomes:
+        - weight: 1
+          text: "Hai bên chia được đủ cá cho khách quen của từng quầy."
+          effects: {relations: 2}
+    - id: b
+      label: "Mua một phần nhỏ"
+      outcomes:
+        - weight: 1
+          text: "Bạn gói cá trong giấy, đem về nấu ngay trong buổi tối."
+          effects: {happiness: 1}
+
+- id: hist_norway_future_saltmarsh_marker
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, day]
+  title: "Vạch nước trên cọc"
+  text: "Người hướng dẫn đặt một chiếc cọc ở bãi lầy ven biển. Vạch trên cùng đánh dấu chỗ nước tràn tới trong đợt triều cao năm ngoái."
+  when: "year >= 2040 && year <= 2064 && age >= 8 && age <= 15"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Trong buổi đi bộ tiếp theo, bạn tự tìm được đường nước rút qua đám cỏ."
+      skills: {scholarship: 1}
+
+- id: hist_norway_future_salmon_stream_shade
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, spring]
+  title: "Bóng cây ven suối"
+  text: "Một dòng suối đổ ra vịnh nóng lên vào buổi trưa. Người phụ trách đi dọc bờ tìm chỗ trồng cây để cá hồi con có thêm bóng râm."
+  when: "year >= 2042 && year <= 2068 && age >= 12"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Cắm cọc chỗ ít nắng"
+      outcomes:
+        - weight: 1
+          text: "Họ dịch hàng cây xuống phía cuối khúc cua, nơi bóng sẽ phủ được mặt suối lâu hơn."
+          skills: {scholarship: 1}
+    - id: b
+      label: "Giúp chuyển cây giống"
+      outcomes:
+        - weight: 1
+          text: "Bạn bê từng khay qua đoạn đường gồ ghề để đất khỏi đổ ra ngoài."
+          effects: {relations: 1}
+
+- id: hist_norway_future_old_boat_archive
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, day]
+  title: "Tên tàu dưới lớp sơn"
+  text: "Một chiếc tàu gỗ được đưa lên bờ. Khi lớp sơn bong, những chữ cũ ở mạn tàu hiện ra và một người lớn tuổi đọc đúng cả cái tên đã thiếu mất hai chữ."
+  when: "year >= 2040 && year <= 2065 && age >= 55"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn xin người ấy kể hành trình đầu tiên của chiếc tàu rồi ghi thêm tên bến nó từng ghé."
+      effects: {relations: 2}
+
+- id: hist_norway_future_winter_crab_trip
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, snow]
+  title: "Mẻ cua vào sớm"
+  text: "Thuyền đánh cua trở về trước khi tuyết phủ lối xuống bến. Chủ tàu mở nắp thùng, chọn ra mấy con nhỏ để đem thả lại."
+  when: "year >= 2044 && year <= 2072 && age >= 14 && age <= 64"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ cho nắp thùng khỏi sập trong lúc người trên tàu đo từng con."
+      skills: {craft: 1}
+
+- id: hist_norway_future_fjord_sound_limit
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, clear]
+  title: "Giờ yên tĩnh trên vịnh"
+  text: "Một xuồng du lịch phải chờ ngoài vịnh đến hết giờ hạn chế tiếng máy. Khách bắt đầu hỏi vì sao con tàu phía trong vẫn chạy."
+  when: "year >= 2050 && year <= 2075 && age >= 16"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chỉ vào bản đồ luồng tàu"
+      outcomes:
+        - weight: 1
+          text: "Bạn giúp họ nhìn ra vạch phân khu ngay bên dưới tuyến tham quan."
+          skills: {scholarship: 1}
+    - id: b
+      label: "Mời mọi người ra boong"
+      outcomes:
+        - weight: 1
+          text: "Qua chỗ sóng lặng, cả nhóm nghe được tiếng chim từ vách đá."
+          effects: {happiness: 2}
+
+- id: hist_norway_future_snow_stakes
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, snow]
+  title: "Cọc đỏ ở đèo"
+  text: "Sau một đêm tuyết dày, người lái xe gom hàng chỉ còn thấy ngọn hai cọc đỏ ở lối qua đèo. Bạn đứng ở đầu đường nhìn người coi đường đi dò mép rãnh."
+  when: "year >= 2025 && year <= 2045 && age >= 9"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn phụ chuyển mấy bó cọc mới xuống xe, để người coi đường dựng cao hơn trước khi trời tối."
+      effects: {relations: 1}
+
+- id: hist_norway_future_sami_local_radio
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, desk]
+  title: "Buổi radio tiếng Sámi"
+  text: "Đài địa phương mời người nghe gọi vào kể tên những ngọn đồi trong vùng. Có hai cách đọc một cái tên và người dẫn chương trình muốn phát cả hai."
+  when: "year >= 2026 && year <= 2047 && age >= 10"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Chép lại cả hai cách đọc"
+      outcomes:
+        - weight: 1
+          text: "Người dẫn nhắc lại từng tiếng để bạn khỏi bỏ sót một âm."
+          skills: {scholarship: 2}
+    - id: b
+      label: "Ghi âm lời người gọi"
+      outcomes:
+        - weight: 1
+          text: "Người giữ chương trình gửi lại cho bạn một bản thu để nghe cùng người nhà."
+          effects: {relations: 1}
+
+- id: hist_norway_future_winter_laundry
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, hearth]
+  title: "Giá phơi sát bếp"
+  text: "Gió ở miền bắc Na Uy làm chiếc áo ngoài vừa giặt đóng cứng. Một người lớn tuổi chỉ vị trí giá phơi mà hơi ấm tới được, còn vải khỏi chạm bếp."
+  when: "year >= 2025 && year <= 2042 && age >= 7 && age <= 16"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đổi chỗ mấy chiếc áo dày. Sáng hôm sau, tay áo đã mềm trở lại."
+      skills: {craft: 1}
+
+- id: hist_norway_future_reindeer_detour
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, desk]
+  title: "Một quãng đi vòng"
+  text: "Tuyến đường bảo trì mới cắt qua lối đàn tuần lộc thường đi. Người chăn dắt đặt hai tấm bản đồ cạnh nhau để chỉ chỗ xe có thể xuống dốc mà chừa được lối."
+  when: "year >= 2027 && year <= 2050 && age >= 17"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đánh dấu đoạn cần chừa"
+      outcomes:
+        - weight: 1
+          text: "Đội bảo trì nhận ra họ chỉ cần dời điểm quay đầu xe một quãng ngắn."
+          effects: {relations: 2}
+    - id: b
+      label: "Đi xem đoạn dốc cùng họ"
+      outcomes:
+        - weight: 1
+          text: "Đến nơi, bạn mới thấy hàng rào tuyết che khuất lối đàn vật đi qua."
+          skills: {scholarship: 1}
+
+- id: hist_norway_future_snow_crust
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, winter]
+  title: "Mặt tuyết cứng"
+  text: "Trong chuyến đi ở Finnmark, bạn thử bước khỏi đường mòn và nghe một tiếng rạn. Một người chăn tuần lộc gõ gót ủng xuống lớp tuyết đã đóng váng sau mưa."
+  when: "year >= 2028 && year <= 2048 && age >= 11"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn cúi nhặt một mảnh váng. Người chăn bảo chỗ có lớp băng thế này, tuần lộc phải cào mãi mới tới được thức ăn."
+      skills: {scholarship: 1}
+
+- id: hist_norway_future_kven_recipe_card
+  status: draft
+  brief: norway/2025-2075
+  scene: [market, day]
+  title: "Tờ công thức tiếng Kven"
+  text: "Gian hàng ở hội làng có công thức bánh viết bằng tiếng Kven. Một người vừa học đọc chăm chú nhìn tấm ảnh cũ ghim bên cạnh tờ giấy."
+  when: "year >= 2030 && year <= 2050 && age >= 10"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Hỏi cách đọc tên bánh"
+      outcomes:
+        - weight: 1
+          text: "Người bán đọc chậm từng tiếng rồi đưa cho bạn một mẩu bánh thử."
+          effects: {relations: 2}
+    - id: b
+      label: "Xin một bản mang về"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm thấy hướng dẫn lượng bột ở mặt sau, viết bằng bút chì."
+          effects: {happiness: 1}
+
+- id: hist_norway_future_school_weather_flag
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, day]
+  title: "Lá cờ ở sân trường"
+  text: "Buổi học ngoài trời ở miền bắc có thể phải dời vì gió. Một cô giáo nhờ bạn nhìn lá cờ ở sân còn cụp xuống hay đã giật căng."
+  when: "year >= 2031 && year <= 2054 && age >= 7 && age <= 13"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhìn lá cờ đủ lâu để thấy gió đổi hướng mỗi lúc xe chạy qua góc nhà."
+      skills: {scholarship: 1}
+
+- id: hist_norway_future_sauna_planks
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, hearth]
+  title: "Tấm ván ở phòng xông hơi"
+  text: "Một phòng xông hơi ven biển cần thay tấm ván ghế đã cong. Người trông phòng cho bạn xem mặt gỗ nơi các đầu đinh nóng lên khi đốt lò."
+  when: "year >= 2032 && year <= 2057 && age >= 13"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn chuyền tấm ván đã bào nhẵn qua cửa, tránh cọ vào những người đang xếp hàng."
+      skills: {craft: 1}
+
+- id: hist_norway_future_dark_week_window
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, night]
+  title: "Đèn ở viền cửa sổ"
+  text: "Trong chuyến ở miền bắc giữa mùa tối, bạn thấy một hàng đèn vàng quanh khung cửa phía đối diện. Chủ nhà bật thêm một ngọn để khách nhận ra lối lên cầu thang ngoài."
+  when: "year >= 2033 && year <= 2058 && age >= 8"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nhớ được cánh cửa nhờ ngọn đèn mới, lần sau dẫn một người đến nơi mà khỏi gọi hỏi đường."
+      effects: {relations: 1}
+
+- id: hist_norway_future_berry_route
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, autumn]
+  title: "Lối vào bãi quả"
+  text: "Đường quen vào bãi hái quả mâm xôi Bắc Cực bị ngập. Một người đi trước bảo còn lối cũ men theo sườn, nhưng đừng dẫm vào đám rêu ướt."
+  when: "year >= 2037 && year <= 2061 && age >= 9"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Theo gót người đi trước"
+      outcomes:
+        - weight: 1
+          text: "Bạn tới nơi với đôi ủng vẫn khô và học được chỗ cây ra quả trước."
+          skills: {scholarship: 1}
+    - id: b
+      label: "Quay về lấy ván kê"
+      outcomes:
+        - weight: 1
+          text: "Hai người phía sau dùng tấm ván bạn đem tới để bước qua chỗ bùn."
+          effects: {relations: 2}
+
+- id: hist_norway_future_radio_backup
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, snow]
+  title: "Máy phát trên sườn núi"
+  text: "Một trạm phát thanh nhỏ ở miền bắc tắt tiếng đúng hôm trời nhiều tuyết. Người sửa đem máy ra sân bắt thử, nhờ bạn đứng cuối đường xem tín hiệu còn tới không."
+  when: "year >= 2040 && year <= 2064 && age >= 14"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn nghe bản nhạc thử phát đứt quãng rồi rõ dần khi người thợ xoay ăng-ten."
+      skills: {craft: 1}
+
+- id: hist_norway_future_snowmelt_paths
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, spring]
+  title: "Nước tuyết trước hiên"
+  text: "Tuyết tan sớm, nước chảy từ sườn đồi xuống bắt đầu đọng trước cửa một nhà kho. Thợ địa phương đang giữ sợi dây ngang nền đất để tìm chỗ thấp nhất."
+  when: "year >= 2041 && year <= 2067 && age >= 14"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Giữ một đầu dây"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ căng dây để họ đo được đoạn nước cần chảy qua."
+          skills: {craft: 1}
+    - id: b
+      label: "Bới lá khỏi miệng rãnh"
+      outcomes:
+        - weight: 1
+          text: "Một lúc sau, vũng nước trước cửa kho đã rút được quá nửa."
+          effects: {relations: 1}
+
+- id: hist_norway_future_wool_mending
+  status: draft
+  brief: norway/2025-2075
+  scene: [market, winter]
+  title: "Bên trong găng len"
+  text: "Ở buổi chợ đồ cũ, một người bày găng tay len lộn trái trên mặt bàn. Họ chỉ cách nhìn đường sợi để đoán găng sẽ bung từ đầu ngón nào."
+  when: "year >= 2045 && year <= 2069 && age >= 8"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn lộn chiếc găng của mình và tìm ra chỗ sợi đang mỏng dần dưới ngón cái."
+      skills: {craft: 1}
+
+- id: hist_norway_future_fjord_folk_archive
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, desk]
+  title: "Tên gọi trong băng cũ"
+  text: "Người giữ kho thu âm ở miền bắc mở một đoạn băng nói về đường qua dãy núi. Một địa danh người kể nhắc đến đã biến mất khỏi bản đồ mới."
+  when: "year >= 2048 && year <= 2073 && age >= 50"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Tìm lại tên trong bản đồ cũ"
+      outcomes:
+        - weight: 1
+          text: "Một dấu bút chì ở cửa khe núi cho biết người kể đang nói đến lối đi nào."
+          skills: {scholarship: 2}
+    - id: b
+      label: "Đọc các tên mới thành tiếng"
+      outcomes:
+        - weight: 1
+          text: "Người giữ băng ghi lời bạn đọc vào mục tra cứu của cuộn băng."
+          effects: {relations: 1}
+
+- id: hist_norway_future_winter_herd_bell
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, snow]
+  title: "Tiếng chuông sau hàng cọc"
+  text: "Trong chuyến đi qua miền bắc, bạn đứng đợi đàn tuần lộc qua đường. Khi con cuối cùng khuất sau hàng cọc, tiếng chuông trên cổ nó vẫn nghe rõ."
+  when: "year >= 2053 && year <= 2075 && age >= 6"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đợi thêm một chút rồi mới gọi những người phía sau qua đường."
+      effects: {happiness: 1}
+
+- id: hist_norway_future_heatpump_drain
+  status: draft
+  brief: norway/2025-2075
+  scene: [western_street, winter]
+  title: "Ống nước dưới máy sưởi"
+  text: "Nước từ máy bơm nhiệt chảy xuống bậc thềm, đêm qua đóng thành một dải băng. Người lắp máy quay lại với một đoạn ống và hỏi nước nên dẫn tới đâu."
+  when: "year >= 2025 && year <= 2042 && age >= 16"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Dẫn ống về phía rãnh"
+      outcomes:
+        - weight: 1
+          text: "Sáng hôm sau, nước chảy vào đúng rãnh và bậc thềm đã khô."
+          skills: {craft: 1}
+    - id: b
+      label: "Báo cho người đi qua"
+      outcomes:
+        - weight: 1
+          text: "Bạn đặt một tấm biển tạm cạnh bậc trong khi thợ chuyển ống."
+          effects: {relations: 1}
+
+- id: hist_norway_future_turbine_scope
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, clear]
+  title: "Ống nhòm ở đồi gió"
+  text: "Trước khi chọn chỗ đặt trụ điện gió, một nhóm lên đồi đếm chim bay ngang. Người phụ trách đưa bạn ống nhòm để thử phân biệt chim vừa cất cánh và chim đã bay qua sườn."
+  when: "year >= 2026 && year <= 2046 && age >= 11"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn hạ ống nhòm xuống, đợi con chim vòng hết một lượt rồi mới ghi thêm một nét."
+      skills: {scholarship: 1}
+
+- id: hist_norway_future_platform_photo
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, night]
+  title: "Ảnh ca đêm ngoài khơi"
+  text: "Trong phòng triển lãm ở bến, một tấm ảnh ca đêm chụp giàn khoan cũ đang được treo lên. Người mang ảnh tới nhớ rõ tên ca trực nhưng quên ngày."
+  when: "year >= 2027 && year <= 2046 && age >= 45"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Lật lại mặt sau ảnh"
+      outcomes:
+        - weight: 1
+          text: "Trên bìa có nét mực nhòe cùng số chuyến bay đưa ca trực ấy ra giàn."
+          skills: {scholarship: 1}
+    - id: b
+      label: "Mời người kể ghi âm"
+      outcomes:
+        - weight: 1
+          text: "Trong bản thu, họ nhớ thêm bài hát nghe trên đường ra giàn."
+          effects: {relations: 2}
+
+- id: hist_norway_future_grid_reservoir_marks
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, autumn]
+  title: "Vạch nước dưới đập"
+  text: "Mực hồ sau đập xuống thấp, để lộ mấy vạch sơn trước kia chìm dưới nước. Người trực ca mời bạn so tờ ghi mực nước hôm nay với dấu cũ trên thành bê tông."
+  when: "year >= 2029 && year <= 2049 && age >= 12"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn khoanh đúng vạch của tháng trước và nhìn ra hồ đã hạ nhanh thế nào sau mấy tuần khô."
+      skills: {scholarship: 1}
+
+- id: hist_norway_future_battery_repair
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, desk]
+  title: "Viên pin thay được"
+  text: "Xe chở vật tư của bến chạy được nửa ca thì phải sạc lại. Một thợ điện mở nắp khoang, chỉ ra một cụm pin đã xuống sức trong khi mấy cụm kia còn tốt."
+  when: "year >= 2031 && year <= 2053 && age >= 16 && age <= 68"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Ghi mã cụm cũ"
+      outcomes:
+        - weight: 1
+          text: "Người thợ dùng mã bạn chép để tìm cụm thay thế vừa đúng kích thước."
+          skills: {craft: 2}
+    - id: b
+      label: "Xem lại lịch sạc"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm thấy từ hôm nào xe bắt đầu phải nghỉ một lần giữa ca."
+          skills: {scholarship: 1}
+
+- id: hist_norway_future_ferry_night_cable
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, winter]
+  title: "Dây sạc chuyến cuối"
+  text: "Phà cập bến muộn, người trực cắm dây sạc trước khi cho ca đêm về. Họ đưa tay xem tay cầm có bị đông vào giá treo như đêm trước không."
+  when: "year >= 2032 && year <= 2052 && age >= 13"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giữ đèn rọi đủ lâu để người trực đặt gọn cuộn dây lên khỏi nền ướt."
+      effects: {relations: 1}
+
+- id: hist_norway_future_insulation_attic
+  status: draft
+  brief: norway/2025-2075
+  scene: [western_street, day]
+  title: "Bông cách nhiệt trên gác"
+  text: "Một nhà sinh hoạt chung tốn nhiều điện hơn kể từ khi mở cửa tầng gác. Người sửa nhà tìm thấy một góc bông cách nhiệt bị xẹp vì mái từng dột."
+  when: "year >= 2034 && year <= 2057 && age >= 15"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đo lại góc mái"
+      outcomes:
+        - weight: 1
+          text: "Đội sửa biết cần mang bao nhiêu vật liệu lên gác trong chuyến tới."
+          skills: {craft: 1}
+    - id: b
+      label: "Ghi lại vệt nước"
+      outcomes:
+        - weight: 1
+          text: "Bức ảnh giúp họ tìm được viên ngói hở ngay phía trên."
+          skills: {scholarship: 1}
+
+- id: hist_norway_future_wind_blade_laydown
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, day]
+  title: "Chỗ đặt cánh quạt"
+  text: "Một cánh tua-bin gió được chuyển vào bến để bảo trì. Tổ lái cần cả một khoảng sân trống và người trông bến đang tính chỗ dời những xe giao hàng."
+  when: "year >= 2035 && year <= 2056 && age >= 16"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn giúp chỉ lối vào tạm. Xe giao hàng đi vòng qua sân mà chuyến nào cũng tới đúng cửa kho."
+      effects: {relations: 1}
+
+- id: hist_norway_future_steam_for_wash
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, ledger]
+  title: "Hơi ấm qua vách xưởng"
+  text: "Một xưởng bên bến dẫn nhiệt thừa qua vách sang gian rửa thiết bị. Trong tuần chạy thử, người làm ở hai gian đặt chuông báo chung vì nhiệt độ đổi chậm hơn họ tưởng."
+  when: "year >= 2038 && year <= 2060 && age >= 16 && age <= 69"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "So nhiệt độ hai gian"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi được lúc nào gian rửa ấm lên sau khi xưởng bên cạnh bắt đầu ca."
+          skills: {scholarship: 1}
+    - id: b
+      label: "Nhận lượt trông chuông"
+      outcomes:
+        - weight: 1
+          text: "Bạn báo kịp giờ để người bên gian rửa chỉnh lại lượng nước họ dùng."
+          effects: {relations: 1}
+
+- id: hist_norway_future_winter_solar
+  status: draft
+  brief: norway/2025-2075
+  scene: [western_street, snow]
+  title: "Vệt sáng trên ô kính"
+  text: "Tuyết bám ngang mép dưới tấm pin trên mái. Người trông nhà chỉ cho bạn cách mặt trời dịch qua mép tuyết, từng chút một trên bảng đo điện trong hành lang."
+  when: "year >= 2037 && year <= 2060 && age >= 8 && age <= 17"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Sau buổi trưa, bạn vẽ lại đường biểu diễn sản lượng điện. Nét bút đi lên dù tuyết vẫn còn trên một phần mái."
+      skills: {scholarship: 1}
+
+- id: hist_norway_future_night_rate_kiln
+  status: draft
+  brief: norway/2025-2075
+  scene: [western_street, night]
+  title: "Giờ rẻ điện ở lò gốm"
+  text: "Giá điện hạ lúc đêm. Một xưởng gốm dời giờ nung sang sau bữa tối, nhưng người trông lò thường phải đợi tới khi người nhận ca đến."
+  when: "year >= 2040 && year <= 2062 && age >= 18 && age <= 65"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Đổi ca với người bên xưởng"
+      outcomes:
+        - weight: 1
+          text: "Bạn trông những giờ đầu, họ nhận phần còn lại sau khi chuyến xe cuối về bến."
+          effects: {relations: 2}
+    - id: b
+      label: "Tính lại giờ kết thúc"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ ra hôm nào có thể chờ đến sáng mà vẫn giữ được mẻ gốm."
+          skills: {scholarship: 1}
+
+- id: hist_norway_future_fish_ladder_flow
+  status: draft
+  brief: norway/2025-2075
+  scene: [village, spring]
+  title: "Nước trên bậc cá"
+  text: "Cơ sở thủy điện thay máng cá qua đập. Người đi khảo sát dừng ở mỗi bậc để xem cá có chỗ nghỉ trong vùng nước chảy chậm hay không."
+  when: "year >= 2042 && year <= 2065 && age >= 12"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn đếm thêm được một con vượt bậc sau khi nước được điều chỉnh xuống một chút."
+      skills: {scholarship: 1}
+
+- id: hist_norway_future_rope_wind_training
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, day]
+  title: "Bộ dây tập trên bờ"
+  text: "Người từng làm ngoài giàn khoan tới trung tâm huấn luyện để tập lại cách chuyển đồ giữa thuyền và trụ điện gió. Bài đầu vẫn tập trên bờ, với một túi cát thấp ngang gối."
+  when: "year >= 2045 && year <= 2069 && age >= 18 && age <= 64"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Giữ túi khỏi xoay"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ dây đúng lúc nên túi dừng ngay trên vạch bờ."
+          skills: {craft: 2}
+    - id: b
+      label: "Quan sát cách ra hiệu"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhận ra một dấu tay cho phép cả hai đầu dây dừng cùng lúc."
+          skills: {scholarship: 1}
+
+- id: hist_norway_future_tunnel_peak_heat
+  status: draft
+  brief: norway/2025-2075
+  scene: [western_street, desk]
+  title: "Mặt ống dưới hầm"
+  text: "Đội kiểm tra công trình thử đường ống dẫn nhiệt dưới hầm. Một đoạn ống dãn ra lúc nóng lên, làm dấu bút trên thành hầm lệch một chút so với lúc nguội."
+  when: "year >= 2048 && year <= 2072 && age >= 17"
+  weight: 4
+  once: true
+  outcomes:
+    - weight: 1
+      text: "Bạn ghi lại độ lệch trong buổi thử cuối, rồi người thợ quay về chỉnh chỗ đỡ ống."
+      skills: {craft: 1}
+
+- id: hist_norway_future_quay_microgrid
+  status: draft
+  brief: norway/2025-2075
+  scene: [nordic_harbor, night]
+  title: "Một đèn còn sáng"
+  text: "Khi điện ngoài khu bến bị ngắt để sửa đường dây, đèn ở cuối cầu cảng vẫn sáng nhờ điện dự trữ. Một người quét dọn đặt ghế ở đó cho khách đợi tàu."
+  when: "year >= 2050 && year <= 2075 && age >= 10"
+  weight: 4
+  once: true
+  choices:
+    - id: a
+      label: "Dẫn khách ra chỗ đèn"
+      outcomes:
+        - weight: 1
+          text: "Mấy người đi cùng nhìn rõ bậc cầu và ngồi chờ chuyến sau."
+          effects: {relations: 2}
+    - id: b
+      label: "Hỏi người trực về điện dự trữ"
+      outcomes:
+        - weight: 1
+          text: "Bạn biết đèn bến được ưu tiên trước mấy máy bán hàng tự động."
+          skills: {scholarship: 1}
