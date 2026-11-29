@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      skip_checks:
+        description: "Deploy without running make check, check-slow and content-release (only for a gate broken by the runner, never to ship a known failure)"
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy-production
@@ -17,7 +22,8 @@ env:
 
 jobs:
   verify:
-    if: github.ref == 'refs/heads/main'
+    # A manual run on main may skip the gates (input skip_checks); a push always runs them.
+    if: github.ref == 'refs/heads/main' && !(github.event_name == 'workflow_dispatch' && inputs.skip_checks)
     runs-on: ubuntu-latest
     timeout-minutes: 40
     # The gates' numbers are set on a 32-core developer machine; a hosted runner has 4 slower vCPUs and 16 GB.
@@ -66,6 +72,11 @@ jobs:
 
   publish:
     needs: verify
+    # Runs after passing gates, or after gates skipped on purpose by a manual run on main (never after a failure).
+    if: >-
+      github.ref == 'refs/heads/main' && !cancelled() &&
+      (needs.verify.result == 'success' ||
+       (needs.verify.result == 'skipped' && github.event_name == 'workflow_dispatch' && inputs.skip_checks))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -97,7 +108,10 @@ jobs:
   deploy:
     needs: publish
     # The self-hosted runner on the Pi takes only this repository's own pushes to main, never a fork's run.
-    if: github.repository == 'qxbao/cestlavie' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    # !cancelled() and publish's own result: a skipped verify (skip_checks) would otherwise skip this job too.
+    if: >-
+      github.repository == 'qxbao/cestlavie' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' &&
+      !cancelled() && needs.publish.result == 'success'
     runs-on: [self-hosted, Linux, ARM64, cestlavie]
     timeout-minutes: 15
     environment:
