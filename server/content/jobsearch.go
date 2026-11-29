@@ -18,6 +18,9 @@ type JobSearch struct {
 	Odds []Odds `yaml:"odds"`
 	// MinRaise is the pay rise an offer to an employed Life needs (0.05 = 5%), unless it starts at a higher rank.
 	MinRaise float64 `yaml:"min_raise"`
+	// MaxCut is the pay cut an offer to an employed Life may carry (0.1 = 10% less): a move sideways into another
+	// trade. One better offer (MinRaise or a higher rank) still leads the board when there is one.
+	MaxCut float64 `yaml:"max_cut"`
 	// ReferralRelations is the Relations from which an offer may come through people the Life knows.
 	ReferralRelations int        `yaml:"referral_relations"`
 	StartText         string     `yaml:"start_text"` // the ledger line when the search starts
@@ -64,8 +67,8 @@ func (b *Bundle) checkJobSearch(j *JobSearch, bad func(error)) {
 		bad(fmt.Errorf("job_search is missing"))
 		return
 	}
-	if !(j.Base > 0 && j.Base <= 1) || !(j.MinRaise >= 0 && j.MinRaise < 1) || j.ReferralRelations < 0 || j.ReferralRelations > 100 {
-		bad(fmt.Errorf("job_search: base must be in (0,1], min_raise in [0,1) and referral_relations in [0,100]"))
+	if !(j.Base > 0 && j.Base <= 1) || !(j.MinRaise >= 0 && j.MinRaise < 1) || !(j.MaxCut >= 0 && j.MaxCut < 1) || j.ReferralRelations < 0 || j.ReferralRelations > 100 {
+		bad(fmt.Errorf("job_search: base must be in (0,1], min_raise and max_cut in [0,1) and referral_relations in [0,100]"))
 	}
 	r := j.Reasons
 	for name, text := range map[string]string{

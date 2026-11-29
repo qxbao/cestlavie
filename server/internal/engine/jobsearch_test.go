@@ -109,7 +109,7 @@ func TestJobSearch(t *testing.T) {
 			t.Fatalf("the failure line must name a reason: %q", y.Entries[i].Text)
 		}
 	})
-	t.Run("an employed Life is offered only better jobs", func(t *testing.T) {
+	t.Run("an employed Life is offered no big pay cut, and a better job first", func(t *testing.T) {
 		t.Parallel()
 		c := jobSearchContent(t, true)
 		// The lowest seed whose employed Life finds a board: others find nothing better than their own job, which
@@ -128,13 +128,18 @@ func TestJobSearch(t *testing.T) {
 				}
 				continue
 			}
-			for _, choice := range y.Decision.Choices[:len(y.Decision.Choices)-1] {
+			// occupations.yml job_search: min_raise 0.05, max_cut 0.1.
+			better := func(o *engine.JobOffer) bool { return o.PayChange >= 5 || o.Rank > rank }
+			for i, choice := range y.Decision.Choices[:len(y.Decision.Choices)-1] {
 				o := choice.Offer
 				if o == nil || o.Reason == "" || o.RankName == "" || o.Pay <= 0 || !o.Compared {
 					t.Fatalf("an offer must show its rank, pay, change and reason: %+v", choice)
 				}
-				if o.PayChange < 5 && o.Rank <= rank {
-					t.Fatalf("an employed Life must not be offered less than 5%% more at the same rank: %+v", o)
+				if o.PayChange < -10 && o.Rank <= rank {
+					t.Fatalf("an employed Life must not be offered more than 10%% less at the same rank: %+v", o)
+				}
+				if i > 0 && better(o) && !better(y.Decision.Choices[0].Offer) {
+					t.Fatalf("a better offer must lead the board: %+v", y.Decision.Choices)
 				}
 			}
 			return

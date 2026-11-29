@@ -109,14 +109,16 @@ const (
 )
 
 type offerDraft struct {
-	offer JobOffer
-	kind  int
-	level int // the schooling level of the Credential behind an offerField offer
+	offer  JobOffer
+	kind   int
+	level  int  // the schooling level of the Credential behind an offerField offer
+	better bool // pays at least min_raise more than the current job, or starts at a higher rank
 }
 
 // drawOffers draws the job board: 2–4 offers by the Territory-year's sector shares, with at least one in the same or
 // a related trade when the Life has worked before and one in the field of a Credential it holds. While employed only
-// offers paying at least job_search.min_raise more, or starting at a higher rank, come.
+// offers paying no more than job_search.max_cut less come, and one paying at least min_raise more (or starting at
+// a higher rank) leads the board when there is one.
 func (l *Life) drawOffers(year int) []JobOffer {
 	env := l.workEnv(year)
 	rules := &l.c.JobSearch
@@ -143,9 +145,10 @@ func (l *Life) drawOffers(year int) []JobOffer {
 		d := offerDraft{offer: JobOffer{ID: o.ID, Name: o.Name, Pursuit: o.Pursuit, Sector: o.Sector,
 			Rank: rank, RankName: o.Ranks[rank].Name, Pay: l.payOf(o, rank)}}
 		if current > 0 {
-			if d.offer.Pay < current*(1+rules.MinRaise) && rank <= l.work.rank {
+			if d.offer.Pay < current*(1-rules.MaxCut) && rank <= l.work.rank {
 				continue
 			}
+			d.better = rank > l.work.rank || d.offer.Pay >= current*(1+rules.MinRaise)
 			d.offer.Compared = true
 			d.offer.PayChange = int(math.Round((d.offer.Pay/current - 1) * 100))
 		}
@@ -159,6 +162,17 @@ func (l *Life) drawOffers(year int) []JobOffer {
 	take := func(i int) {
 		offers = append(offers, pool[i].offer)
 		pool = slices.Delete(pool, i, i+1)
+	}
+	if current > 0 { // a search while employed is for something better: one such offer leads when there is one
+		var better []int
+		for i, d := range pool {
+			if d.better {
+				better = append(better, i)
+			}
+		}
+		if len(better) != 0 {
+			take(better[rng.IntN(len(better))])
+		}
 	}
 	for _, kind := range []int{offerTrade, offerField} {
 		var picks []int

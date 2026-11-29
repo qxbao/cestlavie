@@ -170,10 +170,11 @@
     "job_search": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["base", "min_raise", "referral_relations", "start_text", "fail_title", "fail_text", "fail_why", "no_better_why", "none_why", "reasons", "sectors"],
+      "required": ["base", "min_raise", "max_cut", "referral_relations", "start_text", "fail_title", "fail_text", "fail_why", "no_better_why", "none_why", "reasons", "sectors"],
       "properties": {
         "base": { "type": "number", "exclusiveMinimum": 0, "maximum": 1, "description": "chance a search finds work before odds" },
         "min_raise": { "type": "number", "minimum": 0, "exclusiveMaximum": 1, "description": "pay rise an offer to an employed Life needs, unless it starts at a higher rank" },
+        "max_cut": { "type": "number", "minimum": 0, "exclusiveMaximum": 1, "description": "pay cut an offer to an employed Life may carry (a move sideways); one better offer still comes first when there is one" },
         "referral_relations": { "type": "integer", "minimum": 0, "maximum": 100 },
         "start_text": { "type": "string", "minLength": 1 },
         "fail_title": { "type": "string", "minLength": 1 },
