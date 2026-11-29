@@ -5,9 +5,9 @@
 # Every card is a draft: only a human approves.
 
 - id: kin_ill_mother
-  status: draft
+  status: reviewed
   title: "Mẹ lâm bệnh"
-  text: "Mẹ bạn bệnh nặng, sức yếu đi từng ngày. Thầy thuốc dặn cả nhà nên chuẩn bị tinh thần."
+  text: "Mẹ bạn bệnh nặng, sức yếu đi từng ngày. Thầy thuốc dặn cả nhà chuẩn bị tinh thần."
   when: "age >= 18 && kin.ill.mother > 0 && kin.estranged.mother == 0"
   scene: [hearth]
   weight: 40
@@ -17,29 +17,29 @@
       label: "Gác việc riêng, ở bên chăm mẹ"
       outcomes:
         - weight: 1
-          text: "Bạn thay mẹ lo từng bữa cháo, từng chén thuốc. Những đêm thức trắng bên giường bệnh, bạn và mẹ nói với nhau nhiều điều trước đây chưa kịp nói."
+          text: "Bạn tự tay lo cho mẹ từng bữa cháo, từng chén thuốc. Những đêm thức trắng bên giường bệnh, bạn và mẹ nói với nhau bao điều trước nay chưa kịp nói."
           effects: { happiness: -1, relations: 2, money: -0.3 }
           kin: [{ role: mother, bond: 10 }]
     - id: pay
       label: "Lo tiền thuốc men, thỉnh thoảng ghé thăm"
       outcomes:
         - weight: 1
-          text: "Tiền thuốc men bạn lo đủ. Mỗi lần ghé thăm, bạn thấy mẹ gầy thêm một chút, nhưng mẹ vẫn cười khi thấy bạn."
+          text: "Bạn lo đủ tiền thuốc men. Mỗi lần ghé thăm, mẹ lại gầy đi một chút, nhưng vẫn gượng cười đón bạn."
           effects: { money: -0.4 }
           kin: [{ role: mother, bond: 4 }]
     - id: away
-      label: "Việc bận quá, chỉ hỏi thăm qua người khác"
+      label: "Mải việc, chỉ hỏi thăm qua người khác"
       outcomes:
         - weight: 1
           bad: true
-          text: "Bạn tự nhủ xong việc sẽ về. Tin tức về mẹ đến với bạn qua lời người khác, mỗi lần một ngắn hơn."
+          text: "Bạn tự nhủ xong việc rồi về. Tin mẹ chỉ nghe qua lời người khác, mỗi lần một thưa dần."
           effects: { happiness: -2 }
           kin: [{ role: mother, bond: -6 }]
 
 - id: kin_ill_father
-  status: draft
+  status: reviewed
   title: "Cha lâm bệnh"
-  text: "Cha bạn bệnh nặng, đi lại đã khó. Thầy thuốc dặn cả nhà nên chuẩn bị tinh thần."
+  text: "Cha bạn bệnh nặng, đi lại đã khó. Thầy thuốc dặn cả nhà chuẩn bị tinh thần."
   when: "age >= 18 && kin.ill.father > 0 && kin.estranged.father == 0"
   scene: [hearth]
   weight: 40
@@ -56,20 +56,20 @@
       label: "Lo tiền thuốc men, thỉnh thoảng ghé thăm"
       outcomes:
         - weight: 1
-          text: "Tiền thuốc men bạn lo đủ. Mỗi lần ghé thăm, cha lại hỏi chuyện làm ăn của bạn, như để quên cơn đau."
+          text: "Bạn lo đủ tiền thuốc men. Mỗi lần ghé thăm, cha lại hỏi chuyện làm ăn của bạn, như để quên cơn đau."
           effects: { money: -0.4 }
           kin: [{ role: father, bond: 4 }]
     - id: away
-      label: "Việc bận quá, chỉ hỏi thăm qua người khác"
+      label: "Mải việc, chỉ hỏi thăm qua người khác"
       outcomes:
         - weight: 1
           bad: true
-          text: "Bạn tự nhủ xong việc sẽ về. Tin tức về cha đến với bạn qua lời người khác, mỗi lần một ngắn hơn."
+          text: "Bạn tự nhủ xong việc rồi về. Tin cha chỉ nghe qua lời người khác, mỗi lần một thưa dần."
           effects: { happiness: -2 }
           kin: [{ role: father, bond: -6 }]
 
 - id: kin_ill_spouse
-  status: draft
+  status: reviewed
   title: "Người bạn đời lâm bệnh"
   text: "Người bạn đời của bạn bệnh nặng. Thuốc thang không đỡ, mỗi mùa lại yếu đi một chút."
   when: "age >= 20 && kin.ill.spouse > 0 && kin.estranged.spouse == 0"
@@ -88,7 +88,7 @@
       label: "Dồn tiền tìm thầy chữa bằng được"
       outcomes:
         - weight: 1
-          text: "Bạn chạy vạy khắp nơi, hỏi hết thầy này đến thầy khác. Bệnh không lui, nhưng người bạn đời biết bạn đã không bỏ cuộc."
+          text: "Bạn chạy vạy khắp nơi, hỏi hết thầy này đến thầy khác. Bệnh không lui, nhưng người ấy biết bạn vẫn không bỏ cuộc."
           effects: { money: -1, relations: 1 }
           kin: [{ role: spouse, bond: 6 }]
     - id: work
@@ -100,8 +100,8 @@
           kin: [{ role: spouse, bond: 1 }]
 
 - id: kin_ill_friend
-  status: draft
-  title: "Người bạn lâm bệnh"
+  status: reviewed
+  title: "Bạn thân lâm bệnh"
   text: "Một người bạn thân của bạn đổ bệnh nặng. Ai cũng bảo bệnh này khó qua."
   when: "age >= 16 && kin.ill.friend > 0 && kin.close.friend > 0 && kin.estranged.friend == 0"
   scene: [hearth]
@@ -113,12 +113,12 @@
       label: "Đến thăm, ngồi lại thật lâu"
       outcomes:
         - weight: 1
-          text: "Bạn ngồi bên giường người bạn cả buổi, nhắc lại những chuyện cũ. Lúc về, bạn ngoái lại mấy lần."
+          text: "Bạn ngồi bên giường bệnh cả buổi, ôn lại chuyện cũ. Lúc ra về, bạn cứ ngoái lại mấy lần."
           effects: { happiness: -1, relations: 1 }
           kin: [{ role: friend, bond: 6 }]
     - id: word
       label: "Gửi lời hỏi thăm"
       outcomes:
         - weight: 1
-          text: "Bạn gửi lời hỏi thăm và chút quà. Người nhà của người bạn ấy gửi lại một lời cảm ơn ngắn."
+          text: "Bạn gửi lời hỏi thăm và chút quà. Người nhà bạn ấy nhắn lại lời cảm ơn ngắn."
           kin: [{ role: friend, bond: 2 }]
