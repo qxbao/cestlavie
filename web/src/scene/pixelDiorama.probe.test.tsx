@@ -123,8 +123,8 @@ describe("composeScene indexed frames", () => {
   const ages = [
     { band: "child", role: "child", age: 7 },
     { band: "teen", role: "sibling", age: 15 },
-    { band: "adult", role: "friend", age: 32 },
-    { band: "elder", role: "patron", age: 78 },
+    { band: "adult", role: "spouse", age: 32 },
+    { band: "elder", role: "father", age: 78 }, // household roles: a Figure outside the home is a far silhouette
   ];
   test.each(ages)("trang phục theo nhóm tuổi: $band in each costume", ({ role, age }) => {
     const frames = names("costumes").map((costume) => visible({ ...life, costume, figures: [{ role, age }] }));

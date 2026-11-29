@@ -64,6 +64,9 @@ function precipitation(target: IndexedFrame, weather?: string) {
   }
 }
 
+/** The roles that share the Life's home (engine home.go isHousehold); everyone else is drawn far. */
+const household = new Set(["mother", "father", "sibling", "child", "spouse", "partner"]);
+
 /** Compose a Picture into an opaque, palette-indexed 320×180 frame. */
 export function composeScene(picture: ScenePicture): IndexedFrame {
   const ghostly = picture.kind === "crossing" || !!picture.ghostly;
@@ -75,14 +78,21 @@ export function composeScene(picture: ScenePicture): IndexedFrame {
     for (const [x, y, art] of lookup(pixelOverlays, name) ?? []) stamp(target, art, x, y);
   }
 
-  const figures = (picture.figures ?? []).slice(0, 8);
+  // The household stands in the front row in colour, with the Life itself second (a child between its parents), so a
+  // Life living alone is not an empty street; the people outside the home (friends, a patron, an enemy) stand
+  // behind as far silhouettes.
+  const all = (picture.figures ?? []).map(({ role, age, sex }) => ({ age, sex: sex || lookup(figureSex, role), far: !household.has(role) }));
+  const near = all.filter((f) => !f.far);
+  const self = picture.self ? [{ ...picture.self, far: false }] : [];
+  const figures = [...near.slice(0, 1), ...self, ...near.slice(1), ...all.filter((f) => f.far)].slice(0, 8);
+  const back = (i: number) => figures[i]!.far;
   const focal = lookup(focals, picture.focal);
   const hasSoul = !!picture.soul || picture.kind === "crossing";
   const spacing = Math.min(52, 244 / Math.max(1, figures.length));
   const start = 160 - Math.floor((figures.length - 1) * spacing / 2);
   const figureX = (i: number) => Math.round(start + i * spacing);
-  figures.forEach(({ role, age }, i) => {
-    if (i % 3 === 2) drawHuman(target, figureX(i), 123, { age, sex: lookup(figureSex, role), costume: picture.costume }, farFigure);
+  figures.forEach(({ age, sex }, i) => {
+    if (back(i)) drawHuman(target, figureX(i), 123, { age, sex, costume: picture.costume }, farFigure);
   });
 
   let propSlot = 0;
@@ -92,8 +102,8 @@ export function composeScene(picture: ScenePicture): IndexedFrame {
     if (prop && name !== picture.focal) stamp(target, prop, 43 + 103 * propSlot++, 148);
   }
 
-  figures.forEach(({ role, age }, i) => {
-    if (i % 3 !== 2) drawHuman(target, figureX(i), 153, { age, sex: lookup(figureSex, role), costume: picture.costume });
+  figures.forEach(({ age, sex }, i) => {
+    if (!back(i)) drawHuman(target, figureX(i), 153, { age, sex, costume: picture.costume });
   });
   if (focal) stamp(target, focal, 160 - Math.floor(focal.width / 2), 139);
   if (hasSoul) drawSoul(target, ghostly || focal ? 110 : 160, 145, picture.soul ?? {}, ghostly);

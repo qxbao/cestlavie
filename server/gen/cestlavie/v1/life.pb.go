@@ -2634,6 +2634,7 @@ type ScenePerson struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Role          string                 `protobuf:"bytes,1,opt,name=role,proto3" json:"role,omitempty"`
 	Age           int32                  `protobuf:"varint,2,opt,name=age,proto3" json:"age,omitempty"`
+	Sex           string                 `protobuf:"bytes,3,opt,name=sex,proto3" json:"sex,omitempty"` // "male" | "female"
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2680,6 +2681,13 @@ func (x *ScenePerson) GetAge() int32 {
 		return x.Age
 	}
 	return 0
+}
+
+func (x *ScenePerson) GetSex() string {
+	if x != nil {
+		return x.Sex
+	}
+	return ""
 }
 
 // PictureSoul describes the Soul as it appears in this Picture; empty ids describe a wandering spirit.
@@ -8144,10 +8152,11 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x04soul\x18\f \x01(\v2\x19.cestlavie.v1.PictureSoulR\x04soul\x12\x18\n" +
 	"\aghostly\x18\r \x01(\bR\aghostly\x12\x18\n" +
 	"\acostume\x18\x0e \x01(\tR\acostume\x12\x14\n" +
-	"\x05focal\x18\x0f \x01(\tR\x05focal\"3\n" +
+	"\x05focal\x18\x0f \x01(\tR\x05focal\"E\n" +
 	"\vScenePerson\x12\x12\n" +
 	"\x04role\x18\x01 \x01(\tR\x04role\x12\x10\n" +
-	"\x03age\x18\x02 \x01(\x05R\x03age\"\x9e\x01\n" +
+	"\x03age\x18\x02 \x01(\x05R\x03age\x12\x10\n" +
+	"\x03sex\x18\x03 \x01(\tR\x03sex\"\x9e\x01\n" +
 	"\vPictureSoul\x12\x12\n" +
 	"\x04role\x18\x01 \x01(\tR\x04role\x12\x12\n" +
 	"\x04rank\x18\x02 \x01(\tR\x04rank\x12\x17\n" +

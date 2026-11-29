@@ -684,7 +684,7 @@ func (a *Afterlife) resolve(eventID, title string, outs []content.Outcome, fromC
 	}
 	pick := outs[pickIdx]
 	e := Entry{EventID: eventID, Title: title, Text: pick.Text}
-	if fromChoice || len(hits[pickIdx]) > 0 {
+	if len(hits[pickIdx]) > 0 || fromChoice && rolled(weights) {
 		e.Explanation = explainHits(a.c, hits[pickIdx])
 	}
 	for _, s := range sortedKeys(pick.Effects.Stats) {

@@ -285,11 +285,12 @@ func TestRiskLabelsAndExplanations(t *testing.T) {
 				}
 			}
 		}
+		// After a roll one line says why (docs/game-design.md); a choice with one possible outcome was no roll.
 		for _, e := range p.results {
-			if e.Explanation == "" || strings.Contains(e.Explanation, "%") {
+			if strings.Contains(e.Explanation, "%") || strings.Contains(e.Explanation, "\n") {
 				t.Fatalf("choice outcome %q needs a one-line explanation without percentages, got %q", e.EventID, e.Explanation)
 			}
-			if e.Explanation != c.Life.Explain.Luck {
+			if e.Explanation != "" && e.Explanation != c.Life.Explain.Luck {
 				because++
 			}
 		}

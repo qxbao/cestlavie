@@ -8,7 +8,9 @@ export interface ScenePicture {
   time?: string;
   season?: string;
   weather?: string;
-  figures?: { role: string; age: number }[];
+  figures?: { role: string; age: number; sex?: string }[];
+  /** The Life itself, added by the client (the engine's Figures are the people around it). */
+  self?: { age: number; sex?: string };
   props?: string[];
   focal?: string;
   overlays?: string[];

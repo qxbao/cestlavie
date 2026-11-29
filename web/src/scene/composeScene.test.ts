@@ -56,9 +56,14 @@ test("depth uses neutral silhouettes, Realm light and a translucent crossing", (
   const deep = composeScene({ kind: "afterlife", realm: "hell_12", depth: 12 });
   expect(deep.pixels.some((pixel, i) => pixel !== shallow.pixels[i])).toBe(true);
 
+  // The household stands in front in colour; a Figure outside the home stands behind as a far silhouette.
   const figures = [{ role: "father", age: 48 }, { role: "mother", age: 45 }, { role: "friend", age: 28 }];
   const life = composeScene({ kind: "life", costume: "qing", figures });
   expect(pixelAt(life, 212, 114)).toEqual([37, 37, 37, 255]);
+  expect(pixelAt(life, 160, 140)).not.toEqual([37, 37, 37, 255]);
+  // The Life itself stands in its scene: living alone is not an empty street.
+  const alone = composeScene({ kind: "life", self: { age: 30, sex: "female" } });
+  expect(alone.pixels.some((pixel, i) => pixel !== composeScene({ kind: "life" }).pixels[i])).toBe(true);
   expect(pixelAt(life, 160, 140)).not.toEqual([37, 37, 37, 255]);
 
   const soul = { role: "underworld_service", rankNo: 3, ranks: 6 };

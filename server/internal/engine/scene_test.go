@@ -42,7 +42,7 @@ func TestSceneDescriptors(t *testing.T) {
 	var living []engine.PictureFigure
 	for _, f := range l.Figures() {
 		if f.Alive && !f.Apart { // the household under the Life's roof (a grown child who moved out is apart)
-			living = append(living, engine.PictureFigure{Role: f.Role, Age: f.Age})
+			living = append(living, engine.PictureFigure{Role: f.Role, Age: f.Age, Sex: f.Sex})
 		}
 	}
 	if !slices.Equal(last.Picture.Figures, living) {

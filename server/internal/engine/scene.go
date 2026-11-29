@@ -38,6 +38,7 @@ type Picture struct {
 type PictureFigure struct {
 	Role string `json:"role"`
 	Age  int    `json:"age"`
+	Sex  string `json:"sex,omitempty"` // drawn from the Figure, not its role (a spouse or partner may be either)
 }
 
 // PictureSoul is the Soul's silhouette: by Role and rank, a faint wandering spirit without a Role.
@@ -118,7 +119,7 @@ func (l *Life) picture(tags []string) *Picture {
 	apart, abroad := l.apartRoles(), l.terr.ID != l.origin.Territory
 	for _, f := range l.figures {
 		if l.underRoof(f, apart, abroad) || f.Alive && !apart[f.Role] && !isHousehold(f.Role) {
-			p.Figures = append(p.Figures, PictureFigure{Role: f.Role, Age: f.Age})
+			p.Figures = append(p.Figures, PictureFigure{Role: f.Role, Age: f.Age, Sex: f.Sex})
 		}
 	}
 	for _, id := range []string{l.main, l.second} {
@@ -151,7 +152,7 @@ func (a *Afterlife) crossingPicture(m MortalView, tags []string) *Picture {
 	p.Setting, p.Era, p.Costume = v.SettingAt(m.Territory, m.Year)
 	p.draw(v, a.seed^uint64(a.death.year), uint64(m.Year))
 	if m.Figure != nil {
-		p.Figures = []PictureFigure{{Role: m.Figure.Role, Age: m.Figure.Age}}
+		p.Figures = []PictureFigure{{Role: m.Figure.Role, Age: m.Figure.Age, Sex: m.Figure.Sex}}
 	}
 	p.tag(v, tags)
 	return p

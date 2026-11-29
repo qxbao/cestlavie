@@ -762,8 +762,9 @@ func TestLifeSystemsProbe(t *testing.T) {
 		}
 	})
 
+	// A rolled outcome says why in one line; an outcome that was the only one possible was no roll and says nothing.
 	t.Run("dòng giải thích sau khi gieo", func(t *testing.T) {
-		n := 0
+		n, explained := 0, 0
 		for _, r := range pop.runs {
 			for _, out := range r.outcomes {
 				n++
@@ -771,19 +772,19 @@ func TestLifeSystemsProbe(t *testing.T) {
 				stringUnder(out, func(k string) bool {
 					return strings.Contains(k, "explan") || strings.Contains(k, "reason") || k == "why"
 				}, &ex)
-				ok := false
 				for _, s := range ex {
-					if strings.TrimSpace(s) != "" && !strings.Contains(s, "\n") {
-						ok = true
+					if strings.Contains(s, "\n") {
+						t.Fatalf("an explanation must be one line: %v", out)
 					}
-				}
-				if !ok {
-					t.Fatalf("resolved outcome without a one-line explanation: %v", out)
+					if strings.TrimSpace(s) != "" {
+						explained++
+						break
+					}
 				}
 			}
 		}
-		if n == 0 {
-			t.Fatal("no outcomes resolved")
+		if n == 0 || explained == 0 {
+			t.Fatalf("no rolled outcome explained (%d outcomes, %d explained)", n, explained)
 		}
 	})
 

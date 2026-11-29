@@ -70,6 +70,8 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
     realm: now?.realmId || snapshot?.realm?.id || life.realm?.id,
     soul: { role: life.role?.id, rankNo: life.role?.rankNo, ranks: life.role?.ranks },
   } : { kind: "life" });
+  // The Life stands in its own scene, among the household the engine sends.
+  const scenePicture = stagePicture.kind === "life" ? { ...stagePicture, self: { age, sex: life.identity?.sex } } : stagePicture;
   const stageLine = speaking?.text;
   const stageRealm = life.judgment?.realm === stagePicture.realm ? life.judgment?.realmName
     : life.realm?.id === stagePicture.realm ? life.realm?.name : undefined;
@@ -161,7 +163,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
         {/* Centre: the scene with its caption, the focus pills, the ledger. */}
         <div className="contents lg:order-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
           <RunNotice notice={run.notice} onDismiss={run.dismissNotice} />
-          <Stage picture={stagePicture} place={caption} household={household.map((f) => play.caption.member(f.name, f.age + passed))} line={stageLine} turn={now?.year} realmName={stageRealm}
+          <Stage picture={scenePicture} place={caption} household={household.map((f) => play.caption.member(f.name, f.age + passed))} line={stageLine} turn={now?.year} realmName={stageRealm}
             worldScene={run.scene && (run.stage === "end" || run.stage === "kalpa") ? run.stage : undefined} />
           {inAfterlife && <ContextHint topic="afterlife" />}
           {run.scene && (

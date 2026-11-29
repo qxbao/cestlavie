@@ -874,7 +874,7 @@ func (l *Life) pickMajor(env any, jobID, place string) *content.Event {
 }
 
 // resolve draws an outcome by its odds-adjusted weight and applies its consequences. Choice
-// outcomes always carry an explanation; automatic ones only when an odds modifier applied.
+// outcomes carry an explanation when luck or an odds modifier decided them; automatic ones only for a modifier.
 func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice bool) Entry {
 	env := l.env()
 	weights := make([]float64, len(outs))
@@ -899,7 +899,7 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	if credential := l.c.Credential(pick.Credential); credential != nil && credential.Recognised(env) {
 		l.grantCredential(pick.Credential, false)
 	}
-	if fromChoice || len(hits[pickIdx]) > 0 {
+	if len(hits[pickIdx]) > 0 || fromChoice && rolled(weights) {
 		e.Explanation = l.explain(hits[pickIdx])
 	}
 
@@ -951,6 +951,18 @@ func (l *Life) resolve(eventID, title string, outs []content.Outcome, fromChoice
 	l.hookPursuit(pick.Pursuit, &e)
 	l.moveTo(pick.MoveTo, l.year, &e)
 	return e
+}
+
+// rolled reports whether more than one outcome could have come: a choice with a single possible outcome was not left
+// to luck, so it carries no "luck" line.
+func rolled(weights []float64) bool {
+	possible := 0
+	for _, w := range weights {
+		if w > 0 {
+			possible++
+		}
+	}
+	return possible > 1
 }
 
 // explain is the one-line reason of a roll: the (at most two) modifiers that moved the picked
