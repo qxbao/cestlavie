@@ -47,11 +47,20 @@ constant dollars; `balancesim` reports the rate and a balance gate holds it betw
 axis stays Wealth at death (ADR 0005) and is already capped by the percentile; a founder whose Business reaches the
 Tập đoàn band gains a small historical-mark credit, set in content.
 
+**Closures and actions say why.** A Business that closes in the year it expanded recovers part of that expansion
+(a content share, about half) instead of losing it, and the closing line names the cause, even after a good year.
+Mở rộng, Thu hẹp and "Tìm hiểu việc khởi nghiệp" never vanish: when they cannot be used they stay, locked, with a
+one-line reason (the two-Business cap, not enough savings, already expanded this year).
+
+**A hired manager.** Besides an adult child, an owner can hand a Business to a hired manager: the Life keeps its Owner
+share and a part of the profit, and the Business runs at a lower quality, so an old founder still has an income.
+Philanthropy is out of scope.
+
 **Listing (IPO)** is the intended last step: an engine card for a Venture above a threshold where a capital market
 exists, turning the Owner share into listed shares sold over time. It is optional and comes last.
 
-**Delivery** in three commits, done directly (not through Bint): (1) Scale, valuation, shrinking, with proto and web;
-(2) Ventures, Funding rounds, Owner share, `capital_markets`; (3) the Legacy credit, the balance gate and, if kept,
+**Delivery** in three commits, done directly (not through Bint): (1) Scale, valuation, shrinking, the closure and locked-action reasons,
+with proto and web; (2) Ventures, Funding rounds, Owner share, the hired manager, `capital_markets`; (3) the Legacy credit, the balance gate and, if kept,
 listing.
 
 ## Considered options
