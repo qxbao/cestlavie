@@ -509,5 +509,8 @@ func (b *Bundle) checkSpendHooks(add func(file string, err error)) {
 		for _, err := range b.checkPlanHook(fmt.Sprintf("spend %q", spend.ID), spend.Plan) {
 			add("investment.yml", err)
 		}
+		if err := b.checkPlanWindow(spend); err != nil {
+			add("investment.yml", err)
+		}
 	}
 }

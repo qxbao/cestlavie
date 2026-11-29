@@ -363,3 +363,21 @@ func TestRelease(t *testing.T) {
 		t.Fatalf("a flagged card must reopen its group in full, got err=%v\n%s", err, got)
 	}
 }
+
+func TestLintRejectsSpendWiderThanItsPlannedCard(t *testing.T) {
+	t.Parallel()
+	d := shipped(t)
+	raw := d.read("investment.yml")
+	// The matchmaker row plans love_arranged_matchmaker (ages 16–32) a year on; opening the row up to 45 would take
+	// the fee from Lives the card never reaches.
+	wider := bytes.Replace(raw, []byte(`age >= 18 && age <= 31 && alive.partner == 0`), []byte(`age >= 18 && age <= 45 && alive.partner == 0`), 1)
+	if bytes.Equal(raw, wider) {
+		t.Fatal("fixture did not widen the matchmaker row")
+	}
+	d.write("investment.yml", wider)
+	var report bytes.Buffer
+	want := `spend "seek_partner_matchmaker" is open at ages 18–45, but the card "love_arranged_matchmaker"`
+	if err := d.lint(&report); err == nil || !strings.Contains(report.String(), want) {
+		t.Fatalf("want %s, got %v\n%s", want, err, report.String())
+	}
+}
