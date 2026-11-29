@@ -104,6 +104,10 @@ func (d *driver) step(until engine.Stage) bool {
 		if p := d.s.Pending(); p != nil {
 			seg.Choice = d.pick(p)
 			seg.Result = d.choose(seg.Choice)
+		} else if d.s.Closed() {
+			// The Soul left the Cycle (Abiding or Dissolution): nothing more to play. A seed search reads the
+			// chain as not matching (goldenChainShows wants a second Life) instead of failing the test.
+			reached = true
 		} else if stage != engine.StageAfterlife {
 			d.t.Fatalf("stopped in stage %s without a decision", d.s.Stage())
 		}
@@ -115,10 +119,10 @@ func (d *driver) step(until engine.Stage) bool {
 // until runs the Soul on, answering every decision, until it is in the given stage.
 func (d *driver) until(stage engine.Stage) {
 	d.t.Helper()
-	for i := 0; i < 10000 && d.s.Stage() != stage; i++ {
+	for i := 0; i < 10000 && d.s.Stage() != stage && !d.s.Closed(); i++ {
 		d.step(stage)
 	}
-	if d.s.Stage() != stage {
+	if d.s.Stage() != stage && !d.s.Closed() { // a closed Soul is a non-matching chain for the seed search
 		d.t.Fatalf("never reached stage %s", stage)
 	}
 }

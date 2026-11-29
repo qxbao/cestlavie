@@ -52,7 +52,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   - `seen_weight` covers Life cards only, not Afterlife events and Moments.
 - **Household**
   - `in_school` is a heuristic with no explicit enrolment fact.
-  - `in_prison` has no cards that set it yet.
+  - `in_care` has no cards that set it yet (`in_prison` and `in_service` are played since ADR 0015).
 - **Illness**
   - Intensive care is not gated on wealth and often causes debt.
   - The `early` lines of stroke and dementia are never used.

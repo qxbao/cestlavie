@@ -7,6 +7,7 @@
 
 - id: military_enlist_early
   status: reviewed
+  scene: [rifle]
   title: Nhập ngũ
   text: Lệnh trưng binh gọi tên bạn, bạn bước chân vào hàng ngũ.
   when: year < 1920 && age >= 16 && age <= 40
@@ -44,6 +45,7 @@
 
 - id: military_enlist_mid
   status: reviewed
+  scene: [rifle]
   title: Lệnh nhập ngũ
   text: Giấy gọi nhập ngũ trao tận tay bạn giữa thời buổi nhiễu nhương.
   when: year >= 1920 && year < 1980 && age >= 16 && age <= 40
@@ -54,6 +56,7 @@
 
 - id: military_enlist_modern
   status: reviewed
+  scene: [rifle]
   title: Ký hợp đồng quân đội
   text: Quân đội chuyên nghiệp mở đợt tuyển quân, hứa hẹn lương ổn định và suất học bổng.
   when: year >= 1980 && age >= 17 && age <= 40
@@ -68,7 +71,7 @@
   text: Khói lửa lan tới tận quê hương, đơn vị bạn nhận lệnh hành quân ra mặt trận.
   when: age >= 17 && age <= 55 && ((year >= 1914 && year <= 1918) || (year >= 1939 && year <= 1945) || (territory == "china" && year >= 1927 && year <= 1949) || (territory == "russia" && year >= 1918 && year <= 1921) || (territory startsWith "vietnam" && year >= 1946 && year <= 1975) || (territory == "india" && (year == 1857 || (year >= 1947 && year <= 1948) || year == 1962 || year == 1971)) || (territory == "usa" && (year >= 1861 && year <= 1865 || year >= 1950 && year <= 1953 || year >= 1965 && year <= 1973)) || (territory == "uk" && year >= 1853 && year <= 1856))
   pursuits: [military]
-  scene: [fire]
+  scene: [fire, rifle]
   weight: 10
   choices:
     - id: front
@@ -116,6 +119,7 @@
 
 - id: military_garrison
   status: reviewed
+  scene: [rifle]
   title: Tháng ngày đồn trú
   text: Đơn vị đóng quân ở vùng yên ả, ngày qua ngày lặp lại chuyện thao diễn và canh gác.
   when: age >= 18 && age <= 55
@@ -157,6 +161,7 @@
 
 - id: military_order
   status: reviewed
+  scene: [rifle]
   title: Mệnh lệnh khó nuốt
   text: Cấp trên ra lệnh làm một việc sai trái với dân thường.
   when: age >= 20 && age <= 55 && power >= 6
