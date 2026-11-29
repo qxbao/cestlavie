@@ -36,17 +36,24 @@
  "afterlife_money": {
   "actions": [
    "go",
-   "fight",
+   "hero",
+   "go",
+   "gifted",
    "first",
    "pursue",
-   "job:dock_worker",
-   "pursue",
+   "job:beekeeper",
    "money:decline",
+   "first",
+   "pursuit:1922:family:",
    "pursue",
-   "pursuit:1925:family:",
-   "carry",
+   "first",
+   "first",
    "obey",
    "grand",
+   "carry",
+   "hold",
+   "mourn",
+   "first",
    "continue",
    "pursuit:0:courts_serve:",
    "afterlife_spend:1:bribe_guard",
@@ -57,7 +64,7 @@
   ],
   "afterlife_deeds": [
    {
-    "year": 1937,
+    "year": 1946,
     "age": 1,
     "kind": "bribery",
     "event_id": "bribe_guard"
@@ -84,11 +91,11 @@
    }
   ],
   "first_income": {
-   "offerings": 840000000,
+   "offerings": 810000000,
    "role": 100000000,
    "pursuit": 50000000
   },
-  "opening_balance": 8789318624,
+  "opening_balance": 3593012414,
   "paid_gate": [
    {
     "event_id": "buy_rebirth_gate",
@@ -103,20 +110,19 @@
    }
   ],
   "rebirth": {
-   "year": 1895,
+   "year": 1896,
    "territory": "vietnam_north",
    "polity": "french_tonkin",
    "standing": "free",
-   "sex": "male",
-   "faith": "christian",
-   "branch": "catholic",
-   "income_fifth": 3
+   "sex": "female",
+   "faith": "folk",
+   "income_fifth": 1
   },
-  "remainder": 10019318624,
-  "seed": 219
+  "remainder": 4763012414,
+  "seed": 32
  },
  "birth_year": 1900,
- "content_version": "c2e7f65a56b8",
+ "content_version": "517d67e7cf62",
  "employment": {
   "seed": 10,
   "birth": {
@@ -135,13 +141,14 @@
    "law",
    "pursue",
    "return",
-   "pair",
+   "first",
    "first",
    "visit",
    "go",
    "first",
    "first",
-   "press",
+   "refuse",
+   "stay_out",
    "pursue",
    "first",
    "first"
@@ -2097,30 +2104,54 @@
       ],
       "kind": "moment",
       "tone": "good"
-     },
-     {
-      "event_id": "m_adult_w3_cool_drink",
-      "text": "Sau buổi làm nóng bức, bạn uống một ngụm nước mát lạnh. Nước chảy xuống cổ, bạn thấy mình sống lại.",
-      "kind": "moment",
-      "tone": "good"
-     },
-     {
-      "event_id": "m_adult_neighbor_help",
-      "text": "Nhà hàng xóm gặp chuyện, bạn sang giúp một tay. Họ chưa nói lời cảm ơn, nhưng sáng sau có bát canh đặt trước cửa.",
-      "effects": [
-       {
-        "stat": "relations",
-        "delta": 1
-       }
-      ],
-      "kind": "moment",
-      "tone": "good"
      }
     ],
+    "decision": {
+     "event_id": "hist_ru_early_coins_home",
+     "title": "Đồng bạc gửi về làng",
+     "text": "Bạn làm ở xưởng dệt và định gửi tiền về cho nhà. Người quen sắp về làng đúng lúc, nhưng phải đi bộ cả chặng dài.",
+     "choices": [
+      {
+       "id": "first",
+       "label": "Nhờ người quen mang về, kèm một lá thư",
+       "risk": "low",
+       "effects": [
+        {
+         "key": "relations",
+         "direction": 1
+        },
+        {
+         "key": "happiness",
+         "direction": 1
+        }
+       ]
+      },
+      {
+       "id": "second",
+       "label": "Giữ lại một nửa để thuê chỗ ở tử tế hơn",
+       "risk": "low",
+       "effects": [
+        {
+         "key": "health",
+         "direction": 1
+        }
+       ]
+      }
+     ],
+     "scene_picture": {
+      "kind": "life",
+      "setting": "city",
+      "era": "old",
+      "costume": "russian",
+      "time": "day",
+      "season": "autumn",
+      "weather": "rain"
+     }
+    },
     "stats": {
      "health": 43,
      "happiness": 52,
-     "relations": 42,
+     "relations": 41,
      "knowledge": 31,
      "wealth": 87,
      "power": 0,
@@ -2220,7 +2251,7 @@
     ],
     "scene_picture": {
      "kind": "life",
-     "setting": "village",
+     "setting": "city",
      "era": "old",
      "costume": "russian",
      "time": "day",
@@ -2251,42 +2282,22 @@
     "age": 29,
     "entries": [
      {
-      "event_id": "m_faith_muslim_call_to_prayer",
-      "text": "Tiếng gọi cầu nguyện vang lên từ tháp thánh đường lúc chiều xuống. Người trong xóm lần lượt buông việc, đi rửa tay rửa mặt.",
+      "event_id": "m_career_e_year_end_thanks",
+      "text": "Cuối năm, người đứng đầu nơi làm việc ghé qua nói một lời cảm ơn riêng với bạn. Chỉ một câu ngắn thôi, mà bạn nhớ mãi.",
+      "effects": [
+       {
+        "stat": "happiness",
+        "delta": 1
+       }
+      ],
       "kind": "moment",
-      "tone": "plain"
+      "tone": "good"
      }
     ],
-    "decision": {
-     "event_id": "work_land_new_hands",
-     "title": "Người mới vào làm",
-     "text": "Mấy người mới đến đứng chờ bạn chia việc. Có người từng làm qua, có người còn lóng ngóng.",
-     "choices": [
-      {
-       "id": "pair",
-       "label": "Xếp người mới làm cùng người cũ",
-       "risk": "low"
-      },
-      {
-       "id": "show",
-       "label": "Tự tay chỉ việc",
-       "risk": "low"
-      }
-     ],
-     "scene_picture": {
-      "kind": "life",
-      "setting": "village",
-      "era": "old",
-      "costume": "russian",
-      "time": "day",
-      "season": "winter",
-      "weather": "rain"
-     }
-    },
     "stats": {
      "health": 43,
-     "happiness": 52,
-     "relations": 41,
+     "happiness": 54,
+     "relations": 42,
      "knowledge": 31,
      "wealth": 88,
      "power": 0,
@@ -2364,7 +2375,7 @@
       "age": 55,
       "alive": true,
       "attachment": 81,
-      "loyalty": 99,
+      "loyalty": 98,
       "apart": true,
       "met": 1862,
       "contact": 1886
@@ -2435,21 +2446,14 @@
       "tone": "good"
      },
      {
-      "event_id": "m_adult_new_tool",
-      "text": "Bạn sắm được món đồ nghề tốt hơn. Việc chạy nhanh hẳn, bạn nâng niu nó như người bạn mới.",
-      "effects": [
-       {
-        "stat": "happiness",
-        "delta": 1
-       }
-      ],
+      "event_id": "m_adult_new_neighbor",
+      "text": "Một gia đình mới dọn đến cạnh nhà. Bạn đứng nhìn họ khuân đồ, rồi mang sang một ấm nước.",
       "kind": "moment",
-      "tone": "good"
+      "tone": "plain"
      },
      {
-      "event_id": "m_adult_w3_wedding_gift_cost",
-      "text": "Có tin vui của một người quen, bạn phải tính xem mừng bao nhiêu cho vừa phải. Tính xong, bạn thấy tay mình hơi hẹp.",
-      "money_change": -17.442010214679208,
+      "event_id": "m_adult_w3_water_line",
+      "text": "Bạn xếp hàng lấy nước cùng cả xóm, nghe mọi người bàn đủ chuyện lớn nhỏ. Đến lượt mình, thùng nước nặng trĩu hai tay.",
       "kind": "moment",
       "tone": "plain"
      },
@@ -2480,11 +2484,11 @@
     },
     "money": {
      "year": 1892,
-     "net_worth": 19731.895854678565,
+     "net_worth": 19749.337864893245,
      "yearly_income": 1820.6667942490744,
      "income_rank": 52,
-     "last_year_change": 91.79799744026604,
-     "savings": 19731.895854678565,
+     "last_year_change": 109.24000765494566,
+     "savings": 19749.337864893245,
      "budget": {
       "food": 459.0737088503567,
       "housing": 563.5588849846979,
@@ -2600,44 +2604,50 @@
     "age": 31,
     "entries": [
      {
-      "event_id": "m_adult_w3_broken_roof_leak",
-      "text": "Mái nhà dột đúng chỗ đặt giường, bạn phải dọn đồ sang góc khác giữa đêm mưa. Sáng ra, việc đầu tiên là leo lên xem.",
-      "money_change": -39.583302730638714,
-      "kind": "moment",
-      "tone": "hard"
-     },
-     {
-      "event_id": "m_adult_w3_neighbor_dog",
-      "text": "Con chó nhà bên đã quen mặt bạn, thấy bạn đi qua chỉ ngẩng đầu một cái. Bạn thấy mình đã thật sự thuộc về chốn này.",
-      "kind": "moment",
-      "tone": "plain"
-     },
-     {
-      "event_id": "m_kin_parent_meal",
-      "text": "Bạn ghé về ăn một bữa cơm giản dị với gia đình. Chẳng ai nói chuyện lớn lao, nhưng lòng bạn yên lại.",
+      "event_id": "m_adult_w3_borrowed_help_move",
+      "text": "Mấy người xung quanh chạy sang giúp bạn khiêng đồ nặng, chẳng ai đòi gì. Xong việc, bạn chỉ biết mời họ một bữa ăn đạm bạc.",
+      "effects": [
+       {
+        "stat": "relations",
+        "delta": 1
+       }
+      ],
       "kind": "moment",
       "tone": "good"
+     },
+     {
+      "event_id": "m_adult_w3_moonlit_yard",
+      "text": "Tối nay trăng sáng, bạn ngồi ngoài sân đến khuya mà không buồn ngủ. Mọi tiếng ồn trong ngày như lặn hết xuống dưới ánh trăng.",
+      "kind": "moment",
+      "tone": "good"
+     },
+     {
+      "event_id": "m_kin_parent_letter",
+      "text": "Bạn gửi về nhà ít tiền cùng vài dòng hỏi thăm sức khỏe. Hồi âm đến chậm, chỉ có mấy chữ ngắn, nhưng bạn đọc đi đọc lại.",
+      "money_change": -19.791651365319357,
+      "kind": "moment",
+      "tone": "plain"
      }
     ],
     "decision": {
-     "event_id": "hist_ru_early_road_duty",
-     "title": "Đoạn đường trước cổng làng",
-     "text": "Hội đồng địa phương gọi mỗi nhà ra sửa đoạn đường dẫn ra chợ. Mưa đã xói mất mấy chỗ.",
+     "event_id": "hist_ru_early_shift_tally",
+     "title": "Bảng ghi giờ ở cổng xưởng",
+     "text": "Cuối tuần, đốc công đọc số giờ làm của từng người. Số giờ của bạn ít hơn bạn nhớ hai buổi.",
      "choices": [
       {
        "id": "first",
-       "label": "Mang cả xẻng lẫn xe cút kít ra làm",
+       "label": "Xin đối chiếu với tổ làm cùng",
        "risk": "low",
        "effects": [
         {
-         "key": "relations",
+         "key": "money",
          "direction": 1
         }
        ]
       },
       {
        "id": "second",
-       "label": "Nhờ người trẻ hơn trong nhà ra thay",
+       "label": "Nhận số đó, lấy buổi nghỉ bù",
        "risk": "low",
        "effects": [
         {
@@ -2649,18 +2659,22 @@
      ],
      "scene_picture": {
       "kind": "life",
-      "setting": "village",
+      "setting": "city",
       "era": "old",
       "costume": "russian",
       "time": "day",
       "season": "summer",
-      "weather": "clear"
+      "weather": "clear",
+      "props": [
+       "ledger"
+      ],
+      "focal": "ledger"
      }
     },
     "stats": {
      "health": 43,
      "happiness": 53,
-     "relations": 41,
+     "relations": 42,
      "knowledge": 32,
      "wealth": 86,
      "power": 0,
@@ -2671,11 +2685,11 @@
     },
     "money": {
      "year": 1893,
-     "net_worth": 19816.534455909325,
+     "net_worth": 19853.768117489326,
      "yearly_income": 2070.3650660233275,
      "income_rank": 52,
-     "last_year_change": 84.63860123075938,
-     "savings": 19816.534455909325,
+     "last_year_change": 104.43025259608112,
+     "savings": 19853.768117489326,
      "budget": {
       "food": 520.9162639352055,
       "housing": 641.352104157025,
@@ -2737,7 +2751,7 @@
       "role": "father",
       "age": 57,
       "alive": true,
-      "attachment": 82,
+      "attachment": 81,
       "loyalty": 100,
       "apart": true,
       "met": 1862,
@@ -2760,12 +2774,16 @@
     ],
     "scene_picture": {
      "kind": "life",
-     "setting": "village",
+     "setting": "city",
      "era": "old",
      "costume": "russian",
      "time": "day",
      "season": "summer",
-     "weather": "clear"
+     "weather": "clear",
+     "props": [
+      "ledger"
+     ],
+     "focal": "ledger"
     },
     "work": {
      "occupation": "herder",
@@ -2797,8 +2815,8 @@
       "tone": "plain"
      },
      {
-      "event_id": "m_adult_w3_job_well_done",
-      "text": "Bạn hoàn thành một việc khó mà không sai chỗ nào. Không ai khen, nhưng bạn tự biết, và thế cũng đủ vui.",
+      "event_id": "m_adult_w3_hope_future",
+      "text": "Một buổi chiều bạn chợt thấy mọi thứ rồi sẽ khá lên, không rõ vì sao. Cảm giác ấy mong manh, nhưng bạn giữ lấy.",
       "effects": [
        {
         "stat": "happiness",
@@ -2810,7 +2828,7 @@
      }
     ],
     "stats": {
-     "health": 42,
+     "health": 43,
      "happiness": 53,
      "relations": 42,
      "knowledge": 32,
@@ -2823,11 +2841,11 @@
     },
     "money": {
      "year": 1894,
-     "net_worth": 19958.07096863921,
+     "net_worth": 20589.054171178792,
      "yearly_income": 2358.9418788314456,
      "income_rank": 52,
      "last_year_change": 141.53651272988645,
-     "savings": 19958.07096863921,
+     "savings": 20589.054171178792,
      "budget": {
       "food": 592.2557067578949,
       "housing": 731.3173467046487,
@@ -2904,11 +2922,10 @@
       "tone": "plain"
      },
      {
-      "event_id": "m_adult_w3_spoiled_food",
-      "text": "Nồi thức ăn để qua đêm đã hỏng trong cái nóng. Bạn đứng nhìn rồi đành đổ đi, tiếc mãi.",
-      "money_change": -20.827784858647917,
+      "event_id": "m_adult_w3_small_ritual",
+      "text": "Mỗi sáng bạn đều làm vài việc nhỏ theo một thứ tự nhất định, như một thói quen không tên. Hôm nay lỡ nhịp một chút, bạn thấy cả ngày hơi lệch.",
       "kind": "moment",
-      "tone": "hard"
+      "tone": "plain"
      },
      {
       "event_id": "m_more_e_neighbour_chat",
@@ -2917,11 +2934,11 @@
       "tone": "plain"
      },
      {
-      "event_id": "m_adult_w3_kid_neighbor_help",
-      "text": "Một đứa trẻ hàng xóm chạy sang xách giúp bạn túi đồ nặng. Bạn cảm ơn, nó đỏ mặt rồi chạy mất.",
+      "event_id": "m_adult_w3_job_well_done",
+      "text": "Bạn hoàn thành một việc khó mà không sai chỗ nào. Không ai khen, nhưng bạn tự biết, và thế cũng đủ vui.",
       "effects": [
        {
-        "stat": "relations",
+        "stat": "happiness",
         "delta": 1
        }
       ],
@@ -2930,11 +2947,11 @@
      }
     ],
     "stats": {
-     "health": 42,
-     "happiness": 52,
-     "relations": 42,
+     "health": 43,
+     "happiness": 53,
+     "relations": 41,
      "knowledge": 32,
-     "wealth": 85,
+     "wealth": 86,
      "power": 0,
      "renown": 1,
      "heat": 0,
@@ -2943,11 +2960,11 @@
     },
     "money": {
      "year": 1895,
-     "net_worth": 20068.52820974717,
+     "net_worth": 20720.3391971454,
      "yearly_income": 2188.083766110116,
      "income_rank": 53,
-     "last_year_change": 110.45724110796073,
-     "savings": 20068.52820974717,
+     "last_year_change": 131.28502596660837,
+     "savings": 20720.3391971454,
      "budget": {
       "food": 548.1872974796132,
       "housing": 678.875149198753,
@@ -3030,28 +3047,28 @@
       "tone": "plain"
      },
      {
-      "event_id": "m_adult_w3_missed_chance",
-      "text": "Bạn nhận ra mình đã bỏ lỡ một dịp tốt vì chần chừ. Tối ấy bạn nghĩ mãi, nếu hôm đó nói một câu khác thì sao.",
+      "event_id": "m_adult_w3_midday_nap",
+      "text": "Giữa trưa bạn chợp mắt mười lăm phút dưới bóng râm. Tỉnh dậy, người nhẹ đi như vừa thay một lớp da khác.",
       "effects": [
        {
-        "stat": "happiness",
-        "delta": -1
+        "stat": "health",
+        "delta": 1
        }
       ],
       "kind": "moment",
-      "tone": "hard"
+      "tone": "good"
      },
      {
-      "event_id": "m_more_e_noisy_neighbour",
-      "text": "Nhà bên ồn ào đến tận khuya. Bạn nằm trằn trọc nhìn trần nhà, đắn đo xem có nên sang nhắc một tiếng.",
+      "event_id": "m_more_e_news_relatives",
+      "text": "Nhận được tin từ họ hàng phương xa, bạn đọc đi đọc lại mấy lượt. Tin chẳng có gì lớn, mà thấy gần gũi hẳn lên.",
       "effects": [
        {
-        "stat": "happiness",
-        "delta": -1
+        "stat": "relations",
+        "delta": 1
        }
       ],
       "kind": "moment",
-      "tone": "hard"
+      "tone": "good"
      },
      {
       "event_id": "m_place_w4_russia_ga_xep_ban_khoai_nong",
@@ -3067,9 +3084,9 @@
      }
     ],
     "stats": {
-     "health": 42,
-     "happiness": 51,
-     "relations": 41,
+     "health": 44,
+     "happiness": 53,
+     "relations": 42,
      "knowledge": 32,
      "wealth": 84,
      "power": 0,
@@ -3080,11 +3097,11 @@
     },
     "money": {
      "year": 1896,
-     "net_worth": 20213.42039666572,
+     "net_worth": 20865.231384063947,
      "yearly_income": 2414.8697819758017,
      "income_rank": 53,
      "last_year_change": 144.89218691854694,
-     "savings": 20213.42039666572,
+     "savings": 20865.231384063947,
      "budget": {
       "food": 603.7174454939502,
       "housing": 749.8170673034865,
@@ -3146,7 +3163,7 @@
       "role": "father",
       "age": 60,
       "alive": true,
-      "attachment": 82,
+      "attachment": 81,
       "loyalty": 99,
       "apart": true,
       "met": 1862,
@@ -3231,10 +3248,16 @@
       "tone": "hard"
      },
      {
-      "event_id": "m_adult_w3_dream_fall",
-      "text": "Đêm qua bạn mơ thấy mình rơi từ trên cao xuống rồi giật mình tỉnh. Sáng ra bạn vẫn thấy chân hơi run.",
+      "event_id": "m_adult_w3_cut_finger",
+      "text": "Lưỡi dao trượt làm bạn đứt tay, máu chảy nhiều hơn dự đoán. Bạn quấn tạm miếng vải rồi làm nốt việc dở.",
+      "effects": [
+       {
+        "stat": "health",
+        "delta": -1
+       }
+      ],
       "kind": "moment",
-      "tone": "plain"
+      "tone": "hard"
      },
      {
       "event_id": "m_more_e_quarrel_make_up",
@@ -3250,11 +3273,11 @@
      }
     ],
     "stats": {
-     "health": 42,
-     "happiness": 50,
+     "health": 43,
+     "happiness": 51,
      "relations": 43,
      "knowledge": 32,
-     "wealth": 84,
+     "wealth": 85,
      "power": 0,
      "renown": 1,
      "heat": 0,
@@ -3263,11 +3286,11 @@
     },
     "money": {
      "year": 1897,
-     "net_worth": 20356.19689629734,
+     "net_worth": 21008.00788369557,
      "yearly_income": 2379.608327193683,
      "income_rank": 53,
      "last_year_change": 142.77649963162185,
-     "savings": 20356.19689629734,
+     "savings": 21008.00788369557,
      "budget": {
       "food": 593.6390200536258,
       "housing": 739.4367633787965,
@@ -3329,7 +3352,7 @@
       "role": "father",
       "age": 61,
       "alive": true,
-      "attachment": 81,
+      "attachment": 80,
       "loyalty": 100,
       "apart": true,
       "met": 1862,
@@ -3383,17 +3406,17 @@
     "age": 36,
     "entries": [
      {
-      "event_id": "m_adult_w3_compare_self",
-      "text": "Nghe tin một người bạn cũ làm ăn khấm khá, bạn thoáng so sánh với mình. Rồi bạn nhún vai, tự bảo mỗi người một đường.",
+      "event_id": "m_adult_w3_cold_rice_lunch",
+      "text": "Bữa trưa của bạn là phần cơm mang theo từ sáng, đã nguội ngắt. Ăn trong năm phút rồi lại trở về với việc.",
       "kind": "moment",
       "tone": "plain"
      },
      {
-      "event_id": "m_adult_w3_early_finish",
-      "text": "Hôm nay việc xong sớm một cách bất ngờ. Bạn đi bộ về chậm rãi qua con phố hiếm khi được nhìn dưới nắng chiều.",
+      "event_id": "m_adult_w3_dusty_shelf_book",
+      "text": "Bạn tìm thấy một cuốn sách cũ bị bỏ quên, giở ra đọc vài trang rồi đọc luôn đến tối.",
       "effects": [
        {
-        "stat": "happiness",
+        "stat": "knowledge",
         "delta": 1
        }
       ],
@@ -3401,17 +3424,17 @@
       "tone": "good"
      },
      {
-      "event_id": "m_adult_w3_first_light_chores",
-      "text": "Bạn dậy khi trời còn xám, nhóm bếp, đun nước, quét nhà. Đến lúc mặt trời lên thì một nửa việc trong ngày đã xong.",
+      "event_id": "m_adult_w3_evening_sing",
+      "text": "Tối nay trong xóm có người cất tiếng hát. Bạn ngồi bậc cửa nghe, thấy một ngày dài như được nới lỏng ra.",
       "kind": "moment",
-      "tone": "plain"
+      "tone": "good"
      }
     ],
     "stats": {
-     "health": 42,
-     "happiness": 52,
+     "health": 43,
+     "happiness": 51,
      "relations": 42,
-     "knowledge": 32,
+     "knowledge": 33,
      "wealth": 84,
      "power": 0,
      "renown": 1,
@@ -3421,11 +3444,11 @@
     },
     "money": {
      "year": 1898,
-     "net_worth": 20503.224647487943,
+     "net_worth": 21155.03563488617,
      "yearly_income": 2450.4625198433573,
      "income_rank": 53,
      "last_year_change": 147.02775119060243,
-     "savings": 20503.224647487943,
+     "savings": 21155.03563488617,
      "budget": {
       "food": 610.0198010203272,
       "housing": 762.036735434593,
@@ -3487,7 +3510,7 @@
       "role": "father",
       "age": 62,
       "alive": true,
-      "attachment": 80,
+      "attachment": 79,
       "loyalty": 100,
       "apart": true,
       "met": 1862,
@@ -3541,11 +3564,11 @@
     "age": 37,
     "entries": [
      {
-      "event_id": "m_career_e_year_end_thanks",
-      "text": "Cuối năm, người đứng đầu nơi làm việc ghé qua nói một lời cảm ơn riêng với bạn. Chỉ một câu ngắn thôi, mà bạn nhớ mãi.",
+      "event_id": "m_career_e_taught_newcomer",
+      "text": "Bạn chỉ cho người mới vào cách làm cho đỡ mệt mà vẫn đúng việc. Người ấy gật đầu lia lịa, và bạn chợt nhớ mình ngày đầu cũng vụng về như thế.",
       "effects": [
        {
-        "stat": "happiness",
+        "stat": "relations",
         "delta": 1
        }
       ],
@@ -3600,10 +3623,10 @@
      }
     },
     "stats": {
-     "health": 42,
-     "happiness": 53,
-     "relations": 41,
-     "knowledge": 32,
+     "health": 43,
+     "happiness": 51,
+     "relations": 42,
+     "knowledge": 33,
      "wealth": 83,
      "power": 0,
      "renown": 1,
@@ -3613,11 +3636,11 @@
     },
     "money": {
      "year": 1899,
-     "net_worth": 20659.596372486598,
+     "net_worth": 21311.407359884826,
      "yearly_income": 2606.195416644235,
      "income_rank": 53,
      "last_year_change": 156.37172499865483,
-     "savings": 20659.596372486598,
+     "savings": 21311.407359884826,
      "budget": {
       "food": 647.4164089972463,
       "housing": 811.0832771917504,
@@ -3679,7 +3702,7 @@
       "role": "father",
       "age": 63,
       "alive": true,
-      "attachment": 79,
+      "attachment": 78,
       "loyalty": 100,
       "apart": true,
       "met": 1862,
@@ -3804,11 +3827,11 @@
      }
     },
     "stats": {
-     "health": 42,
-     "happiness": 54,
+     "health": 43,
+     "happiness": 53,
      "relations": 41,
-     "knowledge": 32,
-     "wealth": 83,
+     "knowledge": 33,
+     "wealth": 84,
      "power": 0,
      "renown": 1,
      "heat": 0,
@@ -3817,11 +3840,11 @@
     },
     "money": {
      "year": 1900,
-     "net_worth": 20739.152595949436,
+     "net_worth": 21390.963583347664,
      "yearly_income": 2555.8314517056465,
      "income_rank": 53,
      "last_year_change": 153.3498871023403,
-     "savings": 20739.152595949436,
+     "savings": 21390.963583347664,
      "budget": {
       "food": 633.5658134502391,
       "housing": 796.0120880188808,
@@ -3883,7 +3906,7 @@
       "role": "father",
       "age": 64,
       "alive": true,
-      "attachment": 87,
+      "attachment": 86,
       "loyalty": 100,
       "apart": true,
       "met": 1862,
@@ -3977,10 +4000,10 @@
      }
     ],
     "stats": {
-     "health": 41,
+     "health": 42,
      "happiness": 44,
      "relations": 36,
-     "knowledge": 32,
+     "knowledge": 33,
      "wealth": 86,
      "power": 0,
      "renown": 1,
@@ -3990,11 +4013,11 @@
     },
     "money": {
      "year": 1901,
-     "net_worth": 24337.61305175907,
+     "net_worth": 24989.424039157297,
      "yearly_income": 2635.099824758312,
      "income_rank": 53,
      "last_year_change": 6005.625400529385,
-     "savings": 24337.61305175907,
+     "savings": 24989.424039157297,
      "budget": {
       "food": 651.8404829665296,
       "housing": 821.3190085378276,
@@ -4056,7 +4079,7 @@
       "role": "father",
       "age": 65,
       "alive": false,
-      "attachment": 87,
+      "attachment": 86,
       "loyalty": 100,
       "met": 1862,
       "contact": 1899
@@ -4131,11 +4154,11 @@
      }
     ],
     "stats": {
-     "health": 41,
+     "health": 42,
      "happiness": 46,
      "relations": 37,
-     "knowledge": 32,
-     "wealth": 84,
+     "knowledge": 33,
+     "wealth": 85,
      "power": 0,
      "renown": 1,
      "heat": 0,
@@ -4144,11 +4167,11 @@
     },
     "money": {
      "year": 1902,
-     "net_worth": 24510.403574279026,
+     "net_worth": 25162.214561677254,
      "yearly_income": 2879.8420419993026,
      "income_rank": 53,
      "last_year_change": 172.79052251995745,
-     "savings": 24510.403574279026,
+     "savings": 25162.214561677254,
      "budget": {
       "food": 710.8853780145337,
       "housing": 898.2747636591648,
@@ -4238,10 +4261,10 @@
       "tone": "good"
      },
      {
-      "event_id": "m_adult_w3_evening_sing",
-      "text": "Tối nay trong xóm có người cất tiếng hát. Bạn ngồi bậc cửa nghe, thấy một ngày dài như được nới lỏng ra.",
+      "event_id": "m_adult_w3_dream_fall",
+      "text": "Đêm qua bạn mơ thấy mình rơi từ trên cao xuống rồi giật mình tỉnh. Sáng ra bạn vẫn thấy chân hơi run.",
       "kind": "moment",
-      "tone": "good"
+      "tone": "plain"
      },
      {
       "event_id": "m_more_e_cook_good",
@@ -4250,14 +4273,9 @@
       "tone": "plain"
      },
      {
-      "event_id": "m_adult_steady_habits",
-      "text": "Bạn bớt thức khuya, ăn uống điều độ hơn. Người nhà bảo dạo này trông bạn tươi tỉnh ra.",
-      "effects": [
-       {
-        "stat": "health",
-        "delta": 1
-       }
-      ],
+      "event_id": "m_adult_small_savings",
+      "text": "Cuối năm, bạn nhìn lại và thấy mình để dành được nhiều hơn dự tính. Chưa nhiều, nhưng đủ làm yên lòng.",
+      "money_change": 50.47766734093788,
       "kind": "moment",
       "tone": "good"
      }
@@ -4266,7 +4284,7 @@
      "health": 43,
      "happiness": 48,
      "relations": 38,
-     "knowledge": 32,
+     "knowledge": 33,
      "wealth": 86,
      "power": 0,
      "renown": 1,
@@ -4276,11 +4294,11 @@
     },
     "money": {
      "year": 1903,
-     "net_worth": 24672.206708280362,
+     "net_worth": 25374.49536301953,
      "yearly_income": 2696.7189000222656,
      "income_rank": 54,
-     "last_year_change": 161.80313400133673,
-     "savings": 24672.206708280362,
+     "last_year_change": 212.2808013422764,
+     "savings": 25374.49536301953,
      "budget": {
       "food": 664.2861022067424,
       "housing": 841.7833487163842,
@@ -4371,24 +4389,18 @@
       "tone": "good"
      },
      {
-      "event_id": "m_adult_w3_gossip_about_you",
-      "text": "Bạn nghe loáng thoáng có người đang bàn tán về mình sau lưng. Bạn không biết đúng sai thế nào, chỉ thấy lòng nặng trĩu.",
-      "effects": [
-       {
-        "stat": "relations",
-        "delta": -1
-       }
-      ],
+      "event_id": "m_adult_w3_good_rain_crop",
+      "text": "Cơn mưa đến đúng lúc cần, ai cũng ra hiên nhìn trời. Cả xóm xôn xao, mừng như thể trời vừa tặng quà.",
       "kind": "moment",
-      "tone": "hard"
+      "tone": "good"
      }
     ],
     "stats": {
      "health": 43,
      "happiness": 49,
-     "relations": 37,
-     "knowledge": 32,
-     "wealth": 84,
+     "relations": 38,
+     "knowledge": 33,
+     "wealth": 85,
      "power": 0,
      "renown": 1,
      "heat": 0,
@@ -4397,11 +4409,11 @@
     },
     "money": {
      "year": 1904,
-     "net_worth": 24936.17271160951,
+     "net_worth": 25638.461366348678,
      "yearly_income": 2998.982198021578,
      "income_rank": 54,
      "last_year_change": 263.9660033291475,
-     "savings": 24936.17271160951,
+     "savings": 25638.461366348678,
      "budget": {
       "food": 737.197506835848,
       "housing": 936.8305916869957,
@@ -4479,23 +4491,17 @@
       "tone": "plain"
      },
      {
-      "event_id": "m_adult_w3_water_line",
-      "text": "Bạn xếp hàng lấy nước cùng cả xóm, nghe mọi người bàn đủ chuyện lớn nhỏ. Đến lượt mình, thùng nước nặng trĩu hai tay.",
+      "event_id": "m_adult_w3_wait_for_news",
+      "text": "Bạn chờ một tin quan trọng suốt mấy ngày. Cứ nghe tiếng bước chân ngoài cửa là bạn lại ngẩng đầu.",
       "kind": "moment",
       "tone": "plain"
      },
      {
-      "event_id": "m_adult_w3_dull_afternoon",
-      "text": "Buổi chiều trôi qua chẳng có gì đáng nhớ. Bạn làm việc, ăn cơm, đi ngủ, và ngày ấy lẫn vào những ngày khác.",
-      "kind": "moment",
-      "tone": "plain"
-     },
-     {
-      "event_id": "m_more_e_noisy_neighbour",
-      "text": "Nhà bên ồn ào đến tận khuya. Bạn nằm trằn trọc nhìn trần nhà, đắn đo xem có nên sang nhắc một tiếng.",
+      "event_id": "m_adult_w3_cough_season",
+      "text": "Mùa đổi, cơn ho dai dẳng cứ bám lấy bạn mấy tuần liền. Đang làm việc, bạn phải dừng lại giữa chừng để ho.",
       "effects": [
        {
-        "stat": "happiness",
+        "stat": "health",
         "delta": -1
        }
       ],
@@ -4503,17 +4509,29 @@
       "tone": "hard"
      },
      {
-      "event_id": "m_adult_w3_tool_sharpen",
-      "text": "Bạn ngồi mài lại công cụ quen tay đến khi lưỡi sáng loáng. Công việc này ít ai để ý, nhưng ngày mai bạn sẽ làm nhanh hơn.",
+      "event_id": "m_more_e_news_relatives",
+      "text": "Nhận được tin từ họ hàng phương xa, bạn đọc đi đọc lại mấy lượt. Tin chẳng có gì lớn, mà thấy gần gũi hẳn lên.",
+      "effects": [
+       {
+        "stat": "relations",
+        "delta": 1
+       }
+      ],
       "kind": "moment",
-      "tone": "plain"
+      "tone": "good"
+     },
+     {
+      "event_id": "m_adult_w3_tidy_corner",
+      "text": "Bạn dọn gọn một góc nhà bừa bộn đã lâu. Nhìn nó sạch sẽ, bạn tự thấy đầu óc cũng nhẹ đi.",
+      "kind": "moment",
+      "tone": "good"
      }
     ],
     "stats": {
-     "health": 43,
-     "happiness": 49,
-     "relations": 38,
-     "knowledge": 32,
+     "health": 42,
+     "happiness": 50,
+     "relations": 40,
+     "knowledge": 33,
      "wealth": 87,
      "power": 0,
      "renown": 1,
@@ -4523,11 +4541,11 @@
     },
     "money": {
      "year": 1905,
-     "net_worth": 25096.385754358467,
+     "net_worth": 25798.674409097635,
      "yearly_income": 2670.2173791492737,
      "income_rank": 54,
      "last_year_change": 160.21304274895738,
-     "savings": 25096.385754358467,
+     "savings": 25798.674409097635,
      "budget": {
       "food": 655.0115700418363,
       "housing": 834.7467448613164,
@@ -4623,8 +4641,14 @@
       "tone": "hard"
      },
      {
-      "event_id": "m_adult_w3_tidy_corner",
-      "text": "Bạn dọn gọn một góc nhà bừa bộn đã lâu. Nhìn nó sạch sẽ, bạn tự thấy đầu óc cũng nhẹ đi.",
+      "event_id": "m_adult_w3_swim_rest",
+      "text": "Ngày nghỉ hiếm hoi, bạn ra bờ sông ngâm mình trong nước mát. Nỗi mệt tích tụ bao tuần như trôi theo dòng nước.",
+      "effects": [
+       {
+        "stat": "health",
+        "delta": 1
+       }
+      ],
       "kind": "moment",
       "tone": "good"
      },
@@ -4638,10 +4662,10 @@
     ],
     "stats": {
      "health": 42,
-     "happiness": 51,
-     "relations": 39,
-     "knowledge": 32,
-     "wealth": 87,
+     "happiness": 52,
+     "relations": 40,
+     "knowledge": 33,
+     "wealth": 88,
      "power": 0,
      "renown": 1,
      "heat": 0,
@@ -4650,11 +4674,11 @@
     },
     "money": {
      "year": 1906,
-     "net_worth": 25154.893046836296,
+     "net_worth": 25857.181701575464,
      "yearly_income": 2566.377320176268,
      "income_rank": 54,
      "last_year_change": 58.50729247782874,
-     "savings": 25154.893046836296,
+     "savings": 25857.181701575464,
      "budget": {
       "food": 628.2277815014821,
       "housing": 802.8751047588943,
@@ -4747,10 +4771,10 @@
     ],
     "stats": {
      "health": 42,
-     "happiness": 51,
+     "happiness": 52,
      "relations": 41,
-     "knowledge": 32,
-     "wealth": 88,
+     "knowledge": 33,
+     "wealth": 89,
      "power": 0,
      "renown": 1,
      "heat": 0,
@@ -4759,11 +4783,11 @@
     },
     "money": {
      "year": 1907,
-     "net_worth": 25303.66023992644,
+     "net_worth": 26005.94889466561,
      "yearly_income": 2479.453218169068,
      "income_rank": 54,
      "last_year_change": 148.76719309014516,
-     "savings": 25303.66023992644,
+     "savings": 26005.94889466561,
      "budget": {
       "food": 605.6876364550218,
       "housing": 776.2492748807559,
@@ -4849,16 +4873,17 @@
       "tone": "good"
      },
      {
-      "event_id": "m_faith_w3_muslim_friday_prayer",
-      "text": "Trưa thứ Sáu, bạn đến thánh đường cùng mọi người xếp thành hàng sát vai nhau. Bài giảng dài mà bạn nhớ mãi một câu.",
+      "event_id": "m_faith_muslim_zakat",
+      "text": "Đến mùa lễ, bạn trích một phần thu nhập đem cho gia đình túng thiếu trong xóm. Bạn thấy lòng nhẹ đi hơn túi tiền.",
       "effects": [
        {
         "stat": "devotion",
         "delta": 1
        }
       ],
+      "money_change": -25.22126591571511,
       "kind": "moment",
-      "tone": "plain"
+      "tone": "good"
      },
      {
       "event_id": "m_more_e_tired_feet",
@@ -4869,10 +4894,10 @@
     ],
     "stats": {
      "health": 42,
-     "happiness": 51,
+     "happiness": 52,
      "relations": 41,
-     "knowledge": 32,
-     "wealth": 87,
+     "knowledge": 33,
+     "wealth": 88,
      "power": 0,
      "renown": 1,
      "heat": 0,
@@ -4881,11 +4906,11 @@
     },
     "money": {
      "year": 1908,
-     "net_worth": 25542.70941597686,
+     "net_worth": 26219.776804800313,
      "yearly_income": 2723.089638387929,
      "income_rank": 54,
-     "last_year_change": 239.0491760504192,
-     "savings": 25542.70941597686,
+     "last_year_change": 213.82791013470342,
+     "savings": 26219.776804800313,
      "budget": {
       "food": 663.8237189016216,
       "housing": 853.1462435323641,
@@ -4956,8 +4981,9 @@
     "age": 47,
     "entries": [
      {
-      "event_id": "m_adult_w3_wind_chime",
-      "text": "Gió lay chiếc chuông treo trước hiên, tiếng kêu leng keng nhỏ. Bạn nhận ra mình đã nghe tiếng ấy suốt bao năm mà chưa bao giờ để ý.",
+      "event_id": "m_adult_w3_wedding_gift_cost",
+      "text": "Có tin vui của một người quen, bạn phải tính xem mừng bao nhiêu cho vừa phải. Tính xong, bạn thấy tay mình hơi hẹp.",
+      "money_change": -26.249231479585905,
       "kind": "moment",
       "tone": "plain"
      },
@@ -4996,9 +5022,9 @@
     },
     "stats": {
      "health": 42,
-     "happiness": 51,
+     "happiness": 52,
      "relations": 41,
-     "knowledge": 32,
+     "knowledge": 33,
      "wealth": 87,
      "power": 0,
      "renown": 1,
@@ -5008,11 +5034,11 @@
     },
     "money": {
      "year": 1909,
-     "net_worth": 25713.106827111224,
+     "net_worth": 26363.92498445509,
      "yearly_income": 2839.9568522393583,
      "income_rank": 54,
-     "last_year_change": 170.3974111343632,
-     "savings": 25713.106827111224,
+     "last_year_change": 144.14817965477778,
+     "savings": 26363.92498445509,
      "budget": {
       "food": 690.879772542701,
       "housing": 890.405850853033,
@@ -5097,9 +5123,9 @@
     ],
     "stats": {
      "health": 42,
-     "happiness": 51,
+     "happiness": 52,
      "relations": 41,
-     "knowledge": 32,
+     "knowledge": 33,
      "wealth": 86,
      "power": 0,
      "renown": 1,
@@ -5109,11 +5135,11 @@
     },
     "money": {
      "year": 1910,
-     "net_worth": 25895.93837105408,
+     "net_worth": 26546.75652839795,
      "yearly_income": 3047.192399047614,
      "income_rank": 55,
-     "last_year_change": 182.8315439428552,
-     "savings": 25895.93837105408,
+     "last_year_change": 182.83154394285884,
+     "savings": 26546.75652839795,
      "budget": {
       "food": 739.7626175373856,
       "housing": 956.0692069053171,
@@ -5196,8 +5222,8 @@
       "tone": "good"
      },
      {
-      "event_id": "m_adult_w3_sort_belongings",
-      "text": "Bạn sắp xếp lại đồ đạc trong nhà, bỏ đi những thứ đã quá cũ. Thứ nào cầm lên cũng gợi lại một mẩu chuyện.",
+      "event_id": "m_adult_w3_small_ritual",
+      "text": "Mỗi sáng bạn đều làm vài việc nhỏ theo một thứ tự nhất định, như một thói quen không tên. Hôm nay lỡ nhịp một chút, bạn thấy cả ngày hơi lệch.",
       "kind": "moment",
       "tone": "plain"
      },
@@ -5214,24 +5240,24 @@
       "tone": "hard"
      },
      {
-      "event_id": "m_mile_own_home",
-      "text": "Bạn đứng giữa căn nhà là của riêng mình, nghe tiếng bước chân vọng lại. Chỗ này chưa có đồ đạc gì, nhưng đã là nơi của bạn.",
+      "event_id": "m_more_e_bad_night",
+      "text": "Bạn trở mình mãi mà không ngủ được. Gần sáng thiếp đi thì trời đã rạng.",
       "effects": [
        {
-        "stat": "happiness",
-        "delta": 2
+        "stat": "health",
+        "delta": -1
        }
       ],
       "kind": "moment",
-      "tone": "good"
+      "tone": "hard"
      }
     ],
     "stats": {
-     "health": 42,
-     "happiness": 52,
+     "health": 41,
+     "happiness": 51,
      "relations": 41,
-     "knowledge": 32,
-     "wealth": 87,
+     "knowledge": 33,
+     "wealth": 88,
      "power": 0,
      "renown": 1,
      "heat": 0,
@@ -5240,11 +5266,11 @@
     },
     "money": {
      "year": 1911,
-     "net_worth": 26065.771970335074,
+     "net_worth": 26716.590127678945,
      "yearly_income": 2830.5599880165705,
      "income_rank": 55,
      "last_year_change": 169.83359928099526,
-     "savings": 26065.771970335074,
+     "savings": 26716.590127678945,
      "budget": {
       "food": 685.7542239009217,
       "housing": 888.7374741755946,
@@ -5345,15 +5371,14 @@
       "tone": "plain"
      },
      {
-      "event_id": "m_faith_muslim_zakat",
-      "text": "Đến mùa lễ, bạn trích một phần thu nhập đem cho gia đình túng thiếu trong xóm. Bạn thấy lòng nhẹ đi hơn túi tiền.",
+      "event_id": "m_faith_w3_muslim_iftar_neighbours",
+      "text": "Chiều tháng Ramadan, các nhà trong xóm mang món ăn ra đặt chung một chỗ. Bạn ngồi mở chay giữa những khuôn mặt quen, người lạ cũng được mời một chén.",
       "effects": [
        {
-        "stat": "devotion",
+        "stat": "relations",
         "delta": 1
        }
       ],
-      "money_change": -28.24254710317685,
       "kind": "moment",
       "tone": "good"
      },
@@ -5365,24 +5390,24 @@
      }
     ],
     "stats": {
-     "health": 42,
-     "happiness": 53,
-     "relations": 41,
-     "knowledge": 33,
-     "wealth": 86,
+     "health": 41,
+     "happiness": 52,
+     "relations": 42,
+     "knowledge": 34,
+     "wealth": 87,
      "power": 0,
      "renown": 1,
      "heat": 0,
      "underworld": 0,
-     "devotion": 35
+     "devotion": 34
     },
     "money": {
      "year": 1912,
-     "net_worth": 26222.00522210231,
+     "net_worth": 26901.06592654936,
      "yearly_income": 3074.5966478402447,
      "income_rank": 55,
-     "last_year_change": 156.23325176723665,
-     "savings": 26222.00522210231,
+     "last_year_change": 184.47579887041502,
+     "savings": 26901.06592654936,
      "budget": {
       "food": 743.3438397556146,
       "housing": 966.0496541463967,
@@ -5453,9 +5478,14 @@
     "age": 51,
     "entries": [
      {
-      "event_id": "m_more_e_find_coin",
-      "text": "Bạn nhặt được đồng tiền rơi giữa đường, ngó quanh xem có ai đánh mất. Đường vắng tanh, bạn khẽ mỉm cười bỏ túi.",
-      "money_change": 29.767840565021107,
+      "event_id": "m_more_e_festival_day",
+      "text": "Ngày lễ, cả nhà dọn dẹp, nấu nướng, mặc đồ đẹp nhất. Có những ngày chỉ đáng nhớ vì mọi người ngồi cùng nhau.",
+      "effects": [
+       {
+        "stat": "happiness",
+        "delta": 1
+       }
+      ],
       "kind": "moment",
       "tone": "good"
      },
@@ -5479,24 +5509,24 @@
      }
     ],
     "stats": {
-     "health": 42,
-     "happiness": 53,
+     "health": 41,
+     "happiness": 54,
      "relations": 41,
-     "knowledge": 33,
+     "knowledge": 34,
      "wealth": 86,
      "power": 0,
      "renown": 1,
      "heat": 0,
      "underworld": 0,
-     "devotion": 35
+     "devotion": 34
     },
     "money": {
      "year": 1913,
-     "net_worth": 26446.611914160756,
+     "net_worth": 27095.90477804278,
      "yearly_income": 3247.3141915570227,
      "income_rank": 55,
-     "last_year_change": 224.60669205844533,
-     "savings": 26446.611914160756,
+     "last_year_change": 194.8388514934195,
+     "savings": 27095.90477804278,
      "budget": {
       "food": 783.4895636713557,
       "housing": 1021.0435993765105,
@@ -5570,7 +5600,7 @@
       "event_id": "lifestyle_inflation",
       "title": "Tiền mặt",
       "text": "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn.",
-      "money_change": -13223.305957080378,
+      "money_change": -13547.95238902139,
       "kind": "system",
       "tone": "hard"
      }
@@ -5605,24 +5635,24 @@
      }
     },
     "stats": {
-     "health": 42,
-     "happiness": 52,
+     "health": 41,
+     "happiness": 53,
      "relations": 41,
-     "knowledge": 33,
-     "wealth": 73,
+     "knowledge": 34,
+     "wealth": 74,
      "power": 0,
      "renown": 1,
      "heat": 0,
      "underworld": 0,
-     "devotion": 35
+     "devotion": 34
     },
     "money": {
      "year": 1914,
-     "net_worth": 13410.39448923721,
+     "net_worth": 13735.04092117822,
      "yearly_income": 3118.142202613854,
      "income_rank": 55,
-     "last_year_change": -13036.217424923547,
-     "savings": 13410.39448923721,
+     "last_year_change": -13360.863856864558,
+     "savings": 13735.04092117822,
      "budget": {
       "food": 750.7821901785405,
       "housing": 981.122166125317,
@@ -5699,7 +5729,7 @@
       "event_id": "lifestyle_inflation",
       "title": "Tiền mặt",
       "text": "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn.",
-      "money_change": -6705.197244618605,
+      "money_change": -6867.52046058911,
       "kind": "system",
       "tone": "hard"
      },
@@ -5714,46 +5744,55 @@
       ],
       "kind": "moment",
       "tone": "good"
-     },
-     {
-      "event_id": "m_adult_w3_dusty_shelf_book",
-      "text": "Bạn tìm thấy một cuốn sách cũ bị bỏ quên, giở ra đọc vài trang rồi đọc luôn đến tối.",
-      "effects": [
-       {
-        "stat": "knowledge",
-        "delta": 1
-       }
-      ],
-      "kind": "moment",
-      "tone": "good"
-     },
-     {
-      "event_id": "m_more_e_surprise_guest",
-      "text": "Khách ghé nhà không báo trước. Bạn vội vã lục bếp, rồi hóa ra họ chỉ cần một chén nước và vài câu chuyện.",
-      "kind": "moment",
-      "tone": "plain"
-     },
-     {
-      "event_id": "m_adult_w3_sunrise_walk",
-      "text": "Bạn ra khỏi nhà sớm hơn thường lệ và đi bộ dọc con đường vắng. Không khí buổi sớm mát lạnh, đầu óc bạn thông thoáng hơn.",
-      "effects": [
-       {
-        "stat": "health",
-        "delta": 1
-       }
-      ],
-      "kind": "moment",
-      "tone": "good"
-     },
-     {
-      "event_id": "m_adult_w3_steaming_tea",
-      "text": "Bạn pha một ấm trà nóng và ngồi uống chậm rãi, không làm gì khác. Mười phút ấy thuộc về riêng bạn.",
-      "kind": "moment",
-      "tone": "good"
      }
     ],
+    "decision": {
+     "event_id": "faith_w3_muslim_interest_loan",
+     "title": "Khoản vay có lãi",
+     "text": "Bạn cần vốn để mở rộng việc làm ăn nhỏ. Ngân hàng cho vay ngay, nhưng có lãi, điều mà đạo của bạn cấm.",
+     "choices": [
+      {
+       "id": "refuse",
+       "label": "Không vay, nhờ người trong cộng đồng cho mượn không lãi",
+       "risk": "medium",
+       "effects": [
+        {
+         "key": "devotion",
+         "direction": 1
+        }
+       ]
+      },
+      {
+       "id": "borrow",
+       "label": "Vay ngân hàng vì không còn đường nào khác",
+       "risk": "low",
+       "effects": [
+        {
+         "key": "money",
+         "direction": 1
+        },
+        {
+         "key": "devotion",
+         "direction": -1
+        }
+       ]
+      }
+     ],
+     "scene_picture": {
+      "kind": "life",
+      "setting": "village",
+      "era": "old",
+      "costume": "russian",
+      "time": "day",
+      "season": "summer",
+      "weather": "rain",
+      "props": [
+       "desk"
+      ]
+     }
+    },
     "stats": {
-     "health": 43,
+     "health": 41,
      "happiness": 53,
      "relations": 41,
      "knowledge": 34,
@@ -5762,15 +5801,15 @@
      "renown": 1,
      "heat": 0,
      "underworld": 0,
-     "devotion": 35
+     "devotion": 34
     },
     "money": {
      "year": 1915,
-     "net_worth": 6898.743975637308,
+     "net_worth": 7061.067191607814,
      "yearly_income": 3225.7788503117145,
      "income_rank": 55,
-     "last_year_change": -6511.650513599901,
-     "savings": 6898.743975637308,
+     "last_year_change": -6673.973729570407,
+     "savings": 7061.067191607814,
      "budget": {
       "food": 775.1104599419763,
       "housing": 1015.7047467079657,
@@ -5815,7 +5854,10 @@
      "costume": "russian",
      "time": "day",
      "season": "summer",
-     "weather": "rain"
+     "weather": "rain",
+     "props": [
+      "desk"
+     ]
     },
     "work": {
      "occupation": "herder",
@@ -5844,15 +5886,21 @@
       "event_id": "lifestyle_inflation",
       "title": "Tiền mặt",
       "text": "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn.",
-      "money_change": -3449.371987818654,
+      "money_change": -3677.7810236044343,
       "kind": "system",
       "tone": "hard"
      },
      {
-      "event_id": "m_faith_muslim_call_to_prayer",
-      "text": "Tiếng gọi cầu nguyện vang lên từ tháp thánh đường lúc chiều xuống. Người trong xóm lần lượt buông việc, đi rửa tay rửa mặt.",
+      "event_id": "m_career_e_taught_newcomer",
+      "text": "Bạn chỉ cho người mới vào cách làm cho đỡ mệt mà vẫn đúng việc. Người ấy gật đầu lia lịa, và bạn chợt nhớ mình ngày đầu cũng vụng về như thế.",
+      "effects": [
+       {
+        "stat": "relations",
+        "delta": 1
+       }
+      ],
       "kind": "moment",
-      "tone": "plain"
+      "tone": "good"
      },
      {
       "event_id": "m_adult_illness",
@@ -5880,24 +5928,24 @@
      }
     ],
     "stats": {
-     "health": 43,
+     "health": 41,
      "happiness": 52,
-     "relations": 41,
+     "relations": 42,
      "knowledge": 34,
-     "wealth": 39,
+     "wealth": 41,
      "power": 0,
      "renown": 1,
      "heat": 0,
      "underworld": 0,
-     "devotion": 35
+     "devotion": 37
     },
     "money": {
      "year": 1916,
-     "net_worth": 3622.3468098040025,
+     "net_worth": 3850.755845589783,
      "yearly_income": 2882.9136997558076,
      "income_rank": 55,
-     "last_year_change": -3276.3971658333053,
-     "savings": 3622.3468098040025,
+     "last_year_change": -3504.8062016190856,
+     "savings": 3850.755845589783,
      "budget": {
       "food": 691.3109382067497,
       "housing": 908.3825728036692,
@@ -5971,7 +6019,7 @@
       "event_id": "lifestyle_inflation",
       "title": "Tiền mặt",
       "text": "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn.",
-      "money_change": -1811.1734049020013,
+      "money_change": -1925.3779227948914,
       "kind": "system",
       "tone": "hard"
      },
@@ -5996,24 +6044,24 @@
      }
     ],
     "stats": {
-     "health": 43,
+     "health": 41,
      "happiness": 51,
      "relations": 41,
      "knowledge": 34,
-     "wealth": 26,
+     "wealth": 28,
      "power": 0,
      "renown": 1,
      "heat": 0,
      "underworld": 0,
-     "devotion": 35
+     "devotion": 37
     },
     "money": {
      "year": 1917,
-     "net_worth": 1963.8732893724216,
+     "net_worth": 2078.077807265312,
      "yearly_income": 2544.998074507006,
      "income_rank": 56,
-     "last_year_change": -1658.473520431581,
-     "savings": 1963.8732893724216,
+     "last_year_change": -1772.678038324471,
+     "savings": 2078.077807265312,
      "budget": {
       "food": 609.037217422756,
       "housing": 802.4674376762234,
@@ -6087,54 +6135,68 @@
       "event_id": "lifestyle_inflation",
       "title": "Tiền mặt",
       "text": "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn.",
-      "money_change": -981.9366446862108,
+      "money_change": -1039.038903632656,
       "kind": "system",
       "tone": "hard"
      },
      {
-      "event_id": "m_adult_w3_late_bus_wait",
-      "text": "Chờ mãi mà chuyến xe không đến. Bạn đứng nhìn dòng người qua lại, rồi thôi đếm thời gian.",
-      "kind": "moment",
-      "tone": "plain"
-     },
-     {
-      "event_id": "m_adult_healer_visit",
-      "text": "Cơn đau âm ỉ mãi không dứt, bạn đi khám. Uống thuốc mấy hôm thì khỏi hẳn.",
-      "effects": [
-       {
-        "stat": "health",
-        "delta": 1
-       }
-      ],
-      "kind": "moment",
-      "tone": "good"
-     },
-     {
-      "event_id": "m_more_e_work_praise",
-      "text": "Người cùng làm khen bạn một việc mà bạn nghĩ ai cũng làm được. Bạn chưa kịp đáp, họ đã đi mất.",
+      "event_id": "m_adult_w3_kettle_whistle",
+      "text": "Tiếng nước sôi reo lên làm bạn giật mình khỏi dòng suy nghĩ. Bạn quên mất mình đã đứng ngẩn ra bao lâu.",
       "kind": "moment",
       "tone": "plain"
      }
     ],
+    "decision": {
+     "event_id": "temper_calm_street_dispute",
+     "title": "Tiếng cãi vã ngoài ngõ",
+     "text": "Hai nhà hàng xóm đang to tiếng vì một cái cọc cắm lấn ranh. Người đứng xem mỗi lúc một đông.",
+     "choices": [
+      {
+       "id": "stay_out",
+       "label": "Đóng cửa, mặc họ",
+       "risk": "low"
+      },
+      {
+       "id": "take_side",
+       "label": "Lên tiếng bênh một bên",
+       "risk": "reckless",
+       "effects": [
+        {
+         "key": "relations",
+         "direction": -1
+        }
+       ]
+      }
+     ],
+     "scene_picture": {
+      "kind": "life",
+      "setting": "village",
+      "era": "modern",
+      "costume": "russian",
+      "time": "day",
+      "season": "summer",
+      "weather": "rain"
+     }
+    },
     "stats": {
-     "health": 44,
+     "health": 41,
      "happiness": 51,
      "relations": 41,
      "knowledge": 34,
-     "wealth": 23,
+     "wealth": 24,
      "power": 0,
      "renown": 1,
      "heat": 0,
      "underworld": 0,
-     "devotion": 35
+     "devotion": 37
     },
     "money": {
      "year": 1918,
-     "net_worth": 1077.0515431025915,
+     "net_worth": 1134.1538020490368,
      "yearly_income": 1585.2483069396803,
      "income_rank": 56,
-     "last_year_change": -886.8217462698301,
-     "savings": 1077.0515431025915,
+     "last_year_change": -943.9240052162752,
+     "savings": 1134.1538020490368,
      "budget": {
       "food": 378.59080501100084,
       "housing": 500.19417158053443,
@@ -6211,16 +6273,16 @@
        "from": "ru_imperial_ruble",
        "to": "ru_sovznak",
        "rate": 1,
-       "real_net_worth": 1077.0515431025915,
-       "old_nominal": 56338.48299804557,
-       "new_nominal": 56338.48299804557
+       "real_net_worth": 1134.1538020490368,
+       "old_nominal": 59325.39171695158,
+       "new_nominal": 59325.39171695158
       }
      },
      {
       "event_id": "lifestyle_inflation",
       "title": "Tiền mặt",
       "text": "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn.",
-      "money_change": -538.5257715512957,
+      "money_change": -567.0769010245184,
       "kind": "system",
       "tone": "hard"
      },
@@ -6238,19 +6300,29 @@
      }
     ],
     "decision": {
-     "event_id": "temper_calm_long_wait",
-     "title": "Cuộc chờ dài",
-     "text": "Người hẹn gặp bàn việc đến trễ cả buổi. Ngồi chờ suông, từng khắc cứ kéo dài lê thê.",
+     "event_id": "path_daily_w4_aching_back",
+     "title": "Cái lưng đau",
+     "text": "Sáng nay bạn không đứng thẳng dậy nổi. Việc còn dở vẫn nằm đó, nhưng mỗi lần cúi xuống là một lần nhói.",
      "choices": [
       {
-       "id": "press",
-       "label": "Nhắn người sang giục",
-       "risk": "reckless"
+       "id": "pursue",
+       "label": "Nghỉ mấy ngày cho khỏi hẳn",
+       "risk": "medium"
       },
       {
-       "id": "leave",
-       "label": "Bỏ về, hẹn lúc khác",
-       "risk": "low"
+       "id": "step_back",
+       "label": "Cắn răng làm tiếp",
+       "risk": "low",
+       "effects": [
+        {
+         "key": "money",
+         "direction": 1
+        },
+        {
+         "key": "health",
+         "direction": -1
+        }
+       ]
       }
      ],
      "scene_picture": {
@@ -6260,28 +6332,31 @@
       "costume": "russian",
       "time": "day",
       "season": "summer",
-      "weather": "rain"
+      "weather": "rain",
+      "props": [
+       "hearth"
+      ]
      }
     },
     "stats": {
-     "health": 44,
+     "health": 41,
      "happiness": 50,
      "relations": 41,
      "knowledge": 34,
-     "wealth": 13,
+     "wealth": 14,
      "power": 0,
      "renown": 1,
      "heat": 0,
      "underworld": 0,
-     "devotion": 35
+     "devotion": 37
     },
     "money": {
      "year": 1919,
-     "net_worth": 622.0020234892991,
+     "net_worth": 650.5531529625217,
      "yearly_income": 1391.2708656333891,
      "income_rank": 56,
-     "last_year_change": -455.04951961329243,
-     "savings": 622.0020234892991,
+     "last_year_change": -483.6006490865151,
+     "savings": 650.5531529625217,
      "budget": {
       "food": 331.59092639335336,
       "housing": 439.2916592859146,
@@ -6325,7 +6400,10 @@
      "costume": "russian",
      "time": "day",
      "season": "summer",
-     "weather": "rain"
+     "weather": "rain",
+     "props": [
+      "hearth"
+     ]
     },
     "work": {
      "occupation": "herder",
@@ -6354,7 +6432,7 @@
       "event_id": "lifestyle_inflation",
       "title": "Tiền mặt",
       "text": "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn.",
-      "money_change": -311.00101174464953,
+      "money_change": -325.27657648126086,
       "kind": "system",
       "tone": "hard"
      },
@@ -6377,64 +6455,25 @@
       "tone": "good"
      }
     ],
-    "decision": {
-     "event_id": "path_daily_w4_aching_back",
-     "title": "Cái lưng đau",
-     "text": "Sáng nay bạn không đứng thẳng dậy nổi. Việc còn dở vẫn nằm đó, nhưng mỗi lần cúi xuống là một lần nhói.",
-     "choices": [
-      {
-       "id": "pursue",
-       "label": "Nghỉ mấy ngày cho khỏi hẳn",
-       "risk": "medium"
-      },
-      {
-       "id": "step_back",
-       "label": "Cắn răng làm tiếp",
-       "risk": "low",
-       "effects": [
-        {
-         "key": "money",
-         "direction": 1
-        },
-        {
-         "key": "health",
-         "direction": -1
-        }
-       ]
-      }
-     ],
-     "scene_picture": {
-      "kind": "life",
-      "setting": "village",
-      "era": "modern",
-      "costume": "russian",
-      "time": "day",
-      "season": "summer",
-      "weather": "clear",
-      "props": [
-       "hearth"
-      ]
-     }
-    },
     "stats": {
      "health": 45,
      "happiness": 51,
-     "relations": 40,
+     "relations": 41,
      "knowledge": 34,
      "wealth": 6,
      "power": 0,
      "renown": 1,
      "heat": 0,
      "underworld": 0,
-     "devotion": 35
+     "devotion": 37
     },
     "money": {
      "year": 1920,
-     "net_worth": 396.1555354042207,
+     "net_worth": 410.43110014083203,
      "yearly_income": 1419.24206099285,
      "income_rank": 57,
-     "last_year_change": -225.84648808507836,
-     "savings": 396.1555354042207,
+     "last_year_change": -240.1220528216897,
+     "savings": 410.43110014083203,
      "budget": {
       "food": 337.57275742238835,
       "housing": 448.4316509599007,
@@ -6478,10 +6517,7 @@
      "costume": "russian",
      "time": "day",
      "season": "summer",
-     "weather": "clear",
-     "props": [
-      "hearth"
-     ]
+     "weather": "clear"
     },
     "work": {
      "occupation": "herder",
@@ -6510,26 +6546,20 @@
       "event_id": "lifestyle_inflation",
       "title": "Tiền mặt",
       "text": "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn.",
-      "money_change": -198.07776770211035,
+      "money_change": -205.21555007041601,
       "kind": "system",
       "tone": "hard"
      },
      {
-      "event_id": "m_adult_w3_old_friend_street",
-      "text": "Bạn tình cờ gặp lại một người bạn cũ ngoài phố. Hai người đứng nói chuyện giữa đường, quên mất mình đang đi đâu.",
-      "effects": [
-       {
-        "stat": "relations",
-        "delta": 1
-       }
-      ],
+      "event_id": "m_adult_w3_night_noise_street",
+      "text": "Tiếng ồn ngoài đường kéo dài tới khuya khiến bạn trằn trọc. Nằm nghe mãi rồi cũng quen, và thiếp đi lúc nào không biết.",
       "kind": "moment",
-      "tone": "good"
+      "tone": "plain"
      }
     ],
     "stats": {
-     "health": 48,
-     "happiness": 52,
+     "health": 45,
+     "happiness": 51,
      "relations": 41,
      "knowledge": 34,
      "wealth": 3,
@@ -6537,15 +6567,15 @@
      "renown": 1,
      "heat": 0,
      "underworld": 0,
-     "devotion": 35
+     "devotion": 37
     },
     "money": {
      "year": 1921,
-     "net_worth": 277.3094754433157,
+     "net_worth": 284.4472578116214,
      "yearly_income": 1320.5284623534214,
      "income_rank": 57,
-     "last_year_change": -118.846059960905,
-     "savings": 277.3094754433157,
+     "last_year_change": -125.98384232921063,
+     "savings": 284.4472578116214,
      "budget": {
       "food": 313.4587764172263,
       "housing": 417.5270901877454,
@@ -6622,16 +6652,16 @@
        "from": "ru_sovznak",
        "to": "ru_ruble_1922",
        "rate": 10000,
-       "real_net_worth": 277.3094754433157,
-       "old_nominal": 30893181.12048793,
-       "new_nominal": 3089.318112048793
+       "real_net_worth": 284.4472578116214,
+       "old_nominal": 31688353.384797256,
+       "new_nominal": 3168.8353384797256
       }
      },
      {
       "event_id": "lifestyle_inflation",
       "title": "Tiền mặt",
       "text": "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn.",
-      "money_change": -138.65473772165785,
+      "money_change": -142.2236289058107,
       "kind": "system",
       "tone": "hard"
      },
@@ -6642,11 +6672,11 @@
       "tone": "plain"
      },
      {
-      "event_id": "m_more_e_rest_noon",
-      "text": "Bạn ngủ trưa một giấc đẫy mà không bị ai đánh thức. Tỉnh dậy, bạn thấy đầu óc minh mẫn lạ.",
+      "event_id": "m_more_e_sit_porch",
+      "text": "Bạn ngồi ngoài hiên ngắm người qua lại. Có người gật đầu chào, có người lướt qua không để ý, bạn đều thấy bình yên.",
       "effects": [
        {
-        "stat": "health",
+        "stat": "happiness",
         "delta": 1
        }
       ],
@@ -6654,8 +6684,49 @@
       "tone": "good"
      }
     ],
+    "decision": {
+     "event_id": "hist_ru_early_relief_yard",
+     "title": "Bếp ăn trong sân trường",
+     "text": "Nạn đói năm 1921–1922 làm vùng Volga cạn lương thực. Một bếp cứu trợ mở ở sân trường, có cả thực phẩm từ các tổ chức nước ngoài.",
+     "choices": [
+      {
+       "id": "first",
+       "label": "Giúp đếm phần ăn cho trẻ nhỏ",
+       "risk": "low",
+       "effects": [
+        {
+         "key": "relations",
+         "direction": 1
+        }
+       ]
+      },
+      {
+       "id": "second",
+       "label": "Đưa cả nhà đến xếp hàng sớm",
+       "risk": "low",
+       "effects": [
+        {
+         "key": "health",
+         "direction": 1
+        }
+       ]
+      }
+     ],
+     "scene_picture": {
+      "kind": "life",
+      "setting": "village",
+      "era": "modern",
+      "costume": "russian",
+      "time": "day",
+      "season": "summer",
+      "weather": "clear",
+      "overlays": [
+       "famine"
+      ]
+     }
+    },
     "stats": {
-     "health": 49,
+     "health": 45,
      "happiness": 52,
      "relations": 41,
      "knowledge": 34,
@@ -6664,15 +6735,15 @@
      "renown": 1,
      "heat": 0,
      "underworld": 0,
-     "devotion": 35
+     "devotion": 37
     },
     "money": {
      "year": 1922,
-     "net_worth": 232.00329759231215,
+     "net_worth": 235.572188776465,
      "yearly_income": 1555.8093311775685,
      "income_rank": 57,
-     "last_year_change": -45.306177851003554,
-     "savings": 232.00329759231215,
+     "last_year_change": -48.8750690351564,
+     "savings": 235.572188776465,
      "budget": {
       "food": 368.56370244629903,
       "housing": 492.2536809872769,
@@ -6716,7 +6787,10 @@
      "costume": "russian",
      "time": "day",
      "season": "summer",
-     "weather": "clear"
+     "weather": "clear",
+     "overlays": [
+      "famine"
+     ]
     },
     "work": {
      "occupation": "herder",
@@ -6749,22 +6823,22 @@
        "from": "ru_ruble_1922",
        "to": "ru_ruble_1923",
        "rate": 100,
-       "real_net_worth": 232.00329759231215,
-       "old_nominal": 217508.51532040452,
-       "new_nominal": 2175.085153204045
+       "real_net_worth": 235.572188776465,
+       "old_nominal": 220854.4342399246,
+       "new_nominal": 2208.544342399246
       }
      },
      {
       "event_id": "lifestyle_inflation",
       "title": "Tiền mặt",
       "text": "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn.",
-      "money_change": -116.00164879615608,
+      "money_change": -117.7860943882325,
       "kind": "system",
       "tone": "hard"
      },
      {
-      "event_id": "m_elder_old_song",
-      "text": "Một giai điệu cũ bất chợt vang lên đâu đó. Bạn ngân nga theo, chợt nhớ ra mình vẫn thuộc cả lời.",
+      "event_id": "m_elder_old_stories",
+      "text": "Những chuyện xưa bạn đã kể nhiều lần, hôm nay có người ngồi nghe đến hết.",
       "effects": [
        {
         "stat": "happiness",
@@ -6776,39 +6850,19 @@
      }
     ],
     "decision": {
-     "event_id": "hist_ru_early_barley_seed",
-     "title": "Mùa gieo sau nạn đói",
-     "text": "Sau năm đói, hạt giống ở làng còn rất ít. Người ta bàn nên gieo hết hay ăn bớt để dành hạt.",
+     "event_id": "small_elder_reading_mark",
+     "title": "Mẩu giấy đánh dấu",
+     "text": "Bạn mở thứ đang đọc và thấy mẩu giấy đã rơi khỏi trang cũ. Đoạn đọc dở có một câu bạn vẫn nhớ.",
      "choices": [
       {
        "id": "first",
-       "label": "Để dành hạt, ăn cháo loãng thêm một tháng",
-       "risk": "low",
-       "effects": [
-        {
-         "key": "money",
-         "direction": 1
-        },
-        {
-         "key": "health",
-         "direction": -1
-        }
-       ]
+       "label": "Lần theo câu mình còn nhớ",
+       "risk": "low"
       },
       {
        "id": "second",
-       "label": "Ăn hết hạt, mong có viện trợ thêm",
-       "risk": "low",
-       "effects": [
-        {
-         "key": "money",
-         "direction": -1
-        },
-        {
-         "key": "health",
-         "direction": 1
-        }
-       ]
+       "label": "Mở một chỗ khác đọc tiếp",
+       "risk": "low"
       }
      ],
      "scene_picture": {
@@ -6817,29 +6871,32 @@
       "era": "modern",
       "costume": "russian",
       "time": "day",
-      "season": "spring",
-      "weather": "clear"
+      "season": "autumn",
+      "weather": "clear",
+      "props": [
+       "desk"
+      ]
      }
     },
     "stats": {
-     "health": 49,
+     "health": 45,
      "happiness": 53,
-     "relations": 41,
+     "relations": 42,
      "knowledge": 34,
      "wealth": 1,
      "power": 0,
-     "renown": 1,
+     "renown": 2,
      "heat": 0,
      "underworld": 0,
-     "devotion": 35
+     "devotion": 37
     },
     "money": {
      "year": 1923,
-     "net_worth": 225.01130804625285,
+     "net_worth": 226.79575363832927,
      "yearly_income": 1816.8276541682783,
      "income_rank": 58,
-     "last_year_change": -6.991989546059301,
-     "savings": 225.01130804625285,
+     "last_year_change": -8.776435138135724,
+     "savings": 226.79575363832927,
      "budget": {
       "food": 429.53168886272175,
       "housing": 575.228837724957,
@@ -6881,8 +6938,11 @@
      "era": "modern",
      "costume": "russian",
      "time": "day",
-     "season": "spring",
-     "weather": "clear"
+     "season": "autumn",
+     "weather": "clear",
+     "props": [
+      "desk"
+     ]
     },
     "work": {
      "occupation": "herder",
@@ -6915,74 +6975,50 @@
        "from": "ru_ruble_1923",
        "to": "ru_ruble_1924",
        "rate": 50000,
-       "real_net_worth": 877.7950297221219,
-       "old_nominal": 4404137.979792622,
-       "new_nominal": 88.08275959585244
+       "real_net_worth": 226.79575363832927,
+       "old_nominal": 1137896.3863243258,
+       "new_nominal": 22.757927726486518
       }
      },
      {
       "event_id": "lifestyle_inflation",
       "title": "Tiền mặt",
       "text": "Giá cả tăng vọt, tiền mặt để dành của bạn mất giá nhanh. Vàng hay đô la giữ được giá hơn.",
-      "money_change": -438.8975148610609,
+      "money_change": -113.39787681916464,
       "kind": "system",
       "tone": "hard"
      },
      {
-      "event_id": "m_elder_sleep_light",
-      "text": "Bạn thức dậy lúc trời còn tối, nghe cả căn nhà thở. Giấc ngủ giờ ngắn hơn, mà đầu óc lại tỉnh táo hơn.",
+      "event_id": "m_elder_slow_days",
+      "text": "Ngày trôi chậm lại. Bạn để ý đến những thứ trước đây chưa bao giờ có thời gian để nhìn.",
       "kind": "moment",
       "tone": "plain"
+     },
+     {
+      "event_id": "work_reduction",
+      "title": "Bớt người làm",
+      "text": "Cuối mùa, chủ trả nốt tiền công rồi bảo bạn thu xếp ra về. Bạn mất việc."
      }
     ],
-    "decision": {
-     "event_id": "small_elder_reading_mark",
-     "title": "Mẩu giấy đánh dấu",
-     "text": "Bạn mở thứ đang đọc và thấy mẩu giấy đã rơi khỏi trang cũ. Đoạn đọc dở có một câu bạn vẫn nhớ.",
-     "choices": [
-      {
-       "id": "first",
-       "label": "Lần theo câu mình còn nhớ",
-       "risk": "low"
-      },
-      {
-       "id": "second",
-       "label": "Mở một chỗ khác đọc tiếp",
-       "risk": "low"
-      }
-     ],
-     "scene_picture": {
-      "kind": "life",
-      "setting": "village",
-      "era": "modern",
-      "costume": "russian",
-      "time": "night",
-      "season": "winter",
-      "weather": "fog",
-      "props": [
-       "desk"
-      ]
-     }
-    },
     "stats": {
-     "health": 47,
+     "health": 45,
      "happiness": 52,
      "relations": 41,
-     "knowledge": 34,
-     "wealth": 3,
+     "knowledge": 35,
+     "wealth": 0,
      "power": 0,
-     "renown": 1,
+     "renown": 2,
      "heat": 0,
      "underworld": 0,
-     "devotion": 35
+     "devotion": 37
     },
     "money": {
      "year": 1924,
-     "net_worth": 578.9691218612581,
+     "net_worth": 253.46948381936187,
      "yearly_income": 2334.5267833366183,
      "income_rank": 58,
-     "last_year_change": -298.8259078608637,
-     "savings": 578.9691218612581,
+     "last_year_change": 26.673730181032596,
+     "savings": 253.46948381936187,
      "budget": {
       "food": 550.817062333439,
       "housing": 739.637151301342,
@@ -7025,16 +7061,9 @@
      "costume": "russian",
      "time": "night",
      "season": "winter",
-     "weather": "fog",
-     "props": [
-      "desk"
-     ]
+     "weather": "fog"
     },
     "work": {
-     "occupation": "herder",
-     "occupation_name": "Chăn gia súc",
-     "rank": "leader",
-     "rank_name": "Người trông coi đàn giống",
      "credentials": [
       {
        "id": "bachelor_law",
@@ -7052,39 +7081,82 @@
     },
     "year": 1925,
     "age": 63,
-    "entries": [
-     {
-      "event_id": "work_reduction",
-      "title": "Bớt người làm",
-      "text": "Cuối mùa, chủ trả nốt tiền công rồi bảo bạn thu xếp ra về. Bạn mất việc."
+    "decision": {
+     "event_id": "job_offer",
+     "title": "Lời mời làm việc",
+     "text": "Có nơi đang cần người. Bạn muốn nhận việc nào?",
+     "choices": [
+      {
+       "id": "job:farmhand",
+       "label": "Gieo trồng ngũ cốc",
+       "risk": "low",
+       "offer": {
+        "id": "farmhand",
+        "name": "Gieo trồng ngũ cốc",
+        "pursuit": "daily",
+        "sector": "agriculture",
+        "rank": 1,
+        "rank_name": "Thợ gieo trồng",
+        "pay": 2743.7111704837234,
+        "reason": "44 năm bạn chăn gia súc được tính"
+       }
+      },
+      {
+       "id": "job:lawyer",
+       "label": "Hành nghề luật",
+       "risk": "low",
+       "offer": {
+        "id": "lawyer",
+        "name": "Hành nghề luật",
+        "pursuit": "civil",
+        "sector": "services",
+        "rank_name": "Luật sư tập sự",
+        "pay": 2821.111994315775,
+        "reason": "Hợp với bằng Luật của bạn"
+       }
+      },
+      {
+       "id": "job_decline",
+       "label": "Chưa nhận việc",
+       "risk": "low"
+      }
+     ],
+     "scene_picture": {
+      "kind": "life",
+      "setting": "village",
+      "era": "modern",
+      "costume": "russian",
+      "time": "day",
+      "season": "autumn",
+      "weather": "fog"
      }
-    ],
+    },
     "stats": {
-     "health": 47,
+     "health": 45,
      "happiness": 52,
      "relations": 41,
      "knowledge": 35,
-     "wealth": 2,
+     "wealth": 0,
      "power": 0,
-     "renown": 1,
+     "renown": 2,
      "heat": 0,
      "underworld": 0,
-     "devotion": 35
+     "devotion": 37
     },
     "money": {
      "year": 1925,
-     "net_worth": 756.2550744155913,
-     "yearly_income": 2954.7658759055485,
-     "income_rank": 59,
-     "last_year_change": 177.2859525543331,
-     "savings": 756.2550744155913,
+     "net_worth": 412.07772937684564,
+     "yearly_income": 2643.4707592913937,
+     "income_rank": 50,
+     "last_year_change": 158.60824555748377,
+     "savings": 412.07772937684564,
      "budget": {
       "food": 695.7615038454949,
-      "housing": 936.7732887775743,
-      "transport": 312.2577629258581,
-      "health": 312.2577629258581,
-      "other": 520.4296048764302,
-      "savings": 177.2859525543331
+      "housing": 805.0954544497868,
+      "transport": 268.36515148326225,
+      "health": 268.36515148326225,
+      "other": 447.2752524721038,
+      "savings": 158.60824555748377
      },
      "currency_id": "ru_ruble_1924",
      "currency_unit": "rúp Xô Viết",
@@ -7094,7 +7166,7 @@
     "skills": {
      "combat": 5,
      "commerce": 5,
-     "craft": 50,
+     "craft": 49,
      "deception": 5,
      "persuasion": 14,
      "scholarship": 17,
@@ -7123,214 +7195,16 @@
      "weather": "fog"
     },
     "work": {
-     "credentials": [
-      {
-       "id": "bachelor_law",
-       "name": "Tốt nghiệp đại học",
-       "recognised": true
-      }
-     ]
-    }
-   },
-   {
-    "residence": {
-     "territory": "russia",
-     "territory_name": "Nga",
-     "kind": "rural"
-    },
-    "year": 1926,
-    "age": 64,
-    "entries": [
-     {
-      "event_id": "m_more_e_stairs_hard",
-      "text": "Bậc thang quen thuộc giờ sao thấy cao hơn xưa. Bạn vịn tay bước từng bậc một, chẳng than với ai.",
-      "effects": [
-       {
-        "stat": "health",
-        "delta": -1
-       }
-      ],
-      "kind": "moment",
-      "tone": "hard"
-     },
-     {
-      "event_id": "m_elder_cough_winter",
-      "text": "Trời lạnh làm bạn ho dai dẳng. Người nhà nấu cho bát nước nóng rồi bắt ngồi sưởi gần bếp.",
-      "effects": [
-       {
-        "stat": "health",
-        "delta": -1
-       }
-      ],
-      "kind": "moment",
-      "tone": "hard"
-     },
-     {
-      "event_id": "m_more_f_alone_meal",
-      "text": "Bữa cơm chỉ có một mình. Bạn và vội cho xong bữa, rồi tìm việc lặt vặt làm cho đỡ quạnh.",
-      "effects": [
-       {
-        "stat": "happiness",
-        "delta": -1
-       }
-      ],
-      "kind": "moment",
-      "tone": "hard"
-     }
-    ],
-    "decision": {
-     "event_id": "job_offer",
-     "title": "Lời mời làm việc",
-     "text": "Có nơi đang cần người. Bạn muốn nhận việc nào?",
-     "choices": [
-      {
-       "id": "job:field_worker",
-       "label": "Làm ruộng thuê",
-       "risk": "low",
-       "offer": {
-        "id": "field_worker",
-        "name": "Làm ruộng thuê",
-        "pursuit": "daily",
-        "sector": "agriculture",
-        "rank": 1,
-        "rank_name": "Người làm ruộng lành nghề",
-        "pay": 3058.059983862266,
-        "reason": "45 năm bạn chăn gia súc được tính"
-       }
-      },
-      {
-       "id": "job:lawyer",
-       "label": "Hành nghề luật",
-       "risk": "low",
-       "offer": {
-        "id": "lawyer",
-        "name": "Hành nghề luật",
-        "pursuit": "civil",
-        "sector": "services",
-        "rank_name": "Luật sư tập sự",
-        "pay": 3199.5702105664805,
-        "reason": "Hợp với bằng Luật của bạn"
-       }
-      },
-      {
-       "id": "job:estate_overseer",
-       "label": "Trông coi lao động đồn điền",
-       "risk": "medium",
-       "offer": {
-        "id": "estate_overseer",
-        "name": "Trông coi lao động đồn điền",
-        "pursuit": "corrupt",
-        "sector": "agriculture",
-        "rank_name": "Người điểm công",
-        "pay": 2754.4126160528835,
-        "reason": "Ngành nông nghiệp đang cần người"
-       }
-      },
-      {
-       "id": "job:market_gardener",
-       "label": "Trồng rau đem bán",
-       "risk": "low",
-       "offer": {
-        "id": "market_gardener",
-        "name": "Trồng rau đem bán",
-        "pursuit": "trade",
-        "sector": "agriculture",
-        "rank": 1,
-        "rank_name": "Người trồng rau",
-        "pay": 3118.0219443301535,
-        "reason": "45 năm bạn chăn gia súc được tính"
-       }
-      },
-      {
-       "id": "job_decline",
-       "label": "Chưa nhận việc",
-       "risk": "low"
-      }
-     ],
-     "scene_picture": {
-      "kind": "life",
-      "setting": "village",
-      "era": "modern",
-      "costume": "russian",
-      "time": "day",
-      "season": "winter",
-      "weather": "clear"
-     }
-    },
-    "stats": {
-     "health": 45,
-     "happiness": 51,
-     "relations": 41,
-     "knowledge": 35,
-     "wealth": 2,
-     "power": 0,
-     "renown": 1,
-     "heat": 0,
-     "underworld": 0,
-     "devotion": 35
-    },
-    "money": {
-     "year": 1926,
-     "net_worth": 936.1409558192543,
-     "yearly_income": 2998.0980233943783,
-     "income_rank": 50,
-     "last_year_change": 179.885881403663,
-     "savings": 936.1409558192543,
-     "budget": {
-      "food": 789.0993997574003,
-      "housing": 913.1007340049918,
-      "transport": 304.3669113349972,
-      "health": 304.3669113349972,
-      "other": 507.27818555832874,
-      "savings": 179.885881403663
-     },
-     "currency_id": "ru_ruble_1924",
-     "currency_unit": "rúp Xô Viết",
-     "currency_symbol": "руб.",
-     "nominal_factor": 0.09403503391812264
-    },
-    "skills": {
-     "combat": 5,
-     "commerce": 5,
-     "craft": 50,
-     "deception": 5,
-     "persuasion": 14,
-     "scholarship": 17,
-     "spirituality": 5,
-     "stealth": 5
-    },
-    "open_pursuits": [
-     "daily",
-     "trade",
-     "faith",
-     "family",
-     "civil",
-     "corrupt",
-     "con",
-     "spy",
-     "artist",
-     "revolutionary"
-    ],
-    "scene_picture": {
-     "kind": "life",
-     "setting": "village",
-     "era": "modern",
-     "costume": "russian",
-     "time": "day",
-     "season": "winter",
-     "weather": "clear"
-    },
-    "work": {
      "offers": [
       {
-       "id": "field_worker",
-       "name": "Làm ruộng thuê",
+       "id": "farmhand",
+       "name": "Gieo trồng ngũ cốc",
        "pursuit": "daily",
        "sector": "agriculture",
        "rank": 1,
-       "rank_name": "Người làm ruộng lành nghề",
-       "pay": 3058.059983862266,
-       "reason": "45 năm bạn chăn gia súc được tính"
+       "rank_name": "Thợ gieo trồng",
+       "pay": 2743.7111704837234,
+       "reason": "44 năm bạn chăn gia súc được tính"
       },
       {
        "id": "lawyer",
@@ -7338,27 +7212,8 @@
        "pursuit": "civil",
        "sector": "services",
        "rank_name": "Luật sư tập sự",
-       "pay": 3199.5702105664805,
+       "pay": 2821.111994315775,
        "reason": "Hợp với bằng Luật của bạn"
-      },
-      {
-       "id": "estate_overseer",
-       "name": "Trông coi lao động đồn điền",
-       "pursuit": "corrupt",
-       "sector": "agriculture",
-       "rank_name": "Người điểm công",
-       "pay": 2754.4126160528835,
-       "reason": "Ngành nông nghiệp đang cần người"
-      },
-      {
-       "id": "market_gardener",
-       "name": "Trồng rau đem bán",
-       "pursuit": "trade",
-       "sector": "agriculture",
-       "rank": 1,
-       "rank_name": "Người trồng rau",
-       "pay": 3118.0219443301535,
-       "reason": "45 năm bạn chăn gia súc được tính"
       }
      ],
      "credentials": [
@@ -7380,17 +7235,16 @@
  ],
  "investments": {
   "actions": [
-   "hero",
-   "first",
-   "play",
    "help",
+   "fight",
+   "open_up",
    "keep_vegetarian",
    "invest:1950:asset:rice_field",
    "invest:1950:business:brick_kiln",
    "invest:1950:finance:loan",
    "invest:1950:spend:start_gambling",
-   "job:river_netting",
-   "pursue",
+   "job:fisher",
+   "steady",
    "first",
    "money:seizure",
    "hand_over"
@@ -7715,7 +7569,7 @@
         "Title": "Mở rộng",
         "Amount": 305.78469874465054,
         "Gain": false,
-        "Enabled": false
+        "Enabled": true
        },
        {
         "Verb": "hire",
@@ -8055,7 +7909,7 @@
         "Title": "Mở rộng",
         "Amount": 305.78469874465054,
         "Gain": false,
-        "Enabled": false
+        "Enabled": true
        },
        {
         "Verb": "hire",
@@ -8378,30 +8232,22 @@
    "text": "Biên bản đóng dấu đỏ. Vụ tới, nhà khác xuống cấy trên mảnh ruộng ấy.",
    "money_change": -122.31387949786021
   },
-  "seed": 113
+  "seed": 77
  },
  "migration": {
   "migration_1954": {
    "actions": [
+    "hero",
+    "take_turns",
     "first",
-    "fight",
-    "first",
-    "open_up",
-    "trench",
-    "pass",
-    "laugh_off",
-    "pursue",
-    "job:dairy_worker",
-    "accept",
+    "job:poacher",
     "money:decline",
     "first",
     "go",
+    "first",
     "migration_1954_go",
     "first",
-    "steady",
-    "pursue",
-    "pursue",
-    "pursue"
+    "demand"
    ],
    "birth_year": 1930,
    "history_after_move": [
@@ -8419,7 +8265,7 @@
     "territory_name": "Nam Phần",
     "kind": "urban"
    },
-   "seed": 239
+   "seed": 164
   },
   "migration_boat_departure": {
    "actions": [
