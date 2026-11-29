@@ -13,7 +13,7 @@ test("the diorama draws the scene vocabulary and falls back for unknown names", 
   expect([frame.width, frame.height, frame.pixels.length]).toEqual([320, 180, 57_600]);
   expect(frame.pixels.every((pixel) => pixel > 0 && pixel < frame.palette.length)).toBe(true);
 
-  for (const setting of ["village", "city", "stilt_house", "western_street", "market"]) {
+  for (const setting of ["village", "city", "stilt_house", "western_street", "market", "nordic_harbor"]) {
     const old = composeScene({ kind: "life", setting, era: "old" });
     const modern = composeScene({ kind: "life", setting, era: "modern" });
     expect(old.pixels.some((pixel, offset) => pixel !== modern.pixels[offset]), setting).toBe(true);

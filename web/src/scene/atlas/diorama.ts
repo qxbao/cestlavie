@@ -150,6 +150,41 @@ const ferry = sprite(
   "    dcccvcccvcc",
 );
 
+const harborWarehouse = sprite(
+  "          ##",
+  "         ####",
+  "        ##cc##",
+  "       ##cccc##",
+  "      ##ccwwcc##",
+  "     ##cccwwccc##",
+  "    ##cccccccccc##",
+  "   ################",
+  "    cncncnncncncnc",
+  "    cnffcccffccffc",
+  "    cnvwcnnvwcnvwc",
+  "    cncncnncncncnc",
+  "    cncnc##cncncnc",
+  "    cncn#ff#cncnc",
+  "    cncn#11#cncnc",
+  "   ################",
+  "    nnn        nnn",
+);
+
+const dockCrane = sprite(
+  "     #######################",
+  "    ##nn##    #   #   #   #",
+  "   ###   ############### #",
+  "    ##                   #",
+  "    ##                   n",
+  "    ##                   n",
+  "    ##                   j",
+  "    ##",
+  "    ##",
+  "    ##",
+  "   ####",
+  "  ######",
+);
+
 const oilLantern = sprite(
   "   nnnnn",
   "  nn   n",
@@ -212,6 +247,11 @@ export const settings: Readonly<Record<string, Setting>> & { village: Setting } 
   western_street: {
     old: [[19, 86, rowhouse], [44, 87, rowhouse], [80, 89, rowhouse], [193, 87, rowhouse], [222, 88, rowhouse], [249, 86, rowhouse], [109, 96, oilLantern], [179, 98, oilLantern]],
     modern: [[21, 80, tower], [57, 87, rowhouse], [102, 89, shop], [188, 76, tower], [206, 84, tower], [224, 88, rowhouse], [256, 96, streetLamp], [85, 98, streetLamp]],
+  },
+  nordic_harbor: {
+    water: true,
+    old: [[21, 87, harborWarehouse], [41, 84, harborWarehouse], [62, 88, rowhouse], [220, 85, harborWarehouse], [243, 87, harborWarehouse], [274, 94, oilLantern], [97, 112, ferry]],
+    modern: [[21, 85, harborWarehouse], [43, 82, harborWarehouse], [66, 87, rowhouse], [204, 88, shop], [237, 87, harborWarehouse], [265, 92, dockCrane], [236, 103, streetLamp], [181, 114, ferry]],
   },
   market: {
     old: [[13, 88, cottage], [94, 93, stall], [186, 94, stall], [48, 100, stall], [248, 97, stall], [110, 89, marketPennants], [210, 89, marketPennants]],
