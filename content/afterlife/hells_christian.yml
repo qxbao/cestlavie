@@ -20,6 +20,13 @@ realms:
       - { id: "hell_down", name: "Sa xuống vòng sâu hơn", when: "soul.sin >= 17", to: "circle_2" }
       - &c_gate { id: "hell_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options: &hell_gate
+      - id: no_sawmill
+        label: Một gia đình làm thuê ở xưởng cưa
+        cost_text: Bạn phải chắt chiu suốt những tháng xưởng nghỉ.
+        when: origin == "norway"
+        years: [1850, 2075]
+        territories: [norway]
+        start: { money: -0.3, happiness: -2 }
       - id: fr_circle_slum
         label: Một xóm nghèo ở vùng ven Paris
         cost_text: Cái giá là tuổi thơ thiếu thốn giữa bùn đất và khói nhà máy.

@@ -19,6 +19,13 @@ realms:
       - { id: "par_visit_purgatory", name: "Xuống thăm các linh hồn đang thanh luyện", to: "purgatory" }
       - { id: "par_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: no_orchard_hardanger
+        label: Một gia đình trồng táo bên vịnh Hardanger
+        cost_text: Cả nhà phải bỏ dở mọi việc khác khi đến mùa hái táo.
+        when: origin == "norway"
+        years: [1850, 2075]
+        territories: [norway]
+        start: { happiness: 3 }
       - id: fr_paradise_vineyard
         label: Một gia đình trồng nho êm ấm ở xứ Bourgogne
         cost_text: Cái giá là cả nhà trông vào mưa nắng của từng mùa nho.
@@ -70,6 +77,13 @@ realms:
       - { id: "pur_to_paradise", name: "Được dẫn vào Thiên Đàng", when: "soul.sin <= 15", to: "paradise" }
       - { id: "pur_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: no_church_repair
+        label: Một gia đình thợ mộc ở miền tây Na Uy
+        cost_text: Những tháng ít việc, bạn phải tập vá lại mọi thứ trong nhà.
+        when: origin == "norway"
+        years: [1850, 2075]
+        territories: [norway]
+        start: { money: -0.2, relations: 1 }
       - id: fr_purgatory_parish
         label: Một gia đình ngoan đạo ở một làng nhỏ xứ Bretagne
         cost_text: Cái giá là những lời răn dạy và giờ lễ không được vắng mặt.
@@ -112,6 +126,13 @@ realms:
       - { id: "limbo_to_paradise", name: "Được ánh sáng nhận vào", when: "soul.grace >= 40", to: "paradise" }
       - { id: "limbo_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: no_island_school
+        label: Một gia đình trên đảo nhỏ ngoài bờ biển Na Uy
+        cost_text: Vào ngày biển động, đò nghỉ chạy và bạn đành ở nhà.
+        when: origin == "norway"
+        years: [1870, 2075]
+        territories: [norway]
+        start: { happiness: -1, relations: 2 }
       - id: fr_limbo_village
         label: Một gia đình nông dân hiền lành ở miền Trung nước Pháp
         cost_text: Cái giá là cái nghèo của đồng đất cằn.
@@ -136,6 +157,13 @@ realms:
       - { id: "toll_fall_deep", name: "Bị quỷ lôi xuống tận đáy", when: "soul.sin >= 75", to: "circle_7" }
       - { id: "toll_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: no_winter_market
+        label: Một gia đình bán hàng gần chợ Oslo
+        cost_text: Cả nhà quen dọn hàng trước khi đường phố sáng đèn.
+        when: origin == "norway"
+        years: [1925, 2075]
+        territories: [norway]
+        start: { money: -0.1 }
       - *g_volga_village
       - *g_parish_north
       - *g_ohio_farm

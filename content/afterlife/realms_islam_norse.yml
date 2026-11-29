@@ -18,6 +18,13 @@ realms:
       - { id: "bar_to_jahannam", name: "Bị đưa tới ngọn lửa", when: "soul.burden >= 60 && soul.iman < 45", to: "jahannam" }
       - { id: "bar_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: no_new_neighbors
+        label: Một gia đình mới dọn về khu ven Oslo
+        cost_text: Bạn sẽ mất một thời gian mới quen đường và nhớ mặt hàng xóm.
+        when: origin == "norway"
+        years: [1970, 2075]
+        territories: [norway]
+        start: { relations: -2 }
       - id: fr_barzakh_marseille
         label: Một gia đình Hồi giáo ở Marseille
         cost_text: Cái giá là những lần phải chứng tỏ mình thuộc về nơi này.
@@ -67,6 +74,13 @@ realms:
       - { id: "jan_to_barzakh", name: "Quay lại vùng chờ để đón người thân", to: "barzakh" }
       - { id: "jan_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: no_shared_table
+        label: Một gia đình thường dọn thêm chỗ bên bàn ăn
+        cost_text: Bạn quen chia phần ăn ngay cả khi đi chợ về tay nhẹ.
+        when: origin == "norway"
+        years: [1970, 2075]
+        territories: [norway]
+        start: { relations: 2, money: -0.1 }
       - id: fr_jannah_family
         label: Một đại gia đình Hồi giáo đầm ấm ở Lyon
         cost_text: Cái giá là trách nhiệm với cả họ hàng đông đúc.
@@ -89,6 +103,13 @@ realms:
       - { id: "jah_up", name: "Được ân xá, bước ra khỏi lửa", when: "soul.burden <= 12", to: "barzakh" }
       - { id: "jah_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: no_night_shift
+        label: Một gia đình sống bằng những ca đêm ở Na Uy
+        cost_text: Bạn thường thức giấc lúc người nhà vừa đặt lưng ngủ.
+        when: origin == "norway"
+        years: [1970, 2075]
+        territories: [norway]
+        start: { health: -2, happiness: -1 }
       - id: fr_jahannam_estate
         label: Một gia đình nghèo ở một khu nhà tập thể ven Paris
         cost_text: Cái giá là tuổi thơ giữa thất nghiệp và những con phố dễ sa ngã.
@@ -116,6 +137,13 @@ realms:
       - { id: "val_to_hel", name: "Xuống Hel thăm người thân", to: "hel" }
       - { id: "val_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: no_lofoten_boat
+        label: Một gia đình đi biển ở quần đảo Lofoten
+        cost_text: Vào mùa cá, những người lớn trong nhà đi từ khi trời còn tối.
+        when: origin == "norway"
+        years: [1850, 2075]
+        territories: [norway]
+        start: { health: 2, happiness: -2 }
       - &g_east_coast
         id: east_coast_town
         label: Một thị trấn ven biển ở miền Đông nước Anh
@@ -157,6 +185,13 @@ realms:
       - { id: "hel_to_valhalla", name: "Được Valkyrie gọi lên đại sảnh", when: "soul.glory >= 60", to: "valhalla" }
       - { id: "hel_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: no_hearth_fjord
+        label: Một mái nhà bên vịnh ở Na Uy
+        cost_text: Mùa đông đến sớm, bạn phải quen với những buổi chiều dài trong nhà.
+        when: origin == "norway"
+        years: [1850, 2075]
+        territories: [norway]
+        start: { relations: 2, happiness: -1 }
       - *g_east_coast
       - *g_prairie
       - *g_river_north

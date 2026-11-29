@@ -33,6 +33,13 @@ realms:
       - { id: "geh_up", name: "Được rửa sạch, bước vào Vườn Địa Đàng", when: "soul.stain <= 12", to: "gan_eden" }
       - { id: "geh_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: no_trondheim_coat
+        label: Một gia đình thợ may ở Trondheim
+        cost_text: Bạn phải dùng lại cả những mảnh vải nhỏ nhất.
+        when: origin == "norway"
+        years: [1893, 2075]
+        territories: [norway]
+        start: { money: -0.2 }
       - id: fr_gehinnom_marais
         label: Một gia đình thợ may Do Thái ở khu Marais, Paris
         cost_text: Cái giá là những năm tháng bị kỳ thị.
@@ -73,6 +80,13 @@ realms:
       - { id: "ged_to_sheol", name: "Xuống cõi lặng tìm một người thân", to: "sheol" }
       - { id: "ged_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: no_oslo_bookshop
+        label: Một gia đình trông hiệu sách ở Oslo
+        cost_text: Có những tối bạn phải ở lại kiểm sổ đến khi phố tắt đèn.
+        when: origin == "norway"
+        years: [1925, 2075]
+        territories: [norway]
+        start: { knowledge: 2 }
       - id: fr_gan_eden_strasbourg
         label: Một gia đình Do Thái gắn bó với giáo đường ở Strasbourg
         cost_text: Cái giá là giữ đạo giữa một xã hội thế tục.
@@ -103,6 +117,13 @@ realms:
       - { id: "she_to_gehinnom", name: "Tự xin vào lửa thanh tẩy", when: "soul.stain >= 30", to: "gehinnom" }
       - { id: "she_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: no_old_photographs
+        label: Một gia đình giữ lại ảnh của những người đi xa
+        cost_text: Mỗi lần giở tập ảnh, bạn lại nghe thêm một tên người cần nhớ.
+        when: origin == "norway"
+        years: [1893, 2075]
+        territories: [norway]
+        start: { relations: 2 }
       - id: fr_sheol_paris
         label: Một gia đình Do Thái bình thường ở Paris
         cost_text: Cái giá là một đời lặng lẽ, ít ai nhớ tên.
