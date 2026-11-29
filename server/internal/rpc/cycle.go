@@ -19,26 +19,20 @@ import (
 // The statuses a Soul row can end in (besides running).
 const statusAbided = "abided"
 
-// snapshotLineage is the part of a Soul's snapshot other Souls of the account read to meet its lineage.
-type snapshotLineage struct {
-	Lineage engine.Kin `json:"lineage"`
-}
-
 // kinOf is what the Soul being played knows of the player's other Souls: where each lineage lives. Only
 // Souls of the same account count (no multiplayer); the engine gets it as a recorded action, never by itself.
 func (s *Service) kinOf(ctx context.Context, self store.Life) ([]engine.Kin, error) {
-	rows, err := s.q.ListSouls(ctx, soulID(ctx))
+	rows, err := s.q.ListRunningKin(ctx, soulID(ctx))
 	if err != nil {
 		return nil, err
 	}
 	var kin []engine.Kin
 	for _, r := range rows {
-		if r.ID == self.ID || r.Status != statusRunning {
+		if r.ID == self.ID {
 			continue
 		}
-		var snap snapshotLineage
-		_ = json.Unmarshal(r.Snapshot, &snap)
-		k := snap.Lineage
+		var k engine.Kin
+		_ = json.Unmarshal(r.Lineage, &k)
 		if k.Territory == "" { // no lineage yet: the Soul is still a familiar one, from where it was born
 			k = engine.Kin{Territory: r.Territory, Year: int(r.BirthYear)}
 		}

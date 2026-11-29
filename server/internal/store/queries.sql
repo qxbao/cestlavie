@@ -40,6 +40,12 @@ WHERE id = sqlc.arg(id) AND content_version = sqlc.arg(old_version) AND status =
 -- name: ListSouls :many
 SELECT * FROM lives WHERE soul_id = $1 ORDER BY created_at, id;
 
+-- What a Soul knows of the account's other running Souls (rpc kinOf): only the place of each, never the whole row.
+-- Same order as ListSouls: the Kin list is recorded in the action log.
+-- name: ListRunningKin :many
+SELECT id, territory, birth_year, coalesce(snapshot -> 'lineage', 'null')::jsonb AS lineage
+FROM lives WHERE soul_id = $1 AND status = 'running' ORDER BY created_at, id;
+
 -- Closes a Soul: its status and the Chronicle record of every Life, written once.
 -- name: CloseSoul :exec
 UPDATE lives SET status = $2, chronicle = $3, closed_at = now(), snapshot = $4, updated_at = now()

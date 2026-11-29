@@ -475,6 +475,45 @@ func (q *Queries) GetSoulByTokenHash(ctx context.Context, tokenHash string) (Sou
 	return i, err
 }
 
+const listRunningKin = `-- name: ListRunningKin :many
+SELECT id, territory, birth_year, coalesce(snapshot -> 'lineage', 'null')::jsonb AS lineage
+FROM lives WHERE soul_id = $1 AND status = 'running' ORDER BY created_at, id
+`
+
+type ListRunningKinRow struct {
+	ID        uuid.UUID
+	Territory string
+	BirthYear int32
+	Lineage   json.RawMessage
+}
+
+// What a Soul knows of the account's other running Souls (rpc kinOf): only the place of each, never the whole row.
+// Same order as ListSouls: the Kin list is recorded in the action log.
+func (q *Queries) ListRunningKin(ctx context.Context, soulID uuid.UUID) ([]ListRunningKinRow, error) {
+	rows, err := q.db.Query(ctx, listRunningKin, soulID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []ListRunningKinRow
+	for rows.Next() {
+		var i ListRunningKinRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Territory,
+			&i.BirthYear,
+			&i.Lineage,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listSouls = `-- name: ListSouls :many
 SELECT id, soul_id, seed, birth_year, content_version, choices, status, snapshot, created_at, updated_at, territory, chronicle, closed_at, first_life_name, moments FROM lives WHERE soul_id = $1 ORDER BY created_at, id
 `

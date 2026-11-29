@@ -4,7 +4,11 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"reflect"
+	"regexp"
+	"strconv"
+	"sync"
 
 	"connectrpc.com/connect"
 
@@ -17,16 +21,36 @@ import (
 // once, and the next save writes a snapshot without it.
 const worldChangedKey = "world_changed_year"
 
+// errUnreproducible is the refusal for a Soul whose birth no longer plays on the current content.
+var errUnreproducible = errors.New("the Life was created with a different content version and cannot be reproduced")
+
+// unreproducible remembers the Souls whose birth failed to replay on this content version, keyed by row and log
+// length, so the list of Souls does not replay them again on every visit.
+var unreproducible sync.Map
+
+// failedActionRe reads the index of the action a replay stopped at (engine: "replay action #%d: …").
+var failedActionRe = regexp.MustCompile(`replay action #(\d+)`)
+
 // migrate moves a running Soul saved on older content to the current content (ADR 0018). Its choice log is replayed on
 // the current content: when the whole log plays and lands on the saved snapshot, only wording changed and the Soul
-// moves silently. Otherwise the Soul keeps the longest start of its log that still plays (every shorter start of a
-// playable log plays too, so a binary search finds it) and is marked with the year its world changed. A Soul whose
+// moves silently. Otherwise the Soul keeps the longest start of its log that still plays and is marked with the year
+// its world changed. The replay error names the action it stopped at, and everything before it played, so that start
+// is tried first; a binary search (every shorter start of a playable log plays too) is the fallback. A Soul whose
 // birth itself no longer plays stays outdated (RestartSoul).
 func (s *Service) migrate(ctx context.Context, row store.Life) (store.Life, error) {
 	if row.ContentVersion == s.c.Version || row.Status != statusRunning {
 		return row, nil
 	}
-	replay := func(n int) (*engine.Soul, error) {
+	memo := fmt.Sprintf("%s/%s/%s/%d", row.ID, row.ContentVersion, s.c.Version, len(row.Choices))
+	if _, ok := unreproducible.Load(memo); ok {
+		return row, connect.NewError(connect.CodeFailedPrecondition, errUnreproducible)
+	}
+	replay := func(n int) (sl *engine.Soul, err error) {
+		defer func() { // a log that trips the engine on changed content counts as one that does not play
+			if p := recover(); p != nil {
+				sl, err = nil, fmt.Errorf("replay panicked: %v", p)
+			}
+		}()
 		return engine.ReplaySoul(s.c, uint64(row.Seed), engine.Birth{
 			Year: int(row.BirthYear), Territory: row.Territory, Name: row.FirstLifeName,
 		}, row.Choices[:n])
@@ -35,10 +59,19 @@ func (s *Service) migrate(ctx context.Context, row store.Life) (store.Life, erro
 	sl, err := replay(keep)
 	changed := err != nil
 	if err != nil {
+		if m := failedActionRe.FindStringSubmatch(err.Error()); m != nil {
+			if at, _ := strconv.Atoi(m[1]); at < keep {
+				if sl, err = replay(at); err == nil {
+					keep = at
+				}
+			}
+		}
+	}
+	if err != nil {
 		lo, hi := 0, keep-1 // the longest playable start lies in [lo, hi]; lo = -1 means none
 		if _, err := replay(0); err != nil {
-			return row, connect.NewError(connect.CodeFailedPrecondition,
-				errors.New("the Life was created with a different content version and cannot be reproduced"))
+			unreproducible.Store(memo, true)
+			return row, connect.NewError(connect.CodeFailedPrecondition, errUnreproducible)
 		}
 		for lo < hi {
 			mid := (lo + hi + 1) / 2
