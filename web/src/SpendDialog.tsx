@@ -363,7 +363,7 @@ export function SpendDialog({
           {vi.money.savedTitle(compactMoney(saved, unit))}
         </h2>
         <p className="mt-2 text-sm text-fg-2">
-          {vi.money.spendIntro}
+          {income === undefined ? vi.money.spendIntroAfterlife : vi.money.spendIntro}
           {income !== undefined && ` ${vi.money.spendIncome(compactMoney(income, unit))}`}
         </p>
         {error && <div className="mt-3"><Notice>{vi.money.spendError}</Notice></div>}
@@ -374,7 +374,7 @@ export function SpendDialog({
         )}
         {custom ? children : (
           <>
-            {options.length === 0 && !hasLifestyle && <p className="mt-4 text-sm text-fg-2">{vi.money.noOptions}</p>}
+            {options.length === 0 && !hasLifestyle && <p className="mt-4 text-sm text-fg-2">{income === undefined ? vi.money.noOptionsAfterlife : vi.money.noOptions}</p>}
             {featured.length > 0 && (
               <>
                 <h3 className="mt-4 mb-2 text-xs font-semibold text-fg-2">{vi.money.worthIt}</h3>

@@ -20,6 +20,7 @@ type PursuitInfo struct {
 	Matters      string `json:"matters"`
 	Group        string `json:"group"`
 	LockedReason string `json:"locked_reason"`
+	Gate         bool   `json:"gate,omitempty"` // an Afterlife Pursuit that leads to the Rebirth Gate
 }
 
 // Pursuits lists every Pursuit with its availability for the Life as it stands (age, Birth

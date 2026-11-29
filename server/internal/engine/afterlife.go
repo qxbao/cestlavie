@@ -165,7 +165,7 @@ func (a *Afterlife) pursuitGroup(p *content.RealmPursuit) string {
 // describe fills the id, name, line and "what counts" of a Realm Pursuit: the content's own summary, or one
 // derived from where it leads (travel, Gate, Abiding) or what it grows.
 func (a *Afterlife) describe(p *content.RealmPursuit) PursuitInfo {
-	info := PursuitInfo{ID: p.ID, Name: p.Name, Summary: p.Summary}
+	info := PursuitInfo{ID: p.ID, Name: p.Name, Summary: p.Summary, Gate: p.Gate}
 	cosmo := a.cosmo
 	switch {
 	case p.ID == content.WatchPursuit:
@@ -428,6 +428,18 @@ func (a *Afterlife) syncDepth() {
 	}
 }
 
+// endWarning tells the Soul how near the End of the Three Worlds is: in its first year when the mortal clock has 15
+// years or fewer left, then at 10 and at 3 years left, so an Afterlife that runs out of time does not end unannounced.
+func (a *Afterlife) endWarning() (Entry, bool) {
+	left := a.c.World.To - a.MortalYear()
+	if left <= 0 || !(a.year == 1 && left <= 15 || left == 10 || left == 3) {
+		return Entry{}, false
+	}
+	return Entry{EventID: "end_near", Kind: KindSystem, Tone: content.ToneHard, Text: fmt.Sprintf(
+		"Dưới dương thế đã là năm %d. Chỉ còn %d năm nữa là Diệt vong tam giới; muốn đầu thai, hãy tìm đến Cửa luân hồi trước lúc ấy.",
+		a.MortalYear(), left)}, true
+}
+
 // step simulates exactly one year of the Afterlife and hands it to the trace, if one is kept.
 func (a *Afterlife) step() Year {
 	y := a.stepYear()
@@ -457,6 +469,9 @@ func (a *Afterlife) stepYear() Year {
 	}
 	if a.stats[a.cosmo.Vital] <= 0 { // an event card of the year before drained the Soul
 		return a.secondDeath(y)
+	}
+	if e, ok := a.endWarning(); ok {
+		y.Entries = append(y.Entries, e)
 	}
 	y.Entries = append(y.Entries, a.lineageYear(&y.AfterlifeIncome)...)
 	if a.stats[a.cosmo.Vital] <= 0 { // starving drained the Soul

@@ -302,6 +302,8 @@ export const vi = {
     seeMore: (count: number) => `Xem thêm (${count})`,
     free: "Miễn phí",
     spendIntro: "Số tiền tính theo đơn vị tiền tệ nơi bạn sống. Mỗi khoản chi đều ảnh hưởng đến hạnh phúc, các mối quan hệ, sức khỏe và tương lai của bạn. Thời gian sẽ tạm dừng trong lúc bạn chọn.",
+    spendIntroAfterlife: "Tiền ở cõi này đến từ đồ cúng của người sống và bổng lộc của vai trò. Mỗi khoản chi đều ảnh hưởng đến hồn bạn. Thời gian sẽ tạm dừng trong lúc bạn chọn.",
+    noOptionsAfterlife: "Ở cõi này chưa có khoản nào để chi.",
     worthIt: "Nên làm lúc này",
     waysOfLiving: "Lối sống",
     noOptions: "Hiện chưa có khoản nào để chi.",

@@ -693,7 +693,7 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 	for _, p := range pursuits {
 		v.Pursuits = append(v.Pursuits, &pb.PursuitInfo{
 			Id: p.ID, Name: p.Name, MinAge: int32(p.MinAge), MaxAge: int32(p.MaxAge), Available: p.Available,
-			Summary: p.Summary, Matters: p.Matters, Group: p.Group, LockedReason: p.LockedReason,
+			Summary: p.Summary, Matters: p.Matters, Group: p.Group, LockedReason: p.LockedReason, Gate: p.Gate,
 		})
 	}
 	for _, d := range l.Deeds() {

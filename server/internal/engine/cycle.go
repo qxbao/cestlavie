@@ -77,7 +77,7 @@ func (s *Soul) refreshGate() {
 	}
 	g.Options = nil
 	for _, o := range g.opts {
-		g.Options = append(g.Options, GateOption{ID: o.ID, Label: o.Label, CostText: o.CostText})
+		g.Options = append(g.Options, gateOptionView(s.c, o))
 	}
 }
 

@@ -741,6 +741,40 @@ func (s *Soul) settle() {
 	}
 }
 
+// gateOptionView is an option of the Gate as the player reads it: its cost, then where and when the next Life is
+// born (the countries of its Territories and its era), so a choice is not made blind.
+func gateOptionView(c *content.Bundle, o content.GateOption) GateOption {
+	var names []string
+	for _, id := range o.Territories {
+		t := c.World.Territory(id)
+		if t == nil {
+			continue
+		}
+		name := t.NameAt(o.Years[0])
+		for _, country := range c.World.Countries {
+			if country.ID == t.Country {
+				name = country.NameVI
+			}
+		}
+		if !slices.Contains(names, name) {
+			names = append(names, name)
+		}
+	}
+	where := "bất cứ đâu trên thế gian"
+	if len(names) > 0 {
+		where = strings.Join(names, ", ")
+	}
+	when := ""
+	switch {
+	case o.Years[0] > 0 && o.Years[0] == o.Years[1]:
+		when = fmt.Sprintf(", năm %d", o.Years[0])
+	case o.Years[0] > 0:
+		when = fmt.Sprintf(", khoảng %d–%d", o.Years[0], o.Years[1])
+	}
+	text := strings.TrimSpace(o.CostText + " Nơi đến: " + where + when + ".")
+	return GateOption{ID: o.ID, Label: o.Label, CostText: text}
+}
+
 // openGate opens the Rebirth Gate of the Realm the Afterlife ended in. A forced Gate (second death)
 // holds one random option; a chosen one the options the Afterlife qualifies for.
 func (s *Soul) openGate(forced bool) {
@@ -759,7 +793,7 @@ func (s *Soul) openGate(forced bool) {
 	}
 	g := &Gate{Forced: forced, opts: opts}
 	for _, o := range opts {
-		g.Options = append(g.Options, GateOption{ID: o.ID, Label: o.Label, CostText: o.CostText})
+		g.Options = append(g.Options, gateOptionView(s.c, o))
 	}
 	s.gate = g
 }
