@@ -26,6 +26,7 @@ const SHORT_UNITS: Record<string, string> = {
   "rupee Ấn Độ": "rupee",
   "bảng Anh": "bảng",
   "đô la Mỹ": "đô la",
+  "nhân dân tệ": "tệ",
 };
 
 export function shortUnit(unit: string): string {
@@ -50,6 +51,7 @@ export function compactNumber(amount: number): string {
 /** A readable amount with its short currency name: "20,8 triệu đồng", "245.000 đồng". */
 export function compactMoney(amount: number, unit: string): string {
   const text = compactNumber(amount);
-  const short = shortUnit(unit);
+  // A unit of several words stays on one line ("17.503 nhân / dân tệ" read badly in the narrow money panel).
+  const short = shortUnit(unit).replaceAll(" ", "\u00a0");
   return short ? `${text} ${short}` : text;
 }
