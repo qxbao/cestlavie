@@ -1,0 +1,210 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# Matchmaking (the love arc, the phase between "arranged" and "self-found"). love_family.yml keeps the arranged era
+# per Territory (Vietnam before 1960 and rural Vietnam before 1975, China before 1950 and rural China before 1955,
+# Russia before 1917; India's arranged cards stay in every year); these cards are the introductions that follow it
+# and the family's say over a match the Life found itself. Sources: the marriage facts of the briefs
+# (vietnam_*/1945-1975 and 1975-2000, china/1945-1975 and 2000-2025, india/1975-2000 and 2000-2025, russia/1850-1945,
+# uk/1850-1900, usa/1850-1900). An introduced partner sets facts.introduced_match. Draft: only a human approves.
+
+- id: love_intro_xem_mat
+  status: draft
+  title: "Buổi xem mắt"
+  text: "Một người họ hàng mách rằng có nhà kia có người con hiền lành, cũng đến tuổi lập gia đình. Cả nhà hẹn một buổi để hai người gặp mặt, uống chén nước, nói dăm câu chuyện."
+  when: 'age >= 18 && age <= 35 && alive.partner == 0 && alive.spouse == 0 && !facts.dating && pursuit != "monk" && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && (year >= 1975 || (residence == "urban" && year >= 1960)) && (year < 2000 || (residence == "rural" && year < 2015))'
+  scene: [hearth]
+  weight: 26
+  choices:
+    - id: meet
+      label: "Đi gặp thử"
+      outcomes:
+        - weight: 3
+          text: "Lúc đầu cả hai đều ngượng, chỉ nói chuyện thời tiết với mùa màng. Đến khi về, {partner} hẹn lần sau ghé chơi. Người lớn hai nhà nhìn nhau cười."
+          effects: { happiness: 2 }
+          facts: { set: [dating, introduced_match] }
+          partner: { add: partner }
+          plan: { event: love_propose, in_years: 1 }
+          odds:
+            - { when: "relations >= 50", mult: 1.4, why: "họ hàng hai bên đều quý bạn" }
+        - weight: 2
+          bad: true
+          text: "Hai người ngồi đối diện mà chẳng biết nói gì thêm. Lúc ra về, bạn biết lần gặp này sẽ không có lần sau."
+          effects: { happiness: -1 }
+    - id: decline
+      label: "Nói khéo là mình chưa muốn"
+      outcomes:
+        - weight: 1
+          text: "Người nhà hơi phật ý, nhưng không ép. Bà con trong họ bảo để dịp khác vậy."
+          effects: { relations: -1 }
+
+- id: love_intro_organization
+  status: draft
+  title: "Tổ chức giới thiệu"
+  text: "Người phụ trách đoàn thể ở chỗ làm nhắc khéo rằng trong cơ quan có một đồng chí cũng đang một mình, tính tình đứng đắn, lý lịch rõ ràng. Họ hỏi bạn có muốn gặp không."
+  when: 'age >= 20 && age <= 35 && alive.partner == 0 && alive.spouse == 0 && !facts.dating && pursuit != "monk" && occupation != "" && ((polity in ["drv", "srv"] && year >= 1960 && year < 1990) || (polity == "prc" && year >= 1955 && year < 1990))'
+  scene: [desk]
+  weight: 14
+  choices:
+    - id: meet
+      label: "Nhận lời gặp"
+      outcomes:
+        - weight: 3
+          text: "Buổi gặp đầu ở phòng họp cơ quan, có cả người giới thiệu ngồi cạnh. Mấy lần sau thì chỉ còn hai người đạp xe về chung một quãng đường."
+          effects: { happiness: 2, relations: 1 }
+          facts: { set: [dating, introduced_match] }
+          partner: { add: partner }
+          plan: { event: love_propose, in_years: 1 }
+        - weight: 2
+          bad: true
+          text: "Hai người gặp nhau vài lần cho phải phép rồi thôi. Người giới thiệu tiếc mãi, còn bạn thấy nhẹ cả người."
+          effects: { happiness: -1 }
+    - id: decline
+      label: "Cảm ơn nhưng xin từ chối"
+      outcomes:
+        - weight: 1
+          text: "Bạn cảm ơn và nói mình muốn tự tìm hiểu. Người phụ trách gật đầu, nhưng từ đó ít hỏi han bạn hơn."
+          effects: { relations: -1 }
+
+- id: love_intro_park_market
+  status: draft
+  title: "Chợ mai mối trong công viên"
+  text: "Cha mẹ bạn viết lên một tờ giấy tuổi, chiều cao, học vấn và nghề nghiệp của bạn, rồi mang ra công viên kẹp lên dây cùng hàng trăm tờ khác. Mấy hôm sau, cha mẹ về kể đã gặp một nhà có con hợp tuổi."
+  when: 'age >= 25 && age <= 38 && alive.partner == 0 && alive.spouse == 0 && !facts.dating && pursuit != "monk" && territory == "china" && year >= 2005 && residence == "urban" && (alive.mother > 0 || alive.father > 0)'
+  scene: [city, day]
+  weight: 16
+  choices:
+    - id: meet
+      label: "Nể cha mẹ, đi gặp một lần"
+      outcomes:
+        - weight: 2
+          text: "Bữa cơm đầu tiên có cả hai bên cha mẹ, ai cũng hỏi han như phỏng vấn. Khi người lớn đã về, {partner} khẽ thở phào, và hai người bật cười cùng lúc."
+          effects: { happiness: 2 }
+          facts: { set: [dating, introduced_match] }
+          partner: { add: partner }
+          plan: { event: love_propose, in_years: 2 }
+        - weight: 3
+          bad: true
+          text: "Hai người lịch sự với nhau suốt bữa ăn, rồi lặng lẽ không liên lạc lại. Cuối tuần sau, cha mẹ bạn lại mang tờ giấy ra công viên."
+          effects: { happiness: -1 }
+    - id: stop
+      label: "Xin cha mẹ đừng mang tờ giấy ra nữa"
+      outcomes:
+        - weight: 1
+          text: "Cha mẹ im lặng một lúc rồi gấp tờ giấy lại. Bữa cơm hôm ấy cả nhà ăn mà không ai nói câu nào."
+          effects: { relations: -2, happiness: 1 }
+
+- id: love_intro_matrimonial
+  status: draft
+  title: "Mục tìm hôn phối"
+  text: "Cha mẹ bạn đăng mấy dòng về bạn trong mục tìm hôn phối của tờ báo, ghi rõ quê quán, học vấn và cộng đồng. Vài tuần sau, có thư trả lời từ một gia đình cùng cộng đồng."
+  when: 'age >= 20 && age <= 35 && alive.partner == 0 && alive.spouse == 0 && !facts.dating && pursuit != "monk" && territory == "india" && year >= 1975 && (alive.mother > 0 || alive.father > 0)'
+  scene: [hearth, envelope]
+  weight: 14
+  choices:
+    - id: meet
+      label: "Đồng ý để hai nhà gặp nhau"
+      outcomes:
+        - weight: 3
+          text: "Hai gia đình ngồi uống trà, so lá số và hỏi han về họ hàng. Bạn và {partner} được nói chuyện riêng một lúc, đủ để thấy có thể gặp lại."
+          effects: { happiness: 2, relations: 1 }
+          facts: { set: [dating, introduced_match] }
+          partner: { add: partner }
+          plan: { event: love_propose, in_years: 1 }
+        - weight: 2
+          bad: true
+          text: "Đến buổi gặp thứ hai thì nhà kia xin thôi, viện cớ lá số không hợp. Cha mẹ bạn lại ngồi đọc mục báo ấy mỗi sáng chủ nhật."
+          effects: { happiness: -1 }
+    - id: site
+      label: "Tự lập hồ sơ trên trang mai mối"
+      when: 'year >= 2000 && home_has.internet'
+      outcomes:
+        - weight: 3
+          text: "Bạn tự viết vài dòng về mình và chọn kỹ từng tấm ảnh. Sau nhiều lần trò chuyện, bạn hẹn gặp {partner} ở một quán cà phê, rồi mới kể với cha mẹ."
+          effects: { happiness: 2 }
+          facts: { set: [dating, introduced_match] }
+          partner: { add: partner }
+          plan: { event: love_propose, in_years: 2 }
+        - weight: 2
+          bad: true
+          text: "Hồ sơ có nhiều người xem nhưng chẳng ai hợp. Mấy tháng sau bạn ẩn nó đi cho đỡ mệt."
+          effects: { happiness: -1 }
+    - id: decline
+      label: "Xin cha mẹ cho tự lo chuyện này"
+      outcomes:
+        - weight: 1
+          text: "Cha mẹ không vui, nhưng cất lá thư đi. Họ dặn bạn đừng để lỡ tuổi."
+          effects: { relations: -2 }
+
+- id: love_match_family_objects
+  status: draft
+  title: "Gia đình không thuận"
+  text: "Cha mẹ biết chuyện bạn đang tìm hiểu một người không cùng cộng đồng. Cả nhà phản đối, họ hàng bắt đầu bàn tán, và có người đã ngỏ ý mai mối cho bạn một người khác."
+  when: 'facts.dating && alive.partner > 0 && !facts.introduced_match && territory == "india" && year >= 1975 && (alive.mother > 0 || alive.father > 0)'
+  scene: [hearth]
+  weight: 6
+  once: true
+  choices:
+    - id: persuade
+      label: "Kiên nhẫn thuyết phục cha mẹ"
+      outcomes:
+        - weight: 2
+          text: "Sau nhiều tháng, cha mẹ đồng ý gặp {partner}. Buổi uống trà ấy còn gượng gạo, nhưng không ai đứng dậy bỏ về."
+          effects: { relations: -1 }
+          partner: { bond: 5 }
+          odds:
+            - { when: "relations >= 50", mult: 1.5, why: "lời bạn nói có trọng lượng trong nhà" }
+        - weight: 2
+          bad: true
+          text: "Cha mẹ vẫn một mực không nghe. Chuyện giữa bạn và {partner} kéo dài trong im lặng và mệt mỏi."
+          effects: { relations: -3, happiness: -2 }
+          partner: { bond: -3 }
+    - id: marry_anyway
+      label: "Cưới mà không chờ gia đình đồng ý"
+      outcomes:
+        - weight: 1
+          text: "Hai người đăng ký kết hôn với vài người bạn làm chứng. Nhiều năm sau, có người trong họ vẫn không nhắc đến tên bạn."
+          effects: { happiness: 2, relations: -8 }
+          facts: { set: [married], clear: [dating] }
+          partner: { promote: true }
+          then: love_wedding
+    - id: give_up
+      label: "Chia tay để giữ hòa khí trong nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn nói lời chia tay với {partner}. Cả nhà thở phào, còn bạn thì nhiều đêm không ngủ được."
+          effects: { happiness: -4, relations: 2 }
+          facts: { clear: [dating] }
+          partner: { end: true }
+
+- id: love_match_family_vetting
+  status: draft
+  title: "Xin phép gia đình"
+  text: "Chuyện hai người đã đến tai người lớn. Theo lệ thời ấy, muốn tiến xa hơn thì phải đến nhà thưa chuyện và được gia đình bên kia chấp thuận."
+  when: 'facts.dating && alive.partner > 0 && !facts.introduced_match && territory in ["uk", "usa"] && year < 1914 && age >= 18'
+  scene: [hearth]
+  weight: 6
+  once: true
+  choices:
+    - id: ask
+      label: "Đến nhà thưa chuyện đàng hoàng"
+      outcomes:
+        - weight: 3
+          text: "Người lớn bên ấy hỏi bạn về công việc, gia cảnh và dự định. Cuối buổi, họ gật đầu, và {partner} tiễn bạn ra cổng với nụ cười không giấu được."
+          effects: { relations: 2 }
+          partner: { bond: 5 }
+        - weight: 1
+          bad: true
+          text: "Gia đình bên ấy chê nhà bạn không môn đăng hộ đối và cấm hai người gặp nhau. Từ đó, thư từ phải nhờ người quen chuyển giúp."
+          effects: { happiness: -2 }
+          partner: { bond: -6 }
+          odds:
+            - { when: "wealth < 30", mult: 2, why: "nhà bạn không khá giả" }
+            - { when: "wealth >= 70", mult: 0.4, why: "gia cảnh của bạn khiến họ yên tâm" }
+    - id: elope
+      label: "Bỏ đi cưới ở nơi khác"
+      outcomes:
+        - weight: 1
+          text: "Hai người lặng lẽ lên chuyến tàu sớm và làm lễ cưới ở một nơi không ai quen biết. Khi tin về đến nhà, cả hai họ đều giận."
+          effects: { happiness: 2, relations: -8 }
+          facts: { set: [married], clear: [dating] }
+          partner: { promote: true }
+          then: love_wedding

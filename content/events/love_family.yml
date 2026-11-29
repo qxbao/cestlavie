@@ -10,7 +10,7 @@
   status: reviewed
   title: "Người quen của bạn bè"
   text: "Một người bạn rủ bạn đi chơi cùng nhóm. Giữa đám đông có một người cứ nhìn về phía bạn và bắt chuyện rất tự nhiên."
-  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) || facts.refused_match || (territory == \"india\" && year >= 1975)) && (pursuit not in [\"gang\", \"corrupt\", \"con\"])"
+  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match) && (pursuit not in [\"gang\", \"corrupt\", \"con\"])"
   scene: [hearth]
   weight: 22
   choices:
@@ -77,7 +77,7 @@
   status: reviewed
   title: "Quen rộng, gặp nhiều"
   text: "Bạn quen biết khắp nơi, đi đâu cũng có người chào. Hôm nay có người được giới thiệu cho bạn, và cả hai nói chuyện hợp đến lạ."
-  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) || facts.refused_match || (territory == \"india\" && year >= 1975)) && ((relations >= 45) && pursuit not in [\"gang\", \"corrupt\", \"con\"])"
+  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match) && ((relations >= 45) && pursuit not in [\"gang\", \"corrupt\", \"con\"])"
   scene: [hearth]
   weight: 17.6
   choices:
@@ -144,7 +144,7 @@
   status: reviewed
   title: "Người cùng chỗ làm"
   text: "Ở chỗ làm có một người hay ghé qua giúp bạn một tay, rồi ở lại trò chuyện lâu hơn việc cần."
-  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) || facts.refused_match || (territory == \"india\" && year >= 1975)) && ((occupation != \"\") && pursuit not in [\"gang\", \"corrupt\", \"con\"])"
+  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match) && ((occupation != \"\") && pursuit not in [\"gang\", \"corrupt\", \"con\"])"
   scene: [desk]
   weight: 24.2
   choices:
@@ -211,7 +211,7 @@
   status: reviewed
   title: "Bạn cùng đèn sách"
   text: "Bạn học cùng một người, hay mượn sách của nhau và ngồi bàn luận đến tận khuya. Dạo này bạn nhận ra mình mong gặp người ấy hơn cả mong giờ học."
-  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) || facts.refused_match || (territory == \"india\" && year >= 1975))"
+  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match)"
   pursuits: [study, civil]
   scene: [desk]
   weight: 44
@@ -279,7 +279,7 @@
   status: reviewed
   title: "Khách quen ở quầy"
   text: "Một người ghé quầy bạn đều đặn mỗi tuần, lúc nào cũng mua ít mà nán lại lâu. Hôm nay người ấy hỏi thẳng bạn có rảnh buổi chiều không."
-  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) || facts.refused_match || (territory == \"india\" && year >= 1975))"
+  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match)"
   pursuits: [trade]
   scene: [market]
   weight: 39.6
@@ -347,7 +347,7 @@
   status: reviewed
   title: "Họ hàng giới thiệu"
   text: "Một người thân trong họ nhắc đến một người đáng gặp và nằng nặc rủ bạn qua chơi. Bạn bị kéo đi, nửa ngại nửa tò mò."
-  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) || facts.refused_match || (territory == \"india\" && year >= 1975))"
+  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match)"
   pursuits: [family]
   scene: [hearth]
   weight: 66
@@ -401,7 +401,7 @@
   status: reviewed
   title: "Người ngoài vòng"
   text: "Giữa những chuyến đi đêm, bạn gặp một người chẳng hỏi chuyện làm ăn của bạn. Cuộc trò chuyện ngắn ngủi ấy lại kéo dài hơn bạn tưởng."
-  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) || facts.refused_match || (territory == \"india\" && year >= 1975))"
+  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match)"
   pursuits: [gang, corrupt, con]
   scene: [night]
   weight: 17.6
@@ -472,7 +472,7 @@
   status: reviewed
   title: "Thư từ nơi hậu phương"
   text: "Giữa những ngày nghỉ ngắn ngủi, bạn quen một người ở thị trấn gần doanh trại. Lần nào gặp, người ấy cũng dặn bạn nhớ giữ gìn sức khỏe."
-  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) || facts.refused_match || (territory == \"india\" && year >= 1975))"
+  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match)"
   pursuits: [military]
   scene: [hearth]
   weight: 33
@@ -540,7 +540,7 @@
   status: reviewed
   title: "Người cùng đi lễ"
   text: "Trong buổi lễ, bạn thường thấy một người ngồi cùng hàng, cùng đọc những lời quen thuộc. Sau buổi lễ hôm nay, người ấy ngỏ lời mời bạn đi dạo."
-  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) || facts.refused_match || (territory == \"india\" && year >= 1975))"
+  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match)"
   pursuits: [faith]
   scene: [altar]
   weight: 22
@@ -608,7 +608,7 @@
   status: reviewed
   title: "Ngày hội"
   text: "Ngày hội, người đông như nước chảy. Bạn lạc khỏi nhóm bạn, rồi bất ngờ chạm mặt một người đã để ý bạn từ lâu."
-  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) || facts.refused_match || (territory == \"india\" && year >= 1975)) && ((year < 1990) && pursuit not in [\"gang\", \"corrupt\", \"con\"])"
+  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match) && ((year < 1990) && pursuit not in [\"gang\", \"corrupt\", \"con\"])"
   scene: [hearth]
   weight: 13.2
   choices:
@@ -675,7 +675,7 @@
   status: reviewed
   title: "Tin nhắn lạ"
   text: "Một người nhắn cho bạn sau một cuộc trò chuyện chung. Vài tin nhắn đầu chỉ là xã giao, rồi chúng dài dần và kéo sang cả đêm."
-  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) || facts.refused_match || (territory == \"india\" && year >= 1975)) && ((year >= 2005) && pursuit not in [\"gang\", \"corrupt\", \"con\"]) && home_has.internet"
+  when: "age >= 16 && age <= 40 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && (!((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || facts.refused_match) && ((year >= 2005) && pursuit not in [\"gang\", \"corrupt\", \"con\"]) && home_has.internet"
   scene: [night]
   weight: 24.2
   choices:
@@ -832,9 +832,9 @@
   status: reviewed
   title: "Bà mối đến nhà"
   text: "Có người mai mối bước qua cửa nhà bạn với tin vui và một lời đề nghị. Gia đình đã bàn bạc và có vẻ đã nhắm người cho bạn."
-  when: "age >= 16 && age <= 32 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && !facts.refused_match && !facts.matchmade && ((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) && (territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\", \"china\"])"
+  when: "age >= 16 && age <= 32 && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && !facts.refused_match && !facts.matchmade && (((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || territory == \"india\") "
   scene: [hearth]
-  weight: 24
+  weight: 12
   choices:
     - id: obey
       label: "Nghe theo gia đình"
@@ -886,9 +886,9 @@
   status: reviewed
   title: "Gia đình đã chọn"
   text: "Cha mẹ gọi bạn ngồi xuống và nói rằng họ đã tìm được người phù hợp, nhà tử tế, chuyện hai bên đã bàn gần xong. Họ chỉ còn chờ bạn gật đầu."
-  when: "age >= 16 && age <= 32 && (alive.mother > 0 || alive.father > 0) && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && !facts.refused_match && !facts.matchmade && ((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && year < 1965) || (territory == \"china\" && year < 1955) || (territory == \"india\" && year < 2010) || (territory == \"russia\" && year < 1917)) && territory in [\"india\", \"russia\"]"
+  when: "age >= 16 && age <= 32 && (alive.mother > 0 || alive.father > 0) && alive.partner == 0 && alive.spouse == 0 && pursuit != \"monk\" && !facts.refused_match && !facts.matchmade && (((territory in [\"vietnam_north\", \"vietnam_north_central\", \"vietnam_south_central\", \"vietnam_south\"] && (year < 1960 || (residence == \"rural\" && year < 1975))) || (territory == \"china\" && (year < 1950 || (residence == \"rural\" && year < 1955))) || (territory == \"india\" && year < 1975) || (territory == \"russia\" && year < 1917)) || territory == \"india\") "
   scene: [hearth]
-  weight: 24
+  weight: 12
   choices:
     - id: obey
       label: "Nghe theo gia đình"
@@ -1142,6 +1142,8 @@
           text: "Bạn mang theo quà và học trước vài phép tắc. Gia đình người ấy hài lòng ra mặt, và bạn thở phào khi bước ra khỏi cửa."
           effects: { money: -0.02, relations: 2 }
           partner: { bond: 5 }
+          odds:
+            - { when: "facts.introduced_match", mult: 1.5, why: "hai người quen nhau qua người giới thiệu, nhà ấy đã biết về bạn" }
         - weight: 1
           bad: true
           text: "Bạn chuẩn bị quá kỹ nên có phần gượng gạo. Gia đình người ấy lịch sự nhưng giữ khoảng cách."
