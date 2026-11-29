@@ -427,4 +427,6 @@ test("Perf: hiệu năng đầu vào lớn trong dòng năm có đổi tiền", 
   }
   const median = (samples: number[]) => samples.sort((a, b) => a - b)[1]!;
   expect(median(updated) / median(control)).toBeLessThanOrEqual(3);
-}, 15_000);
+  // The assertion is a ratio, so it holds on any machine; only the wall time grows. Six renders of 5,000 lines take
+  // ~1.5 s here but passed 15 s on a 4-vCPU CI runner with every test file running in parallel.
+}, 90_000);
