@@ -139,12 +139,14 @@ type Env struct {
 	StateHousing bool            `expr:"state_housing"`
 	// Late life (ADR 0013 decision 6). Retired: the Life has left work. RetireAge is the legal retirement age in the
 	// Territory-year and EarlyAge the first age of early retirement (RetireAge less late_life.retirement.early_years).
-	// Savings and Debt are the Life's cash and debts in years of the Territory-year's median income. OldestParent is
+	// Pension is true when a rule of occupations.yml `retirement` covers the Polity and year (a pension system
+	// exists), so retirement cards read the table instead of listing Polities. Savings and Debt are the Life's cash and debts in years of the Territory-year's median income. OldestParent is
 	// the age of the oldest living mother or father (0 without one), GrownChildren the living children of 18 and over
 	// and ChildBond the closest of them (attachment 0-100, 0 without one).
 	Retired   bool    `expr:"retired"`
 	RetireAge int     `expr:"retire_age"`
 	EarlyAge  int     `expr:"early_age"`
+	Pension   bool    `expr:"pension"`
 	Savings   float64 `expr:"savings"`
 	// CareCost is the yearly cost of each illness care (life.yml illness.care) the Life would pay in the Territory
 	// and year, in years of the median income after public health care: cards gate the costly care on savings.

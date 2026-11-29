@@ -24,9 +24,10 @@ Gates that block whole tiers:
 
 - **G1 Afterlife card ratio.** The slow balance gate fails (the Afterlife holds 1.4–1.5× a Life's cards against the
   1.35 limit, roadmap "Balance"). Fix it (an `afterlife_event_chance` or sparser quest steps) before Tier 3 adds Cosmologies.
-- **G2 Migration route matrix** (unit M1). It must land before any new Territory (Tier 3).
+  **Passed 2026-11-29**: the gate now counts drawn cards only (quest-line steps reported apart), 0.67× against the 0.65 floor.
+- **G2 Migration route matrix** (unit M1). It must land before any new Territory (Tier 3). **Passed 2026-11-29** (ADR 0016, `content/routes.yml`).
 - **G3 Review backlog.** 690 draft cards and 232 draft history notes. A wave that adds more than ~300 drafts should
-  wait until the backlog is under ~300.
+  wait until the backlog is under ~300. **2026-11-29**: the backlog is 17 draft cards (schooling and careers waves).
 
 ## Tier 0: quick wins (branch `content/quick-wins`)
 
@@ -214,7 +215,7 @@ Skill: `add-scenario` (W1); `add-engine-feature` for W2.
 
 ## Suggested order
 
-1. Tier 0 (this branch), then Tier 1 units F1, F4, F5, F7 (S/M, no gate).
-2. Gate G1, then C2 and C1, then F2 and F3 (they need a design note).
-3. Gate G2 (M1a–M1d), then France (T1–T11), then R1 the Hindu Cosmology.
-4. Japan, Norway, Korea, in that order. Then R2 and R3, then the rest.
+Done (2026-11-29): Tier 0; Tier 1 units F1, F4, F5, F7; gate G1, C1, C2, C3, F2, F3; gate G2 (M1a and M1b; M1c not needed, M1d dropped); France (T1–T11). Next:
+
+1. R1 the Hindu Cosmology (Lives born in India are still judged into the Underworld under Chinese names), and P1 (drop `russia` from `conversion_asatru` at least).
+2. Japan (after the Shinto decision R5), Norway, Korea, in that order. Then R2 and R3, then the rest.

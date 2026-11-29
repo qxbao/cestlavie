@@ -18,7 +18,8 @@ const parentCareFact = "parent_care"
 // setLateEnv fills the late-life conditions of the environment.
 func (l *Life) setLateEnv(env *content.Env) {
 	env.Retired = l.work.retired
-	env.RetireAge = l.retirement(env.Year).Age
+	rule := l.retirement(env.Year)
+	env.RetireAge, env.Pension = rule.Age, rule.Polity != ""
 	env.EarlyAge = env.RetireAge - l.c.Life.LateLife.Retirement.EarlyYears
 	env.InCare = l.facts[content.FactInCare] != ""
 	if median := l.market.medianIncome; median > 0 {

@@ -12,7 +12,7 @@
   status: reviewed
   title: "Đến tuổi nghỉ hưu"
   text: "Bạn đã đến tuổi được nghỉ theo quy định. Lương hưu đủ để sống, nhưng ngày nào cũng ở nhà thì bạn chưa biết mình có quen không."
-  when: 'occupation != "" && !retired && age >= retire_age && age < retire_age + 15 && (year <= 2075 && ((polity == "ussr" && year >= 1956) || (polity == "uk_gb_ireland" && year >= 1909) || polity == "uk_gb_ni" || polity == "russian_federation" || (polity == "usa" && year >= 1940) || (polity == "prc" && year >= 1951) || (polity in ["srv", "republic_of_india"] && year >= 1995) || (polity in ["french_third_republic", "vichy_france", "french_provisional_govt", "french_fourth_republic", "french_fifth_republic"] && year >= 1911)))'
+  when: 'occupation != "" && !retired && age >= retire_age && age < retire_age + 15 && pension'
   scene: [desk, day]
   weight: 10000
   once: true
@@ -44,7 +44,7 @@
   status: reviewed
   title: "Nghỉ hưu sớm"
   text: "Bạn có đủ tiền dành dụm để nghỉ sớm vài năm trước tuổi quy định. Lương hưu sẽ thấp hơn, nhưng thời gian là thứ không mua lại được."
-  when: 'occupation != "" && !retired && age >= early_age && age < retire_age && savings >= 1 && (year <= 2075 && ((polity == "ussr" && year >= 1956) || (polity == "uk_gb_ireland" && year >= 1909) || polity == "uk_gb_ni" || polity == "russian_federation" || (polity == "usa" && year >= 1940) || (polity == "prc" && year >= 1951) || (polity in ["srv", "republic_of_india"] && year >= 1995) || (polity in ["french_third_republic", "vichy_france", "french_provisional_govt", "french_fourth_republic", "french_fifth_republic"] && year >= 1911)))'
+  when: 'occupation != "" && !retired && age >= early_age && age < retire_age && savings >= 1 && pension'
   scene: [desk, day]
   weight: 30
   once: true
@@ -145,7 +145,7 @@
   status: reviewed
   title: "Hợp đồng không được gia hạn"
   text: "Nơi bạn làm việc báo sẽ không gia hạn hợp đồng nữa. Họ nói lời cảm ơn, nhưng chỗ của bạn đã có người khác."
-  when: 'occupation != "" && !retired && age >= 50 && age < retire_age + 5 && (year <= 2075 && ((polity == "ussr" && year >= 1956) || (polity == "uk_gb_ireland" && year >= 1909) || polity == "uk_gb_ni" || polity == "russian_federation" || (polity == "usa" && year >= 1940) || (polity == "prc" && year >= 1951) || (polity in ["srv", "republic_of_india"] && year >= 1995) || (polity in ["french_third_republic", "vichy_france", "french_provisional_govt", "french_fourth_republic", "french_fifth_republic"] && year >= 1911)))'
+  when: 'occupation != "" && !retired && age >= 50 && age < retire_age + 5 && pension'
   scene: [desk, day]
   weight: 3
   once: true
