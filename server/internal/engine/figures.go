@@ -121,7 +121,7 @@ func (f Figure) parentAt(year int) BirthParent {
 }
 
 func westernMarriage(territory string, year int, seed uint64) bool {
-	return (territory == "uk" || territory == "usa") && (year < 1970 || newRand(seed).IntN(4) != 0)
+	return (territory == "uk" || territory == "usa" || territory == "france") && (year < 1970 || newRand(seed).IntN(4) != 0)
 }
 
 func (f *Figure) takeSurname(surname string) {

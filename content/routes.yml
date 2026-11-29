@@ -38,6 +38,7 @@ routes:
     label: "Xin sang Anh làm việc"
     text: "Bạn gom giấy tờ, thư giới thiệu và tiền tàu xe để xin sang Anh làm việc."
     from:
+      france: [1973]
       india: [1948]
       usa: [1948]
       china: [1985]
@@ -51,6 +52,7 @@ routes:
     label: "Xin visa việc làm sang Mỹ"
     text: "Bạn chuẩn bị hồ sơ xin sang Mỹ làm việc, kèm bằng cấp và thư giới thiệu."
     from:
+      france: [1968]
       india: [1968]
       uk: [1968]
       china: [1980]
@@ -74,6 +76,7 @@ routes:
     label: "Sang Trung Quốc làm ăn hoặc dạy ngoại ngữ"
     text: "Bạn nghe tin ở Trung Quốc các thành phố ven biển đang cần người làm ăn và người dạy ngoại ngữ. Bạn bắt đầu tìm nơi nhận mình."
     from:
+      france: [1979]
       india: [1979]
       uk: [1979]
       usa: [1979]
@@ -88,6 +91,7 @@ routes:
     label: "Du học ở Mỹ"
     text: "Bạn nộp hồ sơ vào các trường ở Mỹ, kèm học bạ, thư giới thiệu và kết quả thi."
     from:
+      france: [1950]
       india: [1950]
       uk: [1950]
       china: [1979]
@@ -102,6 +106,7 @@ routes:
     label: "Du học ở Anh"
     text: "Bạn nộp hồ sơ vào các trường ở Anh, kèm học bạ, thư giới thiệu và kết quả thi."
     from:
+      france: [1973]
       india: [1948]
       usa: [1948]
       china: [1979]
@@ -128,6 +133,7 @@ routes:
     label: "Du học ở Trung Quốc"
     text: "Bạn nộp hồ sơ xin học ở một trường đại học Trung Quốc, học bổng hoặc tự túc."
     from:
+      france: [1979]
       india: [1979]
       uk: [1979]
       usa: [1979]
@@ -142,6 +148,7 @@ routes:
     label: "Kết hôn với người ở Mỹ"
     text: "Một người đang sống ở Mỹ ngỏ ý kết hôn với bạn. Hai bên làm hồ sơ bảo lãnh để bạn sang đó."
     from:
+      france: [1946]
       uk: [1946]
       india: [1970]
       china: [1980]
@@ -156,6 +163,7 @@ routes:
     label: "Kết hôn với người ở Anh"
     text: "Một người đang sống ở Anh ngỏ ý kết hôn với bạn. Hai bên làm hồ sơ bảo lãnh để bạn sang đó."
     from:
+      france: [1946]
       india: [1950]
       usa: [1946]
       china: [1980]
@@ -171,6 +179,7 @@ routes:
     label: "Mua vé tàu sang Mỹ tìm đất sống"
     text: "Bạn dành dụm đủ tiền mua một vé tàu hạng bét. Người làng đã sang trước gửi thư về, kèm một địa chỉ ở thành phố bên kia đại dương."
     from:
+      france: [1850, 1924]
       uk: [1850, 1924]
       russia: [1881, 1924]
       china: [1850, 1882]
@@ -185,6 +194,7 @@ routes:
     label: "Theo một hội truyền giáo sang Trung Quốc"
     text: "Một hội truyền giáo cần người dạy học và chữa bệnh ở Trung Quốc. Họ lo tiền tàu và chỗ ở, còn bạn hứa sẽ ở lại ít nhất vài năm."
     from:
+      france: [1850, 1949]
       uk: [1850, 1949]
       usa: [1850, 1949]
 
@@ -211,6 +221,7 @@ routes:
     label: "Sang các thương cảng Trung Quốc buôn bán"
     text: "Một hãng buôn ở Thượng Hải cần người giữ sổ sách và đi giao hàng. Lương cao gấp mấy lần ở nhà, nếu bạn chịu được cảnh xa xứ."
     from:
+      france: [1850, 1941]
       uk: [1850, 1941]
       usa: [1850, 1941]
 
@@ -285,6 +296,139 @@ routes:
     from:
       china: [1992]
 
+  # Routes into and out of France (France wave, T7). Sources: Pierre Brocheux and Daniel Hémery, Indochine, la
+  # colonisation ambiguë (2001); Kimloan Hill on the 1915-1919 recruitment of Indochinese workers and soldiers; Paul
+  # Bailey, Reform the People (1990, the Chinese work-study movement); Marc Raeff, Russia Abroad (1990, the White
+  # emigration); UN DESA International Migrant Stock 2020; INSEE, Immigrés et descendants d'immigrés (2023).
+  # See docs/data-sources.md.
+  # French officials, soldiers and settlers in Cochinchina, the colony of 1862, until the end of French rule.
+  - id: indochina_service
+    to: vietnam_south
+    kind: work
+    ages: [18, 45]
+    weight: 0.8
+    then: abroad_arrive
+    label: "Nhận một chân làm việc ở Nam Kỳ thuộc địa"
+    text: "Một sở ở Sài Gòn cần người sang làm thư ký, giám thị hoặc coi đồn điền. Họ trả tiền tàu và hứa lương gấp mấy lần ở nhà."
+    from:
+      france: [1862, 1954]
+
+  # French governesses and tutors in Russian noble and merchant houses, until the First World War.
+  - id: russia_governess
+    to: russia
+    kind: work
+    ages: [18, 40]
+    weight: 0.4
+    then: abroad_arrive
+    label: "Sang Nga dạy tiếng Pháp cho con một nhà quyền quý"
+    text: "Một gia đình giàu có ở Nga cần người dạy tiếng Pháp cho con. Họ gửi tiền đi đường kèm lá thư hứa chỗ ở và tiền công."
+    from:
+      france: [1850, 1914]
+
+  # French India (Pondichéry and the other comptoirs) until the de facto transfer of 1954.
+  - id: pondicherry_service
+    to: india
+    kind: work
+    ages: [18, 45]
+    weight: 0.3
+    then: abroad_arrive
+    label: "Sang làm việc ở Pondichéry"
+    text: "Thương điếm Pondichéry bên bờ biển Ấn Độ còn trống một chân thư ký. Người ta lo tiền tàu nếu bạn ký giao kèo nhiều năm."
+    from:
+      france: [1850, 1954]
+
+  # Workers and riflemen recruited in Indochina for the war factories and the rear of the front, 1915-1919.
+  - id: france_war_labour
+    to: france
+    kind: work
+    ages: [18, 40]
+    weight: 2
+    then: abroad_arrive
+    label: "Ghi tên đi lính thợ sang Pháp"
+    text: "Quan trên về làng tuyển người sang Pháp làm trong xưởng đạn và phục vụ sau mặt trận. Người ghi tên được ứng trước một khoản tiền cho gia đình."
+    from:
+      vietnam: [1915, 1919]
+
+  # Vietnamese students in France: under French rule, from the South until 1975, and again from the 1990s.
+  - id: study_france
+    to: france
+    kind: education
+    ages: [16, 35]
+    weight: 0.8
+    label: "Sang Pháp du học"
+    text: "Bạn gom học bạ, giấy khai sinh và tiền ăn học để xin vào một trường ở Pháp. Ai cũng dặn mang theo áo ấm."
+    from:
+      vietnam: { years: [1900], when: "year <= 1954 || polity == \"rvn\" || polity == \"state_of_vietnam\" || year >= 1990" }
+      china: [1979]
+      india: [1990]
+      russia: [1992]
+      usa: [1950]
+      uk: [1950]
+
+  # The Chinese work-study movement brought about 1,600 students to French factories and colleges in 1919-1921.
+  - id: france_work_study
+    to: france
+    kind: education
+    ages: [16, 28]
+    weight: 1.2
+    then: abroad_arrive
+    label: "Theo phong trào vừa làm vừa học sang Pháp"
+    text: "Hội học sinh sang Pháp đang tuyển người: ngày vào xưởng kiếm tiền, tối và ngày nghỉ đi học. Bạn dồn tiền mua vé tàu hạng tư."
+    from:
+      china: [1919, 1921]
+
+  # The Russian emigration after the Civil War; Paris became its capital in the 1920s (Nansen passports from 1922).
+  - id: russian_emigre_france
+    to: france
+    kind: resettlement
+    ages: [16, 120]
+    weight: 2
+    then: abroad_arrive
+    label: "Rời nước Nga sang Pháp lánh nạn"
+    text: "Bạn bán những gì còn bán được, xin một tấm giấy thông hành của người không quốc tịch rồi theo những người cùng cảnh sang Pháp."
+    from:
+      russia: [1919, 1930]
+
+  # Refugees from Vietnam resettled in France after 1975, with the Orderly Departure Programme from 1979.
+  - id: france_refugee
+    to: france
+    kind: resettlement
+    ages: [16, 120]
+    weight: 1.2
+    label: "Xin tị nạn và định cư ở Pháp"
+    text: "Bạn nộp hồ sơ xin được Pháp nhận định cư, kèm giấy tờ của người thân bên đó. Hồ sơ đi qua nhiều khâu, khâu nào cũng phải chờ."
+    from:
+      vietnam: [1975, 1990]
+
+  - id: france_work
+    to: france
+    kind: work
+    ages: [18, 55]
+    label: "Xin sang Pháp làm việc"
+    text: "Bạn chuẩn bị hồ sơ xin sang Pháp làm việc: bằng cấp đã dịch, hợp đồng của nơi nhận và vốn tiếng Pháp học vội."
+    from:
+      uk: [1973]
+      usa: [1946]
+      china: [1980]
+      india: [2000]
+      russia: [1992]
+      vietnam: [1990]
+
+  - id: marriage_france
+    to: france
+    kind: marriage
+    ages: [18, 50]
+    weight: 0.4
+    label: "Kết hôn với người ở Pháp"
+    text: "Một người đang sống ở Pháp ngỏ ý kết hôn với bạn. Hai bên làm hồ sơ để bạn sang đó theo diện vợ chồng."
+    from:
+      uk: [1946]
+      usa: [1946]
+      russia: [1990]
+      china: [1980]
+      india: [1980]
+      vietnam: [1990]
+
 # Flow index (0-1, rough) of migrants from an origin to a destination, by the first year of each span; the latest
 # span that has begun holds. A relative weight between pairs, not a count. Sources: UN DESA International Migrant
 # Stock 2020 (origin x destination, 1990-2020) for the recent spans; for earlier ones the national histories of each
@@ -293,31 +437,44 @@ routes:
 # Chinese Exclusion Act of 1882). See docs/data-sources.md.
 flows:
   vietnam:
+    france: { 1900: 0.15, 1915: 0.9, 1920: 0.2, 1946: 0.3, 1955: 0.15, 1975: 0.9, 1991: 0.3, 2010: 0.25 }
     russia: { 1955: 0.4, 1981: 0.9, 1992: 0.5, 2010: 0.2 }
     usa: { 1975: 1.0, 2000: 0.9 }
     uk: { 1990: 0.15, 2010: 0.2 }
     china: { 1991: 0.15 }
   china:
+    france: { 1919: 0.5, 1922: 0.05, 1950: 0.01, 1979: 0.1, 2000: 0.25 }
     usa: { 1850: 0.4, 1883: 0.02, 1909: 0.1, 1950: 0.02, 1979: 0.6, 2000: 1.0 }
     uk: { 1979: 0.3, 2000: 0.5 }
     russia: { 1950: 0.5, 1961: 0.05, 1990: 0.3 }
     vietnam_south: { 1850: 0.8, 1950: 0.05 }
   india:
+    france: { 1990: 0.03, 2000: 0.05 }
     uk: { 1870: 0.2, 1948: 1.0, 1971: 0.6, 2000: 0.7 }
     vietnam_south: { 1870: 0.2, 1955: 0.01 }
     usa: { 1965: 0.4, 1990: 1.0 }
     russia: { 1960: 0.05 }
     china: { 1979: 0.03 }
   russia:
+    france: { 1850: 0.05, 1919: 0.8, 1931: 0.1, 1945: 0.01, 1992: 0.15 }
     usa: { 1881: 0.8, 1925: 0.02, 1989: 0.6, 2000: 0.4 }
     uk: { 1992: 0.2 }
     china: { 1988: 0.05 }
   uk:
+    france: { 1850: 0.1, 1973: 0.3, 2000: 0.4, 2021: 0.2 }
     usa: { 1850: 1.0, 1950: 0.6 }
     china: { 1850: 0.1, 1950: 0.01, 1979: 0.05 }
     india: { 1850: 0.6, 1948: 0.05 }
     vietnam_south: { 2000: 0.05 }
   usa:
+    france: { 1850: 0.05, 1919: 0.15, 1946: 0.1 }
     uk: { 1946: 0.3 }
     china: { 1850: 0.1, 1950: 0.01, 1979: 0.05 }
     vietnam_south: { 2000: 0.08 }
+  france:
+    vietnam_south: { 1862: 0.4, 1955: 0.01 }
+    usa: { 1850: 0.15, 1925: 0.05, 1946: 0.2, 1990: 0.3 }
+    uk: { 1946: 0.05, 1973: 0.3, 2000: 0.6, 2021: 0.3 }
+    russia: { 1850: 0.08, 1915: 0.005, 1992: 0.02 }
+    india: { 1850: 0.04, 1955: 0.002 }
+    china: { 1850: 0.06, 1950: 0.005, 1979: 0.03 }

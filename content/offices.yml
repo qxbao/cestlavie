@@ -560,3 +560,109 @@ polities:
     army:
       - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
       - { id: brigadier, title: Chuẩn tướng, pay: 1.9, min_years: 4 }
+
+  # France. Women could stand for office from 1944; the head of government chaired the Council of Ministers under
+  # the Third and Fourth Republics. The Second Republic ended in the coup of 1851, the Fourth in the crisis of 1958.
+  - polity: french_second_republic
+    way: election
+    men_only: true
+    coup: true
+    politics:
+      - { id: mayor, title: Thị trưởng, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: deputy, title: Dân biểu Quốc hội, pay: 1.9, min_years: 1, term: 3 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 1 }
+      - { id: president, title: Tổng thống, pay: 3.8, min_years: 1, term: 4, terms: 1 }
+    army: &france_army_old
+      - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: brigade_general, title: Thiếu tướng, pay: 1.9, min_years: 2 }
+      - { id: division_general, title: Trung tướng, pay: 2.3, min_years: 2 }
+      - { id: marshal, title: Thống chế, pay: 2.8, min_years: 3 }
+  - polity: french_second_empire
+    way: court
+    men_only: true
+    politics:
+      - { id: prefect, title: Tỉnh trưởng, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: councillor_of_state, title: Ủy viên Hội đồng Nhà nước, pay: 1.9, min_years: 3 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 3 }
+      - { id: minister_of_state, title: Bộ trưởng Quốc vụ, pay: 3.2, min_years: 3 }
+    army: *france_army_old
+  - polity: french_third_republic
+    way: election
+    men_only: true
+    politics:
+      - { id: mayor, title: Thị trưởng, pay: 1.4, min_years: 0, price: 0.8, term: 6 }
+      - { id: deputy, title: Dân biểu Quốc hội, pay: 1.9, min_years: 2, term: 4 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: council_president, title: Chủ tịch Hội đồng Bộ trưởng, pay: 3.3, min_years: 2 }
+      - { id: president, title: Tổng thống, pay: 3.8, min_years: 2, term: 7 }
+    army: &france_army
+      - { id: colonel, title: Đại tá, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: brigade_general, title: Thiếu tướng, pay: 1.9, min_years: 3 }
+      - { id: division_general, title: Trung tướng, pay: 2.3, min_years: 3 }
+      - { id: army_general, title: Đại tướng, pay: 2.7, min_years: 3 }
+      - { id: chief_of_staff, title: Tổng Tham mưu trưởng, pay: 3.0, min_years: 3 }
+  - polity: vichy_france
+    way: appointment
+    men_only: true
+    politics:
+      - { id: prefect, title: Tỉnh trưởng, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 1 }
+      - { id: head_of_government, title: Thủ tướng, pay: 3.3, min_years: 1 }
+    army: *france_army
+  - polity: french_provisional_govt
+    way: appointment
+    politics:
+      - { id: prefect, title: Tỉnh trưởng, pay: 1.5, min_years: 0, price: 0.8 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 1 }
+      - { id: council_president, title: Chủ tịch Chính phủ lâm thời, pay: 3.6, min_years: 1 }
+    army: *france_army
+  - polity: french_fourth_republic
+    way: election
+    coup: true
+    follows: [french_provisional_govt]
+    politics:
+      - { id: mayor, title: Thị trưởng, pay: 1.4, min_years: 0, price: 0.8, term: 6 }
+      - { id: deputy, title: Dân biểu Quốc hội, pay: 1.9, min_years: 2, term: 5 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: council_president, title: Chủ tịch Hội đồng Bộ trưởng, pay: 3.3, min_years: 2 }
+      - { id: president, title: Tổng thống, pay: 3.8, min_years: 2, term: 7 }
+    army: *france_army
+    crossings:
+      - { from: army_general, to: council_president }
+  # Fifth Republic: the President's term was seven years until 2002, five after, and at most two in a row from 2008.
+  - polity: french_fifth_republic
+    to: 2001
+    way: election
+    follows: [french_fourth_republic]
+    politics:
+      - { id: mayor, title: Thị trưởng, pay: 1.4, min_years: 0, price: 1.0, term: 6 }
+      - { id: deputy, title: Dân biểu Quốc hội, pay: 1.9, min_years: 2, term: 5 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.3, min_years: 2 }
+      - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 7 }
+    army: *france_army
+    crossings: &france_crossings
+      - { from: army_general, to: president }
+  - polity: french_fifth_republic
+    from: 2002
+    to: 2007
+    way: election
+    politics:
+      - { id: mayor, title: Thị trưởng, pay: 1.4, min_years: 0, price: 1.0, term: 6 }
+      - { id: deputy, title: Dân biểu Quốc hội, pay: 1.9, min_years: 2, term: 5 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.3, min_years: 2 }
+      - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 5 }
+    army: *france_army
+    crossings: *france_crossings
+  - polity: french_fifth_republic
+    from: 2008
+    way: election
+    politics:
+      - { id: mayor, title: Thị trưởng, pay: 1.4, min_years: 0, price: 1.0, term: 6 }
+      - { id: deputy, title: Dân biểu Quốc hội, pay: 1.9, min_years: 2, term: 5 }
+      - { id: minister, title: Bộ trưởng, pay: 2.6, min_years: 2 }
+      - { id: prime_minister, title: Thủ tướng, pay: 3.3, min_years: 2 }
+      - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 5, terms: 2 }
+    army: *france_army
+    crossings: *france_crossings

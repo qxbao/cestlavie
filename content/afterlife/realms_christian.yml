@@ -19,6 +19,13 @@ realms:
       - { id: "par_visit_purgatory", name: "Xuống thăm các linh hồn đang thanh luyện", to: "purgatory" }
       - { id: "par_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: fr_paradise_vineyard
+        label: Một gia đình trồng nho êm ấm ở xứ Bourgogne
+        cost_text: Cái giá là cả nhà trông vào mưa nắng của từng mùa nho.
+        when: origin == "france"
+        years: [1950, 2075]
+        territories: [france]
+        start: { happiness: 4 }
       - &g_parish_north
         id: parish_north
         label: Một giáo xứ nghèo ở miền Bắc Việt Nam
@@ -63,6 +70,13 @@ realms:
       - { id: "pur_to_paradise", name: "Được dẫn vào Thiên Đàng", when: "soul.sin <= 15", to: "paradise" }
       - { id: "pur_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: fr_purgatory_parish
+        label: Một gia đình ngoan đạo ở một làng nhỏ xứ Bretagne
+        cost_text: Cái giá là những lời răn dạy và giờ lễ không được vắng mặt.
+        when: origin == "france"
+        years: [1850, 1960]
+        territories: [france]
+        start: { happiness: -1 }
       - &g_london_tenement
         id: london_tenement
         label: Một khu nhà trọ chật chội ở London
@@ -98,6 +112,13 @@ realms:
       - { id: "limbo_to_paradise", name: "Được ánh sáng nhận vào", when: "soul.grace >= 40", to: "paradise" }
       - { id: "limbo_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: fr_limbo_village
+        label: Một gia đình nông dân hiền lành ở miền Trung nước Pháp
+        cost_text: Cái giá là cái nghèo của đồng đất cằn.
+        when: origin == "france"
+        years: [1850, 1950]
+        territories: [france]
+        start: { money: -0.3 }
       - *g_parish_north
       - *g_ohio_farm
       - *g_blessed_town

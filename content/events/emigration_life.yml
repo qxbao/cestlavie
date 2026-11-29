@@ -171,6 +171,41 @@
           text: "Bạn thân với một người làm cùng sở. Nhờ họ chỉ vẽ, bạn vỡ ra bao chuyện không sách nào ghi."
           effects: { relations: 2 }
 
+- id: abroad_first_year_france
+  status: draft
+  title: "Những tháng đầu ở Pháp"
+  text: "Nước Pháp chạy theo giấy tờ: thẻ cư trú, sổ thuê nhà, dấu đóng của sở này sở kia. Bạn phải vừa tìm chỗ đứng vừa học cách nói chuyện với người ở đây."
+  when: "false"
+  still: 'facts.migrated == "france"'
+  scene: [western_street, day]
+  weight: 1
+  choices:
+    - id: language
+      label: "Đi học lớp tiếng Pháp buổi tối"
+      outcomes:
+        - weight: 3
+          text: "Cô giáo sửa cho bạn từng âm mũi. Đến mùa xuân, bạn đã tự hỏi đường và mặc cả được ở chợ."
+          skills: { scholarship: 2 }
+          effects: { relations: 1 }
+          odds:
+            - { when: 'temperament == "outgoing"', mult: 1.3, why: "bạn vốn cởi mở, dễ làm quen người quanh mình" }
+        - weight: 1
+          bad: true
+          text: "Làm cả ngày rồi đến lớp, bạn ngủ gục trên bàn. Mấy tháng trôi qua, bạn vẫn chỉ nói được dăm câu."
+          effects: { happiness: -2 }
+    - id: community
+      label: "Tìm đến những người đồng hương đã sang trước"
+      outcomes:
+        - weight: 2
+          text: "Người đồng hương chỉ cho bạn chỗ thuê nhà, chỗ làm và cả quán ăn có món quê. Bạn đỡ thấy mình lạc lõng."
+          effects: { relations: 2, money: 0.02 }
+        - weight: 1
+          bad: true
+          text: "Người đồng hương nhận lo giấy tờ giúp rồi đòi một khoản tiền công lớn hơn lời hứa."
+          effects: { money: -0.04, happiness: -2 }
+          odds:
+            - { when: 'facts.status_abroad == "irregular"', mult: 3, why: "bạn không có giấy tờ nên dễ bị ép giá" }
+
 - id: abroad_first_year_vietnam
   status: reviewed
   title: "Những tháng đầu ở miền Nam"

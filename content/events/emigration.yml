@@ -464,6 +464,100 @@
       odds:
         - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "china"', mult: 1000000, why: "bạn đi đoàn tụ với người thân ở Trung Quốc" }
     - weight: 1
+      text: "Sau gần một tháng trên tàu, bạn cập bến Sài Gòn giữa trưa nắng gắt. Người của sở đón bạn về một căn nhà có hiên rộng và chiếc quạt trần kêu lạch cạch."
+      effects: { money: 0.05, relations: -2, health: -1 }
+      move_to: vietnam_south
+      facts: { set_values: { migrated: vietnam_south, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_vietnam
+      odds:
+        - { when: 'facts.abroad_route == "indochina_service"', mult: 1000000, why: "sở thuộc địa đã lo giao kèo và tiền tàu cho bạn" }
+    - weight: 1
+      text: "Xe ngựa đưa bạn từ nhà ga về một dinh thự có tuyết phủ kín sân. Mấy đứa trẻ nấp sau cánh cửa, tò mò nhìn người thầy mới từ Pháp sang."
+      effects: { money: -0.02, relations: -2 }
+      move_to: russia
+      facts: { set_values: { migrated: russia, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_russia
+      odds:
+        - { when: 'facts.abroad_route == "russia_governess"', mult: 1000000, why: "gia đình bên Nga đã nhận bạn từ trước" }
+    - weight: 1
+      text: "Tàu thả neo ngoài khơi, thuyền nhỏ đưa bạn vào bờ biển Pondichéry. Những dãy phố vàng nhạt đứng thẳng hàng, nghe tiếng Pháp lẫn tiếng Tamil."
+      effects: { money: -0.02, relations: -2, health: -1 }
+      move_to: india
+      facts: { set_values: { migrated: india, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_india
+      odds:
+        - { when: 'facts.abroad_route == "pondicherry_service"', mult: 1000000, why: "thương điếm đã ký giao kèo với bạn" }
+    - weight: 1
+      text: "Sau nhiều tuần say sóng dưới khoang tàu, bạn lên bờ ở Marseille giữa mùa rét. Người ta phát cho bạn áo khoác, một con số ghi trên thẻ và chỗ ngủ trong một dãy lán gỗ."
+      effects: { money: 0.02, relations: -3, health: -2 }
+      move_to: france
+      facts: { set_values: { migrated: france, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_france
+      odds:
+        - { when: 'facts.abroad_route == "france_war_labour"', mult: 1000000, why: "bạn đi theo đợt tuyển lính thợ sang Pháp" }
+    - weight: 1
+      text: "Bạn đến Pháp vào đầu năm học, xách chiếc va li nặng sách vở. Căn phòng gác mái lạnh buốt, nhưng thư viện của trường mở cửa đến tận tối."
+      effects: { money: -0.25 }
+      move_to: france
+      facts: { set_values: { migrated: france, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_france
+      plan: { event: abroad_study_end, in_years: 4 }
+      odds:
+        - { when: 'facts.abroad_route == "study_france"', mult: 1000000, why: "bạn đi du học ở Pháp" }
+    - weight: 1
+      text: "Tàu cập Marseille sau hơn một tháng. Hội đưa bạn lên một thị trấn có nhà máy luyện kim: ban ngày bạn đứng máy, tối về ngồi học tiếng Pháp dưới ngọn đèn dầu."
+      effects: { money: -0.1, relations: -2 }
+      move_to: france
+      facts: { set_values: { migrated: france, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_france
+      odds:
+        - { when: 'facts.abroad_route == "france_work_study"', mult: 1000000, why: "hội vừa làm vừa học đã nhận bạn" }
+    - weight: 1
+      text: "Bạn đến Paris với một chiếc va li và tấm giấy thông hành của người không quốc tịch. Trong khu phố của những người Nga lưu vong, ai cũng từng là ai đó ở quê nhà."
+      effects: { money: -0.2, happiness: -2, relations: -2 }
+      move_to: france
+      facts: { set_values: { migrated: france, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_france
+      plan: { event: abroad_naturalisation, in_years: 8 }
+      odds:
+        - { when: 'facts.abroad_route == "russian_emigre_france"', mult: 1000000, why: "nước Pháp nhận người Nga lánh nạn" }
+    - weight: 1
+      text: "Sau những tháng chờ ở trại, bạn đáp chuyến bay xuống Paris. Một trung tâm đón tiếp xếp cho bạn chỗ ở tạm, lớp học tiếng Pháp và người dẫn đường đi làm giấy tờ."
+      effects: { money: -0.05, happiness: 2 }
+      move_to: france
+      facts: { set_values: { migrated: france, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_france
+      plan: { event: abroad_naturalisation, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "france_refugee"', mult: 1000000, why: "nước Pháp nhận bạn định cư theo diện tị nạn" }
+    - weight: 1
+      text: "Bạn đến Pháp với hợp đồng làm việc trong tay. Căn hộ thuê tạm nhỏ xíu, còn giấy tờ ở sở cảnh sát thì phải xếp hàng từ sáng sớm."
+      effects: { money: -0.15, relations: -2 }
+      move_to: france
+      facts: { set_values: { migrated: france, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_france
+      plan: { event: abroad_residence, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "france_work"', mult: 1000000, why: "bạn đi theo diện làm việc sang Pháp" }
+    - weight: 1
+      text: "Bạn sang Pháp theo diện vợ chồng. Người đón bạn ở ga giới thiệu bạn với cả nhà bên ấy qua một bữa ăn dài, mỗi món lại một chiếc đĩa mới."
+      effects: { money: -0.15, relations: 2 }
+      move_to: france
+      facts: { set_values: { migrated: france, status_abroad: spouse }, clear: [abroad_route] }
+      then: abroad_spouse_interview
+      plan: { event: abroad_residence, in_years: 3 }
+      odds:
+        - { when: 'facts.abroad_route == "marriage_france"', mult: 1000000, why: "bạn đi theo diện kết hôn sang Pháp" }
+    - weight: 1
+      text: "Người thân đón bạn ở sân bay rồi đưa về căn hộ của họ, nơi đã kê sẵn một chiếc giường gấp. Bữa tối có nồi phở nấu từ chiều."
+      effects: { money: -0.12, relations: 3 }
+      move_to: france
+      facts: { set_values: { migrated: france, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_france
+      plan: { event: abroad_naturalisation, in_years: 5 }
+      odds:
+        - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "france"', mult: 1000000, why: "bạn đi đoàn tụ với người thân ở Pháp" }
+    - weight: 1
       text: "Qua bao nhiêu đoạn đường và bao nhiêu lần đổi tay người dẫn, bạn cũng đặt chân lên đất Mỹ. Bạn không có giấy tờ, chỉ có một số điện thoại của người quen."
       effects: { money: -0.05, health: -3 }
       move_to: usa

@@ -18,6 +18,13 @@ realms:
       - { id: "bar_to_jahannam", name: "Bị đưa tới ngọn lửa", when: "soul.burden >= 60 && soul.iman < 45", to: "jahannam" }
       - { id: "bar_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: fr_barzakh_marseille
+        label: Một gia đình Hồi giáo ở Marseille
+        cost_text: Cái giá là những lần phải chứng tỏ mình thuộc về nơi này.
+        when: origin == "france"
+        years: [1960, 2075]
+        territories: [france]
+        start: { happiness: -1 }
       - &g_weaver
         id: ganges_weavers
         label: Một gia đình thợ dệt ở thung lũng sông Hằng
@@ -60,6 +67,13 @@ realms:
       - { id: "jan_to_barzakh", name: "Quay lại vùng chờ để đón người thân", to: "barzakh" }
       - { id: "jan_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: fr_jannah_family
+        label: Một đại gia đình Hồi giáo đầm ấm ở Lyon
+        cost_text: Cái giá là trách nhiệm với cả họ hàng đông đúc.
+        when: origin == "france"
+        years: [1980, 2075]
+        territories: [france]
+        start: { happiness: 3 }
       - *g_weaver
       - *g_tatar
       - *g_merchant
@@ -75,6 +89,13 @@ realms:
       - { id: "jah_up", name: "Được ân xá, bước ra khỏi lửa", when: "soul.burden <= 12", to: "barzakh" }
       - { id: "jah_gate", name: "Đến Cửa tái sinh", gate: true }
     gate_options:
+      - id: fr_jahannam_estate
+        label: Một gia đình nghèo ở một khu nhà tập thể ven Paris
+        cost_text: Cái giá là tuổi thơ giữa thất nghiệp và những con phố dễ sa ngã.
+        when: origin == "france"
+        years: [1970, 2075]
+        territories: [france]
+        start: { money: -0.5, happiness: -3 }
       - *g_weaver
       - *g_tatar
       - id: ruin_family
