@@ -1,0 +1,1054 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# draft, automatic everyday events (coverage: kind event): no choices, small effects, valid in any Territory and era.
+# Ids are auto_life_<stage>_<slug>; no modern objects, no place names, no family named without a guard.
+
+- id: auto_life_child_fever
+  status: draft
+  scene: [night]
+  title: "Cơn sốt qua đêm"
+  text: "Bạn nóng ran từ chiều, người lả đi và không muốn ăn gì."
+  when: "age >= 6 && age <= 12"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Sau một đêm đắp khăn ướt, sáng ra bạn thấy người nhẹ hẳn, đói cồn cào."
+      effects: { health: 1 }
+    - weight: 1
+      bad: true
+      text: "Cơn sốt kéo dài mấy hôm, bạn xanh xao và hay cáu gắt."
+      effects: { health: -2, happiness: -1 }
+
+- id: auto_life_child_lost_dog
+  status: draft
+  scene: [day]
+  title: "Con chó đi lạc"
+  text: "Con chó bạn quý bỗng biến mất suốt buổi sáng, bạn đi hết các ngõ để gọi tên nó."
+  when: "age >= 6 && age <= 12"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Chiều muộn nó tự về, bùn dính đầy chân, vẫy đuôi như chưa có chuyện gì."
+      effects: { happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Bạn tìm mãi không thấy, tối về ngồi lặng lẽ bên cửa."
+      effects: { happiness: -2 }
+
+- id: auto_life_child_neighbour_feast
+  status: draft
+  scene: [day]
+  title: "Tiệc cưới nhà hàng xóm"
+  text: "Nhà bên cạnh có đám cưới, nồi niêu bày kín sân, trẻ con chạy loanh quanh giữa các mâm."
+  when: "age >= 6 && age <= 12"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn được chia một phần xôi ngọt và cười đến mỏi miệng."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Bạn ăn quá nhiều, tối về đau bụng quặn lên."
+      effects: { health: -1, happiness: 1 }
+
+- id: auto_life_child_tree_fall
+  status: draft
+  scene: [day]
+  title: "Ngã từ trên cây"
+  text: "Bạn trèo lên cành cao để hái quả, đến lúc nhìn xuống thì chân đã run."
+  when: "age >= 6 && age <= 12"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Cành gãy, bạn rơi xuống đống rơm và chỉ trầy xước nhẹ."
+      effects: { health: -1, happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn ngã đau, mấy tuần sau đi vẫn tập tễnh."
+      effects: { health: -3 }
+
+- id: auto_life_child_puddle
+  status: draft
+  scene: [rain]
+  title: "Chơi dưới mưa"
+  text: "Cơn mưa rào bất chợt đổ xuống ngay khi bạn đang chơi ngoài sân."
+  when: "age >= 6 && age <= 12"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ướt sũng và cười vang, nhảy qua từng vũng nước."
+      effects: { happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Bạn hắt hơi suốt đêm vì dầm mưa quá lâu."
+      effects: { health: -1 }
+
+- id: auto_life_child_kite
+  status: draft
+  scene: [day]
+  title: "Chiếc diều đầu tiên"
+  text: "Bạn dán cho mình một chiếc diều từ giấy cũ và mấy nan tre."
+  when: "age >= 6 && age <= 12"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Diều lên cao đúng như mong đợi, cả đám trẻ đứng ngước nhìn."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Dây đứt giữa chừng, chiếc diều bay mất hút sau mái nhà."
+      effects: { happiness: -1 }
+
+- id: auto_life_child_first_friend
+  status: draft
+  scene: [day]
+  title: "Người bạn đầu tiên"
+  text: "Một đứa trẻ cùng tuổi chia cho bạn nửa quả ổi và hỏi bạn có muốn chơi chung không."
+  when: "age >= 6 && age <= 12"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Hai đứa thành bạn thân chỉ sau một buổi chiều."
+      effects: { relations: 2, happiness: 1 }
+
+- id: auto_life_child_lost_market
+  status: draft
+  scene: [market]
+  title: "Lạc giữa chợ"
+  text: "Giữa tiếng người ồn ã, bạn buông tay người dắt và chợt thấy mình đứng một mình."
+  when: "age >= 6 && age <= 12"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Một bà bán rau nhận ra bạn và dắt bạn về tận nhà."
+      effects: { relations: 1, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Bạn khóc nức nở cả buổi, phải rất lâu mới nguôi."
+      effects: { happiness: -2 }
+
+- id: auto_life_child_fruit_windfall
+  status: draft
+  scene: [autumn]
+  title: "Mưa quả chín"
+  text: "Một trận gió lớn làm rụng đầy quả chín xuống sân, cả xóm kéo ra nhặt."
+  when: "age >= 6 && age <= 12"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn nhặt đầy một rổ, ăn đến no và còn chia cho mọi người."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn ăn quả xanh vì thèm, đau bụng cả đêm."
+      effects: { health: -1 }
+
+- id: auto_life_child_old_tale
+  status: draft
+  scene: [night, hearth]
+  title: "Chuyện kể bên bếp"
+  text: "Tối đến, một người lớn tuổi trong xóm kể chuyện cũ bên bếp lửa, bọn trẻ ngồi sát vào nhau nghe."
+  when: "age >= 6 && age <= 12"
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn nghe say mê, và nhớ mãi một câu chuyện lạ."
+      effects: { knowledge: 1, happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Câu chuyện làm bạn sợ, đêm ấy bạn không dám ra ngoài một mình."
+      effects: { happiness: -1 }
+
+- id: auto_life_child_chilly_night
+  status: draft
+  scene: [night, winter]
+  title: "Đêm lạnh không ngủ"
+  text: "Trời trở lạnh bất ngờ, bạn co ro trong chăn mỏng mà mãi không chợp mắt được."
+  when: "age >= 6 && age <= 12"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn nằm nghe gió luồn qua vách, rồi ngủ thiếp đi lúc gần sáng."
+      effects: { health: -1 }
+    - weight: 1
+      bad: true
+      text: "Bạn thức trắng và hôm sau mệt lả."
+      effects: { health: -2, happiness: -1 }
+
+- id: auto_life_child_stray_kitten
+  status: draft
+  scene: [rain]
+  title: "Con mèo con lạc"
+  text: "Một con mèo con kêu thảm thiết dưới hiên nhà, lông ướt run rẩy."
+  when: "age >= 6 && age <= 12"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn bế nó vào, lau khô và cho ăn chút cháo. Nó quấn lấy bạn từ đó."
+      effects: { happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Bạn muốn giữ nó nhưng sáng hôm sau nó đã đi mất."
+      effects: { happiness: -1 }
+
+- id: auto_life_child_lost_coin
+  status: draft
+  scene: [day]
+  title: "Đồng xu nhặt được"
+  text: "Bạn nhặt được một đồng xu lăn dưới gầm bàn, sáng loáng trong lòng bàn tay."
+  when: "age >= 6 && age <= 12"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn mua một món quà vặt và chia cho các bạn cùng chơi."
+      effects: { happiness: 2, relations: 1, money: 0.01 }
+    - weight: 1
+      text: "Bạn giữ riêng cho mình, rồi cảm thấy hơi áy náy."
+      effects: { money: 0.01, happiness: -1 }
+
+- id: auto_life_child_river_swim
+  status: draft
+  scene: [summer]
+  title: "Tắm sông mùa hè"
+  text: "Trưa nắng gắt, cả đám trẻ rủ nhau ra bờ nước để thoát cái nóng."
+  when: "age >= 6 && age <= 12"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn bơi lội đến chiều, người mát rượi và da rám nắng."
+      effects: { happiness: 2, health: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị chuột rút giữa dòng, may có bạn kéo vào bờ kịp."
+      effects: { health: -1, relations: 1 }
+
+- id: auto_life_child_harvest_help
+  status: draft
+  scene: [autumn]
+  title: "Giúp mùa gặt"
+  text: "Đến mùa thu hoạch, ai cũng ra đồng và bạn được giao việc nhặt những bông sót."
+  when: "age >= 6 && age <= 12 && residence == \"rural\""
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Cuối ngày bạn mỏi nhừ nhưng được khen là đứa chịu khó."
+      effects: { relations: 1, health: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị cỏ cứa vào tay, rát suốt mấy hôm."
+      effects: { health: -1 }
+
+- id: auto_life_youth_old_friend_letter
+  status: draft
+  scene: [day]
+  title: "Thư của bạn cũ"
+  text: "Một lá thư gấp cẩn thận tới tay bạn, nét chữ quen thuộc của người bạn thuở nhỏ."
+  when: "age >= 13 && age <= 25"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đọc đi đọc lại, và viết thư trả lời ngay trong đêm."
+      effects: { relations: 2, happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Bạn nhận ra hai người đã đi quá xa nhau, và thấy hơi trống trải."
+      effects: { happiness: -1 }
+
+- id: auto_life_youth_market_quarrel
+  status: draft
+  scene: [market]
+  title: "Cãi vã giữa chợ"
+  text: "Một người bán hàng và khách to tiếng với nhau ngay trước mặt bạn, kéo cả dãy phố vây xem."
+  when: "age >= 13 && age <= 25"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng nhìn và rút ra vài điều về cách ăn nói của người đời."
+      effects: { knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị xô đẩy giữa đám đông, mất bình tĩnh cả buổi."
+      effects: { happiness: -1, health: -1 }
+
+- id: auto_life_youth_storm_tile
+  status: draft
+  scene: [rain, night]
+  title: "Gió bão làm bay mái"
+  text: "Cơn bão đêm qua làm vỡ mấy viên ngói, nước dột xuống đúng chỗ bạn nằm."
+  when: "age >= 13 && age <= 25"
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn dậy kê chậu hứng nước, sáng ra leo lên sửa lại mái."
+      effects: { relations: 1, money: -0.01 }
+    - weight: 1
+      bad: true
+      text: "Nước làm ướt hết đồ đạc, bạn mất công phơi giặt nhiều ngày."
+      effects: { money: -0.03, happiness: -1 }
+
+- id: auto_life_youth_first_wage
+  status: draft
+  scene: [day]
+  title: "Đồng lương đầu tiên"
+  text: "Sau những ngày làm lụng, bạn được trả công lần đầu bằng chính sức lao động của mình."
+  when: "age >= 13 && age <= 25"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn cầm tiền mà thấy tay mình hơi run, rồi mua một món đồ nhỏ tặng người bạn quý."
+      effects: { money: 0.03, happiness: 2, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị trả thấp hơn lời hứa, nhưng cũng đành nhận."
+      effects: { money: 0.01, happiness: -1 }
+
+- id: auto_life_youth_festival_night
+  status: draft
+  scene: [night, autumn]
+  title: "Đêm hội làng"
+  text: "Đêm hội nổi trống và thắp đèn, cả vùng kéo nhau đến, trai gái chuyện trò rôm rả."
+  when: "age >= 13 && age <= 25"
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đi hết các gian hàng và quen thêm vài người bạn mới."
+      effects: { relations: 2, happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị lạc nhóm và về một mình, hơi buồn."
+      effects: { happiness: -1 }
+
+- id: auto_life_youth_long_walk
+  status: draft
+  scene: [day]
+  title: "Đi bộ đường xa"
+  text: "Có việc phải đi một chặng dài, bạn lên đường từ tinh mơ."
+  when: "age >= 13 && age <= 25"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Đường vất vả nhưng bạn ngắm được nhiều cảnh mới lạ."
+      effects: { knowledge: 1, health: -1 }
+    - weight: 1
+      bad: true
+      text: "Giày đứt, bạn phải đi chân trần đoạn cuối."
+      effects: { health: -2 }
+
+- id: auto_life_youth_borrowed_book
+  status: draft
+  scene: [day]
+  title: "Cuốn sách mượn được"
+  text: "Một người quen cho bạn mượn cuốn sách đã sờn gáy, dặn phải giữ cẩn thận."
+  when: "age >= 13 && age <= 25"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn đọc hết trong mấy đêm, đầu óc mở ra thêm nhiều điều."
+      effects: { knowledge: 2 }
+    - weight: 1
+      bad: true
+      text: "Bạn làm rách một trang và phải xin lỗi mãi."
+      effects: { knowledge: 1, relations: -1 }
+
+- id: auto_life_youth_stranger_smile
+  status: draft
+  scene: [day]
+  title: "Một nụ cười thoáng qua"
+  text: "Bạn bắt gặp một người xa lạ mỉm cười với mình giữa đường, rồi họ đi mất."
+  when: "age >= 13 && age <= 25"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn nghĩ về nụ cười ấy suốt cả ngày."
+      effects: { happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Hóa ra họ cười với người đứng sau lưng bạn."
+      effects: { happiness: -1 }
+
+- id: auto_life_youth_slip_road
+  status: draft
+  scene: [rain]
+  title: "Trượt chân"
+  text: "Mặt đường trơn sau cơn mưa, bạn trượt chân ngã sõng soài trước mắt mọi người."
+  when: "age >= 13 && age <= 25"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đứng dậy phủi áo, cười trừ rồi đi tiếp."
+      effects: { happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị bong gân và phải chống gậy ít ngày."
+      effects: { health: -2 }
+
+- id: auto_life_youth_night_talk
+  status: draft
+  scene: [night]
+  title: "Đêm tâm sự"
+  text: "Bạn và một người bạn ngồi nói chuyện đến gần sáng, từ chuyện mai sau đến chuyện vặt vãnh."
+  when: "age >= 13 && age <= 25"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Hai người cùng thấy nhẹ lòng, và hiểu nhau hơn."
+      effects: { relations: 2, happiness: 1 }
+
+- id: auto_life_youth_borrowed_tool
+  status: draft
+  scene: [day]
+  title: "Món đồ đi mượn"
+  text: "Bạn mượn một dụng cụ của hàng xóm để sửa việc nhà và dùng mãi chưa trả."
+  when: "age >= 13 && age <= 25"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn mang trả kèm lời cảm ơn, hàng xóm vui vẻ biếu thêm ít rau."
+      effects: { relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn làm hỏng nó và phải bồi thường chút tiền."
+      effects: { money: -0.02, relations: -1 }
+
+- id: auto_life_youth_spring_walk
+  status: draft
+  scene: [spring, day]
+  title: "Ngày xuân dạo bước"
+  text: "Hoa nở khắp lối đi, bạn thong thả đi dạo mà không có việc gì phải vội."
+  when: "age >= 13 && age <= 25"
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn thấy lòng nhẹ bẫng, như vừa được nghỉ ngơi thật sự."
+      effects: { happiness: 2, health: 1 }
+
+- id: auto_life_youth_lost_purse
+  status: draft
+  scene: [market]
+  title: "Mất túi tiền"
+  text: "Sờ vào túi áo, bạn chợt hoảng vì chiếc túi nhỏ không còn ở đó."
+  when: "age >= 13 && age <= 25"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Một người nhặt được và trả lại bạn, vẫn còn nguyên."
+      effects: { relations: 1, happiness: 1 }
+    - weight: 2
+      bad: true
+      text: "Bạn tìm khắp nơi mà không thấy, tiếc mãi."
+      effects: { money: -0.03, happiness: -2 }
+
+- id: auto_life_youth_new_trick
+  status: draft
+  scene: [day]
+  title: "Học được mẹo mới"
+  text: "Một người thợ lớn tuổi chỉ cho bạn một mẹo làm việc mà bạn chưa từng biết."
+  when: "age >= 13 && age <= 25"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn làm thử và thấy nhanh tay hơn hẳn."
+      effects: { knowledge: 2 }
+    - weight: 1
+      bad: true
+      text: "Bạn làm chưa quen nên hỏng mất một mẻ."
+      effects: { knowledge: 1, money: -0.01 }
+
+- id: auto_life_youth_flooded_road
+  status: draft
+  scene: [rain]
+  title: "Đường ngập sau mưa"
+  text: "Mưa lớn nhiều ngày làm đường ngập lõm bõm, bạn phải lội để đi."
+  when: "age >= 13 && age <= 25"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn xắn quần lội qua, ướt nhưng chẳng sao."
+      effects: { happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị cảm lạnh sau chuyến lội nước ấy."
+      effects: { health: -2 }
+
+- id: auto_life_adult_good_harvest
+  status: draft
+  scene: [autumn]
+  title: "Năm được mùa"
+  text: "Năm nay trời thuận, vụ nào cũng trúng, cả vùng ai cũng tươi tỉnh."
+  when: "age >= 26 && age <= 60"
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Kho đầy hơn mọi năm, bạn có chút tiền dư để dành."
+      effects: { money: 0.04, happiness: 2 }
+    - weight: 1
+      text: "Được mùa nên giá rớt, bạn chỉ lãi chút ít."
+      effects: { money: 0.01, happiness: 1 }
+
+- id: auto_life_adult_bad_harvest
+  status: draft
+  scene: [summer]
+  title: "Mất mùa"
+  text: "Sâu bệnh và nắng hạn kéo dài, vụ này thu về chẳng được bao nhiêu."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      bad: true
+      text: "Bạn thắt lưng buộc bụng, chờ vụ sau."
+      effects: { money: -0.03, happiness: -2 }
+    - weight: 1
+      bad: true
+      text: "Bạn tìm thêm việc phụ nên cũng đủ qua mùa."
+      effects: { money: -0.01, health: -1 }
+
+- id: auto_life_adult_roof_leak
+  status: draft
+  scene: [rain]
+  title: "Mái nhà dột"
+  text: "Mùa mưa đến, mái nhà dột mấy chỗ và bạn phải lo sửa trước khi nước làm hỏng đồ đạc."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn tự trèo lên sửa, tốn ít công mà vẫn xong."
+      effects: { money: -0.01, health: -1 }
+    - weight: 1
+      bad: true
+      text: "Phải thuê thợ nên mất một khoản không nhỏ."
+      effects: { money: -0.04 }
+
+- id: auto_life_adult_neighbour_help
+  status: draft
+  scene: [day]
+  title: "Hàng xóm giúp tay"
+  text: "Việc nhà quá nhiều, bạn chưa kịp mở lời thì hàng xóm đã sang phụ giúp."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Việc xong sớm, và bạn mời họ bữa cơm đạm bạc."
+      effects: { relations: 2, happiness: 1 }
+
+- id: auto_life_adult_fever_work
+  status: draft
+  scene: [night]
+  title: "Ốm giữa mùa bận"
+  text: "Đúng lúc việc dồn dập thì bạn lên cơn sốt, phải nằm một chỗ mà lòng nóng như lửa."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Vài ngày nghỉ khiến bạn khỏi hẳn."
+      effects: { health: 1, money: -0.01 }
+    - weight: 1
+      bad: true
+      text: "Bạn gượng làm việc nên bệnh kéo dài hơn."
+      effects: { health: -3 }
+
+- id: auto_life_adult_sleepless
+  status: draft
+  scene: [night]
+  title: "Đêm trằn trọc"
+  text: "Bao nhiêu lo toan kéo về cùng lúc khiến bạn thức trắng đến sáng."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Sáng ra bạn mệt nhưng đã nghĩ ra được hướng giải quyết."
+      effects: { health: -1, knowledge: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn thấy nặng đầu cả ngày, làm gì cũng hỏng."
+      effects: { health: -2, happiness: -1 }
+
+- id: auto_life_adult_old_friend_visit
+  status: draft
+  scene: [day]
+  title: "Bạn cũ ghé chơi"
+  text: "Một người bạn lâu năm bất ngờ ghé qua nhà, tay xách theo chút quà quê."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Hai bên ngồi kể chuyện cũ đến khuya, cười mãi không dứt."
+      effects: { relations: 2, happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Câu chuyện cuối cùng quay về những người đã mất, hai bên ngồi lặng đi."
+      effects: { relations: 1, happiness: -1 }
+
+- id: auto_life_adult_market_deal
+  status: draft
+  scene: [market]
+  title: "Phiên chợ lời lãi"
+  text: "Hôm nay bạn mang hàng ra chợ và gặp một người mua rộng rãi."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn bán hết sớm, được giá hơn thường lệ."
+      effects: { money: 0.03, happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bán không trôi, đành hạ giá cho xong."
+      effects: { money: -0.01 }
+
+- id: auto_life_adult_wedding_gift
+  status: draft
+  scene: [day]
+  title: "Tiền mừng đám cưới"
+  text: "Người quen mời bạn dự đám cưới, và bạn phải cân nhắc mừng bao nhiêu cho phải đạo."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn dự tiệc vui vẻ, gặp lại nhiều người quen."
+      effects: { relations: 2, money: -0.01 }
+    - weight: 1
+      text: "Khoản mừng làm bạn túng tiêu cả tháng."
+      effects: { money: -0.03, relations: 1 }
+
+- id: auto_life_adult_storm_night
+  status: draft
+  scene: [rain, night]
+  title: "Đêm bão"
+  text: "Gió giật mạnh đến mức bạn không chợp mắt nổi, nghe cây đổ ầm ầm ngoài vườn."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Sáng ra nhà vẫn yên, chỉ vườn tược tan hoang."
+      effects: { money: -0.01, happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Cây đổ đè hỏng một góc mái, phải mất tiền sửa."
+      effects: { money: -0.04, happiness: -2 }
+
+- id: auto_life_adult_windfall_fruit
+  status: draft
+  scene: [summer]
+  title: "Cây trái sai quả"
+  text: "Cây trong vườn năm nay sai trĩu, ăn không hết."
+  when: "age >= 26 && age <= 60"
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn mang biếu hàng xóm và đem bán bớt, thêm chút thu nhập."
+      effects: { money: 0.02, relations: 1, happiness: 1 }
+
+- id: auto_life_adult_lost_tool
+  status: draft
+  scene: [day]
+  title: "Mất món đồ nghề"
+  text: "Bạn tìm khắp nơi mà không thấy món đồ nghề quen tay đâu cả."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Hóa ra nó nằm sau đống đồ cũ, bạn bật cười."
+      effects: { happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Mãi không thấy, bạn phải sắm cái mới."
+      effects: { money: -0.03, happiness: -1 }
+
+- id: auto_life_adult_quiet_dawn
+  status: draft
+  scene: [spring, day]
+  title: "Buổi sáng yên tĩnh"
+  text: "Hôm nay bạn dậy sớm, ngồi uống nước bên hiên khi cả xóm còn ngủ."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Một buổi sáng bình yên hiếm có làm bạn thấy đầu óc sáng ra."
+      effects: { happiness: 2, health: 1 }
+
+- id: auto_life_adult_heavy_lifting
+  status: draft
+  scene: [day]
+  title: "Vác nặng quá sức"
+  text: "Một việc gấp buộc bạn phải khiêng vác nhiều hơn sức mình."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn mỏi nhừ nhưng xong việc, được người ta nể."
+      effects: { health: -1, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị đau lưng, nằm nghỉ mất mấy ngày."
+      effects: { health: -3 }
+
+- id: auto_life_adult_village_gossip
+  status: draft
+  scene: [day]
+  title: "Lời đồn trong xóm"
+  text: "Một lời bàn tán về bạn lan nhanh khắp xóm mà bạn chẳng biết bắt nguồn từ đâu."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Chuyện qua nhanh và chẳng ai còn nhắc tới."
+      effects: { happiness: -1 }
+    - weight: 1
+      bad: true
+      text: "Lời đồn làm bạn bị nhìn bằng con mắt khác một thời gian."
+      effects: { relations: -2, happiness: -1 }
+
+- id: auto_life_adult_small_debt
+  status: draft
+  scene: [day]
+  title: "Món nợ nhỏ được trả"
+  text: "Một người quen bất ngờ mang đến khoản tiền đã vay bạn từ lâu, bạn gần như quên mất."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn nhận lại tiền kèm lời cảm ơn chân thành."
+      effects: { money: 0.03, relations: 1 }
+    - weight: 1
+      text: "Họ chỉ trả được một nửa, hẹn khi khác."
+      effects: { money: 0.01 }
+
+- id: auto_life_adult_cold_snap
+  status: draft
+  scene: [winter]
+  title: "Đợt rét đậm"
+  text: "Cái rét kéo dài nhiều ngày khiến cả vùng co ro, củi cũng mau cạn."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn gom đủ củi ấm, quây quần bên bếp cùng hàng xóm."
+      effects: { health: -1, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị nhiễm lạnh nặng và phải nằm mấy ngày."
+      effects: { health: -3, money: -0.01 }
+
+- id: auto_life_adult_lucky_find
+  status: draft
+  scene: [day]
+  title: "Nhặt được của rơi"
+  text: "Trên đường đi làm, bạn thấy một món đồ rơi bên vệ đường, còn khá mới."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn tìm được người mất đồ và trả lại, họ cảm ơn rối rít."
+      effects: { relations: 2, happiness: 1 }
+    - weight: 1
+      text: "Bạn bán lại được chút tiền nhưng thấy chưa yên lòng."
+      effects: { money: 0.02, happiness: -1 }
+
+- id: auto_life_adult_feast_cook
+  status: draft
+  scene: [hearth, day]
+  title: "Lo cỗ ngày lễ"
+  text: "Dịp lễ đến, bạn tất bật lo cỗ bàn từ sáng sớm."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Mâm cỗ xong đúng giờ và ai cũng khen ngon."
+      effects: { happiness: 2, relations: 1 }
+    - weight: 1
+      text: "Bạn mệt rã rời sau ngày lo liệu."
+      effects: { health: -1, relations: 1 }
+
+- id: auto_life_adult_night_guest
+  status: draft
+  scene: [night]
+  title: "Người lạ xin nghỉ nhờ"
+  text: "Một người đi đường xin ngủ nhờ một đêm vì trời đã tối, bạn dè dặt nhìn họ."
+  when: "age >= 26 && age <= 60"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Họ kể bạn nghe nhiều chuyện nơi xa rồi lên đường từ sáng sớm."
+      effects: { knowledge: 1, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Sáng ra bạn phát hiện mất chút đồ lặt vặt."
+      effects: { money: -0.02, happiness: -1 }
+
+- id: auto_life_old_joint_ache
+  status: draft
+  scene: [rain]
+  title: "Đau khớp khi trở trời"
+  text: "Mỗi lần trời đổi gió, đầu gối bạn lại âm ỉ nhức."
+  when: "age >= 61"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn xoa chút dầu nóng, ngồi nghỉ rồi cũng đỡ."
+      effects: { health: -1 }
+    - weight: 1
+      bad: true
+      text: "Cơn đau kéo dài, bạn phải bỏ dở nhiều việc."
+      effects: { health: -2, happiness: -1 }
+
+- id: auto_life_old_old_letter
+  status: draft
+  scene: [day]
+  title: "Lá thư cũ tìm thấy"
+  text: "Dọn đồ đạc, bạn tìm thấy một lá thư đã ố vàng từ nhiều năm trước."
+  when: "age >= 61"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ngồi đọc rất lâu, nhớ lại bao chuyện tưởng đã quên."
+      effects: { happiness: 1, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Đọc xong, nỗi nhớ về những người đã đi xa làm bạn nặng lòng."
+      effects: { happiness: -2 }
+
+- id: auto_life_old_kids_visit
+  status: draft
+  scene: [day]
+  title: "Bọn trẻ ghé chơi"
+  text: "Đám trẻ trong xóm chạy sang nhà bạn nghe kể chuyện ngày xưa."
+  when: "age >= 61"
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn kể đến khản giọng và thấy lòng ấm áp lạ lùng."
+      effects: { happiness: 3, relations: 2 }
+
+- id: auto_life_old_long_nap
+  status: draft
+  scene: [day]
+  title: "Giấc ngủ chiều"
+  text: "Bạn ngồi dưới hiên rồi thiếp đi lúc nào không hay, nắng đã ngả bóng khi tỉnh lại."
+  when: "age >= 61"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Giấc ngủ ngắn làm bạn khoan khoái cả buổi tối."
+      effects: { health: 1, happiness: 1 }
+
+- id: auto_life_old_memory_slip
+  status: draft
+  scene: [day]
+  title: "Quên mất vài điều"
+  text: "Bạn đứng giữa nhà mà không nhớ mình định lấy gì, mãi lâu sau mới nhớ ra."
+  when: "age >= 61"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn bật cười và tự nhủ rằng ai rồi cũng có lúc thế."
+      effects: { happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn lo lắng, sợ trí nhớ mình sa sút theo năm tháng."
+      effects: { happiness: -2 }
+
+- id: auto_life_old_garden_tending
+  status: draft
+  scene: [spring, day]
+  title: "Chăm vườn buổi sớm"
+  text: "Sáng sớm bạn ra vườn tỉa cành, tưới rau, nghe tiếng chim hót."
+  when: "age >= 61"
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Mùi đất ẩm làm bạn thấy dễ chịu, người cũng khỏe ra."
+      effects: { health: 1, happiness: 2 }
+
+- id: auto_life_old_cold_night
+  status: draft
+  scene: [night, winter]
+  title: "Đêm rét thức giấc"
+  text: "Cái lạnh khiến bạn tỉnh giấc giữa đêm, nằm nghe gió lùa."
+  when: "age >= 61"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Bạn đắp thêm chăn rồi ngủ lại sau một lúc lâu."
+      effects: { health: -1 }
+    - weight: 1
+      bad: true
+      text: "Bạn ho dai dẳng cả tuần sau đêm ấy."
+      effects: { health: -3 }
+
+- id: auto_life_old_step_stumble
+  status: draft
+  scene: [day]
+  title: "Vấp bậc cửa"
+  text: "Bạn bước vội qua bậc cửa và vấp, người loạng choạng."
+  when: "age >= 61"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "May có người đỡ kịp, bạn chỉ giật mình."
+      effects: { relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn ngã và đau ê ẩm mấy tuần liền."
+      effects: { health: -4 }
+
+- id: auto_life_old_old_friend_gone
+  status: draft
+  scene: [day]
+  title: "Tin một người bạn cũ"
+  text: "Bạn nghe tin một người bạn lâu năm đã đi xa không về nữa."
+  when: "age >= 61"
+  weight: 2
+  once: true
+  outcomes:
+    - weight: 2
+      bad: true
+      text: "Bạn ngồi lặng lẽ nhớ lại những ngày cùng nhau."
+      effects: { happiness: -2, relations: 1 }
+    - weight: 1
+      text: "Bạn nghĩ thật lâu rồi tự nhủ phải sống cho trọn những ngày còn lại."
+      effects: { happiness: -1, knowledge: 1 }
+
+- id: auto_life_old_neighbour_soup
+  status: draft
+  scene: [day]
+  title: "Bát canh hàng xóm"
+  text: "Một người hàng xóm sang đưa bát canh còn nóng hổi vì thấy bạn mấy hôm nay ít ra ngoài."
+  when: "age >= 61"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ăn hết sạch và thấy có người nhớ đến mình thật ấm lòng."
+      effects: { health: 1, relations: 2, happiness: 1 }
+
+- id: auto_life_old_bargain_market
+  status: draft
+  scene: [market]
+  title: "Mặc cả ngoài chợ"
+  text: "Bạn ra chợ như mọi bận và mặc cả với người bán quen mặt."
+  when: "age >= 61"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Hai bên cười xòa và bạn được bớt chút ít."
+      effects: { money: 0.01, relations: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn bị tính nhầm giá mà không để ý."
+      effects: { money: -0.01 }
+
+- id: auto_life_old_harvest_remember
+  status: draft
+  scene: [autumn]
+  title: "Nhớ mùa gặt xưa"
+  text: "Ngắm cánh đồng vàng, bạn nhớ những mùa gặt tuổi trẻ khi còn khỏe và đông người."
+  when: "age >= 61 && residence == \"rural\""
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn mỉm cười, thấy năm tháng trôi qua không uổng."
+      effects: { happiness: 2 }
+
+- id: auto_life_old_storm_visit
+  status: draft
+  scene: [rain]
+  title: "Bão ghé qua"
+  text: "Cơn bão làm tốc mái và đổ hàng rào, bạn đứng nhìn mà chẳng đủ sức tự sửa."
+  when: "age >= 61"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 2
+      text: "Hàng xóm kéo nhau sang dựng lại giúp bạn."
+      effects: { relations: 2, happiness: 1 }
+    - weight: 1
+      bad: true
+      text: "Bạn phải bỏ tiền thuê người sửa."
+      effects: { money: -0.03, happiness: -1 }
+
+- id: auto_life_old_stroll_sun
+  status: draft
+  scene: [spring, day]
+  title: "Đi dạo nắng sớm"
+  text: "Bạn chậm rãi đi một vòng quanh xóm, chào từng người một."
+  when: "age >= 61"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bước chân tuy chậm nhưng bạn thấy mình còn vui và còn khỏe."
+      effects: { health: 1, relations: 1, happiness: 1 }
+
+- id: auto_life_old_old_song
+  status: draft
+  scene: [night]
+  title: "Bài hát ngày xưa"
+  text: "Từ xa vọng lại một điệu hát bạn thuộc từ thuở trẻ, bạn lẩm nhẩm theo."
+  when: "age >= 61"
+  weight: 1
+  once: true
+  outcomes:
+    - weight: 3
+      text: "Bạn ngồi nghe đến hết bài, mắt hơi cay."
+      effects: { happiness: 2 }
+    - weight: 1
+      bad: true
+      text: "Điệu hát gợi nhớ nhiều người đã khuất, lòng bạn chùng xuống."
+      effects: { happiness: -1 }
