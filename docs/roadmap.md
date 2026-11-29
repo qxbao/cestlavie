@@ -8,19 +8,10 @@ Effort weight is a relative size estimate (1 ≈ one medium Bint ticket), not ho
 
 ## Current work
 
-Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-29, after the job-search rework and the fixture migration.
+Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-29, after the balance gates passed on main and the known limits were re-checked.
 
 **In flight**
 - Phase 9c UI redesign (ADR 0010, `docs/ui-design.md`): run directly with parallel subagents, not through Bint, at the user's request. It covers the landing, birth, play screen (Life and Afterlife), death sequence and Chronicle, plus the effect-hint and income-rank engine additions.
-
-- The five ADR 0012 arcs are merged on main: Pursuit picker (Life and Afterlife), love & family, schooling, emigration, Cơ nghiệp + Spend mechanics. `make check` passes, in 48 s. The slow balance gate fails on merged main and a content retune is in flight on a worktree:
-  - pacing is 1.88–1.97 years per card on nine Pursuits;
-  - corrupt and con are no longer below their bright pairs in the worst decile, and con's median is 112% of trade's;
-  - 76% of gang Lives are never caught.
-- Browser check (a Soviet Life born in 1921) found two gaps:
-  - A poor Soviet child met no school card. The fix is in the retune.
-  - No 1941–45 war card was drawn, because the arc cards crowd out the history cards. Big historical events must reach every Life they touch; this belongs to ADR 0013 Q12.
-- Check speed landed: `make check` ~70 s → 33–48 s.
 
 **Done on 2026-11-29 (after wave 2)**
 - Souls: at most 8 running per account, delete, outdated Souls frozen with "Đầu thai lại"; names instead of numbers.
@@ -31,70 +22,57 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 **Next**
 - New units go through their `add-*` skill (`docs/workflow.md`, "Adding a new unit"): Faith/Cosmology, Territory, emigration route, Occupation, Pursuit, World Line scenario, Life-fact arc, engine feature. Tier 0–2 of `docs/content-plan.md` are done as draft except C1 and C3; the balance gates are run once at the end of the content waves (user decision).
 - Content after MVP is ranked unit by unit in `docs/content-plan.md` (tiers, gates, Territory and Cosmology rankings). Tier 0 is merged: three more Ásatrú Conversions, Judgment rules that reach circles 1, 2 and 4 (new Deed `infidelity`), and a thin Judaism Cosmology (Gehinnom, Gan Eden, Sheol), all draft.
-- Balance tuning (step 3 of the final pass), measured 2026-11-29 on a 32-core machine. Fixed: the proof-path run (48 s quiet, 100+ s when the machine is busy; about 16 ms of CPU per Life), the proof-path tails, Lineage P90 (Family-Pursuit Lives answer the love arc forward; arranged-match weights 12 → 24), `migration_1954` (weight 1 → 8; `salience: major` was tried and breaks the golden seed search). Gate measures changed (2026-11-29, user decision): the Afterlife-vs-Life card gate counts drawn cards only (quest-line steps are reported apart, so Afterlife drawn cards are 16 against 24, 0.67×, close to the 0.65 floor); pacing (`TestPursuitPacing`, `TestPhase9PacingGoal`) uses `YearsPerRandomCard`, which leaves out major, brief and planned cards; the after-death gate measures Norse on its own cohort (8000 Souls born in the UK in 1900-1960 who join the Ásatrú Conversion: 84 dark and 102 bright Role holders); reachability seekers aim for a Realm of the Cosmology that judged them; the proof-path cohort is 1500 Lives per path (40 s on 4 cores) but at that size two assertions are noise-bound and fail on seed 1 (corrupt worst-decile gap 0.73 against the 1.0 floor, gang never caught 71% against 70%): needs a decision (looser bounds or a longer time budget).
+- Balance tuning (step 3 of the final pass), measured 2026-11-29 on a 32-core machine. Fixed: the proof-path run (48 s quiet, 100+ s when the machine is busy; about 16 ms of CPU per Life), the proof-path tails, Lineage P90 (Family-Pursuit Lives answer the love arc forward; arranged-match weights 12 → 24), `migration_1954` (weight 1 → 8; `salience: major` was tried and breaks the golden seed search). Gate measures changed (2026-11-29, user decision): the Afterlife-vs-Life card gate counts drawn cards only (quest-line steps are reported apart, so Afterlife drawn cards are 16 against 24, 0.67×, close to the 0.65 floor); pacing (`TestPursuitPacing`, `TestPhase9PacingGoal`) uses `YearsPerRandomCard`, which leaves out major, brief and planned cards; the after-death gate measures Norse on its own cohort (8000 Souls born in the UK in 1900-1960 who join the Ásatrú Conversion: 84 dark and 102 bright Role holders); reachability seekers aim for a Realm of the Cosmology that judged them; the proof-path cohort is 1500 Lives per path (40 s on 4 cores) and after the dark-path retune (98aac2ad) every assertion passes, including the corrupt worst-decile gap and the gang catch rate that were noise-bound before.
 - Second wave from 1in8b's update notes (ADR 0013, `docs/reference/1in8b-update-notes.md`): stats fade, repetition control, household context, illness arcs, the material world by era, then arc extensions, late life and debt, friends and kin, UI, safety (assisted dying is a choice where legal) and a Vietnamese history wave.
 
-**Final pass after wave 2** (in this order)
-1. Fix the 46 contentlint wording findings (`cd tools && go run ./contentlint -wording ../content`). Also fix the two probes that still expect old card counts (history notes ~300 vs 411, Abrahamic/Norse ~150 vs 464), and the three Norse cards that name a deity without `sensitive`.
-2. ~~Re-pin every seed-pinned test~~ Done by ADR 0014: the skipped tests run on the fixture catalogue (`server/internal/engine/testdata/fixture`) or search seeds (`seedsearch.First`); `make golden` regenerates the golden replay and its fingerprint. The same pass fixed "Có con?" (`love_child_ask`), which only ~17% of married Lives met: the wedding now plans it two years on.
-3. Tune balance once (pacing, dark vs bright, gang catch rate), starting from the saved retune patch: `event_chance` 0.39, dark-path tails, and the Soviet primary-school fix.
-4. Browser-check every wave-2 feature, then update the `content-coverage` skill (`.agents/skills/content-coverage`) with catalogs for the new systems.
+**Final pass after wave 2**: done on 2026-11-29. The wording lint is clean, seed-pinned tests run on fixtures or seed search (ADR 0014), the balance retune landed (5b18cbaa, then the dark-path retune merged in 98aac2ad), defining history events reach every Life they touch (`salience: major`, 4258ac11), and the content-coverage skill covers the new systems (1e513b48).
 
-**Known limits (backlog, from wave 2)**
+**Known limits (backlog, from wave 2; re-checked 2026-11-29)**
 - **Love and family**
-  - Cohabiting partners cannot have children, because the child hook needs a spouse.
-  - There is no marriage-length condition, so the higher divorce risk in the first ten years is missing.
-  - The extension wave added 22 cards and 14 Moments against a target of 40–50.
+  - The extension waves added 30 cards and 22 Moments (`love_family_ext`, `love_family_w3`); check them against the arc target in `docs/content-plan.md`.
 - **Schooling**
-  - `school_exam_giveup` may fire for a Life that passed by another route.
-  - Unaffordable paths do not yet show greyed out with the amount still missing.
+  - `school_exam_giveup` (`schooling_return.yml`) is guarded by `edu`, `dropped_out`, `field` and `in_school`; whether a Life that passed by another route can still meet it is unmeasured (needs a seed-search probe).
+  - An unaffordable Spend row is dimmed with "Chưa đủ tiền" but does not say how much is missing.
 - **Repetition**
-  - A year counts as "busy" before its decision card is drawn.
+  - A year counts as "busy" before its decision card is drawn (`drawMoments` runs before `pickEvent`).
   - `seen_weight` covers Life cards only, not Afterlife events and Moments.
 - **Household**
   - `in_school` is a heuristic with no explicit enrolment fact.
-  - `in_care` has no cards that set it yet (`in_prison` and `in_service` are played since ADR 0015).
 - **Illness**
   - Intensive care is not gated on wealth and often causes debt.
-  - The `early` lines of stroke and dementia are never used.
+  - Stroke and dementia are not `screenable`, so their `early` lines are never used.
   - Figures have no illness state, so grief is softened by age rather than by illness.
 - **Material world**
   - Owned appliances are not yet shown in the money panel.
-  - No-electricity gating covers Moments only, not events.
-  - The 0.3 inflation threshold misses India 1941–44.
+  - No-electricity gating (`home_has`) covers 27 Moments but only one event.
+  - The 0.3 inflation threshold misses India 1941–44 (about +28% a year).
 - **Friends and kin**
-  - The fade of parents and siblings after the Life leaves home needs its pace checked in the balance pass.
+  - The fade of parents and siblings after the Life leaves home has no gate; its pace is unmeasured.
 - **Late life**
   - `retire_early` is rare, because it needs 6 years of savings.
-  - `retire_forced_health` was not seen in 300 probes.
+  - How often `retire_forced_health` fires is unmeasured (it was not seen in 300 probes).
 - **UI**
   - The "Nhìn lại" child lines have no occupation or grandchildren, since child Lives are not simulated.
   - The Spend second tap matches row ids by pattern; replace it with a content flag.
 - **Safety**
-  - Every help-line number is unverified, and mental-health and sexual-violence lines are missing for China, Russia, Vietnam and India.
+  - Every help-line number is unverified. Mental-health lines are missing for China, Russia and Vietnam, and sexual-violence lines for China, Russia, Vietnam and India.
   - The US assisted-dying shares are estimates.
   - The survivor-grief wording has no suicide content to attach to.
-  - The military hazing line is untagged.
   - The welcome contract dropped the "no sexual content with minors, no real-life instructions" line; decide whether to restore it.
 - **Vietnam history**
-  - These brief figures need a source check: the 1975 currency exchange, the April 1975 evacuation count, the Soviet contract-worker numbers and the HO departures.
-  - The re-education summons cards are rare.
-  - Only one land-reform card is `salience: major`.
+  - These brief figures need a human source check: the 1975 currency exchange, the April 1975 evacuation count, the Soviet contract-worker numbers and the HO departures.
+  - The re-education summons cards are major but reach only Lives aged 20–55 with a military, civil or power background.
+  - Each northern bucket has one major land-reform card; the others are ordinary.
 - **Emigration, Cơ nghiệp, work (arc extensions part B)**
   - A nurse who holds only `nursing_certificate` has no way to re-earn the licence abroad, because the certificate has no field fact.
   - Parents have no stored trade, so a business taken over from a parent picks its trade from weighted outcomes.
   - `business: {open}` skips silently when the stakes are full or private trade is banned, so the card text can promise a business that never opens.
-  - `migration_1954` (weight 1) is drowned in the 1954 northern catalogue: about 1 Life in 2,500 meets it, far below the share of the North that went South.
-- **Balance (2026-11-29, after the c1–c3 and wave-gaps content and the dark-path retune, 98aac2ad)**
-  - `make balance-gates` passes on main: pacing, Afterlife card ratio, dark/bright medians and spreads, Afterlife reach.
-  - Christian circle_2 is reached by only a few sampled Souls (2/32 at `event_chance` 0.395), so its reach gate depends on seed luck.
-  - Legacy Happiness sits near 51 on every path (stats fade).
-  - Lineage is 0 at P90, because the simulator rarely marries.
-  - The corrupt Wealth median is about 1.
-  - Artist pacing is borderline at 2.01.
-- **Browser check 2026-11-29**: all seven findings are fixed: names vs parents, the household caption, the rural scene, the death lines, remembrance, auto mode at death and Abiding, and the menu switch name (2b20ea23, 62900198, 6ba02bd4, 8d095dfc).
+  - `migration_1954` is now weight 8; the share of northern Lives that meet it is unmeasured.
+- **Balance** (`make balance-gates` passes on main, 2026-11-29)
+  - Christian circle_2 is reached by only a few sampled Souls (2/32 at `event_chance` 0.395); the gate only asks that it is reached once.
+  - Legacy Happiness medians sit at 46–53 on every path (stats fade); no gate asks for more.
+  - Artist and daily-life pacing sit near the 2.0 floor (1.97–2.02 at n = 300); the 1000-Life gate passes.
 - **Engine and data**
-  - All new content is draft and needs the AI pass plus human review.
   - Saves strand when content changes (the Phase 10 policy is still open).
 
 **Recently landed**
