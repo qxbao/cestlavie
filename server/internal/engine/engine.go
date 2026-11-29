@@ -244,18 +244,21 @@ type Life struct {
 	credentials     map[string]bool
 	credentialYear  int
 	focus           string
-	facts           map[string]string // Life facts: a flag holds "true", a fact with values its value (ADR 0012)
-	factEnvCache    map[string]any
-	careCost        careCostCache  // the care_cost env map of one Territory and year (see latelife.go)
-	factYear        map[string]int // the year each set fact last changed, for `fact_age` in the stat adaptation
-	factsDirty      bool           // the facts changed since the last Year snapshot
-	plans           []plan
-	gentle          bool            // "Bớt cảnh nặng": heavy-tagged cards and Moments are never drawn (safety.go)
-	finalYear       *Year           // the year of a death by choice, kept until the client asks for it (Soul.advance)
-	illnessSince    int             // the year the active illness arc began
-	chronicHidden   map[string]bool // chronic conditions the Life has but does not know yet
-	homeEpoch       int             // the number of homes the Life has had before this one (see home.go)
-	home            homeCache       // the home of the last year asked for
+	// resolvingFocus is set while a conditional Focus reads its environment, which then leaves `focus` empty:
+	// the env's Focus is the active one, and finding it is what that condition decides.
+	resolvingFocus bool
+	facts          map[string]string // Life facts: a flag holds "true", a fact with values its value (ADR 0012)
+	factEnvCache   map[string]any
+	careCost       careCostCache  // the care_cost env map of one Territory and year (see latelife.go)
+	factYear       map[string]int // the year each set fact last changed, for `fact_age` in the stat adaptation
+	factsDirty     bool           // the facts changed since the last Year snapshot
+	plans          []plan
+	gentle         bool            // "Bớt cảnh nặng": heavy-tagged cards and Moments are never drawn (safety.go)
+	finalYear      *Year           // the year of a death by choice, kept until the client asks for it (Soul.advance)
+	illnessSince   int             // the year the active illness arc began
+	chronicHidden  map[string]bool // chronic conditions the Life has but does not know yet
+	homeEpoch      int             // the number of homes the Life has had before this one (see home.go)
+	home           homeCache       // the home of the last year asked for
 }
 
 // Start begins a new Life. The zero Birth draws the year (uniformly over the World range) and

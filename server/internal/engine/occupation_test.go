@@ -88,6 +88,13 @@ func TestFocusReplay(t *testing.T) {
 	if len(focusIDs(child)) < 4 {
 		t.Fatalf("an 8-year-old is offered too few Focus: %v", focusIDs(child))
 	}
+	// "study" is conditional: its condition reads an env whose Focus is the one it is deciding (a stack overflow once).
+	if err := child.SetFocus(child.Year()-1, "study"); err != nil {
+		t.Fatal(err)
+	}
+	if got := child.Advance(); len(got) == 0 || got[0].Work.Focus != "study" {
+		t.Fatal("the study Focus must shape the following year")
+	}
 }
 
 func sortedCopy(s []string) []string { s = slices.Clone(s); slices.Sort(s); return s }

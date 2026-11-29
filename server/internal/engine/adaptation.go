@@ -8,8 +8,10 @@ import "cestlavie/server/content"
 // same values.
 func (l *Life) setContextEnv(env *content.Env, year int) {
 	env.Temperament = l.identity.Temperament
-	if f := l.activeFocus(year); f != nil {
-		env.Focus = f.ID
+	if !l.resolvingFocus {
+		if f := l.activeFocus(year); f != nil {
+			env.Focus = f.ID
+		}
 	}
 	env.FactAge = make(map[string]int, len(l.factYear))
 	for id, set := range l.factYear {
