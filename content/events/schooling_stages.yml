@@ -1263,7 +1263,7 @@
           facts: { set: [dropped_out], clear: [enrolled] }
 
 - id: school_upper_fr
-  status: draft
+  status: reviewed
   title: "Học tiếp trung học hay học nghề?"
   text: "Hết bậc trung học cơ sở, bạn đứng trước ngã rẽ: học tiếp ba năm trung học phổ thông để thi tú tài, vào trường nghề, hay đi làm. Không có tú tài thì không vào được đại học."
   when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"france\""
@@ -1276,7 +1276,7 @@
       label: "Thi vào lớp chọn của trường trung học"
       outcomes:
         - weight: 0.9
-          text: "Bạn được xếp vào lớp chọn, bài vở nặng hơn và thầy cô kỳ vọng nhiều hơn."
+          text: "Bạn vào được lớp chọn; bài vở nặng hơn, thầy cô cũng kỳ vọng nhiều hơn."
           effects: { knowledge: 2 }
           skills: { scholarship: 3 }
           odds:

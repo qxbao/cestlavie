@@ -523,7 +523,7 @@ spends:
     title: "Ôn thi công chức"
     text: "Bạn dành một năm ôn đề, mượn sách cũ và hỏi người đã đỗ trước."
     hint: "Miễn phí. Năm sau bạn sẽ ngồi vào phòng thi, và chỉ thi được đến một độ tuổi nhất định. Có đỗ mới lên được viên chức."
-    status: draft
+    status: reviewed
     scene: [desk]
     when: 'age >= 18 && age <= 34 && !facts.civil_pass && !retired && ((territory startsWith "vietnam" && year >= 1946) || (territory == "china" && year >= 1994) || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || territory == "france")'
     price: 0
@@ -600,7 +600,7 @@ spends:
     title: "Xin bố mẹ cho học thêm, luyện thi"
     text: "Bố mẹ dành dụm cho bạn đi học thêm. Tối nào bạn cũng ôn bài và giải đề cho kỳ thi sắp tới."
     hint: "Bố mẹ trả tiền nếu nhà đủ sức. Tri thức tăng; kỳ thi vào trường trên dễ đỗ hơn khi Tri thức từ 45 trở lên."
-    status: draft
+    status: reviewed
     scene: [desk]
     when: 'age >= 12 && age <= 21 && alive.mother + alive.father > 0 && !facts.dropped_out && !in_prison && (in_school || (facts.edu == "upper" && facts.field == ""))'
     price: 0.06

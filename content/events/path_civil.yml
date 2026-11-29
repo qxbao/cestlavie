@@ -52,7 +52,7 @@
             - { when: "gdp >= 10", mult: 1.5, why: kỳ thi được giám sát nghiêm ngặt }
 
 - id: civil_exam_state
-  status: draft
+  status: reviewed
   title: Kỳ thi tuyển công chức
   text: Nhà nước mở kỳ thi tuyển dụng. Nhiều người trông vào đó để đổi đời.
   when: year >= 1920 && year < 1980 && age >= 14 && age <= 50
@@ -81,7 +81,7 @@
       label: Tìm cách gian lận trong phòng thi
       outcomes:
         - weight: 2
-          text: Bạn qua mặt được giám khảo, trót lọt đỗ đạt.
+          text: Bạn qua mặt được giám khảo, trót lọt trúng tuyển.
           effects: { power: 8, renown: 2 }
           skills: { deception: 2 }
           deeds: [fraud, bribery]
@@ -91,14 +91,14 @@
             - { when: "skills.deception >= 30", mult: 2.0, why: mánh khóe tinh vi }
         - weight: 2
           bad: true
-          text: Bạn bị bắt quả tang ngay tại chỗ, tiếng tăm tiêu tan.
+          text: Bạn bị bắt quả tang tại phòng thi, tiếng tăm tiêu tan.
           effects: { renown: -10, heat: 12, happiness: -3 }
           deeds: [fraud, bribery]
           odds:
             - { when: "gdp >= 10", mult: 1.5, why: kỳ thi được giám sát nghiêm ngặt }
 
 - id: civil_exam_ranks
-  status: draft
+  status: reviewed
   title: Kỳ sát hạch vào ngạch
   text: Muốn chen chân vào ngạch viên chức, bạn phải vượt qua kỳ sát hạch khắt khe.
   when: 'year < 1920 && age >= 14 && age <= 50 && !(territory startsWith "vietnam") && (territory != "china" || year >= 1906)'
@@ -107,7 +107,7 @@
   choices: *civil_exam_modern_choices
 
 - id: civil_exam_modern
-  status: draft
+  status: reviewed
   title: Thi tuyển công chức
   text: Cả ngàn bộ hồ sơ chen vào vài chỉ tiêu ít ỏi. Bạn nắm một suất dự thi.
   when: year >= 1980 && age >= 16 && age <= 55
