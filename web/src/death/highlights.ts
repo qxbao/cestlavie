@@ -42,6 +42,14 @@ interface Candidate {
   kind: MomentKind;
 }
 
+/** Turning points of a Life outweigh a big swing of the stats: a wedding, a child, a business opened or lost, a
+ *  degree, an Office, a move abroad, the death of someone close. Matched on the card or ledger line's event id. */
+const TURNING = /^(love_(propose|wedding|child)|figure_child|business_(closed|trouble)|biz:|invest:\d+:business|school_.*graduation|school_college|milestone_(18|retired|job_lost)|office|major_|hist_.*major|abroad_|emigr|migration|job_promotion|arrest|prison)/;
+const turning = (year: Year, decision?: string) =>
+  (decision && TURNING.test(decision)) || year.entries.some((e) => TURNING.test(e.eventId) || CLOSE_DEATH.test(e.text)) ? 25 : 0;
+/** The death of a parent, a child or the partner (the ledger lines of content/life.yml figures.texts.death_as). */
+const CLOSE_DEATH = /^(Mẹ bạn|Cha bạn|Con bạn), .* qua đời|người đồng hành với bạn, qua đời/;
+
 function candidateOf(item: FeedItem & { kind: "year" }, shareable: (entry: Entry) => boolean, outcome?: Entry[]): Candidate | undefined {
   const { year } = item;
   const entry = strongest(year, shareable);
@@ -51,7 +59,8 @@ function candidateOf(item: FeedItem & { kind: "year" }, shareable: (entry: Entry
   const taken = decision ? outcome?.find((e) => e.text.trim() && shareable(e)) : undefined;
   const shown = taken ?? entry;
   const hardship = year.entries.reduce((sum, e) => sum + loss(e), 0);
-  const score = year.entries.reduce((sum, e) => sum + magnitude(e), 0) + (decision ? 8 : 0) + (taken ? magnitude(taken) : 0);
+  const score = year.entries.reduce((sum, e) => sum + magnitude(e), 0) + (decision ? 8 : 0) + (taken ? magnitude(taken) : 0) +
+    turning(year, decision?.eventId);
   const kind: MomentKind = decision ? "choice" : hardship <= -12 ? "hardship" : "milestone";
   return { year, entry, score, line: shown.text.trim(), kicker: decision?.title || shown.title || strings.kinds[kind], kind };
 }

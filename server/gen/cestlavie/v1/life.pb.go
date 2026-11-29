@@ -1225,6 +1225,7 @@ type BusinessHolding struct {
 	Stage         string                 `protobuf:"bytes,10,opt,name=stage,proto3" json:"stage,omitempty"`      // the name of its size
 	Tone          string                 `protobuf:"bytes,11,opt,name=tone,proto3" json:"tone,omitempty"`        // "good" or "hard" after a year of either
 	Actions       []*BusinessAction      `protobuf:"bytes,12,rep,name=actions,proto3" json:"actions,omitempty"`
+	Trouble       bool                   `protobuf:"varint,13,opt,name=trouble,proto3" json:"trouble,omitempty"` // a failed closure roll: one more in a row closes it
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1341,6 +1342,13 @@ func (x *BusinessHolding) GetActions() []*BusinessAction {
 		return x.Actions
 	}
 	return nil
+}
+
+func (x *BusinessHolding) GetTrouble() bool {
+	if x != nil {
+		return x.Trouble
+	}
+	return false
 }
 
 // Something the player can do with a running business; submit choice_id with Choose.
@@ -8019,7 +8027,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x1c\n" +
 	"\ttransport\x18\x03 \x01(\tR\ttransport\x12\x14\n" +
-	"\x05value\x18\x04 \x01(\x01R\x05value\"\xbe\x02\n" +
+	"\x05value\x18\x04 \x01(\x01R\x05value\"\xd8\x02\n" +
 	"\x0fBusinessHolding\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +
 	"\x05title\x18\x02 \x01(\tR\x05title\x12\x12\n" +
@@ -8034,7 +8042,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x05stage\x18\n" +
 	" \x01(\tR\x05stage\x12\x12\n" +
 	"\x04tone\x18\v \x01(\tR\x04tone\x126\n" +
-	"\aactions\x18\f \x03(\v2\x1c.cestlavie.v1.BusinessActionR\aactions\"\xb8\x01\n" +
+	"\aactions\x18\f \x03(\v2\x1c.cestlavie.v1.BusinessActionR\aactions\x12\x18\n" +
+	"\atrouble\x18\r \x01(\bR\atrouble\"\xb8\x01\n" +
 	"\x0eBusinessAction\x12\x12\n" +
 	"\x04verb\x18\x01 \x01(\tR\x04verb\x12\x1b\n" +
 	"\tchoice_id\x18\x02 \x01(\tR\bchoiceId\x12\x14\n" +

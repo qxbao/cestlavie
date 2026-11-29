@@ -150,6 +150,7 @@ export function BusinessCard({ businesses, maxStakes, unit, factor, busy, onActi
                 <h3 className="font-medium">{business.title}</h3>
                 <p className="text-xs text-fg-2">{business.stage}</p>
                 {business.dark && <p className="text-xs tone-money">{v.darkBusiness}</p>}
+                {business.trouble && <p className="text-xs font-semibold tone-hardship">{v.businessTrouble}</p>}
                 {business.tone && (
                   <p className={`text-xs ${business.tone === "good" ? "tone-fortune" : "tone-hardship"}`}>
                     {business.tone === "good" ? v.businessGood : v.businessHard}
@@ -167,7 +168,7 @@ export function BusinessCard({ businesses, maxStakes, unit, factor, busy, onActi
                 </dl>
                 {business.pledged > 0 && <p className="mt-1 text-xs text-fg-2">{v.businessPledged}</p>}
                 {(business.actions ?? []).length > 0 && (
-                  <details className="mt-2">
+                  <details className="mt-2" open>
                     <summary className="cursor-pointer select-none text-xs text-fg-2">{v.businessActions}</summary>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {(business.actions ?? []).map((action) => {

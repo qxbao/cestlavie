@@ -10,7 +10,7 @@ import { ShareLifeButton } from "../ShareLifeButton";
 import { FactsPanel, HistoryNotesSwitch, LifeMap, SidePanelLayout, SurvivalCurve } from "../SidePanels";
 import { SpendDialog } from "../SpendDialog";
 import type { LifeRun } from "../useLifeRun";
-import { RealmStatBars, LegacyPanel, SkillBars, StatBars } from "./bars";
+import { DeedsPanel, RealmStatBars, LegacyPanel, SkillBars, StatBars } from "./bars";
 import { DecisionCard, Scene } from "./DecisionCard";
 import { Feed } from "./Feed";
 import { Hud } from "./Hud";
@@ -185,6 +185,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
               age={age} year={year} realmYear={inAfterlife ? age : undefined} unit={moneyUnit} onChoose={investmentCard ? run.spend : run.choose} />
           )}
           {run.scene && run.stage === "judgment" && life.legacy && <LegacyPanel legacy={life.legacy} />}
+          {run.scene && run.stage === "judgment" && <DeedsPanel deeds={life.deeds ?? []} />}
           {work && (
             <div className={`panel px-4 py-3 max-lg:order-2 ${active === "feed" ? "" : "hidden lg:block"}`}>
               <FocusChips work={work} age={age} place={place} auto={run.auto} locked={!!investmentCard} pending={run.pendingFocus} onFocus={run.setFocus} />

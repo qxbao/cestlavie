@@ -908,7 +908,7 @@ func amountPB(real, factor float64) *pb.MoneyAmount {
 
 func businessPB(b engine.BusinessHolding, factor float64) *pb.BusinessHolding {
 	out := &pb.BusinessHolding{Id: b.ID, Title: b.Title, Dark: b.Dark, Size: int32(b.Size), Value: b.Value, LastProfit: b.LastProfit,
-		Staff: int32(b.Staff), Years: int32(b.Years), Pledged: b.Pledged, Stage: b.Stage, Tone: b.Tone}
+		Staff: int32(b.Staff), Years: int32(b.Years), Pledged: b.Pledged, Stage: b.Stage, Tone: b.Tone, Trouble: b.Trouble}
 	for _, a := range b.Actions {
 		out.Actions = append(out.Actions, &pb.BusinessAction{Verb: a.Verb, ChoiceId: a.ChoiceID, Title: a.Title,
 			Amount: amountPB(a.Amount, factor), Gain: a.Gain, Enabled: a.Enabled})

@@ -198,7 +198,8 @@ type Setting = { old: Scenery; modern: Scenery; water?: boolean };
 export const settings: Readonly<Record<string, Setting>> & { village: Setting } = {
   village: {
     old: [[15, 87, tree], [50, 88, cottage], [106, 90, cottage], [190, 83, tree], [249, 90, cottage], [79, 101, oilLantern]],
-    modern: [[15, 87, tree], [249, 81, tower], [48, 87, shop], [103, 88, cottage], [197, 85, tree], [77, 98, streetLamp]],
+    // A village of the modern era has brick houses and a shop, never a tower block or a street lamp.
+    modern: [[15, 87, tree], [249, 88, cottage], [48, 87, shop], [103, 88, cottage], [197, 85, tree], [160, 89, cottage]],
   },
   city: {
     old: [[19, 90, shop], [48, 86, rowhouse], [78, 88, rowhouse], [142, 86, shop], [219, 88, rowhouse], [249, 86, shop], [110, 97, oilLantern]],
@@ -207,7 +208,7 @@ export const settings: Readonly<Record<string, Setting>> & { village: Setting } 
   stilt_house: {
     water: true,
     old: [[43, 91, stilt], [132, 87, stilt], [190, 85, tree], [245, 91, stilt], [14, 102, reeds], [86, 115, ferry], [269, 116, reeds]],
-    modern: [[193, 79, tower], [222, 88, tower], [43, 91, stilt], [129, 88, shop], [245, 91, stilt], [14, 106, reeds], [188, 120, ferry], [166, 99, streetLamp]],
+    modern: [[190, 85, tree], [43, 91, stilt], [129, 88, shop], [245, 91, stilt], [14, 106, reeds], [188, 120, ferry]],
   },
   western_street: {
     old: [[19, 86, rowhouse], [44, 87, rowhouse], [80, 89, rowhouse], [193, 87, rowhouse], [222, 88, rowhouse], [249, 86, rowhouse], [109, 96, oilLantern], [179, 98, oilLantern]],

@@ -269,6 +269,7 @@ export const vi = {
     businessGood: "Năm qua khấm khá",
     businessHard: "Năm qua khó khăn",
     businessActions: "Thao tác",
+    businessTrouble: "Đang gặp khó: năm tới không khá lên thì có thể phải đóng cửa.",
     businessConfirm: "Chắc chắn? Bấm lần nữa để xác nhận.",
     spendConfirm: "Bấm lần nữa để xác nhận",
     spendWorking: "Đang xử lý…",
@@ -413,6 +414,14 @@ export const vi = {
   },
   skillsTitle: "Kỹ năng",
   legacyTitle: "Di sản",
+  deedsTitle: "Những việc đã ghi lại",
+  deedsNote: "Mỗi tôn giáo cân những việc này theo cách riêng.",
+  deeds: {
+    theft: "Trộm cắp", bribery: "Hối lộ", violence: "Bạo lực", fraud: "Lừa gạt", charity: "Làm việc thiện",
+    devotion: "Việc đạo", study: "Học hành", trade: "Buôn bán", service: "Giúp đời", baptism: "Chịu phép rửa",
+    gambling: "Cờ bạc", assisted_dying: "Trợ tử", infidelity: "Ngoại tình", coup: "Đảo chính",
+    purge_rival: "Thanh trừng đối thủ", vote_buying: "Chạy chức, mua phiếu", honest_service: "Làm quan thanh liêm",
+  } as Record<string, string>,
 } as const;
 
 /** Looks an id up in one of the label groups, falling back to the id itself. */

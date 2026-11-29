@@ -147,6 +147,24 @@ function ModalBody({ label: name, lacquer, onKeyDown, onAside, children }: {
   useLayoutEffect(() => {
     setHost(marker.current?.closest(".game-shell") ?? document.body);
   }, []);
+  // The number keys answer the card even after a click elsewhere (a speed button) took the focus away from it.
+  const keys = useRef(onKeyDown);
+  useEffect(() => {
+    keys.current = onKeyDown;
+  }, [onKeyDown]);
+  useEffect(() => {
+    const away = (event: globalThis.KeyboardEvent) => {
+      const target = event.target as HTMLElement | null;
+      if (backdrop.current?.contains(target) || target?.closest("input, textarea, select, [contenteditable=true], dialog")) return;
+      keys.current({
+        key: event.key, repeat: event.repeat, altKey: event.altKey, ctrlKey: event.ctrlKey, metaKey: event.metaKey,
+        shiftKey: event.shiftKey, defaultPrevented: event.defaultPrevented, nativeEvent: event,
+        preventDefault: () => event.preventDefault(),
+      } as unknown as KeyboardEvent<HTMLElement>);
+    };
+    window.addEventListener("keydown", away);
+    return () => window.removeEventListener("keydown", away);
+  }, []);
   useEffect(() => {
     const node = backdrop.current;
     if (!node || !host) return;

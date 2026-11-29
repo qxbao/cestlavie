@@ -96,7 +96,15 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
               <Icon name="options" />{landingText.options.title}
             </button>
             <WelcomeNote />
-            {full && <p id="landing-full" className="hero-note w-full text-sm text-eggshell">{landingText.souls.full(max)}</p>}
+            {full && (
+              <p id="landing-full" className="hero-note w-full text-sm text-eggshell">
+                {landingText.souls.full(max)}{" "}
+                <a href="#landing-continue" className="underline" onClick={(event) => {
+                  event.preventDefault();
+                  document.getElementById("landing-continue")?.scrollIntoView({ behavior: "smooth", block: "start" });
+                }}>{landingText.souls.toList}</a>
+              </p>
+            )}
           </div>
         </Hero>
         {error && <Notice floating>{playerError(error, vi.lifeActionFailed)}</Notice>}

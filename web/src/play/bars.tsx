@@ -143,6 +143,25 @@ export function SkillBars({ skills }: { skills: Record<string, number> }) {
   );
 }
 
+/** The Deeds the Life recorded, counted by kind, shown at Judgment beside the Legacy (ADR 0002: neutral records the
+ *  Faith interprets). */
+export function DeedsPanel({ deeds }: { deeds: readonly { kind: string }[] }) {
+  const counts = new Map<string, number>();
+  for (const d of deeds) counts.set(d.kind, (counts.get(d.kind) ?? 0) + 1);
+  if (counts.size === 0) return null;
+  return (
+    <section aria-label={vi.deedsTitle} className="panel p-4 text-left">
+      <h2 className="panel-title"><Icon name="legacy" className="panel-icon" />{vi.deedsTitle}</h2>
+      <ul className="mt-2 flex flex-wrap gap-2 text-sm">
+        {[...counts].sort((a, b) => b[1] - a[1]).map(([kind, n]) => (
+          <li key={kind} className="spend-pill">{vi.deeds[kind] ?? kind} × {n}</li>
+        ))}
+      </ul>
+      <p className="mt-2 text-xs text-fg-2">{vi.deedsNote}</p>
+    </section>
+  );
+}
+
 export function LegacyPanel({ legacy }: { legacy: Legacy }) {
   const axes: [keyof typeof vi.legacy, number][] = [
     ["wealth", legacy.wealth],

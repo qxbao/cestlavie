@@ -10,6 +10,7 @@ export const landingText = {
   continueHint: "Những linh hồn chưa bước trọn con đường.",
   souls: {
     full: (max: number) => `Bạn đã có ${max} Linh hồn đang dở. Xóa bớt một Linh hồn để bắt đầu Linh hồn mới.`,
+    toList: "Xem danh sách Linh hồn",
     count: (n: number, max: number) => `${n}/${max} Linh hồn`,
     remove: "Xóa",
     removeTitle: (name: string) => `Xóa Linh hồn của ${name}?`,

@@ -43,6 +43,7 @@ type BusinessHolding struct {
 	Pledged    float64 // a loan pledged on the business
 	Stage      string  // the name of its size: a small shop, a company, a leading firm
 	Tone       string  // "good" or "hard" after a year of either, else ""
+	Trouble    bool    // a failed closure roll last year: a second one in a row closes the business
 	Actions    []BusinessAction
 }
 
@@ -125,7 +126,6 @@ type ownedBusiness struct {
 	def       content.Business
 	stake     float64
 	lossYears int
-	trouble   bool // a failed closure roll last year: a second one in a row closes the business
 	BusinessHolding
 }
 

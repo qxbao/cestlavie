@@ -536,13 +536,13 @@ func (l *Life) advanceBusinesses() []Entry {
 			}
 		}
 		failed := random.Float64() < l.closureRisk(b)
-		if failed && b.Years > 1 && !b.trouble && len(r.Trouble) > 0 {
+		if failed && b.Years > 1 && !b.Trouble && len(r.Trouble) > 0 {
 			// A first failed roll is a warning: one more year to turn things round or to sell.
-			b.trouble, failed = true, false
+			b.Trouble, failed = true, false
 			entries = append(entries, Entry{EventID: "business_trouble", Title: b.Title, Text: l.bizLine(r.Trouble, b.Title, 4),
 				Kind: KindSystem, Tone: content.ToneHard})
-		} else if !failed && b.trouble {
-			b.trouble = false
+		} else if !failed && b.Trouble {
+			b.Trouble = false
 			if len(r.Recovered) > 0 {
 				entries = append(entries, Entry{EventID: "business_recovered", Title: b.Title, Text: l.bizLine(r.Recovered, b.Title, 5),
 					Kind: KindSystem, Tone: content.ToneGood})
