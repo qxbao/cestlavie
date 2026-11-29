@@ -257,6 +257,7 @@ export const vi = {
     businessActions: "Thao tác",
     businessConfirm: "Chắc chắn? Bấm lần nữa để xác nhận.",
     spendConfirm: "Bấm lần nữa để xác nhận",
+    spendWorking: "Đang xử lý…",
     businessStakes: (held: number, max: number) => `Đang giữ ${held} trong tối đa ${max} cơ nghiệp`,
     darkBusiness: "Làm ăn ngầm: Hiềm nghi tăng mỗi năm và có thể bị khám xét",
     auto: "Tự động",

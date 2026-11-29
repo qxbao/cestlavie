@@ -95,12 +95,14 @@ function Marks({ option }: { option: Option }) {
   );
 }
 
-function Row({ group, unit, busy, asking, onSpend }: {
+function Row({ group, unit, busy, asking, working, onSpend }: {
   group: Group;
   unit: string;
   busy: boolean;
   /** The choice id waiting for its second press. */
   asking: string;
+  /** The choice id on its way to the server. */
+  working: string;
   onSpend: (option: Option) => void;
 }) {
   const [head] = group.options;
@@ -126,6 +128,7 @@ function Row({ group, unit, busy, asking, onSpend }: {
         <button
           type="button"
           disabled={busy || !option.affordable || taken}
+          data-locked={!option.affordable || taken}
           data-dark={isDark(option)}
           data-plan={isPlan(option)}
           onClick={() => onSpend(option)}
@@ -135,6 +138,7 @@ function Row({ group, unit, busy, asking, onSpend }: {
             <span className="block font-semibold spend-row-title">{option.title}</span>
             {description}
             {asking === option.choiceId && <span className="block text-sm font-semibold text-son">{vi.money.spendConfirm}</span>}
+            {working === option.choiceId && <span className="block text-sm font-semibold" aria-live="polite">{vi.money.spendWorking}</span>}
             <Marks option={option} />
           </span>
           {(price.text || price.free) && (
@@ -163,12 +167,13 @@ function Row({ group, unit, busy, asking, onSpend }: {
                 <button
                   type="button"
                   disabled={busy || !option.affordable}
+                  data-locked={!option.affordable}
                   aria-label={`${group.title}: ${label}${priceText ? ` ${priceText}` : ""}`}
                   title={[price.exact, effects].filter(Boolean).join(" · ") || undefined}
                   onClick={() => onSpend(option)}
                   className="spend-pill"
                 >
-                  {asking === option.choiceId ? vi.money.spendConfirm : <>{label}{priceText && <> <b className="font-mono tabular-nums">{priceText}</b></>}</>}
+                  {working === option.choiceId ? vi.money.spendWorking : asking === option.choiceId ? vi.money.spendConfirm : <>{label}{priceText && <> <b className="font-mono tabular-nums">{priceText}</b></>}</>}
                 </button>
                 {effects && <span className="text-xs text-fg-2">{effects}</span>}
                 <Marks option={option} />
@@ -279,12 +284,16 @@ export function SpendDialog({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [asking, setAsking] = useState("");
+  // The row just pressed says it is being handled while the purchase is on its way (a few hundred ms on a real network).
+  const [sent, setSent] = useState("");
+  const working = busy ? sent : "";
   const tap = (option: Option) => {
     if (needsSecondTap(option) && asking !== option.choiceId) {
       setAsking(option.choiceId);
       return;
     }
     setAsking("");
+    setSent(option.choiceId);
     onSpend(option.choiceId);
   };
   // An unanswered question lapses, so a press much later is a first press again.
@@ -316,7 +325,7 @@ export function SpendDialog({
   const more = purchases.filter((group) => !featured.includes(group));
   const rows = (groups: Group[]) => (
     <ul className="space-y-2">
-      {groups.map((group) => <Row key={group.key} group={group} unit={unit} busy={busy} asking={asking} onSpend={tap} />)}
+      {groups.map((group) => <Row key={group.key} group={group} unit={unit} busy={busy} asking={asking} working={working} onSpend={tap} />)}
     </ul>
   );
   const custom = children !== undefined && children !== null;
@@ -328,6 +337,7 @@ export function SpendDialog({
       aria-label={vi.money.spend}
       aria-modal="true"
       className="spend-dialog modal-card panel m-auto wrap-anywhere"
+      data-busy={busy}
       onCancel={(event) => {
         event.preventDefault();
         onClose();

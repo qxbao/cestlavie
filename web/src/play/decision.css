@@ -102,14 +102,16 @@
   transition: background-color 160ms ease;
 }
 button.spend-option:enabled:hover { filter: brightness(1.12); }
-.spend-row:disabled, .spend-row[data-dim="true"] { opacity: 0.55; }
+/* Only a row that cannot be taken is dimmed; while a purchase is on its way the rows wait without fading. */
+.spend-row[data-locked="true"], .spend-row[data-dim="true"] { opacity: 0.55; }
+.spend-dialog[data-busy="true"] button:disabled { cursor: progress; }
 .spend-row[data-dark="true"] .spend-row-title::after { content: " ·"; color: var(--color-son); font-weight: 700; }
 .spend-pill {
   font-size: 0.8125rem; padding: 0.25rem 0.75rem; border-radius: 999px;
   border: 1px solid color-mix(in srgb, var(--skin-fg) 35%, transparent);
 }
 .spend-pill:enabled:hover { filter: brightness(1.12); }
-.spend-pill:disabled { opacity: 0.5; }
+.spend-pill[data-locked="true"] { opacity: 0.5; }
 .spend-pill[aria-pressed="true"] { background: color-mix(in srgb, var(--skin-fg) 14%, transparent); border-color: var(--skin-fg); font-weight: 600; }
 .spend-option[data-plan="true"] { border-style: dashed; }
 .spend-more > summary { cursor: pointer; padding: 0.25rem 0; font-size: 0.75rem; font-weight: 600; color: var(--skin-fg-2); }
