@@ -203,9 +203,11 @@ function ModalBody({ label: name, lacquer, onKeyDown, onAside, children }: {
 
 /** An event card, a quest step or a crossing, as a modal. `inline` (or `showText`) renders it in the page flow
  *  (inside a dialog). `autoChoosing` shows the countdown. */
-export function DecisionCard({ decision, busy, onChoose, showText, auto = false, autoChoosing, autoPick, inline = false, age, year, unit }: {
+export function DecisionCard({ decision, busy, onChoose, showText, auto = false, autoChoosing, autoPick, inline = false, age, year, realmYear, unit }: {
   decision: Decision; busy: boolean; onChoose: (id: string) => void; showText?: boolean; auto?: boolean;
   autoChoosing?: boolean; autoPick?: string; inline?: boolean; age?: number; year?: number; unit?: string;
+  /** In an Afterlife the kicker names the year in the Realm instead of an age and a calendar year. */
+  realmYear?: number;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
   const embedded = inline || !!showText;
@@ -224,7 +226,8 @@ export function DecisionCard({ decision, busy, onChoose, showText, auto = false,
     <>
       <p className="decision-kicker">
         {kicker}
-        {age !== undefined && year !== undefined && <span> · {s.ageYear(age, year)}</span>}
+        {realmYear !== undefined ? <span> · {vi.afterlife.yearInRealm} {realmYear}</span>
+          : age !== undefined && year !== undefined && <span> · {s.ageYear(age, year)}</span>}
       </p>
       <h2 ref={heading} tabIndex={-1} className="decision-title">{decision.title}</h2>
       {decision.mortal && <MortalPlace m={decision.mortal} />}

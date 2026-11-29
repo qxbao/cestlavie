@@ -170,7 +170,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
           )}
           {run.decision && !(investmentCard && run.spendingOpen) && (
             <DecisionCard decision={run.decision} autoPick={run.autoPick} busy={run.busy || !online} auto={run.auto} autoChoosing={run.autoChoosing}
-              age={age} year={year} unit={moneyUnit} onChoose={investmentCard ? run.spend : run.choose} />
+              age={age} year={year} realmYear={inAfterlife ? age : undefined} unit={moneyUnit} onChoose={investmentCard ? run.spend : run.choose} />
           )}
           {run.scene && run.stage === "judgment" && life.legacy && <LegacyPanel legacy={life.legacy} />}
           {work && (
