@@ -22,6 +22,18 @@ When a running Soul saved on older content is listed or opened, the server repla
 
 A Soul whose birth no longer plays (its Territory or year removed) stays outdated and keeps the restart.
 
+### Addendum (2026-11-30): engine changes move Souls too
+
+The version hashed only content files, so a deploy that changed only the engine left every Soul on the "current"
+version: none was moved, and a log that no longer replayed on the new rules made its Soul fail to open. A Soul is now
+saved on `rpc.SoulVersion`: the content version plus `engine.RulesFingerprint()`, the first characters of the golden
+replay's fingerprint (`server/internal/engine/testdata/golden.sha256`, embedded in the binary). Every intended
+behavior change re-pins it (`make golden`), so the Souls move through steps 1–2 above. An engine change the golden
+replay does not see leaves the version as it is. The first deploy with this rule moves every running Soul once (the
+stored versions lack the fingerprint); almost all take the silent path. Share links store the
+same version, so a link made before that deploy shows its saved Chronicle without the replayed year, as after any
+content change. The golden replay itself records the content version alone.
+
 ## Consequences
 
 - Text fixes and polish no longer cost players their Souls.

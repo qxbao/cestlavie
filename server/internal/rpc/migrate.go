@@ -38,10 +38,10 @@ var failedActionRe = regexp.MustCompile(`replay action #(\d+)`)
 // is tried first; a binary search (every shorter start of a playable log plays too) is the fallback. A Soul whose
 // birth itself no longer plays stays outdated (RestartSoul).
 func (s *Service) migrate(ctx context.Context, row store.Life) (store.Life, error) {
-	if row.ContentVersion == s.c.Version || row.Status != statusRunning {
+	if row.ContentVersion == s.version || row.Status != statusRunning {
 		return row, nil
 	}
-	memo := fmt.Sprintf("%s/%s/%s/%d", row.ID, row.ContentVersion, s.c.Version, len(row.Choices))
+	memo := fmt.Sprintf("%s/%s/%s/%d", row.ID, row.ContentVersion, s.version, len(row.Choices))
 	if _, ok := unreproducible.Load(memo); ok {
 		return row, connect.NewError(connect.CodeFailedPrecondition, errUnreproducible)
 	}
@@ -110,7 +110,7 @@ func (s *Service) migrate(ctx context.Context, row store.Life) (store.Life, erro
 		snap, _ = json.Marshal(m)
 	}
 	n, err := s.q.MigrateLife(ctx, sqlcgen.MigrateLifeParams{
-		ID: row.ID, OldVersion: row.ContentVersion, ContentVersion: s.c.Version, Choices: row.Choices[:keep], Snapshot: snap,
+		ID: row.ID, OldVersion: row.ContentVersion, ContentVersion: s.version, Choices: row.Choices[:keep], Snapshot: snap,
 	})
 	if err != nil {
 		return row, connect.NewError(connect.CodeInternal, err)
@@ -118,7 +118,7 @@ func (s *Service) migrate(ctx context.Context, row store.Life) (store.Life, erro
 	if n == 0 { // another request moved it first: read what it wrote
 		return s.ownedRow(ctx, row.ID.String())
 	}
-	row.ContentVersion, row.Choices, row.Snapshot = s.c.Version, row.Choices[:keep], snap
+	row.ContentVersion, row.Choices, row.Snapshot = s.version, row.Choices[:keep], snap
 	return row, nil
 }
 

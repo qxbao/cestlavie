@@ -17,6 +17,7 @@ import (
 	"cestlavie/server/content"
 	pb "cestlavie/server/gen/cestlavie/v1"
 	"cestlavie/server/internal/engine"
+	"cestlavie/server/internal/rpc"
 	"cestlavie/server/internal/seedsearch"
 	"cestlavie/server/internal/store"
 )
@@ -76,7 +77,7 @@ func TestWorkOutfitRPCProbe(t *testing.T) {
 			}
 			life, err := q.CreateLife(ctx, store.CreateLifeParams{
 				SoulID: soul, Seed: int64(seed), Territory: birth.Territory, BirthYear: int32(birth.Year),
-				ContentVersion: bundle.Version, Choices: choices,
+				ContentVersion: rpc.SoulVersion(bundle), Choices: choices,
 			})
 			if err != nil {
 				t.Fatal(err)

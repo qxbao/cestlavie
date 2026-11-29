@@ -64,11 +64,21 @@ type Service struct {
 	pool     *pgxpool.Pool // runs multi-step writes in one transaction; nil in tests without a database pool
 	shared   sharedPages   // share pages already built (GetSharedLife)
 	limiter  windowLimiter // per-address limits on the public and row-creating procedures
+	version  string        // what a Soul is saved on: SoulVersion of the bundle
+}
+
+// SoulVersion is the version a Soul is saved on: the content version plus the engine's rules fingerprint. A Soul
+// saved on another one is moved by replaying its log (ADR 0018), whether the content or the engine changed.
+func SoulVersion(c *content.Bundle) string {
+	return c.Version + "+" + engine.RulesFingerprint()
 }
 
 // NewHandler returns the path and http.Handler of LifeService (with guest auth attached).
 func NewHandler(q *store.Queries, c *content.Bundle, accounts ...*Accounts) (string, http.Handler) {
 	s := &Service{q: q, c: c, limiter: windowLimiter{now: time.Now}}
+	if c != nil {
+		s.version = SoulVersion(c)
+	}
 	if len(accounts) > 0 && accounts[0] != nil {
 		s.accounts, s.pool = accounts[0], accounts[0].pool
 	}
@@ -252,7 +262,7 @@ func (s *Service) startLifeChecked(ctx context.Context, q *store.Queries, seed i
 		choices = append(choices, engine.BirthKinAction(kin))
 	}
 	row, err := q.CreateLife(ctx, store.CreateLifeParams{
-		SoulID: account.id, Oauth: account.oauth, Seed: seed, BirthYear: int32(o.Year), Territory: o.Territory, ContentVersion: s.c.Version, FirstLifeName: birth.Name,
+		SoulID: account.id, Oauth: account.oauth, Seed: seed, BirthYear: int32(o.Year), Territory: o.Territory, ContentVersion: s.version, FirstLifeName: birth.Name,
 		Choices: choices,
 	})
 	if errors.Is(err, pgx.ErrNoRows) {
@@ -544,11 +554,11 @@ func (s *Service) loadRow(ctx context.Context, id string) (store.Life, error) {
 	if err != nil {
 		return store.Life{}, err
 	}
-	if row.ContentVersion != s.c.Version {
+	if row.ContentVersion != s.version {
 		if row, err = s.migrate(ctx, row); err != nil {
 			return store.Life{}, err
 		}
-		if row.ContentVersion != s.c.Version {
+		if row.ContentVersion != s.version {
 			return store.Life{}, connect.NewError(connect.CodeFailedPrecondition, errUnreproducible)
 		}
 	}

@@ -106,7 +106,7 @@ func (s *Service) ListSouls(ctx context.Context, _ *connect.Request[pb.ListSouls
 		sum := &pb.SoulSummary{
 			LifeId: r.ID.String(), Status: r.Status, Stage: snap.Stage, LivesLived: max(snap.Lives, 1),
 			BirthYear: r.BirthYear, UpdatedAt: r.UpdatedAt.Time.Format(time.RFC3339),
-			Outdated: r.Status == statusRunning && r.ContentVersion != s.c.Version,
+			Outdated: r.Status == statusRunning && r.ContentVersion != s.version,
 			// The character the Soul is living now (or lived last); older rows saved before the name fall back to the
 			// first Life's chosen name.
 			Name: cmp.Or(snap.Name, r.FirstLifeName),

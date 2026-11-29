@@ -69,7 +69,7 @@ func (s *Service) CreateLifeShare(ctx context.Context, req *connect.Request[pb.C
 		return nil, connect.NewError(connect.CodeInvalidArgument, errors.New("displayed year precedes birth"))
 	}
 	if displayed < record.BirthYear+record.Age {
-		if row.ContentVersion != s.c.Version {
+		if row.ContentVersion != s.version {
 			return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("cannot replay the requested year"))
 		}
 		_, record, err = engine.ReplaySoulLife(s.c, uint64(row.Seed), originalBirth(row), row.Choices, no,
@@ -100,7 +100,7 @@ func (s *Service) CreateLifeShare(ctx context.Context, req *connect.Request[pb.C
 }
 
 func (s *Service) shareRecord(row store.Life, no int) (engine.LifeRecord, engine.Status, error) {
-	if row.ContentVersion == s.c.Version {
+	if row.ContentVersion == s.version {
 		var saved struct {
 			Lives  int           `json:"lives"`
 			Year   int           `json:"year"`
@@ -155,7 +155,7 @@ func (s *Service) GetSharedLife(ctx context.Context, req *connect.Request[pb.Get
 	if err != nil {
 		return nil, err
 	}
-	key := share.KeyHash + "/" + s.c.Version
+	key := share.KeyHash + "/" + s.version
 	if page := s.shared.get(key); page != nil {
 		return sharedResponse(page), nil
 	}
@@ -163,7 +163,7 @@ func (s *Service) GetSharedLife(ctx context.Context, req *connect.Request[pb.Get
 	if err := protojson.Unmarshal(share.Chronicle, msg.Chronicle); err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
-	if share.ContentVersion == s.c.Version {
+	if share.ContentVersion == s.version {
 		row, err := s.q.GetSharedSoul(ctx, share.KeyHash)
 		if err != nil {
 			return nil, connect.NewError(connect.CodeInternal, err)

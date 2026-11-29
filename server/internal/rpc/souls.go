@@ -68,7 +68,7 @@ func (s *Service) RestartSoul(ctx context.Context, msg *connect.Request[pb.Resta
 	if row.Status != statusRunning {
 		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("the Soul is closed"))
 	}
-	if row.ContentVersion == s.c.Version {
+	if row.ContentVersion == s.version {
 		return nil, connect.NewError(connect.CodeFailedPrecondition, errors.New("the Soul is not outdated"))
 	}
 	// A restart swaps one Soul for another, so it never grows the account: no limit check (an account over the
