@@ -41,7 +41,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
 - **Illness**
   - Figures have no illness state, so grief is softened by age rather than by illness.
 - **Material world**
-  - `material_item` in `tools/contentlint/wording.yml` (enforced) allows 60 unguarded cards (2026-11-29: the six "nhắn tin" cards reworded, ten Moments guarded with `home_has`, the remaining nine Moments read and kept). The 51 non-Moment entries were reviewed in wave 2 but not re-read since.
+  - `material_item` in `tools/contentlint/wording.yml` (enforced) allows 58 unguarded cards (2026-11-29: the six "nhắn tin" cards reworded, ten Moments guarded with `home_has`, the remaining nine Moments read and kept; the 45 non-Moment entries were re-read on 2026-11-29: one guarded with `home_has.electricity`, one reworded, 43 kept because the item is a neighbour's, a shop's, a public booth's, a relative's, a purchase or an event everyone hears of).
 - **Late life**
   - `retire_early` reaches 6.2% of Lives that reach 60 (2026-11-29, `balancesim -probe 20000`: 459 of 7352; was 1.3-1.4%): savings bar 2 → 1 years of median income, weight 12 → 30. The ceiling with no bar is 65%, so weight is the lever. France has pension rows in `occupations.yml` but no `retire_legal` or `retire_early` (both list only seven polities); that gap is open.
 - **Safety**
