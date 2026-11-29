@@ -158,6 +158,9 @@ function ModalBody({ label: name, lacquer, onKeyDown, onAside, children }: {
         node.dataset.column = "true";
         node.style.setProperty("--col-left", `${box.left}px`);
         node.style.setProperty("--col-width", `${box.width}px`);
+        // Start below the sticky HUD, which stays lit like the side columns.
+        const hud = document.querySelector<HTMLElement>("header.hud")?.getBoundingClientRect();
+        node.style.setProperty("--col-top", `${Math.max(0, hud?.bottom ?? 0)}px`);
       } else {
         delete node.dataset.column;
       }
