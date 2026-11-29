@@ -381,7 +381,7 @@ func (l *Life) advanceOffice() []Entry {
 		l.apply(stat, growth.Stats[stat])
 	}
 	for _, skill := range sortedKeys(growth.Skills) {
-		l.skills[skill] = min(100, max(0, l.skills[skill]+growth.Skills[skill]))
+		l.growSkill(skill, growth.Skills[skill])
 	}
 	off := o.office()
 	if off.Term == 0 || o.way == content.WayCoup || l.year-o.termStart+1 < off.Term {

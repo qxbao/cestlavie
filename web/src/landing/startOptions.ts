@@ -1,7 +1,7 @@
 /** What the landing's Tùy chọn block can ask of a new Soul. Both fields go straight into StartLifeRequest; an
  *  empty one lets the server draw it (year uniformly, Territory by real births of that year). The player picks a
  *  country; within one the server draws the Territory by real births (docs/reference/1in8b-deviations.md, row 21). */
-export interface StartOptions { birthYear?: number; country?: string }
+export interface StartOptions { birthYear?: number; country?: string; imprint?: string }
 
 export type Era = "random" | "past" | "present" | "future";
 export const eras: readonly Era[] = ["random", "past", "present", "future"];
@@ -13,8 +13,9 @@ const eraYears: Record<Exclude<Era, "random">, readonly [number, number]> = {
 export const countryIds = ["vietnam", "china", "india", "russia", "uk", "usa", "france"] as const;
 
 /** A chosen era becomes one year inside its span; "random" leaves the draw to the server. */
-export function resolveStartOptions(era: Era, country = "", pick: () => number = Math.random): StartOptions {
+export function resolveStartOptions(era: Era, country = "", pick: () => number = Math.random, imprint = ""): StartOptions {
   const options: StartOptions = {};
+  if (imprint) options.imprint = imprint; // a starting Imprint from the Imprint Book (ADR 0022)
   if (era !== "random") {
     const [from, to] = eraYears[era];
     options.birthYear = from + Math.floor(pick() * (to - from + 1));

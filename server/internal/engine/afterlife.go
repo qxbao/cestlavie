@@ -136,7 +136,7 @@ func (a *Afterlife) Pending() *Decision {
 }
 
 func (a *Afterlife) env() content.Env {
-	env := content.Env{Year: a.year, Age: a.year, Realm: a.realm.ID, Soul: a.stats, Familiar: a.familiar, Facts: a.c.FactEnv(a.death.facts),
+	env := content.Env{Imprint: heldImprints(a.held), Year: a.year, Age: a.year, Realm: a.realm.ID, Soul: a.stats, Familiar: a.familiar, Facts: a.c.FactEnv(a.death.facts),
 		Origin: a.death.origin, DeathAge: a.death.age, DeathCause: a.death.cause}
 	if a.death.terr != nil {
 		env.Territory = a.death.terr.ID

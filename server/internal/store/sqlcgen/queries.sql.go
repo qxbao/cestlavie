@@ -482,6 +482,30 @@ func (q *Queries) GetSoulByTokenHash(ctx context.Context, tokenHash string) (Sou
 	return i, err
 }
 
+const listAccountImprints = `-- name: ListAccountImprints :many
+SELECT imprint_id FROM account_imprints WHERE account_id = $1 ORDER BY imprint_id
+`
+
+func (q *Queries) ListAccountImprints(ctx context.Context, accountID uuid.UUID) ([]string, error) {
+	rows, err := q.db.Query(ctx, listAccountImprints, accountID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items []string
+	for rows.Next() {
+		var imprint_id string
+		if err := rows.Scan(&imprint_id); err != nil {
+			return nil, err
+		}
+		items = append(items, imprint_id)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listRunningKin = `-- name: ListRunningKin :many
 SELECT id, territory, birth_year, coalesce(snapshot -> 'lineage', 'null')::jsonb AS lineage
 FROM lives WHERE soul_id = $1 AND status = 'running' ORDER BY created_at, id
@@ -625,6 +649,23 @@ func (q *Queries) MigrateLife(ctx context.Context, arg MigrateLifeParams) (int64
 	return result.RowsAffected(), nil
 }
 
+const recordImprints = `-- name: RecordImprints :exec
+INSERT INTO account_imprints (account_id, imprint_id)
+SELECT $1::uuid, unnest($2::text[])
+ON CONFLICT DO NOTHING
+`
+
+type RecordImprintsParams struct {
+	AccountID uuid.UUID
+	Imprints  []string
+}
+
+// The Imprint Book (ADR 0022): remember the Imprints a Soul holds for its account.
+func (q *Queries) RecordImprints(ctx context.Context, arg RecordImprintsParams) error {
+	_, err := q.db.Exec(ctx, recordImprints, arg.AccountID, arg.Imprints)
+	return err
+}
+
 const retireGuest = `-- name: RetireGuest :exec
 UPDATE souls SET guest_retired = true, merged_into = NULLIF($1::uuid, id)
 WHERE id = $2
@@ -674,6 +715,23 @@ type SetMomentsParams struct {
 
 func (q *Queries) SetMoments(ctx context.Context, arg SetMomentsParams) error {
 	_, err := q.db.Exec(ctx, setMoments, arg.ID, arg.SoulID, arg.Moments)
+	return err
+}
+
+const transferImprints = `-- name: TransferImprints :exec
+INSERT INTO account_imprints (account_id, imprint_id, first_seen)
+SELECT $1::uuid, imprint_id, first_seen FROM account_imprints WHERE account_id = $2::uuid
+ON CONFLICT DO NOTHING
+`
+
+type TransferImprintsParams struct {
+	OwnerID uuid.UUID
+	GuestID uuid.UUID
+}
+
+// A guest's Imprint Book follows its Souls into the account it merges into.
+func (q *Queries) TransferImprints(ctx context.Context, arg TransferImprintsParams) error {
+	_, err := q.db.Exec(ctx, transferImprints, arg.OwnerID, arg.GuestID)
 	return err
 }
 

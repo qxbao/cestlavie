@@ -320,7 +320,21 @@ type Imprint struct {
 	Skills map[string]int `yaml:"skills"`
 	// WipeMemory empties the shared past-life memory stat when the Imprint is gained.
 	WipeMemory bool `yaml:"wipe_memory"`
+	// Hint says how the Imprint is gained (shown in the Imprint Book before the account has met it). Pickable (true
+	// when absent) lets a new Soul start with it once the account has met it (ADR 0022).
+	Hint     string `yaml:"hint"`
+	Pickable *bool  `yaml:"pickable"`
+	// Lasting effects through the whole Life (ADR 0022): Skill growth in percent, Heat gained in percent, the
+	// mortality hazard in percent, and the Temperament and Gifts the Life is born with. Cards read `imprint.<id>`.
+	SkillGrowth map[string]int `yaml:"skill_growth"`
+	Heat        int            `yaml:"heat"`
+	Mortality   int            `yaml:"mortality"`
+	Temperament string         `yaml:"temperament"`
+	Gifts       []string       `yaml:"gifts"`
 }
+
+// CanPick reports whether a new Soul may start with the Imprint.
+func (i *Imprint) CanPick() bool { return i.Pickable == nil || *i.Pickable }
 
 // MemoryStat names the shared past-life memory stat.
 type MemoryStat struct {
@@ -625,6 +639,25 @@ func (b *Bundle) checkImprint(a *Afterlife, i *Imprint, bad func(error)) {
 	for s := range i.Skills {
 		if !slices.Contains(Skills, s) {
 			f("skills: unknown skill %q", s)
+		}
+	}
+	if i.Hint == "" {
+		f("needs a hint (how it is gained, for the Imprint Book)")
+	}
+	for s, v := range i.SkillGrowth {
+		if !slices.Contains(Skills, s) || v < -90 || v > 200 {
+			f("skill_growth: %q %d must be a Skill and within [-90,200]", s, v)
+		}
+	}
+	if i.Heat < -90 || i.Heat > 200 || i.Mortality < -50 || i.Mortality > 100 {
+		f("heat must be within [-90,200] and mortality within [-50,100]")
+	}
+	if i.Temperament != "" && !slices.Contains(Temperaments, i.Temperament) {
+		f("temperament %q must be one of %v", i.Temperament, Temperaments)
+	}
+	for _, g := range i.Gifts {
+		if !slices.Contains(Skills, g) {
+			f("gifts: unknown skill %q", g)
 		}
 	}
 }

@@ -341,7 +341,7 @@ func (l *Life) advanceWork() []Entry {
 		l.apply(stat, delta)
 	}
 	for skill, delta := range rank.Growth.Skills {
-		l.skills[skill] = min(100, max(0, l.skills[skill]+delta))
+		l.growSkill(skill, delta)
 	}
 	if l.work.rank+1 == len(job.Ranks) {
 		return nil

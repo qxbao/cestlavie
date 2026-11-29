@@ -7,6 +7,7 @@ import { WelcomeNote } from "../WelcomeGate";
 import { Hero } from "./Hero";
 import { Options } from "./Options";
 import { ContinueCards, LifeShelf, LoopPanels } from "./Sections";
+import { ImprintBook, useImprintBook } from "./ImprintBook";
 import { resolveStartOptions, saveLifeMinutes, type Era, type LifeMinutes, type StartOptions } from "./startOptions";
 import { landingText } from "./strings";
 import "./landing.css";
@@ -53,6 +54,9 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
   const [name, setName] = useState("");
   const [era, setEra] = useState<Era>("random");
   const [optionsOpen, setOptionsOpen] = useState(false);
+  const [imprint, setImprint] = useState("");
+  const book = useImprintBook(api);
+  const pickable = (book.data?.imprints ?? []).filter((im) => im.met && im.pickable);
 
   const all = souls.data?.souls ?? [];
   // A Soul keeps the number it has in creation order, the same one the Chronicle shows.
@@ -83,7 +87,7 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
       <div className="floating-menu"><ShellMenu api={features} /></div>
       <form onSubmit={(event) => {
         event.preventDefault();
-        if (!busy && !full) onStart(name.trim(), resolveStartOptions(era));
+        if (!busy && !full) onStart(name.trim(), resolveStartOptions(era, "", Math.random, imprint));
       }}>
         <Hero>
           <h1 tabIndex={-1} aria-label={landingText.title} className="hero-title">{heroTitle}</h1>
@@ -118,12 +122,13 @@ export function Landing({ api, features, busy, error, onResume, onStart, onChron
           )}
           {souls.isError && <Notice onRetry={() => void souls.refetch()}>{landingText.soulsError}</Notice>}
           <Options open={optionsOpen} onToggle={setOptionsOpen} name={name} onName={setName} era={era} onEra={setEra}
-            minutes={lifeMinutes} onMinutes={chooseLength}
+            minutes={lifeMinutes} onMinutes={chooseLength} imprints={pickable} imprint={imprint} onImprint={setImprint}
             start={{ label: busy ? landingText.starting : landingText.start, disabled: busy || full }} />
         </div>
       </form>
       <div className="mx-auto max-w-[96rem] space-y-12 px-4 pb-16 sm:px-8">
         <LoopPanels />
+        <ImprintBook api={api} />
         <LifeShelf api={api} onChronicle={onChronicle} />
         <p className="text-center text-sm text-fg-2"><a className="underline" href="/privacy.html">{landingText.privacy}</a> · <a className="underline" href="/credits.html">{landingText.credits}</a></p>
       </div>

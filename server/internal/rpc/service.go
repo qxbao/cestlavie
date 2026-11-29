@@ -13,6 +13,7 @@ import (
 	"errors"
 	"log/slog"
 	"net/http"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -209,10 +210,10 @@ func (s *Service) StartLife(ctx context.Context, msg *connect.Request[pb.StartLi
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInternal, err)
 	}
-	return s.startLife(ctx, seed, engine.Birth{Year: int(req.BirthYear), Territory: req.Territory, Country: req.Country, Name: strings.TrimSpace(req.Name)}, req.Gentle, kin...)
+	return s.startLife(ctx, seed, engine.Birth{Year: int(req.BirthYear), Territory: req.Territory, Country: req.Country, Name: strings.TrimSpace(req.Name)}, req.Gentle, req.Imprint, kin...)
 }
 
-func (s *Service) startLife(ctx context.Context, seed int64, birth engine.Birth, gentle bool, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
+func (s *Service) startLife(ctx context.Context, seed int64, birth engine.Birth, gentle bool, imprint string, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
 	var res *connect.Response[pb.StartLifeResponse]
 	err := s.inTx(ctx, func(q *store.Queries) error {
 		if err := s.lockAccount(ctx, q); err != nil {
@@ -222,7 +223,7 @@ func (s *Service) startLife(ctx context.Context, seed int64, birth engine.Birth,
 			return err
 		}
 		var err error
-		res, err = s.startLifeChecked(ctx, q, seed, birth, gentle, kin...)
+		res, err = s.startLifeChecked(ctx, q, seed, birth, gentle, imprint, kin...)
 		return err
 	})
 	return res, err
@@ -245,7 +246,7 @@ func (s *Service) lockAccount(ctx context.Context, q *store.Queries) error {
 }
 
 // startLifeChecked starts a Soul once the caller has made room for it.
-func (s *Service) startLifeChecked(ctx context.Context, q *store.Queries, seed int64, birth engine.Birth, gentle bool, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
+func (s *Service) startLifeChecked(ctx context.Context, q *store.Queries, seed int64, birth engine.Birth, gentle bool, imprint string, kin ...engine.Kin) (*connect.Response[pb.StartLifeResponse], error) {
 	sl, err := engine.StartSoul(s.c, uint64(seed), birth)
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInvalidArgument, err)
@@ -256,6 +257,19 @@ func (s *Service) startLifeChecked(ctx context.Context, q *store.Queries, seed i
 	if gentle { // "Bớt cảnh nặng" is a recorded input: the log's first entry, so every replay draws the same Life
 		sl.SetGentle(true)
 		choices = append(choices, engine.BirthGentleAction(true))
+	}
+	if imprint != "" { // a starting Imprint from the Imprint Book (ADR 0022): one the account has met
+		met, err := q.ListAccountImprints(ctx, account.id)
+		if err != nil {
+			return nil, connect.NewError(connect.CodeInternal, err)
+		}
+		if !slices.Contains(met, imprint) {
+			return nil, connect.NewError(connect.CodeInvalidArgument, errors.New("the account has not met that Imprint"))
+		}
+		if err := sl.SetBirthImprint(imprint); err != nil {
+			return nil, connect.NewError(connect.CodeInvalidArgument, err)
+		}
+		choices = append(choices, engine.BirthImprintAction(imprint))
 	}
 	if len(kin) > 0 {
 		sl.SetKin(kin)
@@ -615,6 +629,15 @@ func (s *Service) appendChoices(ctx context.Context, row *store.Life, sl *engine
 		return connect.NewError(connect.CodeAborted, errors.New("duplicate action or the Soul changed"))
 	}
 	row.Choices = append(row.Choices, actions...)
+	if held := sl.Imprints(); len(held) > 0 { // the Imprint Book remembers every Imprint the account's Souls received
+		ids := make([]string, len(held))
+		for i, h := range held {
+			ids[i] = h.ID
+		}
+		if err := s.q.RecordImprints(ctx, sqlcgen.RecordImprintsParams{AccountID: row.SoulID, Imprints: ids}); err != nil {
+			return connect.NewError(connect.CodeInternal, err)
+		}
+	}
 	return nil
 }
 
@@ -739,7 +762,8 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 	}
 	for _, h := range sl.Imprints() {
 		im := sl.Content().Afterlife.Imprint(h.ID)
-		v.Imprints = append(v.Imprints, &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Left: int32(h.Left)})
+		v.Imprints = append(v.Imprints, &pb.ImprintView{Id: im.ID, Name: im.Name, Text: im.Text, Kind: im.Kind, Left: int32(h.Left),
+			Effects: imprintEffects(im), From: h.From, LifeNo: int32(h.Life)})
 	}
 	switch sl.Stage() { // the scenes between stages are answered with Choose; event cards come with the years
 	case engine.StageJudgment, engine.StageGate, engine.StagePotion, engine.StageImprint, engine.StageEnd, engine.StageKalpa:

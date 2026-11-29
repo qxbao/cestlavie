@@ -1,6 +1,7 @@
 package engine_test
 
 import (
+	"reflect"
 	"slices"
 	"testing"
 
@@ -82,5 +83,43 @@ func TestGateOptionSetsTheNextLifesStart(t *testing.T) {
 	id := d.s.Life().Identity()
 	if id.Temperament != "cautious" || !slices.Contains(id.Gifts, "stealth") {
 		t.Fatalf("the option sets the Temperament and adds the Gift: %+v", id)
+	}
+}
+
+// A new Soul may start with an Imprint (the Imprint Book, ADR 0022): its first Life is born again carrying it, with
+// the Imprint's Temperament and birth Skills, and a replay of the logged entry rebuilds the same Life.
+func TestBirthImprintShapesTheFirstLife(t *testing.T) {
+	t.Parallel()
+	c := loadSandbox(t)
+	oath := c.Afterlife.Imprint("oath")
+	oath.Temperament = "cautious"
+	birth := engine.Birth{Year: 1900, Territory: "uk"}
+	plain, err := engine.StartSoul(c, 7, birth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s, err := engine.StartSoul(c, 7, birth)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := s.SetBirthImprint("oath"); err != nil {
+		t.Fatal(err)
+	}
+	if got := s.Imprints(); len(got) != 1 || got[0].ID != "oath" || got[0].Left != oath.Lives {
+		t.Fatalf("the Soul holds the Imprint for its Lives: %+v", got)
+	}
+	if s.Life().Origin() != plain.Life().Origin() || s.Life().Identity().Temperament != "cautious" ||
+		s.Life().Skills()["scholarship"] != plain.Life().Skills()["scholarship"]+oath.Skills["scholarship"] {
+		t.Fatalf("the same birth carries the Imprint's Temperament and Skills: %+v %v", s.Life().Identity(), s.Life().Skills())
+	}
+	replayed, err := engine.ReplaySoul(c, 7, birth, []string{engine.BirthImprintAction("oath")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(replayed.Life().Identity(), s.Life().Identity()) || !reflect.DeepEqual(replayed.Life().Skills(), s.Life().Skills()) {
+		t.Fatal("the logged starting Imprint replays to the same Life")
+	}
+	if err := s.SetBirthImprint("shattered"); err == nil {
+		t.Fatal("a second starting Imprint, or one that cannot be picked, is refused")
 	}
 }

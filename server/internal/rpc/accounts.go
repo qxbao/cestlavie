@@ -239,6 +239,9 @@ func (a *Accounts) upgrade(ctx context.Context, guest uuid.UUID, provider string
 			if err := q.TransferSouls(ctx, sqlcgen.TransferSoulsParams{OwnerID: account, GuestID: guest}); err != nil {
 				return err
 			}
+			if err := q.TransferImprints(ctx, sqlcgen.TransferImprintsParams{OwnerID: account, GuestID: guest}); err != nil {
+				return err
+			}
 		}
 		if err := q.RetireGuest(ctx, sqlcgen.RetireGuestParams{OwnerID: account, GuestID: guest}); err != nil {
 			return err

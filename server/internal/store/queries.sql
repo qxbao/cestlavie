@@ -130,3 +130,18 @@ DELETE FROM life_shares WHERE life_id = $1;
 
 -- name: DeleteLife :execrows
 DELETE FROM lives WHERE id = $1 AND soul_id = $2;
+
+-- The Imprint Book (ADR 0022): remember the Imprints a Soul holds for its account.
+-- name: RecordImprints :exec
+INSERT INTO account_imprints (account_id, imprint_id)
+SELECT sqlc.arg(account_id)::uuid, unnest(sqlc.arg(imprints)::text[])
+ON CONFLICT DO NOTHING;
+
+-- name: ListAccountImprints :many
+SELECT imprint_id FROM account_imprints WHERE account_id = $1 ORDER BY imprint_id;
+
+-- A guest's Imprint Book follows its Souls into the account it merges into.
+-- name: TransferImprints :exec
+INSERT INTO account_imprints (account_id, imprint_id, first_seen)
+SELECT sqlc.arg(owner_id)::uuid, imprint_id, first_seen FROM account_imprints WHERE account_id = sqlc.arg(guest_id)::uuid
+ON CONFLICT DO NOTHING;

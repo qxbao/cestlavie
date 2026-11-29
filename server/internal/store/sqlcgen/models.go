@@ -11,6 +11,12 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+type AccountImprint struct {
+	AccountID uuid.UUID
+	ImprintID string
+	FirstSeen pgtype.Timestamptz
+}
+
 type AccountSession struct {
 	TokenHash string
 	AccountID uuid.UUID

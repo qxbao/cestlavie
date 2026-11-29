@@ -41,6 +41,8 @@ service LifeService {
   // GetHelpLines returns the help lines for a Territory (and the general ones) and which heavy tags show the box.
   // Public: static content, no account needed.
   rpc GetHelpLines(GetHelpLinesRequest) returns (GetHelpLinesResponse);
+  // The Imprint Book (ADR 0022): every Imprint, in full when the account's Souls have met it.
+  rpc GetImprintBook(GetImprintBookRequest) returns (GetImprintBookResponse);
 }
 
 enum LifeStatus {
@@ -650,6 +652,35 @@ message ImprintView {
   string text = 3;
   string kind = 4; // positive | negative | mixed
   int32 left = 5;  // Lives it still lasts
+  repeated ImprintEffect effects = 6;
+  string from = 7;   // where it was gained: a Realm's name; empty when the Soul started with it
+  int32 life_no = 8; // the Life whose Afterlife gave it (0 = the Soul started with it)
+}
+
+// ImprintEffect is one thing an Imprint does; the client words it with its own names.
+message ImprintEffect {
+  // start_stat (key: stat, value: delta at birth), start_skill (key: Skill), money (value: tenths of a median income
+  // year), skill_growth (key: Skill, value: percent), heat (percent), mortality (percent), temperament (key),
+  // gift (key: Skill), wipe_memory.
+  string kind = 1;
+  string key = 2;
+  int32 value = 3;
+}
+
+message GetImprintBookRequest {}
+message GetImprintBookResponse {
+  repeated ImprintBookEntry imprints = 1;
+}
+message ImprintBookEntry {
+  string id = 1;
+  string name = 2;
+  string kind = 3;
+  int32 lives = 4;
+  string hint = 5;     // how it is gained
+  bool met = 6;        // the account's Souls have received it: its text and effects are shown
+  bool pickable = 7;   // a new Soul may start with it once met
+  string text = 8;     // empty until met
+  repeated ImprintEffect effects = 9; // empty until met
 }
 
 // Identity is the birth identity of one Life.
@@ -775,6 +806,8 @@ message StartLifeRequest {
   string country = 4;
   // "Bớt cảnh nặng": the Soul starts with heavy-tagged cards and Moments skipped. Recorded in the action log.
   bool gentle = 20;
+  // An Imprint the new Soul starts with: one the account has met and that can be picked (the Imprint Book, ADR 0022).
+  string imprint = 21;
 }
 message StartLifeResponse {
   LifeView life = 1;

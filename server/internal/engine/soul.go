@@ -41,6 +41,8 @@ const (
 type HeldImprint struct {
 	ID   string `json:"id"`
 	Left int    `json:"left"`
+	From string `json:"from,omitempty"` // the Realm it was gained in ("" when the Soul started with it)
+	Life int    `json:"life,omitempty"` // the Life whose Afterlife gave it (0 when the Soul started with it)
 }
 
 // GateOption is a rebirth option as the player sees it.
@@ -77,6 +79,7 @@ type Soul struct {
 	rebirth       *content.GateOption // the option taken, until the next Life starts
 	incoming      []string            // Imprints waiting to be taken
 	forced        string              // the second-death Imprint waiting: it cannot be refused
+	from          string              // where the waiting Imprints come from (the Realm's name)
 	kin           []Kin               // the player's other Souls, as recorded input (see KinAction)
 	gentle        bool                // "Bớt cảnh nặng" (safety.go)
 	gentlePending *bool               // a change of it that waits for the next answer
@@ -285,7 +288,16 @@ func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice st
 		} else if done {
 			continue
 		}
-		if (i == 0 || i == 1 && strings.HasPrefix(log[0], birthGentlePfx)) && strings.HasPrefix(id, birthKinPrefix+kinPrefix) {
+		if imprint, ok := strings.CutPrefix(id, birthImprintPfx); ok {
+			if !birthEntries(log[:i]) {
+				return nil, fmt.Errorf("replay action #%d: birth-imprint comes before anything happens", i)
+			}
+			if err := s.SetBirthImprint(imprint); err != nil {
+				return nil, fmt.Errorf("replay action #%d: %w", i, err)
+			}
+			continue
+		}
+		if birthEntries(log[:i]) && strings.HasPrefix(id, birthKinPrefix+kinPrefix) {
 			kin, ok := parseKinAction(strings.TrimPrefix(id, birthKinPrefix))
 			if !ok {
 				return nil, fmt.Errorf("replay action #0: invalid birth Kin")
@@ -356,6 +368,16 @@ func replaySoul(c *content.Bundle, seed uint64, b Birth, log []string, choice st
 		s.AdvanceForChoice(choice)
 	}
 	return s, nil
+}
+
+// birthEntries reports whether every entry is a setting a new Soul starts with (gentle, then a starting Imprint).
+func birthEntries(log []string) bool {
+	for _, id := range log {
+		if !strings.HasPrefix(id, birthGentlePfx) && !strings.HasPrefix(id, birthImprintPfx) {
+			return false
+		}
+	}
+	return true
 }
 
 const birthKinPrefix = "birth-"
@@ -828,7 +850,7 @@ func (s *Soul) takeGateOption(opt content.GateOption) []Entry {
 	s.seen = s.Lineage()
 	s.closeRecord(EndingReborn)
 	s.memory = s.after.Stats()[content.StatMemory]
-	s.incoming, s.forced = nil, ""
+	s.incoming, s.forced, s.from = nil, "", s.after.realm.Name
 	if s.gate.Forced {
 		if s.forced = s.after.forcedImprint(); s.forced != "" {
 			s.incoming = append(s.incoming, s.forced)
@@ -899,7 +921,7 @@ func (s *Soul) absorbImprints() bool {
 }
 
 func (s *Soul) hold(im *content.Imprint) {
-	s.imprints = append(s.imprints, HeldImprint{ID: im.ID, Left: im.Lives})
+	s.imprints = append(s.imprints, HeldImprint{ID: im.ID, Left: im.Lives, From: s.from, Life: s.lives})
 	if im.WipeMemory {
 		s.memory = 0
 	}
@@ -945,16 +967,7 @@ func (s *Soul) reborn() {
 			b.Territory = opt.Territories[s.grng.IntN(len(opt.Territories))]
 		}
 	}
-	for _, h := range s.imprints {
-		im := s.c.Afterlife.Imprint(h.ID)
-		m.Money += im.Start.Money
-		for k, v := range im.Start.Stats {
-			m.Stats[k] += v
-		}
-		for k, v := range im.Skills {
-			m.Skills[k] += v
-		}
-	}
+	imprintMods(s.c, s.imprints, &m)
 	m.Money += opt.Start.Money
 	for k, v := range opt.Start.Stats {
 		m.Stats[k] += v
@@ -1012,7 +1025,7 @@ func (s *Soul) leaveEnd(id string) ([]Entry, error) {
 		s.heir = nil
 		s.grng = newRand(mix(s.seed, s.lives-1, 3))
 		s.rebirth = &content.GateOption{ID: kalpaRebirth, Years: [2]int{s.c.World.From, s.c.World.From}}
-		s.incoming, s.forced = []string{e.Imprint}, ""
+		s.incoming, s.forced, s.from = []string{e.Imprint}, "", e.Title
 		if s.absorbImprints() {
 			s.stage = StageKalpa // the scene of the new Kalpa; the Life starts when it is answered
 		}

@@ -145,7 +145,7 @@ func (l *Life) advanceFocus() {
 	}
 	for _, skill := range slices.Sorted(maps.Keys(f.Skills)) {
 		if s := l.focusSkill(skill); s != "" {
-			l.skills[s] = max(0, min(100, l.skills[s]+f.Skills[skill]))
+			l.growSkill(s, f.Skills[skill])
 		}
 	}
 	if f.Money != 0 {

@@ -204,5 +204,5 @@ func (s *Service) ReplaySharedLife(ctx context.Context, req *connect.Request[pb.
 	}
 	return s.startLife(ctx, share.Seed, engine.Birth{
 		Year: int(share.BirthYear), Territory: share.Territory, Name: share.FirstLifeName,
-	}, false)
+	}, false, "")
 }

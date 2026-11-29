@@ -81,7 +81,7 @@ func (s *Service) RestartSoul(ctx context.Context, msg *connect.Request[pb.Resta
 	var res *connect.Response[pb.StartLifeResponse]
 	err = s.inTx(ctx, func(q *store.Queries) error {
 		var err error
-		if res, err = s.startLifeChecked(ctx, q, row.Seed, engine.Birth{Year: int(row.BirthYear), Territory: row.Territory, Name: row.FirstLifeName}, false, kin...); err != nil {
+		if res, err = s.startLifeChecked(ctx, q, row.Seed, engine.Birth{Year: int(row.BirthYear), Territory: row.Territory, Name: row.FirstLifeName}, false, "", kin...); err != nil {
 			return err
 		}
 		return deleteSoul(ctx, q, row)

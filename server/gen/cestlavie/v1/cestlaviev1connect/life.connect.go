@@ -71,6 +71,9 @@ const (
 	// LifeServiceGetHelpLinesProcedure is the fully-qualified name of the LifeService's GetHelpLines
 	// RPC.
 	LifeServiceGetHelpLinesProcedure = "/cestlavie.v1.LifeService/GetHelpLines"
+	// LifeServiceGetImprintBookProcedure is the fully-qualified name of the LifeService's
+	// GetImprintBook RPC.
+	LifeServiceGetImprintBookProcedure = "/cestlavie.v1.LifeService/GetImprintBook"
 )
 
 // LifeServiceClient is a client for the cestlavie.v1.LifeService service.
@@ -107,6 +110,8 @@ type LifeServiceClient interface {
 	// GetHelpLines returns the help lines for a Territory (and the general ones) and which heavy tags show the box.
 	// Public: static content, no account needed.
 	GetHelpLines(context.Context, *connect.Request[v1.GetHelpLinesRequest]) (*connect.Response[v1.GetHelpLinesResponse], error)
+	// The Imprint Book (ADR 0022): every Imprint, in full when the account's Souls have met it.
+	GetImprintBook(context.Context, *connect.Request[v1.GetImprintBookRequest]) (*connect.Response[v1.GetImprintBookResponse], error)
 }
 
 // NewLifeServiceClient constructs a client for the cestlavie.v1.LifeService service. By default, it
@@ -216,6 +221,12 @@ func NewLifeServiceClient(httpClient connect.HTTPClient, baseURL string, opts ..
 			connect.WithSchema(lifeServiceMethods.ByName("GetHelpLines")),
 			connect.WithClientOptions(opts...),
 		),
+		getImprintBook: connect.NewClient[v1.GetImprintBookRequest, v1.GetImprintBookResponse](
+			httpClient,
+			baseURL+LifeServiceGetImprintBookProcedure,
+			connect.WithSchema(lifeServiceMethods.ByName("GetImprintBook")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
@@ -237,6 +248,7 @@ type lifeServiceClient struct {
 	getSharedLife    *connect.Client[v1.GetSharedLifeRequest, v1.GetSharedLifeResponse]
 	replaySharedLife *connect.Client[v1.ReplaySharedLifeRequest, v1.StartLifeResponse]
 	getHelpLines     *connect.Client[v1.GetHelpLinesRequest, v1.GetHelpLinesResponse]
+	getImprintBook   *connect.Client[v1.GetImprintBookRequest, v1.GetImprintBookResponse]
 }
 
 // CreateGuestSoul calls cestlavie.v1.LifeService.CreateGuestSoul.
@@ -319,6 +331,11 @@ func (c *lifeServiceClient) GetHelpLines(ctx context.Context, req *connect.Reque
 	return c.getHelpLines.CallUnary(ctx, req)
 }
 
+// GetImprintBook calls cestlavie.v1.LifeService.GetImprintBook.
+func (c *lifeServiceClient) GetImprintBook(ctx context.Context, req *connect.Request[v1.GetImprintBookRequest]) (*connect.Response[v1.GetImprintBookResponse], error) {
+	return c.getImprintBook.CallUnary(ctx, req)
+}
+
 // LifeServiceHandler is an implementation of the cestlavie.v1.LifeService service.
 type LifeServiceHandler interface {
 	CreateGuestSoul(context.Context, *connect.Request[v1.CreateGuestSoulRequest]) (*connect.Response[v1.CreateGuestSoulResponse], error)
@@ -353,6 +370,8 @@ type LifeServiceHandler interface {
 	// GetHelpLines returns the help lines for a Territory (and the general ones) and which heavy tags show the box.
 	// Public: static content, no account needed.
 	GetHelpLines(context.Context, *connect.Request[v1.GetHelpLinesRequest]) (*connect.Response[v1.GetHelpLinesResponse], error)
+	// The Imprint Book (ADR 0022): every Imprint, in full when the account's Souls have met it.
+	GetImprintBook(context.Context, *connect.Request[v1.GetImprintBookRequest]) (*connect.Response[v1.GetImprintBookResponse], error)
 }
 
 // NewLifeServiceHandler builds an HTTP handler from the service implementation. It returns the path
@@ -458,6 +477,12 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 		connect.WithSchema(lifeServiceMethods.ByName("GetHelpLines")),
 		connect.WithHandlerOptions(opts...),
 	)
+	lifeServiceGetImprintBookHandler := connect.NewUnaryHandler(
+		LifeServiceGetImprintBookProcedure,
+		svc.GetImprintBook,
+		connect.WithSchema(lifeServiceMethods.ByName("GetImprintBook")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/cestlavie.v1.LifeService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case LifeServiceCreateGuestSoulProcedure:
@@ -492,6 +517,8 @@ func NewLifeServiceHandler(svc LifeServiceHandler, opts ...connect.HandlerOption
 			lifeServiceReplaySharedLifeHandler.ServeHTTP(w, r)
 		case LifeServiceGetHelpLinesProcedure:
 			lifeServiceGetHelpLinesHandler.ServeHTTP(w, r)
+		case LifeServiceGetImprintBookProcedure:
+			lifeServiceGetImprintBookHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -563,4 +590,8 @@ func (UnimplementedLifeServiceHandler) ReplaySharedLife(context.Context, *connec
 
 func (UnimplementedLifeServiceHandler) GetHelpLines(context.Context, *connect.Request[v1.GetHelpLinesRequest]) (*connect.Response[v1.GetHelpLinesResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetHelpLines is not implemented"))
+}
+
+func (UnimplementedLifeServiceHandler) GetImprintBook(context.Context, *connect.Request[v1.GetImprintBookRequest]) (*connect.Response[v1.GetImprintBookResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("cestlavie.v1.LifeService.GetImprintBook is not implemented"))
 }

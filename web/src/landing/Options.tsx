@@ -24,13 +24,15 @@ function Group({ legend, children }: { legend: string; children: ReactNode }) {
 }
 
 /** Tùy chọn: collapsed; the defaults let the player start at once. */
-export function Options({ open, onToggle, name, onName, era, onEra, minutes, onMinutes, start }: {
+export function Options({ open, onToggle, name, onName, era, onEra, minutes, onMinutes, start, imprints = [], imprint = "", onImprint }: {
   open: boolean; onToggle: (open: boolean) => void;
   /** The start button at the foot of the panel (it submits the landing form): its label and whether it is locked. */
   start: { label: string; disabled: boolean };
   name: string; onName: (name: string) => void;
   era: Era; onEra: (era: Era) => void;
   minutes: LifeMinutes; onMinutes: (minutes: LifeMinutes) => void;
+  /** The Imprints the account has met that a new Soul may start with (the Imprint Book, ADR 0022). */
+  imprints?: ReadonlyArray<{ id: string; name: string }>; imprint?: string; onImprint?: (id: string) => void;
 }) {
   return (
     <details id="landing-options" className="panel" open={open} onToggle={(event) => onToggle(event.currentTarget.open)}>
@@ -54,6 +56,14 @@ export function Options({ open, onToggle, name, onName, era, onEra, minutes, onM
             <Choice key={value} label={text.lengths[value] ?? String(value)} selected={minutes === value} onSelect={() => onMinutes(value)} />
           ))}
         </Group>
+        {imprints.length > 0 && (
+          <Group legend={vi.afterlife.startImprint}>
+            <Choice label={vi.afterlife.noStartImprint} selected={imprint === ""} onSelect={() => onImprint?.("")} />
+            {imprints.map((im) => (
+              <Choice key={im.id} label={im.name} selected={imprint === im.id} onSelect={() => onImprint?.(im.id)} />
+            ))}
+          </Group>
+        )}
         <button type="submit" className="btn btn-primary px-8" disabled={start.disabled} aria-label={text.startWith}
           aria-describedby={start.disabled ? "landing-full" : undefined}>{start.label}</button>
       </div>

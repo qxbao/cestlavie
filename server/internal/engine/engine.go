@@ -177,7 +177,8 @@ type Year struct {
 
 // Life is a running Life.
 type Life struct {
-	rec             *[]Year // the Soul's trace of played years, when it keeps one
+	imprintFx       imprintFx // what the Imprints the Soul carries do through the Life (imprints.go)
+	rec             *[]Year   // the Soul's trace of played years, when it keeps one
 	c               *content.Bundle
 	deathCause      string
 	deathLine       string
@@ -297,8 +298,11 @@ type Mods struct {
 	Standing    string
 	Temperament string
 	Gifts       []string
-	family      BirthFamily
-	seen        map[string]bool // card ids the Soul met in earlier Lives
+	// Imprints are the ids of the Imprints the Soul carries into the Life: their lasting effects act through it
+	// (ADR 0022) and cards read them as `imprint.<id>`.
+	Imprints []string
+	family   BirthFamily
+	seen     map[string]bool // card ids the Soul met in earlier Lives
 }
 
 // StartWith is Start with Mods applied to the starting stats and Skills.
@@ -362,6 +366,7 @@ func StartWith(c *content.Bundle, seed uint64, b Birth, m Mods) (*Life, error) {
 		l.skills[s] = c.Life.StartSkill
 	}
 	l.applyBirthTraits()
+	l.carryImprints(m.Imprints)
 	l.applyGateTraits(m.Temperament, m.Gifts)
 	for _, s := range sortedKeys(m.Stats) {
 		l.apply(s, m.Stats[s])
@@ -763,7 +768,8 @@ func (l *Life) envAt(year int) content.Env {
 		}
 	}
 	env := content.Env{
-		Assets: l.investment.ownedAssets, Businesses: l.investment.ownedBusinesses,
+		Imprint: l.imprintFx.held,
+		Assets:  l.investment.ownedAssets, Businesses: l.investment.ownedBusinesses,
 		Age: year - l.birthYear, Year: year,
 		Health: l.stats.Health, Happiness: l.stats.Happiness,
 		Relations: l.stats.Relations, Knowledge: l.stats.Knowledge,
@@ -1089,6 +1095,9 @@ func (l *Life) apply(stat string, d int) {
 	if stat == content.StatWealth {
 		l.changeMoney(float64(d) * l.market.medianIncome / 10)
 		return
+	}
+	if stat == content.StatHeat && d > 0 {
+		d = l.boosted(&l.imprintFx.heatCarry, d, l.imprintFx.heat)
 	}
 	if p := l.stats.ptr(stat); p != nil {
 		*p = clampStat(stat, *p+d)

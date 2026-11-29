@@ -129,7 +129,7 @@ func (l *Life) pursue(p *content.Pursuit) []Entry {
 		l.apply(s, p.Growth.Stats[s])
 	}
 	for _, s := range sortedKeys(p.Growth.Skills) {
-		l.skills[s] = max(0, min(100, l.skills[s]+p.Growth.Skills[s]))
+		l.growSkill(s, p.Growth.Skills[s])
 	}
 	var out []Entry
 	for _, m := range p.Meets {

@@ -1,4 +1,5 @@
-import type { Figure, ImprintView, LifeView, WorkView } from "../gen/cestlavie/v1/life_pb";
+import type { Figure, ImprintEffect, ImprintView, LifeView, WorkView } from "../gen/cestlavie/v1/life_pb";
+import { imprintEffectLines } from "./imprintEffects";
 import { label, vi } from "../i18n";
 import type { Roster } from "../useLifeRun";
 import { play } from "./strings";
@@ -65,18 +66,38 @@ export function ImprintList({ imprints }: { imprints: ImprintView[] }) {
       <h2 className="panel-title"><Icon name="imprints" className="panel-icon" />{vi.afterlife.imprintsTitle}</h2>
       <ul className="space-y-1 text-sm">
         {imprints.map((im) => (
-          <li key={im.id} title={im.text}>
-            <span className="font-medium">{im.name}</span>{" "}
-            <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
-              {label(vi.afterlife.kinds, im.kind)}
-            </span>
-            <span className="block text-xs text-fg-2">
-              {vi.afterlife.imprintLeft} {im.left} {vi.afterlife.imprintLives}
-            </span>
+          <li key={im.id}>
+            <details className="fold">
+              <summary>
+                <span className="font-medium">{im.name}</span>{" "}
+                <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
+                  {label(vi.afterlife.kinds, im.kind)}
+                </span>
+                <span className="block text-xs text-fg-2">
+                  {vi.afterlife.imprintLeft} {im.left} {vi.afterlife.imprintLives}
+                </span>
+              </summary>
+              <ImprintDetail text={im.text} effects={im.effects}
+                origin={im.lifeNo ? vi.afterlife.imprintFrom(im.from, im.lifeNo) : vi.afterlife.imprintAtStart} />
+            </details>
           </li>
         ))}
       </ul>
     </section>
+  );
+}
+
+/** What an Imprint is and does: its text, one line per effect, and where it came from (ADR 0022). */
+export function ImprintDetail({ text, effects, origin }: { text: string; effects?: readonly ImprintEffect[]; origin?: string }) {
+  const lines = imprintEffectLines(effects ?? []);
+  return (
+    <div className="mt-1 space-y-1 text-xs">
+      <p>{text}</p>
+      {lines.length > 0 ? (
+        <ul className="list-disc pl-4">{lines.map((line) => <li key={line}>{line}</li>)}</ul>
+      ) : <p className="text-fg-2">{vi.afterlife.book.noEffects}</p>}
+      {origin && <p className="text-fg-2">{origin}</p>}
+    </div>
   );
 }
 
