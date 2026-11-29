@@ -2,18 +2,6 @@ package engine
 
 import "cestlavie/server/content"
 
-// adaptStats is hedonic adaptation (ADR 0013): at the start of each year, Happiness and Relations drift toward
-// a baseline, so good things fade and hard things linger instead of pinning a stat at 80–100 or 0–20.
-//
-//	baseline = clamp(base + sum of the deltas of every shift whose `when` holds, 0..100)
-//	above:   v -= round((v - baseline) * gain_fade)       (a gain is about half gone in a year)
-//	below:   v += round((baseline - v) * loss_recovery)   (a loss heals more slowly)
-//
-// The baseline reads lasting state only (Temperament, the Focus in force, living with a partner or alone,
-// Life facts such as widowed or divorced and how long ago they were set), never this year's events, so where
-// the player puts their Focus moves the level the stats return to. The drift runs before the year's events and
-// writes no ledger line: the stat bars just move, and ledger tone still follows the events' own effects.
-// Deterministic, no RNG. The numbers are all content (life.yml `adaptation`).
 // setContextEnv fills the values every condition may read that are not plain state: the Temperament, the Focus
 // in force, the years since each fact was set (`fact_age`), and this year's economy for the Life (`recession`,
 // `state_jobs`, `work_years`). Cards, choices, odds, Moments, the stat adaptation and the job search all read the
@@ -35,6 +23,18 @@ func (l *Life) setContextEnv(env *content.Env, year int) {
 	}
 }
 
+// adaptStats is hedonic adaptation (ADR 0013): at the start of each year, Happiness and Relations drift toward
+// a baseline, so good things fade and hard things linger instead of pinning a stat at 80–100 or 0–20.
+//
+//	baseline = clamp(base + sum of the deltas of every shift whose `when` holds, 0..100)
+//	above:   v -= round((v - baseline) * gain_fade)       (a gain is about half gone in a year)
+//	below:   v += round((baseline - v) * loss_recovery)   (a loss heals more slowly)
+//
+// The baseline reads lasting state only (Temperament, the Focus in force, living with a partner or alone,
+// Life facts such as widowed or divorced and how long ago they were set), never this year's events, so where
+// the player puts their Focus moves the level the stats return to. The drift runs before the year's events and
+// writes no ledger line: the stat bars just move, and ledger tone still follows the events' own effects.
+// Deterministic, no RNG. The numbers are all content (life.yml `adaptation`).
 func (l *Life) adaptStats() {
 	a := l.c.Life.Adaptation
 	if a == nil || len(a.Stats) == 0 {
