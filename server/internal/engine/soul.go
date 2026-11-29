@@ -723,6 +723,9 @@ func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
 		in.role = s.c.Afterlife.Role(s.verdict.Role)
 	}
 	s.after = startAfterlife(s.c, mix(s.seed, s.lives-1, 2), s.verdict.Realm, s.memory, in)
+	for _, h := range s.imprints {
+		s.after.held = append(s.after.held, h.ID)
+	}
 	s.wireTrace()
 	e.AfterlifeMoneyChange = s.after.endow(s.life)
 	s.stage = StageAfterlife
@@ -826,7 +829,7 @@ func (s *Soul) takeGateOption(opt content.GateOption) []Entry {
 			s.incoming = append(s.incoming, s.forced)
 		}
 	}
-	for _, im := range []string{s.after.realm.Imprint, opt.Imprint} {
+	for _, im := range append([]string{s.after.realm.Imprint, opt.Imprint}, s.after.bought...) {
 		if im != "" {
 			s.incoming = append(s.incoming, im)
 		}

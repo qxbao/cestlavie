@@ -17,9 +17,9 @@ realms:
       - { id: "courts_atone", name: "Làm việc thiện để chuộc lỗi", growth: { merit: 1, karma: -2, essence: -1 }, meets: [{ role: friend, chance: 0.1 }] }
       - { id: "courts_argue", name: "Cãi lý với phán quan", growth: { merit: -1, karma: 1, essence: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
     moves:
-      - { to: homeward_terrace, kind: offer, label: "Lên Vọng Hương Đài", text: "Có lời mời bạn đến Vọng Hương Đài. Bạn có muốn đi không?" }
-      - { to: heaven, kind: offer, when: "soul.merit >= 70 && soul.karma <= 35", label: "Lên Thiên Đình", text: "Có lời mời bạn đến Thiên Đình. Bạn có muốn đi không?" }
-      - { to: ancestors, kind: offer, when: "soul.merit >= 40 && soul.karma <= 45", label: "Về với tổ tiên", text: "Có lời mời bạn đến Cõi tổ tiên. Bạn có muốn đi không?" }
+      - { to: homeward_terrace, kind: offer, after: 2, label: "Lên Vọng Hương Đài", text: "Một quỷ sai chỉ tay về phía đài cao: ai muốn nhìn lại quê nhà lần cuối thì được lên Vọng Hương Đài." }
+      - { to: heaven, kind: offer, when: "soul.merit >= 70 && soul.karma <= 35", label: "Lên Thiên Đình", text: "Sứ giả Thiên Đình tới Thập Điện, đọc tên bạn trong danh sách những người được mời lên trời." }
+      - { to: ancestors, kind: offer, when: "soul.merit >= 40 && soul.karma <= 45", label: "Về với tổ tiên", text: "Hương khói của con cháu dẫn tới một lối nhỏ: ông bà tổ tiên đang chờ bạn ở cõi tổ tiên." }
       - { to: hell_1, kind: sentence, when: "soul.karma >= 60", text: "Bản án đã định: bạn bị giải xuống Địa ngục tầng 1 – Nghiệt Kính." }
       - { to: hungry_ghosts, kind: sentence, when: "soul.karma >= 50 && soul.merit < 30", text: "Bản án đã định: bạn bị giải xuống Cõi ngạ quỷ." }
       - { to: asura, kind: sentence, when: "soul.karma >= 50 && soul.essence >= 50", text: "Bản án đã định: bạn bị giải xuống Cõi A-tu-la." }
@@ -141,8 +141,8 @@ realms:
       - { id: "city_comfort", name: "An ủi những người cùng cảnh", growth: { merit: 2, essence: -1 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "city_petition", name: "Nộp đơn kêu oan", growth: { karma: -1, merit: 1 }, meets: [{ role: patron, chance: 0.1 }] }
     moves:
-      - { to: ten_courts, kind: offer, label: "Ra trình diện Thập Điện", text: "Có lời mời bạn đến Thập Điện Diêm Vương. Bạn có muốn đi không?" }
-      - { to: heaven, kind: offer, when: "soul.merit >= 55 && soul.karma <= 40", label: "Lên Thiên Đình", text: "Có lời mời bạn đến Thiên Đình. Bạn có muốn đi không?" }
+      - { to: ten_courts, kind: offer, after: 3, label: "Ra trình diện Thập Điện", text: "Quan coi thành đến báo: Thập Điện đã có chỗ xét lại vụ của bạn, nếu bạn muốn ra trình diện." }
+      - { to: heaven, kind: offer, when: "soul.merit >= 55 && soul.karma <= 40", label: "Lên Thiên Đình", text: "Thiên Đình nghe tiếng kêu oan của bạn và cho người xuống mời bạn lên." }
     # A Soul from outside Vietnam is first offered a home like the one it lost (`origin`: the Territory its last
     # Life was born in), so the Gate never shows it only Vietnamese villages.
     gate_options:
@@ -221,8 +221,8 @@ realms:
       - { id: "asura_rest", name: "Dưỡng sức sau trận đánh", growth: { essence: 2, karma: -1 }, meets: [{ role: friend, chance: 0.1 }] }
       - { id: "asura_conquer", name: "Đánh chiếm thêm đất", growth: { essence: -2, karma: 2 }, meets: [{ role: accomplice, chance: 0.12 }] }
     moves:
-      - { to: ten_courts, kind: offer, when: "soul.karma <= 40", label: "Rời chiến trường để về Thập Điện", text: "Có lời mời bạn đến Thập Điện Diêm Vương. Bạn có muốn đi không?" }
-      - { to: heaven, kind: offer, when: "soul.merit >= 65", label: "Nhận lời chiêu hàng của Thiên Đình", text: "Có lời mời bạn đến Thiên Đình. Bạn có muốn đi không?" }
+      - { to: ten_courts, kind: offer, when: "soul.karma <= 40", label: "Rời chiến trường về Thập Điện", text: "Tiếng trống tạm lắng. Một sứ giả Thập Điện đứng bên rìa chiến trường, chờ ai muốn buông giáo theo về." }
+      - { to: heaven, kind: offer, when: "soul.merit >= 65", label: "Nhận lời chiêu hàng", text: "Thiên Đình gửi lời chiêu hàng tới các chiến binh A-tu-la, hứa cho một chỗ đứng nơi điện ngọc." }
     gate_options:
       - id: fr_asura_garrison
         label: Một gia đình nhà binh ở một thành phố có đồn lính của Pháp
@@ -274,7 +274,7 @@ realms:
       - { id: "heaven_feast", name: "Dự yến tiệc trên mây", growth: { essence: 2, merit: -2 }, meets: [{ role: friend, chance: 0.12 }] }
       - { id: "heaven_study", name: "Nghe giảng đạo", growth: { merit: 2, karma: -1, essence: -1 } }
     moves:
-      - { to: pure_land, kind: offer, when: "soul.merit >= 85 && soul.karma <= 20", label: "Hướng về Tịnh Độ", text: "Có lời mời bạn đến Tịnh Độ. Bạn có muốn đi không?" }
+      - { to: pure_land, kind: offer, when: "soul.merit >= 85 && soul.karma <= 20", label: "Hướng về Tịnh Độ", text: "Tiếng chuông từ phương Tây vọng đến: Tịnh Độ mở cửa đón những linh hồn đã sạch nghiệp." }
     gate_options:
       - id: fr_heaven_lyon
         label: Một gia đình khá giả ở Lyon
@@ -305,7 +305,7 @@ realms:
       - { id: "ancestors_rest", name: "Nghỉ ngơi bên người thân", default: true, growth: { essence: 2 }, meets: [{ role: friend, chance: 0.15 }] }
       - { id: "ancestors_watch", name: "Dõi theo con cháu", growth: { merit: 1, essence: -1, memory: 1 }, meets: [{ role: friend, chance: 0.1 }] }
     moves:
-      - { to: heaven, kind: offer, when: "soul.merit >= 60 && soul.karma <= 40", label: "Lên Thiên Đình", text: "Có lời mời bạn đến Thiên Đình. Bạn có muốn đi không?" }
+      - { to: heaven, kind: offer, when: "soul.merit >= 60 && soul.karma <= 40", label: "Lên Thiên Đình", text: "Ngọc Hoàng ban chiếu mời những linh hồn nhiều công đức ở cõi tổ tiên lên Thiên Đình." }
     gate_options:
       - *g_home_china
       - *g_home_india

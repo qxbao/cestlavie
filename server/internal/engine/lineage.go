@@ -413,3 +413,23 @@ func (a *Afterlife) chooseWatch(id string) ([]Entry, error) {
 	a.status = Running
 	return []Entry{e}, nil
 }
+
+// remit is money burnt back to the living lineage (ADR 0022): every living descendant gains `points` of Wealth (and
+// as much of its Money, so the next year's market keeps the rise).
+func (a *Afterlife) remit(points int) {
+	if a.ly == nil {
+		return
+	}
+	for i := range a.ly.members {
+		f := &a.ly.members[i]
+		if !f.Alive || f.Generation < 1 {
+			continue
+		}
+		f.Wealth = min(100, f.Wealth+points)
+		if f.Money > 0 {
+			f.Money *= 1 + float64(points)/100
+		}
+		a.ly.dirty = true
+	}
+	a.livingDirty = true
+}

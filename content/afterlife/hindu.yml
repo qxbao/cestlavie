@@ -38,8 +38,8 @@ realms:
       - { id: "yam_serve", name: "Phụ giúp các sứ giả dẫn người mới tới", growth: { punya: 2, prana: -1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "yam_argue", name: "Cãi lại từng dòng trong sổ", growth: { papa: 2, prana: 1 }, meets: [{ role: enemy, chance: 0.1 }] }
     moves:
-      - { to: svarga, kind: offer, when: "soul.punya >= 60 && soul.papa <= 25", label: "Được dẫn lên Svarga", text: "Có lời mời bạn đến Svarga – Cõi trời của Indra. Bạn có muốn đi không?" }
-      - { to: pitrloka, kind: offer, when: "soul.punya >= 40", label: "Theo khói lễ về Pitrloka", text: "Có lời mời bạn đến Pitrloka – Cõi tổ tiên. Bạn có muốn đi không?" }
+      - { to: svarga, kind: offer, when: "soul.punya >= 60 && soul.papa <= 25", label: "Lên Svarga", text: "Chitragupta gấp sổ, gật đầu: phước báu của bạn đủ để lên Svarga, cõi trời của Indra." }
+      - { to: pitrloka, kind: offer, when: "soul.punya >= 40", label: "Về Pitrloka", text: "Khói lễ shraddha của con cháu bay tới, mở lối cho bạn về Pitrloka cùng các bậc tổ tiên." }
       - { to: naraka, kind: sentence, when: "soul.papa >= 50", text: "Bản án đã định: bạn bị giải xuống Naraka – Cõi trả nghiệp." }
     gate_options:
       - &h_ganga_village
@@ -102,7 +102,7 @@ realms:
       - { id: "pre_crave", name: "Đuổi theo mùi thức ăn của người sống", growth: { papa: 2, prana: 1 }, meets: [{ role: enemy, chance: 0.1 }] }
     moves:
       - { to: yamapuri, kind: sentence, when: "soul.prana >= 60", text: "Sứ giả của Yama tìm đến, đưa bạn qua sông về Yamapuri – Kinh thành của Yama." }
-      - { to: pitrloka, kind: offer, when: "soul.punya >= 45 && soul.papa <= 35", label: "Được lễ cúng đưa về với tổ tiên", text: "Có lời mời bạn đến Pitrloka – Cõi tổ tiên. Bạn có muốn đi không?" }
+      - { to: pitrloka, kind: offer, when: "soul.punya >= 45 && soul.papa <= 35", label: "Về với tổ tiên", text: "Lễ cúng của người nhà đã đủ, các bậc tổ tiên ở Pitrloka gọi bạn về đoàn tụ." }
     gate_options:
       - &h_assam_tea
         id: assam_tea_labourers
@@ -131,6 +131,7 @@ realms:
       - { id: "nar_recall", name: "Nhớ lại từng người mình đã làm tổn thương", growth: { papa: -3, punya: 1, prana: -1 }, meets: [{ role: friend, chance: 0.08 }] }
       - { id: "nar_name", name: "Niệm danh hiệu thần linh mình thờ thuở nhỏ", growth: { papa: -1, prana: 1 }, meets: [{ role: patron, chance: 0.08 }] }
       - { id: "nar_rage", name: "Oán hận kẻ đã đẩy mình tới đây", growth: { papa: 2, prana: -1 }, meets: [{ role: enemy, chance: 0.08 }] }
+    rebirth: { when: "soul.papa <= 30" }
     moves:
       - { to: yamapuri, kind: sentence, when: "soul.papa <= 15", text: "Hạn phạt đã mãn, bạn được đưa về Yamapuri – Kinh thành của Yama." }
     gate_options:
@@ -150,7 +151,7 @@ realms:
       - { id: "pat_naga", name: "Hầu cận một vị vua naga", growth: { punya: 1, prana: 1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "pat_quiet", name: "Lánh vào một góc vắng để nghĩ về kiếp trước", growth: { papa: -2, prana: -1 } }
     moves:
-      - { to: yamapuri, kind: offer, label: "Lên Yamapuri xin xét lại", text: "Có lời mời bạn đến Yamapuri – Kinh thành của Yama. Bạn có muốn đi không?" }
+      - { to: yamapuri, kind: offer, after: 3, label: "Lên Yamapuri xin xét lại", text: "Một sứ giả của Yama đi ngang các sảnh ngọc, hỏi bạn có muốn lên Yamapuri để được xét lại không." }
     gate_options:
       - &h_punjab_soldiers
         id: punjab_soldiers
@@ -172,7 +173,7 @@ realms:
       - { id: "pit_bless", name: "Phù hộ cho con cháu còn sống", growth: { punya: 2, prana: -1 }, meets: [{ role: patron, chance: 0.08 }] }
       - { id: "pit_stories", name: "Nghe ông bà kể chuyện những đời xa xưa", growth: { punya: 1, papa: -1 } }
     moves:
-      - { to: svarga, kind: offer, when: "soul.punya >= 65 && soul.papa <= 20", label: "Theo ánh sáng lên Svarga", text: "Có lời mời bạn đến Svarga – Cõi trời của Indra. Bạn có muốn đi không?" }
+      - { to: svarga, kind: offer, when: "soul.punya >= 65 && soul.papa <= 20", label: "Lên Svarga", text: "Một vệt sáng từ Svarga rọi xuống Pitrloka, gọi những linh hồn đủ phước báu đi lên." }
     gate_options:
       - *h_ganga_village
       - *h_leicester
@@ -195,7 +196,7 @@ realms:
       - { id: "sva_listen", name: "Nghe các bậc hiền triết luận đạo", growth: { punya: 1, papa: -1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "sva_give", name: "Chia phước cho những linh hồn mới lên", growth: { punya: 1, prana: -1 }, meets: [{ role: friend, chance: 0.1 }] }
     moves:
-      - { to: brahmaloka, kind: offer, when: "soul.punya >= 85 && soul.papa <= 15", label: "Đi tiếp lên Brahmaloka", text: "Có lời mời bạn đến Brahmaloka – Cõi cao nhất. Bạn có muốn đi không?" }
+      - { to: brahmaloka, kind: offer, when: "soul.punya >= 85 && soul.papa <= 15", label: "Đi tiếp lên Brahmaloka", text: "Phía trên cả cõi trời của Indra, Brahmaloka mở ra cho những linh hồn đã gần buông bỏ hết." }
       - { to: yamapuri, kind: sentence, when: "soul.punya <= 20", text: "Phước báu đã cạn, bạn rơi khỏi Svarga, xuống Yamapuri – Kinh thành của Yama." }
     gate_options:
       - *h_ganga_village

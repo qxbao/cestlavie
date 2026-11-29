@@ -14,9 +14,10 @@ realms:
       - &h_endure_s { id: "hell_endure", name: "Chịu hình phạt đã định", default: true, growth: { karma: -3, essence: -1 } }
       - &h_repent { id: "hell_repent", name: "Sám hối", growth: { merit: 1, karma: -2, essence: -1 }, meets: [{ role: friend, chance: 0.1 }] }
       - &h_defy { id: "hell_defy", name: "Phản kháng", growth: { karma: 3, essence: -1 }, meets: [{ role: enemy, chance: 0.1 }] }
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: ten_courts, kind: sentence, when: "soul.karma <= 9", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
-      - { to: hell_2, kind: sentence, when: "soul.karma >= 17", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 2 – Bạt Thiệt." }
+      - { to: ten_courts, kind: sentence, when: "soul.karma <= 35", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
+      - { to: hell_2, kind: sentence, when: "soul.karma >= 62", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 2 – Bạt Thiệt." }
     gate_options: &hell_gate
       - id: fr_hell_mine
         label: Một gia đình thợ mỏ ở miền Bắc nước Pháp
@@ -60,9 +61,10 @@ realms:
       - *h_endure_s
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_1, kind: sentence, when: "soul.karma <= 10", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 1 – Nghiệt Kính." }
-      - { to: hell_3, kind: sentence, when: "soul.karma >= 18", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 3 – Tiễn Đao." }
+      - { to: hell_1, kind: sentence, when: "soul.karma <= 56", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 1 – Nghiệt Kính." }
+      - { to: hell_3, kind: sentence, when: "soul.karma >= 64", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 3 – Tiễn Đao." }
     gate_options: *hell_gate
   - id: hell_3
     cosmology: underworld
@@ -74,9 +76,10 @@ realms:
       - *h_endure_s
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_2, kind: sentence, when: "soul.karma <= 11", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 2 – Bạt Thiệt." }
-      - { to: hell_4, kind: sentence, when: "soul.karma >= 19", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 4 – Thiết Thụ." }
+      - { to: hell_2, kind: sentence, when: "soul.karma <= 58", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 2 – Bạt Thiệt." }
+      - { to: hell_4, kind: sentence, when: "soul.karma >= 66", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 4 – Thiết Thụ." }
     gate_options: *hell_gate
   - id: hell_4
     cosmology: underworld
@@ -88,9 +91,10 @@ realms:
       - *h_endure_s
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_3, kind: sentence, when: "soul.karma <= 12", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 3 – Tiễn Đao." }
-      - { to: hell_5, kind: sentence, when: "soul.karma >= 20", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 5 – Chưng Lung." }
+      - { to: hell_3, kind: sentence, when: "soul.karma <= 60", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 3 – Tiễn Đao." }
+      - { to: hell_5, kind: sentence, when: "soul.karma >= 68", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 5 – Chưng Lung." }
     gate_options: *hell_gate
   - id: hell_5
     cosmology: underworld
@@ -102,9 +106,10 @@ realms:
       - *h_endure_s
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_4, kind: sentence, when: "soul.karma <= 13", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 4 – Thiết Thụ." }
-      - { to: hell_6, kind: sentence, when: "soul.karma >= 21", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 6 – Đồng Trụ." }
+      - { to: hell_4, kind: sentence, when: "soul.karma <= 62", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 4 – Thiết Thụ." }
+      - { to: hell_6, kind: sentence, when: "soul.karma >= 70", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 6 – Đồng Trụ." }
     gate_options: *hell_gate
   - id: hell_6
     cosmology: underworld
@@ -116,9 +121,10 @@ realms:
       - *h_endure_s
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_5, kind: sentence, when: "soul.karma <= 14", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 5 – Chưng Lung." }
-      - { to: hell_7, kind: sentence, when: "soul.karma >= 22", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 7 – Đao Sơn." }
+      - { to: hell_5, kind: sentence, when: "soul.karma <= 64", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 5 – Chưng Lung." }
+      - { to: hell_7, kind: sentence, when: "soul.karma >= 72", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 7 – Đao Sơn." }
     gate_options: *hell_gate
   - id: hell_7
     cosmology: underworld
@@ -130,9 +136,10 @@ realms:
       - &h_endure_m { id: "hell_endure", name: "Chịu hình phạt đã định", default: true, growth: { karma: -3, essence: -1 } }
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_6, kind: sentence, when: "soul.karma <= 15", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 6 – Đồng Trụ." }
-      - { to: hell_8, kind: sentence, when: "soul.karma >= 23", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 8 – Băng Sơn." }
+      - { to: hell_6, kind: sentence, when: "soul.karma <= 66", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 6 – Đồng Trụ." }
+      - { to: hell_8, kind: sentence, when: "soul.karma >= 74", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 8 – Băng Sơn." }
     gate_options: *hell_gate
   - id: hell_8
     cosmology: underworld
@@ -144,9 +151,10 @@ realms:
       - *h_endure_m
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_7, kind: sentence, when: "soul.karma <= 16", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 7 – Đao Sơn." }
-      - { to: hell_9, kind: sentence, when: "soul.karma >= 24", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 9 – Du Oa." }
+      - { to: hell_7, kind: sentence, when: "soul.karma <= 68", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 7 – Đao Sơn." }
+      - { to: hell_9, kind: sentence, when: "soul.karma >= 76", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 9 – Du Oa." }
     gate_options: *hell_gate
   - id: hell_9
     cosmology: underworld
@@ -158,9 +166,10 @@ realms:
       - *h_endure_m
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_8, kind: sentence, when: "soul.karma <= 17", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 8 – Băng Sơn." }
-      - { to: hell_10, kind: sentence, when: "soul.karma >= 25", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 10 – Ngưu Khanh." }
+      - { to: hell_8, kind: sentence, when: "soul.karma <= 70", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 8 – Băng Sơn." }
+      - { to: hell_10, kind: sentence, when: "soul.karma >= 78", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 10 – Ngưu Khanh." }
     gate_options: *hell_gate
   - id: hell_10
     cosmology: underworld
@@ -172,9 +181,10 @@ realms:
       - *h_endure_m
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_9, kind: sentence, when: "soul.karma <= 18", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 9 – Du Oa." }
-      - { to: hell_11, kind: sentence, when: "soul.karma >= 26", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 11 – Thạch Áp." }
+      - { to: hell_9, kind: sentence, when: "soul.karma <= 72", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 9 – Du Oa." }
+      - { to: hell_11, kind: sentence, when: "soul.karma >= 80", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 11 – Thạch Áp." }
     gate_options: *hell_gate
   - id: hell_11
     cosmology: underworld
@@ -186,9 +196,10 @@ realms:
       - *h_endure_m
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_10, kind: sentence, when: "soul.karma <= 19", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 10 – Ngưu Khanh." }
-      - { to: hell_12, kind: sentence, when: "soul.karma >= 27", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 12 – Thung Cữu." }
+      - { to: hell_10, kind: sentence, when: "soul.karma <= 74", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 10 – Ngưu Khanh." }
+      - { to: hell_12, kind: sentence, when: "soul.karma >= 82", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 12 – Thung Cữu." }
     gate_options: *hell_gate
   - id: hell_12
     cosmology: underworld
@@ -200,9 +211,10 @@ realms:
       - *h_endure_m
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_11, kind: sentence, when: "soul.karma <= 20", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 11 – Thạch Áp." }
-      - { to: hell_13, kind: sentence, when: "soul.karma >= 28", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 13 – Huyết Trì." }
+      - { to: hell_11, kind: sentence, when: "soul.karma <= 76", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 11 – Thạch Áp." }
+      - { to: hell_13, kind: sentence, when: "soul.karma >= 84", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 13 – Huyết Trì." }
     gate_options: *hell_gate
   - id: hell_13
     cosmology: underworld
@@ -214,9 +226,10 @@ realms:
       - &h_endure_d { id: "hell_endure", name: "Chịu hình phạt đã định", default: true, growth: { karma: -3, essence: -2 } }
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_12, kind: sentence, when: "soul.karma <= 21", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 12 – Thung Cữu." }
-      - { to: hell_14, kind: sentence, when: "soul.karma >= 29", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 14 – Trách Hình." }
+      - { to: hell_12, kind: sentence, when: "soul.karma <= 78", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 12 – Thung Cữu." }
+      - { to: hell_14, kind: sentence, when: "soul.karma >= 86", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 14 – Trách Hình." }
     gate_options: *hell_gate
   - id: hell_14
     cosmology: underworld
@@ -228,9 +241,10 @@ realms:
       - *h_endure_d
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_13, kind: sentence, when: "soul.karma <= 22", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 13 – Huyết Trì." }
-      - { to: hell_15, kind: sentence, when: "soul.karma >= 30", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 15 – Hỏa Sơn." }
+      - { to: hell_13, kind: sentence, when: "soul.karma <= 80", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 13 – Huyết Trì." }
+      - { to: hell_15, kind: sentence, when: "soul.karma >= 88", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 15 – Hỏa Sơn." }
     gate_options: *hell_gate
   - id: hell_15
     cosmology: underworld
@@ -242,9 +256,10 @@ realms:
       - *h_endure_d
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_14, kind: sentence, when: "soul.karma <= 23", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 14 – Trách Hình." }
-      - { to: hell_16, kind: sentence, when: "soul.karma >= 31", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 16 – Thạch Ma." }
+      - { to: hell_14, kind: sentence, when: "soul.karma <= 82", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 14 – Trách Hình." }
+      - { to: hell_16, kind: sentence, when: "soul.karma >= 90", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 16 – Thạch Ma." }
     gate_options: *hell_gate
   - id: hell_16
     cosmology: underworld
@@ -256,9 +271,10 @@ realms:
       - *h_endure_d
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_15, kind: sentence, when: "soul.karma <= 24", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 15 – Hỏa Sơn." }
-      - { to: hell_17, kind: sentence, when: "soul.karma >= 32", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 17 – Đao Cứ." }
+      - { to: hell_15, kind: sentence, when: "soul.karma <= 84", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 15 – Hỏa Sơn." }
+      - { to: hell_17, kind: sentence, when: "soul.karma >= 92", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 17 – Đao Cứ." }
     gate_options: *hell_gate
   - id: hell_17
     cosmology: underworld
@@ -270,9 +286,10 @@ realms:
       - *h_endure_d
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_16, kind: sentence, when: "soul.karma <= 25", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 16 – Thạch Ma." }
-      - { to: hell_18, kind: sentence, when: "soul.karma >= 33", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 18 – Vô Gián." }
+      - { to: hell_16, kind: sentence, when: "soul.karma <= 86", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 16 – Thạch Ma." }
+      - { to: hell_18, kind: sentence, when: "soul.karma >= 94", text: "Nghiệp vẫn còn nặng, bạn bị giải xuống Địa ngục tầng 18 – Vô Gián." }
     gate_options: *hell_gate
   - id: hell_18
     cosmology: underworld
@@ -284,6 +301,7 @@ realms:
       - *h_endure_d
       - *h_repent
       - *h_defy
+    rebirth: { when: "soul.karma <= 45" }
     moves:
-      - { to: hell_17, kind: sentence, when: "soul.karma <= 26", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 17 – Đao Cứ." }
+      - { to: hell_17, kind: sentence, when: "soul.karma <= 88", text: "Hạn phạt ở tầng này đã mãn, bạn được đưa lên Địa ngục tầng 17 – Đao Cứ." }
     gate_options: *hell_gate

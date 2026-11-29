@@ -73,6 +73,8 @@ type Afterlife struct {
 	expelled   bool           // the Gate was forced after too many declines: no second-death mark
 	errand     bool           // a rank's Offer took the Soul away from its Role's Realm
 	deferUntil int            // a bribe holds the Sentences off until this Afterlife year
+	held       []string       // the Imprints the Soul holds (a cleanse spend drops one)
+	bought     []string       // Imprints bought at the Rebirth Gate, taken with the option
 }
 
 func startAfterlife(c *content.Bundle, seed uint64, realmID string, memory int, in afterIn) *Afterlife {

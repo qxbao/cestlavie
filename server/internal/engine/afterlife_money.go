@@ -155,7 +155,21 @@ func (a *Afterlife) canSpend(o content.AfterlifeSpend, stage Stage, gate *Gate) 
 	if a.spent[o.ID] || (o.Realm != "" && o.Realm != a.realm.ID) {
 		return false
 	}
+	running := stage == StageAfterlife && a.status == Running
 	switch o.Kind {
+	case content.SpendStay: // a Sentence would take the Soul next year
+		env := a.env()
+		return running && a.year >= a.deferUntil && slices.ContainsFunc(a.realm.Moves, func(m content.Move) bool {
+			return m.Kind == content.MoveSentence && m.Holds(env)
+		})
+	case content.SpendCleanse:
+		return running && slices.Contains(a.held, o.Target)
+	case content.SpendImprint:
+		return stage == StageGate && !gate.Forced && !slices.Contains(a.bought, o.Target)
+	case content.SpendRemit:
+		return running && a.Heirs() > 0
+	case content.SpendEase:
+		return running && a.refusals > 0
 	case content.SpendGate:
 		return stage == StageGate && !gate.Forced &&
 			!slices.ContainsFunc(gate.opts, func(g content.GateOption) bool { return g.ID == o.Target })
@@ -196,7 +210,7 @@ func (s *Soul) spendAfterlifeMoney(action string) ([]Entry, error) {
 		a.spent = make(map[string]bool)
 	}
 	a.spent[id] = true
-	if o.Kind == content.SpendBribe || o.Kind == content.SpendPotion {
+	if o.Kind == content.SpendBribe || o.Kind == content.SpendPotion || o.Kind == content.SpendStay || o.Kind == content.SpendEase {
 		a.deeds = append(a.deeds, Deed{Kind: "bribery", EventID: id, Year: a.MortalYear(), Age: a.year})
 	}
 	e := Entry{EventID: id, Title: o.Title, Text: o.RefusedText, AfterlifeMoneyChange: -o.Price}
@@ -211,6 +225,17 @@ func (s *Soul) spendAfterlifeMoney(action string) ([]Entry, error) {
 		e.Effects = []Effect{{Stat: o.Stat, Delta: a.stats[o.Stat] - before}}
 	case content.SpendBridge:
 		a.hasten = offerRebirth
+	case content.SpendStay:
+		a.deferUntil = a.year + 1 + o.Delta // the Sentence that would come next year waits `delta` years
+	case content.SpendCleanse:
+		a.held = slices.DeleteFunc(a.held, func(id string) bool { return id == o.Target })
+		s.imprints = slices.DeleteFunc(s.imprints, func(h HeldImprint) bool { return h.ID == o.Target })
+	case content.SpendImprint:
+		a.bought = append(a.bought, o.Target)
+	case content.SpendRemit:
+		a.remit(o.Delta)
+	case content.SpendEase:
+		a.refusals = max(0, a.refusals-o.Delta)
 	case content.SpendGate:
 		for _, g := range a.realm.Gate {
 			if g.ID == o.Target { // content validation guarantees the target exists

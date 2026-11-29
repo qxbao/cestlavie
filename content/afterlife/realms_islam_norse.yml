@@ -15,7 +15,7 @@ realms:
       - { id: "bar_hear", name: "Lắng nghe lời cầu của người sống", growth: { iman: 2, spirit: -1 }, meets: [{ role: patron, chance: 0.08 }] }
       - { id: "bar_doubt", name: "Cãi lại câu hỏi của hai thiên thần", growth: { burden: 2, spirit: 1 }, meets: [{ role: enemy, chance: 0.08 }] }
     moves:
-      - { to: jannah, kind: offer, when: "soul.iman >= 60 && soul.burden <= 35", label: "Được mở cổng khu vườn", text: "Có lời mời bạn đến Jannah – Khu vườn. Bạn có muốn đi không?" }
+      - { to: jannah, kind: offer, when: "soul.iman >= 60 && soul.burden <= 35", label: "Vào khu vườn", text: "Cổng khu vườn hé mở; đức tin của bạn đủ để bước vào Jannah." }
       - { to: jahannam, kind: sentence, when: "soul.burden >= 60 && soul.iman < 45", text: "Bản án đã định: bạn bị giải xuống Jahannam – Ngọn lửa." }
     gate_options:
       - id: fr_barzakh_marseille
@@ -84,6 +84,7 @@ realms:
       - { id: "jah_endure", name: "Chịu sức nóng đã định", default: true, growth: { burden: -2, spirit: -1 } }
       - { id: "jah_repent", name: "Cầu xin ân xá", growth: { burden: -3, iman: 1, spirit: -1 }, meets: [{ role: friend, chance: 0.08 }] }
       - { id: "jah_defy", name: "Gào lên chống cự", growth: { burden: 2, spirit: -1 }, meets: [{ role: enemy, chance: 0.1 }] }
+    rebirth: { when: "soul.burden <= 30" }
     moves:
       - { to: barzakh, kind: sentence, when: "soul.burden <= 12", text: "Hạn phạt đã mãn, bạn được đưa về Barzakh." }
     gate_options:
@@ -111,6 +112,8 @@ realms:
       - { id: "val_feast", name: "Dự tiệc trong đại sảnh", default: true, growth: { glory: 1, spirit: 1 }, meets: [{ role: friend, chance: 0.12 }] }
       - { id: "val_duel", name: "Giao đấu giữa sân", paid: true, growth: { glory: 2, spirit: -1 }, meets: [{ role: enemy, chance: 0.1 }] }
       - { id: "val_listen", name: "Nghe thi nhân hát sử thi", growth: { glory: 1, rancor: -1 }, meets: [{ role: patron, chance: 0.08 }] }
+    moves:
+      - { to: hel, kind: sentence, when: "soul.rancor >= 70", text: "Oán hận đè nặng hơn mọi chiến công, bạn bị đuổi khỏi đại sảnh, xuống Hel." }
     gate_options:
       - &g_east_coast
         id: east_coast_town
@@ -151,7 +154,7 @@ realms:
       - { id: "hel_tell", name: "Kể chuyện cho những linh hồn mới đến", paid: true, growth: { glory: 1, spirit: 1 }, meets: [{ role: patron, chance: 0.1 }] }
       - { id: "hel_rage", name: "Gầm lên chống lại bóng tối", growth: { rancor: 2, glory: 1, spirit: -1 }, meets: [{ role: enemy, chance: 0.1 }] }
     moves:
-      - { to: valhalla, kind: offer, when: "soul.glory >= 60", label: "Được Valkyrie gọi lên đại sảnh", text: "Có lời mời bạn đến Valhalla. Bạn có muốn đi không?" }
+      - { to: valhalla, kind: offer, when: "soul.glory >= 60", label: "Lên đại sảnh", text: "Một Valkyrie cưỡi ngựa xuyên qua màn sương của Hel, gọi tên bạn lên Valhalla." }
     gate_options:
       - *g_east_coast
       - *g_prairie
