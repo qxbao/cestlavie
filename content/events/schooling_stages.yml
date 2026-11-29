@@ -2,7 +2,9 @@
 # Third arc (ADR 0012): schooling. Stage cards: primary, lower secondary, the upper-secondary entrance decision, and the
 # graduation cards reached only through `plan` (they carry `when: "false"`). The Life's highest stage completed is the
 # fact `edu`, its field of study the fact `field` (content/facts.yml); degrees are Credentials (content/credentials.yml).
-# Entrance cards are passage cards (ADR 0020): each comes in the first year of its age window that the Life qualifies, once. Money is in years of median income; costs of
+# Entrance cards are passage cards (ADR 0020): each comes in the first year of its age window that the Life qualifies, once.
+# The primary and lower-secondary cards have no choice (a child of six or eleven does not decide; the family does, by
+# its means): the Life goes on, and may drop out on the way. The upper-secondary card is the first schooling choice. A Life that never went can come back through the evening classes (schooling_return.yml). Money is in years of median income; costs of
 # a child fall on the household (ADR 0011).
 
 - id: school_primary_old
@@ -14,33 +16,23 @@
   weight: 10000
   once: true
   salience: passage
-  choices:
-    - id: go
-      label: "Chăm chỉ theo học"
-      outcomes:
-        - weight: 6
-          text: "Bạn học thuộc những bài đầu tiên và biết đọc, biết viết trước các bạn cùng xóm."
-          effects: { knowledge: 2 }
-          skills: { scholarship: 2 }
-          odds:
-            - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho đi học" }
-            - { when: "wealth >= 60", mult: 1.3, why: "gia đình khá giả lo đủ sách vở và bữa ăn cho bạn đi học" }
-          facts: { set: [enrolled], set_values: { edu: primary } }
-        - weight: 1
-          bad: true
-          text: "Gia cảnh chao đảo giữa chừng, bạn phải nghỉ học khi còn dở dang."
-          effects: { happiness: -2 }
-          odds:
-            - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
-            - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
-          facts: { set: [dropped_out], clear: [enrolled] }
-    - id: stay
-      label: "Ở nhà phụ giúp gia đình"
-      outcomes:
-        - weight: 1
-          text: "Bạn ở nhà phụ việc, chữ nghĩa chỉ biết lõm bõm qua người lớn."
-          effects: { happiness: 1 }
-          skills: { craft: 1 }
+  outcomes:
+    - weight: 6
+      text: "Bạn học thuộc những bài đầu tiên và biết đọc, biết viết trước các bạn cùng xóm."
+      effects: { knowledge: 2 }
+      skills: { scholarship: 2 }
+      odds:
+        - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho đi học" }
+        - { when: "wealth >= 60", mult: 1.3, why: "gia đình khá giả lo đủ sách vở và bữa ăn cho bạn đi học" }
+      facts: { set: [enrolled], set_values: { edu: primary } }
+    - weight: 1
+      bad: true
+      text: "Gia cảnh chao đảo giữa chừng, bạn phải nghỉ học khi còn dở dang."
+      effects: { happiness: -2 }
+      odds:
+        - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
+        - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
+      facts: { set: [dropped_out], clear: [enrolled] }
 
 - id: school_primary_early
   status: reviewed
@@ -51,33 +43,23 @@
   weight: 10000
   once: true
   salience: passage
-  choices:
-    - id: go
-      label: "Đến trường mỗi sáng"
-      outcomes:
-        - weight: 6
-          text: "Mỗi sáng bạn đến lớp cùng lũ trẻ trong xóm, từng bước biết đọc biết viết."
-          effects: { knowledge: 2 }
-          skills: { scholarship: 2 }
-          odds:
-            - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho đi học" }
-            - { when: "wealth >= 60", mult: 1.3, why: "gia đình khá giả lo đủ sách vở và bữa ăn cho bạn đi học" }
-          facts: { set: [enrolled], set_values: { edu: primary } }
-        - weight: 1
-          bad: true
-          text: "Mùa màng thất bát, bạn phải nghỉ học để phụ nhà."
-          effects: { happiness: -2 }
-          odds:
-            - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
-            - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
-          facts: { set: [dropped_out], clear: [enrolled] }
-    - id: stay
-      label: "Ở nhà phụ giúp gia đình"
-      outcomes:
-        - weight: 1
-          text: "Bạn ở nhà phụ việc, học chữ qua người lớn trong lúc rảnh rỗi."
-          effects: { happiness: 1 }
-          skills: { craft: 1 }
+  outcomes:
+    - weight: 6
+      text: "Mỗi sáng bạn đến lớp cùng lũ trẻ trong xóm, từng bước biết đọc biết viết."
+      effects: { knowledge: 2 }
+      skills: { scholarship: 2 }
+      odds:
+        - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho đi học" }
+        - { when: "wealth >= 60", mult: 1.3, why: "gia đình khá giả lo đủ sách vở và bữa ăn cho bạn đi học" }
+      facts: { set: [enrolled], set_values: { edu: primary } }
+    - weight: 1
+      bad: true
+      text: "Mùa màng thất bát, bạn phải nghỉ học để phụ nhà."
+      effects: { happiness: -2 }
+      odds:
+        - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
+        - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
+      facts: { set: [dropped_out], clear: [enrolled] }
 
 - id: school_primary_mid
   status: reviewed
@@ -88,32 +70,22 @@
   weight: 10000
   once: true
   salience: passage
-  choices:
-    - id: go
-      label: "Đến trường cùng các bạn"
-      outcomes:
-        - weight: 8
-          text: "Bạn đến lớp đều đặn, học xong những năm đầu tiên với điểm khá."
-          effects: { knowledge: 2 }
-          skills: { scholarship: 2 }
-          odds:
-            - { when: "wealth >= 60", mult: 1.3, why: "gia đình khá giả lo đủ sách vở và bữa ăn cho bạn đi học" }
-          facts: { set: [enrolled], set_values: { edu: primary } }
-        - weight: 1
-          bad: true
-          text: "Nhà không đủ điều kiện, bạn phải nghỉ học giữa chừng."
-          effects: { happiness: -2 }
-          odds:
-            - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
-            - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
-          facts: { set: [dropped_out], clear: [enrolled] }
-    - id: stay
-      label: "Ở nhà giúp việc"
-      outcomes:
-        - weight: 1
-          text: "Bạn ở nhà làm đỡ việc cho người lớn, tiếng đọc tiếng viết chỉ đến qua những mẩu báo cũ."
-          effects: { happiness: 1 }
-          skills: { craft: 1 }
+  outcomes:
+    - weight: 8
+      text: "Bạn đến lớp đều đặn, học xong những năm đầu tiên với điểm khá."
+      effects: { knowledge: 2 }
+      skills: { scholarship: 2 }
+      odds:
+        - { when: "wealth >= 60", mult: 1.3, why: "gia đình khá giả lo đủ sách vở và bữa ăn cho bạn đi học" }
+      facts: { set: [enrolled], set_values: { edu: primary } }
+    - weight: 1
+      bad: true
+      text: "Nhà không đủ điều kiện, bạn phải nghỉ học giữa chừng."
+      effects: { happiness: -2 }
+      odds:
+        - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
+        - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
+      facts: { set: [dropped_out], clear: [enrolled] }
 
 - id: school_primary_modern
   status: reviewed
@@ -124,32 +96,22 @@
   weight: 10000
   once: true
   salience: passage
-  choices:
-    - id: go
-      label: "Đến trường mỗi ngày"
-      outcomes:
-        - weight: 12
-          text: "Bạn học đều và vượt qua những năm tiểu học một cách suôn sẻ."
-          effects: { knowledge: 2 }
-          skills: { scholarship: 2 }
-          odds:
-            - { when: "wealth >= 60", mult: 1.3, why: "gia đình khá giả lo đủ sách vở và bữa ăn cho bạn đi học" }
-          facts: { set: [enrolled], set_values: { edu: primary } }
-        - weight: 1
-          bad: true
-          text: "Nhà gặp biến cố, bạn nghỉ học giữa chừng."
-          effects: { happiness: -2 }
-          odds:
-            - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
-            - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
-          facts: { set: [dropped_out], clear: [enrolled] }
-    - id: stay
-      label: "Ở nhà phụ giúp gia đình"
-      outcomes:
-        - weight: 1
-          text: "Bạn ở nhà phụ giúp việc nhà, việc học dần bị bỏ lại phía sau."
-          effects: { happiness: 1 }
-          skills: { craft: 1 }
+  outcomes:
+    - weight: 12
+      text: "Bạn học đều và vượt qua những năm tiểu học một cách suôn sẻ."
+      effects: { knowledge: 2 }
+      skills: { scholarship: 2 }
+      odds:
+        - { when: "wealth >= 60", mult: 1.3, why: "gia đình khá giả lo đủ sách vở và bữa ăn cho bạn đi học" }
+      facts: { set: [enrolled], set_values: { edu: primary } }
+    - weight: 1
+      bad: true
+      text: "Nhà gặp biến cố, bạn nghỉ học giữa chừng."
+      effects: { happiness: -2 }
+      odds:
+        - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
+        - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
+      facts: { set: [dropped_out], clear: [enrolled] }
 
 - id: school_lower_old
   status: reviewed
@@ -160,36 +122,25 @@
   weight: 10000
   once: true
   salience: passage
-  choices:
-    - id: go
-      label: "Học tiếp lên lớp trên"
-      outcomes:
-        - weight: 6
-          text: "Bạn học xong bậc trung học cơ sở với kết quả khá, thầy cô khen bạn chăm chỉ."
-          effects: { knowledge: 1 }
-          skills: { scholarship: 1 }
-          odds:
-            - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho đi học" }
-            - { when: "wealth >= 60", mult: 1.3, why: "gia đình khá giả lo đủ sách vở và bữa ăn cho bạn đi học" }
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-          facts: { set: [enrolled], set_values: { edu: lower } }
-          credential: lower_secondary_certificate
-        - weight: 1
-          bad: true
-          text: "Học phí và công việc nhà dồn lại, bạn phải rời lớp học."
-          effects: { happiness: -2 }
-          odds:
-            - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
-            - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
-          facts: { set: [dropped_out], clear: [enrolled] }
-    - id: work
-      label: "Nghỉ học, đi làm phụ gia đình"
-      outcomes:
-        - weight: 1
-          text: "Bạn nghỉ học, theo người lớn ra đồng ra chợ kiếm sống."
-          effects: { health: -1 }
-          skills: { craft: 2 }
-          facts: { set: [dropped_out], clear: [enrolled] }
+  outcomes:
+    - weight: 6
+      text: "Bạn học xong bậc trung học cơ sở với kết quả khá, thầy cô khen bạn chăm chỉ."
+      effects: { knowledge: 1 }
+      skills: { scholarship: 1 }
+      odds:
+        - { when: "sex == \"female\"", mult: 0.5, why: "thời ấy con gái ít được gia đình cho đi học" }
+        - { when: "wealth >= 60", mult: 1.3, why: "gia đình khá giả lo đủ sách vở và bữa ăn cho bạn đi học" }
+        - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+      facts: { set: [enrolled], set_values: { edu: lower } }
+      credential: lower_secondary_certificate
+    - weight: 1
+      bad: true
+      text: "Học phí và công việc nhà dồn lại, bạn phải rời lớp học."
+      effects: { happiness: -2 }
+      odds:
+        - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
+        - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
+      facts: { set: [dropped_out], clear: [enrolled] }
 
 - id: school_lower_mid
   status: reviewed
@@ -200,35 +151,24 @@
   weight: 10000
   once: true
   salience: passage
-  choices:
-    - id: go
-      label: "Học tiếp lên lớp trên"
-      outcomes:
-        - weight: 7
-          text: "Bạn học xong cấp 2 với kết quả khá, thầy cô khen bạn chăm chỉ."
-          effects: { knowledge: 1 }
-          skills: { scholarship: 1 }
-          odds:
-            - { when: "wealth >= 60", mult: 1.3, why: "gia đình khá giả lo đủ sách vở và bữa ăn cho bạn đi học" }
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-          facts: { set: [enrolled], set_values: { edu: lower } }
-          credential: lower_secondary_certificate
-        - weight: 1
-          bad: true
-          text: "Nhà khó khăn nên bạn phải bỏ dở cấp 2."
-          effects: { happiness: -2 }
-          odds:
-            - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
-            - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
-          facts: { set: [dropped_out], clear: [enrolled] }
-    - id: work
-      label: "Nghỉ học, đi làm phụ gia đình"
-      outcomes:
-        - weight: 1
-          text: "Bạn nghỉ học, theo người lớn đi làm kiếm thêm cho gia đình."
-          effects: { health: -1 }
-          skills: { craft: 2 }
-          facts: { set: [dropped_out], clear: [enrolled] }
+  outcomes:
+    - weight: 7
+      text: "Bạn học xong cấp 2 với kết quả khá, thầy cô khen bạn chăm chỉ."
+      effects: { knowledge: 1 }
+      skills: { scholarship: 1 }
+      odds:
+        - { when: "wealth >= 60", mult: 1.3, why: "gia đình khá giả lo đủ sách vở và bữa ăn cho bạn đi học" }
+        - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+      facts: { set: [enrolled], set_values: { edu: lower } }
+      credential: lower_secondary_certificate
+    - weight: 1
+      bad: true
+      text: "Nhà khó khăn nên bạn phải bỏ dở cấp 2."
+      effects: { happiness: -2 }
+      odds:
+        - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
+        - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
+      facts: { set: [dropped_out], clear: [enrolled] }
 
 - id: school_lower_modern
   status: reviewed
@@ -239,35 +179,24 @@
   weight: 10000
   once: true
   salience: passage
-  choices:
-    - id: go
-      label: "Học tiếp lên lớp trên"
-      outcomes:
-        - weight: 12
-          text: "Bạn học xong bậc trung học cơ sở với kết quả khá."
-          effects: { knowledge: 1 }
-          skills: { scholarship: 1 }
-          odds:
-            - { when: "wealth >= 60", mult: 1.3, why: "gia đình khá giả lo đủ sách vở và bữa ăn cho bạn đi học" }
-            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
-          facts: { set: [enrolled], set_values: { edu: lower } }
-          credential: lower_secondary_certificate
-        - weight: 1
-          bad: true
-          text: "Biến cố trong nhà khiến bạn bỏ dở việc học."
-          effects: { happiness: -2 }
-          odds:
-            - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
-            - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
-          facts: { set: [dropped_out], clear: [enrolled] }
-    - id: work
-      label: "Nghỉ học, đi làm phụ gia đình"
-      outcomes:
-        - weight: 1
-          text: "Bạn nghỉ học, đi làm sớm để phụ giúp gia đình."
-          effects: { health: -1 }
-          skills: { craft: 2 }
-          facts: { set: [dropped_out], clear: [enrolled] }
+  outcomes:
+    - weight: 12
+      text: "Bạn học xong bậc trung học cơ sở với kết quả khá."
+      effects: { knowledge: 1 }
+      skills: { scholarship: 1 }
+      odds:
+        - { when: "wealth >= 60", mult: 1.3, why: "gia đình khá giả lo đủ sách vở và bữa ăn cho bạn đi học" }
+        - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+      facts: { set: [enrolled], set_values: { edu: lower } }
+      credential: lower_secondary_certificate
+    - weight: 1
+      bad: true
+      text: "Biến cố trong nhà khiến bạn bỏ dở việc học."
+      effects: { happiness: -2 }
+      odds:
+        - { when: "wealth <= 20", mult: 2.0, why: "nhà túng thiếu nên bạn khó theo học đến nơi" }
+        - { when: "health <= 35", mult: 1.5, why: "sức khỏe yếu khiến bạn nghỉ học nhiều" }
+      facts: { set: [dropped_out], clear: [enrolled] }
 
 - id: school_upper_vn_old
   status: reviewed

@@ -182,9 +182,10 @@ adaptation:
         - { when: "age >= 25 && bond == 0 && alive.child == 0 && alive.sibling == 0", delta: -6 }
         - { when: "facts.widowed && fact_age.widowed < 4", delta: -8 }
         - { when: "facts.divorced && fact_age.divorced < 3", delta: -6 }
-# Roughly one decision card every 2–3 years of a Life. 0.395 -> 0.43 (2026-11-30): passage cards (ADR 0020) now take
-# the years of the school stages and milestones without the roll, which thinned the random cards to 3.1 years apart.
-event_chance: 0.43
+# Roughly one decision card every 2–3 years of a Life. Passage cards (ADR 0020) take the school-stage years without
+# the roll; 0.43 was tried for that (2026-11-30) and overshot the all-card cadence, so the roll stays and the primary
+# and lower-secondary cards lost their choice instead.
+event_chance: 0.40
 # A card of the Life's main Pursuit weighs this many times more in the ordinary draw; of the secondary one, less.
 pursuit_weight: { main: 1.5, secondary: 1.2 }
 birth_text: Bạn chào đời.

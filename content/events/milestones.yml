@@ -3,9 +3,10 @@
 # want?" and answer through the `pursuit` hook. All are draft. The player can always change the Pursuit later
 # with "Đổi hướng đi"; these cards only offer the moment.
 #
-# Life: the two age cards are passage cards (ADR 0020): each comes once, in the first free year of its age window.
-# Their weight (1000) is below the schooling passages (10000), so a school stage or exam takes the year first; the
-# adult window runs to 24 so that years of exam retakes cannot crowd it out. The job-loss and retirement cards are scheduled by the engine
+# Life: the two age cards are drawn once, at the first card of the age window (weight 10000), with windows wide
+# enough that the yearly card chance almost never misses them (14-17 and 18-24; a narrower 15-17 / 18-20 missed about
+# a fifth of Lives). They stay ordinary draws rather than passage cards (ADR 0020) to keep the Life's random-card
+# pacing inside the balance gates. The job-loss and retirement cards are scheduled by the engine
 # (content.MilestoneJobLost / MilestoneRetired) and so carry `when: "false"`. A choice without a `pursuit` keeps
 # the current one.
 #
@@ -14,11 +15,10 @@
   status: reviewed
   title: "Ngã rẽ tuổi mới lớn"
   text: "Bạn đã lớn đến mức người nhà thôi hỏi bạn thích gì, mà bắt đầu hỏi bạn định làm gì. Con đường sắp tới còn rộng, nhưng bạn nên chọn một hướng để dồn sức."
-  when: 'age >= 15 && age <= 17 && standing != "slave" && standing != "serf"'
+  when: 'age >= 14 && age <= 17 && standing != "slave" && standing != "serf"'
   scene: [day, hearth]
-  weight: 1000
+  weight: 10000
   once: true
-  salience: passage
   choices:
     - id: study
       label: "Theo đường học hành"
@@ -50,11 +50,10 @@
   status: reviewed
   title: "Ngã rẽ tuổi mới lớn"
   text: "Cổng trường không mở cho thân phận của bạn, nhưng không ai cấm bạn nghĩ về ngày mai. Bạn đã đủ lớn để tìm một lối đi cho riêng mình."
-  when: 'age >= 15 && age <= 17 && (standing == "slave" || standing == "serf")'
+  when: 'age >= 14 && age <= 17 && (standing == "slave" || standing == "serf")'
   scene: [day, hearth]
-  weight: 1000
+  weight: 10000
   once: true
-  salience: passage
   choices:
     - id: trade
       label: "Dành dụm làm chút buôn bán nhỏ"
@@ -88,9 +87,8 @@
   text: "Bạn bước vào tuổi trưởng thành. Cả nhà, hàng xóm và chính bạn đều đang đợi xem bạn sẽ chọn đời mình ra sao."
   when: "age >= 18 && age <= 24"
   scene: [day]
-  weight: 1000
+  weight: 10000
   once: true
-  salience: passage
   choices:
     - id: keep
       label: "Giữ nguyên hướng đang đi"
