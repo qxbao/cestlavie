@@ -15,8 +15,9 @@ const polygon = (ratios: number[]) => ratios.map((r, i) => point(i, r)).map((p) 
 export function LegacyRadar({ legacy }: { legacy: Legacy }) {
   const values = [legacy.wealth, legacy.power, legacy.longevity, legacy.happiness, legacy.lineage, legacy.historicalMark];
   return (
-    <section aria-label={vi.legacyTitle} className="grid items-center gap-4 sm:grid-cols-[minmax(0,260px)_1fr]">
-      <svg viewBox="0 0 260 224" className="mx-auto w-full max-w-[260px] text-fg-2" aria-hidden="true">
+    <section aria-label={vi.legacyTitle} className="grid items-center gap-4 sm:grid-cols-[minmax(0,304px)_1fr]">
+      {/* The viewBox reaches 22 units past each side of the 260-wide chart, so the longest label (Dấu ấn lịch sử) is not cut. */}
+      <svg viewBox="-22 0 304 224" className="mx-auto w-full max-w-[304px] text-fg-2" aria-hidden="true">
         {[0.25, 0.5, 0.75, 1].map((ring) => (
           <polygon key={ring} points={polygon(AXES.map(() => ring))} fill="none" stroke="currentColor" strokeOpacity={0.45} />
         ))}

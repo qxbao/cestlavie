@@ -172,7 +172,7 @@
           effects: { relations: 2 }
 
 - id: abroad_first_year_france
-  status: draft
+  status: reviewed
   title: "Những tháng đầu ở Pháp"
   text: "Nước Pháp chạy theo giấy tờ: thẻ cư trú, sổ thuê nhà, dấu đóng của sở này sở kia. Bạn phải vừa tìm chỗ đứng vừa học cách nói chuyện với người ở đây."
   when: "false"
@@ -201,7 +201,7 @@
           effects: { relations: 2, money: 0.02 }
         - weight: 1
           bad: true
-          text: "Người đồng hương nhận lo giấy tờ giúp rồi đòi một khoản tiền công lớn hơn lời hứa."
+          text: "Người đồng hương nhận lo giấy tờ giúp, xong xuôi lại đòi tiền công cao hơn hẳn lời hứa."
           effects: { money: -0.04, happiness: -2 }
           odds:
             - { when: 'facts.status_abroad == "irregular"', mult: 3, why: "bạn không có giấy tờ nên dễ bị ép giá" }
@@ -768,7 +768,7 @@
           then: abroad_return_home
 
 - id: abroad_remittance
-  status: draft
+  status: reviewed
   title: "Tiền gửi về nhà"
   text: "Người nhà ở quê gửi lời: mái nhà dột, em nhỏ cần tiền học, một khoản nợ đến hạn. Họ không đòi, chỉ kể."
   when: 'facts.migrated != "" && years_here >= 2 && age >= 18 && age <= 65'

@@ -5,9 +5,9 @@
 # years of the new Polity. Every card is a draft.
 
 - id: office_revolution_vietnam_1945
-  status: draft
+  status: reviewed
   title: "Chính quyền về tay những người cùng chí hướng"
-  text: "Tháng Tám năm 1945, chính quyền về tay những người bạn từng cùng hoạt động. Bộ máy mới cần người gánh việc, và tên bạn có trong danh sách được gọi ra."
+  text: "Tháng Tám năm 1945, chính quyền về tay cách mạng. Bộ máy mới ngổn ngang trăm việc, và tên bạn nằm trong danh sách được gọi ra gánh vác."
   when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory in ["vietnam_north", "vietnam_north_central"] && year >= 1945 && year <= 1946 && office.rank == 0 && !in_prison && age >= 18'
   scene: [day, city]
   salience: major
@@ -18,12 +18,12 @@
       label: "Nhận việc ở chính quyền mới"
       outcomes:
         - weight: 3
-          text: "Bạn được giao trông coi việc hành chính của một huyện, giữa lúc dân còn đói và giặc còn rình rập."
+          text: "Bạn nhận trách nhiệm hành chính một huyện, giữa lúc dân đang đói và thù trong giặc ngoài còn rình rập."
           effects: { power: 4, renown: 3 }
           office: { do: enter, track: politics, rank: 1 }
           plan: { event: office_revolution_settle, in_years: 2 }
         - weight: 1
-          text: "Bạn được giao gánh việc cả một tỉnh. Nhiều người ngạc nhiên, nhưng những ai từng làm cùng bạn thì không."
+          text: "Bạn được giao đứng đầu cả một tỉnh. Người ngoài bất ngờ, còn anh em từng hoạt động chung thì chẳng lấy làm lạ."
           effects: { power: 6, renown: 4 }
           office: { do: enter, track: politics, rank: 2 }
           plan: { event: office_revolution_settle, in_years: 2 }
@@ -31,7 +31,7 @@
             - { when: "power >= 30", mult: 2.0, why: "bạn có uy tín trong phong trào" }
             - { when: "renown >= 30", mult: 1.5, why: "nhiều người biết tiếng bạn" }
         - weight: 0.2
-          text: "Bạn được mời về giữ một ghế trong chính phủ mới. Ngày nhậm chức, bạn vẫn mặc bộ quần áo cũ từ những năm hoạt động."
+          text: "Bạn được mời về giữ một ghế trong chính phủ lâm thời. Ngày nhậm chức, trên người bạn vẫn là bộ quần áo sờn vai từ những năm bí mật."
           effects: { power: 10, renown: 6 }
           office: { do: enter, track: politics, rank: 5 }
           plan: { event: office_revolution_settle, in_years: 2 }
@@ -43,12 +43,12 @@
       when: "skills.combat >= 20"
       outcomes:
         - weight: 3
-          text: "Bạn nhận chỉ huy một đơn vị còn thiếu súng, thiếu đạn, nhưng không thiếu người tình nguyện."
+          text: "Bạn nhận chỉ huy một đơn vị súng đạn thiếu thốn, nhưng thanh niên tình nguyện gia nhập đông nghịt."
           effects: { power: 4, renown: 2 }
           office: { do: enter, track: army, rank: 1 }
           plan: { event: office_revolution_settle, in_years: 2 }
         - weight: 1
-          text: "Bạn được giao một chức chỉ huy cao, vì những người hiểu việc binh lúc này chẳng có mấy ai."
+          text: "Bạn được giao quyền chỉ huy lớn, bởi lúc này người rành việc binh đếm trên đầu ngón tay."
           effects: { power: 6, renown: 3 }
           office: { do: enter, track: army, rank: 2 }
           plan: { event: office_revolution_settle, in_years: 2 }
@@ -58,13 +58,13 @@
       label: "Lui về, để việc nước cho người khác"
       outcomes:
         - weight: 1
-          text: "Bạn chúc mừng những người bạn cũ rồi trở về nhà. Chí hướng năm xưa đã thành, phần còn lại bạn để người khác lo."
+          text: "Bạn bắt tay chúc mừng đồng đội cũ rồi lui về nhà. Tâm nguyện năm xưa đã trọn, phần việc mới để lớp khác gánh."
           effects: { happiness: 4, renown: 2 }
 
 - id: office_revolution_china_1949
-  status: draft
+  status: reviewed
   title: "Một nước Trung Hoa mới"
-  text: "Năm 1949, nước Cộng hòa Nhân dân Trung Hoa ra đời. Những người từng theo cách mạng như bạn được gọi ra gánh vác việc nước."
+  text: "Năm 1949, nước Cộng hòa Nhân dân Trung Hoa thành lập. Những người từng đi qua khói lửa cách mạng như bạn được triệu ra gánh vác chính quyền mới."
   when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory == "china" && year >= 1949 && year <= 1950 && office.rank == 0 && !in_prison && age >= 18'
   scene: [day, city]
   salience: major
@@ -75,12 +75,12 @@
       label: "Nhận việc ở chính quyền mới"
       outcomes:
         - weight: 3
-          text: "Bạn được cử về coi một huyện vừa trải qua chiến tranh, nơi mọi thứ phải làm lại từ đầu."
+          text: "Bạn được điều về tiếp quản một huyện vừa dứt tiếng súng, mọi thứ đều phải dựng lại từ đống tro tàn."
           effects: { power: 4, renown: 3 }
           office: { do: enter, track: politics, rank: 1 }
           plan: { event: office_revolution_settle, in_years: 2 }
         - weight: 1
-          text: "Bạn được giao trông coi một tỉnh. Những năm theo cách mạng giờ thành vốn liếng của bạn."
+          text: "Bạn được giao quản lý cả một tỉnh. Những năm tháng lăn lộn trong phong trào nay thành chỗ dựa vững chắc."
           effects: { power: 6, renown: 4 }
           office: { do: enter, track: politics, rank: 2 }
           plan: { event: office_revolution_settle, in_years: 2 }
@@ -88,7 +88,7 @@
             - { when: "power >= 30", mult: 2.0, why: "bạn có uy tín trong phong trào" }
             - { when: "renown >= 30", mult: 1.5, why: "nhiều người biết tiếng bạn" }
         - weight: 0.2
-          text: "Bạn được đưa về Bắc Kinh, giữ một ghế bộ trưởng trong chính phủ mới."
+          text: "Bạn được điều về Bắc Kinh, ngồi vào ghế bộ trưởng trong chính phủ mới."
           effects: { power: 10, renown: 6 }
           office: { do: enter, track: politics, rank: 4 }
           plan: { event: office_revolution_settle, in_years: 2 }
@@ -99,12 +99,12 @@
       when: "skills.combat >= 20"
       outcomes:
         - weight: 3
-          text: "Bạn nhận chỉ huy một sư đoàn. Chiến tranh đã qua, nhưng việc giữ yên đất nước vẫn còn dài."
+          text: "Bạn nhận chỉ huy một sư đoàn. Khói lửa nội chiến vừa tan, nhưng nhiệm vụ giữ yên bờ cõi vẫn còn dài."
           effects: { power: 4, renown: 2 }
           office: { do: enter, track: army, rank: 1 }
           plan: { event: office_revolution_settle, in_years: 2 }
         - weight: 1
-          text: "Bạn được giao chỉ huy cả một quân đoàn, nhờ những trận đánh mà người ta còn kể lại."
+          text: "Bạn được cất nhắc lên chỉ huy cả một quân đoàn nhờ chiến tích lẫy lừng năm trước."
           effects: { power: 6, renown: 3 }
           office: { do: enter, track: army, rank: 2 }
           plan: { event: office_revolution_settle, in_years: 2 }
@@ -114,13 +114,13 @@
       label: "Lui về, để việc nước cho người khác"
       outcomes:
         - weight: 1
-          text: "Bạn từ chối mọi chức vụ và trở về quê. Người ta bảo bạn dại, còn bạn thấy lòng nhẹ nhõm."
+          text: "Bạn khước từ mọi chức tước, khăn gói về quê. Thiên hạ bảo bạn dại, còn lòng bạn nhẹ bẫng."
           effects: { happiness: 4, renown: 2 }
 
 - id: office_revolution_russia_1917
-  status: draft
+  status: reviewed
   title: "Những người Xô viết nắm quyền"
-  text: "Năm 1917, chính quyền Sa hoàng sụp đổ, rồi những người Xô viết nắm lấy chính quyền. Bộ máy mới cần những người từng theo phong trào như bạn."
+  text: "Năm 1917, ngai vàng Sa hoàng sụp đổ, chính quyền Xô viết lên nắm quyền. Bộ máy mới ráo riết gọi những người từng hoạt động như bạn ra nhận việc."
   when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory == "russia" && year >= 1917 && year <= 1918 && office.rank == 0 && !in_prison && age >= 18'
   scene: [day, city]
   salience: major
@@ -131,19 +131,19 @@
       label: "Nhận việc ở chính quyền mới"
       outcomes:
         - weight: 3
-          text: "Bạn được bầu đứng đầu Xô viết của một huyện, giữa lúc lương thực cạn và nội chiến đã bắt đầu."
+          text: "Bạn được bầu đứng đầu Xô viết một huyện, giữa lúc kho lương cạn kiệt và bóng mây nội chiến đã ập tới."
           effects: { power: 4, renown: 3 }
           office: { do: enter, track: politics, rank: 1 }
           plan: { event: office_revolution_settle, in_years: 2 }
         - weight: 1
-          text: "Bạn được giao đứng đầu Xô viết của cả một tỉnh."
+          text: "Bạn được cử đứng đầu Xô viết của cả một tỉnh rộng lớn."
           effects: { power: 6, renown: 4 }
           office: { do: enter, track: politics, rank: 2 }
           plan: { event: office_revolution_settle, in_years: 2 }
           odds:
             - { when: "power >= 30", mult: 2.0, why: "bạn có uy tín trong phong trào" }
         - weight: 0.2
-          text: "Bạn được mời giữ một ghế dân ủy trong chính phủ mới."
+          text: "Bạn được gọi vào giữ một ghế dân ủy trong chính phủ cách mạng."
           effects: { power: 10, renown: 6 }
           office: { do: enter, track: politics, rank: 3 }
           plan: { event: office_revolution_settle, in_years: 2 }
@@ -154,12 +154,12 @@
       when: "skills.combat >= 20"
       outcomes:
         - weight: 3
-          text: "Bạn nhận chỉ huy một trung đoàn, phần đông là công nhân và nông dân mới cầm súng."
+          text: "Bạn nhận chỉ huy một trung đoàn Hồng quân, lính tráng phần đông là công nhân và nông dân mới lần đầu cầm súng."
           effects: { power: 4, renown: 2 }
           office: { do: enter, track: army, rank: 1 }
           plan: { event: office_revolution_settle, in_years: 2 }
         - weight: 1
-          text: "Bạn được giao chỉ huy cả một sư đoàn, vì những người hiểu việc binh lúc này rất hiếm."
+          text: "Bạn được giao chỉ huy cả một sư đoàn, bởi người thạo trận mạc lúc này hiếm như lá mùa thu."
           effects: { power: 6, renown: 3 }
           office: { do: enter, track: army, rank: 2 }
           plan: { event: office_revolution_settle, in_years: 2 }
@@ -169,13 +169,13 @@
       label: "Lui về, để việc nước cho người khác"
       outcomes:
         - weight: 1
-          text: "Bạn đứng ngoài bộ máy mới và trở về với đời thường, dù chẳng biết đời thường còn yên được bao lâu."
+          text: "Bạn đứng ngoài guồng máy mới, lui về sống đời dân thường, dù chẳng biết sự yên ổn này giữ được bao lâu."
           effects: { happiness: 2, renown: 1 }
 
 - id: office_revolution_india_1947
-  status: draft
+  status: reviewed
   title: "Ngày độc lập"
-  text: "Tháng Tám năm 1947, Ấn Độ giành độc lập. Những người từng xuống đường, từng bị bắt vì phong trào như bạn được mời ra gánh việc nước."
+  text: "Tháng Tám năm 1947, Ấn Độ giành được độc lập. Những người từng xuống đường, từng vào tù ra khám vì phong trào như bạn được mời ra gánh vác giang sơn."
   when: '(pursuit == "revolutionary" || secondary == "revolutionary") && territory == "india" && year >= 1947 && year <= 1948 && office.rank == 0 && !in_prison && age >= 18'
   scene: [day, city]
   salience: major
@@ -186,12 +186,12 @@
       label: "Ra ứng cử, gánh việc nước"
       outcomes:
         - weight: 3
-          text: "Bạn vào hội đồng lập pháp của bang mình, giữa những ngày chia cắt đẫm máu."
+          text: "Bạn bước vào hội đồng lập pháp bang nhà, giữa những ngày chia cắt đất nước đẫm máu."
           effects: { power: 4, renown: 3 }
           office: { do: enter, track: politics, rank: 1 }
           plan: { event: office_revolution_settle, in_years: 2 }
         - weight: 1
-          text: "Bạn được mời giữ một ghế bộ trưởng của bang."
+          text: "Bạn được mời nắm một ghế bộ trưởng trong chính quyền bang."
           effects: { power: 6, renown: 4 }
           office: { do: enter, track: politics, rank: 2 }
           plan: { event: office_revolution_settle, in_years: 2 }
@@ -199,7 +199,7 @@
             - { when: "power >= 30", mult: 2.0, why: "bạn có uy tín trong phong trào" }
             - { when: "renown >= 30", mult: 1.5, why: "nhiều người biết tiếng bạn" }
         - weight: 0.2
-          text: "Bạn được mời về Delhi, giữ một ghế trong nội các đầu tiên của nước độc lập."
+          text: "Bạn được triệu về Delhi, ngồi vào một ghế trong nội các đầu tiên của nước Ấn Độ độc lập."
           effects: { power: 10, renown: 6 }
           office: { do: enter, track: politics, rank: 4 }
           plan: { event: office_revolution_settle, in_years: 2 }
@@ -209,13 +209,13 @@
       label: "Lui về, để việc nước cho người khác"
       outcomes:
         - weight: 1
-          text: "Bạn đứng nhìn lá cờ mới kéo lên rồi trở về nhà. Phần việc của bạn đã xong."
+          text: "Bạn ngước nhìn lá cờ mới kéo lên giữa tiếng reo hò rồi lặng lẽ quay về nhà. Sứ mệnh của bạn đến đây là trọn."
           effects: { happiness: 4, renown: 2 }
 
 - id: office_revolution_settle
-  status: draft
+  status: reviewed
   title: "Một mái nhà sau những năm bôn ba"
-  text: "Những năm hoạt động, bạn chẳng dám nghĩ đến chuyện riêng. Giờ việc đã yên hơn, một người đồng chí từng cùng bạn qua những ngày khó khăn ngỏ ý muốn cùng bạn dựng nhà."
+  text: "Những năm bôn ba hoạt động, bạn chẳng dám màng đến chuyện riêng tư. Nay thời cuộc đã lắng, một người đồng chí từng kề vai sát cánh ngỏ ý muốn cùng bạn dựng mái ấm."
   when: '!facts.married && home.partner == "none" && age >= 20 && age <= 50 && !in_prison'
   scene: [day]
   planned: true
@@ -225,7 +225,7 @@
       label: "Nhận lời, cùng nhau dựng nhà"
       outcomes:
         - weight: 1
-          text: "Đám cưới đơn sơ, khách phần đông là anh em đồng chí. {partner} nắm tay bạn suốt buổi."
+          text: "Đám cưới giản dị, khách khứa phần đông là anh em đồng chí cũ. {partner} nắm chặt tay bạn suốt cả buổi."
           effects: { happiness: 4, relations: 2 }
           facts: { set: [married] }
           partner: { add: spouse, bond: 12 }
@@ -233,5 +233,5 @@
       label: "Xin để việc nước làm trước"
       outcomes:
         - weight: 1
-          text: "Bạn cảm ơn người ấy và nói rằng mình chưa thể nghĩ đến chuyện riêng. Đêm ấy bạn làm việc đến khuya, lòng nặng trĩu."
+          text: "Bạn cảm ơn tấm lòng ấy rồi khéo léo từ chối, hẹn để việc nước lên trước. Đêm ấy bạn ngồi làm việc tới khuya, lòng nặng trĩu."
           effects: { happiness: -2 }

@@ -5,9 +5,9 @@
 # step comes one year after the last. Every card is a draft. Wording is neutral in era and Territory.
 
 - id: coup_whisper
-  status: draft
-  title: "Lời rủ rê lúc nửa đêm"
-  text: "Vài người thân tín tìm gặp bạn khi trời đã khuya. Họ tin chính quyền này không còn đứng vững được bao lâu, và họ cần một người đủ uy để cầm đầu."
+  status: reviewed
+  title: "Lời rủ rê nửa đêm"
+  text: "Vài người thân tín gõ cửa tìm bạn lúc nửa đêm. Họ tin chính quyền này sắp sụp, chỉ thiếu một người đủ uy đứng ra cầm đầu."
   when: "office.coup && !facts.coup_plot && !facts.coup_failed && !in_prison"
   scene: [night]
   weight: 2
@@ -24,42 +24,42 @@
       label: "Từ chối, coi như chưa nghe gì"
       outcomes:
         - weight: 1
-          text: "Bạn tiễn họ ra cửa và không hỏi thêm câu nào. Nhưng giấc ngủ đêm ấy chẳng yên."
+          text: "Bạn tiễn họ ra cửa, không hỏi thêm nửa lời, nhưng suốt đêm ấy trằn trọc không yên."
           effects: { happiness: -1 }
     - id: report
       label: "Báo lên cấp trên"
       outcomes:
         - weight: 3
-          text: "Bạn báo lên cấp trên. Những người đến tìm bạn đêm ấy lần lượt bị bắt, còn bạn được khen là trung thành."
+          text: "Bạn lập tức mật báo lên trên. Đám người đêm ấy lần lượt bị tóm, còn bạn được khen hết lời vì lòng trung thành."
           effects: { power: 4, renown: 3, relations: -6, heat: -4 }
         - weight: 1
           bad: true
-          text: "Cấp trên nghe xong lại quay sang nghi chính bạn. Từ đó, bạn bị theo dõi từng bước."
+          text: "Cấp trên nghe xong lại quay sang nghi ngờ chính bạn. Từ đó, nhất cử nhất động của bạn đều có người bám sát."
           effects: { heat: 10, power: -3 }
           odds:
             - { when: "heat >= 40", mult: 2.0, why: "bạn vốn đã bị để ý từ trước" }
 
 - id: coup_allies
-  status: draft
-  title: "Kéo phe"
-  text: "Muốn ra tay thì phải có những đơn vị chịu nghe lệnh bạn vào đúng đêm ấy. Người còn đang đứng giữa thì nhiều, người dám đi đến cùng thì ít."
+  status: reviewed
+  title: "Kéo phe cánh"
+  text: "Muốn lật cờ thì phải có các đơn vị chịu nghe lệnh đúng đêm hành động. Kẻ đứng ngoài ngó nghiêng thì nhiều, người dám theo đến cùng chẳng mấy ai."
   when: "facts.coup_plot && !in_prison"
   scene: [night]
   weight: 1
   planned: true
   choices:
     - id: buy
-      label: "Bỏ tiền ra mua lòng các chỉ huy then chốt"
+      label: "Chi tiền mua chuộc các chỉ huy"
       outcomes:
         - weight: 3
-          text: "Tiền đến tay, lời hứa được trao lại. Kế hoạch đã có thêm những người giữ súng."
+          text: "Tiền trao tận tay, lời thề được gật. Kế hoạch đã có thêm những người nắm súng."
           effects: { money: -3, heat: 8 }
           plan: { event: coup_strike, in_years: 1 }
           odds:
             - { when: "power >= 60", mult: 1.4, why: "danh thế của bạn khiến họ tin việc sẽ thành" }
         - weight: 1
           bad: true
-          text: "Một người cầm tiền xong liền đem chuyện đi báo. Kế hoạch bị lộ trước khi kịp bắt đầu."
+          text: "Một kẻ vừa nhận tiền xong đã quay lưng mật báo. Âm mưu vỡ lở trước khi kịp ra tay."
           effects: { money: -3, heat: 20 }
           plan: { event: coup_exposed, in_years: 1 }
           odds:
@@ -68,7 +68,7 @@
       label: "Thuyết phục bằng lời hứa chia quyền"
       outcomes:
         - weight: 2
-          text: "Bạn nói về một trật tự mới, nơi họ có chỗ đứng xứng đáng. Từng người một gật đầu."
+          text: "Bạn vẽ ra một trật tự mới, nơi họ có phần ghế xứng đáng. Từng người một gật đầu theo."
           effects: { heat: 6, relations: 2 }
           plan: { event: coup_strike, in_years: 1 }
           odds:
@@ -76,26 +76,26 @@
             - { when: "renown >= 40", mult: 1.3, why: "tiếng tăm của bạn khiến người ta nghe" }
         - weight: 2
           bad: true
-          text: "Họ nghe xong, cảm ơn rồi im lặng. Ít lâu sau, bạn biết có người đã đem lời bạn đi kể lại."
+          text: "Họ nghe xong, gật gù cảm ơn rồi im bặt. Ít lâu sau, có người đem lời bạn đi mật báo."
           effects: { heat: 18 }
           plan: { event: coup_exposed, in_years: 1 }
     - id: withdraw
       label: "Rút lui khi còn kịp"
       outcomes:
         - weight: 3
-          text: "Bạn lặng lẽ cắt liên lạc với những người cùng mưu. Chuyện dừng lại ở đó, ít ra là lúc này."
+          text: "Bạn âm thầm cắt đứt liên lạc với cả nhóm. Chuyện coi như khép lại, ít nhất là lúc này."
           effects: { heat: 4, happiness: 2 }
           facts: { clear: [coup_plot] }
         - weight: 1
           bad: true
-          text: "Bạn rút lui, nhưng có người trong nhóm đã bị bắt và khai ra tên bạn."
+          text: "Bạn rút chân ra kịp, nhưng một người trong nhóm bị bắt đã khai tuột tên bạn."
           effects: { heat: 15 }
           plan: { event: coup_exposed, in_years: 1 }
 
 - id: coup_strike
-  status: draft
+  status: reviewed
   title: "Đêm hành động"
-  text: "Mọi thứ đã sẵn sàng. Chỉ cần một lệnh của bạn, các đơn vị sẽ tiến vào những nơi đầu não của chính quyền."
+  text: "Mọi mũi quân đã vào vị trí. Chỉ chờ một lệnh của bạn, các đơn vị sẽ đồng loạt đánh thẳng vào cơ quan đầu não."
   when: "facts.coup_plot && !in_prison"
   scene: [night]
   weight: 1
@@ -105,7 +105,7 @@
       label: "Ra lệnh hành động"
       outcomes:
         - weight: 2
-          text: "Đến sáng, những nơi đầu não đã đổi chủ. Người cầm quyền cũ ra đi, đài phát thanh đọc tên bạn."
+          text: "Tang tảng sáng, các cơ quan đầu não đã đổi chủ. Chính quyền cũ sụp đổ, đài phát thanh vang lên tên bạn."
           effects: { power: 20, renown: 6, heat: 10, happiness: 4 }
           deeds: [coup]
           facts: { clear: [coup_plot], set: [coup_leader] }
@@ -117,7 +117,7 @@
             - { when: "heat >= 60", mult: 0.6, why: "đối phương đã đề phòng từ trước" }
         - weight: 2
           bad: true
-          text: "Một đơn vị đổi ý vào phút chót. Cuộc hành động tan rã trước khi trời sáng, và người ta bắt đầu đi tìm bạn."
+          text: "Một đơn vị trở cờ vào phút chót. Đội hình tan rã trước bình minh, lệnh truy nã bạn lập tức được phát đi."
           effects: { heat: 30, power: -10 }
           deeds: [coup]
           plan: { event: coup_exposed, in_years: 1 }
@@ -127,20 +127,20 @@
       label: "Hoãn lại vào phút chót"
       outcomes:
         - weight: 2
-          text: "Bạn ra lệnh dừng. Những người chờ lệnh đêm ấy tản đi, ai cũng mang theo một bí mật."
+          text: "Bạn phát lệnh dừng. Đám người chờ lệnh đêm ấy lặng lẽ tản đi, ai nấy giữ chặt một bí mật."
           effects: { heat: 6, relations: -4 }
           facts: { clear: [coup_plot] }
         - weight: 1
           bad: true
-          text: "Lệnh dừng đến chậm. Một nhóm đã nổ súng, và cuộc truy lùng những người cầm đầu bắt đầu."
+          text: "Lệnh hoãn đến chậm một nhịp. Một cánh quân đã nổ súng, cuộc truy lùng kẻ cầm đầu lập tức nổ ra."
           effects: { heat: 25 }
           deeds: [coup]
           plan: { event: coup_exposed, in_years: 1 }
 
 - id: coup_exposed
-  status: draft
+  status: reviewed
   title: "Âm mưu bại lộ"
-  text: "Lệnh bắt đã ký. Những người cùng mưu với bạn lần lượt bị bắt, và tên bạn đứng đầu danh sách."
+  text: "Lệnh bắt đã ký sẵn. Đồng mưu của bạn lần lượt sa lưới, tên bạn nằm ngay đầu danh sách."
   when: "!in_prison"
   scene: [night]
   weight: 1
@@ -151,7 +151,7 @@
       when: 'territory == "russia"'
       outcomes:
         - weight: 2
-          text: "Bạn vượt biên với một chiếc va li và vài người tin cẩn. Phía sau, chức vụ, nhà cửa và tên tuổi đều mất."
+          text: "Bạn vượt biên với độc một chiếc va li và vài người thân tín. Sau lưng, chức tước, nhà cửa lẫn tên tuổi đều tan biến."
           effects: { heat: -30, happiness: -10, power: -20, money: -1 }
           facts: { clear: [coup_plot], set: [coup_failed] }
           office: { do: lose }
@@ -159,7 +159,7 @@
           move_to: uk
         - weight: 1
           bad: true
-          text: "Bạn bị chặn lại ở biên giới và giải về giam giữ."
+          text: "Bạn bị chặn đứng ngay cửa biên giới, giải thẳng về trại giam."
           effects: { heat: -20, happiness: -15, power: -20, relations: -6 }
           facts: { clear: [coup_plot], set: [coup_failed, in_prison], set_values: { sentence: long } }
           office: { do: lose }
@@ -170,7 +170,7 @@
       when: 'territory != "russia" && territory != "usa"'
       outcomes:
         - weight: 2
-          text: "Một chuyến bay đêm đưa bạn ra khỏi nước. Phía sau, chức vụ, nhà cửa và tên tuổi đều mất."
+          text: "Chuyến bay đêm đưa bạn thoát khỏi đất nước. Sau lưng, chức tước, nhà cửa lẫn tên tuổi đều tan biến."
           effects: { heat: -30, happiness: -10, power: -20, money: -1 }
           facts: { clear: [coup_plot], set: [coup_failed] }
           office: { do: lose }
@@ -178,7 +178,7 @@
           move_to: usa
         - weight: 1
           bad: true
-          text: "Bạn bị bắt ngay trên đường ra sân bay và giải về giam giữ."
+          text: "Bạn bị vây bắt ngay trên đường ra sân bay, giải thẳng về trại giam."
           effects: { heat: -20, happiness: -15, power: -20, relations: -6 }
           facts: { clear: [coup_plot], set: [coup_failed, in_prison], set_values: { sentence: long } }
           office: { do: lose }
@@ -189,7 +189,7 @@
       outcomes:
         - weight: 3
           bad: true
-          text: "Bạn ra trình diện. Phiên tòa diễn ra chóng vánh, bản án dài nhiều năm."
+          text: "Bạn bước ra trình diện. Phiên tòa xử chóng vánh, khép lại bằng bản án dài đằng đẵng."
           effects: { heat: -20, happiness: -15, power: -25, relations: -4 }
           facts: { clear: [coup_plot], set: [coup_failed, in_prison], set_values: { sentence: long } }
           office: { do: lose }
@@ -199,7 +199,7 @@
             - { when: "renown >= 40", mult: 1.3, why: "tiếng tăm của bạn khiến họ không dám làm quá tay" }
         - weight: 1
           bad: true
-          text: "Tòa tuyên án tử hình. Bản án được thi hành không lâu sau đó."
+          text: "Tòa tuyên án tử hình. Bản án được thi hành ngay ít lâu sau."
           effects: { happiness: -20 }
           facts: { clear: [coup_plot], set: [coup_failed] }
           office: { do: lose }
@@ -208,9 +208,9 @@
             - { when: "heat >= 70", mult: 1.5, why: "chính quyền muốn làm gương" }
 
 - id: coup_first_days
-  status: draft
+  status: reviewed
   title: "Những ngày đầu nắm quyền"
-  text: "Ghế đã về tay bạn, nhưng chưa ai biết bạn ngồi được bao lâu. Nhiều người vẫn còn đứng ngoài chờ xem gió đổi chiều nào."
+  text: "Quyền bính đã về tay, nhưng chưa ai chắc bạn ngồi được bao lâu. Nhiều kẻ vẫn đứng ngoài nghe ngóng xem gió xoay chiều nào."
   when: 'office.way == "coup"'
   scene: [day]
   weight: 1
@@ -220,24 +220,24 @@
       label: "Thanh trừng những người không chịu theo"
       outcomes:
         - weight: 1
-          text: "Danh sách được lập, những cái tên lần lượt biến mất khỏi các ghế quan trọng. Không ai còn dám lên tiếng."
+          text: "Danh sách vừa lập, hàng loạt cái tên biến mất khỏi các ghế trọng yếu. Khắp nơi im phăng phắc."
           effects: { power: 8, heat: 12, renown: -6, relations: -6 }
           deeds: [purge_rival]
     - id: amnesty
-      label: "Ân xá, giữ lại người của chính quyền cũ"
+      label: "Ân xá, giữ lại người chế độ cũ"
       outcomes:
         - weight: 2
-          text: "Bạn giữ lại nhiều người của chính quyền cũ. Lòng người dịu xuống, nhưng trong số họ có kẻ vẫn chờ dịp."
+          text: "Bạn giữ lại nhiều người của chế độ cũ. Lòng dân dịu xuống, nhưng trong đám đó vẫn có kẻ chờ thời."
           effects: { renown: 6, power: -2, relations: 4 }
         - weight: 1
           bad: true
-          text: "Những người bạn tha thứ lại họp nhau bàn chuyện lật bạn."
+          text: "Chính những kẻ được bạn tha thứ lại tụ họp bàn mưu lật đổ bạn."
           effects: { renown: 4, heat: 6 }
 
 - id: coup_counter
-  status: draft
+  status: reviewed
   title: "Tin phản đảo chính"
-  text: "Có tin một nhóm sĩ quan đang bàn chuyện lật đổ bạn, giống như bạn từng làm với người trước."
+  text: "Tin mật báo về: một nhóm sĩ quan đang ngấm ngầm bàn chuyện lật đổ bạn, y hệt cách bạn từng làm với người tiền nhiệm."
   when: 'office.way == "coup" && fact_age.coup_leader >= 2 && fact_age.coup_leader <= 8 && !in_prison'
   scene: [night]
   weight: 3
@@ -246,14 +246,14 @@
       label: "Ra tay trước"
       outcomes:
         - weight: 3
-          text: "Bạn cho bắt những người cầm đầu ngay trong đêm. Ghế của bạn còn đó, nhưng người ta sợ bạn hơn là phục bạn."
+          text: "Bạn ra lệnh bắt gọn những kẻ cầm đầu ngay trong đêm. Chiếc ghế vẫn vững, nhưng xung quanh chỉ toàn sự sợ hãi."
           effects: { power: 4, heat: 12, renown: -4 }
           deeds: [purge_rival]
           odds:
             - { when: "power >= 70", mult: 1.4, why: "bạn nắm chắc quân đội" }
         - weight: 1
           bad: true
-          text: "Bạn ra tay chậm một bước. Sáng hôm sau, chính bạn phải rời khỏi ghế."
+          text: "Bạn chậm chân đúng một bước. Sáng hôm sau, chính bạn bị lôi xuống khỏi ghế."
           effects: { power: -25, heat: 10, happiness: -12 }
           facts: { set: [coup_failed] }
           office: { do: lose }
@@ -261,17 +261,17 @@
       label: "Chia bớt quyền để giữ ghế"
       outcomes:
         - weight: 2
-          text: "Bạn nhường vài ghế quan trọng cho phe kia. Họ tạm yên, còn quyền của bạn đã mỏng đi."
+          text: "Bạn cắt nhượng vài ghế trọng yếu cho phe kia. Họ tạm êm, còn quyền lực của bạn mỏng đi thấy rõ."
           effects: { power: -8, relations: 4 }
         - weight: 1
           bad: true
-          text: "Họ nhận ghế rồi vẫn quay lại lật bạn. Bạn bị buộc phải từ chức."
+          text: "Họ ôm gọn mấy chiếc ghế rồi vẫn quay mũi dùi lật bạn. Bạn bị ép ký đơn từ chức."
           effects: { power: -20, happiness: -10 }
           office: { do: lose }
     - id: step_down
       label: "Tự rời ghế, ra đi êm thấm"
       outcomes:
         - weight: 1
-          text: "Bạn tuyên bố rời ghế vì sức khỏe. Người ta để bạn đi, kèm theo lời hứa không bao giờ quay lại."
+          text: "Bạn cáo bệnh xin rời ghế. Phe mới để bạn đi êm thấm, đổi lại lời cam kết không bao giờ quay lại chính trường."
           effects: { power: -20, heat: -10, happiness: 2 }
           office: { do: lose }

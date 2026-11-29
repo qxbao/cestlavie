@@ -7,9 +7,9 @@
 # uk/1850-1900, usa/1850-1900). An introduced partner sets facts.introduced_match. Draft: only a human approves.
 
 - id: love_intro_xem_mat
-  status: draft
+  status: reviewed
   title: "Buổi xem mắt"
-  text: "Một người họ hàng mách rằng có nhà kia có người con hiền lành, cũng đến tuổi lập gia đình. Cả nhà hẹn một buổi để hai người gặp mặt, uống chén nước, nói dăm câu chuyện."
+  text: "Người họ hàng đánh tiếng có nhà kia con cái hiền lành, cũng đến tuổi dựng vợ gả chồng. Cả nhà hẹn một buổi cho hai người gặp mặt, uống chén nước, chuyện trò dăm câu."
   when: 'age >= 18 && age <= 35 && alive.partner == 0 && alive.spouse == 0 && !facts.dating && pursuit != "monk" && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south"] && (year >= 1975 || (residence == "urban" && year >= 1960)) && (year < 2000 || (residence == "rural" && year < 2015))'
   scene: [hearth]
   weight: 26
@@ -37,9 +37,9 @@
           effects: { relations: -1 }
 
 - id: love_intro_organization
-  status: draft
+  status: reviewed
   title: "Tổ chức giới thiệu"
-  text: "Người phụ trách đoàn thể ở chỗ làm nhắc khéo rằng trong cơ quan có một đồng chí cũng đang một mình, tính tình đứng đắn, lý lịch rõ ràng. Họ hỏi bạn có muốn gặp không."
+  text: "Người phụ trách đoàn thể nhắc khéo trong cơ quan có đồng chí còn lẻ bóng, tính nết đứng đắn, lý lịch rõ ràng, hỏi bạn có muốn gặp mặt không."
   when: 'age >= 20 && age <= 35 && alive.partner == 0 && alive.spouse == 0 && !facts.dating && pursuit != "monk" && occupation != "" && ((polity in ["drv", "srv"] && year >= 1960 && year < 1990) || (polity == "prc" && year >= 1955 && year < 1990))'
   scene: [desk]
   weight: 14
@@ -55,7 +55,7 @@
           plan: { event: love_propose, in_years: 1 }
         - weight: 2
           bad: true
-          text: "Hai người gặp nhau vài lần cho phải phép rồi thôi. Người giới thiệu tiếc mãi, còn bạn thấy nhẹ cả người."
+          text: "Hai người gặp nhau vài bận cho phải phép rồi thôi. Người giới thiệu tiếc hùi hụi, còn bạn nhẹ cả người."
           effects: { happiness: -1 }
     - id: decline
       label: "Cảm ơn nhưng xin từ chối"
@@ -65,9 +65,9 @@
           effects: { relations: -1 }
 
 - id: love_intro_park_market
-  status: draft
+  status: reviewed
   title: "Chợ mai mối trong công viên"
-  text: "Cha mẹ bạn viết lên một tờ giấy tuổi, chiều cao, học vấn và nghề nghiệp của bạn, rồi mang ra công viên kẹp lên dây cùng hàng trăm tờ khác. Mấy hôm sau, cha mẹ về kể đã gặp một nhà có con hợp tuổi."
+  text: "Cha mẹ ghi tuổi tác, chiều cao, học vấn, nghề nghiệp của bạn lên tờ giấy, mang ra công viên kẹp dây cùng hàng trăm tờ khác. Mấy hôm sau, cha mẹ về khoe đã tìm được nhà có con hợp tuổi."
   when: 'age >= 25 && age <= 38 && alive.partner == 0 && alive.spouse == 0 && !facts.dating && pursuit != "monk" && territory == "china" && year >= 2005 && residence == "urban" && (alive.mother > 0 || alive.father > 0)'
   scene: [city, day]
   weight: 16
@@ -76,7 +76,7 @@
       label: "Nể cha mẹ, đi gặp một lần"
       outcomes:
         - weight: 2
-          text: "Bữa cơm đầu tiên có cả hai bên cha mẹ, ai cũng hỏi han như phỏng vấn. Khi người lớn đã về, {partner} khẽ thở phào, và hai người bật cười cùng lúc."
+          text: "Bữa cơm đầu tiên có cả hai bên cha mẹ, ai cũng hỏi han như phỏng vấn. Khi người lớn vừa về, {partner} khẽ thở phào, cả hai cùng bật cười."
           effects: { happiness: 2 }
           facts: { set: [dating, introduced_match] }
           partner: { add: partner }
@@ -93,7 +93,7 @@
           effects: { relations: -2, happiness: 1 }
 
 - id: love_intro_matrimonial
-  status: draft
+  status: reviewed
   title: "Mục tìm hôn phối"
   text: "Cha mẹ bạn đăng mấy dòng về bạn trong mục tìm hôn phối của tờ báo, ghi rõ quê quán, học vấn và cộng đồng. Vài tuần sau, có thư trả lời từ một gia đình cùng cộng đồng."
   when: 'age >= 20 && age <= 35 && alive.partner == 0 && alive.spouse == 0 && !facts.dating && pursuit != "monk" && territory == "india" && year >= 1975 && (alive.mother > 0 || alive.father > 0)'
@@ -135,9 +135,9 @@
           effects: { relations: -2 }
 
 - id: love_match_family_objects
-  status: draft
+  status: reviewed
   title: "Gia đình không thuận"
-  text: "Cha mẹ biết chuyện bạn đang tìm hiểu một người không cùng cộng đồng. Cả nhà phản đối, họ hàng bắt đầu bàn tán, và có người đã ngỏ ý mai mối cho bạn một người khác."
+  text: "Cha mẹ hay tin bạn qua lại với người khác cộng đồng. Cả nhà phản đối, họ hàng xì xào bàn tán, có người còn đánh tiếng mai mối chỗ khác."
   when: 'facts.dating && alive.partner > 0 && !facts.introduced_match && territory == "india" && year >= 1975 && (alive.mother > 0 || alive.father > 0)'
   scene: [hearth]
   weight: 6
@@ -176,7 +176,7 @@
           partner: { end: true }
 
 - id: love_match_family_vetting
-  status: draft
+  status: reviewed
   title: "Xin phép gia đình"
   text: "Chuyện hai người đã đến tai người lớn. Theo lệ thời ấy, muốn tiến xa hơn thì phải đến nhà thưa chuyện và được gia đình bên kia chấp thuận."
   when: 'facts.dating && alive.partner > 0 && !facts.introduced_match && territory in ["uk", "usa"] && year < 1914 && age >= 18'
@@ -188,7 +188,7 @@
       label: "Đến nhà thưa chuyện đàng hoàng"
       outcomes:
         - weight: 3
-          text: "Người lớn bên ấy hỏi bạn về công việc, gia cảnh và dự định. Cuối buổi, họ gật đầu, và {partner} tiễn bạn ra cổng với nụ cười không giấu được."
+          text: "Người lớn bên ấy hỏi bạn về công việc, gia cảnh và dự định. Cuối buổi, họ gật đầu. {partner} tiễn bạn ra cổng, nụ cười không giấu nổi."
           effects: { relations: 2 }
           partner: { bond: 5 }
         - weight: 1
