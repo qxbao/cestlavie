@@ -248,13 +248,22 @@ func TestLifeSurvivesServerRestart(t *testing.T) {
 		t.Fatal(err)
 	}
 	// Random seed: the Life may die before a decision card; retry with a new Life if so.
-	// The first card must come at age 7 or later: the Pursuit change below needs a Pursuit open at that age.
+	// The card used below must come at age 7 or later (the Pursuit change needs a Pursuit open at that age), so
+	// earlier cards (the primary-school passage card comes at 6, ADR 0020) are answered with their first choice.
 	for tries := 0; (lastDecision(adv.Msg) == nil || adv.Msg.Years[len(adv.Msg.Years)-1].Age < 7) && tries < 200; tries++ {
-		dropSoul(t, ctx, client, lifeID)
-		if start, err = client.StartLife(ctx, connect.NewRequest(startReq)); err != nil {
-			t.Fatal(err)
+		if d := lastDecision(adv.Msg); d != nil {
+			if _, err := client.Choose(ctx, connect.NewRequest(&pb.ChooseRequest{
+				LifeId: lifeID, DecisionNo: adv.Msg.Life.DecisionNo, ChoiceId: d.Choices[0].Id,
+			})); err != nil {
+				t.Fatal(err)
+			}
+		} else {
+			dropSoul(t, ctx, client, lifeID)
+			if start, err = client.StartLife(ctx, connect.NewRequest(startReq)); err != nil {
+				t.Fatal(err)
+			}
+			lifeID = start.Msg.Life.LifeId
 		}
-		lifeID = start.Msg.Life.LifeId
 		if adv, err = client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID})); err != nil {
 			t.Fatal(err)
 		}
