@@ -101,6 +101,8 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const [kept, setKept] = useState<KeptMoment[]>([]);
   const [notice, setNotice] = useState<RunNotice | null>(null);
   const [spendingOpen, setSpendingOpen] = useState(false);
+  // The menu holds the year clock and auto mode while it is open, so no card opens over it mid-click.
+  const [menuOpen, setMenuOpen] = useState(false);
   const [speed, setSpeed] = useState<Speed>(1);
   // The shown year is in progress: begun, its lines being revealed one by one, not yet at its end.
   const [yearOpen, setYearOpenState] = useState(false);
@@ -361,7 +363,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const failedAdvance = advance.isError ? advance.variables : undefined;
   const retryAdvance = failedAdvance?.lifeId === lifeId && failedAdvance?.decisionNo === decisionNo ? failedAdvance : undefined;
   // A failed Advance must not reveal a partial skip or discard years already fetched.
-  const ticking = online && !(skipping && retryAdvance) && (skipping || !paused) && !spendingOpen && !decision
+  const ticking = online && !(skipping && retryAdvance) && (skipping || !paused) && !spendingOpen && !menuOpen && !decision
     && !deathScreen && !controlBusy && (queue.length > 0 || skipping || yearOpen);
   const hasPendingScene = life?.pending !== undefined;
   const askMore = advance.mutate;
@@ -543,7 +545,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       : undefined),
     [pickable, auto, autoDecision?.previous],
   );
-  const autoChoices = online && auto && !controlBusy && !spendingOpen && pickable?.length ? pickable : undefined;
+  const autoChoices = online && auto && !controlBusy && !spendingOpen && !menuOpen && pickable?.length ? pickable : undefined;
   // Auto mode stops at the death screen (it never acknowledges it): the looking-back page is for the player to read.
   const submitChoice = choose.mutate;
   useEffect(() => {
@@ -602,6 +604,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       setSpendingOpen(true);
     },
     closeSpending: () => setSpendingOpen(false),
+    holdForMenu: setMenuOpen,
     spendingError: choose.variables?.spend && choose.isError,
     /** What the last purchase did, shown in the dialog until it is reopened. */
     spendOutcome: (choose.variables?.spend && choose.data?.outcome) || [],

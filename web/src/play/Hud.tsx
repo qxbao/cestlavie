@@ -89,7 +89,7 @@ export function Hud({ run, inAfterlife, age, year, name, realmName, kalpa, place
           )}
         </div>
         <div className="order-3 lg:order-4">
-          <ShellMenu api={features} label={play.menu}>{menu}</ShellMenu>
+          <ShellMenu api={features} label={play.menu} onOpenChange={run.holdForMenu}>{menu}</ShellMenu>
         </div>
       </div>
       {!inAfterlife && lifeExpectancy > 0 && (

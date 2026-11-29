@@ -6,9 +6,17 @@ import { ThemeToggle } from "./ThemeToggle";
 
 /** The "⋯" menu every screen carries (docs/ui-design.md §1b): the screen's own extras (the play HUD adds Share),
  *  theme, "Bớt cảnh nặng" and the account, each one row of the same kind. */
-export function ShellMenu({ api, label = "Tùy chọn khác", children }: { api?: GameApi; label?: string; children?: ReactNode }) {
+export function ShellMenu({ api, label = "Tùy chọn khác", children, onOpenChange }: {
+  api?: GameApi; label?: string; children?: ReactNode;
+  /** Told when the menu opens or closes (the play screen holds the year clock while it is open). */
+  onOpenChange?: (open: boolean) => void;
+}) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    onOpenChange?.(open);
+  }, [open, onOpenChange]);
+  useEffect(() => () => onOpenChange?.(false), [onOpenChange]);
   useEffect(() => {
     if (!open) return;
     const close = (event: Event) => {
