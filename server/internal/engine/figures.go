@@ -96,8 +96,14 @@ func (l *Life) bornInto(family BirthFamily) {
 	}
 	l.identity.Name = l.identity.BirthName.Display
 	l.identity.Sex = l.origin.Sex
+	// An elder sibling was born when the mother was at least 16: the eldest is at most her age less 16.
+	eldest := min(14, l.figures[0].Age-16)
 	for n := l.rng.IntN(4); n > 0; n-- {
-		l.newFigure(content.RoleSibling, 1+l.rng.IntN(14), 50+l.rng.IntN(20), 60)
+		age := 1 + l.rng.IntN(14)
+		if eldest < 1 {
+			continue
+		}
+		l.newFigure(content.RoleSibling, min(age, eldest), 50+l.rng.IntN(20), 60)
 	}
 	if l.twinBorn(0) { // a twin of the Life, born in the same year
 		l.newFigure(content.RoleSibling, 0, 75, 60).Twin = true
@@ -181,6 +187,10 @@ func (l *Life) newFigureAs(role string, age, attachment, loyalty int, fixedSex s
 		for try := 1; try <= l.c.Life.Figures.Kin.Names.Retries && l.nameTaken(name.Given); try++ {
 			name = l.c.DrawName(newRand(mix(seed, try, kinNameStream)), l.terr.ID, year, sex, faith, standing, father.Name)
 		}
+	}
+	// No two people in a Life share a full name (two friends "Vương Kiến Quốc", a wife named like the sister).
+	for try := 1; try <= l.c.Life.Figures.Kin.Names.Retries && l.displayTaken(name.Display); try++ {
+		name = l.c.DrawName(newRand(mix(seed, 100+try, kinNameStream)), l.terr.ID, year, sex, faith, standing, father.Name)
 	}
 	l.figures = append(l.figures, Figure{
 		ID: len(l.figures) + 1, Name: name.Display, BirthName: name, Sex: sex, Faith: faith, Standing: standing,
@@ -361,12 +371,37 @@ func (l *Life) ageFigures() (entries []Entry, childBorn bool) {
 
 	out = append(out, l.bestFriends()...)
 	out = append(out, l.remembrances()...)
+	if s := l.youngerSibling(); s != nil {
+		out = append(out, Entry{EventID: "figure_sibling", Text: text(cfg.Texts.Sibling, s.Name), Kind: KindSystem, Tone: content.ToneGood})
+	}
 	if l.canHaveChild() && l.rng.Float64() < l.unplannedChildChance() {
 		if c := l.newChild(); c != nil {
 			return append(out, Entry{EventID: "figure_child", Text: text(cfg.Texts.Child, c.Name), Kind: KindSystem, Tone: content.ToneGood}), true
 		}
 	}
 	return out, false
+}
+
+// youngerSibling lets the mother have another child while the Life is 1 to 12: a yearly chance from the Life's own
+// stream (figures.younger_sibling_chance), none past mother_max_age, without the father or with the roster full.
+func (l *Life) youngerSibling() *Figure {
+	cfg := l.c.Life.Figures
+	age := l.Age()
+	if age < 1 || age > 12 || len(l.figures) < 2 || cfg.Texts.Sibling == "" {
+		return nil
+	}
+	mother, father := l.figures[0], l.figures[1]
+	if !mother.Alive || !father.Alive || mother.Age > cfg.MotherMaxAge || len(l.figures) >= cfg.Max {
+		return nil
+	}
+	chance := cfg.YoungerSibling
+	if cfg.ContraceptionFrom > 0 && l.year >= cfg.ContraceptionFrom {
+		chance = cfg.YoungerSiblingModern
+	}
+	if rand.New(rand.NewPCG(mix(l.seed, l.year, youngerSiblingStream), 0)).Float64() >= chance {
+		return nil
+	}
+	return l.newFigure(content.RoleSibling, 0, 60, 60)
 }
 
 // figureFallsIll turns the death the yearly draw gave a Figure into a last illness, for the share of deaths at its

@@ -63,6 +63,8 @@ export function RealmStatBars({ life, values }: { life: LifeView; values?: Recor
       <dl className="grid gap-y-1" aria-label={life.realm?.name || play.stats.realmLabel}>
         {(life.realm?.stats ?? []).map((st) => {
           const v = values?.[st.id] ?? st.value;
+          // Hell depth means nothing outside the hells: a soul at depth 0 does not see the row.
+          if (st.id === "depth" && !v) return null;
           return <StatRow key={st.id} id={st.id} name={st.name} value={v} percent={v} tone="stat-realm" />;
         })}
       </dl>

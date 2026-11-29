@@ -64,7 +64,8 @@ function factsOf(life: LifeView): Fact[] {
   const mother = figures.some((f) => f.role === "mother");
   const father = figures.some((f) => f.role === "father");
   const siblings = figures.filter((f) => f.role === "sibling").length;
-  const expectancy = life.residence?.facts?.lifeExpectancy?.value;
+  // The figure at birth, the same the Life map and the Life record show (the residence facts follow the year on screen).
+  const expectancy = life.birthLifeExpectancy || life.residence?.facts?.lifeExpectancy?.value;
   const income = birthText.income(life.incomeFifth);
   const facts: Fact[] = [
     ...(life.territoryName ? [{ name: t.territory, value: `${life.territoryName}${place}` }] : []),

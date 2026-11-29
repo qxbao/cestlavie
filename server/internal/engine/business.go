@@ -227,6 +227,9 @@ func (l *Life) businessOfferCard(ev *content.Event) *Decision {
 	d.Choices = append(d.Choices, ChoiceOption{ID: decline.ID, Label: decline.Label, Risk: RiskLow})
 	if len(list) == 0 {
 		d.Text = "Bạn hỏi quanh một vòng nhưng chưa thấy mối làm ăn nào hợp với mình, nhất là khi vốn còn mỏng."
+		if l.c.Investment.PrivateBanned(l.terr.ID, l.money.Year) {
+			d.Text = "Bạn hỏi quanh một vòng, nhưng lúc này buôn bán tư nhân bị cấm: không ai dám đứng ra mở cơ sở."
+		}
 	}
 	return d
 }

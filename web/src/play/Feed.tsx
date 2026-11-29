@@ -45,7 +45,9 @@ const BAD_WHEN_HIGHER = new Set(["heat", "underworld", "karma", "depth", "sin", 
  *  large swings are milestones (bold). */
 function toneOf(entry: Entry, milestone: boolean): Tone[] {
   const stats = (entry.effects ?? []).reduce((sum, e) => sum + (BAD_WHEN_HIGHER.has(e.stat) ? -e.delta : e.delta), 0);
-  const money = Math.sign(entry.moneyChange || 0) + Math.sign(Number(entry.afterlifeMoneyChange || 0));
+  // Buying an asset turns cash into a holding of the same value: the price is not a loss.
+  const purchase = /^invest:\d+:asset:/.test(entry.eventId ?? "");
+  const money = (purchase ? 0 : Math.sign(entry.moneyChange || 0)) + Math.sign(Number(entry.afterlifeMoneyChange || 0));
   const score = stats + money;
   const tones: Tone[] = [];
   if (milestone || Math.abs(stats) >= 12) tones.push("milestone");

@@ -67,7 +67,7 @@ assets:
     price: 0.31
     yield: 0.026
     upkeep: 0.006
-    when: 'age >= 18'
+    when: 'age >= 18 && !state_jobs'
   - id: gold
     title: "Vàng để dành"
     price: 0.08
@@ -503,7 +503,7 @@ spends:
     hint: "Miễn phí. Năm sau sẽ có thẻ gợi ý những nghề làm ăn hợp với bạn."
     status: reviewed
     scene: [market, desk]
-    when: 'age >= 18 && !(abroad && facts.status_abroad == "worker")' # a visa tied to an employer forbids starting a business
+    when: 'age >= 18 && !state_jobs && !(abroad && facts.status_abroad == "worker")' # a visa tied to an employer forbids starting a business; none while private business is banned
     price: 0
     max_per_year: 1
     plan: {event: business_offer, in_years: 1}

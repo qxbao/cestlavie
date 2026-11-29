@@ -151,6 +151,11 @@ func (d *driver) hop(to string) {
 	}
 	d.pursuit(d.s.Afterlife().Year(), r.Pursuits[i].ID, "")
 	d.s.Advance()
+	// A card met on the way stops the clock before the Soul arrives: answer it and travel on.
+	for n := 0; n < 5 && d.s.Stage() == engine.StageAfterlife && d.realm().ID != to && d.s.Pending() != nil; n++ {
+		d.choose(d.pick(d.s.Pending()))
+		d.s.Advance()
+	}
 	if d.s.Stage() == engine.StageAfterlife && d.realm().ID != to {
 		d.t.Fatalf("still in %s after travelling to %s", d.realm().ID, to)
 	}

@@ -374,7 +374,7 @@ const fake = {
               identity: identity(fake.firstName), money: money(1900, 60), investments: heldInvestments, residence: originalResidence,
               stats: { ...stats, happiness: 52 }, lifeHappiness: [52],
             }),
-            outcome: [{ text: "Việc mua bán đã xong." }],
+            outcome: [{ text: "Bạn mua xe đạp." }],
           };
         }
         if (req.choiceId === moveSpend.choiceId) {
@@ -499,7 +499,7 @@ test("a Soul plays Life → Judgment → Afterlife on the clock → Rebirth Gate
   expect(amount("60 đồng")).toHaveLength(1);
   expect(within(spending).getByText("60 đô la theo giá hiện nay")).toBeTruthy();
   fireEvent.click(within(spending).getByRole("button", { name: /Xe đạp/ }));
-  expect(await within(spending).findByText("Việc mua bán đã xong.")).toBeTruthy();
+  expect(await within(spending).findByText("Bạn mua xe đạp.")).toBeTruthy();
   expect(lifeMap.getByLabelText("1900 · Hạnh phúc 52")).toBeTruthy();
   expect(screen.getByText("Hạnh phúc", { selector: "dt" }).nextElementSibling?.getAttribute("title")).toBe("52");
   expect(within(moneyPanel).getAllByText("Xe đạp")).toHaveLength(2);

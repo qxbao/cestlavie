@@ -67,7 +67,7 @@ export const play = {
     },
     bornAt: (place: string, year: number) => place ? `${place} · ${year}` : `${year}`,
     income: (fifth: number) => `Nhóm thu nhập ${fifth} trên 5, từ thấp đến cao`,
-    wandering: "Hồn lang thang",
+    wandering: "Chưa nhận vai trò",
   },
   caption: {
     /** "Nông thôn Miền Bắc · sống cùng cha mẹ và 2 anh chị em" from the living household roles. */

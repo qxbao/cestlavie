@@ -267,7 +267,7 @@ func (l *Life) chooseInvestment(action string) ([]Entry, error) {
 			l.investment.value += price
 			l.changeMoney(0)
 			l.refreshInvestmentYear()
-			return []Entry{{EventID: action, Title: def.Title, Text: "Việc mua bán đã xong.", MoneyChange: -price}}, nil
+			return []Entry{{EventID: action, Title: def.Title, Text: "Bạn mua " + strings.ToLower(def.Title) + ".", MoneyChange: -price}}, nil
 		}
 	case "business":
 		for _, def := range l.c.Investment.Businesses {

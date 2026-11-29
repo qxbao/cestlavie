@@ -17,6 +17,8 @@ const (
 	kinRememberAt = 20 // mix salt of the choice of a remembrance offset and line
 	// figureIllStream is the mix salt of the draws that turn a Figure's death into a last illness.
 	figureIllStream = 21
+	// youngerSiblingStream is the mix salt of the yearly draw of a younger brother or sister.
+	youngerSiblingStream = 22
 )
 
 // remembrance is a line scheduled for a year after a close Figure died.
@@ -260,6 +262,9 @@ func (l *Life) kinEnv() content.KinEnv {
 		if f.BestOf != "" {
 			env.Best++
 		}
+		if f.Role == content.RoleSibling && f.Age <= 2 && !f.Twin {
+			env.Baby++
+		}
 		if l.fitsAsPartner(f) {
 			env.Friend++
 		}
@@ -339,6 +344,12 @@ func (l *Life) nameTaken(given string) bool {
 		return f.Alive && (f.Role == content.RoleSibling || f.Role == content.RoleChild || isParent(f.Role)) &&
 			namesClash(f.BirthName.Given, given, near)
 	})
+}
+
+// displayTaken reports whether a full name is the Life's own or any Figure's, living or dead.
+func (l *Life) displayTaken(display string) bool {
+	return display == l.identity.Name || display == l.identity.BirthName.Display ||
+		slices.ContainsFunc(l.figures, func(f Figure) bool { return f.Name == display || f.BirthName.Display == display })
 }
 
 func isParent(role string) bool { return role == content.RoleMother || role == content.RoleFather }

@@ -234,14 +234,19 @@ type FigureConfig struct {
 	ChildChance float64 `yaml:"child_chance"` // yearly unplanned child, while a spouse of child-bearing age is alive, before ContraceptionFrom
 	// ChildChanceModern is the yearly unplanned child from the year ContraceptionFrom on; ChildfreeFact is the fact
 	// that, once set, stops unplanned children altogether. Children otherwise come by choice (a `figures: [{role: child}]` outcome).
-	ChildChanceModern float64     `yaml:"child_chance_modern"`
-	ContraceptionFrom int         `yaml:"contraception_from"`
-	ChildfreeFact     string      `yaml:"childfree_fact"`
-	MaxChildren       int         `yaml:"max_children"`
-	BetrayBelow       int         `yaml:"betray_below"` // accomplices with loyalty under this may betray
-	BetrayChance      float64     `yaml:"betray_chance"`
-	BetrayHeat        int         `yaml:"betray_heat"` // Heat a betrayal adds
-	Texts             FigureTexts `yaml:"texts"`
+	ChildChanceModern float64 `yaml:"child_chance_modern"`
+	ContraceptionFrom int     `yaml:"contraception_from"`
+	ChildfreeFact     string  `yaml:"childfree_fact"`
+	MaxChildren       int     `yaml:"max_children"`
+	// YoungerSibling is the yearly chance that the mother has another child while the Life is a child (before and
+	// from ContraceptionFrom), so the roster gains younger brothers and sisters; none past MotherMaxAge.
+	YoungerSibling       float64     `yaml:"younger_sibling_chance"`
+	YoungerSiblingModern float64     `yaml:"younger_sibling_chance_modern"`
+	MotherMaxAge         int         `yaml:"mother_max_age"`
+	BetrayBelow          int         `yaml:"betray_below"` // accomplices with loyalty under this may betray
+	BetrayChance         float64     `yaml:"betray_chance"`
+	BetrayHeat           int         `yaml:"betray_heat"` // Heat a betrayal adds
+	Texts                FigureTexts `yaml:"texts"`
 	// Kin is the closeness model: drift, best friend, grief, remembrance, twins and names (kin.go).
 	Kin KinConfig `yaml:"kin"`
 }
@@ -254,6 +259,7 @@ type FigureTexts struct {
 	DeathAs  map[string]string `yaml:"death_as"`
 	Betrayal string            `yaml:"betrayal"`
 	Child    string            `yaml:"child"`
+	Sibling  string            `yaml:"sibling"` // a younger brother or sister is born
 	Meet     string            `yaml:"meet"`
 }
 
@@ -913,7 +919,8 @@ func (b *Bundle) checkLife(add func(file string, err error)) {
 	if f.Max < 4 || f.Max > 40 {
 		bad("figures: max must be within [4,40]")
 	}
-	if f.ChildChance < 0 || f.ChildChance > 1 || f.ChildChanceModern < 0 || f.ChildChanceModern > 1 || f.BetrayChance < 0 || f.BetrayChance > 1 {
+	if f.ChildChance < 0 || f.ChildChance > 1 || f.ChildChanceModern < 0 || f.ChildChanceModern > 1 || f.BetrayChance < 0 || f.BetrayChance > 1 ||
+		f.YoungerSibling < 0 || f.YoungerSibling > 1 || f.YoungerSiblingModern < 0 || f.YoungerSiblingModern > 1 {
 		bad("figures: chances must be within [0,1]")
 	}
 	if f.ChildfreeFact != "" && b.Fact(f.ChildfreeFact) == nil {

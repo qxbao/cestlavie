@@ -145,6 +145,7 @@ type KinEnv struct {
 	Friend    int            `expr:"friend"`    // close friends who could become a partner now
 	Best      int            `expr:"best"`      // living best friends
 	Ill       map[string]int `expr:"ill"`       // living Figures in their last illness (figures.kin.illness)
+	Baby      int            `expr:"baby"`      // living brothers and sisters aged two or less (a new baby at home)
 }
 
 // KinHook is the `kin` hook of an outcome or a Moment: it changes the attachment of the closest living Figure of a role.
