@@ -567,7 +567,11 @@ func view(row store.Life, sl *engine.Soul) *pb.LifeView {
 	if sl.Stage() == engine.StageJudgment {
 		v.DeathLine = l.DeathLine()
 		v.Residence = residencePB(sl.Content(), l.Residence(), l.Year())
-		v.Work = workPB(l.Work())
+	}
+	if sl.Stage() != engine.StageLife { // the passport keeps the last Life's job and schooling, with nothing to act on
+		w := l.Work()
+		w.Offers, w.FocusOptions, w.Searched = nil, nil, false
+		v.Work = workPB(w)
 	}
 	if id := sl.Arriving(); id != "" {
 		im := sl.Content().Afterlife.Imprint(id)
