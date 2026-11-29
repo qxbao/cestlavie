@@ -85,10 +85,9 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-2
   - Parents have no stored trade, so a business taken over from a parent picks its trade from weighted outcomes.
   - `business: {open}` skips silently when the stakes are full or private trade is banned, so the card text can promise a business that never opens.
   - `migration_1954` (weight 1) is drowned in the 1954 northern catalogue: about 1 Life in 2,500 meets it, far below the share of the North that went South.
-- **Balance (after the wave-2 retune, b51d0710)**
-  - Pacing and the Afterlife card ratio cannot both pass by content alone. With `event_chance` 0.36 pacing passes, but the Afterlife holds about 1.4–1.5× a Life's cards against the 1.35 limit, because about half of Afterlife cards bypass the draw (quest steps, crossings, arrivals).
-  - Fixing it needs one of: an `afterlife_event_chance`, sparser quest steps, or a simulator that does not decline every job offer on Pursuits without a proof Occupation (about 4 lost cards per Life on artist).
-  - Afterlife reachability was already failing before the retune: circle_1, circle_2 and circle_4 are never reached, because circle_1/2 have no Judgment rule. The Norse sample is too small to judge.
+- **Balance (2026-11-29, after the c1–c3 and wave-gaps content and the dark-path retune, 98aac2ad)**
+  - `make balance-gates` passes on main: pacing, Afterlife card ratio, dark/bright medians and spreads, Afterlife reach.
+  - Christian circle_2 is reached by only a few sampled Souls (2/32 at `event_chance` 0.395), so its reach gate depends on seed luck.
   - Legacy Happiness sits near 51 on every path (stats fade).
   - Lineage is 0 at P90, because the simulator rarely marries.
   - The corrupt Wealth median is about 1.

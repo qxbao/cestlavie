@@ -709,7 +709,8 @@ func (s *Soul) leaveJudgment(id string) ([]Entry, error) {
 	}
 	in := afterIn{
 		death: deathInfo{year: s.life.Year(), terr: s.life.terr, figures: s.life.Figures(), facts: maps.Clone(s.life.facts),
-			faith: s.life.Faith(), standing: s.life.Origin().Standing, worldLine: s.life.worldLine},
+			faith: s.life.Faith(), standing: s.life.Origin().Standing, worldLine: s.life.worldLine,
+			origin: s.life.Origin().Territory, age: s.life.Age(), cause: s.life.deathCause},
 		endSeen:  s.life.endFired,
 		familiar: len(s.kin),
 	}

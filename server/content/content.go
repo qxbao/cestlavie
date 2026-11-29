@@ -149,6 +149,11 @@ type Env struct {
 	// AssistedDying is true when assisted dying is lawful where and when this Life lives (life.yml `assisted_dying`).
 	// A Life lives in a lawful place or not by a fixed draw, so the answer never flips between two reads in a year.
 	AssistedDying bool `expr:"assisted_dying"`
+	// DeathAge and DeathCause: in the Afterlife, the age the last Life died at and its cause of death (life.yml
+	// ids). The Afterlife env also fills Territory (where that Life ended) and Origin (its Territory of birth). A
+	// Life leaves the two death fields empty.
+	DeathAge   int    `expr:"death_age"`
+	DeathCause string `expr:"death_cause"`
 }
 
 // Home is the derived view of who lives with the Life, read in `when` as home.with, home.parents,

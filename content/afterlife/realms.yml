@@ -98,7 +98,44 @@ realms:
       - { id: "city_to_courts", name: "Ra trình diện Thập Điện", to: "ten_courts" }
       - { id: "city_to_heaven", name: "Xin lên Thiên Đình", when: "soul.merit >= 55 && soul.karma <= 40", to: "heaven" }
       - { id: "city_gate", name: "Đến Cửa luân hồi", gate: true }
+    # A Soul from outside Vietnam is first offered a home like the one it lost (`origin`: the Territory its last
+    # Life was born in), so the Gate never shows it only Vietnamese villages.
     gate_options:
+      - id: wd_home_china
+        label: Một gia đình nhỏ ở một thị trấn Trung Hoa
+        cost_text: Cái giá là những năm đầu đời ở với ông bà, vì cha mẹ đi làm ăn xa.
+        when: origin == "china"
+        years: [1980, 2020]
+        territories: [china]
+        start: { relations: -5 }
+      - id: wd_home_india
+        label: Một gia đình đông anh em ở vùng quê Ấn Độ
+        cost_text: Cái giá là bát cơm phải chia cho nhiều miệng ăn.
+        when: origin == "india"
+        years: [1950, 2000]
+        territories: [india]
+        start: { money: -0.4 }
+      - id: wd_home_russia
+        label: Một căn hộ chung cư ở một thành phố nước Nga
+        cost_text: Cái giá là những mùa đông dài trong căn bếp dùng chung chật chội.
+        when: origin == "russia"
+        years: [1955, 1990]
+        territories: [russia]
+        start: { health: -3 }
+      - id: wd_home_uk
+        label: Một gia đình thợ ở một thị trấn công nghiệp nước Anh
+        cost_text: Cái giá là khói than và những ca làm dài của cha mẹ.
+        when: origin == "uk"
+        years: [1880, 1950]
+        territories: [uk]
+        start: { health: -4 }
+      - id: wd_home_usa
+        label: Một gia đình ở một thị trấn nhỏ miền Trung Tây nước Mỹ
+        cost_text: Cái giá là một nơi nhà ai có chuyện gì cả phố đều biết.
+        when: origin == "usa"
+        years: [1950, 2000]
+        territories: [usa]
+        start: { happiness: -3 }
       - &g_warm
         id: warm_home
         label: Một gia đình êm ấm ở miền Trung

@@ -37,6 +37,9 @@ type deathInfo struct {
 	worldLine []*content.Scenario
 	figures   []Figure
 	facts     map[string]string // the dead Life's facts, readable by Afterlife cards
+	origin    string            // the Territory the Life was born in
+	age       int               // the age it died at
+	cause     string            // its cause of death
 }
 
 // afterIn is what a Soul brings into an Afterlife.
