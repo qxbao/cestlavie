@@ -4,6 +4,7 @@ package rpc_test
 
 import (
 	"bytes"
+	"slices"
 	"testing"
 	"testing/fstest"
 
@@ -51,10 +52,17 @@ func TestSoulsMoveToNewContent(t *testing.T) {
 		t.Fatal(err)
 	}
 	setToken(guest.Msg.Token)
-	// The server draws a random seed: a Life that dies before its third card is dropped and another one started.
+	// The server draws a random seed: a Life that dies too soon is dropped and another one started. Play on until a
+	// card after the first was answered with one of its own authored options (a job board's options are made by the
+	// engine), so the content change below can take that option away.
 	var lifeID string
 	var cards []string // the event of each answered card, in order
-	for attempt := 0; len(cards) < 3 && attempt < 20; attempt++ {
+	broken := -1       // the answered card the changed content breaks
+	breakable := func(event, choice string) bool {
+		e := original.Event(event)
+		return e != nil && slices.ContainsFunc(e.Choices, func(c content.Choice) bool { return c.ID == choice })
+	}
+	for attempt := 0; broken < 0 && attempt < 20; attempt++ {
 		if lifeID != "" {
 			if _, err := client.DeleteSoul(ctx, connect.NewRequest(&pb.DeleteSoulRequest{LifeId: lifeID})); err != nil {
 				t.Fatal(err)
@@ -65,7 +73,7 @@ func TestSoulsMoveToNewContent(t *testing.T) {
 			t.Fatal(err)
 		}
 		lifeID, cards = start.Msg.Life.LifeId, nil
-		for guard := 0; len(cards) < 3 && guard < 60; guard++ {
+		for guard := 0; broken < 0 && guard < 80; guard++ {
 			a, err := client.Advance(ctx, connect.NewRequest(&pb.AdvanceRequest{LifeId: lifeID}))
 			if err != nil {
 				t.Fatal(err)
@@ -83,10 +91,13 @@ func TestSoulsMoveToNewContent(t *testing.T) {
 				t.Fatal(err)
 			}
 			cards = append(cards, d.EventId)
+			if len(cards) > 1 && breakable(d.EventId, d.Choices[0].Id) {
+				broken = len(cards) - 1
+			}
 		}
 	}
-	if len(cards) < 3 {
-		t.Fatalf("no Life answered three cards in 20 tries")
+	if broken < 0 {
+		t.Fatalf("no Life answered an authored card after its first in 20 tries")
 	}
 	saved, err := client.GetLife(ctx, connect.NewRequest(&pb.GetLifeRequest{LifeId: lifeID}))
 	if err != nil {
@@ -118,15 +129,12 @@ func TestSoulsMoveToNewContent(t *testing.T) {
 	}
 	stop()
 
-	// The second answered card loses the option the log took: the Soul keeps its first answer and says when its
+	// A later answered card loses the option the log took: the Soul keeps the answers before it and says when its
 	// world changed.
 	changed := load(retitled(`title: "Tuổi trưởng thành"`, `title: "Ngưỡng cửa"`))
-	second := changed.Event(cards[1])
-	if second == nil {
-		t.Fatalf("no event %q in the content", cards[1])
-	}
-	for i := range second.Choices {
-		second.Choices[i].ID += "_reworked"
+	card := changed.Event(cards[broken])
+	for i := range card.Choices {
+		card.Choices[i].ID += "_reworked"
 	}
 	client, setToken, stop = startServerWithContent(t, changed)
 	defer stop()
