@@ -63,6 +63,11 @@ func (l *Life) arcDeathChance() float64 {
 		return 0
 	}
 	il := &l.c.Life.Illness
+	// Before its diagnosis card comes (within the disease's delay), the arc does not kill: the player is always told
+	// and asked about care first (2026-11-30 playtest: a cancer went from symptoms to death with no card between).
+	if l.facts[content.FactIllnessStage] == "symptoms" && l.year-l.illnessSince <= d.DelayYears[1] {
+		return 0
+	}
 	p := d.DeathChance * fmath.Pow(il.Escalate, float64(max(0, l.year-l.illnessSince)))
 	if l.facts[content.FactIllnessStage] == "diagnosed" {
 		p *= l.careEffect(d).DeathMult

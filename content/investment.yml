@@ -619,6 +619,28 @@ spends:
     risk: high
     group: gang_ops
     variant: "giành địa bàn"
+  # Faith levers (2026-11-30 playtest: a would-be monk had no way to seek the temple or take refuge).
+  - id: temple_service
+    title: "Lên chùa làm công quả"
+    text: "Bạn lên chùa quét sân, gánh nước, ngồi nghe giảng những buổi rảnh việc."
+    hint: "Năm sau, nhà chùa có thể nhận bạn ở lại học việc."
+    status: draft
+    scene: [altar, day]
+    when: '(pursuit == "monk" || secondary == "monk") && !facts.temple_novice && age >= 16 && !in_prison && !in_service'
+    price: 0.01
+    max_per_year: 1
+    effects: {devotion: 1}
+    plan: {event: path_monk_1_threshold, in_years: 1}
+  - id: take_refuge
+    title: "Xin quy y Tam bảo"
+    text: "Bạn tìm đến một vị sư trong vùng, xin được nghe giảng và hỏi về lễ quy y."
+    hint: "Năm sau sẽ có dịp làm lễ quy y."
+    status: draft
+    scene: [altar]
+    when: 'faith != "buddhist" && age >= 16 && territory in ["vietnam_north", "vietnam_north_central", "vietnam_south_central", "vietnam_south", "china", "india"] && !in_prison && !in_service'
+    price: 0.01
+    max_per_year: 1
+    plan: {event: conversion_buddhist, in_years: 1}
   # One-party Polities (content/offices.yml rules.party): no Office without Party membership; the card comes next year.
   - id: party_apply
     title: "Viết đơn xin vào Đảng"

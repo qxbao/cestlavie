@@ -5,9 +5,12 @@
   title: "Qua cổng chùa"
   text: "Người giữ chùa cho bạn ngủ nhờ qua đêm, rồi hỏi sáng mai có muốn ở lại làm công quả không."
   pursuits: [monk]
+  # Comes again until the Life is taken in (2026-11-30 playtest: one missed morning closed the temple for good);
+  # the spend row "Lên chùa làm công quả" plans it for the next year.
+  when: "!facts.temple_novice"
+  still: "!facts.temple_novice && !in_prison"
   scene: [altar, day]
   weight: 10
-  once: true
   choices:
     - id: pursue
       label: "Xin ở lại học việc"
@@ -15,6 +18,8 @@
         - weight: 4
           text: "Bạn được chia một góc ngủ, sáng nào cũng cầm chổi quét lá đầy sân."
           then: path_monk_2_worn_book
+          faith: buddhist
+          facts: { set: [temple_novice] }
           effects: { devotion: 2, happiness: 2 }
           skills: { spirituality: 2 }
           figures:

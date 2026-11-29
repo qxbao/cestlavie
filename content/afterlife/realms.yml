@@ -25,6 +25,46 @@ realms:
       - { id: "courts_to_animal", name: "Chịu kiếp súc sinh", when: "soul.karma >= 55 && soul.merit < 40", to: "animal" }
       - { id: "courts_gate", name: "Đến Cửa luân hồi", gate: true }
     gate_options:
+      - &g_home_china
+        id: wd_home_china
+        label: Một gia đình nhỏ ở một thị trấn Trung Hoa
+        cost_text: Cái giá là những năm đầu đời ở với ông bà, vì cha mẹ đi làm ăn xa.
+        when: origin == "china"
+        years: [1980, 2020]
+        territories: [china]
+        start: { relations: -5 }
+      - &g_home_india
+        id: wd_home_india
+        label: Một gia đình đông anh em ở vùng quê Ấn Độ
+        cost_text: Cái giá là bát cơm phải chia cho nhiều miệng ăn.
+        when: origin == "india"
+        years: [1950, 2000]
+        territories: [india]
+        start: { money: -0.4 }
+      - &g_home_russia
+        id: wd_home_russia
+        label: Một căn hộ chung cư ở một thành phố nước Nga
+        cost_text: Cái giá là những mùa đông dài trong căn bếp dùng chung chật chội.
+        when: origin == "russia"
+        years: [1955, 1990]
+        territories: [russia]
+        start: { health: -3 }
+      - &g_home_uk
+        id: wd_home_uk
+        label: Một gia đình thợ ở một thị trấn công nghiệp nước Anh
+        cost_text: Cái giá là khói than và những ca làm dài của cha mẹ.
+        when: origin == "uk"
+        years: [1880, 1950]
+        territories: [uk]
+        start: { health: -4 }
+      - &g_home_usa
+        id: wd_home_usa
+        label: Một gia đình ở một thị trấn nhỏ miền Trung Tây nước Mỹ
+        cost_text: Cái giá là sống ở nơi nhà ai có chuyện gì cả phố đều biết.
+        when: origin == "usa"
+        years: [1950, 2000]
+        territories: [usa]
+        start: { happiness: -3 }
       - id: fr_courts_paris
         label: Một gia đình công nhân ở Paris
         cost_text: Cái giá là căn hộ chật và đồng lương ít ỏi.
@@ -115,41 +155,11 @@ realms:
         years: [1900, 1945]
         territories: [france]
         start: { happiness: -6 }
-      - id: wd_home_china
-        label: Một gia đình nhỏ ở một thị trấn Trung Hoa
-        cost_text: Cái giá là những năm đầu đời ở với ông bà, vì cha mẹ đi làm ăn xa.
-        when: origin == "china"
-        years: [1980, 2020]
-        territories: [china]
-        start: { relations: -5 }
-      - id: wd_home_india
-        label: Một gia đình đông anh em ở vùng quê Ấn Độ
-        cost_text: Cái giá là bát cơm phải chia cho nhiều miệng ăn.
-        when: origin == "india"
-        years: [1950, 2000]
-        territories: [india]
-        start: { money: -0.4 }
-      - id: wd_home_russia
-        label: Một căn hộ chung cư ở một thành phố nước Nga
-        cost_text: Cái giá là những mùa đông dài trong căn bếp dùng chung chật chội.
-        when: origin == "russia"
-        years: [1955, 1990]
-        territories: [russia]
-        start: { health: -3 }
-      - id: wd_home_uk
-        label: Một gia đình thợ ở một thị trấn công nghiệp nước Anh
-        cost_text: Cái giá là khói than và những ca làm dài của cha mẹ.
-        when: origin == "uk"
-        years: [1880, 1950]
-        territories: [uk]
-        start: { health: -4 }
-      - id: wd_home_usa
-        label: Một gia đình ở một thị trấn nhỏ miền Trung Tây nước Mỹ
-        cost_text: Cái giá là sống ở nơi nhà ai có chuyện gì cả phố đều biết.
-        when: origin == "usa"
-        years: [1950, 2000]
-        territories: [usa]
-        start: { happiness: -3 }
+      - *g_home_china
+      - *g_home_india
+      - *g_home_russia
+      - *g_home_uk
+      - *g_home_usa
       - &g_warm
         id: warm_home
         label: Một gia đình êm ấm ở miền Trung
@@ -302,6 +312,11 @@ realms:
       - { id: "ancestors_to_heaven", name: "Xin lên Thiên Đình", when: "soul.merit >= 60 && soul.karma <= 40", to: "heaven" }
       - { id: "ancestors_gate", name: "Đến Cửa luân hồi", gate: true }
     gate_options:
+      - *g_home_china
+      - *g_home_india
+      - *g_home_russia
+      - *g_home_uk
+      - *g_home_usa
       - id: fr_ancestors_viet
         label: Một gia đình người Việt ở quận 13 của Paris
         cost_text: Cái giá là nỗi nhớ một quê nhà chỉ biết qua lời kể.
@@ -327,6 +342,11 @@ realms:
       - { id: "pure_to_courts", name: "Trở lại Thập Điện vì thương chúng sinh", to: "ten_courts" }
       - { id: "pure_gate", name: "Đến Cửa luân hồi", gate: true }
     gate_options:
+      - *g_home_china
+      - *g_home_india
+      - *g_home_russia
+      - *g_home_uk
+      - *g_home_usa
       - id: fr_pure_land_pagoda
         label: Một gia đình Phật tử người Việt gần một ngôi chùa ở ngoại ô Paris
         cost_text: Cái giá là sống giữa hai nền văn hóa.
