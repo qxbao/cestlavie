@@ -76,6 +76,7 @@ export const landingText = {
       { name: "Hậu kiếp", text: "Bạn ở lại một Cõi giới, nhận Vai trò, rồi đầu thai vào một Kiếp khác." },
     ],
   },
+  privacy: "Quyền riêng tư",
   shelf: {
     title: "Bộ sưu tập",
     hint: "Những chuỗi đời đã khép lại.",
