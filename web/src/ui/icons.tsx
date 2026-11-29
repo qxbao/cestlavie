@@ -4,7 +4,7 @@ import {
   LuCompass, LuCopy, LuEllipsis, LuFastForward, LuFeather, LuGem, LuGlobe, LuHeartHandshake, LuLandmark, LuLibrary,
   LuLifeBuoy, LuListTodo, LuLogIn, LuLogOut, LuMoon, LuPause, LuPlay, LuRotateCw, LuScrollText, LuSearch,
   LuSettings2, LuShare2, LuShieldCheck, LuSkipForward, LuSparkles, LuSquare, LuStar, LuStore, LuTrash2, LuUser,
-  LuUsers, LuUsersRound, LuWallet, LuX, LuTarget, LuCalendarRange, LuRotateCcw, LuKeyboard,
+  LuUsers, LuUsersRound, LuWallet, LuX, LuTarget, LuCalendarRange, LuRotateCcw, LuKeyboard, LuCheck,
 } from "react-icons/lu";
 
 /** The one icon set of the UI (docs/ui-design.md, "Icons"): Lucide line icons through react-icons, named by what
@@ -19,7 +19,7 @@ export const icons = {
   quests: LuListTodo, living: LuGlobe, stats: LuChartBar, path: LuCompass, work: LuBriefcase, legacy: LuGem,
   business: LuStore, imprints: LuFeather, role: LuLandmark, figures: LuHeartHandshake, chronicle: LuBookOpen,
   focus: LuTarget, lifeMap: LuCalendarRange, cohort: LuUsersRound, restart: LuRotateCcw, resume: LuPlay,
-  shortcuts: LuKeyboard,
+  shortcuts: LuKeyboard, check: LuCheck,
 } satisfies Record<string, IconType>;
 
 export type IconName = keyof typeof icons;

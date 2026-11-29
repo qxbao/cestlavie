@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { LifeView, PursuitInfo } from "../gen/cestlavie/v1/life_pb";
 import { play } from "./strings";
 import "./decision.css";
+import { Icon } from "../ui/icons";
 
 const s = play.pursuit;
 
@@ -122,15 +123,16 @@ export function PursuitDialog({ life, open, age, withSecondary, busy, onConfirm,
             </section>
           ))}
         </div>
-        <div className="mt-4 flex justify-center gap-2">
-          {step === "second" && <button type="button" className="btn btn-ghost" onClick={() => setStep("main")}>{s.back}</button>}
-          {goOn ? (
-            <button type="button" className="btn btn-primary" disabled={busy} onClick={() => setStep("second")}>{s.next}</button>
-          ) : (
-            <button type="button" className="btn btn-primary" disabled={busy} onClick={confirm}>{s.confirm}</button>
-          )}
-        </div>
       </div>
+      {/* The way on stays in view: the list scrolls, the footer does not. */}
+      <footer className="dialog-footer">
+        {step === "second" && <button type="button" className="btn btn-ghost" onClick={() => setStep("main")}><Icon name="back" />{s.back}</button>}
+        {goOn ? (
+          <button type="button" className="btn btn-primary" disabled={busy} onClick={() => setStep("second")}>{s.next}<Icon name="next" /></button>
+        ) : (
+          <button type="button" className="btn btn-primary" disabled={busy} onClick={confirm}><Icon name="check" />{s.confirm}</button>
+        )}
+      </footer>
     </dialog>
   );
 }

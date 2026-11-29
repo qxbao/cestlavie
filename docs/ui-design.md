@@ -303,10 +303,11 @@ Everything else in the teardown's gap list waits until after MVP:
 
 ## 10. Choosing a Pursuit (settled 2026-11-28, Life and Afterlife alike)
 
-- **The "Định hướng" card** leads the right column, above the family card ("Quan hệ") (renamed and reordered 2026-11-29). It shows the current Pursuit as a chip, a one-line description and a "Đổi hướng đi" button.
+- **The "Định hướng" card** leads the right column, above the family card ("Quan hệ") (renamed and reordered 2026-11-29). It shows the current Pursuit as a chip, a one-line description and a "Đổi hướng đi" button. Below, "Nghề nghiệp và kỹ năng" (Occupation, job offers, Skills) is a fold that starts open (2026-11-29). On a phone the card sits on the Sổ đời tab.
 - **"Đổi hướng đi"** opens a modal of described cards, grouped by kind.
   - Each card says what the Pursuit leads to, which stats or Skills matter, and why it is locked if it is (age, era, place, Realm, Role).
   - The player chooses a main Pursuit, then an optional secondary one (a Life only).
+  - The step buttons (Tiếp tục, Quay lại, Xác nhận) sit in a fixed footer of the modal; only the list scrolls (2026-11-29).
 - **Decision cards at milestones** ask for a Pursuit at the right moment:
   - in a Life: around 15, 18, after losing a job, and at retirement;
   - in the Afterlife: on arriving in a Realm, when the Role or rank changes, and when the Rebirth Gate opens.

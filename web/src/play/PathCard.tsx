@@ -6,7 +6,7 @@ import { play } from "./strings";
 import { Icon } from "../ui/icons";
 
 /** "Định hướng" (docs/ui-design.md §10): the current Pursuit as a chip with its one-line summary and the button that
- *  opens the picker. Occupation and Skills fold away inside. The same card serves a Life and an Afterlife. */
+ *  opens the picker. Occupation and Skills sit in a fold inside, open by default. The same card serves a Life and an Afterlife. */
 export function PathCard({ life, open, age, busy, onChange, children }: {
   life: LifeView; open: string[]; age: number; busy: boolean;
   onChange: (main: string, secondary: string) => void; children?: ReactNode;
@@ -28,7 +28,7 @@ export function PathCard({ life, open, age, busy, onChange, children }: {
         {s.change}
       </button>
       {children && (
-        <details className="fold sub-block">
+        <details className="fold sub-block" open>
           <summary><span className="text-sm font-semibold">{s.details}</span></summary>
           <div className="mt-3 space-y-0">{children}</div>
         </details>
