@@ -72,7 +72,12 @@ the World Line stays the roadmap item that needs its own ADR; Offices are its fi
   chain, a few for each revolution year). Cards for a single Territory (a Nguyễn Thượng thư's audience) come later.
 - Balance targets (reported by `balancesim`, not yet a gate): of the Lives that top a civil or military Occupation,
   about 3–8 % reach a minister or general and under 0.5 % the top Office. Holding Office feeds the Power and Renown
-  axes of Legacy; the existing balance gates must still pass.
+  axes of Legacy; the existing balance gates must still pass. Measured on 2026-11-29 (`balancesim -offices 4000`,
+  random answers, a bid whenever one is affordable): of the Lives that top `civil_office`, 4.0 % reach the fourth
+  rung or higher and 0.6 % the top; of those that top `army_service`, 5.6 % become a general and 0.2 % reach the top
+  of the army track; the corrupt path climbs less far than the civil one. What held the civil path back was the
+  price of each bid, not the odds: the price rises 0.3 median-income years per rung. A colonel's step to general
+  carries its own penalty (`odds.army`), and seniority counts for five years at most.
 - Adding a Territory, or a World Line scenario that changes a Polity, now needs an Office row; the `add-territory`,
   `add-scenario`, `add-occupation`, `add-pursuit`, `add-engine-feature` and `content-coverage` skills say so.
 - The golden replay changes once, since the spend panel gains the group.

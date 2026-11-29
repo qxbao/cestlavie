@@ -145,10 +145,14 @@ func (l *Life) officeOdds(env content.Env, t officeTarget) float64 {
 	r := l.c.Offices.Rules.Odds
 	years := 0
 	if l.office.held() {
-		years = max(0, env.Year-l.office.since+1-l.officeRow(env.Year).Track(t.track)[t.rank].MinYears)
+		// Seniority helps for five years beyond the minimum, then no more: waiting alone does not make a general.
+		years = min(5, max(0, env.Year-l.office.since+1-l.officeRow(env.Year).Track(t.track)[t.rank].MinYears))
 	}
 	p := r.Base + float64(env.Power)*r.Power + float64(env.Renown)*r.Renown + float64(env.Relations)*r.Relations +
 		float64(env.Alive[content.RolePatron])*r.Patron + float64(years)*r.Years + float64(env.Heat)*r.Heat + float64(t.rank)*r.Rank
+	if t.track == content.TrackArmy && t.rank == 1 {
+		p += r.Army // the step from the first rung to a general's: few colonels become one
+	}
 	return min(r.Max, max(r.Min, p))
 }
 

@@ -37,6 +37,7 @@ Each kind of unit has a skill with its full checklist (every file, lint fixture,
 | a Faith, a branch or an Afterlife Cosmology | `add-faith-cosmology` |
 | a country or Territory | `add-territory` |
 | an emigration route (also part of every new Territory) | `add-emigration-route` |
+| an Office row for a Polity (part of every new Territory or Polity; ladders in `content/offices.yml`, ADR 0017) | `add-territory`, step T1b |
 | an Occupation | `add-occupation` |
 | a Pursuit | `add-pursuit` |
 | a World Line scenario (2025–2075) | `add-scenario` |

@@ -72,6 +72,11 @@ What the tool does not count, so check it by hand when the plan needs it:
 - The emigration route table (`content/routes.yml`, ADR 0016) is not a card file: routes into or out of
   a Territory, and flow rows, are counted with `grep -n "to: <territory>" content/routes.yml` and by reading
   its `flows:`. Each route also needs an arrival outcome in `abroad_arrive` (the loader refuses it otherwise).
+- Offices (ADR 0017) are not counted as their own catalog: the ladders live in `content/offices.yml`, and the cards
+  in `content/events/office_*.yml` gate on `office.*`. Count them per way and track with
+  `grep -c 'office.way == "election"' content/events/office_*.yml` (and `appointment`, `court`, `office.track == "army"`),
+  and check each Polity has a row (contentlint refuses one without). A Territory whose Polities have only the shared
+  cards has no Office card of its own yet; that is the next wave (ADR 0017, Consequences).
 - Haunting and Veneration have no card kind: the watching scene is engine code (`content/afterlife/cycle.yml`
   `watch:`); their texts are Afterlife Moments, counted under their Realm and Cosmology.
 

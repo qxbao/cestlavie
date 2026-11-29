@@ -72,6 +72,7 @@ func main() {
 	proofOnly := flag.Bool("proof-only", false, "report only the six proof paths (skip the other Pursuits, birth cohorts, cycle, World Line, ledger and variety reports)")
 	future := flag.Bool("future", false, "print only the World Line report: scenario draw rates and Souls reaching the End")
 	probe := flag.Int("probe", 0, "print only the probe report (exam give-up, retirement, 1954 migration, fade of kin, Christian circle_2 reach) with this many cases (random births or Souls) per item")
+	offices := flag.Int("offices", 0, "print only the Office report (ADR 0017): how far this many sampled people on the civil, military and corrupt paths climb")
 	flag.Parse()
 	dir := "../content"
 	if flag.NArg() > 0 {
@@ -93,6 +94,10 @@ func main() {
 			os.Exit(1)
 		}
 		PrintFuture(os.Stdout, b, fr)
+		return
+	}
+	if *offices > 0 {
+		printOffices(b, *offices, *seed)
 		return
 	}
 	if *probe > 0 {
@@ -327,6 +332,28 @@ func PrintLedger(w io.Writer, r balance.LedgerReport) {
 var probe1954Cards = map[string]string{
 	"vietnam_north":         "migration_1954",
 	"vietnam_north_central": "migration_1954_north_central",
+}
+
+// printOffices writes the Office reach report (print-only; targets in ADR 0017: of the Lives that top a civil or
+// military Occupation, about 3–8% reach a minister or general and under 0.5% the top Office).
+func printOffices(b *content.Bundle, n int, seed uint64) {
+	start := time.Now()
+	paths := []balance.OfficePath{{Pursuit: "civil", Occupation: "civil_office"}, {Pursuit: "military", Occupation: "army_service"}, {Pursuit: "military", Occupation: "military_officer"},
+		{Pursuit: "corrupt", Occupation: "corrupt_office"}}
+	res, err := balance.OfficeSimulate(b, paths, n, seed)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	fmt.Printf("== offices: %d Lives per path (births 1850-1975, random Territories; %.0fs)\n", n, time.Since(start).Seconds())
+	pct := func(k, of int) string { return fmt.Sprintf("%d (%.2f%%)", k, 100*float64(k)/float64(max(1, of))) }
+	for _, r := range res {
+		fmt.Printf("%s / %s: topped the Occupation %s; held an Office %s of them; top Office %s; by coup %d; bids %d, climbs %d\n",
+			r.Path.Pursuit, r.Path.Occupation, pct(r.TopRank, r.Lives), pct(r.Held, r.TopRank), pct(r.Top, r.TopRank), r.Coup, r.Bids, r.Won)
+		for k, v := range r.Rungs {
+			fmt.Printf("  highest rung %d: %s\n", k+1, pct(v, r.TopRank))
+		}
+	}
 }
 
 // printProbe writes the measurement-only probe report (nothing asserts on it; see server/balance/probe.go).

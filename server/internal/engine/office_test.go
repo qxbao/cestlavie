@@ -124,7 +124,10 @@ func TestCoupSeizesTheTopOfficeOrEndsTheOffice(t *testing.T) {
 		}
 		return s, true
 	}
-	seized := func(s *engine.Soul) bool { o := s.Life().Work().Office; return o != nil && o.Top && o.Track == "politics" }
+	seized := func(s *engine.Soul) bool {
+		o := s.Life().Work().Office
+		return o != nil && o.Top && o.Track == "politics"
+	}
 	won, ok := seedsearch.First(1, 300, func(seed uint64) bool { s, ok := strike(seed); return ok && seized(s) })
 	if !ok {
 		t.Fatal("no seed's coup seizes the top Office")

@@ -9,7 +9,7 @@ rules:
     id: quan_lo
     title: Quan lộ
     text: Bỏ tiền và công sức để leo lên một chức vụ cao hơn. Mỗi năm chỉ thử được một lần, và có thể mất tiền mà không được gì.
-  odds: { base: 0.16, power: 0.004, renown: 0.003, relations: 0.002, patron: 0.06, years: 0.04, heat: -0.004, rank: -0.025, min: 0.02, max: 0.75 }
+  odds: { base: 0.32, power: 0.001, renown: 0.001, relations: 0.0005, patron: 0.03, years: 0.015, heat: -0.004, rank: -0.01, army: -0.5, min: 0.003, max: 0.6 }
   reelect: { base: 0.45, power: 0.002, renown: 0.004, relations: 0.001, heat: -0.004, min: 0.1, max: 0.85 }
   labels:
     - { below: 0.12, text: rất khó }
@@ -20,7 +20,7 @@ rules:
   dark: { heat: 6, deed: vote_buying, title: Chạy chức }
   honest: { years: 4, heat_below: 25, deed: honest_service }
   retire: 70
-  price_step: 0.6
+  price_step: 0.3
   # Who may attempt a Coup where a row sets coup: true (content/events/office_coup.yml): a general (army rung 2 or
   # above) or a holder of politics rung 4 or above with Power 50 or more.
   coup: { army_rank: 2, politics_rank: 4, power: 50 }
@@ -50,7 +50,7 @@ gates:
   - { track: politics, occupations: [lawyer, reporter, administrator], ways: [election] }
   - { track: politics, business: true, ways: [election] }
   - { track: politics, occupations: [corrupt_office, bribe_broker], dark: true }
-  - { track: army, occupations: [military_officer] }
+  - { track: army, occupations: [military_officer, army_service] }
 
 polities:
   - polity: srv

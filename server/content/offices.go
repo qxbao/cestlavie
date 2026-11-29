@@ -84,6 +84,7 @@ type OfficeOdds struct {
 	Years     float64 `yaml:"years"`  // per year in the current Office beyond its minimum
 	Heat      float64 `yaml:"heat"`   // per point of Heat (negative)
 	Rank      float64 `yaml:"rank"`   // per rank of the target above the first (negative)
+	Army      float64 `yaml:"army"`   // added to the step from the first army rung to the second, a general's (negative)
 	Min       float64 `yaml:"min"`
 	Max       float64 `yaml:"max"`
 }

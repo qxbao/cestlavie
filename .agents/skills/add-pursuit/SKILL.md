@@ -38,6 +38,7 @@ It classifies Pursuits by a regex over id and name (corrupt official, con artist
 - `content/events/milestones.yml`: a choice that offers the Pursuit (`pursuit: { main: <id> }`) at the ages it fits.
 - `content/scene_vocab.yml` `pursuit_props`: its prop (a new prop tag also needs `tags.prop`, a sprite in `web/src/scene/atlas/diorama.ts` and the list in `web/src/scene/composeScene.test.ts`).
 - Wording guards (`tools/contentlint/wording.yml`) on lines that presume a spouse, a parent or school.
+- Offices (ADR 0017): a political Pursuit (a movement, a party, a cause) reaches state power through an Occupation gate in `content/offices.yml` `gates:` or through cards with the outcome hook `office: {do: enter, track: politics|army, rank: N}`, as the revolutionary path does in `content/events/office_revolution.yml` (a defining card in the first years of the Polity its movement founds). Cards about holding an Office read `office.rank >= 1` and may write `{office}` for its title.
 
 ## 6. Check and hand over
 
