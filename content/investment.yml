@@ -503,10 +503,103 @@ spend_groups:
   - {id: giving, title: "Góp phần làm việc thiện", text: "Quyên góp cho người khó khăn quanh bạn."}
   - {id: pocket, title: "Cho con cháu tiền tiêu", text: "Một khoản gửi cho con cháu đã lớn, nhiều hay ít tùy sức bạn."}
   - {id: hobbies, title: "Sở thích", text: "Chọn một sở thích để theo đuổi. Mỗi lần tập thêm, sở thích lên một bậc."}
+  - {id: gang_ops, title: "Việc giang hồ", text: "Những việc của người sống ngoài vòng pháp luật: tiền đến nhanh, Hiềm nghi cũng tăng nhanh."}
+  - {id: cool_heat, title: "Hạ Hiềm nghi", text: "Khi nhiều con mắt đã đổ dồn về phía bạn, tiền và sự kín đáo giúp bạn tránh một cuộc khám xét."}
 
 # A spend with `auto_every` can be switched on in "Lối sống > Tự động": it then repeats on its own while the
 # savings stay several times its price. `group` and `variant` fold rows into one row with a pill per variant.
 spends:
+  # The gang path (2026-11-30 playtest: a crime-boss run had nothing to do but wait for Underworld to grow). Open to a
+  # Life on the gang Pursuit (main or secondary) or with Underworld ties of 20 or more; the turf war and the new
+  # recruits come as a card the next year (events/gang_ops.yml).
+  - id: gang_protection
+    title: "Thu tiền bảo kê"
+    text: "Đàn em đi một vòng các sạp hàng, quán xá trong vùng. Không ai dám không đưa, nhưng ai cũng nhớ mặt."
+    hint: "Có tiền ngay, Mạng lưới ngầm và Hiềm nghi cùng tăng."
+    status: draft
+    scene: [market, night]
+    when: '(pursuit == "gang" || secondary == "gang" || underworld >= 20) && age >= 16 && underworld < 50 && !in_prison && !in_service'
+    price: 0
+    max_per_year: 1
+    effects: {money: 0.12, underworld: 2, heat: 3}
+    deed: violence
+    dark: true
+    risk: medium
+    group: gang_ops
+    variant: "thu bảo kê"
+  - id: gang_protection_big
+    title: "Thu tiền bảo kê cả khu chợ"
+    text: "Cả khu chợ nộp tiền cho người của bạn mỗi tháng. Chủ sạp mới đến cũng được dặn trước phải nộp cho ai."
+    hint: "Tiền nhiều hơn, Hiềm nghi cũng nặng hơn."
+    status: draft
+    scene: [market, night]
+    when: '(pursuit == "gang" || secondary == "gang" || underworld >= 20) && age >= 16 && underworld >= 50 && !in_prison && !in_service'
+    price: 0
+    max_per_year: 1
+    effects: {money: 0.4, underworld: 2, heat: 5, power: 1}
+    deed: violence
+    dark: true
+    risk: high
+    group: gang_ops
+    variant: "thu bảo kê"
+  - id: gang_recruit
+    title: "Nuôi thêm đàn em"
+    text: "Bạn cho người dò la quanh bến xe, quán bi-a, tìm mấy tay trẻ đang cần tiền và không ngại việc."
+    hint: "Năm sau sẽ có người tìm đến xin theo bạn."
+    status: draft
+    scene: [night]
+    when: '(pursuit == "gang" || secondary == "gang" || underworld >= 20) && age >= 18 && !in_prison && !in_service'
+    price: 0.1
+    max_per_year: 1
+    plan: {event: gang_recruit_card, in_years: 1}
+    dark: true
+    risk: medium
+    group: gang_ops
+    variant: "nuôi đàn em"
+  - id: gang_turf
+    title: "Giành địa bàn"
+    text: "Bạn cho người dò xem băng bên kia mạnh yếu ra sao, ai giữ mối nào, đêm nào họ lơi tay."
+    hint: "Năm sau sẽ phải ra tay: được thì có thêm thế lực, thua thì mất cả chì lẫn chài."
+    status: draft
+    scene: [night, fire]
+    when: '(pursuit == "gang" || secondary == "gang") && underworld >= 25 && age >= 18 && !in_prison && !in_service'
+    price: 0.05
+    max_per_year: 1
+    plan: {event: gang_turf_war, in_years: 1}
+    dark: true
+    risk: high
+    group: gang_ops
+    variant: "giành địa bàn"
+  # Cooling Heat before a raid or an arrest, for every dark path (raids on a dark business grow with Heat).
+  - id: cool_heat_police
+    title: "Lót tay người có chức trách trong vùng"
+    text: "Một phong bì dày đến tay đúng người. Mấy tháng sau đó, các cuộc kiểm tra cứ đi lướt qua cửa nhà bạn."
+    hint: "Hiềm nghi giảm mạnh, nhưng đây cũng là một lần đưa hối lộ."
+    status: draft
+    scene: [night, envelope]
+    when: 'heat >= 10 && age >= 18 && !in_prison && !in_service'
+    price: 0.08
+    max_per_year: 1
+    effects: {heat: -10}
+    deed: bribery
+    dark: true
+    risk: medium
+    group: cool_heat
+    variant: "lót tay"
+  - id: cool_heat_lie_low
+    title: "Lánh mặt một thời gian"
+    text: "Bạn dừng mọi việc mờ ám, về ở nhờ một nơi xa, sống như người bình thường cho đến khi mọi chuyện lắng xuống."
+    hint: "Hiềm nghi giảm, nhưng anh em bên ngoài cũng nhạt dần với bạn."
+    status: draft
+    scene: [village, night]
+    when: 'heat >= 10 && age >= 18 && !in_prison && !in_service'
+    price: 0.03
+    max_per_year: 1
+    effects: {heat: -6, underworld: -2, happiness: -2}
+    dark: true
+    risk: low
+    group: cool_heat
+    variant: "lánh mặt"
   - id: explore_business
     title: "Tìm hiểu việc khởi nghiệp"
     text: "Bạn bắt đầu hỏi thăm chỗ nhập hàng, chỗ thuê và giá cả quanh vùng."

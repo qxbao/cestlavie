@@ -1,0 +1,85 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# The cards the gang spend rows plan for the next year (content/investment.yml, group gang_ops): new recruits and a
+# turf war. Hand-written after the 2026-11-30 playtest; every card is a draft until a human reviews it.
+
+- id: gang_recruit_card
+  status: draft
+  title: "Người xin theo"
+  text: "Tin bạn đang cần người lan khắp mấy quán nước đầu bến. Hai kẻ tìm đến, mỗi người một kiểu."
+  when: "false"
+  still: '!in_prison && !in_service'
+  scene: [night]
+  weight: 1
+  choices:
+    - id: quick
+      label: "Nhận đứa trẻ lanh lợi, miệng kín"
+      outcomes:
+        - weight: 1
+          text: "Thằng nhỏ chạy việc nhanh như sóc, chưa bao giờ hỏi tiền đi đâu về đâu."
+          effects: { underworld: 2 }
+          figures: [{ role: accomplice, attachment: 45, loyalty: 65 }]
+    - id: muscle
+      label: "Nhận tay anh chị có tiền án, đánh đấm giỏi"
+      outcomes:
+        - weight: 3
+          text: "Có hắn đi theo, chẳng ai dám to tiếng với người của bạn nữa."
+          effects: { underworld: 3, power: 2, heat: 2 }
+          figures: [{ role: accomplice, attachment: 35, loyalty: 45 }]
+        - weight: 1
+          bad: true
+          text: "Hắn mới theo được mấy tháng đã gây chuyện ngoài chợ, kéo công an tới tận cửa."
+          effects: { heat: 8, underworld: 1 }
+          figures: [{ role: accomplice, attachment: 30, loyalty: 35 }]
+    - id: none
+      label: "Không nhận ai, giữ băng gọn nhẹ"
+      outcomes:
+        - weight: 1
+          text: "Bạn trả họ về. Ít người thì ít miệng, ít miệng thì ít chuyện."
+          effects: { heat: -1 }
+
+- id: gang_turf_war
+  status: draft
+  heavy: [violence]
+  title: "Giành địa bàn"
+  text: "Mọi thứ đã sẵn sàng. Băng bên kia vẫn giữ mấy mối hàng béo bở nhất vùng, và người của bạn đang chờ một lời."
+  when: "false"
+  still: '!in_prison && !in_service'
+  scene: [night, fire]
+  weight: 1
+  choices:
+    - id: strike
+      label: "Đánh úp trong đêm"
+      outcomes:
+        - weight: 2
+          text: "Trước khi trời sáng, các mối hàng đã đổi chủ. Người bên kia dạt về phía chợ cũ, không dám quay lại."
+          effects: { power: 6, underworld: 6, heat: 10, money: 0.5 }
+          deeds: [violence]
+          odds:
+            - { when: "alive.accomplice >= 2", mult: 1.6, why: "bạn có đủ người trung thành sau lưng" }
+            - { when: "skills.combat >= 40", mult: 1.3, why: "bạn ra tay dứt khoát" }
+        - weight: 2
+          bad: true
+          text: "Bên kia đã biết trước. Người của bạn bị đánh tan, bạn lết về với vết thương sâu ở sườn."
+          effects: { health: -12, power: -4, underworld: -3, heat: 18 }
+          deeds: [violence]
+          odds:
+            - { when: "heat >= 60", mult: 1.5, why: "công an đã để mắt đến bạn từ trước" }
+    - id: deal
+      label: "Mời đầu sỏ bên kia ngồi lại chia phần"
+      outcomes:
+        - weight: 2
+          text: "Hai bên uống chén rượu, vạch lại ranh giới. Phần bạn được chia nhỏ hơn mong muốn, nhưng không ai phải đổ máu."
+          effects: { power: 3, underworld: 3, money: 0.2 }
+          odds:
+            - { when: "skills.persuasion >= 35", mult: 1.5, why: "bạn biết nói sao cho người ta nghe" }
+            - { when: "underworld >= 50", mult: 1.4, why: "tiếng của bạn trong giới đã đủ nặng" }
+        - weight: 1
+          bad: true
+          text: "Họ nhận lời đến rồi coi thường bạn ra mặt. Trong giới, người ta bắt đầu bàn tán rằng bạn đã yếu thế."
+          effects: { power: -3, underworld: -2, happiness: -2 }
+    - id: back_off
+      label: "Rút lại kế hoạch"
+      outcomes:
+        - weight: 1
+          text: "Bạn cho anh em giải tán. Có người lắc đầu ngán ngẩm, nhưng ít ra không ai phải nằm viện."
+          effects: { underworld: -1 }
