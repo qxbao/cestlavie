@@ -54,6 +54,14 @@ _Avoid_: afterlife score, grade
 The list of every Imprint, showing those an account has met in full and the others only by a hint of how they are gained.
 _Avoid_: codex, collection
 
+**Hidden line** (Tuyến ẩn):
+A quest line only a Soul bearing a given Imprint can meet: a chain of Life cards, or an Afterlife quest line; the Imprint Book shows it as "???" until it opens (ADR 0030).
+_Avoid_: secret quest, side quest
+
+**Imprint notice** (Thông báo dấu ấn):
+The toast shown when an account meets an Imprint or opens a Hidden line for the first time.
+_Avoid_: achievement, trophy
+
 **Afterlife Role** (Vai trò):
 A position a Soul holds in the Afterlife (hungry ghost, demon, soul-collector, Judge, Yama, Valkyrie…) with a rank ladder, travel rights between Realms and the mortal world, and its own quest lines.
 _Avoid_: class, job, afterlife career
@@ -144,7 +152,7 @@ A multi-axis summary of a Life (wealth, power, longevity, happiness, lineage, hi
 _Avoid_: score, points, achievement
 
 **Imprint** (Dấu ấn):
-A Soul trait received in the Afterlife and carried into the next Life (talent, obsession, memory, karmic debt, divine favor); it shapes the start of a Life and keeps acting on it, and some events happen only to a Soul that bears it.
+A Soul trait received in the Afterlife or earned in a Life and carried into the next Life (talent, obsession, memory, karmic debt, divine favor); it shapes the start of a Life and keeps acting on it, some events happen only to a Soul that bears it, and some open Hidden lines. An Imprint earned in a Life acts only from the next Life on (ADR 0030).
 _Avoid_: buff, perk, trait
 
 ## Life stats
