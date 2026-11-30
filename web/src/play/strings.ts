@@ -157,6 +157,9 @@ export const play = {
     noOwnMoney: "Bạn chưa có tiền riêng",
     livesWithParents: "Vẫn sống cùng bố mẹ",
     lastYear: (amount: string) => `Tài sản ròng năm qua: ${amount}`,
+    /** The year in one line: what came in, what the budget spent and how the net worth moved. */
+    yearSummary: (income: string, spent: string, change: string) =>
+      `Năm qua: thu nhập ${income} · chi tiêu ${spent} · tài sản ròng ${change}`,
     holdings: "Những thứ bạn có",
     /** What the home has (InvestmentView.home_items), listed after the holdings. */
     homeItems: {

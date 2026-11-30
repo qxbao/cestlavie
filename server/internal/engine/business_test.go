@@ -213,9 +213,40 @@ func TestBusinessScalesUpAndDown(t *testing.T) {
 		if want := max(1, scale/rules.ExpandFactor); math.Abs(b.Scale-want) > 1e-9 || life.Money().Savings <= savings {
 			t.Fatalf("Thu hẹp: Scale %.3f -> %.3f (want %.3f), savings %.0f -> %.0f (want more)", scale, b.Scale, want, savings, life.Money().Savings)
 		}
-		return
+		// Closed, the business is offered first when the Life looks for a business again (if it still fits).
+		owned := b.ID
+		if _, err := life.Choose(action(b, "close").ChoiceID); err != nil {
+			t.Fatal(err)
+		}
+		i = slices.IndexFunc(life.Investments().Options, func(o engine.SpendOption) bool { return o.ID == "explore_business" })
+		if i < 0 {
+			continue
+		}
+		if _, err := life.Choose(life.Investments().Options[i].ChoiceID); err != nil {
+			t.Fatal(err)
+		}
+		for range 5 {
+			life.Advance()
+			d := life.Pending()
+			if life.Status() == engine.Dead || d == nil {
+				break
+			}
+			if d.EventID == "business_offer" {
+				listed := slices.ContainsFunc(d.Choices, func(c engine.ChoiceOption) bool { return c.ID == "biz_type_"+owned })
+				if listed && (d.Choices[0].ID != "biz_type_"+owned || !strings.Contains(d.Choices[0].Detail, "từng làm chủ")) {
+					t.Fatalf("the closed %s is not offered first as a business once owned: %+v", owned, d.Choices[0])
+				}
+				if listed {
+					return
+				}
+				break
+			}
+			if _, err := life.Choose(d.Choices[0].ID); err != nil {
+				t.Fatal(err)
+			}
+		}
 	}
-	t.Fatal("no seed opened, grew and shrank a business")
+	t.Fatal("no seed opened, grew, shrank, closed and was offered a business again")
 }
 
 // A Venture with a sure leap and sure Funding rounds (the odds set to 1 on the loaded rules) grows each year, and the

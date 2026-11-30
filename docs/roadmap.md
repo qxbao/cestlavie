@@ -48,7 +48,7 @@ Updated with every phase commit (see `docs/workflow.md`). Last update: 2026-11-3
 2. ✅ A Figure in its last illness is marked "ốm nặng" on the "Quan hệ" card (proto `Figure.ill`, deviation row 56) and still dies in the year the illness set after the Life's death (lineage and crossings); `make content-coverage` already counted the `kin.ill` cards (the `kin` row: "ill 10").
 3. ✅ Kept on purpose (user decision 2026-11-30, ADR 0022 Consequences): the Ten Courts send a Soul that keeps arguing with the judges to the Asura realm before the hells.
 4. ✅ Kin work (ADR 0023 addendum): about one working Figure in 30 holds a dark or grey Occupation (`figures.work.dark_share` 0.03); a cohabiting partner keeps its own purse on purpose (user decision 2026-11-30). `make balance-gates` is due (spouse pay moved).
-5. Business: `business_offer` is a lottery and does not offer a closed owner's own trade again; no year-end money line (income against the change in net worth).
+5. ✅ Business: a business the Life once owned (closed, sold or seized) leads the `business_offer` list while it still fits, with "Bạn từng làm chủ một cơ sở như thế trong N năm."; the money panel sets the year past in one line, "Năm qua: thu nhập X · chi tiêu Y · tài sản ròng ±Z" (deviation row 57).
 6. A foreigner living in India or Vietnam draws history cards written for that Territory's own people (ADR 0007; `docs/content-plan.md`).
 7. Wall-time gates swing with machine load (`make check` 33–65 s, the balance run); see Known gaps.
 8. Replayed Souls are not cached between requests (a live Soul has played past its log; needs a checkpoint design and an ADR).

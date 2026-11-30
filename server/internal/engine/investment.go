@@ -115,6 +115,7 @@ type investment struct {
 	offerLoan       bool              // the business being offered is paid with a loan
 	ownedAssets     map[string]bool
 	ownedBusinesses map[string]bool
+	pastBusinesses  map[string]int // business type id -> years the Life owned one that is gone (closed, sold, seized)
 	assets          []ownedAsset
 	businesses      []ownedBusiness
 	hobbies         []HobbyHolding
@@ -556,6 +557,10 @@ func (l *Life) takeHabit(id string) {
 
 func (l *Life) removeBusiness(i int) {
 	value := l.investment.businesses[i].Value
+	if l.investment.pastBusinesses == nil {
+		l.investment.pastBusinesses = map[string]int{}
+	}
+	l.investment.pastBusinesses[l.investment.businesses[i].ID] += max(1, l.investment.businesses[i].Years)
 	delete(l.investment.ownedBusinesses, l.investment.businesses[i].ID)
 	l.investment.value -= value
 	l.investment.businesses = slices.Delete(l.investment.businesses, i, i+1)

@@ -315,13 +315,15 @@ func (l *Life) addBusiness(b ownedBusiness) {
 // businessOfferCard builds the business_offer card, or a bare "nothing fits" card when no type does.
 func (l *Life) businessOfferCard(ev *content.Event) *Decision {
 	r := l.bizRules()
-	var fit, open, dark []*content.Business
+	var past, fit, open, dark []*content.Business
 	for i := range l.c.Investment.Businesses {
 		def := &l.c.Investment.Businesses[i]
 		if !l.bizFits(def) {
 			continue
 		}
 		switch years, _ := l.tradeShare(def); {
+		case l.investment.pastBusinesses[def.ID] > 0:
+			past = append(past, def)
 		case def.Dark:
 			if l.stats.Heat >= r.DarkOfferHeat || l.stats.Underworld >= r.DarkOfferHeat {
 				dark = append(dark, def)
@@ -338,8 +340,9 @@ func (l *Life) businessOfferCard(ev *content.Event) *Decision {
 	}
 	shuffle(open)
 	shuffle(dark)
-	// The trade the Life knows leads, then one dark type if its ties call for it, then whatever else fits.
-	list := slices.Clone(fit)
+	// A business the Life once owned leads, then the trade it knows, then one dark type if its ties call for it,
+	// then whatever else fits.
+	list := append(past, fit...)
 	if len(dark) > 0 {
 		list = append(list, dark[0])
 	}
@@ -353,7 +356,9 @@ func (l *Life) businessOfferCard(ev *content.Event) *Decision {
 	for _, def := range list {
 		years, _ := l.tradeShare(def)
 		detail := def.Text
-		if years > 0 {
+		if owned := l.investment.pastBusinesses[def.ID]; owned > 0 {
+			detail += fmt.Sprintf(" Bạn từng làm chủ một cơ sở như thế trong %d năm.", owned)
+		} else if years > 0 {
 			detail += fmt.Sprintf(" Bạn đã có %d năm kinh nghiệm trong nghề.", years)
 		}
 		d.Choices = append(d.Choices, ChoiceOption{ID: bizTypePrefix + def.ID, Label: def.Title, Risk: bizRisk(def), Detail: detail,

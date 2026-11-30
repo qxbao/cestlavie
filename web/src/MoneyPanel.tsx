@@ -77,7 +77,10 @@ export function MoneyPanel({ money, investments, action }: { money: Money; inves
         </div>
         {change !== undefined && (
           <p className="text-xs text-fg-2" title={nominalMoney(change, unit)}>
-            {m.lastYear(`${change > 0 ? "+" : ""}${compactMoney(change, unit)}`)}
+            {!money.livesWithParents && total > 0
+              ? m.yearSummary(compactMoney(money.yearlyIncome?.nominal ?? 0, unit), compactMoney(total, unit),
+                `${change > 0 ? "+" : ""}${compactMoney(change, unit)}`)
+              : m.lastYear(`${change > 0 ? "+" : ""}${compactMoney(change, unit)}`)}
           </p>
         )}
         <div>
