@@ -33,3 +33,12 @@ rites:
     neglect: 'facts.neglects_rites'
     neglect_text: "Năm nay bạn không góp quỹ họ. Trong buổi họp họ, có người nhắc tên bạn chẳng mấy thiện cảm."
     neglect_effects: { relations: -1 }
+  - id: indonesia_memorial_prayer
+    territories: [indonesia]
+    when: 'faith == "muslim" && age >= 18 && (alive.mother == 0 || alive.father == 0) && !in_prison && !in_service'
+    cost: 0.01
+    every: 10
+    text: "Bạn góp tiền mời họ hàng đến cầu nguyện và dùng chung một bữa cơm để tưởng nhớ cha mẹ."
+    neglect: 'facts.neglects_rites'
+    neglect_text: "Họ hàng hỏi năm nay có buổi cầu nguyện cho cha mẹ không. Bạn đáp rằng năm nay thôi."
+    neglect_effects: { relations: -1 }

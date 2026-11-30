@@ -16,7 +16,7 @@ assets:
     when: >-
       age >= 18 && (territory == "india"
       || territory == "china" && year < 1956
-      || territory == "japan"
+      || territory in ["japan", "indonesia"]
       || territory in ["vietnam_north", "vietnam_north_central"] && (year < 1958 || year >= 1993)
       || territory in ["vietnam_south", "vietnam_south_central"] && (year < 1976 || year >= 1993))
   - id: house
@@ -357,7 +357,7 @@ businesses:
     profit: [0.05, 0.85]
     closure: 0.07
     trades: [rice_farmer, mill_worker, field_worker]
-    when: 'age >= 18 && (territory startsWith "vietnam" || territory in ["china", "india", "japan"])'
+    when: 'age >= 18 && (territory startsWith "vietnam" || territory in ["china", "india", "japan", "indonesia"])'
   - id: vegetable_stall
     title: "Sạp rau"
     text: "Bạn đã tìm được một chỗ ngồi gần lối vào chợ."
