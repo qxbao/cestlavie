@@ -1272,3 +1272,61 @@
           text: "Bạn quyết định không học tiếp, dồn sức cho công việc và gia đình."
           effects: { happiness: 1 }
           skills: { craft: 1 }
+
+- id: school_doctorate_jp
+  status: draft
+  title: "Học vị tiến sĩ"
+  text: "Ở các đại học lớn, học vị tiến sĩ mở cửa vào ghế giảng viên và phòng nghiên cứu của nhà nước. Chỗ trống thì ít mà người đợi thì đông, nhiều tiến sĩ mới ra trường phải chờ nhiều năm."
+  when: "age >= 24 && age <= 56 && (facts.edu == \"master\" || (facts.edu == \"bachelor\" && year < 1946)) && facts.field != \"\" && territory == \"japan\""
+  scene: [desk]
+  weight: 1.5
+  once: true
+  choices:
+    - id: home
+      label: "Nộp hồ sơ làm tiến sĩ"
+      outcomes:
+        - weight: 0.7
+          text: "Bạn được nhận làm nghiên cứu sinh tiến sĩ, thầy hướng dẫn giao ngay một đề tài dài hơi."
+          effects: { knowledge: 2, money: -0.4 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
+            - { when: "year < 1950", mult: 0.5, why: "thời ấy bậc cao học còn hiếm, chỉ dành cho số ít" }
+          facts: { set: [enrolled] }
+          plan: { event: school_doctorate_graduation, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Hồ sơ của bạn không được nhận."
+          effects: { happiness: -3, money: -0.02 }
+    - id: abroad
+      label: "Xin học bổng tiến sĩ ở nước ngoài"
+      outcomes:
+        - weight: 0.4
+          text: "Bạn nhận học bổng tiến sĩ ở nước ngoài."
+          effects: { knowledge: 3, money: -0.7 }
+          skills: { scholarship: 3 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
+            - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+          facts: { set: [enrolled, studied_abroad] }
+          plan: { event: school_doctorate_graduation, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Hồ sơ học bổng của bạn không được chọn."
+          effects: { happiness: -3 }
+    - id: work
+      label: "Không học tiếp, theo con đường riêng"
+      outcomes:
+        - weight: 1
+          text: "Bạn quyết định không học tiếp, dồn sức cho công việc và gia đình."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }

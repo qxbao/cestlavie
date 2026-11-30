@@ -4700,3 +4700,680 @@
           text: "Bạn cất tấm bằng tú tài vào ngăn kéo và đi xin việc."
           effects: { happiness: -1 }
           skills: { craft: 1 }
+
+- id: school_college_jp_early
+  status: draft
+  title: "Cánh cửa đại học"
+  text: "Các đại học đế quốc và trường cao đẳng của nhà nước thi tuyển rất gắt, mỗi chỗ có hàng chục người tranh, và người trượt cứ ôn thêm năm này sang năm khác. Nữ sinh bị khép cửa ở hầu hết các đại học."
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"japan\" && year < 1949"
+  still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
+  scene: [desk]
+  weight: 10000
+  once: true
+  salience: passage
+  choices:
+    - id: law
+      label: "Thi vào khoa luật của đại học đế quốc"
+      outcomes:
+        - weight: 0.5
+          text: "Bạn đỗ vào khoa luật, con đường quen thuộc để lên làm quan chức nhà nước."
+          effects: { knowledge: 1, money: -0.2 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "sex == \"female\" && year < 1946", mult: 0.15, why: "thời ấy cổng đại học gần như khép với nữ sinh" }
+          facts: { set: [enrolled], set_values: { field: law } }
+          plan: { event: school_graduation_law, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi, đành ôn thêm một năm rồi thử lại."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_early, in_years: 1 }
+    - id: medicine
+      label: "Thi vào trường y"
+      outcomes:
+        - weight: 0.45
+          text: "Bạn đỗ vào trường y, trước mắt là những năm học dài và các buổi thực hành ở bệnh viện."
+          effects: { knowledge: 1, money: -0.2 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
+            - { when: "sex == \"female\" && year < 1946", mult: 0.35, why: "thời ấy chỉ có vài trường y nhận nữ sinh" }
+          facts: { set: [enrolled], set_values: { field: medicine } }
+          plan: { event: school_graduation_medicine, in_years: 6 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi, đành ôn thêm một năm rồi thử lại."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_early, in_years: 1 }
+    - id: engineering
+      label: "Thi vào khoa kỹ thuật của đại học đế quốc"
+      outcomes:
+        - weight: 0.45
+          text: "Bạn đỗ vào khoa kỹ thuật, nơi nhà nước đào các kỹ sư cho xưởng đóng tàu và nhà máy."
+          effects: { knowledge: 1, money: -0.2 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
+            - { when: "sex == \"female\" && year < 1946", mult: 0.15, why: "thời ấy cổng đại học gần như khép với nữ sinh" }
+          facts: { set: [enrolled], set_values: { field: engineering } }
+          plan: { event: school_graduation_engineering, in_years: 5 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi, đành ôn thêm một năm rồi thử lại."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_early, in_years: 1 }
+    - id: economics
+      label: "Thi vào trường cao đẳng thương mại"
+      outcomes:
+        - weight: 0.8
+          text: "Bạn đỗ vào trường cao đẳng thương mại, học sổ sách, ngoại thương và cách điều hành một hãng lớn."
+          effects: { knowledge: 1, money: -0.2 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "sex == \"female\" && year < 1946", mult: 0.3, why: "thời ấy cổng đại học gần như khép với nữ sinh" }
+          facts: { set: [enrolled], set_values: { field: economics } }
+          plan: { event: school_graduation_economics, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi, đành ôn thêm một năm rồi thử lại."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_early, in_years: 1 }
+    - id: education
+      label: "Thi vào trường cao đẳng sư phạm"
+      outcomes:
+        - weight: 1.0
+          text: "Bạn đỗ vào trường cao đẳng sư phạm, được cấp học bổng để sau này đi dạy."
+          effects: { knowledge: 1, money: -0.2 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "sex == \"female\" && year < 1946", mult: 0.8, why: "thời ấy trường sư phạm nữ ít chỗ" }
+          facts: { set: [enrolled], set_values: { field: education } }
+          plan: { event: school_graduation_education, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi, đành ôn thêm một năm rồi thử lại."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_early, in_years: 1 }
+    - id: arts
+      label: "Thi vào khoa văn của một trường đại học tư"
+      outcomes:
+        - weight: 1.0
+          text: "Bạn đỗ vào khoa văn của một trường đại học tư, nơi thi tuyển dễ thở hơn các trường nhà nước."
+          effects: { knowledge: 1, money: -0.2 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "sex == \"female\" && year < 1946", mult: 0.5, why: "thời ấy con gái ít được gia đình cho học lên cao" }
+          facts: { set: [enrolled], set_values: { field: arts } }
+          plan: { event: school_graduation_arts, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi, đành ôn thêm một năm rồi thử lại."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_early, in_years: 1 }
+    - id: chemistry
+      label: "Thi vào khoa khoa học"
+      outcomes:
+        - weight: 0.6
+          text: "Bạn đỗ vào khoa khoa học, những buổi chiều dài trong phòng thí nghiệm đang chờ."
+          effects: { knowledge: 1, money: -0.2 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
+            - { when: "sex == \"female\" && year < 1946", mult: 0.2, why: "thời ấy cổng đại học gần như khép với nữ sinh" }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
+          plan: { event: school_graduation_chemistry, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi, đành ôn thêm một năm rồi thử lại."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_early, in_years: 1 }
+    - id: military
+      label: "Thi vào trường sĩ quan lục quân hoặc hải quân"
+      when: "sex == \"male\""
+      outcomes:
+        - weight: 0.6
+          text: "Bạn đỗ vào trường sĩ quan, nơi kỷ luật nhà binh siết chặt từng giờ."
+          effects: { knowledge: 1, money: -0.2 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "health >= 60", mult: 1.4, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
+          facts: { set: [enrolled], set_values: { field: military } }
+          plan: { event: school_graduation_military, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi, đành ôn thêm một năm rồi thử lại."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_early, in_years: 1 }
+    - id: vocational
+      label: "Học trường nghề thay vì vào đại học"
+      outcomes:
+        - weight: 1
+          text: "Bạn chọn một khóa học nghề hai năm, mong sớm có việc làm vững vàng."
+          effects: { money: -0.04 }
+          skills: { craft: 2 }
+          facts: { set_values: { edu: vocational } }
+          credential: trade_certificate
+    - id: work
+      label: "Đi làm luôn"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất sách vở và đi xin việc ở một hãng trong thành phố."
+          effects: { happiness: -1 }
+          skills: { craft: 1 }
+
+- id: school_college_jp_mid
+  status: draft
+  title: "Thi vào đại học"
+  text: "Mỗi trường đại học tự ra đề, đề khó và tỷ lệ chọi cao, nhất là ở các trường công hàng đầu. Người thi trượt ôn thi lại một năm được gọi là ronin, mượn tên võ sĩ không chủ. Cũng có nhiều người chọn đại học ngắn hạn hai năm."
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"japan\" && year >= 1949 && year < 1979"
+  still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
+  scene: [desk]
+  weight: 10000
+  once: true
+  salience: passage
+  choices:
+    - id: law
+      label: "Thi vào ngành luật"
+      outcomes:
+        - weight: 1.2
+          text: "Bạn đỗ vào ngành luật, năm đầu ngồi chen trong giảng đường đông nghẹt."
+          effects: { knowledge: 1, money: -0.15 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+          facts: { set: [enrolled], set_values: { field: law } }
+          plan: { event: school_graduation_law, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_mid, in_years: 1 }
+    - id: economics
+      label: "Thi vào ngành kinh tế"
+      outcomes:
+        - weight: 1.8
+          text: "Bạn đỗ vào ngành kinh tế, học thống kê, tiền tệ và thị trường."
+          effects: { knowledge: 1, money: -0.15 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+          facts: { set: [enrolled], set_values: { field: economics } }
+          plan: { event: school_graduation_economics, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_mid, in_years: 1 }
+    - id: arts
+      label: "Thi vào ngành văn chương và nghệ thuật"
+      outcomes:
+        - weight: 1.6
+          text: "Bạn đỗ vào ngành văn chương và nghệ thuật, ngày lên lớp, tối ngồi thư viện."
+          effects: { knowledge: 1, money: -0.15 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+          facts: { set: [enrolled], set_values: { field: arts } }
+          plan: { event: school_graduation_arts, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_mid, in_years: 1 }
+    - id: chemistry
+      label: "Thi vào ngành khoa học"
+      outcomes:
+        - weight: 1.3
+          text: "Bạn đỗ vào ngành khoa học, những buổi thực hành trong phòng thí nghiệm chiếm phần lớn thời gian."
+          effects: { knowledge: 1, money: -0.15 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
+          plan: { event: school_graduation_chemistry, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_mid, in_years: 1 }
+    - id: engineering
+      label: "Thi vào ngành kỹ thuật"
+      outcomes:
+        - weight: 1.5
+          text: "Bạn đỗ vào ngành kỹ thuật, nơi các hãng lớn đang cần hàng ngàn kỹ sư cho công xưởng."
+          effects: { knowledge: 1, money: -0.15 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
+          facts: { set: [enrolled], set_values: { field: engineering } }
+          plan: { event: school_graduation_engineering, in_years: 5 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_mid, in_years: 1 }
+    - id: education
+      label: "Thi vào trường sư phạm"
+      outcomes:
+        - weight: 1.1
+          text: "Bạn đỗ vào trường sư phạm, học để sau này đứng lớp."
+          effects: { knowledge: 1, money: -0.15 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+          facts: { set: [enrolled], set_values: { field: education } }
+          plan: { event: school_graduation_education, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_mid, in_years: 1 }
+    - id: medicine
+      label: "Thi vào ngành y"
+      outcomes:
+        - weight: 0.35
+          text: "Bạn đỗ vào ngành y, trước mắt là sáu năm học và những buổi trực ở bệnh viện."
+          effects: { knowledge: 1, money: -0.2 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
+          facts: { set: [enrolled], set_values: { field: medicine } }
+          plan: { event: school_graduation_medicine, in_years: 6 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_mid, in_years: 1 }
+    - id: military
+      label: "Thi vào học viện phòng vệ"
+      when: "year >= 1953"
+      outcomes:
+        - weight: 0.3
+          text: "Bạn đỗ vào học viện đào sĩ quan của lực lượng phòng vệ, học song song văn hóa và quân sự."
+          effects: { knowledge: 1, money: -0.05 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "health >= 60", mult: 1.4, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
+          facts: { set: [enrolled], set_values: { field: military } }
+          plan: { event: school_graduation_military, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_mid, in_years: 1 }
+    - id: junior
+      label: "Học đại học ngắn hạn hai năm"
+      when: "year >= 1950"
+      outcomes:
+        - weight: 1
+          text: "Bạn vào một trường đại học ngắn hạn hai năm, lớp học phần lớn là nữ sinh, học các môn gia chánh, ngoại ngữ và văn thư."
+          effects: { money: -0.08 }
+          skills: { craft: 1, scholarship: 1 }
+          facts: { set_values: { edu: vocational } }
+          credential: trade_certificate
+    - id: vocational
+      label: "Học nghề thay vì vào đại học"
+      outcomes:
+        - weight: 1
+          text: "Bạn chọn một khóa học nghề hai năm, mong sớm có việc làm vững vàng."
+          effects: { money: -0.04 }
+          skills: { craft: 2 }
+          facts: { set_values: { edu: vocational } }
+          credential: trade_certificate
+    - id: work
+      label: "Đi làm luôn"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất sách vở và vào làm ở một công ty, theo lối làm việc suốt đời mà nhiều hãng lớn đưa ra."
+          effects: { happiness: -1 }
+          skills: { craft: 1 }
+
+- id: school_college_jp_modern
+  status: draft
+  title: "Mùa thi vào đại học"
+  text: "Kỳ thi chung toàn quốc làm vòng đầu, rồi đến kỳ thi riêng của từng trường. Điểm số quyết định tất cả, nên nhiều người cắm đầu ở lò luyện thi cả năm. Người thi trượt ôn thi lại một năm được gọi là ronin, mượn tên võ sĩ không chủ."
+  when: "age >= 17 && age <= 24 && facts.edu == \"upper\" && !facts.dropped_out && !in_service && !in_prison && territory == \"japan\" && year >= 1979"
+  still: "(age <= 19 || wealth >= 20) && age <= 19 + (territory == \"china\" || territory startsWith \"vietnam\" ? 2 : 1) + (wealth >= 60 ? 1 : 0)"
+  scene: [desk]
+  weight: 10000
+  once: true
+  salience: passage
+  choices:
+    - id: law
+      label: "Thi vào ngành luật"
+      outcomes:
+        - weight: 1.0
+          text: "Bạn đỗ vào ngành luật, nơi các cựu sinh viên cứ nối nhau vào ngạch công chức."
+          effects: { knowledge: 1, money: -0.15 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+          facts: { set: [enrolled], set_values: { field: law } }
+          plan: { event: school_graduation_law, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_modern, in_years: 1 }
+    - id: economics
+      label: "Thi vào ngành kinh tế"
+      outcomes:
+        - weight: 1.8
+          text: "Bạn đỗ vào ngành kinh tế, học thống kê, tiền tệ và thị trường."
+          effects: { knowledge: 1, money: -0.15 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+          facts: { set: [enrolled], set_values: { field: economics } }
+          plan: { event: school_graduation_economics, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_modern, in_years: 1 }
+    - id: arts
+      label: "Thi vào ngành văn chương và nghệ thuật"
+      outcomes:
+        - weight: 1.8
+          text: "Bạn đỗ vào ngành văn chương và nghệ thuật, ngày lên lớp, tối ngồi thư viện."
+          effects: { knowledge: 1, money: -0.15 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+          facts: { set: [enrolled], set_values: { field: arts } }
+          plan: { event: school_graduation_arts, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_modern, in_years: 1 }
+    - id: chemistry
+      label: "Thi vào ngành khoa học"
+      outcomes:
+        - weight: 1.3
+          text: "Bạn đỗ vào ngành khoa học, những buổi thực hành trong phòng thí nghiệm chiếm phần lớn thời gian."
+          effects: { knowledge: 1, money: -0.15 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
+          facts: { set: [enrolled], set_values: { field: chemistry } }
+          plan: { event: school_graduation_chemistry, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_modern, in_years: 1 }
+    - id: it
+      label: "Thi vào ngành tin học"
+      when: "year >= 1985"
+      outcomes:
+        - weight: 1.4
+          text: "Bạn đỗ vào ngành tin học, những đêm thức khuya viết mã trở thành thói quen."
+          effects: { knowledge: 1, money: -0.15 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
+          facts: { set: [enrolled], set_values: { field: it } }
+          plan: { event: school_graduation_it, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_modern, in_years: 1 }
+    - id: engineering
+      label: "Thi vào ngành kỹ thuật"
+      outcomes:
+        - weight: 1.6
+          text: "Bạn đỗ vào ngành kỹ thuật, nơi các hãng lớn đã chờ sẵn các kỹ sư tương lai."
+          effects: { knowledge: 1, money: -0.15 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
+          facts: { set: [enrolled], set_values: { field: engineering } }
+          plan: { event: school_graduation_engineering, in_years: 5 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_modern, in_years: 1 }
+    - id: education
+      label: "Thi vào trường sư phạm"
+      outcomes:
+        - weight: 1.1
+          text: "Bạn đỗ vào trường sư phạm, học để sau này đứng lớp."
+          effects: { knowledge: 1, money: -0.15 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+          facts: { set: [enrolled], set_values: { field: education } }
+          plan: { event: school_graduation_education, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_modern, in_years: 1 }
+    - id: medicine
+      label: "Thi vào ngành y"
+      outcomes:
+        - weight: 0.35
+          text: "Bạn đỗ vào ngành y, trước mắt là sáu năm học và những buổi trực ở bệnh viện."
+          effects: { knowledge: 1, money: -0.2 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn có nền khoa học tự nhiên vững" }
+          facts: { set: [enrolled], set_values: { field: medicine } }
+          plan: { event: school_graduation_medicine, in_years: 6 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_modern, in_years: 1 }
+    - id: military
+      label: "Thi vào học viện phòng vệ"
+      outcomes:
+        - weight: 0.3
+          text: "Bạn đỗ vào học viện đào sĩ quan của lực lượng phòng vệ, học song song văn hóa và quân sự."
+          effects: { knowledge: 1, money: -0.05 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "health >= 60", mult: 1.4, why: "sức khỏe của bạn đáp ứng yêu cầu của trường" }
+          facts: { set: [enrolled], set_values: { field: military } }
+          plan: { event: school_graduation_military, in_years: 4 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt và thành ronin, người ôn thi lại một năm, rồi ghi tên vào lò luyện thi."
+          effects: { happiness: -3, money: -0.02 }
+          facts: { set: [enrolled] }
+          plan: { event: school_college_jp_modern, in_years: 1 }
+    - id: junior
+      label: "Học đại học ngắn hạn hai năm"
+      when: "year < 2005"
+      outcomes:
+        - weight: 1
+          text: "Bạn vào một trường đại học ngắn hạn hai năm, học những môn thiết thực để sớm đi làm."
+          effects: { money: -0.08 }
+          skills: { craft: 1, scholarship: 1 }
+          facts: { set_values: { edu: vocational } }
+          credential: trade_certificate
+    - id: vocational
+      label: "Học trường chuyên môn hai năm"
+      outcomes:
+        - weight: 1
+          text: "Bạn vào một trường chuyên môn hai năm học nghề như điều dưỡng, làm tóc hay lập trình, mong sớm có nghề trong tay."
+          effects: { money: -0.04 }
+          skills: { craft: 2 }
+          facts: { set_values: { edu: vocational } }
+          credential: trade_certificate
+    - id: work
+      label: "Đi làm luôn"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất sách vở và đi xin việc ở một công ty."
+          effects: { happiness: -1 }
+          skills: { craft: 1 }

@@ -1092,10 +1092,10 @@
           skills: { craft: 1 }
 
 - id: school_master_scholarship
-  status: reviewed
+  status: draft
   title: "Học bổng toàn phần"
   text: "Một chính phủ nước ngoài mở suất học bổng thạc sĩ toàn phần cho người trẻ có triển vọng. Số suất ít, mà người nộp hồ sơ lại nhiều."
-  when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && !(territory in [\"uk\", \"usa\"]) && year >= 1960 && year < 2100"
+  when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && !(territory in [\"uk\", \"usa\", \"japan\"]) && year >= 1960 && year < 2100"
   scene: [desk]
   weight: 2
   once: true
@@ -1157,6 +1157,64 @@
           bad: true
           text: "Hồ sơ của bạn không được nhận vì lịch làm việc dày đặc."
           effects: { happiness: -3, money: -0.02 }
+    - id: work
+      label: "Không học tiếp, đi làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn chưa muốn học thêm, tìm một việc ổn định thay vì đèn sách."
+          effects: { happiness: 1 }
+          skills: { craft: 1 }
+
+- id: school_master_jp
+  status: draft
+  title: "Bậc cao học"
+  text: "Trước chiến tranh chỉ số ít người học lên cao học. Từ khi có hệ thống mới, các kỹ sư và nhà nghiên cứu trẻ thường học thêm hai năm cao học, trước khi vào phòng thí nghiệm của các hãng lớn. Cũng có người xin học bổng đi nước ngoài."
+  when: "age >= 21 && age <= 50 && facts.edu == \"bachelor\" && facts.field != \"\" && territory == \"japan\" && year >= 1900"
+  scene: [desk]
+  weight: 2
+  once: true
+  choices:
+    - id: home
+      label: "Học thạc sĩ ở trường cao học"
+      outcomes:
+        - weight: 1.0
+          text: "Bạn được nhận vào cao học, hai năm đèn sách trong phòng nghiên cứu đang chờ."
+          effects: { knowledge: 2, money: -0.3 }
+          skills: { scholarship: 2 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
+            - { when: "year < 1950", mult: 0.5, why: "thời ấy bậc cao học còn hiếm, chỉ dành cho số ít" }
+          facts: { set: [enrolled] }
+          plan: { event: school_master_graduation, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Hồ sơ của bạn không đủ điều kiện nhập học."
+          effects: { happiness: -3, money: -0.02 }
+    - id: abroad
+      label: "Xin học thạc sĩ ở nước ngoài"
+      outcomes:
+        - weight: 0.45
+          text: "Bạn nhận được học bổng thạc sĩ ở nước ngoài."
+          effects: { knowledge: 3, money: -1.0 }
+          skills: { scholarship: 3 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "skills.scholarship >= 40", mult: 1.3, why: "bạn đã có thành tích nghiên cứu ban đầu" }
+            - { when: "wealth >= 60", mult: 1.5, why: "gia đình đủ khả năng lo chi phí học xa" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+          facts: { set: [enrolled, studied_abroad] }
+          plan: { event: school_master_graduation, in_years: 2 }
+        - weight: 1
+          bad: true
+          text: "Hồ sơ học bổng của bạn không được chọn."
+          effects: { happiness: -3 }
     - id: work
       label: "Không học tiếp, đi làm"
       outcomes:

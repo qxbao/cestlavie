@@ -1005,3 +1005,200 @@
           text: "Bạn bị bắt gặp đi ngoài trại không phép. Viên đội trưởng phạt bạn nặng trước toàn đơn vị."
           effects: { renown: -2, happiness: -2 }
 
+
+# --- Japan: conscription (Japan T4b) -----------------------------------------------------------------------------------
+# The conscription law of 1873 (men of 20, drawn by lot, with early exemptions for the heir and for those who paid, both
+# ended in 1889); the universal military service law of 1927 (physical exam at 20, grades Kou/Otsu/..., only the top
+# grades called up in peacetime); wider call-ups from 1937 and the end of student deferments in 1943. No conscription
+# after 1945 (the Self-Defense Forces of 1954 are volunteers: Occupation army_service). Every card is a draft.
+
+- id: service_jp_callup_meiji
+  status: draft
+  sensitive: true
+  salience: major
+  title: "Giấy gọi khám tuyển"
+  text: "Luật nghĩa vụ quân sự đã đến tận làng. Thanh niên tròn hai mươi tuổi tụ về trụ sở huyện để đo ngực, đo cân nặng và rút thăm. Chỉ một phần nhỏ phải nhập ngũ, phần còn lại ghi vào sổ dự bị."
+  when: 'polity == "empire_of_japan" && year >= 1873 && year <= 1926 && sex == "male" && age >= 20 && age <= 22 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service" && !(pursuit == "military" && facts.edu == "upper" && facts.field == "" && !facts.dropped_out && age <= 19)'
+  scene: [rifle]
+  weight: 10
+  once: true
+  choices:
+    - id: report
+      label: "Đến khám tuyển và rút thăm"
+      outcomes:
+        - weight: 1
+          text: "Bạn bốc phải lá thăm nhập ngũ. Cả làng kéo ra ga tiễn bằng cờ nhỏ và những lời chúc tụng, còn bạn chỉ thấy bụng dạ cồn cào. Ba năm quân ngũ bắt đầu."
+          effects: { happiness: -2, health: 1 }
+          skills: { combat: 1 }
+          employment: dismiss
+          facts: { set: [in_service] }
+          plan: { event: service_discharge, in_years: 3 }
+        - weight: 1.5
+          text: "Bạn bốc trúng lá thăm miễn. Tên bạn chỉ nằm lại trong sổ dự bị, và cả nhà thở phào."
+          effects: { happiness: 2 }
+    - id: exempt
+      label: "Xin miễn vì là người nối dõi trong nhà"
+      when: "year <= 1888"
+      outcomes:
+        - weight: 3
+          text: "Hội đồng khám tuyển xét sổ hộ tịch và chấp thuận miễn cho bạn theo điều lệ miễn dịch cho trụ cột gia đình."
+          effects: { happiness: 2 }
+        - weight: 1
+          bad: true
+          text: "Đơn xin miễn bị bác vì sổ hộ tịch ghi không khớp. Bạn đành khoác ba lô nhập ngũ."
+          effects: { happiness: -3 }
+          employment: dismiss
+          facts: { set: [in_service] }
+          plan: { event: service_discharge, in_years: 3 }
+    - id: buyout
+      label: "Nộp khoản tiền miễn dịch"
+      when: "year <= 1888 && wealth >= 60"
+      outcomes:
+        - weight: 1
+          text: "Cả nhà gom góp nộp một khoản tiền lớn để bạn được miễn dịch. Tiền mất, nhưng bạn khỏi phải đi."
+          effects: { money: -1.0, happiness: 1 }
+    - id: defer
+      label: "Xin hoãn vì đang đi học"
+      when: "in_school && year >= 1889"
+      outcomes:
+        - weight: 3
+          text: "Có giấy xác nhận của trường, bạn được hoãn nhập ngũ đến hết khóa. Tên bạn tạm nằm yên trong sổ của đơn vị."
+          effects: { knowledge: 1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Đơn xin hoãn bị bác vì quá hạn. Bạn gác việc học, khoác ba lô lên đường cùng lớp."
+          effects: { happiness: -3 }
+          employment: dismiss
+          facts: { set: [in_service] }
+          plan: { event: service_discharge, in_years: 3 }
+    - id: evade
+      label: "Tìm cách tránh nghĩa vụ"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhờ người quen chạy một tờ giấy chứng bệnh để thoát đợt gọi, nhưng từ đó lúc nào cũng nơm nớp sợ bị soi lại."
+          effects: { heat: 8, money: -0.1, happiness: -1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Tờ giấy chứng bệnh bị lật tẩy. Bạn bị khép tội trốn nghĩa vụ và giải ra tòa."
+          effects: { heat: 20, renown: -3, happiness: -3 }
+          deeds: [fraud]
+          plan: { event: prison_trial, in_years: 1 }
+
+- id: service_jp_callup_interwar
+  status: draft
+  sensitive: true
+  salience: major
+  title: "Khám tuyển ở tuổi hai mươi"
+  text: "Theo luật nghĩa vụ quân sự, mọi nam thanh niên tròn hai mươi tuổi đều phải đến khám tuyển. Thể lực được xếp hạng, và chỉ những người xếp hạng Kou, tức hạng nhất, mới bị gọi vào quân ngũ ngay."
+  when: 'polity == "empire_of_japan" && year >= 1927 && year <= 1936 && sex == "male" && age >= 20 && age <= 22 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service" && !(pursuit == "military" && facts.edu == "upper" && facts.field == "" && !facts.dropped_out && age <= 19)'
+  scene: [rifle]
+  weight: 10
+  once: true
+  choices:
+    - id: report
+      label: "Đến khám tuyển đúng hẹn"
+      outcomes:
+        - weight: 3
+          text: "Bạn được xếp hạng Kou, hạng nhất. Vài tuần sau giấy gọi nhập ngũ đến, và hai năm quân ngũ bắt đầu."
+          effects: { happiness: -2, health: 1 }
+          skills: { combat: 1 }
+          employment: dismiss
+          facts: { set: [in_service] }
+          plan: { event: service_discharge, in_years: 2 }
+        - weight: 2
+          text: "Bạn xếp hạng thứ hai, chưa phải nhập ngũ mà chỉ ghi tên vào sổ dự bị. Giấy gọi chưa đến, nhưng cả nhà vẫn nơm nớp."
+          effects: { happiness: 1 }
+        - weight: 0.6
+          text: "Bạn xếp hạng thấp vì sức khỏe, nên được miễn hẳn nghĩa vụ. Chuyện này vừa nhẹ nhõm vừa hơi xấu hổ khi nhìn bạn bè."
+          effects: { happiness: 0 }
+          odds:
+            - { when: "health <= 35", mult: 4.0, why: "sức khỏe yếu khiến bạn khó qua kỳ khám" }
+    - id: defer
+      label: "Xin hoãn vì đang đi học"
+      when: "in_school"
+      outcomes:
+        - weight: 3
+          text: "Có giấy xác nhận của trường, bạn được hoãn nhập ngũ đến hết khóa. Tên bạn tạm nằm yên trong sổ của đơn vị."
+          effects: { knowledge: 1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Đơn xin hoãn bị bác vì quá hạn. Bạn gác việc học, khoác ba lô lên đường cùng lớp."
+          effects: { happiness: -3 }
+          employment: dismiss
+          facts: { set: [in_service] }
+          plan: { event: service_discharge, in_years: 2 }
+    - id: evade
+      label: "Tìm cách tránh nghĩa vụ"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhờ người quen chạy một tờ giấy chứng bệnh để thoát đợt gọi, nhưng từ đó lúc nào cũng nơm nớp sợ bị soi lại."
+          effects: { heat: 8, money: -0.1, happiness: -1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Tờ giấy chứng bệnh bị lật tẩy. Bạn bị khép tội trốn nghĩa vụ và giải ra tòa."
+          effects: { heat: 20, renown: -3, happiness: -3 }
+          deeds: [fraud]
+          plan: { event: prison_trial, in_years: 1 }
+
+- id: service_jp_callup_war
+  status: draft
+  sensitive: true
+  salience: major
+  title: "Giấy gọi nhập ngũ thời chiến"
+  text: "Chiến tranh ngày một lan rộng, và hội đồng khám tuyển đã bớt khắt khe. Không chỉ hạng Kou, tức hạng nhất, mà cả những người xếp thấp hơn cũng bị gọi vào quân ngũ."
+  when: 'polity == "empire_of_japan" && year >= 1937 && year <= 1945 && sex == "male" && age >= 19 && age <= 22 && !facts.in_service && !facts.served && !in_prison && occupation != "army_service" && !(pursuit == "military" && facts.edu == "upper" && facts.field == "" && !facts.dropped_out && age <= 19)'
+  scene: [rifle]
+  weight: 10
+  once: true
+  choices:
+    - id: report
+      label: "Đến khám tuyển đúng hẹn"
+      outcomes:
+        - weight: 4
+          text: "Bạn được xếp hạng Kou, hạng nhất. Giấy gọi đến gần như ngay sau đó, cả làng kéo ra tiễn dưới những lá cờ nhỏ."
+          effects: { happiness: -2, health: 1 }
+          skills: { combat: 1 }
+          employment: dismiss
+          facts: { set: [in_service] }
+          plan: { event: service_discharge, in_years: 3 }
+        - weight: 3
+          text: "Bạn xếp hạng thấp hơn, nhưng thời buổi thiếu quân nên bạn cũng bị gọi vào quân ngũ."
+          effects: { happiness: -2, health: 1 }
+          skills: { combat: 1 }
+          employment: dismiss
+          facts: { set: [in_service] }
+          plan: { event: service_discharge, in_years: 3 }
+        - weight: 0.6
+          text: "Bạn xếp hạng thấp vì sức khỏe, nên được miễn nhập ngũ. Chuyện này vừa nhẹ nhõm vừa hơi xấu hổ khi nhìn bạn bè."
+          effects: { happiness: 0 }
+          odds:
+            - { when: "health <= 35", mult: 4.0, why: "sức khỏe yếu khiến bạn khó qua kỳ khám" }
+    - id: defer
+      label: "Xin hoãn vì đang đi học"
+      when: "in_school && year <= 1942"
+      outcomes:
+        - weight: 3
+          text: "Có giấy xác nhận của trường, bạn được hoãn nhập ngũ đến hết khóa. Tên bạn tạm nằm yên trong sổ của đơn vị."
+          effects: { knowledge: 1, happiness: 1 }
+        - weight: 1
+          bad: true
+          text: "Đơn xin hoãn bị bác vì thiếu quân. Bạn gác việc học, khoác ba lô lên đường cùng lớp."
+          effects: { happiness: -3 }
+          employment: dismiss
+          facts: { set: [in_service] }
+          plan: { event: service_discharge, in_years: 3 }
+    - id: evade
+      label: "Tìm cách tránh nghĩa vụ"
+      outcomes:
+        - weight: 2
+          text: "Bạn nhờ người quen chạy một tờ giấy chứng bệnh để thoát đợt gọi, nhưng từ đó lúc nào cũng nơm nớp sợ bị soi lại."
+          effects: { heat: 8, money: -0.1, happiness: -1 }
+          deeds: [fraud]
+        - weight: 1
+          bad: true
+          text: "Tờ giấy chứng bệnh bị lật tẩy. Bạn bị khép tội trốn nghĩa vụ và giải ra tòa."
+          effects: { heat: 20, renown: -3, happiness: -3 }
+          deeds: [fraud]
+          plan: { event: prison_trial, in_years: 1 }

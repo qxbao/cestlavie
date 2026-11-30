@@ -1285,6 +1285,221 @@
           skills: { craft: 2 }
           facts: { set: [dropped_out], clear: [enrolled] }
 
+- id: school_upper_jp_prewar
+  status: draft
+  title: "Học tiếp lên trung học?"
+  text: "Nghĩa vụ đi học chỉ có sáu năm tiểu học. Trường trung học, trường nữ học và trường sư phạm là chuyện của con nhà có điều kiện, còn phần đông bạn cùng xóm đã đi làm. Qua bậc này mới tính được chuyện cao đẳng và đại học."
+  when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"japan\" && year < 1948"
+  scene: [desk]
+  weight: 10000
+  once: true
+  salience: passage
+  choices:
+    - id: middle
+      label: "Thi vào trường trung học dành cho nam sinh"
+      when: "sex == \"male\""
+      outcomes:
+        - weight: 0.9
+          text: "Bạn đỗ vào trường trung học của tỉnh. Năm học nặng bài hán văn, toán và những giờ thể dục theo lối nhà binh."
+          effects: { knowledge: 2 }
+          skills: { scholarship: 3 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "year < 1920 && wealth <= 40", mult: 0.6, why: "thời ấy trường trung học còn ít, phần lớn dành cho con nhà khá giả" }
+          facts: { set: [enrolled] }
+          plan: { event: school_upper_graduation, in_years: 3 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi tuyển, đành học tiếp ở lớp tiểu học bậc cao trong vùng."
+          effects: { happiness: -2 }
+          facts: { set: [enrolled] }
+          plan: { event: school_upper_graduation, in_years: 3 }
+    - id: girls
+      label: "Thi vào trường nữ học cao đẳng"
+      when: "sex == \"female\""
+      outcomes:
+        - weight: 0.9
+          text: "Bạn đỗ vào trường nữ học cao đẳng của tỉnh. Ngoài chữ nghĩa, bạn học thêm may vá, thêu thùa, nấu nướng và lễ nghi, những thứ nhà trường cho là cần với nữ sinh."
+          effects: { knowledge: 2 }
+          skills: { scholarship: 3 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "year < 1920 && wealth <= 40", mult: 0.6, why: "thời ấy trường nữ học còn ít, phần lớn dành cho con nhà khá giả" }
+          facts: { set: [enrolled] }
+          plan: { event: school_upper_graduation, in_years: 3 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi tuyển, đành học tiếp ở lớp tiểu học bậc cao trong vùng."
+          effects: { happiness: -2 }
+          facts: { set: [enrolled] }
+          plan: { event: school_upper_graduation, in_years: 3 }
+    - id: normal_school
+      label: "Thi vào trường sư phạm"
+      outcomes:
+        - weight: 0.7
+          text: "Bạn đỗ vào trường sư phạm. Tỉnh lo cả ăn ở lẫn học phí, đổi lại sau này bạn phải đi dạy ở nơi tỉnh chỉ định."
+          effects: { knowledge: 2 }
+          skills: { scholarship: 3 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+          facts: { set: [enrolled] }
+          plan: { event: school_upper_graduation, in_years: 3 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi vào trường sư phạm, đành học tiếp ở lớp tiểu học bậc cao trong vùng."
+          effects: { happiness: -2 }
+          facts: { set: [enrolled] }
+          plan: { event: school_upper_graduation, in_years: 3 }
+    - id: vocational
+      label: "Vào trường thực nghiệp học nghề"
+      outcomes:
+        - weight: 1
+          text: "Bạn vào trường thực nghiệp, học nghề làm ruộng, buôn bán hoặc thợ máy, nửa buổi trên lớp, nửa buổi ở xưởng."
+          effects: { money: -0.04 }
+          skills: { craft: 2 }
+          facts: { set: [enrolled], set_values: { edu: vocational } }
+          credential: trade_certificate
+    - id: work
+      label: "Nghỉ học, đi làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghỉ học, đi học việc ở một xưởng trong thị trấn để đỡ gánh nặng cho nhà."
+          effects: { happiness: -1 }
+          skills: { craft: 2 }
+          facts: { set: [dropped_out], clear: [enrolled] }
+
+- id: school_upper_jp_postwar
+  status: draft
+  title: "Thi vào trường trung học phổ thông"
+  text: "Chín năm giáo dục bắt buộc đã xong. Ba năm trung học phổ thông không bắt buộc, lại tốn học phí, và mỗi trường tự ra đề thi tuyển. Nhiều bạn cùng trang lứa ở nông thôn đã lên tàu về thành phố làm công."
+  when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"japan\" && year >= 1948 && year < 1970"
+  scene: [desk]
+  weight: 10000
+  once: true
+  salience: passage
+  choices:
+    - id: gifted
+      label: "Thi vào trường trung học phổ thông có tiếng trong tỉnh"
+      outcomes:
+        - weight: 0.9
+          text: "Bạn đỗ vào trường trung học phổ thông có tiếng, nơi thầy cô kỳ vọng nhiều vào các lớp ôn thi đại học."
+          effects: { knowledge: 2 }
+          skills: { scholarship: 3 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+            - { when: "year < 1960 && wealth <= 40", mult: 0.7, why: "thời ấy nhiều gia đình chưa kham nổi học phí trung học" }
+          facts: { set: [enrolled] }
+          plan: { event: school_upper_graduation, in_years: 3 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi tuyển, đành vào học trường trung học phổ thông gần nhà."
+          effects: { happiness: -2 }
+          facts: { set: [enrolled] }
+          plan: { event: school_upper_graduation, in_years: 3 }
+    - id: normal
+      label: "Học trường trung học phổ thông gần nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn vào trường trung học phổ thông gần nhà, ba năm nữa sẽ đến kỳ thi tốt nghiệp."
+          effects: { knowledge: 1 }
+          facts: { set: [enrolled] }
+          plan: { event: school_upper_graduation, in_years: 3 }
+    - id: vocational
+      label: "Vào trường trung học nghề"
+      outcomes:
+        - weight: 1
+          text: "Bạn vào trường trung học nghề, học máy móc và kỹ thuật để ra trường kịp vào xưởng của các công ty lớn."
+          effects: { money: -0.04 }
+          skills: { craft: 2 }
+          facts: { set: [enrolled], set_values: { edu: vocational } }
+          credential: trade_certificate
+    - id: work
+      label: "Nghỉ học, lên tàu về thành phố làm công"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghỉ học, theo chuyến tàu chở thanh niên nông thôn về thành phố làm công cho một xưởng nhỏ."
+          effects: { happiness: -1 }
+          skills: { craft: 2 }
+          facts: { set: [dropped_out], clear: [enrolled] }
+
+- id: school_upper_jp_modern
+  status: draft
+  title: "Thi vào trường trung học phổ thông"
+  text: "Gần như ai cũng học tiếp ba năm trung học phổ thông. Trường nào cũng thi tuyển đầu vào, và điểm số quyết định bạn vào trường tốt hay trường tầm thường. Nhiều bạn đã đi học thêm ở lò luyện thi từ lâu."
+  when: "age >= 14 && age <= 17 && (facts.edu == \"lower\" || (facts.edu == \"\" && !facts.dropped_out && year >= 1990 && gdp >= 15)) && standing != \"slave\" && standing != \"serf\" && !facts.dropped_out && territory == \"japan\" && year >= 1970"
+  scene: [desk]
+  weight: 10000
+  once: true
+  salience: passage
+  choices:
+    - id: gifted
+      label: "Thi vào trường trung học phổ thông hàng đầu"
+      outcomes:
+        - weight: 0.9
+          text: "Bạn đỗ vào trường trung học phổ thông hàng đầu, nơi lớp nào cũng đã nhắm sẵn kỳ thi vào đại học."
+          effects: { knowledge: 2 }
+          skills: { scholarship: 3 }
+          odds:
+            - { when: "knowledge >= 45", mult: 1.4, why: "bạn có nền kiến thức vững" }
+            - { when: "knowledge >= 70", mult: 1.4, why: "kiến thức của bạn vượt trội so với các thí sinh khác" }
+            - { when: "skills.scholarship >= 25", mult: 1.3, why: "bạn học hành có nền nếp" }
+            - { when: "skills.scholarship >= 50", mult: 1.3, why: "bạn dày công học tập từ nhỏ" }
+            - { when: "wealth >= 60", mult: 1.3, why: "gia đình đủ khả năng cho bạn học thêm và luyện thi" }
+            - { when: "wealth <= 20", mult: 0.75, why: "nhà khó, bạn thiếu tiền sách vở và luyện thi" }
+          facts: { set: [enrolled] }
+          plan: { event: school_upper_graduation, in_years: 3 }
+        - weight: 1
+          bad: true
+          text: "Bạn trượt kỳ thi vào trường hàng đầu, đành học trường trung học phổ thông thường."
+          effects: { happiness: -2 }
+          facts: { set: [enrolled] }
+          plan: { event: school_upper_graduation, in_years: 3 }
+    - id: normal
+      label: "Học trường trung học phổ thông gần nhà"
+      outcomes:
+        - weight: 1
+          text: "Bạn vào trường trung học phổ thông gần nhà, ba năm nữa sẽ đến kỳ thi tốt nghiệp."
+          effects: { knowledge: 1 }
+          facts: { set: [enrolled] }
+          plan: { event: school_upper_graduation, in_years: 3 }
+    - id: vocational
+      label: "Vào trường trung học nghề hoặc trường cao đẳng kỹ thuật"
+      outcomes:
+        - weight: 1
+          text: "Bạn vào trường cao đẳng kỹ thuật năm năm, vừa học lý thuyết vừa thực hành ở xưởng."
+          effects: { money: -0.04 }
+          skills: { craft: 2 }
+          facts: { set: [enrolled], set_values: { edu: vocational } }
+          credential: trade_certificate
+    - id: work
+      label: "Nghỉ học, đi làm"
+      outcomes:
+        - weight: 1
+          text: "Bạn xin học việc ở một xưởng trong vùng, trong khi bạn bè ai cũng cắp sách đến trường."
+          effects: { happiness: -1 }
+          skills: { craft: 2 }
+          facts: { set: [dropped_out], clear: [enrolled] }
+
 - id: school_upper_graduation
   status: reviewed
   title: "Kỳ thi tốt nghiệp phổ thông"

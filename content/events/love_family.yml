@@ -1030,7 +1030,7 @@
           partner: { end: true }
 
 - id: love_wedding
-  status: reviewed
+  status: draft
   title: "Đám cưới"
   text: "Đến lúc lo ngày cưới. Họ hàng hai bên đã nhắc từ lâu, và ai cũng có ý kiến về việc nên làm lớn hay nhỏ."
   when: "alive.spouse > 0 && facts.married"
@@ -1083,6 +1083,12 @@
           plan: { event: love_child_ask, in_years: 2 }
           odds:
             - { when: "territory == \"russia\" && year >= 1990", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
+        - weight: 1
+          text: "Lễ cưới theo nghi thức Thần đạo, ngay trong đền hoặc trong gian nhà lớn. Cô dâu mặc áo cưới trắng, hai người trao nhau ba chén rượu ba lần theo phép san-san-kudo, và người mai mối đứng ra thay hai họ. Tiệc mời họ hàng tốn kém, nhưng đúng nếp."
+          effects: { money: -0.4, relations: 2, happiness: 3 }
+          plan: { event: love_child_ask, in_years: 2 }
+          odds:
+            - { when: "territory == \"japan\" && year < 1960", mult: 1000000, why: "theo lệ cưới hỏi nơi bạn sống" }
     - id: modest
       label: "Làm giản dị"
       outcomes:
