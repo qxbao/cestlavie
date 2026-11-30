@@ -543,7 +543,10 @@ func (l *Life) Choose(choiceID string) ([]Entry, error) {
 		l.answers[l.pending.ID] = ch.ID
 	}
 	l.choosing = ch.ID
+	var managed Entry
+	l.hookBusiness(ch.Business, &managed)
 	e := l.resolve(l.pending.ID, "", ch.Outcomes, true)
+	e.Text += managed.Text
 	l.choosing = ""
 	if e.death != "" {
 		return l.dieByChoice(e), nil

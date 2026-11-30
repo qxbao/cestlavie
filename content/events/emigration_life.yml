@@ -660,7 +660,7 @@
   choices:
     - id: pay
       label: "Trả tiền cho đường dây"
-      outcomes:
+      outcomes: &irregular_pay_outcomes
         - weight: 4
           text: "Chuyến đi trót lọt. Qua mấy chặng đêm và những lần đổi tay người dẫn, bạn đến được nơi cần đến."
           effects: { money: -0.15, health: -2 }
@@ -694,6 +694,11 @@
           facts: { clear: [abroad_route] }
           odds:
             - { when: 'territory startsWith "vietnam" && year <= 1989', mult: 2, why: "những chuyến vượt biển cuối thập niên 1970 và 1980 có rất nhiều rủi ro" }
+    - id: pay_manage
+      label: "Trả tiền cho đường dây, nhờ người trông coi cơ nghiệp ở lại"
+      when: 'len(businesses) > 0'
+      business: { manage: true }
+      outcomes: *irregular_pay_outcomes
     - id: refuse
       label: "Bỏ ý định"
       outcomes:

@@ -713,6 +713,7 @@ spend_groups:
   - {id: pocket, title: "Cho con cháu tiền tiêu", text: "Một khoản gửi cho con cháu đã lớn, nhiều hay ít tùy sức bạn."}
   - {id: hobbies, title: "Sở thích", text: "Chọn một sở thích để theo đuổi. Mỗi lần tập thêm, sở thích lên một bậc."}
   - {id: gang_ops, title: "Việc giang hồ", text: "Những việc của người sống ngoài vòng pháp luật: tiền đến nhanh, Hiềm nghi cũng tăng nhanh."}
+  - {id: graft, title: "Tham ô", text: "Quyền trong tay thì tiền tìm đến. Tiền đến nhanh, Hiềm nghi tăng theo, và sổ sách sớm muộn cũng có người xem lại."}
   - {id: cool_heat, title: "Hạ Hiềm nghi", text: "Khi nhiều con mắt đã đổ dồn về phía bạn, tiền và sự kín đáo giúp bạn tránh một cuộc khám xét."}
 
 # A spend with `auto_every` can be switched on in "Lối sống > Tự động": it then repeats on its own while the
@@ -843,11 +844,62 @@ spends:
     max_per_year: 1
     effects: {heat: -6, underworld: -2, happiness: -2}
     # Lying low stops the dark work of the year: no protection money, turf war or recruiting the same year.
-    excludes: [gang_protection, gang_protection_big, gang_recruit, gang_turf]
+    excludes: [gang_protection, gang_protection_big, gang_recruit, gang_turf, graft_envelopes, graft_skim, graft_projects]
     dark: true
     risk: low
     group: cool_heat
     variant: "lánh mặt"
+  # Graft taken on purpose (playtest 2026-12-01: an official could only wait for a random card to take a bribe or
+  # skim a budget; a district chair met one in seventeen years). Open to an Office holder or a desk trade a file or a
+  # budget passes through, as the corrupt path's cards are. Skimming and the large projects bring an audit the next
+  # year (events/graft_audit.yml), where the risk lies; the envelopes only raise Hiềm nghi.
+  - id: graft_envelopes
+    title: "Nhận phong bì"
+    text: "Người đến xin chữ ký, xin giấy phép đều biết đường để lại một phong bì. Bạn không từ chối nữa."
+    hint: "Có thêm tiền mỗi năm, Hiềm nghi tăng dần. Đây là một việc gian dối."
+    status: draft
+    scene: [envelope, desk]
+    when: '(office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "postal_clerk", "military_officer", "estate_overseer"]) && age >= 20 && !retired && !in_prison && !in_service'
+    price: 0
+    max_per_year: 1
+    effects: {money: 0.2, heat: 4}
+    deed: bribery
+    dark: true
+    risk: medium
+    group: graft
+    variant: "nhận phong bì"
+  - id: graft_skim
+    title: "Rút ruột ngân sách"
+    text: "Bạn kê khống vài khoản chi, nâng giá vài món mua sắm. Phần chênh lệch chảy vào túi riêng."
+    hint: "Một khoản lớn ngay năm nay. Năm sau sẽ có đoàn kiểm toán xem lại sổ sách."
+    status: draft
+    scene: [ledger, desk]
+    when: '(office.rank >= 1 || occupation in ["corrupt_office", "civil_office", "administrator", "finance_officer", "bookkeeper", "estate_overseer"]) && age >= 22 && !retired && !in_prison && !in_service'
+    price: 0
+    max_per_year: 1
+    effects: {money: 0.7, heat: 8}
+    deed: fraud
+    dark: true
+    risk: high
+    plan: {event: graft_audit, in_years: 1}
+    group: graft
+    variant: "rút ruột ngân sách"
+  - id: graft_projects
+    title: "Ăn chia trên các dự án lớn"
+    text: "Mỗi gói thầu qua tay bạn đều có phần trăm của bạn. Nhà thầu nào cũng hiểu luật ngầm ấy."
+    hint: "Khoản tiền rất lớn và Hiềm nghi tăng mạnh. Năm sau sẽ có đoàn kiểm toán."
+    status: draft
+    scene: [ledger, envelope]
+    when: 'office.rank >= 2 && age >= 25 && !retired && !in_prison && !in_service'
+    price: 0
+    max_per_year: 1
+    effects: {money: 2.0, heat: 14}
+    deed: fraud
+    dark: true
+    risk: high
+    plan: {event: graft_audit, in_years: 1}
+    group: graft
+    variant: "ăn chia dự án"
   # Hiding ill-gotten money (2026-12-01 playtest: a corrupt cadre had no way to launder or hide wealth, only bribes).
   - id: cool_heat_launder
     title: "Rửa tiền, gửi tài sản cho người thân đứng tên"

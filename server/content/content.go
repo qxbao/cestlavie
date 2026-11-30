@@ -394,6 +394,9 @@ type Choice struct {
 	// Life. At least one choice of a card has no `when`.
 	When     string    `yaml:"when"`
 	Outcomes []Outcome `yaml:"outcomes"`
+	// Business, only `manage`, acts when the choice is taken, before its outcome is drawn: "file the visa and leave a
+	// manager in charge" keeps the shop whatever the visa answer.
+	Business *BusinessHook `yaml:"business"`
 	// Detail is a line under the label, set by the loader only (an emigration route's needs).
 	Detail string `yaml:"-"`
 	when   *vm.Program
@@ -839,6 +842,9 @@ func (b *Bundle) checkEvent(e *Event) []error {
 		}
 		if len(c.Outcomes) == 0 {
 			bad("choice %q has no outcomes", c.ID)
+		}
+		if c.Business != nil && !(c.Business.Manage && !c.Business.Sell && !c.Business.Close && c.Business.Open == "") {
+			bad("choice %q: a choice's business hook may only be manage", c.ID)
 		}
 		for i := range c.Outcomes {
 			errs = append(errs, b.checkOutcome(e, fmt.Sprintf("choices[%s].outcomes[%d]", c.ID, i), &c.Outcomes[i])...)
