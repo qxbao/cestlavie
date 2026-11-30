@@ -440,9 +440,9 @@ func (l *Life) transferEmployment(year int, entry *Entry) {
 		return
 	}
 	env := l.workEnv(year)
-	if job != nil && (!job.CanApply(env) || !job.Ranks[l.work.rank].Available(env)) {
+	if job != nil { // the employer stays behind: the Life looks for work again where it lands
 		l.work = employment{offers: l.work.offers}
-		entry.Text += " Ở nơi mới, bạn không thể tiếp tục công việc cũ."
+		entry.Text += " Ở nơi mới, bạn phải tìm việc lại từ đầu."
 	}
 	if len(l.work.offers) != 0 {
 		l.work.offers = slices.DeleteFunc(l.work.offers, func(offer JobOffer) bool {
