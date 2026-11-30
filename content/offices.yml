@@ -873,3 +873,54 @@ polities:
       - { id: prime_minister, title: Thủ tướng, pay: 3.2, min_years: 2 }
       - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 5, terms: 1 }
     army: *korean_modern_army
+
+  - polity: dutch_east_indies
+    to: 1917
+    way: appointment
+    men_only: true
+    politics: &indies_regency
+      - { id: village_head, title: Trưởng làng, pay: 1.25, min_years: 0, price: 0.8 }
+      - { id: district_head, title: Trưởng huyện, pay: 1.55, min_years: 2 }
+      - { id: regent, title: Quan đứng đầu phủ, pay: 2.0, min_years: 3 }
+  - polity: dutch_east_indies
+    from: 1918
+    way: appointment
+    politics:
+      - { id: village_head, title: Trưởng làng, pay: 1.25, min_years: 0, price: 0.8 }
+      - { id: district_head, title: Trưởng huyện, pay: 1.55, min_years: 2 }
+      - { id: regent, title: Quan đứng đầu phủ, pay: 2.0, min_years: 3 }
+      - { id: peoples_council_member, title: Nghị viên Hội đồng Nhân dân Đông Ấn, pay: 2.2, min_years: 3 }
+  - polity: japanese_east_indies
+    way: appointment
+    politics: *indies_regency
+  - polity: republic_of_indonesia
+    to: 1965
+    way: appointment
+    politics: &indonesia_cabinet
+      - { id: village_head, title: Trưởng làng, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: regent, title: Huyện trưởng, pay: 1.8, min_years: 2 }
+      - { id: governor, title: Tỉnh trưởng, pay: 2.2, min_years: 2 }
+      - { id: minister, title: Bộ trưởng, pay: 2.9, min_years: 2 }
+      - { id: president, title: Tổng thống, pay: 4.0, min_years: 2 }
+    army: &indonesia_army
+      - { id: battalion_commander, title: Tiểu đoàn trưởng, pay: 1.6, min_years: 0, price: 0.8 }
+      - { id: colonel, title: Đại tá, pay: 2.0, min_years: 2 }
+      - { id: army_general, title: Tướng lục quân, pay: 2.9, min_years: 3 }
+  - polity: republic_of_indonesia
+    from: 1966
+    to: 1998
+    way: appointment
+    politics: *indonesia_cabinet
+    army: *indonesia_army
+    crossings:
+      - { from: army_general, to: president }
+  - polity: republic_of_indonesia
+    from: 1999
+    way: election
+    politics:
+      - { id: village_head, title: Trưởng làng, pay: 1.4, min_years: 0, price: 0.8 }
+      - { id: regent, title: Huyện trưởng, pay: 1.8, min_years: 2 }
+      - { id: governor, title: Tỉnh trưởng, pay: 2.2, min_years: 2 }
+      - { id: minister, title: Bộ trưởng, pay: 2.9, min_years: 2 }
+      - { id: president, title: Tổng thống, pay: 4.0, min_years: 2, term: 5, terms: 2 }
+    army: *indonesia_army

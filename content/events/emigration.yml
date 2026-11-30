@@ -137,6 +137,8 @@
             - { when: 'facts.abroad_route == "war_bride_japan"', mult: 2.5, why: "luật năm 1947 và luật nhập cư năm 1952 miễn hạn ngạch cho vợ của quân nhân và công dân Mỹ" }
             - { when: 'facts.abroad_route == "japan_usa_labour" && year >= 1907', mult: 0.3, why: "phong trào bài Nhật và thỏa ước năm 1907 khiến Mỹ ngày càng từ chối lao động Nhật" }
             - { when: 'facts.abroad_route == "japan_trainee" || facts.abroad_route == "japan_skill_dev"', mult: 2, why: "tổ chức phái cử và xí nghiệp tiếp nhận đã bảo lãnh cho bạn" }
+            - { when: 'facts.abroad_route == "indonesia_assignee"', mult: 1.5, why: "công ty ở Indonesia đứng ra lo thủ tục cho bạn" }
+            - { when: 'facts.abroad_route == "study_indonesia" && knowledge >= 45', mult: 1.5, why: "trường đã nhận học bạ và thư giới thiệu của bạn" }
             - { when: 'facts.abroad_route == "japan_ssw"', mult: 1.5, why: "bạn đã qua kỳ thi tay nghề và kỳ thi tiếng Nhật" }
             - { when: 'facts.abroad_route == "japan_refugee" && year <= 2005', mult: 1.5, why: "Nhật có hạn ngạch nhận người tị nạn Đông Dương" }
             - { when: 'facts.abroad_route in ["japan_work", "japan_it_india"] && year >= 2012 && knowledge >= 55', mult: 1.6, why: "từ năm 2012 Nhật cho điểm ưu tiên nhân lực trình độ cao" }
@@ -262,6 +264,81 @@
   scene: [city, night]
   weight: 1
   outcomes:
+    - weight: 1
+      text: "Bạn tới một bến buôn ở Đông Ấn. Qua người dẫn mối, bạn biết chủ hiệu nào trả công theo ngày."
+      effects: { relations: -1 }
+      move_to: indonesia
+      facts: { set_values: { migrated: indonesia, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_indonesia
+      odds:
+        - { when: 'facts.abroad_route == "indies_chinese_trade"', mult: 1000000, why: "người quen đã giới thiệu việc ở bến đến" }
+    - weight: 1
+      text: "Người quản lý dẫn bạn đến dãy nhà công nhân ở Đông Sumatra. Tiền công ít hơn bạn tưởng sau khi trừ tiền ăn."
+      effects: { relations: -1 }
+      move_to: indonesia
+      facts: { set_values: { migrated: indonesia, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_indonesia
+      odds:
+        - { when: 'facts.abroad_route == "indies_tamil_contract"', mult: 1000000, why: "hợp đồng ghi nơi làm việc ở Đông Sumatra" }
+    - weight: 1
+      text: "Chủ hiệu trao bạn chùm chìa khóa và cuốn sổ hàng. Từ cửa tiệm nhìn ra, bạn thấy phu khuân vác đang dỡ tàu."
+      effects: { relations: -1 }
+      move_to: indonesia
+      facts: { set_values: { migrated: indonesia, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_indonesia
+      odds:
+        - { when: 'facts.abroad_route == "indies_japan_shop"', mult: 1000000, why: "hiệu buôn đã xếp cho bạn một chỗ làm" }
+    - weight: 1
+      text: "Người của công ty đón bạn rồi đưa một bản địa chỉ và lịch làm việc. Bạn dành buổi tối để thử đi từ chỗ ở đến nơi làm."
+      effects: { relations: -1 }
+      move_to: indonesia
+      facts: { set_values: { migrated: indonesia, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_indonesia
+      odds:
+        - { when: 'facts.abroad_route == "indonesia_assignee"', mult: 1000000, why: "công ty đã ghi địa chỉ chỗ làm vào hồ sơ" }
+    - weight: 1
+      text: "Bạn nhận chìa khóa phòng ở và thời khóa biểu buổi học đầu tiên. Tên giảng đường khó phát âm hơn tên đường trước cổng trường."
+      effects: { relations: -1 }
+      move_to: indonesia
+      facts: { set_values: { migrated: indonesia, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_indonesia
+      plan: { event: abroad_study_end, in_years: 4 }
+      odds:
+        - { when: 'facts.abroad_route == "study_indonesia"', mult: 1000000, why: "trường ở Indonesia đã gửi giấy nhập học" }
+    - weight: 1
+      text: "Bạn tới Liên Xô và nhận chỗ trong ký túc xá. Buổi đầu, người cùng phòng viết giúp tên bạn lên danh sách ở cửa."
+      effects: { relations: -1 }
+      move_to: russia
+      facts: { set_values: { migrated: russia, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_russia
+      plan: { event: abroad_study_end, in_years: 4 }
+      odds:
+        - { when: 'facts.abroad_route == "idn_soviet_study"', mult: 1000000, why: "bạn được nhận theo đợt trao đổi giáo dục với Liên Xô" }
+    - weight: 1
+      text: "Trường ở Ấn Độ nhận bạn vào ký túc xá. Một người cùng lớp chỉ cho bạn cửa phòng thư viện và chỗ lấy nước buổi trưa."
+      effects: { relations: -1 }
+      move_to: india
+      facts: { set_values: { migrated: india, status_abroad: student }, set: [studied_abroad], clear: [abroad_route] }
+      then: abroad_first_year_india
+      plan: { event: abroad_study_end, in_years: 4 }
+      odds:
+        - { when: 'facts.abroad_route == "idn_india_study"', mult: 1000000, why: "trường ở Ấn Độ đã gửi giấy nhập học" }
+    - weight: 1
+      text: "Công ty đưa bạn đến nhà trọ rồi hẹn sáng hôm sau ra xưởng. Bạn tập đọc tên con đường để tự đón xe."
+      effects: { relations: -1 }
+      move_to: vietnam_south
+      facts: { set_values: { migrated: vietnam_south, status_abroad: worker }, clear: [abroad_route] }
+      then: abroad_first_year_vietnam
+      odds:
+        - { when: 'facts.abroad_route == "idn_vietnam_work"', mult: 1000000, why: "thư mời ghi nơi làm việc ở Nam Bộ" }
+    - weight: 1
+      text: "Người thân ở Indonesia ra đón bạn. Trên đường về, họ kể ai đã hỏi thăm và ai đã dành chỗ cho bạn."
+      effects: { relations: 3 }
+      move_to: indonesia
+      facts: { set_values: { migrated: indonesia, status_abroad: resident }, clear: [abroad_route] }
+      then: abroad_first_year_indonesia
+      odds:
+        - { when: 'facts.abroad_route == "reunion" && facts.kin_abroad == "indonesia"', mult: 1000000, why: "người thân đã đứng ra bảo lãnh cho bạn" }
     - weight: 1
       text: "Chuyến tàu chở đoàn lao động lăn bánh sang Liên Xô. Bạn ở trong khu ký túc xá nhà máy, đón mùa đông đầu tiên rét buốt hơn mọi lời kể."
       effects: { money: -0.02, relations: -2 }

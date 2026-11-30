@@ -1,0 +1,1205 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: hist_indonesia_irrigation_engineer
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [village]
+  title: "Bản vẽ bờ mương"
+  text: "Người đo mương ghim bản vẽ xuống tấm ván. Một nhà ở cuối dòng xin họ đánh dấu thêm chỗ nước hay tràn qua bờ."
+  when: "year >= 1901 && year <= 1930 && age >= 15 && residence == \"rural\""
+  weight: 1
+  choices:
+    - id: first
+      label: "Chỉ cho họ đường nước cũ"
+      outcomes:
+        - weight: 1
+          text: "Khi bạn dẫn tới nơi, người đo mới thấy lòng mương cũ thấp hơn đường vẽ một bậc."
+          effects: {knowledge: 1}
+    - id: second
+      label: "Nghe các nhà ở cuối dòng trình bày"
+      outcomes:
+        - weight: 1
+          text: "Họ nhờ bạn xác nhận chỗ từng phải đắp lại sau mưa."
+          effects: {relations: 1}
+
+- id: hist_indonesia_school_fee
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Tờ giấy ghi học phí"
+  text: "Trường có thêm chỗ học. Người viết thông báo đọc tới khoản tiền sách thì có mấy người đang hỏi xoay lưng lại."
+  when: "year >= 1901 && year <= 1934 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_village_reader
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Học chữ trên sân"
+  text: "Người lớn dùng đuôi que viết chữ lên nền đất. Bạn thử viết ở chỗ xa dấu chân để chữ khỏi bị giẫm mất."
+  when: "year >= 1901 && year <= 1938 && age >= 6 && age <= 15"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_teacher_language
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Hai cách gọi cùng một con đường"
+  text: "Trong lớp, tên con đường được viết bằng tiếng Hà Lan. Lúc ra cổng, bạn thử đọc theo cái tên ấy, người bán nước lắc đầu."
+  when: "year >= 1901 && year <= 1941 && age >= 14 && age <= 29 && in_school"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_school_quill
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Bút sắt mới chấm mực"
+  text: "Ngòi bút cào giấy mỗi lần nghiêng tay. Bạn lau vết mực đầu tiên đi rồi chờ người hướng dẫn làm mẫu."
+  when: "year >= 1901 && year <= 1941 && age >= 6 && age <= 15 && in_school"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_budi_talk
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Chỗ ngồi cho người đến nghe"
+  text: "Một người vừa nghe nói về hội Budi Utomo rủ bạn đến buổi nói chuyện về mở trường. Chỗ ngồi kê sát đến mức phải đi nghiêng mới lọt."
+  when: "year >= 1908 && year <= 1910 && age >= 14 && age <= 29"
+  weight: 1
+  choices:
+    - id: first
+      label: "Đến nghe hết buổi"
+      outcomes:
+        - weight: 1
+          text: "Phần nói về tiền sách rõ hơn bạn tưởng. Bạn chép tên người có thể hỏi ở cuối tờ thông báo."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Xin một bản ghi để đọc sau"
+      outcomes:
+        - weight: 1
+          text: "Người rủ bạn đưa tờ họ đã đánh dấu đoạn nói về học phí."
+          effects: {relations: 1}
+
+- id: hist_indonesia_budi_library
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Mượn sách tới buổi chợ sau"
+  text: "Một nhóm người gom sách gửi cho người chưa từng tới trường. Bạn thấy danh sách mượn có tên được viết bằng mấy nét khác nhau."
+  when: "year >= 1908 && year <= 1918 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_mutual_aid_tin
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Ống góp tiền ở đầu bàn"
+  text: "Người giữ quỹ đọc rõ tên từng người đã gửi tiền. Còn một đồng không ai nhận, họ để lại để hỏi ở buổi sau."
+  when: "year >= 1900 && year <= 1941 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_sarekat_batik
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [market]
+  title: "Nhóm người buôn vải"
+  text: "Một hội buôn vải bàn giá mua chung. Có người gõ ngón tay xuống bàn, hỏi xong đợt này thì có còn giúp nhau khi chủ hàng ép giá không."
+  when: "year >= 1912 && year <= 1920 && age >= 18 && age <= 65"
+  weight: 1
+  choices:
+    - id: first
+      label: "Xin xem cách tính khoản góp"
+      outcomes:
+        - weight: 1
+          text: "Bạn biết ai sẽ giữ tiền đến chuyến hàng sau và dặn họ ghi ngày hoàn lại."
+          effects: {knowledge: 1}
+    - id: second
+      label: "Gợi ý để người bán nhỏ góp ít hơn"
+      outcomes:
+        - weight: 1
+          text: "Mấy người có hàng ít ở cuối bàn ngẩng lên. Họ xin được nói trước khi chốt số tiền."
+          effects: {relations: 2}
+
+- id: hist_indonesia_sarekat_meeting
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [night]
+  title: "Tiếng nói ngoài cửa hội"
+  text: "Chỗ họp đông quá, người đến muộn đứng dọc cửa. Từ ngoài, bạn chỉ nghe rõ mỗi lần người trong phòng nhắc tới tiền thuê quầy."
+  when: "year >= 1912 && year <= 1926 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_meet_minutes
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Bản chép tay của buổi họp"
+  text: "Người ghi biên bản hỏi lại ai đã đưa ý kiến cuối. Một người ở cuối phòng lên tiếng, làm họ phải lật sang trang mới."
+  when: "year >= 1908 && year <= 1941 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_muhammadiyah_school
+  status: draft
+  sensitive: true
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Góc sách của hội"
+  text: "Người giữ sách ở hội Muhammadiyah chọn một chồng vở còn nguyên trang để phát. Họ để riêng sách có chữ lớn cho người mới tập đọc."
+  when: "year >= 1912 && year <= 1941 && age >= 12 && faith == \"muslim\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_pesantren_room
+  status: draft
+  sensitive: true
+  brief: indonesia/1900-1945
+  once: true
+  scene: [night]
+  title: "Giờ đọc sau bữa tối"
+  text: "Người học kinh chuyển đèn về phía đọc chậm nhất. Nghe xong một câu, họ đợi người ấy đọc lại rồi mới lật trang."
+  when: "year >= 1900 && year <= 1941 && age >= 12 && faith == \"muslim\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_ramadan_market
+  status: draft
+  sensitive: true
+  brief: indonesia/1900-1945
+  once: true
+  scene: [market]
+  title: "Hàng chợ trước giờ mở bữa"
+  text: "Người bán đang gói những phần ăn cuối. Một người xếp hàng nhường khách đến muộn có đường về xa hơn qua trước."
+  when: "year >= 1900 && year <= 1941 && age >= 12 && faith == \"muslim\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_bali_thread
+  status: draft
+  sensitive: true
+  brief: indonesia/1900-1945
+  once: true
+  scene: [altar]
+  title: "Sợi chỉ ở cửa đền"
+  text: "Một người xỏ lại sợi chỉ vừa tuột nút. Họ nhờ bạn nhặt cánh hoa rơi sát mép bậc đá rồi mới đi vào."
+  when: "year >= 1900 && year <= 1941 && age >= 12 && faith == \"hindu\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_bali_gate_tile
+  status: draft
+  sensitive: true
+  brief: indonesia/1900-1945
+  once: true
+  scene: [indonesian_town]
+  title: "Viên gạch trước cổng đền"
+  text: "Người quét sân lật viên gạch khỏi vũng nước. Bạn nhìn thấy mặt dưới còn in vệt ngón tay lúc đất chưa khô."
+  when: "year >= 1900 && year <= 1941 && age >= 12 && faith == \"hindu\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_port_oil
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [stilt_house]
+  title: "Thùng dầu đổi dãy"
+  text: "Người coi bến chuyển các thùng dầu khỏi chỗ vừa dỡ gạo. Họ dùng một miếng gỗ cũ kê chân thùng cho khỏi lăn."
+  when: "year >= 1900 && year <= 1941 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_rubber_bowl
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [village]
+  title: "Chén hứng mủ cao su"
+  text: "Một chén hứng bị nghiêng sau cơn mưa đêm. Người coi vườn buộc lại dây rồi ghi số cây để ghé xem lượt sau."
+  when: "year >= 1900 && year <= 1941 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_rubber_pay
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Đơn giá mủ tụt xuống"
+  text: "Người mua đọc đơn giá mới cho mủ cao su. Người xếp hàng đầu quay lại so với giá cũ ghi trên tấm ván."
+  when: "year >= 1929 && year <= 1936 && age >= 18 && age <= 65"
+  weight: 1
+  choices:
+    - id: first
+      label: "Cân trước và hỏi rõ giá"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe họ đọc lại từng số, rồi ghi vào góc tờ biên nhận."
+          effects: {knowledge: 1}
+    - id: second
+      label: "Hỏi các nhà khác còn bán ở đâu"
+      outcomes:
+        - weight: 1
+          text: "Có người biết chỗ cân khác, nhưng cũng dặn tiền đường dài hơn."
+          effects: {relations: 1}
+
+- id: hist_indonesia_tobacco_sort
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [market_stall]
+  title: "Lá thuốc xếp theo màu"
+  text: "Trong kho, người phân lá để riêng những lá còn vết xanh. Chỉ đến lúc mang ra cửa sáng họ mới thấy hai bó đã bị xếp lẫn."
+  when: "year >= 1900 && year <= 1938 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_agronomy_pest
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [village]
+  title: "Tờ tranh vẽ con sâu"
+  text: "Người hướng dẫn mang một tờ tranh tới làng và trải trên bàn. Mấy nhà mang lá bị cắn tới so, mỗi người chỉ vào một vết khác."
+  when: "year >= 1900 && year <= 1941 && age >= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_spice_exchange
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [market]
+  title: "Mấy đầu mối bán đinh hương"
+  text: "Một nhóm người hỏi giá đinh hương ở hai bến. Người biết đường ngồi tính mất bao ngày đi và về."
+  when: "year >= 1900 && year <= 1938 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_motorbus_turn
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [indonesian_town]
+  title: "Bến xe dời qua ngã tư"
+  text: "Người bán vé dời ghế ra ngã tư vì xe khó quay đầu trong ngõ. Mấy người đợi ở bến cũ được gọi sang vừa kịp."
+  when: "year >= 1910 && year <= 1941 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_bike_bell
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [indonesian_town]
+  title: "Tiếng chuông xe ở lối hẹp"
+  text: "Hai chiếc xe đạp gặp nhau ở lối hẹp. Người đi trước xuống dắt để khỏi đụng vào rổ hàng dựng sát vách."
+  when: "year >= 1900 && year <= 1941 && age >= 6 && age <= 15"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_tram_coin
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [indonesian_town]
+  title: "Đồng tiền trên sàn xe điện"
+  text: "Xe điện ở Batavia ghì lại, một đồng tiền lăn tới bên giày bạn. Người vừa đánh rơi chưa kịp biết nó đã đi đâu."
+  when: "year >= 1900 && year <= 1941 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_train_newspaper
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Một trang báo trên toa"
+  text: "Người ngồi cạnh gấp báo theo chiều dọc để khỏi chạm người khác. Họ giữ lại phần nói về chuyến tàu đến muộn."
+  when: "year >= 1900 && year <= 1941 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_postal_address
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [envelope]
+  title: "Địa chỉ có thêm tên bến"
+  text: "Bưu tá hỏi nhà ở bến nào trước khi đưa thư. Hai nơi cùng tên, chỉ có một nơi tàu ghé mỗi tuần."
+  when: "year >= 1900 && year <= 1941 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_telegraph_queue
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Mấy chữ trong bức điện"
+  text: "Trước quầy điện tín, một người gạch bớt từ để giảm tiền. Họ nhất định giữ lại hai chữ ghi giờ tàu tới."
+  when: "year >= 1900 && year <= 1941 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_photo_studio
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [indonesian_town]
+  title: "Tấm phông chụp ảnh"
+  text: "Người chụp vuốt nếp gấp trên rèm phía sau ghế. Bạn nhìn thấy khách ngồi thẳng người mỗi lần họ nhấc tay."
+  when: "year >= 1900 && year <= 1941 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_shadow_sheet
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [night]
+  title: "Lỗ thủng trên màn rối"
+  text: "Một đốm sáng nằm ngoài bóng con rối. Nghệ nhân xin cái kim, vá một mũi ở mặt sau để khán giả khỏi nhận ra."
+  when: "year >= 1900 && year <= 1941 && age >= 6 && age <= 15"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_stage_ticket
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [night]
+  title: "Vé ca kịch gấp tư"
+  text: "Người ở cửa nhìn đúng phần vé còn nguyên dấu. Khách nhích sang bên để người bán rong mang nước qua."
+  when: "year >= 1910 && year <= 1941 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_movie_piano
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [night]
+  title: "Tiếng nhạc đi trước hình"
+  text: "Trong buổi chiếu phim câm, tiếng nhạc dừng khi cuộn phim bị mắc. Mấy người dưới ghế bắt đầu đoán đoạn tiếp theo."
+  when: "year >= 1910 && year <= 1929 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_sound_screen
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [night]
+  title: "Lần đầu nghe tiếng từ màn vải"
+  text: "Người ngồi xa nghiêng tai khi tiếng nói bật ra. Sau buổi chiếu, có người bắt chước câu mình nghe không rõ."
+  when: "year >= 1930 && year <= 1941 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_press_malay
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Tờ báo viết bằng tiếng Mã Lai"
+  text: "Bạn thấy một người mua báo rồi đọc lớn từng mẩu ngắn cho khách quanh quầy. Đọc xong, họ gấp ngay vào trang cần nhớ."
+  when: "year >= 1900 && year <= 1941 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_type_youth
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Tên một ngôn ngữ chung"
+  text: "Người sắp chữ dừng lại để hỏi bài báo nên gọi tên ngôn ngữ là gì. Trên bản thảo về đại hội thanh niên, chữ Indonesia được gạch dưới."
+  when: "year >= 1928 && year <= 1930 && age >= 14 && age <= 29"
+  weight: 1
+  choices:
+    - id: first
+      label: "Xin đọc đoạn nói về lời thề"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe người viết đọc lại cả ba vế rồi chỉ chỗ nhắc đến ngôn ngữ."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Đưa bản in thử cho người chưa đọc"
+      outcomes:
+        - weight: 1
+          text: "Tờ giấy được chuyền qua ba người. Một người xin giữ để mang tới bến xe."
+          effects: {relations: 1}
+
+- id: hist_indonesia_pledge_copy
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [envelope]
+  title: "Lời thề trên mẩu giấy nhỏ"
+  text: "Một người chép lại lời thề của đại hội thanh niên cho vừa một mảnh giấy. Họ bỏ tên mình ở mép, chừa giữa tờ cho nguyên văn."
+  when: "year >= 1928 && year <= 1933 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_song_first
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [night]
+  title: "Giai điệu ở buổi họp"
+  text: "Có người thử kéo lại giai điệu nghe từ đại hội thanh niên. Người đứng gần bảo xin nghe thêm lần nữa để nhớ đoạn đầu."
+  when: "year >= 1928 && year <= 1935 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_new_dictionary
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Từ mới viết vào lề"
+  text: "Một người mang sổ từ vựng đến quán nước và hỏi nên ghi cách nói nào. Mấy người góp lời, mỗi người dùng một từ đã quen từ quê mình."
+  when: "year >= 1928 && year <= 1941 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_club_women
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Cuốn sổ ở cuộc họp phụ nữ"
+  text: "Người ghi biên bản lật sang tờ mới khi có ý kiến về chuyện học của con gái. Ngoài cửa có thêm người xin vào nghe."
+  when: "year >= 1928 && year <= 1940 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_school_sewing
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [hearth]
+  title: "Hai tấm vải để tập may"
+  text: "Người hướng dẫn chia lại vải, để người chưa từng cầm kim nhận mảnh rộng hơn. Họ đặt một đường mẫu lên bàn."
+  when: "year >= 1900 && year <= 1941 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_javanese_jar
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [hearth]
+  title: "Hũ gạo sót một vá"
+  text: "Người đong gạo đoán còn một vá đầy. Khi nghiêng hũ sát tay, họ mới thấy đáy có một đường gờ giữ lại không ít."
+  when: "year >= 1900 && year <= 1941 && age >= 55"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_colonial_council
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Tờ tin về Hội đồng Nhân dân"
+  text: "Người đọc báo chỉ đoạn ghi ý kiến của một nghị viên bản xứ. Người nghe hỏi liệu lời ấy có đổi được quyết định nào trong tháng tới."
+  when: "year >= 1918 && year <= 1941 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_municipal_drain
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [rain]
+  title: "Miệng cống ngoài quầy thuốc"
+  text: "Người dọn phố vét chiếc lá mắc ở rãnh. Cả hàng người đứng dưới mái hiên nhìn nước rút, ai cũng sợ nó tràn vào cửa trước."
+  when: "year >= 1900 && year <= 1941 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_depression_wage
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Sổ công hụt một ngày"
+  text: "Người trả tiền công chỉ ra một ngày xưởng không chạy. Bạn nhìn vào chỗ trống ấy, tính lại xem khoản nhận được còn đủ tới khi nào."
+  when: "year >= 1929 && year <= 1936 && age >= 18 && occupation != \"\""
+  weight: 1
+  choices:
+    - id: first
+      label: "Hỏi trước lịch làm tuần sau"
+      outcomes:
+        - weight: 1
+          text: "Người trả công gọi người trông việc tới. Bạn biết ngày nào nên đi tìm thêm việc khác."
+          effects: {knowledge: 1}
+    - id: second
+      label: "Cùng những người trong hàng so sổ"
+      outcomes:
+        - weight: 1
+          text: "Mấy cuốn sổ có cùng một ngày trống. Cả nhóm thống nhất mai sẽ hỏi giờ mở xưởng."
+          effects: {relations: 1}
+
+- id: hist_indonesia_depression_stock
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [market]
+  title: "Hàng giảm giá vẫn đợi khách"
+  text: "Một quầy đã viết giá mới ở mép tấm bìa. Đến giữa buổi, người bán lại thay tấm bìa nhỏ hơn cho bớt ngượng."
+  when: "year >= 1929 && year <= 1936 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_depression_repair
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [hearth]
+  title: "Sửa thêm một lần"
+  text: "Thợ vá đặt đôi dép cũ bên cạnh đôi mới rồi nói sửa còn rẻ hơn. Người khách nhìn thật lâu trước khi chọn."
+  when: "year >= 1929 && year <= 1936 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_depression_credit
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Mua gạo chia hai lượt"
+  text: "Người mua xin lấy nửa chỗ đã đặt. Người bán buộc phần còn lại riêng và hẹn giữ đến buổi chợ sau."
+  when: "year >= 1930 && year <= 1937 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_depression_port
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [stilt_house]
+  title: "Những chiếc đòn gánh nằm không"
+  text: "Thuyền cập bến muộn, ít kiện hơn hôm trước. Mấy người chờ việc đặt đòn gánh xuống, chia nhau chỗ gần cửa kho."
+  when: "year >= 1929 && year <= 1936 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_oil_price_tag
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [market_stall]
+  title: "Giá dầu trên cạnh thùng"
+  text: "Người bán viết giá lên thùng để khỏi nhớ lẫn. Khách tới từ xa vẫn hỏi có thể mua ít hơn một lần đong không."
+  when: "year >= 1900 && year <= 1941 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_rice_mill_belt
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [hearth]
+  title: "Dây curoa tuột khỏi bánh"
+  text: "Ở nhà máy xay, người coi máy cho cả hàng bước lùi lại. Họ đợi bánh đứng hẳn rồi mới cúi tìm đoạn dây bị tuột."
+  when: "year >= 1900 && year <= 1941 && age >= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_jamu_hot
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [market]
+  title: "Ly nước thuốc còn nóng"
+  text: "Người bán thuốc rong tráng ly rồi rót lượt mới. Người khách gọi thứ ít đắng nhất, nghe vậy khách phía sau cười."
+  when: "year >= 1900 && year <= 1941 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_midwife_receipt
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Tờ giấy giới thiệu bà đỡ"
+  text: "Người giữ trạm y tế viết địa chỉ của bà đỡ ở góc giấy. Có người nhờ ghi thêm bên nào của con đường đất."
+  when: "year >= 1910 && year <= 1941 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_malaria_net
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [night]
+  title: "Chiếc màn vừa mạng"
+  text: "Một người tìm thấy một lỗ nhỏ ở cạnh màn. Họ xỏ kim, dặn khép cửa lúc trời tối để bớt muỗi vào nhà."
+  when: "year >= 1900 && year <= 1941 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_influenza_notice
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [envelope]
+  title: "Lời dặn trước cửa chợ"
+  text: "Có tin cúm đang lây nhanh. Người coi chợ đọc cho người đứng gần nghe lời dặn của trạm thuốc rồi treo tờ giấy lên cao."
+  when: "year >= 1918 && year <= 1919 && age >= 8"
+  weight: 1
+  choices:
+    - id: first
+      label: "Chỉ chỗ dán giấy cho người tới sau"
+      outcomes:
+        - weight: 1
+          text: "Người ấy đứng đọc hết rồi nhờ bạn nhắc lại một đoạn bị gấp."
+          effects: {relations: 1}
+    - id: second
+      label: "Hỏi xem trạm thuốc còn mở tới tối không"
+      outcomes:
+        - weight: 1
+          text: "Bạn biết nên tìm ai nếu phòng chính đã đóng cửa."
+          effects: {knowledge: 1}
+
+- id: hist_indonesia_influenza_care
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [hearth]
+  title: "Nồi cháo mang sang nhà bên"
+  text: "Một người đặt nồi cháo bên ngoài cổng nơi có người ốm. Họ gõ cổng báo đã đem tới rồi lùi lại."
+  when: "year >= 1918 && year <= 1919 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_well_concrete
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [village]
+  title: "Thành giếng đang trát"
+  text: "Tấm ván chắn thành giếng làm đường đi hẹp lại. Người thợ dặn đợi qua một đêm rồi mới đặt gàu lên mép."
+  when: "year >= 1900 && year <= 1941 && age >= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_wet_dry_goods
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [rain]
+  title: "Mưa tạt vào sạp vải"
+  text: "Một cơn mưa làm người bán vải dồn hàng về sau. Bạn thấy tấm vải ngoài cùng sẫm lại ở đúng chỗ nếp gấp."
+  when: "year >= 1900 && year <= 1941 && age >= 6 && age <= 15"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_outside_radio
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [night]
+  title: "Chỉnh tiếng ở quán nước"
+  text: "Ở quán nước, người chủ xoay núm máy thu thanh để tìm giọng nói đang bị rè. Một bàn đang nói chuyện cũng dừng lại nghe."
+  when: "year >= 1925 && year <= 1941 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_radio_broadcast
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [night]
+  title: "Bản nhạc chạy qua làn nhiễu"
+  text: "Một nhóm người đứng ngoài hiệu nghe đài phát bản nhạc quen. Đến đoạn tạp âm, họ vẫn tiếp tục gõ nhịp bằng chân."
+  when: "year >= 1933 && year <= 1941 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_football_ground
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [day]
+  title: "Vạch sân bằng vôi"
+  text: "Trẻ con chạy ngang làm mờ vạch cuối sân. Người đi nhặt bóng kéo lại một đường vôi bằng cạnh bàn chân."
+  when: "year >= 1910 && year <= 1941 && age >= 6 && age <= 15"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_batik_pattern_book
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Vẽ lại bông hoa bị mất nét"
+  text: "Người học nhuộm mở sổ mẫu, thấy một góc giấy đã rách mất nửa bông hoa. Họ dùng tấm vải cũ để đối lại đường viền."
+  when: "year >= 1900 && year <= 1941 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_forge_bench
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [hearth]
+  title: "Chiếc đe bị cập kênh"
+  text: "Thợ đặt nêm dưới chân đe rồi gõ kiểm tra. Lần này cái đe không xê dịch, nhưng một đinh giữ nêm lại rơi ra."
+  when: "year >= 1900 && year <= 1941 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_wood_print_seller
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [market_stall]
+  title: "Mấy hình in để bán theo tờ"
+  text: "Người bán dàn các tờ tranh lên chiếu, mỗi thứ chừa một góc cho khách nhấc lên. Họ nhắc xem kỹ mặt còn dính mực."
+  when: "year >= 1900 && year <= 1941 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_clove_cigars
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [market_stall]
+  title: "Mùi đinh hương trong xưởng"
+  text: "Người đóng gói nhặt riêng một nhúm đinh hương còn nguyên cuống. Họ đặt nó lại gần người phân loại thay vì để lẫn dưới bàn."
+  when: "year >= 1900 && year <= 1941 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_town_name
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [indonesian_town]
+  title: "Tên phố đổi trên sổ"
+  text: "Người giao hàng mang tờ địa chỉ sang hỏi vì tên phố mới không có trên bản đồ cũ. Một người già chỉ sang lối ngay sau quán."
+  when: "year >= 1900 && year <= 1941 && age >= 55"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_market_receipt
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Phiếu thuê chỗ ngồi"
+  text: "Người coi chợ phát phiếu có vạch ô. Một quầy xin đổi sang chỗ có mái vì mỗi lần mưa, chỗ cũ chẳng còn khách."
+  when: "year >= 1900 && year <= 1941 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_prewar_shortage
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [market]
+  title: "Hàng đến chậm hơn chuyến thư"
+  text: "Tin từ châu Âu đến trước kiện hàng. Người bán dỡ hẳn giá niêm yết và bảo mùa này khó hẹn ngày có thêm."
+  when: "year >= 1940 && year <= 1941 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_requisition_rice
+  status: draft
+  sensitive: true
+  brief: indonesia/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Phần lúa bị trưng thu"
+  text: "Người đến lấy lúa ghi số phải nộp. Mấy nhà hỏi lúa giống có được để riêng không, rồi đứng đợi câu trả lời."
+  when: "year >= 1942 && year <= 1945 && age >= 15 && residence == \"rural\""
+  weight: 1
+  choices:
+    - id: first
+      label: "Xin họ đọc lại số còn phải nộp"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi số ấy xuống. Người giữ kho làng tính thử phần còn lại cho vụ tới."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Cùng người giữ kho kiểm tra phần giống"
+      outcomes:
+        - weight: 1
+          text: "Bạn giúp chuyển các bao giống vào một góc khác để khi cân khỏi lấy nhầm."
+          effects: {relations: 2}
+
+- id: hist_indonesia_occupation_bills
+  status: draft
+  sensitive: true
+  brief: indonesia/1900-1945
+  once: true
+  scene: [market]
+  title: "Tờ giấy bạc nhẹ tay"
+  text: "Người bán vuốt tờ giấy bạc thời chiếm đóng trước khi nhận. Họ đọc lại giá, vừa nghe quầy bên đã bán đắt hơn."
+  when: "year >= 1942 && year <= 1945 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_forced_labour_letter
+  status: draft
+  sensitive: true
+  brief: indonesia/1900-1945
+  once: true
+  scene: [envelope]
+  title: "Lá thư không có địa chỉ trả lời"
+  text: "Một người nhận tin người thân bị đưa đi lao động. Mảnh giấy ghi nơi tập trung mà không nói bao giờ họ được về."
+  when: "year >= 1942 && year <= 1945 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_forced_labour_names
+  status: draft
+  sensitive: true
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Cuốn sổ ghi tên những người bị đưa đi"
+  text: "Ở nhà chung, một người ghi tên người bị đưa đi lao động. Họ đọc lại từng tên để người nghe sửa trước khi gấp sổ."
+  when: "year >= 1942 && year <= 1945 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_ration_replace
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [hearth]
+  title: "Bữa cơm ít gạo"
+  text: "Một nhà đang chia phần gạo còn lại với khoai. Người chia đếm số bát rồi múc phần nhỏ trước, để nếu thiếu còn biết sửa."
+  when: "year >= 1942 && year <= 1945 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_occupation_language
+  status: draft
+  sensitive: true
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Hàng chữ trên bảng mới"
+  text: "Người dạy viết thêm mấy chữ tiếng Nhật lên bảng. Bạn cố nghe cho đúng âm cuối, trong khi ngoài sân vẫn còn mấy tấm biển cũ."
+  when: "year >= 1942 && year <= 1945 && age >= 6 && age <= 15 && in_school"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_occupation_ferry
+  status: draft
+  sensitive: true
+  brief: indonesia/1900-1945
+  once: true
+  scene: [stilt_house]
+  title: "Chuyến đò phải đợi giấy"
+  text: "Người coi bến ra hiệu cho các thuyền chưa được rời cầu. Một người mang giấy đi hỏi rồi quay lại vì thiếu dấu."
+  when: "year >= 1942 && year <= 1945 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_hide_family_rice
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [hearth]
+  title: "Phần gạo dành buổi sáng"
+  text: "Người nấu cơm chia riêng một phần trước khi mời mọi người ăn. Họ giải thích sáng mai chợ mở muộn và trong nhà chỉ còn chừng ấy."
+  when: "year >= 1943 && year <= 1945 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_occupation_notice_board
+  status: draft
+  sensitive: true
+  brief: indonesia/1900-1945
+  once: true
+  scene: [indonesian_town]
+  title: "Mảnh giấy dán trên bảng cũ"
+  text: "Tấm thông báo mới che mất chữ ở bảng. Gió nhấc một góc lên, bạn vẫn đọc được mấy chữ cũ ở dưới."
+  when: "year >= 1942 && year <= 1945 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_pre_independence
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [envelope]
+  title: "Tờ thư đến trễ"
+  text: "Một người ở bến hỏi có ai nghe tin Nhật đầu hàng chưa. Người đưa thư nói họ chỉ vừa nhận được tin ấy từ sáng."
+  when: "year == 1945 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_batavia_djakarta
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [indonesian_town]
+  title: "Tên mới trên bì thư"
+  text: "Người nhận bưu phẩm chỉ tên Jakarta trên giấy rồi bảo cứ lên xe như đường tới Batavia trước kia."
+  when: "year >= 1942 && year <= 1945 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_salt_under_blockade
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [market]
+  title: "Buổi chợ thiếu muối"
+  text: "Chuyến thuyền mang muối chưa đến. Người bán vét đáy thúng, bảo ai cần dùng ngay hãy lấy ít thôi để chia cho nhà sau."
+  when: "year >= 1942 && year <= 1945 && age >= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_rice_shift
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [village]
+  title: "Đổi ca coi cửa nước"
+  text: "Người coi mương xin đổi lượt vì buổi sau có người xuống đo ruộng. Bạn nghe hai nhà cùng hẹn ở cọc đầu làng."
+  when: "year >= 1901 && year <= 1941 && age >= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_rail_line_under_rain
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [rain]
+  title: "Nước mưa che đường ray"
+  text: "Người gác giơ cờ trước khi kéo bùn ra khỏi rãnh. Tàu đứng thêm một lúc, còn người bán nước chạy dọc các cửa toa."
+  when: "year >= 1900 && year <= 1941 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_hospital_name
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Tên bệnh nhân đọc lại hai lần"
+  text: "Người so sổ trạm thuốc xin đọc chậm tên. Bạn thấy họ đổi một nét để khỏi trùng với phiếu của người đi trước."
+  when: "year >= 1910 && year <= 1941 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_night_tea
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [night]
+  title: "Ấm trà giữa tiếng chiêng"
+  text: "Người pha trà chờ câu nhạc lắng rồi mới rót, như sợ tiếng nước đổ át mất tiếng chiêng cuối."
+  when: "year >= 1900 && year <= 1941 && age >= 55"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_hillside_path
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [rain]
+  title: "Bậc đất dưới gốc dừa"
+  text: "Có thêm một bậc mới trên đường dốc. Người đào bậc bỏ lại chiếc cành ở lối vào để khách khỏi bước vào phần đất mềm."
+  when: "year >= 1900 && year <= 1941 && age >= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_queue_deli
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [envelope]
+  title: "Chuyến tàu lên Deli"
+  text: "Người ghi tên hành khách đợi ở chỗ cuối cầu. Một người xin mang theo thư của nhà, dù chưa biết sẽ lĩnh tiền ở đâu."
+  when: "year >= 1900 && year <= 1939 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_joglo_roof
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [indonesian_town]
+  title: "Nhấc ngói cao trước"
+  text: "Khi nhà dột, người thợ nhấc hàng ngói cao rồi lần xuống chỗ ố. Nước chảy xa hơn chỗ mọi người tưởng."
+  when: "year >= 1900 && year <= 1941 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_news_foreign
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [desk]
+  title: "Tên các cảng trong bản tin"
+  text: "Có tin chiến sự ở Trung Quốc. Một thương lái lấy bút khoanh lên bản đồ những cảng mà hàng của họ còn đi qua."
+  when: "year >= 1937 && year <= 1941 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_thrift_club
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [ledger]
+  title: "Mỗi tháng một lượt nhận tiền"
+  text: "Một nhóm hàng xóm góp tiền theo lượt. Đến kỳ rút, người cầm sổ đọc tên người nhận rồi để cả nhóm kiểm lại số tiền."
+  when: "year >= 1900 && year <= 1941 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_board_fare
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [stilt_house]
+  title: "Chừa chỗ cho một giỏ trống"
+  text: "Đò còn đúng một khoảng nhỏ. Người giữ đò muốn để chỗ ấy cho người ở bến kế đang mang thêm hàng."
+  when: "year >= 1900 && year <= 1941 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_kapok_cushion
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [hearth]
+  title: "Bông gòn đùn qua đường may"
+  text: "Một góc gối cũ đã bung chỉ. Người vá dùng ngón tay nhét bông trở lại rồi mới đánh dấu chỗ cần khâu."
+  when: "year >= 1900 && year <= 1941 && age >= 55"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_broken_lantern_handle
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [night]
+  title: "Quai đèn bị nóng"
+  text: "Một người đặt đèn xuống ngay khi quai quá nóng để cầm. Bạn nhặt một thanh tre để họ móc vào mang tới cửa."
+  when: "year >= 1900 && year <= 1941 && age >= 6 && age <= 15"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_salt_bag_corner
+  status: draft
+  brief: indonesia/1900-1945
+  once: true
+  scene: [market]
+  title: "Góc bao giữ lại"
+  text: "Người bán cắt lấy góc bao muối đã rách. Họ muốn rút mấy sợi chỉ còn dài để buộc lại miệng bao tiếp theo."
+  when: "year >= 1900 && year <= 1941 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }

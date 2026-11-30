@@ -11,7 +11,11 @@ function pixelAt(frame: IndexedFrame, x: number, y: number): Rgba {
 function differs(a: IndexedFrame, b: IndexedFrame, rows: readonly [number, number] = [0, 360]): number {
   let count = 0;
   for (let i = rows[0] * 640; i < rows[1] * 640; i++) {
-    if (pixelAt(a, i % 640, Math.floor(i / 640)).join() !== pixelAt(b, i % 640, Math.floor(i / 640)).join()) count++;
+    const x = i % 640;
+    const y = Math.floor(i / 640);
+    const left = pixelAt(a, x, y);
+    const right = pixelAt(b, x, y);
+    if (left[0] !== right[0] || left[1] !== right[1] || left[2] !== right[2] || left[3] !== right[3]) count++;
   }
   return count;
 }
@@ -22,7 +26,7 @@ test("the diorama draws the scene vocabulary and falls back for unknown names", 
   expect([frame.width, frame.height, frame.pixels.length]).toEqual([640, 360, 230_400]);
   expect(frame.pixels.every((pixel) => pixel > 0 && pixel < frame.palette.length)).toBe(true);
 
-  for (const setting of ["village", "city", "stilt_house", "western_street", "market"]) {
+  for (const setting of ["village", "city", "stilt_house", "western_street", "indonesian_town", "market"]) {
     const old = composeScene({ kind: "life", setting, era: "old" });
     const modern = composeScene({ kind: "life", setting, era: "modern" });
     expect(differs(old, modern), setting).toBeGreaterThan(0);

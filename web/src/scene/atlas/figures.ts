@@ -4,7 +4,7 @@ import { lookup } from "./pixels";
 
 /** People, Souls and animals for the sơn mài diorama, drawn from shapes so they scale with age and stand in any scene. */
 
-export type Hat = "non" | "khan" | "cap" | "top" | "bowler" | "gat" | "ushanka" | "turban" | "scarf" | "veil" | "official" | "helmet" | "crown" | "horns" | "hood";
+export type Hat = "non" | "khan" | "cap" | "top" | "bowler" | "gat" | "peci" | "ushanka" | "turban" | "scarf" | "veil" | "official" | "helmet" | "crown" | "horns" | "hood";
 export interface Garb {
   top: Material;
   bottom: Material;
@@ -144,6 +144,11 @@ export function hat(p: Paint, kind: Hat, x: number, hcy: number, hr: number, h: 
       }
       return;
     }
+    case "peci": {
+      const height = Math.max(2, Math.round(hr * 0.9));
+      p.poly([[x - hr - 1, crown + 1], [x + hr + 1, crown + 1], [x + hr, crown - height], [x - hr, crown - height]], "hair", "cyl");
+      return;
+    }
     case "gat":
       p.ell(x, crown + 2, hr * 2.15, 1.5, "hair", "sph");
       p.poly([[x - hr / 2, crown - 3], [x + hr / 2, crown - 3], [x + hr * 0.7, crown + 2], [x - hr * 0.7, crown + 2]], "hair", "cyl");
@@ -237,6 +242,10 @@ const costumes: Readonly<Record<string, { male: Garb; female: Garb }>> = {
     male: { top: "blue", bottom: "blue", long: true, belt: "ink", hair: "short", feet: "wood" },
     female: { top: "pink", bottom: "pink", long: true, belt: "gold", hair: "bun", feet: "wood" },
   },
+  indonesian_batik: {
+    male: { top: "wood", bottom: "cloth2", hat: "peci", belt: "gold", hair: "short" },
+    female: { top: "pink", bottom: "wood", skirt: "roof", hair: "bun", belt: "gold" },
+  },
   hanbok: {
     male: { top: "cloth3", bottom: "silver", long: true, hat: "gat", belt: "blue", hair: "bun" },
     female: { top: "pink", bottom: "wood", skirt: "blue", hair: "bun" },
@@ -256,7 +265,7 @@ const costumes: Readonly<Record<string, { male: Garb; female: Garb }>> = {
 };
 const childTops: Readonly<Record<string, Material>> = {
   viet_old: "cloth1", viet_modern: "cloth3", qing: "blue", china_modern: "green", indian: "cloth3", russian: "red",
-  western_old: "wall", western_modern: "thatch", japan_old: "blue", hanbok: "pink", korean_modern: "silver",
+  western_old: "wall", western_modern: "thatch", japan_old: "blue", hanbok: "pink", korean_modern: "silver", indonesian_batik: "roof",
 };
 const plain: { male: Garb; female: Garb } = {
   male: { top: "cloth1", bottom: "cloth2", hair: "short" },
@@ -520,7 +529,7 @@ const workDress: Readonly<Record<string, { old: Garb; modern: Garb }>> = {
 };
 const territoryDye: Readonly<Record<string, Material>> = {
   viet_old: "red", viet_modern: "red", qing: "gold", china_modern: "red", indian: "thatch", russian: "blue",
-  western_old: "wood", western_modern: "blue", japan_old: "ink",
+  western_old: "wood", western_modern: "blue", japan_old: "ink", indonesian_batik: "gold",
 };
 
 export function workGarb(outfit: string, era?: string, costume?: string): Partial<Person> | undefined {

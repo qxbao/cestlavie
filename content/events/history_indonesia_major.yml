@@ -1,0 +1,125 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: hist_indonesia_abolition
+  status: draft
+  brief: indonesia/1850-1900
+  salience: major
+  once: true
+  sensitive: true
+  scene: [indonesian_town, ledger]
+  title: "Tờ cáo thị ở Đông Ấn"
+  text: "Ở vùng Hà Lan trực tiếp cai trị, một cáo thị báo chế độ nô lệ đã bị bãi bỏ. Người đứng chen trước tờ giấy hỏi bao giờ việc đó mới đến làng của họ."
+  when: "year == 1860 && age >= 8"
+  weight: 1
+  choices:
+    - id: read
+      label: "Nghe người biết chữ đọc hết tờ cáo thị"
+      outcomes:
+        - weight: 1
+          text: "Đọc tới cuối, người ấy vẫn chưa tìm thấy tên làng. Bạn nghe họ hẹn sẽ hỏi thêm ở phủ."
+          effects: {knowledge: 2}
+    - id: record
+      label: "Nhớ lấy ngày ghi ở đầu tờ giấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhắc lại ngày cho người bên cạnh. Họ bảo sẽ ghi riêng ngày người nhà thực sự được trở về."
+          effects: {relations: 2}
+
+- id: hist_indonesia_occupation
+  status: draft
+  brief: indonesia/1900-1945
+  salience: major
+  once: true
+  sensitive: true
+  scene: [indonesian_town, rain]
+  title: "Bảng hiệu đổi chữ"
+  text: "Tin quân Hà Lan đầu hàng đến cùng với một loạt lệnh mới của quân Nhật. Người bán gạo gỡ cái bảng cũ xuống, rồi hỏi ai biết đọc tờ lệnh dán ở chợ."
+  when: "year == 1942 && age >= 8"
+  weight: 1
+  choices:
+    - id: read
+      label: "Cùng mọi người tìm người đọc được"
+      outcomes:
+        - weight: 1
+          text: "Người đọc chậm từng đoạn. Đến chỗ nói về việc trưng thu, ai đứng xa cũng nhích lại."
+          effects: {knowledge: 2}
+    - id: leave
+      label: "Rời chợ trước khi đường đông hơn"
+      outcomes:
+        - weight: 1
+          text: "Ra khỏi chợ, bạn thấy lính chặn ở ngã ba. Bạn vòng qua ngõ nhỏ về nhà."
+          effects: {happiness: -2}
+
+- id: hist_indonesia_proclamation
+  status: draft
+  brief: indonesia/1945-1975
+  salience: major
+  once: true
+  scene: [indonesian_town, envelope]
+  title: "Tin tuyên bố độc lập"
+  text: "Tin Sukarno và Mohammad Hatta tuyên bố độc lập được chép ra từng mảnh giấy. Đọc xong một mảnh, người bên cạnh hỏi liệu ngày mai ở đây sẽ do ai cai quản."
+  when: "year == 1945 && age >= 8"
+  weight: 1
+  choices:
+    - id: copy
+      label: "Chép một bản cho người đến sau"
+      outcomes:
+        - weight: 1
+          text: "Bạn giữ nguyên ngày 17 tháng 8 trên đầu tờ giấy. Người nhận đọc lại rồi gấp cất vào túi."
+          effects: {relations: 2}
+    - id: listen
+      label: "Ở lại nghe những tin khác trong ngày"
+      outcomes:
+        - weight: 1
+          text: "Có người kể lễ tuyên bố đã xong. Một người khác vừa đi ngang chốt gác nói lính vẫn còn đứng ở đó."
+          effects: {knowledge: 2}
+
+- id: hist_indonesia_reformasi
+  status: draft
+  brief: indonesia/1975-2000
+  salience: major
+  once: true
+  sensitive: true
+  scene: [indonesian_town, desk]
+  title: "Tin từ chức"
+  text: "Đài phát thanh đưa tin Tổng thống Suharto từ chức. Vài người đang đợi mua gạo đứng yên nghe hết bản tin. Đến lúc hàng nhúc nhích, người bán lại phải đọc giá mới."
+  when: "year == 1998 && age >= 8 && office.id != \"president\""
+  weight: 1
+  choices:
+    - id: talk
+      label: "Ở lại nghe người trong hàng bàn chuyện sắp tới"
+      outcomes:
+        - weight: 1
+          text: "Một người hỏi khi nào được bầu lại. Người khác chỉ mong tuần sau tiền công đuổi kịp giá gạo."
+          effects: {knowledge: 2}
+    - id: bring
+      label: "Nhường chỗ cho người đứng chờ lâu nhất"
+      outcomes:
+        - weight: 1
+          text: "Người ấy cân xong gạo quay lại báo còn bao nhiêu trong bao. Mấy người phía sau thôi chen lên."
+          effects: {relations: 2}
+
+- id: hist_indonesia_aceh_tsunami
+  status: draft
+  brief: indonesia/2000-2025
+  salience: major
+  once: true
+  sensitive: true
+  scene: [indonesian_town, envelope]
+  title: "Danh sách từ Aceh"
+  text: "Sau trận sóng thần ở Aceh, điểm tiếp nhận cứu trợ treo danh sách những nơi còn liên lạc được. Một người dò đi dò lại cùng một dòng tên làng."
+  when: "year == 2004 && age >= 8"
+  weight: 1
+  choices:
+    - id: sort
+      label: "Giúp phân đồ gửi theo nơi nhận"
+      outcomes:
+        - weight: 1
+          text: "Bạn hỏi rõ mỗi thùng sẽ tới đâu rồi mới ghi tên lên nắp. Người phụ trách buộc lại mấy thùng hay bung dây."
+          effects: {relations: 2}
+    - id: check
+      label: "Hỏi danh sách được cập nhật lúc mấy giờ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe người nhận tin nói có làng chưa thể báo về. Bạn ghi giờ cập nhật để khỏi chuyền đi một bản cũ."
+          effects: {knowledge: 2}

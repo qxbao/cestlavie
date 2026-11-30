@@ -1064,3 +1064,25 @@
         - weight: 1
           text: "Người bán nhận ra bạn và chỉ sang chiếc rổ đựng thứ bạn hỏi. Lần này, bạn tự đếm được tiền thừa."
           effects: { relations: 2 }
+
+- id: abroad_first_year_indonesia
+  status: draft
+  title: "Tên con ngõ"
+  text: "Bạn vừa dọn đến. Ở đầu ngõ, người bán hàng chỉ sang lối hẹp hơn và nhắc lại tên đường. Bạn nghe lần này rõ hơn lần trước."
+  when: "false"
+  still: 'facts.migrated == "indonesia"'
+  scene: [indonesian_town, market_stall]
+  weight: 1
+  choices:
+    - id: learn_words
+      label: "Nhờ người bán đọc chậm tên ngõ"
+      outcomes:
+        - weight: 1
+          text: "Bạn nhẩm lại mấy lần. Hôm sau, khi có người hỏi đường, bạn đã chỉ được bằng tên."
+          skills: { scholarship: 2 }
+    - id: meet_neighbours
+      label: "Hỏi xem quanh đây có ai cho thuê chỗ ở dài ngày"
+      outcomes:
+        - weight: 1
+          text: "Người bán chỉ sang căn nhà gần giếng rồi dặn cứ gõ cửa, có người ở nhà."
+          effects: { relations: 2 }
