@@ -23,7 +23,9 @@ type ChoiceEffect struct {
 //	stats (points):                 |E| >= 2 -> ±1, |E| >= 6 -> ±2
 //	money (years of median income): |E| >= 0.05 -> ±1, |E| >= 0.5 -> ±2
 //
-// At most maxHints are kept, strongest first (|E| relative to the mild threshold, ties by key).
+// At most maxHints are kept, strongest first (|E| relative to the mild threshold, ties by key). On a card, a bad
+// outcome of odds hintWorstShare or more that takes a strong amount (stats −6, money −0.5) marks that key as a
+// strong fall whatever the average says, so the stake is seen before the choice (one more hint may then show).
 const (
 	maxHints        = 3
 	hintStatMild    = 2.0
@@ -31,6 +33,8 @@ const (
 	hintMoneyMild   = 0.05
 	hintMoneyStrong = 0.5
 	hintMoneyKey    = "money"
+	// hintWorstShare is the odds from which a bad outcome's heavy loss shows as a strong fall (see outcomeHints).
+	hintWorstShare = 0.15
 )
 
 type hintAcc map[string]float64
@@ -96,7 +100,38 @@ func outcomeHints(env content.Env, outs []content.Outcome) []ChoiceEffect {
 	for i := range outs {
 		acc.add(outs[i].EffectsFor(env.Faith), weights[i]/total)
 	}
-	return acc.hints()
+	hints := acc.hints()
+	// A heavy loss a bad outcome brings at fair odds shows as a strong fall even when the average hides it
+	// (2026-12-01 playtest: "Xung phong lên tuyến đầu" read health −1 while one time in three it cost 14 Health).
+	for i := range outs {
+		if !outs[i].Bad || weights[i]/total < hintWorstShare {
+			continue
+		}
+		e := outs[i].EffectsFor(env.Faith)
+		for _, k := range sortedKeys(e.Stats) { // in key order: a map's order would change the hints on replay
+			if float64(e.Stats[k]) <= -hintStatStrong {
+				hints = markWorst(hints, k)
+			}
+		}
+		if e.Money <= -hintMoneyStrong {
+			hints = markWorst(hints, hintMoneyKey)
+		}
+	}
+	if len(hints) > maxHints+1 {
+		hints = hints[:maxHints+1]
+	}
+	return hints
+}
+
+// markWorst sets the hint of key to a strong fall, adding it when the average left it out.
+func markWorst(hints []ChoiceEffect, key string) []ChoiceEffect {
+	for i := range hints {
+		if hints[i].Key == key {
+			hints[i].Direction = min(hints[i].Direction, -2)
+			return hints
+		}
+	}
+	return append([]ChoiceEffect{{Key: key, Direction: -2}}, hints...)
 }
 
 // effectsHints is the effect hints of a certain effect (an asset, a spend or a quest choice).
