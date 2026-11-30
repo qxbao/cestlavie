@@ -1,0 +1,790 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: hist_indonesia_surabaya_gate
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [indonesian_town]
+  title: "Nơi vừa mở cửa lại"
+  text: "Người từ Surabaya tới kể có phố chỉ mở cửa một lúc mỗi sáng. Người ghi tin hỏi đó là phố nào để có thể nhắn lại cho các nhà đang tìm người."
+  when: "year == 1945 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_surabaya_letters
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [envelope]
+  title: "Thư tìm người thất lạc"
+  text: "Ở một trạm nhận thư, địa chỉ có tên Surabaya được xếp riêng. Một người đứng đợi chỉ xin biết thư đã có nơi chuyển tiếp chưa."
+  when: "year >= 1945 && year <= 1946 && age >= 18 && age <= 65"
+  weight: 1
+  choices:
+    - id: first
+      label: "Giúp ghi lại địa chỉ gửi về"
+      outcomes:
+        - weight: 1
+          text: "Người ấy nhắc thêm tên quận để thư khỏi chuyển nhầm sang một nhà khác."
+          effects: {relations: 2}
+    - id: second
+      label: "Hỏi người coi trạm khi nào có chuyến"
+      outcomes:
+        - weight: 1
+          text: "Bạn tìm được ngày gần nhất còn nhận thư và ghi lại để họ khỏi phải quay lại hỏi."
+          effects: {knowledge: 1}
+
+- id: hist_indonesia_sidestreet_class
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Chỗ học dời sang hiên"
+  text: "Chỗ học chuyển sang nhà khác vì đường hôm nay không qua được. Người dạy đếm lại từng người trước khi bắt đầu."
+  when: "year >= 1945 && year <= 1949 && age >= 6 && age <= 15 && in_school"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_flag_seam
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [hearth]
+  title: "Mép vải đỏ và trắng"
+  text: "Có người muốn treo cờ từ sáng. Người may xin họ đợi qua một đường chỉ nữa, kẻo mưa xuống làm bung cả mép."
+  when: "year >= 1945 && year <= 1949 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_radio_republic
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [night]
+  title: "Giọng đọc qua tiếng rè"
+  text: "Một nhóm người quanh máy thu thanh nghe tin của nền cộng hòa mới. Người đứng ngoài chỉ nghe đoạn cuối và nhờ bạn kể lại."
+  when: "year >= 1945 && year <= 1949 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_ori_note
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [market]
+  title: "Đồng rupiah mới"
+  text: "Người mua đặt tờ tiền của nền cộng hòa lên bàn. Chủ hàng gọi một người khác tới xem rồi mới quyết định trả tiền thừa bằng loại nào."
+  when: "year >= 1946 && year <= 1949 && age >= 18 && age <= 65"
+  weight: 1
+  choices:
+    - id: first
+      label: "Hỏi người bán muốn nhận loại tiền nào"
+      outcomes:
+        - weight: 1
+          text: "Hai bên chốt giá trước khi cân. Người xếp sau làm theo để khỏi mất thêm một lượt hỏi."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Mua ít hơn để khỏi cần trả tiền thừa"
+      outcomes:
+        - weight: 1
+          text: "Người bán cân lại và trả phần gạo dư vào bao. Bạn nhớ để hôm sau mang đúng tiền."
+
+- id: hist_indonesia_ori_bundle
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Hai bó giấy bạc khác nhau"
+  text: "Một hiệu buôn cột hai loại giấy bạc bằng dây khác màu. Họ giải thích có nơi chỉ nhận loại tiền trên bó nhỏ."
+  when: "year >= 1946 && year <= 1949 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_agreement_print
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Đường kẻ trong bản đồ đình chiến"
+  text: "Người in báo chỉ một đường vừa vẽ lên bản đồ. Mấy người đọc giở ra hỏi đường ấy có đi qua ruộng của làng mình không."
+  when: "year >= 1947 && year <= 1949 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_federal_notice
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Tên nước trên công văn"
+  text: "Tên nước trên công văn dài hơn tấm biển cũ. Bạn nghe người đọc giải thích vì sao trên giấy lại có chữ liên bang."
+  when: "year >= 1949 && year <= 1950 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_unitary_stamp
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Con dấu vừa đổi"
+  text: "Người giữ văn thư đổi con dấu trên bàn sau ngày nhà nước thống nhất. Họ nhắc khách giữ giấy đã cấp từ trước để còn đối chiếu."
+  when: "year >= 1950 && year <= 1952 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_bandung_room
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [indonesian_town]
+  title: "Chỗ ngồi cho khách hội nghị"
+  text: "Từ Bandung, người phục vụ gửi về tấm thẻ có tên mấy đoàn đại biểu. Họ kể hôm đầu phải học cách đọc từng tên trước khi xếp chỗ."
+  when: "year == 1955 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_bandung_radio
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [night]
+  title: "Tên nước ở cuối bản tin"
+  text: "Bản tin Hội nghị Á–Phi đọc tên từng đoàn đến Bandung. Người ngồi cạnh lấy một mẩu giấy chép những nước mình chưa từng nghe tới."
+  when: "year == 1955 && age >= 8"
+  weight: 1
+  choices:
+    - id: first
+      label: "Mượn tấm bản đồ để tìm mấy nước ấy"
+      outcomes:
+        - weight: 1
+          text: "Tìm được một nước rồi, bạn chỉ cho người nghe chỗ hai đoàn đã khởi hành."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Giúp chép lại những cái tên còn thiếu"
+      outcomes:
+        - weight: 1
+          text: "Người ấy đọc tên chậm để bạn viết. Hai người giữ tờ giấy đến bản tin hôm sau."
+          effects: {relations: 1}
+
+- id: hist_indonesia_ballot_1955
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Tờ hướng dẫn bỏ phiếu"
+  text: "Một người dán tờ hướng dẫn cạnh bảng tên các đảng. Khách ngoài chợ xin họ chỉ chỗ ghi ngày và giờ trước khi đọc tiếp."
+  when: "year == 1955 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_women_vote
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [market]
+  title: "Giờ mở điểm bỏ phiếu"
+  text: "Hai người buôn hàng bàn xem ai giữ quầy lúc người kia đi bỏ phiếu. Họ viết giờ mở cửa điểm bầu lên mặt sau tờ tính tiền."
+  when: "year == 1955 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_adult_literacy
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Viết tên ở dòng đầu"
+  text: "Người hướng dẫn học buổi tối đề nghị mỗi người tự viết tên. Có người viết chậm tới mức cả phòng đợi mà không thúc."
+  when: "year >= 1950 && year <= 1965 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_health_visit
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [village]
+  title: "Ngày trạm thuốc ghé qua"
+  text: "Người báo tin hẹn trạm thuốc tới làng vào buổi sáng. Mấy nhà rủ nhau kê ghế dưới mái hiên để người đi xa có chỗ ngồi."
+  when: "year >= 1950 && year <= 1975 && age >= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_nationalise_shop
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Bảng tên mới ở trụ sở"
+  text: "Một trụ sở của hãng Hà Lan vừa thay biển. Người đứng chờ làm giấy phải hỏi lại cửa nào còn tiếp khách."
+  when: "year >= 1957 && year <= 1960 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_plantation_payroll
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Lĩnh công ở phòng bên kia"
+  text: "Đơn vị đổi người quản lý. Bạn thấy hàng chờ lương đi nhầm cổng vì chỗ phát hôm nay chuyển sang phòng khác."
+  when: "year >= 1957 && year <= 1960 && age >= 18 && occupation != \"\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_train_tools
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [indonesian_town]
+  title: "Thùng dụng cụ mang xuống ga"
+  text: "Người sửa tàu đem theo cả thùng dụng cụ nhưng quên chiếc chìa nhỏ nhất. Một người tới sau nhấc tay, cho thấy họ đã đem hộ."
+  when: "year >= 1950 && year <= 1975 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_bus_route
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [indonesian_town]
+  title: "Bến xe có thêm trạm"
+  text: "Người bán vé chỉ tờ hành trình mới. Có thêm một trạm, nhưng người đứng trước bạn chỉ hỏi giá về làng mình có đổi không."
+  when: "year >= 1950 && year <= 1975 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_radio_road
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [night]
+  title: "Báo tin bằng loa ngoài sân"
+  text: "Có người kéo dây loa ra khỏi cửa sổ nhà chung. Khi tiếng nói đầu tiên vang lên, trẻ con ngừng chơi để xem ai đang nói."
+  when: "year >= 1950 && year <= 1975 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_cinema_film
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [night]
+  title: "Áp phích in chậm một ngày"
+  text: "Rạp vừa có tấm áp phích mới thì buổi chiếu đã đổi giờ. Người bán vé lấy bút đậm viết lại con số ở góc."
+  when: "year >= 1950 && year <= 1975 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_geography_school
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Bản đồ nhiều đảo"
+  text: "Giấy bản đồ cuộn mãi ở một góc. Bạn giữ mép cho người dạy chỉ hết đường biển từ Sumatra tới phía đông."
+  when: "year >= 1950 && year <= 1975 && age >= 6 && age <= 15 && in_school"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_literacy_sort
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Tờ báo chữ to"
+  text: "Một người mang tờ báo có chữ lớn ra chỗ sáng. Họ vừa đọc vừa dùng ngón tay gạt cái bóng của chính mình."
+  when: "year >= 1950 && year <= 1975 && age >= 55"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_rubber_coop
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Đem mủ đến cân chung"
+  text: "Người phụ trách hợp tác xã đưa cả bảng cân tới cho các nhà xem. Một thùng nhẹ bất thường, người giữ sổ nhờ người mang nó cân thử lần nữa."
+  when: "year >= 1950 && year <= 1975 && age >= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_dry_rice_new_seed
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [village]
+  title: "Khoảnh ruộng thử giống"
+  text: "Một hộ lấy dây đánh dấu khoảnh gieo giống mới. Họ muốn đợi gặt xong rồi mới bảo các nhà khác nên dùng hay không."
+  when: "year >= 1967 && year <= 1975 && age >= 15 && residence == \"rural\""
+  weight: 1
+  choices:
+    - id: first
+      label: "Ghi lượng thóc của từng khoảnh"
+      outcomes:
+        - weight: 1
+          text: "Sổ ghi còn chừa chỗ cho tiền giống và phân. Hai bên hẹn sẽ so đủ trước khi tính lời."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Đợi đến cuối vụ mới góp ý"
+      outcomes:
+        - weight: 1
+          text: "Người ở ruộng bên cạnh chỉ cho bạn đoạn thường bị thiếu nước, nơi kết quả có thể khác."
+
+- id: hist_indonesia_fertilizer_coop
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Bao phân chưa đưa đủ"
+  text: "Xe chở phân tới thiếu một bao so với sổ. Người phụ trách để riêng số đã nhận, chờ đọc tên người nào đến lượt trước."
+  when: "year >= 1967 && year <= 1975 && age >= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_rice_pest_guide
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [village]
+  title: "Chiếc lá mang tới buổi họp"
+  text: "Người hướng dẫn đặt chiếc lá đã được mang từ ruộng tới sát tờ tranh. Một người làm ruộng nhìn kỹ mặt dưới rồi hỏi cách nhận ra vết mới."
+  when: "year >= 1950 && year <= 1975 && age >= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_bill_1965
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [market]
+  title: "Tính lại khoản tiền thừa"
+  text: "Sau đợt đổi tiền, người bán gạch bớt những số không trên bảng giá. Họ đếm lại tiền thừa hai lần mới dám đưa tay ra."
+  when: "year >= 1965 && year <= 1967 && age >= 18 && age <= 65"
+  weight: 1
+  choices:
+    - id: first
+      label: "Yêu cầu tính theo một đơn vị từ đầu"
+      outcomes:
+        - weight: 1
+          text: "Bạn và người bán viết lại phép tính rồi tìm ra khoản lệch nhỏ."
+          effects: {knowledge: 2}
+    - id: second
+      label: "Đợi họ ghi lại bảng giá trước"
+      outcomes:
+        - weight: 1
+          text: "Người bán treo bảng lên thấp hơn để ai xếp hàng cũng nhìn thấy."
+          effects: {relations: 1}
+
+- id: hist_indonesia_cash_wages
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Tờ tiền công vừa nhận"
+  text: "Bạn đọc số tiền công trên giấy. Một quầy gần cửa đã thay giá sáng nay và chuẩn bị đổi lần nữa."
+  when: "year >= 1965 && year <= 1967 && age >= 18 && occupation != \"\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_black_tea
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [market_stall]
+  title: "Gói trà nhỏ hơn"
+  text: "Người bán đặt hai gói trà cạnh nhau. Gói mới ít hơn, còn giá họ đọc lên nghe y như lần trước."
+  when: "year >= 1960 && year <= 1967 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_price_board
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [market]
+  title: "Chỗ trống trên bảng giá"
+  text: "Người bán để trống một dòng vì chưa biết chuyến hàng sau tính giá thế nào. Khách thường mua chịu đứng lại hỏi riêng."
+  when: "year >= 1964 && year <= 1967 && age >= 12 && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_raid_absence
+  status: draft
+  sensitive: true
+  brief: indonesia/1945-1975
+  once: true
+  scene: [envelope]
+  title: "Tên bị bỏ trống trong danh sách"
+  text: "Sau đợt bắt giữ, người ghi sổ xóm để trống mấy dòng vì chưa biết những người ấy ở đâu. Ngoài cửa có người đã quay lại hỏi lần thứ ba."
+  when: "year >= 1965 && year <= 1967 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_detention_form
+  status: draft
+  sensitive: true
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Đơn hỏi tin người bị giữ"
+  text: "Một nhà không biết gửi đơn hỏi tin đến cơ quan nào. Các giấy họ mang theo đều được trả lại vì thiếu tên nơi giam."
+  when: "year >= 1965 && year <= 1968 && age >= 18 && age <= 65"
+  weight: 1
+  choices:
+    - id: first
+      label: "Giúp chép từng lần đã nộp đơn"
+      outcomes:
+        - weight: 1
+          text: "Người giữ giấy nhờ bạn ghi thêm ngày. Ít nhất họ có thể chỉ ra đã hỏi ở những đâu."
+          effects: {relations: 2}
+    - id: second
+      label: "Hỏi nơi nào còn nhận đơn"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi lại một địa chỉ đã được xác nhận, kèm giờ nơi đó mở cửa."
+          effects: {knowledge: 1}
+
+- id: hist_indonesia_quiet_room
+  status: draft
+  sensitive: true
+  brief: indonesia/1945-1975
+  once: true
+  scene: [night]
+  title: "Cuộc chuyện trò dừng giữa câu"
+  text: "Một người nhìn ra cửa rồi hạ giọng khi nhắc đến một người bị bắt. Ai đó rót thêm nước để kéo dài khoảng lặng."
+  when: "year >= 1965 && year <= 1968 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_lease_land
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Bờ ruộng vẽ khác trên giấy"
+  text: "Người kê khai mở tờ sơ đồ đất cho cả xóm xem. Có người chỉ đúng một góc ruộng, hỏi vì sao khoảnh mình đang cấy lại đứng tên người khác."
+  when: "year >= 1960 && year <= 1965 && age >= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_volunteer_bandage
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [hearth]
+  title: "Cuộn băng gửi đi"
+  text: "Có người dọn bàn để gói băng vải cho nơi tiếp nhận người bị thương. Họ cắt ngắn dây buộc vì hộp phải mở bằng một tay."
+  when: "year >= 1945 && year <= 1949 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_coastal_border_news
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [stilt_house]
+  title: "Chuyến tàu đổi giờ rời bến"
+  text: "Bản tin về căng thẳng với Malaysia làm nhiều người hỏi lại lịch tàu. Người trông bến sửa giờ lên đường ngay trên tấm bảng ướt."
+  when: "year >= 1963 && year <= 1966 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_asean_radio
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [night]
+  title: "Năm nước trong bản tin"
+  text: "Bản tin đọc tên năm nước vừa ký tuyên bố lập một hiệp hội. Một người bỏ dở việc rót trà, quay lại hỏi tên nước thứ tư."
+  when: "year >= 1967 && year <= 1975 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_port_shift_rules
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [stilt_house]
+  title: "Danh sách ca dán ngoài kho"
+  text: "Các kiện hàng mới tới làm giờ đổi ca ở bến thay đổi. Bạn thấy người coi kho gạch tên những ai đã báo không thể ở lại."
+  when: "year >= 1967 && year <= 1975 && age >= 18 && occupation != \"\" && residence == \"urban\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_tin_export_tag
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [market]
+  title: "Thùng hàng ghi nơi đến"
+  text: "Một người đóng thùng viết tên bến nước ngoài cho khỏi nhầm. Họ xin người biết chữ kiểm lại trước khi đóng nắp."
+  when: "year >= 1967 && year <= 1975 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_factory_shift
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [ledger]
+  title: "Ngày vào xưởng trước giờ còi"
+  text: "Hàng người tới xưởng sớm, nhưng còi chưa reo. Người gác cho mấy người đứng sát đường vào trong mái để khỏi cản xe."
+  when: "year >= 1967 && year <= 1975 && age >= 18 && occupation != \"\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_sewing_factory
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [hearth]
+  title: "Chỉ đứt lúc máy vừa chạy"
+  text: "Một người xin dừng máy để đổi cuộn chỉ. Họ giữ lại cả đoạn vừa đứt để thợ máy xem vì sao mắc."
+  when: "year >= 1967 && year <= 1975 && age >= 18 && occupation != \"\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_school_inpres_plot
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Cọc góc sân trường"
+  text: "Người đo đất đánh dấu sân ngôi trường tiểu học sắp xây. Một nhóm người góp ý mở cổng về phía ít xe qua."
+  when: "year >= 1973 && year <= 1975 && age >= 15 && residence == \"rural\""
+  weight: 1
+  choices:
+    - id: first
+      label: "Đi thử đường từ xóm tới cổng mới"
+      outcomes:
+        - weight: 1
+          text: "Bạn chỉ ra một chỗ nước tụ mỗi mùa mưa. Người đo thêm đoạn rãnh vào bản vẽ."
+          effects: {knowledge: 1}
+    - id: second
+      label: "Nhờ mấy nhà ở phía xa góp lời"
+      outcomes:
+        - weight: 1
+          text: "Họ đến kịp lúc còn sửa được hướng mở cổng."
+          effects: {relations: 2}
+
+- id: hist_indonesia_school_new_seats
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Ghế mới còn thơm gỗ"
+  text: "Một dãy ghế đã đủ chỗ cho người đến muộn. Bạn sờ mặt bàn, thấy chỗ đinh vừa được đóng còn nhô lên."
+  when: "year >= 1973 && year <= 1975 && age >= 6 && age <= 15 && in_school"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_health_growing_chart
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Đường chì trên phiếu cân"
+  text: "Ở trạm y tế, người phụ trách nối hai dấu chì bằng một nét. Có người xin giải thích xem tại sao đường phải đi lên."
+  when: "year >= 1960 && year <= 1975 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_radio_repair_cap
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [hearth]
+  title: "Ốc nhỏ lăn qua mặt bàn"
+  text: "Thợ sửa máy thu thanh đặt ốc vào chiếc nắp chai. Một con lăn ra, bạn kịp chặn bằng mép tờ báo."
+  when: "year >= 1950 && year <= 1975 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_lamp_battery
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [night]
+  title: "Pin cũ để riêng"
+  text: "Người bán thử từng viên pin trước khi giao. Họ phân đôi chỗ pin cũ và pin mới bằng một mẩu phấn trên bàn."
+  when: "year >= 1950 && year <= 1975 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_mosque_shared_food
+  status: draft
+  sensitive: true
+  brief: indonesia/1945-1975
+  once: true
+  scene: [hearth]
+  title: "Chỗ để mâm cơm chung"
+  text: "Người mang cơm xoay mâm để ai đi qua cũng có thể lấy. Một người đặt thêm mấy cái bát cạnh thềm."
+  when: "year >= 1950 && year <= 1975 && age >= 12 && faith == \"muslim\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_bali_paddy_timetable
+  status: draft
+  sensitive: true
+  brief: indonesia/1945-1975
+  once: true
+  scene: [village]
+  title: "Ngày họp chia nước"
+  text: "Người đứng đầu nhóm dùng đá chặn tờ lịch chia nước. Hai nhà muốn đổi lượt, cùng bước lên chỉ vào một ô."
+  when: "year >= 1950 && year <= 1975 && age >= 12 && faith == \"hindu\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_bali_procession
+  status: draft
+  sensitive: true
+  brief: indonesia/1945-1975
+  once: true
+  scene: [altar]
+  title: "Lối cho đoàn người qua"
+  text: "Người trước cổng đền nhắc dồn xe sang một bên, chừa lối cho những người mang lễ. Bạn thấy họ đặt một giỏ trống ở góc để đánh dấu."
+  when: "year >= 1950 && year <= 1975 && age >= 12 && faith == \"hindu\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_batik_union_pay
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [hearth]
+  title: "Tiền công theo tấm"
+  text: "Một người ghi được mấy tấm vải đã nhuộm đem về tính lại tiền công. Họ để chỗ cho những tấm phải làm lại."
+  when: "year >= 1945 && year <= 1975 && age >= 14 && age <= 29"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_empty_harbour
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [stilt_house]
+  title: "Mép gỗ lên nước"
+  text: "Bạn đứng ở mép bến và thấy gỗ đã mòn ở chỗ người đi lại nhiều nhất. Một người kể bao lần họ đã xin thay tấm ấy."
+  when: "year >= 1945 && year <= 1975 && age >= 55"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_oil_lamp_rain
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [rain]
+  title: "Ngọn đèn dưới mái dột"
+  text: "Có người kéo đèn xa khỏi vệt nước nhỏ giọt. Hai bàn đang ăn dịch lại gần nhau vì chỉ còn một phía đủ sáng."
+  when: "year >= 1945 && year <= 1975 && age >= 8"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_household_arisan
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [hearth]
+  title: "Bốc tên nhận khoản góp"
+  text: "Đến lượt mở ống giấy, người giữ sổ nhờ một người khác rút để cả nhà thấy rõ. Cái tên xổ ra khiến vài người quay sang chúc mừng."
+  when: "year >= 1945 && year <= 1975 && age >= 18 && age <= 65"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_child_cinema_board
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [indonesian_town]
+  title: "Tờ tranh trước cửa rạp"
+  text: "Bọn trẻ đứng xem tranh trước cửa rạp, đứa nào cũng chỉ một nhân vật khác nhau. Người quét sân phải đi vòng qua chúng."
+  when: "year >= 1950 && year <= 1975 && age >= 6 && age <= 15"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_polyclinic_queue
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [desk]
+  title: "Đổi ghế cho người đau chân"
+  text: "Người trông phiếu nhờ những ai còn đứng được nhích sang bên. Một chỗ trống vừa mở đã có người đỡ khách đau chân ngồi xuống."
+  when: "year >= 1950 && year <= 1975 && age >= 55"
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_road_mud
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [rain]
+  title: "Đá đổ ở đoạn lún"
+  text: "Xe chở đá đổ đúng vào đoạn đường bùn sâu. Một người lấy cành cây gạt đá sang chỗ bánh xe hay rơi."
+  when: "year >= 1950 && year <= 1975 && age >= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
+
+- id: hist_indonesia_rice_mill_return
+  status: draft
+  brief: indonesia/1945-1975
+  once: true
+  scene: [market]
+  title: "Gạo lấy lại sau buổi xay"
+  text: "Người đem thóc tới nhận gạo và cám đựng riêng. Họ kiểm dây buộc hai bao trước khi gánh về."
+  when: "year >= 1950 && year <= 1975 && age >= 15 && residence == \"rural\""
+  weight: 1
+  outcomes:
+    - { weight: 1 }
