@@ -69,23 +69,24 @@ polities:
   # Politburo and the high command serve past the age at which the cadres below them go (Đỗ Mười became General
   # Secretary at 74, Nguyễn Phú Trọng served to 80), so a cadre who reaches the province by about 50 can still climb.
   - polity: srv
+    follows: [drv] # 1976: the cadres and officers of the North kept their posts in the reunified state
     way: appointment
     retire: 65
     politics:
       - { id: district_chair, title: Chủ tịch huyện, pay: 1.5, min_years: 0, price: 1.0 }
       - { id: department_director, title: Giám đốc sở, pay: 1.8, min_years: 2 }
       - { id: province_chair, title: Chủ tịch tỉnh, pay: 2.2, min_years: 2 }
-      - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.5, min_years: 2, retire: 70 }
+      - { id: province_secretary, title: Bí thư tỉnh ủy, pay: 2.5, min_years: 2, retire: 70, was: [deputy_minister] }
       - { id: minister, title: Bộ trưởng, pay: 3.0, min_years: 2, retire: 75 }
       - { id: politburo, title: Ủy viên Bộ Chính trị, pay: 3.3, min_years: 2, retire: 75 }
       - { id: prime_minister, title: Thủ tướng, pay: 3.6, min_years: 2, retire: 75 }
       - { id: state_president, title: Chủ tịch nước, pay: 3.6, min_years: 2, retire: 80 }
-      - { id: general_secretary, title: Tổng Bí thư, pay: 4.0, min_years: 2, retire: 80 }
+      - { id: general_secretary, title: Tổng Bí thư, pay: 4.0, min_years: 2, retire: 80, was: [party_head] }
     army:
       - { id: colonel, title: Đại tá, pay: 1.6, min_years: 0, price: 1.0 }
       - { id: major_general, title: Thiếu tướng, pay: 2.0, min_years: 3 }
       - { id: lieutenant_general, title: Trung tướng, pay: 2.4, min_years: 3, retire: 68 }
-      - { id: chief_of_staff, title: Thượng tướng · Tổng Tham mưu trưởng, pay: 2.8, min_years: 3, retire: 70 }
+      - { id: chief_of_staff, title: Thượng tướng · Tổng Tham mưu trưởng, pay: 2.8, min_years: 3, retire: 70, was: [senior_general] }
       - { id: defence_minister, title: Đại tướng · Bộ trưởng Bộ Quốc phòng, pay: 3.2, min_years: 2, retire: 75 }
     crossings:
       - { from: defence_minister, to: state_president }

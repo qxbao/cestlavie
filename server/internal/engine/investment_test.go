@@ -23,7 +23,7 @@ func TestLifeInvestmentReplay(t *testing.T) {
 	})
 	c.Investment.Spends = append(c.Investment.Spends, content.Spend{ID: "test_move", Title: "Chuyển vào Nam", Price: .01, MoveTo: "vietnam_south", MaxPerYear: 1})
 	birth := engine.Birth{Year: 1984, Territory: "vietnam_north"}
-	const seed = 5
+	const seed = 4
 	life, err := engine.Start(c, seed, birth)
 	if err != nil {
 		t.Fatal(err)

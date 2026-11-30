@@ -131,6 +131,15 @@ type investment struct {
 type ownedAsset struct {
 	def   content.Asset
 	value float64
+	terr  *content.Territory // where it stands: land and buildings keep that place's prices after an emigration
+}
+
+// assetMedian is the median income of the place an asset stands in this year (the Life's own when it lives there).
+func (l *Life) assetMedian(a *ownedAsset) float64 {
+	if a.terr == nil || a.terr == l.terr {
+		return l.market.medianIncome
+	}
+	return economyAt(a.terr, l.year, l.worldLine).market().medianIncome
 }
 
 type ownedBusiness struct {
@@ -288,7 +297,7 @@ func (l *Life) chooseInvestment(action string) ([]Entry, error) {
 			if price > l.money.Savings {
 				break
 			}
-			l.investment.assets = append(l.investment.assets, ownedAsset{def, price})
+			l.investment.assets = append(l.investment.assets, ownedAsset{def, price, l.terr})
 			if l.investment.ownedAssets == nil {
 				l.investment.ownedAssets = make(map[string]bool)
 			}
@@ -323,7 +332,7 @@ func (l *Life) chooseInvestment(action string) ([]Entry, error) {
 			price := def.PriceAt(l.market.medianIncome)
 			l.money.Debt = price
 			l.loan = l.newLoan(lender, l.money.Year+l.c.Life.Debt.Term)
-			l.investment.assets = append(l.investment.assets, ownedAsset{def, price})
+			l.investment.assets = append(l.investment.assets, ownedAsset{def, price, l.terr})
 			if l.investment.ownedAssets == nil {
 				l.investment.ownedAssets = make(map[string]bool)
 			}
@@ -383,6 +392,17 @@ func (l *Life) businessLender() *content.Lender {
 	debt := l.c.Life.Debt
 	if debt == nil || l.money.Debt != 0 || l.pendingDebt != "" || l.locked(l.money.Year) {
 		return nil
+	}
+	// A pledge goes to the cheapest secured lender of the year (a bank from 1880): a mortgage on an office tower is
+	// not a loan from the family (2026-11-30 playtest).
+	var pick *content.Lender
+	for i := range debt.Lenders {
+		if lender := &debt.Lenders[i]; lender.Secured && lenderInYear(*lender, l.money.Year) && (pick == nil || lender.Rate < pick.Rate) {
+			pick = lender
+		}
+	}
+	if pick != nil {
+		return pick
 	}
 	for i := range debt.Lenders {
 		if lenderInYear(debt.Lenders[i], l.money.Year) {
@@ -629,7 +649,7 @@ func (l *Life) advanceInvestments() []Entry {
 	l.applyFactUpkeep()
 	for i := range inv.assets {
 		if a := &inv.assets[i]; a.def.Appreciates && a.def.RealPrice == 0 && median > 0 {
-			if delta := a.def.Price*median - a.value; delta != 0 { // the asset's worth follows incomes; the cash stays
+			if delta := a.def.Price*l.assetMedian(a) - a.value; delta != 0 { // the asset's worth follows incomes; the cash stays
 				a.value += delta
 				inv.value += delta
 				l.changeMoney(delta)
@@ -639,9 +659,10 @@ func (l *Life) advanceInvestments() []Entry {
 	if e, ok := l.idleSavingsNudge(); ok {
 		entries = append(entries, e)
 	}
-	for _, asset := range inv.assets {
-		// RealUpkeep is in real money already; relative upkeep scales with the median income.
-		l.money.YearlyIncome += (asset.def.Yield-asset.def.Upkeep+asset.def.Effects.Money)*median - asset.def.RealUpkeep
+	for i := range inv.assets {
+		// RealUpkeep is in real money already; relative upkeep and rent scale with the median income of the place.
+		asset := &inv.assets[i]
+		l.money.YearlyIncome += (asset.def.Yield-asset.def.Upkeep+asset.def.Effects.Money)*l.assetMedian(asset) - asset.def.RealUpkeep
 		for stat, delta := range asset.def.Effects.Stats {
 			l.apply(stat, delta)
 		}

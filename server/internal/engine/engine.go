@@ -662,11 +662,16 @@ func (l *Life) stepYearRaw() Year {
 	// The year's card is decided before its Moments are drawn, so a year that ends on a decision counts as busy
 	// (repetition control, life.yml `repetition.busy`).
 	var debtStop, jobStop *Decision
-	if l.money.Debt > 0 {
+	// A defining event of the year takes it before a debt or a job offer, which come back the year after: a major
+	// card often holds for one year only (the June 1987 marches), and a debt card would lose it for good.
+	majorDue := l.majorDue()
+	if l.money.Debt > 0 && !majorDue {
 		debtStop = l.debtCard()
 	}
 	var ev *content.Event
-	if debtStop == nil {
+	if majorDue {
+		ev = l.pickEvent()
+	} else if debtStop == nil {
 		var missed []Entry
 		if jobStop, missed = l.jobOfferCard(); jobStop == nil {
 			y.Entries = append(y.Entries, missed...)
@@ -896,6 +901,21 @@ func (l *Life) drawable(e *content.Event, env any, jobID, place string) bool {
 	}
 	ok, err := e.Eligible(env)
 	return err == nil && ok
+}
+
+// majorDue reports whether a defining event can be drawn this year, without drawing from the RNG.
+func (l *Life) majorDue() bool {
+	jobID := ""
+	if l.work.job != nil {
+		jobID = l.work.job.ID
+	}
+	var env any = l.env()
+	for _, e := range l.c.Majors() {
+		if l.drawable(e, env, jobID, "") {
+			return true
+		}
+	}
+	return false
 }
 
 // pickMajor draws among the eligible major cards (Salience "major") by weight, nil when none is eligible this year.

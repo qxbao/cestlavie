@@ -93,6 +93,9 @@ type Lender struct {
 	Rate  float64 `yaml:"rate"`
 	// CapFactor scales the credit cap for this lender (0 = 1): the lender of last resort asks fewer questions.
 	CapFactor float64 `yaml:"cap_factor"`
+	// Secured marks a lender that finances against a pledge (an asset bought on credit, a business expanded on a
+	// loan): of those open in the year the cheapest lends; the first open lender only when none is.
+	Secured bool `yaml:"secured"`
 }
 
 type Default struct {

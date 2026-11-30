@@ -80,17 +80,18 @@ type Env struct {
 	GDP             float64         `expr:"gdp"`  // Territory–year GDP per capita (thousand international dollars)
 	Gini            float64         `expr:"gini"` // Territory–year income inequality, 0–1
 	Faith           string          `expr:"faith"`
-	Branch          string          `expr:"branch"`   // the denomination within the Faith ("" if it has none)
-	Memory          int             `expr:"memory"`   // past-life memory carried into the Life (an Anomaly needs some)
-	Familiar        int             `expr:"familiar"` // the player's other Souls a familiar stranger can come from (an Anomaly needs one)
-	Realm           string          `expr:"realm"`    // the Realm of the Afterlife ("" in a Life)
-	Soul            map[string]int  `expr:"soul"`     // Cosmology stats by id, in the Afterlife
-	Role            string          `expr:"role"`     // the Afterlife Role held ("" if none)
-	Rank            string          `expr:"rank"`     // the rank id in that Role
-	Imprint         map[string]bool `expr:"imprint"`  // the Imprints the Soul holds (imprint.<id>)
-	Peak            int             `expr:"peak"`     // the highest rank number (1 = bottom) reached this Afterlife, 0 without a Role
-	Kalpa           int             `expr:"kalpa"`    // the Soul's Kalpa (1 = the first; an Anomaly of a former Kalpa needs more)
-	Unrest          float64         `expr:"unrest"`   // unrest the World Line adds to the Territory–year (0 without a scenario)
+	Branch          string          `expr:"branch"`     // the denomination within the Faith ("" if it has none)
+	Memory          int             `expr:"memory"`     // past-life memory carried into the Life (an Anomaly needs some)
+	Familiar        int             `expr:"familiar"`   // the player's other Souls a familiar stranger can come from (an Anomaly needs one)
+	Realm           string          `expr:"realm"`      // the Realm of the Afterlife ("" in a Life)
+	Soul            map[string]int  `expr:"soul"`       // Cosmology stats by id, in the Afterlife
+	Remembered      bool            `expr:"remembered"` // in the Afterlife: a living spouse or descendant still keeps the altar
+	Role            string          `expr:"role"`       // the Afterlife Role held ("" if none)
+	Rank            string          `expr:"rank"`       // the rank id in that Role
+	Imprint         map[string]bool `expr:"imprint"`    // the Imprints the Soul holds (imprint.<id>)
+	Peak            int             `expr:"peak"`       // the highest rank number (1 = bottom) reached this Afterlife, 0 without a Role
+	Kalpa           int             `expr:"kalpa"`      // the Soul's Kalpa (1 = the first; an Anomaly of a former Kalpa needs more)
+	Unrest          float64         `expr:"unrest"`     // unrest the World Line adds to the Territory–year (0 without a scenario)
 	Occupation      string          `expr:"occupation"`
 	OccupationYears int             `expr:"occupation_years"`
 	Credentials     map[string]bool `expr:"credentials"` // held Credentials, true where recognised in the Territory and year
