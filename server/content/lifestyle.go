@@ -67,6 +67,7 @@ func (b *Bundle) checkLifestyle(bad func(error), checkID func(kind, id, title st
 		!(0 < r.ShrinkRecovery && r.ShrinkRecovery <= 1) || !positiveFinite(r.ShrinkClosure) || !(r.ShrinkFrom > 1) ||
 		!(0 <= r.ExpandRefund && r.ExpandRefund <= 1) || !positiveFinite(r.ProfitMultiple) ||
 		len(r.Expanded) == 0 || len(r.ExpandedShort) == 0 || len(r.Shrunk) == 0 || len(r.ForcedShrink) == 0 ||
+		r.Failure.Debt < 0 || r.Failure.DebtText == "" || len(r.Failure.Bankrupt) == 0 || !(0 <= r.Layoff.Odds && r.Layoff.Odds <= 1) || len(r.Layoff.Lines) == 0 ||
 		len(r.ClosedAfter.Good) == 0 || len(r.ClosedAfter.Hard) == 0 || len(r.ClosedAfter.Plain) == 0 || r.RefundText == "" ||
 		r.Locked.ScaledThisYear == "" || r.Locked.NoSavings == "" || r.Locked.Smallest == "" || r.Locked.Pledged == "" ||
 		r.Locked.NoLender == "" || r.Locked.StakesFull == "" || !ventureValid(&r.Venture) ||

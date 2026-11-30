@@ -10,6 +10,7 @@ import { ShareLifeButton } from "../ShareLifeButton";
 import { CycleMap } from "../CycleMap";
 import { FactsPanel, HistoryNotesSwitch, LifeMap, SidePanelLayout, SurvivalCurve } from "../SidePanels";
 import { SpendDialog } from "../SpendDialog";
+import { BusinessDialog } from "../BusinessDialog";
 import type { LifeRun } from "../useLifeRun";
 import { DeedsPanel, RealmStatBars, LegacyPanel, SkillBars, StatBars } from "./bars";
 import { DecisionCard, Scene } from "./DecisionCard";
@@ -241,7 +242,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
             )}
             {investments && ((investments.businesses ?? []).length > 0 || (investments.options ?? []).some((option) => option.plan)) && (
               <BusinessCard businesses={investments.businesses ?? []} maxStakes={investments.maxStakes} unit={moneyUnit}
-                factor={nominalFactor(money)} busy={run.busy || !!investmentCard} onAction={run.spend} />
+                factor={nominalFactor(money)} busy={run.busy || !!investmentCard || run.skipping} onOpen={run.openBusiness} />
             )}
           </div>
           <div className={pane(inAfterlife ? "soul" : "self")}>
@@ -288,6 +289,21 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
         {run.spendingError && !run.spendingOpen && <Notice floating>{vi.money.spendError}</Notice>}
       </main>
       <TabBar tabs={tabs} active={active} onSelect={setTab} />
+      {online && run.businessOpen && investments && (
+        <BusinessDialog
+          businesses={investments.businesses ?? []}
+          maxStakes={investments.maxStakes}
+          unit={moneyUnit}
+          factor={nominalFactor(money)}
+          saved={money?.savings?.nominal ?? 0}
+          explore={(investments.options ?? []).find((option) => option.id === "explore_business")}
+          outcome={run.spendOutcome}
+          busy={run.busy}
+          error={run.spendingError}
+          onAction={run.spend}
+          onClose={run.closeBusiness}
+        />
+      )}
       {online && run.spendingOpen && (
         <SpendDialog
           unit={wallet?.name || money?.currencyUnit || money?.currencySymbol || ""}

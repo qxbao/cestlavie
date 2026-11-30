@@ -200,12 +200,12 @@ business_rules:
   experience_cut: 0.4
   skill_cut: 0.3
   education_cut: 0.2
-  staff_wage: 0.3
+  staff_wage: 0.4
   staff_capacity: 0.75
   staff_per_scale: 2
   hire_scale: 1.5
   expand_factor: 1.5
-  expand_cost: 3 # per unit of Scale added, in the type's opening price (of today's median income)
+  expand_cost: 5 # per unit of Scale added, in the type's opening price (of today's median income)
   expand_max: 12 # past a leading firm only a Venture's leaps and Funding rounds make it grow
   expand_shortfall: 0.15
   shrink_recovery: 0.5
@@ -216,7 +216,7 @@ business_rules:
   profit_smoothing: 0.25
   scale_value: 1
   limited_from: 3
-  part_time: 0.6
+  part_time: 0.5
   sell_rate: 0.85
   close_recovery: 0.3
   small_sale_rate: 0.4
@@ -272,6 +272,21 @@ business_rules:
       - "Một đối thủ lớn mở ngay trong vùng, {title} mất dần khách và phải đóng cửa."
       - "Chủ nhà đòi lại mặt bằng, {title} không tìm được chỗ mới nên phải đóng cửa."
   refund_text: "Một phần tiền vừa bỏ ra mở rộng được trả lại."
+  # 2026-11-30: a failed business left its owner free of every debt, so opening one was a safe bet. A shop that
+  # closes leaves debts to suppliers, the landlord and the workers (debt x Scale x the type's opening price); a large
+  # business that fails twice in a row is bankrupt.
+  failure:
+    debt: 0.5
+    debt_text: "Bạn còn nợ tiền hàng, tiền mặt bằng và tiền công chưa trả; chủ nợ tìm đến tận nhà."
+    bankrupt:
+      - "{title} phá sản: hai năm liền không gượng dậy được, chủ nợ kéo đến đòi và tòa cho xiết toàn bộ cơ sở."
+      - "Ngân hàng cắt hạn mức, nhà cung cấp ngừng giao hàng: {title} tuyên bố phá sản, những gì còn lại về tay chủ nợ."
+  # In a recession a business that is not a leading firm may have to lay off staff.
+  layoff:
+    odds: 0.3
+    lines:
+      - "Kinh tế đi xuống, đơn hàng của {title} giảm mạnh: bạn phải cắt giảm nhân sự và trả bớt mặt bằng."
+      - "Suy thoái kéo dài, {title} cho một phần người làm nghỉ việc để cầm cự qua năm."
   locked:
     scaled_this_year: "Năm nay đã mở rộng hoặc thu hẹp rồi."
     too_large: "Cơ nghiệp đã lớn tới mức bỏ thêm vốn cũng không lớn thêm được nữa."

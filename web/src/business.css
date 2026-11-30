@@ -1,0 +1,81 @@
+/* "Quản lý cơ nghiệp" (BusinessDialog): the Spend dialog's modal language, wider, with a list and a detail pane. */
+/* Wider and taller than the Spend dialog: a list beside a detail pane needs the room. */
+.spend-dialog.biz-dialog { width: min(68rem, calc(100vw - 1rem)); max-width: none; }
+@media (min-width: 768px) { .spend-dialog.biz-dialog[open] { height: min(52rem, calc(100dvh - 2rem)); } }
+
+.biz-summary {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+@media (min-width: 640px) { .biz-summary { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.biz-summary > div {
+  border-radius: 12px; padding: 0.5rem 0.75rem;
+  background: color-mix(in srgb, var(--skin-fg) 5%, transparent);
+}
+.biz-summary dt { font-size: 0.75rem; color: var(--skin-fg-2); }
+.biz-summary dd { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+
+/* A phone shows the businesses as a row of tabs above the detail; a wide screen as a column beside it. */
+.biz-layout { display: grid; gap: 1rem; }
+.biz-list { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.25rem; scrollbar-width: thin; }
+@media (min-width: 768px) {
+  .biz-layout { grid-template-columns: 15rem minmax(0, 1fr); align-items: start; }
+  .biz-list { flex-direction: column; overflow: visible; position: sticky; top: 0; }
+}
+.biz-tab {
+  flex: none; width: 12rem; text-align: left; border-radius: 12px; padding: 0.625rem 0.75rem;
+  border: 1px solid color-mix(in srgb, var(--skin-fg) 14%, transparent);
+  transition: background-color 160ms ease, border-color 160ms ease;
+}
+@media (min-width: 768px) { .biz-tab { width: auto; } }
+.biz-tab:hover { background: color-mix(in srgb, var(--skin-fg) 6%, transparent); }
+.biz-tab[aria-selected="true"] { border-color: var(--skin-accent); background: color-mix(in srgb, var(--skin-accent) 12%, transparent); }
+
+.biz-tag {
+  display: inline-block; border-radius: 999px; padding: 0.125rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--skin-fg) 20%, transparent);
+}
+.biz-warning {
+  border-radius: 12px; padding: 0.5rem 0.75rem; font-size: 0.8125rem; font-weight: 600;
+  color: light-dark(#a02419, #e8705c); background: color-mix(in srgb, var(--color-son) 12%, transparent);
+}
+.biz-figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; }
+@media (min-width: 640px) { .biz-figures { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.biz-figures dt { font-size: 0.75rem; color: var(--skin-fg-2); }
+.biz-figures dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* The profit bars: a zero line across the middle, gains rising above it and losses hanging below. */
+.biz-profit-bars {
+  position: relative; display: flex; align-items: stretch; gap: 3px; height: 4rem; margin-top: 0.25rem;
+  background: linear-gradient(color-mix(in srgb, var(--skin-fg) 25%, transparent), color-mix(in srgb, var(--skin-fg) 25%, transparent)) center / 100% 1px no-repeat;
+}
+.biz-profit-slot { position: relative; flex: 1 1 0; }
+.biz-profit-bar {
+  position: absolute; left: 0; right: 0; bottom: 50%; border-radius: 2px 2px 0 0;
+  background: light-dark(var(--color-la), #9bcb82);
+}
+.biz-profit-bar[data-loss="true"] { bottom: auto; top: 50%; border-radius: 0 0 2px 2px; background: light-dark(#a02419, #e8705c); }
+
+.biz-risk { border-radius: 12px; padding: 0.625rem 0.75rem; background: color-mix(in srgb, var(--skin-fg) 5%, transparent); }
+.biz-risk-meter { height: 6px; margin-top: 0.375rem; border-radius: 999px; background: color-mix(in srgb, var(--skin-fg) 12%, transparent); overflow: hidden; }
+.biz-risk-meter > span { display: block; height: 100%; border-radius: inherit; background: var(--biz-risk); }
+.biz-risk, .biz-risk-chip { --biz-risk: light-dark(var(--color-la), #9bcb82); }
+[data-level="medium"].biz-risk, .biz-risk-chip[data-level="medium"] { --biz-risk: light-dark(#8a6208, var(--color-hoe)); }
+[data-level="high"].biz-risk, .biz-risk-chip[data-level="high"] { --biz-risk: light-dark(#a02419, #e8705c); }
+.biz-risk-chip {
+  display: inline-block; border-radius: 999px; padding: 0 0.5rem; font-size: 0.75rem; font-weight: 600; white-space: nowrap;
+  color: var(--biz-risk); border: 1px solid color-mix(in srgb, var(--biz-risk) 60%, transparent);
+}
+
+/* An action: its name and amount on one line, what it does under them, why it is locked below that. */
+.biz-action {
+  display: flex; flex-direction: column; gap: 0.25rem; width: 100%; height: 100%; text-align: left;
+  border-radius: 12px; padding: 0.75rem; font-size: 0.875rem;
+  border: 1px solid color-mix(in srgb, var(--skin-fg) 14%, transparent);
+}
+.biz-action[data-locked="true"] { opacity: 0.6; }
+.biz-action-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; }
+.biz-action-why { font-size: 0.75rem; font-weight: 600; color: light-dark(#8a6208, var(--color-hoe)); }
+.biz-action[data-danger="true"] { border-color: color-mix(in srgb, var(--color-son) 45%, transparent); }
+
+@media (prefers-reduced-motion: reduce) { .biz-tab { transition: none; } }

@@ -149,6 +149,9 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const [kept, setKept] = useState<KeptMoment[]>([]);
   const [notice, setNotice] = useState<RunNotice | null>(null);
   const [spendingOpen, setSpendingOpen] = useState(false);
+  // The Cơ nghiệp manager holds the clock like the Spend dialog.
+  const [businessOpen, setBusinessOpen] = useState(false);
+  const dialogOpen = spendingOpen || businessOpen;
   // The menu holds the year clock and auto mode while it is open, so no card opens over it mid-click.
   const [menuOpen, setMenuOpen] = useState(false);
   // The Pursuit picker ("Đổi hướng đi") holds them the same way: the player reads and weighs paths at their own pace.
@@ -308,6 +311,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     const changedYear = res.life?.worldChangedYear ?? 0;
     setNotice(changedYear ? { kind: "world", sticky: true, text: play.notice.worldChanged(changedYear) } : null);
     setSpendingOpen(false);
+    setBusinessOpen(false);
       setShown(null);
       shownYear.current = 0;
       setRoster(res.life ? { year: res.life.year, figures: res.life.figures } : null);
@@ -381,6 +385,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
         setRoster(next ? { year: next.year, figures: next.figures } : null);
         setLiving(next?.living ?? []);
         setSpendingOpen(false);
+        setBusinessOpen(false);
       } else if (shown && (spend || next.money?.year === shown.year)) {
         updateFeedResidence(shown.year, next.residence);
         setShown({
@@ -496,7 +501,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
   const failedAdvance = advance.isError ? advance.variables : undefined;
   const retryAdvance = failedAdvance?.lifeId === lifeId && failedAdvance?.decisionNo === decisionNo ? failedAdvance : undefined;
   // A failed Advance must not reveal a partial skip or discard years already fetched.
-  const ticking = online && !(skipping && retryAdvance) && (skipping || !paused) && !spendingOpen && !menuOpen && !pursuitOpen && !decision
+  const ticking = online && !(skipping && retryAdvance) && (skipping || !paused) && !dialogOpen && !menuOpen && !pursuitOpen && !decision
     && !deathScreen && !controlBusy && (queue.length > 0 || skipping || yearOpen);
   const hasPendingScene = life?.pending !== undefined;
   const askMore = advance.mutate;
@@ -679,7 +684,7 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       : undefined),
     [pickable, auto, autoDecision?.previous],
   );
-  const autoChoices = online && auto && !controlBusy && !spendingOpen && !menuOpen && !pursuitOpen && pickable?.length ? pickable : undefined;
+  const autoChoices = online && auto && !controlBusy && !dialogOpen && !menuOpen && !pursuitOpen && pickable?.length ? pickable : undefined;
   // Auto mode stops at the death screen (it never acknowledges it): the looking-back page is for the player to read.
   const mutateChoice = choose.mutate; // stable across renders, so auto mode's timer is not restarted by every render
   const submitChoice = useCallback((v: { choiceId: string; spend?: boolean }) => {
@@ -724,13 +729,13 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
     autoChoosing: !!autoChoices?.length,
     /** The option auto mode will choose when its countdown ends (chosen when the card appears). */
     autoPick: autoChoices?.length ? pickedId : undefined,
-    canStartAuto: !spendingOpen && !life?.investments?.pending && !(choose.isPending && choose.variables?.spend),
+    canStartAuto: !dialogOpen && !life?.investments?.pending && !(choose.isPending && choose.variables?.spend),
     startAuto: () => {
       setPaused(false);
       setAuto(true);
     },
     stopAuto: () => setAuto(false),
-    canSkip: !spendingOpen && !decision && !scene && !deathScreen && !abided
+    canSkip: !dialogOpen && !decision && !scene && !deathScreen && !abided
       && (!!retryAdvance || (!skipping && (advance.isPending || (!controlBusy && (queue.length > 0 || yearOpen))))),
     skipToDecision: () => {
       setNotice(passing);
@@ -743,6 +748,13 @@ export function useLifeRun(api: Api, msPerYear = MS_PER_YEAR, handoffStartedLife
       setSpendingOpen(true);
     },
     closeSpending: () => setSpendingOpen(false),
+    businessOpen,
+    openBusiness: () => {
+      if (auto || skipping) return;
+      if (choose.variables?.spend) choose.reset();
+      setBusinessOpen(true);
+    },
+    closeBusiness: () => setBusinessOpen(false),
     holdForMenu: setMenuOpen,
     holdForPursuit: setPursuitOpen,
     spendingError: choose.variables?.spend && choose.isError,
