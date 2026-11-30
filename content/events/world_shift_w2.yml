@@ -1,0 +1,557 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+# World Line Shift, second wave (ADR 0031): the scenarios the first wave left without a Shift from the top (machines,
+# antibiotics, a breakthrough, a crash or a drought already under way), and powers below the top of the Polity:
+# ministers, spies, reporters, bankers, public figures, devout Buddhists, physicians and heads of business groups.
+# A smaller power has smaller odds. Fiction about the future: no real names. The player's gender is unknown. Draft.
+
+# --- Head of the Polity: scenarios the first wave left out ------------------------------------------------------------
+
+- id: ws_ai_law
+  status: draft
+  title: "Luật về máy biết suy luận"
+  text: "Máy móc biết suy luận đang thay người làm việc văn phòng nhanh hơn mọi dự đoán. Các công đoàn xin một đạo luật buộc hãng nào thay người bằng máy phải đóng thuế cho người mất việc."
+  when: 'office.top && office.track == "politics" && (world_now.machine_upheaval || world_ahead.machine_upheaval) && !in_prison && year >= 2026'
+  scene: [city, modern, desk]
+  weight: 5
+  once: true
+  choices:
+    - id: law
+      label: "Ban hành luật, đánh thuế máy thay người"
+      outcomes:
+        - weight: 2
+          text: "Các hãng công nghệ dọa rút khỏi đất nước, rồi ở lại. Máy vẫn vào văn phòng, nhưng chậm hơn, và người mất việc có tiền học nghề mới."
+          effects: { power: -2, renown: 4 }
+          world: { avert: machine_upheaval }
+        - weight: 1
+          bad: true
+          text: "Các hãng lớn dời trụ sở ra nước ngoài, mang theo cả việc làm lẫn tiền thuế. Đạo luật bị bãi bỏ sau hai năm."
+          effects: { power: -5 }
+          odds:
+            - { when: "recession", mult: 1.4, why: "kinh tế đang khó, ai cũng sợ mất thêm việc làm" }
+    - id: free
+      label: "Để thị trường tự lo"
+      outcomes:
+        - weight: 1
+          text: "Giới công nghệ khen bạn là người hiểu thời đại. Ở các khu văn phòng, những dãy bàn trống dần."
+          effects: { power: 1 }
+
+- id: ws_ai_dividend
+  status: draft
+  title: "Cổ tức của máy móc"
+  text: "Máy móc làm ra của cải nhiều hơn bao giờ hết. Một nhóm kinh tế gia đề xuất chia một phần lợi nhuận ấy cho mọi người dân, đều tay mỗi tháng."
+  when: 'office.top && office.track == "politics" && !world_now.machine_abundance && !world_ahead.machine_abundance && !in_prison && year >= 2040 && year <= 2068'
+  scene: [city, modern, ledger]
+  weight: 5
+  once: true
+  choices:
+    - id: share
+      label: "Lập quỹ chia lợi nhuận máy móc cho dân"
+      outcomes:
+        - weight: 2
+          text: "Tháng đầu tiên, mỗi người dân nhận một khoản nhỏ vào tài khoản. Vài năm sau, giờ làm ngắn lại và các gia đình có thêm thời gian cho nhau."
+          effects: { power: -2, renown: 5, happiness: 2 }
+          world: { provoke: machine_abundance }
+        - weight: 1
+          bad: true
+          text: "Quỹ cạn nhanh hơn dự tính vì các hãng lớn tìm đủ cách giấu lợi nhuận. Phe đối lập gọi đó là lời hứa suông."
+          effects: { power: -4 }
+    - id: keep
+      label: "Giữ nguyên chính sách cũ"
+      outcomes:
+        - weight: 1
+          text: "Lợi nhuận tiếp tục đổ về các tập đoàn. Ngân sách nhà nước cũng dày lên đôi chút."
+          effects: { power: 1 }
+
+- id: ws_cure_fund
+  status: draft
+  title: "Quỹ nghiên cứu quốc gia"
+  text: "Các viện nghiên cứu y học trong nước xin một quỹ lớn, đủ để giữ chân những nhà khoa học giỏi nhất đang định ra nước ngoài."
+  when: 'office.top && office.track == "politics" && !world_now.medical_breakthrough && !world_ahead.medical_breakthrough && !in_prison && year >= 2030 && year <= 2063'
+  scene: [city, modern, desk]
+  weight: 4
+  once: true
+  choices:
+    - id: fund
+      label: "Lập quỹ, mời cả người giỏi từ nước ngoài về"
+      outcomes:
+        - weight: 1
+          text: "Mười năm sau, một phòng thí nghiệm do quỹ nuôi công bố cách chữa những căn bệnh từng là án tử. Bệnh viện trong nước là nơi đầu tiên dùng nó."
+          effects: { power: -2, renown: 5 }
+          world: { provoke: medical_breakthrough }
+        - weight: 1
+          bad: true
+          text: "Tiền quỹ bị chia nhỏ cho quá nhiều đề tài làm cho có. Không đề tài nào đi tới đích."
+          effects: { power: -3, heat: 1 }
+    - id: no
+      label: "Ngân sách còn nhiều việc gấp hơn"
+      outcomes:
+        - weight: 1
+          text: "Vài nhà khoa học giỏi nhất lặng lẽ khăn gói ra nước ngoài."
+          effects: {}
+
+- id: ws_antibiotic_ban
+  status: draft
+  title: "Kháng sinh trong chuồng trại"
+  text: "Các bác sĩ cảnh báo vi khuẩn đang nhờn thuốc vì kháng sinh bị trộn vào thức ăn gia súc. Cấm hẳn thì người chăn nuôi điêu đứng."
+  when: 'office.top && office.track == "politics" && (world_now.antibiotic_crisis || world_ahead.antibiotic_crisis) && !in_prison && year >= 2026'
+  scene: [village, modern, desk]
+  weight: 5
+  once: true
+  choices:
+    - id: ban
+      label: "Cấm kháng sinh trong chăn nuôi, kê đơn thật chặt"
+      outcomes:
+        - weight: 2
+          text: "Giá thịt tăng, người chăn nuôi xuống đường. Nhưng vài năm sau, thuốc cũ lại chữa được những ca nhiễm khuẩn mà nước láng giềng bó tay."
+          effects: { power: -3, renown: 4 }
+          world: { avert: antibiotic_crisis }
+        - weight: 1
+          bad: true
+          text: "Lệnh cấm có trên giấy nhưng chẳng ai kiểm tra. Kháng sinh vẫn được bán lậu khắp các chợ quê."
+          effects: { power: -3 }
+          odds:
+            - { when: "gdp < 15", mult: 1.5, why: "nhà nước thiếu người và tiền để kiểm tra" }
+    - id: soft
+      label: "Chỉ khuyến cáo, không cấm"
+      outcomes:
+        - weight: 1
+          text: "Người chăn nuôi thở phào. Các bác sĩ thì lắc đầu."
+          effects: { power: 1 }
+
+- id: ws_crash_rescue
+  status: draft
+  title: "Ngân hàng đổ dây chuyền"
+  text: "Khủng hoảng đã nổ ra. Mỗi sáng lại có thêm một ngân hàng đóng cửa, người gửi tiền xếp hàng dài từ lúc trời chưa sáng."
+  when: 'office.top && office.track == "politics" && world_now.financial_crash && !in_prison && year >= 2026'
+  scene: [city, modern, ledger]
+  weight: 6
+  once: true
+  choices:
+    - id: guarantee
+      label: "Bảo đảm toàn bộ tiền gửi, bơm vốn cứu ngân hàng"
+      outcomes:
+        - weight: 2
+          text: "Lời bảo đảm được công bố ngay giữa đêm. Sáng hôm sau, hàng người trước ngân hàng thưa dần, và cơn hoảng loạn qua đi."
+          effects: { power: -2, renown: 4 }
+          world: { avert: financial_crash }
+        - weight: 1
+          bad: true
+          text: "Tiền bơm vào bị các ông chủ ngân hàng chuyển ra nước ngoài. Dân chúng thấy bạn cứu người giàu mà bỏ mặc họ."
+          effects: { power: -6, heat: 3 }
+          odds:
+            - { when: "unrest >= 0.3", mult: 1.4, why: "lòng dân vốn đã rối ren" }
+    - id: let_fall
+      label: "Để ngân hàng yếu tự đổ"
+      outcomes:
+        - weight: 1
+          text: "Những ngân hàng yếu đổ, kéo theo khoản tiết kiệm của nhiều gia đình. Những ngân hàng còn lại đứng vững hơn trước."
+          effects: { power: -1, happiness: -1 }
+
+- id: ws_drought_relief
+  status: draft
+  title: "Mùa hạn thứ ba"
+  text: "Ba mùa liền không có mưa. Các tỉnh khô hạn gửi về những bức điện khẩn, người đói bắt đầu kéo về thành phố."
+  when: 'office.top && office.track == "politics" && world_now.great_drought && !in_prison && year >= 2026'
+  scene: [village, modern, famine]
+  weight: 6
+  once: true
+  choices:
+    - id: import
+      label: "Mua lương thực nước ngoài, chia nước theo hạn mức"
+      outcomes:
+        - weight: 2
+          text: "Những chuyến tàu chở lúa mì cập cảng, nước được chia từng xô cho từng hộ. Đói không còn lan, và năm sau mưa trở lại."
+          effects: { power: -2, renown: 4 }
+          world: { avert: great_drought }
+        - weight: 1
+          bad: true
+          text: "Gạo nhập về bị đầu cơ ngay tại cảng. Giá vẫn tăng, người đói vẫn đông."
+          effects: { power: -5, heat: 2 }
+    - id: pray
+      label: "Kêu gọi dân thắt lưng buộc bụng"
+      outcomes:
+        - weight: 1
+          text: "Lời kêu gọi được đọc trên đài. Ở các vùng khô hạn, người ta nghe mà bụng vẫn đói."
+          effects: { power: -1 }
+
+# --- Ministers (high on the politics track, below the top) ---------------------------------------------------------------
+
+- id: ws_minister_stockpile
+  status: draft
+  title: "Bản tờ trình bị gạt đi"
+  text: "Bạn đã ba lần trình phương án phòng dịch, cả ba lần bị gạt đi vì tốn kém. Các chuyên gia vẫn nói một chủng vi-rút lạ sắp đến."
+  when: 'office.track == "politics" && office.rank >= 5 && !office.top && world_ahead.new_pandemic && !world_now.new_pandemic && !in_prison && year >= 2026'
+  scene: [city, modern, desk]
+  weight: 5
+  once: true
+  choices:
+    - id: alone
+      label: "Tự mình làm, dùng hết quyền trong tay"
+      outcomes:
+        - weight: 1
+          text: "Bạn xoay xở từng khoản trong ngân sách của bộ, dựng kho dự phòng mà không cần ai duyệt. Khi dịch tới, nó bị chặn ngay ở cửa ngõ."
+          effects: { power: -2, renown: 5, heat: 2 }
+          world: { avert: new_pandemic }
+        - weight: 2
+          bad: true
+          text: "Thanh tra vào cuộc vì những khoản chi sai mục đích. Kho dự phòng dựng dở, còn bạn phải viết bản kiểm điểm."
+          effects: { power: -3, heat: 4 }
+    - id: drop
+      label: "Thôi, việc này vượt quá phần mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn cất tờ trình vào ngăn kéo, cùng với hai bản trước."
+          effects: {}
+
+- id: ws_minister_banks
+  status: draft
+  title: "Bản báo cáo không ai muốn đọc"
+  text: "Cấp dưới mang tới một bản báo cáo: mấy ngân hàng lớn đang giấu những khoản nợ xấu khổng lồ. Công bố nó thì thị trường chao đảo, mà giấu đi thì vỡ to hơn về sau."
+  when: 'office.track == "politics" && office.rank >= 5 && !office.top && world_ahead.financial_crash && !world_now.financial_crash && !in_prison && year >= 2026'
+  scene: [city, modern, ledger]
+  weight: 5
+  once: true
+  choices:
+    - id: publish
+      label: "Công bố, buộc các ngân hàng xử lý nợ xấu ngay"
+      outcomes:
+        - weight: 1
+          text: "Thị trường chao đảo một tuần rồi đứng lại. Khi khủng hoảng quét qua các nước khác, ngân hàng trong nước đã kịp dọn sạch sổ sách."
+          effects: { power: -2, renown: 5 }
+          world: { avert: financial_crash }
+        - weight: 1
+          bad: true
+          text: "Các ông chủ ngân hàng có bạn bè ở chỗ cao hơn bạn. Bản báo cáo bị rút lại, còn bạn bị điều sang một ghế nhàn."
+          effects: { power: -5 }
+          office: { do: demote }
+    - id: bury
+      label: "Cất báo cáo vào tủ"
+      outcomes:
+        - weight: 1
+          text: "Thị trường vẫn yên ả. Bản báo cáo nằm trong tủ, chờ một ngày nào đó."
+          effects: { power: 1 }
+
+- id: ws_minister_dikes
+  status: draft
+  title: "Dự án đê bị treo"
+  text: "Dự án đê biển nằm trên bàn đã nhiều năm, chưa ai dám ký. Nước mặn năm nay đã vào tới những cánh đồng chưa từng bị nhiễm mặn."
+  when: 'office.track == "politics" && office.rank >= 5 && !office.top && (world_now.rising_seas || world_ahead.rising_seas) && !in_prison && year >= 2026'
+  scene: [village, modern, flood]
+  weight: 5
+  once: true
+  choices:
+    - id: push
+      label: "Vận động từng người trong chính phủ cho tới khi dự án được duyệt"
+      outcomes:
+        - weight: 1
+          text: "Bạn đi gặp từng người, mang theo ảnh những cánh đồng chết. Dự án được duyệt, và đê mọc lên dọc bờ biển."
+          effects: { power: -2, renown: 4 }
+          world: { avert: rising_seas }
+          odds:
+            - { when: "skills.persuasion >= 45", mult: 1.5, why: "bạn biết cách thuyết phục người khác" }
+        - weight: 1
+          bad: true
+          text: "Dự án được duyệt nhưng cắt mất một nửa kinh phí. Đê xây xong được một đoạn thì hết tiền."
+          effects: { power: -2, happiness: -1 }
+    - id: wait
+      label: "Chờ người khác ký"
+      outcomes:
+        - weight: 1
+          text: "Dự án vẫn nằm đó. Năm sau, nước mặn vào sâu thêm một đoạn."
+          effects: {}
+
+# --- Spies -------------------------------------------------------------------------------------------------------------
+
+- id: ws_spy_leak
+  status: draft
+  title: "Kế hoạch tấn công"
+  text: "Trong chiếc cặp bạn vừa chụp lén có bản kế hoạch một cuộc tấn công qua biên giới, kèm ngày giờ. Nếu cả thế giới biết trước, có lẽ nó sẽ không xảy ra."
+  when: 'world_ahead.regional_war && !world_now.regional_war && !in_prison && year >= 2026'
+  pursuits: [spy]
+  scene: [city, modern, envelope, night]
+  weight: 5
+  once: true
+  choices:
+    - id: leak
+      label: "Gửi bản kế hoạch cho báo chí quốc tế"
+      outcomes:
+        - weight: 1
+          text: "Bản kế hoạch lên trang nhất khắp thế giới. Bên kia phải chối, rồi phải rút quân. Không ai biết người gửi nó là ai."
+          effects: { renown: 1, heat: 4 }
+          skills: { stealth: 1 }
+          world: { avert: regional_war }
+          odds:
+            - { when: "skills.stealth >= 50", mult: 1.6, why: "bạn giấu dấu vết rất giỏi" }
+        - weight: 1
+          bad: true
+          text: "Bản kế hoạch được đăng, nhưng dấu vết dẫn thẳng về bạn. Bên kia đổi ngày tấn công, còn bạn phải trốn chạy."
+          effects: { heat: 12, health: -2 }
+    - id: report
+      label: "Chỉ nộp cho cấp trên như mọi lần"
+      outcomes:
+        - weight: 1
+          text: "Cấp trên khen bạn một câu rồi cất bản kế hoạch vào két."
+          effects: { power: 1 }
+
+- id: ws_spy_frame
+  status: draft
+  title: "Một bằng chứng giả"
+  text: "Một bên muốn thế giới chia làm hai khối, và họ trả bạn rất hậu để cài một bằng chứng giả vào máy tính của một bộ ngoại giao nước khác."
+  when: 'territory in ["usa", "uk", "france", "china", "russia", "japan", "korea_north", "korea_south"] && !world_now.great_power_standoff && !world_ahead.great_power_standoff && !in_prison && year >= 2026 && year <= 2048'
+  pursuits: [spy]
+  scene: [city, modern, envelope, night]
+  weight: 4
+  once: true
+  choices:
+    - id: plant
+      label: "Nhận tiền, cài bằng chứng"
+      outcomes:
+        - weight: 2
+          text: "Vụ bê bối nổ ra đúng như kịch bản. Các đại sứ bị trục xuất, rồi hàng rào thuế quan mọc lên giữa các cường quốc."
+          effects: { money: 8, heat: 6 }
+          skills: { deception: 1 }
+          world: { provoke: great_power_standoff }
+        - weight: 1
+          bad: true
+          text: "Kỹ thuật viên bên kia phát hiện tệp tin bị cài. Tên bạn nằm trong danh sách bị truy nã của ba nước."
+          effects: { heat: 15, happiness: -3 }
+    - id: refuse
+      label: "Từ chối"
+      outcomes:
+        - weight: 1
+          text: "Bạn trả lại phong bì. Người đưa nó nhìn bạn rất lâu trước khi bỏ đi."
+          effects: { heat: 2 }
+
+# --- Reporters ---------------------------------------------------------------------------------------------------------
+
+- id: ws_reporter_banks
+  status: draft
+  title: "Sổ sách thứ hai"
+  text: "Một kế toán ngân hàng hẹn gặp bạn ở quán cà phê vắng, đưa cho bạn một ổ cứng: sổ sách thật của ba ngân hàng lớn, khác hẳn những gì họ công bố."
+  when: 'occupation == "reporter" && occupation_years >= 4 && world_ahead.financial_crash && !world_now.financial_crash && !in_prison && year >= 2026'
+  scene: [city, modern, desk]
+  weight: 5
+  once: true
+  choices:
+    - id: publish
+      label: "Viết loạt bài, bất chấp lời đe dọa"
+      outcomes:
+        - weight: 1
+          text: "Loạt bài buộc nhà nước thanh tra cả ba ngân hàng. Bong bóng xì hơi từ từ thay vì nổ tung, và các nhà kinh tế về sau nhắc tên bạn."
+          effects: { renown: 6, heat: 3 }
+          world: { avert: financial_crash }
+          odds:
+            - { when: "renown >= 50", mult: 1.5, why: "tên tuổi của bạn khiến người ta phải đọc" }
+        - weight: 2
+          bad: true
+          text: "Tòa soạn rút bài chỉ sau một đêm. Bạn bị cho nghỉ việc, ổ cứng biến mất khỏi ngăn bàn."
+          effects: { renown: -1, happiness: -3 }
+          employment: dismiss
+    - id: drop
+      label: "Trả ổ cứng, không dây vào"
+      outcomes:
+        - weight: 1
+          text: "Người kế toán cầm lại ổ cứng, không nói một lời."
+          effects: {}
+
+- id: ws_reporter_war
+  status: draft
+  title: "Vụ đụng độ dàn dựng"
+  text: "Một người lính giải ngũ kể với bạn rằng vụ đụng độ ở biên giới tuần trước là do chính phe mình dựng lên. Chiến tranh chưa nổ ra, nhưng ai cũng nói về nó."
+  when: 'occupation == "reporter" && occupation_years >= 4 && world_ahead.regional_war && !world_now.regional_war && !in_prison && year >= 2026'
+  scene: [city, modern, desk, night]
+  weight: 5
+  once: true
+  choices:
+    - id: publish
+      label: "Kiểm chứng từng chi tiết rồi đăng"
+      outcomes:
+        - weight: 1
+          text: "Bài báo đến tay cả hai phía biên giới. Không ai còn dám nhân danh vụ đụng độ ấy để gây chiến."
+          effects: { renown: 6, heat: 4 }
+          world: { avert: regional_war }
+        - weight: 2
+          bad: true
+          text: "Bài báo bị gỡ sau một giờ. Hôm sau, bạn bị mời lên làm việc về tội tung tin sai sự thật."
+          effects: { heat: 8, happiness: -2 }
+    - id: drop
+      label: "Câu chuyện quá nguy hiểm"
+      outcomes:
+        - weight: 1
+          text: "Bạn xóa đoạn ghi âm. Người lính giải ngũ không bao giờ gọi lại."
+          effects: {}
+
+# --- Bankers and the dark side of finance ---------------------------------------------------------------------------------
+
+- id: ws_banker_bubble
+  status: draft
+  title: "Những khoản vay không cần thẩm định"
+  text: "Cấp trên muốn bạn đẩy thật nhiều khoản vay mua nhà, không cần hỏi người vay có trả nổi không. Tiền thưởng cuối năm sẽ gấp mười lương."
+  when: 'occupation == "finance_officer" && occupation_years >= 5 && territory in ["usa", "uk", "france", "china", "vietnam_north", "vietnam_south", "japan", "korea_south"] && !world_now.financial_crash && !world_ahead.financial_crash && !in_prison && year >= 2026 && year <= 2035'
+  scene: [city, modern, ledger]
+  weight: 4
+  once: true
+  choices:
+    - id: push
+      label: "Đẩy vay hết cỡ, chia phần thưởng"
+      outcomes:
+        - weight: 2
+          text: "Bạn và đồng nghiệp đẩy ra hàng nghìn khoản vay. Thị trường nóng rực, rồi một ngày nó vỡ, kéo theo cả hệ thống."
+          effects: { money: 10, heat: 4 }
+          deeds: [fraud]
+          world: { provoke: financial_crash }
+        - weight: 1
+          bad: true
+          text: "Kiểm toán phát hiện ra trước khi bong bóng kịp phình. Bạn mất việc và bị điều tra."
+          effects: { money: -2, heat: 10 }
+          employment: dismiss
+          deeds: [fraud]
+    - id: refuse
+      label: "Từ chối, cứ thẩm định như cũ"
+      outcomes:
+        - weight: 1
+          text: "Cấp trên không nói gì, nhưng tên bạn biến khỏi danh sách được thưởng."
+          effects: { money: -1, happiness: 1 }
+
+# --- Heads of business groups ------------------------------------------------------------------------------------------
+
+- id: ws_tycoon_desal
+  status: draft
+  title: "Nhà máy lọc nước biển"
+  text: "Các kỹ sư của tập đoàn trình bạn bản vẽ một chuỗi nhà máy lọc nước biển và hồ chứa ngầm. Nếu hạn lớn đến, chúng sẽ là nguồn nước của cả vùng."
+  when: 'biz_scale >= 40 && age >= 30 && !state_jobs && world_ahead.great_drought && !world_now.great_drought && !in_prison && year >= 2026'
+  scene: [city, modern, ledger]
+  weight: 5
+  once: true
+  choices:
+    - id: build
+      label: "Xây ngay, chịu lỗ mấy năm đầu"
+      outcomes:
+        - weight: 1
+          text: "Khi hạn lớn ập đến các nước quanh đó, nước từ nhà máy của bạn chảy về từng làng. Ruộng vẫn xanh giữa vùng khô cháy."
+          effects: { money: -12, renown: 6 }
+          world: { avert: great_drought }
+        - weight: 1
+          bad: true
+          text: "Nhà máy tốn điện hơn dự tính, giá nước cao đến mức nông dân không mua nổi. Dự án đóng cửa sau ba năm."
+          effects: { money: -15, happiness: -2 }
+    - id: wait
+      label: "Chờ nhà nước đặt hàng rồi tính"
+      outcomes:
+        - weight: 1
+          text: "Bản vẽ được cất vào tủ, chờ một hợp đồng chưa thấy đâu."
+          effects: {}
+
+- id: ws_tycoon_factories
+  status: draft
+  title: "Chuyển dây chuyền"
+  text: "Dịch đang lan, cả nước thiếu khẩu trang, máy thở và vắc-xin. Các nhà máy của tập đoàn bạn có thể chuyển sang làm những thứ ấy trong vài tuần, nhưng sẽ lỗ nặng."
+  when: 'biz_scale >= 40 && age >= 30 && world_now.new_pandemic && !in_prison && year >= 2026'
+  scene: [city, modern, ledger]
+  weight: 5
+  once: true
+  choices:
+    - id: convert
+      label: "Chuyển hết dây chuyền, bán theo giá vốn"
+      outcomes:
+        - weight: 1
+          text: "Mỗi ngày hàng triệu chiếc khẩu trang và hàng nghìn máy thở ra khỏi nhà máy của bạn. Dịch trong nước lụi dần trước mọi dự báo."
+          effects: { money: -10, renown: 6, power: 2 }
+          world: { avert: new_pandemic }
+        - weight: 2
+          bad: true
+          text: "Hàng làm vội không đạt chuẩn, nhiều lô bị trả về. Tập đoàn lỗ nặng mà chẳng cứu được ai."
+          effects: { money: -10, renown: -2 }
+    - id: profit
+      label: "Giữ dây chuyền cũ, nhập hàng về bán giá cao"
+      outcomes:
+        - weight: 1
+          text: "Lợi nhuận mùa dịch cao kỷ lục. Khắp nơi người ta gọi bạn là kẻ buôn bán trên xác người."
+          effects: { money: 8, renown: -3, heat: 2 }
+
+# --- Public figures, the devout, physicians -------------------------------------------------------------------------------
+
+- id: ws_public_strike
+  status: draft
+  title: "Lời kêu gọi bãi công"
+  text: "Bạn là người cả nước biết mặt. Những người mẹ có con ngoài mặt trận xin bạn đứng ra kêu gọi một cuộc bãi công toàn quốc cho tới khi chiến tranh dừng lại."
+  when: 'renown >= 70 && age >= 25 && world_now.regional_war && !in_prison && year >= 2026'
+  scene: [city, modern]
+  weight: 4
+  once: true
+  choices:
+    - id: call
+      label: "Đứng ra kêu gọi"
+      outcomes:
+        - weight: 1
+          text: "Nhà máy tắt máy, chợ đóng cửa, đường phố đầy người. Sau ba tuần, chính phủ buộc phải ngồi vào bàn đàm phán, và tiếng súng dừng."
+          effects: { renown: 6, heat: 8, happiness: 2 }
+          world: { avert: regional_war }
+          odds:
+            - { when: "unrest >= 0.5", mult: 1.4, why: "lòng dân đã chán chiến tranh" }
+        - weight: 2
+          bad: true
+          text: "Lời kêu gọi bị chặn trên mọi kênh. Bạn bị quản thúc tại gia, cuộc bãi công tan trước khi kịp bắt đầu."
+          effects: { heat: 12, happiness: -3 }
+    - id: quiet
+      label: "Im lặng, giữ mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn từ chối khéo. Những người mẹ ra về, không trách, chỉ buồn."
+          effects: { relations: -1 }
+
+- id: ws_monk_walk
+  status: draft
+  title: "Bước chân qua biên giới"
+  text: "Chiến sự vẫn chưa dứt. Bạn nghĩ tới việc dẫn một đoàn người tu hành đi bộ qua vùng biên, tay không, chỉ mang theo chuông mõ."
+  when: 'faith == "buddhist" && devotion >= 85 && age >= 30 && world_now.regional_war && !in_prison && year >= 2026'
+  scene: [village, modern, altar]
+  weight: 4
+  once: true
+  choices:
+    - id: walk
+      label: "Lên đường"
+      outcomes:
+        - weight: 1
+          text: "Đoàn người đi qua những làng cháy, tụng kinh cho người chết của cả hai bên. Hình ảnh ấy lan khắp thế giới, và hai bên đình chiến để đoàn đi qua, rồi không bắn lại nữa."
+          effects: { devotion: 5, renown: 5, health: -2 }
+          world: { avert: regional_war }
+        - weight: 2
+          bad: true
+          text: "Đoàn bị chặn lại ở trạm kiểm soát đầu tiên. Bạn ngồi tụng kinh bên đường ba ngày rồi bị đưa về."
+          effects: { devotion: 2, health: -2, heat: 2 }
+    - id: pray
+      label: "Ở lại chùa, cầu siêu cho người chết"
+      outcomes:
+        - weight: 1
+          text: "Mỗi tối, bạn thắp thêm một ngọn đèn cho những người không về."
+          effects: { devotion: 2 }
+
+- id: ws_doctor_stewardship
+  status: draft
+  title: "Những đơn thuốc thừa"
+  text: "Bạn đếm được, chỉ riêng bệnh viện mình, mỗi tháng có hàng nghìn đơn kháng sinh không cần thiết. Vi khuẩn nhờn thuốc đang lan từ khoa này sang khoa khác."
+  when: 'occupation == "physician" && occupation_years >= 8 && (world_now.antibiotic_crisis || world_ahead.antibiotic_crisis) && !in_prison && year >= 2026'
+  scene: [city, modern, desk]
+  weight: 4
+  once: true
+  choices:
+    - id: campaign
+      label: "Lập hội các bác sĩ, vận động khắp cả nước"
+      outcomes:
+        - weight: 1
+          text: "Phong trào lan từ bệnh viện của bạn ra khắp nước. Kháng sinh được kê đúng lúc, đúng liều, và những loại thuốc cũ lại có tác dụng."
+          effects: { renown: 5, relations: 2, happiness: 2 }
+          world: { avert: antibiotic_crisis }
+          odds:
+            - { when: "skills.persuasion >= 40", mult: 1.5, why: "bạn biết cách nói cho đồng nghiệp nghe" }
+        - weight: 2
+          bad: true
+          text: "Các hãng dược và cả đồng nghiệp quay lưng với bạn. Phong trào chỉ sống được trong vài bệnh viện."
+          effects: { relations: -2, happiness: -1 }
+    - id: own
+      label: "Chỉ giữ kỷ luật ở khoa mình"
+      outcomes:
+        - weight: 1
+          text: "Khoa của bạn kê đơn cẩn thận hơn hẳn. Bên ngoài, mọi thứ vẫn như cũ."
+          effects: { happiness: 1 }

@@ -213,7 +213,7 @@ Skill: `add-scenario` (W1); `add-engine-feature` for W2.
 | Rank | Unit | Size | What |
 |---|---|---|---|
 | 4.1 | W1 More scenarios | M | 12 scenarios today. Add 6, each with 12 cards: a demographic collapse, a sea route closure, a new space age, a world food price shock, a regional federation, a cyber blackout. |
-| 4.2 | W2 Player influence | L | **Done (draft, 2026-12-01)**: World Line Shift, ADR 0031. First wave: 20 cards in `content/events/world_shift.yml` (head of the Polity 11, researcher or physician 3, head of a business group 3, head of the army 3), each Shift choice priced and able to fail. Next: Shift cards for more scenarios and Offices below the top, and for Afterlife Roles (out of scope of ADR 0031). |
+| 4.2 | W2 Player influence | L | **Done (draft, 2026-12-01)**: World Line Shift, ADR 0031. First wave: 20 cards in `content/events/world_shift.yml` (head of the Polity 11, researcher or physician 3, head of a business group 3, head of the army 3), each Shift choice priced and able to fail. Second wave (2026-12-01): 4 cards planned after a Shift (the staged war's graves, the veterans, "nothing happened" after a prevented pandemic, the laid-off at the gate) and 20 in `world_shift_w2.yml`: the head of the Polity for the scenarios left out (machines, antibiotics, a research fund, a crash or a drought under way), ministers (politics rank 5+, smaller odds), spies, reporters, a bank officer's bubble (dark), heads of business groups, a public figure's general strike, a devout Buddhist's peace walk, a physician's campaign. Next: Afterlife Roles (out of scope of ADR 0031), Shifts read in later Lives. |
 
 ## Suggested order
 

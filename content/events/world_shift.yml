@@ -52,6 +52,7 @@
           text: "Thỏa thuận ngừng bắn được ký trong một căn phòng không cửa sổ. Tiếng súng ở vùng biên thưa dần rồi tắt hẳn, những đoàn tàu chở lính quay về."
           effects: { power: -2, renown: 5, happiness: 3 }
           world: { avert: regional_war }
+          plan: { event: ws_after_ceasefire, in_years: 3 }
         - weight: 1
           bad: true
           text: "Lệnh ngừng bắn chỉ giữ được ba ngày. Một trận pháo kích làm đổ vỡ tất cả, và người ta đổ lỗi cho bạn đã quá vội."
@@ -81,6 +82,8 @@
           text: "Một vụ đụng độ được dàn dựng, rồi thêm một vụ nữa. Khi tiếng súng nổ thật, cả nước đứng sau lưng bạn."
           effects: { power: 6, heat: 5, happiness: -2 }
           world: { provoke: regional_war }
+          plan: { event: ws_after_stoke, in_years: 4 }
+          karma: { add: took_a_life }
         - weight: 1
           bad: true
           text: "Một sĩ quan cấp dưới để lộ kế hoạch cho báo chí nước ngoài. Cả nước biết bạn suýt đẩy họ vào chiến tranh."
@@ -135,6 +138,7 @@
           text: "Phòng xét nghiệm mọc lên ở mọi tỉnh, kho khẩu trang và máy thở đầy ắp. Khi dịch tới gần, nó bị chặn lại ngay từ những ca đầu tiên."
           effects: { power: -3, renown: 4 }
           world: { avert: new_pandemic }
+          plan: { event: ws_after_prepare, in_years: 3 }
         - weight: 1
           bad: true
           text: "Tiền đã tiêu, kho đã đầy, nhưng chủng vi-rút lạ vẫn lọt qua. Phe đối lập chế giễu khoản chi khổng lồ của bạn."
@@ -473,6 +477,7 @@
           text: "Chi phí giảm một nửa, đối thủ chạy theo không kịp. Cả nước bắt đầu sa thải hàng loạt theo cách của bạn."
           effects: { money: 15, power: 3, heat: 3 }
           world: { provoke: machine_upheaval }
+          plan: { event: ws_after_automate, in_years: 2 }
         - weight: 1
           bad: true
           text: "Hệ thống mới gây ra một chuỗi sai sót tốn kém. Bạn phải thuê lại người cũ với giá cao hơn."
@@ -530,6 +535,8 @@
           text: "Vụ đụng độ nhỏ biến thành trận đánh lớn, rồi thành chiến tranh. Ngân sách quân đội tăng gấp ba, và bạn được gọi là anh hùng."
           effects: { power: 5, heat: 6, happiness: -3 }
           world: { provoke: regional_war }
+          plan: { event: ws_after_stoke, in_years: 4 }
+          karma: { add: took_a_life }
         - weight: 1
           bad: true
           text: "Một nhà báo lần ra dấu vết. Bạn bị đưa ra tòa án binh."
@@ -570,3 +577,100 @@
         - weight: 1
           text: "Quân đội chờ lệnh. Các đồn biên phòng vẫn canh gác như thường lệ."
           effects: {}
+
+# --- Afterwards: planned by a Shift that took hold -----------------------------------------------------------------------
+
+- id: ws_after_stoke
+  status: draft
+  title: "Những ngôi mộ mới"
+  text: "Mấy năm đã qua kể từ tiếng súng đầu tiên ở biên giới. Nghĩa trang ở quê bạn có thêm một dãy mộ mới, và trong số người nằm đó có con của một người quen cũ."
+  when: '!in_prison'
+  planned: true
+  scene: [village, modern, altar]
+  weight: 1
+  choices:
+    - id: silent
+      label: "Giữ kín, mang bí mật theo mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn thắp nén hương rồi quay đi. Đêm ấy bạn không ngủ được, những đêm sau cũng vậy."
+          effects: { happiness: -4, health: -1 }
+    - id: confess
+      label: "Kể sự thật cho một nhà báo"
+      outcomes:
+        - weight: 1
+          text: "Bài báo gây chấn động cả nước. Người ta nguyền rủa bạn, nhưng lần đầu sau nhiều năm, bạn ngủ được một giấc trọn."
+          effects: { power: -10, heat: 12, renown: -5, happiness: 2 }
+          office: { do: lose }
+
+- id: ws_after_ceasefire
+  status: draft
+  title: "Những người lính trở về"
+  text: "Một đoàn cựu binh xin gặp bạn. Họ đi từ vùng biên về, có người chống nạng, có người dắt theo con nhỏ sinh ra sau ngày ngừng bắn."
+  when: '!in_prison'
+  planned: true
+  scene: [city, modern]
+  weight: 1
+  choices:
+    - id: meet
+      label: "Ra tận cổng đón họ"
+      outcomes:
+        - weight: 1
+          text: "Một người lính già nắm tay bạn rất lâu mà không nói gì. Bức ảnh hôm ấy được treo trong nhiều ngôi nhà ở vùng biên."
+          effects: { renown: 3, happiness: 3, relations: 2 }
+    - id: busy
+      label: "Gửi thư cảm ơn, việc nước còn bận"
+      outcomes:
+        - weight: 1
+          text: "Lá thư được đọc to trước đoàn cựu binh. Họ vỗ tay lịch sự rồi lặng lẽ ra về."
+          effects: { renown: 1 }
+
+- id: ws_after_prepare
+  status: draft
+  title: "Chẳng có gì xảy ra"
+  text: "Đại dịch đã quét qua các nước láng giềng mà không chạm được tới đây. Giờ phe đối lập hỏi: một khoản chi khổng lồ cho một trận dịch chưa từng đến, ai chịu trách nhiệm?"
+  when: '!in_prison'
+  planned: true
+  scene: [city, modern, desk]
+  weight: 1
+  choices:
+    - id: explain
+      label: "Ra trước quốc hội giải thích từng con số"
+      outcomes:
+        - weight: 2
+          text: "Bạn đặt số người chết ở các nước láng giềng cạnh con số ở nước mình. Phiên chất vấn kết thúc trong im lặng."
+          effects: { power: 2, renown: 2 }
+          odds:
+            - { when: "skills.persuasion >= 45", mult: 1.5, why: "bạn biết cách nói cho người khác hiểu" }
+        - weight: 1
+          bad: true
+          text: "Người ta không tin vào một tai họa họ không thấy tận mắt. Uy tín của bạn hao đi không ít."
+          effects: { power: -4 }
+    - id: ignore
+      label: "Mặc kệ, kết quả đã tự nói lên tất cả"
+      outcomes:
+        - weight: 1
+          text: "Lời chỉ trích rồi cũng nguội dần. Chỉ có bạn biết mình đã tránh được điều gì."
+          effects: { happiness: 1 }
+
+- id: ws_after_automate
+  status: draft
+  title: "Đám đông trước cổng"
+  text: "Mấy trăm người từng làm việc cho tập đoàn của bạn đứng chật trước cổng trụ sở, tay cầm biểu ngữ. Họ đòi gặp người đã thay họ bằng máy."
+  when: '!in_prison && year >= 2026'
+  planned: true
+  scene: [city, modern]
+  weight: 1
+  choices:
+    - id: fund
+      label: "Lập quỹ đào tạo nghề mới cho họ"
+      outcomes:
+        - weight: 1
+          text: "Quỹ không đủ cho tất cả, nhưng đủ để đám đông giải tán. Vài người về sau còn quay lại cảm ơn."
+          effects: { money: -4, renown: 2, relations: 1 }
+    - id: guards
+      label: "Gọi bảo vệ dẹp đám đông"
+      outcomes:
+        - weight: 1
+          text: "Cổng trụ sở đóng chặt. Hình ảnh hôm ấy lan khắp mạng xã hội, kèm theo tên bạn."
+          effects: { renown: -3, heat: 3 }
