@@ -878,7 +878,9 @@ spends:
     hint: "Miễn phí. Năm sau bạn sẽ ngồi vào phòng thi, và chỉ thi được đến một độ tuổi nhất định. Có đỗ mới lên được viên chức."
     status: reviewed
     scene: [desk]
-    when: 'age >= 18 && age <= 34 && !facts.civil_pass && !retired && ((territory startsWith "vietnam" && year >= 1946) || (territory == "china" && year >= 1994) || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || territory == "france" || (territory == "japan" && year >= 1894))'
+    # The same years as the tenure rule of civil_office (occupations.yml): Vietnam recruits by exam from 1991
+    # (2026-12-01 playtest: the row promised "no pass, no tenure" in 1977, when tenure needed none).
+    when: 'age >= 18 && age <= 34 && !facts.civil_pass && !retired && ((territory startsWith "vietnam" && year >= 1991) || (territory == "china" && year >= 1994) || (territory in ["india", "uk", "usa"] && year >= 1947) || (territory == "russia" && year >= 1992) || territory == "france" || (territory == "japan" && year >= 1894))'
     price: 0
     max_per_year: 1
     plan: {event: civil_exam, in_years: 1}
@@ -1014,6 +1016,21 @@ spends:
     plan: {event: adult_evening_class, in_years: 1}
     group: courses
     variant: "lớp tương đương"
+  # A way to raise Học vấn (scholarship), which the exit permit and the visa read (2026-12-01 playtest: no row raised
+  # it; the evening class and the trade course raise Knowledge only).
+  - id: course_language
+    title: "Học ngoại ngữ"
+    text: "Bạn ghi tên một lớp ngoại ngữ, tối nào cũng ôn từ mới và tập nói."
+    hint: "Học vấn tăng khi khóa học kết thúc vào năm sau. Giấy tờ đi nước ngoài xét cả vốn ngoại ngữ."
+    status: draft
+    scene: [desk]
+    when: 'age >= 14 && !in_prison && year >= 1900'
+    price: 0.04
+    max_per_year: 1
+    effects: {knowledge: 1}
+    plan: {event: course_language_done, in_years: 1}
+    group: courses
+    variant: "ngoại ngữ"
   - id: course_exam_prep
     title: "Xin bố mẹ cho học thêm, luyện thi"
     text: "Bố mẹ dành dụm cho bạn đi học thêm. Tối nào bạn cũng ôn bài và giải đề cho kỳ thi sắp tới."

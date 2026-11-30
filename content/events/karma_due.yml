@@ -725,3 +725,30 @@
           effects: { happiness: -2, relations: -2 }
           kin: [{ role: friend, bond: -8 }]
           karma: { add: unpaid_debt }
+
+# --- scapegoat -----------------------------------------------------------------------------------------------------------
+
+- id: karma_scapegoat_blame
+  status: draft
+  title: "Người bị đổ lỗi"
+  text: "Một sai sót của bạn khiến cả nơi làm việc bị khiển trách. Cấp trên đang tìm người chịu trách nhiệm, và mọi ánh mắt dồn về một người mới đến, hiền lành, ít nói. Gương mặt người ấy quen đến lạ, như bạn từng nợ họ điều gì từ rất lâu."
+  when: 'karma.scapegoat && age >= 20 && age <= 65 && occupation != "" && !in_prison && !in_service'
+  scene: [desk]
+  weight: 40
+  once: true
+  choices:
+    - id: own_up
+      label: "Đứng ra nhận lỗi của mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn đứng dậy nói rõ lỗi là của mình. Bạn bị trừ lương mấy tháng, nhưng người kia nhìn bạn rất lâu, rồi khẽ gật đầu như vừa trả xong một món nợ cũ."
+          effects: { money: -0.2, relations: 2, happiness: 2 }
+          karma: { settle: scapegoat }
+    - id: stay_silent
+      label: "Im lặng để người kia gánh"
+      outcomes:
+        - weight: 1
+          bad: true
+          text: "Bạn cúi mặt nhìn xuống bàn. Người kia bị đuổi việc ngay trong tuần, còn bạn mang theo một cảm giác nặng nề không gọi được tên."
+          effects: { happiness: -3 }
+          karma: { add: scapegoat }

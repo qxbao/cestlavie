@@ -34,3 +34,23 @@
         - weight: 1
           text: "Bạn xin rút tên khỏi lớp. Cơm áo trước mắt vẫn nặng hơn một tấm bằng."
           effects: { happiness: -1 }
+
+# The end of a language course taken from Spend & invest (course_language): it raises Học vấn, which the exit permit
+# and the visa read.
+- id: course_language_done
+  status: draft
+  title: "Hết khóa ngoại ngữ"
+  text: "Khóa ngoại ngữ đã đến buổi cuối. Bạn đọc được một trang báo nước ngoài, dù vẫn phải tra từ điển."
+  when: "false"
+  still: '!in_prison'
+  scene: [desk]
+  weight: 1
+  outcomes:
+    - weight: 3
+      text: "Bạn nói được những câu đơn giản và nghe hiểu người bản xứ khi họ nói chậm."
+      effects: { happiness: 1 }
+      skills: { scholarship: 3 }
+    - weight: 1
+      bad: true
+      text: "Bạn theo không kịp lớp, vốn từ học được rơi rụng dần."
+      skills: { scholarship: 1 }

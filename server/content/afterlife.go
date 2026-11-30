@@ -112,6 +112,9 @@ type JudgmentEnv struct {
 	// Facts are the ended Life's facts as cards read them (`facts.wrongly_convicted`): a court's wrong verdict can
 	// send the dead to the City of the Wrongly Dead. Empty for a Judgment outside a Life (Judge).
 	Facts map[string]any `expr:"facts"`
+	// Remembered: a spouse or child of the ended Life still lives to keep its altar (false outside a Life), so a
+	// verdict does not say "no one keeps an altar for you" to a Soul with heirs (2026-12-01 playtest).
+	Remembered bool `expr:"remembered"`
 	// Realm is the Realm Judgment chose; only Role entry conditions see it.
 	Realm string `expr:"realm"`
 }
@@ -280,6 +283,9 @@ type GateOption struct {
 	// Start (Life stat deltas) and Imprint are the cost the next Life carries.
 	Start   Effects `yaml:"start"`
 	Imprint string  `yaml:"imprint"`
+	// IncomeFifth (1–5, 0 = drawn) is the income fifth the family is born in, so an option that names a poor or a
+	// rich house keeps its word (2026-12-01 playtest: "a poor village" was born into a well-off family).
+	IncomeFifth int `yaml:"income_fifth"`
 	// Grade is the lowest Afterlife Record grade the option is offered to (low when empty).
 	Grade string `yaml:"grade"`
 	// The start of the next Life (ADR 0022): its Birth Standing (where the Territory-year has it), Temperament, Gifts
@@ -302,6 +308,9 @@ type Realm struct {
 	Gate      []GateOption   `yaml:"gate_options"`
 	// Imprint (optional) is the mark the Realm leaves on a Soul that is reborn from it.
 	Imprint string `yaml:"imprint"`
+	// Sustained (optional): the Realm feeds its Souls, so a Soul with no one left to make offerings does not starve
+	// there (2026-12-01 playtest: a monk in the Pure Land was told the soul "began to wither" in year one).
+	Sustained bool `yaml:"sustained"`
 	// Depth (optional) is the level of the Realm in its Cosmology, e.g. 1–18 of the hell levels; 0 = not layered.
 	Depth int `yaml:"depth"`
 	// Moves are the Sentences and Offers that take the Soul to other Realms of the Cosmology, checked every year.
@@ -438,9 +447,13 @@ type Texts struct {
 	RebirthFinal string `yaml:"rebirth_final"`
 	// RebirthWait is the line under "stay" on a rebirth Offer ("%d" years to the next one); RebirthLast replaces it
 	// when the End of the Three Worlds comes first. Both optional.
-	RebirthWait  string `yaml:"rebirth_wait"`
-	RebirthLast  string `yaml:"rebirth_last"`
-	AbideTitle   string `yaml:"abide_title"`
+	RebirthWait string `yaml:"rebirth_wait"`
+	RebirthLast string `yaml:"rebirth_last"`
+	AbideTitle  string `yaml:"abide_title"`
+	// AbideAsk (optional) is the question of an abiding Offer; the Realm's or throne's abide text, which tells the
+	// ending, comes only once it is accepted (2026-12-01 playtest: the Offer said "you have left the cycle" before
+	// the choice).
+	AbideAsk     string `yaml:"abide_ask"`
 	ReturnText   string `yaml:"return_text"`
 	ReturnLabel  string `yaml:"return_label"`
 	ImprintTitle string `yaml:"imprint_title"`

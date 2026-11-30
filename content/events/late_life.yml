@@ -131,7 +131,9 @@
   status: reviewed
   title: "Không còn làm nổi việc cũ"
   text: "Sức khỏe sa sút đến mức bạn không còn làm nổi việc cũ."
-  when: 'occupation != "" && !retired && age >= 40 && health < 25'
+  # An Office holder leaves by its ladder's age (office.go), unless too ill to sit at all (2026-12-01 playtest: a
+  # colonel wounded at the front was sent home at 40 while the ladder keeps generals to 68-75).
+  when: 'occupation != "" && !retired && age >= 40 && health < 25 && (office.rank == 0 || health < 10)'
   scene: [desk, day]
   weight: 10000
   once: true
@@ -146,7 +148,7 @@
   status: reviewed
   title: "Hợp đồng không được gia hạn"
   text: "Nơi bạn làm việc báo sẽ không gia hạn hợp đồng nữa. Họ nói lời cảm ơn, nhưng chỗ của bạn đã có người khác."
-  when: 'occupation != "" && occupation != "army_service" && occupation != "military_officer" && !retired && age >= 50 && age < retire_age + 5 && pension'
+  when: 'occupation != "" && occupation != "army_service" && occupation != "military_officer" && office.rank == 0 && !retired && age >= 50 && age < retire_age + 5 && pension'
   scene: [desk, day]
   weight: 3
   once: true
@@ -665,7 +667,8 @@
   status: reviewed
   title: "Ra quân theo tuổi"
   text: "Đến tuổi ra quân theo quy định, bạn nhận quyết định nghỉ, bàn giao đơn vị cho lớp sau rồi xếp quân phục vào đáy tủ."
-  when: '!retired && ((occupation == "army_service" && age >= 55) || (occupation == "military_officer" && age >= 60)) && !pension'
+  # An Office holder (a colonel, a general) serves to its ladder's age instead and retires with it (office.go).
+  when: '!retired && office.rank == 0 && ((occupation == "army_service" && age >= 55) || (occupation == "military_officer" && age >= 60)) && !pension'
   scene: [rifle]
   salience: passage
   weight: 10000
@@ -681,7 +684,7 @@
   status: reviewed
   title: "Về trí sĩ"
   text: "Tuổi đã cao, theo lệ bạn phải rời công sở, nhường chỗ cho lớp trẻ."
-  when: '!retired && occupation == "civil_office" && age >= 65 && !pension'
+  when: '!retired && office.rank == 0 && occupation == "civil_office" && age >= 65 && !pension'
   scene: [desk, day]
   salience: passage
   weight: 10000

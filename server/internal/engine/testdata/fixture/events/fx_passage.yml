@@ -19,11 +19,34 @@
           bad: true
           text: "Bạn chưa đỗ, hẹn sang năm thi lại."
           plan: { event: fx_passage_exam, in_years: 1 }
+    - id: queue
+      label: "Nộp hồ sơ xét tuyển"
+      outcomes:
+        - weight: 1
+          text: "Hồ sơ đã nộp, sang năm mới có trả lời."
+          plan: { event: fx_passage_queue, in_years: 1 }
     - id: quit
       label: "Thôi không thi"
       outcomes:
         - weight: 1
           text: "Bạn gác lại chuyện thi cử."
+
+# A plan-only card (`when: "false"`, not `once`) that plans itself again: it comes back every year while its `still`
+# holds (2026-12-01 playtest: an exit permit's "wait until next year" never returned).
+- id: fx_passage_queue
+  status: draft
+  title: "Hồ sơ xét tuyển"
+  text: "Hồ sơ của bạn vẫn đang chờ."
+  when: "false"
+  still: "age <= 16"
+  weight: 1
+  choices:
+    - id: wait
+      label: "Chờ thêm"
+      outcomes:
+        - weight: 1
+          text: "Người ta hẹn bạn sang năm."
+          plan: { event: fx_passage_queue, in_years: 1 }
 
 # A stop at age 10 for a Life born in France from 2035, so a test can act on the spend rows of a child.
 - id: fx_passage_childhood

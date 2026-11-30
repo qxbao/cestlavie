@@ -337,7 +337,7 @@ func (a *Afterlife) lineageYear(income *AfterlifeIncome) []Entry {
 		}
 		out = append(out, Entry{EventID: "lineage_gone", Text: text})
 	}
-	a.starving = !remembered && a.stats[content.StatVeneration] == 0
+	a.starving = !remembered && a.stats[content.StatVeneration] == 0 && !a.realm.Sustained
 	if a.starving {
 		if !a.ly.said.starving {
 			a.ly.said.starving = true
