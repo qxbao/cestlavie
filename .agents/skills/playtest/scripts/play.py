@@ -27,6 +27,8 @@ Commands:
                                         holds a preferred word, else the first choice); for fast-forwarding only.
                                         It stops at a stage change and before a stage scene (Judgment, an Offer,
                                         the Gate, the potion, the Kalpa), unless --through-scenes
+                                        One Advance runs to the next card, so --until-age stops at the first card
+                                        at or past that age, not on the birthday itself
   token                                 print the guest token (to open this Soul in the browser, see SKILL.md)
   raw <Method> ['<json>'] [--path a.b.c]
                                         any RPC, printed in full (lifeId is filled in); --path picks one field,
@@ -199,6 +201,9 @@ def cmd_status(st):
                        for f in life.get("figures", [])])
     if life.get("pending"):
         print_decision(life["pending"], ">>> PENDING")
+    inv_pending = (life.get("investments") or {}).get("pending")
+    if inv_pending:  # a business offer or a financing card waits in Spend & invest, not on the year
+        print_decision(inv_pending, ">>> FINANCING (answer it with `choose`)")
 
 
 def cmd_adv(st, n):
@@ -262,6 +267,10 @@ def cmd_work(st, args):
 
 def cmd_spend(st):
     life = call("GetLife", {"lifeId": st["lifeId"]}, st["token"])["life"]
+    if life.get("stage") not in ("life", "afterlife"):
+        # Judgment, the Gate, the potion: no Spend & invest (2026-12-01: the Gate showed the last Life's rows).
+        print(f"no Spend & invest at stage {life.get('stage')}; answer the pending scene first")
+        return
     if life.get("stage") == "afterlife":
         r = call("Advance", {"lifeId": st["lifeId"], "decisionNo": decision_no(life)}, st["token"])
         opts = ((r.get("years") or [{}])[-1].get("afterlifeSpending")) or life.get("afterlifeSpending") or []
@@ -275,7 +284,10 @@ def cmd_spend(st):
     for o in inv.get("options") or []:
         price = (o.get("price") or {}).get("nominal", 0)
         group = f"{o.get('groupTitle')} / " if o.get("groupTitle") else ""
-        print(f"- {o.get('choiceId')} | {group}{o.get('title')} {o.get('variant') or ''} kind={o.get('kind')} "
+        variant = o.get("variant") or ""
+        if variant and variant.lower() in (o.get("title") or "").lower():
+            variant = ""  # the title already names it ("lớp buổi tối lớp buổi tối")
+        print(f"- {o.get('choiceId')} | {group}{o.get('title')} {variant} kind={o.get('kind')} "
               f"afford={o.get('affordable', False)} price={price:.1f} dark={o.get('dark', False)} {o.get('hint') or ''}")
     for g in inv.get("lifestyle") or []:  # "Lối sống": one setting per group, chosen like a spend row
         print(f"Lối sống / {g.get('title')}:")
