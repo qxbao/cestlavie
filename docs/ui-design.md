@@ -227,22 +227,12 @@ The user picked this look from three live prototypes (a rich modern pixel dioram
 ## 7. Screens
 
 ### Landing (replaces the Soul list and the separate welcome gate)
-1. **Hero: a full-viewport pixel diorama.** Requirements:
-   - The text block is centred vertically, with generous spacing between title, rule, premise, button and note.
-   - A dark radial scrim sits behind the text so the title never fights the sprites.
-   - All motion is smooth: ease curves and cross-fades, never `steps()`.
-
-   The diorama that plays one Cycle in about 20 seconds and loops. It runs village by day → dusk → night → the Nại Hà bridge in Underworld light → dawn with a newborn. The title "C'est la vie" sits over it in Alegreya, with one line of premise and a big **Đầu thai** Start button.
-2. **Tiếp tục:** a card for each running Soul, showing the portrait, current name, age, place and Kalpa, with a Continue button. It replaces "Linh hồn 3".
-3. **Tùy chọn** (collapsed; the defaults let the player start at once):
-   - era: past, present, future or random;
-   - Territory: drawn by births or chosen;
-   - length of a Life: about 15, 25 or 40 minutes, mapped to the client clock;
-   - first name.
-
-   `StartLifeRequest` already takes `birth_year` and `territory`.
-4. **Luân hồi:** three framed panels (Kiếp → Phán xét → Hậu kiếp) that explain the loop.
-5. **Kệ Kiếp:** the Chronicle shelf, with the portraits of past Lives standing in a row.
+Redesigned 2026-11-30 as a game title screen in sơn mài: the whole page wears the lacquer skin whatever the theme. One orchestrated load (the lacquer curtain lifts, the gold-leaf title inks in, a sheen passes over it every 12 s) and one scroll-driven story; everything else stays quiet.
+1. **Hero: a full-viewport pixel diorama.** The Cycle cross-fades through five slots of 6 s (village by day → dusk → night → the Nại Hà bridge in Underworld light → dawn with a newborn); only the slot on screen runs at 12 fps. The lettering sits left over a lacquer scrim (centred on a phone) and leaves the scene clear on the right: the title "c'est la vie" in Alegreya 800 gold leaf, one line of premise, the big **Bắt đầu** button, then "Tiếp tục <name>" for the latest running Soul and **Tùy chọn**, and the contract link. At its foot, a timeline of the five slots (click to jump; the running one fills) and a live strip of real births and deaths since the page opened (UN WPP 2024 rates, `worldPulse` in `heroCycle.ts`).
+2. **Tùy chọn** opens as a sheet over the hero (a bottom sheet on a phone), inside the landing form so its button starts the Life: first name, era, Territory (always drawn), length of a Life (about 15, 25 or 40 minutes), and a met Imprint to start with.
+3. **Tiếp tục:** a row for each running Soul: portrait, name, Kiếp number, stage, birth year and place, Continue and Delete (or Restart when outdated).
+4. **Luân hồi** told by scrolling: the diorama stays pinned (above the text on a phone) while four stops pass, Kiếp → Phán xét → Hậu kiếp → Đầu thai, each a son seal on a thread. The stop being read sets the picture and the light of the section (warm, Underworld blue, heaven gold, dawn).
+5. **Bộ sưu tập:** the portraits of past Lives standing on a lacquer shelf with a gold edge, each with its birth year, and a link to the Chronicle; then **Sổ dấu ấn**, one ruled row that opens into a ledger of Imprints (a son seal marks a met one).
 6. **The intro and 18+ content warning** as a contract to sign, "Khế ước đầu thai", on the Sổ Nam Tào paper of the birth page: two short clauses, an optional third with the "Bớt cảnh nặng" box and its note, a signature line and a red seal when signed. It opens by itself on the first visit and later from a small link under the Start button. (Settled 2026-11-28: the inline note with a disclosure was too wordy.)
 7. **Account controls** in a small top-right menu: one "Đăng nhập" row that opens a modal to pick the provider, or, once signed in, the account's email and "Đăng xuất". An account error is shown once, with a retry, and never left as a permanent red line.
 
@@ -287,7 +277,8 @@ Motion must be **smooth**: use ease-out or spring-like cubic-bézier curves, 60 
 
 | Moment | Motion |
 |---|---|
-| Landing hero | looping Cycle diorama (pixel steps, not smooth tweening), parallax layers, drifting incense smoke |
+| Landing hero | curtain lifts and the title inks in once; the Cycle cross-fades with a slow push-in, parallax layers, drifting incense smoke, rising embers, the slot timeline fills |
+| Landing story | the pinned diorama cross-fades and the section light shifts as each stop of Luân hồi is read |
 | Start / Đầu thai | page-turn into the lot drawing |
 | Lot drawing | drum spin with deceleration |
 | Seal | stamp with ink spread |

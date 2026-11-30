@@ -15,16 +15,19 @@ export function ImprintBook({ api }: { api: Api }) {
   const t = vi.afterlife.book;
   const entries = book.data?.imprints ?? [];
   return (
-    <details className="panel" aria-label={t.title}>
-      <summary className="panel-title cursor-pointer select-none px-5 py-4 text-2xl">
-        <Icon name="imprints" className="panel-icon" />{t.title}
+    <details className="book" aria-label={t.title}>
+      <summary className="book-summary">
+        <Icon name="imprints" className="book-icon" />
+        <span className="book-title">{t.title}</span>
+        {entries.length > 0 && <span className="book-count">{entries.filter((im) => im.met).length}/{entries.length}</span>}
+        <Icon name="more" className="book-chevron" />
       </summary>
-      <div className="space-y-4 px-5 pb-5">
-        <p className="text-fg-2">{t.hint}</p>
+      <div className="book-body">
+        <p className="land-hint">{t.hint}</p>
         {book.isError && <p className="text-sm text-fg-2">{t.error}</p>}
         <ul className="grid gap-3 sm:grid-cols-2">
           {entries.map((im) => (
-            <li key={im.id} className="sub-block space-y-1 p-3">
+            <li key={im.id} className="book-entry" data-met={im.met || undefined}>
               <p>
                 <span className="font-semibold">{im.name}</span>{" "}
                 <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>{label(vi.afterlife.kinds, im.kind)}</span>{" "}

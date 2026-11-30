@@ -1,11 +1,174 @@
-/* The fonts of the standalone pages (privacy.html, credits.html), the same self-hosted families as the game:
-   Georgia, their old face, has no Vietnamese glyphs on Windows, so marks fell back to another font. */
+/* The standalone pages (privacy.html, credits.html): the game's own fonts and skins. Light is the giấy điệp paper of a
+   Life, dark the sơn mài lacquer of the landing. Georgia, their old face, has no Vietnamese glyphs on Windows, so
+   the self-hosted families are loaded here too. Layout: a slim bar back to the game, a large title with its lead,
+   then a sticky contents list beside the text (staticPage.ts marks the section being read). */
 @import "@fontsource/be-vietnam-pro/vietnamese-400.css";
 @import "@fontsource/be-vietnam-pro/vietnamese-600.css";
 @import "@fontsource/be-vietnam-pro/latin-400.css";
 @import "@fontsource/be-vietnam-pro/latin-600.css";
+@import "@fontsource/alegreya/vietnamese-400-italic.css";
 @import "@fontsource/alegreya/vietnamese-700.css";
+@import "@fontsource/alegreya/vietnamese-800.css";
+@import "@fontsource/alegreya/latin-400-italic.css";
 @import "@fontsource/alegreya/latin-700.css";
+@import "@fontsource/alegreya/latin-800.css";
 
-body { font-family: "Be Vietnam Pro", system-ui, sans-serif; }
-h1, h2 { font-family: Alegreya, Georgia, serif; font-weight: 700; }
+:root {
+  color-scheme: light dark;
+  --bg: #e9e4da;
+  --bg-2: #ddd5c6;
+  --fg: #1d1b18;
+  --muted: #5a5248;
+  --rule: #bfb29c;
+  --mark: #ae2b1f;
+  --link: #27486f;
+  --title: linear-gradient(180deg, #2a221b 0%, #1d1b18 100%);
+  --bar: rgb(233 228 218 / 0.82);
+  --display: Alegreya, Georgia, serif;
+  --sans: "Be Vietnam Pro", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #130e0b;
+    --bg-2: #20170f;
+    --fg: #ece3cf;
+    --muted: #a99a82;
+    --rule: #3a2c1f;
+    --mark: #c0412f;
+    --link: #e9cf88;
+    --title: linear-gradient(180deg, #f8eed2 0%, #e9cf88 40%, #c9a24c 70%, #9a7029 100%);
+    --bar: rgb(19 14 11 / 0.8);
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; overflow-wrap: anywhere; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--mark); outline-offset: 3px; border-radius: 2px; }
+code { font-size: 0.92em; padding: 0.05em 0.35em; border-radius: 4px; background: var(--bg-2); }
+
+/* The bar: the wordmark leads home, the button straight into the game. */
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 0.75rem clamp(1rem, 4vw, 3rem);
+  background: var(--bar);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+}
+.wordmark {
+  font-family: var(--display); font-weight: 800; font-size: 1.5rem; line-height: 1;
+  color: var(--fg); text-decoration: none;
+}
+.play {
+  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.45rem 1.25rem;
+  border-radius: 999px;
+  background: var(--mark); color: #fff6ec;
+  font-weight: 600; font-size: 0.9375rem; text-decoration: none;
+  transition: filter 140ms ease;
+}
+.play:hover { filter: brightness(1.12); }
+
+/* Title and lead */
+.top {
+  width: min(100% - 2rem, 68rem);
+  margin: 0 auto;
+  padding: clamp(3rem, 9vw, 6.5rem) 0 2.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+h1 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(3rem, 9vw, 6rem);
+  /* The gold is clipped to the glyphs, and only inside the box: Vietnamese marks (ề, ổ, ỗ) stand above the cap
+     height and below the baseline, so the box must be tall enough to hold them or they are cut off. */
+  line-height: 1.2;
+  margin-block: -0.1em -0.05em;
+  letter-spacing: -0.015em;
+  background: var(--title);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.date { margin: 1rem 0 0; color: var(--muted); font-size: 0.9375rem; }
+.lead {
+  max-width: 40rem;
+  margin: 1.75rem 0 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  line-height: 1.5;
+}
+/* The few facts that matter most, before the detail. */
+.gist { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 0.6rem; max-width: 40rem; }
+.gist li { position: relative; margin: 0; padding-left: 1.6rem; font-weight: 600; }
+.gist li::before {
+  content: ""; position: absolute; left: 0.15rem; top: 0.55em;
+  width: 0.55rem; height: 0.55rem; background: var(--mark); transform: rotate(45deg);
+}
+
+/* Contents beside the text */
+.layout {
+  width: min(100% - 2rem, 68rem);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 14rem minmax(0, 1fr);
+  gap: 4rem;
+  padding: 3rem 0 5rem;
+}
+.toc { position: sticky; top: 5.5rem; align-self: start; font-size: 0.9rem; }
+.toc p { margin: 0 0 0.75rem; font-weight: 600; color: var(--muted); }
+.toc ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--rule); }
+.toc a {
+  display: block; margin-left: -1px; padding: 0.35rem 0 0.35rem 1rem;
+  border-left: 2px solid transparent;
+  color: var(--muted); text-decoration: none; line-height: 1.35;
+  transition: color 200ms ease, border-color 200ms ease;
+}
+.toc a:hover { color: var(--fg); }
+.toc a[aria-current="true"] { color: var(--fg); border-left-color: var(--mark); }
+
+article { max-width: 40rem; }
+section + section { margin-top: 3rem; }
+h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  line-height: 1.15;
+}
+p, li { margin: 0.5rem 0; }
+ul { padding-left: 1.25rem; }
+li::marker { color: var(--mark); }
+.note { color: var(--muted); font-size: 0.95rem; }
+
+footer {
+  border-top: 1px solid var(--rule);
+  padding: 3rem 1rem;
+  display: grid; justify-items: center; gap: 0.75rem;
+  text-align: center; color: var(--muted); font-size: 0.9rem;
+}
+footer nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.5rem; }
+footer a { color: inherit; }
+footer a[aria-current="page"] { color: var(--fg); text-decoration: none; font-weight: 600; }
+
+@media (max-width: 820px) {
+  .layout { grid-template-columns: 1fr; gap: 2rem; padding-top: 2rem; }
+  .toc { position: static; }
+  .toc ol { display: flex; flex-wrap: wrap; gap: 0.4rem; border: 0; }
+  .toc a { margin: 0; padding: 0.35rem 0.8rem; border: 1px solid var(--rule); border-radius: 999px; }
+  .toc a[aria-current="true"] { border-color: var(--mark); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
