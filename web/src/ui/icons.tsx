@@ -4,7 +4,7 @@ import {
   LuCompass, LuCopy, LuEllipsis, LuFastForward, LuFeather, LuGem, LuGlobe, LuHeartHandshake, LuLandmark, LuLibrary,
   LuLifeBuoy, LuListTodo, LuLogIn, LuLogOut, LuMoon, LuPause, LuPlay, LuRotateCw, LuScrollText, LuSearch,
   LuSettings2, LuShare2, LuShieldCheck, LuSkipForward, LuSparkles, LuSquare, LuStar, LuStore, LuTrash2, LuUser,
-  LuUsers, LuUsersRound, LuALargeSmall, LuType, LuWind, LuFootprints, LuScale, LuDices, LuImageDown, LuWallet, LuX, LuTarget, LuCalendarRange, LuRotateCcw, LuKeyboard, LuCheck,
+  LuHouse, LuUsers, LuUsersRound, LuALargeSmall, LuType, LuWind, LuFootprints, LuScale, LuDices, LuImageDown, LuWallet, LuX, LuTarget, LuCalendarRange, LuRotateCcw, LuKeyboard, LuCheck,
 } from "react-icons/lu";
 
 /** The one icon set of the UI (docs/ui-design.md, "Icons"): Lucide line icons through react-icons, named by what
@@ -12,7 +12,7 @@ import {
 export const icons = {
   play: LuPlay, pause: LuPause, nextDecision: LuSkipForward, auto: LuFastForward, stop: LuSquare,
   menu: LuEllipsis, theme: LuMoon, gentle: LuShieldCheck, help: LuLifeBuoy, share: LuShare2, copy: LuCopy,
-  signIn: LuLogIn, signOut: LuLogOut, souls: LuLibrary, options: LuSettings2, back: LuArrowLeft, next: LuArrowRight,
+  signIn: LuLogIn, signOut: LuLogOut, home: LuHouse, souls: LuLibrary, options: LuSettings2, back: LuArrowLeft, next: LuArrowRight,
   remove: LuTrash2, retry: LuRotateCw, close: LuX, alert: LuCircleAlert, question: LuCircleHelp, more: LuChevronDown,
   star: LuStar, search: LuSearch, spend: LuCoins,
   feed: LuScrollText, self: LuUser, family: LuUsers, world: LuGlobe, money: LuWallet, soul: LuSparkles,

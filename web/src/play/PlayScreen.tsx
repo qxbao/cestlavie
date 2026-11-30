@@ -162,12 +162,12 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
   );
   const menu = (
     <>
+      {/* The way back to the home page mid-play (start another Soul, open a different one); a reload keeps this one. */}
+      <button type="button" className="menu-item" onClick={run.leave}><span className="menu-label"><Icon name="home" />{vi.cycle.toList}</span></button>
       {features && (
         <ShareLifeButton key={`${life.lifeId}/${life.livesLived}`} api={features} lifeId={life.lifeId} lifeNo={life.livesLived}
           displayedYear={inLife ? year : life.money?.year ?? life.year} menu />
       )}
-      {/* The way back to the Soul list mid-play (start another Soul, open a different one); a reload keeps this one. */}
-      <button type="button" className="menu-item" onClick={run.leave}><span className="menu-label"><Icon name="souls" />{vi.cycle.toList}</span></button>
       <ShortcutList />
     </>
   );
