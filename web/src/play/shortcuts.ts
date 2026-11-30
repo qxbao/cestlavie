@@ -33,7 +33,8 @@ export function usePlayShortcuts(run: LifeRun, canSpend: boolean) {
       if (event.defaultPrevented || event.repeat || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
       if (ownedByFocus(event.target)) return;
       if (run.decision || run.scene || run.spendingOpen || run.dead) return;
-      const key = event.key === "+" ? SHORTCUTS.faster : event.key.toLowerCase();
+      // Space by its physical key too: some keyboards and automation report it as "Spacebar" or an empty key.
+      const key = event.code === "Space" ? SHORTCUTS.pause : event.key === "+" ? SHORTCUTS.faster : event.key.toLowerCase();
       const at = SPEEDS.indexOf(run.speed);
       switch (key) {
         case SHORTCUTS.pause:
@@ -67,7 +68,24 @@ export function usePlayShortcuts(run: LifeRun, canSpend: boolean) {
       // Handled: Space must not also press the focused button or scroll the page.
       event.preventDefault();
     };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    // A focused button (the speed buttons the player just clicked) would otherwise be pressed by the Space key-up
+    // that follows the pause, in the browsers that press on key-up.
+    let swallowSpace = false;
+    const onKeyUp = (event: KeyboardEvent) => {
+      if (event.code !== "Space" || !swallowSpace) return;
+      swallowSpace = false;
+      event.preventDefault();
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      const already = event.defaultPrevented;
+      onKey(event);
+      swallowSpace = !already && event.defaultPrevented && event.code === "Space";
+    };
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("keyup", onKeyUp);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("keyup", onKeyUp);
+    };
   }, []);
 }

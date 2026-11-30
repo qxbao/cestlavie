@@ -90,6 +90,7 @@ const isPlan = (option: Option) => "plan" in option && option.plan;
 
 /** Exact deltas of an option, then its own hint (a plan row's promise). */
 function describe(option: Option): string {
+  if (!("effects" in option) && "risk" in option && option.risk) return vi.money.afterlifeLoss;
   return "effects" in option ? effectHint(option.effects) : "";
 }
 
@@ -187,6 +188,8 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
             const label = variant || option.title;
             const priceText = price.free ? vi.money.free : price.text;
             const effects = describe(option);
+            // A variant's own line: the odds of an Office bid ("Cơ hội: …") that the one group text cannot carry.
+            const own = "hint" in option ? option.hint : "";
             return (
               <span key={option.choiceId} className="flex flex-col items-start gap-1">
                 <button
@@ -200,6 +203,7 @@ function Row({ group, unit, busy, asking, working, onSpend }: {
                 >
                   {working === option.choiceId ? vi.money.spendWorking : asking === option.choiceId ? vi.money.spendConfirm : <><span>{label}</span>{priceText && <span className="spend-pill-price">{priceText}</span>}</>}
                 </button>
+                {own && <span className="text-xs text-fg-2">{own}</span>}
                 {effects && <span className="text-xs text-fg-2">{effects}</span>}
                 <Marks option={option} />
               </span>
@@ -318,6 +322,7 @@ export function SpendDialog({
 }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [asking, setAsking] = useState("");
+  const [placement, setPlacement] = useState<ReadonlyMap<string, { more: boolean; rank: number }>>(new Map());
   // The row just pressed says it is being handled while the purchase is on its way (a few hundred ms on a real network).
   const [sent, setSent] = useState("");
   const working = busy ? sent : "";
@@ -353,11 +358,21 @@ export function SpendDialog({
   const purchases = groupOptions(options.filter((option) => !WAYS_OF_LIVING.has(option.kind)));
   const ways = groupOptions(options.filter((option) => WAYS_OF_LIVING.has(option.kind)));
   const leading = purchases.filter((group) => groupAffordable(group) && !HOLDING_KINDS.has(group.options[0]?.option.kind ?? ""));
-  const featured = [
+  const featuredNow = [
     ...leading.filter(groupFree),
     ...leading.filter((group) => !groupFree(group)).sort((a, b) => groupScore(b) - groupScore(a)).slice(0, FEATURED),
   ];
-  const more = purchases.filter((group) => !featured.includes(group));
+  // The order is fixed while the dialog is open: a purchase changes what the player can afford, and a list that
+  // reshuffles under the pointer made players press the wrong row. A row keeps its place and its section (it only
+  // dims when it becomes unaffordable); a row that appears later goes to the end of its section.
+  const placed = new Map(placement);
+  for (const group of [...featuredNow, ...purchases]) {
+    if (!placed.has(group.key)) placed.set(group.key, { more: !featuredNow.includes(group), rank: placed.size });
+  }
+  if (placed.size !== placement.size) setPlacement(placed); // remembered for the next render
+  const byPlace = (a: Group, b: Group) => placed.get(a.key)!.rank - placed.get(b.key)!.rank;
+  const featured = purchases.filter((group) => !placed.get(group.key)!.more).sort(byPlace);
+  const more = purchases.filter((group) => placed.get(group.key)!.more).sort(byPlace);
   const rows = (groups: Group[]) => (
     <ul className="space-y-2">
       {groups.map((group) => <Row key={group.key} group={group} unit={unit} busy={busy} asking={asking} working={working} onSpend={tap} />)}

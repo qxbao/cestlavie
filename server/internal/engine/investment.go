@@ -2,6 +2,7 @@ package engine
 
 import (
 	"fmt"
+	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -204,6 +205,7 @@ func (l *Life) investmentOptions() []SpendOption {
 		if def.Available(env) && !l.ownsAsset(def.ID) {
 			price := def.PriceAt(l.market.medianIncome)
 			o := add("asset", def.ID, def.Title, price, false, "", l.money.Savings >= price, def.Effects)
+			o.Hint = assetHint(def)
 			if def.Credit && lender != nil {
 				// "Buy outright" and "on credit" are variants of one row.
 				o.Group, o.GroupTitle, o.GroupText, o.Variant = "asset_"+def.ID, def.Title, "Mua đứt hoặc trả dần theo khoản vay.", "mua đứt"
@@ -683,4 +685,27 @@ func (l *Life) sellAsset(action string, i int) Entry {
 	name := strings.ToLower(asset.def.Title)
 	return Entry{EventID: action, Title: strings.ReplaceAll(sale.Title, "{asset}", name),
 		Text: strings.ReplaceAll(sale.Text, "{asset}", name), MoneyChange: price - asset.value}
+}
+
+// assetHint is the line under an asset row: what it brings or costs a year against its price, and what it is for.
+func assetHint(def content.Asset) string {
+	price, net := def.Price, def.Yield-def.Upkeep
+	if def.RealPrice > 0 {
+		price, net = def.RealPrice, -def.RealUpkeep
+	}
+	var parts []string
+	if pct := int(math.Round(math.Abs(net) / price * 100)); price > 0 {
+		switch {
+		case net > 0 && pct > 0:
+			parts = append(parts, fmt.Sprintf("Mỗi năm thu về khoảng %d%% giá mua, đã trừ chi phí giữ.", pct))
+		case net < 0 && pct > 0:
+			parts = append(parts, fmt.Sprintf("Không sinh lời, mỗi năm tốn khoảng %d%% giá mua để giữ.", pct))
+		case def.Yield == 0:
+			parts = append(parts, "Không sinh lời.")
+		}
+	}
+	if def.Transport != "" {
+		parts = append(parts, "Dùng để đi lại.")
+	}
+	return strings.Join(parts, " ")
 }

@@ -65,6 +65,8 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
   const wallet = inAfterlife
     ? afterlifeScene ? life.afterlifeMoney : now?.realmId ? life.afterlifeMoney ?? snapshot?.afterlifeMoney : snapshot?.afterlifeMoney
     : undefined;
+  // One balance for the panel and the Spend dialog, so they never disagree.
+  const walletBalance = wallet ? (afterlifeScene ? wallet.balance : now?.afterlifeMoney ?? wallet.balance) : 0n;
   const afterlifeOptions = afterlifeScene ? life.afterlifeSpending : now ? now.afterlifeSpending : snapshot?.afterlifeSpending;
   const investmentCard = run.decision && investments?.pending && run.decision.eventId === investments.pending.eventId;
   const speaking = run.scene ?? run.decision;
@@ -224,7 +226,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
             {wallet && (
               <AfterlifeMoneyPanel
                 wallet={wallet}
-                balance={afterlifeScene ? wallet.balance : now?.afterlifeMoney ?? wallet.balance}
+                balance={walletBalance}
                 income={afterlifeScene ? undefined : now?.afterlifeIncome}
                 action={spendButton}
               />
@@ -280,7 +282,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
         <SpendDialog
           unit={wallet?.name || money?.currencyUnit || money?.currencySymbol || ""}
           income={inAfterlife ? undefined : money?.yearlyIncome?.nominal}
-          saved={inAfterlife ? Number(wallet?.balance ?? 0n) : money?.savings?.nominal ?? 0}
+          saved={inAfterlife ? Number(walletBalance) : money?.savings?.nominal ?? 0}
           options={(inAfterlife ? afterlifeOptions : investments?.options) ?? []}
           lifestyle={inAfterlife ? undefined : investments?.lifestyle}
           autos={inAfterlife ? undefined : investments?.autos}

@@ -98,9 +98,11 @@ func (s *Service) ListSouls(ctx context.Context, _ *connect.Request[pb.ListSouls
 			r = moved
 		}
 		var snap struct {
-			Stage string `json:"stage"`
-			Lives int32  `json:"lives"`
-			Name  string `json:"name"`
+			Stage         string `json:"stage"`
+			Lives         int32  `json:"lives"`
+			Name          string `json:"name"`
+			BirthYear     int32  `json:"birth_year"`
+			TerritoryName string `json:"territory_name"`
 		}
 		_ = json.Unmarshal(r.Snapshot, &snap)
 		sum := &pb.SoulSummary{
@@ -116,6 +118,9 @@ func (s *Service) ListSouls(ctx context.Context, _ *connect.Request[pb.ListSouls
 		}
 		if t := s.c.World.Territory(r.Territory); t != nil {
 			sum.TerritoryName = t.NameAt(int(r.BirthYear))
+		}
+		if snap.BirthYear > 0 && snap.TerritoryName != "" { // the Life the Soul lives now (or lived last)
+			sum.BirthYear, sum.TerritoryName = snap.BirthYear, snap.TerritoryName
 		}
 		out.Souls = append(out.Souls, sum)
 	}

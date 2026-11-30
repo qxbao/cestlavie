@@ -677,8 +677,10 @@ func (s *Service) appendChoices(ctx context.Context, row *store.Life, sl *engine
 
 func snapshot(sl *engine.Soul) []byte {
 	l := sl.Life()
+	o := l.Origin()
 	b, _ := json.Marshal(map[string]any{
 		"stage": sl.Stage(), "life_status": l.Status(), "lives": sl.Lives(), "lineage": sl.Lineage(), "name": l.Identity().Name,
+		"birth_year": o.Year, "territory_name": l.Territory().NameAt(o.Year),
 		"year": l.Year(), "age": l.Age(), "stats": l.Stats(), "skills": l.Skills(), "facts": l.Facts(),
 	})
 	return b
@@ -1034,7 +1036,7 @@ func spendingPB(options []engine.AfterlifeSpendOption) []*pb.AfterlifeSpendOptio
 	for _, o := range options {
 		out = append(out, &pb.AfterlifeSpendOption{
 			Id: o.ID, ChoiceId: o.ChoiceID, Title: o.Title, Kind: o.Kind, Price: o.Price, Affordable: o.Affordable,
-			Shortfall: o.Shortfall,
+			Shortfall: o.Shortfall, Risk: o.Risk,
 		})
 	}
 	return out

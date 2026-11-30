@@ -289,6 +289,15 @@ export function DecisionCard({ decision, busy, onChoose, showText, auto = false,
   return <Modal key={decision.eventId} label={aria} title={decision.title} onKeyDown={onKeyDown}>{body}</Modal>;
 }
 
+/** "Vì …": the deeds the Faith weighed, most frequent first, so the verdict is never a bare Realm name. The rule that
+ *  matched is not sent (only its text), so this lists what was on the scale, not which of it tipped it. */
+function JudgmentBecause({ deeds }: { deeds: readonly { kind: string }[] }) {
+  const counts = new Map<string, number>();
+  for (const d of deeds) counts.set(d.kind, (counts.get(d.kind) ?? 0) + 1);
+  const top = [...counts].sort((a, b) => b[1] - a[1]).slice(0, 4).map(([kind, n]) => `${vi.deeds[kind] ?? kind} × ${n}`);
+  return <p className="mt-2 text-sm text-fg-2">{top.length ? vi.afterlife.judgmentBecause(top.join(", ")) : vi.afterlife.judgmentNoDeeds}</p>;
+}
+
 /** The scene between two stages: the Judgment, the Rebirth Gate's options with their costs, the Imprint to
  *  drop. The clock is stopped; the answer goes through Choose. Same modal in the lacquer + gold look. */
 export function Scene({ scene, life, busy, auto, onChoose, autoChoosing, autoPick }: {
@@ -309,6 +318,7 @@ export function Scene({ scene, life, busy, auto, onChoose, autoChoosing, autoPic
         </p>
       )}
       {scene.text && <p className="decision-text">{scene.text}</p>}
+      {stage === "judgment" && <JudgmentBecause deeds={life.deeds ?? []} />}
       {stage === "gate" && life.gate?.forced && <p className="mt-2 text-sm text-fg-2">{vi.afterlife.forcedGate}</p>}
       {stage === "gate" && !life.gate?.forced && life.gate?.grade && (
         <p className="mt-2 text-sm text-gold">

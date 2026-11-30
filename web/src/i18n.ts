@@ -312,6 +312,8 @@ export const vi = {
     seeMore: (count: number) => `Xem thêm (${count})`,
     free: "Miễn phí",
     spendIntro: "Số tiền tính theo đơn vị tiền tệ nơi bạn sống. Mỗi khoản chi đều ảnh hưởng đến hạnh phúc, các mối quan hệ, sức khỏe và tương lai của bạn. Thời gian sẽ tạm dừng trong lúc bạn chọn.",
+    // Under an Afterlife spending (a bribe, a rank bought), next to its risk chip: the price is spent even when it fails.
+    afterlifeLoss: "Không thành thì tiền vẫn mất.",
     spendIntroAfterlife: "Tiền ở cõi này đến từ đồ cúng của người sống và bổng lộc của vai trò. Mỗi khoản chi đều ảnh hưởng đến hồn bạn. Thời gian sẽ tạm dừng trong lúc bạn chọn.",
     noOptionsAfterlife: "Ở cõi này chưa có khoản nào để chi.",
     worthIt: "Nên làm lúc này",
@@ -389,6 +391,8 @@ export const vi = {
     drop: "Buông bỏ",
     toJudgment: "Vào Phán xét",
     judgmentRealm: "Cõi giới",
+    judgmentBecause: (deeds: string) => `Vì những việc đã ghi lại trong đời bạn: ${deeds}.`,
+    judgmentNoDeeds: "Đời bạn không ghi lại việc nào đáng đưa lên cán cân.",
     forcedGate: "Không thể chọn nữa: vòng luân hồi cuốn bạn đi.",
     // The Afterlife Record (Hành trạng) grades a chosen Gate: a better Afterlife gives more and better options.
     record: "Hành trạng",

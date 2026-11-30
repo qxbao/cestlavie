@@ -17,7 +17,7 @@ export function lockedReason(p: PursuitInfo, age: number, open: string[]): strin
   return p.lockedReason || s.lockedFallback;
 }
 
-function Option({ p, selected, reason, onPick }: { p: PursuitInfo; selected: boolean; reason: string; onPick: () => void }) {
+function Option({ p, selected, reason, onPick }: { p: PursuitInfo; selected: boolean; reason: string; onPick: (row: HTMLElement) => void }) {
   const locked = reason !== "";
   return (
     <li>
@@ -27,7 +27,7 @@ function Option({ p, selected, reason, onPick }: { p: PursuitInfo; selected: boo
         aria-checked={selected}
         disabled={locked && !selected}
         data-locked={locked}
-        onClick={onPick}
+        onClick={(event) => onPick(event.currentTarget)}
         className="spend-row pursuit-option"
       >
         <span className="min-w-0 space-y-1">
@@ -78,6 +78,12 @@ export function PursuitDialog({ life, open, age, withSecondary, busy, onConfirm,
     else onClose();
   };
   const goOn = step === "main" && withSecondary;
+  // A new step is a new list: start it at the top instead of wherever the last one was scrolled to.
+  useEffect(() => {
+    const dialog = ref.current;
+    if (dialog) dialog.scrollTop = 0;
+    dialog?.querySelector(".spend-body")?.scrollTo?.(0, 0);
+  }, [step]);
 
   return (
     <dialog
@@ -117,7 +123,11 @@ export function PursuitDialog({ life, open, age, withSecondary, busy, onConfirm,
                     p={p}
                     selected={(step === "main" ? main : second) === p.id}
                     reason={lockedReason(p, age, open)}
-                    onPick={() => (step === "main" ? setMain(p.id) : setSecond(p.id))}
+                    onPick={(row) => {
+                      if (step === "main") setMain(p.id);
+                      else setSecond(p.id);
+                      row.scrollIntoView?.({ block: "nearest" }); // the chosen row stays in view beside "Xác nhận"
+                    }}
                   />
                 ))}
               </ul>

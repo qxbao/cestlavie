@@ -760,6 +760,7 @@ type AfterlifeSpendOption struct {
 	Price         int64                  `protobuf:"varint,5,opt,name=price,proto3" json:"price,omitempty"`
 	Affordable    bool                   `protobuf:"varint,6,opt,name=affordable,proto3" json:"affordable,omitempty"`
 	Shortfall     int64                  `protobuf:"varint,7,opt,name=shortfall,proto3" json:"shortfall,omitempty"` // what the Afterlife Money lacks for the price (0 when affordable)
+	Risk          string                 `protobuf:"bytes,8,opt,name=risk,proto3" json:"risk,omitempty"`            // low | medium | high | reckless: how likely the spending fails (the price is spent either way)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -841,6 +842,13 @@ func (x *AfterlifeSpendOption) GetShortfall() int64 {
 		return x.Shortfall
 	}
 	return 0
+}
+
+func (x *AfterlifeSpendOption) GetRisk() string {
+	if x != nil {
+		return x.Risk
+	}
+	return ""
 }
 
 type MoneyAmount struct {
@@ -7213,7 +7221,7 @@ type SoulSummary struct {
 	Status        string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"` // running | dissolved | abided
 	Stage         string                 `protobuf:"bytes,3,opt,name=stage,proto3" json:"stage,omitempty"`   // where the Soul is in its cycle (see LifeView.stage)
 	LivesLived    int32                  `protobuf:"varint,4,opt,name=lives_lived,json=livesLived,proto3" json:"lives_lived,omitempty"`
-	BirthYear     int32                  `protobuf:"varint,5,opt,name=birth_year,json=birthYear,proto3" json:"birth_year,omitempty"` // of the first Life
+	BirthYear     int32                  `protobuf:"varint,5,opt,name=birth_year,json=birthYear,proto3" json:"birth_year,omitempty"` // of the Life the Soul lives now, or lived last (the first Life for rows saved before 2026-12)
 	TerritoryName string                 `protobuf:"bytes,6,opt,name=territory_name,json=territoryName,proto3" json:"territory_name,omitempty"`
 	UpdatedAt     string                 `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"` // RFC 3339
 	// A running Soul made with older content: it cannot be played on; it can be restarted or deleted.
@@ -8397,7 +8405,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\x0fAfterlifeIncome\x12\x1c\n" +
 	"\tofferings\x18\x01 \x01(\x03R\tofferings\x12\x12\n" +
 	"\x04role\x18\x02 \x01(\x03R\x04role\x12\x18\n" +
-	"\apursuit\x18\x03 \x01(\x03R\apursuit\"\xc1\x01\n" +
+	"\apursuit\x18\x03 \x01(\x03R\apursuit\"\xd5\x01\n" +
 	"\x14AfterlifeSpendOption\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1b\n" +
 	"\tchoice_id\x18\x02 \x01(\tR\bchoiceId\x12\x14\n" +
@@ -8407,7 +8415,8 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\n" +
 	"affordable\x18\x06 \x01(\bR\n" +
 	"affordable\x12\x1c\n" +
-	"\tshortfall\x18\a \x01(\x03R\tshortfall\";\n" +
+	"\tshortfall\x18\a \x01(\x03R\tshortfall\x12\x12\n" +
+	"\x04risk\x18\b \x01(\tR\x04risk\";\n" +
 	"\vMoneyAmount\x12\x12\n" +
 	"\x04real\x18\x01 \x01(\x01R\x04real\x12\x18\n" +
 	"\anominal\x18\x02 \x01(\x01R\anominal\"\xfc\x02\n" +

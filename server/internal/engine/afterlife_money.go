@@ -73,7 +73,8 @@ type AfterlifeSpendOption struct {
 	ID, ChoiceID, Title, Kind string
 	Price                     int64
 	Affordable                bool
-	Shortfall                 int64 // what the Soul's Afterlife Money lacks for the price (0 when affordable)
+	Shortfall                 int64  // what the Soul's Afterlife Money lacks for the price (0 when affordable)
+	Risk                      string // low | medium | high | reckless, never a percentage; the price is spent either way
 }
 
 const afterlifeSpendPrefix = "afterlife_spend:"
@@ -131,6 +132,7 @@ func (a *Afterlife) moneyOptions(stage Stage, gate *Gate) []AfterlifeSpendOption
 			out = append(out, AfterlifeSpendOption{
 				ID: o.ID, ChoiceID: fmt.Sprintf("%s%d:%s", afterlifeSpendPrefix, a.year, o.ID),
 				Title: o.Title, Kind: o.Kind, Price: o.Price, Affordable: a.money >= o.Price, Shortfall: max(0, o.Price-a.money),
+				Risk: failRisk(1 - float64(o.Chance)/100),
 			})
 		}
 	}

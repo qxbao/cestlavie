@@ -143,6 +143,7 @@ message AfterlifeSpendOption {
   int64 price = 5;
   bool affordable = 6;
   int64 shortfall = 7; // what the Afterlife Money lacks for the price (0 when affordable)
+  string risk = 8; // low | medium | high | reckless: how likely the spending fails (the price is spent either way)
 }
 
 message MoneyAmount {
@@ -910,7 +911,7 @@ message SoulSummary {
   string status = 2; // running | dissolved | abided
   string stage = 3;  // where the Soul is in its cycle (see LifeView.stage)
   int32 lives_lived = 4;
-  int32 birth_year = 5; // of the first Life
+  int32 birth_year = 5; // of the Life the Soul lives now, or lived last (the first Life for rows saved before 2026-12)
   string territory_name = 6;
   string updated_at = 7; // RFC 3339
   // A running Soul made with older content: it cannot be played on; it can be restarted or deleted.
