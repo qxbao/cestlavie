@@ -338,8 +338,21 @@ func (l *Life) takeOffice(row *content.OfficeRow, track string, rank int, way st
 	if !l.office.held() {
 		entered = year
 	}
+	if !l.office.held() || l.office.track != track || rank > l.office.rank { // a higher Office: its standing comes at once
+		l.officeGrowth(l.c.Offices.Rules.Enter, rank+1)
+	}
 	bid := l.office.bidYear
 	l.office = officeState{row: row, track: track, rank: rank, since: year, termStart: year, way: way, dark: dark, entered: entered, bidYear: bid}
+}
+
+// officeGrowth applies an Office's stats and Skills, times the rung (a President gains more than a mayor).
+func (l *Life) officeGrowth(g content.Growth, rung int) {
+	for _, stat := range sortedKeys(g.Stats) {
+		l.apply(stat, g.Stats[stat]*rung)
+	}
+	for _, skill := range sortedKeys(g.Skills) {
+		l.growSkill(skill, g.Skills[skill]*rung)
+	}
 }
 
 // leaveOffice ends the Office with line, recording the Deed of an honest run when it was one.
@@ -376,13 +389,7 @@ func (l *Life) advanceOffice() []Entry {
 	if !o.held() {
 		return []Entry{e}
 	}
-	growth := l.c.Offices.Rules.Growth
-	for _, stat := range sortedKeys(growth.Stats) {
-		l.apply(stat, growth.Stats[stat])
-	}
-	for _, skill := range sortedKeys(growth.Skills) {
-		l.growSkill(skill, growth.Skills[skill])
-	}
+	l.officeGrowth(l.c.Offices.Rules.Growth, o.rank+1)
 	off := o.office()
 	if off.Term == 0 || o.way == content.WayCoup || l.year-o.termStart+1 < off.Term {
 		return nil
