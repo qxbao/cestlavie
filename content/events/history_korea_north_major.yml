@@ -1,0 +1,124 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: hist_korea_north_ganghwa
+  status: draft
+  brief: korea_north/1850-1900
+  once: true
+  salience: major
+  scene: [market]
+  title: "Hiệp ước Ganghwa"
+  text: "Sau hiệp ước với Nhật, người đi qua chợ bàn chuyện các cảng sắp mở. Một người đặt chiếc thúng xuống, hỏi nếu hàng từ tàu lên thì phải mua ở đâu."
+  when: "year >= 1876 && year <= 1878 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Hỏi người bán vải đến từ đâu"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe kể đường đi của tấm vải, từ bến tàu qua mấy tay buôn."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Rảo bước về cho kịp bữa cơm"
+      outcomes:
+        - weight: 1
+          text: "Qua đầu chợ, bạn vẫn còn nghe người ta mặc cả sau lưng."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_north_march_first
+  status: draft
+  brief: korea_north/1900-1945
+  once: true
+  sensitive: true
+  salience: major
+  scene: [korean_town]
+  title: "Ngày mồng Một tháng Ba"
+  text: "Ngoài phố có tiếng hô đòi độc lập. Một người nhét vào tay bạn tờ tuyên ngôn đã gấp tư, rồi đi theo đoàn người."
+  when: "year == 1919 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Đọc bản tuyên ngôn cho người bên cạnh nghe"
+      outcomes:
+        - weight: 1
+          text: "Giọng bạn lúc đầu còn thấp. Đến dòng cuối, có thêm mấy người đứng lại nghe."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Cất tờ giấy để đọc sau"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp lại theo nếp cũ. Những tiếng hô nhỏ dần khi bạn rẽ vào ngõ."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_north_war
+  status: draft
+  brief: korea_north/1945-1975
+  once: true
+  sensitive: true
+  salience: major
+  scene: [korean_town, fog]
+  title: "Chỗ nào còn nhận người"
+  text: "Tin chiến sự đến trước những người chạy loạn. Ở đầu phố, họ hỏi đường đến nơi còn nhận người. Một người kê chiếc ghế ra cho người đi bộ đã quá mỏi."
+  when: "year == 1950 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Hỏi xem đoàn người cần gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi lại tên nơi họ muốn đến. Người ngồi nghỉ nhờ bạn nhắc lại địa danh để khỏi nghe nhầm."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Tìm tin xem đường nào còn thông"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe ba lời chỉ đường khác nhau. Đến tối, bạn mới tìm được một người vừa đi qua đó."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_north_famine
+  status: draft
+  brief: korea_north/1975-2000
+  once: true
+  sensitive: true
+  salience: major
+  scene: [korean_town, famine]
+  title: "Đến ngày lĩnh lương thực"
+  text: "Đã đến ngày lĩnh lương thực mà cửa kho vẫn đóng. Một người ngồi bên bậc thềm hỏi bạn có nghe tin ở chợ còn bán gì không."
+  when: "year >= 1995 && year <= 1998 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Cùng hỏi xem khi nào kho mở"
+      outcomes:
+        - weight: 1
+          text: "Đến trưa, hai người nghe báo chưa có hàng. Bạn nhường người kia chỗ ngồi lúc quay về đợi."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Ra chợ xem còn món gì mua được"
+      outcomes:
+        - weight: 1
+          text: "Quầy gần nhất đã hết hàng. Ở dãy sau, bạn tìm được một ít bột rồi mang về."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_north_summit
+  status: draft
+  brief: korea_north/2000-2025
+  once: true
+  salience: major
+  scene: [korean_town]
+  title: "Hai phái đoàn gặp nhau"
+  text: "Đài phát bản tin về cuộc gặp liên Triều. Có người ngồi nghe đến hết, rồi lấy trong ngăn kéo ra một phong thư đã bạc màu."
+  when: "year == 2000 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Ngồi nghe hết bản tin"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe đến đoạn nói về đoàn tụ. Khi người bên cạnh hỏi lại, bạn nhớ chính xác họ đã nói gì."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Hỏi xem hôm sau có phát lại không"
+      outcomes:
+        - weight: 1
+          text: "Bạn chép giờ phát vào một mẩu giấy để ai đến muộn còn nghe được."
+          effects: { knowledge: 1 }

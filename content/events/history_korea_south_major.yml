@@ -1,0 +1,123 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: hist_korea_south_ganghwa
+  status: draft
+  brief: korea_south/1850-1900
+  once: true
+  salience: major
+  scene: [market]
+  title: "Hiệp ước Ganghwa"
+  text: "Sau hiệp ước với Nhật, người đi qua chợ bàn chuyện các cảng sắp mở. Một quầy đã bày ra tấm vải lạ, người bán cứ để khách sờ thử mà chưa nói giá."
+  when: "year >= 1876 && year <= 1878 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Hỏi người bán vải đến từ đâu"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe kể đường đi của tấm vải, từ bến tàu qua mấy tay buôn."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Rảo bước về cho kịp bữa cơm"
+      outcomes:
+        - weight: 1
+          text: "Qua đầu chợ, bạn vẫn còn nghe người ta mặc cả sau lưng."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_south_march_first
+  status: draft
+  brief: korea_south/1900-1945
+  once: true
+  sensitive: true
+  salience: major
+  scene: [korean_town]
+  title: "Ngày mồng Một tháng Ba"
+  text: "Ngoài phố có tiếng hô đòi độc lập. Một người nhét vào tay bạn tờ tuyên ngôn đã gấp tư, rồi đi theo đoàn người."
+  when: "year == 1919 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Đọc bản tuyên ngôn cho người bên cạnh nghe"
+      outcomes:
+        - weight: 1
+          text: "Giọng bạn lúc đầu còn thấp. Đến dòng cuối, có thêm mấy người đứng lại nghe."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Cất tờ giấy để đọc sau"
+      outcomes:
+        - weight: 1
+          text: "Bạn gấp lại theo nếp cũ. Những tiếng hô nhỏ dần khi bạn rẽ vào ngõ."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_south_war
+  status: draft
+  brief: korea_south/1945-1975
+  once: true
+  sensitive: true
+  salience: major
+  scene: [korean_town, fog]
+  title: "Chỗ nào còn nhận người"
+  text: "Tin chiến sự đến trước những người chạy loạn. Ở đầu phố, họ hỏi đường đến nơi còn nhận người. Một người kê chiếc ghế ra cho người đi bộ đã quá mỏi."
+  when: "year == 1950 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Hỏi xem đoàn người cần gì"
+      outcomes:
+        - weight: 1
+          text: "Bạn ghi lại tên nơi họ muốn đến. Người ngồi nghỉ nhờ bạn nhắc lại địa danh để khỏi nghe nhầm."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Tìm tin xem đường nào còn thông"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe ba lời chỉ đường khác nhau. Đến tối, bạn mới tìm được một người vừa đi qua đó."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_south_june
+  status: draft
+  brief: korea_south/1975-2000
+  once: true
+  salience: major
+  scene: [korean_town]
+  title: "Tháng Sáu xuống đường"
+  text: "Người xuống đường đòi được tự bầu tổng thống đi qua ngã tư. Một người chuyền cho bạn cốc nước, hỏi còn chỗ để đặt thêm bình không."
+  when: "year == 1987 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Chừa một khoảng bên lề cho người phát nước"
+      outcomes:
+        - weight: 1
+          text: "Người phát nước đặt bình xuống. Người đi qua uống vội rồi chuyền cốc lại cho người sau."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Về kể lại chuyện vừa thấy"
+      outcomes:
+        - weight: 1
+          text: "Bạn vừa dứt lời, người nghe hỏi ngày mai báo có đăng không."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_south_impeachment
+  status: draft
+  brief: korea_south/2000-2025
+  once: true
+  salience: major
+  scene: [korean_town]
+  title: "Phán quyết trên màn hình"
+  text: "Mọi người đứng trước một màn hình đang truyền phán quyết của tòa. Khi có người tới muộn hỏi đã nghe được gì, cả nhóm nhường họ vào gần hơn."
+  when: "year == 2017 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Ở lại nghe phần giải thích phán quyết"
+      outcomes:
+        - weight: 1
+          text: "Bạn nghe cho đến khi phát thanh viên đọc xong các lý do. Lúc đi, bạn kể lại cho một người ngoài phố."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Để người đến sau đứng vào chỗ mình"
+      outcomes:
+        - weight: 1
+          text: "Bạn lùi ra ngoài. Họ quay lại cảm ơn, rồi kéo một người nữa vào cho cùng nghe."
+          effects: { knowledge: 1 }
