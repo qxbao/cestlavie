@@ -146,6 +146,11 @@ func (a *Afterlife) env() content.Env {
 		a.peak = max(a.peak, a.rank+1)
 	}
 	env.Peak = a.peak
+	for _, st := range a.quests {
+		if st.state == QuestDone {
+			env.Quests++
+		}
+	}
 	if a.ly != nil {
 		_, env.Remembered, _ = a.ly.yield(&a.c.Afterlife.Cycle.Veneration, a.death.faith)
 	}

@@ -152,6 +152,9 @@ type ownedBusiness struct {
 	braced     bool    // shrunk since the last closure roll: that roll is milder
 	roundMark  float64 // the post-money value of its last Funding round, losing venture.round_decay a year
 	famed      bool    // its founder has had the Renown of business_rules.founder
+	// terr is where a business left behind under a manager stands after its owner moved away (nil: the Life's own
+	// Territory): it keeps that market's incomes and prices.
+	terr *content.Territory
 	BusinessHolding
 }
 

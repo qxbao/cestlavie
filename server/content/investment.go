@@ -277,6 +277,8 @@ type ManagerRules struct {
 	QualityCut float64 `yaml:"quality_cut"`
 	Hired      string  `yaml:"hired"`    // ledger line; {title} is the business
 	Returned   string  `yaml:"returned"` // the owner runs it again
+	// Abroad is the line of a move that leaves a managed business behind, still the Life's ({title} is the business).
+	Abroad string `yaml:"abroad"`
 }
 
 // BusinessStage names the Scale band that starts at From.
@@ -301,6 +303,7 @@ type BusinessLocks struct {
 	Pledged        string `yaml:"pledged"`
 	NoLender       string `yaml:"no_lender"`
 	StakesFull     string `yaml:"stakes_full"`
+	FarAway        string `yaml:"far_away"` // a managed business in a Territory the owner has left
 }
 
 // Asset prices and annual cash flows are in years of Territory-year median income, except traded goods

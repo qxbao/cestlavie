@@ -221,7 +221,7 @@ func (l *Life) revalue(b *ownedBusiness) {
 }
 
 // unitPrice is the opening price of the business's type today: the price of one unit of Scale.
-func (l *Life) unitPrice(b *ownedBusiness) float64 { return b.def.Price * l.market.medianIncome }
+func (l *Life) unitPrice(b *ownedBusiness) float64 { return b.def.Price * l.bizMedian(b) }
 
 // expandCost is what Mở rộng costs: business_rules.expand_cost x the Scale it adds x the price of a unit of Scale.
 func (l *Life) expandCost(b *ownedBusiness) float64 {
@@ -315,7 +315,7 @@ func (l *Life) addBusiness(b ownedBusiness) {
 // businessOfferCard builds the business_offer card, or a bare "nothing fits" card when no type does.
 func (l *Life) businessOfferCard(ev *content.Event) *Decision {
 	r := l.bizRules()
-	var past, fit, open, dark []*content.Business
+	var past, fit, venture, open, dark []*content.Business
 	for i := range l.c.Investment.Businesses {
 		def := &l.c.Investment.Businesses[i]
 		if !l.bizFits(def) {
@@ -330,6 +330,8 @@ func (l *Life) businessOfferCard(ev *content.Event) *Decision {
 			}
 		case years > 0:
 			fit = append(fit, def)
+		case def.Venture():
+			venture = append(venture, def)
 		default:
 			open = append(open, def)
 		}
@@ -340,11 +342,17 @@ func (l *Life) businessOfferCard(ev *content.Event) *Decision {
 	}
 	shuffle(open)
 	shuffle(dark)
+	shuffle(venture)
 	// A business the Life once owned leads, then the trade it knows, then one dark type if its ties call for it,
-	// then whatever else fits.
+	// then one Venture the Life qualifies for (the only road to a large company; a playtest of 2026-11-30 asked
+	// seven times and never saw the online marketplace), then whatever else fits.
 	list := append(past, fit...)
 	if len(dark) > 0 {
 		list = append(list, dark[0])
+	}
+	if len(venture) > 0 {
+		list = append(list, venture[0])
+		open = append(open, venture[1:]...)
 	}
 	list = append(list, open...)
 	if len(list) > r.OfferSize {
@@ -546,7 +554,9 @@ func (l *Life) businessActions(b ownedBusiness) []BusinessAction {
 	apart := l.apartRoles()
 	loanable := b.Value * r.BorrowRatio
 	out = append(out, locked(act("borrow", "Vay thế chấp", loanable, true, true), when(l.pledged(&b), r.Locked.Pledged), when(lender == nil, r.Locked.NoLender)))
-	if b.Managed {
+	if b.Managed && l.farAway(&b) {
+		out = append(out, locked(act("manage", "Tự trông coi lại", 0, false, true), r.Locked.FarAway))
+	} else if b.Managed {
 		out = append(out, act("manage", "Tự trông coi lại", 0, false, true))
 	} else {
 		out = append(out, act("manage", "Thuê người quản lý", 0, false, true))
@@ -689,16 +699,37 @@ func (l *Life) chooseBusiness(action, arg string) ([]Entry, error) {
 	return []Entry{entry}, nil
 }
 
-// sellBusinessesLeftBehind sells every business before a move to another Territory: a business runs on the market
-// of the Territory it stands in, and the Life leaves it (2026-11-30 playtest: a café in Vietnam earned US profits
-// once its owner had moved to the US). Like the job, the business stays behind.
+// sellBusinessesLeftBehind sells, before a move to another Territory, every business the Life runs itself: a
+// business runs on the market of the Territory it stands in, and the Life leaves it (2026-11-30 playtest: a café
+// in Vietnam earned US profits once its owner had moved to the US). A business under a hired manager stays where
+// it is and keeps that market's incomes and prices (fourth playtest of 2026-11-30: a leading software company was
+// sold on the way to the US with no say).
 func (l *Life) sellBusinessesLeftBehind(entry *Entry) {
-	for len(l.investment.businesses) > 0 {
-		b := &l.investment.businesses[0]
-		entry.Text += " Trước khi đi, bạn bán lại " + strings.ToLower(b.Title) + "."
-		l.closeBusiness(0, b.Value*l.saleRate(b))
+	for i := 0; i < len(l.investment.businesses); {
+		b := &l.investment.businesses[i]
+		if b.Managed && !b.Dark {
+			if b.terr == nil {
+				b.terr = l.terr
+			}
+			entry.Text += " " + l.bizLine([]string{l.bizRules().Manager.Abroad}, b.Title, 9)
+			i++
+			continue
+		}
+		entry.Text += " Trước khi đi, bạn bán lại " + strings.ToLower(b.Title) + " vì không có ai trông coi thay."
+		l.closeBusiness(i, b.Value*l.saleRate(b))
 	}
 }
+
+// bizMedian is the median income of the market a business works in this year.
+func (l *Life) bizMedian(b *ownedBusiness) float64 {
+	if b.terr == nil || b.terr == l.terr {
+		return l.market.medianIncome
+	}
+	return economyAt(b.terr, l.year, l.worldLine).market().medianIncome
+}
+
+// farAway reports whether a business stands in a Territory the Life has left.
+func (l *Life) farAway(b *ownedBusiness) bool { return b.terr != nil && b.terr != l.terr }
 
 // pledged reports whether a loan still rests on b: a pledge ends with the debt it secured (2026-11-30 playtest: a
 // repaid mortgage kept the business locked for borrowing and inheritance for good).
@@ -728,7 +759,6 @@ func (l *Life) advanceBusinesses() []Entry {
 		}
 	}
 	r := l.bizRules()
-	median := l.market.medianIncome
 	random := l.workRand(l.year, bizStreamYear)
 	var entries []Entry
 	for i := 0; i < len(inv.businesses); {
@@ -790,7 +820,7 @@ func (l *Life) advanceBusinesses() []Entry {
 			q = math.Max(0, q-r.Manager.QualityCut)
 		}
 		net := bizProfit(&b.def, q)*l.capacity(b) - r.StaffWage*float64(b.Staff)
-		whole := net * median
+		whole := net * l.bizMedian(b)
 		if b.Years <= 1 {
 			b.avgProfit = whole
 		} else {
