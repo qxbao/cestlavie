@@ -501,7 +501,7 @@ export const vi = {
     line: (n: number, place: string, decade: number, median: number, realms: string[]) =>
       `Người chơi khác có ${n} Kiếp sinh ở ${place} những năm ${decade}: tuổi thọ giữa ${median}` +
       (realms.length ? `, phần đông về ${realms.join(", ")}.` : "."),
-    counted: "Tính Linh hồn của tôi vào thống kê đồng lứa",
+    counted: "Góp vào thống kê đồng lứa",
   },
   // The Karma Ledger (play/panels.tsx KarmaList, ADR 0028). Never says when a debt comes due.
   karma: {
