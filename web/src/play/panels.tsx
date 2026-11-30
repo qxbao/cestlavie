@@ -66,8 +66,8 @@ export const KIND_STYLE: Record<string, string> = {
   mixed: "bg-yellow-900 text-yellow-200",
 };
 
-export function ImprintList({ imprints }: { imprints: ImprintView[] }) {
-  if (imprints.length === 0) return null;
+export function ImprintList({ imprints, pending = [] }: { imprints: ImprintView[]; pending?: ImprintView[] }) {
+  if (imprints.length === 0 && pending.length === 0) return null;
   return (
     <section aria-label={vi.afterlife.imprintsTitle} className="panel space-y-3 p-4">
       <h2 className="panel-title"><Icon name="imprints" className="panel-icon" />{vi.afterlife.imprintsTitle}</h2>
@@ -85,7 +85,21 @@ export function ImprintList({ imprints }: { imprints: ImprintView[] }) {
                 </span>
               </summary>
               <ImprintDetail text={im.text} effects={im.effects}
-                origin={im.lifeNo ? vi.afterlife.imprintFrom(im.from, im.lifeNo) : vi.afterlife.imprintAtStart} />
+                origin={im.earned ? vi.afterlife.imprintEarned(im.lifeNo) : im.lifeNo ? vi.afterlife.imprintFrom(im.from, im.lifeNo) : vi.afterlife.imprintAtStart} />
+            </details>
+          </li>
+        ))}
+        {pending.map((im) => (
+          <li key={`pending/${im.id}`}>
+            <details className="fold">
+              <summary>
+                <span className="font-medium">{im.name}</span>{" "}
+                <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[im.kind] ?? ""}`}>
+                  {label(vi.afterlife.kinds, im.kind)}
+                </span>
+                <span className="block text-xs text-fg-2">{vi.afterlife.imprintPending}</span>
+              </summary>
+              <ImprintDetail text={im.text} effects={im.effects} origin={vi.afterlife.imprintEarned(im.lifeNo)} />
             </details>
           </li>
         ))}

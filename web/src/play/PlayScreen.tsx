@@ -25,6 +25,7 @@ import { Stage } from "./Stage";
 import { play } from "./strings";
 import { TabBar, type Tab } from "./TabBar";
 import { RunNotice } from "./RunNotice";
+import { ImprintToasts } from "./ImprintToasts";
 import { usePlayShortcuts } from "./shortcuts";
 import { ShortcutList } from "./ShortcutList";
 import "./play.css";
@@ -182,6 +183,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
         {/* Centre: the scene with its caption, the focus pills, the ledger. */}
         <div className="contents lg:order-2 lg:flex lg:min-w-0 lg:flex-col lg:gap-3">
           <RunNotice notice={run.notice} onDismiss={run.dismissNotice} />
+          <ImprintToasts notices={life.notices} />
           <Stage picture={scenePicture} place={caption} household={household.map((f) => play.caption.member(f.name, f.age + passed))} line={stageLine} turn={now?.year} realmName={stageRealm}
             worldScene={run.scene && (run.stage === "end" || run.stage === "kalpa") ? run.stage : undefined} />
           {inAfterlife && <ContextHint topic="afterlife" />}
@@ -246,7 +248,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
             )}
           </div>
           <div className={pane(inAfterlife ? "soul" : "self")}>
-            {inAfterlife && <ImprintList imprints={life.imprints ?? []} />}
+            {inAfterlife && <ImprintList imprints={life.imprints ?? []} pending={life.pendingImprints ?? []} />}
           </div>
         </div>
 
@@ -266,7 +268,7 @@ export function PlayScreen({ run, features, online }: { run: LifeRun; features?:
               {pathPane}
               <div className={`${pane("family")} lg:col-span-2 xl:col-span-1`}>
                 <FigureList roster={run.roster} year={year} />
-                <ImprintList imprints={life.imprints ?? []} />
+                <ImprintList imprints={life.imprints ?? []} pending={life.pendingImprints ?? []} />
                 <KarmaList lines={life.karma ?? []} forgotten={life.karmaForgotten ?? 0} />
                 {features && <CycleMap api={features} lifeId={life.lifeId} lives={life.livesLived} />}
               </div>

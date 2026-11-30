@@ -419,6 +419,16 @@ export const vi = {
     // The Imprint detail and the Imprint Book (ADR 0022).
     imprintFrom: (realm: string, life: number) => `Nhận ở ${realm}, sau Kiếp thứ ${life}`,
     imprintAtStart: "Mang theo từ khi Linh hồn ra đời",
+    imprintEarned: (life: number) => `Khắc trong Kiếp thứ ${life}`,
+    imprintPending: "Theo bạn từ kiếp sau",
+    // Imprint notices (ADR 0030): the toast of an Imprint or a Hidden line met for the first time.
+    notice: {
+      imprint: "Dấu ấn mới",
+      line: "Tuyến ẩn mở ra",
+      held: "Đã ghi vào Sổ dấu ấn",
+      pending: "Sẽ theo bạn từ kiếp sau",
+      lineOf: (imprint: string) => `Do Dấu ấn ${imprint} mở ra`,
+    },
     imprintLasts: (n: number) => `Kéo dài ${n} kiếp`,
     imprintEffect: {
       atBirth: (name: string, delta: string) => `${name} ${delta} lúc sinh`,
@@ -435,6 +445,8 @@ export const vi = {
       pursuitCards: (name: string) => `Chuyện của hướng đi ${name}`,
       sceneCards: { rifle: "Chuyện binh đao", village: "Chuyện làng quê", desk: "Chuyện sách vở", famine: "Chuyện đói kém" } as Record<string, string>,
       gateOption: (label: string) => `Mở lựa chọn ở Cửa luân hồi: ${label}`,
+      income: (pct: number) => pct > 0 ? `Thu nhập cao hơn ${pct}%` : `Thu nhập thấp hơn ${-pct}%`,
+      yearly: (stat: string, delta: string) => `${stat} ${delta} mỗi năm`,
     },
     book: {
       title: "Sổ dấu ấn",
@@ -442,6 +454,10 @@ export const vi = {
       unmet: "Chưa nhận",
       howTo: "Cách nhận",
       noEffects: "Không thêm tác động nào ngoài lời kể.",
+      lines: "Tuyến ẩn",
+      lineHidden: "???",
+      lineLife: "trong đời",
+      lineAfterlife: "ở cõi sau",
       error: "Chưa tải được Sổ dấu ấn.",
     },
     startImprint: "Dấu ấn khởi đầu",

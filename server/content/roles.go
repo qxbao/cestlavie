@@ -65,6 +65,7 @@ type QuestStep struct {
 type Quest struct {
 	ID    string      `yaml:"id"`
 	Name  string      `yaml:"name"`
+	Hint  string      `yaml:"hint"` // how it opens, for the Imprint Book (an Imprint's quest only, ADR 0030)
 	Ranks []string    `yaml:"ranks"`
 	When  string      `yaml:"when"`
 	Steps []QuestStep `yaml:"steps"`

@@ -769,8 +769,8 @@ func (b *Bundle) checkImprint(a *Afterlife, i *Imprint, bad func(error)) {
 			f("quest %q has the id of a line", q.ID)
 		}
 		lines[q.ID] = true
-		if len(q.Ranks) > 0 {
-			f("quest %q: an Imprint's quest has no ranks", q.ID)
+		if len(q.Ranks) > 0 || q.Hint == "" {
+			f("quest %q: an Imprint's quest has no ranks and needs a hint", q.ID)
 		}
 		for _, s := range q.Steps {
 			if s.Crossing != "" {

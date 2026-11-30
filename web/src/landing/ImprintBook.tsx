@@ -34,6 +34,19 @@ export function ImprintBook({ api }: { api: Api }) {
                 <span className="text-xs text-fg-2">{vi.afterlife.imprintLasts(im.lives)}</span>
               </p>
               {im.met ? <ImprintDetail text={im.text} effects={im.effects} /> : <p className="text-xs text-fg-2">{t.unmet}</p>}
+              {(im.lines ?? []).length > 0 && (
+                <div className="text-xs">
+                  <p className="font-semibold">{t.lines}</p>
+                  <ul className="list-disc pl-4">
+                    {im.lines.map((line, i) => (
+                      <li key={i} data-opened={line.opened || undefined}>
+                        {line.opened ? line.name : t.lineHidden} <span className="text-fg-2">· {line.afterlife ? t.lineAfterlife : t.lineLife}</span>
+                        {!line.opened && <span className="block text-fg-2">{line.hint}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
               <p className="text-xs text-fg-2">{t.howTo}: {im.hint}</p>
             </li>
           ))}
