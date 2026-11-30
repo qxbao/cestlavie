@@ -145,11 +145,13 @@ Vietnamese players (V), each 1–3. Cost is the same for all (one L wave each, b
 | 1 | France (**done as draft, 2026-11-29**, branch `content/france`: T1–T10; T11 balance gates pending) | 3 | 3 | 3 | 3 | 12 | French Indochina Polities already exist; "Pháp" appears ~116 times in cards; the Christian Cosmology is full (400/400); Vietnamese diaspora; Algeria links to Islam. HMD from 1816. |
 | 2 | Japan (**done as draft, 2026-11-30**, branch `content/japan`: T1–T10 plus the school ladder; balance gates in T11) | 3 | 3 | 3 | 3 | 12 | Đông Du (1905–09), the 1940–45 occupation of Indochina and the 1945 famine (already in Vietnam cards), war with China, US occupation, today's trainee route. The Underworld fits (Enma, the Sanzu river, Datsue-ba). Ranked below France only because Shinto needs a Faith decision (R5). |
 | 3 | Norway | 3 | 2 | 3 | 1 | 9 | Opens the 300 Norse cards to births, not only to Conversions. Emigration to the USA 1850–1920 links to the USA; Lutheran rules exist; 1905 independence, 1940–45 occupation, oil. HMD from 1846. Picked over Sweden, which was neutral in both wars. |
-| 4 | Korea (two Territories, split 1945/48 like Vietnam) | 3 | 3 | 1 | 3 | 10 | Japanese rule, the Korean War (USA, China), Korean troops in South Vietnam, EPS labour and marriage migration today. Large Protestant share plus Buddhism and shamanism. Weak data before the 1950s: HMD only from 2003, so the series need reconstructions. Ranked 4th despite its score because of D. |
+| 4 | Korea (two Territories, split 1945/48, playable on main) | 3 | 3 | 1 | 3 | 10 | Japanese rule, the Korean War (USA, China), Korean troops in South Vietnam, EPS labour and marriage migration today. Large Protestant share plus Buddhism and shamanism. Weak data before the 1950s: HMD only from 2003, so the series need reconstructions. Ranked 4th despite its score because of D. |
 | 5 | Indonesia | 2 | 3 | 2 | 1 | 8 | The largest Muslim country fills the Islam gap; Bali is Hindu; the wayang roots of the shadow stage; Dutch rule, 1945 revolution, 1965, 1998. |
 | 6 | Germany (two Territories 1949–90) | 2 | 3 | 3 | 2 | 10 | Vietnamese contract workers in the GDR (pairs with the USSR route), two German states like two Vietnams, Jewish history. Ranked 6th: the most sensitive history of the list (the Holocaust) needs its own safety review before writing starts. |
 | 7 | Cambodia, Laos, Thailand | 3 | 2 | 1 | 2 | 8 | Close to Vietnam in 1945–89, Theravada Buddhism. Weak data; Khmer Rouge content is very heavy. |
 | 8 | Brazil, Mexico, Nigeria | 1 | 3 | 2 | 1 | 7 | Rich, but little links to existing content. |
+
+Korea on main uses the agreed 1945 occupation-zone split and 1948 state formation. It has six brief files and six authored defining events per Territory, 16 other history cards per Territory, and 21 place Moments per Territory. T4 is in progress (Bint 01M8NZ1KE0CGRMPWQBZQMY316Y). The balance gate will run with the merged content. The coverage report includes shared World Line cards in the 2025–2075 buckets, so the strong future count alone does not measure Korean local writing. The largest gaps are the late Joseon and colonial periods. Names, recent North Korean material data and some currency rates use documented project estimates.
 
 ### Standard units for one Territory (template)
 
@@ -218,4 +220,4 @@ Skill: `add-scenario` (W1); `add-engine-feature` for W2.
 Done (2026-11-29): Tier 0; Tier 1 units F1, F4, F5, F7; gate G1, C1, C2, C3, F2, F3; gate G2 (M1a and M1b; M1c not needed, M1d dropped); France (T1–T11). Next:
 
 1. R1 the Hindu Cosmology (Lives born in India are still judged into the Underworld under Chinese names), and P1 (drop `russia` from `conversion_asatru` at least).
-2. Norway, then Korea (Japan and R5 done as draft on 2026-11-30). Then R2 and R3, then the rest.
+2. Korea T4, then Norway. Japan and R5 are on main as draft. Then R2 and R3, then the rest.

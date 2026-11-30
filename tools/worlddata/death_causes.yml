@@ -20,9 +20,13 @@ profiles:
   modern_japan: {tuberculosis: 0.1, infection: 10, homicide: 0.03, road_accident: 0.3, other_accident: 2.5, lung_cancer: 5.5, cancer: 21, cardiovascular: 22, liver_disease: 1, overdose: 0.02, other: 37.55}
   modern_vietnam: {cholera: 0.1, tuberculosis: 2, infection: 10, homicide: 0.4, road_accident: 3, other_accident: 3, lung_cancer: 4, cancer: 12, cardiovascular: 32, liver_disease: 4, overdose: 0.5, other: 29}
 
+  modern_korea_south: {tuberculosis: 0.5, infection: 8, homicide: 0.2, road_accident: 1, other_accident: 3, lung_cancer: 5, cancer: 20, cardiovascular: 25, liver_disease: 2, overdose: 0.3, other: 35}
+
 # Each baseline holds until the next change. The latest profile also serves as
 # the baseline through 2075. Future distributions are estimates.
 timelines:
+  korea_north: {1850: early_asia, 1900: transition_asia, 1955: postwar_asia, 1980: late_asia}
+  korea_south: {1850: early_asia, 1900: transition_asia, 1955: postwar_asia, 1975: late_asia, 2000: modern_korea_south}
   uk:      {1850: early_europe, 1900: transition_europe, 1945: postwar_west, 1975: late_west, 2000: modern_uk}
   france:  {1850: early_europe, 1900: transition_europe, 1945: postwar_west, 1975: late_west, 2000: modern_france}
   usa:     {1850: early_usa, 1900: transition_usa, 1945: postwar_west, 1975: late_west, 2000: modern_usa}
@@ -35,6 +39,11 @@ timelines:
 # Shocks reserve a share of deaths during inclusive windows. Remaining deaths
 # follow the baseline proportions. The Territory-only rows refine Vietnam.
 shocks:
+  korea:
+    - {from: 1950, to: 1951, shares: {battle: 11, war: 20}}
+    - {from: 1952, to: 1953, shares: {battle: 7, war: 11}}
+  korea_north:
+    - {from: 1995, to: 1998, shares: {famine: 20}}
   all:
     - {from: 1918, to: 1918, shares: {influenza: 12}}
     - {from: 1919, to: 1919, shares: {influenza: 5}}
@@ -90,6 +99,8 @@ shocks:
 # Rounded estimates of maternal deaths per 100,000 live births. Interpolate
 # between anchors and hold the last value through the end of the timeline.
 maternal_per_100000_births:
+  korea_north: {1850: 850, 1900: 700, 1950: 570, 1970: 140, 1995: 160, 2000: 120, 2023: 56}
+  korea_south: {1850: 850, 1900: 700, 1950: 520, 1970: 95, 2000: 18, 2023: 8}
   uk:      {1850: 600, 1900: 450, 1950: 90, 2000: 12, 2023: 10}
   france:  {1850: 650, 1900: 450, 1950: 80, 2000: 10, 2023: 8}
   usa:     {1850: 750, 1900: 700, 1950: 90, 2000: 14, 2023: 20}

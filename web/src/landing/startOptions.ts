@@ -11,7 +11,7 @@ const eraYears: Record<Exclude<Era, "random">, readonly [number, number]> = {
 };
 
 /** The country ids of content/world/world.yml, in the order the options list them. */
-export const countryIds = ["vietnam", "china", "india", "russia", "uk", "usa", "france", "japan"] as const;
+export const countryIds = ["vietnam", "china", "india", "russia", "uk", "usa", "france", "japan", "korea"] as const;
 
 /** A chosen era becomes one year inside its span; "random" leaves the draw to the server. */
 export function resolveStartOptions(era: Era, country = "", pick: () => number = Math.random, imprint = ""): StartOptions {

@@ -1,0 +1,51 @@
+# yaml-language-server: $schema=../schema/events.schema.json
+
+- id: hist_korea_north_heat
+  status: draft
+  brief: korea_north/2025-2075
+  once: true
+  salience: major
+  scenario: heat_waves
+  scene: [korean_town]
+  title: "Nơi mở cửa giữa ngày nóng"
+  text: "Sau mấy ngày nóng gay gắt, một phòng sinh hoạt mở cửa cho người qua đường vào nghỉ. Trên bàn có một bình nước đã gần cạn."
+  when: "year >= 2030 && year <= 2055 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Xách thêm nước ra bàn"
+      outcomes:
+        - weight: 1
+          text: "Người ngồi gần cửa ra đỡ bình giúp bạn. Một nhóm vừa vào nhìn thấy nước thì mới chịu ngồi xuống."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Chỉ cho người ngoài phố biết chỗ nghỉ"
+      outcomes:
+        - weight: 1
+          text: "Có người đi qua hai lần mà chưa biết cửa mở. Bạn đứng một lúc để chỉ họ vào."
+          effects: { knowledge: 1 }
+
+- id: hist_korea_south_heat
+  status: draft
+  brief: korea_south/2025-2075
+  once: true
+  salience: major
+  scenario: heat_waves
+  scene: [korean_town]
+  title: "Nơi mở cửa giữa ngày nóng"
+  text: "Sau mấy ngày nóng gay gắt, một phòng sinh hoạt mở cửa cho người qua đường vào nghỉ. Trên bàn có một bình nước đã gần cạn."
+  when: "year >= 2030 && year <= 2055 && age >= 8"
+  weight: 1
+  choices:
+    - id: take_part
+      label: "Xách thêm nước ra bàn"
+      outcomes:
+        - weight: 1
+          text: "Người ngồi gần cửa ra đỡ bình giúp bạn. Một nhóm vừa vào nhìn thấy nước thì mới chịu ngồi xuống."
+          effects: { relations: 1 }
+    - id: stay_back
+      label: "Chỉ cho người ngoài phố biết chỗ nghỉ"
+      outcomes:
+        - weight: 1
+          text: "Có người đi qua hai lần mà chưa biết cửa mở. Bạn đứng một lúc để chỉ họ vào."
+          effects: { knowledge: 1 }

@@ -105,6 +105,10 @@ func TestEconomicWorldData(t *testing.T) {
 			{[]string{"usa"}, 2000, 2010, "dollar|đô[ -]?la|usd"},
 			{[]string{"india"}, 1900, 1939, "rupee|ru[ -]?pi|inr|रुप"},
 			{[]string{"india"}, 2000, 2010, "rupee|ru[ -]?pi|inr|रुप"},
+			{[]string{"korea_north", "korea_south"}, 1850, 1891, "văn|mun"},
+			{[]string{"korea_north", "korea_south"}, 1910, 1944, "yên|yen"},
+			{[]string{"korea_south"}, 1953, 1961, "hwan"},
+			{[]string{"korea_north", "korea_south"}, 2009, 2020, "won"},
 		} {
 			for _, id := range era.territories {
 				t.Run(id+"/"+strconv.Itoa(era.start), func(t *testing.T) {
@@ -173,6 +177,23 @@ func TestEconomicWorldData(t *testing.T) {
 				}
 				t.Errorf("%d–%d: missing a listed switch or reform with a positive conversion rate", reform.first, reform.end)
 			})
+		}
+		for _, reform := range []struct {
+			territory string
+			year      int
+			oldPerNew float64
+		}{
+			{"korea_south", 1892, 100},
+			{"korea_south", 1902, 5},
+			{"korea_south", 1953, 100},
+			{"korea_south", 1962, 10},
+			{"korea_north", 1959, 100},
+			{"korea_north", 2009, 100},
+		} {
+			rates := reformRates(tables[reform.territory], reform.year)
+			if len(rates) != 1 || !near(rates[0], reform.oldPerNew) {
+				t.Errorf("%s %d: expected %g old units per new unit, got %v", reform.territory, reform.year, reform.oldPerNew, rates)
+			}
 		}
 	})
 	t.Run("PriceLevel", func(t *testing.T) {

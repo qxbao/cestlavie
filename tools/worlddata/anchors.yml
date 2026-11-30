@@ -3,12 +3,15 @@
 # literature but not copied from any dataset; every value derived from it is flagged estimated.
 #
 # National series are keyed by country (vietnam, china, usa, uk, russia, india, france, japan). Vietnam is split
-# into North/Central/South Territories by the population shares at the bottom.
+# into North/Central/South Territories by the population shares at the bottom. Korea uses the two
+# modern-border series directly, including Gapminder’s reconstructions before partition.
 # Pre-1950 life expectancy and under-5 mortality are interpolated between these anchors and the
 # UN WPP 2024 value of 1950; later years come straight from WPP.
 
 # Life expectancy at birth, years, before 1950. Dips mark famines, epidemics, wars.
 e0:
+  korea_north: {1850: 29, 1890: 30, 1910: 32, 1918: 27, 1925: 34, 1935: 39, 1944: 37, 1949: 43}
+  korea_south: {1850: 29, 1890: 30, 1910: 32, 1918: 27, 1925: 35, 1935: 40, 1944: 38, 1949: 45}
   uk: {1850: 40, 1865: 41, 1880: 43, 1900: 47, 1915: 50, 1918: 47, 1921: 56, 1935: 62, 1941: 64, 1946: 67}
   france: {1850: 39, 1854: 36, 1860: 41, 1870: 35, 1871: 33, 1872: 42, 1900: 47, 1913: 50, 1914: 43, 1915: 39, 1918: 35, 1919: 47, 1921: 54, 1935: 60, 1939: 61, 1940: 53, 1941: 56, 1944: 52, 1946: 63, 1949: 66}
   usa: {1850: 39, 1862: 38, 1865: 35, 1870: 41, 1900: 47, 1918: 39, 1920: 55, 1935: 62, 1946: 67}
@@ -20,6 +23,8 @@ e0:
 
 # Probability of dying before age 5, before 1950.
 u5:
+  korea_north: {1850: 0.40, 1900: 0.37, 1918: 0.39, 1935: 0.29, 1949: 0.24}
+  korea_south: {1850: 0.40, 1900: 0.37, 1918: 0.39, 1935: 0.28, 1949: 0.22}
   uk: {1850: 0.26, 1880: 0.24, 1900: 0.19, 1918: 0.12, 1925: 0.08, 1935: 0.055, 1946: 0.045}
   france: {1850: 0.28, 1880: 0.25, 1900: 0.21, 1918: 0.16, 1925: 0.11, 1935: 0.085, 1944: 0.09, 1946: 0.075}
   usa: {1850: 0.30, 1880: 0.27, 1900: 0.20, 1918: 0.16, 1925: 0.09, 1946: 0.045}
@@ -31,6 +36,8 @@ u5:
 
 # Income inequality (Gini, 0-1) before the first published point; published points take over.
 gini:
+  korea_north: {1850: 0.45, 1900: 0.45, 1945: 0.46, 1960: 0.27, 1990: 0.29, 2000: 0.34, 2025: 0.36, 2075: 0.36}
+  korea_south: {1850: 0.45, 1900: 0.45, 1945: 0.46, 1960: 0.34, 1980: 0.38, 2000: 0.33}
   uk: {1850: 0.52, 1900: 0.52, 1938: 0.46, 1960: 0.33}
   france: {1850: 0.50, 1900: 0.52, 1914: 0.53, 1945: 0.40, 1960: 0.36}
   usa: {1850: 0.48, 1913: 0.50, 1929: 0.52, 1945: 0.40, 1960: 0.37}
@@ -43,6 +50,8 @@ gini:
 # GDP-per-capita growth per year after the last published year: [first year, 2075], linear decline.
 # A neutral baseline extrapolation, not a forecast (authored futures belong to the World Line).
 gdp_growth:
+  korea_north: [0.005, 0.007]
+  korea_south: [0.023, 0.009]
   vietnam: [0.05, 0.02]
   china: [0.04, 0.01]
   usa: [0.015, 0.01]
@@ -54,6 +63,21 @@ gdp_growth:
 
 # Faith shares at anchor years (linear in between, held outside). Categories as in the engine.
 faith:
+  korea_north:
+    1850: {folk: 0.87, buddhist: 0.12, christian: 0.005, other: 0.005}
+    1900: {folk: 0.8, buddhist: 0.12, christian: 0.04, other: 0.04}
+    1945: {folk: 0.66, buddhist: 0.12, christian: 0.09, other: 0.09, none: 0.04}
+    1970: {folk: 0.26, buddhist: 0.04, christian: 0.02, other: 0.03, none: 0.65}
+    2025: {folk: 0.14, buddhist: 0.025, christian: 0.015, other: 0.02, none: 0.80}
+    2075: {folk: 0.14, buddhist: 0.025, christian: 0.015, other: 0.02, none: 0.80}
+  korea_south:
+    1850: {folk: 0.87, buddhist: 0.12, christian: 0.005, other: 0.005}
+    1900: {folk: 0.83, buddhist: 0.12, christian: 0.02, other: 0.03}
+    1945: {folk: 0.70, buddhist: 0.16, christian: 0.045, other: 0.045, none: 0.05}
+    1970: {folk: 0.29, buddhist: 0.24, christian: 0.15, other: 0.02, none: 0.30}
+    2005: {folk: 0.015, buddhist: 0.225, christian: 0.29, other: 0.01, none: 0.46}
+    2015: {folk: 0.005, buddhist: 0.155, christian: 0.276, other: 0.004, none: 0.56}
+    2075: {folk: 0.005, buddhist: 0.13, christian: 0.225, other: 0.01, none: 0.63}
   uk:
     1850: {christian: 0.99, jewish: 0.003, none: 0.005, other: 0.002}
     1900: {christian: 0.985, jewish: 0.005, none: 0.008, other: 0.002}
@@ -138,6 +162,12 @@ faith:
 # by the end anchors); `free` is the remainder. Categories not listed for a Territory are 0.
 # persecuted = a group under legal discrimination or organised persecution at that time.
 standing:
+  korea_north:
+    slave: {1850: 0.025, 1893: 0.01, 1894: 0}
+    persecuted: {1850: 0, 1909: 0, 1910: 0.025, 1944: 0.045, 1945: 0.01, 1960: 0.12, 2025: 0.10, 2075: 0.10}
+  korea_south:
+    slave: {1850: 0.025, 1893: 0.01, 1894: 0}
+    persecuted: {1850: 0, 1909: 0, 1910: 0.025, 1944: 0.045, 1945: 0.01, 1987: 0.005}
   usa:
     slave: {1850: 0.145, 1864: 0.13, 1865: 0, 2075: 0}
     persecuted: {1850: 0.003, 1865: 0.003, 1866: 0.12, 1964: 0.12, 1965: 0.03, 1980: 0.005, 2000: 0.002, 2075: 0.002}
@@ -178,6 +208,8 @@ vietnam_split:
   2075: {north: 0.38, north_central: 0.09, south_central: 0.19, south: 0.34}
 # Project estimates. Historical and future knots use the same [0,1] scale as the world tables.
 urban_share:
+  korea_north: {1850: 0.05, 1900: 0.07, 1945: 0.20, 1960: 0.40, 1980: 0.56, 2000: 0.59, 2025: 0.63, 2075: 0.71}
+  korea_south: {1850: 0.05, 1900: 0.07, 1945: 0.17, 1960: 0.28, 1980: 0.57, 2000: 0.80, 2025: 0.82, 2075: 0.87}
   china: {1850: 0.07, 1900: 0.09, 1950: 0.12, 1960: 0.16, 1980: 0.19, 2000: 0.36, 2020: 0.61, 2025: 0.67, 2050: 0.80, 2075: 0.86}
   india: {1850: 0.09, 1900: 0.11, 1950: 0.17, 1960: 0.18, 1980: 0.23, 2000: 0.28, 2020: 0.35, 2025: 0.37, 2050: 0.51, 2075: 0.62}
   russia: {1850: 0.08, 1900: 0.15, 1950: 0.45, 1960: 0.54, 1980: 0.70, 2000: 0.73, 2020: 0.75, 2075: 0.82}

@@ -3,7 +3,7 @@ import { lookup } from "./pixels";
 
 /** People, Souls and animals for the sơn mài diorama, drawn from shapes so they scale with age and stand in any scene. */
 
-export type Hat = "non" | "khan" | "cap" | "top" | "bowler" | "ushanka" | "turban" | "scarf" | "veil" | "official" | "helmet" | "crown" | "horns" | "hood";
+export type Hat = "non" | "khan" | "cap" | "top" | "bowler" | "gat" | "ushanka" | "turban" | "scarf" | "veil" | "official" | "helmet" | "crown" | "horns" | "hood";
 export interface Garb {
   top: Material;
   bottom: Material;
@@ -15,6 +15,7 @@ export interface Garb {
   feet?: Material;
   /** A cloth drawn over one shoulder (a sari's pallu, a stole). */
   drape?: Material;
+  skirt?: Material;
 }
 export interface Person extends Garb {
   h: number;
@@ -59,6 +60,11 @@ export function person(p: Paint, x: number, feet: number, o: Person): Body {
     if (o.belt) p.rect(x - hw / 2 - flare, hip - 1, hw + flare * 2, 1, o.belt, 1);
   }
   if (o.drape) p.poly([[x - sw / 2, top], [x - sw / 2 + 3, top], [x + hw / 2 + flare, hem], [x + hw / 2 - 2, hem]], o.drape, "cyl");
+  if (o.skirt) {
+    const waist = top + Math.round(h * 0.22);
+    p.poly([[x - sw / 2, waist], [x + sw / 2, waist], [x + hw / 2 + 3, feet - 2], [x - hw / 2 - 3, feet - 2]], o.skirt, "cyl");
+    p.line(x, waist, x - 2, feet - 3, o.skirt, 2);
+  }
   const left = x - Math.ceil(sw / 2) - 1;
   const right = x + Math.floor(sw / 2);
   if (o.umbrella) {
@@ -129,6 +135,10 @@ function hat(p: Paint, kind: Hat, x: number, hcy: number, hr: number, h: number,
       }
       return;
     }
+    case "gat":
+      p.ell(x, crown + 2, hr * 2.15, 1.5, "hair", "sph");
+      p.poly([[x - hr / 2, crown - 3], [x + hr / 2, crown - 3], [x + hr * 0.7, crown + 2], [x - hr * 0.7, crown + 2]], "hair", "cyl");
+      return;
     case "khan":
       p.ell(x + 0.5, hcy - hr * 0.35, hr + 1.4, hr * 0.9, "hair", "sph", "top");
       p.dot(x, crown - 2, "hair", 1);
@@ -218,6 +228,14 @@ const costumes: Readonly<Record<string, { male: Garb; female: Garb }>> = {
     male: { top: "blue", bottom: "blue", long: true, belt: "ink", hair: "short", feet: "wood" },
     female: { top: "pink", bottom: "pink", long: true, belt: "gold", hair: "bun", feet: "wood" },
   },
+  hanbok: {
+    male: { top: "cloth3", bottom: "silver", long: true, hat: "gat", belt: "blue", hair: "bun" },
+    female: { top: "pink", bottom: "wood", skirt: "blue", hair: "bun" },
+  },
+  korean_modern: {
+    male: { top: "stone", bottom: "cloth2", hair: "short" },
+    female: { top: "cloth3", bottom: "red", hair: "short" },
+  },
   western_old: {
     male: { top: "cloth2", bottom: "cloth2", hat: "top", hair: "short" },
     female: { top: "wall", bottom: "wall", long: true, belt: "cloth3", hair: "bun" },
@@ -229,7 +247,7 @@ const costumes: Readonly<Record<string, { male: Garb; female: Garb }>> = {
 };
 const childTops: Readonly<Record<string, Material>> = {
   viet_old: "cloth1", viet_modern: "cloth3", qing: "blue", china_modern: "green", indian: "cloth3", russian: "red",
-  western_old: "wall", western_modern: "thatch", japan_old: "blue",
+  western_old: "wall", western_modern: "thatch", japan_old: "blue", hanbok: "pink", korean_modern: "silver",
 };
 const plain: { male: Garb; female: Garb } = {
   male: { top: "cloth1", bottom: "cloth2", hair: "short" },
@@ -252,6 +270,7 @@ export function mortal(p: Paint, x: number, feet: number, figure: { age: number;
   const top = young ? lookup(childTops, figure.costume) ?? garb.top : garb.top;
   return person(p, x, feet, {
     ...garb, top, h: heights[band] + (figure.sex === "female" && band !== "child" ? -2 : 0), face: figure.face,
+    skirt: band === "child" ? undefined : garb.skirt,
     hat: young ? undefined : garb.hat, long: band === "child" ? false : garb.long, drape: young ? undefined : garb.drape,
     hairColour: band === "elder" ? "silver" : "hair", ...extra,
   });

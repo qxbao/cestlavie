@@ -25,6 +25,22 @@ realms:
       - { to: asura, kind: sentence, when: "soul.karma >= 50 && soul.essence >= 50", text: "Bản án đã định: bạn bị giải xuống Cõi A-tu-la." }
       - { to: animal, kind: sentence, when: "soul.karma >= 55 && soul.merit < 40", text: "Bản án đã định: bạn bị giải xuống Cõi súc sinh." }
     gate_options:
+      - &g_korean_north_home
+        id: korean_north_home
+        label: Một mái nhà dưới chân núi phía bắc bán đảo Triều Tiên
+        cost_text: Cái giá là những mùa đông dài và thiếu củi.
+        when: origin == "korea_north"
+        years: [1850, 2026]
+        territories: [korea_north]
+        start: { health: -3 }
+      - &g_korean_south_home
+        id: korean_south_home
+        label: Một mái nhà ven sông ở phía nam bán đảo Triều Tiên
+        cost_text: Cái giá là căn nhà chật và ít tiền dành dụm.
+        when: origin == "korea_south"
+        years: [1850, 2026]
+        territories: [korea_south]
+        start: { money: -0.3 }
       - &g_home_china
         id: wd_home_china
         label: Một gia đình nhỏ ở một thị trấn Trung Hoa
@@ -132,6 +148,8 @@ realms:
       - { id: "terrace_pray", name: "Cầu nguyện cho người ở lại", growth: { merit: 2 } }
       - { id: "terrace_rest", name: "Ngồi lặng lẽ cạnh những linh hồn khác", growth: { essence: 1, merit: 1 }, meets: [{ role: friend, chance: 0.15 }] }
     gate_options:
+      - *g_korean_north_home
+      - *g_korean_south_home
       - id: homeland
         grade: middle
         label: Một mái nhà quen thuộc ở quê cũ
@@ -166,6 +184,8 @@ realms:
         years: [1925, 1940]
         territories: [japan]
         start: { happiness: -6 }
+      - *g_korean_north_home
+      - *g_korean_south_home
       - id: fr_wrongly_dead_front
         label: Một gia đình ở vùng giáp chiến tuyến miền Đông Bắc nước Pháp
         cost_text: Cái giá là chiến tranh đi qua ngay trước cửa nhà.
@@ -217,6 +237,8 @@ realms:
         years: [1850, 1946]
         territories: [japan]
         start: { money: -0.5, happiness: -3 }
+      - *g_korean_north_home
+      - *g_korean_south_home
       - id: fr_ghosts_estate
         label: Một gia đình nghèo ở một khu nhà tập thể vùng ven
         cost_text: Cái giá là thiếu thốn và những ánh nhìn nghi ngại.
@@ -260,6 +282,8 @@ realms:
         years: [1873, 1940]
         territories: [japan]
         start: { happiness: -2 }
+      - *g_korean_north_home
+      - *g_korean_south_home
       - id: fr_asura_garrison
         label: Một gia đình nhà binh ở một thành phố có đồn lính của Pháp
         cost_text: Cái giá là những lần chuyển nhà và tiếng kèn hiệu mỗi sáng.
@@ -299,6 +323,8 @@ realms:
     moves:
       - { to: ten_courts, kind: sentence, when: "soul.karma <= 20", text: "Hạn phạt đã mãn, bạn được đưa về Thập Điện Diêm Vương." }
     gate_options:
+      - *g_korean_north_home
+      - *g_korean_south_home
       - *g_farm
       - *g_coast
       - *g_village
@@ -324,6 +350,8 @@ realms:
         years: [1950, 2026]
         territories: [japan]
         start: { money: 0.5 }
+      - *g_korean_north_home
+      - *g_korean_south_home
       - id: fr_heaven_lyon
         grade: middle
         label: Một gia đình khá giả ở Lyon
@@ -358,6 +386,8 @@ realms:
     moves:
       - { to: heaven, kind: offer, when: "soul.merit >= 60 && soul.karma <= 40", label: "Lên Thiên Đình", text: "Ngọc Hoàng ban chiếu mời những linh hồn nhiều công đức ở cõi tổ tiên lên Thiên Đình." }
     gate_options:
+      - *g_korean_north_home
+      - *g_korean_south_home
       - *g_home_china
       - *g_home_india
       - *g_home_russia
@@ -393,6 +423,8 @@ realms:
       - { id: "pure_serve", name: "Giúp những linh hồn mới tới", growth: { merit: 1, karma: -1 }, meets: [{ role: friend, chance: 0.15 }] }
     abide: { when: "soul.merit >= 90 && soul.karma <= 10", label: "Nhập Niết bàn" }
     gate_options:
+      - *g_korean_north_home
+      - *g_korean_south_home
       - *g_home_china
       - *g_home_india
       - *g_home_russia
