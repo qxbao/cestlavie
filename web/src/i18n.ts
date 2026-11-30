@@ -395,6 +395,10 @@ export const vi = {
     owns: "Cơ sở làm ăn",
     retired: "Đã nghỉ hưu",
     retiredFrom: (job: string) => `${job} (đã nghỉ hưu)`,
+    // Social insurance (ADR 0034).
+    insured: "Bảo hiểm xã hội",
+    insuredYears: (n: number) => `đã đóng ${n} năm`,
+    uninsured: "nghề này không được đóng",
     offers: "Lời mời làm việc",
     search: "Tìm việc",
     searched: "Đã đi tìm năm nay",

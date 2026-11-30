@@ -58,7 +58,9 @@ func (l *Life) hookRetire(mode string, e *Entry) {
 	cut := terms.PensionCut(l.retirement(l.year).Age-l.Age(), mode == content.RetireForced)
 	l.work = employment{retired: true, pensionCut: cut, lastJob: l.work.job, lastRank: l.work.rank}
 	l.plans = append(l.plans, plan{event: content.MilestoneRetired, year: l.year + 1})
-	if cut > 0 && terms.CutText != "" {
+	if line := l.noPensionLine(); line != "" {
+		e.Text += " " + line
+	} else if cut > 0 && terms.CutText != "" {
 		e.Text += " " + strings.ReplaceAll(terms.CutText, "{cut}", strconv.Itoa(int(math.Round(cut*100))))
 	}
 }

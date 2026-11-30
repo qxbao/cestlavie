@@ -47,6 +47,10 @@ type WorkView struct {
 	Searched bool `json:"searched,omitempty"`
 	// Office is the Office held (ADR 0017), nil without one.
 	Office *OfficeView `json:"office,omitempty"`
+	// InsuredYears are the years of social insurance paid in; Uninsured marks a held Occupation that pays none
+	// (ADR 0034).
+	InsuredYears int  `json:"insured_years,omitempty"`
+	Uninsured    bool `json:"uninsured,omitempty"`
 	// Presentation of the age-banded Focus set, excluded from replay JSON.
 	ActiveFocus  string        `json:"-"`
 	FocusOptions []FocusOption `json:"-"`
@@ -77,7 +81,11 @@ func (l *Life) Occupation() OccupationView {
 }
 
 func (l *Life) Work() WorkView {
-	w := WorkView{Offers: slices.Clone(l.work.offers), Retired: l.work.retired, Focus: l.focus, Searched: l.searchedIn(l.money.Year)}
+	w := WorkView{Offers: slices.Clone(l.work.offers), Retired: l.work.retired, Focus: l.focus, Searched: l.searchedIn(l.money.Year),
+		InsuredYears: l.insuredYears}
+	if job := l.work.job; job != nil && !job.Insured() && !l.office.held() && l.retirement(l.money.Year).Covers != content.CoversAll {
+		w.Uninsured = true
+	}
 	w.ActiveFocus, w.FocusOptions, w.FocusStatus = l.focusView()
 	w.Office = l.OfficeHeld()
 	if job := l.work.job; job != nil {
@@ -207,7 +215,11 @@ func (l *Life) ApplyWorkAction(action string) ([]Entry, error) {
 		}
 		l.work = employment{retired: true, lastJob: l.work.job, lastRank: l.work.rank}
 		l.plans = append(l.plans, plan{event: content.MilestoneRetired, year: at + 1})
-		return []Entry{{EventID: "retirement", Text: "Bạn nghỉ hưu."}}, nil
+		text := "Bạn nghỉ hưu."
+		if line := l.noPensionLine(); line != "" {
+			text += " " + line
+		}
+		return []Entry{{EventID: "retirement", Text: text}}, nil
 	default:
 		return nil, fmt.Errorf("unknown work action %q", kind)
 	}

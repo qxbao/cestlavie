@@ -3874,11 +3874,13 @@ type WorkView struct {
 	Retired        bool                   `protobuf:"varint,6,opt,name=retired,proto3" json:"retired,omitempty"`
 	Credentials    []*CredentialView      `protobuf:"bytes,7,rep,name=credentials,proto3" json:"credentials,omitempty"`
 	Focus          string                 `protobuf:"bytes,8,opt,name=focus,proto3" json:"focus,omitempty"`
-	Outfit         string                 `protobuf:"bytes,9,opt,name=outfit,proto3" json:"outfit,omitempty"`                                  // scene vocabulary outfit ID for the held Occupation
-	FocusOptions   []*FocusOption         `protobuf:"bytes,10,rep,name=focus_options,json=focusOptions,proto3" json:"focus_options,omitempty"` // the Focus on offer at the displayed age (empty before age 6)
-	FocusStatus    string                 `protobuf:"bytes,11,opt,name=focus_status,json=focusStatus,proto3" json:"focus_status,omitempty"`    // context line when no Occupation is held (e.g. a child at school); empty otherwise
-	Searched       bool                   `protobuf:"varint,12,opt,name=searched,proto3" json:"searched,omitempty"`                            // the Life already looked for work in this year: the search runs once a year
-	Office         *OfficeView            `protobuf:"bytes,13,opt,name=office,proto3" json:"office,omitempty"`                                 // the Office held (ADR 0017); unset without one
+	Outfit         string                 `protobuf:"bytes,9,opt,name=outfit,proto3" json:"outfit,omitempty"`                                   // scene vocabulary outfit ID for the held Occupation
+	FocusOptions   []*FocusOption         `protobuf:"bytes,10,rep,name=focus_options,json=focusOptions,proto3" json:"focus_options,omitempty"`  // the Focus on offer at the displayed age (empty before age 6)
+	FocusStatus    string                 `protobuf:"bytes,11,opt,name=focus_status,json=focusStatus,proto3" json:"focus_status,omitempty"`     // context line when no Occupation is held (e.g. a child at school); empty otherwise
+	Searched       bool                   `protobuf:"varint,12,opt,name=searched,proto3" json:"searched,omitempty"`                             // the Life already looked for work in this year: the search runs once a year
+	Office         *OfficeView            `protobuf:"bytes,13,opt,name=office,proto3" json:"office,omitempty"`                                  // the Office held (ADR 0017); unset without one
+	InsuredYears   int32                  `protobuf:"varint,14,opt,name=insured_years,json=insuredYears,proto3" json:"insured_years,omitempty"` // years of social insurance paid in (ADR 0034)
+	Uninsured      bool                   `protobuf:"varint,15,opt,name=uninsured,proto3" json:"uninsured,omitempty"`                           // the held Occupation pays no social insurance here (ADR 0034)
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -4002,6 +4004,20 @@ func (x *WorkView) GetOffice() *OfficeView {
 		return x.Office
 	}
 	return nil
+}
+
+func (x *WorkView) GetInsuredYears() int32 {
+	if x != nil {
+		return x.InsuredYears
+	}
+	return 0
+}
+
+func (x *WorkView) GetUninsured() bool {
+	if x != nil {
+		return x.Uninsured
+	}
+	return false
 }
 
 // An Office of state power above the Occupations (ADR 0017).
@@ -10007,7 +10023,7 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	"\n" +
 	"recognised\x18\x03 \x01(\bR\n" +
 	"recognised\x12\x16\n" +
-	"\x06forged\x18\x04 \x01(\bR\x06forged\"\xed\x03\n" +
+	"\x06forged\x18\x04 \x01(\bR\x06forged\"\xb0\x04\n" +
 	"\bWorkView\x12\x1e\n" +
 	"\n" +
 	"occupation\x18\x01 \x01(\tR\n" +
@@ -10024,7 +10040,9 @@ const file_cestlavie_v1_life_proto_rawDesc = "" +
 	" \x03(\v2\x19.cestlavie.v1.FocusOptionR\ffocusOptions\x12!\n" +
 	"\ffocus_status\x18\v \x01(\tR\vfocusStatus\x12\x1a\n" +
 	"\bsearched\x18\f \x01(\bR\bsearched\x120\n" +
-	"\x06office\x18\r \x01(\v2\x18.cestlavie.v1.OfficeViewR\x06office\"n\n" +
+	"\x06office\x18\r \x01(\v2\x18.cestlavie.v1.OfficeViewR\x06office\x12#\n" +
+	"\rinsured_years\x18\x0e \x01(\x05R\finsuredYears\x12\x1c\n" +
+	"\tuninsured\x18\x0f \x01(\bR\tuninsured\"n\n" +
 	"\n" +
 	"OfficeView\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x14\n" +

@@ -26,15 +26,33 @@ func (l *Life) kinWorkRand(id int) *rand.Rand {
 	return rand.New(rand.NewPCG(mix(l.seed, id, kinWorkStream), uint64(l.year)))
 }
 
+// figurePension is a retired Figure's pension in medians (ADR 0034). A Figure keeps no record of its insured years,
+// so it is a typical career: 25 years at the median pay, of which only part was insured where the system covers
+// formal work alone (figureInsuredShare); the social pension is the floor once of age.
+func figurePension(r content.RetirementRule, age int) float64 {
+	full, _ := r.Years()
+	p := r.Pension * min(1, 25/float64(full))
+	if r.Covers != content.CoversAll {
+		p *= figureInsuredShare
+	}
+	if r.Social > 0 && age >= r.SocialAge {
+		p = max(p, r.Social)
+	}
+	return p
+}
+
+// figureInsuredShare is the share of a Figure's pension kept where only formal work pays in.
+const figureInsuredShare = 0.6
+
 // figureRetireAge is the age the Figure retires at: the Polity's rule for its sex, else figures.work.retire_age.
 func (l *Life) figureRetireAge(f *Figure) (age int, pension float64) {
 	polity := l.terr.PolityAt(l.year).ID
 	for _, r := range l.c.Retirement {
 		if r.Polity == polity && l.year >= r.From && l.year <= r.To {
 			if r.FemaleAge > 0 && f.Sex == "female" {
-				return r.FemaleAge, r.Pension
+				return r.FemaleAge, figurePension(r, f.Age)
 			}
-			return r.Age, r.Pension
+			return r.Age, figurePension(r, f.Age)
 		}
 	}
 	return l.c.Life.Figures.Work.RetireAge, 0

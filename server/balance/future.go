@@ -158,7 +158,7 @@ func soulToEnd(c *content.Bundle, seed uint64, maxLives int, kin []engine.Kin) (
 		if d := s.Pending(); d != nil {
 			opts := make([]string, 0, len(d.Choices))
 			for _, ch := range d.Choices {
-				if ch.ID != engine.ChoiceStay {
+				if stage != engine.StageGate || ch.ID != engine.ChoiceStay { // a Life card may name a choice "stay" too
 					opts = append(opts, ch.ID)
 				}
 			}

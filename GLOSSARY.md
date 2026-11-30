@@ -58,6 +58,14 @@ _Avoid_: codex, collection
 A quest line only a Soul bearing a given Imprint can meet: a chain of Life cards, or an Afterlife quest line; the Imprint Book shows it as "???" until it opens (ADR 0030).
 _Avoid_: secret quest, side quest
 
+**Social insurance** (Bảo hiểm xã hội):
+The years a Life's insured work paid in and their pay, from which its pension is figured; informal Occupations pay none and get only the social pension (ADR 0034).
+_Avoid_: retirement fund, contributions score
+
+**Informal Occupation** (Nghề phi chính thức):
+A bright Occupation usually worked off the books (day labour, a smallholding, a trade of one's own), which pays no social insurance where only formal work is covered.
+_Avoid_: black-market job (that is a grey or dark Occupation)
+
 **Rarity** (Độ hiếm):
 How hard an Imprint is to get: common, rare or legendary; it caps how strong the Imprint may be (ADR 0033).
 _Avoid_: tier, level, grade

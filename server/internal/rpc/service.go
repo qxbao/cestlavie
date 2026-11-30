@@ -1105,6 +1105,7 @@ func workPB(w engine.WorkView) *pb.WorkView {
 		RankName: w.RankName, Offers: jobOffersPB(w.Offers), Retired: w.Retired,
 		Credentials: credentialsPB(w.Credentials), Focus: focus, Outfit: w.Outfit,
 		FocusOptions: focusOptionsPB(w.FocusOptions), FocusStatus: w.FocusStatus, Searched: w.Searched,
+		InsuredYears: int32(w.InsuredYears), Uninsured: w.Uninsured,
 	}
 }
 

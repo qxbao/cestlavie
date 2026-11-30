@@ -143,6 +143,9 @@ type Env struct {
 	// top rung of that Office track), `summit.coup` (an Office seized by a Coup), `summit.billion` (a Venture valued at
 	// a billion constant dollars) and `summit.<occupation>` (its top rank).
 	Summit map[string]bool `expr:"summit"`
+	// InsuredYears counts the years the Life has paid social insurance (ADR 0034); a retirement card that promises a
+	// pension reads it.
+	InsuredYears int `expr:"insured_years"`
 	// Abroad is true while the Life lives outside its Territory of birth.
 	Abroad bool `expr:"abroad"`
 	// Homesickness (ADR 0032, homesick.yml), all zero while the Life lives in its Territory of birth: Homesick is the

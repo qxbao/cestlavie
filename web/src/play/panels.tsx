@@ -33,6 +33,16 @@ export function WorkPanel({ work, age, busy, error, hasOfferCard, onAccept, onSe
           <dt className="text-fg-2">{v.office}</dt><dd>{work.office.title}</dd>
         </dl>
       )}
+      {(work.insuredYears > 0 || work.uninsured) && (
+        <dl className="flex flex-wrap gap-x-2">
+          <dt className="text-fg-2">{v.insured}</dt>
+          <dd>
+            {work.insuredYears > 0 && v.insuredYears(work.insuredYears)}
+            {work.insuredYears > 0 && work.uninsured && " · "}
+            {work.uninsured && <span className="text-fg-2">{v.uninsured}</span>}
+          </dd>
+        </dl>
+      )}
       {!hasOfferCard && offers.length > 0 && (
         <div className="mt-3">
           <h4 className="font-medium">{v.offers}</h4>

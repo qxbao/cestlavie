@@ -4,6 +4,7 @@ import (
 	"os"
 	"reflect"
 	"slices"
+	"strings"
 	"testing"
 
 	"cestlavie/server/content"
@@ -226,5 +227,64 @@ func TestSummitOutlastsTheFall(t *testing.T) {
 	}
 	if s := toJudgment(seed); !held(s) {
 		t.Fatalf("seed %d: the Life that once led the army did not earn fx_summit: %+v", seed, s.Imprints())
+	}
+}
+
+// The pension follows the work that paid social insurance (ADR 0034): a Life of the North put to teaching at 20 (an
+// insured Occupation) that retires with 20 insured years or more draws a pension, counted one year a year; a Life of
+// the South put to farming rice (informal) that retires without an insured year draws none, and the retirement line
+// says why.
+func TestPensionFollowsInsuredWork(t *testing.T) {
+	t.Parallel()
+	c := fixtureBundle(t, sandboxFiles(t), os.DirFS("testdata/fixture"), os.DirFS("testdata/sample-afterlife"), os.DirFS("testdata/fixture-pension"))
+	at64 := func(seed uint64, territory string) (*engine.Life, []string) {
+		l, err := engine.Start(c, seed, engine.Birth{Year: 1960, Territory: territory})
+		if err != nil {
+			t.Fatal(err)
+		}
+		var lines []string
+		for i := 0; i < 3000 && l.Status() != engine.Dead && l.Age() < 64; i++ {
+			if p := l.Pending(); p != nil {
+				es, err := l.Choose(p.Choices[0].ID)
+				if err != nil {
+					t.Fatal(err)
+				}
+				for _, e := range es {
+					lines = append(lines, e.Text)
+				}
+				continue
+			}
+			for _, y := range l.Advance() {
+				for _, e := range y.Entries {
+					lines = append(lines, e.Text)
+				}
+			}
+		}
+		return l, lines
+	}
+	retired := func(territory string, insured func(int) bool) func(uint64) bool {
+		return func(seed uint64) bool {
+			l, _ := at64(seed, territory)
+			return l.Status() != engine.Dead && l.Age() >= 64 && l.Work().Retired && insured(l.Work().InsuredYears)
+		}
+	}
+	own := func(l *engine.Life) float64 { m := l.Money(); return m.YearlyIncome - m.PartnerIncome }
+	seed, ok := seedsearch.First(1, 400, retired("vietnam_north", func(n int) bool { return n >= 20 }))
+	if !ok {
+		t.Fatal("no Life in the seed range retired with 20 insured years")
+	}
+	if l, _ := at64(seed, "vietnam_north"); own(l) <= 0 || l.Work().InsuredYears > l.Age()-17 {
+		t.Fatalf("seed %d: 20 insured years give a pension, one a year at most: %d years at %d, own income %v", seed, l.Work().InsuredYears, l.Age(), own(l))
+	}
+	seed, ok = seedsearch.First(1, 400, retired("vietnam_south", func(n int) bool { return n == 0 }))
+	if !ok {
+		t.Fatal("no Life in the seed range retired without social insurance")
+	}
+	l, lines := at64(seed, "vietnam_south")
+	if own(l) != 0 {
+		t.Fatalf("seed %d: no insured year, no pension before the social age: own income %v", seed, own(l))
+	}
+	if !slices.ContainsFunc(lines, func(s string) bool { return strings.Contains(s, "không có lương hưu") }) {
+		t.Fatalf("seed %d: the retirement says there is no pension: %q", seed, lines)
 	}
 }

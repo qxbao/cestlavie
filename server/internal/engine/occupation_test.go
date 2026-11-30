@@ -217,7 +217,9 @@ func TestOccupationTransitions(t *testing.T) {
 		t.Fatal("rank progression did not raise pay relative to the Territory-year median")
 	}
 	checkJobSearch(t, c, p)
-	checkRetirement(t, c, engine.Birth{Year: 1925, Territory: "russia"}, 1985, 0.45)
+	// A Life that never paid in draws only the social pension (ADR 0034): the UK's 1908 allowance, a quarter of the
+	// median at 70, against the median income of the same Life left at work. Pay-related pensions are
+	// TestPensionFollowsInsuredWork.
 	checkRetirement(t, c, engine.Birth{Year: 1850, Territory: "uk"}, 1920, 0.25)
 	checkDirectApplication(t, c)
 }

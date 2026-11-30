@@ -109,7 +109,7 @@ func imprintSoul(c *content.Bundle, seed uint64) ([]string, error) {
 		}
 		var ids []string
 		for _, ch := range d.Choices {
-			if ch.ID != engine.ChoiceStay && ch.ID != engine.ChoiceAbide && !ch.EndsSoul {
+			if !(s.Stage() == engine.StageGate && ch.ID == engine.ChoiceStay) && ch.ID != engine.ChoiceAbide && !ch.EndsSoul {
 				ids = append(ids, ch.ID)
 			}
 		}

@@ -19,11 +19,14 @@ const (
 )
 
 type Occupation struct {
-	ID          string           `yaml:"id"`
-	Name        string           `yaml:"name"`
-	Pursuit     string           `yaml:"pursuit"`
-	Sector      string           `yaml:"sector"`
-	Kind        string           `yaml:"kind"`
+	ID      string `yaml:"id"`
+	Name    string `yaml:"name"`
+	Pursuit string `yaml:"pursuit"`
+	Sector  string `yaml:"sector"`
+	Kind    string `yaml:"kind"`
+	// Informal marks a bright Occupation usually worked off the books (day labour, a smallholding, a trade of one's
+	// own): it pays no social insurance. Grey and dark Occupations never do (Insured, ADR 0034).
+	Informal    bool             `yaml:"informal"`
 	Skill       string           `yaml:"skill"`
 	Outfit      string           `yaml:"outfit"`
 	ProofPath   bool             `yaml:"proof_path"` // simulation target for this Pursuit
@@ -53,8 +56,41 @@ type RetirementRule struct {
 	To     int    `yaml:"to"`
 	Age    int    `yaml:"age"`
 	// FemaleAge is the age for women where the law set a different one (0 = Age for everyone).
-	FemaleAge int     `yaml:"female_age"`
-	Pension   float64 `yaml:"pension"` // fraction of the Territory-year median income
+	FemaleAge int `yaml:"female_age"`
+	// Social insurance (ADR 0034). Pension is the share of the insured pay a full career earns: the average of the
+	// Life's insured pay (in Territory–year median incomes) times Pension times the share of FullYears it paid in
+	// (35 when 0); below MinYears of contribution (10 when 0) there is no pension. Flat pays Pension of the median
+	// whatever the pay (a flat state pension). Covers is "formal" (only insured Occupations and Offices pay in,
+	// the default) or "all" (every worker does). Social is a pension of last resort, a share of the median paid
+	// from SocialAge to a retired Life without a larger one.
+	Pension   float64 `yaml:"pension"`
+	MinYears  int     `yaml:"min_years"`
+	FullYears int     `yaml:"full_years"`
+	Flat      bool    `yaml:"flat"`
+	Covers    string  `yaml:"covers"`
+	Social    float64 `yaml:"social"`
+	SocialAge int     `yaml:"social_age"`
+}
+
+// Social insurance coverage of a retirement rule (ADR 0034).
+const (
+	CoversFormal = "formal"
+	CoversAll    = "all"
+)
+
+// Insured reports whether the Occupation pays social insurance where only formal work is covered (ADR 0034).
+func (o *Occupation) Insured() bool { return o.Kind == "bright" && !o.Informal }
+
+// Years returns the contribution years for a full pension and the fewest that give one (defaults 35 and 10).
+func (r RetirementRule) Years() (full, least int) {
+	full, least = r.FullYears, r.MinYears
+	if full == 0 {
+		full = 35
+	}
+	if least == 0 {
+		least = 10
+	}
+	return full, least
 }
 
 func (b *Bundle) Occupation(id string) *Occupation { return b.occupations[id] }
@@ -192,6 +228,11 @@ func (b *Bundle) loadOccupations(raw []byte, bad func(error)) {
 	for i, rule := range b.Retirement {
 		if rule.Polity == "" || rule.From > rule.To || rule.Age < 18 || rule.Pension < 0 || math.IsNaN(rule.Pension) || math.IsInf(rule.Pension, 0) {
 			bad(fmt.Errorf("invalid retirement rule for %q", rule.Polity))
+		}
+		full, least := rule.Years()
+		if least > full || full > 50 || rule.MinYears < 0 || rule.FullYears < 0 || rule.Covers != "" && rule.Covers != CoversFormal && rule.Covers != CoversAll ||
+			rule.Social < 0 || rule.Social > 1 || (rule.Social > 0) != (rule.SocialAge > 0) {
+			bad(fmt.Errorf("retirement rule for %q %d–%d: min_years ≤ full_years ≤ 50, covers formal or all, social within [0,1] with a social_age", rule.Polity, rule.From, rule.To))
 		}
 		known := false
 		for _, t := range b.World.Territories {

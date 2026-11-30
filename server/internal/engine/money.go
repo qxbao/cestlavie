@@ -140,13 +140,16 @@ func (l *Life) openMoneyYear() {
 	l.money.YearlyIncome = l.market.incomeAtRank(l.money.IncomeRank)
 	if pay := l.officePay(); pay > 0 { // an Office's pay replaces the Occupation's (ADR 0017)
 		l.money.YearlyIncome *= pay
+		l.payIn(pay, true)
 	} else if job := l.work.job; job != nil {
-		l.money.YearlyIncome *= job.Ranks[l.work.rank].Income * (0.9 + float64(l.skills[job.Skill])/500)
+		pay := job.Ranks[l.work.rank].Income * (0.9 + float64(l.skills[job.Skill])/500)
 		if l.work.partTime {
-			l.money.YearlyIncome *= l.c.Life.LateLife.Retirement.PartTimeShare
+			pay *= l.c.Life.LateLife.Retirement.PartTimeShare
 		}
+		l.money.YearlyIncome *= pay
+		l.payIn(pay, job.Insured())
 	} else if l.work.retired {
-		l.money.YearlyIncome *= l.retirement(l.year).Pension * (1 - l.work.pensionCut)
+		l.money.YearlyIncome *= l.pensionShare(l.year) // social insurance (ADR 0034)
 	}
 	if fx := l.imprintFx.income; fx != 0 && !l.money.HouseholdIncome { // an Imprint's pull on the Life's own pay (ADR 0030)
 		l.money.YearlyIncome *= max(0.1, 1+float64(fx)/100)
