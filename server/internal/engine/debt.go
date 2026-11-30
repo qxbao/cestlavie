@@ -20,6 +20,7 @@ type loan struct {
 	due        int
 	rate       float64
 	working    bool
+	extended   bool // the creditor already gave more time once
 	nextOffer  int
 	// The debt endgame (ADR 0013 decision 6): the cap factor of the lender the debt came from, the lender's name
 	// ("" for a payable), the years in a row the debt has stood past the credit cap, and the year until which a
@@ -29,6 +30,12 @@ type loan struct {
 	overYears   int
 	lockedUntil int
 }
+
+// extendChoice pays what the Life has and puts the rest off by extendYears, once per loan.
+const (
+	extendChoice = "money:extend"
+	extendYears  = 2
+)
 
 // bankruptChoice is the debt card's way out through the courts, where the law of the Territory and year has one.
 const bankruptChoice = "money:bankrupt"
@@ -83,6 +90,9 @@ func (l *Life) debtCard() *Decision {
 		}
 		if l.money.Savings >= l.money.Debt {
 			card.Choices = append(card.Choices, ChoiceOption{ID: repayLoan, Label: d.Repay.Label, Risk: RiskLow})
+		}
+		if d.Extend != nil && l.canExtend() {
+			card.Choices = append(card.Choices, ChoiceOption{ID: extendChoice, Label: d.Extend.Label, Risk: RiskMedium})
 		}
 		if l.canBankrupt() {
 			card.Choices = append(card.Choices, ChoiceOption{ID: bankruptChoice, Label: d.Bankruptcy.Label, Risk: RiskHigh})
@@ -182,6 +192,13 @@ func (l *Life) chooseDebt(id string) (Entry, error) {
 			l.changeMoney(0) // cash and liability decrease by the same amount
 			return Entry{EventID: event, Text: d.Repay.Text, Explanation: d.Why}, nil
 		}
+		if id == extendChoice && d.Extend != nil && l.canExtend() {
+			pay := max(0, min(l.money.Savings, l.money.Debt))
+			l.money.Debt -= pay
+			l.changeMoney(0) // cash and liability decrease by the same amount
+			l.loan.extended, l.loan.due = true, l.year+extendYears
+			return Entry{EventID: event, Text: d.Extend.Text, Explanation: d.Why}, nil
+		}
 		if id == bankruptChoice && l.canBankrupt() {
 			return l.declareBankruptcy(event), nil
 		}
@@ -233,7 +250,15 @@ func (l *Life) chooseDebt(id string) (Entry, error) {
 	return Entry{}, fmt.Errorf("choice %q does not belong to card %q", id, event)
 }
 
+// canExtend reports whether the creditor may still give more time: once per loan, never to the dark creditors.
+func (l *Life) canExtend() bool {
+	return !l.loan.extended && l.loan.collection == nil && l.money.Savings < l.money.Debt
+}
+
 func (l *Life) accrueInterest() {
+	if l.money.Debt <= 0 {
+		l.loan.extended = false // a debt paid off: the next one may be put off once again
+	}
 	if l.loan.rate > 0 {
 		interest := l.money.Debt * l.loan.rate
 		l.money.Debt += interest

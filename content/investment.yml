@@ -839,6 +839,22 @@ spends:
     risk: low
     group: cool_heat
     variant: "lánh mặt"
+  # Hiding ill-gotten money (2026-12-01 playtest: a corrupt cadre had no way to launder or hide wealth, only bribes).
+  - id: cool_heat_launder
+    title: "Rửa tiền, gửi tài sản cho người thân đứng tên"
+    text: "Bạn chuyển những khoản khó giải thích sang tên người thân, mua nhà đất và vàng qua tay người khác, để sổ sách đứng tên bạn trông thật sạch sẽ."
+    hint: "Hiềm nghi giảm vì của cải không còn đứng tên bạn. Mất một phần tiền cho người làm trung gian, và đây là một việc gian dối."
+    status: draft
+    scene: [ledger, night]
+    when: 'heat >= 10 && age >= 18 && !in_prison && (office.rank >= 1 || occupation_kind == "dark")'
+    price: 0.3
+    max_per_year: 1
+    effects: {heat: -8}
+    deed: fraud
+    dark: true
+    risk: medium
+    group: cool_heat
+    variant: "rửa tiền"
   - id: explore_business
     title: "Tìm hiểu việc khởi nghiệp"
     text: "Bạn bắt đầu hỏi thăm chỗ nhập hàng, chỗ thuê và giá cả quanh vùng."
