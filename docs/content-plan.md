@@ -173,6 +173,8 @@ Every Territory wave is split into these units, in this order. Sizes are for one
 
 Norway adds a World Line card for the great-power standoff, a hard-year table, and study links with Japan and South Korea. All six history periods meet their card targets and the 30% variety limit (20 simulated Lives per Territory and period).
 
+The full balance gate still flags the gang and military P90 comparison. In the 10,000-Life cohorts with seed 1 and investments enabled, gang reaches 53.50 and military 53.83 on both the Norway integration and `origin/main` at `2bf870d`.
+
 ## Tier 3: Faiths and Cosmologies, ranked
 
 Skill: `add-faith-cosmology`.
