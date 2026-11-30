@@ -4,6 +4,7 @@ import { lookup } from "./atlas/pixels";
 import { blessedRealm, courtThrone, realmFamily, shadowRealm, tormentRealm } from "./atlas/realms";
 import { drawSetting, frontLine, mortalSky, type Place } from "./atlas/settings";
 import { focals, overlays, props, seasonal, weather } from "./atlas/things";
+import { detail } from "./atlas/detail";
 import { finish, look, type Look } from "./lacquer";
 import { Layer, Paint } from "./paint";
 import type { ScenePicture } from "./picture";
@@ -67,12 +68,14 @@ function people(p: Paint, picture: ScenePicture, feet: number, centre: number, t
 export function composeScene(picture: ScenePicture, t = 0): IndexedFrame {
   const p = new Paint();
   const afterlife = picture.kind === "afterlife";
-  const family = afterlife ? realmFamily(picture.realm) ?? "shadow" : undefined;
+  let family = afterlife ? realmFamily(picture.realm) ?? "shadow" : undefined;
   const ghostly = picture.kind === "crossing" || !!picture.ghostly;
   // A Realm outside the Underworld has its own backdrop (otherRealms.ts) and never the court's throne.
   const style = afterlife ? otherStyle(picture.realm) : undefined;
   const focal = style && picture.focal === "throne" ? undefined : lookup(focals, picture.focal);
-  const throneCourt = afterlife && !style && family === "shadow" && picture.focal === "throne";
+  // Judgment in the Underworld is held at the court of Diêm Vương, whichever Realm the verdict sends the Soul to.
+  const throneCourt = afterlife && !style && picture.focal === "throne";
+  if (throneCourt) family = "shadow";
 
   if (afterlife) {
     if (style) otherRealm(p, t, style, picture.depth ?? Number(/^circle_(\d+)$/.exec(picture.realm ?? "")?.[1] ?? 0));
@@ -122,6 +125,7 @@ export function composeScene(picture: ScenePicture, t = 0): IndexedFrame {
     soul(p, x, feet + 4 + bob, picture.soul ?? {}, ghostly && !afterlife, family === "torment" ? 24 : 30);
   }
 
+  detail(p);
   if (!afterlife) weather(p, picture.weather, t);
   return finish(p, sceneLook(picture, family), t);
 }

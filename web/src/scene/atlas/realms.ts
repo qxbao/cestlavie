@@ -81,15 +81,32 @@ function guards(p: Paint) {
     for (let y = r.top + 2; y < r.hip; y += 3) p.rect(gx - r.width / 2 + 1, y, r.width - 2, 1, "stone", 3);
     p.rect(gx - r.width / 2 - 1, r.top, 3, 2, "gold", 1);
     p.rect(gx + r.width / 2 - 2, r.top, 3, 2, "gold", 0);
+    // Ngưu Đầu and Mã Diện: an ox's and a horse's head over the man's shoulders, eyes lit like coals
+    const hx = gx + f * 0.5;
+    const hy = r.hcy;
     if (ox) {
       for (const s of [-1, 1] as const) {
-        p.line(gx + s * (r.hr + 1), r.hcy - r.hr + 1, gx + s * (r.hr + 4), r.hcy - r.hr - 2, "cloth3", 2);
-        p.dot(gx + s * (r.hr + 4), r.hcy - r.hr - 3, "cloth3", 2);
+        p.line(hx + s * 3.5, hy - 3, hx + s * 6.5, hy - 5, "cloth3", 2);
+        p.line(hx + s * 6.5, hy - 5, hx + s * 7, hy - 8, "cloth3", 2);
+        p.ell(hx + s * 4.6, hy - 1.6, 1.6, 0.9, "trunk", 0);
       }
-      p.ring(gx + f * r.hr, r.hcy + 3, 1.5, "gold", 2);
+      p.ell(hx, hy, 4.2, 4, "trunk", "sph");
+      p.ell(hx + f * 1.6, hy + 2.6, 3, 2.1, "trunk", 2);
+      p.fine(hx + f * 0.8, hy + 2.6, "hair", 3);
+      p.fine(hx + f * 2.6, hy + 2.6, "hair", 3);
+      p.ring(hx + f * 1.7, hy + 4.2, 1.2, "gold", 2, 0, Math.PI);
+      p.hair(hx - 3.8, hy - 3.2, hx + 3.8, hy - 3.2, "hair", 1);
     } else {
-      p.rect(f > 0 ? gx + r.hr : gx - r.hr - 4, r.hcy - 1, 5, 4, "wall", 1);
-      for (let k = 0; k < 5; k++) p.dot(gx - f * (r.hr - k), r.hcy - r.hr - 1 - (k % 2), "hair", 1);
+      p.poly([[hx - f * 1.5, hy - 5], [hx + f * 1.5, hy - 4.5], [hx + f * 4.5, hy + 4], [hx + f * 3.5, hy + 5.5], [hx + f * 0.5, hy + 5],
+        [hx - f * 2.5, hy + 1]], "wall", "cyl");
+      p.ell(hx + f * 3.6, hy + 4.2, 1.6, 1.4, "wall", 0);
+      p.fine(hx + f * 4, hy + 4.4, "hair", 3);
+      for (const s of [-1, 0.6]) p.poly([[hx + s * 1.6, hy - 4.5], [hx + s * 1.6 - 0.8, hy - 7.5], [hx + s * 1.6 + 0.8, hy - 4.8]], "wall", 1);
+      for (let k = 0; k < 9; k++) p.dot(hx - f * (2.5 + (k % 2) * 0.5), hy - 4 + k * 1.2, "hair", (k % 2) as 0 | 1);
+    }
+    for (const s of ox ? [-1, 1] : [1]) {
+      p.fine(hx + (ox ? s * 2 : f * 0.6), hy - 0.8, "fire", 2);
+      p.light(hx + (ox ? s * 2 : f * 0.6), hy - 0.8, 4, "fire", 0.5);
     }
     const sx = gx + f * 10;
     p.line(sx, 172, sx, 108, "wood", 1);
@@ -396,7 +413,8 @@ export function blessedRealm(p: Paint, t: number) {
   }
   for (let k = 0; k < 7; k++) scrollCloud(p, k * 52 - 6, 126 + (k % 3) * 2, 1.3);
   p.layer = Layer.back;
-  p.rect(0, 132, 320, 48, "cloth3", 1);
+  // the floor sits a tone below the eggshell, so a pale Soul stands out on it
+  p.rect(0, 132, 320, 48, "cloth3", 0);
   for (let y = 134, s = 3; y < 180; y += s, s += 1) p.rect(0, y, 320, 1, "gold", 1);
   for (let xs = -200; xs < 540; xs += 34) p.line(xs, 180, 160 + (xs - 160) * 0.35, 132, "gold", 1);
   for (let x = 4; x < 320; x += 10) {

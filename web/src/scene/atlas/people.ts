@@ -297,3 +297,63 @@ export function realPerson(p: Paint, x: number, feet: number, o: Person, oldHat:
     hands: { left: hands[-1]!, right: hands[1]! },
   };
 }
+
+/** A Soul: the same proportions as a mortal, in a robe whose long sleeves hang to the knee and whose hem trails
+ *  away behind it and thins into mist; loose hair down the back, the face only two dark hollows. */
+export function realGhost(p: Paint, x: number, feet: number, o: Person, oldHat: OldHat): Body {
+  const h = o.h;
+  const f = o.face ?? 1;
+  const skin = o.skin ?? "soul";
+  const hairM = o.hairColour ?? "soul";
+  const Y = (k: number) => feet - k * h;
+  const hh = h * 0.14;
+  const crown = feet - h;
+  const rx = hh * 0.39;
+  const ry = hh * 0.5;
+  const hcy = crown + ry;
+  const shoulderY = Y(0.8);
+  const sw = h * 0.25;
+  const waistY = Y(0.58);
+  const hip = Y(0.49);
+
+  // hair down the back
+  if (!o.hat) p.poly([[x - rx * 1.05, hcy - ry * 0.3], [x + rx * 0.5, hcy - ry * 0.3], [x - f * sw * 0.1, Y(0.62)], [x - f * sw * 0.5, Y(0.6)]], hairM, 0);
+  // the robe: shoulders, a loose waist, then the hem trailing back and fading
+  const robe: Pt[] = [
+    [x - sw / 2, shoulderY + h * 0.03], [x - sw / 2 + h * 0.045, shoulderY], [x - h * 0.03, shoulderY - h * 0.012],
+    [x + h * 0.03, shoulderY - h * 0.012], [x + sw / 2 - h * 0.045, shoulderY], [x + sw / 2, shoulderY + h * 0.03],
+    [x + h * 0.1, waistY], [x + h * 0.13, Y(0.3)], [x - f * h * 0.02, Y(0.18)], [x - h * 0.13, Y(0.3)], [x - h * 0.1, waistY],
+  ];
+  p.poly(robe, o.top, "cyl");
+  const tail = (k: number) => [x - f * h * (0.06 + k * 0.16), Y(0.22 - k * 0.2)] as const;
+  for (let i = 0; i < 4; i++) {
+    const [ax, ay] = tail(i / 4);
+    const [bx, by] = tail((i + 1) / 4);
+    const w = h * (0.11 - i * 0.022);
+    p.with({ density: 1 - i * 0.22 }, () => p.poly([[ax - w, ay - h * 0.04], [ax + w, ay - h * 0.04], [bx + w * 0.8, by], [bx - w * 0.8, by]], o.top, 1));
+  }
+  p.hair(x + f * h * 0.01, shoulderY + h * 0.02, x - f * h * 0.02, Y(0.2), o.top, 0);
+  p.hair(x - h * 0.03, shoulderY - h * 0.01, x + f * h * 0.03, Y(0.6), o.top, 3);
+  // long sleeves hanging at the sides
+  for (const side of [-1, 1]) {
+    const sx = x + side * (sw / 2 - h * 0.02);
+    p.poly([[sx - h * 0.03, shoulderY + h * 0.02], [sx + h * 0.03, shoulderY + h * 0.02], [sx + side * h * 0.05, Y(0.42)],
+      [sx - side * h * 0.01, Y(0.4)]], o.top, side < 0 ? 2 : 0);
+  }
+  // neck and head
+  p.rect(x - 0.5, hcy + ry * 0.6, 1, Math.max(1, shoulderY - hcy - ry * 0.6), skin, 0);
+  const head: Pt[] = [];
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2;
+    const s = Math.sin(a);
+    head.push([x + Math.cos(a) * rx * (s > 0 ? 1 - 0.25 * s * s : 1), hcy + s * ry]);
+  }
+  p.poly(head, skin, "sph");
+  if (!o.hat) p.ell(x - f * rx * 0.1, hcy - ry * 0.3, rx * 1.12, ry * 0.85, hairM, 1, "top");
+  for (const ex of [x + f * rx * 0.05, x + f * rx * 0.65]) p.fine(ex, hcy, "stone", 0);
+  if (o.hat) {
+    const hr = Math.max(2, Math.round(rx * 1.05));
+    oldHat(p, o.hat, Math.round(x), crown + ry * 0.45 + hr, hr, h, f);
+  }
+  return { hcy, hr: rx, top: shoulderY, hip, leftHand: x - sw / 2 - 1, rightHand: x + sw / 2, width: sw };
+}

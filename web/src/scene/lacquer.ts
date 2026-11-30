@@ -31,6 +31,7 @@ const unlit = new Set<Material>(["ink"]);
 const eggshell = new Set<Material>(["cloth3", "cloud", "sun", "soul"]);
 const pearlSheen = ["#cfe8e0", "#e6d4ea", "#f2e8c8", "#c8d8f0", "#f2d4d0", "#b8e0d8"].map(hex);
 const crackInk: Rgb = [40, 26, 16];
+const outlineInk: Rgb = [26, 18, 12];
 
 type Rgb = readonly [number, number, number];
 function hex(h: Hex): Rgb {
@@ -217,6 +218,16 @@ export function finish(paint: Paint, scene: Look, t = 0): IndexedFrame {
         r += (fr - r) * f;
         g += (fg - g) * f;
         b += (fb - b) * f;
+      }
+    }
+    // A lacquer-black line where the ground meets a person or a prop, so figures read on pale grounds as on dark.
+    if (l < Layer.actors) {
+      const actors = layers[Layer.actors]!;
+      const edge = (j: number) => j >= 0 && j < actors.length && actors[j]! & mask && !(actors[j]! & NO_EDGE);
+      if (edge(i - 1) || edge(i + 1) || edge(i - W) || edge(i + W)) {
+        r += (outlineInk[0] - r) * 0.6;
+        g += (outlineInk[1] - g) * 0.6;
+        b += (outlineInk[2] - b) * 0.6;
       }
     }
     if (l < Layer.actors && paint.shadows[i]) {

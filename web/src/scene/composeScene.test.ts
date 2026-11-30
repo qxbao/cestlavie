@@ -64,6 +64,11 @@ test("depth uses neutral silhouettes, Realm light and a translucent crossing", (
   const courts = composeScene({ kind: "afterlife", realm: "ten_courts" });
   for (const realm of ["limbo", "jannah"]) expect(differs(composeScene({ kind: "afterlife", realm }), courts), realm).toBeGreaterThan(1000);
   expect(composeScene({ kind: "afterlife", realm: "limbo", focal: "throne" })).toEqual(composeScene({ kind: "afterlife", realm: "limbo" }));
+  // A Soul judged to a hell or a heaven still stands before Diêm Vương at the court.
+  for (const realm of ["hell_3", "heaven"]) {
+    expect(composeScene({ kind: "afterlife", realm, focal: "throne", soul: {} }), realm)
+      .toEqual(composeScene({ kind: "afterlife", realm: "ten_courts", focal: "throne", soul: {} }));
+  }
   const shallow = composeScene({ kind: "afterlife", realm: "hell_12", depth: 1 });
   const deep = composeScene({ kind: "afterlife", realm: "hell_12", depth: 12 });
   expect(differs(deep, shallow)).toBeGreaterThan(0);

@@ -1,5 +1,5 @@
 import { Layer, type Material, type Paint } from "../paint";
-import { realPerson } from "./people";
+import { realGhost, realPerson } from "./people";
 import { lookup } from "./pixels";
 
 /** People, Souls and animals for the sơn mài diorama, drawn from shapes so they scale with age and stand in any scene. */
@@ -38,6 +38,7 @@ export interface Body {
 
 export function person(p: Paint, x: number, feet: number, o: Person): Body {
   if (!o.ghost) return realPerson(p, x, feet, o, hat);
+  if (o.h >= 14) return realGhost(p, x, feet, o, hat);
   const { h } = o;
   const f = o.face ?? 1;
   const skin = o.skin ?? "skin";
