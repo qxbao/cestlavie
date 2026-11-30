@@ -1,5 +1,4 @@
-import { chicken, mortal, silhouette, soul } from "./atlas/figures";
-import { figureSex } from "./atlas/people";
+import { chicken, figureSex, mortal, silhouette, soul } from "./atlas/figures";
 import { lookup } from "./atlas/pixels";
 import { blessedRealm, courtThrone, realmFamily, shadowRealm, tormentRealm } from "./atlas/realms";
 import { drawSetting, frontLine, mortalSky, type Place } from "./atlas/settings";

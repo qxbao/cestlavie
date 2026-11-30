@@ -1,7 +1,11 @@
-import { soulPalette } from "./atlas/lighting";
-import { workOutfit, workOutfitPalette } from "./atlas/people";
-import { drawHuman, drawSoul, type SoulAppearance } from "./drawPeople";
-import { frame, type IndexedFrame } from "./raster";
+import { mortal, soul, workGarb, type SoulLook } from "./atlas/figures";
+import { realmFamily } from "./atlas/realms";
+import { finishFigure, looks } from "./lacquer";
+import { Layer, Paint } from "./paint";
+import type { IndexedFrame } from "./raster";
+
+/** The 48×48 portraits (identity card, Soul card, the Continue list, Kệ Kiếp): the same sơn mài figures as the
+ *  scenes, standing on a transparent board. */
 
 export interface LifePortraitAppearance {
   age: number;
@@ -12,18 +16,20 @@ export interface LifePortraitAppearance {
 
 type PortraitAppearance =
   | (LifePortraitAppearance & { kind: "life"; sex: string })
-  | (SoulAppearance & { kind: "soul"; realm?: string; translucent?: boolean });
+  | (SoulLook & { kind: "soul"; realm?: string; translucent?: boolean });
+
+const size = 48;
 
 export function composePortrait(portrait: PortraitAppearance): IndexedFrame {
+  const p = new Paint(size, size);
+  p.layer = Layer.actors;
   if (portrait.kind === "life") {
-    const { work, era, costume } = portrait;
-    const garment = work?.occupation && !work.retired ? workOutfit(work.outfit, era) : undefined;
-    const target = frame(48, 48, garment ? workOutfitPalette(costume) : undefined);
-    drawHuman(target, 24, 39, { ...portrait, garment });
-    return target;
+    const { work, era, costume, age, sex } = portrait;
+    const dress = work?.occupation && !work.retired ? workGarb(work.outfit, era, costume) : undefined;
+    mortal(p, 24, 46, { age, sex, costume, face: 1 }, dress);
+    return finishFigure(p, looks.day.light, looks.night.rim);
   }
-
-  const target = frame(48, 48, soulPalette(portrait.realm, portrait.translucent));
-  drawSoul(target, 24, 33, portrait);
-  return target;
+  soul(p, 24, 44, portrait, false, 34);
+  const light = looks[realmFamily(portrait.realm) ?? "shadow"];
+  return finishFigure(p, light.light, light.rim, portrait.translucent);
 }

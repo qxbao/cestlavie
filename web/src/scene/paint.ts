@@ -44,22 +44,28 @@ export interface Light { x: number; y: number; r: number; material: Material; k:
 type ToneAt = (x: number, y: number) => Tone;
 
 export class Paint {
-  readonly layers = Array.from({ length: layerCount }, () => new Int16Array(W * H));
+  readonly layers: Int16Array[];
   /** Cast shadows on the ground, darkened before the actors are laid. */
-  readonly shadows = new Uint8Array(W * H);
+  readonly shadows: Uint8Array;
   readonly lights: Light[] = [];
   layer: number = Layer.sky;
   /** Below 1, shapes are painted through the ordered dither: mist, smoke, a translucent Soul. */
   density = 1;
   noEdge = false;
 
+  /** A scene is 320×180; a portrait paints the same figures on a smaller board. */
+  constructor(readonly width = W, readonly height = H) {
+    this.layers = Array.from({ length: layerCount }, () => new Int16Array(width * height));
+    this.shadows = new Uint8Array(width * height);
+  }
+
   dot(x: number, y: number, material: Material, tone: Tone) {
     x = Math.floor(x);
     y = Math.floor(y);
-    if (x < 0 || y < 0 || x >= W || y >= H) return;
+    if (x < 0 || y < 0 || x >= this.width || y >= this.height) return;
     if (this.density < 1 && bayer(x, y) >= this.density) return;
     const flags = this.noEdge || this.density < 1 ? NO_EDGE : 0;
-    this.layers[this.layer]![y * W + x] = (index[material] * 4 + tone + 1) | flags;
+    this.layers[this.layer]![y * this.width + x] = (index[material] * 4 + tone + 1) | flags;
   }
 
   /** Paint `draw` on another layer, density or edge setting, then restore the current ones. */
@@ -161,7 +167,7 @@ export class Paint {
       for (let x = Math.floor(cx - rx); x <= cx + rx; x++) {
         const nx = (x + 0.5 - cx) / rx;
         const ny = (y + 0.5 - cy) / ry;
-        if (nx * nx + ny * ny <= 1 && x >= 0 && x < W && y >= 0 && y < H) this.shadows[y * W + x] = 1;
+        if (nx * nx + ny * ny <= 1 && x >= 0 && x < this.width && y >= 0 && y < this.height) this.shadows[y * this.width + x] = 1;
       }
     }
   }

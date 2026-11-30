@@ -377,3 +377,67 @@ export function flock(p: Paint, t: number, y: number, count: number, kind: "stor
     }
   });
 }
+
+/** The roles drawn as women when the engine gives no sex (the rest default to men). */
+export const figureSex: Readonly<Record<string, string>> = {
+  mother: "female", spouse: "female", grandmother: "female", daughter: "female",
+};
+
+/** Work dress by outfit (content/scene_vocab.yml `outfits`) and era; the Territory's colour (by costume) dyes the
+ *  belt, so the same job reads the same everywhere and still shows where it is worn. */
+const workDress: Readonly<Record<string, { old: Garb; modern: Garb }>> = {
+  farmer: {
+    old: { top: "cloth1", bottom: "hair", hat: "non", feet: "skin", hair: "short" },
+    modern: { top: "blue", bottom: "cloth1", hat: "non", hair: "short" },
+  },
+  worker: {
+    old: { top: "cloth2", bottom: "cloth1", hat: "cap", hair: "short" },
+    modern: { top: "blue", bottom: "blue", hat: "helmet", hair: "short" },
+  },
+  office: {
+    old: { top: "cloth2", bottom: "cloth3", long: true, hat: "bowler", hair: "short" },
+    modern: { top: "cloth3", bottom: "cloth2", hair: "short", drape: "red" },
+  },
+  trader: {
+    old: { top: "red", bottom: "hair", long: true, hat: "scarf", hair: "bun" },
+    modern: { top: "pink", bottom: "cloth2", hair: "long" },
+  },
+  soldier: {
+    old: { top: "green", bottom: "green", hat: "helmet", hair: "short" },
+    modern: { top: "green", bottom: "green", hat: "cap", hair: "short" },
+  },
+  clergy: {
+    old: { top: "thatch", bottom: "thatch", long: true, drape: "hat" },
+    modern: { top: "thatch", bottom: "thatch", long: true, drape: "red" },
+  },
+  healer: {
+    old: { top: "cloth1", bottom: "cloth1", long: true, hat: "turban", hair: "short" },
+    modern: { top: "cloth3", bottom: "cloth3", long: true, hair: "short" },
+  },
+  student: {
+    old: { top: "cloth2", bottom: "cloth2", long: true, hat: "khan", hair: "short" },
+    modern: { top: "cloth3", bottom: "blue", hair: "short" },
+  },
+  underworld: {
+    old: { top: "hair", bottom: "cloth2", hat: "khan", hair: "short" },
+    modern: { top: "hair", bottom: "hair", hat: "cap", hair: "short", drape: "gold" },
+  },
+  artist: {
+    old: { top: "cloth3", bottom: "cloth2", long: true, hat: "bowler", hair: "long" },
+    modern: { top: "pink", bottom: "blue", hat: "bowler", hair: "long" },
+  },
+};
+const territoryDye: Readonly<Record<string, Material>> = {
+  viet_old: "red", viet_modern: "red", qing: "gold", china_modern: "red", indian: "thatch", russian: "blue",
+  western_old: "wood", western_modern: "blue",
+};
+
+export function workGarb(outfit: string, era?: string, costume?: string): Partial<Person> | undefined {
+  const dress = lookup(workDress, outfit);
+  if (!dress) return undefined;
+  const g = era === "modern" ? dress.modern : dress.old;
+  return {
+    top: g.top, bottom: g.bottom, long: !!g.long, hat: g.hat, hair: g.hair, feet: g.feet, drape: g.drape,
+    belt: lookup(territoryDye, costume) ?? "wood",
+  };
+}

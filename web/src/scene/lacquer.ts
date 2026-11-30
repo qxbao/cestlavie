@@ -220,6 +220,58 @@ export function finish(paint: Paint, scene: Look, t = 0): IndexedFrame {
   return indexed(rgb);
 }
 
+/** A figure on a transparent board (the portraits): its materials under `light`, the rim metal on its top edges,
+ *  the eggshell cracks and a lacquer-black outline, so it reads on the paper skin and on the lacquer one alike.
+ *  A translucent figure (a Soul crossing into the living world) is painted at partial alpha. */
+export function finishFigure(paint: Paint, light: readonly [number, number, number], rimHex: Hex, translucent = false): IndexedFrame {
+  const { width: w, height: h, layers } = paint;
+  const rim = hex(rimHex);
+  const outline: Rgb = [26, 18, 12];
+  const alpha = translucent ? 150 : 255;
+  const mask = NO_EDGE - 1;
+  const pearl = materialIndex("pearl");
+  const top = (i: number) => {
+    for (let l = layerCount - 1; l >= 0; l--) if (layers[l]![i]) return layers[l]![i]!;
+    return 0;
+  };
+  const codes = Int16Array.from({ length: w * h }, (_, i) => top(i));
+  const solid = (x: number, y: number) => x >= 0 && y >= 0 && x < w && y < h && !!(codes[y * w + x]! & mask) && !(codes[y * w + x]! & NO_EDGE);
+  const palette: Rgba[] = [[0, 0, 0, 0]];
+  const seen = new Map<number, number>();
+  const pixels = new Uint16Array(w * h);
+  for (let i = 0; i < w * h; i++) {
+    const x = i % w;
+    const y = (i / w) | 0;
+    const v = codes[i]!;
+    let c: Rgb;
+    if (!v) {
+      if (!(solid(x - 1, y) || solid(x + 1, y) || solid(x, y - 1) || solid(x, y + 1))) continue;
+      c = outline;
+    } else {
+      const code = v & mask;
+      const m = (code - 1) >> 2;
+      const tone = (code - 1) & 3;
+      const [shade, mid, lightTone] = colours[materials[m]!].map(hex) as [Rgb, Rgb, Rgb];
+      const base = [shade, mid, lightTone, mix(shade, [0, 0, 0], 0.45)][tone]!;
+      c = m === pearl ? pearlSheen[(x + y * 2) % 6]! : glowingAt[m] || unlitAt[m] ? base : [base[0] * light[0], base[1] * light[1], base[2] * light[2]];
+      if (!(v & NO_EDGE) && !glowingAt[m] && !(y > 0 && codes[i - w]! & mask)) c = rim;
+      if (eggshellAt[m] && tone < 3 && crack(x, y)) c = mix(c, crackInk, 0.5);
+    }
+    const r = Math.max(0, Math.min(255, Math.round(c[0])));
+    const g = Math.max(0, Math.min(255, Math.round(c[1])));
+    const b = Math.max(0, Math.min(255, Math.round(c[2])));
+    const key = (r << 16) | (g << 8) | b;
+    let at = seen.get(key);
+    if (at === undefined) {
+      at = palette.length;
+      seen.set(key, at);
+      palette.push([r, g, b, alpha]);
+    }
+    pixels[i] = at;
+  }
+  return { width: w, height: h, pixels, palette };
+}
+
 /** Each light adds its colour in stepped, dithered rings, so the glow stays on the pixel grid. */
 function glow(rgb: Float32Array, paint: Paint, lit: Float32Array) {
   for (const { x: lx, y: ly, r, material, k } of paint.lights) {
